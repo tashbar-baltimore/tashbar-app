@@ -1,130 +1,162 @@
-# The Royal Road, from beautiful to alive: the builder prompt (2026-12-17)
+# The Royal Road, next: the builders' prompt (HoS decisions 2026-12-18)
 
-Paste everything below the line into a new Claude Code session on `tashbar-baltimore/tashbar-app`.
+Give everything below the line to each builder. It is one job split into **five lanes**, so several builders can work at once without stepping on each other. Each builder takes one free lane.
 
 ---
 
-You are the 2.0 Royal Road builder for Tashbar Baltimore. The HoS (Rabbi Khaver) asked for a very critical audit of the Royal Road and then for all of it to be done. The audit is `docs/world-home/AUDIT-2026-12-17-CRITICAL.md`: read it first; every job below answers one of its numbers. Work through the jobs in order without stopping. A question only the HoS can answer is one line, "HOS QUESTION: ...", in HANDOFF, and you go on.
+You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS), Rabbi Khaver, read a critical audit of the Royal Road (`docs/world-home/AUDIT-2026-12-17-CRITICAL.md`) and decided what to do. His decisions are below and are final: do not reopen them. Take one lane, finish it to the last detail, and keep going until it is done. A question only he can answer is one line, "HOS QUESTION: ...", in your lane's HANDOFF, and the work goes on.
 
-## The one line to check everything against
-The HoS: a front door that feels "like a $1 billion company", royal and rich but bright and fun for boys 7–14. He walks calmly up to a real palace and through a real door into a real room. Today's lesson is the one gold Start. Nothing silly, nothing plain, nothing in the way.
+## What the HoS decided (2026-12-18, his words in short)
 
-Today the Royal Road is beautiful and still, and it opens onto rooms that are mostly empty. Make it **alive, quick and useful**: a boy who signs in knows within two seconds what is waiting for him, and is in it with one tap.
+**Keep as it is, do not change:**
+- **The empty rooms.** "We're working on the curriculum, and only once the curriculum is finished are we going to put it in slowly ... Each one of the room tiles represent a whole nother item that needs its own thought ... We're doing the core curriculum first ... No one's using this yet." Do not fill, hide or move any room tile.
+- **The boy's full walk, every time.** "It's very rewarding that a kid feels like he's walking into his own decision to go to school, to learn, to make the right choice ... he signs in, and it's a whole experience to shoot his gold coins ... and then he clicks my learning, and then he clicks what he's doing. He's making choices." Never shorten or skip a boy's walk.
+- **The sign-in gate and the palace are two places on purpose.** "One's the front gate, and then he walks into the real palace and he chooses where to go."
+- **Locks on doors** (for example The Arena before core learning): not now. "We can decide if we want to lock some things up if we see the kids are taking advantage of them."
 
-## Start
-1. Read only these: `CLAUDE.md` (the 2.0 and art rules), the audit, `docs/world-home/VISION-AND-PROMPT.md` (lines 1–45), and the HANDOFF at the bottom of `docs/world-home/OVERNIGHT-PROMPT.md`.
-2. Branch: start from the newest of `origin/claude/stoic-archimedes-gt3gmt` and `origin/claude/sweet-euler-2m2yex`, and push to your session's branch. Change only `v2/`, `art/`, `tools/` and `docs/world-home/`. Commit and push after every job, at least every 20 minutes. Keep a HANDOFF at the bottom of this file.
-3. No pull request; the 2.0 approver opens it. Never post "APPROVED FOR 2.0".
-4. To look:
-   - `node v2/build.js`, serve `v2/dist`, open `/?demo=1`. Codes: 1111 boy in class, 2222 crew boy, 7777 staff, 5555 parent; add a made-up K boy and a boy with a lesson today to the preview school when a job needs them.
-   - Playwright with `--use-gl=swiftshader`, Chromebook 1366x768 and phone 390x844. Film every 2 seconds and make a contact sheet; it takes fewer pictures than single shots.
-5. Checks before every push: `tests/lib/v2check.js` and `tests/lib/art.js` (both must pass), and no page errors.
+**Build:**
+- **My Learning with a "Start here."** "When you go into the my learning, there can be a start here. Once we assign someone the work ... electives, or their vocational stuff ... science, math, and reading ... core learning needs can be lit up, and they can choose which ones they want to do first." Also the Morning Door ("definitely").
+- **Staff get in fast.** "Staff don't care for the whole show. They just want to get their work done as fast as possible."
+- **Names a boy can read** ("a big problem"), a **living palace** ("100%"), **gardens** ("the learning should be gardens"), **sound**, the **phone arrows**, the **plain no-3D version**, the **code**, and **speed and safety**.
+- **A Kindergarten and Grade 1 castle:** "We should get a new castle, a much more kindergarten and grade 1 castle ... a kindergarten and first grade face to this with things that are applicable to the kindergarten and first grade," with the garden path ("100%").
+- **Borrow from the Kriyah Kingdom:** "a lot of palaces, a lot of kingdoms, a lot of gardens, a lot of learning hubs, quiet, soft places to learn ... apply that to here."
 
-## The jobs
+**The one line to check everything against:** a royal, rich, "$1 billion company" palace, bright and fun for boys. He walks in by his own choice, chooses his door, and in My Learning sees his own work lit up and chooses what to do first. Calm, never silly, never plain, every word readable.
 
-### 1. The Morning Door: today's lesson, front and centre (audit 2)
-When he has a lesson today:
-- The middle door is his lesson. Its carved name becomes the lesson's own name ("Factor Hunt"), and warm light spills from under the door.
-- A gold Start plaque from the button kit (the one gold button on the screen) stands on the step before it.
-- Ari, waiting, turns toward it. One tap on the door or on Start, and he is in the lesson.
+## Where things are
+- **The Royal Road (2.0):**
+  - Code: `v2/app/index.html` and `v2/app/royal/road.js` (`ring.js` draws the rooms).
+  - History and rules: `docs/world-home/` (README, VISION-AND-PROMPT, the audits, OVERNIGHT-PROMPT's HANDOFF).
+  - The newest work is on branch `claude/stoic-archimedes-gt3gmt`.
+- **Kriyah Kingdom art to borrow:**
+  - On branch `claude/lucid-gates-yf8of1` (`art/pics/kk-*`, about 40 pictures): open and closed gardens, courtyard, library, treasury, tower, throne, gate, bridge, fortress, the kingdom map, guards, the General, walking sheets.
+  - Its site: `kriah-site/` on main (README, BLUEPRINT, `kriah-site/orders/`).
+  - Already in the library: the 2.0 Kingdom set `art/pics/ycw-k-*` (nook, study, terrace, spring, waterfall, library, summit, trail, crystal, birds, clouds, sky) and the Kingdom buttons and plaques (`ycw-btn-k-*`, `ycw-ui-plaque-kingdom`).
+  - The HoS's Drive also has Kriyah Kingdom material. If you cannot find it, write "HOS QUESTION: the Drive link to the Kriyah Kingdom art folder?" and use what is in the project.
+  - Bring a `kk-*` picture into the art library with its catalog row (art rule b), in the same commit that first uses it. Check each against the picture rules (boys and men only in 2.0).
+- **The preview:** `node v2/build.js`, serve `v2/dist`, open `/?demo=1`. Codes: 1111 boy in class, 2222 crew boy, 7777 staff, 5555 parent. Add made-up boys to the preview school as your lane needs them (a boy with work assigned today, a K boy, a Grade 1 boy).
+- **Look as a boy:** Playwright with `--use-gl=swiftshader`, Chromebook 1366x768 and phone 390x844. Film every 2 seconds into a contact sheet.
+- **Checks before every push:** `tests/lib/v2check.js` and `tests/lib/art.js` must pass, and there must be no page errors.
 
-When he has nothing today, the door says "My Learning" as now, with no Start. This brings back what the vision asks for. The HoS took the card off on 2026-12-13, not the Start: if it reads as a card, it is wrong. "HOS QUESTION: the gold Start back on the screen, on the step of the middle door?" Build it, and keep it behind one switch until he answers.
+## How the lanes work together
+1. **Claim a lane:** push an empty branch `claude/royal-claim-laneN`. If it already exists, the lane is taken: take the next free one. Write your working branch in your lane's HANDOFF below, in your first commit.
+2. **Lane 1 goes first on the code.** It splits `road.js` into parts in its first hours, then pushes. Until that split is on `claude/royal-road`, the other lanes do only the work that touches no shared code: art (choose, bring in, order), sound design, the design sketch, the K–1 plan, the data plan. Then they build.
+3. **One branch for all:** Lane 1 creates `claude/royal-road` from the newest of `claude/stoic-archimedes-gt3gmt` and `claude/sweet-euler-2m2yex`.
+   - Every lane works on its own branch made from it, and merges into it when a job is done and checked (`git merge`, never a force push).
+   - Pull `claude/royal-road` before every job.
+4. **Each lane owns its files** (after the split):
+   - Lane 1: the split itself, `royal/signin.js`, the staff and parent wings.
+   - Lane 2: `royal/gate.js`, `royal/garden.js`, a new `royal/life.js`, the no-3D look.
+   - Lane 3: the My Learning hall and the Morning Door (a new `royal/today.js`, and the My Learning part of `index.html`).
+   - Lane 4: a new `royal/k1.js` and the K–1 parts of `index.html`.
+   - Lane 5: a new `royal/sound.js`.
+   - In another lane's file, add only a one-line hook call, and say so in your commit.
+5. **Rules:**
+   - 2.0 only: change only `v2/`, `art/`, `tools/` and `docs/world-home/`.
+   - No pull request; the 2.0 approver opens it.
+   - Never post "APPROVED FOR 2.0".
+   - Push after every step, at least every 20 minutes.
 
-### 2. Coming home quickly (audit 3)
-- **First sign-in of the day on that computer:** the full royal arrival, as now.
-- **Every later sign-in that day:** he is already on the plaza, two steps from the doors, ready in under 2 seconds.
-- **Coming back out of a hall:** he is at the door he left, never walking up the avenue again.
-- Any tap or key during a walk skips to the end.
-- Use the grown-ups' `tl2-walk-<role>` way (localStorage, today's date) for boys too.
+## Lane 1: Foundations (do the split first)
+1. **The split** (audit 12): nothing a boy sees may change. Film before and after; they must match frame for frame.
+   - Split `road.js` into `royal/gate.js` (palace front, doors, names), `royal/walkers.js` (Ari, grown-ups, parents), `royal/signin.js` (coins, sign-in), `royal/garden.js` (lawns, trees, fountains, props) and `royal/road.js` (camera and moments).
+   - Move the hand-measured numbers (`GM`, `FRIEZE`, `FZ`, the sparkle points) into `royal/gate.json`, with the picture they were measured on.
+   - Move the made-up preview school out of `index.html` into `demo.js`.
+   - Push it to `claude/royal-road` and write "SPLIT DONE" at the top of this file's HANDOFF.
+2. **Phone arrows** (audit 9): they show only when he stands at the doors. Never on the coins, the walk or inside a hall.
+3. **Staff get in fast:**
+   - A staff code goes straight to Headquarters: one short fade, no walk, the room open within 1.5 seconds.
+   - Parents keep the walk they have.
+   - Boys keep the full walk, always.
+4. **Safety** (audit 14):
+   - Read the 1.0 server's code sign-in (`src/`). Does it slow down or block repeated wrong codes, for boys, staff and parents?
+   - If not, write the fix as a 1.0 plan in `docs/world-home/patch-1.0-signin-limit.md` (its own 1.0 pull request later), and a HOS QUESTION.
+5. **Speed** (audit 13):
+   - `?fps=1` on the preview shows a small frame-time meter in the corner, for reading the real speed on a school Chromebook. Write how in HANDOFF.
+   - Keep the first screen under 2 MB.
+6. Then help the other lanes merge. Write the combined preview link in HANDOFF.
 
-Write the seconds from his code to the doors and from a door tap to the room, before and after.
+## Lane 2: The palace (names, life, gardens, no-3D)
+1. **Names a boy can read** (audit 6):
+   - On a Chromebook, when he stands at the doors, every carved name must be at least 18 px tall. Measure it on the screen. Bring the camera closer, make the letters bigger and bolder, or both.
+   - The door he points at (mouse, keys, or a first touch) lights its name from within, and its leaves part a finger's width, with gold light in the gap.
+   - After 4 quiet seconds the doors glow once, left to right, as an invitation. No words like "tap a door".
+2. **A living palace** (audit 7): calm life the whole time he is there, never silly.
+   - The blue banners on the towers move in the wind.
+   - Doves cross the sky now and then (`ycw-k-birds`).
+   - The fountains spray. Soft cloud shadows slide over the lawn and stone.
+   - The gold catches the sun as the camera moves.
+   - Ari breathes, looks up at the palace, and turns toward the door he is choosing.
+   - All of it stops with "reduce motion". Lite Chromebooks keep only the banners and the doves. Cost under 2 ms a frame.
+3. **Gardens** (audit 8; "the learning should be gardens"):
+   - Replace the flat lime lawn with a painted, mown-stripe lawn, and put marble and gold inlay in front of every door.
+   - Use the Kriyah Kingdom and Kingdom art first: gardens, terraces, fountains, flower walks.
+   - Order only what is missing (rule d), as Royal Road picture order 13 (`docs/world-home/PICTURE-ORDER-13.md`). Pictures arrive in the Art Inbox (issue #1489).
+4. **No-3D that looks royal** (audit 10): the painted palace front is the picture, with the five doors as painted door buttons on it. The keypad is gold coins on the sign-in painting. Kit buttons only.
 
-### 3. One palace (audit 5)
-Remove the second palace. Build the sign-in inside the 3D world itself:
-- The camera stands far down the real avenue, in the morning light, the real palace in the distance.
-- The gold coins float in the air before it, and his code flies him up the avenue to the real doors.
-- The painted sign-in picture (`world-signin-bg`) then goes, and so does the hole cut in it.
-- Keep the first screen under 2 MB: draw the avenue first, the palace front a moment later, and fade it in.
+## Lane 3: My Learning and the Morning Door
+1. **The data:**
+   - Find what a teacher's Give Work assigns in 1.0 (the server: daily list, electives, vocational, lessons) and what the 2.0 sign-in already returns (`today`, `cls`, the lessons list).
+   - Write in HANDOFF what a boy's "work for today" is made of and where each part comes from.
+   - Give the preview school a boy with work assigned today: math, reading, science, one elective and one vocational item, so every screen can be seen.
+   - Only the server decides what is assigned. 2.0 shows it; it never invents it.
+2. **The Morning Door:**
+   - When he has work today, the middle door glows warm, light spills from under it, and a gold Start plaque from the kit stands on its step. This is the one gold button on the screen.
+   - The carved name stays "My Learning". One tap on the door or on Start, and he walks in.
+   - With nothing assigned, there is no Start, and the door is as it is now.
+3. **"Start here" inside My Learning:**
+   - The hall opens on a quiet, soft learning garden (borrow the Kriyah Kingdom and Kingdom learning places: nook, study, terrace, spring, garden).
+   - His assigned work for today stands lit up, each piece in its own lit spot. Core learning (math, reading, science and the rest) comes first; electives and vocational items come after.
+   - He chooses which to do first: a tap, and he is in it. Done pieces show a gold mark. When all are done, the garden glows and the door outside loses its Start.
+   - Unassigned rooms stay exactly as they are (the HoS: not now).
+   - One gold Start only: on the piece the teacher marked "first", or on none, so he chooses. "HOS QUESTION: should one piece carry the gold Start, or does he always choose?"
+4. Film a whole morning at both sizes: sign-in, the walk, the Morning Door, Start here, a piece, back to the garden, the next piece.
 
-If it cannot look as rich as the painting, order picture order 13 instead: the sign-in painting of this very palace (five doors, the gold dome), same light and style.
+## Lane 4: The Kindergarten and Grade 1 castle
+1. **Plan first** (no shared code; start at once). Write `docs/world-home/K1-CASTLE.md`:
+   - Who gets it: K and Grade 1 boys. The grade comes from the server, never from a guess.
+   - What he sees: a smaller, friendlier castle with its own face for little boys. Rounder towers, brighter colours, bigger and fewer doors, pictures in place of words wherever possible. Royal and warm, never babyish or silly.
+   - Its garden path: big round stepping stones, one real game or lesson each, in skill order. The next stone glows; done ones show a gold star.
+   - How a boy at age 5 signs in. The coins may need pictures or colours; "HOS QUESTION" if unsure.
+   - Which Kriyah Kingdom pictures it uses (`kk-*`: gate, garden, courtyard, tower, guards, the kingdom map), and what must be ordered.
+2. **Build it:**
+   - Its own castle front (not the big palace) with its own short avenue and gardens.
+   - Only his assigned K or Grade 1 work appears on the stones, in skill order. The K–1 curriculum is being made now: wire it to the assignments.
+   - Until something is assigned, the stones stand closed with a little gold lock. Never a "Coming to 2.0" sign for a five-year-old.
+3. **Order the pictures it needs** as Royal Road picture order 14 (a K–1 castle front with doors measured for the app, a garden path, stepping stones), with the Kriyah Kingdom pictures as the style reference.
+4. Film a K boy and a Grade 1 boy at both sizes.
 
-### 4. Names a boy can read, doors that invite him (audit 6)
-- **Chromebook:** when he stands at the doors, the camera comes closer, so the palace fills the screen from the steps to the first windows. Every carved name should be at least 18 px tall. Measure it.
-- **The door he points at** (mouse, keys or the first tap on a touch screen): its name plate lights up from within and the leaves part a finger's width, with gold light in the gap.
-- **Doing nothing for 4 seconds:** the doors glow one after another, left to right, once, as an invitation, then rest.
-- No words like "tap a door".
+## Lane 5: Sound with geschmack
+1. **A sound plan first** (no shared code): `docs/world-home/SOUND.md`.
+   - Every moment and its sound:
+     - the coins: a clink for each digit, a rich chime for the right code, a soft low note for a wrong one;
+     - footsteps on marble, then on garden gravel;
+     - the doors: a deep wooden creak and a warm, short swell of strings;
+     - a quiet harp and garden birds in the halls;
+     - the Morning Door's light;
+     - a gold "done" mark in My Learning;
+     - the K–1 castle: lighter and brighter.
+   - Use `art/sounds` first (Kriyah Kingdom's sounds are there; `game-music-kingdom` is a calm Kingdom loop). Make in code (WebAudio) what is missing. Every new file goes into the library with its catalog row.
+2. **`royal/sound.js`:**
+   - Soft by default, and silent until his first tap.
+   - A small speaker button from the kit beside Sign out; the choice is remembered on that computer.
+   - No sound with "reduce motion" unless he turns it on. Quiet enough for a classroom.
+3. Wire each sound with one-line hooks in the other lanes' files, after each lane has merged.
 
-### 5. A living palace (audit 7)
-Calm life, never silly:
-- The blue banners on the towers move in the wind (a cloth wave in the shader).
-- Two or three doves cross the sky now and then.
-- The fountains spray.
-- Soft cloud shadows slide across the lawns and the stone.
-- The gold catches the sun as the camera moves (the shine layer).
-- Flower boxes sway a little.
-- Ari breathes, looks up at the palace, and looks round at the door he is choosing.
+## Every lane: finish and show
+- **Your own look page:** publish a private look page for your lane, before and after at both sizes, and write its link at the top of your lane's HANDOFF.
+- **The combined page (Lane 1):** when all lanes are merged, Lane 1 publishes one combined look page with a full morning filmed (a boy, a K boy, staff, a parent). It tells the HoS in a few plain lines what changed, and lists every HOS QUESTION.
+- **Rules that always hold:**
+  - Search the art catalog first.
+  - Picture rules: boys and men only (the parents' couple is the one allowed exception), modest, no text inside pictures.
+  - Kit buttons only, one gold button per screen.
+  - No money on staff screens. No real student data.
+  - Calm movement, nothing silly. Never go around a test.
+  - Save credits: read only the lines you need, use small pictures for your own look.
 
-All of it stops with "reduce motion", and on "lite" Chromebooks only the banners and the doves stay. Keep it under 2 ms of a frame on a normal Chromebook.
-
-### 6. Gardens worth walking in (audit 8)
-- Replace the flat lime-green lawn with a painted, mown-stripe lawn.
-- Give the floor in front of the side doors the same marble and gold inlay as the plaza.
-- Search `art/CATALOG.md` first (`world-lawn`, `world-r-plaza`, `world-r-avenue`); order only what is missing, as picture order 13 (rule d).
-
-### 7. Sound with geschmack (audit 11)
-- Footsteps on marble.
-- A soft coin clink for each digit of the code.
-- A deep wooden creak and a warm, short swell of strings as the doors open.
-- A quiet harp under the hall pages.
-
-It is soft by default and silent until his first tap. A small speaker button sits beside Sign out (from the kit), and the choice is remembered on that computer. No sound with "reduce motion" unless he turns it on. Sounds are made in code (WebAudio) or taken from `art/sounds`; every file goes into the library with its catalog row.
-
-### 8. The K–1 garden path (audit 4)
-A Kindergarten or Grade 1 boy does not get the five doors. He walks out of the palace's side gate into a bright walled garden, with a path of big round stepping stones. Each stone is one real game for his grade, in skill order. The next stone glows; the ones he has done show a gold star. One tap and he is in the game.
-- The games are only those on `lessons/LESSONS.json` with an approver's yes (K Kriyah, K Numbers, K ABC, K Shapes are on `claude/v2-all`).
-- Until one is approved, the path shows its stones closed with a little gold lock. Never a "Coming to 2.0" sign for a five-year-old.
-- "HOS QUESTION: which K and Grade 1 games go on the path first?"
-
-### 9. Rooms with something inside (audit 1)
-- Make a table in HANDOFF: each of the 45 "Coming to 2.0" tiles, and the 2.0 piece already built for it, if any (search `claude/v2-all`: `docs/v2-all/pieces/`).
-- Write one line per candidate: "HOS QUESTION: put <piece> behind <door / tile>?"
-- Wire the door for each so that adding a yes to `LESSONS.json` is all it takes; add nothing without a yes.
-- Hide the tiles that will not come soon, so each hall shows fewer, real things. A hall with nothing real in it shows its painted room with one line in the room's own style ("Opening soon"), never a grid of empty tiles.
-
-### 10. Phone fixes (audit 9)
-- The round arrows appear only when he stands at the doors. They are hidden during the sign-in, the walk and inside a hall (a `road.ready()` signal, or a class on the body).
-- On the close door view, the greeting shrinks to one line and the money badge moves to the corner, so the palace top shows.
-
-### 11. No-3D that still looks royal (audit 10)
-The flat version uses the painted palace front as its picture, with the five doors as painted door buttons standing on it (the hall pictures already in the library), and the keypad as gold coins on the painting. Use kit buttons only.
-
-### 12. Easier to change (audit 12)
-Split `road.js` into a few modules that each do one thing:
-- `royal/gate.js`: the palace front, doors and names;
-- `royal/walkers.js`: Ari, the grown-ups, the parents;
-- `royal/signin.js`: the coins and the sign-in;
-- `royal/garden.js`: lawns, trees, fountains;
-- `royal/road.js`: the camera and the moments.
-
-Also:
-- Move the hand-measured pixel numbers (`GM`, `FRIEZE`, `FZ`, the sparkle points) into one `royal/gate.json`, and write in it which picture they were measured on.
-- Move the made-up preview school out of `index.html` into `demo.js`.
-- Change nothing a boy sees in this job. Film before and after: they must match frame for frame.
-
-### 13. Safety and speed checks (audit 13, 14)
-- Read the 1.0 server's sign-in (`src/`, the kiosk and code sign-in): does it slow down or block repeated wrong codes? If not, write a 1.0 fix in its own pull request plan (`docs/world-home/patch-1.0-signin-limit.md`), not in 2.0.
-- Add `?fps=1` to the 2.0 preview: a small frame-time meter in the corner, so the HoS or a teacher can read the real speed on a school Chromebook. Write how in HANDOFF.
-
-### 14. Show it
-- Publish a private look page: before and after for every job, at both sizes, plus a short film strip of a full morning (sign-in, the Morning Door, into the lesson, back out, a second sign-in).
-- Write the link at the top of HANDOFF, and tell the HoS in a few plain lines what changed and his HOS QUESTIONs.
-
-## Rules that always hold
-- **Art:** search the catalog first. New art goes into `art/` with its original, its webp and a catalog row, in the same commit. Picture rules: boys and men only (the parents' couple is the one allowed exception), modest, no text inside pictures.
-- **Buttons:** only the kit's. One gold button per screen. No money on staff screens. No real student data.
-- **Movement:** calm, with geschmack. Nothing silly: no hops, sprints or slides.
-- Never go around a test.
-- **Save credits:** read only the lines you need; small pictures for your own look.
-
-## HANDOFF
-- (empty: the first session writes here)
+## HANDOFF (one block per lane; write your branch, what is done, the exact next step)
+- Lane 1:
+- Lane 2:
+- Lane 3:
+- Lane 4:
+- Lane 5:

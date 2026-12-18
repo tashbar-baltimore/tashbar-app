@@ -72,3 +72,13 @@
 - On the HoS: which first lessons and games go behind the doors (1); whether today's lesson gets its gold Start back on the screen (2); what the K–1 path holds (4).
 - On pictures: a sign-in painting of the same palace (5), or no painting at all (see the prompt); lawn and floor pictures (8).
 - On nobody: 3, 6, 7, 9, 10, 11, 12.
+
+## The HoS's decisions (2026-12-18)
+- **1, empty rooms:** not a problem. The core curriculum comes first; each room is moved over from 1.0 one at a time, with its own thought. Nobody uses 2.0 yet.
+- **2, today's lesson:** yes. The Morning Door, and inside My Learning a "Start here": the work his teacher assigned (core, electives, vocational) lit up, and he chooses which to do first.
+- **3, the full walk:** keep it for boys, every time ("he's walking into his own decision to go to school ... He's making choices"). Staff get in fast.
+- **4, K–1:** yes. A new castle with a Kindergarten and Grade 1 face, and the garden path.
+- **5, two palaces:** intended. The front gate first, then the real palace.
+- **6–14:** fix all of them. The learning places should be gardens, borrowing from the Kriyah Kingdom art.
+- **Locks on doors:** not now; decide later if boys take advantage.
+- The work is split into five lanes for several builders: `PROMPT-ROYAL-ROAD-NEXT.md`.
