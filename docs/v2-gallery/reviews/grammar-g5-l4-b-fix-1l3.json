@@ -1,0 +1,33 @@
+{
+ "batch": "GRAM-G5-L4-B-FIX",
+ "reviewer": "1L3 (session_01GJ5WbCAfRFnz2BixMvLqgp, built none of grammar)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Fresh read of every item in grammar g5-42 (warm-up, teach, together, the three practice levels, big step, oops, mixed review, check) against its rule, with the two-right test on every pick and every build order using the alt list. The 4 -self builds now take both orders (We fixed it ourselves. / We ourselves fixed it.; the same for found, made, solved). tworight 0 fails 0 warnings (13 builds, 2 sorts); G2ONLY grammar/g5-42 FAILS 0 OKS 2 (1366 and 390 with misses).",
+ "lessons": {
+  "grammar/g5-42": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "REV3's must-fix is fixed: each of the 4 -self builds lists the 'We ourselves ...' / 'They themselves ...' order in alt.",
+    "Every owner pick says how many own it (One, Three, Six, All), so boy's and boys' never both fit.",
+    "Nothing else found."
+   ]
+  }
+ }
+}
