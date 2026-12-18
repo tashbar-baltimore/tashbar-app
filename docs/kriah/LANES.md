@@ -45,4 +45,4 @@ CLEAR-3: session_01MRZDZJPMLQC25PrMt4hAFQ, 14:24 UTC (LESSON 1, the first minute
 CLEAR-4: session_01T4M7XpALF4RFgd8eCsqptm, 14:22 UTC (THE FIRST WEEK)
 CLEAR-5: session_016N866tUedXmMEZ8GkJAmkU, 14:22 UTC (ONE LOOK, the art)
 CLEAR-6: session_01T4M7XohLYB1uhfqGnpszgu, 14:22 UTC (THE GUARD AND THE LOOK)
-CLEAR-CURRIC: session_01GJ5Wb9GDwgN81ChVTZZDy1, 14:23 UTC (all 6 seats taken; prompt step 2: curriculum where thin: weak items in CHECK.md / LESSONS-LOOK, next COURSE-PLAN piece; not Chumash, which waits on a printed page)
+CLEAR-CURRIC: session_01GJ5Wb9GDwgN81ChVTZZDy1, 14:30 UTC: 444791f real words for Nun (גָּנָב, נָדָב) and Tzadik (צָב), CHECK #15 closed; next: other CLEAR seats' open items. HANDOFF CLEAR-CURRIC.
