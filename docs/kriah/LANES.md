@@ -42,3 +42,4 @@ of the prompt, take the first of these with no session in "Taken by", in this or
 CLEAR-1: session_01MRZDZKx58J3oEfVtFaoZaV, 14:22 UTC (THE COURTYARD, Chromebook)
 CLEAR-2: session_016N866tFFisnfQMD6NS7rgv, 14:22 UTC (THE COURTYARD, phone)
 CLEAR-3: session_01MRZDZJPMLQC25PrMt4hAFQ, 14:24 UTC (LESSON 1, the first minute)
+CLEAR-4: session_01T4M7XpALF4RFgd8eCsqptm, 14:22 UTC (THE FIRST WEEK)
