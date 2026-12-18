@@ -16,7 +16,7 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-math/dec7 | MATH.OPS.L07.02 |
 | g7-math/dec8 | MATH.NUM.L08.04 |
 
-## Snowline (seat 1G): 15
+## Snowline (seat 1G): 20
 
 | Lesson | Skill code |
 |---|---|
@@ -27,6 +27,7 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-words/ws13 | WS.G6.U13 |
 | g6-words/ws14 | WS.G6.U14 |
 | g6-words/ws15 | WS.G6.U15 |
+| g6-words/ws16 | WS.G6.U16 |
 | g6-words/ws2 | WS.G6.U02 |
 | g6-words/ws3 | WS.G6.U03 |
 | g6-words/ws4 | WS.G6.U04 |
@@ -35,16 +36,31 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-words/ws7 | WS.G6.U07 |
 | g6-words/ws8 | WS.G6.U08 |
 | g6-words/ws9 | WS.G6.U09 |
+| g7-words/ws1 | WS.G7.U01 |
+| g7-words/ws2 | WS.G7.U02 |
+| g7-words/ws3 | WS.G7.U03 |
+| g7-words/ws4 | WS.G7.U04 |
 
-## The Switch Yard (seat 3G): 84
+## The Case Files (seat 3G2): 11
 
 | Lesson | Skill code |
 |---|---|
-| grammar/g3-39 | GRAM.L03.29 |
-| grammar/g3-40 | GRAM.L03.30 |
-| grammar/g3-42 | GRAM.L03.31 |
-| grammar/g3-44 | GRAM.L03.32 |
-| grammar/g3-46 | GRAM.L03.33 |
+| grammar/g3-41 | MECH.L03.11 |
+| grammar/g3-43 | MECH.L03.12 |
+| grammar/g3-45 | MECH.L03.13 |
+| grammar/g3-48 | MECH.L03.14 |
+| grammar/g5-36 | MECH.L05.06 |
+| grammar/g5-40 | MECH.L05.07 |
+| grammar/g5-42 | MECH.L05.08 |
+| grammar/g6-36 | MECH.L06.02 |
+| grammar/g6-37 | MECH.L06.03 |
+| grammar/g6-38 | MECH.L06.04 |
+| grammar/g6-39 | MECH.L06.05 |
+
+## The Switch Yard (seat 3G): 81
+
+| Lesson | Skill code |
+|---|---|
 | grammar/g3-47 | GRAM.L03.34 |
 | grammar/g3-50 | GRAM.L03.36 |
 | grammar/g3-51 | GRAM.L03.37 |
@@ -86,6 +102,8 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g5-38 | GRAM.L05.32 |
 | grammar/g5-39 | GRAM.L05.33 |
 | grammar/g5-4 | GRAM.L05.04 |
+| grammar/g5-41 | GRAM.L05.34 |
+| grammar/g5-43 | GRAM.L05.35 |
 | grammar/g5-6 | GRAM.L05.05 |
 | grammar/g5-7 | GRAM.L05.06 |
 | grammar/g5-9 | GRAM.L05.07 |
@@ -124,17 +142,3 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g6-7 | GRAM.L06.07 |
 | grammar/g6-8 | GRAM.L06.08 |
 | grammar/g6-9 | GRAM.L06.09 |
-
-## The Case Files (seat 3G2): 9
-
-| Lesson | Skill code |
-|---|---|
-| grammar/g3-41 | MECH.L03.11 |
-| grammar/g3-43 | MECH.L03.12 |
-| grammar/g3-45 | MECH.L03.13 |
-| grammar/g3-48 | MECH.L03.14 |
-| grammar/g5-36 | MECH.L05.06 |
-| grammar/g6-36 | MECH.L06.02 |
-| grammar/g6-37 | MECH.L06.03 |
-| grammar/g6-38 | MECH.L06.04 |
-| grammar/g6-39 | MECH.L06.05 |

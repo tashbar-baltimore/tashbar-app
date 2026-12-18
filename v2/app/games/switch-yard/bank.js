@@ -1659,6 +1659,117 @@ var SW_NEW = {
     ["Dov lost a mitten. Avi found a hat.", "Two ideas", "All different: Dov lost a mitten, and Avi found a hat."],
     ["The sun came out. The snowman melted.", "Two ideas", "All different: the sun came out, and the snowman melted."]
   ],
+  JV3: [   /* GRAM.L03.29 one doer, many actions (grammar/g3-39): two actions join with and; three take commas and and before the last; the verbs match in time. A card breaks at most one rule; no doer said twice, no two doers. */
+    ["Eli ran and looked.", "Joined right", "One doer, two actions: join them with and."],
+    ["Dov looked, sniffed, and smiled.", "Joined right", "One doer, three actions: commas between, and before the last."],
+    ["Chaim opened the box and gasped.", "Joined right", "One doer, two actions: join them with and."],
+    ["Avi searched, peeked, and waited.", "Joined right", "One doer, three actions: commas between, and before the last."],
+    ["Shmuli found the crumbs and laughed.", "Joined right", "One doer, two actions: join them with and."],
+    ["Zeidy baked, cooled, and frosted the cupcakes.", "Joined right", "One doer, three actions: commas between, and before the last."],
+    ["The dog sniffed and barked.", "Joined right", "One doer, two actions: join them with and."],
+    ["Eli looked sniffed and smiled.", "Needs commas", "Three actions need commas: looked, sniffed, and smiled."],
+    ["Dov peeked searched and frowned.", "Needs commas", "Three actions need commas: peeked, searched, and frowned."],
+    ["Chaim jumped clapped and cheered.", "Needs commas", "Three actions need commas: jumped, clapped, and cheered."],
+    ["Avi washed dried and stacked the plates.", "Needs commas", "Three actions need commas: washed, dried, and stacked."],
+    ["Zeidy mixed baked and frosted the cake.", "Needs commas", "Three actions need commas: mixed, baked, and frosted."],
+    ["Shmuli hunted waited and listened.", "Needs commas", "Three actions need commas: hunted, waited, and listened."],
+    ["The dog ran barked and wagged its tail.", "Needs commas", "Three actions need commas: ran, barked, and wagged."],
+    ["Eli looked, sniffs, and smiled.", "Time mix-up", "Sniffs is now. Looked and smiled are past: sniffed."],
+    ["Dov ran and looks.", "Time mix-up", "Looks is now. Ran is past: looked."],
+    ["Chaim opened the box and gasps.", "Time mix-up", "Gasps is now. Opened is past: gasped."],
+    ["Avi searched, peeked, and waits.", "Time mix-up", "Waits is now. Searched and peeked are past: waited."],
+    ["Zeidy bakes, cooled, and frosted the cupcakes.", "Time mix-up", "Bakes is now. Cooled and frosted are past: baked."],
+    ["Shmuli found the crumbs and laughs.", "Time mix-up", "Laughs is now. Found is past: laughed."],
+    ["The dog sniffed, barks, and wagged its tail.", "Time mix-up", "Barks is now. Sniffed and wagged are past: barked."]
+  ],
+  LK3: [   /* GRAM.L03.30 linking verbs (grammar/g3-40): only is, am, are, was, were; a describing or naming word after, never -ing or a where-phrase; a past cue (Yesterday, Last night, Last week) decides was or were, and is or are is never beside a past cue as right. No you, no pronouns but I. */
+    ["Robo-Hop _ shiny.", "is", "One robot, now: is.", "are"],
+    ["The robots _ shiny.", "are", "More than one robot, now: are.", "is"],
+    ["I _ happy.", "am", "With I, now: am.", "is"],
+    ["Yesterday Robo-Hop _ muddy.", "was", "Yesterday is before. One robot: was.", "is"],
+    ["Yesterday the boys _ tired.", "were", "Yesterday is before. More than one: were.", "are"],
+    ["Last night I _ sleepy.", "was", "Last night is before. With I: was.", "am"],
+    ["Eli and Dov _ proud.", "are", "Eli and Dov: more than one. Are.", "is"],
+    ["Last week the rabbit _ lost.", "was", "Before, one rabbit: was.", "were"],
+    ["The ears _ long.", "are", "More than one ear, now: are.", "is"],
+    ["Yesterday the wheels _ squeaky.", "were", "Before, more than one wheel: were.", "was"],
+    ["I _ the winner.", "am", "With I, now: am.", "are"],
+    ["Abba _ busy.", "is", "One person, now: is.", "am"],
+    ["Last night the lights _ bright.", "were", "Before, more than one: were.", "are"],
+    ["Yesterday I _ the helper.", "was", "Before, with I: was.", "were"],
+    ["The batteries _ new.", "are", "More than one battery, now: are.", "is"],
+    ["Zeidy _ kind.", "is", "One person, now: is.", "are"],
+    ["Yesterday the box _ empty.", "was", "Before, one box: was.", "were"],
+    ["Chaim and Avi _ friends.", "are", "Chaim and Avi: more than one. Are.", "is"],
+    ["Last week the boys _ sick.", "were", "Before, more than one: were.", "was"],
+    ["Robo-Hop _ fast.", "is", "One robot, now: is.", "am"]
+  ],
+  CN3: [   /* GRAM.L03.31 contractions with not (grammar/g3-42): the wrong lever is a missing or misplaced apostrophe or a verb that does not fit the doer; never the two words beside their contraction; can't from cannot; won't never beside will not; no ain't. */
+    ["Dov _ find his badge.", "can't", "Cannot: the ' takes the place of no. can't.", "cant"],
+    ["Eli _ see it anywhere.", "didn't", "Did not: the ' goes where the o was. didn't.", "did'nt"],
+    ["The badge _ in his bag.", "isn't", "Is not: the ' goes where the o was. isn't.", "is'nt"],
+    ["The boys _ know where it is.", "don't", "The boys: more than one. Do not: don't.", "doesn't"],
+    ["Chaim _ home yesterday.", "wasn't", "Was not: the ' goes where the o was. wasn't.", "wasnt"],
+    ["The pockets _ empty.", "aren't", "Are not: the ' goes where the o was. aren't.", "are'nt"],
+    ["Avi _ give up.", "won't", "Will not changes: won't.", "wo'nt"],
+    ["Abba _ have the coin.", "doesn't", "Abba: one. Does not: doesn't.", "don't"],
+    ["The boys _ late.", "weren't", "The boys: more than one. Were not: weren't.", "wasn't"],
+    ["Shmuli _ in the yard yesterday.", "wasn't", "Shmuli: one. Was not: wasn't.", "weren't"],
+    ["The badge _ fall far.", "didn't", "Did not: the ' goes where the o was. didn't.", "didnt"],
+    ["Zeidy _ seen it.", "hasn't", "Has not: the ' goes where the o was. hasn't.", "has'nt"],
+    ["The boys _ found it yet.", "haven't", "The boys: more than one. Have not: haven't.", "hasn't"],
+    ["Dov _ reach the shelf.", "can't", "Cannot: the ' takes the place of no. can't.", "ca'nt"],
+    ["The door _ open.", "isn't", "Is not: the ' goes where the o was. isn't.", "isnt"],
+    ["Eli _ want to leave.", "doesn't", "Does not: the ' goes where the o was. doesn't.", "does'nt"],
+    ["The boys _ stop looking.", "won't", "Will not changes: won't.", "wo'nt"],
+    ["The badges _ shiny.", "aren't", "The badges: more than one. Are not: aren't.", "isn't"],
+    ["The box _ heavy.", "wasn't", "Was not: the ' goes where the o was. wasn't.", "wasnt"],
+    ["The boys _ need help.", "don't", "Do not: the ' goes where the o was. don't.", "do'nt"]
+  ],
+  HV3: [   /* GRAM.L03.32 helping verbs (grammar/g3-44): only is, are, was, were, has, have, had, will, each with a main verb right after; no not between, no questions, no can or should. The wrong lever is the main verb or a word of the doer. */
+    ["Eli is running to the gate.", "is", "Is helps running. Running shows the action.", "running"],
+    ["Pita has eaten the card.", "has", "Has helps eaten. Eaten shows the action.", "eaten"],
+    ["The boys were digging in the yard.", "were", "Were helps digging. Digging shows the action.", "boys"],
+    ["Avi will find the clue.", "will", "Will helps find. Find shows the action.", "Avi"],
+    ["Dov had hidden the map.", "had", "Had helps hidden. Hidden shows the action.", "hidden"],
+    ["The dogs are sniffing the grass.", "are", "Are helps sniffing. Sniffing shows the action.", "dogs"],
+    ["Chaim was reading the note.", "was", "Was helps reading. Reading shows the action.", "reading"],
+    ["The boys have solved the riddle.", "have", "Have helps solved. Solved shows the action.", "solved"],
+    ["Shmuli is climbing the tree.", "is", "Is helps climbing. Climbing shows the action.", "Shmuli"],
+    ["Zeidy will open the box.", "will", "Will helps open. Open shows the action.", "open"],
+    ["Eli has found a coin.", "has", "Has helps found. Found shows the action.", "coin"],
+    ["The boys were laughing at the joke.", "were", "Were helps laughing. Laughing shows the action.", "laughing"],
+    ["Avi had packed the bag.", "had", "Had helps packed. Packed shows the action.", "Avi"],
+    ["Dov is drawing a map.", "is", "Is helps drawing. Drawing shows the action.", "drawing"],
+    ["The friends will meet at noon.", "will", "Will helps meet. Meet shows the action.", "friends"],
+    ["Chaim has opened the gate.", "has", "Has helps opened. Opened shows the action.", "Chaim"],
+    ["The boys are searching the shed.", "are", "Are helps searching. Searching shows the action.", "searching"],
+    ["Shmuli was sweeping the porch.", "was", "Was helps sweeping. Sweeping shows the action.", "Shmuli"],
+    ["Eli and Dov have finished the hunt.", "have", "Have helps finished. Finished shows the action.", "finished"],
+    ["The puppy is chewing a stick.", "is", "Is helps chewing. Chewing shows the action.", "puppy"]
+  ],
+  CX3: [   /* GRAM.L03.33 complex sentences (grammar/g3-46): because, when, if, after, before (no so, since); and, but, or for compound; the leaning part first or last; every line written right; no I, you, he or him. Pairs share their words. */
+    ["When the stairs creaked, Eli sat up.", "Complex", "When the stairs creaked cannot stand alone. Complex."],
+    ["Dov smiled because the cake was ready.", "Complex", "Because the cake was ready cannot stand alone. Complex."],
+    ["If it snows, the boys will sled.", "Complex", "If it snows cannot stand alone. Complex."],
+    ["After the rain stopped, the boys went out.", "Complex", "After the rain stopped cannot stand alone. Complex."],
+    ["Chaim washed his hands before the meal began.", "Complex", "Before the meal began cannot stand alone. Complex."],
+    ["The dog barked when the bell rang.", "Complex", "When the bell rang cannot stand alone. Complex."],
+    ["Because the room was dark, Avi lit a lamp.", "Complex", "Because the room was dark cannot stand alone. Complex."],
+    ["Shmuli will win if the team works hard.", "Complex", "If the team works hard cannot stand alone. Complex."],
+    ["Before the sun set, Zeidy fed the goats.", "Complex", "Before the sun set cannot stand alone. Complex."],
+    ["The boys cheered after the game ended.", "Complex", "After the game ended cannot stand alone. Complex."],
+    ["The stairs creaked, and Eli sat up.", "Compound", "Both parts can stand alone, joined with and. Compound."],
+    ["The cake was ready, and Dov smiled.", "Compound", "Both parts can stand alone, joined with and. Compound."],
+    ["It snowed, but the boys stayed inside.", "Compound", "Both parts can stand alone, joined with but. Compound."],
+    ["The rain stopped, and the boys went out.", "Compound", "Both parts can stand alone, joined with and. Compound."],
+    ["The room was dark, but Avi found the lamp.", "Compound", "Both parts can stand alone, joined with but. Compound."],
+    ["The bell rang, and the dog barked.", "Compound", "Both parts can stand alone, joined with and. Compound."],
+    ["Eli can read, or Dov can draw.", "Compound", "Both parts can stand alone, joined with or. Compound."],
+    ["The game ended, and the boys cheered.", "Compound", "Both parts can stand alone, joined with and. Compound."],
+    ["Zeidy fed the goats, and the sun set.", "Compound", "Both parts can stand alone, joined with and. Compound."],
+    ["The team played hard, but the score stayed close.", "Compound", "Both parts can stand alone, joined with but. Compound."]
+  ],
   IR3: [   /* GRAM.L03.35 irregular past verbs (grammar/g3-49): only its ten verbs (went, saw, ate, came, sat, ran, gave, took, made, wrote); every car has a past cue (Yesterday, Last night); the wrong lever is the -ed form or the present, never gone, eaten, seen, taken, given, written. */
     ["Yesterday Eli _ to the park.", "went", "Go changes in the past: went.", "goed"],
     ["Last night the boys _ to Zeidy.", "went", "Last night is the past. Go changes: went.", "go"],
@@ -2053,6 +2164,11 @@ var SW_LEVELS = [
   {id: "AG3", ch: "p5", op: "pick", skill: "GRAM.L03.25", name: "Match the Subject"},
   {id: "TF3", ch: "p5", op: "time", skill: "GRAM.L03.27", name: "Then, Now, Later"},
   {id: "WL3", ch: "p5", op: "pick", skill: "GRAM.L03.28", name: "Will and the Plain Verb"},
+  {id: "JV3", ch: "p5", op: "jv3", skill: "GRAM.L03.29", name: "Look, Sniff, Smile"},
+  {id: "LK3", ch: "p5", op: "pick", skill: "GRAM.L03.30", name: "Robo-Hop Is Shiny"},
+  {id: "CN3", ch: "p5", op: "pick", skill: "GRAM.L03.31", name: "Can't and Won't"},
+  {id: "HV3", ch: "p5", op: "find", skill: "GRAM.L03.32", name: "The Helper Verb"},
+  {id: "CX3", ch: "p5", op: "cxc", skill: "GRAM.L03.33", name: "Leaning Parts"},
   {id: "IR3", ch: "p5", op: "pick", skill: "GRAM.L03.35", name: "Went, Saw, Ate"},
   {id: "T3", ch: "p5", op: "time", skill: "LANG.GRAM.L04.06", name: "Walked,  Walk,  Will Walk", also: ["GRAM.L04.12", "GRAM.L05.22"]},
   {id: "T4", ch: "p5", op: "time", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 1"},
@@ -2080,7 +2196,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
 (function () {
   var NEW = SW_NEW;
   /* the tracks of each kind of line (1.0's GSW_TRACKS + the 2.0 Level 2 kinds) */
-  var TR = { ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], cmb: ["Two doers", "Two things", "Two ideas"], cf3: ["Command", "Fragment", "Statement"], prd: ["One predicate", "Two predicates", "No predicate"], smp: ["Simple", "Two joined", "Fragment"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
+  var TR = { jv3: ["Joined right", "Needs commas", "Time mix-up"], ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], cmb: ["Two doers", "Two things", "Two ideas"], cf3: ["Command", "Fragment", "Statement"], prd: ["One predicate", "Two predicates", "No predicate"], smp: ["Simple", "Two joined", "Fragment"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
     join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
@@ -2088,7 +2204,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
-  var COL = { 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', 'Two doers': '#2f6fd0', 'Two things': '#d9891f', 'Two ideas': '#7a5ad0', Simple: '#2f6fd0', 'One predicate': '#2f6fd0', 'Two predicates': '#e0662f', 'No predicate': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
+  var COL = { 'Joined right': '#2f9e57', 'Needs commas': '#d9891f', 'Time mix-up': '#7a5ad0', 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', 'Two doers': '#2f6fd0', 'Two things': '#d9891f', 'Two ideas': '#7a5ad0', Simple: '#2f6fd0', 'One predicate': '#2f6fd0', 'Two predicates': '#e0662f', 'No predicate': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
     'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', Correct: '#2f9e57', 'Run-on': '#d0451b', 'Linking verb': '#2f6fd0', 'Helping verb': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
@@ -2128,13 +2244,14 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     return w + ' ' + RULE[a] + '.';
   }
   /* what the car asks (1.0's TAG + the 2.0 kinds) */
-  var ASK = { ppt: 'A person, a place or a thing?', pos2: 'Noun or action word?', num: 'One or many?', pos3: 'Noun, action word or describing word?', time: 'When does it happen?',
+  var ASK = { jv3: 'Is it joined right?', ppt: 'A person, a place or a thing?', pos2: 'Noun or action word?', num: 'One or many?', pos3: 'Noun, action word or describing word?', time: 'When does it happen?',
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
     kind4: 'What kind of sentence is it?', ed4: "How do you add -ed?", hww: "How, when or where?", jn: "Which kind of car is it?", cmb: "How do the two sentences join?", cf3: "Command, fragment or statement?", prd: "How many predicates?", smp: "Which kind of sentence is it?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
+    jv3: ["Find the doer and every action.", "Three actions? Commas between, and before the last.", "Are all the actions in the same time? If not, it is a time mix-up."],
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
     pos2: ['Read the sentence. Find the lit word.', 'Does it name a person, an animal, a place or a thing? Noun.', 'Does it tell what someone or something does? Action word.'],
     num: ['Read the sentence. Find the lit word.', 'Is it just one? One.', 'More than one? Many. Look for -s or -es, or a special word like mice or feet.'],
@@ -2173,6 +2290,10 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
   var STEPS_LV = {
+    LK3: ['Find the doer: I, one, or more than one?', 'Now: am with I, is with one, are with more.', 'Before (yesterday, last night): was with one or I, were with more.'],
+    CN3: ['Say the two words: did not.', "The ' goes where the letters left: didn't.", "Will not is won't. Cannot is can't."],
+    HV3: ['Find the action word.', 'Is a word like is, has or will right before it?', 'That word is the helping verb.'],
+    CX3: ['Read both parts.', 'Can each part stand alone, joined with and, but or or? Compound.', 'Does one part start with because, when, if, after or before? Complex.'],
     EX3: ['Read the words in order.', 'Is or are before the noun, or a question word asking? It asks: ?', 'Is at the end, or What a ...? Strong feeling: !'],
     PD3: ['Find the subject: who or what.', 'The predicate starts right after it.', 'A helping word first, like can, will or is? Start there.'],
     PR3: ['Find who does it. One, or more than one?', 'One adds -s: Pita rolls. More than one adds nothing: the boys roll.', 'Ends in s, x, ch or sh? Add -es: washes, fixes.'],
@@ -2210,7 +2331,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     SS4: ['Find the verb first.', 'Ask: who or what did it? That is the complete subject.', 'Its main word is the simple subject, not a describing word.'],
     O12: ['Read the sentence. Does something belong to someone?', 'Yes? Add the owner\'s mark: Eli\'s hat.', 'Just more than one? No mark: two cakes.']
   };
-  var ASK_LV = { EX3: "Which end mark fits?", PD3: "Which word starts the predicate?", PR3: "Which verb fits?", AG3: "Which verb fits?", WL3: "Which verb fits?", IR3: "Which verb fits?", SN3: "Which word fits?", PS3: "Which word fits?", PP3: "Which owner word fits?", VB3: "Which word is the verb?", AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
+  var ASK_LV = { LK3: "Which verb fits?", CN3: "Which word fits?", HV3: "Which word is the helping verb?", EX3: "Which end mark fits?", PD3: "Which word starts the predicate?", PR3: "Which verb fits?", AG3: "Which verb fits?", WL3: "Which verb fits?", IR3: "Which verb fits?", SN3: "Which word fits?", PS3: "Which word fits?", PP3: "Which owner word fits?", VB3: "Which word is the verb?", AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
 
   var L = SW_LEVELS, C = SW_CHAPTERS, BY = {};
   L.forEach(function (l, n) { l.n = n; l.items = (OLD[l.id] || NEW[l.id]); l.count = l.items.length; l.kind = l.id.charAt(0) === 'J' && l.ch === 'p4' && l.op !== 'pos4' ? 'J' : l.op; BY[l.id] = l; });
