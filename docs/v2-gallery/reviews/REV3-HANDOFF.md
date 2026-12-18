@@ -111,3 +111,4 @@
 - 04:59 UTC: SNOW-SLOPES-2 PASS (snow-slopes-2-rev3.json). Next: oldest open queue row I did not build.
 - 05:21 UTC: YARD-CS4 PASS (yard-cs4-rev3.json). My own batch MATH-L8-A (seat 2L2) waits for review; never review it.
 - 05:28 UTC: SNOW-GDIR-2 PASS, Snowline all 10 at 4, Done (snow-gdir-2-rev3.json). Play script for Snowline tricks and a miss: scratchpad snowtricks.js (not kept).
+- 2026-12-18 13:50 UTC (session_018i8rBvUyK3ggNF77eCW9yY): WS-G6-B PASS (`ws-g6-b-rev3.json`, 0 wrong, 4 notes); YARD-CRATE PASS (`yard-crate-rev3.json`, 2 notes). Queue then had no open review for REV3 (MATH-L8-B taken; GAME6-1-FIX2 is REV4's re-score). This session also owns 3G (Switch Yard: SW-12 waits) and 3L (grammar: GRAM-G3-R-FIX2 waits).
