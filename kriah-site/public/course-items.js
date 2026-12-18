@@ -675,7 +675,7 @@ const ITEMS = {
     {"show":"נָהָם","say":"naw-hawm","kind":"made"}
   ],
   youdo: [
-    {"show":"כָּנָז","say":"kaw-nawz","kind":"made"},
+    {"show":"גָּנָב","say":"gaw-nawv","kind":"real","mean":"a thief"},
     {"show":"נ","say":"Nun","kind":"name"},
     {"show":"נ   ג","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
     {"show":"כָּ  חָ  נָ","say":"kaw chaw naw","kind":"row"},
@@ -685,7 +685,7 @@ const ITEMS = {
     {"show":"נָ  הָ  טָ","say":"naw haw taw","kind":"row"}
   ],
   check: [
-    {"show":"כָּנָח","say":"kaw-nawch","kind":"made"},
+    {"show":"נָדָב","say":"Naw-dawv","kind":"real","mean":"Nadav, a son of Aharon"},
     {"show":"יָנָב","say":"yaw-nawv","kind":"made"},
     {"show":"נָמָז","say":"naw-mawz","kind":"made"},
     {"show":"ג   נ","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
@@ -962,7 +962,7 @@ const ITEMS = {
     {"show": "גָּצָב", "say": "gaw-tzawv", "kind": "made"}
   ],
   youdo: [
-    {"show":"נָצָס","say":"naw-tzaws","kind":"made"},
+    {"show":"צָב","say":"tzawv","kind":"real","mean":"a turtle"},
     {"show":"צ","say":"Tzadik","kind":"name"},
     {"show":"צ   ע","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"},
     {"show":"צָ  אָ  דָּ","say":"tzaw aw daw","kind":"row"},
