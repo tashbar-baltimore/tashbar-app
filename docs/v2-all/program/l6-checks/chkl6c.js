@@ -7,7 +7,7 @@ const APP = path.join(__dirname, '../../../../v2/app');
 let PG = '';
 const N = +process.env.N || 300;
 let items = 0, bad = [], hand = {};
-const strip = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+const strip = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ').trim().replace(/\? ([%/])/g, '?$1').replace(/\/ \?/g, '/?');
 const fail = (it, msg) => { if (bad.length < 60) bad.push(PG + ': ' + msg + ' | ' + strip(it.say) + ' | ' + strip(it.show || '').slice(0, 140)); };
 const near = (a, b) => Math.abs(a - b) < 1e-6;
 function load() {
@@ -25,7 +25,7 @@ const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const rat = s => { const m = String(s).match(/^(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)$/); return m ? +m[1] / +m[2] : NaN; };
 const num = s => +String(s).replace(/[$,%]/g, '').replace('−', '-');
 /* arithmetic as written on the screen: a op b (op × ÷ + −), powers written ², ³ */
-const calc = e => { e = e.replace(/(\d+)²/g, '($1*$1)').replace(/(\d+)³/g, '($1*$1*$1)').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+const calc = e => { e = e.replace(/(\d+)\/(\d+)/g, '($1/$2)').replace(/(\d+)²/g, '($1*$1)').replace(/(\d+)³/g, '($1*$1*$1)').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
   if (!/^[\d.()+\-*/ ]+$/.test(e)) return NaN; return Function('return (' + e + ')')(); };
 /* the rows of a table drawn on the screen: [[name, cells...], ...] */
 const rows = h => [...String(h).matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map(c => strip(c[1])));
@@ -83,6 +83,27 @@ function checkItem(it) {
     if ((q = show.match(/A box of (\d+): \$([\d.]+)/)) && /what does 1 cost/.test(say)) return key(q[2] / q[1]);
     return fail(it, 'recipe step not read');
   }
+  /* fdp7 ------------------------------------------------------------------------------------ */
+  const val = o => { o = String(o).replace(/^[A-Za-z]+: /, ''); let q; if ((q = o.match(/^(\d+)\/(\d+)$/))) return 100 * q[1] / q[2]; if ((q = o.match(/^([\d.]+)%$/))) return +q[1]; if (/^\d*\.\d+$/.test(o)) return 100 * o; return NaN; };
+  if (/^What (percent|decimal) is shaded\?$/.test(say)) { const p = (it.show.match(/fill="#e8a33a"/g) || []).length; if (!new RegExp(', ' + p + ' shaded').test(it.show)) fail(it, 'grid label');
+    return key(/percent/.test(say) ? p : p / 100); }
+  if ((m = show.match(/^(\d+)\/(\d+) = \?%$/))) return key(100 * m[1] / m[2]);
+  if ((m = show.match(/^(\d*\.\d+) = \?%$/))) return key(Math.round(m[1] * 1e6) / 1e4);
+  if ((m = show.match(/^(\d+)% = \?$/))) return key(m[1] / 100);
+  if ((m = show.match(/^(\d+)% = \?\/(\d+)$/))) { const t = m[1] * m[2] / 100; if (t % 1 || gcd(t, +m[2]) !== 1) fail(it, 'not one simplest top'); return key(t); }
+  if ((m = show.match(/^(\d+)% = (\d+)\/\?$/))) { const b = 100 * m[2] / m[1]; if (b % 1 || gcd(+m[2], b) !== 1) fail(it, 'not one simplest bottom'); return key(b); }
+  if ((m = show.match(/^(\d+)\/(\d+) = \?\/100$/))) return key(100 * m[1] / m[2]);
+  if ((m = show.match(/^(\d+)\/(\d+) = \?$/))) return key(m[1] / m[2]);
+  if (say === 'Which percent is equal?' && (m = show.match(/^(\d*\.\d+)$/))) return one(it, it.opts.map(o => near(val(o), 100 * m[1])), 'equal percent');
+  if (/^(Which is the (biggest|smallest)\?|Who gave the biggest part\?|Step 5: who gave the biggest part\?)$/.test(say)) {
+    const vs = show.split(' ').map(val); if (vs.some(isNaN)) return fail(it, 'values not read'); const want = /smallest/.test(say) ? Math.min(...vs) : Math.max(...vs);
+    if (vs.filter(v => near(v, want)).length !== 1) fail(it, 'two the same at the top');
+    it.opts.forEach(o => { if (!vs.some(v => near(v, val(o)))) fail(it, 'choice not on the screen ' + o); });
+    return one(it, it.opts.map(o => near(val(o), want)), 'order');
+  }
+  if ((m = show.match(/^(?:Maaser is (1)\/(10) of the money you earn|Chazal say: give at most (1)\/(5) of your money to tzedakah)\.$/))) { const t = +(m[1] || m[3]), b = +(m[2] || m[4]);
+    return key(/percent/.test(say) ? 100 * t / b : t / b); }
+  if ((m = show.match(/^(\d+)n = (\d+)$/))) return key(m[2] / m[1]);
   /* shared: arithmetic, equations, GCF, a rule ------------------------------------------------ */
   if ((m = show.match(/^Rule: times (\d+)\. x = (\d+), y = \?$/)) || ((m = show.match(/^x = (\d+), y = \?$/)) && (m.r = say.match(/times (\d+)/)))) { if (m.r) return key(m.r[1] * m[1]); return key(m[1] * m[2]); }
   if ((m = show.match(/^n \+ (\d+) = (\d+)$/))) return key(m[2] - m[1]);
