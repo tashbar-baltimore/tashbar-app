@@ -376,7 +376,7 @@ const DOORS={
  canteen:{n:'Canteen',i:'🥪',sel:'[data-cno]',ov:'#cn-shop',go:()=>hidden({'data-cno':'open'})},
  store:{n:'Store',i:'🛍️',sel:'[data-st],[data-gmnav="money"],[data-gmnav="store"],[data-gm="pfshop"],[data-gm="mstory"],.mm-c',ov:'#tlstore',go:()=>{ if(typeof window.tlStore==='function') window.tlStore(); else hidden({'data-st':'open','data-t':'fun'}); }},
  arena:{n:'Chavrusa duels',i:'⚔️',sel:'[data-aropen],[data-ar]',ov:'#ar-ov,#shk-arena',go:()=>{ if(window.SHK) SHK.go('arena'); }},
- games:{n:'Mistake Detective',i:'🕵️',sel:'[data-mdopen],[data-md],[data-kk],[data-hp="jokes"],[data-gmnav="games"]',ov:'#mdx,#shk-kq,#tgov',go:()=>hidden({'data-mdopen':'1'})},
+ games:{n:'Mistake Detective',i:'🕵️',sel:'[data-mdopen],[data-md],[data-kk],[data-hp="jokes"],[data-gmnav="games"]',ov:'#mdx,#shk-kq',go:()=>hidden({'data-mdopen':'1'})},
  blockbuilders:{n:'Block Builders',i:'🧱',sel:'[data-cy="bb"]',ov:'#shk-bb',go:()=>{ if(window.SHK) SHK.go('blockbuilders'); }},
  chumashlab:{n:'Chumash Lab',i:'🧪',sel:'[data-cy="clab"]',ov:'#shk-clab',go:()=>{ if(window.SHK) SHK.go('chumashlab'); }},
  library:{n:'My Library',i:'📚',sel:'[data-bl-open]',ov:'#bl-ov,#shk-library,#shk-student-reader',go:()=>{ if(window.SHK) SHK.go('library'); }},

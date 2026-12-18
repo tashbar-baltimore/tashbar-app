@@ -39,7 +39,7 @@ async function place(p){
 async function openDoors(p){
   await p.waitForSelector('.kkdoor', {timeout:25000}); if(!await p.$('.kkshut')) return;
   await p.click('.kktop [data-door=grownups]', {force:true}); await p.click('[data-go=opendoors]');
-  await p.waitForSelector('.kkdoor', {timeout:25000}); await p.waitForTimeout(300);
+  await p.waitForSelector('.kkdoor', {timeout:25000}); await p.waitForTimeout(2600);   // the courtyard opens again and the camera flies in (a side door is off the screen until it lands)
 }
 // the Warm-up Garden from the courtyard, the way a boy goes: the garden door, then a game's plaque (catch, build, pegs, listen)
 async function garden(p, g){

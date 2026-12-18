@@ -34,7 +34,7 @@ node kriah-site/tests/check-voice.js      # every spoken line on VOICE-LINES, no
 node kriah-site/tests/spine.test.js && SIM_SWEEP=1 node kriah-site/tests/sim-system.js   # the one record, placement, made-up boys
 node kriah-site/tests/play-system.js && node kriah-site/tests/play-start.js && node kriah-site/tests/play-local.js
 FROM=0 TO=66 node kriah-site/tests/play-lessons.js   # all 67 lessons at 390 and 1366 (slow; use FROM/TO)
-node kriah-site/tests/play-room.js && node kriah-site/tests/play-nolabel.js   # rooms, lights, GLORY; no label on a picture (BASE=<pre-live link> plays it there)
+node kriah-site/tests/play-room.js && node kriah-site/tests/play-secret.js && node kriah-site/tests/play-nolabel.js   # rooms, lights, GLORY, a finished land's secret place; no label on a picture (BASE=<pre-live link> plays it there)
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
    (also tests/rules.test.js, tests/storage.test.js; needs Java and www.gstatic.com allowed)
 ```
@@ -48,7 +48,6 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   sign-up agreement; please play the pre-live link (`docs/kriah/PRELIVE-TEST.md`).
 
 ## Seats
-
 ### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)
 ### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
 - system.js: a miss is re-asked later with another item (`againItem`); hole = 2 misses; 2 holes end it; nothing right in 3 cards ends
@@ -73,7 +72,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Done: `tests/play-week.js` (3 boys x 7 days at 390, story to OUT/week.md); Moshe green. Fixed W1 (a "just starting" boy's page)
   and W2 (SOLID: the run since the last slip, 3+ on 2+ days). `tests/play-chromebook.js` (4x CPU) first cut.
 - 06:00 all 3 boys green. Dovid: test boy now reads only letters+Kometz (PLACE's lone hole was right). Yosef: FOR SPINE (system.js
-  today()) and HEART (greet) fixed in place: 'then back to' names his lesson now; a repair day greets with the repaired skill. Next: play-chromebook.
+  today()) and HEART (greet) fixed in place: 'then back to' names his lesson now; a repair day greets with the repaired skill.
+- 05:55 play-chromebook (4x CPU): door to room 3.1 s, to first card 4.4 s (goal 3): left is the 2 s door walk + Start 1 s (1218-12's). Today's room pictures now load in the courtyard (room.js `prewarm`, gate.js court3 at 2.5 s). FOR ROOMS-STAGE: fit() fixed for a zoomed card (play-room green). REVIEW 05:56: 832841b (1218-12) and 79a941b (1218-4) read: right.
 
 - REVIEW (session_01RHWB487gdhCwa1dvhX5zEe) FOR WEEK: 870a4a8 read and right, except push() counted all of the day's reads, not the
   run of right reads its comment names: 2 slips + 3 rights the same day stayed 'slipping'. Fixed to count the run (smallest change).
@@ -85,12 +85,12 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - REVIEW 738c4e8 (session_01RHWB45): right; every old line is in a new file (only name->hisName changed); no top-level name twice, none a window property.
 
 - 03:38 UTC: the pre-live link runs the split (b0e60d8): every screen's code there, sign-up opens, 0 errors at 390 and 1366.
-### SPINE (course.js, system.js, course parts of app.js and quest.js)
-- Done: the one record, placement, daily order, gates, repair, one ladder, the Chumash Hall (67 lessons, 10 lands).
-- Next: a dotted letter with a said Sheva (דִּבְּרוּ) needs the sheva2 line widened first. (Checked 2026-12-18 by PLACE's session:
-  ONE-LADDER rows for the library shelf by steps, chumash cword/pasuk, tracing and "Read a page" all exist; PLACE done.)
-- FOR SPINE (WEEK W2, done by WEEK, please read): system.js state() SOLID = run since last slip; push() skips a day's 4th right read;
-  warmup() keeps 2 places for solid skills unread 7 days (TUNE.solidBack, solidMax). Spine, sim sweep, play-system pass.
+### SPINE (course.js, system.js, course parts of app.js and quest.js) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:08 UTC 12-18
+- Done: the record, placement, daily order, gates, repair, one ladder, Chumash Hall. 06:11 (3920bfc): a dotted letter with a said
+  Sheva: the reader read דִּבְּרוּ "dee-b'roo", now "dib-b'roo"; dot lesson line names it; check-items reads 10 such words.
+- FOR ITEMS: n:dagesh and later lists may use such real words (דִּבְּרוּ); FOR ROOMS-ART: check-items has 42 FAILs, all room
+  pictures with no row in tests/picture-hebrew.js (kk-room-tower3-*).
+- Next: read WEEK's W2 change in system.js (SOLID, push, warmup; see WEEK) with the sim sweep; then LIB's shelf-number question.
 
 ### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
 - Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1
@@ -98,7 +98,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 ### PROOF (tests/sim-system.js, tests/play-system.js)
 - Next: re-run SIM_SWEEP sim, spine, play-system, play-garden, check-onedoor after each SPINE/ITEMS/PLACE change; add PLACE's boys
-  with PLACE. Open: a whole lesson in a finished land's room with its secret place is still untested.
+  with PLACE. 06:02 (018i8rBu): play-secret.js plays a repair in a finished land's room (secret place, General once, phone glide) green.
 
 ### LESSONS (tests/play-lessons.js, docs/kriah/LESSONS-LOOK.md)
 - Done: all 67 replayed at 390 and 1366 on the pre-live system. Next: each painted room's lessons (FROM/TO) as ROOMS-ART brings it.
@@ -132,11 +132,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Done: painted rooms in lessons (lights fitted, dim/glow, phone lists + `phoneSize`, the secret glide on a phone, fit(): picture then Hebrew with floors, re-fit after the word picture); Fortress, Bridge, Golden Gate looked at as a boy. Garden: nothing to set up (no listening lessons). Scheduled check-ins stopped 05:15 (session_01NmKrTkgs).
 - Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
   and Chumash Hall: make sure fit()'s last-resort zoom never takes the Hebrew under its floor (grow wider or sit lower instead).
-- Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile).
+- Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile). FEEDBACK 1218-2/-12 (011PPoh3): Start 1 s; each next button 0.3-0.4 s after a tap (keep it so: the HoS wants to go fast); a tap on the stretch goes on.
 
 ### ROOMS-WORLD (world.js, gate.js, kksound.js)
-- Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain (`--drop`); people fade behind any plate (world.js `clear`).
-- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FOR ROOMS-WORLD (018i8rBu 05:20): play-local.js:30 fails, "kkdoor garden outside of the viewport" (also with the tour off).
+- Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain (`--drop`); people fade behind any plate (world.js `clear`). 1218-2 (011PPoh3): his name sign on the road below the gate (.kkname top 86%/80%); hoverSay says only words.
+- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FIXED (011PPoh3): play-local's garden door click came during the fly-in after openDoors (kk.js waits 2.6 s now).
 
 ### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
 - Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says
@@ -144,7 +144,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 - REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
 ### SHIP (the branch, the pre-live link, the one pull request)
-- Done: pre-live saves to kriyah-test; real sign-up, reload, class join played on the link.
-- Next: merge origin/main into `claude/kriyah-system` every few hours (main carries the live library/brachos fixes); watch the new
-  "signed in" test part's first GitHub run; ask the HoS (one line) to play the link once PLACE, LESSON-POLISH, PICTURES-TRUE are done.
-- When he says yes: the one pull request from `docs/kriah/SHIP-PR-DRAFT.md`; then play the live site as a boy and a parent at both sizes.
+- Done 05:55 UTC 12-18: HoS note lists his 12-18 changes 1-13 and links straight to the pre-live link; branch green locally (checks,
+  sim, play-system/start/path). Local screen tests need `node kriah-site/tools/site-art.js` first (else play-path's pictures FAIL).
+- Next: HOS-1218-14/-15 into the note when fixed; ask the HoS (one line) to play the link again; merge origin/main every few hours. When he says yes: the one pull request from `docs/kriah/SHIP-PR-DRAFT.md`; play live at both sizes.
+- Waits on: the HoS's look.
