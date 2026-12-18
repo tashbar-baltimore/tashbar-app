@@ -16,7 +16,7 @@
    - Looked at the whole morning as 6666 at 1366x768 and 390x844, and with no 3D: sign-in, walk, the glowing door with Start, the garden, one piece done, a room and back, all core done (garden glows), Home: the door has no Start. No page errors (the no-3D room ring message is the existing fallback).
 
 ## Exact next step
-1. Merge into `claude/royal-road` (done when this line is followed by "MERGED").
+1. Merge into `claude/royal-road`: MERGED 2026-12-18 (whole morning re-filmed on the combined branch, no page errors).
 2. The teacher's side in Headquarters' Give Work: a "Core: he has to do it" / "Add-on: he can do it" choice per piece (core by default for writing, math, reading), sent as `need` on `libApply` (the 1.0 plan). Coordinate with Lane 1 (staff wing) before touching `TOOLS.give`.
 3. Lane 5: hook `RoyalSound` into `openGarden` (a piece done, all core done) and `morningDoor`.
 4. A look page for Lane 3 (before and after, both sizes).
