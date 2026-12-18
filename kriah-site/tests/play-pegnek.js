@@ -15,7 +15,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    K.BANK.filter(i=>i.step==='let'||['kometz','pasach','segol','tzeirei','chirik'].includes(i.neks[0])&&i.step==='nek').forEach(i=>K.record(i.id,true,null,700,d,'today'));
    }); await KK.garden(p,'pegs');   // the way a boy comes: courtyard, garden, "Which picture?"
  const NEKS=['Kometz','Pasach','Segol','Tzeirei','Chirik','Cholam','Kubutz','Shuruk']; let nq=0, shot=false;
- for(let q=0;q<8;q++){ await p.waitForSelector('.pegq .pchoice:not([disabled])');
+ for(let q=0;q<20;q++){ await p.waitForSelector('.pegq .pchoice:not([disabled]), .reward'); if(await p.$('.reward')) break;   // a missed one comes back at the end (HoS 2026-12-18), so a round can be longer than 8
    const big=(await p.textContent('.pegq .big')).trim(), isNek=big.length>1 && big[0]==='מ'; if(isNek) nq++;
    if(isNek&&!shot){ await p.screenshot({path:out+'/pegnek-'+vp.width+'.png'}); shot=true; }
    const k=await p.$$('.pchoice'); const names=[];

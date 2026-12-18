@@ -58,7 +58,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
   else if(g==='build'){ for(let k=0;k<60;k++){ await look(); if(!(await p.$('.build'))) break; await shoot();
      // a new word: the pieces never already stand in its order, right to left (he would copy, not read; REVIEW 2026-12-17)
      const ord = await p.evaluate(()=>{ if([...document.querySelectorAll('.slot')].some(x=>x.textContent.trim())) return null; const N=x=>x.normalize('NFC').replace(/\s+/g,'');
-       const w=N(document.querySelector('.kid .big').textContent), t=[...document.querySelectorAll('.btile')].map(x=>N(x.textContent));
+       const wb=document.querySelector('.kid .big'); if(!wb) return null; const w=N(wb.textContent), t=[...document.querySelectorAll('.btile')].map(x=>N(x.textContent));
        return t.some((_,d)=>N(t.filter((x,j)=>j!==d).join(''))===w) || N(t.join(''))===w ? w : ''; });
      if(ord!==null){ builds++; if(ord) inorder.push(ord); }
      const n = await p.evaluate(k=>{ const t=[...document.querySelectorAll('.btile:not([disabled])')]; if(t.length) t[k%t.length].click(); return t.length; }, k); await p.waitForTimeout(n?120:300); }
