@@ -78,7 +78,7 @@ GRU({
     P(WF, '<b>With no water, the wheat was thin and ___.</b>', ['weak', 'week', 'wake'], 0, 'Not strong: <b>weak</b>.'),
     P(WF, '<b>Reuven was ___ from no sleep.</b>', ['weak', 'week', 'wake'], 0, 'Not strong: <b>weak</b>.'),
     P(WF, '<b>A ___ has seven days.</b>', ['week', 'weak', 'woke'], 0, 'Seven days: <b>week</b>.'),
-    B('Reuven felt weak.', 'Fix it. Build it.', 'Not strong: <b>weak</b>.', ['week'], { show: fixit('Reuven felt week.') })
+    B('Reuven felt weak.', 'Fix it. Build it.', 'Not strong: <b>weak</b>.', ['week'], { low: false, show: fixit('Reuven felt week.') })
   ],
   big: { label: 'The proof card', pic: '/pics/grain-spilling-from-sack.webp', alt: 'Grain in an open white sack and on a wooden floor',
     lines: ['<b>Make a proof card for The Mice and the Maaser.</b>', 'Then fix week and weak.'],
