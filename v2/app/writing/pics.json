@@ -1,0 +1,22 @@
+{
+ "why": "The 2.0 build copies only pictures it sees by name; the player builds names in code.",
+ "pics": [
+  "/pics/brown-cardboard-box.webp",
+  "/pics/core-c45-cast-avrumi.webp",
+  "/pics/core-c45-cast-binyamin.webp",
+  "/pics/core-c45-cast-dovid.webp",
+  "/pics/core-c45-cast-tzvi.webp",
+  "/pics/core-c45-cast-yehuda.webp",
+  "/pics/core-c45-p-bakery.webp",
+  "/pics/g7-essay-matzah-walk.webp",
+  "/pics/g7-lit-bus-wallet.webp",
+  "/pics/g7-lit-new-boy-seat.webp",
+  "/pics/kabc-pic-umbrella.webp",
+  "/pics/w48-bakery-friday.webp",
+  "/pics/w48-beacon-cast.webp",
+  "/pics/w48-check-source.webp",
+  "/pics/w48-g4u1-opener.webp",
+  "/pics/w48-g6u1-opener.webp",
+  "/pics/w48-umbrella.webp"
+ ]
+}

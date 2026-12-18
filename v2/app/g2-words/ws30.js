@@ -1,0 +1,302 @@
+/* v2/app/g2-words/ws30.js: Grade 2 Word Study, Unit 30 (r parts).
+   SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 30: her word list (jumper higher star starry garden better dinner doctor market hairy), review words (enjoy display) and heart words.
+   Changes: her heart words afternoon (af · ter · noon) and everything (ev · er · y · thing) follow the rules, so only anyone is a heart word. The sort adds chair and hair (Unit 20 words) so the /air/ pile has three cards.
+   Builds on: Unit 29 (parts) and Units 17-20 (r-controlled vowels). New rule: /er/ at the end of a long word is most often er (din · ner); doctor has or. Keep the r team in one part (gar · den).
+   The sort is by ear: each card hides its r team (jump?, doct?, g?den, h?y), and he hears /er/, /ar/ or /air/.
+   Engine: ws-unit.js. Code: WS.G2.U30. */
+WSU({
+"id": "g2-ws30",
+"skill": "I can spell long words with an r part.",
+"builds": "Unit 29: vowel team parts; Units 17-20: r-controlled vowels",
+"say": {
+"jumper": "jum · per",
+"higher": "high · er",
+"starry": "star · ry",
+"garden": "gar · den",
+"better": "bet · ter",
+"dinner": "din · ner",
+"doctor": "doc · tor",
+"market": "mar · ket",
+"hairy": "hair · y"
+},
+"groups": [
+{
+"bin": "/er/, as in her",
+"tap": "/er/ at the end",
+"tapSay": "Tap the words that end with /er/.",
+"blank": "(er|or)$",
+"words": [
+"jumper",
+"higher",
+"better",
+"dinner",
+"doctor"
+]
+},
+{
+"bin": "/ar/, as in car",
+"tap": "ar",
+"tapSay": "Tap the words with /ar/, like car.",
+"blank": "ar",
+"words": [
+"star",
+"starry",
+"garden",
+"market"
+]
+},
+{
+"bin": "/air/, as in pair",
+"tap": "air",
+"tapSay": "Tap the words with /air/, like pair.",
+"blank": "air",
+"words": [
+"hairy",
+"chair",
+"hair"
+]
+}
+],
+"SENT": {
+"jumper": "Dovid is a good ___.",
+"higher": "Jump ___ than me!",
+"star": "I see a bright ___.",
+"starry": "It is a ___ night.",
+"garden": "We grow mint in the ___.",
+"better": "I feel ___ now.",
+"dinner": "We eat ___ at six.",
+"doctor": "The ___ checks my ears.",
+"market": "We get fruit at the ___.",
+"hairy": "The dog is big and ___."
+},
+"CLUE": {
+"market": "a place to buy food",
+"doctor": "someone who helps the sick",
+"jumper": "a boy who jumps",
+"starry": "full of stars"
+},
+"RHY": [
+[
+"car",
+[
+"star",
+"far"
+],
+[
+"hair",
+"dinner"
+]
+],
+[
+"winner",
+[
+"dinner",
+"thinner"
+],
+[
+"better",
+"doctor"
+]
+],
+[
+"letter",
+[
+"better",
+"wetter"
+],
+[
+"hairy",
+"market"
+]
+],
+[
+"fairy",
+[
+"hairy",
+"dairy"
+],
+[
+"starry",
+"garden"
+]
+]
+],
+"warm": [
+[
+"balloon",
+"He let go of the balloon."
+],
+[
+"explain",
+"Can you explain the rule?"
+]
+],
+"review": [
+[
+"enjoy",
+"I enjoy my lunch."
+],
+[
+"display",
+"Put the art on display."
+]
+],
+"heart": [
+[
+"anyone",
+"Can anyone help me?"
+]
+],
+"sortSay": "Tap 🔊 to hear it. Which r sound?",
+"sortHint": "/er/, /ar/ or /air/?",
+"hook": {
+"label": "The garden",
+"title": "Star and garden.",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park with a big tree and a bench",
+"pair": [
+{
+"text": "I see a <b>star</b>."
+},
+{
+"text": "Plant it in the <b>garden</b>."
+}
+],
+"point": "<b>Star</b> has ar. <b>Gar</b> · den has ar in its first part."
+},
+"hookb": {
+"kind": "pick",
+"say": "Which word has ar?",
+"show": "<p class=\"spsent\">/ar/, as in car.</p>",
+"opts": [
+"market",
+"better"
+],
+"right": 0,
+"n": "market",
+"why": "<b>mar</b> · ket: ar.",
+"pay": "Market has ar!"
+},
+"teach": [
+{
+"label": "ar",
+"title": "Watch me spell <em>garden</em>.",
+"parts": [
+"gar",
+"den"
+],
+"notes": [
+"gar. /ar/: write <b>ar</b>.",
+"den. Short e. Write <b>den</b>."
+],
+"end": "Keep ar in one part: gar · den."
+},
+{
+"label": "er",
+"title": "Now <em>dinner</em>.",
+"parts": [
+"din",
+"ner"
+],
+"notes": [
+"din. Short i. The n closes it.",
+"ner. /er/ at the end: <b>er</b>."
+],
+"end": "/er/ at the end is most often er."
+},
+{
+"label": "or",
+"title": "Now <em>doctor</em>.",
+"parts": [
+"doc",
+"tor"
+],
+"notes": [
+"doc. Short o. The c closes it.",
+"tor. Here /er/ is <b>or</b>."
+],
+"end": "Doctor ends in or. Learn it."
+}
+],
+"who": {
+"kind": "who",
+"say": "How do you spell \"better\"? Who's right?",
+"show": "<p class=\"spsent\">I feel ___ now.</p>",
+"opts": [
+{
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "better"
+},
+{
+"name": "Avi",
+"pic": "/pics/ws-pose-avi-think.webp",
+"say": "beter"
+}
+],
+"c": "bettur",
+"right": 0,
+"why": "Short e: close it with t. Then ter: bet · ter.",
+"pay": "Chaim wrote tt and er!",
+"hint": "Is the e short?"
+},
+"we3": {
+"w": "starry",
+"hint": "star · ry. Two r's."
+},
+"par": {
+"who": "Shmuli",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park with a big tree and a bench",
+"text": "We went to the markit. We got mint for the gardin. The docter came for dinnur. It was a starey night. Dovid said, \"I am the best jumpur!\"",
+"fix": [
+[
+"markit",
+"market"
+],
+[
+"gardin",
+"garden"
+],
+[
+"docter",
+"doctor"
+],
+[
+"dinnur",
+"dinner"
+],
+[
+"starey",
+"starry"
+],
+[
+"jumpur",
+"jumper"
+]
+]
+},
+"oops": {
+"say": "Dovid wrote hiyer. Why is it wrong?",
+"pic": "/pics/ws-pose-dovid-write.webp",
+"alt": "Dovid",
+"wrote": "Jump <b>hiyer</b> than me!",
+"opts": [
+"Higher has igh, then er.",
+"He left out the r.",
+"Higher needs two r's."
+],
+"right": 0,
+"n": "igh",
+"why": "<b>High</b> · <b>er</b>: high has igh.",
+"pay": "Higher has igh!",
+"w": "higher"
+},
+"done": {
+"say": "I can spell ar, er and or parts!",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
+"home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
+},
+"teams": "ar|er|or|air|igh"
+});

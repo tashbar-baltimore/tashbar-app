@@ -1,0 +1,321 @@
+/* v2/app/g2-words/ws24.js: Grade 2 Word Study, Unit 24 (aw, au, augh, al).
+   SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 24: her word list (ball small paw jaw pause sauce taught chalk walk sought), review words (new fruit) and heart words.
+   Changes from the book: her heart words city, own and read all follow rules he has learned (soft c, y, ow, ea), so this unit has none (MISTAKES 2; the mixed review uses a review word).
+   Builds on: Unit 23. The au tap names "not augh" (taught has the letters a-u: MISTAKES 62); sauce and pause have their own say lines (the silent-e rule would say "it makes u say its name").
+   Engine: ws-unit.js. Code: WS.G2.U24. */
+WSU({
+"id": "g2-ws24",
+"skill": "I can spell /aw/ with aw, au, augh, ough, al and all.",
+"builds": "Unit 23: the sounds in moon and book",
+"cue": {
+"taught": "Rebbe taught us"
+},
+"say": {
+"sauce": "s · au · c · e (the e makes c say /s/)",
+"pause": "p · au · s · e (the s says /z/, the e is silent)"
+},
+"groups": [
+{
+"bin": "all",
+"tap": "all",
+"blank": "all$",
+"words": [
+"ball",
+"small"
+]
+},
+{
+"bin": "aw",
+"tap": "aw",
+"blank": "aw",
+"words": [
+"paw",
+"jaw"
+]
+},
+{
+"bin": "au",
+"tap": "au",
+"blank": "au",
+"words": [
+"pause",
+"sauce"
+],
+"tapSay": "Tap the au words, not augh."
+},
+{
+"bin": "augh or ough",
+"tap": "augh or ough",
+"blank": "augh|ough",
+"words": [
+"taught",
+"sought"
+]
+},
+{
+"bin": "alk",
+"tap": "alk",
+"blank": "alk",
+"words": [
+"chalk",
+"walk"
+]
+}
+],
+"SENT": {
+"ball": "Kick the ___ to me.",
+"small": "The pup is ___.",
+"paw": "The cat licks its ___.",
+"jaw": "The shark has a big ___.",
+"pause": "Take a ___ and then go on.",
+"sauce": "Put ___ on the fish.",
+"taught": "Rebbe ___ us a new song.",
+"chalk": "Write on the board with ___.",
+"walk": "We ___ to shul.",
+"sought": "He ___ the lost dog. He did not stop until he found it."
+},
+"CLUE": {
+"pause": "a short stop",
+"jaw": "the part of your face that chews",
+"chalk": "you write on a board with it",
+"small": "not big",
+"paw": "the foot of a cat or dog",
+"sought": "went to find"
+},
+"RHY": [
+[
+"tall",
+[
+"ball",
+"small"
+],
+[
+"paw",
+"chalk"
+]
+],
+[
+"saw",
+[
+"paw",
+"jaw"
+],
+[
+"ball",
+"sauce"
+]
+],
+[
+"talk",
+[
+"chalk",
+"walk"
+],
+[
+"taught",
+"pause"
+]
+],
+[
+"caught",
+[
+"taught",
+"sought"
+],
+[
+"walk",
+"ball"
+]
+],
+[
+"claws",
+[
+"pause"
+],
+[
+"sauce",
+"walk",
+"ball"
+]
+]
+],
+"warm": [
+[
+"room",
+"Clean your room."
+],
+[
+"glue",
+"Use glue to stick it."
+]
+],
+"review": [
+[
+"new",
+"I got a new hat."
+],
+[
+"fruit",
+"A plum is a fruit."
+]
+],
+"heart": [],
+"sortSay": "Tap 🔊 to hear it. Sort by the /aw/ part.",
+"sortHint": "Think of the word. Which letters make /aw/?",
+"hook": {
+"label": "A walk",
+"title": "Walk, paw: one sound.",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park with a big tree and a bench",
+"pair": [
+{
+"text": "Take a <b>walk</b>."
+},
+{
+"text": "The pup lifts a <b>paw</b>."
+}
+],
+"point": "<b>Walk</b> has al. <b>Paw</b> has aw. Both say /aw/."
+},
+"hookb": {
+"kind": "pick",
+"say": "Which word has aw?",
+"show": "<p class=\"spsent\">/aw/ with <b>aw</b>, as in saw.</p>",
+"opts": [
+"jaw",
+"ball"
+],
+"right": 0,
+"n": "jaw",
+"why": "j · <b>aw</b>.",
+"pay": "Jaw has aw!"
+},
+"teach": [
+{
+"label": "aw",
+"title": "Watch me spell <em>paw</em>.",
+"parts": [
+"p",
+"aw"
+],
+"notes": [
+"/p/. Write <b>p</b>.",
+"/aw/ at the end. In paw it is <b>aw</b>."
+],
+"end": "At the end, /aw/ is often aw: paw."
+},
+{
+"label": "au",
+"title": "Now <em>sauce</em>.",
+"parts": [
+"s",
+"au",
+"c",
+"e"
+],
+"notes": [
+"/s/. Write <b>s</b>.",
+"/aw/. In sauce it is <b>au</b>.",
+"/s/ again. This time write <b>c</b>.",
+"Add <b>e</b>. It makes the c say /s/."
+],
+"end": "Sauce: s · au · c · e."
+},
+{
+"label": "augh",
+"title": "Now <em>taught</em>.",
+"parts": [
+"t",
+"augh",
+"t"
+],
+"notes": [
+"/t/. Write <b>t</b>.",
+"/aw/. In taught it is <b>augh</b>. The g and h are silent.",
+"/t/. Write <b>t</b>."
+],
+"end": "Taught has augh. Sought has ough."
+}
+],
+"who": {
+"kind": "who",
+"say": "How do you spell \"chalk\"? Who's right?",
+"show": "<p class=\"spsent\">Write on the board with ___.</p>",
+"opts": [
+{
+"name": "Avi",
+"pic": "/pics/ws-pose-avi-think.webp",
+"say": "chawk"
+},
+{
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "chalk"
+}
+],
+"c": "chok",
+"right": 1,
+"why": "Chalk has <b>al</b>, and the l is silent. Walk and talk have it too.",
+"pay": "Chaim wrote al!",
+"hint": "Think of walk."
+},
+"we3": {
+"w": "ball",
+"hint": "It ends with all, like tall."
+},
+"par": {
+"who": "Shmuli",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park with a big tree and a bench",
+"text": "We went for a wawk in the park. I drew on the path with chawk. My pup put his pau on it! We sat on a bench for a pawse. Then we had fish with sawce. At home, my pup ran to fetch his bal.",
+"fix": [
+[
+"wawk",
+"walk"
+],
+[
+"chawk",
+"chalk"
+],
+[
+"pau",
+"paw"
+],
+[
+"pawse",
+"pause"
+],
+[
+"sawce",
+"sauce"
+],
+[
+"bal",
+"ball"
+]
+]
+},
+"oops": {
+"say": "Dovid wrote tot. Why is it wrong?",
+"pic": "/pics/ws-pose-dovid-write.webp",
+"alt": "Dovid",
+"wrote": "Rebbe <b>tot</b> us a new song.",
+"opts": [
+"Taught has augh.",
+"He left out the s.",
+"Taught needs two t's at the end."
+],
+"right": 0,
+"n": "augh",
+"why": "<b>Taught</b> has <b>augh</b>: the g and h are silent.",
+"pay": "Taught has augh!",
+"w": "taught"
+},
+"done": {
+"say": "I can spell aw, au, augh and al!",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
+"home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
+},
+"teams": "augh|ough|alk|all|aw|au"
+});

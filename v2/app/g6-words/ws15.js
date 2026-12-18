@@ -1,0 +1,50 @@
+/* v2/app/g6-words/ws15.js: Level 6 Word Study, Unit 15 (drop the silent e or keep it). Code WS.G6.U15.
+   SOURCE: seat 1L3, in her Words Book 5 unit shape (docs/v2-all/pieces/words-678.md); builds on Unit 14 (ment, ity and ship).
+   New rule: before an ending that starts with a vowel (ing, able), drop the e: hope, hoping. Before an ending that starts with a
+   consonant (ful, ment, less, ly, ty), keep it: careful. After a soft c or g, keep the e before able so the c or g stays soft: noticeable.
+   The sort hides the ending: he hears car? and picks drop, keep or soft c or g. Engine: ../g2-words/ws-unit.js. */
+WSU({ perLevel: 5,
+id: 'g6-ws15', skill: 'I can drop the silent e or keep it.', builds: 'Unit 14: ment, ity and ship', teams: 'ing|able|ful|ment|less|ly|ty',
+say: { hoping: 'hope, drop the e, + ing', making: 'make, drop the e, + ing', writing: 'write, drop the e, + ing', closing: 'close, drop the e, + ing', sharing: 'share, drop the e, + ing', smiling: 'smile, drop the e, + ing',
+ careful: 'care + ful', basement: 'base + ment', useless: 'use + less', lovely: 'love + ly', statement: 'state + ment', safety: 'safe + ty',
+ noticeable: 'notice + able (soft c)', manageable: 'manage + able (soft g)', changeable: 'change + able (soft g)', replaceable: 're + place + able (soft c)',
+ creative: 'cre + ative', imaginative: 'im + ag + in + ative', agreement: 'a + gree + ment', ability: 'a + bil + i + ty' },
+groups: [
+ { blank: 'ing$', bin: 'drop the e', tap: 'dropped the e', tapSay: 'Tap the words that dropped the e.', words: ['hoping', 'making', 'writing', 'closing', 'sharing', 'smiling'] },
+ { blank: 'e(ful|ment|less|ly|ty)$', bin: 'keep the e', tap: 'kept the e', tapSay: 'Tap the words with a consonant ending.', words: ['careful', 'basement', 'useless', 'lovely', 'statement', 'safety'] },
+ { blank: 'eable$', bin: 'soft c or g: keep', tap: 'soft c or g', tapSay: 'Tap the soft c or g words.', words: ['noticeable', 'manageable', 'changeable', 'replaceable'] }
+],
+SENT: {
+ hoping: 'I am ___ for snow tomorrow.', making: 'Bubby is ___ soup.', writing: 'He is ___ a letter to Zeidy.', closing: 'The store is ___ early today.', sharing: 'Thank you for ___ your snack.', smiling: 'The baby is ___ at me.',
+ careful: 'Be ___ with the hot tray.', basement: 'We keep old toys in the ___.', useless: 'A broken pen is ___.', lovely: 'What a ___ day for a walk!', statement: 'Read the ___ and say if it is true.', safety: 'Wear a helmet for ___.',
+ noticeable: 'The stain on his shirt was very ___.', manageable: 'The homework was long but ___.', changeable: 'The weather in spring is ___.', replaceable: 'A lost pencil is easy to replace. It is ___.'
+},
+CLUE: { useless: 'no good for anything', safety: 'being kept safe from harm', noticeable: 'easy to see', changeable: 'it changes a lot', basement: 'the room under a house', careful: 'paying close attention so nothing goes wrong' },
+RHY: [ ['taking', ['making', 'baking'], ['take', 'writing']], ['biting', ['writing', 'lighting'], ['bite', 'closing']], ['hoping', ['coping', 'roping'], ['hope', 'closing']] ],
+warm: [ ['creative', 'He made a creative card for Bubby.'], ['imaginative', 'He told an imaginative story.'] ],
+review: [ ['agreement', 'The boys came to an agreement.'], ['ability', 'He has the ability to swim far.'] ],
+heart: [ ['necessary', 'A coat is necessary in the snow.'], ['library', 'We borrow books from the library.'] ],
+sortSay: 'Sort by what the e did.', sortHint: 'Tap 🔊. Does the ending start with a vowel? Is the c or g soft?',
+hook: { label: 'Silent e', title: 'Drop the e or keep it?', pic: '/pics/core-math-meas0404-today.webp', alt: 'A boy kneads challah dough while his grandfather smiles',
+ pair: [ { text: 'He is <b>making</b> challah.', pic: '/pics/core-math-meas0404-today.webp', alt: 'A boy kneads challah dough while his grandfather smiles' },
+         { text: 'Be <b>careful</b>: the tray is hot.', pic: '/pics/core-f-l0306-today.webp', alt: 'A boy and his grandfather take a tray of cupcakes from the oven' } ],
+ point: 'Before a vowel, drop the e. Before a consonant, keep it.' },
+hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The stain on his shirt was very ___.</p>', opts: ['noticable', 'noticeable'], right: 1, n: 'noticeable',
+ why: 'notice + able: the soft c keeps its e. <b>noticeable</b>.', pay: 'noticeable!' },
+teach: [
+ { label: 'drop', title: 'Watch me spell <em>hoping</em>.', parts: ['hop', 'ing'], notes: ['Ing starts with a vowel.', 'Drop the e of hope. Add <b>ing</b>.'], end: 'hope, drop the e, + ing: hoping.' },
+ { label: 'keep', title: 'Now <em>careful</em>.', parts: ['care', 'ful'], notes: ['Ful starts with a consonant.', 'Keep the e. Add <b>ful</b>.'], end: 'care + ful: careful.' },
+ { label: 'soft', title: 'Now <em>changeable</em>.', parts: ['change', 'able'], notes: ['Change has a soft g.', 'Keep the e, so the g stays soft.'], end: 'change + able: changeable.' }
+],
+who: { kind: 'who', say: 'How do you spell "useless"? Who’s right?', show: '<p class="spsent">A broken pen is ___.</p>',
+ opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'usless' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'useless' } ], right: 1, c: 'useles',
+ why: 'Less starts with a consonant, so keep the e. <b>useless</b>.', pay: 'Naftali kept the e!', hint: 'Less starts with a consonant.' },
+we3: { w: 'manageable', hint: 'It is manage, then able.' },
+par: { who: 'Moishy', pic: '/pics/core-f-l0306-today.webp', alt: 'A boy and his grandfather take a tray of cupcakes from the oven',
+ text: 'Zeidy and I were bakeing cupcakes. I was carful with the hot tray. Zeidy was smileing the whole time. The kitchen was a lovly mess. I am hopeing to bake again. The smell was very noticable.',
+ fix: [['bakeing', 'baking'], ['carful', 'careful'], ['smileing', 'smiling'], ['lovly', 'lovely'], ['hopeing', 'hoping'], ['noticable', 'noticeable']] },
+oops: { say: 'Chaim spelled writing as writeing. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+ wrote: 'He is <b>writeing</b> a letter to Zeidy.', opts: ['Ing starts with a vowel, so drop the e.', 'Writing starts with r.', 'Writing ends in ink.'], right: 0, n: 'e',
+ why: 'write, drop the e, + ing: <b>writing</b>.', pay: 'The e drops!', w: 'writing' },
+done: { say: 'I can drop the e or keep it!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something breakable at home. Spell careful and noticeable.' }
+});

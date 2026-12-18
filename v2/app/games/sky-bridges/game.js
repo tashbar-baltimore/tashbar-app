@@ -1,0 +1,407 @@
+/* v2/app/games/sky-bridges/game.js: THE SKY BRIDGES 2.0, the game (HoS 2026-12-15: "our best games must be rebuilt in 2.0 now";
+   docs/v2-all/PROMPT.md G0-G8).
+   Story: the sky villages are cut off. The boy is the bridge builder: Reb Ezra calls the fact, he types the answer, and the beam grows out of
+   his cart exactly that many planks long. A run is one road of 20 bridges from his island to the market island, across rock spires, a storm
+   that creeps in behind him, crystals he can catch with a fast answer, and THE GREAT GAP at the end: three spans to the market, where a lamp
+   lights for every crystal and the villagers cross his road.
+   THE SKILL IS THE MOVE: the number he types IS the beam. Short falls, long sticks out red, right lands. Nothing else builds the road.
+   PART TWO OF EVERY CORE SKILL (G00): one level per fact family, the Grade 2 and Grade 3 fact rungs in ladder order. A run COMPLEMENTS the
+   lesson (How to do it and the "Remember" line are the lesson's steps), REVIEWS (4 of 20 facts from levels he already passed, the most missed
+   first), REINFORCES (a miss shows the missing planks or the red extra, the dot picture in the card's colours, the lesson's step; the fact
+   comes back 2 facts later and a new fact of the same level 7 later). Money: the lesson stage shows the server's rates as PREVIEW only.
+   Right or wrong: only SKYBANK.judge says. */
+import { createSky } from './world.js';
+
+const B = window.SKYBANK, H = window.SKYHELP, S = window.STAGE, esc = H.esc;
+const KEY = 'sky2', RUN = 20, REVIEW = 4, PASS = 17, FAST = 6, ZOOM = 4.5;   /* FAST: seconds for a crystal; ZOOM: a right first try this quick zooms him over with a trick (no money for speed) */
+const CH = { c1: 'The Meadow Valley', c2: 'The River Gorge', c3: 'The Pine Cliffs', c4: 'The High Falls', c5: 'The Eagle Peaks', c6: 'The Summit Road' };
+B.chapters.forEach(c => { if (!CH[c.id]) CH[c.id] = c.name; });   /* chapters 7-10 name themselves in bank.js (the map's chapter label was blank there) */
+const GEAR = [   /* things he keeps: a chapter finished upgrades his road, and they change the game */
+  { id: 'rails', ch: 'c1', name: 'Rope rails', what: 'Every bridge you build gets rope rails.' },
+  { id: 'lamps', ch: 'c2', name: 'Bridge lamps', what: 'A lamp lights at the end of every bridge.' },
+  { id: 'fast', ch: 'c3', name: 'A faster cart', what: 'Your planks roll out faster.' },
+  { id: 'eagle', ch: 'c4', name: 'An eagle friend', what: 'An eagle flies with you over the gaps.' },
+  { id: 'gold', ch: 'c5', name: 'Golden beams', what: 'Your beams shine like gold.' }
+];
+
+let P = load();
+function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.lv) return p; } catch (e) {} return { lv: {}, miss: {}, crystals: 0, bridges: 0, seen: false }; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+const passed = id => !!(P.lv[id] && P.lv[id].pass);
+const chDone = ch => B.levels.filter(l => l.ch === ch).every(l => passed(l.id));
+const has = g => { const x = GEAR.find(x => x.id === g); return !!(x && chDone(x.ch)); };
+function gear() { const u = {}; GEAR.forEach(g => u[g.id] = has(g.id)); return u; }
+function nextLevel() { return B.levels.find(l => !passed(l.id)) || B.levels[B.levels.length - 1]; }
+
+/* sounds: the shared library's recordings, with the count's rising tick made in code */
+const SFX = (function () {
+  const A = {}; function play(n, vol) { if (S.mute) return; try { const a = A[n] || (A[n] = new Audio('/sounds/' + n + '.mp3')); a.volume = vol || 0.7; a.currentTime = 0; a.play().catch(() => {}); } catch (e) {} }
+  return {
+    tick(f) { if (!S.mute) S.tone([[420 + 520 * (f || 0), 0.05, 0.07, 'square']]); },
+    thunk() { play('game-sfx-stone-2', 0.8); }, fall() { play('game-sfx-soft-miss', 0.7); }, thunder() { play('sfx-thunder-1', 0.5); },
+    chime() { play('game-sfx-crystal', 0.6); }, step() { play('game-sfx-step', 0.5); }, boing() { play('sfx-boing-2', 0.6); },
+    creak() { if (!S.mute) S.tone([[150, 0.12, 0.09, 'sawtooth'], [118, 0.16, 0.08, 'sawtooth'], [96, 0.2, 0.07, 'sawtooth']]); }, wind() { play('game-sfx-wind', 0.35); },
+    start() { play('game-jingle-start', 0.5); }, summit() { play('game-jingle-summit', 0.6); }, page() { play('game-sfx-page', 0.4); }, whoosh() { play('sfx-whoosh-2', 0.45); }, sparkle() { play('game-sfx-sparkle', 0.5); }
+  };
+})();
+/* music: a focused loop for the road, a driving one for the storm run and the Great Gap; quiet under speech, off with the mute button */
+const MUSIC = (function () {
+  const T = {}, want = { n: null }; let on = null;
+  function el(n) { if (!T[n]) { const a = new Audio('/sounds/' + n + '.mp3'); a.loop = true; a.volume = 0; T[n] = a; } return T[n]; }
+  function fade(a, v) { clearInterval(a._f); a._f = setInterval(() => { const d = v - a.volume; if (Math.abs(d) < 0.03) { a.volume = v; clearInterval(a._f); if (!v) a.pause(); } else a.volume += Math.sign(d) * 0.03; }, 60); }
+  function play(n) { want.n = n; if (S.mute) n = null; if (on === n) return; if (on) fade(T[on], 0); on = n; if (!n) return; const a = el(n); a.play().then(() => fade(a, 0.3)).catch(() => { on = null; }); }
+  addEventListener('pointerdown', () => { if (want.n && !on) play(want.n); });
+  return { play, check() { play(want.n); } };
+})();
+/* the painted friends in "Who's right?": /pics/kabc-dovid-think.webp /pics/kabc-tzvi-think.webp /pics/kabc-ari-think.webp /pics/kabc-eli-think.webp
+   /pics/kabc-dovid-happy.webp /pics/kabc-tzvi-happy.webp /pics/kabc-ari-happy.webp /pics/kabc-eli-happy.webp; music: /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 */
+/* recorded file names, so v2/build.js copies them: /sounds/game-sfx-stone-2.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/sfx-thunder-1.mp3
+   /sounds/sfx-whoosh-2.mp3 /sounds/game-sfx-crystal.mp3 /sounds/game-sfx-step.mp3 /sounds/game-sfx-wind.mp3 /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3
+   /sounds/game-sfx-page.mp3 /sounds/game-sfx-sparkle.mp3 /sounds/sfx-boing-2.mp3 */
+
+const $ = s => document.querySelector(s), ui = $('#ui');
+let W = null, R = null, cur = null, armed = false, seq = 0, inp = '', askedAt = 0, stormTimer = 0;
+S.mount({ grower: { label: 'Bridges', slots: RUN }, key: 'sky' });
+function go(label, id, dis) { return '<button class="st-go" id="' + (id || 'go') + '"' + (dis ? ' disabled' : '') + '>' + esc(label) + '</button>'; }
+function bubble(lines) { return '<div class="sk-bubble">' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>'; }
+
+/* ---------- 1. the opening ---------- */
+/* the story (GREAT-GAMES 1; order GAMES-SKY-4 items 7-9): three painted pictures, one spoken line each, before his first road.
+   The picture drifts in slowly; Next (or 6 s) moves on. A boy who has seen it gets it again from the title (Watch the story). */
+const STORY = [['/pics/game-sky-open-1.webp', 'Last night a big storm broke the sky bridges.', 'A storm at dusk snaps the bridges between the floating villages', 50],
+  ['/pics/game-sky-open-2.webp', 'The villages are cut off. Our friends are calling us!', 'Villagers on a far island wave across the empty gap', 96],
+  ['/pics/game-sky-open-3.webp', 'Take the cart, bridge builder. Your answer is your beam!', 'Reb Ezra points across the gap while the boy grips the plank cart', 12]];   /* the number: where a tall phone screen looks (left %) */
+function story(then) {   /* GSHARED (GKIT.opening): the 3 paintings play by themselves, a voice line each, Skip always there */
+  ui.innerHTML = '';
+  GKIT.opening({ title: 'The Sky Bridges', music: 'game-music-play', scenes: STORY.map(s => ({ bg: s[0], alt: s[2], line: s[1] })), onDone: () => then() });
+}
+function title() {
+  W.reset(); W.upgrades(gear()); W.shot('title');
+  const first = !P.seen;
+  const lines = first ? ['The sky villages are cut off!', 'You are the bridge builder. The number you answer is how long your beam is.'] : ['Welcome back, bridge builder!', 'The villages are waiting for their road.'];
+  /* the title painting (order GAMES-SKY-2: /pics/game-sky-title.webp) behind the title card */
+  ui.innerHTML = '<div class="sk-titlebg" style="background-image:url(/pics/game-sky-title.webp)"></div><div class="sk-title"><h1>The Sky Bridges</h1><p class="sk-sub">Your answer is your beam.</p>' + bubble(lines) +
+    '<div class="sk-show">' + beamPic(3, 4) + '<span>3 + 4 = 7: a beam of 7 planks</span></div>' + go(first ? 'Start' : 'To the map') + '</div>';
+  S.speak(lines.join(' '));
+  $('#go').onclick = () => { P.seen = true; save(); SFX.start(); first ? story(() => start(nextLevel().id)) : map(); };
+  if (!first) { const b = document.createElement('button'); b.className = 'sk-again'; b.textContent = 'Watch the story'; b.onclick = () => story(title); $('.sk-title').appendChild(b); }
+}
+function beamPic(a, b) { let o = '', x = 4; for (let i = 0; i < a + b; i++) { o += '<rect x="' + x + '" y="6" width="26" height="22" rx="4" fill="' + (i < a ? H.BLUE : H.GOLD) + '" stroke="#3a2a14" stroke-width="2"/>'; x += 30; }
+  return '<svg viewBox="0 0 ' + (x + 4) + ' 34" width="' + (x + 4) + '" aria-hidden="true">' + o + '</svg>'; }
+
+/* ---------- 2. the map of the sky road: seven chapters, a level per island ---------- */
+function map() {
+  W.reset(); W.upgrades(gear()); W.shot('title'); S.speak('');
+  const nx = nextLevel(), chs = B.chapters;
+  let svg = '<svg class="sk-map" viewBox="0 0 900 560" role="img" aria-label="The map of the sky road"><defs><linearGradient id="skm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dff0fb"/><stop offset="1" stop-color="#9fcdf0"/></linearGradient></defs>' +
+    '<rect width="900" height="560" rx="26" fill="url(#skm)"/>';
+  const pts = []; B.levels.forEach((l, i) => { const c = chs.findIndex(c => c.id === l.ch), inCh = B.levels.filter(x => x.ch === l.ch), k = inCh.indexOf(l);
+    pts.push({ x: 75 + c * (750 / Math.max(1, chs.length - 1)), y: 500 - k * (420 / Math.max(3, inCh.length)) - (c % 2) * 30 }); });
+  let path = 'M ' + pts.map(p => p.x + ' ' + p.y).join(' L ');
+  svg += '<path d="' + path + '" fill="none" stroke="#c99a52" stroke-width="7" stroke-dasharray="14 8" stroke-linecap="round"/>';
+  chs.forEach((c, i) => { svg += '<text x="' + (75 + i * (750 / Math.max(1, chs.length - 1))) + '" y="' + (chs.length > 6 && i % 2 === 0 ? 56 : 34) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#2b4a6a">' + esc(c.name.replace('The ', '')) + '</text>'; });   /* many chapters: names on two rows so they never run together (the even columns' islands sit lower) */
+  B.levels.forEach((l, i) => { const p = pts[i], done = passed(l.id), here = l.id === nx.id, st = P.lv[l.id] || {}, open = done || here;
+    svg += '<g class="sk-isl' + (here ? ' here' : '') + '" data-lv="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(l.name) + '">' +
+      '<ellipse cx="' + p.x + '" cy="' + p.y + '" rx="' + (chs.length > 6 ? 48 : 54) + '" ry="20" fill="' + (done ? '#7cc36a' : open ? '#a8d890' : '#cfe0d0') + '" stroke="' + (here ? '#e0452b' : '#5a7a4a') + '" stroke-width="' + (here ? 5 : 2) + '"/>' +
+      '<path d="M ' + (p.x - 50) + ' ' + (p.y + 4) + ' Q ' + p.x + ' ' + (p.y + 62) + ' ' + (p.x + 50) + ' ' + (p.y + 4) + '" fill="' + (open ? '#b08a62' : '#c9bcae') + '"/>' +
+      '<text x="' + p.x + '" y="' + (p.y + 6) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#20311a">' + esc(l.name.length > 13 ? l.name.slice(0, 12) + '…' : l.name) + '</text>' +
+      (st.stars ? '<text x="' + p.x + '" y="' + (p.y - 26) + '" text-anchor="middle" font-size="18" fill="#e0a200">' + '★'.repeat(st.stars) + '</text>' : '') + '</g>'; });
+  svg += '</svg>';
+  const gearL = GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Finish ' + CH[g.ch]) + '</span></li>').join('');
+  ui.innerHTML = '<div class="sk-mappage"><div class="sk-mapcol">' + svg + '</div><div class="sk-side">' + bubble(['Next road: ' + nx.name + '.']) +
+    '<div class="sk-next"><small>' + esc(CH[nx.ch]) + '</small><b>' + esc(nx.name) + '</b><span>' + P.bridges + ' bridges built · ' + P.crystals + ' crystals</span></div>' +
+    go('Build the road') + '<h3>Your gear</h3><ul class="sk-gear">' + gearL + '</ul></div></div>';
+  S.speak('Next road: ' + nx.name + '.');
+  $('#go').onclick = () => start(nx.id);
+  ui.querySelectorAll('.sk-isl').forEach(g => { g.onclick = g.onkeydown = e => { if (e.type === 'keydown' && e.key !== 'Enter') return; const id = g.dataset.lv, L = B.level(id); if (passed(id) || L.n === 0 || passed(B.levels[L.n - 1].id)) start(id); }; });
+}
+
+/* ---------- 3. a run: one road of 20 bridges ---------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pickRun(lv) {
+  /* each level deals from its own shuffled deck: no fact twice in a run while a fact of that level is still unused (Doubles has 11) */
+  const q = [], deck = {}, pick = id => { const d = deck[id] = deck[id] && deck[id].length ? deck[id] : shuffle([...Array(B.level(id).count).keys()]); return { lv: id, i: d.pop() }; };
+  const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
+  for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
+  for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
+    for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(2 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
+  return q.slice(0, RUN);
+}
+function start(id) {
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false };
+  S.mount({ grower: { label: 'Right first time', slots: RUN }, key: 'sky' });
+  W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
+  ui.innerHTML = '<div class="sk-run"><div id="hud"></div><div class="sk-card" id="card"></div><div class="sk-banner" id="banner" hidden></div><div class="sk-panel" id="panel"></div><div class="sk-why" id="why" hidden></div></div>';
+  hud();
+  const L = B.level(id), lines = ['Today’s road: ' + L.name + '.', 'Build ' + RUN + ' bridges to reach the market!'];
+  if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now build with it!'); }   /* the bridge from the lesson, once */
+  $('#card').innerHTML = '<div class="sk-intro">' + bubble(lines) + '</div>';
+  S.speak(lines.join(' ')); W.talk(); W.shot('wide'); MUSIC.play('game-music-play');
+  const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
+}
+function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="sk-crys" aria-label="Crystals"><img src="/pics/game-crystal-flat.webp" alt="" class="sk-crysi"> ' + (R ? R.crystals : 0) + '</div>'; S.wire(); crysPlace(); }
+/* SKY-L8 review: on a phone the crystal chip sits just under the card, never on its last line (a card can take three lines) */
+function crysPlace() { const c = $('.sk-crys'), q = $('#card'); if (!c || !q || innerWidth > 700) return; if (c.style) c.style.top = Math.round(Math.max(154, q.getBoundingClientRect().bottom + 8)) + 'px'; }
+const left = () => R.q.length - R.k + R.again.length;   /* bridges still to build after the one on screen */
+function banner(text, stay) { const b = $('#banner'); if (!b || (R && R.fix && !stay && b.dataset.stay)) return; b.dataset.stay = stay ? '1' : ''; b.textContent = text; b.hidden = false; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(banner.t); if (!stay) banner.t = setTimeout(() => { b.hidden = true; }, 2600); }
+
+/* the chapter's last level is its boss road (GREAT-GAMES 2: a big final level that feels different): THE STORM GATE, its last bridges at night
+   in lightning and wind. No timer comes with it: the fuse stays only on roads he has passed. */
+function bossRoad() { const L = B.level(R.lv), ch = B.levels.filter(l => l.ch === L.ch); return ch.length > 1 && ch[ch.length - 1].id === L.id; }
+function next() {
+  if (!R || !$('#why') || R.fix) return;   /* SKY-R15 review: nothing re-deals the card while he builds it right */
+  $('#why').hidden = true;
+  let it = null, again = false;
+  const due = R.again.findIndex(a => a.at <= R.k);
+  if (due >= 0) { it = R.again.splice(due, 1)[0].it; again = true; }
+  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
+  else if (R.again.length) { it = R.again.shift().it; again = true; }
+  else return finish();
+  it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true;
+  /* the shape of the road: rock spires mid-road, THE GREAT GAP at the end (two spires, then the market) */
+  const n = R.built + 1, rest = left(), kind = rest === 0 ? 'market' : rest <= 2 ? 'spire' : n === 7 || n === 14 ? 'spire' : 'island';
+  const crystal = (n % 3 === 2 || kind === 'market') && !again;
+  W.crystalNext(crystal); W.newGap(it, kind);
+  if (W.gustStep && W.gustStep() > 0) {}
+  W.dusk(n <= 11 ? 0 : (n - 11) / 8);
+  /* the turns are not all the same: "Who's right?" (two friends call a length, he taps the one who is right), "Pick the beam" (three
+     beams on the cart), and THE STORM RUN after the surge (three gaps against a burning fuse); the Great Gap is typed, the boss */
+  /* "Check the beam" (review 2: a new move): from chapter 2 on, a friend says how long he built it; he taps It fits, or Fix it and types the length */
+  const later = (B.level(R.lv).ch || 'c1') !== 'c1';
+  R.move = again || rest <= 2 ? 'type' : (n === 4 || n === 16) ? 'who' : (n === 7 || n === 18) ? 'pick' : later && (n === 2 || n === 9) ? 'check' : 'type';
+  R.gale = !again && n >= 11 && n <= 13 && rest > 2; R.rush = R.gale && passed(R.lv);   /* GDIR: the fuse only on a road he has passed once; his first road of a skill gets the storm stretch without a timer (GREAT-GAMES 2) */
+  if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner('The storm is coming! Build fast!'); }
+  else if (n === 11 && R.rush) { banner('STORM RUN! Beat the fuse three times!'); SFX.page(); MUSIC.play('game-music-boss'); }
+  else if (n === 11 && R.gale) { banner('The storm is close! Keep building!'); SFX.wind(); W.gust(3); MUSIC.play('game-music-boss'); }
+  else if (rest === 4 && bossRoad() && !R.gate) { R.gate = true; W.night(true); banner('THE STORM GATE! Night falls on the last bridges of the chapter!'); W.flash(); SFX.wind(); W.gust(4); MUSIC.play('game-music-boss'); }
+  else if (rest === 2) { banner(R.gate ? 'Through the storm: three beams to the market!' : 'The Great Gap! Three beams to the market!'); SFX.page(); MUSIC.play('game-music-boss'); }
+  else if (R.move === 'who') { banner('Who’s right? Tap the friend with the right beam.'); }
+  else if (R.move === 'pick') { banner('Pick the beam that fits!'); }
+  else if (R.move === 'check') { banner('Check the beam! Does it fit?'); }
+  else if (kind === 'spire' && rest > 2) { banner('A rock spire! Land your beam on it.'); }
+  else if (crystal) { banner('A crystal! Answer fast to catch it.'); }
+  if (n === 14) MUSIC.play('game-music-play');
+  W.storm(true); W.shot('gap');
+  const sh = H.show(it), tag = again ? 'Again' : it.review ? 'Review' : B.level(it.lv).name;
+  /* the card counts the road's bridges (20), not the turns: a fact asked again is 'Again', not a new bridge (review 2); a phone shows the level name only */
+  $('#card').innerHTML = '<div class="sk-q"><div class="sk-qt"><small>' + esc(tag) + (again ? '' : '<span class="sk-bn"> · Bridge ' + Math.min(R.k, R.q.length) + ' of ' + R.q.length + '</span>') + '</small><h2' + (String(it.t || '').length > 14 ? ' class="sk-long"' : '') + '>' + sh.html.replace('{in}', '<span class="sk-slot" id="slot">?</span>') + '</h2></div>' +
+    '<button class="sk-hear" id="hear" aria-label="Hear it again">🔊</button><button class="sk-how" id="how">How to do it</button></div>'; requestAnimationFrame(crysPlace);
+  $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
+  S.speak(sh.say); W.talk();
+  if (R.move === 'who' || R.move === 'pick') choices(it); else if (R.move === 'check') check(it); else panel();
+  inp = ''; armed = true; askedAt = performance.now(); W.wait(true);
+  fuse(R.rush ? RUSH : 0);
+}
+const RUSH = 7;   /* seconds on the storm run's fuse */
+function fuse(secs) {
+  const old = $('#fuse'); if (old) old.remove(); clearTimeout(fuse.t); if (!secs) return;
+  const f = document.createElement('div'); f.id = 'fuse'; f.className = 'sk-fuse'; f.innerHTML = '<i style="animation-duration:' + secs + 's"></i>'; $('#card').appendChild(f);
+  const run = R, s0 = seq; fuse.t = setTimeout(() => { if (R !== run || seq !== s0 || !armed) return; f.classList.add('out'); W.surge(); SFX.wind(); banner('The fuse burned out! The storm is on you!'); }, secs * 1000);
+}
+/* "Who's right?" and "Pick the beam": the lengths come from the bank (the right one and near misses, shuffled); THE JUDGE decides the tap */
+const FRIENDS = ['dovid', 'tzvi', 'ari', 'eli'];
+function choices(it) {
+  const k = 3,   /* three friends, never two: a two-way Who's right? that pays is a coin flip (RULES 12, MISTAKES 56) */ o = B.choices(it.lv, it.i, k) || [], p = $('#panel');
+  if (!o.length) return panel();
+  const f0 = Math.floor(Math.random() * 4), says = ['It’s ', 'No, it’s ', 'I say '];
+  p.innerHTML = R.move === 'who'
+    ? '<div class="sk-who">' + o.map((v, j) => { const f = FRIENDS[(f0 + j) % 4]; return '<button class="sk-friend" data-v="' + esc(v) + '" aria-label="' + esc(f + ' says ' + v) + '"><img src="/pics/kabc-' + f + '-think.webp" alt=""><span class="sk-says">' + esc(says[j]) + '<b>' + esc(v) + '</b>!</span></button>'; }).join('') + '</div>'
+    : '<div class="sk-pick">' + o.map(v => '<button class="sk-beam" data-v="' + esc(v) + '"><b>' + esc(v) + '</b></button>').join('') + '</div>';
+  p.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (!armed) return; inp = b.dataset.v; const sl = $('#slot'); if (sl) sl.textContent = inp;
+    if (R.move === 'who') { const im = b.querySelector('img'); if (im) im.src = im.src.replace('-think', '-happy'); } b.classList.add('on'); send(); });
+  const said = R.move === 'who' ? o.map((v, j) => FRIENDS[(f0 + j) % 4] + ' says ' + v + '.').join(' ') + ' Who is right?' : 'Pick the beam: ' + o.join(', ') + '.';
+  setTimeout(() => { if (armed && cur === it) S.speak(said); }, 1400);
+}
+/* "Check the beam": a friend built a length (the right one or a near miss, from the bank); It fits sends his length to THE JUDGE,
+   Fix it opens the keypad and he types the length himself. The page never knows which it is. */
+function check(it) {
+  const o = B.choices(it.lv, it.i, 2) || [], p = $('#panel'); if (!o.length) return panel();
+  const v = o[Math.floor(Math.random() * o.length)], f = FRIENDS[Math.floor(Math.random() * 4)], nm = f[0].toUpperCase() + f.slice(1);
+  const still = (face, said) => '<div class="sk-check"><div class="sk-friend sk-still" id="ckf"><img src="/pics/kabc-' + f + '-' + face + '.webp" alt=""><span class="sk-says">' + said + '</span></div>';
+  p.innerHTML = still('think', 'I built <b>' + esc(v) + '</b>!') +
+    '<div class="sk-cbtn"><button class="sk-beam sk-fits" data-c="fits"><b>It fits</b></button><button class="sk-beam sk-fixit" data-c="fix"><b>Fix it</b></button></div></div>';
+  /* It fits: his choice sends the friend's length to THE JUDGE; the buttons go, and the friend's beam is laid (it lands, or falls short, or sticks out) */
+  p.querySelector('[data-c="fits"]').onclick = () => { if (!armed) return; inp = v; it.by = nm; it.noPay = true;   /* REV5 (RULES 12): It fits is right half the time by chance, so it never pays; only Fix it + the typed length pays */
+    const sl = $('#slot'); if (sl) sl.textContent = v;
+    p.innerHTML = still('think', 'Let\u2019s see!') + '</div>'; send(); };
+  /* Fix it (3G re-review): the friend's beam is laid across the gap first, so he SEES it miss; then he types the right length */
+  p.querySelector('[data-c="fix"]').onclick = () => { if (!armed) return; armed = false; const run = R;
+    p.innerHTML = still('think', 'Look at my beam.') + '</div>'; banner('Watch ' + nm + '\u2019s beam.');
+    W.look(Number(v), Number(B.judge(it.lv, it.i, v).right), res => { if (R !== run || cur !== it) return;
+      /* a beam that fits, sent back to be fixed, is a wrong judgment (2L review): not right first time, no pay, the streak breaks, the fact comes back */
+      if (res === 'land') judgedWrong(it);
+      const say = res === 'short' ? 'Too short! Type the right length.' : res === 'long' ? 'Too long! Type the right length.' : 'It did fit! Next time tap It fits. Type its length.';
+      panel(); armed = true; banner(say); S.speak(say); }); };
+  setTimeout(() => { if (armed && cur === it) S.speak(nm + ' built ' + v + '. Does it fit?'); }, 1400);
+}
+/* the storm creeps closer while he thinks (tension, never a loss) */
+function judgedWrong(it) {
+  if (it.again) return;
+  R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; R.streak = 0; setTimeout(hud, 160);
+  R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) });
+  it.again = true; S.miss = true; S.streak = 0;   /* what he builds now is not paid and not counted as right first time */
+}
+function stormTick() { MUSIC.check(); if (!R || !armed || R.fix) return; const d = W.storm(true); W.storm(true, d - 0.16);
+  if (d - 0.16 <= 2) {   /* the storm caught him: it blows a crystal away (or just shakes him) and rolls back */
+    W.storm(true, 6.5); W.flash(); SFX.wind();
+    if (R.crystals > 0) { R.crystals--; P.crystals = Math.max(0, P.crystals - 1); banner('The storm blew a crystal away! Build faster!'); } else banner('The storm caught you! Build faster!');
+    hud(); } }
+
+/* ---------- the keypad: digits, back, Build ---------- */
+function panel() {
+  const p = $('#panel');
+  p.innerHTML = '<div class="sk-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, '⌫'].map(k => '<button class="sk-key" data-k="' + k + '" aria-label="' + (k === '⌫' ? 'Back' : k) + '">' + k + '</button>').join('') +
+    go('Build', 'send', true) + '</div>';
+  p.querySelectorAll('.sk-key').forEach(b => b.onclick = () => key(b.dataset.k));
+  $('#send').onclick = () => send();
+}
+function key(k) {
+  if (!armed || (R && !R.fix && (R.move === 'who' || R.move === 'pick'))) return;
+  if (k === '⌫') inp = inp.slice(0, -1); else if (inp.length < 3) inp = (inp === '0' ? '' : inp) + k;
+  const sl = $('#slot'); if (sl) sl.textContent = inp || '?'; SFX.tick(0.2);
+  const s = $('#send'); if (s) s.disabled = !inp;
+}
+/* he built it: THE JUDGE decides; the world shows what his number makes */
+function send() {
+  if (!armed || !cur || !inp) return;
+  if (R && R.fix) return sendFix();
+  armed = false; W.wait(false); const burned = !!($('#fuse') && $('#fuse').classList.contains('out')); fuse(0);
+  const it = cur, v = B.judge(it.lv, it.i, inp), secs = (performance.now() - askedAt) / 1000; it.beatFuse = R.rush && !burned && secs <= RUSH;
+  it.sent = inp; it.right = v.right; it.secs = secs;
+  document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
+  const sb = $('#send') || $('#panel .on'); if (sb) sb.classList.add(v.ok ? 'ok' : 'no');
+  const run = R;
+  W.zoom(v.ok && !it.again && !it.helped && !it.noPay && secs <= ZOOM);
+  W.build(Number(inp), Number(v.right), res => { if (R !== run) return; if (v.ok) right(it); else miss(it, res); }, false, () => { if (R === run && !v.ok) missNow(it); });
+}
+const STREAK = ['On fire!', 'Super builder!', 'Unstoppable!', 'Bridge master!']; let streakW = 0;
+function right(it) {
+  if (it.noPay) S.paid = true;   /* a right It fits: the beam lands and the friend cheers, but a coin flip earns nothing and counts nothing */
+  else if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); }
+  R.built++; P.bridges++;
+  S.right(spot()); W.cheer(); setTimeout(hud, 460); if (it.noPay) banner('It fits! Good eye.');
+  if (!it.noPay && R.streak >= 2 && !S.mute) { const f = 523 * Math.pow(2, Math.min(R.streak - 2, 12) / 12); setTimeout(() => S.tone([[f, 0.07, 0.1, 'triangle'], [f * 1.5, 0.12, 0.1, 'triangle']]), 520); }   /* GDIR feel: a streak sound that climbs a step with every right in a row */
+  const ck = $('#ckf'); if (ck) { const im = ck.querySelector('img'); if (im) im.src = im.src.replace('-think', '-happy'); ck.querySelector('.sk-says').innerHTML = '<b>It fits!</b>'; }   /* the friend cheers his right check */
+  if (it.secs <= FAST && !it.again && W.grab()) { R.crystals++; P.crystals++; SFX.sparkle(); banner('You caught the crystal!'); } else W.lose();
+  const d = W.storm(true); W.storm(true, d + 2.4);
+  if (it.beatFuse) { W.storm(true, d + 5); banner('You beat the fuse! The storm falls back!'); }
+  else if (R.streak === 5 || R.streak === 10) banner(R.streak + ' in a row! The storm falls back!');
+  else if (R.streak === 3 || R.streak === 7 || R.streak === 13) { const w = STREAK[(streakW++) % STREAK.length]; banner(w + ' ' + R.streak + ' in a row!'); }   /* streak names change every time (ZOOM AND TRICKS) */
+  save(); afterLand();
+}
+/* the trick's name pops up over him (ZOOM AND TRICKS) */
+function trickPop(name) { const d = document.createElement('div'), sp = W.screenOf('boy'); d.className = 'sk-trick'; d.textContent = name;
+  d.style.left = Math.max(70, Math.min(innerWidth - 70, sp.x)) + 'px'; d.style.top = Math.max(60, sp.y - 40) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1100); }
+function afterLand() {
+  const run = R, kind = W.gap() && W.gap().kind;
+  setTimeout(() => { if (R !== run) return; SFX.step(); if (W.zooming()) SFX.whoosh && SFX.whoosh(); W.cross(() => { if (R !== run) return;
+    if (kind === 'market') return finale(); next(); }, kind !== 'market'); }, W.zooming() ? 90 : 220);   /* GDIR feel: the next fact comes up half way over (about 1 s from landing) */
+}
+/* the moment the beam gives way (or teeters): the miss counts, the fact comes back later; no words yet: he watches it happen (rule 15) */
+function missNow(it) {
+  if (it.missed) return; it.missed = true;
+  if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
+  R.streak = 0; GKIT.sound('game-sfx-soft-miss', 0.55); GKIT.music.level(0); S.wrong($('#panel') || $('#card')); setTimeout(hud, 160); W.lose();
+  const d = W.storm(true); W.storm(true, d - 1);
+  if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* the same fact soon, then a new fact of the same level */
+    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
+  $('#panel').innerHTML = '';   /* the keypad steps aside so the whole fall shows, on a phone too */
+  save();
+}
+/* after the fall and the climb back (or the teeter): one short line, then he builds it right (HoS 2026-12-16: "not a whole written text") */
+function miss(it, res) {
+  missNow(it);
+  const a = it.right, short = Number(it.sent) < Number(a);
+  const d = Math.abs(Number(a) - Number(it.sent)), cnt = isFinite(d) && d > 0 && Number.isInteger(d) ? d + (d === 1 ? ' plank ' : ' planks ') : '';   /* SKY-GDIR-2: say how many planks, so a 2-plank gap on a big fact is not missed */
+  const what = cnt ? cnt + (short ? 'short! ' : 'too long! ') : (short ? 'Too short! ' : 'Too long! ');
+  const line = (it.by ? it.by + '\u2019s beam: ' + (cnt ? what : what.toLowerCase()) : what) + H.fact(it, a) + '.';   /* at most 10 words (GKIT's miss rule) */
+  const steps = H.steps(it);
+  fixMode(it, line);
+  S.speak(line.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' take away ') + ' ' + (steps[0] || '') + ' Now you. Type ' + a + '.');
+}
+/* after a miss HE builds it right: the fact stays on the card, he types the answer the WHY card showed, and only then the beam goes in */
+function fixMode(it, line) {
+  R.fix = it; inp = '';
+  const sl = $('#slot'); if (sl) { sl.textContent = '?'; sl.classList.add('sk-fixing'); }
+  $('#card small').textContent = 'Build it right';
+  panel(); armed = true; banner(line, true);
+}
+function sendFix() {
+  const it = R.fix, run = R;
+  if (inp !== String(it.right)) { inp = ''; const sl = $('#slot'); if (sl) sl.textContent = '?'; $('#send').disabled = true; S.speak('Type ' + it.right + '.'); banner('Type ' + it.right + '.'); return; }
+  armed = false; R.fix = null; document.querySelectorAll('#panel button').forEach(b => b.disabled = true); const bn = $('#banner'); if (bn) bn.hidden = true;
+  R.built++; P.bridges++; W.fix(it.right, () => { if (R === run) { W.cheer(); afterLand(); } });
+}
+function howTo(it) {
+  it.helped = true; const h = H.howTo(it), w = $('#why'); w.hidden = false;
+  w.innerHTML = '<h3>How to do it</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="sk-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
+  S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; };
+}
+function spot() { const d = document.createElement('div'), sp = W.screenOf('gap'); d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
+
+/* ---------- 4. the Great Gap crossed: the finale, then the end card ---------- */
+function finale() {
+  const cr = $('.sk-crys'); if (cr) cr.hidden = true;   /* the market line names the crystals; on a phone the chip sat on its last word */
+  const run = R; W.storm(false); W.shot('finale'); W.finale(R.crystals); MUSIC.play(null); SFX.summit();
+  $('#card').innerHTML = '<div class="sk-intro">' + bubble(['You reached the market!', R.crystals ? 'Your ' + R.crystals + ' crystals light the lamps.' : 'The villagers cross your road!']) + '</div>';
+  $('#panel').innerHTML = '';
+  S.speak('You reached the market! ' + (R.crystals ? 'Your crystals light the lamps.' : 'The villagers cross your road!'));
+  setTimeout(() => { if (R === run) finish(); }, 7500);
+}
+const BAND = () => matchMedia('(max-width:700px)').matches ? 0.46 : 0.5;   /* where the deck sits: the middle of the open band between the card and the keypad */
+let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
+function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
+function finish() {
+  const r = R; R = null; cur = null; armed = false;
+  const n = RUN, ok = r.right, stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {}, L = B.level(r.lv);
+  const before = GEAR.filter(g => has(g.id)).map(g => g.id);
+  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
+  if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
+  const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0), win = pass;
+  const html = '<h2>' + (pass ? 'The road is open!' : 'Good building!') + '</h2>' + S.finish(stars) +
+    '<p class="sk-res">' + ok + ' of ' + n + ' beams right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + ' · <img src="/pics/game-crystal-flat.webp" alt="crystals" class="sk-crysi"> ' + r.crystals + '</p>' +
+    '<p class="sk-res2">' + (pass ? esc(L.name) + ': done.' : 'Get ' + PASS + ' of ' + n + ' to open the road. Try again!') + '</p>' +
+    got.map(g => '<div class="sk-newgear"><small>New gear</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
+  const say = pass ? 'The road is open! ' + got.map(g => 'New gear: ' + g.name + '.').join(' ') : 'Good building! Get ' + PASS + ' right to open the road. Try again!';
+  save(); W.upgrades(gear());
+  /* GSHARED (GKIT.payoff): the road shown open with its villagers, the stars, one voice line; then the end card */
+  const pl = pass ? 'The road is open! The villagers can cross.' : 'Good building! Try again to open the road.';
+  GKIT.payoff({ bg: pass ? '/pics/game-sky-open-2.webp' : '/pics/game-sky-dusk-1.webp', alt: pass ? 'Villagers wave across to the bridge builder' : 'Floating islands in the dusk sky', line: pl, stars: stars, go: 'Next', onDone: endCard });
+  function endCard() {
+  if (FROM) {   /* from a lesson: the gold button takes him back to it; he may play on first */
+    ui.innerHTML = '<div class="sk-end"><div class="sk-endcard">' + html + '<div class="sk-endbtns">' + go('Back to the lesson') + '<button class="sk-plain" id="tomap">' + (win ? 'Play on' : 'Try again') + '</button></div></div></div>';
+    S.speak(say); $('#go').onclick = backToLesson;
+    $('#tomap').onclick = () => { if (!win) return start(r.lv); const nx = B.levels.find(l => l.skill === L.skill && !passed(l.id)); start((nx || nextLevel()).id); };
+    return;
+  }
+  ui.innerHTML = '<div class="sk-end"><div class="sk-endcard">' + html + '<div class="sk-endbtns">' + go(win ? 'Next road' : 'Try again') + '<button class="sk-plain" id="tomap">The map</button></div></div></div>';
+  S.speak(say);
+  $('#go').onclick = () => win ? start(nextLevel().id) : start(r.lv);
+  $('#tomap').onclick = map;
+  }
+}
+
+/* ---------- keys ---------- */
+addEventListener('keydown', e => {
+  if (!armed) return;
+  if (/^[0-9]$/.test(e.key)) { key(e.key); e.preventDefault(); }
+  else if (e.key === 'Backspace') { key('⌫'); e.preventDefault(); }
+  else if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) send(); }
+});
+
+(async function () {
+  W = await createSky($('#world'));
+  W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime, step: SFX.step, creak: SFX.creak, boing: SFX.boing }); W.onTrick(trickPop);
+  W.band = BAND();
+  stormTimer = setInterval(stormTick, 400);
+  window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b }, armed, P, stage: S.state(), world: W.stats() }), send, start, map, title, key, answer: v => { if (!armed) return false;
+    const bs = [...document.querySelectorAll('#panel [data-v]')];
+    if (bs.length) { const b = bs.find(x => x.dataset.v === String(v)) || bs.find(x => !B.judge(cur.lv, cur.i, x.dataset.v).ok); b.click(); return true; }
+    inp = ''; String(v).split('').forEach(key); send(); return true; } };
+  const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
+  FROM = q.get('from') === 'lesson' && window.parent !== window;
+  /* ?lv= one level or a list (C1,A2,A4): two map rows can share a skill code (MATH.OPS.L03.03), so a lesson may name its levels (PROMPT-V4 section 4) */
+  const named = (q.get('lv') || '').split(',').map(x => B.level(x.trim())).filter(Boolean), pick = named.length ? named : rung;
+  const want = pick.find(l => !passed(l.id)) || pick[0];   /* the first of his levels he has not built yet */
+  if (want) { P.seen = true; save(); start(want.id); } else title();
+})();

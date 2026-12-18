@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My day</title>
+<link rel="stylesheet" href="../stage/stage.css">
+<style>
+/* THE DAY (seat BLEND, PROMPT-V6 section 2 step 3.4; HoS 2026-12-18: "each lesson is threaded together with that game ... the games
+   just naturally will ... be part of that day's work"). One page per subject and level: /day/?s=math&l=3 (s: math, grammar, words, reading).
+   Today is the first lesson of his level, in skill order, whose Learn or Play is not done. Two steps, Learn then Play; the one gold
+   Start opens the next one. Learn = the lesson (it marks itself when its check passes; a missed check gives the second set, never the
+   game). Play = its game at the same skill, opened straight at that level for one round; "Coming soon" keeps its place when the game
+   has no level yet. When both are done: Day done, and the next lesson waits for tomorrow. Kept on this device (games/half.js HALF.day). */
+body{margin:0;min-height:100vh;font-family:Andika,system-ui,sans-serif;color:#1f2a44;background:linear-gradient(#cfe3ff,#f6f1e4 60%)}
+main{max-width:760px;margin:0 auto;padding:22px 16px 30px}
+.dlevel{margin:0;font-size:18px;font-weight:700;color:#5b6b90;text-align:center}
+h1{margin:4px 0 16px;font-size:36px;line-height:1.15;text-align:center}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 20px}
+.step{position:relative;background:#fffdf6;border-radius:22px;padding:14px 14px 16px;box-shadow:0 6px 18px rgba(30,50,90,.16);border:3px solid transparent;text-align:center}
+.step.now{border-color:#f4b400;box-shadow:0 0 0 4px rgba(244,180,0,.25),0 8px 22px rgba(30,50,90,.2)}
+.step.done{opacity:.8}
+.step img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block}
+.step .num{font-size:15px;font-weight:800;letter-spacing:.08em;color:#9a6b12;text-transform:uppercase;margin:10px 0 2px}
+.step h2{margin:0;font-size:25px;line-height:1.15}
+.step p{margin:4px 0 0;font-size:18px;color:#4a5878}
+.step .tick{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:#2e9e5b;color:#fff;font-size:28px;font-weight:800;line-height:44px}
+.dhome{position:absolute;top:12px;left:14px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.85);color:#2b3a5c;font-weight:800;text-decoration:none;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.dhome:focus-visible{outline:3px solid #2b6cd4}
+@media (max-width:600px){.dhome{top:8px;left:8px;padding:6px 13px;font-size:15px}.dlevel{margin-top:40px!important}}
+.step .soon{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:#e9edf6;font-weight:800;color:#5b6b90}
+.go{text-align:center}
+.daydone{text-align:center;font-size:30px;font-weight:800;color:#2e7d4f;margin:0 0 8px}
+.tomorrow{text-align:center;font-size:19px;color:#4a5878;margin:0 0 6px}
+.trail{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:22px 0 0}
+.trail i{width:14px;height:14px;border-radius:50%;background:#c9d3e6}.trail i.ok{background:#2e9e5b}.trail i.half{background:#f4b400}.trail i.on{outline:3px solid #f4b400;outline-offset:2px}
+.none{text-align:center;font-size:22px;background:#fffdf6;border-radius:22px;padding:24px}
+@media (max-width:600px){h1{font-size:28px}.steps{grid-template-columns:1fr;gap:12px}.step{display:grid;grid-template-columns:42% 1fr;gap:10px;align-items:center;text-align:left;padding:10px}.step img{aspect-ratio:4/3}.step .num{margin-top:0}.step h2{font-size:21px}.step p{font-size:16px}.step .tick{width:34px;height:34px;font-size:22px;line-height:34px}}
+</style>
+</head><body>
+<main id="day" aria-live="polite"></main>
+<script src="../program/data.js"></script><script src="../stage/plan.js"></script><script src="../games/half.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var Q = new URLSearchParams(location.search), S = (Q.get('s') || 'math').toLowerCase(), L = String(Q.get('l') || '3');
+  var SUBJ = { math: [/^Math/, 'Math', '/pics/ycb-ic-math.webp'], grammar: [/^Grammar/, 'Grammar', '/pics/ycb-ic-writing.webp'],
+    words: [/^Word Study/, 'Word Study', '/pics/ycb-ic-reading.webp'], reading: [/^Reading/, 'Reading', '/pics/ycb-ic-reading.webp'] }[S];
+  var H = window.HALF, D = H.day, me = '/day/?s=' + encodeURIComponent(S) + '&l=' + encodeURIComponent(L);
+  window.HALF_DAY = true;   /* a game opened here ends after one round (games/half.js) */
+  var subj = SUBJ && (window.PROGRAM.subjects || []).filter(function (x) { return SUBJ[0].test(x.name); })[0];
+  var rows = ((subj && subj.grades && subj.grades[L]) || []).filter(function (r) { return r.lesson && /\.html$/.test(r.lesson); });
+  var key = function (r) { return r.lesson.replace(/^\//, '').replace(/\.html$/, ''); };
+  /* the way home (BLEND-6): a quiet link to his avenue, never a second gold button */
+  var HOME = '<a class="dhome" href="/" aria-label="Home">&#8592; Home</a>';
+  function draw() {
+    var title = 'Level ' + L + ' ' + (SUBJ ? SUBJ[1] : '');
+    if (!rows.length) { $('#day').innerHTML = HOME + '<p class="dlevel">' + title + '</p><h1>My day</h1><p class="none">These lessons are coming soon.</p>'; return; }
+    var st = rows.map(function (r) { return D.get(key(r)); }), today = D.ymd();
+    var i = 0; while (i < rows.length && st[i].learn && st[i].play) i++;
+    /* the day is done when the last lesson he finished was finished today: the next one waits for tomorrow */
+    var doneToday = i > 0 && st[i - 1].play === today && !(st[i] && (st[i].learn || st[i].play)), at = doneToday ? i - 1 : Math.min(i, rows.length - 1);
+    var r = rows[at], s = st[at], k = key(r), h = H.pick(k), ready = !!(h && h.ready), learnDone = !!s.learn, playDone = !!s.play;
+    var now = doneToday || (learnDone && playDone) ? '' : (learnDone ? 'play' : 'learn');
+    var step = function (n, cls, pic, alt, head, sub, extra) {
+      return '<section class="step ' + cls + '">' + (cls.indexOf('done') >= 0 ? '<span class="tick" aria-label="done">&#10003;</span>' : '') +
+        '<img src="' + pic + '" alt="' + alt + '"><div><p class="num">' + n + '</p><h2>' + head + '</h2><p>' + sub + '</p>' + (extra || '') + '</div></section>'; };
+    var html = HOME + '<p class="dlevel">' + title + ' · Day ' + (at + 1) + ' of ' + rows.length + '</p><h1>' + r.skill + '</h1><div class="steps">' +
+      step('1 · Learn', learnDone ? 'done' : (now === 'learn' ? 'now' : ''), SUBJ[2], SUBJ[1], 'The lesson', learnDone ? 'Done!' : 'Learn it step by step.') +
+      /* a game with no level yet is never 'Done': it keeps Coming soon, no tick (BLEND-6) */
+      step('2 · Play', ready && playDone ? 'done' : (now === 'play' ? 'now' : ''), h ? h.pic : SUBJ[2], h ? h.alt : '', h ? h.name : 'A game', !ready ? '' : playDone ? 'Done!' : 'Play it at the same skill.', !ready ? '<span class="soon">Coming soon</span>' : '') +
+      '</div>';
+    if (!now) {
+      var nx = rows[at + 1];
+      html += '<p class="daydone">Day done!</p>' + (nx ? '<p class="tomorrow">Tomorrow: ' + nx.skill + '</p>' : '<p class="tomorrow">You finished every lesson of this level!</p>');
+    } else html += '<div class="go"><button type="button" class="st-go" id="start">' + (now === 'play' && !ready ? 'Finish my day' : 'Start') + '</button></div>';
+    html += '<div class="trail" aria-label="the days of this level">' + rows.map(function (x, j) { var y = st[j]; return '<i class="' + (y.learn && y.play ? 'ok' : y.learn ? 'half' : '') + (j === at ? ' on' : '') + '"></i>'; }).join('') + '</div>';
+    $('#day').innerHTML = html;
+    var b = $('#start'); if (!b) return;
+    b.onclick = function () {
+      if (now === 'learn') { location.href = r.lesson + '?day=' + encodeURIComponent(me); return; }
+      /* Play: straight into the game at the lesson's level (never the game's map); Coming soon has nothing to open: the day is done */
+      if (!ready) { D.mark('play', k); draw(); return; }
+      H.open(h, function () { D.mark('play', k); draw(); });
+    };
+  }
+  draw();
+  window.__day = { rows: rows.map(key), draw: draw };
+})();
+</script>
+</body></html>

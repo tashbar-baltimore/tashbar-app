@@ -1,0 +1,50 @@
+/* v2/app/g5-words/ws22.js: Grade 5 Word Study, Unit 22 (Homophones). Code WS.G5.U22.
+   SOURCE: Mrs. Khaver's Words Book 5, Unit 22: her skill and all 20 words (sweet suite pray prey poll pole waste waist manor manner pier peer currant current presence presents council counsel stationery stationary); review eruption forgetful allergic kernel colonel.
+   New rule: homophones sound the same but have different spellings and meanings. The sentence tells you which spelling to use.
+   Memory helps: stationEry has e for envelope; stationAry has a for stAy. The sort is by meaning (person or animal / thing or place / action, idea or describing word; current is left out: it can be a thing or a flow); the real work is choosing the spelling from the sentence, the clue and the paragraph. Builds on: Grade 4 Unit 27. Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g5-ws22', skill: 'I can choose the right homophone.', builds: 'Level 4 Unit 27: homophones', teams: 'ee|ui|ay|ey|ai|ie|ou|er|or|ar|ll',
+say: { sweet: 'sweet: a taste, like sugar', suite: 'suite: a set of rooms (ui says /wee/)', pray: 'pray: talk to Hashem', prey: 'prey: an animal that is hunted', poll: 'poll: a vote (two l’s)', pole: 'pole: a long stick (o, silent e)', waste: 'waste: to use up for nothing', waist: 'waist: the middle of your body (ai)',
+ manor: 'man · or: a big house', manner: 'man · ner: a way of acting', pier: 'pier: a walkway over water (ie)', peer: 'peer: someone your age (ee)', currant: 'cur · rant: a small dried fruit', current: 'cur · rent: water or air that flows',
+ presence: 'pres · ence: being there', presents: 'pres · ents: gifts', council: 'coun · cil: a group that decides', counsel: 'coun · sel: advice', stationery: 'sta · tion · er · y: paper (e for envelope)', stationary: 'sta · tion · ar · y: not moving (a for stay)',
+ eruption: 'erupt + ion', forgetful: 'forget + ful', allergic: 'al · ler · gic', kernel: 'ker · nel: a seed of corn', colonel: 'col · o · nel: an army officer (Says kernel!)' },
+groups: [
+ { bin: 'people or animals', tap: 'a person or animal', tapSay: 'Tap words for people or animals.', words: ['prey', 'peer', 'council'] },
+ { bin: 'things or places', tap: 'a thing or place', tapSay: 'Tap words for things you can touch.', words: ['suite', 'pole', 'waist', 'manor', 'pier', 'currant', 'presents', 'stationery'] },
+ { bin: 'actions, ideas or how it is', tap: 'an action, idea or describing word', tapSay: 'Tap words that are not people or things.', words: ['pray', 'waste', 'manner', 'presence', 'counsel', 'poll', 'sweet', 'stationary'] }
+],
+SENT: {
+ sweet: 'The cake tasted very ___.', suite: 'The family stayed in a hotel ___.', pray: 'We ___ three times a day.', prey: 'The owl swooped down on its ___.', poll: 'The class took a ___ to pick a trip.', pole: 'The flag waved on a tall ___.', waste: 'Don’t ___ food.', waist: 'He tied a belt around his ___.',
+ manor: 'The rich lord lived in a ___.', manner: 'He spoke in a polite ___.', pier: 'The boat was tied to the ___.', peer: 'He helped a ___ in his class.', currant: 'Bubby baked a ___ bun.', current: 'The river ___ was strong.',
+ presence: 'We felt the rav’s ___ in the room.', presents: 'He got many ___ for his bar mitzvah.', council: 'The city ___ voted on the new park.', counsel: 'Zeidy gave me wise ___.', stationery: 'He wrote a letter on nice ___.', stationary: 'The gym bike is ___; it doesn’t move.'
+},
+CLUE: { suite: 'a set of rooms in a hotel', prey: 'an animal that is hunted', poll: 'a vote to see what people think', manor: 'a big house on a large estate', peer: 'someone your own age', counsel: 'advice', stationary: 'not moving', stationery: 'paper and envelopes for letters' },
+RHY: [ ['pole', ['goal', 'hole'], ['pale', 'pier']], ['peer', ['steer', 'cheer'], ['pair', 'waste']], ['waist', ['taste', 'paste'], ['west', 'sweet']], ['pray', ['sleigh', 'weigh'], ['pry', 'manor']] ],
+warm: [ ['eruption', 'The volcano had an eruption.'], ['forgetful', 'Zeidy is forgetful.'] ],
+review: [ ['allergic', 'He is allergic to nuts.'], ['kernel', 'A corn kernel popped.'] ],
+heart: [ ['colonel', 'The colonel led the army.'] ],
+cue: { peer: 'a boy your age', prey: 'an animal that is hunted', waste: 'to use up for nothing', presents: 'gifts', counsel: 'advice', poll: 'to ask many people' },
+sortSay: 'Sort by what each word means.', sortHint: 'Think of its meaning. The spelling tells you which one.',
+hook: { label: 'The bakery', title: 'Same sound, two words.', pic: '/pics/bakery-bread-shelves.webp', alt: 'Shelves of fresh bread and cakes in a bakery',
+ pair: [ { text: 'The cake tastes <b>sweet</b>.' },
+         { text: 'We slept in a hotel <b>suite</b>.' } ],
+ point: 'Sweet and suite sound the same. The meaning tells you the spelling.' },
+hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The cake tasted very ___.</p>', opts: ['suite', 'sweet'], right: 1, n: 'ee',
+ why: 'A taste: <b>sweet</b>. A suite is rooms.', pay: 'sweet!' },
+teach: [
+ { label: 'stationery', title: 'Watch me spell <em>stationery</em>.', parts: ['station', 'er', 'y'], notes: ['Paper and envelopes.', 'Think <b>e</b> for envelope: er.', 'Then <b>y</b>.'], end: 'Stationery: paper.' },
+ { label: 'stationary', title: 'Now <em>stationary</em>.', parts: ['station', 'ar', 'y'], notes: ['Not moving.', 'Think <b>a</b> for stay: ar.', 'Then <b>y</b>.'], end: 'Stationary: stays still.' },
+ { label: 'council', title: 'Now <em>council</em>.', parts: ['coun', 'cil'], notes: ['A group that decides.', 'It ends with <b>cil</b>. Counsel, with sel, is advice.'], end: 'coun · cil: council.' }
+],
+who: { kind: 'who', say: 'Which spelling fits? Who’s right?', show: '<p class="spsent">He tied a belt around his ___.</p>',
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'waist' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'waste' } ], right: 0, c: 'wayst',
+ why: 'The middle of your body: <b>waist</b>.', pay: 'Naftali read the sentence!', hint: 'Is it a body part?' },
+we3: { w: 'current', hint: 'Spell it: cur, then rent: flowing water.' },
+par: { who: 'Yehuda', pic: '/pics/bakery-bread-shelves.webp', alt: 'A bakery',
+ text: 'Abba spoke to the city counsel. He asked people not to waist water. Then we walked on the peer by the lake. A hawk caught its pray. I wrote about it on new stationary. Later I ate a suite plum.',
+ fix: [['counsel', 'council'], ['waist', 'waste'], ['peer', 'pier'], ['pray', 'prey'], ['stationary', 'stationery'], ['suite', 'sweet']] },
+oops: { say: 'Avi wrote presents for being there. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+ wrote: 'We felt the rav’s <b>presents</b> in the room.', opts: ['Presents are gifts. Being there is presence.', 'Presence has a long e.', 'Presence ends with ants.'], right: 0, n: 'ence',
+ why: 'Being there: <b>presence</b>.', pay: 'presence!', w: 'presence' },
+done: { say: 'I can choose the right homophone!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
+});
