@@ -37,8 +37,8 @@ function palace(){ roomBack='palace';
   const R=rankOf(K); Stage.on(); document.body.classList.add('inpalace'); if(scrollY>0) scrollTo(0,0);
   app.innerHTML=`<section class="palace"><div class="phead"><h2>${hisName()}'s palace</h2><p>${crown(R.name)} Each new rank opens a new room.</p></div>${palShelf()}
    <div class="rooms">${ROOMS.map(r=>{ const open=R.i>=r.rank || r.id==='library' || r.id==='treasury';   /* a room with its own courtyard door is his already: never shown locked here (REVIEW R1) */
-     return `<button class="room ${open?'open':'locked'}" data-room="${r.id}"><img src="${roomPic(r)}" alt="" loading="lazy"><span class="rname">${esc(r.name)}</span>
-       <small>${open?esc(r.what):'Opens for a '+esc(RANKS[r.rank].name)}</small>${open?'':'<i class="lock" aria-hidden="true">&#128274;</i>'}</button>`; }).join('')}</div>
+     return `<button class="room ${open?'open':'locked'}" data-room="${r.id}"><img src="${roomPic(r)}" alt="" loading="lazy"><span class="rname">${open?'':'<i class="lock" aria-hidden="true">&#128274;</i>'}${esc(r.name)}</span>
+       <small>${open?esc(r.what):'Opens for a '+esc(RANKS[r.rank].name)}</small></button>`; }).join('')}</div>
    <div class="row" style="justify-content:center"><button class="gold" data-go="court">Back to the courtyard</button></div></section>`;
   roomSay('palace');
   app.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{ const r=ROOMS.find(x=>x.id===b.dataset.room);
