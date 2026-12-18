@@ -147,11 +147,13 @@ hears its stars by `postMessage`. Kingdom lives on another site with another sig
 6. The lesson engine, one land at a time (section 7).
 
 ## HANDOFF (ONE-COURSE, at most 12 lines)
-- Done: this plan (77f0379); step 2, the K Kriyah pictures into `art/` (PR #1521, art only, no Mommy/Bubby);
-  step 3 first move, the letter train (`trainPage()`, play-gardentrain.js) on branch `claude/kriyah-garden-train`.
-- Why a side branch: `claude/kriyah-system` is SHIP's PR #1518; a push there restarts its tests. Merge the side branch into
-  `claude/kriyah-system` once #1518 and #1521 are live (main merged first, so `kkriyah-toytrain.webp` is in art/).
-- Next: Find the Mistake, then Memory Match (finish `claude/v2-k-kriyah-new-games`), same pattern: a Garden game, its ONE-LADDER row,
-  its VOICE-LINES lines, a play-garden<game>.js test, a look at 1366 and 390.
-- New voice lines (batch 2, after the 167): train-start, demo-car, demo-carwhich, "The letter train".
+- Done: this plan (77f0379); the K Kriyah pictures in `art/` (PR #1521, live 17:24 UTC, no Mommy/Bubby); on branch
+  `claude/kriyah-garden-train`: the letter train (`trainPage()`) and Find the mistake (`mistakePage()`, Yaakov's train with one
+  wrong car; nothing Hebrew said), each with its ONE-LADDER row, VOICE-LINES lines, play-garden<game>.js, looked at 1366 and 390.
+- Why a side branch: `claude/kriyah-system` is SHIP's PR #1518 (a push restarts its tests). Merge it in once #1518 is live.
+- FOR PRACTICE (pegsPage): `Stage.demo`'s hand outlives round 1 (its check `!!app.querySelector('.pegq')` stays true) and eats the
+  next tap for up to 1.5 s; the new games clear it on any tap (`handOff()` in app-garden.js). Same fix fits pegsPage.
+- Next: Memory Match (finish `claude/v2-k-kriyah-new-games` memory.js as a Garden game), then Dot Builder, then the end letters.
+- New voice lines (batch 2, after the 167): train-start, demo-car, demo-carwhich, mistake-start, mistake-found, demo-carwrong,
+  demo-tapwrong, and the plaques "The letter train", "Find the mistake".
 - Waits on: HOS QUESTIONS 1-4 (section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).

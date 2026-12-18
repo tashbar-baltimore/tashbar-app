@@ -297,7 +297,14 @@ ul.flags li{margin:6px 0}
 .tcar.in{animation:tcarin .4s ease}
 @keyframes tcarin{from{transform:translateY(-18px) scale(1.15)}to{transform:none}}
 .tchoice{font-size:min(14vw,92px);color:#14213d;display:grid;place-items:center;line-height:1}
-@media (max-width:600px){.trainq .train{margin-top:64px}}   /* the phone: below the treasure chest at the top right */
+@media (max-width:600px){.trainq .train{margin-top:64px}}
+.mistakeq .tcar{cursor:pointer;padding:0;min-height:0;box-sizing:border-box;font-weight:400;font-size:min(12vw,78px)}
+.mistakeq .pchoices[hidden]{display:none}
+.mistakeq .tcar.wrongcar{border-color:#e0b000;color:#9aa3b5;text-decoration:line-through}
+.mistakeq .tcar.shake{animation:tshake .4s}
+@keyframes tshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tbuilder{display:flex;justify-content:center;margin-top:6px}.tbuilder img{height:min(18vh,120px)}
+@media (max-width:600px){.mistakeq .train{margin-top:12px}.trainq .tcar{width:18vw;height:18vw;border-width:3px}.trainq .tengine{width:14vw;height:14vw}.trainq .train{gap:1.4vw}}   /* the phone: below the treasure chest at the top right */
 .pegq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
 .pegq .big{font-size:clamp(70px,14vw,130px)}
 

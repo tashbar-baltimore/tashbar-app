@@ -49,7 +49,8 @@ module.exports = {
   'abp-nek-tzeirei': ['מ', 'tzeirei'],
  },
  none: [
-  'kkriyah-toytrain',   // 2026-12-18 ONE-COURSE: looked at, a toy train engine, no writing     // looked at: no letter, nekudah or word in any language (rooms, word pictures, the gate, the walk, the road)
+  'kkriyah-toytrain',
+  'kkriyah-yaakov-think',   // 2026-12-18 ONE-COURSE: looked at, Yaakov thinking, no writing   // 2026-12-18 ONE-COURSE: looked at, a toy train engine, no writing     // looked at: no letter, nekudah or word in any language (rooms, word pictures, the gate, the walk, the road)
   'kk-bridge-closed',
   'kk-bridge-open',
   'kk-courtyard',
