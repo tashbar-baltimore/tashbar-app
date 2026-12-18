@@ -57,7 +57,7 @@ async function mount3(K, at, label){
   host.dataset.w3='1';
   host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
   W3 = K.M.createWorld(K.T, host.querySelector('.kk3d'), {at, art:'art/', onStep:()=>snd('step'), onDoor:o=>snd('door', o), debug:/[?&]debug\b/.test(location.search)});
-  run = live(host); await Promise.all([W3.ready, load(GEN.map(A).concat([A(TALK)], Object.values(YK).map(A)))]);
+  run = live(host, {w3:true}); await Promise.all([W3.ready, load(GEN.map(A).concat([A(TALK)], Object.values(YK).map(A)))]);
   requestAnimationFrame(() => requestAnimationFrame(() => { const v = host && host.querySelector('.kkveil'); if(v) v.classList.add('gone'); }));
   after(1400, () => { const v=host.querySelector('.kkveil'); if(v) v.remove(); });
   snd('ambience', true);
@@ -100,8 +100,9 @@ async function mount(kind, pic, label, from){
 /* the living scene: the camera (zoom and position, with tweens), the pointer's depth, a slow breath, and the sparkles */
 function live(h, o){
   const indoor = !!(o && o.indoor);   // in a room: still and calm (WORLD-PLAN 1.3): no birds across the ceiling, a little dust in the light
+  const w3 = !!(o && o.w3);   // the 3D walk has its own sky and water: no second layer of motes and birds over it (HoS 2026-12-18 "choppy"; FEEDBACK HOS-1218-1)
   const box=h.querySelector('.kkbox'), sc=h.querySelector('.kkscene'), front=h.querySelector('.kkfront'), cv=h.querySelector('.kkfx'), g=cv.getContext('2d');
-  let walking=0; const cam={z:1,x:0,y:0}, ptr={x:0,y:0,tx:0,ty:0}, parts=[], dpr=Math.min(2,root.devicePixelRatio||1); let tw=null, raf=0, on=true, last=performance.now();
+  let walking=0, dirty=true; const cam={z:1,x:0,y:0}, ptr={x:0,y:0,tx:0,ty:0}, parts=[], dpr=Math.min(2,root.devicePixelRatio||1); let tw=null, raf=0, on=true, last=performance.now();
   const glow={}; const dot = c => glow[c] || (glow[c]=(()=>{ const s=document.createElement('canvas'); s.width=s.height=64; const x=s.getContext('2d'), r=x.createRadialGradient(32,32,0,32,32,32);
     r.addColorStop(0,'#fff'); r.addColorStop(.25,c); x.fillStyle=c; const h=x.fillStyle; r.addColorStop(1, h[0]==='#' ? h+'00' : h.replace(/rgba?\(([^,]+),([^,]+),([^,)]+).*$/,'rgba($1,$2,$3,0)'));   /* fade to the same colour, see-through: fading to black drew grey rings, like dust on the sky */ x.fillStyle=r; x.fillRect(0,0,64,64); return s; })());
   const size=()=>{ cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; sc.style.fontSize=(box.offsetWidth/100)+'px'; }; size(); addEventListener('resize', size);
@@ -110,8 +111,9 @@ function live(h, o){
   const springs=[...sc.querySelectorAll('.kkspring')], birds=[]; let nextBird=performance.now()+2500;
   const calm=still();
   // floating golden motes in the air
-  if(!calm) for(let i=0;i<(indoor?12:46);i++) parts.push({mote:1, x:Math.random()*innerWidth, y:Math.random()*innerHeight, vx:(Math.random()-.5)*(indoor?4:8), vy:indoor?-1.5-Math.random()*3:-4-Math.random()*10, s:indoor?1.2+Math.random()*1.8:2+Math.random()*5, life:1e9, ph:Math.random()*6, c:Math.random()<.7?'#ffe38a':'#ffffff'});
-  function frame(t){ if(!on) return; const dt=Math.min(.05,(t-last)/1000); last=t;
+  if(!calm && !w3) for(let i=0;i<(indoor?12:46);i++) parts.push({mote:1, x:Math.random()*innerWidth, y:Math.random()*innerHeight, vx:(Math.random()-.5)*(indoor?4:8), vy:indoor?-1.5-Math.random()*3:-4-Math.random()*10, s:indoor?1.2+Math.random()*1.8:2+Math.random()*5, life:1e9, ph:Math.random()*6, c:Math.random()<.7?'#ffe38a':'#ffffff'});
+  function frame(t){ if(!on) return; if(document.body.classList.contains('kkhold')){ last=t; raf=requestAnimationFrame(frame); return; }   // the opening tour covers it (tour.js)
+    const dt=Math.min(.05,(t-last)/1000); last=t;
     if(tw){ const k=Math.min(1,(t-tw.t0)/tw.ms), e=tw.e(k); for(const p of ['z','x','y']) cam[p]=tw.a[p]+(tw.b[p]-tw.a[p])*e; if(k>=1){ const d=tw.done; tw=null; if(d) d(); } }
     const k=1-Math.pow(.025,dt); ptr.x+=(ptr.tx-ptr.x)*k; ptr.y+=(ptr.ty-ptr.y)*k;
     const br = calm?0:Math.sin(t/4200)*.008, dx = calm?0:Math.sin(t/7300)*.4, dy = calm?0:Math.cos(t/9100)*.3;
@@ -120,8 +122,9 @@ function live(h, o){
     front.style.transform=`translate3d(${ptr.x*-10}px,${ptr.y*-6}px,0)`;
     // true depth: each layer slides with the finger and zooms with the camera by its own amount (near things fast, the sky slow)
     for(const L of layers){ const s=1+(cam.z-1)*L.d*.55+(calm?0:br*L.d*2); L.el.style.transform=`translate3d(${(-ptr.x*1.6+dx*.6)*L.d}%,${(-ptr.y*.9+dy*.5)*L.d+(cam.y*L.d*.12)}%,0) scale(${s})`; }
-    g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,innerWidth,innerHeight);
-    if(!calm){ // birds: a small flock now and then, high in the sky, wings beating
+    const busy = parts.length || birds.length || (!calm && !w3 && (springs.length || !indoor));   // an empty layer is not cleared and redrawn every frame
+    if(busy || dirty){ g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,innerWidth,innerHeight); } dirty = busy;
+    if(!calm && !w3){ // birds: a small flock now and then, high in the sky, wings beating
       if(t>nextBird && !indoor){ nextBird=t+9000+Math.random()*9000; const dir=Math.random()<.5?1:-1, y0=innerHeight*(.06+Math.random()*.16), n=3+Math.floor(Math.random()*3);
         for(let i=0;i<n;i++) birds.push({x:dir>0?-40-i*28:innerWidth+40+i*28, y:y0+(i%2)*14+i*5, v:dir*(48+Math.random()*10), ph:Math.random()*6, s:5+Math.random()*3}); }
       g.globalCompositeOperation='source-over'; g.strokeStyle='rgba(30,40,70,.55)'; g.lineWidth=1.6; g.lineCap='round';
@@ -169,7 +172,7 @@ function guide(front, pose, line, where){
     if(big){ big.classList.remove('kksaid'); void big.offsetWidth; big.classList.add('kksaid'); }
     const ad = front.querySelector('.qadult:not([hidden])'); if(!(ad && ad.textContent.trim())) p.parentNode.classList.add('aloud'); });
   const pose2 = n => { now=n; hush(); const under = top===a?b:a; under.src=A(GEN[n]); under.classList.add('on'); top.classList.remove('on'); top=under; };
-  a.classList.add('on'); after(250, () => el.classList.add('in')); after(700, () => say(line));
+  a.classList.add('on'); after(250, () => el.classList.add('in')); after(700, () => { if(!document.body.classList.contains('kkhold')) say(line); });   // the opening tour speaks first (tour.js)
   return {say, pose:pose2, el};
 }
 /* Yanky, facing us, cheering the boy on */
@@ -231,7 +234,9 @@ async function gate3(o, K){
   const jl = host.querySelector('.kkdoors3'); jl.innerHTML = JEWELS.map((j,i)=>`<i class="kkjewel w3" data-j="${i}" style="--j:${i}"><b></b></i>`).join('');
   const jw = [...jl.querySelectorAll('.kkjewel')];
   const placeJ = () => { if(!host || W3!==W || host.dataset.w3!=='1' || !jl.isConnected) return; jw.forEach((el,i) => { const q=W.jewelAt(JEWELS[i]); if(!q){ el.style.display='none'; return; }
-      el.style.display=''; el.style.left=q.x+'px'; el.style.top=q.y+'px'; el.style.width=Math.max(14,q.d*.72)+'px'; }); requestAnimationFrame(placeJ); };
+      const o=el._q; if(!o) el.style.display='';   // written only when it moved (its own animation owns transform)
+      if(!o || Math.abs(o.x-q.x)>.4 || Math.abs(o.y-q.y)>.4){ el.style.left=q.x.toFixed(1)+'px'; el.style.top=q.y.toFixed(1)+'px'; }
+      const w=Math.max(14,q.d*.72); if(!o || Math.abs(o.w-w)>1){ el.style.width=w.toFixed(0)+'px'; el._q={...q, w}; } else el._q={...q, w:o.w}; }); requestAnimationFrame(placeJ); };
   placeJ();
   tap(nm, () => opened()); if(o.auto) after(2600, () => opened());
   function opened(){ if(!host || host.dataset.opened) return; host.dataset.opened='1'; nm.classList.add('away');
@@ -241,6 +246,18 @@ async function gate3(o, K){
     after(1300, () => { G.el.classList.add('away'); snd('enter'); W.through(() => { if(host && W3===W) o.onOpen(WHO[0]); }); });
   }
 }
+/* HOS-1218-7 (one path) and HOS-1218-8 (what each door does): each door's plaque shows a small picture of what is inside, its name
+   under it; until today's lesson is done (o.shut) only the gold door opens: the others wear a lock, and a tap on one points him to the gold door */
+const DOORPIC = {garden:'kk-warmup-garden', library:'ycw-k-library-1', treasury:'ycw-k-chest', map:'ycw-k-trophies-2'};
+function doorDress(scope, o){
+  scope.querySelectorAll('.kkdock .kkplaque, .kkdoor .kkhang').forEach(b => { const k=(b.closest('[data-door]')||b).dataset.door; if(DOORPIC[k] && !b.querySelector('.kkpic')) b.insertAdjacentHTML('afterbegin', `<img class="kkpic" alt="" src="${A(DOORPIC[k])}">`); });
+  if(!o.shut) return;
+  scope.querySelectorAll('.kkdoor, .kkdock .kkplaque').forEach(b => { if(!DOORPIC[b.dataset.door]) return; b.classList.add('kkshut');
+    (b.querySelector('.kkhang') || b).insertAdjacentHTML('beforeend', '<i class="kklock" aria-hidden="true">&#128274;</i>'); b.setAttribute('aria-label', (b.getAttribute('aria-label') || b.textContent.trim())+', after your lesson'); }); }
+function shutTap(d, o, G, scope){ if(!o.shut || !DOORPIC[d]) return false;
+  snd('tap'); G.say('First your lesson! Then this door opens.'); G.pose && G.pose(3);
+  scope.querySelectorAll('.kkdoor[data-door=read], .kkdock [data-door=read]').forEach(g => { g.classList.remove('kkcall'); void g.offsetWidth; g.classList.add('kkcall'); });
+  return true; }
 /* the courtyard in 3D: the five doors are real buttons laid over the painted doors; he walks to the one he taps */
 async function court3(o, K){
   const {front, reuse} = await mount3(K, 'court', 'The courtyard'); const W=W3;
@@ -253,19 +270,25 @@ async function court3(o, K){
   layer.innerHTML = Object.keys(DOORS).map((k,i)=>`<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="--i:${i}" aria-label="${esc(NAME[k])}"><span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k])}</b></span></button>`).join('');
   const btns = [...layer.querySelectorAll('.kkdoor')];
   // HOS-1218-4 ("labels covering some of the pictures"): the gold plate hangs below the fountain, never on it; people fade out behind any plate
-  // or the General's words (W.clear). The boxes are read first, from the layout already drawn, then the doors are moved: no extra layout a frame.
+  // or the General's words (W.clear). The boxes are read first, from the layout already drawn, then the doors are moved.
   const keep = () => [...btns.map(b => b.querySelector('.kkhang')), ...front.querySelectorAll('.kkdock .kkplaque'), front.querySelector('.kkguide .kkscroll')].filter(Boolean);   // on a phone the plates are the dock
-  const place = () => { if(!host || W3!==W) return;
+  let dropW = -1;
+  // the buttons follow the painted doors: moved by transform (no new layout), resized only when the size really changes (FEEDBACK HOS-1218-1)
+  let placed = false;   // placed once, they rest while the opening tour covers the courtyard
+  const place = () => { if(!host || W3!==W) return; if(placed && document.body.classList.contains('kkhold')) return requestAnimationFrame(place); placed = true;
     if(W.clear){ W.clear.length=0; for(const e of keep()){ const q=e.getBoundingClientRect(); if(q.width>0) W.clear.push({left:q.left-6, top:q.top-6, right:q.right+6, bottom:q.bottom+6}); } }
     const fr=W.fountainRect && W.fountainRect();
-    for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ b.style.display='none'; continue; }
-      b.style.display=''; b.style.left=r.left+'px'; b.style.top=r.top+'px'; b.style.width=r.width+'px'; b.style.height=r.height+'px'; b.style.fontSize=Math.max(9,Math.min(18,r.width/7))+'px';
-      if(b.classList.contains('kkgold')) b.style.setProperty('--drop', (fr ? Math.max(0, fr.bottom-(r.top+r.height)) : 0)+'px'); }
+    for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ if(b.style.display!=='none') b.style.display='none'; b._r=null; continue; }
+      const o=b._r; if(!o){ b.style.display=''; b.style.left='0px'; b.style.top='0px'; }
+      if(!o || Math.abs(o.left-r.left)>.4 || Math.abs(o.top-r.top)>.4) b.style.transform=`translate3d(${r.left.toFixed(1)}px,${r.top.toFixed(1)}px,0)`;
+      if(!o || Math.abs(o.width-r.width)>1 || Math.abs(o.height-r.height)>1){ b.style.width=r.width.toFixed(0)+'px'; b.style.height=r.height.toFixed(0)+'px'; b.style.fontSize=Math.max(9,Math.min(18,r.width/7)).toFixed(0)+'px'; b._r={...r}; }
+      else b._r={...r, width:o.width, height:o.height};
+      if(b.classList.contains('kkgold')){ const d=Math.round(fr ? Math.max(0, fr.bottom-(r.top+r.height)) : 0); if(d!==dropW){ dropW=d; b.style.setProperty('--drop', d+'px'); } } }
     requestAnimationFrame(place); };
   place();
-  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
-  iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
+  doorDress(host, o); iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court w3');
@@ -277,14 +300,16 @@ async function court3(o, K){
     after(back ? 1900 : 500, () => { if(W3!==W || !host) return; if(W.welcome) W.welcome(); G.pose(3); Y.hop(); snd('jewel');
       for(let k=0;k<3;k++) after(k*300, () => run.burst(innerWidth*(.3+.4*Math.random()), innerHeight*(.2+.25*Math.random()), 40, ['#ffd34d','#fff6c8','#ffffff'], 380, 1.3, 90));
       after(2600, () => { if(W3===W) G.pose(1); }); }); }
-  armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
+  armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups|tour)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
+    if(d==='tour'){ snd('tap'); return o.onGo(d); }   /* the opening tour plays over the courtyard (tour.js) */
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
+    if(shutTap(d, o, G, host)) return;
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=layer.querySelector(`.kkdoor[data-door="${d}"]`);
     if(door){ const [x,y]=center(door); run.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
     G.el.classList.add('away'); Y.away();
     layer.classList.add('going'); wentIn = {k:d, at:Date.now()};
     // the door swings open as he comes; he glides through into its warm light; the outside sound fades behind him (WORLD-PLAN 1.2)
-    W.toDoor(d, () => { snd('ambience', false); const v=document.createElement('i'); v.className='kkveil warm'; host.appendChild(v); after(420, () => { close(); o.onGo(d); }); }); }); });
+    W.toDoor(d, () => { snd('ambience', false); const v=document.createElement('i'); v.className='kkveil warm'; host.appendChild(v); after(280, () => { close(); o.onGo(d); }); }); }); });
 }
 
 /* The courtyard. o: {rank (html), read: words on the golden door, line, onGo(where)} where = read|garden|library|treasury|map|grownups|boys */
@@ -296,9 +321,9 @@ async function courtyard(o){
   sc.insertAdjacentHTML('beforeend', `<i class="kkdoorlight" aria-hidden="true"></i>` + Object.entries(DOORS).map(([k,[l,t,w,h]],i)=>
     `<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--i:${i}" aria-label="${esc(NAME[k][0])}">
       <span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
-  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
-  iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
+  doorDress(host, o); iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court');
   if(o.rose){   // a new rank: the whole courtyard celebrates (HoS: the castle ceremony on a new rank)
@@ -307,8 +332,10 @@ async function courtyard(o){
   else if(o.won) after(600, () => { if(!host || run!==R) return; G.pose(3); Y.hop(); snd('jewel');   // a lesson done: the General cheers, as in 3D (WORLD-PLAN 1.5)
     for(let k=0;k<3;k++) after(k*300, () => R.burst(innerWidth*(.3+.4*Math.random()), innerHeight*(.2+.25*Math.random()), 40, ['#ffd34d','#fff6c8','#ffffff'], 380, 1.3, 90));
     after(2600, () => { if(run===R) G.pose(1); }); });
-  armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
+  armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups|tour)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
+    if(d==='tour'){ snd('tap'); return o.onGo(d); }   /* the opening tour plays over the courtyard (tour.js) */
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
+    if(shutTap(d, o, G, host)) return;
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=sc.querySelector(`.kkdoor[data-door="${d}"]`), [l,t,w,h]=DOORS[d];
     if(door){ const [x,y]=center(door); R.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
     // he walks up to that door, then through the light
@@ -404,6 +431,6 @@ async function land(o){
    plates; today's door stays the one gold plaque. Until then the painted plaques, as now. */
 function iconDock(front){ const d = front.querySelector('.kkdock'); if(!d) return;
   fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(!J || !J.icons || !d.isConnected) return; const I = {garden:'lamp', library:'scroll', treasury:'chest', map:'crown'};
-    d.classList.add('kkicons'); d.querySelectorAll('.kkplaque:not(.main)').forEach((b, i) => { const k = I[b.dataset.door]; if(k){ b.classList.add('kkobjb'); b.style.setProperty('--b', (i*.45)+'s'); b.insertAdjacentHTML('afterbegin', `<img class="kkobj" alt="" src="${A('kk-icon-'+k)}">`); } }); }).catch(() => {}); }
+    d.classList.add('kkicons'); d.querySelectorAll('.kkplaque:not(.main)').forEach((b, i) => { const k = I[b.dataset.door]; if(k){ b.classList.add('kkobjb'); b.style.setProperty('--b', (i*.45)+'s'); { const q=b.querySelector('.kkpic'); if(q) q.remove(); } b.insertAdjacentHTML('afterbegin', `<img class="kkobj" alt="" src="${A('kk-icon-'+k)}">`); } }); }).catch(() => {}); }
 root.KriahGate = {gate, courtyard, garden, welcome, readers, land, close, WHO, art:A, still};
 })(window);

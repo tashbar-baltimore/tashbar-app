@@ -4,7 +4,12 @@ async function passGate(p, shot){
   await p.waitForSelector('.kkname, .kkdoor', {timeout:20000});
   if (await p.$('.kkname:not(.away)')) { if (shot) { await p.waitForTimeout(2600); await shot('gate-name'); } await p.click('.kkname', {force:true}); }
   await p.waitForSelector('.kkdoor', {timeout:25000}); await p.waitForTimeout(300);
+  await skipTour(p, shot);
 }
+// his first time in, the opening tour of the kingdom plays over the courtyard (tour.js): the grown-up's Skip
+async function skipTour(p, shot){ try{ await p.waitForSelector('.kktour', {timeout:1500}); }catch(e){ return; }
+  if (shot) { await p.waitForTimeout(6000); await shot('tour'); }
+  if (await p.$('.kktour [data-t=skip]:not([hidden])')) await p.click('.kktour [data-t=skip]', {force:true}); else await p.keyboard.press('Escape');   /* reduced motion: the tour is over at once and Skip is gone; Escape is its skip key */ await p.waitForSelector('.kktour', {state:'detached', timeout:5000}); }
 async function adult(p){ await passGate(p); await p.click('.kktop [data-door=grownups]', {force:true}); await p.waitForSelector('#app .panel'); }
 // sign-up: from the welcome gate (signed out) or straight from "Who is bringing him?" (signed in)
 async function start(p, role, shot){
@@ -30,10 +35,16 @@ async function place(p){
   await p.waitForSelector('.place .big'); for (let n=0; n<200 && await p.$('.place .big'); n++) await p.click('.place [data-a="1"]');
   await p.waitForSelector('#place0'); await p.click('#place0'); await adult(p);
 }
+// HOS-1218-7: until today's lesson is done only the gold door opens; a grown-up opens the rest for today (For grown-ups)
+async function openDoors(p){
+  await p.waitForSelector('.kkdoor', {timeout:25000}); if(!await p.$('.kkshut')) return;
+  await p.click('.kktop [data-door=grownups]', {force:true}); await p.click('[data-go=opendoors]');
+  await p.waitForSelector('.kkdoor', {timeout:25000}); await p.waitForTimeout(300);
+}
 // the Warm-up Garden from the courtyard, the way a boy goes: the garden door, then a game's plaque (catch, build, pegs, listen)
 async function garden(p, g){
-  await p.waitForSelector('.kkdoor', {timeout:25000}); await p.waitForTimeout(2500); /* the camera flies in first */ const wide = (p.viewportSize()||{}).width > 1000;
+  await openDoors(p); await p.waitForTimeout(2500); /* the camera flies in first */ const wide = (p.viewportSize()||{}).width > 1000;
   await p.click(wide ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]', {force:true});
   await p.waitForSelector(`.kkdock [data-g=${g}]`, {timeout:20000}); await p.waitForTimeout(400); await p.click(`.kkdock [data-g=${g}]`, {force:true});
 }
-module.exports = {passGate, adult, start, mic, named, place, garden};
+module.exports = {passGate, skipTour, adult, start, mic, named, place, garden, openDoors};

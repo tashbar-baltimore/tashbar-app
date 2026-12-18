@@ -41,6 +41,7 @@ const covers=p=>p.evaluate(()=>{
   await p.goto('http://localhost:'+srv.address().port+'/?debug'); await KK.start(p,'parent'); await KK.named(p,'Moshe');
   await p.waitForSelector('.kkname, .kkdoor',{timeout:20000}); if(await p.$('.kkname:not(.away)')) await look(p,'gate');
   await KK.passGate(p); await p.waitForTimeout(2600); for(let k=0;k<5;k++) await look(p,'courtyard'+(k?'-'+k:''));   // people walk: five looks
+  await KK.openDoors(p); await p.waitForTimeout(2600);
   for(const d of ['garden','library','treasury','map']){
    await p.click(wide?`.kkdoor[data-door=${d}], .kkdock [data-door=${d}]`:`.kkdock [data-door=${d}]`,{force:true}).catch(()=>{}); await p.waitForTimeout(5000); await look(p,d);
    await p.evaluate(()=>window.__kriah.court()); await p.waitForSelector('.kkdoor',{timeout:20000}); await p.waitForTimeout(2600); }

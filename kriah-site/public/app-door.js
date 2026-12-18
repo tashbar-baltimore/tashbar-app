@@ -121,7 +121,7 @@ function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length==
       ${cloud ? '' : '<p class="muted">This copy saves nothing, so you may also <button class="plain" id="micskip">go on without the microphone</button>.</p>'}</div>
     ${cloud ? `<p class="agree">By going on, you agree that his reading, never with a name, may be recorded and used to help other children learn to read.</p>`
       : '<p class="muted">This copy is on this device only. It saves no recordings.</p>'}
-    <button class="gold" id="micgo" hidden disabled>Go to the gate</button>`);
+    <button class="gold" id="micgo" hidden disabled>${JOIN.boys.length===1 && JOIN.flow.includes('start') ? 'Next' : 'Go to the gate'}</button>`);   // HOS-1218-2: the button says where it goes (a new boy: "Where does he start?" comes next)
   let heard = false; const $ = id => document.getElementById(id), meter = app.querySelector('.meter');
   const ready = () => { $('micgo').disabled = !heard; };
   const listen = async () => { $('micx').hidden = true;

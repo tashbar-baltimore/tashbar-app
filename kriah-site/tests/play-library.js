@@ -22,7 +22,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    });
  // the way in: his name at the gate, the courtyard's Library door, then "Read a page (with a grown-up)"
  await p.evaluate(()=>{ const K=window.__kriah.K; window.__items=K.S.items; K.S.items={}; });   // the shelf as a newly placed boy sees it: no old practice history (put back below)
- await KK.passGate(p); await p.waitForTimeout(2500); await p.click(vp.width>1000?'.kkdoor[data-door=library]':'.kkdock [data-door=library]',{force:true});
+ await KK.passGate(p); await KK.openDoors(p); await p.waitForTimeout(2500); await p.click(vp.width>1000?'.kkdoor[data-door=library]':'.kkdock [data-door=library]',{force:true});
  await p.waitForSelector('[data-go=page]',{timeout:20000});
  { const n=await p.$$eval('.pegshelf .pegmini',x=>x.length);   // a boy placed at lesson 50 never saw the earlier 'meet' cards: his letters and nekudos are on the shelf all the same (REVIEW 2026-12-17)
    ok(n>=30, vp.width+': a placed boy finds the letters and nekudos he knows on the Library shelf ('+n+')'); }

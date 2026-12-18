@@ -43,5 +43,11 @@ const onGo = (app.match(/Gate\.garden\(\{[^\n]*?onGo:g=>\{([^\n]*)/) || [, ''])[
 GAMES.filter(g => g !== 'pegs').forEach(g => ok(onGo.includes(`g==='${g}'`), `the Garden's ${g} has its handler in app.js`));
 ok(/else pegsPage\(\)/.test(onGo), "the Garden's Which picture? has its handler in app.js");
 
+// HOS-1218-5 (icons stay still): an animation name is defined once. A second @keyframes with the same name silently replaces the
+// first everywhere (the breathing lantern's 0.7-1.15 once made the General grow and shrink).
+{ const css = fs.readFileSync(path.join(pub, 'site.css'), 'utf8') + '\n' + all, seen = {}, twice = [];
+  for (const m of css.matchAll(/@keyframes\s+([\w-]+)/g)) { if (seen[m[1]]) twice.push(m[1]); seen[m[1]] = 1; }
+  ok(!twice.length, 'every animation name is defined once (' + (twice.join(', ') || Object.keys(seen).length + ' names') + ')'); }
+
 console.log(bad ? bad + ' FAILED' : 'one door, one ladder: every old feature has its home, no old door left');
 process.exit(bad ? 1 : 0);
