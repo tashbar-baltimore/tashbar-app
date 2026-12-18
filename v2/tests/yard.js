@@ -11,7 +11,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'yard');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.YARDBANK, H = win.YARDHELP;
-  const want = 'K1 K2 K3 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4 D5 D6 W1 W2 Q1 Q2 Q3 R1 R2 R3 Q4 Q5 Q6 Q7 Q8 Q9 X1 V1 V2 V3 V4';
+  const want = 'K1 K2 K3 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4 D5 D6 W1 W2 Q1 Q2 Q3 R1 R2 R3 Q4 Q5 Q6 Q7 Q8 Q9 X1 V1 V2 V3 V4 M1 M2 M3 M4 M5 M6 N1 V5 V6';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Yard bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
@@ -105,6 +105,8 @@ module.exports = async function (browser) {
           for (let j = 0; j < g.length; j++) for (let c = 0; c < g[j]; c++) await pg.click('.yd-pm[data-k="' + ks[j] + '"][data-d="1"]'); }
         else if (it.op === 'div') { const r = String(B.judge(it.lv, it.i, '').right).split(' R ');   /* he writes how many each, then what is left */
           for (let j = 0; j < 2; j++) { await pg.click('.yd-pile[data-i="' + j + '"]'); for (const c of r[j]) await pg.click('.yd-key[data-k="' + c + '"]'); } }
+        else if (it.op === 'big') { for (const c of String(B.judge(it.lv, it.i, '').right)) await pg.click('.yd-key[data-k="' + c + '"]'); }   /* The Big Numbers: he writes it on the slip */
+        else if (it.op === 'order') { for (const v of String(B.judge(it.lv, it.i, '').right).split(', ')) await pg.keyboard.press(String(it.d.map(String).indexOf(v) + 1)); }   /* the wagons, smallest first */
         else if (it.lv === 'D5') { const k = it.d[1] - it.d[0];   /* count up: blocks and beams on until the wagon holds the second number */
           for (let c = 0; c < k % 10; c++) await pg.click('.yd-pm[data-k="o"][data-d="1"]'); for (let c = 0; c < Math.floor(k / 10); c++) await pg.click('.yd-pm[data-k="t"][data-d="1"]'); }
         else if (it.op === 'hop') { const k = it.d[1] - it.d[0], key = it.lv === 'K3' || Math.abs(k) === 1 ? 'o' : Math.abs(k) === 10 ? 't' : 'h';   /* he turns the first load into the second */
@@ -190,6 +192,7 @@ module.exports = async function (browser) {
     await ctx.close();
   }
   if (/^taps:/.test(process.env.YARD_ONLY || '')) { for (const lv of process.env.YARD_ONLY.slice(5).split(',')) await taps(lv, 3); return out; }   /* YARD_ONLY=taps:A8,A6: the bank and only those levels, played with the buttons */
+  if (process.env.YARD_ONLY === 'play') { await play(1366, 768, 'B1', 30, [2, 9]); await play(390, 844, 'C2', 4, [1]); await play(390, 844, 'J1', 3, [0]); await play(1366, 768, 'B4', 2, [0]); return out; }   /* only the rounds with misses (RULES 20) */
   if (process.env.YARD_ONLY === 'race') { await opening(1366, 768); await opening(390, 844); await race(1366, 768, [3]); await race(390, 844, []); return out; }   /* only the Gate Raising */
   await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3); await taps('A7', 3); await taps('A8', 3); await taps('A9', 2); await taps('D1', 3); await taps('D2', 3); await taps('D3', 2); await taps('D4', 3); await taps('D5', 3); await taps('D6', 2); await taps('W1', 2); await taps('W2', 2); await taps('Q1', 2); await taps('Q2', 3); await taps('Q3', 3); await taps('R1', 3); await taps('R2', 3); await taps('R3', 3); await taps('Q4', 2); await taps('Q5', 2); await taps('Q6', 2); await taps('Q7', 2); await taps('Q9', 2); await taps('X1', 2); await taps('V1', 2); await taps('V3', 2); await taps('V4', 2);
   await taps('K3', 3); await taps('K4', 3); await taps('K2', 2);   /* The Tiny Yard (YARD-K) */

@@ -214,3 +214,15 @@ PROMPT-V6 section 2 step 3.1, lowest level first: the four Level 2 math lessons 
 
 ### YARD-CS3 fixes (RD2 review, Needs work)
 Q8/Q5 miss: one step a line (game.js splits missSay on newlines into .yd-step lines); X1 kinds 4-5 tag 'Times first'; Q7 miss '24 hundreds = 2400.' (the lesson's words). Re-review asked as YARD-CS3-FIX. Small, left: X1 has 14 repeated items, Q7 has 2 (harmless).
+
+### RULES 20: a miss costs (HoS 2026-12-18)
+A first-try miss in a normal round takes away the last stone he laid this round (it slips off the gate in about half a second, `world.js unlay()`) and one mark off his tray (`S.filled--`); the order comes back 2 orders later (and a new one of the same job 7 later), so he earns the stone again. Never a stone from an earlier day (`R.base`). The Gate Raising keeps its arch: there one miss already costs the keystone (9 of 10). Wrong-on-purpose test (my play, A2 at 1366): 3 right then a miss: tray 3 -> 2; 10 wrong in a row leave no stones, each stops on its miss card ("Got it"), with no crane, no cheer, no money; 10 right lay 10 stones with the crane and the cheers. Own score for ingredient 6: 4 (GDIR re-score asked with YARD-CS6).
+
+### YARD-CS6: The Big Numbers (M1-M6), past 9,999
+New kind 'big': one slip and the keypad (up to 7 digits; the card's slot shows the commas as he types). M3 uses 'order' with signs only (big loads cannot be built). Levels, each the lesson's own words: M1 pv5a write it in digits (miss '340 thousands, 0 hundreds, 8 tens, 1 one: 340,081.'), M2 pv5b (a digit that comes twice: how many times; 10 times as much; what is the bright digit worth), M3 pv5c line up four (count the digits first), M4 pv5d round to the nearest thousand / ten thousand / hundred thousand ('Look one place right'), M5 add5 and M6 sub5 in columns (miss: one step a line; 'trade across the zeros'). On a phone a long step wraps inside the card; wagon boards shrink 7-character numbers. Coming soon Yard 26 -> 20.
+Left for the Yard (20): Level 5 whole-number lessons mul6, div6a, div6b, expr6, eq6, ord6, pv6a, gcf7 (next, in that order after reading each); fractions and decimals (efr5, afr5, mix5, dfr6, mdec6, mfr6, ufr6, dec7, dec8) fit GAME7 (The Bakery) better; cgrid6, conv6, vol6 fit GAME8 (Market Street). Ask those seats before building them here.
+Then: ZOOM-AND-TRICKS (HoS: right after the Coming soon levels), and graphics (3, waits on order GAME-E5-4).
+
+### YARD-CS7: Level 5 multiply and divide (N1, V5, V6)
+N1 mul6 two rows ('big'; miss: Row 1, Row 2, Add), V5 div6a divide by a 2-digit number ('div'; miss: round to tens, try, too big or too small, check), V6 div6b long division by a 2-digit number ('div', commas; miss: one place at a time, '6 ÷ 15: none, write 0', check). Coming soon Yard 20 -> 17. New check: `YARD_ONLY=play node v2/tests/yard.js` runs only the rounds with misses (the full run takes over 25 minutes). Miss-line sums checked by a scratch script (every 'x op y = z' in N1, V5, V6, M5, M6, Q5, Q8, Q9, V1-V3: 5,016 sums, 0 wrong).
+Next: expr6, eq6, ord6, pv6a, gcf7 (read each first); then ZOOM-AND-TRICKS.
