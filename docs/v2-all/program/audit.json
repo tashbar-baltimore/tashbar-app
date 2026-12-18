@@ -5925,9 +5925,7 @@
  },
  "g7-words/ws5": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -5943,15 +5941,14 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g7-words/ws6": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -5967,15 +5964,14 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g7-words/ws7": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -5991,15 +5987,14 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g7-words/ws8": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -6015,15 +6010,14 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g7-words/ws9": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -6039,9 +6033,10 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g8-math/exp9": {
   "exceptions": [],
