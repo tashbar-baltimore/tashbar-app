@@ -1,0 +1,21 @@
+{"batch": "GAME7-1-FIX", "game": "The Bakery (B1, B2, B3, and the Level 3 mornings B3E, B3B, B3C, B3D)", "reviewer": "session_01NmKrTjYpvzhGPYFLkqUd61 (REV3; built none of the Bakery)", "date": "2026-12-18", "kind": "re_score (GDIR, all 10)",
+ "how": "Read the fix (game.js, bank.js). Ran node v2/tests/bakery.js with BK_SHOTS and looked at the screens of B1-B3 and B3B at 1366 and 390: opening, orders of each kind, right (trick), miss, How to do it, payoff. Ran it again for the FAILS line (see the LANES row).",
+ "verdict": "NEEDS WORK (two scores below 4)",
+ "great_scores": {"1 story": 4, "2 suspense": 4, "3 movement": 4, "4 graphics": 2, "5 feel": 4, "6 miss costs": 4, "7 something new": 3, "8 progress": 4, "9 sound": 4, "10 skill is the action": 4},
+ "checked": [
+  "3 movement: the order sits in a small ticket at the top, the work sits on the painted bakery (the bakery shows all round it at 1366), steam over the ovens, the family walks out at the bottom with the order. Up from 2.",
+  "2 suspense: the wall clock moves toward candle lighting, the last 3 orders are 'Shabbos orders: n to go' with a gold ticket and Tzvi Hirsch's line. Up from 2.",
+  "5 feel: a quick right first try tosses the pie with its name ('Toss!'), the camera tips; tricks never twice in a row (game.js line 326); streak names rotate. Up from 3.",
+  "8 progress: the 'Sent' shelf fills along the bottom and is kept; crumbs. Up from 3.",
+  "9 sound: each order line is spoken (S.speak), music changes for the Shabbos orders. Up from 3.",
+  "6 miss: at 390 the miss card sits under the order, so the order line stays in view ('Too long! Count the jumps again.' gives no number)."
+ ],
+ "why_and_one_change": {
+  "4 graphics": "The pie, the trays and the babka bar are still drawn in code (RULES 17 caps this at 2). Waits on the picture order (HOS QUESTION in the HANDOFF), as the row says. One change: swap in the pictures as they come; nothing else to do here now.",
+  "7 something new": "B3 now mixes jumps and line orders, but B3E (Name the part) and B3B (The same amount) are each one kind 8 times in a row ('never 3 in a row' in game.js line 83 only works when a level has more than one kind). One change: give B3E and B3B a second kind on the same fractions (B3E: a cut order 'cut it in 5ths, box 2'; B3B: a big order 'which is more, 2/3 or 4/6?' answered 'the same')."
+ },
+ "notes": [
+  "bank.js lines 43 and 55: 'The big Shabbos order! Cut it in ...' can come first in the morning (B1 shows it as order 1 of 8), while the game calls only the last 3 the Shabbos orders. Drop 'The big Shabbos order!' from the item text; the game says it for the last 3."
+ ],
+ "wrong_answers": []
+}
