@@ -7,8 +7,9 @@
    other branches), so two picture pull requests that add different pictures touch different lines and never clash. Counts go to the screen.
           node tools/art-catalog.js --check      only check (exit 1 on a problem); node tests/run.js runs the same check
    What it does:
-   - lists every file in art/pics, art/originals, art/sounds and art/models (a picture's original has the same name as its
-     app-ready file: pics/x.webp + originals/x.jpg are ONE item, id "x");
+   - lists every file in art/pics, art/sounds and art/models. Full-size originals are NOT kept in the project (HoS 2026-12-18: "keep this
+     whole program as light as possible"): the original stays in the Art Inbox (Drive) or the email it came in; the last commit that
+     still had art/originals is claude/kriyah-system 3294350d3;
    - fills empty cells from what the apps already know: alt text, source, licence and author from TL_PICS (src/RealPics.html),
      which screens show it from TL_PIC_MAP (question screens and the PICS-2 teaching keys of src/RealPicsTeach.html), texts
      (texts/: "pic:"), any 1.0 file in src/ or packs/ or 2.0 file in v2/app/ that names the file, and the date it first came in (git);
@@ -21,7 +22,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), vm = require('vm'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), ART = path.join(ROOT, 'art'), CAT = path.join(ART, 'CATALOG.md');
-const KINDS = ['pics', 'originals', 'sounds', 'models'];
+const KINDS = ['pics', 'sounds', 'models'];   // originals are not kept in the project (HoS 2026-12-18); the original stays in the Art Inbox or the email it came in
 const LIMIT = { pics: 200 * 1024, originals: 1.5 * 1024 * 1024, sounds: 2 * 1024 * 1024, models: 10 * 1024 * 1024 }, MAX_W = 1100;
 const EXT = { pics: /\.(webp|jpe?g)$/, originals: /\.(jpe?g|png|ogg|wav)$/, sounds: /\.(mp3|ogg|wav|m4a)$/, models: /\.(glb|gltf|obj|usdz)$/ };
 const COLS = ['id', 'files', 'shows', 'cast', 'band', 'source', 'licence', 'author', 'ordered / made by', 'used by', 'date', 'alt', 'sha256'];
@@ -198,7 +199,7 @@ function render({ rows, packed, branch }, withBranches) {
 One row per piece of art, for 1.0, 2.0 and every future app. **Search this page first** (Ctrl+F: a thing, a character, a lesson id),
 reuse what fits, and add what you make. How: \`art/README.md\`. Made by \`node tools/art-catalog.js\` (it keeps hand-written rows and cells).
 
-Library: \`art/pics\`, \`art/originals\`, \`art/sounds\`, \`art/models\`. Run \`node tools/art-catalog.js\` to see the counts, and
+Library: \`art/pics\`, \`art/sounds\`, \`art/models\` (no originals: they stay in the Art Inbox). Run \`node tools/art-catalog.js\` to see the counts, and
 \`node tools/art-catalog.js --branches\` to see art on other branches that is not in the library yet. (No counts on this page, so picture
 pull requests never clash on it.)
 
@@ -243,7 +244,10 @@ function check() {
     const b = fs.readFileSync(f.abs); if (b.length > LIMIT[f.kind]) problems.push('art/' + f.rel + ' is too big (' + Math.round(b.length / 1024) + ' KB, max ' + Math.round(LIMIT[f.kind] / 1024) + ' KB)');
     if (f.kind === 'pics') { const w = widthOf(b); if (w == null) problems.push('art/' + f.rel + ': cannot read the picture size'); else if (w > MAX_W) problems.push('art/' + f.rel + ' is too wide (' + w + ' px, max ' + MAX_W + ')'); }
     const h = sha(b); if (byHash.has(h)) problems.push('the same file is in the library twice: art/' + byHash.get(h) + ' and art/' + f.rel + ' (keep one)'); else byHash.set(h, f.rel); }
-  for (const f of listDir(ART)) if (!/^(README|CATALOG)\.md$/.test(f)) problems.push('art/' + f + ': put art in art/pics, art/originals, art/sounds or art/models');
+  for (const f of listDir(ART)) if (!/^(README|CATALOG)\.md$/.test(f)) problems.push('art/' + f + ': put art in art/pics, art/sounds or art/models (originals are not kept here)');
+  /* no full-size originals, no stored screenshots (HoS 2026-12-18: "keep this whole program as light as possible ... really delete"); a merge from an old branch can bring them back */
+  for (const d of ['art/originals', 'v2/screens', 'docs/samples']) { let n = ''; try { n = cp.execSync('git ls-files -- ' + d, { cwd: ROOT, encoding: 'utf8' }).trim(); } catch (e) {}   // only files in the project count; a test may save pictures there on a builder's own machine
+    if (n) problems.push(d + '/ is back in the project: it was deleted on 2026-12-18 to keep the project light (originals stay in the Art Inbox; screenshots are never stored). Remove it: git rm -r ' + d); }
   /* the old places (before 2026-11-24): art lives only in art/, one copy (a merge from an old branch can bring them back) */
   for (const d of ['web/pics', 'web/sounds', 'voice-samples']) for (const f of listDir(path.join(ROOT, d))) problems.push(d + '/' + f + ': art lives only in the shared library art/ (one copy); move it there with its catalog row, or delete this old copy');
   return problems;
