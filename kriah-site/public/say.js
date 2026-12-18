@@ -42,10 +42,12 @@ function machineOk(t){ t = String(t).replace(/\s*\bKriyah\b/g, '');
 const Say = {
   name(n){ child = norm(n); },
   stop(){ try { if(cur){ cur.pause(); cur = null; } const s = syn(); if(s) s.cancel(); } catch(e){} },
-  /* speak a line to the child; returns 'rec', 'machine' or '' (not spoken: muted, Hebrew, or no voice here) */
-  speak(t, heb){ t = norm(t); if(!t) return ''; last = t; lastHeb = !!heb; this.stop(); if(muted()) return '';
+  /* speak a line to the child; returns 'rec', 'machine' or '' (not spoken: muted, Hebrew, or no voice here).
+     why: '' (spoken), 'heb' (it waits for its recording: the grown-up says it), 'muted', 'novoice' */
+  why: '',
+  speak(t, heb){ t = norm(t); this.why = ''; if(!t) return ''; last = t; lastHeb = !!heb; this.stop(); if(muted()){ this.why = 'muted'; return ''; }
     const id = idOf(t); if(id){ try { cur = new Audio('sfx/kk-say-'+id+'.mp3'); cur.play().catch(()=>{}); return 'rec'; } catch(e){} }
-    const s = syn(), m = heb ? null : machineOk(t); if(!s || !m) return '';
+    const s = syn(), m = heb ? null : machineOk(t); if(!m){ this.why = 'heb'; return ''; } if(!s){ this.why = 'novoice'; return ''; }
     try { const u = new SpeechSynthesisUtterance(m); if(voice) u.voice = voice; u.lang = (voice && voice.lang) || 'en-US'; u.rate = .92; u.pitch = .95; s.speak(u); return 'machine'; } catch(e){ return ''; } },
   /* a place's name, said when he points at it (a door, a game): does not replace the General's last line.
      keep: the showing hand's whole instruction, which the ear then says again (he may have missed it) */

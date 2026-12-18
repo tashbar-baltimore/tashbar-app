@@ -845,3 +845,8 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 @media (max-width:760px){.qpath{gap:8px}.qpath i{width:19px;height:19px}
  /* the lesson's name on the first screen sits on a dark plate under his row of lights, never ghosting through them */
  .kkfront.inroom .qbanner{top:282px;padding:8px 16px;border-radius:16px;background:#120a04cc;width:auto;max-width:92vw}}
+
+/* VOICE: a line that waits for its recording: the Hebrew he looks at glows; the grown-up is asked to read the scroll to him */
+.kkscroll.aloud::after{content:"Grown-up: read it to him";position:absolute;left:18px;top:-40px;white-space:nowrap;background:#1b2a4a;color:#fff;font:700 14px/1 Nunito,system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 4px 10px #0006}
+.kksaid{animation:kksaid 1.6s ease-in-out 2}
+@keyframes kksaid{50%{text-shadow:0 0 18px #ffd34d,0 0 36px #ffd34daa;filter:drop-shadow(0 0 10px #ffd34d)}}

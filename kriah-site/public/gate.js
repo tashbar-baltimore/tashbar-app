@@ -161,7 +161,13 @@ function guide(front, pose, line, where){
   const talk = ms => { hush(); if(now!==1 || still()) return; const end=performance.now()+ms;   // open, shut, open... like real speech, then rest with a smile
     const flip = () => { if(!host || performance.now()>end) return hush(); m.classList.toggle('on'); mouth=setTimeout(flip, m.classList.contains('on') ? 110+Math.random()*90 : 70+Math.random()*80); }; flip(); };
   const say = (t, heb) => { talk(String(t).split(' ').length*150+600); p.innerHTML = esc(t).split(' ').map((w,i)=>`<span style="animation-delay:${i*70}ms">${w}</span>`).join(' ');
-    p.parentNode.classList.remove('pop'); void p.offsetWidth; p.parentNode.classList.add('pop'); if(!(root.KKSay && KKSay.speak(t, heb))) snd('word'); el.classList.remove('talk'); void el.offsetWidth; el.classList.add('talk'); };
+    p.parentNode.classList.remove('pop'); void p.offsetWidth; p.parentNode.classList.add('pop'); p.parentNode.classList.remove('aloud');
+    if(!(root.KKSay && KKSay.speak(t, heb))){ snd('word'); if(root.KKSay && KKSay.why==='heb') aloud(); } el.classList.remove('talk'); void el.offsetWidth; el.classList.add('talk'); };
+  /* VOICE: a line that waits for its recording (it has Hebrew in it) still works for a boy who cannot read: the Hebrew he is looking at
+     glows, and unless the grown-up's own panel already tells her what to say, the scroll asks the grown-up to read it to him */
+  const aloud = () => after(60, () => { const big = front.querySelector('.qcard:not(.out) .qbig, .qcard:not(.out) .qtwins');
+    if(big){ big.classList.remove('kksaid'); void big.offsetWidth; big.classList.add('kksaid'); }
+    const ad = front.querySelector('.qadult:not([hidden])'); if(!(ad && ad.textContent.trim())) p.parentNode.classList.add('aloud'); });
   const pose2 = n => { now=n; hush(); const under = top===a?b:a; under.src=A(GEN[n]); under.classList.add('on'); top.classList.remove('on'); top=under; };
   a.classList.add('on'); after(250, () => el.classList.add('in')); after(700, () => say(line));
   return {say, pose:pose2, el};
