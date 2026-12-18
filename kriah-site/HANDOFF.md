@@ -135,7 +135,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   "Grown-up: read it to him" (`KKSay.why`). Waits on: the 167 recordings (+9 tour-* lines added after they were sent): mp3, `art/sounds/` + rows, ids in `REC`; play-noread, check-voice.
 - REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
 ### MORE-READING (library.js books) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:31 UTC 12-18
-- 06:36: 4 little books where the shelf was empty, checked words only (ddd6981, 6ad47b9): A fish moves @12, A white cloud @29,
+- 06:37: 5 little books, checked words only (ddd6981, 6ad47b9, 9f9f7ed): A fish moves @12, A white cloud @29, A big lion @54,
   A small garden @36 (Pasach), A pretty city @39 (Chirik). check-library pins each opening lesson. Next: Segol/Tzeirei, Shuruk/Sheva books.
 ### HEBREW-PROOF DONE 06:29 (session_01AAtYyjqmz7XoaVhpozvfqz): all pointed words linted (clean, no Divine Name); 674 words, meanings,
   pegs, library, course.js, Bereishis read by eye. Fixed fc128a02c: זָקָן = a beard; 9 kodesh sounds missed a doubled letter.
