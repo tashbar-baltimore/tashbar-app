@@ -9,7 +9,7 @@ in "What he sees now". It shows on the pre-live link within about 30 minutes.
 
 | # | His words (date) | Size | Taken by | Fixed in | What he sees now |
 |---|---|---|---|---|---|
-| HOS-1218-1 | "Walking is still choppy; the graphics are still choppy." (2026-12-18) | big | | | (goal) Walking and every move smooth on a school Chromebook: measure the frame rate in room.js/world.js, cut what drops frames, ease the camera. |
+| HOS-1218-1 | "Walking is still choppy; the graphics are still choppy." (2026-12-18) | big | session_011PPoh3 04:07 UTC | | (goal) Walking and every move smooth on a school Chromebook: measure the frame rate in room.js/world.js, cut what drops frames, ease the camera. |
 | HOS-1218-2 | "When you start, you get a little bit stuck. When you walk in, it's confusing." (2026-12-18) | big | | | (goal) The first minute: no dead end, the one gold button always shows the next step. |
 | HOS-1218-3 | "I would love ... a quick demo ... get the kid excited where you can go. Where's the steps? Where's he going with all of it?" (2026-12-18) | big | | | (goal) A short opening tour that plays itself: the kingdom's path of lands from Alef to the Chumash Hall, 'You are here', where he is going and what he wins. |
 | HOS-1218-4 | "There's still labels covering some of the pictures." (2026-12-18) | medium | | | (goal) No label on any picture, at 390 and 1366. |
