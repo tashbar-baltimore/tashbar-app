@@ -9,7 +9,8 @@ async function passGate(p, shot){
 // his first time in, the opening tour of the kingdom plays over the courtyard (tour.js): the grown-up's Skip
 async function skipTour(p, shot){ try{ await p.waitForSelector('.kktour', {timeout:1500}); }catch(e){ return; }
   if (shot) { await p.waitForTimeout(6000); await shot('tour'); }
-  await p.click('.kktour [data-t=skip]', {force:true}); await p.waitForSelector('.kktour', {state:'detached', timeout:5000}); }
+  if (await p.$('.kktour [data-t=skip]:not([hidden])')) await p.click('.kktour [data-t=skip]', {force:true}); else await p.keyboard.press('Escape');   // at its end the grown-up's Esc closes it too
+  await p.waitForSelector('.kktour', {state:'detached', timeout:5000}); }
 async function adult(p){ await passGate(p); await p.click('.kktop [data-door=grownups]', {force:true}); await p.waitForSelector('#app .panel'); }
 // sign-up: from the welcome gate (signed out) or straight from "Who is bringing him?" (signed in)
 async function start(p, role, shot){
