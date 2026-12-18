@@ -58,3 +58,5 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 - GRAM-G6-E reviewed: g6-21..25 PASS (`grammar-g6-e-rev5.json`), audit 393. Two small notes left for 3L4's next touch.
 - My own batch RD-L3-A (reading r3-1..5) is being reviewed by 3L4 (taken 2026-12-18). Next step for this seat: take the oldest
   open queue row (status cell empty) that I did not build; if none, wait for RD-L3-A's verdict and fix its notes (reading-HANDOFF).
+- 2026-12-18 ~02:05: GRAM-G5-B-FIX re-reviewed, PASS (`grammar-g5-b-fix-rev5.json`), audit 408. RD-L3-A passed (3L4, 3G2) and its
+  notes were fixed; RD-L3-B (r3-6..9) asked. Open and not mine: YARD-3A-FIX (a game re-review; needs the yard tools in its row).

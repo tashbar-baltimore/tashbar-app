@@ -1,0 +1,20 @@
+{
+ "batch": "YARD-3A-FIX (The Builders' Yard: YARD-3A points 1-4)",
+ "reviewer": "independent (built none of the games; wrote YARD-3A): session_018i8rBvUyK3ggNF77eCW9yY, seat REV3",
+ "date": "2026-12-18",
+ "kind": "game levels re-review",
+ "version": "dce350070",
+ "supersedes": ["yard-3a-rev3.json"],
+ "how": "yard-screen-check.js: 1,763 items, 0 bad. Trades counted in node: D1 122 of 139, D2 131 of 156. Built 2.0 fresh and played two orders each of A7, D1, D2, D4, Q1 at 1366 and A7, D4, Q1, Q2 at 390 (first missed on purpose, second right), scale 1, 0 page errors.",
+ "result": "Pass",
+ "points_checked": [
+  "1 Pass: after a right tap the sign shows big under the wagons ('43 > 34'); a miss line starts with it ('53 > 35: 53 is more than 35.', '38 = 38: 38 is the same as 38.').",
+  "2 Pass: most D1 and D2 items trade (88% and 84%).",
+  "3 Pass: a take-away miss names the step, then the answer ('Break a beam into 10 blocks first. 65 − 39 = 26.'); an adding miss: 'Trade 10 blocks for a beam. 27 + 36 = 63.'",
+  "4 Pass: the miss picture's labels no longer touch at 390."
+ ],
+ "notes": [
+  "small: at 390 the '3 tens' label sits one line lower than the other three labels (it no longer overlaps; it still reads).",
+  "small, open from YARD-3A: point 5, Q2's far wagons at 390 are still tiny (the number signs carry it)."
+ ]
+}
