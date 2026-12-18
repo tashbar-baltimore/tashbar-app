@@ -865,21 +865,23 @@ function placePage(){ const Y=window.KriahSystem, C=window.KriahCourse, day=toda
       <div class="kid"><div class="big ${line?'line':word?'word':''}">${esc(it.show)}</div></div>
       <div class="adult"><p class="should">He should say: <b>${esc(it.say)}</b></p>
       <div class="answers"><button class="ok" data-a="1">Right</button>${opts.map(o=>`<button class="no" data-a="0" data-c="${esc(o.code)}">${o.label}</button>`).join('')}<button class="no" data-a="0">Not yet</button></div>
-      <p class="muted">He reads down the course. After 3 misses in one part, that part stops; you choose where he starts at the end.</p>
+      <p class="muted">A slip is asked again later, with another card. You choose where he starts at the end.</p>
       <div class="row"><button class="plain" data-go="home">Stop for now</button></div></div></section>`;
     if(scrollY>0) scrollTo(0,0);
     app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const ok=b.dataset.a==='1', code=b.dataset.c||null, id=byShow[norm(it.show)];
       if(id) K.record(id, ok, ok?null:(code||'WRONG'), 1500, day, 'check');   // the old gap map still sees it
       it=Y.placeAnswer(K.S, P, ok, day, code); n++; save(); draw(); }); };
   draw(); }
-function placeEnd(P){ const Y=window.KriahSystem, C=window.KriahCourse, r=Y.placeResult(P), L=r.lesson, land=C.LANDS[L.u], right=P.res.filter(x=>x.ok).length;
+function placeEnd(P){ const Y=window.KriahSystem, C=window.KriahCourse, r=Y.placeResult(P), L=r.lesson, land=C.LANDS[L.u];
   K.S.checkupDone=true; save(true);
+  const land0=C.SEQ.findIndex(s=>s.u===L.u), earlier=land0>=0 && land0<r.start ? land0 : (r.start>0 ? r.start-1 : -1);   // starting earlier: the start of his land (or the lesson before)
   app.innerHTML=`<section class="panel placeend"><h2>Where ${name()} starts</h2>
-    <p>He read <b>${right} of ${P.res.length}</b> right.${r.misses.length?` He slipped on: ${[...new Set(r.misses)].slice(0,6).map(id=>esc(C.skillName(id))).join(', ')}.`:''}</p>
-    <p>Start him at <b>${esc(L.t)}</b> (${esc(land.name)}, lesson ${r.start+1} of ${C.SEQ.length}). Everything before it comes back in his warm-ups until it is solid.</p>
-    <div class="row"><button class="gold" id="placego">Start him at ${esc(L.t)}</button>${r.start?`<button id="place0">Start at the first lesson</button>`:''}</div></section>`;
-  const done=(i)=>{ if(i) Y.placeApply(K.S, i, today()); delete K.S.fromOld; save(true); front(); };   // front: a new boy still walks through his gate first; on a day he already did, the courtyard
-  document.getElementById('placego').onclick=()=>done(r.start); const z=document.getElementById('place0'); if(z) z.onclick=()=>done(0); }
+    <p class="placeline">${esc(r.line).replace(esc(L.t), '<b>'+esc(L.t)+'</b>')}</p>
+    <p class="muted">${esc(land.name)}, lesson ${r.start+1} of ${C.SEQ.length}. Everything before it comes back in his warm-ups until it is solid.</p>
+    <div class="row"><button class="gold" id="placego">Start him at ${esc(L.t)}</button>${earlier>0?`<button id="placeearly">Start earlier: ${esc(C.SEQ[earlier].t)}</button>`:''}${r.start?`<button id="place0">Start at the first lesson</button>`:''}</div></section>`;
+  const done=(i)=>{ if(i) Y.placeApply(K.S, i, today(), i===r.start ? r.fix : null); delete K.S.fromOld; save(true); front(); };   // front: a new boy still walks through his gate first; on a day he already did, the courtyard
+  document.getElementById('placego').onclick=()=>done(r.start); const z=document.getElementById('place0'); if(z) z.onclick=()=>done(0);
+  const e=document.getElementById('placeearly'); if(e) e.onclick=()=>done(earlier); }
 /* the gap map names the course lesson that teaches what the gap is about (grown-ups only) */
 function courseFor(h){ const C=window.KriahCourse; if(!C) return ''; const toks=[h.a,h.b,h.step].filter(Boolean);
   let i = h.type==='EAR' ? 0 : C.SEQ.findIndex(x=>(x.n||[]).some(t=>toks.includes(t) || toks.includes(t.replace('\u05BC',''))));
