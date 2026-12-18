@@ -136,15 +136,14 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 ### ROOMS-WORLD (world.js, gate.js, kksound.js)
 - Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain (`--drop`); people fade behind any plate (world.js `clear`). 1218-2 (011PPoh3): his name sign on the road below the gate (.kkname top 86%/80%); hoverSay says only words.
-- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FOR ROOMS-WORLD (018i8rBu 05:20): play-local.js:30 fails, "kkdoor garden outside of the viewport" (also with the tour off).
+- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. (play-local.js:30 fixed by SHIP 06:10: the test now waits for the camera.)
 
 ### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
 - Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says
   "Grown-up: read it to him" (`KKSay.why`). Waits on: the 167 recordings (+9 tour-* lines added after they were sent): mp3, `art/sounds/` + rows, ids in `REC`; play-noread, check-voice.
 
 - REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
-### SHIP (the branch, the pre-live link, the one pull request)
-- Done: pre-live saves to kriyah-test; real sign-up, reload, class join played on the link.
-- Next: merge origin/main into `claude/kriyah-system` every few hours (main carries the live library/brachos fixes); watch the new
-  "signed in" test part's first GitHub run; ask the HoS (one line) to play the link once PLACE, LESSON-POLISH, PICTURES-TRUE are done.
+### SHIP (the branch, the pre-live link, the one pull request) (session_016N866v took over 2026-12-18 05:50 UTC)
+- Done: pre-live saves to kriyah-test; main merged 05:55 UTC; play-local.js:30 fixed (waits for the garden door to be on screen after the camera flies in; 105 ok); HOS-PREVIEW-NOTE.html: the fixed pre-live link and a section for his 12-18 changes.
+- Next: send the HoS one short note (his 12-18 changes are on the link, please play it again; `docs/kriah/PRELIVE-TEST.md`); merge origin/main every few hours; watch the "signed in" test part on GitHub.
 - When he says yes: the one pull request from `docs/kriah/SHIP-PR-DRAFT.md`; then play the live site as a boy and a parent at both sizes.
