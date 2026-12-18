@@ -1527,6 +1527,116 @@ var SW_NEW = {
     ["Tomorrow the boys will _ a snowman.", "build", "After will, the plain verb: will build.", "builds"],
     ["Next week Shmuli will _ to Zeidy.", "walk", "After will, the plain verb: will walk.", "walked"]
   ],
+  CF3: [   /* GRAM.L03.03 commands (grammar/g3-4): a command tells you to do it now (hidden you, starts with an action word or Please); a fragment already happened and says no who; a statement tells who and what happened. No verb with the same past form (cut, put, set, read, spread); no written-you commands; no strong commands with ! (Lesson 6). */
+    ["Crack the eggs.", "Command", "It tells you to do it now. The subject is you."],
+    ["Please pass the sugar.", "Command", "Please makes it polite. It tells you to do it."],
+    ["Stir the batter slowly.", "Command", "It tells you to do it now. The subject is you."],
+    ["Wash your hands first.", "Command", "It tells you to do it now. The subject is you."],
+    ["Turn on the oven.", "Command", "It tells you to do it now. The subject is you."],
+    ["Please hold the bowl.", "Command", "Please makes it polite. It tells you to do it."],
+    ["Pour the milk in.", "Command", "It tells you to do it now. The subject is you."],
+    ["Cracked the eggs.", "Fragment", "It already happened, but it says no who."],
+    ["Stirred the batter slowly.", "Fragment", "It already happened, but it says no who."],
+    ["Washed his hands first.", "Fragment", "It already happened, but it says no who."],
+    ["Licked the spoon.", "Fragment", "It already happened, but it says no who."],
+    ["Poured the milk in.", "Fragment", "It already happened, but it says no who."],
+    ["Turned on the oven.", "Fragment", "It already happened, but it says no who."],
+    ["Mixed the flour.", "Fragment", "It already happened, but it says no who."],
+    ["Shmuli cracked the eggs.", "Statement", "Shmuli is who. It tells what he did."],
+    ["Abba turned on the oven.", "Statement", "Abba is who. It tells what he did."],
+    ["Eli licked the spoon.", "Statement", "Eli is who. It tells what he did."],
+    ["The cake smells sweet.", "Statement", "It tells who and what happened."],
+    ["Ima poured the milk in.", "Statement", "It tells who and what happened."],
+    ["The oven is hot.", "Statement", "It tells who and what happened."]
+  ],
+  EX3: [   /* GRAM.L03.04 exclamations (grammar/g3-5): the end mark by word order: How sweet is the frosting? asks; How sweet the frosting is! shows feeling; What a ... with a whole sentence. Every car is a whole sentence (no What a mess!); no period lever (the calm/strong cue cars are the lesson's job), no strong commands (Lesson 6). */
+    ["How sweet is the frosting _", "?", "Is comes before the noun: it asks.", "!"],
+    ["How tall is the cake _", "?", "Is comes before the noun: it asks.", "!"],
+    ["How big is the bowl _", "?", "Is comes before the noun: it asks.", "!"],
+    ["What color is the frosting _", "?", "It asks what color. A question.", "!"],
+    ["How hot is the oven _", "?", "Is comes before the noun: it asks.", "!"],
+    ["What kind of cake is it _", "?", "It asks what kind. A question.", "!"],
+    ["How many eggs are in the bowl _", "?", "It asks how many. A question.", "!"],
+    ["What did Shmuli bake _", "?", "It asks what he baked. A question.", "!"],
+    ["How long does the cake bake _", "?", "It asks how long. A question.", "!"],
+    ["Who licked the spoon _", "?", "It asks who. A question.", "!"],
+    ["How sweet the frosting is _", "!", "Is comes at the end: strong feeling.", "?"],
+    ["How tall the cake is _", "!", "Is comes at the end: strong feeling.", "?"],
+    ["How big the bowl is _", "!", "Is comes at the end: strong feeling.", "?"],
+    ["What a tall cake Shmuli baked _", "!", "What a ...: strong feeling. An exclamation.", "?"],
+    ["How hot the oven is _", "!", "Is comes at the end: strong feeling.", "?"],
+    ["What a big mess the boys made _", "!", "What a ...: strong feeling. An exclamation.", "?"],
+    ["How good the cake smells _", "!", "No question order: strong feeling. An exclamation.", "?"],
+    ["What a sweet treat this is _", "!", "What a ...: strong feeling. An exclamation.", "?"],
+    ["How fast Eli ate his slice _", "!", "No question order: strong feeling. An exclamation.", "?"],
+    ["What a lovely cake Ima made _", "!", "What a ...: strong feeling. An exclamation.", "?"]
+  ],
+  PD3: [   /* GRAM.L03.08 predicates (grammar/g3-10): the predicate is every word after the subject; with a helping word (can, will, is) it starts at that word. Statements only; no questions, no there is, no not, no opening time words. The wrong lever is the last subject word or the action after the helping word. */
+    ["The tiny goat can jump high.", "can", "Can is a helping word. The predicate starts there.", "jump"],
+    ["The brown cow mooed loudly.", "mooed", "The cow is the subject. The predicate starts at mooed.", "cow"],
+    ["Zeidy will open the barn.", "will", "Will is a helping word. The predicate starts there.", "open"],
+    ["The happy boys ran to the barn.", "ran", "The happy boys is the subject. The predicate starts at ran.", "boys"],
+    ["The old horse is eating hay.", "is", "Is is a helping word. The predicate starts there.", "eating"],
+    ["Eli fed the hungry goat.", "fed", "Eli is the subject. The predicate starts at fed.", "Eli"],
+    ["The little lamb can hop.", "can", "Can is a helping word. The predicate starts there.", "hop"],
+    ["Abba and Eli carried the hay.", "carried", "Abba and Eli is the subject. The predicate starts at carried.", "Eli"],
+    ["The goat will eat the apple.", "will", "Will is a helping word. The predicate starts there.", "eat"],
+    ["Shmuli is brushing the pony.", "is", "Is is a helping word. The predicate starts there.", "brushing"],
+    ["The farmer waved to the boys.", "waved", "The farmer is the subject. The predicate starts at waved.", "farmer"],
+    ["The noisy hens clucked all day.", "clucked", "The noisy hens is the subject. The predicate starts at clucked.", "hens"],
+    ["The pony can trot fast.", "can", "Can is a helping word. The predicate starts there.", "trot"],
+    ["Zeidy's dog barked at the goat.", "barked", "Zeidy's dog is the subject. The predicate starts at barked.", "dog"],
+    ["The tall barn door is open.", "is", "The tall barn door is the subject. The predicate starts at is.", "door"],
+    ["Dov will milk the cow.", "will", "Will is a helping word. The predicate starts there.", "milk"],
+    ["The kittens slept in the hay.", "slept", "The kittens is the subject. The predicate starts at slept.", "kittens"],
+    ["Chaim is feeding the ducks.", "is", "Is is a helping word. The predicate starts there.", "feeding"],
+    ["The big pig rolled in the mud.", "rolled", "The big pig is the subject. The predicate starts at rolled.", "pig"],
+    ["Avi can ride the pony.", "can", "Can is a helping word. The predicate starts there.", "ride"]
+  ],
+  TP3: [   /* GRAM.L03.09 compound predicates (grammar/g3-11, its words: just one predicate, two predicates, no predicate at all): one subject doing two actions joined with and (no comma); two names doing one action, or one action with two things, is one predicate; a naming part alone has none. */
+    ["Dov unzipped the tent and crawled inside.", "Two predicates", "One subject, two actions joined with and."],
+    ["Eli yawned and fell asleep.", "Two predicates", "Eli did two things: yawned, fell asleep."],
+    ["Shmuli lit the lamp and read a book.", "Two predicates", "One subject, two actions joined with and."],
+    ["Hop sniffed the bag and hopped away.", "Two predicates", "Hop did two things: sniffed, hopped away."],
+    ["Abba checked the stakes and smiled.", "Two predicates", "One subject, two actions joined with and."],
+    ["The boys sang and clapped.", "Two predicates", "The boys did two things: sang, clapped."],
+    ["Eli packed his bag and zipped it.", "Two predicates", "One subject, two actions joined with and."],
+    ["Eli and Avi set up the tent.", "One predicate", "Two names, but one action: set up the tent."],
+    ["Shmuli ate a hot dog and a pickle.", "One predicate", "Two things he ate, but one action: ate."],
+    ["The boys slept in the tent.", "One predicate", "One action: slept in the tent."],
+    ["Dov and Shmuli told stories.", "One predicate", "Two names, but one action: told stories."],
+    ["Hop hid under the blanket.", "One predicate", "One action: hid under the blanket."],
+    ["Abba lit the small fire.", "One predicate", "One action: lit the small fire."],
+    ["Eli read a book and a comic.", "One predicate", "Two things he read, but one action: read."],
+    ["The tired boys.", "No predicate", "It names who, but tells no action."],
+    ["A small green tent.", "No predicate", "It names a thing, but tells no action."],
+    ["Dov and his flashlight.", "No predicate", "It names who, but tells no action."],
+    ["The bright moon over the yard.", "No predicate", "It names a thing, but tells no action."],
+    ["Hop and the boys.", "No predicate", "It names who, but tells no action."],
+    ["A bag of marshmallows.", "No predicate", "It names a thing, but tells no action."]
+  ],
+  SM3: [   /* GRAM.L03.10 simple sentences (grammar/g3-12, its words: a simple sentence, two joined sentences, a fragment): two names or two actions joined with and stay simple; two subjects each with its own action, joined with a comma and and, are two joined; every card written right (a fragment shows its period). No fragment that reads as a command (Read by the lamp.). */
+    ["Dov slept in the tent.", "Simple", "One subject part, one predicate part: simple."],
+    ["Eli and Dov read by the lamp.", "Simple", "Two names, one subject part: still simple."],
+    ["Shmuli yawned and stretched.", "Simple", "Two actions, one predicate part: still simple."],
+    ["Hop hid in the bag.", "Simple", "One subject part, one predicate part: simple."],
+    ["Abba and Eli built a fire.", "Simple", "Two names, one subject part: still simple."],
+    ["The boys sang and laughed.", "Simple", "Two actions, one predicate part: still simple."],
+    ["The moon was bright.", "Simple", "One subject part, one predicate part: simple."],
+    ["Dov packed and left.", "Simple", "Two actions, one predicate part: still simple."],
+    ["Dov slept, and Eli read.", "Two joined", "Two subjects, each with its own action: two joined."],
+    ["The fire crackled, and the boys sang.", "Two joined", "Two subjects, each with its own action: two joined."],
+    ["Hop hid, and Shmuli laughed.", "Two joined", "Two subjects, each with its own action: two joined."],
+    ["Abba lit the lamp, and Eli read a book.", "Two joined", "Two subjects, each with its own action: two joined."],
+    ["The rain fell, and the tent stayed dry.", "Two joined", "Two subjects, each with its own action: two joined."],
+    ["Eli yawned, and Dov fell asleep.", "Two joined", "Two subjects, each with its own action: two joined."],
+    ["Slept in the tent.", "Fragment", "No subject: who slept? A fragment."],
+    ["The tired boys.", "Fragment", "No predicate: what did they do? A fragment."],
+    ["Packed and left.", "Fragment", "No subject: who packed? A fragment."],
+    ["Under the bright moon.", "Fragment", "No subject and no action: a fragment."],
+    ["Dov and his brother.", "Fragment", "No predicate: what did they do? A fragment."],
+    ["Hid in the bag.", "Fragment", "No subject: who hid? A fragment."]
+  ],
   CB3: [   /* GRAM.L03.19 combining sentences (grammar/g3-25): same action, two doers: join the doers with and; same doer and action, two things: join the things with and; all different: a comma and and. Past tense only, so the verb never changes; no pronouns; no same-verb pairs with two different doers and things. */
     ["Shmuli made a snowman. Eli made a snowman.", "Two doers", "Join the doers: Shmuli and Eli made a snowman."],
     ["Abba shoveled the path. Dov shoveled the path.", "Two doers", "Join the doers: Abba and Dov shoveled the path."],
@@ -1907,6 +2017,11 @@ var SW_LEVELS = [
   {id: "AV2", ch: "q1", op: "hww", skill: "GRAM.L02.28", name: "How, When, Where"},
   {id: "PR2", ch: "q1", op: "pick", skill: "GRAM.L02.29", name: "In, On, Under"},
   {id: "JN2", ch: "q1", op: "jn", skill: "GRAM.L02.30", name: "Two Become One"},
+  {id: "CF3", ch: "q1", op: "cf3", skill: "GRAM.L03.03", name: "Bake It Now"},
+  {id: "EX3", ch: "q1", op: "pick", skill: "GRAM.L03.04", name: "How Sweet It Is"},
+  {id: "PD3", ch: "q1", op: "find", skill: "GRAM.L03.08", name: "Where the Predicate Starts"},
+  {id: "TP3", ch: "q1", op: "prd", skill: "GRAM.L03.09", name: "Two Jobs, One Boy"},
+  {id: "SM3", ch: "q1", op: "smp", skill: "GRAM.L03.10", name: "Simple or Not?"},
   {id: "CB3", ch: "q1", op: "cmb", skill: "GRAM.L03.19", name: "Snow Crew Junction"},
   {id: "Y3", ch: "q2", op: "pick", skill: "GRAM.L03.15", name: "Bunnies and Trays"},
   {id: "PL3", ch: "q2", op: "plur4", skill: "GRAM.L03.17", name: "Leaves and Shelves"},
@@ -1965,7 +2080,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
 (function () {
   var NEW = SW_NEW;
   /* the tracks of each kind of line (1.0's GSW_TRACKS + the 2.0 Level 2 kinds) */
-  var TR = { ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], cmb: ["Two doers", "Two things", "Two ideas"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
+  var TR = { ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], cmb: ["Two doers", "Two things", "Two ideas"], cf3: ["Command", "Fragment", "Statement"], prd: ["One predicate", "Two predicates", "No predicate"], smp: ["Simple", "Two joined", "Fragment"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
     join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
@@ -1973,7 +2088,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
-  var COL = { 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', 'Two doers': '#2f6fd0', 'Two things': '#d9891f', 'Two ideas': '#7a5ad0', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
+  var COL = { 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', 'Two doers': '#2f6fd0', 'Two things': '#d9891f', 'Two ideas': '#7a5ad0', Simple: '#2f6fd0', 'One predicate': '#2f6fd0', 'Two predicates': '#e0662f', 'No predicate': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
     'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', Correct: '#2f9e57', 'Run-on': '#d0451b', 'Linking verb': '#2f6fd0', 'Helping verb': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
@@ -2017,7 +2132,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
-    kind4: 'What kind of sentence is it?', ed4: "How do you add -ed?", hww: "How, when or where?", jn: "Which kind of car is it?", cmb: "How do the two sentences join?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
+    kind4: 'What kind of sentence is it?', ed4: "How do you add -ed?", hww: "How, when or where?", jn: "Which kind of car is it?", cmb: "How do the two sentences join?", cf3: "Command, fragment or statement?", prd: "How many predicates?", smp: "Which kind of sentence is it?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
@@ -2050,11 +2165,16 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],
     ed4: ["Look at the end of the lit verb.", "Ends in e? Add only -d. A consonant and y? Change y to i, add -ed.", "One short vowel and one last letter? Double it. Two consonants or two vowels? Just -ed."],
     hww: ["Read the sentence. Find the lit word.", "Does it tell how it was done, like slowly? How.", "Does it tell when, like soon? When. Where, like outside? Where."],
+    cf3: ["Read the whole car.", "Tells you to do it now? A command: the subject is you.", "Already happened? Who did it? No who: a fragment. A who: a statement."],
+    prd: ["Find the subject.", "Does that subject do two actions, joined with and? Two predicates.", "One action, even with two names or two things? One. No action? None."],
+    smp: ["Find each subject and its action.", "One subject part, one predicate part (even with and)? Simple.", "Two subjects, each with its own action? Two joined. A part missing? Fragment."],
     cmb: ["Read both sentences.", "Same action, two doers? Two doers: Shmuli and Eli made it.", "Same doer, two things? Two things. All different? Two ideas: a comma and and."],
     jn: ["Read the whole car.", "Two whole sentences with a comma and and or but? Two joined. Two sentences with only a comma? Needs and or but.", "Two names or two actions, but one sentence? One sentence."],
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
   var STEPS_LV = {
+    EX3: ['Read the words in order.', 'Is or are before the noun, or a question word asking? It asks: ?', 'Is at the end, or What a ...? Strong feeling: !'],
+    PD3: ['Find the subject: who or what.', 'The predicate starts right after it.', 'A helping word first, like can, will or is? Start there.'],
     PR3: ['Find who does it. One, or more than one?', 'One adds -s: Pita rolls. More than one adds nothing: the boys roll.', 'Ends in s, x, ch or sh? Add -es: washes, fixes.'],
     AG3: ['Find the subject first.', 'One subject: the verb gets an s. Two joined with and: no s.', 'The bus stops: the s on bus does not count.'],
     TF3: ['Look at the lit words.', 'Ends in -ed? Past. Will comes first? Future.', 'No -ed and no will? Present: now or every day.'],
@@ -2090,7 +2210,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     SS4: ['Find the verb first.', 'Ask: who or what did it? That is the complete subject.', 'Its main word is the simple subject, not a describing word.'],
     O12: ['Read the sentence. Does something belong to someone?', 'Yes? Add the owner\'s mark: Eli\'s hat.', 'Just more than one? No mark: two cakes.']
   };
-  var ASK_LV = { PR3: "Which verb fits?", AG3: "Which verb fits?", WL3: "Which verb fits?", IR3: "Which verb fits?", SN3: "Which word fits?", PS3: "Which word fits?", PP3: "Which owner word fits?", VB3: "Which word is the verb?", AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
+  var ASK_LV = { EX3: "Which end mark fits?", PD3: "Which word starts the predicate?", PR3: "Which verb fits?", AG3: "Which verb fits?", WL3: "Which verb fits?", IR3: "Which verb fits?", SN3: "Which word fits?", PS3: "Which word fits?", PP3: "Which owner word fits?", VB3: "Which word is the verb?", AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
 
   var L = SW_LEVELS, C = SW_CHAPTERS, BY = {};
   L.forEach(function (l, n) { l.n = n; l.items = (OLD[l.id] || NEW[l.id]); l.count = l.items.length; l.kind = l.id.charAt(0) === 'J' && l.ch === 'p4' && l.op !== 'pos4' ? 'J' : l.op; BY[l.id] = l; });
@@ -2106,15 +2226,16 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     item: function (lv, i) {
       var l = BY[lv], d = D(lv, i); if (!d) return null;
       var pair = !!PAIR[l.op], text = String(d[0]), w = lit(text);
-      return { lv: lv, i: i, op: l.op, pair: pair, text: text, word: w, levers: levers(l, d), ask: ASK_LV[lv] || ASK[l.op] || '',
-        plate: w || (pair ? '?' : ''), say: plain(text).replace('_', 'blank') };
+      var lv2 = levers(l, d);   /* an end-mark line (EX3) has ? as a lever: its gap plate is ... so the plate never looks like an answer */
+      return { lv: lv, i: i, op: l.op, pair: pair, text: text, word: w, levers: lv2, ask: ASK_LV[lv] || ASK[l.op] || '',
+        plate: w || (pair ? (lv2.indexOf('?') >= 0 ? '…' : '?') : ''), say: plain(text).replace('_', 'blank') };
     },
     judge: function (lv, i, pick) { var d = D(lv, i); if (!d) return { ok: false, right: null }; return { ok: String(pick) === String(d[1]), right: String(d[1]) }; },
     /* after an answer: the reason, and the sentence made whole (a two-word line: the word in its gap) */
     reveal: function (lv, i) { var l = BY[lv], d = D(lv, i); if (!d) return null; var why = reason(l, d), lit = (/\*([^*]+)\*/.exec(d[0]) || [])[1];
       if (lit && /^[a-z]/.test(lit) && (why.indexOf(lit + ' ') === 0 || why.indexOf(lit + ':') === 0)) why = 'The word ' + why;   /* SW-10 review: a reason that opens with the lit word keeps it small (drop, not Drop) */
       why = why.charAt(0).toUpperCase() + why.slice(1);   /* a reason is a sentence: it starts with a capital */
-      return { why: why, whole: PAIR[l.op] && l.op !== 'find' ? plain(d[0]).replace('_', d[1]).replace(/\s*\([^()]*\)$/, '') : '' }; },   /* SW-8 review: the answer line without the ( ) note */
+      return { why: why, whole: PAIR[l.op] && l.op !== 'find' ? plain(d[0]).replace('_', d[1]).replace(/\s*\([^()]*\)$/, '').replace(/ ([?!.])$/, '$1') : '' }; },   /* EX3: an end mark sits on its word   /* SW-8 review: the answer line without the ( ) note */
     howTo: function (lv) { var l = BY[lv]; if (!l) return null; var steps = STEPS_LV[lv] || STEPS[l.kind] || STEPS[l.op];
       var j = 0, d = l.items[j], ex = PAIR[l.op] ? plain(d[0]).replace('_', '___') + ' ' + reason(l, d) : plain(d[0]) + ' ' + reason(l, d) + ' So it goes on the ' + (NAME[d[1]] || d[1]) + ' track.';
       var exSent = PAIR[l.op] ? plain(d[0]).replace('_', '___') : plain(d[0]), exRest = ex.slice(exSent.length + 1);   /* SW-4 review: the sentence set apart from its reason */

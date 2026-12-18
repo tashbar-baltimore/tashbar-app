@@ -16,12 +16,17 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-math/dec7 | MATH.OPS.L07.02 |
 | g7-math/dec8 | MATH.NUM.L08.04 |
 
-## Snowline (seat 1G): 10
+## Snowline (seat 1G): 15
 
 | Lesson | Skill code |
 |---|---|
 | g6-words/ws1 | WS.G6.U01 |
 | g6-words/ws10 | WS.G6.U10 |
+| g6-words/ws11 | WS.G6.U11 |
+| g6-words/ws12 | WS.G6.U12 |
+| g6-words/ws13 | WS.G6.U13 |
+| g6-words/ws14 | WS.G6.U14 |
+| g6-words/ws15 | WS.G6.U15 |
 | g6-words/ws2 | WS.G6.U02 |
 | g6-words/ws3 | WS.G6.U03 |
 | g6-words/ws4 | WS.G6.U04 |
@@ -31,21 +36,16 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-words/ws8 | WS.G6.U08 |
 | g6-words/ws9 | WS.G6.U09 |
 
-## The Switch Yard (seat 3G): 85
+## The Switch Yard (seat 3G): 84
 
 | Lesson | Skill code |
 |---|---|
-| grammar/g3-10 | GRAM.L03.08 |
-| grammar/g3-11 | GRAM.L03.09 |
-| grammar/g3-12 | GRAM.L03.10 |
 | grammar/g3-39 | GRAM.L03.29 |
-| grammar/g3-4 | GRAM.L03.03 |
 | grammar/g3-40 | GRAM.L03.30 |
 | grammar/g3-42 | GRAM.L03.31 |
 | grammar/g3-44 | GRAM.L03.32 |
 | grammar/g3-46 | GRAM.L03.33 |
 | grammar/g3-47 | GRAM.L03.34 |
-| grammar/g3-5 | GRAM.L03.04 |
 | grammar/g3-50 | GRAM.L03.36 |
 | grammar/g3-51 | GRAM.L03.37 |
 | grammar/g3-52 | GRAM.L03.38 |
@@ -81,6 +81,10 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g5-12 | GRAM.L05.10 |
 | grammar/g5-2 | GRAM.L05.02 |
 | grammar/g5-3 | GRAM.L05.03 |
+| grammar/g5-35 | GRAM.L05.30 |
+| grammar/g5-37 | GRAM.L05.31 |
+| grammar/g5-38 | GRAM.L05.32 |
+| grammar/g5-39 | GRAM.L05.33 |
 | grammar/g5-4 | GRAM.L05.04 |
 | grammar/g5-6 | GRAM.L05.05 |
 | grammar/g5-7 | GRAM.L05.06 |
@@ -121,7 +125,7 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g6-8 | GRAM.L06.08 |
 | grammar/g6-9 | GRAM.L06.09 |
 
-## The Case Files (seat 3G2): 8
+## The Case Files (seat 3G2): 9
 
 | Lesson | Skill code |
 |---|---|
@@ -129,6 +133,7 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g3-43 | MECH.L03.12 |
 | grammar/g3-45 | MECH.L03.13 |
 | grammar/g3-48 | MECH.L03.14 |
+| grammar/g5-36 | MECH.L05.06 |
 | grammar/g6-36 | MECH.L06.02 |
 | grammar/g6-37 | MECH.L06.03 |
 | grammar/g6-38 | MECH.L06.04 |
