@@ -17,7 +17,7 @@ put it in wax cells and fan off the water with their wings; then they cap each c
 Message (Niflaos HaBorei): Hashem made the tiny bee able to do all of this.
 Rules to teach (try each on 5 cases first): step words (first, then, next, last) often show the order; when there are no step
 words, the order of the sentences shows it; ask "what has to happen before this?"
-Pictures: search the catalog for bee, hive, honey, flower before ordering.
+Pictures in the library: bees-on-flower-pollen, bee-waggle-dance (bees on a honeycomb), core-c45-p-bees (a winter cluster in a hive).
 
 ## Lesson 7 (RDG.L04.07): Read a biography card (born, died, his sefer). The Chofetz Chaim
 Strand: proper nouns (a capital for a person, a town, a sefer: Radin, Zhetel, Mishnah Berurah).
