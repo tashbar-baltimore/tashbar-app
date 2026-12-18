@@ -927,6 +927,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkmiss{color:#8a93a3!important;opacity:.55;transition:opacity .15s,color .15s}
 .btiles.resting,.pchoices.resting{pointer-events:none;opacity:.6;transition:opacity .15s}
 
+
 /* CLEAR-2 (phone courtyard): the gold sign hangs under the fountain (gate.js hangDock); before his lesson it is alone, its line says where
    the lesson ends; a shut door is part of the painting, not a button; the places rise onto the ring the day they open */
 @media (max-aspect-ratio:1599/1000){
