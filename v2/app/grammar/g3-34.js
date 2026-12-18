@@ -71,7 +71,7 @@ GRU({
     P('Fix it. Which one is right?', fixit('Abba carryed the plates.'), ['Abba carried the plates.', 'Abba carryd the plates.', 'Abba carreid the plates.'], 0, 'r before y: <b>carried</b>.'),
     B('Shmuli smiled in the mirror.', BU, 'Smile ends in e: <b>smiled</b>.', ['smileed'], { show: sh('Shmuli ___ in the mirror. (smile)') }),
     P('Fix it. Which one is right?', fixit('Eli spoted the tooth.'), ['Eli spotd the tooth.', 'Eli spotted the tooth.', 'Eli spotied the tooth.'], 1, 'Short o, one t: <b>spotted</b>.'),
-    B('Abba hugged the baby.', BU, 'Short u, one g: <b>hugged</b>.', ['huged'], { show: sh('Abba ___ the baby. (hug)') }),
+    B('Abba hugged me.', BU, 'Short u, one g: <b>hugged</b>.', ['huged'], { show: sh('Abba ___ me. (hug)') }),
     P('Fix it. Which one is right?', fixit('Hop hopd under the chair.'), ['Hop hopped under the chair.', 'Hop hoppid under the chair.', 'Hop hopid under the chair.'], 0, 'Short o, one p: <b>hopped</b>.')
   ],
   big: { label: 'Fix Shmuli\'s tooth story', pic: '/pics/g1-tooth-p8.webp', alt: 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth while Eli and Abba laugh',
