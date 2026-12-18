@@ -1,0 +1,62 @@
+{
+ "batch": "YARD-CS3-FIX3",
+ "reviewer": "session_01NmKrTheSif6umrBhqSUiss (RD2/GAME6, built none of the Yard)",
+ "date": "2026-12-18 13:31 UTC",
+ "kind": "re_review",
+ "how": "yard-screen-check.js N1 M7 X3 G1 U1 Q7 Q8 Q9: 88 items, 0 bad. YARD_ONLY=play:N1,M7,X3,G1,U1,Q7,Q8,Q9 (390, a miss each): 8 ok, 0 FAIL (read the FAILS lines, MISTAKES 107). Looked at all 8 miss screens. Dumped one item of every kind (screen, key, miss line) from bank.js and help.js and worked each by hand.",
+ "verdict": "PASS",
+ "levels": {
+  "N1": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "517 x 12: x 2 1,034, x 10 5,170, add 6,204; his 6,214 is crossed out on the wagon's sign with the load in the wagon. 48 of 88 answers are over 9,999; play() fails a big miss that shows no ghost, extra or crossed sign (world.js missFx signs)."
+  },
+  "X3": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "(40 + 8) / 6 - 3: 'Brackets first: 48÷6 = 8. 8−3 = 5.' (the last step is there now); 8 x 7 - 6 x 2 = 44; 50 - 12 / 4 x 3 = 41; 3 x [10 + (8 - 2)] = 48."
+  },
+  "G1": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "LCM 4, 6: '12: the first number 4 and 6 both reach.' GCF 18, 30 = 6; GCF 12, 18 = 6."
+  },
+  "M7": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "'Groups of three: 4·006·000·000. 4,006,000,000.' (every words item); 700 / 10^2 = 7; 52 x 10^2 = 5,200."
+  },
+  "U1": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "'One layer has 12 cubes. There are 2 layers.': '12 cubes × 2 layers = 24.' (only screen numbers); 6 x 5 x 5 = 150; holds 24, bottom 4 by 3: 2."
+  },
+  "Q7": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "7 x 80 = 560; 2 x 20 = 40."
+  },
+  "Q8": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "'1,012 × 5' now has the comma like its miss line 5,060; 456 x 2 = 912 (tens 5 x 2 + 1 = 11)."
+  },
+  "Q9": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "13 x 12: 26 + 130 = 156."
+  }
+ },
+ "scores": {
+  "look": 4,
+  "correctness": 4,
+  "excitement": 3,
+  "fun": 4,
+  "feel": 4
+ },
+ "wrong_answers": [],
+ "notes": [
+  "Every miss line is 10 words or fewer.",
+  "Small, not a must-fix: numbers under 10,000 in Q7 and N1 questions show no comma (517 x 12) while answers over 999 do (6,204); the Math lessons write 4-digit numbers with a comma."
+ ]
+}
