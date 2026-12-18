@@ -263,3 +263,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-18 04:40 UTC: PROMPT-V6: science, history and financial literacy wait until after launch (HoS); seat CHECK2 (automatic two-right check); games are the main push, more sessions on games than lessons, his words on what a game must be.
 - 2026-12-18 04:55 UTC: RULES 19, choices float (the Royal Road room ring) instead of buttons, wherever a boy picks a place or item (HoS).
 - 2026-12-18: HoS asks every game for zoom, tricks and fun shticks (`docs/v2-all/ZOOM-AND-TRICKS.md`, model Snowline); written into PROMPT-V6 section 5, GREAT-GAMES ingredient 5 and every game seat's row.
+- 2026-12-18: Sky Bridges gets zoom and tricks (quick right answer: faster planks and walk, a trick that never repeats twice, Double flip every 4th, streak names that change); no money for speed.

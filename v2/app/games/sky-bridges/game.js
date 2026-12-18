@@ -13,7 +13,7 @@
 import { createSky } from './world.js';
 
 const B = window.SKYBANK, H = window.SKYHELP, S = window.STAGE, esc = H.esc;
-const KEY = 'sky2', RUN = 20, REVIEW = 4, PASS = 17, FAST = 6;   /* FAST: seconds for a crystal */
+const KEY = 'sky2', RUN = 20, REVIEW = 4, PASS = 17, FAST = 6, ZOOM = 4.5;   /* FAST: seconds for a crystal; ZOOM: a right first try this quick zooms him over with a trick (no money for speed) */
 const CH = { c1: 'The Meadow Valley', c2: 'The River Gorge', c3: 'The Pine Cliffs', c4: 'The High Falls', c5: 'The Eagle Peaks', c6: 'The Summit Road' };
 const GEAR = [   /* things he keeps: a chapter finished upgrades his road, and they change the game */
   { id: 'rails', ch: 'c1', name: 'Rope rails', what: 'Every bridge you build gets rope rails.' },
@@ -40,7 +40,7 @@ const SFX = (function () {
     thunk() { play('game-sfx-stone-2', 0.8); }, fall() { play('game-sfx-soft-miss', 0.7); }, thunder() { play('sfx-thunder-1', 0.5); },
     chime() { play('game-sfx-crystal', 0.6); }, step() { play('game-sfx-step', 0.5); }, boing() { play('sfx-boing-2', 0.6); },
     creak() { if (!S.mute) S.tone([[150, 0.12, 0.09, 'sawtooth'], [118, 0.16, 0.08, 'sawtooth'], [96, 0.2, 0.07, 'sawtooth']]); }, wind() { play('game-sfx-wind', 0.35); },
-    start() { play('game-jingle-start', 0.5); }, summit() { play('game-jingle-summit', 0.6); }, page() { play('game-sfx-page', 0.4); }, sparkle() { play('game-sfx-sparkle', 0.5); }
+    start() { play('game-jingle-start', 0.5); }, summit() { play('game-jingle-summit', 0.6); }, page() { play('game-sfx-page', 0.4); }, whoosh() { play('sfx-whoosh-2', 0.45); }, sparkle() { play('game-sfx-sparkle', 0.5); }
   };
 })();
 /* music: a focused loop for the road, a driving one for the storm run and the Great Gap; quiet under speech, off with the mute button */
@@ -55,7 +55,7 @@ const MUSIC = (function () {
 /* the painted friends in "Who's right?": /pics/kabc-dovid-think.webp /pics/kabc-tzvi-think.webp /pics/kabc-ari-think.webp /pics/kabc-eli-think.webp
    /pics/kabc-dovid-happy.webp /pics/kabc-tzvi-happy.webp /pics/kabc-ari-happy.webp /pics/kabc-eli-happy.webp; music: /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 */
 /* recorded file names, so v2/build.js copies them: /sounds/game-sfx-stone-2.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/sfx-thunder-1.mp3
-   /sounds/game-sfx-crystal.mp3 /sounds/game-sfx-step.mp3 /sounds/game-sfx-wind.mp3 /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3
+   /sounds/sfx-whoosh-2.mp3 /sounds/game-sfx-crystal.mp3 /sounds/game-sfx-step.mp3 /sounds/game-sfx-wind.mp3 /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3
    /sounds/game-sfx-page.mp3 /sounds/game-sfx-sparkle.mp3 /sounds/sfx-boing-2.mp3 */
 
 const $ = s => document.querySelector(s), ui = $('#ui');
@@ -268,8 +268,10 @@ function send() {
   document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
   const sb = $('#send') || $('#panel .on'); if (sb) sb.classList.add(v.ok ? 'ok' : 'no');
   const run = R;
+  W.zoom(v.ok && !it.again && !it.helped && !it.noPay && secs <= ZOOM);
   W.build(Number(inp), Number(v.right), res => { if (R !== run) return; if (v.ok) right(it); else miss(it, res); }, false, () => { if (R === run && !v.ok) missNow(it); });
 }
+const STREAK = ['On fire!', 'Super builder!', 'Unstoppable!', 'Bridge master!']; let streakW = 0;
 function right(it) {
   if (it.noPay) S.paid = true;   /* a right It fits: the beam lands and the friend cheers, but a coin flip earns nothing and counts nothing */
   else if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); }
@@ -281,12 +283,16 @@ function right(it) {
   const d = W.storm(true); W.storm(true, d + 2.4);
   if (it.beatFuse) { W.storm(true, d + 5); banner('You beat the fuse! The storm falls back!'); }
   else if (R.streak === 5 || R.streak === 10) banner(R.streak + ' in a row! The storm falls back!');
+  else if (R.streak === 3 || R.streak === 7 || R.streak === 13) { const w = STREAK[(streakW++) % STREAK.length]; banner(w + ' ' + R.streak + ' in a row!'); }   /* streak names change every time (ZOOM AND TRICKS) */
   save(); afterLand();
 }
+/* the trick's name pops up over him (ZOOM AND TRICKS) */
+function trickPop(name) { const d = document.createElement('div'), sp = W.screenOf('boy'); d.className = 'sk-trick'; d.textContent = name;
+  d.style.left = Math.max(70, Math.min(innerWidth - 70, sp.x)) + 'px'; d.style.top = Math.max(60, sp.y - 40) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1100); }
 function afterLand() {
   const run = R, kind = W.gap() && W.gap().kind;
-  setTimeout(() => { if (R !== run) return; SFX.step(); W.cross(() => { if (R !== run) return;
-    if (kind === 'market') return finale(); next(); }, kind !== 'market'); }, 220);   /* GDIR feel: the next fact comes up half way over (about 1 s from landing) */
+  setTimeout(() => { if (R !== run) return; SFX.step(); if (W.zooming()) SFX.whoosh && SFX.whoosh(); W.cross(() => { if (R !== run) return;
+    if (kind === 'market') return finale(); next(); }, kind !== 'market'); }, W.zooming() ? 90 : 220);   /* GDIR feel: the next fact comes up half way over (about 1 s from landing) */
 }
 /* the moment the beam gives way (or teeters): the miss counts, the fact comes back later; no words yet: he watches it happen (rule 15) */
 function missNow(it) {
@@ -324,7 +330,7 @@ function sendFix() {
   R.built++; P.bridges++; W.fix(it.right, () => { if (R === run) { W.cheer(); afterLand(); } });
 }
 function howTo(it) {
-  const h = H.howTo(it), w = $('#why'); w.hidden = false;
+  it.helped = true; const h = H.howTo(it), w = $('#why'); w.hidden = false;
   w.innerHTML = '<h3>How to do it</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="sk-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
   S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; };
 }
@@ -382,7 +388,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   W = await createSky($('#world'));
-  W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime, step: SFX.step, creak: SFX.creak, boing: SFX.boing });
+  W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime, step: SFX.step, creak: SFX.creak, boing: SFX.boing }); W.onTrick(trickPop);
   W.band = BAND();
   stormTimer = setInterval(stormTick, 400);
   window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b }, armed, P, stage: S.state(), world: W.stats() }), send, start, map, title, key, answer: v => { if (!armed) return false;
