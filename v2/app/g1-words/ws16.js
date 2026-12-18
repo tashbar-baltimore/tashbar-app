@@ -31,7 +31,7 @@ teach: [
  { label: 'oi, oy', title: 'Watch me spell <em>coin</em>.', pic: '/pics/ws-w-coin.webp', parts: ['c', 'oi', 'n'],
    notes: ['First sound: <b>c</b>.', 'Then <b>oi</b>. The o and i say oy.', 'Last sound: <b>n</b>.'], end: 'c · oi · n. <b>coin</b>! At the end of a word, we write <b>oy</b>: boy, toy.' }],
 who: { kind: 'who', say: 'How do you spell "coin"? Who’s right?',
- opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'coyn' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'coin' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'con' }], right: 1,
+ opts: [{ name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'coyn' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'coin' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'con' }], right: 1,
  why: 'c · oi · n. Inside a word, oi is most common: <b>coin</b>. The oy goes at the end, like boy.', pay: 'Eli used oi!', hint: 'Is the sound inside the word, or at the end?' },
 we3: 'loud',
 chain: ['oil', 'boil', 'coil', 'coin', 'join', 'joint', 'point'],
