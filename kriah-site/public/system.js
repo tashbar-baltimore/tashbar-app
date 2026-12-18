@@ -27,7 +27,9 @@ const TUNE = {
   repairTries: 2,  // a repair lesson failed twice: stop, tell the grown-up (a sign worth checking) ...
   repairRest: 7,   //   ... and no repair of that skill for 7 days
   retryMax: 3,     // a word he slipped on (no look-alike tapped) comes back in the next warm-up, at most 3 of them ...
-  retryDays: 3     //   ... for up to 3 days
+  retryDays: 3,    //   ... for up to 3 days
+  solidBack: 7,    // a SOLID skill not read for 7 days comes back in the warm-up (when there is room), so a skill he forgets is still found
+  solidMax: 2      //   ... at most 2 of them a day
 };
 
 /* ---------- the record: S.sys.r[skill] = [[day, ok, hint, src], ...] ----------
@@ -37,11 +39,13 @@ const hist = (S, id) => sys(S).r[id] || [];
 function state(S, id){ const h = hist(S, id); if(!h.length) return 'new';
   const read = h.filter(x=>x[3]!=='p'), last = read.slice(-TUNE.slipLast);
   if(last.filter(x=>!x[1]).length >= TUNE.slipMiss) return 'slipping';
-  const run = read.slice(-TUNE.solidRun);
-  if(run.length===TUNE.solidRun && run.every(x=>x[1] && !x[2]) && new Set(run.map(x=>x[0])).size >= TUNE.solidDays) return 'solid';
+  let k = read.length; while(k>0 && read[k-1][1] && !read[k-1][2]) k--; const run = read.slice(k);   // his run of right reads since the last slip or hint (WEEK W2: not just the last 3, which one lesson fills in a day)
+  if(run.length>=TUNE.solidRun && new Set(run.map(x=>x[0])).size >= TUNE.solidDays) return 'solid';
   return h.some(x=>x[1]) ? 'once' : 'missed'; }
 const WORDS = {solid:'solid', once:'right once', slipping:'slipping', missed:'not yet', new:'not met yet'};
-function push(S, id, day, ok, hint, src){ const Y = sys(S), r = Y.r, h = r[id] = r[id] || [], was = state(S, id); h.push([day, ok?1:0, hint?1:0, src||'l']); if(h.length>TUNE.keep) h.splice(0, h.length-TUNE.keep);
+function push(S, id, day, ok, hint, src){ const Y = sys(S), r = Y.r, h = r[id] = r[id] || [], was = state(S, id);
+  const lastH = h[h.length-1]; if(ok && !hint && src!=='p' && lastH && lastH[0]===day && lastH[1] && !lastH[2] && h.filter(x=>x[0]===day).length >= TUNE.solidRun) return;   // WEEK W2: a day's 4th right read in a row adds nothing, so it never pushes his other days out of the 10 kept (a slip is always kept)
+  h.push([day, ok?1:0, hint?1:0, src||'l']); if(h.length>TUNE.keep) h.splice(0, h.length-TUNE.keep);
   if(was!=='solid' && /^[LN]:/.test(id) && state(S, id)==='solid' && !(Y.jewels||[]).some(j=>j.id===id)) Y.jewels = (Y.jewels||[]).concat([{id, day}]); }   // a letter or nekudah turned SOLID: a crown jewel (blueprint)
 const missRun = (S, id) => { let n=0; const h=hist(S,id).filter(x=>x[3]!=='p'); for(let k=h.length-1;k>=0 && !h[k][1];k--) n++; return n; };
 
@@ -117,11 +121,15 @@ function warmup(S, day, at){ const C = CO(), r = sys(S).r, lastDay = id => { con
   const out = [], seen = new Set();
   (sys(S).retry||[]).filter(x=>x.d < day && day-x.d <= TUNE.retryDays && [...C.skillsOf(x.show, x.kind, x.answer)].every(id=>{ const t=C.teachOf(id); return t>=0 && t<at; })).slice(0, TUNE.retryMax).forEach(x => {
     const ids = [...C.skillsOf(x.show, x.kind, x.answer)]; seen.add(x.show); out.push(Object.assign({}, x, {say:x.say||C.sayOf(x.show), why:blame(S, ids, day), again:true})); });   // yesterday's slips, the same words
-  for(const id of slip.concat(soft)){ if(out.length>=TUNE.warmMax) break; if(out.some(it=>C.skillsOf(it.show, it.kind, it.answer).has(id))) continue;   // one item can warm up more than one skill
+  const due = typeof day==='number' ? taught.filter(id=>state(S,id)==='solid' && day-lastDay(id) >= TUNE.solidBack).sort((a,b)=>beat(a)-beat(b) || lastDay(a)-lastDay(b) || C.teachOf(a)-C.teachOf(b)) : [];   // spaced review (WEEK W2): solid skills not read for a week; letters, nekudos and rules first, the longest ago first
+  const room = TUNE.warmMax - Math.min(TUNE.solidMax, due.length);   // up to 2 places kept for them
+  for(const id of slip.concat(soft)){ if(out.length>=room) break; if(out.some(it=>C.skillsOf(it.show, it.kind, it.answer).has(id))) continue;   // one item can warm up more than one skill
     const it = itemFor(id, at, day); if(it && !seen.has(it.show)){ seen.add(it.show); out.push(Object.assign({}, it, {why:id})); } }
+  let n = 0; for(const id of due){ if(out.length>=TUNE.warmMax || n>=TUNE.solidMax) break; if(out.some(it=>C.skillsOf(it.show, it.kind, it.answer).has(id))) continue;
+    const it = itemFor(id, at, day); if(it && !seen.has(it.show)){ seen.add(it.show); n++; out.push(Object.assign({}, it, {why:id})); } }
   return out; }
 /* one line for the grown-up: why each skill comes back tomorrow */
-function why(S, id){ const s = state(S, id), C = CO(); return C.skillName(id) + ': ' + (s==='slipping' ? 'slipped twice lately' : s==='missed' ? 'not yet right' : 'right once, needs 2 more days to be solid'); }
+function why(S, id){ const s = state(S, id), C = CO(); return C.skillName(id) + ': ' + (s==='slipping' ? 'slipped twice lately' : s==='missed' ? 'not yet right' : s==='solid' ? 'solid, read again after a week' : 'right once, needs 2 more days to be solid'); }
 
 /* ---------- the day (PROMPT B4): (a) warm-up, (b) his lesson (or a repair lesson first), (c) nothing else that counts ---------- */
 function today(S, day){ const C = CO(), r = repairDue(S), at = C.at(S);
