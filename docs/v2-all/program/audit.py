@@ -49,6 +49,9 @@ for f, d in _rev_files():
     # a narrow re-review may give per-lesson scores at the top: "scores": {"g4-39": {...}} (2026-12-17, REV3: g4-39's pass was not read)
     if not isinstance(d.get('lessons'), dict) and isinstance(d.get('scores'), dict) and d['scores'] and all(isinstance(x, dict) for x in d['scores'].values()):
         items = [(('grammar/' + k) if re.match(r'^g\d-\d+$', k) else k, {'scores': v}) for k, v in d['scores'].items()]
+    # a batch review may give one number per lesson: "scores": {"r4-1": 4} (2026-12-18, RD: rd-l4-a-3l4.json was not read)
+    elif not isinstance(d.get('lessons'), dict) and isinstance(d.get('scores'), dict) and d['scores'] and all(isinstance(x, (int, float)) for x in d['scores'].values()) and all(re.match(r'^(r\d-\d+|g\d-\d+)$', k) for k in d['scores']):
+        items = [((('reading/' if k[0] == 'r' else 'grammar/') + k), {'scores': {'all': v}}) for k, v in d['scores'].items()]
     for k, v in items:
         sc = [x for x in (v.get('scores') or {}).values() if isinstance(x, (int, float))]
         if k.startswith('g2-math/'): k = k[8:]   # Level 2 math pages are named bare (add1): one key, so the newest review wins

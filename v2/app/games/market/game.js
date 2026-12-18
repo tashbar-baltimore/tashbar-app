@@ -17,10 +17,10 @@
   var B = window.MARKETBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
   var PIC = { square: '/pics/g1-market-square-bg.webp', tower: '/pics/g1-clock-tower-town-bg.webp', street: '/pics/g1-shabbos-street-bg.webp',
     clock: '/pics/kabc-pic-clock-nohands.webp', shmuli: '/pics/mkt-cast-shmuli-cut.webp', eli: '/pics/mkt-cast-eli-cut.webp',
-    apple: '/pics/kabc-pic-apple.webp', pear: '/pics/kabc-pic-pear.webp',
+    apple: '/pics/kabc-pic-apple.webp', pear: '/pics/kabc-pic-pear.webp', banana: '/pics/kabc-pic-banana.webp',
     coin: { p: '/pics/g2m-coin-penny.webp', n: '/pics/g2m-coin-nickel.webp', d: '/pics/g2m-coin-dime.webp' } };
   var SHOP = { ribbon: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, clock: { bg: PIC.tower, alt: 'A town square with a tall clock tower' },
-    stall: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' }, shelf: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' } };
+    stall: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' }, signs: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, shelf: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' } };
   /* the tower's blank clock face in g1-clock-tower-town-bg (1100x550): centre and radius as parts of the picture */
   var FACE = { x: 0.6425, y: 0.2556, r: 0.043, w: 1100, h: 550 };
   var RUN = 8, FINAL = 3;
@@ -31,6 +31,11 @@
   try { seen = localStorage.getItem('mk-seen') === '1'; } catch (e) {}
   var RIGHT = ['Yes! On to the next shop!', 'Done! The wagon rolls on.', 'Right! Zeidy will be happy.', 'Good! Next errand.'];
   var AGAIN = 'You found it. On we go!';
+  /* ZOOM AND TRICKS (docs/v2-all/ZOOM-AND-TRICKS.md, HoS 2026-12-18): a first-try right answer within 4 s of the errand showing (the ask is
+     spoken first at Levels K-1) zooms: the next errand comes sooner and Eli's wagon does a trick, never the same one twice in a row; every
+     4th quick one in a row is a big one (the street swoops past). A slow, careful boy loses nothing; no money for speed (the server pays). */
+  var QUICK = 4000, TRICKS = [['hop', 'Hop!'], ['spin', 'Spin!'], ['wheelie', 'Wheelie!'], ['flip', 'Flip!'], ['zip', 'Zoom!']];
+  var STREAK = { 3: '3 in a row!', 5: 'On a roll!', 7: 'Super shopper!' };
   var HOW = {
     len: ['Line up the ends at the start.', 'Look at the other ends.', 'The longest goes furthest. The shortest goes least far.'],
     tset: ['The long hand shows the minutes: 12 for o\'clock, 6 for half past.', 'The short hand shows the hour.', 'At half past, the short hand is just past the hour.', 'Tap Long hand or Short hand, then tap a number.'],
@@ -39,6 +44,9 @@
     count: ['Biggest first: dimes, then nickels, then pennies.', 'Count on: 10, 20, then 25, then 26, 27.'],
     put: ['Find the apple.', 'Above is up. Below is down.', 'Beside is next to it, on the same shelf.', 'Between has an apple on each side.'],
     units: ['Start at the start of the ribbon.', 'Lay the cubes end to end. No gaps.', 'Stop at the end of the ribbon.'],
+    sides: ['Tap your finger on each side, and count.', 'Corners: count where two sides meet.', 'Turning a shape does not change it.'],
+    sname: ['Count the sides.', '3 is a triangle. 4 the same is a square.', '4 with 2 long and 2 short is a rectangle.', '5 is a pentagon. 6 is a hexagon.'],
+    graph: ['Count the pictures in each column.', 'Most is the tallest. Fewest is the shortest.', 'How many more: take away the smaller from the bigger.'],
     diff: ['Count the cubes under red.', 'Count the cubes under blue.', 'Take away: red minus blue.']
   };
   function hush() { if (K && K.hush) K.hush(); else S.speak(''); }
@@ -59,22 +67,44 @@
         { bg: PIC.street, alt: 'A quiet stone street in golden light', line: 'Do each one right, and the wagon rolls on!' }],
       onDone: function () { seen = true; try { localStorage.setItem('mk-seen', '1'); } catch (e) {} done(); } });
   }
+  /* the street map: the shops float on the Royal Road ring (RULES 19: v2/app/royal/ring.js, never a second ring); the front one's name,
+     level and stars show under it. No 3D on this device: the same icons as a plain row (the ring's own fallback). */
+  var ring = null;
   function map() {
-    hush(); if (K) K.music.play('game-music-city');
-    var shops = B.levels.map(function (l) { var st = STARS[l.id] || 0;
-      return '<button class="mk-shop' + (st ? ' done' : '') + '" data-lv="' + l.id + '" aria-label="' + esc(l.name) + '"><i style="background-image:url(' + SHOP[l.shop].bg + ')"></i>' +
-        '<b>' + esc(l.name) + '</b><span class="mk-lv">Level ' + l.level + '</span><span class="mk-st">' + [1, 2, 3].map(function (i) { return '<em class="' + (i <= st ? 'on' : '') + '">★</em>'; }).join('') + '</span></button>'; }).join('');
-    $('#ui').innerHTML = '<div class="mk-map" style="background-image:url(' + PIC.square + ')"><div class="mk-map-in"><h1>Market Street</h1><p class="mk-sub">Pick a shop.</p>' +
-      '<div class="mk-shops">' + shops + '</div><button class="mk-plain" id="again">Watch the story</button></div></div>';
+    hush(); if (K) K.music.play('game-music-city'); if (ring) { ring.dispose(); ring = null; }
+    var row = B.levels.map(function (l) { var st = STARS[l.id] || 0;
+      return '<button class="mk-shop' + (st ? ' done' : '') + '" data-lv="' + l.id + '" aria-label="' + esc(l.name) + '"><i style="background-image:url(' + l.icon + ')"></i>' +
+        '<b>' + esc(l.name) + '</b><span class="mk-lv">Level ' + l.level + '</span>' + stars(st) + '</button>'; }).join('');
+    $('#ui').innerHTML = '<div class="mk-map" style="background-image:url(' + PIC.square + ')"><canvas class="mk-rcv" id="rcv" aria-hidden="true"></canvas>' +
+      '<div class="mk-maphead"><h1>Market Street</h1><p class="mk-sub">' + home() + '</p></div>' +
+      '<button class="mk-rarrow l" id="rl" aria-label="Turn left">&#8249;</button><button class="mk-rarrow r" id="rr" aria-label="Turn right">&#8250;</button>' +
+      '<div class="mk-rname" aria-live="polite"><b id="rn"></b><span id="rs"></span></div>' +
+      '<div class="mk-shops" id="flat">' + row + '</div><button class="mk-plain mk-story" id="again">Watch the story</button></div>';
     [].forEach.call(document.querySelectorAll('.mk-shop'), function (b) { b.onclick = function () { start(b.dataset.lv); }; });
-    $('#again').onclick = function () { story(map); };
+    $('#again').onclick = function () { if (ring) { ring.dispose(); ring = null; } story(map); };
+    var here = Math.max(0, B.levels.findIndex(function (l) { return !STARS[l.id]; }));   /* the ring turns to the first shop he has not done */
+    var flat = function () { var m = $('.mk-map'); if (m) m.classList.add('noring'); };
+    var front = function (i) { var l = B.levels[i]; if (!l) return; $('#rn').textContent = l.name; $('#rs').innerHTML = 'Level ' + l.level + ' ' + stars(STARS[l.id] || 0); };
+    front(here);
+    var ok = false; try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+    if (!ok) return flat();
+    Promise.all([import('../../lib/three.module.min.js'), import('../../royal/ring.js')]).then(function (m) {
+      var cv = $('#rcv'); if (!cv) return;
+      ring = m[1].createRing(m[0], cv, { bg: PIC.square, items: B.levels.map(function (l) { return { name: l.name, pic: l.icon }; }), start: here,
+        open: function (i) { var l = B.levels[i]; if (!l) return; if (ring) { ring.dispose(); ring = null; } start(l.id); }, front: front, lost: flat });
+      $('#rl').onclick = function () { ring && ring.turn(-1); }; $('#rr').onclick = function () { ring && ring.turn(1); };
+    }).catch(function (e) { if (window.console) console.warn('ring', e); flat(); });
   }
+  function stars(st) { return '<span class="mk-st">' + [1, 2, 3].map(function (i) { return '<em class="' + (i <= st ? 'on' : '') + '">★</em>'; }).join('') + '</span>'; }
+  /* progress he keeps (GREAT-GAMES 8): every shop finished lights its lamp on the street */
+  function home() { var n = 0, st = 0; B.levels.forEach(function (l) { if (STARS[l.id]) { n++; st += STARS[l.id]; } });
+    return '<b>' + n + '</b> of ' + B.levels.length + ' shops done · <b>' + st + '</b> ★'; }
 
   /* ---------- the run ---------- */
   function start(lv) {
-    var l = B.by[lv]; if (!l) return map();
+    var l = B.by[lv]; if (!l) return map(); if (ring) { ring.dispose(); ring = null; }
     S.mount({ grower: { label: 'Errands', slots: RUN }, key: 'market' });
-    R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0 };
+    R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0 };
     var sh = SHOP[l.shop];
     $('#ui').innerHTML = '<div class="mk-play mk-s-' + l.shop + '" id="play">' +
       '<div class="mk-scene" id="scene"><img class="mk-paint" id="paint" src="' + sh.bg + '" alt="' + esc(sh.alt) + '"><div class="mk-dusk" id="dusk"></div>' + (l.shop === 'clock' ? '<svg class="mk-tower" id="tower" viewBox="-50 -50 100 100" aria-hidden="true"></svg>' : '') + '</div>' +
@@ -107,7 +137,7 @@
     if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#play').classList.add('mk-final'); if (K) K.music.play('game-music-boss');
       S.banner(innerWidth < 600 ? '<b>Three more!</b>' : '<b>Three more errands</b> before the clock strikes!'); }
     var e = B.make(R.lv, R.done);
-    cur = { e: e, missed: false, seq: ++R.k, a: null };
+    cur = { e: e, missed: false, seq: ++R.k, a: null, t0: Date.now(), how: false };
     S.item();
     var card = $('#card');
     card.innerHTML = '<div class="mk-ask"><h2>' + esc(e.ask) + '</h2><button class="mk-say" aria-label="Hear it again">🔊</button></div>' + body(e);
@@ -139,8 +169,17 @@
     if (e.kind === 'diff') return '<div class="mk-ruler"><i class="mk-start" aria-hidden="true"></i>' + [[e.a, '#c0392b'], [e.b, '#2e6fb5']].map(function (r) {
         return '<div class="mk-rib one"><span style="--c:' + r[1] + ';--len:' + r[0] + ';--off:0"></span></div><div class="mk-cubes">' + cubes(r[0]) + '</div>'; }).join('') + '</div>' +
       '<div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick" data-v="' + o + '">' + o + '</button>'; }).join('') + '</div>';
+    if (e.kind === 'sides') return '<div class="mk-signs">' + e.shapes.map(function (x, i) { return '<button class="mk-sign" data-v="' + i + '" aria-label="Sign ' + (i + 1) + '">' + poly(x) + '</button>'; }).join('') + '</div>';
+    if (e.kind === 'sname') return '<div class="mk-signs one"><span class="mk-sign big">' + poly(e.shape) + '</span></div><div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick mk-word" data-v="' + o + '">' + o + '</button>'; }).join('') + '</div>';
+    if (e.kind === 'graph') { var fr = ['apple', 'pear', 'banana'], FRS = ['apples', 'pears', 'bananas'];
+      var cols = e.v.map(function (n, i) { var m = ''; for (var j = 0; j < n; j++) m += '<img src="' + PIC[fr[i]] + '" alt="">'; return '<div class="mk-col"><div class="mk-marks">' + m + '</div><b>' + FRS[i] + '</b></div>'; }).join('');
+      var picks = (e.q === 'most' || e.q === 'fewest') ? e.opts.map(function (o, i) { return '<button class="mk-pick mk-fruit" data-v="' + o + '"><img src="' + PIC[fr[FRS.indexOf(o)]] + '" alt="">' + o + '</button>'; }).join('')
+        : e.opts.map(function (o) { return '<button class="mk-pick" data-v="' + o + '">' + o + '</button>'; }).join('');
+      return '<div class="mk-graph" aria-label="A picture graph of what sold">' + cols + '</div><div class="mk-picks">' + picks + '</div>'; }
     return '';
   }
+  /* a sign of the shape: the wood is light and shading only (a stand-in until the sign pictures come: HANDOFF "Stand-ins") */
+  function poly(x) { return '<svg viewBox="0 0 100 100"><polygon points="' + x.pts.map(function (p) { return p.join(','); }).join(' ') + '"/></svg>'; }
   function cubes(n) { var h = ''; for (var i = 0; i < n; i++) h += '<i class="mk-cube"></i>'; return h; }
   /* the hand clock: the painted clock (no hands), its 12 numbers to tap, and the two hands (light lines, RULES 17) */
   function clock() {
@@ -195,9 +234,11 @@
       R.done++; road(); hud();
       var lamp = document.querySelector('.mk-lamp[data-i="' + (R.done - 1) + '"]'); if (lamp) { lamp.classList.add('flare'); }
       say(cur.missed ? AGAIN : RIGHT[R.done % RIGHT.length], 'happy');
-      if (S.streak && S.streak % 3 === 0 && !cur.missed) { S.banner('<b>' + S.streak + ' in a row!</b>'); if (K) K.sound('sfx-streak-3', 0.5); }
+      var zoom = !cur.missed && !cur.how && Date.now() - cur.t0 < QUICK;
+      if (zoom) { R.quick++; trick(R.quick % 4 === 0); } else R.quick = 0;
+      if (!cur.missed && STREAK[S.streak]) { S.banner('<b>' + STREAK[S.streak] + '</b>'); if (K) K.sound('sfx-streak-3', 0.5); }
       var p = $('#play'); p.classList.remove('mk-roll'); void p.offsetWidth; p.classList.add('mk-roll');
-      setTimeout(next, cur.missed ? 1400 : 1100);
+      setTimeout(next, cur.missed ? 1400 : zoom ? 600 : 1100);
     } else {
       cur.missed = true; R.misses++; S.wrong(el); hud();
       R.done = Math.max(0, R.done - 1); road();   /* the wagon jolts back one shop; its lamp goes out */
@@ -205,6 +246,16 @@
       say('', 'sad');   /* one line of words on a miss (RULES 15): the bar's */
       setTimeout(function () { show(v, a); }, 250);
     }
+  }
+  /* a trick: Eli's wagon on the road moves (a movement of the picture already there, RULES 17), and its name pops up beside it */
+  function trick(big) {
+    var w = $('#wagon'); if (!w) return; var i; do { i = Math.floor(Math.random() * TRICKS.length); } while (i === R.trick); R.trick = i; R.tricks++;
+    var t = TRICKS[i]; w.classList.remove('tk-hop', 'tk-spin', 'tk-wheelie', 'tk-flip', 'tk-zip'); void w.offsetWidth; w.classList.add('tk-' + t[0]);
+    var n = document.createElement('span'); n.className = 'mk-trick' + (big ? ' big' : ''); n.textContent = big ? 'Super ' + t[1].toLowerCase() : t[1];
+    var r = w.getBoundingClientRect(); n.style.left = Math.min(innerWidth - 150, r.right + 8) + 'px'; n.style.top = (r.top + 4) + 'px'; document.body.appendChild(n);
+    setTimeout(function () { n.remove(); }, 1000);
+    if (K) K.sound('game-sfx-sparkle', 0.5);
+    if (big) { var p = $('#play'); p.classList.remove('mk-swoop'); void p.offsetWidth; p.classList.add('mk-swoop'); }
   }
   /* RULES 15: the world shows what was wrong, then one short line; Got it brings a new errand of the same kind */
   function show(v, a) {
@@ -220,6 +271,8 @@
     if (e.kind === 'put') { v.right.forEach(function (c) { var b = document.querySelector('.mk-cell[data-v="' + c + '"]'); if (b) b.classList.add('mk-glow'); });
       line = e.w === 'between' ? 'Between has an apple on each side.' : e.w === 'beside' ? 'Beside is next to it.' : e.w === 'above' ? 'Above is up.' : 'Below is down.'; }
     if (e.kind === 'units') { line = v.have < e.n ? 'Not to the end yet.' : 'Past the end of the ribbon.'; var c = $('#cubes'); if (c) c.classList.add('mk-glow'); }
+    if (e.kind === 'sides') { var sg = document.querySelector('.mk-sign[data-v="' + v.right + '"]'); if (sg) sg.classList.add('mk-glow'); line = 'Count the ' + e.what + 's of each sign.'; }
+    if (e.kind === 'sname' || e.kind === 'graph') { var gp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (gp) gp.classList.add('mk-glow'); line = e.kind === 'sname' ? 'Count the sides.' : e.q === 'more' ? 'Find the gap, not the top.' : 'Count the pictures again.'; }
     if (e.kind === 'diff') { var dp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (dp) dp.classList.add('mk-glow'); line = 'Red minus blue.'; }
     var pl = $('#play'); if (pl && innerWidth >= 760) pl.classList.add('mk-missing');   /* the card lifts above the bar, so he sees what glows */
     var go = function () { next(); };
@@ -227,7 +280,7 @@
     else go();
   }
   function why(h) {
-    var st = HOW[cur.e.kind] || [], d = document.createElement('div'); d.className = 'mk-why';
+    cur.how = true; var st = HOW[cur.e.kind] || [], d = document.createElement('div'); d.className = 'mk-why';
     d.innerHTML = '<div><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><button class="mk-gold">Got it</button></div>';
     document.body.appendChild(d); S.speak(st.join(' '));
     d.querySelector('button').onclick = function () { d.remove(); hush(); if (h) h.close(false); else next(); };
@@ -255,7 +308,7 @@
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   window.addEventListener('resize', place);
-  window.__market = { B: B, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray }, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
+  window.__market = { B: B, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray }, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
   /* the handoff: a 2.0 lesson opens its shop by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;

@@ -150,3 +150,53 @@ body { font-family: 'Andika', system-ui, sans-serif; background: #2b2118; color:
 .mk-cubes.mk-glow { box-shadow: 0 0 0 3px #ffd54a; border-radius: 6px; }
 .mk-add { min-width: 110px; }
 @media (max-width: 760px) { .mk-shelf { grid-template-columns: repeat(3, 62px); } .mk-cell { width: 62px; height: 62px; } .mk-cell img { width: 48px; } .mk-pear { width: 48px; } }
+
+/* the sign-maker (Level 1 shp) */
+.mk-signs { display: flex; gap: 16px; justify-content: center; padding: 6px 0; }
+.mk-sign { width: 130px; height: 130px; border: 3px solid transparent; background: #fff8ea; border-radius: 16px; padding: 8px; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.15); }
+.mk-sign.big { width: 180px; height: 180px; cursor: default; }
+.mk-sign svg { width: 100%; height: 100%; overflow: visible; }
+.mk-sign polygon { fill: #c58b4a; stroke: #6b3d0e; stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 3px 2px rgba(0,0,0,.3)); }
+.mk-sign.mk-glow { box-shadow: 0 0 0 4px #ffd54a, 0 0 18px 6px rgba(255,213,74,.8); }
+.mk-sign.mk-ok { border-color: #2e9e4f; }
+.mk-word { font-size: 22px; }
+/* the stall's picture graph (Level 1 graph) */
+.mk-graph { display: flex; justify-content: center; gap: 22px; align-items: flex-end; border-bottom: 3px solid #8a6a3a; padding: 4px 10px 0; margin: 0 auto; width: fit-content; }
+.mk-col { display: flex; flex-direction: column; align-items: center; }
+.mk-marks { display: flex; flex-direction: column-reverse; align-items: center; gap: 1px; }
+.mk-marks img { width: 36px; height: 30px; object-fit: contain; }
+.mk-col b { font-size: 16px; padding: 3px 0; }
+.mk-fruit { display: flex; align-items: center; gap: 6px; font-size: 20px; } .mk-fruit img { width: 30px; }
+@media (max-width: 760px) { .mk-sign { width: 100px; height: 100px; } .mk-sign.big { width: 150px; height: 150px; } .mk-marks img { width: 30px; height: 25px; } .mk-fruit { font-size: 17px; padding: 8px; } }
+
+/* zoom and tricks: Eli's wagon moves; the name of the trick pops up beside it (never on a miss) */
+.mk-wagon.tk-hop { animation: tk-hop .7s ease; } .mk-wagon.tk-spin { animation: tk-spin .7s ease; } .mk-wagon.tk-wheelie { animation: tk-wheelie .8s ease; }
+.mk-wagon.tk-flip { animation: tk-flip .7s ease; } .mk-wagon.tk-zip { animation: tk-zip .6s ease; }
+@keyframes tk-hop { 40% { transform: translateY(-22px); } 70% { transform: translateY(0) scaleY(.9); } }
+@keyframes tk-spin { to { transform: rotate(360deg); } }
+@keyframes tk-wheelie { 30%, 70% { transform: rotate(-28deg) translateY(-4px); } }
+@keyframes tk-flip { 50% { transform: translateY(-26px) rotateY(180deg); } 100% { transform: rotateY(360deg); } }
+@keyframes tk-zip { 30% { transform: translateX(14px) skewX(-14deg); } 60% { transform: translateX(-4px); } }
+.mk-trick { position: fixed; z-index: 40; font: 800 26px 'Andika', sans-serif; color: #fff; text-shadow: 0 2px 0 #b86b00, 0 0 12px rgba(255,190,60,.9); pointer-events: none; animation: tk-pop 1s ease forwards; white-space: nowrap; }
+.mk-trick.big { font-size: 34px; }
+@keyframes tk-pop { 0% { opacity: 0; transform: scale(.5); } 20% { opacity: 1; transform: scale(1.15); } 70% { opacity: 1; transform: scale(1) translateY(-6px); } 100% { opacity: 0; transform: translateY(-18px); } }
+.mk-swoop .mk-paint { animation: mk-swoop 1s ease; }
+@keyframes mk-swoop { 40% { transform: scale(1.12) translateX(-3%); } 100% { transform: none; } }
+.gk-still .mk-wagon, .gk-still .mk-trick { animation: none !important; }
+
+/* the street map on the Royal Road ring (RULES 19) */
+.mk-map { display: block; }
+.mk-rcv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mk-maphead { position: absolute; top: 14px; left: 0; right: 0; text-align: center; pointer-events: none; }
+.mk-maphead h1 { margin: 0; font-size: 44px; color: #fff; text-shadow: 0 3px 0 #6b3d0e, 0 0 18px rgba(0,0,0,.45); }
+.mk-maphead .mk-sub { display: inline-block; background: rgba(255,250,238,.9); border-radius: 14px; padding: 4px 14px; }
+.mk-rname { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); text-align: center; background: rgba(255,250,238,.93); border-radius: 16px; padding: 6px 18px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.mk-rname b { display: block; font-size: 26px; color: #3a2410; } .mk-rname span { font-size: 17px; color: #6b5a3a; }
+.mk-rarrow { position: absolute; top: 50%; transform: translateY(-50%); width: 54px; height: 54px; border-radius: 50%; border: 0; background: rgba(255,250,238,.85); font-size: 34px; line-height: 1; cursor: pointer; color: #6b3d0e; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.mk-rarrow.l { left: 14px; } .mk-rarrow.r { right: 14px; }
+.mk-story { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; }
+.mk-map #flat { display: none; }
+.mk-map.noring .mk-rcv, .mk-map.noring .mk-rarrow, .mk-map.noring .mk-rname { display: none; }
+.mk-map.noring #flat { display: flex; position: absolute; top: 120px; left: 50%; transform: translateX(-50%); width: min(92vw, 760px); background: rgba(255,250,238,.93); border-radius: 22px; padding: 16px; }
+.mk-shop i { background-size: contain; background-repeat: no-repeat; background-color: #fff8ea; }
+@media (max-width: 760px) { .mk-maphead h1 { font-size: 34px; } .mk-rname b { font-size: 21px; } .mk-rarrow { width: 44px; height: 44px; font-size: 28px; } }

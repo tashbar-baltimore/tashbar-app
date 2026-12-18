@@ -1,4 +1,4 @@
-/* g3-apos.js: Level 3 Lessons 26-28 (possessives). The apostrophe is the whole lesson, but in Andika it prints as a thin tick, so at 390
+/* g3-apos.js: Level 3 Lessons 26-28 (possessives), 42 (contractions) and 43 (apostrophes). The apostrophe is the whole lesson, but in Andika it prints as a thin tick, so at 390
    "boy's" and "boys'" looked almost the same (GRAM-G3-F review, 3G2, top note 1). This shows every apostrophe a boy reads (choices, cards,
    tiles, teach lines, the point) as a big curly mark in the stage's teaching colour. Display only: answers are checked by position and by the
    lesson data, never by the text on the button, so no answer can change. Seat 3L2. */

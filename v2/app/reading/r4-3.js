@@ -54,7 +54,7 @@ GRU({
   ],
   we: [
     P('What does “butterflies in his stomach” mean?', CH[0], ['He feels nervous.', 'He ate some bugs at supper.', 'He feels very sleepy.'], 0, 'His hands shake. He cannot sleep: <b>he feels nervous</b>.', { hint: 'Look at his hands. Can he sleep?' }),
-    T(CH[0], ['shake', 'sleep'], 'He is nervous. Tap the 2 clue words.', 'His hands <b>shake</b>. He cannot <b>sleep</b>.', { hint: 'Read the last sentence.' }),
+    T(CH[0], ['shake', 'sleep'], 'Tap what his hands do. Tap what he cannot do.', 'His hands <b>shake</b>. He cannot <b>sleep</b>.', { hint: 'Read the last sentence.' }),
     P('What does “all ears” mean?', CH[1], ['listening closely', 'having very big ears', 'falling asleep'], 0, 'Abba sits and looks at him: <b>listening closely</b>.', { hint: 'What does Abba do next?' }),
     W(RT, CH[2] + ' What does “hit the books” mean?', ['Avrumi', 'Learn hard. They read it again and again.'], ['Naftali', 'Close the books and go to bed.'], 0, 'Avrumi uses the clue: <b>again and again, for a whole hour</b>.', { c: ['Binyamin', 'Read for one minute, then stop.'], hint: 'Who uses a clue?', pay: 'Avrumi used the clue!' })
   ],
@@ -89,8 +89,8 @@ GRU({
     lines: ['<b>Make a phrase card for Yehuda\'s Siyum.</b>', 'Find each phrase and say it in plain words.'],
     steps: [
       P('Which phrase shows Yehuda was nervous?', '', ['butterflies in his stomach', 'a piece of cake', 'on cloud nine'], 0, '<b>Butterflies in his stomach</b>: nervous.', { to: 'Nervous: butterflies in his stomach.' }),
-      P('What does “a piece of cake” mean?', '', ['very easy', 'a snack', 'very slow'], 0, '<b>Very easy.</b>', { to: 'A piece of cake: very easy.' }),
-      P('Which clue shows it was easy?', 'At last Yehuda says it with no mistakes. “That was a piece of cake!” he says. It is easy now.', ['It is easy now.', 'At last Yehuda says it.', 'He says, “That was a piece of cake!”'], 0, 'The clue: <b>It is easy now.</b>', { to: 'Clue: “It is easy now.”' }),
+      P('What does “a piece of cake” mean?', 'Yehuda says, “That was a piece of cake!”', ['very easy', 'a snack', 'very slow'], 0, '<b>Very easy.</b>', { to: 'A piece of cake: very easy.' }),
+      P('Which clue shows it was easy?', 'At last Yehuda says it with no mistakes. “That was a piece of cake!” he says. It is easy now.', ['It is easy now.', 'At last Yehuda says it.', 'Yehuda opens his Mishnah.'], 0, 'The clue: <b>It is easy now.</b>', { to: 'Clue: “It is easy now.”' }),
       P('What does “on cloud nine” mean?', '', ['very happy', 'high in a cloud', 'very sleepy'], 0, '<b>Very happy.</b>', { to: 'On cloud nine: very happy.' }),
       B('Yehuda is very happy.', 'Say it in plain words. Build it.', 'In plain words: <b>Yehuda is very happy.</b>', ['sad'], { show: '<p class="spsent">Yehuda is on cloud nine.</p>' }),
       So('Sort the clues.', ['nervous', 'easy', 'happy'], [['His hands shake.', 0], ['He cannot sleep.', 0], ['It is easy now.', 1], ['He says it with no mistakes.', 1], ['He smiles and smiles.', 2], ['“I did it!” he says.', 2]], 'Each clue shows what the phrase means.')

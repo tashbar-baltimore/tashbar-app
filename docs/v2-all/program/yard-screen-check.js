@@ -3,7 +3,7 @@
 const fs=require('fs');const R=require('path').join(__dirname,'../../../v2/app/games/yard/');const win={};
 new Function('window',fs.readFileSync(R+'bank.js','utf8'))(win);
 try{new Function('window','document',fs.readFileSync(R+'help.js','utf8'))(win,{});}catch(e){console.log('help load',e.message)}
-const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6,Q7,Q8,Q9,X1,V1,V2,V3,V4,M1,M2,M3,M4,M5,M6,N1,V5,V6,X2,X3,Z1,M7,G1').split(',');
+const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6,Q7,Q8,Q9,X1,V1,V2,V3,V4,M1,M2,M3,M4,M5,M6,N1,V5,V6,X2,X3,Z1,M7,G1,U1,U2,U3').split(',');
 
 // The Big Numbers (M1-M6), each worked from the card a second way: words read back, digits by string, column sums by hand
 const W1={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -41,6 +41,10 @@ for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.i
  let mine=null; const rn=(v,u)=>Math.floor(v/u)*u+(v%u>=u/2?u:0);
  const mr=t.match(/^Round (\d+) to the nearest (ten|hundred)/); const me=t.match(/Round each to the nearest (ten|hundred)\s*\. (\d+) ([+−]) (\d+) ≈/);
  if(/^(X2|X3|Z1|M7|G1)$/.test(id)){mine=check5(id,t,s.html);}
+ else if(id==='U1'){const tt=t.replace(/ ([.,?])/g,'$1');let m=tt.match(/is (\d+) long, (\d+) wide and (\d+) high/);if(m)mine=String(m[1]*m[2]*m[3]);else if((m=tt.match(/layer has (\d+) cubes\. There are (\d+) layers/)))mine=String(m[1]*m[2]);else if((m=tt.match(/holds (\d+) cubes\. Its bottom is (\d+) by (\d+)/))){let h=0;while(m[2]*m[3]*h<+m[1])h++;mine=String(h);}else mine='BADREAD';}   /* the back kind by counting layers up */
+ else if(id==='U2'){const tt=t.replace(/ ([.,?])/g,'$1');const m=tt.match(/Rule: (add|times|take away) (\d+)\. .*When x is (\d+)/);if(!m)mine='BADREAD';else{const k=+m[2],x=+m[3];mine=String(m[1]==='add'?x+k:m[1]==='times'?x*k:x-k);
+   for(const p of t.match(/\((\d+), (\d+)\)/g)||[]){const q=p.match(/\d+/g).map(Number);if((m[1]==='add'?q[0]+k:m[1]==='times'?q[0]*k:q[0]-k)!==q[1])mine='CHARTWRONG';}}}   /* the chart's points must keep the rule too */
+ else if(id==='U3'){const tt=t.replace(/ ([.,?])/g,'$1');const m=tt.match(/ ([\d,]+) (\w+)(?: long)?\. How many (\w+)\?.*1 (\w+) = ([\d,]+) (\w+)/);if(!m)mine='BADREAD';else{const n=num(m[1]),r=num(m[5]);mine=m[3]===m[6]?String(n*r):String(n/r);}}
  else if(id==='N1'){const m=t.match(/^([\d,]+) × (\d+) =/);if(!m)mine='BADREAD';else{let acc='0';for(let k=0;k<+m[2];k++)acc=colAdd(acc,m[1].replace(/,/g,''));mine=acc;}}   /* N1: the product by adding it up, a second way */
  else if(/^M[1-6]$/.test(id)){mine=mcheck(id,t,s.html,it);}
  else if(mr){const v=num(mr[1]),u=mr[2]==='ten'?10:100,rule=t.match(/(Ones|Tens) digit 5 or more\? Round up\./);   /* YARD-R: the rule is read from the card, and it must name the right digit */

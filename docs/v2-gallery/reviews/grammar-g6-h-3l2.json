@@ -1,0 +1,127 @@
+{
+ "batch": "GRAM-G6-H",
+ "reviewer": "3L2 (session_01AAtYyjqmz7XoaVhpozvfqz, built none of g6)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read g6-36..40 line by line. Two-right test on every pick (each choice put in), tap, sort, build (alt and notRight lists, every decoy tile, other true orders) and Who's right?. Teach token indexes counted against the teach tokenizer (marks as their own tokens; boy's and boys' one token each). Rules of one lesson checked against the next (Lesson 37's comma rule against Lesson 40's then lines). Asks counted for the 8-word line edit. G2ONLY g6-36..40 at 1366 and 390 with misses.",
+ "lessons": {
+  "grammar/g6-36": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 5,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every comma pick has one right line; the last list comma never decides; builds list the other true orders (alt) and the no-comma orders as notRight with the reason.",
+    "Small: the sale notice says 'The sale is on Sunday' and then 'The cakes sold out' (past) in the same notice; 'The cakes will sell out fast, and the cookies will too' or a report after the sale would read true."
+   ]
+  },
+  "grammar/g6-37": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "The header says no item offers a colon between two whole sentences as the wrong choice, but L3 'Dov read a book ___ Ezra played chess.' (OO), the check Who's right? (Yehuda: a colon after book) do. Both pairs are side by side (the second does not explain the first), so the colon is wrong there and each has one right answer; just fix the header line so the next reviewer is not misled."
+   ]
+  },
+  "grammar/g6-38": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 5,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Big step 4 ('Dov said that he was proud.') leaves the line the same, so the finished-notice slip shows it struck out and written again unchanged; drop its from and to so it is not on the slip (nothing changed in that line)."
+   ]
+  },
+  "grammar/g6-39": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 5,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "The check pick 'Zeidy is seventy-two.' sets a hyphen against a dash with an ask that does not name the mark (the header says it would not); 'seventy two' with no mark is the third choice and only the hyphen is right, so one right answer: fine as it is."
+   ]
+  },
+  "grammar/g6-40": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 1,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L3 'Which one is written wrong?' ['My sled is faster then yours.', 'My sled is faster than yours.', 'We sledded, then we rested.']: by Lesson 37 (one lesson back: 'a comma alone cannot join two whole sentences') 'We sledded, then we rested.' is wrong too (then is not a joining word), so two lines are wrong. Write 'We sledded, and then we rested.'",
+    "check 'Which one is written wrong?' ['Avi is older then Dov.', 'Avi is older than Dov.', 'We ate, then we left.']: the same; write 'We ate, and then we left.'"
+   ],
+   "must_fix": [
+    "Every right line that joins two whole sentences with ', then' breaks Lesson 37 and teaches it as right: we tap 'First we ate, then we sang.', L3 tap 'First we shoveled, then we drank cocoa.', L3 sort card 'First wash, ___ eat.', big step 5 build 'First bring the coat, then we will hang it.' (and its line in big.lines), check build 'First we lit candles, then we ate.'. Use ', and then' (teach card 3 already does: 'and then he rested'), and add 'and' to those builds' tiles. The notRight reasons that cite Lesson 37 ('First we lit candles, we ate then.') then agree with the right line."
+   ],
+   "notes": [
+    "Everything else is right: each accept/except, affect/effect and than/then blank has one meaning; effect as a verb and affect as a noun are kept out as the header says."
+   ]
+  }
+ },
+ "summary": "g6-36, g6-37, g6-38, g6-39 pass. g6-40 needs work: two two-right 'written wrong' picks and five right lines that are comma splices by Lesson 37's own rule (fix: ', and then'). Header notes for g6-37 and g6-39 and a small story tense note for g6-36 are not must-fix."
+}

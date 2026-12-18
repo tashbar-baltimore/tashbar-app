@@ -40,7 +40,7 @@ GRU({
     lines: ['<b>A rich man says, “I have no money.”</b>', 'Why would he say that?', 'Today: find the reason.'] },
   hookb: P('Who took the orphan home?', CH[1], ['a kind, rich man', 'his uncle and his aunt', 'a servant'], 0, 'It says: <b>A kind, rich man took him home.</b>', { pay: 'A kind man!' }),
   warm: [
-    P('Which sentence proves Moshe is cold?', 'Moshe walks to shul. He shivers in his thin coat. He sees a friend.', ['He shivers in his thin coat.', 'Moshe walks to shul at night.', 'He sees a friend from school.'], 0, 'He shivers: <b>he is cold</b>.'),
+    P('Which sentence proves Moshe is cold?', 'Moshe walks to shul at night. He shivers in his thin coat. He sees a friend from school.', ['He shivers in his thin coat.', 'Moshe walks to shul at night.', 'He sees a friend from school.'], 0, 'He shivers: <b>he is cold</b>.'),
     P('Which word fits?', '<b>Shabbos comes once a ___.</b>', ['week', 'weak', 'wick'], 0, 'Seven days: <b>week</b>.')
   ],
   teach: [
@@ -55,7 +55,7 @@ GRU({
       end: 'The reason fits what the person wants.' }
   ],
   we: [
-    P('Why did the man take him home?', CH[0], ['The boy was cold and hungry.', 'The boy was a good worker for his shop.', 'The boy was rich and had a big house.'], 0, 'He was <b>cold and hungry</b>, with no father and no mother.', { hint: 'Read about the boy. What did he need?' }),
+    P('Why did the man take him home?', CH[0] + ' ' + CH[1], ['The boy was cold and hungry.', 'The boy was a good worker for his shop.', 'The boy was rich and had a big house.'], 0, 'He was <b>cold and hungry</b>, with no father and no mother.', { hint: 'Read about the boy. What did he need?' }),
     T(CH[3], ['ashamed'], 'Tap the word that shows his feeling.', 'He felt <b>ashamed</b> to ask.', { hint: 'Find the word after felt.' }),
     P('Why did he not give money?', CH[4], ['He did not want to embarrass the man.', 'He had lost all of his money too.', 'He wanted the man to go away fast.'], 0, 'He thought: <b>I do not want to embarrass him.</b>', { hint: 'Read what he thought.' }),
     W(RT, CH[6] + ' Why did the servant wear torn clothes?', ['Yehuda', 'So he looked like a poor man. Then the man would not know who sent him.'], ['Avrumi', 'His good clothes were dirty. I just think so.'], 0, 'Yehuda points to the story: <b>disguised as a poor man</b>.', { c: ['Dovid', 'It was cold outside that day.'], hint: 'Who points to the story?', pay: 'Yehuda found the reason!' })
