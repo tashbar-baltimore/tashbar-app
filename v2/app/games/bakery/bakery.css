@@ -20,17 +20,49 @@ button{font-family:inherit}
 .bk-st i{font-style:normal;color:#6b4a2a;font-size:20px}.bk-st i.on{color:#ffd23f}
 /* the counter */
 .bk-play{position:absolute;inset:0;overflow:hidden}
-.bk-bg{position:absolute;inset:-12px;background-size:cover;background-position:center 35%;filter:brightness(.78) saturate(1.05)}
+.bk-bg{position:absolute;inset:-12px;background-size:cover;background-position:center 35%;filter:brightness(.82) saturate(1.05)}
+@media (max-width:760px){.bk-bg{background-position:30% 35%}}
+.bk-zoom .bk-bg{filter:brightness(.92) saturate(1.2)}
+/* the hands on the painted clock: 7 in the morning to candle lighting */
+.bk-clock{position:absolute;width:0;height:0;z-index:1;pointer-events:none}
+.bk-clock i{position:absolute;left:-2px;bottom:0;width:4px;border-radius:2px;background:#2a1a08;transform-origin:50% 100%;transition:transform 1s ease-in-out}
+.bk-clock .h{height:calc(var(--r) * .55)}.bk-clock .m{height:calc(var(--r) * .8);width:3px;left:-1.5px}
+.bk-clock.late::before{content:"";position:absolute;left:calc(var(--r) * -1.3);top:calc(var(--r) * -1.3);width:calc(var(--r) * 2.6);height:calc(var(--r) * 2.6);border-radius:50%;box-shadow:0 0 24px 8px rgba(255,190,60,.7);animation:bk-pulse 1.6s ease-in-out infinite}
+@keyframes bk-pulse{50%{opacity:.4}}
+/* steam over the ovens (light only) */
+.bk-steam{position:absolute;right:8%;top:10%;width:22%;height:30%;pointer-events:none;z-index:1}
+.bk-steam i{position:absolute;bottom:0;width:60px;height:60px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.45),rgba(255,255,255,0) 70%);animation:bk-steam 5s linear infinite}
+.bk-steam i:nth-child(2){left:35%;animation-delay:1.6s}.bk-steam i:nth-child(3){left:70%;animation-delay:3.2s}
+@keyframes bk-steam{from{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1}to{transform:translateY(-140px) scale(1.6);opacity:0}}
+/* the family walks out with the box */
+.bk-walk{position:absolute;bottom:40px;left:-160px;width:120px;height:162px;background-size:contain;background-repeat:no-repeat;z-index:3;pointer-events:none;opacity:0}
+.bk-walk.go{animation:bk-walk 2.4s ease-in-out}
+@keyframes bk-walk{0%{left:12%;opacity:0}12%{opacity:1}85%{opacity:1}100%{left:104%;opacity:0}}
+/* tricks (at most 1 second) and their names */
+.bk-trick{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:46px;font-weight:900;color:#ffd75a;text-shadow:0 3px 0 #7a4a00,0 0 18px rgba(0,0,0,.5);opacity:0;pointer-events:none;z-index:5}
+.bk-trick.on{animation:bk-tpop .9s ease-out}
+@keyframes bk-tpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+.bk-tspin{animation:bk-tspin .8s ease-in-out}@keyframes bk-tspin{to{transform:rotate(360deg)}}
+.bk-tflip{animation:bk-tflip .8s ease-in-out}@keyframes bk-tflip{50%{transform:rotateY(180deg) scale(1.05)}to{transform:rotateY(360deg)}}
+.bk-ttoss{animation:bk-ttoss .8s ease-out}@keyframes bk-ttoss{40%{transform:translateY(-70px) rotate(-12deg)}to{transform:none}}
+.bk-thop{animation:bk-thop .7s ease-out}@keyframes bk-thop{30%{transform:translateY(-22px)}60%{transform:translateY(0)}80%{transform:translateY(-8px)}}
+.bk-ttwirl{animation:bk-ttwirl .9s ease-in-out}@keyframes bk-ttwirl{50%{transform:rotate(-20deg) scale(1.1)}to{transform:rotate(0)}}
+.bk-tbig{animation:bk-tbig 1s ease-out}@keyframes bk-tbig{35%{transform:translateY(-90px) rotate(360deg) scale(1.1)}to{transform:none}}
+.bk-sent{display:inline-block;width:30px;height:30px;background-size:contain;background-repeat:no-repeat;background-position:center;animation:bk-pop .4s ease-out}
+.bk-window{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:0 0 6px;min-height:0}
 .bk-rush .bk-bg{filter:brightness(.7) saturate(1.25) sepia(.15);animation:bk-warm 2.4s ease-in-out infinite alternate}
 @keyframes bk-warm{to{filter:brightness(.82) saturate(1.35) sepia(.2)}}
 .bk-top{position:absolute;top:0;left:2vw;right:2vw;z-index:4}
 .bk-top .st-hud{padding:8px 0 0}
 .bk-tag{text-align:center;font-weight:800;color:#ffe3a8;margin:4px 0 0;font-size:18px;text-shadow:0 1px 3px #000}
-.bk-counter{position:absolute;left:50%;transform:translateX(-50%);bottom:54px;top:96px;width:min(760px,96vw);display:flex;flex-direction:column;gap:8px;
-  background:linear-gradient(#fbf1dc,#f1dfba);color:#2a1a08;border-radius:22px;border:4px solid #8a5228;box-shadow:0 12px 40px rgba(0,0,0,.55);padding:12px 16px}
+.bk-counter{position:absolute;left:50%;transform:translateX(-50%);bottom:54px;top:96px;width:min(760px,96vw);display:flex;flex-direction:column;gap:10px;color:#2a1a08;z-index:2}
+/* the work sits over the bakery on a warm pool of light (the counter), not on a card */
+.bk-work{position:relative;padding:10px 8px;border-radius:28px;background:radial-gradient(ellipse at 50% 60%,rgba(255,240,210,.82),rgba(255,236,200,.55) 60%,rgba(255,230,190,0) 78%)}
+.bk-hint{background:rgba(255,246,228,.85);border-radius:10px;padding:2px 10px}
 .bk-counter.bk-in{animation:bk-up .45s ease-out}
 @keyframes bk-up{from{opacity:0;transform:translate(-50%,40px)}to{opacity:1;transform:translate(-50%,0)}}
-.bk-ticket{flex:none}
+.bk-ticket{flex:none;align-self:center;max-width:100%;background:linear-gradient(#fffaf0,#f6e6c6);border-radius:16px;border:3px solid #8a5228;box-shadow:0 8px 20px rgba(0,0,0,.4);padding:8px 14px}
+.bk-ticket.big{border-color:#e7b21d;box-shadow:0 0 0 3px #ffd23f,0 8px 24px rgba(0,0,0,.45)}
 .bk-who{display:flex;align-items:center;gap:10px}
 .bk-tz{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid #c9862e;background-color:#f3e2c0;background-size:330% auto;background-position:50% 3%;box-shadow:0 3px 8px rgba(0,0,0,.35)}
 .bk-tz.go.happy{animation:bk-jump .6s ease-out}.bk-tz.go.sad{animation:bk-shake .5s ease-out}
@@ -79,7 +111,9 @@ button{font-family:inherit}
 .bk-why h3{margin:0 0 6px;font-size:22px;color:#8a5a1c}
 .bk-why ol{margin:0 0 8px;padding-left:26px;font-size:21px;line-height:1.45}.bk-why .bk-q{font-weight:800;color:#7a3a10;font-size:20px;margin:0}
 @media (max-width:760px){
-  .bk-counter{top:84px;bottom:50px;padding:10px;border-radius:16px}
+  .bk-counter{top:84px;bottom:50px}
+  .bk-walk{width:80px;height:108px}
+  .bk-trick{font-size:34px}
   .bk-ask h2{font-size:21px}
   .bk-tz{width:44px;height:44px}.bk-bub{font-size:16px;padding:5px 10px}
   .bk-plate{width:104px;height:104px;padding:10px}.bk-plate .bk-roll{width:28px;height:28px}
@@ -87,7 +121,7 @@ button{font-family:inherit}
   .bk-two{flex-direction:column}
   .bk-title h1,.bk-map h1,.bk-end h1{font-size:32px}
 }
-@media (prefers-reduced-motion:reduce){.bk-title,.bk-map,.bk-end,.bk-rush .bk-bg{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.bk-title,.bk-map,.bk-end,.bk-rush .bk-bg,.bk-steam i,.bk-clock.late::before{animation:none !important}}
 .bk-plain.bk-redo{margin:0;font-size:16px;padding:6px 16px;color:#5a2e0c;border-color:#b8874f;background:#f6e6c6}
 /* the babka line (B3): the babka is the bar model, the line under it has equal jumps from 0 to 1 */
 .bk-line{position:relative;width:92%;padding:18px 0 46px;touch-action:none;cursor:ew-resize;outline:none}

@@ -30,6 +30,9 @@ module.exports = async function (browser) {
       else if (d[0] === 'big') { if (d[1][0] === d[1][1]) bad.push(t + ': two pies cut the same'); d[1].forEach(x => { if (J(x) !== (x === Math.min.apply(null, d[1]))) bad.push(t + ': piece from the pie in ' + x + ' judged ' + J(x)); }); }
       else if (d[0] === 'line') { const a = d[2] / d[1]; if (!J(a) || !J(a + 0.3 / d[1]) || !J(a - 0.3 / d[1])) bad.push(t + ': a cut at ' + d[2] + '/' + d[1] + ' judged wrong');
         for (let m = 0; m <= d[1]; m++) if (m !== d[2] && J(m / d[1])) bad.push(t + ': the mark ' + m + '/' + d[1] + ' judged right'); if (d[2] > d[1] || d[2] < 1) bad.push(t + ': ' + d[2] + '/' + d[1] + ' is off the babka'); }
+      else if (d[0] === 'jumps') { const a = d[2] / d[1]; if (!J({ parts: d[1], pos: a })) bad.push(t + ': the right jumps cut judged wrong');
+        for (let p = 1; p <= 12; p++) if (p !== d[1] && J({ parts: p, pos: a })) bad.push(t + ': ' + p + ' jumps judged right');
+        for (let m = 0; m <= d[1]; m++) if (m !== d[2] && J({ parts: d[1], pos: m / d[1] })) bad.push(t + ': the mark ' + m + '/' + d[1] + ' judged right'); }
       else if (d[0] === 'tray') { if (!J({ parts: d[1], lifted: d[2] })) bad.push(t + ': the right tray judged wrong');
         for (let p = 1; p <= 12; p++) for (let q = 0; q <= p; q++) if ((p !== d[1] || q !== d[2]) && J({ parts: p, lifted: q })) bad.push(t + ': ' + q + ' of ' + p + ' judged right'); }
       else if (d[0] === 'equal') { const want = d[2] * d[3] / d[1]; if (want !== Math.round(want) || d[1] === d[3]) bad.push(t + ': not a whole number of pieces, or the same tray');
@@ -75,8 +78,9 @@ module.exports = async function (browser) {
       if (d[0] === 'big') { const pies = await pg.$$eval('.bk-two .bk-pie', ss => ss.map(s => s.querySelectorAll('.bk-pc').length));
         const pick = miss ? pies.indexOf(Math.max.apply(null, pies)) : pies.indexOf(Math.min.apply(null, pies));
         return pg.click('#pie' + pick + ' .bk-pc'); }
-      if (d[0] === 'line') { const r = await pg.$eval('#babka', e => { const q = e.getBoundingClientRect(); return { x: q.left, y: q.top + q.height / 2, w: q.width }; });
-        const at = miss ? (d[2] < d[1] ? d[2] + 1 : d[2] - 1) / d[1] : d[2] / d[1];   /* he reads the marks: counts jumps from 0 */
+      if (d[0] === 'jumps') { const parts = miss ? d[1] + 1 : d[1]; for (let i = 1; i < parts; i++) await pg.click('#more'); }
+      if (d[0] === 'line' || d[0] === 'jumps') { const r = await pg.$eval('#babka', e => { const q = e.getBoundingClientRect(); return { x: q.left, y: q.top + q.height / 2, w: q.width }; });
+        const at = miss && d[0] === 'line' ? (d[2] < d[1] ? d[2] + 1 : d[2] - 1) / d[1] : d[2] / d[1];   /* he reads the marks: counts jumps from 0 */
         await pg.mouse.move(r.x + r.w * 0.5, r.y); await pg.mouse.down(); await pg.mouse.move(r.x + r.w * at, r.y, { steps: 5 }); await pg.mouse.up();
         return pg.click('#cutnow'); }
       if (d[0] === 'tray') { const parts = miss ? d[1] + 1 : d[1];   /* he reads the bottom number, then the top */
@@ -136,10 +140,12 @@ module.exports = async function (browser) {
         await pg.waitForSelector('.bk-end #back', { timeout: 8000 }); await shot('end');
         const s = await pg.evaluate(() => window.__bake.state());
         if (s.stage.firstTry !== s.firsts) out.fails.push('Bakery ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
+        const tr = s.tricks || []; if (tr.some((x, i) => i && x === tr[i - 1])) out.fails.push('Bakery ' + tag + ': the same trick twice in a row (' + tr.join(', ') + ')');
+        if (!tr.length) out.fails.push('Bakery ' + tag + ': quick right answers played no trick (zoom off?)');
         if (s.firsts !== 8 - missed) out.fails.push('Bakery ' + tag + ': ' + s.firsts + ' first-try, want ' + (8 - missed));
         await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
         if (posted.indexOf('half-done') < 0) out.fails.push('Bakery ' + tag + ': Back to the lesson did not post half-done');
-        else out.oks.push('Bakery ' + tag + ': opened at ' + lv.id + ' from the lesson, played the morning (' + Object.keys(kinds).join(', ') + ') with ' + missed + ' misses (each cost crumbs and came back), payoff and end card, ' + s.firsts + ' paid, Back to the lesson');
+        else out.oks.push('Bakery ' + tag + ': opened at ' + lv.id + ' from the lesson, played the morning (' + Object.keys(kinds).join(', ') + ') with ' + missed + ' misses (each cost crumbs and came back), payoff and end card, ' + s.firsts + ' paid, tricks: ' + (s.tricks || []).join(' ') + ', Back to the lesson');
       } else out.oks.push('Bakery ' + tag + ': first ' + seen + ' orders played (' + Object.keys(kinds).join(', ') + ')');
       if (wide) out.fails.push('Bakery ' + tag + ': wider than the screen on ' + wide + ' orders');
       if (errs.length) out.fails.push('Bakery ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
