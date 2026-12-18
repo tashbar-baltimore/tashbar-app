@@ -16,6 +16,7 @@
                                       number of pieces of the pie he took it from
      ['line', d, a, ask, why]        a long babka over a line from 0 to 1 in d equal jumps: he slides the knife to a/d and cuts.  What he did =
                                       where he cut, 0 to 1 (right within a third of a jump of a/d: his hand is never exact, and the next mark is a whole jump away)
+     ['jumps', d, a, ask, why]       the same babka with no marks: he makes the d equal jumps (− and +), then slides and cuts.  What he did = { parts, pos }
      ['tray', d, k, ask, why]         a long honey cake: he sets how many equal pieces (− and +), then lifts k.  What he did = { parts, lifted }
      ['equal', d1, k1, d2, ask, why]  the sold tray shows k1 of d1; his tray is cut in d2: he lifts the same amount.  What he did = pieces lifted
      ['wholes', d, n, ask, why]       trays of challah, each cut in d; the order is n/d: he sends whole trays.  What he did = trays sent
@@ -24,7 +25,7 @@
      ['share', rolls, plates, ask, why]  rolls on a tray: he deals them onto the plates until the tray is empty.  What he did = [rolls on each plate]
    Two-right test (PROMPT-V6 section 4), by hand on every order: a cut is right for every way of making n equal pieces (any angle, either
    cut first); a box is right only for k; a big is right only for the pie with fewer pieces (fewer pieces = bigger pieces, the two pies the
-   same size); a share is right only when every plate has the same number; a line cut is right only near a/d (every other mark is a whole jump away); a tray only for d pieces and k lifted; an equal only for
+   same size); a share is right only when every plate has the same number; a line cut is right only near a/d (every other mark is a whole jump away), and a jumps cut only with d jumps made and near a/d; a tray only for d pieces and k lifted; an equal only for
    the one count that covers the same (k1/d1 of d2 is always a whole number here); wholes only for n/d trays (always whole);
    cmp only for the bigger pan (never two equal shares: same top or same bottom, never both). Nothing else on the screen is ever judged right. */
 (function () {
@@ -40,7 +41,7 @@
       ['cut', 2, 'The Kahn twins want fair pieces. Cut it in halves.', 'Halves are <b>2 parts, the same size</b>. Cut through the middle.'],
       ['box', 4, 3, 'The Levin family wants 3 quarters. Box them.', '3 quarters is <b>3 of the 4</b> equal parts.'],
       ['cut', 4, 'The big Shabbos order! Cut it in quarters.', 'Quarters are <b>4 parts, the same size</b>. Two cuts through the middle.'],
-      ['box', 2, 2, 'The shul wants the whole pie. Box both halves.', '<b>2 halves</b> make one whole.'],
+      ['box', 2, 2, 'The shul wants the whole pie. Box it.', 'The whole pie is <b>2 halves</b>. Box them both.'],
       ['big', [4, 2], 'Avi wants the bigger piece. Give it to him.', 'A half is bigger than a quarter: the pie in <b>2 parts</b> has the big pieces.']
     ] },
     { id: 'B2', skill: 'BAKE.FRAC.L02', lesson: 'g2-math/frac1', name: 'Fair shares', words: NM2, items: [
@@ -52,7 +53,7 @@
       ['share', 8, 2, 'Eight rolls for two boys. Share them fairly.', 'Deal them out one at a time: <b>4 rolls each</b>.'],
       ['box', 4, 3, 'The Gold family wants 3 fourths. Box them.', '3 fourths is <b>3 of the 4</b> equal parts.'],
       ['cut', 3, 'The big Shabbos order! Cut it in thirds.', 'Thirds: <b>3 equal parts</b>, each cut from the middle to the edge.'],
-      ['box', 3, 3, 'The shul wants the whole pie. Box all the thirds.', '<b>3 thirds</b> make one whole.'],
+      ['box', 3, 3, 'The shul wants the whole pie. Box it.', 'The whole pie is <b>3 thirds</b>. Box all 3.'],
       ['share', 12, 4, 'Twelve rolls for four families. Share them fairly.', 'Fair shares: <b>3 rolls on each plate</b>.']
     ] },
     { id: 'B3E', skill: 'MATH.FRAC.L04.02', lesson: 'g3-math/frac3e', name: 'Name the part', items: [
@@ -77,7 +78,11 @@
       ['line', 4, 4, 'The shul wants 4/4 of the babka. Cut there.', '4/4 is <b>all 4 jumps</b>: the whole babka, at 1.'],
       ['line', 8, 6, 'The Golds want 6/8 of the babka. Cut there.', '8 equal jumps. Count <b>6 jumps</b> from 0.'],
       ['line', 6, 2, 'Chaim wants 2/6 of the babka. Cut there.', '6 equal jumps. Count <b>2 jumps</b> from 0.'],
-      ['line', 4, 1, 'Yaakov wants 1/4 of the babka. Cut there.', '4 equal jumps. <b>1 jump</b> from 0 is 1/4.']
+      ['line', 4, 1, 'Yaakov wants 1/4 of the babka. Cut there.', '4 equal jumps. <b>1 jump</b> from 0 is 1/4.'],
+      ['jumps', 3, 2, 'The marks wore off! Zeidy wants 2/3. Cut there.', '2/3: make <b>3 equal jumps</b>, then count 2 from 0.'],
+      ['jumps', 4, 3, 'No marks on this one! Avi wants 3/4. Cut there.', '3/4: make <b>4 equal jumps</b>, then count 3 from 0.'],
+      ['jumps', 6, 1, 'The marks wore off! Moshe wants 1/6. Cut there.', '1/6: make <b>6 equal jumps</b>, then count 1 from 0.'],
+      ['jumps', 8, 5, 'No marks on this one! The Golds want 5/8. Cut there.', '5/8: make <b>8 equal jumps</b>, then count 5 from 0.']
     ] },
     { id: 'B3B', skill: 'MATH.FRAC.L04.03', lesson: 'g3-math/frac3b', name: 'The same amount', items: [
       ['equal', 2, 1, 4, 'Mrs. Kahn got 1/2 of a tray. Box the same amount.', '1/2 = 2/4: <b>2 of the 4</b> pieces cover the same.'],
@@ -131,6 +136,7 @@
     box: ['Read the order: how many pieces?', 'Tap that many pieces to lift them.', 'Then send the box.'],
     big: ['Look at both pies. They are the same size.', 'The pie with fewer pieces has bigger pieces.', 'Give a piece from that pie.'],
     line: ['Find 0 and 1 at the ends.', 'The bottom number tells how many equal jumps.', 'Count the top number of jumps from 0. Cut there.'],
+    jumps: ['The bottom number: how many equal jumps.', 'Tap + until the babka has that many.', 'Count the top number of jumps from 0. Cut there.'],
     tray: ['The bottom number: how many equal pieces.', 'Cut the cake into that many.', 'The top number: how many to box.'],
     equal: ['Look at the tray that was sold.', 'Lift pieces from your tray.', 'Stop when you cover the same amount.'],
     wholes: ['The bottom number: pieces in one tray.', 'The top number: pieces in the order.', 'How many full trays make that many pieces?'],
@@ -148,6 +154,7 @@
       else if (d[0] === 'box') ok = +did === d[2];
       else if (d[0] === 'big') ok = +did === Math.min(d[1][0], d[1][1]);
       else if (d[0] === 'line') ok = typeof did === 'number' && Math.abs(did - d[2] / d[1]) <= 1 / (3 * d[1]);
+      else if (d[0] === 'jumps') ok = !!did && did.parts === d[1] && Math.abs(did.pos - d[2] / d[1]) <= 1 / (3 * d[1]);
       else if (d[0] === 'tray') ok = !!did && did.parts === d[1] && did.lifted === d[2];
       else if (d[0] === 'equal') ok = +did * d[1] === d[2] * d[3];
       else if (d[0] === 'wholes') ok = +did * d[1] === d[2];
