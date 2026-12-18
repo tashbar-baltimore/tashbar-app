@@ -2,7 +2,7 @@
    SOURCE: seat 1L3, in her Words Book 5 unit shape (docs/v2-all/pieces/words-678.md); builds on Unit 1 (Greek roots).
    New rule: bio = life, geo = earth, logy = the study of, meter = measure; each keeps its spelling.
    The sort hides each root and what follows it, so every card is heard, not seen. Engine: ../g2-words/ws-unit.js. */
-WSU({
+WSU({ perLevel: 5,
 id: 'g6-ws2', skill: 'I can spell words with the Greek roots bio, geo, logy and meter.', builds: 'Unit 1: Greek roots', teams: 'bio|geo|logy|meter|ph',
 say: { biology: 'bio + logy', biologist: 'bio + log + ist', antibiotic: 'anti + bi + ot + ic', biome: 'bi + ome', biodegradable: 'bio + de + grad + able',
  geology: 'geo + logy', geologist: 'geo + log + ist', geography: 'geo + graph + y', geode: 'ge + ode',
@@ -19,7 +19,7 @@ SENT: {
  thermometer: 'The ___ says it is hot outside.', speedometer: 'Abba checks the ___ to drive at the right speed.', barometer: 'The ___ shows that a storm is coming.', kilometer: 'We walked one ___ to the park.', perimeter: 'We put a fence around the ___ of the yard.', diameter: 'The ___ is the line across the middle of a circle.'
 },
 CLUE: { barometer: 'a tool that shows the air pressure', biome: 'a big area with its own plants and animals', geode: 'a plain rock with crystals inside', perimeter: 'the distance all the way around a shape', antibiotic: 'a medicine that fights germs', biodegradable: 'able to break down in the earth' },
-RHY: [ ['home', ['biome', 'comb'], ['come', 'geode']], ['heater', ['meter', 'sweeter'], ['metal', 'later']], ['load', ['geode', 'toad'], ['led', 'gold']] ],
+RHY: [ ['ecology', ['biology', 'geology'], ['biome', 'gallery']], ['heater', ['meter', 'sweeter'], ['metal', 'later']] ],
 warm: [ ['telephone', 'Bubby called us on the telephone.'], ['autograph', 'The author signed his autograph.'] ],
 review: [ ['bicycle', 'I ride my bicycle to the park.'], ['century', 'A century is one hundred years.'] ],
 heart: [ ['ocean', 'The ocean is deep.'], ['laugh', 'The joke made us laugh.'] ],

@@ -2,7 +2,7 @@
    SOURCE: seat 1L3, in her Words Book 5 unit shape (docs/v2-all/pieces/words-678.md); builds on Unit 4 (Latin roots).
    New rule: vis and vid = see, aud = hear; each keeps its spelling. Au says /aw/.
    The sort hides each root and what follows it, so every card is heard. Engine: ../g2-words/ws-unit.js. */
-WSU({
+WSU({ perLevel: 5,
 id: 'g6-ws5', skill: 'I can spell words with the Latin roots vis, vid and aud.', builds: 'Unit 4: Latin roots rupt, struct and mot', teams: 'vis|vid|aud|ible|ence|ion',
 say: { visible: 'vis + ible', vision: 'vis + ion', visitor: 'vis + it + or', revise: 're + vise', supervise: 'super + vise', visual: 'vis + u + al',
  video: 'vid + e + o', evident: 'e + vid + ent', evidence: 'e + vid + ence', provide: 'pro + vide',

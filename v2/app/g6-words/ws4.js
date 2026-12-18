@@ -2,7 +2,7 @@
    SOURCE: seat 1L3, in her Words Book 5 unit shape (docs/v2-all/pieces/words-678.md); builds on Unit 3 (Latin roots).
    New rule: rupt = break, struct = build, mot = move; each keeps its spelling. Inter + rupt keeps both r's.
    The sort hides each root and what follows it, so every card is heard. Engine: ../g2-words/ws-unit.js. */
-WSU({
+WSU({ perLevel: 5,
 id: 'g6-ws4', skill: 'I can spell words with the Latin roots rupt, struct and mot.', builds: 'Unit 3: Latin roots dict and scribe', teams: 'rupt|struct|mot|tion|ion|ive',
 say: { erupt: 'e + rupt', interrupt: 'inter + rupt (keep both r’s)', disrupt: 'dis + rupt', abrupt: 'ab + rupt', rupture: 'rupt + ure', eruption: 'e + rupt + ion',
  construct: 'con + struct', structure: 'struct + ure', instruct: 'in + struct', instructor: 'in + struct + or', destruction: 'de + struct + ion', obstruct: 'ob + struct',
@@ -18,7 +18,7 @@ SENT: {
  construct: 'The workers will ___ a new school.', structure: 'A bridge is a strong ___.', instruct: 'The coach will ___ us in swimming.', instructor: 'Our swimming ___ is very patient.', destruction: 'The storm caused a lot of ___.', obstruct: 'A fallen tree can ___ the road.',
  motor: 'The boat has a loud ___.', motion: 'The ___ of the waves made me sleepy.', promote: 'Rebbi will ___ him to the top reading group.', emotion: 'Joy is a happy ___.', locomotive: 'The ___ pulled the long train.'
 },
-CLUE: { abrupt: 'sudden and quick', obstruct: 'to block the way', locomotive: 'the engine that pulls a train', emotion: 'a feeling, like joy or fear', rupture: 'to burst open, like a frozen pipe', instructor: 'a teacher of a skill, like swimming' },
+CLUE: { abrupt: 'sudden and quick', obstruct: 'to block the way', locomotive: 'the engine that pulls a train', emotion: 'a feeling, like joy or fear', rupture: 'to crack or break open, like a frozen pipe', instructor: 'a teacher of a skill, like swimming' },
 RHY: [ ['lotion', ['motion', 'potion'], ['lesson', 'motor']], ['tucked', ['construct', 'plucked'], ['tuck', 'erupt']], ['cupped', ['erupt', 'interrupt'], ['cut', 'motor']] ],
 warm: [ ['predict', 'Can you predict who will win?'], ['description', 'Write a description of your room.'] ],
 review: [ ['tractor', 'The farmer drove his tractor.'], ['mission', 'Our mission is to help Bubby move.'] ],
@@ -43,7 +43,7 @@ par: { who: 'Yisroel', pic: '/pics/freight-train-cars.webp', alt: 'A long freigh
  text: 'We went to see where they will construckt a new train station. A big locomotiv pulled in. The moter was so loud! A man came to instrukt us where to stand. I did not want to interupt him. The train left with a sudden, abrubt jerk.',
  fix: [['construckt', 'construct'], ['locomotiv', 'locomotive'], ['moter', 'motor'], ['instrukt', 'instruct'], ['interupt', 'interrupt'], ['abrubt', 'abrupt']] },
 oops: { say: 'Shmuli spelled motion as moshun. Why is it wrong?', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli',
- wrote: 'The <b>moshun</b> of the waves made me sleepy.', opts: ['Motion ends in sion.', 'The root is mot: then the ending tion.', 'Motion starts with mo-sh.'], right: 1, n: 't',
+ wrote: 'The <b>moshun</b> of the waves made me sleepy.', opts: ['Motion ends in sion.', 'The root is mot: then the ending ion.', 'Motion starts with mo-sh.'], right: 1, n: 't',
  why: 'mot + ion: <b>motion</b>.', pay: 'Keep the root whole!', w: 'motion' },
 done: { say: 'I can spell rupt, struct and mot words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Spell 5 words from this unit for someone at home.' }
 });

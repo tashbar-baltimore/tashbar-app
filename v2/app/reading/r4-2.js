@@ -26,8 +26,8 @@ var CH = [
   'A few days later, the young man sent a second servant. He was dressed as a rich merchant. He paid one thousand dinar for the diamond!',
   'The man was rich again. “Hashem helped me!” he said. He never knew who sent the servants. The young man was glad. He helped his benefactor, and he kept the man\'s honor.'
 ];
-var t1 = 'The young man said, “I have no money.” He did not want to embarrass the man.',
-  t2 = 'The young man thought, “If he knows it is from me, he will feel bad.”',
+var t1 = 'The young man said he had no money. He did not want to embarrass the man.',
+  t2 = 'The young man thought the man would feel bad. He did not want the man to know.',
   t3 = 'He dressed a servant in torn clothes. He wanted to help the man with honor.';
 GRU({
   id: 'rd-r4-2', code: 'RDG.L04.02', game: { game: 'word-tower', skill: 'RDG.L04.02' }, shufPicks: true,
@@ -45,10 +45,10 @@ GRU({
   ],
   teach: [
     { label: 'ask why', title: 'A reason tells why', text: t1,
-      steps: [['What did he say? <b>I have no money.</b> Ask: <b>why</b>?', ix(t1, 'I have no money'), 'hA'], ['The reason: he did not want to <b>embarrass</b> the man.', ix(t1, 'He did not want to embarrass the man'), 'hD']],
+      steps: [['What did he say? <b>He had no money.</b> Ask: <b>why</b>?', ix(t1, 'he had no money'), 'hA'], ['The reason: he did not want to <b>embarrass</b> the man.', ix(t1, 'He did not want to embarrass the man'), 'hD']],
       end: 'A reason tells why a person does something.' },
     { label: 'what he thinks', title: 'Look at what he thinks', text: t2,
-      steps: [['Look at what he <b>thinks</b>.', ix(t2, 'The young man thought'), 'hA'], ['His thought shows his reason: <b>he will feel bad</b>.', ix(t2, 'he will feel bad'), 'hD']],
+      steps: [['Look at what he <b>thinks</b>.', ix(t2, 'The young man thought'), 'hA'], ['His thought shows his reason: <b>the man would feel bad</b>.', ix(t2, 'the man would feel bad'), 'hD']],
       end: 'What a person says or thinks often shows his reason.' },
     { label: 'what he wants', title: 'The reason fits what he wants', text: t3,
       steps: [['What did he <b>do</b>?', ix(t3, 'He dressed a servant in torn clothes'), 'hA'], ['What did he <b>want</b>? To help with honor.', ix(t3, 'He wanted to help the man with honor'), 'hD']],
@@ -109,7 +109,7 @@ GRU({
   check: [
     P('Why did the boy sleep on the street?', CH[0], ['He had no home.', 'He liked the cold.', 'His friends were there.'], 0, 'He had no father and no mother: <b>no home</b>.'),
     P('What does orphan mean?', 'The orphan had no father and no mother to care for him.', ['a child with no parents', 'a child who has a big family', 'a child who goes to a new school'], 0, '<b>No father and no mother</b>: an orphan.'),
-    W(RT, CH[4] + ' Why did he not give money right away?', ['Tzvi Hirsch', 'He did not want to embarrass him. He thought so.'], ['Naftali', 'He wanted to keep his money for himself.'], 0, 'Tzvi Hirsch points to the words: <b>I do not want to embarrass him.</b>', { c: ['Avi', 'He did not hear the man ask.'] }),
+    W(RT, CH[4] + ' Why did he not give money right away?', ['Tzvi Hirsch', 'He did not want to embarrass him. He thought so.'], ['Naftali', 'He wanted to keep his money for himself.'], 0, 'Tzvi Hirsch points to the words: <b>I do not want to embarrass him.</b>', { c: ['Binyamin', 'He did not hear the man ask.'] }),
     P('Why did the servant wear torn clothes?', CH[6], ['to look like a poor man', 'his good clothes were lost', 'to keep warm'], 0, 'He was <b>disguised as a poor man</b>.'),
     P('Which sentence proves he felt bad?', CH[3], ['He felt ashamed to ask.', 'The man went to the young man for help.', '“I lost all my money.”'], 0, '<b>ashamed</b>: he felt bad to ask.'),
     P('What is a reason?', '', ['why a person does something', 'who is in the story', 'the time when the story ends'], 0, 'A reason tells <b>why</b>.'),

@@ -93,10 +93,10 @@
     $('#tag').textContent = R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + RUN;
     cur.say = ask(d); S.speak(cur.say);
     c.querySelector('.bk-say').onclick = function () { S.speak(cur.say); };
-    ({ cut: cutOrder, box: boxOrder, big: bigOrder, share: shareOrder })[kind]();
+    ({ cut: cutOrder, box: boxOrder, big: bigOrder, share: shareOrder, line: lineOrder })[kind]();
     c.classList.remove('bk-in'); void c.offsetWidth; c.classList.add('bk-in');
   }
-  function ask(d) { return d[0] === 'box' ? d[3] : d[0] === 'share' ? d[3] : d[2]; }
+  function ask(d) { return d[0] === 'cut' || d[0] === 'big' ? d[2] : d[3]; }
 
   /* ---------- the pie (radius 100, the middle at 0,0) ---------- */
   function pt(a, r) { a = a * Math.PI / 180; return [Math.cos(a) * r, Math.sin(a) * r]; }
@@ -193,6 +193,29 @@
     cur.plates = on; draw();
   }
 
+  /* LINE: a long babka over a line from 0 to 1 in d equal jumps; he slides the knife along it and cuts (Cut here). Where he cuts is judged,
+     not the nearest mark: his own count of the jumps is the skill. */
+  function lineOrder() {
+    var d = cur.d[1], w = $('#work'), pos = 0.5, ticks = '';
+    for (var m = 0; m <= d; m++) ticks += '<span class="bk-tick' + (m === 0 || m === d ? ' end' : '') + '" style="left:' + (m / d * 100) + '%">' + (m === 0 ? '<b>0</b>' : m === d ? '<b>1</b>' : '') + '</span>';
+    w.innerHTML = '<div class="bk-line" id="line" role="slider" tabindex="0" aria-label="The knife on the babka" aria-valuemin="0" aria-valuemax="1">' +
+      '<div class="bk-babka" id="babka"><i class="bk-bl"></i><i class="bk-br"></i></div><div class="bk-ruler">' + ticks + '</div><div class="bk-knf" id="knf"><i></i></div></div>' +
+      '<p class="bk-hint">Slide the knife. Then cut.</p><button class="bk-gold" id="cutnow">Cut here</button>';
+    var L = $('#line'), kn = $('#knf');
+    function put(p) { pos = Math.max(0, Math.min(1, p)); kn.style.left = (pos * 100) + '%'; L.setAttribute('aria-valuenow', pos.toFixed(2)); cur.pos = pos; }
+    function at(e) { var r = $('#babka').getBoundingClientRect(); return (e.clientX - r.left) / r.width; }
+    var drag = false;
+    L.addEventListener('pointerdown', function (e) { if (busy) return; drag = true; e.preventDefault(); try { L.setPointerCapture(e.pointerId); } catch (x) {} put(at(e)); });
+    L.addEventListener('pointermove', function (e) { if (drag) put(at(e)); });
+    L.addEventListener('pointerup', function () { drag = false; }); L.addEventListener('pointercancel', function () { drag = false; });
+    L.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') put(pos - 1 / 48); else if (e.key === 'ArrowRight') put(pos + 1 / 48); });
+    put(0.5);
+    $('#cutnow').onclick = function () { if (busy) return; busy = true; snd('game-sfx-carve', 0.55); var v = B.judge(R.lv, cur.i, pos);
+      $('#babka').style.setProperty('--cut', (pos * 100) + '%'); $('#babka').classList.add('cut');
+      if (v.ok) return right($('#babka'), v);
+      wrong($('#babka'), v, pos < cur.d[2] / d ? 'Too short! Count the jumps again.' : 'Too long! Count the jumps again.'); };
+  }
+
   /* ---------- right and wrong ---------- */
   function right(el, v) {
     S.right(el); snd('game-sfx-crystal', 0.55);
@@ -242,7 +265,7 @@
   }
 
   window.__bake = { B: B, PIC: PIC, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, crumbs: R && R.crumbs,
-    cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
+    cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, pos: cur.pos, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
   /* the handoff: a 2.0 lesson opens its level by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;

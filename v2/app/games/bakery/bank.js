@@ -2,6 +2,7 @@
    One level per lesson, lowest first, at that lesson's own skill (docs/v2-all/pieces/bakery.md):
      B1  g1-math/half   MATH.GEO.L02.02  halves and quarters: cut a whole into equal parts
      B2  g2-math/frac1  BAKE.FRAC.L02    fair shares: halves, thirds, fourths (the lesson has no skill code, so the level has the game's own)
+     B3  g3-math/frac3a MATH.FRAC.L04.01 fractions on a number line: count equal jumps from 0 (the 1.0 code the lesson names)
    The page never decides right or wrong: it sends BAKEBANK.judge(level, order number, what he did) and gets { ok, why, how } back.
    Order kinds (what his hands do):
      ['cut', n, ask, why]             a round pie on the counter: he drags the knife across it until it is n equal pieces.
@@ -9,10 +10,12 @@
      ['box', n, k, ask, why]          a pie already cut in n equal pieces: he lifts k of them into the box and sends it.  What he did = pieces lifted
      ['big', [a, b], ask, why]        two pies, one cut in a pieces, one in b: he hands over a piece from the one with BIGGER pieces.  What he did = the
                                       number of pieces of the pie he took it from
+     ['line', d, a, ask, why]        a long babka over a line from 0 to 1 in d equal jumps: he slides the knife to a/d and cuts.  What he did =
+                                      where he cut, 0 to 1 (right within a third of a jump of a/d: his hand is never exact, and the next mark is a whole jump away)
      ['share', rolls, plates, ask, why]  rolls on a tray: he deals them onto the plates until the tray is empty.  What he did = [rolls on each plate]
    Two-right test (PROMPT-V6 section 4), by hand on every order: a cut is right for every way of making n equal pieces (any angle, either
    cut first); a box is right only for k; a big is right only for the pie with fewer pieces (fewer pieces = bigger pieces, the two pies the
-   same size); a share is right only when every plate has the same number. Nothing else on the screen is ever judged right. */
+   same size); a share is right only when every plate has the same number; a line cut is right only near a/d (every other mark is a whole jump away). Nothing else on the screen is ever judged right. */
 (function () {
   var NM = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['quarter', 'quarters'] };
   var NM2 = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'] };
@@ -40,6 +43,18 @@
       ['cut', 3, 'The big Shabbos order! Cut it in thirds.', 'Thirds: <b>3 equal parts</b>, each cut from the middle to the edge.'],
       ['box', 3, 3, 'The shul wants the whole pie. Box all the thirds.', '<b>3 thirds</b> make one whole.'],
       ['share', 12, 4, 'Twelve rolls for four families. Share them fairly.', 'Fair shares: <b>3 rolls on each plate</b>.']
+    ] },
+    { id: 'B3', skill: 'MATH.FRAC.L04.01', lesson: 'g3-math/frac3a', name: 'The babka line', items: [
+      ['line', 4, 3, 'The Kahns want 3/4 of the babka. Cut there.', 'The line has 4 equal jumps. Count <b>3 jumps</b> from 0.'],
+      ['line', 2, 1, 'Zeidy wants 1/2 of the babka. Cut there.', '2 equal jumps from 0 to 1. <b>1 jump</b> is 1/2.'],
+      ['line', 3, 2, 'The Levins want 2/3 of the babka. Cut there.', '3 equal jumps. Count <b>2 jumps</b> from 0.'],
+      ['line', 6, 5, 'Rabbi Stern wants 5/6 of the babka. Cut there.', '6 equal jumps. Count <b>5 jumps</b> from 0.'],
+      ['line', 8, 3, 'Moshe wants 3/8 of the babka. Cut there.', '8 equal jumps. Count <b>3 jumps</b> from 0.'],
+      ['line', 3, 1, 'Avi wants 1/3 of the babka. Cut there.', '3 equal jumps. <b>1 jump</b> from 0 is 1/3.'],
+      ['line', 4, 4, 'The shul wants 4/4 of the babka. Cut there.', '4/4 is <b>all 4 jumps</b>: the whole babka, at 1.'],
+      ['line', 8, 6, 'The Golds want 6/8 of the babka. Cut there.', '8 equal jumps. Count <b>6 jumps</b> from 0.'],
+      ['line', 6, 2, 'Chaim wants 2/6 of the babka. Cut there.', '6 equal jumps. Count <b>2 jumps</b> from 0.'],
+      ['line', 4, 1, 'Yaakov wants 1/4 of the babka. Cut there.', '4 equal jumps. <b>1 jump</b> from 0 is 1/4.']
     ] }
   ];
   /* the cut: n cuts from the middle, the pieces between them all the same size (each within 12% of a fair piece; a cut by hand is never exact) */
@@ -56,6 +71,7 @@
     cut3: ['Start each cut at the middle of the pie.', 'Cut out to the edge, 3 times.', 'Space them out so the 3 pieces match.'],
     box: ['Read the order: how many pieces?', 'Tap that many pieces to lift them.', 'Then send the box.'],
     big: ['Look at both pies. They are the same size.', 'The pie with fewer pieces has bigger pieces.', 'Give a piece from that pie.'],
+    line: ['Find 0 and 1 at the ends.', 'The bottom number tells how many equal jumps.', 'Count the top number of jumps from 0. Cut there.'],
     share: ['Give one roll to each plate.', 'Go around again and again.', 'Stop when the tray is empty. Every plate has the same.'] };
   var by = {}; L.forEach(function (l, n) { l.n = n; by[l.id] = l; });
   window.BAKEBANK = {
@@ -68,6 +84,7 @@
       if (d[0] === 'cut') ok = cutOk(d[1], did);
       else if (d[0] === 'box') ok = +did === d[2];
       else if (d[0] === 'big') ok = +did === Math.min(d[1][0], d[1][1]);
+      else if (d[0] === 'line') ok = typeof did === 'number' && Math.abs(did - d[2] / d[1]) <= 1 / (3 * d[1]);
       else if (d[0] === 'share') ok = Array.isArray(did) && did.length === d[2] && did.reduce(function (a, b) { return a + b; }, 0) === d[1] && did.every(function (x) { return x === d[1] / d[2]; });
       return { ok: ok, why: d[d.length - 1], how: window.BAKEBANK.how(d) };
     }
