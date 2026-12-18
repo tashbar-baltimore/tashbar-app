@@ -57,7 +57,7 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g6-38 | MECH.L06.04 |
 | grammar/g6-39 | MECH.L06.05 |
 
-## The Switch Yard (seat 3G): 81
+## The Switch Yard (seat 3G): 82
 
 | Lesson | Skill code |
 |---|---|
@@ -104,6 +104,7 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g5-4 | GRAM.L05.04 |
 | grammar/g5-41 | GRAM.L05.34 |
 | grammar/g5-43 | GRAM.L05.35 |
+| grammar/g5-44 | GRAM.L05.36 |
 | grammar/g5-6 | GRAM.L05.05 |
 | grammar/g5-7 | GRAM.L05.06 |
 | grammar/g5-9 | GRAM.L05.07 |
