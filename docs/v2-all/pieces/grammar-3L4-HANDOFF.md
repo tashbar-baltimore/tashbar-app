@@ -101,3 +101,4 @@ ENGINE LIMITS (read before building): PV.WTOK tokens are words (with ' inside) a
 - g6-40 Commonly confused words (GRAM.L06.35): accept/except, affect/effect, than/then. Breakers: effect as a verb (to effect change: keep out), affect as a noun (keep out); a time cue decides then, a comparison word (more, -er) decides than. Every blank has one meaning tag.
 - 13:52 g5-39 pushed; batch g5-35..39 done, review asked GRAM-G5-L4-A. NEXT: while it waits, fix notes or review others; then plan g5-40..44 (rows 40-44 in program.json).
 - 14:00 reviewed SW-12 (PASS) and GAME6-1-FIX2 (needs work, 0 wrong). Wrote plan grammar-3L4-G5B-PLAN.md (g5-40..44). Waits on: GRAM-G5-L4-A review. NEXT: fix its notes when it comes back; then build g5-40 per the plan.
+- 15:03 GRAM-G5-L4-A back (RD2: 0 wrong, must-fix 'hell' decoy): fixed with 3 notes, re-review asked GRAM-G5-L4-A-FIX. NEXT: g5-40 per G5B plan once FIX passes (g5-35..38 already pass).

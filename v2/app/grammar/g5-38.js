@@ -44,7 +44,7 @@ GRU({
   ],
   we: [
     P(FIT, S('He ___ up the slope.'), ['slides', 'slide', 'sliding'], 0, 'He: add -s. <b>slides</b>.', { hint: 'He: does the verb get -s?' }),
-    So('Which verb goes with it?', ['walks', 'walk'], [['he', 0], ['it', 0], ['everyone', 0], ['they', 1], ['we', 1], ['I', 1]], 'He, it, everyone: <b>walks</b>. They, we, I: <b>walk</b>.', { hint: 'He and it take -s.' }),
+    So('Which verb goes with each word?', ['walks', 'walk'], [['he', 0], ['it', 0], ['everyone', 0], ['they', 1], ['we', 1], ['I', 1]], 'He, it, everyone: <b>walks</b>. They, we, I: <b>walk</b>.', { hint: 'He and it take -s.' }),
     P(FIT, S('We ___ cold and wet.'), ['are', 'is', 'am'], 0, 'We: <b>are</b>.', { hint: 'We is more than one.' }),
     W('Who is right?', 'You ___ a good friend, Avrumi.', ['Yehuda', 'is<br>Avrumi is one boy.'], ['Tzvi Hirsch', 'are<br>You always takes are.'], 1, 'You takes are, even for one boy: <b>You are</b>.', { c: ['Binyamin', 'am<br>It is about me.'], pay: 'Tzvi Hirsch got it!' })
   ],

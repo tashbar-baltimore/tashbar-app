@@ -1,0 +1,28 @@
+{
+ "batch": "MATH-L8-C",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of it",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "chkl8b.js N=300 on nonlin9, root9, real9: 43,200 items, 0 bad. Read every maker, worked by hand every big step, the oops, the mixed review and the check sets (ranges checked: perfect-square decoys k²+1 and (k+1)²−1 are never squares; x² decoy p/2 never equals k; cube roots one answer). G2ONLY on the three: Done at 1366 (3 stars) and at 390 with misses (2 stars), 0 FAIL. audit.py: only 'independent review' missing.",
+ "lessons": {
+  "g8-math/nonlin9": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 3, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["Pictures 3: the opening picture is a backyard garden with corn and a pumpkin, the sukkah frame only behind; the hook talks about a sukkah floor of tiles. A picture of a sukkah floor or tiles (or the frame up close) would fit the question better.", "The 'next' item for x² + c always has steps 3, 5, 7, so a boy can learn '+9' by rote; it still checks the idea, so no change needed."]
+  },
+  "g8-math/root9": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["x² = p pick: when k is odd the third option shows a decimal like 40.5; fine as a decoy (half instead of root), matching the oops screen."]
+  },
+  "g8-math/real9": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 3 },
+   "wrong_answers": [],
+   "notes": ["Words 3: teach3's first line 'The slant across the tile.' has no tile on screen; say 'The slant across a square tile, 1 by 1.'", "Big step 5 'A 6 by 8 table' has no unit while the answer is in m: 'A 6 m by 8 m table'.", "Whole-number why line for '5.0' says 'It is a count'; '5.0 = 5: a whole number' reads better."]
+  }
+ },
+ "result": "PASS, 0 wrong answers, no score below 3. Three small word/picture notes, none blocking."
+}

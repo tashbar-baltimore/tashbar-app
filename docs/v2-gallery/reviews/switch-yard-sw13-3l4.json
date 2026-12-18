@@ -1,0 +1,15 @@
+{
+"batch": "SW-13",
+"reviewer": "independent: session_01GJ5WbBg4i9byRvmwJBt8da (seat 3L4, built none of the Switch Yard)",
+"date": "2026-12-18",
+"kind": "review",
+"version": "542512b9b",
+"verdict": "PASS",
+"checked": "Read all 100 cars of CF3, EX3, PD3, TP3 and SM3 in v2/app/games/switch-yard/bank.js against grammar/g3-4, g3-5, g3-10, g3-11, g3-12: one right lever each; reasons true (command hides you; a past-tense line with no who is a fragment; question order vs How sweet the frosting is!; the predicate starts at the helping word; two names or two things are one predicate; two subjects each with an action are two joined). Good pairs: Dov packed and left. / Packed and left.; How tall is the cake? / How tall the cake is!. SW_ONLY=390 all 5 ok (4 cars with a miss each); bank 81 lines, 1816 cars ok. Looked at EX3 (miss) and SM3 at 1366: 0 console errors; the plate shows ... for the end-mark gap.",
+"wrong": [],
+"notes": [
+  "PD3 'The tall barn door is open.': is here is not a helping word (the reason says so: the predicate starts at is). Right, but the only such car; fine.",
+  "SM3 bar says 0 of 12 and EX3 0 of 15: the run length differs by line. Fine if meant."
+],
+"scores": {"CF3": 4, "EX3": 4, "PD3": 4, "TP3": 4, "SM3": 4}
+}
