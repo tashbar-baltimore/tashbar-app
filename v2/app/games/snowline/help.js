@@ -52,9 +52,31 @@
   function vowelOf(w) { var m = /[aeiouy]/.exec(String(w).toLowerCase()); return m ? m[0] : ''; }
   /* J4 review 3 MUST 4 (MISTAKES 7c): when every pile is named by letters (dge / ge, sh / ch / tch), the word's part that names a pile is
      blanked (always three blanks, so the length tells nothing); he hears the word and chooses the spelling. Else '' (the word as it is). */
-  function blankOf(w, gates) { w = String(w); var pats = [], ok = (gates || []).length >= 2 && gates.every(function (g) { return String(g).split('/').every(function (x) { if (!/^[a-z]+$/.test(x)) return false; pats.push(x); return true; }); });
-    if (!ok) return ''; var hit = pats.filter(function (x) { return w.toLowerCase().indexOf(x) >= 0; }).sort(function (x, y) { return y.length - x.length; })[0];
-    if (!hit) return ''; var i = w.toLowerCase().indexOf(hit); return esc(w.slice(0, i)) + '<span class="sl-blank">___</span>' + esc(w.slice(i + hit.length)); }
+  /* J4 review 4 MUST 1: a blank only where no other pile in the gap makes a real word (weigh: w___ + ay = way, which he hears the same) */
+  var SOUNDALIKE = ('way weigh prey pray toe tow bee be oar ore or board bored stare stair fare fair hair hare pair pear pare bear bare night knight see sea meet meat week weak road rode rowed tail tale mail male sail sale pail pale main mane plain plane rain rein reign wait weight blue blew flour flower hour our deer dear here hear sun son made maid peace piece write right rite wood would knew new gnu no know not knot tea tee heel heal steal steel beat beet sow so sew rose rows nose knows groan grown throne thrown loan lone seem seam flee flea real reel peek peak cheap cheep creek creak sight site cite dye die by buy bye high hi sore soar pour pore four for horse hoarse fur fir herd heard berry bury cent scent sent roll role hole whole bowl boll ate eight great grate break brake steak stake waist waste wail whale wear where ware dew due do doe dough foul fowl ring wring rap wrap wren rest wrest nob knob nit knit night nave knave').split(' ');
+  var POOL = null; function realWord(x) { if (!POOL) { POOL = {}; SOUNDALIKE.forEach(function (w) { POOL[w] = 1; }); Object.keys(WSL).forEach(function (k) { (WSL[k].items || []).forEach(function (q) { q.slice(1).forEach(function (w) { if (/^[a-z]+$/.test(String(w))) POOL[w] = 1; }); }); }); } return !!POOL[x]; }
+  /* a pile name as spellings: 'oa', 'er (end)' and '-ar' at the end, 'mis-' at the start, 'u_e' a vowel, consonants and a quiet e (review 4 MUST 5) */
+  function toks(g) { var out = []; return String(g).split('/').every(function (x) { x = x.trim(); var t = null, m;
+      if ((m = /^([a-z]+) \(end\)$/.exec(x))) t = { p: m[1], at: 'end' }; else if ((m = /^-([a-z]+)$/.exec(x))) t = { p: m[1], at: 'end' };
+      else if ((m = /^([a-z]+)-$/.exec(x))) t = { p: m[1], at: 'start' }; else if ((m = /^([aeiou])_e$/.exec(x))) t = { p: m[1], at: 'vce' };
+      else if ((m = /^([a-z]+)(?: \([a-z]+\))?$/.exec(x))) t = { p: m[1], at: 'any' };
+      if (t) out.push(t); return !!t; }) ? out : null; }
+  function region(lw, t) { var i, m;   /* [start, end, consonants] of t in the word, or null */
+    if (t.at === 'any') { i = lw.indexOf(t.p); return i < 0 ? null : [i, i + t.p.length, '']; }
+    if (t.at === 'end') return lw.length > t.p.length && lw.slice(-t.p.length) === t.p ? [lw.length - t.p.length, lw.length, ''] : null;
+    if (t.at === 'start') return lw.length > t.p.length && lw.indexOf(t.p) === 0 ? [0, t.p.length, ''] : null;
+    m = new RegExp(t.p + '([^aeiouy]+)e$').exec(lw); return m ? [m.index, lw.length, m[1]] : null; }
+  function blankOf(w, gates, ss) { w = String(w); var lw = w.toLowerCase(), T = [], END = /end/i.test(ss || ''), START = /prefix|start|begin/i.test(ss || '');
+    if (!(gates || []).length || gates.length < 2 || !gates.every(function (g) { var k = toks(g); if (k) T = T.concat(k); return !!k; })) return '';
+    if (END || START) T.forEach(function (t) { if (t.at === 'any') t.at = END ? 'end' : 'start'; });   /* 'Sort by its ending': er at the end, not in merrier's middle */
+    var best = null; T.forEach(function (t) { var r = region(lw, t); if (r && (!best || r[1] - r[0] > best.r[1] - best.r[0])) best = { t: t, r: r }; });
+    if (!best) return ''; var pre = lw.slice(0, best.r[0]), suf = lw.slice(best.r[1]), cons = best.r[2] || (best.t.at === 'any' && best.t.p.length ? '' : '');
+    var sound = T.some(function (t) { if (t === best.t || t.p === best.t.p && t.at === best.t.at) return false; var c;
+      if (best.t.at === 'vce') c = t.at === 'vce' ? pre + t.p + cons + 'e' : pre + t.p + cons;
+      else if (t.at === 'vce') c = pre + t.p + suf + 'e'; else c = pre + t.p + suf;
+      return c !== lw && realWord(c); });
+    if (sound) return '';   /* a sound-alike: keep the word whole */
+    return esc(w.slice(0, best.r[0])) + '<span class="sl-blank">___</span>' + esc(w.slice(best.r[1])); }
   function D(it) { return [it.kind, it.word].concat(it.extra || []); }
   var HEAR = 'Listen. Which gate says it?';
   /* the prompt: html for the card, say for the voice, tag = the kind in two words */
@@ -76,7 +98,7 @@
     if (k === 'find') { var FT = WSL[it.lv] && WSL[it.lv].tapSay, fs2 = FT && FT[d[1]] ? FT[d[1]].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : d[1];   /* RULES 12: the two-pile sort turned around */
       var FA = WSL[it.lv] && WSL[it.lv].findAsk && WSL[it.lv].findAsk[d[1]]; if (FA) { var pe = esc(d[1]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return { html: esc(FA).replace(new RegExp('(^| )' + pe + '(?=[ ,?])'), '$1<b>' + esc(d[1]) + '</b>'), tag: 'Find it', say: FA }; }
       return { html: 'Which word has <b>' + esc(d[1]) + '</b>?', tag: 'Find it', say: 'Which word has ' + fs2 + '?' }; }
-    if (k === 'sort') { var ss = (WSL[it.lv] && WSL[it.lv].sortSay) || 'Which sound?', bw = /mean/i.test(ss) ? '' : blankOf(d[1], it.gates || [d[2]].concat(d.slice(3)));   /* a meaning sort keeps the word whole */
+    if (k === 'sort') { var ss = (WSL[it.lv] && WSL[it.lv].sortSay) || 'Which sound?', bw = /mean/i.test(ss) ? '' : blankOf(d[1], it.gates || [d[2]].concat(d.slice(3)), ss);   /* a meaning sort keeps the word whole */
       return { html: (bw ? '<b>' + bw + '</b>' : '<b>' + esc(d[1]) + '</b>') + ': ' + esc(ss), tag: 'Sort it', say: d[1] + '. ' + ss }; }
     if (k === 'fit') { var fs = d[1].split('_'); return { html: esc(fs[0]) + '<span class="sl-blank">?</span>' + esc(fs[1] || ''), tag: 'Which word fits?', say: d[1].replace('_', 'blank') + ' Which word fits?' }; }
     if (k === 'rhyme') return { html: 'Which word rhymes with <b>' + esc(d[1]) + '</b>?', tag: 'Rhyme it', say: 'Which word rhymes with ' + d[1] + '?' };
@@ -128,24 +150,36 @@
   var SHORTEX = { a: 'cat', e: 'pet', i: 'sit', o: 'pot', u: 'cub' };
   /* J4 review 3: a find names its own pile, so its help is about that pile, not the level's rule (G1U2: short a, not 'Short i, like igloo') */
   function pileRule(p) { var m = /^short ([aeiou])$/.exec(String(p)), l = /^long ([aeiou])$/.exec(String(p)), e = /^ends like ([a-z]+)$/.exec(String(p));
-    if (m) return m[1] + ' in the middle of a short word says /' + m[1] + '/, as in ' + SHORTEX[m[1]] + '.';
+    if (m) return m[1] + ' in the middle of a short word sounds like the ' + m[1] + ' in ' + SHORTEX[m[1]] + '.';
     if (l) return 'Long ' + l[1] + ' says its name.';
     if (e) { var t = e[1].replace(/^[^aeiou]*[aeiou]+/, ''); return t ? e[1].charAt(0).toUpperCase() + e[1].slice(1) + ' ends with ' + t + '.' : ''; }
+    if (/^[a-z]{2,4}$/.test(String(p))) return 'Find the letters ' + p + ' side by side.';   /* review 4: G1U8 'has sh?' taught ch and tch */
     return ''; }
+  function readPile(lv, w) { var pl = ''; (WSL[lv].items || []).some(function (q) { var hit = (q[0] === 'sort' && q[1] === w) || (q[0] === 'find' && q[2] === w); if (hit) pl = q[0] === 'sort' ? q[2] : q[1]; return hit; }); return pl; }
   function remember(it, a) {
     if (it.kind === 'find' && pileRule(D(it)[1])) return pileRule(D(it)[1]);
     if (it.kind === 'find') { it = Object.assign({}, it, { kind: 'sort' }); a = D(it)[1]; }   /* find: the rule of its pile */
     var k = it.kind, m = /^short ([aeiou])$/.exec(String(a)), l = /^long ([aeiou])$/.exec(String(a));
-    if (k === 'sort' && m) return m[1] + ' in the middle of a short word says /' + m[1] + '/, as in ' + SHORTEX[m[1]] + '.';
+    if (k === 'sort' && m) return m[1] + ' in the middle of a short word sounds like the ' + m[1] + ' in ' + SHORTEX[m[1]] + '.';
     if (k === 'sort' && l) return 'Long ' + l[1] + ' says its name.';
     var TS = WSL[it.lv] && WSL[it.lv].tapSay; if (k === 'sort' && TS && TS[a]) return TS[a];   /* Level 1 piles in the lesson's words: Sh, like fish. */
     if (k === 'fit') return 'Try each word in the gap. Pick the one that makes sense.';
     if (k === 'rhyme') return 'Rhymes end the same from the vowel on: bag, wag.';
     var LG = WSL[it.lv] && WSL[it.lv].long;   /* the contractions unit: its rule is only for its contractions, not for review words like peel */
     if (LG && k === 'read' && !LG[a]) return 'Say each sound. Find the letters for each sound.';
+    if (k === 'read' && WSL[it.lv]) { var pl = readPile(it.lv, a), rr = rule(it);   /* J4 review 4 MUST 3: the same as How to do it: his own pile, or no unit rule */
+      if (/^([a-z]{1,4}|(short|long) [aeiou])$/.test(pl)) return a + ' has ' + pl + '.';
+      return pl && !/gap|hide|sentence|mean|\?|_/i.test(rr) ? rr : 'Say each sound. Find the letters for each sound.'; }
     return rule(it);
   }
-  function howTo(it) {
+  /* J4 review 4 MUST 2: How to do it opened from the question card (before he skis) never shows the answer: no step and no example names the
+     right gate, and a blanked sort never prints its hidden word. Opened from the miss card (no key passed), it shows everything. */
+  function howTo(it, key) { var h = howTo0(it); if (!key) return h;
+    var hide = [String(key)]; if (it.kind === 'sort' && /sl-blank/.test(prompt(it).html)) hide.push(String(D(it)[1]));
+    var has = function (t) { return hide.some(function (w) { return new RegExp('(^|[^a-z])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z])', 'i').test(String(t)); }); };
+    var st = h.steps.filter(function (x) { return !has(x); }); if (st.length < h.steps.length) st.push(it.kind === 'sort' ? 'Tap the speaker to hear it. Which gate fits?' : 'Say each word on the gates. Pick the right one.');
+    return { steps: st, example: has(h.example || '') ? '' : h.example }; }
+  function howTo0(it) {
     var d = D(it), k = it.kind, w = String(d[1]), a = it.gates.indexOf('zat') >= 0 ? 'zat' : '';
     if (k === 'read') { var gs = (it.gates || []).map(function (c) { return String(c).toLowerCase(); }), ex = ['ship', 'frog', 'cake', 'rain', 'stamp', 'moon'].filter(function (e) { return gs.indexOf(e) < 0; })[0];   /* never a word on his gates */
       /* J4 review 3 MUST 3: the level's rule only for a word of the unit's own sound groups, and never a gap or meaning rule ('Un and in mean not' on back) */
@@ -195,6 +229,6 @@
     L3: ['cry + es: the y turns to i. cries.', 'play + ed: a vowel before y. Keep the y. played.'], L6: ['night: igh says i. Picture the word you know.', 'cloud: ou says ow. Picture the word you know.']
   };
   /* J4 review 3 MUST 5: what the guide says aloud never reads a symbol: the speaker emoji is 'the speaker', a sound in slashes is just the sound */
-  function spoken(t) { return String(t || '').replace(/\u{1F50A}/gu, 'the speaker').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?/gu, '').replace(/\/([a-z]+)\//gi, '$1').replace(/\s{2,}/g, ' ').trim(); }
+  function spoken(t) { return String(t || '').replace(/\u{1F50A}/gu, 'the speaker').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?/gu, '').replace(/\/([a-z]+)\//gi, '$1').replace(/\b([aeiouy])_e\b/gi, '$1 with a silent e').replace(/___/g, 'blank').replace(/\s{2,}/g, ' ').trim(); }
   window.SNOWHELP = { spoken: spoken, prompt: prompt, why: why, missSay: missSay, remember: remember, howTo: howTo, sounds: sounds, safe: safe, rule: rule, said: said, BEATS: BEATS, esc: esc };
 })();

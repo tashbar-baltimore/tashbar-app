@@ -252,7 +252,7 @@ function howTo(it, after) {   /* after: what Got it does next (from the miss car
   W.pause(true);
   const w = $('#why'); w.hidden = false; w.className = 'sl-why';
   const lm = lastMiss && document.querySelector('#skion') ? lastMiss : null; if (lm) it = lm.it;   /* opened over the miss card: the gate he just missed, its sounds and the rule first */
-  const h = HP.howTo(it);
+  const h = lm ? HP.howTo(it) : HP.howTo(it, B.judge(it.lv, it.i, '').right);   /* before he skis: no answer in it (review 4) */
   w.innerHTML = '<h3>How to do it</h3>' + (lm ? HP.why(lm.it, lm.it.right) + '<p class="sl-rem"><b>Remember:</b> ' + esc(lm.rem) + '</p>' : '') + '<ol>' + h.steps.filter(s => !lm || lm.rem.indexOf(s.replace(/\.$/, '')) < 0).map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (lm && lm.it.kind === 'fit' && HP.safe(lm.it.right, lm.it.lv) ? '<p class="sl-ex">' + esc(lm.it.right) + ': ' + esc(HP.sounds(lm.it.right).join(' · ')) + '.</p>' : '') + (h.example && !lm ? '<p class="sl-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
   SP(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; W.pause(false); if (after) after(); };
 }
@@ -387,7 +387,7 @@ function twistStart() { const k = twistKind(R.ch); R.twist = { kind: k, left: 2,
   if (k === 'crystal') W.crystal(true); if (k === 'whiteout') { W.whiteout(true); SFX.wind(true, 0.12); } if (k === 'rush') { SFX.bells(); R.twist.sp = W.want(); W.speed(R.twist.sp * 1.5); W.tuck(true); SFX.wind(true, 0.1); } }   /* J4 review 2: a rush he feels: half again as fast, tucked, wind up */
 function twistEnd(quiet) { const t = R.twist; if (!t || t.done) return; t.done = true;
   if (t.chase != null) { R.caught = t.ok >= 2; W.sled(R.caught ? 0.4 : -0.9); const run = R; setTimeout(() => { if (R === run && !R.stretch) W.sled(null); }, 2200);
-    if (!quiet) setTimeout(() => { if (R === run) S.banner(R.caught ? '<b>You caught the sled!</b> A head start at the end.' : '<b>The sled got away.</b> Catch it at the end!', R.caught); }, 900); } W.crystal(false); W.whiteout(false); if (t.sp) { W.speed(t.sp); if (R.streak < 5) W.tuck(false); SFX.wind(true, 0.04); }
+    if (!quiet) setTimeout(() => { if (R === run) S.banner(R.caught ? '<b>You caught the sled!</b> A head start at the end.' : '<b>The sled got away.</b> Catch it at the end!');   /* review 4: queued, never dropped (not spoken: the next gate's word is being said) */ }, 900); } W.crystal(false); W.whiteout(false); if (t.sp) { W.speed(t.sp); if (R.streak < 5) W.tuck(false); SFX.wind(true, 0.04); }
   if (t.kind === 'crystal' && t.got) { P.crystals = (P.crystals || 0) + t.got; save(); if (!quiet) S.banner('<b>' + t.got + (t.got === 1 ? ' crystal' : ' crystals') + '!</b> A head start on the sled.'); }
   else if (t.kind !== 'crystal' && !quiet) S.banner('<b>Through it!</b>', true); }
 function trickPop(name) { const d = document.createElement('div'); d.className = 'sl-trick'; d.textContent = name; document.body.appendChild(d); SFX.carve(); setTimeout(() => d.remove(), 1100); }

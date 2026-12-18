@@ -40,6 +40,19 @@ module.exports = async function (browser) {
       it.gates.filter(g => g !== a && /^(short|long) [aeiou]$/.test(g)).forEach(g => { if (h.indexOf(g + ',') >= 0 || h.indexOf(g + ' ') >= 0 && h.indexOf(g + ':') < 0) { bv++; ex = ex || l.id + '#' + i + ' ' + d[1] + ': How to do it names ' + g; } }); }));
     if (bv || be) out.fails.push('Snowline mountain ' + G + ': ' + bv + ' How to do it lines name a wrong vowel, ' + be + ' spoken lines read an emoji or a /sound/, e.g. ' + ex);
     else out.oks.push('Snowline mountain ' + G + ': no How to do it names a wrong vowel; no spoken emoji'); }
+  /* J4 review 4: How to do it from the question card never names the right gate (instruction words like 'word', 'pick' aside), a blanked sort
+     never prints its hidden word, and a sound-alike sort is never blanked (weigh / way, pair / pear) */
+  for (const G of [1, 2, 4, 5]) { const wv = {}; ['ws-bank.js', 'bank.js', 'help.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(wv, { search: '?m=' + G }, { getItem() { return null; }, setItem() {} }));
+    const INSTR = ['word', 'pick', 'ski', 'gate', 'gates', 'that', 'each', 'one', 'say', 'right', 'the', 'find'], esc2 = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let nk = 0, ex = '';
+    wv.SNOWBANK.levels.forEach(l => l.items.forEach((d, i) => { const it = wv.SNOWBANK.item(l.id, i), k = wv.SNOWBANK.judge(l.id, i, '').right; if (!k) return;
+      const h = wv.SNOWHELP.howTo(it, k), t = h.steps.join(' ') + ' ' + h.example, blank = d[0] === 'sort' && /sl-blank/.test(wv.SNOWHELP.prompt(it).html);
+      const hid = [k].concat(blank ? [d[1]] : []).filter(w => INSTR.indexOf(String(w).toLowerCase()) < 0);
+      if (hid.some(w => new RegExp('(^|[^a-z])' + esc2(String(w)) + '($|[^a-z])', 'i').test(t))) { nk++; ex = ex || l.id + '#' + i + ' ' + k + ': ' + t; } }));
+    const SAME = { 2: [['WS11', 28], ['WS11', 30], ['WS13', 28], ['WS14', 21], ['WS18', 25], ['WS18', 27], ['WS20', 20], ['WS20', 21], ['WS20', 22], ['WS20', 23], ['WS20', 25], ['WS20', 26]] }[G] || [];
+    const sb = SAME.filter(([l, i]) => wv.SNOWBANK.levels.some(x => x.id === l) && /sl-blank/.test(wv.SNOWHELP.prompt(wv.SNOWBANK.item(l, i)).html)).map(x => x.join('#'));
+    if (nk || sb.length) out.fails.push('Snowline mountain ' + G + ': ' + nk + ' How to do it give the answer before he skis (' + ex + '); sound-alike sorts blanked: ' + sb.join(' '));
+    else out.oks.push('Snowline mountain ' + G + ': How to do it never gives the answer first; no sound-alike sort is blanked'); }
   B.levels.forEach((l, k) => {
     if (l.n !== k) bad.push(l.id + ' out of order');
     l.items.forEach((d, i) => { n++; const it = B.item(l.id, i), a = B.judge(l.id, i, '').right;
