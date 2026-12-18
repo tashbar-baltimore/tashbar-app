@@ -74,7 +74,7 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
 // 10. reading that matters, early: the library opens its first book of real Kometz words in the first land
 { global.self=global; global.KriahCourse=C; const Lib=require('../public/library.js'); delete global.self; const at=i=>{ const S={}; C.at(S); S.course.at=i; return Lib.shelf({S}).filter(x=>x.open).map(x=>x.b.id); };
   ok(at(10).length===0, 'lesson 10: no book yet ('+at(10).join(' ')+')');
-  ok(at(19).join(' ')==='kometz1', 'lesson 19: "First words" opens (real Kometz words)');
+  ok(at(12).join(' ')==='moves' && at(19).includes('kometz1') && at(19).length===2, 'lesson 12: "A fish moves" opens; lesson 19: "First words" too (real Kometz words) ('+at(19).join(' ')+')');
   ok(at(33).includes('kometz2') && !at(33).includes('short'), 'lesson 33: "Kometz words" opens; "Short words" waits for Pasach and Tzeirei'); }
 
 // words a boy sees: short, warm, never harsh

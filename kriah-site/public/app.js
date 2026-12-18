@@ -107,7 +107,7 @@ function home(){
  app.innerHTML = `<section class="panel">
   ${(()=>{ const R=rankOf(K); return `<p style="margin:0 0 8px">${crown(R.name)}${R.next&&done?` <span class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.unit||'step'}${R.left===1?'':'s'} to go</span>`:''}</p>`; })()}
   <h2>${K.S.fromOld?'A new course: find his place':done?'Ready for today':'Start with the checkup'}</h2>
-  <p class="muted">${K.S.fromOld?`${who?hisName():'He'} practiced here before. A short checkup (about 10 minutes) finds where he starts, so he never goes back to the beginning.`:done?'About 10 minutes: a warm-up of what slipped, then his next lesson.':'About 10 minutes. It finds the lesson he should start with.'}</p>
+  <p class="muted">${K.S.fromOld?`${who?hisName():'He'} practiced here before. A short checkup (10 to 15 minutes) finds where he starts, so he never goes back to the beginning.`:done?'About 10 minutes: a warm-up of what slipped, then his next lesson.':'10 to 15 minutes. It finds the lesson he should start with.'}</p>
   ${done?homeGame():''}
   <div class="row">${K.S.fromOld?`<button class="gold" data-go="check">Find his place</button>`:done?`<button class="gold" data-go="lesson">Today's lesson</button><button data-go="palace">The palace</button><button data-go="map">${hisName()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
@@ -129,7 +129,7 @@ let RUN = null;
 /* before the very first checkup: 30 seconds on how to sit with him */
 function firstTime(go){
   app.innerHTML=`<section class="panel"><h2>Before you start (30 seconds)</h2><ol class="how big4">
-   <li><b>Sit next to ${hisName()}.</b> He looks at the sky at the top. You tap the buttons under it.</li>
+   <li><b>Sit next to ${hisName()}.</b> He reads the big card at the top. You tap the buttons under it.</li>
    <li><b>He reads each one aloud.</b> Under it you see what he should say.</li>
    <li><b>Tap Right the moment he finishes.</b> Your tap also times him, so tap right away.</li>
    <li><b>A slip? Tap what happened.</b> Say "Let's look again," never "No!"</li>

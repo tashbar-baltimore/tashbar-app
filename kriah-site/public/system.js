@@ -48,7 +48,7 @@ function push(S, id, day, ok, hint, src){ const Y = sys(S), r = Y.r, h = r[id] =
   let runToday = 0; for(let j=h.length-1; j>=0 && h[j][0]===day && h[j][1] && !h[j][2] && kind(h[j][3])===mine; j--) runToday++;
   if(ok && !hint && mine!=='p' && runToday >= TUNE.solidRun){ h[h.length-1][4] = (h[h.length-1][4]||1) + 1; return; }   // WEEK W2: a day's 4th right read in a row is counted on the day's last entry (x[4]), so it never pushes his other days out of the 10 kept (a slip is always its own entry)
   h.push([day, ok?1:0, hint?1:0, src||'l']); if(h.length>TUNE.keep) h.splice(0, h.length-TUNE.keep);
-  if(was!=='solid' && /^[LN]:/.test(id) && state(S, id)==='solid' && !(Y.jewels||[]).some(j=>j.id===id)) Y.jewels = (Y.jewels||[]).concat([{id, day}]); }   // a letter or nekudah turned SOLID: a crown jewel (blueprint)
+  if(was!=='solid' && /^[LN]:/.test(id) && state(S, id)==='solid' && !(Y.jewels||[]).some(j=>j.id===id)){ const old = Y.placed && CO().teachOf(id) < Y.placed.start ? 1 : 0; Y.jewels = (Y.jewels||[]).concat([old ? {id, day, old} : {id, day}]); } }   // a letter or nekudah turned SOLID: a crown jewel (blueprint); one the checkup found he already knew (taught before where he was placed) goes in his treasury quietly (WEEK W7: '27 new crown jewels!' on day 2)
 const missRun = (S, id) => { let n=0; const h=hist(S,id).filter(x=>x[3]!=='p'); for(let k=h.length-1;k>=0 && !h[k][1];k--) n++; return n; };
 
 /* a code the grown-up tapped (TWIN:בּ|כּ, NTWIN:kometz|pasach) names the skills he mixed up */
@@ -259,7 +259,7 @@ function view(S){ const C = CO(), at = C.at(S), Y = sys(S), counts = {solid:0, o
   const t = today(S, 'view');
   return {at, lesson:C.SEQ[at], land:C.LANDS[C.SEQ[at].u], lands, counts, slipping, soft, tomorrow:t.warm.map(it=>({show:it.show, why:why(S, it.why)})), repair:Y.repair, reps:Y.reps.slice(-5), signs:(Y.signs||[]).slice(-3), line:t.line}; }
 
-const jewelsOn = (S, day) => (sys(S).jewels||[]).filter(j=>j.day===day);
+const jewelsOn = (S, day) => (sys(S).jewels||[]).filter(j=>j.day===day && !j.old);   // the new ones he earned today (not the ones the checkup found he knew)
 const API = {jewelsOn, TUNE, WORDS, state, recordItem, warmup, why, today, begin, lessonGate, landGate, landSkills, repairDue, repairDone, poolFor, itemFor,
   placeSections, placeStart, placeItem, placeAnswer, placeResult, placeApply, placeLine, view, hist};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahSystem = API;

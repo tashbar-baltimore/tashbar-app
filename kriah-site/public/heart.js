@@ -64,7 +64,7 @@ function greet(S, day, name){ const C = CO(), Y = SY(), h = H(S), past = h.days.
    L: today's lesson; res: {score, total, pass}. */
 function praise(S, day, L, res){ const C = CO(), Y = SY(), now = (S.sys && S.sys.now && S.sys.now.right) || {};
   const s0 = L && C.SEQ.find(x => String(x.id)===String(L.id)), nw = ((s0 && s0.teaches) || []).filter(id => now[id] && /^[LNR]/.test(id)).map(id => C.skillName(id));
-  const jw = (S.sys && S.sys.jewels || []).filter(j => j.day===day).map(j => C.skillName(j.id));
+  const jw = (S.sys && S.sys.jewels || []).filter(j => j.day===day && !j.old).map(j => C.skillName(j.id));
   if(jw.length) return `Tell him: "You know ${jw[0]} for good now! Right 3 times, on 2 days!"`;
   if(nw.length) return `Tell him: "You read ${nw[0]} on your own today!"`;
   if(res && res.total && res.score===res.total) return `Tell him: "All ${res.total} right the first time!"`;
