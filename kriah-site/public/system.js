@@ -44,7 +44,7 @@ function state(S, id){ const h = hist(S, id); if(!h.length) return 'new';
   return h.some(x=>x[1]) ? 'once' : 'missed'; }
 const WORDS = {solid:'solid', once:'right once', slipping:'slipping', missed:'not yet', new:'not met yet'};
 function push(S, id, day, ok, hint, src){ const Y = sys(S), r = Y.r, h = r[id] = r[id] || [], was = state(S, id);
-  const lastH = h[h.length-1]; if(ok && !hint && src!=='p' && lastH && lastH[0]===day && lastH[1] && !lastH[2] && h.filter(x=>x[0]===day).length >= TUNE.solidRun) return;   // WEEK W2: a day's 4th right read in a row adds nothing, so it never pushes his other days out of the 10 kept (a slip is always kept)
+  let runToday = 0; for(let j=h.length-1; j>=0 && h[j][0]===day && h[j][1] && !h[j][2] && h[j][3]!=='p'; j--) runToday++; if(ok && !hint && src!=='p' && runToday >= TUNE.solidRun) return;   // WEEK W2: a day's 4th right read in a row adds nothing, so it never pushes his other days out of the 10 kept (a slip is always kept)
   h.push([day, ok?1:0, hint?1:0, src||'l']); if(h.length>TUNE.keep) h.splice(0, h.length-TUNE.keep);
   if(was!=='solid' && /^[LN]:/.test(id) && state(S, id)==='solid' && !(Y.jewels||[]).some(j=>j.id===id)) Y.jewels = (Y.jewels||[]).concat([{id, day}]); }   // a letter or nekudah turned SOLID: a crown jewel (blueprint)
 const missRun = (S, id) => { let n=0; const h=hist(S,id).filter(x=>x[3]!=='p'); for(let k=h.length-1;k>=0 && !h[k][1];k--) n++; return n; };
