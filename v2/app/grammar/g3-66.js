@@ -27,7 +27,7 @@ GRU({
     'Eli set the duck down gently.': ['Eli gently set the duck down.', 'Eli set down the duck gently.', 'Eli gently set down the duck.'],
     'The boys stacked the towels neatly.': ['The boys neatly stacked the towels.'],
     'Shmuli waved sadly.': ['Shmuli sadly waved.'],
-    'Hop sat safely on the towel.': ['Hop safely sat on the towel.', 'Hop sat on the towel safely.'] },
+    'Hop crawled softly on the towel.': ['Hop softly crawled on the towel.', 'Hop crawled on the towel softly.'] },
   skill: 'I can find adverbs that tell how.',
   builds: 'Level 3, Lesson 61: adjectives',
   photos: [['/pics/g1-ship-p2.webp', 'Shmuli proudly holds up a little red toy sailboat while Hop peeks out from a bush'], ['/pics/g1-ship-p4.webp', 'The little red ship zooms across the water in the tub while Shmuli and Eli cheer'], ['/pics/g1-ship-p8.webp', 'Hop sleeps curled up on a striped towel in the sun while Shmuli and Eli tiptoe away with the ship']],
@@ -89,10 +89,10 @@ GRU({
       P(WR, S('<b>We tiptoed away quiet.</b>'), ['We tiptoed away quietly.', 'We tiptoed away quiet.', 'We tiptoed away quietely.'], 0, 'Tiptoed is an action: <b>quietly</b>.', { from: 'We tiptoed away quiet.', to: 'We tiptoed away quietly.' }),
       P(WR, S('<b>Eli dried Hop gentle.</b>'), ['Eli dried Hop gently.', 'Eli dried Hop gentle.', 'Eli dried Hop gentley.'], 0, 'Dried is an action: <b>gently</b>.', { from: 'Eli dried Hop gentle.', to: 'Eli dried Hop gently.' })
     ] },
-  oops: { who: 'Dovid', say: 'Dovid wrote about Hop. What went wrong?', wrote: 'Hop sat <b>safe</b> on the towel.',
-    opts: ['Sat is an action: use safely.', 'Hop needs a small letter.', 'Towel should be towels.'], right: 0,
-    why: 'How did he sit? <b>Hop sat safely on the towel.</b>', pay: 'Safely!',
-    fix: B('Hop sat safely on the towel.', FB, 'Sat is an action: <b>safely</b>.', ['safe'], { show: fixit('Hop sat safe on the towel.') }) },
+  oops: { who: 'Dovid', say: 'Dovid wrote about Hop. What went wrong?', wrote: 'Hop crawled <b>soft</b> on the towel.',
+    opts: ['Crawled is an action: use softly.', 'Hop needs a small letter.', 'Towel should be towels.'], right: 0,
+    why: 'How did he crawl? <b>Hop crawled softly on the towel.</b>', pay: 'Softly!',
+    fix: B('Hop crawled softly on the towel.', FB, 'Crawled is an action: <b>softly</b>.', ['soft'], { show: fixit('Hop crawled soft on the towel.') }) },
   mixed: [
     P(WW, S('Hop is the ___ of all.'), ['small', 'smaller', 'smallest'], 2, 'Of all: <b>smallest</b>.'),
     P('Which one is punctuated right?', '', ['Eli got a duck, a fish, and a ship.', 'Eli got a duck a fish and a ship.', 'Eli got, a duck, a fish and a ship.'], 0, 'Commas between the three things: <b>a duck, a fish, and a ship</b>.'),
