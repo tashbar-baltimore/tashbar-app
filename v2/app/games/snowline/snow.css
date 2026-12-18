@@ -97,3 +97,5 @@ body.st{background:#cfe0f2;overflow:hidden;height:100vh}
 /* ZOOM AND TRICKS (HoS 2026-12-18): the trick's name pops beside the skier, then floats away (never over the gates or the question) */
 .sl-trick { position: fixed; left: 50%; bottom: 30%; transform: translateX(-50%); z-index: 30; pointer-events: none; font: 800 clamp(30px, 6vw, 52px) Andika, system-ui, sans-serif; color: #fff; text-shadow: 0 3px 0 #1d4f8f, 0 0 18px rgba(30, 80, 160, .6); animation: sl-trick 1.05s ease-out forwards; }
 @keyframes sl-trick { 0% { opacity: 0; transform: translate(-50%, 20px) scale(.6); } 25% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 70% { opacity: 1; transform: translate(-50%, -18px) scale(1); } 100% { opacity: 0; transform: translate(-50%, -40px) scale(.95); } }
+
+.sl-home{flex:none;border-radius:50%;object-fit:cover;object-position:50% 78%;border:2px solid #f3d27a;box-shadow:0 0 8px rgba(255,210,120,.6);transition:width .5s,height .5s,opacity .5s,filter .5s}   /* the hollow at the end of the trail (review 3 MUST 6) */

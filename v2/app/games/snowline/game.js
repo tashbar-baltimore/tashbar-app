@@ -211,7 +211,11 @@ function start(id, race) {
   SP(lines.join(' '));
   const run = R; setTimeout(() => { if (R === run) next(); }, race ? 3800 : again ? 2600 : 4800);
 }
-function hud() { $('#hud').innerHTML = S.hud() + '<div class="sl-tag" id="tag"></div>'; S.wire(); }
+function hud() { $('#hud').innerHTML = S.hud() + '<div class="sl-tag" id="tag"></div>'; S.wire(); home(); }
+/* J4 review 3 MUST 6: the hollow comes nearer as he skis: the village at the end of the trail grows and lights up with every gate */
+function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !R) return; const f = Math.max(0, Math.min(1, R.k / Math.max(1, R.q.length)));
+  const im = document.createElement('img'); im.className = 'sl-home'; im.src = '/pics/snow-village-dusk.webp'; im.alt = 'Pinewood Hollow, ' + Math.round(f * 100) + '% of the way';
+  im.style.width = im.style.height = Math.round(22 + 16 * f) + 'px'; im.style.opacity = (0.5 + 0.5 * f).toFixed(2); im.style.filter = 'brightness(' + (0.7 + 0.5 * f).toFixed(2) + ')'; g.appendChild(im); }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 let cur = null, armed = false, seq = 0;
