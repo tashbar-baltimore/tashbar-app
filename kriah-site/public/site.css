@@ -931,6 +931,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
    the lesson ends; a shut door is part of the painting, not a button; the places rise onto the ring the day they open */
 @media (max-aspect-ratio:1599/1000){
  .kkdoors3 .kkdoor.kkshut{pointer-events:none;filter:none}
+ .kkdock.kkalone .kkplaque:not(.main){display:none}
  .kkdock.kknear{will-change:transform}
  .kkdock.kknear .main{order:0}.kkdock.kknear .kkring.kkplaces{order:1;height:min(210px,25vh)}.kkdock.kknear .kkring.kkplaces .kkri{top:60%}
  .kkdock.kknear .kkri::after{content:"";position:absolute;left:18%;right:18%;top:calc(var(--sz) * .96);height:calc(var(--sz) * .14);border-radius:50%;background:radial-gradient(#000a,#0000 70%);z-index:-1}   /* each place stands over its own shadow on the floor: an object in the courtyard, not a sticker */

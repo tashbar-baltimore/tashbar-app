@@ -446,7 +446,7 @@ const PLACEIC = {garden:'ycw-ic-skills', library:'ycw-ic-library', treasury:'ycw
 function ringDock(front, o){ const d = front.querySelector('.kkdock'); if(!d) return; o = o || {};
   /* CLEAR-2 (phone): before today's lesson the dock is the gold sign alone (a shut place is no button, no sticker: its door is part of the
      painting); his lesson's end is named on the sign. The places rise on the ring the day they are open, with a little gold. */
-  if(o.shut){ d.querySelectorAll('.kkplaque.kkshut:not(.main)').forEach(b => b.remove()); d.classList.add('kknear');
+  if(o.shut){ d.classList.add('kknear', 'kkalone');   // the shut plaques stay in the page, hidden (site.css), so a wide screen's doors keep their names
     const m = d.querySelector('.main'); if(m && !m.querySelector('.kkthen')) m.insertAdjacentHTML('beforeend', '<small class="kkthen">Then the Garden opens</small>'); return; }
   if(!root.KriahRing) return;
   const nav = document.createElement('nav'); nav.className = 'kkring kkplaces'; nav.setAttribute('aria-label', 'Places');
