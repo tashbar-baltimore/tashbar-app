@@ -49,6 +49,18 @@ function checkItem(it) {
   const P2 = [...show.matchAll(/\((−?\d+), (−?\d+)\)/g)].map(q => [sn(q[1]), sn(q[2])]);
   const slopeOf = q => (q[1][1] - q[0][1]) / (q[1][0] - q[0][0]);
   const fr = o => { const q = String(o).replace(/ m$/, '').match(/^(−?)(\d+)\/(\d+)$/); return q ? (q[1] ? -1 : 1) * q[2] / q[3] : sn(String(o).replace(/ m$/, '')); };
+  /* line9 ----------------------------------------------------------------------------------------- */
+  const eq = o => { const q = String(o).match(/^y = (−?\d*)x(?: ([+−]) (\d+))?$/); if (!q) return null; return [q[1] === '' ? 1 : q[1] === '−' ? -1 : sn(q[1]), q[2] ? (q[2] === '+' ? +q[3] : -q[3]) : 0]; };
+  const isEq = (o, mm, bb) => { const e = eq(o); return !!e && e[0] === mm && e[1] === bb; };
+  if ((m = show.match(/^(y = [^ ]*x(?: [+−] \d+)?) x = (\d+)\./))) { const e = eq(m[1]); return key(e[0] * m[2] + e[1]); }
+  if ((m = show.match(/^(y = [^ ]*x(?: [+−] \d+)?)$/)) && eq(m[1])) { const e = eq(m[1]);
+    if (/slope/.test(say)) return key(e[0]); if (/cross the y-axis/.test(say)) return key(e[1]); if ((q = say.match(/x = (\d+)\./))) return key(e[0] * q[1] + e[1]); }
+  if ((m = show.match(/^The slope is (−?\d+)\. It crosses the y-axis at (\d+)\.$/))) return one(it, it.opts.map(o => isEq(o, sn(m[1]), +m[2])), 'write eq');
+  if (P2.length === 2 && /Which equation is the line/.test(say)) { const mm = slopeOf(P2), bb = P2[0][1] - mm * P2[0][0]; return one(it, it.opts.map(o => isEq(o, mm, bb)), 'graph eq'); }
+  if (P2.length === 2 && /Find b in y = mx \+ b/.test(say)) { const mm = slopeOf(P2); return key(P2[0][1] - mm * P2[0][0]); }
+  if ((m = show.match(/A ride costs \$(\d+) to start and \$(\d+) a mile\./)) || (m = show.match(/^\$(\d+) to start, \$(\d+) a mile\./))) {
+    if (it.kind === 'pick' && /Which equation/.test(say)) return one(it, it.opts.map(o => isEq(o, +m[2], +m[1])), 'ride eq');
+    if ((q = say.match(/How much for (\d+) miles\?/))) return key(m[2] * q[1] + +m[1]); }
   /* slope9 ---------------------------------------------------------------------------------------- */
   if (it.kind === 'pad' && T.length === 2 && T[0][0] === 'x' && !T[1].includes('?')) { const xs = T[0].slice(1).map(sn), ys = T[1].slice(1).map(sn), d = ys[1] - ys[0];
     xs.forEach((x, i) => { if (i && (ys[i] - ys[i - 1]) !== d * (x - xs[i - 1])) fail(it, 'table not a line'); }); return key(d / (xs[1] - xs[0])); }
@@ -74,11 +86,11 @@ function checkItem(it) {
   if ((m = show.match(/^([\d, ]+), \.\.\. Term 1 is (\d+)\. Find term (\d+)\.$/)) && !/Term 10 = /.test(show)) { const q = seq(m[1]); if (!q || q.a !== +m[2]) return fail(it, 'seq read'); return key(q.a + (m[3] - 1) * q.d); }
   if ((m = show.match(/jar 1 has (\d+) coins\. Each next jar has (\d+) more coins\./)) && (q = say.match(/jar (\d+)\?/))) return key(+m[1] + (q[1] - 1) * m[2]);
   if (/^Step \d: /.test(say)) {
-    const way = (show.match(/\? ([^?]+) = \?$/) || [])[1]; hand['big: ' + show.slice(0, 90)] = 1;
+    const way = (show.match(/[?.] ([\d(][^?]*) = \?$/) || [])[1]; hand['big: ' + show.slice(0, 90)] = 1;
     if (it.kind === 'pick') { hand['big pick: ' + show.slice(0, 40) + ' -> ' + it.opts.map(o => o + ' = ' + calc(o)).join(' | ') + ' marked ' + it.opts[it.right]] = 1; return; }
     if (!way || !near(calc(way), it.n)) fail(it, 'big way ' + way + ' not ' + it.n); return;
   }
-  if ((m = show.match(/(.+) = \?$/))) { const v = calc(m[1].replace(/^.*: /, '').replace(/^[rd] = \d+ cm\. /, '')); if (isNaN(v)) return fail(it, 'sum not read'); return key(v); }
+  if ((m = show.match(/(.+) = \?$/))) { const v = calc(m[1].split('. ').pop().replace(/^.*: /, '')); if (isNaN(v)) return fail(it, 'sum not read'); return key(v); }
   if ((m = show.match(/^(\d+)n ([+−]) (\d+) = (\d+)$/))) return key((m[4] - (m[2] === '+' ? +m[3] : -m[3])) / m[1]);
   if ((m = show.match(/^\$(\d+) → \$(\d+)$/))) return key((m[2] - m[1]) / m[1] * 100);
   hand[it.kind + ': ' + say.slice(0, 50) + ' | ' + show.slice(0, 60)] = 1;
