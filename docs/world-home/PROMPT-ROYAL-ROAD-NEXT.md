@@ -176,4 +176,4 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
 - Lane 2:
 - Lane 3:
 - Lane 4:
-- Lane 5:
+- Lane 5: branch `claude/optimistic-hawking-i9fv37` (claim `claude/royal-claim-lane5`). Done: the sound plan `docs/world-home/SOUND.md`. Next: make the sounds in code (`tools/royal-road/sounds.js`), then `royal/sound.js`. Waits on: Lane 1's split for the hooks.
