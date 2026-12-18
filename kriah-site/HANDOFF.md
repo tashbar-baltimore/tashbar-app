@@ -55,10 +55,15 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - Next: check the first kick run started kriyah-prelive and its log says "Saves to the test database kriyah-test"; sign up on the link.
 - Then: STRUCTURE may start.
 
-### PLACE (open)
-- Next: system.js placement: a miss is re-asked once later with another item of the same skill; "not yet" only after 2 misses; keep
-  probing past one slip in every section; still about 2 minutes; one plain sentence for the grown-up at the end.
-- Proof: new made-up boys in sim-system.js (nervous slip, guesser, letters-not-nekudos, Veis/Beis hole); play-start, play-local pass.
+### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
+- Done: system.js placement: a miss is asked again later (after 2 cards, or at the section's end) with another item of the same
+  skill (`againItem`, from the checked pools); a hole = 2 misses; after 2 holes nothing past the second is asked; a section stops at
+  3 misses not cleared by a right re-ask. Start = first hole, unless it is a lone hole (4+ items of later lessons read, 80% right):
+  then `placeApply(S, start, day, fix)` sets a repair of it for day one and he starts at the next hole. `placeLine()`: one sentence
+  for the grown-up; placeEnd also offers "Start earlier" (his land's first lesson) and the first lesson.
+- Proof: sim-system 5b (18 boys: nervous slip, guesser, letters-no-nekudos, Veis hole, earlier start); play-local's twin boy now
+  reads only Alef and Beis. spine, sim (SIM_SWEEP), play-local, play-start, play-fromold, check-pack, check-onedoor pass.
+- Next: a REVIEW eye on the lone-hole rule; play-week (WEEK) should include a placed boy with a fix (FOR WEEK).
 
 ### LESSON-POLISH (open)
 - Next: "I do" Hebrew full strength (pale grey today); every card kind WCAG AA; letters before the nekudah (lesson 1 opens with Kometz);
