@@ -7,7 +7,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var SIGN = { '+': '+', '+?': '+', '-': '−', '×': '×', '÷': '÷' }, WORD = { '+': 'plus', '+?': 'plus', '-': 'take away', '×': 'times', '÷': 'divided by' };
   function show(it) {
-    if (it.op === 'ex') return { html: esc(it.t).replace('{in}', '{in}'), say: it.s, tag: '' };   /* Level 6: the fact is written out */
+    if (it.op === 'ex') return { html: (EXK[it.lv] ? esc(it.t).replace(/ ([=+\u2212\u00d7\u00f7<>:]) /g, '\u00a0$1\u00a0').replace(/(\d) (m|L|min)\b/g, '$1\u00a0$2') : esc(it.t)).replace('{in}', '{in}'), say: it.s, tag: '' };   /* c10: an equation never breaks inside itself (SKY-L8 note) */   /* Level 6: the fact is written out */
     var a = it.a, b = it.b, op = it.op, s = SIGN[op];
     var b1 = function (n, c) { return '<b style="color:' + c + '">' + n + '</b>'; };
     /* the map's word kinds (seat 2G2): the same fact, said the way its lesson says it */
@@ -115,7 +115,22 @@
     TA: { k: 0, ex: [[3, 7, 'Example: 3 times as many as 7. Three bars of 7: 21.'], [4, 9, 'Example: 4 times as many as 9. Four bars of 9: 36.'], [7, 2, 'Example: 7 times as many as 2. Seven bars of 2: 14.'], [5, 8, 'Example: 5 times as many as 8. Five bars of 8: 40.']] },
     FP: { k: 0, ex: [[36, 4, 'Example: 36 = 4 × ?. Count by 4s to 36: 9 jumps. 4 and 9 are a factor pair.'], [30, 5, 'Example: 30 = 5 × ?. Count by 5s to 30: 6 jumps.'], [100, 20, 'Example: 100 = 20 × ?. Count by 20s to 100: 5 jumps.']] },
     D9: { k: 9, ex: [[36, 9, 'Example: 36 ÷ 9. 9 × 4 is 36. That is 4.'], [63, 9, 'Example: 63 ÷ 9. 9 × 7 is 63. That is 7.']] } };
-  function howTo(it) { if (it.op === 'ex') { var X = (EXS[it.lv] || [[], []])[1], card = String(it.t).split(' = ')[0];
+  /* SKY-L8 review: the c10 cards' example is chosen by the card's own kind, with numbers that are not on any card of that kind */
+  var EXK = {
+    FN: [[/When x = /, 'Example: y = 7x + 2. x = 3: 7 \u00d7 3 = 21, then + 2: y = 23.'], [/when x = \{in\}/, 'Example: y = 7x + 3. y is 31. Take 3: 7x = 28. Divide by 7: x = 4.'],
+      [/^Jar/, 'Example: jar 1 has 2 coins, 7 more each jar. Jar 10: 2 + 9 \u00d7 7 = 65.'], [/, \{in\}$/, 'Example: 6, 9, 12, 15, ... It goes up 3: 15 + 3 = 18.']],
+    SL: [[/^\(/, 'Example: (1, 2) and (3, 8). Rise: 8 \u2212 2 = 6. Run: 3 \u2212 1 = 2. 6 \u00f7 2 = 3.'], [/^x: 0/, 'Example: y is 1, 9, 17, 25. Each step: 9 \u2212 1 = 8.'],
+      [/tank/, 'Example: 8 L at 1 min, 20 L at 4 min. (20 \u2212 8) \u00f7 (4 \u2212 1) = 12 \u00f7 3 = 4 L a minute.'], [/path/, 'Example: up 80 m over 20 m across. 80 \u00f7 20 = 4.']],
+    LN: [[/slope m/, 'Example: y = 9x + 2. The number with x is the slope: 9.'], [/crosses/, 'Example: y = 9x + 2. At x = 0, y = 2. It crosses at 2.'],
+      [/^Slope/, 'Example: slope 6, through (1, 8). b = 8 \u2212 6 \u00d7 1 = 2.'], [/ride/i, 'Example: $5 to start, $4 a mile. 3 miles: 4 \u00d7 3 = 12, + $5 = $17.']],
+    MS: [[/\) \+ x =/, 'Example: 4(x + 1) + x = 24. 4x + 4 + x = 5x + 4. 5x = 20. x = 4.'], [/\(x \u2212/, 'Example: 5(x \u2212 3) = 10. Share first: 5x \u2212 15 = 10. Add 15: 5x = 25. x = 5.'],
+      [/\(x \+/, 'Example: 2(x + 4) = 14. Share first: 2x + 8 = 14. 2x = 6. x = 3.'], [/x \+ \d+x/, 'Example: 4x + x + 2 = 17. 5x + 2 = 17. 5x = 15. x = 3.']],
+    SY: [[/They meet/, 'Example: y = 4x \u2212 1 and y = x + 8. 4x \u2212 1 = x + 8. 3x = 9. x = 3.'], [/Where they meet/, 'Example: y = 3x + 1 and y = x + 7. 2x = 6, x = 3. Then y = 3 + 7 = 10.'],
+      [/^y = \d+x and/, 'Example: y = 6x and x + y = 14. x + 6x = 7x = 14. x = 2.'], [/^x \+ y/, 'Example: x + y = 10 and x \u2212 y = 2. Add them: 2x = 12. x = 6.']],
+    XP: [[/^[\d,]+ = [\d.]+ \u00d7/, 'Example: 4,200 = 4.2 \u00d7 10\u00b3. The point jumps 3 places.'], [/^\(/, 'Example: (6\u00b2)\u2075 = 6\u00b9\u2070. 2 \u00d7 5 = 10.'],
+      [/\u00f7/, 'Example: 6\u2079 \u00f7 6\u00b2 = 6\u2077. 9 \u2212 2 = 7.'], [/\u00d7/, 'Example: 6\u00b2 \u00d7 6\u00b3 = 6\u2075. 2 + 3 = 5.']] };
+  function howTo(it) { if (it.op === 'ex') { var kx = (EXK[it.lv] || []).filter(function (k) { return k[0].test(String(it.t)); })[0]; if (kx) return { steps: steps(it), example: kx[1] };
+      var X = (EXS[it.lv] || [[], []])[1], card = String(it.t).split(' = ')[0];
       var kind = function (t) { return (t.indexOf('\u00f7') >= 0 ? 1 : 0) + (/\d[\u00bc-\u00be\u2150-\u215e]/.test(t) ? 2 : 0); },   /* the example of the same kind (divide, mixed number) first */
         ok = X.filter(function (e) { return e.indexOf(card) < 0; }), same = ok.filter(function (e) { return kind(e) === kind(card); });
       return { steps: steps(it), example: same[0] || ok[0] || '' }; }
