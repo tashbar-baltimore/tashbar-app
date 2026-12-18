@@ -15,6 +15,7 @@ const lines=[];
  const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const errs=[], ctx=await b.newContext({viewport:{width:1366,height:768}}), p=await ctx.newPage(); p.on('pageerror',e=>errs.push(e.message));
  const url='http://localhost:'+srv.address().port+'/';
+ if(process.env.PROFILE) await p.addInitScript(()=>{ window.__lt=[]; try{ new PerformanceObserver(l=>l.getEntries().forEach(e=>window.__lt.push({s:Math.round(e.startTime), d:Math.round(e.duration)}))).observe({type:'longtask', buffered:true}); }catch(e){} });
  // a new boy, signed up on the fast machine first (sign-up is a grown-up's one-time step); his first lesson is in the Letter Fortress room
  await p.goto(url); await KK.start(p,'parent'); await KK.named(p,'Moshe');
  await KK.passGate(p);
@@ -24,6 +25,11 @@ const lines=[];
  let t0=Date.now(); await p.goto(url); await p.waitForSelector('[data-boy], .kkname, .kkdoor',{timeout:60000});
  if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); if(await p.$('.kkname:not(.away)')) await p.click('.kkname',{force:true});
  await p.waitForSelector('.kkdoor',{timeout:60000}); const yard=Date.now()-t0;
+ if(process.env.PROFILE){ const pr=await p.evaluate(()=>{ const R=performance.getEntriesByType('resource').map(e=>({n:e.name.replace(location.origin,''), kb:Math.round((e.encodedBodySize||e.transferSize||0)/1024), ms:Math.round(e.duration), at:Math.round(e.startTime)}));
+   const nav=performance.getEntriesByType('navigation')[0]; return {R, dom:nav&&Math.round(nav.domContentLoadedEventEnd), load:nav&&Math.round(nav.loadEventEnd), lt:(window.__lt||[]).slice(0,25)}; });
+  console.log(`info PROFILE dom ${pr.dom} ms, load ${pr.load} ms, ${pr.R.length} files, ${pr.R.reduce((a,b)=>a+b.kb,0)} KB`);
+  pr.R.sort((a,b)=>b.kb-a.kb).slice(0,12).forEach(r=>console.log(`info   ${r.kb} KB ${r.ms} ms @${r.at} ${r.n}`));
+  console.log('info   long tasks (start+duration ms): '+pr.lt.map(x=>x.s+'+'+x.d).join(' ')); }
  await p.waitForTimeout(3000);   // the camera flies in
  const walk=await p.evaluate(()=>new Promise(res=>{ const t=[]; let last=performance.now(); const f=now=>{ t.push(now-last); last=now; if(t.reduce((a,b)=>a+b,0)<3000) requestAnimationFrame(f); else res(t.slice(3)); }; requestAnimationFrame(f); }));
  // 2. the golden door to the room
