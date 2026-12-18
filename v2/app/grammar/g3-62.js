@@ -17,7 +17,7 @@ var WW = 'Which word fits?', TAR = 'Tap every article.', FB = 'Fix it. Build it.
 var BINS = ['a', 'an'];
 GRU({
   id: 'gr-g3-62', code: 'GRAM.L03.48', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.48' },
-  alt: {},
+  alt: { 'Eli held up a fig.': ['Eli held a fig up.'] },
   skill: 'I can use a, an and the.',
   builds: 'Level 3, Lesson 61: adjectives',
   photos: [['/pics/g1-pita-p2.webp', 'Pita the donkey rolls on her back in the mud with a big grin while Hop peeks from a bucket'], ['/pics/g1-pita-p4.webp', 'Shmuli and Eli pull hard on Pita\'s red rope while Pita sits still in the mud'], ['/pics/g1-pita-p5.webp', 'Eli holds up a purple fig while Pita looks up eagerly and Zeidy laughs']],

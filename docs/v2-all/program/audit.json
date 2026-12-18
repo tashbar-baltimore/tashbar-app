@@ -7295,7 +7295,7 @@
  "grammar/g3-62": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-r-3l2.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -7319,7 +7319,7 @@
  "grammar/g3-63": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-r-3l2.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -7343,7 +7343,7 @@
  "grammar/g3-64": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-r-3l2.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -7367,7 +7367,7 @@
  "grammar/g3-65": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-r-3l2.json: lowest score 1"
   ],
   "meets": [
    "a hook",

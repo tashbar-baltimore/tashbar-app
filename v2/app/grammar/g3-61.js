@@ -51,7 +51,7 @@ GRU({
     T('The white snow was deep.', ['white', 'deep'], TA, 'What kind of snow? <b>White</b> and <b>deep</b>.'),
     So('Sort the words.', BINS, [['cold', 0], ['soft', 0], ['three', 0], ['hat', 1], ['nose', 1], ['scarf', 1]], 'Adjectives: <b>cold, soft, three</b>. Nouns: <b>hat, nose, scarf</b>.'),
     T('Eli found five small stones.', ['five', 'small'], TA, 'How many: <b>five</b>. What kind: <b>small</b>.'),
-    P(WN, S('Hop has a pink nose.'), ['Hop', 'has', 'nose'], 2, 'Pink nose: <b>nose</b>.'),
+    P(WN, S('Hop has a pink nose.'), ['Hop', 'pink', 'nose'], 2, 'Pink nose: <b>nose</b>.'),
     T('Abba held two warm coats.', ['two', 'warm'], TA, 'How many: <b>two</b>. What kind: <b>warm</b>.'),
     P(WN, S('The tall snowman had a hat.'), ['snowman', 'hat', 'had'], 0, 'Tall snowman: <b>snowman</b>.')
   ],
