@@ -80,11 +80,38 @@ const polyY = h => { const m = String(h).match(/<polyline[^>]*points="([^"]*)"/)
 const rt = e => String(e).replace(/√(\d+(?:\.\d+)?)/g, (m, a) => String(Math.sqrt(+a))).replace(/∛([−-]?\d+)/g, (m, a) => String(Math.cbrt(num(a))));
 const isSq = v => Number.isInteger(v) && Number.isInteger(Math.sqrt(v));
 const twoAns = (o, p) => { const m = String(o).match(/^(?:It is )?(\d+) or −(\d+)\b/); return !!m && +m[1] === Math.sqrt(p) && +m[2] === Math.sqrt(p); };
+/* real9: the kind of a number as the screen writes it: 0 whole, 1 rational not whole, 2 irrational */
+const repv = s => { const m = String(s).match(/^(−?)(\d+)\.(\d+)\.\.\.$/); if (!m) return NaN; const d = m[3];
+  for (let p = 1; p <= d.length / 2; p++) { const per = d.slice(0, p); if ((per.repeat(Math.ceil(d.length / p) + 1)).startsWith(d)) return (m[1] ? -1 : 1) * (+m[2] + +per / (Math.pow(10, p) - 1)); } return NaN; };
+const RK = ['A whole number', 'Rational, not whole', 'Irrational'];
+const cls = s => { s = String(s).trim(); let m;
+  if (/^\d*π$/.test(s)) return 2;
+  if ((m = s.match(/^√(\d+)$/))) return isSq(+m[1]) ? 0 : 2;
+  if (/\.\.\.$/.test(s)) { const v = repv(s); if (isNaN(v)) throw Error('does not repeat: ' + s); return Number.isInteger(v) && v >= 0 ? 0 : 1; }
+  if ((m = s.match(/^(−?\d+)\/(\d+)$/))) { const v = num(m[1]) / +m[2]; return Number.isInteger(v) && v >= 0 ? 0 : 1; }
+  if (/^−?\d+(\.\d+)?$/.test(s)) { const v = num(s); return Number.isInteger(v) && v >= 0 ? 0 : 1; }
+  throw Error('cannot sort ' + s); };
 function checkItem(it) {
   items++;
   const show = strip(it.show || ''), say = strip(it.say || ''); let m;
   const key = v => { if (it.kind === 'pad') { if (!near(+it.n, v)) fail(it, 'key ' + it.n + ' but the screen gives ' + v); } else if (it.kind === 'pick') one(it, it.opts.map(o => near(num(o), v)), 'value pick'); hand.done = 1; };
   if (/What went wrong/.test(say)) return;
+  /* rational or not (real9) */
+  if (say === 'What kind of number is it?') return one(it, it.opts.map(o => o === RK[cls(show)]), 'kind of number');
+  if (say === 'Which is irrational?') return one(it, it.opts.map(o => cls(o) === 2), 'irrational');
+  if (say === 'Which is rational?') return one(it, it.opts.map(o => cls(o) < 2), 'rational');
+  if (say === 'How many are irrational?') { const L = nums(it.show).join(', ').split(/,\s*/).filter(Boolean); if (L.length !== 4) fail(it, 'not 4 numbers'); return key(L.filter(x => cls(x) === 2).length); }
+  if (say === 'What does √2 do?') return one(it, it.opts.map(o => o === 'It never ends and never repeats'), '√2');
+  if (it.kind === 'who' && /^√\d+$/.test(show)) { const k = cls(show); return one(it, it.opts.map(o => /^Irrational/.test(o.say) ? k === 2 : /^Rational/.test(o.say) ? k < 2 && !/= \d+\./.test(o.say) : false), 'who rational'); }
+  if (/What is missing\?/.test(say)) { const v = x => /\.\.\.$/.test(x) ? repv(x) : num(x);
+    if ((m = show.match(/^([\d.]+(?:\.\.\.)?) = \?\/(\d+)$/))) return key(v(m[1]) * m[2]);
+    if ((m = show.match(/^([\d.]+(?:\.\.\.)?) = (\d+)\/\?$/))) return key(+m[2] / v(m[1])); }
+  if (/which one finds it|work it out/.test(say) && /m\. ([\d.]+) = |is √\d+ m/.test(show)) { const st = show.match(/^[^:]*: (.*?)(?: ([^?=]*?) = \?)?$/) || []; let t = NaN;
+    if ((m = show.match(/m\. ([\d.]+) = \?\/(\d+)/))) t = +m[1] * m[2];
+    else if ((m = show.match(/m\. ([\d.]+) = (\d+)\/\?/))) t = +m[2] / +m[1];
+    else if ((m = show.match(/is √(\d+) m/))) t = Math.sqrt(+m[1]);
+    if (it.kind === 'pick') return one(it, it.opts.map(o => near(calc(rt(o)), t)), 'big way');
+    const w = show.match(/(?:\?|\/\d+|\/\?) ([^?]*) = \?$/); if (!w || !near(calc(rt(w[1])), t)) fail(it, 'big way does not give the answer'); return key(t); }
   /* roots (root9) */
   if (/[√∛]|x²|x³/.test(show + say) || /perfect square|square board|small cubes|area \d+ square inches|has area \d+\. Side\?/.test(show + say)) {
     if ((m = show.match(/^x² = (\d+)$/))) { const p = +m[1]; if (it.kind === 'who') return one(it, it.opts.map(o => twoAns(o.say, p)), 'who x²'); return one(it, it.opts.map(o => twoAns(o, p)), 'x² two answers'); }

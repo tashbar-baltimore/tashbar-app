@@ -4,8 +4,8 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 7 step (RI.7.9). He compares two authors who write about the same topic, the blue crab of the Chesapeake Bay: the article 'The Blue Crab' (C68.BAY.02) and 'A Waterman's Year' (C68.BAY.04). He finds what they share, what each puts in front, what each one's strong words show, how each shapes the same fact (limits on the catch), and what each leaves you with at the end. Then oysters with help, and a lighthouse alone.",
  "meta": {
   "jobId": "T-0042",
-  "version": 4,
-  "status": "DRAFT, not reviewed",
+  "version": 5,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "7.8 Comparing texts",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC68H1.html (UP['READ.COMP.L08.01'], 'Compare how two authors shape the same facts', on C68.BAY.02 and C68.BAY.04)",
    "sourceVersion": "tashbar-app origin/main, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-18"
  },
  "doneLabel": "Your side-by-side card",
  "skill": {
@@ -707,8 +710,8 @@
     "q": "What does each author follow?",
     "choices": [
      "The facts of the attack; one soldier's night",
-     "The British ships; the soldier's family at home",
-     "How flags are sewn; how cannons work"
+     "The size of the flag; the rain that night",
+     "The British ships' guns; the men's lost voices"
     ],
     "answer": "The facts of the attack; one soldier's night",
     "proof": [
@@ -771,14 +774,10 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 5,
   "date": "2026-12-18",
-  "wrongAnswers": [
-   "Scene 7 twin: 'Both tell about the five-fish limit. How does each writer shape it?' The wrong choice 'One shows it as a bother; one says it keeps the lake full.' is also true ('one ... one' names no order).",
-   "Scene 8 twin: 'What does each writer leave you with?' The wrong choice 'One runner's will to finish; the money raised' is the right pair in the other order; the question names no order, so it is also right.",
-   "Scene 12 ask 1 twin: 'What does each author put in front?' The wrong choice 'The farmer's hard day; how bees make honey' is the right pair swapped; nothing on screen says the first half is Text A."
-  ],
+  "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "Which claim has nothing behind it?",
@@ -786,7 +785,8 @@
    },
    {
     "q": "How does this author want you to see the blue crab?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "How does this writer want you to see the squirrel?",
@@ -814,7 +814,8 @@
    },
    {
     "q": "Both tell about the five-fish limit. How does each writer shape it?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "What does each author leave you with at the end?",
@@ -822,15 +823,13 @@
    },
    {
     "q": "What does each writer leave you with?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "What does each author put in front?",
-    "ok": "yes"
-   },
-   {
-    "q": "What does each author put in front?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "How does Text A's author make a plain shell seem important?",
@@ -838,19 +837,13 @@
    },
    {
     "q": "How does Text A's author make a plain worm seem important?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Which detail did Text A's author choose to amaze you?",
-    "ok": "yes"
-   },
-   {
-    "q": "Which detail did Text A's author choose to amaze you?",
-    "ok": "yes"
-   },
-   {
-    "q": "What does each author follow?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Which line shows the second writer's love for the place?",
@@ -861,18 +854,16 @@
     "ok": "yes"
    },
    {
-    "q": "What does each author follow?",
+    "q": "Which words show the second writer's feeling?",
     "ok": "yes"
    },
    {
-    "q": "Which words show the second writer's feeling?",
-    "ok": "yes"
+    "q": "What does each author follow?",
+    "ok": "yes",
+    "note": "Each proof group together shows facts vs one soldier's night; wrong choices are too narrow details."
    }
   ],
-  "mustFix": [
-   "Scenes 7, 8 and 12 (the three twins above): a swapped pair is not a reading mistake and is also right. Name each text inside every choice, e.g. scene 7 twin: 'The sign gives the reason; the diary shows it as a bother.' (right) / 'The sign shows it as a bother; the diary gives the reason.' / 'Both say the limit keeps the lake full.'; scene 8 twin: 'The news story: the money raised; the diary: one runner's will to finish' and a wrong pair with a wrong fact ('The news story: the hospital's thanks; the diary: a runner who quit'); scene 12 twin: 'Text A: what bees do; Text B: the farmer's work' with wrong pairs 'Text A: the bees' wings; Text B: full jars' and 'Text A: how honey is sold; Text B: the farmer's bees'.",
-   "Scene 12 ask 3 twin (hummingbird): the right choice 'A speed you can compare to your own pulse' is the only one that is not a full sentence with a period, so it stands out by its shape (MISTAKES 111). Write all three the same way, e.g. 'Its heart beats far faster than yours.' / 'It visits Maryland each summer to drink nectar.' / 'A boy fills a feeder with sugar water.'"
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Scene 4: 'The first part, Callinectes, comes from Greek words...' alone does not show 'a wonder hiding in plain sight'; key the 'Yet many people...' line (and 'true swimmer') only (MISTAKES 112).",
    "Case ask 1: 'How oysters eat; how oysters grow' and 'The bay's dirty water; the bay's storms' are weak (storms are not in Text B); use true details that are not the focus, e.g. 'The oyster's gray shell; the oyster season's start'.",
@@ -891,16 +882,11 @@
    "Kept: one 27-word source sentence on the oyster page (quoted as written).",
    "v2 checker fixes: twins for the 3 new-case questions (honeybees, earthworm, hummingbird); right answers no longer the longest (10 of 14 down to 0); check decoy 'in winter' (not in the text) now 'in a storm'.",
    "fresh-review must-fixes applied: squirrel key only 'Few know it plants thousands of trees.'; snow twin has two 'One ...; one ...' choices; waterman limits keyed only to the limits sentence; lake twin and race twin wrong choices are reversed or real mistakes from the text; 'plain shell' and 'plain worm' are proofAll (a dull line + the 'Yet' line); also the farmer twin's weak choices, the molting fact out of the ending key, the text-free check choice, the check's 'near Annapolis' proof, and a bay-morning picture on the endings page.",
-   "v4: fresh-review must-fixes and odd-shape fix (MISTAKES 111/113/114): scene 7, 8 and 12 twins name the text in every part (reversed pairs now really wrong); worm twin has no lone semicolon; hummingbird twin choices are all full sentences; should-fixes: scene 4 key drops the Callinectes line (MISTAKES 112), case ask 1 wrong pairs are true details that are not the focus, next-day ask 1 right choice shortened. Not done: loose pictures (scene 4, 5, case) and the Grade 7 own-words sentence (player gap)."
+   "v4: fresh-review must-fixes and odd-shape fix (MISTAKES 111/113/114): scene 7, 8 and 12 twins name the text in every part (reversed pairs now really wrong); worm twin has no lone semicolon; hummingbird twin choices are all full sentences; should-fixes: scene 4 key drops the Callinectes line (MISTAKES 112), case ask 1 wrong pairs are true details that are not the focus, next-day ask 1 right choice shortened. Not done: loose pictures (scene 4, 5, case) and the Grade 7 own-words sentence (player gap).",
+   "v5: delta-review must-fix: next-day wrong choices now too-narrow details from the texts"
   ],
   "changedQs": [
-   "Both tell about the five-fish limit. How does each writer shape it?",
-   "What does each writer leave you with?",
-   "What does each author put in front?",
-   "How does Text A's author make a plain worm seem important?",
-   "Which detail did Text A's author choose to amaze you?",
-   "What does each author follow?",
-   "How does this author want you to see the blue crab?"
+   "What does each author follow?"
   ]
  }
 }

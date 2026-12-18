@@ -4,8 +4,8 @@
  "NOTE": "Story Case, upper-grade form. Skill: first-person and third-person narration, and what each lets the reader know (RL.4.6). He reads two chapters of a real Grade 4 library book that tell one rescue two ways: Chapter 8 in Tzvi Hirsch's own words (\"I\"), Chapter 9 by an outside teller who follows Reb Akiva, the searchers and the camp. Every ask is pick-and-prove: he picks the answer, then taps the story words that prove it. The big idea is not just the pronouns: an \"I\" teller can only tell what he saw, heard and felt, so Chapter 8 ends on a question that only Chapter 9 can answer.",
  "meta": {
   "jobId": "T-0025",
-  "version": 5,
-  "status": "DRAFT, not reviewed",
+  "version": 6,
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.LIT.L05.02",
    "title": "Who's Telling?",
@@ -20,9 +20,9 @@
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
   "lastChanged": "2026-12-15",
-  "playedVersion": 4,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can tell if a story is told in first person or third person, and explain what that teller can and cannot let me know.",
@@ -228,7 +228,8 @@
       "His face was red, and he held his hat in his hand.",
       "He had probably run all the way from the parking lot."
      ],
-     "hint": "Where is the teller standing? Find what he could see with his own eyes, right in front of him."
+     "hint": "Where is the teller standing? Find what he could see with his own eyes, right in front of him.",
+     "proofAll": true
     },
     "proofAll": true
    }
@@ -741,9 +742,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -752,27 +753,23 @@
    },
    {
     "q": "Who is telling this part, and how can you tell?",
-    "ok": "yes"
-   },
-   {
-    "q": "Who is telling this part, and how can you tell?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Why does Tzvi Hirsch only say the ranger \"probably\" ran uphill?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
-    "q": "Why does the teller only say the man \"probably\" ran from the parking lot?",
-    "ok": "yes"
+    "q": "How sure is Tzvi Hirsch that Reb Akiva was cheering on the radio? Why?",
+    "ok": "yes",
+    "note": ""
    },
    {
-    "q": "How sure is Tzvi Hirsch that Reb Akiva was cheering on the radio?",
-    "ok": "yes"
-   },
-   {
-    "q": "How sure is the teller that Mr. Feld is playing?",
-    "ok": "yes"
+    "q": "How sure is the teller that Mr. Feld is playing? Why?",
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "How does Tzvi Hirsch know what Avrumi feels?",
@@ -815,7 +812,7 @@
     "ok": "yes"
    },
    {
-    "q": "Could Tzvi Hirsch tell you how the searchers knew to look west? Say it with proof.",
+    "q": "Who is telling this?",
     "ok": "yes"
    },
    {
@@ -847,16 +844,18 @@
     "ok": "yes"
    },
    {
-    "q": "Who is telling this?",
-    "ok": "yes"
-   },
-   {
     "q": "Whose thoughts does this teller let you know?",
     "ok": "yes"
    },
    {
     "q": "Could Nosson, if he told this with I, say what Shmuly wished?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
+   },
+   {
+    "q": "Why does the teller only say the man \"probably\" ran from the parking lot?",
+    "ok": "yes",
+    "note": "proofAll: what he could see plus the 'probably' line together show the teller is guessing."
    }
   ],
   "mustFix": [],
@@ -871,15 +870,11 @@
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
    "15 Dec 2026 fresh-review fixes: both must-fixes and the quick should-fixes applied (long pages not split).",
    "15 Dec 2026 must-fix round: check/tomorrow decoys, first-person limit question added, scene 4 shortened, proofs are whole sentences.",
-   "v5: odd-shape fix (MISTAKES 111/114): scene 4 twin, 5, 5 twin, 6, 6 twin and tomorrow ask; no lone colon/semicolon or lone 'No.' on the right choice; 'how sure' choices now give the reason only, all in one form."
+   "v5: odd-shape fix (MISTAKES 111/114): scene 4 twin, 5, 5 twin, 6, 6 twin and tomorrow ask; no lone colon/semicolon or lone 'No.' on the right choice; 'how sure' choices now give the reason only, all in one form.",
+   "v6: delta-review must-fix: train twin: proofAll like its parent"
   ],
   "changedQs": [
-   "Who is telling this part, and how can you tell?",
-   "Why does Tzvi Hirsch only say the ranger \"probably\" ran uphill?",
-   "Why does the teller only say the man \"probably\" ran from the parking lot?",
-   "How sure is Tzvi Hirsch that Reb Akiva was cheering on the radio? Why?",
-   "How sure is the teller that Mr. Feld is playing? Why?",
-   "Could Nosson, if he told this with I, say what Shmuly wished?"
+   "Why does the teller only say the man \"probably\" ran from the parking lot?"
   ]
  }
 }

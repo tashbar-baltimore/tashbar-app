@@ -4,8 +4,8 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 5 step of the 'How texts are built' ladder. He reads one day, the Great Baltimore Fire of 1904, told two ways from the library: a play in two scenes and a poem in six stanzas. For each scene or stanza he names its job (sets the scene, brings the problem, turns it around, ends with the big idea) and how it links to the part before it, and proves it with the lines. One trap uses the play's ending inside the poem.",
  "meta": {
   "jobId": "T-0033",
-  "version": 3,
-  "status": "DRAFT, not reviewed",
+  "version": 4,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "5",
   "unit": "5.x Literature: how stories, plays and poems are built",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 2,
+  "playedVersion": 4,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can tell the job of each scene in a play or stanza in a poem, show how each part links to the one before it, and prove it with the lines.",
@@ -534,9 +534,7 @@
      "answer": "How the name got wiped away",
      "proof": [
       "The wind came by and blew it,",
-      "the water licked it clean,",
-      "and in the morning, not a mark",
-      "was left where I had been."
+      "the water licked it clean,"
      ],
      "pickHint": "Stanza 1 says the name was gone. Does stanza 2 tell you how?",
      "hint": "Find the lines in stanza 2 about the wind and the water.",
@@ -747,9 +745,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 4,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "1. Play-ending page (hose ends picture): picAfter true.",
    "2. Wrong choices rewritten to be true-in-the-text-but-not-the-answer or ruled out by the text: stanza 1-2 and stanza 3-4 asks, and the twins (challah, ladder x3, bus, shofar, lake, blocks).",
@@ -761,7 +759,8 @@
    "8. Blocks twin poem fixed: 'and down came every piece.'",
    "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
    "v2 15 Dec 2026: fresh-review must-fixes applied (two-part proof, wrong choices, build-it picture, check Q2 wording).",
-   "v3: odd-shape fix (MISTAKES 111/114): the right choices in scenes 4, 4 twin, 8, 10, 14 and 16 lost their colon; wrong choices made as full; right is the longest in fewer questions."
+   "v3: odd-shape fix (MISTAKES 111/114): the right choices in scenes 4, 4 twin, 8, 10, 14 and 16 lost their colon; wrong choices made as full; right is the longest in fewer questions.",
+   "v4: delta-review must-fix: Footprints stanza 2 proof key: only the wind and water lines (how the name was wiped)"
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -775,11 +774,8 @@
    },
    {
     "q": "Scene 1 ends here. What job do its last lines do?",
-    "ok": "yes"
-   },
-   {
-    "q": "Scene 1 ends here. What job do its last lines do?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "How does the start of Scene 2 link to the end of Scene 1?",
@@ -806,14 +802,6 @@
     "ok": "yes"
    },
    {
-    "q": "What does stanza 2 add to stanza 1?",
-    "ok": "yes"
-   },
-   {
-    "q": "What does stanza 2 add to stanza 1?",
-    "ok": "yes"
-   },
-   {
     "q": "On the train, they see the smoke from far away. How does the next stanza move on from there?",
     "ok": "yes"
    },
@@ -823,23 +811,17 @@
    },
    {
     "q": "What job does the poem's last stanza do?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "What job does the last stanza do?",
     "ok": "yes"
    },
    {
-    "q": "What does stanza 2 add to stanza 1?",
-    "ok": "yes"
-   },
-   {
-    "q": "What does stanza 2 add to stanza 1?",
-    "ok": "yes"
-   },
-   {
     "q": "What job does stanza 3 do in the poem?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "What job does stanza 2 do?",
@@ -847,7 +829,8 @@
    },
    {
     "q": "What job does the first stanza do?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Which stanza ends the hot day, and how?",
@@ -864,6 +847,11 @@
    {
     "q": "What job does Zeidy's last line do?",
     "ok": "yes"
+   },
+   {
+    "q": "What does stanza 2 add to stanza 1?",
+    "ok": "yes",
+    "note": "Each proof line alone shows wind and water wiped the name away; only right choice."
    }
   ],
   "mustFix": [],
@@ -876,11 +864,7 @@
    "Pictures sit on the right moment and picAfter hides the answers."
   ],
   "changedQs": [
-   "Scene 1 ends here. What job do its last lines do?",
-   "What does stanza 2 add to stanza 1?",
-   "What job does the poem's last stanza do?",
-   "What job does stanza 3 do in the poem?",
-   "What job does the first stanza do?"
+   "What does stanza 2 add to stanza 1?"
   ]
  }
 }

@@ -66,7 +66,7 @@ GRU({
   L3: [
     P(FIT, S('<b>Yesterday the pen ___ no donkey in it.</b>'), ['had', 'has', 'have'], 0, 'Yesterday: <b>had</b>.'),
     P(FIT, S('<b>Last week Eli ___ the dishes.</b>'), ['did', 'does', 'do'], 0, 'Last week: <b>did</b>.'),
-    B('Yesterday the boys had a picnic.', 'Fill the blank. Build it.', 'Yesterday: <b>had</b>.', ['have'], { show: S('Yesterday the boys ___ a picnic.') }),
+    B('The boys had a picnic.', 'Fill the blank. Build it.', 'Yesterday: <b>had</b>.', ['have'], { show: S('Yesterday: the boys ___ a picnic.') }),
     P('Fix it. Which one is right?', S('Yesterday Zeidy has a fig.'), ['Yesterday Zeidy had a fig.', 'Yesterday Zeidy have a fig.', 'Yesterday Zeidy has a fig.'], 0, 'Yesterday: <b>had</b>.'),
     P(FIT, S('<b>Shmuli ___ a good idea.</b>'), ['has', 'have', 'does'], 0, 'One boy: <b>has</b>.'),
     P('Fix it. Which one is right?', S('The boys does the chores.'), ['The boys do the chores.', 'The boys does the chores.', 'The boys doing the chores.'], 0, 'More than one boy: <b>do</b>.')

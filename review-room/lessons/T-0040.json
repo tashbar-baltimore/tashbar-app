@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0040",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "5",
   "unit": "5.6 Reading to learn",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC4512.html (passages c45_u56three, c45_u56memory; teach, practice and check items)",
    "sourceVersion": "tashbar-app origin/main, 2026-12-15",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-18"
  },
  "doneLabel": "Your accounts card",
  "skill": {
@@ -721,8 +724,8 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 4,
   "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
@@ -740,7 +743,8 @@
    },
    {
     "q": "What is the report's point of view?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "What is the newsletter's point of view?",
@@ -748,11 +752,13 @@
    },
    {
     "q": "Why does Mendel never tell how many buildings burned?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Why does the boy never tell how many boys tried out?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Which fact do two of the accounts share?",
@@ -768,7 +774,8 @@
    },
    {
     "q": "How are the two good-news lines different?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Which account should Chaim trust to tell how much of the city burned?",
@@ -823,9 +830,7 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 6 twin (hockey): the right choice 'He writes his Bubby what she cares about: him.' is the only one with a colon and nearly twice as long as 'He did not see the other boys.' / 'He is sad he fell twice.', so it can be picked by its shape (MISTAKES 111). Make the wrong choices just as full, e.g. 'He did not stay to see the others: he left early.' and 'He is upset: he fell twice at the tryout.' (scene 6's main ask has the same pattern, the only colon and the longest; give one wrong choice a colon too)."
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Scene 5: 'The fire was stopped at the Jones Falls, a river through the city.' and 'It burned for about thirty hours.' alone do not show a writer who gathered facts for the whole city (a fireman could say either); keep the numbers, 'reported' and the three-cities lines in the key (MISTAKES 112).",
    "Scene 8 twin: the right choice is the only contrast and much the longest ('One is about the whole city, and one is about one home.'); make one wrong choice a contrast too, e.g. 'One is about the basement, and one is about the roads.'",
