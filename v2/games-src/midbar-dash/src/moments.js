@@ -11,7 +11,8 @@ import { AU } from './audio.js';
 
 const M = { objs: [], boulder: null, gap: 0, fin: null, lamp: null, herd: [], hawk: null };
 const keep = (m) => { scene.add(m); M.objs.push(m); return m; };
-const rockMat = () => T.rockM || (T.rockM = new THREE.MeshStandardMaterial({ color: 0xb87a4e, roughness: 0.95, flatShading: true }));
+/* RULES 17: rocks, the cave's rim and the boulder wear the library canyon rock (game-tex-canyon via T.rockTex; code-made until it arrives) */
+const rockMat = () => T.rockM || (T.rockM = new THREE.MeshStandardMaterial({ map: T.rockTex, color: 0xe0a884, roughness: 0.95, flatShading: true }));
 function lumpy(r, d, k = 0.22) { const g = new THREE.IcosahedronGeometry(r, d), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + k * (Math.sin(x * 2.1 + y * 1.3) * Math.sin(z * 1.7 - x) + 0.4 * Math.sin(y * 4.1 + z * 3.3)); p.setXYZ(i, x * n, y * n, z * n); } g.computeVertexNormals(); return g; }
 function glowSprite(col, s) { const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: col, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); g.scale.set(s, s, 1); return g; }
 
@@ -27,7 +28,7 @@ export function momentsReset() {
 
 /* ---------------- THE CANYON CHASE (World 2) ---------------- */
 export function chaseStart() {
-  const b = new THREE.Mesh(lumpy(2.3, 3), new THREE.MeshStandardMaterial({ color: 0xc0603e, roughness: 0.95, flatShading: true })); b.castShadow = true; keep(b);
+  const b = new THREE.Mesh(lumpy(2.3, 3), new THREE.MeshStandardMaterial({ map: T.rockTex, color: 0xe89a78, roughness: 0.95, flatShading: true })); b.castShadow = true; keep(b);
   M.boulder = b; M.gap = 19; R.look = R.reduce ? 0 : 2.4; AU.loop('rumble', 0.35); b.position.set(0, 2.2 + dropAt(P.z), P.z + M.gap);
 }
 export function chaseGate(ok) { if (!M.boulder) return; if (ok) { M.gap = Math.min(21, M.gap + 4.5); R.boost = Math.min(0.5, R.boost + 0.07); } }
