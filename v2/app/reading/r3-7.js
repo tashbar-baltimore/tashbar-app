@@ -21,7 +21,7 @@ var CH = [
   'Finally, the stand is empty. They all sit and eat a plum together.'
 ];
 GRU({
-  id: 'rd-r3-7', code: 'RDG.L03.07', game: { game: 'word-tower', skill: 'RDG.L03.07' }, shufPicks: true,
+  id: 'rd-r3-7', code: 'RDG.L03.07', game: { game: 'word-tower', skill: 'RDG.L03.07' }, shufPicks: true, alt: { 'First, they carry the stand out.': ['First, they carry out the stand.'] },
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the order of a story: first, next, finally.',
   builds: 'Level 3, Lesson 6: a word\'s meaning from the words around it',
@@ -70,12 +70,12 @@ GRU({
     P('What comes before they sit on the step?', '', ['Three boys run by.', 'Lots of boys come.', 'They eat a plum.'], 0, 'First the boys run by. Then they sit, sad.')
   ],
   L3: [
-    So('Sort them.', ['at the start', 'in the middle', 'at the end'], [['They carry the stand.', 0], ['They fill it with plums.', 0], ['Boys run by.', 1], ['They sit, sad.', 1], ['Lots of boys come.', 2], ['They eat a plum.', 2]], 'Start: <b>carry, fill</b>. Middle: <b>run by, sit, sad</b>. End: <b>lots of boys, eat</b>.'),
+    So('Sort them.', ['at the start', 'in the middle', 'at the end'], [['They carry the stand.', 0], ['They fill it with plums.', 0], ['Boys run by.', 1], ['They sit, sad.', 1], ['The stand is empty.', 2], ['They eat a plum.', 2]], 'Start: <b>carry, fill</b>. Middle: <b>run by, sit, sad</b>. End: <b>the stand is empty, eat</b>.'),
     T('The boys fill the stannd with plumz.', ['stannd', 'plumz'], 'Tap 2 words with a mistake.', '<b>stand</b> and <b>plums</b>.'),
     B('They fill the stand.', FS, '<b>Stand</b>: one n.', ['stannd'], { show: fixit('They fill the stannd.') }),
     P(SP, '', ['first', 'frist', 'furst'], 0, '<b>first</b>: f, i, r, s, t.'),
     P(SP, '', ['finally', 'finaly', 'fynally'], 0, '<b>finally</b>: two l\'s.'),
-    B('Next, they eat a plum.', FS, '<b>Next</b>: n, e, x, t.', ['Nekst'], { show: fixit('Nekst, they eat a plum.') })
+    B('Next, they fill the stand.', FS, '<b>Next</b>: n, e, x, t.', ['Nekst'], { show: fixit('Nekst, they fill the stand.') })
   ],
   big: { label: 'The order card', pic: '/pics/g1-snack-p8.webp', alt: 'Shmuli, Eli and the boys eat plums and rolls by the stand with Abba and Zeidy',
     lines: ['<b>Make an order card for The Snack Stand.</b>', 'Then fix the mistakes.'],
