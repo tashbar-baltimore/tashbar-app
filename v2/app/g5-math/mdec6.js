@@ -39,7 +39,7 @@
         opts: [ds(whole / 100), ds(whole / 10), ds(whole / 1000)], right: 0, n: ds(n), short: 'place ' + ds(a) + ' × ' + ds(b),
         why: 'One digit after each point: 1 + 1 = 2. <b>' + ds(n) + '</b>. Check: about ' + Math.round(a) + ' × ' + Math.round(b) + ' = ' + Math.round(a) * Math.round(b) + '.' }; },
     /* a decimal divided by a whole number: the point straight up */
-    divw: function () { var k = R(1, 2), q = dec(k === 1 ? 11 : 101, k === 1 ? 99 : 999, k), w = R(2, 9), a = fx(q * w);
+    divw: function () { var k, q, w, a; do { k = R(1, 2); q = dec(k === 1 ? 11 : 101, k === 1 ? 99 : 999, k); w = R(2, 9); a = fx(q * w); } while (Math.round(a * Math.pow(10, k)) % 10 === 0);
       return { kind: 'pad', n: q, max: 4, dec: true, say: 'Divide. Put the point straight up.', show: big(ds(a) + ' ÷ ' + w + ' = ?'), short: ds(a) + ' ÷ ' + w,
         why: 'Divide as if there is no point: ' + Math.round(a * Math.pow(10, k)) + ' ÷ ' + w + ' = ' + Math.round(q * Math.pow(10, k)) + '. The point goes straight up: <b>' + ds(q) + '</b>. Check: ' + ds(q) + ' × ' + w + ' = ' + ds(a) + '.' }; },
     /* an estimate first */

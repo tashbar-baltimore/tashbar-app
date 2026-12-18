@@ -357,7 +357,12 @@
      "/g5-math/eq6.html",
      "/g4-math/dec5.html",
      "/g4-math/adec5.html",
-     "/g4-math/neg5.html"
+     "/g4-math/neg5.html",
+     "/g5-math/ufr6.html",
+     "/g5-math/mfr6.html",
+     "/g5-math/dfr6.html",
+     "/g5-math/mdec6.html",
+     "/g5-math/vol6.html"
     ],
     "games": [
      {
