@@ -7,7 +7,7 @@
    doers squeezed into one); the actions are in story order and a wrong line never only moves them; no word-tile builds (a list of
    verbs can be built in more than one right order); plain present with a later cue is never a choice (MISTAKES 61).
    Two-right test: each pick has one right line; tap items name the verbs, and every target word is in the text once.
-   Who's right?: Chaim (we), Shmuli (L2), Naftali (check).
+   Who's right?: Chaim (we), Avi (L2), Naftali (check).
    Builds on: Lesson 37 (verbs that match). Engine: gr-unit.js. Story: The Missing Cupcake (g2-cup pages). Seat 3L2. */
 var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
@@ -57,7 +57,7 @@ GRU({
   L2: [
     P(J, S('Eli bent down. Eli looked.'), ['Eli bent down and looked.', 'Eli bent down and Eli looked.', 'Eli bent down looked.'], 0, '<b>Eli bent down and looked.</b>'),
     P(J, S('Abba filled the cups. Abba baked them. Abba frosted them.'), ['Abba filled the cups, baked them, and frosted them.', 'Abba filled the cups baked them and frosted them.', 'Abba filled the cups, Abba baked them, and frosted them.'], 0, 'Commas, and the doer once: <b>Abba filled the cups, baked them, and frosted them.</b>'),
-    W('How do you join them? Who\'s right?', S('Shmuli sat. Shmuli read. Shmuli smiled.'), ['Shmuli', 'Shmuli sat, read, and smiled.'], ['Avi', 'Shmuli sat, read, and smiles.'], 0, 'The verbs match: <b>Shmuli sat, read, and smiled.</b>', { c: ['Naftali', 'Shmuli sat read and smiled.'], pay: 'Shmuli is right!' }),
+    W('How do you join them? Who\'s right?', S('Shmuli sat. Shmuli read. Shmuli smiled.'), ['Avi', 'Shmuli sat, read, and smiled.'], ['Dovid', 'Shmuli sat, read, and smiles.'], 0, 'The verbs match: <b>Shmuli sat, read, and smiled.</b>', { c: ['Naftali', 'Shmuli sat read and smiled.'], pay: 'Avi is right!' }),
     P(J, S('Hop sat up. Hop licked his nose.'), ['Hop sat up and licked his nose.', 'Hop sat up and licks his nose.', 'Hop sat up, licked his nose.'], 0, '<b>Hop sat up and licked his nose.</b>'),
     P(J, S('Eli ran to the den. Eli asked Shmuli.'), ['Eli ran to the den and asked Shmuli.', 'Eli ran to the den and Eli asked Shmuli.', 'Eli ran to the den asked Shmuli.'], 0, 'Say Eli once: <b>Eli ran to the den and asked Shmuli.</b>'),
     P(J, S('Abba came in. Abba held a plate. Abba smiled.'), ['Abba came in, held a plate, and smiled.', 'Abba came in held a plate and smiled.', 'Abba came in, held a plate, and smiles.'], 0, '<b>Abba came in, held a plate, and smiled.</b>')
