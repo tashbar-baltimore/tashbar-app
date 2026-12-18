@@ -65,6 +65,7 @@
       why: '3, 4, 5, 6. Eli skipped 5. Avi said 3 two times.', pay: 'Dovid said every number!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Going back, the numbers get smaller.', true]; PV.ask(sc, back(10, 3), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which number goes between them?', true]; PV.ask(sc, gap(6), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* Hop's five hops: each one different */
   var BIG = [function () { var it = on(1, 3, 'Hop 1: from 1, count 3 hops.'); it.pay = 'Hop is on 4!'; return it; },
@@ -91,6 +92,7 @@
     G4.mixed(sc, [
       G1M.count(n, 'How many? Look fast.', 'It is <b>' + n + '</b>.'),
       I.g(),
+      I.n(),
       I.o()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });

@@ -1,0 +1,20 @@
+{
+ "batch": "K1M-A",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of it",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read all of v2/app/g0-math/look5.js and worked every maker by hand: three() gives 3 different numbers 1-5 with the right one first (shufPicks moves it); findN always has 3 cards of n (die, line, rows) and 3 of two other numbers; pickC keeps one shape for all three cards so only the count differs; the oops picks 'counted two times' when Eli says one more and 'missed' when one less, then the same card to count. G2ONLY g0-math/look5: Done at 1366 (3 stars) and 390 with misses (2 stars), 0 FAILS. audit.py: AIM FOR together 3 (aim 4+), AIM FOR mixed 3 (aim 4+), and the review.",
+ "lessons": {
+  "g0-math/look5": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 3, "practice": 4, "big": 4, "mistakes": 4, "mixed": 3, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": [
+    "Together 3 and mixed 3: three questions each, the audit aims for 4+. Add one more together item (e.g. a pickC with the rows shape) and one more mixed item.",
+    "The oops options are sentences ('He counted a dot two times.'). A K boy cannot read them: make sure each option is spoken when tapped or shown with a tiny picture (a dot with 2 marks, a dot left out).",
+    "Teach 1 says 'Three in a line' for the die 3, which is a slanted line; fine, or say 'Three in a slant'."
+   ]
+  }
+ },
+ "verdict": "PASS (0 wrong answers, no score below 3)"
+}

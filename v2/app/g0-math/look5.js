@@ -67,7 +67,7 @@
     var it = cnt(3, 'Warm-up! Count them. How many?'); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: see it fast', run: function (sc) {
     G4.worked(sc, 'Some numbers you <em>see</em> fast.', [PAIR(CARD(1, 'die', 120), '1'), PAIR(CARD(2, 'die', 120), '2'), PAIR(CARD(3, 'die', 120), '3')],
-      ['One dot. 1.', 'Two dots. 2.', 'Three in a line. 3.'], 'You know these shapes. You do not need to count.');
+      ['One dot. 1.', 'Two dots. 2.', 'Three, corner to corner. 3.'], 'You know these shapes. You do not need to count.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: 4 and 5', run: function (sc) {
     G4.worked(sc, 'Now <em>4</em> and <em>5</em>.', [PAIR(CARD(4, 'die', 120), '4'), PAIR(CARD(5, 'die', 120), '5'), PAIR(CARD(5, 'rows', 120), '5')],
@@ -85,6 +85,8 @@
       why: 'Two on top and one below. 2 and 1 is <b>3</b>. Avi counted one dot two times. Dovid saw only the top.', pay: 'Eli saw 2 and 1!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put one in each box.', true]; PV.ask(sc, put(5), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for small groups.', true];
+    var it = pickC(4); it.opts = [4, 3, 5].map(function (v) { return CARD(v, 'rows'); }); it.pay = '2 and 2!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* Zeidy's five baskets: each a different job */
   var BIG = [function () { var it = put(3, 'Basket 1: put 3 corn.'); it.pay = '3 corn!'; return it; },
@@ -110,6 +112,7 @@
     var a = R(2, 4);
     G4.mixed(sc, [
       cnt(R(3, 5), 'How many? Count them.'),
+      put(R(2, 4)),
       { kind: 'pad', n: a + 1, max: 1, say: 'What comes next?', show: BG(a + ', ?'), short: 'after ' + a, why: 'After ' + a + ' comes <b>' + (a + 1) + '</b>.' },
       I.c()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
