@@ -62,6 +62,12 @@ Rebbe look after it is live (kodesh).
 
 The middah: bikur cholim, visiting someone who is sick. Word bank: sick, bring, snack, bikur cholim.
 
+## Pictures (library search 2026-12-18)
+- The Nest: `chick-hatching-egg` (a chick coming out of an egg) fits the eggs; a nest with a mother bird is not in the library.
+- Ten Men, Eli's Red Hat, Gam Zu, Dovid Is Sick: nothing that shows the story; the Level 1 cast (Shmuli, Eli, Dov ...) has
+  story sets only for other stories (g1-barn, g1-cake, g1-ding, g1-hop ...). Waits on: a picture order per story (the cast in
+  the scene, no words in the picture) once the lessons are built; until then each lesson opens on the nearest library picture.
+
 ## Next
 - Questions and answer choices follow the same rule 11 (who, what, where; one-beat choices; 3 choices; Who's right? with 3 people).
 - Pictures: the library first (g1-* rows: g1-snow, g1-cake, g1-sukkah ...); the nest, the box of rings and the sick boy in bed may need an order.

@@ -450,7 +450,7 @@ var GC_GAMES = {};
         [210500, 201500, 21050, 250100], [64000, 640000, 60400, 64400], [99100, 100900, 91900, 109900], [123456, 132456, 12345, 123465], [50050, 55000, 500500, 50500],
         [87600, 86700, 870600, 80760], [400040, 404000, 40400, 440000]]; } },
     { id: 'M4', ch: 'c2', op: 'big', skill: P5D, name: 'Round big numbers', items: function () {
-      var o = []; [38650, 46825, 45500, 92718, 64381, 27049, 85500, 349620, 715280, 503999, 168450, 81962, 455000, 230705, 649999].forEach(function (n) { [3, 4, 5].forEach(function (p) { if (Math.pow(10, p) < n && Math.round(n / Math.pow(10, p)) * Math.pow(10, p) < 1000000) o.push([n, p]); }); }); return o; } },
+      var o = []; [38650, 46825, 45500, 92718, 64381, 27049, 85500, 349620, 715280, 503999, 168450, 81962, 455000, 230705, 649999].forEach(function (n) { [3, 4, 5].forEach(function (p) { if (Math.pow(10, p) < n && n % Math.pow(10, p) && Math.round(n / Math.pow(10, p)) * Math.pow(10, p) < 1000000) o.push([n, p]); }); }); return o; } },
     { id: 'M5', ch: 'c2', op: 'big', skill: AD5, name: 'Add in columns past 9,999', items: function () {
       var o = []; range(10475, 68990, 4183).forEach(function (a) { range(2648, 38597, 3317).forEach(function (b) { if (a + b < 100000 && carries(a, b) >= 2) o.push([a, b]); }); }); return o; } },
     { id: 'M6', ch: 'c2', op: 'big', skill: SB5, name: 'Take away in columns past 9,999', items: function () {
@@ -479,7 +479,7 @@ var GC_GAMES = {};
   var M6 = 'MATH.OPS.L06.01', D6A = 'MATH.OPS.L06.06', D6B = 'MATH.OPS.L06.02';
   var L = [
     { id: 'N1', ch: 'c2', op: 'big', skill: M6, name: 'Multiply in two rows', items: function () {
-      var o = []; [24, 46, 78, 125, 346, 208, 517, 693, 1234, 2075, 3608].forEach(function (a) { [12, 23, 36, 45, 58, 64, 87, 30].forEach(function (b) { if (a * b < 1000000) o.push([a, b]); }); }); return o; } },
+      var o = []; [24, 46, 78, 125, 346, 208, 517, 693, 1234, 2075, 3608].forEach(function (a) { [12, 23, 36, 45, 58, 64, 87, 31].forEach(function (b) { if (a * b < 1000000) o.push([a, b]); }); }); return o; } },
     { id: 'V5', ch: 'c2', op: 'div', skill: D6A, name: 'Divide by a 2-digit number', items: function () {
       var o = []; [14, 17, 19, 21, 23, 28, 32, 37, 41, 46, 52, 58, 63, 67, 72, 78, 84, 89].forEach(function (b) { for (var q = 2; q <= 9; q++) o.push([b * q + (q * 7 + b) % b, b]); }); return o; } },
     { id: 'V6', ch: 'c2', op: 'div', skill: D6B, name: 'Long division by a 2-digit number', items: function () {

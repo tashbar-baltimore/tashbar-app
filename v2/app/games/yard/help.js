@@ -141,7 +141,7 @@
       for (var k = 0; k < md.length; k++) { var t = md[k] * mb + c; steps.push(md[k] + N + '×' + N + mb + (c ? N + '+' + N + c : '') + N + '=' + N + t); if (fc < 0 && t >= 10 && k < md.length - 1) fc = k; c = Math.floor(t / 10); }
       var wc = wrongCol(it, a); k = wc >= 0 ? Math.min(wc, md.length - 1) : Math.max(0, fc);
       return PLC[k] + ': ' + steps[k] + '. ' + fmt(a) + '.'; }
-    if (lv === 'Q9' || lv === 'N1') { var o1 = Number(d[1]) % 10; return 'Row 1: ' + fmt(d[0] * o1) + '. Row 2: ' + fmt(d[0] * (d[1] - o1)) + '. Add: ' + fmt(a) + '.'; }
+    if (lv === 'Q9' || lv === 'N1') { var o1 = Number(d[1]) % 10, t1 = d[1] - o1; return '×' + N + o1 + ': ' + fmt(d[0] * o1) + '. ×' + N + t1 + ': ' + fmt(d[0] * t1) + '. Add: ' + fmt(a) + '.'; }   /* the two rows with what was multiplied (YARD-CS7 note) */
     if (lv === 'Q6') { var k6 = d[0], x6 = d[1], y6 = d[2], z6 = d[3];
       return k6 === 0 ? E(x6, '×', y6, x6 * y6) + ', then +' + N + z6 + N + '=' + N + a + '.' : k6 === 1 ? E(x6, '×', y6, x6 * y6) + ', then −' + N + z6 + N + '=' + N + a + '.'
         : k6 === 2 ? E(x6, '+', y6, x6 + y6) + ', then ÷' + N + z6 + N + '=' + N + a + '.' : E(y6, '×', z6, y6 * z6) + '. ' + E(x6, '−', y6 * z6, a) + '.'; }
@@ -157,7 +157,7 @@
       if (lv === 'V5') { var B5 = Math.round(db / 10) * 10, g5 = Math.min(9, Math.max(1, Math.floor(dv / B5)));
         return g5 !== dq ? E(db, '×', g5, db * g5) + ': too ' + (g5 > dq ? 'big' : 'small') + '. ' + ans + '.' : db + ' is about ' + B5 + ': try ' + dq + '. ' + ans + '.'; }
       if (lv === 'V6' && /\d0\d|\d0$/.test(String(dq)) && dq % 10 !== 0) { var ds = String(dv), cur = 0, st = false;
-        for (var i6 = 0; i6 < ds.length; i6++) { cur = cur * 10 + Number(ds[i6]); if (!st && cur < db) continue; if (st && cur < db) return cur + N + '÷' + N + db + ': none, write 0. ' + ans + '.'; st = true; cur %= db; } }
+        for (var i6 = 0; i6 < ds.length; i6++) { cur = cur * 10 + Number(ds[i6]); if (!st && cur < db) continue; if (st && cur < db) return cur + N + '÷' + N + db + ': none, write 0. Answer: ' + ans + '.'; st = true; cur %= db; } }
       return dq + N + '×' + N + db + (dr ? N + '+' + N + dr : '') + N + '=' + N + fmt(dv) + ': ' + ans + '.'; }
     if (/^(X2|X3|Z1|M7|G1)$/.test(lv)) return short5(lv, d, a);
     if (lv === 'M2') { if (d[0] === 0) { var kk = d[3] - d[2]; return ['One place', 'Two places', 'Three places'][kk - 1] + ' left: ' + fmt(a) + ' times as much.'; } return null; }
