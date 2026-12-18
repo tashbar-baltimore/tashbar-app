@@ -1,0 +1,8 @@
+{"batch": "GRAM-G6-G-FIX4", "reviewer": "3G2 (session_01GJ5WbANDdunfbkDMmUTCmA), built none of g6-35", "date": "2026-12-18", "kind": "re_review",
+ "how": "Read alt in v2/app/grammar/g6-35.js lines 26-33 against both points of reviews/grammar-g6-g-fix3-3g.json; tried every order of the L2 and L3 build tiles by hand (with the small-letter decoys); node docs/v2-all/program/tworight.js grammar/g6-35: 15 builds, 0 fails.",
+ "lessons": {"grammar/g6-35": {"verdict": "Pass",
+  "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+  "wrong_answers": [],
+  "notes": ["L2: 'In Egypt lived Pharaoh.' and 'In Egypt Pharaoh lived.' are in alt; every other order of the tiles is not English.",
+            "L3: 'In Baltimore lives Rabbi Gold.' and 'In Baltimore Rabbi Gold lives.' are in alt; no other order is English.",
+            "The extra inverted alts ('All winter fell the snow.', 'On Monday left the bus to Lakewood.') only accept more; they cannot mark a boy wrong. Fine."]}}}

@@ -25,7 +25,7 @@ var CH = [
 ];
 var t1 = 'The street is white, and the trees are bare. He pulls on his boots and his warm hat.',
   t2 = 'His lip shakes. He holds a new backpack tight.',
-  t3 = 'Shaya\'s face lights up. He sits next to Binyamin.';
+  t3 = 'Shaya\'s face lights up. He sits with Binyamin.';
 GRU({
   id: 'rd-r4-4', code: 'RDG.L04.04', game: { game: 'word-tower', skill: 'RDG.L04.04' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
@@ -48,7 +48,7 @@ GRU({
       steps: [['Clue: <b>his lip shakes</b>. You know: a shaking lip often means scared.', ix(t2, 'His lip shakes'), 'hA'], ['Another clue: he holds tight. <b>He is scared.</b>', ix(t2, 'He holds a new backpack tight'), 'hD']],
       end: 'Clues plus what you know make an inference.' },
     { label: 'check it', title: 'Check your guess', text: t3,
-      steps: [['Guess: Shaya is <b>happy</b>.', ix(t3, 'Shaya\'s face lights up'), 'hA'], ['Check: does <b>he sits next to Binyamin</b> fit? Yes!', ix(t3, 'He sits next to Binyamin'), 'hD']],
+      steps: [['Guess: Shaya is <b>happy</b>.', ix(t3, 'Shaya\'s face lights up'), 'hA'], ['Check the next clue: <b>he sits with Binyamin</b>. It fits!', ix(t3, 'He sits with Binyamin'), 'hD']],
       end: 'Check your guess: every clue must fit.' }
   ],
   we: [
@@ -71,7 +71,7 @@ GRU({
     P('Why do the boys stamp their feet?', CH[1], ['Their feet are cold.', 'They want to make music.', 'Their shoes are too big.'], 0, 'It is snowy: <b>their feet are cold</b>.'),
     P('Is this Shaya\'s first day?', CH[3], ['Yes. He nods.', 'No. He knows everyone.', 'No. He rides this bus every day.'], 0, 'Binyamin asks, and <b>the boy nods</b>.'),
     P('Why does Shaya hold his backpack tight?', CH[2], ['He is scared and new.', 'He wants to throw it.', 'It is full of snow.'], 0, 'Alone, lip shaking: <b>he is scared and new</b>.'),
-    W(RT, CH[4] + ' How does Shaya feel now?', ['Naftali', 'Happy. His face lights up.'], ['Tzvi Hirsch', 'Scared. He is still alone.'], 0, 'Naftali uses the clue: <b>his face lights up</b>.', { c: ['Avi', 'Angry. Binyamin talks to him.'], pay: 'Naftali used the clue!' }),
+    W(RT, CH[4] + ' How does Shaya feel now?', ['Naftali', 'Happy. His face lights up.'], ['Tzvi Hirsch', 'Scared. He is still alone.'], 0, 'Naftali uses the clue: <b>his face lights up</b>.', { c: ['Avrumi', 'Angry. Binyamin talks to him.'], pay: 'Naftali used the clue!' }),
     P('How long did the boys wait?', CH[5], ['a long time', 'no time at all', 'one second'], 0, '<b>At last</b> the bus comes: a long time.'),
     P('Why did Shaya talk about Binyamin?', CH[6], ['Binyamin was kind to him.', 'Binyamin was his brother.', 'Binyamin was mean to him.'], 0, 'Binyamin sat with him: <b>he was kind</b>.')
   ],
@@ -106,7 +106,7 @@ GRU({
   check: [
     P('What is the weather like?', CH[0], ['cold and snowy', 'hot and dry', 'warm and sunny'], 0, 'A white street, a warm hat: <b>cold and snowy</b>.'),
     P('How does Shaya feel at the stop?', CH[2], ['scared', 'glad', 'angry'], 0, 'His lip shakes: <b>scared</b>.'),
-    W(RT, CH[6] + ' How does Shaya feel about Binyamin?', ['Yehuda', 'He likes him. He talked about him all night.'], ['Avi', 'He is scared of him.'], 0, 'Yehuda uses the clue: <b>talked about Binyamin all night</b>.', { c: ['Dovid', 'He does not know him at all.'] }),
+    W(RT, CH[6] + ' How does Shaya feel about Binyamin?', ['Yehuda', 'He likes him. He talked about him all night.'], ['Chaim', 'He is scared of him.'], 0, 'Yehuda uses the clue: <b>talked about Binyamin all night</b>.', { c: ['Dovid', 'He does not know him at all.'] }),
     P(WF, '<b>We waited ___ an hour.</b>', ['for', 'four', 'fur'], 0, 'How long: <b>for</b> an hour.'),
     P('What is an inference?', '', ['what the clues show', 'the name of the story', 'the last word'], 0, '<b>What the clues show.</b>'),
     P('Why did the boys cheer?', CH[5], ['The bus came at last.', 'School was closed.', 'They won a game.'], 0, '<b>At last the bus comes.</b>'),
