@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-pita-p5.webp', alt: 'Eli holds up a purple fig while Pita the donkey looks up and Zeidy laughs',
     cover: '/pics/g1-pita2-p6.webp', coverAlt: 'Eli reaches up to pick a ripe fig from a tree as Zeidy smiles',
     end: '/pics/g1-pita2-p8.webp', endAlt: 'Zeidy, Shmuli and Eli laugh at Pita, who is happily eating a fig',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var red = function (d) { return '<span style="color:#e0452b">' + d + '</span>'; }, blue = function (d) { return '<span style="color:#2c6aad">' + d + '</span>'; };
   var two = function () { var t = R(1, 9), o = R(1, 9); if (o === t) o = o === 9 ? 1 : o + 1; return [t, o]; };
   var tWhy = function (t, o) { return t + ' tens and ' + o + ' ones make <b>' + (t * 10 + o) + '</b>.'; };
@@ -63,8 +63,8 @@
     var it = build(25, 'Make <em>25</em> with trays and figs.'); it.pay = '2 tens and 5 ones!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Tens come first.', true];
     PV.ask(sc, { kind: 'who', say: 'How many figs? Who\'s right?', show: TR(4, 6),
-      opts: [{ name: 'Dovid', say: '64', pic: PIC.dovid }, { name: 'Eli', say: '46', pic: PIC.eli }], right: 1,
-      why: '4 trays are 4 tens. 6 figs are 6 ones: <b>46</b>. Dovid turned it around.', pay: 'Eli put the tens first!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '64', pic: PIC.dovid }, { name: 'Eli', say: '46', pic: PIC.eli }, { name: 'Avi', say: '10', pic: PIC.avi }], right: 1,
+      why: '4 trays are 4 tens. 6 figs are 6 ones: <b>46</b>. Dovid turned it around. Avi added 4 and 6.', pay: 'Eli put the tens first!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tens digit, then ones digit.', true];
     PV.ask(sc, { kind: 'pad', n: 53, max: 2, say: 'Write the number.', show: BG('5 tens and 3 ones = ?'), short: '5t 3o', why: tWhy(5, 3) }, 'learn', PV.go); } });

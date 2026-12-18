@@ -3,7 +3,7 @@
    Story: two orders go in one van. Zeidy adds them. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, P = PV.pick, H = PV.hto;
-  var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var pair = function (trade) { for (;;) { var a = R(12, 68), b = R(11, 89 - a); if (b < 11) continue; var t = (a % 10) + (b % 10) >= 10; if (t === trade && a + b <= 99) return [a, b]; } };
   var why = function (a, b) { var o = a % 10 + b % 10, t = Math.floor(a / 10) + Math.floor(b / 10), s = a + b;
     return 'Tens: ' + Math.floor(a / 10) + ' + ' + Math.floor(b / 10) + ' = ' + t + '. Ones: ' + a % 10 + ' + ' + b % 10 + ' = ' + o + '.' + (o >= 10 ? ' Trade 10 ones for a tray.' : '') + ' <b>' + s + '</b>.'; };
@@ -67,8 +67,8 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['12 ones make 1 ten and 2 ones.', true];
     PV.ask(sc, { kind: 'who', say: '<em>47 + 35</em>. Who\'s right?', show: expr(47, 35),
-      opts: [{ name: 'Dovid', say: '712', pic: PIC.dovid }, { name: 'Avi', say: '82', pic: PIC.avi }], right: 1,
-      why: 'Dovid wrote 7 tens and 12 ones side by side. Trade 10 ones for a ten: <b>82</b>.', pay: 'Avi traded the 12 ones: 82.' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '82', pic: PIC.avi }, { name: 'Dovid', say: '712', pic: PIC.dovid }, { name: 'Eli', say: '72', pic: PIC.eli }], right: 0,
+      why: 'Dovid wrote 7 tens and 12 ones side by side. Trade 10 ones for a ten: <b>82</b>. Eli forgot the traded ten.', pay: 'Avi traded the 12 ones: 82.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the trays. Then add the ones.', true];
     var it = I.chart([29, 14], true); it.say = 'Count the trays, then the ones.'; PV.ask(sc, it, 'learn', PV.go);

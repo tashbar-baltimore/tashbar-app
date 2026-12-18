@@ -3,7 +3,7 @@
    Story: pairs of socks, then learning partners in the beis medrash. Counters are drawn as the math model; scenes come from the library. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-ops0404-today.webp', bm: '/pics/core-math-ops0406-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-math-ops0404-today.webp', bm: '/pics/core-math-ops0406-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var OE = function (n) { return n % 2 ? 'odd' : 'even'; };
   var I = {
     pairs: function (lo, hi) { var n = R(lo, hi); return { kind: 'pairs', n: n, ansText: OE(n), say: 'Tap two at a time to make <em>pairs</em>.', short: 'pair up ' + n,
@@ -59,8 +59,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap two. Then tap two more.', false]; var it = I.pairs(9, 9); it.say = 'Pair them with me. Odd or even?'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at the ones digit.', true];
     PV.ask(sc, { kind: 'who', say: 'Is 10 odd or even? Who\'s right?', show: '<div class="num" style="text-align:center">1<span style="color:#e0452b">0</span></div>',
-      opts: [{ name: 'Chaim', say: 'Odd, because 1 is odd', pic: PIC.chaim }, { name: 'Avi', say: 'Even, look at the 0', pic: PIC.avi }], right: 1,
-      why: 'Look at the ones, not the tens. 0 is even.', pay: 'Avi looked at the ones!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: 'Even, look at the 0', pic: PIC.avi }, { name: 'Chaim', say: 'Odd, because 1 is odd', pic: PIC.chaim }, { name: 'Eli', say: 'Not odd or even: 2 digits', pic: PIC.eli }], right: 0,
+      why: 'Look at the ones, not the tens. 0 is even. Every number is odd or even.', pay: 'Avi looked at the ones!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count one row.', true]; PV.ask(sc, I.double(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.digit(), 'learn', PV.go); } });

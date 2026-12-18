@@ -9,7 +9,7 @@
   var PIC = { scene: '/pics/g1-harvest-market-bg.webp', alt: 'An autumn harvest market in a field: striped stalls with crates of apples and pumpkins, hay bales and a wooden cart',
     cover: '/pics/g1-market-square-bg.webp', coverAlt: 'A sunny stone market square with fruit stalls of apples, oranges and grapes under striped awnings',
     end: '/pics/farmers-market-vegetable-stand.webp', endAlt: 'Fresh garlic, beets, carrots and other vegetables in wooden crates at a farmers market stand',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var FRUIT = ['apples', 'pears', 'plums', 'peaches'], NM = ['Shmuli', 'Eli', 'Dov', 'Avi', 'Yossi', 'Moshe'];
   var f = function () { return FRUIT[R(0, 3)]; }, nm = function () { return NM[R(0, 5)]; };
   /* four kinds of story: put together, take away, how many more, how many came */
@@ -68,8 +68,8 @@
       whyOp: 'Some go away. "Left" means take away: −.', why: '14 − 5 = <b>9</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['"How many more" compares.', true];
     PV.ask(sc, { kind: 'who', say: 'How many more does Eli have?', show: BG('Eli 12. Dov 8.') + FR(12, 0) + FR(8, 0),
-      opts: [{ name: 'Dovid', say: '12 + 8 = 20.', pic: PIC.dovid }, { name: 'Eli', say: '12 − 8 = 4.', pic: PIC.eli }], right: 1,
-      why: 'How many more compares. Match them up: Eli has <b>4</b> extra. Adding makes 20, which nobody has.', pay: 'Eli has 4 more!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: 'It is 8.', pic: PIC.avi }, { name: 'Dovid', say: '12 + 8 = 20.', pic: PIC.dovid }, { name: 'Eli', say: '12 − 8 = 4.', pic: PIC.eli }], right: 2,
+      why: 'How many more compares. Match them up: Eli has <b>4</b> extra. Adding makes 20, which nobody has. Avi read the number for Dov.', pay: 'Eli has 4 more!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['We know the whole: 16.', true];
     PV.ask(sc, { kind: 'story', say: 'Find the clue words. Then solve.', lines: ['The crate has 9 pears.', 'Zeidy puts in some more.', 'Now it has 16. How many did he <b>put in</b>?'], op: '-', alt: '+', altEq: '9 + ? = 16', a: 16, b: 9, n: 7,

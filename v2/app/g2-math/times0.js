@@ -4,7 +4,7 @@
    `count` (nickels and dimes), `arr` (build the rows). Big moment: five trays for the kiddush, each built as rows. Part two: The Sky Bridges, level E1. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-ops0402-today.webp', alt: 'Four boys at a table with plates that each hold the same number of cookies', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-ops0402-today.webp', alt: 'Four boys at a table with plates that each hold the same number of cookies', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var big = function (t) { return '<div class="num" style="text-align:center">' + t + '</div>'; };
   var rep = function (c, k) { var a = []; for (var i = 0; i < k; i++) a.push(c); return a; };
   /* k plates with g on each (one plate can be off by one, to ask if they are equal) */
@@ -74,8 +74,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by 2s.', false]; var it = I.plates(5, 2); it.pay = '5 × 2 = 10!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at each plate.', true];
     PV.ask(sc, { kind: 'who', say: 'Are these groups equal? Who\'s right?', show: plates(3, 4, 2),
-      opts: [{ name: 'Chaim', say: 'Yes, there are 3 plates', pic: PIC.chaim }, { name: 'Avi', say: 'No, one plate has 3', pic: PIC.avi }], right: 1,
-      why: 'Equal groups have the same on each. One plate has 3: <b>not equal</b>.', pay: 'Avi looked at each plate!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: 'No, one plate has 3', pic: PIC.avi }, { name: 'Chaim', say: 'Yes, there are 3 plates', pic: PIC.chaim }, { name: 'Eli', say: 'Yes, they all have food', pic: PIC.eli }], right: 0,
+      why: 'Equal groups have the same on each. One plate has 3: <b>not equal</b>. Food on each is not the same as equal.', pay: 'Avi looked at each plate!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by 5s as you tap.', true]; var it = I.rows(4, 5); it.pay = '4 × 5 = 20!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by 10s.', true]; var it = I.dimes(6); it.pay = '60¢!'; PV.ask(sc, it, 'learn', PV.go); } });

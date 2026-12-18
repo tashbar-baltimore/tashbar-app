@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-sukkah-p1.webp', alt: 'Shmuli and Eli hold up a long green and red paper chain at a kitchen table',
     cover: '/pics/g1-sukkah-p2.webp', coverAlt: 'Shmuli hangs the paper chain across the sukkah while Eli holds the other end',
     end: '/pics/g1-sukkah-p7.webp', endAlt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var teenWhy = function (n) { return n === 20 ? 'Two full frames: 10 and 10 make <b>20</b>.' : 'A full frame is 10. Count on: 10 and ' + (n - 10) + ' more make <b>' + n + '</b>.'; };
   var I = {
     cnt: function () { var n = R(11, 20); return G1M.count(n, 'How many links? Count them.', teenWhy(n)); },
@@ -60,8 +60,8 @@
     var it = A(10, 4, 'Put 4 more links. How many?', teenWhy(14)); it.cue = '10 and 4 more'; it.pay = '14!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Do not forget the full frame.', true];
     PV.ask(sc, { kind: 'who', say: 'How many links? Who\'s right?', show: FR(10, 6),
-      opts: [{ name: 'Eli', say: '16', pic: PIC.eli }, { name: 'Dovid', say: '6', pic: PIC.dovid }], right: 0,
-      why: 'A full frame is 10, and 6 more: <b>16</b>. Dovid counted only the blue.', pay: 'Eli counted them all!' }, 'learn', PV.go);
+      opts: [{ name: 'Eli', say: '16', pic: PIC.eli }, { name: 'Avi', say: '15', pic: PIC.avi }, { name: 'Dovid', say: '6', pic: PIC.dovid }], right: 0,
+      why: 'A full frame is 10, and 6 more: <b>16</b>. Dovid counted only the blue. Avi missed one.', pay: 'Eli counted them all!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up one.', true];
     PV.ask(sc, { kind: 'pad', n: 18, max: 2, say: 'What comes right after 17?', show: BG('16, 17, ?'), short: 'after 17', why: '16, 17, <b>18</b>.' }, 'learn', PV.go); } });

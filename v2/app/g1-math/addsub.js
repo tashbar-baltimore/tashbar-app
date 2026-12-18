@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-barn-p3.webp', alt: 'Shmuli, Eli and Abba laugh and eat corn on the cob at a table',
     cover: '/pics/g1-barn-cover.webp', coverAlt: 'Shmuli, Eli, Abba and Zeidy peek over a fence at a red barn and a long table',
     end: '/pics/g1-barn-p8.webp', endAlt: 'Shmuli, Eli and Zeidy laugh together in the barn beside the mother goat',
-    dovid: '/pics/core-f-cast-dovid.webp', shmuli: '/pics/core-f-cast-shmuli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', shmuli: '/pics/core-f-cast-shmuli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var take = function () { var a = R(3, 10); return T(a, R(1, a - 1)); };
   /* the sign decides: he must read it (the line does not say put or take) */
   var mix = function () { var a = R(2, 9), add = R(0, 1), b = add ? R(1, 10 - a) : R(1, a), it = add ? A(a, b) : T(a, b);
@@ -60,8 +60,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap 2 to take them away.', false]; var it = T(7, 2); it.pay = '5!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at the sign.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 9 − 4? Who\'s right?', show: FR(9, 0, { x: 4 }) + BG('9 − 4'),
-      opts: [{ name: 'Dovid', say: '13', pic: PIC.dovid }, { name: 'Shmuli', say: '5', pic: PIC.shmuli }], right: 1,
-      why: '− means take away. 9 take away 4 leaves <b>5</b>. Dovid added.', pay: 'Shmuli read the sign!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '4', pic: PIC.avi }, { name: 'Dovid', say: '13', pic: PIC.dovid }, { name: 'Shmuli', say: '5', pic: PIC.shmuli }], right: 2,
+      why: '− means take away. 9 take away 4 leaves <b>5</b>. Dovid added. Avi did not take away. He just read the 4.', pay: 'Shmuli read the sign!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the ones not crossed out.', true];
     PV.ask(sc, { kind: 'pad', n: 6, max: 2, say: 'How many are left?', show: FR(10, 0, { x: 4 }) + BG('10 − 4 = ?'), short: '10 − 4', why: '10 take away 4 leaves <b>6</b>.' }, 'learn', PV.go); } });

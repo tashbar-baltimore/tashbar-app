@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-art-studio-bg.webp', alt: 'A sunny art studio with big arched windows, an easel, paint jars, and shelves of jugs, bowls and wooden blocks',
     cover: '/pics/core-f-cast-zaidy.webp', coverAlt: 'Zeidy, a smiling grandfather with a white beard, black hat and apron',
     end: '/pics/g1-snack-p7.webp', endAlt: 'A crowd of laughing boys pet Hop and share plums and challah at the stand while Abba, Zeidy and Pita laugh along',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   /* positions in % of the box (4:3) */
   var LINE = function (n) { var p = [], rows = n > 10 ? 2 : 1, per = Math.ceil(n / rows); for (var i = 0; i < n; i++) { var r = Math.floor(i / per), c = i % per; p.push([8 + c * (84 / Math.max(per - 1, 1)), rows === 1 ? 50 : 32 + r * 36]); } return p; };
   var RING = function (n) { var p = []; for (var i = 0; i < n; i++) { var a = i / n * 2 * Math.PI - Math.PI / 2; p.push([50 + 36 * Math.cos(a), 50 + 38 * Math.sin(a)]); } return p; };
@@ -57,8 +57,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at one end.', false]; PV.ask(sc, count('line', 9), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Stop where you started.', true];
     PV.ask(sc, { kind: 'who', say: 'How many beads in the ring? Who\'s right?', show: MINI(RING(10)),
-      opts: [{ name: 'Dovid', say: 'There are 10.', pic: PIC.dovid }, { name: 'Eli', say: 'There are 11.', pic: PIC.eli }], right: 0,
-      why: 'Go around once and stop at the start: <b>10</b>. Eli counted the first bead two times.', pay: 'Dovid stopped at the start!' }, 'learn', PV.go);
+      opts: [{ name: 'Eli', say: 'There are 11.', pic: PIC.eli }, { name: 'Avi', say: 'There are 10.', pic: PIC.avi }, { name: 'Dovid', say: 'There are 9.', pic: PIC.dovid }], right: 1,
+      why: 'Go around once and stop at the start: <b>10</b>. Eli counted the first bead two times. Dovid missed the last bead.', pay: 'Avi stopped at the start!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Pick a start. Go around once.', true]; PV.ask(sc, count('ring', 11), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap each one. It turns gray.', true]; PV.ask(sc, count('scat', 13), 'learn', PV.go); } });

@@ -3,7 +3,7 @@
    Story: fair shares at the Melava Malka. Shapes are drawn as the math model; scenes come from the library. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, FN = PV.FN;
-  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var SH = function () { return PV.pick(['rect', 'circle']); }, OF = { rect: 'tray of kugel', circle: 'round cake' };
   var I = {
     shade: function (n, shape) { shape = shape || SH(); return { kind: 'shade', shape: shape, n: n, k: 1, ansText: 'one ' + FN[n][0], say: 'Shade <em>one ' + FN[n][0] + '</em>.', short: 'one ' + FN[n][0] + ' of a ' + OF[shape], why: n + ' equal parts: each is one ' + FN[n][0] + '. Shade <b>1 part</b>.' }; },
@@ -19,7 +19,7 @@
     { name: 'Level 2: thirds', n: 4, gen: function (k) { return [function () { return I.shade(3); }, function () { return I.equal(3); }, function () { return I.name(3); }, function () { return I.whole(3); }][k](); } },
     { name: 'Level 3: mixed', n: 4, gen: function (k) { return [function () { return I.shade(R(2, 4), 'rect'); }, I.bigger, function () { return I.whole(R(2, 4)); }, function () { return I.equal(R(2, 4)); }][k](); } }
   ];
-  var checkSet = function () { return [I.shade(R(2, 4)), I.name(R(2, 4)), I.equal(R(3, 4)), I.whole(R(2, 4)), I.bigger(), I.shade(R(2, 4), 'rect')]; };
+  var checkSet = function () { return [I.equal(R(3, 4)), I.shade(R(2, 4)), I.name(R(2, 4)), I.whole(R(2, 4)), I.bigger(), I.shade(R(2, 4), 'rect')]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Fair shares', run: function (sc) {
@@ -60,8 +60,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the parts: 4. Tap just one.', false]; var it = I.shade(4, 'rect'); it.say = '4 boys share the kugel. Shade one share.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Are both parts the same size?', true];
     PV.ask(sc, { kind: 'who', say: 'Is this cake cut in halves?', show: '<div class="partshow">' + PV.part('circle', 2, { unequal: true }) + '</div>',
-      opts: [{ name: 'Chaim', say: 'Yes, 2 parts', pic: PIC.chaim }, { name: 'Avi', say: 'No, not equal', pic: PIC.avi }], right: 1,
-      why: 'Halves must be equal. One part is bigger. Not halves!', pay: 'Avi checked: not equal.' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: 'No, not equal', pic: PIC.avi }, { name: 'Chaim', say: 'Yes, 2 parts', pic: PIC.chaim }, { name: 'Eli', say: 'Yes, it is a circle', pic: PIC.eli }], right: 0,
+      why: 'Halves must be equal. One part is bigger. Not halves! A circle can be cut in parts that are not equal.', pay: 'Avi checked: not equal.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the parts first.', true]; var it = I.name(3, 'circle'); it.say = 'Count the parts. Then name it.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.equal(3), 'learn', PV.go); } });

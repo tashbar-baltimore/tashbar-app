@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-tooth-p2.webp', alt: 'Shmuli, smiling with his eyes shut, bites a slice of toast with jam while Eli watches with his chin on his hands and Hop hides',
     cover: '/pics/g1-cast-hop.webp', coverAlt: 'Hop, a small round white bunny with one floppy brown ear',
     end: '/pics/g1-tooth-p6.webp', endAlt: 'Eli lifts the lid of the jam jar and peers in while Shmuli gently checks Hop, who lies on a cloth on the table',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var WORDS = ['above', 'below', 'beside', 'between'];
   /* a 3 x 3 shelf: cells {i: 'r'|'b'}; i = row * 3 + col */
   var GRID = function (cells) { var h = '';
@@ -62,8 +62,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is blue up or down?', false]; PV.ask(sc, where('above'), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Is it the same shelf?', true];
     PV.ask(sc, { kind: 'who', say: 'Where is blue? Who\'s right?', show: GRID({ 4: 'r', 5: 'b' }),
-      opts: [{ name: 'Dovid', say: 'Beside red.', pic: PIC.dovid }, { name: 'Eli', say: 'Above red.', pic: PIC.eli }], right: 0,
-      why: 'Same shelf, next to red: <b>beside</b>. Above would be one shelf up.', pay: 'Dovid looked at the shelf!' }, 'learn', PV.go);
+      opts: [{ name: 'Eli', say: 'Above red.', pic: PIC.eli }, { name: 'Avi', say: 'Under red.', pic: PIC.avi }, { name: 'Dovid', say: 'Beside red.', pic: PIC.dovid }], right: 2,
+      why: 'Same shelf, next to red: <b>beside</b>. Above would be one shelf up. Under would be one shelf down.', pay: 'Dovid looked at the shelf!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Red on both sides?', true]; PV.ask(sc, where('between'), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Below is down.', true]; PV.ask(sc, shuf3(show('below')), 'learn', PV.go); } });

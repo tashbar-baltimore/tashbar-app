@@ -9,7 +9,7 @@
   var PIC = { scene: '/pics/g1-pita-p1.webp', alt: 'Pita the donkey sits in a mud puddle by the red barn, looking pleased, while Hop hides in a flower pot',
     cover: '/pics/g1-pita-p6.webp', coverAlt: 'Pita leaps out of the mud toward Eli and his fig, splashing mud on a surprised Shmuli',
     end: '/pics/g1-pita-p8.webp', endAlt: 'Pita eats the fig while Shmuli, covered in mud, laughs with Eli and Zeidy and Hop sits on his shoulder',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var why = function (n, t) { var a = Math.floor(n / 10), o = n % 10;
     return a + ' tens take away ' + t + ' tens leaves ' + (a - t) + ' tens. The ' + o + ' ones stay: <b>' + (n - t * 10) + '</b>.'; };
   var eq = function (n, t) { return n + ' − ' + t * 10; };
@@ -65,8 +65,8 @@
     var it = chart(83, 3); it.pay = '53!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Take away tens. The ones stay.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 67 − 30? Who\'s right?', show: BG('67 − 30 = ?'),
-      opts: [{ name: 'Dovid', say: 'It is 64.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 37.', pic: PIC.eli }], right: 1,
-      why: '6 tens take away 3 tens leaves 3 tens. The 7 stays: <b>37</b>. 64 takes away 3 ones.', pay: 'Eli took away tens!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: 'It is 97.', pic: PIC.avi }, { name: 'Dovid', say: 'It is 64.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 37.', pic: PIC.eli }], right: 2,
+      why: '6 tens take away 3 tens leaves 3 tens. The 7 stays: <b>37</b>. 64 takes away 3 ones. Avi added the tens.', pay: 'Eli took away tens!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['9 − 4 = 5. So 5 tens.', true]; PV.ask(sc, pad(90, 4), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['4 tens − 2 tens. Keep the 8.', true]; PV.ask(sc, pad(48, 2), 'learn', PV.go); } });

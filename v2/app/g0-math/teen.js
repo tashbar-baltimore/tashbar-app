@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-hop-p2.webp', alt: 'Shmuli laughs while Hop the bunny bounces in three joyful hops across the bakery floor',
     cover: '/pics/g1-hop-p8.webp', coverAlt: 'Abba holds his hat upside down with Hop the bunny inside it while Shmuli and Dov laugh',
     end: '/pics/g1-hop-p7.webp', endAlt: 'Shmuli sits on a stool next to Abba, who looks up at his hat floating in the air',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var why = function (n) { return '10 and ' + (n - 10) + ' more make <b>' + n + '</b>.'; };
   var cnt = function (n, say) { var it = G1M.count(n, say || 'How many? Count them.', why(n)); it.cells = 20; return it; };
   var put = function (k, say) { var it = G1M.add(10, k, say || 'Put ' + k + ' more. How many?', why(10 + k)); it.cells = 20; return it; };
@@ -29,7 +29,7 @@
     { name: 'Level 2: find the number', n: 3, gen: function (k) { return [I.k, I.f, I.p][k](); } },
     { name: 'Level 3: 10 and some more', n: 3, gen: function (k) { return [I.d, I.k, I.f][k](); } }
   ];
-  var checkSet = function () { return [I.c(), I.k(), I.f(), I.d(), I.p(), cnt(20)]; };
+  var checkSet = function () { return [I.k(), I.c(), I.f(), I.d(), I.p(), cnt(20)]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Hop\'s hops', run: function (sc) {
     PV.show(sc, STAGE.say('Hop the bunny <em>hops</em> and hops!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -59,8 +59,8 @@
     var it = put(5); it.pay = '15!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['The 1 goes first.', true];
     PV.ask(sc, { kind: 'who', say: '10 and 6. Who\'s right?', show: F(16),
-      opts: [{ name: 'Dovid', say: 'It is 16.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 61.', pic: PIC.eli }], right: 0,
-      why: '10 and 6 is <b>16</b>. The 1 goes first.', pay: 'Dovid wrote the 1 first!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: 'It is 16.', pic: PIC.avi }, { name: 'Dovid', say: 'It is 6.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 61.', pic: PIC.eli }], right: 0,
+      why: '10 and 6 is <b>16</b>. The 1 goes first. Dovid left out the 10.', pay: 'Avi wrote the 1 first!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the full frame as 10.', true]; PV.ask(sc, pickN(17), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['10 and 3.', true]; PV.ask(sc, padN(13), 'learn', PV.go); } });

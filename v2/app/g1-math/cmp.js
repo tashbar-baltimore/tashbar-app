@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-hop-p5.webp', alt: 'Shmuli and his friend Dov open a box of rugelach while Abba searches his pockets behind them',
     cover: '/pics/g1-hop-p1.webp', coverAlt: 'Shmuli sits on a flour sack in the bakery, hugging Hop the bunny and smiling',
     end: '/pics/g1-hop-p8.webp', endAlt: 'Abba holds his hat upside down with Hop the bunny inside it while Shmuli and Dov laugh',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var G = function (a, b) { return a > b ? '&gt;' : a < b ? '&lt;' : '='; };
   var why = function (a, b) { var ta = Math.floor(a / 10), tb = Math.floor(b / 10);
     if (ta !== tb) return 'Look at the tens first: ' + ta + ' tens and ' + tb + ' tens. <b>' + a + ' ' + G(a, b) + ' ' + b + '</b>.';
@@ -69,8 +69,8 @@
     var it = sign([61, 58], true); it.pay = '61 > 58!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at the tens.', true];
     PV.ask(sc, { kind: 'who', say: 'Which is bigger, 39 or 41? Who\'s right?', show: BG('39 ? 41'),
-      opts: [{ name: 'Dovid', say: '41. It has 4 tens.', pic: PIC.dovid }, { name: 'Eli', say: '39. 9 is big.', pic: PIC.eli }], right: 0,
-      why: '4 tens is more than 3 tens. <b>41 &gt; 39</b>. Eli looked at the ones first.', pay: 'Dovid looked at the tens!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '41. It has 4 tens.', pic: PIC.dovid }, { name: 'Eli', say: '39. 9 is big.', pic: PIC.eli }, { name: 'Avi', say: 'The same. Both have 2 digits.', pic: PIC.avi }], right: 0,
+      why: '4 tens is more than 3 tens. <b>41 &gt; 39</b>. Eli looked at the ones first. Same digits count is not the same number.', pay: 'Dovid looked at the tens!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same tens. Look at the ones.', true]; PV.ask(sc, sign([73, 76]), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the fewest tens first.', true];
