@@ -56,7 +56,12 @@
   };
 
   /* ---------- number words ---------- */
-  NK.word = function (n) { return ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n); };
+  NK.word = function (n) {   /* number words to one hundred (Units 13-14: teen numbers, counting to 100) */
+    var w = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+    if (n >= 0 && n < 20 && n === Math.floor(n)) return w[n];
+    var T = { 2: 'twenty', 3: 'thirty', 4: 'forty', 5: 'fifty', 6: 'sixty', 7: 'seventy', 8: 'eighty', 9: 'ninety' };
+    if (n >= 20 && n < 100 && n === Math.floor(n)) return T[Math.floor(n / 10)] + (n % 10 ? ' ' + w[n % 10] : '');
+    if (n === 100) return 'one hundred'; return String(n); };
   NK.Word = function (n) { var w = NK.word(n); return w.charAt(0).toUpperCase() + w.slice(1); };
 
   /* ---------- art (original drawings, glossy 3D cartoon style) ----------
@@ -116,6 +121,15 @@
     var p = NK.load(), g = p.games[game] || { best: 0, plays: 0 };
     g.plays++; g.last = stars; g.best = Math.max(g.best, stars); g.passed = g.best >= 2; g.at = Date.now();
     p.games[game] = g; try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
+    if (NK.fromLesson) setTimeout(NK.backToLesson, 6000);   /* the game half of a lesson: after his stars, back to the lesson's Done */
     return g;
   };
+  /* ---------- the game half of a 2.0 lesson (K1M 2026-12-18, docs/v2-all/K1-MOVE.md): opened by games/half.js with ?from=lesson
+     inside the lesson's frame. Home, Back and Next go back to the lesson (never to the K Numbers map: MISTAKES 20), and so does the end. */
+  NK.fromLesson = /[?&]from=lesson\b/.test(location.search) && window.parent !== window;
+  NK.backToLesson = function () { if (NK.backSent) return; NK.backSent = true; try { NK.hush(); } catch (e) {} try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    window.parent.postMessage('half-done', location.origin); };
+  if (NK.fromLesson) document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#home, #next, #back, [aria-label="Back"], [aria-label="Home"], a[href*="index.html"]');
+    if (!b) return; e.preventDefault(); e.stopPropagation(); NK.backToLesson(); }, true);
 })();

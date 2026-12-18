@@ -1,0 +1,303 @@
+/* v2/app/g2-words/ws9.js: Grade 2 Word Study, Unit 9 (Digraphs).
+   SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 9: her word list, review and heart words, word sort, rhymes, meanings, sentences, proofread paragraph and spelling test.
+   Changes from the book: boys' names; Ima/Abba in sentences; the sandwich is cheese, to match the picture. Builds on: Unit 3: two-letter blends. Engine: ws-unit.js. */
+WSU({
+"id": "g2-ws9",
+"skill": "I can spell words with ch, tch, sh, th, ph, ng and wh.",
+"builds": "Unit 3: two letters side by side (blends)",
+"groups": [
+{
+"bin": "sh, ch, tch",
+"tap": "sh, ch or tch",
+"words": [
+"chop",
+"catch",
+"shape",
+"trash"
+]
+},
+{
+"bin": "th, wh",
+"tap": "th or wh",
+"words": [
+"that",
+"thin",
+"while"
+]
+},
+{
+"bin": "ph, ng",
+"tap": "ph or ng",
+"words": [
+"phone",
+"sting",
+"bring"
+]
+}
+],
+"SENT": {
+"shape": "A dime has a round ___.",
+"phone": "Ring me on your ___.",
+"trash": "Who will pick up the ___?",
+"thin": "Is it thick or ___?",
+"chop": "Abba will ___ the log with an ax.",
+"bring": "Dovid will ___ cake to the class.",
+"catch": "Did you ___ the dish that fell?",
+"that": "Is ___ your hat?",
+"while": "Ima likes to hum ___ she works.",
+"sting": "Can a bee ___ you?"
+},
+"CLUE": {
+"chop": "cut into pieces",
+"catch": "grab it as it zips by",
+"thin": "not thick",
+"sting": "what a bee can do",
+"phone": "you ring a pal on it"
+},
+"RHY": [
+[
+"top",
+[
+"chop",
+"shop"
+],
+[
+"catch",
+"thin"
+]
+],
+[
+"match",
+[
+"catch",
+"patch"
+],
+[
+"chop",
+"that"
+]
+],
+[
+"king",
+[
+"sting",
+"bring"
+],
+[
+"thin",
+"shape"
+]
+],
+[
+"cash",
+[
+"trash",
+"dash"
+],
+[
+"catch",
+"phone"
+]
+],
+[
+"grin",
+[
+"thin",
+"chin"
+],
+[
+"sting",
+"that"
+]
+]
+],
+"warm": [
+[
+"ice",
+"The pond froze into ice."
+],
+[
+"cage",
+"The bird is in its cage."
+]
+],
+"review": [
+[
+"place",
+"Avi won first place."
+],
+[
+"badge",
+"He has a badge."
+]
+],
+"heart": [
+[
+"seven",
+"I am seven."
+],
+[
+"isn't",
+"It isn't hot."
+],
+[
+"early",
+"We came early."
+]
+],
+"sortSay": "Sort by the letter team.",
+"sortHint": "Two letters, one sound. Find the team.",
+"hook": {
+"label": "Lunch",
+"title": "One sound from two.",
+"pic": "/pics/ws-u09-sandwich.webp",
+"alt": "Dovid and Abba make a cheese and tomato sandwich",
+"pair": [
+{"text": "I like <b>chips</b>.", "pic": "/pics/px-chips-bowl.webp", "alt": "Ridged potato chips in a white bowl, on a white background"},
+{"text": "The <b>phone</b> rang.", "pic": "/pics/ws-w-phone.webp", "alt": "An old-style home telephone"}
+],
+"point": "In <b>chips</b>, c and h make one sound. In <b>phone</b>, p and h make the sound /f/."
+},
+"hookb": {
+"kind": "pick",
+"say": "Which word has a letter team?",
+"show": "<p class=\"spsent\"><b>sh</b> in ship: two letters, one sound</p>",
+"opts": [
+"shape",
+"stop"
+],
+"right": 0,
+"n": "shape",
+"why": "In <b>sh</b>, s and h make one sound: <b>sh</b>ape.",
+"pay": "The sh is a team!"
+},
+"teach": [
+{
+"label": "sh, th",
+"title": "Watch me spell <em>thin</em>.",
+"parts": [
+"th",
+"i",
+"n"
+],
+"notes": [
+"/th/. Two letters, one sound. Write <b>th</b>.",
+"Short i. Write <b>i</b>.",
+"/n/. Write <b>n</b>."
+],
+"end": "The th is a team: thin."
+},
+{
+"label": "tch",
+"title": "A rule for <em>catch</em>.",
+"parts": [
+"c",
+"a",
+"tch"
+],
+"notes": [
+"/k/. Write <b>c</b>.",
+"Short a. Write <b>a</b>.",
+"Short vowel, then /ch/ at the end? Often <b>tch</b>."
+],
+"end": "After a short vowel, /ch/ is often tch: catch. (much, rich: ch.)"
+},
+{
+"label": "ph, ng",
+"title": "Now <em>phone</em>.",
+"parts": [
+"ph",
+"o",
+"n",
+"e"
+],
+"notes": [
+"/f/. Here, <b>ph</b> says /f/.",
+"Long o. Write <b>o</b>.",
+"/n/. Write <b>n</b>.",
+"Add a silent <b>e</b>. It makes o say its name."
+],
+"end": "The ph says /f/: phone."
+}
+],
+"who": {
+"kind": "who",
+"say": "How do you spell \"catch\"? Who's right?",
+"show": "<p class=\"spsent\">Did you ___ the dish?</p>",
+"opts": [
+{
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "catch"
+},
+{
+"name": "Avi",
+"pic": "/pics/ws-pose-avi-think.webp",
+"say": "cach"
+}
+],
+"c": "kach",
+"right": 0,
+"why": "After short a, /ch/ at the end is <b>tch</b>. <b>catch</b>.",
+"pay": "Chaim used the tch rule!",
+"hint": "Short vowel, then /ch/: often tch."
+},
+"we3": {
+"w": "bring",
+"hint": "In ng, two letters make one sound."
+},
+"par": {
+"who": "Dovid",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
+"text": "Lunch has steps. The bun must not be too htin. Abba can cut it in a fun schape! Then he can tchop a plum wile you wipe the desk. Bringe your plate to Abba. You will think thaat it is the best lunch!",
+"fix": [
+[
+"htin",
+"thin"
+],
+[
+"schape",
+"shape"
+],
+[
+"tchop",
+"chop"
+],
+[
+"wile",
+"while"
+],
+[
+"Bringe",
+"bring"
+],
+[
+"thaat",
+"that"
+]
+]
+},
+"oops": {
+"say": "Avi spelled phone as fone. Why?",
+"pic": "/pics/ws-pose-avi-worried.webp",
+"alt": "Avi",
+"wrote": "Ring me on your <b>fone</b>.",
+"opts": [
+"In phone, ph says /f/.",
+"He left out the e at the end.",
+"Phone needs two n's."
+],
+"right": 0,
+"n": "ph",
+"why": "In <b>phone</b>, the /f/ sound is spelled <b>ph</b>.",
+"pay": "Phone has ph!",
+"w": "phone"
+},
+"done": {
+"say": "I can spell letter teams!",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
+"home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
+}
+});

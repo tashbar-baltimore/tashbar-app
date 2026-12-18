@@ -1,0 +1,119 @@
+/* v2/app/games/case/case.css: the game's own layout over its 3D town. Money, streak, sound, the gold button, stars and sparks come from
+   the lesson stage (v2/app/stage/stage.css), never restyled here. Every tap target is at least 64px tall (G4). */
+body.st{background:#2e2a44;overflow:hidden;height:100vh}
+#world{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column}
+#ui button,#ui .cf-doc,#ui .cf-why,#ui .cf-title,#ui .cf-boardpage,#ui .cf-endcard{pointer-events:auto}
+.cf-loading{margin:auto;font-size:50px;font-weight:900;color:#ffe9b8;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.cf-bubble{background:#fffaf0;border-radius:22px;padding:10px 18px 12px;box-shadow:0 4px 0 #d9c49a;font-size:23px;font-weight:700;line-height:1.3;color:#2b1d10;text-align:left}
+.cf-bubble p{margin:2px 0}.cf-who{display:block;font-size:14px;color:#8a5a20;text-transform:uppercase;letter-spacing:.06em}
+/* opening */
+.cf-title{margin:auto;max-width:760px;width:calc(100% - 24px);text-align:center;background:rgba(255,248,232,.92);backdrop-filter:blur(6px);border-radius:28px;padding:22px 26px 26px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.cf-title h1{margin:0;font-size:64px;line-height:1;font-weight:900;color:#4a2a10;font-family:"Andika",Georgia,serif;text-shadow:0 3px 0 #fff,0 6px 0 #e8c98e}
+.cf-sub{margin:8px 0 14px;font-size:24px;font-weight:700;color:#5a3a18}
+.cf-title .st-go{margin-top:14px}
+/* case board */
+.cf-boardpage{margin:auto;width:min(1240px,calc(100% - 16px));max-height:calc(100vh - 16px);display:flex;flex-direction:column;gap:10px}
+.cf-boardtop{display:flex;gap:14px;align-items:center}.cf-boardtop .cf-bubble{flex:1}
+.cf-board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;overflow:auto;background:linear-gradient(#8a6a44,#6f5233);border-radius:22px;padding:12px;box-shadow:inset 0 0 0 6px #5a3e22,0 12px 36px rgba(0,0,0,.4)}
+.cf-place{background:#fff8e6;border-radius:12px;padding:8px 10px 10px;box-shadow:0 4px 10px rgba(0,0,0,.3);transform:rotate(-.6deg)}
+.cf-place:nth-child(2n){transform:rotate(.7deg)}.cf-place.shut{opacity:.55}.cf-place.here{outline:5px solid #ffcf4a}
+.cf-place h3{margin:0 0 6px;font-size:20px;color:#3a2410;display:flex;gap:8px;align-items:center}
+.cf-place h3 small{background:#7a3e10;color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.cf-clue{margin:4px 0 8px;font-size:16px;font-weight:700;color:#7a2a00;background:#fff0c4;border-radius:8px;padding:6px 8px}
+.cf-lock{font-size:16px;color:#6a5a40}
+.cf-lvls{display:flex;flex-direction:column;gap:6px}
+.cf-lvl{min-height:64px;border:0;border-radius:12px;background:#f1e4c6;font:inherit;font-size:17px;font-weight:800;color:#3a2410;text-align:left;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.cf-lvl.ok{background:#e4f2d4}.cf-lvl.here{background:#ffe08a;box-shadow:0 0 0 3px #e0a200}.cf-lvl:disabled{opacity:.5;cursor:default}.cf-lvl i{color:#e0a200;font-style:normal;white-space:nowrap}
+.cf-bossbtn{margin-top:8px;width:100%;min-height:64px;border:0;border-radius:14px;background:linear-gradient(#ffdf6e,#f0b020);font:inherit;font-weight:900;font-size:20px;color:#4a2a00;cursor:pointer;box-shadow:0 4px 0 #b07a10}
+/* a run */
+.cf-run{display:flex;flex-direction:column;height:100%}
+.cf-case{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin:6px 12px 0;max-width:calc(100% - 24px);pointer-events:none}
+.cf-case span{border-radius:999px;padding:5px 12px;font:700 15px "Andika",system-ui;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.cf-case .cf-pins{background:rgba(30,20,10,.78);color:#ffe9b0}.cf-notes em{font-style:normal}.cf-notes b{font-weight:800}@media (max-width:600px){.cf-place-n{display:none}.cf-case span{font-size:14px}}.cf-notes i{display:inline-block;width:14px;height:18px;margin-left:5px;vertical-align:-3px;border-radius:3px;border:2px solid #ffe9b0;opacity:.45}.cf-notes i.on{background:#fff6d8;opacity:1}.cf-notes i.new{animation:cfnote .9s ease-out}@keyframes cfnote{0%{transform:scale(2.2) rotate(-12deg)}100%{transform:none}}.cf-case .cf-tzvi{background:rgba(255,250,240,.96);color:#3a2410}
+.cf-desk{align-self:center;width:min(980px,calc(100% - 16px));margin-top:auto;margin-bottom:10px;pointer-events:none}
+.cf-intro{margin-bottom:30vh}.cf-intro .cf-bubble{font-size:24px}
+.cf-doc{display:flex;flex-direction:column;gap:8px}
+.cf-dochead{display:flex;align-items:center;gap:10px;background:rgba(255,250,240,.95);border-radius:18px;padding:6px 8px 6px 14px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.cf-dochead small{font-size:13px;font-weight:800;color:#8a5a20;text-transform:uppercase;letter-spacing:.05em;max-width:160px}
+.cf-ask{flex:1;font-size:21px;font-weight:800;color:#2b1d10;line-height:1.2}
+.cf-hear{flex:none;border:0;background:#f5e3b5;border-radius:50%;width:64px;height:64px;font-size:26px;cursor:pointer;box-shadow:0 3px 0 #d8bf86}
+.cf-how{flex:none;border:0;background:#fbefd5;color:#7a3e10;border-radius:14px;padding:8px 12px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;min-height:64px}
+.cf-paper{background:#fdf6e3 linear-gradient(transparent 95%,rgba(150,110,60,.08) 95%) 0 0/100% 40px;border-radius:6px;padding:16px 22px;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 40px rgba(170,120,50,.18);font-family:"Andika",Georgia,serif;color:#1f160c;transform:rotate(-.4deg)}
+.cf-text{margin:0;font-size:34px;line-height:1.75;text-align:center}
+.cf-w{font:inherit;color:inherit;display:inline-block;border:0;background:none;border-radius:10px;padding:0 6px;min-height:64px;line-height:64px}
+button.cf-w{cursor:pointer;background:rgba(160,120,60,.08);box-shadow:inset 0 -3px 0 rgba(160,120,60,.25)}
+button.cf-w:hover{background:#fff0c4}button.cf-w.on{background:#ffd54a;box-shadow:inset 0 -3px 0 #c08a00}
+.cf-w.glow{background:#ffe3a0;box-shadow:0 0 0 3px #f0a020,0 0 22px #ffc04a}.cf-w.mark{background:#ffe9a8;text-decoration:underline 4px #e0a200;text-underline-offset:8px}
+.cf-w.fixed,.cf-gap.fixed{color:#1d7a2c;background:#dff3d0}.cf-w.ok{background:#bff0b0}.cf-w.no{background:#ffc9bd}
+.cf-w em{font-style:normal}.cf-w em.new{color:#1d4f9a}
+.cf-gap{display:inline-block;min-width:70px;border-bottom:4px solid #c08a2a;color:#b5541c;text-align:center}
+.cf-tools{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:rgba(255,250,240,.95);border-radius:20px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.cf-stamp{min-height:72px;min-width:96px;border:4px solid #8a2a1a;border-radius:14px;background:#fff6ea;color:#8a2a1a;font:inherit;font-family:"Andika",Georgia,serif;font-size:30px;font-weight:900;padding:6px 18px;cursor:pointer;box-shadow:0 5px 0 #c9a98a;transform:rotate(-1.5deg)}
+.cf-stamp:nth-child(2n){transform:rotate(1.2deg)}.cf-stamp:active{transform:translateY(3px)}
+.cf-clean{border-color:#1d6a2c;color:#1d6a2c}
+.cf-stamp.ok{background:#c9f2bd}.cf-stamp.no{background:#ffd2c6}
+.cf-blocks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cf-blk{width:64px;height:64px;border:0;border-radius:12px;background:linear-gradient(#fff3d0,#f0d79a);box-shadow:0 4px 0 #b8954e;font:inherit;font-family:"Andika",Georgia,serif;font-size:32px;font-weight:900;color:#2b1d10;cursor:pointer}
+.cf-blk:disabled{opacity:.25}.cf-back{background:#f3e7d2;font-size:24px}
+.cf-count{font-size:22px;font-weight:800;color:#5a3a18}
+.cf-letter{text-align:left}.cf-ttl{margin:0 0 6px;font-size:24px;font-weight:700;color:#5a3a18;font-family:"Andika",system-ui,sans-serif}
+.cf-seal{margin:0;padding-left:30px;min-height:120px;font-size:26px;line-height:1.5}
+.cf-parts{display:flex;flex-direction:column;gap:8px;width:100%}
+.cf-part{min-height:64px;border:0;border-radius:12px;background:#fff3d0;box-shadow:0 4px 0 #c9a96a;font:inherit;font-family:"Andika",Georgia,serif;font-size:22px;text-align:left;padding:6px 14px;cursor:pointer;position:relative}
+.cf-part.on{background:#ffe08a}.cf-part.on::before{content:attr(data-n);position:absolute;left:-10px;top:-8px;background:#7a3e10;color:#fff;border-radius:50%;width:28px;height:28px;font:800 16px "Andika",system-ui;display:flex;align-items:center;justify-content:center}
+/* the WHY card */
+.cf-why{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,calc(100% - 20px));max-height:calc(100vh - 20px);overflow:auto;background:#fffaf0;border-radius:24px;padding:16px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.55);font-size:21px;color:#2b1d10;z-index:40}
+.cf-why h3{margin:0 0 6px;font-size:28px;color:#8a2a1a}
+.cf-line{margin:6px 0;font-family:"Andika",Georgia,serif;font-size:27px;line-height:1.5;background:#fdf6e3;border-radius:10px;padding:6px 12px}
+.cf-line small{display:block;font:800 13px "Andika",system-ui;color:#8a5a20;text-transform:uppercase;letter-spacing:.05em}
+.cf-line s{color:#b0301a;text-decoration-thickness:3px}.cf-line .caret{color:#d0301a;font:900 1.45em "Andika",system-ui;margin:0 1px;vertical-align:-.3em;line-height:0}.cf-line .lit{background:#c9f2bd;color:#145a20;border-radius:6px;padding:0 4px}
+.cf-because{font-weight:800;font-size:22px;margin:10px 0 6px}.cf-rem{margin:6px 0 12px;color:#4a3a28}
+.cf-why ol{font-size:22px;line-height:1.4}.cf-ex{font-family:"Andika",Georgia,serif;font-size:24px;background:#fff0c4;border-radius:10px;padding:6px 12px}
+.cf-sealed{font-family:"Andika",Georgia,serif;font-size:22px;background:#fdf6e3;border-radius:10px;padding:8px 12px 8px 36px}
+/* the end */
+.cf-end{margin:auto;width:min(720px,calc(100% - 20px))}
+.cf-endcard{background:rgba(255,250,240,.96);border-radius:28px;padding:20px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.cf-endcard h2{margin:0;font-size:44px;color:#4a2a10;font-family:"Andika",Georgia,serif}
+.cf-res{font-size:22px;font-weight:700;margin:4px 0}.cf-res2{font-size:20px;margin:6px 0;color:#5a4a30}
+.cf-pin{display:inline-flex;flex-direction:column;background:linear-gradient(#fff6d8,#ffe08a);border-radius:16px;padding:10px 18px;margin:8px 0;max-width:100%}
+.cf-pin small{font-weight:800;color:#8a5a00;text-transform:uppercase;letter-spacing:.05em}.cf-pin b{font-size:22px}
+.cf-endbtns{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+.cf-plain{border:0;background:#fbefd5;color:#7a3e10;border-radius:16px;padding:14px 22px;min-height:64px;font:inherit;font-weight:800;font-size:20px;cursor:pointer}
+@media (max-width:900px){.cf-board{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){
+  .cf-title h1{font-size:44px}.cf-bubble{font-size:19px}.cf-intro .cf-bubble{font-size:20px}
+  .cf-board{grid-template-columns:1fr}.cf-boardtop{flex-direction:column;align-items:stretch}
+  .cf-text{font-size:25px;line-height:1.6}.cf-paper{padding:10px 10px}.cf-w{padding:0 3px}
+  .cf-ask{font-size:17px}.cf-dochead small{display:none}.cf-dochead{flex-wrap:wrap}.cf-dochead small.cf-big{display:block;flex-basis:100%;max-width:none;font-size:13px;color:#b3460c;margin-bottom:-4px}.cf-how{font-size:14px;padding:6px 8px}
+  .cf-stamp{font-size:24px;min-width:80px;padding:4px 12px}.cf-blk{width:56px;height:64px;font-size:28px}
+  .cf-part{font-size:18px}.cf-seal{font-size:20px;min-height:80px}
+  .cf-why{font-size:18px}.cf-why h3{font-size:23px}.cf-line{font-size:21px}
+}
+
+/* the clue's pin, drawn in CSS (no emoji, MISTAKES 10) */
+.cf-clue::before,.cf-pinned::before{content:'';display:inline-block;width:.7em;height:.7em;margin-right:.4em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#c0392b 60%,#7a1a10);box-shadow:0 2px 0 rgba(0,0,0,.25);vertical-align:.05em}
+.cf-hear svg{display:block;margin:auto}
+/* RULES 15 (GDIR change 1): a miss is seen on the note itself. The mistake flashes red and shakes, then turns into the right one in gold;
+   the right stamp gets a glowing outline; the letter's parts slide into order; one short line and Next under it. */
+@keyframes cfShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@keyframes cfPop{0%{transform:scale(.6);opacity:.2}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes cfRing{0%,100%{box-shadow:0 0 0 4px #ffc93a,0 0 18px 4px rgba(255,190,40,.8)}50%{box-shadow:0 0 0 7px #ffc93a,0 0 30px 10px rgba(255,190,40,.55)}}
+@keyframes cfSlide{0%{transform:translateX(-30px);opacity:0}100%{transform:none;opacity:1}}
+button.cf-w.no,button.cf-w.no:hover{background:#ffc9bd;box-shadow:inset 0 -3px 0 #d06a50}
+.cf-w.bad,.cf-gap.bad{background:#ffb4a4;color:#a3200f;animation:cfShake .55s ease-in-out}
+.cf-w.bad s{text-decoration-thickness:4px;text-decoration-color:#c4210c}.cf-w .caret{color:#d0301a;font:900 1.5em "Andika",system-ui;line-height:0;vertical-align:-.25em;margin:0 1px}
+.cf-w.fixed.pop,.cf-gap.fixed.pop{background:#fff1b8;color:#1d6a2c;box-shadow:0 0 0 3px #f0b020,0 0 24px #ffd04a;animation:cfPop .55s ease-out}
+.cf-stamp.right{animation:cfRing 1.1s ease-in-out infinite;border-color:#c08a00}
+.cf-paper.clean{box-shadow:0 0 0 5px #4caf50,0 0 26px rgba(76,175,80,.7)}
+.cf-seal.bad li{color:#a3200f;text-decoration:line-through 3px}.cf-seal.fixed li{color:#1d6a2c;background:#fff1b8;border-radius:8px;animation:cfSlide .4s ease-out both}
+.cf-text.fixed{color:#1d6a2c;animation:cfPop .55s ease-out}
+.cf-after{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:rgba(255,250,240,.97);border-radius:20px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.3);animation:cfSlide .3s ease-out}
+.cf-short{margin:0;font-family:"Andika",Georgia,serif;font-size:23px;font-weight:700;color:#2b1d10;flex:1 1 300px}
+@media (max-width:600px){.cf-short{font-size:18px}.cf-after{padding:6px 10px;gap:8px}}
+.cf-stamp.cf-was{border-color:#c4210c;color:#a3200f;background:#ffe1d8;opacity:.9}.cf-stamp.cf-was s{text-decoration-thickness:3px}
+/* ZOOM AND TRICKS (HoS 2026-12-18): the trick's name pops up over the street, above the note, never over the question or the stamps */
+.cf-trick{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:30;pointer-events:none;font:900 clamp(30px,6vw,54px) "Andika",Georgia,serif;color:#fff;text-shadow:0 3px 0 #7a2a00,0 0 18px rgba(255,180,60,.75);animation:cf-trick 1.05s ease-out forwards;white-space:nowrap}
+.cf-trick.streak{top:14%;color:#ffe9a8;font-size:clamp(24px,4.6vw,40px)}
+@keyframes cf-trick{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.1)}70%{opacity:1;transform:translate(-50%,-14px) scale(1)}100%{opacity:0;transform:translate(-50%,-34px) scale(.95)}}
+@media (prefers-reduced-motion:reduce){.cf-trick{animation-duration:1.4s}}

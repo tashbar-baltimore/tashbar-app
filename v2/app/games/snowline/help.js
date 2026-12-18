@@ -1,0 +1,180 @@
+/* v2/app/games/snowline/help.js: what Reb Nosson says and shows for every item kind: the prompt, the WHY after a miss (the sounds under
+   the letters) and "How to do it" (the lesson's own steps). Words are 1.0's line-edited and reviewed text (src/GameSnowUI.html), unchanged.
+   it = SNOWBANK.item(...) (no key); a = the right gate, given by the judge only AFTER he skied. */
+(function () {
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var TEAMS = ['eigh', 'tch', 'dge', 'igh', 'air', 'are', 'ear', 'sh', 'ch', 'th', 'wh', 'ck', 'ng', 'ph', 'kn', 'wr', 'mb', 'qu', 'ai', 'ay', 'ee', 'ea', 'oa', 'ow', 'ou', 'oi', 'oy', 'oo', 'ue', 'ew', 'ui', 'ie', 'au', 'aw', 'ar', 'or', 'er', 'ir', 'ur', 'ff', 'll', 'ss', 'zz'];
+  function sounds(w) {   /* "ship" -> ['sh','i','p']; a quiet e at the end is marked (e); a doubled consonant is one sound */
+    w = String(w).toLowerCase(); var out = [], i = 0;
+    var quiet = w.length >= 3 && /[^aeiou]e$/.test(w) && /[aeiouy]/.test(w.slice(0, -2));   /* cake, horse, table: the last e says nothing */
+    while (i < w.length) {
+      if (quiet && i === w.length - 1) { out.push('(e)'); break; }
+      var t = TEAMS.filter(function (x) { return w.substr(i, x.length) === x; })[0] || w.charAt(i);
+      if (t === 'ng' && /[eiy]/.test(w.charAt(i + 2))) t = 'n';   /* ginger, danger: n then a soft g */
+      if (t.length === 1 && /[bcdfgklmnprstvz]/.test(t) && w.charAt(i + 1) === t) t = t + t;   /* happy: one p sound */
+      out.push(t); i += t.length;
+    }
+    return out;
+  }
+  /* a sound line is shown only where the splitter is sure: one beat (after the quiet e), and not a tricky-word level */
+  function beats(w) { w = String(w).toLowerCase(); if (/[^aeiou]le$/.test(w)) return 2; w = w.replace(/([^aeiou])e$/, '$1'); return (w.replace(/^y/, '').match(/[aeiouy]+/g) || []).length; }
+  function safe(w, lv) { return /^[a-z]+$/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && beats(w) === 1 && !/^(L7|K5|K6)$/.test(lv || '') && !/(ed|es)$/.test(String(w).toLowerCase()) || false; }
+  function soundLine(w) { return '<span class="snd">' + sounds(w).map(function (s, i) { return s === '(e)' ? '<span style="color:#8a94a6">e</span>' : /[aeiou]/.test(s) || (i && s === 'y') ? '<b class="vw">' + esc(s) + '</b>' : '<b>' + esc(s) + '</b>'; }).join(' · ') + '</span>'; }   /* the vowel sound marked (review 2: "w-A-g, the middle sound") */
+  /* the rule of each read and spell level, in the lesson's words: How to do it, the WHY and "Remember" all say it */
+  var RULE = {
+    A2: 'Say each sound. The vowel is short: a as in cat.', B1: 'Two letters, one sound: sh, ch, th, wh, ck.', B2: 'sh says shh. ch says ch, as in chin.',
+    B3: 'th: tongue out, as in thin. wh: as in whale.', B4: 'After a short vowel, the k sound at the end is ck.', B5: 'Listen to the first sound: sh, ch, or th.',
+    C1: 'In a blend, say both sounds: s, t, op.', C2: 'fl, cl, pl, bl: say both sounds.', C3: 'gr, dr, fr, tr: say both sounds.', C4: 'sk, sn, sw, st: say both sounds.',
+    C5: 'Hear both sounds at the end: n, d. s, t.', C6: 'Short vowel, then f, l, s or z at the end? Double it.', C7: 'ng ends ring. nk ends bank.',
+    C8: 'A letter for every sound, in order.', D1: 'An e at the end makes the vowel say its name.', D2: 'An e at the end makes the vowel say its name.',
+    D4: 'The vowel says its name? Put an e at the end.', E1: 'Two vowels together: the first one says its name.', E2: 'ai in the middle. ay at the end.',
+    E3: 'ee and ea both say ee.', E4: 'oa in the middle. ow at the end.', E5: 'Picture the word you know. Which team is in it?',
+    F1: 'igh says i, as in night. y at the end can say i.', F2: 'A vowel at the end says its name: go, me.', F3: 'y at the end of a long word says ee.',
+    F4: 'ar says ar, as in car.', F5: 'or says or, as in corn.', F6: 'er, ir and ur all say er.', F7: 'er, ir and ur sound the same. Picture the word you know.',
+    G1: 'Find the two small words: cup, cake.', G4: '-er means more. -est means the most.', G5: 'Look at the end: -s, -ed or -ing.',
+    G7: 'Ends in x, sh, ch or s? Add -es. Else add -s.', H1: 'ou and ow both say ow, as in cow.', H2: 'oi in the middle. oy at the end.',
+    H4: 'Before nd or ld, the i often says its name: find.', I1: 'Find the team. It makes one sound.', I2: 'ar, or, er, ir, ur: the r changes the vowel.',
+    I3: 'igh, ie and y can say i. ew and ue say oo.', I4: 'aw at the end. au in the middle. al as in ball.', I5: 'ew, ue and ui say oo, as in blue.',
+    J4: 'Split the long word. A part ending in e: the e is quiet.', J5: 'Split the long word. Find the team in each part.', K1: 'air, are and ear can say air, as in chair.',
+    K2: 'A consonant and le at the end: ta, ble.', K3: 'After a short vowel: tch says ch. dge says j.', K4: 'c before e, i or y says s: city. Else c says k.',
+    K5: 'g before e, i or y often says j: gem. Else g says g.', K6: 'kn says n. wr says r. mb says m.', K7: 'ph says f.',
+    L1: 'Adding -ing or -ed? Drop the e at the end first.', L2: 'Short vowel, one last consonant? Double it, then add the ending.',
+    L3: 'Consonant before y? The y turns to i. Vowel before y? Keep the y.', L4: 'Find the base word. Then read the ending.',
+    L5: 'Peel off the front part. Then read the base word.', L6: 'Picture the word you know. Which team spells it?', L7: 'Tricky words break the rules. Picture the word you know.'
+  };
+  var WSL = {}; (window.SNOW_WS || []).forEach(function (w) { WSL[w.id] = w; });   /* the Word Study levels: rule and example in the lesson's own words */
+  function findTail(it) { var d = D(it), FA = WSL[it.lv] && WSL[it.lv].findAsk && WSL[it.lv].findAsk[d[1]]; return FA ? FA.replace(/^Which word /, '').replace(/\?$/, '') : 'has ' + d[1]; }   /* 'ends like duck', 'has s, not sh' */
+  function rule(it) { return RULE[it.lv] || (WSL[it.lv] && WSL[it.lv].rule) || 'Say each sound. Find the letters for each sound.'; }
+  /* the sounds as a voice says them, never letter names */
+  var SAYS = { b: 'buh', c: 'kuh', d: 'duh', f: 'fff', g: 'guh', h: 'huh', j: 'juh', k: 'kuh', l: 'lll', m: 'mmm', n: 'nnn', p: 'puh', r: 'rrr', s: 'sss', t: 'tuh', v: 'vvv', w: 'wuh', x: 'ks', y: 'yuh', z: 'zzz',
+    a: 'a, as in apple', e: 'e, as in egg', i: 'i, as in itch', o: 'o, as in octopus', u: 'u, as in up', sh: 'shh', ch: 'ch, as in chin', th: 'th, as in thin', id: 'id' };
+  function said(x) { return SAYS[String(x).toLowerCase()] || x; }
+  function vowelOf(w) { var m = /[aeiouy]/.exec(String(w).toLowerCase()); return m ? m[0] : ''; }
+  function D(it) { return [it.kind, it.word].concat(it.extra || []); }
+  var HEAR = 'Listen. Which gate says it?';
+  /* the prompt: html for the card, say for the voice, tag = the kind in two words */
+  function prompt(it) {
+    var d = D(it), k = it.kind;
+    if (k === 'read') return { html: HEAR, tag: 'Read it', say: d[1] + '.', heard: true };
+    if (k === 'non') return { html: 'A made-up word. Which gate says it?', tag: 'Made-up word', say: d[1] + '. It rhymes with ' + it.rhyme + '.', heard: true };
+    if (k === 'spell') return { html: 'Listen. Which gate is spelled right?', tag: 'Spell it', say: d[1] + '.', heard: true };
+    if (k === 'swap') { var p = d[2].split('>'); return { html: '<b>' + esc(d[1]) + '</b>: change <mark>' + esc(p[0]) + '</mark> to <mark>' + esc(p[1]) + '</mark>.', tag: 'Swap a sound', say: d[1] + '. Change the sound ' + said(p[0]) + ' to ' + said(p[1]) + '.' }; }
+    if (k === 'ls') return { html: '<b>' + esc(d[1]) + '</b>: is the vowel long or short?', tag: 'Long or short', say: d[1] + '. Long or short?' };
+    if (k === 'chop') return { html: 'How many sounds in <b>' + esc(d[1]) + '</b>?', tag: 'Chop it', say: 'How many sounds in ' + d[1] + '?' };
+    if (k === 'adde') return { html: '<b>' + esc(d[1]) + '</b> + e = ?', tag: 'Add the e', say: d[1] + '. Add an e. What is the new word?' };
+    if (k === 'cloze') { var s = d[1].split('_'); return { html: esc(s[0]) + '<span class="sl-blank">?</span>' + esc(s[1] || ''), tag: 'Which ending fits?', say: d[1].replace('_', 'blank') }; }
+    if (k === 'ed') return { html: '<b>' + esc(d[1]) + '</b>: what does the -ed say?', tag: 'What does -ed say?', say: d[1] + '. Does the ending say tuh, duh, or id?' };
+    if (k === 'oo') return { html: '<b>' + esc(d[1]) + '</b>: oo as in moon, or oo as in book?', tag: 'Which oo?', say: d[1] + '. Like moon, or like book?' };
+    if (k === 'oc') return { html: '<b>' + esc(d[1]) + '</b>: open or closed?', tag: 'Open or closed', say: d[1] + '. Open or closed?' };
+    if (k === 'split' && String(d[1]).charAt(0) === '#') { var n = d[1].slice(1); return { html: 'Which word has <b>' + esc(n) + '</b> ' + (n === '1' ? 'beat' : 'beats') + '?', tag: 'Count the beats', say: 'Which word has ' + n + (n === '1' ? ' beat?' : ' beats?') }; }
+    if (k === 'split') return { html: 'Where does <b>' + esc(d[1]) + '</b> split?', tag: 'Split it', say: 'Where does ' + d[1] + ' split?' };
+    if (k === 'find') { var FT = WSL[it.lv] && WSL[it.lv].tapSay, fs2 = FT && FT[d[1]] ? FT[d[1]].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : d[1];   /* RULES 12: the two-pile sort turned around */
+      var FA = WSL[it.lv] && WSL[it.lv].findAsk && WSL[it.lv].findAsk[d[1]]; if (FA) { var pe = esc(d[1]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return { html: esc(FA).replace(new RegExp('(^| )' + pe + '(?=[ ,?])'), '$1<b>' + esc(d[1]) + '</b>'), tag: 'Find it', say: FA }; }
+      return { html: 'Which word has <b>' + esc(d[1]) + '</b>?', tag: 'Find it', say: 'Which word has ' + fs2 + '?' }; }
+    if (k === 'sort') { var ss = (WSL[it.lv] && WSL[it.lv].sortSay) || 'Which sound?'; return { html: '<b>' + esc(d[1]) + '</b>: ' + esc(ss), tag: 'Sort it', say: d[1] + '. ' + ss }; }
+    if (k === 'fit') { var fs = d[1].split('_'); return { html: esc(fs[0]) + '<span class="sl-blank">?</span>' + esc(fs[1] || ''), tag: 'Which word fits?', say: d[1].replace('_', 'blank') + ' Which word fits?' }; }
+    if (k === 'rhyme') return { html: 'Which word rhymes with <b>' + esc(d[1]) + '</b>?', tag: 'Rhyme it', say: 'Which word rhymes with ' + d[1] + '?' };
+    return { html: esc(d[1]), say: String(d[1]) };
+  }
+  function lsWhy(w, a) { var v = vowelOf(w); return a === 'long' ? 'The <b>' + esc(v) + '</b> says its name, so it is long.' : 'The <b>' + esc(v) + '</b> does not say its name, so it is short.'; }
+  function fill(s, a) { return s.replace('_', s.charAt(0) === '_' ? String(a).charAt(0).toUpperCase() + String(a).slice(1) : a); }   /* a gap at the start gets a capital: That’s a great idea! */
+  function why(it, a) {
+    var d = D(it), k = it.kind;
+    var LG = WSL[it.lv] && WSL[it.lv].long, cw = k === 'sort' ? d[1] : a;   /* a contraction: doesn’t = does + not */
+    if (LG && LG[cw] && (k === 'read' || k === 'sort')) return '<div><b>' + esc(cw) + '</b> = ' + esc(LG[cw]).replace(' ', ' + ') + '</div>';
+    if (k === 'read' || k === 'non' || k === 'spell') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* his gate and the right gate are shown by game.js (both kinds) */
+    if (k === 'swap') return '<div>' + esc(d[1]) + ' → <b>' + esc(a) + '</b></div>' + (safe(a) ? '<div>' + soundLine(a) + '</div>' : '');
+    if (k === 'ls') return '<div>' + lsWhy(d[1], a) + '</div>';
+    if (k === 'chop') return '<div>' + (sounds(d[1]).filter(function (x) { return x !== '(e)'; }).length === Number(a) ? soundLine(d[1]) + ': ' : '') + '<b>' + esc(a) + ' sounds</b>.</div>';
+    if (k === 'adde') return '<div>' + esc(d[1]) + ' + e = <b>' + esc(a) + '</b>. Now the ' + esc(vowelOf(d[1])) + ' says its name.</div>';
+    if (k === 'cloze') return '<div>' + esc(d[1].replace('_', a)) + '</div>';
+    if (k === 'ed') return '<div><b>' + esc(d[1]) + '</b>: the ending says <b>' + esc(a) + '</b> (' + esc(said(a)) + ').</div>';
+    if (k === 'oo') return '<div><b>' + esc(d[1]) + '</b>: oo like <b>' + esc(a) + '</b>.</div>';
+    if (k === 'oc') return '<div><b>' + esc(d[1]) + '</b> ' + (a === 'open' ? 'ends with a vowel, so it is open. The vowel says its name.' : 'ends with a consonant, so it is closed. The vowel is short.') + '</div>';
+    if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(BEATS[a] || a) + '</b>: ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
+    if (k === 'split') return '<div><b>' + esc(a) + '</b></div><div>' + esc(splitWhy(d[1], a)) + '</div>';
+    if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
+    if (k === 'find') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* the miss card's heading already says 'nest has s, not sh.' */
+    if (k === 'fit') { var pre = d[1].split('_'), wd = pre[0] ? a : String(a).charAt(0).toUpperCase() + String(a).slice(1); return '<div>' + esc(pre[0]) + '<b>' + esc(wd) + '</b>' + esc(pre[1] || '') + '</div>'; }   /* the right word marked; a capital when it starts the sentence */
+    if (k === 'rhyme') return '<div><b>' + esc(d[1]) + '</b> and <b>' + esc(a) + '</b> end the same.</div>';
+    return '';
+  }
+  function missSay(it, a) {
+    var d = D(it), k = it.kind;
+    if (k === 'read' || k === 'non' || k === 'spell') return a + '.';
+    if (k === 'swap') return d[1] + ' becomes ' + a + '.';
+    if (k === 'ls') return d[1] + ' is ' + a + '.';
+    if (k === 'chop') return d[1] + ' has ' + a + ' sounds.';
+    if (k === 'adde') return d[1] + ' plus e is ' + a + '.';
+    if (k === 'cloze') return d[1].replace('_', a);
+    if (k === 'ed') return 'The ending of ' + d[1] + ' says ' + said(a) + '.';
+    if (k === 'oo') return d[1] + ', like ' + a + '.';
+    if (k === 'oc') return d[1] + ' is ' + a + '.';
+    if (k === 'split' && String(d[1]).charAt(0) === '#') return a + ' has ' + d[1].slice(1) + (d[1] === '#1' ? ' beat.' : ' beats.');
+    if (k === 'split') return d[1] + ' splits ' + a.replace('-', ', ') + '.';
+    if (k === 'sort') { var TS2 = WSL[it.lv] && WSL[it.lv].tapSay; return d[1] + ': ' + (TS2 && TS2[a] ? TS2[a].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : String(a).replace(/\//g, ' or ')) + '.'; }   /* a slash is never read aloud */   /* J4: the pile in the lesson's words, never a short label read aloud */
+    if (k === 'find') return a + ' ' + findTail(it) + '.';
+    if (k === 'fit') return fill(d[1], a);
+    if (k === 'rhyme') return d[1] + ', ' + a + '.';
+    return a;
+  }
+  /* "Remember" after a miss: the real rule (review 2: "Ski the gate with that sound" is not a rule) */
+  var SHORTEX = { a: 'cat', e: 'pet', i: 'sit', o: 'pot', u: 'cub' };
+  function remember(it, a) {
+    if (it.kind === 'find') { it = Object.assign({}, it, { kind: 'sort' }); a = D(it)[1]; }   /* find: the rule of its pile */
+    var k = it.kind, m = /^short ([aeiou])$/.exec(String(a)), l = /^long ([aeiou])$/.exec(String(a));
+    if (k === 'sort' && m) return m[1] + ' in the middle of a short word says /' + m[1] + '/, as in ' + SHORTEX[m[1]] + '.';
+    if (k === 'sort' && l) return 'Long ' + l[1] + ' says its name.';
+    var TS = WSL[it.lv] && WSL[it.lv].tapSay; if (k === 'sort' && TS && TS[a]) return TS[a];   /* Level 1 piles in the lesson's words: Sh, like fish. */
+    if (k === 'fit') return 'Try each word in the gap. Pick the one that makes sense.';
+    if (k === 'rhyme') return 'Rhymes end the same: bag, wag.';
+    var LG = WSL[it.lv] && WSL[it.lv].long;   /* the contractions unit: its rule is only for its contractions, not for review words like peel */
+    if (LG && k === 'read' && !LG[a]) return 'Say each sound. Find the letters for each sound.';
+    return rule(it);
+  }
+  function howTo(it) {
+    var d = D(it), k = it.kind, w = String(d[1]), a = it.gates.indexOf('zat') >= 0 ? 'zat' : '';
+    if (k === 'read') { var gs = (it.gates || []).map(function (c) { return String(c).toLowerCase(); }), ex = ['ship', 'frog', 'cake', 'rain', 'stamp', 'moon'].filter(function (e) { return gs.indexOf(e) < 0; })[0];   /* never a word on his gates */
+      return { steps: ['Say the word slowly.', 'Touch each sound as you say it.', rule(it)], example: ex + ': ' + sounds(ex).filter(function (x) { return x !== '(e)'; }).join(', ') + '.' }; }
+    if (k === 'non') return { steps: ['It is a made-up word. It is not in a book.', 'Say each sound.', 'Find the letters for each sound.'], example: a === 'zat' ? 'mip: m, i, p.' : 'zat: z, a, t.' };
+    if (k === 'spell') { var ex = (SPELLEX[it.lv] || ['Say each sound. Check there are letters for every sound.']).filter(function (e) { return e.toLowerCase().indexOf(w.toLowerCase()) < 0; })[0] || 'Say each sound. Check there are letters for every sound.';   /* never the word he is spelling now */
+      return { steps: ['Say the word slowly.', 'Look at each gate.', rule(it)], example: ex }; }
+    if (k === 'swap') { var p = d[2].split('>'); return { steps: ['Say ' + w + '.', 'Take out the sound ' + p[0] + '.', 'Put in the sound ' + p[1] + '. Say the new word.'], example: 'map, p to t: mat.' }; }
+    if (k === 'ls') return { steps: ['Say ' + w + '.', 'Does the vowel say its name? Then it is long.', 'If not, it is short.'], example: 'cake: a says its name. Long.' };
+    if (k === 'chop') return { steps: ['Say ' + w + ' slowly.', 'Hold up a finger for each sound.', 'sh, ch, th and ck are one sound.'], example: 'stamp: s, t, a, m, p. 5.' };
+    if (k === 'adde') return { steps: ['Add an e at the end of ' + w + '.', 'Now the vowel says its name.', 'Say the new word.'], example: 'cap + e = cape.' };
+    if (k === 'cloze') return { steps: ['Read the sentence.', 'Before? -ed. Now? -ing. More than one? -s. Two things side by side? -er. The most of all? -est.', 'Pick the ending that fits.'], example: 'Yesterday: -ed. Jumped. Of the two dogs, Rex is bigger.' };
+    if (k === 'ed') return { steps: ['Say ' + w + '.', 'Listen to the very end.', 'Does it end with tuh, duh, or id?'], example: 'jumped ends with tuh: t.' };
+    if (k === 'oo') return { steps: ['Say ' + w + '.', 'Does oo sound like moon?', 'Or like book?'], example: 'food: like moon.' };
+    if (k === 'oc') return { steps: ['Look at the end of ' + w + '.', 'Ends with a vowel? It is open. The vowel says its name.', 'Ends with a consonant? It is closed.'], example: 'go: open. got: closed.' };
+    if (k === 'split') return String(d[1]).charAt(0) === '#' ? { steps: ['Find the vowels.', 'Each beat has one vowel.', 'Clap each word. Count the claps.'], example: 'ba-na-na: 3 claps.' }
+      : { steps: ['Find the vowels. Each beat has one vowel.', 'Two consonants between them? Split between the two: rab-bit.', 'Only one? Try after the vowel, so it says its name: ti-ger. Not a word? Split after the consonant: cam-el.'], example: 'rab-bit, ti-ger, cam-el.' };
+    var wex = (WSL[it.lv] && WSL[it.lv].example) || '';
+    if (k === 'sort') { var vg = (it.gates || []).every(function (g) { return /^(short|long) [aeiou]$/.test(g); }), ss0 = (WSL[it.lv] && WSL[it.lv].sortSay) || 'sound';
+      if (vg) return { steps: ['Say ' + w + ' slowly.', 'Listen to the vowel in the middle.', 'Ski the gate with that vowel.'], example: it.gates.slice().sort().map(function (g) { var v = g.slice(-1); return /^short/.test(g) ? g + ': ' + SHORTEX[v] : g + ': says its name'; }).join('. ') + '.' };   /* J4 review 2: never one fixed vowel (cat got 'Short o') */
+      return { steps: ['Say ' + w + ' slowly.', rule(it), /sound|vowel|hear/i.test(ss0) ? 'Ski the gate with that sound.' : 'Ski the gate that fits it.'], example: wex }; }
+    if (k === 'find') { var fr = rule(it); return { steps: ['Say each word on the gates.'].concat(/^say each/i.test(fr) ? [] : [fr]).concat(['Ski the word that ' + findTail(it) + '.']), example: wex }; }   /* J4 review 1: 'Say each word' said once */
+    if (k === 'fit') return { steps: ['Read the sentence. Say blank for the gap.', 'Try each word in the gap.', 'Pick the one that makes sense.'], example: wex };
+    if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same: bag, wag.'], example: wex };
+    return { steps: [], example: '' };
+  }
+  var BEATS = { rabbit: 'rab-bit', banana: 'ba-na-na', pencil: 'pen-cil', computer: 'com-pu-ter', sunset: 'sun-set', caterpillar: 'cat-er-pil-lar', basketball: 'bas-ket-ball', basket: 'bas-ket', teacher: 'teach-er', tomato: 'to-ma-to', table: 'ta-ble', watermelon: 'wa-ter-mel-on', water: 'wa-ter', melon: 'mel-on', elephant: 'el-e-phant', elbow: 'el-bow', butterfly: 'but-ter-fly' };
+  function splitWhy(w, a) {   /* why THIS split: the lesson's own step for the letters between the vowels */
+    var parts = String(a).split('-'), mid = (parts[0].slice(-1) + (parts[1] || '').charAt(0)).toLowerCase();
+    if (/[aeiouy]$/.test(parts[0])) return 'The first part ends with a vowel, so the vowel says its name: ' + parts[0] + '.';
+    if (/[^aeiouy]{2}/.test(mid)) return 'Two consonants between the vowels: split between them. ' + parts.join(', ') + '.';
+    return 'The first part ends with a consonant, so the vowel is short: ' + parts[0] + '.';
+  }
+  var SPELLEX = {
+    B4: ['duck: short u, so ck at the end.', 'sock: short o, so ck at the end.'], B5: ['ship: the first sound is sh.', 'chin: the first sound is ch.'],
+    C6: ['puff: short u at the end, so ff.', 'bell: short e at the end, so ll.'], C8: ['jump: j, u, m, p. A letter for every sound.', 'nest: n, e, s, t. A letter for every sound.'],
+    D4: ['cake: the a says its name, so add an e.', 'bike: the i says its name, so add an e.'], E2: ['rain: ai in the middle. play: ay at the end.', 'tail: ai in the middle. day: ay at the end.'],
+    E4: ['boat: oa in the middle. snow: ow at the end.', 'road: oa in the middle. grow: ow at the end.'], E5: ['sheep has ee. leaf has ea. Picture the word you know.', 'rain has ai. boat has oa. Picture the word you know.'],
+    F7: ['bird, turn, her: three spellings of one sound. Picture the word you know.', 'girl, nurse, fern: three spellings of one sound. Picture the word you know.'],
+    G7: ['box ends in x, so add -es: boxes.', 'dish ends in sh, so add -es: dishes.'], H2: ['coin: oi in the middle. boy: oy at the end.', 'oil: oi in the middle. toy: oy at the end.'],
+    I4: ['saw: aw at the end. haul: au in the middle.', 'paw: aw at the end. sauce: au in the middle.'], K3: ['catch: short a, so tch.', 'badge: short a, so dge.'],
+    K7: ['phone: ph says f.', 'graph: ph says f.'], L1: ['make + ing: drop the e. making.', 'ride + ing: drop the e. riding.'], L2: ['run + ing: short u, so double the n. running.', 'stop + ed: short o, so double the p. stopped.'],
+    L3: ['cry + es: the y turns to i. cries.', 'play + ed: a vowel before y. Keep the y. played.'], L6: ['night: igh says i. Picture the word you know.', 'cloud: ou says ow. Picture the word you know.']
+  };
+  window.SNOWHELP = { prompt: prompt, why: why, missSay: missSay, remember: remember, howTo: howTo, sounds: sounds, safe: safe, rule: rule, said: said, BEATS: BEATS, esc: esc };
+})();

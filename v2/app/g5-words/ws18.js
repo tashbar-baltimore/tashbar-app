@@ -1,0 +1,52 @@
+/* v2/app/g5-words/ws18.js: Grade 5 Word Study, Unit 18 (Homographs). Code WS.G5.U18.
+   SOURCE: Mrs. Khaver's Words Book 5, Unit 18: her skill and all 20 words (contest content protest combat permits rebel present insert desert subject minute compact conduct contract refuse conflict research excuse entrance extract); review unusual rewrap dishonest effect affect.
+   New rule: a homograph has one spelling but two meanings, often said two ways: PRES-ent (a gift), pre-SENT (to show). The thing (noun) is usually stressed first; the action (verb) second.
+   The spelling never changes, so learn each word once. Sorted by which part is loud for the meaning on the card (review WS-G5-D: not by its letters). Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g5-ws18', skill: 'I can spell homographs: one spelling, two meanings.', builds: 'Unit 17: prefixes', teams: 'con|com|pro|per|re|ex|en|in|ar|er|ur|ct|ch',
+say: { contest: 'con · test', content: 'con · tent', combat: 'com · bat', compact: 'com · pact', conduct: 'con · duct', contract: 'con · tract', conflict: 'con · flict',
+ protest: 'pro · test', permits: 'per · mits', present: 'pres · ent (s says /z/)', rebel: 'reb · el', refuse: 're · fuse (One meaning is trash!)', research: 're · search',
+ excuse: 'ex · cuse', extract: 'ex · tract', entrance: 'en · trance', insert: 'in · sert',
+ desert: 'des · ert (one s: sand; dessert, two s’s, is the sweet)', subject: 'sub · ject', minute: 'min · ute (one meaning: tiny)',
+ unusual: 'un + usual', rewrap: 're + wrap (silent w)', dishonest: 'dis + honest (silent h)', effect: 'ef · fect (the result: a noun)', affect: 'af · fect (to change something: a verb)', dessert: 'des · sert (two s’s: the sweet)' },
+cue: { contest: 'a game', combat: 'fighting', conduct: 'how you act', contract: 'a deal', conflict: 'a fight', protest: 'a march', present: 'a gift', rebel: 'a fighter', entrance: 'a door', desert: 'sand', subject: 'a topic', minute: '60 seconds',
+ content: 'happy', permits: 'lets', refuse: 'say no', extract: 'pull out', insert: 'put in', excuse: 'to forgive' },
+groups: [
+ { bin: 'first part loud: PRES-ent', tap: 'the first part loud', tapSay: 'Tap words with the first part loud.', words: ['contest', 'combat', 'conduct', 'contract', 'conflict', 'protest', 'present', 'rebel', 'entrance', 'desert', 'subject', 'minute'] },
+ { bin: 'last part loud: pre-SENT', tap: 'the last part loud', tapSay: 'Tap words with the last part loud.', words: ['content', 'permits', 'refuse', 'extract', 'insert'] }
+],
+SENT: {
+ contest: 'Yossi won the spelling ___.', content: 'He was ___ with a simple meal.', combat: 'Soldiers train hard for ___ in battle.', compact: 'The tent folds up small and ___.', conduct: 'Rebbi praised his good ___.', contract: 'Both sides signed the ___.', conflict: 'The two boys solved their ___ calmly.',
+ protest: 'The workers marched in a ___ against the new law.', permits: 'Abba ___ us to stay up late on Purim.', present: 'Bubby gave me a ___.', rebel: 'The ___ would not obey the king.', refuse: 'Never ___ to help a friend.', research: 'He did ___ for his report.',
+ excuse: 'What is your ___ for being late?', extract: 'The dentist had to ___ a tooth.', entrance: 'Meet me at the front ___.', insert: 'Please ___ the coin in the slot.',
+ desert: 'Camels can cross the ___.', subject: 'Math is my favorite ___.', minute: 'Wait one ___, please.'
+},
+CLUE: { compact: 'small and packed tight', conduct: 'the way someone behaves', rebel: 'someone who fights against a ruler', extract: 'to pull out', permits: 'allows', conflict: 'a fight or disagreement' },
+RHY: [ ['effect', ['select', 'neglect'], ['expand', 'extract']], ['dessert', ['alert', 'skirt'], ['dresser', 'protest']], ['confuse', ['amuse', 'accuse'], ['refund', 'extra']], ['tent', ['prevent', 'event'], ['contest', 'permits']] ],
+warm: [ ['unusual', 'Snow in May is unusual.'], ['rewrap', 'Please rewrap the gift.'] ],
+review: [ ['dishonest', 'Cheating is dishonest.'], ['effect', 'The medicine had a good effect.'] ],
+heart: [ ['affect', 'Noise can affect your sleep.'], ['dessert', 'We had cake for dessert.'] ],
+sortSay: 'Say it with its meaning. Which part is loud?', sortHint: 'A thing: often the first part. An action: often the last.',
+hook: { label: 'The present', title: 'Same letters, two meanings.', pic: '/pics/g2m-gift-box-ribbon.webp', alt: 'A wrapped box tied with a ribbon',
+ pair: [ { text: 'Bubby gave me a <b>present</b>.' },
+         { text: 'I will <b>present</b> my project.' } ],
+ point: 'Say PRES-ent for a gift. Say pre-SENT for to show. The sentence tells you which one.' },
+hookb: { kind: 'pick', say: 'Which meaning fits here?', show: '<p class="spsent">Bubby gave me a present.</p>', opts: ['PRES-ent: a gift', 'pre-SENT: to show'], right: 0, n: 'present',
+ why: 'A gift: <b>PRES-ent</b>. Same spelling either way.', pay: 'A gift!' },
+teach: [
+ { label: 'desert', title: 'Watch me spell <em>desert</em>.', parts: ['des', 'ert'], notes: ['DES-ert: a sandy place.', 'Say de-SERT for to leave. Same spelling, one s.'], end: 'des · ert: desert.' },
+ { label: 'minute', title: 'Now <em>minute</em>.', parts: ['min', 'ute'], notes: ['MIN-ute: sixty seconds.', 'Say my-NUTE for very tiny. Same spelling!'], end: 'min · ute: minute.' },
+ { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'Say con-DUCT for to lead a band. Same spelling.'], end: 'con · duct: conduct.' }
+],
+who: { kind: 'who', say: 'How do you spell "research"? Who’s right?', show: '<p class="spsent">He did ___ for his report.</p>',
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'research' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'reserch' } ], right: 0, c: 'reaserch',
+ why: 're + search: <b>research</b>.', pay: 'Shmuli found search!', hint: 'Spell search inside it.' },
+we3: { w: 'entrance', hint: 'It is en, then trance.' },
+par: { who: 'Yehuda', pic: '/pics/g2m-gift-box-ribbon.webp', alt: 'A wrapped present',
+ text: 'I won the spelling contesst. Bubby gave me a presant. It was a book about the dessert. One minit later I began to read. I did reserch on camels. I was very contant.',
+ fix: [['contesst', 'contest'], ['presant', 'present'], ['dessert', 'desert'], ['minit', 'minute'], ['reserch', 'research'], ['contant', 'content']] },
+oops: { say: 'Avi wrote dessert for the sandy place. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+ wrote: 'Camels can cross the <b>dessert</b>.', opts: ['Dessert, with two s’s, is the sweet.', 'Desert has a long e.', 'Desert ends with irt.'], right: 0, n: 's',
+ why: 'The sandy place has one s: <b>desert</b>.', pay: 'One s for sand!', w: 'desert' },
+done: { say: 'I can spell homographs!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
+});

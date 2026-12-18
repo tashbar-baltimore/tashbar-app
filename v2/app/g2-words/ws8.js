@@ -1,0 +1,301 @@
+/* v2/app/g2-words/ws8.js: Grade 2 Word Study, Unit 8 (Soft c and soft g).
+   SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 8: her word list, review and heart words, word sort, rhymes, meanings, sentences and spelling test.
+   Changes from the book: boys' names; Ima/Abba in sentences; her unit has no proofread page, so the note is written in her style. Builds on: Units 4-7: the silent e. Engine: ws-unit.js. */
+WSU({
+"id": "g2-ws8",
+"skill": "I can spell words with soft c and soft g.",
+"builds": "Units 1-7: c as in cat and g as in got",
+"groups": [
+{
+"bin": "soft c: ce (as in spice)",
+"tap": "soft c",
+"words": [
+"trace",
+"place",
+"space",
+"ice",
+"mice"
+]
+},
+{
+"bin": "soft g: ge, dge (as in page)",
+"tap": "soft g",
+"words": [
+"badge",
+"cage",
+"bulge",
+"range",
+"barge"
+]
+}
+],
+"SENT": {
+"badge": "The cop has a ___ on his vest.",
+"trace": "___ the line with your pen.",
+"place": "Avi won first ___ in the race.",
+"range": "Cows graze on the ___.",
+"space": "The stars shine in ___.",
+"ice": "The pond froze into ___.",
+"cage": "The bird sings in its ___.",
+"mice": "Two ___ ran from the cat.",
+"barge": "A ___ floats on the lake.",
+"bulge": "His bag has a ___ from his big lunch."
+},
+"CLUE": {
+"barge": "a flat boat for big loads",
+"ice": "it can melt in the sun",
+"bulge": "a bump that sticks out",
+"cage": "a pen with bars for a pet",
+"mice": "a cat hunts them"
+},
+"RHY": [
+[
+"nice",
+[
+"ice",
+"mice"
+],
+[
+"cage",
+"badge"
+]
+],
+[
+"page",
+[
+"cage",
+"stage"
+],
+[
+"place",
+"ice"
+]
+],
+[
+"face",
+[
+"place",
+"space"
+],
+[
+"range",
+"barge"
+]
+],
+[
+"large",
+[
+"barge",
+"charge"
+],
+[
+"trace",
+"mice"
+]
+],
+[
+"race",
+[
+"trace",
+"lace"
+],
+[
+"bulge",
+"cage"
+]
+]
+],
+"warm": [
+[
+"fun",
+"We had fun."
+],
+[
+"plum",
+"I ate a plum."
+]
+],
+"review": [
+[
+"mule",
+"The mule has the bag."
+],
+[
+"huge",
+"He had a huge bag."
+]
+],
+"heart": [
+[
+"wash",
+"Wash your hands."
+],
+[
+"saw",
+"I saw a bird."
+]
+],
+"sortSay": "Soft c or soft g?",
+"sortHint": "The c before e says /s/. The g before e often says /j/.",
+"hook": {
+"label": "The stars",
+"title": "Soft c and soft g.",
+"pic": "/pics/big-dipper-and-north-star.webp",
+"alt": "Night sky with bright stars above mountains",
+"pair": [
+{
+"text": "The <b>mice</b> ran.",
+"pic": "/pics/ws-w-mice.webp",
+"alt": "Two small grey mice"
+},
+{
+"text": "The bird is in a <b>cage</b>.",
+"pic": "/pics/ws-w-cage.webp",
+"alt": "An empty round birdcage"
+}
+],
+"point": "In <b>mice</b>, the c says /s/. In <b>cage</b>, the g says /j/."
+},
+"hookb": {
+"kind": "pick",
+"say": "In which word does c say /s/?",
+"show": "<p class=\"spsent\">soft c: c says /s/ before e</p>",
+"opts": [
+"cub",
+"ice"
+],
+"right": 1,
+"n": "ice",
+"why": "i · <b>c</b> · e. c before e says /s/. <b>ice</b>.",
+"pay": "Ice has soft c!"
+},
+"teach": [
+{
+"label": "soft c",
+"title": "Watch me spell <em>ice</em>.",
+"parts": [
+"i",
+"c",
+"e"
+],
+"notes": [
+"Long i: /ī/. Write <b>i</b>.",
+"/s/. Before e, c says /s/. Write <b>c</b>.",
+"Add <b>e</b>. It makes c soft and i long."
+],
+"end": "The c before e says /s/: ice."
+},
+{
+"label": "soft g",
+"title": "Now <em>cage</em>.",
+"parts": [
+"c",
+"a",
+"g",
+"e"
+],
+"notes": [
+"/k/. Write <b>c</b>.",
+"Long a. Write <b>a</b>.",
+"/j/. Here g says /j/. Write <b>g</b>.",
+"Add <b>e</b>. It makes this g soft."
+],
+"end": "Before e, g often says /j/: cage. (Not always: get.)"
+},
+{
+"label": "dge",
+"title": "A rule for <em>badge</em>.",
+"parts": [
+"b",
+"a",
+"dge"
+],
+"notes": [
+"/b/. Write <b>b</b>.",
+"Short a. Write <b>a</b>.",
+"Short vowel, then /j/ at the end? Write <b>dge</b>."
+],
+"end": "Short vowel, then /j/: dge, as in badge."
+}
+],
+"who": {
+"kind": "who",
+"say": "How do you spell \"badge\"? Who's right?",
+"show": "<p class=\"spsent\">The cop has a ___ on his vest.</p>",
+"opts": [
+{
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "baje"
+},
+{
+"name": "Dovid",
+"pic": "/pics/ws-pose-dovid-think.webp",
+"say": "badge"
+}
+],
+"c": "bage",
+"right": 1,
+"why": "Short a, then /j/ at the end: write <b>dge</b>. <b>badge</b>.",
+"pay": "Dovid used the dge rule!",
+"hint": "Short vowel, then /j/ at the end."
+},
+"we3": {
+"w": "space",
+"hint": "The c before e says /s/."
+},
+"par": {
+"who": "Shmuli",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
+"text": "My class has two pet myce. They live in a cajge. It is a nice plase for them. They have lots of spase to run. They get a drink, not ise. My rebbe gave me a bajge for my job with them.",
+"fix": [
+[
+"myce",
+"mice"
+],
+[
+"cajge",
+"cage"
+],
+[
+"plase",
+"place"
+],
+[
+"spase",
+"space"
+],
+[
+"ise",
+"ice"
+],
+[
+"bajge",
+"badge"
+]
+]
+},
+"oops": {
+"say": "Dovid spelled place as plase. Why?",
+"pic": "/pics/ws-pose-dovid-write.webp",
+"alt": "Dovid",
+"wrote": "Avi won first <b>plase</b>.",
+"opts": [
+"Place ends in ce, like space.",
+"He left out the l.",
+"Place needs two a's."
+],
+"right": 0,
+"n": "ce",
+"why": "In <b>place</b>, c before e says /s/. Write <b>ce</b>.",
+"pay": "Place has ce!",
+"w": "place"
+},
+"done": {
+"say": "I can spell soft c and soft g!",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
+"home": "Ask someone to read you the 10 words. Spell each one."
+}
+});

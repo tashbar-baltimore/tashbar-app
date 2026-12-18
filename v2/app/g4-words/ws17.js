@@ -1,0 +1,50 @@
+/* v2/app/g4-words/ws17.js: Grade 4 Word Study, Unit 17 (Inflectional endings: y to i). Code WS.G4.U17.
+   SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 17: her skill and words (funnier replied easily merrier prettily).
+   Added (same pattern, until the full list is in): happier, tiniest, cried, carried, tried, happily, busily. Our own sentences.
+   New rule: a word ends in a consonant + y? Change y to i before er, est, ed or ly (funny, funnier). Keep the y before ing (crying),
+   and after a vowel (played). Builds on: Unit 14 (babies) and Unit 16 (ed, ing). Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g4-ws17', skill: 'I can change y to i before an ending.', builds: 'Unit 14: plurals with ies; Unit 16: ed and ing', teams: 'ie|er|est|ed|ly|ea|nn|rr|pp',
+say: { funniest: 'funny: y to i, + est', skipping: 'skip + p + ing', saving: 'save, drop the e, + ing', says: 's · ay · s (ay sounds like e here: a heart word)', funnier: 'funny: y to i, + er', merrier: 'merry: y to i, + er', happier: 'happy: y to i, + er', tiniest: 'tiny: y to i, + est',
+ replied: 'reply: y to i, + ed', cried: 'cry: y to i, + ed', carried: 'carry: y to i, + ed', tried: 'try: y to i, + ed',
+ easily: 'easy: y to i, + ly', prettily: 'pretty: y to i, + ly', happily: 'happy: y to i, + ly', busily: 'busy: y to i, + ly' },
+groups: [
+ { blank: 'er$|est$', bin: 'compares: + er, est', tap: 'er or est', tapSay: 'Tap the words that compare.', words: ['funnier', 'merrier', 'happier', 'tiniest'] },
+ { blank: 'ed$', bin: 'already happened: + ed', tap: 'ed', tapSay: 'Tap the words that already happened.', words: ['replied', 'cried', 'carried', 'tried'] },
+ { blank: 'ly$', bin: 'tells how: + ly', tap: 'ly', tapSay: 'Tap the words that tell how.', words: ['easily', 'prettily', 'happily', 'busily'] }
+],
+SENT: {
+ crying: 'The baby is ___ again.',
+ funnier: 'His second joke was ___ than the first.', merrier: 'The more friends, the ___!', happier: 'I feel ___ after a nap.', tiniest: 'This is the ___ shell I ever saw.',
+ replied: 'He ___ to my letter.', cried: 'The baby ___ all night.', carried: 'Abba ___ the heavy box.', tried: 'I ___ my best.',
+ easily: 'He won the race ___.', prettily: 'The table was set ___ for Yom Tov.', happily: 'The boys sang ___.', busily: 'The bees worked ___.'
+},
+CLUE: { merrier: 'more jolly, like "the more the ___"', replied: 'answered', busily: 'in a busy way', tiniest: 'the smallest of all', easily: 'with no trouble', prettily: 'in a pretty way' },
+RHY: [ ['side', ['cried', 'replied'], ['sad', 'easily']], ['fried', ['tried', 'dried'], ['fed', 'merrier']], ['sunnier', ['funnier', 'runnier'], ['sooner', 'carried']], ['shiniest', ['tiniest', 'whiniest'], ['shortest', 'happily']], ['hurried', ['worried', 'scurried'], ['hurt', 'busily']] ],
+warm: [ ['skipping', 'We went skipping home.'], ['saving', 'I am saving my money.'] ],
+review: [ ['hobbies', 'His hobbies are fun.'], ['knock', 'Knock on the door.'] ],
+heart: [ ['friend', 'My friend helped me.'], ['buy', 'We buy challah on Friday.'], ['says', 'Ima says it is time.'] ],
+sortSay: 'Hear each word. Sort by its ending.', sortHint: 'Compares? Already happened? Tells how?',
+hook: { label: 'Scout', title: 'When y turns to i.', pic: '/pics/core-c45-b2-ch8.webp', alt: 'A search dog licks a boy’s face while a ranger arrives',
+ pair: [ { text: 'He laughed <b>happily</b>.' },
+         { text: 'It was the <b>funniest</b> joke.' } ],
+ point: 'Happy and funny end in a consonant + y. Change the y to i, then add the ending (not before ing).' },
+hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">He ___ to my letter.</p>', opts: ['replyed', 'replied'], right: 1, n: 'replied',
+ why: 'Reply ends in l + y. Change y to i, add ed: <b>replied</b>.', pay: 'y to i!' },
+teach: [
+ { label: 'er', title: 'Watch me spell <em>funnier</em>.', parts: ['funn', 'i', 'er'], notes: ['The base word is <b>funny</b>. Before the y is n, a consonant.', 'So change y to <b>i</b>.', 'Add <b>er</b>.'], end: 'Funny → funnier.' },
+ { label: 'ed', title: 'Now <em>replied</em>.', parts: ['repl', 'i', 'ed'], notes: ['The base word is <b>reply</b>. Before the y is l, a consonant.', 'Change y to <b>i</b>.', 'Add <b>ed</b>.'], end: 'Reply → replied.' },
+ { label: 'ly', title: 'Now <em>easily</em>.', parts: ['eas', 'i', 'ly'], notes: ['The base word is <b>easy</b>. Before the y is s, a consonant.', 'Change y to <b>i</b>.', 'Add <b>ly</b>.'], end: 'Easy → easily. But crying keeps its y!' }
+],
+who: { kind: 'who', say: 'How do you spell "carried"? Who’s right?', show: '<p class="spsent">Abba ___ the heavy box.</p>',
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'carried' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'carryed' } ], right: 0, c: 'caried',
+ why: 'Carry: r + y, so y to i: <b>carried</b>.', pay: 'Naftali changed y to i!', hint: 'What comes before the y?' },
+we3: { w: 'happier', hint: 'Happy: change y to i, add er.' },
+par: { who: 'Tzvi Hirsch', pic: '/pics/core-c45-b2-ch8.webp', alt: 'A dog licks a boy',
+ text: 'Scout found me easyly. I cryed a little, and then I laughed. The ranger carryed my pack. I tryed to stand up. Scout was the funnyest dog. I felt happyer at once.',
+ fix: [['easyly', 'easily'], ['cryed', 'cried'], ['carryed', 'carried'], ['tryed', 'tried'], ['funnyest', 'funniest'], ['happyer', 'happier']] },
+oops: { say: 'Shmuli spelled crying as criing. Why is it wrong?', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli',
+ wrote: 'The baby is <b>criing</b>.', opts: ['Keep the y before ing.', 'Cry changes y to e.', 'Crying has two r’s.'], right: 0, n: 'ing',
+ why: 'Before ing, the y stays: <b>crying</b>. Two i’s would look odd!', pay: 'Keep y before ing!', w: 'crying' },
+done: { say: 'I can change y to i!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
+});

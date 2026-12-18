@@ -32,11 +32,31 @@ window.NK_UNITS = [
     ['u8-opener', 'opener8.html', 'book', 'Learn it'], ['u8-hide', 'hide8.html', 'towel', 'How many hiding?'], ['u8-shake', 'shake8.html', 'hand', 'Shake and spill'],
     ['u8-bond', 'bond8.html', 'cards', 'Bond builder'], ['u8-mistake', 'mistake8.html', 'glass', 'Find the mistake'],
     ['u8-review', 'review8.html', 'towel', 'Review time'], ['u8-check', 'check8.html', 'trophy', 'Show me'] ] },
-  { n: 9, name: 'Parts of 10', say: 'Unit nine. Parts of ten.', stops: [] },
-  { n: 10, name: 'Making 10', say: 'Unit ten. Making ten.', stops: [] },
-  { n: 11, name: 'Adding and taking away to 5', say: 'Unit eleven. Adding and taking away.', stops: [] },
-  { n: 12, name: 'Adding and taking away to 10', say: 'Unit twelve. Adding to ten.', stops: [] },
-  { n: 13, name: 'Teen numbers', say: 'Unit thirteen. Ten and some more.', stops: [] },
-  { n: 14, name: 'Counting to 100', say: 'Unit fourteen. Counting to one hundred.', stops: [] },
-  { n: 15, name: 'Graduation', say: 'Graduation!', stops: [] }
+  { n: 9, name: 'Parts of 10', say: 'Unit nine. Parts of ten.', stops: [
+    ['u9-opener', 'opener9.html', 'book', 'Learn it'], ['u9-hide', 'hide9.html', 'towel', 'Under the basket'], ['u9-shake', 'shake9.html', 'hand', 'Shake and spill'],
+    ['u9-split', 'split9.html', 'cards', 'Split it'], ['u9-mistake', 'mistake9.html', 'glass', 'Find the mistake'],
+    ['u9-review', 'review9.html', 'towel', 'Review time'], ['u9-check', 'check9.html', 'trophy', 'Show me'] ] },
+  { n: 10, name: 'Making 10', say: 'Unit ten. Making ten.', stops: [
+    ['u10-opener', 'opener10.html', 'book', 'Learn it'], ['u10-fill', 'fill10.html', 'hand', 'Fill the tin'], ['u10-pairs', 'pairs10.html', 'cards', 'Ten friends'],
+    ['u10-cherry', 'cherry10.html', 'hand', 'Make a ten'], ['u10-mistake', 'mistake10.html', 'glass', 'Find the mistake'],
+    ['u10-review', 'review10.html', 'towel', 'Review time'], ['u10-check', 'check10.html', 'trophy', 'Show me'] ] },
+  { n: 11, name: 'Adding and taking away to 5', say: 'Unit eleven. Adding and taking away.', stops: [
+    ['u11-opener', 'opener11.html', 'book', 'Learn it'], ['u11-join', 'join11.html', 'hand', 'Come in!'], ['u11-take', 'takeaway11.html', 'hand', 'Take away'],
+    ['u11-signs', 'signs11.html', 'cards', 'Story to signs'], ['u11-facts', 'facts11.html', 'cards', 'Quick facts'], ['u11-mistake', 'mistake11.html', 'glass', 'Find the mistake'],
+    ['u11-review', 'review11.html', 'towel', 'Review time'], ['u11-check', 'check11.html', 'trophy', 'Show me'] ] },
+  { n: 12, name: 'Adding and taking away to 10', say: 'Unit twelve. Adding to ten.', stops: [
+    ['u12-opener', 'opener12.html', 'book', 'Learn it'], ['u12-story', 'story12.html', 'cards', 'Story builder'], ['u12-hop', 'hop12.html', 'hand', 'Hop on!'],
+    ['u12-tenadd', 'tenadd12.html', 'hand', 'Ten-frame add'], ['u12-mistake', 'mistake12.html', 'glass', 'Find the mistake'],
+    ['u12-review', 'review12.html', 'towel', 'Review time'], ['u12-check', 'check12.html', 'trophy', 'Show me'] ] },
+  { n: 13, name: 'Teen numbers', say: 'Unit thirteen. Ten and some more.', stops: [
+    ['u13-opener', 'opener13.html', 'book', 'Learn it'], ['u13-build', 'build13.html', 'hand', 'Ten and some more'], ['u13-bundle', 'bundle13.html', 'hand', 'Bundle it'],
+    ['u13-race', 'race13.html', 'cards', 'Path race to 20'], ['u13-trace', 'trace13.html', 'book', 'Trace it'], ['u13-mistake', 'mistake13.html', 'glass', 'Find the mistake'],
+    ['u13-review', 'review13.html', 'towel', 'Review time'], ['u13-check', 'check13.html', 'trophy', 'Show me'] ] },
+  { n: 14, name: 'Counting to 100', say: 'Unit fourteen. Counting to one hundred.', stops: [
+    ['u14-opener', 'opener14.html', 'book', 'Learn it'], ['u14-tens', 'tens14.html', 'hand', 'Tens train'], ['u14-chart', 'chart14.html', 'cards', 'Hundred chart'],
+    ['u14-hop', 'hop14.html', 'hand', 'Count on from here'], ['u14-mistake', 'mistake14.html', 'glass', 'Find the mistake'],
+    ['u14-review', 'review14.html', 'towel', 'Review time'], ['u14-check', 'check14.html', 'trophy', 'Show me'] ] },
+  { n: 15, name: 'Graduation', say: 'Graduation!', stops: [
+    ['u15-chant', 'grad-chant.html', 'book', 'The year\u2019s chant'], ['u15-parade1', 'grad-parade1.html', 'cards', 'Year parade 1'],
+    ['u15-parade2', 'grad-parade2.html', 'cards', 'Year parade 2'], ['u15-mixed', 'grad-mixed.html', 'trophy', 'Graduation'] ] }
 ];

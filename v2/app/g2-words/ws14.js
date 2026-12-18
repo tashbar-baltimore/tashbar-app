@@ -1,0 +1,308 @@
+/* v2/app/g2-words/ws14.js: Grade 2 Word Study, Unit 14 (Long e teams).
+   SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 14: her word list, review and heart words, word sort, rhymes, meanings, sentences, proofread paragraph and spelling test.
+   Changes from the book: boys' names, Ima and Abba; the encyclopedia is "a book". Builds on: Units 11-13: long a, i and o teams. Engine: ws-unit.js. Code: WS.G2.U14. */
+WSU({
+"id": "g2-ws14",
+"skill": "I can spell long e with e, ee, ea, ie, y and ey.",
+"builds": "Units 11-13: vowel teams (ai, igh, oa)",
+"groups": [
+{
+"bin": "ee (as in see)",
+"tap": "ee",
+"words": [
+"bee",
+"need",
+"queen"
+]
+},
+{
+"bin": "ea (as in eat)",
+"tap": "ea",
+"words": [
+"mean",
+"leaf"
+]
+},
+{
+"bin": "ie, y, ey, e",
+"tap": "ie, y, ey, e",
+"words": [
+"thief",
+"chief",
+"pony",
+"keys",
+"we"
+]
+}
+],
+"SENT": {
+"keys": "Abba has the ___ to the van.",
+"chief": "The fire ___ is in charge.",
+"mean": "A red sign can ___ stop.",
+"we": "___ can win as a team!",
+"queen": "Esther was the ___.",
+"bee": "A ___ can sting.",
+"need": "I ___ a pen.",
+"leaf": "A ___ fell from the tree.",
+"thief": "The ___ ran off with the bag.",
+"pony": "I rode a ___."
+},
+"CLUE": {
+"pony": "a horse that is not big",
+"leaf": "part of a plant",
+"bee": "it can buzz and sting",
+"thief": "one who steals",
+"need": "must have"
+},
+"RHY": [
+[
+"see",
+[
+"bee",
+"we"
+],
+[
+"need",
+"leaf"
+]
+],
+[
+"feed",
+[
+"need",
+"seed"
+],
+[
+"mean",
+"keys"
+]
+],
+[
+"peas",
+[
+"keys",
+"bees"
+],
+[
+"leaf",
+"need"
+]
+],
+[
+"lean",
+[
+"mean",
+"queen"
+],
+[
+"bee",
+"leaf"
+]
+],
+[
+"brief",
+[
+"thief",
+"chief"
+],
+[
+"keys",
+"need"
+]
+]
+],
+"warm": [
+[
+"toast",
+"I ate toast."
+],
+[
+"show",
+"Show me the way."
+]
+],
+"review": [
+[
+"grow",
+"We will grow beans."
+],
+[
+"toe",
+"I have a big toe."
+]
+],
+"heart": [
+[
+"every",
+"I see him every week."
+],
+[
+"special",
+"Shabbos is special."
+]
+],
+"sortSay": "Sort by how long e is spelled.",
+"sortHint": "Look for ee, ea, or the rest.",
+"hook": {
+"label": "Find out",
+"title": "Long e, many ways.",
+"pic": "/pics/ws-u14-book.webp",
+"alt": "Chaim reads a book about a pony and a bee",
+"pair": [
+{
+"text": "Feed the <b>pony</b>.",
+"pic": "/pics/ws-w-pony.webp",
+"alt": "A small brown pony"
+},
+{
+"text": "A <b>bee</b> can sting.",
+"pic": "/pics/ws-w-bee.webp",
+"alt": "A honeybee on a flower"
+}
+],
+"point": "<b>Pony</b> ends with y. <b>Bee</b> has ee. Both say long e."
+},
+"hookb": {
+"kind": "pick",
+"say": "Which word has long e spelled ee?",
+"show": "<p class=\"spsent\">long e: <b>ee</b> as in see</p>",
+"opts": [
+"bee",
+"leaf"
+],
+"right": 0,
+"n": "bee",
+"why": "b · <b>ee</b>. Long e spelled <b>ee</b>.",
+"pay": "Bee has ee!"
+},
+"teach": [
+{
+"label": "ee",
+"title": "Watch me spell <em>need</em>.",
+"parts": [
+"n",
+"ee",
+"d"
+],
+"notes": [
+"/n/. Write <b>n</b>.",
+"Long e. Here it is <b>ee</b>.",
+"/d/. Write <b>d</b>."
+],
+"end": "The ee says long e: need."
+},
+{
+"label": "ea",
+"title": "Now <em>leaf</em>.",
+"parts": [
+"l",
+"ea",
+"f"
+],
+"notes": [
+"/l/. Write <b>l</b>.",
+"Long e. Here it is <b>ea</b>.",
+"/f/. Write <b>f</b>."
+],
+"end": "The ea often says long e: leaf."
+},
+{
+"label": "y at the end",
+"title": "Now <em>pony</em>.",
+"parts": [
+"p",
+"o",
+"n",
+"y"
+],
+"notes": [
+"/p/. Write <b>p</b>.",
+"Long o. Write <b>o</b>.",
+"/n/. Write <b>n</b>.",
+"Long e at the end of a two-part word? Often <b>y</b>."
+],
+"end": "The y at the end of a two-part word often says long e: pony."
+}
+],
+"who": {
+"kind": "who",
+"say": "How do you spell \"pony\"? Who's right?",
+"show": "<p class=\"spsent\">I rode a ___.</p>",
+"opts": [
+{
+"name": "Dovid",
+"pic": "/pics/ws-pose-dovid-think.webp",
+"say": "pony"
+},
+{
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "ponee"
+}
+],
+"c": "ponie",
+"right": 0,
+"why": "Long e at the end of a two-part word is often <b>y</b>. <b>pony</b>.",
+"pay": "Dovid used y at the end!",
+"hint": "Say po · ny. Which letter ends it?"
+},
+"we3": {
+"w": "queen",
+"hint": "Long e here is ee."
+},
+"par": {
+"who": "Chaim",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
+"text": "Chaim has a fact sheet. It has what he will ned. It tells how to feed a pone. It tells why a bie sting hurts. It tells what a qeen bee eats. Do white clouds meen it will be fine? Wea can find out!",
+"fix": [
+[
+"ned",
+"need"
+],
+[
+"pone",
+"pony"
+],
+[
+"bie",
+"bee"
+],
+[
+"qeen",
+"queen"
+],
+[
+"meen",
+"mean"
+],
+[
+"Wea",
+"we"
+]
+]
+},
+"oops": {
+"say": "Avi wrote theef. Why is it wrong?",
+"pic": "/pics/ws-pose-avi-worried.webp",
+"alt": "Avi",
+"wrote": "The <b>theef</b> ran off with the bag.",
+"opts": [
+"Thief has ie.",
+"He left out the h.",
+"Thief needs an e at the end."
+],
+"right": 0,
+"n": "ie",
+"why": "In <b>thief</b> and <b>chief</b>, long e is spelled <b>ie</b>.",
+"pay": "Thief has ie!",
+"w": "thief"
+},
+"done": {
+"say": "I can spell long e teams!",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
+"home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
+},
+"teams": "ee|ea|ie|ey"
+});

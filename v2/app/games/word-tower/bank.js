@@ -1,0 +1,222 @@
+/* v2/app/games/word-tower/bank.js: THE WORD TOWER (seat GAME6, PROMPT-V6 section 2 step 3.3), the reading game: the item bank and THE JUDGE.
+   One level (a floor of the tower) per reading lesson, in skill order, with that lesson's own skill, people and words
+   (v2/app/reading/r3-1 .. r6-5). The page never decides right or wrong: it sends TOWERBANK.judge(level, item number, what he tapped)
+   and gets the verdict back.
+   Item kinds:
+     ['pick', text, ask, [right, wrong, wrong], why]  three lanterns; he lights the one that answers
+     ['word', text, ask, [right words], why]           he aims the beam at a word in the message (any word in the list is right)
+     ['line', text, ask, right sentence, why]           he aims the beam at a sentence of the message
+   Two-right test (PROMPT-V6 section 4), done by hand on every item: a pick has one answer the text supports; a 'word' lists every word
+   that answers (pressed AND folded both show kneaded); a 'line' has one sentence that proves it, and the others are about something
+   else. Level 3 messages keep sentences to 8 words and blocks to 20 (RULES readability), Level 4 to 30, Level 6 to 40. */
+(function () {
+  var L = [
+    { id: 'R3-1', skill: 'RDG.L03.01', lesson: 'reading/r3-1', name: 'Who, what, where, when', items: [
+      ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. Winter tells the time of year.'],
+      ['word', 'Eli runs into the house. He comes back with a plum.', 'What does Eli bring back? Tap it.', ['plum'], 'He comes back with a <b>plum</b>. House tells where he ran.'],
+      ['word', 'Hop sits on the snowman. He is the new nose!', 'Who sits on the snowman? Tap the name.', ['Hop'], '<b>Hop</b> sits on the snowman. Hop is the who.'],
+      ['pick', 'After lunch, Abba calls from the door. The boys run in.', 'When does Abba call?', ['after lunch', 'from the door', 'the boys run in'], 'When: <b>after lunch</b>. From the door tells where.'],
+      ['pick', 'Shmuli and Eli come back out. They see little paw prints by the snowman.', 'Where are the paw prints?', ['by the snowman', 'in the house', 'on the window'], 'The prints are <b>by the snowman</b>.'],
+      ['word', 'Shmuli and Eli jump in the deep snow. Then they make a snowman.', 'Where do they jump? Tap the word.', ['snow'], 'They jump in the deep <b>snow</b>. That tells where.'],
+      ['pick', 'Eli sets a black hat on top. Shmuli adds two eyes.', 'What does Eli put on top?', ['a black hat', 'two eyes', 'a purple plum'], 'Eli sets <b>a black hat</b> on top.'],
+      ['word', 'On Sunday morning, Abba makes hot cocoa. The boys drink it.', 'Tap the word that tells when.', ['Sunday', 'morning'], 'On <b>Sunday morning</b>. Both words tell when.']
+    ] },
+    { id: 'R3-2', skill: 'RDG.L03.02', lesson: 'reading/r3-2', name: 'Why did it happen?', items: [
+      ['pick', 'Hop smells the cake. He wants a taste. Hop jumps up high!', 'Why does Hop jump?', ['He wants a taste.', 'He is afraid of the big oven.', 'He wants to go to sleep.'], 'He jumps because <b>he wants a taste</b>.'],
+      ['pick', 'Hop lands on the cake. Now the cake is flat.', 'Why is the cake flat?', ['Hop lands on it.', 'The oven is much too hot.', 'Zeidy cuts it into pieces.'], 'It is flat because <b>Hop lands on it</b>.'],
+      ['line', 'Shmuli makes a tall cake. It is a gift for Zeidy. Hop sits in the flour.', 'Why does Shmuli make it? Tap the sentence.', 'It is a gift for Zeidy.', 'He makes it because <b>it is a gift for Zeidy</b>.'],
+      ['pick', 'The stand tips over. The gift is a mess.', 'Why is the gift a mess?', ['The stand tips over.', 'Zeidy opens the door.', 'The cream is white.'], 'It is a mess because <b>the stand tips over</b>.'],
+      ['line', 'Abba puts the pan in the oven. The cake must bake a long time. Shmuli waits.', 'Why does Shmuli wait? Tap the sentence.', 'The cake must bake a long time.', 'He waits because <b>the cake must bake a long time</b>.'],
+      ['pick', 'The cake is flat. Shmuli throws up his hands. Oh no!', 'Why does Shmuli throw up his hands?', ['The cake is flat.', 'He wants to wave hello to Abba.', 'He sees a bird.'], 'He throws up his hands because <b>the cake is flat</b>.'],
+      ['word', 'Hop sits in a sack of flour. Now Hop is all white!', 'Why is Hop white? Tap the word.', ['flour'], 'He sat in <b>flour</b>. That is why he is white.'],
+      ['pick', 'Abba just laughs. A flat cake is still sweet.', 'Why does Abba laugh?', ['A flat cake is still sweet.', 'Hop is hungry.', 'The oven is cold.'], 'Abba laughs because <b>a flat cake is still sweet</b>.']
+    ] },
+    { id: 'R3-3', skill: 'RDG.L03.03', lesson: 'reading/r3-3', name: 'Read the clues', items: [
+      ['pick', 'Eli looks at the dark door. He grabs Shmuli\'s arm.', 'How does Eli feel?', ['afraid', 'sleepy', 'hungry'], 'A dark door and a grab: he is <b>afraid</b>.'],
+      ['word', 'Inside, it is dark. Zeidy lifts a lamp. They hear maa, maa.', 'A goat is there. Tap the clue word.', ['maa'], '<b>Maa</b> is the sound a goat makes.'],
+      ['pick', 'The baby goat is tiny. It is still wet.', 'What do the clues tell you?', ['It was just born.', 'It is very old.', 'It is very big.'], 'Tiny and still wet: <b>it was just born</b>.'],
+      ['pick', 'Eli claps his hands. He laughs with Zeidy.', 'How does Eli feel now?', ['happy', 'afraid', 'tired'], 'Claps and laughs: he is <b>happy</b>.'],
+      ['word', 'Shmuli\'s tummy rumbles. He runs to the table.', 'He is hungry. Tap a clue word.', ['rumbles', 'table'], 'A tummy that <b>rumbles</b> is hungry, and he runs to the <b>table</b> to eat.'],
+      ['pick', 'Zeidy winks. “Come and see the barn!”', 'What does the wink tell you?', ['Zeidy has a happy surprise.', 'Zeidy is very sad.', 'The barn is empty.'], 'A wink means <b>a happy surprise</b>.'],
+      ['pick', 'Shmuli wears mittens and a hat. He can see his breath.', 'What is the day like?', ['very cold', 'very hot', 'very dark'], 'You see your breath when it is <b>very cold</b>.'],
+      ['word', 'The boys walk on the dirt path. Their shoes are full of mud.', 'The path is wet. Tap the clue word.', ['mud'], '<b>Mud</b> is wet dirt.']
+    ] },
+    { id: 'R3-4', skill: 'RDG.L03.04', lesson: 'reading/r3-4', name: 'What I think, and why', items: [
+      ['pick', 'Eli folds his arms. “I want to eat in the sukkah!” he says.', 'Which reason shows Eli is upset?', ['He folds his arms.', 'He holds a big box over his head.', 'He eats his soup.'], 'Folded arms show he is <b>upset</b>.'],
+      ['line', 'Abba knows the rule for rain. The boys look out. Hop sits in a boot.', 'I think Abba is wise. Tap the reason.', 'Abba knows the rule for rain.', 'The reason: <b>Abba knows the rule for rain</b>.'],
+      ['pick', 'Shmuli hangs the chain. Eli holds the end.', 'They are a good team. Which reason fits?', ['They work on it together.', 'The chain is red and green.', 'It rains very hard that day.'], 'A team: <b>they work on it together</b>.'],
+      ['pick', '', 'Which one is what someone thinks?', ['The sukkah is the best place.', 'The chain is red and green.', 'It rains four days later.'], '<b>Best</b> is what someone thinks. The others are facts.'],
+      ['line', 'Abba and the boys run in. They hold a box over their heads. Hop hops.', 'I think they are smart. Tap the reason.', 'They hold a box over their heads.', 'Smart: <b>they hold a box over their heads</b> to stay dry.'],
+      ['pick', 'A rainbow shines over the sukkah. The boys run out.', 'I think the boys are glad. Which reason is in the story?', ['They run out.', 'Rainbows are rare.', 'All boys like rain.'], 'The story says <b>they run out</b>.'],
+      ['pick', '', 'A good reason comes from...', ['the story', 'a guess', 'a dream'], 'Your reason comes from <b>the story</b>.'],
+      ['line', 'A drop lands on Eli\'s kippah. They all laugh. The soup is hot.', 'I think they are happy. Tap the reason.', 'They all laugh.', 'Happy: <b>they all laugh</b>.']
+    ] },
+    { id: 'R3-5', skill: 'RDG.L03.05', lesson: 'reading/r3-5', name: 'The message', items: [
+      ['pick', 'Eli says, “Do not blame Hop yet. We do not know.”', 'What is the message?', ['Do not blame before you know.', 'A tooth can get stuck in jam.', 'Bunnies like toast.'], 'The lesson for all of us: <b>do not blame before you know</b>.'],
+      ['pick', 'Shmuli shares his ball with a new boy. Now they play together.', 'What is the message?', ['Sharing makes friends.', 'A ball is round and red.', 'The new boy is tall.'], 'The lesson: <b>sharing makes friends</b>.'],
+      ['pick', 'Dovid works on his letters every day. At last, he writes well.', 'What is the message?', ['Keep trying, and you get better.', 'Letters have lines.', 'Dovid has a pen.'], 'The lesson: <b>keep trying, and you get better</b>.'],
+      ['pick', '', 'Where do you often find the message?', ['in what someone learns at the end', 'in the first word', 'in the names'], 'Look at <b>what someone learns at the end</b>.'],
+      ['line', 'Shmuli grins. He is glad he did not blame Hop. Hop gets a pat.', 'Tap what Shmuli learns.', 'He is glad he did not blame Hop.', 'He learns: <b>he is glad he did not blame Hop</b>.'],
+      ['pick', 'Avi is rude to Chaim. Later he says sorry. Chaim smiles.', 'What is the message?', ['Saying sorry can fix things.', 'Chaim has a smile.', 'Avi is a boy.'], 'The lesson: <b>saying sorry can fix things</b>.'],
+      ['pick', '', 'A message fits...', ['all of us', 'only Shmuli', 'only bunnies'], 'A message is a lesson for <b>all of us</b>.'],
+      ['pick', 'Eli helps an old man with his bags. The man thanks him.', 'What is the message?', ['Helping others is good.', 'Bags can be heavy.', 'The man is old.'], 'The lesson: <b>helping others is good</b>.']
+    ] },
+    { id: 'R4-1', skill: 'RDG.L04.01', lesson: 'reading/r4-1', name: 'Prove it', items: [
+      ['line', 'Reuven\'s silo was full of wheat. In the morning, half of it was gone. Reuven frowned.', 'Someone took wheat. Tap the proof.', 'In the morning, half of it was gone.', 'The proof: <b>half of it was gone</b>.'],
+      ['line', 'The two men sat in the dark silo. They waited and waited. Slowly they began to doze off.', 'The men got sleepy. Tap the proof.', 'Slowly they began to doze off.', 'To <b>doze off</b> is to fall asleep.'],
+      ['line', 'They heard a scratching sound. Reuven lit a candle. There were hundreds of mice!', 'Mice took the wheat. Tap the proof.', 'There were hundreds of mice!', 'The scratch was a clue. The proof: <b>there were hundreds of mice</b>.'],
+      ['line', 'The people promised to mend their ways. The wells filled up again. The town was glad.', 'The water came back. Tap the proof.', 'The wells filled up again.', 'The proof: <b>the wells filled up again</b>.'],
+      ['pick', '', 'What makes a good proof?', ['a sentence from the story', 'what you hope is true', 'a new idea of your own'], 'Prove it with <b>a sentence from the story</b>.'],
+      ['line', 'Rabbi Pinchas summoned the mice. He listened to them. Then he spoke to the people.', 'He heard what the mice said. Tap the proof.', 'He listened to them.', 'The proof: <b>he listened to them</b>.'],
+      ['pick', 'The people took maaser. The mice never came back.', 'What does the last sentence prove?', ['The promise worked.', 'The mice were very big.', 'The silo was dark and cold.'], 'The mice stayed away, so <b>the promise worked</b>.'],
+      ['line', 'Every silo in town had the same plight. Winter was near. The men went home.', 'The whole town had trouble. Tap the proof.', 'Every silo in town had the same plight.', 'A <b>plight</b> is trouble, in every silo.']
+    ] },
+    { id: 'R4-2', skill: 'RDG.L04.02', lesson: 'reading/r4-2', name: 'Why did he do it?', items: [
+      ['pick', 'The young man thought, “If he knows the money is from me, he will feel bad.” So he said he had no money.', 'Why did he say he had no money?', ['So the man would not feel ashamed.', 'He wanted to keep all his money.', 'He did not like the man at all.'], 'He did not want to <b>embarrass</b> him.'],
+      ['line', 'The kind man lost all his money. He went to the young man for help. He felt ashamed to ask.', 'Why was it hard for him to ask? Tap the reason.', 'He felt ashamed to ask.', 'It was hard: <b>he felt ashamed to ask</b>.'],
+      ['pick', 'A servant put on torn clothes. He sold the man a diamond for only one dinar.', 'Why did the servant wear torn clothes?', ['So he would look like a poor man.', 'Because his own clothes were old.', 'Because it was cold outside.'], 'Torn clothes: he was <b>disguised as a poor man</b>.'],
+      ['pick', 'A second servant was dressed as a rich merchant. He paid one thousand dinar for the diamond!', 'Why did he pay so much?', ['To make the man rich again.', 'He really wanted a diamond.', 'He lost a bet with a friend.'], 'The young man sent him: the man was <b>rich again</b>.'],
+      ['word', 'A kind, rich man took the orphan home. He gave him food, clothes and a bed.', 'Tap the word that shows his good heart.', ['kind'], 'A <b>kind</b> man: that is why he helped.'],
+      ['line', 'The boy grew up. He learned a trade so he could make a living. Soon he was rich.', 'Why did he learn a trade? Tap the reason.', 'He learned a trade so he could make a living.', 'The reason: <b>so he could make a living</b>.'],
+      ['pick', 'The man was rich again. He never knew who sent the servants.', 'Why did the young man keep it a secret?', ['To keep the man\'s honor.', 'He wanted a reward later.', 'He forgot to tell him.'], 'He <b>kept the man\'s honor</b>.'],
+      ['word', 'The young man was glad. He helped the man who had once helped him.', 'How did the young man feel? Tap the word.', ['glad'], 'He was <b>glad</b>.']
+    ] },
+    { id: 'R4-3', skill: 'RDG.L04.03', lesson: 'reading/r4-3', name: 'A phrase that means more', items: [
+      ['pick', 'Tonight Yehuda has butterflies in his stomach. His hands shake, and he cannot sleep.', 'What does butterflies in his stomach mean?', ['He feels nervous.', 'He ate a bug.', 'He wants a snack.'], 'Shaking hands, no sleep: he is <b>nervous</b>.'],
+      ['pick', '“I am all ears,” says Abba. He sits down and looks right at Yehuda.', 'What does I am all ears mean?', ['I am ready to listen.', 'My ears are very big.', 'I cannot hear you.'], 'He sits and looks at him: <b>ready to listen</b>.'],
+      ['pick', '“Let\'s hit the books,” says Abba. They read the Mishnah again and again.', 'What does hit the books mean?', ['to study hard', 'to bang on a book', 'to put the books away'], 'They read it again and again: <b>study hard</b>.'],
+      ['word', '“That was a piece of cake!” says Yehuda. It is easy now.', 'Tap the word that tells what a piece of cake means.', ['easy'], 'A piece of cake: <b>easy</b>.'],
+      ['pick', '“Can you lend a hand?” Ima asks Yehuda.', 'What does lend a hand mean?', ['to help', 'to give your hand away', 'to wave hello'], 'Lend a hand: <b>help</b>.'],
+      ['pick', '“Please keep an eye on Moishy while I make tea.” Yehuda sits by his bed and watches him.', 'What does keep an eye on mean?', ['to watch over', 'to put your eye on him', 'to close your eyes'], 'He watches him: <b>watch over</b>.'],
+      ['line', 'The siyum is over. Yehuda is on cloud nine. He smiles and smiles.', 'On cloud nine means very happy. Tap the clue.', 'He smiles and smiles.', 'The clue: <b>he smiles and smiles</b>.'],
+      ['pick', '', 'How do you find what a phrase like this means?', ['Look at the clues around it.', 'Read each word by itself.', 'Skip it and go on.'], 'The words around it are <b>the clues</b>.']
+    ] },
+    { id: 'R4-4', skill: 'RDG.L04.04', lesson: 'reading/r4-4', name: 'Infer: what the story does not say', items: [
+      ['pick', 'The street is white, and the trees are bare. Binyamin pulls on his boots and his warm hat.', 'What time of year is it?', ['winter', 'summer', 'the first day of fall'], 'Snow, bare trees, a warm hat: <b>winter</b>.'],
+      ['word', 'Four boys wait at the bus stop. They stamp their feet and blow on their hands.', 'They are cold. Tap a clue word.', ['stamp', 'blow'], 'They <b>stamp</b> and <b>blow</b> on their hands: cold.'],
+      ['word', 'A small boy stands by the pole. He holds a new backpack tight.', 'It is his first day. Tap the clue word.', ['new'], 'A <b>new</b> backpack: a first day.'],
+      ['word', 'A small boy stands alone. His lip shakes. He looks up and down the street.', 'He is scared. Tap a clue word.', ['shakes', 'lip', 'alone'], 'Alone, and his lip <b>shakes</b>: scared.'],
+      ['pick', '“I am Shaya,” he says in a tiny voice.', 'What does a tiny voice tell you?', ['He is shy.', 'He is angry.', 'He is very loud.'], 'A tiny voice: <b>shy</b>.'],
+      ['pick', '“You can sit with me,” says Binyamin. Shaya\'s face lights up.', 'How does Shaya feel now?', ['happy', 'sad', 'angry'], 'His face lights up: <b>happy</b>.'],
+      ['line', 'At last the bus comes. The boys cheer and climb on. Binyamin and Shaya sit together.', 'The boys are glad the bus came. Tap the proof.', 'The boys cheer and climb on.', 'They <b>cheer</b>: glad.'],
+      ['pick', '“Shaya talked about Binyamin all night,” says his mother. “Thank you for your son.”', 'What can you infer?', ['Shaya was glad Binyamin was kind to him.', 'Shaya did not like the bus ride.', 'Shaya was sick all night long.'], 'He talked about him all night: <b>he was glad</b>.']
+    ] },
+    { id: 'R4-5', skill: 'RDG.L04.05', lesson: 'reading/r4-5', name: 'The message, with a reason', items: [
+      ['pick', '“We can buy ice cream for a year!” Moshe whispers. Avrumi shakes his head. “It is not ours.”', 'What does Avrumi think?', ['The money is not theirs to keep.', 'They should buy ice cream.', 'The wallet is empty.'], 'He says <b>it is not ours</b>.'],
+      ['word', 'An old man opens the door. His eyes are red, and he looks upset.', 'He was worried. Tap a clue word.', ['red', 'upset'], 'Red eyes, <b>upset</b>: worried.'],
+      ['line', 'Mr. Levy gasps. He looked everywhere for the wallet. The money is for his rent.', 'Why does the wallet matter so much? Tap the reason.', 'The money is for his rent.', 'The reason: <b>the money is for his rent</b>.'],
+      ['pick', '“No, thank you,” Avrumi answers. “Returning it is a mitzvah.”', 'Why does Avrumi say no to the ten dollars?', ['He gave it back for the mitzvah.', 'Ten dollars is too little.', 'He does not like Mr. Levy.'], 'He says <b>returning it is a mitzvah</b>.'],
+      ['pick', 'Moshe says, “Next time I find something, I will give it back too.”', 'What did Moshe learn?', ['To give back what he finds.', 'To look for wallets in the park.', 'To buy ice cream for a year.'], 'He will <b>give it back too</b>.'],
+      ['line', 'Avrumi rings the bell. He hands back the wallet. He did not take one dollar.', 'Which sentence shows he kept none of the money? Tap it.', 'He did not take one dollar.', 'He kept none: <b>he did not take one dollar</b>.'],
+      ['pick', '', 'What is the message of the story?', ['Return what is lost.', 'Keep what you find.', 'Never walk home.'], 'The message: <b>return what is lost</b>.'],
+      ['pick', '', 'Which reason from the story shows the message?', ['Avrumi says it is a mitzvah to return it.', 'Moshe sees a bench in the park.', 'The park is near their home.'], 'The reason: <b>returning it is a mitzvah</b>.']
+    ] },
+    { id: 'R4-6', skill: 'RDG.L04.06', lesson: 'reading/r4-6', name: 'The steps in order', items: [
+      ['pick', 'First, a bee flies to a flower. It sips the sweet nectar with its long tongue.', 'What is the first step?', ['The bee sips nectar from a flower.', 'The bees close the cells.', 'The bees fan the honey.'], '<b>First</b>: it sips nectar.'],
+      ['word', 'The bee keeps the nectar in its honey stomach. Then it flies back to the hive.', 'Tap the word that shows the next step.', ['Then'], '<b>Then</b> tells the next step.'],
+      ['line', 'The house bees put the nectar into wax cells. They fan the cells with their wings. Now it is honey!', 'Tap the step that dries the nectar.', 'They fan the cells with their wings.', 'Fanning dries it: <b>they fan the cells</b>.'],
+      ['pick', 'In the hive, the bee passes the nectar to a house bee, mouth to mouth.', 'What comes right after the bee flies back?', ['It passes the nectar to a house bee.', 'It sips nectar from a flower.', 'It caps the cells with wax.'], 'In the hive: <b>it passes the nectar</b>.'],
+      ['word', 'Last, they close each cell with a wax cap. The honey stays good all winter.', 'Tap the word that shows this is the end.', ['Last'], '<b>Last</b> tells the end.'],
+      ['pick', '', 'Which step comes last?', ['The bees close each cell with wax.', 'The bee flies to a flower.', 'The house bees fan the cells.'], 'Last: <b>a wax cap</b> on each cell.'],
+      ['word', 'They fan the cells. The water dries up, and the nectar gets thick. Now it is honey!', 'Tap a word that tells what the nectar becomes.', ['thick', 'honey'], 'It gets <b>thick</b>: now it is <b>honey</b>.'],
+      ['pick', '', 'Why do words like first and next help?', ['They show the steps in order.', 'They make the page longer.', 'They name the bees.'], 'They show <b>the order</b>.']
+    ] },
+    { id: 'R4-7', skill: 'RDG.L04.07', lesson: 'reading/r4-7', name: 'Read a biography card', items: [
+      ['pick', 'Rabbi Yisrael Meir Kagan was born in 1838, in a town called Zhetel.', 'When was he born?', ['1838', '1933', '1883'], 'Born <b>1838</b>.'],
+      ['word', 'Later he lived in Radin, a small town. His family had a small grocery store there.', 'Tap the town where he lived.', ['Radin'], 'He lived in <b>Radin</b>.'],
+      ['pick', 'He made sure every measure was full. No one ever got less than he paid for.', 'What does this show about him?', ['He was honest in business.', 'He did not like the store.', 'He was very rich.'], 'Every measure full: <b>honest</b>.'],
+      ['pick', 'When they had enough money for the day, he closed the store. He wanted the other stores to earn too.', 'What does this show about him?', ['He cared about others.', 'He was lazy.', 'He was tired of work.'], 'He let the others earn: <b>he cared</b>.'],
+      ['word', 'He saw that people spoke lashon hara. So he wrote a sefer about guarding your tongue.', 'Tap the word that tells what he wrote.', ['sefer'], 'He wrote a <b>sefer</b>.'],
+      ['pick', 'The sefer was called Chofetz Chaim. Soon people called him by that name too.', 'Why is he called the Chofetz Chaim?', ['It is the name of his sefer.', 'It was his father\'s name.', 'It was the name of his town.'], 'People called him by <b>his sefer\'s name</b>.'],
+      ['line', 'He also wrote the Mishnah Berurah. It is a sefer of halacha. Men and boys learn it every day.', 'Tap what the Mishnah Berurah is about.', 'It is a sefer of halacha.', 'It is <b>a sefer of halacha</b>.'],
+      ['pick', 'He led a yeshiva in Radin, and many boys came to learn. He died in 1933.', 'What goes on the died line of his card?', ['1933', '1838', 'Radin'], 'Died <b>1933</b>.']
+    ] },
+    { id: 'R4-8', skill: 'RDG.L04.08', lesson: 'reading/r4-8', name: 'Sum it up', items: [
+      ['pick', 'A fire hurt the Gold family\'s house. Yehuda wanted to raise money for them.', 'What is the problem in the story?', ['The Golds need help after a fire.', 'Yehuda lost his money.', 'The lemonade is too sour.'], 'The problem: <b>the Golds need help</b>.'],
+      ['line', 'Yehuda and Binyamin planned a lemonade sale. They made a big sign. They set up a table.', 'Tap the key sentence: their plan.', 'Yehuda and Binyamin planned a lemonade sale.', 'The plan: <b>a lemonade sale</b>. The sign and table are small details.'],
+      ['word', 'On the day of the sale, it rained hard. No one wanted cold lemonade.', 'What went wrong? Tap the word.', ['rained'], 'It <b>rained</b> hard.'],
+      ['pick', 'Yehuda did not give up. So the boys made hot cocoa instead.', 'What did the boys do about the rain?', ['They sold hot cocoa instead.', 'They went home.', 'They sold more lemonade.'], 'They made <b>hot cocoa</b>.'],
+      ['line', 'Then the boys counted the money. They had fifty dollars! They gave it all to the Golds.', 'Tap the sentence that tells how much they raised.', 'They had fifty dollars!', 'They raised <b>fifty dollars</b>.'],
+      ['pick', '', 'Which is the best summary?', ['The boys raised money for the Golds, even in the rain.', 'It rained very hard one day on the street.', 'The boys made a big sign and a table.'], 'The main points: <b>they raised money, even in the rain</b>.'],
+      ['pick', '', 'What does a good summary have?', ['The main points, in a few words.', 'Every small detail.', 'Only the last sentence.'], 'A summary: <b>the main points</b>.'],
+      ['pick', 'They gave it all to the Gold family. Mr. Gold thanked them with a big smile.', 'How does the story end?', ['The boys give the money to the Golds.', 'The boys keep the money.', 'The rain never stops.'], 'They <b>give it all</b> to the Golds.']
+    ] },
+    { id: 'R6-1', skill: 'RDG.L06.01', lesson: 'reading/r6-1', name: 'Clues to a new word', items: [
+      ['word', 'Tzvi Hirsch kneaded the dough. He pressed it and folded it until it was smooth and soft.', 'Kneaded means pressed and folded. Tap a clue word.', ['pressed', 'folded'], 'He <b>pressed</b> and <b>folded</b> it: that is kneading.'],
+      ['pick', 'Preheat the oven before you put in the challah.', 'What does preheat mean?', ['to heat it before', 'to heat it again and again', 'to not heat it'], 'Pre means before: <b>heat it before</b>.'],
+      ['pick', 'The bakery was silent. No one made a sound.', 'What does silent mean?', ['very quiet', 'very cold and dark', 'very busy'], 'No one made a sound: <b>very quiet</b>.'],
+      ['word', 'The street was deserted. Nobody was outside at all.', 'Tap the clue to deserted.', ['Nobody'], '<b>Nobody</b> was outside: deserted means empty.'],
+      ['pick', 'Prewash the pan, then cook in it.', 'What does prewash mean?', ['to wash it before', 'to wash it again', 'to not wash it'], 'Pre means before: <b>wash it before</b>.'],
+      ['word', 'The challah came out golden, the color of honey.', 'Tap a clue to golden.', ['honey', 'color'], 'The <b>color</b> of <b>honey</b>: golden is a deep yellow.'],
+      ['pick', '', 'Where do clues to a new word hide?', ['in the sentences around it', 'in the title only', 'in the page number'], 'Look <b>in the sentences around it</b>.'],
+      ['pick', 'He was exhausted after the long night, so he lay down at once.', 'What does exhausted mean?', ['very tired', 'very hungry', 'very happy'], 'A long night, then he lay down: <b>very tired</b>.']
+    ] },
+    { id: 'R6-2', skill: 'RDG.L06.02', lesson: 'reading/r6-2', name: 'What he wants, what is in the way', items: [
+      ['pick', 'Binyamin wanted to beat Zeidy at chess. But Zeidy was the best player in the shul.', 'What stands in his way?', ['Zeidy is a strong player.', 'Binyamin wants to win.', 'The game is chess.'], 'In his way: <b>Zeidy is a strong player</b>.'],
+      ['pick', 'Binyamin was afraid he would lose again.', 'Is this obstacle inside him or outside him?', ['inside him', 'outside him', 'it is not an obstacle'], 'A fear is <b>inside him</b>.'],
+      ['pick', 'Avrumi wanted to finish his book. Then the power went out.', 'Is this obstacle inside him or outside him?', ['outside him', 'inside him', 'it is not an obstacle'], 'The dark room is <b>outside him</b>.'],
+      ['word', 'Chaim wanted to join the game, but he felt too shy to ask.', 'Tap the word that shows the inside obstacle.', ['shy'], 'He felt too <b>shy</b>: that is inside him.'],
+      ['pick', 'It was impossible to read in the dark.', 'What does impossible mean?', ['not possible', 'possible again', 'possible before'], 'Im means not: <b>not possible</b>.'],
+      ['pick', 'Yehuda was impatient. He kept looking at the clock.', 'What does impatient mean?', ['not patient', 'very patient', 'patient again'], 'Im means not: <b>not patient</b>.'],
+      ['line', 'Yehuda wanted a seat on the bus. Every seat was taken. He stood the whole way home.', 'Tap the obstacle.', 'Every seat was taken.', 'In his way: <b>every seat was taken</b>.'],
+      ['pick', '', 'A story problem is...', ['what he wants, and what is in his way', 'the name of the boy', 'where the story ends'], 'A problem: <b>what he wants, and what is in his way</b>.']
+    ] },
+    { id: 'R6-3', skill: 'RDG.L06.03', lesson: 'reading/r6-3', name: 'Ways to begin', items: [
+      ['pick', '“Run, Avrumi, run!” called the coach from the gate.', 'Which kind of beginning is it?', ['someone talking', 'an action', 'a question'], 'The coach calls out: <b>someone talking</b>.'],
+      ['pick', 'Have you ever lost something you really needed?', 'Which kind of beginning is it?', ['a question', 'an action', 'someone talking'], 'It asks the reader: <b>a question</b>.'],
+      ['pick', 'Avrumi grabbed his coat and raced out the door.', 'Which kind of beginning is it?', ['an action', 'a question', 'someone talking'], 'He grabs and races: <b>an action</b>.'],
+      ['pick', '', 'Which word for said shows he is very loud?', ['shouted', 'whispered', 'asked'], 'Loud: <b>shouted</b>.'],
+      ['pick', 'Avrumi ___ the word, so no one else could hear it.', 'Which word fits?', ['whispered', 'shouted', 'yelled'], 'So no one could hear: <b>whispered</b>.'],
+      ['pick', '“Where is my spelling book?” he ___ his brother.', 'Which word fits?', ['asked', 'told', 'answered'], 'It is a question: <b>asked</b>.'],
+      ['line', 'The hall was quiet. Avrumi stepped up to the microphone. Would he remember the word?', 'Tap the question that pulls you in.', 'Would he remember the word?', 'The question: <b>would he remember the word?</b>'],
+      ['pick', '', 'Why begin with an action?', ['It pulls the reader right in.', 'It tells you the ending.', 'It lists every name.'], 'An action <b>pulls the reader right in</b>.']
+    ] },
+    { id: 'R6-4', skill: 'RDG.L06.04', lesson: 'reading/r6-4', name: 'Show, don\'t tell', items: [
+      ['pick', '', 'Which line shows, not tells?', ['His hands shook as he held the paper.', 'He was very, very nervous that day.', 'He felt bad.'], 'You <b>see</b> his hands shake.'],
+      ['pick', 'His hands shook as he held the paper.', 'What does it show?', ['He was nervous.', 'He was sleepy.', 'He was hungry.'], 'Shaking hands show <b>he was nervous</b>.'],
+      ['pick', 'He left the door open. He was careless.', 'What does careless mean?', ['without care', 'full of care', 'care again'], 'Less means without: <b>without care</b>.'],
+      ['pick', 'Chaim was hopeful about the game.', 'What does hopeful mean?', ['full of hope', 'without any hope at all', 'hope before'], 'Ful means full of: <b>full of hope</b>.'],
+      ['word', 'Shmuli wiped his forehead and puffed. The steps were clear at last.', 'He worked hard. Tap what his body did.', ['wiped', 'puffed'], 'He <b>wiped</b> his forehead and <b>puffed</b>: you see the hard work.'],
+      ['pick', '', 'Which line tells, not shows?', ['He was kind.', 'He tiptoed so Zeidy could sleep.', 'He held the door for an old man.'], '<b>He was kind</b> only tells. The others show it.'],
+      ['pick', 'Dovid was fearless on the high bridge.', 'What does fearless mean?', ['without fear', 'full of fear', 'fear again'], 'Less means without: <b>without fear</b>.'],
+      ['line', 'Avi was happy. He laughed and spun in a circle. The sun was out.', 'Tap the line that shows, not tells.', 'He laughed and spun in a circle.', 'You <b>see</b> him laugh and spin.']
+    ] },
+    { id: 'R6-5', skill: 'RDG.L06.05', lesson: 'reading/r6-5', name: 'Facts behind the story', items: [
+      ['pick', 'Story: Shmuli sprinkled salt, and the ice melted.', 'Which fact explains it?', ['Salt water freezes at a lower temperature.', 'Salt is white and grainy.', 'Ice is very slippery.'], 'Salt water must get colder to freeze, so <b>the ice melts</b>.'],
+      ['pick', 'Story: The puddle froze in the night.', 'Which fact explains it?', ['It got colder than 32 degrees.', 'Puddles are wet and very muddy after rain.', 'The night is dark.'], 'Below <b>32 degrees</b>, water turns to ice.'],
+      ['pick', '', 'Which line is nonfiction?', ['Water boils at 212 degrees.', 'Shmuli tiptoed away from the house.', 'Zeidy smiled at the chess board.'], 'A fact you can check: <b>water boils at 212 degrees</b>.'],
+      ['word', 'Sand does not melt ice. It gives shoes something rough to grip.', 'Why spread sand? Tap the word.', ['grip', 'rough'], 'Sand is <b>rough</b>, so shoes can <b>grip</b>.'],
+      ['pick', 'Story: The challah dough rose high in the bowl.', 'Which fact explains it?', ['Yeast makes gas that puffs up dough.', 'Challah is for Shabbos and Yom Tov.', 'Bakers wake up early.'], 'Gas puffs it up: <b>yeast</b>.'],
+      ['pick', 'The salt dissolves in the water. Soon you cannot see it.', 'What does dissolve mean?', ['to mix in until you cannot see it', 'to sink to the bottom of the cup and stay there', 'to float on top'], 'You cannot see it: <b>it mixes in</b>.'],
+      ['line', 'Plain water freezes at 32 degrees. Salt water must get colder to freeze. Trucks spray the roads.', 'Tap the fact that explains why salt melts ice.', 'Salt water must get colder to freeze.', 'That is why: <b>salt water must get colder to freeze</b>.'],
+      ['pick', '', 'Why read a true page after a story?', ['To learn the facts behind it.', 'To find a brand new ending for the story.', 'To meet new people.'], 'It gives <b>the facts behind</b> the story.']
+    ] },
+    { id: 'R6-6', skill: 'RDG.L06.06', lesson: 'reading/r6-6', name: 'Clue words', items: [
+      ['word', 'Still, the siddur had vanished. It was gone, and no one knew where.', 'Tap the clue word for vanished.', ['gone'], 'It was <b>gone</b>: vanished means gone.'],
+      ['pick', 'The box was crammed with hats and gloves. Not one more thing could fit.', 'What does crammed mean?', ['packed very full', 'empty', 'very old'], 'Not one more thing could fit: <b>packed very full</b>.'],
+      ['pick', 'This siddur was pristine, not torn or worn at all.', 'What does pristine mean?', ['like new', 'torn', 'blue'], 'Not torn or worn: <b>like new</b>.'],
+      ['line', 'Eli felt dejected. He sat on the bench with his head down. He did not say a word.', 'Dejected means sad. Tap the clue sentence that shows it best.', 'He sat on the bench with his head down.', 'His head was down: <b>sad</b>.'],
+      ['word', 'The bench was sturdy. Ten boys sat on it, and it did not even creak.', 'Sturdy means strong. Tap the number that is a clue.', ['Ten'], '<b>Ten</b> boys, and no creak: strong.'],
+      ['pick', 'Reb Hillel was weary. He yawned and rubbed his eyes.', 'What does weary mean?', ['tired', 'angry', 'hungry'], 'He yawned: <b>tired</b>.'],
+      ['line', 'Moshe was famished. He ate three sandwiches and a bowl of soup. Then he smiled.', 'Famished means very hungry. Tap the clue sentence.', 'He ate three sandwiches and a bowl of soup.', 'He ate a lot: <b>very hungry</b>.'],
+      ['pick', '', 'You guessed a meaning. What is the last step?', ['Put it back in the sentence.', 'Skip the word.', 'Read the title.'], 'Put it back: <b>does it make sense?</b>']
+    ] }
+  ];
+  var BY = {};
+  L.forEach(function (l, n) { l.n = n; BY[l.id] = l; });
+  /* a message split into its sentences (for 'line') and its words (for 'word'); the page shows exactly these */
+  function lines(t) { return String(t).match(/[^.!?]+[.!?]+/g).map(function (s) { return s.trim(); }); }
+  function norm(w) { return String(w).toLowerCase().replace(/[^a-z']/g, ''); }
+  window.TOWERBANK = {
+    levels: L,
+    by: BY,
+    lines: lines,
+    norm: norm,
+    /* THE JUDGE: the page sends what he tapped (a lantern's words, a word, or a sentence) and gets { ok, right, why } */
+    judge: function (lv, i, chosen) {
+      var l = BY[lv], d = l && l.items[i]; if (!d) return { ok: false, right: '', why: '' };
+      var ok = d[0] === 'pick' ? chosen === d[3][0] : d[0] === 'word' ? d[3].some(function (w) { return norm(w) === norm(chosen); }) : String(chosen).trim() === d[3];
+      return { ok: ok, right: d[0] === 'pick' ? d[3][0] : d[0] === 'word' ? d[3].join(' / ') : d[3], why: d[4] };
+    }
+  };
+})();

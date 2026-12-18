@@ -1,0 +1,123 @@
+/* v2/app/reading/r4-5.js: Reading Level 4, Lesson 5: The message, with a reason from the story (RDG.L04.05). Seat RD.
+   SOURCE: her Reaching Higher shape (canva.md section 4): a story in short chunks, questions that climb from recall to why to
+   what do you think and why, one word-study strand (here: words that mean said), the message at the end. Our own story,
+   The Wallet on the Bench (Avrumi of the Glen Avenue Crew; hashavas aveidah). Engine: ../grammar/gr-unit.js as it is.
+   Rules taught: the message is the lesson the story teaches you; often, what a person learns at the end shows the message;
+   give a reason from the story for the message.
+   Two-right test: message picks never offer a second good lesson ('be kind' is left out); the wrong ones are details or ideas
+   the story never teaches. Said-words: each blank is pinned by its mark or its scene (a ? for asked, Shh and a sleeping baby
+   for whispered, Fire! for shouted); 'cried' is never in the sort (it can mean called out).
+   Who's right?: Binyamin (we), Chaim (L2), Dovid (check); oops Yehuda. Avrumi, the story's boy, is never a Who's right? person.
+   Builds on: Level 4, Lesson 4 (what the clues show). */
+var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
+var fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
+var ix = function (t, ph) { var w = t.match(/[A-Za-z0-9'\u2019]+|[.?!,]/g), p = ph.match(/[A-Za-z0-9'\u2019]+|[.?!,]/g);
+  for (var i = 0; i <= w.length - p.length; i++) { if (p.every(function (x, k) { return w[i + k] === x; })) return p.map(function (_, k) { return i + k; }); }
+  throw new Error('ix: ' + ph); };
+var RT = 'Who\'s right?', WF = 'Which word fits?', MS = 'What is the message?';
+var CH = [
+  'Avrumi and his little brother Moshe walk home from the park. Moshe stops by a bench. “Look!” he shouts. “A brown wallet!”',
+  'Avrumi picks it up. Inside are a lot of dollars and a card with a name: Mr. Levy, 12 Glen Avenue.',
+  '“We can buy ice cream for a year!” Moshe whispers. Avrumi shakes his head. “It is not ours,” he explains. “Mr. Levy must be so worried.”',
+  'The boys walk to 12 Glen Avenue. Avrumi knocks. An old man opens the door. His eyes are red, and he looks upset.',
+  '“Is this your wallet?” Avrumi asks. Mr. Levy gasps. “My wallet! I looked everywhere,” he cries. “The money is for my rent.”',
+  'Mr. Levy holds out ten dollars. “Please take this,” he says. “No, thank you,” Avrumi answers. “Returning it is a mitzvah.”',
+  'On the walk home, Moshe is quiet. Then he says, “Next time I find something, I will give it back too.” Avrumi smiles.'
+];
+var t1 = 'It is not ours, Avrumi explains. He gives the wallet back.',
+  t2 = 'At the end, Moshe says he will give things back too.',
+  t3 = 'The money is for my rent. Returning it is a mitzvah.';
+GRU({
+  id: 'rd-r4-5', code: 'RDG.L04.05', game: { game: 'word-tower', skill: 'RDG.L04.05' }, shufPicks: true,
+  grower: { label: 'Story shelf', slots: 40 },
+  skill: 'I can tell the message of a story, with a reason from the story.',
+  builds: 'Level 4, Lesson 4: what the clues show',
+  photos: [['/pics/brown-wallet-in-pocket.webp', 'A brown wallet in a trouser pocket'], ['/pics/dollar-bills-and-coins.webp', 'One dollar bills with a few coins on top'], ['/pics/core-c45-cast-avrumi.webp', 'Avrumi, a boy of the Glen Avenue Crew']],
+  hook: { label: 'The Wallet on the Bench', title: 'The message',
+    pic: '/pics/brown-wallet-in-pocket.webp', alt: 'A brown wallet in a trouser pocket',
+    lines: ['<b>A wallet full of money, on a bench.</b>', 'What would you do?', 'Today: find the message of a story.'] },
+  hookb: P('What does Moshe find?', CH[0], ['a brown wallet', 'a little toy car', 'a red ball'], 0, 'He shouts: <b>A brown wallet!</b>', { pay: 'A wallet!' }),
+  warm: [
+    P('How does Dov feel?', 'Dov sees the big dog. He hides behind Abba. His hands shake.', ['scared', 'glad', 'sleepy'], 0, 'He hides, his hands shake: <b>scared</b>.'),
+    P(WF, '<b>This gift is ___ you.</b>', ['for', 'four', 'fur'], 0, 'To give to you: <b>for</b>.')
+  ],
+  teach: [
+    { label: 'the lesson for you', title: 'The message is the lesson', text: t1,
+      steps: [['What does Avrumi do? <b>He gives it back.</b>', ix(t1, 'He gives the wallet back'), 'hA'], ['Why? <b>It is not ours.</b> The message: give back what is not yours.', ix(t1, 'It is not ours'), 'hD']],
+      end: 'The message is the lesson the story teaches you.' },
+    { label: 'what he learns', title: 'Look at the end', text: t2,
+      steps: [['At the end, Moshe <b>learns</b> something.', ix(t2, 'At the end'), 'hA'], ['What he learns: <b>he will give things back too</b>.', ix(t2, 'he will give things back too'), 'hD']],
+      end: 'Often, what a person learns at the end shows the message.' },
+    { label: 'back it up', title: 'Back it up', text: t3,
+      steps: [['Message: give it back. <b>Why?</b> Mr. Levy needs it.', ix(t3, 'The money is for my rent'), 'hA'], ['Another reason: <b>it is a mitzvah</b>.', ix(t3, 'Returning it is a mitzvah'), 'hD']],
+      end: 'Give a reason from the story for the message.' }
+  ],
+  we: [
+    P('What is inside the wallet?', CH[1], ['dollars and a card with a name', 'a key and a map of the park', 'a letter from Bubby'], 0, 'It says: <b>a lot of dollars and a card with a name</b>.', { hint: 'Read the second sentence.' }),
+    T(CH[2], ['whispers', 'explains'], 'Tap the 2 words that mean said.', 'Moshe <b>whispers</b>. Avrumi <b>explains</b>.', { hint: 'Look right after each “ ”.' }),
+    P('Why does Avrumi want to give it back?', CH[2], ['It is not his. Mr. Levy is worried.', 'He does not like ice cream at all.', 'He wants to get a big prize for it.'], 0, 'He explains: <b>It is not ours. Mr. Levy must be so worried.</b>', { hint: 'Read what Avrumi explains.' }),
+    W(RT, CH[6] + ' ' + MS, ['Binyamin', 'Give back what you find. Moshe learns it at the end.'], ['Yehuda', 'Do not go to the park. You may lose things.'], 0, 'Binyamin backs it up: <b>Moshe learns it at the end</b>.', { c: ['Tzvi Hirsch', 'Ice cream is a good treat.'], hint: 'Who gives a reason from the story?', pay: 'Binyamin backed it up!' })
+  ],
+  levels: ['Level 1: find the message', 'Level 2: The Wallet on the Bench', 'Level 3: words that mean said'],
+  L1: [
+    P(MS, 'Chaim did not study. He did badly on the test. Next time, he studied every night and did well.', ['Study, and you will do better.', 'Tests are not fair to boys.', 'Never take a test at all.'], 0, 'He studied and did well: <b>study, and you will do better</b>.'),
+    P(MS, 'Eli shared his ball with the new boy. Now they play together every day.', ['Sharing can make a friend.', 'Balls are fun to play with.', 'New boys do not play.'], 0, 'Now they play every day: <b>sharing can make a friend</b>.'),
+    P(MS, 'Dov rushed and spilled the paint. Then he went slowly and made a fine picture.', ['Slow down to do a good job.', 'Paint is messy.', 'Never paint a picture in school.'], 0, 'Slowly, a fine picture: <b>slow down to do a good job</b>.'),
+    P(MS, 'Naftali told the truth about the broken cup. Abba hugged him and thanked him.', ['Tell the truth.', 'Cups break very easily.', 'Abba likes cups.'], 0, 'Abba thanked him: <b>tell the truth</b>.'),
+    P('What is a message?', '', ['the lesson the story teaches you', 'the name of the boy in it', 'the place where the story happens'], 0, 'The message is <b>the lesson the story teaches you</b>.'),
+    P('Where can you often find the message?', '', ['in what a person learns at the end', 'in the first word', 'in the title of the story only'], 0, 'Look at <b>what a person learns at the end</b>.'),
+    P('How do you back up a message?', '', ['Give a reason from the story.', 'Say it again in a louder voice.', 'Pick the longest answer.'], 0, '<b>Give a reason from the story.</b>')
+  ],
+  L2: [
+    P('Why did Moshe shout?', CH[0], ['He found a wallet.', 'He fell down on the path.', 'He saw a dog.'], 0, 'He shouts: <b>A brown wallet!</b>'),
+    P('How did Mr. Levy feel before the boys came?', CH[3], ['upset', 'happy', 'silly'], 0, 'Red eyes: <b>upset</b>.'),
+    P('Why was the money so important?', CH[4], ['It was for his rent.', 'It was for a new car.', 'It was for ice cream.'], 0, 'He cries: <b>The money is for my rent.</b>'),
+    W(RT, CH[5] + ' Why did Avrumi say no to the ten dollars?', ['Chaim', 'He did it for the mitzvah, not for money.'], ['Naftali', 'Ten dollars is too little for him.'], 0, 'Chaim backs it up: <b>Returning it is a mitzvah.</b>', { c: ['Dovid', 'He did not like Mr. Levy.'], pay: 'Chaim backed it up!' }),
+    P('What does Moshe learn at the end?', CH[6], ['to give back what he finds', 'to keep what he finds', 'to stay away from all parks'], 0, 'He says: <b>I will give it back too.</b>'),
+    P(MS, CH[6], ['Give back what you find.', 'Always walk home very fast.', 'Wallets are brown.'], 0, 'Moshe learns it: <b>give back what you find</b>.')
+  ],
+  L3: [
+    So('How did he say it?', ['loudly', 'softly', 'as a question'], [['shouted', 0], ['yelled', 0], ['whispered', 1], ['said quietly', 1], ['asked', 2], ['wanted to know', 2]], 'Loudly: <b>shouted, yelled</b>. Softly: <b>whispered, said quietly</b>. A question: <b>asked, wanted to know</b>.'),
+    P(WF, '<b>“Shh!” he ___. “The baby is sleeping.”</b>', ['whispered', 'shouted', 'cheered'], 0, 'A sleeping baby: <b>whispered</b>.'),
+    P(WF, '<b>“Where is my hat?” Eli ___.</b>', ['asked', 'answered', 'explained'], 0, 'A question mark: <b>asked</b>.'),
+    P(WF, '<b>“Fire! Get out!” the man ___.</b>', ['shouted', 'whispered', 'asked'], 0, 'Fire! Get out!: <b>shouted</b>.'),
+    P(WF, '<b>“Do you want cake?” asked Abba. “Yes, please,” Eli ___.</b>', ['answered', 'asked', 'explained'], 0, 'Abba asked. Eli <b>answered</b>.'),
+    B('The man shouted.', 'Fix it. Build it.', 'Fire! Run!: <b>shouted</b>.', ['whispered'], { show: fixit('“Fire! Run!” the man whispered.') })
+  ],
+  big: { label: 'The message card', pic: '/pics/core-c45-cast-avrumi.webp', alt: 'Avrumi, a boy of the Glen Avenue Crew',
+    lines: ['<b>Make a message card for The Wallet on the Bench.</b>', 'What is the message? Back it up.'],
+    steps: [
+      P('What did Avrumi do?', '', ['He gave the wallet back.', 'He kept the money.', 'He bought ice cream for Moshe.'], 0, '<b>He gave the wallet back.</b>', { to: 'He did: gave the wallet back.' }),
+      P(MS, '', ['Give back what you find.', 'Parks are fun.', 'Always carry a wallet with you.'], 0, '<b>Give back what you find.</b>', { to: 'Message: give back what you find.' }),
+      P('Which reason backs it up?', '', ['“The money is for my rent.”', '“Look! A brown wallet!”', 'The boys walk home from the park.'], 0, 'Mr. Levy needed it: <b>The money is for my rent.</b>', { to: 'Reason: Mr. Levy needed it for his rent.' }),
+      P('Who learned it at the end?', '', ['Moshe', 'Mr. Levy', 'a man at the park'], 0, '<b>Moshe</b>: I will give it back too.', { to: 'At the end: Moshe learns it.' }),
+      B('Return what is not yours.', 'Build the message.', 'The message: <b>Return what is not yours.</b>', ['lose']),
+      So('Sort them.', ['the message', 'a reason from the story', 'not in the story'], [['Give back what you find.', 0], ['Return what is not yours.', 0], ['The money is for his rent.', 1], ['Mr. Levy must be so worried.', 1], ['Mr. Levy has a dog.', 2], ['The boys keep the money.', 2]], 'The message, backed up <b>with reasons from the story</b>.')
+    ] },
+  oops: { who: 'Yehuda', say: 'Yehuda has an answer. What went wrong?', wrote: 'What is the message? Yehuda says: <b>Wallets are brown.</b>',
+    opts: ['That is a detail, not the lesson the story teaches.', 'Brown needs a capital.', 'Wallets needs no s.'], right: 0,
+    why: 'A detail is not a lesson. The message: <b>Give back what you find.</b>', pay: 'Find the lesson!',
+    fix: B('Give back what you find.', 'Fix it. Build it.', 'The message: <b>Give back what you find.</b>', ['brown'], { show: fixit('Wallets are brown.') }) },
+  mixed: [
+    P('Which sentence proves Yossi is hungry?', 'Yossi sits down. He looks at the clock. His tummy rumbles.', ['His tummy rumbles.', 'Yossi sits down.', 'He looks at the clock.'], 0, 'A tummy that rumbles: <b>hungry</b>.'),
+    P('Why did Shaya smile?', 'Shaya was alone at the stop. Then Binyamin sat with him. Shaya smiled.', ['Binyamin sat with him.', 'He was alone.', 'The bus was very late.'], 0, '<b>Binyamin sat with him.</b>'),
+    P('What does “all ears” mean?', 'Tell me the joke. I am all ears!', ['listening closely', 'having very big ears', 'feeling sleepy'], 0, 'Tell me: <b>listening closely</b>.'),
+    P(WF, '<b>We waited ___ the bus.</b>', ['for', 'four', 'fur'], 0, 'Wait for something: <b>for</b>.')
+  ],
+  check: [
+    P('What did the boys find?', CH[0], ['a brown wallet', 'a red kite', 'a lost puppy dog'], 0, 'It says: <b>A brown wallet!</b>'),
+    P('What is the message of the story?', CH[6], ['Give back what you find.', 'Parks are a good place to play.', 'Little brothers shout a lot.'], 0, 'Moshe learns it: <b>give back what you find</b>.'),
+    W(RT, CH[4] + ' How does Mr. Levy feel now?', ['Dovid', 'Very glad. He gasps, “My wallet!”'], ['Naftali', 'Angry at the boys.'], 0, 'Dovid uses the clue: <b>My wallet! I looked everywhere.</b>', { c: ['Tzvi Hirsch', 'Bored. He looked everywhere.'] }),
+    P(WF, '<b>“Where is my wallet?” Mr. Levy ___.</b>', ['asked', 'answered', 'cheered'], 0, 'A question mark: <b>asked</b>.'),
+    P('What is a message?', '', ['the lesson the story teaches', 'the place where it happens', 'the name of the boy'], 0, '<b>The lesson the story teaches.</b>'),
+    P('Which reason backs up the message?', CH[5], ['Returning it is a mitzvah.', 'Mr. Levy holds out ten dollars.', '“No, thank you,” Avrumi answers.'], 0, '<b>Returning it is a mitzvah.</b>'),
+    P('Why did Avrumi say, “It is not ours”?', CH[2], ['Moshe wanted to keep it.', 'Moshe was lost.', 'Moshe was very hungry.'], 0, 'Moshe wanted ice cream: <b>he wanted to keep the money</b>.'),
+    P(WF, '<b>“Shh!” Abba ___. “Zeidy is sleeping.”</b>', ['whispered', 'shouted', 'sang'], 0, 'Zeidy is sleeping: <b>whispered</b>.'),
+    B('Moshe whispered.', 'Fix it. Build it.', 'Shh: <b>whispered</b>.', ['shouted'], { show: fixit('“Shh!” Moshe shouted.') }),
+    P('What did Moshe learn?', CH[6], ['to give back what he finds', 'to run home fast', 'to buy ice cream every day'], 0, 'He says: <b>I will give it back too.</b>'),
+    P('How do you back up a message?', '', ['Give a reason from the story.', 'Say it two times.', 'Pick the very first answer you see.'], 0, '<b>Give a reason from the story.</b>'),
+    P('What does Avrumi do about the ten dollars?', CH[5], ['He says no.', 'He buys ice cream.', 'He gives it to Moshe.'], 0, '“No, thank you,” <b>Avrumi answers</b>.')
+  ],
+  done: { say: 'I can find the message!', pic: '/pics/core-c45-cast-avrumi.webp', alt: 'Avrumi, a boy of the Glen Avenue Crew',
+    made: 'The message card', home: 'At home, tell a story. What is its message?' }
+});

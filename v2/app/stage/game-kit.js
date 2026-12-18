@@ -1,0 +1,142 @@
+/* THE SHARED GAME PARTS (seat GSHARED, PROMPT-V6 section 2.3; GDIR's docs/v2-all/reviews/ALL-GAMES-great.md: "fix it once").
+   One small kit every 2.0 game loads after stage.js, so the four things every game was missing are built once:
+     GKIT.opening(o)  the story SHOWN, not read: 3 painted scenes that play by themselves, each with one voice line, and a Skip.
+     GKIT.miss(o)     the miss in one short line (the Builders' Yard pattern, RULES 15): the world shows the mistake, the bar says
+                      one line, one gold "Got it", and the long WHY stays behind "How to do it".
+     GKIT.music       recorded loops from art/sounds (never made in code), fading, louder as the streak climbs, quiet when muted.
+     GKIT.sound(n,v)  a recorded sound from art/sounds.
+     GKIT.payoff(o)   the end of a run SHOWN: the story's people walk in over the painted place, they cheer, one voice line, the stars.
+   Rules kept here so no game breaks them: pictures only from art/ (RULES 17: the kit never draws a person or a thing; code adds only
+   movement, light and sparks); one gold button per screen; the stage font (Andika, RULES 13); every line short (opening 12 words,
+   miss 10 words, payoff 12 words: GKIT.warnings lists any longer line, and v2/tests/game-kit.js fails on one); motion stops for a boy
+   whose device asks for less motion; the mute button stops music and voice.
+   How a game uses it: docs/v2-all/program/GSHARED.md. Model page: v2/app/stage/game-kit-demo.html. */
+(function () {
+  'use strict';
+  var S = window.STAGE || { mute: false, speak: function () {} };
+  var K = window.GKIT = { warnings: [], state: { opening: null, miss: null, payoff: null, music: null } };
+  var LIMIT = { opening: 12, miss: 10, payoff: 12 }, SPEED = window.GKIT_SPEED || 1;   /* the test runs the opening faster */
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function words(t) { return String(t || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; }
+  function check(kind, t) { var n = words(t); if (n > LIMIT[kind]) { var w = kind + ' line has ' + n + ' words (at most ' + LIMIT[kind] + '): ' + t; K.warnings.push(w); if (window.console) console.warn('GKIT: ' + w); } }
+  function pic(p) { var s = String(p || ''); if (s && s.indexOf('/') < 0) s = '/pics/' + s + (/\.\w+$/.test(s) ? '' : '.webp'); if (s && !/^\/pics\//.test(s)) K.warnings.push('picture not from art/pics: ' + s); return s; }
+  var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  K.still = function (on) { if (on != null) still = !!on; document.documentElement.classList.toggle('gk-still', still); return still; };
+  K.still();
+
+  /* ---------- sounds and music: recorded files only (GREAT-GAMES 9). Name each file as /sounds/<name>.mp3 in your game's code so
+     v2/build.js copies it (pictures the same: /pics/<name>.webp); the kit’s own: /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3 /sounds/game-sfx-soft-miss.mp3
+     /sounds/game-sfx-page.mp3 /sounds/game-music-play.mp3 */
+  var C = {};
+  K.sound = function (n, v) { if (S.mute || !n) return; try { var a = (C[n] = C[n] || new Audio('/sounds/' + n + '.mp3')).cloneNode(); a.volume = v == null ? 0.7 : v; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
+  K.music = (function () {
+    var T = {}, want = { n: null, v: 0.22 }, on = null;
+    function el(n) { if (!T[n]) { var a = new Audio('/sounds/' + n + '.mp3'); a.loop = true; a.volume = 0; T[n] = a; } return T[n]; }
+    function fade(a, v) { clearInterval(a._f); a._f = setInterval(function () { var d = v - a.volume; if (Math.abs(d) < 0.03) { a.volume = Math.max(0, Math.min(1, v)); clearInterval(a._f); if (!v) a.pause(); } else a.volume = Math.max(0, Math.min(1, a.volume + (d > 0 ? 0.03 : -0.03))); }, 60); }
+    function play(n) { want.n = n || null; K.state.music = want.n; if (S.mute) n = null; if (on === n) return; if (on) fade(T[on], 0); on = n || null; if (!n) return;
+      var a = el(n); try { var p = a.play(); if (p && p.then) p.then(function () { fade(a, want.v); }, function () { if (on === n) on = null; }); else fade(a, want.v); } catch (e) { on = null; } }
+    function sync() { if (S.mute) { if (on) { fade(T[on], 0); on = null; } } else if (want.n && on !== want.n) play(want.n); }   /* the stage's mute button stops it; sound on starts it again */
+    addEventListener('pointerdown', function () { setTimeout(sync, 0); });
+    return { play: play, sync: sync, stop: function () { play(null); },
+      level: function (streak) { want.v = 0.2 + Math.min(streak || 0, 10) * 0.018; if (on) fade(T[on], want.v); },   /* fuller as the streak climbs */
+      now: function () { return on; } };
+  })();
+
+  /* ---------- speaking a line and waiting for it: the next scene comes when the voice is done (or after a reading time when muted) */
+  function sayThen(line, min, max, done) {
+    min /= SPEED; max /= SPEED; var t0 = Date.now(), gone = false, est = Math.max(min, Math.min(max, (1300 + words(line) * 380) / SPEED));
+    S.speak(line);
+    var spoke = false, iv = setInterval(function () {
+      if (gone) return clearInterval(iv);
+      var talk = !S.mute && window.speechSynthesis && speechSynthesis.speaking; if (talk) spoke = true;
+      var dt = Date.now() - t0;
+      if ((spoke && !talk && dt >= min) || (!spoke && dt >= est) || dt >= max) { gone = true; clearInterval(iv); done(); }
+    }, 120);
+    return function () { gone = true; clearInterval(iv); };
+  }
+  /* stop the voice now (REV5 GSHARED-1: STAGE.speak('') returns before it cancels, so Skip and Next left the line talking) */
+  function hush() { try { S.speak(''); if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+  K.hush = hush;
+  /* the people of a scene: side by side on each side, never on top of each other; h (their height, % of the screen) only when the
+     game gives it, so the phone size in game-kit.css wins otherwise; 3 or more people stand smaller (REV5 GSHARED-1) */
+  function people(list, cls) {
+    var at = { left: 0, right: 0, center: 0 };
+    return (list || []).map(function (p, i) {
+      var side = p.side || (i % 2 ? 'right' : 'left'), j = at[side]++;
+      return '<img class="gk-who gk-' + side + (p.flip ? ' gk-flip' : '') + ' ' + (cls || '') + '" style="' + (p.h ? '--gk-h:' + p.h + '%;' : '') + '--gk-j:' + j + ';--gk-d:' + (i * 0.35).toFixed(2) + 's" src="' + esc(pic(p.pic)) + '" alt="' + esc(p.alt || '') + '">';
+    }).join('');
+  }
+
+  /* ---------- 1. the opening: GKIT.opening({ title, scenes: [{ bg, alt, line, who: [{ pic, alt, side, h, flip }] }] x3, music, onDone })
+     It plays by itself: each painted scene slowly pans, its people step in and move, the guide's voice says its one line, and the next
+     scene follows when the voice is done. Skip is always there. Call it from your Start button (that tap lets the browser play sound). */
+  /* ground: where the people's feet stand, % up from the bottom of the painting's screen (each painting has its own floor);
+     focus: { x, y, zoom } shows one part of a painting (x, y in % of the picture), so one painting can give a close scene on purpose */
+  function frame(o) { var f = o.focus || null;
+    return (o.ground != null ? '--gk-g:' + o.ground + '%;' : '') + (f ? '--gk-ox:' + (f.x == null ? 50 : f.x) + '%;--gk-oy:' + (f.y == null ? 50 : f.y) + '%;--gk-z:' + (f.zoom || 1.6) + ';' : ''); }
+  K.opening = function (o) {
+    o = o || {}; var sc = (o.scenes || []).slice(0, 3); if (sc.length < 3) K.warnings.push('opening has ' + sc.length + ' scenes (want 3)');
+    sc.forEach(function (s, i) { check('opening', s.line); pic(s.bg);
+      for (var j = 0; j < i; j++) if (sc[j].bg === s.bg && !s.focus && !sc[j].focus) K.warnings.push('opening scenes ' + (j + 1) + ' and ' + (i + 1) + ' show the same painting the same way (use 3 different paintings, or focus on a part)'); });
+    var root = document.createElement('div'); root.className = 'gk-open'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', o.title || 'The story');
+    root.innerHTML = sc.map(function (s, i) {
+      return '<figure class="gk-scene gk-n' + Math.min(4, (s.who || []).length) + '" data-i="' + i + '" style="' + frame(s) + '"><img class="gk-bg" src="' + esc(pic(s.bg)) + '" alt="' + esc(s.alt || '') + '">' + people(s.who) +
+        '<figcaption class="gk-line">' + (i === 0 && o.title ? '<b class="gk-title">' + esc(o.title) + '</b>' : '') + '<span>' + esc(s.line) + '</span></figcaption></figure>';
+    }).join('') + '<div class="gk-dots">' + sc.map(function (s, i) { return '<i data-i="' + i + '"></i>'; }).join('') + '</div>' +
+      '<button class="gk-skip" type="button">Skip</button>';
+    document.body.appendChild(root);
+    var i = -1, stop = null, ended = false, st = K.state.opening = { scene: -1, of: sc.length, done: false, skipped: false };
+    if (o.music) K.music.play(o.music);
+    function finish(skipped) { if (ended) return; ended = true; if (stop) stop(); st.done = true; st.skipped = !!skipped; hush();
+      root.classList.add('gk-out'); setTimeout(function () { root.remove(); if (o.onDone) o.onDone({ skipped: !!skipped }); }, still ? 0 : 450); }
+    function show(n) {
+      if (ended) return; if (n >= sc.length) return finish(false);
+      i = n; st.scene = n; [].forEach.call(root.querySelectorAll('.gk-scene,.gk-dots i'), function (e) { e.classList.toggle('on', +e.dataset.i === n); });
+      if (n) K.sound('game-sfx-page', 0.4);
+      stop = sayThen(sc[n].line, o.min || 2600, o.max || 8000, function () { show(n + 1); });
+    }
+    root.querySelector('.gk-skip').onclick = function () { finish(true); };
+    K.sound('game-jingle-start', 0.6); show(0);
+    return { skip: function () { finish(true); }, el: root };
+  };
+
+  /* ---------- 2. the miss in one short line: GKIT.miss({ host, line, howTo, onGo, sound, at: 'top' when your action is low on the screen })
+     Show the mistake in your world FIRST (the wall tips, the car rolls back, the fix glows), then call this. The bar sits at the
+     bottom, over nothing he must see; one line, one gold "Got it", and "How to do it" opens your own steps (howTo() is yours).
+     Returns { close }. GKIT.miss.close() closes the open one. */
+  var openMiss = null;
+  K.miss = function (o) {
+    o = o || {}; check('miss', o.line); if (openMiss) openMiss.close(true);
+    var host = o.host || document.body, bar = document.createElement('div'), st = K.state.miss = { line: o.line, open: true, how: false };
+    bar.className = 'gk-miss' + (o.at === 'top' ? ' gk-top' : ''); bar.setAttribute('role', 'status');
+    bar.innerHTML = '<p class="gk-missline">' + esc(o.line) + '</p><div class="gk-missgo">' + (o.howTo ? '<button class="gk-how" type="button">How to do it</button>' : '') +
+      '<button class="st-go gk-gotit" type="button">' + esc(o.go || 'Got it') + '</button></div>';
+    host.appendChild(bar); K.sound(o.sound || 'game-sfx-soft-miss', 0.55); S.speak(o.line); K.music.level(0);
+    var gone = false, h = {
+      close: function (quiet) { if (gone) return; gone = true; st.open = false; hush(); bar.remove(); openMiss = null; if (!quiet && o.onGo) o.onGo(); }
+    };
+    bar.querySelector('.gk-gotit').onclick = function () { h.close(false); };
+    var hw = bar.querySelector('.gk-how'); if (hw) hw.onclick = function () { st.how = true; o.howTo(h); };
+    openMiss = h; setTimeout(function () { var b = bar.querySelector('.gk-gotit'); if (b && b.focus) b.focus({ preventScroll: true }); }, 50);
+    return h;
+  };
+  K.miss.close = function () { if (openMiss) openMiss.close(false); };
+
+  /* ---------- 3. the payoff shown: GKIT.payoff({ bg, alt, who: [{ pic, alt, side, h }], line, stars (0-3), go, onDone, jingle })
+     The place he worked on, the story's people walking in and cheering, sparks of light, one voice line, the stars he won, one gold
+     button. Use it at the end of every run and, bigger, at the finale. */
+  K.payoff = function (o) {
+    o = o || {}; check('payoff', o.line); pic(o.bg);
+    var root = document.createElement('div'), stars = Math.max(0, Math.min(3, o.stars == null ? 3 : o.stars)), st = K.state.payoff = { line: o.line, stars: stars, open: true };
+    root.className = 'gk-pay'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', o.line || 'Well done');
+    var sparks = ''; if (!still) for (var j = 0; j < 26; j++) sparks += '<i style="left:' + (4 + Math.random() * 92).toFixed(1) + '%;--gk-d:' + (Math.random() * 1.6).toFixed(2) + 's;--gk-x:' + ((Math.random() - 0.5) * 80).toFixed(0) + 'px;--gk-c:' + ['#ffd54a', '#fff3b0', '#ffb74d', '#ffffff'][j % 4] + '"></i>';
+    root.innerHTML = '<div class="gk-payscene gk-n' + Math.min(4, (o.who || []).length) + '" style="' + frame(o) + '"><img class="gk-bg" src="' + esc(pic(o.bg)) + '" alt="' + esc(o.alt || '') + '">' + people(o.who, 'gk-cheer') + '<div class="gk-sparks">' + sparks + '</div></div>' +
+      '<div class="gk-paycard"><div class="gk-stars" aria-label="' + stars + ' of 3 stars">' + [0, 1, 2].map(function (k) { return '<b class="' + (k < stars ? 'on' : '') + '" style="--gk-d:' + (0.5 + k * 0.35) + 's">★</b>'; }).join('') + '</div>' +
+      '<p class="gk-payline">' + esc(o.line) + '</p><button class="st-go gk-payok" type="button">' + esc(o.go || 'Next') + '</button></div>';
+    document.body.appendChild(root);
+    K.sound(o.jingle || 'game-jingle-summit', 0.7); S.speak(o.line);
+    var gone = false; function close() { if (gone) return; gone = true; st.open = false; hush(); root.remove(); if (o.onDone) o.onDone(); }
+    root.querySelector('.gk-payok').onclick = close;
+    return { close: close, el: root };
+  };
+})();
