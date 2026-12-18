@@ -86,13 +86,10 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 - 03:38 UTC: the pre-live link runs the split (b0e60d8): every screen's code there, sign-up opens, 0 errors at 390 and 1366.
 ### SPINE (course.js, system.js, course parts of app.js and quest.js) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:08 UTC 12-18
-- Done: the record, placement, daily order, gates, repair, one ladder, Chumash Hall. 06:11 (3920bfc): a dotted letter with a said
-  Sheva: the reader read דִּבְּרוּ "dee-b'roo", now "dib-b'roo"; dot lesson line names it; check-items reads 10 such words.
-- FOR ITEMS: n:dagesh and later lists may use such real words (דִּבְּרוּ); FOR ROOMS-ART: check-items has 42 FAILs, all room
-  pictures with no row in tests/picture-hebrew.js (kk-room-tower3-*).
-- 06:17 (25c762a): WEEK W2 read; fixed push() folding reads into a 'point to' entry (spine has the boy).
-- 06:22 (c2c3b36): course shelf sorted by the lesson each book opens at, numbered 1, 2, 3 (play-library checks it).
-- REVIEW 06:45 (01WBvMX1) of 3920bfc: right (דִּבְּרוּ marks, rule line); reader also right on תִּשְׁבְּתוּ, מִשְׁפְּטֵי, אַתְּ, יִתְגַּדַּל, לִבְּךָ. Soft: is שַׁבְּתוֹ (reader test) a real word? else שַׁבְּתוֹת.
+- Done: record, placement, daily order, gates, repair, ladder, Chumash Hall; 06:11 (3920bfc) a dotted letter's Sheva is said (דִּבְּרוּ dib-b'roo).
+- FOR ITEMS: n:dagesh lists may use real words like דִּבְּרוּ. FOR ROOMS-ART: 42 check-items FAILs = room pictures not in picture-hebrew.js.
+- 06:17 (25c762a): WEEK W2 read; fixed push() folding reads into a 'point to' entry (spine has the boy). 06:22 (c2c3b36): shelf in course order.
+- REVIEW 06:45 (01WBvMX1) of 3920bfc: right. Soft (שַׁבְּתוֹ real?) answered: the reader table now uses לִבְּךָ instead.
 
 ### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
 - Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1
@@ -144,6 +141,9 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 - REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
 ### SHIP (the branch, the pre-live link, the one pull request)
+### HEBREW-PROOF (session_01AAtYyjqmz7XoaVhpozvfqz since 06:25 UTC 12-18)
+- Done: lint of every pointed word in public/*.js (finals, dots, Shin dots, Divine Name: clean); 674 real words, every meaning, all library
+  lines read by eye. Fixed: זָקָן = a beard; 9 kodesh line sounds missed a doubled letter (at-taw, m'tzav-v'chaw ...). Next: course.js lines.
 - Done 05:55 UTC 12-18: HoS note lists his 12-18 changes 1-13 and links straight to the pre-live link; branch green locally (checks,
   sim, play-system/start/path). Local screen tests need `node kriah-site/tools/site-art.js` first (else play-path's pictures FAIL).
 - Next: HOS-1218-14/-15 into the note when fixed; ask the HoS (one line) to play the link again; merge origin/main every few hours. When he says yes: the one pull request from `docs/kriah/SHIP-PR-DRAFT.md`; play live at both sizes.
