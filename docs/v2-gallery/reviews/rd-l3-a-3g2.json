@@ -1,0 +1,135 @@
+{
+ "batch": "RD-L3-A",
+ "reviewer": "3G2 (session_011aBuQs6CkwubUvM79NbfNW, built none of reading)",
+ "date": "2026-12-18",
+ "kind": "lesson batch review (13 points of STANDARD.md, two-right test on every item)",
+ "how": "Read every story part and every item of r3-1 .. r3-5 and worked each answer from the text on screen. Teach tokens: printed the words each teach step highlights (PV.WTOK); every step lands on its intended words, none missing. G2ONLY=the five: 10 OK, 0 FAIL (Done at 1366 with 3 stars, at 390 with misses 2 stars). shufPicks on in all five, so the right pick is not always first.",
+ "lessons": {
+  "reading/r3-1": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every answer checked against CH[0..6] (The Snow Nose): who/what/when/where all stated in the part shown.",
+    "ee/ea hunt right: see, deep (ee); eats, sneaky (ea); sort sees/deep, eats/sneak, he/we.",
+    "Mixed 'Why does Abba call the boys in?' -> 'They are so cold.' is an inference, not a stated detail, in a find-the-detail lesson."
+   ]
+  },
+  "reading/r3-2": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every why answer is in its part; L3 'which sentence tells why' picks a cause, never the effect line.",
+    "Misspelled words right: wantz/tayst tap, caik -> cake build.",
+    "Check repeats the we-do tap 'He wants a taste...' word for word, and 'Why can Hop get on the cake?' repeats L2 'Why can Hop reach the cake?'."
+   ]
+  },
+  "reading/r3-3": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every infer answer has its clue on screen (grabs an arm -> afraid; maa -> goat; tiny and still wet -> just born).",
+    "Nouns and capitals right: tap Zeidy, Eli, barn, goat, hay; sort names/nouns/not nouns.",
+    "Words 3: CH[4] 'Next to her is a goat.' should say a baby goat (or little goat); a Grade 1 reader meets two goats with no difference. Teach step 'maa , maa' highlights the comma."
+   ]
+  },
+  "reading/r3-4": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every opinion has one reason from the story and the decoys are true-but-off-point or not in the story; halacha line (eat inside in hard rain) is right.",
+    "where/were/wear right in all three items.",
+    "Words 3: L2 'The boys love Sukkos' has two near-same decoys ('The sky is gray and full of rain.' / 'The sky is gray.'); check decoy 'The rain is gray and the sky is gray too.' reads oddly."
+   ]
+  },
+  "reading/r3-5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Message vs detail is clean everywhere; L1 and check side stories each have one clear lesson.",
+    "Words that mean look right: peeks, checks, spots; sort peek/spot, dash/race, munch/bite.",
+    "No wrong answers."
+   ]
+  }
+ },
+ "verdict": "Pass",
+ "three_changes": [
+  "r3-3 CH[4]: 'Next to her is a baby goat.'",
+  "r3-4: replace the near-same sky decoys with one off-point story line each.",
+  "r3-2 check: swap the repeated tap and the repeated 'get on / reach the cake' item for new ones."
+ ]
+}
