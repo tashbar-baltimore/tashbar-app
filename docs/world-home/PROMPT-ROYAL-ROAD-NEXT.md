@@ -220,5 +220,6 @@ HoS: "they can email as many pictures as they want. As needed ... they should se
     - N7: on a phone the Start shows only while the Morning Door is in front (`road.js`, one line).
     - N3: no 3D, each arrow press moves one door, both ways (`plain.js`). N1: no 3D, no ring import, no console error (`index.html`).
     - K–1 (`k1.js`): N8 a gold flower on the red door's blank plate; N9 on a phone the castle fills the screen and the path has real sky (`ycw-k-sky-1`) above it, not a blurred copy; N10 on a Chromebook the whole path fits the screen; N11 arrow-up goes through the door.
-  - **Not done yet:** N2 (looked fine at the doors: the speaker sits beside Sign out; during the walk the bar is over the TASHBAR band, as every top-bar button is); N12 (Give Work picture size); B5 and B1 (Lane 1 and Lane 2 asked for a fresh look).
-  - **Next:** N12, then a fresh look at B5 and B1.
+    - N12: Give Work, each of the teacher's own lessons and worksheets has a small 40 px picture (was about 320 px); seen as staff 7777 at both sizes.
+  - **Not done yet:** N2 (looked fine at the doors: the speaker sits beside Sign out; during the walk the bar is over the TASHBAR band, as every top-bar button is); B5 and B1 (Lane 1 and Lane 2 asked for a fresh look).
+  - **Next:** a fresh look at B5 (phone, next door's name plate under the arrow) and B1 (door names at least 18 px).
