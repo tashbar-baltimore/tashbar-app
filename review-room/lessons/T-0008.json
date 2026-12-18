@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4, Grade 8 step of the 'Prove it with the text' ladder. He reads a real Beacon feature as the newspaper's fact-checker: for each claim he picks what the text shows (in his own words) and then taps the exact words that prove it, and he rejects facts that are true but prove nothing.",
  "meta": {
   "jobId": "T-0008",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L09.15",
@@ -19,7 +19,7 @@
   "pathPosition": "Unit 8.6, skill 2 (after READ.COMP.L09.01 Argument Judge)",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-18",
   "playedVersion": 4,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
   "playedDate": "2026-12-15"
@@ -194,8 +194,8 @@
     "q": "Every borrower must bring a guarantor. Does that mean Mr. Abergel does not trust borrowers? What does he say?",
     "choices": [
      "No. The money belongs to others, so he must guard it",
-     "Yes. He makes them sign a note because he does not trust them",
-     "Yes. The guarantor is there because borrowers often cannot pay"
+     "No. A guarantor is just a friend doing a favor",
+     "Yes. He makes them sign a note because he does not trust them"
     ],
     "answer": "No. The money belongs to others, so he must guard it",
     "proof": [
@@ -210,8 +210,8 @@
      "q": "Families must sign a card. Does the gabbai distrust them? What does he say?",
      "choices": [
       "No. The tables are everyone's, so he keeps track",
-      "Yes. He makes families sign because he does not trust them",
-      "Yes. The card is there because tables often go missing"
+      "No. The tables are his own, so he keeps track",
+      "Yes. He makes families sign because he does not trust them"
      ],
      "answer": "No. The tables are everyone's, so he keeps track",
      "proof": [
@@ -755,7 +755,12 @@
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix applied.",
-   "15 Dec 2026: fresh-review must-fixes applied: growth question now asks which reason brings no new money (third choice from the text); father's job and repayment added; decoys from the text; irrelevant facts made believable; pacifier line no longer names Shabbos."
+   "15 Dec 2026: fresh-review must-fixes applied: growth question now asks which reason brings no new money (third choice from the text); father's job and repayment added; decoys from the text; irrelevant facts made believable; pacifier line no longer names Shabbos.",
+   "18 Dec 2026: odd-shape fix (MISTAKES 111): the lone right 'No.' now sits beside a wrong 'No.' reason."
+  ],
+  "changedQs": [
+   "Every borrower must bring a guarantor. Does that mean Mr. Abergel does not trust borrowers? What does he say?",
+   "Families must sign a card. Does the gabbai distrust them? What does he say?"
   ]
  },
  "from1": {

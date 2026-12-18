@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 2 'The lesson of the story', step 1. He reads a whole library chapter book (all 3 chapters) and fills a retell card: what starts it, the middle, how it ends, and the lesson. Most questions are pick-and-prove: he picks the part (said in other words than the book), then taps the book's words that show it. A new short story with help, then a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0009",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 2 reading, path position 216, right after READ.COMP.L03.05 Who, What, Where, When (T-0001).",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-18",
   "from1": {
    "lessonId": "READ.LIT.L03.01",
    "title": "Retell It",
@@ -222,8 +222,8 @@
     "q": "Can Shmuli and Dov fetch the ball themselves?",
     "choices": [
      "No. The wall is too high.",
-     "Yes. They just go over the wall.",
-     "Yes. They stand on top of the wall."
+     "No. The wall is too far away.",
+     "Yes. They just go over the wall."
     ],
     "answer": "No. The wall is too high.",
     "proof": [
@@ -237,8 +237,8 @@
      "q": "Can Gavi get his cat down by himself?",
      "choices": [
       "No. The tree is too high.",
-      "Yes. He runs up the tree.",
-      "Yes. He grabs it from below."
+      "No. The cat ran away from him.",
+      "Yes. He can run up the tree."
      ],
      "answer": "No. The tree is too high.",
      "proof": [
@@ -942,7 +942,12 @@
    "v2: new, last and tomorrow stories cut to at most 20 words.",
    "15 Dec 2026 Grade 2 review: every must-fix applied.",
    "15 Dec 2026 must-fix pass: ending rewritten, proofAll on two-part proofs, text-based wrong choices, last case covers order and small part, hard words swapped.",
-   "15 Dec 2026 (lead): wrong proof tile uses the text (sharp beak), not claws."
+   "15 Dec 2026 (lead): wrong proof tile uses the text (sharp beak), not claws.",
+   "18 Dec 2026: odd-shape fix (MISTAKES 111): wall and tree questions have two 'No.' choices and one 'Yes.'."
+  ],
+  "changedQs": [
+   "Can Shmuli and Dov fetch the ball themselves?",
+   "Can Gavi get his cat down by himself?"
   ]
  }
 }

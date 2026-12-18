@@ -4,7 +4,7 @@
  "NOTE": "Story Case, upper-grade form. Skill: prove an answer with the story's exact words (RL.5.1). He reads the opening of a real Grade 5 library chapter book. Some answers the story says outright; most it only shows. Each question is pick-and-prove: he picks the answer (said in other words than the story), then taps the exact story words that prove it. A tap on words that are only about the same thing, but do not prove the answer, is a miss.",
  "meta": {
   "jobId": "T-0004",
-  "version": 6,
+  "version": 7,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L06.06",
@@ -19,7 +19,7 @@
   "pathPosition": "after READ.COMP.L06.01 Read Between the Lines",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-18",
   "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
   "playedDate": "2026-12-15"
@@ -428,13 +428,13 @@
    "text": "Yehuda was eleven now, and he had learned that choosing a box was serious business. You only got one. Then the flashlight landed on something he had never noticed before. It was pushed far back under the slanted roof, behind the trunk. It was a flat wooden box. The lock on the front was orange with rust. On the bottom was a small iron key, held on by a strip of old tape that had turned yellow and stiff.",
    "asks": [
     {
-     "q": "Has anyone opened this box lately?",
+     "q": "When was this box last opened?",
      "choices": [
-      "No, not for many years",
-      "Yes, just this morning",
-      "Yes, every Chanukah"
+      "Many years ago",
+      "Just this morning",
+      "Just last night"
      ],
-     "answer": "No, not for many years",
+     "answer": "Many years ago",
      "proof": [
       "orange with rust",
       "turned yellow and stiff"
@@ -442,18 +442,18 @@
      "pickHint": "Look at the lock and the tape. What happens to metal and tape over a long time?",
      "hint": "Find the color of the lock, or what happened to the tape.",
      "slot": "old",
-     "label": "Opened lately?",
+     "label": "Last opened?",
      "icon": "when",
      "kind": "inference from two clues",
      "twin": {
       "text": "The jar of buttons sat on the high shelf. A thick gray coat of dust covered its lid. A spider had spun a web from the jar to the wall.",
-      "q": "Has anyone used this jar lately?",
+      "q": "When was this jar last used?",
       "choices": [
-       "No, not for a long time",
-       "Yes, just this morning",
-       "Yes, every Sunday"
+       "A long time ago",
+       "Just this morning",
+       "Just last night"
       ],
-      "answer": "No, not for a long time",
+      "answer": "A long time ago",
       "proof": [
        "A thick gray coat of dust covered its lid.",
        "A spider had spun a web from the jar to the wall."
@@ -639,7 +639,8 @@
    "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix applied.",
    "wrong choices made real mistakes from the text (scenes 4-8, case, last case, tomorrow); one long sentence split",
-   "15 Dec 2026 (lead): tomorrow Shloimy question: new wrong choices the proof rules out; proof is \"slid half across the table without a word\"."
+   "15 Dec 2026 (lead): tomorrow Shloimy question: new wrong choices the proof rules out; proof is \"slid half across the table without a word\".",
+   "18 Dec 2026: odd-shape fix (MISTAKES 111): box and jar questions now ask when, with three plain time choices (no lone 'No,')."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -736,6 +737,10 @@
   "shouldFix": [
    "Last case Q1 (Avrumi's project) is a find-the-word question; add a harder one if room."
   ],
-  "notes": "Solid G5 quote-proof lesson; wrong choices now rule themselves out by text."
+  "notes": "Solid G5 quote-proof lesson; wrong choices now rule themselves out by text.",
+  "changedQs": [
+   "When was this box last opened?",
+   "When was this jar last used?"
+  ]
  }
 }

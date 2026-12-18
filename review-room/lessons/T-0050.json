@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8. Strand 7 'Words and language', step 7 (top of the ladder). He reads the whole library speech The Last Edition (Akiva's graduation speech as editor of The Beacon) and the whole library scene Proved and Guessed, in their own words, and fills a two-jobs file: one issue at a time, the last edition, Good. Now do it better. New for Grade 8: verbal irony, puns and word play, callbacks and allusion, and the effect of each. Watch me uses 1.0's own lines once (What lovely weather, a Dovid and Golyas match, the baker's dough). Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0050",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 8 reading, READ.VOC.L09.04, after READ.VOC.L09.03 Clue Strategies.",
   "builder": "Claude Code session b1 (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-18",
   "from1": {
    "lessonId": "READ.VOC.L09.04",
    "title": "Irony and Puns",
@@ -109,7 +109,7 @@
     "q": "Moshe had told him a million times. What does that stretch tell you?",
     "choices": [
      "He had said it many times and was tired of it.",
-     "He really said it a million times that day.",
+     "He really said it a million times, all in that one day.",
      "He had never told his brother about the door."
     ],
     "answer": "He had said it many times and was tired of it.",
@@ -191,11 +191,11 @@
    "ask": {
     "q": "They listened to the other side, even when it was Eli at a late hour, arguing about a comma. Why add that?",
     "choices": [
-     "A friendly tease: a tiny thing, yet they still listened.",
+     "To tease Eli kindly, since they heard out the smallest point.",
      "To get Eli in trouble at graduation, in front of all of the parents.",
      "To show the paper cared most about commas and spelling."
     ],
-    "answer": "A friendly tease: a tiny thing, yet they still listened.",
+    "answer": "To tease Eli kindly, since they heard out the smallest point.",
     "proof": [
      "even when the other side was Eli, at a very late hour, arguing about a comma."
     ],
@@ -205,11 +205,11 @@
      "text": "At the siyum, Rabbi Weiss thanked every boy. “And thank you, Chaim,” he said, “for asking the same question forty times. We all learned it better because of you.” Chaim laughed louder than anyone.",
      "q": "Why does Rabbi Weiss mention the same question forty times?",
      "choices": [
-      "A warm tease: it was a lot, yet it helped them all.",
-      "To shame Chaim in front of the whole class.",
-      "To show Chaim never learned the answer."
+      "To tease Chaim warmly, since his questions helped them all.",
+      "To shame Chaim in front of the whole class for asking so much.",
+      "To show that Chaim never learned the answer, even after forty tries."
      ],
-     "answer": "A warm tease: it was a lot, yet it helped them all.",
+     "answer": "To tease Chaim warmly, since his questions helped them all.",
      "proof": [
       "We all learned it better because of you.",
       "Chaim laughed louder than anyone."
@@ -245,7 +245,7 @@
      "choices": [
       "It is the play’s last bow, and camp is ending too.",
       "It only means the boys bowed after the play.",
-      "It means the play is the first one of the summer."
+      "It means the play is the very first one of the summer."
      ],
      "answer": "It is the play’s last bow, and camp is ending too.",
      "proof": [
@@ -314,7 +314,7 @@
      "q": "The counselor says it again on the last day. What does it mean now?",
      "choices": [
       "Make things better wherever you go.",
-      "Clean the bunk better next summer.",
+      "Clean up the bunk better next summer.",
       "The bunk was left messy this year."
      ],
      "answer": "Make things better wherever you go.",
@@ -383,7 +383,7 @@
      "q": "Mendy asks, Who leaves a whole pizza on the bus? What does he really mean?",
      "choices": [
       "Nobody forgets that much. He is sure it was meant.",
-      "He wants to know who to give it back to.",
+      "He wants to find out who to give the pizza back to.",
       "He thinks someone just forgot it."
      ],
      "answer": "Nobody forgets that much. He is sure it was meant.",
@@ -511,11 +511,11 @@
       "text": "Yanky told a joke at the Chanukah party: “Why did the baker quit making donuts? He got tired of the hole business.” Everyone groaned and laughed.",
       "q": "Why is the donut joke a pun?",
       "choices": [
-       "Hole sounds like whole: the donut’s middle, and his entire job.",
-       "Hole only means the donut’s middle, so it is no pun.",
-       "Whole means the baker made one whole donut."
+       "Hole sounds like whole, so it means the middle and his entire job.",
+       "Hole only means the donut’s middle, so the joke is not a pun at all.",
+       "Whole means the baker made one whole donut, and then he quit."
       ],
-      "answer": "Hole sounds like whole: the donut’s middle, and his entire job.",
+      "answer": "Hole sounds like whole, so it means the middle and his entire job.",
       "proof": [
        "He got tired of the hole business."
       ],
@@ -571,7 +571,7 @@
      "q": "We are in a real jam. Why is that word play?",
      "choices": [
       "Jam means a line of cars, and also a hard spot.",
-      "Jam only means the line of cars, nothing more.",
+      "Jam only means the long line of cars, nothing more.",
       "Jam means Yoni is happy about the trip."
      ],
      "answer": "Jam means a line of cars, and also a hard spot.",
@@ -799,7 +799,18 @@
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7 (told him a million times), 10 twins with two twins scenes, a build-the-because scene (why Akiva ends with Good. Now do it better), hook cut to 40 words, wrong choices about things on the page, a second proof for The Last Edition, right choices no longer the longest in most questions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 Grade 8 must-fix pass: last case covers irony, word play and allusion; proof keys fixed; real wrong choices; loose thread cut; kodesh allusions listed for a rebbe."
+   "15 Dec 2026 Grade 8 must-fix pass: last case covers irony, word play and allusion; proof keys fixed; real wrong choices; loose thread cut; kodesh allusions listed for a rebbe.",
+   "18 Dec 2026: odd-shape fix (MISTAKES 111/114): 3 questions where only the right choice had a colon rewritten; 5 wrong choices lengthened so the right one is not the longest."
+  ],
+  "changedQs": [
+   "They listened to the other side, even when it was Eli at a late hour, arguing about a comma. Why add that?",
+   "Why does Rabbi Weiss mention the same question forty times?",
+   "Why is the donut joke a pun?",
+   "Moshe had told him a million times. What does that stretch tell you?",
+   "Why is Final Bow a clever name for the camp play?",
+   "The counselor says it again on the last day. What does it mean now?",
+   "Mendy asks, Who leaves a whole pizza on the bus? What does he really mean?",
+   "We are in a real jam. Why is that word play?"
   ]
  }
 }

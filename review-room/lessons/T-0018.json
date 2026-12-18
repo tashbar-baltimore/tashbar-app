@@ -4,7 +4,7 @@
  "NOTE": "Strand 3 'Characters, setting and plot', Grade 4 step. He reads the whole first chapter of The Missing Esrog (Inside the Silver Box) and builds a character file on the boys: what each one does, says and thinks, what kind of boy that shows, and which clues are only a feeling. Each ask: pick, then tap the words that prove it. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0018",
-  "version": 6,
+  "version": 7,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -12,7 +12,7 @@
   "pathPosition": "READ.LIT.L05.04's place: before READ.LIT.L05.05 (motive) and READ.LIT.L05.06 What Did He Learn? (T-0011)",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-18",
   "from1": {
    "lessonId": "READ.LIT.L05.04",
    "title": "Trait Detective",
@@ -609,11 +609,11 @@
     {
      "q": "Elchanan's face turns red. What does that show?",
      "choices": [
-      "How Elchanan feels right now: embarrassed",
-      "Elchanan's trait: he is always angry",
-      "Elchanan's trait: he is a shy boy all the time"
+      "A feeling: he is embarrassed right now",
+      "A feeling: he is angry at Gavriel right now",
+      "A trait: he is a shy boy all the time"
      ],
-     "answer": "How Elchanan feels right now: embarrassed",
+     "answer": "A feeling: he is embarrassed right now",
      "proof": [
       "Elchanan's face turned red because he lost his place"
      ],
@@ -661,11 +661,11 @@
    {
     "q": "His stomach fluttered. Is that a trait or a feeling?",
     "choices": [
-     "A trait: he is nervous every day",
-     "A feeling, just for that night",
-     "A trait: he is careful, like his map"
+     "A feeling: he is nervous just that night",
+     "A feeling: he is calm and glad that night",
+     "A trait: he is nervous every day"
     ],
-    "answer": "A feeling, just for that night",
+    "answer": "A feeling: he is nervous just that night",
     "proof": [
      "his stomach fluttered",
      "On the night itself"
@@ -724,7 +724,8 @@
    "14 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, wrong choices about things on the page; notebook, empty-box and cup-tower pictures shown after he answers.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
    "silly wrong choices replaced (scenes 4,5,8,9,10); last case and tomorrow trait/feeling choices no longer rule themselves out by shape; trait-or-feeling proof now includes \"On the night itself\"; last case asks what a character says; watch-me boy renamed Eli. Watch-me is already a weekday before Sukkos; esrog/tzitzis left for the rebbe",
-   "15 Dec 2026 (lead): scene 10 picture (open, empty box) now shows only after he answers (picAfter); before, he sees the earlier picture."
+   "15 Dec 2026 (lead): scene 10 picture (open, empty box) now shows only after he answers (picAfter); before, he sees the earlier picture.",
+   "18 Dec 2026: odd-shape fix (MISTAKES 111/114): red-face and fluttering-stomach choices all written 'A feeling:/A trait:', the right one beside a wrong feeling."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -833,6 +834,10 @@
   "shouldFix": [
    "Last case Q2 choice 'he is always angry' is weak; use 'he is bossy' style real mistake."
   ],
-  "notes": "Good trait-vs-feeling lesson with a tight unit of proof."
+  "notes": "Good trait-vs-feeling lesson with a tight unit of proof.",
+  "changedQs": [
+   "Elchanan's face turns red. What does that show?",
+   "His stomach fluttered. Is that a trait or a feeling?"
+  ]
  }
 }

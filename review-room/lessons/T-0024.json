@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 4 'Point of view and the author', step 2 (new for 2.0). He reads the library story Why Chaim Was Late (Shabbos Street Club). The boys each have a view about why Chaim is late; he makes his OWN guess, then sorts what the narrator shows from what each boy thinks, and fills a 'Whose view?' card. Pick-and-prove questions: pick the view (in other words), then tap the words that show it. A new short story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0024",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -12,7 +12,7 @@
   "pathPosition": "New for 2.0. Suggested place: Grade 3 reading, after T-0003 Prove It: Clock Tower and before READ.LIT.L04.04 Why They Act (T-0017).",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-18",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
@@ -247,15 +247,14 @@
     "fill": "He never forgets",
     "twin": {
      "text": "“The game is off,” said Gedalya. “It's going to rain.” Yanky looked up. “I don't think so,” he said. “The sky is clear and blue.”",
-     "q": "Does Yanky agree with Gedalya?",
+     "q": "What does Yanky think about the rain?",
      "choices": [
-      "No. He thinks the rain will not come.",
-      "Yes. He thinks it will rain too.",
-      "Yes. He says the game is off."
+      "He thinks the rain will not come.",
+      "He thinks it will rain soon too.",
+      "He thinks the game should be off."
      ],
-     "answer": "No. He thinks the rain will not come.",
+     "answer": "He thinks the rain will not come.",
      "proof": [
-      "“I don't think so,”",
       "“The sky is clear and blue.”"
      ],
      "hint": "Find what Yanky says after he looks up. Is it the same as Gedalya's idea?"
@@ -385,13 +384,13 @@
     "hint": "Find what Dovid says now about Chaim and the nest.",
     "twin": {
      "text": "“The bell is broken,” said Mati. Then Rebbi came in. “I turned the bell off for the test,” he said. Mati nodded.",
-     "q": "Was Mati's first idea right?",
+     "q": "What really happened to the bell?",
      "choices": [
-      "No. Someone shut it off on purpose.",
-      "Yes. The bell really was broken.",
-      "Yes. Rebbi broke it for the test."
+      "Someone shut it off on purpose.",
+      "It broke, just like Mati said.",
+      "Rebbi broke it before the test."
      ],
-     "answer": "No. Someone shut it off on purpose.",
+     "answer": "Someone shut it off on purpose.",
      "proof": [
       "“I turned the bell off for the test,”"
      ],
@@ -601,11 +600,11 @@
     {
      "q": "Now YOU: was Yossi's day really ruined? Say your view from the clues.",
      "choices": [
-      "No. It had some fun in it: Ari found a game.",
-      "Yes. They could not play outside, so it was ruined.",
-      "Yes. Yossi said so, so it must be true."
+      "It was not ruined. Ari found a fun game.",
+      "It was ruined. They could not play outside.",
+      "It was not ruined. The rain stopped soon."
      ],
-     "answer": "No. It had some fun in it: Ari found a game.",
+     "answer": "It was not ruined. Ari found a fun game.",
      "proof": [
       "Ari had a new game.",
       "He cheered for the fast one."
@@ -679,11 +678,11 @@
    {
     "q": "Now YOU: was Mendy right about the dove? Say your view from the clues.",
     "choices": [
-     "No. She was not a bother. She was caring for her babies.",
-     "Yes. She sat by the door, so she was in the way.",
-     "Yes. Mendy said so, so it must be true."
+     "He was wrong. She was caring for her eggs.",
+     "He was right. She sat in the way by the door.",
+     "He was wrong. Her nest was far from the door."
     ],
-    "answer": "No. She was not a bother. She was caring for her babies.",
+    "answer": "He was wrong. She was caring for her eggs.",
     "proof": [
      "She is keeping her eggs warm."
     ],
@@ -848,7 +847,14 @@
    "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene (did Chaim forget?), hook cut to 20 words, wrong choices lengthened and kept to things on each page so the right choice is not the longest.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
    "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied.",
-   "15 Dec 2026 must-fix round: check/tomorrow/twin decoys rewritten, tomorrow asks my view, pictures fixed."
+   "15 Dec 2026 must-fix round: check/tomorrow/twin decoys rewritten, tomorrow asks my view, pictures fixed.",
+   "18 Dec 2026: odd-shape fix (MISTAKES 111/114): 4 questions where the right choice stood out by its Yes/No label rewritten so every choice has the same shape."
+  ],
+  "changedQs": [
+   "What does Yanky think about the rain?",
+   "What really happened to the bell?",
+   "Now YOU: was Yossi's day really ruined? Say your view from the clues.",
+   "Now YOU: was Mendy right about the dove? Say your view from the clues."
   ]
  }
 }

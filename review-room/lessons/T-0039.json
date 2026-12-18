@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 4 step. He reads two accounts of December 17, 1903, the first airplane flight: a diary page told the way Orville Wright might have told it, and a history book. He sorts what only the firsthand account tells, what only the secondhand account tells, and what both tell, and meets the trap: different does not mean wrong. Then the glider contest with help, and a siyum alone.",
  "meta": {
   "jobId": "T-0039",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 4 reading comprehension, right after READ.COMP.L05.22 Firsthand or Secondhand?",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-18",
   "from1": {
    "lessonId": "READ.COMP.L05.23",
    "title": "Two Accounts, One Event",
@@ -178,7 +178,7 @@
    "ask": {
     "q": "Is Account 1 told firsthand or secondhand?",
     "choices": [
-     "Secondhand: Wilbur told it to the writer.",
+     "Firsthand: Wilbur told it to the writer.",
      "Firsthand: it is told by someone who was there.",
      "Secondhand: it is told by someone who heard about it."
     ],
@@ -192,7 +192,7 @@
      "text": "I held the rope tight while our sukkah walls went up. Tatty hammered the last board into place. My arms ached, but I did not let go.",
      "q": "Is this account told firsthand or secondhand?",
      "choices": [
-      "Secondhand: Tatty told the writer about it.",
+      "Firsthand: Tatty told the writer about it.",
       "Secondhand: it was written long after, by someone else.",
       "Firsthand: the writer was there."
      ],
@@ -338,7 +338,7 @@
    "ask": {
     "q": "Is Eli right?",
     "choices": [
-     "Yes. Account 1 is wrong because it has almost no numbers.",
+     "No. Both accounts tell the wind speed.",
      "No. Each tells what its writer could know.",
      "Yes. Two true accounts must tell the same facts."
     ],
@@ -358,7 +358,7 @@
      "q": "Is Chaim right?",
      "choices": [
       "Yes. Both accounts must tell about the thunder.",
-      "Yes. The news left out the most important part.",
+      "No. The news tells about the thunder too.",
       "No. They tell different parts of one storm."
      ],
      "answer": "No. They tell different parts of one storm.",
@@ -794,7 +794,8 @@
    "15 Dec 2026: audit upgrade: review page from Grade 3, 8 twins with two twins scenes, a build-the-because scene, balanced answer lengths, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
    "v3 15 Dec 2026: fresh-review must-fixes applied (focus questions in case, last case and tomorrow; two-account question; answer positions varied).",
-   "15 Dec 2026 (lead): \"in BOTH accounts\" questions (scene 6 and twin, check Q3, tomorrow Q3) now need one proof from each account; scene 6 shows the Account 1 line."
+   "15 Dec 2026 (lead): \"in BOTH accounts\" questions (scene 6 and twin, check Q3, tomorrow Q3) now need one proof from each account; scene 6 shows the Account 1 line.",
+   "18 Dec 2026: odd-shape fix (MISTAKES 111): 4 questions where the right label stood alone rewritten so the right verdict is one of two, each wrong choice a real misreading."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -919,6 +920,12 @@
   "notes": [
    "Every BOTH question now needs one proof tap from each account, and each proof is in the text shown.",
    "Firsthand/secondhand/both and 'different is not wrong' are taught fairly."
+  ],
+  "changedQs": [
+   "Is Account 1 told firsthand or secondhand?",
+   "Is this account told firsthand or secondhand?",
+   "Is Eli right?",
+   "Is Chaim right?"
   ]
  }
 }

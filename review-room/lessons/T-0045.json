@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 7 'Words and language', step 2. He reads two whole chapters of a library book and sorts literal words from nonliteral ones: clocks that 'say' tick, dust like a cloud, a new 'case', a heart that 'jumps'. He proves each meaning with the story's words. Watch me shows 1.0's piece of cake once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0045",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 3 reading, path position 230, READ.VOC.L04.03, after READ.VOC.L04.02 Dictionary Detective.",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-18",
   "from1": {
    "lessonId": "READ.VOC.L04.03",
    "title": "Literal or Not",
@@ -230,13 +230,13 @@
    "alt": "An old colored map of streets by the water.",
    "text": "It was a map! It had a river with a bridge. It had a big tree with a red X under it. But the paper was torn right down the middle. Half of the map was missing.\n\n“Zeidy, look!” Naftali called. “A map with an X!”",
    "ask": {
-    "q": "The paper was torn right down the middle. Do those words mean just what they say?",
+    "q": "The paper was torn right down the middle. What do those words really mean?",
     "choices": [
-     "Yes. The map was really ripped in two.",
-     "No. It means the paper was never whole.",
-     "No. It means the map was not finished."
+     "It means the map really tore in two.",
+     "It means the map was never one piece.",
+     "It means the map was not done yet."
     ],
-    "answer": "Yes. The map was really ripped in two.",
+    "answer": "It means the map really tore in two.",
     "proof": [
      "Half of the map was missing."
     ],
@@ -244,13 +244,13 @@
     "hint": "Tap the line that shows the map is really in two pieces.",
     "twin": {
      "text": "Yitzy dropped his glass on the floor. It broke into three pieces. Ima swept them up with a broom.",
-     "q": "It broke into three pieces. Do those words mean just what they say?",
+     "q": "It broke into three pieces. What do those words really mean?",
      "choices": [
-      "Yes. The glass really cracked apart.",
-      "No. It means the glass was never whole.",
-      "No. It means the glass was only cracked."
+      "It means the glass really broke apart.",
+      "It means the glass was never one piece.",
+      "It means the glass was only cracked."
      ],
-     "answer": "Yes. The glass really cracked apart.",
+     "answer": "It means the glass really broke apart.",
      "proof": [
       "Ima swept them up with a broom."
      ],
@@ -833,7 +833,12 @@
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
    "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied.",
    "15 Dec 2026 must-fix pass (v4): off-skill questions replaced; questions added on scenes 9, 13 and 17; tomorrow tests the sort; silly choices and weak check choices replaced; scene 7 text cut and alt fixed; tomorrow picture fixed.",
-   "15 Dec 2026 (lead): the literal-or-not questions no longer have a lone \"Yes\"; every choice is a real reading from the text."
+   "15 Dec 2026 (lead): the literal-or-not questions no longer have a lone \"Yes\"; every choice is a real reading from the text.",
+   "18 Dec 2026: odd-shape fix (MISTAKES 111): torn-map and broken-glass questions rewritten as 'What do those words really mean?' with same-shape choices."
+  ],
+  "changedQs": [
+   "The paper was torn right down the middle. What do those words really mean?",
+   "It broke into three pieces. What do those words really mean?"
   ]
  }
 }
