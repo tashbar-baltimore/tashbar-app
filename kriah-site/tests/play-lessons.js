@@ -24,6 +24,7 @@ for(const W of SIZES){ const vp=W>1000?{width:1366,height:768}:{width:390,height
   const banner=await p.textContent('.qbanner'); ok(banner.includes(s.t), tag+': the lesson opens with its name ('+banner.trim()+')');
   const seen={}, probs=new Set(); let slipped=false, reads=0, stuck=0, n=0, done=false;
   const shot=async k=>{ if(seen[k]) return; seen[k]=1; await p.screenshot({path:`${out}/L${String(i).padStart(2,'0')}-${W}-${k}.png`}); };
+  await p.waitForTimeout(400); await shot('open');   // the room's opening line (VOICE: a silent one asks the grown-up to read it)
   for(;n<400;n++){
    const st=await p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out):not(.won):not(.slip)'), r=q&&q.getBoundingClientRect(), vis=e=>{ const r=e.getBoundingClientRect(), cs=getComputedStyle(e); return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>0.05; };
     const golds=[...document.querySelectorAll('.qgo.in:not(.gone), button.gold')].filter(vis).length, ad=document.querySelector('.qadult:not([hidden])');
