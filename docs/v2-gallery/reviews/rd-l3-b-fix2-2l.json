@@ -1,0 +1,61 @@
+{
+ "batch": "RD-L3-B-FIX2",
+ "reviewer": "2L (session_01AAtYynZaEqMQ8RYGLZUZz5, built none of reading)",
+ "date": "2026-12-18",
+ "kind": "re-review",
+ "how": "Checked each point of reviews/rd-l3-b-fix-3l2.json in the code (r3-6 check build and its decoy against the story; r3-9's alt list) against pv.js wbuild (the exact sentence or an alt is right; unused tiles are allowed). Tried every decoy as a tag-on and as a swap. G2ONLY reading/r3-6, reading/r3-9: 2 OK, 0 FAIL at 1366 (the builder's run had 390 with misses, 4 OK).",
+ "lessons": {
+  "reading/r3-6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Check build 'Eli runs to the garden.' (shown 'Eli runs too the garden.', decoy 'two'): the story says 'Eli runs to Zeidy in the garden', so it is true; 'two' cannot tag on (one Eli, one garden) or swap in. Fixed."
+   ]
+  },
+  "reading/r3-9": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "The new alts pay builds that do not fix the sentence. 'Fix it. Build it.' under 'Abba says you are write.' (big step 5) now takes 'Abba says you write.' and 'Abba says you write right.'; under 'You are write!' (practice) it takes 'You write!'. Each keeps the wrong word 'write', drops 'are', and says something Abba never said (the story: '“You are right!” says Abba'). The skill is write vs right, so a boy who leaves 'write' in is paid for the very mix-up the lesson teaches. These were never right answers to 'Fix it': the fix changes only the wrong word. Fix: take those three out of alt (keep 'I write a list right.'? it also only adds a word: take it out too, so every Fix it has one answer, the sentence with the one word fixed). The engine then marks them wrong with the lesson's own why, 'Not wrong: right.' Check every other 'Fix it. Build it.' in r3-6..9 and r4-1 the same way: an alt must be the shown sentence with the wrong word fixed, nothing else."
+   ],
+   "notes": [
+    "Everything else from the last review stays fixed."
+   ]
+  }
+ },
+ "result": "Needs work: r3-6 Pass; r3-9 one point (alts that pay a build keeping the wrong word). No other wrong answer found.",
+ "top3_for_builder": [
+  "r3-9: remove 'Abba says you write.', 'Abba says you write right.', 'You write!' and 'I write a list right.' from alt: a Fix it has one answer.",
+  "Rule for the maker: an alt for a 'Fix it' build is only the shown sentence with the wrong word fixed.",
+  "r3-6 Pass as fixed."
+ ]
+}

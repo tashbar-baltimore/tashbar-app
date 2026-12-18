@@ -1,0 +1,34 @@
+{
+ "id": "YARD-R (The Builders' Yard 2.0, The Quarry: R1 Round to the nearest ten, R2 Round to the nearest hundred, R3 Estimate)",
+ "reviewer": "independent (built none of it): session_01AAtYynZaEqMQ8RYGLZUZz5, seat 2L",
+ "date": "2026-12-18",
+ "kind": "game",
+ "files": ["v2/app/games/yard/bank.js", "v2/app/games/yard/game.js", "v2/app/games/yard/help.js"],
+ "how": "Read the R1-R3 block of bank.js (items, answer rule, show) and the 'near' parts of game.js. Worked every key again with my own rounding code from the card's words (all 722 items: 'Round v to the nearest ten/hundred' and 'Estimate a ± b' with the unit by the numbers' size). Played on a fresh v2 build: R1 at 1366, R2 at 390, R3 at 390 and 1366, the opening order and a wrong answer each (the farther wagon; a wrong load), frames 1.6 s after. YARD_ONLY=taps:R1,R2,R3 node v2/tests/yard.js: bank 37 levels 4,526 items OK, taps R1-R3 OK. Sound not heard (headless).",
+ "verdict": "Needs work: 2 must-fix in R1 and R2 (a two-choice tap; a 'nearer' ask with no nearer answer on halfway numbers). R3 passes.",
+ "wrong": [
+  "R1 and R2, halfway numbers (25 items: 15, 25, 35 ... 95, 145, 215, 285, 355, 425, 495 ... and R2's 150, 250, 650): the card asks 'Round 15 to the nearest ten. Which load is nearer?' and the panel says 'Tap the nearer load.' 15 is 5 from 10 and 5 from 20, so by the card's own words neither wagon is nearer, and the key 20 comes from a rule the card never states (halfway rounds up). A boy who taps 10 has answered the question as written and is marked wrong. Fix: on a halfway number the card says the rule ('15 is halfway. Halfway rounds up.') or the ask drops 'nearer' ('Round 15 to the nearest ten.') with 'A 5 rounds up' on the card for every R1/R2 order."
+ ],
+ "changes": [
+  "1 (must, rule 12 and MISTAKES 43): R1 and R2 offer two wagons, so every order is a 50/50 guess that pays 10 cents. Make it a build, as R3 already is: he builds the rounded number on an empty wagon (52 -> 5 tens), with the number 52 on the card; or show three loads where the third is a real slip (rounding to the wrong place: 347 to the nearest ten, a 300 wagon) and never equal to the other two.",
+  "2 (must, above): the halfway orders need the rule on the card (or 'nearer' dropped from the ask).",
+  "3: R1 and R2 show the two round numbers but never the number being rounded in the yard; a short number line under the wagons (50 ... 52 ... 60) or the number's own load between them would let him see which is nearer instead of only working it out. Not a must."
+ ],
+ "checked_and_fine": [
+  "Every key right: 722 items worked again from the card's words with my own code (R1 196, R2 89, R3 437); halfway rounds up as est1 teaches; R3 rounds 2-digit numbers to tens and 3-digit to hundreds, the card names the unit, no halfway numbers, every estimate positive and within one unit step of the exact answer per number.",
+  "The miss shows in the yard: the right wagon's plate lights (R1, R2) and the right load's +n marker and falling extras (R3), with one short line ('52 is 2 from 50 and 8 from 60: 50.'; '166 is about 200. 265 is about 300. 200 + 300 = 500.').",
+  "R3 at 390: the card, the empty wagon and the 100/10/1 panel all fit; 'Send the load' is clear; no page errors at either size."
+ ],
+ "scores": {
+  "games/yard R1": { "teaching": 2, "words": 3, "appeal": 3, "every answer right": 2, "why": "two wagons only (a guess); 'nearer' has no answer on halfway numbers" },
+  "games/yard R2": { "teaching": 2, "words": 3, "appeal": 3, "every answer right": 2, "why": "the same two points (150, 250, 650 are halfway)" },
+  "games/yard R3": { "teaching": 4, "words": 4, "appeal": 3, "every answer right": 4 }
+ },
+ "rule17_stand_ins_seen": "None new in these levels (the yard's people are as before).",
+ "three_that_matter": [
+  "R1/R2 are a two-choice tap: make them a build (or three loads with a real slip).",
+  "Halfway numbers: the card must say 'halfway rounds up' or stop asking 'which is nearer?'.",
+  "Show the number being rounded in the yard (a short number line), so 'nearer' is seen."
+ ],
+ "new_mistake_kind": "A 'which is nearer?' ask on a number exactly halfway: neither is nearer, so the key rests on a rule the screen never states. (For MISTAKES.md, by the builder.)"
+}
