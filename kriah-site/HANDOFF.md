@@ -51,20 +51,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 ### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)
 ### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
-- system.js: a miss is asked again later with another item of the same skill (`againItem`); a hole = 2 misses; after 2 holes nothing
-  past the second is asked; a section stops at 3 uncleared misses; nothing right in his first 3 cards: it ends at lesson 1. Start =
-  first hole, or past a lone hole (4+ later items, 80% right) with a repair of it on day one (`placeApply(S, start, day, fix)`).
-  `placeLine()` is the grown-up's one sentence; placeEnd offers "Start earlier" and the first lesson. Proof: sim-system 5b (19 boys).
-<<<<<<< HEAD
-- A fresh reviewer's findings fixed: a lone hole never moves him past a skill no card asked; a pasuk's re-ask is another pasuk;
-  a skill read right twice is not asked more (a strong reader: ~78 cards, was ~102); Kometz asked with בָּ אָ; lesson 1 is never a
-  lone hole. Next FOR WEEK: a placed boy with a fix in play-week.
-=======
-- Next: a REVIEW eye on the lone-hole rule; FOR WEEK: a placed boy with a fix in play-week.
-- FOR PLACE (STRUCTURE 03:35 UTC): play-local fails 'the map shows where he is ... Slipping now: Beis' at c1f6a69 with or without the split (since c4ceb7b/a9d84c7?); please make the test or the card right.
->>>>>>> 0f0c6899406d9512ab9de996564fc7057850bb5e
+- system.js: a miss is re-asked later with another item (`againItem`); hole = 2 misses; 2 holes end it; nothing right in 3 cards ends
+  it; a skill right twice is not asked more (~78 cards for a strong reader). Start = first hole, or past a lone hole (never lesson 1,
+  never past a skill no card asked) with its repair on day one (`placeApply(..., fix)`); `placeLine()` is the grown-up's sentence.
+- Proof: sim-system 5b (23 boys, incl. a fresh reviewer's cases). Next FOR WEEK: a placed boy with a fix in play-week.
 
-- REVIEW 03:45 UTC (session_01RHWB4A) of the lone-hole rule (placeResult/placeApply): right; every taught skill has a repair pool, so the 'short fix' the line promises always comes.
 ### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
 - Done (44e7c1b+): I do dark ink, 0.2 s join; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights in a band above the card
   (room.js band()), star dots light; diamonds/count bigger; grown-up line 17/16 px; card words AA; play-lessons serves three.js.
@@ -144,9 +135,9 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Done: courtyard, doors, walking in, ceremonies, "Where does he start?" at the end of sign-up, parent card shows his week.
 - Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE.
 
-### VOICE (say.js, VOICE-LINES.md, art/sounds/)
-- Waits on: the HoS's 167 recordings. When they come: mp3, `art/sounds/` + catalog rows, each id in `REC` (say.js), KKSay.label plays
-  kk-say-place-*; then play-noread and check-voice. Meanwhile: every silent opening still works for a non-reader (point, glow).
+### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
+- Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says
+  "Grown-up: read it to him" (`KKSay.why`). Waits on: the 167 recordings: mp3, `art/sounds/` + rows, ids in `REC`; play-noread, check-voice.
 
 ### SHIP (the branch, the pre-live link, the one pull request)
 - Done: pre-live saves to kriyah-test; real sign-up, reload, class join played on the link.
