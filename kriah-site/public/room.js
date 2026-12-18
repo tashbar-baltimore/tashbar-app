@@ -251,7 +251,7 @@ async function paint(key, lit, ART, secret){   // secret: a land he finished (HE
   const tallP = innerWidth < innerHeight, band = 100 * innerWidth / (PW * Math.max(innerWidth/PW, innerHeight/PH)) / 2, inView = sp => Math.abs(sp[0] - 50) < band - 4;
   const cols = n => Array.from({length: n}, (_, i) => [50 + (i%2 ? 1 : -1) * (band - 7), 20 + Math.floor(i/2) * 32 / Math.max(1, Math.ceil(n/2) - 1)]);   // two columns at the edges of what a phone sees
   const SP = tallP && J.phone && J.phone.length ? J.phone : tallP && J.spots.filter(inView).length < Math.min(N, J.spots.length) ? cols(J.spots.length) : J.spots, S = SP.length, L = lit.map((v, i) => { const sp = SP[Math.min(S-1, Math.floor((i + .5) * S / N))], d = document.createElement('div'); d.className = 'kkrl' + (v ? ' on' : '');
-    d.style.cssText = `left:${sp[0]}%;top:${sp[1]}%;width:${size}%;--d:${(i*.37)%2}s`; const a = off.cloneNode(), b = onI.cloneNode(); a.alt = b.alt = ''; a.className = 'off'; b.className = 'lit'; d.append(a, b); wait.appendChild(d); return {d, on: !!v}; });
+    d.style.cssText = `left:${sp[0]}%;top:${sp[1]}%;width:${sp[2] || size}%;--d:${(i*.37)%2}s`; const a = off.cloneNode(), b = onI.cloneNode(); a.alt = b.alt = ''; a.className = 'off'; b.className = 'lit'; d.append(a, b); wait.appendChild(d); return {d, on: !!v}; });
   const lip = s1 && s2 ? (() => { const d = document.createElement('div'); d.className = 'kkroomlip'; d.setAttribute('aria-hidden', 'true'); d.appendChild(pane(s1, s2, 'stand')); return d; })() : null;
   let box = {s: 1, ox: 0, oy: 0};
   const glorious = () => { if(glory) glory.classList.toggle('in', L.length > 0 && L.every(l => l.on)); };
