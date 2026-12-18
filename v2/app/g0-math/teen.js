@@ -90,5 +90,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can count <em>11 to 20</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Hop\'s hops', home: 'Show 10 and 5 with your fingers.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-teen', skill: 'I can count 11 to 20.', builds: 'Level K Numbers: counting to 10', grower: { label: 'Hops', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-teen', skill: 'I can count 11 to 20.', builds: 'Level K Numbers: counting to 10', grower: { label: 'Hops', slots: 40 }, hear: true, screens: S }); });
 })();

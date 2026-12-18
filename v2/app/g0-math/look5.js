@@ -116,5 +116,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can see <em>1 to 5</em> fast!', pic: PIC.end, alt: PIC.endAlt, title: 'Zeidy\'s farm', home: 'Show 4 with your fingers. Then 5.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-look5', skill: 'I can see how many, 1 to 5.', builds: 'Saying 1, 2, 3, 4, 5', grower: { label: 'Corn', slots: 30 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-look5', skill: 'I can see how many, 1 to 5.', builds: 'Saying 1, 2, 3, 4, 5', grower: { label: 'Corn', slots: 30 }, hear: true, screens: S }); });
 })();

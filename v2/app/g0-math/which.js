@@ -88,5 +88,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can tell: <em>add</em> or <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The snack stand', home: 'Tell a story: 3 spoons, 1 more. How many?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-which', skill: 'I can tell if a story adds or takes away.', builds: 'Level K, Lesson 6: take away', grower: { label: 'Snacks', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-which', skill: 'I can tell if a story adds or takes away.', builds: 'Level K, Lesson 6: take away', grower: { label: 'Snacks', slots: 40 }, hear: true, screens: S }); });
 })();

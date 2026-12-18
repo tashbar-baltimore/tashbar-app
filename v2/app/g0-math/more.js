@@ -93,5 +93,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can find the <em>biggest</em> and the <em>smallest</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The snack stand', home: 'Which is more: 13 apples or 9 apples?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-more', skill: 'I can find the biggest and the smallest number.', builds: 'Level K, Lesson 2: after and before', grower: { label: 'Plums', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-more', skill: 'I can find the biggest and the smallest number.', builds: 'Level K, Lesson 2: after and before', grower: { label: 'Plums', slots: 40 }, hear: true, screens: S }); });
 })();

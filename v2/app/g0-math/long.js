@@ -89,5 +89,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can find the <em>longest</em> and the <em>shortest</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Pita\'s ropes', home: 'Find two spoons. Line up the ends. Which is longer?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-long', skill: 'I can find the longest and the shortest.', builds: 'Level K, Lesson 4: more and less', grower: { label: 'Ropes', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-long', skill: 'I can find the longest and the shortest.', builds: 'Level K, Lesson 4: more and less', grower: { label: 'Ropes', slots: 40 }, hear: true, screens: S }); });
 })();

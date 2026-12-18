@@ -235,6 +235,11 @@
   PV.info = function (html) { PV.fb('info', html); };
 
   /* THE RUNNER: screens in order; a screen is {sec, label, run(next)} */
+  /* L.hear (Level K-1, K1M 2026-12-18: a K boy cannot read yet): a choice with words gets its own small speaker; a tap on it only
+     reads the choice aloud and never chooses (MISTAKES 45). Choices that are only numbers or pictures get none. */
+  PV.hearBtn = function (html) { if (!PV.L || !PV.L.hear) return ''; var t = String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!/[A-Za-z]{2,}/.test(t)) return ''; return '<span class="pk-hear" role="button" tabindex="0" aria-label="Hear it" data-hear="' + t.replace(/"/g, '&quot;') + '">🔊</span>'; };
+  PV.wireHear = function () { $$('.pk-hear').forEach(function (h) { h.onclick = function (e) { e.stopPropagation(); e.preventDefault(); STAGE.speak(h.dataset.hear); }; }); };
   PV.run = function (L) {
     var app = $('#app'), idx = 0, total = L.screens.length;
     PV.L = L;   /* the lesson (its `game` names the game half: PV.half) */
@@ -1025,18 +1030,20 @@
       /* L.shufPicks (Grade 3-5 math): the choices come in a new order each time, so the right one is never always first (MISTAKES 3c). it.keep keeps the order (Yes / No) */
       if (PV.L && PV.L.shufPicks && !it.keep && !it._sh && it.opts && it.opts.length > 2) { var po = it.opts.map(function (x, j) { return [x, j]; }).sort(function () { return Math.random() - .5; });
         it.right = po.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = po.map(function (x) { return x[0]; }); it._sh = true; }
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="picks">' + it.opts.map(function (o, i) { return '<button class="pk" data-c="' + i + '">' + o + '</button>'; }).join('') + '</div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="picks">' + it.opts.map(function (o, i) { return '<button class="pk" data-c="' + i + '">' + o + PV.hearBtn(o) + '</button>'; }).join('') + '</div>');
       $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
+      PV.wireHear();
       return;
     }
     if (it.kind === 'who' || it.kind === 'compare') {
       /* L.shufPicks also moves the people and the number cards, so the right one never stands in the same place each time (MISTAKES 3c, 85) */
       if (PV.L && PV.L.shufPicks && !it.keep && !it._sh && it.opts && it.opts.length > 2) { var wo = PV.shuf(it.opts.map(function (x, j) { return [x, j]; }));
         it.right = wo.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = wo.map(function (x) { return x[0]; }); it._sh = true; }
-      var cards = it.kind === 'who' ? it.opts.map(function (o, i) { return '<button class="card" data-c="' + i + '">' + (o.pic ? '<img src="' + o.pic + '" alt="' + o.name + '">' : '') + '<small>' + o.name + ' says</small><b>' + o.say + '</b></button>'; })
+      var cards = it.kind === 'who' ? it.opts.map(function (o, i) { return '<button class="card" data-c="' + i + '">' + (o.pic ? '<img src="' + o.pic + '" alt="' + o.name + '">' : '') + '<small>' + o.name + ' says</small><b>' + o.say + '</b>' + PV.hearBtn(o.name + ' says: ' + o.say) + '</button>'; })
         : it.opts.map(function (n, i) { return '<button class="card" data-c="' + i + '"><b class="num">' + n + '</b></button>'; });
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="cards" style="margin-top:14px">' + cards.join('') + '</div>');
       $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
+      PV.wireHear();
       return;
     }
     if (it.kind === 'sign') {   /* tap <, = or > between two numbers */

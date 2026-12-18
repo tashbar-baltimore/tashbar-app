@@ -82,5 +82,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can <em>put together</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Abba\'s toast', home: 'Put 3 spoons and 2 spoons together. How many?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-join', skill: 'I can put two groups together.', builds: 'Level K, Lesson 4: more and less', grower: { label: 'Toast', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-join', skill: 'I can put two groups together.', builds: 'Level K, Lesson 4: more and less', grower: { label: 'Toast', slots: 40 }, hear: true, screens: S }); });
 })();

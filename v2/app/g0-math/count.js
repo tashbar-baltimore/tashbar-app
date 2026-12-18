@@ -88,5 +88,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can count each one <em>once</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Zeidy\'s art room', home: 'Put spoons in a circle. Count them.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-count', skill: 'I can count things in any shape.', builds: 'Level K, Lesson 1: numbers 11 to 20', grower: { label: 'Drops', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-count', skill: 'I can count things in any shape.', builds: 'Level K, Lesson 1: numbers 11 to 20', grower: { label: 'Drops', slots: 40 }, hear: true, screens: S }); });
 })();
