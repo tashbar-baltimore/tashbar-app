@@ -178,10 +178,10 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
  const GAPGLOW=canvasTex(128,256,(x)=>{ const g=x.createLinearGradient(0,0,128,0); g.addColorStop(0,'rgba(255,200,90,0)'); g.addColorStop(.42,'rgba(255,224,140,.9)'); g.addColorStop(.5,'rgba(255,248,215,1)'); g.addColorStop(.58,'rgba(255,224,140,.9)'); g.addColorStop(1,'rgba(255,200,90,0)'); x.fillStyle=g; x.fillRect(0,0,128,256); });
  /* each frame, per door: on = he points at it; idle = seconds he has stood at the doors without pointing (-1 when he is not at the doors).
     After 4 quiet seconds the doors glow once, left to right, as an invitation (no words). Returns nothing; sets o.part (extra leaf angle). */
- let waved=false, readyT=-1;
- function aimDoor(o,dt,t,on,idle){ if(idle<0){ waved=false; readyT=-1; } else { if(readyT<0) readyT=t; idle=Math.min(idle,t-readyT); }   /* quiet time counts from when he stands at the doors */ const e=1-Math.exp(-dt*7);
+ let waved=false, readyT=-1, invited=false;
+ function aimDoor(o,dt,t,on,idle){ if(idle<0){ waved=false; invited=false; readyT=-1; } else { if(readyT<0) readyT=t; idle=Math.min(idle,t-readyT); }   /* quiet time counts from when he stands at the doors */ const e=1-Math.exp(-dt*7);
   o.aim+=((on&&!o.want?1:0)-o.aim)*e; o.part=o.aim*.32;   /* about 18 degrees: a finger's width of light between the leaves, seen from the plaza */
-  let inv=0; if(!waved&&idle>=4){ const d=idle-4-(o.x+16)/32*1.3; inv=d>0&&d<1.1?Math.sin(d/1.1*Math.PI):0; if(idle>7) waved=true; }
+  let inv=0; if(!waved&&idle>=4){ if(!invited){ invited=true; self.RoyalSound?.play('royal-doors-invite'); } const d=idle-4-(o.x+16)/32*1.3; inv=d>0&&d<1.1?Math.sin(d/1.1*Math.PI):0; if(idle>7) waved=true; }
   if($r.reduce) inv=0;
   o.nameGlow.material.opacity=Math.min(1,o.aim*(.85+Math.sin(t*2.4)*.1)+inv*.8); o.gapLight.material.opacity=Math.min(1,o.aim+inv*.5)*(o.want?0:1);
   o.glow.material.opacity+=((on?.18:inv*.22)-o.glow.material.opacity)*e; }
