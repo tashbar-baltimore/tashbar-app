@@ -51,7 +51,7 @@ GRU({
       steps: [['Two words in the name: two capitals.', [2, 3], 'hA'],
         ['The small word <b>the</b> stays small.', [5], 'hB'],
         ['The boat\'s name gets a capital.', [6], 'hD']],
-      end: 'Each word of a name gets a capital.' },
+      end: 'Each main word of a name gets a capital.' },
     { label: 'titles', title: 'A title with a name', text: 'The captain smiled. Captain Turner smiled.',
       steps: [['Alone, <b>captain</b> stays small.', [1], 'hB'],
         ['With his name, <b>Captain</b> gets a capital.', [4], 'hA'],
