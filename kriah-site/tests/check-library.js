@@ -40,6 +40,14 @@ Lib.BOOKS.forEach(b => b.L.forEach(l => {
     let a; try { a = Lib.analyze(w); } catch(e) { return bad(`${b.id}: ${e.message}`); }
     const got = norm(spell(w)), want = norm(l.sounds[i]||'');
     if(got !== want) bad(`${b.id}: ${w} is spelled "${spell(w)}" but the sound says "${l.sounds[i]}"`);
+    // strict (the loose compare above writes a doubled letter once): a letter with a dagesh right after a nekudah is said twice,
+    // and its sound shows it across the hyphen: hash-sha-ar, kid-doosh, hay-yom (SECOND EYE on HEBREW-PROOF, 2026-12-18: הַיּוֹם was "ha-yom")
+    const cs = w.normalize('NFD').match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g) || [], snd = String(l.sounds[i]||'').toLowerCase();
+    cs.forEach((c, k) => { const ch = c[0], m = c.slice(1); if(!k || !m.includes('\u05BC') || !Object.keys(V).some(v => cs[k-1].includes(v))) return;
+      if(ch==='ו' && !Object.keys(V).some(v => m.includes(v))) return;   // a Shuruk, not a doubled Vov
+      if(ch==='ה' && k===cs.length-1) return;   // a Hei that is heard at the end
+      const x = ch==='י' ? '[iy]' : cons(ch, m).replace(/[^a-z]/g,'');
+      if(!new RegExp(x+"-'?"+(ch==='י'?'y':x)).test(snd)) bad(`${b.id}: ${w}: the ${B.L[ch]?B.L[ch].n||ch:ch} with a dagesh is said twice, but the sound "${l.sounds[i]}" says it once`); });
   });
   if(/יהוה|יְהוָה|אֱלֹהִ|אֱלֹהֵ|אֱלֹהֶ|אֲדֹנָי|אֲדֹנָ/.test(l.he.replace(/[\u0591-\u05AF]/g,''))) bad(`${b.id}: a form of the Divine Name in ${l.he}`);
   if(!l.mean || l.mean.split(' ').length > 14) bad(`${b.id}: meaning missing or too long: ${l.he}`);
@@ -49,11 +57,11 @@ const S = {items:{}}, K = B.Brain(S), day = 20000, right = id => { for(let k=0;k
 K.BANK.filter(i=>i.step==='let'||i.step==='nek').forEach(i=>right(i.id));
 let sh = Lib.shelf(K); assert.ok(sh.every(x=>!x.open), 'letters and nekudos alone open no book (no closed words yet)');
 K.BANK.filter(i=>i.step==='closed').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
-assert.deepStrictEqual(sh.filter(x=>x.open).map(x=>x.b.id), ['short','short2','two','two2','boy','king'], 'closed words open the first six books');
+assert.deepStrictEqual(sh.filter(x=>x.open).map(x=>x.b.id), ['kometz1','kometz2','moves','clouds','cloud','short','short2','smallgan','two','two2','boy','king'], 'closed words open the first twelve books (the Kometz books first)');
 K.BANK.filter(i=>i.step==='sheva').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
 assert.ok(sh.find(x=>x.b.id==='garden').open && sh.find(x=>x.b.id==='garden').lines.length===7, 'Sheva at the start opens "In the garden" without its Vav line');
 assert.ok(!sh.find(x=>x.b.id==='brachos').open && !sh.find(x=>x.b.id==='morning').open, 'siddur books wait');
-assert.strictEqual(Lib.nextBook(sh).b.id, 'short');
+assert.strictEqual(Lib.nextBook(sh).b.id, 'kometz1');
 assert.ok(!sh.find(x=>x.b.id==='many').open, '"Many things" waits for the helper Yud');
 ['long','sheva2','vav','yud'].forEach(st=>K.BANK.filter(i=>i.step===st).slice(0,4).forEach(i=>right(i.id))); sh = Lib.shelf(K);
 assert.ok(sh.find(x=>x.b.id==='many').open && !sh.find(x=>x.b.id==='friends').open, 'the helper Yud opens "Many things"; "Good friends" waits for Chataf');
@@ -65,5 +73,16 @@ assert.ok(sh.find(x=>x.b.id==='sukkah').open && !sh.find(x=>x.b.id==='moon').ope
 K.BANK.filter(i=>i.step==='endpasach').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
 assert.ok(sh.find(x=>x.b.id==='moon').open, 'Pasach at the end opens "A happy boy"');
 assert.ok(!sh.find(x=>x.b.id==='adon').open && !sh.find(x=>x.b.id==='shachar').open, 'Adon Olam and the morning brachos wait for whole siddur lines');
+{ /* THE ONE SYSTEM (REVIEW 2026-12-17): the shelf a boy sees on each course lesson. A book with a Kometz Katan word waits for the Kometz Katan
+     lesson; a siddur book (ה׳, ָיו, whole lines) waits until a Siddur Palace lesson is behind him (the course alone reads ה׳ as a plain Hei). */
+  const C = require('../public/course.js'), kat = C.SEQ.findIndex(s=>s.id==='n:katan'), ph = C.SEQ.findIndex(s=>/^ph:/.test(s.id));
+  const when = id => { for (let at=1; at<=C.SEQ.length; at++) if (Lib.shelfAt(C, at).find(x=>x.b.id===id).open) return at; return -1; };
+  ['brachos','morning','adon','shachar','shema'].forEach(id=>{ const at=when(id); if (!(at > ph)) { fails++; console.log('FAIL', id, 'opens at lesson', at, '(the Siddur Palace starts at', ph+')'); } });
+  Lib.BOOKS.filter(b=>b.L.some(l=>l.words.some(w=>Lib.analyze(w).needs.includes('katan')))).forEach(b=>{ const at=when(b.id), x=at>0&&Lib.shelfAt(C,at).find(x=>x.b.id===b.id);
+    if (x && at <= kat+1 && x.lines.some(l=>l.words.some(w=>Lib.analyze(w).needs.includes('katan')))) { fails++; console.log('FAIL', b.id, 'shows a Kometz Katan word before its lesson'); } });
+  ['kometz1','short','garden','many','sukkah'].forEach(id=>{ const at=when(id); if (!(at > 0 && at <= ph)) { fails++; console.log('FAIL', id, 'opens at', at); } });
+  // MORE-READING (2026-12-18): the shelf is never empty for long: a book by lesson 12, one at Pasach, one at Chirik
+  [['moves',12],['clouds',23],['cloud',29],['smallgan',36],['city',39],['lion',54],['every',58]].forEach(([id,want])=>{ const at=when(id); if (at !== want) { fails++; console.log('FAIL', id, 'opens at', at, 'not', want); } });
+  console.log('  course shelf:', Lib.BOOKS.map(b=>b.id+'@'+when(b.id)).join(' ')); }
 console.log(fails ? `library: ${fails} problem(s)` : `library: OK (${Lib.BOOKS.length} books, ${words} words, every sound spelled back)`);
 process.exit(fails ? 1 : 0);

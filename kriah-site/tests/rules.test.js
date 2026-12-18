@@ -37,12 +37,24 @@ let failed = 0; const t = async (name, p) => { try { await p; console.log('ok  '
   // recordings: no name on them, add-only
   const clip = {item:'let:ב', say:'Beis', step:'let', mark:'RIGHT', ms:900, type:'audio/webm', path:'clips/k1abcdefgh.webm'};
   await t('a signed-in user saves a recording', assertSucceeds(P.doc('clips/k1abcdefgh').set(clip)));
+  await t('a recording may say when someone talked (times only)', assertSucceeds(P.doc('clips/k5abcdefgh').set(Object.assign({}, clip, {path:'clips/k5abcdefgh.webm', talk:[120,800,2100,2900]}))));
+  await t('but not more than 12 stretches', assertFails(P.doc('clips/k6abcdefgh').set(Object.assign({}, clip, {path:'clips/k6abcdefgh.webm', talk:Array(26).fill(1)}))));
   await t('signed-out cannot', assertFails(anon.doc('clips/k2abcdefgh').set(Object.assign({}, clip, {path:'clips/k2abcdefgh.webm'}))));
   await t('a recording cannot carry a child or account', assertFails(P.doc('clips/k3abcdefgh').set(Object.assign({}, clip, {path:'clips/k3abcdefgh.webm', boy:'b1'}))));
   await t('a recording must point at its own sound file', assertFails(P.doc('clips/k4abcdefgh').set(Object.assign({}, clip, {path:'clips/other.webm'}))));
   await t('nobody can read recordings from the app', assertFails(P.doc('clips/k1abcdefgh').get()));
   await t('nobody can list recordings', assertFails(R.collection('clips').get()));
   await t('nobody can change a recording', assertFails(P.doc('clips/k1abcdefgh').update({mark:'WRONG'})));
+  // the Voice Library counter: numbers only; each write adds one recording or one reader
+  const {increment} = require('firebase/firestore');
+  await t('a recording adds one to the library count', assertSucceeds(P.doc('stats/library').set({clips:increment(1), ms:increment(900), steps:{let:increment(1)}, weeks:{w1:increment(1)}}, {merge:true})));
+  await t('a new reader adds one', assertSucceeds(P.doc('stats/library').set({readers:increment(1)}, {merge:true})));
+  await t('anyone signed in reads the library count', assertSucceeds(X.doc('stats/library').get()));
+  await t('signed-out cannot read it', assertFails(anon.doc('stats/library').get()));
+  await t('cannot add more than one at a time', assertFails(P.doc('stats/library').set({clips:increment(5)}, {merge:true})));
+  await t('cannot lower the count', assertFails(P.doc('stats/library').set({clips:0}, {merge:true})));
+  await t('cannot put a name in the library count', assertFails(P.doc('stats/library').set({boy:'Moshe'}, {merge:true})));
+  await t('no other stats documents', assertFails(P.doc('stats/other').set({clips:1})));
   // share codes: a tutor or the other parent joins the same boy
   const {Timestamp} = require('firebase/firestore');
   const soon = Timestamp.fromMillis(Date.now()+7*864e5), T = as('tutor');

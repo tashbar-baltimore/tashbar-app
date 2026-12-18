@@ -1,226 +1,209 @@
-# Kriyah Kingdom: handoff (updated 2026-12-15)
+# Kriyah Kingdom: handoff (rewritten by CLEANUP, 2026-12-18; at most 150 lines)
 
-> **Binding plan: `kriah-site/BLUEPRINT.md`** (HoS 2026-12-15: "This is exactly what it should look like ... this should be the rules").
+A handoff, not a diary. The full history up to 2026-12-18 02:30 UTC: `docs/kriah/history/HANDOFF-2026-12-17.md`
+(search it for a seat's old notes: `grep -n "FOR SPINE" docs/kriah/history/HANDOFF-2026-12-17.md`).
+Rules for this file: each seat's section at most 12 lines (done in one line, the exact next step, waits on); replace, never append.
 
-Everything for the Kriyah (Hebrew reading) program, for the HoS and for any Claude session that
-continues it. Branch: `claude/lucid-gates-yf8of1` (nothing is live; no pull request yet).
+## Links
+- Prompt (binding for builders): `docs/kriah/PROMPT.md` on `claude/kriyah-board`; where it stands: `docs/kriah/STATE-2026-12-18.md`.
+- Seats: `docs/kriah/LANES.md` (branch `claude/kriyah-board`). Plan (only the HoS changes it): `kriah-site/BLUEPRINT.md`.
+- Work branch: `claude/kriyah-system` (not live; one pull request after the HoS plays the pre-live link: `docs/kriah/SHIP-PR-DRAFT.md`).
+- Live today: https://kriyah-kingdom.web.app (the older Kriyah Kingdom from main).
+- **Pre-live link:** https://kriyah-kingdom--prelive-z7g0icw6.web.app (saves only to the test database `kriyah-test`).
+  It rebuilds by itself after every push to `claude/kriyah-system` (`.github/workflows/kriyah-prelive-kick.yml` starts main's
+  `kriyah-prelive`). By hand: `gh api -X POST repos/tashbar-baltimore/tashbar-app/actions/workflows/kriyah-prelive.yml/dispatches -f ref=main`.
+- The HoS's test list: `docs/kriah/PRELIVE-TEST.md`; note: `docs/kriah/HOS-PREVIEW-NOTE.html`; his changes: `docs/kriah/FEEDBACK.md`
+  (seat FEEDBACK; made on first change). Checker's log: `docs/kriah/CHECK.md`. Lesson looks: `docs/kriah/LESSONS-LOOK.md`.
+- One ladder (every feature's home): `docs/kriah/ONE-LADDER.md`. World plan: `docs/kriah/WORLD-PLAN.md` (on `claude/kriyah-board`). Voice lines: `kriah-site/VOICE-LINES.md`.
 
-## What the HoS asked for (his words, in short)
-Find the exact gap in a child's Kriyah, focus on it, then advance through every skill to Kriyah master;
-show the signs of a possible learning difficulty. For now an adult (parent, rebbe, tutor, sibling) sits
-with the child and taps right or what went wrong, in words anyone understands. It must feel like a game
-he wants to win. Solo play only for what needs no listener. Lean on Orton-Gillingham, memory pegs and
-every way children learn. Use the art library and Pixabay. Eventually the child talks into the device
-alone and it tells him if he was right.
+## Decided (never re-decide; PROMPT section 6 has the full list)
+- Alef-Beis in order, reading with Kometz from lesson 1; listening games only in the Warm-up Garden and never count.
+- Lesson ids are lasting keys (`n:<tokens>`, `check:<land>`); `carry()` keeps old progress; a live boy is never sent back to Alef.
+- Ranks = lands passed; the race never counts; nothing random (every item from a checked fixed list, `course-items.js`).
+- An untaught look-alike only as the other choice in a "point to" card. Reading indoors in each land's room.
+- The child never has to read English; the machine never says Hebrew (say.js HEBW guards it).
+- The pre-live copy saves only to `kriyah-test`; the HoS's look at the pre-live link is the only gate before the one pull request.
+- Placement ends with the grown-up's choice; nothing moves until the grown-up chooses.
 
-## Where everything is
-| What | Where |
-|---|---|
-| The site (Kriyah Kingdom) | `kriah-site/` (README there explains every file) |
-| Preview to try (saves on the device only) | https://claude.ai/artifact/DaeJmzXf417vbLohcmUq9T |
-| First one-page tool (same brain) | `docs/kriah/index.html`, https://claude.ai/artifact/A8KtTZyohGFsyLnbZ2cTCB |
-| The ladder, how it works, how success is measured | `docs/kriah/OVERVIEW.html`, https://claude.ai/artifact/FuaokPF365eA7E1PAfWWgR |
-| Review sheet for the rebbe (every item) | `docs/kriah/REVIEW-SHEET.html`, https://claude.ai/artifact/L6RAo9iCWd4Ep8GPARVPmk |
-| Recording script for the rebbe + cutter | `docs/kriah/RECORDING-SCRIPT.html` (https://claude.ai/artifact/1BGf3VV66huuwCqhSarwtX), `docs/kriah/cut_recordings.py`, `CLIPS.csv` |
-| Memory-peg research (a peg for every letter and nekudah) | `docs/kriah/reports/Hebrew letter and nekudah pegs.md` (notes in `docs/kriah/research_notes/`) |
-| The listener plan (child talks, device checks) | `docs/kriah/LISTENER-PLAN.md` |
-| Growing to many schools | `docs/kriah/SCALE-PLAN.md` |
-
-## Built (all tested, see Checks)
-- **Ladder brain** (`kriah-site/public/brain.js`): 23 steps, 547 items (156 made-up words, fixed list),
-  checkup that places him, daily plan (review, his top gap, a little new), spaced review, gap finder.
-- **Sign-in and saving**: Google or email; parents add boys by first name; rebbeim make classes with a
-  6-letter code; a boy joins a class only when his parent types the code. Privacy rules: `firestore.rules`.
-- **Marking in plain words**: every button says what happened with an example from that word, plus
-  "Right, but slow" and "What do these mean?".
-- **Game**: chime per right answer, 5 and 10 in a row, no buzzer for wrong, crown jewels for what becomes
-  solid, Treasure room, daily quest from his own days, 3 stars at the end, days in a row, royal ranks
-  (King's Guest, Gatekeeper, Palace Guard, Captain of the Guard, Royal Advisor, Prince of the Kingdom) with a crown screen.
-  Sounds come from `art/sounds` (served at `/sfx/`).
-- **Recording**: always on for signed-in users (said on the sign-in screen); no name on a recording; kept
-  as long as needed to build the listener; the app can add but never read them (`storage.rules`).
-- **Grown-ups' report** behind a lock (type a number written in words): where he is, his gap (what we
-  saw, what it looks like, why, what the app does, tonight), his last mistakes, week by week, signs worth
-  checking (patterns only, never a diagnosis).
-
-## Decided by the HoS
-- Own site, Tashbar first; Ashkenazi first; pilot with parents at home. Not in 1.0 or 2.0.
-- Name: Kriyah Kingdom, with royal ranks. For girls and boys (girls' wording and pictures still to do).
-- Adults tap for now. Recording always on, agreed at sign-in, no child on a recording, kept as long as needed.
-- Signs worth checking: where a child does not see them by accident (the grown-ups' lock).
-- Recordings of letters/nekudos: the school records its own with a rebbe.
-
-- **Blueprint steps 1-3 (built 2026-12-15, after the first live setup):**
-  - **The rebbe's 5-minute group lesson** (`public/lesson.js`): on the class page each group (boys with the
-    same top gap) gets I do (1 min, with the memory pictures), we do (2 min, 6 cards), you do (2 min, each boy's
-    own cards in turn), when one slips, send home tonight. Same lesson all day (seeded).
-  - **A code for a tutor or the other parent**: the parent makes a 7-day code; the tutor types it and sees the
-    boy and practices; he can step away but cannot erase the boy (only the first parent can).
-  - **The principal's page**: "For principals: my school" makes a school and a code for rebbeim; a rebbe types it
-    on his class page ("Add to the school", can take it out). The principal sees every class: moving up / no new
-    step in 3 weeks / just started / signs worth checking, the most common gap per class, and which boys show a
-    sign. Read-only: he cannot practice or change anything. Rules: `schools`, `schoolCodes`, `isHeadOfClass`.
-  - **Build the word** (solo warm-up, part 5): pieces (letter with its nekudah) in order, right to left, one
-    look-alike decoy with its clue. Words come from steps he already reads right. Never counts as reading.
-- **The library room's page** (blueprint step 4, first version): "Read a page (with a grown-up)" in the Library room.
-  16 words in 4 lines, only kinds of words he already reads right, made only of letters and nekudos he reads right.
-  The grown-up taps any word he slips on; those are saved as wrong (mode 'page') and come back in practice.
-  Right words are not counted (no timing). Code Aleph books and the Kriyah comics come later.
-- Live since 2026-12-15 ~17:40 UTC with accounts, Google sign-in and recording (HoS gave github-deploy the
-  Firebase Admin role, clicked Storage "Get started" and turned on Google).
-- **Tracing for all 27 letters**: roads for ש, ת, ך, ם, ן, ף, ץ drawn by hand in `tools/make-trace.js` (HAND), each
-  checked over its outline; the tracing box grows down for letters below the line.
-- **Which picture?** (solo peg review, part 5): a letter he has met shows big; he taps its memory picture from three
-  (look-alikes first); a wrong tap says which letter that picture is. Never counts as reading.
-- NEXT: hear-it-tap-it waits for the rebbe's recordings; then the HoS's layout pass; girls' wording and pictures.
-
-## Words the boy sees (HoS 2026-12-15: "everything should make sense for kids ... the pegs should be normal. It shouldn't be so wordy.")
-- Every memory picture is a normal, everyday thing a frum boy knows, and its line is "Name. Thing. sound!"
-  (3-5 words). No odd stories. Look-alike clues are one short line ("Dot: b. No dot: v.").
-- Game hints are 2-4 words ("Start on the right.", "Look again."). No explanations on the boy's screens;
-  explanations belong on the grown-up's screens only.
-- Changed this day: zip line -> zipper (Zayin), cough drop -> candy (Kaf/Chaf), pizza -> tzedakah box (Tzadik),
-  tack in a tire -> a dot (Tuf/Suf); all lines shortened. Pegs still need a rebbe's check.
-- **Letter pictures = the school's Aleph-Beis poster** (HoS 2026-12-15: "use some of that for pegging ... nothing odd ...
-  very natural, very kid-friendly"): all 32 letters use `art/pics/abp-*` (each letter made of a real thing whose Hebrew
-  word has its sound: Avatiach, Balonim, Gevinah, Deles, ...). Line: "Gimmel. Gevinah. g!". As he learns a letter the
-  picture washes out and the plain letter shows (`.pegart.photo`). `tools/site-art.js` copies the abp files in.
-  The catalog rows say where they are used and that the HoS allowed it. Nekudos (2026-12-16): the 9 poster-style
-  pictures from order KRIAH-NEK-1 (`art/pics/abp-nek-*`, the poster boy beside a plain Mem, the nekudah made of real
-  things) are in; `tools/make-pegs.js` NEKPIC uses them, and as he learns one the picture washes out to the plain
-  letter with its plain nekudah in ink. (pegs.js was rebuilt for the nekudos only; rebuilding it all with today's
-  Noto Serif Hebrew nudges every letter outline slightly, so keep the letters as they are unless a letter changes.)
-
-## Next steps, in the HoS's order
-1. ~~Clear marking~~ (done) 2. ~~Gap report~~ (done) 4. ~~Game~~ (first version done)
-3. ~~**Teach with pegs**~~ (first version done): `public/pegs.js` is made by `tools/make-pegs.js` (letter
-   outlines from Noto Serif Hebrew, OFL; pictures drawn in code, so no catalog rows). When the plan teaches
-   a new letter/nekudah or a look-alike pair, the grown-up gets "Meet X" / "Two look-alikes" with the
-   picture, the line, the tell-apart note and 4 OG steps (see and hear, say 3 times, write from memory,
-   which is which). The picture fades as he learns it (NEW 100%, RIGHT 45%, FAST/KEPT 15%). Peg cards
-   also open from the treasure room. Next here: Pixabay/`art/` pictures for richer art (each with a
-   catalog row, `docs/HANDOFF-PICS.md`), and a peg hint on a wrong answer in practice. A rebbe checks the pegs.
-4b. ~~**Game stage**~~ (first version done, HoS 2026-12-15: "very exciting, very sharp ... letters fall out of
-   the heavens or float ... kids with gaps, ADHD, who don't want to sit down"): `public/stage.js`. Practice
-   happens in the sky (2.0 Kingdom art `ycw-*` from the shared library): each item comes down from the heavens,
-   a brand-new one bursts up out of the mountain, it floats while he reads, flies gold into the treasure chest
-   when right, floats back up when not (no buzzer). Every 8: a 12-second "Royal stretch" (stand, jump, march).
-   The end: the royal gate's doors swing open onto the hall of light. The one-minute race runs in the sky too.
-   Solo: "Catch the letter" (45 s; look-alikes fall, he taps only the one on the crown; uses the pair he mixes
-   up most; a wrong tap shows which letter it was; not counted as reading). Library files are copied in for
-   publishing by `tools/site-art.js` (firebase predeploy; never committed). Next here: the HoS's layout pass.
-   HoS 2026-12-15: Midbar Dash as a second world is SET ASIDE ("stay focused on our original plan", the 5 steps).
-3b. ~~**Fix it now**~~ (done): after a wrong tap in daily practice the grown-up gets 3 OG steps (show it, say it
-   together, he says it alone) with the peg picture (both pegs for a look-alike mix-up) or the word; the missed
-   one comes back once, 4 later. Not in the checkup (that only finds where he is). A 30-second "Before you start"
-   guide shows before the very first checkup.
-3c. ~~**Trace it**~~ (done for 20 letters): `public/tracer.js`, roads and outlines in `public/trace.js` made by
-   `tools/make-trace.js` from 2.0 Kindergarten Kriyah (`v2/app/k-kriyah/letters.js`, `games/feel.js`). The teach
-   screen has "Trace X" (3 times, saying the sound). Missing roads: ש, ת and the 5 sofis letters (they keep
-   "write it on the table"); add them to make-trace.js by hand (font units: 100 per em, y up).
-4c. ~~**Palace rooms**~~ (done): `palace()` / `room()` in app.js. Six rooms from the 2.0 Kingdom art, one per
-   rank: Treasury (Guest: jewels), Library (Gatekeeper: memory pictures, tap to see full and trace), Trophy Hall
-   (Palace Guard: his own records), Study Hall (Captain of the Guard: the road to Kriyah master), Hall of Light (Royal Advisor:
-   reading rules as gold seals), Summit (Prince of the Kingdom: the crown). A locked room says how many steps to go.
-   The old treasure page is gone (one door: the palace).
-   NEXT, in the HoS's order: 5. solo warm-ups (never counted as reading): tracing, peg review, building words;
-   hear-it-tap-it waits for the recordings.
-5. **Palace look**: the 2.0 Royal Road art (shared `art/` library) for the entry and rooms by rank.
-6. **Solo warm-ups** (hear it, tap it; build it): need the rebbe's recordings.
-7. **Girls**: son/daughter, wording, girls' pictures (Keser library).
-8. **Listener**: when recordings exist, test and train (`docs/kriah/LISTENER-PLAN.md`).
-
-## Waiting on the HoS
-- Nothing for hosting. HoS chose 2026-12-15 "School's Firebase": inside tashbar-learning-live, its own site
-  kriyah-kingdom.web.app, its own database `kriyah` and bucket `tashbar-learning-live-kriyah`.
-  `.github/workflows/kriyah.yml` makes all of it (safe to rerun) and publishes; auto-publish starts it after a merge
-  that changes kriah-site/. The FIRST run must be started once by hand after the pull request with the workflow merges
-  (Actions -> kriyah -> Run workflow), because auto-publish runs from the old main for that merge.
-  Google sign-in may need one click (the workflow says so in its log); email sign-in works without it.
-- 2026-12-15 first run: database `kriyah` MADE. Bucket REFUSED (the deploy account may not create buckets; the Firebase
-  Storage API is off). So the site goes live with NO recording until the HoS clicks: Firebase console -> Build -> Storage ->
-  Get started (Production mode). Then rerun
-  the kriyah workflow: it links the bucket, puts in its rules and turns recording on (config.js gets `bucket`).
-  Later the same day: the workflow now also switches on the storage and sign-in services itself, and if it may not make
-  its own bucket it uses the project's Firebase storage (made by the Firebase Storage API, like "Get started"),
-  recordings under clips/. Nothing else in the school uses Firebase storage rules.
-- store.js now uses the modular Firebase SDK (compat cannot pick a named database); index.html loads it with import().
-- A rebbe: check the review sheet and the pegs, record the script, confirm the school's sounds
-  (how Cholam and Kometz are said).
-- Privacy wording on the sign-in screen checked by whoever handles the school's notices.
-
-## PRACTICE seat (better teaching inside practice), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-practice-hints`
-- **Built 2026-12-16: memory pictures in "Fix it now" for beats and words.** A slip on a beat (בָּ) shows the letter's and the
-  nekudah's memory pictures side by side, then "slide them together"; a slip on a word shows the picture of a letter or nekudah in it
-  that is not solid yet (at most 2) above the word, with one more first step ("Show the picture and say its line together").
-  Two pictures now sit side by side on a laptop too (before, they stacked and pushed the steps off the screen; this also helps
-  the look-alike screen). Check: `node kriah-site/tests/play-fixpeg.js [pictures]`.
-- **Rule card in Fix it now** (branch `claude/kriyah-practice-rule`, #1505): a slip on a word of a reading-rule step
-  (quiet Sheva, Vav, helper Yud, ...) shows "The rule: ..." as the grown-up's first step. Check: play-fixpeg.js (third case).
-- **Catch takes turns through his top 3 mix-ups** (#1506, live), letters and nekudos, two rounds each
-  (each look-alike once as the one to catch). Check: `node kriah-site/tests/play-catch.js`.
-- **Which picture? asks nekudos and starts with his mix-ups** (#1500): the letters and nekudos he mixes up come first. Check: `node kriah-site/tests/play-pegnek.js`.
-- Also built: Catch uses nekudah pairs (#1498, live); GitHub plays every Kriyah screen (#1503, live); the rule first in Fix it now (#1505, live).
-- **NEXT:** the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
-  rebbe's recordings.
-
-## Seat CHUMASH (session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
-- The ladder goes on after "Whole siddur lines" with chumash steps from Bereishis (the first parsha), in `brain.js` like the siddur steps.
-- Step 1 built (branch `claude/kriyah-chumash-words`): `cword` "Chumash words", 18 words from Bereishis 1:1-5, each checked mark by mark
-  (pausal forms kept as printed: הַמָּיִם "ha-maw-yim"); one rule for the grown-up: וַ + a letter with a dot says that letter twice
-  (וַיֹּאמֶר vai-yo-mer, וַתֹּאמֶר vat-to-mer). Never the Name: the pesukim use אֱלֹקִים.
-- Step 2 built (branch `claude/kriyah-chumash-pasuk`, on top of step 1): `pasuk` "Whole pesukim", Bereishis 1:1-5 as printed (בֹקֶר and
-  תְהוֹם with no dot, pausal הַמָּיִם, לָיְלָה). The grown-up's line gives the pasuk's name and its sounds. Screens treat a pasuk like a
-  siddur line (`LINEY` in app.js: line size, marked by mistakes, line steps in Fix it now).
-- Step 2b (branch `claude/kriyah-chumash-rank`, on top of step 2): the top rank is now "reads the siddur and the chumash smoothly"
-  (Prince needs phrase, line, cword, pasuk); the checkup's last reading section has 2 chumash words and the first pasuk.
-- Step 3 (branch `claude/kriyah-chumash-day2`, on top of 2b): Bereishis 1:6-8, 8 more Chumash words and 3 more pesukim (pausal
-  הַמָּיִם in 1:6, שָׁמָיִם in 1:8; כֵן with no dot after וַיְהִי־).
-- Step 4 (branch `claude/kriyah-chumash-day3`, on top of step 3): Bereishis 1:9-10 and 1:13, 7 more words (33) and 3 more pesukim (11).
-  1:11-12 WAIT: in עֹשֶׂה פְּרִי (1:11) and עֹשֶׂה־פְּרִי (1:12), does the פ keep its dot after a word ending in ה? Check against a printed
-  chumash (or the rebbe) before adding them; never guess a dot.
-- NEXT: Bereishis 1:14-19 (the fourth day) only where every mark is certain; otherwise the next seat in order (PRACTICE).
-
-## Checks
+## Checks (run what you changed; GitHub plays every screen test on the pull request)
 ```
-node kriah-site/tests/play-local.js [pictures folder]
-node kriah-site/tests/play-pegs.js   # peg teaching shows for a Veis/Chaf mix-up
-node kriah-site/tests/play-trace.js  # a finger along the road traces the letter; off the road does nothing
-cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/rules.test.js"
-(the same for tests/storage.test.js and tests/play-cloud.js; needs firebase-tools, @firebase/rules-unit-testing and Java)
+node kriah-site/tests/check-items.js && node kriah-site/tools/spell-items.js   # every Hebrew item; spelled list
+node kriah-site/tests/check-reader2.js    # a second, separate reader of every item (new Kometz Katan word: add to KAT)
+node kriah-site/tests/check-onedoor.js    # one door, every ONE-LADDER home
+node kriah-site/tests/check-voice.js      # every spoken line on VOICE-LINES, no machine Hebrew
+node kriah-site/tests/spine.test.js && SIM_SWEEP=1 node kriah-site/tests/sim-system.js   # the one record, placement, made-up boys
+node kriah-site/tests/play-system.js && node kriah-site/tests/play-start.js && node kriah-site/tests/play-local.js
+FROM=0 TO=66 node kriah-site/tests/play-lessons.js   # all 67 lessons at 390 and 1366 (slow; use FROM/TO)
+node kriah-site/tests/play-room.js && node kriah-site/tests/play-secret.js && node kriah-site/tests/play-nolabel.js   # rooms, lights, GLORY, a finished land's secret place; no label on a picture (BASE=<pre-live link> plays it there)
+cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
+   (also tests/rules.test.js, tests/storage.test.js; needs Java and www.gstatic.com allowed)
 ```
+Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look: scale 1, scratchpad only.
 
-## LIB seat (the library room's little books), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-lib-books`
-- **Built 2026-12-16:** `public/library.js`. "Read a page (with a grown-up)" now opens **the library shelf**: 9 little books of real
-  words, from one-beat words (גַּן דָּג יָד) to two-beat words, little sentences (יֶלֶד אָכַל לֶחֶם), a Sheva at the start, Vav, helper
-  Yud and quiet letters, the Shabbos table, the brachos on food and the morning (Modeh Ani, Netilas Yadayim, Shema, Baruch Shem).
-  Each line opens only when every letter, nekudah and kind of word in it is one he already reads right (same test as the page);
-  a book opens with 6+ of its lines (and 2/3 of them). One gold button: the next book. The grown-up taps slips, can show
-  "How it sounds" (each word's sound and what the line means) and reads page by page; the end gives stars, saves `S.books`,
-  and names the words to read again tomorrow (a slipped siddur word also comes back in practice). The old page is "A mixed page".
-- **How a word is read:** `analyze(word)` reads it mark by mark and asks for MORE when unsure (a Vav saying "vo", a Sheva after a
-  long nekudah, an "ai" Yud: the top steps). Never less.
-- **Checks:** `node kriah-site/tests/check-library.js` (every word read mark by mark, its sound spelled back Ashkenazi and compared,
-  no Divine Name, books open in order; also in GitHub's static checks via `tests/run.js`), `node kriah-site/tests/play-library.js [pictures]`
-  (shelf, read, slip, sounds, save, at 1366 and 390). The full check table: `docs/kriah/LIBRARY-CHECK.md`.
-- **For the rebbe to check:** books 7-9 (Shabbos table, brachos on food, the morning) and their meanings.
-- **For the CHECK seat (found while checking, not mine to change):** brain.js REAL writes שַׁבָּת "shab-bos" though Kometz is "aw"
-  everywhere else (the books write "shab-baws"); REAL writes בָּרוּךְ "baw-ruch" (Shuruk is "oo": the books write "baw-rooch").
-  Doubled letters: the sounds show doubling where it reads naturally (shab-baws, ab-baw, kid-doosh) and follow brain.js after הַ/וְ
-  (ha-gaw-fen, ha-mo-tzee, v'ka-yawm); a rebbe may want one way.
-- **2026-12-16, second batch (branch `claude/kriyah-lib-more`, after #1494):** 5 more books, 14 in all: More short words (דֹּב צָב חֵץ),
-  Crown and king (כֶּתֶר מֶלֶךְ זָקֵן), A wise king (little sentences), In the palace (a quiet Sheva in the middle: מִגְדָּל, אַרְמוֹן,
-  מִשְׁפָּחָה), Good words (בֹּקֶר טוֹב, תּוֹדָה רַבָּה, מַזָּל טוֹב, חַג שָׂמֵחַ, רְפוּאָה שְׁלֵמָה). The checker now knows the end Pasach.
-  Decided: Kubutz is written "oo" like everywhere in brain.js (שֻׁלְחָן "shool-chawn"); חֹל left out (sand or weekday without its Vav).
-- **A whole siddur page:** book 15, Shema: Veahavta (the first paragraph, 10 lines, kodesh). The analyzer learned a Yud before וּ
-  (וְהָיוּ) and an Alef before וֹ (לְאוֹת); two Shevas in a row ask for the top step. 15 books, 314 words.
-- **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures).
-- 2026-12-17: two more books (branch `claude/kriyah-lib-steps`): "Many things" (opens with the helper Yud: plurals, שְׁנֵי, בַּיִת) and "Good friends" (opens with Chataf: אֲנִי, חֲבֵרִים, אֱמֶת). "In the sukkah" (opens with A dot that works twice) and "A happy boy" (opens with Pasach at the end). 19 books, 387 words; the checker reads a doubled sh/ch/ts as one sound. Adon Olam (branch `claude/kriyah-lib-adon`, kodesh, first 8 half-lines, opens with whole siddur lines; for the rebbe to check). Morning brachos (branch `claude/kriyah-lib-shachar`, kodesh, the opening of a bracha and 13 Birchos HaShachar endings in siddur order). The checker now spells a Kometz before a quiet Sheva as "o" (the dot in the ב ג ד כ פ ת after the Sheva shows it is quiet: צָרְכִּי "tzor-ki"); that found וּבְשָׁכְבְּךָ in Shema said "shawch", now "shoch". NEXT: more siddur pages; not Mah Tovu until the rebbe answers its dagesh question.
+## Questions waiting (keep working; never decide them yourself)
+- Rebbe: the letter order; the bare ך at a word's end; Mah Tovu's dagesh; a made-up word starting with a soft ב כ פ ת; early beats
+  ending in a sounded Alef (בָּאָ); Tuf/Suf or Tov/Sov; a Tzeirei as the look-alike in lessons 38 and 41; `kriah-site/ITEMS-SPELLED.md`;
+  הָיְתָה, לָיְלָה; new real words גָּנָב "a thief", נָדָב "Nadav" (lesson 19, Nun) and צָב "a turtle" (lesson 27, Tzadik); the stand-in Siddur Palace and Chumash Hall rooms.
+- HoS: who records the 167 voice lines (sent, Gmail thread 1a2867e43a77d840); may the moon shield be a choice; a lawyer reading the
+  sign-up agreement; please play the pre-live link (`docs/kriah/PRELIVE-TEST.md`).
 
-## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
-- Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
-- Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
-  6 grown-up rule texts made true, one phrase hint). Branch `claude/kriyah-check-brain`.
-- Build the word fixed in PR #1492 (one tile per beat piece; no impossible decoys).
-- Screens checked (CHECK.md round 2); Fix it now for one beat fixed in PR #1493.
-- NEXT: check each new piece other seats publish (FRONT's gate/world/course when it reaches main; LIB, CHUMASH, PRACTICE pull requests) the day it lands; meanwhile take the next open seat (LIB).
+## Seats
+### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)
+### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
+- system.js: a miss is re-asked later with another item (`againItem`); hole = 2 misses; 2 holes end it; nothing right in 3 cards ends
+  it; a skill right twice is not asked more (~78 cards for a strong reader). Start = first hole, or past a lone hole (never lesson 1,
+  never past a skill no card asked) with its repair on day one (`placeApply(..., fix)`); `placeLine()` is the grown-up's sentence.
+- Proof: sim-system 5b (23 boys, incl. a fresh reviewer's cases). Next FOR WEEK: a placed boy with a fix in play-week.
+
+### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
+- Done: I do dark ink; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights above the card (room.js band()); diamonds/count
+  bigger; grown-up line 17/16 px; card words AA; lesson 38 rule line taught-only (+check). All 67 pass at both sizes (LESSONS-LOOK).
+- REVIEW of WEEK c2fcf96: FIXED 8e48691 ('k' never makes SOLID). FEEDBACK 6 cf72755 (meet = one tap), 5 74c380f (no icon loops).
+
+### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, DONE 2026-12-18 02:50 UTC)
+- Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
+  picture is now `abp-nek-kometz-alef` (Mem changed to Alef, `tools/nek-alef.py`); washed-out letters keep dagesh / Shin-Sin dot.
+- Guard: `tests/picture-hebrew.js` (Hebrew in every picture, by file name) + check-items. A NEW PICTURE: look at it, add its row.
+- 03:00: the sign-up mic test showed אַ (Pasach) to a boy who knows nothing yet: now "ah!" (app.js, FOR STRUCTURE); look-alike nekudah
+  card guarded (Mem taught first). Waits on: `orders/KRIAH-NEK-2.md` to be SENT (FOR ROOMS-ART). Nothing else left.
+- REVIEW 03:45 UTC (session_01RHWB4A): aba2948's Kometz-on-Alef picture (Alef shape, Kometz centred under it, no other Hebrew, modest) and c33402d's six marks (dagesh in בּ כּ פּ תּ, Shin/Sin dots) looked at: right.
+### WEEK (session_01AAtYynoJjwKceXgeYE3qjp, 2026-12-18)
+- Done: play-week.js (3 boys x 7 days at 390, all pass) and play-chromebook.js (4x CPU; PROFILE=1). Fixed W1, W2, W5, W6, W9: see
+  `docs/kriah/WEEK.md` (the week, every finding). FOR HEART W7 (jewel flood), FOR PLACE W8, FOR ROOMS-WORLD/STAGE W10 (11 s yard, 4.2 s door).
+- FOR SHIP: test.yml has a new row "a week of three boys (play-week)" (~20 min, own machine); play-chromebook fails on 3 s only with STRICT=1.
+- Done also at 1366 (all pass). Seat done; waits on: owners of W7, W8, W10, W11. Next: REVIEW.
+
+### STRUCTURE (DONE 03:24 UTC, session_01RHWB4AadgYrmngrR2ysfxB)
+- app.js split, no change in behaviour: app-door.js (sign-in, sign-up, microphone), app-grownups.js (boys, class, school, Voice Library,
+  lock), app-palace.js (reward, palace, rooms, Treasury, shelf), app-garden.js (Garden games, Read a page, race); app.js the rest.
+- No IIFE: all app*.js are classic scripts sharing one scope; index.html loads the four before app.js; nothing in them runs at load.
+  Never use a bare `name` (that is window.name): his name is `hisName()`. To move more: whole top-level functions only.
+- REVIEW 738c4e8 (session_01RHWB45): right; every old line is in a new file (only name->hisName changed); no top-level name twice, none a window property.
+- 03:38 UTC: the pre-live link runs the split (b0e60d8): every screen's code there, sign-up opens, 0 errors at 390 and 1366.
+### SPINE (course.js, system.js, course parts of app.js and quest.js) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:08 UTC 12-18
+- Done: record, placement, daily order, gates, repair, ladder, Chumash Hall; 06:11 (3920bfc) a dotted letter's Sheva is said (דִּבְּרוּ dib-b'roo).
+- 06:17 (25c762a): WEEK W2 read; fixed push() folding reads into a 'point to' entry (spine has the boy). 06:22 (c2c3b36): shelf in course order.
+- REVIEW 06:45 (01WBvMX1) of 3920bfc and 80ac634: right; reader also right on תִּשְׁבְּתוּ, מִשְׁפְּטֵי, אַתְּ, יִתְגַּדַּל. Its soft point (is שַׁבְּתוֹ real?): the table now uses לִבְּךָ.
+### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
+- Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1
+  picture words when they come. Waits on: more pesukim only from a printed chumash (CHUMASH).
+
+### PROOF (tests/sim-system.js, tests/play-system.js)
+- Next: re-run SIM_SWEEP sim, spine, play-system, play-garden, check-onedoor after each SPINE/ITEMS/PLACE change; add PLACE's boys
+  with PLACE. 06:02 (018i8rBu): play-secret.js plays a repair in a finished land's room (secret place, General once, phone glide) green. 06:34: spine, onedoor, voice, check-items, play-garden (with the 1218-14 ring; ~12 min) pass.
+
+### LESSONS (play-lessons.js, LESSONS-LOOK.md) (session_016N866v, 2026-12-18 06:15 UTC)
+- Done: all 67 (12-17); 35-66 in the 7 new painted rooms 64/64 ok, looked at. Next: each new room's lessons as ROOMS-ART brings it. FOR ROOMS-STAGE: Chumash Hall unlit lights are dark specks (LESSONS-LOOK).
+
+### CHECK (docs/kriah/CHECK.md, tests/check-reader2.js)
+- Next: read each new piece on `claude/kriyah-system` the day it lands (git log), letter by letter; weekly fresh read of ITEMS-SPELLED.md. 06:34: 7 new rooms + 11 ring icons looked at, no writing.
+
+### CHUMASH (session_01GJ5Wb7, 12-18 15:00; all CLEAR seats taken: fallback 2)
+- Done: 1:1-10,13 match a 2nd text (Leningrad Codex, morphhb) exactly; 1:11-12, 1:14-19 from it: PASUK, PESUKIM, lists ch:4-6 in CHUMASH_NEXT (checked, off the road); rebbe notes in ITEMS-SPELLED.
+- Waits: checkup at its 80-card cap; 3 lessons = 83 (every-other probe breaks exact placement). Then add the SEQ lines (course.js land 9 note).
+- HOS QUESTION: the Chumash Hall can grow to day four (Bereishis 1:19); a strong reader's first checkup gets 3 cards longer (83, cap 80). Allow 85?
+### LIB (library.js)
+- Shelf in course order, numbered 1, 2, 3 (SPINE 12-18, c2c3b36; `courseOrder` in library.js). Next: pictures beside the early books' words when KRIAH-WORDS-1 comes.
+
+### Warm-up Garden (PRACTICE) - session_01BjtXCTg6L1eSwQXSa2DcFu since 06:22 UTC 12-18
+- Done: every Garden game reads the one record; HOS-1218-15 a miss costs a step, quietly (race: same one again after 0.8 s; Catch: one back; Build: last piece off; Which picture?: comes back at the end; tests/play-miss.js).
+- Lessons: a tapped mix-up's fix shows both memory pictures (quest.js `mixOf`); warm-up drill "Which one is ...?" (course.js `drill`): his pair 4, else a most-mixed taught pair 2; not scored. Looked at both sizes. Next: more most-mixed drills in the Garden. Checks: check-items, play-lessonfix. Waits: hear-it-tap-it (recordings).
+- REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of f06faad: right; only taught pairs (knownBefore), sounds/names checked over 5144 cards; no change. FIXED (018i8rBt, 4c2c802db): play-miss at 1366 met the rank cheer (door signs aside 10.5 s); a tap now ends it, KK.garden waits for it; play-miss green. REVIEW 07:10 (018i8rBt) of 350bcc0 (look-alike pictures in Fix it): right; captions under the pictures, play-lessonfix 40 ok.
+### HEART (heart.js)
+- Done: wins, welcome back, calm, chest, shield, his shelf in My palace, land-won line.
+- Waits on: secret places (KRIAH-HEART-1, 3 of 10), his own room (a picture), the moon shield (HoS).
+
+### ROOMS-ART (kriah-site/orders/, art/, tools/room-intake.py, rooms.json) - session_011PPoh4 since 05:36 UTC 12-18 (from 01AAtYyp)
+- Done: all 11 land rooms + 9 secret places (ROOMS-1: 70 of 73; 7 rooms by 011PPoh4, looked at in the app at 1366/390, 0 errors). Lights fitted by
+  eye against art/pics webp (it holds the object at HALF its box; never size from originals); a phone without `phone` gets one spot per light in 2 columns above the card (room.js cols); a spot may carry its own size [x,y,size] (room.js); Tower Top has a phone row. Mine: stand, shield, jewel, trophy.
+- HOS QUESTION: his own room (kk-room-mine-wait/glory/spots): a tiny castle banner in the window has a gold emblem that may read as a cross (or a sword); left OUT of art/ until answered (rule g). Its stand box: [40.1,60.0,19.7,5.4].
+- Next: Art Inbox (Drive `parentId = '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W' and createdTime > '2026-12-18T03:37:00Z'`): door leaves (KRIAH-ROOMS-2).
+- Waits on: the image account; `orders/KRIAH-NEK-2.md` to be SENT by a session with the image-account address.
+- REVIEW 03:38 UTC (session_01RHWB4A): the Listening Garden room (4bca1dc) looked at: 12 bell lights, no people, writing or symbols, halves join: right.
+### ROOMS-STAGE (quest.js, room.js, site.css lesson parts)
+- Done: painted rooms in lessons (lights fitted, dim/glow, phone lists + `phoneSize`, the secret glide on a phone, fit(): picture then Hebrew with floors, re-fit after the word picture); Fortress, Bridge, Golden Gate looked at as a boy. Garden: nothing to set up (no listening lessons). Scheduled check-ins stopped 05:15 (session_01NmKrTkgs).
+- Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
+  and Chumash Hall: make sure fit()'s last-resort zoom never takes the Hebrew under its floor (grow wider or sit lower instead).
+- Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile). FEEDBACK 1218-2/-12 (011PPoh3): Start 1 s; each next button 0.3-0.4 s after a tap (keep it so: the HoS wants to go fast); a tap on the stretch goes on.
+
+### ROOMS-WORLD (world.js, gate.js, kksound.js)
+- Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain; people fade behind plates. HOS-1218-14: `ring.js` (floating icons) in the Garden, the palace and the phone courtyard dock; a tap ends a rank cheer. Library shelf left as it is (dozens of books; LIB's file).
+- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FIXED (011PPoh3): play-local's garden door click came during the fly-in after openDoors (kk.js waits 2.6 s now). DONE (018i8rBt): the ring tag sits clear above the gold sign (play-nolabel checks it).
+### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
+- Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says
+  "Grown-up: read it to him" (`KKSay.why`). Waits on: the 167 recordings (+9 tour-* lines added after they were sent): mp3, `art/sounds/` + rows, ids in `REC`; play-noread, check-voice.
+- REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
+### MORE-READING (library.js books) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:31 UTC 12-18
+- 7 little books, checked words only (ddd6981, 6ad47b9, 9f9f7ed, 7911a12c7, b86531536): A fish moves @12, A cloud moves @23, A white cloud @29, A big lion @54, Every day @58,
+  A small garden @36 (Pasach), A pretty city @39 (Chirik). check-library pins each. FOR LIB: analyze() marks Kometz-Katan words 'line', so they wait for the Siddur Palace (58), not lesson 56. REVIEW 07:05 (018i8rBt) of 9f9f7ed, 7911a12, b865315: right, letter by letter (kometz katan חָכְמָה/קָרְבָּן, patach genuva, dagesh after הַ); check-library OK.
+### HEBREW-PROOF DONE 06:29 (session_01AAtYyjqmz7XoaVhpozvfqz): all pointed words linted (clean, no Divine Name); 674 words, meanings,
+  pegs, library, course.js, Bereishis by eye. Fixed fc128a02c (זָקָן = a beard; doubled letters). Second eye 06:35 (011PPoh4ju3Q): right, +3 Yuds.
+### ONE-COURSE (session_01BjtXCSsX8VNJYuNMMBpZXC, 12-18 from 17:13 UTC): Kingdom is THE K-1 Kriyah in 2.0
+- Done: the plan, `docs/kriah/INTO-2.0.md` (inventory, moves onto the one ladder, one sign-in and one record, the 2.0 rules, steps).
+- Found: K Kriyah's games are solo; Kingdom counts only with a listener, so they move in as Warm-up Garden games (never count).
+- Found: live 2.0 K Kriyah has Mommy and Bubby pictures (rule e): left out of every move until the creator answers (HOS QUESTION 4).
+- Next: step 2, the K Kriyah pictures into `art/` with catalog rows; then the Garden moves, Train first.
+- Waits on: HOS QUESTIONS 1-4 (INTO-2.0 section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).
+### SHIP (the branch, the one pull request) session_01BjtXCR4nEzGShwzMFntkfE took over 17:10 UTC 12-18 (before: 01AAtYynoJjwKceXgeYE3qjp)
+- HoS 12-18: open the one pull request now (no wait for his yes). Done 17:30: main merged (up to date); check-items (Yanky salute/jump
+  rows) and check-onedoor (kkrise defined twice -> kkringrise for the ring) fixed; every Kriyah check + sim sweep + play-start/firstminute
+  pass at both sizes; 10-minute play list at the top of PRELIVE-TEST; the pull request opened from SHIP-PR-DRAFT.
+- Next: watch its `test` check; a failing part: fix on this branch (re-run a failed job at most once). When live: play the live site at
+  both sizes, tell the HoS in one line + the 10-minute list. His answers -> FEEDBACK.md, fixed the same day.
+- Local screen tests need `node kriah-site/tools/site-art.js` first. Never commit the `node_modules` symlink (`.gitignore` has `node_modules/` only).
+### LINE-EDIT, LISTENER (session_011PPoh4ju3Q, 12-18 from 06:23 UTC)
+- LINE-EDIT done 06:31: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
+- LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.
+- REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of 9a75076 (LINE-EDIT 1): right, no Hebrew or teaching changed; of 8eefdf3 (LISTENER): right, no name or path leaves, metadata stripped.
+### CLEAR-4, THE FIRST WEEK (session_01T4M7XpALF4RFgd8eCsqptm, 12-18 from 14:22 UTC)
+- Played: Moshe 12 days (lessons 1-11 + the Fortress gate) at 390 and 1366; days 1-3 + the Garden with full motion; Yosef's day 1 (not passed).
+- Done (quest.js, site.css, app.js `opens`): the stretch comes right before "Show me" (its diamond), Yanky doing the move, never between two
+  parts of the teaching; the check keeps "Show me you have it!"; the end card's next step in its own band ("Now the Garden is open! Next
+  time: ..."; not passed: "... Tomorrow we practice this again"); every diamond gold at the end (W11); the General's words match the jewels;
+  the first-try chest answers a tap; the Garden's front game wears the one gold plate. VOICE: new lines les-jewels, les-done, les-chest.
+- Scores: LESSONS-LOOK "CLEAR-4". play-clear LESSONS=10: lesson cards, stretch and end pass at 1366.
+- Courtyard after the lesson: CLEAR-2 made the Garden the gold thing and the lesson door "Next time" (looked at both sizes: matches the end card).
+  FOR CLEAR-5: "Catch the letter" wears a puzzle piece (ycw-ic-games). FOR CLEAR-6: FIXED 25423c7 (play-clear no longer crashes when Right goes
+  between the look and the click); left for you: a model card's joining beats count as "cover" mid-move.
+- DONE 15:20 UTC. Next: other CLEAR seats' open items, then CURRICULUM (prompt step 2). Waits on: nothing.
+### CLEAR-CURRIC (session_01GJ5Wb9GDwgN81ChVTZZDy1, 12-18 from 14:30 UTC): all 6 CLEAR seats were taken; prompt step 2, curriculum
+- Found: every real word that fits an Alef-Beis lesson is already used; lessons with none had no real word in reach. Added 3 where one fits:
+  Nun (גָּנָב, נָדָב), Tzadik (צָב), each replacing a made-up word (counts same). check-items, check-reader2 pass; ITEMS-SPELLED rebuilt.
+- CHECK.md #15 closed (the quiet-letter beat in Fix it now is live). Still no real word in reach: Hei, Tes, Kaf, Chaf, Samech, Pei, Fei,
+  Tzadik sofit, Kubutz (kubutz words need a dagesh or Sheva). Next: other CLEAR seats' open items as they post them.
+### CLEAR-3, LESSON 1 THE FIRST MINUTE (session_01MRZDZJPMLQC25PrMt4hAFQ, 12-18 from 14:24 UTC)
+- Done (quest.js, site.css): the opening card brings each new one in as the General names it (Alef + watermelon, Beis + balloons, then the
+  Kometz drops in under a plain Alef), 0.8 s apart, reduced motion too; "quiet" shown (finger to the lips, waves go out, `SHH`); the meet card's
+  letter is the biggest thing (3 lights beside the name); the grown-up's line 18 px (phone 17) in a clear band; while he reads, unlit lights
+  step back (body.kkreading; lit ones still glow; off at the stretch, the end and stop()). Scores: LESSONS-LOOK "CLEAR-3".
+- Check: `node kriah-site/tests/play-firstminute.js` (both sizes); also play-room, play-nolabel, play-lessons 0-2 ok.
+- Fixed 15:40: Kometz meet picture at least 100 px at 1366; meet cards narrower, clear of the General's words. Next: play-clear on my screens;
+  other seats' open items (prompt step 1). Waits on: nothing.
+- play-clear LESSONS=3 (15:50): every lesson-1-3 card at both sizes passes. FOR CLEAR-6: L2 card 8 "cover" is the beats mid-join (the whole
+  fades in over them for 0.2 s): wait for the card to rest before counting; the faded beats now also go `visibility:hidden` once joined.
+  play-clear crashed at 390 day 1 courtyard (`reopen` -> passGate after the page closed, play-clear.js:98).
+### CLEAR-2, THE COURTYARD ON A PHONE (session_016N866tFFisnfQMD6NS7rgv, 12-18 from 14:22 UTC)
+- Done (gate.js `ringDock(front,o)`, `hangDock`, `playedDress`; world.js `restZ`; site.css "CLEAR-2"): on a narrow screen the gold sign hangs
+  right under the fountain and the gold door; before the lesson it is alone ("Then the Garden opens"): no ring, no locked stickers, the side
+  doors are painting (hidden as buttons on narrow only). After today's lesson (`o.played`, app.js) the places rise on the ring over their
+  shadows, the Garden wears the gold, the General says "The Garden is open. Come play!" (VOICE court-garden), the lesson goes quiet "Next
+  time" (wide doors too, for CLEAR-4: CLEAR-1 may restyle). Upright phone: he stands nearer the palace (fills more, less sky). Also: tall
+  tablet (Yanky clear of the ring), 360x640, the picture courtyard, the "Grown-up: read it to him" tag under the words (it covered the top).
+- Checks: play-path (new phone rows), play-doors (rest point), play-nolabel, check-voice pass; play-clear 390 courtyard ok.
+- FOR CLEAR-1: the top bar fold (Readers / The kingdom / For grown-ups behind one door) is yours; do it in the shared `kktop` so the
+  phone gets it. I only shrank it at <=400 px so it stays one row.
+- FOR CLEAR-6: play-clear's "courtyard after" gold 2 is the painted gold floor path behind the treasury icon (the box measured includes
+  the floor), not a gold button; count only the icon's own pixels for `.kkri`.
+- Next: match CLEAR-1's top bar on a phone when it lands; then other CLEAR seats' open items.
+
+### CLEAR-6, THE GUARD AND THE LOOK (session_01T4M7XohLYB1uhfqGnpszgu, 12-18 from 14:22 UTC)
+- DONE `tests/play-clear.js`: a made-up boy, lessons 1-7 one a day, every screen at 1366 and 390: gold things he can tap (2000+ px of
+  their own gold) <=1; taps that do nothing 0 (courtyard: each tapped for real); a shut door still a button or a locked sticker 0;
+  cut off 0; a letter/name/person/button covered 0; Hebrew smaller than English on a card 0. Not in run.js until green.
+- BEFORE (a1fc9d9a): 16 of 408 screens fail, all the courtyard before his lesson (shut doors still buttons, both sizes; phone: a door
+  half off the edge). NOW (be435c4f, full week 17:00 UTC): 9 of 408: the 1366 courtyard before his lesson, 7 days, 4 shut doors with a
+  lock still buttons (CLEAR-1). Every lesson card, end, gate and the whole phone week pass (1a85ad93, 16:00: phone days 1-6 all pass).
+- Look page (private, for the HoS; before/now of each first-day screen): https://claude.ai/artifact/C4cpoJBzFuhZMQ1jGK8LwT
+- Run: `node kriah-site/tests/play-clear.js` (~60 min); quick: `SIZES=390 LESSONS=1 DEAD=0` (~4 min). Look page: OUT= pictures into
+  b4/ af/, then `CLEAR_DIR=... python3 kriah-site/tools/clear-look.py`, publish to artifact 5995d57e-6c71-48ce-a6ea-d64675d1721a.
+- NEXT: every 2 hours merge, play, refresh the page and these counts; when all pass, add play-clear to the GitHub run (run.js).

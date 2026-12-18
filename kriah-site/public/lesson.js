@@ -13,22 +13,38 @@ const seedOf = t => [...String(t)].reduce((n,c)=>(n*31+c.charCodeAt(0))%100000, 
 const twoWays = (xs, ys) => { const out=[]; for(let i=0;i<Math.max(xs.length,ys.length);i++){ if(xs[i]) out.push(xs[i]); if(ys[i]) out.push(ys[i]); } return out; };
 const HOLD = ['מ','נ','ל','ס','שׁ','שׂ','ו','ז'];
 
+/* ONLY WHAT WAS TAUGHT (REVIEW 2026-12-17): with KN, the tokens every boy in the group has been taught (KriahCourse.knownAfter
+   of the earliest lesson among them), an item is shown only when each of its letters, nekudos and rules is in KN; the pool is
+   filled up from the course's fixed, checked lists (course-items.js), so a group at lesson 13 reads Kometz beats, not Segol. */
+const lib = n => root[n] || (typeof require === "function" ? require(n==='KriahCourse' ? './course.js' : './course-items.js') : null);
+const tokOf = c => c.b + (c.m.includes('\u05C1')?'\u05C1':'') + (c.m.includes('\u05C2')?'\u05C2':'') + (c.m.includes('\u05BC')?'\u05BC':'');
+let CPOOL = null;
+function coursePool(){ if(CPOOL) return CPOOL; const C = lib('KriahCourse'), I = lib('KriahItems'); CPOOL = [];
+  if(!C || !I) return CPOOL; const seen = new Set();
+  const add = it => { if(!it || !it.show || !['beat','made','real'].includes(it.kind)) return; const w = it.show.normalize('NFC'); if(seen.has(w) || /\s/.test(w)) return; seen.add(w);
+    const cs = C.clusters(w); if(!cs.length) return; CPOOL.push({id:'C:'+w, step:'beat', show:it.show, say:it.say, parts:[tokOf(cs[0])], toks:cs.map(tokOf), neks:[], kind:it.kind, n:cs.length, course:true}); };
+  Object.values(I.ITEMS||{}).forEach(L => ['ido','wedo','youdo','check','check2'].forEach(k => (L[k]||[]).forEach(add)));
+  Object.values(I.BANK||{}).forEach(xs => (Array.isArray(xs)?xs:[]).forEach(add));
+  return CPOOL; }
 /* the items the group reads: 6 together, then 6 more for turns */
-function itemsFor(h){
+function itemsFor(h, KN){
+  const C = KN && lib('KriahCourse'), ok = i => !C || !i.show || C.can(i.show, KN);
+  const pool = (id, words) => { const xs = C && ['two','closed'].includes(id) ? [] : step(id).filter(ok);   /* made-up words only from the course's frozen, checked lists (the old brain.js list has open short endings like רִתִ) */ if(!C || !['beat','two','closed'].includes(id)) return xs; const have = new Set(xs.map(i=>i.show.normalize('NFC')));
+    return xs.concat(coursePool().filter(i => ok(i) && !have.has(i.show.normalize('NFC')) && (id==='beat' ? words || i.n===1 || i.kind!=='made' : id==='two' && i.kind==='made' && i.n>1))); };
   const sd = seedOf(h.type + (h.where||'') + (h.a||'') + (h.item||'') + (h.step||''));
   let a = [];
   if(h.type==='TWIN' && h.a && h.b){
-    const has = (i,x) => h.nek ? i.neks[0]===x : i.parts[0]===x;
-    a = twoWays(mix(step('beat').filter(i=>has(i,h.a)),sd).slice(0,6), mix(step('beat').filter(i=>has(i,h.b)),sd+1).slice(0,6));
+    const T = i => i.toks || i.parts, has = (i,x) => h.nek ? i.neks[0]===x : T(i).includes(x) && !T(i).includes(x===h.a ? h.b : h.a);   /* a word with the letter anywhere, never with its look-alike too */
+    a = twoWays(mix(pool('beat', !h.nek).filter(i=>has(i,h.a)),sd).slice(0,6), mix(pool('beat', !h.nek).filter(i=>has(i,h.b)),sd+1).slice(0,6));
   } else if(h.type==='PART' && h.item){
     const [k,x] = h.item.split(':');
-    a = mix(step('beat').filter(i => k==='L' ? i.parts[0]===x : i.neks[0]===x), sd);
-  } else if(h.type==='BLEND') a = mix(step('beat').filter(i=>HOLD.includes(i.parts[0])), sd);
-  else if(['ORDER','GUESS','MEMORY'].includes(h.type)) a = mix(step('two').concat(step('closed')), sd);
-  else if((h.type==='RULE'||h.type==='SLOW') && h.step && STEP[h.step]) a = mix(step(h.step), sd);
-  else if(h.type==='MEANING') a = mix(step('m1'), sd);
-  else if(h.type==='FORGET') a = mix(step('beat').concat(step('two'), step('closed')), sd);
-  else if(h.type==='EAR') a = step('ear');
+    a = mix(pool('beat', k==='L').filter(i => k==='L' ? (i.toks || i.parts).includes(x) : i.neks[0]===x), sd);
+  } else if(h.type==='BLEND') a = mix(pool('beat').filter(i=>HOLD.includes(i.parts[0])), sd);
+  else if(['ORDER','GUESS','MEMORY'].includes(h.type)) a = mix(pool('two').concat(pool('closed')), sd);
+  else if((h.type==='RULE'||h.type==='SLOW') && h.step && STEP[h.step]) a = mix(pool(h.step), sd);
+  else if(h.type==='MEANING') a = mix(pool('m1'), sd);
+  else if(h.type==='FORGET') a = mix(pool('beat').concat(pool('two'), pool('closed')), sd);
+  else if(h.type==='EAR') a = pool('ear');
   return a.slice(0,12);
 }
 
@@ -55,8 +71,8 @@ const show = i => i.show ? `<bdi dir="rtl" class="hx">${esc(i.show)}</bdi>` : i.
 const card = i => `<span class="lcard${i.ear?' ear':''}" title="${esc(i.say||'')}">${show(i)}</span>`;
 
 /* the whole lesson for one group. names: the boys in it. peg(ch, isNekudah): a memory-peg picture, if there is one */
-function render(h, names, peg){
-  const H = HOLES[h.type] || {t:h.t||'', fix:'', tonight:''}, it = itemsFor(h), we = it.slice(0,6), you = it.slice(6,12);
+function render(h, names, peg, KN){
+  const H = HOLES[h.type] || {t:h.t||'', fix:'', tonight:''}, it = itemsFor(h, KN), we = it.slice(0,6), you = it.slice(6,12);
   if(h.type==='ADULT') return `<div class="lesson"><p><b>${esc(H.t)}.</b> ${esc(H.means||'')}</p><p>${esc(H.fix||'')}</p></div>`;
   const turns = names.length && you.length ? names.map((n,k)=>`<li><b>${esc(n)}</b>: ${you.filter((_,j)=>j%names.length===k).map(card).join(' ') || you.slice(k%you.length, k%you.length+1).map(card).join(' ')}</li>`).join('') : '';
   return `<div class="lesson">

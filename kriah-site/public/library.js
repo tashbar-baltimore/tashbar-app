@@ -11,7 +11,7 @@ const M = {sheva:'\u05B0', chs:'\u05B1', chp:'\u05B2', chk:'\u05B3', chirik:'\u0
 const VOW = {'\u05B8':'kometz','\u05B7':'pasach','\u05B6':'segol','\u05B5':'tzeirei','\u05B4':'chirik','\u05B9':'cholam','\u05BB':'kubutz',
   '\u05B1':'chataf','\u05B2':'chataf','\u05B3':'chataf','\u05B0':'sheva','\u05C7':'katan'};
 const SHORTV = ['pasach','segol','chirik','kubutz'], BGDKPT = 'בגדכפת', SOFIS = 'ךםןףץ';
-const KATAN_WORDS = ['כָּל','בְּכָל','וּבְכָל']; // Kometz Katan words with no Sheva to show it (learned one by one)
+const KATAN_WORDS = ['כָּל','בְּכָל','וּבְכָל','וּבְשָׁכְבְּךָ','חָכְמָה','וְחָכְמָה'];   // וּבְשָׁכְבְּךָ: "oo-v'shoch-b'chaw" (REVIEW 2026-12-17) // Kometz Katan words with no Sheva to show it (learned one by one)
 // one cluster per letter: its base letter and its marks
 function clusters(w){ const out=[]; for(const ch of w){ if(/[\u05D0-\u05EA]/.test(ch)) out.push({b:ch,m:''}); else if(/[\u05B0-\u05C7]/.test(ch)&&out.length) out[out.length-1].m+=ch; else if(ch!=='\u05F3'&&ch!=="'") throw new Error('Unknown mark in '+w+': U+'+ch.codePointAt(0).toString(16)); } return out; }
 /* analyze(word) -> {letters:[...], neks:[...], needs:[step ids], beats}. When unsure it asks for MORE (a later step), never less. */
@@ -70,6 +70,46 @@ function analyze(w){
 
 /* ---------- the books: [Hebrew line, sound of each word (one per word, spaces between), what it means] ---------- */
 const BOOKS = [
+ /* HEART (reading that matters, as soon as he can): the course reads with Kometz from lesson 1, so two books of real Kometz words
+    open long before the others (which need Pasach, lesson 35, and Tzeirei, 41). Every word, sound and meaning is from the
+    checked lists (course.js WORDS, ITEMS' real items); none written new here. */
+ {id:'kometz1', name:'First words', cover:'אָב', lines:[
+  ['אָב דָּג יָד','awv dawg yawd','a father, a fish, a hand'],
+  ['וָו זָז זָהָב','vawv zawz zaw-hawv','a hook, moves, gold'],
+  ['אָדָם יָם חָכָם','aw-dawm yawm chaw-chawm','a person, the sea, wise']]},
+ {id:'kometz2', name:'Kometz words', cover:'הָר', lines:[
+  ['חָלָב לָבָן מָן','chaw-lawv law-vawn mawn','milk, white, the mon in the midbar'],
+  ['עָף קָם דָּן','awf kawm dawn','it flies, got up, Dan (a shevet)'],
+  ['הָר נָהָר רָם','hawr naw-hawr rawm','a mountain, a river, high'],
+  ['בָּרָד מָר הָדָר','baw-rawd mawr haw-dawr','hail, bitter, beauty'],
+  ['שָׁם שָׁר רָן','shawm shawr rawn','there, he sings, sings with joy'],
+  ['בָּשָׂר מָשָׁל דָּר','baw-sawr maw-shawl dawr','meat, a mashal, lives'],
+  ['חָתָן שָׁפָן תָּם','chaw-sawn shaw-fawn tawm','a chosson, a rock badger, whole and simple']]},
+ /* MORE-READING (2026-12-18): little books where the shelf was empty: lesson 12 (Kometz, Alef to Yud), Ayin (23), Kuf (29), Pasach (36) and Chirik (39).
+    Only words from the checked lists; each sentence is a noun and a word that fits it (a man's word with a man's word). */
+ {id:'moves', name:'A fish moves', cover:'זָז', lines:[
+  ['דָּג זָז','dawg zawz','A fish moves.'],
+  ['אָח זָז','awch zawz','A brother moves.'],
+  ['אָב זָז','awv zawz','A father moves.'],
+  ['אָב אָח','awv awch','a father, a brother'],
+  ['דָּג גָּג','dawg gawg','a fish, a roof'],
+  ['וָו יָד','vawv yawd','a hook, a hand']]},
+ {id:'clouds', name:'A cloud moves', cover:'גָּמָל', lines:[
+  ['עָנָן זָז','aw-nawn zawz','A cloud moves.'],
+  ['גָּמָל זָז','gaw-mawl zawz','A camel moves.'],
+  ['אָדָם זָז','aw-dawm zawz','A person moves.'],
+  ['מָן לָבָן','mawn law-vawn','The mon is white.'],
+  ['אָח חָכָם','awch chaw-chawm','A wise brother.'],
+  ['חָלָב דָּג יָם','chaw-lawv dawg yawm','milk, a fish, the sea']]},
+ {id:'cloud', name:'A white cloud', cover:'עָנָן', lines:[
+  ['עָנָן לָבָן','aw-nawn law-vawn','A white cloud.'],
+  ['חָלָב לָבָן','chaw-lawv law-vawn','White milk.'],
+  ['דָּג קָטָן','dawg kaw-tawn','A small fish.'],
+  ['אָדָם חָזָק','aw-dawm chaw-zawk','A strong person.'],
+  ['אָח קָטָן','awch kaw-tawn','A little brother.'],
+  ['אָב חָכָם','awv chaw-chawm','A wise father.'],
+  ['דָּבָר חָדָשׁ','daw-vawr chaw-dawsh','A new thing.'],
+  ['נָחָשׁ קָטָן','naw-chawsh kaw-tawn','A small snake.']]},
  {id:'short', name:'Short words', cover:'דָּג', lines:[
   ['גַּן דָּג יָד','gan dawg yawd','garden, fish, hand'],
   ['נֵר עֵץ כַּף','nayr aytz kaf','candle, tree, spoon'],
@@ -86,6 +126,24 @@ const BOOKS = [
   ['שָׁם מָן עֵד','shawm mawn ayd','there, manna, witness'],
   ['שֵׁן אַף גַּב','shayn af gav','tooth, nose, back'],
   ['גַּל רַב חֵן','gal rav chayn','wave, rabbi, grace']]},
+ {id:'smallgan', name:'A small garden', cover:'שַׁעַר', lines:[
+  ['גַּן קָטָן','gan kaw-tawn','A small garden.'],
+  ['שַׁעַר רָחָב','sha-ar raw-chawv','A wide gate.'],
+  ['נַעַר חָכָם','na-ar chaw-chawm','A wise boy.'],
+  ['גָּמָל חָזָק','gaw-mawl chaw-zawk','A strong camel.'],
+  ['סַל חָדָשׁ','sal chaw-dawsh','A new basket.'],
+  ['נָהָר רָחָב','naw-hawr raw-chawv','A wide river.'],
+  ['נַעַר רָעָב','na-ar raw-awv','A hungry boy.'],
+  ['יָם קַר','yawm kar','A cold sea.']]},
+ {id:'city', name:'A pretty city', cover:'עִיר', lines:[
+  ['עִיר יָפָה','eer yaw-faw','A pretty city.'],
+  ['אִישׁ חָכָם','eesh chaw-chawm','A wise man.'],
+  ['פִּיל חָזָק','peel chaw-zawk','A strong elephant.'],
+  ['שִׁיר חָדָשׁ','sheer chaw-dawsh','A new song.'],
+  ['בַּיִת לָבָן','ba-yis law-vawn','A white house.'],
+  ['דִּירָה יָפָה','dee-raw yaw-faw','A pretty apartment.'],
+  ['דָּוִד שָׁר','daw-vid shawr','Dovid sings.'],
+  ['אִישׁ בָּא','eesh baw','A man came.']]},
  {id:'two', name:'Two beats', cover:'סֵפֶר', lines:[
   ['דָּבָר זָהָב לָבָן','daw-vawr zaw-hawv law-vawn','thing, gold, white'],
   ['חָלָב גָּמָל נָהָר','chaw-lawv gaw-mawl naw-hawr','milk, camel, river'],
@@ -183,6 +241,15 @@ const BOOKS = [
   ["דְּבַר אֱמֶת","d'var e-mes",'A true word.'],
   ['חֲלוֹם טוֹב','cha-lom tov','A good dream.'],
   ['אֲנִי אוֹהֵב לִלְמֹד','a-nee o-hayv lil-mod','I love to learn.']]},
+ {id:'lion', name:'A big lion', cover:'אֲרִי', lines:[
+  ['אֲרִי גָּדוֹל','a-ree gaw-dol','A big lion.'],
+  ['חֲמוֹר חָזָק','cha-mor chaw-zawk','A strong donkey.'],
+  ['אֲרוֹן גָּדוֹל','a-ron gaw-dol','A big aron.'],
+  ['יָרֵחַ לָבָן','yaw-ray-ach law-vawn','A white moon.'],
+  ['לוּחַ חָדָשׁ','loo-ach chaw-dawsh','A new board.'],
+  ['שָׁבוּעַ טוֹב','shaw-voo-a tov','A good week.'],
+  ['כֹּחַ גָּדוֹל','ko-ach gaw-dol','Great strength.'],
+  ['מִדְבָּר גָּדוֹל','mid-bawr gaw-dol','A big midbar.']]},
  {id:'sukkah', name:'In the sukkah', cover:'סֻכָּה', lines:[
   ["אַבָּא וְסַבָּא","ab-baw v'sab-baw",'Father and Grandfather.'],
   ["חַלָּה לְשַׁבָּת","chal-law l'shab-baws",'Challah for Shabbos.'],
@@ -201,30 +268,38 @@ const BOOKS = [
   ['הַשַּׁעַר פָּתוּחַ','hash-sha-ar paw-soo-ach','The gate is open.'],
   ['רֵיחַ טוֹב','ray-ach tov','A good smell.'],
   ['לוּחַ עַל הַקִּיר','loo-ach al hak-keer','A board on the wall.']]},
+ {id:'every', name:'Every day', cover:'כָּל', lines:[
+  ['כָּל יוֹם','kol yom','Every day.'],
+  ['כָּל יֶלֶד','kol ye-led','Every child.'],
+  ['חָכְמָה גְּדוֹלָה','choch-maw g\'do-law','Great wisdom.'],
+  ['כֹּהֵן וְקָרְבָּן','ko-hayn v\'kor-bawn','A kohen and a korban.'],
+  ['כָּל הַסְּפָרִים','kol has-s\'faw-reem','All the sefarim.'],
+  ['כָּל הַמִּשְׁפָּחָה','kol ham-mish-paw-chaw','The whole family.'],
+  ['תּוֹרָה וְחָכְמָה','to-raw v\'choch-maw','Torah and wisdom.']]},
  {id:'shabbos', name:'Shabbos table', cover:'נֵר', kodesh:true, lines:[
   ['שַׁבָּת שָׁלוֹם','shab-baws shaw-lom','Good Shabbos.'],
   ['נֵרוֹת שַׁבָּת','nay-ros shab-baws','Shabbos candles.'],
   ['כּוֹס יַיִן','kos ya-yin','A cup of wine.'],
-  ['קִדּוּשׁ עַל הַיַּיִן','kid-doosh al ha-ya-yin','Kiddush on the wine.'],
+  ['קִדּוּשׁ עַל הַיַּיִן','kid-doosh al hay-ya-yin','Kiddush on the wine.'],
   ['חַלָּה וְיַיִן',"chal-law v'ya-yin",'Challah and wine.'],
   ['דָּגִים וּבָשָׂר','daw-geem oo-vaw-sawr','Fish and meat.'],
   ['זְמִירוֹת',"z'mee-ros",'Zemiros (Shabbos songs).'],
   ['אַבָּא מְבָרֵךְ',"ab-baw m'vaw-raych",'Abba says the bracha.']]},
  {id:'brachos', name:'Brachos on food', cover:'פְּרִי', kodesh:true, needs:['phrase'], lines:[
-  ['בָּרוּךְ אַתָּה ה׳ אֱלֹקֵינוּ מֶלֶךְ הָעוֹלָם','baw-rooch a-taw (Hashem) e-lo-kay-noo me-lech haw-o-lawm','Blessed are You, Hashem our G-d, King of the world,'],
-  ['הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ','ha-mo-tzee le-chem min haw-aw-retz','who brings bread out of the ground. (bread)'],
+  ['בָּרוּךְ אַתָּה ה׳ אֱלֹקֵינוּ מֶלֶךְ הָעוֹלָם','baw-rooch at-taw (Hashem) e-lo-kay-noo me-lech haw-o-lawm','Blessed are You, Hashem our G-d, King of the world,'],
+  ['הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ','ham-mo-tzee le-chem min haw-aw-retz','who brings bread out of the ground. (bread)'],
   ['בּוֹרֵא מִינֵי מְזוֹנוֹת',"bo-ray mee-nay m'zo-nos",'who creates kinds of food. (cake, crackers)'],
-  ['בּוֹרֵא פְּרִי הַגָּפֶן',"bo-ray p'ree ha-gaw-fen",'who creates the fruit of the vine. (wine, grape juice)'],
+  ['בּוֹרֵא פְּרִי הַגָּפֶן',"bo-ray p'ree hag-gaw-fen",'who creates the fruit of the vine. (wine, grape juice)'],
   ['בּוֹרֵא פְּרִי הָעֵץ',"bo-ray p'ree haw-aytz",'who creates the fruit of the tree. (apple, orange)'],
   ['בּוֹרֵא פְּרִי הָאֲדָמָה',"bo-ray p'ree haw-a-daw-maw",'who creates the fruit of the ground. (potato, banana)'],
-  ['שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ','she-ha-kol nih-yaw bid-vaw-ro','that everything came to be by His word. (water, candy)']]},
+  ['שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ','she-hak-kol nih-yaw bid-vaw-ro','that everything came to be by His word. (water, candy)']]},
  {id:'morning', name:'In the morning', cover:'מוֹדֶה', kodesh:true, needs:['line'], lines:[
   ['מוֹדֶה אֲנִי לְפָנֶיךָ',"mo-deh a-nee l'faw-ne-chaw",'I thank You,'],
-  ['מֶלֶךְ חַי וְקַיָּם',"me-lech chai v'ka-yawm",'living and lasting King,'],
+  ['מֶלֶךְ חַי וְקַיָּם',"me-lech chai v'kay-yawm",'living and lasting King,'],
   ['שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה',"she-he-che-zar-taw bee nish-maw-see b'chem-law",'for giving my soul back to me with kindness;'],
   ['רַבָּה אֱמוּנָתֶךָ','rab-baw e-moo-naw-se-chaw','great is Your faithfulness.'],
   ['אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו',"a-sher kid-d'shaw-noo b'mitz-vo-sawv",'(Washing hands) who made us holy with His mitzvos'],
-  ['וְצִוָּנוּ עַל נְטִילַת יָדָיִם',"v'tzi-vaw-noo al n'tee-las yaw-daw-yim",'and told us to wash our hands.'],
+  ['וְצִוָּנוּ עַל נְטִילַת יָדָיִם',"v'tziv-vaw-noo al n'tee-las yaw-daw-yim",'and told us to wash our hands.'],
   ['שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד',"sh'ma yis-raw-ayl (Hashem) e-lo-kay-noo (Hashem) e-chawd",'Hear, Yisrael: Hashem is our G-d, Hashem is One.'],
   ['בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד',"baw-rooch shaym k'vod mal-choo-so l'o-lawm vaw-ed",'Blessed is the Name of the glory of His kingdom forever and ever.']]},
  {id:'adon', name:'Adon Olam', cover:'אֲדוֹן עוֹלָם', kodesh:true, needs:['line'], lines:[
@@ -254,10 +329,10 @@ const BOOKS = [
  {id:'shema', name:'Shema: Veahavta', cover:'שְׁמַע', kodesh:true, needs:['line'], lines:[
   ['וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ',"v'aw-hav-taw ays (Hashem) e-lo-ke-chaw",'Love Hashem, your G-d,'],
   ['בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ',"b'chol l'vawv-chaw oo-v'chol naf-sh'chaw oo-v'chol m'o-de-chaw",'with all your heart, all your soul and all you have.'],
-  ['וְהָיוּ הַדְּבָרִים הָאֵלֶּה',"v'haw-yoo ha-d'vaw-reem haw-ay-leh",'These words'],
-  ['אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם עַל לְבָבֶךָ',"a-sher aw-no-chee m'tza-v'chaw ha-yom al l'vaw-ve-chaw",'that I command you today shall be on your heart.'],
-  ['וְשִׁנַּנְתָּם לְבָנֶיךָ וְדִבַּרְתָּ בָּם',"v'shi-nan-tawm l'vaw-ne-chaw v'di-bar-taw bawm",'Teach them to your children and speak of them'],
-  ['בְּשִׁבְתְּךָ בְּבֵיתֶךָ וּבְלֶכְתְּךָ בַדֶּרֶךְ',"b'shiv-t'chaw b'vay-se-chaw oo-v'lech-t'chaw va-de-rech",'when you sit at home and when you walk on the way,'],
+  ['וְהָיוּ הַדְּבָרִים הָאֵלֶּה',"v'haw-yoo had-d'vaw-reem haw-ayl-leh",'These words'],
+  ['אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם עַל לְבָבֶךָ',"a-sher aw-no-chee m'tzav-v'chaw hay-yom al l'vaw-ve-chaw",'that I command you today shall be on your heart.'],
+  ['וְשִׁנַּנְתָּם לְבָנֶיךָ וְדִבַּרְתָּ בָּם',"v'shin-nan-tawm l'vaw-ne-chaw v'dib-bar-taw bawm",'Teach them to your children and speak of them'],
+  ['בְּשִׁבְתְּךָ בְּבֵיתֶךָ וּבְלֶכְתְּךָ בַדֶּרֶךְ',"b'shiv-t'chaw b'vay-se-chaw oo-v'lech-t'chaw vad-de-rech",'when you sit at home and when you walk on the way,'],
   ['וּבְשָׁכְבְּךָ וּבְקוּמֶךָ',"oo-v'shoch-b'chaw oo-v'koo-me-chaw",'when you lie down and when you get up.'],
   ['וּקְשַׁרְתָּם לְאוֹת עַל יָדֶךָ',"oo-k'shar-tawm l'os al yaw-de-chaw",'Tie them as a sign on your hand,'],
   ['וְהָיוּ לְטֹטָפֹת בֵּין עֵינֶיךָ',"v'haw-yoo l'to-taw-fos bayn ay-ne-chaw",'and they shall be tefillin between your eyes.'],
@@ -278,8 +353,30 @@ function known(K){
   const steps=new Set(B.filter(i=>good(i.id)).map(i=>i.step)); if(L.size&&N.size) steps.add('two');
   return {L,N,steps}; }
 const canRead = (line,k) => line.letters.every(x=>k.L.has(x)) && line.neks.every(x=>k.N.has(x)) && line.needs.every(s=>k.steps.has(s));
-function shelf(K){ const k=known(K), S=K.S.books||{};
-  return BOOKS.map(b=>{ const ok=b.L.filter(l=>canRead(l,k)); return {b, lines:ok, open: ok.length>=Math.min(MIN_LINES,b.L.length) && ok.length*3>=b.L.length*2, done:S[b.id]||null}; }); }
+/* THE ONE SYSTEM (PROOF L1, the move PROMPT seat 9 asks of LIB): a boy in the course opens books by what the course taught
+   before today (KriahCourse.knownAfter), never by the old record. No course loaded (Node checks, old copies): the old way. */
+/* THE ONE SYSTEM (REVIEW 2026-12-17): the course's can() reads a word by its letters, nekudos and rules. Two things it does not see, kept here:
+   - a Kometz before a quiet Sheva (בְּכָל, וּבְשָׁכְבְּךָ, צָרְכִּי): the course's Kometz Katan list has only its own item words, so such a word
+     waits for the Kometz Katan lesson (the Shema book opened one lesson early);
+   - ה׳, the quiet Yud of ָיו and the books marked phrase/line (siddur lines): can() reads ה׳ as a plain Hei, so these wait until a
+     Siddur Palace lesson (ph:) is behind him, as they waited for the siddur step on the old shelf. */
+const LINE_NEEDS = ['siddur','line','phrase'];
+function courseLines(C, at){ const p = C.SEQ.findIndex(s=>/^ph:/.test(s.id)); return p >= 0 && at-1 >= p; }
+function courseLineReads(C, l, G, lines){
+  return (lines || !l.needs.some(s=>LINE_NEEDS.includes(s))) && l.words.every(w=>w==='ה׳' ? lines : C.can(w,G) && (G.has('katan') || !analyze(w).needs.includes('katan'))); }
+const shelfOf = (reads, S) => BOOKS.map(b=>{ const ok=b.L.filter(reads); return {b, lines:ok, open: ok.length>=Math.min(MIN_LINES,b.L.length) && ok.length*3>=b.L.length*2, done:S[b.id]||null}; });
+// the shelf of a boy on course lesson `at` (lessons before it done)
+function shelfAt(C, at, S){ const G=C.knownAfter(Math.max(0, at-1)), lines=courseLines(C, at); return shelfOf(l=>courseLineReads(C,l,G,lines), S||{}); }
+// on the course the shelf stands in the order the books open, numbered 1, 2, 3 ... that way (SPINE 2026-12-18: at lesson 49 book 4 was
+// locked between open books 3 and 5), worked out once a page (about 0.1 s); ties keep the old order
+let ORDER = null;
+function courseOrder(C){ if (ORDER && ORDER.C===C) return ORDER.at; const at = {};
+  for (let k=1; k<=C.SEQ.length; k++) shelfAt(C, k).forEach(x=>{ if (x.open && at[x.b.id]==null) at[x.b.id]=k; });
+  ORDER = {C, at}; return at; }
+function shelf(K){ const C=root.KriahCourse, S=K.S.books||{};
+  if (C && C.knownAfter && K.S && K.S.course){ const at = courseOrder(C), w = id => at[id]==null ? 1e9 : at[id];
+    return shelfAt(C, C.at(K.S), S).sort((x,y)=>w(x.b.id)-w(y.b.id) || x.b.n-y.b.n).map((x,i)=>Object.assign(x, {n:i+1})); }
+  const k=known(K); return shelfOf(l=>canRead(l,k), S); }
 // the gold button: the first open book he has not yet read with no slip
 const nextBook = xs => xs.find(x=>x.open && !(x.done && x.done.best===3)) || xs.find(x=>x.open) || null;
 
@@ -287,12 +384,12 @@ const nextBook = xs => xs.find(x=>x.open && !(x.done && x.done.best===3)) || xs.
 function open(ctx){ // ctx: {app, K, name, esc, save, today, play, mixed, back}
   const {app,K,esc}=ctx, xs=shelf(K), nx=nextBook(xs);
   const cover=x=>`<button class="book ${x.open?'open':'locked'}${nx&&x.b.id===nx.b.id?' next':''}" data-book="${x.b.id}" ${x.open?'':'aria-disabled="true"'}>
-     <span class="bcover" dir="rtl">${esc(x.b.cover)}</span><span class="bname">${x.b.n}. ${esc(x.b.name)}</span>
+     <span class="bcover" dir="rtl">${esc(x.b.cover)}</span><span class="bname">${x.n||x.b.n}. ${esc(x.b.name)}</span>
      <small>${x.open?(x.done?'&#9733;'.repeat(x.done.best)+' read '+x.done.reads+(x.done.reads===1?' time':' times'):'Ready'):'&#128274; Not yet'}</small></button>`;
   app.innerHTML=`<section class="panel library"><h2>The library</h2>
-   <p class="muted">Little books ${ctx.name()} can really read. A book opens when he reads every letter, nekudah and kind of word in it right.</p>
+   <p class="muted">Little books ${ctx.name()} can really read. A book opens when his lessons have taught every letter, nekudah and kind of word in it.</p>
    <div class="row" style="justify-content:center">${nx?`<button class="gold" data-book="${nx.b.id}">Read: ${esc(nx.b.name)}</button>`:''}</div>
-   ${nx?'':`<p>The first book opens once ${ctx.name()} reads short words like <bdi dir="rtl" class="hx">${esc('דָּג')}</bdi> right. Keep going with today's practice.</p>`}
+   ${nx?'':`<p>The first book opens once ${ctx.name()} has learned to read short words like <bdi dir="rtl" class="hx">${esc('דָּג')}</bdi> in his lessons. Keep going with today's lesson.</p>`}
    <div class="shelf">${xs.map(cover).join('')}</div>
    <div class="row"><button id="lmix">A mixed page</button><button id="lback">Back</button></div></section>`;
   app.querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>{ const x=xs.find(y=>y.b.id===el.dataset.book);
@@ -327,6 +424,6 @@ function read(ctx,x){
     app.querySelector('#bshelf').onclick=()=>open(ctx); }
   page(); }
 
-const API = {analyze, clusters, BOOKS, KATAN_WORDS, known, canRead, shelf, nextBook, open, MIN_LINES};
+const API = {analyze, clusters, shelfAt, courseLines, BOOKS, KATAN_WORDS, known, canRead, shelf, nextBook, open, MIN_LINES};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahLibrary = API;
 })(typeof self !== 'undefined' ? self : this);

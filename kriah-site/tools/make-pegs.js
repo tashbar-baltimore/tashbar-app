@@ -90,21 +90,21 @@ const L = [
 
 /* nekudos under Mem: [key, name, sound, peg, how, status, art] (the dots are drawn by us, as the peg) */
 const NK = [
- ['kometz','Kometz','aw','Kometz. Little T. aw!','Two fingers make the T. Mouth tall: "aw". Always next to Pasach.','published (mouth cue)',
+ ['kometz','Kometz','aw','Kometz. Little T. aw!','Point to the little T. Open your mouth tall and say it together: "Kometz, aw!" He says it 3 times.','published (mouth cue)',
    `<rect x="80" y="170" width="40" height="7" rx="2" fill="#123"/><rect x="96" y="170" width="8" height="24" rx="2" fill="#123"/>`+mouth(true)],
- ['pasach','Pasach','ah','Pasach. Flat line. ah!','One flat finger. Mouth wide, like at the doctor: "ahh".','published (mouth cue)',
+ ['pasach','Pasach','ah','Pasach. Flat line. ah!','Point to the flat line. Open your mouth wide and say it together: "Pasach, ah!" He says it 3 times.','published (mouth cue)',
    `<rect x="78" y="172" width="44" height="7" rx="2" fill="#123"/>`+mouth(false)],
- ['tzeirei','Tzeirei','ay','Tzeirei. Two eggs. ay!','"Tzeirei. Tzvei dots. ay!"','proposed',
+ ['tzeirei','Tzeirei','ay','Tzeirei. Two eggs. ay!','Point to the two eggs side by side. Say it together: "Tzeirei, ay!" He says it 3 times.','proposed',
    egg(84,180,1.3)+egg(116,180,1.3)],
- ['segol','Segol','eh','Segol. Three eggs. eh!','"Segol. Eggs. eh!"','published (eggs)',
+ ['segol','Segol','eh','Segol. Three eggs. eh!','Point to the three eggs. Say it together: "Segol, eh!" He says it 3 times.','published (eggs)',
    `<path d="M70 184 q 30 22 60 0" fill="#a0703c"/>`+egg(86,170,.9)+egg(114,170,.9)+egg(100,188,.9)],
- ['chirik','Chirik','ee','Chirik. One pea. ee!','"Chirik. Pea. ee!"','published',
+ ['chirik','Chirik','ee','Chirik. One pea. ee!','Point to the one dot under the letter. Say it together: "Chirik, ee!" He says it 3 times.','published',
    ball(100,178,8,'#6abf4b')],
- ['cholam','Cholam','o','Cholam. Ball up high. oh!','"Cholam. Up high. Oh!" (Say it the way your rebbe says it.)','published (ball over the head)',
+ ['cholam','Cholam','o','Cholam. Ball up high. oh!','Point to the dot up high. Say it together: "Cholam, o!" (Say it the way your rebbe says it.) He says it 3 times.','published (ball over the head)',
    ball(56,38,9,'#f08c2c')+`<path d="M78 60 q -6 -24 -16 -22" stroke="#f08c2c" stroke-width="3" stroke-dasharray="4 4" fill="none"/>`],
- ['kubutz','Kubutz','oo','Kubutz. Down the slide. oo!','"Kubutz. Down the slide. ooo!"','published (rolling down)',
+ ['kubutz','Kubutz','oo','Kubutz. Down the slide. oo!','Slide your finger down the three dots. Say it together: "Kubutz, oo!" He says it 3 times.','published (rolling down)',
    `<line x1="70" y1="162" x2="134" y2="196" stroke="#c9a96b" stroke-width="4"/>`+ball(80,160,6,'#e74c3c')+ball(100,171,6,'#e74c3c')+ball(120,182,6,'#e74c3c')],
- ['shuruk','Shuruk','oo','Shuruk. Ball in the Vov. oo!','"Shuruk. Ball in his middle. oo!"','published',
+ ['shuruk','Shuruk','oo','Shuruk. Ball in the Vov. oo!','Point to the dot inside the Vov. Say it together: "Shuruk, oo!" He says it 3 times.','published',
    ''],
  ['sheva','Sheva','quiet or a quick e','Sheva. Two dots. Shh!','"Sheva says shh." At the start of a word it says a quick "e".','proposed',
    ball(100,168,6,'#123')+ball(100,186,6,'#123')+`<polygon points="150,165 160,160 170,165 170,177 160,182 150,177" fill="#e74c3c"/>`],
@@ -122,8 +122,11 @@ const POSTER = {
  'ע':['abp-16-ayin','Ugah'],'פּ':['abp-17-pei','Perach'],'פ':['abp-17a-fei','Sefer'],'ף':['abp-17b-fei-sofit','Tof'],
  'צ':['abp-18-tzadi','Tzitzis'],'ץ':['abp-18b-tzadi-sofit','Mitz'],'ק':['abp-19-kuf','Kof'],'ר':['abp-20-reish','Rimon'],
  'שׁ':['abp-21-shin','Shofar'],'שׂ':['abp-21b-sin','Smichah'],'תּ':['abp-22-tav','Torah'],'ת':['abp-22b-sav','Shabbos']};
-const photoOf = (base, file) =>
-  `<svg viewBox="0 0 200 200" class="pegart photo" role="img"><image href="art/${file}.webp" x="0" y="0" width="200" height="200"/><rect class="veil" width="200" height="200"/><path class="glyph ghost" d="${base}"/></svg>`;
+/* the dagesh and the Shin/Sin dot on the plain letter the picture washes out to (PICTURES-TRUE 2026-12-18: without them a learned
+   Beis showed as Veis, Shin as Sin); where Noto Serif Hebrew itself puts the mark at this size (measured in a browser) */
+const MARK = {'בּ':[94.8,104.9], 'כּ':[96.7,104.9], 'פּ':[111.1,105], 'תּ':[102.8,104.9], 'שׁ':[139.5,43], 'שׂ':[70.3,43]};
+const photoOf = (base, file, ch) => { const m = MARK[ch], g = m ? `<g class="glyph ghost"><path d="${base}"/><circle cx="${m[0]}" cy="${m[1]}" r="6.3"/></g>` : `<path class="glyph ghost" d="${base}"/>`;
+  return `<svg viewBox="0 0 200 200" class="pegart photo" role="img"><image href="art/${file}.webp" x="0" y="0" width="200" height="200"/><rect class="veil" width="200" height="200"/>${g}</svg>`; };
 const svgOf = (base, back, front, extra='', vb='0 0 200 205') =>
   `<svg viewBox="${vb}" class="pegart" role="img"><g class="deco">${back}</g><path class="glyph" d="${base}"/>${extra}<g class="deco">${front}</g></svg>`;
 const out = {letters:{}, neks:{}};
@@ -131,18 +134,19 @@ for (const [ch, b, name, sound, line, how, src, back, front] of L) {
   const P = POSTER[ch];
   if (!P) { out.letters[ch] = {name, sound, line, how, src, svg: svgOf(glyph(b), back, front)}; continue; }
   const [file, word] = P, quiet = sound === 'quiet', end = / sofis$/.test(name), nm = end ? name.replace(' sofis',' at the end') : name;
-  out.letters[ch] = {name, sound, word, pic: file, src: 'the school Aleph-Beis poster (shared art library)',
+  out.letters[ch] = {name, sound, word, pic: file, heb: [ch], src: 'the school Aleph-Beis poster (shared art library)',
     line: `${nm}. ${word}. ${quiet ? 'Quiet!' : sound + '!'}`,
     how: `Point to the picture. "${nm}. ${word}. ${quiet ? 'Quiet.' : sound + '!'}" He says it 3 times.`,
-    svg: photoOf(glyph(b, 150, 100, 150), file) };
+    svg: photoOf(glyph(b, 150, 100, 150), file, ch) };
 }
 const mem = glyph('מ');
 /* The nekudos poster pictures (order KRIAH-NEK-1, shared library abp-nek-*): the poster boy beside a plain Mem (Vov for
-   Shuruk) with the nekudah made of real things. As he learns it, the picture washes out and the plain letter with its
+   Shuruk; Alef for Kometz, which lesson 1 teaches long before Mem: abp-nek-kometz-alef, made by tools/nek-alef.py until
+   order KRIAH-NEK-2 comes) with the nekudah made of real things. `heb` = the Hebrew the picture shows (tests/check-items.js). As he learns it, the picture washes out and the plain letter with its
    plain nekudah shows (the dots below, drawn in ink). */
 const dot = (x,y) => `<circle cx="${x}" cy="${y}" r="6"/>`;
 const NEKPIC = {
-  kometz: ['abp-nek-kometz', `<rect x="80" y="164" width="40" height="7" rx="2"/><rect x="96" y="164" width="8" height="19" rx="2"/>`],
+  kometz: ['abp-nek-kometz-alef', `<rect x="80" y="164" width="40" height="7" rx="2"/><rect x="96" y="164" width="8" height="19" rx="2"/>`],
   pasach: ['abp-nek-pasach', `<rect x="78" y="166" width="44" height="7" rx="2"/>`],
   tzeirei:['abp-nek-tzeirei', dot(86,172)+dot(114,172)],
   segol:  ['abp-nek-segol', dot(86,168)+dot(114,168)+dot(100,186)],
@@ -155,8 +159,9 @@ const photoNek = (base, dots, file) =>
   `<svg viewBox="0 0 200 200" class="pegart photo" role="img"><image href="art/${file}.webp" x="0" y="0" width="200" height="200"/><rect class="veil" width="200" height="200"/><g class="glyph ghost"><path d="${base}"/>${dots}</g></svg>`;
 for (const [k, name, sound, line, how, src, art] of NK) {
   if (NEKPIC[k]) { const [file, dots] = NEKPIC[k];
-    out.neks[k] = {name, sound, line, how, pic: file, src: 'the school Aleph-Beis poster style, order KRIAH-NEK-1 (shared art library)',
-      svg: photoNek(k === 'shuruk' ? glyph('ו') : mem, dots, file)}; continue; }
+    const on = k === 'shuruk' ? 'ו' : k === 'kometz' ? 'א' : 'מ';
+    out.neks[k] = {name, sound, line, how, pic: file, heb: [on, k], src: 'the school Aleph-Beis poster style, order KRIAH-NEK-1 (shared art library)',
+      svg: photoNek(glyph(on), dots, file)}; continue; }
   if (k === 'shuruk') { const v = glyph('ו'); out.neks[k] = {name, sound, line, how, src, svg: svgOf(v, '', ball(78,104,10,'#e74c3c'))}; continue; }
   out.neks[k] = {name, sound, line, how, src, svg: svgOf(mem, '', art, '', '0 0 200 205')};
 }

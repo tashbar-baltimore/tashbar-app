@@ -10,7 +10,7 @@ const A = n => 'art/'+n+'.webp';
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const snd = n => { try{ window.KriahGame.Sound.play(n); }catch(e){} };
-let root, chest, chestN, count=0;
+let root, chest, chestN, ear, count=0;
 
 function mount(){
   if(root) return;
@@ -22,6 +22,9 @@ function mount(){
   chest = document.createElement('div'); chest.id='chest'; chest.hidden=true;
   chest.innerHTML = `<img src="${A('ycw-k-chest')}" alt=""><b>0</b>`; chest.title='Read right today';
   document.body.appendChild(chest); chestN = chest.querySelector('b');
+  // the ear (VOICE, WORLD-PLAN 8.1): on a screen with no General (a garden game, a palace room) he taps it to hear the last line again
+  ear = document.createElement('button'); ear.id='kkear'; ear.type='button'; ear.hidden=true; ear.setAttribute('aria-label','Say it again'); ear.title='Say it again';
+  ear.addEventListener('click', e => { e.stopPropagation(); if(window.KKSay) KKSay.again(); }); document.body.appendChild(ear);
 }
 function rectMid(el){ const r=el.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height/2, w:r.width, h:r.height}; }
 function sparks(x, y, n, colors){
@@ -49,8 +52,8 @@ const MOVES = [
 ];
 
 const Stage = {
-  on(){ mount(); document.body.classList.add('inrun'); root.hidden=false; chest.hidden=false; },
-  off(){ document.body.classList.remove('inrun','inpalace'); if(root){ root.hidden=true; chest.hidden=true; } document.querySelectorAll('.stageover').forEach(x=>x.remove()); },
+  on(){ mount(); document.body.classList.add('inrun'); root.hidden=false; chest.hidden=false; ear.hidden=!window.KKSay; },
+  off(){ document.body.classList.remove('inrun','inpalace'); if(root){ root.hidden=true; chest.hidden=true; ear.hidden=true; } document.querySelectorAll('.stageover').forEach(x=>x.remove()); },
   setCount(n){ mount(); count=n; chestN.textContent=n; },
   /* the item arrives: from the heavens, or (new to him) bursting up out of the mountain */
   enter(bigEl, fresh){
@@ -77,6 +80,13 @@ const Stage = {
     if(!bigEl||still()) return; const g=ghost(bigEl); g.classList.add('away');
     g.animate([{transform:'translateY(0) scale(1)',opacity:.9},{transform:'translateY(-60vh) scale(.6)',opacity:0}],{duration:1100,easing:'ease-in'}).onfinish=()=>g.remove();
   },
+  /* a miss in a game (HoS 2026-12-18: "it can't be funner to mess up"): it greys where it stands for under a second, no flight, no sparks;
+     the right answer is the show. Lessons keep wrong() above (gentle). */
+  miss(bigEl){
+    if(!bigEl) return; bigEl.classList.add('kkmiss'); setTimeout(()=>bigEl.classList.remove('kkmiss'), 800);
+  },
+  /* a miss costs him one from the chest (Catch); the number just changes, quietly */
+  lose(){ mount(); if(count>0) count--; chestN.textContent=count; },
   /* every 8: up and move, 12 seconds, then back to the kingdom (the grown-up can skip) */
   breakTime(n, done){
     const [what, how] = MOVES[(n-1)%MOVES.length], o=document.createElement('div'); let left=12, t;
@@ -103,7 +113,18 @@ const Stage = {
 
   /* Catch the letter: he plays alone. Look-alikes fall from the sky; he taps only the one on the crown.
      A wrong tap shows him which letter it was (no buzzer). It trains telling the two apart by shape. */
-  catchGame(app, pair, cue, onEnd){
+  /* show, don't write: a glowing hand moves to each target in turn, taps it (a ring), and the General's voice says the line (say.js) */
+  /* quiet (after his first rounds): no hand, but the direction is still what the ear says again (REVIEW 2026-12-17: it said the courtyard's old line) */
+  demo(steps, done, ok, quiet){ const all=steps.map(s=>s[1]).filter(Boolean).join(' '); if(window.KKSay && KKSay.hold) KKSay.hold(all); if(quiet) return done();
+    const h=document.createElement('div'); h.className='kkhand'; h.setAttribute('aria-hidden','true'); h.textContent='\u{1F446}'; document.body.appendChild(h);
+    let k=0; const fin=()=>{ h.remove(); done(); };
+    const next=()=>{ if(ok && !ok()) return h.remove(); if(k>=steps.length) return fin(); const [el, line]=steps[k++]; if(!el) return next(); const m=rectMid(el);
+      h.style.left=(m.x-18)+'px'; h.style.top=(m.y+m.h/2+6)+'px'; h.classList.add('on'); el.classList.add('kkshown');
+      if(line && window.KKSay) KKSay.label(line, all);
+      setTimeout(()=>{ h.classList.add('tap'); sparks(m.x, m.y, 6, ['#ffd34d','#fff6c8']); }, 650);
+      setTimeout(()=>{ h.classList.remove('tap'); el.classList.remove('kkshown'); next(); }, still()?1300:1500); };
+    h.addEventListener('click', fin); setTimeout(next, 250); },
+  catchGame(app, pair, cue, onEnd, opts){
     Stage.on(); Stage.setCount(0);
     const [want, other] = pair, secs = 45; let left=secs, hit=0, miss=0, lost=0, alive=true, spawnT, tick;
     app.innerHTML=`<section class="catch"><div class="crownbox"><span class="cl">Catch every</span><bdi dir="rtl" class="want">${esc(want)}</bdi><span class="cl">not</span><bdi dir="rtl" class="not">${esc(other)}</bdi></div>
@@ -120,12 +141,14 @@ const Stage = {
       an.onfinish=()=>{ if(o.dataset.w&&!o.dataset.done) lost++; o.remove(); };
       o.onclick=()=>{ if(o.dataset.done) return; o.dataset.done='1'; const m=rectMid(o);
         if(o.dataset.w){ hit++; Stage.right(o, true); snd('sfx-coin-1'); an.cancel(); o.remove(); }
-        else { miss++; snd('sfx-pop-1'); an.pause(); o.classList.add('nope'); o.innerHTML=`${esc(other)}<small>not ${esc(want)}</small>`; setTimeout(()=>o.remove(), 900); sparks(m.x,m.y,4,['#b8c4d6']); } };
+        else { miss++; if(hit>0){ hit--; Stage.lose(); } an.pause(); o.classList.add('nope'); o.innerHTML=`${esc(other)}<small>not ${esc(want)}</small>`; setTimeout(()=>o.remove(), 900); } };   // a wrong tap gives one back, quietly (HoS 2026-12-18)
       spawnT=setTimeout(drop, Math.max(550, 1100-(secs-left)*12));
     };
     const stop=()=>{ alive=false; clearTimeout(spawnT); clearInterval(tick); };
-    tick=setInterval(()=>{ left--; const t=app.querySelector('.ctimer'); if(t) t.textContent=left; if(left<=0){ stop(); field.querySelectorAll('.orb').forEach(x=>x.remove()); onEnd({hit,miss,lost}); } },1000);
-    drop();
+    const go=()=>{ if(!alive) return; tick=setInterval(()=>{ left--; const t=app.querySelector('.ctimer'); if(t) t.textContent=left; if(left<=0){ stop(); field.querySelectorAll('.orb').forEach(x=>x.remove()); onEnd({hit,miss,lost}); } },1000);
+      drop(); };
+    // a boy who cannot read is SHOWN what to do (WORLD-PLAN section 8): a glowing hand points at the one to catch, then the one to leave
+    Stage.demo([[app.querySelector('.crownbox .want'), 'Catch this one!'], [app.querySelector('.crownbox .not'), 'Not this one!']], go, () => alive, !(opts && opts.demo));
     return { stop };
   },
 };

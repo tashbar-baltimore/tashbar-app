@@ -3,7 +3,7 @@ const {chromium}=require('playwright'), path=require('path');
 const out=process.env.OUT||require('os').tmpdir(); let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
 (async()=>{ const b=await chromium.launch(), errs=[];
  for(const vp of [{width:1366,height:768},{width:390,height:844}]){ const p=await b.newPage({viewport:vp}); p.on('pageerror',e=>errs.push(e.message));
-  await p.goto('file://'+path.join(__dirname,'../public/index.html')); await p.waitForSelector('#bn');
+  await p.goto('file://'+path.join(__dirname,'../public/index.html')); await p.waitForSelector('[data-role]');
   ok(await p.evaluate(()=>Object.keys(window.KriahTrace).length>=27), 'tracing roads load for all 27 letters, with Shin, Tov and the end letters');
   for(const ch of ['ב','א','ע','שׁ','ת','ך','ם','ן','ף','ץ']){
    await p.evaluate(ch=>{ window.__n=0; KriahTracer.open(ch,'Test',n=>{ window.__n=n; }); }, ch);

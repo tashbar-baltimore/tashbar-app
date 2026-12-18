@@ -92,10 +92,26 @@ service cloud.firestore {
     // The app can add one; nobody can read, change or list them from the app (only the school's own tools).
     match /clips/{cid} {
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['item','say','step','mark','ms','type','path','at'])
+        && request.resource.data.keys().hasOnly(['item','say','step','mark','ms','type','path','at','talk'])
+        && (!('talk' in request.resource.data) || (request.resource.data.talk is list && request.resource.data.talk.size() <= 24))
         && request.resource.data.item is string && request.resource.data.item.size() < 80
         && request.resource.data.path is string && request.resource.data.path.matches('clips/' + cid + '[.](webm|m4a)');
       allow read, update, delete: if false;
+    }
+
+    // The Voice Library counter: numbers only (recordings, milliseconds, readers, per step, per week).
+    // Anyone signed in may read it, and each write may only add one recording (up to 20 seconds) or one reader.
+    match /stats/{sid} {
+      function keysOk(d) { return d.keys().hasOnly(['clips','ms','readers','steps','weeks'])
+        && d.get('steps', {}) is map && d.get('weeks', {}) is map && d.get('steps', {}).size() <= 60 && d.get('weeks', {}).size() <= 600; }
+      function up(d, o, f, by) { return d.get(f, 0) is int && (d.get(f, 0) == o.get(f, 0) || d.get(f, 0) == o.get(f, 0) + by); }
+      allow read: if signedIn() && sid == 'library';
+      allow create: if signedIn() && sid == 'library' && keysOk(request.resource.data)
+        && request.resource.data.get('clips', 0) <= 1 && request.resource.data.get('readers', 0) <= 1 && request.resource.data.get('ms', 0) <= 20000;
+      allow update: if signedIn() && sid == 'library' && keysOk(request.resource.data)
+        && up(request.resource.data, resource.data, 'clips', 1) && up(request.resource.data, resource.data, 'readers', 1)
+        && request.resource.data.get('ms', 0) >= resource.data.get('ms', 0) && request.resource.data.get('ms', 0) <= resource.data.get('ms', 0) + 20000;
+      allow delete: if false;
     }
 
     // Schools: a principal makes one; its code lets rebbeim link their classes. He sees those classes and their boys only.

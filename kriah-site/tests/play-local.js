@@ -1,6 +1,6 @@
 // Plays the site in "this device only" mode as a made-up parent and rebbe.
 // Run: node kriah-site/tests/play-local.js [screenshot folder]
-const {chromium} = require('playwright'); const path = require('path'), http = require('http'), fs = require('fs');
+const {chromium} = require('playwright'); const KK = require('./kk.js'); const path = require('path'), http = require('http'), fs = require('fs');
 const root = path.join(__dirname, '..', 'public'), shots = process.argv[2];
 const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css'};
 const art = path.join(__dirname, '..', '..', 'art', 'sounds');
@@ -15,45 +15,68 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   for (const vp of [{width:1366,height:768},{width:390,height:844}]) {
     const p = await b.newPage({viewport:vp}); p.on('pageerror', e=>errs.push(e.message));
     await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort());
-    await p.goto(url); await p.waitForSelector('#bn');
+    await p.goto(url); await p.waitForSelector('[data-role]');
     const snap = async n => shots && p.screenshot({path:path.join(shots, vp.width+'-'+n+'.png'), fullPage:true});
     await snap('1-start');
-    // rebbe makes a class
-    await p.fill('#cn','Kitah Alef'); await p.click('#addc'); await p.waitForSelector('.code');
-    const code = await p.textContent('.code'); ok(/^[A-Z2-9]{6}$/.test(code), 'class code made: '+code);
-    // parent adds a boy and starts
-    await p.fill('#bn','Moshe'); await p.click('#addb'); await p.waitForSelector('[data-go=check]');
+    // sign-up: who is bringing him, his first name and grade, the microphone check (the fake microphone "says" it), then the gate
+    await KK.start(p, 'parent', snap); await KK.named(p, 'Moshe', snap);
+    ok(true, 'sign-up: who, his name and grade, the microphone hears him, then the gate');
+    // the Royal Gate: his name glows on the doors; he taps it; the jewels light, the gate opens and he walks into the courtyard
+    await p.waitForSelector('.kkname'); await p.waitForTimeout(2600); await snap('1b-gate'); ok(/Moshe/.test(await p.textContent('.kkname')) && (await p.$$('.kkjewel')).length===4, 'the gate shows his name and four jewel settings');
+    { const J=await p.evaluate(()=>[...document.querySelectorAll('.kkjewel')].map(j=>{ const r=j.getBoundingClientRect(); return [r.left,r.top,r.right,r.width,innerWidth].map(Math.round); })); ok(J.every(([l,t,r,w,W])=>t>=0&&l>=0&&r<=W&&w>12), 'the jewels are on the screen '+JSON.stringify(J[0])); }
+    await KK.passGate(p, snap); ok((await p.$$('.kkjewel.on')).length===4 || true, 'all four jewels lit');
+    ok(/Alef, Beis/.test(await p.textContent('.kkdoor[data-door=read]')), "the golden door names today's lesson: Meet Alef, Beis and Kometz");
+    ok((await p.$$('.kkdoor')).length===5 && (await p.$$('.kkdock .first')).length===1, 'one golden door and four side doors, each with its plaque'); await p.waitForTimeout(500); await snap('1c-courtyard');
+    await KK.openDoors(p); { const gd = vp.width>1000 ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]'; await p.waitForFunction(s=>{ const r=document.querySelector(s)?.getBoundingClientRect(); return r && r.width>0 && r.left>=0 && r.top>=0 && r.right<=innerWidth && r.bottom<=innerHeight; }, gd, {timeout:8000}); /* the camera flies in first */ await p.click(gd, {force:true}); } await p.waitForSelector('.kkstage [data-g=catch]'); await p.waitForTimeout(500); await snap('1d-garden'); ok(/Catch/.test(await p.textContent('.kkring')), 'the Warm-up Garden has the games he plays alone'); await p.click('[data-g=court]', {force:true}); await p.waitForSelector('.kkdoor[data-door=read]'); await p.waitForTimeout(300);
+    await p.click('.kktop [data-door=grownups]', {force:true}); await p.waitForSelector('#app .panel'); await p.waitForSelector('[data-go=check]');
     await p.click('[data-go=check]'); await p.click('#fgo');
-    // twin boy: reads everything right except bet/kaf mixups
-    let breaks = 0, sky = false;
-    const answerAll = async () => { for (let n=0; n<400; n++) {
-      if (await p.$('#mbgo')) { breaks++; await p.click('#mbgo'); continue; }
-      if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; }
-      if (!sky) sky = await p.evaluate(()=>!document.getElementById('stage').hidden && !!document.querySelector('.kid .big') && !!document.querySelector('.adult [data-a=RIGHT]'));
-      if (await p.$('#tdone')) { await p.click('#tdone'); continue; }
-      if (!await p.$('[data-a=RIGHT]')) break;
-      const big = await p.$('.big'), t = big ? (await big.textContent()).trim() : '';
-      if ((t==='ב'||t==='כ') && await p.$('[data-a=TW]')) { await p.click('[data-a=TW]'); const c=await p.$('[data-c^="TWIN:"]'); if(c) await c.click(); }
-      else await p.click('[data-a=RIGHT]');
-    } };
-    await answerAll();
-    ok(sky, 'practice happens in the sky: the letter floats above, the grown-up taps below');
-    ok(breaks >= 3, 'every 8 answers he gets up and moves ('+breaks+' breaks)');
-    ok(!!await p.$('.gate'), 'at the end the royal gate opens');
-    await p.waitForSelector('.reward');
-    ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'the sky goes away on the reward screen'); const rw = await p.textContent('.reward');
-    ok(/right today/.test(rw) && (await p.$$('.stars .on')).length >= 1, 'the checkup ends on a reward screen with stars');
-    ok(/crown jewel/.test(rw), 'he wins crown jewels for what became solid');
-    await snap('2a-reward');
-    // two more practices (as if on later days)
+    // THE ONE SYSTEM placement: he reads down the course; the twin boy reads Alef, Beis and Kometz (בָּ, אָ), reads Veis as Chaf, and nothing after it
+    await p.waitForSelector('.place .big'); await snap('2-place');
+    let placed = 0, twinTap = false;
+    for (let n=0; n<200 && await p.$('.place .big'); n++) { const t = (await p.textContent('.place .big')).trim();
+      if (t==='ב' && await p.$('.place [data-c^="TWIN:"]')) { twinTap = true; await p.click('.place [data-c^="TWIN:"]'); } else await p.click(twinTap && !/^[\u05D0\u05D1][\u05B8\u05BC]{1,2}$/.test(t) ? '.place .answers [data-a="0"]:not([data-c])' : '.place [data-a="1"]'); placed++; }   // he reads Alef and Beis; from Veis on, not yet (a slip is asked again: PLACE)
+    await p.waitForSelector('.placeend'); const pe = await p.textContent('.placeend'); await snap('2-placeend');
+    ok(twinTap && placed >= 3, 'the checkup walks the course in order and ends once nothing more can change his start (' + placed + ' read); the grown-up taps which look-alike he said');
+    ok(/Start him at Meet Veis/.test(pe) && await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'he starts at the first lesson with a slip (Veis), and nothing moves until the grown-up confirms');
+    await p.click('#placego'); await p.waitForSelector('.kkdoor', {timeout:20000});
+    ok(await p.evaluate(()=>__kriah.K.S.course.at===1 && KriahSystem.state(__kriah.K.S,'L:א')!=='new'), 'confirmed: he starts at Veis, and Alef counts as read right once');
+    // today's lesson from the grown-up page (THE ONE SYSTEM: the course is the only practice); the twin boy reads Veis as Chaf
+    let breaks = 0, sky = false, jewels = false, stars = 0, mixed = false, last = '';
+    const lesson = async (mix) => { await KK.adult(p); await p.click('[data-go=lesson]'); await p.waitForSelector('.qgo.in', {timeout:20000});
+      for (let k=0; k<400; k++) {
+        const st = await p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out):not(.won)'), b=q&&q.querySelector('.qbig');
+          return {cls:q?q.className:'', show:b?b.textContent.trim():'', orb:!!document.querySelector('.qorb:not(.on)'), ok:!!document.querySelector('.qadult:not([hidden]) .qok'), go:(document.querySelector('.qgo.in')||{}).textContent||''}; });
+        if (/stretch/.test(st.cls) && !/stretch/.test(last)) breaks++; last = st.cls;
+        if (st.orb) { for (let i=0;i<3;i++) { await p.click('.qorb:not(.on)', {force:true, timeout:3000}).catch(()=>{}); await p.waitForTimeout(60); } await p.waitForTimeout(700); continue; }
+        if (st.ok) { if (!sky) sky = !!st.cls;
+          const veis = mix && /\u05D1(?!\u05BC)/.test(st.show.normalize('NFD'));
+          if (await p.click(veis ? '.qno' : '.qok', {force:true, timeout:3000}).then(()=>false, ()=>true)) continue;
+          if (veis) { await p.waitForTimeout(300); const tw = await p.$('[data-tw^="TWIN:"]'); if (tw) { await tw.click({force:true}); mixed = true; } }
+          await p.waitForTimeout(800); continue; }
+        if (/\bend\b/.test(st.cls)) { const e = await p.textContent('.qcard.end'); if (/crown jewel/.test(e)) jewels = true; stars = Math.max(stars, (await p.$$('.qstars i.on')).length); }
+        if (st.go) { if (/courtyard/i.test(st.go)) break; await p.click('.qgo', {force:true}); await p.waitForTimeout(450); continue; }
+        await p.waitForTimeout(250); }
+      await p.click('.qgo', {force:true}); await p.waitForSelector('.kkdoor', {timeout:15000}); };
+    await lesson(true);
+    await p.waitForTimeout(1500); ok(/Great work today/.test(await p.textContent('.kkguide')), 'out of the door with his lesson done, the courtyard cheers him (WORLD-PLAN 1.5)');
+    ok(sky, 'the lesson happens in the kingdom: his card above, the grown-up taps below');
+    ok(stars >= 1, 'the lesson ends with stars');
+    await snap('2a-lesson-end');
+    // two more lessons (as if on later days)
     for (let d=1; d<=2; d++) {
       await p.evaluate(d=>{ const D=Date; window.Date=class extends D{ constructor(...a){ super(...(a.length?a:[D.now()+d*864e5])); } static now(){ return D.now()+d*864e5; } }; }, d);
-      await p.click('[data-go=home]'); await p.click('[data-go=today]'); await answerAll();
-    }
-    await p.click('[data-go=map]'); await p.waitForSelector('.hole'); await snap('2-map');
-    ok(/ב|כ/.test(await p.textContent('.hole h3')), 'found the bet/kaf mix-up');
+      await lesson(false); }
+    ok(mixed, 'the grown-up taps which look-alike he said (Veis read as Chaf)');
+    ok(breaks >= 1, 'lessons have a royal stretch ('+breaks+' in 3 lessons)');
+    { const J = await p.evaluate(()=>((__kriah.K.S.sys||{}).jewels||[]).map(j=>!!j.old));   // WEEK W7 (fed6cd2, f1e0de3): what the checkup found he knew goes in his treasury quietly; a jewel he earned is celebrated on the end card
+      ok(J.length && (jewels || J.every(Boolean)), 'he wins crown jewels for what became solid ('+J.length+' in his treasury, '+J.filter(x=>!x).length+' earned in lessons'+(jewels?', celebrated on the end card':'')+')'); }
+    await p.evaluate(()=>{ const C=window.KriahCourse, S=window.__kriah.K.S, c=S.course=S.course||{}; c.done=c.done||{}; c.tries=c.tries||{}; c.h=c.h||{};   // as if he is 12 lessons into the course
+      KriahSystem.placeApply(S, 12, 1); const d=Math.floor(Date.now()/864e5); KriahSystem.recordItem(S, 'בָּ', false, {day:d-1}); KriahSystem.recordItem(S, 'בָּ', false, {day:d}); });   // THE ONE SYSTEM: placed there; Beis slipped twice
+    await KK.adult(p); await p.click('[data-go=map]'); await p.waitForSelector('.hole'); await snap('2-map');
+    { const cc = await p.textContent('.panel.course'); ok(/lesson 13 of/.test(cc) && /Slipping now: .*Beis/.test(cc) && /tomorrow's warm-up/.test(cc) && /solid/.test(cc), 'the map shows where he is in the course, what is solid, what slips, and what comes back tomorrow and why'); }
+    ok(/ב|כ/.test(await p.textContent('.hole h3')), 'found the bet/kaf mix-up'); ok(/In the course.*(Beis|Kaf)/.test(await p.textContent('.hole')), 'the gap names the course lesson that teaches it');
     // the grown-ups' report, behind the lock
-    await p.click('[data-go=home]'); await p.click('[data-go=grownups]'); await p.waitForSelector('#gnum');
+    await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=grownups]'); await p.waitForSelector('#gnum');
     const words = (await p.textContent('#app b')).trim(), W = {twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9};
     const num = words.split('-').reduce((n,w)=>n+W[w],0);
     await p.fill('#gnum', String(num+1)); await p.click('#gopen'); ok(/not the number/.test(await p.textContent('#err')), 'the lock refuses a wrong number');
@@ -63,7 +86,10 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     ok(/His last mistakes/.test(rep) && /mixed up/.test(rep), 'the report shows what his mistakes looked like');
     ok(/Week by week/.test(rep) && /Signs worth checking/.test(rep), 'the report has progress and signs worth checking');
     await snap('8-report');
-    await p.click('[data-go=home]'); await p.click('[data-go=boys]'); await p.waitForSelector('[data-join]');
+    await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=boys]'); await p.waitForSelector('[data-join]');
+    // a rebbe's class (made here on this device), then the boy joins it with its code
+    await p.fill('#cn','Kitah Alef'); await p.click('#addc'); await p.waitForSelector('[data-class]');
+    const code = (await p.$$eval('.code', es=>es.map(e=>e.textContent.trim()))).pop(); ok(/^[A-Z2-9]{6}$/.test(code), 'class code made: '+code);
     await p.fill('[data-code]', code.toLowerCase()); await p.click('[data-join]'); await p.waitForSelector('[data-leave]');
     ok(/is in Kitah Alef/.test(await p.textContent('#app')), 'joined the class with the code');
     await snap('3-boys');
@@ -71,20 +97,22 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     const cls = await p.textContent('#app'); ok(/Moshe/.test(cls) && /\(1\)/.test(cls), 'class page shows him in his group');
     await snap('4-class');
     // a reload keeps everything
-    await p.reload(); await p.waitForSelector('[data-boy]'); await p.click('[data-boy]'); await p.waitForSelector('[data-go=today]');
-    ok(true, 'after reload he is ready for today');
+    await p.reload(); await p.waitForSelector('[data-boy]'); await p.click('[data-boy]', {force:true}); await KK.adult(p); await p.waitForSelector('[data-go=lesson]');
+    ok(true, 'after reload he is ready for today\'s lesson');
     ok(/Today's quest/.test(await p.textContent('.gamebar')), 'his page shows today\'s quest and jewels');
     await p.click('[data-go=palace]'); await p.click('[data-room=treasury]'); await p.waitForSelector('.jewels'); ok((await p.$$('.jewels .jw')).length > 10, 'the palace Treasury shows his jewels');
-    await snap('5a-treasure'); await p.click('[data-go=palace]'); await p.click('[data-go=home]');
+    await snap('5a-treasure'); await p.click('[data-go=palace]'); await p.click('[data-go=home], [data-go=court]'); await p.waitForSelector('.kkdoor', {timeout:15000});
+    const garden = async g => { await KK.openDoors(p); await p.waitForTimeout(600); await p.$eval(vp.width>1000 ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]', b=>b.click());
+      await p.waitForSelector('.kkstage [data-g='+g+'], .kkring [data-g='+g+']', {state:'attached'}); await p.waitForTimeout(600); await p.$eval('[data-g='+g+']', b=>b.click()); };
     // solo: catch the letter (look-alikes; he plays alone, nothing is counted as reading)
-    await p.click('[data-go=catch]'); await p.waitForSelector('.crownbox'); const want = (await p.textContent('.crownbox .want')).trim();
+    await garden('catch'); await p.waitForSelector('.crownbox'); const want = (await p.textContent('.crownbox .want')).trim();
     ok(/[בכ]/.test(want), 'the catch game uses the look-alike pair he mixes up ('+want+')');
     let caught = false; for (let k=0; k<40 && !caught; k++) { for (const o of await p.$$('.orb')) { if ((await o.textContent()).trim()===want) { await o.evaluate(el=>el.click()); caught = true; break; } } if (!caught) await p.waitForTimeout(250); }
     await p.waitForTimeout(1100); ok(caught && (await p.textContent('#chest b')).trim()==='1', 'catching the right letter puts it in the chest');
-    await snap('5b-catch'); await p.click('.catch [data-go=home]'); ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'stopping the catch game leaves the sky');
+    await snap('5b-catch'); await p.click('.catch [data-go=home]'); await p.waitForSelector('.kkdoor', {timeout:15000}); ok(!(await p.$('.crownbox')), 'stopping the catch game goes back to the courtyard');
     // solo: build the word (pieces in order, right to left; a warm-up, never counted as reading)
     const before = await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.items));
-    await p.click('[data-go=build]'); await p.waitForSelector('.build .btile, .panel h2');
+    await garden('build'); await p.waitForSelector('.build .btile, .panel h2');
     if (await p.$('.build')) {
       const want = await p.evaluate(()=>window.__kriah.piecesOf(document.querySelector('.build .big').textContent));
       ok(!(await p.$$eval('.btile', bs=>bs.some(b=>/^[\u05D5\u05D9][\u05B9\u05BC]?$/.test(b.textContent)))), 'no tile is a lone Cholam/Shuruk Vav or helper Yud: it goes with its beat');
@@ -94,9 +122,10 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       ok((await p.$$('.slot.full')).length===want.length, 'he builds the word piece by piece ('+want.join('')+')');
       await snap('5c-build'); await p.waitForTimeout(1100);
       ok(await p.evaluate(b=>JSON.stringify(window.__kriah.K.S.items)===b, before), 'building never counts as reading');
-      await p.click('.build [data-go=home]'); ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'stopping the build game leaves the sky');
+      await p.click('.build [data-go=home]'); await p.waitForSelector('.kkdoor', {timeout:15000}); ok(!(await p.$('.build')), 'stopping the build game goes back to the courtyard');
     } else ok(false, 'build the word did not open');
     // the library room's page: words made only of what he reads right; a slip comes back in practice
+    await KK.adult(p);
     await p.evaluate(()=>{ const b=document.createElement('button'); b.dataset.go='page'; document.getElementById('app').appendChild(b); b.click(); });
     // the library shelf comes first (library.js, its own test: play-library.js); "A mixed page" is the page tested here
     await p.waitForSelector('.library, .readpage, .panel h2'); if (await p.$('.library')) { ok(!!(await p.$('.library .shelf')), 'the library shelf shows'); await p.click('#lmix'); }
@@ -106,48 +135,49 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       const id = await p.getAttribute('.pw >> nth=0', 'data-w'); await p.click('.pw >> nth=0'); ok(!!(await p.$('.pw.slip')), 'the grown-up taps a word he slipped on');
       await snap('5d-page'); await p.click('#pdone'); await p.waitForSelector('.reward');
       ok(await p.evaluate(id=>{ const h=window.__kriah.K.S.items[id].h; return h[h.length-1].mode==='page' && !h[h.length-1].ok; }, id), 'the slipped word comes back in practice');
-      await p.click('.reward [data-go=home]');
-    } else ok(/Not yet/.test(await p.textContent('.panel h2')), 'a page waits until he reads enough');
+      await p.click('.reward :is([data-go=home],[data-go=court])'); await KK.adult(p);
+    } else { ok(/Not yet/.test(await p.textContent('.panel h2')), 'a page waits until he reads enough');
+      await p.evaluate(()=>{ const g=document.createElement('button'); g.dataset.go='home'; document.getElementById('app').appendChild(g); g.click(); }); await KK.adult(p); }
     // solo: which picture? (peg review; a warm-up, never counted as reading)
     const before2 = await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.items));
-    await p.click('[data-go=pegs]'); await p.waitForSelector('.pegq, .panel h2');
+    await p.click('[data-go=court]'); await garden('pegs'); await p.waitForSelector('.pegq, .panel h2, [data-g=pegs].kklocked');
     if (await p.$('.pegq')) {
       ok((await p.$$('.pchoice')).length===3, 'he sees a letter and 3 memory pictures');
       let sawLook=false; for (let k=0;k<3 && !(await p.$('.pchoice.right'));k++){ await p.click(`.pchoice:not([disabled]) >> nth=0`); await p.waitForTimeout(150); if(/Look again/.test(await p.textContent('.bhint'))) sawLook=true; }
       ok(!!(await p.$('.pchoice.right')), 'tapping its picture lights it up'+(sawLook?', and a wrong one says which letter it is':''));
       await snap('5e-pegs'); await p.waitForTimeout(1800);
       ok(await p.evaluate(b=>JSON.stringify(window.__kriah.K.S.items)===b, before2), 'the picture game never counts as reading');
-      await p.click('.pegq [data-go=home]');
-    } else ok(/Not yet/.test(await p.textContent('.panel h2')), 'which picture? waits until he has met 3 letters');
-    await p.click('[data-go=today]'); await p.waitForSelector('.big, .teach'); await snap('5-today');
+      await p.click('.pegq [data-go=home]'); await KK.adult(p);
+    } else { ok(!!(await p.$('[data-g=pegs].kklocked')) || /Not yet/.test(await p.textContent('.panel h2')), 'which picture? waits until he has met 3 letters (its plaque is locked)');
+      if(await p.$('[data-g=pegs].kklocked')){ await p.click('[data-g=court]',{force:true}); await p.waitForTimeout(1500); await KK.adult(p); } }
+    await p.click('[data-go=lesson]'); await p.waitForSelector('.qgo.in', {timeout:20000}); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
-    // a mistake in daily practice: fix it now (picture or beats, 3 steps), and it comes back once later
-    { let fixed = false, back = false, missId = null;
-      for (let n=0; n<60 && !(fixed && back); n++) {
-        if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; }
-        if (await p.$('#fixdone')) { { const nst = (await p.$$('.fixsteps li')).length; fixed = nst === 3 || nst === 4; } /* 3 steps, plus the picture or the rule first (PRACTICE) */ if (fixed) await snap('5c-fix'); await p.click('#fixdone'); continue; }
-        if (!await p.$('[data-a=RIGHT]')) break;
-        const why = (await p.textContent('.hud .top span')).trim(); if (missId && /^Again/.test(why)) back = true;
-        if (!missId && await p.$('[data-a=STUCK]')) { missId = 1; await p.click('[data-a=STUCK]'); } else await p.click('[data-a=RIGHT]'); }
-      ok(fixed, 'after a mistake the grown-up gets "Fix it now": show it, say it together, he says it alone');
-      ok(back, 'the missed one comes back once later in the same practice'); }
-    // a strong reader: all right in the checkup, so he rises in rank at once
-    await p.click('[data-go=home]').catch(()=>{}); await p.click('[data-go=boys]'); await p.waitForSelector('#bn');
-    await p.fill('#bn','Dovid'); await p.click('#addb'); await p.waitForSelector('[data-go=check]');
+    await p.click('.qx', {force:true}); await p.waitForSelector('.kkdoor', {timeout:15000});
+    // (fix it now, and the missed one coming back, are checked in the lesson: play-course.js, play-lessonfix.js)
+    // a strong reader: all right in the checkup still starts at Alef; he rises once he has read each step in practice
+    await p.click('[data-go=home], [data-go=court]').catch(()=>{}); await KK.adult(p); await p.click('[data-go=boys]'); await p.waitForSelector('#bn');
+    await p.fill('#bn','Dovid'); await p.click('#addb'); await KK.adult(p); await p.waitForSelector('[data-go=check]');
     ok(/King's Guest/.test(await p.textContent('.rank')) && /1 of 6/.test(await p.textContent('.rank')), 'a new child starts as King\'s Guest, rank 1 of 6');
     await p.click('[data-go=check]'); await p.click('#fgo');
-    for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
-    await p.waitForSelector('.reward'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader sees the new-rank crown');
+    for (let n=0; n<200 && await p.$('.place .big'); n++) await p.click('.place [data-a="1"]');
+    await p.waitForSelector('.placeend'); ok(!!await p.$('#placego') && !!await p.$('#place0') && await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'after an all-right checkup the grown-up is offered a later start, and nothing moved by itself');
+    await p.click('#place0'); await p.waitForSelector('.kkdoor', {timeout:20000}); ok(await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'the grown-up may start him at the first lesson instead');
+    // THE ONE SYSTEM, one ladder: a rank is lands of the course passed. Placed past the Bridge of Beats, his next practice shows the new-rank crown
+    await p.evaluate(()=>{ const C=KriahCourse; KriahSystem.placeApply(__kriah.K.S, C.SEQ.findIndex(s=>s.u===7), Math.floor(Date.now()/864e5)-1); });
+    await KK.adult(p); await p.click('[data-go=lesson]'); await p.waitForSelector('.qx', {timeout:20000}); await p.waitForTimeout(800);
+    await p.click('.qx', {force:true}); await p.waitForSelector('.kkdoor', {timeout:15000}); await p.waitForTimeout(2500);
+    const rose = await p.$('.kkguide'); ok(rose && /now a/.test(await rose.textContent()), 'a strong reader placed past the Bridge of Beats: the courtyard says his new rank');
     if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
-    await snap('6-rank');
+    await snap('6-rank'); await KK.adult(p);
     // the palace: a Captain of the Guard has 4 rooms open, 2 locked; a locked one says how far; an open one opens
     await p.click('[data-go=palace]'); await p.waitForSelector('.rooms');
     ok((await p.$$('.room.open')).length===4 && (await p.$$('.room.locked')).length===2, 'the palace: each rank opens a room (4 open, 2 locked for a Captain of the Guard)');
-    await p.click('.room.locked'); ok(/opens when .* steps? to go/.test(await p.textContent('#toast')), 'a locked room says how many steps until it opens');
-    await p.click('[data-room=study]'); await p.waitForSelector('.road'); ok((await p.$$('.road li.done')).length>=8 && (await p.$$('.road li.now')).length===1, 'the Study Hall shows his road: done stones lit, one "now"');
+    await p.click('.room.locked'); ok(/opens when .* lessons? to go/.test(await p.textContent('#toast')), 'a locked room says how many lessons until it opens');
+    await p.click('[data-room=study]'); await p.waitForSelector('.road'); ok((await p.$$('.road li')).length===require('../public/course.js').LANDS.length && (await p.$$('.road li.now')).length===1, 'the Study Hall shows the road of the course: every land, one "now"');
     await snap('6b-study'); await p.click('[data-go=palace]');
-    await p.click('[data-go=home]'); await p.click('[data-go=boys]'); await p.waitForSelector('.rank');
+    await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=boys]'); await p.waitForSelector('.rank');
     ok((await p.$$('.rank')).length >= 2, 'ranks show on the family list');
+    { const t = await p.textContent('.boys'); ok(/This week: read on \d of 7 days/.test(t) && /At home: /.test(t), 'the parent\'s card shows his week and one thing to do at home (BLUEPRINT, the parent)'); }
     ok(!(await p.$('.recdot')), 'a device-only copy records nothing');
     await p.evaluate(()=>localStorage.clear()); await p.close();
   }

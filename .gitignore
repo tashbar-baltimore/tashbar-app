@@ -23,6 +23,7 @@ v2/dist/
 keser/dist/
 kriah-site/public/art/
 kriah-site/public/sfx/
+kriah-site/public/lib/
 kriah-site/*-debug.log
 
 # deleted 2026-12-18 to keep the project light (HoS): never committed again

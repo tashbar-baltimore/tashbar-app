@@ -61,6 +61,41 @@ function staticChecks() {
   /* Kriyah Kingdom's little books: every word read mark by mark and its sound spelled back (kriah-site/tests/check-library.js) */
   try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-library.js')], {stdio: 'pipe'}); ok('Kriyah library: every word and sound checked'); }
   catch (e) { fail('Kriyah library check: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+  /* Kriyah Kingdom, THE ONE SYSTEM: made-up boys walk the whole course (kriah-site/tests/spine.test.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/spine.test.js')], {stdio: 'pipe'}); ok('Kriyah system: made-up boys walk the course, gaps found and repaired'); }
+  catch (e) { fail('Kriyah system check: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+  /* Kriyah Kingdom, HEART: first-minute wins, the guide's memory lines, days this month, praise (kriah-site/tests/heart.test.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/heart.test.js')], {stdio: 'pipe'}); ok('Kriyah heart: first-minute wins, welcome back, growth against himself, praise'); }
+  catch (e) { fail('Kriyah heart check: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+  /* Kriyah Kingdom, one door, one ladder: every old feature has its home, no old door left (kriah-site/tests/check-onedoor.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-onedoor.js')], {stdio: 'pipe'}); ok('Kriyah one door: every old feature has its home, no old door left'); }
+  catch (e) { fail('Kriyah one door: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+
+  /* Kriyah Kingdom, the General's voice: the machine voice never says a Hebrew word or a nekudah sound (kriah-site/tests/check-voice.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-voice.js')], {stdio: 'pipe'}); ok('Kriyah voice: the machine voice never says Hebrew'); }
+  catch (e) { fail('Kriyah voice: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+
+  /* Kriyah Kingdom, the rebbe's group lesson: only what every boy in the group was taught (kriah-site/tests/check-grouplesson.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-grouplesson.js')], {stdio: 'pipe'}); ok('Kriyah group lesson: only what was taught'); }
+  catch (e) { fail('Kriyah group lesson: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+  /* Kriyah Kingdom, the listener's clip export: only his reading is kept, nothing that names anyone, on made-up clips (kriah-site/tests/clip-export.test.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/clip-export.test.js')], {stdio: 'pipe'}); ok('Kriyah clip export: only his reading, no names'); }
+  catch (e) { fail('Kriyah clip export: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+
+  /* Kriyah Kingdom: a boy's saved state has no list inside a list (the server refuses it) and comes back whole (kriah-site/tests/check-pack.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-pack.js')], {stdio: 'pipe'}); ok('Kriyah saved state: saves on the server and comes back whole'); }
+  catch (e) { fail('Kriyah saved state: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+
+  /* Kriyah Kingdom, a second reader (seat CHECK): every item's sound read again by a reader written apart from the lists (kriah-site/tests/check-reader2.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-reader2.js')], {stdio: 'pipe'}); ok('Kriyah second reader: every item read again, sounds agree'); }
+  catch (e) { fail('Kriyah second reader: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+
+  /* Kriyah Kingdom, THE ONE SYSTEM: every lesson's fixed item list, checked letter by letter (kriah-site/tests/check-items.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-items.js')], {stdio: 'pipe'}); ok('Kriyah item lists: every item taught-only, printed-page, sounded, clean'); }
+  catch (e) { fail('Kriyah item lists check: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+  /* Kriyah Kingdom, THE ONE SYSTEM's proof: look-alike, forgetting and placed boys walk all 62 lessons (kriah-site/tests/sim-system.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/sim-system.js')], {stdio: 'pipe', env: Object.assign({}, process.env, {SIM_SWEEP: '1'})}); ok('Kriyah proof: taught-only items, every gap back in 3 days and repaired, placement from every point, every skill forgotten (sweep)'); }
+  catch (e) { fail('Kriyah proof (sim-system): ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
   /* ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): every src/U_*.html must be named in TL_UNIT_FILES, or it would silently not load */
   { const uj = fs.readFileSync(path.join(B.SRC, 'Units.js'), 'utf8'), named = new Set((uj.match(/'U_[A-Z0-9_]+'/g) || []).map(x => x.slice(1, -1)));
     const uf = files.filter(f => /^U_.*\.html$/.test(f)).map(f => f.replace(/\.html$/, '')), miss = uf.filter(n => !named.has(n));

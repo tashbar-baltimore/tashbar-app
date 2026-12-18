@@ -23,7 +23,7 @@ function snapshot(K, day){
   const steps = STEPS.filter(s=>K.stepDone(s.id)).length;
   const w = weekOf(day); K.S.weeks = K.S.weeks || {};
   const prev = K.S.weeks[w] || {sessions:0};
-  K.S.weeks[w] = {solid, steps, sessions: prev.sessions + 1};
+  K.S.weeks[w] = {solid, steps, sessions: prev.sessions + 1, lessons: Math.max(0, Object.keys((K.S.course||{}).done||{}).length - (((K.S.sys||{}).placed||{}).start||0))};   // lessons: course lessons passed (THE ONE SYSTEM), so 'moving' sees the course; not those placement gave him (REVIEW: a boy placed at 30 is not 'moving up' for taking the checkup)
   const keys = Object.keys(K.S.weeks).map(Number).sort((a,b)=>a-b); keys.slice(0, Math.max(0, keys.length-26)).forEach(k=>delete K.S.weeks[k]);
 }
 
@@ -40,15 +40,15 @@ function misses(K, N, n){
 function signs(K, today){
   const H = K.holes(), has = t => H.find(h=>h.type===t), out = [];
   const ear = has('EAR'); if(ear) out.push({t:'Hearing sounds, even with no page',
-    saw: ear.ev, means:'Trouble hearing and joining sounds is the most common sign behind reading difficulty (often called a phonological weakness).'});
+    saw: ear.ev, means:'Trouble hearing sounds and joining them is the most common sign of a reading difficulty (often called a phonological weakness).'});
   const slow = has('SLOW') || has('ADULT'); if(slow) out.push({t:'Right, but slow, across many steps',
     saw: slow.ev, means:'Some children read correctly but slowly no matter how much they practice. This is a separate weakness (often called naming speed) and needs its own help.'});
   const fg = has('FORGET'); if(fg) out.push({t:'Learns it, then forgets it',
-    saw: fg.ev, means:'Needing far more review than most children to keep what was learned can point to a memory weakness.'});
+    saw: fg.ev, means:'If he needs much more review than most children to remember what he learned, it can point to a memory weakness.'});
   const tw = has('TWIN'); if(tw && (K.S.sessions||0) >= 10) out.push({t:'Look-alikes that stay mixed up',
-    saw: tw.ev, means:'After 10 or more practices, look-alikes still mixed up can mean trouble telling shapes apart or linking each shape to its sound.'});
+    saw: tw.ev, means:'If he still mixes up look-alikes after 10 or more practices, it can mean trouble telling shapes apart or linking each shape to its sound.'});
   const od = has('ORDER'); if(od) out.push({t:'Sounds in the wrong order',
-    saw: od.ev, means:'Reading sounds out of order, or left to right, can point to a tracking or sequencing difficulty.'});
+    saw: od.ev, means:'If he reads sounds out of order, or left to right, it can point to trouble keeping his place or keeping things in order.'});
   // little progress despite steady practice: 4 weeks with 8+ practices, and almost nothing new became solid
   const W = K.S.weeks || {}, ks = Object.keys(W).map(Number).sort((a,b)=>a-b);
   if(ks.length){ const last = ks[ks.length-1], first = ks.find(k=>k >= last-3);
@@ -60,17 +60,23 @@ function signs(K, today){
   return out;
 }
 
+/* the course (course.js): which land and lesson, how many done, and the sounds he slipped on most lately */
+function course(K){ const C = root.KriahCourse; if(!C) return ''; const i = C.at(K.S), L = C.SEQ[i], land = C.LANDS[L.u], done = Object.keys((K.S.course||{}).done||{}).length;
+  const h = (K.S.course||{}).h||{}, weak = Object.keys(h).map(w=>[w, h[w].filter(x=>!x).length, h[w].length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  return `<h3>The course</h3><p>${done} of ${C.SEQ.length} lessons done. Now: <b>${esc(L.t)}</b>, in ${esc(land.name)}.</p>`
+   + (weak.length ? `<p class="muted">Lately he slipped on: ${weak.map(([w,n,t])=>`<bdi dir="rtl" class="hx">${esc(w)}</bdi> (${n} of ${t})`).join(', ')}. These come back in his warm-ups.</p>` : ''); }
 function render(K, o){
   const N = o.N, H = K.holes(), top = H[0], R = o.rank, today = o.today;
-  const cur = STEPS.find(s=>!K.stepDone(s.id)), done = STEPS.filter(s=>K.stepDone(s.id)).length;
+  /* where he is = the course (below), never the old brain.js steps (REVIEW 2026-12-17: '0 of 25 steps, Hearing sounds' beside 'lesson 13 of 67') */
   const ms = misses(K, N, 6), S = signs(K, today);
   const W = K.S.weeks || {}, wk = Object.keys(W).map(Number).sort((a,b)=>a-b).slice(-8), max = Math.max(1, ...wk.map(k=>W[k].solid));
   return `<section class="panel report"><p class="muted" style="margin:0">For grown-ups · ${esc(new Date().toLocaleDateString())}</p>
   <h2>${esc(o.name)}'s Kriyah report</h2>
   <h3>Where ${esc(o.name)} is</h3>
-  <p>Rank: <b>${esc(R.name)}</b>. ${done} of ${STEPS.length} steps done. ${cur?`Now working on: <b>${esc(cur.name)}</b>.`:'Every step is done.'}
+  <p>Rank: <b>${esc(R.name)}</b>.
    ${K.S.sessions?` ${K.S.sessions} ${K.S.sessions===1?'practice':'practices'} so far${K.S.best?`; best one-minute race: ${K.S.best}`:''}.`:''}</p>
 
+  ${course(K)}
   <h3>${top?'His gap':'His gap: nothing clear yet'}</h3>
   ${top?`<div class="hole"><h3>${esc(top.t)}${top.where?' — <span dir="auto">'+heb(top.where)+'</span>':''}</h3>
    <dl><dt>What we saw</dt><dd>${heb(top.ev)}</dd>
@@ -79,7 +85,7 @@ function render(K, o){
    <dt>What the app does</dt><dd>${heb(top.fix)}</dd>
    <dt>Tonight (2 minutes)</dt><dd>${heb(top.tonight)}</dd></dl></div>
    ${H.slice(1,3).map(h=>`<p style="margin-top:10px"><b>Also:</b> ${esc(h.t)}${h.where?' (<span dir="auto">'+heb(h.where)+'</span>)':''}. <span class="muted">${heb(h.ev)}</span></p>`).join('')}`
-   :`<p class="muted">${K.S.checkupDone?'His answers so far show no clear gap. Keep the daily practice going; the report sharpens every day.':'Do the checkup first. It takes about 10 minutes.'}</p>`}
+   :`<p class="muted">${K.S.checkupDone?'His answers so far show no clear gap. Keep the daily practice going; the report sharpens every day.':'Do the checkup first. It takes 10 to 15 minutes.'}</p>`}
 
   ${ms.length?`<h3>His last mistakes</h3><table class="tbl"><tr><th>He saw</th><th>Should say</th><th>What happened</th><th>How often</th><th>Last time</th></tr>
    ${ms.map(m=>`<tr><td class="hx" dir="rtl">${esc(m.show)}</td><td>${esc(m.say)}</td><td>${heb(m.what)}</td><td>${m.n===1?'once':m.n+' times'}</td><td>${esc(dateOf(m.day))}</td></tr>`).join('')}</table>`:''}
