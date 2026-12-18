@@ -145,6 +145,13 @@
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U16",
       "game": "Snowline"
+     },
+     {
+      "skill": "oo (moon, book)",
+      "lesson": "/g1-words/ws16b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
+      "code": "WS.G1.U16B",
+      "game": "Snowline, level G1U16B"
      }
     ],
     "2": [
@@ -155,13 +162,6 @@
       "code": "WS.G2.U01",
       "ladder": "READ.PA.L02.01",
       "game": "Snowline, level WS1"
-     },
-     {
-      "skill": "oo (moon, book)",
-      "lesson": "/g1-words/ws16b.html",
-      "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
-      "code": "WS.G1.U16B",
-      "game": "Snowline (level to come)"
      },
      {
       "skill": "short e, o, u",

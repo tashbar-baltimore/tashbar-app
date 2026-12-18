@@ -10,6 +10,13 @@ const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, 'ws-bank.js');
 const CH = (n) => 'c' + Math.min(8, Math.ceil(n / 4));   /* 4 units a slope: units 1-4 slope 1 ... units 29-30 slope 8 */
 const BLOCK = {
+  /* G1U16B two-right test (1G, 2026-12-18): a decoy gate also makes a true sentence */
+  'G1U16B:fit:room': 'Hop is in my boot (or book) also fits',
+  'G1U16B:fit:food': 'The foot is hot also fits',
+  'G1U16B:fit:tooth': 'Shmuli lost a boot also fits',
+  'G1U16B:fit:boot': 'Eli has a red book also fits',
+  'G1U16B:fit:good': 'The cake is food is also true',
+  'G1U16B:fit:foot': 'Hop sat on my boot (or food) also fits',
   /* SNOW-SLOPES-1 review (REV5, 2026-12-17): second right answers and borderline fits */
   'G5U25:fit:estimation': 'conclusion also fits (my conclusion was close)',
   'G5U28:fit:collapsible': 'comfortable also fits (a comfortable chair)',

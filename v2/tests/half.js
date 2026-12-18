@@ -105,7 +105,10 @@ module.exports = async function (browser) {
   /* THE GAME HALF placeholder (seat BLEND): a lesson whose game level is not ready (it does not load games/half.js itself: the stage does)
      shows the game's name and picture and "Coming soon" after a passed SHOW ME, and Finish still ends with stars; a lesson that is the
      whole job ("none" in the map) goes straight to Finish. */
-  for (const [soon, want] of [['g2-math/add1', 'The Builders’ Yard'], ['g2-math/num1', '']]) {
+  /* a Builders' Yard lesson that still waits for its level (g2-math/add1 got its level 2026-12-17; the list only shrinks, so pick one each run) */
+  const soonYard = Object.keys(PLAN).sort().find(k => PLAN[k].game === 'yard' && !MAP[k] && fs.existsSync(path.join(APP, k + '.html')));
+  if (!soonYard) out.oks.push('Game half: no Builders’ Yard lesson waits on Coming soon any more');
+  for (const [soon, want] of (soonYard ? [[soonYard, 'The Builders’ Yard']] : []).concat([['g2-math/num1', '']])) {
     try {
       const p2 = await ctx.newPage(), e2 = []; p2.on('pageerror', e => e2.push(e.message));
       await p2.goto('http://v2.test/' + soon + '.html'); await p2.waitForFunction(() => window.PV && window.HALF && window.HALF_PLAN && document.querySelector('#next'), null, { timeout: 30000 });
@@ -146,6 +149,7 @@ module.exports = async function (browser) {
       await fr.evaluate(l => window.__snow.choose(l), lane);
       await fr.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, s.seq, { timeout: 30000 });
     }
+    await fr.waitForSelector('.gk-payok, .sl-endcard #go', { timeout: 120000 }); await fr.click('.gk-payok').catch(() => {});   /* a marked slope shows its payoff scene first (1G story, GKIT.payoff) */
     await fr.waitForSelector('.sl-endcard #go', { timeout: 120000 });
     const gold = await fr.textContent('.sl-endcard #go'); await fr.click('.sl-endcard #go');
     await p4.waitForFunction(() => !document.querySelector('.half-game') && window.__stars != null, null, { timeout: 10000 }).catch(() => {});

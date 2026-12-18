@@ -2,12 +2,6 @@
 
 Each lesson below is built and passes its check, then shows its game’s picture and "Coming soon", because the game has no line for its skill yet. These are each game seat’s next lines. When a line is added (its `skill` or `also` names the code), `node v2/tests/half.js` fails until the lesson is added to HALF.map in `v2/app/games/half.js`. The test prints the up-to-date counts on every run ("Coming soon, <game>").
 
-## Snowline (seat 1G): 1
-
-| Lesson | Skill code |
-|---|---|
-| g1-words/ws16b | WS.G1.U16B |
-
 ## The Builders’ Yard (seat 2G): 41
 
 | Lesson | Skill code |
