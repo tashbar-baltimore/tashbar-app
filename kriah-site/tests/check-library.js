@@ -40,6 +40,14 @@ Lib.BOOKS.forEach(b => b.L.forEach(l => {
     let a; try { a = Lib.analyze(w); } catch(e) { return bad(`${b.id}: ${e.message}`); }
     const got = norm(spell(w)), want = norm(l.sounds[i]||'');
     if(got !== want) bad(`${b.id}: ${w} is spelled "${spell(w)}" but the sound says "${l.sounds[i]}"`);
+    // strict (the loose compare above writes a doubled letter once): a letter with a dagesh right after a nekudah is said twice,
+    // and its sound shows it across the hyphen: hash-sha-ar, kid-doosh, hay-yom (SECOND EYE on HEBREW-PROOF, 2026-12-18: הַיּוֹם was "ha-yom")
+    const cs = w.normalize('NFD').match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g) || [], snd = String(l.sounds[i]||'').toLowerCase();
+    cs.forEach((c, k) => { const ch = c[0], m = c.slice(1); if(!k || !m.includes('\u05BC') || !Object.keys(V).some(v => cs[k-1].includes(v))) return;
+      if(ch==='ו' && !Object.keys(V).some(v => m.includes(v))) return;   // a Shuruk, not a doubled Vov
+      if(ch==='ה' && k===cs.length-1) return;   // a Hei that is heard at the end
+      const x = ch==='י' ? '[iy]' : cons(ch, m).replace(/[^a-z]/g,'');
+      if(!new RegExp(x+"-'?"+(ch==='י'?'y':x)).test(snd)) bad(`${b.id}: ${w}: the ${B.L[ch]?B.L[ch].n||ch:ch} with a dagesh is said twice, but the sound "${l.sounds[i]}" says it once`); });
   });
   if(/יהוה|יְהוָה|אֱלֹהִ|אֱלֹהֵ|אֱלֹהֶ|אֲדֹנָי|אֲדֹנָ/.test(l.he.replace(/[\u0591-\u05AF]/g,''))) bad(`${b.id}: a form of the Divine Name in ${l.he}`);
   if(!l.mean || l.mean.split(' ').length > 14) bad(`${b.id}: meaning missing or too long: ${l.he}`);
