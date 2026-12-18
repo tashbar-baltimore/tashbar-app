@@ -1,0 +1,251 @@
+/* v2/app/games/bakery/game.js: THE BAKERY (seat GAME7, PROMPT-V6 section 3.5), the fractions game. Design: docs/v2-all/pieces/bakery.md.
+   STORY: Friday morning on Glen Avenue. Tzvi Hirsch runs the counter of his Abba's bakery, and every family's order must go out fair
+   before Shabbos. Each order done right goes into a box and out the door; the last 3 orders of the morning are the big Shabbos orders
+   (the music changes); the payoff is the challah on the Shabbos table.
+   THE SKILL IS THE ACTION (GREAT-GAMES 10): he CUTS the pie with the knife (drags across it), LIFTS the pieces an order asks for into the
+   box, HANDS OVER the bigger piece, DEALS rolls onto plates. He never taps one lit answer among three.
+   A MISS COSTS (RULES 20): the pie he cut wrong goes on the crumbs tray (counted), the customer waits, a new pie comes, and the same order
+   comes back. It never shows the answer: How to do it holds the steps.
+   PICTURES (RULES 17, all from art/): /pics/core-c45-p-bakery.webp (the bakery, Tzvi Hirsch and Abba), /pics/game-e4-housefront-3.webp
+   (the shop front), /pics/core-c45-cast-tzvi.webp (Tzvi Hirsch at the counter), /pics/ws-w-bun.webp (the rolls),
+   /pics/challah-on-shabbos-tray.webp (the payoff). The pie on the counter is the math model (as in the lessons, PV.part) until the
+   painted top-down pie arrives (docs/art-orders/GAME7-BAKERY.md, bake-cake-top): then set PIC.top and the model is drawn over it.
+   SOUND: /sounds/game-music-city.mp3, /sounds/game-music-boss.mp3, /sounds/game-sfx-carve.mp3, /sounds/sfx-bell-1.mp3,
+   /sounds/sfx-box-open.mp3, /sounds/game-sfx-soft-miss.mp3, /sounds/sfx-drop-1.mp3, /sounds/game-sfx-crystal.mp3, /sounds/sfx-streak-3.mp3,
+   /sounds/game-jingle-summit.mp3.
+   Money: the stage shows the server's rates as PREVIEW only. Right or wrong: only BAKEBANK.judge says.
+   THE HANDOFF (games/half.js): ?skill=<code>&from=lesson (or ?lv=B1) opens that lesson's level; the end card's gold button is "Back to the lesson". */
+(function () {
+  var B = window.BAKEBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
+  var PIC = { shop: '/pics/core-c45-p-bakery.webp', front: '/pics/game-e4-housefront-3.webp', tzvi: '/pics/core-c45-cast-tzvi.webp',
+    bun: '/pics/ws-w-bun.webp', table: '/pics/challah-on-shabbos-tray.webp', top: null };
+  var RUN = 8, FINAL = 3, PR = 100;   /* 8 orders a morning, the last 3 the big Shabbos orders; the pie has radius 100 in its own drawing */
+  var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('bk-stars') || '{}'); } catch (e) {}
+  var R = null, cur = null, busy = false, seen = false;
+  try { seen = localStorage.getItem('bk-seen') === '1'; } catch (e) {}
+  function hush() { if (K && K.hush) K.hush(); else S.speak(''); }
+  function snd(n, v) { if (K) K.sound(n, v || 0.5); }
+
+  /* ---------- the title, the story, the street (the map) ---------- */
+  function title(sub) {
+    $('#ui').innerHTML = '<div class="bk-title" style="background-image:url(' + PIC.shop + ')"><div class="bk-title-in"><h1>The Bakery</h1>' +
+      '<p>' + esc(sub || 'Friday morning. Every order must go out fair before Shabbos.') + '</p><button class="bk-gold" id="go">Start</button></div></div>';
+  }
+  function story(done) {
+    $('#ui').innerHTML = '';
+    K.opening({ title: 'The Bakery', music: 'game-music-city',
+      scenes: [
+        { bg: PIC.front, alt: 'A red wooden bakery shop with a striped awning and loaves in the window', line: 'It is Friday morning on Glen Avenue.' },
+        { bg: PIC.shop, focus: { x: 50, y: 45, zoom: 1 }, alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery', line: 'Abba bakes. You run the counter today.' },
+        { bg: PIC.table, alt: 'A braided challah on a silver tray on the Shabbos table', line: 'Every piece must be fair. Every family is waiting!' }],
+      onDone: function () { seen = true; try { localStorage.setItem('bk-seen', '1'); } catch (e) {} done(); } });
+  }
+  function map() {
+    hush(); if (K) K.music.play('game-music-city');
+    var rows = B.levels.map(function (l) { var st = STARS[l.id] || 0;
+      return '<button class="bk-lv' + (st ? ' done' : '') + '" data-lv="' + l.id + '"><span class="bk-lvn">Level ' + (l.n + 1) + '</span><b>' + esc(l.name) + '</b>' +
+        '<span class="bk-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span></button>'; }).join('');
+    $('#ui').innerHTML = '<div class="bk-map" style="background-image:url(' + PIC.front + ')"><div class="bk-map-in"><h1>The Bakery</h1><p class="bk-home">' + home() + '</p>' +
+      '<p class="bk-sub">Pick a morning at the counter.</p><div class="bk-lvs">' + rows + '</div><button class="bk-plain" id="again">Watch the story</button></div></div>';
+    [].forEach.call(document.querySelectorAll('.bk-lv'), function (b) { b.onclick = function () { start(b.dataset.lv); }; });
+    $('#again').onclick = function () { story(map); };
+  }
+  /* progress he keeps (GREAT-GAMES 8): every morning finished fills a shelf */
+  function home() { var n = 0, st = 0; B.levels.forEach(function (l) { if (STARS[l.id]) { n++; st += STARS[l.id]; } });
+    return '<b>' + n + '</b> of ' + B.levels.length + ' mornings done · <b>' + st + '</b> ★'; }
+
+  /* ---------- a morning: 8 orders ---------- */
+  var TZVI = { right: ['Out the door!', 'Fair and square!', 'They love it!', 'Next order!', 'Perfect!'], wrong: ['Oops! Not fair.', 'Try a new one!', 'Hmm, look again.'], again: 'There it is!' };
+  function start(lv) {
+    var l = B.by[lv]; if (!l) return map();
+    S.mount({ grower: { label: 'Orders', slots: RUN }, key: 'bakery' });
+    R = { lv: lv, l: l, queue: shuf(l.items.map(function (d, i) { return i; })).slice(0, RUN), done: 0, firsts: 0, crumbs: 0, final: false, k: 0 };
+    $('#ui').innerHTML = '<div class="bk-play" id="play"><div class="bk-bg" style="background-image:url(' + PIC.shop + ')"></div>' +
+      '<div class="bk-top"><div id="hud"></div><div class="bk-tag" id="tag"></div></div>' +
+      '<div class="bk-counter" id="counter"></div>' +
+      '<div class="bk-shelf" id="shelf" aria-label="Orders sent"></div></div>';
+    hud(); if (K) K.music.play('game-music-city');
+    S.banner('<b>' + esc(l.name) + '.</b> ' + (innerWidth < 600 ? '' : 'Make every order fair.'));
+    setTimeout(next, 1500);
+  }
+  function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } if (K) K.music.level(S.streak); }
+  function say(line, mood) { var b = $('#bub'), f = $('#tz'); if (!b) return; b.textContent = line; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+    if (f) { f.className = 'bk-tz ' + (mood || ''); void f.offsetWidth; f.classList.add('go'); } }
+  function shelf() { var s = $('#shelf'); if (s) s.innerHTML = '<span>Sent</span>' + Array.apply(null, Array(R.done)).map(function () { return '<i class="bk-box"></i>'; }).join('') +
+    (R.crumbs ? '<span class="bk-cr">Crumbs: ' + R.crumbs + '</span>' : ''); }
+
+  function next(again) {
+    hush(); busy = false;
+    if (!again) {
+      if (!R.queue.length) return end();
+      if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#play').classList.add('bk-rush'); if (K) K.music.play('game-music-boss'); snd('sfx-bell-1', 0.6);
+        S.banner(innerWidth < 600 ? '<b>Shabbos orders!</b>' : '<b>The big Shabbos orders!</b> Three more to go.'); }
+      var i = R.queue.shift(); cur = { i: i, d: R.l.items[i], missed: false, seq: ++R.k }; S.item();
+    } else cur.seq = ++R.k;
+    var d = cur.d, kind = d[0], c = $('#counter');
+    c.innerHTML = '<div class="bk-ticket"><div class="bk-who"><i class="bk-tz" id="tz" style="background-image:url(' + PIC.tzvi + ')"></i><span class="bk-bub" id="bub">' +
+      (again ? 'Here is a new one.' : R.done ? 'Next order!' : 'Our first order!') + '</span></div>' +
+      '<div class="bk-ask"><h2>' + esc(ask(d)) + '</h2><button class="bk-say" aria-label="Hear it again">🔊</button></div></div>' +
+      '<div class="bk-work bk-k-' + kind + '" id="work"></div>';
+    $('#tag').textContent = R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + RUN;
+    cur.say = ask(d); S.speak(cur.say);
+    c.querySelector('.bk-say').onclick = function () { S.speak(cur.say); };
+    ({ cut: cutOrder, box: boxOrder, big: bigOrder, share: shareOrder })[kind]();
+    c.classList.remove('bk-in'); void c.offsetWidth; c.classList.add('bk-in');
+  }
+  function ask(d) { return d[0] === 'box' ? d[3] : d[0] === 'share' ? d[3] : d[2]; }
+
+  /* ---------- the pie (radius 100, the middle at 0,0) ---------- */
+  function pt(a, r) { a = a * Math.PI / 180; return [Math.cos(a) * r, Math.sin(a) * r]; }
+  function sector(a0, a1, r) { var p = pt(a0, r), q = pt(a1, r), big = (a1 - a0) % 360 > 180 ? 1 : 0;
+    if (a1 - a0 >= 359.9) return 'M' + (-r) + ',0A' + r + ',' + r + ' 0 1 1 ' + r + ',0A' + r + ',' + r + ' 0 1 1 ' + (-r) + ',0Z';
+    return 'M0,0L' + p[0].toFixed(2) + ',' + p[1].toFixed(2) + 'A' + r + ',' + r + ' 0 ' + big + ' 1 ' + q[0].toFixed(2) + ',' + q[1].toFixed(2) + 'Z'; }
+  var DEFS = '<defs><radialGradient id="bkg" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f7dc9a"/><stop offset=".78" stop-color="#eec070"/>' +
+    '<stop offset=".9" stop-color="#d79443"/><stop offset="1" stop-color="#b9732c"/></radialGradient></defs>';
+  function pieSvg(id, parts, start) {   /* parts: null (whole) or n equal pieces */
+    var n = parts || 1, w = 360 / n, s = start || -90, g = '';
+    for (var i = 0; i < n; i++) g += '<path class="bk-pc" data-pc="' + i + '" d="' + sector(s + i * w, s + (i + 1) * w, PR) + '" fill="url(#bkg)"/>';
+    return '<svg class="bk-pie" id="' + id + '" viewBox="-115 -115 230 230" role="img" aria-label="A round pie' + (parts ? ' cut in ' + parts + ' equal pieces' : '') + '">' + DEFS +
+      (PIC.top ? '<image href="' + PIC.top + '" x="-100" y="-100" width="200" height="200"/>' : '') + '<g class="bk-pcs">' + g + '</g><g class="bk-cuts"></g><line class="bk-knife" x1="0" y1="0" x2="0" y2="0"/></svg>';
+  }
+  function lift(path, on, mid) { var p = pt(mid, on ? 14 : 0); path.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)'; path.classList.toggle('up', !!on); }
+
+  /* CUT: he drags the knife. A drag through the middle is one cut edge to edge (2 cuts from the middle); a drag that starts (or ends)
+     in the middle is one cut from the middle to the edge; a drag that misses the middle is a cut off to the side (the pieces cannot be equal). */
+  function cutOrder() {
+    var n = cur.d[1], w = $('#work');
+    w.innerHTML = pieSvg('pie') + '<p class="bk-hint">' + (n === 3 ? 'Drag the knife from the middle to the edge.' : 'Drag the knife across the pie.') + '</p>';
+    var svg = $('#pie'), knife = svg.querySelector('.bk-knife'), cuts = [], p0 = null;
+    cur.cuts = cuts;
+    function at(e) { var r = svg.getBoundingClientRect(), k = 230 / Math.min(r.width, r.height); return [(e.clientX - r.left - r.width / 2) * k, (e.clientY - r.top - r.height / 2) * k]; }   /* the drawing sits in the middle of its box */
+    svg.addEventListener('pointerdown', function (e) { if (busy) return; e.preventDefault(); p0 = at(e); try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+      knife.setAttribute('x1', p0[0]); knife.setAttribute('y1', p0[1]); knife.setAttribute('x2', p0[0]); knife.setAttribute('y2', p0[1]); knife.classList.add('on'); });
+    svg.addEventListener('pointermove', function (e) { if (!p0) return; var p = at(e); knife.setAttribute('x2', p[0]); knife.setAttribute('y2', p[1]); });
+    svg.addEventListener('pointerup', function (e) { if (!p0) return; var a = p0, b = at(e); p0 = null; knife.classList.remove('on'); cut(a, b); });
+    svg.addEventListener('pointercancel', function () { p0 = null; knife.classList.remove('on'); });
+    function cut(a, b) {
+      var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy); if (len < 35 || busy) return;
+      var da = Math.hypot(a[0], a[1]), db = Math.hypot(b[0], b[1]), MID = 24;
+      var t = -(a[0] * dx + a[1] * dy) / (len * len), off = Math.abs(a[0] * dy - a[1] * dx) / len;   /* where the line passes the middle, and how far from it */
+      snd('game-sfx-carve', 0.5);
+      if (da < MID && db > 55) add(ang(b));
+      else if (db < MID && da > 55) add(ang(a));
+      else if (off < MID && t > 0.15 && t < 0.85) { var g = ang(b); add(g); add(g + 180); }
+      else { chord(a, b); return judgeCut(true); }
+      if (cuts.length >= n) judgeCut(false);
+    }
+    function ang(p) { return Math.atan2(p[1], p[0]) * 180 / Math.PI; }
+    function add(g) { cuts.push(((g % 360) + 360) % 360); var e = pt(g, PR + 3), L = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      L.setAttribute('x1', 0); L.setAttribute('y1', 0); L.setAttribute('x2', e[0].toFixed(1)); L.setAttribute('y2', e[1].toFixed(1)); svg.querySelector('.bk-cuts').appendChild(L); }
+    function chord(a, b) {   /* the line he drew, out to the edge of the pie */
+      var dx = b[0] - a[0], dy = b[1] - a[1], A = dx * dx + dy * dy, Bq = 2 * (a[0] * dx + a[1] * dy), C = a[0] * a[0] + a[1] * a[1] - PR * PR, D = Bq * Bq - 4 * A * C;
+      if (D <= 0) return; var t1 = (-Bq - Math.sqrt(D)) / (2 * A), t2 = (-Bq + Math.sqrt(D)) / (2 * A), L = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      L.setAttribute('x1', a[0] + dx * t1); L.setAttribute('y1', a[1] + dy * t1); L.setAttribute('x2', a[0] + dx * t2); L.setAttribute('y2', a[1] + dy * t2); L.setAttribute('class', 'off');
+      svg.querySelector('.bk-cuts').appendChild(L); }
+    function judgeCut(off) {
+      busy = true; var v = B.judge(R.lv, cur.i, { cuts: cuts.slice(), off: off });
+      if (v.ok) {   /* the pieces come apart, each exactly fair */
+        var s = cuts.slice().sort(function (p, q) { return p - q; })[0], g = svg.querySelector('.bk-pcs'), wdg = 360 / n, h = '';
+        for (var i = 0; i < n; i++) h += '<path class="bk-pc" d="' + sector(s + i * wdg, s + (i + 1) * wdg, PR) + '" fill="url(#bkg)" style="transform:translate(' + pt(s + (i + 0.5) * wdg, 7).join('px,') + 'px)"/>';
+        g.innerHTML = h; svg.querySelector('.bk-cuts').innerHTML = ''; svg.classList.add('cut');
+        return right(svg, v);
+      }
+      return wrong(svg, v, off ? 'That cut missed the middle. Not fair!' : 'The pieces are not the same size!');
+    }
+  }
+  /* BOX: the pie is cut; he lifts pieces into the box and sends it */
+  function boxOrder() {
+    var n = cur.d[1], w = $('#work'), up = {};
+    w.innerHTML = pieSvg('pie', n) + '<div class="bk-boxbar"><div class="bk-crate" id="crate"><b id="inbox">0</b> in the box</div><button class="bk-gold" id="send">Send the box</button></div>';
+    var svg = $('#pie'), wdg = 360 / n;
+    [].forEach.call(svg.querySelectorAll('.bk-pc'), function (p) { var i = +p.dataset.pc; p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', 'Piece ' + (i + 1));
+      p.onclick = function () { if (busy) return; up[i] = !up[i]; lift(p, up[i], -90 + (i + 0.5) * wdg); snd(up[i] ? 'sfx-card-place-1' : 'sfx-drop-1', 0.4);
+        $('#inbox').textContent = Object.keys(up).filter(function (k) { return up[k]; }).length; }; });
+    $('#send').onclick = function () { if (busy) return; busy = true; var k = Object.keys(up).filter(function (x) { return up[x]; }).length, v = B.judge(R.lv, cur.i, k);
+      if (v.ok) { snd('sfx-box-open', 0.5); return right(svg, v); }
+      wrong(svg, v, k ? 'That is not what the order says.' : 'The box is empty!'); };
+  }
+  /* BIG: two pies the same size, cut in different numbers of pieces; he hands over a piece from one */
+  function bigOrder() {
+    var ab = shuf(cur.d[1]), w = $('#work');
+    w.innerHTML = '<div class="bk-two">' + ab.map(function (n, j) { return '<div class="bk-half">' + pieSvg('pie' + j, n) + '</div>'; }).join('') + '</div><p class="bk-hint">Tap a piece to hand it over.</p>';
+    ab.forEach(function (n, j) { var svg = $('#pie' + j);
+      [].forEach.call(svg.querySelectorAll('.bk-pc'), function (p) { p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', 'A piece of the pie cut in ' + n);
+        p.onclick = function () { if (busy) return; busy = true; lift(p, true, -90 + (+p.dataset.pc + 0.5) * 360 / n); var v = B.judge(R.lv, cur.i, n);
+          if (v.ok) right(p, v); else wrong(svg, v, 'That piece is the smaller one!'); }; }); });
+  }
+  /* SHARE: rolls on the tray; he taps a plate to put the next roll on it (Start over puts them all back on the tray) */
+  function shareOrder() {
+    var N = cur.d[1], P = cur.d[2], w = $('#work'), on = []; for (var i = 0; i < P; i++) on.push(0);
+    w.innerHTML = '<div class="bk-tray" id="tray"></div><div class="bk-plates">' + on.map(function (x, j) { return '<button class="bk-plate" data-p="' + j + '" aria-label="Plate ' + (j + 1) + '"><span class="bk-rolls"></span></button>'; }).join('') + '</div>' +
+      '<p class="bk-hint">Tap a plate to put a roll on it.</p><button class="bk-plain bk-redo" id="redo">Start over</button>';
+    function draw() { var left = N - on.reduce(function (a, b) { return a + b; }, 0);
+      $('#tray').innerHTML = Array.apply(null, Array(left)).map(function () { return '<i class="bk-roll" style="background-image:url(' + PIC.bun + ')"></i>'; }).join('') || '<span>The tray is empty.</span>';
+      [].forEach.call(document.querySelectorAll('.bk-plate'), function (b) { var j = +b.dataset.p; b.querySelector('.bk-rolls').innerHTML = Array.apply(null, Array(on[j])).map(function () { return '<i class="bk-roll" style="background-image:url(' + PIC.bun + ')"></i>'; }).join(''); });
+      return left; }
+    [].forEach.call(document.querySelectorAll('.bk-plate'), function (b) { b.onclick = function (e) { if (busy) return; var j = +b.dataset.p, left = N - on.reduce(function (a, c) { return a + c; }, 0);
+      if (!left) return; on[j]++; snd('sfx-card-place-1', 0.4);
+      if (!draw()) { busy = true; var v = B.judge(R.lv, cur.i, on.slice()); setTimeout(function () { if (v.ok) right($('.bk-plates'), v); else wrong($('.bk-plates'), v, 'The plates are not the same!'); }, 350); } }; });
+    $('#redo').onclick = function () { if (busy) return; for (var j = 0; j < P; j++) on[j] = 0; snd('sfx-drop-1', 0.35); draw(); };   /* every roll back on the tray */
+    cur.plates = on; draw();
+  }
+
+  /* ---------- right and wrong ---------- */
+  function right(el, v) {
+    S.right(el); snd('game-sfx-crystal', 0.55);
+    if (!cur.missed) R.firsts++;
+    R.done++; hud(); shelf();
+    say(cur.missed ? TZVI.again : TZVI.right[R.done % TZVI.right.length], 'happy');
+    var wait = 1300;
+    if (cur.missed) { S.banner('<b>Yes!</b> ' + v.why); wait = 2400; }
+    else if (S.streak && S.streak % 3 === 0) { S.banner('<b>' + S.streak + ' in a row!</b> The line is moving fast.'); snd('sfx-streak-3', 0.5); }
+    setTimeout(function () { var w = $('#work'); if (w) w.classList.add('bk-out'); snd('sfx-bell-1', 0.35); }, wait - 500);
+    setTimeout(function () { next(false); }, wait);
+  }
+  function wrong(el, v, line) {
+    cur.missed = true; S.wrong(el); hud(); R.crumbs++; shelf();
+    say(TZVI.wrong[R.k % TZVI.wrong.length], 'sad'); snd('game-sfx-soft-miss', 0.5);
+    var w = $('#work'); if (w) { w.classList.remove('bk-shake'); void w.offsetWidth; w.classList.add('bk-shake'); }
+    setTimeout(function () {
+      var go = function () { if (w) w.classList.add('bk-crumbs'); snd('sfx-drop-1', 0.4); setTimeout(function () { next(true); }, 450); };
+      if (K) K.miss({ line: line, at: innerWidth < 760 ? 'top' : undefined, howTo: function (h) { how(h, v); }, onGo: go });
+      else go();
+    }, 700);
+  }
+  function how(h, v) {
+    var st = v.how || [], d = document.createElement('div'); d.className = 'bk-why';
+    d.innerHTML = '<div><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="bk-q">' + esc(cur.say) + '</p><button class="bk-gold">Got it</button></div>';
+    document.body.appendChild(d); S.speak(st.join(' '));
+    d.querySelector('button').onclick = function () { d.remove(); hush(); if (h) h.close(false); };
+  }
+
+  /* ---------- the end: Shabbos comes in, stars, back to the lesson ---------- */
+  function end() {
+    var stars = R.firsts >= RUN ? 3 : R.firsts >= RUN - 2 ? 2 : 1;
+    if ((STARS[R.lv] || 0) < stars) { STARS[R.lv] = stars; try { localStorage.setItem('bk-stars', JSON.stringify(STARS)); } catch (e) {} }
+    if (K) K.music.play(null);
+    var card = function () {
+      snd('game-jingle-summit', 0.6);
+      var l = R.l, nx = B.levels[l.n + 1];
+      $('#ui').innerHTML = '<div class="bk-end" style="background-image:url(' + PIC.table + ')"><div class="bk-end-in"><h1>' + (stars === 3 ? 'Every order was fair!' : 'All the orders went out!') + '</h1>' + S.finish(stars) +
+        '<p class="bk-sub">' + R.firsts + ' of ' + RUN + ' orders right the first time.</p>' +
+        (FROM ? '<button class="bk-gold" id="back">Back to the lesson</button>' :
+          (nx ? '<button class="bk-gold" id="nx">Next: ' + esc(nx.name) + '</button>' : '') + '<button class="bk-plain" id="street">The bakery</button><button class="bk-plain" id="redo">Play this morning again</button>') + '</div></div>';
+      if (FROM) $('#back').onclick = function () { hush(); window.parent.postMessage('half-done', location.origin); };
+      else { if (nx) $('#nx').onclick = function () { start(nx.id); }; $('#street').onclick = map; $('#redo').onclick = function () { start(R.lv); }; }
+    };
+    if (K) K.payoff({ bg: PIC.table, alt: 'A braided challah on a silver tray on the Shabbos table', line: stars === 3 ? 'Every family has fair pieces. Good Shabbos!' : 'The orders are out. Good Shabbos!', stars: stars, go: 'Next', onDone: card });
+    else card();
+  }
+
+  window.__bake = { B: B, PIC: PIC, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, crumbs: R && R.crumbs,
+    cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
+  /* the handoff: a 2.0 lesson opens its level by itself (?lv=<id> or ?skill=<code>) */
+  var want = Q.get('lv') || '', sk = Q.get('skill') || '';
+  var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;
+  if (lv) { title(B.by[lv].name + ': make every order fair.'); $('#go').onclick = function () { if (!seen && K) story(function () { start(lv); }); else start(lv); }; }
+  else { title(); $('#go').onclick = function () { if (!seen && K) story(map); else map(); }; }
+})();
