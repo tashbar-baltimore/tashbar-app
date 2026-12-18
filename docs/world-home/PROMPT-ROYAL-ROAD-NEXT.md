@@ -190,3 +190,4 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
 - Lane 3:
 - Lane 4:
 - Lane 5:
+- Lane 6: branch `claude/optimistic-cori-uznqdl` (claim `claude/royal-claim-lane6`). Log, preview page and HANDOFF: `docs/world-home/LOOK-LOG.md`. Tool: `node tools/royal-look.js`.
