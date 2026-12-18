@@ -307,8 +307,15 @@ function courseLineReads(C, l, G, lines){
 const shelfOf = (reads, S) => BOOKS.map(b=>{ const ok=b.L.filter(reads); return {b, lines:ok, open: ok.length>=Math.min(MIN_LINES,b.L.length) && ok.length*3>=b.L.length*2, done:S[b.id]||null}; });
 // the shelf of a boy on course lesson `at` (lessons before it done)
 function shelfAt(C, at, S){ const G=C.knownAfter(Math.max(0, at-1)), lines=courseLines(C, at); return shelfOf(l=>courseLineReads(C,l,G,lines), S||{}); }
+// on the course the shelf stands in the order the books open, numbered 1, 2, 3 ... that way (SPINE 2026-12-18: at lesson 49 book 4 was
+// locked between open books 3 and 5), worked out once a page (about 0.1 s); ties keep the old order
+let ORDER = null;
+function courseOrder(C){ if (ORDER && ORDER.C===C) return ORDER.at; const at = {};
+  for (let k=1; k<=C.SEQ.length; k++) shelfAt(C, k).forEach(x=>{ if (x.open && at[x.b.id]==null) at[x.b.id]=k; });
+  ORDER = {C, at}; return at; }
 function shelf(K){ const C=root.KriahCourse, S=K.S.books||{};
-  if (C && C.knownAfter && K.S && K.S.course) return shelfAt(C, C.at(K.S), S);
+  if (C && C.knownAfter && K.S && K.S.course){ const at = courseOrder(C), w = id => at[id]==null ? 1e9 : at[id];
+    return shelfAt(C, C.at(K.S), S).sort((x,y)=>w(x.b.id)-w(y.b.id) || x.b.n-y.b.n).map((x,i)=>Object.assign(x, {n:i+1})); }
   const k=known(K); return shelfOf(l=>canRead(l,k), S); }
 // the gold button: the first open book he has not yet read with no slip
 const nextBook = xs => xs.find(x=>x.open && !(x.done && x.done.best===3)) || xs.find(x=>x.open) || null;
@@ -317,7 +324,7 @@ const nextBook = xs => xs.find(x=>x.open && !(x.done && x.done.best===3)) || xs.
 function open(ctx){ // ctx: {app, K, name, esc, save, today, play, mixed, back}
   const {app,K,esc}=ctx, xs=shelf(K), nx=nextBook(xs);
   const cover=x=>`<button class="book ${x.open?'open':'locked'}${nx&&x.b.id===nx.b.id?' next':''}" data-book="${x.b.id}" ${x.open?'':'aria-disabled="true"'}>
-     <span class="bcover" dir="rtl">${esc(x.b.cover)}</span><span class="bname">${x.b.n}. ${esc(x.b.name)}</span>
+     <span class="bcover" dir="rtl">${esc(x.b.cover)}</span><span class="bname">${x.n||x.b.n}. ${esc(x.b.name)}</span>
      <small>${x.open?(x.done?'&#9733;'.repeat(x.done.best)+' read '+x.done.reads+(x.done.reads===1?' time':' times'):'Ready'):'&#128274; Not yet'}</small></button>`;
   app.innerHTML=`<section class="panel library"><h2>The library</h2>
    <p class="muted">Little books ${ctx.name()} can really read. A book opens when his lessons have taught every letter, nekudah and kind of word in it.</p>
