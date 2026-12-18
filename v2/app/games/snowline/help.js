@@ -96,7 +96,7 @@
     if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
     if (k === 'find') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* the miss card's heading already says 'nest has s, not sh.' */
     if (k === 'fit') { var pre = d[1].split('_'), wd = pre[0] ? a : String(a).charAt(0).toUpperCase() + String(a).slice(1); return '<div>' + esc(pre[0]) + '<b>' + esc(wd) + '</b>' + esc(pre[1] || '') + '</div>'; }   /* the right word marked; a capital when it starts the sentence */
-    if (k === 'rhyme') { const m = /[aeiou]+[^aeiouy]*$/.exec(a), r = m && d[1].slice(-m[0].length) === m[0] ? m[0] : ''; return '<div><b>' + esc(d[1]) + '</b> and <b>' + esc(a) + '</b> end the same' + (r ? ': <b>' + esc(r) + '</b>' : '') + '.</div>'; }
+    if (k === 'rhyme') { var m = /[aeiou][^aeiouy]+e$/.exec(a) || /[aeiou]+[^aeiouy]*$/.exec(a), r = m && d[1].slice(-m[0].length) === m[0] ? m[0] : ''; return '<div><b>' + esc(d[1]) + '</b> and <b>' + esc(a) + '</b> end the same' + (r ? ': <b>' + esc(r) + '</b>' : '') + '.</div>'; }
     return '';
   }
   function missSay(it, a) {
