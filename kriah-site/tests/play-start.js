@@ -18,7 +18,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     const snap = async n => shots && p.screenshot({path:path.join(shots, vp.width+(reads?'-reads-':'-new-')+n+'.png')});
     await p.goto(url); await KK.start(p, 'parent');
     await p.waitForSelector('#bn'); await p.fill('#bn', 'Shmuli'); await p.click(`[data-grade="${reads?'3':'K'}"]`); await p.click('#addb');
-    await p.waitForSelector('#micon, #mict:not([hidden])'); if (await p.$('#micon:not([hidden])')) await p.click('#micon'); await p.waitForSelector('#mict:not([hidden])', {timeout:15000}); ok(/sounds like "ah"/.test(await p.textContent('#mict')), vp.width+': the microphone card tells the grown-up what אַ sounds like');
+    await p.waitForSelector('#micon, #mict:not([hidden])'); if (await p.$('#micon:not([hidden])')) await p.click('#micon'); await p.waitForSelector('#mict:not([hidden])', {timeout:15000}); ok(/"ah!"/.test(await p.textContent('#mict')), vp.width+': the microphone card shows the sound to say ("ah!", no untaught Hebrew: PICTURES-TRUE ae72911)');
     await p.waitForSelector('#micgo:not([hidden]):not([disabled])', {timeout:15000}); await p.click('#micgo'); await p.waitForSelector('[data-start]'); await snap('1-where');
     ok(/Where does Shmuli start\?/.test(await p.textContent('.joincard h2')) && (await p.$$('[data-start]')).length===2 && (await p.$$('.joincard .gold')).length===0, vp.width+': "Where does Shmuli start?" with two plain choices, no second gold button');
     if(!reads){

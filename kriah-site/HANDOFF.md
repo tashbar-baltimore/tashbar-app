@@ -59,6 +59,7 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
   first hole, or past a lone hole (4+ later items, 80% right) with a repair of it on day one (`placeApply(S, start, day, fix)`).
   `placeLine()` is the grown-up's one sentence; placeEnd offers "Start earlier" and the first lesson. Proof: sim-system 5b (19 boys).
 - Next: a REVIEW eye on the lone-hole rule; FOR WEEK: a placed boy with a fix in play-week.
+- FOR PLACE (STRUCTURE 03:35 UTC): play-local fails 'the map shows where he is ... Slipping now: Beis' at c1f6a69 with or without the split (since c4ceb7b/a9d84c7?); please make the test or the card right.
 
 ### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
 - Done (44e7c1b+): I do dark ink, 0.2 s join; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights in a band above the card
