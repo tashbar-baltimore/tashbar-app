@@ -73,9 +73,9 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 ### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, DONE 2026-12-18 02:50 UTC)
 - Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
   picture is now `abp-nek-kometz-alef` (Mem changed to Alef, `tools/nek-alef.py`); washed-out letters keep dagesh / Shin-Sin dot.
-- Guard: `tests/picture-hebrew.js` (the Hebrew in every picture, by file name) + check-items: an unlisted picture or a memory
-  picture with untaught Hebrew fails. A NEW PICTURE: look at it, add its row. `tools/site-art.js` exports `used` (ROOMS-ART's file).
-- Waits on: order `orders/KRIAH-NEK-2.md` written, NOT sent (no image-account address here): FOR ROOMS-ART to send. Nothing else left.
+- Guard: `tests/picture-hebrew.js` (Hebrew in every picture, by file name) + check-items. A NEW PICTURE: look at it, add its row.
+- 03:00: the sign-up mic test showed אַ (Pasach) to a boy who knows nothing yet: now "ah!" (app.js, FOR STRUCTURE); look-alike nekudah
+  card guarded (Mem taught first). Waits on: `orders/KRIAH-NEK-2.md` to be SENT (FOR ROOMS-ART). Nothing else left.
 
 ### WEEK (session_01AAtYynoJjwKceXgeYE3qjp, 2026-12-18)
 - Done: `tests/play-week.js` (3 boys x 7 days at 390, clock set per day, saved on the device; story to OUT/week.md); Moshe's week green.

@@ -135,5 +135,8 @@ catch(e){ bad++; console.log(String(e.stdout||'').trim() || 'FAIL ITEMS-SPELLED.
   // the plain letter a picture washes out to keeps its dagesh or its Shin/Sin dot (a learned Beis must never look like Veis)
   ['בּ','כּ','פּ','תּ','שׁ','שׂ'].forEach(c=>{ const g = (PG.letters[c].svg.match(/<g class="glyph ghost">.*?<\/g>/)||[''])[0];
     if(!/<circle /.test(g)) fail('pegs.js', c, '', 'its picture washes out to the letter without its dot'); });
+  // the look-alike nekudos card (quest.js twins) draws each nekudah under a Mem (Shuruk in a Vov): that letter must be taught by then
+  C.SEQ.forEach((sq,i)=>{ if(!sq.n) return; (C.lesson(i,null,20000).meet||[]).forEach(m=>{ if(!m.twins || !m.twins.length || !C.NEK[m.t]) return;
+    m.twins[0].slice(0,2).forEach(x=>{ const on = x==='shuruk' ? 'ו' : 'מ'; if(C.teachOf(C.sid(on)) > i) fail(sq.id, 'twins', '', 'the look-alike card draws '+x+' on '+on+', taught after lesson '+i); }); }); });
   if(!bad) console.log('ok   pictures: '+used.length+' the site uses, each with its Hebrew written down; '+n+' memory pictures show only what is taught by their lesson'); }
 if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   chumash lists (ahead of the land): '+Object.keys(CH).length+' lessons'); console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean; bank: '+Object.keys(BANK).length+' skills, '+Object.values(BANK).flat().length+' items');
