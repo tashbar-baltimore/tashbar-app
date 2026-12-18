@@ -17,7 +17,7 @@ Lane 2's files: `royal/gate.js`, `gate.json`, `royal/garden.js`, `royal/life.js`
    - A door he cannot use today (a boy in class) stays a closed, quiet door. Staff and parents keep their wing.
    - Phone: he swipes along the front one door at a time, starting at My Learning.
    - The keypad is gold coins on the sign-in painting.
-6. **Picture order 13** written (`PICTURE-ORDER-13.md`: a deep emerald lawn, a marble-and-gold forecourt, a painted dove). Not sent yet (HOS QUESTION below).
+6. **Picture order 13** written (`PICTURE-ORDER-13.md`: a deep emerald lawn, a marble-and-gold forecourt, a painted dove). SENT 2026-12-18 by email to the image account; waiting for the pictures in the Tashbar Art Inbox.
 7. **Kriyah Kingdom art** looked at (branch `claude/lucid-gates-yf8of1`): whole scenes, not ground that repeats, so for the palace they are the style reference of order 13; they suit Lane 3's learning garden and Lane 4's castle.
 
 Not done, and why:
@@ -28,7 +28,7 @@ Not done, and why:
 ## Waits on
 - **Order 13** reaching the Art Inbox (issue #1489): the code stand-ins (lawn tint, drawn doves) stay until then.
 
-HOS QUESTION: picture order 13 (lawn, door forecourt, doves) is written in `docs/world-home/PICTURE-ORDER-13.md`; may it be emailed to the image account from the 2.0 mailbox, or will you forward it?
+Picture order 13 waits on the image account (sent 2026-12-18 ~06:10 UTC). Next lane-2 step when it arrives: check each against the order, bring into `art/`, lawn into `garden.js` (repeat ~18), forecourt in front of the four side doors, doves into `life.js`.
 
 ## The exact next step
 Done: looked at the boy and the boy in class at both sizes (normal, "reduce motion", no 3D): no page errors, first screen about 0.9–1.1 MB. Merged into `claude/royal-road` (060bc385). Look page above.

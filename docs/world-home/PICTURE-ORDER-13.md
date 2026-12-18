@@ -1,6 +1,6 @@
 # The Royal Road: picture order 13, the gardens and the doves (Lane 2, 2026-12-18)
 
-Status: **WRITTEN, NOT YET SENT.** The HoS image account's address is not in this repository (it is public), and this session does not have it. HOS QUESTION: may this order be emailed to the image account from the 2.0 mailbox, or will you forward it?
+Status: **SENT 2026-12-18** by email to the image account (khaver.meir@gmail.com), with `kk-garden-open` and `kk-courtyard` attached as the style reference. Pictures come back to the Tashbar Art Inbox (about every hour).
 
 Asked for (HoS 2026-12-18): "the learning should be gardens"; the lawns "look cheap" (audit 8); "a living palace ... 100%" (audit 7: doves cross the sky).
 
