@@ -214,3 +214,4 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 - Lessons g3-22, g3-23, g3-26, g3-27, g3-29, g3-49. Rules in each line's head comment. VB3: the find op's levers follow the sentence order, so the bank test wants the right word on each side about half the time: 10 cars use the subject as the other lever.
 - IR3 for g3-49: T4 had also GRAM.L03.35 (a new lesson from 3L2 today), but T4 uses brought and thought, which g3-49 does not teach; so g3-49 got its own line and T4 lost that also (program.json too).
 - Review SW-11 asked. Next step after it: g3-25 (combining sentences), g3-32, g3-33, g3-36, g3-37 (read each lesson's head first); after Coming soon, ZOOM-AND-TRICKS.
+- 09:38 UTC: SW-11 PASS (3L2, 0 wrong in 120 cars). Its note fixed: IR3 cars now use names, no I, we, me, us or his (g3-49 keeps pronouns for Lesson 51). Bank ok; 390 IR3 ok. Next step: batch 9: g3-25, g3-32, g3-33, g3-36, g3-37 (read each lesson's head first).

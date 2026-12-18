@@ -1441,10 +1441,10 @@ var SW_NEW = {
   ],
   IR3: [   /* GRAM.L03.35 irregular past verbs (grammar/g3-49): only its ten verbs (went, saw, ate, came, sat, ran, gave, took, made, wrote); every car has a past cue (Yesterday, Last night); the wrong lever is the -ed form or the present, never gone, eaten, seen, taken, given, written. */
     ["Yesterday Eli _ to the park.", "went", "Go changes in the past: went.", "goed"],
-    ["Last night we _ to Zeidy.", "went", "Last night is the past. Go changes: went.", "go"],
+    ["Last night the boys _ to Zeidy.", "went", "Last night is the past. Go changes: went.", "go"],
     ["Yesterday Dov _ a rainbow.", "saw", "See changes in the past: saw.", "seed"],
-    ["Last night I _ the moon.", "saw", "Last night is the past. See changes: saw.", "see"],
-    ["Yesterday we _ soup.", "ate", "Eat changes in the past: ate.", "eated"],
+    ["Last night Avi _ the moon.", "saw", "Last night is the past. See changes: saw.", "see"],
+    ["Yesterday Chaim _ soup.", "ate", "Eat changes in the past: ate.", "eated"],
     ["Last night Eli _ an apple.", "ate", "Last night is the past. Eat changes: ate.", "eats"],
     ["Yesterday Zeidy _ to visit.", "came", "Come changes in the past: came.", "comed"],
     ["Last night the boys _ home late.", "came", "Last night is the past. Come changes: came.", "come"],
@@ -1452,14 +1452,14 @@ var SW_NEW = {
     ["Last night Abba _ by the fire.", "sat", "Last night is the past. Sit changes: sat.", "sits"],
     ["Yesterday Shmuli _ fast.", "ran", "Run changes in the past: ran.", "runned"],
     ["Last night the dog _ away.", "ran", "Last night is the past. Run changes: ran.", "runs"],
-    ["Yesterday Ima _ me a hug.", "gave", "Give changes in the past: gave.", "gived"],
-    ["Last night Zeidy _ us a treat.", "gave", "Last night is the past. Give changes: gave.", "gives"],
+    ["Yesterday Abba _ Eli a hug.", "gave", "Give changes in the past: gave.", "gived"],
+    ["Last night Zeidy _ the boys a treat.", "gave", "Last night is the past. Give changes: gave.", "gives"],
     ["Yesterday Dov _ the bus.", "took", "Take changes in the past: took.", "taked"],
     ["Last night Eli _ a bath.", "took", "Last night is the past. Take changes: took.", "takes"],
-    ["Yesterday we _ a cake.", "made", "Make changes in the past: made.", "maked"],
+    ["Yesterday Shmuli _ a cake.", "made", "Make changes in the past: made.", "maked"],
     ["Last night Abba _ soup.", "made", "Last night is the past. Make changes: made.", "makes"],
     ["Yesterday Avi _ a letter.", "wrote", "Write changes in the past: wrote.", "writed"],
-    ["Last night I _ my name.", "wrote", "Last night is the past. Write changes: wrote.", "write"]
+    ["Last night Eli _ a note.", "wrote", "Last night is the past. Write changes: wrote.", "write"]
   ],
   PL5: [   /* GRAM.L05.12 singular and plural nouns (grammar/g5-15): the lesson's spelling rules, its own kinds of words, new sentences (PL4 is Level 4). -ves only for the lesson's five f-words (leaf, loaf, shelf, half, knife); no roof, chief, scarf, hoof; no -o words; no fish, sheep, deer. A vowel + y (tray, donkey) goes to -s, so the last letter never decides alone. 5 cars a track. */
     ['A *gull* flew over the dock.', '-s', 'gull: most nouns just add -s. gulls.'],
