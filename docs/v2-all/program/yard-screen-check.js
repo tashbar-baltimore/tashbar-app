@@ -3,7 +3,7 @@
 const fs=require('fs');const R=require('path').join(__dirname,'../../../v2/app/games/yard/');const win={};
 new Function('window',fs.readFileSync(R+'bank.js','utf8'))(win);
 try{new Function('window','document',fs.readFileSync(R+'help.js','utf8'))(win,{});}catch(e){console.log('help load',e.message)}
-const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6,Q7,Q8,Q9,X1,V1,V2,V3,V4,M1,M2,M3,M4,M5,M6,N1,V5,V6').split(',');
+const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6,Q7,Q8,Q9,X1,V1,V2,V3,V4,M1,M2,M3,M4,M5,M6,N1,V5,V6,X2,X3,Z1,M7,G1').split(',');
 
 // The Big Numbers (M1-M6), each worked from the card a second way: words read back, digits by string, column sums by hand
 const W1={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -22,12 +22,26 @@ function mcheck(id,t,html,it){
   return (look>=5?colAdd(keep||'0','1'):keep)+'0'.repeat(p);}
  const m=t.match(/^([\d,]+) ([+−]) ([\d,]+) =/);if(!m)return 'BADREAD';const a=m[1].replace(/,/g,''),b=m[3].replace(/,/g,'');
  if(id==='M5'&&m[2]==='+')return colAdd(a,b);if(id==='M6'&&m[2]==='−')return colSub(a,b);return 'BADREAD';}
+
+// X2, X3, Z1, M7, G1: from the card a second way (the expression evaluated by JS, n found by trying, zeros moved as text, GCF/LCM by search)
+const EV=x=>Function('return ('+x.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\[/g,'(').replace(/\]/g,')')+')')();
+function check5(id,t,html){t=t.replace(/\{in\}/g,' ').replace(/\s+/g,' ').trim();
+ if(id==='X2'){let m=t.match(/(twice|three times|four times) the sum of (\d+) and (\d+)/);if(m)return String({twice:2,'three times':3,'four times':4}[m[1]]*(+m[2]+ +m[3]));
+  m=t.match(/(\d+) less than the product of (\d+) and (\d+)/);if(m)return String(m[2]*m[3]-m[1]);
+  m=t.match(/Order 2: (.*?) =/);return m?String(EV(m[1])):'BADREAD';}
+ if(id==='X3'){const m=t.match(/^(.*?) =/);return m?String(EV(m[1])):'BADREAD';}
+ if(id==='Z1'){const m=t.match(/Find n\. (.*?) = (\d+)/);if(!m)return 'BADREAD';for(let n=0;n<100000;n++){if(Math.abs(EV(m[1].replace('n',String(n)))-m[2])<1e-9)return String(n);}return 'NONE';}
+ if(id==='M7'){let m=t.match(/digits: (.*)$/);if(m){let tot=0;for(const part of m[1].split(', ')){const q=part.match(/^(.*?)(?: (billion|million|thousand))?$/);tot+=fromWords(q[1])*({billion:1e9,million:1e6,thousand:1e3}[q[2]]||1);}return String(tot);}
+  m=(html||'').replace(/<\/?b>/g,'').match(/([\d,]+) (×|÷) 10<sup>(\d)<\/sup>/);if(!m)return 'BADREAD';const v=m[1].replace(/,/g,''),p=+m[3];return m[2]==='×'?v+'0'.repeat(p):(v.endsWith('0'.repeat(p))?v.slice(0,v.length-p):'NOTWHOLE');}
+ if(id==='G1'){const m=t.match(/The (GCF|LCM) of (\d+) and (\d+)/);if(!m)return 'BADREAD';const a=+m[2],b=+m[3];if(m[1]==='GCF'){for(let g=Math.min(a,b);g>0;g--)if(a%g===0&&b%g===0)return String(g);}for(let l=Math.max(a,b);;l++)if(l%a===0&&l%b===0)return String(l);}
+}
 const num=s=>Number(String(s).replace(/,/g,''));let bad=0,n=0;const seen={};
 for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.item(id,i);const s=H.show(it);const t=(s.html||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();const say=s.say||'';
  const right=B.judge(id,i,'').right; n++;
  let mine=null; const rn=(v,u)=>Math.floor(v/u)*u+(v%u>=u/2?u:0);
  const mr=t.match(/^Round (\d+) to the nearest (ten|hundred)/); const me=t.match(/Round each to the nearest (ten|hundred)\s*\. (\d+) ([+−]) (\d+) ≈/);
- if(id==='N1'){const m=t.match(/^([\d,]+) × (\d+) =/);if(!m)mine='BADREAD';else{let acc='0';for(let k=0;k<+m[2];k++)acc=colAdd(acc,m[1].replace(/,/g,''));mine=acc;}}   /* N1: the product by adding it up, a second way */
+ if(/^(X2|X3|Z1|M7|G1)$/.test(id)){mine=check5(id,t,s.html);}
+ else if(id==='N1'){const m=t.match(/^([\d,]+) × (\d+) =/);if(!m)mine='BADREAD';else{let acc='0';for(let k=0;k<+m[2];k++)acc=colAdd(acc,m[1].replace(/,/g,''));mine=acc;}}   /* N1: the product by adding it up, a second way */
  else if(/^M[1-6]$/.test(id)){mine=mcheck(id,t,s.html,it);}
  else if(mr){const v=num(mr[1]),u=mr[2]==='ten'?10:100,rule=t.match(/(Ones|Tens) digit 5 or more\? Round up\./);   /* YARD-R: the rule is read from the card, and it must name the right digit */
   if(!rule||(rule[1]==='Ones')!==(u===10)){bad++;console.log('BAD no rule on the card',id,i,t)} const dg=u===10?v%10:Math.floor(v/10)%10;mine=String(Math.floor(v/u)*u+(dg>=5?u:0));}

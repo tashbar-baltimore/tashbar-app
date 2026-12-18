@@ -41,7 +41,7 @@ who: { kind: 'who', say: 'How do you spell "paragraph"? Who’s right?', show: '
  why: 'The root is graph: it ends in ph, and para has one r. <b>Paragraph</b>.', pay: 'Chaim kept the root!', hint: 'Spell the root graph with ph.' },
 we3: { w: 'periscope', hint: 'It is peri, then scope.' },
 par: { who: 'Yehuda', pic: '/pics/milky-way-night-sky.webp', alt: 'A dark night sky full of stars',
- text: 'Last night Zaidy set up his telescoap in the yard. We saw the moon up close. I called my friend on the telefone. He came over with his microscop. He showed me a biografy of a great rav. Then I wrote a paragraf about the night. Zaidy signed it with his autograf.',
+ text: 'Last night Zeidy set up his telescoap in the yard. We saw the moon up close. I called my friend on the telefone. He came over with his microscop. He showed me a biografy of a great rav. Then I wrote a paragraf about the night. Zeidy signed it with his autograf.',
  fix: [['telescoap', 'telescope'], ['telefone', 'telephone'], ['microscop', 'microscope'], ['biografy', 'biography'], ['paragraf', 'paragraph'], ['autograf', 'autograph']] },
 oops: { say: 'Avi spelled microscope as microskope. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
  wrote: 'A <b>microskope</b> makes tiny things look big.', opts: ['Microscope starts with mike.', 'The root is scope: spell it with a c.', 'Microscope ends in a p.'], right: 1, n: 'c',

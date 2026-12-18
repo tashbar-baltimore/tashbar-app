@@ -1682,7 +1682,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     judge: function (lv, i, pick) { var d = D(lv, i); if (!d) return { ok: false, right: null }; return { ok: String(pick) === String(d[1]), right: String(d[1]) }; },
     /* after an answer: the reason, and the sentence made whole (a two-word line: the word in its gap) */
     reveal: function (lv, i) { var l = BY[lv], d = D(lv, i); if (!d) return null; var why = reason(l, d); why = why.charAt(0).toUpperCase() + why.slice(1);   /* a reason is a sentence: it starts with a capital */
-      return { why: why, whole: PAIR[l.op] && l.op !== 'find' ? plain(d[0]).replace('_', d[1]) : '' }; },
+      return { why: why, whole: PAIR[l.op] && l.op !== 'find' ? plain(d[0]).replace('_', d[1]).replace(/\s*\([^()]*\)$/, '') : '' }; },   /* SW-8 review: the answer line without the ( ) note */
     howTo: function (lv) { var l = BY[lv]; if (!l) return null; var steps = STEPS_LV[lv] || STEPS[l.kind] || STEPS[l.op];
       var j = 0, d = l.items[j], ex = PAIR[l.op] ? plain(d[0]).replace('_', '___') + ' ' + reason(l, d) : plain(d[0]) + ' ' + reason(l, d) + ' So it goes on the ' + (NAME[d[1]] || d[1]) + ' track.';
       var exSent = PAIR[l.op] ? plain(d[0]).replace('_', '___') : plain(d[0]), exRest = ex.slice(exSent.length + 1);   /* SW-4 review: the sentence set apart from its reason */

@@ -20,7 +20,7 @@ module.exports = async function (browser) {
     if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) bad.push(l.id + ': no lesson page ' + l.lesson);
     if (l.items.length < 8) bad.push(l.id + ': ' + l.items.length + ' orders (want 8)');
     l.items.forEach((d, i) => { const t = l.id + '#' + i, J = x => B.judge(l.id, i, x).ok;
-      if (!d[d.length - 1] || !/[a-z]/.test(String(d[0] === 'cut' || d[0] === 'big' ? d[2] : d[3]))) bad.push(t + ': no ask or no why');
+      if (!d[d.length - 1] || !/[a-z]/.test(String(d[d.length - 2]))) bad.push(t + ': no ask or no why');
       if (d[0] === 'cut') { const k = d[1];
         [0, 17, 90, 133, 271].forEach(turn => { if (!J({ cuts: ring(k, turn) })) bad.push(t + ': fair cuts at ' + turn + ' judged wrong'); if (!J({ cuts: ring(k, turn).reverse() })) bad.push(t + ': fair cuts in another order judged wrong'); });
         if (J({ cuts: ring(k, 0), off: true })) bad.push(t + ': a cut off the middle judged right');
@@ -30,6 +30,13 @@ module.exports = async function (browser) {
       else if (d[0] === 'big') { if (d[1][0] === d[1][1]) bad.push(t + ': two pies cut the same'); d[1].forEach(x => { if (J(x) !== (x === Math.min.apply(null, d[1]))) bad.push(t + ': piece from the pie in ' + x + ' judged ' + J(x)); }); }
       else if (d[0] === 'line') { const a = d[2] / d[1]; if (!J(a) || !J(a + 0.3 / d[1]) || !J(a - 0.3 / d[1])) bad.push(t + ': a cut at ' + d[2] + '/' + d[1] + ' judged wrong');
         for (let m = 0; m <= d[1]; m++) if (m !== d[2] && J(m / d[1])) bad.push(t + ': the mark ' + m + '/' + d[1] + ' judged right'); if (d[2] > d[1] || d[2] < 1) bad.push(t + ': ' + d[2] + '/' + d[1] + ' is off the babka'); }
+      else if (d[0] === 'tray') { if (!J({ parts: d[1], lifted: d[2] })) bad.push(t + ': the right tray judged wrong');
+        for (let p = 1; p <= 12; p++) for (let q = 0; q <= p; q++) if ((p !== d[1] || q !== d[2]) && J({ parts: p, lifted: q })) bad.push(t + ': ' + q + ' of ' + p + ' judged right'); }
+      else if (d[0] === 'equal') { const want = d[2] * d[3] / d[1]; if (want !== Math.round(want) || d[1] === d[3]) bad.push(t + ': not a whole number of pieces, or the same tray');
+        for (let x = 0; x <= d[3]; x++) if (J(x) !== (x === want)) bad.push(t + ': ' + x + ' of ' + d[3] + ' judged ' + J(x)); }
+      else if (d[0] === 'wholes') { if (d[2] % d[1]) bad.push(t + ': ' + d[2] + '/' + d[1] + ' is not whole trays'); for (let x = 0; x <= 5; x++) if (J(x) !== (x * d[1] === d[2])) bad.push(t + ': ' + x + ' trays judged ' + J(x)); }
+      else if (d[0] === 'cmp') { const [p, q] = [d[1], d[2]]; if (p[0] * q[1] === q[0] * p[1]) bad.push(t + ': the two shares are equal'); if (p[0] !== q[0] && p[1] !== q[1]) bad.push(t + ': not the same top or the same bottom');
+        const big = p[0] / p[1] > q[0] / q[1] ? p : q, small = big === p ? q : p; if (!J(big) || J(small)) bad.push(t + ': the judge does not pick ' + big.join('/')); }
       else if (d[0] === 'share') { const N = d[1], P = d[2], fair = Array(P).fill(N / P);
         if (N % P) bad.push(t + ': ' + N + ' rolls cannot be shared fairly on ' + P);
         if (!J(fair)) bad.push(t + ': a fair share judged wrong');
@@ -72,6 +79,18 @@ module.exports = async function (browser) {
         const at = miss ? (d[2] < d[1] ? d[2] + 1 : d[2] - 1) / d[1] : d[2] / d[1];   /* he reads the marks: counts jumps from 0 */
         await pg.mouse.move(r.x + r.w * 0.5, r.y); await pg.mouse.down(); await pg.mouse.move(r.x + r.w * at, r.y, { steps: 5 }); await pg.mouse.up();
         return pg.click('#cutnow'); }
+      if (d[0] === 'tray') { const parts = miss ? d[1] + 1 : d[1];   /* he reads the bottom number, then the top */
+        for (let i = 1; i < parts; i++) await pg.click('#more');
+        const pcs = await pg.$$('#mybar .bk-tp'); for (let i = 0; i < Math.min(d[2], pcs.length); i++) await pcs[i].click(); return pg.click('#send'); }
+      if (d[0] === 'equal') { const sold = await pg.$$eval('#soldbar .bk-tp', x => [x.length, x.filter(e => e.classList.contains('sold')).length]), pcs = await pg.$$('#mybar .bk-tp');
+        let want = sold[1] * pcs.length / sold[0]; if (miss) want = want < pcs.length ? want + 1 : want - 1;   /* worked out from the two trays on the screen */
+        for (let i = 0; i < want; i++) await pcs[i].click(); return pg.click('#send'); }
+      if (d[0] === 'wholes') { const trays = await pg.$$('.bk-trayb'), per = await pg.$$eval('#tb0 .bk-tp', x => x.length);
+        let want = d[2] / per; if (miss) want = want + 1 <= trays.length ? want + 1 : want - 1;   /* the order's top over the pieces in a tray he sees */
+        for (let i = 0; i < want; i++) await trays[i].click(); return pg.click('#send'); }
+      if (d[0] === 'cmp') { const pans = await pg.$$eval('.bk-pan', ps => ps.map(p => { const t = p.querySelectorAll('.bk-tp'); return [[].filter.call(t, e => e.classList.contains('sold')).length, t.length]; }));
+        const more = pans[0][0] * pans[1][1] > pans[1][0] * pans[0][1] ? 0 : 1;   /* worked out from the shaded pieces on the screen */
+        return pg.click('.bk-pan[data-j="' + (miss ? 1 - more : more) + '"]'); }
       if (d[0] === 'share') { const plates = await pg.$$('.bk-plate'), N = await pg.$$eval('#tray .bk-roll', x => x.length);
         for (let i = 0; i < N; i++) await plates[miss ? 0 : i % plates.length].click(); }
     }
@@ -131,8 +150,7 @@ module.exports = async function (browser) {
   await play(1366, 768, true, 1, B.levels[1]);
   await play(390, 844, false, 1, B.levels[1]);
   await play(390, 844, false, 0, B.levels[0]);
-  await play(1366, 768, true, 2, B.levels[2]);
-  await play(390, 844, false, 1, B.levels[2]);
+  for (const id of ['B3E', 'B3', 'B3B', 'B3C', 'B3D']) { await play(1366, 768, true, 2, B.by[id]); await play(390, 844, false, 1, B.by[id]); }
   return out;
 };
 if (require.main === module) {
