@@ -27,7 +27,7 @@ const lines=[];
  await p.waitForTimeout(3000);   // the camera flies in
  const walk=await p.evaluate(()=>new Promise(res=>{ const t=[]; let last=performance.now(); const f=now=>{ t.push(now-last); last=now; if(t.reduce((a,b)=>a+b,0)<3000) requestAnimationFrame(f); else res(t.slice(3)); }; requestAnimationFrame(f); }));
  // 2. the golden door to the room
- t0=Date.now(); await p.click('.kkdoor[data-door=read]',{force:true}); await p.waitForSelector('.qgo.in',{timeout:60000}); const door=Date.now()-t0;
+ t0=Date.now(); await p.click('.kkdoor[data-door=read]',{force:true}); await p.waitForSelector('.kkfront.inroom .qstage',{timeout:60000}); const seen=Date.now()-t0; await p.waitForSelector('.qgo.in',{timeout:60000}); const door=Date.now()-t0;
  const inroom=await p.evaluate(()=>!!document.querySelector('.kkfront.inroom'));
  // 3. a lesson: frames recorded while the grown-up taps through 12 cards
  await p.evaluate(()=>{ window.__ft=[]; let last=performance.now(); const f=now=>{ window.__ft.push(now-last); last=now; if(!window.__ftStop) requestAnimationFrame(f); }; requestAnimationFrame(f); });
@@ -42,8 +42,8 @@ const lines=[];
  const stat=(t,name)=>{ const s=[...t].sort((a,b)=>a-b), q=k=>s[Math.min(s.length-1, Math.floor(s.length*k))]||0, long=t.filter(x=>x>50).length, jerk=t.filter(x=>x>100).length;
   const l=`${name}: ${t.length} frames, median ${q(.5).toFixed(0)} ms (${(1000/q(.5)).toFixed(0)} a second), 95% under ${q(.95).toFixed(0)} ms, worst ${s[s.length-1].toFixed(0)} ms; over 50 ms: ${long} (${(100*long/t.length).toFixed(0)}%), over 100 ms: ${jerk}`; lines.push(l); console.log('info '+l); return {long, jerk, n:t.length}; };
  lines.push(`CPU ${RATE}x slower, 1366x768, WebGL: ${gl?'yes (software)':'no (the 2D scene)'}`);
- lines.push(`the courtyard from a fresh load: ${(yard/1000).toFixed(1)} s`); lines.push(`the golden door to the room's first card: ${(door/1000).toFixed(1)} s (${inroom?'indoors, the 3D room':'the 2D scene'})`);
- console.log('info '+lines.slice(-3).join('\ninfo '));
+ lines.push(`the courtyard from a fresh load: ${(yard/1000).toFixed(1)} s`); lines.push(`his tap on the golden door to the room around him: ${(seen/1000).toFixed(1)} s`); lines.push(`the golden door to the room's first card: ${(door/1000).toFixed(1)} s (${inroom?'indoors, the 3D room':'the 2D scene'})`);
+ console.log('info '+lines.slice(-4).join('\ninfo '));
  const W=stat(walk,'the courtyard, 3 s of the walk'), L=stat(ft,`the lesson, ${cards} cards`);
  ok(door<3000, `the room opens in under 3 seconds on a ${RATE}x slower CPU (${(door/1000).toFixed(1)} s)`);
  ok(cards>=10, `the lesson plays on the slow machine (${cards} cards)`);
