@@ -40,9 +40,8 @@ module.exports = async function (browser) {
   catch (e) { out.fails.push('Word Tower: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
   const SHOTS = process.env.WT_SHOTS; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-  const lv = B.levels[B.levels.length - 1];
-  async function play(w, h, all, misses) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h;
+  async function play(w, h, all, misses, lv) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + '-' + lv.id;
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await pg.addInitScript(() => { window.GKIT_SPEED = 8; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__posted = []; const p = window.parent; window.parent.postMessage = function (m) { window.__posted.push(m); }; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
@@ -92,8 +91,9 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Word Tower ' + tag + ': ' + String(e).slice(0, 220)); }
     await ctx.close();
   }
-  await play(1366, 768, true, 2);
-  await play(390, 844, false, 1);
+  await play(1366, 768, true, 2, B.levels[8]);   /* R6-3: a two-boat night (floors take turns: storm, fog, two boats) */
+  await play(390, 844, false, 1, B.levels[1]);   /* R3-2: a fog night */
+  await play(1366, 768, false, 1, B.levels[0]);   /* R3-1: a storm night */
   return out;
 };
 if (require.main === module) {

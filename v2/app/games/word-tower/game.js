@@ -5,14 +5,17 @@
    the dock at sunset. The skill is the action: he aims the beam at the word or the sentence of the message that answers, or lights the
    lantern that answers.
    PICTURES (RULES 17): the B5 lighthouse book paintings in art/ (/pics/core-c45-b5-cover.webp, /pics/core-c45-b5-ch2.webp,
-   /pics/core-c45-b5-ch5.webp, /pics/core-c45-b5-ch6.webp, /pics/core-c45-b5-ch12.webp). Code draws only light, rain and spray.
+   /pics/core-c45-b5-ch5.webp, /pics/core-c45-b5-ch6.webp, /pics/core-c45-b5-ch9.webp, /pics/core-c45-b5-ch12.webp). Code draws only light, rain and spray.
    SOUND: /sounds/game-music-play.mp3, /sounds/game-music-boss.mp3, /sounds/sfx-rain.mp3, /sounds/sfx-thunder-1.mp3,
-   /sounds/game-sfx-crystal.mp3, /sounds/sfx-splash-1.mp3, /sounds/game-sfx-horn.mp3, /sounds/game-jingle-summit.mp3, /sounds/sfx-streak-3.mp3.
+   /sounds/game-sfx-crystal.mp3, /sounds/sfx-splash-1.mp3, /sounds/game-sfx-horn.mp3, /sounds/game-jingle-summit.mp3, /sounds/sfx-streak-3.mp3, /sounds/game-sfx-fog.mp3.
+   SOMETHING NEW (GREAT-GAMES 7): the floors take turns: a storm night, a fog night (each right answer cuts the fog), a two-boat night
+   (Captain Turner's boat comes in on the second half, and his messages come with his picture).
    Money: the stage shows the server's rates as PREVIEW only. Right or wrong: only TOWERBANK.judge says.
    THE HANDOFF (games/half.js): ?skill=<code>&from=lesson opens that lesson's floor; the end card's gold button is "Back to the lesson". */
 (function () {
   var B = window.TOWERBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
-  var PIC = { cover: '/pics/core-c45-b5-cover.webp', waves: '/pics/core-c45-b5-ch2.webp', climb: '/pics/core-c45-b5-ch5.webp', watch: '/pics/core-c45-b5-ch6.webp', dock: '/pics/core-c45-b5-ch12.webp' };
+  var PIC = { cover: '/pics/core-c45-b5-cover.webp', waves: '/pics/core-c45-b5-ch2.webp', climb: '/pics/core-c45-b5-ch5.webp', watch: '/pics/core-c45-b5-ch6.webp', dock: '/pics/core-c45-b5-ch12.webp', capt: '/pics/core-c45-b5-ch9.webp' };
+  var TWIST = { storm: 'Guide the boat home.', fog: 'Fog on the bay! Cut through it.', two: 'Two boats are out tonight!' };
   var RUN = 8, FINAL = 3;
   var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -46,22 +49,26 @@
       return '<button class="wt-floor' + (st ? ' done' : '') + '" data-lv="' + l.id + '"><span class="wt-fl">Level ' + lvl + '</span><b>' + esc(l.name) + '</b>' +
         '<span class="wt-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span></button>';
     }).join('');
-    $('#ui').innerHTML = '<div class="wt-map" style="background-image:url(' + PIC.watch + ')"><div class="wt-map-in"><h1>The Word Tower</h1><p class="wt-sub">Pick a floor. Each one is a night of messages.</p>' +
+    $('#ui').innerHTML = '<div class="wt-map" style="background-image:url(' + PIC.watch + ')"><div class="wt-map-in"><h1>The Word Tower</h1><p class="wt-home">' + home() + '</p><p class="wt-sub">Pick a floor. Each one is a night of messages.</p>' +
       '<div class="wt-floors">' + floors + '</div><button class="wt-plain" id="again">Watch the story</button></div></div>';
     [].forEach.call(document.querySelectorAll('.wt-floor'), function (b) { b.onclick = function () { start(b.dataset.lv); }; });
     $('#again').onclick = function () { story(map); };
   }
 
+  /* progress he keeps (GREAT-GAMES 8): every floor finished brought a boat home and lights its lantern on the map */
+  function home() { var n = 0, st = 0; B.levels.forEach(function (l) { if (STARS[l.id]) { n++; st += STARS[l.id]; } });
+    return '<b>' + n + '</b> of ' + B.levels.length + ' boats brought home · <b>' + st + '</b> ★'; }
   /* ---------- a night: 8 messages, the last 3 by the rocks ---------- */
   function start(lv) {
     var l = B.by[lv]; if (!l) return map();
     S.mount({ grower: { label: 'Messages', slots: RUN }, key: 'word-tower' });
-    R = { lv: lv, l: l, queue: shuf(l.items.map(function (d, i) { return i; })).slice(0, RUN), done: 0, firsts: 0, boat: 0, final: false, k: 0 };
+    R = { mode: ['storm', 'fog', 'two'][l.n % 3], lv: lv, l: l, queue: shuf(l.items.map(function (d, i) { return i; })).slice(0, RUN), done: 0, firsts: 0, boat: 0, final: false, k: 0 };
     $('#ui').innerHTML = '<div class="wt-play"><div class="wt-scene" id="scene" style="background-image:url(' + PIC.cover + ')" role="img" aria-label="The lighthouse in the storm">' +
-      '<div class="wt-rain"></div><div class="wt-beam" id="beam"></div><div class="wt-lamp" id="lamp"></div><div class="wt-boat" id="boat"><i></i></div><div class="wt-flash" id="flash"></div></div>' +
+      '<div class="wt-rain"></div><div class="wt-fog"><i></i><i></i></div><div class="wt-beam" id="beam"></div><div class="wt-lamp" id="lamp"></div><div class="wt-boat" id="boat"><i></i></div><div class="wt-boat wt-red" id="boat2"><i></i></div><div class="wt-flash" id="flash"></div></div>' +
       '<div class="wt-side"><div id="hud"></div><div class="wt-tag" id="tag"></div><div class="wt-card" id="card"></div></div></div>';
-    place(); hud(); if (K) K.music.play('game-music-play'); ambience(true);
-    S.banner('<b>' + esc(l.name) + '.</b> ' + (innerWidth < 600 ? '' : 'Guide the boat home.'));
+    $('#scene').classList.add('wt-m-' + R.mode); place(); hud(); if (K) K.music.play('game-music-play'); ambience(true);
+    S.banner('<b>' + esc(l.name) + '.</b> ' + (innerWidth < 600 ? '' : TWIST[R.mode]));
+    if (R.mode === 'fog' && K) setTimeout(function () { K.sound('game-sfx-fog', 0.5); }, 300);
     setTimeout(next, 1700);   /* the first message comes when the banner has gone, so nothing covers it */
   }
   /* the lamp sits at the top of the painting: find it wherever the painting is cropped */
@@ -69,7 +76,12 @@
     var sc = $('#scene'); if (!sc) return; var w = sc.clientWidth, h = sc.clientHeight, k = Math.max(w / 825, h / 1100), ox = (w - 825 * k) / 2, oy = (h - 1100 * k) * 0.15;
     var x = ox + 0.52 * 825 * k, y = oy + 0.115 * 1100 * k; sc.style.setProperty('--lx', x + 'px'); sc.style.setProperty('--ly', y + 'px'); sc.style.setProperty('--sea', Math.min(h - 30, oy + 0.78 * 1100 * k) + 'px'); boat();
   }
-  function boat() { var sc = $('#scene'); if (!sc || !R) return; var p = Math.min(1, R.boat / RUN); sc.style.setProperty('--bp', p); }
+  /* the boat's light comes closer with each right answer; on a two-boat night the first boat comes in on the first half, the second on the rest;
+     in fog, each right answer cuts some of the fog away */
+  function boat() { var sc = $('#scene'); if (!sc || !R) return; var h = RUN / 2;
+    if (R.mode === 'two') { sc.style.setProperty('--bp', Math.min(1, R.boat / h)); sc.style.setProperty('--bp2', Math.max(0, Math.min(1, (R.boat - h) / h))); }
+    else sc.style.setProperty('--bp', Math.min(1, R.boat / RUN));
+    sc.style.setProperty('--fog', R.mode === 'fog' ? Math.max(0.1, 0.85 - R.boat / RUN * 0.75) : 0); }
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } var l = $('#lamp'); if (l) l.style.setProperty('--glow', Math.min(1, 0.35 + S.streak * 0.13)); if (K) K.music.level(S.streak); }
 
   function next() {
@@ -81,7 +93,7 @@
     S.item(); if (cur.again) S.paid = true;   /* a message that comes back does not pay twice */
     var card = $('#card'), kind = d[0];
     var msg = d[1] ? (kind === 'word' ? words(d[1]) : kind === 'line' ? sentences(d[1]) : '<p>' + esc(d[1]) + '</p>') : '';
-    card.innerHTML = (msg ? '<div class="wt-msg' + (kind !== 'pick' ? ' aim' : '') + '"><span class="wt-from">Message from the boat</span>' + msg + '</div>' : '') +
+    card.innerHTML = (msg ? '<div class="wt-msg' + (kind !== 'pick' ? ' aim' : '') + '"><span class="wt-from">' + (R.mode === 'two' && R.done >= RUN / 2 ? '<i class="wt-capt" style="background-image:url(' + PIC.capt + ')"></i>Message from Captain Turner' : 'Message from the boat') + '</span>' + msg + '</div>' : '') +
       '<div class="wt-ask"><h2>' + esc(d[2]) + '</h2><button class="wt-say" aria-label="Hear it again">🔊</button></div>' +
       (kind === 'pick' ? '<div class="wt-lanterns">' + shuf(d[3]).map(function (o) { return '<button class="wt-lantern" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'
         : '<p class="wt-hint">' + (kind === 'word' ? 'Tap the word to aim the light.' : 'Tap the sentence to aim the light.') + '</p>');
@@ -102,7 +114,8 @@
       el.classList.add('wt-ok'); S.right(el); if (K) K.sound('game-sfx-crystal', 0.6);
       if (!cur.again) R.firsts++;
       R.done++; R.boat++; boat(); hud();
-      if (S.streak && S.streak % 3 === 0) { S.banner('<b>' + S.streak + ' in a row!</b> The lamp burns brighter.'); if (K) K.sound('sfx-streak-3', 0.5); }
+      if (R.mode === 'two' && R.done === RUN / 2) { S.banner(innerWidth < 600 ? '<b>Boat one is in!</b>' : '<b>Boat one is in!</b> Now Captain Turner\'s boat.'); if (K) K.sound('game-sfx-horn', 0.45); }
+      else if (S.streak && S.streak % 3 === 0) { S.banner('<b>' + S.streak + ' in a row!</b> The lamp burns brighter.'); if (K) K.sound('sfx-streak-3', 0.5); }
       $('#scene').classList.remove('wt-hit'); void $('#scene').offsetWidth; $('#scene').classList.add('wt-hit');
       setTimeout(next, 900);
     } else {
