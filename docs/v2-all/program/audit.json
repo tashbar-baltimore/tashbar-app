@@ -5211,6 +5211,28 @@
   ],
   "ok": true
  },
+ "g7-math/circ8": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
+ },
  "g7-math/dec8": {
   "exceptions": [],
   "fails": [],
@@ -5252,6 +5274,28 @@
    "independent review, no score below 3"
   ],
   "ok": true
+ },
+ "g7-math/geo8": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
  },
  "g7-math/ineq8": {
   "exceptions": [],
@@ -9965,7 +10009,7 @@
  "reading/r6-1": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd2-l6-a-rev4.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -9988,8 +10032,31 @@
  },
  "reading/r6-2": {
   "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true
+ },
+ "reading/r6-3": {
+  "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd2-l6-a-rev4.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -10010,10 +10077,34 @@
   ],
   "ok": false
  },
- "reading/r6-3": {
+ "reading/r6-4": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd2-l6-a-rev4.json: lowest score 1"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false
+ },
+ "reading/r6-5": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd2-l6-a-rev4.json: lowest score 1"
   ],
   "meets": [
    "a hook",

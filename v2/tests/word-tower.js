@@ -1,0 +1,103 @@
+/* 2.0 TEST: The Word Tower (v2/app/games/word-tower/), the reading game, played as a made-up boy.
+   1. The bank: one level per reading lesson that names the Word Tower, in skill order, each with the lesson's skill code and page;
+      8 items a level; every pick has 3 different lanterns; every 'word' key is a word of its message; every 'line' key is exactly one
+      sentence of its message; the judge says yes to the key and no to every other choice on the screen.
+   2. The page: builds v2/, opens a floor the way a lesson does (?skill=...&from=lesson), plays the opening and the whole night at
+      1366x768 with 2 misses on purpose, and the first 3 messages at 390x844. Checks: no page errors; a miss shows the bar and the
+      message comes back; the night ends on the payoff and the end card; "Back to the lesson" posts half-done; one pay (preview) per
+      first-try right; nothing wider than the screen. WT_SHOTS=<dir> saves pictures.
+   Run alone: node v2/tests/word-tower.js. Returns { fails, oks }. */
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const R = path.join(__dirname, '..', '..');
+module.exports = async function (browser) {
+  const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'word-tower');
+  /* ---------- 1. the bank ---------- */
+  const win = {}; new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.TOWERBANK, bad = [];
+  B.levels.forEach((l, n) => {
+    if (l.n !== n) bad.push(l.id + ' out of order');
+    if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) bad.push(l.id + ': no lesson page ' + l.lesson);
+    else if (fs.readFileSync(path.join(R, 'v2', 'app', l.lesson + '.js'), 'utf8').indexOf("code: '" + l.skill + "'") < 0) bad.push(l.id + ': ' + l.lesson + ' is not ' + l.skill);
+    if (l.items.length < 8) bad.push(l.id + ': ' + l.items.length + ' items (want 8)');
+    l.items.forEach((d, i) => { const t = l.id + '#' + i;
+      if (!d[2] || !d[4]) bad.push(t + ': no ask or no why');
+      let screen = [];
+      if (d[0] === 'pick') { if (new Set(d[3]).size !== 3) bad.push(t + ': not 3 different lanterns'); screen = d[3]; }
+      else if (d[0] === 'word') { const toks = d[1].split(/\s+/).map(w => w.replace(/^[“"']+|[.,!?;:”"']+$/g, '')).filter(Boolean); d[3].forEach(k => { if (!toks.some(w => B.norm(w) === B.norm(k))) bad.push(t + ': key ' + k + ' is not in the message'); }); screen = toks; }
+      else if (d[0] === 'line') { const ls = B.lines(d[1]); if (ls.filter(s => s === d[3]).length !== 1) bad.push(t + ': the key is not one sentence of the message'); if (ls.length < 3) bad.push(t + ': fewer than 3 sentences to aim at'); screen = ls; }
+      else bad.push(t + ': unknown kind ' + d[0]);
+      const yes = screen.filter(c => B.judge(l.id, i, c).ok);
+      if (d[0] !== 'word' && yes.length !== 1) bad.push(t + ': ' + yes.length + ' choices on the screen are judged right');
+      if (d[0] === 'word' && yes.length < 1) bad.push(t + ': no word judged right'); }); });
+  /* every built reading lesson whose game is the Word Tower has its floor */
+  const pw = {}; new Function('window', fs.readFileSync(path.join(R, 'v2', 'app', 'stage', 'plan.js'), 'utf8'))(pw);
+  const want = Object.keys(pw.HALF_PLAN || {}).filter(k => pw.HALF_PLAN[k].game === 'word-tower' && fs.existsSync(path.join(R, 'v2', 'app', k + '.html')));
+  want.forEach(k => { if (!B.levels.some(l => l.lesson === k)) bad.push(k + ' is built but has no floor'); });
+  if (bad.length) out.fails.push('Word Tower bank: ' + bad.slice(0, 8).join('; ')); else out.oks.push('Word Tower bank: ' + B.levels.length + ' floors, ' + B.levels.reduce((a, l) => a + l.items.length, 0) + ' messages; every key judged right and every other choice wrong; ' + want.length + ' built lessons each have a floor');
+  if (!browser) return out;
+  /* ---------- 2. the page ---------- */
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2tower-'));
+  try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
+  catch (e) { out.fails.push('Word Tower: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
+  const SHOTS = process.env.WT_SHOTS; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+  const lv = B.levels[B.levels.length - 1];
+  async function play(w, h, all, misses) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h;
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { window.GKIT_SPEED = 8; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__posted = []; const p = window.parent; window.parent.postMessage = function (m) { window.__posted.push(m); }; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: 'no' }); }
+      return r.abort(); });
+    let k = 0; const shot = async n => { if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, tag + '-' + String(k++).padStart(2, '0') + '-' + n + '.png') }); };
+    try {
+      await pg.goto('http://v2.test/games/word-tower/index.html?skill=' + lv.skill + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await shot('title');
+      await pg.click('#go');
+      await pg.waitForSelector('.gk-open', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(500); await shot('opening');
+      const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
+      await pg.waitForSelector('.wt-card .wt-ask', { timeout: 15000 });
+      let missed = 0, seen = 0, wide = 0;
+      for (let step = 0; step < 30; step++) {
+        await pg.waitForFunction(() => document.querySelector('.wt-card .wt-ask') && !document.querySelector('.gk-miss') || document.querySelector('.gk-pay') || document.querySelector('.wt-end'), null, { timeout: 15000 });
+        if (await pg.$('.gk-pay, .wt-end')) break;
+        const st = await pg.evaluate(() => window.__tower.state());
+        if (!all && seen >= 3) break;
+        const cs = await pg.$$eval('.wt-card [data-v]', bs => bs.map(b => b.dataset.v));
+        const keys = cs.filter(c => B.judge(lv.id, st.cur.i, c).ok), no = cs.filter(c => !B.judge(lv.id, st.cur.i, c).ok);
+        if (!keys.length) { out.fails.push('Word Tower ' + tag + ': no right choice on the screen for item ' + st.cur.i); break; }
+        if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)) wide++;
+        if (seen === 0) await shot('message');
+        const miss = missed < misses && no.length && seen % 3 === 1;
+        const v = miss ? no[0] : keys[0];
+        await pg.click('.wt-card [data-v="' + v.replace(/"/g, '\\"') + '"]');
+        if (miss) {
+          missed++; await pg.waitForSelector('.gk-miss', { timeout: 5000 }); await pg.waitForTimeout(400); await shot('miss');
+          const how = await pg.$('.gk-miss .gk-how'); if (how && missed === 1) { await how.click(); await pg.waitForSelector('.wt-why'); await shot('how'); await pg.click('.wt-why button'); }
+          else await pg.click('.gk-miss .gk-gotit');
+        } else { await pg.waitForTimeout(950); if (seen === 1) await shot('right'); }
+        seen++;
+      }
+      if (all) {
+        await pg.waitForSelector('.gk-pay', { timeout: 15000 }); await pg.waitForTimeout(600); await shot('payoff'); await pg.click('.gk-payok');
+        await pg.waitForSelector('.wt-end #back', { timeout: 8000 }); await shot('end');
+        const s = await pg.evaluate(() => window.__tower.state());
+        if (s.stage.firstTry !== s.firsts) out.fails.push('Word Tower ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
+        if (s.firsts !== 8 - missed) out.fails.push('Word Tower ' + tag + ': ' + s.firsts + ' first-try, want ' + (8 - missed));
+        await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
+        if (posted.indexOf('half-done') < 0) out.fails.push('Word Tower ' + tag + ': Back to the lesson did not post half-done');
+        else out.oks.push('Word Tower ' + tag + ': opened at ' + lv.id + ' from the lesson, played the night with ' + missed + ' misses (each came back), payoff and end card, ' + s.firsts + ' paid, Back to the lesson posts half-done');
+      } else out.oks.push('Word Tower ' + tag + ': first ' + seen + ' messages played');
+      if (wide) out.fails.push('Word Tower ' + tag + ': wider than the screen on ' + wide + ' messages');
+      if (errs.length) out.fails.push('Word Tower ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+      if (SHOTS) { await pg.goto('http://v2.test/games/word-tower/index.html'); await pg.waitForSelector('#go'); await pg.evaluate(() => window.__tower.map()); await pg.waitForTimeout(300); await shot('map'); }
+    } catch (e) { out.fails.push('Word Tower ' + tag + ': ' + String(e).slice(0, 220)); }
+    await ctx.close();
+  }
+  await play(1366, 768, true, 2);
+  await play(390, 844, false, 1);
+  return out;
+};
+if (require.main === module) {
+  (async () => { let browser = null; try { browser = await require('playwright').chromium.launch(); } catch (e) {}
+    const r = await module.exports(browser); if (browser) await browser.close();
+    r.oks.forEach(x => console.log(' ok ' + x)); r.fails.forEach(x => console.log(' FAIL ' + x)); console.log('FAILS ' + r.fails.length); process.exit(r.fails.length ? 1 : 0); })();
+}

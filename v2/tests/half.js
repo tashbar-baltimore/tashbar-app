@@ -148,6 +148,9 @@ module.exports = async function (browser) {
       await fr.evaluate(l => window.__snow.choose(l), lane);
       await fr.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, s.seq, { timeout: 30000 });
     }
+    /* a marked slope is shown first (GKIT.payoff, SNOW-STORY-1): its Next leads on to the run card (1G 2026-12-18: the test waited behind it) */
+    await fr.waitForSelector('.gk-payok, .sl-endcard #go', { timeout: 120000 });
+    if (await fr.$('.gk-payok')) { await fr.click('.gk-payok'); }
     await fr.waitForSelector('.sl-endcard #go', { timeout: 120000 });
     const gold = await fr.textContent('.sl-endcard #go'); await fr.click('.sl-endcard #go');
     await p4.waitForFunction(() => !document.querySelector('.half-game') && window.__stars != null, null, { timeout: 10000 }).catch(() => {});
