@@ -560,7 +560,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data
   else if(a==='kback'){ if(ob.ret){ ob.kit=ob.ret.kit; ob.ret=null; ob.who=null; ob.stage='your'; } }
   else if(a==='khelp'){ const k=ob.kit; if(!k||!k.help||!k.help.length||ob.stage!=='your') return; ob.ret={kit:k}; ob.stage='learn'; ob.li=k.help[k.hk%k.help.length]; k.hk++; learnCard(p); }
   else if(a==='wpick'){ if(ob.wsel==null){ ob.wsel=+b.dataset.k; const c=(ob.bite.learn||[])[ob.li]||{}; try{ if(typeof SND!=='undefined'&&c.who&&ob.wsel===+c.who.a) SND.right(1); }catch(x){} } render(); return; }
-  else if(a==='lnext'){ learnNext(p); }
+  else if(a==='lnext'){ if(peekRest(ob)) return; learnNext(p); }
   else if(a==='go'){ ob.stage=(window.OB_READY==='on'&&ob.bite.ready&&ob.bite.ready.length)?'ready':ob.bite.watch?'watch':postWatch(p); }   /* OB_READY: HoS 2026-12-01, no ready check before the teaching */
   else if(a==='rpick'){ const q=ob.bite.ready[ob.ri]; ob.rsel=+b.dataset.k; if(q.o[ob.rsel]!==q.a) ob.rmiss++; render(); return; }
   else if(a==='rnext'){ ob.rsel=null; ob.ri++; if(ob.ri>=ob.bite.ready.length){ ob.stage=(ob.rmiss>=2||(ob.rmiss>=1&&ob.bite.ready.length===1))&&ob.bite.bridge&&has(ob.bite.bridge)?'bridge':ob.bite.watch?'watch':postWatch(p); } }
@@ -833,6 +833,14 @@ function learnCard(p){ const ob=p.ob, c=(ob.bite.learn||[])[ob.li]||{}; ob.kit=n
   if(c.act&&window.OBK&&!OBK.err(c.act,ob.bite.band)){ ob.kit={list:'learn',acts:[c.act],i:0,streak:0,n:0,s:null}; ob.kit.s=OBK.init(c.act,kctx(p)); } }
 /* phone: the new card comes into view just under the top bar (Chromebook: the page starts at the top) */
 function toCard(){ const n=document.querySelector('.ob-cardnew'), h=document.querySelector('.ob-head'); if(n&&innerWidth<900){ const y=n.getBoundingClientRect().top+scrollY-((h&&h.offsetHeight)||80)-12; scrollTo({top:Math.max(0,y),behavior:'auto'}); } else scrollTo({top:0,behavior:'auto'}); }
+/* HoS 2026-12-18: a learn card taller than the screen opens with its end under the Next bar. The first Next scrolls the
+   hidden part into view; the next Next moves on. Nothing new is drawn (BUTTON-SYSTEM): the same button, one extra tap, only when text was hidden. */
+function peekRest(ob){ const c=document.querySelector('#app .ob-cardnew'), f=document.querySelector('#app .ob-foot'); if(!c||!f) return false;
+  const key='L'+ob.li+':'+(ob.wsel==null?'':ob.wsel); if(ob.peeked===key) return false;
+  const gap=c.getBoundingClientRect().bottom-f.getBoundingClientRect().top; if(gap<=8) return false;
+  const de=document.scrollingElement||document.documentElement; if(scrollY+innerHeight>=de.scrollHeight-2) return false;   /* nothing left to scroll: never trap a tap */
+  ob.peeked=key; let calm=false; try{ calm=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  scrollBy({top:Math.ceil(gap+16),behavior:calm?'auto':'smooth'}); return true; }
 function learnNext(p){ const ob=p.ob; if(ob.ret){ ob.kit=ob.ret.kit; ob.ret=null; ob.who=null; ob.stage='your'; return; }   /* a help card (flow): back to his work, as he left it */
   if(flowOn(ob)){ ob.kit=null; ob.who=null; flowNext(p); return; }
   ob.li++; if(ob.li>=(ob.bite.learn||[]).length){ ob.kit=null; ob.who=null; ob.stage=needWiggle(ob)?'wiggle':startYour(p); return; } learnCard(p); }
