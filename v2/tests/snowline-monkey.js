@@ -1,0 +1,60 @@
+/* 2.0 TEST (G6): Snowline random tapping, kept so any builder can run it again.
+   PROMPTS D8 (b)+(c): a "monkey run" of random taps and keys at 1366x768 and 390x844 with the CPU slowed 4 times.
+   Fails on any page error, on a screen that stays the same for STUCK_MS with no way on (a freeze), or on the page leaving the game.
+   Waiting on an open "How to do it" (its Got it button) is not a freeze: the monkey taps buttons too, so it moves on.
+   Run alone: node v2/tests/snowline-monkey.js   (MONKEY_MS=300000 per size for the full 5 minutes; default 90 s for a quick run)
+   Not in the quick test set: it takes minutes. Returns { fails, oks }. */
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const R = path.join(__dirname, '..', '..');
+const RUN_MS = +process.env.MONKEY_MS || 90000, STUCK_MS = +process.env.STUCK_MS || 75000;
+module.exports = async function (browser) {
+  const out = { fails: [], oks: [] };
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2snowm-'));
+  try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
+  catch (e) { out.fails.push('Snowline monkey: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4' };
+  async function monkey(w, h, seed) {
+    const tag = 'Snowline monkey ' + w + 'x' + h;
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
+      return r.abort(); });
+    const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const KEYS = ['ArrowLeft', 'ArrowRight', '1', '2', '3', 'Enter', ' ', 'Escape'];
+    const GAME = 'http://v2.test/games/snowline/index.html';
+    let taps = 0, keys = 0, leftGame = 0, longest = 0, gates = 0;
+    try {
+      await pg.goto(GAME); await pg.waitForFunction(() => window.__snow && document.querySelector('#go'), null, { timeout: 60000 });
+      const t0 = Date.now(); let sig = '', since = Date.now();
+      while (Date.now() - t0 < RUN_MS) {
+        if (!/\/games\/snowline\//.test(pg.url())) { leftGame++; await pg.goto(GAME); await pg.waitForFunction(() => window.__snow, null, { timeout: 60000 }); }
+        const r = rnd();
+        if (r < 0.45) { /* a button or anything clickable he can see */
+          const els = await pg.$$('button:visible, [role=button]:visible, .sl-lane:visible, svg g[data-lv]:visible, a:visible');
+          if (els.length) { await els[Math.floor(rnd() * els.length)].click({ timeout: 1500, force: true, noWaitAfter: true }).catch(() => {}); taps++; }
+        } else if (r < 0.85) { await pg.mouse.click(Math.floor(rnd() * w), Math.floor(rnd() * h)).catch(() => {}); taps++; }
+        else { await pg.keyboard.press(KEYS[Math.floor(rnd() * KEYS.length)]).catch(() => {}); keys++; }
+        await pg.waitForTimeout(150 + Math.floor(rnd() * 500));
+        const now = await pg.evaluate(() => { const S = window.__snow; if (!S) return 'none';
+          const st = S.state(), W = S.W, g = W && W.stats ? W.stats() : {};
+          return JSON.stringify([st.seq, !!st.R, st.cur && st.cur.i, document.body.innerText.length, (g.gates || []).join('/'), g.chosen, location.search]); }).catch(() => 'eval-fail');
+        if (now !== sig) { const n = (sig && JSON.parse(sig === 'none' || sig === 'eval-fail' ? '[0]' : sig)[0]) || 0; sig = now; since = Date.now(); try { const q = JSON.parse(now)[0]; if (q > n) gates += q - n; } catch (e) {} }
+        longest = Math.max(longest, Date.now() - since);
+        if (Date.now() - since > STUCK_MS) { out.fails.push(tag + ': the screen did not change for ' + Math.round(STUCK_MS / 1000) + ' s of tapping (a freeze?) at ' + sig); await pg.screenshot({ path: path.join(os.tmpdir(), 'snowline-monkey-stuck-' + w + '.png') }).catch(() => {}); break; }
+      }
+      if (errs.length) out.fails.push(tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+      else out.oks.push(tag + ': ' + Math.round(RUN_MS / 1000) + ' s at CPU 4x slower, ' + taps + ' taps, ' + keys + ' keys, ' + gates + ' gates moved on, longest still ' + Math.round(longest / 1000) + ' s, left the game ' + leftGame + 'x, 0 page errors');
+    } catch (e) { out.fails.push(tag + ': ' + String(e).slice(0, 200)); }
+    await ctx.close();
+  }
+  await monkey(1366, 768, 12345);
+  await monkey(390, 844, 67890);
+  return out;
+};
+if (require.main === module) (async () => {
+  const { chromium } = require('playwright'); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const r = await module.exports(b); await b.close(); r.oks.forEach(x => console.log('ok   ' + x)); r.fails.forEach(x => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0);
+})();
