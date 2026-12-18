@@ -1440,7 +1440,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 |---|---|---|---|
 | אָבָק | aw-vawk (dust) | Alef Kometz, Veis Kometz, Kuf | real word |
 | בָּצָק | baw-tzawk (dough) | Beis Kometz, Tzadik Kometz, Kuf | real word |
-| זָקָן | zaw-kawn (an old man) | Zayin Kometz, Kuf Kometz, Nun sofis | real word |
+| זָקָן | zaw-kawn (a beard) | Zayin Kometz, Kuf Kometz, Nun sofis | real word |
 | עָדָק | aw-dawk | Ayin Kometz, Daled Kometz, Kuf | made-up |
 | קָדָן | kaw-dawn | Kuf Kometz, Daled Kometz, Nun sofis | made-up |
 | ק | Kuf | Kuf | letter name |

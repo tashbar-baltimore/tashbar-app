@@ -836,6 +836,10 @@ kk-room-letters3-secret
 kk-room-letters3-spots
 kk-room-letters3-stand
 kk-room-letters3-wait
+kk-room-mine-jewel
+kk-room-mine-shield
+kk-room-mine-stand
+kk-room-mine-trophy
 kk-room-secrets-glory
 kk-room-secrets-light-off
 kk-room-secrets-light-on

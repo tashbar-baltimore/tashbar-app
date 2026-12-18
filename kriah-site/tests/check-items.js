@@ -108,7 +108,7 @@ const CH = require('../public/course-items.js').CHUMASH || {};
       why.forEach(w=>fail(id,'built@'+at,x,w)); } }
   console.log('ok   items the system builds itself: '+built+' checked'); }
 // the reader itself, on words that break the beat rules (SPINE 2026-12-18: a doubled letter with a said Sheva closes the beat before it)
-[['דִּבְּרוּ',"dib-b'roo"],['מְצַוְּךָ',"m'tzav-v'chaw"],['יְכַבְּדוּ',"y'chab-b'doo"],['שַׁבְּתוֹ',"shab-b'so"],['הַלְלוּ',"ha-l'loo"],['מִצְוָה','mitz-vaw'],
+[['דִּבְּרוּ',"dib-b'roo"],['מְצַוְּךָ',"m'tzav-v'chaw"],['יְכַבְּדוּ',"y'chab-b'doo"],['לִבְּךָ',"lib-b'chaw"],['הַלְלוּ',"ha-l'loo"],['מִצְוָה','mitz-vaw'],
  ['מִדְבָּר','mid-bawr'],['אִמָּא','im-maw'],['צִוָּה','tziv-vaw'],['וַיְהִי','vai-hee']].forEach(([w,say])=>{ if(!T.same(T.sound(w), say)) fail('item-check.js','reader',{show:w,say},'sounds like "'+T.sound(w)+'"'); });
 // the course's own words and siddur lines (course.js WORDS, PHRASES, MORE: warm-ups and repairs read them) sound as the reader works out
 C.WORDS.concat(C.PHRASES, C.MORE, C.PESUKIM).forEach(x=>{ const want = T.sound(x.show, {katan:T.KAT.has(x.show)}); if(!T.same(want, x.say)) fail('course.js','words',x,'sounds like "'+want+'"');
