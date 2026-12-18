@@ -90,8 +90,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   Sheva: the reader read דִּבְּרוּ "dee-b'roo", now "dib-b'roo"; dot lesson line names it; check-items reads 10 such words.
 - FOR ITEMS: n:dagesh and later lists may use such real words (דִּבְּרוּ); FOR ROOMS-ART: check-items has 42 FAILs, all room
   pictures with no row in tests/picture-hebrew.js (kk-room-tower3-*).
-- 06:17 (25c762a): read WEEK W2 (state, push, warmup): right, one fix: push() folded reads into a 'point to' entry (state skips
-  those), so 3 points then reads left Beis 'right once'; now only same-kind entries fold; spine has both boys. Next: LIB shelf numbers.
+- 06:17 (25c762a): WEEK W2 read; fixed push() folding reads into a 'point to' entry (spine has the boy). Next: LIB shelf numbers.
 
 ### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
 - Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1
