@@ -1396,7 +1396,7 @@ var SW_LEVELS = [
   {id: "N2", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 1", also: ["GRAM.L02.07"]},
   {id: "N3", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 2"},
   {id: "N4", ch: "p1", op: "find", skill: "LANG.GRAM.L01.02", name: "Action Words 3", also: ["GRAM.L02.13", "GRAM.L03.23"]},
-  {id: "P1", ch: "p1", op: "num", skill: "LANG.GRAM.L02.01", name: "One or Many", also: ["GRAM.L03.14", "GRAM.L05.12"]},
+  {id: "P1", ch: "p1", op: "num", skill: "LANG.GRAM.L02.01", name: "One or Many", also: ["GRAM.L03.14"]},
   {id: "D1", ch: "p2", op: "pos3", skill: "LANG.GRAM.L02.02", name: "Describing Words 1", also: ["GRAM.L02.25"]},
   {id: "D2", ch: "p2", op: "pos3", skill: "LANG.GRAM.L02.02", name: "Describing Words 2", also: ["GRAM.L03.47", "GRAM.L04.24", "GRAM.L05.42"]},
   {id: "T1", ch: "p2", op: "time", skill: "LANG.GRAM.L02.03", name: "Then and Now", also: ["GRAM.L02.15"]},
@@ -1411,7 +1411,7 @@ var SW_LEVELS = [
   {id: "J2", ch: "p4", op: "pos3", skill: "LANG.GRAM.L04.04", name: "What Job Does It Do? 2"},
   {id: "J3", ch: "p4", op: "pos4", skill: "LANG.GRAM.L04.04", name: "What Job Does It Do? 3"},
   {id: "B1", ch: "p4", op: "abs", skill: "LANG.GRAM.L04.05", name: "Kindness and Courage", also: ["GRAM.L03.13", "GRAM.L05.11"]},
-  {id: "T3", ch: "p5", op: "time", skill: "LANG.GRAM.L04.06", name: "Walked,  Walk,  Will Walk", also: ["GRAM.L03.26", "GRAM.L04.12", "GRAM.L05.22"]},
+  {id: "T3", ch: "p5", op: "time", skill: "LANG.GRAM.L04.06", name: "Walked,  Walk,  Will Walk", also: ["GRAM.L04.12", "GRAM.L05.22"]},
   {id: "T4", ch: "p5", op: "time", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 1", also: ["GRAM.L03.35"]},
   {id: "F2", ch: "p5", op: "fix", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 2", also: ["GRAM.L04.17", "GRAM.L05.27"]},
   /* Level 4 sentence lines (2.0 lessons grammar/g4-1 .. g4-5, seat 3G 2026-12-16): The Night Express */
