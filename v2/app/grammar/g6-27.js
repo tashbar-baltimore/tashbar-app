@@ -82,7 +82,7 @@ GRU({
     B('Yes, Yaakov blessed Ephraim.', MLD, '<b>Yes,</b> and keep going.', ['!'], { show: S('yes Yaakov blessed Ephraim') }),
     B('Ouch! The ice is hard.', STR, '<b>Ouch!</b> Then a capital: <b>The</b>.', [','], { show: S('ouch the ice is hard') })
   ],
-  big: { label: 'Fix Akiva\'s snow day note', pic: '/pics/lang-mech7-coat-rack.webp', alt: 'A boy holds up a warm coat from the chesed sale rack',
+  big: { label: 'Fix Akiva\'s snow day note', pic: '/pics/core-c45-p-snow.webp', alt: 'A quiet snowy street of rowhouses while a father shovels',
     lines: ['<b>Akiva\'s snow day note (no marks yet):</b>', 'hooray school is closed. oh the cocoa is ready. wow the drifts are so tall. well we should shovel first.'],
     steps: [
       B('Hooray! School is closed.', STR, '<b>Hooray!</b> Then a capital.', [','], { from: 'hooray school is closed', to: 'Hooray! School is closed.' }),
