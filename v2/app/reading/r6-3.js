@@ -112,7 +112,7 @@ GRU({
     P(WF, '<b>“Can I help?” Dovid ___ Zeidy.</b>', ['asked', 'yelled', 'murmured'], 0, 'A question to Zeidy: Dovid <b>asked</b> Zeidy.'),
     P('Why start with an action?', '', ['It pulls the reader right in.', 'It tells the whole story.', 'It is always the longest kind of line.'], 0, 'Something happens: <b>the reader wants to know more</b>.'),
     P(KIND, 'The bell rang, and Naftali jumped up.', K3, 0, 'He <b>jumped up</b>: an action.'),
-    T(CH[4], ['shook', 'hand'], 'Tap what Avrumi did for Shaul.', 'He <b>shook his hand</b>.'),
+    P('What did Avrumi do before the prize?', CH[4], ['He shook Shaul\'s hand.', 'He ran over to hug Zeidy.', 'He asked the judge for the prize.'], 0, 'He walked over and <b>shook Shaul\'s hand</b>.'),
     P(WF, '<b>He ___ so the baby would not wake up.</b>', ['whispered', 'shouted', 'asked'], 0, 'Softly: <b>whispered</b>.'),
     P('What makes a question beginning?', '', ['It asks the reader something.', 'It has a name in it.', 'It has a lot of action and noise.'], 0, 'It <b>asks the reader</b>.')
   ],
