@@ -1,6 +1,6 @@
 /* The HoS preview (SHIP seat): makes a folder ready for the artifact tools' publish_files and prints its file list.
    Run:  node kriah-site/tools/site-art.js && node kriah-site/tools/preview-files.js <empty folder, e.g. the scratchpad>/preview
-   Then: publish_files with slug + base_version from kriah-site/HANDOFF.md "SHIP" (the JSON it prints is the files list; mode "replace").
+   Then: publish_files with slug + base_version from docs/kriah/history/HANDOFF-2026-12-17.md "SHIP" (the JSON it prints is the files list; mode "replace").
    The copy saves on the device only (config.js is null), so it never touches real accounts. Nothing here is committed or served live. */
 const fs = require('fs'), path = require('path');
 const pub = path.join(__dirname, '../public'), dir = path.resolve(process.argv[2] || '');
