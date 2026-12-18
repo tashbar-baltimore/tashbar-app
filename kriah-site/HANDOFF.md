@@ -61,6 +61,7 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - Next: a REVIEW eye on the lone-hole rule; FOR WEEK: a placed boy with a fix in play-week.
 - FOR PLACE (STRUCTURE 03:35 UTC): play-local fails 'the map shows where he is ... Slipping now: Beis' at c1f6a69 with or without the split (since c4ceb7b/a9d84c7?); please make the test or the card right.
 
+- REVIEW 03:45 UTC (session_01RHWB4A) of the lone-hole rule (placeResult/placeApply): right; every taught skill has a repair pool, so the 'short fix' the line promises always comes.
 ### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
 - Done (44e7c1b+): I do dark ink, 0.2 s join; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights in a band above the card
   (room.js band()), star dots light; diamonds/count bigger; grown-up line 17/16 px; card words AA; play-lessons serves three.js.
@@ -73,6 +74,7 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - 03:00: the sign-up mic test showed אַ (Pasach) to a boy who knows nothing yet: now "ah!" (app.js, FOR STRUCTURE); look-alike nekudah
   card guarded (Mem taught first). Waits on: `orders/KRIAH-NEK-2.md` to be SENT (FOR ROOMS-ART). Nothing else left.
 
+- REVIEW 03:45 UTC (session_01RHWB4A): aba2948's Kometz-on-Alef picture (Alef shape, Kometz centred under it, no other Hebrew, modest) and c33402d's six marks (dagesh in בּ כּ פּ תּ, Shin/Sin dots) looked at: right.
 ### WEEK (session_01AAtYynoJjwKceXgeYE3qjp, 2026-12-18)
 - Done: `tests/play-week.js` (3 boys x 7 days at 390, clock set per day, saved on the device; story to OUT/week.md); Moshe's week green.
   Fixed W1 (a "just starting" boy's grown-up page offered only "Start the checkup"; now his day and map once he passed a lesson) and
