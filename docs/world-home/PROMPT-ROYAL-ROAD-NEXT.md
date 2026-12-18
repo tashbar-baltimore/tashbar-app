@@ -178,6 +178,9 @@ HoS: "they can email as many pictures as they want. As needed ... they should se
   - Save credits: read only the lines you need, use small pictures for your own look.
 
 ## HANDOFF (one block per lane; write your branch, what is done, the exact next step)
+**MOVED (2026-12-18 19:20 UTC, session_01WBvMX2jXSWaKE4hBpYiSze, claim `claude/claim-v2-royal`, Prompt C of `docs/ASSESSMENT-2026-12-18.md`): every lane now works on `claude/v2-all`. `claude/royal-road` (all 6 lanes merged into it) is merged into `claude/v2-all` (commit ff9fd5992), without `art/originals/` (main deleted them, #1517); the split parts in `v2/app/royal/` kept; `lessons/LESSONS.json` keeps the first launch set. `claude/royal-road` gets no new work.**
+- **Prompt C HANDOFF (keep current):** Done: step 1 merge, pushed. Exact next step: step 1's look (`node v2/build.js && node tools/royal-look.js --who class,work,k,staff,parent`, both sizes, zero page errors), then refresh the look mirror (`docs/v2-all/BUILDER-PROMPT.md` step 7); then step 2 (combined look page), step 3 (Chromebook note), step 4 (the two 1.0 pull requests: the HoS said yes 12-18), step 5 (orders 12 and 9). Known, not from this merge: `tests/lib/v2check.js` fails 19 2.0 files with the word "bite" (already on v2-all before the merge; job 6 of the restart prompt).
+
 **SPLIT DONE (2026-12-18, Lane 1): the code is split and on `claude/royal-road`. Every lane can build now.**
 - Lane 1 (branch `claude/royal-road`, claim `claude/royal-claim-lane1`):
   - **Look page (before and after, phone and Chromebook):** https://claude.ai/artifact/2s4C58TYY9SyxkPwjFMBRP (private to the HoS-side account until shared).
