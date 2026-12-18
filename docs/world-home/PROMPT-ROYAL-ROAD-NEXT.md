@@ -174,6 +174,7 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
 ## HANDOFF (one block per lane; write your branch, what is done, the exact next step)
 **SPLIT DONE (2026-12-18, Lane 1): the code is split and on `claude/royal-road`. Every lane can build now.**
 - Lane 1 (branch `claude/royal-road`, claim `claude/royal-claim-lane1`):
+  - **Look page (before and after, phone and Chromebook):** https://claude.ai/artifact/2s4C58TYY9SyxkPwjFMBRP (private to the HoS-side account until shared).
   - **Done, the split** (nothing a boy sees changed):
     - `royal/road.js` keeps the camera, the moments (arrive, walk, run, wings) and the frame; it builds the parts in the old order.
     - The parts: `core.js` (renderer, picture loading, materials), `garden.js` (sky, lawns, avenue, props, lamps; `gardenLight` = sparkles and sun), `gate.js` (palace front, doors, names), `signin.js` (the sign-in picture, its door and the gold coins), `wings.js` (Headquarters and the Parent Clubhouse), `walkers.js` (Ari, grown-ups, the parents).
@@ -190,6 +191,11 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
   - **Next:** measure the first screen again after the split (Lane 6's `tools/royal-look.js`; it was 1.76 MB before; the split adds about 5 KB and the preview school no longer loads for a real boy). Then, when the other lanes have merged, the combined look page (a boy, a K boy, staff, a parent) with every HOS QUESTION.
 - Lane 2: claimed 2026-12-18 (claim branch `claude/royal-claim-lane2`). Working branch: `claude/kind-mayer-bvpuva`, made from `claude/royal-road`. Waiting on Lane 1's split for code; doing art, the garden plan and the name measurement first. Done: names measured (8 px now, 18 px goal), `royal/life.js` (banners, doves, fountains, cloud shadows; not hooked in yet), picture order 13 written. Next step and details: `docs/world-home/LANE2-HANDOFF.md`.
 - Lane 3:
-- Lane 4:
+- Lane 4: **claimed** (claude/royal-claim-lane4); working branch `claude/royal-lane4-k1`.
+  - Done: the plan `K1-CASTLE.md`; picture order 14 sent 2026-12-18 (`PICTURE-ORDER-14.md`); `v2/app/royal/k1.js` built on its own (nothing loads it yet, so nothing a boy sees changed): `isK1(boy)` (grade from the server only), `k1Stones()` (assigned pieces in each pack's skill order: done / next / later / up to 3 locked), `createK1()` (the castle front with My Jar and My Path under the reused floating icons, Start on the steps only with work today, phone arrows and swipe; the garden path with the glowing next stone, gold stars, little gold locks, Ari on his stone). `kk-courtyard` and `kk-garden-open` brought into `art/` with their catalog rows (verbatim from `claude/lucid-gates-yf8of1`). Looked at Chromebook and phone size in a scratch page: names 51/55 px tall, no page errors.
+  - Picture order 14 ARRIVED 2026-12-18 and is in `art/` and in `k1.js`: `world-k1-castle-1..2` (the castle), `world-k1-path-1..2` (the garden path, nine clearings), `world-k1-stone-1..3` (plain, glowing, star). Any lane may reuse them; the castle and path belong to the K–1 castle.
+  - Next (when SPLIT DONE): merge `claude/royal-road`; in `index.html` after sign-in, `isK1(boy)` → the walk ends at the K–1 castle (`createK1`), Back from the path → the castle front, a stone → the game frame (as the lesson player); preview boys 3333 (K) and 4444 (Grade 1) in `demo.js`; stone pictures per game (now placeholders: the lessons, trophy and games icons); film a K and a Grade 1 boy at both sizes; publish a look page.
+  - Waits: wiring on lane 1's split; the real assignment list on lane 3's data plan.
+  - HoS answered 2026-12-18: My Jar yes; no My Rebbe for K–1 ("They usually don't have a Rebbe"). The red door stays a quiet painted door.
 - Lane 5:
 - Lane 6: branch `claude/optimistic-cori-uznqdl` (claim `claude/royal-claim-lane6`). Log, preview page and HANDOFF: `docs/world-home/LOOK-LOG.md`. Tool: `node tools/royal-look.js`.
