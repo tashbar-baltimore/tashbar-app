@@ -85,10 +85,10 @@
   }
   /* W1, W2 story orders (word1, word2): d = [kind, a, b, who, what]; every line 8 words or fewer; one number answers it */
   var SNAMES = ['Chaim', 'Avi', 'Dovid', 'Eli', 'Naftali', 'Shmuli'], STHINGS = ['bricks', 'boards', 'stones', 'nails', 'tiles'];
-  var SWHY = ['More came: add.', 'Some went away: take away.', '"How many more" compares: take away.', 'He has some. Find the rest: take away.'];
+  var SWHY = ['More came: add.', 'Some went away: take away.', 'How many more means compare: take away.', 'He has some. Find the rest: take away.'];
   function story(d) { var n = SNAMES[d[3] % 6], m = SNAMES[(d[3] + 1 + d[4] % 5) % 6] /* never the same boy: 1 + d[4] % 5 is 1 to 5 */, t = STHINGS[d[4] % 5], a = d[1], b = d[2], k = d[0];
     var lines = k === 0 ? [n + ' has ' + a + ' ' + t + '.', 'He gets ' + b + ' more.', 'How many in all?']
-      : k === 1 ? [n + ' has ' + a + ' ' + t + '.', 'He uses ' + b + ' on the wall.', 'How many are left?']
+      : k === 1 ? [n + ' has ' + a + ' ' + t + '.', 'He uses ' + b + ' to build.', 'How many are left?']
       : k === 2 ? [n + ' has ' + a + ' ' + t + '.', m + ' has ' + b + '.', 'How many more does ' + n + ' have?']
       : [n + ' needs ' + a + ' ' + t + '.', 'He has ' + b + '.', 'How many more does he need?'];
     return { lines: lines, why: SWHY[k] }; }
