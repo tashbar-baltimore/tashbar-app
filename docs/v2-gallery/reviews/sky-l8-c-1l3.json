@@ -1,0 +1,21 @@
+{
+ "id": "SKY-L8-C",
+ "batch": "SKY-L8-C (The Sky Bridges chapter c11 'The Root Bridge': NL nonlin9, RT root9, RL real9; 72 cards)",
+ "reviewer": "independent (built none of the Sky Bridges or Level 8 math): session_01GJ5WbCAfRFnz2BixMvLqgp, seat 1L3",
+ "date": "2026-12-18",
+ "kind": "game step",
+ "version": "1205f139a",
+ "verdict": "Pass",
+ "scores": {
+  "look": 4,
+  "correctness": 5,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4
+ },
+ "wrong": [],
+ "checked": "Worked all 72 cards by hand from bank.js EX7.NL, RT, RL. NL: doubling rows (k, 2k, 4k, 8k -> 16k, slip 12k adds the last step again), square-step rows (1+c ... 16+c -> 25+c, slip repeats the step 7), y = x squared + b (slip 2x + b), square floor tiles (side x side, slip 4 x side) and fence (4 x side, slip side x side): every key right, every slip the lesson's own mistake. RT: square roots of 121-400, cube roots of 8-343, board side from area (slip area/4), cubes on an edge (slip k x k): all right. RL: six decimals as ?/n (3/4, 2/5, 3/5, 4/5, 3/8, 5/2), six as 1/? (2, 5, 4, 8, 10, 20), six irrational counts (2, 3, 2, 1, 1, 3, with 2 pi and the repeating decimals placed right), six 'the rational one' cards with exactly one perfect square each: all right, one answer each. How to do it examples (9, 18, 36, 72; 11, 14, 19, 26; root 289; cube root 729; 0.9; 0.04) are not on any card. Sky test: 0 FAILS (bank 61 levels, 2267 facts; RL played at 390). Looked myself: NL at 1366 and RT at 390, 0 page errors, card text and keypad fit.",
+ "notes": [
+  "Small, not a must-fix: in NL the boy computes the next y or the value, and only the reason says 'linear' or 'not linear'. A later batch could add a card kind where he decides linear or not himself (for example: the steps are 3, 3, 3; is it linear? 1 for yes, 0 for no is not great, so maybe 'the next step is {in}' for a linear row)."
+ ]
+}
