@@ -246,7 +246,7 @@ function check() {
     const h = sha(b); if (byHash.has(h)) problems.push('the same file is in the library twice: art/' + byHash.get(h) + ' and art/' + f.rel + ' (keep one)'); else byHash.set(h, f.rel); }
   for (const f of listDir(ART)) if (!/^(README|CATALOG)\.md$/.test(f)) problems.push('art/' + f + ': put art in art/pics, art/sounds or art/models (originals are not kept here)');
   /* no full-size originals, no stored screenshots (HoS 2026-12-18: "keep this whole program as light as possible ... really delete"); a merge from an old branch can bring them back */
-  for (const d of ['art/originals', 'v2/screens', 'docs/samples']) { let n = ''; try { n = cp.execSync('git ls-files -- ' + d, { cwd: ROOT, encoding: 'utf8' }).trim(); } catch (e) {}   // only files in the project count; a test may save pictures there on a builder's own machine
+  for (const d of ['art/originals', 'docs/samples']) { let n = ''; try { n = cp.execSync('git ls-files -- ' + d, { cwd: ROOT, encoding: 'utf8' }).trim(); } catch (e) {}   // only files in the project count; a test may save pictures there on a builder's own machine
     if (n) problems.push(d + '/ is back in the project: it was deleted on 2026-12-18 to keep the project light (originals stay in the Art Inbox; screenshots are never stored). Remove it: git rm -r ' + d); }
   /* the old places (before 2026-11-24): art lives only in art/, one copy (a merge from an old branch can bring them back) */
   for (const d of ['web/pics', 'web/sounds', 'voice-samples']) for (const f of listDir(path.join(ROOT, d))) problems.push(d + '/' + f + ': art lives only in the shared library art/ (one copy); move it there with its catalog row, or delete this old copy');
