@@ -1,0 +1,120 @@
+{
+ "batch": "WS-G7-B",
+ "reviewer": "REV3 (session_018i8rBvUyK3ggNF77eCW9yY, built none of Word Study)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read g7-words/ws5-ws9 line by line (maker ws-unit.js): groups and blank regexes, SENT, CLUE, RHY, Who's right?, oops, paragraph fix lists, teach. Two-right test on every sort card against every bin, every sentence blank (affect/effect, accept/except pinned by meaning and part of speech), every rhyme set and paragraph fix. Family words checked: sign-signal, design-designate, resign-resignation, bomb-bombard, crumb-crumble, debt-debit, autumn-autumnal, condemn-condemnation, solemn-solemnity; nation-national, sane-sanity, nature-natural, grateful-gratitude, compete-competition, athlete-athletic, serene-serenity, define-definition, decide-decision, wise-wisdom, crime-criminal; compose-composition, oppose-opposite, harmonic-harmony, memorial-memory, grammatical-grammar, similarity-similar, popularity-popular, preside-president, reside-resident, inspire-inspiration. tworight.js -w: nothing for these five; whocheck: one wrong face per lesson, no window flagged. G2ONLY ws5-ws9: 10 ok, FAILS 0 (1366 and 390 with misses).",
+ "lessons": {
+  "g7-words/ws5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Paragraph picture (a cold glass with drops) fits 'hot day' only loosely; a thermos or hydrant picture would carry the story better if one is in the library."
+   ]
+  },
+  "g7-words/ws6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "assign is taught through signature (as + sign); fine, but assignment keeps the g silent, so a boy who tries that family word hears nothing. A line 'assign has sign inside' would close that gap."
+   ]
+  },
+  "g7-words/ws7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "g7-words/ws8": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Rhyme set 'pose' has odd-ones 'pass, post'; post is close to pose in look and sound for a weak reader, still right (it does not rhyme)."
+   ]
+  },
+  "g7-words/ws9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "'kept' rhyme set (slept, swept / kit, cap) has nothing to do with the unit's words; harmless warm-up.",
+    "Same raincoat picture is used for hook, hook line and paragraph; one picture across three screens is allowed but a second picture would help the paragraph."
+   ]
+  }
+ },
+ "result": "PASS",
+ "wrong_answers_total": 0
+}
