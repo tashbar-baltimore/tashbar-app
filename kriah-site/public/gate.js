@@ -172,7 +172,7 @@ function guide(front, pose, line, where){
     if(big){ big.classList.remove('kksaid'); void big.offsetWidth; big.classList.add('kksaid'); }
     const ad = front.querySelector('.qadult:not([hidden])'); if(!(ad && ad.textContent.trim())) p.parentNode.classList.add('aloud'); });
   const pose2 = n => { now=n; hush(); const under = top===a?b:a; under.src=A(GEN[n]); under.classList.add('on'); top.classList.remove('on'); top=under; };
-  a.classList.add('on'); after(250, () => el.classList.add('in')); after(700, () => { if(!document.body.classList.contains('kkhold')) say(line); });   // the opening tour speaks first (tour.js)
+  a.classList.add('on'); after(250, () => el.classList.add('in')); after(700, () => { if(!document.body.classList.contains('kkhold')) say(line); else p.textContent = line; });   // under the opening tour: his words wait in the scroll, said when it ends (tour.js)
   return {say, pose:pose2, el};
 }
 /* Yanky, facing us, cheering the boy on */
