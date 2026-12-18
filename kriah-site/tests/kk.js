@@ -41,10 +41,12 @@ async function openDoors(p){
   await p.click('.kktop [data-door=grownups]', {force:true}); await p.click('[data-go=opendoors]');
   await p.waitForSelector('.kkdoor', {timeout:25000}); await p.waitForTimeout(300);
 }
+// HOS-1218-14: a choice on a ring of floating icons is brought to the front first (as a boy turns it), then tapped
+async function ringTo(p, sel){ await p.waitForSelector(sel, {timeout:20000}); await p.focus(sel); await p.waitForTimeout(1100); }
 // the Warm-up Garden from the courtyard, the way a boy goes: the garden door, then a game's plaque (catch, build, pegs, listen)
 async function garden(p, g){
   await openDoors(p); await p.waitForTimeout(2500); /* the camera flies in first */ const wide = (p.viewportSize()||{}).width > 1000;
   await p.click(wide ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]', {force:true});
-  await p.waitForSelector(`.kkdock [data-g=${g}]`, {timeout:20000}); await p.waitForTimeout(400); await p.click(`.kkdock [data-g=${g}]`, {force:true});
+  await ringTo(p, `.kkring [data-g=${g}]`); await p.click(`.kkring [data-g=${g}]`, {force:true});   // HOS-1218-14: the games float on a ring
 }
-module.exports = {passGate, skipTour, adult, start, mic, named, place, garden, openDoors};
+module.exports = {ringTo, passGate, skipTour, adult, start, mic, named, place, garden, openDoors};

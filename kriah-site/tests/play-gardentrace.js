@@ -27,7 +27,7 @@ for(const vp of (process.env.VP==='390'?[{width:390,height:844}]:[{width:1366,he
  const snap=()=>p.evaluate(()=>{ const S=window.__kriah.K.S; return JSON.stringify([S.sys||null, S.course, window.__kriah.rankOf().i]); });
  await KK.openDoors(p); const before=await snap(), door=vp.width>1000?'.kkdoor[data-door=garden]':'.kkdock [data-door=garden]';
  await p.waitForSelector(door,{timeout:20000}); await p.click(door,{force:true}); await p.waitForSelector('[data-g=trace]',{timeout:20000}); await p.waitForTimeout(500);
- await p.click('[data-g=trace]',{force:true}); await p.waitForSelector('.traceq',{timeout:10000}); await p.waitForTimeout(600);
+ await KK.ringTo(p,'[data-g=trace]'); await p.click('[data-g=trace]',{force:true}); await p.waitForSelector('.traceq',{timeout:10000}); await p.waitForTimeout(600);
  { const said=await p.evaluate(()=>window.KKSay?KKSay.last():''); ok(/Start at the dot/.test(said), tag+': "Start at the dot" is spoken to him ('+said+')'); }
  const traced=[]; let golds=0, shot=false;
  for(let n=0;n<3 && await p.$('.traceq');n++){

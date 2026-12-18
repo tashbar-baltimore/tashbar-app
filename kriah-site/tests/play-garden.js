@@ -39,7 +39,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
  for(const [gi,g] of ['catch','catch','build','pegs'].concat(at===0?['listen']:[]).entries()){   // the Listening game (no Hebrew on it) once per size
   if(gi===1) await p.evaluate(()=>{ const S=window.__kriah.K.S; S.catches=[{day:0,pair:'',hit:0,miss:0,lost:0}]; });   // the next round turns the pair around
   await p.waitForSelector(door,{timeout:20000}); await p.click(door,{force:true}); await p.waitForSelector('[data-g='+g+']',{timeout:20000}); await p.waitForTimeout(500);
-  await p.click('[data-g='+g+']',{force:true}); await p.waitForTimeout(1200);
+  await KK.ringTo(p,'[data-g='+g+']'); await p.click('[data-g='+g+']',{force:true}); await p.waitForTimeout(1200);
   const heb=new Set(); let gmax=0, shot=false;
   const look = async () => { const s = await p.evaluate(g=>{ const t=[...document.querySelectorAll(g==='catch' ? '.crownbox .want' : '.kid .big, .btile, .qbig')].filter(x=>x.offsetParent).map(x=>x.textContent.trim());
     return {t, golds:[...document.querySelectorAll('.gold, .qgo.in')].filter(x=>x.offsetParent).length, txt:(document.querySelector('#app')||document.body).innerText.slice(0,300)}; }, g);
