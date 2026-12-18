@@ -17,7 +17,7 @@ var ISR = ['Yes, it is right.', 'No. Take off the s.', 'No. Take off the -ed.'],
 var WHEN = ['It already happened.', 'It happens now.', 'It will happen.'];
 GRU({
   id: 'gr-g3-37', shufPicks: true, code: 'GRAM.L03.28', game: { game: 'switch-yard', skill: 'GRAM.L03.28' },
-  alt: {},
+  alt: { 'The boys will wake at sunrise.': ['At sunrise the boys will wake.'], 'Hop will nap in the tent.': ['In the tent Hop will nap.'] },
   skill: 'I can use will with the plain verb.',
   builds: 'Level 3, Lesson 36: future-tense verbs',
   photos: [['/pics/g2-camp-c1p1.webp', 'At Shmuli\'s front door, Dov with a backpack and rolled sleeping mat tells Shmuli about his campout plan'], ['/pics/g2-camp-c1p3.webp', 'Shmuli kneels by a blue backpack and packs a flashlight and a green sleeping bag while Eli hugs his blanket'], ['/pics/g2-camp-c2p1.webp', 'Eli is stuck giggling under a flopped tent while Dov and Shmuli hold up the poles in the backyard']],

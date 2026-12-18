@@ -183,3 +183,5 @@ GRAM-G4-H re-review (FIX4): g4-38, g4-40 pass; g4-39 had St. (also Saint) in two
 - Who's right? plan for g5-11..15 (right | wrong): 11 we B|A,T big Y|A,B check A|Y,T; 12 we T|A,B big Y|T,A check B|Y,T; 13 we A|Y,B big T|B,A check Y|T,A; 14 we Y|T,B big A|Y,B check T|Y,A; 15 we B|T,A big Y|T,B check A|Y,B (A Avrumi, B Binyamin, T Tzvi Hirsch, Y Yehuda): nobody wrong 3 in a row.
 - Merge conflicts on v2/tests/g2-math-pv.js: take theirs, then `python3 <scratchpad>/fixlist.py N` re-adds g5-11..N after g5-10 (or by hand).
 - EXACT NEXT STEP: g5-14 (capitals for proper nouns, MECH.L05.03, game 'case') and g5-15 (plurals, GRAM.L05.12) from grammar-3L3-G5C-PLAN.md; then section 4 on g5-11..15 and ask GRAM-G5-C review.
+- 2026-12-18 02:30: GRAM-G5-C (g5-11..15) built, section 4 done, REVIEW asked in LANES.
+- EXACT NEXT STEP: while GRAM-G5-C waits, no new lessons: review the oldest open queue row I did not build, or fix notes; when it passes, CHANGES lines, then plan GRAM-G5-D (GRAM.L05.13-16, book lessons 20-23: read program.json skills) with the same Who rotation method.

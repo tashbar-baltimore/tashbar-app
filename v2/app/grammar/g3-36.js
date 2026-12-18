@@ -103,7 +103,7 @@ GRU({
     P(FU, sh('Next week we ___ to the farm.'), ['will walk', 'walked', 'will walks'], 0, 'Will, then the plain verb: <b>will walk</b>.'),
     P('Fix it. Which one is right?', fixit('Soon Pita munched a fig.'), ['Soon Pita will munch a fig.', 'Soon Pita will munched a fig.', 'Soon Pita munchs a fig.'], 0, 'Soon is later: <b>will munch</b>.'),
     P(WH, sh('Zeidy fixed the gate.'), WHEN, 0, '<b>Fixed</b> ends in -ed: it already happened.'),
-    B('Eli will brush Pita.', BU, 'Will, then brush: <b>Eli will brush Pita.</b>', ['brushed'], { show: sh('Eli ___ Pita. (brush)') }),
+    B('Eli will brush Pita\'s coat.', BU, 'Will, then brush: <b>Eli will brush Pita\'s coat.</b>', ['brushed'], { show: sh('Eli ___ Pita\'s coat. (brush)') }),
     P(WH, sh('Every day Pita eats hay.'), WHEN, 1, '<b>Every day</b> and eats: it happens now.')
   ],
   done: { say: 'I can write verbs that tell the future!', pic: '/pics/g1-pita2-p8.webp', alt: 'Zeidy, Shmuli and Eli laugh and point at Pita, who is happily eating a fig, while Hop rides on his back',
