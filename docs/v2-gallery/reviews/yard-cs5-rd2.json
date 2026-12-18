@@ -1,0 +1,10 @@
+{
+ "batch": "YARD-CS5",
+ "reviewer": "independent: session_01NmKrTheSif6umrBhqSUiss (seats RD2/GAME6, built none of the Yard)",
+ "date": "2026-12-18",
+ "kind": "game level",
+ "how": "Read V4's maker and judge (bank.js), story4, its miss line and How to do it (help.js) against g4-math/word5's three meanings. yard-screen-check.js V4: 126 items 0 bad. My own pass: every miss line's division (q R r) worked again, 0 wrong; the six kinds come 21 times each; every story has a left over. Two-right test by hand on each kind: wagons and carts needed (q + 1), full boxes and hammers he can buy (q), tiles not in a stack and boys in the short row (r): each question's words allow one number. Played with a miss at 390 and 1366: 2 ok, no page errors; looked at the 390 miss card.",
+ "verdict": "PASS",
+ "wrong_answers": [],
+ "notes": "Clear and true to word5: the question's words decide the meaning, the miss card shows the division and then what the left over means ('The 3 left still need a place: 6 + 1 = 7.'). Small, for the next touch: the miss card at 390 uses about half the phone's width (same as YARD-CS3's note), and the hammer line 'The 1 left is not enough' could say '$1 left' so it reads as money."
+}
