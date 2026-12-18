@@ -6,7 +6,7 @@ Lane 6 plays the whole morning as each made-up user after every merge into `clau
 
 ## HANDOFF (Lane 6)
 - **Branch:** `claude/optimistic-cori-uznqdl` (claim `claude/royal-claim-lane6`), made from `claude/royal-road`.
-- **Preview page for the HoS:** https://claude.ai/artifact/NBdcKZtUdKenRa6Bn1MW6g (artifact slug ab8be91f-8cde-443d-af5c-4e7cebaef69d; private until shared from its page). Version 1797574660-b2b5: "Now" after Lanes 1, 2, 5 and "Before". New pictures after each merge.
+- **Preview page for the HoS:** https://claude.ai/artifact/NBdcKZtUdKenRa6Bn1MW6g (artifact slug ab8be91f-8cde-443d-af5c-4e7cebaef69d; private until shared from its page). Version 1797580521-b46b: "Now" after all five lanes (Morning Door, garden, K-1 castle) and "Before". New pictures after each merge.
 - **Done:** looks after merges ed06056 (Lanes 3 and 4), 709e0f4 (Lanes 2 and 5) and aa45388 (Lane 1 split, Lane 4 module); see below. Before that: baseline look of `claude/royal-road` at `a61eadd` (before any lane merged): boy, boy in class, crew boy, staff, parent, both sizes, plus "reduce motion" and no 3D. The look tool `tools/royal-look.js`.
 - **Next step:** when `claude/royal-road` moves past ed06056 (first: staff Give Work Core/Add-on), `git merge origin/claude/royal-road`, rebuild, run the tool, compare with the baseline below (the split must match frame for frame), log what changed, update the preview page.
 - **Waits on:** every lane's merges. Until then, nothing in shared code is touched.
@@ -45,7 +45,8 @@ Kept as they are by the HoS (not problems): the "Coming to 2.0" room tiles, the 
 - **N9 (Lane 4, phone):** on a phone the top third of the castle and of the path is a blurred, stretched copy of the picture (dome and flowers out of focus) above the sharp part. Use a taller crop or the sky.
 - **N10 (Lane 4, Chromebook):** on the path, the top stone is cut off by the top edge of the screen.
 - **N11 (Lane 4, small):** on the K castle, arrow-up does not go through the door (arrows and Enter do on the palace). Touch and mouse work.
-- My Learning garden labels (core and add-on names) are small on a Chromebook (about 8–9 px in a 1366 frame): Lane 3 to measure against the 18 px rule for words a boy must read.
+- My Learning garden labels: on a Chromebook the piece names are about 15 px and the kind (MATH, SCIENCE) about 11 px; on a phone they are large. Readable; Lane 3 may want the names a little bigger to match the 18 px door names.
+- Lane 6's test browser cannot drive taps on the 3D picture (a door tap does nothing there even for a plain boy), so taps on the 3D Start and doors are not checked by Lane 6; keys and the Start's own button were.
 - No 3D, checked after: the boy with work gets the Start on the step and the garden opens; the K castle and path work the same; a plain boy still gets the gold Start card (B8, still open without 3D). Not seen: Give Work's new Core/Add-on choice in Headquarters.
 
 ### 2026-12-18 ~07:00 UTC, `claude/royal-road` at 709e0f4 (Lane 2 palace: names, life, lawns, no-3D look; Lane 5 sound)
