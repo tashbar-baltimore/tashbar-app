@@ -2,14 +2,10 @@
 
 Each lesson below is built and passes its check, then shows its game’s picture and "Coming soon", because the game has no line for its skill yet. These are each game seat’s next lines. When a line is added (its `skill` or `also` names the code), `node v2/tests/half.js` fails until the lesson is added to HALF.map in `v2/app/games/half.js`. The test prints the up-to-date counts on every run ("Coming soon, <game>").
 
-## The Builders’ Yard (seat 2G): 41
+## The Builders’ Yard (seat 2G): 37
 
 | Lesson | Skill code |
 |---|---|
-| g2-math/add2 | MATH.OPS.L03.08 |
-| g2-math/add3 | MATH.OPS.L03.05 |
-| g2-math/word1 | MATH.OPS.L03.06 |
-| g2-math/word2 | MATH.OPS.L03.10 |
 | g3-math/col3 | MATH.OPS.L04.14 |
 | g3-math/mul3 | MATH.OPS.L04.15 |
 | g3-math/rem3 | MATH.OPS.L04.16 |
@@ -47,21 +43,6 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-math/dec7 | MATH.OPS.L07.02 |
 | g6-math/gcf7 | MATH.NUM.L07.02 |
 | g7-math/dec8 | MATH.NUM.L08.04 |
-
-## The Sky Bridges (seat 2G2): 10
-
-| Lesson | Skill code |
-|---|---|
-| g6-math/frac7 | MATH.FRAC.L07.01 |
-| g7-math/eq8 | MATH.ALG.L08.04 |
-| g7-math/ineq8 | MATH.ALG.L08.05 |
-| g7-math/pct8 | MATH.ALG.L08.02 |
-| g7-math/prop8 | MATH.ALG.L08.01 |
-| g7-math/rat8a | MATH.NUM.L08.01 |
-| g7-math/rat8b | MATH.NUM.L08.03 |
-| g7-math/scale8 | MATH.GEO.L08.01 |
-| g7-math/simp8 | MATH.ALG.L08.03 |
-| g7-math/story8 | MATH.NUM.L08.05 |
 
 ## The Case Files (seat 3G2): 24
 
@@ -200,7 +181,7 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g6-8 | GRAM.L06.08 |
 | grammar/g6-9 | GRAM.L06.09 |
 
-## word-tower: 9
+## word-tower: 11
 
 | Lesson | Skill code |
 |---|---|
@@ -213,3 +194,5 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | reading/r6-1 | RDG.L06.01 |
 | reading/r6-2 | RDG.L06.02 |
 | reading/r6-3 | RDG.L06.03 |
+| reading/r6-4 | RDG.L06.04 |
+| reading/r6-5 | RDG.L06.05 |

@@ -32,6 +32,10 @@
     'g2-math/sub1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.07', does: 'subtract within 100' },
     'g2-math/add4': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.02', does: 'add within 1,000' },
     'g2-math/sub2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.09', does: 'subtract within 1,000' },
+    'g2-math/add2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.08', does: 'count up to find the missing part' },
+    'g2-math/add3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.05', does: 'add three numbers: find a ten first' },
+    'g2-math/word1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.06', does: 'story orders: add or take away' },
+    'g2-math/word2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.10', does: 'story orders to 1,000' },
     'g3-math/pv10k': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L04.02', does: 'place value to 10,000' },
     'g3-math/est1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L04.01', does: 'round to the nearest ten and hundred' },
     'g3-math/est2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.03', does: 'estimate a sum or difference' },
@@ -229,7 +233,18 @@
     /* Grade 4 Math (seat 2L) -> The Sky Bridges, chapter 7 */
     'g4-math/fact12': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.12', does: 'times and divide facts to 12' },
     'g4-math/cmp5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.04', does: 'times as many' },
-    'g4-math/fact5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.11', does: 'factor pairs' }
+    'g4-math/fact5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.11', does: 'factor pairs' },
+    /* Levels 6-7 Math (seat 2L, 2L2) -> The Sky Bridges chapter 9 "The High Peaks" (2G2, 2026-12-18) */
+    'g6-math/frac7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.FRAC.L07.01', does: 'times and divide fractions' },
+    'g7-math/rat8a': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L08.01', does: 'add and take away below zero' },
+    'g7-math/rat8b': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L08.03', does: 'times and divide below zero' },
+    'g7-math/simp8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L08.03', does: 'simplify: share and like terms' },
+    'g7-math/eq8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L08.04', does: 'two-step equations' },
+    'g7-math/ineq8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L08.05', does: 'x on both sides, and inequalities' },
+    'g7-math/prop8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L08.01', does: 'unit rates and proportions' },
+    'g7-math/scale8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L08.01', does: 'scale drawings' },
+    'g7-math/pct8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L08.02', does: 'percents and percent change' },
+    'g7-math/story8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L08.05', does: 'stories below zero' }
   };
   /* THE GAME HALF (seat BLEND, PROMPT-V4 section 4): every core game, its picture (from art/) and whether it can open from a lesson.
      A level is ready only when MAP above names it (v2/tests/half.js checks it is in the game's bank). Everything else shows "Coming soon". */

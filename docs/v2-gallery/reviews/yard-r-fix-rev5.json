@@ -1,0 +1,33 @@
+{
+  "id": "YARD-R-FIX (The Builders' Yard 2.0, The Quarry: R1 Round to the nearest ten, R2 Round to the nearest hundred; R3 unchanged)",
+  "reviewer": "independent (built none of the Yard): session_01WBvMyoopY5KBiNseCTfyr, seat REV5",
+  "date": "2026-12-18",
+  "kind": "game",
+  "supersedes": ["yard-r-2l.json"],
+  "files": ["v2/app/games/yard/game.js", "v2/app/games/yard/help.js", "docs/v2-all/program/yard-screen-check.js"],
+  "how": "Read commit c593c98f3 line by line. My own checker (not the builder's script) read every R1/R2 card from H.show as the boy sees it, parsed the number, the unit and the rule line, rounded by the card's own rule and compared with B.judge; also the miss line (missSay) and the spoken line for every item: 275 items, 25 of them halfway, 0 bad. yard-screen-check.js R1,R2,R3: 722 items, 0 bad. YARD_ONLY=taps:R1,R2,R3 node v2/tests/yard.js: bank 37 levels 4,526 items OK, R1-R3 built with the buttons OK. Played on a fresh v2 build: R1 at 1366 (right, a miss that rounds the wrong way, right) and R2 at 390 (the same), no page errors.",
+  "verdict": "PASS. Both must-fix points of yard-r-2l.json are fixed: R1/R2 are a build on one empty wagon (no two-choice tap, rule 12), and the card states the rule in its own box ('Ones digit 5 or more? Round up.' / 'Tens digit ...'), so a halfway number has one answer by the screen's own words. 0 wrong answers.",
+  "wrong": [],
+  "changes": [
+    "small (not a must): How to do it examples are items of the level: R1 '47: ... Round up: 50.' (47 is an R1 card) and R2 '262: ... 300.' (262 is an R2 card). On those two cards the example gives the answer. Use numbers that are never cards (R1 has every 2-digit number, so a 3-digit example such as 386; R2 an example off the R2 list, such as 731 -> 700, after checking it is not in range(104, 899, 11)).",
+    "small: the card shows the number twice ('Round 27 to the nearest ten. 27 -> ?'); fine, the arrow line is the point. No change needed."
+  ],
+  "checked_and_fine": [
+    "Every key right (275 R1/R2 items, 25 halfway) by the card's own rule; the miss line works from the same rule ('27: the ones digit is 7. Round up: 30.'; '225: the tens digit is 2. Round down: 200.').",
+    "The miss is seen (RULES 15): at 390 his extra slab tumbles off the wagon (red, marked 100) and one short line shows; Got it goes on.",
+    "Every rounded answer can be built: R1 95 -> 100 and 989 -> 990 use the slab row (R1 is not a Little Yard level); R2 stays below 900, so no cube is needed.",
+    "Traditional rounding (RULES 18): only the next digit decides; no number line as the method (the line stays in the WHY picture only).",
+    "At 1366 and 390 the card, the rule box, the empty wagon and the 100/10/1 panel fit; 'Send the load' is clear."
+  ],
+  "scores": {
+    "games/yard R1": {"teaching": 4, "words": 4, "appeal": 3, "every answer right": 4, "why": "appeal 3: the same build as other levels; fine for a rounding drill"},
+    "games/yard R2": {"teaching": 4, "words": 4, "appeal": 3, "every answer right": 4},
+    "games/yard R3": {"teaching": 4, "words": 4, "appeal": 3, "every answer right": 4}
+  },
+  "rule17_stand_ins_seen": "None new in these levels.",
+  "three_that_matter": [
+    "Pass: R1/R2 are now a build with the rule on the card; 0 wrong answers in 275 items.",
+    "Swap the How to do it examples 47 and 262 for numbers that are never cards.",
+    "Nothing else."
+  ]
+}

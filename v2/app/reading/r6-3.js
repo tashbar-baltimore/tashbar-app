@@ -25,7 +25,7 @@ var CH = [
   'The other boy, Shaul, missed his word. Avrumi had won! Before he took the prize, he walked over to Shaul and shook his hand. “You were great,” he whispered.'
 ];
 GRU({
-  id: 'rd-r6-3', code: 'RDG.L06.03', game: { game: 'word-tower', skill: 'RDG.L06.03' }, shufPicks: true,
+  id: 'rd-r6-3', code: 'RDG.L06.03', game: { game: 'word-tower', skill: 'RDG.L06.03' }, shufPicks: true, per: 5,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can name three kinds of beginnings that pull a reader in.',
   builds: 'Level 6, Lesson 2: what a character wants and what stands in his way',
