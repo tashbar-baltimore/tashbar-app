@@ -1,0 +1,27 @@
+{
+ "batch": "LAUNCH1-RV (lessons)",
+ "reviewer": "REV seat claude/claim-v2-review-2 (session_01JPKZXDXZGFUktPfpP6NUxv), built none of it",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read every screen and every item maker of g2-math/pv1..pv4 and worked each fixed item by hand (hooks, warm-ups, worked examples, Together, the 5 big-moment orders/slips/calls, the oops, mixed review). Randomized sweep with the real pv.js and a stubbed screen: 216,000 drawn ladder and check items (54,000 a lesson), each answer re-computed from what the boy sees (squeeze sums, missing parts, signs, ranks, biggest/smallest from the digit cards, jumps, patterns, what changed): 0 bad. mistakes.js on the four: 0 found. G2ONLY=pv1..pv4 v2/tests/g2-math-pv.js: 8 OK, 0 FAIL (1366 all right, 3 stars; 390 with misses, set B, 2 stars). Looked at one screenshot of every screen at 1366x768 and 390x844 (646 shots). Every picture is in art/ with a catalog row.",
+ "lessons": {
+  "g2-math/pv1": { "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 5, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["Big moment is strong: 5 orders that differ (0 in the middle, 16 trays, no hundreds, 13 ones), then 214 + 403 + 160 = 777 read off the picture."] },
+  "g2-math/pv2": { "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["I.tradeSum is written but never used (dead code; harmless)."] },
+  "g2-math/pv3": { "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 5, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["Small: 'Make the smallest' always has a 0 among the three digits (make(false) sets the middle digit to 0), so the answer is always x0y. Mix in some without a 0 (e.g. 7, 3, 5 -> 357) so he learns the rule, not the shape."] },
+  "g2-math/pv4": { "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["Small: big2 shows '285 -> 295 -> 305 -> 205 -> ?' right after he sent 195 on the mat, so it asks for the answer he just made. Show only '285 -> ? -> ? -> ? -> ?' with the four calls, or ask for one middle order."] }
+ },
+ "stage_notes": ["Shared stage, not these lessons: the streak toast ('20 in a row! +$1.00') stays on screen into the next screen for a moment and covers the answer area (seen on pv3 oops over the 506 digits, pv3 big2, mixed 1). Owner: the stage seat.", "Shared stage: a highlighted phrase at the end of a line leaves a space before the full stop ('Watch me write how many .').", "Not seen: the Done stars animate in after a delay; the play-test shots were taken before they landed, so I did not see the stars on screen."],
+ "result": "PASS, 0 wrong answers, no score below 3 (all 4, two 5s). Two small lesson notes (pv3 smallest always has a 0, pv4 big2 asks for the answer just sent) and three stage notes; none blocking."
+}

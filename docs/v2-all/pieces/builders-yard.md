@@ -46,6 +46,7 @@ sent 2026-12-08 from another account) has not come back; the shared models stand
 - **Not covered yet (no game level anywhere):** the rest of the yard's design: trading (carrying and borrowing) in multi-digit add and subtract, fractions, area and volume (CORE-PLAN section 3). They are chapters 2-4, still to build.
 
 ## Checks
+- **Game MISTAKES check (claude/claim-v2fix-1, 2026-12-18):** `node docs/v2-all/program/game-mistakes.js yard -v` (runs in the kit as `v2/tests/game-mistakes.js`; baseline may only go down). Found: G3f (MISTAKES 3f) the same order twice in one level's pool, so a run can deal it twice: X1 14 pairs (e.g. [1,5,3,4] items 15 and 43: the kind 1 and kind 3 loops make the same expressions), Q2 2 (3333 vs 3333, 7764 vs 7764), Q7 2 ([2,20] style: 20 × 20 from both loops), R2 1 (709 in the range and in the extra list). Drop the repeats when the pool is made. For the owner to fix; the check passes now, a new one fails it.
 - `node v2/tests/yard.js`: J3 played with the real buttons (3 loads, 3 trades shown); bank in order, 1,782 items checked (key, judge, help, choices); B1 run at 1366x768 with 2 misses to the end card, C2 at 390x844. 0 FAIL (2026-12-15).
 - Played as a boy (2026-12-15): 1366x768 title, plan, B1 run with 2 misses (WHY card), end card, E2 and B4 orders; 390x844 C2 (four wagons, WHY card). Looked at every picture; fixed the wagon framing and the phone wide shot.
 

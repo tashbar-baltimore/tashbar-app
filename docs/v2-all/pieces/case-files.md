@@ -56,6 +56,7 @@ the boy on the shared painted models, documents on paper with ink stamps and let
 - **Not covered yet:** the 2.0 writing lessons are not built, so no lesson hands off to it yet (the handoff takes `?skill=<rung>`).
 
 ## Checks
+- **Game MISTAKES check (claude/claim-v2fix-1, 2026-12-18):** `node docs/v2-all/program/game-mistakes.js case -v` (runs in the kit as `v2/tests/game-mistakes.js`; baseline may only go down). Found: G7c (MISTAKES 7c) F1: the right tile is the only longest in 6 of 10 pick items; W2: in 13 of 20 (e.g. 'stopped / sprinted / strolled', 'shouted / whispered / asked', 'heavy / huge / tiny'): give the decoys the same length or longer. For the owner to fix; the check passes now, a new one fails it.
 - `node v2/tests/case.js`: bank in order, all 536 documents (key, judge, tiles, blocks, letter parts, reasons, no key on the page); played with real taps: M1 at 1366x768 with 2 misses to the end card (pay counted only for first-try rights), Q1, X1 and F1 at 390x844 with a miss each; every tap target 64px or taller; nothing wider than the screen. 0 FAIL (2026-12-15).
 - Played as a boy (2026-12-15): 1366x768 and 390x844 title, case board, M3 (letter blocks), Q1 (talking marks), T1, W2 (one strong word), F1, X1, the WHY card. Fixed: double "?." in Reb Tzvi's line; a clean note's WHY card now shows one line; the intro no longer takes taps.
 

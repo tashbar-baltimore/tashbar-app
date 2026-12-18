@@ -1,5 +1,7 @@
 # The Word Tower (seat GAME6) — HANDOFF
 
+- **Game MISTAKES check (claude/claim-v2fix-1, 2026-12-18):** `node docs/v2-all/program/game-mistakes.js word-tower -v` (runs in the kit as `v2/tests/game-mistakes.js`; baseline may only go down). Found: G7c (MISTAKES 7c) R3-5 'What is the message?': the right lantern is the only longest in 4 of 7 picks ('Keep trying, and you get better.' / 'Letters have lines.' / 'Dovid has a pen.'): make the wrong messages as long. For the owner to fix; the check passes now, a new one fails it.
+
 **What the HoS asked (PROMPT-V6 section 2 step 3.3):** "GAME6 (new): The Word Tower, the reading and key-words game: the 9 reading lessons wait on it, and every new reading lesson will. Build it on the shared kit, one level per reading lesson, then to 4 on all 10."
 
 ## 2026-12-18 05:50 UTC, session_01NmKrTheSif6umrBhqSUiss (also RD2)
