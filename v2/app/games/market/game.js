@@ -121,7 +121,7 @@
   var PK = ['#d9534f', '#3b82c4', '#2f9e57', '#e0a82e', '#8e5ad0', '#d9891f', '#4aa3a2', '#c2410c'];
   function load(drop) { var l = document.getElementById('load'); if (!l) return;
     l.innerHTML = Array.apply(null, Array(Math.min(R.done, RUN))).map(function (x, k) {
-      return '<i class="mk-pk' + (drop && k === R.done - 1 ? ' drop' : '') + '" style="--c:' + PK[k % PK.length] + ';left:' + (15 + (k % 3) * 9) + 'px;bottom:' + (32 + Math.floor(k / 3) * 9) + 'px"></i>'; }).join(''); }
+      return '<i class="mk-pk' + (drop && k === R.done - 1 ? ' drop' : '') + '" style="--c:' + PK[k % PK.length] + ';left:' + (13 + (k % 3) * 12) + 'px;bottom:' + (32 + Math.floor(k / 3) * 11) + 'px"></i>'; }).join(''); }
   function clockPop() { var c = document.getElementById('sclock'), t = document.getElementById('sctag'), n = RUN - R.done; if (!c || !t || n <= 0) return;
     t.textContent = n + (n === 1 ? ' more errand!' : ' more errands!'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
     clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('pop'); }, 1700); }
