@@ -36,7 +36,7 @@ function measure(){
   const cover=[]; for(const [e,k] of prot){ const r=e.getBoundingClientRect(); const pts=[[.5,.5],[.25,.3],[.75,.3],[.25,.7],[.75,.7]].map(([a,b])=>[r.left+a*r.width,r.top+b*r.height]).filter(([x,y])=>x>=0&&y>=0&&x<VW&&y<VH);
     let hit=null, n=0; for(const [x,y] of pts){ const t=document.elementFromPoint(x,y); if(!t) continue; if(t===e||e.contains(t)||t.contains(e)) continue; if(k==='person'&&(t.closest('.kkguide')===e.closest('.kkguide'))) continue;
       let sc=false; for(let a=t;a&&a!==document.body&&a!==document.documentElement;a=a.parentElement){ if(a.contains(e)) break; const ar=a.getBoundingClientRect(); if(ar.width>=VW*0.9&&ar.height>=VH*0.9){ sc=true; break; } } if(sc) continue;   /* a whole-screen scene in front: the thing is behind the scene, not on this screen */
-      const bare=s=>(s||'').normalize('NFD').replace(/[\u0591-\u05C7\s]/g,''); if(k==='letter'&&bare(t.innerText)&&bare(t.innerText)===bare(e.innerText)) continue;   /* the same word drawn in layers (its points fade in) */
+      const bare=s=>(s||'').normalize('NFD').replace(/[\u0591-\u05C7\s]/g,''); if(k==='letter'&&bare(t.innerText)&&bare(t.innerText).includes(bare(e.innerText))) continue;   /* the same word drawn in layers (its points fade in, its parts slide together) */
       n++; hit=t; }
     if(n>=(k==='person'||k==='button'?3:2)) cover.push(k+' '+name(e)+' under '+name(hit)); }
   // locked things in the scene
