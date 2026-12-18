@@ -108,3 +108,8 @@ Seat FIX2 (session_011aBuQpsJpUt6WAiopfswPi) found 230 "sort" gates with only 2 
 - Decided: a Level 1 packet unit keeps its place in the skill map (1L0's data); the maker follows the lesson path, not the level list.
 - Also done: SNOW-STORY-1's 3 changes (scene 2 on snow-pano-dusk with ground 10; first title only name, sled, Start; phone sled side 1.7 and z <= -0.6); chapter 4's false e-at-the-end line replaced; half.js clicks the payoff's Next; snowline.js Level 1 order read like the maker. snowline.js 0 fail; half.js Snowline ok (its Sky Bridges and add1 fails are 2G2's and 2G's). Review asked: SNOW-SLOPES-2.
 - NEXT (exact): while SNOW-SLOPES-2 waits: GDIR change 5 movement (Reb Nosson waves at each planted pole, a cut-out at the slope side; the sleds follow down the marked line between gates), test, look; ask it only after SNOW-SLOPES-2 comes back. Then change 6 (spell levels) and 7 (feel).
+
+## 2026-12-18 13:40 UTC (session_01NmKrThbgXUk5dK447PuD5S took Snowline over as job J4; lock `claude/claim-next-J4`)
+- Job J4: fresh review, fix every note, repeat until all scores are 4+ and the random-tapping test (G6) passes.
+- State found: `node v2/tests/snowline.js` 19 ok, 0 fail (1366, 390). Last commit 05:03 UTC (1G: G1U16B, zoom and tricks).
+- NEXT (exact): fresh review (reviewer never built Snowline) of the whole game, GREAT-GAMES 10 ingredients + look/correctness/excitement/fun/feel; meanwhile a kept G6 monkey test `v2/tests/snowline-monkey.js`.
