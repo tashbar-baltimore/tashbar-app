@@ -898,7 +898,7 @@
       "lesson": "/g0-math/long.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.MEAS.L01.01",
-      "game": "none yet: no game practices longer and shorter (waits on a game for it)"
+      "game": "Market Street, The ribbon shop (Level K)"
      },
      {
       "skill": "Where is it? above, below, beside, between",
@@ -998,7 +998,7 @@
       "lesson": "/g1-math/clock.html",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.MEAS.L02.02",
-      "game": "none yet: no game practices telling time (waits on 2G)"
+      "game": "Market Street, The tower clock (Level 1)"
      },
      {
       "skill": "Make a ten to add (8 + 5 = 10 + 3)",
@@ -1061,7 +1061,7 @@
       "lesson": "/g1-math/coins.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: coins), Level 1 skill MATH.MEAS.L02.03; 1 dollar and change stay at Level 2 (g2-math/money1)",
       "code": "MATH.MEAS.L02.03",
-      "game": "none yet: no game practices coins at Level 1 (waits on 2G)"
+      "game": "Market Street, The fruit stall (Level 1)"
      },
      {
       "skill": "Measure length with cubes (end to end, no gaps); compare lengths",

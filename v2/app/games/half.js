@@ -257,6 +257,10 @@
     'g7-math/pct8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L08.02', does: 'percents and percent change' },
     'g7-math/story8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L08.05', does: 'stories below zero' },
     /* Reading (seats RD, RD2) -> The Word Tower, one floor per lesson (seat GAME6, 2026-12-18) */
+    /* Market Street (seat GAME8, 2026-12-18): time, money, measurement, geometry and data, one shop per lesson, lowest level first */
+    'g0-math/long': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L01.01', does: 'find the longest and the shortest ribbon' },
+    'g1-math/clock': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L02.02', does: 'set the tower clock' },
+    'g1-math/coins': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L02.03', does: 'pay at the fruit stall' },
     'reading/r3-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.01', does: 'guide the boat: who, what, where and when' },
     'reading/r3-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.02', does: 'guide the boat: why it happened' },
     'reading/r3-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.03', does: 'guide the boat: read the clues' },
@@ -279,6 +283,7 @@
     'switch-yard': { name: 'The Switch Yard', pic: '/pics/core-w13-linking-today.webp', alt: 'A boy links the cars of a wooden toy train' },
     'case': { name: 'The Case Files', pic: '/pics/core-c45-u41-opener.webp', alt: 'Boys work as detectives' },
     'word-tower': { name: 'The Word Tower', pic: '/pics/core-c45-b5-cover.webp', alt: 'A lighthouse on iron legs in a stormy bay at night' },
+    'market': { name: 'Market Street', pic: '/pics/g1-market-square-bg.webp', alt: 'A market square with fruit stalls under striped awnings' },
     'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' }
   };
   /* the family's game when nothing names one (a lesson builder fills `game` in its data; this is only the safety net) */
