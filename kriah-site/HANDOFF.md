@@ -59,7 +59,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
 - Done: I do dark ink; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights above the card (room.js band()); diamonds/count
   bigger; grown-up line 17/16 px; card words AA; lesson 38 rule line taught-only (+check). All 67 pass at both sizes (LESSONS-LOOK).
-- REVIEW of WEEK c2fcf96: right, FIXED 8e48691: 'k' (pointed right) no longer makes a skill SOLID (3 taps made Veis SOLID unread).
+- REVIEW of WEEK c2fcf96: FIXED 8e48691 ('k' never makes SOLID). FEEDBACK 6 cf72755 (meet = one tap), 5 74c380f (no icon loops).
 
 ### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, DONE 2026-12-18 02:50 UTC)
 - Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
@@ -83,6 +83,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   lock), app-palace.js (reward, palace, rooms, Treasury, shelf), app-garden.js (Garden games, Read a page, race); app.js the rest.
 - No IIFE: all app*.js are classic scripts sharing one scope; index.html loads the four before app.js; nothing in them runs at load.
   Never use a bare `name` (that is window.name): his name is `hisName()`. To move more: whole top-level functions only.
+- REVIEW 738c4e8 (session_01RHWB45): right; every old line is in a new file (only name->hisName changed); no top-level name twice, none a window property.
 
 - 03:38 UTC: the pre-live link runs the split (b0e60d8): every screen's code there, sign-up opens, 0 errors at 390 and 1366.
 ### SPINE (course.js, system.js, course parts of app.js and quest.js)
