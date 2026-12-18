@@ -471,6 +471,29 @@ var GC_GAMES = {};
   Y.show = function (lv, d) { if (/^M[1-6]$/.test(lv)) return lv + ' ' + d.join(','); return shw(lv, d); };
   Y.masters[P5A] = ['M1']; Y.masters[P5B] = ['M2']; Y.masters[P5C] = ['M3']; Y.masters[P5D] = ['M4']; Y.masters[AD5] = ['M5']; Y.masters[SB5] = ['M6'];
 })(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G, COMING-SOON): Level 5 multiply and divide (g5-math mul6, div6a, div6b), in The Quarry.
+   N1 Multiply by a 2-digit number in two rows (mul6, MATH.OPS.L06.01): 2-4 digits × 2 digits, he writes the product ('big'); miss: row 1, row 2, add.
+   V5 Divide by a 2-digit number (div6a, MATH.OPS.L06.06): a 2-digit divisor, a 1-digit answer, a left over or none ('div'); miss: guess with tens, then check.
+   V6 Long division by a 2-digit number (div6b, MATH.OPS.L06.02): 3- and 4-digit numbers, 2- and 3-digit answers, a 0 in the answer; miss: one place at a time. */
+(function (Y) {
+  var M6 = 'MATH.OPS.L06.01', D6A = 'MATH.OPS.L06.06', D6B = 'MATH.OPS.L06.02';
+  var L = [
+    { id: 'N1', ch: 'c2', op: 'big', skill: M6, name: 'Multiply in two rows', items: function () {
+      var o = []; [24, 46, 78, 125, 346, 208, 517, 693, 1234, 2075, 3608].forEach(function (a) { [12, 23, 36, 45, 58, 64, 87, 30].forEach(function (b) { if (a * b < 1000000) o.push([a, b]); }); }); return o; } },
+    { id: 'V5', ch: 'c2', op: 'div', skill: D6A, name: 'Divide by a 2-digit number', items: function () {
+      var o = []; [14, 17, 19, 21, 23, 28, 32, 37, 41, 46, 52, 58, 63, 67, 72, 78, 84, 89].forEach(function (b) { for (var q = 2; q <= 9; q++) o.push([b * q + (q * 7 + b) % b, b]); }); return o; } },
+    { id: 'V6', ch: 'c2', op: 'div', skill: D6B, name: 'Long division by a 2-digit number', items: function () {
+      var o = []; [12, 15, 18, 24, 25, 32, 36, 45, 48, 64].forEach(function (b, k) { [104, 36, 40, 125, 207, 58, 90, 316, 23, 160, 74, 309].forEach(function (q, j) { var r = (j + k) % 3 ? 0 : (q + b) % b, a = b * q + r; if (a < 10000) o.push([a, b]); }); }); return o; } }
+  ];
+  Array.prototype.push.apply(Y.levels, L);
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) {
+    if (lv === 'N1') return String(d[0] * d[1]);
+    if (lv === 'V5' || lv === 'V6') { var a = Number(d[0]), b = Number(d[1]); if (!(a > 0 && b > 9)) return null; return Math.floor(a / b) + ' R ' + a % b; }
+    return ans(lv, d); };
+  Y.show = function (lv, d) { if (lv === 'N1') return d[0] + ' × ' + d[1]; if (lv === 'V5' || lv === 'V6') return d[0] + ' ÷ ' + d[1]; return shw(lv, d); };
+  Y.masters[M6] = ['N1']; Y.masters[D6A] = ['V5']; Y.masters[D6B] = ['V6'];
+})(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }
