@@ -1019,6 +1019,14 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
     (hosts allowed in this environment): a new parent at 390 and 1366, who / name / microphone / gate / courtyard / into the Letter
     Fortress room for lesson 1: 0 page errors, 0 failed files (looked at 390). #1513 all tests green (part 2's 1.0 checks failed once,
     passed on the one re-run); it goes live by itself, then the next pre-live run saves to kriyah-test.
+  - 02:10 UTC 12-18: GitHub ran no scheduled workflow from 23:40, so SHIP started kriyah-prelive by hand (`gh api -X POST
+    repos/tashbar-baltimore/tashbar-app/actions/workflows/kriyah-prelive.yml/dispatches -f ref=main`; prelive channel only). The run
+    MADE database kriyah-test with the branch's rules, wrote config.js for it, allowed the address. **On the real pre-live link at 390:
+    a made-up rebbe made a class, a made-up parent made an account and added a boy, the boy was still there after a reload, the parent
+    joined the class, the rebbe saw him: all ok, 0 page errors.** (Made-up accounts kk-rebbe-*/kk-parent-*@example.com exist in the
+    project's sign-in list; their data is only in kriyah-test.)
+  - NEXT (SHIP): start kriyah-prelive by hand after each big step until a sure trigger exists (PROMPT 2026-12-18, CLEANUP); merge
+    origin/main into this branch every few hours; ask the HoS to play the link once PLACE, LESSON-POLISH, PICTURES-TRUE are done.
   - NEXT (SHIP): when #1512 and #1513 are in, open the newest kriyah-prelive run, sign up as a new parent on the pre-live link at 390 and
     1366 (goal 1) and walk PRELIVE-TEST.md A-D; anything wrong goes to its seat's notes. Then merge origin/main into
     claude/kriyah-system (it carries the live library/brachos fixes) and re-run the checks.
