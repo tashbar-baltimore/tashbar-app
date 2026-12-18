@@ -42,7 +42,7 @@
   }
   function choices(it) {
     var op = opOf(it.lv), d = it.d;
-    if (op === 'which') return PLACE.slice();
+    if (op === 'which') return PLACE.slice().sort(function () { return Math.random() - .5; });   /* never in the digits' order, so the position does not answer it (YARD-PV-J2, MISTAKES 119) */
     if (op === 'has') return [d[2], d[3], d[4]].map(String);
     if (op === 'cmp') return ['<', '>', '='];
     if (op === 'hop') return hopChoices(it);

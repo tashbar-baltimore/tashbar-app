@@ -939,35 +939,35 @@
      },
      {
       "skill": "Greek roots therm, hydr, path",
-      "lesson": "",
+      "lesson": "/g7-words/ws5.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G7.U05",
       "game": "Snowline"
      },
      {
       "skill": "Word families: a silent letter you can hear (sign, signal)",
-      "lesson": "",
+      "lesson": "/g7-words/ws6.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G7.U06",
       "game": "Snowline"
      },
      {
       "skill": "Word families: the vowel changes (compete, competition)",
-      "lesson": "",
+      "lesson": "/g7-words/ws7.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G7.U07",
       "game": "Snowline"
      },
      {
       "skill": "The quiet vowel: find it in a word from the same family",
-      "lesson": "",
+      "lesson": "/g7-words/ws8.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G7.U08",
       "game": "Snowline"
      },
      {
       "skill": "Often mixed up: affect, effect, accept, except",
-      "lesson": "",
+      "lesson": "/g7-words/ws9.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G7.U09",
       "game": "Snowline"
@@ -2661,7 +2661,7 @@
       "lesson": "/g8-math/nonlin9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "plan": "/g8-math/nonlin9.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges, level NL",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
       "status": "built: Level 8 batch 3 (2L2), review asked (MATH-L8-C)"
      },
@@ -2671,7 +2671,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L09.02",
       "plan": "/g8-math/root9.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges, level RT",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
       "status": "built: Level 8 batch 3 (2L2), review asked (MATH-L8-C)"
      },
@@ -2681,7 +2681,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L09.01",
       "plan": "/g8-math/real9.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges, level RL",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
       "status": "built: Level 8 batch 3 (2L2), review asked (MATH-L8-C)"
      },
