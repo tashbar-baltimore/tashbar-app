@@ -1,0 +1,17 @@
+{
+ "batch": "YARD-CS3-FIX",
+ "reviewer": "session_01NmKrTheSif6umrBhqSUiss (wrote YARD-CS3's notes; built none of the Yard)",
+ "date": "2026-12-18",
+ "kind": "re_review",
+ "how": "Checked each point in the code and on screen: yard-screen-check.js Q5,Q7,Q8,X1 790 items 0 bad; my own pass (every miss line's sums, Q7's 'N tens/hundreds = X' worked for all 199, X1 tags per kind); played Q8 and X1 at 390 with a miss through the Yard's own play() check (YARD_SHOT) and looked at the Q8 miss card.",
+ "verdict": "NEEDS WORK",
+ "fixed": [
+  "Q8 miss card: one step a line, 'carry 1' together, the card wide enough (1012 x 6: 5 clean lines at 390). Fixed.",
+  "X1 kinds 4-5 tag 'Times first'. Fixed.",
+  "Q7 miss in the lesson's words ('2 × 4 = 8. 8 tens = 80.'), right for all 199 items. Fixed."
+ ],
+ "must_fix_new": [
+  "My miss in YARD-CS3: I read only the end of the log. The Yard's own play() check with a miss (yard.js play(): the taps mode used for these levels does not run it) fails on the new Quarry levels: (a) Q8 and Q9: 'a wrong load shows no ghost and no extra piece' (the wagon stays empty on a miss, so the mistake is not shown in the world, RULES 15); (b) the miss line is over the game's one-short-line limit (10 words): Q8 (the column steps), Q9 ('Row 1 ... Row 2 ... Add'), X1 ('First 5 + 6 = 11. Then 9 × 11 = 99.'). Same check on V4 (YARD-CS5) fails (b) too. Either keep the line short (e.g. 'Start at the ones, then carry.') with the steps in How to do it, or move the steps to the why panel the test does not count; and show the wrong load in the wagon for 4-digit answers. Run play() with a miss for every new level (e.g. a temporary YARD_ONLY branch calling play(390, 844, 'Q8', 2, [0])) and read the FAILS line."
+ ],
+ "note": "Likely the same for YARD-CS4's V1-V3 (taps mode only): worth one play() run each."
+}
