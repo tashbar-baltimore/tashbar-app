@@ -6,10 +6,11 @@
 
 ## Done
 1. Read the 1.0 server for "work for today" (below), wrote the smallest 1.0 change as a plan: `docs/world-home/patch-1.0-core-addon.md`.
-2. Chose the art (below).
+2. Chose the art (below); brought `kk-garden-open` into the library with its catalog row.
+3. `v2/app/royal/today.js` (new; nothing loads it yet): `normalizeDay`, `fromDeskAndList` (until `ycMyDay`), `loadDay`, `doorState`, `DEMO_DAY`, `openGarden` (the My Learning garden: core on stone stops with a golden halo and a faint gold arrow, add-ons lit, the rest as a quiet row, gold marks, the garden glow when all core is done), `markDone`. Looked at it alone at 1366x768 and 390x844 (no page errors): readable, nothing overlaps. `v2check` and `art` pass.
 
 ## Exact next step
-Write `v2/app/royal/today.js` (new file, owned by Lane 3): `normalizeDay(raw)`, `gardenScene(...)` for My Learning, `doorState(day)` for the Morning Door. Then, once SPLIT DONE: hook it into `index.html` (sign-in reads the day; My Learning opens on the garden) and add one hook line in `royal/gate.js` for the door glow and the Start plaque on its step.
+Once SPLIT DONE is on `claude/royal-road`: merge it in, then hook `today.js` into `index.html`: (a) the preview boy 3333 with `DEMO_DAY` (one line in `demo.js`); (b) after sign-in, `boy.day = await loadDay(call, token)`; (c) `openPage('@today')` with `boy.day.has` opens the garden on top of the room page, its quiet row opening the ring at that room; a piece that is a 2.0 lesson opens `playLesson`, else the garden says "<name> is coming to 2.0" (preview: a stand-in that marks it done); (d) the Morning Door: `doorState(boy.day)`: one hook line in `royal/gate.js` for the warm glow and the light under the door, and the kit gold Start on its step (the one gold button). Then film a whole morning at both sizes.
 
 ## A boy's "work for today": what it is made of and where each part comes from (1.0 server, read 2026-12-18)
 | Part | 1.0 source | Core or add-on | Can a boy read it now? |
