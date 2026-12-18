@@ -231,9 +231,15 @@ function meet(s, stage, ad){
     <div class="qorbs" aria-label="Say it 3 times">${[0,1,2].map(n=>`<button class="qorb" data-n="${n}" aria-label="Said it ${n+1}"></button>`).join('')}</div>`, 'meet');
   say(m.line ? m.line + ' Say it 3 times!' : p && p.line ? p.line + ' Say it 3 times!' : m.hint ? m.hint + '. Say it 3 times!' : `This is ${m.name}. Say it 3 times!`, true);
   ad.innerHTML = `<p class="qwhat">${m.rule ? 'Tell him: '+esc(m.rule).replace(/([֐-׿]+)/g, '<bdi dir="rtl">$1</bdi>')+' ' : ''}${m.how ? esc(m.how) : p && p.how ? esc(p.how) : 'Point to it. He says it 3 times, tapping a light each time.'}</p>`; ad.hidden = false;
-  let lit = 0; c.querySelectorAll('.qorb').forEach(b => Q.W.tap(b, () => { if(b.classList.contains('on')) return; b.classList.add('on'); lit++; snd('coin', lit-1);
-    const r=b.getBoundingClientRect(); Q.W.R.burst(r.left+r.width/2, r.top+r.height/2, 18, ['#ffd34d','#fff'], 200, .7);
-    if(lit===3){ say(['Yes!','Now you know it!','It is yours!'][Math.floor(Math.random()*3)]); setTimeout(() => twins(s, stage, ad) || go(Q.W.front, 'Next', next), 500); } }));
+  /* HoS 2026-12-18 (FEEDBACK HOS-1218-6: "3 dots and then click next ... too many"): ONE tap for the grown-up, "He said it 3 times",
+     and the card moves on by itself; he may still tap a light each time he says it (the third moves on too), never a Next after it */
+  let lit = 0, done = false; const orbs = [...c.querySelectorAll('.qorb')];
+  const light = b => { if(b.classList.contains('on')) return; b.classList.add('on'); lit++; snd('coin', lit-1);
+    const r=b.getBoundingClientRect(); Q.W.R.burst(r.left+r.width/2, r.top+r.height/2, 18, ['#ffd34d','#fff'], 200, .7); };
+  const on = ms => { if(done) return; done = true; const g = Q.W.front.querySelector('.qgo'); if(g){ g.disabled = true; g.classList.add('gone'); setTimeout(()=>g.remove(), 400); }
+    say(['Yes!','Now you know it!','It is yours!'][Math.floor(Math.random()*3)]); setTimeout(() => { if(Q && c.isConnected) twins(s, stage, ad) || next(); }, ms); };
+  orbs.forEach(b => Q.W.tap(b, () => { if(done) return; light(b); if(lit===3) on(700); }));
+  go(Q.W.front, 'He said it 3 times', () => { orbs.forEach((b, k) => setTimeout(() => light(b), k*160)); on(900); }, 900);
 }
 function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || s.twinsShown) return false; s.twinsShown = true;
   const tw = m.twins[0], other = tw[0]===m.t ? tw[1] : tw[0], N = C().NEK, show = x => N[x] ? (x==='shuruk'?'וּ':'מ'+N[x][0]) : x;
@@ -241,12 +247,12 @@ function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || 
   const nm = x => N[x] ? N[x][1] : (C().NAME[x] || '');   // the boy sees two names; the how-to-tell line is for the grown-up (and the General says it)
   card(stage, `<div class="qtwins"><div><div class="qbig">${heb(show(m.t))}</div><p class="qrule">${esc(nm(m.t))}</p></div><div class="qvs">or</div><div><div class="qbig">${heb(show(other))}</div><p class="qrule">${esc(nm(other))}</p></div></div>`, 'meet');
   say('Look-alikes! ' + tw[2], true); ad.innerHTML = `<p class="qwhat">Tell him: ${esc(tw[2])} Point to one, then the other. He says each one. Then mix them up.</p>`; ad.hidden = false;
-  go(Q.W.front, 'Next', next, 900); return true; }
+  go(Q.W.front, 'He said both', next, 900); return true; }
 
 /* I do: the parts float apart, then slide together into one beat; the grown-up reads the model aloud */
 function model(s, stage, ad){
   const it = s.it;
-  if(it.ear || !it.parts || (it.parts.length===1 && !/\s/.test(it.parts[0]))){ /* one beat: nothing to join */ card(stage, face(it)); if(!it.ear) say(`Listen: ${it.say}!`, true); ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Show him how: ' : 'Read it to him smoothly: '}<b>${esc(it.say)}</b></p>`; ad.hidden=false; go(Q.W.front, 'Next', next, 900); return; }
+  if(it.ear || !it.parts || (it.parts.length===1 && !/\s/.test(it.parts[0]))){ /* one beat: nothing to join */ card(stage, face(it)); if(!it.ear) say(`Listen: ${it.say}!`, true); ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Show him how: ' : 'Read it to him smoothly: '}<b>${esc(it.say)}</b></p>`; ad.hidden=false; go(Q.W.front, 'He said it', next, 900); return; }
   const parts = it.parts, line = bigOf(it)==='line' || parts.some(x=>/\s/.test(x)), heb1 = !line && /[֐-׿]/.test(parts[0]);
   const ps = line || !it.partsSay || it.partsSay.some(x=>/[֐-׿]/.test(x)) ? (line ? String(it.say).split(/\s+/) : (it.partsSay||parts)) : it.partsSay;   // a siddur line: whole, word by word
   const c = card(stage, `<div class="qslide">${heb1 ? parts.map((p,n)=>`<span class="qpart" style="--n:${n};--of:${parts.length}">${heb(p)}</span>`).join('') : ''}</div>
@@ -257,15 +263,15 @@ function model(s, stage, ad){
   ad.innerHTML = quiet ? `<p class="qwhat">The letter is quiet. Read it to him: <b>${esc(it.say)}</b>. He says it after you.</p>`
     : line ? `<p class="qwhat">Read it to him word by word: <b>${esc(ps.join(' … '))}</b>, then the whole line smoothly. He says it after you.</p>`
     : `<p class="qwhat">Read it to him: <b>${esc(ps.join(' … '))}</b>, then together fast: <b>${esc(it.say)}</b>. He says it after you.</p>`; ad.hidden = false;
-  go(Q.W.front, 'Next', next, 2200);
+  go(Q.W.front, 'He said it', next, 2200);
 }
 /* we do: read it together (not scored) */
 function together(s, stage, ad){ const it = s.it; card(stage, face(it));
-  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Do it together.' : 'Read it together, out loud:'} <b>${esc(it.say)}</b></p>`; ad.hidden = false; go(Q.W.front, 'Next', next, 700); }
+  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Do it together.' : 'Read it together, out loud:'} <b>${esc(it.say)}</b></p>`; ad.hidden = false; go(Q.W.front, it.ear ? 'We did it' : 'We read it', next, 700); }
 /* every few minutes he stands up (kids with gaps and ADHD do not sit still long) */
 function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','🧍'],['Jump 3 times!','🦘'],['March in place, 5 steps!','🥁'],['Touch your toes, then reach the sky!','🙌']], m = moves[Math.floor(Math.random()*moves.length)];
-  card(stage, `<div class="qbig ear">${m[1]}</div><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]); Q.W.G.pose(3);
-  setTimeout(() => { if(Q){ Q.W.G.pose(1); go(Q.W.front, 'Next', next, 100); } }, 6000); }
+  const sc = card(stage, `<div class="qbig ear">${m[1]}</div><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]); Q.W.G.pose(3);
+  setTimeout(() => { if(Q && sc.isConnected){ Q.W.G.pose(1); next(); } }, 6000); }   // nothing to tap: the stretch moves on by itself (HOS-1218-6)
 
 /* HEART: the treasure chest: a real word he can read now, a gift (no Right / Not yet) */
 function treasure(w, stage, ad, r){ stage.querySelectorAll('.qcard').forEach(x => { x.classList.add('out'); setTimeout(()=>x.remove(), 500); });
