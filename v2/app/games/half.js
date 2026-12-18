@@ -292,8 +292,10 @@
     /* Reading (seats RD, RD2) -> The Word Tower, one floor per lesson (seat GAME6, 2026-12-18) */
     /* Market Street (seat GAME8, 2026-12-18): time, money, measurement, geometry and data, one shop per lesson, lowest level first */
     'g0-math/long': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L01.01', does: 'find the longest and the shortest ribbon' },
+    'g0-math/where': { game: 'market', name: 'Market Street', skill: 'MATH.GEO.L01.02', does: 'put the pear above, below, beside or between' },
     'g1-math/clock': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L02.02', does: 'set the tower clock' },
     'g1-math/coins': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L02.03', does: 'pay at the fruit stall' },
+    'g1-math/meas': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L02.01', does: 'measure the ribbon with cubes' },
     'reading/r3-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.01', does: 'guide the boat: who, what, where and when' },
     'reading/r3-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.02', does: 'guide the boat: why it happened' },
     'reading/r3-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.03', does: 'guide the boat: read the clues' },
