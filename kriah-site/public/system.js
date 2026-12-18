@@ -33,18 +33,18 @@ const TUNE = {
 };
 
 /* ---------- the record: S.sys.r[skill] = [[day, ok, hint, src], ...] ----------
-   src: 'l' lesson, 'w' warm-up, 'r' repair, 'c' checkup (read in placement), 'p' placed (counted right once, not read) */
+   src: 'l' lesson, 'w' warm-up, 'r' repair, 'c' checkup (read in placement), 'p' placed (counted right once, not read), 'k' pointed to it right (a "point to" card) */
 const sys = S => { const Y = S.sys = S.sys || {}; Y.r = Y.r || {}; Y.reps = Y.reps || []; return Y; };
 const hist = (S, id) => sys(S).r[id] || [];
 function state(S, id){ const h = hist(S, id); if(!h.length) return 'new';
-  const read = h.filter(x=>x[3]!=='p'), last = read.slice(-TUNE.slipLast);
+  const read = [].concat(...h.filter(x=>x[3]!=='p').map(x=>Array(Math.min(50, x[4]||1)).fill(x))), last = read.slice(-TUNE.slipLast);   // x[4]: right reads counted together
   if(last.filter(x=>!x[1]).length >= TUNE.slipMiss) return 'slipping';
   let k = read.length; while(k>0 && read[k-1][1] && !read[k-1][2]) k--; const run = read.slice(k);   // his run of right reads since the last slip or hint (WEEK W2: not just the last 3, which one lesson fills in a day)
   if(run.length>=TUNE.solidRun && new Set(run.map(x=>x[0])).size >= TUNE.solidDays) return 'solid';
   return h.some(x=>x[1]) ? 'once' : 'missed'; }
 const WORDS = {solid:'solid', once:'right once', slipping:'slipping', missed:'not yet', new:'not met yet'};
 function push(S, id, day, ok, hint, src){ const Y = sys(S), r = Y.r, h = r[id] = r[id] || [], was = state(S, id);
-  const lastH = h[h.length-1]; if(ok && !hint && src!=='p' && lastH && lastH[0]===day && lastH[1] && !lastH[2] && h.filter(x=>x[0]===day).length >= TUNE.solidRun) return;   // WEEK W2: a day's 4th right read in a row adds nothing, so it never pushes his other days out of the 10 kept (a slip is always kept)
+  const lastH = h[h.length-1]; if(ok && !hint && src!=='p' && lastH && lastH[0]===day && lastH[1] && !lastH[2] && lastH[3]!=='p' && h.filter(x=>x[0]===day).length >= TUNE.solidRun){ lastH[4] = (lastH[4]||1) + 1; return; }   // WEEK W2: a day's 4th right read in a row is counted on the day's last entry (x[4]), so it never pushes his other days out of the 10 kept (a slip is always its own entry)
   h.push([day, ok?1:0, hint?1:0, src||'l']); if(h.length>TUNE.keep) h.splice(0, h.length-TUNE.keep);
   if(was!=='solid' && /^[LN]:/.test(id) && state(S, id)==='solid' && !(Y.jewels||[]).some(j=>j.id===id)) Y.jewels = (Y.jewels||[]).concat([{id, day}]); }   // a letter or nekudah turned SOLID: a crown jewel (blueprint)
 const missRun = (S, id) => { let n=0; const h=hist(S,id).filter(x=>x[3]!=='p'); for(let k=h.length-1;k>=0 && !h[k][1];k--) n++; return n; };
@@ -64,14 +64,14 @@ function recordItem(S, show, ok, o){ o = o || {}; const C = CO(), day = o.day||0
     if(!named.length){ Y.miss = (Y.miss||[]).concat([{d:day, ids}]).filter(m=>day-m.d <= TUNE.blameDays).slice(-TUNE.blameKeep);
       if(o.src!=='c' && !(Y.retry||[]).some(x=>x.show===show)) Y.retry = (Y.retry||[]).concat([{show, say:o.say, kind:o.kind, answer:o.answer, ask:o.ask, mean:o.mean, d:day}]).slice(-TUNE.retryMax); } }   // the same word comes back tomorrow: a second slip shows what the trouble is
   if(ok && Y.retry && !o.hint) Y.retry = Y.retry.filter(x=>x.show!==show || x.d===day);
-  hit.forEach(id => push(S, id, day, ok, o.hint, o.src));
+  hit.forEach(id => push(S, id, day, ok, o.hint, ok && o.kind==='pick' ? 'k' : o.src));   // 'k': he pointed to it right ("Which one is Veis?"): he knows it by sight, which is not reading it (WEEK W6)
   if(Y.now && ok && !o.hint) ids.forEach(id => { Y.now.right[id] = 1; });
   if(!ok && o.src!=='c') hit.forEach(id => repairCheck(S, id, day));
   return hit; }
 /* a slip with no look-alike tapped (PROOF finding F1): the skill his recent slips share takes the blame (3 slips that all have
    Tzeirei -> Tzeirei), less each time he read it right since those slips began. Ties: a letter, nekudah, rule or line before a beat; then one not solid; then the newest. */
 function blame(S, ids, day){ const C = CO(), Y = sys(S), recent = (Y.miss||[]).filter(m=>day-m.d <= TUNE.blameDays);
-  const d0 = recent.length ? Math.min(...recent.map(m=>m.d)) : day, cleared = id => hist(S,id).filter(x=>x[1] && !x[2] && x[3]!=='p' && x[0]>=d0).length;   // read right since his slips began: not the trouble
+  const d0 = recent.length ? Math.min(...recent.map(m=>m.d)) : day, cleared = id => hist(S,id).filter(x=>x[1] && !x[2] && x[3]!=='p' && x[3]!=='k' && x[0]>=d0).reduce((n,x)=>n+(x[4]||1),0);   // read right since his slips began: not the trouble
   const score = id => recent.filter(m=>m.ids.includes(id)).length - cleared(id), core = id => id.startsWith('B:') ? 0 : 1, soft = id => state(S,id)==='solid' ? 0 : 1;
   return ids.slice().sort((a,b) => score(b)-score(a) || core(b)-core(a) || soft(b)-soft(a) || C.teachOf(b)-C.teachOf(a))[0]; }
 

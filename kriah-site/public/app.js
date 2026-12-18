@@ -508,9 +508,12 @@ function summary(){
 function courseCard(){ const C=window.KriahCourse, Y=window.KriahSystem, S=K.S.course; if(!C||!Y||!S||!Object.keys(S.done||{}).length&&!(S.at)&&!Object.keys((K.S.sys||{}).r||{}).length) return '';
   const v=Y.view(K.S), x=v.lesson, nm=id=>esc(C.skillName(id)), D=today(), ago=d=>{ const n=D-d; return n<=0?'today':n===1?'yesterday':n+' days ago'; };
   const lands=v.lands.map(l=>`<li class="${l.solid+l.once===l.of&&!l.slipping?'ok':l.u===x.u?'now':''}"><b>${esc(l.name)}</b> <span class="muted">${l.solid} solid, ${l.once} right once${l.slipping?`, <b>${l.slipping} slipping</b>`:''} (of ${l.of})</span></li>`).join('');
-  return `<section class="panel course"><h3>In the course</h3><p>Now: <b>${esc(x.t)}</b> in ${esc(v.land.name)} (lesson ${v.at+1} of ${C.SEQ.length}). ${esc(v.line)}</p>
+  const pl=(K.S.sys||{}).placed, did=C.SEQ.filter(s=>S.done[s.id]===D && !(pl && pl.day===D && s.i<pl.start)).map(s=>s.t).concat(v.reps.filter(r=>r.day===D).map(r=>'Fix it: '+C.skillName(r.id)));   // WEEK W5: read at the end of the day, the card says what he did today and what comes next time
+  const read=Object.values((K.S.sys||{}).r||{}).some(h=>h.some(x=>x[0]===D && x[3]!=='p' && x[3]!=='c')), nxt=()=>esc(v.line.replace(/^Today: ./, m=>m.slice(-1).toLowerCase()));
+  const line=did.length ? `Done today: <b>${did.map(esc).join(', ')}</b>. Next time: ${nxt()}` : read ? `He read today. Next time: ${nxt()}` : esc(v.line);
+  return `<section class="panel course"><h3>In the course</h3><p>Now: <b>${esc(x.t)}</b> in ${esc(v.land.name)} (lesson ${v.at+1} of ${C.SEQ.length}). ${line}</p>
    <ul class="lands">${lands}</ul>
-   <p>Solid: <b>${v.counts.solid}</b> · Right once: <b>${v.counts.once}</b> · Slipping: <b>${v.counts.slipping+v.counts.missed}</b> <span class="muted">(solid = right the last 3 times, on 2 different days, with no help)</span></p>
+   <p>Solid: <b>${v.counts.solid}</b> · Right once: <b>${v.counts.once}</b> · Slipping: <b>${v.counts.slipping+v.counts.missed}</b> <span class="muted">(solid = right 3 times in a row, on 2 different days, with no help)</span></p>
    ${v.repair?`<p><b>Repair lesson next:</b> ${nm(v.repair.id)} slipped 3 times in a row, so he goes back to the lesson that teaches it, then straight back here.</p>`:''}
    ${v.slipping.length?`<p>Slipping now: ${v.slipping.slice(0,8).map(nm).join(', ')}.</p>`:'<p class="muted">Nothing is slipping right now.</p>'}
    ${v.tomorrow.length?`<p>Comes back in tomorrow's warm-up:</p><ul class="tomorrow">${v.tomorrow.map(t=>`<li><bdi dir="rtl" lang="he" class="slip">${esc(t.show)}</bdi> ${esc(t.why)}</li>`).join('')}</ul>`:''}
