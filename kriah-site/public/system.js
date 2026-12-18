@@ -135,7 +135,7 @@ function why(S, id){ const s = state(S, id), C = CO(); return C.skillName(id) + 
 /* ---------- the day (PROMPT B4): (a) warm-up, (b) his lesson (or a repair lesson first), (c) nothing else that counts ---------- */
 function today(S, day){ const C = CO(), r = repairDue(S), at = C.at(S);
   return {repair: r, lesson: r ? 'rep:'+r.id : at, warm: warmup(S, day, r ? r.lesson : at),
-    line: r ? `Today: a short repair of ${C.skillName(r.id)}, then back to ${C.SEQ[r.back].t}.` : `Today: a warm-up, then ${C.SEQ[at].t}.`}; }
+    line: r ? `Today: a short repair of ${C.skillName(r.id)}, then back to ${C.SEQ[at].t}.`   /* where he is now (WEEK Yosef day 5: queued at Ayin, he passed Ayin, the card still said Ayin) */ : `Today: a warm-up, then ${C.SEQ[at].t}.`}; }
 
 /* the lesson being read now: which of its skills he read right (the gate needs every new one) */
 function begin(S, id){ sys(S).now = {id:String(id), right:{}}; }

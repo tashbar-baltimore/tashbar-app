@@ -289,6 +289,7 @@ async function court3(o, K){
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
   doorDress(host, o); ringDock(front);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
+  if(o.land && K.Rm && K.Rm.prewarm) after(2500, () => { if(W3===W) K.Rm.prewarm(o.land, 'art/'); });   // today's room is ready before he taps the gold door (WEEK, the Chromebook test)
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court w3');
@@ -380,7 +381,7 @@ async function welcome(o){
   front.querySelectorAll('[data-kk]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; tap(b, () => { snd('tap'); close(); (b.dataset.kk==='join'?o.join:o.signin)(); }); });
 }
 /* pointing at a place says its name (WORLD-PLAN section 8); today's door says what it is, not the lesson's letter names */
-const hoverSay = b => { if(!root.KKSay) return; const d = b.dataset || {}; const t = d.door==='read' ? "Today's lesson!" : d.door==='grownups' || d.kk==='grownups' ? 'For grown-ups' : d.kk==='add' ? 'Add a reader' : (b.querySelector('.kkhang b') || b.querySelector('span') || b).textContent.trim(); KKSay.label(t); };
+const hoverSay = b => { if(!root.KKSay) return; const d = b.dataset || {}; const t = d.door==='read' ? "Today's lesson!" : d.door==='grownups' || d.kk==='grownups' ? 'For grown-ups' : d.kk==='add' ? 'Add a reader' : (b.querySelector('.kkhang b') || b.querySelector('span') || b).textContent; KKSay.label(String(t).replace(/[^\p{L}\p{N}\s'!?,.-]/gu, '').replace(/\s+/g, ' ').trim()); };   // only the words: never a lock or other badge read aloud ("Library🔒")
 /* a non-reader finds himself by his own shield (WORLD-PLAN section 8): the shield he chose, on his button */
 const shieldOf = k => { const H=root.KriahHeart, x = H && k && H.SHIELDS.find(s => s[0]===k); return x ? H.shieldArt(x, 'onplaque', 64).replace('style="', `style="background-image:url('${A('kk-shields')}');`) : ''; };
 async function readers(o){

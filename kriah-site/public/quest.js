@@ -32,7 +32,12 @@ async function play(o){
     <div class="qstage" aria-live="polite"></div>
     <div class="qadult" hidden></div>`);
   if(W.room) seat(F);   // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
-  if(L.kind==='lesson' && (L.meet||[]).length) card(F.querySelector('.qstage'), `<div class="qtoday" dir="rtl">${L.meet.map(m=>`<div class="qbig glyph">${heb(m.glyph)}</div>`).join('')}</div>`, 'today') && F.querySelector('.qbanner').classList.add('gone');   // HOS-1218-11: the General names today's new ones, and here they are on the stand (never an empty stand)
+  if(L.kind==='lesson' && (L.meet||[]).length){   // HOS-1218-11: the General names today's new ones, and here they are on the stand (never an empty stand), each on its own tile
+    card(F.querySelector('.qstage'), `<div class="qtoday" dir="rtl">${L.meet.map(m=>`<div class="qbig glyph">${heb(m.glyph)}</div>`).join('')}</div>`, 'today');
+    F.querySelector('.qbanner').classList.add('gone');   // the room's English title steps aside: nothing covers the card
+    const ad = F.querySelector('.qadult'), ns = L.meet.map(m => esc(m.name));
+    const nl = ns.length > 1 ? ns.slice(0,-1).join(', ') + ' and ' + ns[ns.length-1] : ns[0];   // a repair day: he knows it already, it slipped
+    ad.innerHTML = `<p class="qwhat">${L.repair ? `Today he makes <b>${nl}</b> strong again.` : `Today he meets <b>${nl}</b>.`} ${ns.length > 1 ? 'Point to each one.' : 'Point to it.'}</p>`; ad.hidden = false; }
   if(W.room) lamps(F);   // before he starts: he can tap any light and hear what it is
   if(W.room && W.room.secret && HT && HT.secret){ const sc = HT.secret(o.S, L.u); if(sc && sc.line) W.after(2700, () => { say(sc.line); if(W.room.look && W.room.look(4500)){ F.classList.add('secretpeek'); W.after(4500, () => F.classList.remove('secretpeek')); } }); }   /* a phone: the room glides to the secret place while the guide points to it */   // HEART's secret place: shown, the first time the guide points to it
   W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
@@ -136,17 +141,26 @@ function next(){
 /* ---- the card: it floats in from the sky ---- */
 /* in a room a card must fit between the top of the screen and the stand it rests on (a painted stand can sit high: the Letter
    Fortress's is at 52% of a 1366x768 screen); a card too tall is drawn smaller, never pushed off the top (ROOMS-ART, for ROOMS-STAGE) */
-function fit(c){ const F = c.closest('.kkfront.inroom'); if(!F || !c.isConnected) return; c.style.zoom = '';
+function fit(c){ const F = c.closest('.kkfront.inroom'); if(!F || !c.isConnected) return; c.style.zoom = ''; c.style.translate = '';
   c.querySelectorAll('[data-fit]').forEach(e => { e.style.fontSize = e.style.width = ''; delete e.dataset.fit; });
-  const top = parseFloat(getComputedStyle(F).getPropertyValue('--standTop')) || innerHeight*.72, room = top - 70 - 6, h = c.offsetHeight;
-  if(h <= room || room <= 120) return;
+  const top = parseFloat(getComputedStyle(F).getPropertyValue('--standTop')) || innerHeight*.72, h = c.offsetHeight;
+  // HoS 2026-12-18 (FEEDBACK HOS-1218-13): "the Aleph card, it like covers ...". The card never hides one of his lights: the lowest
+  // light above it is its ceiling; if it does not fit between that light and the stand, it gives way first (below), then
+  // comes down in front of the stand (the stand's lip steps back), never over the lights, the grown-up's strip or the gold button.
+  let ceil = 70; const wide = innerWidth >= innerHeight;
+  { const r = c.getBoundingClientRect(); document.querySelectorAll('.kkroompic .kkrl').forEach(l => { const b = l.getBoundingClientRect(), ix = b.width*.2;
+    if(b.width && b.right - ix > r.left && b.left + ix < r.right) ceil = Math.max(ceil, b.bottom - b.height*.1 + 6); }); }
+  const up = top - ceil - 6, low = Math.max(top, Math.min(innerHeight - (wide ? 170 : 280), top + innerHeight*.3)),   /* a phone keeps the General, his gold button and the strip clear */ room = h > up && low > top ? low - ceil : up;
+  const settle = () => { const z = parseFloat(c.style.zoom) || 1, v = Math.min(c.offsetHeight * z, room), drop = Math.max(0, Math.round(v - up)); c.style.translate = drop ? `0 ${Math.ceil(drop / z)}px` : '';   /* offsetHeight is before the zoom and the zoom scales the translate too */ F.classList.toggle('lowcard', drop > 0); };
+  if(h <= room || room <= 120) return settle();
   // first the picture gives way, then the big Hebrew down to a floor it never goes below (a siddur line or pasuk with its nekudos stays
   // readable: line 36 px, word 56 px, letter 80 px; PROOF a22fa0e): the tap circles and the small lines keep their size (REVIEW dc04216)
   const shrink = sel => { const big = [...c.querySelectorAll(sel)].filter(e => e.offsetHeight > 0), ex = c.offsetHeight - room; if(!big.length || ex <= 0) return;
     const rs = big.map(e => e.getBoundingClientRect()), z = parseFloat(getComputedStyle(c).zoom) || 1, H = (Math.max(...rs.map(r => r.bottom)) - Math.min(...rs.map(r => r.top))) / z, k = Math.max(.5, (H - ex) / H);
     big.forEach(e => { e.dataset.fit = 1; if(e.classList.contains('qbig')){ const f = parseFloat(getComputedStyle(e).fontSize), m = e.classList.contains('line') ? 36 : e.classList.contains('word') ? 56 : 80; e.style.fontSize = Math.max(Math.min(f, m), f * k).toFixed(1) + 'px'; } else e.style.width = (e.offsetWidth * k).toFixed(1) + 'px'; }); };
   shrink('.qposter,.qsvg,.qwpic'); shrink('.qbig');   // the word picture he earned (qwpic) grows the card after a right answer: fitted again then
-  const h2 = c.offsetHeight; if(h2 > room) c.style.zoom = (room / h2).toFixed(3); }   // still too tall: the whole card, a little
+  const h2 = c.offsetHeight; if(h2 > room) c.style.zoom = (room / h2).toFixed(3);   // still too tall: the whole card, a little
+  settle(); }
 function card(stage, inner, cls){ const c = document.createElement('div'); c.className = 'qcard ' + (cls||''); c.innerHTML = inner; stage.appendChild(c);
   fit(c); c.querySelectorAll('img').forEach(i => i.addEventListener('load', () => fit(c), {once: true}));
   requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); snd('word');
@@ -173,8 +187,8 @@ function read(s, stage, ad){
     if(ok){ if(it.mean && !it.ear){ c.insertAdjacentHTML('beforeend', `<p class="qmean">${esc(it.mean)}</p>`); fit(c); }   // now he sees what it means
       if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
       if(pim && pim.complete && pim.naturalWidth){ pim.className = 'qwpic'; c.insertBefore(pim, c.firstChild); c.classList.add('haspic'); fit(c); snd('word'); say(`${it.mean}!`);
-        setTimeout(() => { fly(c, true); snd('coin', Q.right); setTimeout(next, 750); }, 1500); }   // he read it: now he sees what it is
-      else { fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 750); } }
+        setTimeout(() => { fly(c, true); snd('coin', Q.right); setTimeout(next, 350); }, 1000); }   // he read it: now he sees what it is
+      else { fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 350); } }   // HOS-1218-12: the next card at once (the coin still flies)
     else if(tw.length){ fly(c, false); say('Let\'s look together.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
       ad.innerHTML = `<p class="qwhat">What did he say?</p><div class="qbtns">${tw.map(o=>`<button class="qno" data-tw="${esc(o.code)}">${o.label}</button>`).join('')}<button class="qno" data-tw="">Something else</button></div>`;
       ad.querySelectorAll('[data-tw]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.tw) return; ad.dataset.tw = '1'; Q.o.record(it, false, ms, b.dataset.tw || null); C().mark(Q.o.S, it.show, false, Object.assign({}, mo, {code:b.dataset.tw || null})); Q.o.save(); delete ad.dataset.tw;
@@ -203,7 +217,7 @@ function fix(it, stage, ad, done){
       : parts.length>1 ? [`Slide your finger under each beat: ${esc(parts.join(' … '))}.`, `Together, fast: "${esc(parts.join(''))}".`, 'He reads it alone.']
       : [`Say it together: "${esc(it.say)}".`, peg ? 'Cover the picture. He says it alone.' : 'He says it alone.']).map(x=>`<li>${x}</li>`).join('')}</ol>`;
     ad.hidden = false; delete ad.dataset.done;
-    go(Q.W.front, 'Got it', () => { c.classList.add('out'); done(); }, 500); }, 600);
+    go(Q.W.front, 'Got it', () => { c.classList.add('out'); done(); }, 300); }, 400);
 }
 function pegsOf(it){ const none = {html:pegOf(it)}; if(!it.show || it.ear) return none; const P = PG(), Co = C(), Sy = root.KriahSystem;
   const sk = [...Co.skillsOf(it.show, it.kind, it.answer)], pic = p => p ? (p.pic ? `<img src="art/${esc(p.pic)}.webp" alt="">` : (p.svg||'')) : '';
@@ -239,8 +253,8 @@ function meet(s, stage, ad){
     const r=b.getBoundingClientRect(); Q.W.R.burst(r.left+r.width/2, r.top+r.height/2, 18, ['#ffd34d','#fff'], 200, .7); };
   const on = ms => { if(done) return; done = true; const g = Q.W.front.querySelector('.qgo'); if(g){ g.disabled = true; g.classList.add('gone'); setTimeout(()=>g.remove(), 400); }
     say(['Yes!','Now you know it!','It is yours!'][Math.floor(Math.random()*3)]); setTimeout(() => { if(Q && c.isConnected) twins(s, stage, ad) || next(); }, ms); };
-  orbs.forEach(b => Q.W.tap(b, () => { if(done) return; light(b); if(lit===3) on(700); }));
-  go(Q.W.front, 'He said it 3 times', () => { orbs.forEach((b, k) => setTimeout(() => light(b), k*160)); on(900); }, 900);
+  orbs.forEach(b => Q.W.tap(b, () => { if(done) return; light(b); if(lit===3) on(450); }));
+  go(Q.W.front, 'He said it 3 times', () => { orbs.forEach((b, k) => setTimeout(() => light(b), k*110)); on(450); }, 300);   // HOS-1218-12: ready at once; the lights fill as it moves on
 }
 function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || s.twinsShown) return false; s.twinsShown = true;
   const tw = m.twins[0], other = tw[0]===m.t ? tw[1] : tw[0], N = C().NEK, show = x => N[x] ? (x==='shuruk'?'וּ':'מ'+N[x][0]) : x;
@@ -248,7 +262,7 @@ function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || 
   const nm = x => N[x] ? N[x][1] : (C().NAME[x] || '');   // the boy sees two names; the how-to-tell line is for the grown-up (and the General says it)
   card(stage, `<div class="qtwins"><div><div class="qbig">${heb(show(m.t))}</div><p class="qrule">${esc(nm(m.t))}</p></div><div class="qvs">or</div><div><div class="qbig">${heb(show(other))}</div><p class="qrule">${esc(nm(other))}</p></div></div>`, 'meet');
   say('Look-alikes! ' + tw[2], true); ad.innerHTML = `<p class="qwhat">Tell him: ${esc(tw[2])} Point to one, then the other. He says each one. Then mix them up.</p>`; ad.hidden = false;
-  go(Q.W.front, 'He said both', next, 900); return true; }
+  go(Q.W.front, 'He said both', next, 300); return true; }
 
 /* I do: the parts float apart, then slide together into one beat; the grown-up reads the model aloud */
 function model(s, stage, ad){
@@ -265,22 +279,22 @@ function model(s, stage, ad){
   ad.innerHTML = quiet ? `<p class="qwhat">The letter is quiet. Read it to him: <b>${esc(it.say)}</b>. He says it after you.</p>`
     : line ? `<p class="qwhat">Read it to him word by word: <b>${esc(ps.join(' … '))}</b>, then the whole line smoothly. He says it after you.</p>`
     : `<p class="qwhat">Read it to him: <b>${esc(ps.join(' … '))}</b>, then together fast: <b>${esc(it.say)}</b>. He says it after you.</p>`; ad.hidden = false;
-  go(Q.W.front, 'He said it', next, 2200);
+  go(Q.W.front, 'He said it', next, 400);   // HOS-1218-12: a quick grown-up need not wait for the parts to slide together
 }
 /* we do: read it together (not scored) */
 function together(s, stage, ad){ const it = s.it; card(stage, face(it));
-  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Do it together.' : 'Read it together, out loud:'} <b>${esc(it.say)}</b></p>`; ad.hidden = false; go(Q.W.front, it.ear ? 'We did it' : 'We read it', next, 700); }
+  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Do it together.' : 'Read it together, out loud:'} <b>${esc(it.say)}</b></p>`; ad.hidden = false; go(Q.W.front, it.ear ? 'We did it' : 'We read it', next, 300); }
 /* every few minutes he stands up (kids with gaps and ADHD do not sit still long) */
 function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','🧍'],['Jump 3 times!','🦘'],['March in place, 5 steps!','🥁'],['Touch your toes, then reach the sky!','🙌']], m = moves[Math.floor(Math.random()*moves.length)];
   const sc = card(stage, `<div class="qbig ear">${m[1]}</div><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]); Q.W.G.pose(3);
-  setTimeout(() => { if(Q && sc.isConnected){ Q.W.G.pose(1); next(); } }, 6000); }   // nothing to tap: the stretch moves on by itself (HOS-1218-6)
+  let sd = false; const sgo = () => { if(sd || !Q || !sc.isConnected) return; sd = true; Q.W.G.pose(1); next(); }; setTimeout(sgo, 5000); Q.W.tap(sc, sgo); }   // HOS-1218-12: a tap on the card goes on at once   // nothing to tap: the stretch moves on by itself (HOS-1218-6)
 
 /* HEART: the treasure chest: a real word he can read now, a gift (no Right / Not yet) */
 function treasure(w, stage, ad, r){ stage.querySelectorAll('.qcard').forEach(x => { x.classList.add('out'); setTimeout(()=>x.remove(), 500); });
   card(stage, `<p class="qname">A treasure word!</p><div class="qbig ${bigOf(w)}">${heb(w.show)}</div><p class="qmean">${esc(w.mean)}</p>`, 'chest'); snd('jewel', 3); say('A treasure word! You can read it!');
   const R = Q.W.R; R.burst(innerWidth/2, innerHeight*.35, 70, ['#ffd34d','#fff6c8','#ffffff'], 420, 1.4, 80);
   ad.innerHTML = `<p class="qwhat">He reads it to you: <b>${esc(w.say)}</b> (${esc(w.mean)}). It goes into his treasury.</p>`; ad.hidden = false;
-  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 1800); }
+  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 900); }
 /* HEART: two slips in a row: a calm moment with a breathing lantern; the grown-up gets the words to say (WORLD-PLAN 4.8) */
 function breathe(s, stage, ad){ const B = root.KriahHeart.breathe(Q.o.name);
   card(stage, `<div class="qlantern" aria-hidden="true"><i></i></div><p class="qname">${esc(B.kid)}</p>`, 'breathe'); say(B.guide);
@@ -305,8 +319,8 @@ function end(s, stage, ad){
   ad.innerHTML = pr ? `<p class="qwhat qpraise">${esc(pr)}</p>${hm ? `<p class="qwhat qhome">${esc(hm.line)} ${heb(hm.show)}</p>` : ''}` : ''; ad.hidden = !pr;
   const chest = HT && !o.ear && r.pass && typeof Q.i==='number' ? HT.pass(o.S, o.day, r.landDone) : null; if(chest) o.save(true);   // HEART: every 5th lesson passed, a treasure chest
   if(Q.W.room) Q.W.after(2600 + 900*Math.min(12, Q.lights.filter(l=>l.on).length), () => { if(Q) lamps(Q.W.front); });   // after the lights flare: tap one to hear it
-  if(chest) return go(Q.W.front, 'Open the chest!', () => treasure(chest, stage, ad, r), 1600);
-  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); Q = null; GK().close(); oo.onDone(res); }, 1600);
+  if(chest) return go(Q.W.front, 'Open the chest!', () => treasure(chest, stage, ad, r), 900);
+  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); Q = null; GK().close(); oo.onDone(res); }, 900);
 }
 
 root.KriahQuest = {play, stop:()=>stop()};

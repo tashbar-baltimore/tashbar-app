@@ -600,7 +600,7 @@ body.inkk{overflow:hidden}
 .qsteps{margin:0;padding-left:22px;font:600 16px/1.5 Nunito,sans-serif}.qsteps li::marker{color:#ffe08a;font-weight:900}
 .qgo{position:absolute;right:max(4vw,30px);bottom:100px;z-index:7;min-height:0;padding:16px 38px;border-radius:999px;border:3px solid #fff3c0;cursor:pointer;
  background:linear-gradient(#ffe27a,#f2b51e 60%,#d18f0c);color:#3a2400;font:900 clamp(20px,2vw,26px) Nunito,sans-serif;box-shadow:0 14px 34px #000a,0 0 30px #ffd34d88;
- opacity:0;transform:translateY(30px) scale(.8);transition:opacity .5s,transform .6s cubic-bezier(.2,1.5,.4,1)}
+ opacity:0;transform:translateY(30px) scale(.8);transition:opacity .22s,transform .35s cubic-bezier(.2,1.5,.4,1)}   /* HOS-1218-12: comes in fast */
 .qgo.in{opacity:1;transform:none;animation:qglow 2.4s ease-in-out .6s infinite}
 .qgo.gone{opacity:0;transform:scale(1.3);animation:none}
 @keyframes qglow{50%{box-shadow:0 14px 34px #000a,0 0 54px #ffd34dcc}}
@@ -610,7 +610,7 @@ body.inkk{overflow:hidden}
 @media (max-width:760px){
  .kkguide.land{max-width:70vw}.kkguide.land .kkgen-wrap{height:22vh}.kkguide.land .kkscroll p{font-size:15px}
  .qstage{padding:70px 3vw 210px 3vw;align-items:flex-start;padding-top:90px}
- .qcard{max-width:94vw;min-width:0;width:92vw;padding:14px 16px}
+ .qcard{max-width:94vw;min-width:min(260px,80vw);width:auto;padding:14px 16px}   /* as wide as what is on it: the room shows round it (FEEDBACK HOS-1218-13) */
  .qbig{font-size:96px}.qbig.word{font-size:64px}.qbig.line{font-size:34px}.qbig.glyph{font-size:110px}
  .qposter{width:110px}.qgo{right:50%;transform:translateX(50%) scale(.8);bottom:auto;top:auto}.qgo.in{transform:translateX(50%)}
  .qgo{bottom:120px}.qadult{bottom:8px;padding:8px 10px}.qwhat{font-size:14px}
@@ -919,3 +919,5 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkdock.kkringdock .kkring.kkplaces{position:relative;left:auto;bottom:auto;transform:none;width:100%;height:min(190px,23vh);--sz:min(22vw,92px)}
 .kkdock.kkringdock .kkring.kkplaces .kkri{top:62%}
 .kkri.kkshut .kkrimg{filter:saturate(.45) brightness(.82) drop-shadow(0 10px 12px #0009)}
+/* FEEDBACK HOS-1218-13: a card that comes down in front of the stand: the stand's lip steps back so it never cuts across the card */
+.kkfront.inroom .qlip,.kkfront.inroom .kkroomlip{transition:opacity .4s}.kkfront.inroom.lowcard .qlip,.kkfront.inroom.lowcard .kkroomlip{opacity:0}
