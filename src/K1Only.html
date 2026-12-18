@@ -107,7 +107,14 @@ const GAME_CSS='<style id="k1fit">@media (min-width:900px){'+
  '.car{min-width:clamp(70px,11vh,110px)!important;height:clamp(62px,9.5vh,96px)!important;font-size:clamp(32px,5vh,50px)!important}'+
  '.spk{width:clamp(64px,9vh,88px)!important;height:clamp(64px,9vh,88px)!important;font-size:clamp(30px,4.2vh,40px)!important}'+
  'h1{font-size:clamp(26px,3.6vh,36px)!important}'+
- '}#home,h1 small{display:none!important}</style>';
+ '}'+
+ /* Short game windows: use the available height, not the desktop stage’s 540px minimum.
+    Pin only the number train toward the prompt, keeping other games' own scene layout. */
+ '@media(max-height:650px){.wrap:has(.scene>#sq){padding-block:8px 14px!important;gap:8px!important}.stage:has(.scene>#sq){min-height:0!important;padding:clamp(10px,2.4vh,16px)!important;gap:8px!important}'+
+ '.scene:has(>#sq){justify-content:flex-start;gap:10px;padding-top:clamp(8px,4vh,28px)}'+
+ '.scene:has(>#sq) .choices{gap:10px}.scene:has(>#sq) .ch{min-width:clamp(64px,17vw,112px)!important;height:clamp(60px,15vh,106px)!important;font-size:clamp(30px,7vh,54px)!important}'+
+ '.scene:has(>#sq)>#sq{gap:clamp(5px,1.5vw,14px)}.scene:has(>#sq) .car{min-width:clamp(40px,12vw,80px)!important;height:clamp(44px,11vh,66px)!important;font-size:clamp(22px,5vh,36px)!important}}'+
+ '#home,h1 small{display:none!important}</style>';
 const GAME_VOICE='<scr'+'ipt>(function(){var P={},n=0;'+
  'var S={speak:function(u){var id=++n;P[id]=u;try{if(u.onstart)u.onstart();}catch(e){}try{parent.postMessage({k1say:String(u.text||""),id:id},"*");}catch(e){}},'+
  'cancel:function(){P={};try{parent.postMessage({k1hush:1},"*");}catch(e){}},getVoices:function(){return [];},pause:function(){},resume:function(){},'+

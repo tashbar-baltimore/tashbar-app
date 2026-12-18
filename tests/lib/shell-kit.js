@@ -25,10 +25,21 @@ module.exports.page = async function (pg) {
     const t = document.createElement('div'); t.innerHTML = K.tile('zz-test'); const b = t.firstElementChild;
     o.tile = !!(b && b.classList.contains('tlk') && b.classList.contains('tlk-tile') && b.getAttribute('data-shdoor') === 'store' && b.getAttribute('data-shgo') === 'zz-test');
     o.listed = K.places('k').some(d => d.id === 'zz-test');
-    document.body.appendChild(t); b.click(); await sleep(60);
+    document.body.appendChild(t); b.focus(); b.click(); await sleep(60);
     const pgEl = document.getElementById('shk-zz-test');
     o.pageOpen = !!pgEl; if (pgEl) { const h = pgEl.querySelectorAll('.tlk-home'); o.houses = h.length; const r = h[0] && h[0].getBoundingClientRect(); o.houseTL = !!(r && r.left < 220 && r.top < 90); o.pageKit = onlyKit(pgEl); o.mains = pgEl.querySelectorAll('.tlk-main').length; o.cap = pgEl.querySelectorAll('.shk-top .shk-cap .shk-clock').length === 1 && pgEl.querySelectorAll('.shk-top .shk-cap .shk-cash').length === 1; h[0] && h[0].click(); await sleep(60); }
-    o.pageClosed = !document.getElementById('shk-zz-test'); t.remove();
+    o.pageClosed = !document.getElementById('shk-zz-test'); o.restored = document.activeElement===b;
+    b.focus(); K.page({id:'zz-keyboard', title:'Keyboard page',body:TLK.main('Keep going','data-zz="next"')});
+    const keypage=document.getElementById('shk-zz-keyboard'), first=keypage.querySelector('.tlk-home'), last=keypage.querySelector('.tlk-main');
+    o.active = document.activeElement===keypage;
+    last.focus(); document.dispatchEvent(new KeyboardEvent('keydown',{key:'Tab',cancelable:true}));
+    o.wrap = document.activeElement===first;
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Tab',shiftKey:true,cancelable:true}));
+    o.wrapBack = document.activeElement===last;
+    K.pop({id:'zz-keys-pop',title:'Keyboard pop-up'});
+    o.nestedFocus=keypage!==document.activeElement&&document.activeElement.closest('#shk-zz-keys-pop')!==null;
+    K.close('zz-keys-pop','x'); o.nestedRestore=document.activeElement===last;
+    K.close('zz-keyboard','x'); o.secondRestore=document.activeElement===b; t.remove();
     /* THE CLOCK AND HIS MONEY ON EVERY PAGE (HoS 2026-12-02): also on a page that asks for no money */
     K.page({ id: 'zz-nocash', world: 'k', title: 'Made-up page', cash: false, body: '<p>Hi</p>' }); await sleep(30); { const e = document.getElementById('shk-zz-nocash'); o.capAlways = !!e && e.querySelectorAll('.shk-cap .shk-clock').length === 1 && e.querySelectorAll('.shk-cap .shk-cash').length === 1; K.close('zz-nocash', 'x'); await sleep(20); }
     let closed = '';
@@ -53,7 +64,8 @@ module.exports.page = async function (pg) {
   if (o.kit) {
     chk(o.tile && o.listed, "a place's tile is the kit's tlk-tile with its door (data-shdoor) and is listed");
     chk(o.pageOpen && o.houses === 1 && o.houseTL && o.pageKit && o.mains <= 1, 'a full page has one house top left, at most one main button, only kit buttons');
-    chk(o.pageClosed, 'the house closes the page');
+    chk(o.pageClosed && o.restored, 'the house closes the page and returns focus to its opener');
+    chk(o.active&&o.wrap&&o.wrapBack&&o.nestedFocus&&o.nestedRestore&&o.secondRestore, 'keyboard focus stays in the top shell and returns to the actual opener on close');
     chk(o.cap && o.capAlways, 'every page has the clock and his money in one capsule at the top (HoS 2026-12-02: "the money should be on every page"), also a page that asks for no money');
     chk(o.popOpen && o.xs === 1 && o.xTR && o.popKit, 'a pop-up has one round x top right and only kit buttons');
     chk(o.escClosed && o.outClosed, 'Escape and a tap outside close a pop-up');

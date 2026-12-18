@@ -21,7 +21,7 @@
 #tp .p-right{display:flex;align-items:center;gap:10px;flex:0 1 420px;justify-content:flex-end}
 #tp .p-find{flex:1 1 220px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;font-size:14px}
 #tp .p-out{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;white-space:nowrap}
-#tp .p-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:-10px;padding-bottom:8px}
+#tp .p-nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:-10px;padding-bottom:8px}
 #tp .p-nav button{padding:8px 10px;border-radius:8px;font-weight:700;font-size:15px;white-space:nowrap;flex:0 0 auto}
 #tp .p-nav button:hover{background:var(--soft)}
 #tp .p-nav button.p-open{background:var(--navy);color:#fff}
@@ -269,6 +269,9 @@
  var GSUB=[['MATH','Math'],['READ','Reading'],['LANG','Writing & Language'],['SCI','Science'],['SS','Social Studies'],['COMP','Computing & Code']];
  var ELEC=[['ART','Art'],['BEAT','Rhythm'],['FIX','Fixing things'],['FNATURE','Fun facts: nature'],['FNUM','Fun facts: numbers'],['FPAST','Fun facts: the past'],['FTECH','Fun facts: technology'],['FUSA','Fun facts: the USA'],['FWORLD','Fun facts: the world'],['KITCH','Kitchen skills'],['KNOT','Knots'],['LOGIC','Logic puzzles'],['MUS','Music'],['NUC','Nuclear science'],['PHOTO','Photography'],['PIANO','Piano'],['SEW','Sewing'],['SPEAK','Public speaking'],['WOOD','Woodworking']];
  var GAMES=[['Kodesh games',[[0,'Kodesh Quest'],[1,'Torah Tracks'],[2,'Taryag Quest'],[3,'Chumash & Timeline Lab'],[4,'Chumash by Parsha']]],['Play together',[[5,'Chavrusa Arena']]],['Review games',[[6,'Mistake Detective'],[7,'Daily Mix']]],['Workbooks',[[8,'Block Builders workbook']]],['Free time',[[9,'The Golden City'],[10,'Game Pavilion'],[11,'Joke Jar'],[12,'Music player']]]];
+ /* Reserve enough room for a visible More button instead of clipping navigation. */
+ var navMed=[window.matchMedia('(max-width:1020px)'),window.matchMedia('(max-width:790px)'),window.matchMedia('(max-width:500px)')];
+ function navCount(){return navMed[2].matches?2:navMed[1].matches?4:navMed[0].matches?6:MENUS.length;}
  var MENUS=[['ks','Limudei Kodesh'],['gs','General Studies'],['ls','Skills'],['games','Games'],['students','Students'],['teachers','Teachers'],['parents','Parents'],['admin','Administration'],['review','Review']];
 
  var P={view:'home',menu:null,cal:null,setup:null,wk:0,edit:null,shown:false};
@@ -276,15 +279,21 @@
  function grp(h,boxes){ return '<div class="p-grp">'+(h?'<h4>'+esc(h)+'</h4>':'')+'<div class="p-boxes">'+boxes.join('')+'</div></div>'; }
  function cur(h){ return 'data-cur="'+esc(h)+'"'; }
  function drop(m){
+  if(m==='more') return grp('More staff tools',MENUS.slice(navCount()).map(function(x){ return bx(x[1],'','data-m="'+x[0]+'"'); }));
   if(m==='ks') return grp('',KODESH.map(function(k,i){ return bx(k[1],k[2],cur('ks-'+k[0]),'Step '+(i+1)); }));
   if(m==='gs') return GSUB.map(function(s){ return grp(s[1],[1,2,3,4,5,6,7,8,9].map(function(L){ return bx(L===1?'Kindergarten':'Grade '+(L-1),'',cur('gs-'+s[0]+'~'+L)); })); }).join('');
   if(m==='ls') return grp('Life skills',[bx('Life & Money','',cur('ls-LIFE')),bx('Trades','',cur('ls-VOC')),bx("B'Simcha",'',cur('ls-SIM'))])+grp('Electives',ELEC.map(function(e){ return bx(e[1],'',cur('ls-ELEC-'+e[0])); }));
   if(m==='games') return GAMES.map(function(g){ return grp(g[0],g[1].map(function(x){ return bx(x[1],'',cur('game-'+x[0])); })); }).join('');
   if(SECT[m]){ var g={}; TOOLS.forEach(function(t,i){ if(t[0]!==m) return; if(t[4]==='Head of School'&&!me().head) return;   /* only what this person can open */ (g[t[1]]=g[t[1]]||[]).push(bx(t[2],t[3],'data-tool="'+i+'"')); }); return esc(SECT[m][1])+'</p>'+Object.keys(g).map(function(k){ return grp(k,g[k]); }).join(''); }
   return ''; }
- function nav(){ var v=P.view; $('tpNav').innerHTML=MENUS.map(function(m){ var on=v===m[0]||(m[0]==='teachers'&&(v==='calendar'||v==='class'))||(m[0]==='admin'&&(v==='replies'||v==='boys'||v==='boy'||v==='addboy'))||(P.curSec===m[0]&&v==='cur')||(P.toolSec===m[0]&&v==='tool');
-   return '<button data-m="'+m[0]+'" class="'+(on?'p-on ':'')+(P.menu===m[0]?'p-open':'')+'" aria-expanded="'+(P.menu===m[0])+'">'+esc(m[1])+(m[0]==='review'?'':'<span class="p-v">▼</span>')+'</button>'; }).join('');
-  $('tpMM').hidden=!P.menu; $('tpMMin').innerHTML=P.menu?drop(P.menu):''; }
+ function nav(){ var v=P.view, count=navCount(), more=MENUS.length>count, hidden=MENUS.slice(count);
+   if(!more && P.menu==='more') P.menu=null;
+   $('tpNav').innerHTML=MENUS.slice(0,count).map(function(m){ var on=v===m[0]||(m[0]==='teachers'&&(v==='calendar'||v==='class'))||(m[0]==='admin'&&(v==='replies'||v==='boys'||v==='boy'||v==='addboy'))||(P.curSec===m[0]&&v==='cur')||(P.toolSec===m[0]&&v==='tool');
+     return '<button type="button" data-m="'+m[0]+'" class="'+(on?'p-on ':'')+(P.menu===m[0]?'p-open':'')+'"'+(m[0]==='review'?'':' aria-controls="tpMM" aria-expanded="'+(P.menu===m[0])+'"')+'>'+esc(m[1])+(m[0]==='review'?'':'<span class="p-v" aria-hidden="true">▼</span>')+'</button>'; }).join('');
+   if(more){ var expanded=P.menu==='more'||hidden.some(function(m){return m[0]===P.menu;}); $('tpNav').insertAdjacentHTML('beforeend','<button type="button" data-m="more" aria-controls="tpMM" aria-expanded="'+expanded+'" class="'+(expanded?'p-open':'')+'">More<span class="p-v" aria-hidden="true">▼</span></button>'); }
+   $('tpMM').hidden=!P.menu; $('tpMMin').innerHTML=P.menu?drop(P.menu):''; }
+ function focusMenu(m){ var a=$('tpNav').querySelector('[data-m="'+m+'"]')||$('tpNav').querySelector('[data-m="more"]'); if(a) a.focus({preventScroll:true}); }
+ navMed.forEach(function(media){media.addEventListener('change',function(){ if($('tp').style.display!=='none') nav(); });});
 
  /* ---------- pages ---------- */
  function show(main){ $('tpCur').hidden=!!main; $('tpM').hidden=!main; }
@@ -632,7 +641,12 @@
   if(d.addgo){ var A=P.add; A.name=$('tpAn').value.trim(); A.grade=$('tpAg').value; A.code=$('tpAc').value.trim(); b.disabled=true;
    (A.code?Promise.resolve({code:A.code}):call('sgFreeCode',tok())).then(function(r){ A.code=r.code; return call('sgAddStudent',tok(),A.name,A.grade==='K'?'K':A.grade,A.code,true); })
     .then(function(r){ var id=(r&&(r.id||r.sid))||''; P.add={done:{name:A.name,code:A.code,id:id}}; P.B&&(P.B.list=null); render(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
-  if(d.m){ if(d.m==='review'){ openCur('review','review'); return; } P.menu=P.menu===d.m?null:d.m; nav(); return; }
+  if(d.m){ if(d.m==='review'){ openCur('review','review'); return; }
+   var m=d.m, submenu=$('tpMMin').contains(b);
+   P.menu=P.menu===m||(m==='more'&&MENUS.slice(navCount()).some(function(x){return x[0]===P.menu;}))?null:m;
+   nav();
+   if(submenu && P.menu){ var first=$('tpMMin').querySelector('button'); if(first) first.focus(); else focusMenu(m); } else focusMenu(m);
+   return; }
   if(d.go!=null){ go(d.go||'home'); return; }
   if(d.cur){ var sec=/^ks-/.test(d.cur)?'ks':/^gs-/.test(d.cur)?'gs':/^ls-/.test(d.cur)?'ls':/^game/.test(d.cur)?'games':''; openCur(d.cur,sec); return; }
   if(d.tool){ P.menu=null; openTool(Number(d.tool)); return; }
@@ -671,7 +685,7 @@
   if(id==='tpBp'){ var w=e.target.value.trim().toLowerCase(), pp=$('tpBpp'); if(!w){ pp.hidden=true; } else { var L=findL(w,25);
     pp.innerHTML=L.length?L.map(function(x){ return '<button data-bpin="'+esc(x[0])+'" data-n="'+esc(x[1])+'">'+esc(x[1])+' <small>'+esc(x[2]||'')+' · '+esc(x[0])+'</small></button>'; }).join(''):'<div style="padding:8px 10px;color:var(--mut);font-size:14px">No lesson matches.</div>'; pp.hidden=false; } } if(id==='tpLq') pick(e.target.value.trim()); if(id==='tpCq') cpick(e.target.value.trim());
   if(id==='tpCb'){ var f=P.C.form; f.q=e.target.value; f.name=$('tpCnm').value; f.subject=$('tpCsu').value; clearTimeout(P.cbt); P.cbt=setTimeout(function(){ render(); var x=$('tpCb'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },250); } });
- document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||$('tp').style.display==='none') return; if(!$('tpDr').hidden) closeEd(); else if(P.menu){ P.menu=null; nav(); } });
+ document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||$('tp').style.display==='none') return; if(!$('tpDr').hidden) closeEd(); else if(P.menu){ var m=P.menu; P.menu=null; nav(); focusMenu(m); } });
  var qt=null; $('tpQ').addEventListener('input',function(){ clearTimeout(qt); var v=this.value.trim(); qt=setTimeout(function(){ if(v) openCur('','',v); },350); });
 
  /* ---------- start: the portal is the staff front door once a staff member is signed in ---------- */

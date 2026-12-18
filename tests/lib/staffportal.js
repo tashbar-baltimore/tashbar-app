@@ -26,6 +26,20 @@ module.exports = async function staffPortal(browser) {
       else opened++;
       S.errs.slice(before).forEach(e => fails.push('staff portal page:' + k + ': ' + e));
     }
+    await pg.setViewportSize({ width: 800, height: 600 });
+    try {
+      const more = pg.locator('#tpNav [data-m="more"]');
+      await more.waitFor({ timeout: 3000 });
+      const r=await more.boundingBox();
+      if(!r || r.x+r.width>800) fails.push('staff portal: More is clipped on the short Chromebook');
+      await more.click();
+      await pg.locator('#tpMM [data-m="admin"]').waitFor({timeout:3000});
+      await pg.locator('#tpMM [data-m="review"]').waitFor({timeout:3000});
+      await pg.locator('#tpMM [data-m="admin"]').click();
+      if((await more.getAttribute('aria-expanded'))!=='true') fails.push('staff portal: More does not reflect the open Administration menu');
+      await pg.keyboard.press('Escape');
+      if(!(await more.evaluate(b=>document.activeElement===b))) fails.push('staff portal: Escape did not return to More');
+    } catch(e) { fails.push('staff portal: 800px menu overflow check: '+String(e.message).slice(0,190)); }
     (await pg.evaluate(() => window.__srvErr || [])).forEach(e => fails.push('staff portal: server call failed: ' + e));
     const out = await pg.evaluate(() => { let went = ''; window.open = u => { went = String(u); return null; };   /* Sign out goes back to the sign-in screen; caught here so the page stays */
       const b = document.querySelector('#tp [data-out]'); if (b) b.click(); let s = 'x'; try { s = sessionStorage.getItem('tl-session'); } catch (e) {} return { s, went }; });
