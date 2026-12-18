@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 5 step (RI.5.6). He reads three accounts of the Great Baltimore Fire of 1904: a fireman's, a newspaper-style report and a shopkeeper's letter (1.0's own passage). He finds the facts they share, what each writer cares about most, and how each writer's point of view (who he is, where he stood, why he wrote) shapes what he tells. Then he judges which account to trust for which kind of fact. Then a memory and a history with help, and three new accounts alone.",
  "meta": {
   "jobId": "T-0040",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -228,10 +228,8 @@
     ],
     "answer": "A writer who gathered facts for the whole city",
     "proof": [
-     "It burned for about thirty hours.",
      "More than 1,500 buildings are gone, across about 70 city blocks of downtown.",
      "Firemen came by train from Washington, Philadelphia and New York.",
-     "The fire was stopped at the Jones Falls, a river through the city.",
      "No deaths from the fire itself have been reported."
     ],
     "pickHint": "Does the report ever say “I” or “we”? Are its numbers about one block or about all of downtown?",
@@ -266,11 +264,11 @@
    "ask": {
     "q": "Why does Mendel never tell how many buildings burned?",
     "choices": [
-     "He tells his family what matters to them: his people and his shop.",
-     "He was not downtown that night, so he never saw the fire.",
-     "He wants to hide from his family how much he lost."
+     "His family cares about his people and his shop, not numbers.",
+     "He was not downtown that night, so he never saw the fire at all.",
+     "He wants to hide from his family how much he lost in the fire."
     ],
-    "answer": "He tells his family what matters to them: his people and his shop.",
+    "answer": "His family cares about his people and his shop, not numbers.",
     "proof": [
      "Baruch Hashem, we are all safe.",
      "My little seforim store is gone.",
@@ -286,11 +284,11 @@
      "text": "Dear Bubby, I made the hockey team! The tryout was hard, and I fell twice. Ima says you can come to my first game.",
      "q": "Why does the boy never tell how many boys tried out?",
      "choices": [
-      "He writes his Bubby what she cares about: him.",
-      "He did not see the other boys.",
-      "He is sad he fell twice."
+      "Bubby cares about him, not the other boys.",
+      "He did not see the other boys at the tryout.",
+      "He is upset that he fell twice at the tryout."
      ],
-     "answer": "He writes his Bubby what she cares about: him.",
+     "answer": "Bubby cares about him, not the other boys.",
      "proof": [
       "I made the hockey team!",
       "Ima says you can come to my first game."
@@ -374,8 +372,8 @@
      "q": "How are the two good-news lines different?",
      "choices": [
       "One is about the whole city, and one is about one home.",
-      "Both are about Dovid's home.",
-      "They disagree about the floods."
+      "One is about Dovid's home, and one is about Zeidy's home.",
+      "They disagree about whether there were floods."
      ],
      "answer": "One is about the whole city, and one is about one home.",
      "proof": [
@@ -842,7 +840,14 @@
    "'Same fact, two sizes': 'Tell Mama ... Shabbos' counts as proof; silly choice replaced by 'Both mean the whole city'.",
    "Should-fix also done: right answers no longer the longest; '140 acres' is '70 city blocks'; the Jones Falls explained as a river; dateline says the fire was brought under control on Monday; 'hoarse' is 'sore'; 'outside writer' is 'a writer who gathered facts for the whole city'; a 'which to trust' question added to the new case; silly choices in the trust page, its twin and check Q2 replaced; watch alt text and the Mendel slot icon fixed.",
    "v2 checker fixes: twins for the 3 new-case questions (flood diary, big snow, shul lights); hook line shortened to 28 words; right answers no longer the longest (review, shared fact, new case).",
-   "fresh-review must-fixes applied: every 'which account to trust' choice names a different source (Mendel's line added to the trust page; 'Both: ...' in the twins and the case); big-snow twin answer said as a fact; Mendel's wrong choice is now a guess the text rules out; also the 'nobody had electricity' overstatement, two case pick hints that ruled out choices, the check's two 'Zeidy ...' choices, and the next-day ask that let him match 'every'."
+   "fresh-review must-fixes applied: every 'which account to trust' choice names a different source (Mendel's line added to the trust page; 'Both: ...' in the twins and the case); big-snow twin answer said as a fact; Mendel's wrong choice is now a guess the text rules out; also the 'nobody had electricity' overstatement, two case pick hints that ruled out choices, the check's two 'Zeidy ...' choices, and the next-day ask that let him match 'every'.",
+   "v4: fresh-review must-fix and odd-shape fix (MISTAKES 111/114): scene 6 and its twin rewritten in one plain form (no lone colon, right no longer the longest); should-fixes: scene 8 twin wrong choice is also a contrast ('Dovid's home / Zeidy's home'); scene 5 key drops 'thirty hours' and the Jones Falls line (MISTAKES 112). Not done: check ask 3 proofAll (optional), rebbe flags left for a rebbe."
+  ],
+  "changedQs": [
+   "Why does Mendel never tell how many buildings burned?",
+   "Why does the boy never tell how many boys tried out?",
+   "How are the two good-news lines different?",
+   "What is the report's point of view?"
   ]
  }
 }

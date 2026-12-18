@@ -15,6 +15,7 @@ import { createSky } from './world.js';
 const B = window.SKYBANK, H = window.SKYHELP, S = window.STAGE, esc = H.esc;
 const KEY = 'sky2', RUN = 20, REVIEW = 4, PASS = 17, FAST = 6, ZOOM = 4.5;   /* FAST: seconds for a crystal; ZOOM: a right first try this quick zooms him over with a trick (no money for speed) */
 const CH = { c1: 'The Meadow Valley', c2: 'The River Gorge', c3: 'The Pine Cliffs', c4: 'The High Falls', c5: 'The Eagle Peaks', c6: 'The Summit Road' };
+B.chapters.forEach(c => { if (!CH[c.id]) CH[c.id] = c.name; });   /* chapters 7-10 name themselves in bank.js (the map's chapter label was blank there) */
 const GEAR = [   /* things he keeps: a chapter finished upgrades his road, and they change the game */
   { id: 'rails', ch: 'c1', name: 'Rope rails', what: 'Every bridge you build gets rope rails.' },
   { id: 'lamps', ch: 'c2', name: 'Bridge lamps', what: 'A lamp lights at the end of every bridge.' },
@@ -98,7 +99,7 @@ function map() {
     pts.push({ x: 75 + c * (750 / Math.max(1, chs.length - 1)), y: 500 - k * (420 / Math.max(3, inCh.length)) - (c % 2) * 30 }); });
   let path = 'M ' + pts.map(p => p.x + ' ' + p.y).join(' L ');
   svg += '<path d="' + path + '" fill="none" stroke="#c99a52" stroke-width="7" stroke-dasharray="14 8" stroke-linecap="round"/>';
-  chs.forEach((c, i) => { svg += '<text x="' + (75 + i * (750 / Math.max(1, chs.length - 1))) + '" y="34" text-anchor="middle" font-size="15" font-weight="900" fill="#2b4a6a">' + esc(c.name.replace('The ', '')) + '</text>'; });
+  chs.forEach((c, i) => { svg += '<text x="' + (75 + i * (750 / Math.max(1, chs.length - 1))) + '" y="' + (chs.length > 6 && i % 2 === 0 ? 56 : 34) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#2b4a6a">' + esc(c.name.replace('The ', '')) + '</text>'; });   /* many chapters: names on two rows so they never run together (the even columns' islands sit lower) */
   B.levels.forEach((l, i) => { const p = pts[i], done = passed(l.id), here = l.id === nx.id, st = P.lv[l.id] || {}, open = done || here;
     svg += '<g class="sk-isl' + (here ? ' here' : '') + '" data-lv="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(l.name) + '">' +
       '<ellipse cx="' + p.x + '" cy="' + p.y + '" rx="' + (chs.length > 6 ? 48 : 54) + '" ry="20" fill="' + (done ? '#7cc36a' : open ? '#a8d890' : '#cfe0d0') + '" stroke="' + (here ? '#e0452b' : '#5a7a4a') + '" stroke-width="' + (here ? 5 : 2) + '"/>' +
