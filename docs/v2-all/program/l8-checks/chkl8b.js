@@ -58,11 +58,40 @@ function drawn(h) { const L = ['#1f6fb2', '#c0392b'].map(c => { const m = String
   const x = (L[1][1] - L[0][1]) / (L[0][0] - L[1][0]); return { x, y: L[0][0] * x + L[0][1] }; }
 const same = (p, q) => near(p[0], q[0]) && near(p[1], q[1]);
 const EQ = /([-−\d(][^=?]*?[a-z][^=?]*=[^=?]*?[\d)a-z])(?=$|[.?] )/;
+/* powers as the screen writes them: 2⁵, 10⁻³, 384,000 */
+const SUPD = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+const ev = e => { e = String(e).replace(/,/g, '').replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '**(' + [...m].map(c => SUPD[c]).join('') + ')').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').trim();
+  if (!/^[\d.()+\-*/ ]+$/.test(e)) return NaN; return Function('return (' + e + ')')(); };
+const SUPS = /[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/;
+const isSci = o => { const m = String(o).match(/^([\d.]+) × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+$/); return !!m && +m[1] >= 1 && +m[1] < 10; };
+const lg = (v, b) => Math.round(Math.log(v) / Math.log(b) * 1e9) / 1e9;
 function checkItem(it) {
   items++;
   const show = strip(it.show || ''), say = strip(it.say || ''); let m;
   const key = v => { if (it.kind === 'pad') { if (!near(+it.n, v)) fail(it, 'key ' + it.n + ' but the screen gives ' + v); } else if (it.kind === 'pick') one(it, it.opts.map(o => near(num(o), v)), 'value pick'); hand.done = 1; };
   if (/What went wrong/.test(say)) return;
+  /* powers and scientific notation (exp9) */
+  if (SUPS.test(show + say) || /ⁿ/.test(show) || /scientific|times as big|power of 10|missing power|missing number/.test(say)) {
+    const big = show.match(/^[^:]*: (.*?\?)(?: ([^?]*) = \?)?$/);
+    if (/which one finds it|work it out/.test(say) && big) { const st = big[1]; let t;
+      if ((m = st.match(/^(.*) = 10ⁿ\. n\?$/))) t = lg(ev(m[1]), 10);
+      else if ((m = st.match(/^([\d,]+) km = ([\d.]+) × 10ⁿ\. n\?$/))) t = lg(ev(m[1]) / +m[2], 10);
+      else if ((m = st.match(/is ([\d.]+ × 10\S+) km away\. The moon is about ([\d.]+ × 10\S+) km\. How many times as far\?$/))) t = ev(m[1]) / ev(m[2]);
+      else if ((m = st.match(/A grain is ([\d.]+ × 10\S+) m wide\. How many in a row make 1 m\?$/))) t = 1 / ev(m[1]);
+      else return fail(it, 'big story with no rule');
+      if (it.kind === 'pick') return one(it, it.opts.map(o => near(calc(o), t)), 'big way');
+      if (!big[2] || !near(calc(big[2]), t)) fail(it, 'big way does not give the answer'); return key(t); }
+    if (say === 'Which is the same?') { const v = ev(show); return one(it, it.opts.map(o => near(ev(o) / v, 1)), 'same power'); }
+    if (say === 'Which is in scientific notation?') { const v = ev(show.match(/All three are ([\d,.]+)\./)[1]);
+      it.opts.forEach(o => { if (!near(ev(o) / v, 1)) fail(it, o + ' is not ' + v); }); return one(it, it.opts.map(isSci), 'scientific'); }
+    if (it.kind === 'who') { const v = ev(show); return one(it, it.opts.map(o => { const x = (o.say.match(/^It is (.*?)\. /) || [])[1]; return !!x && isSci(x) && near(ev(x) / v, 1); }), 'who sci'); }
+    if (say === 'How many times as big?') { const n2 = nums(it.show); return key(ev(n2[0]) / ev(n2[1])); }
+    if ((m = show.match(/^(.*) = ([\d.]+) × 10 \?$/))) return key(lg(ev(m[1]) / +m[2], 10));
+    if ((m = show.match(/^(.*) = (\d+) \?$/))) return key(lg(ev(m[1]), +m[2]));
+    if ((m = show.match(/^(.*) = 1 ÷ \?$/))) return key(1 / ev(m[1]));
+    if ((m = show.match(/^(.*) = \?$/))) { const parts = m[1].split(' = '); parts.forEach(q => { if (!near(ev(q) / ev(parts[0]), 1)) fail(it, q + ' is not ' + parts[0]); }); return key(ev(parts[0])); }
+    if (it.kind === 'pick' && (m = say.match(/^What is (.*)\?$/))) { if (!near(ev(m[1]), ev(show))) fail(it, 'shown is not ' + m[1]); return key(ev(show)); }
+  }
   if (it.then) checkItem(it.then);
   /* systems: two equations on the screen, or two lines on the grid */
   const E2 = nums(it.show || '').filter(e => /=/.test(e) && /y/.test(e + nums(it.show || '').join(' ')));
