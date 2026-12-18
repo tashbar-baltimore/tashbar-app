@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 2 step (new). He reads a little story and a poem that tell about the same thing, rain on the sukkah, and fills a side-by-side card: what is the same, what only the story tells, what only the poem tells. Then two short pairs of stories: one with help, one alone.",
  "meta": {
   "jobId": "T-0037",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 2 reading, after READ.LIT.L03.01 Retell It (T-0009). New lesson: 1.0 has no Grade 2 lesson that compares two versions of a story.",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-18",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
@@ -464,11 +464,11 @@
    "ask": {
     "q": "How are the two endings different?",
     "choices": [
-     "One ends wet. One ends sunny.",
-     "In both, the sun comes out to shine.",
-     "In both, a drop of rain falls on Eli."
+     "The story ends wet. The poem ends sunny.",
+     "The story ends sunny. The poem ends wet.",
+     "The story ends wet. The poem ends wet too."
     ],
-    "answer": "One ends wet. One ends sunny.",
+    "answer": "The story ends wet. The poem ends sunny.",
     "proof": [
      [
       "A drop fell on Eli."
@@ -487,8 +487,8 @@
      "q": "How are the two endings different?",
      "choices": [
       "In the story it falls. In the poem it flies.",
-      "In both, the kite falls down.",
-      "In both, the kite goes up."
+      "In the story it flies. In the poem it falls.",
+      "In the story it falls. In the poem it falls too."
      ],
      "answer": "In the story it falls. In the poem it flies.",
      "proof": [
@@ -561,11 +561,11 @@
     {
      "q": "What is the same in both stories?",
      "choices": [
-      "Yossi can't find something.",
-      "In both, his dog finds it for him.",
-      "In both, Abba finds it for him."
+      "In both, the boy can't find something.",
+      "In both, his dog finds the mitten for him.",
+      "In both, Abba finds the mitten for him."
      ],
-     "answer": "Yossi can't find something.",
+     "answer": "In both, the boy can't find something.",
      "proof": [
       "Yossi lost his mitten."
      ],
@@ -579,11 +579,11 @@
       "text": "Story 1: Tuvia lost his hat. Zeidy found it.\n\nStory 2: Tuvia lost his hat. His cat found it.",
       "q": "What is the same in both stories?",
       "choices": [
-       "Tuvia can't find something.",
-       "In both, Zeidy finds it for him.",
-       "In both, his cat finds it for him."
+       "In both, the boy can't find something.",
+       "In both, Zeidy finds the hat for him.",
+       "In both, his cat finds the hat for him."
       ],
-      "answer": "Tuvia can't find something.",
+      "answer": "In both, the boy can't find something.",
       "proof": [
        "Tuvia lost his hat."
       ],
@@ -892,7 +892,12 @@
    "v2: pictures that showed the answer (the chain, the rainbow) now show after he answers.",
    "v2: wrong choices now about things on their own page; right choices said as conclusions; the right choice is no longer the longest in most asks; hook cut to 20 words.",
    "v2: the new case (mitten), the check (challah) and tomorrow (snow) cut to 20 words; Rivky and Ima changed to Abba and Zeidy.",
-   "15 Dec 2026 must-fix pass: poem lines short; last case single true difference; proof keys fixed; pictures neutral; kodesh touches listed for a rebbe (left as is)."
+   "15 Dec 2026 must-fix pass: poem lines short; last case single true difference; proof keys fixed; pictures neutral; kodesh touches listed for a rebbe (left as is).",
+   "18 Dec 2026: odd-shape fix (MISTAKES 111/113/114): 4 compare questions rewritten so every choice has the same shape and names each text."
+  ],
+  "changedQs": [
+   "How are the two endings different?",
+   "What is the same in both stories?"
   ]
  }
 }

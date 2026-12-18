@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4 step of the 'Prove it with the text' ladder. He reads the first two chapters of a real library chapter book and proves each answer by tapping the exact words. Most questions are pick-and-prove: he picks the answer (said in other words than the story), then taps the words that make it true.",
  "meta": {
   "jobId": "T-0006",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -12,7 +12,7 @@
   "pathPosition": "After READ.COMP.L05.05 Where Does the Answer Live?; before READ.COMP.L05.07 Quote It or Say It",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-18",
   "from1": {
    "lessonId": "READ.COMP.L05.06",
    "title": "Prove It!",
@@ -478,13 +478,13 @@
    "alt": "A boy in a green apron slides down a steep, rainy slope after a red cap.",
    "text": "A gust came roaring up the slope. It snatched the cap right off his head. The cap tumbled once in the air, landed on the slope, and rolled away down the hill like a red wheel, bouncing between the bushes. \"My cap!\" yelled Tzvi Hirsch. And without one more word, he ran after it.",
    "ask": {
-    "q": "Does this fit what you already know about Tzvi Hirsch?",
+    "q": "What does this show again about Tzvi Hirsch?",
     "choices": [
-     "Yes: he rushes before he stops to think.",
-     "No: he usually stops and looks first.",
-     "No: he does not care much about his things."
+     "He rushes before he stops to think.",
+     "He stops and looks before he moves.",
+     "He does not care much about his things."
     ],
-    "answer": "Yes: he rushes before he stops to think.",
+    "answer": "He rushes before he stops to think.",
     "proof": [
      "And without one more word, he ran after it."
     ],
@@ -494,13 +494,13 @@
     "showWhy": "He ran after it without a word, just like he runs everywhere.",
     "twin": {
      "text": "Yehuda always counts his change twice. At the store, the man gave him two coins. Yehuda stopped. He counted them once, then once again, before he left.",
-     "q": "Does this fit what you know about Yehuda?",
+     "q": "What does this show again about Yehuda?",
      "choices": [
-      "Yes: he checks things with care.",
-      "No: he counts his change only once.",
-      "No: he never looks at money."
+      "He checks things with care.",
+      "He counts his change only once.",
+      "He never looks at his money."
      ],
-     "answer": "Yes: he checks things with care.",
+     "answer": "He checks things with care.",
      "proof": [
       "Yehuda always counts his change twice.",
       "He counted them once, then once again, before he left."
@@ -664,8 +664,8 @@
      "q": "Was the word an easy one for Yossi?",
      "choices": [
       "No, he had to slow down and think.",
-      "Yes, he said it fast without thinking.",
-      "Yes, he closed his eyes and guessed."
+      "No, he did not know the word at all.",
+      "Yes, he said it fast without thinking."
      ],
      "answer": "No, he had to slow down and think.",
      "proof": [
@@ -936,7 +936,13 @@
    "Cap page has a title naming the cap; \"Mr.\" no longer splits a sentence in the player.",
    "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
    "15 Dec 2026: fresh-review must-fixes applied: weather and trail choices rebuilt from the text, review text counts the fish, Reb Akiva needs face + action, cap key trimmed, last case choices from the text plus a said-or-figured-out question.",
-   "15 Dec 2026 (2nd review): scene 6/8 wrong choices from the page; last case Q3 matches its proof; tomorrow Q2 'happy'; tomorrow Q3 added (said outright vs figured out)."
+   "15 Dec 2026 (2nd review): scene 6/8 wrong choices from the page; last case Q3 matches its proof; tomorrow Q2 'happy'; tomorrow Q3 added (said outright vs figured out).",
+   "18 Dec 2026: odd-shape fix (MISTAKES 111/114): 3 questions where the right Yes/No label stood alone rewritten."
+  ],
+  "changedQs": [
+   "What does this show again about Tzvi Hirsch?",
+   "What does this show again about Yehuda?",
+   "Was the word an easy one for Yossi?"
   ]
  }
 }

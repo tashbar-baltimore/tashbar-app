@@ -664,7 +664,7 @@
       var mine2 = seq;
       W.wrong(k, rk, function () { if (mine2 !== seq) return;
         $('#levers').innerHTML = '<div class="sw-nextwrap">' + go(last ? 'Next cars' : 'Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
-        $('#nextcar').onclick = function () { cutCar(); }; }, it.plate === '?' ? right : '');
+        $('#nextcar').onclick = function () { cutCar(); }; }, (it.plate === '?' || it.plate === '…') ? right : '');
       setTimeout(hud, 160);
     }
   }
@@ -709,7 +709,7 @@
       var mine2 = seq;
       W.wrong(k, rk, function () { if (mine2 !== seq) return;
         $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
-        $('#nextcar').onclick = function () { next(); }; }, it.plate === '?' ? right : '');
+        $('#nextcar').onclick = function () { next(); }; }, (it.plate === '?' || it.plate === '…') ? right : '');
       setTimeout(hud, 160);
     }
   }

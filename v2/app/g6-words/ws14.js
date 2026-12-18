@@ -20,7 +20,7 @@ SENT: {
  friendship: 'Their ___ lasted many years.', leadership: 'The captain showed good ___.', hardship: 'The family had a ___ when Abba lost his job.', ownership: 'Write your name to show ___ of the book.', membership: 'He has a ___ in the chess club.', citizenship: 'He got his American ___.'
 },
 CLUE: { electricity: 'the power that runs lamps and machines', equipment: 'the tools you need for a job', hardship: 'a very hard time', ability: 'being able to do something', payment: 'money you give for something', reality: 'what is real' },
-RHY: [ ['pay', ['day', 'play'], ['payment', 'pie']], ['need', ['seed', 'feed'], ['leader', 'nod']], ['friend', ['bend', 'send'], ['fried', 'friendship']] ],
+RHY: [ ['pay', ['day', 'play'], ['payment', 'pie']], ['ship', ['chip', 'trip'], ['shop', 'friendship']], ['friend', ['bend', 'send'], ['fried', 'friendship']] ],
 warm: [ ['ancient', 'The pyramids are very ancient.'], ['different', 'Each snowflake is different.'] ],
 review: [ ['creative', 'He made a creative card for Bubby.'], ['positive', 'Stay positive and try again.'] ],
 heart: [ ['science', 'We did an experiment in science.'], ['cough', 'Cover your mouth when you cough.'] ],
@@ -41,7 +41,7 @@ who: { kind: 'who', say: 'How do you spell "ability"? Who’s right?', show: '<p
  why: 'Able changes to abil: abil + ity. <b>ability</b>.', pay: 'Avi changed able to abil!', hint: 'Able changes to abil.' },
 we3: { w: 'citizenship', hint: 'It is citizen, then ship.' },
 par: { who: 'Ari', pic: '/pics/core-math-ops0409-today.webp', alt: 'Friends share juice boxes on a bench',
- text: 'Our class went on a trip. The excitment was huge! We packed our equipmint. The rides gave us lots of amusment. Our rebbe showed great leadershipp. It was the best activety of the year. Our frendship grew too.',
+ text: 'Our class went on a trip. The excitment was huge! We packed our equipmint. The rides gave us lots of amusment. Our Rebbi showed great leadershipp. It was the best activety of the year. Our frendship grew too.',
  fix: [['excitment', 'excitement'], ['equipmint', 'equipment'], ['amusment', 'amusement'], ['leadershipp', 'leadership'], ['activety', 'activity'], ['frendship', 'friendship']] },
 oops: { say: 'Dovid spelled generosity as generousity. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
  wrote: 'We thanked Zeidy for his <b>generousity</b>.', opts: ['Generous drops its u: generosity.', 'Generosity starts with j.', 'Generosity ends in ment.'], right: 0, n: 'o',
