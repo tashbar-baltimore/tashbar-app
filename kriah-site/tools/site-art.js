@@ -15,6 +15,8 @@ for(const p of pics){ const one=path.join(lib,'pics',p+'.webp');
   for(const f of files){ copy(path.join(lib,'pics',f), path.join(out('art'),f)); n++; } }
 // the school Aleph-Beis poster pictures used as memory pictures (pegs.js: art/abp-....webp)
 for(const p of new Set(code.match(/abp-[a-z0-9-]+(?=\.webp|")/g)||[])){ copy(path.join(lib,'pics',p+'.webp'), path.join(out('art'),p+'.webp')); n++; }
+// the 2.0 K Kriyah pictures brought into the library (ONE-COURSE, docs/kriah/INTO-2.0.md): every 'kkriyah-...' name in the code or the style sheet
+for(const p of new Set(((code+fs.readFileSync(path.join(pub,'site.css'),'utf8')).match(/kkriyah-[a-z0-9-]+/g))||[])){ const f=path.join(lib,'pics',p+'.webp'); if(fs.existsSync(f)){ copy(f, path.join(out('art'),p+'.webp')); n++; } }
 // the Kriyah Kingdom front door pictures (orders KRIAH-GATE-1 and -2): every 'kk-...' or 'kk2-...' name in the code or the style sheet
 const css=fs.readFileSync(path.join(pub,'site.css'),'utf8');
 for(const p of new Set((code+css).match(/kk2?-[a-z0-9-]+/g)||[])){ const f=path.join(lib,'pics',p+'.webp'); if(fs.existsSync(f)){ copy(f, path.join(out('art'),p+'.webp')); n++; } }

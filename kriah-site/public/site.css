@@ -288,6 +288,16 @@ ul.flags li{margin:6px 0}
 .pchoice .pegpic{display:block;width:100%;height:100%;border:0;padding:0;background:none}.pchoice .pegpic svg{width:100%;height:100%;display:block}
 .pchoice.right{outline:5px solid #e0b000}
 .pchoice.wrongpick{opacity:.35}
+/* the letter train (ONE-COURSE): four cars right to left, the engine at the right end; the Hebrew is the biggest, darkest thing */
+.trainq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
+.train{display:flex;justify-content:center;align-items:flex-end;gap:min(1.6vw,12px);margin:14px auto 6px;padding-bottom:14px;background:linear-gradient(transparent calc(100% - 6px),#6b4a2b calc(100% - 6px))}
+.tengine{width:min(16vw,96px);height:min(16vw,96px);background:url(art/kkriyah-toytrain.webp) center/contain no-repeat;transform:scaleX(-1)}
+.tcar{display:grid;place-items:center;width:min(18vw,120px);height:min(18vw,120px);border-radius:16px 16px 10px 10px;background:#fffdf6;border:4px solid #c0392b;box-shadow:inset 0 -10px 0 #f3d6a2,0 8px 0 -2px #333;font-size:min(12vw,78px);color:#14213d;line-height:1}
+.tcar.gap{border-style:dashed;background:rgba(255,255,255,.55)}
+.tcar.in{animation:tcarin .4s ease}
+@keyframes tcarin{from{transform:translateY(-18px) scale(1.15)}to{transform:none}}
+.tchoice{font-size:min(14vw,92px);color:#14213d;display:grid;place-items:center;line-height:1}
+@media (max-width:600px){.trainq .train{margin-top:64px}}   /* the phone: below the treasure chest at the top right */
 .pegq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
 .pegq .big{font-size:clamp(70px,14vw,130px)}
 
