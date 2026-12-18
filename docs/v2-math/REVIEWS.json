@@ -1,1 +1,262 @@
-{}
+{
+ "pv1": {
+  "version": "1167120e57a1",
+  "by": "independent (J2 fresh reviewer, wrote none of these lessons)",
+  "wroteIt": false,
+  "date": "2026-12-18",
+  "scores": {
+   "skill": 5,
+   "hook": 5,
+   "review": 5,
+   "teach": 5,
+   "together": 5,
+   "practice": 5,
+   "big": 5,
+   "mistakes": 5,
+   "mixed": 5,
+   "check": 5,
+   "walkaway": 5,
+   "pictures": 4,
+   "words": 5,
+   "fit": 5,
+   "appeal": 4
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "build (Pack 406)",
+    "yes": true
+   },
+   {
+    "q": "read (pieces -> 416)",
+    "yes": true
+   },
+   {
+    "q": "words (four hundred six)",
+    "yes": true
+   },
+   {
+    "q": "order (6 ones, 4 hundreds, 0 tens)",
+    "yes": true
+   },
+   {
+    "q": "trade (13 tens and 4 ones)",
+    "yes": true
+   },
+   {
+    "q": "who (507)",
+    "yes": true
+   },
+   {
+    "q": "compare (biggest of 52, 25, 22)",
+    "yes": true
+   },
+   {
+    "q": "more10 (47 + 10)",
+    "yes": true
+   },
+   {
+    "q": "count10 (430, 440, 450, ?)",
+    "yes": true
+   }
+  ]
+ },
+ "pv2": {
+  "version": "2bbcc5c53de4",
+  "by": "independent (J2 fresh reviewer, wrote none of these lessons)",
+  "wroteIt": false,
+  "date": "2026-12-18",
+  "scores": {
+   "skill": 5,
+   "hook": 5,
+   "review": 5,
+   "teach": 5,
+   "together": 5,
+   "practice": 5,
+   "big": 5,
+   "mistakes": 5,
+   "mixed": 5,
+   "check": 5,
+   "walkaway": 5,
+   "pictures": 4,
+   "words": 5,
+   "fit": 5,
+   "appeal": 4
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "stretch (352)",
+    "yes": true
+   },
+   {
+    "q": "squeeze (60 + 400 + 3)",
+    "yes": true
+   },
+   {
+    "q": "squeeze with an empty place (60 + 400 = 460; 400 + 6 = 406; 400 = 400)",
+    "yes": true
+   },
+   {
+    "q": "digits (tap the digit worth 50)",
+    "yes": true
+   },
+   {
+    "q": "pad missing (400 + ? + 3 = 463)",
+    "yes": true
+   },
+   {
+    "q": "pad worth (what is the 6 worth in 463, any place)",
+    "yes": true
+   },
+   {
+    "q": "who (400 + 6)",
+    "yes": true
+   },
+   {
+    "q": "read (pieces -> 307)",
+    "yes": true
+   },
+   {
+    "q": "trade (13 tens and 4 ones)",
+    "yes": true
+   },
+   {
+    "q": "more10 (47 + 10)",
+    "yes": true
+   }
+  ]
+ },
+ "pv3": {
+  "version": "a87a581263da",
+  "by": "independent (J2 fresh reviewer, wrote none of these lessons)",
+  "wroteIt": false,
+  "date": "2026-12-18",
+  "scores": {
+   "skill": 5,
+   "hook": 5,
+   "review": 5,
+   "teach": 5,
+   "together": 5,
+   "practice": 5,
+   "big": 5,
+   "mistakes": 5,
+   "mixed": 5,
+   "check": 5,
+   "walkaway": 5,
+   "pictures": 4,
+   "words": 5,
+   "fit": 5,
+   "appeal": 4
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "sign (563 ? 568)",
+    "yes": true
+   },
+   {
+    "q": "sign = with one side stretched (300 + 40 + 7 ? 347)",
+    "yes": true
+   },
+   {
+    "q": "decide (which place decides, any place)",
+    "yes": true
+   },
+   {
+    "q": "rank (smallest to biggest)",
+    "yes": true
+   },
+   {
+    "q": "make biggest",
+    "yes": true
+   },
+   {
+    "q": "make smallest (5, 0, 2)",
+    "yes": true
+   },
+   {
+    "q": "compare (biggest of 58, 85, 49)",
+    "yes": true
+   },
+   {
+    "q": "who (389 or 412)",
+    "yes": true
+   },
+   {
+    "q": "read (pieces)",
+    "yes": true
+   },
+   {
+    "q": "stretch (476)",
+    "yes": true
+   }
+  ]
+ },
+ "pv4": {
+  "version": "1b350e67c70c",
+  "by": "independent (J2 fresh reviewer, wrote none of these lessons)",
+  "wroteIt": false,
+  "date": "2026-12-18",
+  "scores": {
+   "skill": 5,
+   "hook": 5,
+   "review": 5,
+   "teach": 5,
+   "together": 5,
+   "practice": 5,
+   "big": 5,
+   "mistakes": 5,
+   "mixed": 5,
+   "check": 5,
+   "walkaway": 5,
+   "pictures": 4,
+   "words": 5,
+   "fit": 5,
+   "appeal": 4
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "jump (10 more than 236)",
+    "yes": true
+   },
+   {
+    "q": "jump across a hundred (395 + 10)",
+    "yes": true
+   },
+   {
+    "q": "jump across a hundred (403 - 10)",
+    "yes": true
+   },
+   {
+    "q": "build on the mat (263 -> 10 more)",
+    "yes": true
+   },
+   {
+    "q": "changed (280 became 290: how much more? 1/10/100)",
+    "yes": true
+   },
+   {
+    "q": "pattern (count by tens, ?)",
+    "yes": true
+   },
+   {
+    "q": "oops tap (3 | 10 | 5)",
+    "yes": true
+   },
+   {
+    "q": "sign mixed (either side bigger)",
+    "yes": true
+   },
+   {
+    "q": "stretch (mixed)",
+    "yes": true
+   },
+   {
+    "q": "who (195 + 10)",
+    "yes": true
+   }
+  ]
+ }
+}

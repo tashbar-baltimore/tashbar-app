@@ -4,8 +4,8 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 8 step (RI.8.8). He judges a real argument, Akiva Feldman's editorial 'Test First: Why a Cure Must Wait for Proof' (library text C68.POL.05): the claim, whether the reasoning is sound, whether the evidence is real, relevant and enough, what is only a guess, which lines add no evidence, and a fair verdict. Then he checks claims against an article with help, and a new claim with three sources alone.",
  "meta": {
   "jobId": "T-0043",
-  "version": 2,
-  "status": "DRAFT, not reviewed",
+  "version": 3,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
   "unit": "8.9 Judging arguments",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC68H2.html (READ.COMP.L09.19: check a claim against two sources and give a fair verdict; 1918 flu passages)",
    "sourceVersion": "tashbar-app origin/main, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 3,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-18"
  },
  "doneLabel": "Your verdict card",
  "skill": {
@@ -195,8 +198,7 @@
     "answer": "Holding the shots back was right.",
     "proof": [
      "I believe it was the most responsible choice the scientists could have made, and that the story of polio proves it.",
-     "I believe the waiting was not cruel at all.",
-     "But after reading more about what happened, I have come to the opposite view."
+     "I believe the waiting was not cruel at all."
     ],
     "pickHint": "Eli asks the question, and Akiva grants that waiting feels cruel. What does Akiva himself believe?",
     "hint": "Find where Akiva says what he himself thinks.",
@@ -214,8 +216,7 @@
      ],
      "answer": "Too little practice cost them the game.",
      "proof": [
-      "But I think we lost because we stopped practicing.",
-      "That is the real reason."
+      "But I think we lost because we stopped practicing."
      ],
      "hint": "Some say one thing. What does Mendy think?"
     }
@@ -251,7 +252,7 @@
      "choices": [
       "Reasoning with numbers, not a real case",
       "A real bakery that had a problem",
-      "A rule a rabbi gave the bakery"
+      "A count of spots the bakery found"
      ],
      "answer": "Reasoning with numbers, not a real case",
      "proof": [
@@ -331,8 +332,7 @@
     ],
     "answer": "Data from a huge number of children",
     "proof": [
-     "Scientists could point to the giant field trial, with its careful records from almost two million children.",
-     "They could show that the vaccine itself was safe and that the problem had come from one company's mistakes."
+     "Scientists could point to the giant field trial, with its careful records from almost two million children."
     ],
     "pickHint": "Afraid parents are the problem, not the evidence. What could scientists point to?",
     "hint": "Find the proof he says brought parents back. Is it a feeling or a record?",
@@ -371,9 +371,7 @@
     ],
     "answer": "He honors their reason, then turns it around.",
     "proof": [
-     "I just think that love for children is exactly the reason to test carefully, not the reason to skip it.",
-     "Their impatience came from love.",
-     "The people who wanted the vaccine sooner were not foolish."
+     "I just think that love for children is exactly the reason to test carefully, not the reason to skip it."
     ],
     "pickHint": "Does he call them foolish? Read his last sentence: what does he do with their love?",
     "hint": "Find where he turns their reason around.",
@@ -385,12 +383,11 @@
      "choices": [
       "He agrees it matters, then shows his plan solves it.",
       "He says money does not matter.",
-      "He says the worry is wrong."
+      "He agrees, so the trip should be called off."
      ],
      "answer": "He agrees it matters, then shows his plan solves it.",
      "proof": [
-      "That is exactly why we found a free museum day.",
-      "They are right to worry: money is tight for many families."
+      "That is exactly why we found a free museum day."
      ],
      "hint": "Does he say they are wrong? What does he do about it?"
     }
@@ -406,8 +403,8 @@
     "q": "Which line is only someone agreeing with Akiva?",
     "choices": [
      "Eli's reply when Akiva told him",
-     "The records from almost two million children",
-     "The April 1955 factory mistake"
+     "What Rabbi Rosen once told the class",
+     "The scientists still insisting on proof"
     ],
     "answer": "Eli's reply when Akiva told him",
     "proof": [
@@ -491,7 +488,7 @@
      "choices": [
       "Not backed: only a few ended up paralyzed.",
       "Backed: it attacked the nerves in the spine.",
-      "Backed: two brothers could catch it."
+      "Partly backed: two brothers could catch it."
      ],
      "answer": "Not backed: only a few ended up paralyzed.",
      "proof": [
@@ -513,7 +510,7 @@
       "choices": [
        "Backed: lightning hits about 100 times a second.",
        "Not backed: most who are hit survive it.",
-       "Backed: some are hurt for life."
+       "Partly backed: some are hurt for life."
       ],
       "answer": "Not backed: most who are hit survive it.",
       "proof": [
@@ -668,11 +665,11 @@
    {
     "q": "Is the champion's habit good proof?",
     "choices": [
-     "No: one winner who drinks it does not show it helped.",
+     "No: one winner does not show the drink helped.",
      "Yes: he won, so it works.",
-     "Yes: he has it daily, so it must help."
+     "No: the ad does not say how fast he ran."
     ],
-    "answer": "No: one winner who drinks it does not show it helped.",
+    "answer": "No: one winner does not show the drink helped.",
     "proof": [
      "Star runner Avi Klein drinks ZoomUp every day, and he won the city race."
     ],
@@ -717,14 +714,14 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 5,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 5,
   "g11_connection": 5,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 3,
   "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
@@ -734,13 +731,11 @@
    },
    {
     "q": "What exactly is Akiva claiming?",
-    "ok": "no",
-    "note": "'But after reading more about what happened, I have come to the opposite view.' is accepted but alone does not say what the view is."
+    "ok": "yes"
    },
    {
     "q": "What is Mendy claiming?",
-    "ok": "no",
-    "note": "'That is the real reason.' is accepted but names no reason."
+    "ok": "yes"
    },
    {
     "q": "What kind of support is his first reason, and does it hold?",
@@ -760,8 +755,7 @@
    },
    {
     "q": "What evidence backs his point that testing won back parents' trust?",
-    "ok": "no",
-    "note": "'They could show that the vaccine itself was safe...' is accepted but says nothing about data from many children."
+    "ok": "yes"
    },
    {
     "q": "What evidence won the parents over?",
@@ -828,18 +822,15 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 4 and its twin: drop 'But after reading more..., I have come to the opposite view.' and 'That is the real reason.' from the keys; neither says what the claim is.",
-   "Scene 7: drop 'They could show that the vaccine itself was safe and that the problem had come from one company's mistakes.' from the key; key the field-trial sentence.",
-   "Scene 9: both wrong choices ('The records from almost two million children', 'The April 1955 factory mistake') are plainly evidence and not on this page, so a boy who did not read can pick 'Eli's reply'. Use tempting choices from the page, e.g. 'What Rabbi Rosen told the class' (ask: 'Which line is only a friend agreeing?') and 'The scientists insisting on proof'.",
-   "Scene 13 ask 1 and its twin: two 'Backed: ...' choices and one 'Not backed: ...', so the odd verdict is the answer by form. Make the verdicts all different ('Partly backed: ...').",
-   "Next day ask 1: two 'Yes: ...' choices and one 'No: ...'; the odd one out is the answer. Make one wrong choice a 'No' with a wrong reason, e.g. 'No: the ad does not say how fast he ran.'"
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 5 twin: 'A rule a rabbi gave the bakery' is text-free. Kodesh touch for a rebbe: checking eggs for blood spots.",
-   "Grade 8 own-words sentence (master prompt 5) not present. Scene 8 picture (boy in a cast with a letter) only loosely fits."
+   "Case ask 2 and its twin: 'One might have a mild fever, while the other might never walk again.' and 'One may lose its roof...' alone show different results, not that doctors (experts) could not predict; key the 'could not predict' / 'cannot say' line only (MISTAKES 112).",
+   "Check ask 1: 'In May, 96 of them scored higher.' alone does not show that some did not; key 'The other 24 scored the same or lower.'",
+   "Scene 9 title 'What adds no evidence?' also fits Rabbi Rosen's line (a teaching, not evidence about the vaccine); retitle 'Only agreeing' to match the ask. Rebbe flags: Rabbi Rosen's teaching used in an argument; checking eggs for blood spots.",
+   "Review (scene 2): 'Ships; birds' is much shorter than the other two choices; make it as full.",
+   "Grade 8 own-words sentence (master prompt 5) not in the player (known gap). Scene 8 picture (boy in a cast with a letter) fits loosely."
   ],
-  "notes": "The best of the four: real history, a real verdict skill; a few verdict asks can be answered from the shape of the choices.",
+  "notes": "Every first-review must-fix is done: keys trimmed, scene 9 choices from the page, verdicts all different in the case and next day. No blocker found.",
   "fixedAfterScoring": [
    "Trust page: 'They could show that the vaccine itself was safe...', as in the source; proof updated.",
    "Case: missing proof sentences added; 'New York City was hit the hardest.' restored, so 'fled the city' makes sense.",
@@ -848,7 +839,8 @@
    "Off-text twin choices replaced; the cut words 'and the virus spread to some of their families' restored; the hook no longer states Eli's view as fact; hints teach the move instead of giving the opening words; Watch me is an electric bill, to match the heater picture.",
    "After the re-check: the verdict uses backed / partly backed / not backed; 'I think that is right.' left out of the agreeing proof; the 1916 claim says 'most people polio struck were young children'.",
    "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes).",
-   "v2 checker fixes: twins for the 3 claim checks (lightning, tornado, 1972 flood); factory-mistake why cut to 30 words; right answers no longer the longest; two right choices no longer copy the proof."
+   "v2 checker fixes: twins for the 3 claim checks (lightning, tornado, 1972 flood); factory-mistake why cut to 30 words; right answers no longer the longest; two right choices no longer copy the proof.",
+   "fresh-review must-fixes applied: claim keys drop 'the opposite view' and 'That is the real reason.'; trust evidence keyed only to the field-trial records; 'only agreeing' choices are Rabbi Rosen's words and the scientists' proof from the same page; 'always' claims use three different verdicts (Backed / Not backed / Partly backed); next-day champion ask has two 'No:' choices; also the text-free bakery choice, half-proofs in the 'honors, then turns' asks, and the free-museum twin's odd-one-out label."
   ]
  }
 }

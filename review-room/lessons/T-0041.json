@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 6 step (RI.6.8). He traces a real argument, Akiva Feldman's editorial 'Keep The Beacon on Paper' (library text C68.ARG.01): the claim, each reason, the evidence behind each reason, how the writer answers the other side, and the one claim that has nothing behind it. Then Eli's reply with help, and a new letter alone.",
  "meta": {
   "jobId": "T-0041",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -19,7 +19,10 @@
    "sourceFile": "packs/ReadMore.html (Claim Spotter: Avrohom's 'Our Yeshiva Needs a Lending Library', the fish tank practice and the bike-helmet check)",
    "sourceVersion": "tashbar-app origin/main, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 3,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-18"
  },
  "doneLabel": "Your argument map",
  "skill": {
@@ -129,7 +132,7 @@
     "choices": [
      "The menahel's note: he timed every boy.",
      "Eli's diary: he was in the drill himself.",
-     "Eli's diary: he tells how cold it was."
+     "Both: each one tells about the same drill."
     ],
     "answer": "The menahel's note: he timed every boy.",
     "proof": [
@@ -180,16 +183,17 @@
    "ask": {
     "q": "What is Akiva's claim, the main thing he wants you to believe?",
     "choices": [
-     "The Beacon should keep printing on paper.",
+     "The paper copies should go on.",
      "The Beacon should go online only.",
      "Eli's side is strong and fair."
     ],
-    "answer": "The Beacon should keep printing on paper.",
+    "answer": "The paper copies should go on.",
     "proof": [
+     "Should The Beacon stop printing on paper and appear only online?",
      "I say no."
     ],
     "pickHint": "Who says yes and who says no? Which side is Akiva on?",
-    "hint": "Find the very short sentence where Akiva gives his own answer.",
+    "hint": "Find the question he asks. Then find the very short sentence with his own answer.",
     "showWhy": "Eli says yes to going online. Akiva says no. So his claim is: keep The Beacon on paper. Calling Eli's side strong is fair play, not his claim.",
     "slot": "claim",
     "fill": "keep it on paper",
@@ -207,7 +211,8 @@
       "I want the museum."
      ],
      "hint": "Which side does Shimmy pick for himself?"
-    }
+    },
+    "proofAll": true
    }
   },
   {
@@ -232,12 +237,12 @@
     "showWhy": "A reason says why. Evidence is the fact that backs it. The money reason is backed by the cost: about $800 a year. The bus floor backs waste, not money.",
     "kind": "match evidence to its reason",
     "twin": {
-     "text": "Dovi wrote: The zoo is cheaper. A zoo ticket costs $8, and the museum costs $15. It also has a picnic area for lunch.",
+     "text": "Dovi wrote: The zoo is cheaper. A zoo ticket costs $8, and the museum costs $15. It also has a picnic area for lunch. And it is open late on Sundays.",
      "q": "Which evidence backs Dovi's reason that the zoo is cheaper?",
      "choices": [
       "The two ticket prices",
       "The picnic area",
-      "That there is space for lunch"
+      "That it is open late on Sundays"
      ],
      "answer": "The two ticket prices",
      "proof": [
@@ -279,7 +284,6 @@
      ],
      "answer": "Getting in there is pricier.",
      "proof": [
-      "Dovi is right about one thing.",
       "The museum costs more to get in."
      ],
      "hint": "Find the words that tell he agrees. What comes right after?"
@@ -291,7 +295,7 @@
    "title": "Akiva's first reason",
    "pic": "core-math-frac0405-today",
    "alt": "Two boys at a Shabbos table each hold a piece of kugel from two pans.",
-   "text": "But I do not agree that the answer is to give up paper altogether. Here is why.\n\nFirst, a paper copy reaches people that a website does not. Many of our grandparents read The Beacon at the Shabbos table. Rabbi Rosen, our menahel, told me that his father keeps every issue in a drawer. A website cannot be read on Shabbos, and a link is not something a Zaidy keeps in a drawer.",
+   "text": "But I do not agree that the answer is to give up paper altogether. Here is why.\n\nFirst, a paper copy reaches people that a website does not. Many of our grandparents read The Beacon at the Shabbos table. Rabbi Rosen, our menahel, told me that his father keeps every issue in a drawer. A website cannot be read on Shabbos, and a link is not something a Zeidy keeps in a drawer.",
    "ask": {
     "q": "What backs Akiva's first reason?",
     "choices": [
@@ -315,7 +319,7 @@
      "q": "What backs Dovi's second reason?",
      "choices": [
       "What another class did after its trip",
-      "How many pages the class wrote",
+      "What Rabbi Weiss said about the zoo",
       "That animals are Hashem's creatures"
      ],
      "answer": "What another class did after its trip",
@@ -341,8 +345,7 @@
     ],
     "answer": "Speed will make the paper careless.",
     "proof": [
-     "When a story can be posted in five minutes, the checking is the first thing to go.",
-     "That is true, but faster is not always better for a newspaper like ours."
+     "When a story can be posted in five minutes, the checking is the first thing to go."
     ],
     "pickHint": "The editors know each story is read twice. Eli showed online is faster. Which line only guesses what will happen?",
     "hint": "Find the sentence about what will happen online. Does he show it ever happened?",
@@ -351,19 +354,18 @@
     "fill": "fast means careless",
     "kind": "spot the claim that is not backed (trap: facts he can know)",
     "twin": {
-     "text": "Dovi wrote: The museum is boring. Everyone falls asleep there. The zoo has 400 kinds of animals.",
+     "text": "Dovi wrote: The museum is boring. Everyone falls asleep there. The zoo has 400 kinds of animals. A zoo ticket costs only $8.",
      "q": "Which claim has nothing behind it?",
      "choices": [
       "Nobody stays awake on that trip.",
       "The zoo has many kinds of animals.",
-      "The zoo has a lot to see."
+      "A zoo ticket costs $8."
      ],
      "answer": "Nobody stays awake on that trip.",
      "proof": [
-      "Everyone falls asleep there.",
-      "The museum is boring."
+      "Everyone falls asleep there."
      ],
-     "hint": "Which line is a number you could check, and which is only a feeling?"
+     "hint": "Which lines give something you could check? Which one only says something big?"
     }
    }
   },
@@ -376,13 +378,12 @@
    "ask": {
     "q": "How does Akiva answer Eli's money reason?",
     "choices": [
-     "A real price: going online is not free either.",
+     "He found a real price for going online.",
      "He shows that paper costs less than a website.",
      "He says the money does not matter."
     ],
-    "answer": "A real price: going online is not free either.",
+    "answer": "He found a real price for going online.",
     "proof": [
-     "Mr. Gross, our adviser, asked a company for a price.",
      "The answer was about six hundred dollars a year.",
      "If we print fewer copies, the paper Beacon will cost only a little more than a website would."
     ],
@@ -396,14 +397,13 @@
      "text": "Shimmy wrote: Dovi says the zoo is cheaper. But I called the museum. On Sundays, a ticket costs only $9.",
      "q": "How does Shimmy answer the reason that the zoo is cheaper?",
      "choices": [
-      "With a real Sunday price",
+      "By finding a real Sunday price",
       "By saying money does not matter",
       "By saying the zoo costs more"
      ],
-     "answer": "With a real Sunday price",
+     "answer": "By finding a real Sunday price",
      "proof": [
-      "On Sundays, a ticket costs only $9.",
-      "But I called the museum."
+      "On Sundays, a ticket costs only $9."
      ],
      "hint": "What did Shimmy find out when he called?"
     }
@@ -419,7 +419,7 @@
     "q": "How does Akiva answer readers who call him old-fashioned?",
     "choices": [
      "He says it is about the readers, not him.",
-     "He says they are wrong about him.",
+     "He insists he is not old-fashioned.",
      "He gives evidence that paper is modern."
     ],
     "answer": "He says it is about the readers, not him.",
@@ -437,7 +437,7 @@
      "q": "How does Dovi answer people who say the zoo is too far?",
      "choices": [
       "He admits it, then shows the ride is short.",
-      "He says the zoo is closer.",
+      "He agrees, so the class should pick the museum.",
       "He says the zoo is not far at all."
      ],
      "answer": "He admits it, then shows the ride is short.",
@@ -445,7 +445,8 @@
       "It is farther, yes.",
       "But the bus ride is only 20 minutes, and we can daven Mincha there."
      ],
-     "hint": "Does Dovi say they are wrong? What does he add?"
+     "hint": "Does Dovi say they are wrong? What does he add?",
+     "proofAll": true
     }
    }
   },
@@ -715,14 +716,14 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 5,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 3,
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 3,
   "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
@@ -732,8 +733,7 @@
    },
    {
     "q": "What is Akiva's claim, the main thing he wants you to believe?",
-    "ok": "no",
-    "note": "'I say no.' alone does not say what he says no to; key both the question sentence and 'I say no.' (proofAll)."
+    "ok": "yes"
    },
    {
     "q": "What is Shimmy's claim?",
@@ -753,8 +753,7 @@
    },
    {
     "q": "What does Shimmy agree with Dovi about?",
-    "ok": "no",
-    "note": "'Dovi is right about one thing.' is accepted but does not say what the thing is."
+    "ok": "yes"
    },
    {
     "q": "What backs Akiva's first reason?",
@@ -770,8 +769,7 @@
    },
    {
     "q": "Which claim has nothing behind it?",
-    "ok": "no",
-    "note": "'The museum is boring.' is accepted but does not show the answer (nobody stays awake)."
+    "ok": "yes"
    },
    {
     "q": "How does Akiva answer Eli's money reason?",
@@ -830,21 +828,15 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 2 (review): two wrong choices both say 'Eli's diary: ...', so the odd one out (the menahel's note) is the answer without reading. Make the third choice a different source or 'Both: each one tells about the drill.'",
-   "Scene 4: proof 'I say no.' alone does not show the claim. Make it proofAll with 'Should The Beacon stop printing on paper and appear only online?' + 'I say no.'",
-   "Scene 5 twin: 'The picnic area' and 'That there is space for lunch' are one idea, so both are wrong and the answer is found by elimination. Add a second reason to the twin text (e.g. 'It is also close to school.') and use it as one wrong choice.",
-   "Scene 6 twin: drop 'Dovi is right about one thing.' from the proof key (it names no point); keep 'The museum costs more to get in.'",
-   "Scene 7 twin: wrong choice 'How many pages the class wrote' is part of the real evidence (twenty pages), so it is also right. Replace with something the text rules out, e.g. 'That the zoo is closer than the museum'.",
-   "Scene 8 twin: 'The zoo has many kinds of animals.' and 'The zoo has a lot to see.' are the same idea (answer by elimination), and the key accepts 'The museum is boring.', which does not prove the answer. Replace one wrong choice with a different line from an added sentence, and key only 'Everyone falls asleep there.'"
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 8: drop 'That is true, but faster is not always better...' from the key; it does not show 'speed will make the paper careless'.",
-   "Scene 10 twin: 'He says the zoo is closer.' and 'He says the zoo is not far at all.' are near the same idea; vary one.",
-   "Master prompt 5 (Grades 6-8 also type one short sentence in their own words for the rebbe): no lesson or player step does this yet.",
-   "Pictures: kugel at a Shabbos table (scene 7) and a computer desk (case) set the scene only loosely. Kodesh touch for a rebbe: 'A website cannot be read on Shabbos'. 'Zaidy' vs 'Zeidy' spelling."
+   "Scene 9: 'If we print fewer copies, the paper Beacon will cost only a little more than a website would.' alone does not show he found a real price; key only the $600 sentence (MISTAKES 112).",
+   "Case ask 1: the right choice is the only one with a semicolon and the longest; 'Long stories need no care at all.' is about something Eli never says. Use a tempting mistake from the text, e.g. 'His cousin says sports pages are easy to build.'",
+   "Scene 6: 'We should print fewer, perhaps two hundred...' only implies the agreement; the first sentence is the real proof.",
+   "Grade 6 own-words sentence (master prompt 5) still not in the player (known gap).",
+   "Pictures: kugel at a Shabbos table (scene 7), a computer desk (case) and an empty hallway (next day) set the scene only loosely. Rebbe flags: 'A website cannot be read on Shabbos', 'Hashem's creatures', davening Mincha at the zoo."
   ],
-  "notes": "Good argument-tracing ladder step on a real editorial; several twins are guessable or accept a proof that does not prove.",
+  "notes": "Every first-review must-fix is done (review choices, 'I say no.' as proofAll, the zoo twins). No blocker found on this version.",
   "fixedAfterScoring": [
    "Twins: the zoo's second reason is now a picnic area, so near/far no longer clash; twin writers renamed Shimmy and Dovi.",
    "Akiva's first reason: picture changed to a Shabbos-table scene with no reading in it (no empty box); the 'website cannot be read on Shabbos' line left out of the proof (it is reasoning, not readers).",
@@ -855,7 +847,8 @@
    "Silly or off-text wrong choices replaced in every twin, check ask 3 ('With food the garden would give') and the case.",
    "Should-fix done: the engine pulls the cars; 'What is Nosson's claim?'; 'A real price' instead of 'A checked fact'.",
    "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes).",
-   "v2 checker fixes: twins for the 2 new-case questions (shul clock bell, class fish tank)."
+   "v2 checker fixes: twins for the 2 new-case questions (shul clock bell, class fish tank).",
+   "fresh-review must-fixes applied: review choices name three different sources; Akiva's claim is proofAll (the question + 'I say no.'); twins: a real second reason (open late on Sundays), no 'Dovi is right about one thing.' in the key, 'Rabbi Weiss said' replaces the also-right page count, a checkable $8 line replaces the same-idea choice and only 'Everyone falls asleep there.' proves it; odd-one-out labels evened ('He ...', 'By ...'); half-proofs dropped (speed, Mr. Gross asked, I called); admits-then-shows twin is proofAll; 'Zaidy' is 'Zeidy'."
   ]
  }
 }

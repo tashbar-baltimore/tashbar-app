@@ -1,6 +1,6 @@
 # 2.0 Math lesson status (written by v2/tests/math-status.js; do not edit by hand)
 
-0 ready, 38 drafts.
+4 ready, 34 drafts.
 
 | Lesson | Version | FAILs | Reviewed | Played | Right answer longest | Shown | Note |
 |---|---|---|---|---|---|---|---|
@@ -33,10 +33,10 @@
 | money2 | e2649497d533 | 0 | no | yes | 0/1 | **DRAFT, not reviewed** | engine changed since its last run: run math-status again |
 | num1 | 32e80b5b3937 | 0 | no | yes | 1/12 | **DRAFT, not reviewed** | engine changed since its last run: run math-status again |
 | num2 | d5a6629e8fda | 0 | no | yes | 0/11 | **DRAFT, not reviewed** | engine changed since its last run: run math-status again |
-| pv1 | 5b87307db70c | 0 | no | yes | 0/0 | **DRAFT, not reviewed** | no outside review |
-| pv2 | 9999b9fb60f2 | 0 | no | yes | 0/0 | **DRAFT, not reviewed** | no outside review |
-| pv3 | c83c6ab64a89 | 0 | no | yes | 0/0 | **DRAFT, not reviewed** | no outside review |
-| pv4 | 7982171712a5 | 0 | no | yes | 1/1 (too often) | **DRAFT, not reviewed** | no outside review |
+| pv1 | 1167120e57a1 | 0 | yes | yes | 0/0 | **PREVIEW READY** | ok |
+| pv2 | 2bbcc5c53de4 | 0 | yes | yes | 0/0 | **PREVIEW READY** | ok |
+| pv3 | a87a581263da | 0 | yes | yes | 0/0 | **PREVIEW READY** | ok |
+| pv4 | 1b350e67c70c | 0 | yes | yes | 0/0 | **PREVIEW READY** | ok |
 | sub1 | 6c8c8f30694e | 0 | no | yes | 0/1 | **DRAFT, not reviewed** | engine changed since its last run: run math-status again |
 | sub2 | 3eef7e61d742 | 0 | no | yes | 0/1 | **DRAFT, not reviewed** | engine changed since its last run: run math-status again |
 | time1 | b0e2898a4c9f | 0 | no | yes | 0/1 | **DRAFT, not reviewed** | engine changed since its last run: run math-status again |

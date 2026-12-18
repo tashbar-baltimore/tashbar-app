@@ -1,0 +1,43 @@
+{
+ "batch": "GAME6-1-FIX2",
+ "reviewer": "3L4 (session_01GJ5WbBg4i9byRvmwJBt8da, built none of the Word Tower)",
+ "date": "2026-12-18",
+ "version": "a954646b9",
+ "kind": "game re-score (GREAT-GAMES 10 ingredients) and review (two-right on the 7 new floors)",
+ "how": "WT_SHOTS node v2/tests/word-tower.js: 4 ok, 0 fails (bank 18 floors, 144 messages; R4-4 full night at 1366 with 2 misses; R3-2 at 390; R3-1). Looked at R4-4 message, aim, miss, payoff at 1366 and R3-2 message at 390. Read all 56 messages of R4-2..R4-8 by hand; read game.js gallery lanterns.",
+ "result": "Needs work: 0 wrong answers; 4 of 10 ingredients still at 3",
+ "wrong_answers": [],
+ "fixed": [
+  "(1) At 390 the painting is sharp above the card; the lanterns sit on the gallery in it.",
+  "(2) Three lanterns (gold, green, red) hang on the gallery, each bar coloured like its lantern; the beam lands on the one he lights.",
+  "(3) Every message is headed 'Shoshana to the tower'; the sea chart (Far out, the rocks, The dock) shows the boat all night."
+ ],
+ "notes_two_right": [
+  "R4-2 msg 2: the ask 'Why did he speak in a quiet voice?' names a quiet voice the message never mentions. Ask 'Why was it hard for him to ask? Tap the reason.'",
+  "R4-6 msg 7 'Tap a word that tells how the nectar changes': 'dries' can be tapped for it too (the water dries up). Accept it or ask 'Tap a word that tells what the nectar becomes.'",
+  "R4-5 msg 6 'Tap a word of the street name' does not practise the lesson's skill (the message, with a reason). Swap for a message-or-reason item."
+ ],
+ "scores": {
+  "1 story": 3,
+  "2 suspense": 4,
+  "3 movement": 3,
+  "4 graphics": 3,
+  "5 feel": 4,
+  "6 mistakes": 4,
+  "7 something new": 4,
+  "8 progress": 4,
+  "9 sound": 3,
+  "10 skill is the action": 4
+ },
+ "why_scores": {
+  "1 story": "The boat now calls the messages, but what it says is about Binyamin at the bus stop or bees in a hive: the night and the reading still do not meet.",
+  "3 movement": "The beam swings and the chart dot moves; the painting itself is still (no waves moving, the boat only a medallion).",
+  "4 graphics": "390 is good now. At 1366 the lower half of the right side is an empty blurred backdrop under the card.",
+  "9 sound": "Unchanged since the last score."
+ },
+ "three_changes": [
+  "1366: fill the empty lower right: the sea chart big there with the boat moving on it, or the card over the sea as at 390.",
+  "Movement: the Shoshana crosses the painted sea toward the tower with each right answer (not only the medallion and the chart dot), and the waves move.",
+  "Story and sound: one line from the crew ties each message to the night (why they need it read right), and a recorded bell on a right answer and a wave crash on a miss."
+ ]
+}

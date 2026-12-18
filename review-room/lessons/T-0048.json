@@ -4,8 +4,8 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6. Strand 7 'Words and language', step 5. He reads the whole library article When Mountains Breathe Fire (The Beacon's volcano article), in its own words, and fills a word-feelings file: magma that waits, lava that oozes, volcanoes that give. New for Grade 6: a word's feeling (connotation) and how the strong words set the tone, and where the tone turns. Watch me shows 1.0's own lines once (the breeze whispered, the wind howled, the stairs groaned). Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0048",
-  "version": 6,
-  "status": "PREVIEW READY",
+  "version": 7,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
   "unit": "Grade 6 · Reading Vocabulary",
@@ -190,11 +190,11 @@
    "ask": {
     "q": "There it waits, sometimes for hundreds of years. What feeling does waits give?",
     "choices": [
-     "Quiet danger: it is getting ready to burst.",
+     "It feels like a quiet danger about to burst.",
      "It feels dull, as if nothing will ever happen.",
      "It rests safely, and the pressure goes away."
     ],
-    "answer": "Quiet danger: it is getting ready to burst.",
+    "answer": "It feels like a quiet danger about to burst.",
     "proof": [
      "pushes harder and harder.",
      "the magma bursts upward"
@@ -207,11 +207,11 @@
      "text": "In the tall grass, the cat crouched. It did not move a whisker. Its eyes stayed on the little bird by the fence.",
      "q": "The cat crouched. What feeling does crouched give?",
      "choices": [
-      "Quiet danger: it is getting ready to jump.",
-      "It is tired and wants to nap in the grass.",
-      "It is cold and wants to curl up in the grass."
+      "It feels like a quiet danger about to jump.",
+      "It feels tired and wants to nap in the grass.",
+      "It feels cold and wants to curl up in the grass."
      ],
-     "answer": "Quiet danger: it is getting ready to jump.",
+     "answer": "It feels like a quiet danger about to jump.",
      "proof": [
       "It did not move a whisker.",
       "Its eyes stayed on the little bird by the fence."
@@ -301,11 +301,11 @@
    "ask": {
     "q": "Ash falls like gray snow on towns. What mood does gray snow give?",
     "choices": [
-     "Gloomy: the ash blocks the sun.",
-     "Cold and fresh, like a clean winter morning.",
-     "Loud and fast, like the bombs it throws out."
+     "It feels gloomy, as the ash blocks the sun.",
+     "It feels cold and fresh, like a clean winter morning.",
+     "It feels loud and fast, like the bombs it throws out."
     ],
-    "answer": "Gloomy: the ash blocks the sun.",
+    "answer": "It feels gloomy, as the ash blocks the sun.",
     "proof": [
      "It can throw out chunks of rock called volcanic bombs, pour out poisonous gases, and spread clouds of ash that block the sun and fall like gray snow on towns far away."
     ],
@@ -315,11 +315,11 @@
      "text": "Smoke from the fire drifted over the town. It hung like a dirty blanket over the roofs. No one could see the stars that night.",
      "q": "Smoke hung like a dirty blanket. What mood does that give?",
      "choices": [
-      "Heavy and gloomy: dark, and it covers all.",
-      "Warm and cozy, like a bed at night.",
-      "Bright and fresh, like a clean sky."
+      "It feels heavy and dark, and it covers all.",
+      "It feels warm and cozy, like a bed at night.",
+      "It feels bright and fresh, like a clean sky."
      ],
-     "answer": "Heavy and gloomy: dark, and it covers all.",
+     "answer": "It feels heavy and dark, and it covers all.",
      "proof": [
       "No one could see the stars that night."
      ],
@@ -349,11 +349,11 @@
      "text": "The fire raced through the dry hills. In one night it swallowed three barns. By sunrise, only black ground was left.",
      "q": "What tone do raced and swallowed set?",
      "choices": [
-      "Fast and frightening: much was lost at once.",
-      "Slow and peaceful, like a quiet night.",
-      "Proud and happy, like a new sunrise."
+      "Fast and scary, as much was lost at once.",
+      "Slow and peaceful, like a long and quiet night.",
+      "Proud and happy, like a bright new sunrise."
      ],
-     "answer": "Fast and frightening: much was lost at once.",
+     "answer": "Fast and scary, as much was lost at once.",
      "proof": [
       "In one night it swallowed three barns.",
       "By sunrise, only black ground was left."
@@ -852,7 +852,15 @@
    "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied.",
    "15 Dec 2026 must-fix pass (v4): tomorrow covers the turn and matches its picture; silly choices replaced; hope picture shown after the answer.",
    "15 Dec 2026 (lead): last-case tone question is now a word swap for \"drank\" (gulped / fought off / spilled); proof is \"The plants stood tall again.\"",
-   "15 Dec 2026 (lead): word swap for \"drank\" now has real, tempting choices (sipped a little of / gulped / stayed dry in); proof is the long hot week and the thirsty garden."
+   "15 Dec 2026 (lead): word swap for \"drank\" now has real, tempting choices (sipped a little of / gulped / stayed dry in); proof is the long hot week and the thirsty garden.",
+   "v7: odd-shape fix (MISTAKES 111/114): scenes 5, 5 twin, 8, 8 twin and 9 twin; right choices lost their 'Label:' form, all choices plain and of like length."
+  ],
+  "changedQs": [
+   "There it waits, sometimes for hundreds of years. What feeling does waits give?",
+   "The cat crouched. What feeling does crouched give?",
+   "Ash falls like gray snow on towns. What mood does gray snow give?",
+   "Smoke hung like a dirty blanket. What mood does that give?",
+   "What tone do raced and swallowed set?"
   ]
  }
 }

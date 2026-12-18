@@ -15,9 +15,23 @@ Finish line: every check passes, the Yard's open items are done, a fresh reviewe
   - pv1-pv4 now set `shufPicks: true`.
   - No duplicate choices, no negative or untypeable answers, no item twice in a row, today's skill is in each mixed review.
 
+- Fresh review (J2 reviewer, wrote none of it; `docs/v2-gallery/reviews/g2-math-j2-fresh.json`, scores also in `docs/v2-math/REVIEWS.json`): no wrong answers; pv1, pv2 all 4+; pv3, pv4 had 3s. Every point fixed (2026-12-18 15:30 UTC):
+  - engine: no emoji on the Hint button or hint line (MISTAKES 10).
+  - pv1: teach5 'four hundred six' (number words are taught before practice asks them); words() why lists each place; the Done "In all" shows only when 999 or less; teach4 '10 trays make 1 box.'; shorter oops and at-home lines.
+  - pv2: worthPad asks any place; each level rotates its kinds; a 5th slip that needs a trade (Bikur Cholim 400 + 13); the squeeze why says where each part goes.
+  - pv3: teach1 'Here we do not need the ones.'; we3 389 or 412 with three different answers (Dovid right); we6 teaches 'make the smallest, never 0 first' (205); decide() draws pairs where any place decides; level titles no longer name the answer; '=' items show one side stretched and are equal only half the time; the van miss no longer names the next order; 'Warm-up!' not 'Level 1 warm-up'.
+  - pv4: "What happened?" is now typed: n became m, how much more (or less)? He types 1, 10 or 100 (nothing on screen gives it); Level 1 only more, Level 2 only less; the mixed sign item has the bigger number on either side; the oops is a tap on the broken place (3 / 10 / 5); the hook text matches its oven picture (they bake, then the phone rings); Done 'I can find 10 more or 100 less!'; no 'Grade 1:' prefix.
+  - MISTAKES 115-117 added (the reviewer's three new kinds).
+- Checks after the fixes: play test pv1-pv4 0 FAIL at 1366 and 390 (pv2's Done now has 6 slips: test entry product 6); `node docs/v2-all/program/mistakes.js g2-math/pvN`: 0 found on all four.
+
+- Re-review (same independent reviewer, `docs/v2-gallery/reviews/g2-math-j2-fresh-2.json`): **all four lessons 4 or 5 on every point, no wrong answers.** Its small text notes applied (pv1 teach5 capitals; pv2 squeeze why names each digit's worth and 'No ones: write 0'; pv3 eq() leaves out 0 parts; pv4 Done 'I can find 10 more or less. And 100!'); REVIEWS.json versions confirmed after.
+- Left at 4 (needs art, not code): pictures (a van leaving for pv1, Zeidy writing a slip pv2, loading the van pv3, Zeidy on the phone pv4) and appeal (the van drives off / fills / a ring per call). These wait on a picture order to the HoS's image account (draft it in docs/art-orders/, catalog first).
+
 ## EXACT NEXT STEP
-1. Fresh review of pv1-pv4 (a reviewer that wrote none of it), scores in the REVIEWS.json format math-status.js reads (version, by, wroteIt:false, 9 scores, proofCheck). Fix every point until all 4s and 5s.
-2. Yard B1-B4, E1-E3, C1-C2, J1-J4 (pv1-pv4's game half): the Yard's owner (seat 2G, pushing today) keeps the code; J2 asks a fresh G0-G8 review of those 13 levels. The look (G0, G5) waits on paintings GAME-E5-4 (not in the Art Inbox at 13:50 UTC).
+- DONE (2026-12-18 16:30 UTC): `MATH_ONLY=pv1,pv2,pv3,pv4 node v2/tests/math-status.js` shows **PREVIEW READY** for all four (0 FAIL, review ok: every score 4 or 5, no wrong answers, every How to do it line shows the answer).
+1. The Yard half: a fresh G0-G8 review (GREAT-GAMES ingredients) of the 13 levels B1-B4, E1-E3, C1-C2, J1-J4 by a reviewer who never built in the Yard; its points go to the Yard's owner (seat 2G) as a row in LANES, or J2 fixes them if 2G is quiet 2+ hours.
+2. Pictures for pv1-pv4 (the only 4s left with appeal): order `docs/art-orders/J2-PV.md` (DRAFT, not sent: needs the image account's address). When they come: into the lessons, then the van drive-off / ring moments (appeal).
+3. Then STATUS: "J2 ready for the HoS to look at: <review link>" (look link: PR #1479 after the v2-all-look refresh).
 
 ## Decided
 - The Yard code stays with its active owner (2G); J2 does not edit it while 2G pushes, only reviews and lists what is left for these 13 levels.
