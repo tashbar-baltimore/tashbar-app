@@ -195,7 +195,25 @@ export function createWorld(THREE, canvas, opts){
       D.leaves.forEach(g => { g.rotation.y = g.userData.side<0 ? e*1.62 : -e*1.62; }); D.hot.material.opacity=e*.6; D.pool.material.opacity=e*.6;
       if(D.a===D.to && D.done){ const f=D.done; D.done=null; f(); } } }
   function swing(k, open, done){ const D=doors[k]; if(!D) return done&&done(); D.to=open?1:0; D.done=done||null; if(opts.onDoor) opts.onDoor(open); }
-  const fountain = prop('kk2-court-fountain', 0, CZ/2-1, 2.3, 1100/688, {fixed:true});
+  /* HoS 2026-12-18 (FEEDBACK HOS-1218-10): "the palace ... looks like a piece of paper ... a piece that ends in the middle". The palace front
+     is one painting; now stone walls of the same stone run forward from both its ends to the gate, so the courtyard is a closed place
+     and no edge of the picture shows: a tall wing by the palace, then the courtyard wall, each with a thickness and battlements. */
+  const stoneWall = (rows, w, h) => { const c=document.createElement('canvas'); c.width=512; c.height=Math.round(512*h/w); const x=c.getContext('2d'), H=c.height, top=Math.round(H*.1), bw=64, bh=(H-top)/rows;
+    const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#F6E6D8'); g.addColorStop(.6,'#EAD3C4'); g.addColorStop(1,'#D3B9AB'); x.fillStyle=g; x.fillRect(0,top,512,H-top);   // the palace's warm stone, lit from above
+    for(let r=0;r<rows;r++) for(let q=-1;q<9;q++){ const ox=(r%2)*bw/2, y=top+r*bh; x.strokeStyle='rgba(140,100,85,.28)'; x.lineWidth=2; x.strokeRect(q*bw+ox+1.5, y+1.5, bw-3, bh-3);
+      x.fillStyle='rgba(255,244,230,.16)'; x.fillRect(q*bw+ox+4, y+4, bw-8, 5); }
+    x.fillStyle='#D9A441'; x.fillRect(0, top, 512, Math.max(6, H*.018)); x.fillStyle='rgba(255,236,170,.7)'; x.fillRect(0, top, 512, 3);   // the gold band under the battlements
+    for(let q=0;q<8;q++) if(q%2===0){ x.fillStyle='#F2E0D2'; x.fillRect(q*64, 0, 64, top); x.fillStyle='rgba(120,80,60,.3)'; x.fillRect(q*64+60, 0, 4, top); }   // battlements: gaps see the sky
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.anisotropy=LITE?1:4; return t; };
+  const WING=[(455-100)/CPX, 6.5], CURT=[4.6, -1-(CZ+WING[1])];   // [height, length]: the wing as tall as the painting's ends, the wall lower
+  [WING, CURT].forEach(([h, len], i) => { const t=stoneWall(i?9:17, 4.6, h); t.repeat.set(len/4.6, 1);
+    const end=new THREE.MeshBasicMaterial({color:0xE2CBBE, toneMapped:false});
+    const side=new THREE.MeshBasicMaterial({map:t, transparent:false, alphaTest:.5, toneMapped:false});
+    [-1,1].forEach(sg => { const m=new THREE.Mesh(new THREE.BoxGeometry(.9, h, len), [side, side, end, end, end, end]);
+      m.position.set(sg*(cW/2+.45), h/2, i ? CZ+WING[1]+len/2 : CZ+len/2-.2); scene.add(m); }); });
+  // the fountain stands in the middle of the courtyard, on the gold star of the floor (the star's centre: z -14.2)
+  const FZ=-14.2, FH=3.1;
+  const fountain = prop('kk2-court-fountain', 0, FZ, FH, 1100/688, {fixed:true});
   // water: drops of light leap from a fountain's top and fall back into its basin (the courtyard's, and the two painted ones by the gate)
   const dotT = (() => { const c=document.createElement('canvas'); c.width=c.height=32; const x=c.getContext('2d'), g=x.createRadialGradient(16,16,0,16,16,16); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(1,'rgba(190,230,255,0)'); x.fillStyle=g; x.fillRect(0,0,32,32); const t=new THREE.CanvasTexture(c); return t; })();
   const sprays = [];
@@ -203,7 +221,7 @@ export function createWorld(THREE, canvas, opts){
     scene.add(new THREE.Points(G, new THREE.PointsMaterial({size:.16*k, map:dotT, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, toneMapped:false})));
     const S={G, p, v, n, low, reset:i => { p[i*3]=top.x+(Math.random()-.5)*.2*k; p[i*3+1]=top.y; p[i*3+2]=top.z+(Math.random()-.5)*.2*k; const a=Math.random()*Math.PI*2, w=(.35+Math.random()*.6)*k; v[i*3]=Math.cos(a)*w; v[i*3+1]=(1.3+Math.random()*1.1)*Math.sqrt(k); v[i*3+2]=Math.sin(a)*w*.5; }};
     for(let i=0;i<n;i++){ S.reset(i); p[i*3+1]-=Math.random()*(top.y-low); } sprays.push(S); }
-  spray(new THREE.Vector3(0, 2.15, CZ/2-1), 1.1, lite?120:260, 1);
+  spray(new THREE.Vector3(0, 2.15*FH/2.3, FZ), 1.1*FH/2.3, lite?120:260, FH/2.3);
   // the gate's fountains (kk2-gate-wall: tops at x 101 and 1007, y 312; basins at y 455), seen from the road
   [101, 1007].forEach(px => spray(new THREE.Vector3((px-550)/GPX, (492-312)/GPX, .15), (492-452)/GPX, lite?50:110, 1.25));
 
