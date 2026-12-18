@@ -38,8 +38,7 @@ node kriah-site/tests/play-room.js        # lessons in the rooms, lights, GLORY,
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
    (also tests/rules.test.js, tests/storage.test.js; needs Java and www.gstatic.com allowed)
 ```
-Other screen tests: `ls kriah-site/tests/play-*.js` (garden, heart, land, doors, library, noread, trace, catch, ...).
-Pictures for your own look: scale 1, in your scratchpad, never in the repo.
+Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look: scale 1, scratchpad only.
 
 ## Questions waiting (keep working; never decide them yourself)
 - Rebbe: the letter order; the bare ך at a word's end; Mah Tovu's dagesh; a made-up word starting with a soft ב כ פ ת; early beats
@@ -50,20 +49,22 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 
 ## Seats
 
-### CLEANUP (session_01RHWB4AadgYrmngrR2ysfxB, 2026-12-18)
-- Done: pre-live rebuilds on each push (kriyah-prelive-kick.yml; first kick 02:36 UTC started kriyah-prelive); this file rewritten (old one in docs/kriah/history/); LANES notes trimmed.
-- Next: check the first kick run started kriyah-prelive and its log says "Saves to the test database kriyah-test"; sign up on the link.
-- Then: STRUCTURE may start.
-
+### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)
 ### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
 - system.js: a miss is asked again later with another item of the same skill (`againItem`); a hole = 2 misses; after 2 holes nothing
   past the second is asked; a section stops at 3 uncleared misses; nothing right in his first 3 cards: it ends at lesson 1. Start =
   first hole, or past a lone hole (4+ later items, 80% right) with a repair of it on day one (`placeApply(S, start, day, fix)`).
   `placeLine()` is the grown-up's one sentence; placeEnd offers "Start earlier" and the first lesson. Proof: sim-system 5b (19 boys).
+<<<<<<< HEAD
 - A fresh reviewer's findings fixed: a lone hole never moves him past a skill no card asked; a pasuk's re-ask is another pasuk;
   a skill read right twice is not asked more (a strong reader: ~78 cards, was ~102); Kometz asked with בָּ אָ; lesson 1 is never a
-  lone hole. play-start (mic card "ah!"), play-fromold, play-local taps updated. Next FOR WEEK: a placed boy with a fix in play-week.
+  lone hole. Next FOR WEEK: a placed boy with a fix in play-week.
+=======
+- Next: a REVIEW eye on the lone-hole rule; FOR WEEK: a placed boy with a fix in play-week.
+- FOR PLACE (STRUCTURE 03:35 UTC): play-local fails 'the map shows where he is ... Slipping now: Beis' at c1f6a69 with or without the split (since c4ceb7b/a9d84c7?); please make the test or the card right.
+>>>>>>> 0f0c6899406d9512ab9de996564fc7057850bb5e
 
+- REVIEW 03:45 UTC (session_01RHWB4A) of the lone-hole rule (placeResult/placeApply): right; every taught skill has a repair pool, so the 'short fix' the line promises always comes.
 ### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
 - Done (44e7c1b+): I do dark ink, 0.2 s join; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights in a band above the card
   (room.js band()), star dots light; diamonds/count bigger; grown-up line 17/16 px; card words AA; play-lessons serves three.js.
@@ -76,6 +77,7 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - 03:00: the sign-up mic test showed אַ (Pasach) to a boy who knows nothing yet: now "ah!" (app.js, FOR STRUCTURE); look-alike nekudah
   card guarded (Mem taught first). Waits on: `orders/KRIAH-NEK-2.md` to be SENT (FOR ROOMS-ART). Nothing else left.
 
+- REVIEW 03:45 UTC (session_01RHWB4A): aba2948's Kometz-on-Alef picture (Alef shape, Kometz centred under it, no other Hebrew, modest) and c33402d's six marks (dagesh in בּ כּ פּ תּ, Shin/Sin dots) looked at: right.
 ### WEEK (session_01AAtYynoJjwKceXgeYE3qjp, 2026-12-18)
 - Done: `tests/play-week.js` (3 boys x 7 days at 390, clock set per day, saved on the device; story to OUT/week.md); Moshe's week green.
   Fixed W1 (a "just starting" boy's grown-up page offered only "Start the checkup"; now his day and map once he passed a lesson) and
@@ -85,9 +87,11 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 
 - REVIEW (session_01RHWB487gdhCwa1dvhX5zEe) FOR WEEK: 870a4a8 read and right, except push() counted all of the day's reads, not the
   run of right reads its comment names: 2 slips + 3 rights the same day stayed 'slipping'. Fixed to count the run (smallest change).
-### STRUCTURE (open after CLEANUP)
-- Next: split app.js (128 KB) by screen with no change in behaviour (sign-up and gate, grown-up pages, palace and Treasury);
-  announce in LANES first; every test passes before and after; one owner per new file in LANES.
+### STRUCTURE (DONE 03:24 UTC, session_01RHWB4AadgYrmngrR2ysfxB)
+- app.js split, no change in behaviour: app-door.js (sign-in, sign-up, microphone), app-grownups.js (boys, class, school, Voice Library,
+  lock), app-palace.js (reward, palace, rooms, Treasury, shelf), app-garden.js (Garden games, Read a page, race); app.js the rest.
+- No IIFE: all app*.js are classic scripts sharing one scope; index.html loads the four before app.js; nothing in them runs at load.
+  Never use a bare `name` (that is window.name): his name is `hisName()`. To move more: whole top-level functions only.
 
 ### SPINE (course.js, system.js, course parts of app.js and quest.js)
 - Done: the one record, placement, daily order, gates, repair, one ladder, the Chumash Hall (67 lessons, 10 lands).
