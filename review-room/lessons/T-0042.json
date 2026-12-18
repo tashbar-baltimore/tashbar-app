@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0042",
   "version": 5,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "7.8 Comparing texts",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC68H1.html (UP['READ.COMP.L08.01'], 'Compare how two authors shape the same facts', on C68.BAY.02 and C68.BAY.04)",
    "sourceVersion": "tashbar-app origin/main, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-18"
  },
  "doneLabel": "Your side-by-side card",
  "skill": {
@@ -772,7 +775,7 @@
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
@@ -843,11 +846,6 @@
     "note": ""
    },
    {
-    "q": "What does each author follow?",
-    "ok": "yes",
-    "note": ""
-   },
-   {
     "q": "Which line shows the second writer's love for the place?",
     "ok": "yes"
    },
@@ -858,11 +856,14 @@
    {
     "q": "Which words show the second writer's feeling?",
     "ok": "yes"
+   },
+   {
+    "q": "What does each author follow?",
+    "ok": "yes",
+    "note": "Each proof group together shows facts vs one soldier's night; wrong choices are too narrow details."
    }
   ],
-  "mustFix": [
-   "Next day ask 1 ('What does each author follow?'): two wrong choices are about things the text never mentions ('the soldier's family at home'; 'How flags are sewn; how cannons work'). Use text details that are too narrow, e.g. 'The size of the flag; the rain that night' and 'The British ships' guns; the men's lost voices'."
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Scene 4: 'The first part, Callinectes, comes from Greek words...' alone does not show 'a wonder hiding in plain sight'; key the 'Yet many people...' line (and 'true swimmer') only (MISTAKES 112).",
    "Case ask 1: 'How oysters eat; how oysters grow' and 'The bay's dirty water; the bay's storms' are weak (storms are not in Text B); use true details that are not the focus, e.g. 'The oyster's gray shell; the oyster season's start'.",

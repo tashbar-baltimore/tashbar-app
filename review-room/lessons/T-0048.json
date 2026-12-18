@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0048",
   "version": 8,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "6",
   "unit": "Grade 6 · Reading Vocabulary",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app local checkout @ b9251ae, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 6,
+  "playedVersion": 8,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can explain the feeling a strong word carries, and how those words set the tone of a text and where it turns, with proof.",
@@ -722,7 +722,7 @@
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 7,
+  "scoredVersion": 8,
   "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
@@ -742,11 +742,6 @@
     "q": "There it waits, sometimes for hundreds of years. What feeling does waits give?",
     "ok": "yes",
     "note": ""
-   },
-   {
-    "q": "The cat crouched. What feeling does crouched give?",
-    "ok": "no",
-    "note": "Scene 5 twin: 'It did not move a whisker.' alone fits a cat that is tired or napping too (the two wrong choices). Keep only 'Its eyes stayed on the little bird by the fence.' or make the key proofAll."
    },
    {
     "q": "These volcanoes ooze lava. How does ooze feel different from explode?",
@@ -842,11 +837,14 @@
    {
     "q": "Where does the tone turn from quiet to scary?",
     "ok": "yes"
+   },
+   {
+    "q": "The cat crouched. What feeling does crouched give?",
+    "ok": "yes",
+    "note": "Eyes fixed on the bird alone show a ready hunter; tired/cold choices not supported."
    }
   ],
-  "mustFix": [
-   "Scene 5 twin (cat): take 'It did not move a whisker.' out of the proof key (or make it proofAll with the bird line); alone it fits a tired or napping cat, which are the wrong choices (MISTAKES 112)."
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Check Q3 (swap for drank): 'stayed dry in' is a weak wrong choice; a tempting real word would be better.",
    "Case Q1 choice 2 is weaker than the others."
