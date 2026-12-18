@@ -32,7 +32,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
    - A response in under 0.1 s.
    - On a landing, a short freeze (hit-stop), a small camera kick, sparks or dust, and layered sound.
    - A right answer feels great; a run of right answers feels better and better (streak sounds that climb, the world reacting).
-6. **Mistakes are dramatic, a little funny, and never shaming** (rule 15). The bridge gives way and the walkers drop into the net and climb back up; the wall topples. He sees why at once, with at most one short line of words, and gets straight back in.
+6. **A miss costs, and is never more fun than a right answer** (rules 15 and 20, HoS 2026-12-18). He goes back 1-3 steps and answers them again (or loses his streak, or gets another question on the same skill); the miss lasts about a second, quieter than a right answer, with no fall-and-climb show; he sees what was wrong at once. Score 4 only if the wrong-on-purpose test passes: 10 wrong answers in a row are slower, duller and further from the goal than 10 right.
 7. **Something new every few levels.**
    - A new move, place or twist every 3-5 levels.
    - A surprise (a hidden crystal, a secret path, a guest character).

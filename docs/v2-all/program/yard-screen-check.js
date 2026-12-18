@@ -22,7 +22,7 @@ for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.i
    if(!r){bad++;console.log('BAD no left over',t)}
    if(t.replace(' {in}','').split(/[.?]/).some(x=>x.trim().split(/\s+/).length>8)){bad++;console.log('BAD line over 8 words',id,i,t)}}
  else if(/^V/.test(id)){const dv=t.match(/(\d+) ÷ (\d+)/);if(!dv){bad++;console.log('BAD div not read',t)}else{const x=num(dv[1]),y=num(dv[2]);let q=0;while((q+1)*y<=x)q++;mine=q+' R '+(x-q*y);   /* counted up by the divisor, never Math.floor */
-   if(id==='V1'){const sh=t.match(/Share (\d+) blocks on (\d+) wagons/);if(!sh||num(sh[1])!==x||num(sh[2])!==y){bad++;console.log('BAD share words disagree',t)}}}}
+   if(id==='V1'){const sh=t.match(/Share (\d+) blocks into (\d+) equal loads/);if(!sh||num(sh[1])!==x||num(sh[2])!==y){bad++;console.log('BAD share words disagree',t)}}}}
  else if(id==='X1'){const e=t.replace(' = {in}','').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');   /* the usual order: ( ), then × ÷, then + − left to right */
    if(!/^[\d\s()+\-*/]+$/.test(e)){bad++;console.log('BAD expr not read',t)} else mine=String(Function('return ('+e+')')());}
  else if(id==='Q6'){const ns=t.match(/\d+/g).map(Number),q=t;   /* worked from the words, two steps */
