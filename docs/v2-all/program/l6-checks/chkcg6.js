@@ -9,6 +9,7 @@
    - conv6: under '1 foot = 12 inches', 'k feet = ? inches' is k × 12, 'n inches = ? feet' is n ÷ 12 (whole), 'w 1/2 feet' is (w + 1/2) × 12,
      'n inches = k feet ? inches' is what is left (less than 12); 'What do you do?' tries each choice on 2 feet (or 24 inches): one gives the right count;
      a line plot is read from the X's over each eighth on the screen (count, longest − shortest, all end to end, longer than 4/8);
+   - Torah Math: the parim of Sukkos ('13 ... on day 1. Each day had 1 fewer', day d: 13 − (d − 1)); a shaah zmanis ('daylight is h hours', 1/12 of it in minutes);
    - sums and quotients 'a/8 + b/8 = ?/8', '48 ÷ 12 = ?'.
    Run: node docs/v2-all/program/l6-checks/chkcg6.js [g5-math/cgrid6 | g5-math/conv6]   (N=400 by default; exit 1 on any bad) */
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -56,6 +57,9 @@ function checkItem(it) {
     (it.pts || []).forEach(p => { if (p[1] !== f(p[0])) fail(it, 'shown dot does not fit the rule'); });
     return;
   }
+  /* Torah Math: the parim of Sukkos (13 on day 1, 1 fewer each day); a shaah zmanis (1/12 of the daylight) */
+  if ((m = show.match(/(\d+) parim \(bulls\) were brought on day 1\. Each day had 1 fewer/)) && (m = [m[1], (say.match(/on day (\d+)\?/) || [])[1]]) && m[1]) { if (it.n !== +m[0] - (+m[1] - 1)) fail(it, 'parim key'); return; }
+  if ((m = show.match(/daylight is (\d+) hours\. A shaah zmanis is 1\/12 of the daylight/)) && /1 hour = 60 minutes/.test(show)) { if (it.n !== +m[1] * 60 / 12) fail(it, 'zman key'); return; }
   /* conv6: unit facts '1 foot = 12 inches' */
   if ((m = [...show.matchAll(/(?:^| )1 (\w+) = ([\d,]+) (\w+)/g)].pop())) {
     const big = m[1], r = +m[2].replace(/,/g, ''), small = m[3], bigP = { foot: 'feet', yard: 'yards', pound: 'pounds', gallon: 'gallons', meter: 'meters', kilogram: 'kilograms' }[big];
