@@ -55,16 +55,12 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - Next: check the first kick run started kriyah-prelive and its log says "Saves to the test database kriyah-test"; sign up on the link.
 - Then: STRUCTURE may start.
 
-### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
-- Done: system.js placement: a miss is asked again later (after 2 cards, or at the section's end) with another item of the same
-  skill (`againItem`, from the checked pools); a hole = 2 misses; after 2 holes nothing past the second is asked; a section stops at
-  3 misses not cleared by a right re-ask. Start = first hole, unless it is a lone hole (4+ items of later lessons read, 80% right):
-  then `placeApply(S, start, day, fix)` sets a repair of it for day one and he starts at the next hole. `placeLine()`: one sentence
-  for the grown-up; placeEnd also offers "Start earlier" (his land's first lesson) and the first lesson.
-- Proof: sim-system 5b (18 boys: nervous slip, guesser, letters-no-nekudos, Veis hole, earlier start); play-local's twin boy now
-  reads only Alef and Beis. spine, sim (SIM_SWEEP), play-local, play-start, play-fromold, check-pack, check-onedoor pass.
-- Also: none of his first 3 cards right: it ends there at lesson 1 (PRELIVE-TEST 6, 7 updated). REVIEW done of 870a4a8 (FOR WEEK).
-- Next: a REVIEW eye on the lone-hole rule; play-week (WEEK) should include a placed boy with a fix (FOR WEEK). REVIEW 02:58 (session_01AAtYyp) of c4ceb7b: right: all 101 items missed once: 55 get a different re-ask card, 42 a later item of the skill, 4 pesukim the same pasuk (no other).
+### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
+- system.js: a miss is asked again later with another item of the same skill (`againItem`); a hole = 2 misses; after 2 holes nothing
+  past the second is asked; a section stops at 3 uncleared misses; nothing right in his first 3 cards: it ends at lesson 1. Start =
+  first hole, or past a lone hole (4+ later items, 80% right) with a repair of it on day one (`placeApply(S, start, day, fix)`).
+  `placeLine()` is the grown-up's one sentence; placeEnd offers "Start earlier" and the first lesson. Proof: sim-system 5b (19 boys).
+- Next: a REVIEW eye on the lone-hole rule; FOR WEEK: a placed boy with a fix in play-week.
 
 ### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
 - Done (44e7c1b+): I do dark ink, 0.2 s join; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights in a band above the card
