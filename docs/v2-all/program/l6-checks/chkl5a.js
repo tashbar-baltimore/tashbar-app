@@ -74,7 +74,7 @@ function checkItem(pg, it) {
   if (caps.length && it.kind !== 'who') {
     const V = c => c[0] * c[1] * c[2]; let want = NaN, m;
     if ((m = show.match(/(\d+) × (\d+) × \? = (\d+)/))) want = m[3] / (m[1] * m[2]);
-    else if (caps.length === 2 && /joined|in all/.test(say)) want = V(caps[0]) + V(caps[1]);
+    else if (caps.length === 2 && /joined|in all|in both/.test(say)) want = V(caps[0]) + V(caps[1]);
     else if (caps.length === 2 && /holds more/.test(say)) { const a = V(caps[0]), b = V(caps[1]), w = a === b ? 'They hold the same' : a > b ? 'Crate A' : 'Crate B';
       if (strip(it.opts[it.right]) !== w) fail(pg, it, 'crate pick wants ' + w); items++; return; }
     else if (caps.length === 1) want = V(caps[0]);
