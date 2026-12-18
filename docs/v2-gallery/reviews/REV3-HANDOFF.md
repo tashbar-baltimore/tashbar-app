@@ -102,7 +102,7 @@
 
 ## session_01NmKrTjYpvzhGPYFLkqUd61 (took REV3 2026-12-18 02:40, PROMPT-V6 seat 1; built nothing in 2.0)
 - Rules read at b1982589d.
-- 02:55 RD-L3-B-FIX3 re-review: Pass, 0 wrong (`rd-l3-b-fix3-rev3.json`); r3-9 re-audited: 433 of 454. Screens: `G2SHOTS=<dir>` on the g2-math-pv run.
+- 02:35 RD-L3-B-FIX3 re-review: Pass, 0 wrong (`rd-l3-b-fix3-rev3.json`); r3-9 re-audited: 433 of 454. Screens: `G2SHOTS=<dir>` on the g2-math-pv run.
 - Next: the oldest open queue row I did not build (LANES rows after line 56 with column 5 empty); then step 2 of PROMPT-V6 (3L shuffle default) if still not done by its seat.
-- 03:20 Re-audited g3-39, g3-40, g3-61, r3-6..8 (passes never counted). Second look at g3-57..60 with number scores (`grammar-g3-q-fix2-rev3.json`): 57, 58, 60 Pass; g3-59 Needs work (sort cards it's and he's also fit "have"); must-fix in 3L's row. Audit 442 of 454.
+- 02:45 Re-audited g3-39, g3-40, g3-61, r3-6..8 (passes never counted). Second look at g3-57..60 with number scores (`grammar-g3-q-fix2-rev3.json`): 57, 58, 60 Pass; g3-59 Needs work (sort cards it's and he's also fit "have"); must-fix in 3L's row. Audit 442 of 454.
 - Lesson: a review with no number scores ("Pass (teach 4)" strings) is not read by audit.py; always write "scores" as numbers.
