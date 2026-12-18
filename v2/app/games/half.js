@@ -229,6 +229,8 @@
     'grammar/g2-29': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.28', does: 'sort adverbs: how, when or where' },
     'grammar/g2-30': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.29', does: 'pick in, on, under, by or behind' },
     'grammar/g2-31': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.30', does: 'two sentences joined, one sentence, or needs and or but' },
+    'grammar/g3-34': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.26', does: 'how each verb adds -ed: just -ed, only -d, double it, or y to i' },
+    'grammar/g5-15': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.12', does: 'how each noun spells more than one: -s, -es, -ies or -ves' },
     'grammar/g2-26': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.25', does: 'describing words: what kind' },
     /* Level 4 grammar (seat 3L3) -> The Switch Yard's Night Express (seat 3G, 2026-12-16); g4-8 -> PL4 Spell the Plural */
     'grammar/g4-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.01', does: 'the four kinds of sentences' },

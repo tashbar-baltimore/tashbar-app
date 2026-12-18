@@ -1307,6 +1307,50 @@ var SW_NEW = {
     ["Shmuli looked, the plum was gone.", "Needs and or but", "Two sentences with only a comma. Add but."],
     ["Eli was cold, he was happy.", "Needs and or but", "Two sentences with only a comma. Add but."]
   ],
+  ED3: [   /* GRAM.L03.26 spell past-tense verbs (grammar/g3-34): the lit word is the plain verb; he picks how it changes. The lesson's four rules only: just -ed (two last consonants or two vowels), only -d (ends in e), double the last letter (one short vowel, one last consonant; never x or w), y to i (a consonant before y). No irregular pasts (went, ran), no vowel + y (play), no long words (visit). 5 cars a track. */
+    ['I *look* at my loose tooth.', 'Just -ed', 'look has two vowels before k. Just add -ed: looked.'],
+    ['Eli and I *jump* on the grass.', 'Just -ed', 'jump ends in two consonants, m and p. Just add -ed: jumped.'],
+    ['We *want* a snack.', 'Just -ed', 'want ends in two consonants, n and t. Just add -ed: wanted.'],
+    ['I *help* Abba in the yard.', 'Just -ed', 'help ends in two consonants, l and p. Just add -ed: helped.'],
+    ['I *pull* the wagon.', 'Just -ed', 'pull ends in ll, two consonants. Just add -ed: pulled.'],
+    ['I *smile* at the dentist.', 'Only -d', 'smile ends in e. Add only -d: smiled.'],
+    ['Ima and I *bake* a cake.', 'Only -d', 'bake ends in e. Add only -d: baked.'],
+    ['I *wave* to Zeidy.', 'Only -d', 'wave ends in e. Add only -d: waved.'],
+    ['Please *close* the door.', 'Only -d', 'close ends in e. Add only -d: closed.'],
+    ['I *taste* the soup.', 'Only -d', 'taste ends in e. Add only -d: tasted.'],
+    ['I *hop* on one foot.', 'Double it', 'hop: one short o, one last p. Double the p, add -ed: hopped.'],
+    ['We *clap* for Shmuli.', 'Double it', 'clap: one short a, one last p. Double the p, add -ed: clapped.'],
+    ['Do not *drop* the tooth!', 'Double it', 'drop: one short o, one last p. Double the p, add -ed: dropped.'],
+    ['The bus will *stop* here.', 'Double it', 'stop: one short o, one last p. Double the p, add -ed: stopped.'],
+    ['I *hug* my little brother.', 'Double it', 'hug: one short u, one last g. Double the g, add -ed: hugged.'],
+    ['Babies *cry* at night.', 'y to i', 'cry: r before y. Change y to i, add -ed: cried.'],
+    ['I *try* to wiggle the tooth.', 'y to i', 'try: r before y. Change y to i, add -ed: tried.'],
+    ['I *carry* my bag to school.', 'y to i', 'carry: r before y. Change y to i, add -ed: carried.'],
+    ['The towels *dry* in the sun.', 'y to i', 'dry: r before y. Change y to i, add -ed: dried.'],
+    ['We *hurry* to the bus.', 'y to i', 'hurry: r before y. Change y to i, add -ed: hurried.']
+  ],
+  PL5: [   /* GRAM.L05.12 singular and plural nouns (grammar/g5-15): the lesson's spelling rules, its own kinds of words, new sentences (PL4 is Level 4). -ves only for the lesson's five f-words (leaf, loaf, shelf, half, knife); no roof, chief, scarf, hoof; no -o words; no fish, sheep, deer. A vowel + y (tray, donkey) goes to -s, so the last letter never decides alone. 5 cars a track. */
+    ['A *gull* flew over the dock.', '-s', 'gull: most nouns just add -s. gulls.'],
+    ['We sailed in a small *boat*.', '-s', 'boat: most nouns just add -s. boats.'],
+    ['Tie the *rope* to the post.', '-s', 'rope: most nouns just add -s. ropes.'],
+    ['Carry the *tray* with care.', '-s', 'tray ends in a + y. A vowel before y: just add -s. trays.'],
+    ['The *donkey* pulled the cart.', '-s', 'donkey ends in e + y. A vowel before y: just add -s. donkeys.'],
+    ['Sit on the *bench* by the door.', '-es', 'bench ends in ch. Add -es: benches.'],
+    ['Wash the *dish* in the sink.', '-es', 'dish ends in sh. Add -es: dishes.'],
+    ['A *fox* ran into the woods.', '-es', 'fox ends in x. Add -es: foxes.'],
+    ['Fill the *glass* with water.', '-es', 'glass ends in s. Add -es: glasses.'],
+    ['He found a *match* in the box.', '-es', 'match ends in ch. Add -es: matches.'],
+    ['Our *family* ate in the sukkah.', '-ies', 'family ends in l + y. A consonant before y: change y to i, add -es. families.'],
+    ['The *pony* trotted by.', '-ies', 'pony ends in n + y. Change y to i, add -es: ponies.'],
+    ['He ate a red *cherry*.', '-ies', 'cherry ends in r + y. Change y to i, add -es: cherries.'],
+    ['We went to a bar mitzvah *party*.', '-ies', 'party ends in t + y. Change y to i, add -es: parties.'],
+    ['Put a *penny* in the pushka.', '-ies', 'penny ends in n + y. Change y to i, add -es: pennies.'],
+    ['A red *leaf* fell on the path.', '-ves', 'leaf ends in f. Change f to v, add -es: leaves.'],
+    ['Abba cut a *loaf* of challah.', '-ves', 'loaf ends in f. Change f to v, add -es: loaves.'],
+    ['The seforim sit on the *shelf*.', '-ves', 'shelf ends in f. Change f to v, add -es: shelves.'],
+    ['Eat *half* of the apple.', '-ves', 'half ends in f. Change f to v, add -es: halves.'],
+    ['Pass Abba the bread *knife*.', '-ves', 'knife ends in fe. Change f to v, add -s: knives.']
+  ],
   Y3: [   /* GRAM.L03.15 plurals of nouns ending in y (grammar/g3-19): consonant before y: change y to i, add es; vowel before y: add s. No names, no -ie words, no money/guy. */
     ['I see a bunny. Now I see two _.', 'bunnies', 'n before y: y to i, add es: bunnies.', 'bunnys'],
     ['Put the cup on the tray. Bring two _.', 'trays', 'a before y is a vowel: add s: trays.', 'traies'],
@@ -1641,6 +1685,7 @@ var SW_LEVELS = [
   {id: "J2", ch: "p4", op: "pos3", skill: "LANG.GRAM.L04.04", name: "What Job Does It Do? 2"},
   {id: "J3", ch: "p4", op: "pos4", skill: "LANG.GRAM.L04.04", name: "What Job Does It Do? 3"},
   {id: "B1", ch: "p4", op: "abs", skill: "LANG.GRAM.L04.05", name: "Kindness and Courage", also: ["GRAM.L03.13", "GRAM.L05.11"]},
+  {id: "ED3", ch: "p5", op: "ed4", skill: "GRAM.L03.26", name: "Yesterday's Train"},
   {id: "T3", ch: "p5", op: "time", skill: "LANG.GRAM.L04.06", name: "Walked,  Walk,  Will Walk", also: ["GRAM.L04.12", "GRAM.L05.22"]},
   {id: "T4", ch: "p5", op: "time", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 1", also: ["GRAM.L03.35"]},
   {id: "F2", ch: "p5", op: "fix", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 2", also: ["GRAM.L04.17", "GRAM.L05.27"]},
@@ -1653,6 +1698,7 @@ var SW_LEVELS = [
   {id: "RO4", ch: "q4", op: "run", skill: "GRAM.L04.06", name: "Run-ons"},
   {id: "CN4", ch: "q4", op: "cap", skill: "GRAM.L04.07", name: "Names at Night"},
   {id: "PL4", ch: "q4", op: "plur4", skill: "GRAM.L04.08", name: "Spell the Plural"},
+  {id: "PL5", ch: "q4", op: "plur4", skill: "GRAM.L05.12", name: "Plurals at Sea"},
   {id: "PL9", ch: "q4", op: "pick", skill: "GRAM.L04.09", name: "Plurals and Groups"},
   {id: "PO4", ch: "q4", op: "pick", skill: "GRAM.L04.10", name: "Who Owns It?"},
   {id: "AG4", ch: "q4", op: "pick", skill: "GRAM.L04.13", name: "The Crew Agrees"},
@@ -1666,7 +1712,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
 (function () {
   var NEW = SW_NEW;
   /* the tracks of each kind of line (1.0's GSW_TRACKS + the 2.0 Level 2 kinds) */
-  var TR = { hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
+  var TR = { ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
     join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
@@ -1674,7 +1720,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
-  var COL = { When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
+  var COL = { 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
     'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', Correct: '#2f9e57', 'Run-on': '#d0451b', 'Linking verb': '#2f6fd0', 'Helping verb': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
@@ -1718,7 +1764,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
-    kind4: 'What kind of sentence is it?', hww: "How, when or where?", jn: "Which kind of car is it?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
+    kind4: 'What kind of sentence is it?', ed4: "How do you add -ed?", hww: "How, when or where?", jn: "Which kind of car is it?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
@@ -1749,6 +1795,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     lnk: ['Look right after the yellow verb.', 'An -ing verb comes next? It helps: were eating.', 'A word that names or tells about the subject? It links: the sea was calm.'],
     run: ['Read it all. Find each part that could stand alone.', 'Two sentences with no mark between, or only a comma? Run-on.', 'A period between them, or a comma with a joining word (and, but, or)? Correct.'],
     plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],
+    ed4: ["Look at the end of the lit verb.", "Ends in e? Add only -d. A consonant and y? Change y to i, add -ed.", "One short vowel and one last letter? Double it. Two consonants or two vowels? Just -ed."],
     hww: ["Read the sentence. Find the lit word.", "Does it tell how it was done, like slowly? How.", "Does it tell when, like soon? When. Where, like outside? Where."],
     jn: ["Read the whole car.", "Two whole sentences with a comma and and or but? Two joined. Two sentences with only a comma? Needs and or but.", "Two names or two actions, but one sentence? One sentence."],
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
