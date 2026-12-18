@@ -2,15 +2,15 @@
 const GJ=await fetch(new URL('./gate.json',import.meta.url)).then(r=>r.json());
 export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slices,canvasTex,glowTex,GOLD,MARBLE,GZ,ROAD_W,WZ,prop,strip,glint}=$r; $r.plateMesh=plateMesh; $r.tashbarBand=tashbarBand; $r.door=door; $r.codeLights=codeLights; $r.setPlate=setPlate;
  /* ---------- the great gate ---------- */
- const gate=new THREE.Group(); gate.position.z=GZ; scene.add(gate);
+ const gate=new THREE.Group(); gate.position.z=GZ; scene.add(gate); $r.gateG=gate;
  const codeBits=[]; let painted=false;
  /* the doorways of world-r-gate, measured (px of 4096: centre, width, top; plate centre y, width): one door each */
- const GS=GJ.scale, GH=GJ.size, GM=GJ.doors;   /* world-r2-gate, 4096x4096: doorway centre, width, top; name band centre y, width */
+ const GS=GJ.scale, GH=GJ.size, GM=GJ.doors; $r.GS=GS; $r.GH=GH;   /* world-r2-gate, 4096x4096: doorway centre, width, top; name band centre y, width */
  const DOOR={}; Object.keys(GM).forEach(id=>{ const g=GM[id]; DOOR[id]={x:(g[0]-2048)*GS,lw:g[1]*GS/2,lh:(GH-g[2])*GS,py:(GH-g[3])*GS,pw:g[4]*GS}; });
  const size=id=>({lw:DOOR[id].lw,lh:DOOR[id].lh});      /* one door leaf: width, height */
  const archTop=id=>size(id).lh; $r.archTop=archTop;
  /* the palace front (world-r-gate, 4 slices of 4000x2000): its doorways are empty, the doors and rooms are set in behind */
- { const t=picTex(slices('world-r3-gate',6),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; goldKeys(); setTimeout(()=>gateRelief(c),0); Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>{ Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); dirty(); }).catch(()=>{}); },onload:()=>{ painted=true; codeBits.forEach(m=>m.visible=false); }});
+ { const t=picTex(slices('world-r3-gate',6),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; if($r.life) $r.life.gate(gateCv); goldKeys(); setTimeout(()=>gateRelief(c),0); Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>{ Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); dirty(); }).catch(()=>{}); },onload:()=>{ painted=true; codeBits.forEach(m=>m.visible=false); }});
    const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,GH*GS),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
    m.position.set(0,GH/2*GS,.06); gate.add(m); }
  /* the shine (HoS 2026-12-17: "shiny, beautiful, sharp marble"; the gold over the doors looked cheap): a thin layer of polished metal over the

@@ -12,7 +12,7 @@
    One hook from the road (after Lane 1's split):
      const life = createLife(THREE, {scene, gate, GS, GH, reduce, lite, fountains:[{x,y,z,h}]});
      life.gate(gateCv)         when the palace painting is drawn on its canvas
-     life.step(dt, t, cam)     every frame
+     life.step(dt, t, cam, B)  every frame, just before the picture is drawn
 */
 export function createLife(THREE, o) {
   const {scene, gate, GS, GH, reduce, lite} = o;
@@ -208,8 +208,10 @@ export function createLife(THREE, o) {
   const breath = t => reduce ? 1 : 1 + Math.sin(t * 1.6) * .012;                /* height factor while he stands */
   const lean = (t, gap) => reduce ? 0 : Math.max(-1, Math.min(1, gap / 6));  /* -1..1: which way he turns */
 
-  function step(dt, t, cam) {
+  function step(dt, t, cam, B) {
     if (reduce) return;
+    /* Ari breathes while he stands at the doors (the walker sets his size each frame; this rides on top) */
+    if (o.boy && B && B.mode === 'ready') { const k = breath(t); o.boy.scale.y *= k; o.boy.scale.x *= 1 + (k - 1) * .4; }
     banners.forEach(B => { B.mat.uniforms.uT.value = t; });
     stepDoves(dt, t, cam);
     stepSprays(dt);

@@ -18,10 +18,12 @@ import {gate} from './gate.js';
 import {cover,coverLayout,coins} from './signin.js';
 import {wings} from './wings.js';
 import {walkers} from './walkers.js';
+import {createLife} from './life.js';   /* Lane 2: the living palace */
 export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* the parts, built in this order (the order things are added to the scene stays exactly as it was in one file) */
  const $r={THREE,canvas,hooks,opts,s:{}};
  core($r); garden($r); gate($r); cover($r); wings($r); coverLayout($r); gardenLight($r); walkers($r); coins($r);
+ $r.life=createLife($r.THREE,{scene:$r.scene,gate:$r.gateG,GS:$r.GS,GH:$r.GH,reduce:$r.reduce,lite:$r.lite,boy:$r.boy,firstDoves:/[?&]doves=1/.test(location.search),fountains:[-1,1].map(k=>({x:k*25,y:0,z:$r.WZ+8.5,h:4.8}))});   /* Lane 2: banners, doves, fountains, cloud shadows, Ari's breath */
  const $s=$r.s, {reduce,lite,R3,scene,cam,dirty,flushLater,GZ,WX,WZ,faces,PROPS,lamps,glints,archTop,doors,HNAME,door,codeLights,setPlate,ENTD,layoutDoors,layoutSun,FAR,doorSet,WING,BW,layoutCover,sparks,WALK,STAND,PUSH,ARI_H,WK,ST,boyMat,boy,blob,pose,coinG,flies,jewelPos,dropSparks,snd,press,codeIn,stepSparks,burstS,sunS,stepCoins,pickCoin}=$r;
  /* ---------- motion: arriving, standing ready, choosing, running through ---------- */
  const REST=-8;                                     /* where he stands: the front of the plaza */
@@ -147,6 +149,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   stepSparks(dt); stepCoins(dt,t,tall);
   $s.burst=Math.max(0,$s.burst-dt*2.4); burstS.visible=$s.burst>.01; if(burstS.visible){ jewelPos(Math.max(0,$s.lit-1),burstS.position); const b=(.25+(1-$s.burst)*.7)*($s.coverA>.5?4:1); burstS.scale.set(b,b,1); burstS.material.opacity=$s.burst; }
   { const sv=0; sunS.visible=false; if(sunS.visible){ ENTD.plate.getWorldPosition(sunS.position); const b=(1.2+$s.unlockFx*2.6)*(1+$s.zoomK*4); sunS.scale.set(b*1.6,b,1); sunS.material.opacity=sv; } }
+  $r.life.step(dt,t,cam,B);   /* Lane 2: the living palace */
   if(meter){ const r0=performance.now(); R3.render(scene,cam); meter(now,performance.now()-r0); } else R3.render(scene,cam);
   hooks.flash&&hooks.flash(flash);
   /* the names on their doors */

@@ -1365,7 +1365,7 @@ async function openRoom(h, p) {
 function closePage() { if (ring3) { ring3.dispose(); ring3 = null; } const p = document.querySelector('.page'); if (p) p.remove(); if (road) road.start(); }
 
 /* ---------- the 3D world ---------- */
-function flat() { document.body.classList.add('flat'); road = null; }
+function flat() { document.body.classList.add('flat'); road = null; import('./royal/plain.js').then(m => m.plainPalace({pics: '/pics/'})).catch(e => console.error('plain palace', e)); }   /* Lane 2: the painted palace without 3D */
 (async () => {
  let ok = false; try { const c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
  if (!ok) return flat();
