@@ -202,7 +202,7 @@ function next() {
   lastMiss = null;   /* SNOW-GDIR-1 review: How to do it at the next gate explains that gate, never the one he missed before */
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
-  if (due >= 0 && R.asked >= 1) { it = R.again.splice(due, 1)[0].it; again = true; }
+  if (due >= 0 && R.asked >= 1 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { it = R.again.splice(due, 1)[0].it; again = true; }   /* never the gate he just had, twice in a row */
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
   else if (R.again.length) { it = R.again.shift().it; again = true; }
   else return afterBanner(finish);   /* the end card waits until a banner ('20 in a row! +$1.00') has gone, so it never covers the summary (review 3) */
@@ -316,7 +316,7 @@ function passed(ok) {
     if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; } R.asked += it.again ? 0 : 1;
     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) SFX.bells();   /* the sled's bells close in after a miss in the final stretch */
     if (!it.again) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
-      const L = B.level(it.lv), others = L.items.map((x, i) => i).filter(i => i !== it.i), j = others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
+      const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i)), others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
       R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) });
     }
     const h = HP.howTo(it), w = $('#why'); w.hidden = false; w.className = 'sl-why miss';

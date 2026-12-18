@@ -250,7 +250,7 @@ function right(it, el) {
   else if (!it.again && R.boss) caseStrip(R.right + ' of ' + BOSS_PASS + ' to crack the clue.');
   R.streak++; R.best = Math.max(R.best, R.streak); P.docs++; W.pace(R.streak);   /* the walkers speed up with his streak; 5 in a row and they jog */
   const fast = !it.again && !it.how && !!it.t0 && performance.now() - it.t0 < fastMs(it);   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */
-  W.zoom(fast); if (fast) trickPop(W.trick()); if (STREAK[R.streak]) setTimeout(() => trickPop(STREAK[R.streak], true), fast ? 520 : 0);
+  W.zoom(fast); if (fast) trickPop(W.trick()); if (STREAK[R.streak]) popT = setTimeout(() => trickPop(STREAK[R.streak], true), fast ? 520 : 0);
   const rv = B.reveal(it.lv, it.i);
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
   if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = rv.right; g.classList.add('fixed'); } }
@@ -262,6 +262,7 @@ function right(it, el) {
    with no "How to do it" opened, makes the detectives dash to the next lantern and do a trick; its name pops up big. A slow, careful boy
    loses nothing: the note always waits for him, and zoom only shortens the walk after he answers. A miss turns zoom off. */
 const fastMs = it => Math.min(7000, 2500 + 250 * String(it.text || '').split(' ').length);
+let popT = 0;   /* the pending streak name: a miss cancels it (RULES 20: a miss never gets a show) */
 const STREAK = { 3: '3 in a row!', 5: 'Sharp eyes!', 8: 'On fire!', 12: 'Unstoppable!', 16: 'Top detective!' };   /* streak names: never the word Grade */
 function trickPop(name, streak) { const d = document.createElement('div'); d.className = 'cf-trick' + (streak ? ' streak' : ''); d.textContent = name; document.body.appendChild(d);
   SND.play('game-sfx-sparkle', 0.25, streak ? 1 : 1.3); setTimeout(() => d.remove(), 1100); }
@@ -306,6 +307,7 @@ function whyCard(it, rv) {   /* the full card, behind "How to do it" after a mis
 }
 function miss(it, el) {
   if (!it.again) { P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
+  clearTimeout(popT); document.querySelectorAll('.cf-trick').forEach(d => d.remove());   /* CASE-ZOOM note: no streak name over a miss */
   R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); SFX.fizzle(); setTimeout(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
     const free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x); const j = free.length ? free[Math.floor(Math.random() * free.length)] : it.i;

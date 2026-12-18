@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 2 'The lesson of the story', RL.8.2. He reads a whole library short story, follows how setting and plot push the character, finds the turning point, tests readings against the text (supported or not), writes nothing but picks a fair summary, and proves the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0015",
-  "version": 7,
+  "version": 8,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -585,10 +585,12 @@
     ],
     "answer": "He chose to stay, and he was glad he did.",
     "proof": [
+     "Then he sat down, found the page",
      "and he was not sorry."
     ],
     "slot": "what",
-    "label": "Supported?"
+    "label": "Supported?",
+    "proofAll": true
    },
    {
     "q": "Which theme does the story develop?",
@@ -680,15 +682,16 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 6,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 7,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page; suitcase and apple pictures shown after he answers.",
    "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied.",
    "summary questions now tap start/middle/end lines; silly wrong choices replaced; last case gets a \"supported?\" question, tomorrow a summary and a turning-point question; scene 5 proof pair; answer positions varied",
    "15 Dec 2026 (lead): case theme question: \"Rushing a job makes trouble\" (also fair) replaced by an unsupported choice.",
-   "v7: odd-shape fix (MISTAKES 111): scenes 9, 9 twin, 14, 14 twin and tomorrow's luck question asked 'Is that supported?' with one 'No.' and two 'Yes.'; now 'What does the story show?' with plain claims, same answers."
+   "v7: odd-shape fix (MISTAKES 111): scenes 9, 9 twin, 14, 14 twin and tomorrow's luck question asked 'Is that supported?' with one 'No.' and two 'Yes.'; now 'What does the story show?' with plain claims, same answers.",
+   "v8: delta-review must-fix: Yitzy proof is now proofAll: he sat down to help + he was not sorry"
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -721,6 +724,10 @@
     "ok": "yes"
    },
    {
+    "q": "Which event is the turning point of the plot?",
+    "ok": "yes"
+   },
+   {
     "q": "How does the moment with the baby connect to the theme?",
     "ok": "yes"
    },
@@ -737,39 +744,51 @@
     "ok": "yes"
    },
    {
-    "q": "A reader says, 'This story is about luck.' Is that reading supported?",
-    "ok": "yes"
-   },
-   {
-    "q": "A reader says, 'Chaim won by luck.' Is that reading supported?",
-    "ok": "yes"
-   },
-   {
-    "q": "The ending circles back. Which theme does the whole story prove?",
-    "ok": "yes"
-   },
-   {
-    "q": "The ending circles back. Which theme does the whole story prove?",
-    "ok": "yes"
-   },
-   {
-    "q": "A reader says, 'Moshe just had bad luck.' Is that supported?",
-    "ok": "yes"
-   },
-   {
-    "q": "A reader says, 'Yanky just had bad luck.' Is that supported?",
-    "ok": "yes"
-   },
-   {
-    "q": "Which theme does the story develop?",
-    "ok": "yes"
-   },
-   {
-    "q": "Which theme does the story develop?",
+    "q": "Pick the fair, objective summary.",
     "ok": "yes"
    },
    {
     "q": "Pick the fair, objective summary.",
+    "ok": "yes"
+   },
+   {
+    "q": "A reader says, 'This story is about luck.' What does the story show?",
+    "ok": "yes",
+    "note": ""
+   },
+   {
+    "q": "A reader says, 'Chaim won by luck.' What does the story show?",
+    "ok": "yes",
+    "note": ""
+   },
+   {
+    "q": "The ending circles back. Which theme does the whole story prove?",
+    "ok": "yes"
+   },
+   {
+    "q": "The ending circles back. Which theme does the whole story prove?",
+    "ok": "yes"
+   },
+   {
+    "q": "A reader says, 'Moshe just had bad luck.' What does the story show?",
+    "ok": "yes",
+    "note": ""
+   },
+   {
+    "q": "A reader says, 'Yanky just had bad luck.' What does the story show?",
+    "ok": "yes",
+    "note": ""
+   },
+   {
+    "q": "Which theme does the story develop?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which theme does the story develop?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which theme does the story develop?",
     "ok": "yes"
    },
    {
@@ -777,32 +796,19 @@
     "ok": "yes"
    },
    {
-    "q": "A reader says, 'Yitzy was unlucky to miss his van.' Is that reading supported?",
-    "ok": "yes"
-   },
-   {
-    "q": "Which theme does the story develop?",
-    "ok": "yes"
-   },
-   {
-    "q": "Pick the fair, objective summary.",
-    "ok": "yes"
-   },
-   {
-    "q": "Which event is the turning point of the plot?",
-    "ok": "yes"
+    "q": "A reader says, 'Yitzy was unlucky to miss his van.' What does the story show?",
+    "ok": "no",
+    "note": "Next day: 'and he was not sorry.' alone does not show he chose to stay. Add 'Then he sat down, found the page, and said Aleinu slowly beside him, word by word.' and make the key proofAll with 'and he was not sorry.'"
    }
   ],
-  "mustFix": [],
+  "mustFix": [
+   "Next day ask 1 (Yitzy): 'and he was not sorry.' alone does not prove 'He chose to stay'. Make the key proofAll: ['Then he sat down, found the page, and said Aleinu slowly beside him, word by word.'], ['and he was not sorry.'] (MISTAKES 112)."
+  ],
   "shouldFix": [
    "Page 5 twin: the long summary choice is much longer than the others; trim."
   ],
   "notes": "Good G8 step: tests a reading against the text; wrong choices are real misreadings.",
   "changedQs": [
-   "A reader says, 'This story is about luck.' What does the story show?",
-   "A reader says, 'Chaim won by luck.' What does the story show?",
-   "A reader says, 'Moshe just had bad luck.' What does the story show?",
-   "A reader says, 'Yanky just had bad luck.' What does the story show?",
    "A reader says, 'Yitzy was unlucky to miss his van.' What does the story show?"
   ]
  }
