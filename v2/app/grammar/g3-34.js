@@ -69,9 +69,9 @@ GRU({
   L3: [
     B('The tooth dropped.', BU, 'Short o, one p: <b>dropped</b>.', ['droped'], { show: sh('The tooth ___. (drop)') }),
     P('Fix it. Which one is right?', fixit('Abba carryed the plates.'), ['Abba carried the plates.', 'Abba carryd the plates.', 'Abba carreid the plates.'], 0, 'r before y: <b>carried</b>.'),
-    B('Shmuli smiled at Eli.', BU, 'Smile ends in e: <b>smiled</b>.', ['smileed'], { show: sh('Shmuli ___ at Eli. (smile)') }),
+    B('Shmuli smiled in the mirror.', BU, 'Smile ends in e: <b>smiled</b>.', ['smileed'], { show: sh('Shmuli ___ in the mirror. (smile)') }),
     P('Fix it. Which one is right?', fixit('Eli spoted the tooth.'), ['Eli spotd the tooth.', 'Eli spotted the tooth.', 'Eli spotied the tooth.'], 1, 'Short o, one t: <b>spotted</b>.'),
-    B('Abba hugged Shmuli.', BU, 'Short u, one g: <b>hugged</b>.', ['huged'], { show: sh('Abba ___ Shmuli. (hug)') }),
+    B('Abba hugged the baby.', BU, 'Short u, one g: <b>hugged</b>.', ['huged'], { show: sh('Abba ___ the baby. (hug)') }),
     P('Fix it. Which one is right?', fixit('Hop hopd under the chair.'), ['Hop hopped under the chair.', 'Hop hoppid under the chair.', 'Hop hopid under the chair.'], 0, 'Short o, one p: <b>hopped</b>.')
   ],
   big: { label: 'Fix Shmuli\'s tooth story', pic: '/pics/g1-tooth-p8.webp', alt: 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth while Eli and Abba laugh',
@@ -81,7 +81,7 @@ GRU({
       B('The tooth dropped on the plate.', 'Fix the verb. Drop has a short o.', 'Short o, one p: <b>dropped</b>.', ['droped'], { from: 'The tooth droped on the plate.', to: 'The tooth dropped on the plate.' }),
       B('Abba carried the plates.', 'Fix the verb. Carry has r before y.', 'r before y: <b>carried</b>.', ['carryed'], { from: 'Abba carryed the plates.', to: 'Abba carried the plates.' }),
       B('Eli spotted it in the jam.', 'Fix the verb. Spot has a short o.', 'Short o, one t: <b>spotted</b>.', ['spoted'], { from: 'Eli spoted it in the jam.', to: 'Eli spotted it in the jam.' }),
-      B('Shmuli smiled at Eli.', 'Fix the verb. Smile ends in e.', 'Smile ends in e: <b>smiled</b>.', ['smileed'], { from: 'Shmuli smileed at Eli.', to: 'Shmuli smiled at Eli.' })
+      B('Shmuli smiled in the mirror.', 'Fix the verb. Smile ends in e.', 'Smile ends in e: <b>smiled</b>.', ['smileed'], { from: 'Shmuli smileed in the mirror.', to: 'Shmuli smiled in the mirror.' })
     ] },
   oops: { who: 'Chaim', say: 'Chaim wrote this line. What went wrong?', wrote: 'Hop <b>hoped</b> onto the table.',
     opts: ['Hop has a short o: double the p.', 'It needs only -d: hopd.', 'Table needs a capital.'], right: 0,
@@ -105,7 +105,7 @@ GRU({
     P(SP, sh('Yesterday Hop ___ to hide.'), ['tryed', 'tried', 'tryd'], 1, 'r before y: <b>tried</b>.'),
     P('Fix it. Which one is right?', fixit('Shmuli smileed.'), ['Shmuli smiled.', 'Shmuli smilled.', 'Shmuli smild.'], 0, 'Smile ends in e: <b>smiled</b>.'),
     P(SP, sh('Yesterday the boys ___ for Hop.'), ['looked', 'lookked', 'lookd'], 0, 'Look: just add -ed. <b>looked</b>.'),
-    P(SP, sh('Yesterday Eli ___ the tooth.'), ['huged', 'hugged', 'hugd'], 1, 'Short u, one g: <b>hugged</b>.')
+    P(SP, sh('Yesterday Eli ___ Abba.'), ['huged', 'hugged', 'hugd'], 1, 'Short u, one g: <b>hugged</b>.')
   ],
   done: { say: 'I can spell past-tense verbs!', pic: '/pics/g1-tooth-p8.webp', alt: 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth while Eli and Abba laugh',
     made: 'Shmuli\'s tooth story', home: 'Tell your family three things you did yesterday.' }

@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-pita-p2.webp', alt: 'Pita rolls on her back in the mud with a big grin and mud flying, while Hop peeks from a bucket',
     cover: '/pics/g1-pita-p4.webp', coverAlt: 'Shmuli and Eli pull hard on Pita\'s red rope while Pita sits still in the mud',
     end: '/pics/g1-pita-p7.webp', endAlt: 'Shmuli sits covered in mud in the puddle, smiling, while Pita eats the fig',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var COL = ['#c0392b', '#2e6fb5', '#2e8b57'];
   /* a rope len units long, starting off units in; 1 unit = 9% of the row */
   var ROPE = function (len, off, c) { return '<div style="height:26px;display:flex;align-items:center"><span style="display:block;height:14px;border-radius:7px;background:' + (c || COL[0]) + ';margin-left:' + (off || 0) * 9 + '%;width:' + len * 9 + '%"></span></div>'; };
@@ -58,8 +58,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which stops first?', false]; PV.ask(sc, pickRope(false, [8, 3, 6]), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Line up the ends first.', true];
     PV.ask(sc, { kind: 'who', say: 'Which rope is longer? Who\'s right?', show: WHITE(ROPE(6, 0, COL[0]) + ROPE(3, 5, COL[1])),
-      opts: [{ name: 'Dovid', say: 'Red is longer.', pic: PIC.dovid }, { name: 'Eli', say: 'Blue is longer.', pic: PIC.eli }], right: 0,
-      why: 'Slide blue to the start: it is short. <b>Red</b> is longer.', pay: 'Dovid lined up the ends!' }, 'learn', PV.go);
+      opts: [{ name: 'Eli', say: 'Blue is longer.', pic: PIC.eli }, { name: 'Dovid', say: 'They are the same.', pic: PIC.dovid }, { name: 'Avi', say: 'Red is longer.', pic: PIC.avi }], right: 2,
+      why: 'Slide blue to the start: it is short. <b>Red</b> is longer. Dovid did not line up the ends.', pay: 'Avi lined up the ends!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add a cube until it matches.', true]; PV.ask(sc, cubes(4), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Line up the ends in your head.', true]; PV.ask(sc, pickRope(true, [5, 7, 3], [3, 0, 0]), 'learn', PV.go); } });

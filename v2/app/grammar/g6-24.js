@@ -65,7 +65,7 @@ GRU({
   L2: [
     T('Yosef lived in Egypt.', ['in', 'Egypt'], TPH, '<b>In Egypt</b>: the preposition and its object.'),
     T('The brothers came from Canaan.', ['from', 'Canaan'], TPH, '<b>From Canaan</b>.'),
-    T('Yosef hid the cup inside a sack.', ['inside', 'a', 'sack'], TPH, '<b>Inside a sack</b>.'),
+    T('Yosef\'s man hid the cup in a sack.', ['in', 'a', 'sack'], TPH, '<b>In a sack</b>.'),
     T('Yaakov waited at home.', ['at', 'home'], TPH, '<b>At home</b>.'),
     P(HOW, S('The boys sat by the window after lunch.'), ['two', 'one', 'three'], 0, '<b>By the window</b> and <b>after lunch</b>: two.'),
     P(HOW, S('The brothers went down to Egypt.'), ['one', 'two', 'three'], 0, 'Down has no object here. <b>To Egypt</b>: one.'),

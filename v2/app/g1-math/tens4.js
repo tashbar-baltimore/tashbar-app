@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-ding-p4.webp', alt: 'Eli asks Zeidy a question while Zeidy waters the vegetables in the garden',
     cover: '/pics/g1-ding-p1.webp', coverAlt: 'Zeidy hangs a big brass bell on a wooden frame while Shmuli and Eli clap',
     end: '/pics/g1-ding-p8.webp', endAlt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var red = function (d) { return '<span style="color:#e0452b">' + d + '</span>'; };
   var two = function () { var t = R(2, 9), o = R(1, 9); if (o === t) o = o === 9 ? 1 : o + 1; return [t, o]; };
   var ex = function (t, o) { return t * 10 + ' + ' + o; };
@@ -62,8 +62,8 @@
     var it = str(2, 5, true); it.pay = '25 = 20 + 5!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['What is the 3 worth?', true];
     PV.ask(sc, { kind: 'who', say: 'What makes 36? Who\'s right?', show: TR(3, 6) + BG('36'),
-      opts: [{ name: 'Dovid', say: '3 + 6', pic: PIC.dovid }, { name: 'Eli', say: '30 + 6', pic: PIC.eli }], right: 1,
-      why: 'The 3 is 3 tens: 30. <b>36 = 30 + 6</b>. 3 + 6 is only 9.', pay: 'Eli knew the 3 is worth 30!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '3 + 60', pic: PIC.avi }, { name: 'Dovid', say: '3 + 6', pic: PIC.dovid }, { name: 'Eli', say: '30 + 6', pic: PIC.eli }], right: 2,
+      why: 'The 3 is 3 tens: 30. <b>36 = 30 + 6</b>. 3 + 6 is only 9. Avi mixed up the places.', pay: 'Eli knew the 3 is worth 30!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['50 and 2 more.', true];
     PV.ask(sc, { kind: 'pad', n: 52, max: 2, say: 'Put them together. Write the number.', show: BG('50 + 2 = ?'), short: '50 + 2', why: '50 and 2 more make <b>52</b>.' }, 'learn', PV.go); } });

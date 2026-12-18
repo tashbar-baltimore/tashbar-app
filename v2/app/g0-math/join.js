@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-tooth-p4.webp', alt: 'Shmuli points at his plate, which has only crumbs, while Abba and Eli lean in to look',
     cover: '/pics/g1-tooth-p3.webp', coverAlt: 'Shmuli covers his mouth in surprise and Eli gasps while Abba, in an apron at the counter, turns around smiling',
     end: '/pics/g1-tooth-p6.webp', endAlt: 'Eli lifts the lid of the jam jar and peers in while Shmuli gently checks Hop, who lies on a cloth on the table',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var Z = function (h) { return '<div style="zoom:.6">' + h + '</div>'; };
   /* which frame has the same? the right one, one more, one less */
   var same = function (n) { n = n || R(3, 9); var opts = [Z(F(n)), Z(F(n + 1)), Z(F(n - 1))];
@@ -51,8 +51,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count both plates.', false]; PV.ask(sc, same(6), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count each one once.', true];
     PV.ask(sc, { kind: 'who', say: '4 and 2. How many? Who\'s right?', show: F(4, 2),
-      opts: [{ name: 'Dovid', say: 'It is 6.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 7.', pic: PIC.eli }], right: 0,
-      why: 'Count each one once: 1, 2, 3, 4, 5, <b>6</b>. Eli counted one of them two times.', pay: 'Dovid counted each one once!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'It is 6.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 7.', pic: PIC.eli }, { name: 'Avi', say: 'It is 5.', pic: PIC.avi }], right: 0,
+      why: 'Count each one once: 1, 2, 3, 4, 5, <b>6</b>. Eli counted one of them two times. Avi missed one.', pay: 'Dovid counted each one once!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put 3 more. Count them all.', true]; PV.ask(sc, join(4, 3), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One more is the next number.', true]; PV.ask(sc, one(7), 'learn', PV.go); } });

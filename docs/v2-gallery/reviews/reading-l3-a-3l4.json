@@ -1,0 +1,45 @@
+{
+ "batch": "RD-L3-A",
+ "reviewer": "3L4 (session_011PPoh7UJmFiAtz1c1pvYL2); built none of reading",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read r3-1..r3-5 line by line against each story part (CH): every answer, every decoy, every teach token index, the strands (ee/ea, misspelled words, nouns and capitals, where/were/wear, words that mean look); two-right test on every pick, tap, sort and build; G2ONLY r3-1..r3-5 at 1366 and 390 with misses (10 OK, 0 FAIL); looked at Who's right? and practice screens at 390 and 1366.",
+ "lessons": {
+  "reading/r3-1": {
+   "verdict": "Pass",
+   "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 5, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 5, "words": 4},
+   "wrong_answers": [],
+   "notes": ["Every answer is in the part on screen; teach token indexes right.", "Mixed 'Why does Abba call the boys in?' answers 'They are so cold.', but the story says that after they run in; it is an inference in a find-the-detail lesson. Ask 'What does Abba tell them to get?' or move it to r3-2."]
+  },
+  "reading/r3-2": {
+   "verdict": "Pass",
+   "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 5, "together": 5, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 3},
+   "wrong_answers": [],
+   "notes": ["Words 3: story part 4 (CH[3]) starts 'He wants a taste.' right after 'It is a gift for Zeidy!', so on its own screen 'He' reads as Zeidy. Start it 'Hop smells the cake. He wants a taste.' (the check item already does).", "Why-questions never offer a second true cause; good."]
+  },
+  "reading/r3-3": {
+   "verdict": "Pass",
+   "scores": {"skill": 5, "hook": 5, "review": 4, "teach": 5, "together": 4, "practice": 3, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+   "wrong_answers": [],
+   "notes": ["Practice 3: L3 'Which clue shows they are hungry?' answers 'They eat corn at a long table.' Eating is not a clue of hunger in this story (the header itself says they just ate). Swap for a real clue (e.g. 'Which clue shows Eli likes the goat?' is in the check; use 'Which clue shows it is dark?' with 'Zeidy lifts a lamp.').", "Sort of names/nouns/not nouns is clean."]
+  },
+  "reading/r3-4": {
+   "verdict": "Pass",
+   "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 3, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 3},
+   "wrong_answers": [],
+   "notes": ["Practice 3: 'He keeps the boys dry' (L1 and L3) is not in the story; the boys and Abba hold a box over their heads together. In a 'reason from the story' lesson use one that is (e.g. 'He tells them the halacha.').", "Practice: L3 'Pick the best answer' is Yes in 6 of 6 and the No choices are silly; make one or two answers No (as the check's 'Does Eli want to eat inside?' does).", "L2 last item's two decoys are nearly the same ('The sky is gray.' / 'The sky is gray and full of rain.'); neither is in the part on screen. Use one different decoy.", "For the rebbe: 'Two days later' than Erev Sukkos is the second day of Yom Tov in Baltimore, not Chol Hamoed as the header says. Eating inside at lunch in hard rain holds then too; only the header needs fixing (or say 'Four days later').", "Words 3: several asks run 9-10 words ('The boys love Sukkos. Which reason is in the story?')."]
+  },
+  "reading/r3-5": {
+   "verdict": "Pass",
+   "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 5, "together": 5, "practice": 4, "big": 4, "mistakes": 5, "mixed": 4, "check": 4, "walkaway": 5, "pictures": 4, "words": 4},
+   "wrong_answers": [],
+   "notes": ["A real middah (judge favorably), taught from what Shmuli learns; message vs detail sort is clean.", "Big tap counts 'checks' as a word that means look; fine, but the sort uses peek/spot only. Keep it."]
+  }
+ },
+ "result": "Pass: every answer right, no score below 3, play test 10 OK 0 FAIL. Fix the small notes in the next batch: r3-2 'He' at the start of part 4, r3-3 hungry clue, r3-4 'keeps them dry' and all-Yes L3, r3-4 header date.",
+ "top3_for_builder": [
+  "r3-2 CH[3]: start the part with Hop so 'He' has a name before it.",
+  "r3-3 L3 hungry item and r3-4 'He keeps them dry': the clue or reason must be in the story.",
+  "r3-4: mix Yes and No in 'Pick the best answer'; fix the header's Chol Hamoed date."
+ ]
+}

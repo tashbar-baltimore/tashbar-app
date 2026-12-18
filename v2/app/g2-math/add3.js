@@ -3,7 +3,7 @@
    Story: Zeidy counts the rugelach on three trays for the Kiddush. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var big = function (s) { return '<div class="num" style="text-align:center;font-size:44px">' + s + '</div>'; };
   var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = R(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   /* three numbers: two whose ones make 10, one more; the ten pair is never next to each other in the same order twice */
@@ -68,8 +68,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.three([18, 24, 12], 'Look at the ones. Which make a ten?'); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Find two that make a ten.', true];
     PV.ask(sc, { kind: 'who', say: '<em>35 + 21 + 15</em>. Who\'s right?', show: big('35 + 21 + 15'),
-      opts: [{ name: 'Chaim', say: '61', pic: PIC.chaim }, { name: 'Avi', say: '71', pic: PIC.avi }], right: 1,
-      why: '5 + 5 make a ten. 35 + 15 = 50. 50 + 21 = <b>71</b>. Chaim forgot the ten.', pay: 'Avi found the ten: 71.' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '71', pic: PIC.avi }, { name: 'Chaim', say: '61', pic: PIC.chaim }, { name: 'Eli', say: '70', pic: PIC.eli }], right: 0,
+      why: '5 + 5 make a ten. 35 + 15 = 50. 50 + 21 = <b>71</b>. Chaim forgot the ten. Eli added 35 + 15 as 49.', pay: 'Avi found the ten: 71.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for two that make 10.', true]; PV.ask(sc, I.three(trio(false)), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.story(trio(false)); PV.ask(sc, it, 'learn', PV.go); } });

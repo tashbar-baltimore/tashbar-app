@@ -69,7 +69,7 @@ GRU({
   ],
   L3: [
     B('Pita rolls in the mud.', BU, 'One donkey: <b>rolls</b>.', ['roll'], { show: sh('Pita ___ in the mud. (roll)') }),
-    B('The boys pull the rope.', BU, 'More than one: <b>pull</b>.', ['pulls'], { show: sh('The boys ___ the rope. (pull)') }),
+    B('The boys pull hard.', BU, 'More than one: <b>pull</b>.', ['pulls'], { show: sh('The boys ___ hard. (pull)') }),
     P('Fix it. Which one is right?', fixit('Zeidy wash his boots.'), ['Zeidy washs his boots.', 'Zeidy washes his boots.', 'Zeidy washing his boots.'], 1, 'Wash ends in sh: <b>Zeidy washes</b>.'),
     B('Eli fixes the gate.', BU, 'Fix ends in x: <b>fixes</b>.', ['fixs'], { show: sh('Eli ___ the gate. (fix)') }),
     P('Fix it. Which one is right?', fixit('Shmuli and Eli runs home.'), ['Shmuli and Eli run home.', 'Shmuli and Eli running home.', 'Shmuli and Eli runes home.'], 0, 'Two boys: <b>run</b>, no s.'),
@@ -80,14 +80,14 @@ GRU({
     steps: [
       T('Pita sat in the mud. Now Zeidy fixes the gate. Eli brings a fig.', ['fixes', 'brings'], TN, '<b>Fixes</b> and <b>brings</b>. Sat tells about before.', { pay: 'Both!' }),
       B('Pita rolls in the mud.', 'Fix the verb. Pita is one donkey.', 'One donkey: <b>rolls</b>.', ['roll'], { from: 'Pita roll in the mud.', to: 'Pita rolls in the mud.' }),
-      B('The boys pull the rope.', 'Fix the verb. The boys are more than one.', 'More than one: <b>pull</b>.', ['pulls'], { from: 'The boys pulls the rope.', to: 'The boys pull the rope.' }),
+      B('The boys pull hard.', 'Fix the verb. More than one boy.', 'More than one: <b>pull</b>.', ['pulls'], { from: 'The boys pulls hard.', to: 'The boys pull hard.' }),
       B('Zeidy washes his boots.', 'Fix the verb. Wash ends in sh.', 'Wash ends in sh: <b>washes</b>.', ['washs'], { from: 'Zeidy washs his boots.', to: 'Zeidy washes his boots.' }),
       B('Eli brings a fig.', 'Fix the verb. Eli is one boy.', 'One boy: <b>brings</b>.', ['bring'], { from: 'Eli bring a fig.', to: 'Eli brings a fig.' })
     ] },
-  oops: { who: 'Dovid', say: 'Dovid wrote this line. What went wrong?', wrote: 'The boys <b>pulls</b> the rope.',
+  oops: { who: 'Dovid', say: 'Dovid wrote this line. What went wrong?', wrote: 'The boys <b>pulls</b> hard.',
     opts: ['The boys are more than one: no s.', 'It needs -es: pulles.', 'Pull needs a capital.'], right: 0,
-    why: 'More than one boy, so the verb adds nothing: <b>The boys pull the rope.</b>', pay: 'Right!',
-    fix: B('The boys pull the rope.', 'Fix it. More than one boy.', 'More than one: <b>pull</b>.', ['pulls'], { show: fixit('The boys pulls the rope.') }) },
+    why: 'More than one boy, so the verb adds nothing: <b>The boys pull hard.</b>', pay: 'Right!',
+    fix: B('The boys pull hard.', 'Fix it. More than one boy.', 'More than one: <b>pull</b>.', ['pulls'], { show: fixit('The boys pulls hard.') }) },
   mixed: [
     P('Which time is written right?', '<p class="spsent">It is <b>five thirty</b>.</p>', ['530', '5:30', '5;30'], 1, 'The hour, a colon, the minutes: <b>5:30</b>.'),
     P('Which word is the action verb?', sh('Eli climbed the fence.'), ['climbed', 'Eli', 'fence'], 0, '<b>Climbed</b> tells what Eli did.'),

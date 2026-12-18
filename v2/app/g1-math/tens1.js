@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-cake-p1.webp', alt: 'Shmuli and Abba pour flour and eggs into a big mixing bowl in the bakery',
     cover: '/pics/g1-cake-p2.webp', coverAlt: 'Shmuli stirs the batter while Abba slides a pan into the brick oven',
     end: '/pics/g1-cake-cover.webp', endAlt: 'Shmuli proudly holds up a frosted cake in the bakery beside Abba',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var NAMES = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'one hundred'];
   var tWhy = function (t) { return 'Count by tens: ' + (t > 5 ? '10, 20 ... ' + (t - 1) * 10 + ', ' : Array.apply(null, Array(t - 1)).map(function (x, i) { return (i + 1) * 10; }).join(', ') + (t > 1 ? ', ' : '')) + '<b>' + t * 10 + '</b>.'; };
   var build = function (t, say) { return { kind: 'build', n: t * 10, bins: [0, 1, 0], trade: false, say: say || 'Put trays to make <em>' + t * 10 + '</em>.', short: 'build ' + t * 10, why: t * 10 + ' is ' + t + ' trays of 10. ' + tWhy(t) }; };
@@ -59,8 +59,8 @@
     var it = build(4, 'Abba needs <em>40</em>. Put trays.'); it.pay = '4 trays make 40!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Each tray is 10.', true];
     PV.ask(sc, { kind: 'who', say: 'How many cookies? Who\'s right?', show: TR(7),
-      opts: [{ name: 'Dovid', say: '7', pic: PIC.dovid }, { name: 'Eli', say: '70', pic: PIC.eli }], right: 1,
-      why: '7 trays of 10: <b>70</b>. Dovid counted trays, not cookies.', pay: 'Eli counted by tens!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '17', pic: PIC.avi }, { name: 'Dovid', say: '7', pic: PIC.dovid }, { name: 'Eli', say: '70', pic: PIC.eli }], right: 2,
+      why: '7 trays of 10: <b>70</b>. Dovid counted trays, not cookies. Avi added 10 and 7.', pay: 'Eli counted by tens!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by tens.', true];
     PV.ask(sc, { kind: 'pad', n: 60, max: 3, say: 'What comes next?', show: BG('30, 40, 50, ?'), short: 'next 60', why: '30, 40, 50, <b>60</b>.' }, 'learn', PV.go); } });

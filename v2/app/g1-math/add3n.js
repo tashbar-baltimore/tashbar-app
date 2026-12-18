@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-snack-p2.webp', alt: 'One boy holds up a big plum and the other holds a warm bun at their snack stand',
     cover: '/pics/g1-snack-p7.webp', coverAlt: 'A crowd of laughing boys pet Hop and share plums and challah at the stand',
     end: '/pics/g1-snack-p8.webp', endAlt: 'A crowd of happy boys eat plums and buns at the stand while Hop hugs the one big plum',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var S3 = function (t) { return t[0] + ' + ' + t[1] + ' + ' + t[2]; };
   /* three numbers where two make 10 (the ten pair is shuffled into the row), the third 1-8 */
   var tenTrip = function () { var a = [1, 2, 3, 4, 6, 7, 8, 9][R(0, 7)], c = R(1, 8); while (c === a || c === 10 - a) c = R(1, 8); var t = [a, 10 - a, c], k = R(0, 2); var x = t.splice(2, 1)[0]; t.splice(k, 0, x); return t; };
@@ -67,8 +67,8 @@
     var it = frame([7, 2, 3]); it.pay = '10 + 2 = 12!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which two make 10?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 5 + 1 + 9? Who\'s right?', show: BG('5 + 1 + 9'),
-      opts: [{ name: 'Dovid', say: '1 + 9 = 10. It is 15.', pic: PIC.dovid }, { name: 'Eli', say: '5 + 1 = 6. It is 6.', pic: PIC.eli }], right: 0,
-      why: '1 + 9 make 10, and 5 more: <b>15</b>. Eli forgot the 9.', pay: 'Dovid added all three!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '1 + 9 = 10. It is 15.', pic: PIC.dovid }, { name: 'Avi', say: '5 + 9 = 14. It is 14.', pic: PIC.avi }, { name: 'Eli', say: '5 + 1 = 6. It is 6.', pic: PIC.eli }], right: 0,
+      why: '1 + 9 make 10, and 5 more: <b>15</b>. Eli forgot the 9. Avi forgot the 1.', pay: 'Dovid added all three!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the double.', true]; PV.ask(sc, first([4, 7, 4]), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['8 + 2 = 10 first.', true]; PV.ask(sc, pad([8, 6, 2], true), 'learn', PV.go); } });

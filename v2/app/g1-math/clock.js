@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-tooth-p2.webp', alt: 'Shmuli bites a slice of toast with jam and a tiny tooth sticks out of the bite while Eli watches',
     cover: '/pics/g1-tooth-p1.webp', coverAlt: 'Shmuli wiggles a loose front tooth with his finger while Eli watches',
     end: '/pics/g1-tooth-p8.webp', endAlt: 'Shmuli grins with a gap in his teeth and holds up the tiny tooth while Eli and Abba laugh',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var CK = function (h, m) { return '<div style="width:170px;margin:0 auto">' + PV.clock(h, m) + '</div>'; };
   var nx = function (h) { return h % 12 + 1; };
   var why = function (h, m) { return m === 0 ? 'The long hand is on 12. The short hand is on ' + h + ': <b>' + T(h, 0) + '</b>.'
@@ -57,8 +57,8 @@
     var it = read(5, 0); it.pay = '5 o\'clock!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which number did it pass?', true];
     PV.ask(sc, { kind: 'who', say: 'What time is it? Who\'s right?', show: CK(10, 30),
-      opts: [{ name: 'Dovid', say: 'It is 10:30.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 11:30.', pic: PIC.eli }], right: 0,
-      why: 'The short hand just passed 10. It is not at 11 yet: <b>10:30</b>.', pay: 'Dovid read it right!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'It is 10:30.', pic: PIC.dovid }, { name: 'Avi', say: 'It is 6:10.', pic: PIC.avi }, { name: 'Eli', say: 'It is 11:30.', pic: PIC.eli }], right: 0,
+      why: 'The short hand just passed 10. It is not at 11 yet: <b>10:30</b>. Avi mixed up the hands.', pay: 'Dovid read it right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Move the short hand to 2.', true]; PV.ask(sc, set(2, 0), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Long hand on 6: half past.', true]; PV.ask(sc, read(6, 30), 'learn', PV.go); } });

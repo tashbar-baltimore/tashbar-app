@@ -83,8 +83,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is one number small? Same? Next door? Close to 10?', true]; PV.ask(sc, I.way('near', [6, 7]), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which one counts fewer hops?', true];
     PV.ask(sc, { kind: 'who', say: '4 + 9. Who has the faster way?', show: BG('4 + 9'),
-      opts: [{ name: 'Chaim', say: 'Start at 4. Count on 9.', pic: PIC.chaim }, { name: 'Eli', say: 'Start at 9. Count on 4.', pic: PIC.eli }], right: 1,
-      why: 'Both get 13. Chaim makes 9 hops. Eli makes only 4. Start at the <b>bigger</b> number.', pay: 'Eli started big!' }, 'learn', PV.go);
+      opts: [{ name: 'Eli', say: 'Start at 9. Count on 4.', pic: PIC.eli }, { name: 'Chaim', say: 'Start at 4. Count on 9.', pic: PIC.chaim }, { name: 'Naftali', say: 'Count all 13 from 1.', pic: PIC.naftali }], right: 0,
+      why: 'Both get 13. Chaim makes 9 hops. Eli makes only 4. Start at the <b>bigger</b> number. Naftali counts 13 hops.', pay: 'Eli started big!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Fill the ten first. Then the rest.', true]; PV.ask(sc, G1M.add(9, 6, 'Put 6 more. Fill the ten first.', why([9, 6], 'ten')), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.ten(), 'learn', PV.go); } });

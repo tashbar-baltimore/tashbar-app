@@ -4,7 +4,7 @@
    fair-or-not picks drawn Yes or No, `pad`. Big moment: five shares, each a different number of friends. Part two: The Sky Bridges, level H1. */
 (function () {
   var R = PV.rnd, CK = '/pics/chocolate-chip-cookie-one.webp';
-  var PIC = { scene: '/pics/core-math-ops0407-today.webp', alt: 'A boy shares a plate of cookies so each friend gets the same pile', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-ops0407-today.webp', alt: 'A boy shares a plate of cookies so each friend gets the same pile', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var BOYS = ['Yossi', 'Chaim', 'Avi', 'Dovid', 'Moshe'];
   var big = function (t) { return '<div class="num" style="text-align:center">' + t + '</div>'; };
   var plates = function (a) { return '<div class="plates">' + a.map(function (g) { return '<div class="plate bag">' + PV.toks(g) + '</div>'; }).join('') + '</div>'; };
@@ -71,8 +71,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One for each boy, again and again.', false]; var it = I.deal(2, 4); it.pay = '4 each!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at each plate.', true];
     PV.ask(sc, { kind: 'who', say: 'Is this fair? Who\'s right?', show: plates([4, 3, 5]),
-      opts: [{ name: 'Chaim', say: 'Yes, everyone got some', pic: PIC.chaim }, { name: 'Avi', say: 'No, the plates are not the same', pic: PIC.avi }], right: 1,
-      why: '4, 3 and 5 are not the same: <b>not fair</b>. Fair is 4 each.', pay: 'Avi is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: 'No, the plates are not the same', pic: PIC.avi }, { name: 'Chaim', say: 'Yes, everyone got some', pic: PIC.chaim }, { name: 'Eli', say: 'Yes, there are 3 plates', pic: PIC.eli }], right: 0,
+      why: '4, 3 and 5 are not the same: <b>not fair</b>. Fair is 4 each. 3 plates is not 3 the same.', pay: 'Avi is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Think: 3 groups of what make 15?', true]; var it = I.each(3, 5); it.pay = '5 each!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Deal them out. Is any left?', true]; PV.ask(sc, I.can(), 'learn', PV.go); } });

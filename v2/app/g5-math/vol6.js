@@ -53,12 +53,12 @@
       else { do { b = dims(); } while (b[0] * b[1] * b[2] === a[0] * a[1] * a[2]); }
       var va = a[0] * a[1] * a[2], vb = b[0] * b[1] * b[2], right = va === vb ? 2 : va > vb ? 0 : 1;
       return { kind: 'pick', say: 'Which crate holds more cubes?', keep: true,
-        show: '<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><div><p style="text-align:center;margin:0;font-weight:800">Crate A</p>' + iso(a[0], a[1], a[2], 170) + cap(a[0], a[1], a[2]) + '</div><div><p style="text-align:center;margin:0;font-weight:800">Crate B</p>' + iso(b[0], b[1], b[2], 170) + cap(b[0], b[1], b[2]) + '</div></div>',
+        show: '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:nowrap"><div><p style="text-align:center;margin:0;font-weight:800">Crate A</p>' + iso(a[0], a[1], a[2], 120) + cap(a[0], a[1], a[2]) + '</div><div><p style="text-align:center;margin:0;font-weight:800">Crate B</p>' + iso(b[0], b[1], b[2], 120) + cap(b[0], b[1], b[2]) + '</div></div>',
         opts: ['Crate A', 'Crate B', 'They hold the same'], right: right, n: ['Crate A', 'Crate B', 'the same'][right], short: 'cmp ' + a.join('×') + ' ' + b.join('×'),
         why: 'A: ' + a.join(' × ') + ' = ' + va + '. B: ' + b.join(' × ') + ' = ' + vb + '. <b>' + (right === 2 ? 'The same' : right === 0 ? 'Crate A' : 'Crate B') + '</b>.' }; },
     /* two boxes joined */
     join: function () { var a = [R(2, 5), R(2, 4), R(2, 4)], b = [R(2, 4), R(2, 4), R(1, 3)], va = a[0] * a[1] * a[2], vb = b[0] * b[1] * b[2];
-      return { kind: 'pad', n: va + vb, max: 3, say: 'Two boxes are joined. How many cubes in all?', show: '<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><div>' + iso(a[0], a[1], a[2], 170) + cap(a[0], a[1], a[2]) + '</div><div>' + iso(b[0], b[1], b[2], 170) + cap(b[0], b[1], b[2]) + '</div></div>',
+      return { kind: 'pad', n: va + vb, max: 3, say: 'Two boxes. How many cubes in both?', show: '<div style="display:flex;gap:14px;justify-content:center;flex-wrap:nowrap"><div>' + iso(a[0], a[1], a[2], 120) + cap(a[0], a[1], a[2]) + '</div><div>' + iso(b[0], b[1], b[2], 120) + cap(b[0], b[1], b[2]) + '</div></div>',
         short: a.join(' × ') + ' + ' + b.join(' × '), res: (va + vb) + ' cubes',
         why: a.join(' × ') + ' = ' + va + '. ' + b.join(' × ') + ' = ' + vb + '. ' + va + ' + ' + vb + ' = <b>' + (va + vb) + '</b>.' }; },
     /* a crate story, worked from its words */
@@ -69,7 +69,7 @@
   var LEVELS = [
     { name: 'Level 1: layers', n: 6, gen: function (k) { return [I.layer, I.vol, I.layer, I.pick, I.vol, I.layer][k](); } },
     { name: 'Level 2: length × width × height', n: 6, gen: function (k) { return [I.vol, I.pick, I.miss, I.vol, I.cmp, I.story][k](); } },
-    { name: 'Level 3: missing sides and joined boxes', n: 6, gen: function (k) { return [I.miss, I.join, I.cmp, I.story, I.join, I.miss][k](); } }
+    { name: 'Level 3: missing sides and two boxes', n: 6, gen: function (k) { return [I.miss, I.join, I.cmp, I.story, I.join, I.miss][k](); } }
   ];
   var checkSet = function () { return [I.layer(), I.vol(), I.pick(), I.miss(), I.cmp(), I.join()]; };
   var S = [], bx = { stars: 1 };
@@ -115,7 +115,7 @@
     ['Crate 1', function () { return I.story(); }],
     ['Crate 2', function () { var it = I.vol(); it.say = 'Crate 2. How many cubes fill it?'; return it; }],
     ['Crate 3', function () { var it = I.miss(); return it; }],
-    ['Crates 4 and 5', function () { var it = I.join(); it.say = 'Crates 4 and 5 are joined. How many in all?'; return it; }],
+    ['Crates 4 and 5', function () { var it = I.join(); it.say = 'Crates 4 and 5. How many cubes in both?'; return it; }],
     ['The last crate', function () { var it = I.story(); return it; }]
   ], ci = 0;
   S.push({ id: 'big', sec: 'build', label: 'Five crates', run: function bigRun(sc) {

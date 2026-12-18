@@ -1,0 +1,60 @@
+{
+ "batch": "GRAM-G5-B",
+ "reviewer": "3L4 (session_011PPoh7UJmFiAtz1c1pvYL2); built none of Level 5",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read g5-6..g5-10 line by line; two-right test on every build (every order the tiles and decoy allow, it.low capitalizes the first tile placed) and every pick; gr-check; G2ONLY g5-6..g5-10 at 1366 and 390 with misses (10 plays, 0 fails); looked at hook, big, oops screens at 1366 and 390.",
+ "lessons": {
+  "grammar/g5-6": {
+   "verdict": "Pass",
+   "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 5, "together": 5, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+   "wrong_answers": [],
+   "notes": ["Every comma-joined build carries its swapped order in alt; meaning tags (the other way / a choice / one more thing) make each joining-word blank one-right. Model for the rest of the batch.", "gr-check: 'nothing' is never right (warm and mixed 'What is compound here?'). Make it right once or replace it."]
+  },
+  "grammar/g5-7": {
+   "verdict": "Needs work",
+   "scores": {"skill": 5, "hook": 5, "review": 4, "teach": 4, "together": 4, "practice": 1, "big": 4, "mistakes": 4, "mixed": 4, "check": 1, "walkaway": 4, "pictures": 4, "words": 4},
+   "wrong_answers": [
+    "L3 line 89: 'The guard let us in, but the archive was closed.' is built from the tiles, is right English, and is marked wrong. g5-7 has no alt at all.",
+    "Check line 123: 'The bus never came, but Zeidy waited.' is right and marked wrong.",
+    "Big step line 101: 'We cheered, and the date was right.' is right English and marked wrong (weaker, but still a second right order)."
+   ],
+   "notes": ["Fix: add alt for lines 89, 101, 123 (the way g5-6 does), or change one part to start with a pronoun that needs the other part's noun.", "Period builds are safe: the second part's first tile is lowercase, so the swap shows wrong.", "gr-check: 'and' never right in a pick set."]
+  },
+  "grammar/g5-8": {
+   "verdict": "Needs work",
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 1, "big": 1, "mistakes": 4, "mixed": 4, "check": 1, "walkaway": 4, "pictures": 4, "words": 3},
+   "wrong_answers": [
+    "L3 line 89: 'The box was silver, and the key was gold.' is right and marked wrong (alt has only the two-subject builds).",
+    "Big line 99: 'The box was in the trunk, and the key was under the box.' right, marked wrong.",
+    "Big line 100: 'The lock still worked, but the trunk was old.' right, marked wrong.",
+    "Check line 123: 'The ink was bright, but the map was old.' right, marked wrong."
+   ],
+   "notes": ["Fix: alt for lines 89, 99, 100, 123.", "Big steps 3 and 4 (lines 101, 102) show the note already written right; the boy copies it tile by tile. Show it with a wrong comma (e.g. 'Nosson found the key, and taped it back.') so he must think.", "Oops screen at 390 says 'Right! Right!' (pay 'Right!' plus the maker's own). Use another pay word.", "gr-check: 'one whole sentence', 'a fragment' and 'but' never right; skill line is long (15 words)."]
+  },
+  "grammar/g5-9": {
+   "verdict": "Needs work",
+   "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 1, "big": 1, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+   "wrong_answers": [
+    "L3 line 92: 'Binyamin opened the lid and wiped it.' is built from the tiles, says it all once, and is marked wrong.",
+    "Big line 102: 'Zeidy hid the key again and smiled.' is right and marked wrong."
+   ],
+   "notes": ["Fix: alt for both, or make the second verb need the first ('opened it' after 'wiped the lid' already does in one direction only).", "gr-check: 'No: one subject, two verbs.' and 'No: two subjects, one verb.' never right here; use a set without them or make each right once.", "The a/an builds are a nice tie-back to Level 6 articles."]
+  },
+  "grammar/g5-10": {
+   "verdict": "Needs work",
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 1, "big": 1, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+   "wrong_answers": [
+    "L3 line 95: show 'We waited. The lamp went out.'; 'When we waited, the lamp went out.' is right English from the same tiles and is marked wrong. Add 'Then' to the show (as line 126 does) or an alt.",
+    "Big line 102: 'When he lifted the box, Yehuda found the key.' is right English and marked wrong. Add alt or swap 'he' for a decoy-proof wording."
+   ],
+   "notes": ["Every JW pick has its right answer first in the file; shufPicks makes the screen fine.", "gr-check: 'and' never right."]
+  }
+ },
+ "result": "Needs work: 4 of 5 lessons have builds with a second right order (MISTAKES 96). All are alt fixes; g5-6 shows the way. Play test 10 OK, 0 FAIL.",
+ "top3_for_builder": [
+  "Add alt for every swappable comma-joined or and-joined build in g5-7 (89, 101, 123), g5-8 (89, 99, 100, 123), g5-9 (92, 102), g5-10 (95, 102).",
+  "g5-8 big steps 3-4: show the note with a mistake so the build is not a copy.",
+  "Clear gr-check never-right choices in all five; 'Right! Right!' on the g5-8 oops screen."
+ ]
+}

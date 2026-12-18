@@ -76,8 +76,8 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Find the action word first.', true];
     PV.ask(sc, { kind: 'who', say: 'Who\'s right? Does it make sense?', show: '<div class="story"><div><p>Eli had 600 cups.</p><p>He gave 250 away.</p><p>How many are <b>left</b>?</p></div></div>',
-      opts: [{ name: 'Chaim', say: '850', pic: PIC.chaim }, { name: 'Avi', say: '350', pic: PIC.avi }], right: 1,
-      why: 'Chaim added. But left must be less than 600! 600 − 250 = <b>350</b>.', pay: 'Avi took away: 350.' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '350', pic: PIC.avi }, { name: 'Chaim', say: '850', pic: PIC.chaim }, { name: 'Naftali', say: '450', pic: PIC.naftali }], right: 0,
+      why: 'Chaim added. But left must be less than 600! 600 − 250 = <b>350</b>. Naftali forgot to break a hundred.', pay: 'Avi took away: 350.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is it joining or taking away?', true]; var it = story('cmp', true); it.say = '"How many more"? Think!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = story('join', true); it.say = 'Read it. Then tap add or take away.'; PV.ask(sc, it, 'learn', PV.go); } });
