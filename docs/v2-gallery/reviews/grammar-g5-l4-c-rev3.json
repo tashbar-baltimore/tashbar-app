@@ -1,0 +1,135 @@
+{
+ "batch": "GRAM-G5-L4-C",
+ "reviewer": "REV3 (session_018i8rBvUyK3ggNF77eCW9yY, built none of g5-45..49)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read every pick, tap, sort, Who's right?, build and its alt list in g5-45..49 (hook, warm, we, L1-L3, big, oops fix, mixed, check) and worked each by hand. Builds checked against pv.js wbuild: Check takes the line as built, so a boy may leave a tile unused or use a decoy tile; every sentence he can make from the tiles that is right and answers the ask must be in alt. G2ONLY all 5 (audit run): FAILS 0.",
+ "lessons": {
+  "grammar/g5-45": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "L3 fix 'The stairs creak / And dust flies up.' is a compound sentence with no comma before And (Lesson 8); 'The stairs creak, / And dust flies up.' would match what Level 5 taught."
+   ]
+  },
+  "grammar/g5-46": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L3 'There is their ship on the map.' marked wrong",
+    "oops fix 'The boys and their Zeidy went up there.' marked wrong"
+   ],
+   "notes": [
+    "MUST FIX L3 build 'There is a ship on the map.' (ask 'There is tells what is. Build it.', no shown sentence, decoy their): 'There is their ship on the map.' is right too (leave out a, use their). Add it to alt (and 'On the map there is their ship.' if the alt list takes that order), or give the build a show line that pins a ship.",
+    "MUST FIX oops fix 'The boys and their Zeidy went up.' with decoy there: 'The boys and their Zeidy went up there.' fixes the mistake and is right; add it to alt or change the decoy (There, capital)."
+   ]
+  },
+  "grammar/g5-47": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "alt 'He lived by the harbor when Zeidy was a boy.' changes who he is (he cannot be Zeidy when the name comes after); drop it from alt so the build takes only right meanings."
+   ]
+  },
+  "grammar/g5-48": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L3 'We met a kind man, Reb Shimon.' marked wrong",
+    "big 'The key opened an old chest, the box.' marked wrong",
+    "check 'We met a tall man, Reb Shimon.' marked wrong"
+   ],
+   "notes": [
+    "MUST FIX the three appositive-at-the-end builds take a second right order with the same tiles: L3 'We met a kind man, Reb Shimon.', check 'We met a tall man, Reb Shimon.', big 'The key opened an old chest, the box.'. Add each to alt (or say in the ask which words go last: 'Put a kind man at the end.').",
+    "Decoys made from words not in the sentence ('opened the old book', 'read the old letter', 'was very cold', 'the old map') can be ruled out by looks; take them from the sentence.",
+    "PUT ('Put in the appositive.') leaves 'The map was old, a gift from Zeidy.' open; only the hint says right after the map. 'Put it right after the noun.' would close it."
+   ]
+  },
+  "grammar/g5-49": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Clause or phrase picks each have one right answer; front-phrase orders are in alt; after lunch / after we ate pairs teach the point well."
+   ]
+  }
+ },
+ "result": "NEEDS WORK",
+ "wrong_answers_total": 5,
+ "must_fix": [
+  "g5-46: add alt 'There is their ship on the map.' (L3) and 'The boys and their Zeidy went up there.' (oops fix), or pin them",
+  "g5-48: add alt for the three end appositives (We met a kind man, Reb Shimon. / We met a tall man, Reb Shimon. / The key opened an old chest, the box.)"
+ ]
+}

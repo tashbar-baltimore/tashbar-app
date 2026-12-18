@@ -1,3 +1,4 @@
 - 14:34 UTC: SKY-L8 reviewed (REV3): NEEDS WORK, 0 wrong; gem badge hides line 3 at 390; How-to examples by kind. reviews/sky-l8-rev3.json.
 - 14:39 UTC: GAME6-1-FIX4 re-scored (REV3): PASS, all 10 at 4, 0 wrong. reviews/game6-1-fix4-rev3.json.
 - 17:05 UTC: WS-G7-B (g7-words ws5-ws9) PASS, 0 wrong, audit 501 -> 506. SKY-L8-C was passed by 1L3 first; claim dropped.
+- 17:30 UTC: GRAM-G5-L4-C NEEDS WORK (5 builds with a second right sentence in g5-46, g5-48); g5-45/47/49 pass.
