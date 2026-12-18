@@ -98,9 +98,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Next: re-run SIM_SWEEP sim, spine, play-system, play-garden, check-onedoor after each SPINE/ITEMS/PLACE change; add PLACE's boys
   with PLACE. 06:02 (018i8rBu): play-secret.js plays a repair in a finished land's room (secret place, General once, phone glide) green.
 
-### LESSONS (tests/play-lessons.js, docs/kriah/LESSONS-LOOK.md) (session_016N866v took over 2026-12-18 06:15 UTC)
-- Done: all 67 replayed (12-17); lessons 35-66 in the 7 newly painted rooms replayed 06:20 UTC 12-18, 64/64 ok, looked at (LESSONS-LOOK).
-- Next: each newly painted room's lessons (FROM/TO) as ROOMS-ART brings it. FOR ROOMS-STAGE: Chumash Hall unlit lights are dark specks on the sky (LESSONS-LOOK 12-18).
+### LESSONS (play-lessons.js, LESSONS-LOOK.md) (session_016N866v, 2026-12-18 06:15 UTC)
+- Done: all 67 (12-17); 35-66 in the 7 new painted rooms 64/64 ok, looked at. Next: each new room's lessons as ROOMS-ART brings it. FOR ROOMS-STAGE: Chumash Hall unlit lights are dark specks (LESSONS-LOOK).
 
 ### CHECK (docs/kriah/CHECK.md, tests/check-reader2.js)
 - Next: read each new piece on `claude/kriyah-system` the day it lands (git log), letter by letter; weekly fresh read of ITEMS-SPELLED.md.
