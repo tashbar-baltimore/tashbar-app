@@ -23,7 +23,20 @@ module.exports = function () {
     if (!/\^v2\/[\s\S]{0,300}v2-gate\.yml\/dispatches/.test(ap)) bad('auto-publish no longer hands v2/ pull requests to v2-gate (2.0 would go in without an approver)');
     if (!/APPROVED FOR 2\\.0/.test(g) || !/created_at > /.test(g)) bad('v2-gate must accept only a yes posted after the newest commit');
   } catch (e) { bad('publishing files missing: ' + e.message); }
-  if (!out.fails.length) out.oks.push('2.0: builds from v2/ only, auto-publish hands 2.0 changes to the approval gate, no "bite" / Divine Name');
+  /* the lesson player (HoS 2026-12-15): a lesson reaches a boy only from v2/app/lessons/LESSONS.json, and only once it is authorized:
+     each row names an approver on v2/APPROVERS.json and the day, and its page is really in v2/app/ (docs/world-home/LESSON-PLAYER.md) */
+  try { const L = JSON.parse(fs.readFileSync(path.join(V2, 'app', 'lessons', 'LESSONS.json'), 'utf8')), ids = {};
+    let names = []; try { names = (JSON.parse(fs.readFileSync(path.join(V2, 'APPROVERS.json'), 'utf8')).approvers || []).map(x => String(x.name || '').trim().toLowerCase()); } catch (e) {}
+    if (!Array.isArray(L.lessons)) bad('lessons/LESSONS.json needs a "lessons" list');
+    else L.lessons.forEach((l, i) => { const at = 'lessons/LESSONS.json row ' + (i + 1) + (l && l.id ? ' (' + l.id + ')' : '');
+      ['id', 'title', 'subject', 'page', 'from', 'approvedBy', 'approvedAt'].forEach(k => { if (!l || !String(l[k] == null ? '' : l[k]).trim()) bad(at + ' has no "' + k + '"'); });
+      if (!l) return; if (ids[l.id]) bad(at + ': the id is used twice'); ids[l.id] = 1;
+      if (l.approvedBy && names.indexOf(String(l.approvedBy).trim().toLowerCase()) < 0) bad(at + ': "' + l.approvedBy + '" is not an approver on v2/APPROVERS.json (a lesson goes in only once it is authorized)');
+      if (l.approvedAt && !/^\d{4}-\d{2}-\d{2}$/.test(String(l.approvedAt))) bad(at + ': approvedAt must be a day like 2026-12-20');
+      if (!(Number.isInteger(l.grade) && l.grade >= 0 && l.grade <= 8)) bad(at + ': grade must be 0 (Kindergarten) to 8');
+      const pg = String(l.page || '').split('?')[0]; if (/^(\/|[a-z]+:)|\.\./i.test(pg) || !fs.existsSync(path.join(V2, 'app', pg))) bad(at + ': its page ' + pg + ' is not in v2/app/'); });
+  } catch (e) { bad('lessons/LESSONS.json does not read: ' + e.message); }
+  if (!out.fails.length) out.oks.push('2.0: builds from v2/ only, auto-publish hands 2.0 changes to the approval gate, no "bite" / Divine Name, every lesson on lessons/LESSONS.json authorized');
   fs.rmSync(tmp, { recursive: true, force: true });
   return out;
 };
