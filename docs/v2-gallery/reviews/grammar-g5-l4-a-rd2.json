@@ -1,0 +1,138 @@
+{
+ "batch": "GRAM-G5-L4-A",
+ "reviewer": "session_01NmKrTheSif6umrBhqSUiss (RD2/GAME6, built none of grammar Level 5 35-39)",
+ "date": "2026-12-18 14:25 UTC",
+ "kind": "review",
+ "how": "Read all 5 lesson files line by line and worked every pick, tap, sort and build by hand (the full check sets). gr-check: picks 30/34/28/29/20, no never-right choice. G2ONLY all 5 at 1366 and 390 with misses: 10 ok, 0 FAILS. audit.py: the 5 fail only the review. Looked at the g5-36 teach cards.",
+ "verdict": "NEEDS WORK (one small must-fix)",
+ "wrong_answers": [],
+ "lessons": {
+  "grammar/g5-35": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "notes": [
+    "Every blank and build checked by hand: one pronoun fits each (owner words and the other group as the wrong choices); notRight lists the 'I and X' orders. Teach steps land on He/I/hiked and him/me.",
+    "Small: L2 'Which one is written wrong?' keeps 'He and Yehuda made a fire.' as right; it is right, but the teach card says 'Put the other person first', so a boy may doubt it. Optional: use 'Yehuda and he' and 'Him and Yehuda' with a third right line that has no pair."
+   ]
+  },
+  "grammar/g5-36": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "notes": [
+    "Every 'written right/wrong' set has one line with every rule kept; the teach marks land on the quote marks, comma and period (the teach tokenizer keeps quote marks).",
+    "Mistakes 3: the oops is about a period outside the marks, but its fix asks to build the told-words line ('Dovid said that they could go home.'): the build does not practise the mistake he just found. Fine as it is; better to fix the same line when the engine can build with quote marks."
+   ]
+  },
+  "grammar/g5-37": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "notes": [
+    "One or more than one: everyone, nobody, each, somebody one; both, many, few, several more; all/some/none kept out. Every fill-in has its pin ('(no thing)', '(the two)') so only one fits."
+   ]
+  },
+  "grammar/g5-38": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "notes": [
+    "He/it -s, I/we/they/you plain, am/is/are, was/were: every blank one right; 'They are safe now.' other orders accepted.",
+    "Small: the together sort asks 'Which verb goes with it?' while 'it' is one of the cards; 'Which verb goes with each one?' reads clearer."
+   ]
+  },
+  "grammar/g5-39": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2
+   },
+   "overall": 3,
+   "wrong_answers": [],
+   "notes": [
+    "MUST FIX: L2 'Which one is spelled right?' for he'll offers the decoy 'hell'. Not a word for a boy's lesson screen. Use another wrong spelling (e.g. \"hel'l\" and \"h'ell\").",
+    "Every meaning, spelling and build checked: one right each; its/it's and their/they're kept out as the plan says."
+   ]
+  }
+ },
+ "must_fix": [
+  "g5-39 L2: replace the decoy 'hell' (for he'll) with a spelling that is not a word."
+ ],
+ "notes": [
+  "g5-36 oops fix builds the told-words line, not the line with the mistake (mistakes 3).",
+  "g5-38 together sort title 'Which verb goes with it?' (it is also a card).",
+  "g5-35 L2 keeps 'He and Yehuda made a fire.' as right while teaching 'put the other person first' (optional)."
+ ]
+}
