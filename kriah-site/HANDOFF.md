@@ -130,6 +130,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 - REVIEW 03:38 UTC (session_01RHWB4A): the Listening Garden room (4bca1dc) looked at: 12 bell lights, no people, writing or symbols, halves join: right.
 ### ROOMS-STAGE (quest.js, room.js, site.css lesson parts)
+- Done: painted rooms in lessons (lights fitted, dim/glow, phone lists + `phoneSize`, the secret glide on a phone, fit(): picture then Hebrew with floors, re-fit after the word picture); Fortress, Bridge, Golden Gate looked at as a boy. Garden: nothing to set up (no listening lessons). Scheduled check-ins stopped 05:15 (session_01NmKrTkgs).
 - Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
   and Chumash Hall: make sure fit()'s last-resort zoom never takes the Hebrew under its floor (grow wider or sit lower instead).
 - Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile).
