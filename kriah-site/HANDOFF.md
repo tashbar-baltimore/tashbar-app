@@ -60,7 +60,9 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
   past the second is asked; a section stops at 3 uncleared misses; nothing right in his first 3 cards: it ends at lesson 1. Start =
   first hole, or past a lone hole (4+ later items, 80% right) with a repair of it on day one (`placeApply(S, start, day, fix)`).
   `placeLine()` is the grown-up's one sentence; placeEnd offers "Start earlier" and the first lesson. Proof: sim-system 5b (19 boys).
-- Next: a REVIEW eye on the lone-hole rule; FOR WEEK: a placed boy with a fix in play-week.
+- A fresh reviewer's findings fixed: a lone hole never moves him past a skill no card asked; a pasuk's re-ask is another pasuk;
+  a skill read right twice is not asked more (a strong reader: ~78 cards, was ~102); Kometz asked with בָּ אָ; lesson 1 is never a
+  lone hole. play-start (mic card "ah!"), play-fromold, play-local taps updated. Next FOR WEEK: a placed boy with a fix in play-week.
 
 ### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
 - Done (44e7c1b+): I do dark ink, 0.2 s join; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights in a band above the card

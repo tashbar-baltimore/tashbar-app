@@ -30,11 +30,11 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.click(vp.width>1000 ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]', {force:true}); await p.waitForSelector('.kkstage [data-g=catch]'); await p.waitForTimeout(500); await snap('1d-garden'); ok(/Catch/.test(await p.textContent('.kkdock')), 'the Warm-up Garden has the games he plays alone'); await p.click('[data-g=court]', {force:true}); await p.waitForSelector('.kkdoor[data-door=read]'); await p.waitForTimeout(300);
     await p.click('.kktop [data-door=grownups]', {force:true}); await p.waitForSelector('#app .panel'); await p.waitForSelector('[data-go=check]');
     await p.click('[data-go=check]'); await p.click('#fgo');
-    // THE ONE SYSTEM placement: he reads down the course; the twin boy reads Alef and Beis, reads Veis as Chaf, and nothing after it
+    // THE ONE SYSTEM placement: he reads down the course; the twin boy reads Alef, Beis and Kometz (בָּ, אָ), reads Veis as Chaf, and nothing after it
     await p.waitForSelector('.place .big'); await snap('2-place');
     let placed = 0, twinTap = false;
     for (let n=0; n<200 && await p.$('.place .big'); n++) { const t = (await p.textContent('.place .big')).trim();
-      if (t==='ב' && await p.$('.place [data-c^="TWIN:"]')) { twinTap = true; await p.click('.place [data-c^="TWIN:"]'); } else await p.click(twinTap ? '.place .answers [data-a="0"]:not([data-c])' : '.place [data-a="1"]'); placed++; }   // he reads Alef and Beis; from Veis on, not yet (a slip is asked again: PLACE)
+      if (t==='ב' && await p.$('.place [data-c^="TWIN:"]')) { twinTap = true; await p.click('.place [data-c^="TWIN:"]'); } else await p.click(twinTap && !/^[\u05D0\u05D1][\u05B8\u05BC]{1,2}$/.test(t) ? '.place .answers [data-a="0"]:not([data-c])' : '.place [data-a="1"]'); placed++; }   // he reads Alef and Beis; from Veis on, not yet (a slip is asked again: PLACE)
     await p.waitForSelector('.placeend'); const pe = await p.textContent('.placeend'); await snap('2-placeend');
     ok(twinTap && placed >= 3, 'the checkup walks the course in order and ends once nothing more can change his start (' + placed + ' read); the grown-up taps which look-alike he said');
     ok(/Start him at Meet Veis/.test(pe) && await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'he starts at the first lesson with a slip (Veis), and nothing moves until the grown-up confirms');

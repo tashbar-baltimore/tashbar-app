@@ -28,7 +28,7 @@
    Tap "Not yet" on the next two cards too.
    *Should:* after 3 cards with nothing right it ends, kindly (no long string of misses), and starts him at the first lesson (Alef).
    (One "Not yet" never decides: a slip is asked again later with another card.)
-7. **A boy who knows his letters but not the nekudos.** Tap "Right" on every letter, then "Not yet" when nekudos start.
+7. **A boy who knows his letters but not the nekudos.** Tap "Right" on every letter and every Kometz card (מָ), then "Not yet" on the rest.
    *Should:* "Where he starts" names Meet Pasach (the first nekudah after Kometz) in one plain sentence ("He reads every letter ... He
    starts at Meet Pasach."; if he missed the Kometz cards too, it says a short fix of Kometz comes first), and offers "Start earlier"
    and "Start at the first lesson" too.

@@ -29,7 +29,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  const sm=await p.evaluate(()=>window.__kriah.summaryOf()); ok(sm.at===undefined && /Finding his place/.test(sm.lesson), W+': his summary for his rebbe and parent: "'+sm.lesson+'", and no place in the course yet (the group lesson is not cut to Alef)');
  // placement: he reads the first 8 right, then slips; where it says he starts, he starts
  await p.click('[data-go=check]'); await p.waitForSelector('.place .answers',{timeout:15000});
- for(let k=0;k<400 && !await p.$('.placeend');k++){ await p.click(k<8?'.place [data-a="1"]':'.place .answers [data-a="0"]:last-child'); await p.waitForTimeout(20); }
+ for(let k=0;k<400 && !await p.$('.placeend');k++){ const t=(await p.textContent('.place .big')).trim(); await p.click(k<8 || /^[\u05D0-\u05EA][\u05B8\u05BC]{1,2}$/.test(t)?'.place [data-a="1"]':'.place .answers [data-a="0"]:last-child'); await p.waitForTimeout(20); }   // he also reads the Kometz cards (בָּ, אָ: PLACE asks Kometz with the letters it is taught with)
  ok(!!await p.$('.placeend #placego'), W+': placement ends with "Start him at ..."');
  await p.click('#placego'); await p.waitForSelector('.kkdoor',{timeout:20000}); await p.waitForTimeout(2600);
  const st=await p.evaluate(()=>({old:window.__kriah.K.S.fromOld, at:KriahCourse.at(window.__kriah.K.S)}));

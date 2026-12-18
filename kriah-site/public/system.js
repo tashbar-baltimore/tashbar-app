@@ -156,7 +156,7 @@ function placeSectionsOf(){ const C = CO(), SEQ = C.SEQ, lastLetter = SEQ.reduce
   // nekudos: each one in two beats (with letters he has met by then) and a real word
   const nekL = SEQ.filter(s=>s.n && s.teaches.some(id=>id.startsWith('N:')));
   out.push({id:'nekudos', name:'Nekudos', items: nekL.flatMap(s => { const id = s.teaches.find(x=>x.startsWith('N:')), t = id.slice(2), at = Math.max(s.i, lastLetter)+1;
-    const beats = ['מ','שׁ'].map(c => t==='shuruk' ? c+'וּ' : t==='cholamvav' ? c+'וֹ' : c+C.NEK[t][0]).map(b => ({show:b, say:C.sayOf(b), kind:'beat'}));
+    const beats = (s.i===0 ? ['בּ','א'] : ['מ','שׁ']).map(c => t==='shuruk' ? c+'וּ' : t==='cholamvav' ? c+'וֹ' : c+C.NEK[t][0]).map(b => ({show:b, say:C.sayOf(b), kind:'beat'}));
     const word = C.WORDS.filter(w=>C.skillsOf(w.show).has(id) && canAt(w.show, Math.max(s.i, lastLetter))).sort((a,b)=>a.show.length-b.show.length)[0];
     return beats.concat(word?[word]:[]).filter(it=>C.can(it.show, known(at-1))).map(it => Object.assign({lesson:s.i, skill:id}, it)); })});
   // rules: at least 4 real words each, only letters and nekudos that come before the rule (or the whole Alef-Beis)
@@ -185,10 +185,14 @@ function placeTrouble(P, secId){ const t = placeTally(P); return Object.keys(t).
 function againItem(it, P){ const t = placeTally(P), bad = new Set(Object.keys(t).filter(id=>t[id].miss && id!==it.skill)), nf = x => CO().nfc(x);
   const pool = poolFor(it.skill, needsUpTo(it)+1).filter(x => nf(x.show)!==nf(it.show) && x.kind!=='pick' && x.kind!=='name' && ![...PSK(x)].some(id=>bad.has(id)));
   const len = x => x.show.replace(/[^\u05D0-\u05EA]/g,'').length, kindRank = x => ({beat:0, made:1, real:1, part:2, line:3, row:4}[x.kind] ?? 2);
-  const pick = pool.slice().sort((a,b)=> (it.kind==='line' ? 0 : kindRank(a)-kindRank(b)) || len(a)-len(b) || (a.show<b.show?-1:1))[0];
-  return Object.assign({}, it, pick ? {show:pick.show, say:pick.say, kind:pick.kind==='beat'||pick.kind==='name' ? pick.kind : (it.kind==='line' ? 'line' : pick.kind), answer:pick.answer} : {}, {again:true}); }
+  let pick = pool.slice().sort((a,b)=> (it.kind==='line' ? 0 : kindRank(a)-kindRank(b)) || len(a)-len(b) || (a.show<b.show?-1:1))[0];
+  if(!pick){ const I = LISTS(), LL = I && (I.ITEMS || I.LESSONS), L = LL && LL[CO().SEQ[it.lesson].id];   // a pasuk or siddur line alone in its skill: another line of the same lesson
+    pick = L ? ['check2','check'].flatMap(k=>L[k]||[]).find(x => x.kind==='line' && nf(x.show)!==nf(it.show) && ![...PSK(x)].some(id=>bad.has(id)) && needsUpTo(Object.assign({lesson:it.lesson}, x)) <= needsUpTo(it)) : null; }
+  if(!pick) return null;   // nothing else to ask: one miss counts as "not yet"
+  return Object.assign({}, it, {show:pick.show, say:pick.say, kind:pick.kind==='beat'||pick.kind==='name' ? pick.kind : (it.kind==='line' ? 'line' : pick.kind), answer:pick.answer, upTo:undefined}, {again:true}); }
 function placeItem(P){ const secs = placeSections(), holes = placeHoles(P), cut = holes.length >= 2 ? holes[1].lesson : Infinity, holeIds = new Set(holes.map(h=>h.id));
-  const skip = it => needsUpTo(it) >= cut || [...PSK(it)].some(id=>holeIds.has(id));
+  const T = placeTally(P), sure = id => T[id] && T[id].right >= 2 && !T[id].miss;   // read right twice, no miss: enough (about 2 minutes)
+  const skip = it => needsUpTo(it) >= cut || sure(it.skill) || [...PSK(it)].some(id=>holeIds.has(id));
   P.again = P.again.filter(a => !holeIds.has(a.it.skill) && needsUpTo(a.it) < cut);
   if(P.res.length >= TUNE.placeStop && !P.res.some(x=>x.ok)){ P.done = true; P.none = true; return null; }   // none of his first 3 cards right: it ends, kindly (he starts at the first lesson; nothing is earlier)
   while(P.si < secs.length){ const sec = secs[P.si];
@@ -206,7 +210,7 @@ function placeAnswer(S, P, ok, day, code){ const it = placeItem(P); if(!it) retu
   P.n++;
   if(!ok && !it.again && placeTally(P)[it.skill].miss === 1){   // a first miss: asked again later, with another item of the same skill (unless one is still to come in this section)
     const secs = placeSections(), sec = secs[P.si], ahead = sec ? sec.items.slice(P.k).some(x=>x.skill===it.skill) : false;
-    if(!ahead) P.again.push({it:againItem(it, P), after:P.n+2}); }
+    const a = ahead ? null : againItem(it, P); if(a) P.again.push({it:a, after:P.n+2}); }
   recordItem(S, it.show, ok, {day, src:'c', code, kind:it.kind, answer:it.answer});
   return placeItem(P); }
 /* where he starts (see above). fix: a lone hole, repaired first; misses: his holes; slips: missed once, then read right */
@@ -218,8 +222,12 @@ function placeResult(P){ const C = CO(), t = placeTally(P), holes = placeHoles(P
   if(!holes.length) start = fallback();
   else { const h1 = holes[0], h2 = holes.find(h=>h.lesson>h1.lesson), hi = h2 ? h2.lesson : Infinity;
     const between = P.res.filter(x => x.lesson>h1.lesson && x.lesson<hi), right = between.filter(x=>x.ok).length;
-    const lone = holes.filter(h=>h.lesson===h1.lesson).length===1 && right >= 4 && right >= .8*between.length;
-    if(lone){ fix = h1.id; start = h2 ? h2.lesson : fallback(); } else start = h1.lesson; }
+    const lone = h1.lesson > 0 && holes.filter(h=>h.lesson===h1.lesson).length===1 && right >= 4 && right >= .8*between.length;   // the first lesson (Alef, Beis, Kometz: every beat) is never a lone hole
+    if(lone){ fix = h1.id; start = h2 ? h2.lesson : fallback();
+      const asked = new Set(P.res.map(x=>x.skill)), inPlace = new Set(placeSections().flatMap(sec=>sec.items.map(x=>x.skill)));
+      const untold = C.SEQ.findIndex((s,i) => i < start && (s.teaches||[]).some(id => id!==fix && inPlace.has(id) && !asked.has(id)));   // a skill skipped because of the hole (or never reached) is not known
+      if(untold >= 0 && untold < start){ start = untold; if(untold <= h1.lesson) fix = null; } }
+    else start = h1.lesson; }
   start = Math.max(0, Math.min(start, C.SEQ.length-1));
   const slips = Object.keys(t).filter(id => t[id].miss===1 && t[id].right);
   return {start, lesson:C.SEQ[start], misses:holes.map(h=>h.id), fix, slips, line:placeLine(start, fix)}; }
