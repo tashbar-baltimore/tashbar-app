@@ -1,0 +1,62 @@
+{
+ "batch": "MATH-L5-B",
+ "reviewer": "3L2 (session_01AAtYyjqmz7XoaVhpozvfqz, built none of math)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read cgrid6.js and conv6.js line by line: every generator worked by hand on a sample (rule tables, the which-rule decoys each failing a shown point, two rules from 0 with 'k more' failing at 0, parim 14 \u2212 d, pushka a \u00d7 w, unit facts, halves on even units only, left-over with units under 100, line plot totals and longest \u2212 shortest, shaah zmanis 5h). Ran the builder's checker `node docs/v2-all/program/l6-checks/chkcg6.js`: 34,400 items, 0 bad. Teach screens worked by hand (conv6 teach 3: 1\u00d72 + 2\u00d73 + 3\u00d74 + 1\u00d75 = 25 eighths). RULES 18: the standard method only (times / divide by the unit fact; common denominator in the mixed review); no area model, no 'explain your thinking'. Kodesh: Bamidbar 29 (13 parim on day 1, one fewer each day); a shaah zmanis is 1/12 of the daylight. G2ONLY g5-math/cgrid6, conv6: 4 OK, 0 FAIL (1366 and 390 with misses).",
+ "lessons": {
+  "g5-math/cgrid6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Small: big step 1 says 'Fill in the chart.' but only one cell is blank; 'Fill in the missing y.' says what he does."
+   ]
+  },
+  "g5-math/conv6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Who's right? Eli's slip (\u00f7 12: inches) is a real one; good."
+   ]
+  }
+ },
+ "also_checked": [
+  "The 'also for a look' part: of 154 math Who's right? items in Levels K-5, 149 have a third person; 5 still have two: g3-math/est1, frac3b, frac3d, pat1, word3 (e.g. word3 'How many on each shelf?' Eli and Avi only)."
+ ],
+ "result": "PASS: 0 wrong answers, all 4s. Small: cgrid6 big step 1 wording; five g3-math Who's right? items still have two people.",
+ "top3_for_builder": [
+  "Add a third person with a real slip to the Who's right? in g3-math est1, frac3b, frac3d, pat1, word3.",
+  "cgrid6 big step 1: 'Fill in the missing y.'",
+  "Keep the checker in l6-checks for every math batch; it is what makes these one-right."
+ ]
+}
