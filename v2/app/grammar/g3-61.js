@@ -7,7 +7,7 @@
    (snow boots) is never a choice; number words are found only where the ask says "how many".
    Two-right test: every tap sentence's find list holds every what-kind and how-many word in it; every pick blank is pinned by
    its sentence or by the word in brackets.
-   Who's right?: Avrumi (we), Binyamin (L2), Naftali (check).
+   Who's right?: Chaim (we), Binyamin (L2), Naftali (check).
    Builds on: Level 3, Lesson 15 (finding nouns). Story: Shmuli and Eli's snowman (g1-snow). Seat 3L. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
@@ -41,7 +41,7 @@ GRU({
   ],
   we: [
     P(WK, S('Hop has long ears.'), ['has', 'long', 'ears'], 1, 'What kind of ears? <b>Long</b> ears.', { hint: 'Ask: what kind of ears?' }),
-    W(RT, S('Eli wore a warm coat.'), ['Chaim', 'Coat. It is a thing.'], ['Naftali', 'Wore. Eli did it.'], 2, 'What kind of coat? <b>Warm</b>.', { c: ['Avrumi', 'Warm. It tells what kind of coat.'], hint: 'Find the noun first.', pay: 'Avrumi got it!' }),
+    W(RT, S('Eli wore a warm coat.'), ['Avrumi', 'Coat. It is a thing.'], ['Naftali', 'Wore. Eli did it.'], 2, 'What kind of coat? <b>Warm</b>.', { c: ['Chaim', 'Warm. It tells what kind of coat.'], hint: 'Find the noun first.', pay: 'Chaim got it!' }),
     T('Shmuli made two big snowballs.', ['two', 'big'], TA, 'How many: <b>two</b>. What kind: <b>big</b>.', { hint: 'Ask: how many? What kind?' }),
     B('The snowman has a round head.', AB, 'What kind of head? <b>The snowman has a round head.</b>', ['ground'], { show: S('The snowman has a head. (round)'), hint: 'The adjective goes before the noun.' })
   ],
