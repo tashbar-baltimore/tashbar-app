@@ -1,0 +1,118 @@
+{
+ "batch": "MATH-L6-C",
+ "reviewer": "REV5 (session_01NmKrTiFS9VaB1h7DrdHx4t); built none of math",
+ "date": "2026-12-18",
+ "kind": "every generator read in the code for a second right answer (order choices, equal ratios, better buy, equal percent, biggest/smallest, unique mode, outlier, box plot five numbers, rule pick); every fixed item worked by hand; Torah Math checked against the source (Shemos 27:18 courtyard 100 by 50; Kesubos 50a a fifth; the 12 Bereishis pesukim counts, sum 1533; Shemos 25:10 Aron, 25:23 Shulchan; Melachim I 7:23 Yam 10 across); chkl6c.js re-run (0 bad); G2ONLY 10 OK 0 FAIL at 1366 and 390 with misses; looked at the box plot and the triangle rule at 390.",
+ "lessons": {
+  "g6-math/ratio7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Small: big step 5 'what does 1 cost?' with 'A box of 6: $4.50': say 1 hamantasch, so the boy knows 1 of what."
+   ]
+  },
+  "g6-math/fdp7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "g6-math/pct7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Esrog step: A $54, B $52.50, C $56; right."
+   ]
+  },
+  "g6-math/stat7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Small: the picture (core-c45-b5-ch10) shows the crew charting bakery accounts, not a mishnayos chart; a closer picture would help.",
+    "Box plot at 390: odd values sit on unlabelled ticks, but the dashed drop lines make them readable."
+   ]
+  },
+  "g6-math/area7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Small: 'Its area is A square in.' reads oddly; write 'square inches'."
+   ]
+  }
+ },
+ "summary": "PASS: 0 wrong answers, no score below 3."
+}
