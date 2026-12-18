@@ -4,8 +4,8 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 4 'Point of view and the author', RL.7.6. Rebuilt from 1.0 READ.LIT.L08.02 Whose View? He reads a whole story told in turns by two brothers (and once by their Zeidy) and sees how the author builds and contrasts their points of view on the same event, and what the reader knows that neither boy does. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0028",
-  "version": 5,
-  "status": "DRAFT, not reviewed",
+  "version": 6,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "Grade 7 · Whose View?",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 4,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can tell how an author builds and contrasts the points of view of different characters, prove each view with their words, thoughts and actions, and tell what the reader knows that a character does not.",
@@ -447,8 +447,8 @@
      "q": "How does Mendy feel about the cholent?",
      "choices": [
       "Happy, because he loves the smell.",
-      "Worried that the cholent is burned and ruined.",
-      "Annoyed to be up before dawn."
+      "Worried, because it may be burned.",
+      "Annoyed, because he is up so early."
      ],
      "answer": "Happy, because he loves the smell.",
      "proof": [
@@ -589,9 +589,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -639,10 +639,6 @@
     "ok": "yes"
    },
    {
-    "q": "How does Nachum see Zeidy's sale? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "How does Yehuda see the wait?",
     "ok": "yes"
    },
@@ -656,10 +652,6 @@
    },
    {
     "q": "Which detail shows that Dovid truly enjoys the wait?",
-    "ok": "yes"
-   },
-   {
-    "q": "How does Mendy feel about the cholent?",
     "ok": "yes"
    },
    {
@@ -681,6 +673,11 @@
    {
     "q": "What does the reader know that neither brother knows yet?",
     "ok": "yes"
+   },
+   {
+    "q": "How does Mendy feel about the cholent?",
+    "ok": "yes",
+    "note": "All three same shape; Worried is the father's feeling, Annoyed from 'up before dawn'; proof alone shows he loves the smell."
    }
   ],
   "mustFix": [],
@@ -694,7 +691,8 @@
    "15 Dec 2026: audit upgrade: review page from Grade 6, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page, right answers said as conclusions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
    "15 Dec 2026 must-fix round: proofs, gap question in tomorrow, decoys, pictures.",
-   "v5 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"How does Mendy feel about the cholent?\": Happy and eager: it means Shabbos is coming. / Worried that the cholent is burned and ruined. / Annoyed to be up before dawn. -> Happy, because he loves the smell. / Worried that the cholent is burned and ruined. / Annoyed to be up before dawn."
+   "v5 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"How does Mendy feel about the cholent?\": Happy and eager: it means Shabbos is coming. / Worried that the cholent is burned and ruined. / Annoyed to be up before dawn. -> Happy, because he loves the smell. / Worried that the cholent is burned and ruined. / Annoyed to be up before dawn.",
+   "v6: delta-review must-fix: cholent feeling choices all \"Feeling, because ...\""
   ],
   "changedQs": [
    "How does Mendy feel about the cholent?"

@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0005",
   "version": 7,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.COMP.L08.14",
    "title": "Enough Evidence?",
@@ -20,9 +20,9 @@
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
   "lastChanged": "2026-12-18",
-  "playedVersion": 5,
+  "playedVersion": 7,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can prove what a story says outright and what I infer from it, and I can tell when one quote is not enough and find a second.",
@@ -806,7 +806,7 @@
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 6,
+  "scoredVersion": 7,
   "date": "2026-12-18",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 6, 12 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
@@ -815,9 +815,7 @@
    "18 Dec 2026: odd-shape fix (MISTAKES 111): the lone 'Two facts:' right choice now sits beside a wrong two-fact pair.",
    "v7: delta-review must-fix: Nachum twin proof needs both facts (proofAll)"
   ],
-  "wrongAnswers": [
-   "What proves Nachum was brave? (proof key)"
-  ],
+  "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "How did Gedalya do on the test?",
@@ -893,11 +891,6 @@
     "note": ""
    },
    {
-    "q": "What proves Nachum was brave?",
-    "ok": "no",
-    "note": "\"his legs shook on the diving board\" is accepted alone, but the lesson (and wrong choice 3) says one fact of fear alone does not prove bravery."
-   },
-   {
     "q": "Which of these does the story state directly?",
     "ok": "yes"
    },
@@ -944,11 +937,13 @@
    {
     "q": "Is “sat down hard on the bottom step” enough on its own to prove the pitcher matters to Zeidy?",
     "ok": "yes"
+   },
+   {
+    "q": "What proves Nachum was brave?",
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "scene 12 twin \"What proves Nachum was brave?\": make the proof proofAll [[\"his legs shook on the diving board\"],[\"He held his nose and jumped anyway.\"]] so the fear clue alone is not accepted (MISTAKES 112)."
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Scene 5 wrong choice 'afraid of shots' is not in that page's text."
   ],

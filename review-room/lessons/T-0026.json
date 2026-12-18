@@ -4,8 +4,8 @@
  "NOTE": "Story Case, upper-grade form. Skill: how a narrator's or speaker's point of view influences how events are described (RL.5.6). He reads Chapter 9 of a real Grade 5 library book: the boys watched the storm night from the lighthouse; now Captain Turner tells the same night from his boat. 1.0's frame is kept: three things color a teller's account, his spot (where he is), his news (what he knows) and his heart (how he feels). Every ask is pick-and-prove. The chapter ends on a real puzzle: the captain says the light came back at 9:30, the keeper's log says 9:15. The lesson's last page asks how both can be honest.",
  "meta": {
   "jobId": "T-0026",
-  "version": 5,
-  "status": "DRAFT, not reviewed",
+  "version": 6,
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.LIT.L06.12",
    "title": "The Narrator's View",
@@ -20,9 +20,9 @@
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
   "lastChanged": "2026-12-15",
-  "playedVersion": 4,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can explain how where a teller is, what he knows and how he feels color the way he tells what happened, and prove it with his words.",
@@ -312,11 +312,11 @@
    "ask": {
     "q": "How does the captain make the light coming back sound?",
     "choices": [
-     "A huge relief, like he could see again",
-     "A small thing that hardly mattered to him",
-     "A scary flash that made him more afraid"
+     "Like a huge relief after the dark",
+     "Like a small thing that hardly mattered",
+     "Like a scary flash that made it worse"
     ],
-    "answer": "A huge relief, like he could see again",
+    "answer": "Like a huge relief after the dark",
     "proof": [
      "like somebody turned on a light in a dark house",
      "suddenly you can see the furniture again"
@@ -647,9 +647,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -689,10 +689,6 @@
     "ok": "yes"
    },
    {
-    "q": "How does the captain make the light coming back sound?",
-    "ok": "yes"
-   },
-   {
     "q": "How does Shmuel make finding his tefillin sound?",
     "ok": "yes"
    },
@@ -702,10 +698,6 @@
    },
    {
     "q": "How can Rebbi's 2:00 and Ari's 2:20 both be honest?",
-    "ok": "yes"
-   },
-   {
-    "q": "The log says 9:15. Why does the captain say 9:30? Say it with proof.",
     "ok": "yes"
    },
    {
@@ -747,6 +739,11 @@
    {
     "q": "Where is Cody when he sees the waves, and what can he not see?",
     "ok": "yes"
+   },
+   {
+    "q": "How does the captain make the light coming back sound?",
+    "ok": "yes",
+    "note": "All three start 'Like a', same shape; wrong ones come from 'small' and the white flash; proof shows the comparison."
    }
   ],
   "mustFix": [],
@@ -760,7 +757,8 @@
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
    "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (rebbe check of the log entry still open).",
    "15 Dec 2026 must-fix round: distance added to last case, decoys rewritten, tomorrow covers spot.",
-   "v5 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"How does the captain make the light coming back sound?\": A huge relief: at last he could find his way / A small thing that hardly mattered to him / A small light that made him more afraid -> A huge relief, like he could see again / A small thing that hardly mattered to him / A scary flash that made him more afraid"
+   "v5 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"How does the captain make the light coming back sound?\": A huge relief: at last he could find his way / A small thing that hardly mattered to him / A small light that made him more afraid -> A huge relief, like he could see again / A small thing that hardly mattered to him / A scary flash that made him more afraid",
+   "v6: delta-review must-fix: light choices all written \"Like ...\""
   ],
   "changedQs": [
    "How does the captain make the light coming back sound?"

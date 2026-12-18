@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0035",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "7.x Read to Learn: how texts are built",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 3,
+  "playedVersion": 4,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can explain how each major section of a text adds to the whole and to its ideas, and prove it with the text.",
@@ -789,9 +789,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 4,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "Section 3 start: right choice now says the groups lived side by side (the text says 'in many areas', not every town).",
    "Section 3 next paragraph and the ending: absurd wrong choices replaced; one is now true but weaker (the name of the test; how young the Pioneers were).",
@@ -836,10 +836,6 @@
    },
    {
     "q": "Why does the text bring in Reb Shmuel?",
-    "ok": "yes"
-   },
-   {
-    "q": "How does the start of section 3 answer section 2?",
     "ok": "yes"
    },
    {
@@ -916,6 +912,10 @@
    },
    {
     "q": "What job does the last paragraph do?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the start of section 3 answer section 2?",
     "ok": "yes"
    }
   ],

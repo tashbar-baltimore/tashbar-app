@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0014",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "Grade 7 · Theme",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 5,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can track how a theme grows through a whole story, from its first seed, through its test, to its end, and prove each step.",
@@ -711,9 +711,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 6, 10 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied.",
@@ -783,10 +783,6 @@
     "ok": "yes"
    },
    {
-    "q": "Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.",
-    "ok": "yes"
-   },
-   {
     "q": "Which theme fits the whole story?",
     "ok": "yes"
    },
@@ -828,6 +824,10 @@
    },
    {
     "q": "What theme does the story develop?",
+    "ok": "yes"
+   },
+   {
+    "q": "Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.",
     "ok": "yes"
    }
   ],

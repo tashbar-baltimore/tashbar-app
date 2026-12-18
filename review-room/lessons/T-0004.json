@@ -4,8 +4,8 @@
  "NOTE": "Story Case, upper-grade form. Skill: prove an answer with the story's exact words (RL.5.1). He reads the opening of a real Grade 5 library chapter book. Some answers the story says outright; most it only shows. Each question is pick-and-prove: he picks the answer (said in other words than the story), then taps the exact story words that prove it. A tap on words that are only about the same thing, but do not prove the answer, is a miss.",
  "meta": {
   "jobId": "T-0004",
-  "version": 8,
-  "status": "DRAFT, not reviewed",
+  "version": 9,
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.COMP.L06.06",
    "title": "Quote to Prove It",
@@ -20,9 +20,9 @@
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
   "lastChanged": "2026-12-18",
-  "playedVersion": 6,
+  "playedVersion": 9,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can prove my answer with the story's exact words, both when the story says it outright and when I have to work it out from clues.",
@@ -455,10 +455,15 @@
       ],
       "answer": "A long time ago",
       "proof": [
-       "A thick gray coat of dust covered its lid.",
-       "A spider had spun a web from the jar to the wall."
+       [
+        "A thick gray coat of dust covered its lid."
+       ],
+       [
+        "A spider had spun a web from the jar to the wall."
+       ]
       ],
-      "hint": "Look at the lid and the web. What builds up when nobody touches a thing?"
+      "hint": "Look at the lid and the web. What builds up when nobody touches a thing?",
+      "proofAll": true
      }
     },
     {
@@ -633,7 +638,7 @@
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 7,
+  "scoredVersion": 9,
   "date": "2026-12-18",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
@@ -641,7 +646,8 @@
    "wrong choices made real mistakes from the text (scenes 4-8, case, last case, tomorrow); one long sentence split",
    "15 Dec 2026 (lead): tomorrow Shloimy question: new wrong choices the proof rules out; proof is \"slid half across the table without a word\".",
    "18 Dec 2026: odd-shape fix (MISTAKES 111): box and jar questions now ask when, with three plain time choices (no lone 'No,').",
-   "v8: delta-review must-fix: last-opened / last-used choices: no shared \"Just\" prefix"
+   "v8: delta-review must-fix: last-opened / last-used choices: no shared \"Just\" prefix",
+   "v9: delta-review must-fix: jar twin proof needs dust + web together (proofAll)"
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -727,25 +733,20 @@
    },
    {
     "q": "When was this box last opened?",
-    "ok": "yes",
-    "note": ""
+    "ok": "yes"
    },
    {
     "q": "When was this jar last used?",
     "ok": "yes",
-    "note": ""
+    "note": "proofAll with both groups: dust plus web together show a long time. Wrong choices are plain contrasts."
    }
   ],
-  "mustFix": [
-   "scene 13 asks[0] \"When was this box last opened?\": the two wrong choices both start \"Just\" (\"Just this morning\", \"Just last night\"), so \"Many years ago\" stands out by its look (MISTAKES 111). E.g. \"Many years ago\" / \"A few days ago\" / \"Earlier this morning\".",
-   "scene 13 asks[0] twin \"When was this jar last used?\": same pattern (\"Just this morning\", \"Just last night\" vs \"A long time ago\"). E.g. \"A long time ago\" / \"A few days ago\" / \"Earlier this morning\"."
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Last case Q1 (Avrumi's project) is a find-the-word question; add a harder one if room."
   ],
   "notes": "Solid G5 quote-proof lesson; wrong choices now rule themselves out by text.",
   "changedQs": [
-   "When was this box last opened?",
    "When was this jar last used?"
   ]
  }

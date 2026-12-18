@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0011",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "4",
   "unit": "4.3 Story builders (characters, plot, theme)",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 5,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can find the lesson a story teaches by seeing what the character learns, and I can prove it with the story's words.",
@@ -725,9 +725,9 @@
   "g10_interesting": 5,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -783,10 +783,6 @@
     "ok": "yes"
    },
    {
-    "q": "What does Binyamin learn from losing? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "What goes wrong for Ezra?",
     "ok": "yes"
    },
@@ -811,11 +807,15 @@
     "ok": "yes"
    },
    {
+    "q": "What does Moshe learn?",
+    "ok": "yes"
+   },
+   {
     "q": "What lesson does this story teach everyone?",
     "ok": "yes"
    },
    {
-    "q": "What does Moshe learn?",
+    "q": "What lesson does this story teach everyone?",
     "ok": "yes"
    }
   ],

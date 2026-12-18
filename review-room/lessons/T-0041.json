@@ -4,8 +4,8 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 6 step (RI.6.8). He traces a real argument, Akiva Feldman's editorial 'Keep The Beacon on Paper' (library text C68.ARG.01): the claim, each reason, the evidence behind each reason, how the writer answers the other side, and the one claim that has nothing behind it. Then Eli's reply with help, and a new letter alone.",
  "meta": {
   "jobId": "T-0041",
-  "version": 4,
-  "status": "DRAFT, not reviewed",
+  "version": 5,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "6",
   "unit": "6.7 Arguments",
@@ -20,7 +20,7 @@
    "sourceVersion": "tashbar-app origin/main, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 3,
+  "playedVersion": 5,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
   "playedDate": "2026-12-18"
  },
@@ -507,13 +507,12 @@
      "q": "Why does Eli say scores can go online fast?",
      "choices": [
       "A final score needs no second check.",
-      "Long stories need no care at all.",
+      "Quick posting means careless checking.",
       "His cousin can post the scores for free."
      ],
      "answer": "A final score needs no second check.",
      "proof": [
-      "The game ended, the numbers are known, and there is nothing to check twice.",
-      "A score is a score."
+      "The game ended, the numbers are known, and there is nothing to check twice."
      ],
      "pickHint": "Eli is not talking about long stories. What is different about a score?",
      "hint": "Find the sentence about a game that has ended.",
@@ -722,8 +721,8 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 5,
   "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
@@ -788,10 +787,6 @@
     "ok": "yes"
    },
    {
-    "q": "Why does Eli say scores can go online fast?",
-    "ok": "yes"
-   },
-   {
     "q": "Why does the writer say the bell will not bother learners?",
     "ok": "yes"
    },
@@ -826,6 +821,11 @@
    {
     "q": "What answers the money worry?",
     "ok": "yes"
+   },
+   {
+    "q": "Why does Eli say scores can go online fast?",
+    "ok": "yes",
+    "note": "Proof is now only the sentence that shows the reason; choices same shape and length."
    }
   ],
   "mustFix": [],
@@ -849,7 +849,8 @@
    "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes).",
    "v2 checker fixes: twins for the 2 new-case questions (shul clock bell, class fish tank).",
    "fresh-review must-fixes applied: review choices name three different sources; Akiva's claim is proofAll (the question + 'I say no.'); twins: a real second reason (open late on Sundays), no 'Dovi is right about one thing.' in the key, 'Rabbi Weiss said' replaces the also-right page count, a checkable $8 line replaces the same-idea choice and only 'Everyone falls asleep there.' proves it; odd-one-out labels evened ('He ...', 'By ...'); half-proofs dropped (speed, Mr. Gross asked, I called); admits-then-shows twin is proofAll; 'Zaidy' is 'Zeidy'.",
-   "v4 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"Why does Eli say scores can go online fast?\": A final result is settled; no one needs to look again. / Long stories need no care at all. / His cousin can post them for free. -> A final score needs no second check. / Long stories need no care at all. / His cousin can post the scores for free."
+   "v4 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"Why does Eli say scores can go online fast?\": A final result is settled; no one needs to look again. / Long stories need no care at all. / His cousin can post them for free. -> A final score needs no second check. / Long stories need no care at all. / His cousin can post the scores for free.",
+   "v5: delta-review must-fix: proof key only the nothing-to-check sentence; wrong choice from the text"
   ],
   "changedQs": [
    "Why does Eli say scores can go online fast?"
