@@ -116,11 +116,11 @@ function home(){
   <li>Sit next to him. He reads each one aloud.</li>
   <li>Tap <b>Right</b> as soon as he finishes, or tap what went wrong. Your tap also times him, so tap right away.</li>
   <li>Under each one you see what he should say.</li>
-  <li>Every answer is saved on his page. It finds the gap from his answers and builds tomorrow from them.</li></ol>
+  <li>Every answer is saved. From his answers it finds what he still needs and plans tomorrow.</li></ol>
   <h3>For parents: a good routine</h3><ol class="how">
   <li><b>Same time, same device, every day.</b> 10 minutes is enough. Daily matters more than long.</li>
   <li><b>Calm and kind.</b> A slip is information, not a failure. Say "Let's look again," never "No!"</li>
-  <li><b>Tap what really happened,</b> even when he fixes it himself a moment later. That is how it finds the gap.</li>
+  <li><b>Tap what really happened,</b> even when he fixes it himself a moment later. That is how it finds what he still needs.</li>
   <li><b>Stop on a win.</b> If he is tired, tap "Stop for now"; it is saved.</li>
   <li><b>Once a week,</b> open his gap map and tap "Send to his rebbe."</li></ol>
   <div class="row"><button data-go="court">The courtyard</button>${doorsShut()?`<button data-go="opendoors">Open every door today</button>`:''}<button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${hisName()}'s report</button><button class="plain" data-go="reset">Start over for ${hisName()}</button></div></section>`;
@@ -208,7 +208,7 @@ function show(){
    <li><b>Right:</b> he ${isEar?'said':'read'} it correctly and without stopping. Tap as soon as he finishes; your tap also times him.</li>
    ${isEar?'':'<li><b>Right, but slow:</b> correct, but he had to work it out. It counts as right, and it comes back until it is quick.</li>'}
    ${slips.filter(Boolean).map(([c,l,x])=>`<li><b>${esc(l)}:</b> ${heb(x)}</li>`).join('')}
-   <li>Tap what really happened, even if he fixes it a moment later. That is how it finds his gap.</li></ul></details>
+   <li>Tap what really happened, even if he fixes it a moment later. That is how it finds what he still needs.</li></ul></details>
   <div id="ask"></div><div class="row"><button class="plain" data-go="home">Stop for now (saved)</button>${Voice.on&&!isEar?`<span class="kkmic" title="The microphone is on. This practice is saved with no name."><i>${MICSVG}</i>Listening</span>`:''}</div></div></section>`;
  const mic=app.querySelector('.kkmic'); if(mic) Voice.pulse(mic);
  const t0=performance.now(), was=K.status(it.id), bigEl=app.querySelector('.kid .big, .kid .say'), tgt=(it.t||sp.t)*1000;
@@ -297,7 +297,7 @@ function courseCard(){ const C=window.KriahCourse, Y=window.KriahSystem, S=K.S.c
    ${v.repair?`<p><b>Repair lesson next:</b> ${nm(v.repair.id)} slipped 3 times in a row, so he goes back to the lesson that teaches it, then straight back here.</p>`:''}
    ${v.slipping.length?`<p>Slipping now: ${v.slipping.slice(0,8).map(nm).join(', ')}.</p>`:'<p class="muted">Nothing is slipping right now.</p>'}
    ${v.tomorrow.length?`<p>Comes back in tomorrow's warm-up:</p><ul class="tomorrow">${v.tomorrow.map(t=>`<li><bdi dir="rtl" lang="he" class="slip">${esc(t.show)}</bdi> ${esc(t.why)}</li>`).join('')}</ul>`:''}
-   ${v.signs.length?`<p><b>Worth checking:</b> ${v.signs.map(x=>nm(x.id)).join(', ')} did not hold after 2 repair lessons. Read it with him slowly for a week; if it still slips, ask his rebbe.</p>`:''}
+   ${v.signs.length?`<p><b>Worth checking:</b> ${v.signs.map(x=>nm(x.id)).join(', ')} still slips after 2 repair lessons. Read it with him slowly for a week. If it still slips, ask his rebbe.</p>`:''}
    ${v.reps.length?`<p>Repair lessons: ${v.reps.map(r=>`${nm(r.id)} (${ago(r.day)}${r.pass?'':', again tomorrow'})`).join('; ')}.</p>`:''}</section>`; }
 function map(justDone){
  const R=rankOf(K), rose = justDone && R.i > (K.S.rank||0); if(R.i > (K.S.rank||0)){ K.S.rank=R.i; save(true); }
@@ -390,7 +390,7 @@ function placePage(){ const Y=window.KriahSystem, C=window.KriahCourse, day=toda
       <div class="kid"><div class="big ${line?'line':word?'word':''}">${esc(it.show)}</div></div>
       <div class="adult"><p class="should">He should say: <b>${esc(it.say)}</b></p>
       <div class="answers"><button class="ok" data-a="1">Right</button>${opts.map(o=>`<button class="no" data-a="0" data-c="${esc(o.code)}">${o.label}</button>`).join('')}<button class="no" data-a="0">Not yet</button></div>
-      <p class="muted">A slip is asked again later, with another card. You choose where he starts at the end.</p>
+      <p class="muted">If he slips, another card asks it again later. At the end, you choose where he starts.</p>
       <div class="row"><button class="plain" data-go="home">Stop for now</button></div></div></section>`;
     if(scrollY>0) scrollTo(0,0);
     app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const ok=b.dataset.a==='1', code=b.dataset.c||null, id=byShow[norm(it.show)];
