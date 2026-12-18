@@ -65,8 +65,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Shade until the two trays line up.', false]; var it = I.cover([1, 2, 4]); it.pay = '2/4 = 1/2!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Cut means times, not plus.', true];
     PV.ask(sc, { kind: 'who', say: 'Cut each half of 1/2 in 3. Who\'s right?', show: bars(2, 1, 6, 0),
-      opts: [{ name: 'Avi', say: '4/5: add 3 to each', pic: PIC.avi }, { name: 'Eli', say: '3/6: times 3', pic: PIC.eli }], right: 1,
-      why: 'Each half becomes 3 pieces: <b>3/6</b>. Cutting is times.', pay: 'Eli multiplied!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '4/5: add 3 to each', pic: PIC.avi }, { name: 'Shmuli', say: '3/6: times 3', pic: PIC.shmuli }, { name: 'Eli', say: '1/6: one piece of 6', pic: PIC.eli }], right: 1,
+      why: 'Each half becomes 3 pieces: <b>3/6</b>. Cutting is times. Avi added. Eli counted only one piece.', pay: 'Shmuli multiplied!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the bottom. Then the top.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each third is 2 pieces.', true]; PV.ask(sc, I.cover([2, 3, 6]), 'learn', PV.go); } });

@@ -4,7 +4,7 @@
    Big moment: settle three kugel questions; a wrong sign shows the pans side by side. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-frac0405-today.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
+  var PIC = { scene: '/pics/core-math-frac0405-today.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 8: 'eighths' }, turn = 0;
   var sg = function (a1, b1, a2, b2) { return a1 * b2 > a2 * b1 ? '>' : a1 * b2 < a2 * b1 ? '<' : '='; };
   var mk = function (a1, b1, a2, b2, o) { var g = sg(a1, b1, a2, b2), it = { kind: 'fcmp', a1: a1, b1: b1, a2: a2, b2: b2, n: g, say: 'Which pan has more kugel?', short: a1 + '/' + b1 + ' ' + a2 + '/' + b2 };
@@ -63,8 +63,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Shade both pans. Then look.', false]; var it = mk(2, 6, 5, 6); it.pay = '2/6 < 5/6!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which pan has bigger pieces?', true];
     PV.ask(sc, { kind: 'who', say: '1/3 or 1/6: which is more? Who\'s right?', show: pans(1, 3, 1, 6),
-      opts: [{ name: 'Naftali', say: '1/6: 6 is bigger', pic: PIC.naftali }, { name: 'Eli', say: '1/3: bigger pieces', pic: PIC.eli }], right: 1,
-      why: 'Cut in 3, each piece is bigger: <b>1/3 > 1/6</b>.', pay: 'Eli looked at the pieces!' }, 'learn', PV.go);
+      opts: [{ name: 'Naftali', say: '1/6: 6 is bigger', pic: PIC.naftali }, { name: 'Eli', say: 'The same: both have a 1', pic: PIC.eli }, { name: 'Avi', say: '1/3: bigger pieces', pic: PIC.avi }], right: 2,
+      why: 'Cut in 3, each piece is bigger: <b>1/3 > 1/6</b>. Eli looked only at the tops.', pay: 'Avi looked at the pieces!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same top: smaller bottom wins.', true]; PV.ask(sc, I.top(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same bottom: count the pieces.', true]; PV.ask(sc, I.bottom({ pre: true }), 'learn', PV.go); } });

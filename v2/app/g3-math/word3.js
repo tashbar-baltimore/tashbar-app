@@ -75,8 +75,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rows: times. Adds more: plus.', false]; var it = two(function () { return T.chairs(3, 4, 5); }); it.pay = '17 chairs!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Add first. Then share.', true];
     PV.ask(sc, { kind: 'who', say: 'How many on each shelf? Who\'s right?', show: '<div class="tstory">Hillel has 15 seforim. He gets 3 more. He puts the same on 3 shelves.</div>',
-      opts: [{ name: 'Eli', say: '6: 15 + 3 = 18, 18 ÷ 3', pic: PIC.eli }, { name: 'Avi', say: '5: 15 ÷ 3', pic: PIC.avi }], right: 0,
-      why: 'Add first: 18. Then 18 ÷ 3 shelves = <b>6</b>.', pay: 'Eli did both steps!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '5: 15 ÷ 3', pic: PIC.avi }, { name: 'Naftali', say: '6: 15 + 3 = 18, 18 ÷ 3', pic: PIC.naftali }, { name: 'Eli', say: '18: 15 + 3', pic: PIC.eli }], right: 1,
+      why: 'Add first: 18. Then 18 ÷ 3 shelves = <b>6</b>. Avi skipped the 3 more. Eli stopped before sharing.', pay: 'Naftali did both steps!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What do you need first?', true]; PV.ask(sc, stepq(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Gives away: take away.', true]; PV.ask(sc, two(T.juice), 'learn', PV.go); } });

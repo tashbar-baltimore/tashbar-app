@@ -4,7 +4,7 @@
    Big moment: round each class's cans for the report; a wrong end shows how far each end is. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/read-comp-food-drive.webp', eli: '/pics/core-f-cast-eli.webp', shmuli: '/pics/core-f-cast-shmuli.webp' };
+  var PIC = { scene: '/pics/read-comp-food-drive.webp', eli: '/pics/core-f-cast-eli.webp', shmuli: '/pics/core-f-cast-shmuli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var near10 = function (v) { return Math.floor(v / 10) * 10 + (v % 10 >= 5 ? 10 : 0); }, near100 = function (v) { return Math.floor(v / 100) * 100 + (v % 100 >= 50 ? 100 : 0); };
   var I = {
     ten: function (v, nop) { v = v || (R(1, 9) * 10 + PV.pick([1, 2, 3, 4, 6, 7, 8, 9])); var lo = Math.floor(v / 10) * 10, n = near10(v);
@@ -67,8 +67,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the ticks from the left end.', false]; var it = I.ten(64); it.pay = '60! 4 steps back.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Is 25 at halfway?', true];
     PV.ask(sc, { kind: 'who', say: 'Round 25 to the nearest ten. Who\'s right?', show: '<div class="num" style="text-align:center">25</div>',
-      opts: [{ name: 'Eli', say: '30: halfway rounds up', pic: PIC.eli }, { name: 'Shmuli', say: '20: it starts with 2', pic: PIC.shmuli }], right: 0,
-      why: '25 is right at halfway. Halfway rounds up: <b>30</b>.', pay: 'Eli knows halfway!' }, 'learn', PV.go);
+      opts: [{ name: 'Shmuli', say: '30: halfway rounds up', pic: PIC.shmuli }, { name: 'Eli', say: '20: it starts with 2', pic: PIC.eli }, { name: 'Avi', say: '25: it is already round', pic: PIC.avi }], right: 0,
+      why: '25 is right at halfway. Halfway rounds up: <b>30</b>. Eli kept the tens digit. Avi did not round.', pay: 'Shmuli knows halfway!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look at the tens digit.', true]; var it = I.hund(262); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Five or more rounds up.', true]; PV.ask(sc, I.half(true), 'learn', PV.go); } });

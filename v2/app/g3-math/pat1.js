@@ -69,8 +69,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['They end in 0.', false]; var it = I.color(10); it.pay = 'One stripe of 10s!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Find the jump first.', true];
     PV.ask(sc, { kind: 'who', say: 'Yosef has 2, 6, 10 coins. Week 4? Who\'s right?', show: '<div class="num" style="text-align:center">2, 6, 10, ?</div>',
-      opts: [{ name: 'Avi', say: '11: one more', pic: PIC.avi }, { name: 'Eli', say: '14: the rule is +4', pic: PIC.eli }], right: 1,
-      why: '6 − 2 = 4. 10 − 6 = 4. 10 + 4 = <b>14</b>.', pay: 'Eli used the rule!' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '14: the rule is +4', pic: PIC.chaim }, { name: 'Avi', say: '11: one more', pic: PIC.avi }, { name: 'Eli', say: '12: the rule is +2', pic: PIC.eli }], right: 0,
+      why: '6 − 2 = 4. 10 − 6 = 4. 10 + 4 = <b>14</b>. Avi added 1. Eli used the wrong step.', pay: 'Chaim used the rule!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Subtract two numbers next to each other.', true]; PV.ask(sc, I.rule(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the jump. Add it.', true]; PV.ask(sc, I.seq(R(1, 5), 3), 'learn', PV.go); } });

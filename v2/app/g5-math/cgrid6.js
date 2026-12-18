@@ -124,7 +124,7 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the pushka chart: five steps */
   var ORD = [
-    ['The chart', function () { var it = I.tab({ t: 'times', a: 3 }); it.say = 'Rule: times 3. Fill in the chart.'; return it; }],
+    ['The chart', function () { var it = I.tab({ t: 'times', a: 3 }); it.say = 'Rule: times 3. Find the missing y.'; return it; }],
     ['The dot', function () { return I.next({ t: 'times', a: 2 }); }],
     ['The rule', function () { return I.which(); }],
     ['Week 8', function () { var it = I.far({ t: 'add', a: 4 }); return it; }],
