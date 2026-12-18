@@ -47,3 +47,9 @@ What 2.0 sign-in returns today (`v2/app/index.html` login): `{kind, token, sid, 
 
 ## How to run the checks
 `node v2/build.js && npx http-server v2/dist` then `/?demo=1`; `node tests/lib/v2check.js`; `node tests/lib/art.js`.
+
+## 2026-12-18 Prompt C step 4 (session_011PPoh37ayASqonsqGEiHr9, branch `claude/loving-mendel-ci7lic`, from `claude/royal-road`)
+- 1.0 pull requests open (each goes live by itself when its tests pass): https://github.com/tashbar-baltimore/tashbar-app/pull/1519 (libApply takes `V2.<LESSONS id>` with its title in `names`; 1.0 screens hide V2 picks; test `tests/lib/v2give.js`) and https://github.com/tashbar-baltimore/tashbar-app/pull/1520 (`cnKioskFromStaff`, canteen or head role, on API_ALLOW; test `tests/lib/canteenoffice.js`).
+- 2.0 on this branch: `today.js` reads V2 picks (title and subject from LESSONS.json), "Start here" on the first undone core piece; `index.html` opens V2 pieces in the lesson player, Give Work lists approved 2.0 lessons as `V2.<id>` and sends `names`.
+- Looked at as 6666 and 7777 at both sizes (look-only LESSONS row in dist only): no page errors; v2check passes.
+- Next: merge this branch into `claude/royal-road`; it goes live with the rest of 2.0 only on an approver's own line. Nothing a boy sees changes until LESSONS.json has an approved row.
