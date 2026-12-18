@@ -12,6 +12,8 @@
 - **Shared core it uses:** its own engine (a teacher-run show, not a lesson). It does not use the lesson stage or the button kit; moving its buttons onto the kit is open work if the HoS wants it.
 - **Its own pull request to main:** none.
 
+- **Game MISTAKES check (claude/claim-v2fix-1, 2026-12-18):** `node docs/v2-all/program/game-mistakes.js quiz-show -v`. Found G3c (MISTAKES 3c): of the 862 lesson-bank questions that say 3+ choices aloud ("Which part shows the pictures? The keys, the pad, or the screen?"), the right one is said FIRST in 739. A team learns to call out the first one. The order comes from the 1.0 lesson questions that `tools/quiz-show/extract-lessons.js` copies; the fix for the owner: when the extractor copies a question, move the right answer to a random place in its spoken list (and the shown answer stays the same). The check passes now; it fails if this gets worse.
+
 ## What it is
 A teacher runs it for the class: Team 1 picks a square, the question shows (and is read aloud), the team answers out loud, the teacher taps "Show the answer" and then ✓ RIGHT or ✗ WRONG; the score goes up by itself and the turn passes to the next team. Hidden bonus squares with bets, a final round with bets, ON FIRE streaks, new-leader banners, confetti and fireworks, undo, a tap on a podium to fix a score.
 Games: ready-made (Sign of the Beaver, written by a Tashbar 5th grader), My games (saved on that computer), a Game Maker (type questions, add pictures, 2-6 categories, 3-5 questions each), "Make one from lessons" (search or browse 1,754 lessons in every subject; each picked lesson becomes a category), and one file to email that opens with no internet.
