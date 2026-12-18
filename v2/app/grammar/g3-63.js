@@ -19,19 +19,20 @@ var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var PR = 'Which one is punctuated right?', HM = 'How many commas does it need?', TW = 'Tap each word a comma goes after.';
 var BC = 'Build it with commas.', BD = 'Build the date with commas.', ONLY = 'Build it. Use commas only if needed.', RT = 'Which one is right? Who\'s right?';
 var NC = ['Needs commas', 'No commas'];
-var LISTS = [['Shmuli', ['bit the toast', 'gasped', 'grinned']], ['Eli', ['found the tooth', 'held it up', 'cheered']], ['Abba checked', ['the floor', 'the cup', 'the jar']],
-  ['I', ['bit the toast', 'felt a pop', 'gasped']], ['We checked', ['the floor', 'the plate', 'the cup']], ['Abba', ['laughed', 'hugged me', 'made new toast']],
+var LISTS = [['Shmuli', ['bit the toast', 'gasped', 'grinned']], ['Eli', ['found the tooth', 'held it up', 'cheered'], 'time'], ['Abba checked', ['the floor', 'the cup', 'the jar']],
+  ['I', ['bit the toast', 'felt a pop', 'gasped'], 'time'], ['We checked', ['the floor', 'the plate', 'the cup']], ['Abba', ['laughed', 'hugged me', 'made new toast']],
   ['Hop', ['hopped', 'sniffed', 'hid']], ['Eli', ['ate toast', 'drank milk', 'laughed']]];
-/* every list build takes every order of its three parts, with or without the comma before and (MISTAKES 65: list parts swap and stay right) */
+/* a list build takes every order of its three parts, with or without the comma before and (MISTAKES 65: list parts swap and stay right);
+   a list marked 'time' tells what happened first, next, last, so it keeps its one order (only the comma before and may go) */
 var ORDERS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
 var LIST_ALT = LISTS.reduce(function (o, L) {
   var say = function (x, ser) { return L[0] + ' ' + x[0] + ', ' + x[1] + (ser ? ', and ' : ' and ') + x[2] + '.'; };
   var n = say(L[1], true); o[n] = [];
-  ORDERS.forEach(function (k) { var x = k.map(function (i) { return L[1][i]; }); [true, false].forEach(function (ser) { var t = say(x, ser); if (t !== n) o[n].push(t); }); });
+  (L[2] === 'time' ? [[0, 1, 2]] : ORDERS).forEach(function (k) { var x = k.map(function (i) { return L[1][i]; }); [true, false].forEach(function (ser) { var t = say(x, ser); if (t !== n) o[n].push(t); }); });
   return o; }, {});
 GRU({
   id: 'gr-g3-63', code: 'MECH.L03.15', shufPicks: true, game: { game: 'case', skill: 'MECH.L03.15' },
-  alt: LIST_ALT,
+  alt: Object.assign(LIST_ALT, { 'Hop sniffed the jam and hopped away.': ['Hop hopped away and sniffed the jam.'] }),
   skill: 'I can put commas in a list of actions and in a full date.',
   builds: 'Level 2, Lesson 13: commas in a list and a date',
   photos: [['/pics/g1-tooth-p2.webp', 'Shmuli bites a slice of toast with jam and a tiny white tooth sticks out of the bite while Eli watches'], ['/pics/g1-tooth-p5.webp', 'Shmuli crawls under the table, Abba lifts the tablecloth and Eli peers into a cup, all searching'], ['/pics/g1-tooth-p7.webp', 'Eli holds up the bitten toast and points at a tiny tooth stuck in the jam while Shmuli and Abba lean in']],

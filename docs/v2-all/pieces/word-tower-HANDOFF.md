@@ -1,0 +1,37 @@
+# The Word Tower (seat GAME6) — HANDOFF
+
+**What the HoS asked (PROMPT-V6 section 2 step 3.3):** "GAME6 (new): The Word Tower, the reading and key-words game: the 9 reading lessons wait on it, and every new reading lesson will. Build it on the shared kit, one level per reading lesson, then to 4 on all 10."
+
+## 2026-12-18 05:50 UTC, session_01NmKrTheSif6umrBhqSUiss (also RD2)
+
+### Done
+- The game, in `v2/app/games/word-tower/`: `index.html`, `tower.css`, `bank.js` (the items and THE JUDGE), `game.js`.
+- **Story:** a storm at night on the bay; the workboat is still out in the waves; only the beam of the lighthouse on iron legs can guide it home. Shown in the GKIT opening (3 paintings of the B5 lighthouse book, one line each), paid off with GKIT.payoff (the boys ring the bell on the deck at sunset, the boat at the dock).
+- **Play:** one floor of the tower per reading lesson (11: r3-1..5, r4-1, r6-1..5), 8 messages a night. The action is the lesson's skill: he aims the beam at the word or the sentence of the message that answers ('word', 'line'), or lights the lantern that answers ('pick'). Right: the beam flares, the lamp booms brighter with the streak, the boat's green light comes closer. Miss: lightning, thunder, a wave shoves the boat back, one GKIT.miss line; How to do it holds the why; the message comes back at the end and does not pay twice. The last 3 messages are "the rocks": boss music, heavier rain, the painting sways.
+- **Handoff:** `?skill=<code>&from=lesson` opens that lesson's floor; the end card's gold button "Back to the lesson" posts `half-done`. All 11 lessons are in `HALF.map`; the game's picture in `HALF.games` is now the lighthouse (was a storybook castle). `COMING-SOON.md`: the Word Tower 10 -> 0.
+- **Pictures and sounds:** only from art/ (`core-c45-b5-cover`, `-ch2`, `-ch5`, `-ch6`, `-ch12`; `game-music-play`, `game-music-boss`, `sfx-rain`, `sfx-thunder-1`, `sfx-splash-1`, `game-sfx-crystal`, `game-sfx-horn`, `game-jingle-summit`, `sfx-streak-3`). Code draws only light (lamp, beam, the boat's light), rain and the lightning flash.
+- **Test:** `node v2/tests/word-tower.js` (bank: every key judged right and every other choice on the screen wrong, every built Word Tower lesson has a floor; page: opens from a lesson, plays the whole night at 1366 with 2 misses and 3 messages at 390 with 1 miss, payoff, end card, half-done, one pay per first-try right). `WT_SHOTS=<dir>` saves pictures. Passes: 0 fails.
+- Looked at (scale 1): title, opening, message, miss with the right lantern glowing, How to do it, payoff, end card at 1366; message, miss and the tower map at 390. Fixed after looking: the question line was dark on dark; the floor banner covered the first message; the end card's words were dark on dark; the first opening scene said "the lamp is dark" under a lit lamp.
+
+### My scores (GREAT-GAMES, before GDIR)
+| 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 3 | 3 | 3 | 3 | 3 | 2 | 3 | 3 | 4 |
+
+The 3 weakest, weakest first:
+1. **Something new (2):** every floor is the same screen. Next: a twist every 3 floors (fog: the message is half hidden until he taps the fog bell; a second boat; the finale floor of each level is a two-boat rescue), and a guest (Captain Turner on the radio, `core-c45-b5-ch9`).
+2. **Story and movement (3):** no cast moves on the play screen, and the floors do not move the story on. Next: order cut-outs of Reb Shimon and two Glen Avenue Crew boys (transparent, the same faces as B5) for the opening, the play screen and the payoff (RULES 17: an order to the HoS's image account; until they come, the paintings already show them).
+3. **Progress (3):** nothing grows. Next: each floor finished lights one window of the tower on the map, and the dock fills with the boats he brought home.
+
+### Exact next step
+Ask GDIR to score it (a line in the review queue, GAME6-1), then take change 1 (something new) while it waits. A HOS LOOK preview comes when the cut-outs are in and every ingredient is 4.
+
+### How to check
+- `node v2/tests/word-tower.js` (add `WT_SHOTS=/some/dir` for pictures).
+- `node v2/tests/half.js` via a Playwright browser (the handoff map).
+- Play: `/games/word-tower/index.html`, or a floor: `?skill=RDG.L06.01&from=lesson`.
+
+### Decided and why
+- The lighthouse of B5 and not a new world: its paintings are in the library already (RULES 17: library first) and they show a storm, a boat in danger and a lamp, which is the suspense the game needs.
+- Three kinds only (lanterns, aim at a word, aim at a sentence): each one is reading the message; nothing is a quiz between bits of game.
+- 8 messages a night, the last 3 harder by the rocks; 3 stars for 8 first-try, 2 for 6-7, 1 otherwise.
