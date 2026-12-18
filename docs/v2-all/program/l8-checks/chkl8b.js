@@ -76,11 +76,32 @@ const extend = y => { const d = y.slice(1).map((v, i) => v - y[i]), d2 = d.slice
   if (r.every(v => near(v, r[0]))) return y[n - 1] * r[0]; return NaN; };
 const isLin = e => /^y = −?\d*x(?: [+−] \d+)?$/.test(e);
 const polyY = h => { const m = String(h).match(/<polyline[^>]*points="([^"]*)"/); return m ? m[1].trim().split(' ').map(p => p.split(',').map(Number)).map(p => [(p[0] - 26) / 20, 10 - (p[1] - 26) / 20]) : null; };
+/* root9: √ and ∛ worked out, then ordinary sums */
+const rt = e => String(e).replace(/√(\d+(?:\.\d+)?)/g, (m, a) => String(Math.sqrt(+a))).replace(/∛([−-]?\d+)/g, (m, a) => String(Math.cbrt(num(a))));
+const isSq = v => Number.isInteger(v) && Number.isInteger(Math.sqrt(v));
+const twoAns = (o, p) => { const m = String(o).match(/^(?:It is )?(\d+) or −(\d+)\b/); return !!m && +m[1] === Math.sqrt(p) && +m[2] === Math.sqrt(p); };
 function checkItem(it) {
   items++;
   const show = strip(it.show || ''), say = strip(it.say || ''); let m;
   const key = v => { if (it.kind === 'pad') { if (!near(+it.n, v)) fail(it, 'key ' + it.n + ' but the screen gives ' + v); } else if (it.kind === 'pick') one(it, it.opts.map(o => near(num(o), v)), 'value pick'); hand.done = 1; };
   if (/What went wrong/.test(say)) return;
+  /* roots (root9) */
+  if (/[√∛]|x²|x³/.test(show + say) || /perfect square|square board|small cubes|area \d+ square inches|has area \d+\. Side\?/.test(show + say)) {
+    if ((m = show.match(/^x² = (\d+)$/))) { const p = +m[1]; if (it.kind === 'who') return one(it, it.opts.map(o => twoAns(o.say, p)), 'who x²'); return one(it, it.opts.map(o => twoAns(o, p)), 'x² two answers'); }
+    if ((m = show.match(/^x³ = (−?\d+)$/))) return key(Math.cbrt(num(m[1])));
+    if (say === 'Which is a perfect square?') return one(it, it.opts.map(o => isSq(num(o))), 'perfect square');
+    if ((m = show.match(/area (\d+) square inches/))) return key(Math.sqrt(+m[1]));
+    if ((m = show.match(/^(\d+) small cubes make one big cube\.$/))) return key(Math.cbrt(+m[1]));
+    if ((m = show.match(/^(\d+) squares in a square board\.$/))) return key(Math.sqrt(+m[1]));
+    if (/which one finds it|work it out/.test(say)) { const st = show.match(/^[^:]*: (.*?\?)(?: ([^?]*) = \?)?$/) || []; let t = NaN;
+      if ((m = (st[1] || '').match(/^(\d+) squares in a square board/))) t = Math.sqrt(+m[1]);
+      else if ((m = (st[1] || '').match(/^(\d+) small cubes make a big cube/))) t = Math.cbrt(+m[1]);
+      else if ((m = (st[1] || '').match(/has area (\d+)\. Side\?$/))) t = Math.sqrt(+m[1]);
+      else if ((m = (st[1] || '').match(/^x² = (\d+)\. The minus answer\?$/))) t = -Math.sqrt(+m[1]);
+      else return fail(it, 'root big story with no rule');
+      if (it.kind === 'pick') return one(it, it.opts.map(o => near(calc(rt(o)), t)), 'big way'); if (!st[2] || !near(calc(rt(st[2])), t)) fail(it, 'big way does not give the answer'); return key(t); }
+    if ((m = show.match(/^(.*) = \?$/))) return key(calc(rt(m[1])));
+  }
   /* linear or not (nonlin9) */
   const T = rows(it.show || ''), ty = T.length === 2 && T[1][0] === 'y' ? T[1].slice(1) : null;
   if (say === 'What kind is it?') { let k;
