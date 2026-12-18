@@ -287,3 +287,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-18 07:48 UTC, 3G: The Switch Yard lines ED3 (past-tense spelling, g3-34) and PL5 (plurals, g5-15); review SW-10 asked.
 - 2026-12-18 3L2 (session_01AAtYyjqmz7XoaVhpozvfqz): GRAM-G3-I passed (3G, 0 wrong): Level 3 grammar Lessons 41-45 (end marks and whole sentences; contractions with not; apostrophes; main and helping verbs; commas and quotation marks when people talk) meet every rule; 3G's three small notes on Lesson 45 fixed.
 - 2026-12-18 3L2: Level 3 grammar has Lessons 1-45 in 2.0; waits on Lessons 46-50 (next: complex sentences, because/when/if, commas in complex sentences, irregular verbs, have and do; plan in grammar-3L2-HANDOFF.md).
+- 2026-12-18 08:34 UTC, 3G: The Switch Yard batch 8: lines PL3, SN3, PS3, PP3, VB3, IR3 for grammar g3-22, 23, 26, 27, 29, 49; review SW-11 asked.
