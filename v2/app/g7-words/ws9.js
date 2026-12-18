@@ -16,13 +16,13 @@ groups: [
  { bin: 'describing words', tap: 'a describing word', tapSay: 'Tap the describing words.', words: ['effective', 'acceptable', 'exceptional', 'unaffected'] }
 ],
 SENT: {
- affect: 'Rain will ___ our trip.', affected: 'The cold ___ his voice.', accept: 'Please ___ this gift.', accepted: 'He ___ the job.',
- effect: 'The medicine had a good ___.', effects: 'We saw the ___ of the storm.', acceptance: 'He got a letter of ___.', exception: 'Everyone came, with one ___.',
- effective: 'Soap is ___ on dirt.', acceptable: 'Your work is ___.', exceptional: 'He is an ___ reader.', unaffected: 'Our street was ___ by the flood.',
+ affect: 'Rain will ___ our trip.', affected: 'The cold ___ his voice.', accept: 'Please ___ this gift.', accepted: 'He ___ the job and started Monday.',
+ effect: 'The medicine had a good ___.', effects: 'The storm had many bad ___.', acceptance: 'He got a letter of ___.', exception: 'Everyone came, with one ___.',
+ effective: 'Soap is ___ on dirt.', acceptable: 'Is it ___ to come late? No.', exceptional: 'His reading is the best in the class. It is ___.', unaffected: 'Our street stayed dry and ___.',
  except: 'Everyone came ___ Moshe.'
 },
 CLUE: { effect: 'the result of something', accept: 'to take what is given', exception: 'one that is left out', effective: 'it works well', exceptional: 'very special', unaffected: 'not changed at all' },
-RHY: [ ['fact', ['act', 'pact'], ['fat', 'effect']], ['kept', ['slept', 'swept'], ['kit', 'accept']], ['nation', ['station', 'vacation'], ['nature', 'exception']] ],
+RHY: [ ['fact', ['act', 'pact'], ['fat', 'effect']], ['kept', ['slept', 'swept'], ['kit', 'cap']], ['nation', ['station', 'vacation'], ['nature', 'exception']] ],
 warm: [ ['athletic', 'Moshe is fast and athletic.'], ['criminal', 'The police caught the criminal.'] ],
 review: [ ['memory', 'I have a good memory of that trip.'], ['popular', 'Soccer is a popular game.'] ],
 heart: [ ['except', 'Everyone came except Moshe.'] ],
