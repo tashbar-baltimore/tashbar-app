@@ -45,7 +45,6 @@
     if (op === 'which') return PLACE.slice();
     if (op === 'has') return [d[2], d[3], d[4]].map(String);
     if (op === 'cmp') return ['<', '>', '='];
-    if (op === 'near') return [String(d[1]), String(d[2])];
     if (op === 'hop') return hopChoices(it);
     if (op === 'stretch') return stretchChoices(d[0]);
     return [];
@@ -68,7 +67,8 @@
       return { html: '<span class="yd-eq"><b>' + n + '</b> = ' + ps.join(' + ') + '</span>', say: words(n) + ' is ' + ps.map(function (x) { return x === '{in}' ? 'what' : words(x); }).join(' plus ') + '?', tag: 'The missing part', long: true }; }
     if (op === 'join') { var js = [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }); return { html: '<span class="yd-eq">' + js.join(' + ') + ' = {in}</span>', say: 'Load ' + js.map(words).join(' plus ') + '.', tag: 'Squeeze it back: load it' }; }
     if (op === 'cmp') return { html: 'Which is bigger: <b>' + d[0] + '</b> or <b>' + d[1] + '</b>?{in}', say: 'Which load is bigger, ' + words(d[0]) + ' or ' + words(d[1]) + '? Or are they the same?', tag: 'Compare the loads' };
-    if (op === 'near') { var un = Number(d[2]) - Number(d[1]) === 100 ? 'hundred' : 'ten'; return { html: 'Round <b>' + d[0] + '</b> to the nearest ' + un + '. Which load is nearer?{in}', say: 'Round ' + words(d[0]) + ' to the nearest ' + un + '. Which load is nearer, ' + words(d[1]) + ' or ' + words(d[2]) + '?', tag: 'Round it', long: true }; }
+    if (op === 'near') { var un = Number(d[2]) - Number(d[1]) === 100 ? 'hundred' : 'ten', rp = un === 'ten' ? 'ones' : 'tens';   /* YARD-R: he builds the rounded number; the rule is on the card, so a halfway number has one answer */
+      return { html: 'Round <b>' + d[0] + '</b> to the nearest ' + un + '. <span class="yd-eq"><b>' + d[0] + '</b> → {in}</span><small class="yd-rule">' + (un === 'ten' ? 'Ones' : 'Tens') + ' digit 5 or more? Round up.</small>', say: 'Round ' + words(d[0]) + ' to the nearest ' + un + '. Look at the ' + rp + ' digit. 5 or more? Round up. Then load it.', tag: 'Round it', long: true }; }
     if (op === 'est') { var bb = Number(d[1]), eu = Number(d[2]) === 100 ? 'hundred' : 'ten'; return { html: 'Round each to the nearest <b>' + eu + '</b>. <span class="yd-eq"><b>' + d[0] + ' ' + (bb < 0 ? '−' : '+') + ' ' + Math.abs(bb) + '</b> ≈ {in}</span>', say: 'About how much is ' + words(d[0]) + (bb < 0 ? ' minus ' : ' plus ') + words(Math.abs(bb)) + '? Round each to the nearest ' + eu + '. Then load it.', tag: 'Estimate', long: true }; }
     if (op === 'order') return { html: 'Line up the loads, smallest first.{in}', say: 'Tap the loads from smallest to biggest.', tag: 'Line them up', long: true };
     if (op === 'jump') { var k = Number(d[1]); return { html: '<span class="yd-eq"><b>' + n + '</b> ' + (k > 0 ? '+' : '−') + ' ' + Math.abs(k) + ' = {in}</span>', say: words(n) + (k > 0 ? ' plus ' : ' minus ') + words(Math.abs(k)) + '?', tag: /^D/.test(it.lv) ? (k > 0 ? 'Add' : 'Take away') : Math.abs(k) + (k > 0 ? ' more' : ' less') }; }
@@ -86,7 +86,8 @@
     if (op === 'part') return 'The missing part is ' + a + '.';
     if (op === 'cmp') return d[0] + (a === '<' ? ' is less than ' : a === '>' ? ' is more than ' : ' is the same as ') + d[1] + '.';
     if (op === 'order') return 'Smallest first: ' + a + '.';
-    if (op === 'near') { var lo = Number(d[1]), hi = Number(d[2]), v = Number(d[0]); return v - lo === hi - v ? v + ' is halfway. Halfway rounds up: ' + a + '.' : v + ' is ' + (v - lo) + ' from ' + lo + ' and ' + (hi - v) + ' from ' + hi + ': ' + a + '.'; }
+    if (op === 'near') { var lo = Number(d[1]), hi = Number(d[2]), v = Number(d[0]), hu = hi - lo === 100, dg = hu ? Math.floor(v / 10) % 10 : v % 10;   /* YARD-R: the same rule as the card */
+      return v + ': the ' + (hu ? 'tens' : 'ones') + ' digit is ' + dg + '. Round ' + (dg >= 5 ? 'up' : 'down') + ': ' + a + '.'; }
     if (op === 'est') { var u2 = Number(d[2]), x = Number(d[0]), y = Math.abs(Number(d[1])), rx = Math.floor(x / u2) * u2 + (x % u2 >= u2 / 2 ? u2 : 0), ry = Math.floor(y / u2) * u2 + (y % u2 >= u2 / 2 ? u2 : 0);
       return x + ' is about ' + rx + '. ' + y + ' is about ' + ry + '. ' + rx + (Number(d[1]) < 0 ? '\u00a0−\u00a0' : '\u00a0+\u00a0') + ry + '\u00a0=\u00a0' + a + '.'; }   /* the equation never breaks */
     if (op === 'jump') return d[0] + (d[1] > 0 ? ' plus ' : ' minus ') + Math.abs(d[1]) + ' is ' + a + '.';
@@ -110,8 +111,8 @@
     hop: [['Find the digit that changed.', 'Its place says the piece: block, beam, slab.', 'Bigger? Put one on. Smaller? Take one off.'], '624 into 524: take off one slab. -100.']
   };
   var HOWR = {   /* The Quarry's rounding levels (est1, est2) */
-    near: [['Which two loads is it between?', 'Which one is closer? Tap it.', 'Halfway? Halfway rounds up.'], '47 is between 40 and 50. 50 is closer.'],
-    near100: [['Look at the tens digit.', '0 to 4: round down. 5 to 9: round up.', 'Tap that load.'], '262: the tens digit is 6. Round up: 300.'],
+    near: [['Look at the ones digit.', '0 to 4: round down. 5 to 9: round up.', 'Load that number.'], '47: the ones digit is 7. Round up: 50.'],
+    near100: [['Look at the tens digit.', '0 to 4: round down. 5 to 9: round up.', 'Load that number.'], '262: the tens digit is 6. Round up: 300.'],
     est: [['Round the first number.', 'Round the second number.', 'Add or take away. Load it.'], '312 + 489: 300 + 500 = 800.']
   };
   var HOWQ = {   /* The Quarry (to 9,999): the cube is a thousand */

@@ -9,6 +9,8 @@
    Every count choice (one, two, three) is right at least once in practice and once in the check (MISTAKES 47).
    Two-right test: every "punctuated right" pick has one right choice (the others miss a date comma, add a comma after the subject,
    or put one between two actions); every count is of date commas only; every weekday is the true weekday of its 2026 date.
+   Builds (MISTAKES 65): a build that starts with On keeps its capital On (low: false), so the date cannot move to the end;
+   every list build takes every order of its parts (LIST_ALT).
    Tiles: a comma is its own tile (PV.WTOK); the decoy is an extra comma tile.
    Who's right?: Yehuda (we), Avrumi (L2), Chaim (check).
    Builds on: Level 2, Lesson 13 (commas in a list and a date). Story: Shmuli's loose tooth (g1-tooth). Seat 3L. */
@@ -17,12 +19,19 @@ var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var PR = 'Which one is punctuated right?', HM = 'How many commas does it need?', TW = 'Tap each word a comma goes after.';
 var BC = 'Build it with commas.', BD = 'Build the date with commas.', ONLY = 'Build it. Use commas only if needed.', RT = 'Which one is right? Who\'s right?';
 var NC = ['Needs commas', 'No commas'];
-var SER = ['Shmuli bit the toast, gasped, and grinned.', 'Eli found the tooth, held it up, and cheered.', 'Abba checked the floor, the cup, and the jar.',
-  'I bit the toast, felt a pop, and gasped.', 'We checked the floor, the plate, and the cup.', 'Abba laughed, hugged me, and made new toast.',
-  'Hop hopped, sniffed, and hid.', 'Eli ate toast, drank milk, and laughed.'];
+var LISTS = [['Shmuli', ['bit the toast', 'gasped', 'grinned']], ['Eli', ['found the tooth', 'held it up', 'cheered']], ['Abba checked', ['the floor', 'the cup', 'the jar']],
+  ['I', ['bit the toast', 'felt a pop', 'gasped']], ['We checked', ['the floor', 'the plate', 'the cup']], ['Abba', ['laughed', 'hugged me', 'made new toast']],
+  ['Hop', ['hopped', 'sniffed', 'hid']], ['Eli', ['ate toast', 'drank milk', 'laughed']]];
+/* every list build takes every order of its three parts, with or without the comma before and (MISTAKES 65: list parts swap and stay right) */
+var ORDERS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+var LIST_ALT = LISTS.reduce(function (o, L) {
+  var say = function (x, ser) { return L[0] + ' ' + x[0] + ', ' + x[1] + (ser ? ', and ' : ' and ') + x[2] + '.'; };
+  var n = say(L[1], true); o[n] = [];
+  ORDERS.forEach(function (k) { var x = k.map(function (i) { return L[1][i]; }); [true, false].forEach(function (ser) { var t = say(x, ser); if (t !== n) o[n].push(t); }); });
+  return o; }, {});
 GRU({
   id: 'gr-g3-63', code: 'MECH.L03.15', shufPicks: true, game: { game: 'case', skill: 'MECH.L03.15' },
-  alt: SER.reduce(function (o, s) { o[s] = [s.replace(', and ', ' and ')]; return o; }, {}),
+  alt: LIST_ALT,
   skill: 'I can put commas in a list of actions and in a full date.',
   builds: 'Level 2, Lesson 13: commas in a list and a date',
   photos: [['/pics/g1-tooth-p2.webp', 'Shmuli bites a slice of toast with jam and a tiny white tooth sticks out of the bite while Eli watches'], ['/pics/g1-tooth-p5.webp', 'Shmuli crawls under the table, Abba lifts the tablecloth and Eli peers into a cup, all searching'], ['/pics/g1-tooth-p7.webp', 'Eli holds up the bitten toast and points at a tiny tooth stuck in the jam while Shmuli and Abba lean in']],
@@ -72,15 +81,15 @@ GRU({
   L3: [
     B('Eli found the tooth, held it up, and cheered.', BC, 'Three actions: <b>Eli found the tooth, held it up, and cheered.</b>', [','], { show: S('Eli found the tooth held it up and cheered.') }),
     B('Shmuli lost a tooth on Tuesday, March 3, 2026.', BD, 'After the weekday and before the year: <b>Tuesday, March 3, 2026</b>.', [','], { show: S('on Tuesday March 3 2026') }),
-    B('On March 3, 2026, the tooth fell out.', BD, 'Words after the year: <b>On March 3, 2026, the tooth fell out.</b>', [','], { show: S('On March 3 2026 the tooth fell out.') }),
+    B('On March 3, 2026, the tooth fell out.', BD, 'Words after the year: <b>On March 3, 2026, the tooth fell out.</b>', [','], { low: false, show: S('On March 3 2026 the tooth fell out.') }),
     B('Abba checked the floor, the cup, and the jar.', BC, 'Three places: <b>the floor, the cup, and the jar</b>.', [','], { show: S('Abba checked the floor the cup and the jar.') }),
     B('Hop sniffed the jam and hopped away.', ONLY, 'Only two actions: <b>no comma</b>.', [','], { show: S('Hop sniffed the jam and hopped away.') }),
-    B('On Monday, June 1, 2026, Eli lost a tooth.', BD, 'Weekday, day, year, then more words: <b>On Monday, June 1, 2026, Eli</b>.', [','], { show: S('On Monday June 1 2026 Eli lost a tooth.') })
+    B('On Monday, June 1, 2026, Eli lost a tooth.', BD, 'Weekday, day, year, then more words: <b>On Monday, June 1, 2026, Eli</b>.', [','], { low: false, show: S('On Monday June 1 2026 Eli lost a tooth.') })
   ],
   big: { label: 'Shmuli\'s tooth note', pic: '/pics/g1-tooth-p8.webp', alt: 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth while Eli and Abba laugh',
     lines: ['<b>Shmuli wrote about his tooth.</b>', 'Put the commas back where they go.'],
     steps: [
-      B('On Tuesday, March 3, 2026, my tooth came out.', 'Fix the first sentence.', 'Weekday, day, year, then more words: <b>On Tuesday, March 3, 2026, my</b>.', [','], { from: 'On Tuesday March 3 2026 my tooth came out.', to: 'On Tuesday, March 3, 2026, my tooth came out.' }),
+      B('On Tuesday, March 3, 2026, my tooth came out.', 'Fix the first sentence.', 'Weekday, day, year, then more words: <b>On Tuesday, March 3, 2026, my</b>.', [','], { low: false, from: 'On Tuesday March 3 2026 my tooth came out.', to: 'On Tuesday, March 3, 2026, my tooth came out.' }),
       B('I bit the toast, felt a pop, and gasped.', 'Fix the next one.', 'Three actions: <b>I bit the toast, felt a pop, and gasped.</b>', [','], { from: 'I bit the toast felt a pop and gasped.', to: 'I bit the toast, felt a pop, and gasped.' }),
       B('We checked the floor, the plate, and the cup.', 'Fix the next one.', 'Three places: <b>the floor, the plate, and the cup</b>.', [','], { from: 'We checked the floor the plate and the cup.', to: 'We checked the floor, the plate, and the cup.' }),
       B('Eli found it in the jam!', 'Does this one need a comma?', 'No list and no date: <b>no comma</b>.', [','], { from: 'Eli found it in the jam!', to: 'Eli found it in the jam!' }),
@@ -89,7 +98,7 @@ GRU({
   oops: { who: 'Dovid', say: 'Dovid wrote a date. What went wrong?', wrote: 'On May 9, 2026 Dovid lost a tooth.',
     opts: ['More words come after 2026: put a comma after it.', 'May needs a small letter.', 'A comma goes after May.'], right: 0,
     why: 'Words after the year: <b>On May 9, 2026, Dovid lost a tooth.</b>', pay: 'A comma!',
-    fix: B('On May 9, 2026, Dovid lost a tooth.', BD, 'Words after the year: <b>On May 9, 2026, Dovid lost a tooth.</b>', [','], { show: S('On May 9, 2026 Dovid lost a tooth.') }) },
+    fix: B('On May 9, 2026, Dovid lost a tooth.', BD, 'Words after the year: <b>On May 9, 2026, Dovid lost a tooth.</b>', [','], { low: false, show: S('On May 9, 2026 Dovid lost a tooth.') }) },
   mixed: [
     P('Which word is the adjective?', S('Shmuli has a tiny tooth.'), ['has', 'tiny', 'tooth'], 1, 'What kind of tooth? <b>Tiny</b>.'),
     P('Which word fits?', S('Eli ate ___ apple.'), ['a', 'an', 'two'], 1, 'Apple starts with a: <b>an</b> apple.'),
@@ -104,7 +113,7 @@ GRU({
     W(RT, S('Abba wrote the date: Monday June 1 2026'), ['Naftali', 'Monday June 1, 2026.'], ['Chaim', 'Monday, June 1, 2026.'], 1, 'After the weekday and before the year: <b>Monday, June 1, 2026</b>.', { c: ['Yehuda', 'Monday, June, 1, 2026.'] }),
     So('Sort them. Does it need commas?', NC, [['swept dusted and mopped', 0], ['swept and mopped', 1], ['Sunday May 3', 0], ['in May', 1], ['Friday May 8 2026', 0], ['on Friday', 1]], 'Three actions or a full date: <b>commas</b>. Two actions, a month or a day alone: <b>no commas</b>.'),
     P(HM, S('On Friday May 8 2026 Hop ate jam.'), ['one', 'two', 'three'], 2, 'After Friday, after 8 and after 2026: <b>three</b>.'),
-    B('On Sunday, May 3, 2026, Eli read a book.', BD, 'Weekday, day, year, then more words: <b>On Sunday, May 3, 2026, Eli</b>.', [','], { show: S('On Sunday May 3 2026 Eli read a book.') }),
+    B('On Sunday, May 3, 2026, Eli read a book.', BD, 'Weekday, day, year, then more words: <b>On Sunday, May 3, 2026, Eli</b>.', [','], { low: false, show: S('On Sunday May 3 2026 Eli read a book.') }),
     T('On June 2 2026 Shmuli grinned.', ['2', '2026'], TW, 'Between the day and the year, and after the year: <b>On June 2, 2026, Shmuli</b>.'),
     P(PR, '', ['Shmuli smiled and showed the gap.', 'Shmuli smiled, and showed the gap.', 'Shmuli, smiled and showed the gap.'], 0, 'Only two actions: <b>no comma</b>.'),
     B('Eli ate toast, drank milk, and laughed.', BC, 'Three actions: <b>Eli ate toast, drank milk, and laughed.</b>', [','], { show: S('Eli ate toast drank milk and laughed.') }),

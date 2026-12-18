@@ -29,8 +29,8 @@
     I7: [['Adding a negative is taking away.', 'Taking away a negative is adding. Use a number line.'], ['Example: \u22122 + 8. Start at \u22122, move 8 right: 6.', 'Example: 4 \u2212 (\u22123) = 4 + 3 = 7.']],
     I8: [['Multiply or divide the numbers.', 'Two negatives make a positive.'], ['Example: (\u22123) \u00d7 (\u22124) = 12.', 'Example: (\u221220) \u00f7 (\u22125) = 4.']],
     V7: [['Put the number in place of the letter.', '3n means 3 \u00d7 n. \u221a49 asks: what times itself is 49?'], ['Example: n = 2, so 4n + 1 = 4 \u00d7 2 + 1 = 9.', 'Example: \u221a9 = 3, because 3 \u00d7 3 = 9.']],
-    F7: [['Fraction times a whole number: divide by the bottom, times by the top.', 'Dividing by 1/4 asks: how many fourths fit? Times by 4.'], ['Example: 2/3 \u00d7 6. 6 \u00f7 3 = 2, then 2 \u00d7 2 = 4.', 'Example: 2 \u00f7 1/3 = 2 \u00d7 3 = 6.']],
-    RA: [['Adding a negative is taking away. Taking away a negative is adding.', 'Use a number line, with decimals and fractions too.'], ['Example: \u22121.5 + 4.5. Start at \u22121.5, move 4.5 right: 3.', 'Example: 3/5 \u2212 (\u22122/5) = 3/5 + 2/5 = 1.']],
+    F7: [['Fraction times a whole number: multiply the top, keep the bottom, then divide.', 'A mixed number becomes one fraction first.', 'Dividing by a fraction: flip it, then multiply.'], ['Example: 2/3 \u00d7 6 = 12/3 = 4.', 'Example: 1\u2153 \u00d7 3 = 4/3 \u00d7 3 = 12/3 = 4.', 'Example: 2 \u00f7 1/3 = 2 \u00d7 3/1 = 6.']],
+    RA: [['Different signs: take the smaller size from the bigger. Keep the sign of the bigger.', 'Taking away a negative is adding.'], ['Example: \u22121.5 + 4.5. Different signs: 4.5 \u2212 1.5 = 3. The 4.5 is bigger and plus: 3.', 'Example: 3/5 \u2212 (\u22122/5) = 3/5 + 2/5 = 1.']],
     RB: [['Multiply or divide the numbers.', 'Two negatives make a positive. Dividing by 1/2 is times 2.'], ['Example: (\u22120.5) \u00d7 (\u22128) = 4.', 'Example: (\u22123) \u00f7 (\u22121/2) = 3 \u00d7 2 = 6.']],
     S8: [['Times everything in the brackets.', 'Put like terms together: x with x, numbers with numbers.'], ['Example: 2(x + 5) = 2x + 10.', 'Example: 3x + 4x = 7x.']],
     E8: [['Undo the plus or minus first, on both sides.', 'Then undo the times or divide.'], ['Example: 2x + 1 = 9. Take 1: 2x = 8. Divide by 2: x = 4.', 'Example: x \u00f7 2 + 1 = 6. Take 1: x \u00f7 2 = 5. Times 2: x = 10.']],
@@ -110,7 +110,9 @@
     FP: { k: 0, ex: [[36, 4, 'Example: 36 = 4 × ?. Count by 4s to 36: 9 jumps. 4 and 9 are a factor pair.'], [30, 5, 'Example: 30 = 5 × ?. Count by 5s to 30: 6 jumps.'], [100, 20, 'Example: 100 = 20 × ?. Count by 20s to 100: 5 jumps.']] },
     D9: { k: 9, ex: [[36, 9, 'Example: 36 ÷ 9. 9 × 4 is 36. That is 4.'], [63, 9, 'Example: 63 ÷ 9. 9 × 7 is 63. That is 7.']] } };
   function howTo(it) { if (it.op === 'ex') { var X = (EXS[it.lv] || [[], []])[1], card = String(it.t).split(' = ')[0];
-      return { steps: steps(it), example: X.filter(function (e) { return e.indexOf(card) < 0; })[0] || '' }; }
+      var kind = function (t) { return (t.indexOf('\u00f7') >= 0 ? 1 : 0) + (/\d[\u00bc-\u00be\u2150-\u215e]/.test(t) ? 2 : 0); },   /* the example of the same kind (divide, mixed number) first */
+        ok = X.filter(function (e) { return e.indexOf(card) < 0; }), same = ok.filter(function (e) { return kind(e) === kind(card); });
+      return { steps: steps(it), example: same[0] || ok[0] || '' }; }
     var own = EXL[it.lv === 'C1' ? 'C1' + (it.op === '-' ? '-' : '+') : it.lv];
     if (own) { var o = own.ex.filter(function (x) { return [x[0], x[1]].every(function (n) { return n === own.k || (n !== it.a && n !== it.b); }); })[0];
       if (o) return { steps: steps(it), example: o[2] }; }

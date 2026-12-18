@@ -19,10 +19,13 @@ var WW = 'Which word fits?', TC = 'Tap every adjective that compares.', FB = 'Fi
 var BINS = ['-er: two things', '-est: three or more'];
 GRU({
   id: 'gr-g3-64', code: 'GRAM.L03.49', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.49' },
-  alt: {},
+  alt: {   /* two nouns around than swap and stay right (MISTAKES 65) */
+    'Eli is faster than Shmuli.': ['Shmuli is faster than Eli.'], 'Eli is taller than Avi.': ['Avi is taller than Eli.'],
+    'The rope is longer than the post.': ['The post is longer than the rope.'], 'The bell is louder than the drum.': ['The drum is louder than the bell.'],
+    'The bell was louder than a drum.': ['A drum was louder than the bell.'] },
   skill: 'I can compare with -er and -est.',
   builds: 'Level 3, Lesson 61: adjectives',
-  photos: [['/pics/g1-ding-p1.webp', 'Zeidy smiles as he hangs a big brass bell on a wooden frame while Shmuli and Eli clap'], ['/pics/g1-ding-p5.webp', 'Shmuli and Eli run and run toward the swinging bell with their tongues out'], ['/pics/g1-ding-p7.webp', 'Eli points and laughs as Pita pulls the bell rope with his teeth, making the bell ring']],
+  photos: [['/pics/g1-ding-p1.webp', 'Zeidy smiles as he hangs a big brass bell on a wooden frame while Shmuli and Eli clap'], ['/pics/g1-ding-p5.webp', 'Shmuli and Eli run and run toward the swinging bell with their tongues out'], ['/pics/g1-ding-p7.webp', 'Eli points and laughs as Pita pulls the bell rope with her teeth, making the bell ring']],
   hook: { label: 'Zeidy\'s bell', title: 'Fast, <em>faster</em>, <em>fastest</em>',
     pic: '/pics/g1-ding-p2.webp', alt: 'Shmuli and Eli race happily toward the swinging bell on its post while Hop peeks out of a barrel',
     pair: [{ text: 'Eli is fast.' }, { text: 'Eli is <b>faster</b> than Shmuli.' }], point: 'Faster compares two boys.',

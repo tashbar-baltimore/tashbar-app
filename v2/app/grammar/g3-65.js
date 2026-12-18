@@ -18,7 +18,10 @@ var RT = 'Which word fits? Who\'s right?', RS = 'Which one is spelled right? Who
 var BINS = ['double the last letter', 'ends in e', 'y to i'];
 GRU({
   id: 'gr-g3-65', code: 'GRAM.L03.50', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.50' },
-  alt: {},
+  alt: {   /* two nouns around than swap and stay right (MISTAKES 65) */
+    'This loaf is bigger than that one.': ['That one is bigger than this loaf.'], 'The mat is wetter than the floor.': ['The floor is wetter than the mat.'],
+    'My roll is bigger than yours.': ['Yours is bigger than my roll.'], 'Abba is busier than Shmuli.': ['Shmuli is busier than Abba.'],
+    'The oven is hotter than the room.': ['The room is hotter than the oven.'] },
   skill: 'I can spell words that compare.',
   builds: 'Level 3, Lesson 64: adjectives that compare',
   photos: [['/pics/g1-hop-p2.webp', 'Shmuli laughs while Hop the bunny bounces in three joyful hops across the bakery floor'], ['/pics/g1-hop-p4.webp', 'Shmuli peeks into a big paper bag of flour while Abba searches his coat pocket'], ['/pics/g1-hop-p6.webp', 'Shmuli lifts the cover of a pan of golden rolls while Abba\'s hat jumps off his head']],

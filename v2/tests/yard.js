@@ -23,7 +23,7 @@ module.exports = async function (browser) {
       if (B.judge(l.id, i, a + '1').ok) bad.push(l.id + '#' + i + ' a wrong load is judged right');
       if ('right' in it || 'key' in it) bad.push(l.id + '#' + i + ' the page item holds its key');
       const sh = H.show(it), h = H.howTo(it); if (!sh || !sh.html || !sh.say || !H.why(it, a) || !H.missSay(it, a) || !h.steps.length) bad.push(l.id + '#' + i + ' help');
-      if (/which|has|stretch|cmp|hop|near/.test(it.op)) { const ch = H.choices(it).map(String); if (ch.indexOf(String(a)) < 0) bad.push(l.id + '#' + i + ' the key is not among the choices'); }
+      if (/which|has|stretch|cmp|hop/.test(it.op)) { const ch = H.choices(it).map(String); if (ch.indexOf(String(a)) < 0) bad.push(l.id + '#' + i + ' the key is not among the choices'); }
     }
   });
   if (bad.length) out.fails.push('Yard bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Yard bank: ' + want.split(' ').length + ' levels in order, ' + n + ' items checked, keys, judge, help and choices right');
@@ -55,7 +55,7 @@ module.exports = async function (browser) {
         const seq0 = await pg.evaluate(() => window.__yard.state().seq);
         await pg.evaluate(v => window.__yard.send(v), v);
         if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 });
-          const load = /build|est|place|join|jump|part|hop/.test(s.cur.op), txt = (await pg.textContent('#why')).replace('Got it', '').trim();
+          const load = /build|est|near|place|join|jump|part|hop/.test(s.cur.op), txt = (await pg.textContent('#why')).replace('Got it', '').trim();
           if (load) { await pg.waitForTimeout(3500); const fx = await pg.evaluate(() => window.__yard.W.missFx());
             if (fx.ghosts && !fx.marks) out.fails.push('Yard ' + tag + ': missing pieces (' + s.cur.lv + ') have no bright +n marker over them (YARD-R15)');
             if (!(fx.ghosts + fx.extras)) out.fails.push('Yard ' + tag + ': a wrong load (' + s.cur.lv + ') shows no ghost and no extra piece');
@@ -108,11 +108,10 @@ module.exports = async function (browser) {
         else if (it.op === 'stretch') { const g = String(it.d[0]).padStart(3, '0').split('').map(Number);   /* he writes what each pile is worth */
           for (let j = it.d[0] < 100 ? 1 : 0; j < 3; j++) { await pg.click('.yd-pile[data-i="' + j + '"]'); for (const c of String(g[j] * [100, 10, 1][j])) await pg.click('.yd-key[data-k="' + c + '"]'); } }
         else if (it.op === 'cmp') { if (it.d[0] === it.d[1]) await pg.click('#same'); else await pg.keyboard.press(it.d[0] > it.d[1] ? '1' : '2'); }   /* the bigger wagon */
-        else if (it.op === 'near') await pg.keyboard.press(String(B.judge(it.lv, it.i, '').right) === String(it.d[1]) ? '1' : '2');   /* the nearer wagon */
-        else if (it.op === 'est') { const g = String(B.judge(it.lv, it.i, '').right).padStart(3, '0').split('').map(Number);   /* he builds the estimate */
+        else if (it.op === 'est' || it.op === 'near') { const g = String(B.judge(it.lv, it.i, '').right).padStart(3, '0').split('').map(Number);   /* he builds the estimate (R3) or the rounded number (R1, R2) */
           for (let j = 0; j < 3; j++) for (let c = 0; c < g[j]; c++) await pg.click('.yd-pm[data-k="' + ['h', 't', 'o'][j] + '"][data-d="1"]'); }
         if (await pg.evaluate(() => { const t = document.querySelector('#trade'); return !!(t && !t.hidden && /ten|one/i.test(t.textContent)); })) trades++;
-        if (it.op !== 'cmp' && it.op !== 'near') await pg.click('#send');
+        if (it.op !== 'cmp') await pg.click('#send');
         await pg.waitForFunction(q => !!document.querySelector('#gotit') || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
         if (await pg.$('#gotit')) { out.fails.push('Yard taps ' + lv + ': loading ' + it.d.join(' ') + ' with the buttons was judged wrong'); break; }
         ok++;
