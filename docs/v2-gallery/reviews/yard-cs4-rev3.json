@@ -1,0 +1,19 @@
+{
+ "id": "YARD-CS4",
+ "batch": "YARD-CS4 (The Builders' Yard, The Quarry: kind 'div', levels V1 rem3, V2 div5a, V3 div5b)",
+ "reviewer": "independent (built none of the Yard): session_01NmKrTjYpvzhGPYFLkqUd61, seat REV3",
+ "date": "2026-12-18",
+ "kind": "game step",
+ "version": "893c1d64b",
+ "verdict": "Pass",
+ "scores": {"look": 4, "correctness": 5, "excitement": 4, "fun": 4, "feel": 4},
+ "wrong": [],
+ "checked": "Read bank.js V1-V3: every answer is worked from the card's own two numbers (floor and remainder), the left over is always under the divisor, so each card has one right slip pair. V1 k 3-6 wagons, each 3-9, 1 to k-1 left (rem3); V2 div5a's trio plus tens and hundreds with 0 left; V3 2-digit answers, 3-digit with a left over, a 0 in the answer (618 ÷ 3 = 206), 4-digit numbers. Miss lines read for V1 (k × q, left over), V2 (take away) and V3 (check by multiplying back), never 'R 0' in words. yard-screen-check.js: 6,388 keys, 0 bad. YARD_ONLY=taps:V1,V2,V3 yard.js: all ok, 0 fail (bank 51 levels, 6,661 items). Built fresh; ?lv=V1 and ?lv=V3 at 1366 and 390: 0 page errors; slips 'Each wagon' / 'Answer' R 'Left over' with the keypad.",
+ "flaws": [
+  "Small: V1 says 'Share 32 blocks on 6 wagons' but the yard shows one wagon holding the 32; the six wagons are only in words.",
+  "Small: at 390 on V3 the wagon's number (591) sits behind the keypad panel; the card above still shows it.",
+  "Small: a V2 miss with 0 left reads '350 − 350 = 0 left. 70, 0 left over.': the left over is said twice."
+ ],
+ "change": ["Show the six wagons (or say 'into 6 equal loads') in V1.", "Lift the V3 load (or its number) above the keypad at 390.", "Say the 0 left over once in V2's miss line."],
+ "ship_rule": "0 wrong answers, no score below 3: passes."
+}
