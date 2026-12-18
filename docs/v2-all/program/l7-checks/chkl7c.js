@@ -67,10 +67,10 @@ function checkItem(it) {
     return key(want); }
   if ((m = show.match(/r = (\d+) cm\. Volume = ([\d.]+) cubic cm\.$/))) return key(Math.round(m[2] / (3.14 * m[1] * m[1]) * 1000) / 1000);
   if ((m = show.match(/The water tower is a cylinder\. r = (\d+) m\. It is (\d+) m tall\.$/))) return key(Math.round(3.14 * m[1] * m[1] * m[2] * 1000) / 1000);
-  if ((m = show.match(/^(The water tower|The horse trough|The rain barrel|The round tank|The ice chest): (.+)\. Find (the volume|h, how tall)\./))) {
+  if ((m = show.match(/^(The water tower|The horse trough|The rain barrel|The round tank|The water tank): (.+)\. Find (the volume|h, how tall)\./))) {
     const F = { 'The water tower': [/r = (\d+) m, h = (\d+) m/, a => 3.14 * a[1] * a[1] * a[2]], 'The horse trough': [/b = (\d+) feet, height = (\d+) feet, length = (\d+) feet/, a => a[1] * a[2] / 2 * a[3]],
       'The rain barrel': [/d = (\d+) feet, h = (\d+) feet/, a => 3.14 * (a[1] / 2) * (a[1] / 2) * a[2]], 'The round tank': [/r = (\d+) cm, volume = (\d+) cubic cm/, a => a[2] / (3.14 * a[1] * a[1])],
-      'The ice chest': [/(\d+) m by (\d+) m, (\d+) m tall/, a => a[1] * a[2] * a[3]] }[m[1]];
+      'The water tank': [/(\d+) m by (\d+) m, (\d+) m tall/, a => a[1] * a[2] * a[3]] }[m[1]];
     const a = m[2].match(F[0]); if (!a) return fail(it, 'holder not read');
     const want = Math.round(F[1](a) * 1000) / 1000;
     if (it.kind === 'pick') return one(it, it.opts.map(o => near(calc(o), want)), 'holder pick');
@@ -94,7 +94,7 @@ function checkItem(it) {
   if ((m = show.match(/(.+) = \?$/))) { const v = calc(m[1].replace(/^.*: /, '').replace(/^r = \d+ /, '')); if (isNaN(v)) return fail(it, 'sum not read'); return key(v); }
   hand[it.kind + ': ' + say.slice(0, 50) + ' | ' + show.slice(0, 60)] = 1;
 }
-const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g7-math/circ8'];
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g7-math/circ8', 'g7-math/geo8'];
 PAGES.forEach(pg => { PG = pg;
   for (let r = 0; r < N; r++) {
     const cap = load();

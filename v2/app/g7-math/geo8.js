@@ -130,7 +130,7 @@
     ['The horse trough', 'a triangle prism: b = 4 feet, height = 2 feet, length = 10 feet', 'feet', 'the volume', '4 × 2 ÷ 2 × 10', ['4 × 2 × 10', '4 × 2 ÷ 2']],
     ['The rain barrel', 'd = 6 feet, h = 4 feet', 'feet', 'the volume', '3.14 × 3 × 3 × 4', ['3.14 × 6 × 6 × 4', '3.14 × 6 × 4']],
     ['The round tank', 'r = 10 cm, volume = 1570 cubic cm', 'cm', 'h, how tall', '1570 ÷ 314', ['1570 × 314', '1570 − 314']],
-    ['The ice chest', 'a box: 5 m by 4 m, 3 m tall', 'm', 'the volume', '5 × 4 × 3', ['5 + 4 + 3', '5 × 4 × 3 ÷ 2']]
+    ['The water tank', 'a box: 5 m by 4 m, 3 m tall', 'm', 'the volume', '5 × 4 × 3', ['5 + 4 + 3', '5 × 4 × 3 ÷ 2']]
   ], bi = 0, bst = 0;
   var val = function (e) { var m = e.split(' '), v = +m[0]; for (var k = 1; k < m.length; k += 2) { var x = +m[k + 1]; v = m[k] === '×' ? v * x : m[k] === '÷' ? v / x : m[k] === '+' ? v + x : v - x; } return Math.round(v * 1000) / 1000; };
   var WHY = ['The base: 3.14 × 5 × 5. Then × 12', 'A triangle base: ÷ 2. Then × the length', 'r = 6 ÷ 2 = 3. The base: 3.14 × 3 × 3. Then × 4', 'The base: 3.14 × 10 × 10 = 314. h = volume ÷ base', 'A box: length × width × height'];
@@ -143,7 +143,7 @@
       'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: o[3] + ': ' + o[4] + ' = ' + N(v) + ' ' + un }); bi++; bst = 0; if (bi < BIG.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'What went wrong here?', show: PRISM('b = 4', 3, 'L = 10') + G4.oopsShow(PIC.dovid, 'Dovid', 'Volume = 4 × 3 × 10 = 120 ?'),
+    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'What went wrong here?', show: PRISM('b = 4', 3, 'L = 10') + G4.oopsShow(PIC.avrumi, 'Avrumi', 'Volume = 4 × 3 × 10 = 120 ?'),
       opts: ['The base is a triangle. He forgot ÷ 2.', 'He should add: 4 + 3 + 10.', 'He should use 3.14.'], right: 0, n: 'forgot ÷ 2',
       why: 'A triangle is half of a rectangle: 4 × 3 ÷ 2 = 6. Then × 10.', pay: 'Half!' }), 'learn', function () {
       PV.ask(sc, { kind: 'pad', n: 60, max: 3, say: 'Fix it. What is the volume?', show: PRISM('b = 4', 3, 'L = 10'), short: 'fix', why: '4 × 3 ÷ 2 = 6. 6 × 10 = <b>60</b> cubic cm.' }, 'learn', PV.go);
@@ -160,5 +160,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Volume: the <em>base</em> × the height.', pic: PIC.scene, alt: PIC.alt, title: 'Your water holders', home: 'Find a can at home. Measure across and up. Work out its volume.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g7-geo8', skill: 'I can find the volume of a prism and a cylinder.', builds: 'Circles: around and area', grower: { label: 'Water holders', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g7-geo8', skill: 'I can find the volume of a prism and a cylinder.', builds: 'Level 7: circles, around and area', grower: { label: 'Water holders', slots: 40 }, screens: S }); });
 })();
