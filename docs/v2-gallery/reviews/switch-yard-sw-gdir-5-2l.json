@@ -1,0 +1,35 @@
+{
+ "batch": "SW-GDIR-5 (The Switch Yard after SW-GDIR-4: cuts on the track, one-line miss, nearer fog, bar count, HH2 how-to)",
+ "reviewer": "independent (built none of the games): session_01AAtYynZaEqMQ8RYGLZUZz5, seat 2L as REV",
+ "date": "2026-12-18",
+ "kind": "GDIR re-score (skill, movement, mistakes, new)",
+ "how": "Built 2.0 and played as a boy with real taps, scale 1: S2 (fog, statement/question cut of 4) at 390x844 with a miss on the first car, 7 cars; S4 (rain, naming/telling cut of 5) at 1366x768 with a miss, 6 cars; looked at the intro, each car, the miss card and the car after it. Every car shown checked against its key and the other lever (two-right test): 'Why is the cat under the bed', 'Is Eli at home' Question; 'Zeidy has a red car', 'The boys will come soon', 'I know where the box is', 'We can go to the park' Statement; 'smiled', 'swept the floor', 'helped Zeidy', 'read the book to Avi' Telling part; 'the little chick', 'Zeidy' Naming part: 0 second right answers. No page errors. node v2/tests/switch-yard.js (all parts): 23 OK, 0 FAIL (bank 53 lines, 1,256 cars: keys, levers, judge and reasons right; 20 lines at 390 with a miss; G6 random taps at CPU 4x).",
+ "result": "Pass for this step: notes 1, 2, 3, 5 and 6 of SW-GDIR-4 are fixed in play. Note 4 (the 3-picture opening) still waits on art order GAME-E3-5. Asked ingredients now 4 (skill, movement, mistakes, new).",
+ "wrong_answers": 0,
+ "scores": {
+  "story": 3,
+  "suspense": 3,
+  "movement": 4,
+  "graphics": 3,
+  "feel": 3,
+  "mistakes": 4,
+  "new": 4,
+  "progress": 4,
+  "sound": 4,
+  "skill": 4
+ },
+ "notes": [
+  "1 fixed (movement 3 -> 4, skill 3 -> 4): the list card is gone; a cut rolls up car by car ('Car 1 of 4. Get all 4 right!'), the boy pulls the lever for each, and the levers on the track are the answer buttons. The missed car came back inside the next cut (S2: 'Why is the cat under the bed' again as car 3).",
+  "2 fixed (mistakes 3 -> 4): a miss in a cut shows the short single-car card: 'It asks something. It ends with a question mark: Why is the cat under the bed? It goes to Question.' plus How to do it, and Next car. (Small: the first sentence could drop the repeated car text to stay one line on a phone.)",
+  "3 fixed (new 4): fog now greys the far trains and platforms at 390 while the switch and near car stay sharp; rain at 1366 is clear (streaks, darker light).",
+  "5 fixed at 1366: the bar reads 'Cars on the trains 0 of 15' from the intro. At 390 the bar shows the pills only, no number (small).",
+  "6 fixed: HH2 How to do it reads 'One person or thing, like Abba: has. More than one, or I or you: have.'",
+  "New, small (feel): on a phone (390x844) the line's intro card is taller than the screen: the Twist line is cut at the bottom and 'Start the line' sits below the fold, so he must scroll to start. Trim the card on phones (the Example can go behind a tap, or the steps shorter) so the gold button shows.",
+  "4 open (story 3): the 3-picture opening waits on GAME-E3-5; take it when it lands."
+ ],
+ "top3_for_builder": [
+  "Phone intro: make 'Start the line' show without scrolling (new note).",
+  "The 3-picture opening when GAME-E3-5 lands (story).",
+  "Small: the count on the bar at 390; the miss line one sentence on a phone."
+ ]
+}
