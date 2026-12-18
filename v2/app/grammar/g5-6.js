@@ -112,10 +112,11 @@ GRU({
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>The trunk was locked, or Zeidy had the key.</b>',
     opts: ['Or should be but. It goes the other way.', 'It needs no comma.', 'Nothing. It is right.'], right: 0,
-    why: 'Locked, and still Zeidy had the key: that goes the other way. Use <b>but</b>.', pay: 'Right!',
+    why: 'Locked, and still Zeidy had the key: that goes the other way. Use <b>but</b>.', pay: 'Joined!',
     fix: B('The trunk was locked, but Zeidy had the key.', 'Fix it. Build it.', 'The other way: <b>but</b>.', ['or']) },
   mixed: [
-    P('What is compound here?', '<b>Yehuda lifted the lid and gasped.</b>', ['the subject', 'the predicate', 'nothing'], 1, 'One subject, two verbs: a compound <b>predicate</b>.'),
+    P('What is compound here?', '<b>Yehuda lifted the heavy lid.</b>', ['the subject', 'the predicate', 'nothing'], 2, 'One subject, one verb: <b>nothing</b> is compound.'),
+    P('What is compound here?', '<b>Avrumi found the map and smiled.</b>', ['the subject', 'the predicate', 'nothing'], 1, 'One subject, two verbs: a compound <b>predicate</b>.'),
     P('Who is the subject?', '<b>Hold the lamp up high.</b>', ['the lamp', 'you (not said)', 'high'], 1, 'Who must hold it? <b>You</b>. It is a command.'),
     P(JW, '<b>The stairs were steep, ___ Zeidy climbed them fast.</b> (the other way)', JWO, 1, 'Steep, and still fast: <b>but</b>.'),
     P('Which one is a whole sentence?', '', ['Because the attic was cold.', 'The attic was cold.', 'In the cold attic.'], 1, 'It has a subject and a predicate, and it is whole: <b>The attic was cold.</b>')

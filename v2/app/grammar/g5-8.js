@@ -24,12 +24,16 @@ var JW = 'Which joining word fits the meaning?', JWO = ['and', 'but', 'or'];
 var sp = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g5-8', code: 'MECH.L05.02', shufPicks: true,
-  skill: 'I can put a comma before and, but or or when it joins two sentences.',
+  skill: 'I can put the comma in a compound sentence.',
   builds: 'Level 5, Lesson 6: compound sentences',
   game: { game: 'case', skill: 'MECH.L05.02' },
   alt: { 'Yehuda and Avrumi carried the trunk.': ['Avrumi and Yehuda carried the trunk.'],
     'Yehuda and Avrumi closed the lid.': ['Avrumi and Yehuda closed the lid.'],
-    'Binyamin and Yehuda carried the box down.': ['Yehuda and Binyamin carried the box down.'] },
+    'Binyamin and Yehuda carried the box down.': ['Yehuda and Binyamin carried the box down.'],
+    'The key was gold, and the box was silver.': ['The box was silver, and the key was gold.'],
+    'The key was under the box, and the box was in the trunk.': ['The box was in the trunk, and the key was under the box.'],
+    'The trunk was old, but the lock still worked.': ['The lock still worked, but the trunk was old.'],
+    'The map was old, but the ink was bright.': ['The ink was bright, but the map was old.'] },
   photos: [['/pics/core-c45-b4-ch5-box.webp', 'After Havdalah, Zeidy gives back the box'], ['/pics/core-c45-b4-ch6-tape.webp', 'Taping the key back under the box in the attic'], ['/pics/core-c45-b4-cover.webp', 'The Map in Zeidy\'s Attic']],
   hook: { label: 'One small mark', title: 'Where does the comma go?',
     pic: '/pics/core-c45-b4-ch5-box.webp', alt: 'After Havdalah, Zeidy gives back the box',
@@ -37,7 +41,7 @@ GRU({
     lines: ['Zeidy opened the old box and the boys leaned in.', 'Zeidy opened the old box<b>,</b> and the boys leaned in.'] },
   hookb: P(PR, '', ['Zeidy opened the box, and the boys leaned in.', 'Zeidy opened the box and, the boys leaned in.', 'Zeidy, opened the box and the boys leaned in.'], 0, 'The comma goes right before <b>and</b>: <b>box, and</b>.', { pay: 'Right spot!' }),
   warm: [
-    P(RO, '<b>The box was locked we found the key.</b>', ROO, 0, 'Two whole sentences with no stop: a <b>run-on</b>.'),
+    P(RO, '<b>We found the key under the box.</b>', ROO, 1, 'One subject, one predicate, a whole thought: <b>one whole sentence</b>.'),
     P(JW, '<b>The key was small, ___ it was very old.</b> (one more thing)', JWO, 0, 'One more thing: <b>and</b>.')
   ],
   teach: [
@@ -93,21 +97,23 @@ GRU({
     P(CQ, '<b>We looked in the trunk but the map was gone.</b>', CQO, 0, 'Both sides are whole: a comma before <b>but</b>.')
   ],
   big: { label: 'Punctuate the attic note', pic: '/pics/core-c45-b4-ch6-tape.webp', alt: 'Taping the key back under the box in the attic',
-    lines: ['<b>Zeidy\'s note in the attic:</b>', 'The key was under the box and the box was in the trunk. Nosson found the key and taped it back. The trunk was old but the lock still worked. Yehuda and Avrumi closed the lid.'],
+    lines: ['<b>Zeidy\'s note in the attic:</b>', 'The key was under the box and the box was in the trunk. Nosson found the key, and taped it back. The trunk was old but the lock still worked. Yehuda, and Avrumi closed the lid.'],
     steps: [
       F('Tap the 2 lines that need a comma.', ['The key was under the box and the box was in the trunk.', 'Nosson found the key and taped it back.', 'The trunk was old but the lock still worked.', 'Yehuda and Avrumi closed the lid.'], ['The key was under the box and the box was in the trunk.', 'The trunk was old but the lock still worked.'], 'Two whole sentences each: <b>box, and</b> and <b>old, but</b>.', { pay: 'Found them!' }),
       B('The key was under the box, and the box was in the trunk.', 'Put the comma where it goes.', 'Both sides are whole: <b>box, and</b>.', [','], { from: 'The key was under the box and the box was in the trunk.', to: 'The key was under the box, and the box was in the trunk.' }),
       B('The trunk was old, but the lock still worked.', 'Put the comma where it goes.', 'Both sides are whole: <b>old, but</b>.', [','], { from: 'The trunk was old but the lock still worked.', to: 'The trunk was old, but the lock still worked.' }),
-      B('Nosson found the key and taped it back.', 'Use a comma only if needed.', 'One subject, two verbs: <b>no comma</b>.', [','], { from: 'Nosson found the key and taped it back.', to: 'Nosson found the key and taped it back.' }),
-      B('Yehuda and Avrumi closed the lid.', 'Use a comma only if needed.', 'Two subjects, one verb: <b>no comma</b>.', [','], { from: 'Yehuda and Avrumi closed the lid.', to: 'Yehuda and Avrumi closed the lid.' })
+      B('Nosson found the key and taped it back.', 'Use a comma only if needed.', 'One subject, two verbs: <b>no comma</b>.', [','], { from: 'Nosson found the key, and taped it back.', to: 'Nosson found the key and taped it back.' }),
+      B('Yehuda and Avrumi closed the lid.', 'Use a comma only if needed.', 'Two subjects, one verb: <b>no comma</b>.', [','], { from: 'Yehuda, and Avrumi closed the lid.', to: 'Yehuda and Avrumi closed the lid.' })
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>Avrumi locked the trunk, and hid the key.</b>',
     opts: ['Take out the comma. One subject, two verbs.', 'Add another comma after key.', 'Nothing. It is right.'], right: 0,
-    why: 'Only Avrumi does both: one subject, two verbs. <b>No comma</b>.', pay: 'Right!',
+    why: 'Only Avrumi does both: one subject, two verbs. <b>No comma</b>.', pay: 'No comma!',
     fix: B('Avrumi locked the trunk and hid the key.', 'Fix it. Build it.', 'One subject, two verbs: <b>no comma</b>.', [',']) },
   mixed: [
     P(RO, '<b>The lid was stuck we pulled hard.</b>', ROO, 0, 'Two whole sentences with no stop: a <b>run-on</b>.'),
+    P(RO, '<b>Under the heavy lid.</b>', ROO, 2, 'No subject and no verb: a <b>fragment</b>.'),
     P(JW, '<b>Should we tell Zeidy, ___ should we keep it a surprise?</b> (a choice)', JWO, 2, 'One or the other: <b>or</b>.'),
+    P(JW, '<b>The key was small, ___ it opened the big trunk.</b> (the other way)', JWO, 1, 'Small, and still it opened a big trunk: <b>but</b>.'),
     P(CQ, '<b>The stairs creaked and the boys froze.</b>', CQO, 0, 'Both sides are whole: a comma before <b>and</b>.'),
     P('What is compound here?', '<b>Nosson read the note and smiled.</b>', ['the subject', 'the predicate', 'nothing'], 1, 'One subject, two verbs: a compound <b>predicate</b>.')
   ],
