@@ -144,10 +144,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 - REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
 ### SHIP (the branch, the pre-live link, the one pull request)
-- Done: pre-live saves to kriyah-test; it rebuilds by itself after every push (kriyah-prelive-kick; runs green 12-18). 05:55 UTC
-  (session_01WBvMX1): HoS note `docs/kriah/HOS-PREVIEW-NOTE.html` lists his 12-18 changes 1-13 done and links straight to the pre-live
-  link. Branch green locally: check-items, spell, reader2, onedoor, voice, spine, SIM_SWEEP sim, play-system/start/path.
-- Local screen tests need the pictures first: `node kriah-site/tools/site-art.js` (CI does it; without it play-path "door pictures" FAILs).
+- Done 05:55 UTC 12-18: HoS note lists his 12-18 changes 1-13 and links straight to the pre-live link; branch green locally (checks,
+  sim, play-system/start/path). Local screen tests need `node kriah-site/tools/site-art.js` first (else play-path's pictures FAIL).
 - Next: when HOS-1218-14/-15 show "What he sees now", add them to the note; ask the HoS (one line) to play the link again;
   merge origin/main every few hours. When he says yes: the one pull request from `docs/kriah/SHIP-PR-DRAFT.md`; play live at both sizes.
-- Waits on: the HoS's look. The pre-live host is not allowed in cloud sessions by default (ask with the environment tool).
+- Waits on: the HoS's look.
