@@ -1527,6 +1527,28 @@ var SW_NEW = {
     ["Tomorrow the boys will _ a snowman.", "build", "After will, the plain verb: will build.", "builds"],
     ["Next week Shmuli will _ to Zeidy.", "walk", "After will, the plain verb: will walk.", "walked"]
   ],
+  CB3: [   /* GRAM.L03.19 combining sentences (grammar/g3-25): same action, two doers: join the doers with and; same doer and action, two things: join the things with and; all different: a comma and and. Past tense only, so the verb never changes; no pronouns; no same-verb pairs with two different doers and things. */
+    ["Shmuli made a snowman. Eli made a snowman.", "Two doers", "Join the doers: Shmuli and Eli made a snowman."],
+    ["Abba shoveled the path. Dov shoveled the path.", "Two doers", "Join the doers: Abba and Dov shoveled the path."],
+    ["Eli pushed the sled. Shmuli pushed the sled.", "Two doers", "Join the doers: Eli and Shmuli pushed the sled."],
+    ["Zeidy watched the boys. Abba watched the boys.", "Two doers", "Join the doers: Zeidy and Abba watched the boys."],
+    ["Dov drank cocoa. Eli drank cocoa.", "Two doers", "Join the doers: Dov and Eli drank cocoa."],
+    ["Shmuli carried the shovel. Dov carried the shovel.", "Two doers", "Join the doers: Shmuli and Dov carried the shovel."],
+    ["Eli built the fort. Avi built the fort.", "Two doers", "Join the doers: Eli and Avi built the fort."],
+    ["Eli wore a hat. Eli wore a scarf.", "Two things", "Join the things: Eli wore a hat and a scarf."],
+    ["Shmuli found a stick. Shmuli found a carrot.", "Two things", "Join the things: Shmuli found a stick and a carrot."],
+    ["Abba brought a shovel. Abba brought a sled.", "Two things", "Join the things: Abba brought a shovel and a sled."],
+    ["Dov drank cocoa. Dov drank tea.", "Two things", "Join the things: Dov drank cocoa and tea."],
+    ["The snowman got a hat. The snowman got a nose.", "Two things", "Join the things: The snowman got a hat and a nose."],
+    ["Ima baked rolls. Ima baked cookies.", "Two things", "Join the things: Ima baked rolls and cookies."],
+    ["Avi packed mittens. Avi packed boots.", "Two things", "Join the things: Avi packed mittens and boots."],
+    ["Eli made a fort. Dov drank tea.", "Two ideas", "All different: Eli made a fort, and Dov drank tea."],
+    ["The snow fell. Abba shoveled the path.", "Two ideas", "All different: The snow fell, and Abba shoveled the path."],
+    ["Shmuli slid. Zeidy laughed.", "Two ideas", "All different: Shmuli slid, and Zeidy laughed."],
+    ["The wind blew. Eli shut the window.", "Two ideas", "All different: The wind blew, and Eli shut the window."],
+    ["Dov lost a mitten. Avi found a hat.", "Two ideas", "All different: Dov lost a mitten, and Avi found a hat."],
+    ["The sun came out. The snowman melted.", "Two ideas", "All different: The sun came out, and the snowman melted."]
+  ],
   IR3: [   /* GRAM.L03.35 irregular past verbs (grammar/g3-49): only its ten verbs (went, saw, ate, came, sat, ran, gave, took, made, wrote); every car has a past cue (Yesterday, Last night); the wrong lever is the -ed form or the present, never gone, eaten, seen, taken, given, written. */
     ["Yesterday Eli _ to the park.", "went", "Go changes in the past: went.", "goed"],
     ["Last night the boys _ to Zeidy.", "went", "Last night is the past. Go changes: went.", "go"],
@@ -1885,6 +1907,7 @@ var SW_LEVELS = [
   {id: "AV2", ch: "q1", op: "hww", skill: "GRAM.L02.28", name: "How, When, Where"},
   {id: "PR2", ch: "q1", op: "pick", skill: "GRAM.L02.29", name: "In, On, Under"},
   {id: "JN2", ch: "q1", op: "jn", skill: "GRAM.L02.30", name: "Two Become One"},
+  {id: "CB3", ch: "q1", op: "cmb", skill: "GRAM.L03.19", name: "Snow Crew Junction"},
   {id: "Y3", ch: "q2", op: "pick", skill: "GRAM.L03.15", name: "Bunnies and Trays"},
   {id: "PL3", ch: "q2", op: "plur4", skill: "GRAM.L03.17", name: "Leaves and Shelves"},
   {id: "SN3", ch: "q2", op: "pick", skill: "GRAM.L03.18", name: "Sheep and Scissors"},
@@ -1942,7 +1965,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
 (function () {
   var NEW = SW_NEW;
   /* the tracks of each kind of line (1.0's GSW_TRACKS + the 2.0 Level 2 kinds) */
-  var TR = { ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
+  var TR = { ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], cmb: ["Two doers", "Two things", "Two ideas"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
     join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
@@ -1950,7 +1973,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
-  var COL = { 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
+  var COL = { 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', 'Two doers': '#2f6fd0', 'Two things': '#d9891f', 'Two ideas': '#7a5ad0', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
     'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', Correct: '#2f9e57', 'Run-on': '#d0451b', 'Linking verb': '#2f6fd0', 'Helping verb': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
@@ -1994,7 +2017,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
-    kind4: 'What kind of sentence is it?', ed4: "How do you add -ed?", hww: "How, when or where?", jn: "Which kind of car is it?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
+    kind4: 'What kind of sentence is it?', ed4: "How do you add -ed?", hww: "How, when or where?", jn: "Which kind of car is it?", cmb: "How do the two sentences join?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
@@ -2027,6 +2050,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],
     ed4: ["Look at the end of the lit verb.", "Ends in e? Add only -d. A consonant and y? Change y to i, add -ed.", "One short vowel and one last letter? Double it. Two consonants or two vowels? Just -ed."],
     hww: ["Read the sentence. Find the lit word.", "Does it tell how it was done, like slowly? How.", "Does it tell when, like soon? When. Where, like outside? Where."],
+    cmb: ["Read both sentences.", "Same action, two doers? Two doers: Shmuli and Eli made it.", "Same doer, two things? Two things. All different? Two ideas: a comma and and."],
     jn: ["Read the whole car.", "Two whole sentences with a comma and and or but? Two joined. Two sentences with only a comma? Needs and or but.", "Two names or two actions, but one sentence? One sentence."],
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
