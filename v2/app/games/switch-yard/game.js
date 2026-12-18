@@ -582,10 +582,10 @@
       var need = function (t) { return t === target ? want : size - want; }, n = {}; n[tr[0]] = 0; n[tr[1]] = 0;
       for (var q = 0; q < R.queue.length && take.length < size; q++) { var c = R.queue[q], t = trackOf(c); if (n[t] < need(t)) { n[t]++; take.push(c); R.queue.splice(q, 1); q--; } }
       [tr[0], tr[1]].forEach(function (t) {   /* the queue ran short of a track: fresh cars of that track (or review cars of the same levers) */
-        for (var f = 0; f < l.count && n[t] < Math.min(2, need(t)); f++) if (!R.used[R.lv + '#' + f] && trackOf({ lv: R.lv, i: f }) === t) { R.used[R.lv + '#' + f] = 1; n[t]++; take.push({ lv: R.lv, i: f }); }
+        for (var f = 0; f < l.count && n[t] < need(t); f++) if (!R.used[R.lv + '#' + f] && trackOf({ lv: R.lv, i: f }) === t) { R.used[R.lv + '#' + f] = 1; n[t]++; take.push({ lv: R.lv, i: f }); }
       });
-      [tr[0], tr[1]].forEach(function (t) {   /* still short (a short line): cars he already sorted ride again, so a cut has 2 of each track */
-        for (var f = 0; f < l.count && n[t] < Math.min(2, need(t)); f++) if (trackOf({ lv: R.lv, i: f }) === t && !take.some(function (c) { return c.lv === R.lv && c.i === f; })) { n[t]++; take.push({ lv: R.lv, i: f }); }
+      [tr[0], tr[1]].forEach(function (t) {   /* still short (a short line): cars he already sorted ride again, so the cut is full (4 on a phone, 5 on a Chromebook) */
+        for (var f = 0; f < l.count && n[t] < need(t); f++) if (trackOf({ lv: R.lv, i: f }) === t && !take.some(function (c) { return c.lv === R.lv && c.i === f; })) { n[t]++; take.push({ lv: R.lv, i: f }); }
       });
       if (!n[target]) target = tr[0] === target ? tr[1] : tr[0];
       take.forEach(function (c) { c.truth = trackOf(c) === target; });

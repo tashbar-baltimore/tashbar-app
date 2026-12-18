@@ -5,13 +5,14 @@
    Break-tested: a, an, the are adjectives in some books but are Lesson 62 (articles): no tap sentence asks for them and the ask
    always says "what kind" or "how many"; my, his, its (they tell whose) are never in a tap sentence; a noun before a noun
    (snow boots) is never a choice; number words are found only where the ask says "how many".
+   Builds: the brackets give the meaning (What kind? Like a ball.), never the word (MISTAKES 76); the decoy is a word the meaning rules out.
    Two-right test: every tap sentence's find list holds every what-kind and how-many word in it; every pick blank is pinned by
    its sentence or by the word in brackets.
    Who's right?: Chaim (we), Binyamin (L2), Naftali (check).
    Builds on: Level 3, Lesson 15 (finding nouns). Story: Shmuli and Eli's snowman (g1-snow). Seat 3L. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
-var TA = 'Tap every adjective.', AB = 'Add the adjective. Build it.', WK = 'Which word tells what kind?', WN = 'Which noun does it tell about?', RT = 'Which word is the adjective? Who\'s right?';
+var TA = 'Tap every describing word: what kind, how many.', AB = 'Add the adjective. Build it.', WK = 'Which word tells what kind?', WN = 'Which noun does it tell about?', RT = 'Which word is the adjective? Who\'s right?';
 var BINS = ['adjective', 'noun'];
 GRU({
   id: 'gr-g3-61', code: 'GRAM.L03.47', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.47' },
@@ -43,7 +44,7 @@ GRU({
     P(WK, S('Hop has long ears.'), ['has', 'long', 'ears'], 1, 'What kind of ears? <b>Long</b> ears.', { hint: 'Ask: what kind of ears?' }),
     W(RT, S('Eli wore a warm coat.'), ['Avrumi', 'Coat. It is a thing.'], ['Naftali', 'Wore. Eli did it.'], 2, 'What kind of coat? <b>Warm</b>.', { c: ['Chaim', 'Warm. It tells what kind of coat.'], hint: 'Find the noun first.', pay: 'Chaim got it!' }),
     T('Shmuli made two big snowballs.', ['two', 'big'], TA, 'How many: <b>two</b>. What kind: <b>big</b>.', { hint: 'Ask: how many? What kind?' }),
-    B('The snowman has a round head.', AB, 'What kind of head? <b>The snowman has a round head.</b>', ['ground'], { show: S('The snowman has a head. (round)'), hint: 'The adjective goes before the noun.' })
+    B('The snowman has a round head.', AB, 'What kind of head? <b>The snowman has a round head.</b>', ['ground'], { show: S('The snowman has a head. (What kind? Like a ball.)'), hint: 'The adjective goes before the noun.' })
   ],
   levels: ['Level 1: find it', 'Level 2: pick the word', 'Level 3: build it'],
   L1: [
@@ -63,21 +64,21 @@ GRU({
     P(WN, S('Shmuli has a purple plum.'), ['plum', 'Shmuli', 'has'], 0, 'Purple plum: <b>plum</b>.')
   ],
   L3: [
-    B('Eli wore a blue hat.', AB, 'What kind of hat? <b>Eli wore a blue hat.</b>', ['blew'], { show: S('Eli wore a hat. (blue)') }),
-    B('The snowman has two black eyes.', AB, 'How many, then what kind: <b>The snowman has two black eyes.</b>', ['too'], { show: S('The snowman has eyes. (two, black)') }),
-    B('Hop is a small bunny.', AB, 'What kind of bunny? <b>Hop is a small bunny.</b>', ['tall'], { show: S('Hop is a bunny. (small)') }),
-    B('Abba made hot cocoa.', AB, 'What kind of cocoa? <b>Abba made hot cocoa.</b>', ['cold'], { show: S('Abba made cocoa. (hot)') }),
-    B('The boys made a tall snowman.', AB, 'What kind of snowman? <b>The boys made a tall snowman.</b>', ['short'], { show: S('The boys made a snowman. (tall)') }),
-    B('Eli found three round stones.', AB, 'How many, then what kind: <b>Eli found three round stones.</b>', ['tree'], { show: S('Eli found stones. (three, round)') })
+    B('Eli wore a blue hat.', AB, 'What kind of hat? <b>Eli wore a blue hat.</b>', ['blew'], { show: S('Eli wore a hat. (What color? Like the sky.)') }),
+    B('The snowman has two black eyes.', AB, 'How many, then what kind: <b>The snowman has two black eyes.</b>', ['too'], { show: S('The snowman has eyes. (How many? A pair. What color? Like coal.)') }),
+    B('Hop is a small bunny.', AB, 'What kind of bunny? <b>Hop is a small bunny.</b>', ['tall'], { show: S('Hop is a bunny. (What kind? Not big.)') }),
+    B('Abba made hot cocoa.', AB, 'What kind of cocoa? <b>Abba made hot cocoa.</b>', ['cold'], { show: S('Abba made cocoa. (What kind? Not cold.)') }),
+    B('The boys made a tall snowman.', AB, 'What kind of snowman? <b>The boys made a tall snowman.</b>', ['short'], { show: S('The boys made a snowman. (What kind? Not short.)') }),
+    B('Eli found three round stones.', AB, 'How many, then what kind: <b>Eli found three round stones.</b>', ['tree'], { show: S('Eli found stones. (How many? One more than two. What kind? Like a ball.)') })
   ],
   big: { label: 'The snow note', pic: '/pics/g1-snow-p8.webp', alt: 'Hop the bunny perches on the snowman\'s face like a nose while Shmuli and Eli laugh and point',
-    lines: ['<b>Eli wrote about the snow day.</b>', 'Add an adjective to each sentence.'],
+    lines: ['<b>Eli wrote about the snow day.</b>', 'Read the clue. Add the adjective.'],
     steps: [
-      B('We made a big snowman.', 'Add big.', 'What kind of snowman? <b>We made a big snowman.</b>', ['bag'], { from: 'We made a snowman. (big)', to: 'We made a big snowman.' }),
-      B('It had a black hat.', 'Add black.', 'What kind of hat? <b>It had a black hat.</b>', ['back'], { from: 'It had a hat. (black)', to: 'It had a black hat.' }),
-      B('Shmuli gave it a purple nose.', 'Add purple.', 'What kind of nose? <b>Shmuli gave it a purple nose.</b>', ['pink'], { from: 'Shmuli gave it a nose. (purple)', to: 'Shmuli gave it a purple nose.' }),
-      B('Hop ate the sweet plum.', 'Add sweet.', 'What kind of plum? <b>Hop ate the sweet plum.</b>', ['sour'], { from: 'Hop ate the plum. (sweet)', to: 'Hop ate the sweet plum.' }),
-      B('It was a fun day.', 'Add fun.', 'What kind of day? <b>It was a fun day.</b>', ['funny'], { from: 'It was a day. (fun)', to: 'It was a fun day.' })
+      B('We made a big snowman.', 'Add the adjective.', 'What kind of snowman? <b>We made a big snowman.</b>', ['bag'], { from: 'We made a snowman. (What kind? Not small.)', to: 'We made a big snowman.' }),
+      B('It had a black hat.', 'Add the adjective.', 'What kind of hat? <b>It had a black hat.</b>', ['back'], { from: 'It had a hat. (What color? Like coal.)', to: 'It had a black hat.' }),
+      B('Shmuli gave it a purple nose.', 'Add the adjective.', 'What kind of nose? <b>Shmuli gave it a purple nose.</b>', ['pink'], { from: 'Shmuli gave it a nose. (What color? Like a plum.)', to: 'Shmuli gave it a purple nose.' }),
+      B('Hop ate the sweet plum.', 'Add the adjective.', 'What kind of plum? <b>Hop ate the sweet plum.</b>', ['sour'], { from: 'Hop ate the plum. (What kind? Like sugar.)', to: 'Hop ate the sweet plum.' }),
+      B('It was a cold day.', 'Add the adjective.', 'What kind of day? <b>It was a cold day.</b>', ['hot'], { from: 'It was a day. (What kind? Not warm.)', to: 'It was a cold day.' })
     ] },
   oops: { who: 'Dovid', say: 'Dovid found the adjective. What went wrong?', wrote: 'Hop has soft fur. Dovid tapped <b>fur</b>.',
     opts: ['Fur is the noun. Soft tells what kind.', 'Hop needs a capital.', 'Has is the adjective.'], right: 0,
@@ -86,20 +87,20 @@ GRU({
   mixed: [
     P('Which word fits?', S('The snowman lost ___ nose.'), ['it\'s', 'its', 'it'], 1, 'Whose nose: <b>its</b>.'),
     P('Which contraction fits?', S('___ go out now. (We will)'), ['We\'ll', 'We\'re', 'We\'ve'], 0, 'We will: <b>We\'ll</b>.'),
-    P('Which pronoun fits?', S('Abba gave ___ coats. (Shmuli and Eli)'), ['they', 'them', 'their'], 1, 'After gave: <b>them</b>.'),
+    P('Which pronoun fits?', S('Abba hugged ___. (Shmuli and Eli)'), ['they', 'them', 'their'], 1, 'After hugged: <b>them</b>.'),
     P('Which word is a noun?', S('The snow was deep.'), ['snow', 'was', 'deep'], 0, 'A thing: <b>snow</b>.')
   ],
   check: [
     T('Hop has two long ears.', ['two', 'long'], TA, 'How many: <b>two</b>. What kind: <b>long</b>.'),
     P(WK, S('Eli held a wet mitten.'), ['held', 'wet', 'mitten'], 1, 'What kind of mitten? <b>Wet</b>.'),
-    B('Shmuli wore a green hat.', AB, 'What kind of hat? <b>Shmuli wore a green hat.</b>', ['grin'], { show: S('Shmuli wore a hat. (green)') }),
+    B('Shmuli wore a green hat.', AB, 'What kind of hat? <b>Shmuli wore a green hat.</b>', ['grin'], { show: S('Shmuli wore a hat. (What color? Like grass.)') }),
     P(WN, S('The fat snowman smiled.'), ['snowman', 'fat', 'smiled'], 0, 'Fat snowman: <b>snowman</b>.'),
     W(RT, S('Abba made hot soup.'), ['Naftali', 'Hot. It tells what kind of soup.'], ['Avi', 'Soup. It is a food.'], 0, 'What kind of soup? <b>Hot</b>.', { c: ['Chaim', 'Made. Abba did it.'] }),
     So('Sort the words.', BINS, [['white', 0], ['six', 0], ['wet', 0], ['snow', 1], ['plum', 1], ['coat', 1]], 'Adjectives: <b>white, six, wet</b>. Nouns: <b>snow, plum, coat</b>.'),
     P('Which word tells how many?', S('Shmuli saw two brown bunnies.'), ['two', 'brown', 'saw'], 0, 'How many bunnies? <b>Two</b>.'),
     T('The big snowman had a red scarf.', ['big', 'red'], TA, 'What kind of snowman? <b>Big</b>. What kind of scarf? <b>Red</b>.'),
     P('Which adjective fits?', S('The ___ sun melted the snow.'), ['warm', 'cold', 'icy'], 0, 'A sun that melts snow: <b>warm</b>.'),
-    B('Eli rolled three snowballs.', AB, 'How many snowballs? <b>Eli rolled three snowballs.</b>', ['tree'], { show: S('Eli rolled snowballs. (three)') }),
+    B('Eli rolled three snowballs.', AB, 'How many snowballs? <b>Eli rolled three snowballs.</b>', ['tree'], { show: S('Eli rolled snowballs. (How many? One more than two.)') }),
     T('Abba gave them dry socks.', ['dry'], TA, 'What kind of socks? <b>Dry</b>.'),
     P(WN, S('Hop ate a sweet plum.'), ['plum', 'Hop', 'ate'], 0, 'Sweet plum: <b>plum</b>.')
   ],
