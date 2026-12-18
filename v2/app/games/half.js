@@ -10,6 +10,8 @@
     'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', does: 'add facts to 20' },
     'g1-math/addsub': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.02', does: 'take-away facts' },
     'g1-math/dbl': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.04', does: 'doubles' },
+    'g1-math/half': { game: 'bakery', name: 'The Bakery', skill: 'MATH.GEO.L02.02', does: 'cut pies in halves and quarters' },
+    'g2-math/frac1': { game: 'bakery', name: 'The Bakery', skill: 'BAKE.FRAC.L02', does: 'fair shares: halves, thirds, fourths' },
     /* Level K Math (g0-math) -> The Builders' Yard, chapter c00 The Tiny Yard (seat 2G, YARD-K 2026-12-17): K1 count, K2 teens, K3 make ten, K4 put together and take away, K5 tens */
     'g0-math/count': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.02', does: 'count blocks to 10' },
     'g0-math/teen': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.03', does: 'build 11 to 20' },
@@ -279,7 +281,8 @@
     'switch-yard': { name: 'The Switch Yard', pic: '/pics/core-w13-linking-today.webp', alt: 'A boy links the cars of a wooden toy train' },
     'case': { name: 'The Case Files', pic: '/pics/core-c45-u41-opener.webp', alt: 'Boys work as detectives' },
     'word-tower': { name: 'The Word Tower', pic: '/pics/core-c45-b5-cover.webp', alt: 'A lighthouse on iron legs in a stormy bay at night' },
-    'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' }
+    'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' },
+    'bakery': { name: 'The Bakery', pic: '/pics/core-c45-p-bakery.webp', alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery' }
   };
   /* the family's game when nothing names one (a lesson builder fills `game` in its data; this is only the safety net) */
   var FAMILY = [[/^g\d-words\//, 'snowline'], [/^grammar\//, 'switch-yard']];
