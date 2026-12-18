@@ -4,7 +4,7 @@
  "NOTE": "Story Case, upper-grade form. Skill: how a narrator's or speaker's point of view influences how events are described (RL.5.6). He reads Chapter 9 of a real Grade 5 library book: the boys watched the storm night from the lighthouse; now Captain Turner tells the same night from his boat. 1.0's frame is kept: three things color a teller's account, his spot (where he is), his news (what he knows) and his heart (how he feels). Every ask is pick-and-prove. The chapter ends on a real puzzle: the captain says the light came back at 9:30, the keeper's log says 9:15. The lesson's last page asks how both can be honest.",
  "meta": {
   "jobId": "T-0026",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.LIT.L06.12",
@@ -312,11 +312,11 @@
    "ask": {
     "q": "How does the captain make the light coming back sound?",
     "choices": [
-     "A huge relief: at last he could find his way",
+     "A huge relief, like he could see again",
      "A small thing that hardly mattered to him",
-     "A small light that made him more afraid"
+     "A scary flash that made him more afraid"
     ],
-    "answer": "A huge relief: at last he could find his way",
+    "answer": "A huge relief, like he could see again",
     "proof": [
      "like somebody turned on a light in a dark house",
      "suddenly you can see the furniture again"
@@ -759,7 +759,11 @@
    "15 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene with the exact quote (why 9:30, not 9:15), hook cut to 30 words, two hints rewritten so they teach the move without quoting the proof.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
    "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (rebbe check of the log entry still open).",
-   "15 Dec 2026 must-fix round: distance added to last case, decoys rewritten, tomorrow covers spot."
+   "15 Dec 2026 must-fix round: distance added to last case, decoys rewritten, tomorrow covers spot.",
+   "v5 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"How does the captain make the light coming back sound?\": A huge relief: at last he could find his way / A small thing that hardly mattered to him / A small light that made him more afraid -> A huge relief, like he could see again / A small thing that hardly mattered to him / A scary flash that made him more afraid"
+  ],
+  "changedQs": [
+   "How does the captain make the light coming back sound?"
   ]
  }
 }

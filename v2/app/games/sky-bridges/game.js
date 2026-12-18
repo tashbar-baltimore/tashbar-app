@@ -139,7 +139,9 @@ function start(id) {
   S.speak(lines.join(' ')); W.talk(); W.shot('wide'); MUSIC.play('game-music-play');
   const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
 }
-function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="sk-crys" aria-label="Crystals"><img src="/pics/game-crystal-flat.webp" alt="" class="sk-crysi"> ' + (R ? R.crystals : 0) + '</div>'; S.wire(); }
+function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="sk-crys" aria-label="Crystals"><img src="/pics/game-crystal-flat.webp" alt="" class="sk-crysi"> ' + (R ? R.crystals : 0) + '</div>'; S.wire(); crysPlace(); }
+/* SKY-L8 review: on a phone the crystal chip sits just under the card, never on its last line (a card can take three lines) */
+function crysPlace() { const c = $('.sk-crys'), q = $('#card'); if (!c || !q || innerWidth > 700) return; if (c.style) c.style.top = Math.round(Math.max(154, q.getBoundingClientRect().bottom + 8)) + 'px'; }
 const left = () => R.q.length - R.k + R.again.length;   /* bridges still to build after the one on screen */
 function banner(text, stay) { const b = $('#banner'); if (!b || (R && R.fix && !stay && b.dataset.stay)) return; b.dataset.stay = stay ? '1' : ''; b.textContent = text; b.hidden = false; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(banner.t); if (!stay) banner.t = setTimeout(() => { b.hidden = true; }, 2600); }
 
@@ -183,7 +185,7 @@ function next() {
   const sh = H.show(it), tag = again ? 'Again' : it.review ? 'Review' : B.level(it.lv).name;
   /* the card counts the road's bridges (20), not the turns: a fact asked again is 'Again', not a new bridge (review 2); a phone shows the level name only */
   $('#card').innerHTML = '<div class="sk-q"><div class="sk-qt"><small>' + esc(tag) + (again ? '' : '<span class="sk-bn"> · Bridge ' + Math.min(R.k, R.q.length) + ' of ' + R.q.length + '</span>') + '</small><h2' + (String(it.t || '').length > 14 ? ' class="sk-long"' : '') + '>' + sh.html.replace('{in}', '<span class="sk-slot" id="slot">?</span>') + '</h2></div>' +
-    '<button class="sk-hear" id="hear" aria-label="Hear it again">🔊</button><button class="sk-how" id="how">How to do it</button></div>';
+    '<button class="sk-hear" id="hear" aria-label="Hear it again">🔊</button><button class="sk-how" id="how">How to do it</button></div>'; requestAnimationFrame(crysPlace);
   $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
   S.speak(sh.say); W.talk();
   if (R.move === 'who' || R.move === 'pick') choices(it); else if (R.move === 'check') check(it); else panel();

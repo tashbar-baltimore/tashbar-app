@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 3 'Characters, setting and plot', RL.6.3. He reads a whole library short story in four episodes, follows how the plot moves from one episode to the next and how each boy responds, and proves each step with the story's words. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0020",
-  "version": 6,
+  "version": 7,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -228,11 +228,11 @@
    "ask": {
     "q": "Once the message is decoded, what does it do to the plot?",
     "choices": [
-     "It solves one puzzle but sets up a new one: where to look.",
+     "It solves the code but starts a new hunt for a key.",
      "It ends the mystery, since the message has finally been read.",
      "It shows the boys read the code wrong."
     ],
-    "answer": "It solves one puzzle but sets up a new one: where to look.",
+    "answer": "It solves the code but starts a new hunt for a key.",
     "proof": [
      "The key is under the third step."
     ],
@@ -746,7 +746,8 @@
    "15 Dec 2026: audit upgrade: review page from Grade 5, 11 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
    "code direction made one way (back three); last case Q2/Q3 and tomorrow Q1 rewritten with true-to-text choices; tomorrow gets an episode question; Shmuel change proof taps start and end; silly wrong choices replaced; answer positions varied. Aron/shamash/key text left for the rebbe",
-   "15 Dec 2026 (lead): Shmuel change proof is two taps: told his mother the paper was ruined + called every boy in his class."
+   "15 Dec 2026 (lead): Shmuel change proof is two taps: told his mother the paper was ruined + called every boy in his class.",
+   "v7 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"Once the message is decoded, what does it do to the plot?\": It solves one puzzle but sets up a new one: where to look. / It ends the mystery, since the message has finally been read. / It shows the boys read the code wrong. -> It solves the code but starts a new hunt for a key. / It ends the mystery, since the message has finally been read. / It shows the boys read the code wrong."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -871,6 +872,9 @@
   "shouldFix": [
    "Page 8 Q 'what is waiting in the box': 'Jewels and money' is ruled out by the question itself; use a subtler wrong choice."
   ],
-  "notes": "Good episode/response/change lesson; code is correct (shift of 3)."
+  "notes": "Good episode/response/change lesson; code is correct (shift of 3).",
+  "changedQs": [
+   "Once the message is decoded, what does it do to the plot?"
+  ]
  }
 }

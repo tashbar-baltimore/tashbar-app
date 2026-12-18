@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 5,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can tell words that mean just what they say (literal) from words that paint a picture (nonliteral), and prove what they really mean with the story's words.",
@@ -715,9 +715,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -738,14 +738,6 @@
    },
    {
     "q": "He moved like the wind. Did he turn into wind?",
-    "ok": "yes"
-   },
-   {
-    "q": "The paper was torn right down the middle. Do those words mean just what they say?",
-    "ok": "yes"
-   },
-   {
-    "q": "It broke into three pieces. Do those words mean just what they say?",
     "ok": "yes"
    },
    {
@@ -819,6 +811,16 @@
    {
     "q": "Rabbi Feld told a story in class. What do those words tell you?",
     "ok": "yes"
+   },
+   {
+    "q": "The paper was torn right down the middle. What do those words really mean?",
+    "ok": "yes",
+    "note": ""
+   },
+   {
+    "q": "It broke into three pieces. What do those words really mean?",
+    "ok": "yes",
+    "note": ""
    }
   ],
   "mustFix": [],

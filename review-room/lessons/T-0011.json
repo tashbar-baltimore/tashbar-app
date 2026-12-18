@@ -4,7 +4,7 @@
  "NOTE": "Strand 2 'The lesson of the story', Grade 4 step. He reads a whole library story, Binyamin's Hardest Game, page by page. On each page he picks what is happening inside Binyamin (said in other words than the story) and taps the words that prove it. The lesson card fills: what he is like at the start, how he changes, and the lesson. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0011",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -606,11 +606,11 @@
     {
      "q": "What lesson does this story teach everyone?",
      "choices": [
-      "Being sure of yourself is not enough; you still have to get ready.",
+      "Even when you feel sure, you must get ready.",
       "Studying is only worth it if you win.",
       "Missing a single word means you should stop trying."
      ],
-     "answer": "Being sure of yourself is not enough; you still have to get ready.",
+     "answer": "Even when you feel sure, you must get ready.",
      "proofAll": true,
      "proof": [
       [
@@ -831,7 +831,11 @@
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",
    "15 Dec 2026: fresh-review must-fixes applied: lesson choices are near-miss lessons with two-piece keys; Zeidy's line now on the lesson page; last case and tomorrow are new stories where the boy changes, and ask what he learns before the lesson.",
    "15 Dec 2026 (2nd review): silly wrong choices in scene 6, its twin and last case Q2 replaced; one choice count (3) across the lesson; watch-me slot says the lesson.",
-   "15 Dec 2026 (lead): review moral question has near-miss wrong choices (kindness on the bus, thanking again and again)."
+   "15 Dec 2026 (lead): review moral question has near-miss wrong choices (kindness on the bus, thanking again and again).",
+   "v6 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"What lesson does this story teach everyone?\": Being sure of yourself is not enough; you still have to get ready. / Studying is only worth it if you win. / Missing a single word means you should stop trying. -> Even when you feel sure, you must get ready. / Studying is only worth it if you win. / Missing a single word means you should stop trying."
+  ],
+  "changedQs": [
+   "What lesson does this story teach everyone?"
   ]
  }
 }

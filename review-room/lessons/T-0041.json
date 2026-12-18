@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 6 step (RI.6.8). He traces a real argument, Akiva Feldman's editorial 'Keep The Beacon on Paper' (library text C68.ARG.01): the claim, each reason, the evidence behind each reason, how the writer answers the other side, and the one claim that has nothing behind it. Then Eli's reply with help, and a new letter alone.",
  "meta": {
   "jobId": "T-0041",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -506,11 +506,11 @@
     {
      "q": "Why does Eli say scores can go online fast?",
      "choices": [
-      "A final result is settled; no one needs to look again.",
+      "A final score needs no second check.",
       "Long stories need no care at all.",
-      "His cousin can post them for free."
+      "His cousin can post the scores for free."
      ],
-     "answer": "A final result is settled; no one needs to look again.",
+     "answer": "A final score needs no second check.",
      "proof": [
       "The game ended, the numbers are known, and there is nothing to check twice.",
       "A score is a score."
@@ -848,7 +848,11 @@
    "Should-fix done: the engine pulls the cars; 'What is Nosson's claim?'; 'A real price' instead of 'A checked fact'.",
    "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes).",
    "v2 checker fixes: twins for the 2 new-case questions (shul clock bell, class fish tank).",
-   "fresh-review must-fixes applied: review choices name three different sources; Akiva's claim is proofAll (the question + 'I say no.'); twins: a real second reason (open late on Sundays), no 'Dovi is right about one thing.' in the key, 'Rabbi Weiss said' replaces the also-right page count, a checkable $8 line replaces the same-idea choice and only 'Everyone falls asleep there.' proves it; odd-one-out labels evened ('He ...', 'By ...'); half-proofs dropped (speed, Mr. Gross asked, I called); admits-then-shows twin is proofAll; 'Zaidy' is 'Zeidy'."
+   "fresh-review must-fixes applied: review choices name three different sources; Akiva's claim is proofAll (the question + 'I say no.'); twins: a real second reason (open late on Sundays), no 'Dovi is right about one thing.' in the key, 'Rabbi Weiss said' replaces the also-right page count, a checkable $8 line replaces the same-idea choice and only 'Everyone falls asleep there.' proves it; odd-one-out labels evened ('He ...', 'By ...'); half-proofs dropped (speed, Mr. Gross asked, I called); admits-then-shows twin is proofAll; 'Zaidy' is 'Zeidy'.",
+   "v4 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"Why does Eli say scores can go online fast?\": A final result is settled; no one needs to look again. / Long stories need no care at all. / His cousin can post them for free. -> A final score needs no second check. / Long stories need no care at all. / His cousin can post the scores for free."
+  ],
+  "changedQs": [
+   "Why does Eli say scores can go online fast?"
   ]
  }
 }

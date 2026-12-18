@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app local checkout @ b9251ae, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 4,
+  "playedVersion": 5,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can explain verbal irony, word play and allusion in a text, and what each one adds to its meaning and tone, with proof.",
@@ -678,15 +678,16 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 5,
+  "date": "2026-12-18",
   "notes": "Clever speech and good irony, pun and allusion practice; the last case covers all three. The newsroom scene is off the skill.",
   "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "Moshe had told him a million times. What does that stretch tell you?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "One issue at a time. Issue can mean one printing of a paper, or a problem. Which meaning fits?",
@@ -698,11 +699,13 @@
    },
    {
     "q": "They listened to the other side, even when it was Eli at a late hour, arguing about a comma. Why add that?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Why does Rabbi Weiss mention the same question forty times?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Why is The Last Edition a clever title for a graduation speech?",
@@ -710,7 +713,8 @@
    },
    {
     "q": "Why is Final Bow a clever name for the camp play?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Akiva starts with a newspaper's promise. Where does he take that word?",
@@ -726,7 +730,8 @@
    },
    {
     "q": "The counselor says it again on the last day. What does it mean now?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Eli groans that Akiva sounds like his math teacher. Akiva answers that his math teacher is a wise man. What is Akiva doing?",
@@ -742,7 +747,8 @@
    },
    {
     "q": "Mendy asks, Who leaves a whole pizza on the bus? What does he really mean?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Why does Akiva end with Good. Now do it better? Say it with proof.",
@@ -762,7 +768,8 @@
    },
    {
     "q": "Why is the donut joke a pun?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Great start to the trip. What does Yoni really mean?",
@@ -774,7 +781,8 @@
    },
    {
     "q": "We are in a real jam. Why is that word play?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Why does Yoni make a joke instead of just saying it is a bad start?",
