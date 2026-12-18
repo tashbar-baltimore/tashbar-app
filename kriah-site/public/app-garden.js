@@ -70,7 +70,7 @@ function buildWords(){
 const endSay = (stars, nb) => { if(window.KKSay) KKSay.speak(nb ? 'A new best! Well done!' : stars===3 ? 'Three stars! Well done!' : 'Well done! Play again?'); };
 /* the Garden's games his lessons have not opened yet: their plaques look locked, and a tap says "Not yet!" where he is (no dead end) */
 function gardenLocked(){ const t=f=>{ try{ return !!f(); }catch(e){ return false; } };
-  return {train:t(()=>trainRounds(trainMet()).length<8), mistake:t(()=>mistakeRounds(trainMet()).length<6), build:t(()=>buildWords().length<4), pegs:t(()=>pegRound().pool.length<3), trace:t(()=>!traceList().length), race:t(()=>K.raceItems().length<5)}; }
+  return {train:t(()=>trainRounds(trainMet()).length<8), mistake:t(()=>mistakeRounds(trainMet()).length<6), memory:t(()=>memoryPairs().length<4), build:t(()=>buildWords().length<4), pegs:t(()=>pegRound().pool.length<3), trace:t(()=>!traceList().length), race:t(()=>K.raceItems().length<5)}; }
 function notYet(t){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>${t}</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; if(window.KKSay) KKSay.speak('Not yet! Your lessons open it.'); }
 function buildPage(){
   const ws=buildWords();
@@ -264,6 +264,40 @@ function mistakePage(){
      <h2>${clean} of ${R.length} on the first try!</h2><ul class="won"><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
      <div class="row"><button class="gold" data-go="mistake">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb); };
   RUN={race:true, stop:()=>{}}; one(); }
+/* Memory match (ONE-COURSE 2026-12-18, from the 2.0 K Kriyah "Memory Match", docs/kriah/INTO-2.0.md section 3): cards lie face down;
+   he turns two at a time and pairs each letter with ITS memory picture (Kingdom's one picture for that letter, pegs.js; the 2.0 game
+   paired an English word's first sound). 4 pairs of letters taught before today, his slipping letters and mix-ups first (pegRound).
+   After two misses in a row, the partner of the card he just turned glows. Solo, a warm-up only: it never counts. */
+function memoryPairs(){ const R=pegRound(), seen=new Set(), out=[];
+  for(const it of R.qs.concat(R.L)){ if(it.step!=='let') continue; const P=pegFor(it); if(!P || seen.has(P.name)) continue; seen.add(P.name); out.push({show:it.show, P}); if(out.length===4) break; }
+  return out; }
+function memoryPage(){
+  const pairs=memoryPairs(); Stage.off();
+  if(pairs.length<4){ return notYet(`Memory match opens once ${hisName()} has learned 4 letters in his lessons.`); }
+  const order=[0,5,2,7,4,1,6,3], cards=order.map(k=>({pair:k>>1, pic:!!(k&1)}));   // fixed places, letters and pictures mixed
+  let open=[], moves=0, found=0, misses=0, lock=false; Stage.on(); Stage.setCount(0); if(window.KKSay) KKSay.speak('Find the pairs! A letter and its picture.');
+  app.innerHTML=`<section class="panel run memq"><div class="hud"><div class="top"><span>Memory match</span><span class="mmoves">0 turns</span></div></div>
+   <div class="kid"><div class="mgrid">${cards.map((c,k)=>`<button class="mcard" data-k="${k}" aria-label="card ${k+1}"><span class="mback"></span><span class="mface">${c.pic?`<span class="pegpic">${pairs[c.pair].P.svg}</span>`:`<bdi class="hx">${esc(pairs[c.pair].show)}</bdi>`}</span></button>`).join('')}</div>
+   <p class="bhint">Turn two cards. Find a letter and its picture.</p></div>
+   <div class="row"><button data-go="home">Stop</button></div></section>`;
+  const el=k=>app.querySelector(`.mcard[data-k="${k}"]`), hint=t=>{ app.querySelector('.bhint').textContent=t; };
+  app.querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{ handOff(); const k=+b.dataset.k; if(lock || b.classList.contains('up')) return;
+    app.querySelectorAll('.mcard.glow').forEach(x=>x.classList.remove('glow'));
+    b.classList.add('up'); open.push(k); Game.Sound.play('sfx-pop-1', .25); if(open.length<2) return;
+    moves++; app.querySelector('.mmoves').textContent=moves+(moves===1?' turn':' turns'); const [a,c]=open; open=[];
+    if(cards[a].pair===cards[c].pair){ misses=0; found++; [a,c].forEach(x=>el(x).classList.add('done')); Stage.right(el(c), true); Game.Sound.play('sfx-coin-1'); Stage.setCount(found);
+      hint(pairs[cards[a].pair].P.line || 'A pair!'); if(found===4) setTimeout(end, 1300); }
+    else { misses++; lock=true; Game.Sound.play('sfx-pop-1', .35); hint('Not a pair. Look, then try again.');
+      setTimeout(()=>{ [a,c].forEach(x=>el(x).classList.remove('up')); lock=false;
+        if(misses>=2){ const partner=cards.findIndex((x,j)=>j!==c && x.pair===cards[c].pair); el(partner).classList.add('glow'); hint('Look! Its partner glows.'); } }, 1100); } });
+  Stage.demo([[el(0), 'Tap a card.'], [el(1), 'Find its partner.']], ()=>{}, (sec=>()=>sec.isConnected && !sec.querySelector('.mcard.up'))(app.querySelector('.memq')), (K.S.memories||[]).length>=3);
+  const end=()=>{ const day=today(), best=Math.min(99,...(K.S.memories||[]).map(b=>b.moves)), nb=moves<best;
+    K.S.memories=(K.S.memories||[]).concat([{day,moves}]).slice(-40); save();
+    const stars=moves<=6?3:moves<=9?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
+    app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
+     <h2>4 pairs in ${moves} turns!</h2><ul class="won"><li>&#9733; ${nb&&best<99?`A new best: <b>${moves}</b> turns!`:best<99?`Your best: ${Math.min(best,moves)} turns`:'Play again to beat it!'}</li></ul>
+     <div class="row"><button class="gold" data-go="memory">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb&&best<99); };
+  RUN={race:true, stop:()=>{}}; }
 /* Trace it (the Warm-up Garden, BLUEPRINT: "tracing"): he traces 3 letters with his finger, 3 times each, beside each one's memory picture.
    Fed by the one record: his slipping letters first, then those read right once, then the look-alikes he mixes up, then his newest.
    Only letters the course taught before today. A warm-up: it never writes the record and never moves him up. */

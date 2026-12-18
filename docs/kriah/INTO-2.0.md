@@ -148,12 +148,12 @@ hears its stars by `postMessage`. Kingdom lives on another site with another sig
 
 ## HANDOFF (ONE-COURSE, at most 12 lines)
 - Done: this plan (77f0379); the K Kriyah pictures in `art/` (PR #1521, live 17:24 UTC, no Mommy/Bubby); on branch
-  `claude/kriyah-garden-train`: the letter train (`trainPage()`) and Find the mistake (`mistakePage()`, Yaakov's train with one
-  wrong car; nothing Hebrew said), each with its ONE-LADDER row, VOICE-LINES lines, play-garden<game>.js, looked at 1366 and 390.
+  `claude/kriyah-garden-train`: the letter train (`trainPage()`), Find the mistake (`mistakePage()`, Yaakov's train with one
+  wrong car; nothing Hebrew said) and Memory match (`memoryPage()`, a letter with its own memory picture), each with its ONE-LADDER row, VOICE-LINES lines, play-garden<game>.js, looked at 1366 and 390.
 - Why a side branch: `claude/kriyah-system` is SHIP's PR #1518 (a push restarts its tests). Merge it in once #1518 is live.
 - FOR PRACTICE (pegsPage): `Stage.demo`'s hand outlives round 1 (its check `!!app.querySelector('.pegq')` stays true) and eats the
   next tap for up to 1.5 s; the new games clear it on any tap (`handOff()` in app-garden.js). Same fix fits pegsPage.
-- Next: Memory Match (finish `claude/v2-k-kriyah-new-games` memory.js as a Garden game), then Dot Builder, then the end letters.
+- Next: Dot Builder (Shin/Sin dot, the dagesh), then the end letters (Partner Match, End of the Word), then Feel the Shape.
 - New voice lines (batch 2, after the 167): train-start, demo-car, demo-carwhich, mistake-start, mistake-found, demo-carwrong,
-  demo-tapwrong, and the plaques "The letter train", "Find the mistake".
+  demo-tapwrong, memory-start, demo-card, demo-partner, and the plaques "The letter train", "Find the mistake", "Memory match".
 - Waits on: HOS QUESTIONS 1-4 (section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).
