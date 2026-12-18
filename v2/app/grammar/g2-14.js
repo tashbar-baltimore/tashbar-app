@@ -9,6 +9,8 @@ var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var AV = ['Action verb', 'Not an action verb'];
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Then we laughed.":["We laughed then."]},
   id: 'gr-g2-14', code: 'GRAM.L02.13',
   skill: 'I can find the action verb in a sentence.',
   builds: 'Lesson 5: predicates, the telling part',

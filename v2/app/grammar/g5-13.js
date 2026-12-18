@@ -26,7 +26,7 @@ GRU({
   skill: 'I can tell a concrete noun from an abstract noun.',
   builds: 'Level 5, Lesson 12: common and proper nouns',
   game: { game: 'switch-yard', skill: 'GRAM.L05.11' },
-  alt: {},
+  alt: { 'The boys showed bravery in the storm.': ['In the storm the boys showed bravery.'], 'We felt great joy at the dock.': ['At the dock we felt great joy.'] },   /* other right orders (GRAM-G5-C review, 3L4): a time or place phrase moved to the front or back; FIX4 */
   photos: [['/pics/core-c45-b5-ch2.webp', 'The workboat in steep waves; Reb Shimon on the radio'], ['/pics/core-c45-b5-ch9.webp', 'Captain Turner shakes hands with the boys; Cody beside him'], ['/pics/core-c45-b5-ch12.webp', 'A boy rings the fog bell at sunset']],
   hook: { label: 'Touch it or not?', title: 'Can you hold courage?',
     pic: '/pics/core-c45-b5-ch2.webp', alt: 'The workboat in steep waves; Reb Shimon on the radio',

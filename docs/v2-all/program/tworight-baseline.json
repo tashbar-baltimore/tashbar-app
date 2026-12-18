@@ -1,22 +1,11 @@
 {
- "grammar/g2-4": 3,
- "grammar/g2-6": 3,
- "grammar/g2-8": 1,
- "grammar/g2-13": 19,
- "grammar/g2-14": 1,
- "grammar/g2-16": 7,
- "grammar/g2-17": 7,
- "grammar/g2-18": 12,
- "grammar/g2-19": 10,
- "grammar/g2-20": 7,
- "grammar/g2-25": 1,
- "grammar/g3-3": 8,
+ "grammar/g3-3": 2,
  "grammar/g3-5": 2,
  "grammar/g3-7": 1,
  "grammar/g3-8": 8,
- "grammar/g3-11": 11,
- "grammar/g3-12": 7,
- "grammar/g3-13": 2,
+ "grammar/g3-11": 5,
+ "grammar/g3-12": 5,
+ "grammar/g3-13": 1,
  "grammar/g3-14": 7,
  "grammar/g3-24": 5,
  "grammar/g3-25": 10,
@@ -49,5 +38,5 @@
  "grammar/g6-26": 1,
  "grammar/g6-28": 7,
  "grammar/g6-30": 8,
- "grammar/g6-32": 2
+ "grammar/g6-32": 1
 }

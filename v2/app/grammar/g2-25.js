@@ -13,6 +13,8 @@ var WW = ['we\'re', 'were'];
 var SHORT = 'Build it the short way.';
 var RIGHT = 'Which one is right?';
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Now I'm happy.":["I'm happy now."]},
   id: 'gr-g2-25', code: 'GRAM.L02.24',
   skill: 'I can write I\'m, he\'s and we\'re.',
   builds: 'Lesson 21: contractions with not',
