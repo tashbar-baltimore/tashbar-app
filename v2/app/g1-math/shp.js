@@ -9,7 +9,7 @@
   var PIC = { scene: '/pics/core-math-geo0501-today.webp', alt: 'Two boys hold a big metal carpenter square against the corner of a sukkah wall',
     cover: '/pics/core-math-meas0401-today.webp', coverAlt: 'Boys lay square straw mats edge to edge to cover a sukkah floor',
     end: '/pics/craft-sticks-glued-frame.webp', endAlt: 'Wooden craft sticks glued together into a small square frame',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var NAME = { 3: 'triangle', 4: 'square', 5: 'pentagon', 6: 'hexagon' }, RECT = 'rectangle';
   /* every shape key with its name and side count */
   /* a square is also a rectangle, so a square is never offered as a wrong rectangle and 'rectangle' never as a wrong name for a square (no second right answer) */
@@ -87,8 +87,8 @@
     var it = trace('hex', 'corner'); it.pay = '6 corners! A hexagon.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the sides.', true];
     PV.ask(sc, { kind: 'who', say: 'Is this a triangle?', show: BIG('tri2'),
-      opts: [{ name: 'Dovid', say: 'No. It is turned over.', pic: PIC.dovid }, { name: 'Eli', say: 'Yes. 3 sides, 3 corners.', pic: PIC.eli }], right: 1,
-      why: 'It has 3 sides and 3 corners, so it is a <b>triangle</b>. Turning does not change it.', pay: 'Still a triangle!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: 'No. It has 4 sides.', pic: PIC.avi }, { name: 'Dovid', say: 'No. It is turned over.', pic: PIC.dovid }, { name: 'Eli', say: 'Yes. 3 sides, 3 corners.', pic: PIC.eli }], right: 2,
+      why: 'It has 3 sides and 3 corners, so it is a <b>triangle</b>. Turning does not change it. Avi counted wrong.', pay: 'Still a triangle!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Two long sides, two short sides.', true]; PV.ask(sc, find('rect'), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap 3 dots, not in a line.', true]; PV.ask(sc, dots(3), 'learn', PV.go); } });

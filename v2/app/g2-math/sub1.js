@@ -3,7 +3,7 @@
    Story: Zeidy gives rugelach to Tomchei Shabbos. How many are left? Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, H = PV.hto;
-  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var pair = function (brk) { for (;;) { var a = R(31, 98), b = R(11, a - 10); if (((a % 10) < (b % 10)) === brk && a - b >= 10) return [a, b]; } };
   var why = function (a, b) { var ao = a % 10, bo = b % 10, at = Math.floor(a / 10), bt = Math.floor(b / 10), d = a - b;
     if (ao < bo) return ao + ' ones, take ' + bo + '? Not enough! Break a tray: ' + (ao + 10) + ' ones. ' + (ao + 10) + ' − ' + bo + ' = ' + (ao + 10 - bo) + '. Tens: ' + (at - 1) + ' − ' + bt + ' = ' + (at - 1 - bt) + '. <b>' + d + '</b>.';
@@ -66,8 +66,8 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Can you take 7 from 2?', true];
     PV.ask(sc, { kind: 'who', say: '<em>52 − 27</em>. Who\'s right?', show: expr(52, 27),
-      opts: [{ name: 'Chaim', say: '35', pic: PIC.chaim }, { name: 'Avi', say: '25', pic: PIC.avi }], right: 1,
-      why: 'Chaim did 7 − 2. But we take 7 from 2! Break a tray: 12 − 7 = 5. <b>25</b>.', pay: 'Avi broke a tray: 25.' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '35', pic: PIC.chaim }, { name: 'Eli', say: '24', pic: PIC.eli }, { name: 'Avi', say: '25', pic: PIC.avi }], right: 2,
+      why: 'Chaim did 7 − 2. But we take 7 from 2! Break a tray: 12 − 7 = 5. <b>25</b>. Eli broke a tray, but did 11 − 7.', pay: 'Avi broke a tray: 25.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Not enough ones? Break a tray.', true]; var it = I.chart([61, 24], true); it.say = 'Look at the ones first.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.chart([85, 49]), 'learn', PV.go); } });

@@ -4,7 +4,7 @@
    Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, T = PV.tstr;
-  var PIC = { scene: '/pics/g3-clock-c10.webp', tower: '/pics/g3-clock-c2.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/g3-clock-c10.webp', tower: '/pics/g3-clock-c2.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var big = function (s) { return '<div class="num" style="text-align:center;font-size:44px">' + s + '</div>'; };
   var tm = function () { for (;;) { var h = R(1, 12), m = R(0, 11) * 5; if (m !== 0 && m !== 30) return [h, m]; } };
   var why = function (h, m) { return 'Short hand: past the ' + h + '. Long hand on the ' + (m / 5 || 12) + ': count by 5s to ' + m + '. <b>' + T(h, m) + '</b>.'; };
@@ -18,7 +18,7 @@
     { name: 'Level 2: read the clock', n: 4, gen: function (k) { return I.read(tm(), k < 1); } },
     { name: 'Level 3: set the clock', n: 4, gen: function (k) { return k % 2 ? I.read(tm(), false) : I.set(tm()); } }
   ];
-  var checkSet = function () { return [I.read(tm(), false), I.read(tm(), false), I.five(), I.set(tm()), I.read(tm(), false), I.read(tm(), false)]; };
+  var checkSet = function () { return [I.five(), I.read(tm(), false), I.set(tm()), I.read(tm(), false), I.five(), I.read(tm(), false)]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s clocks', run: function (sc) {
@@ -61,8 +61,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.read([9, 25], true); it.say = 'Use the blue numbers to help.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Has the short hand reached 3 yet?', true];
     PV.ask(sc, { kind: 'who', say: 'What time is it? Who\'s right?', show: PV.clock(2, 50),
-      opts: [{ name: 'Chaim', say: '3:50', pic: PIC.chaim }, { name: 'Avi', say: '2:50', pic: PIC.avi }], right: 1,
-      why: 'The short hand is close to 3. It is not there yet. <b>2:50</b>.', pay: 'Avi read the hour right: 2:50.' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '3:50', pic: PIC.chaim }, { name: 'Avi', say: '2:50', pic: PIC.avi }, { name: 'Eli', say: '2:10', pic: PIC.eli }], right: 1,
+      why: 'The short hand is close to 3. It is not there yet. <b>2:50</b>. Eli read the number 10, not 50 minutes.', pay: 'Avi read the hour right: 2:50.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Long hand first. Count by 5s.', true]; var it = I.set([6, 35]); it.say = 'Set Zeidy\'s clock to <em>6:35</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.read([11, 10], false); it.say = 'No helper numbers now. Count by 5s.'; PV.ask(sc, it, 'learn', PV.go); } });

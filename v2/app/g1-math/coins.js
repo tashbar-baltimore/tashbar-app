@@ -9,7 +9,7 @@
   var PIC = { scene: '/pics/g1-hop-p4.webp', alt: 'Shmuli peeks into a big paper bag of flour while Abba searches his coat pocket behind him',
     cover: '/pics/g1-hop-p1.webp', coverAlt: 'Shmuli sits on a flour sack in the bakery, hugging Hop the bunny and smiling',
     end: '/pics/math-ops-class-pushka.webp', endAlt: 'A rebbe holds the class tzedakah pushka while boys drop in coins',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var sum = function (cs) { return cs.reduce(function (t, c) { return t + CV[c]; }, 0); };
   var runs = function (cs) { var t = 0; return cs.map(function (c) { t += CV[c]; return t; }).join(', '); };
   /* a handful of dimes, nickels and pennies, biggest first */
@@ -74,8 +74,8 @@
     var it = count(['d', 'd', 'd', 'n', 'p']); it.pay = '36¢!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the cents.', true];
     PV.ask(sc, { kind: 'who', say: '3 pennies or 1 nickel. Which is more?', show: '<div class="coins" style="pointer-events:none;justify-content:center">' + PV.coin('p') + PV.coin('p') + PV.coin('p') + '<b style="align-self:center;font-size:26px">or</b>' + PV.coin('n') + '</div>',
-      opts: [{ name: 'Dovid', say: '3 pennies. 3 coins is more.', pic: PIC.dovid }, { name: 'Eli', say: '1 nickel. 5¢ is more than 3¢.', pic: PIC.eli }], right: 1,
-      why: '3 pennies are 3¢. A nickel is 5¢. <b>The nickel</b> is more money.', pay: 'Count cents, not coins!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: 'The same. They are coins.', pic: PIC.avi }, { name: 'Dovid', say: '3 pennies. 3 coins is more.', pic: PIC.dovid }, { name: 'Eli', say: '1 nickel. 5¢ is more than 3¢.', pic: PIC.eli }], right: 2,
+      why: '3 pennies are 3¢. A nickel is 5¢. <b>The nickel</b> is more money. Avi did not count the cents.', pay: 'Count cents, not coins!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['2 dimes make 20. Then 3 pennies.', true]; PV.ask(sc, pay(23), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count Shmuli\'s coins. Then count Eli\'s.', true]; PV.ask(sc, same(), 'learn', PV.go); } });

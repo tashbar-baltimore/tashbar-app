@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-cake-p4.webp', alt: 'Hop leaps through the air toward the cake as Shmuli and Abba look on, startled',
     cover: '/pics/g1-cake-p2.webp', coverAlt: 'Shmuli stirs the batter while Abba slides a cake pan into the oven and Hop sniffs the air from a stool',
     end: '/pics/g1-cake-p8.webp', endAlt: 'Zeidy holds up a piece of the flat cake while he, Shmuli and Abba laugh, with Hop in a flour sack',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   /* a number line to look at (not to tap): from is gold, hits are the tiles Hop landed on */
   var NL = function (from, by, hits) { var top = Math.max(from, from + by), bot = Math.min(from, from + by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), h = ''; if (lo + 10 > 20) lo = 10;
     for (var v = lo; v < lo + 11; v++) { var i = hits.indexOf(v); h += '<span class="nlb' + (v === from ? ' st' : '') + (i >= 0 ? ' hit' : '') + '"' + (i >= 0 ? ' data-h="' + (i + 1) + '"' : '') + ' style="display:grid;place-items:center">' + v + '</span>'; }
@@ -62,8 +62,8 @@
     var it = line(7, 1); it.pay = 'One less: 6!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Do not say 9.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 9 − 3? Who\'s right?', show: NL(9, -3, []) + BG('9 − 3'),
-      opts: [{ name: 'Dovid', say: '8, 7, 6. It is 6.', pic: PIC.dovid }, { name: 'Eli', say: '9, 8, 7. It is 7.', pic: PIC.eli }], right: 0,
-      why: 'Start on 9 and do not say it. 8, 7, 6: <b>6</b>. Eli said the start.', pay: 'Dovid hopped right!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '8, 7, 6. It is 6.', pic: PIC.dovid }, { name: 'Eli', say: '9, 8, 7. It is 7.', pic: PIC.eli }, { name: 'Avi', say: '9, 10, 11, 12. It is 12.', pic: PIC.avi }], right: 0,
+      why: 'Start on 9 and do not say it. 8, 7, 6: <b>6</b>. Eli said the start. Avi hopped up, not back.', pay: 'Dovid hopped right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say 13, 12, 11.', true]; PV.ask(sc, line(14, 3), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say 10, 9.', true]; PV.ask(sc, pad(11, 2, true), 'learn', PV.go); } });

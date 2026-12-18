@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-barn-p6.webp', alt: 'Shmuli and Eli kneel in the hay with wide eyes as Zeidy holds up a lantern beside a mother goat and her new baby',
     cover: '/pics/g1-barn-p4.webp', coverAlt: 'Zeidy winks and points into the open barn full of hay while Shmuli and Eli look nervous',
     end: '/pics/g1-barn-p7.webp', endAlt: 'Shmuli gently pets a soft baby goat while Eli claps his hands',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var two = function () { var a = R(4, 9), b = R(2, Math.min(9, 18 - a)); return [a, b]; };
   var why = function (a, b) { return a + ' and <b>' + b + '</b> more make ' + (a + b) + '. So ' + a + ' + ' + b + ' = ' + (a + b) + '.'; };
   var frame = function (a, b, say) { return { kind: 'tenf', op: '+', miss: true, a: a, b: b, n: b, say: say || 'Put more to make ' + (a + b) + '. How many?', qsay: 'How many more make ' + (a + b) + '?', cue: a + ' + ? = ' + (a + b), short: a + ' + ? = ' + (a + b), why: why(a, b) }; };
@@ -58,8 +58,8 @@
     var it = frame(6, 5); it.pay = '6 + 5 = 11!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count on from 9 to 15.', true];
     PV.ask(sc, { kind: 'who', say: 'What goes in the box? Who\'s right?', show: BG('9 + ? = 15'),
-      opts: [{ name: 'Dovid', say: 'It is 6.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 24.', pic: PIC.eli }], right: 0,
-      why: '10, 11, 12, 13, 14, 15: 6 more. 9 + 6 = 15, so <b>6</b>. Eli added 9 and 15.', pay: 'Dovid counted on!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'It is 6.', pic: PIC.dovid }, { name: 'Avi', say: 'It is 5.', pic: PIC.avi }, { name: 'Eli', say: 'It is 24.', pic: PIC.eli }], right: 0,
+      why: '10, 11, 12, 13, 14, 15: 6 more. 9 + 6 = 15, so <b>6</b>. Eli added 9 and 15. Avi missed a hop.', pay: 'Dovid counted on!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count on: 8, 9, 10, 11.', true]; PV.ask(sc, pad(7, 4, true), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Think: 5 + ? = 12.', true];

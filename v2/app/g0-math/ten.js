@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-reads-p5.webp', alt: 'Shmuli hands a brown book to Eli, who sits up and reaches for it eagerly; Abba watches smiling from behind the bed',
     cover: '/pics/g1-reads-p6.webp', coverAlt: 'Eli points a finger under the lines of the open book while Shmuli holds his breath and Abba looks on',
     end: '/pics/g1-reads-p8.webp', endAlt: 'Hop sits up on the bed and looks at Eli, who reads to him from a brown book, while the moon shines in the window',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var why = function (a) { return 'Count the empty boxes: ' + (10 - a) + '. ' + a + ' and <b>' + (10 - a) + '</b> make 10.'; };
   /* he fills the frame, then writes how many he put */
   var fill = function (a, say) { a = a || R(1, 9); var it = G1M.add(a, 10 - a, say || a + ' stories read. Fill to 10.', why(a));
@@ -57,8 +57,8 @@
     var it = fill(5); it.pay = '5 and 5!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the empty boxes.', true];
     PV.ask(sc, { kind: 'who', say: '4 and what make 10? Who\'s right?', show: F(4) + BG('4 and ? make 10'),
-      opts: [{ name: 'Dovid', say: 'It is 6.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 4.', pic: PIC.eli }], right: 0,
-      why: '6 boxes are empty: 4 and <b>6</b> make 10. Eli counted the full ones.', pay: 'Dovid counted the empty boxes!' }, 'learn', PV.go);
+      opts: [{ name: 'Eli', say: 'It is 4.', pic: PIC.eli }, { name: 'Avi', say: 'It is 5.', pic: PIC.avi }, { name: 'Dovid', say: 'It is 6.', pic: PIC.dovid }], right: 2,
+      why: '6 boxes are empty: 4 and <b>6</b> make 10. Eli counted the full ones. Avi missed a box.', pay: 'Dovid counted the empty boxes!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the empty boxes.', true]; PV.ask(sc, friend(9), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Does each pair make 10?', true]; PV.ask(sc, pairs(), 'learn', PV.go); } });

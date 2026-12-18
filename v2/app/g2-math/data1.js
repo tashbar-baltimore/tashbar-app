@@ -3,7 +3,7 @@
    Story: the class sticker chart and a vote for the Chol Hamoed trip. Graphs are drawn as the math model; scenes come from the library. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-stat0401-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-math-stat0401-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var SETS = [
     { cats: ['Dovid', 'Chaim', 'Avi', 'Eli'], what: 'stickers', q: function (c) { return 'How many stickers does ' + c + ' have?'; }, who: function (c) { return c; } },
     { cats: ['Potato', 'Lokshen', 'Apple', 'Rice'], what: 'votes', q: function (c) { return 'How many boys chose ' + c + ' kugel?'; }, who: function (c) { return c; } },
@@ -74,8 +74,8 @@
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look across from the top of the bar.', true];
     var d = { s: SETS[1], v: [5, 6, 2, 4], pic: false };
     PV.ask(sc, { kind: 'who', say: 'How many chose Lokshen? Who\'s right?', show: graph(d),
-      opts: [{ name: 'Chaim', say: '5, I read the bar', pic: PIC.chaim }, { name: 'Avi', say: '6, I read the bar', pic: PIC.avi }], right: 1,
-      why: 'Chaim read the bar next to it. Go to the top of the Lokshen bar, then across: 6.', pay: 'Avi read the number!' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '5, I read the bar', pic: PIC.chaim }, { name: 'Avi', say: '6, I read the bar', pic: PIC.avi }, { name: 'Eli', say: '17, I added the bars', pic: PIC.eli }], right: 1,
+      why: 'Chaim read the bar next to it. Go to the top of the Lokshen bar, then across: 6. Eli added every bar, not just one.', pay: 'Avi read the number!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find both numbers. Then subtract.', true]; var it = I.more(); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.build(true, 1); PV.ask(sc, it, 'learn', PV.go); } });

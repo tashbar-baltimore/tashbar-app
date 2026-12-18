@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-snack-p2.webp', alt: 'One boy holds up a big plum and the other holds a warm bun at their snack stand',
     end: '/pics/g1-snack-p8.webp', endAlt: 'A crowd of happy boys eat plums and buns at the stand',
     cover: '/pics/g1-snack-cover.webp', coverAlt: 'Two smiling boys behind their snack stand with a bowl of plums',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var small = function () { var a = R(1, 8); return A(a, R(1, 10 - a)); };
   var past = function () { var a = R(3, 9); return A(a, R(11 - a, 9)); };
   var I = {
@@ -61,8 +61,8 @@
     var it = A(5, 2); it.pay = '7!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Put 2 more. Count them all.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 6 + 2? Who\'s right?', show: FR(6, 2) + BG('6 + 2'),
-      opts: [{ name: 'Dovid', say: '7', pic: PIC.dovid }, { name: 'Eli', say: '8', pic: PIC.eli }], right: 1,
-      why: '6 and 2 more: 7, 8. <b>8</b>. Dovid put only 1 more.', pay: 'Eli counted them all!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '7', pic: PIC.dovid }, { name: 'Eli', say: '8', pic: PIC.eli }, { name: 'Avi', say: '62', pic: PIC.avi }], right: 1,
+      why: '6 and 2 more: 7, 8. <b>8</b>. Dovid put only 1 more. Avi wrote 6 and 2 side by side.', pay: 'Eli counted them all!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Fill the frame. Then count on.', true]; PV.ask(sc, A(7, 4), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the red. Then the blue.', true];

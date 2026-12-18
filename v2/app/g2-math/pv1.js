@@ -5,7 +5,7 @@
    the big moment (pack the Kiddush order), What went wrong?, mixed review x4, check 6 (pass 5) with set B, Done. */
 (function () {
   var R = PV.rnd, P = PV.pick, H = PV.hto;
-  var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', chaim: '/pics/core-f-cast-chaim.webp' };
+  var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', chaim: '/pics/core-f-cast-chaim.webp', eli: '/pics/core-f-cast-eli.webp' };
   var noZero = function () { return R(1, 9) * 100 + R(1, 9) * 10 + R(1, 9); };
   var withZero = function () { return P([R(1, 9) * 100 + R(1, 9), R(1, 9) * 100 + R(1, 9) * 10]); };
   var PLACEW = ['hundreds', 'tens', 'ones'];
@@ -114,8 +114,8 @@
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count each kind. Then read the number.', true];
     PV.ask(sc, { kind: 'who', say: 'Zeidy packed this. <em>Who\'s right?</em>', show: '<div class="picbox" style="min-height:0">' + PV.pieces(5, 0, 7, 8) + '</div>',
-      opts: [{ name: 'Dovid', say: '57', pic: PIC.dovid }, { name: 'Avi', say: '507', pic: PIC.avi }], right: 1,
-      why: 'Count the boxes: 5 hundreds. 57 is too small. No trays? Write 0: <b>507</b>.', pay: 'Avi kept the 0 in the tens place: 507.' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '57', pic: PIC.dovid }, { name: 'Avi', say: '507', pic: PIC.avi }, { name: 'Eli', say: '570', pic: PIC.eli }], right: 1,
+      why: 'Count the boxes: 5 hundreds. 57 is too small. No trays? Write 0: <b>507</b>. Eli put the 0 in the ones.', pay: 'Avi kept the 0 in the tens place: 507.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we5', sec: 'together', label: 'Together: trade', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 134, start: [0, 13, 4], say: 'Zeidy has 13 trays. Trade, then check.', pay: '13 trays = 1 box and 3 trays: 134.' }, 'learn', PV.go);

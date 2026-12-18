@@ -3,7 +3,7 @@
    Story: bookmarks for the first graders' Chumash party. Rulers are drawn as the math model; scenes come from the library. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-meas0402-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-math-meas0402-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var two = function (a, b) { return '<div>' + PV.ruler(0, a, { cm: true, color: '#c0392b' }) + '</div><div>' + PV.ruler(0, b, { cm: true, color: '#2c6aad' }) + '</div>'; };
   var EST = [['a crayon', 9, ['9 cm', '9 inches', '90 cm']], ['an eraser', 5, ['5 cm', '5 inches', '50 cm']], ['a Chumash', 25, ['25 cm', '25 inches', '2 cm']], ['a pencil', 18, ['18 cm', '18 inches', '1 cm']]];
   var I = {
@@ -64,8 +64,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at 0. Find the end.', false]; var it = I.tap(7, 7); it.say = 'Measure with me. Where does it end?'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Where does it start?', true];
     PV.ask(sc, { kind: 'who', say: 'How long is it? Who\'s right?', show: PV.ruler(3, 8, { cm: true }),
-      opts: [{ name: 'Chaim', say: '11 cm, it ends at 11', pic: PIC.chaim }, { name: 'Avi', say: '8 cm, from 3 to 11', pic: PIC.avi }], right: 1,
-      why: 'It starts at 3. 11 − 3 = 8 cm.', pay: 'Avi saw it starts at 3!' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '11 cm, it ends at 11', pic: PIC.chaim }, { name: 'Avi', say: '8 cm, from 3 to 11', pic: PIC.avi }, { name: 'Eli', say: '14 cm, 11 + 3', pic: PIC.eli }], right: 1,
+      why: 'It starts at 3. 11 − 3 = 8 cm. Eli added the start.', pay: 'Avi saw it starts at 3!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find both numbers. Then subtract.', true]; PV.ask(sc, I.longer(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.est(), 'learn', PV.go); } });

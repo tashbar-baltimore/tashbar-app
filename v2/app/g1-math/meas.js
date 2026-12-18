@@ -9,7 +9,7 @@
   var PIC = { scene: '/pics/g1-pita-p4.webp', alt: 'Shmuli and Eli pull hard on Pita\'s red rope while Pita sits still in the mud',
     cover: '/pics/g1-pita-p3.webp', coverAlt: 'Zeidy stands at the edge of the mud with his hands on his hips while Pita keeps sitting',
     end: '/pics/g1-pita-p7.webp', endAlt: 'Shmuli sits covered in mud in the puddle, smiling, while Pita eats the fig',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   /* a rope drawn with its cubes (gap: cubes with spaces between, the mistake) */
   var ROPE = function (n, col, lab, cubes, gap) { var h = '';
     for (var k = 0; k < (cubes == null ? n : cubes); k++) h += '<span class="ucube"' + (gap ? ' style="margin-right:3.5%"' : '') + '></span>';
@@ -61,8 +61,8 @@
     var it = units(9); it.pay = '9 cubes!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at the gaps.', true];
     PV.ask(sc, { kind: 'who', say: 'How long is this rope?', show: ROPE(7, COL[2], '', 5, true),
-      opts: [{ name: 'Dovid', say: '5 cubes. I counted them.', pic: PIC.dovid }, { name: 'Eli', say: 'Not 5. The cubes have gaps.', pic: PIC.eli }], right: 1,
-      why: 'The cubes have gaps, so 5 is too small. With no gaps it is 7 cubes.', pay: 'No gaps!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '5 cubes. I counted them.', pic: PIC.dovid }, { name: 'Eli', say: 'Not 5. The cubes have gaps.', pic: PIC.eli }, { name: 'Avi', say: '7 cubes. I see 7.', pic: PIC.avi }], right: 1,
+      why: 'The cubes have gaps, so 5 is too small. With no gaps it is 7 cubes. Avi guessed. Count with no gaps to know.', pay: 'No gaps!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the cubes under each rope.', true]; PV.ask(sc, longest(1), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Take the short one from the long one.', true]; PV.ask(sc, diff(), 'learn', PV.go); } });

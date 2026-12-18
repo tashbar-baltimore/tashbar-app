@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-shabbos-street-bg.webp', alt: 'A quiet stone street in golden light, with a bakery window full of challah rolls under a striped awning',
     cover: '/pics/core-f-cast-abba.webp', coverAlt: 'Abba, a bearded father in a baker\'s apron, holding a braided challah',
     end: '/pics/g1-hop-p8.webp', endAlt: 'Abba holds his hat upside down with Hop the bunny inside it while Shmuli and Dov laugh',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var SAY = function (t) { var a = []; for (var i = 1; i <= t; i++) a.push(i * 10); return a.join(', '); };
   var trays = function (t) { t = t || R(2, 9); return { kind: 'pad', n: t * 10, max: 3, say: 'How many rolls? Count by tens.', show: T(t, 0), short: 'trays ' + t, why: 'Count by tens: ' + SAY(t).replace(/(\d+)$/, '<b>$1</b>') + '.' }; };
   var chart = function (s, need, say) { s = s || R(1, 6) * 10; need = need || 3; return { kind: 'hchart', mode: 'seq', max: 100, shown: [s], j: 10, need: need, n: s + 10 * need, line: 'Go one row down each time.',
@@ -53,8 +53,8 @@
     var it = trays(5); it.pay = '50!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['A whole tray more.', true];
     PV.ask(sc, { kind: 'who', say: 'By tens: 60, 70, ? Who\'s right?', show: BG('60, 70, ?'),
-      opts: [{ name: 'Dovid', say: 'It is 80.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 71.', pic: PIC.eli }], right: 0,
-      why: 'By tens: 60, 70, <b>80</b>. 71 is counting by ones.', pay: 'Dovid counted by tens!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'It is 90.', pic: PIC.dovid }, { name: 'Avi', say: 'It is 80.', pic: PIC.avi }, { name: 'Eli', say: 'It is 71.', pic: PIC.eli }], right: 1,
+      why: 'By tens: 60, 70, <b>80</b>. 71 is counting by ones. Dovid jumped two tens.', pay: 'Avi counted by tens!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Go one row down.', true]; PV.ask(sc, chart(30, 2), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['After 90 comes 100.', true]; PV.ask(sc, next(90), 'learn', PV.go); } });
