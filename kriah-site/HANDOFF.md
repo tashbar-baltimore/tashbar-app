@@ -72,8 +72,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   good", card 0 solid; extra right reads now counted on the day's last entry, x[4]; solid skills back weekly, 2 warm-up places); W5 the
   evening card says "Done today: ... Next time: ..."; W6 a right "point to" tap (src 'k') no longer clears a misread skill (Yosef got
   "Fix it: Kometz"). Next: run `tests/play-chromebook.js` (4x CPU, 1366x768).
-- FOR HEART: W7 a placed boy gets "27 new crown jewels!" on day 2 (checkup reads + first warm-up turn many skills solid at once).
-- FOR PLACE: W8 a boy who reads everything right is asked ~100 cards; the intro says "about 10 minutes" and "He looks at the sky".
+- W7 FIXED (018i8rBt, fed6cd2c7): a jewel for a skill taught before where he was placed is `old` (treasury, lights) and never cheered; play-week checks Dovid.
+- W8 FIXED (018i8rBt, fed6cd2c7): the how-to says "He reads the big card at the top"; the checkup says 10 to 15 minutes.
 
 ### STRUCTURE (DONE 03:24 UTC, session_01RHWB4AadgYrmngrR2ysfxB)
 - app.js split, no change in behaviour: app-door.js (sign-in, sign-up, microphone), app-grownups.js (boys, class, school, Voice Library,
