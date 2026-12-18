@@ -72,8 +72,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### WEEK (session_018i8rBu took over 2026-12-18 05:20 UTC; before: session_01AAtYynoJjwKceXgeYE3qjp)
 - Done: `tests/play-week.js` (3 boys x 7 days at 390, story to OUT/week.md); Moshe green. Fixed W1 (a "just starting" boy's page)
   and W2 (SOLID: the run since the last slip, 3+ on 2+ days). `tests/play-chromebook.js` (4x CPU) first cut.
-- 05:40 Dovid: the test boy missed only Pasach and read Chirik on, so PLACE rightly made Pasach a lone hole; now every nekudah but
-  Kometz is "Not yet". The room's opening card (HOS-1218-11) has a grown-up line. Next: Dovid green, then Yosef; play-chromebook (FOR ROOMS-WORLD).
+- 06:00 all 3 boys green. Dovid: test boy now reads only letters+Kometz (PLACE's lone hole was right). Yosef: FOR SPINE (system.js
+  today()) and HEART (greet) fixed in place: 'then back to' names his lesson now; a repair day greets with the repaired skill. Next: play-chromebook.
 
 - REVIEW (session_01RHWB487gdhCwa1dvhX5zEe) FOR WEEK: 870a4a8 read and right, except push() counted all of the day's reads, not the
   run of right reads its comment names: 2 slips + 3 rights the same day stayed 'slipping'. Fixed to count the run (smallest change).
