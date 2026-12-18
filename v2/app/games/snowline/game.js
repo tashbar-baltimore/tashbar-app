@@ -200,13 +200,14 @@ function start(id, race) {
   W.setMood(ch); W.lanterns(has('lanterns')); W.gold(has('gold')); W.speed(race ? 15.5 : 13); W.ride(true); W.tuck(false); SFX.wind(true, 0.04); SFX.music(race ? 'game-music-boss' : 'game-music-play'); SFX.level(0); K.sound('game-jingle-start', 0.5);
   ui.innerHTML = '<div class="sl-run"><div id="hud"></div><div class="sl-card" id="card"></div><div class="sl-why" id="why" hidden></div><div class="sl-hint" id="hint" hidden></div></div>';
   hud();
-  const lines = race ? ['Race run! Every sound of this slope, fast.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to win the race.'] : SLOPE[ch].concat(CHALLENGE[ch] ? ['Slope challenge: ' + CHALLENGE[ch][0]] : []);
+  const again = !race && P.seenCh && P.seenCh[ch]; P.seenCh = P.seenCh || {}; P.seenCh[ch] = 1;   /* J4 review 1: on a replay, one short line, not the 3-line intro */
+  const lines = race ? ['Race run! Every sound of this slope, fast.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to win the race.'] : again ? [CHALLENGE[ch] ? 'Slope challenge: ' + CHALLENGE[ch][0] : SLOPE[ch][0]] : SLOPE[ch].concat(CHALLENGE[ch] ? ['Slope challenge: ' + CHALLENGE[ch][0]] : []);
   card('<div class="sl-intro">' + guide(lines, 'small') + '</div>');
   S.speak(lines.join(' '));
-  const run = R; setTimeout(() => { if (R === run) next(); }, race ? 3800 : 4800);
+  const run = R; setTimeout(() => { if (R === run) next(); }, race ? 3800 : again ? 2600 : 4800);
 }
 function hud() { $('#hud').innerHTML = S.hud() + '<div class="sl-tag" id="tag"></div>'; S.wire(); }
-function card(html) { const c = $('#card'); if (c) c.innerHTML = html; }
+function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 let cur = null, armed = false, seq = 0;
 function next() {
@@ -225,7 +226,7 @@ function next() {
   if (!again && !R.race && !R.twist && R.q.length >= 15 && R.k === 9) twistStart();   /* the 5th gate from the end */
   it.again = again; cur = it; armed = false; seq++; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
   const p = HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
-  card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.review ? 'Review: ' + lvName : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
+  card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
     '<button class="sl-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5a3d0a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5a3d0a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="sl-how" id="how">How to do it</button></div>');
   $('#hear').onclick = () => S.speak(p.say);
   $('#how').onclick = () => howTo(it);
@@ -341,6 +342,7 @@ function passed(ok) {
       const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i)), others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
       R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) });
     }
+    const qc = $('#card'); if (qc) qc.style.visibility = 'hidden';   /* J4 review 1: the question card never peeks out under the miss card */
     const h = HP.howTo(it), w = $('#why'); w.hidden = false; w.className = 'sl-why miss';
     const rem = HP.remember(it, it.right);   /* his gate crossed out beside the right one (review 2), the sounds, the real rule */
     w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>'   /* a fit card says its sentence once, under the gates (re-review) */ +
