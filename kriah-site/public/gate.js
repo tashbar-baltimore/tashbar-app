@@ -289,7 +289,7 @@ async function court3(o, K){
   const narrow = matchMedia('(max-aspect-ratio:1599/1000)'); let dockY = -1, dockH = 0, dockRO = null;
   const hangDock = fr => { const d = front.querySelector('.kkdock.kknear'); if(!d || !fr || !narrow.matches){ if(d && dockY>=0){ d.style.transform=''; d.style.top=''; dockY=-1; } return; }
     if(!dockRO){ dockRO = new ResizeObserver(() => { dockH = d.offsetHeight; dockY = -1; }); dockRO.observe(d); dockH = d.offsetHeight; d.style.top = '0px'; d.style.bottom = 'auto'; }
-    const y = Math.round(Math.max(60, Math.min(fr.bottom + 4, innerHeight - dockH - 10))); if(Math.abs(y-dockY) < 1) return; dockY = y; d.style.transform = `translate3d(-50%,${y}px,0)`; };
+    const y = Math.round(Math.max(60, Math.min(fr.bottom + 4, innerHeight - dockH - 34))); if(Math.abs(y-dockY) < 1) return; dockY = y; d.style.transform = `translate3d(-50%,${y}px,0)`; };
   place();
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
