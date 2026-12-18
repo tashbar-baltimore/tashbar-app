@@ -11,7 +11,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'yard');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.YARDBANK, H = win.YARDHELP;
-  const want = 'K1 K2 K3 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4 Q1 Q2 Q3';
+  const want = 'K1 K2 K3 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4 Q1 Q2 Q3 R1 R2 R3';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Yard bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
@@ -23,7 +23,7 @@ module.exports = async function (browser) {
       if (B.judge(l.id, i, a + '1').ok) bad.push(l.id + '#' + i + ' a wrong load is judged right');
       if ('right' in it || 'key' in it) bad.push(l.id + '#' + i + ' the page item holds its key');
       const sh = H.show(it), h = H.howTo(it); if (!sh || !sh.html || !sh.say || !H.why(it, a) || !H.missSay(it, a) || !h.steps.length) bad.push(l.id + '#' + i + ' help');
-      if (/which|has|stretch|cmp|hop/.test(it.op)) { const ch = H.choices(it).map(String); if (ch.indexOf(String(a)) < 0) bad.push(l.id + '#' + i + ' the key is not among the choices'); }
+      if (/which|has|stretch|cmp|hop|near/.test(it.op)) { const ch = H.choices(it).map(String); if (ch.indexOf(String(a)) < 0) bad.push(l.id + '#' + i + ' the key is not among the choices'); }
     }
   });
   if (bad.length) out.fails.push('Yard bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Yard bank: ' + want.split(' ').length + ' levels in order, ' + n + ' items checked, keys, judge, help and choices right');
@@ -50,12 +50,12 @@ module.exports = async function (browser) {
         keyOnPage = keyOnPage || JSON.stringify(s.cur).indexOf('right') >= 0;
         const id = s.cur.lv + ':' + s.cur.i; if (!s.again && seen[id]) twice = true; seen[id] = 1;
         const right = B.judge(s.cur.lv, s.cur.i, '__').right, m = !s.again && miss.indexOf(k) >= 0;
-        const v = m ? (s.cur.op === 'order' ? right.split(', ').reverse().join(', ') : String(Number(right) + 10)) : right;
+        const v = m ? (s.cur.op === 'order' ? right.split(', ').reverse().join(', ') : s.cur.op === 'near' ? String(String(s.cur.d[1]) === right ? s.cur.d[2] : s.cur.d[1]) : String(Number(right) + 10)) : right;   /* near: the farther wagon */
         if (m) missed++; sent++;
         const seq0 = await pg.evaluate(() => window.__yard.state().seq);
         await pg.evaluate(v => window.__yard.send(v), v);
         if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 });
-          const load = /build|place|join|jump|part|hop/.test(s.cur.op), txt = (await pg.textContent('#why')).replace('Got it', '').trim();
+          const load = /build|est|place|join|jump|part|hop/.test(s.cur.op), txt = (await pg.textContent('#why')).replace('Got it', '').trim();
           if (load) { await pg.waitForTimeout(3500); const fx = await pg.evaluate(() => window.__yard.W.missFx());
             if (fx.ghosts && !fx.marks) out.fails.push('Yard ' + tag + ': missing pieces (' + s.cur.lv + ') have no bright +n marker over them (YARD-R15)');
             if (!(fx.ghosts + fx.extras)) out.fails.push('Yard ' + tag + ': a wrong load (' + s.cur.lv + ') shows no ghost and no extra piece');
@@ -108,8 +108,11 @@ module.exports = async function (browser) {
         else if (it.op === 'stretch') { const g = String(it.d[0]).padStart(3, '0').split('').map(Number);   /* he writes what each pile is worth */
           for (let j = it.d[0] < 100 ? 1 : 0; j < 3; j++) { await pg.click('.yd-pile[data-i="' + j + '"]'); for (const c of String(g[j] * [100, 10, 1][j])) await pg.click('.yd-key[data-k="' + c + '"]'); } }
         else if (it.op === 'cmp') { if (it.d[0] === it.d[1]) await pg.click('#same'); else await pg.keyboard.press(it.d[0] > it.d[1] ? '1' : '2'); }   /* the bigger wagon */
+        else if (it.op === 'near') await pg.keyboard.press(String(B.judge(it.lv, it.i, '').right) === String(it.d[1]) ? '1' : '2');   /* the nearer wagon */
+        else if (it.op === 'est') { const g = String(B.judge(it.lv, it.i, '').right).padStart(3, '0').split('').map(Number);   /* he builds the estimate */
+          for (let j = 0; j < 3; j++) for (let c = 0; c < g[j]; c++) await pg.click('.yd-pm[data-k="' + ['h', 't', 'o'][j] + '"][data-d="1"]'); }
         if (await pg.evaluate(() => { const t = document.querySelector('#trade'); return !!(t && !t.hidden && /ten|one/i.test(t.textContent)); })) trades++;
-        if (it.op !== 'cmp') await pg.click('#send');
+        if (it.op !== 'cmp' && it.op !== 'near') await pg.click('#send');
         await pg.waitForFunction(q => !!document.querySelector('#gotit') || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
         if (await pg.$('#gotit')) { out.fails.push('Yard taps ' + lv + ': loading ' + it.d.join(' ') + ' with the buttons was judged wrong'); break; }
         ok++;
@@ -185,7 +188,7 @@ module.exports = async function (browser) {
   }
   if (/^taps:/.test(process.env.YARD_ONLY || '')) { for (const lv of process.env.YARD_ONLY.slice(5).split(',')) await taps(lv, 3); return out; }   /* YARD_ONLY=taps:A8,A6: the bank and only those levels, played with the buttons */
   if (process.env.YARD_ONLY === 'race') { await opening(1366, 768); await opening(390, 844); await race(1366, 768, [3]); await race(390, 844, []); return out; }   /* only the Gate Raising */
-  await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3); await taps('A7', 3); await taps('A8', 3); await taps('A9', 2); await taps('D1', 3); await taps('D2', 3); await taps('D3', 2); await taps('D4', 3); await taps('Q1', 2); await taps('Q2', 3); await taps('Q3', 3);
+  await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3); await taps('A7', 3); await taps('A8', 3); await taps('A9', 2); await taps('D1', 3); await taps('D2', 3); await taps('D3', 2); await taps('D4', 3); await taps('Q1', 2); await taps('Q2', 3); await taps('Q3', 3); await taps('R1', 3); await taps('R2', 3); await taps('R3', 3);
   await taps('K3', 3); await taps('K4', 3); await taps('K2', 2);   /* The Tiny Yard (YARD-K) */
   /* 4. The Gate Raising (GDIR suspense, 2026-12-17): the piers stand, each right load sets an arch stone, the 9th first-try right the gold keystone;
         a win shows the family walking in through the gate (Skip only), then the end card */
@@ -207,7 +210,7 @@ module.exports = async function (browser) {
         if (!s.R) break;
         if (s.right < 9 && await pg.evaluate(() => window.__yard.W.keyIn())) keyEarly = true;
         const right = B.judge(s.cur.lv, s.cur.i, '__').right, m = !s.again && miss.indexOf(k) >= 0;
-        const v = m ? (s.cur.op === 'order' ? right.split(', ').reverse().join(', ') : String(Number(right) + 10)) : right;
+        const v = m ? (s.cur.op === 'order' ? right.split(', ').reverse().join(', ') : s.cur.op === 'near' ? String(String(s.cur.d[1]) === right ? s.cur.d[2] : s.cur.d[1]) : String(Number(right) + 10)) : right;   /* near: the farther wagon */
         const seq0 = await pg.evaluate(() => window.__yard.state().seq);
         await pg.evaluate(v => window.__yard.send(v), v);
         if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 }); await pg.click('#gotit'); }
