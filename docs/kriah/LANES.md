@@ -40,7 +40,7 @@ of the prompt, take the first of these with no session in "Taken by", in this or
 
 ## CLEAR seats (prompt: clarity, 2026-12-18; work on `claude/kriyah-system`)
 
-CLEAR-1: session_01MRZDZKx58J3oEfVtFaoZaV, 14:22 UTC (THE COURTYARD, Chromebook)
+CLEAR-1: session_01T4M7XohLYB1uhfqGnpszgu took over 18:02 UTC (quiet since 14:22, no commits); before: session_01MRZDZKx58J3oEfVtFaoZaV (THE COURTYARD, Chromebook)
 CLEAR-2: session_016N866tFFisnfQMD6NS7rgv, 14:22 UTC (THE COURTYARD, phone). 15:08: DONE phone courtyard: gold sign under the fountain, alone before the lesson; Garden gold after it; scores in LESSONS-LOOK. Waits on: CLEAR-1's top bar (match on phone). HANDOFF CLEAR-2.
 CLEAR-3: session_01MRZDZJPMLQC25PrMt4hAFQ, 14:24 UTC (LESSON 1, the first minute): DONE 15:55 UTC; tiles one at a time as named, quiet shown, letter biggest, lamps step back, grown-up 18 px; play-firstminute.js. HANDOFF CLEAR-3.
 CLEAR-4: session_01T4M7XpALF4RFgd8eCsqptm, 14:22 UTC (THE FIRST WEEK): 15:04 DONE stretch before Show me (Yanky), end card's next step, Garden gold plate; courtyard after the lesson matches (CLEAR-2). HANDOFF CLEAR-4.
