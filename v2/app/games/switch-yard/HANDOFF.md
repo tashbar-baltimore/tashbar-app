@@ -215,3 +215,6 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 - IR3 for g3-49: T4 had also GRAM.L03.35 (a new lesson from 3L2 today), but T4 uses brought and thought, which g3-49 does not teach; so g3-49 got its own line and T4 lost that also (program.json too).
 - Review SW-11 asked. Next step after it: g3-25 (combining sentences), g3-32, g3-33, g3-36, g3-37 (read each lesson's head first); after Coming soon, ZOOM-AND-TRICKS.
 - 09:38 UTC: SW-11 PASS (3L2, 0 wrong in 120 cars). Its note fixed: IR3 cars now use names, no I, we, me, us or his (g3-49 keeps pronouns for Lesson 51). Bank ok; 390 IR3 ok. Next step: batch 9: g3-25, g3-32, g3-33, g3-36, g3-37 (read each lesson's head first).
+### Batch 9 (built 2026-12-18 13:38 UTC, 3G): PR3, AG3, TF3, WL3 (p5) for g3-32, g3-33, g3-36, g3-37
+- Rules in each line's head. Review SW-12 asked. Coming soon Switch Yard 86.
+- Next step after SW-12: g3-25 (combining sentences: needs a kind that fits; maybe a pick of the joined sentence), g3-39, g3-40, g3-42 (contractions), g3-44 (helping verbs; HV4 may fit only if its words are all taught), then g3-46.. ; after Coming soon, ZOOM-AND-TRICKS.
