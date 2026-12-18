@@ -86,14 +86,10 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 - 03:38 UTC: the pre-live link runs the split (b0e60d8): every screen's code there, sign-up opens, 0 errors at 390 and 1366.
 ### SPINE (course.js, system.js, course parts of app.js and quest.js) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:08 UTC 12-18
-- Done: the record, placement, daily order, gates, repair, one ladder, Chumash Hall. 06:11 (3920bfc): a dotted letter with a said
-  Sheva: the reader read דִּבְּרוּ "dee-b'roo", now "dib-b'roo"; dot lesson line names it; check-items reads 10 such words.
-- FOR ITEMS: n:dagesh and later lists may use such real words (דִּבְּרוּ); FOR ROOMS-ART: check-items has 42 FAILs, all room
-  pictures with no row in tests/picture-hebrew.js (kk-room-tower3-*).
-- 06:17 (25c762a): WEEK W2 read; fixed push() folding reads into a 'point to' entry (spine has the boy).
-- 06:22 (c2c3b36): course shelf sorted by the lesson each book opens at, numbered 1, 2, 3 (play-library checks it).
-- REVIEW 06:45 (01WBvMX1) of 3920bfc: right (דִּבְּרוּ marks, rule line); reader also right on תִּשְׁבְּתוּ, מִשְׁפְּטֵי, אַתְּ, יִתְגַּדַּל, לִבְּךָ. Soft: is שַׁבְּתוֹ (reader test) a real word? else שַׁבְּתוֹת.
-
+- Done: record, placement, daily order, gates, repair, ladder, Chumash Hall; 06:11 (3920bfc) a dotted letter's Sheva is said (דִּבְּרוּ dib-b'roo).
+- FOR ITEMS: n:dagesh lists may use real words like דִּבְּרוּ.
+- 06:17 (25c762a): WEEK W2 read; fixed push() folding reads into a 'point to' entry (spine has the boy). 06:22 (c2c3b36): shelf in course order.
+- REVIEW 06:45 (01WBvMX1) of 3920bfc and 80ac634: right; reader also right on תִּשְׁבְּתוּ, מִשְׁפְּטֵי, אַתְּ, יִתְגַּדַּל. Its soft point (is שַׁבְּתוֹ real?): the table now uses לִבְּךָ.
 ### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
 - Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1
   picture words when they come. Waits on: more pesukim only from a printed chumash (CHUMASH).
@@ -102,8 +98,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Next: re-run SIM_SWEEP sim, spine, play-system, play-garden, check-onedoor after each SPINE/ITEMS/PLACE change; add PLACE's boys
   with PLACE. 06:02 (018i8rBu): play-secret.js plays a repair in a finished land's room (secret place, General once, phone glide) green.
 
-### LESSONS (tests/play-lessons.js, docs/kriah/LESSONS-LOOK.md)
-- Done: all 67 replayed at 390 and 1366 on the pre-live system. Next: each painted room's lessons (FROM/TO) as ROOMS-ART brings it.
+### LESSONS (play-lessons.js, LESSONS-LOOK.md) (session_016N866v, 2026-12-18 06:15 UTC)
+- Done: all 67 (12-17); 35-66 in the 7 new painted rooms 64/64 ok, looked at. Next: each new room's lessons as ROOMS-ART brings it. FOR ROOMS-STAGE: Chumash Hall unlit lights are dark specks (LESSONS-LOOK).
 
 ### CHECK (docs/kriah/CHECK.md, tests/check-reader2.js)
 - Next: read each new piece on `claude/kriyah-system` the day it lands (git log), letter by letter; weekly fresh read of ITEMS-SPELLED.md.
@@ -116,7 +112,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 ### Warm-up Garden (PRACTICE) - session_01BjtXCTg6L1eSwQXSa2DcFu since 06:22 UTC 12-18
 - Done: every Garden game reads the one record; HOS-1218-15 a miss costs a step, quietly (race: same one again after 0.8 s; Catch: one back; Build: last piece off; Which picture?: comes back at the end; tests/play-miss.js).
-- Lessons: a tapped mix-up's fix shows both memory pictures (quest.js `mixOf`); warm-up drill "Which one is ...?" (course.js `drill`): his pair 4, else a most-mixed taught pair 2; not scored. Next: look at the drill at both sizes; more most-mixed drills in the Garden. Checks: check-items, play-lessonfix. Waits: hear-it-tap-it (recordings).
+- Lessons: a tapped mix-up's fix shows both memory pictures (quest.js `mixOf`); warm-up drill "Which one is ...?" (course.js `drill`): his pair 4, else a most-mixed taught pair 2; not scored. Looked at both sizes. Next: more most-mixed drills in the Garden. Checks: check-items, play-lessonfix. Waits: hear-it-tap-it (recordings).
 
 ### HEART (heart.js)
 - Done: wins, welcome back, calm, chest, shield, his shelf in My palace, land-won line.
@@ -138,14 +134,19 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### ROOMS-WORLD (world.js, gate.js, kksound.js)
 - Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain; people fade behind plates. HOS-1218-14: `ring.js` (floating icons) in the Garden and the palace; next: the phone courtyard dock, the Library shelf.
 - Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FIXED (011PPoh3): play-local's garden door click came during the fly-in after openDoors (kk.js waits 2.6 s now). FOR HOS-1218-14 (018i8rBt), seen on the pre-live link 06:35 UTC at 390: the front icon's name tag ('Garden / After your lesson') sits on the gold lesson sign's top edge and handles; lift the ring's tag or the ring a little.
-
 ### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
 - Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says
   "Grown-up: read it to him" (`KKSay.why`). Waits on: the 167 recordings (+9 tour-* lines added after they were sent): mp3, `art/sounds/` + rows, ids in `REC`; play-noread, check-voice.
-
 - REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
+### HEBREW-PROOF (session_01AAtYyjqmz7XoaVhpozvfqz since 06:25 UTC 12-18)
+- DONE 06:29: every pointed word in public/*.js linted (finals, dots, Shin dots, Divine Name: clean); 674 real words, meanings, pegs,
+  library and course.js lines, Bereishis 1:1-13 read by eye. Fixed (fc128a02c): זָקָן = a beard; 9 kodesh sounds missed a doubled letter.
+  Left: brain.js (old, not used by the course) writes sounds without doubled letters. SECOND EYE wanted on fc128a02c.
 ### SHIP (the branch, the pre-live link, the one pull request)
 - Done 05:55 UTC 12-18: HoS note lists his 12-18 changes 1-13 and links straight to the pre-live link; branch green locally (checks,
   sim, play-system/start/path). Local screen tests need `node kriah-site/tools/site-art.js` first (else play-path's pictures FAIL).
 - Next: HOS-1218-14/-15 into the note when fixed; ask the HoS (one line) to play the link again; merge origin/main every few hours. When he says yes: the one pull request from `docs/kriah/SHIP-PR-DRAFT.md`; play live at both sizes.
 - Waits on: the HoS's look.
+### LINE-EDIT, LISTENER (session_011PPoh4ju3Q, 12-18 from 06:27 UTC)
+- LINE-EDIT done 06:50: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
+- LISTENER done 07:10: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.

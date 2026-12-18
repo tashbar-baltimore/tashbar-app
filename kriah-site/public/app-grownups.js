@@ -12,7 +12,7 @@ async function boysPage(){ BID = null; K = null; RUN = null;
    <h3>${boys.length?'Add another boy':'His first name'}</h3>
    <div class="row"><input class="in" id="bn" placeholder="First name or nickname" maxlength="30" autocomplete="off"><button id="addb" class="${boys.length||staff?'':'gold'}">Add</button></div><p class="err" id="err"></p>
    <p class="note">First name or a nickname only. No last name is needed.</p></section>
-   ${boys.length ? `<section class="panel"><h3 style="margin-top:0">His rebbe</h3><p class="muted">If his rebbe uses this too, type the class code he gives you. Then his rebbe can see his gap map and practice with him.</p>
+   ${boys.length ? `<section class="panel"><h3 style="margin-top:0">His rebbe</h3><p class="muted">If his rebbe uses this too, type the class code he gives you. Then his rebbe can see what he still needs and practice with him.</p>
    <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> <span class="muted">${b.classId?'is in '+esc(b.className||'a class'):'no class yet'}</span></div>
      ${b.classId?`<button data-leave="${esc(b.id)}">Leave the class</button>`:`<input class="in" style="width:9em" placeholder="Class code" data-code="${esc(b.id)}"><button data-join="${esc(b.id)}">Join</button>`}
      ${Store.mine(b)?`<button class="plain" data-rm="${esc(b.id)}">Remove</button>`:`<button class="plain" data-step="${esc(b.id)}">Stop seeing him</button>`}</div>`).join('')}</div><p class="err" id="err2"></p></section>`:''}
