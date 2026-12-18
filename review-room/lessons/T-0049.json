@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7. Strand 7 'Words and language', step 6. He reads most of the library article The Day the Dam Broke (the Johnstown flood of 1889) and the whole library poem After the Water, in their own words, and fills a word-and-sound file: a wall of water, the river took, We again and again, it's you. New for Grade 7: hyperbole, and how word choice and repeated sounds (repeated words, repeated first sounds, a long piled-up list, a short line) shape meaning and tone. Watch me uses 1.0's own camp lines once. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0049",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -178,8 +178,7 @@
      ],
      "answer": "It fell so thick that no one could see through it.",
      "proof": [
-      "Drivers could not see the car ahead.",
-      "Every road out of town closed by noon."
+      "Drivers could not see the car ahead."
      ],
      "hint": "A wall blocks the way. Read what the drivers could do, and what happened to the roads."
     }
@@ -762,9 +761,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 5,
+  "date": "2026-12-18",
   "notes": "A real article and poem, with word choice, hyperbole and sound each taught and proved. Last case covers hyperbole, metaphor, repetition and tone.",
   "wrongAnswers": [],
   "proofCheck": [
@@ -774,11 +773,13 @@
    },
    {
     "q": "Why does the writer call it a wall of water, and not a lot of water?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Why does the writer say a white wall, and not a lot of snow?",
-    "ok": "yes"
+    "ok": "no",
+    "note": "Scene 4 twin: 'Every road out of town closed by noon.' alone does not show the snow was too thick to see through (roads close for deep snow too). Take it out of the key; keep 'Drivers could not see the car ahead.'"
    },
    {
     "q": "Their repairs were done with mud, rocks and straw. What do those words make you think of the dam?",
@@ -794,7 +795,8 @@
    },
    {
     "q": "Aryeh ran frantically. What does frantically add?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Why does the writer pile up a long list of what the water carried?",
@@ -806,11 +808,13 @@
    },
    {
     "q": "Families who had lost everything chose to stay. Why chose, and not had to?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Why chose to come, and not had to come?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Why does the poet say the river took the bridge, and not flooded it?",
@@ -830,7 +834,8 @@
    },
    {
     "q": "The hands that reach, the hands that hold, the hands that help. What do the repeated words and h sounds do?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Boom, boom, boom and stamp, stamp, stamp. What do the repeated words do?",
@@ -842,10 +847,6 @@
    },
    {
     "q": "The story ends with one word: Home. What tone does it set?",
-    "ok": "yes"
-   },
-   {
-    "q": "How does the writer want you to see the club’s repairs to the dam? Say it with proof.",
     "ok": "yes"
    },
    {
@@ -889,7 +890,9 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [],
+  "mustFix": [
+   "Scene 4 twin (snow wall): take 'Every road out of town closed by noon.' out of the proof key; it does not alone show the snow was too thick to see through (MISTAKES 112)."
+  ],
   "shouldFix": [
    "Scene 11: also accept 'But I have seen what rivers miss, what flood can never take' as proof, since the hint sends him there.",
    "Scenes 8, 9 and last case: some wrong choices are silly ('borrowed the bridge', 'full of water'); use real near-misses.",
@@ -898,15 +901,11 @@
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 6 (Shimmy strutted), 11 twins with two twins scenes, a build-the-because scene (how the writer wants you to see the repairs), three hints that no longer quote their proofs, wrong choices about things on the page, right choices no longer the longest in most questions.",
    "15 Dec 2026 Grade 7 must-fix pass: proof keys complete and exact, real wrong choices, tone question added to check, spelling and picture fixed, kodesh touches listed.",
-   "v5: odd-shape fix (MISTAKES 111/114): the right choices in scenes 4, 4 twin, 6 twin, 8, 8 twin and 11 lost their 'Label:' form; all choices are plain sentences of like length."
+   "v5: odd-shape fix (MISTAKES 111/114): the right choices in scenes 4, 4 twin, 6 twin, 8, 8 twin and 11 lost their 'Label:' form; all choices are plain sentences of like length.",
+   "v6: delta-review must-fix: snow twin proof key: only the sentence that shows no one could see"
   ],
   "changedQs": [
-   "Why does the writer call it a wall of water, and not a lot of water?",
-   "Why does the writer say a white wall, and not a lot of snow?",
-   "Aryeh ran frantically. What does frantically add?",
-   "Families who had lost everything chose to stay. Why chose, and not had to?",
-   "Why chose to come, and not had to come?",
-   "The hands that reach, the hands that hold, the hands that help. What do the repeated words and h sounds do?"
+   "Why does the writer say a white wall, and not a lot of snow?"
   ]
  }
 }
