@@ -10,6 +10,8 @@ _Games Lead 2026-12-03 04:40 UTC (HoS answers): every game has its own guide. En
 
 _Games Lead pass 2026-12-03 04:15 UTC: G-E3 The Switch Yard taken (03:53). The Word Tower and the gap map marked LIVE. G-SWITCH owner filled in (#1289, #1291). Nothing stuck. Plan #2-5 still need builders: starters in `docs/games/STATUS.md`._
 
+_Coordinator pass 2026-12-09 15:30 UTC: live since 09:30: pace in the game's story and a ramp inside a round (#1404). No game pull request open except #925 (Midbar Dash, Kodesh: waits for the HoS). **The builders went quiet again** (only G-E1X pushed in the last 3 hours). **TAKE OVER FIRST** (oldest first; read HANDOFF.md on the work branch and start at NEXT): G-E4 The Case Files (claude/work-game-G-E4-1, last 12-08 18:35; gate 2 in progress, kit and core multi merged in), G-K2 The Star Chart (G-K2-1, 12-08 19:53; gate 2 review 6 rejected, ordered art is in), G-E1W The Word Tower (G-E1W-4, 12-08 20:45; gate 2 3D sample in progress), G-E7 The Sky Garden (G-E7-1, 12-08 21:49; gate 1 passed, gate 2 sample), G-E6 Map and Timeline Flyer (G-E6-1, 12-08 23:23; server for 8 chapters built, page on the world input next), G-E5 The Builders' Yard (G-E5-1, 12-09 03:22; gate 3 work, waits for art GAME-E5-1), G-E3 The Switch Yard (G-E3-1, 12-09 03:44; gate 2 sample The Morning Line), G-E2 Snowline (G-E2-1, 12-09 06:27; gate 2 re-review not passed: look and own-game scores to raise). Seat ART AND SOUND quiet since 12-09 03:10._
+
 _Coordinator pass 2026-12-09 09:30 UTC: live since 06:30: games core phone fit and tenths-only keys (#1397), a right gauge answer in green (#1400), after a gauge miss the zoom shows the answer's tenth (#1402); harbour town models and the canal boat for The Harbour Pilot (#1401, #1403). Open: #1404 pace hook (in its tests). #925 Midbar Dash waits for the HoS (Kodesh). Nothing stuck._
 
 _Coordinator pass 2026-12-09 06:30 UTC: live since 03:30: games core: tap or drag the gauge, a solid keys panel, fits a phone (#1394). Open: #1397 phone question card (in its tests). #925 Midbar Dash waits for the HoS (Kodesh). Nothing stuck._
@@ -36,6 +38,20 @@ _Coordinator pass 2026-12-03 06:40 UTC (master prompt 2.0): **TAKE OVER FIRST: n
 
 _Coordinator pass 2026-12-03 03:40 UTC: live since the Games Lead pass: the gap map (#1277), a teacher can give a game on Independent Study (#1280), the lesson Done-screen door for every game (#1283), minus and point keys (#1285), The Word Tower (#1284, #1287), master prompt 1.5 (#1290). Open and in tests: #1289, #1291, #1292; none stuck. PLAYTEST LEAD taken over (session_01RanvkndaMdRjvBzwJ9Yywk). One new HoS question (#1287)._
 
+## Version 3.0 (2026-12-14): core skills, every game is the second half of its rung's lesson
+
+Plan: `docs/games/CORE-PLAN.md`. Prompt: `docs/games/PROMPTS.md` version 3.0. **Pick order** (Part 6): quiet core rows first, then C-FLOW, then G-E2, G-E5, G-E4, G-E3, G-E1X, then the live games' missing rungs (G-E1G, G-E1W), then C-MEAS, C-FLU, C-GEO, C-ALG, then C-GAME2.
+**Paused** (work kept on their branches, nothing deleted): G-K2 The Star Chart, G-E6 The Map Tower, G-E7 The Sky Garden, G-K1 The Kiddush Kitchen. G-K3 (kriyah) stays on its own track.
+
+| Row | What | Skills (ids) | Needs | Status | Owner (session link) | Pull requests |
+|---|---|---|---|---|---|---|
+| C-FLOW | **The handoff**: the lesson player runs the first half (review, I do, we do, the BIG MOMENT, Show me), then opens the rung's game level by itself as the YOU DO; one line on today's list counts when the round is done; re-teach after a weak Show me; the YOU DO Try its play when no game can; `tools/game-day.js` plays a full lesson + game day as a made-up boy; tests for every live game's rungs | every rung with a live game level | G-CORE | TAKEN | https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm | |
+| C-MEAS | **Measurement game**: time and clocks, money and change, length, units, elapsed time (its own kind of play, place and story) | MATH.MEAS.* | G-KIT, C-FLOW | OPEN | | |
+| C-FLU | **Fluency game**: sight phrases in a flash, reading speed against his own best (English, never kriyah) | READ.FLU.* | G-KIT, C-FLOW | OPEN | | |
+| C-GEO | **Shapes and graphs game**: name and build shapes, angles, area and perimeter, the coordinate plane, read a graph fast | MATH.GEO.*, MATH.STAT.* | G-KIT, C-FLOW | OPEN | | |
+| C-ALG | **Balance game**: one-step and two-step equations on a balance | MATH.ALG.*, MATH.FUNC.* | G-KIT, C-FLOW | OPEN | | |
+| C-GAME2 | **The second half of LESSON rungs**: The Word Tower takes a lesson's `game2.words`, The Case Files its `game2.sentences`, for READ.COMP, READ.LIT, READ.LV and WRIT lessons | READ.COMP/LIT/LV, WRIT.* | G-E1W, G-E4, C-FLOW | OPEN | | |
+
 **Claim a row** with the lock branch `claude/claim-game-<row>` (empty commit "claim game <row> <your session link>" on origin/main). Do not edit this board to claim; the coordinator updates it from the lock branches. Order: top to bottom (the Games Lead keeps the rows in plan order). "Needs" lists rows that must be live first. Until then, build everything that does not depend on them.
 
 | Row | What | Skills (ids) | Needs | Status | Owner (session link) | Pull requests |
@@ -60,4 +76,4 @@ _Coordinator pass 2026-12-03 03:40 UTC: live since the Games Lead pass: the gap 
 | G-E7 | **Science Sandbox (3D)**: orbit the sun and moon, build landforms with water and wind, grow a plant, heat and cool matter; "what happens if" with a prediction first | SCI.SKY, SCI.LAND, SCI.PLANT, SCI.MATT | G-KIT, G-CORE | TAKEN | https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3 (claimed 2026-12-08 06:39) | |
 | G-E8 | **Duel**: the Chavrusa Arena (`src/Arena.js`) uses every game's items, so two boys can duel on any game skill | (all) | G-CORE | LIVE | https://claude.ai/code/session_01AAtYyjrnFtMCrGAjocX6pB (claimed 2026-12-08 06:48) | #1355 the Game Duel (live 2026-12-08) |
 
-**Seats** (`claude/seat-game-<seat>`, `docs/games/PROMPTS.md` section 8): GAMES COORDINATOR: TAKEN (taken over 2026-12-08 05:30, https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj). PLAYTEST LEAD: TAKEN (https://claude.ai/code/session_01A6aeyhGVwvw8wDcbN9cB5M, last pass 2026-12-08 12:15). ART AND SOUND: TAKEN (active 2026-12-08 21:03).
+**Seats** (`claude/seat-game-<seat>`, `docs/games/PROMPTS.md` section 8): GAMES COORDINATOR: TAKEN (taken over 2026-12-08 05:30, https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj). PLAYTEST LEAD: TAKEN (https://claude.ai/code/session_01A6aeyhGVwvw8wDcbN9cB5M, last pass 2026-12-08 12:15). ART AND SOUND: FREE (quiet since 2026-12-09 03:10).

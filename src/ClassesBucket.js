@@ -424,7 +424,8 @@ function ycSheetDelete(token, id) { var me = crMe_(token), r = ycMySheet_(me, id
 function ycBoyOpen_(sid, skill) {
   var sess = tmRead_().filter(function (x) { return x.sids.indexOf(sid) >= 0; }).pop() || null, r = ycMine_(sid, sess);
   var skills = r === undefined ? (sess ? (sess.skills || [sess.skill]) : []) : (r ? r.skills : []);
-  return skills.indexOf(skill) >= 0;
+  if (skills.indexOf(skill) >= 0) return true;
+  try { return !!sgdPicks_()[sid + '|' + skill]; } catch (e) { return false; }   /* given to him as work (Give Work, HoS 2026-12-14) */
 }
 function ycAnsRow_(id, sid, rows) { return (rows || ycRows_()).filter(function (x) { return x.kind === 'ans' && x.key === id + '|' + sid; })[0] || null; }
 /* the boy opens a sheet: its pages (or questions) and his own work so far */

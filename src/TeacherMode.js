@@ -85,5 +85,6 @@ function tmMine(token) {
   if (!s) return deco(null);
   var skills = s.skills || [s.skill], lessons = [];   /* v128 (DECISION 2230): several lessons per class + teacher-made lessons (TCH.*) sent with their questions */
   skills.forEach(function (id) { if (/^TCH\./.test(id) && typeof crLessonBody_ === 'function') { var b = crLessonBody_(id); if (b) lessons.push(b); } });
-  return deco({ id: s.id, skill: s.skill, skills: skills, lessons: lessons, clsName: s.clsName || '', name: s.name, subj: s.subj, by: s.by, until: s.until, now: Date.now(), note: s.note || '' });   /* note: the teacher's expectation line (Calendar.js clsStart) */
+  var names = {}; skills.forEach(function (id) { if (/^SHEET\./.test(id) && typeof ycSheetRow_ === 'function') { var r = ycSheetRow_(id.slice(6)); if (r && r.j) names[id] = r.j.title; } });   /* worksheet titles for his class list (HoS 2026-12-14) */
+  return deco({ id: s.id, skill: s.skill, skills: skills, lessons: lessons, names: names, clsName: s.clsName || '', name: s.name, subj: s.subj, by: s.by, until: s.until, now: Date.now(), note: s.note || '' });   /* note: the teacher's expectation line (Calendar.js clsStart) */
 }

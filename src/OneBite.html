@@ -560,7 +560,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data
   else if(a==='kback'){ if(ob.ret){ ob.kit=ob.ret.kit; ob.ret=null; ob.who=null; ob.stage='your'; } }
   else if(a==='khelp'){ const k=ob.kit; if(!k||!k.help||!k.help.length||ob.stage!=='your') return; ob.ret={kit:k}; ob.stage='learn'; ob.li=k.help[k.hk%k.help.length]; k.hk++; learnCard(p); }
   else if(a==='wpick'){ if(ob.wsel==null){ ob.wsel=+b.dataset.k; const c=(ob.bite.learn||[])[ob.li]||{}; try{ if(typeof SND!=='undefined'&&c.who&&ob.wsel===+c.who.a) SND.right(1); }catch(x){} } render(); return; }
-  else if(a==='lnext'){ learnNext(p); }
+  else if(a==='lnext'){ if(peekRest(ob)) return; learnNext(p); }
   else if(a==='go'){ ob.stage=(window.OB_READY==='on'&&ob.bite.ready&&ob.bite.ready.length)?'ready':ob.bite.watch?'watch':postWatch(p); }   /* OB_READY: HoS 2026-12-01, no ready check before the teaching */
   else if(a==='rpick'){ const q=ob.bite.ready[ob.ri]; ob.rsel=+b.dataset.k; if(q.o[ob.rsel]!==q.a) ob.rmiss++; render(); return; }
   else if(a==='rnext'){ ob.rsel=null; ob.ri++; if(ob.ri>=ob.bite.ready.length){ ob.stage=(ob.rmiss>=2||(ob.rmiss>=1&&ob.bite.ready.length===1))&&ob.bite.bridge&&has(ob.bite.bridge)?'bridge':ob.bite.watch?'watch':postWatch(p); } }
@@ -584,6 +584,12 @@ function skipAhead(p){ if(p.ob.kitOn) return; const it=p.items[p.i]; if(!it||it.
   for(let k=p.i;k>=0;k--){ const x=p.items[k], r=p.results[k]; if(!x||x.phase!=='practice') break; if(r&&r.ok&&r.first) run++; else break; }
   if(run>=3) p.items=p.items.filter((x,k)=>k<=p.i||x.phase!=='practice'); }
 const _fin=finish; finish=function(){ const p=P(); if(p&&OB.res&&OB.res.id===p.id) OB.res.live=true; else if(OB.res) OB.res.live=false; return _fin.apply(this,arguments); }; window.finish=finish;
+/* after Show me: the game's level for this rung opens at once as the YOU DO (no extra tap, menu or map); 2 of 3 right is enough to go on
+   (fewer plays the lesson's re-teach first); when the round closes he lands on the lesson's Done screen */
+const _finH=finish; finish=function(){ const p=P(), hk=p&&p.ob&&p.ob.half&&p.kind!=='boss'?p.ob.half:''; const out=_finH.apply(this,arguments);
+  try{ const r=A.res; if(hk&&r&&r.id===p.id&&(r.right||0)>=2&&window.TLGAME&&!document.getElementById('tlg')){ r.half=hk; try{ localStorage.setItem('tl-half-'+p.id,new Date().toDateString()); }catch(e){}   /* C-FLOW step 2: his first half is done today, so today's line now opens the game (ShWork.html listPlan) */
+      const ok=TLGAME.open(hk,{from:'lesson',skill:p.id,onClose:function(){ if(A.res===r&&A.view==='result') render(); }}); if(!ok) r.half=''; } }catch(e){ console.warn('OneBite second half',e); }
+  return out; }; window.finish=finish;
 document.addEventListener('keydown',e=>{ const p=P(); if(!p||p.ob.stage==='q') return; if(e.key==='Enter'||e.key===' '){ const g=document.querySelector('.ob-foot .ob-go'); if(g&&!g.disabled){ e.preventDefault(); g.click(); } } });
 
 
@@ -669,7 +675,20 @@ function kitSetup(p){ try{ if(window.TLCORE&&window.TLCORE.joinActs&&!window.TLC
     ob.kitDo=(b.do||[]).filter(ok).slice(0,3); const last=ob.kitDo.length?ob.kitDo[ob.kitDo.length-1].type:'';
     ob.kitYour=noTwice((b.your||[]).filter(ok),last).slice(0,Math.max(3,8-ob.kitDo.length)); }
   ob.kitOn=!!(ob.kitDo.length||ob.kitYour.length);
-  if(!ob.kitOn) capItems(p); }
+  if(!ob.kitOn) capItems(p);
+  halfSetup(p); }
+/* THE SECOND HALF (row C-FLOW, games master prompt 3.0 Part 1, item 3): when a live game level is this lesson's YOU DO for this boy
+   (TLGAME.half), the lesson plays its first half (review, I do, we do, Show me) and the game opens by itself after Show me. The YOU DO
+   Try its (every Try it after the we do, which is the first Try it after the last learn card) stay in the lesson's data and play only when
+   no game can: no live game level, a K-1 boy, a quiet lesson, or the re-teach after a weak Show me (the retry plays every Try it, then the
+   game). A help card that sat inside a skipped Try it becomes its own learn screen, so no teaching is ever skipped. */
+function halfSetup(p){ const ob=p.ob; ob.half=''; try{ if(!window.TLGAME||!TLGAME.half||(ob.bite&&ob.bite.band==='K1')) return; ob.half=TLGAME.half(p.id)||''; }catch(e){ ob.half=''; }
+  if(!ob.half||!ob.flow||ob.retry) return;
+  const F=ob.flow; let lastL=-1; F.forEach((x,i)=>{ if(x.k==='learn') lastL=i; });
+  if(lastL<0) return; let kept=0; const out=[];
+  F.forEach((x,i)=>{ if(x.k==='try'&&i>lastL){ if(kept++>=1){ (x.help||[]).forEach(h=>out.push({k:'learn',i:h})); return; } } out.push(x); });
+  ob.flow=out; }
+OB.halfSetup=halfSetup;
 function isA(x){ return Array.isArray(x)&&x.length>0; }
 /* the same activity never twice in a row (when the list allows it) */
 function noTwice(list,last){ const rest=list.slice(), out=[]; while(rest.length){ let k=rest.findIndex(d=>d.type!==last); if(k<0) k=0; const d=rest.splice(k,1)[0]; out.push(d); last=d.type; } return out; }
@@ -814,6 +833,14 @@ function learnCard(p){ const ob=p.ob, c=(ob.bite.learn||[])[ob.li]||{}; ob.kit=n
   if(c.act&&window.OBK&&!OBK.err(c.act,ob.bite.band)){ ob.kit={list:'learn',acts:[c.act],i:0,streak:0,n:0,s:null}; ob.kit.s=OBK.init(c.act,kctx(p)); } }
 /* phone: the new card comes into view just under the top bar (Chromebook: the page starts at the top) */
 function toCard(){ const n=document.querySelector('.ob-cardnew'), h=document.querySelector('.ob-head'); if(n&&innerWidth<900){ const y=n.getBoundingClientRect().top+scrollY-((h&&h.offsetHeight)||80)-12; scrollTo({top:Math.max(0,y),behavior:'auto'}); } else scrollTo({top:0,behavior:'auto'}); }
+/* HoS 2026-12-18: a learn card taller than the screen opens with its end under the Next bar. The first Next scrolls the
+   hidden part into view; the next Next moves on. Nothing new is drawn (BUTTON-SYSTEM): the same button, one extra tap, only when text was hidden. */
+function peekRest(ob){ const c=document.querySelector('#app .ob-cardnew'), f=document.querySelector('#app .ob-foot'); if(!c||!f) return false;
+  const key='L'+ob.li+':'+(ob.wsel==null?'':ob.wsel); if(ob.peeked===key) return false;
+  const gap=c.getBoundingClientRect().bottom-f.getBoundingClientRect().top; if(gap<=8) return false;
+  const de=document.scrollingElement||document.documentElement; if(scrollY+innerHeight>=de.scrollHeight-2) return false;   /* nothing left to scroll: never trap a tap */
+  ob.peeked=key; let calm=false; try{ calm=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  scrollBy({top:Math.ceil(gap+16),behavior:calm?'auto':'smooth'}); return true; }
 function learnNext(p){ const ob=p.ob; if(ob.ret){ ob.kit=ob.ret.kit; ob.ret=null; ob.who=null; ob.stage='your'; return; }   /* a help card (flow): back to his work, as he left it */
   if(flowOn(ob)){ ob.kit=null; ob.who=null; flowNext(p); return; }
   ob.li++; if(ob.li>=(ob.bite.learn||[]).length){ ob.kit=null; ob.who=null; ob.stage=needWiggle(ob)?'wiggle':startYour(p); return; } learnCard(p); }
@@ -849,7 +876,8 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
 
 /* ---------- look ---------- */
 function css(){ if(document.getElementById('ob-css')) return; const s=document.createElement('style'); s.id='ob-css'; s.textContent=`
-body.ob-on > :not(.wrap):not(script):not(style){ display:none !important; }
+body.ob-on > :not(.wrap):not(script):not(style):not([id="tlg"]){   /* C-FLOW: the game opens over the lesson; an attribute, not #tlg, so the rule stays weaker than the shows allowed on Done */
+ display:none !important; }
 .ob-head > :not(.ob-x):not(.ob-dots):not(.ob-say):not(.ob-aa):not(.ob-fx):not(.ob-mid){ display:none !important; } .ob-head::before,.ob-head::after{ display:none !important; content:none !important; }
 body.ob-on{ background:#F6F3EC !important; }
 body.ob-on .wrap{ max-width:760px; margin:0 auto; padding:0 !important; background:none !important; }

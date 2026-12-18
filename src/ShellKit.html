@@ -429,6 +429,7 @@ function workDone(){ try{ const S=window.GM_STATE&&GM_STATE(); if(!S||!S.P) retu
 function openLesson(id){ closeAll();
  /* GAMES ARE CURRICULUM (school 2026-12-02): a line of today's list that IS a game ('GAME.<id>', DailyPlan.js) opens the game itself; closing it refreshes his day */
  const g=/^GAME\.([a-z0-9_-]+)$/.exec(String(id||'')); if(g&&window.TLGAME&&TLGAME.has(g[1])) return TLGAME.open(g[1],{from:'today',onClose:function(){ try{ if(window.SHK&&typeof SHK.refreshDay==='function') SHK.refreshDay(); }catch(e){} }});
+ if(/^(TCH|SHEET)\./.test(String(id||''))&&typeof window.TL_OWN==='function'&&window.TL_OWN(id)) return;   /* his teacher's own lesson or worksheet (Give Work, HoS 2026-12-14) */
  if(typeof window.GM_PLAY==='function') return window.GM_PLAY(id); }
 document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return;
  const g=t.closest('[data-shgo]'); if(g){ e.preventDefault(); go(g.getAttribute('data-shgo')); return; }

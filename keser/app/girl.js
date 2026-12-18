@@ -45,7 +45,7 @@
      and streaks show when the server answers ("Lesson finished! +10"). It sits above every screen, the labs included, and never covers a button for long.
      A soft sparkle sound plays with it; the sound button turns it off; "reduce motion" keeps it still. */
   var pop = null, popN = 0, popT = null, ac = null;
-  function chime(big) { try { if (localStorage.getItem('keser.sound') === '0') return; } catch (e) {}
+  function chime(big) { if (window.SND && SND.keser) { SND.gem(big); return; } try { if (localStorage.getItem('keser.sound') === '0') return; } catch (e) {}
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
       (big ? [0, 4, 7, 12] : [7, 12]).forEach(function (n, i) { var t = ac.currentTime + i * 0.07, g = ac.createGain(), o = ac.createOscillator();
         g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(big ? 0.05 : 0.035, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
@@ -59,7 +59,7 @@
       document.head.appendChild(st); document.body.appendChild(pop); }
     if (label) { popN = 0; pop.innerHTML = '<i></i><small>' + label + '</small><b>+' + n + '</b>'; }
     else { popN = (pop.classList.contains('on') && !pop.dataset.big ? popN : 0) + n; pop.innerHTML = '<i></i><b>+' + popN + '</b><small>' + (popN === 1 ? 'gem' : 'gems') + '</small>'; }
-    pop.dataset.big = label ? '1' : ''; void pop.offsetWidth; pop.classList.add('on'); chime(!!label);
+    pop.dataset.big = label ? '1' : ''; void pop.offsetWidth; pop.classList.add('on'); chime(!!label); chipAdd(n);
     clearTimeout(popT); popT = setTimeout(function () { pop.classList.remove('on'); popN = 0; pop.dataset.big = ''; }, label ? 2600 : 1600);
   }
   /* A NEW BADGE OR LEVEL (the Crown & Trophy Room, M. Heinemann 2026-12-01): a bigger card under the gems, one after another; a tap opens her room */
@@ -93,6 +93,24 @@
     if (S.token && l) { lostSet(null); if (S.me && l.id === S.me.id && l.q.length) { S.q = l.q.concat(S.q); later(); } }
     else if (!S.token && l) bar();
     if (!S.token && ME && ME.hasAttribute('data-need-signin') && !onLook()) location.replace(SIGNIN); })();
+  /* HER GEMS IN EVERY GAME (M. Heinemann 2026-12-10: "make the amount of gems that you have visible in each game itself not just on the home page"):
+     a small gem count in the top corner (over the crown) of Gematria, Rashi and the Kodesh labs; it never takes a tap (the buttons under it still work).
+     It shows the gems she can spend, like her world page, and goes up with every gem she earns. */
+  var chip = null, chipN = null, chipShown = false;
+  function chipDraw() { if (!chip || chipN == null) return; chip.querySelector('b').textContent = Number(chipN).toLocaleString('en-US'); }
+  function chipLoad() { if (!S.token) return; post('myGems', [S.token]).then(function (g) { if (g) { chipN = g.spend != null ? g.spend : g.gems; chipDraw(); } }, function () {}); }
+  function chipWant() { return !!S.token && (ME && ME.hasAttribute('data-gems') || !!(window.CLAB && window.CLAB.open)); }
+  function chipTick() { var w = chipWant(); if (w && !chip && document.body) {
+      chip = document.createElement('div'); chip.className = 'k-gemchip'; chip.setAttribute('role', 'status'); chip.setAttribute('aria-label', 'My gems');
+      var st = document.createElement('style'); st.textContent = '.k-gemchip{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));z-index:2147482900;pointer-events:none;display:flex;align-items:center;gap:7px;padding:7px 14px 7px 10px;border-radius:999px;background:linear-gradient(180deg,#4A2470,#2A1240);color:#fff;font:800 17px/1 system-ui,sans-serif;box-shadow:0 0 0 1.5px #D4AA50,0 6px 18px rgba(30,10,50,.35);opacity:.96}'
+        + '.k-gemchip i{width:18px;height:18px;flex:none;clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);background:linear-gradient(135deg,#fff 0 12%,#C9A6FF 22%,#7A44AA 55%,#3A1660 100%)}.k-gemchip small{font-size:12px;font-weight:700;color:#F6E3B0}'
+        + '.k-gemchip.bump{animation:kgc .5s ease}@keyframes kgc{40%{transform:scale(1.18)}}@media (prefers-reduced-motion:reduce){.k-gemchip.bump{animation:none}}@media (max-width:420px){.k-gemchip{font-size:15px;padding:6px 11px 6px 9px;top:max(16px,env(safe-area-inset-top))}.k-gemchip small{display:none}}';
+      document.head.appendChild(st); chip.innerHTML = '<i></i><b>…</b><small>gems</small>'; document.body.appendChild(chip); }
+    if (chip) chip.hidden = !w; if (w && !chipShown) chipLoad(); chipShown = w; }
+  function chipAdd(n) { if (chipN == null) return; chipN += n; chipDraw(); if (chip) { chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump'); } }
+  addEventListener('keser-gems', function () { setTimeout(chipLoad, 300); });
+  setInterval(chipTick, 700); if (document.readyState !== 'loading') chipTick(); else document.addEventListener('DOMContentLoaded', chipTick);
+
   window.KGIRL = {
     get on() { return !!S.token; },
     me: function () { return S.me; },

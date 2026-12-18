@@ -25,9 +25,9 @@ var CN = {
 /* ---------- basics ---------- */
 function cnTz_() { return Session.getScriptTimeZone() || 'America/New_York'; }
 function cnDay_(d) { return Utilities.formatDate(d || new Date(), cnTz_(), 'yyyy-MM-dd'); }
-function cnDateObj_(ymd) { var p = String(ymd).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function cnDateObj_(ymd) { var p = String(ymd).split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)); }   /* noon UTC: the same calendar day in the school's zone whatever zone the server runs in (Firebase runs in UTC; a local midnight read in New York was the day before) */
 function cnDow_(ymd) { return Number(Utilities.formatDate(cnDateObj_(ymd), cnTz_(), 'u')) % 7; } /* 0 = Sunday ... 6 = Shabbos */
-function cnAddDays_(ymd, n) { var d = cnDateObj_(ymd); d.setDate(d.getDate() + n); return cnDay_(d); }
+function cnAddDays_(ymd, n) { var d = cnDateObj_(ymd); d.setUTCDate(d.getUTCDate() + n); return cnDay_(d); }
 function cnWeekStart_(ymd) { return cnAddDays_(ymd, -cnDow_(ymd)); } /* Sunday, like WEEKDAY(A,1) in the sheet */
 function cnYmd_(v, tz) { if (v instanceof Date) return Utilities.formatDate(v, tz || cnTz_(), 'yyyy-MM-dd'); var s = String(v || '').trim(); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : ''; }
 function cnCheckYmd_(ymd) { ymd = String(ymd || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) throw new Error('Bad date.'); return ymd; }

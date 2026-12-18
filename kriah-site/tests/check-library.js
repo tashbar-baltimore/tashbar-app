@@ -1,0 +1,69 @@
+/* Checks every little book in public/library.js (node kriah-site/tests/check-library.js):
+   1. every word is read mark by mark (an unknown mark, a Shin with no dot or a letter with no nekudah fails);
+   2. the sound written for the grown-up matches the word's own letters and nekudos (Ashkenazi), spelled back by this file;
+   3. no form of the Divine Name (only ה׳ and אֱלֹקֵינוּ / אֱלֹקֶיךָ, as the school writes them);
+   4. the books open in order: a boy who reads only one-beat words gets book 1 and nothing above it. */
+const assert = require('assert');
+const B = require('../public/brain.js'), Lib = require('../public/library.js');
+let fails = 0; const bad = m => { fails++; console.log('FAIL', m); };
+const V = {'\u05B8':'aw','\u05B7':'a','\u05B6':'e','\u05B5':'ay','\u05B4':'ee','\u05B9':'o','\u05BB':'oo','\u05B2':'a','\u05B1':'e','\u05B3':'o','\u05C7':'o'};
+const cons = (b,m) => { if('בכפת'.includes(b)) b = m.includes('\u05BC') ? b+'\u05BC' : b; if(b==='ש') b = m.includes('\u05C1') ? 'שׁ' : 'שׂ';
+  if(b==='ו') return 'v'; if(b==='י') return 'y'; if(b==='ה') return 'h'; const L=B.L[b]; if(!L) throw new Error('no letter '+b); return L.v; };
+// spell a word back, sound by sound, the plain Ashkenazi way
+function spell(w){
+  if(w==='ה׳') return 'hashem';
+  const C = Lib.clusters(Lib.KATAN_WORDS.includes(w) ? w.replace('\u05B8','\u05C7') : w); let out='';
+  // a Kometz before a quiet Sheva is short, "o": the dot in the ב ג ד כ פ ת after the Sheva shows it is quiet (צָרְכִּי "tzor-ki")
+  const quietAfter = new Set(); C.forEach((c,i)=>{ const n=C[i+1], n2=C[i+2]; if(c.m.includes('\u05B8') && n && n.m.includes('\u05B0') && n2 && 'בגדכפת'.includes(n2.b) && n2.m.includes('\u05BC')){ c.m=c.m.replace('\u05B8','\u05C7'); quietAfter.add(i+1); } });
+  for(let i=0;i<C.length;i++){ const {b,m}=C[i], n=C[i+1], dag=m.includes('\u05BC'), vk=[...m].find(x=>V[x]);
+    if(b==='ו' && !vk && dag && (i===0 || !/[\u05B0-\u05BB\u05C7]/.test(C[i-1].m))){ out+='oo'; continue; }               // shuruk
+    if(b==='ו' && m==='\u05B9' && i>0 && !/[\u05B0-\u05BB\u05C7]/.test(C[i-1].m)){ out+='o'; continue; }                   // cholam male
+    const yv = n && n.b==='ו' && (n.m==='\u05BC' || n.m==='\u05B9');                                                         // יוּ: Yud is a letter
+    if(b==='י' && !m && i>0 && /[\u05B4\u05B5\u05B6]/.test(C[i-1].m)) { if(!yv) continue; }                                            // helper Yud
+    if(b==='י' && !m && i>0 && /[\u05B7\u05B8]/.test(C[i-1].m) && !yv){ out+= (n&&n.b==='ו'&&!n.m) ? (i++, 'v') : 'i'; continue; } // ai, awv
+    if('אה'.includes(b) && !m && i>0 && !yv) continue;                                                                             // quiet
+    if(!n && 'חע'.includes(b) && m.includes('\u05B7') && i>0){ out += 'a'+cons(b,m); continue; }                    // Pasach at the end: said first
+    out += cons(b,m);
+    if(vk) out += V[vk];
+    else if(m.includes('\u05B0') && i===0) out += "'";
+    // a Sheva in the middle after a long nekudah or under a doubled letter is said ("sh'")
+    else if(m.includes('\u05B0') && i>0 && !quietAfter.has(i) && (dag || /[\u05B8\u05B5\u05B9]/.test(C[i-1].m) || C[i-1].m.includes('\u05B0'))) out += "'";
+    if(n && n.b==='ו' && n.m==='\u05B9' && vk){ /* the next Vav is a letter */ }
+  }
+  return out; }
+// compare loosely: no hyphens or marks, doubled letters once, short sounds the same however written
+const norm = s => s.toLowerCase().replace(/(a|e)h(?=[-' ]|$)/g,'$1').replace(/[()\-' ]/g,'').replace(/ee/g,'i').replace(/(sh|ch|ts)\1/g,'$1').replace(/(.)\1+/g,'$1');   // a doubled letter (dagesh) is written twice: hash-sha-ar
+let words = 0;
+Lib.BOOKS.forEach(b => b.L.forEach(l => {
+  if(l.words.length !== l.sounds.length) bad(`${b.id}: ${l.words.length} words but ${l.sounds.length} sounds: ${l.he}`);
+  l.words.forEach((w,i) => { words++;
+    let a; try { a = Lib.analyze(w); } catch(e) { return bad(`${b.id}: ${e.message}`); }
+    const got = norm(spell(w)), want = norm(l.sounds[i]||'');
+    if(got !== want) bad(`${b.id}: ${w} is spelled "${spell(w)}" but the sound says "${l.sounds[i]}"`);
+  });
+  if(/יהוה|יְהוָה|אֱלֹהִ|אֱלֹהֵ|אֱלֹהֶ|אֲדֹנָי|אֲדֹנָ/.test(l.he.replace(/[\u0591-\u05AF]/g,''))) bad(`${b.id}: a form of the Divine Name in ${l.he}`);
+  if(!l.mean || l.mean.split(' ').length > 14) bad(`${b.id}: meaning missing or too long: ${l.he}`);
+}));
+// the books open in order
+const S = {items:{}}, K = B.Brain(S), day = 20000, right = id => { for(let k=0;k<3;k++) K.record(id,true,null,500,day-10+k*3,'test'); };
+K.BANK.filter(i=>i.step==='let'||i.step==='nek').forEach(i=>right(i.id));
+let sh = Lib.shelf(K); assert.ok(sh.every(x=>!x.open), 'letters and nekudos alone open no book (no closed words yet)');
+K.BANK.filter(i=>i.step==='closed').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
+assert.deepStrictEqual(sh.filter(x=>x.open).map(x=>x.b.id), ['short','short2','two','two2','boy','king'], 'closed words open the first six books');
+K.BANK.filter(i=>i.step==='sheva').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='garden').open && sh.find(x=>x.b.id==='garden').lines.length===7, 'Sheva at the start opens "In the garden" without its Vav line');
+assert.ok(!sh.find(x=>x.b.id==='brachos').open && !sh.find(x=>x.b.id==='morning').open, 'siddur books wait');
+assert.strictEqual(Lib.nextBook(sh).b.id, 'short');
+assert.ok(!sh.find(x=>x.b.id==='many').open, '"Many things" waits for the helper Yud');
+['long','sheva2','vav','yud'].forEach(st=>K.BANK.filter(i=>i.step===st).slice(0,4).forEach(i=>right(i.id))); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='many').open && !sh.find(x=>x.b.id==='friends').open, 'the helper Yud opens "Many things"; "Good friends" waits for Chataf');
+['quiet','chataf'].forEach(st=>K.BANK.filter(i=>i.step===st).slice(0,4).forEach(i=>right(i.id))); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='friends').open, 'Chataf opens "Good friends"');
+assert.ok(!sh.find(x=>x.b.id==='sukkah').open && !sh.find(x=>x.b.id==='moon').open, 'the Dagesh and end-Pasach books wait');
+K.BANK.filter(i=>i.step==='dagesh').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='sukkah').open && !sh.find(x=>x.b.id==='moon').open, 'A dot that works twice opens "In the sukkah"; "A happy boy" waits for Pasach at the end');
+K.BANK.filter(i=>i.step==='endpasach').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='moon').open, 'Pasach at the end opens "A happy boy"');
+assert.ok(!sh.find(x=>x.b.id==='adon').open && !sh.find(x=>x.b.id==='shachar').open, 'Adon Olam and the morning brachos wait for whole siddur lines');
+console.log(fails ? `library: ${fails} problem(s)` : `library: OK (${Lib.BOOKS.length} books, ${words} words, every sound spelled back)`);
+process.exit(fails ? 1 : 0);

@@ -8,6 +8,9 @@ module.exports = async function canteenDay() {
   const fails = [], ms = {}, db = fake(0), MAIN = 'SELFTEST_900001', CANT = 'SELFTEST_900002', props = { SCHOOL_STAGING_DATABASE_ID: MAIN, CANTEEN_SHEET_ID: CANT };
   const mk = () => new FsServer(db, { ns: MAIN, props, preload: true }), srv = mk();
   const probe = createRuntime({ store: { books: {}, props: {} } }), H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', probe.ctx);
+  { /* the school's calendar day, whatever zone the server runs in (Firebase runs in UTC): Sunday 2026-12-13 is day 0, its week starts that Sunday, the next day is Monday the 14th */
+    const D = x => vm.runInContext(x, probe.ctx), got = [D("cnDow_('2026-12-13')"), D("cnDow_('2026-12-12')"), D("cnAddDays_('2026-12-13', 1)"), D("cnAddDays_('2026-12-31', 1)"), D("cnWeekStart_('2026-12-16')"), D("cnAmOnly_('2026-12-18')")];
+    if (JSON.stringify(got) !== JSON.stringify([0, 6, '2026-12-14', '2027-01-01', '2026-12-13', true])) fails.push('canteen days: the weekday and the next day are the school\'s own, in any server zone (got ' + JSON.stringify(got) + ')'); }
   const per = n => (/Evidence|Money|Ledger|Log|Audit|History|Throttle/i.test(n) ? 400 : 20);
   const seed = async (book, tabs) => { await srv.bookRef(book).set({ tabs: Object.keys(tabs) });
     for (const [n, rows] of Object.entries(tabs)) { const p = per(n); await srv.tabRef(book, n).set({ ver: 1, nRows: rows.length, per: p, shift: 0, incFrom: 1, text: {} });
@@ -45,10 +48,13 @@ module.exports = async function canteenDay() {
       const ord = await run(srv, 'cnOrderPlace', boyTok, [{ id: 'M002', qty: 1 }], 'crewtest0003'); if (err(ord)) fails.push('canteen crew: a made-up boy could not order: ' + err(ord));
       const own = await run(srv, 'cnOrderPlace', crewTok, [{ id: 'M002', qty: 1 }], 'crewtest0000');
       const notCrew = await run(srv, 'cnCrewOrders', boy4); if (!notCrew.error) fails.push('canteen crew: a boy not on the crew must not see the orders');
-      const sat = new Date().getDay() === 6;   /* no canteen on Shabbos: the hours have no Shabbos */
+      /* the canteen keeps New York time (cnTz_), so read the clock there, not on the test machine; an hours window ends before its end
+         minute, so at 23:59 the all-day window (00:00-23:59) is closed and at 00:00 the 00:00-00:01 window is open: skip those two minutes */
+      const ny = (() => { const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; }); return { sat: p.weekday === 'Sat', hm: p.hour + ':' + p.minute }; })();
+      const sat = ny.sat;   /* no canteen on Shabbos: the hours have no Shabbos */
       const L = await run(srv, 'cnCrewOrders', crewTok);
       if (L.error) fails.push('canteen crew: the crew could not see the orders: ' + L.error);
-      else if (!sat) {
+      else if (!sat && ny.hm !== '23:59') {
         const o = (L.result.orders || []).find(x => x.name === boys[3][1]);
         if (!L.result.open || !o) fails.push('canteen crew: during canteen hours the crew sees the open orders (got ' + JSON.stringify(L.result).slice(0, 200) + ')');
         else {
@@ -59,7 +65,7 @@ module.exports = async function canteenDay() {
         }
       }
       await run(srv, 'cnHoursSave', tok, [{ days: [0, 1, 2, 3, 4, 5], from: '00:00', to: '00:01' }]);
-      const shut = await run(srv, 'cnCrewOrders', crewTok); if (!sat && new Date().getHours() !== 0 && (shut.error || shut.result.open || shut.result.orders)) fails.push('canteen crew: outside canteen hours the crew sees no orders');
+      const shut = await run(srv, 'cnCrewOrders', crewTok); if (!sat && ny.hm !== '00:00' && (shut.error || shut.result.open || shut.result.orders)) fails.push('canteen crew: outside canteen hours the crew sees no orders');
       const late = await run(srv, 'cnCrewOrderSet', crewTok, 'Ocrewtest0000', 'ready'); if (!late.error) fails.push('canteen crew: outside canteen hours an order cannot move');
     } }
   return { fails, ms };

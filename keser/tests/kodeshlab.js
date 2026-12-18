@@ -124,11 +124,35 @@ module.exports = async (browser) => {
           X.openLab('tl'); await sleep(10); scan(); click('[data-lang=' + lang + ']'); await sleep(10); out['tlTitle_' + lang] = (root.querySelector('.clab-card h2') || {}).textContent;
           click('[data-k=l1][data-m=q]'); await sleep(10); let n = 0;
           for (; n < 60; n++) { scan(); const nx = root.querySelector('[data-a=nx]'); if (nx) { nx.click(); await sleep(5); continue; } const q = X.curTl; if (!root.querySelector('.numpad,.clab-opts') || !q) break;
+            if (lang === 'en') { const m = root.textContent.match(/\b(Flood|Exodus|[Ee]xile|Babylon\w*|Greek Empire|Era of Judges)\b/); if (m) out.oldWord = m[0]; }
+            if (lang === 'he') { const qt = (root.querySelector('.clab-q') || {}).textContent || ''; if (/[\u05d0-\u05ea]/.test(qt)) out.heQ = qt; if ([...root.querySelectorAll('.clab-opt,.clab-pas')].some(b => /[\u05d0-\u05ea]/.test(b.textContent))) out.heNames = true; }
             if (q.t === 'pick') click(root.querySelector('.clab-opt[data-i="' + q.ans + '"]'));
             else if (q.t === 'order') { for (const it of q.items) click(root.querySelector('.clab-opt[data-i="' + q.shown.indexOf(it) + '"]')); }
             else { for (const d of String(q.ans)) click(root.querySelector('[data-n="' + d + '"]')); click('[data-a=chk]'); }
             await sleep(5); if (!root.querySelector('[data-a=nx]')) { out.bad.push('Timeline (' + lang + '): a right answer was not accepted (' + q.part + ')'); break; } }
           out.played['tl_' + lang] = !!P().tl.done.l1 && !!root.querySelector('[data-a=hm]'); P().tl.done = {}; X.save(); }
+        /* Timeline locks (M. Heinemann 2026-12-09): Levels 2 and 3 open only after a whole round of the level before with 8 of 10 right on the first try; Important Dates is its own ladder */
+        const playTl = async (k, wrongFirst) => { click('[data-k=' + k + '][data-m=q]'); await sleep(10); if (root.querySelector('[data-a=go]')) { click('[data-a=go]'); await sleep(10); } await answerTl(k, wrongFirst); };
+        const answerTl = async (k, wrongFirst) => {
+          for (let n = 0; n < 90; n++) { scan(); const nx = root.querySelector('[data-a=nx]'); if (nx) { nx.click(); await sleep(4); continue; } const q = X.curTl; if (!root.querySelector('.numpad,.clab-opts') || !q) break;
+            if (q.t === 'pick') { if (wrongFirst) click(root.querySelector('.clab-opt[data-i="' + ((q.ans + 1) % q.opts.length) + '"]')); click(root.querySelector('.clab-opt[data-i="' + q.ans + '"]')); }
+            else if (q.t === 'order') { for (const it of q.items) click(root.querySelector('.clab-opt[data-i="' + q.shown.indexOf(it) + '"]')); }
+            else { if (wrongFirst) { click('[data-n="0"]'); click('[data-a=chk]'); await sleep(3); const nx2 = root.querySelector('[data-a=nx]'); if (nx2) { nx2.click(); await sleep(4); continue; } } for (const d of String(q.ans)) click(root.querySelector('[data-n="' + d + '"]')); click('[data-a=chk]'); }
+            await sleep(4); if (!root.querySelector('[data-a=nx]')) { out.bad.push('Timeline locks: a right answer was not accepted in ' + k + ' (' + q.part + ')'); return; } } };
+        P().tl.done = {}; P().tl.top = {}; P().tl.dstep = 0; X.save(); X.openLab('tl'); await sleep(10); click('[data-lang=en]'); await sleep(5);
+        const L = out.locks = { start: { l1: X.tlOpen('l1'), l2: X.tlOpen('l2'), l3: X.tlOpen('l3'), dates: X.tlOpen('dates') }, lockedCards: root.querySelectorAll('.tl-locked').length,
+          lockedButtons: root.querySelectorAll('.tl-locked [data-m]').length, why: (root.querySelector('.tl-locked .tl-why') || {}).textContent || '', datesCard: !!root.querySelector('[data-lv=dates] [data-a=dates]') };
+        await playTl('l1', true); L.lowOpened = X.tlOpen('l2'); L.lowMsg = (root.querySelector('.tl-why') || {}).textContent || '';
+        click('[data-a=hm]'); await sleep(5); await playTl('l1', false); L.after1 = { l2: X.tlOpen('l2'), l3: X.tlOpen('l3') }; L.openCard = (root.querySelector('.tl-open') || {}).textContent || '';
+        click('[data-a=hm]'); await sleep(5); L.best = (root.querySelector('[data-lv=l1] .tl-best') || {}).textContent || ''; L.lockedAfter1 = root.querySelectorAll('.tl-locked').length;
+        await playTl('l2', false); L.after2 = X.tlOpen('l3'); click('[data-a=hm]'); await sleep(5); L.lockedEnd = root.querySelectorAll('.tl-locked').length;
+        /* Important Dates ladder */
+        click('[data-a=dates]'); await sleep(8); const DL = out.dates = { steps: root.querySelectorAll('[data-ds]').length, step2Locked: !!(root.querySelector('[data-ds="1"]') || {}).disabled, gameBefore: !!root.querySelector('[data-a=dgame]') };
+        click('[data-ds="0"]'); await sleep(8); DL.new1 = root.querySelectorAll('.dnew').length; click('[data-a=dtest]'); await sleep(8); DL.q1 = X.curTl && X.curTl.t; await answerTl('dates', false);
+        DL.after1 = P().tl.dstep; DL.msg1 = (root.querySelector('.tl-open') || {}).textContent || ''; click('[data-a=dnext]'); await sleep(8);
+        DL.new2 = root.querySelectorAll('.dnew').length; DL.old2 = root.querySelectorAll('.dts > div').length; click('[data-a=dtest]'); await sleep(8); await answerTl('dates', true);
+        DL.after2 = P().tl.dstep; DL.msg2 = (root.querySelector('.tl-why') || {}).textContent || ''; click('[data-a=dhome]'); await sleep(8); DL.gameAfter = !!root.querySelector('[data-a=dgame]');
+        P().tl.done = {}; P().tl.top = {}; P().tl.dstep = 0; X.save();
         /* Timeline game */
         X.openLab('tl'); await sleep(10); click('[data-lang=en]'); await sleep(5); click('[data-k=l1][data-m=g]'); await sleep(10); scan();
         for (let i = 0; i < 60 && X.game && !X.game.done; i++) { const want = X.game.items[X.game.next]; const b = [...root.querySelectorAll('.gpool .clab-opt')].find(b => X.game.items[+b.dataset.i] === want); if (!b) break; b.click(); await sleep(3); }
@@ -148,7 +172,17 @@ module.exports = async (browser) => {
       if (r.noHow) fails.push('Keser Kodesh lab: ' + r.noHow + ' question screen(s) with no "How to do it" box');
       if (r.nonKit && r.nonKit.length) fails.push('Keser Kodesh lab: buttons not from the button system: ' + [...new Set(r.nonKit)].slice(0, 3).join(' | '));
       if (r.money) fails.push('Keser Kodesh lab: money, points or gems appear on ' + r.money + ' screen(s)');
-      if (!/Timeline/.test(r.tlTitle_en || '') || !/צִיר/.test(r.tlTitle_he || '')) fails.push('Keser Kodesh lab: the Timeline must switch between English and Hebrew (got "' + r.tlTitle_en + '" / "' + r.tlTitle_he + '")');
+      { const L = r.locks || {}, st = L.start || {}, D = r.dates || {};
+        if (!(st.l1 && !st.l2 && !st.l3 && st.dates) || L.lockedCards !== 2 || L.lockedButtons !== 0 || !/8 out of 10/.test(L.why) || !L.datesCard) fails.push('Keser Timeline locks: a new girl must have Level 1 and Important Dates open and Levels 2-3 locked with no buttons and the way to open them (got ' + JSON.stringify(L).slice(0, 300) + ')');
+        else if (L.lowOpened || !/To open Level 2/.test(L.lowMsg)) fails.push('Keser Timeline locks: a Level 1 round with many misses must not open Level 2, and must say what she needs (got ' + L.lowOpened + ' "' + L.lowMsg + '")');
+        else if (!L.after1 || !L.after1.l2 || L.after1.l3 || !/Level 2 is open/.test(L.openCard) || !/Your best/.test(L.best) || L.lockedAfter1 !== 1) fails.push('Keser Timeline locks: a good Level 1 round must open Level 2 only, with "Level 2 is open!" and her best score (got ' + JSON.stringify(L).slice(0, 300) + ')');
+        else if (!L.after2 || L.lockedEnd !== 0) fails.push('Keser Timeline locks: a good Level 2 round must open Level 3');
+        else oks.push('Keser Timeline locks: Level 2 and Level 3 open only after 8 of 10 right on the level before; a weak round says what she needs');
+        if (D.steps !== 6 || !D.step2Locked || D.gameBefore || D.new1 !== 2 || D.q1 !== 'type' || D.after1 !== 1 || !/Step 1 done/.test(D.msg1) || D.new2 !== 2 || D.old2 !== 2 || D.after2 !== 1 || !/To pass this step/.test(D.msg2) || !D.gameAfter)
+          fails.push('Keser Important Dates ladder: 6 steps of 1-2 new dates, each tested with the dates before; a weak test does not pass (got ' + JSON.stringify(D) + ')');
+        else oks.push('Keser Important Dates ladder: 6 steps, 2 new dates at a time, each test also asks the dates she knows; a weak test stays on the step'); }
+      if (r.oldWord) fails.push('Keser Kodesh lab: the Timeline still says "' + r.oldWord + '" (M. Heinemann 2026-12-10: Galus, Bavel, Galus Yavan, Mabul, Yetziyas Mitzrayim, Yehoshua, Shoftim and Melachim)');
+      if (!/Timeline/.test(r.tlTitle_en || '') || !/Timeline/.test(r.tlTitle_he || '') || r.heQ || !r.heNames) fails.push('Keser Kodesh lab: in the Hebrew timeline everything must be in English except the event names, which are in Hebrew (M. Heinemann 2026-12-10) (got title "' + r.tlTitle_he + '", Hebrew question "' + (r.heQ || '') + '", Hebrew names ' + !!r.heNames + ')');
       if (!fails.length) oks.push('Keser Kodesh lab: ' + r.builders + ' questions well formed; played by taps: Shorashim group 1, Prefix & Suffix unit 1, Stop Signs unit 1 and breaking up pesukim, a Workshop pasuk, Timeline Level 1 in English and Hebrew, the Timeline Game; How to do it on every question; kit buttons only; no money');
       /* 390 px: no sideways scroll on any screen played above */
       await pg.setViewportSize({ width: 390, height: 800 });

@@ -25,7 +25,7 @@ def get(url, headers=None, raw=False, tries=3):
 
 def pixabay(q, n, illus):
     k = os.environ.get('PIXABAY_KEY');
-    if not k: return []
+    if not k: print('Pixabay skipped: PIXABAY_KEY is not set in this session (see art/README.md, "Free photos from Pixabay").'); return []
     u = 'https://pixabay.com/api/?' + urllib.parse.urlencode({'key': k, 'q': q[:100], 'image_type': 'illustration' if illus else 'photo', 'safesearch': 'true', 'per_page': max(3, min(200, n * 2)), 'order': 'popular'})
     out = []
     for h in get(u).get('hits', []):

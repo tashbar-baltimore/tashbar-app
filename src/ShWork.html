@@ -79,7 +79,10 @@ function listPlan(ws){ const d=tdlData(); if(!d||!d.on||!Array.isArray(d.items))
   const got=ids.slice(0,n), g=it.game&&it.game.id?it.game:null, w0=lineWorld(it,ws);
   /* GAMES ARE CURRICULUM (school 2026-12-02): when the server says this line is a game, its open step opens the game (one full round covers it) */
   if(g){ GNAME[g.skill]=String(g.name||g.id); }
-  const w=g?Object.assign({k:it.k,icon:(WORLDS[it.k]||['⭐'])[0],name:it.name},w0||{},{now:g.skill,ids:[g.skill],cleared:false}):w0;
+  /* C-FLOW step 2 (docs/games/CORE-PLAN.md section 1, "one line on his list"): the line opens the LESSON first (its first half); when SHOW ME
+     ends the lesson opens the game by itself (OneBite.html). Once his first half is done today (or the lesson cannot be found), the line opens the game. */
+  const lid=w0&&w0.now&&!/^GAME\./.test(w0.now)?w0.now:'', firstDone=(function(){ try{ return !lid||localStorage.getItem('tl-half-'+lid)===new Date().toDateString(); }catch(e){ return true; } })();
+  const w=g?Object.assign({k:it.k,icon:(WORLDS[it.k]||['⭐'])[0],name:it.name},w0||{},{now:firstDone?g.skill:lid,ids:[firstDone?g.skill:lid],cleared:false}):w0;
   for(let i=0;i<n;i++){ if(i<got.length) rounds.push({won:true,id:got[i],k:it.k,name:it.name}); else rounds.push({w:stepOf(w,i-got.length),k:it.k,name:it.name}); }
   dn+=got.length; total+=n; });
  /* open (the bonus round) only when the SERVER says the whole list is done: a row can turn done here first, the bonus is the server's */

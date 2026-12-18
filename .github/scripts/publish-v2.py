@@ -42,7 +42,9 @@ if where == 'live':
     print(f'2.0 LIVE: {len(files)} files on https://{site}.web.app')
 else:
     try: call('POST', f'{API}/sites/{site}/channels?channelId={where}', {'ttl': '1209600s'})
-    except urllib.error.HTTPError: pass   # the look link already exists
+    except urllib.error.HTTPError:   # the look link already exists: keep it from expiring (the review board is refreshed this way)
+        try: call('PATCH', f'{API}/sites/{site}/channels/{where}?updateMask=ttl', {'ttl': '1209600s'})
+        except urllib.error.HTTPError: pass
     call('POST', f'{API}/sites/{site}/channels/{where}/releases?versionName={ver}', {'message': note})
     url = call('GET', f'{API}/sites/{site}/channels/{where}').get('url', '')
     print(f'LOOK LINK (2.0 itself not changed): {url}')

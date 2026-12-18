@@ -58,6 +58,9 @@ function staticChecks() {
   try { const od = require('./lib/onedoor.js')(); od.fails.forEach(fail); od.oks.forEach(ok); } catch (e) { fail('one door check crashed: ' + String(e).slice(0, 200)); }
   /* DELETED, NOT HIDDEN (HoS 2026-12-02): old files and routes the cleanup deleted may not come back (tests/lib/deleted.js) */
   try { const dl = require('./lib/deleted.js')(); dl.fails.forEach(fail); dl.oks.forEach(ok); } catch (e) { fail('deleted-for-good check crashed: ' + String(e).slice(0, 200)); }
+  /* Kriyah Kingdom's little books: every word read mark by mark and its sound spelled back (kriah-site/tests/check-library.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-library.js')], {stdio: 'pipe'}); ok('Kriyah library: every word and sound checked'); }
+  catch (e) { fail('Kriyah library check: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
   /* ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): every src/U_*.html must be named in TL_UNIT_FILES, or it would silently not load */
   { const uj = fs.readFileSync(path.join(B.SRC, 'Units.js'), 'utf8'), named = new Set((uj.match(/'U_[A-Z0-9_]+'/g) || []).map(x => x.slice(1, -1)));
     const uf = files.filter(f => /^U_.*\.html$/.test(f)).map(f => f.replace(/\.html$/, '')), miss = uf.filter(n => !named.has(n));
@@ -337,6 +340,8 @@ async function staffTests(browser) {
   catch (e) { fail("today's list test crashed: " + String(e && e.stack || e).slice(0, 300)); }
   try { const yc = require('./lib/classesbucket.js')(); yc.fails.forEach(fail); yc.oks.forEach(ok); }   /* Your Classes & Bucket (src/ClassesBucket.js) */
   catch (e) { fail('your classes & bucket test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const ow = require('./lib/ownwork.js')(); ow.fails.forEach(fail); ow.oks.forEach(ok); } catch (e) { fail('own lessons and worksheets test crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* Give Work and Start class take a teacher's own lessons and worksheets (HoS 2026-12-14) */
+  try { const pmx = require('./lib/parentmsg.js')(); pmx.fails.forEach(fail); pmx.oks.forEach(ok); } catch (e) { fail('two-way parent messages test crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* a teacher's answer to a parent goes back to the parent (HoS 2026-12-14) */
   try { const fc = require('./lib/flagchecker.js')(); fc.fails.forEach(fail); fc.oks.forEach(ok); } catch (e) { fail('flag checker check crashed: ' + String(e).slice(0, 200)); }   /* HoS 2026-11-24: docs/FLAG-CHECKER.md */
   try { const rc = require('./lib/reportcard.js')(); rc.fails.forEach(fail); if (!rc.fails.length) ok('report cards (src/ReportCard.js, made-up boy): the score is the average of weekly scores (strong last days do not lift it), too little data says so, only the chosen period counts, the basis is given, a boy cannot open one'); } catch (e) { fail('report card check crashed: ' + String(e).slice(0, 200)); }
   try { const l = require('./lib/levelpass.js')(); l.fails.forEach(fail); if (!l.fails.length) ok('level checks and the 🎫 Level Pass: 25% before the check, full pay after, known skills skipped and not paid, one check per level, staff placement wins, no check = never cut'); report.timings.levelCheckStartMs = l.ms.start; report.timings.levelCheckSaveMs = l.ms.save; }

@@ -34,7 +34,12 @@ function sgdCatalog_() {
   return out;
 }
 function sgPickCatalog(token) { sgStaff_(token); return { lessons: sgdCatalog_().map(function (x) { return [x[0], plLessonLabel_(x[0], x[1]), x[2], x[3]]; }), tracks: SGP_TRACK_NAMES }; }   /* D7 item 2: the name, then the skill in plain words */
-function sgdLessonName_(id) { var hit = sgdCatalog_().filter(function (x) { return x[0] === id; })[0]; return hit ? hit[1] : ''; }
+function sgdLessonName_(id) { var hit = sgdCatalog_().filter(function (x) { return x[0] === id; })[0]; if (hit) return hit[1];
+  /* HoS 2026-12-14 (2.0 Give Work): a teacher gives his own lessons (TCH.*) and worksheets (SHEET.*) the same way as the school's lessons */
+  id = String(id || '');
+  if (/^TCH\./.test(id) && typeof crLessonBody_ === 'function') { var l = crLessonBody_(id); return l ? l.title : ''; }
+  if (/^SHEET\./.test(id) && typeof ycSheetRow_ === 'function') { var r = ycSheetRow_(id.slice(6)); return r && r.j && r.j.ready ? r.j.title : ''; }
+  return ''; }
 
 /* ---------- 1. picks ---------- */
 function sgdPicks_() {

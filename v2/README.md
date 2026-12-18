@@ -1,6 +1,6 @@
 # Tashbar Learning 2.0
 
-**What this is (Head of School, 2026-11-22):** 1.0 (today's app) stays as it is and keeps growing. It is the workshop. 2.0 is a separate, clean app at its own link. Something moves from 1.0 into 2.0 only after it has been looked at, judged worth keeping, made right, and **approved by Mrs. Khaver or Esti** (or anyone else the HoS adds).
+**What this is (Head of School, 2026-11-22):** 1.0 (today's app) stays as it is and keeps growing. It is the workshop. 2.0 is a separate, clean app at its own link. Something moves from 1.0 into 2.0 only after it has been looked at, judged worth keeping, made right, and **approved by Mrs. Khaver, Esti or Rabbi Khaver** (or anyone else the HoS adds; Rabbi Khaver added 2026-12-15).
 
 - **1.0:** https://tashbar-learning-live.web.app. Unchanged. Builders keep working there, and it still goes live by itself when its tests pass.
 - **2.0:** https://tashbar-learning-v2.web.app. A separate website. It uses the same boys, codes and saved progress (the same school server), so a boy's work counts in both.
@@ -26,6 +26,9 @@ Other builders (like the HoS's sessions) may also prepare a 2.0 piece the same w
 - [ ] Lessons: an independent reviewer scored all 9 points of the HoS standard 4 or 5.
 - [ ] No real student data, no Divine Name, no word "bite", no money on staff screens, modest frum family life.
 - [ ] It works on its own inside 2.0 (it does not reach into 1.0's files).
+
+## All of 2.0 in one spot (HoS 2026-12-15)
+Every piece being built or moved is together on branch `claude/v2-all`, with one review page (`/all/`) and one card per piece. Rules and the prompt for builders: `docs/v2-all/` on that branch. The Math lesson engine (`v2/app/stage/`) is the one lesson engine for every 2.0 lesson.
 
 ## What is in 2.0 so far
 See `v2/FEATURES.md`.

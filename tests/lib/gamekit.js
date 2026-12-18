@@ -9,7 +9,8 @@
      - with no three.js (no WebGL, or the file cannot be reached) the stage gives the flat version, never an error;
      - destroy() leaves nothing behind;
      - a painted model (art/models) loads through stage.model with three.js's GLTFLoader from web/vendor/three, wearing its paintings;
-     - every texture id names its real painting (TLStage.FILES), and that file is in art/pics.
+     - every texture id names its real painting (TLStage.FILES), and that file is in art/pics;
+     - a painting that arrives after the first frame replaces the drawn texture (three.js sizes a texture once, at its first upload).
    Returns { fails, oks }. */
 const fs = require('fs'), path = require('path');
 const VENDOR = path.join(__dirname, '..', '..', 'web', 'vendor', 'three');
@@ -38,7 +39,9 @@ async function page(pg) {
       for (const mood of TLStage.MOODS) {
         const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:800px;height:450px;z-index:99999'; document.body.appendChild(el);
         try {
-          const S = await TLStage.make(el, { mood });
+          const mk = TLStage.make(el, { mood });
+          if (!/gradient/.test(el.style.backgroundImage)) bad(mood + ': the mood\'s sky shows at once, while three.js and the world load (no flat screen)');
+          const S = await mk;
           if (!T) { if (!S.flat) bad('with no three.js the stage must be the flat one'); S.start(); S.destroy(); el.remove(); continue; }
           if (S.flat) { bad('three.js loaded but the stage is flat (' + mood + ')'); S.destroy(); el.remove(); continue; }
           const K = S.THREE; S.ground('sand', 200);
@@ -46,7 +49,9 @@ async function page(pg) {
           const pc = document.createElement('canvas'); pc.width = 64; pc.height = 128; const x = pc.getContext('2d'); x.fillStyle = '#6a3b1a'; x.beginPath(); x.ellipse(32, 70, 22, 54, 0, 0, 7); x.fill();
           const cut = S.cutout(pc, 1.8); cut.position.set(2, 0, -4); S.scene.add(cut);
           const p = S.plate('Answer'); p.position.set(0, 2.6, 5); S.scene.add(p);
-          S.start(); await sleep(900);
+          if (S.canvas.style.opacity !== '0') bad(mood + ': the canvas stays hidden until its first frame is drawn (no black flash)');
+          S.start(); await sleep(900); for (let t = 0; t < 21 && getComputedStyle(S.canvas).opacity !== '1'; t++) await sleep(100);   /* the fade is a 0.45 s transition; a busy machine may need longer (up to 3 s) */
+          if (getComputedStyle(S.canvas).opacity !== '1') bad(mood + ': the canvas fades in once its first frame is drawn (opacity ' + getComputedStyle(S.canvas).opacity + ')');
           const st = S.stats(), px = S.px(p); out.moods[mood] = { fps: st.fps, calls: st.calls, tris: st.tris, px: Math.round(px) };
           if (st.plain.length) bad(mood + ': plain shapes with no texture: ' + st.plain.slice(0, 4).join(', '));
           if (st.calls > 250 || st.tris > 400000) bad(mood + ': over the budget (' + st.calls + ' draw calls, ' + st.tris + ' triangles)');
@@ -55,6 +60,11 @@ async function page(pg) {
         } catch (e) { bad(mood + ': ' + String(e).slice(0, 160)); }
         el.remove();
       }
+      /* hold: a game that waits for its models keeps the canvas hidden until it calls S.show() */
+      if (T) { const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:400px;height:300px;z-index:99999'; document.body.appendChild(el);
+        try { const S = await TLStage.make(el, { mood: 'day', hold: true }); S.start(); await sleep(400); const o1 = getComputedStyle(S.canvas).opacity; S.show(); let o2 = ''; for (let t = 0; t < 30 && o2 !== '1'; t++) { await sleep(100); o2 = getComputedStyle(S.canvas).opacity; }   /* the fade is a 0.45 s transition; a busy machine may need longer, so wait up to 3 s */
+          if (o1 !== '0' || o2 !== '1') bad('hold: the canvas stays hidden until the game calls S.show() (opacity ' + o1 + ' then ' + o2 + ')'); S.destroy(); } catch (e) { bad('hold: ' + String(e).slice(0, 160)); }
+        el.remove(); }
       /* the flat version on request */
       const el = document.createElement('div'); el.style.cssText = 'width:300px;height:200px'; document.body.appendChild(el);
       try { const F = await TLStage.make(el, { flat: true, mood: 'night' }); F.start(); if (!F.flat || !el.querySelector('canvas')) bad('the flat version must draw on a canvas'); F.destroy(); } catch (e) { bad('flat: ' + String(e).slice(0, 120)); }
@@ -114,6 +124,30 @@ async function page(pg) {
       if (!sh.sun) f('stage.sun must be the sun (for indoor shadow boxes)');
       if (!sh.freed) f('shine: destroy() must free the reflection room');
       else oks.push('game kit world: shine gives metals a room to reflect; stage.sun is there; destroy frees it');
+    }
+    if (r.three) {   /* a painting that arrives after the first frame still shows: three.js (r160) sizes a texture once, at its first upload,
+                        so the 1024 px painting must get a fresh texture, not go into the 512 px drawn one (a fresh page: the paintings are shared per page) */
+      const p2 = await pg.context().newPage(), PICS = path.join(__dirname, '..', '..', 'art', 'pics'); let open; const gate = new Promise(x => { open = x; });
+      try {
+        const home = pg.url(), html = await pg.evaluate(() => fetch(location.href).then(x => x.text()));   /* the same student page, through the first page's own route */
+        await p2.route('**/*', async r2 => { const u = r2.request().url(), pn = new URL(u).pathname; if (u === home) return r2.fulfill({ contentType: 'text/html', body: html });
+          if (/\/vendor\/three\//.test(pn)) return serve(r2);
+          if (/^\/pics\/game-tex-[a-z]+\.webp$/.test(pn)) { await gate; const file = path.join(PICS, path.basename(pn)); return fs.existsSync(file) ? r2.fulfill({ contentType: 'image/webp', body: fs.readFileSync(file) }) : r2.abort(); }
+          return r2.abort(); });
+        await p2.goto(home); await p2.waitForFunction(() => window.TLStage, null, { timeout: 20000 });
+        const st = await p2.evaluate(async () => { const T = await TLStage.ready(); if (!T) return { skip: 'no three.js' };
+          const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:240px'; document.body.appendChild(el);
+          const S = await TLStage.make(el, { mood: 'day' }), gl = S.renderer.getContext(), log = []; if (!gl.texStorage2D) { S.destroy(); el.remove(); return { skip: 'no texStorage2D (WebGL1)' }; }
+          const o = gl.texStorage2D, o2 = gl.texSubImage2D, sub = []; gl.texStorage2D = function (tg, lv, f2, w, h) { log.push(w); return o.apply(gl, arguments); }; gl.texSubImage2D = function () { const src = arguments[6]; if (arguments.length === 7 && arguments[1] === 0 && src && src.width) sub.push(src.width); return o2.apply(gl, arguments); };
+          const b = S.box(2, 2, 2, 'stone'); S.scene.add(b); S.start(); await new Promise(x => setTimeout(x, 600)); window.__late = { S: S, el: el, log: log, sub: sub }; const n0 = sub.length; window.__late.n0 = n0; return { first: log.slice() }; });
+        if (st.skip) oks.push('game kit world: a late painting was not checked here (' + st.skip + ')');
+        else { open();
+          const late = await p2.evaluate(async () => { const L = window.__late; for (let i = 0; i < 30 && L.sub.length <= L.n0; i++) await new Promise(x => setTimeout(x, 100)); await new Promise(x => setTimeout(x, 600)); const out = { store: L.log.slice(), sub: L.sub.slice(L.n0) }; L.S.destroy(); L.el.remove(); return out; });   /* the uploads after the paintings were let in */
+          if (!st.first.some(w => w === 512)) f('a late painting: the drawn 512 px stone was never uploaded before the painting arrived (got ' + JSON.stringify(st.first) + '), so the check did not run');
+          else if (!late.sub.length) f('a painting that arrives after the first frame must be uploaded in place of the drawn texture (no upload came after the paintings arrived)');
+          else if (late.sub.some(w => w > Math.max.apply(null, late.store))) f('a painting that arrives after the first frame must fit the texture it goes into: three.js sizes a texture once, at its first upload (stored at ' + JSON.stringify(late.store) + ' px, a ' + Math.max.apply(null, late.sub) + ' px picture was put in, so the boy still sees the drawn one)');
+          else oks.push('game kit world: a painting that arrives after the first frame goes into the drawn texture at its size (' + late.sub.length + ' uploads, stored at ' + JSON.stringify(late.store) + ' px)'); }
+      } catch (e) { f('a late painting: the check crashed: ' + String(e).slice(0, 200)); } finally { open(); await p2.close(); }
     }
     const files = await pg.evaluate(() => ({ tex: window.TLStage ? TLStage.TEX : [], files: (window.TLStage && TLStage.FILES) || {} }));
     files.tex.forEach(id => { const n = files.files[id]; if (!n) f('texture "' + id + '" has no real painting in TLStage.FILES');

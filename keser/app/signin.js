@@ -54,7 +54,7 @@ function show() {
 function setMode(m) {
   S.mode = m; S.code = ''; S.first = ''; S.busy = false;
   $('title').textContent = m === 'in' ? 'Sign in' : m === 'teacher' ? 'Code from my teacher' : 'Make my sign-in';
-  $('names').hidden = m === 'teacher'; $('grades').hidden = m !== 'new'; $('houses').hidden = m !== 'new';
+  $('names').hidden = m === 'teacher'; $('grades').hidden = m !== 'new'; $('houses').hidden = m !== 'new'; $('hnote').hidden = m !== 'new';
   $('pad').classList.toggle('small', m !== 'in');
   $('ask').textContent = m === 'in' ? 'My code' : m === 'teacher' ? 'The 6 numbers my teacher gave me' : 'Choose 4 numbers for my code';
   $('toNew').hidden = m === 'new'; $('toIn').hidden = m === 'in'; $('toTeacher').hidden = m === 'teacher';
@@ -84,7 +84,6 @@ function whole() {
   /* new here: choose 4 numbers, then the same 4 again */
   if (!n.first || !n.last) return nope('Type your first name and your last name.');
   if (!S.grade) return nope('Tap your grade.');
-  if (!S.house) return nope('Tap your house.');
   if (!S.first) { S.first = code; S.code = ''; show(); $('ask').textContent = 'Type the same 4 numbers again'; say('One more time, to be sure.'); return; }
   if (S.first !== code) { S.first = ''; $('ask').textContent = 'Choose 4 numbers for my code'; return nope('Those were not the same. Choose your 4 numbers again.'); }
   S.busy = true; return K.signUp({ first: n.first, last: n.last, grade: S.grade, house: S.house, code }).then(goIn, e => { S.first = ''; $('ask').textContent = 'Choose 4 numbers for my code'; nope(e.message); });

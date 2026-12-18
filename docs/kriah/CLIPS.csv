@@ -1,0 +1,459 @@
+item_clip,clip,part,line,hebrew,say
+let-001.mp3,p01-01.mp3,1,1,א,Alef — (quiet)
+let-002.mp3,p01-02.mp3,1,2,בּ,Beis — b
+let-003.mp3,p01-03.mp3,1,3,ב,Veis — v
+let-004.mp3,p01-04.mp3,1,4,ג,Gimmel — g
+let-005.mp3,p01-05.mp3,1,5,ד,Daled — d
+let-006.mp3,p01-06.mp3,1,6,ה,Hei — h
+let-007.mp3,p01-07.mp3,1,7,ו,Vov — v
+let-008.mp3,p01-08.mp3,1,8,ז,Zayin — z
+let-009.mp3,p01-09.mp3,1,9,ח,Ches — ch
+let-010.mp3,p01-10.mp3,1,10,ט,Tes — t
+let-011.mp3,p01-11.mp3,1,11,י,Yud — y
+let-012.mp3,p01-12.mp3,1,12,כּ,Kaf — k
+let-013.mp3,p01-13.mp3,1,13,כ,Chaf — ch
+let-014.mp3,p01-14.mp3,1,14,ל,Lamed — l
+let-015.mp3,p01-15.mp3,1,15,מ,Mem — m
+let-016.mp3,p01-16.mp3,1,16,נ,Nun — n
+let-017.mp3,p01-17.mp3,1,17,ס,Samech — s
+let-018.mp3,p01-18.mp3,1,18,ע,Ayin — (quiet)
+let-019.mp3,p01-19.mp3,1,19,פּ,Pei — p
+let-020.mp3,p01-20.mp3,1,20,פ,Fei — f
+let-021.mp3,p02-01.mp3,2,1,צ,Tzadik — tz
+let-022.mp3,p02-02.mp3,2,2,ק,Kuf — k
+let-023.mp3,p02-03.mp3,2,3,ר,Reish — r
+let-024.mp3,p02-04.mp3,2,4,שׁ,Shin — sh
+let-025.mp3,p02-05.mp3,2,5,שׂ,Sin — s
+let-026.mp3,p02-06.mp3,2,6,תּ,Tuf — t
+let-027.mp3,p02-07.mp3,2,7,ת,Suf — s
+let-028.mp3,p02-08.mp3,2,8,ך,Chaf sofis — ch
+let-029.mp3,p02-09.mp3,2,9,ם,Mem sofis — m
+let-030.mp3,p02-10.mp3,2,10,ן,Nun sofis — n
+let-031.mp3,p02-11.mp3,2,11,ף,Fei sofis — f
+let-032.mp3,p02-12.mp3,2,12,ץ,Tzadik sofis — tz
+nek-001.mp3,p03-01.mp3,3,1,מָ,Kometz — maw
+nek-002.mp3,p03-02.mp3,3,2,מַ,Pasach — mah
+nek-003.mp3,p03-03.mp3,3,3,מֶ,Segol — meh
+nek-004.mp3,p03-04.mp3,3,4,מֵ,Tzeirei — may
+nek-005.mp3,p03-05.mp3,3,5,מִ,Chirik — mee
+nek-006.mp3,p03-06.mp3,3,6,מֹ,Cholam — mo
+nek-007.mp3,p03-07.mp3,3,7,מֻ,Kubutz — moo
+nek-008.mp3,p03-08.mp3,3,8,מוּ,Shuruk — moo
+beat-001.mp3,p04-01.mp3,4,1,אָ,aw
+beat-137.mp3,p04-01.mp3,4,1,עָ,aw
+beat-002.mp3,p04-02.mp3,4,2,אַ,ah
+beat-138.mp3,p04-02.mp3,4,2,עַ,ah
+beat-003.mp3,p04-03.mp3,4,3,אֶ,eh
+beat-139.mp3,p04-03.mp3,4,3,עֶ,eh
+beat-004.mp3,p04-04.mp3,4,4,אֵ,ay
+beat-140.mp3,p04-04.mp3,4,4,עֵ,ay
+beat-005.mp3,p04-05.mp3,4,5,אִ,ee
+beat-141.mp3,p04-05.mp3,4,5,עִ,ee
+beat-006.mp3,p04-06.mp3,4,6,אֹ,o
+beat-142.mp3,p04-06.mp3,4,6,עֹ,o
+beat-007.mp3,p04-07.mp3,4,7,אֻ,oo
+beat-008.mp3,p04-07.mp3,4,7,אוּ,oo
+beat-143.mp3,p04-07.mp3,4,7,עֻ,oo
+beat-144.mp3,p04-07.mp3,4,7,עוּ,oo
+beat-009.mp3,p04-08.mp3,4,8,בָּ,baw
+beat-010.mp3,p04-09.mp3,4,9,בַּ,bah
+beat-011.mp3,p04-10.mp3,4,10,בֶּ,beh
+beat-012.mp3,p04-11.mp3,4,11,בֵּ,bay
+beat-013.mp3,p04-12.mp3,4,12,בִּ,bee
+beat-014.mp3,p04-13.mp3,4,13,בֹּ,bo
+beat-015.mp3,p04-14.mp3,4,14,בֻּ,boo
+beat-016.mp3,p04-14.mp3,4,14,בּוּ,boo
+beat-017.mp3,p04-15.mp3,4,15,בָ,vaw
+beat-049.mp3,p04-15.mp3,4,15,וָ,vaw
+beat-018.mp3,p04-16.mp3,4,16,בַ,vah
+beat-050.mp3,p04-16.mp3,4,16,וַ,vah
+beat-019.mp3,p04-17.mp3,4,17,בֶ,veh
+beat-051.mp3,p04-17.mp3,4,17,וֶ,veh
+beat-020.mp3,p04-18.mp3,4,18,בֵ,vay
+beat-052.mp3,p04-18.mp3,4,18,וֵ,vay
+beat-021.mp3,p04-19.mp3,4,19,בִ,vee
+beat-053.mp3,p04-19.mp3,4,19,וִ,vee
+beat-022.mp3,p04-20.mp3,4,20,בֹ,vo
+beat-054.mp3,p04-20.mp3,4,20,וֹ,vo
+beat-023.mp3,p05-01.mp3,5,1,בֻ,voo
+beat-024.mp3,p05-01.mp3,5,1,בוּ,voo
+beat-055.mp3,p05-01.mp3,5,1,וֻ,voo
+beat-056.mp3,p05-01.mp3,5,1,ווּ,voo
+beat-025.mp3,p05-02.mp3,5,2,גָ,gaw
+beat-026.mp3,p05-03.mp3,5,3,גַ,gah
+beat-027.mp3,p05-04.mp3,5,4,גֶ,geh
+beat-028.mp3,p05-05.mp3,5,5,גֵ,gay
+beat-029.mp3,p05-06.mp3,5,6,גִ,gee
+beat-030.mp3,p05-07.mp3,5,7,גֹ,go
+beat-031.mp3,p05-08.mp3,5,8,גֻ,goo
+beat-032.mp3,p05-08.mp3,5,8,גוּ,goo
+beat-033.mp3,p05-09.mp3,5,9,דָ,daw
+beat-034.mp3,p05-10.mp3,5,10,דַ,dah
+beat-035.mp3,p05-11.mp3,5,11,דֶ,deh
+beat-036.mp3,p05-12.mp3,5,12,דֵ,day
+beat-037.mp3,p05-13.mp3,5,13,דִ,dee
+beat-038.mp3,p05-14.mp3,5,14,דֹ,do
+beat-039.mp3,p05-15.mp3,5,15,דֻ,doo
+beat-040.mp3,p05-15.mp3,5,15,דוּ,doo
+beat-041.mp3,p05-16.mp3,5,16,הָ,haw
+beat-042.mp3,p05-17.mp3,5,17,הַ,hah
+beat-043.mp3,p05-18.mp3,5,18,הֶ,heh
+beat-044.mp3,p05-19.mp3,5,19,הֵ,hay
+beat-045.mp3,p05-20.mp3,5,20,הִ,hee
+beat-046.mp3,p06-01.mp3,6,1,הֹ,ho
+beat-047.mp3,p06-02.mp3,6,2,הֻ,hoo
+beat-048.mp3,p06-02.mp3,6,2,הוּ,hoo
+beat-057.mp3,p06-03.mp3,6,3,זָ,zaw
+beat-058.mp3,p06-04.mp3,6,4,זַ,zah
+beat-059.mp3,p06-05.mp3,6,5,זֶ,zeh
+beat-060.mp3,p06-06.mp3,6,6,זֵ,zay
+beat-061.mp3,p06-07.mp3,6,7,זִ,zee
+beat-062.mp3,p06-08.mp3,6,8,זֹ,zo
+beat-063.mp3,p06-09.mp3,6,9,זֻ,zoo
+beat-064.mp3,p06-09.mp3,6,9,זוּ,zoo
+beat-065.mp3,p06-10.mp3,6,10,חָ,chaw
+beat-097.mp3,p06-10.mp3,6,10,כָ,chaw
+beat-066.mp3,p06-11.mp3,6,11,חַ,chah
+beat-098.mp3,p06-11.mp3,6,11,כַ,chah
+beat-067.mp3,p06-12.mp3,6,12,חֶ,cheh
+beat-099.mp3,p06-12.mp3,6,12,כֶ,cheh
+beat-068.mp3,p06-13.mp3,6,13,חֵ,chay
+beat-100.mp3,p06-13.mp3,6,13,כֵ,chay
+beat-069.mp3,p06-14.mp3,6,14,חִ,chee
+beat-101.mp3,p06-14.mp3,6,14,כִ,chee
+beat-070.mp3,p06-15.mp3,6,15,חֹ,cho
+beat-102.mp3,p06-15.mp3,6,15,כֹ,cho
+beat-071.mp3,p06-16.mp3,6,16,חֻ,choo
+beat-072.mp3,p06-16.mp3,6,16,חוּ,choo
+beat-103.mp3,p06-16.mp3,6,16,כֻ,choo
+beat-104.mp3,p06-16.mp3,6,16,כוּ,choo
+beat-073.mp3,p06-17.mp3,6,17,טָ,taw
+beat-201.mp3,p06-17.mp3,6,17,תָּ,taw
+beat-074.mp3,p06-18.mp3,6,18,טַ,tah
+beat-202.mp3,p06-18.mp3,6,18,תַּ,tah
+beat-075.mp3,p06-19.mp3,6,19,טֶ,teh
+beat-203.mp3,p06-19.mp3,6,19,תֶּ,teh
+beat-076.mp3,p06-20.mp3,6,20,טֵ,tay
+beat-204.mp3,p06-20.mp3,6,20,תֵּ,tay
+beat-077.mp3,p07-01.mp3,7,1,טִ,tee
+beat-205.mp3,p07-01.mp3,7,1,תִּ,tee
+beat-078.mp3,p07-02.mp3,7,2,טֹ,to
+beat-206.mp3,p07-02.mp3,7,2,תֹּ,to
+beat-079.mp3,p07-03.mp3,7,3,טֻ,too
+beat-080.mp3,p07-03.mp3,7,3,טוּ,too
+beat-207.mp3,p07-03.mp3,7,3,תֻּ,too
+beat-208.mp3,p07-03.mp3,7,3,תּוּ,too
+beat-081.mp3,p07-04.mp3,7,4,יָ,yaw
+beat-082.mp3,p07-05.mp3,7,5,יַ,yah
+beat-083.mp3,p07-06.mp3,7,6,יֶ,yeh
+beat-084.mp3,p07-07.mp3,7,7,יֵ,yay
+beat-085.mp3,p07-08.mp3,7,8,יִ,yee
+beat-086.mp3,p07-09.mp3,7,9,יֹ,yo
+beat-087.mp3,p07-10.mp3,7,10,יֻ,yoo
+beat-088.mp3,p07-10.mp3,7,10,יוּ,yoo
+beat-089.mp3,p07-11.mp3,7,11,כָּ,kaw
+beat-169.mp3,p07-11.mp3,7,11,קָ,kaw
+beat-090.mp3,p07-12.mp3,7,12,כַּ,kah
+beat-170.mp3,p07-12.mp3,7,12,קַ,kah
+beat-091.mp3,p07-13.mp3,7,13,כֶּ,keh
+beat-171.mp3,p07-13.mp3,7,13,קֶ,keh
+beat-092.mp3,p07-14.mp3,7,14,כֵּ,kay
+beat-172.mp3,p07-14.mp3,7,14,קֵ,kay
+beat-093.mp3,p07-15.mp3,7,15,כִּ,kee
+beat-173.mp3,p07-15.mp3,7,15,קִ,kee
+beat-094.mp3,p07-16.mp3,7,16,כֹּ,ko
+beat-174.mp3,p07-16.mp3,7,16,קֹ,ko
+beat-095.mp3,p07-17.mp3,7,17,כֻּ,koo
+beat-096.mp3,p07-17.mp3,7,17,כּוּ,koo
+beat-175.mp3,p07-17.mp3,7,17,קֻ,koo
+beat-176.mp3,p07-17.mp3,7,17,קוּ,koo
+beat-105.mp3,p07-18.mp3,7,18,לָ,law
+beat-106.mp3,p07-19.mp3,7,19,לַ,lah
+beat-107.mp3,p07-20.mp3,7,20,לֶ,leh
+beat-108.mp3,p08-01.mp3,8,1,לֵ,lay
+beat-109.mp3,p08-02.mp3,8,2,לִ,lee
+beat-110.mp3,p08-03.mp3,8,3,לֹ,lo
+beat-111.mp3,p08-04.mp3,8,4,לֻ,loo
+beat-112.mp3,p08-04.mp3,8,4,לוּ,loo
+beat-113.mp3,p08-05.mp3,8,5,מָ,maw
+beat-114.mp3,p08-06.mp3,8,6,מַ,mah
+beat-115.mp3,p08-07.mp3,8,7,מֶ,meh
+beat-116.mp3,p08-08.mp3,8,8,מֵ,may
+beat-117.mp3,p08-09.mp3,8,9,מִ,mee
+beat-118.mp3,p08-10.mp3,8,10,מֹ,mo
+beat-119.mp3,p08-11.mp3,8,11,מֻ,moo
+beat-120.mp3,p08-11.mp3,8,11,מוּ,moo
+beat-121.mp3,p08-12.mp3,8,12,נָ,naw
+beat-122.mp3,p08-13.mp3,8,13,נַ,nah
+beat-123.mp3,p08-14.mp3,8,14,נֶ,neh
+beat-124.mp3,p08-15.mp3,8,15,נֵ,nay
+beat-125.mp3,p08-16.mp3,8,16,נִ,nee
+beat-126.mp3,p08-17.mp3,8,17,נֹ,no
+beat-127.mp3,p08-18.mp3,8,18,נֻ,noo
+beat-128.mp3,p08-18.mp3,8,18,נוּ,noo
+beat-129.mp3,p08-19.mp3,8,19,סָ,saw
+beat-193.mp3,p08-19.mp3,8,19,שָׂ,saw
+beat-209.mp3,p08-19.mp3,8,19,תָ,saw
+beat-130.mp3,p08-20.mp3,8,20,סַ,sah
+beat-194.mp3,p08-20.mp3,8,20,שַׂ,sah
+beat-210.mp3,p08-20.mp3,8,20,תַ,sah
+beat-131.mp3,p09-01.mp3,9,1,סֶ,seh
+beat-195.mp3,p09-01.mp3,9,1,שֶׂ,seh
+beat-211.mp3,p09-01.mp3,9,1,תֶ,seh
+beat-132.mp3,p09-02.mp3,9,2,סֵ,say
+beat-196.mp3,p09-02.mp3,9,2,שֵׂ,say
+beat-212.mp3,p09-02.mp3,9,2,תֵ,say
+beat-133.mp3,p09-03.mp3,9,3,סִ,see
+beat-197.mp3,p09-03.mp3,9,3,שִׂ,see
+beat-213.mp3,p09-03.mp3,9,3,תִ,see
+beat-134.mp3,p09-04.mp3,9,4,סֹ,so
+beat-198.mp3,p09-04.mp3,9,4,שֹׂ,so
+beat-214.mp3,p09-04.mp3,9,4,תֹ,so
+beat-135.mp3,p09-05.mp3,9,5,סֻ,soo
+beat-136.mp3,p09-05.mp3,9,5,סוּ,soo
+beat-199.mp3,p09-05.mp3,9,5,שֻׂ,soo
+beat-200.mp3,p09-05.mp3,9,5,שׂוּ,soo
+beat-215.mp3,p09-05.mp3,9,5,תֻ,soo
+beat-216.mp3,p09-05.mp3,9,5,תוּ,soo
+beat-145.mp3,p09-06.mp3,9,6,פָּ,paw
+beat-146.mp3,p09-07.mp3,9,7,פַּ,pah
+beat-147.mp3,p09-08.mp3,9,8,פֶּ,peh
+beat-148.mp3,p09-09.mp3,9,9,פֵּ,pay
+beat-149.mp3,p09-10.mp3,9,10,פִּ,pee
+beat-150.mp3,p09-11.mp3,9,11,פֹּ,po
+beat-151.mp3,p09-12.mp3,9,12,פֻּ,poo
+beat-152.mp3,p09-12.mp3,9,12,פּוּ,poo
+beat-153.mp3,p09-13.mp3,9,13,פָ,faw
+beat-154.mp3,p09-14.mp3,9,14,פַ,fah
+beat-155.mp3,p09-15.mp3,9,15,פֶ,feh
+beat-156.mp3,p09-16.mp3,9,16,פֵ,fay
+beat-157.mp3,p09-17.mp3,9,17,פִ,fee
+beat-158.mp3,p09-18.mp3,9,18,פֹ,fo
+beat-159.mp3,p09-19.mp3,9,19,פֻ,foo
+beat-160.mp3,p09-19.mp3,9,19,פוּ,foo
+beat-161.mp3,p09-20.mp3,9,20,צָ,tzaw
+beat-162.mp3,p10-01.mp3,10,1,צַ,tzah
+beat-163.mp3,p10-02.mp3,10,2,צֶ,tzeh
+beat-164.mp3,p10-03.mp3,10,3,צֵ,tzay
+beat-165.mp3,p10-04.mp3,10,4,צִ,tzee
+beat-166.mp3,p10-05.mp3,10,5,צֹ,tzo
+beat-167.mp3,p10-06.mp3,10,6,צֻ,tzoo
+beat-168.mp3,p10-06.mp3,10,6,צוּ,tzoo
+beat-177.mp3,p10-07.mp3,10,7,רָ,raw
+beat-178.mp3,p10-08.mp3,10,8,רַ,rah
+beat-179.mp3,p10-09.mp3,10,9,רֶ,reh
+beat-180.mp3,p10-10.mp3,10,10,רֵ,ray
+beat-181.mp3,p10-11.mp3,10,11,רִ,ree
+beat-182.mp3,p10-12.mp3,10,12,רֹ,ro
+beat-183.mp3,p10-13.mp3,10,13,רֻ,roo
+beat-184.mp3,p10-13.mp3,10,13,רוּ,roo
+beat-185.mp3,p10-14.mp3,10,14,שָׁ,shaw
+beat-186.mp3,p10-15.mp3,10,15,שַׁ,shah
+beat-187.mp3,p10-16.mp3,10,16,שֶׁ,sheh
+beat-188.mp3,p10-17.mp3,10,17,שֵׁ,shay
+beat-189.mp3,p10-18.mp3,10,18,שִׁ,shee
+beat-190.mp3,p10-19.mp3,10,19,שֹׁ,sho
+beat-191.mp3,p10-20.mp3,10,20,שֻׁ,shoo
+beat-192.mp3,p10-20.mp3,10,20,שׁוּ,shoo
+siddur-001.mp3,p11-01.mp3,11,1,בָּרוּךְ,baw-rooch
+siddur-002.mp3,p11-02.mp3,11,2,אַתָּה,a-taw
+siddur-003.mp3,p11-03.mp3,11,3,מֶלֶךְ,me-lech
+siddur-004.mp3,p11-04.mp3,11,4,הָעוֹלָם,haw-o-lawm
+siddur-005.mp3,p11-05.mp3,11,5,אֲשֶׁר,a-sher
+siddur-006.mp3,p11-06.mp3,11,6,שָׁלוֹם,shaw-lom
+siddur-007.mp3,p11-07.mp3,11,7,תּוֹרָה,to-raw
+siddur-008.mp3,p11-08.mp3,11,8,מִצְוָה,mitz-vaw
+siddur-009.mp3,p11-09.mp3,11,9,יִשְׂרָאֵל,yis-raw-ayl
+siddur-010.mp3,p11-10.mp3,11,10,שַׁבָּת,shab-baws
+siddur-011.mp3,p11-11.mp3,11,11,אֶחָד,e-chawd
+siddur-012.mp3,p11-12.mp3,11,12,אָמֵן,aw-mayn
+siddur-013.mp3,p11-13.mp3,11,13,חַיִּים,chai-yeem
+siddur-014.mp3,p11-14.mp3,11,14,לֶחֶם,le-chem
+siddur-015.mp3,p11-15.mp3,11,15,פְּרִי,p'ree
+siddur-016.mp3,p11-16.mp3,11,16,הַגָּפֶן,ha-gaw-fen
+siddur-017.mp3,p11-17.mp3,11,17,מוֹדֶה,mo-deh
+siddur-018.mp3,p11-18.mp3,11,18,אֲנִי,a-nee
+siddur-019.mp3,p11-19.mp3,11,19,קָדוֹשׁ,kaw-dosh
+siddur-020.mp3,p11-20.mp3,11,20,טוֹב,tov
+siddur-021.mp3,p12-01.mp3,12,1,בְּרָכָה,b'raw-chaw
+siddur-022.mp3,p12-02.mp3,12,2,נְשָׁמָה,n'shaw-maw
+two-001.mp3,p13-01.mp3,13,1,סָתֹ,saw-so
+two-002.mp3,p13-02.mp3,13,2,שֶׂסָ,seh-saw
+two-003.mp3,p13-03.mp3,13,3,רֻדֵ,roo-day
+two-004.mp3,p13-04.mp3,13,4,רִתִ,ree-see
+two-005.mp3,p13-05.mp3,13,5,לֻמֻ,loo-moo
+two-006.mp3,p13-06.mp3,13,6,מַסֶ,mah-seh
+two-007.mp3,p13-07.mp3,13,7,שֵׁפַ,shay-fah
+two-008.mp3,p13-08.mp3,13,8,כָּמֻ,kaw-moo
+two-009.mp3,p13-09.mp3,13,9,לֻכָ,loo-chaw
+two-010.mp3,p13-10.mp3,13,10,שֻׁסֵ,shoo-say
+two-011.mp3,p13-11.mp3,13,11,גִטֶ,gee-teh
+two-012.mp3,p13-12.mp3,13,12,בֶּשֶׁ,beh-sheh
+two-013.mp3,p13-13.mp3,13,13,נֵגֹ,nay-go
+two-014.mp3,p13-14.mp3,13,14,סַגָ,sah-gaw
+two-015.mp3,p13-15.mp3,13,15,טַגֹ,tah-go
+two-016.mp3,p13-16.mp3,13,16,כֵּצִ,kay-tzee
+two-017.mp3,p13-17.mp3,13,17,כֶּזֹ,keh-zo
+two-018.mp3,p13-18.mp3,13,18,סֶבָ,seh-vaw
+closed-001.mp3,p14-01.mp3,14,1,רָד,rawd
+closed-002.mp3,p14-02.mp3,14,2,נֶף,nef
+closed-003.mp3,p14-03.mp3,14,3,כֶּץ,ketz
+closed-004.mp3,p14-04.mp3,14,4,רֵז,rayz
+closed-005.mp3,p14-05.mp3,14,5,דָק,dawk
+closed-006.mp3,p14-06.mp3,14,6,סָט,sawt
+closed-007.mp3,p14-07.mp3,14,7,תֹּשׁ,tosh
+closed-008.mp3,p14-08.mp3,14,8,סַשׁ,sash
+closed-009.mp3,p14-09.mp3,14,9,דֹץ,dotz
+closed-010.mp3,p14-10.mp3,14,10,לֵר,layr
+closed-011.mp3,p14-11.mp3,14,11,זִז,ziz
+closed-012.mp3,p14-12.mp3,14,12,טֵק,tayk
+closed-013.mp3,p14-13.mp3,14,13,טִס,tis
+closed-014.mp3,p14-14.mp3,14,14,לֻל,lool
+closed-015.mp3,p14-15.mp3,14,15,דָס,daws
+closed-016.mp3,p14-16.mp3,14,16,מֹן,mon
+closed-017.mp3,p14-17.mp3,14,17,זַם,zam
+closed-018.mp3,p14-18.mp3,14,18,בֻּס,boos
+sheva-001.mp3,p15-01.mp3,15,1,סְצֵשׁ,s'-tzaysh
+sheva-002.mp3,p15-02.mp3,15,2,צְמִט,tz'-mit
+sheva-003.mp3,p15-03.mp3,15,3,פְּזֶד,p'-zed
+sheva-004.mp3,p15-04.mp3,15,4,פְּזֵד,p'-zayd
+sheva-005.mp3,p15-05.mp3,15,5,שְׂנֶשׁ,s'-nesh
+sheva-006.mp3,p15-06.mp3,15,6,לְבֶך,l'-vech
+sheva-007.mp3,p15-07.mp3,15,7,זְשֶׁם,z'-shem
+sheva-008.mp3,p15-08.mp3,15,8,גְלִק,g'-lik
+sheva-009.mp3,p15-09.mp3,15,9,טְזֵק,t'-zayk
+sheva-010.mp3,p15-10.mp3,15,10,רְטִק,r'-tik
+sheva-011.mp3,p15-11.mp3,15,11,מְגֻב,m'-goov
+sheva-012.mp3,p15-12.mp3,15,12,תְּסָן,t'-sawn
+sheva-013.mp3,p15-13.mp3,15,13,שְׁגֶז,sh'-gez
+sheva-014.mp3,p15-14.mp3,15,14,סְסֵף,s'-sayf
+sheva-015.mp3,p15-15.mp3,15,15,נְמֶב,n'-mev
+sheva-016.mp3,p15-16.mp3,15,16,צְרַק,tz'-rak
+sheva-017.mp3,p15-17.mp3,15,17,שְׁזֶג,sh'-zeg
+sheva-018.mp3,p15-18.mp3,15,18,פְּרֻס,p'-roos
+long-001.mp3,p16-01.mp3,16,1,שַׁקַטֻט,shah-kah-toot
+long-002.mp3,p16-02.mp3,16,2,מַמִטַל,mah-mee-tal
+long-003.mp3,p16-03.mp3,16,3,קֹמִבֹל,ko-mee-vol
+long-004.mp3,p16-04.mp3,16,4,רֶשֻׁמָט,reh-shoo-mawt
+long-005.mp3,p16-05.mp3,16,5,זֻגֹתֵק,zoo-go-sayk
+long-006.mp3,p16-06.mp3,16,6,זָגִגֶז,zaw-gee-gez
+long-007.mp3,p16-07.mp3,16,7,לֹזֹקַת,lo-zo-kas
+long-008.mp3,p16-08.mp3,16,8,צֹרֻדַץ,tzo-roo-datz
+long-009.mp3,p16-09.mp3,16,9,נֵגֶמִם,nay-geh-mim
+long-010.mp3,p16-10.mp3,16,10,גֹכֶדַב,go-cheh-dav
+long-011.mp3,p16-11.mp3,16,11,רֶנֻמֵת,reh-noo-mays
+long-012.mp3,p16-12.mp3,16,12,בֵּטָבֹז,bay-taw-voz
+long-013.mp3,p16-13.mp3,16,13,שֶׂצִשֵׁב,seh-tzee-shayv
+long-014.mp3,p16-14.mp3,16,14,תֵּסִכָט,tay-see-chawt
+long-015.mp3,p16-15.mp3,16,15,גֻגֻתָך,goo-goo-sawch
+long-016.mp3,p16-16.mp3,16,16,שִׁנָנֶם,shee-naw-nem
+long-017.mp3,p16-17.mp3,16,17,שֹׂקֵתִד,so-kay-sid
+long-018.mp3,p16-18.mp3,16,18,רֹקַגֹץ,ro-kah-gotz
+sheva2-001.mp3,p17-01.mp3,17,1,קִזְמֵף,kiz-mayf
+sheva2-002.mp3,p17-02.mp3,17,2,פַּמְשִׁם,pam-shim
+sheva2-003.mp3,p17-03.mp3,17,3,טַטְקֻב,tat-koov
+sheva2-004.mp3,p17-04.mp3,17,4,סֶטְזֵל,set-zayl
+sheva2-005.mp3,p17-05.mp3,17,5,פֶּזְרֵז,pez-rayz
+sheva2-006.mp3,p17-06.mp3,17,6,קֶלְמִד,kel-mid
+sheva2-007.mp3,p17-07.mp3,17,7,זִסְטָז,zis-tawz
+sheva2-008.mp3,p17-08.mp3,17,8,בַּקְלִם,bak-lim
+sheva2-009.mp3,p17-09.mp3,17,9,נִמְזֻס,nim-zoos
+sheva2-010.mp3,p17-10.mp3,17,10,רַרְצִק,rar-tzik
+sheva2-011.mp3,p17-11.mp3,17,11,גַנְזֻג,gan-zoog
+sheva2-012.mp3,p17-12.mp3,17,12,כַּשְׁצֵל,kash-tzayl
+vav-001.mp3,p18-01.mp3,18,1,צֵוֵר,tzay-vayr
+vav-002.mp3,p18-02.mp3,18,2,צָזוֹד,tzaw-zod
+vav-003.mp3,p18-03.mp3,18,3,נֹצוּץ,no-tzootz
+vav-004.mp3,p18-04.mp3,18,4,נִשׁוֹג,nee-shog
+vav-005.mp3,p18-05.mp3,18,5,נֻקוֹל,noo-kol
+vav-006.mp3,p18-06.mp3,18,6,טָטוֹר,taw-tor
+vav-007.mp3,p18-07.mp3,18,7,דָוִב,daw-viv
+vav-008.mp3,p18-08.mp3,18,8,טֻפוֹן,too-fon
+vav-009.mp3,p18-09.mp3,18,9,זֶוָס,zeh-vaws
+vav-010.mp3,p18-10.mp3,18,10,שֵׁשׁוֹן,shay-shon
+vav-011.mp3,p18-11.mp3,18,11,תֵּוָם,tay-vawm
+vav-012.mp3,p18-12.mp3,18,12,רָוִשׁ,raw-vish
+yud-001.mp3,p19-01.mp3,19,1,קִישֵׁק,kee-shayk
+yud-002.mp3,p19-02.mp3,19,2,קִיטָג,kee-tawg
+yud-003.mp3,p19-03.mp3,19,3,גִיתִד,gee-sid
+yud-004.mp3,p19-04.mp3,19,4,תִּינִט,tee-nit
+yud-005.mp3,p19-05.mp3,19,5,טֵידֻך,tay-dooch
+yud-006.mp3,p19-06.mp3,19,6,רִישַׁז,ree-shaz
+yud-007.mp3,p19-07.mp3,19,7,דִישֹׁץ,dee-shotz
+yud-008.mp3,p19-08.mp3,19,8,מֵירֶך,may-rech
+yud-009.mp3,p19-09.mp3,19,9,טֵיזֶז,tay-zez
+yud-010.mp3,p19-10.mp3,19,10,בֵּיזֵם,bay-zaym
+yud-011.mp3,p19-11.mp3,19,11,גֵילַס,gay-las
+yud-012.mp3,p19-12.mp3,19,12,גִיזֵס,gee-zays
+quiet-001.mp3,p20-01.mp3,20,1,דֹמָא,do-maw
+quiet-002.mp3,p20-02.mp3,20,2,לֵבֵא,lay-vay
+quiet-003.mp3,p20-03.mp3,20,3,לֹרָא,lo-raw
+quiet-004.mp3,p20-04.mp3,20,4,תֹּבֵא,to-vay
+quiet-005.mp3,p20-05.mp3,20,5,כֹּדָה,ko-daw
+quiet-006.mp3,p20-06.mp3,20,6,דֻרָא,doo-raw
+quiet-007.mp3,p20-07.mp3,20,7,שֹׁבָא,sho-vaw
+quiet-008.mp3,p20-08.mp3,20,8,גֻפֶה,goo-feh
+quiet-009.mp3,p20-09.mp3,20,9,נֻסָא,noo-saw
+quiet-010.mp3,p20-10.mp3,20,10,כֶּצֶה,keh-tzeh
+quiet-011.mp3,p20-11.mp3,20,11,סֻגָא,soo-gaw
+quiet-012.mp3,p20-12.mp3,20,12,סִתָה,see-saw
+chataf-001.mp3,p21-01.mp3,21,1,אֱקֹג,e-kog
+chataf-002.mp3,p21-02.mp3,21,2,אֱקַס,e-kas
+chataf-003.mp3,p21-03.mp3,21,3,אֲדֻר,a-door
+chataf-004.mp3,p21-04.mp3,21,4,עֲזִד,a-zid
+chataf-005.mp3,p21-05.mp3,21,5,אֲמֻם,a-moom
+chataf-006.mp3,p21-06.mp3,21,6,אֱרֻך,e-rooch
+chataf-007.mp3,p21-07.mp3,21,7,חֲפֶם,cha-fem
+chataf-008.mp3,p21-08.mp3,21,8,חֲרֻק,cha-rook
+chataf-009.mp3,p21-09.mp3,21,9,עֲבֹץ,a-votz
+chataf-010.mp3,p21-10.mp3,21,10,עֲרָט,a-rawt
+chataf-011.mp3,p21-11.mp3,21,11,אֱשֻׁף,e-shoof
+chataf-012.mp3,p21-12.mp3,21,12,אֱתֹס,e-sos
+dagesh-001.mp3,p22-01.mp3,22,1,רֻנָּז,roon-nawz
+dagesh-002.mp3,p22-02.mp3,22,2,שַׂלֵּס,sal-lays
+dagesh-003.mp3,p22-03.mp3,22,3,צִטָּז,tzit-tawz
+dagesh-004.mp3,p22-04.mp3,22,4,גַזָּם,gaz-zawm
+dagesh-005.mp3,p22-05.mp3,22,5,שִׁטֹּשׁ,shit-tosh
+dagesh-006.mp3,p22-06.mp3,22,6,רִצֵּשׁ,ritz-tzaysh
+dagesh-007.mp3,p22-07.mp3,22,7,גַסֻּת,gas-soos
+dagesh-008.mp3,p22-08.mp3,22,8,טִקַּשׁ,tik-kash
+dagesh-009.mp3,p22-09.mp3,22,9,גִנִּך,gin-nich
+dagesh-010.mp3,p22-10.mp3,22,10,מַסֶּט,mas-set
+dagesh-011.mp3,p22-11.mp3,22,11,פִּקַּד,pik-kad
+dagesh-012.mp3,p22-12.mp3,22,12,רֻסַּם,roos-sam
+endpasach-001.mp3,p23-01.mp3,23,1,תֶּצִיעַ,teh-tzee-a
+endpasach-002.mp3,p23-02.mp3,23,2,נַלוֹחַ,nah-lo-ach
+endpasach-003.mp3,p23-03.mp3,23,3,קַדִיעַ,kah-dee-a
+endpasach-004.mp3,p23-04.mp3,23,4,זִבוֹעַ,zee-vo-a
+endpasach-005.mp3,p23-05.mp3,23,5,נִקִיחַ,nee-kee-ach
+endpasach-006.mp3,p23-06.mp3,23,6,פִּדוּחַ,pee-doo-ach
+endpasach-007.mp3,p23-07.mp3,23,7,כַּלוֹחַ,kah-lo-ach
+endpasach-008.mp3,p23-08.mp3,23,8,דַסִיעַ,dah-see-a
+endpasach-009.mp3,p23-09.mp3,23,9,גֵבוּחַ,gay-voo-ach
+endpasach-010.mp3,p23-10.mp3,23,10,גִטוּחַ,gee-too-ach
+endpasach-011.mp3,p23-11.mp3,23,11,גֹזוֹחַ,go-zo-ach
+endpasach-012.mp3,p23-12.mp3,23,12,תֵּכִיעַ,tay-chee-a
+katan-001.mp3,p24-01.mp3,24,1,כָּל,kol
+katan-002.mp3,p24-02.mp3,24,2,חָכְמָה,choch-maw
+katan-003.mp3,p24-03.mp3,24,3,קָדְשְׁךָ,kod-sh'chaw
+katan-004.mp3,p24-04.mp3,24,4,צָהֳרַיִם,tzo-ho-ra-yim
+katan-005.mp3,p24-05.mp3,24,5,בָּרְכִי,bor-chee
+katan-006.mp3,p24-06.mp3,24,6,מָרְדְּכַי,mor-d'chai
+phrase-001.mp3,p25-01.mp3,25,1,מוֹדֶה אֲנִי,mo-deh a-nee
+phrase-002.mp3,p25-02.mp3,25,2,מֶלֶךְ חַי וְקַיָּם,me-lech chai v'ka-yawm
+phrase-003.mp3,p25-03.mp3,25,3,בָּרוּךְ אַתָּה,baw-rooch a-taw
+phrase-004.mp3,p25-04.mp3,25,4,מֶלֶךְ הָעוֹלָם,me-lech haw-o-lawm
+phrase-005.mp3,p25-05.mp3,25,5,אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו,a-sher kid-d'shaw-noo b'mitz-vo-sawv
+phrase-006.mp3,p25-06.mp3,25,6,שְׁמַע יִשְׂרָאֵל,sh'ma yis-raw-ayl
+phrase-007.mp3,p25-07.mp3,25,7,בְּכָל לְבָבְךָ,b'chol l'vaw-v'chaw
+phrase-008.mp3,p25-08.mp3,25,8,תּוֹרָה צִוָּה לָנוּ מֹשֶׁה,to-raw tzi-vaw law-noo mo-sheh
+phrase-009.mp3,p25-09.mp3,25,9,הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ,ha-mo-tzee le-chem min haw-aw-retz
+phrase-010.mp3,p25-10.mp3,25,10,בּוֹרֵא פְּרִי הַגָּפֶן,bo-ray p'ree ha-gaw-fen
+phrase-011.mp3,p25-11.mp3,25,11,שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ,she-ha-kol nih-yaw bid-vaw-ro
+phrase-012.mp3,p25-12.mp3,25,12,בָּרוּךְ שֵׁם כְּבוֹד,baw-rooch shaym k'vod
+line-001.mp3,p26-01.mp3,26,1,מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם,"Modeh Ani, first half"
+line-002.mp3,p26-02.mp3,26,2,שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ,"Modeh Ani, second half"
+line-003.mp3,p26-03.mp3,26,3,שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד,"Shema, first line"
+line-004.mp3,p26-04.mp3,26,4,בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד,Baruch Shem
+line-005.mp3,p26-05.mp3,26,5,וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ,"V'ahavta, first line"
+line-006.mp3,p26-06.mp3,26,6,תּוֹרָה צִוָּה לָנוּ מֹשֶׁה מוֹרָשָׁה קְהִלַּת יַעֲקֹב,Torah Tziva

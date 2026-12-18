@@ -59,3 +59,6 @@ jobs:
           gh api -X POST "repos/$REPO/actions/workflows/firebase-deploy.yml/dispatches" -f ref=main \
             -f 'inputs[what]=publish-from-github' -f "inputs[note]=auto-publish PR #${{ steps.pr.outputs.n }}"
           echo "Merged PR #${{ steps.pr.outputs.n }} and started publishing."
+          # Kriyah Kingdom (kriah-site/) has its own website and database: the kriyah workflow sets it up and publishes it.
+          if gh api --paginate "repos/$REPO/pulls/${{ steps.pr.outputs.n }}/files" --jq '.[].filename' | grep -qE '^(kriah-site/|\.github/workflows/kriyah\.yml$)'; then
+            gh api -X POST "repos/$REPO/actions/workflows/kriyah.yml/dispatches" -f ref=main && echo "Started publishing Kriyah Kingdom."; fi

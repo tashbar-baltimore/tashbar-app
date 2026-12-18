@@ -54,7 +54,7 @@ module.exports = async function keserServer() {
     t(b.ok && b.result.girl.grade === 'K' && b.result.girl.crown === 'gold' && a.result.girl.place === K.START && b.result.girl.place === K.START, 'every girl starts at the same place; crown colour defaults to gold');
     for (const bad of [{ first: '', grade: '3' }, { first: 'Tova', grade: '12' }, { first: 'Tova', grade: '3', crown: 'green-money' }, { first: '<script>', grade: '3' }]) t(!(await call('addGirl', [ST, bad])).ok, 'a bad profile is refused: ' + JSON.stringify(bad));
     const list = await call('girls', [T2]); const lj = JSON.stringify(list);
-    t(list.ok && list.result.length === 2 && list.result.every(g => Object.keys(g).sort().join() === 'cls,crown,first,grade,house,id,isNew,last,place'), 'My girls: each girl has only id, first and last name, grade, class, crown, house, place, and whether she is new (never a code, never her gems)');
+    t(list.ok && list.result.length === 2 && list.result.every(g => Object.keys(g).sort().join() === 'cls,crown,first,grade,house,id,isNew,last,openAll,place'), 'My girls: each girl has only id, first and last name, grade, class, crown, house, place, whether she is new, and whether a teacher opened all her levels (never a code, never her gems)');
     t(lj.indexOf(a.result.code) < 0 && lj.indexOf(b.result.code) < 0 && !/codeKey/.test(lj), 'My girls never carries a code or its scramble');
     const all = JSON.stringify([...db.docs.values()]); t(secrets.every(s => all.indexOf(s) < 0), 'the database keeps no code and no token, only scrambles');
 
@@ -65,7 +65,7 @@ module.exports = async function keserServer() {
     t(ga.ok && gb.ok && ga.result.me.first === 'Tova' && gb.result.me.first === 'Esther Malka', 'each girl signs in with her own code and sees her own name');
     const A = ga.result.token, Bt = gb.result.token; secrets.push(A, Bt);
     const me = await call('me', [A, b.result.girl.id]); t(me.ok && me.result.id === a.result.girl.id, 'me: a girl always gets herself, even if another girl\'s id is sent');
-    for (const [fn, args] of [['girls', [A]], ['girlCard', [A, b.result.girl.id]], ['girlCard', [A, a.result.girl.id]], ['addGirl', [A, { first: 'X', grade: '1' }]], ['editGirl', [A, b.result.girl.id, { grade: '8' }]], ['newCode', [A, b.result.girl.id]], ['addStaff', [A, 'X']]])
+    for (const [fn, args] of [['girls', [A]], ['girlCard', [A, b.result.girl.id]], ['girlCard', [A, a.result.girl.id]], ['addGirl', [A, { first: 'X', grade: '1' }]], ['editGirl', [A, b.result.girl.id, { grade: '8' }]], ['newCode', [A, b.result.girl.id]], ['addStaff', [A, 'X']], ['openLevels', [A, a.result.girl.id, true]]])
       t(/staff only/.test(err(await call(fn, args))), 'a girl\'s session is refused on ' + fn);
     for (const [fn, args] of [['me', [ST]], ['saveSteps', [ST, [{ lesson: 'L1', sid: '1', right: true }]]]]) t(/girls only/.test(err(await call(fn, args))), 'a staff session is refused on the girls\' ' + fn);
     t(/sign in again/.test(err(await call('me', ['x'.repeat(43)]))), 'a made-up token is refused');
@@ -123,6 +123,11 @@ module.exports = async function keserServer() {
       t(/staff only/.test(err(await call('okGirl', [su.result.token, su.result.me.id]))), 'a girl cannot OK herself');
       const ok = await call('okGirl', [ST, su.result.me.id]); t(ok.ok && ok.result.isNew === false, 'a teacher OKs her; she is no longer new');
       t((await call('nameSignIn', ['Rivka', 'Made-up', '2468'], '10.40.0.6')).ok, 'an OKed girl still signs in');
+      /* one switch opens every level for her (M. Heinemann 2026-12-15) */
+      t((await call('me', [su.result.token])).result.openAll === false, 'her levels are not opened by a teacher at first');
+      const op = await call('openLevels', [ST, su.result.me.id, true]); t(op.ok && op.result.openAll === true, 'a teacher opens every level for her');
+      t((await call('me', [su.result.token])).result.openAll === true, 'she sees her levels opened, without signing in again');
+      t((await call('openLevels', [ST, su.result.me.id, false])).result.openAll === false && (await call('me', [su.result.token])).result.openAll === false, 'the teacher can turn it off again');
       const rm = await call('removeGirl', [ST, su2.result.me.id]); t(rm.ok, 'a teacher removes a new girl');
       t(/did not open/.test(err(await call('nameSignIn', ['Leah', 'Made-up', '2468'], '10.40.0.7'))) && /sign in again/.test(err(await call('me', [su2.result.token]))), 'a removed girl cannot sign in, and her open session ends');
       t(!((await call('girls', [ST])).result || []).some(g => g.id === su2.result.me.id), 'a removed girl is off the list');

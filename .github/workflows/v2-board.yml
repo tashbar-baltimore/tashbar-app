@@ -1,0 +1,72 @@
+# THE 2.0 REVIEW BOARD (HoS 2026-12-15: "any builder that takes over this job ... make it live somewhere that it can be for everyone").
+# Every 30 minutes: if the one spot (branch claude/v2-all) changed, build the whole 2.0 app from it plus the review board
+# (docs/v2-all/board/build-board.sh on that branch: pictures of every screen, taken here, never stored in the project) and put it on
+# ONE fixed 2.0 look link (the channel "board" of the 2.0 site). Not live for the boys; the 2.0 website itself is not changed.
+name: v2-board
+on:
+  schedule: [{ cron: '7,37 * * * *' }]
+  workflow_dispatch: {}
+concurrency: { group: v2-board, cancel-in-progress: false }
+permissions:
+  contents: read
+  id-token: write
+env:
+  PROJECT: tashbar-learning-live
+  SITE: tashbar-learning-v2
+  WIF_PROVIDER: projects/594290752127/locations/global/workloadIdentityPools/github/providers/tashbar-app
+  DEPLOY_SA: github-deploy@tashbar-learning-live.iam.gserviceaccount.com
+jobs:
+  board:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Has the one spot changed since the last board?
+        id: sha
+        run: echo "sha=$(git ls-remote origin refs/heads/claude/v2-all | cut -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: done
+        with: { path: .board-done, key: 'v2-board-${{ steps.sha.outputs.sha }}', lookup-only: true }
+      - name: Decide
+        id: go
+        run: |
+          if [ '${{ steps.done.outputs.cache-hit }}' = true ] && [ '${{ github.event_name }}' = schedule ]; then
+            echo "The board already shows ${{ steps.sha.outputs.sha }}."; echo "run=no" >> "$GITHUB_OUTPUT"
+          else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.go.outputs.run == 'yes'
+        with: { ref: '${{ steps.sha.outputs.sha }}', path: v2all, fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        if: steps.go.outputs.run == 'yes'
+        with: { node-version: 22 }
+      - name: Browser and picture tools
+        if: steps.go.outputs.run == 'yes'
+        run: |
+          cd v2all && npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+          python3 -m pip install --quiet pillow
+      - name: Build 2.0 and the board from the one spot
+        if: steps.go.outputs.run == 'yes'
+        env: { BOARD_SHA: '${{ steps.sha.outputs.sha }}' }
+        run: bash v2all/docs/v2-all/board/build-board.sh "$RUNNER_TEMP/site" "$RUNNER_TEMP/work"
+      - name: Sign in to Google (keyless, short-lived)
+        if: steps.go.outputs.run == 'yes'
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DEPLOY_SA }}
+          token_format: access_token
+      - name: Put it on the board link (a 2.0 look link; 2.0 itself is not changed)
+        if: steps.go.outputs.run == 'yes'
+        env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
+        run: |
+          umask 077; printf '%s' "$TOKEN" > "$RUNNER_TEMP/fbtok"
+          PUBLISH_DIR="$RUNNER_TEMP/site" V2_LINK_FILE="$RUNNER_TEMP/link" python3 .github/scripts/publish-v2.py "$PROJECT" "$SITE" "$RUNNER_TEMP/fbtok" board "2.0 review board (${{ steps.sha.outputs.sha }})"
+          rm -f "$RUNNER_TEMP/fbtok"
+          echo "THE BOARD: $(cat "$RUNNER_TEMP/link")/board/" | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p .board-done
+      - uses: actions/cache/save@v4
+        if: steps.go.outputs.run == 'yes' && steps.done.outputs.cache-hit != 'true'
+        with: { path: .board-done, key: 'v2-board-${{ steps.sha.outputs.sha }}' }
