@@ -109,7 +109,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### Warm-up Garden (PRACTICE) - session_01BjtXCTg6L1eSwQXSa2DcFu since 06:22 UTC 12-18
 - Done: every Garden game reads the one record; HOS-1218-15 a miss costs a step, quietly (race: same one again after 0.8 s; Catch: one back; Build: last piece off; Which picture?: comes back at the end; tests/play-miss.js).
 - Lessons: a tapped mix-up's fix shows both memory pictures (quest.js `mixOf`); warm-up drill "Which one is ...?" (course.js `drill`): his pair 4, else a most-mixed taught pair 2; not scored. Looked at both sizes. Next: more most-mixed drills in the Garden. Checks: check-items, play-lessonfix. Waits: hear-it-tap-it (recordings).
-
+- REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of f06faad: right; only taught pairs (knownBefore), sounds/names checked over 5144 cards; no change.
 ### HEART (heart.js)
 - Done: wins, welcome back, calm, chest, shield, his shelf in My palace, land-won line.
 - Waits on: secret places (KRIAH-HEART-1, 3 of 10), his own room (a picture), the moon shield (HoS).
