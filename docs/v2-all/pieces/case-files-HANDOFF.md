@@ -115,3 +115,9 @@
 - Re-review asked: CASE-LL-A-FIX (not 3G: I reviewed CASE-LL-A and CASE-ZOOM and fixed them).
 - EXACT NEXT STEP for 3G2: when CASE-LL-A-FIX comes back, fix its notes; then GDIR's lowest ingredients (case-files-great.md: story first, the miss in the street).
 - 2026-12-18 14:35 UTC: CASE-LL-A-FIX PASSED (RD2, reviews/case-ll-a-fix-rd2.json, 0 wrong). Next for 3G2: GDIR's lowest ingredients in case-files-great.md.
+
+### 2026-12-18 15:45 UTC: J5 (session_01WBvMWymsziSWuQW6gMYBVh, lock `claude/claim-next-J5`, branch `claude/happy-keller-38a0vn`)
+- J5 = fresh review, fix every note, repeat until every score is 4+, G6 random tapping. 3G2 (session_01T4M7XmBPAWixA958vhZtTx) is still on GDIR's lowest ingredients: J5 fixes only review notes, and says in this file which files it touches before it touches them, so we do not clash.
+- New test `v2/tests/case-monkey.js` (G6: 5-minute random tapping at 1366x768 and 390x844, CPU 4x; `MONKEY_MS=300000 node v2/tests/case-monkey.js`). Running now.
+- Fresh review REV1 running (writes `docs/v2-all/reviews/case-files-j5-rev1.md`).
+- NEXT (exact): fix REV1's MUST FIX notes, then SHOULD FIX weakest first; then REV2 by another fresh reviewer.
