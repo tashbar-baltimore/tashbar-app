@@ -11,9 +11,10 @@ Why this seat (2026-12-18 18:40 UTC): the review queue in LANES.md has a result 
 
 - **Quiz Show and Midbar Dash adapters (2026-12-18 19:10 UTC):** 10 banks now. Quiz Show: per lesson and per board (repeats, one answer), and the choices a question says aloud: the right one is said first in 739 of 862 (G3c; on `pieces/quiz-show.md`, fix belongs in `tools/quiz-show/extract-lessons.js`). Midbar Dash: data only (its game.js is a built bundle), clean.
 
+- **Step 6 TIDY (2026-12-18 19:25 UTC):** all 11 QUIET rows in STATUS.md marked (bold "TIDY 12-18"): FINISH A4-A7 (in K1M), A9 Chumash, B8 Harbour Pilot; not quiet B7 Switch Yard; SUPERSEDED B10 (stage/game-kit.js), C3 (23 Round 2 branches before the prompt-5 gate), C4 (on main by other PRs), C5 (gap board replaced). No branch or file deleted; the 4 old docs PRs (#491 #517 #535 #548) are left open for the HoS or coordinator to close.
+
 ## Exact next step
-1. Step 6 TIDY: mark each QUIET job in `docs/v2-all/STATUS.md` "finish" or "superseded" with one reason (never delete another piece's files).
-2. Step 4 ENGINE: only with the Reading owner (J3) agreeing; the Review Rooms are theirs.
+1. Step 4 ENGINE: only with the Reading owner (J3) agreeing; the Review Rooms are theirs.
 
 ## How to check
 `node docs/v2-all/program/game-mistakes.js -v` · `node v2/tests/game-mistakes.js` · after an owner fixes: `node docs/v2-all/program/game-mistakes.js --md docs/v2-all/GAME-MISTAKE-CHECKS.md` and lower the baseline (never raise it).
