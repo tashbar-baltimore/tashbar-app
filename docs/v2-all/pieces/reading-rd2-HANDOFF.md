@@ -20,3 +20,10 @@ Seat RD2 (PROMPT-V6 section 2, step 4). RD keeps Levels 1-5 (`reading-HANDOFF.md
 ## How to check
 - `G2ONLY=reading/r6-1 node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (both sizes; FAILS 0).
 - Audit: add `STDAUDIT=<file>`, then `python3 docs/v2-all/program/audit.py <file>`, `python3 docs/v2-all/program/mk.py`; the count must not go down.
+
+## 2026-12-18 04:45 UTC update (session_01NmKrTheSif6umrBhqSUiss)
+- Done: r6-1..r6-5 built, tested (1366 and 390 with misses, 0 fails), audited (only "independent review: none yet"), pushed. Review asked as **RD2-L6-A** in LANES.md.
+- Decided: `per: 5` (Levels 6-8 aim 15 in the practice ladder); r6-5 is the nonfiction connection to r6-4 (her chapter shape ends with nonfiction); r6-3 teaches three beginnings (action, talking, a question); library pictures only (no Pixabay key in this environment); right answer longest at most 1/3 (gr-check).
+- Exact next step: while RD2-L6-A waits (review gate), review others' batches or fix notes; when it passes, fix its notes, two lines in `docs/v2-all/CHANGES.md`, refresh the board, then plan r6-6..r6-10 from canva.md section 4 (her next Expressions chapters).
+- Open: no Who's right? check for reading in whocheck.js (rotated by hand: Yehuda, Avrumi, Binyamin, Chaim, Naftali).
+- How to check one lesson: `cp v2/app/reading/r6-N.js <dir with gr-unit.js> && node docs/v2-all/program/gr-check.js <dir> r6-N`; `G2ONLY=reading/r6-N STDAUDIT=a.json node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`; `python3 docs/v2-all/program/audit.py a.json`; `python3 docs/v2-all/program/mk.py`.
