@@ -56,7 +56,7 @@ GRU({
   ],
   levels: ['Level 1: find it', 'Level 2: pick the word', 'Level 3: build it'],
   L1: [
-    T('The rain stopped soon.', ['soon'], TWN, 'When did it stop? <b>Soon</b>.'),
+    T('The rain will stop soon.', ['soon'], TWN, 'When will it stop? <b>Soon</b>.'),
     P(QWH, S('Shmuli looked up.'), ['Shmuli', 'looked', 'up'], 2, 'Where did he look? <b>Up</b>.'),
     T('Eli waited inside.', ['inside'], TWH, 'Where did he wait? <b>Inside</b>.'),
     So('Where or when?', BINS, [['here', 0], ['there', 0], ['outside', 0], ['today', 1], ['later', 1], ['yesterday', 1]], 'Where: <b>here, there, outside</b>. When: <b>today, later, yesterday</b>.'),
@@ -67,7 +67,7 @@ GRU({
     P(WW, S('___ we hung the paper chain.'), ['Yesterday', 'Tomorrow', 'Next week'], 0, 'Hung already happened: <b>Yesterday</b>.'),
     P(WW, S('We will eat in the sukkah ___.'), ['tomorrow', 'yesterday', 'last night'], 0, 'Will is later: <b>tomorrow</b>.'),
     W('Which word tells where? Who\'s right?', S('Hop sat there.'), ['Naftali', 'There. It tells where.'], ['Shmuli', 'Sat. It is the action.'], 0, 'Where did he sit? <b>There</b>.', { c: ['Avi', 'Hop. He is in the sukkah.'], pay: 'Naftali got it!' }),
-    P(WW, S('Abba will light the candles ___.'), ['later', 'yesterday', 'last night'], 0, 'Will is later: <b>later</b>.'),
+    P(WW, S('Abba lit the candles ___.'), ['yesterday', 'tomorrow', 'soon'], 0, 'Lit already happened: <b>yesterday</b>.'),
     P(QWH, S('Hop hopped away.'), ['Hop', 'hopped', 'away'], 2, 'Where did he hop? <b>Away</b>.'),
     P('Which word tells how?', S('Eli ran outside quickly.'), ['ran', 'outside', 'quickly'], 2, 'How did he run? <b>Quickly</b>. Outside tells where.')
   ],
@@ -106,7 +106,7 @@ GRU({
     P(QWH, S('Shmuli stood there.'), ['Shmuli', 'stood', 'there'], 2, 'Where did he stand? <b>There</b>.'),
     T('Abba will come back later.', ['later'], TWN, 'When will he come? <b>Later</b>. Back tells where.'),
     B('Yesterday Hop hid in a boot.', BW, 'Hid already happened: <b>Yesterday</b>.', ['tomorrow'], { show: S('___ Hop hid in a boot.') }),
-    P(WW, S('Shmuli will come back ___.'), ['soon', 'yesterday', 'last week'], 0, 'Will is later: <b>soon</b>.'),
+    P(WW, S('Shmuli came back ___.'), ['tomorrow', 'yesterday', 'soon'], 1, 'Came already happened: <b>yesterday</b>.'),
     P('Which word tells how?', S('Hop hopped away quickly.'), ['away', 'quickly', 'Hop'], 1, 'How did he hop? <b>Quickly</b>. Away tells where.'),
     T('Eli stayed inside.', ['inside'], TWH, 'Where did he stay? <b>Inside</b>.')
   ],
