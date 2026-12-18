@@ -15,7 +15,9 @@ Seat: **K1M** on `docs/v2-all/program/LANES.md` (claim branch `claude/claim-v2-k
 - **2026-12-18 later 5:** K-M5 built (`g0-math/num610`: 5 and some more on the ten frame, number names to tap, 6 and 9; game half K Numbers Bead push). 0 fails at 1366 and 390; mistakes.js 0.
 - **2026-12-18 later 6:** K-M6 built (`g0-math/order10`: rank with commas (`it.sep`, CHANGES), just before, which comes first, hop back one; game half K Numbers Path race). 0 fails; mistakes.js 0.
 - **Done (later 7):** K-M7 `g0-math/more10` (more, fewer, the same, one more, one less; Abba's bakery; rows spaced at random so long is not more; game half `more7.html`): replayed 1366 and 390 with misses, 0 FAIL; mistakes.js 0.
-- **Exact next step:** K-M8 (`parts5`, two parts make 5; `shake8.html`). Then ask review of K-M3..K-M8 as K1M-C (after K1M-B passes). (older:) K-M6 (`num610`, `beads.html`), K-M6 (`order10`, `race6.html`), K-M7 (`more10`, `more7.html`), K-M8 (`parts5`, `shake8.html`); queue K-M3..K-M8 as K1M-C after K1M-B passes. Then the Shapes lessons (K-S), then K English (K-R) in `v2/app/k-read/`.
+- **Done (later 8):** K-M8 `g0-math/parts5` (two parts make 3, 4, 5; Zeidy's red and yellow apples; put the rest, under the cup, tap every basket of 5; game half `shake8.html`): replayed 1366 and 390 with misses, 0 FAIL; mistakes.js 0. Numbers to 10 (K-M1..K-M8) are all built.
+- **Exact next step:** when K1M-B (say10) passes in LANES, apply its notes to all K-M lessons and ask review of K-M3..K-M8 as K1M-C (MISTAKES 18: one review at a time). Meanwhile build K-M22 (sort and count) and K-M23 (K review), then the Shapes lessons (K-S1..) on the engine, then K English (K-R) in `v2/app/k-read/`.
+- **(older)** **Exact next step:** K-M8 (`parts5`, two parts make 5; `shake8.html`). Then ask review of K-M3..K-M8 as K1M-C (after K1M-B passes). (older:) K-M6 (`num610`, `beads.html`), K-M6 (`order10`, `race6.html`), K-M7 (`more10`, `more7.html`), K-M8 (`parts5`, `shake8.html`); queue K-M3..K-M8 as K1M-C after K1M-B passes. Then the Shapes lessons (K-S), then K English (K-R) in `v2/app/k-read/`.
 - **Exact next step (older 2):** K-M3 (`g0-math/count10`, count things to 10, one touch each; game half K Numbers Unit 3), then K-M4..K-M8; queue them as K1M-B only after K1M-A passes (MISTAKES 18).
 - **Exact next step (older):** build rung **K-M1** (section 2.1): the first Level K Math lesson on the engine, `v2/app/g0-math/look5.js` (how many? see 1-5 at a glance) with K Numbers Unit 1 as its game half, every line spoken; then K-M2 to K-M8 (numbers to 10), one at a time, each reviewed. Then the ladder file `v2/app/k1/ladder.js` that the castle path reads (section 3).
 - **What waits on what:**
@@ -171,7 +173,7 @@ Decided (2026-12-18, K1M) and why:
 | K-M5 | read and write 6 to 10 | g0-math/num610 | k-numbers U5: Bead push (`beads.html`) | built (review with K1M-C) |
 | K-M6 | numbers in order to 10: just before, smallest to biggest | g0-math/order10 | k-numbers U6: Path race (`race6.html`) | built (review with K1M-C) |
 | K-M7 | more, less, the same, to 10 | g0-math/more10 | k-numbers U7 More or less (`more7.html`) | built (review with K1M-C) |
-| K-M8 | two parts make 5 | g0-math/parts5 | k-numbers U8 Parts of 5 | to build; game live |
+| K-M8 | two parts make 5 | g0-math/parts5 | k-numbers U8 Parts of 5 | built (review with K1M-C) |
 | K-M9 | two parts make the whole, to 10 | g0-math/parts | k-numbers U9 Parts of 10 | lesson built; game rebuild |
 | K-M10 | what makes 10 | g0-math/ten | k-numbers U10 Making 10; Yard K3 | built; U10 rebuild |
 | K-M11 | put together | g0-math/join | k-numbers U11; Yard K4 | built; U11 rebuild |
