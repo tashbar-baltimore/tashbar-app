@@ -6,9 +6,6 @@ This table, on branch `claude/kriyah-board`, is the ONLY claim for Kriyah Kingdo
 of the prompt, take the first of these with no session in "Taken by", in this order: **LINE-EDIT, HEBREW-PROOF, MORE-READING, PRACTICE**
 (quiet since 2026-12-17 19:36: take it over from its HANDOFF notes), **LISTENER**. More sessions than seats: REVIEW (always open).
 
-**CLEAR seats (prompt 2026-12-18, clarity: a boy always knows what to do next).** Claims:
-- CLEAR-1: session_01MRZDZJPMLQC25PrMt4hAFQ, 14:22 UTC (courtyard, Chromebook)
-
 | Seat | Job | Taken by | Where it works | Notes (done / exact next step / waits on) |
 |---|---|---|---|---|
 | CLEANUP | **PROMPT seat 0:** pre-live refreshes reliably (until then SHIP starts kriyah-prelive by hand); HANDOFF.md to at most 150 lines (old one to docs/kriah/history/); LANES notes at most 300 characters. | DONE (session_01RHWB4AadgYrmngrR2ysfxB, 2026-12-18 02:32-02:55 UTC) | main (one small PR) + `claude/kriyah-system` | 02:55 UTC: DONE. Pre-live rebuilds on every push to claude/kriyah-system (kriyah-prelive-kick.yml; run 50210717005 ok, kriyah-test, link loads, 0 errors). HANDOFF.md 136 lines (old one: docs/kriah/history/). LANES notes trimmed. |
@@ -44,3 +41,4 @@ of the prompt, take the first of these with no session in "Taken by", in this or
 
 CLEAR-1: session_01MRZDZKx58J3oEfVtFaoZaV, 14:22 UTC (THE COURTYARD, Chromebook)
 CLEAR-2: session_016N866tFFisnfQMD6NS7rgv, 14:22 UTC (THE COURTYARD, phone)
+CLEAR-3: session_01MRZDZJPMLQC25PrMt4hAFQ, 14:24 UTC (LESSON 1, the first minute)
