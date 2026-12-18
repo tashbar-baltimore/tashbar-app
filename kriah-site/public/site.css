@@ -404,6 +404,7 @@ body.inkk{overflow:hidden}
 .kktop .grow{flex:1}
 .kkglass{min-height:38px;font-size:14px;padding:6px 14px;border-radius:999px;background:#ffffff1c;color:#fff;border:1px solid #ffffff44;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @media (min-aspect-ratio:8/5){.kkdock:not(.always){display:none}}
+@media (min-aspect-ratio:8/5) and (min-width:900px){.kkdock.always{width:min(1000px,calc(100vw - 500px))}}   /* HOS-1218-4: the plaques never on the General (left) or the boy (right) */
 @media (max-aspect-ratio:1599/1000){.kkhang{display:none}.kkdoorlight{display:none}}   /* exactly 16:10 (1280x800) shows the plaques on the doors; before, it showed neither these nor the dock */
 @media (max-aspect-ratio:3/4){.kkbox{top:0;transform:translateX(-50%);height:74vh;width:131.6vh}
  .kkstage{background:#050b18}.kkscene{transform-origin:50% 22%;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
@@ -424,7 +425,7 @@ body.inkk{overflow:hidden}
 .kkbuddy img.on{opacity:1}
 .kkbuddy.hop{animation:kkhop .8s cubic-bezier(.3,1.6,.5,1)}
 @keyframes kkhop{30%{translate:0 -38px}60%{translate:0 0}75%{translate:0 -10px}}
-.kkbuddy.court{right:auto;left:29%;height:min(32vh,300px)}
+.kkbuddy.court{right:auto;left:29%;height:min(29vh,280px)}   /* HOS-1218-4: his head stays below the door plates */
 .kkbuddy.garden{height:min(40vh,380px)}
 .kkspring{position:absolute;width:1px;height:1px}
 .kkripple{position:absolute;z-index:16;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid #fff6c8;pointer-events:none;animation:kkrip .6s ease-out forwards}
@@ -665,6 +666,8 @@ body.inkk{overflow:hidden}
 /* THE WALK in 3D (world.js): the world fills the screen; the doors are real buttons laid over the painted doors */
 .kk3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
 .kkbox.w3{display:none}
+.kkdoors3 .kkdoor{transition:opacity .6s}.kkdoors3.cheer .kkdoor{opacity:0;pointer-events:none}
+.kkdoors3 .kkgold .kkhang{top:calc(100% + var(--drop,0px) + .25em);bottom:auto}   /* HOS-1218-4: under the fountain, never on it */
 .kkdoors3{position:absolute;inset:0;z-index:2;pointer-events:none}.kkdoors3 .kkdoor{pointer-events:auto}.kkdoors3.going .kkdoor{opacity:0;transition:opacity .5s}
 .kkname.w3{top:66%}
 .kkjewel.w3{width:auto;font-size:10px}

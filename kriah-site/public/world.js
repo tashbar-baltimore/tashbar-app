@@ -209,7 +209,7 @@ export function createWorld(THREE, canvas, opts){
 
   /* ---------- people: boys, fathers and a rebbe walking up the road, through the gate, across the courtyard and to the doors ---------- */
   const SHEET = castSheets(tex, slices);
-  const people = []; if(opts.debug) window.__kkw = {people, cam, THREE, doors, swing, get SHEET(){ return SHEET; }};
+  const people = [], clear = []; let cereT = 0;   /* cereT: a new rank's ring of people; the plates step aside for it (gate.js), so nobody fades */ if(opts.debug) window.__kkw = {people, cam, THREE, doors, swing, clear, get SHEET(){ return SHEET; }};   // clear: screen boxes of the labels laid over the scene (HOS-1218-4)
   function person(kind, path, o){ o=o||{}; const b=castBody(THREE, SHEET, kind, (o.scale||1)*(.94+Math.random()*.12)), m=b.m; scene.add(m);
     const sh=shadow(0,0,b.h*.5);
     const P=Object.assign(b, {kind, sh, path:path.map(p=>new THREE.Vector3(p[0],0,p[1])), i:1, dist:Math.random()*3, speed:(o.speed||1.25)*(.9+Math.random()*.2), wait:o.wait||null, fade:o.fade!==false, a:0, gone:false, stand:!!o.stand, t:Math.random()*10, near:o.near});
@@ -293,7 +293,11 @@ export function createWorld(THREE, canvas, opts){
       castPose(P, cam, walking ? P.dir : null);
       // walkers behind him (between him and the camera's back) never show; fade near and far
       const dz=cam.position.z-P.m.position.z, behind = dz < 1.8, near=Math.max(0,Math.min(1,(dz-1.8)/.5));   // a short fade: never a half see-through man walking beside him (FEEL E7)   // never a giant see-through head: he only sees people 2 m or more ahead
-      P.mat.opacity=P.a*(behind?0:near); P.mat.transparent=true; P.m.visible=P.mat.opacity>.02;
+      // HOS-1218-4 ("labels covering some of the pictures"): a person never shows behind a name plate or the General's words; he fades out there and back
+      let under=false; if(clear.length && P.a>0 && t>cereT){ v.copy(P.m.position).project(cam); const fx=(v.x+1)/2*innerWidth, fy=(1-v.y)/2*innerHeight; tmp.copy(P.m.position); tmp.y+=P.h; tmp.project(cam);
+        const hy=(1-tmp.y)/2*innerHeight, hw=(fy-hy)*.22; for(const c of clear){ if(fx+hw>c.left && fx-hw<c.right && fy>c.top && hy<c.bottom){ under=true; break; } } }
+      P.hid = under ? Math.min(1,(P.hid||0)+dt*4) : Math.max(0,(P.hid||0)-dt*2.5);
+      P.mat.opacity=P.a*(behind?0:near)*(1-(P.hid||0)); P.mat.transparent=true; P.m.visible=P.mat.opacity>.02;
       P.sh.position.set(P.m.position.x+.15, .03, P.m.position.z+.05); P.sh.material=shadeM; P.sh.visible=P.m.visible;
       if(P.gone){ castFree(P); scene.remove(P.m); scene.remove(P.sh); people.splice(n,1); }
     }
@@ -306,6 +310,9 @@ export function createWorld(THREE, canvas, opts){
     if(pts.some(p=>p[2]>1)) return null; const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); return {left:Math.min(...xs), top:Math.min(...ys), width:Math.max(...xs)-Math.min(...xs), height:Math.max(...ys)-Math.min(...ys)}; }
   /* the four gold settings on the gate's arch (gate.js JEWELS, % of the 1100 x 619 picture): where his jewels light */
   const jewelAt = ([px,py]) => { v.set((px/100*1100-550)/GPX, (492-py/100*619)/GPX, .06).project(cam); return v.z>1 ? null : {x:(v.x+1)/2*innerWidth, y:(1-v.y)/2*innerHeight, d:(1/GPX)*68/(cam.position.z*Math.tan(cam.fov*Math.PI/360))*innerHeight/2}; };
+  const FW=2.3*1100/688/2, fountainRect = () => { const pts=[[-FW,0],[FW,0],[-FW,2.3],[FW,2.3]].map(([x,y])=>{ v.set(x,y,CZ/2-1).project(cam); return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,v.z]; });
+    if(pts.some(p=>p[2]>1)) return null; const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); return {left:Math.min(...xs), top:Math.min(...ys), right:Math.max(...xs), bottom:Math.max(...ys)}; };
+  if(opts.debug) window.__kkw.fountainRect = fountainRect;
   const gateRect = () => { const pts=[[AX0,0],[AX1,AH]].map(([x,y])=>{ v.set(x,y,0).project(cam); return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]; }); return {left:pts[0][0], top:pts[1][1], width:pts[1][0]-pts[0][0], height:pts[0][1]-pts[1][1]}; };
 
   return {canvas: cv,
@@ -326,7 +333,7 @@ export function createWorld(THREE, canvas, opts){
       C.pos.set(x, yIn, CZ-1.6); C.look.set(x, EYE, 20); const s=x<0?1:x>0?-1:(Math.random()<.5?-1:1);
       glide([[x, yIn, CZ+1.2], [x*.7+s*2.5, EYE, CZ+8], [0, EYE, -1.5]], {yaw:[0, Math.PI*s], y:3.0}, 3400, done, [[.42, () => swing(k, false)]]); },
     // a new rank (WORLD-PLAN 1.5, 4.11): people come from all sides, stand round him in a half circle facing him and cheer, then go on their way (about 11 s)
-    ceremony(v){ const c=new THREE.Vector3(); cam.getWorldDirection(c); c.y=0; c.normalize(); const n=lite?7:10, base=Math.atan2(c.x,c.z), ring=[], spots=[];
+    ceremony(v){ cereT=performance.now()+10500; const c=new THREE.Vector3(); cam.getWorldDirection(c); c.y=0; c.normalize(); const n=lite?7:10, base=Math.atan2(c.x,c.z), ring=[], spots=[];
       // two ways to stand, never the same twice in a row (gate.js picks): a half circle round him; an aisle of honour toward the golden door
       const hh=Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect);   // half the width he sees: on an upright phone the circle and the aisle close in, so he sees them
       for(let i=0;i<n;i++){ const f=-1+2*i/(n-1);
@@ -338,7 +345,7 @@ export function createWorld(THREE, canvas, opts){
     welcome(){ const f=new THREE.Vector3(); cam.getWorldDirection(f); f.y=0; f.normalize();
       for(const P of people){ if(P.gone||P.stand) continue; const dx=P.m.position.x-C.pos.x, dz=P.m.position.z-C.pos.z, d=Math.hypot(dx,dz);
         if(d<14 && (dx*f.x+dz*f.z)>1.5) P.hold=2.6+Math.random()*.8; } },
-    doorArt, doorRect, gateRect, jewelAt,
+    doorArt, doorRect, gateRect, jewelAt, fountainRect, clear,
     stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); cleanup(scene); }
   };
 }
