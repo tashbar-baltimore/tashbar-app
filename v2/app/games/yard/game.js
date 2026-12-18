@@ -176,10 +176,10 @@ function next() {
   else if (op === 'has') W.wagonsIn([d[2], d[3], d[4]], [d[2], d[3], d[4]]);
   else if (op === 'cmp') W.wagonsIn([d[0], d[1]], [d[0], d[1]]);
   else if (op === 'hop') W.wagonsIn([d[0], d[1]], [d[0], d[1]]);
-  else if (op === 'div') W.wagonsIn([d[0] < 1000 ? d[0] : 0], [d[0]]);   /* the load to share; from 1,000 only its sign (a tower of cubes would stand behind the order card) */
+  else if (op === 'div') W.wagonsIn([d[0] < 1000 ? d[0] : 0], [fmt(d[0])]);   /* the load to share; from 1,000 only its sign (a tower of cubes would stand behind the order card) */
   else if (op === 'order') { if (d.every((x, i) => !i || Number(d[i - 1]) <= Number(x))) d.push(d.shift());   /* never already in order (YARD-R15): he must see them roll into line */
     W.wagonsIn(d.map(x => x < 1000 ? x : 0), d.map(fmt)); }   /* big loads (M3): only their signs */
-  else if (op === 'big') W.wagonsIn([0]);   /* The Big Numbers: he writes the number on the slip */
+  else if (op === 'big') W.wagonsIn([0], ['?']);   /* the wagon carries his number: '?' until he sends (YARD-CS6 note) */   /* The Big Numbers: he writes the number on the slip */
   W.shot(op === 'order' || op === 'has' ? 'wide' : 'wagon');
   if (seq % 3 === 0 && op !== 'order' && op !== 'has') W.follow();
   if (!R.race && !again && R.k === RUN - 4 && !R.last) { R.last = true; MUSIC.play('game-music-boss'); S.banner('<b>The last loads!</b> The families are coming.'); W.talk(); }   /* GREAT-GAMES 2: a rising stretch at the end of every run, never a timer */
@@ -269,7 +269,7 @@ function key(k) {
     inp.parts[i] = k === '⌫' ? v.slice(0, -1) : v.length < (inp.op === 'div' ? 4 : 3) ? (v === '0' ? '' : v) + k : v;
     $('#pile-' + i).textContent = inp.parts[i] || '?'; SFX.chisel();
     const s = $('#send'); if (s) s.disabled = inp.parts.some(x => x === ''); return; }
-  if (k === '⌫') inp.v = inp.v.slice(0, -1); else if (inp.v.length < (inp.op === 'big' ? 7 : 4)) inp.v = (inp.v === '0' ? '' : inp.v) + k;
+  if (k === '⌫') inp.v = inp.v.slice(0, -1); else if (inp.v.length < (inp.op === 'big' ? (cur && cur.lv === 'M7' ? 10 : 7) : 4)) inp.v = (inp.v === '0' ? '' : inp.v) + k;
   const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel();
   const s = $('#send'); if (s) s.disabled = !inp.v;
 }
@@ -308,7 +308,7 @@ function right(it, el) {
   const op = it.op;
   if (!it.again) { R.right++; R.answers.push(1); }
   R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
-  if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right)); if (op === 'hop') { W.setLoad(0, Number(it.d[1])); W.relabel(0, String(it.d[1])); tradeSay('That was ' + it.right + '!'); } if (op === 'cmp') tradeSay(it.d[0] + ' ' + it.right + ' ' + it.d[1], H.missSay(it, it.right), true);   /* YARD-3A: the sign of her Lesson 16, after every right tap */   /* the proof: the load of his slip */
+  if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right)); if (op === 'big') W.relabel(0, fmt(it.right), true); if (op === 'hop') { W.setLoad(0, Number(it.d[1])); W.relabel(0, String(it.d[1])); tradeSay('That was ' + it.right + '!'); } if (op === 'cmp') tradeSay(it.d[0] + ' ' + it.right + ' ' + it.d[1], H.missSay(it, it.right), true);   /* YARD-3A: the sign of her Lesson 16, after every right tap */   /* the proof: the load of his slip */
   S.right(spot(proofLane(it))); W.cheer(); if (R.streak > 1) setTimeout(() => SFX.streak(R.streak), 180); MUSIC.level(R.streak);   /* a streak chime that climbs with each one in a row (GREAT-GAMES 5) */ setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
@@ -351,7 +351,7 @@ function miss(it, el) {
   if (op === 'has') { [0, 1, 2].forEach(j => W.markPlace(j, d[0])); const r = [d[2], d[3], d[4]].map(String), k = r.indexOf(String(it.sent)); if (k >= 0) W.rock(k); W.relabel(r.indexOf(String(a)), String(a), true); loadLine = H.missSay(it, a); }
   if (op === 'order') { const ord = d.map((n, j) => j).sort((x, y) => d[x] - d[y]); W.reorder(ord); ord.forEach((j, k) => W.relabel(j, (k + 1) + ': ' + fmt(d[j]), true)); W.shot('wide'); loadLine = H.missSay(it, a); }
   if (op === 'which') { const s0 = String(d[0]); W.markPlace(0, 3 - s0.length + d[1]); loadLine = H.missSay(it, a); }
-  if (op === 'div' || op === 'big') { W.rock(0); loadLine = H.missSay(it, a); }
+  if (op === 'div' || op === 'big') { W.rock(0); if (op === 'big') W.relabel(0, fmt(it.sent)); loadLine = H.missSay(it, a); }
   if (op === 'stretch') { const g = dig(d[0]), mine = String(it.sent || '').split(' + ').map(Number); W.markPlace(0, [0, 1, 2].filter(p => g[p] * [100, 10, 1][p] && mine.indexOf(g[p] * [100, 10, 1][p]) < 0)); W.rock(0); loadLine = H.missSay(it, a); }
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : (op === 'stretch' || op === 'div') && it.sent ? 'You wrote ' + it.sent + '. ' : op === 'big' && it.sent ? 'You wrote ' + fmt(it.sent) + '. ' : '';

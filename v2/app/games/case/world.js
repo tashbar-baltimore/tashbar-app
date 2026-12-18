@@ -161,7 +161,11 @@ export async function createTown(canvas) {
   /* ---------- Reb Tzvi and the boy walk the street together ---------- */
   const guide = cut('reb-tzvi', 2.1, 733 / 1100, 1.3, 0, 3), boy = cut('boys', 1.7, 1, -0.6, 0, 3.4);
   const gP = parts(guide), bP = parts(boy);
-  const walk = { z: 4, tz: 4, pace: 1 };   /* pace: his streak makes Reb Tzvi and the boys walk faster, then jog (GDIR change 5, Movement) */
+  const walk = { z: 4, tz: 4, pace: 1, zoom: 1 };   /* zoom: he knew it fast, so they dash (ZOOM AND TRICKS, HoS 2026-12-18) */
+  /* TRICKS (HoS 2026-12-18: "do flips and tricks ... so the repetition isn't so great"): moves of the painted cut-outs already in the street,
+     at most 0.9 s, never the same twice in a row; every 4th quick right answer in a row is the big one. Nothing new is drawn (RULES 17). */
+  const TRICKS = [{ n: 'Spin!', who: 'boy', spin: 1 }, { n: 'Hop!', who: 'boy', hop: 0.75 }, { n: 'Hat tip!', who: 'guide', bow: 1 }, { n: 'Twirl!', who: 'guide', spin: 1 }, { n: 'Wiggle!', who: 'boy', wig: 1 }];
+  const tr = { k: -1, t0: 0, d: 0.9, big: false }; let lastTrick = -1, combo = 0, trickLog = [];   /* pace: his streak makes Reb Tzvi and the boys walk faster, then jog (GDIR change 5, Movement) */
 
   /* ---------- sparks: gold when a lantern lights ---------- */
   const SP = (function () { const n = 120, p = new Float32Array(n * 3), v = new Float32Array(n * 3), l = new Float32Array(n), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
@@ -214,7 +218,7 @@ export async function createTown(canvas) {
     waterT.offset.x += dt * 0.01;
     placeG.children.forEach(o => { if (o.userData.clockHand) o.rotation.z = -t * 0.05 * o.userData.clockHand - (o.userData.clockHand === 1 ? 1.2 : 0); });
     /* the two walk to the lantern */
-    walk.z += (walk.tz - walk.z) * Math.min(1, raw * 1.6 * walk.pace); const moving = Math.abs(walk.tz - walk.z) > 0.05;
+    walk.z += (walk.tz - walk.z) * Math.min(1, raw * 1.6 * walk.pace * walk.zoom); const moving = Math.abs(walk.tz - walk.z) > 0.05;
     /* the two walk ahead of the camera, far enough up the street to stand above the document panel (CASE-1-FIX review: Reb Tzvi was only a hat behind it) */
     const deckY = z => chapter === 'c7' && z < endZ + 4.6 ? 1.1 : 0, onBridge = chapter === 'c7' && walk.z - AHEAD < endZ + 4.6;
     /* on the bridge the two step to the left, so Reb Ephraim and the found box stand clear on the right (CASE-ART2 review) */
@@ -240,6 +244,13 @@ export async function createTown(canvas) {
     aim(); cam.pos.lerp(cam.tp, Math.min(1, raw * 1.8)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.2));
     camera.position.copy(cam.pos); if (sway > 0) camera.position.x += Math.sin(t * 22) * 0.08 * sway; camera.lookAt(cam.look);
     const wp = new THREE.Vector3(); faces.forEach(g => { g.getWorldPosition(wp); g.userData.fig.rotation.y = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z); });
+    /* the trick plays on top of the walk: spin and twirl turn the cut-out, hop lifts it, the hat tip bows Reb Tzvi, the wiggle rocks the boys */
+    if (boy) { boy.userData.fig.rotation.z = 0; } if (guide) guide.userData.fig.rotation.x = 0;
+    if (tr.k >= 0) { const k = (performance.now() - tr.t0) / 1000 / tr.d;
+      if (k >= 1) tr.k = -1;
+      else { const T = tr.big ? { who: 'both', spin: 2, hop: 1.1 } : TRICKS[tr.k], arc = Math.sin(Math.PI * k);
+        [T.who === 'guide' ? null : boy, T.who === 'boy' ? null : guide].forEach(g => { if (!g) return; const f = g.userData.fig;
+          if (T.spin) f.rotation.y += k * Math.PI * 2 * T.spin; if (T.hop) g.position.y += arc * T.hop; if (T.wig) f.rotation.z = Math.sin(k * Math.PI * 6) * 0.22 * arc; if (T.bow) f.rotation.x = -arc * 0.45; }); } }
     sky.position.copy(camera.position); moon.position.set(camera.position.x - 20, 26, camera.position.z - 40); moon.target.position.set(camera.position.x, 0, camera.position.z - 10);
     renderer.render(scene, camera);
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
@@ -260,7 +271,11 @@ export async function createTown(canvas) {
     /* the lantern that puffs out is the one by the walkers, where his eye is (CASE-GDIR-1 review), never a lit one */
     miss() { let L = null; if (guide) lanterns.forEach((q, k) => { if (k >= lit && (!L || Math.abs(q.z - guide.position.z) < Math.abs(L.z - guide.position.z))) L = q; }); L = L || lanterns[Math.min(N - 1, lit)]; const P = lanterns[Math.max(0, lit - 1)]; if (L) { puff(L.x, 3.2, L.z); if (L.want === 0) L.on = 0.9; L.flick = 0.8; }   /* it flares, sputters and goes out */ if (P && lit) P.flick = 1.4;
       blow(); shake = 1.3; slump = 0.9; sway = 0.5; },
-    cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, note, visit, visitors: () => visitors.length, dark(k) { darkT = k || 0; }, pace(streak) { walk.pace = Math.min(2.2, 1 + (streak || 0) * 0.15); }, paceNow() { return walk.pace; }, darkness() { return dark; },
+    cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, note, visit, visitors: () => visitors.length, dark(k) { darkT = k || 0; }, pace(streak) { walk.pace = Math.min(2.2, 1 + (streak || 0) * 0.15); },
+    zoom(on) { walk.zoom = on ? 1.8 : 1; if (!on) combo = 0; }, zooming() { return walk.zoom > 1; },
+    trick() { combo++; tr.big = combo >= 4 && combo % 4 === 0; let k = 0; if (!tr.big) { do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; }
+      tr.k = k; tr.t0 = performance.now(); tr.d = tr.big ? 1.0 : 0.85; const n = tr.big ? 'Super sleuth!' : TRICKS[k].n; trickLog.push(n);
+      if (tr.big && boy) sparkle(boy.position.x, 2.4, boy.position.z); return n; }, tricks() { return trickLog.slice(); }, paceNow() { return walk.pace; }, darkness() { return dark; },
     stats() { return { pr, lit, chapter }; }
   };
 }

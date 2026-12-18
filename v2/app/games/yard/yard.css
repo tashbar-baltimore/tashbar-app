@@ -124,7 +124,7 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 .yd-why.yd-short{width:auto;max-width:calc(100% - 20px);padding:10px 16px}
 .yd-missline{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}.yd-missline h3{margin:0;font-size:26px}.yd-why.yd-short .st-go{margin:0}
 .yd-missline .yd-step{display:block;white-space:nowrap;text-align:left}
-@media (max-width:600px){.yd-missline h3{min-width:0;flex:1 1 100%}.yd-missline .yd-step{white-space:normal;margin-bottom:4px}.yd-why.yd-short:has(.yd-step){width:calc(100% - 20px)}}   /* a phone: a long step wraps inside the card, never off it */   /* the column way, one step a line (YARD-CS3 review) */
+@media (max-width:600px){.yd-missline h3{min-width:0;flex:1 1 100%}.yd-missline .yd-step{white-space:normal;margin-bottom:4px}.yd-why.yd-short{width:calc(100% - 20px)}.yd-missline h3{text-align:center}}   /* a phone: a long step wraps inside the card, never off it */   /* the column way, one step a line (YARD-CS3 review) */
 @media (max-width:600px){.yd-pname b{font-size:22px}.yd-pname small{display:none}.yd-missline h3{font-size:21px}}
 /* YARD-R15: the value on each name button reads white on its colour (dark on the yellow block) */
 .yd-pname b,.yd-pname small{color:inherit}

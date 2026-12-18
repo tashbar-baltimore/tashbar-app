@@ -12,7 +12,9 @@
     'g1-math/dbl': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.04', does: 'doubles' },
     'g1-math/half': { game: 'bakery', name: 'The Bakery', skill: 'MATH.GEO.L02.02', does: 'cut pies in halves and quarters' },
     'g2-math/frac1': { game: 'bakery', name: 'The Bakery', skill: 'BAKE.FRAC.L02', does: 'fair shares: halves, thirds, fourths' },
+    'g3-math/frac3e': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.02', does: 'cut the honey cake and box the part' },
     'g3-math/frac3a': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.01', does: 'cut the babka on the number line' },
+    'g3-math/frac3b': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.03', does: 'box the same amount from another tray' },
     /* Level K Math (g0-math) -> The Builders' Yard, chapter c00 The Tiny Yard (seat 2G, YARD-K 2026-12-17): K1 count, K2 teens, K3 make ten, K4 put together and take away, K5 tens */
     'g0-math/count': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.02', does: 'count blocks to 10' },
     'g0-math/teen': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.03', does: 'build 11 to 20' },
@@ -62,6 +64,11 @@
     'g5-math/mul6': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L06.01', does: 'multiplying in two rows' },
     'g5-math/div6a': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L06.06', does: 'dividing by a 2-digit number' },
     'g5-math/div6b': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L06.02', does: 'long division by a 2-digit number' },
+    'g5-math/expr6': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L06.07', does: 'words into expressions' },
+    'g5-math/ord6': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L06.05', does: 'working in the right order' },
+    'g5-math/eq6': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L06.08', does: 'finding the letter' },
+    'g5-math/pv6a': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L06.01', does: 'numbers to the billions and powers of ten' },
+    'g6-math/gcf7': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L07.02', does: 'the GCF and the LCM' },
     'g1-math/miss': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.06', does: 'missing numbers' },
     'g1-math/ten': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.05', does: 'make a ten' },
     'g1-math/cback': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.03', does: 'count on and back' },
@@ -303,8 +310,10 @@
     /* Reading (seats RD, RD2) -> The Word Tower, one floor per lesson (seat GAME6, 2026-12-18) */
     /* Market Street (seat GAME8, 2026-12-18): time, money, measurement, geometry and data, one shop per lesson, lowest level first */
     'g0-math/long': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L01.01', does: 'find the longest and the shortest ribbon' },
+    'g0-math/where': { game: 'market', name: 'Market Street', skill: 'MATH.GEO.L01.02', does: 'put the pear above, below, beside or between' },
     'g1-math/clock': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L02.02', does: 'set the tower clock' },
     'g1-math/coins': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L02.03', does: 'pay at the fruit stall' },
+    'g1-math/meas': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L02.01', does: 'measure the ribbon with cubes' },
     'reading/r3-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.01', does: 'guide the boat: who, what, where and when' },
     'reading/r3-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.02', does: 'guide the boat: why it happened' },
     'reading/r3-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.03', does: 'guide the boat: read the clues' },

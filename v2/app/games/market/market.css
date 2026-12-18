@@ -131,3 +131,22 @@ body { font-family: 'Andika', system-ui, sans-serif; background: #2b2118; color:
 @media (prefers-reduced-motion: reduce) { .mk-shop, .mk-paint, .mk-shmuli { animation: none !important; } }
 /* Shmuli stands over the street (a cut-out): no card, a soft shadow */
 .mk-shmuli { background-size: contain; background-repeat: no-repeat; background-position: 50% 100%; border: 0; border-radius: 0; box-shadow: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+
+/* the fruit shelf (Level K where) */
+.mk-shelfrow { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.mk-pear { width: 64px; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+.mk-shelf { display: grid; grid-template-columns: repeat(3, 74px); gap: 6px; background: #b98a4e; padding: 8px; border-radius: 12px; box-shadow: inset 0 -6px 0 rgba(0,0,0,.15); }
+.mk-cell { width: 74px; height: 74px; display: grid; place-items: center; border-radius: 10px; }
+.mk-cell img { width: 58px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+.mk-cell.ap { background: #f6e7c8; } .mk-cell.no { background: transparent; }
+.mk-cell.sl { background: #f6e7c8; border: 3px dashed #8a6a3a; cursor: pointer; padding: 0; }
+.mk-cell.sl:hover { background: #fff3cf; }
+.mk-cell.mk-glow { box-shadow: 0 0 0 4px #ffd54a, 0 0 18px 6px rgba(255,213,74,.8); }
+/* the ribbon counter (Level 1 meas): one ribbon, the cubes he lays under it */
+.mk-ruler { position: relative; padding: 4px 0 6px 10px; text-align: left; }
+.mk-rib.one { height: 30px; cursor: default; display: flex; align-items: center; }
+.mk-cubes { display: flex; height: 40px; align-items: center; min-height: 40px; }
+.mk-cube { display: block; aspect-ratio: 1; flex: 0 0 9%; background: linear-gradient(135deg, #ff6b5a, #c0392b); border: 1px solid #7a1f14; box-sizing: border-box; border-radius: 3px; }
+.mk-cubes.mk-glow { box-shadow: 0 0 0 3px #ffd54a; border-radius: 6px; }
+.mk-add { min-width: 110px; }
+@media (max-width: 760px) { .mk-shelf { grid-template-columns: repeat(3, 62px); } .mk-cell { width: 62px; height: 62px; } .mk-cell img { width: 48px; } .mk-pear { width: 48px; } }

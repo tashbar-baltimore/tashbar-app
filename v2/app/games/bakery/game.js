@@ -93,10 +93,10 @@
     $('#tag').textContent = R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + RUN;
     cur.say = ask(d); S.speak(cur.say);
     c.querySelector('.bk-say').onclick = function () { S.speak(cur.say); };
-    ({ cut: cutOrder, box: boxOrder, big: bigOrder, share: shareOrder, line: lineOrder })[kind]();
+    ({ cut: cutOrder, box: boxOrder, big: bigOrder, share: shareOrder, line: lineOrder, tray: trayOrder, equal: equalOrder })[kind]();
     c.classList.remove('bk-in'); void c.offsetWidth; c.classList.add('bk-in');
   }
-  function ask(d) { return d[0] === 'cut' || d[0] === 'big' ? d[2] : d[3]; }
+  function ask(d) { return d[d.length - 2]; }   /* every order: [kind, ..., ask, why] */
 
   /* ---------- the pie (radius 100, the middle at 0,0) ---------- */
   function pt(a, r) { a = a * Math.PI / 180; return [Math.cos(a) * r, Math.sin(a) * r]; }
@@ -216,6 +216,39 @@
       wrong($('#babka'), v, pos < cur.d[2] / d ? 'Too short! Count the jumps again.' : 'Too long! Count the jumps again.'); };
   }
 
+  /* the long cake (a bar in equal pieces): pieces he can lift are buttons; sold pieces are shaded and cannot be lifted */
+  function bar(id, d, sold, tap) { var h = '';
+    for (var i = 0; i < d; i++) h += tap ? '<button class="bk-tp" data-i="' + i + '" aria-label="Piece ' + (i + 1) + ' of ' + d + '"></button>' : '<i class="bk-tp' + (i < sold ? ' sold' : '') + '"></i>';
+    return '<div class="bk-bar' + (tap ? ' mine' : '') + '" id="' + id + '">' + h + '</div>'; }
+  function lifter(id, onCount) { var up = {};
+    [].forEach.call(document.querySelectorAll('#' + id + ' .bk-tp'), function (p) { p.onclick = function () { if (busy) return; var i = p.dataset.i; up[i] = !up[i]; p.classList.toggle('up', up[i]);
+      snd(up[i] ? 'sfx-card-place-1' : 'sfx-drop-1', 0.4); onCount(Object.keys(up).filter(function (k) { return up[k]; }).length); }; });
+    return function () { return Object.keys(up).filter(function (k) { return up[k]; }).length; }; }
+  /* TRAY: he cuts the honey cake into equal pieces (- and +: the knife marks move so the pieces stay equal), then lifts the parts he means */
+  function trayOrder() {
+    var w = $('#work'), parts = 1, count = function () { return 0; };
+    w.innerHTML = '<div class="bk-cutrow"><button class="bk-plain bk-pm" id="less" aria-label="Fewer pieces">−</button><span class="bk-np" id="npw"><b>1</b> whole cake</span><button class="bk-plain bk-pm" id="more" aria-label="More pieces">+</button></div>' +
+      '<div id="trayhold"></div><p class="bk-hint">Tap + to cut. Then tap pieces to box them.</p><div class="bk-boxbar"><div class="bk-crate"><b id="inbox">0</b> in the box</div><button class="bk-gold" id="send">Send the box</button></div>';
+    function draw() { $('#trayhold').innerHTML = bar('mybar', parts, 0, true); $('#npw').innerHTML = '<b>' + parts + '</b> ' + (parts === 1 ? 'whole cake' : 'equal pieces'); $('#inbox').textContent = 0;
+      count = lifter('mybar', function (k) { $('#inbox').textContent = k; }); cur.parts = parts; }
+    $('#less').onclick = function () { if (busy || parts <= 1) return; parts--; snd('game-sfx-carve', 0.3); draw(); };
+    $('#more').onclick = function () { if (busy || parts >= 12) return; parts++; snd('game-sfx-carve', 0.4); draw(); };
+    draw();
+    $('#send').onclick = function () { if (busy) return; busy = true; var did = { parts: parts, lifted: count() }, v = B.judge(R.lv, cur.i, did);
+      if (v.ok) { snd('sfx-box-open', 0.5); return right($('#mybar'), v); }
+      wrong($('#mybar'), v, did.parts !== cur.d[1] ? 'Count the pieces. Look at the bottom number.' : 'Count what is in the box. Look at the top number.'); };
+  }
+  /* EQUAL: the tray that was sold shows its part; his tray is cut in a different number of pieces; he lifts until it covers the same */
+  function equalOrder() {
+    var d = cur.d, w = $('#work');
+    w.innerHTML = '<p class="bk-lbl">The tray that was sold</p>' + bar('soldbar', d[1], d[2], false) + '<p class="bk-lbl">Your tray: lift the same amount</p>' + bar('mybar', d[3], 0, true) +
+      '<div class="bk-boxbar"><div class="bk-crate"><b id="inbox">0</b> in the box</div><button class="bk-gold" id="send">Send the box</button></div>';
+    var count = lifter('mybar', function (k) { $('#inbox').textContent = k; });
+    $('#send').onclick = function () { if (busy) return; busy = true; var k = count(), v = B.judge(R.lv, cur.i, k);
+      if (v.ok) { snd('sfx-box-open', 0.5); return right($('#mybar'), v); }
+      wrong($('#mybar'), v, k * d[1] < d[2] * d[3] ? 'Not enough! Compare the two trays.' : 'Too much! Compare the two trays.'); };
+  }
+
   /* ---------- right and wrong ---------- */
   function right(el, v) {
     S.right(el); snd('game-sfx-crystal', 0.55);
@@ -265,7 +298,7 @@
   }
 
   window.__bake = { B: B, PIC: PIC, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, crumbs: R && R.crumbs,
-    cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, pos: cur.pos, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
+    cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, pos: cur.pos, parts: cur.parts, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
   /* the handoff: a 2.0 lesson opens its level by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;

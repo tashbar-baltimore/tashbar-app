@@ -1184,7 +1184,7 @@
       "lesson": "/g0-math/where.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.GEO.L01.02",
-      "game": "none yet: no game practices above, below, beside and between (waits on a game for it)"
+      "game": "Market Street, The fruit shelf (Level K)"
      },
      {
       "skill": "Count each one once: in a line, a circle, all over",
@@ -1347,7 +1347,7 @@
       "lesson": "/g1-math/meas.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: measure length), Level 1 skill MATH.MEAS.L02.01; inches and feet stay at Level 2 (g2-math/len1)",
       "code": "MATH.MEAS.L02.01",
-      "game": "none yet: no game practices measuring at Level 1 (waits on 2G)"
+      "game": "Market Street, The ribbon counter (Level 1)"
      },
      {
       "skill": "Shape rules: name a shape by its sides and corners (triangle, square, rectangle, pentagon, hexagon)",
@@ -1644,7 +1644,7 @@
      {
       "skill": "Equal fractions",
       "lesson": "/g3-math/frac3b.html",
-      "game": "none yet: no game practices equal fractions (waits on a game for it)",
+      "game": "The Bakery, Level 3 The same amount (B3B): box the same amount from a tray cut in more pieces",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
@@ -1665,7 +1665,7 @@
      {
       "skill": "What a fraction means",
       "lesson": "/g3-math/frac3e.html",
-      "game": "none yet: no game practices what a fraction means (waits on a game for it)",
+      "game": "The Bakery, Level 3 Name the part (B3E): cut the honey cake in equal pieces, box the part",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
@@ -2144,7 +2144,7 @@
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.PV.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: M7 To the billions, and powers of ten",
       "plan": "/g5-math/pv6a.html",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -2184,7 +2184,7 @@
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.05",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: X3 Brackets, then × ÷, then + −",
       "plan": "/g5-math/ord6.html",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -2195,7 +2195,7 @@
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "code": "MATH.OPS.L06.07",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: X2 Words into expressions",
       "family": "2. Place value and facts"
      },
      {
@@ -2203,7 +2203,7 @@
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.08",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: Z1 Find the letter",
       "plan": "/g5-math/eq6.html",
       "lesson": "/g5-math/eq6.html",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
@@ -2328,7 +2328,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.NUM.L07.02",
       "plan": "/g6-math/gcf7.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: G1 GCF and LCM",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-A2)"
      },
@@ -2952,47 +2952,47 @@
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end; stories 1-2 of her Our Sages Showed the Way (DAGPtD-_Plc), retold in docs/v2-all/pieces/reading-sages.md",
       "code": "RDG.L04.01",
       "game": "The Word Tower (key words)",
-      "status": "built (waits to go to review: RD-L4-A)",
+      "status": "built (waits for review: RD-L4-A)",
       "family": "her reading ladder",
       "note": "word-study strand: homophones: week, weak"
      },
      {
       "skill": "Why did he do it? A character's reason",
-      "lesson": "",
+      "lesson": "/reading/r4-2.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L04.02",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (waits for review: RD-L4-A)",
       "family": "her reading ladder",
       "note": "word-study strand: define from context"
      },
      {
       "skill": "Explain a phrase that does not mean its plain words",
-      "lesson": "",
+      "lesson": "/reading/r4-3.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L04.03",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (waits for review: RD-L4-A)",
       "family": "her reading ladder",
       "note": "word-study strand: a figurative phrase"
      },
      {
       "skill": "Infer: what the story does not say",
-      "lesson": "",
+      "lesson": "/reading/r4-4.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L04.04",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (waits for review: RD-L4-A)",
       "family": "her reading ladder",
       "note": "word-study strand: homophones: for, four"
      },
      {
       "skill": "The message, with a reason from the story",
-      "lesson": "",
+      "lesson": "/reading/r4-5.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L04.05",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (waits for review: RD-L4-A)",
       "family": "her reading ladder",
       "note": "word-study strand: words that mean said"
      },
