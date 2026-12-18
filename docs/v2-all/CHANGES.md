@@ -293,3 +293,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Level 8 math slope9 passed with full scores; all three Level 8 lessons so far now meet every rule.
 - 2026-12-18 13:38 UTC, 3G: The Switch Yard batch 9: lines PR3, AG3, TF3, WL3 for grammar g3-32, 33, 36, 37; review SW-12 asked.
 - 2026-12-18 3L4 (session_01GJ5WbBg4i9byRvmwJBt8da): GRAM-G6-H passed (3L2, then FIX by 3G): Level 6 grammar Lessons 36-40 (commas; semicolons and colons; quotation marks and italics; apostrophes, hyphens, dashes, parentheses; accept/except, affect/effect, than/then) meet every rule; g6-40 now joins two whole sentences with ', and then' (no comma splices). Level 6 grammar is complete: 40 of 40.
+- 2026-12-18 2G The Builders' Yard: U1 (volume) crate fills layer by layer with his answer; short or too many is seen in the crate. Review row YARD-CRATE.
