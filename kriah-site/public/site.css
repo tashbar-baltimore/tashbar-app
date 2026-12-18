@@ -204,19 +204,19 @@ body.inpalace>header{display:none}   /* a boy's palace pages: no words about the
 body.inrun>header{display:none}   /* a boy's game or lesson run: no words about the app, and no Sign out he could tap (REVIEW 2026-12-17, like R3) */
 .palace .phead{background:#0b1e3dcc;color:#fff;border-radius:18px;padding:10px 16px;margin:8px 0 14px}
 .palace .phead h2{margin:0}.palace .phead p{margin:4px 0 0;color:#dbe6ff}
-.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-bottom:16px}
-.room{position:relative;padding:0;border:0;border-radius:22px 22px 14px 14px;overflow:hidden;background:#13213f;color:#fff;cursor:pointer;display:flex;flex-direction:column;
+.rooms:not(.kkring){display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-bottom:16px}
+.room:not(.kkri){position:relative;padding:0;border:0;border-radius:22px 22px 14px 14px;overflow:hidden;background:#13213f;color:#fff;cursor:pointer;display:flex;flex-direction:column;
  box-shadow:0 0 0 3px #ffd34d,0 12px 28px #0005;text-align:left}
 /* HOS-1218-4 ("labels covering some of the pictures"): the picture on top, its name and line UNDER it on the card's own band, never on the picture */
-.room img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;flex:none}
-.room .rname,.room small{display:block;padding:0 12px}
-.room .rname{font-weight:800;font-size:19px;line-height:1.2;padding-top:10px}
-.room small{font-size:13px;line-height:1.25;padding-top:3px;padding-bottom:12px;color:#fff6dc}
-.room.locked{box-shadow:0 0 0 3px #7d889c,0 12px 28px #0005}
-.room.locked img{filter:grayscale(1) brightness(.45) blur(1px)}
-.room .lock{font-style:normal;font-size:.9em;margin-right:6px}
-@media(prefers-reduced-motion:no-preference){.room.open{animation:roomglow 3s ease-in-out infinite}@keyframes roomglow{50%{box-shadow:0 0 0 3px #ffd34d,0 0 26px 6px #ffd34d99,0 12px 28px #0005}}
- .room:active{transform:scale(.97)}.roomview .roomcard{animation:pop2 .45s ease-out}}
+.room:not(.kkri) img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;flex:none}
+.room:not(.kkri) .rname,.room:not(.kkri) small{display:block;padding:0 12px}
+.room:not(.kkri) .rname{font-weight:800;font-size:19px;line-height:1.2;padding-top:10px}
+.room:not(.kkri) small{font-size:13px;line-height:1.25;padding-top:3px;padding-bottom:12px;color:#fff6dc}
+.room:not(.kkri).locked{box-shadow:0 0 0 3px #7d889c,0 12px 28px #0005}
+.room:not(.kkri).locked img{filter:grayscale(1) brightness(.45) blur(1px)}
+.room:not(.kkri) .lock{font-style:normal;font-size:.9em;margin-right:6px}
+@media(prefers-reduced-motion:no-preference){.room:not(.kkri).open{animation:roomglow 3s ease-in-out infinite}@keyframes roomglow{50%{box-shadow:0 0 0 3px #ffd34d,0 0 26px 6px #ffd34d99,0 12px 28px #0005}}
+ .room:not(.kkri):active{transform:scale(.97)}.roomview .roomcard{animation:pop2 .45s ease-out}}
 .roomview{position:relative;min-height:calc(100vh - 100px)}
 .roombg{position:fixed;inset:0;z-index:-1;display:flex;justify-content:center;background:#1b2440}
 .roombg img{height:100%;width:auto;flex:none}.roombg.one img{width:100%;object-fit:cover}
@@ -894,6 +894,31 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .qbig.glyph.nekpoint::after{content:'';display:block;margin:.02em auto 0;width:0;height:0;border-left:.11em solid transparent;border-right:.11em solid transparent;border-bottom:.16em solid #e0a400}
 .qtoday{display:flex;justify-content:center;align-items:center;gap:clamp(14px,2.4vw,30px);padding:6px 0}.qtoday .qbig.glyph{font-size:clamp(60px,7vw,104px);line-height:1.3;min-width:1.15em;padding:0 .12em;margin:0;border-radius:18px;background:#fffdf5;box-shadow:inset 0 0 0 3px #e9d7a6;text-align:center}   /* each new one on its own tile: three things, never one word */
 
+/* HOS-1218-14: THE RING OF FLOATING ICONS (ring.js), like 2.0's Royal Road rooms: icons only, the front one's name under it, a gentle float, no pulse */
+.kkring{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;width:min(900px,100vw);height:min(300px,40vh);z-index:6;touch-action:pan-y;--sz:min(30vw,132px)}
+@media (min-aspect-ratio:8/5) and (min-width:900px){.kkring{width:min(900px,calc(100vw - 500px));--sz:min(150px,22vh);bottom:96px}}
+.kkri{all:unset;box-sizing:border-box;position:absolute;left:50%;top:58%;width:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);display:flex;flex-direction:column;align-items:center;cursor:pointer;transform-origin:50% 50%;will-change:transform,opacity;-webkit-tap-highlight-color:transparent}
+.kkrimg{display:block;width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 12px #0009);animation:kkrfloat 4.8s ease-in-out infinite;animation-delay:calc(var(--f,0s) * -1)}
+@keyframes kkrfloat{50%{translate:0 -8px}}
+.kkrname{visibility:hidden;margin-top:6px;display:flex;flex-direction:column;align-items:center;padding:4px 14px;border-radius:10px;background:linear-gradient(#5a3a1c,#3a2410);border:2px solid #c9a23a;color:#ffe9a8;font:900 17px/1.2 Nunito,sans-serif;white-space:nowrap;box-shadow:0 6px 14px #0008}
+.kkrname small{font:800 12px/1.2 Nunito,sans-serif;color:#f4dca0}
+.kkri.front .kkrname{visibility:visible}
+.kkri:focus-visible .kkrimg,.kkri.kkarm .kkrimg{filter:drop-shadow(0 0 14px #ffe58a) drop-shadow(0 10px 12px #0009)}
+.kkri.kklocked .kkrimg{filter:grayscale(.7) brightness(.75) drop-shadow(0 10px 12px #0009)}
+.kkrarrow{all:unset;position:absolute;top:calc(58% + var(--sz) * .62);width:44px;height:44px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;background:#ffffff22;border:1px solid #ffffff66;color:#fff;font:700 30px/1 Nunito,sans-serif;cursor:pointer;z-index:40;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kkrarrow.l{left:max(8px,calc(50% - var(--sz) * 1.55))}.kkrarrow.r{right:max(8px,calc(50% - var(--sz) * 1.55))}   /* beside the front one's name, never on an icon */.kkrarrow span{margin-top:-4px}
+.kkringback{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;z-index:7;min-height:52px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.kkrimg{animation:none}}
+.kkri.kkshake .kkrimg{animation:kkrno .35s}   /* a locked game: the picture shakes "no" (the ring's own transform stays) */
+@keyframes kkrno{25%{translate:-6px 0}75%{translate:6px 0}}
+@media (prefers-reduced-motion:reduce){.kkri.kkshake .kkrimg{animation:none}}
+.palace .kkring.rooms{position:relative;left:auto;bottom:auto;transform:none;margin:0 auto 6px;width:min(900px,100%);height:min(340px,52vh);--sz:min(34vw,150px)}
+.palace .kkring.rooms .kkri{top:48%}
+.palace .kkring .kkrname .rname{font-size:inherit;padding:0}
+@media (max-aspect-ratio:1599/1000){.kkdock.kkringdock{display:flex;flex-direction:column;align-items:center;gap:2px}.kkdock.kkringdock .main{flex:none;width:min(92vw,440px)}}
+.kkdock.kkringdock .kkring.kkplaces{position:relative;left:auto;bottom:auto;transform:none;width:100%;height:min(190px,23vh);--sz:min(22vw,92px)}
+.kkdock.kkringdock .kkring.kkplaces .kkri{top:62%}
+.kkri.kkshut .kkrimg{filter:saturate(.45) brightness(.82) drop-shadow(0 10px 12px #0009)}
 /* FEEDBACK HOS-1218-13: a card that comes down in front of the stand: the stand's lip steps back so it never cuts across the card */
 .kkfront.inroom .qlip,.kkfront.inroom .kkroomlip{transition:opacity .4s}.kkfront.inroom.lowcard .qlip,.kkfront.inroom.lowcard .kkroomlip{opacity:0}
 /* a miss in a game (HoS 2026-12-18): it greys where it stands, under a second; the choices rest; never a show */

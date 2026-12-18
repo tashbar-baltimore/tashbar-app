@@ -80,6 +80,59 @@ module.exports = {
   'kk-room-fortress2-secret',
   'kk-room-fortress2-stand',
   'kk-room-fortress2-wait',
+  'kk-room-secrets-glory',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Hall of Secrets: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-secrets-light-off',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Hall of Secrets: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-secrets-light-on',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Hall of Secrets: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-secrets-secret',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Hall of Secrets: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-secrets-stand',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Hall of Secrets: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-secrets-wait',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Hall of Secrets: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-bridge-glory',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Bridge of Beats: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-bridge-light-off',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Bridge of Beats: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-bridge-light-on',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Bridge of Beats: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-bridge-secret',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Bridge of Beats: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-bridge-stand',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Bridge of Beats: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-bridge-wait',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Bridge of Beats: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower-glory',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Nekudos Tower: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower-light-off',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Nekudos Tower: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower-light-on',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Nekudos Tower: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower-secret',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Nekudos Tower: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower-stand',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Nekudos Tower: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower-wait',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Nekudos Tower: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower2-glory',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Garden: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower2-light-off',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Garden: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower2-light-on',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Garden: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower2-secret',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Garden: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower2-stand',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Garden: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower2-wait',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Garden: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower3-glory',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Top: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower3-light-off',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Top: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower3-light-on',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Top: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower3-secret',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Top: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower3-stand',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Top: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-tower3-wait',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Top: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-siddur-glory',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Siddur Palace: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-siddur-light-off',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Siddur Palace: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-siddur-light-on',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Siddur Palace: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-siddur-secret',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Siddur Palace: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-siddur-stand',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Siddur Palace: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-siddur-wait',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Siddur Palace: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-chumash-glory',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Chumash Hall: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-chumash-light-off',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Chumash Hall: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-chumash-light-on',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Chumash Hall: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-chumash-secret',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Chumash Hall: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-chumash-stand',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Chumash Hall: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-chumash-wait',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Chumash Hall: looked at, no writing (the Tower's scroll is a star map)
+  'ycw-ic-bank',   // 2026-12-18 06:28 (018i8rBu), HOS-1218-14 ring icons: looked at, no writing
+  'ycw-ic-library',   // 2026-12-18 06:28 (018i8rBu), HOS-1218-14 ring icons: looked at, no writing
+  'ycw-ic-trophy',   // 2026-12-18 06:28 (018i8rBu), HOS-1218-14 ring icons: looked at, no writing
+  'ycw-ic-tracks',   // 2026-12-18 06:28 (018i8rBu), HOS-1218-14 ring icons: looked at, no writing
+  'ycw-ic-trail',   // 2026-12-18 06:28 (018i8rBu), HOS-1218-14 ring icons: looked at, no writing
+  'ycw-ic-games',   // 2026-12-18 06:28 (018i8rBu), HOS-1218-14 ring icons: looked at, no writing
+  'ycw-ic-blocks',   // 2026-12-18 06:28 (018i8rBu), HOS-1218-14 ring icons: looked at, no writing
+  'ycw-ic-detective',   // 2026-12-18 06:28 (018i8rBu), HOS-1218-14 ring icons: looked at, no writing
+  'ycw-ic-music',   // 2026-12-18 06:28 (018i8rBu), HOS-1218-14 ring icons: looked at, no writing
+  'ycw-ic-skills',   // 2026-12-18 06:28 (018i8rBu), HOS-1218-14 ring icons: looked at, no writing
+  'ycw-ic-arena',   // 2026-12-18 06:28 (018i8rBu), HOS-1218-14 ring icons: looked at, no writing
   'kk-room-garden-glory',   // 2026-12-18 02:52, ROOMS-1 Listening Garden
   'kk-room-garden-light-off',   // 2026-12-18 02:52, ROOMS-1 Listening Garden
   'kk-room-garden-light-on',   // 2026-12-18 02:52, ROOMS-1 Listening Garden
