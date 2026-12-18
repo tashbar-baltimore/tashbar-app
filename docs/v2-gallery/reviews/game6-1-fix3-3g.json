@@ -1,0 +1,24 @@
+{
+ "batch": "GAME6-1-FIX3",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of the Word Tower",
+ "date": "2026-12-18",
+ "version": "ad9d0546e",
+ "kind": "game re-score (GREAT-GAMES 10 ingredients) and review (the 3 two-right fixes)",
+ "how": "WT_SHOTS node v2/tests/word-tower.js: run 1 had 1 fail ('1366x768-R4-4: the beam did not land on his pick', off 25 px), run 2 0 fails: a flaky check (slow headless timing?), worth a look. Looked at R4-4 opening, message, aim, miss, payoff and end at 1366 and R3-2 at 390. Read the three changed items in bank.js and the crew lines, sounds and miss code in game.js.",
+ "result": "Needs work: 1 wrong answer (two right); feel 3 (no zoom or tricks yet); story still 3",
+ "wrong_answers": ["R4-5 (bank.js 110) 'Which sentence shows he was honest? Tap it.': 'He hands back the wallet.' shows he was honest too, not only 'He did not take one dollar.' Ask 'Which sentence shows he kept none of the money?' or accept both lines."],
+ "fixed": ["1366: the lower right is a big sea chart (Far out, the rocks, The dock) with the boat medallion on it: no empty backdrop.", "R4-2 now asks why it was hard to ask (one reason line); R4-6 accepts thick and honey for what the nectar becomes.", "Sound: a bell on a right answer, thunder then two wave crashes on a miss; the crew boy says a short line each message."],
+ "scores": {"1 story": 3, "2 suspense": 4, "3 movement": 4, "4 graphics": 4, "5 feel": 3, "6 mistakes": 4, "7 something new": 4, "8 progress": 4, "9 sound": 4, "10 skill is the action": 4},
+ "why_scores": {
+  "1 story": "The crew lines ('Closer!', 'Hold on!', 'Rocks ahead!') make it urgent, but the boat still sends stories about boys at a bus stop and bees in a hive. A boy will ask why a boat in a storm sends that. Still the GDIR point: the night and the reading do not meet.",
+  "3 movement": "The sea in the painting moves, the boat bobs and moves on the chart, the beam swings. 4.",
+  "4 graphics": "Both sizes are full and painted; the payoff painting is striking. The chart is a flat blue panel but it fills the space. 4.",
+  "5 feel": "GREAT-GAMES 5 now includes the HoS 2026-12-18 ask for every game: zoom when he knows it, a trick that changes every time, streak names (docs/v2-all/ZOOM-AND-TRICKS.md). game.js has none of them yet.",
+  "9 sound": "Bell, thunder and waves, recorded. 4."
+ },
+ "three_changes": [
+  "Fix the R4-5 two-right item.",
+  "Zoom and tricks (ZOOM-AND-TRICKS.md, model Snowline): a quick first-try right makes the beam snap fast and the boat surge; tricks such as the beam sweeping a full circle, the lantern flaring, the boat jumping a wave; never the same twice in a row; streak names; none on a miss.",
+  "Story: say once in the opening why the boat sends these lines (for example: 'The radio is broken. The captain can only read from the boys' storybook. Light the lantern that answers him, and he steers by your light.'), and let the crew line name the boat's danger at that moment."
+ ]
+}
