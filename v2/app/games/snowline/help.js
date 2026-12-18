@@ -96,7 +96,7 @@
     if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
     if (k === 'find') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* the miss card's heading already says 'nest has s, not sh.' */
     if (k === 'fit') { var pre = d[1].split('_'), wd = pre[0] ? a : String(a).charAt(0).toUpperCase() + String(a).slice(1); return '<div>' + esc(pre[0]) + '<b>' + esc(wd) + '</b>' + esc(pre[1] || '') + '</div>'; }   /* the right word marked; a capital when it starts the sentence */
-    if (k === 'rhyme') return '<div><b>' + esc(d[1]) + '</b> and <b>' + esc(a) + '</b> end the same.</div>';
+    if (k === 'rhyme') { const m = /[aeiou]+[^aeiouy]*$/.exec(a), r = m && d[1].slice(-m[0].length) === m[0] ? m[0] : ''; return '<div><b>' + esc(d[1]) + '</b> and <b>' + esc(a) + '</b> end the same' + (r ? ': <b>' + esc(r) + '</b>' : '') + '.</div>'; }
     return '';
   }
   function missSay(it, a) {
@@ -127,7 +127,7 @@
     if (k === 'sort' && l) return 'Long ' + l[1] + ' says its name.';
     var TS = WSL[it.lv] && WSL[it.lv].tapSay; if (k === 'sort' && TS && TS[a]) return TS[a];   /* Level 1 piles in the lesson's words: Sh, like fish. */
     if (k === 'fit') return 'Try each word in the gap. Pick the one that makes sense.';
-    if (k === 'rhyme') return 'Rhymes end the same: bag, wag.';
+    if (k === 'rhyme') return 'Rhymes end the same from the vowel on: bag, wag.';
     var LG = WSL[it.lv] && WSL[it.lv].long;   /* the contractions unit: its rule is only for its contractions, not for review words like peel */
     if (LG && k === 'read' && !LG[a]) return 'Say each sound. Find the letters for each sound.';
     return rule(it);
@@ -155,7 +155,7 @@
       return { steps: ['Say ' + w + ' slowly.', rule(it), /sound|vowel|hear/i.test(ss0) ? 'Ski the gate with that sound.' : 'Ski the gate that fits it.'], example: wex }; }
     if (k === 'find') { var fr = rule(it); return { steps: ['Say each word on the gates.'].concat(/^say each/i.test(fr) ? [] : [fr]).concat(['Ski the word that ' + findTail(it) + '.']), example: wex }; }   /* J4 review 1: 'Say each word' said once */
     if (k === 'fit') return { steps: ['Read the sentence. Say blank for the gap.', 'Try each word in the gap.', 'Pick the one that makes sense.'], example: wex };
-    if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same: bag, wag.'], example: wex };
+    if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same from the vowel on: bag, wag.'], example: wex };
     return { steps: [], example: '' };
   }
   var BEATS = { rabbit: 'rab-bit', banana: 'ba-na-na', pencil: 'pen-cil', computer: 'com-pu-ter', sunset: 'sun-set', caterpillar: 'cat-er-pil-lar', basketball: 'bas-ket-ball', basket: 'bas-ket', teacher: 'teach-er', tomato: 'to-ma-to', table: 'ta-ble', watermelon: 'wa-ter-mel-on', water: 'wa-ter', melon: 'mel-on', elephant: 'el-e-phant', elbow: 'el-bow', butterfly: 'but-ter-fly' };
