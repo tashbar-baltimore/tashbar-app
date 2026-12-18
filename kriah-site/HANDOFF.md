@@ -70,7 +70,7 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
   phone room: card and this lesson's lights both visible; diamonds and chest count readable; grown-up's line 16 px+, key words bold.
 - Then: replay all 67 at both sizes, update LESSONS-LOOK.md.
 
-### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, 2026-12-18 03:45 UTC)
+### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, DONE 2026-12-18 02:50 UTC)
 - Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
   picture is now `abp-nek-kometz-alef` (Mem changed to Alef, `tools/nek-alef.py`); washed-out letters keep dagesh / Shin-Sin dot.
 - Guard: `tests/picture-hebrew.js` (the Hebrew in every picture, by file name) + check-items: an unlisted picture or a memory
@@ -123,12 +123,11 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - Done: wins, welcome back, calm, chest, shield, his shelf in My palace, land-won line.
 - Waits on: secret places (KRIAH-HEART-1, 3 of 10), his own room (a picture), the moon shield (HoS).
 
-### ROOMS-ART (kriah-site/orders/, art/, tools/room-intake.py, rooms.json) - session_01AAtYypGuCBzqqzeDtWsFNy since 03:52 UTC 12-18
-- Done: Letter Fortress, Fortress Bridge, Golden Gate rooms + 3 secret places; 04:05 the Listening Garden room (ROOMS-1: 24 of 73),
+### ROOMS-ART (kriah-site/orders/, art/, tools/room-intake.py, rooms.json) - session_01AAtYypGuCBzqqzeDtWsFNy since 02:45 UTC 12-18
+- Done: Letter Fortress, Fortress Bridge, Golden Gate rooms + 3 secret places; 02:55 the Listening Garden room (ROOMS-1: 24 of 73),
   lights set by eye (fit said LOOK BY EYE: composite light-on over WAIT, compare with GLORY; garden: size 9.25, on the dots).
 - FOR ROOMS-STAGE: no screen opens a listening lesson now (they moved to the Warm-up Garden), so the garden room is in but unseen.
-- Next: list the Art Inbox (Drive, `parentId = '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W' and createdTime > '2026-12-18T02:40:00Z'`);
-  download (the file lands in tool-results), room-intake, check against the order + rules, catalog rows, rows in tests/picture-hebrew.js.
+- Next: Art Inbox (Drive `parentId = '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W' and createdTime > '2026-12-18T02:40:00Z'`), room-intake, check, rows.
 - Waits on: the image account (one room an hour); `orders/KRIAH-NEK-2.md` to be SENT by a session with the image-account address.
 
 ### ROOMS-STAGE (quest.js, room.js, site.css lesson parts)
