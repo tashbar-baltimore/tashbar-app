@@ -54,3 +54,5 @@ the front shop shows its name, level and stars, arrows turn it, a tap on the fro
 (subject "Picture order GAME8 Market Street"); pictures will arrive in the Art Inbox. Order file marked "sent".
 Next (exact): fix MARKET-1's notes when they come; after it passes, Level 2 shops (time1, money1, money2, len1, len2, geo1, data1);
 when order pictures arrive (Art Inbox, issue #1489), swap each stand-in above and add catalog rows by hand (not tools/art-catalog.js).
+
+## 2026-12-18 16:36 UTC (session_018i8rBvUyK3ggNF77eCW9yY): TAKEN OVER (no push since 07:40). Doing MARKET-1's notes: 1 the cart rolls down the street, 2 the Shabbos clock, then graphics when pictures arrive. Someone else re-scores (I wrote MARKET-1's review).
