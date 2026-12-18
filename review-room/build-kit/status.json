@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-18T14:00:30.900Z",
+ "checked": "2026-12-18T14:06:26.102Z",
  "checker": "build-kit/check-lesson.js",
- "ready": 34,
- "drafts": 18,
+ "ready": 29,
+ "drafts": 23,
  "lessons": [
   {
    "job": "T-0001",
@@ -313,11 +313,13 @@
    "title": "The Narrator's View: the captain tells the storm",
    "room": "pov",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0027",
@@ -335,11 +337,13 @@
    "title": "Whose View? Two brothers and Zeidy's house",
    "room": "pov",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0029",
@@ -390,22 +394,26 @@
    "title": "Stanzas and Scenes: The Great Fire, built two ways",
    "room": "struct",
    "version": 2,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0034",
    "title": "Author's Build: The Ground Is Moving",
    "room": "struct",
    "version": 2,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0035",
@@ -484,9 +492,9 @@
    "version": 3,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0042",
@@ -506,9 +514,9 @@
    "version": 3,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0044",
@@ -561,33 +569,39 @@
    "title": "Word Feelings and Tone: how strong words set the mood",
    "room": "words",
    "version": 6,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0049",
    "title": "Word Choice and Sound: how words and sounds shape meaning and tone",
    "room": "words",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0050",
    "title": "Irony, Word Play and Allusion: words that do two jobs",
    "room": "words",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0051",

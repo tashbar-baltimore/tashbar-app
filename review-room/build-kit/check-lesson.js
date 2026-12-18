@@ -173,7 +173,8 @@ if (artDir) {
   });
 }
 // 4d. MISTAKES 111 (fresh review 18 Dec 2026): the odd one out by its shape. Two choices share a visible label
-// ("Yes." / "No.", "Label: ...", "Both ...") and the right one is the only one with its label (or the only one with one),
+// ("Yes." / "No.", "Label: ...", "Both ...") and the right one is the only one with its label (or the only one with one,
+// or the only one with a colon or semicolon),
 // so he can pick it without reading. Same scan as build-kit/oddshape.py.
 {
   const lab = c => { let m = /^([^:.,]{1,20}):/.exec(c); if (m) return m[1].trim().toLowerCase();
@@ -184,7 +185,9 @@ if (artDir) {
     labs.forEach(l => { if (l) cnt[l] = (cnt[l] || 0) + 1; });
     const vals = Object.values(cnt);
     if (ans === null) return vals.length > 0 && vals.reduce((x, y) => x + y, 0) === a.choices.length - 1 && Math.max(...vals) >= 2;
-    return cnt[ans] === 1 && Object.entries(cnt).some(([k, v]) => k !== ans && v >= 2);
+    if (cnt[ans] === 1 && Object.entries(cnt).some(([k, v]) => k !== ans && v >= 2)) return true;
+    // the right choice is the only one with a colon or semicolon (it alone explains itself)
+    return [':', ';'].some(p => String(a.answer).includes(p) && a.choices.filter(c => c.includes(p)).length === 1);
   });
   if (odd.length) add('FAIL', 'odd-shape', `${odd.length} question(s) where the right choice is the odd one out by its label, so he can pick it without reading (MISTAKES 111): ${odd.slice(0, 3).map(q => '"' + q.a.q + '"').join(', ')}. Give every choice its own label, or two of each, or drop the labels.`);
 }
