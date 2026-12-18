@@ -51,7 +51,7 @@ GRU({
   ],
   we: [
     P('What does preheat mean?', CH[1], ['to heat it before you bake', 'to heat it again after you bake', 'to keep it cold all day'], 0, 'Pre means before: <b>heat it before you bake</b>.', { hint: 'Pre means before.' }),
-    T(CH[0], ['predawn', 'dark'], 'Tap two clues that the sun was down.', '<b>predawn</b> and <b>dark</b>: the sun was not up.', { hint: 'Look in the second sentence.' }),
+    T(CH[0], ['four', 'predawn', 'dark'], 'Tap three clues that the sun was down.', '<b>Four</b> in the morning, <b>predawn</b>, <b>dark</b>: the sun was not up.', { hint: 'Look in the first two sentences.' }),
     P('What does knead mean?', CH[1], ['to push and fold dough', 'to weigh the flour on a scale', 'to turn on the oven'], 0, 'The words around it say: <b>pushing and folding it</b>.', { hint: 'Read the words right after knead.' }),
     W(RT, 'Look at <b>pretzel</b>. Is pre a word part here?', ['Yehuda', 'No. Tzel is not a word, so pre is just letters.'], ['Avrumi', 'Yes. It starts with p, r, e.'], 0, 'Yehuda takes off pre: <b>tzel</b> is not a word.', { c: ['Binyamin', 'Yes. A pretzel is baked before bread.'], hint: 'Take off pre. Is the rest a word?', pay: 'Yehuda checked the rest!' })
   ],
@@ -71,7 +71,7 @@ GRU({
     P('Who were the extra challos for?', CH[2] + ' ' + CH[3], ['five homes they drove to', 'the shelf at the front of the shop', 'Abba and Tzvi Hirsch'], 0, '<b>Not for the shelf.</b> They drove them to <b>five homes</b>.'),
     W(RT, CH[4] + ' What does anonymous mean here?', ['Binyamin', 'No one knows who gave it. Abba did not even knock.'], ['Chaim', 'Very big. The challos were big.'], 0, 'Binyamin uses the words around it: <b>no one has to feel shy</b>, and Abba did not knock.', { c: ['Naftali', 'Very early. It was four in the morning.'], pay: 'Binyamin used the clues!' }),
     P('Why was Mr. Rosen\'s order ready?', CH[5], ['He had prepaid for them on Thursday.', 'He came in at four in the morning.', 'Tzvi Hirsch forgot to put them on the shelf.'], 0, 'He <b>prepaid</b>: he paid before, on Thursday.'),
-    T(CH[6], ['never', 'found', 'out'], 'Tap the words: no one knew who.', '<b>We never found out who</b>: no one knew.', { hint: 'What does the neighbor say?' }),
+    T(CH[6], ['never', 'found', 'out', 'who'], 'Tap four words: no one knew who.', '<b>We never found out who</b>: no one knew.', { hint: 'What does the neighbor say?' }),
     P('How did Tzvi Hirsch feel at the end?', CH[6], ['warm inside and glad', 'sad that no one thanked him', 'angry at the neighbor'], 0, 'It says: <b>He just felt warm inside.</b>')
   ],
   L3: [
@@ -113,7 +113,7 @@ GRU({
     P('What does prepaid mean?', CH[5], ['paid before', 'paid again', 'not paid'], 0, 'He paid on Thursday: <b>paid before</b>.'),
     P(WF, '<b>Do you ___ help with the bags?</b>', ['need', 'knead', 'kneel'], 0, 'Do you want help? <b>need</b>.'),
     P('Before a new story, what helps most?', '', ['Learn its key words first.', 'Read only the last line of the story.', 'Skip every long word.'], 0, '<b>Learn its key words first.</b>'),
-    P('What does anonymous mean?', CH[6], ['no one knows who did it', 'everyone in shul saw who did it', 'it was very late'], 0, 'They <b>never found out who</b>.'),
+    P('What does anonymous mean?', CH[4], ['no one knows who did it', 'everyone in shul saw who did it', 'it was very late'], 0, 'No one has to feel shy: <b>no one knows who gave it</b>.'),
     P('Which part of preview means before?', '<b>preview</b>', ['pre', 'view', 'iew'], 0, '<b>pre</b> means before. View is the rest of the word.')
   ],
   done: { say: 'I can get ready to read!', pic: '/pics/challah-on-shabbos-tray.webp', alt: 'A big braided challah on a silver challah tray, on a dining table',

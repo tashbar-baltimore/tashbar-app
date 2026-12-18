@@ -236,7 +236,8 @@ function choose(lane) {
   const v = B.judge(it.lv, it.i, chosen);          /* THE JUDGE decides, never the screen */
   const rightLane = words.indexOf(v.right);
   armed = false; P.lv.__taught = 1; const h = $('#hint'); if (h) h.hidden = true;
-  W.commit(lane, v.ok, rightLane); SFX.carve();
+  const fast = v.ok && !it.again && !!it.t0 && performance.now() - it.t0 < FAST_MS;   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */
+  W.commit(lane, v.ok, rightLane, fast); SFX.carve();
   /* a snow mound behind the gate (not in the first gates, not after a miss): steering around it is the move; a bump costs speed, never money */
   if (v.ok && !it.again && (R.streak + 1) % 3 === 0) W.ramp();   /* every 3rd clean gate in a row earns a jump ramp behind the gate (review 2: a jump that needs a right gate first) */
   else if (v.ok && R.asked >= 2 && Math.random() < (R.ch === 'c7' ? 0.7 : 0.35) && W.mound()) moundHint();
@@ -310,7 +311,7 @@ function passed(ok) {
     const need = has('wax') ? 4 : 5;
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row'); if (has('lanterns')) SFX.bells(); }
     if (R.streak === 10 && has('horn')) SFX.horn();
-    challenge(); const run = R; tag(); setTimeout(() => { if (R === run) next(); }, 650);
+    challenge(); const run = R; tag(); setTimeout(() => { if (R === run) next(); }, W.zooming() ? 280 : 650);
   } else {
     if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; } R.asked += it.again ? 0 : 1;
     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) SFX.bells();   /* the sled's bells close in after a miss in the final stretch */
@@ -331,6 +332,9 @@ function passed(ok) {
   }
   save();
 }
+/* ZOOM AND TRICKS (HoS 2026-12-18): a right gate within FAST_MS of the gates coming up zooms him through and earns a trick; its name pops by him */
+const FAST_MS = 3500;
+function trickPop(name) { const d = document.createElement('div'); d.className = 'sl-trick'; d.textContent = name; document.body.appendChild(d); SFX.carve(); setTimeout(() => d.remove(), 1100); }
 function spot() { const d = document.createElement('div'), sp = W.screenOf(Math.max(0, W.stats().chosen)) || { x: innerWidth / 2, y: innerHeight / 2 }; d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
 function tag() { const t = $('#tag'); if (!t || !R) return; t.textContent = R.race ? R.right + ' of ' + R.answers.length + ' right (win: ' + RACE_PASS + ' of ' + RACE + ')' : (R.streak >= 3 ? R.streak + ' clean in a row' : ''); }
 
@@ -395,7 +399,8 @@ $('#world').addEventListener('pointerdown', e => { if (!armed) { if (R) { const 
 (async function () {
   W = await createWorld($('#world'));
   W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped);
-  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; if (!P.lv.__taught) hint();
+  W.onTrick(trickPop);
+  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.lv.__taught) hint();
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { S.speak(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */
     setTimeout(nudge, 12000); });
   window.__snow = { W, B, bumped, jumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };

@@ -52,7 +52,7 @@ GRU({
   we: [
     P('Which line is a fact you can check?', '', ['Plain water freezes at 32 degrees.', 'Shmuli tiptoed away from the house.', 'Reb Gedalya smiled at the steps.'], 0, 'A thermometer can check it: <b>32 degrees</b>.', { hint: 'Which one is true everywhere?' }),
     P('What is the freezing point?', NF[0], ['the temperature where water turns to ice', 'the spot on the lake where the ice is the thickest', 'the time when snow starts'], 0, 'Below it, <b>water turns to ice</b>.', { hint: 'Read the sentence after it.' }),
-    T(NF[1], ['thin', 'layer'], 'Tap two words: what sits on ice?', 'A <b>thin layer</b> of water.', { hint: 'Look in the first sentence.' }),
+    T(NF[1], ['thin', 'layer'], 'Tap two words: how much water is there?', 'A <b>thin layer</b> of water.', { hint: 'Look in the first sentence.' }),
     W(RT, STORY + ' ' + NF[2] + ' How do the facts explain the salt?', ['Naftali', 'Salt water does not freeze at 32. So the ice on the steps melts.'], ['Yehuda', 'Salt makes the steps rough, like sand.'], 0, 'Naftali is right: salt water must get <b>much colder</b> to freeze.', { c: ['Binyamin', 'Salt stops the snow from falling.'], hint: 'What does salt water need to freeze?', pay: 'Naftali linked them!' })
   ],
   levels: ['Level 1: facts and links', 'Level 2: Why Salt Melts Ice', 'Level 3: science words'],
@@ -80,7 +80,7 @@ GRU({
     P('What is a freezing point?', '', ['the temperature where a liquid turns solid', 'the very coldest day of the whole long winter year', 'a sharp piece of ice'], 0, 'Water\'s freezing point is 32 degrees: <b>where it turns solid</b>.'),
     P('What does dissolve mean?', 'The salt dissolves in the water. Soon you cannot see it.', ['to mix in until you cannot see it', 'to sink down to the bottom of the cup and stay there', 'to float on top'], 0, 'You cannot see it: <b>it mixed in</b>.'),
     P(WF, '<b>Stir the salt until it ___ in the water.</b>', ['dissolves', 'freezes', 'grips'], 0, 'It mixes in: <b>dissolves</b>.'),
-    So('Sort them.', ['from the story', 'from the facts', 'in both'], [['Reb Gedalya walked with a cane.', 0], ['Shmuli tiptoed away.', 0], ['Plain water freezes at 32 degrees.', 1], ['Sand does not melt ice.', 1], ['Snow falls.', 2], ['Someone spreads salt.', 2]], 'Only the story has people. Only the facts have numbers. <b>Snow and salt</b> are in both.')
+    So('Sort them.', ['from the story', 'from the facts', 'in both'], [['Reb Gedalya walked with a cane.', 0], ['Shmuli tiptoed away.', 0], ['Plain water freezes at 32 degrees.', 1], ['Sand does not melt ice.', 1], ['Snow falls.', 2], ['Someone spreads salt.', 2]], 'The story tells about Shmuli and Reb Gedalya. The facts tell what is true about salt, water and sand. <b>Snow and salt</b> are in both.')
   ],
   big: { label: 'My connection chart', pic: '/pics/g7-res-salt-truck.webp', alt: 'A salt truck on a snowy Baltimore street; a father and boy watch',
     lines: ['<b>Connect the story to the facts.</b>', 'What he did, the fact, and what happened.'],
@@ -90,7 +90,7 @@ GRU({
       P('So what happened to the ice?', '', ['It melted, so no one would slip.', 'It got thicker and harder, so more boys would slip.', 'It turned into sand.'], 0, 'The ice <b>melted</b>.', { to: 'So: the ice melted, and no one slipped.' }),
       P('What if it were very, very cold?', '', ['The salt would work slowly.', 'The salt would turn into rock.', 'The steps would turn to sand.'], 0, 'It says: <b>salt works slowly</b> then.', { to: 'On very cold days, salt works slowly.' }),
       P('What could he add, just for grip?', '', ['sand', 'more water', 'snow'], 0, 'Sand <b>gives a grip</b>.', { to: 'For grip: sand.' }),
-      So('Sort them.', ['from the story', 'from the facts', 'in both'], [['Abba took the second shovel.', 0], ['Reb Gedalya smiled.', 0], ['Salt trucks spray the roads.', 1], ['Sand gives tires a grip.', 1], ['There is salt.', 2], ['There is snow.', 2]], 'People are in the story. Trucks and sand are facts. <b>Salt and snow</b> are in both.')
+      So('Sort them.', ['from the story', 'from the facts', 'in both'], [['Abba took the second shovel.', 0], ['Reb Gedalya smiled.', 0], ['Salt trucks spray the roads.', 1], ['Sand gives tires a grip.', 1], ['There is salt.', 2], ['There is snow.', 2]], 'The story tells about Shmuli and Reb Gedalya. The facts tell what is true about salt, water and sand. <b>Salt and snow</b> are in both.')
     ] },
   oops: { who: 'Avi', say: 'Avi has an answer. What went wrong?', wrote: 'Avi says: <b>Salt melts ice because salt is hot.</b>',
     opts: ['Salt is not hot. Salt water just freezes at a lower temperature.', 'Ice needs a capital letter here.', 'Salt is spelled the wrong way.'], right: 0,
@@ -108,10 +108,10 @@ GRU({
     P('What does salt mix into?', NF[1], ['the thin layer of water on the ice', 'the sand that the trucks spread on the road', 'the cold air'], 0, 'It says: <b>the salt mixes into that water</b>.'),
     W(RT, NF[3] + ' Does salt work fast on a very, very cold day?', ['Chaim', 'No. It says salt works slowly then.'], ['Avi', 'Yes. Salt always works fast.'], 0, 'Chaim points to it: <b>salt works slowly</b>.', { c: ['Dovid', 'No. Salt turns to ice when it is cold.'] }),
     P(FX, 'Story: Shmuli put salt on the steps, and the ice melted.', ['Salt water freezes at a lower temperature.', 'Sand gives shoes a grip.', 'Shmuli woke up early.'], 0, 'Salt water must get <b>colder</b> to freeze.'),
-    T(NF[5], ['does', 'not', 'melt'], 'Tap the words: what sand cannot do.', 'Sand <b>does not melt</b> ice.'),
+    T(NF[5], ['does', 'not', 'melt'], 'Tap the three words: what sand cannot do.', 'Sand <b>does not melt</b> ice.'),
     P('Why spread sand?', NF[5], ['to give shoes and tires a grip', 'to melt all of the ice very, very fast', 'to make salt water'], 0, 'It says: <b>something rough to grip</b>.'),
     P('What does pretreat mean?', '<b>pretreat</b>', ['treat before', 'treat again', 'not treat'], 0, 'Pre means before: <b>treat before</b>.'),
-    P('Which line is from the story?', '', ['Shmuli tiptoed away.', 'Salt water freezes at a lower temperature.', 'Sand does not melt ice.'], 0, 'People are in the story: <b>Shmuli tiptoed away</b>.'),
+    P('Which line is from the story?', '', ['Shmuli tiptoed away.', 'Salt water freezes at a lower temperature.', 'Sand does not melt ice.'], 0, 'Shmuli is in the story: <b>Shmuli tiptoed away</b>.'),
     P('What does dissolve mean?', '', ['to mix in until you cannot see it', 'to get hard and cold', 'to turn into sand'], 0, 'It mixes in: <b>dissolve</b>.'),
     P('How do the facts help the story?', '', ['They explain why the salt worked.', 'They tell us who won the big chess game with Zeidy.', 'They change the ending.'], 0, 'They <b>explain why the salt worked</b>.'),
     P('Why do trucks spray before a storm?', NF[4], ['so the snow cannot stick', 'to wash the road', 'to cool the road'], 0, 'It says: <b>so the snow cannot stick</b>.')

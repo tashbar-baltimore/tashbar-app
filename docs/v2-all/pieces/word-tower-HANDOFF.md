@@ -26,6 +26,9 @@ The 3 weakest, weakest first:
 ### 06:20 UTC: change 1 (something new) built
 The floors take turns: a storm night, a fog night (fog banks drift over the bay; each right answer cuts some away; the fog horn sounds), and a two-boat night (the green boat comes in on the first 4 messages, then Captain Turner's red boat; his messages come with his face from `core-c45-b5-ch9`, a horn when boat one is in). Test plays a two-boat night (R6-3) in full at 1366, a fog night (R3-2) at 390 and a storm night (R3-1) at 1366: 0 fails. Looked at the two-boat and fog screens. Own score for 7 (something new): 3.
 
+### 06:45 UTC: change 3 (progress) built
+The tower map shows "N of 11 boats brought home · stars", and each finished floor's lantern glows. Note: `v2/tests/half.js` has 3 failures today that are not the Word Tower's (switch-yard rungs missing from HALF.map, g2-math/add1 '.soon img', a Snowline timeout); the Word Tower lines pass.
+
 ### Exact next step
 GAME6-1 is asked (GDIR score and review). While it waits: change 3 (progress: each floor finished lights a window of the tower on the map). Change 2: the cut-outs are ordered in `docs/art-orders/GAME6-1.md` (Reb Shimon, two crew boys, the workboat), WRITTEN, NOT SENT: this session has no address for the image account; a seat that has it sends it. A HOS LOOK preview comes when the cut-outs are in and every ingredient is 4.
 
