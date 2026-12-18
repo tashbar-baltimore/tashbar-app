@@ -34,7 +34,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
  await p.evaluate(([at,mix])=>{ const S=window.__kriah.K.S; S.course={at:0, v:2}; if(at>0) KriahSystem.placeApply(S, at, 1); S.checkupDone=true; if(mix){ S.sys.mix={}; S.sys.mix[mix]=5; } }, [at,mix]);   // mix: his own mix-up, so Catch uses that pair
  await KK.passGate(p);
  const snap = () => p.evaluate(()=>{ const S=window.__kriah.K.S; return JSON.stringify([S.sys||null, S.course, window.__kriah.rankOf().i]); });
- const before = await snap(), door = vp.width>1000 ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]';
+ await KK.openDoors(p); const before = await snap(), door = vp.width>1000 ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]';
  const seen = {}, golds = {}, dead = [], inorder = []; let builds = 0;
  for(const [gi,g] of ['catch','catch','build','pegs'].concat(at===0?['listen']:[]).entries()){   // the Listening game (no Hebrew on it) once per size
   if(gi===1) await p.evaluate(()=>{ const S=window.__kriah.K.S; S.catches=[{day:0,pair:'',hit:0,miss:0,lost:0}]; });   // the next round turns the pair around
