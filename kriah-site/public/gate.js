@@ -171,7 +171,7 @@ function guide(front, pose, line, where){
     if(big){ big.classList.remove('kksaid'); void big.offsetWidth; big.classList.add('kksaid'); }
     const ad = front.querySelector('.qadult:not([hidden])'); if(!(ad && ad.textContent.trim())) p.parentNode.classList.add('aloud'); });
   const pose2 = n => { now=n; hush(); const under = top===a?b:a; under.src=A(GEN[n]); under.classList.add('on'); top.classList.remove('on'); top=under; };
-  a.classList.add('on'); after(250, () => el.classList.add('in')); after(700, () => say(line));
+  a.classList.add('on'); after(250, () => el.classList.add('in')); after(700, () => { if(!document.body.classList.contains('kkhold')) say(line); });   // the opening tour speaks first (tour.js)
   return {say, pose:pose2, el};
 }
 /* Yanky, facing us, cheering the boy on */
@@ -258,7 +258,7 @@ async function court3(o, K){
       b.style.display=''; b.style.left=r.left+'px'; b.style.top=r.top+'px'; b.style.width=r.width+'px'; b.style.height=r.height+'px'; b.style.fontSize=Math.max(9,Math.min(18,r.width/7))+'px'; }
     requestAnimationFrame(place); };
   place();
-  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="tour" aria-label="See the whole kingdom">&#128506;&#65039; The kingdom</button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
   iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
@@ -271,7 +271,8 @@ async function court3(o, K){
     after(back ? 1900 : 500, () => { if(W3!==W || !host) return; if(W.welcome) W.welcome(); G.pose(3); Y.hop(); snd('jewel');
       for(let k=0;k<3;k++) after(k*300, () => run.burst(innerWidth*(.3+.4*Math.random()), innerHeight*(.2+.25*Math.random()), 40, ['#ffd34d','#fff6c8','#ffffff'], 380, 1.3, 90));
       after(2600, () => { if(W3===W) G.pose(1); }); }); }
-  armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
+  armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups|tour)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
+    if(d==='tour'){ snd('tap'); return o.onGo(d); }   /* the opening tour plays over the courtyard (tour.js) */
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=layer.querySelector(`.kkdoor[data-door="${d}"]`);
     if(door){ const [x,y]=center(door); run.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
@@ -290,7 +291,7 @@ async function courtyard(o){
   sc.insertAdjacentHTML('beforeend', `<i class="kkdoorlight" aria-hidden="true"></i>` + Object.entries(DOORS).map(([k,[l,t,w,h]],i)=>
     `<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--i:${i}" aria-label="${esc(NAME[k][0])}">
       <span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
-  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="tour" aria-label="See the whole kingdom">&#128506;&#65039; The kingdom</button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
   iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
@@ -301,7 +302,8 @@ async function courtyard(o){
   else if(o.won) after(600, () => { if(!host || run!==R) return; G.pose(3); Y.hop(); snd('jewel');   // a lesson done: the General cheers, as in 3D (WORLD-PLAN 1.5)
     for(let k=0;k<3;k++) after(k*300, () => R.burst(innerWidth*(.3+.4*Math.random()), innerHeight*(.2+.25*Math.random()), 40, ['#ffd34d','#fff6c8','#ffffff'], 380, 1.3, 90));
     after(2600, () => { if(run===R) G.pose(1); }); });
-  armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
+  armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups|tour)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
+    if(d==='tour'){ snd('tap'); return o.onGo(d); }   /* the opening tour plays over the courtyard (tour.js) */
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=sc.querySelector(`.kkdoor[data-door="${d}"]`), [l,t,w,h]=DOORS[d];
     if(door){ const [x,y]=center(door); R.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }

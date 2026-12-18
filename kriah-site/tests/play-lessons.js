@@ -38,7 +38,8 @@ for(const W of SIZES){ const vp=W>1000?{width:1366,height:768}:{width:390,height
    if(st.golds>1) probs.add('two gold buttons on '+kind); if(!st.fits) probs.add('a card off the screen ('+kind+')'); if(!st.adfits) probs.add('the grown-up line off the screen ('+kind+')');
    if(st.wide) probs.add('Hebrew cut off on '+kind); if(st.cls && kind!=='end' && kind!=='stretch' && !st.adult) probs.add('no grown-up line on '+kind);
    if(st.cls && kind) await shot(kind);
-   if(st.orb){ for(let k=0;k<3;k++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(40);} await p.waitForTimeout(400); stuck=0; continue; }
+   if(st.orb && i%2===0){ if(/3 times/.test(st.go)){ await p.click('.qgo',{force:true}); await p.waitForTimeout(900); seen.onetap=1; stuck=0; } else if(++stuck>60){ probs.add('no one-tap button on meet'); break; } else await p.waitForTimeout(150); continue; }   // HOS-1218-6: the grown-up's one tap on even lessons
+   if(st.orb){ for(let k=0;k<3;k++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(40);} await p.waitForTimeout(400); stuck=0; continue; }   // he taps the three lights on odd lessons
    if(st.tw||st.other){ await shot('whatdidhesay'); await p.click(st.tw?'[data-tw]:not([data-tw=""])':'[data-tw=""]',{force:true}); await p.waitForTimeout(400); stuck=0; continue; }
    if(st.ok){ reads++; const no=!slipped && reads===2; await p.click(no?'.qno':'.qok',{force:true}); if(no) slipped=true; await p.waitForTimeout(no?500:450); stuck=0; continue; }
    if(st.go){ if(/courtyard/.test(st.go)){ done=true; break; } await p.click('.qgo',{force:true}); await p.waitForTimeout(250); stuck=0; continue; }

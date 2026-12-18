@@ -25,7 +25,7 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | gate-back | Welcome back! Tap the gold sign to come in. |
 | gate-in | Come in! |
 | garden | Warm up your eyes and ears! These games are just for you. |
-| court-first | Your first lesson is ready. Today you start reading! |
+| court-first | Today you start reading! Tap the gold door. |
 | not-yet | Not yet! Your lessons open it. |
 | game-best | A new best! Well done! |
 | game-3 | Three stars! Well done! |
@@ -206,5 +206,14 @@ Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups
 | demo-put | Put it here! |
 | demo-look | Look at this one. |
 | demo-which | Which picture goes with it? |
+| tour-kingdom | This is your kingdom! |
+| tour-road | Your road starts here. |
+| tour-here | You are here! |
+| tour-gatekeeper | Here you become a Gatekeeper! |
+| tour-guard | Here, a Palace Guard! |
+| tour-captain | Here, a Captain! |
+| tour-advisor | Here, a Royal Advisor! |
+| tour-prince | At the top, you become a Prince! |
+| tour-go | This is your kingdom. Let's go! |
 
 The room's lights ("{letter}: yours for good!", "read it to light it!", "coming soon!") are under "Waiting for the rebbe's recordings" (a letter's name inside).

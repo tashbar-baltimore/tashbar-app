@@ -253,7 +253,7 @@ export function createWorld(THREE, canvas, opts){
 
   /* ---------- the frame ---------- */
   let on=true, raf=0, last=performance.now(); const v=new THREE.Vector3(), tmp=new THREE.Vector3();
-  function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); const dt=Math.min(.05,(t-last)/1000), rdt=Math.min(.25,(t-last)/1000); last=t; pace(dt, size);
+  function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); if(document.body.classList.contains('kkhold')){ last=t; return; }   /* the opening tour (tour.js) covers it: draw nothing */ const dt=Math.min(.05,(t-last)/1000), rdt=Math.min(.25,(t-last)/1000); last=t; pace(dt, size);
     // camera
     if(C.tw){ const k=Math.max(0,Math.min(1,(t-C.tw.t0)/C.tw.ms)), e=ease(k), before=C.pos.clone(), T=C.tw;
       if(T.curve){ C.pos.copy(T.curve.getPointAt(e)); if(T.yaw){ const y=T.yaw[0]+(T.yaw[1]-T.yaw[0])*e; C.look.set(C.pos.x+Math.sin(y)*20, T.ly, C.pos.z+Math.cos(y)*20); } else C.look.lerpVectors(T.la, T.lb, Math.min(1,e*1.3));
