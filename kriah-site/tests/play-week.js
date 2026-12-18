@@ -1,7 +1,7 @@
 // WEEK seat (PROMPT seat 4): one boy's real week, proven on the real screens. Three made-up boys, 7 days each, at phone size (390):
 //   Moshe   starts at Alef ("He is just starting");
 //   Dovid   reads some Hebrew: the checkup places him at Pasach (every letter and Kometz right; Pasach and every nekudah after it "Not yet");
-//   Yosef   mixes Beis and Veis: knows the letters up to Samech (the checkup places him at Ayin), then every Beis or Veis card he reads as the other one.
+//   Yosef   mixes Beis and Veis: knows the letters up to Samech (the checkup places him at Ayin); every Beis or Veis card he reads as the other one, until his second "Fix it" day.
 // Each boy has his own browser, so what he did yesterday is saved on the device; each day the clock is set to that day (4 pm),
 // he walks through his gate, the courtyard says what it says, he plays the golden door (warm-up + lesson, or a repair, or a
 // land gate) to the end, and the grown-up opens the map's "In the course" card. Day 4 he does not come (a day missed).
@@ -19,7 +19,7 @@ const taughtBy = i => { const K=C.knownAfter(i); return w => w.split(/\s+/).filt
 const BOYS=[
  {name:'Moshe', start:'new', expect:0, wrong:(heb,day,n)=>day===2 && n===2},   // one slip on day 2, the rest right
  {name:'Dovid', start:'place', miss:show=>/[\u05B0-\u05B7\u05B9-\u05BB]|\u05D5\u05BC/.test(show.normalize('NFD')),   /* every nekudah but Kometz is 'Not yet' (Pasach and on): a lone Pasach slip in a boy who reads Chirik is PLACE's lone hole, not this boy (WEEK 05:40) */ expect:C.SEQ.findIndex(s=>s.id==='n:pasach'), wrong:()=>false},
- {name:'Yosef', start:'place', miss:show=>/[עפףצץקרשת]/.test(bare(show)), expect:C.SEQ.findIndex(s=>s.id==='n:ע'), wrong:heb=>hasBV(heb), twin:true},
+ {name:'Yosef', start:'place', miss:show=>/[עפףצץקרשת]/.test(bare(show)), expect:C.SEQ.findIndex(s=>s.id==='n:ע'), wrong:(heb,day,n,B)=>hasBV(heb) && (B.reps||0)<2, twin:true},   // he mixes until his second "Fix it" day: then he reads them right (the repair works)
 ].filter(B=>!process.env.BOYS || process.env.BOYS.split(',').includes(B.name));
 const BASE=Date.UTC(2027,0,3,21,0,0);   // a Sunday, 4 pm in New York
 const story=[];
@@ -46,6 +46,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
     const day=(()=>{ const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); })(), t=KriahSystem.today(S, day);
     return {guide:g?g.innerText.replace(/\s+/g,' ').trim():'', door:d?d.innerText.replace(/\s+/g,' ').trim():'', line:t.line, warm:t.warm.map(x=>x.show), repair:t.repair?t.repair.id:null, at:KriahCourse.at(S)}; });
   Object.assign(D, yard); await shot('yard');
+  if(yard.repair) B.reps=(B.reps||0)+1;
   D.doorTxt=await p.evaluate(()=>{ const d=document.querySelector('.kkdock [data-door=read], .kkdoor[data-door=read]'); return d?(d.getAttribute('aria-label')||'')+' '+d.textContent:''; });
   if(day===1 && B.start==='place') ok(yard.at===B.expect, `${tag}: the checkup starts him at ${C.SEQ[B.expect].t} (he starts at ${C.SEQ[yard.at].t}; asked ${D.asked}): ${D.placed}`);
   if(day===1 && B.start==='new') ok(yard.at===0, `${tag}: a new boy starts at ${C.SEQ[0].t}`);
@@ -64,7 +65,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
    if(kind && !shots[kind]){ shots[kind]=1; await shot('card-'+kind); }
    if(st.orb){ for(let k=0;k<3;k++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(40);} await p.waitForTimeout(400); stuck=0; continue; }
    if(st.tws.length){ B.tw=(B.tw||0)+1; const bv=B.twin && B.tw%2 && st.tws.find(x=>/^TWIN:(ב\|בּ|בּ\|ב)$/.test(x.c));   /* every other slip the parent taps the Beis/Veis choice (when there is one), else "Something else" */ await p.click(bv?`[data-tw="${bv.c}"]`:'[data-tw=""]',{force:true}); await p.waitForTimeout(400); stuck=0; continue; }
-   if(st.ok){ reads++; const no=B.wrong(st.heb, day, reads); if(no) D.nos.push(st.heb); await p.click(no?'.qno':'.qok',{force:true}); await p.waitForTimeout(no?500:450); stuck=0; continue; }
+   if(st.ok){ reads++; const no=B.wrong(st.heb, day, reads, B); if(no) D.nos.push(st.heb); await p.click(no?'.qno':'.qok',{force:true}); await p.waitForTimeout(no?500:450); stuck=0; continue; }
    if(st.go){ if(/courtyard|chest/i.test(st.go)){ done=true; break; } await p.click('.qgo',{force:true}); await p.waitForTimeout(250); stuck=0; continue; }
    if(++stuck>60){ await shot('STUCK'); break; }
    await p.waitForTimeout(150); }
@@ -100,6 +101,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
  if(B.name==='Dovid'){ const most=Math.max(0,...Ds.map(d=>+((d.end||'').match(/(\d+) new crown jewels?/)||[0,0])[1])); ok(most<=6, `Dovid: what the checkup found he knew goes in his treasury quietly, never a pile of "new crown jewels" (most in a day: ${most}; WEEK W7)`); }
  if(B.name==='Yosef'){ ok(Ds.some(d=>d.repair), 'Yosef: mixing Beis and Veis brings a repair lesson ('+Ds.map(d=>d.repair||'-').join(', ')+')');
   ok(Ds.some(d=>/Beis|Veis/.test(d.card)), 'Yosef: the grown-up\'s card names Beis or Veis');
+  { const k=Ds.findIndex((d,j)=>d.repair && /You have it/.test(d.end||'')); ok(k>=0 && Ds[k].after.at===Ds[k].at && Ds.slice(k+1).some(d=>!d.repair && /You have it/.test(d.end||'')), 'Yosef: a repair he passes sends him straight back to his lesson, and he passes it ('+Ds.map(d=>(d.repair?'fix ':'')+(/You have it/.test(d.end||'')?'P':'-')).join(' ')+')'); }
   ok(Ds.filter(d=>d.repair).every(d=>/^L:(ב|בּ)$/.test(d.repair)), 'Yosef: every repair he gets is Beis or Veis, never a skill he reads well ('+Ds.map(d=>d.repair||'-').join(', ')+')'); }
  ok(Ds.some(d=>d.day===MISSED+1) ? /welcome|back|tricky|today/i.test(Ds.find(d=>d.day===MISSED+1).guide) : true, `${B.name}: after the missed day the guide greets him (${(Ds.find(d=>d.day===MISSED+1)||{}).guide||''})`);
  ok(!errs.length, `${B.name}: no page errors ${errs.slice(0,3).join(' | ')}`);

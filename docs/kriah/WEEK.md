@@ -11,7 +11,7 @@ gold door (warm-up + lesson, a repair, or a land gate) to the end, then the grow
 |---|---|
 | Moshe, "He is just starting" | Day 1 Alef, Beis and Kometz; then Veis, Gimmel, the closed beat (day 4 missed), Daled, Hei. One slip on day 2 ("Alef was tricky" the next day); crown jewels as skills turn solid (right 3 times, on 2 days); a treasure chest on day 6. Ends at Meet Vov. |
 | Dovid, reads only Kometz | The checkup (43 cards) places him at Meet Pasach. Pasach, quiet letters, Chirik, the helper Yud, then on day 6 the Tower door gate ("The Nekudos Tower is yours!"), day 7 Segol. |
-| Yosef, mixes Beis and Veis | The checkup places him at Meet Ayin (5 of 6: not passed); day 2 and 3 "Fix it: Beis"; day 5 Ayin passed; days 6 and 7 "Fix it: Veis". The parent sees the repair named on the gold door and on the card; after 2 failed repairs, "worth checking". |
+| Yosef, mixes Beis and Veis | The checkup places him at Meet Ayin; day 1 Ayin 5 of 6 (not passed: "Tomorrow we practice this again"); day 2 "Fix it: Beis" (the gold door and the card name it), 1 of 4; day 3 "Fix it: Beis" 4 of 4, straight back to Ayin; day 5 Ayin passed; Pei, Fei. (Played also as a boy who never improves: after 2 failed repairs the card says "worth checking".) |
 
 ## Found and fixed (each with a check in play-week.js)
 
@@ -26,3 +26,4 @@ gold door (warm-up + lesson, a repair, or a land gate) to the end, then the grow
 - **FOR HEART, W7:** a placed boy gets "27 new crown jewels!" on day 2 (his checkup reads plus his first warm-up turn many skills solid at once). A jewel should feel earned; maybe one line "27 letters you know for good" instead of 27 jewels.
 - **FOR PLACE, W8:** the checkup intro still says "He looks at the sky at the top" and "every 8, he stands up"; a boy who reads everything is asked about 100 cards.
 - **FOR ROOMS-WORLD / ROOMS-STAGE, W10 (4x slower CPU, software 3D):** the courtyard from a fresh load takes 11 s (123 files, 9.3 MB; one 1-second task at 1.6 s, then 100-200 ms frames through the gate's animations); the gold door to the first lesson card takes 4.2 s (the room is up at 3.2 s), over the 3-second bar. The lesson itself is smooth (median 60 frames a second, 1 frame over 100 ms in 12 cards). A real Chromebook has a graphics chip, so its frames will be faster; the loading and the scripted waits will not.
+- **FOR LESSON-POLISH, W11 (390, Dovid day 6, the Tower door gate passed):** the end card says "Every light in your room is on!" while only 2 lights show (the land has 4), and the 3 progress diamonds are still empty at the end of a 6-of-6 gate.
