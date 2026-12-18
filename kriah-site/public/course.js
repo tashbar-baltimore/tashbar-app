@@ -17,10 +17,10 @@ const RULES = {   // the reading rules, in a boy's words (what the General says)
   quiet:    {name:'Quiet letters at the end', hint:'Quiet at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw". A Hei with a dot inside (הּ) says "h": לָהּ says "lawh".', ex:'מָה'},
   yud:      {name:'The helper Yud', hint:'Yud just helps', line:'A Yud with no nekudah after Chirik or Tzeirei is quiet. It only helps: מִי says "mee".', ex:'מִי'},
   sheva:    {name:'Sheva at the start', hint:'A tiny quick sound', line:'A Sheva at the start is a tiny quick sound: שְׁמַע says "sh\'ma".', ex:'שְׁמַע'},
-  sheva2:   {name:'The quiet Sheva', hint:'Sheva stops the beat', line:'A Sheva in the middle, after a short sound, closes the beat: מִצְוָה says "mitz-vaw". Not before the same letter: הַלְלוּ says "ha-l\'loo".', ex:'מִצְוָה'},
+  sheva2:   {name:'The quiet Sheva', hint:'Sheva stops the beat', line:'A Sheva in the middle, after a short sound, closes the beat: מִצְוָה says "mitz-vaw". Not before the same letter: הַלְלוּ says "ha-l\'loo". Not under a letter with a dot that works twice: that comes in the dot lesson.', ex:'מִצְוָה'},
   chataf:   {name:'Chataf', hint:'A quick short sound', line:'Two dots next to a nekudah: say that nekudah, very quick. אֲנִי says "a-nee".', ex:'אֲנִי'},
   endpasach:{name:'Pasach at the end', hint:'Ah before the end', line:'A Pasach under the last Ches or Ayin, after an ee, ay, o or oo sound, is said first: רוּחַ says "roo-ach".', ex:'רוּחַ'},
-  dagesh:   {name:'The dot that works twice', hint:'The dot works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw". After a Sheva it does not: מִדְבָּר says "mid-bawr". A dot in a Vav with no nekudah is a Shuruk (וּ); צִוָּה says "tziv-vaw".', ex:'אִמָּא'},
+  dagesh:   {name:'The dot that works twice', hint:'The dot works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw". After a Sheva it does not: מִדְבָּר says "mid-bawr". A Sheva under that dotted letter is said: דִּבְּרוּ says "dib-b\'roo". A dot in a Vav with no nekudah is a Shuruk (וּ); צִוָּה says "tziv-vaw".', ex:'אִמָּא'},
   katan:    {name:'Kometz Katan', hint:'Short Kometz says o', line:'In some words the Kometz is short and says "o": כָּל says "kol".', ex:'כָּל'}
 };
 const KATAN = new Set(['כָּל','חָכְמָה','קָרְבָּן','אָזְנַיִם','חָפְשִׁי','חָדְשִׁי'].map(w=>w.normalize('NFC')));   // every Kometz Katan word in the lists (= KATW in tools/item-check.js) (REVIEW)
