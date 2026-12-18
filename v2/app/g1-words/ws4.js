@@ -18,7 +18,7 @@ hook: { label: 'Bed', title: 'Eli on the <em>bed</em>', pic: '/pics/g1-reads-p1.
 warm: [['hot', 'The sun is very hot.'], ['dog', 'The dog wags its tail.']],
 teach: [{ w: 'net', label: 'short e', note: 'Short e, like the start of egg.' }, { w: 'bed', label: 'bed' }, { w: 'pen', label: 'pen' }],
 who: { kind: 'who', say: 'How do you spell "pen"? Who’s right?',
- opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'pen' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'pin' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'pan' }], right: 0,
+ opts: [{ name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'pin' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'pen' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'pan' }], right: 1,
  why: 'p · e · n. The middle sound is <b>e</b>, like egg. <b>pen</b>. (Pin has i.)', pay: 'Shmuli heard the e!', hint: 'Say pen slowly. Is it e or i?' },
 we3: 'web',
 chain: ['bed', 'red', 'rod', 'nod', 'not', 'net', 'pet'],

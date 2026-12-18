@@ -30,7 +30,7 @@ teach: [
  { label: 'ow', title: 'Watch me spell <em>snow</em>.', parts: ['s', 'n', 'ow'],
    notes: ['First sound: <b>s</b>.', 'Next sound: <b>n</b>. The s and n: a blend.', 'Then <b>ow</b>. Here o and w say long o.'], end: 's · n · ow. <b>snow</b>! At the end, long o is often ow.' }],
 who: { kind: 'who', say: 'How do you spell "coat"? Who’s right?',
- opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'cot' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'coat' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'cat' }], right: 1,
+ opts: [{ name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'coat' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'cot' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'cat' }], right: 0,
  why: 'c · oa · t. The o says its name: <b>coat</b>. (Cot has a short o.)', pay: 'Eli heard the long o!', hint: 'Does the o say its name?' },
 we3: 'soap',
 chain: ['got', 'goat', 'boat', 'coat', 'cot', 'hot', 'hop'],

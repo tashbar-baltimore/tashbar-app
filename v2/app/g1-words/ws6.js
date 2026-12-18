@@ -31,7 +31,7 @@ teach: [
  { label: 'nest', title: 'Watch me spell <em>nest</em>.', pic: '/pics/kabc-pic-nest.webp', parts: ['n', 'e', 's', 't'],
    notes: ['First sound: <b>n</b>.', 'Then the vowel: <b>e</b>, like egg.', 'Next sound: <b>s</b>.', 'Last sound: <b>t</b>. The s and t at the end: a blend too.'], end: 'n · e · s · t. <b>nest</b>! A blend can be at the end.' }],
 who: { kind: 'who', say: 'How do you spell "swim"? Who’s right?',
- opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'swim' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'sim' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'swem' }], right: 0,
+ opts: [{ name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'sim' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'swem' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'swim' }], right: 2,
  why: 's · w · i · m. Two sounds before the i: <b>sw</b>. <b>swim</b>. (Sim lost the w.)', pay: 'Shmuli heard both sounds!', hint: 'Say swim slowly. How many sounds before the i?' },
 we3: 'frog',
 chain: ['lap', 'clap', 'clip', 'slip', 'slap', 'flap', 'flat'],

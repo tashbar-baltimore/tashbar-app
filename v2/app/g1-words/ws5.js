@@ -18,7 +18,7 @@ hook: { label: 'Tub', title: 'Fun in the <em>tub</em>!', pic: '/pics/g1-ship-cov
 warm: [['bed', 'Eli jumps on his bed.'], ['ten', 'I have ten toes.']],
 teach: [{ w: 'sun', label: 'short u', note: 'Short u, like the start of umbrella.' }, { w: 'bug', label: 'bug' }, { w: 'cup', label: 'cup' }],
 who: { kind: 'who', say: 'How do you spell "mud"? Who’s right?',
- opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'mad' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'mud' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'mid' }], right: 1,
+ opts: [{ name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'mad' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'mid' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'mud' }], right: 2,
  why: 'm · u · d. The middle sound is <b>u</b>, like umbrella. <b>mud</b>. (Mad has a.)', pay: 'Eli heard the u!', hint: 'Say mud slowly. What is in the middle?' },
 we3: 'nut',
 chain: ['sun', 'bun', 'bug', 'big', 'bag', 'bat', 'but'],
