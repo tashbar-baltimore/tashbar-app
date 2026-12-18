@@ -1,0 +1,131 @@
+{
+ "batch": "GRAM-G3-H",
+ "reviewer": "3L4 (session_011PPoh7UJmFiAtz1c1pvYL2, built none of g3)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read g3-36..40 line by line. Two-right test on every pick (each choice in its blank against its time cue), every tap, sort and Who's right?; every build checked against pv.js wbuild (exact n or alt; unused tiles allowed; it.low capitalizes the first tile placed): each decoy in every slot, and every move of a time or place phrase that still reads true. Teach token indexes against PV.WTOK (Robo-Hop is two tokens). Asks counted for the 8-word line edit. G2ONLY g3-36..40 at 1366 and 390 with misses.",
+ "lessons": {
+  "grammar/g3-36": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L3 build 'The boys will wait by the shed.': 'By the shed the boys will wait.' (same tiles, true) is marked wrong: add to alt.",
+    "big step 2 'We will look in the shed.': 'In the shed we will look.' is marked wrong: add to alt (g3-37 already lists 'In the tent Hop will nap.' the same way)."
+   ],
+   "notes": [
+    "Every will pick has one right verb; plain present never sits beside a later cue (MISTAKES 61). Builds whose phrase is a direction ('to the pen', 'home') read wrong when moved: fine."
+   ]
+  },
+  "grammar/g3-37": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Together 3: in L2 'Tomorrow Eli ___ at sunrise.' the speaker who is right is Eli himself, so a boy reads Eli talking about Eli; use another cast boy there.",
+    "Builds: the decoy -s form never makes a right line; both moved-phrase builds are in alt."
+   ]
+  },
+  "grammar/g3-38": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Practice/check 3: 'Which word stays small?' (A Gift for Zeidy; Hop and the Hawk) and 'Which word needs a capital?' (The Bunny Robot is Lost; A Robot that Can Hop) can be answered by looks alone: the answer is the only word whose case differs. Show the title all small and ask which word stays small, or offer two small words.",
+    "Words 3: the TQ ask (\"The title is 'a tent in the yard.' Tap its words that need a capital.\") is 14 words; asks are 8 words or fewer. E.g. show the title in the box and ask 'Tap the title words that need a capital.'",
+    "Every title has one right way by the list on screen; is/it/that capitalized as taught."
+   ]
+  },
+  "grammar/g3-39": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "No item turns on the comma before and; every wrong line breaks a different rule. Clean."
+   ]
+  },
+  "grammar/g3-40": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every blank with no time word offers no past form; 'Robo-Hop' tokens counted as two in teach 1. Clean."
+   ]
+  }
+ },
+ "result": "Needs work: 2 builds in g3-36 have a second right order with no alt. g3-37..40 pass. Add the two alts, re-test g3-36, ask again (a narrow re-review is enough).",
+ "top3_for_builder": [
+  "g3-36: add 'By the shed the boys will wait.' and 'In the shed we will look.' to alt.",
+  "g3-38: the four 'which word stays small / needs a capital' picks are answerable by looks; make the shown title all small or the choices two small words and one big; and shorten the 14-word TQ ask.",
+  "g3-37: don't let Eli be the right speaker in an item about Eli."
+ ]
+}
