@@ -67,14 +67,14 @@ body.flat.pp-on:not(.adult) #home .halls .hall b,body.flat.pp-on:not(.adult) #ho
 body.flat.pp-on:not(.adult) #home .halls .hall img{width:min(64%,74px);height:auto;aspect-ratio:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));animation:ppFloat 4.2s ease-in-out infinite}
 @keyframes ppFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 
-/* My Learning: its card stands on the step of the middle door (Lane 3 makes it the Morning Door) */
-body.flat.pp-on:not(.adult) #home .tag[data-door="@today"]{position:absolute;z-index:3;left:calc(var(--pl) + var(--dx-2));top:calc(var(--dt-2) + var(--dh) * .52);transform:translateX(-50%)!important;width:max-content;max-width:min(92vw,440px)}
+/* My Learning: the painted middle door is the way in; its old card with a gold Start is not shown (look log B8: the one gold Start is the
+   Morning Door's, #mstep, and only while he has work). The card's button stays for the painted door's tap and for screen readers. */
+body.flat.pp-on:not(.adult) #home .tag[data-door="@today"]{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* a phone: the front is wider than the screen; he swipes along it, one door at a time */
 @media (max-width:699px){
  body.flat.pp-on:not(.adult) #home .doors{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
  body.flat.pp-on:not(.adult) #home .doors::-webkit-scrollbar{display:none}
  .pp-door{scroll-snap-align:center}
- body.flat.pp-on:not(.adult) #home .tag[data-door="@today"]{top:calc(var(--ph) + 10px);max-width:340px}
 }
 @media (prefers-reduced-motion:reduce){ .pp-leaf,.pp-gap{transition:none} body.flat.pp-on #home .halls .hall img{animation:none} .pp.invite .pp-door::after{animation:none} }

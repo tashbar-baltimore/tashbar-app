@@ -3,7 +3,7 @@
    grade", with the garden path. A K-1 boy signs in with the same gold number coins, walks to HIS castle (not the big palace), chooses a door,
    and behind the golden door finds a garden path: one big stone per real game or lesson, in skill order, the next stone glowing.
    Art from the shared library (art/, Royal Road picture order 14), named here so v2/build.js copies it:
-   /pics/world-k1-castle-1.webp /pics/world-k1-castle-2.webp /pics/world-k1-path-1.webp /pics/world-k1-path-2.webp
+   /pics/world-k1-castle-1.webp /pics/world-k1-castle-2.webp /pics/world-k1-path-1.webp /pics/world-k1-path-2.webp /pics/ycw-k-sky-1.webp
    /pics/world-k1-stone-1.webp /pics/world-k1-stone-2.webp /pics/world-k1-stone-3.webp /pics/kk-garden-open.webp
    /pics/world-r-ari-stand.webp /pics/world-r-ari-walk-1.webp /pics/world-r-ari-walk-2.webp /pics/ycb-ic-lock.webp /pics/ycw-ic-trail.webp /pics/ycw-ic-bank.webp
    /pics/ycw-ic-lessons.webp /pics/ycw-ic-trophy.webp /pics/ycw-ic-games.webp
@@ -58,6 +58,7 @@ export function k1Stones(assigned, packs, done, peek = 3) {
 export const FRONT = {pics:['world-k1-castle-1', 'world-k1-castle-2'], w:2200, h:1238,
   doors:{jar:[.153, .540, .293, .887], path:[.393, .466, .608, .835]},
   bands:{jar:[.137, .433, .309, .505], path:[.367, .352, .635, .446]},
+  orn:[.691, .433, .863, .505],   /* the red door's blank plate: a gold flower on it, so it never looks unfinished (look log N8) */
   steps:[.5, .905]};   /* where the gold Start plaque stands: on the marble steps */
 /* ---------- his grade's packs, each in its own skill order (only K has 2.0 packs today; Grade 1 joins as its games come to 2.0) ----------
    A stone's picture borrows a library icon by the stop's kind until each game has its own stone picture. */
@@ -118,12 +119,15 @@ const CSS = `
 @keyframes k1spill{50%{opacity:.55}}
 .k1 .k1-name{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none;white-space:nowrap;
  font:900 var(--k1n,30px)/1 var(--sans,system-ui,sans-serif);letter-spacing:.03em;color:#7A5200;text-shadow:0 1px 0 #FFF8DC,0 -1px 0 rgba(90,60,0,.35)}
+.k1 .k1-orn{position:absolute;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 0 #FFF8DC)}
 .k1 .k1-ic{position:absolute;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 8px 10px rgba(40,30,0,.4));animation:k1float 3.6s ease-in-out infinite}
 @keyframes k1float{50%{transform:translate(-50%,-58%)}}
 .k1 .k1-start{position:absolute;transform:translate(-50%,-50%);font-size:24px;padding:14px 42px;z-index:2}
 .k1 .k1-top{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:3}
 .k1 .k1-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;font-size:26px;padding:14px 18px}
 .k1 .k1-arrow.l{left:10px}.k1 .k1-arrow.r{right:10px}
+.k1 .k1-blur.sky{background:url(PICS/ycw-k-sky-1.webp) center bottom/cover no-repeat;filter:none;inset:0}   /* look log N9: a phone sees real sky above the path, not a blurred copy */
+.k1 .k1-walk.fade img.bg:first-child{-webkit-mask-image:linear-gradient(#0000,#000 110px);mask-image:linear-gradient(#0000,#000 110px)}
 .k1 .k1-blur{position:absolute;inset:-14px;background:url(PICS/world-k1-path-1.webp) center top/cover no-repeat;filter:blur(8px) brightness(1.04)}
 .k1 .k1-scroll{position:absolute;inset:0;overflow:auto;scrollbar-width:none}
 .k1 .k1-scroll::-webkit-scrollbar{display:none}
@@ -175,8 +179,9 @@ export function createK1(root, opts) {
   function front() {
     view = 'front'; self.RoyalSound?.ambience('k1');
     const W = innerWidth, H = innerHeight, portrait = portraitNow(), A = FRONT.w / FRONT.h;
-    const sh = portrait ? Math.min(H * .66, W * 2.6 / A) : Math.min(H * .86, W * .94 / A), sw = sh * A;
+    const sh = portrait ? Math.min(H * .84, W * 3.4 / A) : Math.min(H * .86, W * .94 / A), sw = sh * A;
     const top = portrait ? H * .9 - sh * .93 : H * .07, plaza = top + sh * .93;
+    /* look log N9: on a phone the castle fills the screen from the top bar down, so no blurred copy shows above it */
     let h = `<div class="k1-sky"></div><div class="k1-cam"><div class="k1-plaza" style="top:${plaza}px"></div><div class="k1-stage" style="width:${sw}px;height:${sh}px">`
       + `<div class="k1-castle" role="img" aria-label="The little boys' castle: a big golden door up marble steps, a green door and a red door, gold domes and flowers">`
       + FRONT.pics.map(p => `<img src="${PICS}${p}.webp" alt="">`).join('') + '</div>';
@@ -186,6 +191,8 @@ export function createK1(root, opts) {
       h += `<span class="k1-name" style="left:${bl * sw}px;top:${bt * sh}px;width:${(br - bl) * sw}px;height:${(bb - bt) * sh}px;--k1n:${Math.max(22, Math.round((bb - bt) * sh * .6))}px">${esc(d.name)}</span>`;
       h += `<img class="k1-ic" src="${PICS}${d.ic}.webp" alt="" style="left:${(l + r) / 2 * sw}px;top:${(t + (b - t) * .4) * sh}px;width:${icW}px">`;
     });
+    { const [ol, ot, or, ob] = FRONT.orn, oh = (ob - ot) * sh * .78;
+      h += `<span class="k1-orn" aria-hidden="true" style="left:${(ol + or) / 2 * sw}px;top:${(ot + ob) / 2 * sh}px;height:${oh}px"><svg viewBox="0 0 120 40" height="100%"><g fill="#C9961E" stroke="#8A6200" stroke-width="1.2"><path d="M8 20c14-12 26-12 36 0-10 12-22 12-36 0z"/><path d="M112 20c-14-12-26-12-36 0 10 12 22 12 36 0z"/>${[0,72,144,216,288].map(a => `<ellipse cx="60" cy="11" rx="6" ry="9" transform="rotate(${a} 60 20)"/>`).join('')}</g><circle cx="60" cy="20" r="5.5" fill="#FFE9A8" stroke="#8A6200" stroke-width="1.2"/></svg></span>`; }
     if (st.hasWork) h += `<button type="button" class="gold k1-start" data-door="path" style="left:${FRONT.steps[0] * sw}px;top:${FRONT.steps[1] * sh}px">Start</button>`;
     h += '</div></div>' + topBar(false);
     if (portrait) h += '<button type="button" class="quiet k1-arrow l" data-k1="prev" aria-label="Door to the left">&lsaquo;</button><button type="button" class="quiet k1-arrow r" data-k1="next" aria-label="Door to the right">&rsaquo;</button>';
@@ -214,10 +221,11 @@ export function createK1(root, opts) {
   function path() {
     view = 'path'; self.RoyalSound?.ambience('k1');
     const W = innerWidth, H = innerHeight, portrait = portraitNow(), A = PATH.w / PATH.h;
-    const pw = portrait ? Math.max(W, Math.min(H * A, W * 1.12)) : Math.max(H * A, Math.min(W, 820)), ph = pw / A, n = st.stones.length, N = PATH.spots.length;
+    const pw = portrait ? Math.max(W, Math.min(H * A, W * 1.12)) : Math.min(H * A, W), ph = pw / A, n = st.stones.length, N = PATH.spots.length;
+    /* look log N10: on a Chromebook the whole path fits the screen's height, so no stone is cut by the top edge */
     const ni = st.stones.findIndex(s => s.state === 'next');
     const from = n <= N ? 0 : Math.max(0, Math.min(n - N, (ni >= 0 ? ni : n - 1) - 2)), shown = st.stones.slice(from, from + N);
-    let h = `<div class="k1-blur"></div><div class="k1-scroll"><div class="k1-walk" style="width:${pw}px;height:${ph}px;--k1a:${Math.round(pw * .085)}px;${pw > W ? `margin-left:${(W - pw) / 2}px;` : ''}${ph < H ? `margin-top:${H - ph}px` : ''}">`
+    let h = `<div class="k1-blur${portrait && ph < H ? ' sky' : ''}"></div><div class="k1-scroll"><div class="k1-walk${portrait && ph < H ? ' fade' : ''}" style="width:${pw}px;height:${ph}px;--k1a:${Math.round(pw * .085)}px;${pw > W ? `margin-left:${(W - pw) / 2}px;` : ''}${ph < H ? `margin-top:${H - ph}px` : ''}">`
       + PATH.pics.map((p, i) => `<img class="bg" src="${PICS}${p}.webp" alt="" style="top:${i * ph / 2}px;height:${ph / 2}px">`).join('');
     const at = [];
     shown.forEach((s, k) => {
@@ -260,6 +268,7 @@ export function createK1(root, opts) {
     }
   });
   on(el, 'keydown', e => { if (view === 'front' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const i = DOORS.findIndex(d => d.id === focus), j = Math.max(0, Math.min(DOORS.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1))); focus = DOORS[j].id; const t = el.querySelector(`.k1-door[data-door=${focus}]`); if (t) t.focus(); } });
+  on(window, 'keydown', e => { if (e.key !== 'ArrowUp' || view !== 'front' || !el.isConnected || document.querySelector('.k1-game')) return; const t = el.querySelector(`.k1-door[data-door=${focus}]`); if (t) { e.preventDefault(); t.click(); } });   /* look log N11: arrow-up goes through the door he is at, as on the palace */
   let rt = null; on(window, 'resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (view === 'front') front(); else if (view === 'path') path(); }, 150); });
 
   return {

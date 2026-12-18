@@ -165,7 +165,7 @@ body.flat #home .wingtag{position:static}
  background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 8px 20px rgba(0,0,0,.25)}
 .room3d .rarrow:hover{background:rgba(255,226,150,.32)} .room3d .rarrow.l{left:18px} .room3d .rarrow.r{right:18px}
 .room3d .rlist{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:640px){ .room3d .rhead{top:60px} .room3d .rtitle{font-size:28px} .room3d .rname b{font-size:26px} .room3d .rarrow{top:auto;bottom:22px;width:46px;height:46px} }
+@media (max-width:640px){ .room3d .rhead{top:60px} .room3d .rhead::before{content:'';position:absolute;left:50%;top:-14px;width:min(94vw,420px);height:calc(100% + 26px);transform:translateX(-50%);border-radius:999px;background:radial-gradient(closest-side,rgba(28,14,2,.55),rgba(28,14,2,0))} .room3d .rtitle{font-size:28px;filter:drop-shadow(0 0 1.5px rgba(40,18,0,.95)) drop-shadow(0 2px 2px rgba(40,20,0,.8)) drop-shadow(0 0 14px rgba(0,0,0,.45))} .room3d .rname b{font-size:26px} .room3d .rarrow{top:auto;bottom:22px;width:46px;height:46px} }
 /* ---- no 3D, and phones ---- */
 body.flat #world{display:none}
 body.flat .tag{position:static;transform:none!important}
@@ -231,6 +231,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .tpick{max-height:230px;overflow-y:auto;padding:4px 2px}
 .trow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;margin:0 0 10px;border-radius:16px;
  background:linear-gradient(180deg,#FFFFFF,#FFFAEE);box-shadow:0 4px 12px rgba(80,50,10,.10),inset 0 0 0 1.5px rgba(201,160,74,.45),inset 4px 0 0 #D9AE52}
+.trow > img{width:40px;height:40px;flex:0 0 40px;object-fit:contain}   /* look log N12: a small picture on each of the teacher's own lessons and worksheets */
 .trow b{flex:1 1 200px}
 .trow small{color:var(--soft);font-weight:700}
 .trow.alert{box-shadow:0 4px 12px rgba(80,50,10,.10),inset 0 0 0 1.5px rgba(201,160,74,.45),inset 4px 0 0 #D9643A}
@@ -1376,7 +1377,7 @@ function go(id) {
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 document.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest('[data-door]'); if (t && road) road.focus(t.dataset.door); });
 document.addEventListener('keydown', e => { if ($('#home').hidden || document.querySelector('.page') || !road || busy) return;
- if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const id = road.step(e.key === 'ArrowRight' ? 1 : -1); const b = document.querySelector(`[data-door="${id}"] [data-go]`); if (b) b.focus({preventScroll:true}); }
+ if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const id = road.step(e.key === 'ArrowRight' ? 1 : -1); const b = (id === '@today' && !$('#mstep').hidden) ? ($('#mstep').style.visibility = '', $('#mstep [data-go]')) : document.querySelector(`[data-door="${id}"] [data-go]`); if (b) b.focus({preventScroll:true}); }   /* N6: with work today the Morning Door's Start takes the focus */
  if (e.key === 'ArrowUp' && road.mode === 'ready') { e.preventDefault(); const t = document.activeElement && document.activeElement.closest('[data-door]'); go(t ? t.dataset.door : '@today'); } });
 
 /* ---------- the pages behind the doors ---------- */
@@ -1424,6 +1425,7 @@ async function openRoom(h, p) {
  back.addEventListener('click', up);
  p.querySelector('.home').addEventListener('click', () => { closePage(); if (k1) { if (road) road.stop(); return; } if (road) (road.back || road.arrive)(); });   /* Lane 4: from My Jar back to his castle */ p.querySelector('.home').focus({preventScroll:true}); wireFind(p);
  show();
+ if (!T3) { p.classList.add('noring'); return; }   /* look log N1: no 3D, no ring (and no console error) */
  try { const {createRing} = await import('./royal/ring.js'); if (!p.isConnected) return;
   ring3 = createRing(T3, p.querySelector('.rcv'), {bg: h.head, items: items(), start: tIx, open, lost: () => p.classList.add('noring'),
    front: i => { const r = cur().rooms[i]; name.textContent = r ? r[0] : ''; note.textContent = status(i); note.classList.remove('pop'); }});

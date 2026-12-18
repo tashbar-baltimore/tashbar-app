@@ -37,6 +37,10 @@ Kept as they are by the HoS (not problems): the "Coming to 2.0" room tiles, the 
 ## After each merge
 (newest first: date, `claude/royal-road` commit, what changed, new problems with their owner, problems closed)
 
+### 2026-12-18 ~14:30 UTC, takeover fixes (branch `claude/cool-knuth-roospq`, merged with Lane 2's order 13)
+- Closed (seen at both sizes, no page errors): B8, N5, B13, N6, N7, N3, N1, N8, N9, N10, N11, N12. Details in the prompt's HANDOFF ("Open look-log items").
+- Still open: B1 (measure again), B4 (left as is), B5 (look again), N2 (small; looked fine at the doors).
+
 ### 2026-12-18 ~09:05 UTC, staff Give Work (no new merge; `claude/royal-road` still at the 08:00 commit)
 - Staff 7777, Give Work in Headquarters, at both sizes (without 3D, where the buttons can be driven): pick a class, two lessons, then "Does he have to do it?" with **Core: he has to do it** / **Add-on: he can do it** for each lesson, Core already chosen for math and reading. Give work shows "Core: Gave 2 lessons to 4 boys, due Friday, Dec 18." with Take it back. One gold button (Give work). No money shown. No page errors.
 - **N12 (small, older than today's work):** under "My own lessons and worksheets", each card shows its picture about 320 px tall on a Chromebook, half the panel, so a teacher scrolls far for each lesson. A small picture would do. Owner: whoever owns Give Work (Lane 1 staff wing, with Lane 3).
