@@ -97,5 +97,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can say what comes <em>after</em> and <em>before</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The bell path', home: 'Count from 11 to 20 out loud.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-next', skill: 'I can say the number after and before.', builds: 'Level K, Lesson 1: numbers 11 to 20', grower: { label: 'Stones', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-next', skill: 'I can say the number after and before.', builds: 'Level K, Lesson 1: numbers 11 to 20', grower: { label: 'Stones', slots: 40 }, hear: true, screens: S }); });
 })();

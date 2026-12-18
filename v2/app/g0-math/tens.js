@@ -84,5 +84,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can count by <em>tens</em> to 100!', pic: PIC.end, alt: PIC.endAlt, title: 'Abba\'s bakery', home: 'Clap and count by tens to 100.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-tens', skill: 'I can count by tens to 100.', builds: 'Level K, Lesson 8: ten friends', grower: { label: 'Rolls', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-tens', skill: 'I can count by tens to 100.', builds: 'Level K, Lesson 8: ten friends', grower: { label: 'Rolls', slots: 40 }, hear: true, screens: S }); });
 })();

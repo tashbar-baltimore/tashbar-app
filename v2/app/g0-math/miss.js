@@ -95,5 +95,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can find the <em>missing</em> number!', pic: PIC.end, alt: PIC.endAlt, title: 'Splash!', home: 'Say 14, 15, 16. Which one did you skip?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-miss', skill: 'I can find the missing number.', builds: 'Level K, Lesson 2: after and before', grower: { label: 'Cards', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-miss', skill: 'I can find the missing number.', builds: 'Level K, Lesson 2: after and before', grower: { label: 'Cards', slots: 40 }, hear: true, screens: S }); });
 })();

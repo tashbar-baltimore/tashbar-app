@@ -9,7 +9,11 @@ Seat: **K1M** on `docs/v2-all/program/LANES.md` (claim branch `claude/claim-v2-k
 ## HANDOFF (keep current; newest first)
 - **2026-12-18 (session_01RHWB49rnVv6aGdBmyKUErh):** claimed; inventory (section 1) and the ladders (section 2) written. Took over seat 2L0 (K-1 math lessons, quiet since 12-17 05:24) for Level K Math, since the K Math ladder is this job.
 - **2026-12-18 later:** K-M1 built: `g0-math/look5` (+ K Numbers Peek as its game half; `half.js` `page` and the K Numbers kit's hand-back, CHANGES line). Played to Done at 1366 (3 stars) and 390 with misses (2 stars), 0 fails; mistakes.js 0; screens looked at (point box and dot cards fixed). Review asked: LANES row K1M-A.
-- **Exact next step (was):** build rung **K-M1** (section 2.1): the first Level K Math lesson on the engine, `v2/app/g0-math/look5.js` (how many? see 1-5 at a glance) with K Numbers Unit 1 as its game half, every line spoken; then K-M2 to K-M8 (numbers to 10), one at a time, each reviewed. Then the ladder file `v2/app/k1/ladder.js` that the castle path reads (section 3).
+- **2026-12-18 later 2:** K-M2 built (`g0-math/say10`, game half K Numbers Count and jump). Stage: `hear: true` (speaker on word choices) on in all 15 Level K lessons; all replayed 0 fails at 1366 and 390. `/k1/` review page and `v2/app/k1/ladder.js` (the castle path's data), on /all/; card `pieces/k1-move.md`. K1M-A now asks review of look5 + say10.
+- **2026-12-18 later 3:** K1M-A PASSED (3G, `docs/v2-gallery/reviews/k1m-a-3g.json`); its notes done in look5. K-M3 built (`g0-math/count10`, game half K Numbers Give me); the put items no longer show '0 + n' (adding not taught yet). 0 fails at 1366 and 390; mistakes.js 0. K1M-B (say10 + hear buttons) in the queue.
+- **Exact next step:** K-M4 (`g0-math/num05`, read and write 0 to 5; game half K Numbers `match4.html`), K-M5 (`num610`, `beads.html`), K-M6 (`order10`, `race6.html`), K-M7 (`more10`, `more7.html`), K-M8 (`parts5`, `shake8.html`); queue K-M3..K-M8 as K1M-C after K1M-B passes. Then the Shapes lessons (K-S), then K English (K-R) in `v2/app/k-read/`.
+- **Exact next step (older 2):** K-M3 (`g0-math/count10`, count things to 10, one touch each; game half K Numbers Unit 3), then K-M4..K-M8; queue them as K1M-B only after K1M-A passes (MISTAKES 18).
+- **Exact next step (older):** build rung **K-M1** (section 2.1): the first Level K Math lesson on the engine, `v2/app/g0-math/look5.js` (how many? see 1-5 at a glance) with K Numbers Unit 1 as its game half, every line spoken; then K-M2 to K-M8 (numbers to 10), one at a time, each reviewed. Then the ladder file `v2/app/k1/ladder.js` that the castle path reads (section 3).
 - **What waits on what:**
   - The castle path code (`v2/app/royal/k1.js`) is on `claude/royal-road` / `claude/royal-lane4-k1`, **not yet in `claude/v2-all`**: wiring the stones (section 3) waits on the Royal Road builder bringing it in (BUILDER-PROMPT step 1). Until then the ladder file is built and tested on its own; the k1.js change is one function (`k1Packs`) written in section 3.
   - Kriyah stones wait on Prompt E's plan (`docs/kriah/INTO-2.0.md`) for the Kriyah Kingdom address of "his lesson for today".
@@ -156,9 +160,9 @@ Decided (2026-12-18, K1M) and why:
 ### 2.1 Math, Kindergarten (K-M)
 | Rung | Skill ("I can ...") | Lesson (first half) | Game level (second half) | Status |
 |---|---|---|---|---|
-| K-M1 | see how many, 1 to 5, at a glance | g0-math/look5 | k-numbers U1: Peek (`peek.html`) | built, review asked (K1M-A) |
-| K-M2 | count out loud to 10, starting anywhere | g0-math/say10 | k-numbers U2 Counting out loud | to build; game live |
-| K-M3 | count things, one touch each, to 10 | g0-math/count10 | k-numbers U3 Counting things | to build; game live |
+| K-M1 | see how many, 1 to 5, at a glance | g0-math/look5 | k-numbers U1: Peek (`peek.html`) | built, PASSED (K1M-A) |
+| K-M2 | count to 10 from any number, and back | g0-math/say10 | k-numbers U2: Count and jump (`jump.html`) | built, review asked (K1M-A) |
+| K-M3 | count things, one touch each, to 10 | g0-math/count10 | k-numbers U3: Give me (`giveme.html`) | built (review with K1M-C) |
 | K-M4 | read and write 0 to 5 | g0-math/num05 | k-numbers U4 Numbers 0 to 5 | to build; game live |
 | K-M5 | read and write 6 to 10 | g0-math/num610 | k-numbers U5 Numbers 6 to 10 | to build; game live |
 | K-M6 | what comes next, to 10 | g0-math/order10 | k-numbers U6 The path game | to build; game live |

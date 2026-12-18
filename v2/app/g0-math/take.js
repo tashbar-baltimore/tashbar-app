@@ -83,5 +83,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The snowman\'s nose', home: 'Hold up 6 fingers. Put 2 down. How many?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-take', skill: 'I can take away.', builds: 'Level K, Lesson 5: put together', grower: { label: 'Plums', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-take', skill: 'I can take away.', builds: 'Level K, Lesson 5: put together', grower: { label: 'Plums', slots: 40 }, hear: true, screens: S }); });
 })();

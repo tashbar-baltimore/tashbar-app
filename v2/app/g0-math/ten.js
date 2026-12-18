@@ -88,5 +88,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I know the <em>ten friends</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Ten stories', home: 'Show 10 fingers. Fold 3. How many are up?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-ten', skill: 'I can find the number that makes 10.', builds: 'Level K, Lesson 7: two parts', grower: { label: 'Stories', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-ten', skill: 'I can find the number that makes 10.', builds: 'Level K, Lesson 7: two parts', grower: { label: 'Stories', slots: 40 }, hear: true, screens: S }); });
 })();
