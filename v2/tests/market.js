@@ -71,7 +71,7 @@ module.exports = async function (browser) {
         if (!all && seen >= 3) break;
         const st = await pg.evaluate(() => window.__market.state());
         if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)) wide++;
-        if (seen < 2) await shot('errand-' + st.cur.e.kind);
+        if (seen < 2) { await pg.waitForTimeout(600); await shot('errand-' + st.cur.e.kind); }
         const miss = missed < misses && seen % 3 === 1;
         await act(pg, st.cur.e, miss);
         if (miss) {

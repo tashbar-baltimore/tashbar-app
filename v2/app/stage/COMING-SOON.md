@@ -24,44 +24,10 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-math/gcf7 | MATH.NUM.L07.02 |
 | g7-math/dec8 | MATH.NUM.L08.04 |
 
-## The Case Files (seat 3G2): 24
+## The Switch Yard (seat 3G): 96
 
 | Lesson | Skill code |
 |---|---|
-| grammar/g2-13 | MECH.L02.01 |
-| grammar/g2-32 | MECH.L02.02 |
-| grammar/g2-33 | MECH.L02.03 |
-| grammar/g3-14 | MECH.L03.03 |
-| grammar/g3-17 | MECH.L03.04 |
-| grammar/g3-20 | MECH.L03.05 |
-| grammar/g3-24 | MECH.L03.06 |
-| grammar/g3-28 | MECH.L03.07 |
-| grammar/g3-3 | MECH.L03.01 |
-| grammar/g3-31 | MECH.L03.08 |
-| grammar/g3-35 | MECH.L03.09 |
-| grammar/g3-38 | MECH.L03.10 |
-| grammar/g3-6 | MECH.L03.02 |
-| grammar/g3-63 | MECH.L03.15 |
-| grammar/g4-11 | MECH.L04.01 |
-| grammar/g4-36 | MECH.L04.02 |
-| grammar/g4-37 | MECH.L04.03 |
-| grammar/g4-38 | MECH.L04.04 |
-| grammar/g4-39 | MECH.L04.05 |
-| grammar/g4-40 | MECH.L04.06 |
-| grammar/g5-14 | MECH.L05.03 |
-| grammar/g5-5 | MECH.L05.01 |
-| grammar/g5-8 | MECH.L05.02 |
-| grammar/g6-35 | MECH.L06.01 |
-
-## The Switch Yard (seat 3G): 101
-
-| Lesson | Skill code |
-|---|---|
-| grammar/g2-21 | GRAM.L02.20 |
-| grammar/g2-22 | GRAM.L02.21 |
-| grammar/g2-23 | GRAM.L02.22 |
-| grammar/g2-24 | GRAM.L02.23 |
-| grammar/g2-25 | GRAM.L02.24 |
 | grammar/g2-27 | GRAM.L02.26 |
 | grammar/g2-28 | GRAM.L02.27 |
 | grammar/g2-29 | GRAM.L02.28 |
@@ -158,3 +124,18 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g6-7 | GRAM.L06.07 |
 | grammar/g6-8 | GRAM.L06.08 |
 | grammar/g6-9 | GRAM.L06.09 |
+
+## The Case Files (seat 3G2): 10
+
+| Lesson | Skill code |
+|---|---|
+| grammar/g4-11 | MECH.L04.01 |
+| grammar/g4-36 | MECH.L04.02 |
+| grammar/g4-37 | MECH.L04.03 |
+| grammar/g4-38 | MECH.L04.04 |
+| grammar/g4-39 | MECH.L04.05 |
+| grammar/g4-40 | MECH.L04.06 |
+| grammar/g5-14 | MECH.L05.03 |
+| grammar/g5-5 | MECH.L05.01 |
+| grammar/g5-8 | MECH.L05.02 |
+| grammar/g6-35 | MECH.L06.01 |
