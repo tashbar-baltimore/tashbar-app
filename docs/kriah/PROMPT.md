@@ -28,6 +28,12 @@ Take the first row with no name, write your session and time in it, fix it, and 
    room and the courtyard at 390 and 1366.
 5. **Icons stay still (HOS-1218-5).** No looping grow-and-shrink or in-and-out. An icon moves once, when something changes (a new
    light, a new jewel), then rests.
+   **His model (HoS 2026-12-18):** "I like the floating icon type symbol things that we have in the rooms of Royal Road ... very clean
+   and very fun to use. They float and they're not buttons ... wherever we can put them." That is 2.0's room ring
+   (`v2/app/royal/ring.js` on `claude/v2-all`, rule 19 in `docs/v2-all/RULES.md`): picture icons that float on a slow ring, the
+   front one a little bigger with its name under it, tap or swipe. Wherever a boy picks where to go or what to open (the courtyard's
+   places, a room's choices, the Warm-up Garden's games, the Library's shelf), use floating icons like those, with a gentle float and
+   no pulse. Answers inside a lesson and the grown-up's Right / Not yet stay buttons.
 6. **The grown-up taps once per step (HOS-1218-6).** Today "Meet" asks for 3 taps on the lights ("say it 3 times"), then Next; a
    look-alikes card adds a Next; "Watch me" and "Together" each add a Next. The method behind them (he says each new letter 3 times;
    the grown-up shows, then they read together) stays: it is how a sound is learned. The taps go:
