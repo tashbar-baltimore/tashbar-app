@@ -114,7 +114,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   maybe number the shelf in the course's opening order. Next: pictures beside the early books' words when KRIAH-WORDS-1 comes.
 
 ### Warm-up Garden (PRACTICE)
-- Done: every Garden game reads the one record. Waits on: hear-it-tap-it needs the rebbe's recordings.
+- Done: every Garden game reads the one record; HOS-1218-15 a miss costs a step, quietly (race: same one again after 0.8 s; Catch: one back; Build: last piece off; Which picture?: comes back at the end; tests/play-miss.js). Waits on: hear-it-tap-it needs the rebbe's recordings.
 
 ### HEART (heart.js)
 - Done: wins, welcome back, calm, chest, shield, his shelf in My palace, land-won line.
