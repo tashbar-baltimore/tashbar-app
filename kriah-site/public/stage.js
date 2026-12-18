@@ -80,6 +80,13 @@ const Stage = {
     if(!bigEl||still()) return; const g=ghost(bigEl); g.classList.add('away');
     g.animate([{transform:'translateY(0) scale(1)',opacity:.9},{transform:'translateY(-60vh) scale(.6)',opacity:0}],{duration:1100,easing:'ease-in'}).onfinish=()=>g.remove();
   },
+  /* a miss in a game (HoS 2026-12-18: "it can't be funner to mess up"): it greys where it stands for under a second, no flight, no sparks;
+     the right answer is the show. Lessons keep wrong() above (gentle). */
+  miss(bigEl){
+    if(!bigEl) return; bigEl.classList.add('kkmiss'); setTimeout(()=>bigEl.classList.remove('kkmiss'), 800);
+  },
+  /* a miss costs him one from the chest (Catch); the number just changes, quietly */
+  lose(){ mount(); if(count>0) count--; chestN.textContent=count; },
   /* every 8: up and move, 12 seconds, then back to the kingdom (the grown-up can skip) */
   breakTime(n, done){
     const [what, how] = MOVES[(n-1)%MOVES.length], o=document.createElement('div'); let left=12, t;
@@ -134,7 +141,7 @@ const Stage = {
       an.onfinish=()=>{ if(o.dataset.w&&!o.dataset.done) lost++; o.remove(); };
       o.onclick=()=>{ if(o.dataset.done) return; o.dataset.done='1'; const m=rectMid(o);
         if(o.dataset.w){ hit++; Stage.right(o, true); snd('sfx-coin-1'); an.cancel(); o.remove(); }
-        else { miss++; snd('sfx-pop-1'); an.pause(); o.classList.add('nope'); o.innerHTML=`${esc(other)}<small>not ${esc(want)}</small>`; setTimeout(()=>o.remove(), 900); sparks(m.x,m.y,4,['#b8c4d6']); } };
+        else { miss++; if(hit>0){ hit--; Stage.lose(); } an.pause(); o.classList.add('nope'); o.innerHTML=`${esc(other)}<small>not ${esc(want)}</small>`; setTimeout(()=>o.remove(), 900); } };   // a wrong tap gives one back, quietly (HoS 2026-12-18)
       spawnT=setTimeout(drop, Math.max(550, 1100-(secs-left)*12));
     };
     const stop=()=>{ alive=false; clearTimeout(spawnT); clearInterval(tick); };
