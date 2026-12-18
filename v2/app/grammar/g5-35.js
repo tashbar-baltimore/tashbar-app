@@ -68,7 +68,7 @@ GRU({
     P(FIT, S('The ranger found Tzvi Hirsch and ___.'), ['me', 'I', 'mine'], 0, 'Take Tzvi Hirsch out: found <b>me</b>.'),
     P(RIGHTW, '', ['Dovid and I watched the screen.', 'Me and Dovid watched the screen.', 'Dovid and me watched the screen.'], 0, 'Take Dovid out: <b>I</b> watched.'),
     P(RIGHTW, '', ['Scout ran to Avrumi and me.', 'Scout ran to Avrumi and I.', 'Scout ran to I and Avrumi.'], 0, 'Take Avrumi out: ran to <b>me</b>.'),
-    P(WRONG, '', ['Him and Yehuda made a fire.', 'He and Yehuda made a fire.', 'Yehuda and he made a fire.'], 0, 'Take Yehuda out: <b>He</b> made a fire.'),
+    P(WRONG, '', ['Him and Yehuda made a fire.', 'Yehuda and he made a fire.', 'He made a fire.'], 0, 'Take Yehuda out: <b>He</b> made a fire.'),
     P(FIT, S('Abba drove Binyamin and ___ home.'), ['him', 'he', 'his'], 0, 'Take Binyamin out: drove <b>him</b>.')
   ],
   L3: [

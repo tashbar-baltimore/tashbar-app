@@ -88,7 +88,7 @@ GRU({
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>Dovid said, “We can go home”.</b>',
     opts: ['The period goes inside the marks.', 'Home needs a capital letter.', 'Nothing. It is right.'], right: 0,
     why: 'The period goes inside: <b>Dovid said, “We can go home.”</b>', pay: 'Inside!',
-    fix: B('Dovid said that they could go home.', NOQ, 'Not his exact words: no marks.', [], { show: S('Dovid said, “We can go home.”') }) },
+    fix: P('Fix it. Which one is written right?', '', ['Dovid said, “We can go home.”', 'Dovid said, “We can go home”.', 'Dovid said “We can go home.”'], 0, 'A comma before the marks, the period inside: <b>Dovid said, “We can go home.”</b>') },
   mixed: [
     P('Which word fits?', S('The ranger thanked Dovid and ___.'), ['me', 'I', 'myself'], 0, 'Take Dovid out: thanked <b>me</b>.'),
     P('Which plural is spelled right?', S('We saw three ___ in the woods.'), ['foxes', 'foxs', 'foxies'], 0, 'Fox ends in x: <b>foxes</b>.'),
