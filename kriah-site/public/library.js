@@ -85,6 +85,15 @@ const BOOKS = [
   ['שָׁם שָׁר רָן','shawm shawr rawn','there, he sings, sings with joy'],
   ['בָּשָׂר מָשָׁל דָּר','baw-sawr maw-shawl dawr','meat, a mashal, lives'],
   ['חָתָן שָׁפָן תָּם','chaw-sawn shaw-fawn tawm','a chosson, a rock badger, whole and simple']]},
+ /* MORE-READING (2026-12-18): little books where the shelf was empty: lesson 12 (Kometz, Alef to Yud), Pasach (36) and Chirik (39).
+    Only words from the checked lists; each sentence is a noun and a word that fits it (a man's word with a man's word). */
+ {id:'moves', name:'A fish moves', cover:'זָז', lines:[
+  ['דָּג זָז','dawg zawz','A fish moves.'],
+  ['אָח זָז','awch zawz','A brother moves.'],
+  ['אָב זָז','awv zawz','A father moves.'],
+  ['אָב אָח','awv awch','a father, a brother'],
+  ['דָּג גָּג','dawg gawg','a fish, a roof'],
+  ['וָו יָד','vawv yawd','a hook, a hand']]},
  {id:'short', name:'Short words', cover:'דָּג', lines:[
   ['גַּן דָּג יָד','gan dawg yawd','garden, fish, hand'],
   ['נֵר עֵץ כַּף','nayr aytz kaf','candle, tree, spoon'],
@@ -101,6 +110,24 @@ const BOOKS = [
   ['שָׁם מָן עֵד','shawm mawn ayd','there, manna, witness'],
   ['שֵׁן אַף גַּב','shayn af gav','tooth, nose, back'],
   ['גַּל רַב חֵן','gal rav chayn','wave, rabbi, grace']]},
+ {id:'smallgan', name:'A small garden', cover:'שַׁעַר', lines:[
+  ['גַּן קָטָן','gan kaw-tawn','A small garden.'],
+  ['שַׁעַר רָחָב','sha-ar raw-chawv','A wide gate.'],
+  ['נַעַר חָכָם','na-ar chaw-chawm','A wise boy.'],
+  ['גָּמָל חָזָק','gaw-mawl chaw-zawk','A strong camel.'],
+  ['סַל חָדָשׁ','sal chaw-dawsh','A new basket.'],
+  ['נָהָר רָחָב','naw-hawr raw-chawv','A wide river.'],
+  ['נַעַר רָעָב','na-ar raw-awv','A hungry boy.'],
+  ['יָם קַר','yawm kar','A cold sea.']]},
+ {id:'city', name:'A pretty city', cover:'עִיר', lines:[
+  ['עִיר יָפָה','eer yaw-faw','A pretty city.'],
+  ['אִישׁ חָכָם','eesh chaw-chawm','A wise man.'],
+  ['פִּיל חָזָק','peel chaw-zawk','A strong elephant.'],
+  ['שִׁיר חָדָשׁ','sheer chaw-dawsh','A new song.'],
+  ['בַּיִת לָבָן','ba-yis law-vawn','A white house.'],
+  ['דִּירָה יָפָה','dee-raw yaw-faw','A pretty apartment.'],
+  ['דָּוִד שָׁר','daw-vid shawr','Dovid sings.'],
+  ['אִישׁ בָּא','eesh baw','A man came.']]},
  {id:'two', name:'Two beats', cover:'סֵפֶר', lines:[
   ['דָּבָר זָהָב לָבָן','daw-vawr zaw-hawv law-vawn','thing, gold, white'],
   ['חָלָב גָּמָל נָהָר','chaw-lawv gaw-mawl naw-hawr','milk, camel, river'],
