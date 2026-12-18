@@ -17,7 +17,7 @@
 
 ## Exact next step
 1. Merge into `claude/royal-road`: MERGED 2026-12-18 (whole morning re-filmed on the combined branch, no page errors).
-2. The teacher's side in Headquarters' Give Work: a "Core: he has to do it" / "Add-on: he can do it" choice per piece (core by default for writing, math, reading), sent as `need` on `libApply` (the 1.0 plan). Coordinate with Lane 1 (staff wing) before touching `TOOLS.give`.
+2. DONE 2026-12-18: Give Work asks "Does he have to do it?" for each piece (Core: he has to do it / Add-on: he can do it; core by default for Reading, Writing, Math) and sends `need` on `libApply`, one call per kind (the 1.0 server ignores it until the 1.0 change). Looked at it as 7777 at both sizes; no page errors.
 3. Lane 5: hook `RoyalSound` into `openGarden` (a piece done, all core done) and `morningDoor`.
 4. A look page for Lane 3 (before and after, both sizes).
 

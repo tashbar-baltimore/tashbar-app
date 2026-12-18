@@ -557,7 +557,9 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
  const load = async () => { [C, cat, mine, sheets] = await Promise.all([api('crClasses'), api('crCatalog'), api('crLessons'), api('ycSheets')]); sheets = (sheets || []).filter(s => s.mine); };
  try { await load(); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const boyName = {}; (C.boys || []).forEach(b => { boyName[b.id] = b.name; });
- const pick = {cls:null, out:new Set(), items:[], due:ymd(new Date())}; let done = null, view = 'give', edit = null;
+ const pick = {cls:null, out:new Set(), items:[], due:ymd(new Date()), need:{}};
+ /* Lane 3 (HoS 2026-12-18): each piece is "Core: he has to do it" (a golden halo in his My Learning) or "Add-on: he can do it"; core by default for writing, math and reading. Sent as `need` (docs/world-home/patch-1.0-core-addon.md). */
+ const needOf = id => pick.need[id] || (/^(READ|LANG|WRIT|MATH)\./.test(id) ? 'core' : 'addon'); let done = null, view = 'give', edit = null;
  const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
  { const cs = C.classes || [], last = LS('tl2-gcls'); if (cs.length === 1) pick.cls = cs[0].id; else if (cs.some(c => c.id === last)) pick.cls = last; }   /* his class is already picked: one class, or the one he used last */
  if (pre && pre.cls) { const c0 = (C.classes || []).find(c => c.id === pre.cls); if (c0) { pick.cls = c0.id; if (pre.only) c0.sids.forEach(x => { if (x !== pre.only) pick.out.add(x); }); } }
@@ -577,6 +579,7 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
    <input type="search" id="gq" placeholder="Find a lesson or worksheet" aria-label="Find a lesson or worksheet" value="${esc(t.querySelector('#gq')?.value || '')}">
    ${recent.length ? `<p class="tlead" style="margin:8px 0 2px">Given lately</p><div class="tchips">${recent.map(id => `<button type="button" data-it="${esc(id)}">${subjIc(id)}${esc(shortName(nameOf(id)))}</button>`).join('')}</div>` : ''}
    <div class="tpick tchips">${found.map(l => `<button type="button" data-it="${esc(l.id)}">${subjIc(l.id)}${l.mark === '&#9733; ' ? l.mark : ''}${esc(shortName(l.name))}</button>`).join('') || '<span class="tnone">Nothing by that name.</span>'}</div>
+   ${pick.items.length ? `<p class="tlead" style="margin:12px 0 4px">Does he have to do it?</p>${pick.items.map(id => `<div class="tchips" style="margin:4px 0"><span class="tnone" style="min-width:150px">${esc(shortName(nameOf(id)))}</span><button type="button" data-needid="${esc(id)}" data-need="core" aria-pressed="${needOf(id) === 'core'}">Core: he has to do it</button><button type="button" data-needid="${esc(id)}" data-need="addon" aria-pressed="${needOf(id) === 'addon'}">Add-on: he can do it</button></div>`).join('')}` : ''}
    <h3>3. When is it due?</h3><div class="tchips">${dayChip('Today', ymd(today))}${dayChip('Tomorrow', ymd(tom))}${dayChip('Friday', ymd(fri))}<input type="date" id="gdate" aria-label="Another day" value="${pick.due}" min="${ymd(today)}" style="border:0;border-radius:999px;padding:8px 14px;font:700 15px var(--sans);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.7)"></div>
    <div class="tgo"><button type="button" class="gold" data-give ${who.length && pick.items.length ? '' : 'disabled'}>Give work</button><span class="tmsg" aria-live="polite">${done ? esc(done.msg) : ''}</span>${done && done.undo ? '<button type="button" class="quiet" data-undo>Take it back</button>' : ''}</div>
    <h3>My own lessons and worksheets</h3>
@@ -624,8 +627,11 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
    else if (d.it) { if (pick.items.length < 12) pick.items.push(d.it); done = null; }
    else if (d.un) pick.items = pick.items.filter(x => x !== d.un);
    else if (d.due) pick.due = d.due;
+   else if (d.needid) pick.need[d.needid] = d.need === 'core' ? 'core' : 'addon';
    else if ('give' in d) { const cls = C.classes.find(c => c.id === pick.cls); b.disabled = true; msg('Giving...');
-    done = await api('libApply', {action:'assign', boys: cls.sids.filter(s => !pick.out.has(s)), cards: pick.items, due: pick.due}); LS('tl2-grecent', [...pick.items, ...(LS('tl2-grecent') || []).filter(id => !pick.items.includes(id))].slice(0, 12)); pick.items = []; const q = t.querySelector('#gq'); if (q) q.value = ''; }
+    const boys = cls.sids.filter(s => !pick.out.has(s)), groups = ['core', 'addon'].map(n => [n, pick.items.filter(id => needOf(id) === n)]).filter(x => x[1].length), said = [];
+    for (const [need, cards] of groups) { const r = await api('libApply', {action:'assign', boys, cards, due: pick.due, need}); said.push((need === 'core' ? 'Core: ' : 'Add-on: ') + r.msg); }
+    done = {msg: said.join(' '), undo: {action:'unassign', boys, cards: pick.items.slice()}}; pick.need = {}; LS('tl2-grecent', [...pick.items, ...(LS('tl2-grecent') || []).filter(id => !pick.items.includes(id))].slice(0, 12)); pick.items = []; const q = t.querySelector('#gq'); if (q) q.value = ''; }
    else if ('undo' in d) { await api('libApply', done.undo); done = {msg:'Taken back.'}; }
    else if (d.new === 'lesson') { view = 'lesson'; edit = {id:'', title:'', intro:'', subject:'', qs:[]}; }
    else if (d.new === 'sheet') { view = 'sheet'; edit = {title:'', kind:'pages', files:[], text:''}; }
