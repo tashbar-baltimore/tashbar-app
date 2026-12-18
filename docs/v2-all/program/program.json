@@ -2320,62 +2320,154 @@
      {
       "skill": "Functions and sequences",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.FUNC.L09.01",
+      "plan": "/g8-math/fn9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      },
      {
       "skill": "Slope, rate of change, direct variation",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.ALG.L09.01",
+      "plan": "/g8-math/slope9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+     },
+     {
+      "skill": "Solve multi-step linear equations",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.ALG.L09.03",
+      "plan": "/g8-math/solve9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      },
      {
       "skill": "Slope-intercept form; write linear equations",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.FUNC.L09.02",
+      "plan": "/g8-math/line9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      },
      {
       "skill": "Systems of equations",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.ALG.L09.04",
+      "plan": "/g8-math/sys9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      },
      {
       "skill": "Exponents, negative exponents, scientific notation",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.ALG.L09.02",
+      "plan": "/g8-math/exp9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      },
      {
       "skill": "Linear and nonlinear functions",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "plan": "/g8-math/nonlin9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      },
      {
       "skill": "Square roots and the real numbers",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.NUM.L09.02",
+      "plan": "/g8-math/root9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+     },
+     {
+      "skill": "Rational or irrational: real or not?",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.NUM.L09.01",
+      "plan": "/g8-math/real9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+     },
+     {
+      "skill": "Estimate a square root between two whole numbers",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.NUM.L09.03",
+      "plan": "/g8-math/est9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+     },
+     {
+      "skill": "Repeating decimals to fractions",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.NUM.L09.04",
+      "plan": "/g8-math/rep9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      },
      {
       "skill": "The Pythagorean theorem and the distance formula",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.GEO.L09.03",
+      "plan": "/g8-math/pyth9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      },
      {
       "skill": "Angles, congruent triangles, transformations",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.GEO.L09.01",
+      "plan": "/g8-math/tran9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      },
      {
       "skill": "Short proofs: angles, congruent triangles",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.GEO.L09.02",
+      "plan": "/g8-math/ang9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      },
      {
       "skill": "Volume and surface area: cylinders, cones, spheres",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.GEO.L09.04",
+      "plan": "/g8-math/vol9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      },
      {
       "skill": "Data: variation, box plots; probability and counting",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.STAT.L09.01",
+      "plan": "/g8-math/data9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+     },
+     {
+      "skill": "Two-way tables",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.STAT.L09.02",
+      "plan": "/g8-math/table9.html",
+      "game": "(game to find)",
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
      }
     ]
    }
