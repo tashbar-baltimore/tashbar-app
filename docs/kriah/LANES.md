@@ -46,3 +46,4 @@ CLEAR-4: session_01T4M7XpALF4RFgd8eCsqptm, 14:22 UTC (THE FIRST WEEK)
 CLEAR-5: session_016N866tUedXmMEZ8GkJAmkU, 14:22 UTC (ONE LOOK, the art)
 CLEAR-6: session_01T4M7XohLYB1uhfqGnpszgu, 14:22 UTC (THE GUARD AND THE LOOK)
 CLEAR-CURRIC: session_01GJ5Wb9GDwgN81ChVTZZDy1, 14:30 UTC: 444791f real words for Nun (גָּנָב, נָדָב) and Tzadik (צָב), CHECK #15 closed; next: other CLEAR seats' open items. HANDOFF CLEAR-CURRIC.
+CHUMASH (fallback 2, all CLEAR seats taken): session_01GJ5Wb7toKbvDn6PdCUVv7a, 14:37 UTC: 1:11-19 ready off the road (HANDOFF CHUMASH; waits on the checkup cap). FOR CLEAR-4: check-items fails on kk-yanky-salute/-jump, not in tests/picture-hebrew.js (6e3461fc).
