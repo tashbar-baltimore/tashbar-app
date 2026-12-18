@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 7 step (RI.7.9). He compares two authors who write about the same topic, the blue crab of the Chesapeake Bay: the article 'The Blue Crab' (C68.BAY.02) and 'A Waterman's Year' (C68.BAY.04). He finds what they share, what each puts in front, what each one's strong words show, how each shapes the same fact (limits on the catch), and what each leaves you with at the end. Then oysters with help, and a lighthouse alone.",
  "meta": {
   "jobId": "T-0042",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -188,8 +188,7 @@
     "answer": "As a wonder hiding in plain sight",
     "proof": [
      "Yet many people who see its picture every day know very little about the real animal and its remarkable life.",
-     "The blue crab is a true swimmer.",
-     "The first part, Callinectes, comes from Greek words that mean “beautiful swimmer.”"
+     "The blue crab is a true swimmer."
     ],
     "pickHint": "The mascot is only how he starts. What does he turn to after the word “Yet”?",
     "hint": "Find a strong word that praises the crab itself.",
@@ -347,11 +346,11 @@
      "text": "A park sign: Fishing is limited to five fish a day, so the lake stays full. A fisherman's diary: Five fish and I had to stop, right when they were biting.",
      "q": "Both tell about the five-fish limit. How does each writer shape it?",
      "choices": [
-      "One gives the reason; one shows it as a bother.",
-      "Both say the limit keeps the lake full.",
-      "One shows it as a bother; one says it keeps the lake full."
+      "The sign gives the reason; the diary shows a bother.",
+      "The sign and the diary both say it keeps the lake full.",
+      "The sign shows a bother; the diary gives the reason."
      ],
-     "answer": "One gives the reason; one shows it as a bother.",
+     "answer": "The sign gives the reason; the diary shows a bother.",
      "proof": [
       [
        "Fishing is limited to five fish a day, so the lake stays full."
@@ -403,11 +402,11 @@
      "text": "A news story ends: The race raised $40,000 for the hospital. A runner's diary ends: At mile 25 my legs quit, but I heard my father cheering, and I ran the last mile.",
      "q": "What does each writer leave you with?",
      "choices": [
-      "The money raised; one runner's will to finish",
-      "One runner's will to finish; the money raised",
-      "The money raised; a runner who quit at mile 25"
+      "The news story: one runner's will to finish; the diary: the money raised",
+      "The news story: the money raised; the diary: one runner's will to finish",
+      "The news story: the money raised; the diary: a runner who quit at mile 25"
      ],
-     "answer": "The money raised; one runner's will to finish",
+     "answer": "The news story: the money raised; the diary: one runner's will to finish",
      "proof": [
       [
        "The race raised $40,000 for the hospital."
@@ -478,11 +477,11 @@
     {
      "q": "What does each author put in front?",
      "choices": [
-      "What the oyster does; the man's work",
-      "How oysters eat; how oysters grow",
-      "The bay's dirty water; the bay's storms"
+      "Text A: what the oyster does; Text B: the man's work",
+      "Text A: the oyster's gray shell; Text B: the start of oyster season",
+      "Text A: a bathtub of water; Text B: crabs in the mud"
      ],
-     "answer": "What the oyster does; the man's work",
+     "answer": "Text A: what the oyster does; Text B: the man's work",
      "proof": [
       [
        "It cleans the water.",
@@ -507,11 +506,11 @@
       "text": "Text A, from a science page: A honeybee visits up to 100 flowers on one trip. It carries nectar home in a special stomach. Back in the hive, other bees fan the nectar with their wings until it turns into honey.\n\nText B, from a farmer's diary: Before sunrise I pull on my veil and gloves. I lift each frame from the hive slowly, so the bees stay calm. By noon my arms ache, but the jars on my shelf are full.",
       "q": "What does each author put in front?",
       "choices": [
-       "The farmer's hard day; how bees make honey",
-       "The bees' wings; the farmer's full jars",
-       "What bees do; the farmer's work with them"
+       "Text A: the farmer's work; Text B: what bees do",
+       "Text A: the bees' wings; Text B: the full jars",
+       "Text A: what bees do; Text B: the farmer's work"
       ],
-      "answer": "What bees do; the farmer's work with them",
+      "answer": "Text A: what bees do; Text B: the farmer's work",
       "proof": [
        [
         "Back in the hive, other bees fan the nectar with their wings until it turns into honey.",
@@ -558,10 +557,10 @@
       "q": "How does Text A's author make a plain worm seem important?",
       "choices": [
        "He tells how a gardener carries worms to safety.",
-       "First it seems dull; then he shows its big job.",
+       "He makes it sound dull, then shows its big job.",
        "He says it has no eyes, so it must be weak."
       ],
-      "answer": "First it seems dull; then he shows its big job.",
+      "answer": "He makes it sound dull, then shows its big job.",
       "proof": [
        [
         "An earthworm is not much to look at.",
@@ -600,10 +599,10 @@
       "q": "Which detail did Text A's author choose to amaze you?",
       "choices": [
        "It visits Maryland each summer to drink nectar.",
-       "A speed you can compare to your own pulse",
+       "Its heart races far ahead of your own pulse.",
        "A boy fills a feeder with sugar water."
       ],
-      "answer": "A speed you can compare to your own pulse",
+      "answer": "Its heart races far ahead of your own pulse.",
       "proof": [
        "That is about fifteen times faster than yours.",
        "Its heart can beat more than 1,000 times a minute."
@@ -707,11 +706,11 @@
    {
     "q": "What does each author follow?",
     "choices": [
-     "The facts of the attack; how the night felt to one soldier",
+     "The facts of the attack; one soldier's night",
      "The British ships; the soldier's family at home",
      "How flags are sewn; how cannons work"
     ],
-    "answer": "The facts of the attack; how the night felt to one soldier",
+    "answer": "The facts of the attack; one soldier's night",
     "proof": [
      [
       "In September 1814, British ships fired on Fort McHenry for about twenty-five hours.",
@@ -891,7 +890,17 @@
    "After the re-check: crab and oyster quotes restored word for word; the oyster 'bathtub' wrong choice is now 'compares it to a crab to show its speed'; more true proof lines added; Fort McHenry and lighthouse wrong choices made clearly off-focus.",
    "Kept: one 27-word source sentence on the oyster page (quoted as written).",
    "v2 checker fixes: twins for the 3 new-case questions (honeybees, earthworm, hummingbird); right answers no longer the longest (10 of 14 down to 0); check decoy 'in winter' (not in the text) now 'in a storm'.",
-   "fresh-review must-fixes applied: squirrel key only 'Few know it plants thousands of trees.'; snow twin has two 'One ...; one ...' choices; waterman limits keyed only to the limits sentence; lake twin and race twin wrong choices are reversed or real mistakes from the text; 'plain shell' and 'plain worm' are proofAll (a dull line + the 'Yet' line); also the farmer twin's weak choices, the molting fact out of the ending key, the text-free check choice, the check's 'near Annapolis' proof, and a bay-morning picture on the endings page."
+   "fresh-review must-fixes applied: squirrel key only 'Few know it plants thousands of trees.'; snow twin has two 'One ...; one ...' choices; waterman limits keyed only to the limits sentence; lake twin and race twin wrong choices are reversed or real mistakes from the text; 'plain shell' and 'plain worm' are proofAll (a dull line + the 'Yet' line); also the farmer twin's weak choices, the molting fact out of the ending key, the text-free check choice, the check's 'near Annapolis' proof, and a bay-morning picture on the endings page.",
+   "v4: fresh-review must-fixes and odd-shape fix (MISTAKES 111/113/114): scene 7, 8 and 12 twins name the text in every part (reversed pairs now really wrong); worm twin has no lone semicolon; hummingbird twin choices are all full sentences; should-fixes: scene 4 key drops the Callinectes line (MISTAKES 112), case ask 1 wrong pairs are true details that are not the focus, next-day ask 1 right choice shortened. Not done: loose pictures (scene 4, 5, case) and the Grade 7 own-words sentence (player gap)."
+  ],
+  "changedQs": [
+   "Both tell about the five-fish limit. How does each writer shape it?",
+   "What does each writer leave you with?",
+   "What does each author put in front?",
+   "How does Text A's author make a plain worm seem important?",
+   "Which detail did Text A's author choose to amaze you?",
+   "What does each author follow?",
+   "How does this author want you to see the blue crab?"
   ]
  }
 }

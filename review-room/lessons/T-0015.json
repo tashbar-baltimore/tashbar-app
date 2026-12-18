@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 2 'The lesson of the story', RL.8.2. He reads a whole library short story, follows how setting and plot push the character, finds the turning point, tests readings against the text (supported or not), writes nothing but picks a fair summary, and proves the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0015",
-  "version": 6,
+  "version": 7,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -333,13 +333,13 @@
    "alt": "A thin moon over dark trees at night.",
    "text": "Later that night, during the dancing, Benny stepped outside and called the number on the page from the notebook.\n\n\"I made it,\" he said.\n\n\"I knew you would,\" said Mr. Ashkenazi. \"Now tell me. What did you learn?\"\n\nBenny thought about it. About the broken bus, and the rain, and the suitcase, and the baby asleep on his shoulder.\n\n\"That it is not just a bus,\" Benny said. \"And that you cannot get anywhere without asking, and without helping.\"",
    "ask": {
-    "q": "A reader says, 'This story is about luck.' Is that reading supported?",
+    "q": "A reader says, 'This story is about luck.' What does the story show?",
     "choices": [
-     "Yes. The bus broke down, and after that everything just fell into place.",
-     "No. Benny names what he did, not luck.",
-     "Yes. Everything just happened to work out."
+     "The bus broke down, and after that everything just fell into place.",
+     "Benny names what he did, not luck, as the reason.",
+     "Everything just happened to work out by luck."
     ],
-    "answer": "No. Benny names what he did, not luck.",
+    "answer": "Benny names what he did, not luck, as the reason.",
     "proof": [
      "you cannot get anywhere without asking, and without helping."
     ],
@@ -347,13 +347,13 @@
     "pickHint": "Check the text: does anything Benny learned point to luck?",
     "twin": {
      "text": "Chaim won the spelling bee. His friend said, \"You were lucky with the words.\" But for six weeks, Chaim had studied his word list every night after supper.",
-     "q": "A reader says, 'Chaim won by luck.' Is that reading supported?",
+     "q": "A reader says, 'Chaim won by luck.' What does the story show?",
      "choices": [
-      "No. His hard work made the win.",
-      "Yes. His friend says he was lucky with the words.",
-      "Yes. He got easy words at the bee."
+      "Chaim's hard work made the win.",
+      "His friend is right that he was lucky with the words.",
+      "He got easy words at the bee, so it was luck."
      ],
-     "answer": "No. His hard work made the win.",
+     "answer": "Chaim's hard work made the win.",
      "proof": [
       "But for six weeks, Chaim had studied his word list every night after supper."
      ],
@@ -456,13 +456,13 @@
    "text": "Rabbi Stern gave Moshe the clipboard for the class trip. \"You are in charge of the van list,\" he said. Moshe felt very important. He checked off names fast, laughing with his friends, and told the drivers to go. Halfway to the park, Rabbi Stern's phone rang. Shloimy had been in the office getting his inhaler, and the vans had left without him. Moshe's face went hot. At the park he did not run to the ball field. He stood by the gate until the last van came with Shloimy, and he walked him over himself. On the way home, Moshe counted every boy twice before he let the vans move, even when his friends groaned.",
    "asks": [
     {
-     "q": "A reader says, 'Moshe just had bad luck.' Is that supported?",
+     "q": "A reader says, 'Moshe just had bad luck.' What does the story show?",
      "choices": [
-      "No. He rushed the list, and he changes how he does it.",
-      "Yes. The phone rang at a bad time.",
-      "Yes. Shloimy was in the office getting his inhaler when the vans left."
+      "He rushed the list, and he changes how he does it.",
+      "It was only bad luck that the phone rang at a bad time.",
+      "Shloimy just happened to be getting his inhaler when the vans left."
      ],
-     "answer": "No. He rushed the list, and he changes how he does it.",
+     "answer": "He rushed the list, and he changes how he does it.",
      "proof": [
       "He checked off names fast, laughing with his friends,"
      ],
@@ -471,13 +471,13 @@
      "slot": "what",
      "twin": {
       "text": "Yanky was in charge of the shul's candle sale. He wrote the orders on scraps of paper and lost three of them. The next year he kept every order in one notebook and checked it twice.",
-      "q": "A reader says, 'Yanky just had bad luck.' Is that supported?",
+      "q": "A reader says, 'Yanky just had bad luck.' What does the story show?",
       "choices": [
-       "Yes. Three of the orders simply got lost.",
-       "Yes. Being in charge of a whole sale is a hard job for a boy.",
-       "No. His careless way caused it, and he fixed it."
+       "Three of the orders simply got lost, by bad luck.",
+       "Being in charge of a whole sale is just too hard for a boy.",
+       "His careless way caused it, and he fixed it."
       ],
-      "answer": "No. His careless way caused it, and he fixed it.",
+      "answer": "His careless way caused it, and he fixed it.",
       "proof": [
        "He wrote the orders on scraps of paper and lost three of them."
       ],
@@ -577,13 +577,13 @@
   "text": "Yitzy's van left right after Mincha, and the driver never waited. So every day, Yitzy davened as fast as he could and ran out before Aleinu. One day an old man at the back of the beis medrash called him over. He was a guest, and he could not see the page numbers. \"Please,\" he said, \"just help me find Aleinu.\" Yitzy looked at the door. Then he sat down, found the page, and said Aleinu slowly beside him, word by word. When he ran outside, the van was gone. He walked home in the cold, and he was not sorry. The next day he asked the driver for a later van, and he never ran out before Aleinu again.",
   "asks": [
    {
-    "q": "A reader says, 'Yitzy was unlucky to miss his van.' Is that reading supported?",
+    "q": "A reader says, 'Yitzy was unlucky to miss his van.' What does the story show?",
     "choices": [
-     "No. He chose to stay, and he was glad he did.",
-     "Yes. The driver left early that day.",
-     "Yes. The van left without him, and he had to walk home in the cold."
+     "He chose to stay, and he was glad he did.",
+     "The driver just left early that day, by bad luck.",
+     "The van just left without him, and he had to walk home in the cold."
     ],
-    "answer": "No. He chose to stay, and he was glad he did.",
+    "answer": "He chose to stay, and he was glad he did.",
     "proof": [
      "and he was not sorry."
     ],
@@ -687,7 +687,8 @@
    "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page; suitcase and apple pictures shown after he answers.",
    "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied.",
    "summary questions now tap start/middle/end lines; silly wrong choices replaced; last case gets a \"supported?\" question, tomorrow a summary and a turning-point question; scene 5 proof pair; answer positions varied",
-   "15 Dec 2026 (lead): case theme question: \"Rushing a job makes trouble\" (also fair) replaced by an unsupported choice."
+   "15 Dec 2026 (lead): case theme question: \"Rushing a job makes trouble\" (also fair) replaced by an unsupported choice.",
+   "v7: odd-shape fix (MISTAKES 111): scenes 9, 9 twin, 14, 14 twin and tomorrow's luck question asked 'Is that supported?' with one 'No.' and two 'Yes.'; now 'What does the story show?' with plain claims, same answers."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -796,6 +797,13 @@
   "shouldFix": [
    "Page 5 twin: the long summary choice is much longer than the others; trim."
   ],
-  "notes": "Good G8 step: tests a reading against the text; wrong choices are real misreadings."
+  "notes": "Good G8 step: tests a reading against the text; wrong choices are real misreadings.",
+  "changedQs": [
+   "A reader says, 'This story is about luck.' What does the story show?",
+   "A reader says, 'Chaim won by luck.' What does the story show?",
+   "A reader says, 'Moshe just had bad luck.' What does the story show?",
+   "A reader says, 'Yanky just had bad luck.' What does the story show?",
+   "A reader says, 'Yitzy was unlucky to miss his van.' What does the story show?"
+  ]
  }
 }

@@ -4,7 +4,7 @@
  "NOTE": "Story Case, upper-grade form. Skill: first-person and third-person narration, and what each lets the reader know (RL.4.6). He reads two chapters of a real Grade 4 library book that tell one rescue two ways: Chapter 8 in Tzvi Hirsch's own words (\"I\"), Chapter 9 by an outside teller who follows Reb Akiva, the searchers and the camp. Every ask is pick-and-prove: he picks the answer, then taps the story words that prove it. The big idea is not just the pronouns: an \"I\" teller can only tell what he saw, heard and felt, so Chapter 8 ends on a question that only Chapter 9 can answer.",
  "meta": {
   "jobId": "T-0025",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.LIT.L05.02",
@@ -181,11 +181,11 @@
      "text": "The bus stopped short, and my lunch bag flew off the seat. I grabbed for it and missed. Eli laughed so hard he fell into the aisle. I laughed too, even with my sandwich on the floor.",
      "q": "Who is telling this part, and how can you tell?",
      "choices": [
-      "A boy on the bus: first person",
-      "Someone outside the bus: third person",
-      "Eli, who laughed the hardest: first person"
+      "A boy on the bus, in first person",
+      "Someone outside the bus, in third person",
+      "Eli, who laughed the hardest, in first person"
      ],
-     "answer": "A boy on the bus: first person",
+     "answer": "A boy on the bus, in first person",
      "proof": [
       "The bus stopped short, and my lunch bag flew off the seat.",
       "I grabbed for it and missed.",
@@ -203,11 +203,11 @@
    "ask": {
     "q": "Why does Tzvi Hirsch only say the ranger \"probably\" ran uphill?",
     "choices": [
-     "He did not see the climb; he is guessing",
+     "He did not see the climb, so he is guessing",
      "The ranger told him all about the long climb up",
      "He watched the ranger run up the whole mountain"
     ],
-    "answer": "He did not see the climb; he is guessing",
+    "answer": "He did not see the climb, so he is guessing",
     "proof": [
      "He was breathing hard",
      "He probably had been"
@@ -219,11 +219,11 @@
      "text": "A man ran onto the platform just as the train doors closed. His face was red, and he held his hat in his hand. He had probably run all the way from the parking lot. I felt bad for him.",
      "q": "Why does the teller only say the man \"probably\" ran from the parking lot?",
      "choices": [
-      "He did not see him run; he is guessing",
-      "The man told him he ran from the lot",
-      "He watched the man run the whole way"
+      "He did not see him run, so he is guessing",
+      "The man told him that he ran from the parking lot",
+      "He watched the man run the whole way from the lot"
      ],
-     "answer": "He did not see him run; he is guessing",
+     "answer": "He did not see him run, so he is guessing",
      "proof": [
       "His face was red, and he held his hat in his hand.",
       "He had probably run all the way from the parking lot."
@@ -239,13 +239,13 @@
    "alt": "A big brown search dog licks a laughing boy lying on a rock. Another boy kneels nearby, and a ranger in a green hat runs out of the trees.",
    "text": "Then he pressed the button on his radio, and I will never forget what he said, because I heard it with my own ears.\n\n\"Found. Both boys. Both okay.\"\n\nFrom the radio came a crackle and then a lot of voices at once, all cheering. I think one of them was Reb Akiva. It sounded like his voice, only higher.",
    "ask": {
-    "q": "How sure is Tzvi Hirsch that Reb Akiva was cheering on the radio?",
+    "q": "How sure is Tzvi Hirsch that Reb Akiva was cheering on the radio? Why?",
     "choices": [
-     "Not sure: he is only guessing from a sound",
-     "Sure: he could see Reb Akiva holding the radio",
-     "Sure: the ranger said Reb Akiva was on the radio"
+     "He only hears a sound, so he is guessing.",
+     "He can see Reb Akiva holding the radio.",
+     "The ranger tells him Reb Akiva is on the radio."
     ],
-    "answer": "Not sure: he is only guessing from a sound",
+    "answer": "He only hears a sound, so he is guessing.",
     "proof": [
      "I think one of them was Reb Akiva",
      "It sounded like his voice"
@@ -255,13 +255,13 @@
     "kind": "first person: heard, not seen",
     "twin": {
      "text": "Through the wall, I heard someone playing the violin. I think it was my neighbor, Mr. Feld. It sounded like his slow, sad tune.",
-     "q": "How sure is the teller that Mr. Feld is playing?",
+     "q": "How sure is the teller that Mr. Feld is playing? Why?",
      "choices": [
-      "Not sure: he is guessing from what he hears",
-      "Sure: he can see Mr. Feld playing",
-      "Sure: Mr. Feld told him he would play"
+      "He only hears it, so he is guessing.",
+      "He can see Mr. Feld playing the violin.",
+      "Mr. Feld told him that he would play his tune."
      ],
-     "answer": "Not sure: he is guessing from what he hears",
+     "answer": "He only hears it, so he is guessing.",
      "proof": [
       "I think it was my neighbor, Mr. Feld.",
       "It sounded like his slow, sad tune."
@@ -702,9 +702,9 @@
    {
     "q": "Could Nosson, if he told this with I, say what Shmuly wished?",
     "choices": [
-     "No. He could only tell his own thoughts.",
      "Yes. He sat in the same room, so he would know.",
-     "Yes. He could see Shmuly chewing his pencil."
+     "No. He could only tell his own thoughts.",
+     "No. He was not in the same room as Shmuly."
     ],
     "answer": "No. He could only tell his own thoughts.",
     "proof": [
@@ -870,7 +870,16 @@
    "15 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene (could Tzvi Hirsch know how they knew?), hook cut to 30 words, wrong choices lengthened and kept to things on each page, three right choices said as conclusions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
    "15 Dec 2026 fresh-review fixes: both must-fixes and the quick should-fixes applied (long pages not split).",
-   "15 Dec 2026 must-fix round: check/tomorrow decoys, first-person limit question added, scene 4 shortened, proofs are whole sentences."
+   "15 Dec 2026 must-fix round: check/tomorrow decoys, first-person limit question added, scene 4 shortened, proofs are whole sentences.",
+   "v5: odd-shape fix (MISTAKES 111/114): scene 4 twin, 5, 5 twin, 6, 6 twin and tomorrow ask; no lone colon/semicolon or lone 'No.' on the right choice; 'how sure' choices now give the reason only, all in one form."
+  ],
+  "changedQs": [
+   "Who is telling this part, and how can you tell?",
+   "Why does Tzvi Hirsch only say the ranger \"probably\" ran uphill?",
+   "Why does the teller only say the man \"probably\" ran from the parking lot?",
+   "How sure is Tzvi Hirsch that Reb Akiva was cheering on the radio? Why?",
+   "How sure is the teller that Mr. Feld is playing? Why?",
+   "Could Nosson, if he told this with I, say what Shmuly wished?"
   ]
  }
 }

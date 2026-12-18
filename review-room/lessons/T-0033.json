@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 5 step of the 'How texts are built' ladder. He reads one day, the Great Baltimore Fire of 1904, told two ways from the library: a play in two scenes and a poem in six stanzas. For each scene or stanza he names its job (sets the scene, brings the problem, turns it around, ends with the big idea) and how it links to the part before it, and proves it with the lines. One trap uses the play's ending inside the poem.",
  "meta": {
   "jobId": "T-0033",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -194,9 +194,9 @@
     "choices": [
      "They show the fire starting to go out.",
      "They tell where and when the fire first began downtown.",
-     "They end on trouble: the hose won't go on."
+     "They end on trouble, since the hose won't go on."
     ],
-    "answer": "They end on trouble: the hose won't go on.",
+    "answer": "They end on trouble, since the hose won't go on.",
     "proof": [
      [
       "They try to screw it on."
@@ -213,11 +213,11 @@
      "text": "Shloimy climbs the ladder with the last branches for the sukkah roof. He reaches for the top. The ladder shakes. It shakes again. (End of Scene 1)",
      "q": "Scene 1 ends here. What job do its last lines do?",
      "choices": [
-      "They end on trouble: Shloimy might fall.",
-      "They show the roof is finished.",
-      "They tell what the branches are for."
+      "They end on trouble, since Shloimy might fall.",
+      "They show that the sukkah roof is finished at last.",
+      "They tell us what the last branches are for."
      ],
-     "answer": "They end on trouble: Shloimy might fall.",
+     "answer": "They end on trouble, since Shloimy might fall.",
      "proof": [
       "The ladder shakes.",
       "It shakes again."
@@ -362,10 +362,10 @@
     "q": "What does stanza 2 add to stanza 1?",
     "choices": [
      "More about the telegraph message from Baltimore",
-     "The trip: the train hurries toward the fire",
+     "The train's trip as it hurries toward the fire",
      "The firemen already at work on the fire"
     ],
-    "answer": "The trip: the train hurries toward the fire",
+    "answer": "The train's trip as it hurries toward the fire",
     "proof": [
      "Clackety-clack on the iron rail,",
      "over the river and up the vale,",
@@ -441,11 +441,11 @@
    "ask": {
     "q": "What job does the poem's last stanza do?",
     "choices": [
-     "It gives the big idea: helping in hard times turns strangers into family.",
-     "It tells that every city fixed its hoses.",
+     "It says helping in hard times makes strangers family.",
+     "It tells that every city fixed its hoses after the fire.",
      "It repeats the trouble with the hoses all through the night."
     ],
-    "answer": "It gives the big idea: helping in hard times turns strangers into family.",
+    "answer": "It says helping in hard times makes strangers family.",
     "proof": [
      "Baltimore called them \"brother\" and \"friend.\""
     ],
@@ -564,11 +564,11 @@
     {
      "q": "What job does stanza 3 do in the poem?",
      "choices": [
-      "It tells more about the beach.",
+      "It tells more about the beach at Ocean City.",
       "It tells how wind and water wiped the name away.",
-      "It turns the poem: somewhere else, a mark stays."
+      "It turns the poem to a place where a mark stays."
      ],
-     "answer": "It turns the poem: somewhere else, a mark stays.",
+     "answer": "It turns the poem to a place where a mark stays.",
      "proof": [
       "But on the moon, a footprint",
       "lies pressed in the gray dust,",
@@ -615,11 +615,11 @@
     {
      "q": "What job does the first stanza do?",
      "choices": [
-      "It turns the poem from day to night.",
-      "It sets the scene: a hot, still desert day.",
-      "It gives the big idea of the poem."
+      "It turns the poem from the hot day to the cool night.",
+      "It sets the scene on a hot, still desert day.",
+      "It gives the big idea that the desert never sleeps."
      ],
-     "answer": "It sets the scene: a hot, still desert day.",
+     "answer": "It sets the scene on a hot, still desert day.",
      "proof": [
       "All day the desert burns and glows,",
       "the sand too hot for feet or toes.",
@@ -760,7 +760,8 @@
    "7. Review text now matches its picture: Abba screws each wall panel tight to the frame (picAfter kept).",
    "8. Blocks twin poem fixed: 'and down came every piece.'",
    "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
-   "v2 15 Dec 2026: fresh-review must-fixes applied (two-part proof, wrong choices, build-it picture, check Q2 wording)."
+   "v2 15 Dec 2026: fresh-review must-fixes applied (two-part proof, wrong choices, build-it picture, check Q2 wording).",
+   "v3: odd-shape fix (MISTAKES 111/114): the right choices in scenes 4, 4 twin, 8, 10, 14 and 16 lost their colon; wrong choices made as full; right is the longest in fewer questions."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -873,6 +874,13 @@
   "notes": [
    "Play and poem are taught side by side with link-to-the-part-before questions; the fire story is true and told simply.",
    "Pictures sit on the right moment and picAfter hides the answers."
+  ],
+  "changedQs": [
+   "Scene 1 ends here. What job do its last lines do?",
+   "What does stanza 2 add to stanza 1?",
+   "What job does the poem's last stanza do?",
+   "What job does stanza 3 do in the poem?",
+   "What job does the first stanza do?"
   ]
  }
 }
