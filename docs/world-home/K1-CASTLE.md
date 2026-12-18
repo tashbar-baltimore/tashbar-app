@@ -88,5 +88,6 @@ HoS 2026-12-18: "We should get a new castle, a much more kindergarten and grade 
 - `kk-courtyard` is no longer used by the castle (it stays in the library for the Kriyah Kingdom).
 
 ## 9. What waits on what
-- Building `k1.js`: waits on lane 1's split (SPLIT DONE on `claude/royal-road`).
-- The real assignment list: waits on lane 3's data plan; until then the preview boys carry the shape lane 3 writes.
+- Wired in 2026-12-18 (after lane 1's split): `enter()` in `index.html` sends a K or Grade 1 boy to `enterK1()`; the gate opens as for every boy, then the road rests and he walks up to his castle (`walkIn`); a stone opens its game (`k1Game`); his passed games come from the games' own saves on that computer.
+- The real assignment list: the path reads `boy.k1 = {assigned:[{pack, id}], done:[id]}`; Lane 3's work-for-today fills it. Until then only the preview boys (3333 K, 4444 Grade 1) have work, and a real K boy sees the start of his path closed.
+- Grade 1: no Grade 1 games in 2.0 yet, so a Grade 1 boy's path stands closed until they come.

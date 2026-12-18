@@ -1282,7 +1282,28 @@ function playLesson(L) {
 
 /* ---------- home ---------- */
 function hello() { const h = new Date().getHours(); return h < 12 ? 'Good morning,' : h < 17 ? 'Good afternoon,' : 'Good evening,'; }
+/* ---------- the Kindergarten and Grade 1 castle (Royal Road lane 4, docs/world-home/K1-CASTLE.md) ----------
+   HoS 2026-12-18: "a new castle, a much more kindergarten and grade 1 castle". A K or Grade 1 boy (his grade from the server only) signs in with the
+   same coins, goes through the gate, and walks up to his own castle (not the big palace): My Path (his garden path of assigned games, in skill
+   order) and My Jar. What is on the path comes only from the server: boy.k1 = {assigned:[{pack, id}], done:[id]} (Lane 3's work-for-today
+   feeds it; until then only the preview school has it), plus the games he passed on this computer. */
+let k1 = null, k1Wait = null;
+async function enterK1(b) {
+ boy = b; document.body.classList.remove('locked'); $('#signin-ui').hidden = true; $('#home').hidden = true;
+ const K = await import('./royal/k1.js'), packs = await K.k1Packs(b.grade, './', '/pics/'); if (boy !== b) return;
+ const stones = () => K.k1Stones((b.k1 && b.k1.assigned) || [], packs, [...((b.k1 && b.k1.done) || []), ...K.k1Passed(packs)]);
+ const show = () => { k1Wait = null; if (boy !== b) return; if (road) road.stop();
+  const s0 = stones();
+  k1 = K.createK1(document.body, {pics:'/pics/', stones: s0, hasWork: s0.some(s => s.state === 'next'),
+   onDoor: id => { if (id === 'path') k1.path(); else if (id === 'jar') openPage('bank'); },
+   onStone: s => K.k1Game(s, {onClose: () => { const n = stones(); k1.update({stones: n, hasWork: n.some(x => x.state === 'next')}); }}),
+   onBack: () => k1.front(),
+   onSignOut: () => { k1.destroy(); k1 = null; if (road) road.start(); $('#out').click(); }});
+  k1.walkIn(); };
+ if (road && road.mode === 'gate' && !matchMedia('(prefers-reduced-motion: reduce)').matches) { k1Wait = show; road.enter(); setTimeout(() => { if (k1Wait === show) show(); }, 9000); } else show();
+}
 function enter(b) {
+ if (b.kind === 'kid' && b.grade != null && b.grade !== '' && [0, 1, '0', '1', 'K', 'k'].includes(b.grade)) return enterK1(b);   /* Lane 4: the K-1 castle */
  boy = b; document.body.classList.toggle('locked', !!b.cls); $('#signin-ui').hidden = true; $('#home').hidden = false;
  $('#hi').textContent = hello(); $('#who').textContent = String(b.name || '').trim().split(/\s+/)[0] || 'Welcome';
  const m = $('#money'); if (typeof b.money === 'number') { m.hidden = false; m.querySelector('span').textContent = usd(b.money); } else m.hidden = true;
@@ -1351,7 +1372,7 @@ async function openRoom(h, p) {
   if (ring3 && ring3.front !== i) ring3.goTo(i); name.textContent = r[0]; setTimeout(() => { if (name.textContent === r[0]) pop(r[0] + ' is coming to 2.0'); }, ring3 ? 650 : 0); }
  function up() { if (stack.length < 2) return; const L = stack.pop(); show(); if (ring3) ring3.setItems(items(), L.from || 0); }
  back.addEventListener('click', up);
- p.querySelector('.home').addEventListener('click', () => { closePage(); if (road) (road.back || road.arrive)(); }); p.querySelector('.home').focus({preventScroll:true}); wireFind(p);
+ p.querySelector('.home').addEventListener('click', () => { closePage(); if (k1) { if (road) road.stop(); return; } if (road) (road.back || road.arrive)(); });   /* Lane 4: from My Jar back to his castle */ p.querySelector('.home').focus({preventScroll:true}); wireFind(p);
  show();
  try { const {createRing} = await import('./royal/ring.js'); if (!p.isConnected) return;
   ring3 = createRing(T3, p.querySelector('.rcv'), {bg: h.head, items: items(), start: tIx, open, lost: () => p.classList.add('noring'),
@@ -1373,7 +1394,7 @@ function flat() { document.body.classList.add('flat'); road = null; import('./ro
  try {
   const THREE = await import('./lib/three.module.min.js'), {createRoad} = await import('./royal/road.js'); T3 = THREE;
   road = createRoad(THREE, $('#world'), {
-   dirty(){}, flash, open: id => go(id), key: k => key(k), mode: m => document.body.classList.toggle('atdoors', m === 'ready'),
+   dirty(){}, flash, open: id => go(id), key: k => key(k), mode: m => { document.body.classList.toggle('atdoors', m === 'ready'); if (k1Wait && m === 'enter') setTimeout(() => k1Wait && k1Wait(), 2400); if (m === 'arrive' && k1Wait) k1Wait(); },   /* Lane 4: a K-1 boy goes from the gate to his own castle (in, halfway through the gate's zoom, before the big palace shows) */
    label: id => id === '@entry' ? null : (!$('#home').hidden && document.querySelector(`#home [data-door="${id}"]`)) || null }, {start: boy ? 'arrive' : 'wait', fps: new URLSearchParams(location.search).has('fps')});
   road.layout(HALLS); road.start(); window.ROAD = road;
   document.querySelectorAll('.darrow').forEach(b => b.addEventListener('click', () => road && road.step(b.classList.contains('l') ? -1 : 1)));
