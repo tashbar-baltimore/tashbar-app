@@ -11,7 +11,7 @@ const M = {sheva:'\u05B0', chs:'\u05B1', chp:'\u05B2', chk:'\u05B3', chirik:'\u0
 const VOW = {'\u05B8':'kometz','\u05B7':'pasach','\u05B6':'segol','\u05B5':'tzeirei','\u05B4':'chirik','\u05B9':'cholam','\u05BB':'kubutz',
   '\u05B1':'chataf','\u05B2':'chataf','\u05B3':'chataf','\u05B0':'sheva','\u05C7':'katan'};
 const SHORTV = ['pasach','segol','chirik','kubutz'], BGDKPT = 'בגדכפת', SOFIS = 'ךםןףץ';
-const KATAN_WORDS = ['כָּל','בְּכָל','וּבְכָל','וּבְשָׁכְבְּךָ'];   // וּבְשָׁכְבְּךָ: "oo-v'shoch-b'chaw" (REVIEW 2026-12-17) // Kometz Katan words with no Sheva to show it (learned one by one)
+const KATAN_WORDS = ['כָּל','בְּכָל','וּבְכָל','וּבְשָׁכְבְּךָ','חָכְמָה','וְחָכְמָה'];   // וּבְשָׁכְבְּךָ: "oo-v'shoch-b'chaw" (REVIEW 2026-12-17) // Kometz Katan words with no Sheva to show it (learned one by one)
 // one cluster per letter: its base letter and its marks
 function clusters(w){ const out=[]; for(const ch of w){ if(/[\u05D0-\u05EA]/.test(ch)) out.push({b:ch,m:''}); else if(/[\u05B0-\u05C7]/.test(ch)&&out.length) out[out.length-1].m+=ch; else if(ch!=='\u05F3'&&ch!=="'") throw new Error('Unknown mark in '+w+': U+'+ch.codePointAt(0).toString(16)); } return out; }
 /* analyze(word) -> {letters:[...], neks:[...], needs:[step ids], beats}. When unsure it asks for MORE (a later step), never less. */
@@ -268,6 +268,14 @@ const BOOKS = [
   ['הַשַּׁעַר פָּתוּחַ','hash-sha-ar paw-soo-ach','The gate is open.'],
   ['רֵיחַ טוֹב','ray-ach tov','A good smell.'],
   ['לוּחַ עַל הַקִּיר','loo-ach al hak-keer','A board on the wall.']]},
+ {id:'every', name:'Every day', cover:'כָּל', lines:[
+  ['כָּל יוֹם','kol yom','Every day.'],
+  ['כָּל יֶלֶד','kol ye-led','Every child.'],
+  ['חָכְמָה גְּדוֹלָה','choch-maw g\'do-law','Great wisdom.'],
+  ['כֹּהֵן וְקָרְבָּן','ko-hayn v\'kor-bawn','A kohen and a korban.'],
+  ['כָּל הַסְּפָרִים','kol has-s\'faw-reem','All the sefarim.'],
+  ['כָּל הַמִּשְׁפָּחָה','kol ham-mish-paw-chaw','The whole family.'],
+  ['תּוֹרָה וְחָכְמָה','to-raw v\'choch-maw','Torah and wisdom.']]},
  {id:'shabbos', name:'Shabbos table', cover:'נֵר', kodesh:true, lines:[
   ['שַׁבָּת שָׁלוֹם','shab-baws shaw-lom','Good Shabbos.'],
   ['נֵרוֹת שַׁבָּת','nay-ros shab-baws','Shabbos candles.'],

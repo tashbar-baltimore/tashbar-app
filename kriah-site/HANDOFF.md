@@ -109,7 +109,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### Warm-up Garden (PRACTICE) - session_01BjtXCTg6L1eSwQXSa2DcFu since 06:22 UTC 12-18
 - Done: every Garden game reads the one record; HOS-1218-15 a miss costs a step, quietly (race: same one again after 0.8 s; Catch: one back; Build: last piece off; Which picture?: comes back at the end; tests/play-miss.js).
 - Lessons: a tapped mix-up's fix shows both memory pictures (quest.js `mixOf`); warm-up drill "Which one is ...?" (course.js `drill`): his pair 4, else a most-mixed taught pair 2; not scored. Looked at both sizes. Next: more most-mixed drills in the Garden. Checks: check-items, play-lessonfix. Waits: hear-it-tap-it (recordings).
-- REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of f06faad: right; only taught pairs (knownBefore), sounds/names checked over 5144 cards; no change.
+- REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of f06faad: right; only taught pairs (knownBefore), sounds/names checked over 5144 cards; no change. FOR PRACTICE (SHIP, 01WBvMX1, 06:47): tests/play-miss.js FAILs on c8c413159: at 1366, after its setup (he rises to Gatekeeper), the garden door tap never opens the garden (KK.garden times out on `.kkring [data-g=race]`); not the ceremony (waited 14 s), no door shut, courtyard not 'going'; play-garden passes.
 ### HEART (heart.js)
 - Done: wins, welcome back, calm, chest, shield, his shelf in My palace, land-won line.
 - Waits on: secret places (KRIAH-HEART-1, 3 of 10), his own room (a picture), the moon shield (HoS).
@@ -135,8 +135,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   "Grown-up: read it to him" (`KKSay.why`). Waits on: the 167 recordings (+9 tour-* lines added after they were sent): mp3, `art/sounds/` + rows, ids in `REC`; play-noread, check-voice.
 - REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
 ### MORE-READING (library.js books) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:31 UTC 12-18
-- 6 little books, checked words only (ddd6981, 6ad47b9, 9f9f7ed, 7911a12c7): A fish moves @12, A cloud moves @23, A white cloud @29, A big lion @54,
-  A small garden @36 (Pasach), A pretty city @39 (Chirik). check-library pins each opening lesson. Next: Segol/Tzeirei, Shuruk/Sheva books.
+- 7 little books, checked words only (ddd6981, 6ad47b9, 9f9f7ed, 7911a12c7, b86531536): A fish moves @12, A cloud moves @23, A white cloud @29, A big lion @54, Every day @58,
+  A small garden @36 (Pasach), A pretty city @39 (Chirik). check-library pins each. FOR LIB: analyze() marks Kometz-Katan words 'line', so they wait for the Siddur Palace (58), not lesson 56.
 ### HEBREW-PROOF DONE 06:29 (session_01AAtYyjqmz7XoaVhpozvfqz): all pointed words linted (clean, no Divine Name); 674 words, meanings,
   pegs, library, course.js, Bereishis by eye. Fixed fc128a02c (זָקָן = a beard; doubled letters). Second eye 06:35 (011PPoh4ju3Q): right, +3 Yuds.
 ### SHIP (the branch, the pre-live link, the one pull request)
