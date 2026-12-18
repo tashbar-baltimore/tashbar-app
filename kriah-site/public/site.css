@@ -885,3 +885,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 /* HOS-1218-3: the opening tour's button (tour.js); on a phone a round map under the sound button, so the top row still fits */
 .kktourb i{font-style:normal}
 @media (max-width:640px){.kktop .kktourb{position:absolute;right:8px;top:54px;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;font-size:20px;display:grid;place-items:center}.kktop .kktourb span{display:none}}
+/* HOS-1218-11: a new nekudah alone (no letter over it), big and dark */
+.qbig.glyph.alone{min-width:1.2em;text-align:center;overflow:visible}.qbig.glyph.alone bdi{display:inline-block;font-size:300%;line-height:.5;transform:translateY(-42%)}
+/* the lock on a 3D door's sign sits beside its name, clear of the picture (HOS-1218-4: nothing on a picture) */
+.kkhang .kklock{top:auto;bottom:.25em;right:-1.2em;width:1.5em;height:1.5em;font-size:.8em}

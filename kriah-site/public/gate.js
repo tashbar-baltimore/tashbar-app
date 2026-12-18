@@ -366,7 +366,7 @@ async function welcome(o){
   front.querySelectorAll('[data-kk]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; tap(b, () => { snd('tap'); close(); (b.dataset.kk==='join'?o.join:o.signin)(); }); });
 }
 /* pointing at a place says its name (WORLD-PLAN section 8); today's door says what it is, not the lesson's letter names */
-const hoverSay = b => { if(!root.KKSay) return; const d = b.dataset || {}; const t = d.door==='read' ? "Today's lesson!" : d.door==='grownups' || d.kk==='grownups' ? 'For grown-ups' : d.kk==='add' ? 'Add a reader' : (b.querySelector('span') || b).textContent; KKSay.label(t); };
+const hoverSay = b => { if(!root.KKSay) return; const d = b.dataset || {}; const t = d.door==='read' ? "Today's lesson!" : d.door==='grownups' || d.kk==='grownups' ? 'For grown-ups' : d.kk==='add' ? 'Add a reader' : (b.querySelector('.kkhang b') || b.querySelector('span') || b).textContent.trim(); KKSay.label(t); };
 /* a non-reader finds himself by his own shield (WORLD-PLAN section 8): the shield he chose, on his button */
 const shieldOf = k => { const H=root.KriahHeart, x = H && k && H.SHIELDS.find(s => s[0]===k); return x ? H.shieldArt(x, 'onplaque', 64).replace('style="', `style="background-image:url('${A('kk-shields')}');`) : ''; };
 async function readers(o){

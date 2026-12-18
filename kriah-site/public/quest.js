@@ -226,7 +226,10 @@ function meet(s, stage, ad){
   const m = s.it, P = PG(), p = m.kind==='let' ? P.letters[m.t] : m.kind==='nek' ? P.neks[m.t] : null;
   { const C0 = Q.o.S.course = Q.o.S.course || {}; C0.met = C0.met || []; if((m.kind==='let'||m.kind==='nek') && !C0.met.includes(m.t)) C0.met.push(m.t); }   // the Library shelf fills as he meets them
   const pic = p && p.pic ? `<img class="qposter" src="art/${esc(p.pic)}.webp" alt="${esc(p.word||'')}">` : p && p.svg ? `<div class="qsvg">${p.svg}</div>` : '';
-  const c = card(stage, `<div class="qmeet">${pic}<div class="qbig glyph">${heb(m.glyph)}</div></div>
+  /* HOS-1218-11 ("Kometz says aw ... then Alef ... a Mem with the Kometz. What does it want with me?"): a new nekudah is shown ALONE,
+     on its own (no letter over it), like the little T in its picture; the letter it sits under comes on the next screen, where they join */
+  const glyph = m.kind==='nek' && /^[אמ][\u05B0-\u05BC\u05C1\u05C2\u05C7]+$/.test(m.glyph) ? '\u00A0'+m.glyph.slice(1) : m.glyph;
+  const c = card(stage, `<div class="qmeet">${pic}<div class="qbig glyph${glyph!==m.glyph?' alone':''}">${heb(glyph)}</div></div>
     <p class="qname">${esc(m.name)}${m.sound ? ` <i>says</i> <b>${esc(m.sound)}</b>` : ''}</p>${m.hint ? `<p class="qrule">${esc(m.hint)}</p>` : ''}
     <div class="qorbs" aria-label="Say it 3 times">${[0,1,2].map(n=>`<button class="qorb" data-n="${n}" aria-label="Said it ${n+1}"></button>`).join('')}</div>`, 'meet');
   say(m.line ? m.line + ' Say it 3 times!' : p && p.line ? p.line + ' Say it 3 times!' : m.hint ? m.hint + '. Say it 3 times!' : `This is ${m.name}. Say it 3 times!`, true);
