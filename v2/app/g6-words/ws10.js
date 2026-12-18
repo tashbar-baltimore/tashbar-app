@@ -46,7 +46,7 @@ par: { who: 'Tzvi', pic: '/pics/core-f-flu0301-today.webp', alt: 'Two boys in a 
  text: 'Our comunity has a garden. We colect seeds each fall. My brother is a great companyon for the work. We conbine the dirt and the seeds. Then we compair the tall plants. Zeidy says everything we did was corect.',
  fix: [['comunity', 'community'], ['colect', 'collect'], ['companyon', 'companion'], ['conbine', 'combine'], ['compair', 'compare'], ['corect', 'correct']] },
 oops: { say: 'Eli spelled collapse as colapse. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
- wrote: 'The old shed may <b>colapse</b> in the storm.', opts: ['The next letter is l, so col: keep both l’s.', 'Collapse starts with k.', 'Collapse ends in a z.'], right: 0, n: 'l',
+ wrote: 'The old shed may <b>colapse</b> in the storm.', opts: ['Collapse is col + lapse: keep both l’s.', 'Collapse starts with k.', 'Collapse ends in a z.'], right: 0, n: 'l',
  why: 'col + lapse: <b>collapse</b>.', pay: 'Both l’s stay!', w: 'collapse' },
 done: { say: 'I can spell con, com, col and cor!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something to collect at home. Spell collect and correct.' }
 });
