@@ -75,6 +75,7 @@ const Gate = window.KriahGate;
 function front(){ if(window.KriahHeart) KriahHeart.apply(K.S); if(!Gate) return home(); const w=K.S.withToday;
   if(w && w.day===today()) return court();
   const auto = picked; picked = false;   // he already tapped his name on the readers' gate: it opens by itself
+  if(!K.S.tourSeen && window.KriahTour){ tourNext = true; KriahTour.preload(); }   // his first time in: the tour is ready when the gate opens
   Gate.gate({name:who||'Yanky', fresh:!(window.KriahCourse?KriahCourse.at(K.S):0), auto, onOpen:()=>{ K.S.withToday={day:today(), who:roleWho()}; save(true); court(); }}); }
 let picked = false;
 const roleWho = () => { let r=''; try{ r=localStorage.getItem('kriah:role')||''; }catch(e){} return ({parent:'Abba', rebbe:'My rebbe', tutor:'A tutor', family:'A big brother'})[r] || 'Someone else'; };
@@ -88,7 +89,12 @@ function court(won){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.with
     line: rose ? (window.KriahHeart ? KriahHeart.rankLine(K.S, who||'', R.name) : `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!`) : won ? ((window.KriahHeart && KriahHeart.castle && KriahHeart.castle(K.S, today(), CL.at(K.S))) || `Great work today${who?', '+who:''}!`) : K.S.fromOld ? 'Show what you can read!' : (window.KriahCourse?KriahCourse.at(K.S):0) ? ((window.KriahHeart && KriahHeart.greet(K.S, today(), who||'')) || `Today: ${L.t}. ${land.line}`) : 'Your first lesson is ready. Today you start reading!',
     onGo: d => { if(d==='read') (K.S.fromOld ? placePage() : startCourse()); else if(d==='garden') Gate.garden({locked:gardenLocked(), onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='trace') tracePage(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
       else if(d==='library'){ roomBack='court'; room(ROOMS.find(x=>x.id==='library')); } else if(d==='treasury'){ roomBack='court'; room(ROOMS.find(x=>x.id==='treasury')); } else if(d==='map') palace();
-      else if(d==='grownups') home(); else startPage().catch(fail); }}); }
+      else if(d==='grownups') home(); else if(d==='tour') tour(L.u); else startPage().catch(fail); }});
+  if(tourNext && !won && !rose) tour(L.u); tourNext = false; }
+/* HOS-1218-3: the opening tour of the kingdom (tour.js): by itself the first time he walks in, then from the courtyard's "The kingdom" button. Its gold button is his first step: the golden door. */
+let tourNext = false;
+function tour(here){ if(!window.KriahTour) return; KriahTour.play({here, onEnd:()=>{ if(!K.S.tourSeen){ K.S.tourSeen=true; save(); } },
+  onGo:()=>{ const d=document.querySelector('.kkdoor[data-door=read]')||document.querySelector('.kkdock [data-door=read]'); if(d) d.click(); }}); }
 const app = document.getElementById('app');
 const heb = s => esc(s).replace(/[\u0590-\u05FF][\u0590-\u05FF\s\/]*[\u0590-\u05FF]|[\u0590-\u05FF]/g, m=>'<bdi dir="rtl" class="hx">'+m+'</bdi>');
 const esc = t => String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

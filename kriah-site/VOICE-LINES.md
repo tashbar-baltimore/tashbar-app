@@ -206,5 +206,14 @@ Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups
 | demo-put | Put it here! |
 | demo-look | Look at this one. |
 | demo-which | Which picture goes with it? |
+| tour-kingdom | This is your kingdom! |
+| tour-road | Your road starts here. |
+| tour-here | You are here! |
+| tour-gatekeeper | Here you become a Gatekeeper! |
+| tour-guard | Here, a Palace Guard! |
+| tour-captain | Here, a Captain! |
+| tour-advisor | Here, a Royal Advisor! |
+| tour-prince | At the top, you become a Prince! |
+| tour-go | This is your kingdom. Let's go! |
 
 The room's lights ("{letter}: yours for good!", "read it to light it!", "coming soon!") are under "Waiting for the rebbe's recordings" (a letter's name inside).

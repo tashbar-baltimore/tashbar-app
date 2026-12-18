@@ -4,7 +4,12 @@ async function passGate(p, shot){
   await p.waitForSelector('.kkname, .kkdoor', {timeout:20000});
   if (await p.$('.kkname:not(.away)')) { if (shot) { await p.waitForTimeout(2600); await shot('gate-name'); } await p.click('.kkname', {force:true}); }
   await p.waitForSelector('.kkdoor', {timeout:25000}); await p.waitForTimeout(300);
+  await skipTour(p, shot);
 }
+// his first time in, the opening tour of the kingdom plays over the courtyard (tour.js): the grown-up's Skip
+async function skipTour(p, shot){ try{ await p.waitForSelector('.kktour', {timeout:1500}); }catch(e){ return; }
+  if (shot) { await p.waitForTimeout(6000); await shot('tour'); }
+  await p.click('.kktour [data-t=skip]', {force:true}); await p.waitForSelector('.kktour', {state:'detached', timeout:5000}); }
 async function adult(p){ await passGate(p); await p.click('.kktop [data-door=grownups]', {force:true}); await p.waitForSelector('#app .panel'); }
 // sign-up: from the welcome gate (signed out) or straight from "Who is bringing him?" (signed in)
 async function start(p, role, shot){
@@ -36,4 +41,4 @@ async function garden(p, g){
   await p.click(wide ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]', {force:true});
   await p.waitForSelector(`.kkdock [data-g=${g}]`, {timeout:20000}); await p.waitForTimeout(400); await p.click(`.kkdock [data-g=${g}]`, {force:true});
 }
-module.exports = {passGate, adult, start, mic, named, place, garden};
+module.exports = {passGate, skipTour, adult, start, mic, named, place, garden};
