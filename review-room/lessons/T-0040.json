@@ -715,23 +715,128 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
+  "g5_noConfusion": 4,
   "g6_flow": 5,
-  "g7_realTeaching": 5,
-  "g8_fairContent": 3,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer",
-  "scoredVersion": 1,
-  "date": "2026-12-14",
-  "notes": {
-   "g5_noConfusion": "nextDay trust question could be defended for Shmuel's postcard; check 'two of the accounts' when all three tell the walk.",
-   "g8_fairContent": "Some proof lists left out real proof; several wrong choices were silly; the right choice was often the longest."
-  },
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-18",
   "wrongAnswers": [],
-  "mustFix": [],
+  "proofCheck": [
+   {
+    "q": "Which account could only be written by someone who was there?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the fireman care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Coach Levi care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the report's point of view?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the newsletter's point of view?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Mendel never tell how many buildings burned?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the boy never tell how many boys tried out?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do two of the accounts share?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do two of the accounts share?",
+    "ok": "yes"
+   },
+   {
+    "q": "The report and Mendel both tell good news. How is it the same, and how is it different?",
+    "ok": "yes"
+   },
+   {
+    "q": "How are the two good-news lines different?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account should Chaim trust to tell how much of the city burned?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account should Moshe trust for the number?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the man's memory care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the boy's diary care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do both accounts share?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do both accounts share?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account would you trust for why the fire spread so fast?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account would you trust for why the lights went out?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Account 2 care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does only Mr. Klein tell about Zeidy?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do all three tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the bus company care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account tells every parent that all the boys are all right?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scenes 9 and 13 (ask 3), and both their twins: two wrong choices name the same account (two 'The fireman: ...', two 'Yaakov: ...', two 'The memory: ...', two 'The boy: ...'), so the odd one out is the answer without reading. Give each choice a different account (e.g. scene 9: 'Mendel's letter: he lived downtown through it'; in the two-account twins make one wrong choice 'Both are just as good: each was there' or add a third account).",
+   "Scene 13, twin of ask 2 (big snow): the right choice 'Both tell the day the plows came.' echoes 'both' in the question while the wrong choices are plain facts, so it can be picked by its form. Say it as a fact like the others: 'The plows came on Tuesday.'",
+   "Scene 6: the wrong choice 'He did not know how big the fire was, so he left it out.' is not ruled out by the text (he writes Monday night, before the city's count) and could also be true. Replace with a guess the text rules out, e.g. 'He was not downtown, so he never saw the fire.' (he carried seforim out of his store)."
+  ],
+  "shouldFix": [
+   "Scene 7 twin: 'Nobody had electricity for a while.' overstates (3,000 homes, not nobody); say 'The power went out.'",
+   "Scene 13 pickHints for asks 1 and 3 ('Wind and hours are in Account B', 'Which account tells the cause?') rule out two choices on the first miss; teach the move instead.",
+   "Next day ask 2: 'every parent' / 'every boy' and 'to parents' let him match words; reword the ask ('Which account would calm a worried father most?').",
+   "Scene 4 picture: a steam engine in a museum; a 1904 fire-engine or train-to-Baltimore picture would set the scene better."
+  ],
+  "notes": "Strong ladder step and texts; the trust questions and one twin can be answered by the shape of the choices, not by reading.",
   "fixedAfterScoring": [
    "nextDay: asks which account tells EVERY parent that all the boys are all right.",
    "Check: 'Which fact do all three tell?'; Dovid's chuppah line counts as proof.",
