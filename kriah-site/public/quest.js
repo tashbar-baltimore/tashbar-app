@@ -297,8 +297,8 @@ function model(s, stage, ad){
 function together(s, stage, ad){ const it = s.it; card(stage, face(it));
   ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Do it together.' : 'Read it together, out loud:'} <b>${esc(it.say)}</b></p>`; ad.hidden = false; go(Q.W.front, it.ear ? 'We did it' : 'We read it', next, 300); }
 /* every few minutes he stands up (kids with gaps and ADHD do not sit still long) */
-function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','🧍'],['Jump 3 times!','🦘'],['March in place, 5 steps!','🥁'],['Touch your toes, then reach the sky!','🙌']], m = moves[Math.floor(Math.random()*moves.length)];
-  const sc = card(stage, `<div class="qbig ear">${m[1]}</div><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]); Q.W.G.pose(3);
+function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','kk-yanky-salute'],['Jump 3 times!','kk2-yanky-cheer'],['March in place, 5 steps!','kk-yanky-step-3'],['Touch your toes, then reach the sky!','kk-yanky-jump']], m = moves[Math.floor(Math.random()*moves.length)];
+  const sc = card(stage, `<img class="qmove" src="art/${m[1]}.webp" alt=""><p class="qname">${esc(m[0])}</p>`, 'stretch');   // CLEAR-5: Yanky, painted like the room, shows the move (was a flat emoji) say('Royal stretch! ' + m[0]); Q.W.G.pose(3);
   let sd = false; const sgo = () => { if(sd || !Q || !sc.isConnected) return; sd = true; Q.W.G.pose(1); next(); }; setTimeout(sgo, 5000); Q.W.tap(sc, sgo); }   // HOS-1218-12: a tap on the card goes on at once   // nothing to tap: the stretch moves on by itself (HOS-1218-6)
 
 /* HEART: the treasure chest: a real word he can read now, a gift (no Right / Not yet) */

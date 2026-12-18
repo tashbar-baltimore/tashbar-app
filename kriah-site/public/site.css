@@ -927,3 +927,6 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkmiss{color:#8a93a3!important;opacity:.55;transition:opacity .15s,color .15s}
 .btiles.resting,.pchoices.resting{pointer-events:none;opacity:.6;transition:opacity .15s}
 
+
+/* CLEAR-5: the royal stretch shows Yanky doing the move, in the room's painted style */
+.qcard.stretch .qmove{display:block;height:clamp(120px,24vh,210px);width:auto;margin:0 auto 6px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
