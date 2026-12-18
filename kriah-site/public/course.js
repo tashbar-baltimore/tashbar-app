@@ -288,6 +288,21 @@ const TWINS = [['בּ','כּ','Beis has a corner. Kaf is round.'],['ב','כ','Ve
  ['ט','מ','Tes opens at the top. Mem opens at the bottom.'],['ס','ם','Samech is round. Mem at the end is a box.'],['ע','צ','Tzadik has a straight back. Ayin does not.'],['ד','ך','Chaf at the end goes down low.'],
  ['בּ','ב','Dot: b. No dot: v.'],['כּ','כ','Dot: k. No dot: ch.'],['פּ','פ','Dot: p. No dot: f.'],['תּ','ת','Dot: t. No dot: s.'],['שׁ','שׂ','Dot on the right: sh. Dot on the left: s.'],
  ['kometz','pasach','Kometz is a little T: aw. Pasach is a flat line: ah.'],['segol','tzeirei','Segol: three eggs, eh. Tzeirei: two eggs, ay.'],['chirik','tzeirei','Chirik: one dot, ee. Tzeirei: two dots, ay.'],['cholam','shuruk','Dot up high: o. Dot in the Vov: oo.']];
+/* PRACTICE: a quick look-alike drill in the warm-up (points, not reading; never scored). The pair he really mixes up (his look-alike
+   card just came): 4 cards, each asked twice, the two swapping places. Otherwise one of the look-alikes children mix up most (TWINS),
+   only when both are taught and one is not solid yet (slipping first, then the newest), by turns from day to day: 2 cards. */
+function drill(S, K, day, teach){
+  const st = id => SY() ? SY().state(S, id) : 'new', idOf = x => (NEK[x] ? 'N:' : 'L:') + x, rank = {slipping:0, missed:0, new:1, once:1};
+  let pair = teach && teach.twins && teach.twins[0], n = 4;
+  if(!pair){ n = 2; const ok = TWINS.filter(t => K.has(t[0]) && K.has(t[1]) && (t[0]!=='shuruk' && t[1]!=='shuruk' || K.has('ו') && K.has('מ')));   // Shuruk sits in a Vov after Mem: מוּ
+    const w = t => Math.min(...[t[0], t[1]].map(x => rank[st(idOf(x))] ?? 9)), best = ok.length ? Math.min(...ok.map(w)) : 9;
+    const xs = ok.filter(t => w(t)===best && best < 9); if(!xs.length) return [];
+    pair = xs[(typeof day==='number' ? day : 0) % xs.length]; }
+  const [a, b] = NEK[pair[0]] && NEK[pair[1]] ? [pair[0], pair[1]] : pair[0]===teach?.t || !teach ? [pair[0], pair[1]] : [pair[1], pair[0]];
+  const c = K.has('מ') ? 'מ' : 'בּ', face = x => NEK[x] ? (x==='shuruk' ? 'מוּ' : nfc(c+NEK[x][0])) : x;   // a nekudah sits on a letter he knows
+  const card = (x, l, r) => NEK[x] ? {show:`${face(l)}   ${face(r)}`, say:sayOf(face(x)), kind:'pick', ask:`Which one says "${sayOf(face(x))}"?`, answer:face(x), drill:1}
+    : {show:`${l}   ${r}`, say:NAME[x], kind:'pick', ask:`Which one is ${NAME[x]}?`, answer:x, drill:1};
+  return [card(a, b, a), card(b, b, a), card(a, a, b), card(b, a, b)].slice(0, n); }
 function meet(t, K){   // everything the "meet" screen needs for one new thing
   if(t==='sheva') return {kind:'nek', t, glyph:'מ'+NEK[t][0], name:NEK[t][1], sound:'a quick sound', hint:RULES.sheva.hint, rule:RULES.sheva.line, ex:RULES.sheva.ex,
     line:'Sheva. Two dots. Quick!', how:'Point to it. He says it 3 times, tapping a light each time.', twins:[]};   // this lesson is the Sheva he says (at the start); the quiet one comes next lesson, so not "Shh!"
@@ -310,6 +325,7 @@ function lesson(i, S, day){
   out.teach = []; if(S && S.sys && out.review.length){ const mix = S.sys.mix||{}, ids = out.review.map(x=>x.why).filter(id=>/^[LN]:/.test(id||'') && SY().state(S, id)==='slipping');
     for(const id of ids){ const tok = id.slice(2), m = meet(tok, K0); const codes = Object.keys(mix).map(c=>c.split(/[:|]/)).filter(c=>c.includes(tok)), hit = x => codes.some(c=>c.includes(x[0]) && c.includes(x[1]));
       if(m.twins && m.twins.length && codes.length){ out.teach.push(Object.assign({}, m, {twins: m.twins.filter(hit).concat(m.twins.filter(x=>!hit(x)))})); break; } } }   // the pair he really mixes up comes first (when he has met both)
+  out.drill = S && S.sys && out.review.length ? drill(S, K0, day, out.teach[0]) : [];   // PRACTICE: a quick look-alike drill, "Which one is Veis?" (not scored)
   if(s.ear){ const xs = shuffle(EAR[s.ear], R); out.kind='ear'; out.ido=[xs[0]]; out.wedo=xs.slice(1,3); out.youdo=xs.slice(3,8); out.check=xs.slice(8,10).concat(xs.slice(3,4)); out.words=[]; return out; }
   if(s.phrase!=null){ const p = PHRASES[s.phrase], m = MORE[s.phrase]; out.kind='phrase';
     // each word of the line with its own sound (the line's show and say have the same number of words)
@@ -427,6 +443,6 @@ const at = S => S ? Math.min(cs(S).at, SEQ.length-1) : 0;
 const progress = S => { const a = S ? cs(S).at : 0; return {at:a, of:SEQ.length, land:LANDS[(SEQ[Math.min(a,SEQ.length-1)]||{}).u||0], pct:Math.round(100*a/SEQ.length)}; };
 
 buildMap();
-const API = {next, begin, skillsOf, teachOf, sid, skillName, stepOf, nfc, SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, PESUKIM, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, meet, sayOf, clusters};
+const API = {next, begin, skillsOf, teachOf, sid, skillName, stepOf, nfc, SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, PESUKIM, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, meet, sayOf, clusters, drill, TWINS};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahCourse = API;
 })(typeof self !== 'undefined' ? self : this);
