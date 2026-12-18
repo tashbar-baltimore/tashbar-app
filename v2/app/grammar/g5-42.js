@@ -24,7 +24,11 @@ GRU({
   alt: {
     'Dovid\'s ruler was under the radiator.': ['Under the radiator was Dovid\'s ruler.'],
     'The boys\' notes were on the desk.': ['On the desk were the boys\' notes.'],
-    'The men\'s coats hung by the door.': ['By the door hung the men\'s coats.']
+    'The men\'s coats hung by the door.': ['By the door hung the men\'s coats.'],
+    'We fixed it ourselves.': ['We ourselves fixed it.'],
+    'They found it themselves.': ['They themselves found it.'],
+    'We made the board ourselves.': ['We ourselves made the board.'],
+    'They solved it themselves.': ['They themselves solved it.']
   },
   photos: [['/pics/core-c45-b1-ch7.webp', 'The boys lean close over Avrumi\'s drawing of an esrog as one points to a dark dot near the stem'], ['/pics/core-c45-b1-ch5.webp', 'Rabbi Feldman stands by his desk beside the silver esrog box as the boys listen and take notes']],
   hook: { label: 'One or six?', title: '<em>boy\'s</em> or <em>boys\'</em>?',
