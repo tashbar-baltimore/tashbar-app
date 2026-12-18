@@ -1,0 +1,119 @@
+{
+ "batch": "GRAM-G5-B-FIX",
+ "reviewer": "REV5 (session_01NmKrTiFS9VaB1h7DrdHx4t); built none of grammar",
+ "date": "2026-12-18",
+ "kind": "re-review of every point of reviews/grammar-g5-b-3l4.json, checked in the code: each build's tiles tried for the swapped order (case and comma tiles counted), alt keys matched to builds; gr-check (right longest 10-30%, no never-right); oops pay words; big steps' from lines; played G2ONLY g5-6..10 at 1366 and 390 with misses (10 ok, 0 fail).",
+ "lessons": {
+  "grammar/g5-6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Point fixed: 'nothing' is now right once (check: 'Yehuda lifted the heavy lid.'). gr-check clean."
+   ]
+  },
+  "grammar/g5-7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Points fixed: alt for 'The archive was closed, but...', 'The date was right, and...', 'Zeidy waited, but...'. Other comma builds checked by their tiles: the swap needs a capital or lowercase word the tiles do not have ('the pages', 'we walked in', 'The page ... the page'), so it cannot be built. No never-right choice left."
+   ]
+  },
+  "grammar/g5-8": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Points fixed: alt for the four builds; big steps 3-4 start from a wrong comma ('Nosson found the key, and taped it back.', 'Yehuda, and Avrumi closed the lid.'); skill line 'I can put the comma in a compound sentence.'; oops pay 'No comma!' (no more 'Right! Right!'); gr-check clean."
+   ]
+  },
+  "grammar/g5-9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Points fixed: alt for 'Binyamin wiped the lid and opened it.' and 'Zeidy smiled and hid the key again.' (and the two-subject builds); never-right reasons gone.",
+    "Small, next touch: L2 'The boys read the newspaper and wrote down the date.' can also be built 'The boys wrote down the date and read the newspaper.' (grammatical, odd in meaning since the date comes from the paper). Add it to alt or make the second verb need the first ('...and wrote down its date')."
+   ]
+  },
+  "grammar/g5-10": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Points fixed: alt for the subordinate-clause builds that can swap ('Because the archive was closed...', 'When Yehuda lifted the box...', '...because it was torn', '...because the key fit', '...because he wanted another hunt'); 'When the lamp went out' shows two sentences; the others cannot be swapped with their tiles (no capital or comma for the other order). 'and' now right in a pick."
+   ]
+  }
+ }
+}
