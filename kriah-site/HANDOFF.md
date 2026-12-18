@@ -67,14 +67,14 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - 03:00: the sign-up mic test showed אַ (Pasach) to a boy who knows nothing yet: now "ah!" (app.js, FOR STRUCTURE); look-alike nekudah
   card guarded (Mem taught first). Waits on: `orders/KRIAH-NEK-2.md` to be SENT (FOR ROOMS-ART). Nothing else left.
 - REVIEW 03:45 UTC (session_01RHWB4A): aba2948's Kometz-on-Alef picture (Alef shape, Kometz centred under it, no other Hebrew, modest) and c33402d's six marks (dagesh in בּ כּ פּ תּ, Shin/Sin dots) looked at: right.
-### WEEK (session_018i8rBu took over 2026-12-18 05:20 UTC; before: session_01AAtYynoJjwKceXgeYE3qjp)
-- Done: `tests/play-week.js` (3 boys x 7 days at 390, story to OUT/week.md); Moshe green. Fixed W1 (a "just starting" boy's page)
-  and W2 (SOLID: the run since the last slip, 3+ on 2+ days). `tests/play-chromebook.js` (4x CPU) first cut.
-- 06:00 all 3 boys green. Dovid: test boy now reads only letters+Kometz (PLACE's lone hole was right). Yosef: FOR SPINE (system.js
-  today()) and HEART (greet) fixed in place: 'then back to' names his lesson now; a repair day greets with the repaired skill.
-- 05:55 play-chromebook (4x CPU): door to room 3.1 s, to first card 4.4 s (goal 3): left is the 2 s door walk + Start 1 s (1218-12's). Today's room pictures now load in the courtyard (room.js `prewarm`, gate.js court3 at 2.5 s). FOR ROOMS-STAGE: fit() fixed for a zoomed card (play-room green). REVIEW 05:56: 832841b (1218-12) and 79a941b (1218-4) read: right.
-- REVIEW (session_01RHWB487gdhCwa1dvhX5zEe) FOR WEEK: 870a4a8 read and right, except push() counted all of the day's reads, not the
-  run of right reads its comment names: 2 slips + 3 rights the same day stayed 'slipping'. Fixed to count the run (smallest change).
+### WEEK (session_01AAtYynoJjwKceXgeYE3qjp, 2026-12-18)
+- Done: `tests/play-week.js` (Moshe from Alef, Dovid at Pasach to the Tower gate, Yosef mixes Beis/Veis; 7 days, 390). Fixed: W1 "just starting" parent saw only "Start the checkup"; W2 SOLID lost the same day (jewel said "for
+  good", card 0 solid; extra right reads now counted on the day's last entry, x[4]; solid skills back weekly, 2 warm-up places); W5 the
+  evening card says "Done today: ... Next time: ..."; W6 a right "point to" tap (src 'k') no longer clears a misread skill (Yosef got
+  "Fix it: Kometz"). Next: run `tests/play-chromebook.js` (4x CPU, 1366x768).
+- FOR HEART: W7 a placed boy gets "27 new crown jewels!" on day 2 (checkup reads + first warm-up turn many skills solid at once).
+- FOR PLACE: W8 a boy who reads everything right is asked ~100 cards; the intro says "about 10 minutes" and "He looks at the sky".
+
 ### STRUCTURE (DONE 03:24 UTC, session_01RHWB4AadgYrmngrR2ysfxB)
 - app.js split, no change in behaviour: app-door.js (sign-in, sign-up, microphone), app-grownups.js (boys, class, school, Voice Library,
   lock), app-palace.js (reward, palace, rooms, Treasury, shelf), app-garden.js (Garden games, Read a page, race); app.js the rest.
