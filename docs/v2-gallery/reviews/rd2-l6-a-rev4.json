@@ -6,14 +6,14 @@
  "how": "Every item of r6-1..r6-5 dumped from the data (story chunks, picks, taps with their cards as gr-unit.js splits them, sorts, Who's right?, builds with alt). Two-right test on every item: each wrong choice put in; every tap read for another word or phrase that also answers the ask (and for repeated words); every sort card tried in every bin; every build tried with unused tiles left out and its decoy in. Facts checked (32 degrees, salt water freezes lower, sand grips, pretreat). Shabbos lines read (r6-1 the Friday drive is before Shabbos; shul on Shabbos only talk). Rule 11: Level 6 words. Who's right?: right Yehuda/Binyamin/Avrumi, Avrumi/Yehuda/Avi, Binyamin/Naftali/Dovid, Chaim/Eli/Tzvi Hirsch, Naftali/Avrumi/Chaim; every face right at least once, none wrong 3 in a row. Screens not looked at by REV4; play test G2ONLY run by REV4.",
  "lessons": {
   "reading/r6-1": {
-   "verdict": "Needs work",
+   "verdict": "Pass (RD2-L6-A-FIX re-review)",
    "scores": {
     "skill": 4,
     "hook": 4,
     "review": 4,
     "teach": 4,
-    "together": 2,
-    "practice": 2,
+    "together": 4,
+    "practice": 4,
     "big": 4,
     "mistakes": 4,
     "mixed": 4,
@@ -22,20 +22,39 @@
     "pictures": 4,
     "words": 4
    },
-   "wrong_answers": [
-    {
-     "item": "we 'Tap two clues that the sun was down.' (story part 1)",
-     "why": "'four' (at four in the morning) is a clue too; a boy who taps four and dark is marked wrong. The hint 'Look in the second sentence' is not in the ask."
-    },
-    {
-     "item": "L2 'Tap the words: no one knew who.' find never, found, out",
-     "why": "The words are 'We never found out who'; a boy who taps who as well is marked wrong (who is a card, once)."
-    }
-   ],
    "notes": [
     "Fix: ask 'In the second sentence, tap two clues that the sun was down.' (or find four too, with 'Tap three clues'); add who to the find of the second tap.",
-    "Small: check 'What does anonymous mean?' shows story part 7, which never uses the word; show part 5 (Abba's line) instead."
-   ]
+    "Small: check 'What does anonymous mean?' shows story part 7, which never uses the word; show part 5 (Abba's line) instead.",
+    "Re-review note: L25 'Tap four words: no one knew who.' 'Someone' (Someone left us fresh challos) also says the giver was unknown; ask 'Tap the four words in a row that show no one knew who.' or accept it."
+   ],
+   "before_fix": {
+    "verdict": "Needs work",
+    "wrong_answers": [
+     {
+      "item": "we 'Tap two clues that the sun was down.' (story part 1)",
+      "why": "'four' (at four in the morning) is a clue too; a boy who taps four and dark is marked wrong. The hint 'Look in the second sentence' is not in the ask."
+     },
+     {
+      "item": "L2 'Tap the words: no one knew who.' find never, found, out",
+      "why": "The words are 'We never found out who'; a boy who taps who as well is marked wrong (who is a card, once)."
+     }
+    ],
+    "scores": {
+     "skill": 4,
+     "hook": 4,
+     "review": 4,
+     "teach": 4,
+     "together": 2,
+     "practice": 2,
+     "big": 4,
+     "mistakes": 4,
+     "mixed": 4,
+     "check": 4,
+     "walkaway": 4,
+     "pictures": 4,
+     "words": 4
+    }
+   }
   },
   "reading/r6-2": {
    "verdict": "Pass",
@@ -61,7 +80,7 @@
    ]
   },
   "reading/r6-3": {
-   "verdict": "Needs work",
+   "verdict": "Pass (RD2-L6-A-FIX re-review)",
    "scores": {
     "skill": 4,
     "hook": 4,
@@ -72,62 +91,49 @@
     "big": 4,
     "mistakes": 4,
     "mixed": 4,
-    "check": 1,
+    "check": 4,
     "walkaway": 4,
     "pictures": 4,
     "words": 4
    },
-   "wrong_answers": [
-    {
-     "item": "check 'Tap what Avrumi did for Shaul.' find shook, hand",
-     "why": "He also whispered 'You were great' to Shaul; 'great' / 'whispered' answers the ask too. And 'shook his hand': a boy who taps his is marked wrong."
-    }
-   ],
    "notes": [
     "Fix: make it a pick ('What did Avrumi do before he took the prize?' He shook Shaul's hand. / He ran to Zeidy. / He asked for the prize.) or ask 'Tap two words: what did he do with Shaul's hand?' with find shook, hand and no his.",
     "The three kinds are taught with a clear rule (a question beginning asks the reader; a character asking is someone talking) and the oops item teaches it; every pick holds to it."
-   ]
+   ],
+   "before_fix": {
+    "verdict": "Needs work",
+    "wrong_answers": [
+     {
+      "item": "check 'Tap what Avrumi did for Shaul.' find shook, hand",
+      "why": "He also whispered 'You were great' to Shaul; 'great' / 'whispered' answers the ask too. And 'shook his hand': a boy who taps his is marked wrong."
+     }
+    ],
+    "scores": {
+     "skill": 4,
+     "hook": 4,
+     "review": 4,
+     "teach": 4,
+     "together": 4,
+     "practice": 4,
+     "big": 4,
+     "mistakes": 4,
+     "mixed": 4,
+     "check": 1,
+     "walkaway": 4,
+     "pictures": 4,
+     "words": 4
+    }
+   }
   },
   "reading/r6-4": {
-   "verdict": "Needs work",
+   "verdict": "Pass (RD2-L6-A-FIX re-review)",
    "scores": {
     "skill": 4,
     "hook": 4,
     "review": 4,
     "teach": 4,
     "together": 4,
-    "practice": 1,
-    "big": 4,
-    "mistakes": 1,
-    "mixed": 4,
-    "check": 4,
-    "walkaway": 4,
-    "pictures": 4,
-    "words": 4
-   },
-   "wrong_answers": [
-    {
-     "item": "L3 tap 'Tap the words with ful or less parts.' (A careful fearless boy will help unless it is too icy)",
-     "why": "Unless has the letters less, and the ask names letters (MISTAKES 88). Ask by meaning: 'Tap the words where ful means full of or less means without.'"
-    },
-    {
-     "item": "oops fix 'The story shows that Shmuli is kind.' (extra: tells)",
-     "why": "Tiles may be left unused, so 'The story shows Shmuli is kind.' (that left out) is right English and fixes the word; not in alt (MISTAKES 96). Add it to alt or drop that from the line."
-    }
-   ],
-   "notes": [
-    "Strong lesson: every trait pick names an action, and the sort keeps 'shows' apart from 'tells'."
-   ]
-  },
-  "reading/r6-5": {
-   "verdict": "Needs work",
-   "scores": {
-    "skill": 4,
-    "hook": 4,
-    "review": 4,
-    "teach": 4,
-    "together": 2,
-    "practice": 1,
+    "practice": 4,
     "big": 4,
     "mistakes": 4,
     "mixed": 4,
@@ -136,25 +142,98 @@
     "pictures": 4,
     "words": 4
    },
-   "wrong_answers": [
-    {
-     "item": "L3 sort why 'Only the story has people. Only the facts have numbers.'",
-     "why": "False: the story has a number (Reb Gedalya was eighty-nine), and the facts have people (Some people spread sand). Say: 'The story tells about Shmuli and Reb Gedalya. The facts tell what is true about salt, water and sand. Snow and salt are in both.' Same in big 6's why ('People are in the story')."
-    },
-    {
-     "item": "we 'Tap two words: what sits on ice?' find thin, layer",
-     "why": "What sits on the ice is water (a thin layer of water); water is the plainer answer, and it is a card twice. Ask 'Tap two words: how much water sits on the ice?' or find layer, water with one water card."
-    }
+   "notes": [
+    "Strong lesson: every trait pick names an action, and the sort keeps 'shows' apart from 'tells'."
    ],
+   "before_fix": {
+    "verdict": "Needs work",
+    "wrong_answers": [
+     {
+      "item": "L3 tap 'Tap the words with ful or less parts.' (A careful fearless boy will help unless it is too icy)",
+      "why": "Unless has the letters less, and the ask names letters (MISTAKES 88). Ask by meaning: 'Tap the words where ful means full of or less means without.'"
+     },
+     {
+      "item": "oops fix 'The story shows that Shmuli is kind.' (extra: tells)",
+      "why": "Tiles may be left unused, so 'The story shows Shmuli is kind.' (that left out) is right English and fixes the word; not in alt (MISTAKES 96). Add it to alt or drop that from the line."
+     }
+    ],
+    "scores": {
+     "skill": 4,
+     "hook": 4,
+     "review": 4,
+     "teach": 4,
+     "together": 4,
+     "practice": 1,
+     "big": 4,
+     "mistakes": 1,
+     "mixed": 4,
+     "check": 4,
+     "walkaway": 4,
+     "pictures": 4,
+     "words": 4
+    }
+   }
+  },
+  "reading/r6-5": {
+   "verdict": "Pass (RD2-L6-A-FIX re-review)",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
    "notes": [
     "Facts are right at this level: 32 degrees, salt water must get colder to freeze, salt is slow on very cold days, sand only grips.",
     "Small: check tap 'what sand cannot do' (does, not, melt): a boy may add ice; 'Tap three words' pins it."
-   ]
+   ],
+   "before_fix": {
+    "verdict": "Needs work",
+    "wrong_answers": [
+     {
+      "item": "L3 sort why 'Only the story has people. Only the facts have numbers.'",
+      "why": "False: the story has a number (Reb Gedalya was eighty-nine), and the facts have people (Some people spread sand). Say: 'The story tells about Shmuli and Reb Gedalya. The facts tell what is true about salt, water and sand. Snow and salt are in both.' Same in big 6's why ('People are in the story')."
+     },
+     {
+      "item": "we 'Tap two words: what sits on ice?' find thin, layer",
+      "why": "What sits on the ice is water (a thin layer of water); water is the plainer answer, and it is a card twice. Ask 'Tap two words: how much water sits on the ice?' or find layer, water with one water card."
+     }
+    ],
+    "scores": {
+     "skill": 4,
+     "hook": 4,
+     "review": 4,
+     "teach": 4,
+     "together": 2,
+     "practice": 1,
+     "big": 4,
+     "mistakes": 4,
+     "mixed": 4,
+     "check": 4,
+     "walkaway": 4,
+     "pictures": 4,
+     "words": 4
+    }
+   }
   }
  },
  "three_changes": [
   "Taps: read every tap's card row for a second word that answers the ask (r6-1 four and who, r6-3 great/whispered and his, r6-5 water); give the count and pin the place.",
   "r6-5: the sort why lines are false (the story has a number, the facts have people); rewrite them by what each tells about.",
   "r6-4: ask the ful/less tap by meaning, not letters; alt or a new line for the 'shows that' build."
- ]
+ ],
+ "re_review": {
+  "row": "RD2-L6-A-FIX",
+  "by": "REV4 (session_01WBvMX3XMUyay7ycvD1dbVJ)",
+  "date": "2026-12-18 05:30 UTC",
+  "result": "PASS: every point fixed, 0 wrong answers; G2ONLY r6-1..5: 5 OK 0 FAIL"
+ }
 }
