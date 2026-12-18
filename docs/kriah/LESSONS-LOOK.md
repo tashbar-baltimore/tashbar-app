@@ -174,3 +174,15 @@ Walked: lessons 1-10 (every screen kind, 1366x768 and 390x844), the courtyard an
 | A9 | Courtyard, 390 | A jewellery stand, a tree and books float on a band under the fountain; "Garden, after your lesson" locked plaque and two arrows (3, 4) | CLEAR-2 | CLEAR-2 |
 
 Yardstick, the stretch card (looked at 1366 and 390): 1 pass, 2 pass (no gold), 3 pass (a tap goes on), 4 pass for 2 of 3 moves (A2 waits on the order), 5 pass (one painted style), 6 pass, 7 n/a (not a learning card).
+
+## CLEAR-2, the courtyard on a phone, 2026-12-18 15:10 UTC (session_016N866tFFisnfQMD6NS7rgv)
+Yardstick points 1-7 (pass/fail; 7 is for learning cards: n/a). Looked at as a made-up boy, scale 1.
+
+| Screen | 1 next in 2 s | 2 one gold | 3 no dead/locks | 4 every picture a job | 5 one style, nothing covered | 6 phone clean | 7 |
+|---|---|---|---|---|---|---|---|
+| 390x844 before the lesson | pass | pass | pass | pass | pass | pass | n/a |
+| 390x844 after today's lesson (Garden gold, lesson "Next time") | pass | pass | pass | pass | pass | pass | n/a |
+| 360x640 before / after | pass | pass | pass | pass | pass | pass (top row one line) | n/a |
+| 768x1024 tablet before / after | pass | pass | pass | pass | pass (Yanky clear) | pass | n/a |
+| 390x844 picture courtyard (reduced motion) | pass | pass | pass | pass | pass | pass (dark band below the painting, as before) | n/a |
+

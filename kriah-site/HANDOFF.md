@@ -176,3 +176,16 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Check: `node kriah-site/tests/play-firstminute.js` (both sizes); also play-room, play-nolabel, play-lessons 0-2 ok.
 - Fixed 15:40: Kometz meet picture at least 100 px at 1366; meet cards narrower, clear of the General's words. Next: play-clear on my screens;
   other seats' open items (prompt step 1). Waits on: nothing.
+### CLEAR-2, THE COURTYARD ON A PHONE (session_016N866tFFisnfQMD6NS7rgv, 12-18 from 14:22 UTC)
+- Done (gate.js `ringDock(front,o)`, `hangDock`, `playedDress`; world.js `restZ`; site.css "CLEAR-2"): on a narrow screen the gold sign hangs
+  right under the fountain and the gold door; before the lesson it is alone ("Then the Garden opens"): no ring, no locked stickers, the side
+  doors are painting (hidden as buttons on narrow only). After today's lesson (`o.played`, app.js) the places rise on the ring over their
+  shadows, the Garden wears the gold, the General says "The Garden is open. Come play!" (VOICE court-garden), the lesson goes quiet "Next
+  time" (wide doors too, for CLEAR-4: CLEAR-1 may restyle). Upright phone: he stands nearer the palace (fills more, less sky). Also: tall
+  tablet (Yanky clear of the ring), 360x640, the picture courtyard, the "Grown-up: read it to him" tag under the words (it covered the top).
+- Checks: play-path (new phone rows), play-doors (rest point), play-nolabel, check-voice pass; play-clear 390 courtyard ok.
+- FOR CLEAR-1: the top bar fold (Readers / The kingdom / For grown-ups behind one door) is yours; do it in the shared `kktop` so the
+  phone gets it. I only shrank it at <=400 px so it stays one row.
+- FOR CLEAR-6: play-clear's "courtyard after" gold 2 is the painted gold floor path behind the treasury icon (the box measured includes
+  the floor), not a gold button; count only the icon's own pixels for `.kkri`.
+- Next: match CLEAR-1's top bar on a phone when it lands; then other CLEAR seats' open items.
