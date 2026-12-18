@@ -135,7 +135,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile).
 
 ### ROOMS-WORLD (world.js, gate.js, kksound.js)
-- Done: courtyard, doors, walking in, ceremonies, "Where does he start?" at the end of sign-up, parent card shows his week.
+- Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls.
 - Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE.
 
 ### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
