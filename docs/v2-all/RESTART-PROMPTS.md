@@ -1,5 +1,7 @@
 # Restart prompts (one chat per job)
 
+> **Newer (2026-12-18): use `RESTART-2026-12-18.md`**, one prompt for every chat, written after the HoS's answers of 12-18. This page is kept for its job blocks.
+
 How: open a new Claude Code chat on the tashbar-app repository, paste the TOP PART, then ONE job block under it. Each job is in `STATUS.md`. Focus: Grades 2-8 (HoS 2026-12-15). Start with B0 (the four games into 2.0), A8b, A9, then C1-C2. Nothing goes live from 2.0 for now: the one spot is the board. One chat per job; never two chats on one job.
 
 ## TOP PART (paste first, every time)
