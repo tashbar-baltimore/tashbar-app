@@ -28,7 +28,7 @@ var CH = [
   'Binyamin had not won the game. But he had beaten his own fast hand. And he knew that one day soon, he would win a real game against Zeidy.'
 ];
 GRU({
-  id: 'rd-r6-2', code: 'RDG.L06.02', game: { game: 'word-tower', skill: 'RDG.L06.02' }, shufPicks: true,
+  id: 'rd-r6-2', code: 'RDG.L06.02', game: { game: 'word-tower', skill: 'RDG.L06.02' }, shufPicks: true, per: 5,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell what a character wants and what stands in his way.',
   builds: 'Level 6, Lesson 1: get ready to read: key words and a word part',
