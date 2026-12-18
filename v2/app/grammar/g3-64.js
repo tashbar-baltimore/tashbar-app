@@ -6,8 +6,10 @@
    Break-tested: only words that just add -er and -est (tall, fast, loud, small, long, cold, old, slow, soft, high, warm, short):
    words that double a letter (big), drop e (nice) or change y (happy) are Lesson 65; more and most are Lesson 69, so long words
    (beautiful) never come; good/bad (better, best) never come.
+   Every compare word describes a noun after is/was (Eli is faster), never an action (ran faster is an adverb: Lesson 68).
    Two-right test: every blank is pinned by than (-er), by the ... of all / of the three / of the week (-est), or by very (the
    plain word: very louder is wrong); a pick never offers two forms that fit.
+   Every count choice (two, three or more, none) is right at least once in practice and once in the check (MISTAKES 47).
    The sort is by meaning (how many things are compared), never by the ending a boy can see.
    Who's right?: Dovid (we), Naftali (L2), Avi (check).
    Builds on: Level 3, Lesson 61 (adjectives). Story: Zeidy's bell (g1-ding). Seat 3L. */
@@ -25,7 +27,7 @@ GRU({
     pic: '/pics/g1-ding-p2.webp', alt: 'Shmuli and Eli race happily toward the swinging bell on its post while Hop peeks out of a barrel',
     pair: [{ text: 'Eli is fast.' }, { text: 'Eli is <b>faster</b> than Shmuli.' }], point: 'Faster compares two boys.',
     lines: ['<b>Zeidy hung a big bell.</b>', 'The boys raced to ring it.', 'Today: words that compare.'] },
-  hookb: P(WW, S('Eli ran ___ than Shmuli.'), ['fast', 'faster', 'fastest'], 1, 'Than: two boys. <b>Faster</b>.', { pay: 'Faster!' }),
+  hookb: P(WW, S('Eli is ___ than Shmuli.'), ['fast', 'faster', 'fastest'], 1, 'Than: two boys. <b>Faster</b>.', { pay: 'Faster!' }),
   warm: [
     P('Which word is the adjective?', S('Zeidy has a loud bell.'), ['has', 'loud', 'bell'], 1, 'What kind of bell? <b>Loud</b>.'),
     P('Which one is punctuated right?', '', ['Monday, June 1, 2026', 'Monday June 1 2026', 'Monday, June, 1 2026'], 0, 'After the weekday and before the year: <b>Monday, June 1, 2026</b>.')
@@ -33,10 +35,10 @@ GRU({
   teach: [
     { label: '-er', title: 'Two things: add <em>-er</em>.', text: 'Eli is faster than Shmuli.',
       steps: [['Two boys: <b>Eli</b> and <b>Shmuli</b>.', [0, 4], 'hB'], ['<b>Faster than</b>: -er, then than.', [2, 3], 'hD']],
-      end: 'Two things: -er and than.' },
+      end: 'Short words: -er and than.' },
     { label: '-est', title: 'Three or more: add <em>-est</em>.', text: 'Zeidy has the loudest bell of all.',
       steps: [['<b>Of all</b>: many bells.', [5, 6], 'hB'], ['<b>The loudest</b>: -est.', [2, 3], 'hD']],
-      end: 'Three or more: the -est.' },
+      end: 'Short words: the -est.' },
     { label: 'than or of all', title: 'Look for <em>than</em> or <em>of all</em>.', text: 'The post is taller than Eli. The tree is the tallest.',
       steps: [['<b>Taller than</b> Eli: two things.', [3, 4], 'hA'], ['<b>The tallest</b>: of all the things.', [10, 11], 'hD']],
       end: 'Than: -er. The ... of all: -est.' }
@@ -49,12 +51,12 @@ GRU({
   ],
   levels: ['Level 1: find it', 'Level 2: pick the word', 'Level 3: fix it'],
   L1: [
-    T('Eli ran faster than Shmuli.', ['faster'], TC, 'Than: <b>faster</b>.'),
-    So('Which ending fits?', BINS, [['Eli and Shmuli', 0], ['the two bells', 0], ['Pita and Hop', 0], ['all the boys', 1], ['the whole class', 1], ['the three bells', 1]], 'Two: <b>-er</b>. Three or more: <b>-est</b>.'),
-    T('Hop is the smallest of all.', ['smallest'], TC, 'Of all: <b>smallest</b>.'),
-    P(HM, S('Pita is slower than Eli.'), ['two', 'three or more', 'one'], 0, 'Slower than Eli: <b>two</b>.'),
+    T('Eli is faster than Shmuli.', ['faster'], TC, 'Than: <b>faster</b>.'),
+    So('Which ending fits?', BINS, [['Eli and Shmuli', 0], ['the two bells', 0], ['Pita and Hop', 0], ['all the boys', 1], ['all the runners', 1], ['the three bells', 1]], 'Two: <b>-er</b>. Three or more: <b>-est</b>.'),
+    P(HM, S('The bell is very loud.'), ['two', 'three or more', 'none'], 2, 'Very loud compares nothing: <b>none</b>.'),
+    P(HM, S('Pita is slower than Eli.'), ['two', 'three or more', 'none'], 0, 'Slower than Eli: <b>two</b>.'),
     T('The bell is louder than the drum.', ['louder'], TC, 'Than: <b>louder</b>.'),
-    P(HM, S('Zeidy is the oldest of us all.'), ['two', 'three or more', 'one'], 1, 'The oldest of all: <b>three or more</b>.')
+    P(HM, S('Zeidy is the oldest of us all.'), ['two', 'three or more', 'none'], 1, 'The oldest of all: <b>three or more</b>.')
   ],
   L2: [
     P(WW, S('Shmuli is ___ than Eli.'), ['tall', 'taller', 'tallest'], 1, 'Than: <b>taller</b>.'),
@@ -67,7 +69,7 @@ GRU({
   L3: [
     B('Eli is taller than Hop.', FB, 'Than: <b>Eli is taller than Hop.</b>', ['tallest'], { show: fixit('Eli is tallest than Hop.') }),
     B('Zeidy has the loudest bell of all.', FB, 'Of all: <b>Zeidy has the loudest bell of all.</b>', ['louder'], { show: fixit('Zeidy has the louder bell of all.') }),
-    B('Shmuli ran faster than Pita.', FB, 'Than: <b>Shmuli ran faster than Pita.</b>', ['fastest'], { show: fixit('Shmuli ran fastest than Pita.') }),
+    B('Shmuli is faster than Pita.', FB, 'Than: <b>Shmuli is faster than Pita.</b>', ['fastest'], { show: fixit('Shmuli is fastest than Pita.') }),
     B('Hop is the smallest of all.', FB, 'Of all: <b>Hop is the smallest of all.</b>', ['smaller'], { show: fixit('Hop is the smaller of all.') }),
     B('The rope is longer than the post.', FB, 'Than: <b>The rope is longer than the post.</b>', ['longest'], { show: fixit('The rope is longest than the post.') }),
     B('This is the coldest day of the year.', FB, 'Of the year: <b>This is the coldest day of the year.</b>', ['colder'], { show: fixit('This is the colder day of the year.') })
@@ -95,14 +97,14 @@ GRU({
     T('Pita is slower than Hop.', ['slower'], TC, 'Than: <b>slower</b>.'),
     P(WW, S('Eli is the ___ boy of the three.'), ['fast', 'faster', 'fastest'], 2, 'Of the three: <b>fastest</b>.'),
     B('The bell is louder than the drum.', FB, 'Than: <b>The bell is louder than the drum.</b>', ['loudest'], { show: fixit('The bell is loudest than the drum.') }),
-    P(HM, S('This post is shorter than that one.'), ['two', 'three or more', 'one'], 0, 'Shorter than: <b>two</b>.'),
+    P(HM, S('This post is shorter than that one.'), ['two', 'three or more', 'none'], 0, 'Shorter than: <b>two</b>.'),
     W(RT, S('Hop is the ___ of all.'), ['Chaim', 'Smaller. He is small.'], ['Naftali', 'Small. No ending.'], 2, 'Of all: <b>smallest</b>.', { c: ['Avi', 'Smallest. Of all means many.'] }),
-    So('Which ending fits?', BINS, [['the bell and the drum', 0], ['Zeidy and Abba', 0], ['two ropes', 0], ['all the bells', 1], ['every boy in class', 1], ['the four posts', 1]], 'Two: <b>-er</b>. Three or more: <b>-est</b>.'),
+    So('Which ending fits?', BINS, [['the bell and the drum', 0], ['Zeidy and Abba', 0], ['two ropes', 0], ['all the bells', 1], ['every boy in the race', 1], ['the four posts', 1]], 'Two: <b>-er</b>. Three or more: <b>-est</b>.'),
     P(WW, S('Shmuli is ___ than Eli.'), ['old', 'older', 'oldest'], 1, 'Than: <b>older</b>.'),
-    T('Zeidy is the oldest of us all.', ['oldest'], TC, 'Of us all: <b>oldest</b>.'),
+    P(HM, S('Eli is the fastest of the three boys.'), ['two', 'three or more', 'none'], 1, 'The fastest of the three: <b>three or more</b>.'),
     B('Hop is the softest of all.', FB, 'Of all: <b>Hop is the softest of all.</b>', ['softer'], { show: fixit('Hop is the softer of all.') }),
     P(WW, S('The rope is very ___.'), ['long', 'longer', 'longest'], 0, 'Nothing to compare: <b>long</b>.'),
-    T('The bell is higher than the fence.', ['higher'], TC, 'Than: <b>higher</b>.'),
+    P(HM, S('Pita is very slow.'), ['two', 'three or more', 'none'], 2, 'Very slow compares nothing: <b>none</b>.'),
     P(WW, S('Today is the ___ day of the week.'), ['warm', 'warmer', 'warmest'], 2, 'Of the week: <b>warmest</b>.')
   ],
   done: { say: 'I can compare with -er and -est!', pic: '/pics/g1-ding-cover.webp', alt: 'Shmuli and Eli run across a green meadow toward a big brass bell on a wooden post',

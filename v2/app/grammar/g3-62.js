@@ -6,6 +6,7 @@
    Break-tested: words whose first letter is not their first sound (hour, honest, unicorn, one, uniform) are never used, so the
    first letter always tells; "the" fits most blanks where a or an fits, so a pick blank before ONE thing offers a, an and two
    (never the), and the is the right answer only before a plural (the ropes, the donkeys), where a and an cannot go.
+   Every choice is right at least once in practice and once in the check (MISTAKES 47): two goes before a plural (two snacks, two apples).
    Two-right test: every pick is pinned by the noun after the blank (one or many) and its first letter; every tap sentence's find
    list holds every a, an and the in it; every fix-it has one wrong article.
    Who's right?: Avi (we), Avrumi (L2), Chaim (check).
@@ -22,7 +23,7 @@ GRU({
   photos: [['/pics/g1-pita-p2.webp', 'Pita the donkey rolls on her back in the mud with a big grin while Hop peeks from a bucket'], ['/pics/g1-pita-p4.webp', 'Shmuli and Eli pull hard on Pita\'s red rope while Pita sits still in the mud'], ['/pics/g1-pita-p5.webp', 'Eli holds up a purple fig while Pita looks up eagerly and Zeidy laughs']],
   hook: { label: 'Pita the donkey', title: '<em>A</em> or <em>an</em>?',
     pic: '/pics/g1-pita-p1.webp', alt: 'Pita the donkey sits in a mud puddle by the red barn, looking pleased, while Hop hides in a flower pot',
-    pair: [{ text: '<b>a</b> fig' }, { text: '<b>an</b> apple' }], point: 'An goes before a vowel: a, e, i, o, u.',
+    pair: [{ text: '<b>a</b> fig' }, { text: '<b>an</b> apple' }], point: 'An goes before a vowel sound: a, e, i, o, u.',
     lines: ['<b>Pita the donkey sat in the mud.</b>', 'Zeidy had an idea.', 'Today: a, an and the.'] },
   hookb: P(WW, S('Pita sat in ___ mud puddle.'), ['a', 'an', 'two'], 0, 'Mud starts with m: <b>a</b> mud puddle.', { pay: 'A!' }),
   warm: [
@@ -30,12 +31,12 @@ GRU({
     P(WW, S('The donkey wagged ___ tail.'), ['it\'s', 'its', 'it'], 1, 'Whose tail: <b>its</b>.')
   ],
   teach: [
-    { label: 'a', title: '<em>A</em> before a consonant.', text: 'Eli has a fig.',
+    { label: 'a', title: '<em>A</em> before a consonant sound.', text: 'Eli has a fig.',
       steps: [['<b>Fig</b> starts with f.', [3], 'hA'], ['F is not a vowel: <b>a</b> fig.', [2, 3], 'hD']],
-      end: 'Not a vowel? Use a.' },
-    { label: 'an', title: '<em>An</em> before a vowel.', text: 'Pita saw an apple.',
+      end: 'Not a vowel sound? Use a.' },
+    { label: 'an', title: '<em>An</em> before a vowel sound.', text: 'Pita saw an apple.',
       steps: [['<b>Apple</b> starts with a.', [3], 'hA'], ['A is a vowel: <b>an</b> apple.', [2, 3], 'hD']],
-      end: 'Vowels: a, e, i, o, u. Use an.' },
+      end: 'A vowel sound first? Use an.' },
     { label: 'the', title: '<em>The</em>: one or many.', text: 'The boys pulled the rope.',
       steps: [['<b>The boys</b>: more than one.', [0, 1], 'hA'], ['<b>The rope</b>: just one.', [3, 4], 'hD']],
       end: 'A, an and the are articles.' }
@@ -61,7 +62,7 @@ GRU({
     W(RT, S('Eli sat on ___ big rock.'), ['Chaim', 'An. It is one rock.'], ['Yehuda', 'Two. There are lots.'], 2, 'Big starts with b: <b>a</b> big rock.', { c: ['Avrumi', 'A. Big starts with b.'], pay: 'Avrumi got it!' }),
     P(WW, S('Shmuli and Eli pulled ___ ropes.'), ['a', 'an', 'the'], 2, 'Ropes is more than one: <b>the</b> ropes.'),
     P(WW, S('Hop hid in ___ empty pot.'), ['a', 'an', 'two'], 1, 'Empty starts with e: <b>an</b> empty pot.'),
-    P(WW, S('Pita wants ___ snack.'), ['an', 'a', 'two'], 1, 'Snack starts with s: <b>a</b> snack.')
+    P(WW, S('Pita wants ___ snacks.'), ['an', 'a', 'two'], 2, 'Snacks is more than one: <b>two</b> snacks.')
   ],
   L3: [
     B('Pita ate an apple.', FB, 'Apple starts with a: <b>Pita ate an apple.</b>', ['a'], { show: fixit('Pita ate a apple.') }),
@@ -100,7 +101,7 @@ GRU({
     P(WW, S('Hop hid in ___ old boot.'), ['a', 'an', 'two'], 1, 'Old starts with o: <b>an</b> old boot.'),
     T('A donkey and an ox ate hay.', ['A', 'an'], TAR, 'Articles: <b>A</b> donkey, <b>an</b> ox.'),
     B('Shmuli has an itch.', FB, 'Itch starts with i: <b>Shmuli has an itch.</b>', ['a'], { show: fixit('Shmuli has a itch.') }),
-    P(WW, S('Pita is ___ funny donkey.'), ['an', 'a', 'two'], 1, 'Funny starts with f: <b>a</b> funny donkey.'),
+    P(WW, S('Pita ate ___ apples.'), ['an', 'a', 'two'], 2, 'Apples is more than one. A and an go with one: <b>two</b> apples.'),
     T('Eli gave the donkey an apple.', ['the', 'an'], TAR, 'Articles: <b>the</b> donkey, <b>an</b> apple.'),
     P('Which word goes with an?', S('an ___'), ['egg', 'fig', 'rope'], 0, 'Egg starts with e: <b>an egg</b>.')
   ],

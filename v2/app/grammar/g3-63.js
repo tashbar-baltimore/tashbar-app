@@ -6,6 +6,7 @@
    (3) a date in the middle of a sentence gets a comma after the year too (On March 3, 2026, Shmuli ...).
    The comma before "and" (the serial comma): taught and used as in Level 2, Lesson 13, and never the point of an item: every build
    with it also takes the list without it (alt), and no pick, tap or count turns on that one comma.
+   Every count choice (one, two, three) is right at least once in practice and once in the check (MISTAKES 47).
    Two-right test: every "punctuated right" pick has one right choice (the others miss a date comma, add a comma after the subject,
    or put one between two actions); every count is of date commas only; every weekday is the true weekday of its 2026 date.
    Tiles: a comma is its own tile (PV.WTOK); the decoy is an extra comma tile.
@@ -38,7 +39,7 @@ GRU({
     { label: 'actions', title: 'A list can be <em>actions</em>.', text: 'Shmuli ate toast, drank milk, and smiled.',
       steps: [['Three actions: <b>ate toast</b>, <b>drank milk</b>, <b>smiled</b>.', [1, 2, 4, 5, 8], 'hB'], ['A comma after each one but the last.', [3, 6], 'hD']],
       end: 'Three or more actions: commas, then and.' },
-    { label: 'the weekday', title: 'The day of the week gets a <em>comma</em>.', text: 'He lost it on Tuesday, March 3, 2026.',
+    { label: 'the weekday', title: 'In a date, the weekday gets a <em>comma</em>.', text: 'He lost it on Tuesday, March 3, 2026.',
       steps: [['The day of the week: <b>Tuesday</b>. Then a comma.', [4, 5], 'hA'], ['Between the day and the year: a comma.', [8], 'hD']],
       end: 'Tuesday, March 3, 2026.' },
     { label: 'in the middle', title: 'A date in the <em>middle</em>.', text: 'On March 3, 2026, Shmuli lost a tooth.',
@@ -58,7 +59,7 @@ GRU({
     P(PR, '', ['Monday, June 1, 2026', 'Monday June 1, 2026', 'Monday, June, 1 2026'], 0, 'After the weekday and before the year: <b>Monday, June 1, 2026</b>.'),
     T('Shmuli grinned, Eli clapped, and Abba laughed.', ['grinned', 'clapped', 'laughed'], 'Tap the three actions.', 'Three actions: <b>grinned, clapped, laughed</b>.'),
     P(HM, S('On March 3 2026 Shmuli lost a tooth.'), ['one', 'two', 'three'], 1, 'After 3 and after 2026: <b>two</b>.'),
-    P(HM, S('He lost it on Tuesday March 3 2026.'), ['one', 'two', 'three'], 1, 'After Tuesday and after 3: <b>two</b>.')
+    P(HM, S('He lost it on March 3 2026.'), ['one', 'two', 'three'], 0, 'Between the day and the year: <b>one</b>. The date ends the sentence.')
   ],
   L2: [
     P(PR, '', ['Eli ran, slid, and fell.', 'Eli ran slid, and fell.', 'Eli, ran, slid and fell.'], 0, 'A comma after each action but the last: <b>ran, slid, and fell</b>.'),
@@ -99,10 +100,10 @@ GRU({
     P(PR, '', ['Eli washed, dried, and packed the cups.', 'Eli washed dried and packed the cups.', 'Eli washed dried, and, packed the cups.'], 0, 'Three actions: <b>washed, dried, and packed</b>.'),
     T('Shmuli lost it on Tuesday March 3 2026.', ['Tuesday', '3'], TW, 'After Tuesday and after 3: <b>Tuesday, March 3, 2026</b>. The date ends the sentence.'),
     B('Hop hopped, sniffed, and hid.', BC, 'Three actions: <b>Hop hopped, sniffed, and hid.</b>', [','], { show: S('Hop hopped sniffed and hid.') }),
-    P(HM, S('On June 5 2026 we went to the park.'), ['one', 'two', 'three'], 1, 'After 5 and after 2026: <b>two</b>.'),
+    P(HM, S('We went to the park on June 5 2026.'), ['one', 'two', 'three'], 0, 'Between the day and the year: <b>one</b>. The date ends the sentence.'),
     W(RT, S('Abba wrote the date: Monday June 1 2026'), ['Naftali', 'Monday June 1, 2026.'], ['Chaim', 'Monday, June 1, 2026.'], 1, 'After the weekday and before the year: <b>Monday, June 1, 2026</b>.', { c: ['Yehuda', 'Monday, June, 1, 2026.'] }),
     So('Sort them. Does it need commas?', NC, [['swept dusted and mopped', 0], ['swept and mopped', 1], ['Sunday May 3', 0], ['in May', 1], ['Friday May 8 2026', 0], ['on Friday', 1]], 'Three actions or a full date: <b>commas</b>. Two actions, a month or a day alone: <b>no commas</b>.'),
-    P(PR, '', ['On May 3, 2026, Hop ate jam.', 'On May 3, 2026 Hop ate jam.', 'On May, 3, 2026, Hop ate jam.'], 0, 'Words after the year: <b>On May 3, 2026, Hop ate jam.</b>'),
+    P(HM, S('On Friday May 8 2026 Hop ate jam.'), ['one', 'two', 'three'], 2, 'After Friday, after 8 and after 2026: <b>three</b>.'),
     B('On Sunday, May 3, 2026, Eli read a book.', BD, 'Weekday, day, year, then more words: <b>On Sunday, May 3, 2026, Eli</b>.', [','], { show: S('On Sunday May 3 2026 Eli read a book.') }),
     T('On June 2 2026 Shmuli grinned.', ['2', '2026'], TW, 'Between the day and the year, and after the year: <b>On June 2, 2026, Shmuli</b>.'),
     P(PR, '', ['Shmuli smiled and showed the gap.', 'Shmuli smiled, and showed the gap.', 'Shmuli, smiled and showed the gap.'], 0, 'Only two actions: <b>no comma</b>.'),
