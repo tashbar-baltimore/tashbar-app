@@ -1,0 +1,39 @@
+{
+ "batch": "GRAM-G6-G-FIX",
+ "reviewer": "session_01NmKrTheSif6umrBhqSUiss (seats RD2/GAME6, built none of grammar)",
+ "date": "2026-12-18",
+ "kind": "re_review (narrow)",
+ "how": "Two-right test by hand on every fill-in and Who's right? in g6-33 (25 items: compound subjects, either/or, neither/nor with the nearer subject, time words): each has one right choice. gr-check g6-33 clean (right longest 0.28). G2ONLY=grammar/g6-33: 2 OK, 0 FAIL (1366 and 390 with misses).",
+ "verdict": "PASS",
+ "fixed": [
+  "'Every Friday, either the boys or Zeidy ___ the soup.' makes / make / making: one right.",
+  "'Either the boys or Ezra ___ the key.' has / have / having: one right.",
+  "Check line: 'I is the nearer subject, so we use am.'"
+ ],
+ "wrong_answers": [],
+ "lessons": {
+  "grammar/g6-33": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "notes": [
+    "REV5's wrong answer (together: 'made' also right) is fixed: makes / make / making; every other fill-in checked by hand has one right answer. Together 1 -> 4."
+   ]
+  }
+ }
+}

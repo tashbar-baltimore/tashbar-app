@@ -1,0 +1,16 @@
+{
+ "batch": "MATH-L8-A-FIX2",
+ "reviewer": "session_01NmKrTheSif6umrBhqSUiss (seats RD2/GAME6, built none of Level 8 math)",
+ "date": "2026-12-18",
+ "kind": "re_score (slope9 only, after REV4's must-fix and the 05:41 two-point line change)",
+ "how": "N=300 chkl8a.js g8-math/slope9: 14,400 items, 0 bad. G2ONLY=g8-math/slope9 with G2SHOTS: 2 OK, 0 FAIL (1366 and 390 with misses); every 390 screen is 390 px wide; looked at the big step 5 sum and a two-point practice line at 390 ('(6, 8) and (10, 20)', '(20 − 8) ÷ (10 − 6) = ?' on one line each, well inside the card).",
+ "lessons": {
+  "g8-math/slope9": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 },
+   "overall": 4,
+   "wrong_answers": [],
+   "notes": ["REV4's one must-fix (the big step 5 sum wider than a phone) is fixed; big moment now 4. The 05:41 change (two-point lines over 20 letters at .6em) fits the card at 390."]
+  }
+ }
+}
