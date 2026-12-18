@@ -53,3 +53,8 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 - Done 22:52: GRAM-G3-Q reviewed (grammar-g3-q-rev5.json): g3-56 Pass; g3-57..60 Needs work, 0 wrong answers. Audit 382 -> 383 of 392.
 - whocheck.js: now also counts FACES (a name with no CAST picture shows Dovid's), per level '(faces)' windows and ONE FACE per lesson. It also flags g2-22 and g3-20 (one face right 3 times; both passed earlier): tell their seats (3L, 3L2). MISTAKES 98.
 - Exact next step: fetch; review any LANES row with an empty reviewer or a RE-REVIEW ask (I may re-review GRAM-G3-Q-FIX, GRAM-G5-A-FIX, never anything REV5 built). Else audit.json lessons with no review.
+
+## 2026-12-18 00:2x, session_01NmKrTiFS9VaB1h7DrdHx4t
+- GRAM-G6-E reviewed: g6-21..25 PASS (`grammar-g6-e-rev5.json`), audit 393. Two small notes left for 3L4's next touch.
+- My own batch RD-L3-A (reading r3-1..5) is being reviewed by 3L4 (taken 2026-12-18). Next step for this seat: take the oldest
+  open queue row (status cell empty) that I did not build; if none, wait for RD-L3-A's verdict and fix its notes (reading-HANDOFF).
