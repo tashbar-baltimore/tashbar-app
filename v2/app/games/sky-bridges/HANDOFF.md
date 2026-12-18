@@ -3,6 +3,12 @@
 HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.0 Sky Bridges ... rebuild The Sky Bridges in 2.0
 (v2/app/games/), starting from your newest work." Rules: docs/v2-all/PROMPT.md (G0-G8).
 
+## ZOOM AND TRICKS (2G2, 2026-12-18, HoS: "if you know the answer, you can zoom through ... do flips and tricks"; `docs/v2-all/ZOOM-AND-TRICKS.md`)
+- A right first try within 4.5 s (`ZOOM` in game.js; not again, not after How to do it, not a coin-flip check) sets `W.zoom(true)`: the planks count 1.7x faster, he walks over 1.8x faster with a gold trail, and the next fact comes 90 ms after landing (220 before). No money for speed.
+- Each zoomed crossing plays a trick (world.js `TRICKS`: Spin, Flip, Cartwheel, Twist, High jump; never the same twice in a row; every 4th zoom in a row a Double flip), turning him about his middle; Reb Ezra hops along. The name pops over him (`trickPop`, `.sk-trick`) with a whoosh (`sfx-whoosh-2`).
+- Streak names change each time (`STREAK`: On fire!, Super builder!, Unstoppable!, Bridge master!) at 3, 7 and 13 in a row.
+- Looked at F7, 1366 and 390, 6-9 quick answers each: tricks varied, no errors. Next: GDIR may re-score feel (5) and something new (7).
+
 ## Done
 - bank.js: 1.0 src/GameSky.js (branch claude/work-game-G-E1G-4) unchanged inside; SKYBANK: 22 levels in ladder order, 938 facts, items without
   their key, THE JUDGE.

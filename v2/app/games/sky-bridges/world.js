@@ -388,6 +388,15 @@ export async function createSky(canvas) {
 
   /* ---------- building: the count, then land, tip and fall, or stick out ---------- */
   let job = null, countSpeed = 1, ticker = null;
+  /* ZOOM AND TRICKS (HoS 2026-12-18: "if you know the answer, you can zoom through ... do flips and tricks"): a quick right answer
+     counts the planks and walks him over faster, and he does a trick on the way, never the same one twice in a row */
+  let zoom = false, trick = null, lastTrick = -1, combo = 0, onTrickF = null, trailT = 0;
+  const TRICKS = [{ n: 'Spin!', y: 1, hi: 0.7 }, { n: 'Flip!', z: 1, hi: 1.1 }, { n: 'Cartwheel!', z: -1, hi: 0.5 }, { n: 'Twist!', tw: 1, hi: 0.9 }, { n: 'High jump!', hi: 1.8, tuck: 1 }];
+  const BIG = { n: 'Double flip!', z: 2, hi: 1.9 };
+  function startTrick() { combo++; let T;
+    if (combo % 4 === 0) T = BIG; else { let i; do i = Math.floor(Math.random() * TRICKS.length); while (i === lastTrick); lastTrick = i; T = TRICKS[i]; }
+    trick = { T, k: 0 }; hop = 0; onTrickF && onTrickF(T.n); }
+  const qT = new THREE.Quaternion(), vT = new THREE.Vector3(), zAx = new THREE.Vector3(0, 0, 1), yAx = new THREE.Vector3(0, 1, 0);
   /* v: what he typed; r: THE JUDGE's answer; onDone(kind) kind = 'land' | 'short' | 'long' */
   /* look = true: the friend's beam in "Check the beam" (3G re-review): laid across the gap so the boy sees it reach, fall short or stick out; it never falls and is not a bridge */
   function build(v, r, onDone, look, onFall) {
@@ -410,7 +419,7 @@ export async function createSky(canvas) {
     const g = beamOf(shown, it.op === '÷' ? cf : (j => cf(j)), u, true); g.position.set(x0, 0, 0); road.add(g); gap.beam = g;
     const right = it.op === '÷' ? Number(r) * it.b : (gap.whole ? gap.whole - start : r), len = shown * u, need = gap.whole ? (gap.whole - start) * u : w;
     const res = Math.abs(len - need) < 1e-6 && same ? 'land' : len < need - 1e-6 ? 'short' : same ? 'land' : 'long';
-    const dur = Math.min(1.05, 0.06 * shown + 0.15) / countSpeed;
+    const dur = Math.min(1.05, 0.06 * shown + 0.15) / countSpeed / (zoom ? 1.7 : 1);
     job = { kind: 'count', g, n: shown, k: 0, dur, res, onDone, onFall, u, x0, right, need, colour: cf, v, look: !!look };
     tick(true);
   }
@@ -486,7 +495,7 @@ export async function createSky(canvas) {
   function cross(onDone, early) {   /* he walks over his beam to the far side, by the edge where the next gap opens (his cart rolls after him) */
     const fx = far ? farX : edge, fl = far ? far.userData.len : 0, kind = gap && gap.kind;
     const x1 = !far ? edge : kind === 'spire' ? fx - 0.2 : kind === 'market' ? fx - fl / 2 + 3 : fx + fl / 2 - 2.4;
-    walk = { k: 0, x0: boyX, x1, onDone, early: !!early, g0: guideX }; shot('cross'); }
+    walk = { k: 0, x0: boyX, x1, onDone, early: !!early, g0: guideX, z: zoom }; shot('cross'); if (zoom) startTrick(); else combo = 0; }
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now;
@@ -525,17 +534,24 @@ export async function createSky(canvas) {
     if (drop) stepDrop(raw); if (tip) stepTip(raw); stepNet(dt);
     if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { const o = c.userData.o; if (c.isSprite) c.material.opacity = (o || 0.75) * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = o ? o * (0.8 + 0.2 * pulse) : 0.2 + 0.18 * pulse; }); }
     /* the walk across */
-    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / 7.5));   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - 2.6 - walk.g0) * ease(walk.k - 0.15);
-      cartX = boyX + 0.75; shot('cross');
+    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / 7.5)) * (walk.z ? 1.8 : 1);   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - 2.6 - walk.g0) * ease(walk.k - 0.15);
+      cartX = boyX + 0.75; shot('cross'); if (walk.z && (trailT -= raw) <= 0) { trailT = 0.06; emit(GL, boyX - 0.3, 0.5, 0.2, 2, 0.4, 1); }   /* zoom: a gold trail behind him */
       if (walk.early && walk.k >= 0.55 && !walk.came) { const f = walk.onDone; walk.onDone = null; walk.came = true; arrive(); f && f(); }   /* GDIR feel: the next fact comes up while he is still crossing */
       if (walk && walk.k >= 1.02) { const W = walk; walk = null; if (!W.came) arrive(); W.onDone && W.onDone(); W.then && W.then(); } }   /* arrive once: a second arrive would swallow the new gap */
     const ph = t * 11, bm = drop ? drop.mood : walk ? 'walk' : cheer > 0 ? 'cheer' : oops > 0 ? 'oops' : shrug > 0 ? 'shrug' : waiting ? 'think' : 'idle';
     pose(boy, bm, t, dt, ph); pose(guide, walk && walk.k > 0.15 && walk.k < 1.12 ? 'walk' : drop && (drop.ph === 'climb' || drop.ph === 'net') ? 'kneel' : talk > 0 ? 'point' : 'idle', t + 1.3, dt, ph + 1.2);   /* Reb Ezra kneels at the top of the ladder to help him up */
     hop = Math.max(0, hop - dt * 2.6); const hy = Math.sin(Math.min(1, hop / 0.6) * Math.PI) * 0.5 * (hop > 0 ? 1 : 0);
     if (drop) { boy.position.set(drop.x, drop.y, 0.2); boy.rotation.y += (drop.face - boy.rotation.y) * Math.min(1, dt * 10); }
-    else { boy.position.set(boyX + (oops > 0 ? -Math.min(0.5, (1.6 - oops) * 1.2) : 0), deckY(boyX) + hy, 0.2);
-    boy.rotation.y += ((walk ? Math.PI / 2 : bm === 'think' ? 0.75 : 0.45) - boy.rotation.y) * Math.min(1, dt * 8) + (shiver > 0 ? Math.sin(t * 50) * 0.05 : 0); }
-    guide.position.set(guideX, deckY(guideX), -0.6); guide.rotation.y += ((walk && walk.k < 1.12 ? Math.PI / 2 : 0.6) - guide.rotation.y) * Math.min(1, dt * 6);
+    else { if (boy.userData.ry != null) { boy.rotation.set(0, boy.userData.ry, 0); boy.userData.ry = null; }   /* the trick's turn is undone before the walk turns him */
+    boy.position.set(boyX + (oops > 0 ? -Math.min(0.5, (1.6 - oops) * 1.2) : 0), deckY(boyX) + hy, 0.2);
+    boy.rotation.y += ((walk ? Math.PI / 2 : bm === 'think' ? 0.75 : 0.45) - boy.rotation.y) * Math.min(1, dt * 8) + (shiver > 0 ? Math.sin(t * 50) * 0.05 : 0);
+    if (trick) { trick.k += raw / 0.85; const T = trick.T, k = Math.min(1, trick.k), e = ease(k), arc = Math.sin(k * Math.PI);
+      boy.userData.ry = boy.rotation.y; boy.position.y += arc * T.hi;
+      if (T.z) qT.setFromAxisAngle(zAx, -T.z * e * Math.PI * 2); else if (T.y) qT.setFromAxisAngle(yAx, e * Math.PI * 2); else if (T.tw) qT.setFromAxisAngle(yAx, Math.sin(k * Math.PI * 3) * 0.9); else qT.identity();
+      boy.quaternion.premultiply(qT); vT.set(0, 0.9, 0).applyQuaternion(qT); boy.position.x += -vT.x; boy.position.y += 0.9 - vT.y;   /* he turns about his middle, not his feet */
+      if (T.tuck) boy.scale.set(1, 1 - 0.25 * arc, 1);
+      if (trick.k >= 1) { boy.scale.set(1, 1, 1); trick = null; emit(GL, boy.position.x, 0.4, 0.2, 12, 2, 2); } } }
+    guide.position.set(guideX, deckY(guideX) + (trick ? Math.abs(Math.sin(trick.k * Math.PI * 2)) * 0.35 : 0), -0.6);   /* Reb Ezra hops along with his trick */ guide.rotation.y += ((walk && walk.k < 1.12 ? Math.PI / 2 : 0.6) - guide.rotation.y) * Math.min(1, dt * 6);
     cart.position.x = cartX; cart.position.y = deckY(cartX); cwheels.forEach(w => w.rotation.y = -cartX / 0.33);
     oops = Math.max(0, oops - dt); shrug = Math.max(0, shrug - dt);
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt); shiver = Math.max(0, shiver - dt);
@@ -611,7 +627,7 @@ export async function createSky(canvas) {
   const proj = new THREE.Vector3();
   return {
     shot, newGap, build, fix, cross, look: (v, r, cb) => build(v, r, cb, true),
-    reset() { walk = null; job = null; fallJob = null; drop = null; tip = null; nightOn = false; netOn = false; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
+    reset() { zoom = false; combo = 0; trick = null; walk = null; job = null; fallJob = null; drop = null; tip = null; nightOn = false; netOn = false; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
     gap() { return gap && { w: gap.w, kind: gap.kind, whole: gap.whole, stub: gap.stub }; },
     set band(v) { band = v; if (shotKind === 'gap' || shotKind === 'cross') shot(shotKind); }, get band() { return band; },
     /* the storm: on/off, how far behind him (2 close .. 10 far) */
@@ -625,6 +641,7 @@ export async function createSky(canvas) {
     crystalNext(on) { wantCrystal = on; },
     grab() { if (!crystal.visible || crystal.userData.take || crystal.userData.lose) return false; crystal.userData.take = true; crystal.userData.k = 0; emit(CR, crystal.position.x, crystal.position.y, 0.2, 30, 3, 3); SND.chime(); return true; },
     lose() { if (!crystal.visible) return; crystal.userData.lose = true; crystal.userData.k = 0; },
+    zoom(on) { zoom = !!on; }, zooming() { return zoom; }, onTrick(f) { onTrickF = f; },
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, wait(on) { waiting = !!on; },
     upgrades(u) { railsOn = !!u.rails; lampsOn = !!u.lamps; countSpeed = u.fast ? 1.7 : 1; eagle.visible = !!u.eagle; goldBeams = !!u.gold; },
     /* the finale: the market's lamps light, one for each crystal; the villagers cross his road; a rainbow over the Great Gap */
