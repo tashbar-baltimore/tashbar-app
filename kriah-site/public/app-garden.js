@@ -89,10 +89,13 @@ function buildPage(){
      <div class="btiles" dir="rtl">${tiles.map((t,k)=>`<button class="btile" data-k="${k}">${esc(t.p)}</button>`).join('')}</div>
      <p class="muted bhint">Start on the right.</p></div>
      <div class="row"><button data-go="home">Stop</button></div></section>`;
-    app.querySelectorAll('.btile').forEach(b=>b.onclick=()=>{ const t=tiles[+b.dataset.k];
+    app.querySelectorAll('.btile').forEach(b=>b.onclick=()=>{ const t=tiles[+b.dataset.k]; if(app.querySelector('.btiles.resting')) return;
       if(t.p===ps[at]){ const sl=app.querySelector(`.slot[data-s="${at}"]`); sl.textContent=t.p; sl.classList.add('full'); b.disabled=true; b.classList.add('used'); Game.Sound.play('sfx-pop-1'); at++;
         if(at===ps.length){ if(!slip) clean++; Stage.right(app.querySelector('.kid .big'), !slip); Game.Sound.play('sfx-coin-1'); Stage.setCount(clean); n++; setTimeout(()=>n<ws.length?one():end(), 900); } }
-      else { slip=true; miss++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); Game.Sound.play('sfx-pop-2');
+      else { slip=true; miss++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); Game.Sound.play('sfx-pop-1', .35);
+        /* a miss costs a step (HoS 2026-12-18: never more fun than a right answer): his last piece comes off its slot, and the tiles rest under a second */
+        if(at>0){ at--; const sl=app.querySelector(`.slot[data-s="${at}"]`); sl.textContent=''; sl.classList.remove('full'); const back=[...app.querySelectorAll('.btile')].find(x=>x.classList.contains('used')&&tiles[+x.dataset.k].p===ps[at]); if(back){ back.disabled=false; back.classList.remove('used'); } }
+        const box=app.querySelector('.btiles'); box.classList.add('resting'); setTimeout(()=>box.classList.remove('resting'), 700);
         const h=app.querySelector('.bhint'); h.textContent=t.i<0&&tw?`Look again: ${tw.cue}`:'Look again. Right to left.'; } });
     // his first 3 games: the hand SHOWS where to start and which piece goes first (WORLD-PLAN section 8: a non-reader is shown, not told)
     if(n===0) Stage.demo([[app.querySelector('.slot[data-s="0"]'), 'Start here!'], [app.querySelector(`.btile[data-k="${tiles.findIndex(t=>t.i===0)}"]`), 'Find this piece!'], [app.querySelector('.slot[data-s="0"]'), 'Put it here!']], ()=>{}, ()=>!!app.querySelector('.build'), (K.S.builds||[]).length>=3); };   // after 3 rounds: no hand, the ear still has the direction
@@ -154,7 +157,7 @@ function pegRound(){   // letters and nekudos he has met; a nekudah is asked amo
 function pegsPage(){
   const R=pegRound(); Stage.off();
   if(R.pool.length<3){ return notYet(`Which picture? opens once ${hisName()} has learned 3 letters in his lessons.`); }
-  let n=0, clean=0; Stage.on(); Stage.setCount(0);
+  let n=0, clean=0; const again=new Set(); Stage.on(); Stage.setCount(0);
   const one=()=>{ const it=R.qs[n], P=pegFor(it), nek=it.step==='nek', tw=(nek?ntwinsOf(it.neks[0]):twinsOf(it.parts[0]||it.show)).map(t=>t.o);
     const others=(nek?R.Nk:R.L).filter(x=>pegFor(x).name!==P.name), near=others.filter(x=>tw.includes(nek?x.neks[0]:(x.parts[0]||x.show)));
     const pick=near.concat(others.filter(x=>!near.includes(x)).sort(()=>Math.random()-.5)).slice(0,2);
@@ -164,10 +167,12 @@ function pegsPage(){
      <div class="pchoices">${ch.map((x,k)=>`<button class="pchoice" data-k="${k}"><span class="pegpic">${pegFor(x).svg}</span></button>`).join('')}</div>
      <p class="bhint">Tap its picture.</p></div>
      <div class="row"><button data-go="home">Stop</button></div></section>`;
-    app.querySelectorAll('.pchoice').forEach(b=>b.onclick=()=>{ const x=ch[+b.dataset.k];
+    app.querySelectorAll('.pchoice').forEach(b=>b.onclick=()=>{ const x=ch[+b.dataset.k]; if(app.querySelector('.pchoices.resting')) return;
       if(x===it){ if(!slip) clean++; b.classList.add('right'); Stage.right(app.querySelector('.kid .big'), !slip); Game.Sound.play('sfx-coin-1'); Stage.setCount(clean);
         app.querySelector('.bhint').textContent=P.line; app.querySelectorAll('.pchoice').forEach(c=>c.disabled=true); n++; setTimeout(()=>n<R.qs.length?one():end(), 1600); }
-      else { slip=true; b.disabled=true; b.classList.add('wrongpick'); Game.Sound.play('sfx-pop-2'); app.querySelector('.bhint').textContent=`That one is ${pegFor(x).name}. Look again.`; } });
+      else { if(!slip && !again.has(it)){ again.add(it); R.qs.push(it); app.querySelector('.hud .top span:last-child').textContent=`${n+1} of ${R.qs.length}`; }   // a miss costs a step: this one comes back at the end (HoS 2026-12-18)
+        slip=true; b.disabled=true; b.classList.add('wrongpick'); Game.Sound.play('sfx-pop-1', .35); app.querySelector('.bhint').textContent=`That one is ${pegFor(x).name}. Look again.`;
+        const box=app.querySelector('.pchoices'); box.classList.add('resting'); setTimeout(()=>box.classList.remove('resting'), 700); } });
     // his first 3 games: the hand shows the letter, then sweeps the pictures (it does not pick one for him)
     if(n===0) Stage.demo([[app.querySelector('.kid .big'), 'Look at this one.'], ...[...app.querySelectorAll('.pchoice')].map((b,k)=>[b, k ? '' : 'Which picture goes with it?'])], ()=>{}, ()=>!!app.querySelector('.pegq'), (K.S.pegrevs||[]).length>=3); };
   const end=()=>{ const day=today(), best=Math.max(0,...(K.S.pegrevs||[]).map(b=>b.clean)), nb=clean>best;
@@ -225,7 +230,12 @@ function race(){
    <div class="adult"><p class="should">He should say: <b>${esc(it.say)}</b></p><div class="answers"><button class="ok" id="r1">Right</button><button class="no" id="r0">Wrong</button></div></div></section>`;
   Stage.enter(app.querySelector('.kid .big'), false);
   t0=performance.now(); document.getElementById('r1').onclick=()=>go(true,it); document.getElementById('r0').onclick=()=>go(false,it); };
- const go=(ok,it)=>{ const ms=Math.round(performance.now()-t0), el=app.querySelector('.kid .big'); /* the race is a game: it never counts as reading (THE ONE SYSTEM B7) */ if(ok){ right++; Stage.right(el, true); Game.Sound.play('sfx-coin-1'); } else Stage.wrong(el); i++; draw(); };
+ let again=false;
+ const go=(ok,it)=>{ const ms=Math.round(performance.now()-t0), el=app.querySelector('.kid .big'); /* the race is a game: it never counts as reading (THE ONE SYSTEM B7) */
+  if(ok){ right++; again=false; Stage.right(el, true); Game.Sound.play('sfx-coin-1'); i++; return draw(); }
+  /* a miss costs him (HoS 2026-12-18: "it can't be funner to mess up"): it greys, the buttons rest under a second on his clock, then he reads the same one again (once) */
+  Stage.miss(el); app.querySelectorAll('.answers button').forEach(b=>b.disabled=true);
+  setTimeout(()=>{ if(!app.querySelector('#r0')||left<=0) return; if(again){ again=false; i++; } else again=true; draw(); }, 800); };
  const end=()=>{ clearInterval(tick); Stage.off(); const best=K.S.best||0, nb=right>best; K.S.races=(K.S.races||[]).concat([{day,right}]).slice(-30); if(nb) K.S.best=right; save();
   app.innerHTML=`<section class="panel"><h2>${right} right in one minute${nb?' — a new best!':''}</h2><p class="muted">Best so far: ${Math.max(best,right)}. Last races: ${K.S.races.slice(-7).map(r=>r.right).join(', ')}</p><div class="row"><button class="gold" data-go="home">Done</button><button data-go="race">Race again</button></div></section>`; endSay(0, nb); };
  const start=()=>{ if(tick) return; t0=performance.now(); tick=setInterval(()=>{ left--; const el=app.querySelector('.timer'); if(el) el.textContent=left; if(left<=0) end(); },1000); };

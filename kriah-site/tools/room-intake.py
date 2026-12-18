@@ -6,14 +6,14 @@ Run:  python3 -I kriah-site/tools/room-intake.py <folder with the arrived PNGs> 
 For every arrived file named kk-room-*, kk-door-* or kk-icon-* (and nothing else):
   - a picture that came on a flat green (#00FF00) or magenta (#FF00FF) background instead of a transparent one gets its
     background taken out (soft edge, the green or magenta spill taken off the outline);
-  - the original goes to art/originals/ (JPEG for an opaque room, PNG for a transparent piece; at most 1.5 MB);
+  - the original is NOT kept in the project (HoS 2026-12-18); its name goes to kriah-site/orders/RECEIVED.txt;
   - the app-ready picture goes to art/pics/ as WebP (at most 1,100 px wide and 200 KB, the library's limits):
       a room (wait, glory, secret) and its stand lip are 2048 x 1152 and are kept sharp as two halves, <name>-1.webp (left) and
       <name>-2.webp (right), 1024 x 1152 each, the way the 3D road pictures are sliced (tools/site-art.js copies both);
       a door frame or leaf: 825 x 1100; a light, an icon, a trophy, a jewel, a shield: 512 x 512; a name plate: 1024 x 320;
   - a room's -spots picture is never shown: its red dots (where it differs from the room's -wait picture and is bright red)
     become that room's light spots in kriah-site/public/rooms.json, in % of the picture, left to right then top to bottom;
-    the stand lip's box (from its -stand picture) is written there too. The -spots original is kept in art/originals/.
+    the stand lip's box (from its -stand picture) is written there too. The -spots original stays in the Art Inbox.
 After it: node tools/art-catalog.js (new rows), fill in each row (source KRIAH-ROOMS-1/-2, alt text), and look at the check
 pictures (--sheet) before anything is used: dots where the lights are, the stand box on the stand.
 Never deletes or renames a library item (art rule c): an existing file of the same name is left alone and reported.
@@ -97,18 +97,13 @@ def save_pic(name, im, report):
 
 
 def save_orig(name, im, report):
-    if im.mode == 'RGBA' and im.getchannel('A').getextrema()[0] < 250:
-        while True:
-            b = io.BytesIO(); im.save(b, 'PNG', optimize=True)
-            if b.tell() <= ORIG_MAX: break
-            im = im.resize((int(im.width * .85), int(im.height * .85)), Image.LANCZOS)
-        save_new(os.path.join(ART, 'originals', name + '.png'), b.getvalue(), report)
-    else:
-        im = im.convert('RGB')
-        for q in [92, 88, 84, 80, 75, 70]:
-            b = io.BytesIO(); im.save(b, 'JPEG', quality=q, optimize=True)
-            if b.tell() <= ORIG_MAX: break
-        save_new(os.path.join(ART, 'originals', name + '.jpg'), b.getvalue(), report)
+    # HoS 2026-12-18 ("keep this whole program as light as possible"): full-size originals are no longer kept in the project.
+    # The original stays in the Art Inbox; only its name is noted, so "what is still to come" below keeps working.
+    rec = os.path.join(ROOT, 'kriah-site', 'orders', 'RECEIVED.txt')
+    have = set(open(rec).read().split()) if os.path.exists(rec) else set()
+    if name not in have:
+        with open(rec, 'a') as fh: fh.write(name + '\n')
+        report.append('received ' + name + ' (original kept in the Art Inbox, not in the project)')
 
 
 def red_dots(spots, wait):
@@ -230,7 +225,8 @@ def main():
     if skipped: print('not a room, door or icon name (left alone):', ', '.join(skipped))
     print('rooms.json:', ', '.join(k + ' ' + str(len(v.get('spots', []))) + ' spots' for k, v in sorted(rooms.items())))
     # what is still to come, order by order (a batch often comes in parts): a name counts as in once its original is in art/originals
-    have = {f.rsplit('.', 1)[0] for f in os.listdir(os.path.join(ART, 'originals'))} if os.path.isdir(os.path.join(ART, 'originals')) else set()
+    rec = os.path.join(ROOT, 'kriah-site', 'orders', 'RECEIVED.txt')
+    have = set(open(rec).read().split()) if os.path.exists(rec) else set()   # names received (originals are not kept, HoS 2026-12-18)
     have |= set(got)
     for o in ('KRIAH-ROOMS-1', 'KRIAH-ROOMS-2', 'KRIAH-HEART-1'):
         f = os.path.join(ROOT, 'kriah-site', 'orders', o + '.md')
