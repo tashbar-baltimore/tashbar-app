@@ -201,6 +201,11 @@
     'grammar/g2-15': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.14', does: 'verbs for now: runs or run' },
     'grammar/g2-16': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.15', does: 'past, now or later: walked, walk, will walk' },
     'grammar/g2-20': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.19', does: 'verbs that change for the past: went, saw' },
+    'grammar/g2-21': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.20', does: 'join two words with not: isn\'t, don\'t' },
+    'grammar/g2-22': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.21', does: 'pick he, it or they for a noun' },
+    'grammar/g2-23': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.22', does: 'pick I or me' },
+    'grammar/g2-24': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.23', does: 'pick my, his, our or their' },
+    'grammar/g2-25': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.24', does: 'join I am, he is, we are: I\'m, he\'s, we\'re' },
     'grammar/g2-26': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.25', does: 'describing words: what kind' },
     /* Level 4 grammar (seat 3L3) -> The Switch Yard's Night Express (seat 3G, 2026-12-16); g4-8 -> PL4 Spell the Plural */
     'grammar/g4-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.01', does: 'the four kinds of sentences' },
