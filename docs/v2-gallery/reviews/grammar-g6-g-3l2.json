@@ -1,0 +1,133 @@
+{
+ "batch": "GRAM-G6-G",
+ "reviewer": "3L2 (session_01AAtYyjqmz7XoaVhpozvfqz, built none of Level 6)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read g6-31..35 line by line. Two-right test on every pick (each choice tried in its blank), every tap/find list, every Who's right?; every build checked against pv.js wbuild (exact n or alt; unused tiles allowed; first tile capitalized wherever it lands): each decoy in every slot, every swap of names, nouns and clauses, every place/time phrase moved to the front. Teach token indexes checked against PV.WTOK (all right). Kodesh lines checked (Bereishis 43:11, 45:9, 45:27, 46:29). gr-check right-longest 0.10-0.31; whocheck Yehuda, Binyamin, Avrumi, Yehuda, Binyamin (faces match, 0 windows); choices.js and focus.py clean for these. G2ONLY g6-31..35: 10 OK, 0 FAIL (1366 and 390 with misses).",
+ "lessons": {
+  "grammar/g6-31": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [
+    "Big step 3 'Yaakov saw what Yosef sent.' (tiles: Yaakov saw what Yosef sent . + which) also builds 'Yosef saw what Yaakov sent.', which is true (Bereishis 43:11, 43:25-26: Yaakov sent a gift, the brothers brought it to Yosef) and is marked wrong. Fix: add it to alt, or change the line so the swap is false."
+   ],
+   "notes": [
+    "Big step 1 'What Yosef said amazed the brothers.' also builds 'What the brothers said amazed Yosef.' (grammatical; not in the story): consider alt or a line whose swap is plainly false.",
+    "Pictures are the general newsletter desk and shul library, not the Vayigash news: 3."
+   ]
+  },
+  "grammar/g6-32": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L3 'When Yaakov called, Yosef came.' also builds 'When Yosef called, Yaakov came.' (true: Yosef sent for Yaakov, Bereishis 45:9, and Yaakov came) and is marked wrong. Fix: alt, or a line whose swap is false.",
+    "L3 'Dov shoveled, and Ezra salted the steps.' also builds 'Ezra shoveled, and Dov salted the steps.' (names swap; alt has only the clause swap). Fix: add it (and 'Dov salted the steps, and Ezra shoveled.') to alt."
+   ],
+   "notes": [
+    "Big step 3 'Yosef hugged Yaakov and wept.' swaps to 'Yaakov hugged Yosef and wept.' (false by Rashi on 46:29, Yaakov was saying Shema): fine as is."
+   ]
+  },
+  "grammar/g6-33": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every and-build has its swapped subjects and every or/nor build its flipped order with the flipped verb in alt; time words pin every tense. Small: check 'Either the boys or Ezra ___ the key.' with 'is' reads as a sentence (Ezra is the key): a different decoy (having) would be cleaner."
+   ]
+  },
+  "grammar/g6-34": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Each/everyone/nobody, both/many/several, some/all/most of, there/here/where all taught one point a screen; every reorder in alt. Small: oops fix 'There are two letters from Zeidy.' also builds 'From Zeidy there are two letters.' (needs a comma, so wrong; fine)."
+   ]
+  },
+  "grammar/g6-35": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L2 'Pharaoh lived in Egypt.' also builds 'In Egypt Pharaoh lived.' and L3 'Rabbi Gold lives in Baltimore.' also builds 'In Baltimore Rabbi Gold lives.': the lesson's own rule puts these place/time-first orders in alt ('In Shvat Ezra was born.', 'In Lakewood we will visit you.'), so a boy who builds them is marked wrong. Fix: add both to alt."
+   ],
+   "notes": [
+    "Capitals right in every item; decoy tiles differ only by a capital; seasons and directions small; split quotes kept out."
+   ]
+  }
+ },
+ "result": "Needs work: 5 WRONG ANSWERS (builds with a second right line not in alt: g6-31 big 3; g6-32 L3 When Yaakov called / Dov shoveled; g6-35 L2 Pharaoh, L3 Rabbi Gold). g6-33 and g6-34 Pass.",
+ "top3_for_builder": [
+  "Add the five second right lines to alt (or change the lines so the swap is false); re-run G2ONLY.",
+  "g6-31 big 1: 'What the brothers said amazed Yosef.' to alt or a line whose swap is false.",
+  "g6-33 check: change the 'is' decoy in 'Either the boys or Ezra ___ the key.'"
+ ]
+}
