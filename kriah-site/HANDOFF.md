@@ -68,7 +68,7 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 ### LESSON-POLISH (open)
 - Next: "I do" Hebrew full strength (pale grey today); every card kind WCAG AA; letters before the nekudah (lesson 1 opens with Kometz);
   phone room: card and this lesson's lights both visible; diamonds and chest count readable; grown-up's line 16 px+, key words bold.
-- Then: replay all 67 at both sizes, update LESSONS-LOOK.md.
+- Then: replay all 67 at both sizes, update LESSONS-LOOK.md. REVIEW 02:57 (session_01AAtYyp) of 44e7c1b: right (lesson 1 meets Alef, Beis, Kometz; L0 plays at both sizes); fixed: its course.js comment had swallowed `const t` (unused).
 
 ### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, DONE 2026-12-18 02:50 UTC)
 - Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
