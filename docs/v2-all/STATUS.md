@@ -65,3 +65,8 @@ Nothing from 2.0 goes live for now. This one spot is the board where the HoS see
 1. Kriyah Kingdom stays its own site for now.
 2. The 2.0 lesson opens its game as the second half: yes. And the games themselves move into 2.0 (the 1.0 games stay).
 3. Midbar Dash goes on.
+
+## E. Jobs J1-J11 (claimed by lock branches `claude/claim-next-J<n>`)
+| Job | Who | State | Next step |
+|---|---|---|---|
+| J2 | session_011PPoh7dQTVdUjpbgqAYbC3 | MOVING (2026-12-18 14:20 UTC): pv1-pv4 review notes fixed (pv4 "What happened?" on the mat, pv2 mixed review has a Lesson 1 trade, pv1 teach line); Who's right? and picks move each time (shufPicks); play test 0 FAIL. Handoff `docs/v2-all/pieces/J2-HANDOFF.md` | fresh review of pv1-pv4 + Yard B/E/C/J (all 4s and 5s); Yard look waits on GAME-E5-4 paintings |

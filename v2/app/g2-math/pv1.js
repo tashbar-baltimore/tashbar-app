@@ -93,7 +93,7 @@
     worked(sc, 243, ['2 boxes: write <b>2</b> in hundreds.', '4 trays: write <b>4</b> in tens.', '3 ones: write <b>3</b> in ones.', 'One digit in each place: <b>243</b>.'], 'Two hundred forty-three.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn', run: function (sc) {
-    worked(sc, 305, ['3 boxes: write <b>3</b> in hundreds.', 'No trays! Write <b>0</b> in tens.', '5 ones: write <b>5</b> in ones.', 'The 0 holds the place. Without it, 35. Too few!'], 'Three hundred five: <b>305</b>.');
+    worked(sc, 305, ['3 boxes: write <b>3</b> in hundreds.', 'No trays! Write <b>0</b> in tens.', '5 ones: write <b>5</b> in ones.', 'The 0 holds the place. Without the 0 it says 35, not 305.'], 'Three hundred five: <b>305</b>.');
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: trade', run: function (sc) {
     var step = 0, st = [[0, 12, 3], [0, 12, 3], [1, 2, 3], [1, 2, 3]];
@@ -189,5 +189,5 @@
     window.__pv.done = true;
   } });
   S.forEach(function (s, i) { s.i = i; });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv1', skill: 'I can build and read numbers to 999.', builds: 'Tens and ones (Grade 1)', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv1', skill: 'I can build and read numbers to 999.', builds: 'Tens and ones (Grade 1)', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

@@ -92,8 +92,8 @@
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['400 has no tens. Put a 0 there.', true];
     PV.ask(sc, { kind: 'who', say: 'Squeeze <em>400 + 6</em>. Who\'s right?', show: expr([400, 6]),
-      opts: [{ name: 'Avi', say: '406', pic: PIC.avi }, { name: 'Chaim', say: '46', pic: PIC.chaim }, { name: 'Eli', say: '4,006', pic: PIC.eli }], right: 0,
-      why: '400 is 4 hundreds. 46 has no hundreds! No tens, so write 0: <b>406</b>. Eli wrote too many zeros.', pay: 'Avi kept the 0 in the tens: 406.' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '46', pic: PIC.chaim }, { name: 'Avi', say: '4,006', pic: PIC.avi }, { name: 'Eli', say: '406', pic: PIC.eli }], right: 2,
+      why: '400 is 4 hundreds. 46 has no hundreds! No tens, so write 0: <b>406</b>. Avi wrote too many zeros.', pay: 'Eli kept the 0 in the tens: 406.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'squeeze', n: 931, say: 'Your turn. Squeeze it.', show: expr([30, 900, 1]), why: '900 is 9 hundreds, 30 is 3 tens, 1 one: <b>931</b>.', pay: '9 hundreds, 3 tens, 1 one.' }, 'learn', PV.go);
@@ -130,12 +130,14 @@
       PV.next('Fix it', function () { PV.ask(sc, { kind: 'stretch', n: 352, say: 'Stretch 352 the right way.', pay: '300 + 50 + 2 = 352.' }, 'learn', PV.go); });
     }; });
   } });
-  /* 8. MIXED REVIEW (Lesson 1 and Grade 1) */
+  /* 8. MIXED REVIEW (Lesson 1: zeros and trades; today: squeeze; Grade 1: 10 more) */
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var n1 = withZero(), w = R(1, 9) * 100 + R(1, 9), g = R(2, 8) * 10 + R(1, 9), h0 = R(1, 5) * 100;
     var items = [
       { kind: 'read', n: n1, v: H(n1), say: 'How many rugelach? Write the number.' },
-      I.stretch(noZero()),
+      (function () { var t = R(11, 19), o = R(1, 9), n = t * 10 + o;   /* Lesson 1: a trade (REV2 b3: the mixed review reviews more than today) */
+        return { kind: 'trade', n: n, say: 'Trade first. Then write the number.', show: '<div class="order">' + t + ' tens and ' + o + ' ones</div>', short: t + ' tens and ' + o + ' ones',
+          why: t + ' tens is 1 hundred and ' + PV.pl(t - 10, 1) + '. So it is <b>' + n + '</b>.' }; })(),
       I.squeeze(noZero(), true),
       { kind: 'more10', n: g + 10, places: 2, say: 'What is <em>10 more</em> than ' + g + '?', show: '<div class="num">' + g + ' + 10</div>', why: '10 more: the tens go up by 1. It is <b>' + (g + 10) + '</b>.' },
       { skip: 1, kind: 'count10', n: h0 + 300, say: 'Count by hundreds. What comes next?', show: '<div class="num" style="font-size:44px">' + h0 + ', ' + (h0 + 100) + ', ' + (h0 + 200) + ', ?</div>', why: 'Each jump adds one hundred. Next is <b>' + (h0 + 300) + '</b>.' }
@@ -157,5 +159,5 @@
       '<div class="home"><b>At home:</b> pick a house number. Stretch it for Abba: hundreds + tens + ones.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv2', skill: 'I can stretch a number and squeeze it back.', builds: 'Building and reading numbers to 999', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv2', skill: 'I can stretch a number and squeeze it back.', builds: 'Building and reading numbers to 999', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

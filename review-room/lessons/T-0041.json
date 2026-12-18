@@ -709,28 +709,142 @@
   "why": "Sorting short lines into claim, reason, evidence or not backed gets quick with many short arguments."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
-  "g6_flow": 4,
-  "g7_realTeaching": 4,
-  "g8_fairContent": 3,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
   "g9_graphics": 3,
   "g10_interesting": 4,
-  "g11_connection": 4,
+  "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer",
-  "scoredVersion": 1,
-  "date": "2026-12-14",
-  "notes": {
-   "g5_noConfusion": "Twins said the zoo was closer and then farther; 'accept' was loose; twin writers shared Beacon cast names.",
-   "g8_fairContent": "Answer keys right, but several wrong choices were silly or off-text, and some proof lists were off.",
-   "g9_graphics": "The Shabbos-table reading picture showed the 'real readers' answer before he answered."
-  },
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-18",
   "wrongAnswers": [],
-  "mustFix": [],
+  "proofCheck": [
+   {
+    "q": "Which account would you trust for how fast the whole yeshiva got out?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Akiva's claim, the main thing he wants you to believe?",
+    "ok": "no",
+    "note": "'I say no.' alone does not say what he says no to; key both the question sentence and 'I say no.' (proofAll)."
+   },
+   {
+    "q": "What is Shimmy's claim?",
+    "ok": "yes"
+   },
+   {
+    "q": "Eli's first reason is money. Which evidence backs that reason?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which evidence backs Dovi's reason that the zoo is cheaper?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which of Eli's reasons does Akiva fully agree with here?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Shimmy agree with Dovi about?",
+    "ok": "no",
+    "note": "'Dovi is right about one thing.' is accepted but does not say what the thing is."
+   },
+   {
+    "q": "What backs Akiva's first reason?",
+    "ok": "yes"
+   },
+   {
+    "q": "What backs Dovi's second reason?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which claim here has nothing behind it, no fact or example?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which claim has nothing behind it?",
+    "ok": "no",
+    "note": "'The museum is boring.' is accepted but does not show the answer (nobody stays awake)."
+   },
+   {
+    "q": "How does Akiva answer Eli's money reason?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shimmy answer the reason that the zoo is cheaper?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Akiva answer readers who call him old-fashioned?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Dovi answer people who say the zoo is too far?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Eli say scores can go online fast?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer say the bell will not bother learners?",
+    "ok": "yes"
+   },
+   {
+    "q": "What evidence does Eli give that a website costs less?",
+    "ok": "yes"
+   },
+   {
+    "q": "What evidence does Dovi give that a tank costs less?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is Eli sure his cousin's number is enough proof?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Nosson's claim?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which reason has nothing behind it?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does he answer the other side?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which claim has nothing behind it?",
+    "ok": "yes"
+   },
+   {
+    "q": "What answers the money worry?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 2 (review): two wrong choices both say 'Eli's diary: ...', so the odd one out (the menahel's note) is the answer without reading. Make the third choice a different source or 'Both: each one tells about the drill.'",
+   "Scene 4: proof 'I say no.' alone does not show the claim. Make it proofAll with 'Should The Beacon stop printing on paper and appear only online?' + 'I say no.'",
+   "Scene 5 twin: 'The picnic area' and 'That there is space for lunch' are one idea, so both are wrong and the answer is found by elimination. Add a second reason to the twin text (e.g. 'It is also close to school.') and use it as one wrong choice.",
+   "Scene 6 twin: drop 'Dovi is right about one thing.' from the proof key (it names no point); keep 'The museum costs more to get in.'",
+   "Scene 7 twin: wrong choice 'How many pages the class wrote' is part of the real evidence (twenty pages), so it is also right. Replace with something the text rules out, e.g. 'That the zoo is closer than the museum'.",
+   "Scene 8 twin: 'The zoo has many kinds of animals.' and 'The zoo has a lot to see.' are the same idea (answer by elimination), and the key accepts 'The museum is boring.', which does not prove the answer. Replace one wrong choice with a different line from an added sentence, and key only 'Everyone falls asleep there.'"
+  ],
+  "shouldFix": [
+   "Scene 8: drop 'That is true, but faster is not always better...' from the key; it does not show 'speed will make the paper careless'.",
+   "Scene 10 twin: 'He says the zoo is closer.' and 'He says the zoo is not far at all.' are near the same idea; vary one.",
+   "Master prompt 5 (Grades 6-8 also type one short sentence in their own words for the rebbe): no lesson or player step does this yet.",
+   "Pictures: kugel at a Shabbos table (scene 7) and a computer desk (case) set the scene only loosely. Kodesh touch for a rebbe: 'A website cannot be read on Shabbos'. 'Zaidy' vs 'Zeidy' spelling."
+  ],
+  "notes": "Good argument-tracing ladder step on a real editorial; several twins are guessable or accept a proof that does not prove.",
   "fixedAfterScoring": [
    "Twins: the zoo's second reason is now a picnic area, so near/far no longer clash; twin writers renamed Shimmy and Dovi.",
    "Akiva's first reason: picture changed to a Shabbos-table scene with no reading in it (no empty box); the 'website cannot be read on Shabbos' line left out of the proof (it is reasoning, not readers).",
