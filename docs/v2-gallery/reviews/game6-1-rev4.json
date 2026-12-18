@@ -1,0 +1,28 @@
+{
+ "batch": "GAME6-1",
+ "reviewer": "REV4 (session_01WBvMX3XMUyay7ycvD1dbVJ, built none of the Word Tower)",
+ "date": "2026-12-18 05:30 UTC",
+ "kind": "game score (GREAT-GAMES 10 ingredients) and review (rules, two-right test)",
+ "how": "Two-right test by hand on all 88 messages (11 floors x 8); node v2/tests/word-tower.js with WT_SHOTS (0 fails); looked at title, opening, message, miss, How to do it, payoff, map at 1366 and message/miss at 390; read game.js aim/show and tower.css boat/beam.",
+ "result": "Needs work: 0 wrong answers; 9 of 10 ingredients below 4",
+ "wrong_answers": [],
+ "notes_two_right": [
+  "R3-3 msg 4 'Shmuli's tummy rumbles. He runs to the table.' / 'He is hungry. Tap the clue word.': 'table' is a fair clue too; accept it or ask for the body clue.",
+  "R6-1 msg 5 'golden, the color of honey' / 'Tap the clue to golden.': 'color' is also a clue; accept it.",
+  "R6-4 msg 4 'The steps were clear at last.' / 'He worked hard.': 'clear' shows the work done; accept it or ask 'Tap a word that shows how he moved.'",
+  "R3-1 msg 0: 'first' (the first snow) can read as when; fine to keep, but the why could say 'winter tells the time of year'."
+ ],
+ "scores": {"1 story": 3, "2 suspense": 3, "3 movement": 2, "4 graphics": 3, "5 feel": 3, "6 mistakes": 2, "7 something new": 3, "8 progress": 3, "9 sound": 3, "10 skill is the action": 2},
+ "why_scores": {
+  "3 movement": "The play screen is a still painting with CSS rain, a sweeping beam and a small green dot (the boat). Nobody moves; the waves do not move.",
+  "6 mistakes": "On a miss the right lantern lights up at once (show() adds wt-show to the right choice) and the message comes back later: he is shown the answer instead of finding it (RULES 15: show the mistake, let him fix it). The wave shoves a dot.",
+  "10 skill is the action": "Every message is three full-width buttons or tappable words under a question: the lesson's own pick in a dark frame. 'The beam swings to what he tapped' is not true: aim() only flickers the beam; it never points at his choice.",
+  "4 graphics": "Paintings are strong (opening, map), but at 1366 the right half is a dark panel with buttons and empty space below; at 390 the tower is a strip at the top.",
+  "1 story": "Opening and payoff are good; messages are from 'the boat' but are lesson sentences about Shmuli and Hop, so the story and the reading never meet."
+ },
+ "three_changes": [
+  "Make the answer the action: the beam really turns and lands on what he picked (words lit in the message, lanterns on the tower gallery in the painting), and the boat (a painted boat, not a dot) moves on the sea toward the tower with each right answer.",
+  "Misses: do not light the right answer; the wave hits, the boat slides back, the same message comes back at once with his wrong choice dimmed, and he finds it himself (How to do it still holds the why).",
+  "Fill the scene: the play screen is the painting full size with the message on a card over the sea (as the Snowline and Sky Bridges screens), at 1366 and 390; a cast boy at the lamp who reacts."
+ ]
+}
