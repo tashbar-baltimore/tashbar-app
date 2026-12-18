@@ -1,0 +1,176 @@
+{
+ "batch": "GRAM-G3-S",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of it",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Dumped every pick, tap, sort and build of g3-66..72 (hook, warm, we, L1-L3, big, oops fix, mixed, check) and worked each by hand, with an eye on second right orders and blanks where two words fit: none found. gr-check: right-longest 24%, 25%, 35%, 19%, 38%, 58% (g3-71), 8%. G2ONLY all 7 at 1366 (3 stars) and 390 with misses (2 stars): 14 ok, 0 FAILS.",
+ "verdict": "NEEDS WORK (one must-fix in g3-71)",
+ "wrong_answers": [],
+ "lessons": {
+  "grammar/g3-66": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Oops fix 'Hop sat safe on the towel.' is not clearly wrong: 'sat safe' can describe Hop (like 'sat still'). Use an action that needs how, e.g. 'Hop hopped slow on the towel.' -> slowly.",
+    "Every pick, tap and build checked: one right each; slow/loud never wrong choices as the header says."
+   ]
+  },
+  "grammar/g3-67": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Small: 'yesterday' is a wrong choice 3 times and 'last night' twice in the when-blanks (pinned by will); the lowercase right 'yesterday' appears only in sorts. A boy may learn to skip it; one more past-verb blank with 'yesterday' right would balance it.",
+    "L1 'The rain stopped soon.' reads oddly; 'The rain will stop soon.' fits the will-rule."
+   ]
+  },
+  "grammar/g3-68": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "L1 'Dov ran faster than the ball.' is an odd picture; 'faster than Avi' reads normally."
+   ]
+  },
+  "grammar/g3-69": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "more/most with long words and -ly words, -er with short ones; 'more tall' / 'most old' decoys clear. One right each."
+   ]
+  },
+  "grammar/g3-70": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Prepositions where/when/how; the one-word builds (over, beside, behind, under, before, near, in) each have one order. Big step (Zeidy said / Eli wrote) is a good meaning check."
+   ]
+  },
+  "grammar/g3-71": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "MUST FIX: the right answer is the longest choice in 15 of 26 picks (gr-check 0.58; MISTAKES 3c). All 5 big steps, L2 and the check 'Which one has a whole phrase?' are the whole sentence against two cut-down ones ('... under the.' / '... the table.'), so a boy can win by picking the longest line without finding the phrase. Make the wrong lines as long as the right one, e.g. 'Shmuli looked under table the.' / 'Shmuli looked the under table.', or a wrong word in the phrase ('Shmuli looked under the quickly.').",
+    "The same two decoys ('Shmuli looked under the.' / 'Shmuli looked the table.') appear in L2 and big step 1: change one."
+   ]
+  },
+  "grammar/g3-72": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Starting-word commas; 'No one ...', 'It is well made.' and 'We stir next.' as no-comma lines are good tricks. One right each."
+   ]
+  }
+ },
+ "must_fix": [
+  "g3-71: the right line is the longest in 15 of 26 picks; give the whole-phrase picks wrong lines as long as the right one."
+ ],
+ "notes": [
+  "g3-66 oops 'sat safe' is not clearly wrong.",
+  "g3-67 'yesterday' mostly a wrong choice.",
+  "g3-68 'faster than the ball'."
+ ]
+}

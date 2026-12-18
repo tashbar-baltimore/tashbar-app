@@ -1,0 +1,22 @@
+{
+ "id": "SW-14",
+ "batch": "SW-14 (The Switch Yard batch 11: JV3 g3-39, LK3 g3-40, CN3 g3-42, HV3 g3-44, CX3 g3-46; 20-21 cars each)",
+ "reviewer": "independent (built none of the Switch Yard): session_01GJ5WbCAfRFnz2BixMvLqgp, seat 1L3",
+ "date": "2026-12-18",
+ "kind": "game step",
+ "version": "c6e2a6eb7",
+ "verdict": "Pass",
+ "scores": {
+  "look": 4,
+  "correctness": 5,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4
+ },
+ "wrong": [],
+ "checked": "Two-right test by hand on all 101 cars in bank.js (each wrong lever tried on the card): JV3 every card breaks at most one rule (no card both missing commas and mixed in time), three actions always have and before the last; LK3 a past cue (Yesterday, Last night, Last week) or the doer's number pins each verb and the wrong lever never fits (no is beside a past cue as right); CN3 the wrong lever is a misplaced or missing apostrophe or a verb that does not fit the doer, never both forms right (The boys _ late: weren't vs wasn't); HV3 every card has one helping verb right before its main verb, and the wrong lever is the main verb or the doer; CX3 every Complex card starts its leaning part with because, when, if, after or before, every Compound card joins two whole sentences with and, but or or. Play: SW_ONLY=390:JV3,LK3,CN3,HV3,CX3 each 4 cars with a miss, 0 fails; the bank check (86 lines, 1917 cars) ok. Looked at JV3 (1366) and CN3 (390) myself: text fits, levers readable.",
+ "notes": [
+  "Small, not a must-fix: JV3's ask under the card reads 'Is it joined right?', a yes-or-no question, but the card has three levers (Joined right, Needs commas, Time mix-up). 'Which one is it?' would match the levers.",
+  "CX3 'Eli can read, or Dov can draw.' is right but a little odd as a choice; a clearer or card could be 'We can walk, or we can take the bus.'"
+ ]
+}

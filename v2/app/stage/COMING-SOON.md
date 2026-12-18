@@ -16,7 +16,7 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-math/dec7 | MATH.OPS.L07.02 |
 | g7-math/dec8 | MATH.NUM.L08.04 |
 
-## Snowline (seat 1G): 20
+## Snowline (seat 1G): 25
 
 | Lesson | Skill code |
 |---|---|
@@ -40,6 +40,11 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g7-words/ws2 | WS.G7.U02 |
 | g7-words/ws3 | WS.G7.U03 |
 | g7-words/ws4 | WS.G7.U04 |
+| g7-words/ws5 | WS.G7.U05 |
+| g7-words/ws6 | WS.G7.U06 |
+| g7-words/ws7 | WS.G7.U07 |
+| g7-words/ws8 | WS.G7.U08 |
+| g7-words/ws9 | WS.G7.U09 |
 
 ## The Case Files (seat 3G2): 12
 
