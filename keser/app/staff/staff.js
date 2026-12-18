@@ -110,7 +110,7 @@ $('aSave').addEventListener('click', async () => {
 async function openCard(id) {
   show('card'); ['cNow', 'cDone', 'cTodo', 'cHard'].forEach(k => { $(k).innerHTML = ''; }); $('h-card').textContent = 'Loading…'; $('cSub').textContent = '';
   let c; try { c = await call('girlCard', S.token, id); } catch (e) { $('h-card').textContent = e.message; return; }
-  S.girl = c.girl; const g = c.girl;
+  S.girl = c.girl; const g = c.girl; drawOpen(g);
   $('h-card').textContent = g.first + (g.last ? ' ' + g.last : ''); $('cGem').style.background = CROWNS[g.crown];
   $('cSub').textContent = gradeName(g.grade) + (g.house ? ' · ' + (HOUSES[g.house] || '') : '') + (g.cls ? ' · ' + g.cls : '') + ' · ' + (c.last ? 'last here ' + when(c.last) : 'not started yet');
   const list = (el, items, row, empty) => { $(el).innerHTML = items.length ? items.map(row).join('') : '<li class="none">' + empty + '</li>'; };
@@ -125,6 +125,12 @@ async function openCard(id) {
   list('cHard', c.hard, x => '<li>' + esc(x.q) + '<small>' + esc(lessonName(x.lesson)) + ' · missed ' + (x.wrong === 1 ? 'once' : x.wrong === 2 ? 'twice' : x.wrong + ' times') + (x.right ? ', then got it' : '') + '</small></li>', 'Nothing yet.');
 }
 $('cEdit').addEventListener('click', () => S.girl && openForm(S.girl));
+/* ONE SWITCH (M. Heinemann 2026-12-15: "if i want a girl to have something unlocked i can unlock it for her with out her having to go through
+   different steps" ... "unlock on the staff page. only one switch"): every level in every lab opens for her, on any computer; tap again to turn it off */
+function drawOpen(g) { const on = !!(g && g.openAll); $('cOpen').setAttribute('aria-checked', on);
+  $('cOpenSub').textContent = on ? 'On: every level in every lab is open for her.' : 'Off: she opens levels by doing well.'; }
+$('cOpen').addEventListener('click', async () => { if (!S.girl) return; const b = $('cOpen'); b.disabled = true;
+  try { S.girl = await call('openLevels', S.token, S.girl.id, !S.girl.openAll); drawOpen(S.girl); } catch (e) { alert(e.message); } b.disabled = false; });
 $('cCode').addEventListener('click', async () => {
   if (!S.girl || !confirm('Make a new code for ' + S.girl.first + '? Her old code will stop working.')) return;
   try { const r = await call('newCode', S.token, S.girl.id); showCode(S.girl.first + '’s new code', r.code, 'card'); } catch (e) { alert(e.message); }

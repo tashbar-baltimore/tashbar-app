@@ -85,6 +85,13 @@ module.exports = async (browser) => {
       /* change her profile */
       await pg.click('#cEdit'); await pg.click('#aGrade [data-g="4"]'); await pg.fill('#aCls', 'Room 4B'); await tidy('change her'); await pg.click('#aSave');
       await pg.waitForFunction(() => /Grade 4 · Room 4B/.test(document.getElementById('cSub').textContent), null, { timeout: 8000 }).catch(() => say('Change did not save her grade and class'));
+      /* the one switch (M. Heinemann 2026-12-15): off at first; on opens every level for her (the server keeps it); tap again turns it off */
+      if ((await pg.getAttribute('#cOpen', 'aria-checked')) !== 'false') say('the Open every level switch should start off');
+      await pg.click('#cOpen'); await pg.waitForFunction(() => document.getElementById('cOpen').getAttribute('aria-checked') === 'true', null, { timeout: 8000 }).catch(() => say('Open every level did not turn on'));
+      if (!/On: every level/.test(await pg.textContent('#cOpenSub'))) say('the switch should say it is on');
+      { const all = []; (await db.collection('girls').get()).forEach(d => all.push(d.data())); if (!all.some(g => g.openAll === true)) say('the server did not keep the switch on'); }
+      await snap('8b-open-levels');
+      await pg.click('#cOpen'); await pg.waitForFunction(() => document.getElementById('cOpen').getAttribute('aria-checked') === 'false', null, { timeout: 8000 }).catch(() => say('Open every level did not turn off again'));
       /* new code */
       await pg.click('#cCode'); await pg.waitForFunction(() => /^[0-9]{6}$/.test(document.getElementById('codeNum').textContent), null, { timeout: 8000 }).catch(() => say('New code: no code was shown'));
       const nc = await pg.textContent('#codeNum'); await snap('9-new-code'); await pg.click('#codeDone');

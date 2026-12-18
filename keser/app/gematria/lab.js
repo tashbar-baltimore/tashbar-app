@@ -33,7 +33,8 @@ const LEVELS=[
  {name:'Expert',   what:'any number, and the famous ones', vals:false, hund:true,  pick:()=>{if(Math.random()<.3){const k=[613,248,365,120,787,18,89];return k[rnd(0,k.length-1)]}return rnd(1,999)}}];
 /* M. Heinemann 2026-12-09: "lock levels 4 through 7": Levels 1-3 are open; 4-7 open only by getting 20 right on the level before.
    (saved as gm-level2: the first look link let a tap open any level, so those saved levels are not used) */
-const FREE=3, lvOpen=v=>v<=FREE||v<=G.top;
+/* M. Heinemann 2026-12-15: her teacher's one switch (staff page) opens every level for her */
+const FREE=3, lvOpen=v=>!!(window.KGIRL&&KGIRL.openAll)||v<=FREE||v<=G.top;
 const G={lv:1,n:0,top:1}, GKEY=()=>'gm-level2.'+((window.KGIRL&&KGIRL.me()&&KGIRL.me().id)||'guest');
 try{const o=JSON.parse(localStorage.getItem(GKEY())||'null');if(o&&o.lv>=1&&o.lv<=LEVELS.length){G.lv=o.lv;G.n=Math.min(o.n||0,PER-1);G.top=Math.max(o.top||1,o.lv)}}catch(e){}
 function gsave(){try{localStorage.setItem(GKEY(),JSON.stringify(G))}catch(e){}}
@@ -265,4 +266,5 @@ document.querySelectorAll('#lvPick button').forEach(b=>b.onclick=()=>{const v=+b
 
 $('chart').innerHTML=ROWS.map(r=>'<tr>'+r.map(c=>`<td><span class="h">${c}</span><small>${L[c]}</small></td>`).join('')+'</tr>').join('');
 stats(); drawLevel(); next();
+addEventListener('keser-open',()=>drawLevel());
 window.KGEM={state:S,toHeb,mark,val,next,levels:LEVELS,level:G,draw:drawLevel,lvOpen};
