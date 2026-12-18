@@ -931,7 +931,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 /* CLEAR-2 (phone courtyard): the gold sign hangs under the fountain (gate.js hangDock); before his lesson it is alone, its line says where
    the lesson ends; a shut door is part of the painting, not a button; the places rise onto the ring the day they open */
 @media (max-aspect-ratio:1599/1000){
- .kkdoors3 .kkdoor.kkshut{pointer-events:none;filter:none}
+ .kkdoors3 .kkdoor:not(.kkgold){visibility:hidden;pointer-events:none}   /* the side doors are the painting: on a narrow screen the places are the ring under the gold sign */
  .kkdock.kkalone .kkplaque:not(.main){display:none}
  .kkdock.kknear{will-change:transform}
  .kkdock.kknear .main{order:0}.kkdock.kknear .kkring.kkplaces{order:1;height:min(210px,25vh)}.kkdock.kknear .kkring.kkplaces .kkri{top:60%}
@@ -989,6 +989,8 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .qthen b{color:#7a4a00}
 .qchest{cursor:pointer}
 @media (max-width:760px){.qthen{font-size:17px}.qcard.stretch .qyanky{height:170px}}
+@media (max-width:760px){.kkguide.court .kkscroll.aloud::after{top:auto;bottom:-34px;left:auto;right:10px}}   /* CLEAR-2: on a phone the grown-up's tag hangs under the General's words (above them it covered the top buttons) */
+.kkdock.kknear .kkri:not(.front) .kkrimg{filter:saturate(.5) brightness(.92) drop-shadow(0 10px 12px #0009);transition:filter .5s}   /* CLEAR-2: the places behind are softer (depth): the gold sign stays the one gold thing */
 /* CLEAR-4: in the Warm-up Garden the game in front wears the one gold plate (what to tap); a locked one stays brown */
 .kkgames .kkri.front:not(.kklocked) .kkrname{background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);border-color:#fff3b0;color:#2a1a00;box-shadow:0 0 18px #ffe58a99,0 6px 14px #0008;font-size:19px;padding:6px 18px}
 /* CLEAR-3: on a nekudah's meet card the gold pointer sits in the letter's own space (not a new row), so the memory picture keeps its size */
@@ -996,3 +998,14 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .qcard.meet .qbig.glyph.nekpoint::after{position:absolute;left:50%;bottom:0;margin:0;transform:translateX(-50%);border-left-width:.08em;border-right-width:.08em;border-bottom-width:.11em}
 .qcard.meet{padding-left:22px;padding-right:22px}.qcard.meet .qorb{width:42px;height:42px}.qcard.meet .qorbs{gap:10px}
 @media (min-width:761px){.qcard.meet .qposter{min-width:100px}}   /* the picture never smaller than he can point into (the Kometz's little T) */
+/* CLEAR-3 (FOR CLEAR-4/6): once the beats have joined into the whole word, the faded beats are gone, not left lying under the word */
+.qcard.model.joined .qpart{visibility:hidden;transition:transform .8s cubic-bezier(.5,0,.3,1),gap .8s,opacity .2s .65s,visibility 0s .86s}
+@media (prefers-reduced-motion:reduce){.qcard.model.joined .qpart{transition:visibility 0s .3s,opacity .3s}}
+/* CLEAR-2 (with CLEAR-4): after today's lesson the Garden is the one gold thing; the lesson door is quiet, "Next time" */
+.kkplayed .kkdock .kkplaque.main.quiet{min-height:0;padding:6px 16px;font-size:17px}.kkplayed .kkdock .kkplaque.main.quiet .kkheb{color:#fff;font-size:1.2em}
+.kkplaque .kknext,.kkhang .kknext{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.kkplayed .kkring.kkplaces .kkri.front .kkrname{background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);border-color:#fff3b0;color:#2a1a00;box-shadow:0 0 18px #ffe58a99,0 6px 14px #0008}
+.kkplayed .kkdoors3 .kkgold .kkhang{background:#1c2340dd;color:#fff;border-color:#ffffff77;box-shadow:0 .4em 1em #0008;font-size:1.2em}.kkplayed .kkdoors3 .kkgold .kkhang .kkheb{color:#fff}
+.kkplayed .kkdoor[data-door=garden] .kkhang{background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);color:#2a1a00;border-color:#fff3b0;box-shadow:0 0 1.2em .3em #ffe58a99,0 .6em 1.4em #0009;font-size:1.3em}
+.kkplayed .kkplaque.quiet .kknext,.kkplayed .kkdoors3 .kkgold .kkhang .kknext{color:#ffe9a8;opacity:1}
+@media (max-width:400px){.kktop .kkglass{padding:4px 7px;font-size:11.5px}.kktop{column-gap:4px;padding-right:52px}.kktop .rank{font-size:11px;padding:2px 6px}}   /* CLEAR-2: a small phone keeps the top row on one line (it wrapped under the General) */

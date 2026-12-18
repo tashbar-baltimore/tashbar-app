@@ -142,7 +142,7 @@ The meet and opening cards stay clear of the General's words at 1366 (narrower p
 | 65 | Day three: dry land (1:9-10,13) | read | 1366 ok, 390 ok | right; יִקָּווּ for the rebbe |
 | 66 | The Chumash Hall check | read | 1366 ok, 390 ok | right |
 
-## CLEAR-4, the first week against the yardstick (session_01T4M7XpALF4RFgd8eCsqptm, 2026-12-18 15:30 UTC)
+## CLEAR-4, the first week against the yardstick (session_01T4M7XpALF4RFgd8eCsqptm, 2026-12-18 14:40 UTC)
 
 Moshe (just starting), 12 days at 390 and 1366 (play-week), days 1-3 and the Garden with full motion. Points: 1 next in 2 s, 2 one gold
 thing = what the words say, 3 nothing dead, 4 every picture has a job, 5 one style / nothing covered, 6 phone clean, 7 Hebrew biggest.
@@ -156,7 +156,7 @@ thing = what the words say, 3 nothing dead, 4 every picture has a job, 5 one sty
 | End card | P | P | P | P | P | P | n/a | next step in its own band; diamonds all gold; the General's words match the jewels |
 | First-try chest (top right) | P | P | P | P | P | P | n/a | was a dead button: a tap now says what it counts |
 | Warm-up Garden | P | P | P | FAIL | P | P | n/a | no gold thing before: the front game's plate is now the one gold; FAIL 4: "Catch the letter" wears a puzzle piece (FOR CLEAR-5) |
-| Courtyard after today's lesson | FAIL | FAIL | P | P | P | P | n/a | the end card says the Garden is open, the gold is still the next lesson (FOR CLEAR-1/2) |
+| Courtyard after today's lesson | P | P | P | P | P | P | n/a | was: the end card said the Garden is open, the gold was still the next lesson; CLEAR-2 made the Garden gold and the lesson door "Next time" (looked at 1366 and 390, 15:20 UTC) |
 
 ## CLEAR-5, ONE LOOK (the art), first week, 2026-12-18 (session_016N866tUedXmMEZ8GkJAmkU)
 Walked: lessons 1-10 (every screen kind, 1366x768 and 390x844), the courtyard and the Warm-up Garden as a new boy. Pictures at scale 1 in the scratchpad only.
@@ -174,3 +174,15 @@ Walked: lessons 1-10 (every screen kind, 1366x768 and 390x844), the courtyard an
 | A9 | Courtyard, 390 | A jewellery stand, a tree and books float on a band under the fountain; "Garden, after your lesson" locked plaque and two arrows (3, 4) | CLEAR-2 | CLEAR-2 |
 
 Yardstick, the stretch card (looked at 1366 and 390): 1 pass, 2 pass (no gold), 3 pass (a tap goes on), 4 pass for 2 of 3 moves (A2 waits on the order), 5 pass (one painted style), 6 pass, 7 n/a (not a learning card).
+
+## CLEAR-2, the courtyard on a phone, 2026-12-18 15:10 UTC (session_016N866tFFisnfQMD6NS7rgv)
+Yardstick points 1-7 (pass/fail; 7 is for learning cards: n/a). Looked at as a made-up boy, scale 1.
+
+| Screen | 1 next in 2 s | 2 one gold | 3 no dead/locks | 4 every picture a job | 5 one style, nothing covered | 6 phone clean | 7 |
+|---|---|---|---|---|---|---|---|
+| 390x844 before the lesson | pass | pass | pass | pass | pass | pass | n/a |
+| 390x844 after today's lesson (Garden gold, lesson "Next time") | pass | pass | pass | pass | pass | pass | n/a |
+| 360x640 before / after | pass | pass | pass | pass | pass | pass (top row one line) | n/a |
+| 768x1024 tablet before / after | pass | pass | pass | pass | pass (Yanky clear) | pass | n/a |
+| 390x844 picture courtyard (reduced motion) | pass | pass | pass | pass | pass | pass (dark band below the painting, as before) | n/a |
+

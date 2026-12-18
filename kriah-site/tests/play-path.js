@@ -18,7 +18,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  if(W<=1000){   // CLEAR-2: on a phone the gold sign is alone before his lesson; a shut door is part of the painting, not a button
   ok((await p.$$eval('.kkdock button', xs=>xs.filter(x=>x.getClientRects().length).length))===1 && !!(await p.$('.kkdock .main:not(.kkshut)')), W+': before his lesson the dock is the gold sign alone (no locked stickers)');
   ok(/Then the Garden opens/.test(await p.$eval('.kkdock .main', e=>e.innerText)), W+': the gold sign says where the lesson ends (the Garden)');
-  ok(await p.$$eval('.kkdoors3 .kkdoor.kkshut', xs=>xs.length===4 && xs.every(x=>getComputedStyle(x).pointerEvents==='none')), W+': the 4 shut doors are painting, not buttons');
+  ok(await p.$$eval('.kkdoors3 .kkdoor:not(.kkgold)', xs=>xs.length===4 && xs.every(x=>getComputedStyle(x).pointerEvents==='none'&&getComputedStyle(x).visibility==='hidden')), W+': the 4 side doors are painting, not buttons');
   const g=await p.$eval('.kkdock .main', e=>e.getBoundingClientRect()), f=await p.evaluate(()=>{ const r=document.querySelector('.kkdoors3 .kkgold').getBoundingClientRect(); return r.bottom; });
   ok(g.top>=f-40 && g.top<f+260, W+': the gold sign hangs right under the gold door and the fountain ('+Math.round(g.top)+' px, door ends '+Math.round(f)+')');
   await p.screenshot({path:out+'/path-shut-'+W+'.png'});

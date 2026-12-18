@@ -149,17 +149,16 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.
 - REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of 9a75076 (LINE-EDIT 1): right, no Hebrew or teaching changed; of 8eefdf3 (LISTENER): right, no name or path leaves, metadata stripped.
 ### CLEAR-4, THE FIRST WEEK (session_01T4M7XpALF4RFgd8eCsqptm, 12-18 from 14:22 UTC)
-- Played: Moshe, 12 days (lessons 1-11 + the Fortress gate) at 390 and 1366 (play-week, OUT=); days 1-3 with full motion (3D) both sizes.
-- Done (quest.js, site.css, app.js `opens`): the stretch now comes right before "Show me" (its own diamond; never between two parts of the
-  teaching), with Yanky doing the move (kk-yanky-salute/-jump, kk2-yanky-cheer; no emoji); the check keeps its "Show me you have it!" line;
-  the end card's next step stands in its own band ("Now the Garden is open! Next time: Meet Veis"); every diamond gold at the end (W11);
-  the General says what the card shows (no "A new jewel" with 3 or 0); the first-try chest answers a tap. VOICE: 3 new lines les-jewels, les-done, les-chest.
-- FOR CLEAR-1 / CLEAR-2 (courtyard): after today's lesson (`K.S.pathDay===today()`) the end card says "Now the Garden is open!", but the
-  courtyard's one gold thing is still the next lesson's door ("Meet Veis") and the guide only says "Great work today". Make the Garden the
-  gold thing then (and the guide say "The Garden is open. Come play!"); the lesson door quiet with "Next time". At 390 the "Grown-up: read it
-  to him" tip covers Readers / the top bar (day 3).
-- Garden: the front game's name plate is the one gold thing (site.css). FOR CLEAR-5: "Catch the letter" wears a puzzle piece (ycw-ic-games): its own icon.
-- Scores: LESSONS-LOOK "CLEAR-4". Next: days 4-12 with motion; then other CLEAR seats' open items. Waits on: CLEAR-1/2 for the courtyard fail.
+- Played: Moshe 12 days (lessons 1-11 + the Fortress gate) at 390 and 1366; days 1-3 + the Garden with full motion; Yosef's day 1 (not passed).
+- Done (quest.js, site.css, app.js `opens`): the stretch comes right before "Show me" (its diamond), Yanky doing the move, never between two
+  parts of the teaching; the check keeps "Show me you have it!"; the end card's next step in its own band ("Now the Garden is open! Next
+  time: ..."; not passed: "... Tomorrow we practice this again"); every diamond gold at the end (W11); the General's words match the jewels;
+  the first-try chest answers a tap; the Garden's front game wears the one gold plate. VOICE: new lines les-jewels, les-done, les-chest.
+- Scores: LESSONS-LOOK "CLEAR-4". play-clear LESSONS=10: lesson cards, stretch and end pass at 1366.
+- Courtyard after the lesson: CLEAR-2 made the Garden the gold thing and the lesson door "Next time" (looked at both sizes: matches the end card).
+  FOR CLEAR-5: "Catch the letter" wears a puzzle piece (ycw-ic-games). FOR CLEAR-6: FIXED 25423c7 (play-clear no longer crashes when Right goes
+  between the look and the click); left for you: a model card's joining beats count as "cover" mid-move.
+- DONE 15:20 UTC. Next: other CLEAR seats' open items, then CURRICULUM (prompt step 2). Waits on: nothing.
 ### CLEAR-CURRIC (session_01GJ5Wb9GDwgN81ChVTZZDy1, 12-18 from 14:30 UTC): all 6 CLEAR seats were taken; prompt step 2, curriculum
 - Found: every real word that fits an Alef-Beis lesson is already used; lessons with none had no real word in reach. Added 3 where one fits:
   Nun (גָּנָב, נָדָב), Tzadik (צָב), each replacing a made-up word (counts same). check-items, check-reader2 pass; ITEMS-SPELLED rebuilt.
@@ -173,3 +172,19 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Check: `node kriah-site/tests/play-firstminute.js` (both sizes); also play-room, play-nolabel, play-lessons 0-2 ok.
 - Fixed 15:40: Kometz meet picture at least 100 px at 1366; meet cards narrower, clear of the General's words. Next: play-clear on my screens;
   other seats' open items (prompt step 1). Waits on: nothing.
+- play-clear LESSONS=3 (15:50): every lesson-1-3 card at both sizes passes. FOR CLEAR-6: L2 card 8 "cover" is the beats mid-join (the whole
+  fades in over them for 0.2 s): wait for the card to rest before counting; the faded beats now also go `visibility:hidden` once joined.
+  play-clear crashed at 390 day 1 courtyard (`reopen` -> passGate after the page closed, play-clear.js:98).
+### CLEAR-2, THE COURTYARD ON A PHONE (session_016N866tFFisnfQMD6NS7rgv, 12-18 from 14:22 UTC)
+- Done (gate.js `ringDock(front,o)`, `hangDock`, `playedDress`; world.js `restZ`; site.css "CLEAR-2"): on a narrow screen the gold sign hangs
+  right under the fountain and the gold door; before the lesson it is alone ("Then the Garden opens"): no ring, no locked stickers, the side
+  doors are painting (hidden as buttons on narrow only). After today's lesson (`o.played`, app.js) the places rise on the ring over their
+  shadows, the Garden wears the gold, the General says "The Garden is open. Come play!" (VOICE court-garden), the lesson goes quiet "Next
+  time" (wide doors too, for CLEAR-4: CLEAR-1 may restyle). Upright phone: he stands nearer the palace (fills more, less sky). Also: tall
+  tablet (Yanky clear of the ring), 360x640, the picture courtyard, the "Grown-up: read it to him" tag under the words (it covered the top).
+- Checks: play-path (new phone rows), play-doors (rest point), play-nolabel, check-voice pass; play-clear 390 courtyard ok.
+- FOR CLEAR-1: the top bar fold (Readers / The kingdom / For grown-ups behind one door) is yours; do it in the shared `kktop` so the
+  phone gets it. I only shrank it at <=400 px so it stays one row.
+- FOR CLEAR-6: play-clear's "courtyard after" gold 2 is the painted gold floor path behind the treasury icon (the box measured includes
+  the floor), not a gold button; count only the icon's own pixels for `.kkri`.
+- Next: match CLEAR-1's top bar on a phone when it lands; then other CLEAR seats' open items.

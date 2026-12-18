@@ -254,6 +254,10 @@ function doorDress(scope, o){
   if(!o.shut) return;
   scope.querySelectorAll('.kkdoor, .kkdock .kkplaque').forEach(b => { if(!DOORPIC[b.dataset.door]) return; b.classList.add('kkshut');
     (b.querySelector('.kkhang') || b).insertAdjacentHTML('beforeend', '<i class="kklock" aria-hidden="true">&#128274;</i>'); b.setAttribute('aria-label', (b.getAttribute('aria-label') || b.textContent.trim())+', after your lesson'); }); }
+/* CLEAR-2 (with CLEAR-4): his lesson is done today: the Garden wears the gold (the General says "The Garden is open. Come play!");
+   today's lesson door goes quiet and says "Next time" (a grown-up can still take him in) */
+function playedDress(scope, o){ scope.classList.toggle('kkplayed', !!o.played); if(!o.played) return;
+  scope.querySelectorAll('.kkdoor[data-door=read] .kkhang, .kkdock .kkplaque.main').forEach(b => { if(b.classList.contains('kkplaque')) b.classList.add('quiet'); if(!b.querySelector('.kknext')) b.insertAdjacentHTML('afterbegin', '<small class="kknext">Next time</small>'); }); }
 function shutTap(d, o, G, scope){ if(!o.shut || !DOORPIC[d]) return false;
   snd('tap'); G.say('First your lesson! Then this door opens.'); G.pose && G.pose(3);
   scope.querySelectorAll('.kkdoor[data-door=read], .kkdock [data-door=read]').forEach(g => { g.classList.remove('kkcall'); void g.offsetWidth; g.classList.add('kkcall'); });
@@ -293,7 +297,7 @@ async function court3(o, K){
   place();
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
-  doorDress(host, o); ringDock(front, o);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
+  doorDress(host, o); playedDress(host, o); ringDock(front, o);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
   if(o.land && K.Rm && K.Rm.prewarm) after(2500, () => { if(W3===W) K.Rm.prewarm(o.land, 'art/'); });   // today's room is ready before he taps the gold door (WEEK, the Chromebook test)
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
@@ -329,7 +333,7 @@ async function courtyard(o){
       <span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
-  doorDress(host, o); ringDock(front, o);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
+  doorDress(host, o); playedDress(host, o); ringDock(front, o);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court');
   if(o.rose){   // a new rank: the whole courtyard celebrates (HoS: the castle ceremony on a new rank)
