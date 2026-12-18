@@ -48,7 +48,10 @@ const covers=p=>p.evaluate(()=>{
   const look=async(p,tag)=>{ await p.waitForTimeout(900); if(out) await p.screenshot({path:`${out}/${tag}-${W}.png`}); const c=await covers(p); ok(!c.length, `${W}: ${tag}: no label on a picture`+(c.length?' ('+c.slice(0,6).join('; ')+')':'')); };
   const p=await b.newPage({viewport:vp}); p.on('pageerror',e=>errs.push(W+': '+e.message));
   await p.addInitScript(()=>{ sessionStorage.setItem('kk:arrived','1'); });
-  await p.goto('http://localhost:'+srv.address().port+'/?debug'); await KK.start(p,'parent'); await KK.named(p,'Moshe');
+  await p.goto((process.env.BASE||'http://localhost:'+srv.address().port+'/')+'?debug'); await KK.start(p,'parent');
+  if(process.env.BASE){ await p.waitForSelector('#em, #bn',{timeout:30000}); if(await p.$('#em')){   // the pre-live copy: a made-up account in its test database
+   await p.fill('#em',`kk-look-${Date.now()}-${W}@example.com`); await p.fill('#pw','look-'+Math.random().toString(36).slice(2,12)); await p.click('#su'); } }
+  await KK.named(p,'Moshe');
   await p.waitForSelector('.kkname, .kkdoor',{timeout:20000}); if(await p.$('.kkname:not(.away)')) await look(p,'gate');
   await KK.passGate(p); await p.waitForTimeout(2600); for(let k=0;k<5;k++) await look(p,'courtyard'+(k?'-'+k:''));   // people walk: five looks
   await KK.openDoors(p); await p.waitForTimeout(2600);

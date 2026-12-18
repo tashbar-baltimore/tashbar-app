@@ -34,7 +34,7 @@ node kriah-site/tests/check-voice.js      # every spoken line on VOICE-LINES, no
 node kriah-site/tests/spine.test.js && SIM_SWEEP=1 node kriah-site/tests/sim-system.js   # the one record, placement, made-up boys
 node kriah-site/tests/play-system.js && node kriah-site/tests/play-start.js && node kriah-site/tests/play-local.js
 FROM=0 TO=66 node kriah-site/tests/play-lessons.js   # all 67 lessons at 390 and 1366 (slow; use FROM/TO)
-node kriah-site/tests/play-room.js && node kriah-site/tests/play-nolabel.js   # rooms, lights, GLORY; no label on any picture (390, 1366)
+node kriah-site/tests/play-room.js && node kriah-site/tests/play-nolabel.js   # rooms, lights, GLORY; no label on a picture (BASE=<pre-live link> plays it there)
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
    (also tests/rules.test.js, tests/storage.test.js; needs Java and www.gstatic.com allowed)
 ```
