@@ -81,7 +81,7 @@ GRU({
     P(WF, '<b>“Shh!” he ___. “The baby is sleeping.”</b>', ['whispered', 'shouted', 'cheered'], 0, 'A sleeping baby: <b>whispered</b>.'),
     P(WF, '<b>“Where is my hat?” Eli ___.</b>', ['asked', 'answered', 'explained'], 0, 'A question mark: <b>asked</b>.'),
     P(WF, '<b>“Fire! Get out!” the man ___.</b>', ['shouted', 'whispered', 'asked'], 0, 'Fire! Get out!: <b>shouted</b>.'),
-    P(WF, '<b>“Do you want cake?” asked Abba. “Yes, please,” Eli ___.</b>', ['answered', 'asked', 'murmured'], 0, 'Abba asked. Eli <b>answered</b>.'),
+    P(WF, '<b>“Do you want cake?” asked Abba. “Yes, please,” Eli ___.</b>', ['answered', 'asked', 'explained'], 0, 'Abba asked. Eli <b>answered</b>.'),
     B('The man shouted.', 'Fix it. Build it.', 'Fire! Run!: <b>shouted</b>.', ['whispered'], { show: fixit('“Fire! Run!” the man whispered.') })
   ],
   big: { label: 'The message card', pic: '/pics/core-c45-cast-avrumi.webp', alt: 'Avrumi, a boy of the Glen Avenue Crew',
@@ -112,7 +112,7 @@ GRU({
     P('What is a message?', '', ['the lesson the story teaches', 'the place where it happens', 'the name of the boy'], 0, '<b>The lesson the story teaches.</b>'),
     P('Which reason backs up the message?', CH[5], ['Returning it is a mitzvah.', 'Mr. Levy holds out ten dollars.', '“No, thank you,” Avrumi answers.'], 0, '<b>Returning it is a mitzvah.</b>'),
     P('Why did Avrumi say, “It is not ours”?', CH[2], ['Moshe wanted to keep it.', 'Moshe was lost.', 'Moshe was very hungry.'], 0, 'Moshe wanted ice cream: <b>he wanted to keep the money</b>.'),
-    P(WF, '<b>“Shh!” Abba ___. “Zeidy is sleeping.”</b>', ['whispered', 'shouted', 'explained'], 0, 'Zeidy is sleeping: <b>whispered</b>.'),
+    P(WF, '<b>“Shh!” Abba ___. “Zeidy is sleeping.”</b>', ['whispered', 'shouted', 'sang'], 0, 'Zeidy is sleeping: <b>whispered</b>.'),
     B('Moshe whispered.', 'Fix it. Build it.', 'Shh: <b>whispered</b>.', ['shouted'], { show: fixit('“Shh!” Moshe shouted.') }),
     P('What did Moshe learn?', CH[6], ['to give back what he finds', 'to run home fast', 'to buy ice cream every day'], 0, 'He says: <b>I will give it back too.</b>'),
     P('How do you back up a message?', '', ['Give a reason from the story.', 'Say it two times.', 'Pick the very first answer you see.'], 0, '<b>Give a reason from the story.</b>'),
