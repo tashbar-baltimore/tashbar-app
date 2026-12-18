@@ -19,7 +19,8 @@ GRU({
   id: 'gr-g3-48', shufPicks: true, code: 'MECH.L03.14', game: { game: 'case', skill: 'MECH.L03.14' },
   alt: {},
   notRight: { 'The water splashed when Eli jumped in.': LAST, 'The boys looked everywhere because Pickle was gone.': LAST,
-    'Eli held Pickle after the rain stopped.': LAST, 'Pickle swam away when the door opened.': LAST },
+    'Eli held Pickle after the rain stopped.': LAST, 'Pickle swam away when the door opened.': LAST,
+    'Pickle hid when Hop peeked in.': LAST },
   skill: 'I can put a comma in a complex sentence.',
   builds: 'Level 3, Lesson 47: because, when, if',
   photos: [['/pics/g2-turtle-c1p2.webp', 'A boy in red rain boots lands in a big puddle with a splash'], ['/pics/g2-turtle-c2p3.webp', 'A boy holds out a piece of apple. A little turtle takes a bite'], ['/pics/g2-turtle-c3p1.webp', 'A boy holds his head beside an empty tub of pebbles and water']],
@@ -86,7 +87,7 @@ GRU({
   oops: { who: 'Shmuli', say: 'Shmuli wrote this. What went wrong?', wrote: 'Shmuli wrote <b>When Hop peeked in Pickle hid.</b>',
     opts: ['The when part is first, so a comma goes after in.', 'Hop needs no capital.', 'A comma goes after when.'], right: 0,
     why: 'Leaning part first: <b>When Hop peeked in, Pickle hid.</b>', pay: 'A comma!',
-    fix: B('When Hop peeked in, Pickle hid.', 'Fix it. Build it.', 'The when part first, then a comma.', [], { show: S('When Hop peeked in Pickle hid.') }) },
+    fix: B('When Hop peeked in, Pickle hid.', FIRST, 'The when part first, then a comma.', [], { show: S('When Hop peeked in Pickle hid.') }) },
   mixed: [
     P('This part tells maybe. Which word fits?', S('<b>Eli will feed Pickle ___ the turtle is hungry.</b>'), ['if', 'but', 'or'], 0, 'It tells maybe: <b>if</b>.'),
     P('What kind of sentence is it?', S('Eli held the turtle, and Shmuli smiled.'), ['compound', 'complex', 'a fragment'], 0, 'And: <b>compound</b>.'),
