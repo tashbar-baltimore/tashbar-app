@@ -200,7 +200,7 @@ function panel(it) {
     p.querySelectorAll('.yd-pname').forEach(b => b.onclick = () => S.speak(VALSAY[b.dataset.k]));   /* tap the piece's name: it says its value */
     tally();
   } else if (op === 'div') {   /* division (V1-V3): two slips, how many each and what is left over (the lessons' q R r) */
-    inp.parts = ['', '']; inp.at = 0; const lab = it.lv === 'V1' ? ['Each wagon', 'Left over'] : ['Answer', 'Left over'];
+    inp.parts = ['', '']; inp.at = 0; const lab = it.lv === 'V1' ? ['Each load', 'Left over'] : ['Answer', 'Left over'];
     p.innerHTML = '<div class="yd-piles yd-div">' + lab.map((l, i) => (i ? '<i class="yd-plus">R</i>' : '') + '<button class="yd-pile' + (i ? '' : ' on') + '" data-i="' + i + '"><b>' + l + '</b><span class="yd-slot" id="pile-' + i + '">?</span></button>').join('') + '</div>' +
       '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-pile').forEach(b => b.onclick = () => { if (armed) pileAt(+b.dataset.i); });

@@ -75,7 +75,7 @@
     if (it.lv === 'D5') return { html: '<span class="yd-eq"><b>' + d[0] + '</b> + {in} = <b>' + d[1] + '</b></span>', say: words(d[0]) + ' and what make ' + words(d[1]) + '? Count up: put on pieces until the wagon has ' + words(d[1]) + '.', tag: 'Count up', long: true };
     if (it.lv === 'D6') return { html: '<span class="yd-eq"><b>' + d.join(' + ') + '</b> = {in}</span>', say: 'Add ' + words(d[0]) + ', ' + words(d[1]) + ' and ' + words(d[2]) + '. Find a ten first.', tag: 'Three numbers', long: true };
     if (it.lv === 'V4') { var s4 = story4(d); return { html: '<span class="yd-story">' + s4.lines.join(' ') + '</span>{in}', say: s4.lines.join(' '), tag: 'Left over story', long: true }; }
-    if (it.lv === 'V1') return { html: 'Share <b>' + d[0] + '</b> blocks on <b>' + d[1] + '</b> wagons. <span class="yd-eq"><b>' + d[0] + ' ÷ ' + d[1] + '</b></span>', say: 'Share ' + words(d[0]) + ' blocks on ' + words(d[1]) + ' wagons. How many on each? How many are left over?', tag: 'Share it', long: true };
+    if (it.lv === 'V1') return { html: 'Share <b>' + d[0] + '</b> blocks into <b>' + d[1] + '</b> equal loads. <span class="yd-eq"><b>' + d[0] + ' ÷ ' + d[1] + '</b></span>', say: 'Share ' + words(d[0]) + ' blocks into ' + words(d[1]) + ' equal loads. How many in each load? How many are left over?', tag: 'Share it', long: true };
     if (op === 'div') return { html: '<span class="yd-eq"><b>' + d[0] + ' ÷ ' + d[1] + '</b> = ? R ?</span>', say: 'Divide ' + words(d[0]) + ' by ' + words(d[1]) + '. What is left over?', tag: it.lv === 'V3' ? 'Long division' : 'Divide', long: true };
     if (it.lv === 'X1') return { html: '<span class="yd-eq"><b>' + xtxt(d) + '</b> = {in}</span>', say: xsay(d), tag: d[0] === 6 ? 'Left to right' : 'Brackets first', long: true };
     if (/^Q[789]$/.test(it.lv)) return { html: '<span class="yd-eq"><b>' + d[0] + ' × ' + d[1] + '</b> = {in}</span>', say: words(d[0]) + ' times ' + words(d[1]) + '?', tag: 'Multiply', long: true };
@@ -127,6 +127,7 @@
       return a4 + '\u00a0÷\u00a0' + b4 + '\u00a0=\u00a0' + q4 + ' R ' + r4 + '. ' + (k4 === 0 ? 'The ' + r4 + ' left still ' + (r4 === 1 ? 'needs' : 'need') + ' a place: ' + q4 + '\u00a0+\u00a01\u00a0=\u00a0' + a + '.' : k4 === 1 ? 'Only full ones count. The ' + r4 + ' left ' + (r4 === 1 ? 'is' : 'are') + ' not enough: ' + a + '.' : 'The question asks what is left: ' + a + '.'); }
     if (op === 'div') { var dq = Math.floor(d[0] / d[1]), dr = d[0] % d[1]; if (!dr) a = dq + ', 0 left over';   /* never 'R 0' in words */   /* each lesson's own why: rem3 (k × q, left over), div5a (b × q, take away), div5b (check by multiplying back) */
       if (it.lv === 'V1') return d[1] + '\u00a0×\u00a0' + dq + '\u00a0=\u00a0' + d[1] * dq + '. ' + dr + ' left over. ' + d[0] + '\u00a0÷\u00a0' + d[1] + '\u00a0=\u00a0' + a + '.';
+      if (it.lv === 'V2' && !dr) return d[1] + '\u00a0×\u00a0' + dq + '\u00a0=\u00a0' + d[0] + '. Nothing is left over: ' + dq + '.';   /* REV3 CS4: the 0 said once */
       if (it.lv === 'V2') return d[1] + '\u00a0×\u00a0' + dq + '\u00a0=\u00a0' + d[1] * dq + '. ' + d[0] + '\u00a0−\u00a0' + d[1] * dq + '\u00a0=\u00a0' + dr + ' left. ' + a + '.';
       return d[0] + '\u00a0÷\u00a0' + d[1] + '\u00a0=\u00a0' + a + '. Check: ' + dq + '\u00a0×\u00a0' + d[1] + (dr ? '\u00a0+\u00a0' + dr : '') + '\u00a0=\u00a0' + d[0] + '.'; }
     if (it.lv === 'Q7') { var z0 = 0, ua = Number(d[0]), ub = Number(d[1]); while (ua % 10 === 0) { ua /= 10; z0++; } while (ub % 10 === 0) { ub /= 10; z0++; }   /* mul5a: the fact, then the zeros */
@@ -197,7 +198,7 @@
     col: [['Start at the ones.', 'Ten blocks? Trade them for a beam.', 'Too few? Break the next piece.'], '2,468 + 1,355 = 3,823.'],
     mul: [['Start at the ones. Multiply.', 'Write the ones. Carry the tens.', 'Next place: multiply, add the carry.'], '26 × 3: 6 × 3 = 18, carry 1. 2 × 3 + 1 = 7. 78.'],
     left: [['Divide. Find the left over.', 'Need a place for all? Add 1.', 'Only full ones? Drop the left over.'], '22 ÷ 10 = 2 R 2. Vans for 22 boys: 3.'],
-    share: [['Use the times table of the wagons.', 'Find the biggest fact not over.', 'Take it away: that is left over.'], '17 ÷ 2: 2 × 8 = 16. 1 left. 8 R 1.'],
+    share: [['Use the times table of the loads.', 'Find the biggest fact not over.', 'Take it away: that is left over.'], '17 ÷ 2: 2 × 8 = 16. 1 left. 8 R 1.'],
     dva: [['Think of the times fact.', 'Take it away. What is left?', 'Left must be less than you divide by.'], '61 ÷ 2: 2 × 30 = 60. 1 left. 30 R 1.'],
     dvb: [['Start on the left. How many fit?', 'Multiply, take away, bring the next digit down.', 'Check: times it back, add what is left.'], '845 ÷ 2 = 422 R 1.'],
     m10: [['Take the zeros off.', 'Multiply the fact.', 'Put the zeros back on.'], '50 × 80: 5 × 8 = 40. 4000.'],
