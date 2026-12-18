@@ -1,0 +1,114 @@
+{
+ "batch": "GRAM-G3-G-FIX",
+ "reviewer": "REV 2L (session_01AAtYynZaEqMQ8RYGLZUZz5), built none of grammar",
+ "date": "2026-12-18",
+ "kind": "re-review",
+ "how": "Read the fix commit f04282fed line by line against every point of reviews/grammar-g3-g-3l3.json. Read pv.js wbuild: a build is right only if the tiles he puts in the line, in order, equal n or an alt; unused tiles may be left over. So every build was tried for (a) each decoy in each slot, (b) two nouns or names swapped, (c) a reorder using a decoy (MISTAKES 65), on g3-15, g3-29, g3-30, g3-32, g3-33, g3-34 (all builds listed with their decoys). Teach lines tried on breaking words (bus, class; Rabbi Katz) (MISTAKES 102). G2ONLY g3-15, g3-29, g3-30, g3-32..35: 14 OK, 0 FAIL at 1366 and 390 with misses; looked at g3-33 teach 2 at 390 (the new title fits, one point).",
+ "lessons": {
+  "grammar/g3-32": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Fixed: 'The boys pull hard.' (L3, big 3, oops) cannot turn round; big ask now 'Fix the verb. More than one boy.' (7 words). Every other build tried: a swap only makes nonsense ('The gate fixes Eli', 'A fig brings Eli')."
+   ]
+  },
+  "grammar/g3-33": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Fixed: alt has both 'Dov and Shmuli ...' orders; L3 'The boys look up.'; teach 2 'More than one? No s on the verb.' holds for The bus stops and The class sings (one each); the three reasons reworded; 'Who is the subject?'; asks 7 words. 'The bakers fill the pans' / 'The hat jumps off his head' swap only to nonsense."
+   ]
+  },
+  "grammar/g3-34": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "L3 build 3 'Abba hugged the baby.' (decoy 'huged'), g3-34.js",
+     "why": "The tiles also build 'The baby hugged Abba.': right English, past tense, hugged spelled right, which is all the ask needs; alt is {} so it is marked wrong (MISTAKES 65). The new line (the first review's own suggestion) can still turn round because a baby can hug."
+    }
+   ],
+   "notes": [
+    "Fix: a line that cannot turn round, e.g. 'Abba hugged the pillow.', or add alt { 'Abba hugged the baby.': ['The baby hugged Abba.'] }.",
+    "Fixed and good: 'Shmuli smiled in the mirror.' (L3 and big 5) cannot turn round; check 12 'Yesterday Eli ___ Abba.' is plain. 'Abba carried the plates', 'Eli grabbed the toast' swap only to nonsense."
+   ]
+  },
+  "grammar/g3-35": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Fixed: teach 1 'Some titles before a name are short: Mr. Katz, Dr. Fine.' is true with Rabbi Katz; big 4 decoys each change one thing ('dr.' small, no period)."
+   ]
+  }
+ },
+ "also_checked": [
+  "g3-15 big 3 decoy 'slept': fits no slot in 'Abba will give us ___.': fixed.",
+  "g3-29 decoys sleeping, jumping, sitting, sailing fit no slot: fixed. 'The duck sat on the ship.' still swaps to 'The ship sat on the duck.' (nonsense, left as is, like the first review).",
+  "g3-30 decoy 'and' fits no slot: fixed. Small, optional: with the decoy 'was' left in, 'Shmuli hung the chain.' can be built 'The chain was hung.' and 'Eli cut the paper.' as 'The paper was cut.' (right English with the action verb, against the frame 'Eli ___ the paper'). Unlikely, but 'were' (wrong with one chain or one paper) closes it; it was there before the fix and the first review passed it."
+ ],
+ "result": "Every point of GRAM-G3-G fixed. g3-32, g3-33, g3-35 Pass. g3-34 Needs work: one new second right answer, 'The baby hugged Abba.' (one line or one alt). g3-30 'was' decoy: optional.",
+ "top3_for_builder": [
+  "g3-34 L3 build 3: 'Abba hugged the pillow.' or alt { 'Abba hugged the baby.': ['The baby hugged Abba.'] }.",
+  "g3-30 (optional): decoy 'were' for 'Shmuli hung the chain.' and 'Eli cut the paper.'",
+  "Nothing else."
+ ]
+}
