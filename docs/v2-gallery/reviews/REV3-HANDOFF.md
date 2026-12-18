@@ -106,3 +106,4 @@
 - Next: the oldest open queue row I did not build (LANES rows after line 56 with column 5 empty); then step 2 of PROMPT-V6 (3L shuffle default) if still not done by its seat.
 - 02:45 Re-audited g3-39, g3-40, g3-61, r3-6..8 (passes never counted). Second look at g3-57..60 with number scores (`grammar-g3-q-fix2-rev3.json`): 57, 58, 60 Pass; g3-59 Needs work (sort cards it's and he's also fit "have"); must-fix in 3L's row. Audit 442 of 454.
 - Lesson: a review with no number scores ("Pass (teach 4)" strings) is not read by audit.py; always write "scores" as numbers.
+- 04:46 YARD-CS1 Pass (`yard-cs1-rev3.json`). Also hold seat 2L2 (Level 7 math): my MATH-L7-C waits for review (never review it). Look script: scratchpad look.js <dist> <outdir> <paths...> after `V2_OUT=<dist> node v2/build.js`. Next: the oldest open queue row I did not build.
