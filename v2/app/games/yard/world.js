@@ -357,7 +357,7 @@ export async function createYard(canvas) {
     if (ARCHON && !tall && (kind === 'wagon' || kind === 'wide')) { if (kind === 'wide' || wagons.length > 1) { cam.tp.set(0, 3, 17); cam.tl.set(0, 3.6, -4); } else { cam.tp.set(0.3, 3, 16); cam.tl.set(0.3, 3.6, -4); } return; }
     if (ARCHON && tall && kind === 'wagon' && wagons.length === 1) { cam.tp.set(0.3, 4, 17); cam.tl.set(0.3, 3.2, -4); return; }   /* YARD-GDIR-5-FIX note: on a phone the arch stays below the order card while he loads */
     if (ARCHON && kind === 'gate') { if (tall) { cam.tp.set(-1, 6.2, 9); cam.tl.set(0, 4.6, -9); } else { cam.tp.set(-1.5, 5.6, 7.5); cam.tl.set(0, 4.6, -9); } return; }
-    if ((kind === 'wagon' || kind === 'wide') && tall && wagons.length > 1) { cam.tp.set(0, 13.5, 11.5); cam.tl.set(0, 0.3, 0.3); }
+    if ((kind === 'wagon' || kind === 'wide') && tall && wagons.length > 1) { const k = wagons.length > 2 ? 1.08 : 0.86; cam.tp.set(0, 10.4 * k, 9.4 * k); cam.tl.set(0, 0, 0.5); }   /* YARD-PV-J2 phone 3: closer, so each wagon is wide enough to count its pieces (was 13.5, 11.5) */
     else if (kind === 'wagon' && tall && QQ) { cam.tp.set(0.6, 6.2, 15.5); cam.tl.set(0.6, -3.2, -0.8); }
     else if (kind === 'wagon' && tall && BIG >= 2) { cam.tp.set(0.3, 4.3, 9.6); cam.tl.set(0.3, 0.9, -0.8); }   /* Level K on a phone: closer, so he can count the blocks (YARD-K-FIX note) */
     else if (kind === 'wagon') { cam.tp.set(0.3, tall ? 5.6 : 4.4, tall ? 13 : 10.2); cam.tl.set(0.3, tall ? 0.8 : 1.1, -0.8); }
