@@ -72,7 +72,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 | The Builders' Yard RE-SCORE (2026-12-17 23:12, 9fe1fdf1c, YARD-GDIR-5-FIX, REV3) | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no | `reviews/yard-gdir-5-fix-rev3.json` |
 | The Builders' Yard RE-SCORE (2026-12-17 17:45, 22d423bde, YARD-GDIR-5, REV3) | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no | `reviews/builders-yard-great.md` |
 | The Builders' Yard (2026-12-17, 27950503) | 2 | 2 | 3 | 2 | 3 | 4 | 3 | 4 | 2 | 4 | no | `reviews/builders-yard-great.md` |
-| The Sky Bridges RE-SCORE (2026-12-18 05:00, SKY-GDIR-5: painted shul GAMES-SKY-6, REV3) | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | yes | `reviews/sky-gdir-5-rev3.json` |
+| The Sky Bridges RE-SCORE (2026-12-18 04:50, SKY-GDIR-5: painted shul GAMES-SKY-6, REV3) | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | yes | `reviews/sky-gdir-5-rev3.json` |
 | The Sky Bridges RE-SCORE (2026-12-17 19:40, SKY-GDIR-4: kit GAMES-SKY-5, REV3) | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no (graphics: the 3D brick shul beside painted cottages; white haze below) | `reviews/sky-bridges-great.md` |
 | The Sky Bridges RE-SCORE (2026-12-17 17:00, 6d8ecb6dc, SKY-GDIR-3: GKIT opening and payoff, quicker walk) | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no (graphics waits on GAMES-SKY-5) | `reviews/sky-bridges-great.md` |
 | The Sky Bridges RE-SCORE (2026-12-17 14:55, 1d83326b, story opening and finale in) | 4 | 4 | 4 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | no | `reviews/sky-bridges-great.md` |

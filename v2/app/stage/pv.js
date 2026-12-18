@@ -1458,7 +1458,8 @@
       PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
         (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>'));
       if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]);
-        var half = PV.half(), fin = function () { done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */
+        var D = window.HALF && window.HALF.day; if (D) D.mark('learn');   /* the day (BLEND, PROMPT-V6 3.4): Learn is done; Play is done when the game (or Coming soon) hands back */
+        var half = PV.half(), fin = function () { if (D) D.mark('play'); done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */
         if (half && half.ready) PV.next('On to ' + half.name, function () { PV.log.half = half.game; window.HALF.open(half, fin); });
         else if (half) PV.next('On to ' + half.name, function () { PV.log.half = half.game + ':soon'; PV.soon(sc, half, fin); });
         else PV.next('Finish', fin); }

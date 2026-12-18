@@ -95,7 +95,13 @@
       var nb = S.cents > old && old > 0;
       S.tone([[523, .12], [659, .12], [784, .12], [1047, .4]]);
       return '<div class="st-stars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= stars ? 'on' : '') + '" style="animation-delay:' + i * 0.25 + 's">★</span>'; }).join('') + '</div>' +
-        '<p style="text-align:center;font-size:22px;margin:4px 0 14px"><b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? ' (preview)' : '') + ' · <b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>';
+        '<p style="text-align:center;font-size:22px;margin:4px 0 14px"><b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? ' (preview)' : '') + ' · <b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>' + S.dayBack();
+    },
+    /* the day (BLEND, PROMPT-V6 3.4): a lesson opened from the day page ends with the way back to it: "Day done" when Learn and Play are both done */
+    dayBack: function () {
+      var H = window.HALF && window.HALF.day, u = H && H.back(); if (!u) return '';
+      var x = H.get(), done = !!(x.learn && x.play);
+      return '<p class="st-dayback" style="text-align:center;margin:0 0 14px"><a class="st-go" style="display:inline-block;text-decoration:none" href="' + u + '">' + (done ? 'Day done' : 'Back to my day') + '</a></p>';
     },
     state: function () { return { filled: S.filled, cents: S.cents, streak: S.streak, bestStreak: S.bestStreak, firstTry: S.firstTry, items: S.items, bonuses: S.bonuses, misses: S.misses.slice(), spoken: S.lastSpoken }; }
   };

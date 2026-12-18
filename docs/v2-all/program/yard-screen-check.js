@@ -3,7 +3,7 @@
 const fs=require('fs');const R=require('path').join(__dirname,'../../../v2/app/games/yard/');const win={};
 new Function('window',fs.readFileSync(R+'bank.js','utf8'))(win);
 try{new Function('window','document',fs.readFileSync(R+'help.js','utf8'))(win,{});}catch(e){console.log('help load',e.message)}
-const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3').split(',');
+const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6').split(',');
 const num=s=>Number(String(s).replace(/,/g,''));let bad=0,n=0;const seen={};
 for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.item(id,i);const s=H.show(it);const t=(s.html||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();const say=s.say||'';
  const right=B.judge(id,i,'').right; n++;
@@ -14,8 +14,17 @@ for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.i
  else if(me){const a=num(me[2]),b=num(me[4]),u=me[1]==='ten'?10:100;mine=String(me[3]==='+'?rn(a,u)+rn(b,u):rn(a,u)-rn(b,u));}   /* the unit comes from the card, never guessed */
  /* COMING-SOON levels: D5 count up, D6 three numbers, W1/W2 stories, worked from the card's words alone */
  const mu=t.match(/^(\d+) \+ \{in\} = (\d+)$/); const m3=t.match(/^(\d+) \+ (\d+) \+ (\d+) =/);
- const sw=t.match(/^(\w+) (has|needs) (\d+) (\w+)\. (.+?) How many (.+)\?/);
- if(id==='D5'&&mu){mine='+'+(num(mu[2])-num(mu[1]));}
+ const sw=/^W/.test(id)&&t.match(/^(\w+) (has|needs) (\d+) (\w+)\. (.+?) How many (.+)\?/);
+ const mq=t.match(/^(\d+) × (\d+) =/);
+ if(id==='Q5'&&mq){mine=String(num(mq[1])*num(mq[2]));}
+ else if(id==='Q6'){const ns=t.match(/\d+/g).map(Number),q=t;   /* worked from the words, two steps */
+   if(/rows of .* adds \d+ more\. How many \w+ in all/.test(q))mine=String(ns[0]*ns[1]+ns[2]);
+   else if(/boxes of .* uses \d+ of them\. How many are left/.test(q))mine=String(ns[0]*ns[1]-ns[2]);
+   else if(/gets \d+ more\. \d+ wagons each get the same\. How many on each wagon/.test(q)){const tot=ns[0]+ns[1];if(tot%ns[2]){bad++;console.log('BAD does not share evenly',id,i,t)}mine=String(tot/ns[2]);}
+   else if(/needs \d+ .* has \d+ piles of \d+\. How many more does he need/.test(q))mine=String(ns[0]-ns[1]*ns[2]);
+   else {bad++;console.log('BAD story not read',id,i,t)}
+   if(t.replace(' {in}','').split(/[.?]/).some(x=>x.trim().split(/\s+/).length>8)){bad++;console.log('BAD line over 8 words',id,i,t)}}
+ else if(id==='D5'&&mu){mine='+'+(num(mu[2])-num(mu[1]));}
  else if(m3){mine=String(num(m3[1])+num(m3[2])+num(m3[3]));}
  else if(sw){const a1=num(sw[3]),b1=num((sw[5].match(/(\d+)/)||[])[1]),q=sw[6];
    const add=/in all/.test(q), sub=/left|more does/.test(q); if(add===sub){bad++;console.log('BAD story kind unclear',id,i,t)} mine=String(add?a1+b1:a1-b1);
