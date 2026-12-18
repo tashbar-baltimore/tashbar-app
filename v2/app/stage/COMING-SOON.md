@@ -186,18 +186,3 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g6-7 | GRAM.L06.07 |
 | grammar/g6-8 | GRAM.L06.08 |
 | grammar/g6-9 | GRAM.L06.09 |
-
-## word-tower: 10
-
-| Lesson | Skill code |
-|---|---|
-| reading/r3-1 | RDG.L03.01 |
-| reading/r3-2 | RDG.L03.02 |
-| reading/r3-3 | RDG.L03.03 |
-| reading/r3-4 | RDG.L03.04 |
-| reading/r3-5 | RDG.L03.05 |
-| reading/r4-1 | RDG.L04.01 |
-| reading/r6-1 | RDG.L06.01 |
-| reading/r6-2 | RDG.L06.02 |
-| reading/r6-3 | RDG.L06.03 |
-| reading/r6-4 | RDG.L06.04 |
