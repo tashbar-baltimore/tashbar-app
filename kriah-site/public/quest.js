@@ -37,7 +37,7 @@ async function play(o){
   W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
   W.after(2600, () => { const b = F.querySelector('.qbanner'); if(b) b.classList.add('gone'); });
   // one gold "Start" (also the gesture the microphone wants)
-  go(F, 'Start', () => next(), 1000);   // HOS-1218-2: ready as soon as the room is open, no dead wait
+  go(F, 'Start', () => { const b = F.querySelector('.qbanner'); if(b){ b.style.transition = 'opacity .3s'; b.classList.add('gone'); } next(); }, 1000);   // a quick Start: the room's name leaves at once, never over the first card   // HOS-1218-2: ready as soon as the room is open, no dead wait
 }
 /* THE ROOM (WORLD-PLAN 1.3-1.4, seat ROOMS-STAGE): his lights are the land's skills; a skill he ever made SOLID keeps its light lit
    (read from the one record, S.sys.r, never a second record): 3 right in a row, no help, on 2 days, at any time in his history */

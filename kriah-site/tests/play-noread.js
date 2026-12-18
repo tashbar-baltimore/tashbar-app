@@ -68,7 +68,7 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
     const touch=sel=>p.evaluate(s=>{ const e=[...document.querySelectorAll(s)].find(x=>x.offsetParent) || document.querySelector(s); const r=e.getBoundingClientRect();
       e.dispatchEvent(new PointerEvent('pointerdown',{pointerType:'touch',bubbles:true,cancelable:true,button:0,clientX:r.x+r.width/2,clientY:r.y+r.height/2})); }, sel);
     await p.click('[data-boy]',{force:true}); await KK.passGate(p); await p.waitForTimeout(2500); await p.evaluate(()=>{ __machine.length=0; });
-    const gsel=W>1000?'.kkdoor[data-door=garden]':'.kkdock [data-door=garden]';
+    await KK.openDoors(p); const gsel=W>1000?'.kkdoor[data-door=garden]':'.kkdock [data-door=garden]';
     await touch(gsel); await p.waitForTimeout(700);
     const t1=await p.evaluate(s=>({arm:!!document.querySelector(s+'.kkarm'), going:!!document.querySelector('[data-going]'), said:__machine.slice()}), gsel);
     ok(t1.arm && !t1.going && t1.said.includes('Garden'), `${W}: touch: the first tap on the Garden door says "Garden" and makes it glow; he stays (${JSON.stringify(t1)})`);

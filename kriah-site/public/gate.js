@@ -246,6 +246,18 @@ async function gate3(o, K){
     after(1300, () => { G.el.classList.add('away'); snd('enter'); W.through(() => { if(host && W3===W) o.onOpen(WHO[0]); }); });
   }
 }
+/* HOS-1218-7 (one path) and HOS-1218-8 (what each door does): each door's plaque shows a small picture of what is inside, its name
+   under it; until today's lesson is done (o.shut) only the gold door opens: the others wear a lock, and a tap on one points him to the gold door */
+const DOORPIC = {garden:'kk-warmup-garden', library:'ycw-k-library-1', treasury:'ycw-k-chest', map:'ycw-k-trophies-2'};
+function doorDress(scope, o){
+  scope.querySelectorAll('.kkdock .kkplaque, .kkdoor .kkhang').forEach(b => { const k=(b.closest('[data-door]')||b).dataset.door; if(DOORPIC[k] && !b.querySelector('.kkpic')) b.insertAdjacentHTML('afterbegin', `<img class="kkpic" alt="" src="${A(DOORPIC[k])}">`); });
+  if(!o.shut) return;
+  scope.querySelectorAll('.kkdoor, .kkdock .kkplaque').forEach(b => { if(!DOORPIC[b.dataset.door]) return; b.classList.add('kkshut');
+    (b.querySelector('.kkhang') || b).insertAdjacentHTML('beforeend', '<i class="kklock" aria-hidden="true">&#128274;</i>'); b.setAttribute('aria-label', (b.getAttribute('aria-label') || b.textContent.trim())+', after your lesson'); }); }
+function shutTap(d, o, G, scope){ if(!o.shut || !DOORPIC[d]) return false;
+  snd('tap'); G.say('First your lesson! Then this door opens.'); G.pose && G.pose(3);
+  scope.querySelectorAll('.kkdoor[data-door=read], .kkdock [data-door=read]').forEach(g => { g.classList.remove('kkcall'); void g.offsetWidth; g.classList.add('kkcall'); });
+  return true; }
 /* the courtyard in 3D: the five doors are real buttons laid over the painted doors; he walks to the one he taps */
 async function court3(o, K){
   const {front, reuse} = await mount3(K, 'court', 'The courtyard'); const W=W3;
@@ -268,7 +280,7 @@ async function court3(o, K){
   place();
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
-  iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
+  doorDress(host, o); iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court w3');
@@ -282,6 +294,7 @@ async function court3(o, K){
   armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups|tour)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='tour'){ snd('tap'); return o.onGo(d); }   /* the opening tour plays over the courtyard (tour.js) */
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
+    if(shutTap(d, o, G, host)) return;
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=layer.querySelector(`.kkdoor[data-door="${d}"]`);
     if(door){ const [x,y]=center(door); run.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
     G.el.classList.add('away'); Y.away();
@@ -301,7 +314,7 @@ async function courtyard(o){
       <span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
-  iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
+  doorDress(host, o); iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court');
   if(o.rose){   // a new rank: the whole courtyard celebrates (HoS: the castle ceremony on a new rank)
@@ -313,6 +326,7 @@ async function courtyard(o){
   armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups|tour)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='tour'){ snd('tap'); return o.onGo(d); }   /* the opening tour plays over the courtyard (tour.js) */
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
+    if(shutTap(d, o, G, host)) return;
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=sc.querySelector(`.kkdoor[data-door="${d}"]`), [l,t,w,h]=DOORS[d];
     if(door){ const [x,y]=center(door); R.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
     // he walks up to that door, then through the light
@@ -408,6 +422,6 @@ async function land(o){
    plates; today's door stays the one gold plaque. Until then the painted plaques, as now. */
 function iconDock(front){ const d = front.querySelector('.kkdock'); if(!d) return;
   fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(!J || !J.icons || !d.isConnected) return; const I = {garden:'lamp', library:'scroll', treasury:'chest', map:'crown'};
-    d.classList.add('kkicons'); d.querySelectorAll('.kkplaque:not(.main)').forEach((b, i) => { const k = I[b.dataset.door]; if(k){ b.classList.add('kkobjb'); b.style.setProperty('--b', (i*.45)+'s'); b.insertAdjacentHTML('afterbegin', `<img class="kkobj" alt="" src="${A('kk-icon-'+k)}">`); } }); }).catch(() => {}); }
+    d.classList.add('kkicons'); d.querySelectorAll('.kkplaque:not(.main)').forEach((b, i) => { const k = I[b.dataset.door]; if(k){ b.classList.add('kkobjb'); b.style.setProperty('--b', (i*.45)+'s'); { const q=b.querySelector('.kkpic'); if(q) q.remove(); } b.insertAdjacentHTML('afterbegin', `<img class="kkobj" alt="" src="${A('kk-icon-'+k)}">`); } }); }).catch(() => {}); }
 root.KriahGate = {gate, courtyard, garden, welcome, readers, land, close, WHO, art:A, still};
 })(window);
