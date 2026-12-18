@@ -36,7 +36,7 @@ GRU({
       steps: [['Find the noun: <b>snowballs</b>.', [3], 'hA'], ['How many snowballs? <b>Three</b>.', [2], 'hD']],
       end: 'Three is an adjective too.' },
     { label: 'after was', title: 'Before the noun, or after <em>was</em>.', text: 'The cold wind blew. The snow was soft.',
-      steps: [['<b>Cold</b> wind: what kind of wind.', [1, 2], 'hA'], ['The snow was <b>soft</b>: what kind of snow.', [5, 7], 'hD']],
+      steps: [['<b>Cold</b> wind: what kind of wind.', [1, 2], 'hA'], ['The snow was <b>soft</b>: what kind of snow.', [6, 8], 'hD']],
       end: 'Ask: what kind? How many? That word is an adjective.' }
   ],
   we: [
