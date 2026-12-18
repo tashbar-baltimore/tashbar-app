@@ -2303,17 +2303,17 @@
       "plan": "/g7-math/circ8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 3 (2L2), in section 4 (MATH-L7-C)"
+      "status": "built: Level 7 batch 3 (2L2), review asked (MATH-L7-C)"
      },
      {
-      "skill": "Area and perimeter problems; angles, area and volume",
-      "lesson": "",
+      "skill": "Volume of prisms and cylinders",
+      "lesson": "/g7-math/geo8.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.GEO.L08.03",
       "plan": "/g7-math/geo8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 3 (2L2)"
+      "status": "built: Level 7 batch 3 (2L2), review asked (MATH-L7-C)"
      }
     ],
     "8": [
