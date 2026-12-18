@@ -245,7 +245,7 @@ function change(k, d) {
   } else inp[k] += d;
   SFX.block(d > 0); tally();
 }
-function tradeSay(t) { S.speak(t); const c = $('#trade'); if (c) { c.textContent = t; c.hidden = false; clearTimeout(c._t); c._t = setTimeout(() => { c.hidden = true; }, 2200); } }
+function tradeSay(t, say, big) { S.speak(say || t); const c = $('#trade'); if (c) { c.textContent = t; c.classList.toggle('yd-sign', !!big); c.hidden = false; clearTimeout(c._t); c._t = setTimeout(() => { c.hidden = true; }, 2200); } }
 function tally() {
   ['m', 'h', 't', 'o'].forEach(k => { const n = inp[k], el = $('#tal-' + k); if (el) el.innerHTML = n ? ('<i class="yd-ico yd-' + k + '"></i>').repeat(n) : '<em>none</em>'; });
   const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop' || (cur && /^K/.test(cur.lv) && inp.start !== undefined)) W.relabel(0, String(n));   /* Level K (YARD-K review): the sign says what is on the wagon now */   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start && inp.op !== 'part' : !n;   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
@@ -295,7 +295,7 @@ function right(it, el) {
   const op = it.op;
   if (!it.again) { R.right++; R.answers.push(1); }
   R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
-  if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right)); if (op === 'hop') { W.setLoad(0, Number(it.d[1])); W.relabel(0, String(it.d[1])); tradeSay('That was ' + it.right + '!'); }   /* the proof: the load of his slip */
+  if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right)); if (op === 'hop') { W.setLoad(0, Number(it.d[1])); W.relabel(0, String(it.d[1])); tradeSay('That was ' + it.right + '!'); } if (op === 'cmp') tradeSay(it.d[0] + ' ' + it.right + ' ' + it.d[1], H.missSay(it, it.right), true);   /* YARD-3A: the sign of her Lesson 16, after every right tap */   /* the proof: the load of his slip */
   S.right(spot(proofLane(it))); W.cheer(); if (R.streak > 1) setTimeout(() => SFX.streak(R.streak), 180); MUSIC.level(R.streak);   /* a streak chime that climbs with each one in a row (GREAT-GAMES 5) */ setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
@@ -323,10 +323,15 @@ function miss(it, el) {
       md[3] = Math.floor(mine / 1000); rd[3] = Math.floor(want / 1000);   /* The Quarry: the cubes first */
       const nm = ['slab', 'beam', 'block', 'cube'], bits = [3, 0, 1, 2].filter(p => md[p] !== rd[p]).map(p => { const k = Math.abs(md[p] - rd[p]); return k + ' ' + nm[p] + (k > 1 ? 's' : '') + (md[p] > rd[p] ? ' too many' : ' missing'); });
       if (bits.length) loadLine = bits.join(', ') + '.'; loadLine = loadLine && loadLine.charAt(0).toUpperCase() + loadLine.slice(1); }
+    if (op === 'jump' && want < 1000) { const x = it.d[0], y = Math.abs(it.d[1]), o1 = x % 10, t1 = Math.floor(x / 10) % 10, o2 = y % 10, t2 = Math.floor(y / 10) % 10;   /* YARD-3A: name the trade he skipped, not only the pieces */
+      let step = '';
+      if (it.d[1] < 0) { const bo = o1 < o2, bt = t1 - (bo ? 1 : 0) < t2; step = bt && bo ? 'First break a slab into 10 beams, then a beam into 10 blocks.' : bt ? 'Break a slab into 10 beams first.' : bo ? 'Break a beam into 10 blocks first.' : ''; }
+      else { const co = o1 + o2 >= 10, ct = t1 + t2 + (co ? 1 : 0) >= 10; step = co && ct ? 'Trade 10 blocks for a beam, then 10 beams for a slab.' : co ? 'Trade 10 blocks for a beam.' : ct ? 'Trade 10 beams for a slab.' : ''; }
+      if (step) loadLine = step + ' ' + x + (it.d[1] < 0 ? '\u00a0−\u00a0' : '\u00a0+\u00a0') + y + '\u00a0=\u00a0' + want + '.'; }   /* the equation never breaks */
   }
   /* RULES 15 for the wagon taps and the read-it kinds: the world shows it, the line stays one sentence */
   const d = it.d, place = (n, a, b) => { const x = dig(a), y = dig(b); for (let p = 0; p < 3; p++) if (x[p] !== y[p]) return p; return -1; };
-  if (op === 'cmp') { const p = place(0, d[0], d[1]); if (p >= 0) { W.markPlace(0, p); W.markPlace(1, p); } W.relabel(d[0] >= d[1] ? 0 : 1, String(d[0] >= d[1] ? d[0] : d[1]), true); if (it.sent !== '=') W.rock(it.sent === '>' ? 0 : 1); loadLine = H.missSay(it, a); }
+  if (op === 'cmp') { const p = place(0, d[0], d[1]); if (p >= 0) { W.markPlace(0, p); W.markPlace(1, p); } W.relabel(d[0] >= d[1] ? 0 : 1, String(d[0] >= d[1] ? d[0] : d[1]), true); if (it.sent !== '=') W.rock(it.sent === '>' ? 0 : 1); loadLine = d[0] + ' ' + a + ' ' + d[1] + ': ' + H.missSay(it, a); }
   if (op === 'has') { [0, 1, 2].forEach(j => W.markPlace(j, d[0])); const r = [d[2], d[3], d[4]].map(String), k = r.indexOf(String(it.sent)); if (k >= 0) W.rock(k); W.relabel(r.indexOf(String(a)), String(a), true); loadLine = H.missSay(it, a); }
   if (op === 'order') { const ord = d.map((n, j) => j).sort((x, y) => d[x] - d[y]); W.reorder(ord); ord.forEach((j, k) => W.relabel(j, (k + 1) + ': ' + d[j], true)); W.shot('wide'); loadLine = H.missSay(it, a); }
   if (op === 'which') { const s0 = String(d[0]); W.markPlace(0, 3 - s0.length + d[1]); loadLine = H.missSay(it, a); }

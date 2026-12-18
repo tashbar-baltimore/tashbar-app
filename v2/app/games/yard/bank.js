@@ -195,9 +195,9 @@ var GC_GAMES = {};
   var A100 = 'MATH.OPS.L03.01', S100 = 'MATH.OPS.L03.07', A1K = 'MATH.OPS.L03.02', S1K = 'MATH.OPS.L03.09';
   var D = [
     { id: 'D1', ch: 'c1', op: 'jump', as: 'J1', skill: A100, name: 'Add within 100: 47 + 38', items: function () {   /* two 2-digit numbers, most with ten blocks to trade */
-      var o = []; range(11, 89).forEach(function (a) { range(11, 89).forEach(function (b) { if (a + b <= 100 && b % 10 && (a * 7 + b * 3) % 11 === 0) o.push([a, b]); }); }); return o; } },
+      var o = []; range(11, 89).forEach(function (a) { range(11, 89).forEach(function (b) { if (a + b <= 100 && b % 10 && (a * 7 + b * 3) % 11 === 0 && (a % 10 + b % 10 >= 10 || (a + b) % 6 === 0)) o.push([a, b]);   /* YARD-3A: 122 of 139 trade ten blocks for a beam */ }); }); return o; } },
     { id: 'D2', ch: 'c1', op: 'jump', as: 'J1', skill: S100, name: 'Subtract within 100: 52 − 27', items: function () {   /* most break a beam into ten blocks */
-      var o = []; range(21, 100).forEach(function (a) { range(11, a - 1).forEach(function (b) { if (b % 10 && (a * 5 + b * 3) % 13 === 0) o.push([a, -b]); }); }); return o; } },
+      var o = []; range(21, 100).forEach(function (a) { range(11, a - 1).forEach(function (b) { if (b % 10 && (a * 5 + b * 3) % 13 === 0 && (a % 10 < b % 10 || (a + b) % 6 === 0)) o.push([a, -b]);   /* YARD-3A: 131 of 156 break a beam */ }); }); return o; } },
     { id: 'D3', ch: 'c1', op: 'jump', as: 'J1', skill: A1K, name: 'Add within 1,000: 456 + 278', items: function () {
       var o = []; range(101, 899, 37).forEach(function (a) { range(19, 899, 41).forEach(function (b) { if (a + b <= 999) o.push([a, b]); }); }); o.push([456, 278], [199, 1], [390, 210]); return o; } },
     { id: 'D4', ch: 'c1', op: 'jump', as: 'J1', skill: S1K, name: 'Subtract within 1,000: 403 − 157', items: function () {   /* across zeros: a slab breaks into beams, a beam into blocks */

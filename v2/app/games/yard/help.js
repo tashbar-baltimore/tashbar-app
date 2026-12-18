@@ -144,10 +144,15 @@
     for (i = 0; i < d[1]; i++) { var b = ''; for (j = 0; j < 10; j++) b += sq(x, top + j * u, cols[1]); s += b + '<rect x="' + x + '" y="' + top + '" width="' + (u - g) + '" height="' + (H - g) + '" fill="none" stroke="' + edge[1] + '" stroke-width="1.2"/>'; x += u + 3; }
     groups.push([x1, x]); var x2 = x + (d[1] ? 6 : 0); x = x2;
     for (i = 0; i < d[2]; i++) { s += sq(x, top + H - u, cols[2]) + '<rect x="' + x + '" y="' + (top + H - u) + '" width="' + (u - g) + '" height="' + (u - g) + '" fill="none" stroke="' + edge[2] + '" stroke-width="1.2"/>'; x += u + 3; }
-    groups.push([x2, x]); var w = Math.max(x + 34, 120), lab = '';
-    if (th) lab += '<text x="' + (xt + 8 + ((th - 1) * 20 + 10 * u) / 2) + '" y="' + (top + H + 15) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#3a2a14">' + th + ' thousand' + (th > 1 ? 's' : '') + '</text>';
-    [0, 1, 2].forEach(function (p) { if (p === 0 && n < 100) return; if (th && !d[p]) return;   /* The Quarry: a zero place has no pile and no label (no labels on top of each other) */ var gx = groups[p], cx = d[p] ? (gx[0] + gx[1]) / 2 : gx[0] + 8, on = mark && mark.indexOf(p) >= 0;
-      lab += '<text x="' + cx + '" y="' + (top + H + 15 + (p === 1 ? 17 : 0)) + '" text-anchor="middle" font-size="15" font-weight="' + (on ? 800 : 600) + '" fill="' + (on ? '#b3460c' : '#3a2a14') + '">' + d[p] + ' ' + (d[p] === 1 ? ONE[p] : PLACE[p]) + '</text>'; });
+    groups.push([x2, x]); var w = Math.max(x + 34, 120), lab = '', L = [];
+    if (th) L.push([xt + 8 + ((th - 1) * 20 + 10 * u) / 2, th + ' thousand' + (th > 1 ? 's' : ''), false]);
+    [0, 1, 2].forEach(function (p) { if (p === 0 && n < 100) return; if (th && !d[p]) return;   /* The Quarry: a zero place has no pile and no label */ var gx = groups[p], cx = d[p] ? (gx[0] + gx[1]) / 2 : gx[0] + 8;
+      L.push([cx, d[p] + ' ' + (d[p] === 1 ? ONE[p] : PLACE[p]), mark && mark.indexOf(p) >= 0]); });
+    /* YARD-3A: labels never touch: one line when they fit, the next line only for a label that would touch the one before it */
+    var ends = [-1e9, -1e9];
+    L.forEach(function (l) { var lw = l[1].length * 8.2, left = l[0] - lw / 2, row = left > ends[0] + 8 ? 0 : left > ends[1] + 8 ? 1 : 0;
+      if (left <= ends[row] + 8) l[0] = ends[row] + 8 + lw / 2; ends[row] = l[0] + lw / 2; w = Math.max(w, ends[row] + 6);
+      lab += '<text x="' + l[0] + '" y="' + (top + H + 15 + row * 18) + '" text-anchor="middle" font-size="15" font-weight="' + (l[2] ? 800 : 600) + '" fill="' + (l[2] ? '#b3460c' : '#3a2a14') + '">' + l[1] + '</text>'; });
     return '<svg class="tly-why" viewBox="0 0 ' + w + ' ' + (top + H + 40) + '" width="' + Math.min(360, w * 1.15) + '" role="img" aria-label="' + esc(n + ': ' + (th ? th + ' thousand' + (th > 1 ? 's' : '') + ', ' : '') + placeWords(d)) + '">' + s + lab + '</svg>';
   }
   function why(it, a) {
