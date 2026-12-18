@@ -8,8 +8,7 @@
      Shtender duel. Arena POINTS only: this page never shows or works out money. Every answer is saved as evidence (phase 'arena') exactly as before.
    - PAVILION (place 'games', door 'games'): Mistake Detective (cases from TL_MD.build, best score on this Chromebook only; pays and saves nothing),
      the Daily Mix, Kodesh Quest (place 'kq': a shell page, SHK.host, with the sealed game of src/KinderKriyah.html inside; right answers become evidence there and the server pays),
-     Torah Games (2026-11-30: the free games of TorahGames.org by Rabbi Shmuel Kaufmann, played in a sealed frame over the Pavilion; pays and saves nothing;
-     the frame may not leave for another site or open a new window; TL_TORAHGAMES_OFF = true hides it).
+     (Torah Games, the outside games of another website, were taken out on 2026-12-17 by the HoS: boys play only our own games.)
    - WORKSHOP (place 'workshop', no door of its own): Block Builders (place and door 'blockbuilders', Math level 2-4 or TEST- boys) and the Chumash & Timeline Lab
      (place and door 'chumashlab', grade 3 and up or TEST- boys). Each opens a shell page (SHK.host: the house, Back, the plaque, the clock and his money)
      and the workbook's own engine (BBX.mount, CLAB.mount) draws only inside it (one-door cleanup, 2026-12-03: their old full-screen frames are deleted).
@@ -320,13 +319,13 @@ function aAct(a,b){ R.err='';
 
 /* ================= THE GAME PAVILION: Mistake Detective, the Daily Mix, Kodesh Quest ================= */
 const G={v:'menu'};
-const GDEF={scene:'ycw-c-pavilion',title:'Game Pavilion',onBack:()=>gAct('menu'),onClose:()=>{ G.v='menu'; tgClose(); try{ speechSynthesis.cancel(); }catch(e){} }};
+const GDEF={scene:'ycw-c-pavilion',title:'Game Pavilion',onBack:()=>gAct('menu'),onClose:()=>{ G.v='menu'; try{ speechSynthesis.cancel(); }catch(e){} }};
 function mixDue(){ try{ return (window.TL_SPACED&&A.st)?(TL_SPACED.due(A.st)||[]):[]; }catch(e){ return []; } }   /* the Daily Mix engine (Review.html); it plays as a round (SHK.round) */
 function mdOk(){ return !window.TL_MD_OFF&&!!window.TL_MD; }
 function kqOk(){ return !!(window.KQX&&KQX.ok()); }
 function kqOpen(o,force){ if(!(force?window.KQX:kqOk())) return; const h=K.host({id:'kq',world:'c',scene:'ycw-c-pavilion',title:'Kodesh Quest',icon:icon('ycw-ic-kodesh','📜')}); try{ KQX.mount(h.body,o); }catch(e){ console.error('Kodesh Quest',e); } }
 function gOpen(){ if(!K.on()) return; GDEF.icon=icon('ycw-ic-games','ycw-ic-detective'); G.v='menu'; gDraw(); }
-function gDraw(){ const back=G.v!=='menu'; view('games',GDEF,back,`<div class="cy-wrap cy-pav">${G.v==='menu'?menuH():G.v==='tg'?tgH():mdH()}</div>`,G.v==='md'&&G.keep); G.keep=false; }
+function gDraw(){ const back=G.v!=='menu'; view('games',GDEF,back,`<div class="cy-wrap cy-pav">${G.v==='menu'?menuH():mdH()}</div>`,G.v==='md'&&G.keep); G.keep=false; }
 /* EVERY LEARNING GAME HAS A DOOR HERE (Games G-DOORS, school 2026-12-02: "this games should be curriculum ... this goes for all games"):
    each game on the game core (TLGAME.list) is a tile at the top of the Pavilion; it opens the game itself and counts like any of his learning. */
 function lgList(){ try{ return (window.TLGAME&&typeof TLGAME.list==='function')?TLGAME.list():[]; }catch(e){ return []; } }
@@ -338,46 +337,20 @@ function pavilionArrival(oldChoices){
  contents.innerHTML=oldChoices;
  const grid=contents.content.querySelector('.cy-menu');
  if(!grid) return oldChoices;
- const ext=grid.querySelector('[data-cy="tg"]');
- if(ext) ext.remove();
  const more=contents.content.querySelector('.cy-row');
  return `<section class="cy-pavilion-world" aria-label="Game Pavilion">
  <div class="cy-pavilion-plaque"><h2>Play and learn</h2><p>Choose a game to begin.</p></div>
  <div class="cy-pavilion-space" aria-hidden="true"></div>
  <section class="cy-pavilion-choices" aria-label="Game choices"><h3>From Tashbar</h3>${grid.outerHTML}
- ${more?more.outerHTML:''}${ext?`<div class="cy-pavilion-other"><h3>From TorahGames.org</h3>${ext.outerHTML}</div>`:''}</section>
+ ${more?more.outerHTML:''}</section>
  </section>`;
 }
 function menuH(){
  const best=mdBest();
  const original=card(`<div class="cy-hero"><div class="cy-medal" aria-hidden="true">🎪</div><div class="cy-grow"><h2>Play and learn</h2><p>Every right answer still counts.</p></div></div>`,'cy-glow')
-  +`<div class="shk-tiles cy-menu">${lgTiles()}${mdOk()?tile(icon('ycw-ic-detective','🕵️'),'Mistake Detective','Spot it. Fix it. Prove it. 6 cases from your lessons.','data-cy="md"',best?P('rank','Your best: ⭐ '+best):''):''}${kqOk()?tile(icon('ycw-ic-kodesh','📜'),'Kodesh Quest','Games at every Kodesh level: letters, brachos, pesukim, the parsha and more','data-cy="kq"',P('subj','Kodesh')):''}${tgOk()?tile('🎮','Torah Games','Chumash, Gemara, nekudos and more from TorahGames.org','data-cy="tg"',P('subj','Kodesh')):''}${mixTile()}${typeof window.tlJokeBook==='function'?tile('😂','My Joke Book','Every joke you cracked after a lesson','data-cy="jokes"'):''}</div>`
+  +`<div class="shk-tiles cy-menu">${lgTiles()}${mdOk()?tile(icon('ycw-ic-detective','🕵️'),'Mistake Detective','Spot it. Fix it. Prove it. 6 cases from your lessons.','data-cy="md"',best?P('rank','Your best: ⭐ '+best):''):''}${kqOk()?tile(icon('ycw-ic-kodesh','📜'),'Kodesh Quest','Games at every Kodesh level: letters, brachos, pesukim, the parsha and more','data-cy="kq"',P('subj','Kodesh')):''}${mixTile()}${typeof window.tlJokeBook==='function'?tile('😂','My Joke Book','Every joke you cracked after a lesson','data-cy="jokes"'):''}</div>`
   +(kqOk()?`<div class="cy-row">${Q('Kodesh Quest: only the Kodesh lands','data-cy="kqk"')}</div>`:'');
  return pavilionWorld()?pavilionArrival(original):original; }
-/* TORAH GAMES (2026-11-30): the free games of TorahGames.org (Rabbi Shmuel Kaufmann, Montreal), linked, not copied. Each one plays in a
-   sealed frame (sandbox: scripts and its own saved progress only; it can never take the Chromebook to another site or open a window, so the
-   site's outside links cannot be reached from here). Left out until a person decides: Alef Beis Game (its start picture shows a girl,
-   docs/HANDOFF-PICS.md) and Gematria Grapes (it asks for his name for the site's high-score table). The Chromebooks must allow torahgames.org. */
-const TG_URL='https://torahgames.org/wp-content/games/';
-const TG=[['Kriah',[['Nekudos Falls','nekudosfalls/index.html']]],
- ['Chumash',[['Torah Trails','chumash%20games/TorahTrails/index.html'],['Aqua Torah','chumash%20games/AquaTorah/index.html'],['Cloud Crash','chumash%20games/CloudCrash/index.html'],
-  ['Millim Racer','chumash%20games/millim%20racer/index.html'],['Otzar Millim','chumash%20games/quiz/index.html'],['Tzefardea Tantz','chumash%20games/tzefardeatantz/index.html'],
-  ['Shoresh Find','chumash%20games/shoresh%20identify/index.html'],["Mendel's Shoresh Game",'chumash%20games/mmk/index.html'],['Prefix Power','chumash%20games/pacman%20prefix/index.html'],
-  ['Suffix Snake','snake/index.html'],['Kodesh Construct','chumash%20games/kodeshconstruct/index.html'],['Matzah Munch','chumash%20games/matzahmunch/index.html'],
-  ['Zooming Zalmy','chumash%20games/zoomingzalmy/index.html'],['Balloon Pop','chumash%20games/balloonpop/index.html']]],
- ['Gemara',[['Perek Hakones','gemara%20games/perekhakones/index.html'],['Eilu Metzios','gemara%20games/eilu%20metzios/index.html'],['Eilu Metzios in English','gemara%20games/eilumetziosenglish/index.html']]],
- ['More',[['Brachos Blast','general/brachosblast/BrachosBlast.html'],['Parshah Pitch','general/parshahpitch/index.html'],['Hebrew Numbers','general/numbers/index.html'],['Rashi Rescue','Rashi%20Rescue/index.html']]]];
-function tgOk(){ return !window.TL_TORAHGAMES_OFF; }
-function tgH(){ let n=0;
- return card(`<div class="cy-hero"><div class="cy-medal" aria-hidden="true">🎮</div><div class="cy-grow"><h2>Torah Games</h2><p>Games made by Rabbi Shmuel Kaufmann at TorahGames.org. Pick one and play!</p></div></div>`,'cy-glow')
-  +TG.map(([sec,list])=>`<h3 class="cy-tgh">${E(sec)}</h3><div class="shk-tiles cy-menu cy-tg">${list.map(g=>tile('🎮',g[0],'',`data-cy="tgplay" data-n="${n++}"`)).join('')}</div>`).join(''); }
-function tgGame(i){ let k=0; for(const [,list] of TG) for(const g of list){ if(k++===+i) return g; } return null; }
-function tgClose(){ const o=document.getElementById('tgov'); if(o) o.remove(); try{ const t=document.querySelector('#shk-games [data-cy="tgplay"]'); t&&t.focus(); }catch(e){} }
-function tgOpen(i){ const g=tgGame(i); if(!g) return; tgClose(); const o=document.createElement('div'); o.id='tgov'; o.className='tgov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',g[0]);
- o.innerHTML=`<div class="tgbar"><b>${E(g[0])}</b><small>TorahGames.org</small>${L().x('data-tg="x"','',L().WORDS.close)}</div><iframe src="${TG_URL+g[1]}" title="${E(g[0])}" sandbox="allow-scripts allow-same-origin" allow="autoplay" referrerpolicy="no-referrer"></iframe>`;
- document.body.appendChild(o); try{ o.querySelector('iframe').focus(); }catch(e){} }
-document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-tg="x"]'); if(b){ e.preventDefault(); tgClose(); } });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('tgov')){ e.preventDefault(); e.stopImmediatePropagation(); tgClose(); } },true);
 /* Mistake Detective (cases from TL_MD.build: the Teacher Time "oops" cases of lessons he worked on). Pays nothing, saves nothing on the server. */
 const RANKS=[[16,'Chief Inspector','🏆'],[12,'Inspector','🥇'],[8,'Detective','🕵️'],[0,'Rookie Detective','🔎']];
 const norm=s=>String(s||'').trim().toLowerCase().replace(/[.!?]+$/,'');
@@ -423,8 +396,6 @@ function gAct(a,b){
  if(a==='mix'){ const r=window.TL_SPACED&&TL_SPACED.round(); if(r) K.round(r); return; }
  if(a==='jokes'){ try{ window.tlJokeBook(); }catch(e){ console.error('Joke Book',e); } return; }   /* the Joke Book's one door (it was only on the old home) */
  if(a==='kq'||a==='kqk') return kqOpen(a==='kqk'?{kodesh:true}:undefined);
- if(a==='tg'){ G.v='tg'; return gDraw(); }
- if(a==='tgplay') return tgOpen(b.dataset.n);
  if(a==='lesson') return K.openLesson(b.dataset.id);
 }
 
@@ -502,10 +473,8 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 .cy-pavilion-other .cy-tile{width:auto}
 .cy-pavilion-world button:focus-visible{outline:3px solid #102b65;outline-offset:2px}
 
-.cy-tgh{margin:18px 4px 8px;font-size:20px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}.cy-tg{grid-template-columns:repeat(4,1fr)}.cy-tg>.cy-tile:first-child:nth-last-child(5){grid-column:auto}
-.tgov{position:fixed;inset:0;z-index:2147483300;background:#0F172A;display:flex;flex-direction:column}
-.tgov .tgbar{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 18px;color:#fff;min-height:60px;box-sizing:border-box}.tgov .tgbar b{font-size:20px}.tgov .tgbar small{opacity:.7;flex:1}
-.tgov iframe{flex:1;width:100%;border:0;display:block;background:#000}.cy-menu>.cy-tile:first-child:nth-last-child(5){grid-column:span 2}
+
+.cy-menu>.cy-tile:first-child:nth-last-child(5){grid-column:span 2}
 .cy-avs{display:flex;flex-wrap:wrap;gap:6px}
 .cy-quest{display:flex;gap:10px;align-items:center;margin:6px 0;font-size:16px}.cy-quest>span:first-child{font-size:24px}
 .cy-sefer{margin-top:8px}
@@ -559,7 +528,7 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 @keyframes cy-ban{0%{opacity:0;transform:translate(-50%,16px) scale(.9)}15%,80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px)}}
 .cy-conf{position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;z-index:4;pointer-events:none;animation:cy-fall 2.6s linear both}
 @keyframes cy-fall{to{transform:translate3d(0,105vh,0) rotate(540deg)}}
-@media (max-width:600px){.cy-menu,.cy-tg{grid-template-columns:1fr 1fr}.cy-hero{gap:12px}.cy-medal{width:60px;height:60px;font-size:34px}.cy-code b{width:52px;height:66px;font-size:36px}.cy-sc{font-size:36px}.cy-board{gap:6px}.cy-pod{padding:12px 6px}.cy-vs{font-size:20px}.cy-count b{font-size:84px}.cy-pw{grid-template-columns:1fr}.cy-pwi{grid-template-columns:auto auto 1fr;justify-items:start;align-items:center;text-align:left}.cy-banner{font-size:18px;top:112px}}
+@media (max-width:600px){.cy-menu{grid-template-columns:1fr 1fr}.cy-hero{gap:12px}.cy-medal{width:60px;height:60px;font-size:34px}.cy-code b{width:52px;height:66px;font-size:36px}.cy-sc{font-size:36px}.cy-board{gap:6px}.cy-pod{padding:12px 6px}.cy-vs{font-size:20px}.cy-count b{font-size:84px}.cy-pw{grid-template-columns:1fr}.cy-pwi{grid-template-columns:auto auto 1fr;justify-items:start;align-items:center;text-align:left}.cy-banner{font-size:18px;top:112px}}
 @media (prefers-reduced-motion:reduce){.cy-medal,.cy-crown,.cy-pop,.cy-stampgo,.cy-banner{animation:none!important}.cy-bar i,.cy-fuse i{transition:none}}`; document.head.appendChild(s); })();
 window.SHC={arena:R,md:G,bbOk,clOk,build,skillsBy};
 })();
