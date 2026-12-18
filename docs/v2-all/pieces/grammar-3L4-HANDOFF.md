@@ -107,3 +107,4 @@ ENGINE LIMITS (read before building): PV.WTOK tokens are words (with ' inside) a
 - 15:57 g5-42 pushed. NEXT: g5-43 homophones (to/two/too, there/their, hear/here, right/write, knew/new).
 - 16:00 g5-43 pushed. NEXT: g5-44 its/it's, your/you're, their/they're, whose/who's; then review ask GRAM-G5-L4-B.
 - 16:02 g5-44 pushed; batch g5-40..44 done, review asked GRAM-G5-L4-B. While it waits: reviews of others, fixes only. NEXT after it passes: plan rows 45-49 (MECH.L05.09 poetry, GRAM.L05.37 ...) like G5B plan.
+- 17:05 GRAM-G5-L4-B PASS (REV3 found 4 -self build orders and added the alts itself; FIX passed by 1L3). Plan G5C written (rows 45-49). NEXT: build g5-45 poetry.
