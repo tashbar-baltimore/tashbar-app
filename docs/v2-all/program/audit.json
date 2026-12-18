@@ -4025,9 +4025,7 @@
  },
  "g5-math/dfr6": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -4041,9 +4039,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g5-math/div6a": {
   "exceptions": [],
@@ -4152,9 +4151,7 @@
  },
  "g5-math/mfr6": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -4168,9 +4165,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g5-math/mul6": {
   "exceptions": [],
@@ -4237,9 +4235,7 @@
  },
  "g5-math/ufr6": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -4253,9 +4249,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g5-math/vol6": {
   "exceptions": [],
