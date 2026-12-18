@@ -136,7 +136,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
 ### MORE-READING (library.js books) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:31 UTC 12-18
 - 7 little books, checked words only (ddd6981, 6ad47b9, 9f9f7ed, 7911a12c7, b86531536): A fish moves @12, A cloud moves @23, A white cloud @29, A big lion @54, Every day @58,
-  A small garden @36 (Pasach), A pretty city @39 (Chirik). check-library pins each. FOR LIB: analyze() marks Kometz-Katan words 'line', so they wait for the Siddur Palace (58), not lesson 56.
+  A small garden @36 (Pasach), A pretty city @39 (Chirik). check-library pins each. FOR LIB: analyze() marks Kometz-Katan words 'line', so they wait for the Siddur Palace (58), not lesson 56. REVIEW 07:05 (018i8rBt) of 9f9f7ed, 7911a12, b865315: right, letter by letter (kometz katan חָכְמָה/קָרְבָּן, patach genuva, dagesh after הַ); check-library OK.
 ### HEBREW-PROOF DONE 06:29 (session_01AAtYyjqmz7XoaVhpozvfqz): all pointed words linted (clean, no Divine Name); 674 words, meanings,
   pegs, library, course.js, Bereishis by eye. Fixed fc128a02c (זָקָן = a beard; doubled letters). Second eye 06:35 (011PPoh4ju3Q): right, +3 Yuds.
 ### SHIP (the branch, the pre-live link, the one pull request)
