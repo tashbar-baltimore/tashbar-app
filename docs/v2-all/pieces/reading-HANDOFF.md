@@ -47,6 +47,7 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
 
 ## Exact next step
 7. (session_01T4M7XmK4XtwSBwhjW8TZ35, 2026-12-18 06:00-06:40 UTC) RD-L3-B passed (REV3, FIX3). **Level 4 Lessons 2-5 built**
+8. (session_01T4M7XmK4XtwSBwhjW8TZ35, 2026-12-18 07:20-07:35 UTC) RD-L4-A reviewed by 3L4 (rd-l4-a-3l4.json: one wrong item in r4-3 big step 3, two notes; all fixed). audit.py now reads a review whose "scores" are plain numbers per lesson (r4-1..5 meet every rule; 472 of 488). **Level 4 Lessons 6-8 built** (r4-6 bees steps, r4-7 Chofetz Chaim card, r4-8 sum it up); RD-L4-B waits for review. **Next: Levels 1-2 from reading-L1-plan.md and reading-L2-plan.md (while RD-L4-B waits, the review gate allows fixing notes, reviewing, or pictures; plans and texts checked by check-read are not new lessons), then Level 5.** Waits on: RD-L4-B review. Kodesh: r4-7 needs a rebbe's look after it is live. Picture order RD-1 (`docs/art-orders/RD-READING-L1-L2.md`, 7 opening pictures for Levels 1-2) is written, not sent: waits on the image account address.
    (r4-2 reason, Tzedakah With Honor; r4-3 figurative phrases, Yehuda's Siyum; r4-4 infer, The Late Bus, for/four/fur; r4-5 message,
    The Wallet on the Bench, said-words). r4-1 fixed: the Reuven build tile kept small (MISTAKES 101, now `low: false`); its teach texts
    moved to `ix()` (place found from the phrase). **RD-L4-A (r4-1..5) waits for review**: the review gate is on, no new reading

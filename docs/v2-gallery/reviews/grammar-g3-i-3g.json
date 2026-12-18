@@ -1,0 +1,122 @@
+{
+ "batch": "GRAM-G3-I",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of it",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read every item of g3-41..g3-45 against its key and the rules in each file's head (two-right test by hand on every pick, sort, who and tap); tworight.js 5 lessons: 0 fails; G2ONLY=grammar/g3-41..45 (g2-math-pv.js): 10 ok, 0 FAIL (Done at 1366, and at 390 with misses).",
+ "lessons": {
+  "grammar/g3-41": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Clean. ! asks always carry Wow/Hooray/Oh no/Help; telling lines are never . vs ! picks."
+   ]
+  },
+  "grammar/g3-42": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Clean. Teach 2 names haven't, never practised; fine as an example."
+   ]
+  },
+  "grammar/g3-43": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Clean. Every owner is one named owner; plural-with-apostrophe always offers 'It should not be there.'"
+   ]
+  },
+  "grammar/g3-44": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Clean. Every main-verb pick has one form that fits the helper (is + -ing, has/have + -ed/found, will + base)."
+   ]
+  },
+  "grammar/g3-45": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Big step 5 shows the model line 'What a show and tell,' said Rabbi Gold. 'What a ...' reads as a strong feeling, and this lesson teaches that a strong feeling keeps its !. Use a plain told line (e.g. 'You did good work,' said Rabbi Gold.).",
+    "Check 7 'Tap who is talking.' wants both 'the' and 'boys'. A boy taps 'boys' and thinks he is done. Use a name (asked Dov and Eli is two names too; 'asked Abba' is one tap) or ask 'Tap the words that tell who is asking.'",
+    "Mixed 3 shows 'can not' as the two words of can't; g3-42 teaches can't from cannot (one word). Use 'cannot' to match."
+   ]
+  }
+ },
+ "verdict": "PASS: 0 wrong answers, no score below 3. 3 small notes on g3-45."
+}

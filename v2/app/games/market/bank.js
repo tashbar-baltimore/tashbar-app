@@ -93,19 +93,19 @@
 
   /* each level: 8 errands; k = 0..7 is the errand's place in the run (the last 3 are "before the clock strikes": the harder ones) */
   var L = [
-    { id: 'k-long', skill: 'MATH.MEAS.L01.01', lesson: 'g0-math/long', level: 'K', shop: 'ribbon', name: 'The ribbon shop', does: 'find the longest and the shortest',
+    { id: 'k-long', icon: '/pics/world-ic-sewing.webp', skill: 'MATH.MEAS.L01.01', lesson: 'g0-math/long', level: 'K', shop: 'ribbon', name: 'The ribbon shop', does: 'find the longest and the shortest',
       make: function (k) { return k === 3 || k === 6 ? len(true, true) : len(k % 2 === 0); } },
-    { id: 'c-clock', skill: 'MATH.MEAS.L02.02', lesson: 'g1-math/clock', level: '1', shop: 'clock', name: 'The tower clock', does: 'set the clock to the hour and half hour',
+    { id: 'c-clock', icon: '/pics/kabc-pic-clock.webp', skill: 'MATH.MEAS.L02.02', lesson: 'g1-math/clock', level: '1', shop: 'clock', name: 'The tower clock', does: 'set the clock to the hour and half hour',
       make: function (k) { var h = rnd(1, 12), m = k < 2 ? 0 : (k < 5 ? (rnd(0, 1) ? 30 : 0) : 30); return [1, 4, 6].indexOf(k) >= 0 ? tread(h, m) : tset(h, m); } },
-    { id: 'c-coins', skill: 'MATH.MEAS.L02.03', lesson: 'g1-math/coins', level: '1', shop: 'stall', name: 'The fruit stall', does: 'count coins and pay',
+    { id: 'c-coins', icon: '/pics/world-ic-budgeting.webp', skill: 'MATH.MEAS.L02.03', lesson: 'g1-math/coins', level: '1', shop: 'stall', name: 'The fruit stall', does: 'count coins and pay',
       make: function (k) { return [1, 4].indexOf(k) >= 0 ? count(k < 3 ? 2 : 4) : k === 7 ? count(4) : pay(k < 3 ? 6 : 21, k < 3 ? 19 : 49); } },
-    { id: 'k-where', skill: 'MATH.GEO.L01.02', lesson: 'g0-math/where', level: 'K', shop: 'shelf', name: 'The fruit shelf', does: 'put it above, below, beside or between',
+    { id: 'k-where', icon: '/pics/kabc-pic-pear.webp', skill: 'MATH.GEO.L01.02', lesson: 'g0-math/where', level: 'K', shop: 'shelf', name: 'The fruit shelf', does: 'put it above, below, beside or between',
       make: function (k) { return put(['above', 'below', 'beside', 'above', 'below', 'between', 'beside', 'between'][k] || 'above'); } },
-    { id: 'c-meas', skill: 'MATH.MEAS.L02.01', lesson: 'g1-math/meas', level: '1', shop: 'ribbon', name: 'The ribbon counter', does: 'measure with cubes',
+    { id: 'c-meas', icon: '/pics/kabc-pic-inchworm.webp', skill: 'MATH.MEAS.L02.01', lesson: 'g1-math/meas', level: '1', shop: 'ribbon', name: 'The ribbon counter', does: 'measure with cubes',
       make: function (k) { return k === 3 || k === 6 || k === 7 ? diff() : units(); } },
-    { id: 'c-shapes', skill: 'MATH.GEO.L02.01', lesson: 'g1-math/shp', level: '1', shop: 'signs', name: 'The sign-maker', does: 'name a shape by its sides and corners',
+    { id: 'c-shapes', icon: '/pics/world-ic-woodshop.webp', skill: 'MATH.GEO.L02.01', lesson: 'g1-math/shp', level: '1', shop: 'signs', name: 'The sign-maker', does: 'name a shape by its sides and corners',
       make: function (k) { return [0, 2, 5].indexOf(k) >= 0 ? sides('side') : [1, 4].indexOf(k) >= 0 ? sides('corner') : sname(); } },
-    { id: 'c-graph', skill: 'MATH.STAT.L02.01', lesson: 'g1-math/graph', level: '1', shop: 'stall', name: 'What we sold', does: 'read a picture graph',
+    { id: 'c-graph', icon: '/pics/ycb-ic-store.webp', skill: 'MATH.STAT.L02.01', lesson: 'g1-math/graph', level: '1', shop: 'stall', name: 'What we sold', does: 'read a picture graph',
       make: function (k) { return graph(['read', 'most', 'read', 'fewest', 'more', 'most', 'more', 'all'][k] || 'read'); } }
   ];
   /* Level K first, then Level 1, each in the lessons' order (the street map and "Next shop" follow this list) */

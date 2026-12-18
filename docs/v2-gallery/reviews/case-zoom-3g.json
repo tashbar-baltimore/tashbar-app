@@ -1,0 +1,22 @@
+{
+ "batch": "CASE-ZOOM",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of the Case Files",
+ "date": "2026-12-18",
+ "kind": "re-score (GDIR ingredients 5 feel, 7 new; ZOOM-AND-TRICKS.md)",
+ "how": "Read game.js right()/fastMs/STREAK/trickPop and world.js TRICKS/trick()/zoom(); played ?skill=MECH.L03.03&from=lesson at 1366x768 and 390x844, 5 quick right answers then a miss, logging every pop, its box and the paper's box; looked at both sizes. 0 page or console errors.",
+ "checked": {
+  "zoom on a quick right first try": "yes (390: every quick answer; walkers dash, next note after 600 ms not 1100)",
+  "miss, second try or How to do it turns zoom off": "yes (miss: zooming false, combo reset)",
+  "never the same trick twice in a row": "yes (Wiggle Hat tip Hop / Super sleuth / Wiggle; Wiggle Spin Wiggle)",
+  "big one every 4th quick right in a row": "yes (Super sleuth! on the 4th)",
+  "streak names, never Grade": "yes (3 in a row!, Sharp eyes!)",
+  "never covers the question or the buttons": "yes (pop 178-275 at 1366, 199-254 at 390; paper from 501)",
+  "no money for speed": "yes (right() pays as before; speed only sets W.zoom)"
+ },
+ "scores": {"5 feel": 4, "7 new": 3},
+ "notes": [
+  "A streak name from the last right answer can still be on screen when he misses the next note (390: 'Sharp eyes!' showing 250 ms after the miss; it is made 520 ms after the right answer and lives 1.1 s, and the next note comes at 600 ms). RULES 20: a miss never gets a show. Fix: in the miss path remove .cf-trick and cancel the pending streak pop.",
+  "The tricks are moves of the detectives far down the street (about 80 px tall at 1366, 50 px at 390), so the big word carries most of it. For 7 new, a short camera swoop to them on the 'Super sleuth!' would make the trick itself seen."
+ ],
+ "verdict": "PASS (0 wrong; the zoom rules all hold). 2 notes."
+}
