@@ -123,8 +123,53 @@
       [a + ' tiles go in stacks of ' + b + '.', 'How many are not in a stack?'],
       [a + ' boys stand in rows of ' + b + '.', 'How many boys are in the short row?']][d[0]];
     return { lines: L[0].split(/(?<=\.) /).concat([L[1]]) }; }
+  /* RULES 15 (HoS 2026-12-16: "not like a whole written text"): after a miss, ONE short line (10 words or fewer, tests/yard.js play());
+     for column work it names the first column he got wrong (it.sent), else the first carry or trade, then the answer. The steps stay in How to do it. */
+  var PLC = ['Ones', 'Tens', 'Hundreds', 'Thousands', 'Ten thousands', 'Hundred thousands'];
+  function wrongCol(it, a) { var s = String(it.sent == null ? '' : it.sent).replace(/\D/g, ''), r = String(a).replace(/\D/g, ''); if (!s) return -1;
+    for (var i = 0; i < r.length; i++) if (s.charAt(s.length - 1 - i) !== r.charAt(r.length - 1 - i)) return i; return r.length; }
+  function shortSay(it, a) {
+    var lv = it.lv, op = opOf(lv), d = it.d, N = '\u00a0', E = function (x, o, y, z) { return x + N + o + N + y + N + '=' + N + z; };
+    if (lv === 'D5') return 'Count up from ' + d[0] + ' to ' + d[1] + ': ' + String(a).replace('+', '') + '.';
+    if (lv === 'D6') { var q = [0, 1, 2], pr = null; q.forEach(function (i) { q.forEach(function (j) { if (!pr && j > i && (d[i] + d[j]) % 10 === 0) pr = [i, j]; }); });
+      return 'Make a ten first: ' + E(d[pr[0]], '+', d[pr[1]], d[pr[0]] + d[pr[1]]) + '. ' + a + '.'; }
+    if (lv === 'W1' || lv === 'W2') return ['More came: add.', 'Some went away: take away.', 'How many more: take away.', 'Find the rest: take away.'][d[0]] + ' ' + E(d[1], d[0] === 0 ? '+' : '−', d[2], a) + '.';
+    if (op === 'est') { var u2 = Number(d[2]), x = Number(d[0]), y = Math.abs(Number(d[1])), R = function (v) { return Math.floor(v / u2) * u2 + (v % u2 >= u2 / 2 ? u2 : 0); };
+      return x + ' → ' + R(x) + ' and ' + y + ' → ' + R(y) + ': ' + a + '.'; }
+    if (lv === 'Q5' || lv === 'Q8') { var md = String(d[0]).split('').reverse().map(Number), mb = Number(d[1]), c = 0, steps = [], fc = -1;
+      for (var k = 0; k < md.length; k++) { var t = md[k] * mb + c; steps.push(md[k] + N + '×' + N + mb + (c ? N + '+' + N + c : '') + N + '=' + N + t); if (fc < 0 && t >= 10 && k < md.length - 1) fc = k; c = Math.floor(t / 10); }
+      var wc = wrongCol(it, a); k = wc >= 0 ? Math.min(wc, md.length - 1) : Math.max(0, fc);
+      return PLC[k] + ': ' + steps[k] + '. ' + fmt(a) + '.'; }
+    if (lv === 'Q9' || lv === 'N1') { var o1 = Number(d[1]) % 10; return 'Row 1: ' + fmt(d[0] * o1) + '. Row 2: ' + fmt(d[0] * (d[1] - o1)) + '. Add: ' + fmt(a) + '.'; }
+    if (lv === 'Q6') { var k6 = d[0], x6 = d[1], y6 = d[2], z6 = d[3];
+      return k6 === 0 ? E(x6, '×', y6, x6 * y6) + ', then +' + N + z6 + N + '=' + N + a + '.' : k6 === 1 ? E(x6, '×', y6, x6 * y6) + ', then −' + N + z6 + N + '=' + N + a + '.'
+        : k6 === 2 ? E(x6, '+', y6, x6 + y6) + ', then ÷' + N + z6 + N + '=' + N + a + '.' : E(y6, '×', z6, y6 * z6) + '. ' + E(x6, '−', y6 * z6, a) + '.'; }
+    if (lv === 'X1') { var k1 = d[0];
+      if (k1 <= 3) { var br = k1 === 0 || k1 === 1 ? d[2] + d[3] : k1 === 2 ? d[1] - d[2] : d[1] + d[2];
+        return 'Brackets first: ' + br + '. ' + (k1 === 0 ? E(d[1], '−', br, a) : k1 === 1 ? E(d[1], '×', br, a) : k1 === 2 ? E(br, '÷', d[3], a) : E(br, '×', d[3], a)) + '.'; }
+      if (k1 <= 5) return 'Times first: ' + E(d[1] * d[2], k1 === 4 ? '+' : '−', d[3] * d[4], a) + '.';
+      return E(d[1], '−', d[2], d[1] - d[2]) + ', then +' + N + d[3] + N + '=' + N + a + '.'; }
+    if (lv === 'V4') { var a4 = d[1], b4 = d[2], q4 = Math.floor(a4 / b4), r4 = a4 % b4, k4 = Math.floor(d[0] / 2);
+      return q4 + ' R ' + r4 + ': ' + (k4 === 0 ? 'the ' + r4 + ' left need' + (r4 === 1 ? 's' : '') + ' one more. ' : k4 === 1 ? 'only full ones count. ' : 'the left over is the answer. ') + a + '.'; }
+    if (op === 'div') { var dv = Number(d[0]), db = Number(d[1]), dq = Math.floor(dv / db), dr = dv % db, ans = dq + (dr ? ' R ' + dr : '');
+      if (lv === 'V1' || lv === 'V2') return E(db, '×', dq, db * dq) + (dr ? ', ' + dr + ' left: ' + ans + '.' : '. Nothing is left over: ' + dq + '.');
+      if (lv === 'V5') { var B5 = Math.round(db / 10) * 10, g5 = Math.min(9, Math.max(1, Math.floor(dv / B5)));
+        return g5 !== dq ? E(db, '×', g5, db * g5) + ': too ' + (g5 > dq ? 'big' : 'small') + '. ' + ans + '.' : db + ' is about ' + B5 + ': try ' + dq + '. ' + ans + '.'; }
+      if (lv === 'V6' && /\d0\d|\d0$/.test(String(dq)) && dq % 10 !== 0) { var ds = String(dv), cur = 0, st = false;
+        for (var i6 = 0; i6 < ds.length; i6++) { cur = cur * 10 + Number(ds[i6]); if (!st && cur < db) continue; if (st && cur < db) return cur + N + '÷' + N + db + ': none, write 0. ' + ans + '.'; st = true; cur %= db; } }
+      return dq + N + '×' + N + db + (dr ? N + '+' + N + dr : '') + N + '=' + N + fmt(dv) + ': ' + ans + '.'; }
+    if (lv === 'M2') { if (d[0] === 0) { var kk = d[3] - d[2]; return ['One place', 'Two places', 'Three places'][kk - 1] + ' left: ' + fmt(a) + ' times as much.'; } return null; }
+    if (lv === 'M4') { var p = d[1], nd = Math.floor(d[0] / Math.pow(10, p - 1)) % 10; return 'Look at the ' + PL1[p - 1] + 's digit, ' + nd + ': round ' + (nd >= 5 ? 'up' : 'down') + '. ' + fmt(a) + '.'; }
+    if (lv === 'M5' || lv === 'M6') { var x = String(d[0]).split('').reverse().map(Number), y = String(d[1]).split('').reverse().map(Number), out = [], first = -1, c2 = 0, top = x.slice();
+      for (var i = 0; i < x.length; i++) {
+        if (lv === 'M5') { var su = x[i] + (y[i] || 0) + c2; out.push(x[i] + N + '+' + N + (y[i] || 0) + (c2 ? N + '+' + N + '1' : '') + N + '=' + N + su); if (first < 0 && su >= 10) first = i; c2 = su >= 10 ? 1 : 0; }
+        else { var b = y[i] || 0, pre = ''; if (top[i] < b) { var j = i + 1; while (top[j] === 0) j++; pre = j > i + 1 ? 'trade across zeros. ' : 'trade. '; top[j]--; for (var z = i + 1; z < j; z++) top[z] = 9; top[i] += 10; if (first < 0) first = i; }
+          out.push(pre + top[i] + N + '−' + N + b + N + '=' + N + (top[i] - b)); } }
+      var w = wrongCol(it, a); i = w >= 0 ? Math.min(w, out.length - 1) : Math.max(0, first);
+      return PLC[i] + ': ' + out[i] + '. ' + fmt(a) + '.'; }
+    return null; }
   function missSay(it, a) {
-    var op = opOf(it.lv), d = it.d;
+    var op = opOf(it.lv), d = it.d, sh = shortSay(it, a); if (sh) return sh;
     if (/^M[1-6]$/.test(it.lv)) return bigWhy(it.lv, d, a);
     if (it.lv === 'N1') { var o1 = d[1] % 10, t1 = d[1] - o1, r1 = d[0] * o1, r2 = d[0] * t1;   /* mul6: row 1, row 2, add */
       return 'Row 1: ' + fmt(d[0]) + '\u00a0×\u00a0' + o1 + '\u00a0=\u00a0' + fmt(r1) + '.\nRow 2: ' + fmt(d[0]) + '\u00a0×\u00a0' + t1 + '\u00a0=\u00a0' + fmt(r2) + '.\nAdd: ' + fmt(r1) + '\u00a0+\u00a0' + fmt(r2) + '\u00a0=\u00a0' + fmt(r1 + r2) + '.'; }
