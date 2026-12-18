@@ -8,7 +8,7 @@ Lane 6 plays the whole morning as each made-up user after every merge into `clau
 - **Branch:** `claude/optimistic-cori-uznqdl` (claim `claude/royal-claim-lane6`), made from `claude/royal-road`.
 - **Preview page for the HoS:** https://claude.ai/artifact/NBdcKZtUdKenRa6Bn1MW6g (artifact slug ab8be91f-8cde-443d-af5c-4e7cebaef69d; private until shared from its page). Version 1797580521-b46b: "Now" after all five lanes (Morning Door, garden, K-1 castle) and "Before". New pictures after each merge.
 - **Done:** looks after merges ed06056 (Lanes 3 and 4), 709e0f4 (Lanes 2 and 5) and aa45388 (Lane 1 split, Lane 4 module); see below. Before that: baseline look of `claude/royal-road` at `a61eadd` (before any lane merged): boy, boy in class, crew boy, staff, parent, both sizes, plus "reduce motion" and no 3D. The look tool `tools/royal-look.js`.
-- **Next step:** when `claude/royal-road` moves past ed06056 (first: staff Give Work Core/Add-on), `git merge origin/claude/royal-road`, rebuild, run the tool, compare with the baseline below (the split must match frame for frame), log what changed, update the preview page.
+- **Next step:** when `claude/royal-road` moves past ed06056, `git merge origin/claude/royal-road`, rebuild, run the tool, compare with the baseline below (the split must match frame for frame), log what changed, update the preview page.
 - **Waits on:** every lane's merges. Until then, nothing in shared code is touched.
 
 ## Baseline, 2026-12-18 (`claude/royal-road` at a61eadd, before any lane)
@@ -35,7 +35,12 @@ Kept as they are by the HoS (not problems): the "Coming to 2.0" room tiles, the 
 ## After each merge
 (newest first: date, `claude/royal-road` commit, what changed, new problems with their owner, problems closed)
 
-### 2026-12-18 ~08:00 UTC, `claude/royal-road` at 1759c60 (Lane 5: the last sound hooks)
+### 2026-12-18 ~09:05 UTC, staff Give Work (no new merge; `claude/royal-road` still at the 08:00 commit)
+- Staff 7777, Give Work in Headquarters, at both sizes (without 3D, where the buttons can be driven): pick a class, two lessons, then "Does he have to do it?" with **Core: he has to do it** / **Add-on: he can do it** for each lesson, Core already chosen for math and reading. Give work shows "Core: Gave 2 lessons to 4 boys, due Friday, Dec 18." with Take it back. One gold button (Give work). No money shown. No page errors.
+- **N12 (small, older than today's work):** under "My own lessons and worksheets", each card shows its picture about 320 px tall on a Chromebook, half the panel, so a teacher scrolls far for each lesson. A small picture would do. Owner: whoever owns Give Work (Lane 1 staff wing, with Lane 3).
+- When a teacher mixes Core and Add-on in one give, check that the note names both (only all-Core was tried).
+
+, `claude/royal-road` at 1759c60 (Lane 5: the last sound hooks)
 - Boy with work and K boy at both sizes: no page errors, no missing files; the pictures look the same as at ed06056. Sound itself not checked (pictures cannot show it).
 
 ### 2026-12-18 ~07:45 UTC, `claude/royal-road` at ed06056 (Lane 3: Morning Door, today's garden, Give Work core/add-on; Lane 4: K-1 castle wired in)
