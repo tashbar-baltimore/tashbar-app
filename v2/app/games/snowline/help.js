@@ -54,7 +54,7 @@
      blanked (always three blanks, so the length tells nothing); he hears the word and chooses the spelling. Else '' (the word as it is). */
   /* J4 review 4 MUST 1: a blank only where no other pile in the gap makes a real word (weigh: w___ + ay = way, which he hears the same) */
   var SOUNDALIKE = ('way weigh prey pray toe tow bee be oar ore or board bored stare stair fare fair hair hare pair pear pare bear bare night knight see sea meet meat week weak road rode rowed tail tale mail male sail sale pail pale main mane plain plane rain rein reign wait weight blue blew flour flower hour our deer dear here hear sun son made maid peace piece write right rite wood would knew new gnu no know not knot tea tee heel heal steal steel beat beet sow so sew rose rows nose knows groan grown throne thrown loan lone seem seam flee flea real reel peek peak cheap cheep creek creak sight site cite dye die by buy bye high hi sore soar pour pore four for horse hoarse fur fir herd heard berry bury cent scent sent roll role hole whole bowl boll ate eight great grate break brake steak stake waist waste wail whale wear where ware dew due do doe dough foul fowl ring wring rap wrap wren rest wrest nob knob nit knit night nave knave').split(' ');
-  var SA = {}; SOUNDALIKE.concat(['turn', 'tern', 'surf', 'serf']).forEach(function (w) { SA[w] = 1; });
+  var SA = {}; SOUNDALIKE.concat(['turn', 'tern', 'surf', 'serf', 'hay', 'hey', 'sleigh', 'slay']).forEach(function (w) { SA[w] = 1; });
   var POOL = null; function realWord(x) { if (!POOL) { POOL = {}; SOUNDALIKE.forEach(function (w) { POOL[w] = 1; }); Object.keys(WSL).forEach(function (k) { (WSL[k].items || []).forEach(function (q) { q.slice(1).forEach(function (w) { if (/^[a-z]+$/.test(String(w))) POOL[w] = 1; }); }); }); } return !!POOL[x]; }
   /* a pile name as spellings: 'oa', 'er (end)' and '-ar' at the end, 'mis-' at the start, 'u_e' a vowel, consonants and a quiet e (review 4 MUST 5) */
   function toks(g) { var out = []; return String(g).split(/[\/,]/).every(function (x) { x = x.trim().replace(/ (alone|before [a-z]+)$/, '').replace(/^(-[a-z]+) \([^)]*\)$/, '$1'); var t = null, m; if ((m = /^short ([aeiou])(?: or ([aeiou]))?$/.exec(x))) { out.push({ p: m[1], at: 'any' }); if (m[2]) out.push({ p: m[2], at: 'any' }); return true; }   /* short a: hide the vowel, he must hear it */
@@ -158,7 +158,8 @@
     if (/^[a-z]{2,4}$/.test(String(p))) return 'Find the letters ' + p + ' side by side.';   /* review 4: G1U8 'has sh?' taught ch and tch */
     return ''; }
   function readPile(lv, w) { var pl = ''; (WSL[lv].items || []).some(function (q) { var hit = (q[0] === 'sort' && q[1] === w) || (q[0] === 'find' && q[2] === w); if (hit) pl = q[0] === 'sort' ? q[2] : q[1]; return hit; }); return pl; }
-  function remember(it, a) {
+  function remember(it, a) { return String(remember0(it, a) || '').replace(/\u{1F50A}/gu, 'the speaker'); }   /* review 6 MUST 2c: no emoji on the miss card */
+  function remember0(it, a) {
     if (it.kind === 'find' && pileRule(D(it)[1])) return pileRule(D(it)[1]);
     if (it.kind === 'find') { it = Object.assign({}, it, { kind: 'sort' }); a = D(it)[1]; }   /* find: the rule of its pile */
     var k = it.kind, m = /^short ([aeiou])$/.exec(String(a)), l = /^long ([aeiou])$/.exec(String(a));
@@ -181,9 +182,11 @@
     var hit = function (w, t) { return new RegExp('(^|[^a-z])' + String(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z])', 'i').test(String(t)); };
     var gs = []; (it.gates || []).forEach(function (g) { if (String(g) !== String(key)) String(g).split(/[\/,]\s*|\s+\(/).forEach(function (p) { p = p.replace(/\)$/, '').replace(/^-|-$/g, '').trim(); if (p && p !== String(key)) gs.push(p); }); });   /* 'ai/ay' names ai and ay */
     /* J4 review 5 MUST 1: a step that names the key AND the other gates lists the choices ('Is it or, ore, oar or ar?'): it stays; one that names only the key gives it away */
-    var bad = function (t) { if (hide.slice(1).some(function (w) { return hit(w, t); })) return true; return hit(key, t) && (it.kind === 'read' || gs.filter(function (g) { return hit(g, t); }).length < 2); };
-    var fb = it.kind === 'sort' ? 'Tap the speaker to hear it. Which gate fits?' : 'Say each word on the gates. Pick the right one.', st = [];
-    h.steps.forEach(function (x) { var y = bad(x) ? (/^Say .+ slowly\.$/.test(x) ? 'Say the word slowly.' : fb) : String(x).replace(/\u{1F50A}/gu, 'the speaker'); if (st.indexOf(y) < 0) st.push(y); });   /* the help step stays where the rule was; no step twice */
+    /* J4 review 6 MUST 2: the unit's own rule is the same for every word of the unit, so it teaches and stays ('Look for ai, ay, or the rest.') */
+    var ss1 = (WSL[it.lv] && WSL[it.lv].sortSay) || '', blank = hide.length > 1, ur = it.kind === 'sort' && !/mean/i.test(ss1) ? String(rule(it) || '') : null;   /* a sort's pile rule (never a find's example word, never a meaning rule: that is the answer) */
+    var bad = function (t) { if (hide.slice(1).some(function (w) { return hit(w, t); })) return true; if (ur && String(t) === ur && gs.some(function (g) { return hit(g, t); })) return false; return hit(key, t) && (it.kind === 'read' || gs.filter(function (g) { return hit(g, t); }).length < 2); };
+    var fb = it.kind === 'sort' ? 'Which gate fits the sound you hear?' : 'Say each word on the gates. Pick the right one.', st = blank ? ['Tap the speaker to hear the word.'] : [];   /* he cannot see a blanked word: hear it first */
+    h.steps.forEach(function (x) { if (blank) x = String(x).replace(/^Tap (the speaker|\u{1F50A})( to hear it)?\.\s*/u, '') || x; var y = bad(x) ? (/^Say .+ slowly\.$/.test(x) ? (blank ? 'Say it slowly.' : 'Say the word slowly.') : fb) : String(x).replace(/\u{1F50A}/gu, 'the speaker'); if (st.indexOf(y) < 0) st.push(y); });   /* the help step stays where the rule was; no step twice */
     return { steps: st, example: bad(h.example || '') ? '' : h.example }; }
   function howTo0(it) {
     var d = D(it), k = it.kind, w = String(d[1]), a = it.gates.indexOf('zat') >= 0 ? 'zat' : '';

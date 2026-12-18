@@ -311,12 +311,12 @@ function stretchStart() {
   if (R.twist && !R.twist.done) twistEnd(true);   /* a short run: the twist ends before the stretch, so only one sled is on the slope */
   /* J4 review 1: the sled runs at HIS pace, so it is a real race: clean he wins by a little over a gate, one miss is close (he still just wins), two lose.
      C = his average world time for a clean gate this run, M = for a missed gate (the tumble and the card); a miss costs M and the gate that comes back (C). */
-  const avg = (a, d) => a && a.length ? a.reduce((x, y) => x + y, 0) / a.length : d, C = Math.min(14, Math.max(1.2, avg(R.tc, 8))), M = Math.min(20, Math.max(C, avg(R.tm, C)));   /* the miss card pauses the world, so a miss costs about one more gate */
+  const avg = (a, d) => a && a.length ? a.reduce((x, y) => x + y, 0) / a.length : d, C = Math.min(14, Math.max(1.2, 0.95 * avg((R.tc || []).slice(-4), 8))), M = Math.min(20, Math.max(1.5 * C, avg(R.tm, 1.6 * C)));   /* J4 review 6 MUST 1: his pace NOW (last 4 clean gates; the stretch is in a tuck), and a miss costs a tumble plus the gate again, never less than 1.5 clean gates */   /* the miss card pauses the world, so a miss costs about one more gate */
   /* J4 review 2: a real race. He moves one step on every right gate in the stretch (a gate that comes back too), so a miss costs only its time.
      The sled needs his clean time plus about one missed gate: clean wins clearly, one miss is a close finish, two lose. Crystals from the twist: a head start. */
   const head = (Math.min(3, R.crystals || 0) + (R.caught ? 1 : 0)) * 0.25 * C * 1000;   /* caught the sled at the twist: one more step of head start */
-  R.stretch = { got: 0, t: -head, last: W.clock(), done: false, ms: Math.round((STRETCH * C + 1.3 * M) * 1000), C: C * 1000 };
-  if (head) setTimeout(() => S.banner(R.crystals ? '<b>' + R.crystals + (R.crystals === 1 ? ' crystal' : ' crystals') + (R.caught ? ' and the catch' : '') + ':</b> a head start!' : '<b>You caught it before:</b> a head start!'), 1700);
+  R.stretch = { got: 0, t: -head, last: W.clock(), done: false, ms: Math.round((STRETCH * C + 1.15 * M) * 1000), C: C * 1000 };
+  if (head) setTimeout(() => S.banner(innerWidth < 600 ? '<b>A head start!</b>' : R.crystals ? '<b>' + R.crystals + (R.crystals === 1 ? ' crystal' : ' crystals') + (R.caught ? ' and the catch' : '') + ':</b> a head start!' : '<b>You caught it before:</b> a head start!'), 1700);
   TELL('Final stretch! Beat the sled to the hollow.'); S.banner(innerWidth < 600 ? '<b>Final stretch!</b> ' + STRETCH + ' right gates.' : '<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' right gates.'); SFX.bells(); SFX.music('game-music-boss');   /* a short line on a phone (review 3); the driving loop for the race */
   const el = document.createElement('div'); el.className = 'sl-race'; el.id = 'race';
   el.innerHTML = '<div class="sl-rtrack"><img class="sl-rsled" src="/pics/snow-sled.webp" alt="the supply sled"><img class="sl-rme" src="/pics/snow-skier-back.webp" alt="you"><span class="sl-rlab">Final stretch</span><span class="sl-rflag" aria-label="the hollow"></span></div>';
@@ -330,6 +330,7 @@ function stretchStart() {
 }
 function stretchEnd(win) {
   const st = R && R.stretch; if (!st || st.done) return; st.done = true; R.beatSled = win;
+  if (R.q.length > R.k) R.q.length = R.k; R.again = [];   /* review 6 SMALL: the race is the end of the run: only the gate in front of him is left */
   W.sled(win ? 0.6 : -0.9); const run = R; setTimeout(() => { if (R === run || !R) W.sled(null); }, 2600);   /* he wins: the sled drops back; it wins: it shoots past him; then it is gone */
   TELL(win ? 'You beat the sled!' : 'The sled got there first.'); S.banner(win ? (innerWidth < 600 ? '<b>You beat the sled!</b>' : '<b>You beat the sled!</b> The hollow sees your line first.') : (innerWidth < 600 ? 'The sled got there first.' : 'The sled got there first. Next run!')); if (win) { SFX.bells(); SFX.pole(); }
   challenge();
