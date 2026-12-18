@@ -55,6 +55,7 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
    Then Levels 1-2 (her decodable stories; rule 11: Level 1 = her Grade 1 book patterns only, Level 2 = the unit's taught patterns:
    run `decodable.py` rules on every word), then Level 5.
    Waits on: a REV seat for RD-L4-A.
+   While it waits: Level 1 stories drafted and checked (`docs/v2-all/pieces/reading-L1-plan.md`, rule 11 at Word Study Level 1: 0 flags).
 
 ## Decided (and why), Level 4
 - Teach texts have no quote marks and no colons: the stage's word split (PV.WTOK) drops them, so "That was a piece of cake!" he says
