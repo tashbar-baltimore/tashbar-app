@@ -18,7 +18,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    K.S.course={at:0, v:2}; window.KriahSystem.placeApply(K.S, 49, 1);   /* the one system: placed after the quiet Sheva (letters, nekudos, closed words, a Sheva at the start) */
    K.BANK.filter(i=>['let','nek'].includes(i.step)).forEach(i=>right(i.id));
    ['closed','sheva'].forEach(s=>K.BANK.filter(i=>i.step===s).slice(0,5).forEach(i=>right(i.id)));
-   K.S.books={kometz1:{reads:1,best:3,day:d0,slips:[]}, kometz2:{reads:1,best:3,day:d0,slips:[]}, two:{reads:1,best:3,day:d0,slips:[]}, boy:{reads:1,best:3,day:d0,slips:[]}, moves:{reads:1,best:3,day:d0,slips:[]}, smallgan:{reads:1,best:3,day:d0,slips:[]}, city:{reads:1,best:3,day:d0,slips:[]}, cloud:{reads:1,best:3,day:d0,slips:[]}};   /* at lesson 49 he has read the books that opened before lesson 42 (the shelf stands in course order: two and boy open at 41) with 3 stars: "Short words" is next */
+   K.S.books={kometz1:{reads:1,best:3,day:d0,slips:[]}, kometz2:{reads:1,best:3,day:d0,slips:[]}, two:{reads:1,best:3,day:d0,slips:[]}, boy:{reads:1,best:3,day:d0,slips:[]}, moves:{reads:1,best:3,day:d0,slips:[]}, smallgan:{reads:1,best:3,day:d0,slips:[]}, city:{reads:1,best:3,day:d0,slips:[]}, cloud:{reads:1,best:3,day:d0,slips:[]}, clouds:{reads:1,best:3,day:d0,slips:[]}};   /* at lesson 49 he has read the books that opened before lesson 42 (the shelf stands in course order: two and boy open at 41) with 3 stars: "Short words" is next */
    });
  // the way in: his name at the gate, the courtyard's Library door, then "Read a page (with a grown-up)"
  await p.evaluate(()=>{ const K=window.__kriah.K; window.__items=K.S.items; K.S.items={}; });   // the shelf as a newly placed boy sees it: no old practice history (put back below)
@@ -31,7 +31,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  await p.waitForSelector('.library .shelf');
  ok(await p.$$eval('button.gold',x=>x.length)===1, vp.width+': one gold button on the shelf');
  ok((await p.textContent('button.gold')).includes('Short words'), vp.width+': the gold button opens "Short words"');
- ok(await p.$$eval('.book.open',x=>x.length)===14 && await p.$$eval('.book.locked',x=>x.length)===14, vp.width+': 14 books open at lesson 49 (the two Kometz books read; "Many things" too: every word is taught by then), 14 wait');
+ ok(await p.$$eval('.book.open',x=>x.length)===15 && await p.$$eval('.book.locked',x=>x.length)===14, vp.width+': 15 books open at lesson 49 (the two Kometz books read; "Many things" too: every word is taught by then), 14 wait');
  { const nums = await p.$$eval('.book .bname', x=>x.map(e=>parseInt(e.textContent))), open = await p.$$eval('.book', x=>x.map(e=>e.classList.contains('open')));
    ok(nums.every((n,i)=>n===i+1) && open.lastIndexOf(true) < open.indexOf(false), vp.width+': the shelf is numbered 1, 2, 3 ... in course order, every open book before every locked one'); }
  await p.screenshot({path:out+'/library-shelf-'+vp.width+'.png',fullPage:true});

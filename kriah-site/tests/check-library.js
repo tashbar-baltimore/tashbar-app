@@ -57,7 +57,7 @@ const S = {items:{}}, K = B.Brain(S), day = 20000, right = id => { for(let k=0;k
 K.BANK.filter(i=>i.step==='let'||i.step==='nek').forEach(i=>right(i.id));
 let sh = Lib.shelf(K); assert.ok(sh.every(x=>!x.open), 'letters and nekudos alone open no book (no closed words yet)');
 K.BANK.filter(i=>i.step==='closed').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
-assert.deepStrictEqual(sh.filter(x=>x.open).map(x=>x.b.id), ['kometz1','kometz2','moves','cloud','short','short2','smallgan','two','two2','boy','king'], 'closed words open the first eleven books (the Kometz books first)');
+assert.deepStrictEqual(sh.filter(x=>x.open).map(x=>x.b.id), ['kometz1','kometz2','moves','clouds','cloud','short','short2','smallgan','two','two2','boy','king'], 'closed words open the first twelve books (the Kometz books first)');
 K.BANK.filter(i=>i.step==='sheva').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
 assert.ok(sh.find(x=>x.b.id==='garden').open && sh.find(x=>x.b.id==='garden').lines.length===7, 'Sheva at the start opens "In the garden" without its Vav line');
 assert.ok(!sh.find(x=>x.b.id==='brachos').open && !sh.find(x=>x.b.id==='morning').open, 'siddur books wait');
@@ -82,7 +82,7 @@ assert.ok(!sh.find(x=>x.b.id==='adon').open && !sh.find(x=>x.b.id==='shachar').o
     if (x && at <= kat+1 && x.lines.some(l=>l.words.some(w=>Lib.analyze(w).needs.includes('katan')))) { fails++; console.log('FAIL', b.id, 'shows a Kometz Katan word before its lesson'); } });
   ['kometz1','short','garden','many','sukkah'].forEach(id=>{ const at=when(id); if (!(at > 0 && at <= ph)) { fails++; console.log('FAIL', id, 'opens at', at); } });
   // MORE-READING (2026-12-18): the shelf is never empty for long: a book by lesson 12, one at Pasach, one at Chirik
-  [['moves',12],['cloud',29],['smallgan',36],['city',39],['lion',54]].forEach(([id,want])=>{ const at=when(id); if (at !== want) { fails++; console.log('FAIL', id, 'opens at', at, 'not', want); } });
+  [['moves',12],['clouds',23],['cloud',29],['smallgan',36],['city',39],['lion',54]].forEach(([id,want])=>{ const at=when(id); if (at !== want) { fails++; console.log('FAIL', id, 'opens at', at, 'not', want); } });
   console.log('  course shelf:', Lib.BOOKS.map(b=>b.id+'@'+when(b.id)).join(' ')); }
 console.log(fails ? `library: ${fails} problem(s)` : `library: OK (${Lib.BOOKS.length} books, ${words} words, every sound spelled back)`);
 process.exit(fails ? 1 : 0);
