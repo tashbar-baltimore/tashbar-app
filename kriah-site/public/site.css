@@ -998,6 +998,9 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .qcard.meet .qbig.glyph.nekpoint::after{position:absolute;left:50%;bottom:0;margin:0;transform:translateX(-50%);border-left-width:.08em;border-right-width:.08em;border-bottom-width:.11em}
 .qcard.meet{padding-left:22px;padding-right:22px}.qcard.meet .qorb{width:42px;height:42px}.qcard.meet .qorbs{gap:10px}
 @media (min-width:761px){.qcard.meet .qposter{min-width:100px}}   /* the picture never smaller than he can point into (the Kometz's little T) */
+/* CLEAR-3 (FOR CLEAR-4/6): once the beats have joined into the whole word, the faded beats are gone, not left lying under the word */
+.qcard.model.joined .qpart{visibility:hidden;transition:transform .8s cubic-bezier(.5,0,.3,1),gap .8s,opacity .2s .65s,visibility 0s .86s}
+@media (prefers-reduced-motion:reduce){.qcard.model.joined .qpart{transition:visibility 0s .3s,opacity .3s}}
 /* CLEAR-2 (with CLEAR-4): after today's lesson the Garden is the one gold thing; the lesson door is quiet, "Next time" */
 .kkplayed .kkdock .kkplaque.main.quiet{min-height:0;padding:6px 16px;font-size:17px}.kkplayed .kkdock .kkplaque.main.quiet .kkheb{color:#fff;font-size:1.2em}
 .kkplaque .kknext,.kkhang .kknext{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
