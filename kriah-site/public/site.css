@@ -852,3 +852,15 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 @keyframes kksaid{50%{text-shadow:0 0 18px #ffd34d,0 0 36px #ffd34daa;filter:drop-shadow(0 0 10px #ffd34d)}}
 /* every word on a card at least WCAG AA on the cream (was 2.2-3.7 : 1): "says", "or", the + and the arrow */
 .qname i,.qvs{color:#6b5530}.qbeats i{color:#7d6538}.qpeg .qplus{color:#86600a}
+/* FEEDBACK HOS-1218-5 (HoS 2026-12-18: "The icons moving in and out, bigger and smaller, look weird"): no icon loops. Each one moves
+   once, when it comes in or when something changes (a coin lands, the chest pops, a light flares), then it stays still. The card he
+   reads stays still too. The gold button keeps its soft glow (it shows the next step) and the General still breathes. */
+.kkcoin .face{animation:none}
+.kkfront.inroom .kkicon,.kkdock.kkicons .kkobj{animation:none}
+.kkhang,.kkdoor .kkhang{animation:kkhang 1s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(1.4s + var(--i,0) * .14s)}
+.kkfront.inroom .qchest.pop{animation:qpop .5s cubic-bezier(.2,1.6,.4,1)}
+.qcard.in{animation:none}
+.kkjewel.on{animation:kkignite .8s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 0 3em 1em #ffe58acc}
+.kkshown{animation:kkshown 1s ease-in-out 2}
+.myshelf .shelfslot.next{animation:none;box-shadow:0 0 12px #ffd34d}
+@media(prefers-reduced-motion:no-preference){.tr-ring{animation:ringp 1s ease-in-out 3}}
