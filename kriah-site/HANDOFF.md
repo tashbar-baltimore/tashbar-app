@@ -92,7 +92,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   pictures with no row in tests/picture-hebrew.js (kk-room-tower3-*).
 - 06:17 (25c762a): WEEK W2 read; fixed push() folding reads into a 'point to' entry (spine has the boy).
 - 06:22 (c2c3b36): course shelf sorted by the lesson each book opens at, numbered 1, 2, 3 (play-library checks it).
-- REVIEW 06:45 (01WBvMX1) of 3920bfc: right (דִּבְּרוּ marks, rule line); reader also right on תִּשְׁבְּתוּ, מִשְׁפְּטֵי, אַתְּ, יִתְגַּדַּל, לִבְּךָ. Soft: is שַׁבְּתוֹ (reader test) a real word? else שַׁבְּתוֹת.
+- REVIEW 06:45 (01WBvMX1) of 3920bfc and 80ac634 (reads, points, practice never folded together): right (דִּבְּרוּ marks, rule line); reader also right on תִּשְׁבְּתוּ, מִשְׁפְּטֵי, אַתְּ, יִתְגַּדַּל, לִבְּךָ. Soft: is שַׁבְּתוֹ (reader test) a real word? else שַׁבְּתוֹת.
 
 ### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
 - Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1
