@@ -141,8 +141,9 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
 ### SHIP (the branch, the pre-live link, the one pull request)
 ### HEBREW-PROOF (session_01AAtYyjqmz7XoaVhpozvfqz since 06:25 UTC 12-18)
-- Done: lint of every pointed word in public/*.js (finals, dots, Shin dots, Divine Name: clean); 674 real words, every meaning, all library
-  lines read by eye. Fixed: זָקָן = a beard; 9 kodesh line sounds missed a doubled letter (at-taw, m'tzav-v'chaw ...). Next: course.js lines.
+- DONE 06:29: every pointed word in public/*.js linted (finals, dots, Shin dots, Divine Name: clean); 674 real words, meanings, pegs,
+  library and course.js lines, Bereishis 1:1-13 read by eye. Fixed (fc128a02c): זָקָן = a beard; 9 kodesh sounds missed a doubled letter.
+  Left: brain.js (old, not used by the course) writes sounds without doubled letters. SECOND EYE wanted on fc128a02c.
 - Done 05:55 UTC 12-18: HoS note lists his 12-18 changes 1-13 and links straight to the pre-live link; branch green locally (checks,
   sim, play-system/start/path). Local screen tests need `node kriah-site/tools/site-art.js` first (else play-path's pictures FAIL).
 - Next: HOS-1218-14/-15 into the note when fixed; ask the HoS (one line) to play the link again; merge origin/main every few hours. When he says yes: the one pull request from `docs/kriah/SHIP-PR-DRAFT.md`; play live at both sizes.
