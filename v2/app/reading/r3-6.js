@@ -109,7 +109,7 @@ GRU({
     P(WF, '<b>I have ___ hands.</b>', ['two', 'to', 'too'], 0, 'The number: <b>two</b> hands.'),
     P(WF, '<b>Eli is hungry ___.</b>', ['too', 'two', 'to'], 0, 'Also: <b>too</b>.'),
     P(MEAN('lugs'), 'Abba lugs a big box. It is so heavy!', ['carries', 'drops', 'opens'], 0, 'A heavy box: <b>carries</b>.'),
-    B('The boys run to the bell.', 'Fix it. Build it.', 'To a place: <b>to</b> the bell.', ['two'], { show: fixit('The boys run too the bell.') }),
+    B('Eli runs to the garden.', 'Fix it. Build it.', 'To a place: runs <b>to</b> the garden.', ['two'], { show: fixit('Eli runs too the garden.') }),
     P('How do you learn a new word?', '', ['Read the words around it.', 'Skip it.', 'Say it fast.'], 0, '<b>Read the words around it.</b>')
   ],
   done: { say: 'I can find what a word means!', pic: '/pics/g1-ding-p8.webp', alt: 'Zeidy, Abba, Shmuli and Eli laugh at a lunch table while Pita the donkey looks on',
