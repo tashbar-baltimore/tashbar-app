@@ -125,6 +125,8 @@
   1. One list-comma rule, the lessons' (comma before and): 13 C1 documents + Z1#15 + list reasons; C1 How to do it and example; case.js now FAILs on "X, Y and Z".
   2. U2#13 "Town Hall opened its doors." 3. Q1#1/#7/#12: the said-tag moved to the end, so the missing opening mark has one word next to it.
   4. Big clue banner counts the re-asks like the tag. 5. One gold button: Next waits under "How to do it" until Got it (checked at 1366 and 390).
-  6. Ending kept for the finale: F1#26 now thanks the gabbai for the benches; clue c5 "Nobody took it, but where is the box now?". Also the end card reads "17 on the lantern row" / "on the clue board".
+  6. Ending kept for the finale: F1#26 now thanks the gabbai for the benches; clue c5 "Nobody took it, but where is the box now?". Also the end card reads "17 on the Lantern row" / "on the Clue board".
   case.js with a browser: 0 FAIL. G6 not rerun (no flow change but one hidden button).
 - NEXT (exact): SHOULD FIX in REV1, weakest first. Story, graphics and movement overlap 3G2's GDIR work: ask 3G2 before touching world.js. Then REV2 by a new fresh reviewer.
+- 17:05 UTC (J5): SHOULD FIX "something new", part 1: M1 (Market Street, the first street) had 40 notes of one kind. 14 one-sentence notes with a wrong end mark are now "stamp its fix" (tiles: the right mark, the other mark and a comma; never the mark already on the note). M1 is 26 find + 14 stamp. case.js with a browser: 0 FAIL (21 ok). Placement for a Grade 4-5 boy: left to the lesson handoff (`?skill=<rung>` opens his level); 2.0 has no grade on the boy yet.
+- NEXT (exact): REV1 SHOULD FIX that need art or the street (story paintings, people close to the note, house fronts, cork board, a witness at every place) overlap 3G2's GDIR list: 3G2 owns them. J5 asks REV2 (a new fresh reviewer) when 3G2's GDIR round is in.

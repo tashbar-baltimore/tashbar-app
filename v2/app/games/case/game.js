@@ -64,7 +64,7 @@ const SND = (function () {
 })();
 const $ = s => document.querySelector(s), ui = $('#ui');
 let W = null, R = null, cur = null, armed = false, seq = 0, inp = null;
-S.mount({ grower: { label: 'lantern row', slots: RUN }, key: 'case' });
+S.mount({ grower: { label: 'Lantern row', slots: RUN }, key: 'case' });
 function go(label, id, dis) { return '<button class="st-go" id="' + (id || 'go') + '"' + (dis ? ' disabled' : '') + '>' + esc(label) + '</button>'; }
 function bubble(lines) { return '<div class="cf-bubble"><b class="cf-who">Reb Tzvi</b>' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>'; }
 const stop = s => /[.?!]$/.test(s) ? s : s + '.';
@@ -138,7 +138,7 @@ function pickRun(lv, boss) {
 function start(id, boss) {
   const ch = boss || B.level(id).ch, n = boss ? BOSS : RUN; armed = false; cur = null; inp = null;
   R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now() };
-  S.mount({ grower: { label: boss ? 'clue board' : 'lantern row', slots: n }, key: 'case' });
+  S.mount({ grower: { label: boss ? 'Clue board' : 'Lantern row', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
   SND.preload(); W.dark(0); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
   ui.innerHTML = '<div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
