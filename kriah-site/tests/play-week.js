@@ -12,7 +12,7 @@ const C=require('../public/course.js'),T=require('../tools/item-check.js');
 let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
 const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/sounds'),out=process.env.OUT||require('os').tmpdir();
 const W=+(process.env.SIZE||390), VP=W>1000?{width:1366,height:768}:{width:W,height:844}, DAYS=+(process.env.DAYS||7), SPEED=+(process.env.SPEED||3), MISSED=4;
-const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.mp3')?'audio/mpeg':f.endsWith('.webp')?'image/webp':f.endsWith('.png')?'image/png':'text/html'});fs.createReadStream(f).pipe(r);});
+const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):u.startsWith('/lib/')?path.join(__dirname,'../../web/vendor/three',path.basename(u)):path.join(root,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.mp3')?'audio/mpeg':f.endsWith('.webp')?'image/webp':f.endsWith('.png')?'image/png':'text/html'});fs.createReadStream(f).pipe(r);});
 const bare = s => String(s||'').normalize('NFD').replace(/[\u0591-\u05C7]/g,'');
 const hasBV = s => /[ב]/.test(bare(s));   // Beis or Veis on the card
 const taughtBy = i => { const K=C.knownAfter(i); return w => w.split(/\s+/).filter(Boolean).every(x=>{ const cs=T.clusters(x); if(cs.length===1 && !/[\u05B0-\u05BB]/.test(cs[0].m)) return true; return C.can(x,K) && !(T.DOUBLE(x)&&!K.has('dagesh')); }); };
@@ -36,7 +36,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
   if(first){ first=false; await KK.start(p,'parent'); 
    await p.waitForSelector('#bn'); await p.fill('#bn', B.name); await p.click('[data-grade="1"]'); await p.click('#addb'); await KK.mic(p);
    await p.waitForSelector('[data-start]',{timeout:20000}); await p.click(`[data-start=${B.start}]`);
-   if(B.start==='place'){ let n=0; await p.waitForSelector('.place .big',{timeout:20000});
+   if(B.start==='place'){ let n=0; await p.waitForSelector('#fgo, .place .big',{timeout:20000}); if(await p.$('#fgo')){ await shot('intro'); D.intro=(await p.textContent('#app .panel')).replace(/\s+/g,' ').trim(); await p.click('#fgo'); } await p.waitForSelector('.place .big',{timeout:20000});
     for(; n<200 && await p.$('.place .big'); n++){ const show=await p.textContent('.place .big'); await p.click(B.miss(show)?'.place .answers [data-a="0"]:not([data-c])':'.place [data-a="1"]'); }
     await p.waitForSelector('#placego'); D.placed=(await p.textContent('.placeend')).replace(/\s+/g,' ').trim(); await shot('placed'); D.asked=n;
     await p.click('#placego'); } }
@@ -76,7 +76,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
    await shot('end'); if(/chest/i.test(await p.textContent('.qgo'))){ D.chest=true; await p.click('.qgo',{force:true}); for(let k=0;k<40 && !/courtyard/i.test(await p.textContent('.qgo').catch(()=>'')); k++){ await p.click('.qgo',{force:true}).catch(()=>{}); await p.waitForTimeout(300); } }
    await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); }
   // the grown-up's card: the map's "In the course" card, as the parent reads it at the end of the day
-  await p.waitForTimeout(600); D.after=await p.evaluate(()=>{ const S=window.__kriah.K.S; return {at:KriahCourse.at(S), next:KriahCourse.next(S)}; });
+  await p.waitForTimeout(600); D.after=await p.evaluate(()=>{ const S=window.__kriah.K.S; return {at:KriahCourse.at(S), next:KriahCourse.next(S), jewels:(S.sys.jewels||[]).map(j=>j.id+'@'+j.day), solid:Object.keys(S.sys.r).filter(id=>KriahSystem.state(S,id)==='solid'), rB:JSON.stringify(S.sys.r['L:בּ'])}; });
   await p.click('.kktop [data-door=grownups]',{force:true}).catch(()=>{}); await p.waitForTimeout(800);
   await p.evaluate(()=>{ const b=[...document.querySelectorAll('[data-go=map]')].find(x=>x.offsetParent); if(b) b.click(); }); await p.waitForTimeout(600);
   D.btns=await p.evaluate(()=>[...document.querySelectorAll('#app button')].filter(x=>x.offsetParent).map(x=>x.textContent.trim().slice(0,30)+'['+(x.dataset.go||x.id||'')+']').join(' | '));
@@ -88,7 +88,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
    `  - played "${D.banner}": ${[...new Set(D.seen)].length} things read${D.nos.length?`, Not yet on ${D.nos.join(' ')}`:''}; end: "${(D.end||'did not end').slice(0,140)}"${D.chest?' (a treasure chest)':''}`,
    `  - grown-up at the end: "${D.praise||''}"`, `  - card: "${D.card.slice(0,400)}"`);
   console.log(`     ${tag}: ${D.guide.slice(0,70)} | ${D.banner} -> ${(D.end||'').slice(0,60)} | now ${C.SEQ[D.after.at].t}${D.after.next!==D.after.at?' (next: '+D.after.next+')':''}`);
-  B.days=(B.days||[]).concat([D]); await p.close(); }
+  if(process.env.DEBUG) console.log(JSON.stringify(D.after)); B.days=(B.days||[]).concat([D]); await p.close(); }
  // the week as a whole: what a rebbe would expect of each boy
  const Ds=B.days||[], last=Ds[Ds.length-1];
  if(B.name==='Moshe') ok(last && last.after.at>=4, `Moshe: after a week of lessons with one slip he is ${C.SEQ[last.after.at].t} (lesson ${last.after.at+1})`);

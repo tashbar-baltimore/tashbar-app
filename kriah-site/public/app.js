@@ -93,7 +93,7 @@ const heb = s => esc(s).replace(/[\u0590-\u05FF][\u0590-\u05FF\s\/]*[\u0590-\u05
 const esc = t => String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const name = () => esc(who || 'him');
 function home(){
- const H = K.holes(), done = K.S.checkupDone;
+ const H = K.holes(), done = K.S.checkupDone || !!(K.S.course && Object.keys(K.S.course.done||{}).length);   /* WEEK W1: "He is just starting" has no checkup; once he passed a lesson, the page is his day and his map, not "Start the checkup" */
  app.innerHTML = `<section class="panel">
   ${(()=>{ const R=rankOf(K); return `<p style="margin:0 0 8px">${crown(R.name)}${R.next&&done?` <span class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.unit||'step'}${R.left===1?'':'s'} to go</span>`:''}</p>`; })()}
   <h2>${K.S.fromOld?'A new course: find his place':done?'Ready for today':'Start with the checkup'}</h2>
