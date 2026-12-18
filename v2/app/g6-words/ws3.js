@@ -2,7 +2,7 @@
    SOURCE: seat 1L3, in her Words Book 5 unit shape (docs/v2-all/pieces/words-678.md); builds on Unit 1 (graph: write).
    New rule: dict = say; scribe and script = write. A doing word often has scribe (describe); its thing word has script (description).
    The sort hides each root and what follows it: de? can be describe or description, so he must hear it. Engine: ../g2-words/ws-unit.js. */
-WSU({
+WSU({ perLevel: 5,
 id: 'g6-ws3', skill: 'I can spell words with the Latin roots dict, scribe and script.', builds: 'Unit 1: Greek roots (graph: write)', teams: 'dict|scribe|script|tion|ion',
 say: { predict: 'pre + dict', dictionary: 'dict + ion + ary', contradict: 'contra + dict', verdict: 'ver + dict', dictate: 'dict + ate',
  describe: 'de + scribe', prescribe: 'pre + scribe', subscribe: 'sub + scribe', transcribe: 'tran + scribe', inscribe: 'in + scribe',
@@ -33,7 +33,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'dict', title: 'Watch me spell <em>predict</em>.', parts: ['pre', 'dict'], notes: ['First part: <b>pre</b>, before.', 'Root: <b>dict</b>, say. It ends in ct.'], end: 'pre + dict: predict. Say it before it happens.' },
  { label: 'scribe', title: 'Now <em>describe</em>.', parts: ['de', 'scribe'], notes: ['First part: <b>de</b>.', 'Root: <b>scribe</b>, to write. It ends in a silent e.'], end: 'de + scribe: describe. Write or tell what it is like.' },
- { label: 'script', title: 'Now <em>description</em>.', parts: ['de', 'script', 'ion'], notes: ['First part: <b>de</b>.', 'Root: <b>script</b>. The b of scribe turns into p, then t.', 'Ending: <b>ion</b>. Now it is a thing.'], end: 'de + script + ion: description.' }
+ { label: 'script', title: 'Now <em>description</em>.', parts: ['de', 'script', 'ion'], notes: ['First part: <b>de</b>.', 'Root: <b>script</b>. A thing word uses script.', 'Ending: <b>ion</b>. Now it is a thing.'], end: 'de + script + ion: description.' }
 ],
 who: { kind: 'who', say: 'How do you spell "prescription"? Who’s right?', show: '<p class="spsent">Abba took the ___ to the drugstore.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'perscription' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'prescription' } ], right: 1, c: 'prescribtion',
