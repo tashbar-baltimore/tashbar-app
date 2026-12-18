@@ -115,7 +115,16 @@
     '<circle r="18" fill="#fff8e6" stroke="#5b3a1e" stroke-width="3"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { var a = i * Math.PI / 6;
       return '<circle cx="' + (13 * Math.sin(a)).toFixed(1) + '" cy="' + (-13 * Math.cos(a)).toFixed(1) + '" r="' + (i % 3 ? 1 : 1.8) + '" fill="#5b3a1e"/>'; }).join('') +
     '<line id="sc-h" x1="0" y1="0" x2="0" y2="-8" stroke="#2e1d0e" stroke-width="3" stroke-linecap="round"/>' +
-    '<line id="sc-m" x1="0" y1="0" x2="0" y2="-13" stroke="#2e1d0e" stroke-width="2" stroke-linecap="round"/><circle r="2" fill="#b86b00"/></svg></span>';
+    '<line id="sc-m" x1="0" y1="0" x2="0" y2="-13" stroke="#2e1d0e" stroke-width="2" stroke-linecap="round"/><circle r="2" fill="#b86b00"/></svg><b class="mk-sc-tag" id="sctag"></b></span>';
+  /* MARKET-1-FIX notes (3G): the street answers each errand. A wrapped parcel drops into the wagon, and the clock
+     comes forward for a moment: "3 more errands!". */
+  var PK = ['#d9534f', '#3b82c4', '#2f9e57', '#e0a82e', '#8e5ad0', '#d9891f', '#4aa3a2', '#c2410c'];
+  function load(drop) { var l = document.getElementById('load'); if (!l) return;
+    l.innerHTML = Array.apply(null, Array(Math.min(R.done, RUN))).map(function (x, k) {
+      return '<i class="mk-pk' + (drop && k === R.done - 1 ? ' drop' : '') + '" style="--c:' + PK[k % PK.length] + ';left:' + (15 + (k % 3) * 9) + 'px;bottom:' + (32 + Math.floor(k / 3) * 9) + 'px"></i>'; }).join(''); }
+  function clockPop() { var c = document.getElementById('sclock'), t = document.getElementById('sctag'), n = RUN - R.done; if (!c || !t || n <= 0) return;
+    t.textContent = n + (n === 1 ? ' more errand!' : ' more errands!'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+    clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('pop'); }, 1700); }
   function sclock() { var f = R.done / RUN, hr = 2 + 4 * f, h = document.getElementById('sc-h'), m = document.getElementById('sc-m');
     if (h) h.setAttribute('transform', 'rotate(' + (hr * 30) + ')'); if (m) m.setAttribute('transform', 'rotate(' + ((hr % 1) * 360 + 360 * Math.floor(4 * f)) + ')'); }
   /* ---------- the run ---------- */
@@ -128,7 +137,7 @@
     $('#ui').innerHTML = '<div class="mk-play mk-s-' + l.shop + '" id="play">' +
       '<div class="mk-scene" id="scene"><img class="mk-paint" id="paint" src="' + sh.bg + '" alt="' + esc(sh.alt) + '"><div class="mk-dusk" id="dusk"></div>' + (l.shop === 'clock' ? '<svg class="mk-tower" id="tower" viewBox="-50 -50 100 100" aria-hidden="true"></svg>' : '') + '</div>' +
       '<div class="mk-top"><div id="hud"></div><div class="mk-road" id="road" aria-label="The street">' + Array.apply(null, Array(RUN)).map(function (x, i) { return '<i class="mk-lamp" data-i="' + i + '"></i>'; }).join('') +
-      '<span class="mk-wagon" id="wagon" role="img" aria-label="Eli rides in Zeidy\'s wagon">' + CART + '<i class="mk-face" style="background-image:url(' + PIC.eli + ')"></i></span>' + SCLOCK + '</div></div>' +
+      '<span class="mk-wagon" id="wagon" role="img" aria-label="Eli rides in Zeidy\'s wagon">' + CART + '<span class="mk-load" id="load"></span><i class="mk-face" style="background-image:url(' + PIC.eli + ')"></i></span>' + SCLOCK + '</div></div>' +
       '<div class="mk-guide"><i class="mk-shmuli" id="shmuli" style="background-image:url(' + PIC.shmuli + ')" role="img" aria-label="Shmuli"></i><span class="mk-bub" id="bub"></span></div>' +
       '<div class="mk-card" id="card"></div></div>';
     place(); road(); hud(); if (K) K.music.play('game-music-city');
@@ -146,6 +155,7 @@
     var w = $('#wagon'); if (w) { w.style.setProperty('--p', R.done / RUN);
       if (R.done !== lastDone) { var dir = R.done > lastDone ? 'go' : 'back'; w.classList.remove('go', 'back'); void w.offsetWidth; w.classList.add(dir);
         clearTimeout(w._t); w._t = setTimeout(function () { w.classList.remove('go', 'back'); }, dir === 'go' ? 850 : 400); }
+      load(R.done > lastDone); if (R.done > lastDone) clockPop();
       lastDone = R.done; }
     sclock();
     var d = $('#dusk'); if (d) d.style.opacity = Math.min(0.45, R.done / RUN * 0.45);   /* the day goes toward Shabbos */
