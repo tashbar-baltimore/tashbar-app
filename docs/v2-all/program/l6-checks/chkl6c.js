@@ -142,6 +142,33 @@ function checkItem(it) {
     const a = m[1].split(', ').map(t => { const q = t.match(/^(.+) (\d+)$/); if (F[q[1]] !== +q[2]) fail(it, 'pesukim count ' + t); return +q[2]; });
     return key(/range/.test(say) ? Math.max(...a) - Math.min(...a) : md(a)); }
   if ((m = show.match(/^Halfway from (\d+) to (\d+) = \?$/))) return key((+m[1] + +m[2]) / 2);
+  /* area7: the shape is read from its drawing (corner points, the dashed height, the labels in inches) -------------------------- */
+  const shape = h => { if (!/data-shape/.test(h || '')) return null; const H = String(h), hyp = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const L = [...H.matchAll(/>(\d+(?:\.\d+)?) in<\/text>/g)].map(x => +x[1]), poly = H.match(/<polygon points="([^"]+)"/);
+    const dl = H.match(/<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)" stroke="#e0452b"/), dln = dl ? Math.hypot(dl[3] - dl[1], dl[4] - dl[2]) : 0;
+    if (!poly) { if (!/<circle cx="150" cy="86" r="70"/.test(H) || L.length !== 1) return { bad: 'circle not read' }; return { t: 'circle', r: dln > 100 ? L[0] / 2 : L[0], dia: dln > 100 }; }
+    const P = poly[1].split(' ').map(q => q.split(',').map(Number)), same = (vals, px) => { const k = vals[0] / px[0]; return vals.every((v, i) => Math.abs(v / px[i] - k) < 0.02 * k); };
+    if (P.length === 3) { const b = P[1][0] - P[0][0], hh = P[0][1] - P[2][1], sl = hyp(P[0], P[2]); if (L.length !== 3 || !same(L, [b, hh, sl])) return { bad: 'triangle labels do not fit the drawing' };
+      if (!dl || Math.abs(dln - hh) > 1) return { bad: 'height line' }; return { t: 'tri', b: L[0], h: L[1], s: L[2] }; }
+    if (Math.abs(P[3][0] - P[0][0]) < 1) { const b = P[1][0] - P[0][0], a = P[2][0] - P[3][0], hh = P[0][1] - P[3][1]; if (L.length !== 3 || !same(L, [b, a, hh])) return { bad: 'trapezoid labels do not fit the drawing' };
+      return { t: 'trap', b: L[0], a: L[1], h: L[2] }; }
+    const b = P[1][0] - P[0][0], hh = P[0][1] - P[3][1], sl = hyp(P[1], P[2]); if (L.length !== 3 || !same(L, [b, hh, sl])) return { bad: 'parallelogram labels do not fit the drawing' };
+    if (!dl || Math.abs(dln - hh) > 1) return { bad: 'height line' }; if (Math.abs((P[1][0] - P[0][0]) - (P[2][0] - P[3][0])) > 1) return { bad: 'not a parallelogram' };
+    return { t: 'para', b: L[0], h: L[1], s: L[2] }; };
+  const area = g => g.t === 'para' ? g.b * g.h : g.t === 'tri' ? g.b * g.h / 2 : g.t === 'trap' ? (g.a + g.b) / 2 * g.h : Math.round(314 * g.r * g.r) / 100;
+  const sh = shape(it.show);
+  if (sh) { if (sh.bad) return fail(it, sh.bad);
+    if (/What went wrong/.test(say)) { hand['oops: ' + show.slice(-20)] = 1; return; }
+    if (say === 'Which rule finds its area?') { const fits = { 'base × height': 'para', 'base × height ÷ 2': 'tri', '3.14 × radius × radius': 'circle' };
+      it.opts.forEach(o => { if (!fits[o]) fail(it, 'unknown rule ' + o); }); return one(it, it.opts.map(o => fits[o] === sh.t), 'rule'); }
+    if (it.kind === 'pick' && /square inches/.test(say)) return one(it, it.opts.map(o => near(+o, area(sh))), 'area pick');
+    if (/^(What is the area|Area in square inches|Piece \d|Fix it\. What is the area)/.test(say)) return key(area(sh));
+    return fail(it, 'shape ask not read'); }
+  if ((m = show.match(/^A (triangle|parallelogram) has a base of (\d+) in\. Its area is (\d+) square in\.$/))) return key((m[1] === 'triangle' ? 2 : 1) * m[3] / m[2]);
+  if ((m = show.match(/^The (Aron|Shulchan) was (\S+) amos long and (\S+) (?:amos|amah) wide\.$/))) { const f = t => t.replace('½', '.5').replace(/^\./, '0.'); const F = { Aron: [2.5, 1.5], Shulchan: [2, 1] }[m[1]];
+    if (+f(m[2]) !== F[0] || +f(m[3]) !== F[1]) fail(it, 'Torah fact ' + m[1]); return key(f(m[2]) * f(m[3])); }
+  if ((m = show.match(/^Shlomo's Yam was round, (\d+) amos across\.$/))) { if (m[1] !== '10') fail(it, 'Torah fact Yam'); return key(Math.round(314 * (m[1] / 2) ** 2) / 100); }
+  if ((m = show.match(/^n ÷ (\d+) = (\d+)$/))) return key(m[1] * m[2]);
   /* shared: arithmetic, equations, GCF, a rule ------------------------------------------------ */
   if ((m = show.match(/^Rule: times (\d+)\. x = (\d+), y = \?$/)) || ((m = show.match(/^x = (\d+), y = \?$/)) && (m.r = say.match(/times (\d+)/)))) { if (m.r) return key(m.r[1] * m[1]); return key(m[1] * m[2]); }
   if ((m = show.match(/^n \+ (\d+) = (\d+)$/))) return key(m[2] - m[1]);
