@@ -111,3 +111,4 @@ ENGINE LIMITS (read before building): PV.WTOK tokens are words (with ' inside) a
 - 17:08 g5-45 poetry pushed. NEXT: g5-46 there/their/they're and the other sound-alike pairs mixed.
 - 17:10 g5-46 pushed. NEXT: g5-47 independent and dependent clauses.
 - 17:12 g5-47 pushed. NEXT: g5-48 appositives.
+- 17:16 g5-48 appositives built (tworight 0, gr-check clean 0.10, G2 1366+390 OK, audit only review). NEXT: g5-49 clause vs phrase.
