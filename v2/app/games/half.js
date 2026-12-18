@@ -219,6 +219,11 @@
     'grammar/g2-23': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.22', does: 'pick I or me' },
     'grammar/g2-24': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.23', does: 'pick my, his, our or their' },
     'grammar/g2-25': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.24', does: 'join I am, he is, we are: I\'m, he\'s, we\'re' },
+    'grammar/g2-27': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.26', does: 'pick a or an by the next word' },
+    'grammar/g2-28': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.27', does: 'pick the -er or -est word' },
+    'grammar/g2-29': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.28', does: 'sort adverbs: how, when or where' },
+    'grammar/g2-30': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.29', does: 'pick in, on, under, by or behind' },
+    'grammar/g2-31': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.30', does: 'two sentences joined, one sentence, or needs and or but' },
     'grammar/g2-26': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.25', does: 'describing words: what kind' },
     /* Level 4 grammar (seat 3L3) -> The Switch Yard's Night Express (seat 3G, 2026-12-16); g4-8 -> PL4 Spell the Plural */
     'grammar/g4-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.01', does: 'the four kinds of sentences' },

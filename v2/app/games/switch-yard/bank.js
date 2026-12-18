@@ -1197,6 +1197,116 @@ var SW_NEW = {
     ["_ cold. (I am)", "I'm", "I am: I'm. The a goes out. The mark goes in.", "I'am"],
     ["_ singing. (He is)", "He's", "He is: he's. The mark takes the place of i.", "Hes"]
   ],
+  AN2: [   /* GRAM.L02.26 a or an (grammar/g2-27): an before a word that starts with a vowel sound (a, e, o here), a before other sounds; the very next word decides. No word that starts with h, u, y or eu; the is never a lever. */
+    ["Eli has _ apple.", "an", "Apple starts with a: an apple.", "a"],
+    ["Eli has _ red apple.", "a", "The next word is red. It starts with r: a red apple.", "an"],
+    ["We saw _ owl.", "an", "Owl starts with o: an owl.", "a"],
+    ["We saw _ big owl.", "a", "The next word is big. It starts with b: a big owl.", "an"],
+    ["Abba fixed _ old bell.", "an", "The next word is old. It starts with o: an old bell.", "a"],
+    ["Abba fixed _ bell.", "a", "Bell starts with b: a bell.", "an"],
+    ["Shmuli found _ egg.", "an", "Egg starts with e: an egg.", "a"],
+    ["Shmuli found _ brown egg.", "a", "The next word is brown. It starts with b: a brown egg.", "an"],
+    ["There is _ ant on the jam.", "an", "Ant starts with a: an ant.", "a"],
+    ["I see _ small ant.", "a", "The next word is small. It starts with s: a small ant.", "an"],
+    ["Zeidy has _ orange.", "an", "Orange starts with o: an orange.", "a"],
+    ["Zeidy has _ big orange.", "a", "The next word is big. It starts with b: a big orange.", "an"],
+    ["Eli held _ empty box.", "an", "The next word is empty. It starts with e: an empty box.", "a"],
+    ["Eli held _ box.", "a", "Box starts with b: a box.", "an"],
+    ["Dovid ate _ ear of corn.", "an", "Ear starts with e: an ear of corn.", "a"],
+    ["Dovid has _ tall hat.", "a", "Tall starts with t: a tall hat.", "an"],
+    ["It is _ old car.", "an", "The next word is old. It starts with o: an old car.", "a"],
+    ["It is _ new car.", "a", "The next word is new. It starts with n: a new car.", "an"],
+    ["Avi drew _ arrow.", "an", "Arrow starts with a: an arrow.", "a"],
+    ["Avi drew _ line.", "a", "Line starts with l: a line.", "an"]
+  ],
+  CM2: [   /* GRAM.L02.27 -er and -est (grammar/g2-28): than means two: -er; of all / of the three mean three or more: -est. Every car has one of them. Only words that just add -er or -est (no big, hot, happy, good, long words). */
+    ["Hop is _ than Pita.", "faster", "Than: two. Add -er: faster.", "fastest"],
+    ["Pita is the _ of all.", "slowest", "Of all: three or more. Add -est: slowest.", "slower"],
+    ["Eli is _ than Shmuli.", "taller", "Than: two. Add -er: taller.", "tallest"],
+    ["Zeidy is the _ of the three.", "oldest", "Of the three: add -est: oldest.", "older"],
+    ["This mud is _ than that mud.", "deeper", "Than: two. Add -er: deeper.", "deepest"],
+    ["Hop is the _ of all.", "smallest", "Of all: three or more. Add -est: smallest.", "smaller"],
+    ["The bell is _ than the drum.", "louder", "Than: two. Add -er: louder.", "loudest"],
+    ["This jam is the _ of the three.", "sweetest", "Of the three: add -est: sweetest.", "sweeter"],
+    ["My rope is _ than your rope.", "longer", "Than: two. Add -er: longer.", "longest"],
+    ["Today is the _ day of all.", "coldest", "Of all: three or more. Add -est: coldest.", "colder"],
+    ["The blanket is _ than the coat.", "softer", "Than: two. Add -er: softer.", "softest"],
+    ["Avi is the _ of the three boys.", "shortest", "Of the three: add -est: shortest.", "shorter"],
+    ["Pita is _ than Hop.", "slower", "Than: two. Add -er: slower.", "slowest"],
+    ["Dovid is the _ of all.", "kindest", "Of all: three or more. Add -est: kindest.", "kinder"],
+    ["The tea is _ than the milk.", "warmer", "Than: two. Add -er: warmer.", "warmest"],
+    ["This hill is the _ of all.", "tallest", "Of all: three or more. Add -est: tallest.", "taller"],
+    ["Hop is _ than the cat.", "quicker", "Than: two. Add -er: quicker.", "quickest"],
+    ["Eli's hat is the _ of the three.", "smallest", "Of the three: add -est: smallest.", "smaller"],
+    ["The pond is _ than the puddle.", "deeper", "Than: two. Add -er: deeper.", "deepest"],
+    ["Abba's bell is the _ of all.", "loudest", "Of all: three or more. Add -est: loudest.", "louder"]
+  ],
+  AV2: [   /* GRAM.L02.28 adverbs, how, when, where (grammar/g2-29): the lesson's own words only. How: slowly, softly, loudly, quickly, gently, quietly, carefully, politely, sadly. When: now, soon, later, tonight, today. Where: here, there, inside, outside, upstairs, downstairs, away. Never fast, hard, late, in, up, home; no where-phrase next to a where-word. */
+    ["Eli reads *slowly*.", "How", "Slowly tells how Eli reads."],
+    ["Shmuli shut the door *softly*.", "How", "Softly tells how he shut it."],
+    ["The baby cried *loudly*.", "How", "Loudly tells how the baby cried."],
+    ["Hop ran *quickly*.", "How", "Quickly tells how Hop ran."],
+    ["Abba held the book *gently*.", "How", "Gently tells how Abba held it."],
+    ["Eli asked *politely*.", "How", "Politely tells how Eli asked."],
+    ["Dovid wrote *carefully*.", "How", "Carefully tells how Dovid wrote."],
+    ["We will read *now*.", "When", "Now tells when we will read."],
+    ["Abba will come *soon*.", "When", "Soon tells when Abba will come."],
+    ["Eli will play *later*.", "When", "Later tells when Eli will play."],
+    ["We will eat *tonight*.", "When", "Tonight tells when we will eat."],
+    ["Shmuli reads a new book *today*.", "When", "Today tells when Shmuli reads."],
+    ["The boys sat *quietly*.", "How", "Quietly tells how the boys sat."],
+    ["Eli reads *upstairs*.", "Where", "Upstairs tells where Eli reads."],
+    ["Hop sleeps *outside*.", "Where", "Outside tells where Hop sleeps."],
+    ["Please sit *here*.", "Where", "Here tells where to sit."],
+    ["Put the book *there*.", "Where", "There tells where to put it."],
+    ["The boys play *inside*.", "Where", "Inside tells where the boys play."],
+    ["Abba went *downstairs*.", "Where", "Downstairs tells where Abba went."],
+    ["The bird flew *away*.", "Where", "Away tells where the bird flew."]
+  ],
+  PR2: [   /* GRAM.L02.29 in, on, under, by, behind (grammar/g2-30): every car has a note that leaves one word: below: under; inside: in; on top of: on; next to: by; in back of: behind. The note names the thing, never he or it for Hop. */
+    ["The tooth is _ the chair. (It is below the chair.)", "under", "Below: under the chair.", "on"],
+    ["The tooth is _ the cup. (It is inside the cup.)", "in", "Inside: in the cup.", "by"],
+    ["The jam is _ the table. (It is on top of the table.)", "on", "On top of: on the table.", "under"],
+    ["Eli sits _ Abba. (Eli is next to Abba.)", "by", "Next to: by Abba.", "behind"],
+    ["Hop hides _ the box. (Hop is in back of the box.)", "behind", "In back of: behind the box.", "in"],
+    ["The cat is _ the bed. (The cat is below the bed.)", "under", "Below: under the bed.", "in"],
+    ["The book is _ the bag. (The book is inside the bag.)", "in", "Inside: in the bag.", "on"],
+    ["The hat is _ the shelf. (The hat is on top of the shelf.)", "on", "On top of: on the shelf.", "by"],
+    ["The lamp is _ the bed. (The lamp is next to the bed.)", "by", "Next to: by the bed.", "under"],
+    ["The ball is _ the door. (The ball is in back of the door.)", "behind", "In back of: behind the door.", "on"],
+    ["The shoes are _ the bench. (The shoes are below the bench.)", "under", "Below: under the bench.", "in"],
+    ["The tooth is _ the box. (The tooth is inside the box.)", "in", "Inside: in the box.", "behind"],
+    ["The plate is _ the table. (The plate is on top of the table.)", "on", "On top of: on the table.", "under"],
+    ["Eli stands _ the tree. (Eli is next to the tree.)", "by", "Next to: by the tree.", "in"],
+    ["Shmuli hides _ the couch. (Shmuli is in back of the couch.)", "behind", "In back of: behind the couch.", "on"],
+    ["The dog sleeps _ the table. (The dog is below the table.)", "under", "Below: under the table.", "by"],
+    ["The coins are _ the jar. (The coins are inside the jar.)", "in", "Inside: in the jar.", "under"],
+    ["The bird sits _ the roof. (The bird is on top of the roof.)", "on", "On top of: on the roof.", "in"],
+    ["The bike is _ the gate. (The bike is next to the gate.)", "by", "Next to: by the gate.", "on"],
+    ["The box is _ the shed. (The box is in back of the shed.)", "behind", "In back of: behind the shed.", "under"]
+  ],
+  JN2: [   /* GRAM.L02.30 join two sentences with and, but (grammar/g2-31): two whole sentences joined by a comma and and or but; one sentence with two names or two actions; two sentences with only a comma (wrong: it needs and or but). The comma is never left out before and in a joined car; or and so never used. */
+    ["The snowman had a hat, but it had no nose.", "Two joined", "Two whole sentences: a comma, then but."],
+    ["Eli made a snowman, and Shmuli helped.", "Two joined", "Two whole sentences: a comma, then and."],
+    ["Shmuli looked for the plum, but it was gone.", "Two joined", "Two whole sentences: a comma, then but."],
+    ["It was cold, and the snow was deep.", "Two joined", "Two whole sentences: a comma, then and."],
+    ["Eli was cold, but he was happy.", "Two joined", "Two whole sentences: a comma, then but."],
+    ["Abba came out, and he smiled.", "Two joined", "Two whole sentences: a comma, then and."],
+    ["Hop sat on the snowman, and the boys laughed.", "Two joined", "Two whole sentences: a comma, then and."],
+    ["Eli and Shmuli made a snowman.", "One sentence", "Two names, one action: one sentence."],
+    ["Eli ran and hid.", "One sentence", "One name, two actions: one sentence."],
+    ["Shmuli found a hat and a scarf.", "One sentence", "One name, one action: one sentence."],
+    ["The boys rolled the snow and laughed.", "One sentence", "The boys did two things: one sentence."],
+    ["Abba and Eli went inside.", "One sentence", "Two names, one action: one sentence."],
+    ["Hop jumped and ran.", "One sentence", "One name, two actions: one sentence."],
+    ["The snowman had eyes and a hat.", "One sentence", "One naming part, one action: one sentence."],
+    ["Eli ran, Shmuli hid.", "Needs and or but", "Two sentences with only a comma. Add and: Eli ran, and Shmuli hid."],
+    ["The snowman had a hat, it had no nose.", "Needs and or but", "Two sentences with only a comma. Add but: The snowman had a hat, but it had no nose."],
+    ["It was cold, the snow was deep.", "Needs and or but", "Two sentences with only a comma. Add and."],
+    ["Abba came out, he smiled.", "Needs and or but", "Two sentences with only a comma. Add and."],
+    ["Shmuli looked, the plum was gone.", "Needs and or but", "Two sentences with only a comma. Add but."],
+    ["Eli was cold, he was happy.", "Needs and or but", "Two sentences with only a comma. Add but."]
+  ],
   Y3: [   /* GRAM.L03.15 plurals of nouns ending in y (grammar/g3-19): consonant before y: change y to i, add es; vowel before y: add s. No names, no -ie words, no money/guy. */
     ['I see a bunny. Now I see two _.', 'bunnies', 'n before y: y to i, add es: bunnies.', 'bunnys'],
     ['Put the cup on the tray. Bring two _.', 'trays', 'a before y is a vowel: add s: trays.', 'traies'],
@@ -1506,6 +1616,11 @@ var SW_LEVELS = [
   {id: "IM2", ch: "q1", op: "pick", skill: "GRAM.L02.22", name: "I or Me?"},
   {id: "OW2", ch: "q1", op: "pick", skill: "GRAM.L02.23", name: "My, His, Our, Their"},
   {id: "CP2", ch: "q1", op: "pick", skill: "GRAM.L02.24", name: "I'm, He's, We're"},
+  {id: "AN2", ch: "q1", op: "pick", skill: "GRAM.L02.26", name: "A or An?"},
+  {id: "CM2", ch: "q1", op: "pick", skill: "GRAM.L02.27", name: "Taller, Tallest"},
+  {id: "AV2", ch: "q1", op: "hww", skill: "GRAM.L02.28", name: "How, When, Where"},
+  {id: "PR2", ch: "q1", op: "pick", skill: "GRAM.L02.29", name: "In, On, Under"},
+  {id: "JN2", ch: "q1", op: "jn", skill: "GRAM.L02.30", name: "Two Become One"},
   {id: "Y3", ch: "q2", op: "pick", skill: "GRAM.L03.15", name: "Bunnies and Trays"},
   {id: "N1", ch: "p1", op: "ppt", skill: "LANG.GRAM.L01.01", name: "Naming Words"},
   {id: "N2", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 1", also: ["GRAM.L02.07"]},
@@ -1551,7 +1666,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
 (function () {
   var NEW = SW_NEW;
   /* the tracks of each kind of line (1.0's GSW_TRACKS + the 2.0 Level 2 kinds) */
-  var TR = { ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
+  var TR = { hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
     join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
@@ -1559,7 +1674,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
-  var COL = { Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
+  var COL = { When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
     'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', Correct: '#2f9e57', 'Run-on': '#d0451b', 'Linking verb': '#2f6fd0', 'Helping verb': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
@@ -1603,7 +1718,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
-    kind4: 'What kind of sentence is it?', cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
+    kind4: 'What kind of sentence is it?', hww: "How, when or where?", jn: "Which kind of car is it?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
@@ -1634,6 +1749,8 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     lnk: ['Look right after the yellow verb.', 'An -ing verb comes next? It helps: were eating.', 'A word that names or tells about the subject? It links: the sea was calm.'],
     run: ['Read it all. Find each part that could stand alone.', 'Two sentences with no mark between, or only a comma? Run-on.', 'A period between them, or a comma with a joining word (and, but, or)? Correct.'],
     plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],
+    hww: ["Read the sentence. Find the lit word.", "Does it tell how it was done, like slowly? How.", "Does it tell when, like soon? When. Where, like outside? Where."],
+    jn: ["Read the whole car.", "Two whole sentences with a comma and and or but? Two joined. Two sentences with only a comma? Needs and or but.", "Two names or two actions, but one sentence? One sentence."],
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
   var STEPS_LV = {
@@ -1646,6 +1763,9 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     IM2: ["Is it the one who does it? I.", "Does it come after the action, like helped me? Me.", "Two names? Cover the other one. Say it alone."],
     OW2: ["Read whose it is in ( ).", "One boy or man owns it: his. More than one: their.", "The one talking: my. The ones talking: our."],
     CP2: ["Read the long way in ( ).", "Join the two words. One letter goes out.", "The mark takes its place: I'm, he's, we're."],
+    AN2: ["Look at the very next word.", "Starts with a, e or o, like apple? An.", "Any other sound, like bell? A."],
+    CM2: ["Look for than, or of all, of the three.", "Than: two things. Add -er: taller.", "Of all, of the three: three or more. Add -est: tallest."],
+    PR2: ["Read the note in ( ).", "Below: under. Inside: in. On top of: on.", "Next to: by. In back of: behind."],
     W17: ['Find will.', 'The action word right after will is plain.', 'No -s and no -ed: will bake.'],
     IS2: ['Find who or what.', 'One? is (now) or was (before).', 'More than one? are (now) or were (before).'],
     HH2: ['Find who has it.', 'One person or thing, like Abba: has. More than one, or I or you: have.', 'In the past, like yesterday: had, for everyone.'],
@@ -1660,7 +1780,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     SS4: ['Find the verb first.', 'Ask: who or what did it? That is the complete subject.', 'Its main word is the simple subject, not a describing word.'],
     O12: ['Read the sentence. Does something belong to someone?', 'Yes? Add the owner\'s mark: Eli\'s hat.', 'Just more than one? No mark: two cakes.']
   };
-  var ASK_LV = { CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
+  var ASK_LV = { AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
 
   var L = SW_LEVELS, C = SW_CHAPTERS, BY = {};
   L.forEach(function (l, n) { l.n = n; l.items = (OLD[l.id] || NEW[l.id]); l.count = l.items.length; l.kind = l.id.charAt(0) === 'J' && l.ch === 'p4' && l.op !== 'pos4' ? 'J' : l.op; BY[l.id] = l; });
