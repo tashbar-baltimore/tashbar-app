@@ -59,7 +59,7 @@ GRU({
   L2: [
     P(WF, sh('Next week Dov ___ a tent.'), ['will pitch', 'will pitches', 'will pitched'], 0, 'After will, the plain verb: <b>will pitch</b>.'),
     P(WF, sh('Soon the boys ___ cupcakes.'), ['will munch', 'will munches', 'will munched'], 0, 'After will, the plain verb: <b>will munch</b>.'),
-    W('Which verb fits? Who\'s right?', sh('Tomorrow Eli ___ at sunrise. (wake)'), ['Avi', 'Will wakes. Eli is one boy.'], ['Eli', 'Will wake. After will, no s.'], 1, 'After will, no s: <b>Eli will wake at sunrise.</b>', { c: ['Dovid', 'Will waked. Add -d.'], pay: 'Eli is right!' }),
+    W('Which verb fits? Who\'s right?', sh('Tomorrow Shmuli ___ at sunrise. (wake)'), ['Avi', 'Will wakes. Shmuli is one boy.'], ['Eli', 'Will wake. After will, no s.'], 1, 'After will, no s: <b>Shmuli will wake at sunrise.</b>', { c: ['Dovid', 'Will waked. Add -d.'], pay: 'Eli is right!' }),
     P(IR, sh('Eli will napped by the tent.'), ISR, 2, 'After will, no -ed: <b>Eli will nap</b>.'),
     P(WF, sh('Tomorrow Abba ___ the poles.'), ['will lift', 'will lifts', 'will lifted'], 0, 'After will, the plain verb: <b>will lift</b>.'),
     P('Which one is right?', '', ['Shmuli will pack.', 'Shmuli will packs.', 'Shmuli will packed.'], 0, 'After will, the plain verb: <b>Shmuli will pack.</b>')

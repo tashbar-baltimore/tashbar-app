@@ -18,7 +18,7 @@ var FU = 'Which verb fits?', TF = 'Tap the 2 words of the future verb.', BU = 'B
 var WHEN = ['It already happened.', 'It happens now.', 'It will happen.'], BINS = ['Already happened', 'Happens now', 'Will happen'];
 GRU({
   id: 'gr-g3-36', shufPicks: true, code: 'GRAM.L03.27', game: { game: 'switch-yard', skill: 'GRAM.L03.27' },
-  alt: { 'Tomorrow Zeidy will fix the pen.': ['Zeidy will fix the pen tomorrow.'] },
+  alt: { 'Tomorrow Zeidy will fix the pen.': ['Zeidy will fix the pen tomorrow.'], 'The boys will wait by the shed.': ['By the shed the boys will wait.'], 'We will look in the shed.': ['In the shed we will look.'] },
   skill: 'I can write verbs that tell the future.',
   builds: 'Level 3, Lesson 34: past-tense verbs',
   photos: [['/pics/g1-pita2-p2.webp', 'Shmuli and Eli stand in a sunny meadow with their hands out, asking where Pita is, while Pita trots up behind them'], ['/pics/g1-pita2-p3.webp', 'Shmuli and Eli look into a brick shed full of tools, where Hop peeks out from a flower pot and Pita peeks around the corner'], ['/pics/g1-pita2-p6.webp', 'Eli reaches up to pick a ripe fig from a tree as Zeidy smiles and Pita licks his lips']],
