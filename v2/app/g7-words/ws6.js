@@ -15,9 +15,9 @@ groups: [
  { blank: 'n$', bin: 'silent n', tap: 'silent n', tapSay: 'Tap the words with a silent n.', words: ['autumn', 'condemn', 'solemn'] }
 ],
 SENT: {
- sign: 'Stop at the red ___.', design: 'He drew a ___ for the new sukkah.', resign: 'The coach will ___ after this year.', assign: 'The rebbe will ___ a page to read.',
- bomb: 'Long ago, a ___ fell near the old bridge.', crumb: 'A ___ fell off the challah.', debt: 'He paid back his ___.',
- autumn: 'Leaves fall in the ___.', condemn: 'The judge will ___ the crime.', solemn: 'Yom Kippur is a ___ day.'
+ sign: 'Stop at the red ___.', design: 'The ___ of our new sukkah was fancy.', resign: 'The coach will ___ after this year.', assign: 'The rebbe will ___ a page to read.',
+ bomb: 'The fireworks boomed like a ___.', crumb: 'A ___ fell off the challah.', debt: 'He paid back his ___.',
+ autumn: 'Leaves fall in the ___.', condemn: 'We all ___ stealing.', solemn: 'Yom Kippur is a ___ day.'
 },
 CLUE: { assign: 'to give someone a job to do', solemn: 'serious and quiet', condemn: 'to say something is very wrong', crumb: 'a tiny piece of bread', autumn: 'the season when leaves fall', debt: 'money you still owe' },
 RHY: [ ['mine', ['sign', 'design'], ['sing', 'signal']], ['some', ['crumb', 'thumb'], ['crumble', 'same']], ['them', ['condemn', 'gem'], ['theme', 'solemn']] ],
@@ -29,14 +29,14 @@ hook: { label: 'Silent letters', title: 'Hear the silent letter.', pic: '/pics/b
  pair: [ { text: 'A <b>sign</b> is painted on the road.', pic: '/pics/bike-lane-symbol-road.webp', alt: 'A white bicycle sign painted on a dark road' },
          { text: 'Red leaves fall in <b>autumn</b>.', pic: '/pics/autumn-forest-path-red-leaves.webp', alt: 'A path through a forest of trees with red and orange leaves' } ],
  point: 'Some letters are silent. A family word lets you hear them: sign, signal.' },
-hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">He drew a ___ for the new sukkah.</p>', opts: ['desine', 'design'], right: 1, n: 'design',
+hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ of our new sukkah was fancy.</p>', opts: ['desine', 'design'], right: 1, n: 'design',
  why: 'Think of designate: you hear the g. <b>design</b>.', pay: 'design!' },
 teach: [
  { label: 'silent g', title: 'Watch me spell <em>sign</em>.', parts: ['si', 'g', 'n'], notes: ['You do not hear the g.', 'Think of <b>signal</b>: you hear the g.', 'So sign has a <b>g</b>.'], end: 'sign, signal: the g is there.' },
  { label: 'silent b', title: 'Now <em>crumb</em>.', parts: ['crum', 'b'], notes: ['You do not hear the b.', 'Think of <b>crumble</b>: you hear the b.'], end: 'crumb, crumble: the b is there.' },
  { label: 'silent n', title: 'Now <em>solemn</em>.', parts: ['solem', 'n'], notes: ['You do not hear the n.', 'Think of <b>solemnity</b>: you hear the n.'], end: 'solemn, solemnity: the n is there.' }
 ],
-who: { kind: 'who', say: 'How do you spell "condemn"? Who’s right?', show: '<p class="spsent">The judge will ___ the crime.</p>',
+who: { kind: 'who', say: 'How do you spell "condemn"? Who’s right?', show: '<p class="spsent">We all ___ stealing.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'condemn' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'condem' } ], right: 0, c: 'kondemn',
  why: 'Think of condemnation: you hear the n. <b>condemn</b>.', pay: 'Chaim heard the n!', hint: 'Think of condemnation.' },
 we3: { w: 'resign', hint: 'It is re, then sign, with a silent g.' },

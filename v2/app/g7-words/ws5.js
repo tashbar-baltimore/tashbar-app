@@ -14,9 +14,9 @@ groups: [
  { blank: 'path', bin: 'path: feeling', tap: 'path (feeling)', tapSay: 'Tap the words with path: feeling.', words: ['sympathy', 'empathy', 'sympathetic', 'apathy'] }
 ],
 SENT: {
- thermometer: 'The ___ shows that it is cold.', thermos: 'Abba keeps hot tea in a ___.', thermostat: 'Turn up the ___ to warm the house.', thermal: 'Wear ___ socks in the snow.',
+ thermometer: 'Put the ___ under his tongue to check for a fever.', thermos: 'Abba keeps hot tea in a ___.', thermostat: 'Turn up the ___ to warm the house.', thermal: 'Wear ___ socks in the snow.',
  hydrant: 'The firefighters used the fire ___.', hydrate: 'Drink water to ___ your body.', dehydrated: 'After the long run, he felt ___.', hydrogen: 'Water is made of ___ and oxygen.',
- sympathy: 'We felt ___ for the boy who lost his dog.', empathy: 'With ___, you feel what your friend feels.', sympathetic: 'The rebbe was kind and ___.', apathy: 'Not caring at all is called ___.'
+ sympathy: 'We sent a card of ___ to the sad family.', empathy: 'With ___, you feel what your friend feels.', sympathetic: 'The rebbe was kind and ___.', apathy: 'Not caring at all is called ___.'
 },
 CLUE: { thermostat: 'it controls the heat in a house', hydrant: 'firefighters get water from it', dehydrated: 'needing water badly', apathy: 'not caring at all', empathy: 'feeling what someone else feels', thermos: 'a bottle that keeps drinks hot' },
 RHY: [ ['hot', ['pot', 'spot'], ['hat', 'thermos']], ['wet', ['net', 'jet'], ['wait', 'hydrant']], ['feel', ['meal', 'wheel'], ['fell', 'empathy']] ],

@@ -15,9 +15,9 @@ groups: [
  { blank: '(?<=^(def|dec|w|cr))i', bin: 'i, like define', tap: 'i (define, wise)', tapSay: 'Tap the words from a long i word.', words: ['definition', 'decision', 'wisdom', 'criminal'] }
 ],
 SENT: {
- national: 'We sang the ___ anthem.', sanity: 'The noise tested his ___.', natural: 'Honey is a ___ food.', gratitude: 'We say Modeh Ani with ___.',
+ national: 'We sang the ___ anthem.', sanity: 'The noise tested his ___.', natural: 'Honey is a ___ food.', gratitude: 'He showed his ___ by saying thank you.',
  competition: 'Our team won the ___.', athletic: 'Moshe is fast and ___.', serenity: 'The calm lake was full of ___.',
- definition: 'Look up the ___ of the word.', decision: 'It was a hard ___.', wisdom: 'Shlomo HaMelech had great ___.', criminal: 'The police caught the ___.'
+ definition: 'Look up the ___ of the word.', decision: 'It was hard to make that ___.', wisdom: 'Shlomo HaMelech was famous for his ___.', criminal: 'The police caught the ___.'
 },
 CLUE: { sanity: 'a clear, healthy mind', gratitude: 'being thankful', serenity: 'a calm, quiet feeling', definition: 'what a word means', wisdom: 'being very wise', criminal: 'a person who did a crime' },
 RHY: [ ['nation', ['station', 'creation'], ['nature', 'national']], ['decision', ['vision', 'precision'], ['decide', 'decimal']], ['wise', ['prize', 'size'], ['wisdom', 'wish']] ],
@@ -27,8 +27,8 @@ heart: [ ['league', 'Our team is in a league.'], ['vehicle', 'A bus is a big veh
 sortSay: 'Sort by the vowel.', sortHint: 'Say the short family word: nation, compete, define.',
 hook: { label: 'Word families', title: 'The sound changes. The letter stays.', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field, with white chalk lines on the dirt',
  pair: [ { text: 'The boys <b>compete</b> on this field.', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field, with white chalk lines on the dirt' },
-         { text: 'Today is the big <b>competition</b>.', pic: '/pics/boy-on-bicycle.webp', alt: 'An old black and white photo of a smiling boy in a cap sitting on a bicycle' } ],
- point: 'Compete has a long e. Competition has a short e. The letter stays e.' },
+         { text: 'Today is the spelling <b>competition</b>.', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage' } ],
+ point: 'In competition the e sounds different. The letter stays e.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Look up the ___ of the word.</p>', opts: ['defenition', 'definition'], right: 1, n: 'i',
  why: 'Think of define: it has an i. <b>definition</b>.', pay: 'definition!' },
 teach: [
@@ -36,7 +36,7 @@ teach: [
  { label: 'e', title: 'Now <em>competition</em>.', parts: ['comp', 'e', 'tition'], notes: ['Say <b>compete</b>: a long e.', 'Competition keeps the <b>e</b>.', 'Then <b>tition</b>.'], end: 'compete, competition: the e stays.' },
  { label: 'i', title: 'Now <em>definition</em>.', parts: ['def', 'i', 'nition'], notes: ['Say <b>define</b>: a long i.', 'Definition keeps the <b>i</b>.', 'Then <b>nition</b>.'], end: 'define, definition: the i stays.' }
 ],
-who: { kind: 'who', say: 'How do you spell "decision"? Who’s right?', show: '<p class="spsent">It was a hard ___.</p>',
+who: { kind: 'who', say: 'How do you spell "decision"? Who’s right?', show: '<p class="spsent">It was hard to make that ___.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'decision' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'desision' } ], right: 0, c: 'decishun',
  why: 'Think of decide: d, e, c, i. <b>decision</b>.', pay: 'Eli thought of decide!', hint: 'Think of decide.' },
 we3: { w: 'athletic', hint: 'Think of athlete. Then add ic.' },

@@ -16,11 +16,11 @@ groups: [
 ],
 SENT: {
  composition: 'He played a new ___ on the piano.', opposite: 'Hot is the ___ of cold.', harmony: 'The boys sang in ___.', memory: 'I have a good ___ of that trip.',
- grammar: 'Good ___ makes your writing clear.', similar: 'The two brothers look ___.', popular: 'Soccer is a ___ game.',
- president: 'The ___ gave a speech.', resident: 'Every ___ of the street came out.', inspiration: 'Zeidy is my ___.'
+ grammar: 'Nouns and verbs are part of ___.', similar: 'The two brothers look ___.', popular: 'Soccer is a ___ game.',
+ president: 'The ___ of the country gave a speech.', resident: 'Every ___ of the street came out.', inspiration: 'Zeidy is my ___.'
 },
 CLUE: { opposite: 'as different as can be', harmony: 'voices that sound good together', similar: 'almost the same', resident: 'a person who lives in a place', inspiration: 'someone who makes you want to do good', composition: 'a piece of music someone wrote' },
-RHY: [ ['pose', ['nose', 'rose'], ['pass', 'compose']], ['hide', ['side', 'wide'], ['hid', 'reside']], ['tire', ['fire', 'wire'], ['tear', 'inspire']] ],
+RHY: [ ['pose', ['nose', 'rose'], ['pass', 'post']], ['hide', ['side', 'wide'], ['hid', 'heed']], ['tire', ['fire', 'wire'], ['tear', 'tore']] ],
 warm: [ ['thermos', 'Abba keeps hot tea in a thermos.'], ['crumb', 'A crumb fell off the challah.'] ],
 review: [ ['competition', 'Our team won the competition.'], ['wisdom', 'Shlomo HaMelech had great wisdom.'] ],
 heart: [ ['business', 'Abba runs a small business.'], ['aisle', 'Walk down the aisle.'] ],
@@ -29,7 +29,7 @@ hook: { label: 'The quiet vowel', title: 'Make the quiet vowel loud.', pic: '/pi
  pair: [ { text: 'Two guitars play in <b>harmony</b>.', pic: '/pics/classical-guitar.webp', alt: 'A wooden guitar lying on its side' },
          { text: 'He tells about a <b>memory</b> from long ago.', pic: '/pics/boy-on-bicycle.webp', alt: 'An old black and white photo of a smiling boy in a cap sitting on a bicycle' } ],
  point: 'You hear uh in memory. Say memorial: now you hear the o.' },
-hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Good ___ makes your writing clear.</p>', opts: ['grammer', 'grammar'], right: 1, n: 'a',
+hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Nouns and verbs are part of ___.</p>', opts: ['grammer', 'grammar'], right: 1, n: 'a',
  why: 'Say grammatical: you hear the a. <b>grammar</b>.', pay: 'grammar!' },
 teach: [
  { label: 'o', title: 'Watch me spell <em>memory</em>.', parts: ['mem', 'o', 'ry'], notes: ['The middle says uh.', 'Say <b>memorial</b>: you hear an <b>o</b>.', 'Then <b>ry</b>.'], end: 'memorial, memory: the o.' },
