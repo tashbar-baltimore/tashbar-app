@@ -31,7 +31,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
   await ctx.clock.setFixedTime(new Date(BASE+(day-1)*864e5));
   const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(tag+': '+e.message));
   await p.addInitScript(sp=>{ sessionStorage.setItem('kk:arrived','1'); const st=window.setTimeout; window.setTimeout=(f,d,...a)=>st(f,(d||0)/sp,...a); }, SPEED);
-  const shot=k=>p.screenshot({path:path.join(out,`week-${B.name}-d${day}-${k}.png`)});
+  const shot=k=>process.env.OUT ? p.screenshot({path:path.join(out,`week-${B.name}-d${day}-${k}.png`)}) : Promise.resolve();   // pictures only when asked for (OUT)
   await p.goto('http://localhost:'+srv.address().port+'/'); const D={day};
   if(first){ first=false; await KK.start(p,'parent'); 
    await p.waitForSelector('#bn'); await p.fill('#bn', B.name); await p.click('[data-grade="1"]'); await p.click('#addb'); await KK.mic(p);
