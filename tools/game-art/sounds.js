@@ -274,4 +274,4 @@ if (require.main === module) {
     console.log(id, (st[0].length / SR).toFixed(1) + 's', ffmpeg ? 'ogg+mp3' : 'wav only (no ffmpeg)'); }
   console.log('wav files in', out);
 }
-module.exports = { MUSIC, SHOT };
+module.exports = { MUSIC, SHOT, lib: { SR, TAU, rnd, setSeed: s => { seed = s; }, mtof, NOTE, buf, add, env, lowpass, bandpass, highpass, onepole, noise, mul, strings, pluck, mallet, flute, pad, wind, reverb, normalize, fadeEdges, wav, clank } };   /* lib: the instruments, shared with tools/royal-road/sounds.js */

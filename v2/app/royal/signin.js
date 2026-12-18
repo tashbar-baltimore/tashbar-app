@@ -97,7 +97,7 @@ export function coins($r){ const $s=$r.s, {THREE,canvas,TAU,reduce,scene,cam,dir
   flies.push(s); }
  function dropSparks(){ flies.forEach(s=>s.trail.forEach(sp=>{ scene.remove(sp); sp.material.dispose(); })); flies.length=0; }
  /* a few quiet sounds, made here (no files): a clink, a ting, a chord */
- let AC=null; function snd(kind){ if(reduce) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); const t0=AC.currentTime;
+ let AC=null; function snd(kind){ const R=self.RoyalSound; if(R){ if(kind==='clink') R.coin(($s.lit+flies.length)%4); else if(kind==='ting') R.ting($s.lit-1); else R.play(kind==='done'?'royal-code-right':'game-sfx-soft-miss'); return; } if(reduce) return;   /* Lane 5: royal/sound.js when it is loaded (SOUND.md) */ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); const t0=AC.currentTime;
   const tone=(f,at,len,vol,type)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'sine'; o.frequency.value=f; g.gain.setValueAtTime(0,t0+at); g.gain.linearRampToValueAtTime(vol,t0+at+.008); g.gain.exponentialRampToValueAtTime(.0001,t0+at+len); o.connect(g); g.connect(AC.destination); o.start(t0+at); o.stop(t0+at+len+.05); };
   if(kind==='clink'){ tone(2637,0,.18,.035,'triangle'); tone(3951,.012,.14,.02); }
   else if(kind==='ting'){ tone(1568+$s.lit*196,0,.6,.04); tone(3136+$s.lit*392,0,.3,.012); }

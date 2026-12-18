@@ -18,10 +18,12 @@ import {gate} from './gate.js';
 import {cover,coverLayout,coins} from './signin.js';
 import {wings} from './wings.js';
 import {walkers} from './walkers.js';
+import {createLife} from './life.js';   /* Lane 2: the living palace */
 export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* the parts, built in this order (the order things are added to the scene stays exactly as it was in one file) */
  const $r={THREE,canvas,hooks,opts,s:{}};
  core($r); garden($r); gate($r); cover($r); wings($r); coverLayout($r); gardenLight($r); walkers($r); coins($r);
+ $r.life=createLife($r.THREE,{scene:$r.scene,gate:$r.gateG,GS:$r.GS,GH:$r.GH,reduce:$r.reduce,lite:$r.lite,boy:$r.boy,firstDoves:/[?&]doves=1/.test(location.search),fountains:[-1,1].map(k=>({x:k*25,y:0,z:$r.WZ+8.5,h:4.8}))});   /* Lane 2: banners, doves, fountains, cloud shadows, Ari's breath */
  const $s=$r.s, {reduce,lite,R3,scene,cam,dirty,flushLater,GZ,WX,WZ,faces,PROPS,lamps,glints,archTop,doors,HNAME,door,codeLights,setPlate,ENTD,layoutDoors,layoutSun,FAR,doorSet,WING,BW,layoutCover,sparks,WALK,STAND,PUSH,ARI_H,WK,ST,boyMat,boy,blob,pose,coinG,flies,jewelPos,dropSparks,snd,press,codeIn,stepSparks,burstS,sunS,stepCoins,pickCoin}=$r;
  /* ---------- motion: arriving, standing ready, choosing, running through ---------- */
  const REST=-8;                                     /* where he stands: the front of the plaza */
@@ -37,10 +39,10 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
     Grown-ups and a boy who never went through a door get arrive(), as before. */
  function back(){ const id=B.target&&B.target.id; if(B.role||!id||(B.mode!=='gone'&&B.mode!=='run')){ arrive(); return; }
   B.mode='ready'; B.t=0; B.ph='walk'; B.wd=0; B.speed=0; B.hx=0; B.hz=-1; B.z=REST; B.x=cam.aspect<1&&doors[id]?doors[id].x:0; B.x0=B.x; laneX=0; B.target=null; B.cb=null; B.cheer=0; flash=0;
-  Object.values(doors).forEach(o=>{ o.want=0; }); hot=id; snap=true; dirty(); }
+  Object.values(doors).forEach(o=>{ o.want=0; }); hot=id; snap=true; self.RoyalSound?.play('royal-door-close'); dirty(); }
  function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.x0=B.x; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
  let hot=null, propsOff=false;
- function focus(id){ const o=doors[id]; if(!o||B.mode!=='ready') { hot=id; return; } hot=id; idleAt=performance.now(); dirty(); }
+ function focus(id){ const o=doors[id]; if(!o||B.mode!=='ready') { hot=id; return; } if(hot!==id) self.RoyalSound?.doorPoint(ORDER.indexOf(id)); hot=id; idleAt=performance.now(); dirty(); }
  const ORDER=['map','library','@today','bank','profile'];
  function step(n){ const ids=ORDER.filter(id=>doors[id]&&doors[id].g.visible); let i=ids.indexOf(hot||'@today'); if(i<0) i=ids.indexOf('@today'); i=Math.max(0,Math.min(ids.length-1,i+n)); focus(ids[i]); return ids[i]; }
  /* the halls on show (a hall a boy cannot open is not drawn: its door is walled up) */
@@ -72,17 +74,18 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const meter=opts.fps?(()=>{ const el=document.createElement('div'); el.style.cssText='position:fixed;left:6px;top:6px;z-index:99;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.66);color:#9F9;font:600 12px/1.3 monospace;pointer-events:none;white-space:pre'; document.body.appendChild(el);
   let n=0, drawSum=0, worst=0, prev=0, t0=0; return (now,draw)=>{ if(prev) worst=Math.max(worst,now-prev); prev=now; n++; drawSum+=draw; if(!t0) t0=now; if(now-t0>=1000){ el.textContent=`${Math.round(n*1000/(now-t0))} fps  draw ${(drawSum/n).toFixed(1)} ms  slowest ${Math.round(worst)} ms`+(lite?'  (lite)':''); n=0; drawSum=0; worst=0; t0=now; } }; })():null;
  function frame(now){ raf=0; if(!running) return; raf=requestAnimationFrame(frame);
-  if(B.mode!==lastMode){ lastMode=B.mode; hooks.mode&&hooks.mode(B.mode); }   /* the page shows the phone arrows only while he stands at the doors (mode 'ready') */
+  if(B.mode!==lastMode){ lastMode=B.mode; hooks.mode&&hooks.mode(B.mode); if(B.mode==='ready') self.RoyalSound?.ambience('garden'); else if(B.mode==='gate') self.RoyalSound?.ambience(null); }
   if(lite&&B.mode==='ready'&&now-last<32) return; const dt=Math.min(.12,(now-(last||now))/1000); last=now;
   const moving=B.mode!=='ready'||Math.abs(B.x-laneX)>.01; if(reduce&&!moving&&$s.dirtyN<=0) return; $s.dirtyN--;
   sizeUp(); const t=(now-t0)/1000, tall=cam.aspect<1; B.t+=dt;
   /* the boy: he walks calmly, stands, pushes the doors open and steps in */
   const STEP=.3;
+  { const k=Math.floor(B.dist/(STEP*4)); if(k!==B.fs){ if(k>B.fs) self.RoyalSound?.step(B.mode==='wing'?'gravel':'marble'); B.fs=k; } }   /* Lane 5: a footstep each time a foot comes down (SOUND.md) */   /* the page shows the phone arrows only while he stands at the doors (mode 'ready') */
   boy.visible=$s.coverA<1&&!((B.mode==='run'||B.mode==='gone')&&B.z<GZ-.6);   /* staff and parents: the grown-up walker (WK/ST) */
   if(B.mode!=='wingin'){ if(boyMat.opacity!==1) boyMat.opacity=1; B.y=0; Object.values(WING).forEach(w=>{ if(w.rig&&w.rig.open) doorSet(w,0); }); }
   if(B.mode==='gate'){ pose(...ST(),0); }
   else if(B.mode==='enter'){ pose(...ST(),0);   /* the right walker from the first frame the gate fades (no boy before a grown-up) */
-   if(B.ph==='unlock'){ if(!flies.length){ if(!B.ut){ codeLights(4,'done'); $s.codeDone=true; snd('done'); } B.ut+=dt; $s.unlockFx=Math.sin(Math.min(1,B.ut/1)*Math.PI); if(B.ut>=.8){ B.ph='zoom'; B.pt=0; } } }
+   if(B.ph==='unlock'){ if(!flies.length){ if(!B.ut){ codeLights(4,'done'); $s.codeDone=true; snd('done'); } B.ut+=dt; $s.unlockFx=Math.sin(Math.min(1,B.ut/1)*Math.PI); if(B.ut>=.8){ self.RoyalSound?.play('royal-gate-swell'); B.ph='zoom'; B.pt=0; } } }
    else { B.pt+=dt; $s.doorOpen=Math.min(1,Math.max(0,(B.pt-.05)/1.5)); const k=Math.min(1,B.pt/3.8); $s.zoomK=k*k*(3-2*k); if(B.pt>.4) $s.unlockFx=Math.max(0,$s.unlockFx-dt*1.6); { const f=B.role&&!B.long?Math.max(0,Math.min(1,(k-.66)/.22)):Math.max(0,Math.min(1,(k-.45)/.5)); $s.coverA=1-f*f*(3-2*f); }   /* grown-ups: a short, clean fade to their walkway (no long double picture) */ if(k>=1){ $s.coverA=0; $s.zoomK=0; $s.doorOpen=0; arrive(); if(!B.role||B.long) B.z=REST+FAR; } } }
   else if(B.mode==='arrive'){ flash=Math.max(0,flash-dt*1.4); const spd=reduce?99:Math.min(5.2,.9+(B.z-REST)*.55); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
    if(B.t>12) B.z=REST; if(B.z>REST) pose(...WK(),Math.floor(B.dist/STEP)%8); else pose(...ST(),0); if(B.z<=REST){ B.mode=B.role?'wing':'ready'; B.t=0; B.ph='walk'; B.wd=0; B.speed=0; B.hx=0; B.hz=-1; delete WPATH[B.role]; } }
@@ -92,7 +95,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
     if(!reduce&&Math.abs(gap)>.05){ const st=Math.min(Math.abs(gap),3*dt); B.x+=Math.sign(gap)*st; B.dist+=st; pose(...WK(),Math.floor(B.dist/STEP)%8); } else { pose(...ST(),!reduce?[0,1,0,2,0,3][Math.floor(B.t/1.6)%6]:0); if(B.auto){ const a=B.auto; B.auto=null; a(); } } } }
   else if(B.mode==='wingin'){ const w=WING[B.role], tx=w.side*(WX-3.2), gap=tx-B.x;
    if(B.ph!=='in'&&Math.abs(gap)>.05){ const st=Math.min(Math.abs(gap),2.2*dt); B.x+=Math.sign(gap)*st; B.dist+=st; pose(...WK(),Math.floor(B.dist/STEP)%8); B.t=0; B.z=WZ; }
-   else { if(B.ph!=='in'){ B.ph='in'; B.t=0; } const o=Math.min(1,B.t/1.1); doorSet(w,o*o*(3-2*o));
+   else { if(B.ph!=='in'){ B.ph='in'; B.t=0; self.RoyalSound?.play('royal-door-open'); } const o=Math.min(1,B.t/1.1); doorSet(w,o*o*(3-2*o));
     if(B.t<.8) pose(...ST(),0); else { const k=Math.min(1,(B.t-.8)/1.9), yb=Math.max(0,w.P.y-w.dh/2); B.x=tx+w.side*k*3.9; B.y=yb*Math.min(1,k*1.6); B.dist+=1.9*dt; pose(...WK(),Math.floor(B.dist/STEP)%8); boyMat.opacity=1-Math.max(0,(k-.88)/.12); }   /* up the steps and through the open door */
     if(B.t>3.1&&B.cb){ const cb=B.cb; B.cb=null; cb(); } } }
   else if(B.mode==='ready'){ flash=Math.max(0,flash-dt*1.4); const o=hot&&doors[hot], gap=tall&&o?o.x-B.x:0;   /* phones: he walks along the front to the door being looked at */
@@ -101,7 +104,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   else if(B.mode==='run'){ const o=B.target, stopZ=GZ+1.3;
    if(B.ph==='walk'){ B.speed=Math.min(4,B.speed+dt*5); const dz=Math.min(B.speed*dt,B.z-stopZ); B.z-=dz; B.dist+=dz;
     const k=Math.min(1,Math.max(0,(REST-B.z)/(REST-stopZ))); B.x=(B.x0||0)+(o.x-(B.x0||0))*ease(k); pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8);
-    if(B.z<=stopZ+.001){ B.ph='push'; B.pt=0; } }
+    if(B.z<=stopZ+.001){ B.ph='push'; B.pt=0; self.RoyalSound?.play('royal-door-open'); self.RoyalSound?.ambience('hall'); } }
    else if(B.ph==='push'){ B.pt+=dt; o.want=1; pose(PUSH,ARI_H,B.pt<.3?0:1); if(B.pt>.75){ B.ph='in'; B.speed=2.2; } }
    else { const dz=B.speed*dt; B.z-=dz; B.dist+=dz; pose(PUSH,ARI_H,2+Math.floor(B.dist/.45)%2); }
    if(((B.z<GZ-2.8&&cam.position.distanceTo(camPos)<.25)||B.t>9)&&B.cb){ const cb=B.cb; B.cb=null; cb(); }
@@ -112,10 +115,10 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the doors swing, glow */
   $s.rattle=Math.max(0,$s.rattle-dt*2.2); layoutCover(t); layoutDoors(); layoutSun(t);
   const walkingIn=B.mode==="run"||B.mode==="gone"; Object.values(doors).forEach(o=>{ const inV=!walkingIn||B.target===o; o.inside.forEach(m=>m.visible=inV);   /* the rooms are wider than their doorways: only his room is there while he walks in */
-  const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.45; o.L.rotation.y=a; o.R.rotation.y=-a; o.rev.material.opacity=Math.max(0,1-o.open*4);
-   const g=o.id===hot&&B.mode==='ready'?.35+Math.sin(t*3)*.08:0; o.glow.material.opacity+=(g-o.glow.material.opacity)*(1-Math.exp(-dt*8)); });
+  const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); $r.aimDoor(o,dt,t,o.id===hot&&B.mode==='ready',B.mode==='ready'?(performance.now()-idleAt)/1000:-1);   /* Lane 2: the name lights, the leaves part, the invitation */
+   const a=ease(Math.min(1,o.open))*1.45+o.part; o.L.rotation.y=a; o.R.rotation.y=-a; o.rev.material.opacity=Math.max(0,1-o.open*4); });
   /* the camera runs behind him */
-  const restDist=tall?31:26.5, restH=tall?3.6:2.4, lookY=tall?9:10;   /* low and looking up: the palace soars over the doors */
+  const restDist=tall?31:(B.mode==='ready'||B.mode==='run'?18.5:26.5), restH=tall?3.6:2.4, lookY=tall?9:(B.mode==='ready'||B.mode==='run'?8.6:10);   /* low and looking up: the palace soars over the doors */
   let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;
   if(B.mode==='gate'||B.mode==='enter'){ const far=FAR; cz=REST+far+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* where the walk-up begins: the palace he sees through the painted door */
   if(B.mode==='arrive'){ const far=B.z-REST; cz=B.z+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* first far back, the whole palace towering over the avenue, then up to the doors */
@@ -147,6 +150,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   stepSparks(dt); stepCoins(dt,t,tall);
   $s.burst=Math.max(0,$s.burst-dt*2.4); burstS.visible=$s.burst>.01; if(burstS.visible){ jewelPos(Math.max(0,$s.lit-1),burstS.position); const b=(.25+(1-$s.burst)*.7)*($s.coverA>.5?4:1); burstS.scale.set(b,b,1); burstS.material.opacity=$s.burst; }
   { const sv=0; sunS.visible=false; if(sunS.visible){ ENTD.plate.getWorldPosition(sunS.position); const b=(1.2+$s.unlockFx*2.6)*(1+$s.zoomK*4); sunS.scale.set(b*1.6,b,1); sunS.material.opacity=sv; } }
+  $r.life.step(dt,t,cam,B);   /* Lane 2: the living palace */
   if(meter){ const r0=performance.now(); R3.render(scene,cam); meter(now,performance.now()-r0); } else R3.render(scene,cam);
   hooks.flash&&hooks.flash(flash);
   /* the names on their doors */

@@ -2,15 +2,15 @@
 const GJ=await fetch(new URL('./gate.json',import.meta.url)).then(r=>r.json());
 export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slices,canvasTex,glowTex,GOLD,MARBLE,GZ,ROAD_W,WZ,prop,strip,glint}=$r; $r.plateMesh=plateMesh; $r.tashbarBand=tashbarBand; $r.door=door; $r.codeLights=codeLights; $r.setPlate=setPlate;
  /* ---------- the great gate ---------- */
- const gate=new THREE.Group(); gate.position.z=GZ; scene.add(gate);
+ const gate=new THREE.Group(); gate.position.z=GZ; scene.add(gate); $r.gateG=gate;
  const codeBits=[]; let painted=false;
  /* the doorways of world-r-gate, measured (px of 4096: centre, width, top; plate centre y, width): one door each */
- const GS=GJ.scale, GH=GJ.size, GM=GJ.doors;   /* world-r2-gate, 4096x4096: doorway centre, width, top; name band centre y, width */
+ const GS=GJ.scale, GH=GJ.size, GM=GJ.doors; $r.GS=GS; $r.GH=GH;   /* world-r2-gate, 4096x4096: doorway centre, width, top; name band centre y, width */
  const DOOR={}; Object.keys(GM).forEach(id=>{ const g=GM[id]; DOOR[id]={x:(g[0]-2048)*GS,lw:g[1]*GS/2,lh:(GH-g[2])*GS,py:(GH-g[3])*GS,pw:g[4]*GS}; });
  const size=id=>({lw:DOOR[id].lw,lh:DOOR[id].lh});      /* one door leaf: width, height */
  const archTop=id=>size(id).lh; $r.archTop=archTop;
  /* the palace front (world-r-gate, 4 slices of 4000x2000): its doorways are empty, the doors and rooms are set in behind */
- { const t=picTex(slices('world-r3-gate',6),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; goldKeys(); setTimeout(()=>gateRelief(c),0); Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>{ Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); dirty(); }).catch(()=>{}); },onload:()=>{ painted=true; codeBits.forEach(m=>m.visible=false); }});
+ { const t=picTex(slices('world-r3-gate',6),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; if($r.life) $r.life.gate(gateCv); goldKeys(); setTimeout(()=>gateRelief(c),0); Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>{ Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); dirty(); }).catch(()=>{}); },onload:()=>{ painted=true; codeBits.forEach(m=>m.visible=false); }});
    const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,GH*GS),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
    m.position.set(0,GH/2*GS,.06); gate.add(m); }
  /* the shine (HoS 2026-12-17: "shiny, beautiful, sharp marble"; the gold over the doors looked cheap): a thin layer of polished metal over the
@@ -85,7 +85,7 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
  /* ---------- the door names, cut into the marble frieze over each door (HoS 2026-12-13: not "a sign hanging above it"; "carved in the stone").
     The navy key-pattern panel over each door (measured in px of the 4000x2000 world-r-gate) becomes polished marble with the name cut in and
     gilded; the navy tablets in the gold shells become plain gold. Today's door has the keystone in the middle, so its name sits either side. ---------- */
- const FRIEZE=GJ.frieze, FZ=GJ.friezeY;   /* the blank marble bands over the doors, px of the 4096 world-r2-gate */
+ const FRIEZE=GJ.plates||GJ.frieze, FZ=GJ.platesY||GJ.friezeY;   /* Lane 2: the big name plates (gate.json "plates") */   /* the blank marble bands over the doors, px of the 4096 world-r2-gate */
  let gateCv=null; const carved={};
  function marble(x,x0,y0,w,h,seed){ let r=Math.floor(seed*7919)%233280; const rnd=()=>((r=(r*9301+49297)%233280)/233280);
   let g=x.createLinearGradient(0,y0,0,y0+h); g.addColorStop(0,'#FBFAF7'); g.addColorStop(.55,'#F2F0EC'); g.addColorStop(1,'#E6E3DD'); x.fillStyle=g; x.fillRect(x0,y0,w,h);
@@ -96,11 +96,11 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
   g=x.createLinearGradient(x0,0,x0+6,0); g.addColorStop(0,'rgba(95,68,40,.3)'); g.addColorStop(1,'rgba(95,68,40,0)'); x.fillStyle=g; x.fillRect(x0,y0,6,h);
   g=x.createLinearGradient(0,y0+h-5,0,y0+h); g.addColorStop(0,'rgba(255,255,250,0)'); g.addColorStop(1,'rgba(255,255,250,.75)'); x.fillStyle=g; x.fillRect(x0,y0+h-5,w,5);
   x.restore(); x.strokeStyle=goldG(x,0,y0,0,y0+h); x.lineWidth=2.6; x.strokeRect(x0+1.3,y0+1.3,w-2.6,h-2.6); }
- function cutText(x,t,cx,cy,f){ x.textAlign='center'; x.textBaseline='middle'; x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.1)+'px';
+ function cutText(x,t,cx,cy,f){ x.textAlign='center'; x.textBaseline='middle'; x.font=`800 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.04)+'px';
   x.fillStyle='rgba(255,253,244,.95)'; x.fillText(t,cx,cy+Math.max(1,f*.05));      /* the lit lower wall of the cut */
   x.fillStyle='rgba(30,16,2,.98)'; x.fillText(t,cx,cy-Math.max(1.6,f*.08));         /* the shaded upper wall */
   const g=x.createLinearGradient(0,cy-f*.5,0,cy+f*.5); g.addColorStop(0,'#2E1A04'); g.addColorStop(.4,'#6E4610'); g.addColorStop(.75,'#9E6C1C'); g.addColorStop(1,'#D09A3A');   /* deep-cut, dark bronze: reads from across the plaza */ x.fillStyle=g; x.fillText(t,cx,cy); x.letterSpacing='0px'; }
- function carveIn(x,t,x0,y0,w,h,F){ if(F){ cutText(x,t,x0+w/2,y0+h*.54,F); return; } const fit=(s,f)=>{ x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.1)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
+ function carveIn(x,t,x0,y0,w,h,F){ if(F){ cutText(x,t,x0+w/2,y0+h*.54,F); return; } const fit=(s,f)=>{ x.font=`800 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.04)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
   let f=Math.round(h*.72); while(fit(t,f)>w*.92&&f>8) f--;
   if(f>=h*.4||t.indexOf(' ')<0){ cutText(x,t,x0+w/2,y0+h*.54,f); return; }
   const ws=t.split(' '); let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } }
@@ -120,10 +120,10 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
  function tashbarGate(){ if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096; tashbarBand(x,GJ.tashbarBand[0]*k,GJ.tashbarBand[1]*k,GJ.tashbarBand[2]*k,GJ.tashbarBand[3]*k,11,true); gateCv.t.needsUpdate=true; }
  let plateF=0;
  /* one letter size for every door name, the largest at which each fits its band on one line (HoS 2026-12-17: the plates looked cheap; "MY LIBRARY" broke onto two lines) */
- function plateSize(x,k){ const h=(FZ[1]-FZ[0])*k; let f=Math.round(h*.68); const fit=(s,ff)=>{ x.font=`700 ${ff}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(ff*.1)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
+ function plateSize(x,k){ const h=(FZ[1]-FZ[0])*k; let f=Math.round(h*.68); const fit=(s,ff)=>{ x.font=`800 ${ff}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(ff*.04)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
   Object.keys(carved).forEach(id=>{ const segs=FRIEZE[id]; if(!segs) return; const t=String(carved[id]||'').toUpperCase(); if(!t) return;
    if(segs.length===2){ const ws=t.split(' '); if(ws.length<2) return; let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } } [ws.slice(0,best).join(' '),ws.slice(best).join(' ')].forEach((p,i)=>{ const w=(segs[i][1]-segs[i][0])*k; while(fit(p,f)>w*.93&&f>8) f--; }); return; }
-   const w=(segs[0][1]-segs[0][0])*k; while(fit(t,f)>w*.93&&f>8) f--; });
+   const w=(segs[0][1]-segs[0][0])*k; while(fit(t,f)>w*.95&&f>8) f--; });
   return f; }
  function carve(id,title){ carved[id]=title; if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096, segs=FRIEZE[id]; if(!segs) return;
   const t=String(title||'').toUpperCase(); let parts=[t];
@@ -163,7 +163,29 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
   const st=new THREE.Mesh(new THREE.BoxGeometry(s.lw*2+1.2,.18,.9),MARBLE); st.position.set(0,.09,.45); st.receiveShadow=true; g.add(st);
   [arc,keyG,st].concat(g.children.filter(c=>c.userData.side)).forEach(m=>{ codeBits.push(m); if(painted) m.visible=false; });
   const plate={userData:{set:tt=>carve(id,tt)}}; carve(id,id==='@today'?'My Learning':(HNAME[id]||id));
-  g.userData.id=id; const o={id,g,L,R:Rr,glow,rev,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH}; doors[id]=o; return o; }
+  /* Lane 2 (audit 6): pointing at a door lights its name from within, and its leaves part a finger's width with gold light in the gap */
+  const seg=(FRIEZE[id]||[[GM[id][0]-GM[id][4]/2,GM[id][0]+GM[id][4]/2]])[0], pw=(seg[1]-seg[0])*GS, ph=(FZ[1]-FZ[0])*GS;
+  const nameGlow=new THREE.Mesh(new THREE.PlaneGeometry(pw*512/440,ph*160/100),new THREE.MeshBasicMaterial({map:NAMEGLOW,transparent:true,depthWrite:false,opacity:0,toneMapped:false}));
+  nameGlow.position.set((seg[0]+seg[1])/2*GS-GH/2*GS-x,(GH-(FZ[0]+FZ[1])/2)*GS,.12); nameGlow.renderOrder=3; g.add(nameGlow);
+  const gapLight=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*.9,s.lh*.96),new THREE.MeshBasicMaterial({map:GAPGLOW,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false}));
+  gapLight.position.set(0,s.lh*.48,-s.lw*.3-.2); gapLight.renderOrder=-1; g.add(gapLight);   /* drawn before the leaves, so it shows only between them */
+  g.userData.id=id; const o={id,g,L,R:Rr,glow,rev,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH,nameGlow,gapLight,aim:0,part:0}; doors[id]=o; return o; }
+ /* the light textures for the name and the gap, drawn once */
+ const NAMEGLOW=canvasTex(512,160,(x)=>{   /* a lit gold frame round the plate and a warm light over the stone, as if lamps inside it came on */
+  const R=(i,c,b)=>{ x.save(); x.shadowColor='rgba(255,170,40,1)'; x.shadowBlur=b; x.strokeStyle=c; x.lineWidth=i; x.strokeRect(36,30,440,100); x.restore(); };
+  const g=x.createLinearGradient(0,30,0,130); g.addColorStop(0,'rgba(255,200,90,.42)'); g.addColorStop(.5,'rgba(255,226,150,.22)'); g.addColorStop(1,'rgba(255,190,70,.45)'); x.fillStyle=g; x.fillRect(36,30,440,100);
+  R(14,'rgba(240,170,40,1)',30); R(7,'rgba(255,214,110,1)',10); R(3,'rgba(255,248,215,1)',3); });
+ const GAPGLOW=canvasTex(128,256,(x)=>{ const g=x.createLinearGradient(0,0,128,0); g.addColorStop(0,'rgba(255,200,90,0)'); g.addColorStop(.42,'rgba(255,224,140,.9)'); g.addColorStop(.5,'rgba(255,248,215,1)'); g.addColorStop(.58,'rgba(255,224,140,.9)'); g.addColorStop(1,'rgba(255,200,90,0)'); x.fillStyle=g; x.fillRect(0,0,128,256); });
+ /* each frame, per door: on = he points at it; idle = seconds he has stood at the doors without pointing (-1 when he is not at the doors).
+    After 4 quiet seconds the doors glow once, left to right, as an invitation (no words). Returns nothing; sets o.part (extra leaf angle). */
+ let waved=false, readyT=-1;
+ function aimDoor(o,dt,t,on,idle){ if(idle<0){ waved=false; readyT=-1; } else { if(readyT<0) readyT=t; idle=Math.min(idle,t-readyT); }   /* quiet time counts from when he stands at the doors */ const e=1-Math.exp(-dt*7);
+  o.aim+=((on&&!o.want?1:0)-o.aim)*e; o.part=o.aim*.32;   /* about 18 degrees: a finger's width of light between the leaves, seen from the plaza */
+  let inv=0; if(!waved&&idle>=4){ const d=idle-4-(o.x+16)/32*1.3; inv=d>0&&d<1.1?Math.sin(d/1.1*Math.PI):0; if(idle>7) waved=true; }
+  if($r.reduce) inv=0;
+  o.nameGlow.material.opacity=Math.min(1,o.aim*(.85+Math.sin(t*2.4)*.1)+inv*.8); o.gapLight.material.opacity=Math.min(1,o.aim+inv*.5)*(o.want?0:1);
+  o.glow.material.opacity+=((on?.18:inv*.22)-o.glow.material.opacity)*e; }
+ $r.aimDoor=aimDoor;
  $s.rattle=0;
  function codeLights(n,state){ const pl=$r.ENTD.plate; if(!pl||($s.codeDone&&state!=='done')) return; pl.userData.paint((x,W,H)=>{ x.clearRect(0,0,W,H); const r=H*.24, gap=W*.17, y=H*.52;
   for(let i=0;i<4;i++){ const cx=W/2+(i-1.5)*gap; x.beginPath(); x.arc(cx,y,r,0,TAU);
