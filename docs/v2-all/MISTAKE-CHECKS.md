@@ -1,6 +1,6 @@
 # What the MISTAKES checks find (written by docs/v2-all/program/mistakes.js; do not edit by hand)
 
-Run 2026-12-18 13:44 UTC, 498 lessons on the engine, each maker drawn 120 times. 166 findings.
+Run 2026-12-18 13:45 UTC, 500 lessons on the engine, each maker drawn 120 times. 166 findings.
 
 | Mistake | Found |
 |---|---|
@@ -28,8 +28,8 @@ Run 2026-12-18 13:44 UTC, 498 lessons on the engine, each maker drawn 120 times.
 | g6-math | 14 | 2 | 4 |
 | g6-words | 10 | 0 | 0 |
 | g7-math | 12 | 0 | 0 |
-| g8-math | 5 | 3 | 6 |
-| grammar | 193 | 44 | 76 |
+| g8-math | 6 | 3 | 6 |
+| grammar | 194 | 44 | 76 |
 | reading | 22 | 3 | 3 |
 
 ## Every finding
