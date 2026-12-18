@@ -139,4 +139,8 @@ catch(e){ bad++; console.log(String(e.stdout||'').trim() || 'FAIL ITEMS-SPELLED.
   C.SEQ.forEach((sq,i)=>{ if(!sq.n) return; (C.lesson(i,null,20000).meet||[]).forEach(m=>{ if(!m.twins || !m.twins.length || !C.NEK[m.t]) return;
     m.twins[0].slice(0,2).forEach(x=>{ const on = x==='shuruk' ? 'ו' : 'מ'; if(C.teachOf(C.sid(on)) > i) fail(sq.id, 'twins', '', 'the look-alike card draws '+x+' on '+on+', taught after lesson '+i); }); }); });
   if(!bad) console.log('ok   pictures: '+used.length+' the site uses, each with its Hebrew written down; '+n+' memory pictures show only what is taught by their lesson'); }
+// LESSON-POLISH: a rule's lines (its meet card and the grown-up's strip, on the boy's screen) show only Hebrew taught by its lesson
+{ let n = 0; const b0 = bad; SEQ.forEach((sq,i)=>{ (sq.n||[]).forEach(t=>{ const r = C.RULES[t]; if(!r) return; n++;
+    ([r.line,r.hint,r.name,r.ex].join(' ').match(/[\u05D0-\u05EA\u05B0-\u05C7]+/g)||[]).forEach(w=>{ if(!can(w, knownAfter(i))) { console.log('FAIL '+sq.id+' rule '+t+': '+w+' is not taught by lesson '+i); bad++; } }); }); });
+  if(bad === b0) console.log('ok   rule lines: '+n+' rules, every Hebrew word in them taught by their lesson'); }
 if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   chumash lists (ahead of the land): '+Object.keys(CH).length+' lessons'); console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean; bank: '+Object.keys(BANK).length+' skills, '+Object.values(BANK).flat().length+' items');

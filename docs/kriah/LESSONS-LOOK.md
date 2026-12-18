@@ -38,6 +38,16 @@ checks against the code points: צַוָט, שֵׁסִב, מֶרַם, מֹפִץ
 - Right as is: rows of single beats with הָ (בָּ הָ גָּ) are beats, not words, so the end-of-word Hei rule does not apply.
 - Waits: the painted rooms for the Tower, Hall of Secrets, Siddur Palace and Chumash Hall lands (ROOMS-ART); the rebbe's questions.
 
+## LESSON-POLISH replay, 2026-12-18 (session_01RHWB45xwiQX6VXxah2THcd)
+All 67 played again with `play-lessons.js` at 1366x768 and 390 after the polish: **every lesson plays to the end and passes at both
+sizes, one gold button, nothing off the screen (the grown-up's line now 17 px, 16 on a phone), 0 page errors.** Separately, a card in
+every land at 390 in its 3D or painted room: the land's lights show above the card (lanterns, globes, jewels, stars, blossoms, banners,
+lamps, keys; the Siddur shelf's spots stay empty until lit).
+- **Fixed:** lesson 1 meets Alef, Beis, then Kometz (it opened with Kometz); I do Hebrew dark ink with a quick join (no half-faded
+  Hebrew); "says", "or", + and the arrow at least AA on the cream; lesson 38's rule line showed לְפָנֶיךָ (Sheva, Segol, ך taught
+  later): that sentence is gone, and check-items now checks every rule line's Hebrew against its lesson.
+- Note: `play-lessons.js` runs with reduced motion, so it plays on the land picture, not in the rooms; the rooms are `play-room.js`'s.
+
 ## Lesson by lesson
 | # | Lesson | Text read | Played (390 / 1366) | What I saw / fixed / waits |
 |---|---|---|---|---|

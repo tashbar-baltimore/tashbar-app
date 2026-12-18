@@ -57,11 +57,10 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Proof: sim-system 5b (23 boys, incl. a fresh reviewer's cases). Next FOR WEEK: a placed boy with a fix in play-week.
 
 ### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
-- Done (44e7c1b+): I do dark ink, 0.2 s join; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights in a band above the card
-  (room.js band()), star dots light; diamonds/count bigger; grown-up line 17/16 px; card words AA; play-lessons serves three.js.
-- Next: replay all 67 at both sizes in the 3D rooms, LESSONS-LOOK.md. Waits on: nothing. REVIEW 02:57 (session_01AAtYyp): right; fixed a course.js comment that swallowed `const t` (unused).
+- Done: I do dark ink, 0.2 s join; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights in a band above the card (room.js
+  band()), star dots light; diamonds/count bigger; grown-up line 17/16 px; card words AA; lesson 38's rule line lost untaught לְפָנֶיךָ
+  (check-items now checks rule lines). All 67 replayed at both sizes: pass (LESSONS-LOOK). Next: REVIEW; FEEDBACK when the HoS writes.
 
-- REVIEW 03:37 UTC (session_01RHWB4A): lesson 1 played at 390 and 1366 (44e7c1b, 38cc199): Hebrew full black and biggest, Alef before Kometz, lights above the card on a phone, grown-up line readable: right. play-lessons' 'model' picture is taken before the parts join (1.5 s), so LESSONS-LOOK shows the Kometz apart; not a bug.
 ### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, DONE 2026-12-18 02:50 UTC)
 - Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
   picture is now `abp-nek-kometz-alef` (Mem changed to Alef, `tools/nek-alef.py`); washed-out letters keep dagesh / Shin-Sin dot.
