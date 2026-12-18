@@ -88,7 +88,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
   ok(!/Today: /.test(D.card) || !done, `${tag}: the evening card never calls tomorrow's plan "Today"`);
   story.push(`- **Day ${day}:**${D.placed?` checkup (${D.asked} cards): "${D.placed}"`:''} courtyard: "${D.guide}" · door: "${D.door}" · plan: "${D.line}"${D.warm.length?` · warm-up (${D.warm.length}): ${D.warm.join(' · ')}`:''}`,
    `  - played "${D.banner}": ${[...new Set(D.seen)].length} things read${D.nos.length?`, Not yet on ${D.nos.join(' ')}`:''}; end: "${(D.end||'did not end').slice(0,140)}"${D.chest?' (a treasure chest)':''}`,
-   `  - grown-up at the end: "${D.praise||''}"`, `  - card: "${D.card.slice(0,400)}"`);
+   `  - grown-up at the end: "${D.praise||''}"`, `  - card: "${D.card.slice(0,400)}"${(D.card.match(/Worth checking[^.]*\./)||[''])[0] ? ' ... ' + D.card.match(/Worth checking[^.]*\./)[0] : ''}`);
   console.log(`     ${tag}: ${D.guide.slice(0,70)} | ${D.banner} -> ${(D.end||'').slice(0,60)} | now ${C.SEQ[D.after.at].t}${D.after.next!==D.after.at?' (next: '+D.after.next+')':''}`);
   if(process.env.DEBUG) console.log(JSON.stringify(D.after), await p.evaluate(()=>{ const S=window.__kriah.K.S, Y=S.sys; return JSON.stringify({miss:(Y.miss||[]).slice(-6), reps:Y.reps, signs:Y.signs, k:Y.r['N:kometz'], v:Y.r['L:ב'], b:Y.r['L:בּ']}); })); B.days=(B.days||[]).concat([D]); await p.close(); }
  // the week as a whole: what a rebbe would expect of each boy
