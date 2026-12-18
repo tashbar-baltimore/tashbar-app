@@ -299,3 +299,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-18 2G The Builders' Yard: U1 (volume) crate fills layer by layer with his answer; short or too many is seen in the crate. Review row YARD-CRATE.
 - 2026-12-18 13:50 UTC: Level 8 math adds three lessons: equations with brackets and x on both sides (solve9, the bakery), two equations together (sys9, the bike shops), and powers with scientific notation (exp9, the moon at Kiddush Levana). Passed review (MATH-L8-B).
 - Next in Level 8: lines that bend (nonlin9), square roots (root9) and real numbers (real9).
+- 2026-12-18 2G2 (session_01T4M7XmBPAWixA958vhZtTx): The Sky Bridges chapter c10 "The Star Bridge": 6 levels for Level 8 math (fn9, slope9, line9, solve9, sys9, exp9), so those lessons end in a real game; map chapter names on two rows. Review SKY-L8 asked.
+- 2026-12-18 3G2 (session_01T4M7XmBPAWixA958vhZtTx): The Case Files: wrong '!' tiles that could be a real mark are now '?' (two greetings had two right answers); a miss never shows a streak name; the camera swoops in on Super sleuth. CASE-LL-A-FIX asked.

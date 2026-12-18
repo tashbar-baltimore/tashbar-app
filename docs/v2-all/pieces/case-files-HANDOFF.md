@@ -107,3 +107,10 @@
 - **06:42 UTC: play look done.** G213 G232 G233 G331 G440 G505 G635 played to the end card at 1366 and 390, each with 2 misses: 0 errors
   (a scratch Playwright script answering from the bank's keys). Zoom: 9 quick answers at both sizes, tricks never repeat.
 - **NEXT (exact), unchanged:** CASE-LL-A and CASE-ZOOM notes when they come back. Waits on: a reviewer for each. Meanwhile review others' batches.
+
+### 2026-12-18 14:19 UTC (session_01T4M7XmBPAWixA958vhZtTx took 3G2 over; quiet since 06:36)
+- Nothing half done. Taking the next step: CASE-LL-A notes (G440 Shimon!/Katz! two-right; G436 No!/Shmuli!/Well!; G439 Sun.; G505 Please,; G508 short first clause) and CASE-ZOOM notes (streak pop over the next miss; tiny tricks). I reviewed CASE-LL-A and CASE-ZOOM, so their re-review goes to someone else.
+- DONE (2026-12-18 14:25 UTC): CASE-LL-A notes. Wrong "!" tiles that can be a real mark became "?": G440 Shimon?/Katz? (Dear Shimon! is right in a friendly letter), and the same two-right in an older level (Dear Chaim!, Dear Reb Tzvi! at bank.js 729/732); G436 No?/Shmuli?/Well?, and Yes?/Ari?/Avi? (375-379, 563, 878). G439 "Wed. and Sun. are quiet days at the press." (no small word after Sun. that reads like a new sentence). G505 "Thank you, Dovid, for the pen." / "Come here, Dovid, and sit." (no "Please," comma to confuse). G508 "The heavy rain stopped at last, and ...". case.js bank: 0 fails, 1016 documents.
+- DONE: CASE-ZOOM notes. A miss clears every .cf-trick and cancels a pending streak name (popT); the camera swoops in on "Super sleuth!" (world.js aim(), only while the big trick runs). Played G314 at 1366 and 390: Spin, Hop, Wiggle, Super sleuth at the 4th quick right; 0 trick names on screen right after a miss; 0 errors.
+- Re-review asked: CASE-LL-A-FIX (not 3G: I reviewed CASE-LL-A and CASE-ZOOM and fixed them).
+- EXACT NEXT STEP for 3G2: when CASE-LL-A-FIX comes back, fix its notes; then GDIR's lowest ingredients (case-files-great.md: story first, the miss in the street).

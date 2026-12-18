@@ -24,9 +24,14 @@ Finish line: every check passes, the Yard's open items are done, a fresh reviewe
   - MISTAKES 115-117 added (the reviewer's three new kinds).
 - Checks after the fixes: play test pv1-pv4 0 FAIL at 1366 and 390 (pv2's Done now has 6 slips: test entry product 6); `node docs/v2-all/program/mistakes.js g2-math/pvN`: 0 found on all four.
 
+- Re-review (same independent reviewer, `docs/v2-gallery/reviews/g2-math-j2-fresh-2.json`): **all four lessons 4 or 5 on every point, no wrong answers.** Its small text notes applied (pv1 teach5 capitals; pv2 squeeze why names each digit's worth and 'No ones: write 0'; pv3 eq() leaves out 0 parts; pv4 Done 'I can find 10 more or less. And 100!'); REVIEWS.json versions confirmed after.
+- Left at 4 (needs art, not code): pictures (a van leaving for pv1, Zeidy writing a slip pv2, loading the van pv3, Zeidy on the phone pv4) and appeal (the van drives off / fills / a ring per call). These wait on a picture order to the HoS's image account (draft it in docs/art-orders/, catalog first).
+
 ## EXACT NEXT STEP
-1. Re-review of pv1-pv4 by the fresh reviewer (the lessons changed, so REVIEWS.json versions must be new): every score 4+, then `MATH_ONLY=pv1,pv2,pv3,pv4 node v2/tests/math-status.js` must show PREVIEW READY.
-2. Yard B1-B4, E1-E3, C1-C2, J1-J4 (pv1-pv4's game half): the Yard's owner (seat 2G, pushing today) keeps the code; J2 asks a fresh G0-G8 review of those 13 levels. The look (G0, G5) waits on paintings GAME-E5-4 (not in the Art Inbox at 13:50 UTC).
+- DONE (2026-12-18 16:30 UTC): `MATH_ONLY=pv1,pv2,pv3,pv4 node v2/tests/math-status.js` shows **PREVIEW READY** for all four (0 FAIL, review ok: every score 4 or 5, no wrong answers, every How to do it line shows the answer).
+1. The Yard half: a fresh G0-G8 review (GREAT-GAMES ingredients) of the 13 levels B1-B4, E1-E3, C1-C2, J1-J4 by a reviewer who never built in the Yard; its points go to the Yard's owner (seat 2G) as a row in LANES, or J2 fixes them if 2G is quiet 2+ hours.
+2. Pictures for pv1-pv4 (the only 4s left with appeal): order `docs/art-orders/J2-PV.md` (DRAFT, not sent: needs the image account's address). When they come: into the lessons, then the van drive-off / ring moments (appeal).
+3. Then STATUS: "J2 ready for the HoS to look at: <review link>" (look link: PR #1479 after the v2-all-look refresh).
 
 ## Decided
 - The Yard code stays with its active owner (2G); J2 does not edit it while 2G pushes, only reviews and lists what is left for these 13 levels.

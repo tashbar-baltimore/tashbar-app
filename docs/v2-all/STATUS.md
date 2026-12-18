@@ -69,4 +69,4 @@ Nothing from 2.0 goes live for now. This one spot is the board where the HoS see
 ## E. Jobs J1-J11 (claimed by lock branches `claude/claim-next-J<n>`)
 | Job | Who | State | Next step |
 |---|---|---|---|
-| J2 | session_011PPoh7dQTVdUjpbgqAYbC3 | MOVING (2026-12-18 14:20 UTC): pv1-pv4 review notes fixed (pv4 "What happened?" on the mat, pv2 mixed review has a Lesson 1 trade, pv1 teach line); Who's right? and picks move each time (shufPicks); play test 0 FAIL. Handoff `docs/v2-all/pieces/J2-HANDOFF.md` | fresh review of pv1-pv4 + Yard B/E/C/J (all 4s and 5s); Yard look waits on GAME-E5-4 paintings |
+| J2 | session_011PPoh7dQTVdUjpbgqAYbC3 | MOVING (2026-12-18 16:30 UTC): **g2-math pv1-pv4 PREVIEW READY** (math-status: 0 FAIL; fresh review all 4s and 5s, no wrong answers; `reviews/g2-math-j2-fresh-2.json`). Handoff `docs/v2-all/pieces/J2-HANDOFF.md` | fresh review of the Yard's 13 pv levels; pictures order `docs/art-orders/J2-PV.md` (not sent) |

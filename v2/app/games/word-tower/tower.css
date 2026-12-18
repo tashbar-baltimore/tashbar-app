@@ -92,7 +92,8 @@ button{font-family:inherit}
 @keyframes wt-pop{from{transform:scale(.6);opacity:0}}
 
 /* the message card */
-.wt-card{position:absolute;z-index:4;top:140px;left:calc(3vw + 75vh + 2vw);right:2vw;max-width:760px;max-height:calc(100% - 270px);overflow:auto;background:rgba(8,18,38,.66);backdrop-filter:blur(4px);border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.wt-right{position:absolute;z-index:4;top:112px;bottom:14px;left:calc(3vw + 75vh + 2vw);right:2vw;max-width:760px;display:flex;flex-direction:column;gap:12px}
+.wt-card{position:relative;flex:0 1 auto;min-height:0;overflow:auto;background:rgba(8,18,38,.66);backdrop-filter:blur(4px);border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
 .wt-card.wt-in{animation:wt-in .35s ease-out}
 @keyframes wt-in{from{opacity:0;transform:translateY(14px)}}
 .wt-msg{background:#fbf3dc;color:#2a1e08;border-radius:14px;padding:12px 16px 14px;box-shadow:0 6px 0 #c9b582,0 10px 24px rgba(0,0,0,.4);position:relative}
@@ -131,7 +132,7 @@ button{font-family:inherit}
   .wt-msg p{font-size:21px}.wt-ask{margin:10px 0 4px}.wt-ask h2{font-size:20px}.wt-lantern{font-size:18px;padding:9px 12px}
   .wt-title h1,.wt-map h1,.wt-end h1{font-size:32px}
 }
-@media (prefers-reduced-motion:reduce){.wt-fog i,.wt-rain,.wt-rain::after,.wt-beam,.wt-glass,.wt-paint,.wt-lamp,.wt-title,.wt-map,.wt-end,.wt-storm{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.wt-fog i,.wt-rain,.wt-rain::after,.wt-beam,.wt-glass,.wt-paint,.wt-lamp,.wt-swell,.wt-chart::before,.wt-track::after,.wt-mark,.wt-title,.wt-map,.wt-end,.wt-storm{animation:none !important}}
 .gk-still .wt-fog i,.gk-still .wt-rain,.gk-still .wt-rain::after,.gk-still .wt-beam,.gk-still .wt-glass,.gk-still .wt-lamp{animation:none !important}
 
 /* GAME6-1 re-score (REV4): the three lanterns hang on the tower's gallery in the painting; each has the colour of its words in the card */
@@ -148,6 +149,14 @@ button{font-family:inherit}
 @keyframes wt-flare{30%{transform:scale(1.6)}}
 /* the sea chart: where the boat is tonight, from far out past the rocks to the dock */
 .wt-chart{display:flex;align-items:center;gap:8px;margin:8px 4px 12px;font-size:14px;color:#dce8ff;text-shadow:0 1px 2px #000}
+@keyframes wt-sea{to{transform:translateX(60px)}}
+@keyframes wt-foam{to{background-position:38px 0}}
+/* the sea in the painting moves: two sheets of swell sliding past each other on the lower part */
+.wt-swell{position:absolute;left:0;right:0;top:64%;bottom:0;pointer-events:none;mix-blend-mode:screen;opacity:.55;
+  background:repeating-linear-gradient(176deg,transparent 0 22px,rgba(200,225,255,.16) 22px 26px,transparent 26px 50px);
+  -webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%);animation:wt-swell 4s ease-in-out infinite}
+.wt-swell.b{opacity:.35;animation-duration:5.6s;animation-direction:reverse;background-size:100% 70px}
+@keyframes wt-swell{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,8px)}}
 .wt-chart b{flex:none;font-weight:800}
 .wt-track{position:relative;flex:1;height:10px;border-radius:6px;background:linear-gradient(90deg,#24456e,#2f5f8e 62%,#5b4a3a 62.5%,#6d5638)}
 .wt-track em{position:absolute;left:62.5%;right:0;top:11px;text-align:center;font-style:normal;font-size:12px;color:#ffcf8a}
@@ -161,5 +170,19 @@ button{font-family:inherit}
   .wt-orb{width:38px;height:38px;margin-left:-19px;margin-right:-19px}
   .wt-orb span{display:none}
   .wt-tag{display:none}
-  .wt-chart{font-size:12px}
+  .wt-chart{font-size:12px;position:absolute;top:58px;left:12px;right:12px;margin:0;z-index:4}
+  .wt-right{display:contents}
+  .wt-card{position:absolute}
+}
+/* 1366 (3L4 re-score): the sea chart fills the lower right, big: the sea moves, the boat rides it from far out past the rocks to the dock */
+@media (min-width:761px){
+  .wt-chart{position:relative;flex:1 0 104px;margin:0;padding:0 18px;gap:14px;font-size:17px;border-radius:20px;overflow:hidden;
+    background:linear-gradient(180deg,#0d2546,#123a66 55%,#0b2a4c);box-shadow:inset 0 0 30px rgba(0,0,0,.5),0 10px 34px rgba(0,0,0,.45)}
+  .wt-chart::before{content:"";position:absolute;inset:0 -60px;background:repeating-linear-gradient(170deg,transparent 0 18px,rgba(170,210,255,.10) 18px 21px,transparent 21px 40px);animation:wt-sea 3.2s linear infinite}
+  .wt-chart b{position:relative;z-index:1}
+  .wt-track{height:44px;border-radius:22px;background:linear-gradient(90deg,rgba(40,90,150,.55),rgba(60,120,180,.55) 62%,rgba(120,90,60,.7) 62.5%,rgba(150,110,70,.75));box-shadow:inset 0 0 12px rgba(0,0,0,.5)}
+  .wt-track::after{content:"";position:absolute;left:62.5%;right:0;top:0;bottom:0;border-radius:0 22px 22px 0;background:radial-gradient(circle at 20% 40%,rgba(255,255,255,.55) 0 2px,transparent 3px),radial-gradient(circle at 60% 70%,rgba(255,255,255,.5) 0 2px,transparent 3px),radial-gradient(circle at 85% 30%,rgba(255,255,255,.45) 0 2px,transparent 3px);background-size:38px 44px;animation:wt-foam 1.6s linear infinite}
+  .wt-track em{top:48px;font-size:15px}
+  .wt-mark{width:66px;height:66px;margin:-33px 0 0 -33px;left:calc(33px + var(--night,0) * (100% - 66px));border-width:3px;z-index:2;animation:wt-bob 2.4s ease-in-out infinite}
+  .wt-mark::after{content:"";position:absolute;right:62px;top:28px;width:80px;height:10px;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45));filter:blur(2px)}
 }

@@ -13,7 +13,7 @@
     stretch: function (n) { return { kind: 'stretch', n: n, short: 'Stretch ' + n }; },
     squeeze: function (n, mix) { var p = parts(n); if (mix) { var q = shuffle(p); if (q.join() === p.join()) q.reverse(); p = q; }
       return { kind: 'squeeze', n: n, say: mix ? 'Mixed up! Squeeze it into one number.' : 'Squeeze it into one number.', show: expr(p), short: p.join(' + '),
-        why: p.map(function (x) { var i = x >= 100 ? 0 : x >= 10 ? 1 : 2; return x + ' goes in the ' + PV.PLACE[i] + '.'; }).join(' ') + (H(n)[1] ? '' : ' No tens: write 0.') + ' It is <b>' + n + '</b>.' }; },
+        why: p.map(function (x) { var i = x >= 100 ? 0 : x >= 10 ? 1 : 2, d = x / [100, 10, 1][i]; return x + ' is ' + PV.pl(d, i) + '.'; }).join(' ') + (H(n)[1] ? '' : ' No tens: write 0.') + (H(n)[2] ? '' : ' No ones: write 0.') + ' It is <b>' + n + '</b>.' }; },
     worth: function (n) { var a = H(n), i = R(0, 2), w = a[i] * [100, 10, 1][i];
       if (!a[i] || a.indexOf(a[i]) !== a.lastIndexOf(a[i])) { n = 100 * R(1, 3) + 10 * R(4, 6) + R(7, 9); a = H(n); w = a[i] * [100, 10, 1][i]; }
       return { kind: 'digits', num: n, right: i, say: 'Tap the digit worth <em>' + w + '</em>.', short: 'In ' + n + ', the digit worth ' + w, n: a[i],

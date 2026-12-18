@@ -73,7 +73,7 @@
     ] },
     { id: 'R4-2', skill: 'RDG.L04.02', lesson: 'reading/r4-2', name: 'Why did he do it?', items: [
       ['pick', 'The young man thought, “If he knows the money is from me, he will feel bad.” So he said he had no money.', 'Why did he say he had no money?', ['So the man would not feel ashamed.', 'He wanted to keep all his money.', 'He did not like the man at all.'], 'He did not want to <b>embarrass</b> him.'],
-      ['line', 'The kind man lost all his money. He went to the young man for help. He felt ashamed to ask.', 'Why did he speak in a quiet voice? Tap the reason.', 'He felt ashamed to ask.', 'A quiet voice: <b>he felt ashamed to ask</b>.'],
+      ['line', 'The kind man lost all his money. He went to the young man for help. He felt ashamed to ask.', 'Why was it hard for him to ask? Tap the reason.', 'He felt ashamed to ask.', 'It was hard: <b>he felt ashamed to ask</b>.'],
       ['pick', 'A servant put on torn clothes. He sold the man a diamond for only one dinar.', 'Why did the servant wear torn clothes?', ['So he would look like a poor man.', 'Because his own clothes were old.', 'Because it was cold outside.'], 'Torn clothes: he was <b>disguised as a poor man</b>.'],
       ['pick', 'A second servant was dressed as a rich merchant. He paid one thousand dinar for the diamond!', 'Why did he pay so much?', ['To make the man rich again.', 'He really wanted a diamond.', 'He lost a bet with a friend.'], 'The young man sent him: the man was <b>rich again</b>.'],
       ['word', 'A kind, rich man took the orphan home. He gave him food, clothes and a bed.', 'Tap the word that shows his good heart.', ['kind'], 'A <b>kind</b> man: that is why he helped.'],
@@ -107,7 +107,7 @@
       ['line', 'Mr. Levy gasps. He looked everywhere for the wallet. The money is for his rent.', 'Why does the wallet matter so much? Tap the reason.', 'The money is for his rent.', 'The reason: <b>the money is for his rent</b>.'],
       ['pick', '“No, thank you,” Avrumi answers. “Returning it is a mitzvah.”', 'Why does Avrumi say no to the ten dollars?', ['He gave it back for the mitzvah.', 'Ten dollars is too little.', 'He does not like Mr. Levy.'], 'He says <b>returning it is a mitzvah</b>.'],
       ['pick', 'Moshe says, “Next time I find something, I will give it back too.”', 'What did Moshe learn?', ['To give back what he finds.', 'To look for wallets in the park.', 'To buy ice cream for a year.'], 'He will <b>give it back too</b>.'],
-      ['word', 'Inside the wallet are dollars and a card. The card says Mr. Levy, 12 Glen Avenue.', 'Tap a word of the street name.', ['Glen', 'Avenue'], 'The street: <b>Glen Avenue</b>.'],
+      ['line', 'Avrumi rings the bell. He hands back the wallet. He did not take one dollar.', 'Which sentence shows he was honest? Tap it.', 'He did not take one dollar.', 'Honest: <b>he did not take one dollar</b>.'],
       ['pick', '', 'What is the message of the story?', ['Return what is lost.', 'Keep what you find.', 'Never walk home.'], 'The message: <b>return what is lost</b>.'],
       ['pick', '', 'Which reason from the story shows the message?', ['Avrumi says it is a mitzvah to return it.', 'Moshe sees a bench in the park.', 'The park is near their home.'], 'The reason: <b>returning it is a mitzvah</b>.']
     ] },
@@ -118,7 +118,7 @@
       ['pick', 'In the hive, the bee passes the nectar to a house bee, mouth to mouth.', 'What comes right after the bee flies back?', ['It passes the nectar to a house bee.', 'It sips nectar from a flower.', 'It caps the cells with wax.'], 'In the hive: <b>it passes the nectar</b>.'],
       ['word', 'Last, they close each cell with a wax cap. The honey stays good all winter.', 'Tap the word that shows this is the end.', ['Last'], '<b>Last</b> tells the end.'],
       ['pick', '', 'Which step comes last?', ['The bees close each cell with wax.', 'The bee flies to a flower.', 'The house bees fan the cells.'], 'Last: <b>a wax cap</b> on each cell.'],
-      ['word', 'They fan the cells. The water dries up, and the nectar gets thick. Now it is honey!', 'Tap a word that tells how the nectar changes.', ['thick', 'honey'], 'It gets <b>thick</b>: now it is <b>honey</b>.'],
+      ['word', 'They fan the cells. The water dries up, and the nectar gets thick. Now it is honey!', 'Tap a word that tells what the nectar becomes.', ['thick', 'honey'], 'It gets <b>thick</b>: now it is <b>honey</b>.'],
       ['pick', '', 'Why do words like first and next help?', ['They show the steps in order.', 'They make the page longer.', 'They name the bees.'], 'They show <b>the order</b>.']
     ] },
     { id: 'R4-7', skill: 'RDG.L04.07', lesson: 'reading/r4-7', name: 'Read a biography card', items: [
