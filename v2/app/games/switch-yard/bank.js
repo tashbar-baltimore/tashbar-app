@@ -1765,7 +1765,7 @@ var SW_NEW = {
     ["The rain stopped, and the boys went out.", "Compound", "Both parts can stand alone, joined with and. Compound."],
     ["The room was dark, but Avi found the lamp.", "Compound", "Both parts can stand alone, joined with but. Compound."],
     ["The bell rang, and the dog barked.", "Compound", "Both parts can stand alone, joined with and. Compound."],
-    ["Eli can read, or Dov can draw.", "Compound", "Both parts can stand alone, joined with or. Compound."],
+    ["We can walk, or we can take the bus.", "Compound", "Both parts can stand alone, joined with or. Compound."],
     ["The game ended, and the boys cheered.", "Compound", "Both parts can stand alone, joined with and. Compound."],
     ["Zeidy fed the goats, and the sun set.", "Compound", "Both parts can stand alone, joined with and. Compound."],
     ["The team played hard, but the score stayed close.", "Compound", "Both parts can stand alone, joined with but. Compound."]
@@ -2244,7 +2244,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     return w + ' ' + RULE[a] + '.';
   }
   /* what the car asks (1.0's TAG + the 2.0 kinds) */
-  var ASK = { jv3: 'Is it joined right?', ppt: 'A person, a place or a thing?', pos2: 'Noun or action word?', num: 'One or many?', pos3: 'Noun, action word or describing word?', time: 'When does it happen?',
+  var ASK = { jv3: 'Which one is it?', ppt: 'A person, a place or a thing?', pos2: 'Noun or action word?', num: 'One or many?', pos3: 'Noun, action word or describing word?', time: 'When does it happen?',
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
