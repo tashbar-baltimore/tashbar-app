@@ -46,7 +46,7 @@ GRU({
   we: [
     P(WHN, S('<b>Shmuli called hello ___ Shaul looked up.</b>'), BWI, 1, 'It tells the time: <b>when</b>.', { hint: 'Which word tells the time?' }),
     T('If the ball goes over again, Shaul will throw the ball back.', ['If'], TW('maybe'), '<b>If</b> tells maybe.', { hint: 'Which word means it might happen?' }),
-    W('What does the part tell? Who\'s right?', S('Dov looked sheepish because the ball was gone.'), ['Dovid', 'When. It tells the time.'], ['Shmuli', 'Why. Because tells why.'], 1, '<b>Because</b> tells why.', { c: ['Avi', 'Maybe. It might happen.'], hint: 'Look at the starting word.', pay: 'Shmuli is right!' }),
+    W('What does the part tell? Who\'s right?', S('Dov looked sad because the ball was gone.'), ['Dovid', 'When. It tells the time.'], ['Shmuli', 'Why. Because tells why.'], 1, '<b>Because</b> tells why.', { c: ['Avi', 'Maybe. It might happen.'], hint: 'Look at the starting word.', pay: 'Shmuli is right!' }),
     So(TELL, ['Tells why', 'Tells when', 'Tells maybe'], [['Dov yawned because the game was long.', 0], ['Shaul smiled when Shmuli waved.', 1], ['If the ball flies over, Shaul will find it.', 2]], 'Because: why. When: the time. If: maybe.', { hint: 'Look at the starting word.' })
   ],
   levels: ['Level 1: what does it tell?', 'Level 2: pick the word', 'Level 3: build them'],

@@ -84,3 +84,6 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
 
 ## 2026-12-18 14:31 UTC (session_01T4M7XmBPAWixA958vhZtTx took RD over; quiet since 07:35)
 - Doing RD-L4-B's notes (reviews/rd-l4-b-rev.json) only. Levels 1-2 (the next step above) stay open.
+- DONE (14:33 UTC): RD-L4-B notes. r4-6: L1 decoy "He eats the cereal." (was "He washes the bowl.", which can also come before); mixed decoy "told" (was "shouted"); two check items are new now (no step words: what happens second; First/Next/Last with the cup), not copies of practice. r4-7: hook "A great tzaddik whose family had a little store."; big sort bins "true" / "not true" (true facts not on the card were in "on his card"); three check items new (which card line tells where he died; which one is a biography; who came to his yeshiva). r4-8: check key-or-detail item now "They gave it all to the Gold family." (a line the best summary keeps; "Neighbors came" was left out of it); the cocoa why shows CH[3] and CH[4].
+- Checks: tworight 0; G2ONLY r4-6,7,8 Done at 1366 and 390 with misses, 0 FAIL; gr-check right longest 15%, 26%, 22%; audit 488 of 512 meet every rule.
+- RD-L4-B passed before these notes, so no re-review is asked. Next for RD (open): Levels 1-2 from the plans, as written above.

@@ -64,7 +64,7 @@ GRU({
   L1: [
     P('What happens first?', 'Last, Dov ate the toast. First, he put bread in the toaster. Then he spread jam.', ['He put bread in the toaster.', 'He ate the toast.', 'He spread jam on the toast.'], 0, 'The step word <b>First</b>: he put bread in.'),
     P('What comes right after the seed?', 'Eli plants a seed. A small sprout comes up. It grows into a tree.', ['a small sprout', 'a tall tree', 'a big red apple'], 0, 'Sentence order: seed, then <b>a small sprout</b>.'),
-    P('What must come before this?', 'Chaim pours the milk into his cereal.', ['He opens the milk.', 'He washes the bowl.', 'He goes to school.'], 0, 'To pour it, first <b>he opens the milk</b>.'),
+    P('What must come before this?', 'Chaim pours the milk into his cereal.', ['He opens the milk.', 'He eats the cereal.', 'He goes to school.'], 0, 'To pour it, first <b>he opens the milk</b>.'),
     P('Which word is a step word?', '', ['next', 'sweet', 'bee'], 0, '<b>Next</b> shows the order.'),
     P('No step words. What shows the order?', '', ['the order of the sentences', 'the longest word', 'the title at the top of it'], 0, '<b>The order of the sentences</b> shows it.'),
     P('What happens last?', 'First, Avrumi washed his hands. Next, he made a bracha. Last, he ate the apple.', ['He ate the apple.', 'He washed his hands.', 'He made a bracha.'], 0, '<b>Last</b>, he ate the apple.'),
@@ -105,7 +105,7 @@ GRU({
     P('What is the message?', 'Dov did not give up. He tried again and again. At last he could ride his bike.', ['Do not give up.', 'Bikes are fun to ride.', 'Ride fast.'], 0, 'He tried again: <b>do not give up</b>.'),
     P('How does Shmuli feel?', 'Shmuli got a new sefer. He hugs it and smiles.', ['happy', 'tired', 'cold'], 0, 'He hugs it and smiles: <b>happy</b>.'),
     P('What does “lend a hand” mean?', 'The bags are heavy. Can you lend a hand?', ['help', 'give your hand away', 'wave'], 0, 'Heavy bags: <b>help</b>.'),
-    P(WF, '<b>“Can I come?” Eli ___.</b>', ['asked', 'answered', 'shouted'], 0, 'A question mark: <b>asked</b>.')
+    P(WF, '<b>“Can I come?” Eli ___.</b>', ['asked', 'answered', 'told'], 0, 'A question mark: <b>asked</b>.')
   ],
   check: [
     P('What does the bee sip?', CH[0], ['nectar', 'honey', 'water'], 0, 'It sips <b>the sweet nectar</b>.'),
@@ -118,8 +118,8 @@ GRU({
     P(WF, '<b>He is ___ the fan.</b>', ['using', 'useing', 'ussing'], 0, 'Drop the e: <b>using</b>.'),
     B('The bee is sipping nectar.', 'Fix it. Build it.', 'Double the p: <b>sipping</b>.', ['siping'], { show: fixit('The bee is siping nectar.') }),
     P('What does the wax cap do?', CH[5], ['keeps the honey good', 'makes the honey sweet', 'calls the bees'], 0, '<b>The honey stays good all winter.</b>'),
-    P('No step words. What shows the order?', '', ['the order of the sentences', 'the last word', 'the picture next to it'], 0, '<b>The order of the sentences.</b>'),
-    P('Who made the bee able to do this?', CH[6], ['Hashem', 'the flower', 'the house bee'], 0, '<b>Hashem made it able to.</b>')
+    P('No step words. What happens second?', 'Moshe ties his shoes. He opens the door. He walks to shul.', ['He opens the door.', 'He ties his shoes.', 'He walks to shul.'], 0, 'Sentence order: shoes, then <b>he opens the door</b>.'),
+    P('What happens first?', 'Next, Eli dries the cup. First, he washes it. Last, he puts it away.', ['He washes the cup.', 'He dries the cup.', 'He puts it away.'], 0, 'The step word <b>First</b>: he washes it.')
   ],
   done: { say: 'I can tell the steps in order!', pic: '/pics/wpara3-honeycomb-dipper.webp', alt: 'A wooden honey dipper on pieces of honeycomb',
     made: 'The honey steps card', home: 'At home, tell how you make a sandwich. First, then, last.' }

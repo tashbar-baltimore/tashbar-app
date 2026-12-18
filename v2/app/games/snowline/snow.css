@@ -73,6 +73,7 @@ body.st{background:#cfe0f2;overflow:hidden;height:100vh}
   .sl-mappage{flex-direction:column;overflow:auto;max-height:100vh;padding:8px 0}.sl-mapcol{flex:none}.sl-map{max-height:none}
   .sl-qt h2{font-size:23px}.sl-face{display:none}.sl-how{font-size:14px;padding:8px}.sl-hear{width:64px;height:64px}
   .sl-why{font-size:19px}.sl-why h3{font-size:22px}
+  .sl-endcard{padding:14px 16px}.sl-endcard h2{font-size:34px}.sl-res{font-size:19px}.sl-res2{font-size:17px}.sl-chal{font-size:16px}.sl-sledrun{height:70px}.sl-sledrun img{height:64px}   /* J4 review 1: Ski on fits on a phone */
 }
 @media (prefers-reduced-motion:reduce){.sl-hint,.sl-stop.here circle:not(.hit){animation:none}}
 .sl-lab{paint-order:stroke;stroke:#f4f8fd;stroke-width:7px;stroke-linejoin:round}

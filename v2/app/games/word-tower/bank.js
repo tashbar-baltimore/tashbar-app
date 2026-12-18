@@ -107,7 +107,7 @@
       ['line', 'Mr. Levy gasps. He looked everywhere for the wallet. The money is for his rent.', 'Why does the wallet matter so much? Tap the reason.', 'The money is for his rent.', 'The reason: <b>the money is for his rent</b>.'],
       ['pick', '“No, thank you,” Avrumi answers. “Returning it is a mitzvah.”', 'Why does Avrumi say no to the ten dollars?', ['He gave it back for the mitzvah.', 'Ten dollars is too little.', 'He does not like Mr. Levy.'], 'He says <b>returning it is a mitzvah</b>.'],
       ['pick', 'Moshe says, “Next time I find something, I will give it back too.”', 'What did Moshe learn?', ['To give back what he finds.', 'To look for wallets in the park.', 'To buy ice cream for a year.'], 'He will <b>give it back too</b>.'],
-      ['line', 'Avrumi rings the bell. He hands back the wallet. He did not take one dollar.', 'Which sentence shows he was honest? Tap it.', 'He did not take one dollar.', 'Honest: <b>he did not take one dollar</b>.'],
+      ['line', 'Avrumi rings the bell. He hands back the wallet. He did not take one dollar.', 'Which sentence shows he kept none of the money? Tap it.', 'He did not take one dollar.', 'He kept none: <b>he did not take one dollar</b>.'],
       ['pick', '', 'What is the message of the story?', ['Return what is lost.', 'Keep what you find.', 'Never walk home.'], 'The message: <b>return what is lost</b>.'],
       ['pick', '', 'Which reason from the story shows the message?', ['Avrumi says it is a mitzvah to return it.', 'Moshe sees a bench in the park.', 'The park is near their home.'], 'The reason: <b>returning it is a mitzvah</b>.']
     ] },

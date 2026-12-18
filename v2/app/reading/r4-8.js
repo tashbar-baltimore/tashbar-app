@@ -108,7 +108,7 @@ GRU({
     P('What did Yehuda want?', CH[1], ['to raise money for the Golds', 'to buy a new sign', 'to sell toys to all his friends on Glen Avenue'], 0, 'He wanted <b>to raise money for them</b>.'),
     P('What was the problem?', CH[3], ['It rained hard.', 'They had no lemons.', 'Binyamin was sick in bed.'], 0, '<b>But it rained hard.</b>'),
     W(RT, 'What does a summary keep?', ['Dovid', 'The key parts: wanted, but, so, then.'], ['Naftali', 'Every small detail.'], 0, 'Dovid is right: <b>the key parts</b>.', { c: ['Tzvi Hirsch', 'Only the first sentence.'] }),
-    P('What kind of part is this?', '<b>Neighbors came for a warm cup.</b>', ['a key part', 'a small detail', 'the problem'], 0, 'People came and paid: <b>a key part</b>.'),
+    P('What kind of part is this?', '<b>They gave it all to the Gold family.</b>', ['a key part', 'a small detail', 'the problem'], 0, 'How it ended: <b>a key part</b>.'),
     P(WF, '<b>It rained. ___ they made cocoa.</b>', ['So', 'But', 'First'], 0, 'What they did about it: <b>So</b>.'),
     P(BS, 'Shmuli wanted to fly his kite. But there was no wind. So he waited. Then the wind came, and it flew.', ['Shmuli waited for wind, and then his kite flew.', 'Shmuli had a kite.', 'Shmuli\'s kite was red and blue, with a very long tail.'], 0, 'It has the key parts: <b>waited, wind, it flew</b>.'),
     P('What point is missing?', 'Yehuda wanted to help. But it rained. Then he gave the money.', ['So he made hot cocoa.', 'It rained.', 'He wanted to help a family.'], 0, 'What he did is missing: <b>So he made hot cocoa.</b>'),
@@ -116,7 +116,7 @@ GRU({
     B('But it rained.', 'Fix it. Build it.', 'The problem: <b>But</b>.', ['So'], { low: false, show: fixit('So it rained.') }),
     P('What does a summary leave out?', '', ['small details', 'the problem', 'the end'], 0, '<b>Small details.</b>'),
     P('How much money did they raise?', CH[6], ['fifty dollars', 'five dollars', 'one hundred dollars'], 0, '<b>Fifty dollars!</b>'),
-    P('Why did they make cocoa?', CH[3], ['No one wanted cold lemonade.', 'They liked cocoa more.', 'Cocoa costs less money to make.'], 0, '<b>No one wanted cold lemonade.</b>')
+    P('Why did they make cocoa?', CH[3] + ' ' + CH[4], ['No one wanted cold lemonade.', 'They liked cocoa more.', 'Cocoa costs less money to make.'], 0, '<b>No one wanted cold lemonade.</b>')
   ],
   done: { say: 'I can sum up a story!', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda, a boy of the Glen Avenue Crew',
     made: 'The summary card', home: 'At home, sum up a story. Wanted, but, so, then.' }

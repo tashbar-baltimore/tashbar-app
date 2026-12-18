@@ -225,8 +225,8 @@ export async function createWorld(canvas, opt) {
     const c = document.createElement('canvas'); c.width = 768; c.height = 288; const x = c.getContext('2d');
     if (boardImg.complete && boardImg.naturalWidth) {   /* the painted board (SNOW3 item 2): snow on top, the word on its pale face */
       x.drawImage(boardImg, 0, 0, 768, 288);
-      if (state) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = state === 'right' ? 'rgba(255,196,40,.5)' : 'rgba(95,95,105,.5)'; x.fillRect(0, 0, 768, 288); x.globalCompositeOperation = 'source-over'; }
-      let fs = 150; x.font = '800 ' + fs + 'px Andika, "Trebuchet MS", system-ui, sans-serif'; while (x.measureText(word).width > 600 && fs > 56) { fs -= 6; x.font = '800 ' + fs + 'px Andika, "Trebuchet MS", system-ui, sans-serif'; }
+      if (state) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = state === 'right' ? 'rgba(255,196,40,.5)' : state === 'crystal' ? 'rgba(70,175,255,.62)' : 'rgba(95,95,105,.5)'; x.fillRect(0, 0, 768, 288); x.globalCompositeOperation = 'source-over'; }
+      let fs = 185; x.font = '800 ' + fs + 'px Andika, "Trebuchet MS", system-ui, sans-serif'; while (x.measureText(word).width > 640 && fs > 56) { fs -= 6; x.font = '800 ' + fs + 'px Andika, "Trebuchet MS", system-ui, sans-serif'; }
       x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = state === 'dim' ? '#4a443c' : '#2b1d10'; x.fillText(word, 384, 166);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
     }
@@ -249,13 +249,14 @@ export async function createWorld(canvas, opt) {
   const flagGeo = new THREE.PlaneGeometry(0.75, 0.75); flagGeo.translate(0.3, 0, 0);   /* a square cell: the pennant blows to the right */
   let goldPoles = false, lanternsOn = false;
   function lanesFor(n) { return n === 2 ? [-2.6, 2.6] : n === 3 ? [-4.1, 0, 4.1] : [-5.4, -1.8, 1.8, 5.4]; }
+  let crystalNext = false, white = false;   /* J4 review 1, the mid-run twists: crystal boards; a whiteout where the boards come out of the snow late */
   function spawnGates(words) {
     clearGates();
     const xs = lanesFor(words.length), s = Tr + (st.zoom ? 40 : 48), grp = new THREE.Group(); scene.add(grp);
     const gates = words.map((w, i) => {
       const gg = new THREE.Group(); gg.position.x = xs[i];
       const l = new THREE.Mesh(poleGeo, poleMats[i % 2]), r = new THREE.Mesh(poleGeo, poleMats[i % 2]); l.position.x = -BW / 2 + 0.05; r.position.x = BW / 2 - 0.05;
-      const bm = new THREE.MeshBasicMaterial({ map: boardTex(w), transparent: true, fog: false, toneMapped: false });
+      const bm = new THREE.MeshBasicMaterial({ map: boardTex(w, crystalNext ? 'crystal' : undefined), transparent: true, fog: white, toneMapped: false });
       const board = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), bm); board.position.y = 2.95;
       gg.add(l, r, board); grp.add(gg);
       return { w, x: xs[i], g: gg, board, bm };
@@ -278,11 +279,11 @@ export async function createWorld(canvas, opt) {
   /* snow mounds to steer around, between gates (a bump costs speed, never money): one may sit behind the gate he chose */
   const moundGeo = new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), moundMat = new THREE.MeshStandardMaterial({ map: T.snow, color: 0xffffff, roughness: 0.85 });   /* RULES 17: the painted snow */
   const mounds = []; let onBump = null, onJump = null;
-  const bank = new THREE.Mesh(moundGeo, new THREE.MeshStandardMaterial({ map: T.snow, color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.45, roughness: 0.9 })); bank.visible = false; bank.renderOrder = 4; scene.add(bank);   /* the snowbank he tumbles into (painted snow texture) */
+  const bank = new THREE.Mesh(moundGeo, new THREE.MeshStandardMaterial({ map: T.snow, color: 0xffffff, emissive: 0xdfe9f7, emissiveIntensity: 0.12, roughness: 0.95 })); bank.visible = false; bank.renderOrder = 4; scene.add(bank);   /* the snowbank he tumbles into (painted snow texture) */
   function addMound(x, s) { const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(1.25, 0.75, 1.1); scene.add(m); const o = { m, x, s, done: false }; mounds.push(o); return o; }
   function clearMounds() { mounds.splice(0).forEach(o => scene.remove(o.m)); }
   /* a jump ramp (earned by clean gates): a snow wedge rising away from him, a striped pole each side; ride over it and he flies */
-  const rampGeo = new THREE.BoxGeometry(2.4, 0.18, 3.6); rampGeo.translate(0, 0, 0); const rampMat = new THREE.MeshStandardMaterial({ map: tex('/pics/game-tex-planks.webp', 2), color: 0xffffff, emissive: 0x1d4fa8, emissiveIntensity: 0.15, roughness: 0.6 });   /* RULES 17: painted planks; a faint blue glow keeps it seen */   /* a blue kicker he sees from far off (re-review: the ramp was hard to see) */
+  const rampGeo = new THREE.BoxGeometry(2.4, 0.55, 3.6, 4, 2, 6); const rampMat = new THREE.MeshStandardMaterial({ map: T.snow, color: 0xeef5ff, emissive: 0x3f7fd0, emissiveIntensity: 0.12, roughness: 0.8 });   /* J4 review 1: a packed-snow kicker, not a plank slab */   /* RULES 17: painted planks; a faint blue glow keeps it seen */   /* a blue kicker he sees from far off (re-review: the ramp was hard to see) */
   function addRamp(x, s) { const g = new THREE.Group(), w = new THREE.Mesh(rampGeo, rampMat); w.rotation.x = 0.32; w.position.y = 0.45; g.add(w);
     [-1.35, 1.35].forEach((dx, k) => { const p = new THREE.Mesh(poleGeo, poleMats[k]); p.position.x = dx; p.scale.y = 0.9; g.add(p); });
     scene.add(g); const o = { m: g, x, s, done: false, ramp: true }; mounds.push(o); return o; }
@@ -343,7 +344,7 @@ export async function createWorld(canvas, opt) {
     if (st.tumble > 0) { st.tumble = Math.max(0, st.tumble - dt / 2.2); const ph = 1 - st.tumble, side = st.x > 0 ? -1 : 1;
       const tip = ph < 0.25 ? ph / 0.25 : ph < 0.75 ? 1 : 1 - (ph - 0.75) / 0.25, e = tip * tip * (3 - 2 * tip);   /* over, a moment in the bank, back up */
       skier.rotation.z = side * 1.6 * e; skier.position.y -= 0.3 * e; skier.position.x += side * 0.3 * e;
-      const b = Math.min(1, ph / 0.2) * (ph > 0.85 ? 1 - (ph - 0.85) / 0.15 : 1); bank.position.set(st.x + side * 0.75, gy - 0.1, -0.15); bank.scale.set(1.1 * b, 0.45 * b, 0.7 * b); bank.visible = b > 0.02;
+      const b = Math.min(1, ph / 0.2) * (ph > 0.85 ? 1 - (ph - 0.85) / 0.15 : 1); bank.position.set(st.x + side * 0.75, gy - 0.1, -0.15); bank.scale.set(1.1 * b, 0.85 * b, 0.8 * b); bank.visible = b > 0.02;
       if (ph > 0.24 && ph < 0.28 && !st.tumbled) { st.tumbled = true; puff(st.x + side * 0.4, gy + 0.4, 0, 34, 1.8, 0); } if (st.tumble === 0) { st.tumbled = false; bank.visible = false; skier.rotation.z = 0; } }
     else if (st.stumble > 0) { st.stumble = Math.max(0, st.stumble - dt * 0.9); const k = st.stumble; skier.rotation.z = Math.sin(k * 14) * 0.5 * k; skier.position.y -= 0.35 * Math.sin(k * Math.PI); } else if (!(st.air > 0)) skier.rotation.z = 0;
     if (st.trick && !(st.tumble > 0)) { const tr = st.trick; tr.k = Math.min(1, tr.k + dt / tr.dur); const e = tr.k, up = Math.sin(e * Math.PI);
@@ -421,6 +422,8 @@ export async function createWorld(canvas, opt) {
     pause(on) { st.paused = !!on; }, isPaused() { return st.paused; },
     speed(v) { st.want = v; },
     gold(on) { goldPoles = !!on; },
+    crystal(on) { crystalNext = !!on; },
+    whiteout(on) { white = !!on; if (white) { scene.fog.near = 18; scene.fog.far = 64; } else { scene.fog.near = M.night ? 25 : 45; scene.fog.far = M.night ? 170 : 300; } },
     lanterns(on) { lanternsOn = !!on; props.forEach(p => { if (p.kind === 'lan') p.on = !!M.lan || lanternsOn; }); },
     onPass(f) { onPass = f; }, onNear(f) { onNear = f; }, onTrick(f) { onTrick = f; }, zooming() { return !!st.zoom; },
     gatesUp() { return !!(G && G.chosen < 0); },
@@ -440,7 +443,7 @@ export async function createWorld(canvas, opt) {
     /* a mound behind the gate he chose, in its lane: after the gate he steers around it */
     mound(gap) { if (!G || G.chosen < 0) return null; return addMound(G.gates[G.chosen].x, G.s + (gap || 22)); },
     ramp(gap) { if (!G || G.chosen < 0) return null; return addRamp(G.gates[G.chosen].x, G.s + (gap || 20)); },
-    sled(lead) { if (lead == null) sl.lead = null; else { if (sl.lead == null) { const sd = camera.aspect < 0.8 ? 1.7 : 2.7; sl.z = 6; sl.x = st.x > 0.6 ? st.x - sd : st.x + sd; } sl.lead = lead; } },   /* the final-stretch sled: his lead (0-1), or null to hide it */
+    sled(lead) { if (lead == null) sl.lead = null; else { if (sl.lead == null) { const sd = camera.aspect < 0.8 ? 2.3 : 2.7; sl.z = 6; sl.x = st.x > 0.6 ? st.x - sd : st.x + sd; } sl.lead = lead; } },   /* the final-stretch sled: his lead (0-1), or null to hide it */
     onJump(f) { onJump = f; }, inAir() { return st.air > 0; }, clock() { return st.t; },   /* the world's own seconds: stop while paused, slow on a slow screen (the race uses it) */
     /* steer a lane's width left (-1) or right (1); only between gates, never while the gates wait for his choice */
     steer(dir) { if (G && !G.passed) return false; st.tx = Math.max(-5.4, Math.min(5.4, st.tx + dir * 3.2)); return true; },

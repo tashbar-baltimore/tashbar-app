@@ -19,7 +19,7 @@ body.st{margin:0;min-height:100vh;font-family:"Andika","Trebuchet MS",system-ui,
 .st-streak.hot{background:linear-gradient(#ff8a3d,#e0452b);animation:st-pulse 1s infinite}@keyframes st-pulse{50%{transform:scale(1.06)}}
 .st-jar{background:linear-gradient(var(--st-gold),var(--st-gold2));color:#3a2400}
 .st-jar.up{animation:st-jar-up .6s}@keyframes st-jar-up{40%{transform:scale(1.25)}}
-.st-mute{background:rgba(0,0,0,.32);border:0;border-radius:12px;font-size:20px;padding:7px 9px;cursor:pointer}
+.st-mute{background:rgba(0,0,0,.32);border:0;border-radius:12px;font-size:20px;padding:7px 9px;cursor:pointer;min-width:44px;min-height:44px}
 .st-prog{max-width:1180px;margin:8px auto 0;padding:0 12px;display:flex;gap:10px;align-items:center;color:#fde9c4;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .st-prog div{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden}.st-prog i{display:block;height:100%;background:var(--st-gold);transition:width .4s}
 main.st-card{position:relative;max-width:1180px;margin:10px auto 24px;background:#fffaf0;border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,.45);padding:18px 26px 22px;min-height:560px}

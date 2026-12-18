@@ -1,0 +1,107 @@
+{
+ "id": "YARD-PV-J2",
+ "reviewer": "independent (J2 Yard reviewer, never built in the Yard)",
+ "date": "2026-12-18",
+ "how": "Branch claude/v2-all (v2-all, up to date). Recomputed EVERY item of the 13 levels (16,606 items: B1 1350, B2 333, B3 1944, B4 614, E1 900, E2 2673, E3 891, C1 2172, C2 213, J1 1800, J2 1600, J3 322, J4 1794) from its numbers with my own rule (node, bank.js and help.js loaded as v2/tests/yard.js does) and compared with YARDBANK.judge: key judged right, key+'0' judged wrong, B3 digits distinct, B4 exactly one wagon has the digit, C2 four different loads, every J result 100-999, J4 exactly one digit changes; also counted where the right answer sits. Edge items found and played by the rules of change(): 999, 100, 109, 990, 0 places (E2 missing part 0: Send stays on), J3 across a 9 and a 0 (129+1, 205-10). Ran YARD_ONLY=play:B1,B4,E1,E2,C1,C2,J3,J4 (390x844, one miss each, YARD_SHOT) and YARD_ONLY=taps:B2,E3,J1,J2,B1. Own Playwright script (built v2 to scratch) for order screens and real-button misses at 1366x768 and 390x844: B1, B3, E1, C1, J4 at 1366; J4, B2, E1, J1 at 390. 17 screenshots looked at, scale 1. Game code read, not edited.",
+ "levels": [
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "E1",
+  "E2",
+  "E3",
+  "C1",
+  "C2",
+  "J1",
+  "J2",
+  "J3",
+  "J4"
+ ],
+ "scores": {
+  "1 story": 4,
+  "2 suspense": 4,
+  "3 movement": 4,
+  "4 graphics": 3,
+  "5 feel": 4,
+  "6 mistakes": 4,
+  "7 new": 4,
+  "8 progress": 4,
+  "9 sound": 4,
+  "10 skill": 4,
+  "correctness": 5,
+  "words": 4,
+  "phone": 3
+ },
+ "wrongAnswers": 0,
+ "tests": {
+  "play:B1,B4,E1,E2,C1,C2,J3,J4": "8 ok, 1 FAIL: 'Yard 390x844 J3: the miss line is more than one short line: Trade 10 blocks for a beam. 129 + 1 = 130.' (11 words, the test allows 10)",
+  "taps:B2,E3,J1,J2,B1": "all ok, no page errors",
+  "bank": "ok, 69 levels"
+ },
+ "perLevel": {
+  "B1": {
+   "notes": "All 1350 keys right; 999 builds (slab + at 9 does nothing, no trap); 100 and 109 build. 450 of 1350 orders are spoken only ('Listen!'): the numeral replaces it only when the game is muted, so on a device with no speech voice the order is blank. Miss: extra beam tumbles, ghost +n, one line ('1 beam too many.'); the fallen beam is a thin bar on the ground at 390 but the line names it."
+  },
+  "B2": {
+   "notes": "All 333 right; quiet-0 wording never says '0 tens'. Real-button miss at 390 (tens and ones swapped): 3 beams fall, '+3' ghost for blocks, '3 beams too many, 3 blocks missing.' Clear and seen."
+  },
+  "B3": {
+   "notes": "All 1944 right, digits always different, the three places equally often. The three tiles are always hundreds, tens, ones in that order, the same left-to-right order as the digits, so the bright digit's position matches the tile's position: he can pass by matching first/middle/last without naming the place. Miss lights the right place on the wagon, one line. Good."
+  },
+  "B4": {
+   "notes": "All 614 have exactly one right wagon; the right one is at each of the 3 spots about equally (204/206/204). Decoys use the same digits (160, 106, 610): real place-value thinking. At 390 the three wagons are small (pieces about 5-8 px) but the number signs read."
+  },
+  "E1": {
+   "notes": "All 900 right. He types each pile's worth on a keypad; a blank pile counts as 0 (lenient, no trap). At 390 the keypad covers most of the wagon. Miss: the wrong piles glow and the line is the whole answer ('154 = 100 + 50 + 4.'); what he typed is never shown (the 'You wrote ...' part is dropped whenever a miss line exists), so he cannot compare his slip with the right one. The re-ask is unpaid, so the shown answer does not pay."
+  },
+  "E2": {
+   "notes": "All 2673 right. 162 items have a missing part of 0 (305 = 300 + ? + 5): Send stays on with nothing loaded, judged right; no trap. Miss: extra beam tumbles, one line. Good."
+  },
+  "E3": {
+   "notes": "All 891 right; built with the buttons in taps. Same build screen as B1/B2 (a sum card instead of a number)."
+  },
+  "C1": {
+   "notes": "All 2172 right; left bigger 996, right bigger 996, same 180. Tapping a wagon sends > or < correctly; on equal loads either wagon is wrong. BUT 'The same' is right only 8% of the time, so a guess between the two wagons is paid about 46% first try: a two-choice tap in practice (MISTAKES 0b, 43). Miss: the deciding place glows on both, the bigger relabelled, one line ('810 > 801: 810 is more than 801.'). At 390 the slabs are tiny; the decision rests on the signs."
+  },
+  "C2": {
+   "notes": "All 213 right, four different loads, smallest equally at each spot (52/56/53/52), never shown already in order. Tapping a picked wagon again undoes it and the ones after it (no trap). Miss: wagons roll into line with 1-4 labels, one line. Good."
+  },
+  "J1": {
+   "notes": "All 1800 right, no trades (J1 never crosses). Real-button miss at 390 (took a block off for 527 - 10): '1 beam too many, 1 block missing.' with the extra beam falling, but the wagon sign still says 527 (the start) over his 526 load, so the one number on the wagon disagrees with what is on it."
+  },
+  "J2": {
+   "notes": "All 1600 right, + only up to 899 and - from 200, so the slab button never hits the 9 wall. Built with the buttons in taps."
+  },
+  "J3": {
+   "notes": "All 322 right; every item crosses exactly one place (129+1, 205-10, 190+10, 180-1), never 100-1 or 199+1. Trades play in front of him. The miss line 'Trade 10 blocks for a beam. 129 + 1 = 130.' is 11 words on two lines and FAILS the game's own test (10-word limit, v2/tests/yard.js)."
+  },
+  "J4": {
+   "notes": "All 1794 right; exactly one digit changes in each. The jump is read from what he does with the buttons (+10 by one beam or ten blocks both right: the value is the skill). His sign shows his load as he works. At 390 the two wagons are small and stacked; the panel tally carries it. Real-button miss at 1366 (a beam instead of a block): extra beam falls, '+1' ghost, '1 beam too many, 1 block missing.' Good. (The test's own J4 miss sends '11' straight to send(), so its shot shows an empty wagon and '7 slabs missing, 5 blocks missing'; that is the test's input, not a boy's path.)"
+  }
+ },
+ "traps": "None found. Every item can be made with the controls (999, 0 parts, J across 9/0), Send is never stuck off on a reachable right answer (E2 part 0 included), C2 picks can be undone, How to do it over a miss still moves on.",
+ "mustFix": [
+  "J3 miss line fails the game's own test (11 words, two sentences): in game.js miss(), the jump step line, write the step and the result as one short line, e.g. loadLine = step.replace(/\\.$/, ': ') + want + '.'  ->  'Trade 10 blocks for a beam: 130.' (7 words). Rerun YARD_ONLY=play:J3.",
+  "C1 is paid on a coin-flip (MISTAKES 43): 'The same' is right in 180 of 2,172 orders, so guessing a wagon pays about 46% first try. Make the tap prove the compare: after he taps the bigger wagon, he taps the place that decides on it (slabs, beams or blocks; for '=' no place), and pay only when both are right (the lesson pv3 asks 'Which place decides?')."
+ ],
+ "toFive": {
+  "1 story": "When a level is built, play a 3-second scene at its site (the family of that house carries their things in, Reb Avraham's voice line) instead of the end card's line, so each of the 13 sites pays off on screen.",
+  "2 suspense": "In the last 4 orders of a first-play run show the thing that is coming: the families' cart visible on the road to the gate, moving one step closer with each load, arriving on the 20th; keep it untimed.",
+  "3 movement": "Give the yard workers and the boy idle loops (look at the wagon, point, react to a trade) and wind in the olive trees; measure 60 fps at 390 on a Chromebook-class device and write the number in the HANDOFF.",
+  "4 graphics": "At 390 the wagon fills about a third of the screen and the rest is empty cobbles: frame the camera so the wagon(s) fill the space between the card and the panel, and replace the empty foreground with the painted yard (library art or the GAME-E5-3 order); every multi-wagon view (B4, C1, C2, J4) needs pieces you can count at 390.",
+  "5 feel": "Every + and - press gets a tiny hit-stop and thud on the wagon (not only the crane landing), and a trade (ten blocks into a beam) gets its own bigger moment: the ten blocks fly together into the beam with a sound.",
+  "6 mistakes": "Fix the J3 line (mustFix); on a J1-J3 miss relabel the wagon sign with his number struck through (as J4 and Big Numbers do), so the sign does not say 527 over a 526 load; on an E1 miss show his slip next to the right one ('You wrote 1 + 5 + 4') with the wrong pile marked, instead of only the right answer.",
+  "7 new": "Put one twist inside each 20-order run (for example order 10 is a wagon someone else loaded wrong and he fixes it, or a rush from another site), so no level is the same screen 16 times in a row.",
+  "8 progress": "Not seen in this review beyond the gate-stone bar and stars on the end card: show the site plan after each built level with the new house standing and the next site lit (if it already does, say so in the next review with a picture).",
+  "9 sound": "Recorded voice lines for Reb Avraham's orders and the trade lines (the order is the skill in B1's spoken orders), not only speechSynthesis; a distinct trade sound.",
+  "10 skill": "C1: the two-step tap above. B3: let him answer by tapping the pile on the wagon that matches the bright digit, or show the three place tiles in a new order each order, so a boy cannot pass by matching the digit's position to the tile's position.",
+  "words": "Fix the J3 line; when speech is missing or no voice is available (not only when muted), B1's spoken order shows 'Build 624' instead of a blank 'Listen!'.",
+  "phone": "At 390: zoom the multi-wagon shots so each wagon's pieces can be counted (B4, C1, C2, J4: two rows of wagons at least 170 px wide each); in E1 lift the camera or shrink the keypad so the wagon's piles are not hidden behind the panel."
+ },
+ "newMistakes": [
+  "A third choice that is almost never right does not stop a two-choice guess (YARD-PV-J2: C1 'The same' is right in 180 of 2,172; a guess between the two wagons is paid 46% first try). Check: count how often each choice is right; if one is right under 20% of the time, the item is a two-choice question.",
+  "Choice tiles in the same order as the parts of the item (YARD-PV-J2: B3's tiles are always hundreds, tens, ones, left to right like the digits, so the bright digit's position is the tile's position). Check: cover the words on the tiles; if the right tile can be found by position alone, change the order or answer in the world.",
+  "A sign on his load that keeps the start number after a miss (YARD-PV-J2: J1 527 - 10, his load 526 under a '527' sign). Check: on every miss, every label on his load shows what he sent."
+ ]
+}
