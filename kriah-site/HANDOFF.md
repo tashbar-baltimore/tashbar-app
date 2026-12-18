@@ -195,7 +195,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   cut off 0; a letter/name/person/button covered 0; Hebrew smaller than English on a card 0. Not in run.js until green.
 - BEFORE (a1fc9d9a): 16 of 408 screens fail, all the courtyard before his lesson (shut doors still buttons, both sizes; phone: a door
   half off the edge). NOW (be435c4f, full week 17:00 UTC): 9 of 408: the 1366 courtyard before his lesson, 7 days, 4 shut doors with a
-  lock still buttons (CLEAR-1). Every lesson card, end, gate and the whole phone week pass.
+  lock still buttons (CLEAR-1). Every lesson card, end, gate and the whole phone week pass (1a85ad93, 16:00: phone days 1-6 all pass).
 - Look page (private, for the HoS; before/now of each first-day screen): https://claude.ai/artifact/C4cpoJBzFuhZMQ1jGK8LwT
 - Run: `node kriah-site/tests/play-clear.js` (~60 min); quick: `SIZES=390 LESSONS=1 DEAD=0` (~4 min). Look page: OUT= pictures into
   b4/ af/, then `CLEAR_DIR=... python3 kriah-site/tools/clear-look.py`, publish to artifact 5995d57e-6c71-48ce-a6ea-d64675d1721a.
