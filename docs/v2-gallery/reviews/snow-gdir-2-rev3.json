@@ -1,0 +1,29 @@
+{
+ "id": "SNOW-GDIR-2",
+ "batch": "SNOW-GDIR-2 (Snowline re-score, all 10: movement (pines drop snow, Reb Nosson hops) and ZOOM AND TRICKS)",
+ "reviewer": "independent (built none of Snowline): session_01NmKrTjYpvzhGPYFLkqUd61, seat REV3",
+ "date": "2026-12-18",
+ "kind": "game re-score (GREAT-GAMES, all 10)",
+ "version": "dd6b59349",
+ "how": "Built 2.0 fresh. Played as a boy with a script at 1366x768 and 390x844: 9 right gates in a row, each pressed 0.6 s after the gates came up (68 s at 1366, 46 s at 390, software graphics), then a run of 5 quick gates with a burst of shots at each trick, then one wrong gate with shots at 0.3, 0.7, 1.2 and 2.5 s. 0 page errors. snowline.js (SNOW-SLOPES-2 run): 0 fail, the sled race and music checks included.",
+ "scores": {"story": 4, "suspense": 4, "movement": 4, "graphics": 4, "feel": 4, "mistakes": 4, "new": 4, "progress": 4, "sound": 4, "skill": 4},
+ "why": {
+  "story": "3 painted scenes (Pinewood Hollow snowed in, the sleds cannot find the road, Reb Nosson: ski the right gates) and the title with the sled; no longer a text card.",
+  "suspense": "Snow mounds to steer around ('Snow ahead! Tap left or right'), the slope challenge (6 clean gates), the sled race in the final stretch (checked by snowline.js; not caught in my shots).",
+  "movement": "He carves and leans between gates; a quick right gate tucks him to the gate and he jumps through: Spin, Flip, Twist, never the same twice; 'Big spin!' on the 4th quick gate in a row (seen at 390). Reb Nosson stands by the gates.",
+  "graphics": "Painted pines, mountains, skier and guide; gate signs big and clear up close.",
+  "feel": "Keys 1-3 and big gate targets answer at once; a known word zooms him on, so 9 gates took about a minute.",
+  "mistakes": "The right gate glows gold, he crashes through the wrong one and lies in the snow; one short card: 'You skied bad' crossed out, 'The right gate can', Ski on.",
+  "new": "Tricks that change each gate, mounds, chapters, read and spell levels.",
+  "progress": "Trail bar, slopes on the mountain map, streak, chapter goals, saved place, the money jar (preview).",
+  "sound": "Recorded music and sounds from the shared kit (GKIT) since SNOW-STORY; the carve sound with each trick.",
+  "skill": "Skiing through the gate is the answer, and knowing the word fast is what makes him fly: the reward is for reading it at sight."
+ },
+ "wrong_answers": [],
+ "step_result": "Pass: all 10 at 4 (was 3 3 3 4 3 3 4 4 2 3). Snowline is Done on GREAT-GAMES.",
+ "top3_for_builder": [
+  "Small: at 1366 the gate signs are small when they first rise (bad / cat / can far off); a boy hears the word before he can read them. Rise them a little bigger.",
+  "Small: at 1366 my shots never caught the trick name by him (they did at 390); check it shows long enough on a big screen.",
+  "Nothing else from this step."
+ ]
+}
