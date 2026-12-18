@@ -15,6 +15,8 @@
     avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
   var Bs = function (t) { return B('<span style="font-size:.68em;white-space:nowrap">' + t + '</span>'); };
   var Q = '<span style="color:#e0452b">?</span>';
+  /* a long sum (the big moment's) gets a smaller font so it fits a phone (MATH-L8-A review, REV4) */
+  var Bl = function (t) { return t.length > 14 ? B('<span style="font-size:.5em;white-space:nowrap">' + t + '</span>') : Bs(t); };
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
   var sg = function (v) { return v < 0 ? '−' + (-v) : String(v); };
   var pt = function (x, y) { return '(' + sg(x) + ', ' + sg(y) + ')'; };
@@ -122,7 +124,7 @@
     if (!bst) { PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Step ' + (bi + 1) + ': which one finds it?', show: story, opts: [o[2]].concat(o[3]), right: 0, n: o[2], short: 'slope ' + (bi + 1),
       why: 'Change in y ÷ change in x: <b>' + o[2] + '</b>.' }),
       'learn', function (ok) { if (ok) bst = 1; bigRun(sc); }, hd); return; }
-    PV.ask(sc, { kind: 'pad', n: o[4], max: 4, neg: true, dec: true, say: 'Step ' + (bi + 1) + ': work it out.', show: story + Bs(o[2] + ' = ' + Q), short: o[2], pay: sg(o[4]) + '!', why: o[2] + ' = <b>' + sg(o[4]) + '</b>.' },
+    PV.ask(sc, { kind: 'pad', n: o[4], max: 4, neg: true, dec: true, say: 'Step ' + (bi + 1) + ': work it out.', show: story + Bl(o[2] + ' = ' + Q), short: o[2], pay: sg(o[4]) + '!', why: o[2] + ' = <b>' + sg(o[4]) + '</b>.' },
       'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: o[2] + ' = ' + sg(o[4]) }); bi++; bst = 0; if (bi < BIG.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {

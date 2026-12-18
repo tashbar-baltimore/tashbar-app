@@ -3,6 +3,8 @@
 **Seat:** 3L3 in `docs/v2-all/program/LANES.md`. Session session_019CjfB6guMhk3BUEHtjEAQG, from 2026-12-16 14:05 UTC; taken over 19:35 UTC by session_0185JPkxBZppDTjyh1BHKxgQ (quiet since 16:45), prompt `docs/v2-all/program/PROMPT-V4.md`.
 **Files (only this seat writes them):** `v2/app/grammar/g4-*.js|html`, this HANDOFF. Card: `docs/v2-all/pieces/core-grammar.md` (Level 4 section).
 
+**2026-12-18 05:35 UTC, FIX4 (session_01NmKrTjYpvzhGPYFLkqUd61) while 3L3 was quiet since 01:44:** GRAM-G5-C's review points fixed in g5-12..15 (17 alts, g5-14 meaning tag, g5-12 teach 2 and home lines); re-review asked as GRAM-G5-C-FIX in LANES. Not done: g5-12 'all small' items (design note). Next for 3L3: after GRAM-G5-C-FIX passes, GRAM-G5-D (g5-16..20, plan in this file).
+
 ## Lessons
 | # | Skill | Code | Page | Status |
 |---|---|---|---|---|

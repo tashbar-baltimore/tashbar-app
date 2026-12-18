@@ -30,7 +30,7 @@ GRU({
   skill: 'I can put capitals on proper nouns.',
   builds: 'Level 5, Lesson 12: common and proper nouns',
   game: { game: 'case', skill: 'MECH.L05.03' },
-  alt: {},
+  alt: { 'The boys left Baltimore on Sunday.': ['On Sunday the boys left Baltimore.'], 'In July we visited the lighthouse.': ['We visited the lighthouse in July.'], 'Then Captain Turner steered.': ['Captain Turner then steered.'], 'The keeper waved on Monday.': ['On Monday the keeper waved.'], 'We saw the lighthouse in Chesapeake Bay.': ['In Chesapeake Bay we saw the lighthouse.'], 'We visited Reb Shimon in May.': ['In May we visited Reb Shimon.'] },   /* other right orders (GRAM-G5-C review, 3L4): a time or place phrase moved to the front or back; FIX4 */
   photos: [['/pics/core-c45-b5-ch1.webp', 'The workboat Shoshana and the lighthouse on iron legs'], ['/pics/core-c45-b5-ch11.webp', 'Two boys read the old 1904 logbook'], ['/pics/core-c45-b5-cover.webp', 'A screwpile lighthouse in a stormy bay at night']],
   hook: { label: 'Big letter, small letter', title: 'Which one is a name?',
     pic: '/pics/core-c45-b5-ch1.webp', alt: 'The workboat Shoshana and the lighthouse on iron legs',
@@ -108,7 +108,7 @@ GRU({
   mixed: [
     P('What is it?', '<b>The radio crackled we waited.</b>', ['a run-on', 'a fragment', 'a whole sentence'], 0, 'Two whole sentences, no stop: a <b>run-on</b>.'),
     P('Which noun is abstract?', '<b>The boys felt hope on the deck.</b>', ['boys', 'hope', 'deck'], 1, '<b>Hope</b> is a feeling.'),
-    P('Which word fits the meaning?', '<b>We tied the ropes ___ the storm came.</b> (it came first)', ['before', 'after', 'if'], 0, 'The ropes first: <b>before</b>.'),
+    P('Which word fits the meaning?', '<b>We tied the ropes ___ the storm came.</b> (the tying came first)', ['before', 'after', 'if'], 0, 'The ropes first: <b>before</b>.'),
     P('Does it need a comma?', '<b>Cody pulled the rope and tied it.</b>', ['Yes: two whole sentences.', 'No: one subject, two verbs.', 'No: two subjects, one verb.'], 1, 'One subject, two verbs: <b>no comma</b>.')
   ],
   check: [
