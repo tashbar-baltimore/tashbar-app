@@ -314,7 +314,7 @@ function stretchStart() {
   const head = (Math.min(3, R.crystals || 0) + (R.caught ? 1 : 0)) * 0.25 * C * 1000;   /* caught the sled at the twist: one more step of head start */
   R.stretch = { got: 0, t: -head, last: W.clock(), done: false, ms: Math.round((STRETCH * C + 1.3 * M) * 1000), C: C * 1000 };
   if (head) setTimeout(() => S.banner(R.crystals ? '<b>' + R.crystals + (R.crystals === 1 ? ' crystal' : ' crystals') + (R.caught ? ' and the catch' : '') + ':</b> a head start!' : '<b>You caught it before:</b> a head start!'), 1700);
-  S.banner(innerWidth < 600 ? '<b>Final stretch!</b> ' + STRETCH + ' clean gates.' : '<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' clean gates.'); SFX.bells(); SFX.music('game-music-boss');   /* a short line on a phone (review 3); the driving loop for the race */
+  S.banner(innerWidth < 600 ? '<b>Final stretch!</b> ' + STRETCH + ' right gates.' : '<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' right gates.'); SFX.bells(); SFX.music('game-music-boss');   /* a short line on a phone (review 3); the driving loop for the race */
   const el = document.createElement('div'); el.className = 'sl-race'; el.id = 'race';
   el.innerHTML = '<div class="sl-rtrack"><img class="sl-rsled" src="/pics/snow-sled.webp" alt="the supply sled"><img class="sl-rme" src="/pics/snow-skier-back.webp" alt="you"><span class="sl-rlab">Final stretch</span><span class="sl-rflag" aria-label="the hollow"></span></div>';
   const hud = $('#hud'); if (hud) hud.after(el);
@@ -366,7 +366,7 @@ function passed(ok) {
     lastMiss = { it, rem };   /* GDIR 1: the sounds and the rule wait behind How to do it; the card is one line and the two gates */
     SP(HP.missSay(it, it.right));
     const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; next(); };
-    $('#skion').onclick = on; const auto = setTimeout(on, 5200);
+    $('#skion').onclick = on; const auto = setTimeout(on, 3500);   /* J4 review 3 SMALL 20: a miss is short; Ski on is there sooner */
     $('#mhow').onclick = () => { clearTimeout(auto); howTo(it, on); };   /* on the card itself, so a phone can reach it (the question's button is under the card); he reads at his pace, Got it skis on */
     tag();
   }
@@ -417,7 +417,7 @@ function finish() {
       '<p class="sl-res">' + ok + ' of ' + n + ' gates right on the first try' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
       '<p class="sl-res2">' + (pass ? 'You marked this slope. The sleds can follow your line.' : 'Get ' + PASS + ' of ' + n + ' to mark it. Ski it again!') + '</p>' +
       (r.twist && r.twist.kind === 'crystal' ? '<p class="sl-chal' + (r.twist.got ? ' done' : '') + '">Crystal gates: ' + r.twist.got + ' of 3' + (r.twist.got ? ', a head start on the sled' : '') + '.</p><br>' : '') +
-      (r.stretch ? '<p class="sl-chal' + (r.beatSled ? ' done' : '') + '">' + (r.beatSled ? 'You beat the sled in the final stretch.' : 'The sled won the final stretch. Next run!') + '</p><br>' : '') +
+      (r.stretch && !(r.beatSled && r.chDone && CHALLENGE[r.ch] && /sled/i.test(CHALLENGE[r.ch][0])) ? '<p class="sl-chal' + (r.beatSled ? ' done' : '') + '">' + (r.beatSled ? 'You beat the sled in the final stretch.' : 'The sled won the final stretch. Next run!') + '</p><br>' : '') +
       (CHALLENGE[r.ch] && !(r.stretch && !r.beatSled && !r.chDone && /sled/i.test(CHALLENGE[r.ch][0])) ? '<p class="sl-chal' + (r.chDone ? ' done' : '') + '">' + (r.chDone ? '✓ Slope challenge done: ' : 'Slope challenge, next time: ') + esc(CHALLENGE[r.ch][0]) + '</p>' : '');
     say = pass ? 'Slope marked! The sleds can follow your line.' : 'Good run! Get ' + PASS + ' right to mark it. Ski it again!';
   }

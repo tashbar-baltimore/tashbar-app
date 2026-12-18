@@ -25,7 +25,7 @@ body.st{background:#cfe0f2;overflow:hidden;height:100vh}
 .sl-map{width:100%;height:auto;max-height:calc(100vh - 40px)}
 .sl-vglow{mix-blend-mode:screen;animation:sl-glow 2.4s ease-in-out infinite alternate}@keyframes sl-glow{from{opacity:.7}to{opacity:1}}
 .sl-map .sl-lab{paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:7px;stroke-linejoin:round}   /* the names read on the painted mountain (SNOW3) */
-.sl-stop{cursor:pointer}.sl-stop.shut{opacity:.45;cursor:default}.sl-stop:not(.shut):hover circle:not(.hit){stroke:#e0452b}
+.sl-stop{cursor:pointer}.sl-stop.shut{cursor:default}.sl-stop.shut circle,.sl-stop.shut text:not(.sl-lab){opacity:.55}.sl-stop.shut .sl-lab{fill:#4a5568}   /* J4 review 3 SMALL 19: a shut slope stays dim, its name stays readable */.sl-stop:not(.shut):hover circle:not(.hit){stroke:#e0452b}
 .sl-stop.here circle:not(.hit){animation:sl-here 1.4s infinite}@keyframes sl-here{50%{stroke-width:11px}}
 .sl-side{flex:1;min-width:0;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border-radius:24px;padding:16px 20px;overflow:auto;display:flex;flex-direction:column;gap:6px}
 .sl-next{background:#eef4fc;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
