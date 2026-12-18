@@ -85,7 +85,7 @@ const BOOKS = [
   ['שָׁם שָׁר רָן','shawm shawr rawn','there, he sings, sings with joy'],
   ['בָּשָׂר מָשָׁל דָּר','baw-sawr maw-shawl dawr','meat, a mashal, lives'],
   ['חָתָן שָׁפָן תָּם','chaw-sawn shaw-fawn tawm','a chosson, a rock badger, whole and simple']]},
- /* MORE-READING (2026-12-18): little books where the shelf was empty: lesson 12 (Kometz, Alef to Yud), Kuf (29), Pasach (36) and Chirik (39).
+ /* MORE-READING (2026-12-18): little books where the shelf was empty: lesson 12 (Kometz, Alef to Yud), Ayin (23), Kuf (29), Pasach (36) and Chirik (39).
     Only words from the checked lists; each sentence is a noun and a word that fits it (a man's word with a man's word). */
  {id:'moves', name:'A fish moves', cover:'זָז', lines:[
   ['דָּג זָז','dawg zawz','A fish moves.'],
@@ -94,6 +94,13 @@ const BOOKS = [
   ['אָב אָח','awv awch','a father, a brother'],
   ['דָּג גָּג','dawg gawg','a fish, a roof'],
   ['וָו יָד','vawv yawd','a hook, a hand']]},
+ {id:'clouds', name:'A cloud moves', cover:'גָּמָל', lines:[
+  ['עָנָן זָז','aw-nawn zawz','A cloud moves.'],
+  ['גָּמָל זָז','gaw-mawl zawz','A camel moves.'],
+  ['אָדָם זָז','aw-dawm zawz','A person moves.'],
+  ['מָן לָבָן','mawn law-vawn','The mon is white.'],
+  ['אָח חָכָם','awch chaw-chawm','A wise brother.'],
+  ['חָלָב דָּג יָם','chaw-lawv dawg yawm','milk, a fish, the sea']]},
  {id:'cloud', name:'A white cloud', cover:'עָנָן', lines:[
   ['עָנָן לָבָן','aw-nawn law-vawn','A white cloud.'],
   ['חָלָב לָבָן','chaw-lawv law-vawn','White milk.'],
