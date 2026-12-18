@@ -12,3 +12,7 @@ Checks: `node v2/tests/bakery.js` 0 fails (bank: the judge takes every fair cut 
 Decided: the pie is the math model (as PV.part in the lessons) until the painted top-down pie arrives (order line bake-cake-top); then set PIC.top in game.js. The cheese pizza photo was tried and dropped: it is at an angle, so cut lines would not sit on it.
 Next (exact): ask REV4/any reviewer for GAME7-1 (LANES queue row); meanwhile Level 3 (frac3a number-line babka) as B3.
 Waits on: picture order (as above); review.
+
+## 06:25 UTC: Level 3 B3 built (g3-math/frac3a, MATH.FRAC.L04.01): the babka line
+He slides the knife along a babka over a line from 0 to 1 in equal jumps and taps Cut here; where he cut is judged (within a third of a jump), never snapped. A miss says too short or too long and the same order comes back. `node v2/tests/bakery.js` 0 fails (B1, B2, B3 full mornings at 1366, first 3 orders at 390). Looked at 1366 and 390.
+Next (exact): B4 for frac3e (what a fraction means) and frac3b (equal fractions: 1/2 = 2/4, he lifts that part of a tray), then frac3c (wholes), frac3d (compare: slide the bigger part to the front), dec3 (the till). Each: bank lines, game kind if new, test, HALF.map, program.json game text, mk.py.

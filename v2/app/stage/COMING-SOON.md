@@ -24,6 +24,16 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-math/gcf7 | MATH.NUM.L07.02 |
 | g7-math/dec8 | MATH.NUM.L08.04 |
 
+## Snowline (seat 1G): 5
+
+| Lesson | Skill code |
+|---|---|
+| g6-words/ws1 | WS.G6.U01 |
+| g6-words/ws2 | WS.G6.U02 |
+| g6-words/ws3 | WS.G6.U03 |
+| g6-words/ws4 | WS.G6.U04 |
+| g6-words/ws5 | WS.G6.U05 |
+
 ## The Switch Yard (seat 3G): 96
 
 | Lesson | Skill code |
