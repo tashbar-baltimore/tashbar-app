@@ -8,20 +8,20 @@ id: 'g6-ws15', skill: 'I can drop the silent e or keep it.', builds: 'Unit 14: m
 say: { hoping: 'hope, drop the e, + ing', making: 'make, drop the e, + ing', writing: 'write, drop the e, + ing', closing: 'close, drop the e, + ing', sharing: 'share, drop the e, + ing', smiling: 'smile, drop the e, + ing',
  careful: 'care + ful', basement: 'base + ment', useless: 'use + less', lovely: 'love + ly', statement: 'state + ment', safety: 'safe + ty',
  noticeable: 'notice + able (soft c)', manageable: 'manage + able (soft g)', changeable: 'change + able (soft g)', replaceable: 're + place + able (soft c)',
- talkative: 'talk + ative', imaginative: 'im + ag + in + ative', agreement: 'a + gree + ment', ability: 'a + bil + i + ty' },
+ creative: 'cre + ative', imaginative: 'im + ag + in + ative', agreement: 'a + gree + ment', ability: 'a + bil + i + ty' },
 groups: [
  { blank: 'ing$', bin: 'drop the e', tap: 'dropped the e', tapSay: 'Tap the words that dropped the e.', words: ['hoping', 'making', 'writing', 'closing', 'sharing', 'smiling'] },
- { blank: 'e(ful|ment|less|ly|ty)$', bin: 'keep the e', tap: 'kept the e', tapSay: 'Tap the words that kept the e before a consonant.', words: ['careful', 'basement', 'useless', 'lovely', 'statement', 'safety'] },
- { blank: 'eable$', bin: 'soft c or g: keep', tap: 'soft c or g', tapSay: 'Tap the words that keep the e after soft c or g.', words: ['noticeable', 'manageable', 'changeable', 'replaceable'] }
+ { blank: 'e(ful|ment|less|ly|ty)$', bin: 'keep the e', tap: 'kept the e', tapSay: 'Tap the words with a consonant ending.', words: ['careful', 'basement', 'useless', 'lovely', 'statement', 'safety'] },
+ { blank: 'eable$', bin: 'soft c or g: keep', tap: 'soft c or g', tapSay: 'Tap the words with a soft c or g.', words: ['noticeable', 'manageable', 'changeable', 'replaceable'] }
 ],
 SENT: {
  hoping: 'I am ___ for snow tomorrow.', making: 'Bubby is ___ soup.', writing: 'He is ___ a letter to Zeidy.', closing: 'The store is ___ early today.', sharing: 'Thank you for ___ your snack.', smiling: 'The baby is ___ at me.',
  careful: 'Be ___ with the hot tray.', basement: 'We keep old toys in the ___.', useless: 'A broken pen is ___.', lovely: 'What a ___ day for a walk!', statement: 'Read the ___ and say if it is true.', safety: 'Wear a helmet for ___.',
- noticeable: 'The stain on his shirt was very ___.', manageable: 'The homework was long but ___.', changeable: 'The weather in spring is ___.', replaceable: 'A lost pencil is ___.'
+ noticeable: 'The stain on his shirt was very ___.', manageable: 'The homework was long but ___.', changeable: 'The weather in spring is ___.', replaceable: 'A lost pencil is easy to replace. It is ___.'
 },
 CLUE: { useless: 'no good for anything', safety: 'being kept safe from harm', noticeable: 'easy to see', changeable: 'it changes a lot', basement: 'the room under a house', careful: 'paying close attention so nothing goes wrong' },
-RHY: [ ['taking', ['making', 'baking'], ['take', 'writing']], ['biting', ['writing', 'lighting'], ['bite', 'closing']], ['posing', ['closing', 'dozing'], ['pose', 'careful']] ],
-warm: [ ['talkative', 'The talkative boy never stops talking.'], ['imaginative', 'He told an imaginative story.'] ],
+RHY: [ ['taking', ['making', 'baking'], ['take', 'writing']], ['biting', ['writing', 'lighting'], ['bite', 'closing']], ['hoping', ['coping', 'roping'], ['hope', 'closing']] ],
+warm: [ ['creative', 'He made a creative card for Bubby.'], ['imaginative', 'He told an imaginative story.'] ],
 review: [ ['agreement', 'The boys came to an agreement.'], ['ability', 'He has the ability to swim far.'] ],
 heart: [ ['necessary', 'A coat is necessary in the snow.'], ['library', 'We borrow books from the library.'] ],
 sortSay: 'Sort by what the e did.', sortHint: 'Tap 🔊. Does the ending start with a vowel? Is the c or g soft?',
