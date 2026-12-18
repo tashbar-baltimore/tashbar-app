@@ -2658,29 +2658,32 @@
      },
      {
       "skill": "Linear and nonlinear functions",
-      "lesson": "",
+      "lesson": "/g8-math/nonlin9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "plan": "/g8-math/nonlin9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: Level 8 batch 3 (2L2), review asked (MATH-L8-C)"
      },
      {
       "skill": "Square roots and the real numbers",
-      "lesson": "",
+      "lesson": "/g8-math/root9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L09.02",
       "plan": "/g8-math/root9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: Level 8 batch 3 (2L2), review asked (MATH-L8-C)"
      },
      {
       "skill": "Rational or irrational: real or not?",
-      "lesson": "",
+      "lesson": "/g8-math/real9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L09.01",
       "plan": "/g8-math/real9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: Level 8 batch 3 (2L2), review asked (MATH-L8-C)"
      },
      {
       "skill": "Estimate a square root between two whole numbers",

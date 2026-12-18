@@ -10,7 +10,8 @@
    perfect-square pick offers k², k² + 1 and (k + 1)² − 1, and only k² is a square. Every key is checked from the screen by
    docs/v2-all/program/l8-checks/chkl8b.js. Who's right? turn: Binyamin (sys9 Tzvi, exp9 Dovid, nonlin9 Avrumi). Oops: Dovid. */
 (function () {
-  var R = PV.rnd, B = G4.big;
+  /* R never gives the same number twice in a row for one range, so no question repeats. */
+  var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
   var PIC = { scene: '/pics/g4-bridge-c10.webp', alt: 'Zeidy Yusupov points to a square on the chessboard while Binyamin leans in smiling',
     cubes: '/pics/coloured-wooden-cubes.webp',
     binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', tzvi: '/pics/core-c45-cast-tzvi.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
