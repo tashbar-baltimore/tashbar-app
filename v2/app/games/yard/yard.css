@@ -155,3 +155,9 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 @media (max-width:700px){.yd-qt h2 .yd-eq{font-size:27px}.yd-q:has(.yd-eq){flex-wrap:wrap;row-gap:6px}.yd-q:has(.yd-eq) .yd-qt{flex:1 1 100%}.yd-q:has(.yd-eq) .yd-hear{margin-left:auto;width:48px;height:48px}.yd-q:has(.yd-eq) .yd-how{min-height:48px}}
 .yd-trade.yd-sign{font-size:40px;padding:8px 28px;letter-spacing:2px}
 @media (max-width:700px){.yd-trade.yd-sign{font-size:32px;width:auto}}
+
+/* ZOOM AND TRICKS (HoS 2026-12-18): the trick's name pops by him, big and friendly; never over the order card or the buttons (bottom third, no pointer) */
+.yd-trick{position:fixed;left:50%;bottom:34%;transform:translateX(-50%);z-index:30;pointer-events:none;font:800 clamp(30px,6vw,52px) Andika,system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 #8a4a12,0 0 18px rgba(160,90,20,.6);animation:yd-trick 1.05s ease-out forwards;white-space:nowrap}
+.yd-trick.yd-streakpop{bottom:46%;color:#ffe07a;text-shadow:0 3px 0 #6b4320,0 0 18px rgba(255,200,80,.7)}
+@keyframes yd-trick{0%{opacity:0;transform:translateX(-50%) scale(.6)}18%{opacity:1;transform:translateX(-50%) scale(1.12)}70%{opacity:1;transform:translateX(-50%) translateY(-18px) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-36px)}}
+@media (prefers-reduced-motion:reduce){.yd-trick{animation:none;opacity:1}}
