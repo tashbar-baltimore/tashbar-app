@@ -85,6 +85,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - No IIFE: all app*.js are classic scripts sharing one scope; index.html loads the four before app.js; nothing in them runs at load.
   Never use a bare `name` (that is window.name): his name is `hisName()`. To move more: whole top-level functions only.
 
+- 03:38 UTC: the pre-live link runs the split (b0e60d8): every screen's code there, sign-up opens, 0 errors at 390 and 1366.
 ### SPINE (course.js, system.js, course parts of app.js and quest.js)
 - Done: the one record, placement, daily order, gates, repair, one ladder, the Chumash Hall (67 lessons, 10 lands).
 - Next: a dotted letter with a said Sheva (דִּבְּרוּ) needs the sheva2 line widened first. (Checked 2026-12-18 by PLACE's session:
@@ -127,6 +128,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Next: Art Inbox (Drive `parentId = '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W' and createdTime > '2026-12-18T02:40:00Z'`), room-intake, check, rows.
 - Waits on: the image account (one room an hour); `orders/KRIAH-NEK-2.md` to be SENT by a session with the image-account address.
 
+- REVIEW 03:38 UTC (session_01RHWB4A): the Listening Garden room (4bca1dc) looked at: 12 bell lights, no people, writing or symbols, halves join: right.
 ### ROOMS-STAGE (quest.js, room.js, site.css lesson parts)
 - Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
   and Chumash Hall: make sure fit()'s last-resort zoom never takes the Hebrew under its floor (grow wider or sit lower instead).
@@ -140,6 +142,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says
   "Grown-up: read it to him" (`KKSay.why`). Waits on: the 167 recordings: mp3, `art/sounds/` + rows, ids in `REC`; play-noread, check-voice.
 
+- REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
 ### SHIP (the branch, the pre-live link, the one pull request)
 - Done: pre-live saves to kriyah-test; real sign-up, reload, class join played on the link.
 - Next: merge origin/main into `claude/kriyah-system` every few hours (main carries the live library/brachos fixes); watch the new
