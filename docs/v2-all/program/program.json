@@ -2096,7 +2096,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.GEO.L05.01",
       "plan": "/g4-math/ang5.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges, level AN",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2165,7 +2165,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.MEAS.L05.01",
       "plan": "/g4-math/unit5.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges, level UN",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-b-3g2.json); HoS look on the panel next (MATH-L4-B)"
      },
      {
@@ -2175,7 +2175,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.MEAS.L05.02",
       "plan": "/g4-math/area5.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges, level AR",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-b-3g2.json); HoS look on the panel next (MATH-L4-B)"
      },
      {
@@ -2185,7 +2185,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.STAT.L05.01",
       "plan": "/g4-math/plot5.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges, level PL",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-b-3g2.json); HoS look on the panel next (MATH-L4-B)"
      },
      {
@@ -2194,7 +2194,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g4-math/neg5.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges, level NG",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-c-3g2.json); HoS look on the panel next (MATH-L4-C)"
      },
      {
@@ -2650,7 +2650,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.GEO.L08.02",
       "plan": "/g7-math/circ8.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges, level CI",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "built: Level 7 batch 3 (2L2), passed (MATH-L7-C, RD2)"
      },
@@ -2660,7 +2660,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.GEO.L08.03",
       "plan": "/g7-math/geo8.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges, level GV",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "built: Level 7 batch 3 (2L2), passed (MATH-L7-C, RD2)"
      }

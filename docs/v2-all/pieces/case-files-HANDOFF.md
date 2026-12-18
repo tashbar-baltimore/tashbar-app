@@ -135,3 +135,9 @@
 - Still unused: `game-e4-sign-bakery/-herald/-post` (hanging shop signs). NEXT (exact): signs over the matching places; a wrong stamp fools someone in the street (GDIR mistakes); people closer to the note; then REV2 (fresh reviewer).
 - 16:59 UTC (J5): the plain cream square note and the pink "false note" that blows off on a miss are now the painted pinned note (`game-e4-note`; the false one tinted red); the bakery front has its hanging loaf sign (`game-e4-sign-bakery`) out from the wall, facing down the street. Looked at 1366 (a miss mid-flight). case.js 0 FAIL. Still unused: `game-e4-sign-herald`, `-sign-post` (they belong over those buildings at the street's end; world.js PLACES).
 - NEXT (exact): ask REV2 (a new fresh reviewer, against REV1's tables), then fix its notes.
+
+### 2026-12-18 19:15 UTC (session_01RHWB483mkBjRKNyHvbWJFX took the Case Files over; quiet since 16:59; claim `claude/claim-v2-case-files`)
+- Nothing half done. DONE, the last unused GAME-E4-3 pictures: the post office (c2) and the newspaper office (c3) at the street's end wear `game-e4-sign-post` and `game-e4-sign-herald` flat on the front above the door (`world.js` `frontSign()`; these halls face the boy, so a sign out from the wall would be edge-on). Looked at c2 and c3 at 1366 and 390: envelope with its seal over the post office, paper and quill over the press; 0 errors. `node v2/tests/case.js` 21 ok, 0 FAIL.
+- Every GAME-E4-3 picture is now in use.
+- REV2 asked: LANES row CASE-J5-REV2 (a fresh reviewer, not J5, not this session, not REV1's).
+- EXACT NEXT STEP: when CASE-J5-REV2 comes back, fix its MUST FIX first, then SHOULD FIX weakest first; repeat until every score is 4+ (J5's loop). Never wait on it: between, other seats' work.
