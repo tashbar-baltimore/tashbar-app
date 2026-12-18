@@ -59,7 +59,7 @@ GRU({
     P(SPELL, '', ['they\'ll', 'theyll', 'the\'yll'], 0, 'They will: the \' takes the place of wi.'),
     P(SPELL, '', ['you\'re', 'your\'e', 'youre'], 0, 'You are: the \' takes the place of a.'),
     P(SPELL, '', ['we\'ve', 'wev\'e', 'weve'], 0, 'We have: the \' takes the place of ha.'),
-    P(SPELL, '', ['he\'ll', 'hel\'l', 'hell'], 0, 'He will: the \' takes the place of wi.'),
+    P(SPELL, '', ['he\'ll', 'hel\'l', 'h\'ell'], 0, 'He will: the \' takes the place of wi.'),
     So('What is the missing word?', ['am', 'have', 'will'], [['I\'m', 0], ['I\'ve', 1], ['they\'ve', 1], ['I\'ll', 2], ['he\'ll', 2], ['you\'ll', 2]], 'Am: <b>I\'m</b>. Have: <b>I\'ve, they\'ve</b>. Will: <b>I\'ll, he\'ll, you\'ll</b>.'),
     T('Avrumi says we\'ve walked ten miles.', ['we\'ve'], TAPC, '<b>we\'ve</b> = we have.')
   ],
