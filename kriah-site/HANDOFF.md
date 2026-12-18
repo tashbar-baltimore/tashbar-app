@@ -55,10 +55,15 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - Next: check the first kick run started kriyah-prelive and its log says "Saves to the test database kriyah-test"; sign up on the link.
 - Then: STRUCTURE may start.
 
-### PLACE (open)
-- Next: system.js placement: a miss is re-asked once later with another item of the same skill; "not yet" only after 2 misses; keep
-  probing past one slip in every section; still about 2 minutes; one plain sentence for the grown-up at the end.
-- Proof: new made-up boys in sim-system.js (nervous slip, guesser, letters-not-nekudos, Veis/Beis hole); play-start, play-local pass.
+### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
+- Done: system.js placement: a miss is asked again later (after 2 cards, or at the section's end) with another item of the same
+  skill (`againItem`, from the checked pools); a hole = 2 misses; after 2 holes nothing past the second is asked; a section stops at
+  3 misses not cleared by a right re-ask. Start = first hole, unless it is a lone hole (4+ items of later lessons read, 80% right):
+  then `placeApply(S, start, day, fix)` sets a repair of it for day one and he starts at the next hole. `placeLine()`: one sentence
+  for the grown-up; placeEnd also offers "Start earlier" (his land's first lesson) and the first lesson.
+- Proof: sim-system 5b (18 boys: nervous slip, guesser, letters-no-nekudos, Veis hole, earlier start); play-local's twin boy now
+  reads only Alef and Beis. spine, sim (SIM_SWEEP), play-local, play-start, play-fromold, check-pack, check-onedoor pass.
+- Next: a REVIEW eye on the lone-hole rule; play-week (WEEK) should include a placed boy with a fix (FOR WEEK).
 
 ### LESSON-POLISH (open)
 - Next: "I do" Hebrew full strength (pale grey today); every card kind WCAG AA; letters before the nekudah (lesson 1 opens with Kometz);
@@ -72,9 +77,12 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
   picture with untaught Hebrew fails. A NEW PICTURE: look at it, add its row. `tools/site-art.js` exports `used` (ROOMS-ART's file).
 - Waits on: order `orders/KRIAH-NEK-2.md` written, NOT sent (no image-account address here): FOR ROOMS-ART to send. Nothing else left.
 
-### WEEK (open)
-- Next: `tests/play-week.js`: three made-up boys x 7 days at 390 (warm-ups, lessons, a repair, a land gate, a missed day, welcome
-  back, the grown-up's card); the 4x CPU-throttled Chromebook test at 1366x768 (room open under 3 s). Findings "FOR <SEAT>: W<n>".
+### WEEK (session_01AAtYynoJjwKceXgeYE3qjp, 2026-12-18)
+- Done: `tests/play-week.js` (3 boys x 7 days at 390, clock set per day, saved on the device; story to OUT/week.md); Moshe's week green.
+  Fixed W1 (a "just starting" boy's grown-up page offered only "Start the checkup"; now his day and map once he passed a lesson) and
+  W2 (SOLID lost the same day: jewel said "for good", card said 0 solid; now the run since the last slip, 3+ on 2+ days; a day's 4th
+  right read is not kept; solid skills back once a week in the warm-up, 2 places kept). `tests/play-chromebook.js` (4x CPU) first cut.
+- Next: Dovid (Pasach, to the Tower door gate) and Yosef (Beis/Veis, a repair) findings; run play-chromebook (both: OUT=... node).
 
 ### STRUCTURE (open after CLEANUP)
 - Next: split app.js (128 KB) by screen with no change in behaviour (sign-up and gate, grown-up pages, palace and Treasury);
@@ -84,6 +92,8 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - Done: the one record, placement, daily order, gates, repair, one ladder, the Chumash Hall (67 lessons, 10 lands).
 - Next: help PLACE. Open: ONE-LADDER rows for (a) library shelf by brain.js steps, (b) live chumash steps cword/pasuk, (c) tracing,
   (d) "Read a page" (check they exist; add if not). A dotted letter with a said Sheva (דִּבְּרוּ) needs the sheva2 line widened first.
+- FOR SPINE (WEEK W2, done by WEEK, please read): system.js state() SOLID = run since last slip; push() skips a day's 4th right read;
+  warmup() keeps 2 places for solid skills unread 7 days (TUNE.solidBack, solidMax). Spine, sim sweep, play-system pass.
 
 ### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
 - Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1

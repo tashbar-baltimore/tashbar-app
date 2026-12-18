@@ -123,6 +123,43 @@ for(let k=1; k<SEQ.length; k++){ const knows = new Set(SEQ.slice(0,k).flatMap(s=
   const got = Y.placeResult(Pl).start; ok(got===want, `placement: a boy who knows lessons 1-${k} is placed at ${got} (${SEQ[got]&&SEQ[got].id}), not ${want} (${SEQ[want].id})`, 'place'+k);
   ok(n < 200, `placement for a boy at ${k} took ${n} items (too long for 2 minutes)`, 'placelen'+k); }
 
+/* 5b. placement is exact (PLACE, PROMPT 2026-12-18 seat 1): four made-up boys a rebbe would place himself.
+   answer(it, n) says if he reads item n right; the checkup must land him where the rebbe would, in about 2 minutes. */
+function placeRun(answer){ const S = {}, Pl = Y.placeStart(), seen = []; let it = Y.placeItem(Pl), n = 0;
+  for(; it && n<400; n++){ seen.push(it); it = Y.placeAnswer(S, Pl, answer(it, n), 1); }
+  return Object.assign(Y.placeResult(Pl), {n, seen, S}); }
+const knowsBefore = k => new Set(SEQ.slice(0,k).flatMap(s=>(s.teaches||[]).concat(s.beats||[])));
+const pReads = (knows, it) => [...C.skillsOf(it.show, it.kind, it.answer)].every(id=>knows.has(id));
+const atId = id => SEQ.findIndex(s=>s.id===id);
+let PLACE5B = 0;
+// (1) a strong reader (reads to the Bridge of Beats) with one nervous slip on his 3rd card: the slip is asked again and changes nothing
+for(const k of [atId('n:sheva'), atId('n:chirik'), atId('ph:0')]){ const knows = knowsBefore(k), r0 = placeRun(it=>pReads(knows,it)), r = placeRun((it,n)=>n===2 ? false : pReads(knows,it));
+  ok(r.start===r0.start, `nervous slip: a boy who reads to ${SEQ[k].id} slipped once on ${r.seen[2].show} and was placed at ${SEQ[r.start].id}, not ${SEQ[r0.start].id}`);
+  ok(r.seen.filter(x=>x.again && x.skill===r.seen[2].skill).length===1 && r.seen.find(x=>x.again).show!==r.seen[2].show, `nervous slip: his slip on ${r.seen[2].show} was not asked again once with a different item`);
+  ok(!r.fix && r.n < 200, `nervous slip: ${r.n} items, fix ${r.fix}`); PLACE5B++; }
+// (2) a boy who guesses: reads the first lessons, then guesses (right 1 time in 3); a lucky guess never moves him more than a lesson past what he knows
+for(const k of [6, 12, atId('n:pasach'), atId('n:segol')]) for(const seed of [0,1,2]){ const knows = knowsBefore(k);
+  const r = placeRun((it,n)=>pReads(knows,it) || (n+seed)%3===0);
+  let want = k; while(want < SEQ.length-1 && !(SEQ[want].teaches||[]).some(id=>!knows.has(id))) want++;
+  ok(r.start>=want && r.start<=want+1 && !r.fix, `guesser: knows to ${SEQ[k].id} (seed ${seed}), placed at ${SEQ[r.start].id}${r.fix?' fixing '+r.fix:''}`);
+  ok(r.n < 200, `guesser: ${r.n} items`); PLACE5B++; }
+// (3) a boy who knows every letter (and Kometz, and the closed beat) but no other nekudah: he starts at Pasach
+{ const knows = id => /^L:/.test(id) || id==='N:kometz' || /^B:.ָ$/.test(id) || /^B:..ָ$/.test(id) || id==='RU:closed';
+  const r = placeRun(it=>[...C.skillsOf(it.show, it.kind, it.answer)].every(knows));
+  ok(r.lesson.id==='n:pasach' && !r.fix, `letters, no nekudos: placed at ${r.lesson.id}`);
+  ok(/every letter/.test(r.line) && /Kometz/.test(r.line) && /Pasach/.test(r.line), `letters, no nekudos: the grown-up's sentence: "${r.line}"`); PLACE5B++; }
+// (4) one hole in the middle: reads to Chirik, but every Veis is read as Beis. He starts at Chirik; his first day is a short fix of Veis
+for(const k of [atId('n:chirik'), atId('n:sheva')]){ const knows = knowsBefore(k); [...knows].filter(id=>id==='L:ב' || /^B:ב[^\u05BC]/.test(id)).forEach(id=>knows.delete(id));
+  const r = placeRun(it=>pReads(knows,it)), full = knowsBefore(k);
+  let want = k; while(want < SEQ.length-1 && !(SEQ[want].teaches||[]).some(id=>!full.has(id))) want++;
+  ok(r.start===want && r.fix==='L:ב', `Veis hole: reads to ${SEQ[k].id} but not Veis: placed at ${SEQ[r.start].id}, fix ${r.fix} ("${r.line}")`);
+  ok(/mixes up Veis/.test(r.line), `Veis hole: the sentence does not name the fix: "${r.line}"`);
+  const B = boy('Veis hole at '+SEQ[k].id); Y.placeApply(B.S, r.start, 1, r.fix);
+  ok(Y.today(B.S, 2).repair && Y.today(B.S, 2).repair.id==='L:ב' && C.at(B.S)===r.start, `Veis hole: his first day is not the Veis repair (${JSON.stringify(Y.today(B.S,2).repair)})`);
+  ok(r.n < 200, `Veis hole: ${r.n} items`); PLACE5B++; }
+// (5) starting earlier, by the grown-up's choice, before the hole: no repair (he meets Veis in its lesson)
+{ const B = boy('Earlier start'); Y.placeApply(B.S, 1, 1, 'L:ב'); ok(!Y.today(B.S, 2).repair, 'a start before the hole still repairs it first'); }
+
 /* 6. a boy placed at the Nekudos Tower walks to the end */
 { const B = boy('Placed at the Tower'), first = SEQ.findIndex(s=>s.id==='n:pasach');
   SEQ.slice(0, first).forEach(s => (s.teaches||[]).concat(s.beats||[]).forEach(id => B.knows.add(id)));
@@ -149,6 +186,6 @@ let CHN = 0;
     ok(!!hit, 'chumash ' + lid + ' ' + k + ': ' + it.show + ' is an exact run of a pasuk as printed');
     if(hit) ok(dbl(hit.p.s.slice(hit.i, hit.i + w.length).join(' ')) === dbl(it.say), 'chumash ' + lid + ' ' + k + ': ' + it.show + ' sounds as the pasuk: ' + it.say + ' / ' + hit.p.s.slice(hit.i, hit.i + w.length).join(' ')); })));
   if(!Object.keys(CH).length) ok(C.SEQ.some(s => /^ch:|chumash/.test(s.id)), 'the chumash lists exist (CHUMASH in course-items.js, or the land in the course)'); }
-console.log(fails ? `${fails} FAIL` : 'sim-system: all passed', `(${SEQ.length} lessons; never-errs ${A.log.length} days; ${PAIRS.length} look-alike boys, 6 forgetting boys, ${SEQ.length-1} placements, a Tower boy, ${CHN} chumash items)`);
+console.log(fails ? `${fails} FAIL` : 'sim-system: all passed', `(${SEQ.length} lessons; never-errs ${A.log.length} days; ${PAIRS.length} look-alike boys, 6 forgetting boys, ${SEQ.length-1} placements, ${PLACE5B} exact-placement boys, a Tower boy, ${CHN} chumash items)`);
 if(process.env.SIM_SWEEP) console.log(`sweep: ${SWEPT.n} skills forgotten and found again; never read again after their lesson (nothing to find): ${SWEPT.never.length?SWEPT.never.join(' '):'none'}`);
 process.exit(fails ? 1 : 0);
