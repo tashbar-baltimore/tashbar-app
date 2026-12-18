@@ -53,7 +53,7 @@ GRU({
   ],
   levels: ['Level 1: find it', 'Level 2: pick the word', 'Level 3: fix it'],
   L1: [
-    T('Dov ran faster than the ball.', ['faster'], TC, 'Than: <b>faster</b>.'),
+    T('Dov ran faster than Avi.', ['faster'], TC, 'Than: <b>faster</b>.'),
     P(HM, S('Avi threw the ball the highest of all.'), ['two', 'three or more', 'none'], 1, 'The highest of all: <b>three or more</b>.'),
     T('Shmuli worked harder than Eli.', ['harder'], TC, 'Than: <b>harder</b>.'),
     P(HM, S('Eli waited longer than Shmuli.'), ['two', 'three or more', 'none'], 0, 'Longer than Shmuli: <b>two</b>.'),
