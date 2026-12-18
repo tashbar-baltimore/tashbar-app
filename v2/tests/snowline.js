@@ -48,7 +48,11 @@ module.exports = async function (browser) {
     wv.SNOWBANK.levels.forEach(l => l.items.forEach((d, i) => { const it = wv.SNOWBANK.item(l.id, i), k = wv.SNOWBANK.judge(l.id, i, '').right; if (!k) return;
       const h = wv.SNOWHELP.howTo(it, k), t = h.steps.join(' ') + ' ' + h.example, blank = d[0] === 'sort' && /sl-blank/.test(wv.SNOWHELP.prompt(it).html);
       const hid = [k].concat(blank ? [d[1]] : []).filter(w => INSTR.indexOf(String(w).toLowerCase()) < 0);
-      if (hid.some(w => new RegExp('(^|[^a-z])' + esc2(String(w)) + '($|[^a-z])', 'i').test(t))) { nk++; ex = ex || l.id + '#' + i + ' ' + k + ': ' + t; } }));
+      /* review 5: a step that names the key next to 2 or more of the other gates lists the choices ('Is it a_e, ai, ay?'), so it stays; never on a read item, never the hidden word */
+      const on = (w, x) => new RegExp('(^|[^a-z])' + esc2(String(w)) + '($|[^a-z])', 'i').test(x), oth = [];
+      (it.gates || []).forEach(g => { if (String(g) !== String(k)) String(g).split(/[\/,]\s*|\s+\(/).forEach(p => { p = p.replace(/\)$/, '').replace(/^-|-$/g, '').trim(); if (p && p !== String(k)) oth.push(p); }); });
+      const badStep = x => hid.slice(hid[0] === k ? 1 : 0).some(w => w !== k && on(w, x)) || (hid.indexOf(k) >= 0 && on(k, x) && (d[0] === 'read' || oth.filter(g => on(g, x)).length < 2));
+      if (h.steps.concat([h.example || '']).some(badStep)) { nk++; ex = ex || l.id + '#' + i + ' ' + k + ': ' + t; } }));
     const SAME = { 2: [['WS11', 28], ['WS11', 30], ['WS13', 28], ['WS14', 21], ['WS18', 25], ['WS18', 27], ['WS20', 20], ['WS20', 21], ['WS20', 22], ['WS20', 23], ['WS20', 25], ['WS20', 26]] }[G] || [];
     const sb = SAME.filter(([l, i]) => wv.SNOWBANK.levels.some(x => x.id === l) && /sl-blank/.test(wv.SNOWHELP.prompt(wv.SNOWBANK.item(l, i)).html)).map(x => x.join('#'));
     if (nk || sb.length) out.fails.push('Snowline mountain ' + G + ': ' + nk + ' How to do it give the answer before he skis (' + ex + '); sound-alike sorts blanked: ' + sb.join(' '));

@@ -10,7 +10,10 @@
 import { createWorld } from './world.js';
 
 const B = window.SNOWBANK, HP = window.SNOWHELP, S = window.STAGE, esc = HP.esc;
-const SP = (x) => S.speak(HP.spoken(x));   /* every line he hears goes through spoken(): no symbol read aloud (J4 review 3) */
+const SP = (x) => S.speak(HP.spoken(x));
+/* J4 review 5 MUST 3: the race story is read aloud too. It waits its turn after the gate's word (no cancel), and the next gate's word may cut it */
+const TELL = (x) => { const t = HP.spoken(String(x || '').replace(/<[^>]+>/g, '')); (S.told = S.told || []).push(t); if (S.mute || !window.speechSynthesis || !t) return;
+  try { const u = new SpeechSynthesisUtterance(t), vs = speechSynthesis.getVoices(), v = vs.find((v) => /en-US/.test(v.lang) && /Google|Natural|Male/.test(v.name)) || vs.find((v) => /^en/.test(v.lang)); u.rate = 0.92; if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} };   /* every line he hears goes through spoken(): no symbol read aloud (J4 review 3) */
 /* J4 review 2: banners never stack: one at a time, the next waits; a small one (Big air, Tuck, Through it) is dropped if another is up */
 { const ban = S.banner.bind(S), bq = []; let draining = false;
   const drain = () => { if (!bq.length) { draining = false; return; } if (document.querySelector('.st-banner')) return setTimeout(drain, 150); ban(bq.shift()); setTimeout(drain, 200); };
@@ -215,7 +218,7 @@ function hud() { $('#hud').innerHTML = S.hud() + '<div class="sl-tag" id="tag"><
 /* J4 review 3 MUST 6: the hollow comes nearer as he skis: the village at the end of the trail grows and lights up with every gate */
 function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !R) return; const f = Math.max(0, Math.min(1, R.k / Math.max(1, R.q.length)));
   const im = document.createElement('img'); im.className = 'sl-home'; im.src = '/pics/snow-village-dusk.webp'; im.alt = 'Pinewood Hollow, ' + Math.round(f * 100) + '% of the way';
-  im.style.width = im.style.height = Math.round(22 + 16 * f) + 'px'; im.style.opacity = (0.5 + 0.5 * f).toFixed(2); im.style.filter = 'brightness(' + (0.7 + 0.5 * f).toFixed(2) + ')'; g.appendChild(im); }
+  im.style.width = im.style.height = Math.round(innerWidth < 600 ? 32 + 8 * f : 26 + 14 * f) + 'px'; im.style.opacity = (0.8 + 0.2 * f).toFixed(2);   /* review 5 MUST 4: was 22 px and dim, a dot on a phone */ im.style.filter = 'brightness(' + (0.7 + 0.5 * f).toFixed(2) + ')'; g.appendChild(im); }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 let cur = null, armed = false, seq = 0;
@@ -314,7 +317,7 @@ function stretchStart() {
   const head = (Math.min(3, R.crystals || 0) + (R.caught ? 1 : 0)) * 0.25 * C * 1000;   /* caught the sled at the twist: one more step of head start */
   R.stretch = { got: 0, t: -head, last: W.clock(), done: false, ms: Math.round((STRETCH * C + 1.3 * M) * 1000), C: C * 1000 };
   if (head) setTimeout(() => S.banner(R.crystals ? '<b>' + R.crystals + (R.crystals === 1 ? ' crystal' : ' crystals') + (R.caught ? ' and the catch' : '') + ':</b> a head start!' : '<b>You caught it before:</b> a head start!'), 1700);
-  S.banner(innerWidth < 600 ? '<b>Final stretch!</b> ' + STRETCH + ' right gates.' : '<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' right gates.'); SFX.bells(); SFX.music('game-music-boss');   /* a short line on a phone (review 3); the driving loop for the race */
+  TELL('Final stretch! Beat the sled to the hollow.'); S.banner(innerWidth < 600 ? '<b>Final stretch!</b> ' + STRETCH + ' right gates.' : '<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' right gates.'); SFX.bells(); SFX.music('game-music-boss');   /* a short line on a phone (review 3); the driving loop for the race */
   const el = document.createElement('div'); el.className = 'sl-race'; el.id = 'race';
   el.innerHTML = '<div class="sl-rtrack"><img class="sl-rsled" src="/pics/snow-sled.webp" alt="the supply sled"><img class="sl-rme" src="/pics/snow-skier-back.webp" alt="you"><span class="sl-rlab">Final stretch</span><span class="sl-rflag" aria-label="the hollow"></span></div>';
   const hud = $('#hud'); if (hud) hud.after(el);
@@ -322,13 +325,13 @@ function stretchStart() {
     st.t += dt;   /* world time (re-review: on a slow screen the skier slows, so the sled must too; it stops while paused) */ const sl = $('.sl-rsled'), me = $('.sl-rme');
     W.sled(st.got / STRETCH - st.t / st.ms);   /* the sled in the world, beside him (GDIR change 4) */
     if (sl) sl.style.left = Math.max(0, Math.min(100, st.t / st.ms * 100)) * 0.88 + '%'; if (me) me.style.left = st.got / STRETCH * 88 + '%'; const lab = $('.sl-rlab'); if (lab) lab.style.opacity = Math.max(st.t / st.ms, st.got / STRETCH) > 0.55 ? 0 : 1;   /* the label fades as they near the flag, so it never lies across the lanes (2L) */
-    if (!st.warned && st.t > st.C && st.t / st.ms > (st.got + 1) / STRETCH) { st.warned = 1; S.banner('The sled is pulling ahead!'); SFX.bells(); }   /* only when he is truly behind (review 2: it fired for every boy) */   /* he sees and hears it gaining */
+    if (!st.warned && st.t > st.C && st.t / st.ms > (st.got + 1) / STRETCH) { st.warned = 1; S.banner('The sled is pulling ahead!'); TELL('The sled is pulling ahead!'); SFX.bells(); }   /* only when he is truly behind (review 2: it fired for every boy) */   /* he sees and hears it gaining */
     if (st.t >= st.ms) return stretchEnd(false); requestAnimationFrame(tick); })(performance.now());
 }
 function stretchEnd(win) {
   const st = R && R.stretch; if (!st || st.done) return; st.done = true; R.beatSled = win;
   W.sled(win ? 0.6 : -0.9); const run = R; setTimeout(() => { if (R === run || !R) W.sled(null); }, 2600);   /* he wins: the sled drops back; it wins: it shoots past him; then it is gone */
-  S.banner(win ? (innerWidth < 600 ? '<b>You beat the sled!</b>' : '<b>You beat the sled!</b> The hollow sees your line first.') : (innerWidth < 600 ? 'The sled got there first.' : 'The sled got there first. Next run!')); if (win) { SFX.bells(); SFX.pole(); }
+  TELL(win ? 'You beat the sled!' : 'The sled got there first.'); S.banner(win ? (innerWidth < 600 ? '<b>You beat the sled!</b>' : '<b>You beat the sled!</b> The hollow sees your line first.') : (innerWidth < 600 ? 'The sled got there first.' : 'The sled got there first. Next run!')); if (win) { SFX.bells(); SFX.pole(); }
   challenge();
 }
 function bumped(hit) {
@@ -383,12 +386,12 @@ function twistKind(ch) { const n = parseInt(String(ch).slice(1), 10) || 1; retur
    level, a miss lets it pull away. 2 of the 3 right: he caught it, a head start in the final stretch. No money. */
 function chaseStep(ok) { const t = R && R.twist; if (!t || t.done || t.chase == null) return; t.ok += ok ? 1 : 0; t.chase = Math.max(-0.9, Math.min(0.3, t.chase + (ok ? 0.25 : -0.3))); W.sled(t.chase); }
 function twistStart() { const k = twistKind(R.ch); R.twist = { kind: k, left: 2, got: 0, ok: 0, chase: -0.35 };
-  const run = R; setTimeout(() => { if (R === run && R.twist && !R.twist.done) { W.sled(R.twist.chase); S.banner(innerWidth < 600 ? '<b>The sled!</b> Catch it: 2 of 3 right.' : '<b>The supply sled is ahead!</b> Catch it: 2 of these 3 right.'); SFX.bells(); } }, 1800); S.banner('<b>' + TWISTS[k].split('!')[0] + '!</b>' + TWISTS[k].slice(TWISTS[k].indexOf('!') + 1));
+  const run = R; setTimeout(() => { if (R === run && R.twist && !R.twist.done) { W.sled(R.twist.chase); TELL('The supply sled is ahead! Catch it.'); S.banner(innerWidth < 600 ? '<b>The sled!</b> Catch it: 2 of 3 right.' : '<b>The supply sled is ahead!</b> Catch it: 2 of these 3 right.'); SFX.bells(); } }, 1800); S.banner('<b>' + TWISTS[k].split('!')[0] + '!</b>' + TWISTS[k].slice(TWISTS[k].indexOf('!') + 1));
   if (k === 'crystal') W.crystal(true); if (k === 'whiteout') { W.whiteout(true); SFX.wind(true, 0.12); } if (k === 'rush') { SFX.bells(); R.twist.sp = W.want(); W.speed(R.twist.sp * 1.5); W.tuck(true); SFX.wind(true, 0.1); } }   /* J4 review 2: a rush he feels: half again as fast, tucked, wind up */
 function twistEnd(quiet) { const t = R.twist; if (!t || t.done) return; t.done = true;
   if (t.chase != null) { R.caught = t.ok >= 2; W.sled(R.caught ? 0.4 : -0.9); const run = R; setTimeout(() => { if (R === run && !R.stretch) W.sled(null); }, 2200);
-    if (!quiet) setTimeout(() => { if (R === run) S.banner(R.caught ? '<b>You caught the sled!</b> A head start at the end.' : '<b>The sled got away.</b> Catch it at the end!');   /* review 4: queued, never dropped (not spoken: the next gate's word is being said) */ }, 900); } W.crystal(false); W.whiteout(false); if (t.sp) { W.speed(t.sp); if (R.streak < 5) W.tuck(false); SFX.wind(true, 0.04); }
-  if (t.kind === 'crystal' && t.got) { P.crystals = (P.crystals || 0) + t.got; save(); if (!quiet) S.banner('<b>' + t.got + (t.got === 1 ? ' crystal' : ' crystals') + '!</b> A head start on the sled.'); }
+    if (!quiet) setTimeout(() => { if (R === run) { TELL(R.caught ? 'You caught the sled!' : 'The sled got away.'); S.banner(innerWidth < 600 ? (R.caught ? '<b>Caught it!</b> A head start.' : '<b>It got away.</b>') : R.caught ? '<b>You caught the sled!</b> A head start at the end.' : '<b>The sled got away.</b> Catch it at the end!'); }   /* review 4: queued, never dropped (not spoken: the next gate's word is being said) */ }, 900); } W.crystal(false); W.whiteout(false); if (t.sp) { W.speed(t.sp); if (R.streak < 5) W.tuck(false); SFX.wind(true, 0.04); }
+  if (t.kind === 'crystal' && t.got) { P.crystals = (P.crystals || 0) + t.got; save(); if (!quiet) { TELL(t.got + (t.got === 1 ? ' crystal!' : ' crystals!')); S.banner('<b>' + t.got + (t.got === 1 ? ' crystal' : ' crystals') + '!</b> A head start on the sled.'); } }
   else if (t.kind !== 'crystal' && !quiet) S.banner('<b>Through it!</b>', true); }
 function trickPop(name) { const d = document.createElement('div'); d.className = 'sl-trick'; d.textContent = name; document.body.appendChild(d); SFX.carve(); setTimeout(() => d.remove(), 1100); }
 function spot() { const d = document.createElement('div'), sp = W.screenOf(Math.max(0, W.stats().chosen)) || { x: innerWidth / 2, y: innerHeight / 2 }; d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
