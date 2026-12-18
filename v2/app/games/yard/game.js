@@ -165,7 +165,7 @@ function next() {
   $('#card').innerHTML = (it.rush ? '<div class="yd-rush"><b>Rush order!</b><span><i style="animation-duration:' + RUSH_MS + 'ms"></i></span></div>' : '') + '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', it.lv === 'K3' || it.lv === 'D5' ? '<span class="yd-slot">?</span>' : op === 'part' || op === 'big' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' || op === 'est' || op === 'near' || op === 'sum' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
     '<button class="yd-hear" id="hear" aria-label="Hear it again">🔊</button><button class="yd-how" id="how">How to do it</button></div>';
   $('#card').classList.toggle('yd-muted', !!S.mute);
-  $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
+  $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => { it.helped = true; howTo(it); };   /* How to do it turns zoom off for this order */
   S.speak((it.rush ? 'Rush order! ' : '') + sh.say); W.talk(); if (it.rush) SFX.creak();
   /* the wagons for this order */
   if (op === 'build' || op === 'est' || op === 'near' || op === 'sum') W.wagonsIn([0]);   /* YARD-R: R1/R2 are a build too (he loads the rounded number), never a two-wagon tap */
@@ -311,16 +311,24 @@ function right(it, el) {
   if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right)); if (op === 'big') W.relabel(0, fmt(it.right), true); if (op === 'hop') { W.setLoad(0, Number(it.d[1])); W.relabel(0, String(it.d[1])); tradeSay('That was ' + it.right + '!'); } if (op === 'cmp') tradeSay(it.d[0] + ' ' + it.right + ' ' + it.d[1], H.missSay(it, it.right), true);   /* YARD-3A: the sign of her Lesson 16, after every right tap */   /* the proof: the load of his slip */
   S.right(spot(proofLane(it))); W.cheer(); if (R.streak > 1) setTimeout(() => SFX.streak(R.streak), 180); MUSIC.level(R.streak);   /* a streak chime that climbs with each one in a row (GREAT-GAMES 5) */ setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
+  const fast = !it.again && !it.helped && it.t0 && performance.now() - it.t0 < FAST_MS && !R.race;   /* ZOOM (HoS 2026-12-18): he knew it, the crane flies; no money for speed (the server pays only for right) */
+  W.zoom(!!fast); if (fast) setTimeout(() => { if (R === run) W.trick(); }, 300);
+  const nm = STREAK[R.streak]; if (nm) setTimeout(() => trickPop(nm, true), 700);
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
   const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, big = R.race || gold || nS % 4 === 0 || nS === 10;
   const lay = () => { W.lay(gold, R.race && R.right >= RACE_PASS); SFX.stone(big); if (R.race) W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
   if (!big) { setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
-      W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => setTimeout(() => { if (R === run) next(); }, 120)); }, 250); save(); return; }
+      W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => setTimeout(() => { if (R === run) next(); }, fast ? 40 : 120)); }, fast ? 120 : 250); save(); return; }
   setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; lay();
       let hold = R.race ? 1500 : 650; /* YARD-GDIR-5: hold on each new arch stone for a beat */ if (!R.race) { const n = W.stones(); W.quarterTo(Math.floor(n / 4)); if (gold || n % 4 === 0 || n === 10) hold = 2400; if (gold) S.speak('Just in time! A gold stone!'); else if (n === 10) S.speak('Halfway! Look, the new houses are going up.'); else if (n % 4 === 0) S.speak('A new house is up!'); } setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 1100); }, hold); }); }, 500);
   save();
 }
+/* ZOOM AND TRICKS (HoS 2026-12-18): a right first try within FAST_MS of the order coming up (and without How to do it) zooms the crane and earns a trick;
+   its name pops by him; a streak name at 3, 6, 10 and 15 in a row (words rotate, never "Grade"); the foreman waves at a big trick */
+const FAST_MS = 6000, STREAK = { 3: '3 in a row!', 6: 'On fire!', 10: 'Unstoppable!', 15: 'Master builder!' };
+function trickPop(name, streak) { const d = document.createElement('div'); d.className = 'yd-trick' + (streak ? ' yd-streakpop' : ''); d.textContent = name; document.body.appendChild(d); if (!streak) SFX.chisel(); setTimeout(() => d.remove(), 1100); }
 function miss(it, el) {
+  W.zoom(false);
   const op = it.op, a = it.right;
   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
   R.streak = 0; MUSIC.level(0); S.wrong(el); W.oops();
@@ -438,7 +446,7 @@ addEventListener('keydown', e => {
 });
 
 (async function () {
-  W = await createYard($('#world')); W.onFall(() => SFX.fall());
+  W = await createYard($('#world')); W.onFall(() => SFX.fall()); W.onTrick((n, big) => { trickPop(n); if (big) W.talk(); });
   window.__yard = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, d: cur.d }, armed, P, stage: S.state() }), send, start, plan, title, sendNow, key, orderTap, inp: () => inp };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;

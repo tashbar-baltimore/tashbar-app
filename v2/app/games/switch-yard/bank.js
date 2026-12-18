@@ -1307,6 +1307,182 @@ var SW_NEW = {
     ["Shmuli looked, the plum was gone.", "Needs and or but", "Two sentences with only a comma. Add but."],
     ["Eli was cold, he was happy.", "Needs and or but", "Two sentences with only a comma. Add but."]
   ],
+  ED3: [   /* GRAM.L03.26 spell past-tense verbs (grammar/g3-34): the lit word is the plain verb; he picks how it changes. The lesson's four rules only: just -ed (two last consonants or two vowels), only -d (ends in e), double the last letter (one short vowel, one last consonant; never x or w), y to i (a consonant before y). No irregular pasts (went, ran), no vowel + y (play), no long words (visit). 5 cars a track. */
+    ['I *look* at my loose tooth.', 'Just -ed', 'look has two vowels before k. Just add -ed: looked.'],
+    ['Eli and I *jump* on the grass.', 'Just -ed', 'jump ends in two consonants, m and p. Just add -ed: jumped.'],
+    ['We *want* a snack.', 'Just -ed', 'want ends in two consonants, n and t. Just add -ed: wanted.'],
+    ['I *help* Abba in the yard.', 'Just -ed', 'help ends in two consonants, l and p. Just add -ed: helped.'],
+    ['I *pull* the wagon.', 'Just -ed', 'pull ends in ll, two consonants. Just add -ed: pulled.'],
+    ['I *smile* at the dentist.', 'Only -d', 'smile ends in e. Add only -d: smiled.'],
+    ['Ima and I *bake* a cake.', 'Only -d', 'bake ends in e. Add only -d: baked.'],
+    ['I *wave* to Zeidy.', 'Only -d', 'wave ends in e. Add only -d: waved.'],
+    ['Please *close* the door.', 'Only -d', 'close ends in e. Add only -d: closed.'],
+    ['I *taste* the soup.', 'Only -d', 'taste ends in e. Add only -d: tasted.'],
+    ['I *hop* on one foot.', 'Double it', 'hop: one short o, one last p. Double the p, add -ed: hopped.'],
+    ['We *clap* for Shmuli.', 'Double it', 'clap: one short a, one last p. Double the p, add -ed: clapped.'],
+    ['Do not *drop* the tooth!', 'Double it', 'drop: one short o, one last p. Double the p, add -ed: dropped.'],
+    ['The bus will *stop* here.', 'Double it', 'stop: one short o, one last p. Double the p, add -ed: stopped.'],
+    ['I *hug* my little brother.', 'Double it', 'hug: one short u, one last g. Double the g, add -ed: hugged.'],
+    ['Babies *cry* at night.', 'y to i', 'cry: r before y. Change y to i, add -ed: cried.'],
+    ['I *try* to wiggle the tooth.', 'y to i', 'try: r before y. Change y to i, add -ed: tried.'],
+    ['I *carry* my bag to school.', 'y to i', 'carry: r before y. Change y to i, add -ed: carried.'],
+    ['The towels *dry* in the sun.', 'y to i', 'dry: r before y. Change y to i, add -ed: dried.'],
+    ['We *hurry* to the bus.', 'y to i', 'hurry: r before y. Change y to i, add -ed: hurried.']
+  ],
+  PL3: [   /* GRAM.L03.17 spelling plural nouns (grammar/g3-22): -s, -es, -ies, and new today -ves for the lesson's five f-words (leaf, shelf, knife, loaf, half). Left out as the lesson does: hoof, scarf, dwarf, roof, chef, bus, every o word. A vowel + y (tray, toy) goes to -s. 5 cars a track. */
+    ['Fill my *cup* with milk.', '-s', 'cup: most nouns just add -s. cups.'],
+    ['The *ship* sailed away.', '-s', 'ship: most nouns just add -s. ships.'],
+    ['Hand me the *tray*.', '-s', 'tray ends in a + y. A vowel before y: just add -s. trays.'],
+    ['The *kite* flew up high.', '-s', 'kite: most nouns just add -s. kites.'],
+    ['The baby has a new *toy*.', '-s', 'toy ends in o + y. A vowel before y: just add -s. toys.'],
+    ['A *fox* hid in the bush.', '-es', 'fox ends in x. Add -es: foxes.'],
+    ['Sit on the *bench*.', '-es', 'bench ends in ch. Add -es: benches.'],
+    ['Dry the *dish*, please.', '-es', 'dish ends in sh. Add -es: dishes.'],
+    ['Fill the *glass* with juice.', '-es', 'glass ends in s. Add -es: glasses.'],
+    ['Zeidy has a gold *watch*.', '-es', 'watch ends in ch. Add -es: watches.'],
+    ['Eli ate a sweet *cherry*.', '-ies', 'cherry ends in r + y. A consonant before y: change y to i, add -es. cherries.'],
+    ['The *puppy* wagged its tail.', '-ies', 'puppy ends in p + y. Change y to i, add -es: puppies.'],
+    ['The *baby* is sleeping.', '-ies', 'baby ends in b + y. Change y to i, add -es: babies.'],
+    ['The *bunny* hopped away.', '-ies', 'bunny ends in n + y. Change y to i, add -es: bunnies.'],
+    ['Dov rode a *pony*.', '-ies', 'pony ends in n + y. Change y to i, add -es: ponies.'],
+    ['A *leaf* fell in the pool.', '-ves', 'leaf ends in f. Change f to v, add -es: leaves.'],
+    ['The *shelf* is full of books.', '-ves', 'shelf ends in f. Change f to v, add -es: shelves.'],
+    ['Use a *knife* to cut it.', '-ves', 'knife ends in fe. Change f to v, add -s: knives.'],
+    ['Ima baked a *loaf* of bread.', '-ves', 'loaf ends in f. Change f to v, add -es: loaves.'],
+    ['Eli ate *half* of the pie.', '-ves', 'half ends in f. Change f to v, add -es: halves.']
+  ],
+  SN3: [   /* GRAM.L03.18 special nouns (grammar/g3-23): pants, pajamas, glasses, scissors are always more than one (these, are, were); sheep and moose are the same for one and more, and the words around them tell how many. Glasses only where a drinking glass cannot fit. No deer, fish, a pair of, possessives. */
+    ['My new pants _ blue.', 'are', 'Pants are always more than one: are.', 'is'],
+    ['The scissors _ sharp.', 'are', 'Scissors are always more than one: are.', 'is'],
+    ['My pajamas _ on the bed.', 'are', 'Pajamas are always more than one: are.', 'is'],
+    ['The glasses on his nose _ new.', 'are', 'Glasses for his eyes are always more than one: are.', 'is'],
+    ['_ pants are muddy.', 'These', 'Pants are always more than one: these.', 'This'],
+    ['_ scissors cut paper.', 'These', 'Scissors are always more than one: these.', 'This'],
+    ['_ pajamas are soft.', 'These', 'Pajamas are always more than one: these.', 'This'],
+    ['Yesterday my pajamas _ wet.', 'were', 'Pajamas are always more than one: were.', 'was'],
+    ['My pants _ torn yesterday.', 'were', 'Pants are always more than one: were.', 'was'],
+    ['The scissors _ in the box yesterday.', 'were', 'Scissors are always more than one: were.', 'was'],
+    ['Abba reads with glasses. Where _ his glasses?', 'are', 'Glasses for his eyes are always more than one: are.', 'is'],
+    ['One sheep ate. Then three _ ate.', 'sheep', 'Sheep is the same for one and more: three sheep.', 'sheeps'],
+    ['I saw two _ in the woods.', 'moose', 'Moose is the same for one and more: two moose.', 'mooses'],
+    ['Many _ ran up the hill.', 'sheep', 'Sheep is the same for one and more: many sheep.', 'sheeps'],
+    ['Three _ swam in the lake.', 'moose', 'Moose is the same for one and more: three moose.', 'mooses'],
+    ['The farmer has ten _.', 'sheep', 'Sheep is the same for one and more: ten sheep.', 'sheeps'],
+    ['A sheep _ in the barn.', 'is', 'A sheep is one: is.', 'are'],
+    ['Five sheep _ in the field.', 'are', 'Five sheep are more than one: are.', 'is'],
+    ['One moose _ by the lake.', 'is', 'One moose is one: is.', 'are'],
+    ['Two moose _ in the snow.', 'are', 'Two moose are more than one: are.', 'is']
+  ],
+  PS3: [   /* GRAM.L03.20 singular possessive nouns (grammar/g3-26): one owner adds 's. A plain plural that owns nothing gets no mark (cards, boots). No owner ends in s; no its; every common-noun owner is pinned (one donkey) so boy's and boys' never meet. */
+    ['_ barn is red.', "Zeidy's", "Zeidy owns the barn. One owner: add 's.", 'Zeidys'],
+    ['Eli found _ hat.', "Dov's", "The hat belongs to Dov. One owner: add 's.", 'Dovs'],
+    ["The _ mouth is big. (one donkey)", "donkey's", "One donkey owns the mouth: add 's.", 'donkeys'],
+    ['_ wagon is full of hay.', "Abba's", "Abba owns the wagon. One owner: add 's.", "Abbas'"],
+    ['The _ boots are muddy. (one farmer)', "farmer's", "One farmer owns the boots: add 's.", 'farmers'],
+    ['_ ears are long.', "Pita's", "Pita owns the ears. One owner: add 's.", "Pitas'"],
+    ['The _ tail is short. (one cow)', "cow's", "One cow owns the tail: add 's.", 'cows'],
+    ['_ kite flew high.', "Shmuli's", "Shmuli owns the kite. One owner: add 's.", 'Shmulis'],
+    ['The _ nest is in the tree. (one bird)', "bird's", "One bird owns the nest: add 's.", 'birds'],
+    ['_ shirt is clean.', "Avi's", "Avi owns the shirt. One owner: add 's.", 'Avis'],
+    ['The _ bowl is empty. (one dog)', "dog's", "One dog owns the bowl: add 's.", 'dogs'],
+    ['_ book is on the shelf.', "Chaim's", "Chaim owns the book. One owner: add 's.", 'Chaims'],
+    ['The _ wheel is stuck. (one wagon)', "wagon's", "The wheel is part of one wagon: add 's.", 'wagons'],
+    ['Eli has two _.', 'cards', 'More than one card, and they own nothing: no mark.', "card's"],
+    ['Dov picked five _.', 'plums', 'More than one plum, and they own nothing: no mark.', "plum's"],
+    ['Three _ ran into the barn.', 'cows', 'More than one cow, and they own nothing: no mark.', "cow's"],
+    ['Zeidy has two red _.', 'sheds', 'More than one shed, and they own nothing: no mark.', "shed's"],
+    ['Eli put on his _.', 'boots', 'More than one boot, and they own nothing: no mark.', "boot's"],
+    ['The baby has six _.', 'toys', 'More than one toy, and they own nothing: no mark.', "toy's"],
+    ['Eli fed the three _.', 'hens', 'More than one hen, and they own nothing: no mark.', "hen's"]
+  ],
+  PP3: [   /* GRAM.L03.21 plural possessive nouns (grammar/g3-27): more than one owner ending in s adds only the mark (boys'); men, children, geese add 's. Every car says how many owners, so boy's and boys' never meet. No owner that ends in s when there is one; no people, mice, sheep. */
+    ["Two boys share a ball. The _ ball is red.", "boys'", "Two boys: boys ends in s, so add only the mark.", "boy's"],
+    ["Three cats share a bed. The _ bed is soft.", "cats'", "Three cats: cats ends in s, so add only the mark.", "cat's"],
+    ["Many men came to shul. The _ hats are black.", "men's", "Men does not end in s: add 's.", "mens'"],
+    ["The children have a garden. The _ garden is green.", "children's", "Children does not end in s: add 's.", "childrens'"],
+    ["The geese have a pond. The _ pond is cold.", "geese's", "Geese does not end in s: add 's.", "geeses'"],
+    ["Two dogs share a bowl. The _ bowl is full.", "dogs'", "Two dogs: dogs ends in s, so add only the mark.", "dog's"],
+    ["Four horses pull a cart. The _ cart is big.", "horses'", "Four horses: horses ends in s, so add only the mark.", "horse's"],
+    ["The men built a sukkah. The _ sukkah is tall.", "men's", "Men does not end in s: add 's.", "mens'"],
+    ["Two birds share a nest. The _ nest is round.", "birds'", "Two birds: birds ends in s, so add only the mark.", "bird's"],
+    ["The children read books. The _ books are new.", "children's", "Children does not end in s: add 's.", "childrens'"],
+    ["Five cows share a barn. The _ barn is red.", "cows'", "Five cows: cows ends in s, so add only the mark.", "cow's"],
+    ["The geese made a nest. The _ nest is by the lake.", "geese's", "Geese does not end in s: add 's.", "geeses'"],
+    ["Two brothers share a room. The _ room is neat.", "brothers'", "Two brothers: brothers ends in s, so add only the mark.", "brother's"],
+    ["Two farmers share a truck. The _ truck is old.", "farmers'", "Two farmers: farmers ends in s, so add only the mark.", "farmer's"],
+    ["Six ducks share a pond. The _ pond is deep.", "ducks'", "Six ducks: ducks ends in s, so add only the mark.", "duck's"],
+    ["The children made a sign. The _ sign is big.", "children's", "Children does not end in s: add 's.", "childrens'"],
+    ["One boy has a kite. The _ kite is blue.", "boy's", "One boy: add 's.", "boys'"],
+    ["One cat has a toy. The _ toy is small.", "cat's", "One cat: add 's.", "cats'"],
+    ["One dog has a bone. The _ bone is big.", "dog's", "One dog: add 's.", "dogs'"],
+    ["One horse has a bell. The _ bell rings.", "horse's", "One horse: add 's.", "horses'"]
+  ],
+  VB3: [   /* GRAM.L03.22 verbs (grammar/g3-29): a verb tells what the subject does or is (is, are, was, were). Each car has exactly one verb; the other lever is a thing word, often one that can be an action elsewhere (splash, nap, hug), or a describing word after is. No helping verbs, no to + verb, no have, got, felt, looked, seemed. */
+    ['Eli made a big splash.', 'made', 'What did Eli do? He made. Splash is a thing here.', 'splash'],
+    ['Dov took a nap.', 'took', 'What did Dov do? He took. Nap is a thing here.', 'nap'],
+    ['Zeidy gave Eli a hug.', 'gave', 'What did Zeidy do? He gave. Hug is a thing here.', 'hug'],
+    ['Shmuli hid a yawn.', 'hid', 'What did Shmuli do? He hid. Yawn is a thing here.', 'yawn'],
+    ['Abba fixed the fan.', 'fixed', 'What did Abba do? He fixed. Fan is a thing.', 'fan'],
+    ['Avi tried a high jump.', 'tried', 'What did Avi do? He tried. Jump is a thing here.', 'jump'],
+    ['The ship was fast.', 'was', 'What is the ship? It was fast. Was is the verb.', 'fast'],
+    ['The boys are happy.', 'are', 'What are the boys? They are happy. Are is the verb.', 'boys'],
+    ['The sea is calm.', 'is', 'What is the sea? It is calm. Is is the verb.', 'sea'],
+    ['The sails were white.', 'were', 'What were the sails? They were white. Were is the verb.', 'white'],
+    ['Pita carried the sack.', 'carried', 'What did Pita do? He carried. Pita is who.', 'Pita'],
+    ['The ship sailed across the bay.', 'sailed', 'What did the ship do? It sailed. Ship is a thing.', 'ship'],
+    ['A gull landed on the mast.', 'landed', 'What did the gull do? It landed. Gull is who.', 'gull'],
+    ['Shmuli pulled the rope.', 'pulled', 'What did Shmuli do? He pulled. Shmuli is who.', 'Shmuli'],
+    ['The wind blew hard.', 'blew', 'What did the wind do? It blew. Wind is a thing.', 'wind'],
+    ['Eli waved to Zeidy.', 'waved', 'What did Eli do? He waved.', 'Zeidy'],
+    ['The waves hit with a crash.', 'hit', 'What did the waves do? They hit. Crash is a thing here.', 'crash'],
+    ['Dov drew a big ship.', 'drew', 'What did Dov do? He drew. Dov is who.', 'Dov'],
+    ['The water was cold.', 'was', 'What was the water? It was cold. Was is the verb.', 'water'],
+    ['The crab dug a hole.', 'dug', 'What did the crab do? It dug. Crab is who.', 'crab']
+  ],
+  IR3: [   /* GRAM.L03.35 irregular past verbs (grammar/g3-49): only its ten verbs (went, saw, ate, came, sat, ran, gave, took, made, wrote); every car has a past cue (Yesterday, Last night); the wrong lever is the -ed form or the present, never gone, eaten, seen, taken, given, written. */
+    ["Yesterday Eli _ to the park.", "went", "Go changes in the past: went.", "goed"],
+    ["Last night the boys _ to Zeidy.", "went", "Last night is the past. Go changes: went.", "go"],
+    ["Yesterday Dov _ a rainbow.", "saw", "See changes in the past: saw.", "seed"],
+    ["Last night Avi _ the moon.", "saw", "Last night is the past. See changes: saw.", "see"],
+    ["Yesterday Chaim _ soup.", "ate", "Eat changes in the past: ate.", "eated"],
+    ["Last night Eli _ an apple.", "ate", "Last night is the past. Eat changes: ate.", "eats"],
+    ["Yesterday Zeidy _ to visit.", "came", "Come changes in the past: came.", "comed"],
+    ["Last night the boys _ home late.", "came", "Last night is the past. Come changes: came.", "come"],
+    ["Yesterday Hop _ on a chair.", "sat", "Sit changes in the past: sat.", "sitted"],
+    ["Last night Abba _ by the fire.", "sat", "Last night is the past. Sit changes: sat.", "sits"],
+    ["Yesterday Shmuli _ fast.", "ran", "Run changes in the past: ran.", "runned"],
+    ["Last night the dog _ away.", "ran", "Last night is the past. Run changes: ran.", "runs"],
+    ["Yesterday Abba _ Eli a hug.", "gave", "Give changes in the past: gave.", "gived"],
+    ["Last night Zeidy _ the boys a treat.", "gave", "Last night is the past. Give changes: gave.", "gives"],
+    ["Yesterday Dov _ the bus.", "took", "Take changes in the past: took.", "taked"],
+    ["Last night Eli _ a bath.", "took", "Last night is the past. Take changes: took.", "takes"],
+    ["Yesterday Shmuli _ a cake.", "made", "Make changes in the past: made.", "maked"],
+    ["Last night Abba _ soup.", "made", "Last night is the past. Make changes: made.", "makes"],
+    ["Yesterday Avi _ a letter.", "wrote", "Write changes in the past: wrote.", "writed"],
+    ["Last night Eli _ a note.", "wrote", "Last night is the past. Write changes: wrote.", "write"]
+  ],
+  PL5: [   /* GRAM.L05.12 singular and plural nouns (grammar/g5-15): the lesson's spelling rules, its own kinds of words, new sentences (PL4 is Level 4). -ves only for the lesson's five f-words (leaf, loaf, shelf, half, knife); no roof, chief, scarf, hoof; no -o words; no fish, sheep, deer. A vowel + y (tray, donkey) goes to -s, so the last letter never decides alone. 5 cars a track. */
+    ['A *gull* flew over the dock.', '-s', 'gull: most nouns just add -s. gulls.'],
+    ['We sailed in a small *boat*.', '-s', 'boat: most nouns just add -s. boats.'],
+    ['Tie the *rope* to the post.', '-s', 'rope: most nouns just add -s. ropes.'],
+    ['Carry the *tray* with care.', '-s', 'tray ends in a + y. A vowel before y: just add -s. trays.'],
+    ['The *donkey* pulled the cart.', '-s', 'donkey ends in e + y. A vowel before y: just add -s. donkeys.'],
+    ['Sit on the *bench* by the door.', '-es', 'bench ends in ch. Add -es: benches.'],
+    ['Wash the *dish* in the sink.', '-es', 'dish ends in sh. Add -es: dishes.'],
+    ['A *fox* ran into the woods.', '-es', 'fox ends in x. Add -es: foxes.'],
+    ['Fill the *glass* with water.', '-es', 'glass ends in s. Add -es: glasses.'],
+    ['He found a *match* in the box.', '-es', 'match ends in ch. Add -es: matches.'],
+    ['Our *family* ate in the sukkah.', '-ies', 'family ends in l + y. A consonant before y: change y to i, add -es. families.'],
+    ['The *pony* trotted by.', '-ies', 'pony ends in n + y. Change y to i, add -es: ponies.'],
+    ['He ate a red *cherry*.', '-ies', 'cherry ends in r + y. Change y to i, add -es: cherries.'],
+    ['We went to a bar mitzvah *party*.', '-ies', 'party ends in t + y. Change y to i, add -es: parties.'],
+    ['Put a *penny* in the pushka.', '-ies', 'penny ends in n + y. Change y to i, add -es: pennies.'],
+    ['A red *leaf* fell on the path.', '-ves', 'leaf ends in f. Change f to v, add -es: leaves.'],
+    ['Abba cut a *loaf* of challah.', '-ves', 'loaf ends in f. Change f to v, add -es: loaves.'],
+    ['The seforim sit on the *shelf*.', '-ves', 'shelf ends in f. Change f to v, add -es: shelves.'],
+    ['Eat *half* of the apple.', '-ves', 'half ends in f. Change f to v, add -es: halves.'],
+    ['Pass Abba the bread *knife*.', '-ves', 'knife ends in fe. Change f to v, add -s: knives.']
+  ],
   Y3: [   /* GRAM.L03.15 plurals of nouns ending in y (grammar/g3-19): consonant before y: change y to i, add es; vowel before y: add s. No names, no -ie words, no money/guy. */
     ['I see a bunny. Now I see two _.', 'bunnies', 'n before y: y to i, add es: bunnies.', 'bunnys'],
     ['Put the cup on the tray. Bring two _.', 'trays', 'a before y is a vowel: add s: trays.', 'traies'],
@@ -1622,6 +1798,11 @@ var SW_LEVELS = [
   {id: "PR2", ch: "q1", op: "pick", skill: "GRAM.L02.29", name: "In, On, Under"},
   {id: "JN2", ch: "q1", op: "jn", skill: "GRAM.L02.30", name: "Two Become One"},
   {id: "Y3", ch: "q2", op: "pick", skill: "GRAM.L03.15", name: "Bunnies and Trays"},
+  {id: "PL3", ch: "q2", op: "plur4", skill: "GRAM.L03.17", name: "Leaves and Shelves"},
+  {id: "SN3", ch: "q2", op: "pick", skill: "GRAM.L03.18", name: "Sheep and Scissors"},
+  {id: "PS3", ch: "q2", op: "pick", skill: "GRAM.L03.20", name: "Zeidy's Barn"},
+  {id: "PP3", ch: "q2", op: "pick", skill: "GRAM.L03.21", name: "The Boys' Ball"},
+  {id: "VB3", ch: "q2", op: "find", skill: "GRAM.L03.22", name: "Find the Verb"},
   {id: "N1", ch: "p1", op: "ppt", skill: "LANG.GRAM.L01.01", name: "Naming Words"},
   {id: "N2", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 1", also: ["GRAM.L02.07"]},
   {id: "N3", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 2"},
@@ -1641,8 +1822,10 @@ var SW_LEVELS = [
   {id: "J2", ch: "p4", op: "pos3", skill: "LANG.GRAM.L04.04", name: "What Job Does It Do? 2"},
   {id: "J3", ch: "p4", op: "pos4", skill: "LANG.GRAM.L04.04", name: "What Job Does It Do? 3"},
   {id: "B1", ch: "p4", op: "abs", skill: "LANG.GRAM.L04.05", name: "Kindness and Courage", also: ["GRAM.L03.13", "GRAM.L05.11"]},
+  {id: "ED3", ch: "p5", op: "ed4", skill: "GRAM.L03.26", name: "Yesterday's Train"},
+  {id: "IR3", ch: "p5", op: "pick", skill: "GRAM.L03.35", name: "Went, Saw, Ate"},
   {id: "T3", ch: "p5", op: "time", skill: "LANG.GRAM.L04.06", name: "Walked,  Walk,  Will Walk", also: ["GRAM.L04.12", "GRAM.L05.22"]},
-  {id: "T4", ch: "p5", op: "time", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 1", also: ["GRAM.L03.35"]},
+  {id: "T4", ch: "p5", op: "time", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 1"},
   {id: "F2", ch: "p5", op: "fix", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 2", also: ["GRAM.L04.17", "GRAM.L05.27"]},
   /* Level 4 sentence lines (2.0 lessons grammar/g4-1 .. g4-5, seat 3G 2026-12-16): The Night Express */
   {id: "K4", ch: "q4", op: "kind4", skill: "GRAM.L04.01", name: "Four Kinds of Sentences"},
@@ -1653,6 +1836,7 @@ var SW_LEVELS = [
   {id: "RO4", ch: "q4", op: "run", skill: "GRAM.L04.06", name: "Run-ons"},
   {id: "CN4", ch: "q4", op: "cap", skill: "GRAM.L04.07", name: "Names at Night"},
   {id: "PL4", ch: "q4", op: "plur4", skill: "GRAM.L04.08", name: "Spell the Plural"},
+  {id: "PL5", ch: "q4", op: "plur4", skill: "GRAM.L05.12", name: "Plurals at Sea"},
   {id: "PL9", ch: "q4", op: "pick", skill: "GRAM.L04.09", name: "Plurals and Groups"},
   {id: "PO4", ch: "q4", op: "pick", skill: "GRAM.L04.10", name: "Who Owns It?"},
   {id: "AG4", ch: "q4", op: "pick", skill: "GRAM.L04.13", name: "The Crew Agrees"},
@@ -1666,7 +1850,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
 (function () {
   var NEW = SW_NEW;
   /* the tracks of each kind of line (1.0's GSW_TRACKS + the 2.0 Level 2 kinds) */
-  var TR = { hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
+  var TR = { ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
     join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
@@ -1674,7 +1858,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
-  var COL = { When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
+  var COL = { 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
     'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', Correct: '#2f9e57', 'Run-on': '#d0451b', 'Linking verb': '#2f6fd0', 'Helping verb': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
@@ -1718,7 +1902,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
-    kind4: 'What kind of sentence is it?', hww: "How, when or where?", jn: "Which kind of car is it?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
+    kind4: 'What kind of sentence is it?', ed4: "How do you add -ed?", hww: "How, when or where?", jn: "Which kind of car is it?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
@@ -1749,11 +1933,17 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     lnk: ['Look right after the yellow verb.', 'An -ing verb comes next? It helps: were eating.', 'A word that names or tells about the subject? It links: the sea was calm.'],
     run: ['Read it all. Find each part that could stand alone.', 'Two sentences with no mark between, or only a comma? Run-on.', 'A period between them, or a comma with a joining word (and, but, or)? Correct.'],
     plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],
+    ed4: ["Look at the end of the lit verb.", "Ends in e? Add only -d. A consonant and y? Change y to i, add -ed.", "One short vowel and one last letter? Double it. Two consonants or two vowels? Just -ed."],
     hww: ["Read the sentence. Find the lit word.", "Does it tell how it was done, like slowly? How.", "Does it tell when, like soon? When. Where, like outside? Where."],
     jn: ["Read the whole car.", "Two whole sentences with a comma and and or but? Two joined. Two sentences with only a comma? Needs and or but.", "Two names or two actions, but one sentence? One sentence."],
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
   var STEPS_LV = {
+    IR3: ['Find the time word: Yesterday or Last night. It is the past.', 'Some verbs change in the past: go, went; see, saw; eat, ate.', 'They never add -ed: not goed, not eated.'],
+    SN3: ['Read the whole car. Find the noun.', 'Pants, pajamas, glasses, scissors: always more than one. These, are, were.', 'Sheep and moose: one or more? Read the words around it.'],
+    PS3: ['Read the whole car.', "Does one owner have something? Add 's: Zeidy's barn.", 'More than one, and they own nothing? No mark: two cards.'],
+    PP3: ['Read the first line. How many owners?', "More than one and it ends in s? Add only the mark: boys'.", "One owner, or men, children, geese? Add 's."],
+    VB3: ['Find who or what the sentence is about.', 'Ask: what does it do? Or what is it?', 'That word is the verb. A thing word, like splash or nap, is not.'],
     HV4: ['Find the action: the main verb.', 'The helper comes right before it: has, have, had, is, are, was, were, will, can.', 'Not is not a verb. Skip it.'],
     PG4: ['Find when: right now, last night, tomorrow?', 'Now: am, is, are. Before: was, were. Later: will be.', 'Then match: one, more than one, or I.'],
     CM4: ['Read why: a rule? able? not sure? allowed?', 'A rule: must. Able: can. Not sure or allowed: may.', 'After can, may, must: the plain verb.'],
@@ -1780,7 +1970,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     SS4: ['Find the verb first.', 'Ask: who or what did it? That is the complete subject.', 'Its main word is the simple subject, not a describing word.'],
     O12: ['Read the sentence. Does something belong to someone?', 'Yes? Add the owner\'s mark: Eli\'s hat.', 'Just more than one? No mark: two cakes.']
   };
-  var ASK_LV = { AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
+  var ASK_LV = { IR3: "Which verb fits?", SN3: "Which word fits?", PS3: "Which word fits?", PP3: "Which owner word fits?", VB3: "Which word is the verb?", AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
 
   var L = SW_LEVELS, C = SW_CHAPTERS, BY = {};
   L.forEach(function (l, n) { l.n = n; l.items = (OLD[l.id] || NEW[l.id]); l.count = l.items.length; l.kind = l.id.charAt(0) === 'J' && l.ch === 'p4' && l.op !== 'pos4' ? 'J' : l.op; BY[l.id] = l; });
@@ -1801,7 +1991,9 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     },
     judge: function (lv, i, pick) { var d = D(lv, i); if (!d) return { ok: false, right: null }; return { ok: String(pick) === String(d[1]), right: String(d[1]) }; },
     /* after an answer: the reason, and the sentence made whole (a two-word line: the word in its gap) */
-    reveal: function (lv, i) { var l = BY[lv], d = D(lv, i); if (!d) return null; var why = reason(l, d); why = why.charAt(0).toUpperCase() + why.slice(1);   /* a reason is a sentence: it starts with a capital */
+    reveal: function (lv, i) { var l = BY[lv], d = D(lv, i); if (!d) return null; var why = reason(l, d), lit = (/\*([^*]+)\*/.exec(d[0]) || [])[1];
+      if (lit && /^[a-z]/.test(lit) && (why.indexOf(lit + ' ') === 0 || why.indexOf(lit + ':') === 0)) why = 'The word ' + why;   /* SW-10 review: a reason that opens with the lit word keeps it small (drop, not Drop) */
+      why = why.charAt(0).toUpperCase() + why.slice(1);   /* a reason is a sentence: it starts with a capital */
       return { why: why, whole: PAIR[l.op] && l.op !== 'find' ? plain(d[0]).replace('_', d[1]).replace(/\s*\([^()]*\)$/, '') : '' }; },   /* SW-8 review: the answer line without the ( ) note */
     howTo: function (lv) { var l = BY[lv]; if (!l) return null; var steps = STEPS_LV[lv] || STEPS[l.kind] || STEPS[l.op];
       var j = 0, d = l.items[j], ex = PAIR[l.op] ? plain(d[0]).replace('_', '___') + ' ' + reason(l, d) : plain(d[0]) + ' ' + reason(l, d) + ' So it goes on the ' + (NAME[d[1]] || d[1]) + ' track.';

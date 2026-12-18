@@ -200,3 +200,18 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 - New colors: When purple, Where green (When was teal, too close to green on the knobs). JN2 ask: "Which kind of car is it?" (8 words or fewer).
 - Tests: bank ok (63 lines, 1456 cars); half.js static 0 fails; Coming soon 96 -> 91. Looked at JN2 at 390 (car: three levers fit) and AV2 at 1366 (miss: 'Politely tells how Eli asked. It goes to How.'), 0 errors.
 - REVIEW asked: SW-9. Next (exact): while it waits, review the oldest unclaimed row I did not build; when it comes back, fix every point. Then batch 7: ED3 (g3-34: spell -ed, double the last letter, y to i), PL5 (g5-15: -s / -es / -ies, 3 tracks), then g3-4, g3-5, g3-7, g3-8 (batch 5 plan above: SP3 etc.), then ZOOM-AND-TRICKS.
+- 2026-12-18 07:11 UTC (3G): SW-9 waits on 1L3 (claimed 06:48). While it waits (review gate): reviewed CASE-LL-A (needs work small: G440 Shimon!/Katz!), CASE-ZOOM (PASS, feel 4 new 3), GRAM-G3-I (PASS). Also corrected my claim times on the board (I had written times ahead of the clock).
+- Next step: when SW-9 comes back, fix its notes; then batch 7 (ED3 g3-34, PL5 g5-15, then g3-4, g3-5, g3-7, g3-8, g3-10..12); after Coming soon, ZOOM-AND-TRICKS (model Snowline; the Case Files version is a short read: game.js right()/fastMs/STREAK/trickPop, world.js TRICKS).
+### Batch 7 (built 2026-12-18 07:48 UTC, 3G): ED3 (g3-34) and PL5 (g5-15)
+- SW-9 PASS (1L3, 0 wrong, no notes).
+- ED3 Yesterday's Train, chapter p5 (The Clock Line, before T3): new op ed4, tracks Just -ed / Only -d / Double it / y to i (the lesson's own bin words, shortened), 5 cars a track, the lit word is the plain verb in a now sentence. Left out as the lesson does: irregulars, vowel + y, x and w, long words.
+- PL5 Plurals at Sea, chapter q4 after PL4: op plur4 with g5-15's words; -ves only its five f-words. 'key' became 'donkey' (the bank test reads the word key in a page item as a leaked key).
+- half.js g3-34 and g5-15; program.json both lines; switch-yard.js L390 adds ED3, PL5. Bank 65 lines, 1496 cars ok; 390 ED3, PL5 ok; looks 0 errors.
+- Next step: wait for SW-10; then g3-4, g3-5, g3-7, g3-8, g3-10..12 (check each lesson's rules first); after Coming soon, ZOOM-AND-TRICKS.
+- 08:22 UTC: SW-10 PASS (3L4, 0 wrong in 40 cars). Note 1 fixed for every line: a reason that opens with the small lit word now reads "The word drop: ..." (bank.js reveal), so the plain word is never capitalized (480 cars in 19 lines, e.g. N1 "The word teacher names a person."). Note 2 (12 cars a play, 20 a line) needs nothing. Bank ok; 390 ED3, N1, C9 ok.
+- Next step: g3-4, g3-5, g3-7, g3-8, g3-10..12 (read each lesson's rules first); after Coming soon, ZOOM-AND-TRICKS.
+### Batch 8 (built 2026-12-18 08:34 UTC, 3G): PL3, SN3, PS3, PP3, VB3 (q2) and IR3 (p5)
+- Lessons g3-22, g3-23, g3-26, g3-27, g3-29, g3-49. Rules in each line's head comment. VB3: the find op's levers follow the sentence order, so the bank test wants the right word on each side about half the time: 10 cars use the subject as the other lever.
+- IR3 for g3-49: T4 had also GRAM.L03.35 (a new lesson from 3L2 today), but T4 uses brought and thought, which g3-49 does not teach; so g3-49 got its own line and T4 lost that also (program.json too).
+- Review SW-11 asked. Next step after it: g3-25 (combining sentences), g3-32, g3-33, g3-36, g3-37 (read each lesson's head first); after Coming soon, ZOOM-AND-TRICKS.
+- 09:38 UTC: SW-11 PASS (3L2, 0 wrong in 120 cars). Its note fixed: IR3 cars now use names, no I, we, me, us or his (g3-49 keeps pronouns for Lesson 51). Bank ok; 390 IR3 ok. Next step: batch 9: g3-25, g3-32, g3-33, g3-36, g3-37 (read each lesson's head first).

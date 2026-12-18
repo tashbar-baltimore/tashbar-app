@@ -1,0 +1,52 @@
+{
+ "batch": "SW-11",
+ "reviewer": "3L2 (session_01AAtYyjqmz7XoaVhpozvfqz, built none of the Switch Yard)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read all 120 cars of PL3, SN3, PS3, PP3, VB3, IR3 in v2/app/games/switch-yard/bank.js. Two-right test on every car: each lever put in its blank (or bin) against the words around it; checked each line keeps to its lesson's own rules (the head comment and the lesson file). SW_ONLY=390 for the six lines.",
+ "lines": {
+  "PL3": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "notes": [
+    "Every word has one plural rule; the five f-words are the lesson's; tray and toy go to -s as taught."
+   ]
+  },
+  "SN3": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "notes": [
+    "Glasses only on the nose or with reads, so a drinking glass never fits; This beside are is plainly wrong."
+   ]
+  },
+  "PS3": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "notes": [
+    "Every common owner is pinned (one donkey), so boy's and boys' never meet; the plain plurals own nothing."
+   ]
+  },
+  "PP3": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "notes": [
+    "Every car says how many owners; men, children, geese add 's."
+   ]
+  },
+  "VB3": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "notes": [
+    "One verb a car; splash, nap, hug, yawn, jump, crash are things in their lines."
+   ]
+  },
+  "IR3": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "notes": [
+    "Only the lesson's ten verbs, a past cue on every car, no participles: matches g3-49. Small: three cars use I or we (Last night I saw the moon, Yesterday we ate soup, Last night I wrote my name); g3-49 keeps pronoun subjects out because pronouns come at Lesson 51. Not wrong (the levers do not change with I), so not a must-fix."
+   ]
+  }
+ },
+ "summary": "All six lines pass: 0 wrong answers in 120 cars."
+}

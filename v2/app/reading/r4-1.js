@@ -95,7 +95,7 @@ GRU({
       P('Why did the mice come?', '', ['The wheat was not me\'usar.', 'The silo was dark and quiet at night.', 'The men fell asleep.'], 0, 'Rabbi Pinchas says: <b>not me\'usar</b>.', { to: 'Why: they did not take maaser.' }),
       P(PR, 'Did the mice leave for good?', ['The mice never came back.', 'He summoned all the mice.', 'Rabbi Pinchas was visiting the town.'], 0, '<b>never came back</b>: they left for good.', { to: 'Proof: “The mice never came back.”' }),
       B('I feel weak.', 'Fix it. Build it.', 'Not strong: <b>weak</b>.', ['week'], { show: fixit('I feel week.') }),
-      So('Sort them.', ['a question', 'proof', 'not proof'], [['Who took the wheat?', 0], ['Why did the mice come?', 0], ['There were the thieves: hundreds of mice!', 1], ['You did not take maaser.', 1], ['Reuven lit a candle.', 2], ['They waited and waited.', 2]], 'Proof answers a question: <b>hundreds of mice; you did not take maaser</b>.')
+      So('Sort them. Proof answers a question.', ['a question', 'proof', 'not proof'], [['Who took the wheat?', 0], ['Why did the mice come?', 0], ['There were the thieves: hundreds of mice!', 1], ['You did not take maaser.', 1], ['Reuven lit a candle.', 2], ['They waited and waited.', 2]], 'Proof answers a question: <b>hundreds of mice; you did not take maaser</b>.')
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin has an answer. What went wrong?', wrote: 'Binyamin says: <b>A cat chased the mice away.</b>',
     opts: ['The story never says that. He has no proof.', 'Cat needs a capital.', 'Mice needs an s.'], right: 0,
