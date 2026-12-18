@@ -7,7 +7,7 @@
    after is or was (there the verb only helps); no where-phrases after the verb (is in the basket); you is never a doer here; a time
    word (now, yesterday) or a past verb in the line always decides the time, so is and was are never both right.
    Two-right test: each pick has one right word; every tap target is in its line once.
-   Who's right?: Eli (we), Avi (L2), Shmuli (check).
+   Who's right?: Eli (we), Chaim (L2), Shmuli (check).
    Builds on: Lesson 37 (verbs that match the doer). Engine: gr-unit.js. Story: Robot Rabbit (g2-robot pages). Seat 3L2. */
 var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
@@ -57,7 +57,7 @@ GRU({
   L2: [
     P(FIT, S('<b>Dov ___ a good builder.</b>'), ['is', 'are', 'am'], 0, 'One boy: <b>is</b>.'),
     P(FIT, S('<b>Shmuli and Dov ___ partners.</b>'), ['are', 'is', 'am'], 0, 'Two boys: <b>are</b>.'),
-    W('Which verb fits? Who\'s right?', S('I ___ ready for show and tell.'), ['Naftali', 'Is. It is one boy.'], ['Avi', 'Am. I goes with am.'], 1, '<b>I am ready.</b>', { c: ['Dovid', 'Are. There is a class.'], pay: 'Avi is right!' }),
+    W('Which verb fits? Who\'s right?', S('I ___ ready for show and tell.'), ['Naftali', 'Is. It is one boy.'], ['Chaim', 'Am. I goes with am.'], 1, '<b>I am ready.</b>', { c: ['Dovid', 'Are. There is a class.'], pay: 'Chaim is right!' }),
     P(FIT, S('<b>The ears ___ paper cups.</b>'), ['are', 'is', 'am'], 0, 'More than one ear: <b>are</b>.'),
     P(FIT, S('<b>Hop ___ curious.</b>'), ['is', 'are', 'am'], 0, 'One bunny: <b>is</b>.'),
     P(FIT, S('<b>We ___ proud of Robo-Hop.</b>'), ['are', 'is', 'am'], 0, 'We is more than one: <b>are</b>.')

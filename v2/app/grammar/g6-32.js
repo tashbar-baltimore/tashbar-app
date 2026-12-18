@@ -21,7 +21,7 @@ var K = 'What kind of sentence is it?', KO = ['simple', 'compound', 'complex'];
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g6-32', code: 'GRAM.L06.32', per: 5, shufPicks: true,
-  skill: 'I can tell simple, compound and complex sentences apart.',
+  skill: 'I can name simple, compound and complex sentences.',
   builds: 'Level 6, Lesson 31: noun clauses',
   game: { game: 'switch-yard', skill: 'GRAM.L06.32' },
   alt: { 'Yosef and Binyamin wept.': ['Binyamin and Yosef wept.'], 'Dov shoveled, and Ezra salted the steps.': ['Ezra salted the steps, and Dov shoveled.'],
