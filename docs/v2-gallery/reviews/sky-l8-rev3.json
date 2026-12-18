@@ -1,0 +1,36 @@
+{
+ "batch": "SKY-L8 (The Sky Bridges chapter c10 'The Star Bridge': levels FN, SL, LN, MS, SY, XP from Level 8 lessons fn9, slope9, line9, solve9, sys9, exp9)",
+ "reviewer": "independent (built none of The Sky Bridges): session_01NmKrTjYpvzhGPYFLkqUd61, seat REV3 (2L2 wrote the six lessons the levels come from; built none of the game or its cards)",
+ "date": "2026-12-18",
+ "kind": "game level review (GREAT-GAMES, all 10, number scores)",
+ "version": "6cde9b7dc",
+ "how": "node v2/tests/sky-bridges.js: 0 fails. Dumped all 144 c10 cards as the screen gets them (SKYBANK.item, choices, judge; SKYHELP.howTo) and solved each from its shown text only with my own parser (docs/v2-all/program/l8-checks/sky-l8-solve.js): 144 of 144 keys right, every answer a whole number above 0, the key always among the beams, every worked line true. Built 2.0 fresh; opened ?lv=SY at 1366x768 and SY, SL, XP at 390x844 (scale 1), opened How to do it: 0 page errors, no sideways scroll.",
+ "scores": {
+  "story": 4,
+  "suspense": 4,
+  "movement": 4,
+  "graphics": 4,
+  "feel": 3,
+  "mistakes": 4,
+  "new": 4,
+  "progress": 4,
+  "sound": 4,
+  "skill": 3
+ },
+ "wrong_answers": [],
+ "result": "NEEDS WORK. 0 wrong answers, but two scores of 3 (feel, skill) from the two must-fix points below.",
+ "must_fix": [
+  "390: the gem counter (blue gem, 0) sits on the card's third line and hides its first words: SY 'meet, y =', SL path 'The slope is'. Most c10 cards are 3 lines at 390, so a boy cannot read the question. Move the gem counter below the card (or give the card room), and check every c10 kind at 390.",
+  "How to do it shows the wrong example for most kinds. howTo() drops an example that contains the card's text before ' = ', and for 'y = ...' cards that is just 'y'. Result: FN rule cards show the pattern example and pattern cards the rule example; LN slope and crossing cards show the find-b example; SY 'They meet at x', 'Where they meet, y' and 'y = kx and x + y' show NO example; every XP divide, power-of-a-power and big-number card shows '3² × 3³ = 3⁵'. Pick the example by card kind (one per kind, numbers not on the card), so each card's example works the same kind of card."
+ ],
+ "top3_for_builder": [
+  "The gem counter hides the third line at 390 (must fix).",
+  "How to do it example by card kind; SY needs its own examples (must fix).",
+  "Small: at 390 an equation breaks inside itself ('y = x' / '+ 6'); keep each equation on one line (nowrap per equation), and the XP level name is cut to 'POWERS AND BIG NUMB...' (a shorter name, e.g. 'Powers and 10ⁿ', fits)."
+ ],
+ "notes": [
+  "Math checked: FN times first then add, x from y, next term, jar n = a + (n-1)d; SL rise over run, table step, tank rate, path; LN m, b, b = y - m x, ride; MS like terms and share first (+, -, + x); SY set equal for x and y, swap in, add them; XP times adds, divide takes away, power of a power multiplies, 10ⁿ from 384,000 etc. All match the lessons' methods.",
+  "Each friend's wrong beam is the lesson's own oops, never equal to the key (checked all 144).",
+  "1366: card on two lines, clear, nothing hidden."
+ ]
+}

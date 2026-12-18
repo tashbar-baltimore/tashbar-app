@@ -1,0 +1,122 @@
+{
+ "batch": "WS-G6-C",
+ "reviewer": "REV3 (session_018i8rBvUyK3ggNF77eCW9yY, built none of Word Study)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read ws11-ws15 line by line (maker ws-unit.js: spelling items say the word first, sort cards carry 🔊). Two-right test on every sort card against every bin, every rhyme set (true rhymes, near-miss wrong cards), every Who's right? (one right spelling; right faces Dovid, Chaim, Eli, Avi, Naftali), every oops (3 choices, one true reason), every paragraph fix list (6 each, real fixes), every rule against its words (family word: importance, difference, excellence; ation/ative, ition/itive; generous to generosity; drop or keep the e; soft c/g keeps e before able), every sentence and clue (12 ÷ 3 = 4: the quotient). G2ONLY ws11-ws15: 10 OK 0 FAIL (1366 and 390 with misses).",
+ "lessons": {
+  "g6-words/ws11": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "g6-words/ws12": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Sort card pat? (patient) also reads as patent with ent; the 🔊 settles it, so not two-right."
+   ]
+  },
+  "g6-words/ws13": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "g6-words/ws14": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Paragraph writes \"rebbe\"; Level 6 Unit 6 and the other lessons write \"Rebbi\". One spelling.",
+    "Rhyme set \"need / seed, feed\" has no link to the unit words; a ship or ment word would fit better (e.g. \"fun / sun, run\" is no better; try \"pay\" style)."
+   ]
+  },
+  "g6-words/ws15": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Sort cards car? (careful) and notic? (noticeable) could also be caring and noticing (drop the e); the 🔊 settles it, so not two-right."
+   ]
+  }
+ },
+ "result": "Pass: 0 wrong answers in ws11-ws15; 4 small notes.",
+ "top3_for_builder": [
+  "ws14: rebbe vs Rebbi (one spelling).",
+  "ws14: the need/seed/feed rhyme has no tie to the unit.",
+  "ws12, ws15: some hidden-ending cards read as another word without the 🔊 (fine, since every card has it)."
+ ]
+}
