@@ -1,0 +1,111 @@
+{
+ "id": "YARD-PV-J2-FIX",
+ "supersedes": "docs/v2-gallery/reviews/yard-pv-j2.json",
+ "reviewer": "independent (J2 Yard reviewer, never built in the Yard)",
+ "date": "2026-12-18",
+ "commits": [
+  "a25dfab06 (review fixes)",
+  "4097e09ba (phone framing, world.js shot())"
+ ],
+ "how": "Pulled claude/v2-all to 4097e09ba. Read the diff of a25dfab06 and 4097e09ba (game.js, help.js, world.js, v2/tests/yard.js). Ran YARD_ONLY=play:J1,J3,C1,B3 (all 4 ok, no errors) and YARD_ONLY=taps:C1 (ok). taps:B3 cannot run: the test's taps() has no branch for the 'which' kind and waits for a #send button B3 does not have; that gap is in the test, not the game. Own Playwright script against a fresh scratch build: C1 played at 1366 and 390 with the real keys and tiles, including tapping the bigger wagon a second time instead of a place tile, and a wrong place tile; order screens at 390 for C1, B4, C2 and J4 after the phone framing; real-button J3 misses at 390 (605 - 10) and 1366 (230 - 1). 8 new screenshots looked at, scale 1. The answer keys of the 13 levels did not change since yard-pv-j2.json (bank.js not touched), so its full recompute of 16,606 items still holds.",
+ "levels": [
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "E1",
+  "E2",
+  "E3",
+  "C1",
+  "C2",
+  "J1",
+  "J2",
+  "J3",
+  "J4"
+ ],
+ "scores": {
+  "1 story": 4,
+  "2 suspense": 4,
+  "3 movement": 4,
+  "4 graphics": 3,
+  "5 feel": 4,
+  "6 mistakes": 4,
+  "7 new": 4,
+  "8 progress": 4,
+  "9 sound": 4,
+  "10 skill": 4,
+  "correctness": 5,
+  "words": 5,
+  "phone": 4
+ },
+ "wrongAnswers": 0,
+ "verified": {
+  "J3 line": "FIXED. 'Break a slab into 10 beams first: 595.' and 'Break a beam into 10 blocks first: 229.' are one short line; the play test passes.",
+  "J sign": "FIXED. On a J1-J3 miss the sign shows his number struck through (604 over his 604 load for 605 - 10), with the slab that is too many falling and +9 / +1 ghosts.",
+  "B3 tiles": "FIXED. help.js choices('which') shuffles the three places each order.",
+  "B1 no voice": "FIXED. The numeral order shows when the game is muted, when speechSynthesis is missing, or when it has no voices.",
+  "C1 two-step": "PARTLY. After the right wagon he sees 'Yes! Which place decides?' with slabs, beams, blocks in a new order; a right place pays, a wrong place is a miss with one line ('Look left to right. The blocks decide.') and the bigger wagon lit. BUT tapping the bigger wagon a SECOND time (or pressing its number key again) skips the place question and is paid as a first-try right answer: played 2 of 2 times at 1366 and 2 of 2 at 390 (firstTry counter went up each time). Cause: cmpTap() starts with 'if (sign !== key || cur.decided) return send(sign, null);', so once cur.decided is set, a wagon tap sends the right sign.",
+  "phone framing": "IMPROVED. At 390, C1's two wagons are about 200-230 px wide with signs that read at a glance; B4 and C2 put two wagons a row, about 140 px each, and the slabs can be counted on the front row but are still small on the back row."
+ },
+ "perLevel": {
+  "B1": {
+   "notes": "Unchanged except the no-voice fallback (fixed). Keys right."
+  },
+  "B2": {
+   "notes": "Unchanged. Keys right; miss seen on the wagon."
+  },
+  "B3": {
+   "notes": "Tiles now shuffled each order, so position no longer answers it. play:B3 ok."
+  },
+  "B4": {
+   "notes": "At 390 now three wagons framed closer (two on top about 140 px, one below about 170 px); signs read, pieces small but countable on the front wagon."
+  },
+  "E1": {
+   "notes": "Unchanged: the miss line shows the whole answer but never what he typed; keypad still covers most of the wagon at 390."
+  },
+  "E2": {
+   "notes": "Unchanged. Keys right, part 0 can be sent."
+  },
+  "E3": {
+   "notes": "Unchanged. Keys right."
+  },
+  "C1": {
+   "notes": "Two-step works for a boy who plays it as asked, but tapping the bigger wagon twice pays without the place step (see verified). Wrong place: one line, bigger wagon lit gold. The miss rocks the other wagon (sent sign is flipped), a small mismatch with the wagon he actually picked."
+  },
+  "C2": {
+   "notes": "At 390 the four wagons are two rows of about 140 px; numbers read well."
+  },
+  "J1": {
+   "notes": "Miss sign shows his number crossed out (fixed). play:J1 ok."
+  },
+  "J2": {
+   "notes": "Unchanged. Keys right."
+  },
+  "J3": {
+   "notes": "Miss line now one short line (fixed); the play test passes."
+  },
+  "J4": {
+   "notes": "At 390 the two wagons are framed closer; unchanged otherwise."
+  }
+ },
+ "traps": "None. Every answer can still be made with the controls; Got it after a miss moves on.",
+ "mustFix": [
+  "C1 pays without the place step: in game.js cmpTap(), once cur.decided is set, ignore wagon taps and number keys instead of sending: change the first line to 'if (cur.decided) return; if (sign !== key) return send(sign, null);'. Add to v2/tests/yard.js taps C1: tap the bigger wagon twice and fail if the order is paid before a place tile is tapped."
+ ],
+ "toFive": {
+  "1 story": "When a level is built, play a 3-second scene at its site (the family of that house carries their things in, Reb Avraham's voice line) instead of the end card's line, so each of the 13 sites pays off on screen.",
+  "2 suspense": "In the last 4 orders of a first-play run show the thing that is coming: the families' cart visible on the road to the gate, moving one step closer with each load, arriving on the 20th; keep it untimed.",
+  "3 movement": "Give the yard workers and the boy idle loops (look at the wagon, point, react to a trade) and wind in the olive trees; measure 60 fps at 390 on a Chromebook-class device and write the number in the HANDOFF.",
+  "4 graphics": "The one change that matters most: replace the empty code-lit cobble space with painted art (the yard backdrop and the cast/story pictures of order GAME-E5-3, or library art), so the play area is a painted place, not a large empty floor; RULES 17 caps graphics until it is in.",
+  "5 feel": "Every + and - press gets a tiny hit-stop and thud on the wagon (not only the crane landing), and a trade (ten blocks into a beam) gets its own bigger moment: the ten blocks fly together into the beam with a sound.",
+  "6 mistakes": "On an E1 miss show his slip beside the right one ('You wrote 1 + 5 + 4') with the wrong pile marked; on a C1 wrong-place miss rock the wagon he picked, not the other one.",
+  "7 new": "Put one twist inside each 20-order run (for example order 10 is a wagon someone else loaded wrong and he fixes it, or a rush from another site), so no level is the same screen 16 times in a row.",
+  "8 progress": "Not seen in this review beyond the gate-stone bar and stars on the end card: show the site plan after each built level with the new house standing and the next site lit (if it already does, say so in the next review with a picture).",
+  "9 sound": "Recorded voice lines for Reb Avraham's orders and the trade lines (the order is the skill in B1's spoken orders), not only speechSynthesis; a distinct trade sound.",
+  "10 skill": "Close the C1 double-tap bypass (mustFix); then C1 asks for the compare and the place every time.",
+  "phone": "At 390, lift the camera in E1 (or shrink the keypad) so the wagon's piles show above the panel, and let the back row of B4/C2 wagons be as big as the front row (each at least 170 px)."
+ },
+ "newMistakes": [
+  "A second step that the first tap can skip (YARD-PV-J2-FIX: C1's 'Which place decides?' is skipped by tapping the bigger wagon again, and that is paid first try). Check: in every two-step move, repeat the first move during the second step and confirm nothing is sent or paid."
+ ]
+}
