@@ -102,3 +102,6 @@ ENGINE LIMITS (read before building): PV.WTOK tokens are words (with ' inside) a
 - 13:52 g5-39 pushed; batch g5-35..39 done, review asked GRAM-G5-L4-A. NEXT: while it waits, fix notes or review others; then plan g5-40..44 (rows 40-44 in program.json).
 - 14:00 reviewed SW-12 (PASS) and GAME6-1-FIX2 (needs work, 0 wrong). Wrote plan grammar-3L4-G5B-PLAN.md (g5-40..44). Waits on: GRAM-G5-L4-A review. NEXT: fix its notes when it comes back; then build g5-40 per the plan.
 - 15:03 GRAM-G5-L4-A back (RD2: 0 wrong, must-fix 'hell' decoy): fixed with 3 notes, re-review asked GRAM-G5-L4-A-FIX. NEXT: g5-40 per G5B plan once FIX passes (g5-35..38 already pass).
+- 15:52 GRAM-G5-L4-A-FIX PASS (3G). g5-40 abbreviations pushed (Book B1 esrog story). NEXT: g5-41 possessive pronouns per G5B plan.
+- 15:55 g5-41 possessive pronouns pushed. NEXT: g5-42 apostrophes, possessives and -self words.
+- 15:57 g5-42 pushed. NEXT: g5-43 homophones (to/two/too, there/their, hear/here, right/write, knew/new).

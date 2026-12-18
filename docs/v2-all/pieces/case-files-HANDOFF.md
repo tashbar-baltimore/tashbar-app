@@ -116,15 +116,17 @@
 - EXACT NEXT STEP for 3G2: when CASE-LL-A-FIX comes back, fix its notes; then GDIR's lowest ingredients (case-files-great.md: story first, the miss in the street).
 - 2026-12-18 14:35 UTC: CASE-LL-A-FIX PASSED (RD2, reviews/case-ll-a-fix-rd2.json, 0 wrong). Next for 3G2: GDIR's lowest ingredients in case-files-great.md.
 
-### 2026-12-18 15:45 UTC: J5 (session_01WBvMWymsziSWuQW6gMYBVh, lock `claude/claim-next-J5`, branch `claude/happy-keller-38a0vn`)
+### 2026-12-18 15:20 UTC: J5 (session_01WBvMWymsziSWuQW6gMYBVh, lock `claude/claim-next-J5`, branch `claude/happy-keller-38a0vn`)
 - J5 = fresh review, fix every note, repeat until every score is 4+, G6 random tapping. 3G2 (session_01T4M7XmBPAWixA958vhZtTx) is still on GDIR's lowest ingredients: J5 fixes only review notes, and says in this file which files it touches before it touches them, so we do not clash.
 - New test `v2/tests/case-monkey.js` (G6: 5-minute random tapping at 1366x768 and 390x844, CPU 4x; `MONKEY_MS=300000 node v2/tests/case-monkey.js`). **G6 PASSED 15:55 UTC:** 1366: 203 taps, 30 keys, 12 notes moved on, longest still 22 s, 0 page errors; 390: 339 taps, 65 keys, 14 notes moved on, longest still 33 s, 0 page errors; never left the game.
 - Fresh review REV1 running (writes `docs/v2-all/reviews/case-files-j5-rev1.md`).
 - NEXT (exact): fix REV1's MUST FIX notes, then SHOULD FIX weakest first; then REV2 by another fresh reviewer.
-- 16:40 UTC: REV1 back (`reviews/case-files-j5-rev1.md`, fresh reviewer): Table A 3 3 3 3 4 4 3 4 4 3; G8 look 3, correctness 3, excitement 3, fun 3, feel 4. **All 6 MUST FIX done** (files touched: bank.js, help.js, game.js, v2/tests/case.js):
+- 15:45 UTC: REV1 back (`reviews/case-files-j5-rev1.md`, fresh reviewer): Table A 3 3 3 3 4 4 3 4 4 3; G8 look 3, correctness 3, excitement 3, fun 3, feel 4. **All 6 MUST FIX done** (files touched: bank.js, help.js, game.js, v2/tests/case.js):
   1. One list-comma rule, the lessons' (comma before and): 13 C1 documents + Z1#15 + list reasons; C1 How to do it and example; case.js now FAILs on "X, Y and Z".
   2. U2#13 "Town Hall opened its doors." 3. Q1#1/#7/#12: the said-tag moved to the end, so the missing opening mark has one word next to it.
   4. Big clue banner counts the re-asks like the tag. 5. One gold button: Next waits under "How to do it" until Got it (checked at 1366 and 390).
-  6. Ending kept for the finale: F1#26 now thanks the gabbai for the benches; clue c5 "Nobody took it, but where is the box now?". Also the end card reads "17 on the lantern row" / "on the clue board".
+  6. Ending kept for the finale: F1#26 now thanks the gabbai for the benches; clue c5 "Nobody took it, but where is the box now?". Also the end card reads "17 on the Lantern row" / "on the Clue board".
   case.js with a browser: 0 FAIL. G6 not rerun (no flow change but one hidden button).
 - NEXT (exact): SHOULD FIX in REV1, weakest first. Story, graphics and movement overlap 3G2's GDIR work: ask 3G2 before touching world.js. Then REV2 by a new fresh reviewer.
+- 15:50 UTC (J5): SHOULD FIX "something new", part 1: M1 (Market Street, the first street) had 40 notes of one kind. 14 one-sentence notes with a wrong end mark are now "stamp its fix" (tiles: the right mark, the other mark and a comma; never the mark already on the note). M1 is 26 find + 14 stamp. case.js with a browser: 0 FAIL (21 ok). Placement for a Grade 4-5 boy: left to the lesson handoff (`?skill=<rung>` opens his level); 2.0 has no grade on the boy yet.
+- NEXT (exact): REV1 SHOULD FIX that need art or the street (story paintings, people close to the note, house fronts, cork board, a witness at every place) overlap 3G2's GDIR list: 3G2 owns them. J5 asks REV2 (a new fresh reviewer) when 3G2's GDIR round is in.
