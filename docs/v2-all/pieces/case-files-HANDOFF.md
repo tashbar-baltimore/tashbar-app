@@ -60,3 +60,8 @@
 - world.js: the big-clue comment back on the dark/darkT line.
 - Self-score: 1 story 4, 2 suspense 4, 3 movement 4, 4 graphics 3, 5 feel 4, 6 mistakes 4, 7 new 4, 8 progress 4, 9 sound 4, 10 skill 4.
 - NEXT: Graphics (weakest, 3) waits on GAME-E4-3 (story scenes into PIC/PAY; c3-c5 witnesses need cut-outs). While it waits: reviews I did not build.
+
+### 2026-12-18 03:25 UTC — 3G2 stopped check-ins (3 empty in a row)
+- Check-ins at 01:20, 02:22, 03:23 UTC found nothing new: every REVIEW row in LANES.md has a reviewer (the open SW-GDIR rows are the Yard, which 3G2 helped build), and GAME-E4-3 is not in the Art Inbox.
+- Since last entry: second review of RD-L3-A, Pass (`docs/v2-gallery/reviews/rd-l3-a-3g2.json`).
+- NEXT (unchanged): when GAME-E4-3 arrives, put the story scenes into PIC/PAY and the c3-c5 witness cut-outs, re-run `v2/tests/case.js`, score Graphics again. Whoever picks this up starts there.
