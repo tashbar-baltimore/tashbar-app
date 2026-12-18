@@ -20,6 +20,18 @@ Lane 2 owns, after Lane 1's split: `royal/gate.js`, `royal/garden.js`, `royal/li
 3. **Picture order 13** written: `docs/world-home/PICTURE-ORDER-13.md` (a deep emerald mown lawn, a marble-and-gold forecourt for the side doors, a painted dove in four frames). Not yet sent (see HOS QUESTION).
 4. **Kriyah Kingdom art looked at** (branch `claude/lucid-gates-yf8of1`): `kk-garden-open`, `kk-courtyard`, `kk-gate-open` are whole scenes, not ground that repeats, so the 3D palace uses them only as the style reference for order 13. They fit Lane 3's learning garden and Lane 4's castle better; nothing from `kk-*` is brought into `art/` by Lane 2 yet.
 
+5. **The no-3D palace** (`v2/app/royal/plain.js`, `plain.css`; new, Lane 2's own; not yet hooked in). Look log B9 and B10.
+   - The painted palace front (`world-r3-gate`, the door storey) is the picture; each doorway holds painted door leaves (`world-r-door-l/-r`).
+   - Names carved on marble plates over the band, one size for all five: **19 px letters** on a Chromebook (measured), the same on a phone.
+   - The page's own hall buttons sit in the doorways (the door is the button); the hall icons are the same pictures, reused as they are, floating gently in each door.
+   - Pointing (mouse, keys, focus): the name lights from within and the leaves part with gold light in the gap. Left/right move along the doors; Up or Enter goes in (My Learning when none is pointed at). After 4 quiet seconds, one glow over the doors, left to right.
+   - A door he cannot use today (a boy in class) stays a closed, quiet door; its name stays readable.
+   - Phone: the front is wider than the screen; he swipes along it one door at a time, starting at My Learning.
+   - The keypad: gold coins on the sign-in painting (62 px on a Chromebook, 56 px on a phone).
+   - Staff and parents (body.adult) are untouched: they keep their wing.
+   - The My Learning card stays on the middle door's step as it is; Lane 3 makes it the Morning Door (look log B8 is Lane 3's).
+   - Tried at 1366x768 and 390x844 with a temporary hook: no page errors; a tap on My Library opens it.
+
 ## The hook into the road (one line each, after the split; saved as a diff)
 ```js
 import {createLife} from './life.js';
@@ -28,6 +40,11 @@ const LIFE = createLife(THREE, {scene, gate, GS, GH, reduce, lite,
   fountains: [-1, 1].map(k => ({x: k*25, y: 0, z: WZ+8.5, h: 4.8}))});   // after the fountains are placed
 LIFE.gate(gateCv);           // in the palace painting's draw callback, after gateCv is set
 LIFE.step(dt, t, cam);       // in the frame loop, after B.t += dt
+```
+
+No-3D hook, one line in `index.html` (`flat()`):
+```js
+function flat() { document.body.classList.add('flat'); road = null; import('./royal/plain.js').then(m => m.plainPalace({pics: '/pics/'})).catch(e => console.error('plain palace', e)); }
 ```
 
 ## Plan for the names (gate.js, after the split)
@@ -54,9 +71,13 @@ HOS QUESTION: picture order 13 (lawn, door forecourt, doves) is written in `docs
 
 ## The exact next step
 1. `git fetch origin claude/royal-road` and look for "SPLIT DONE" in `docs/world-home/PROMPT-ROYAL-ROAD-NEXT.md`.
-2. Not there yet: build the no-3D look sketch and the door-light code as functions in `life.js`/a new file, ready to hook.
-3. There: merge `claude/royal-road` into this branch, add the three hook lines above, then the names (measure to 18 px), then the lawn.
+2. Not there yet: the code-drawn forecourt (marble with gold inlay) and the toned lawn as a texture function in `life.js`, ready to hook.
+3. There: merge `claude/royal-road` into this branch, add the life hook (three lines) and the no-3D hook (one line), then the 3D names (measure to 18 px), the door light and the 4-second glow in `gate.js`, then the lawn in `garden.js`. Film, merge into `claude/royal-road`, publish the look page.
 
 ## How to check
 - `node v2/build.js`, serve `v2/dist`, open `/?demo=1` (add `&doves=1` for doves), code 1111; Playwright with `--use-gl=swiftshader`, about 25 s to reach the doors.
 - `node -e "require('./tests/lib/v2check.js')()"` and `tests/lib/art.js` before every push.
+
+## Notes for other lanes
+- For Lane 6 / Lane 1: in no 3D, opening a hall logs `room ring TypeError: Cannot read properties of null (reading 'WebGLRenderer')` (`ring.js` is called with no THREE). The hall picture still shows. Seen with `tools/royal-look.js --mode flat`; not from Lane 2's files.
+- For Lane 3: in no 3D, the My Learning card stands on the middle door's step (`plain.css`, `.tag[data-door="@today"]`); make it the Morning Door's Start there too.

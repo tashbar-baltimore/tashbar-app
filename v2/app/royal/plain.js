@@ -117,6 +117,20 @@ export function plainPalace(o) {
   });
   pp.style.pointerEvents = 'auto';
 
+  /* keys, as in 3D: left and right point along the doors, up or Enter goes in (My Learning when he has pointed at none) */
+  addEventListener('keydown', e => {
+    if (home.hidden || document.querySelector('.page') || document.body.classList.contains('adult')) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    const open = DOORS.filter(d => !parts[d.id].el.classList.contains('quiet')).map(d => d.id);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const i = open.indexOf(aimed), k = e.key === 'ArrowLeft' ? -1 : 1;
+      aim(open[i < 0 ? open.indexOf('@today') : Math.max(0, Math.min(open.length - 1, i + k))]); e.preventDefault();
+      if (phone) { const d = parts[aimed].d; nav.scrollLeft = (d.cx - CROP.x0) * s - innerWidth / 2; }
+    } else if (e.key === 'ArrowUp' || (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button')))) {
+      const b = nav.querySelector(`[data-go="${aimed || '@today'}"]`); if (b) { e.preventDefault(); b.click(); }
+    }
+  });
+
   /* after 4 quiet seconds, one glow left to right, once */
   let quietT = null, invited = false;
   const invite = () => { if (invited || reduce || home.hidden || document.querySelector('.page')) return; invited = true; pp.classList.add('invite'); setTimeout(() => pp.classList.remove('invite'), 3200); };
