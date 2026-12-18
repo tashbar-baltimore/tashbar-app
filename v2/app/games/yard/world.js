@@ -272,7 +272,7 @@ export async function createYard(canvas) {
   /* number boards over wagons (for comparing and lining up) */
   function board(text, hot) { const c = document.createElement('canvas'); c.width = 320; c.height = 140; const x = c.getContext('2d');
     x.fillStyle = hot ? '#ffe07a' : '#fff3d8'; x.strokeStyle = '#6b4320'; x.lineWidth = 12; x.beginPath(); x.roundRect(8, 8, 304, 124, 26); x.fill(); x.stroke();
-    x.fillStyle = '#2b1d10'; x.font = '900 92px Andika, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 160, 76);
+    x.fillStyle = '#2b1d10'; x.font = '900 ' + (String(text).length > 6 ? 70 : 92) + 'px Andika, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 160, 76, 284);   /* big loads (754,320; '1: 754,320') fit the board */
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); s.scale.set(1.5, 0.66, 1); s.renderOrder = 9; return s; }
 
   let wagons = [];   /* { g, n, load, x, tx, board } */
@@ -440,6 +440,8 @@ export async function createYard(canvas) {
     keyIn() { return slots === LINTEL ? false : laid.length >= slots.length; },
     walkIn() { family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
     lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
+    unlay() { const l = laid.pop(); if (!l) return; const m = l.m, y0 = m.position.y, r0 = m.rotation.z, t0 = performance.now();   /* RULES 20: a miss takes his last stone away: it slips off and drops, about half a second, no bounce */
+      (function f(t) { const k = Math.min(1, (t - t0) / 450); m.position.y = y0 - 1.6 * k * k; m.rotation.z = r0 + 0.35 * k; if (k < 1) requestAnimationFrame(f); else gateG.remove(m); })(t0); },
     cheer() { cheer = 1.4; cheerK++; }, oops() { oops = 1.6; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
     upgrades(u) { awning.visible = !!u.awning; gearLan = !!u.lanterns; lanterns.forEach(l => l.visible = gearLan || duskK > 0.5); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
     /* where a wagon is on the screen (taps, sparks, coins) */

@@ -3,13 +3,32 @@
 const fs=require('fs');const R=require('path').join(__dirname,'../../../v2/app/games/yard/');const win={};
 new Function('window',fs.readFileSync(R+'bank.js','utf8'))(win);
 try{new Function('window','document',fs.readFileSync(R+'help.js','utf8'))(win,{});}catch(e){console.log('help load',e.message)}
-const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6,Q7,Q8,Q9,X1,V1,V2,V3,V4').split(',');
+const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6,Q7,Q8,Q9,X1,V1,V2,V3,V4,M1,M2,M3,M4,M5,M6').split(',');
+
+// The Big Numbers (M1-M6), each worked from the card a second way: words read back, digits by string, column sums by hand
+const W1={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function fromWords(w){let tot=0,cur=0;for(const x of w.toLowerCase().replace(/,/g,' ').split(/[\s-]+/).filter(Boolean)){if(x in W1)cur+=W1[x];else if(x==='hundred')cur*=100;else if(x==='thousand'){tot+=cur*1000;cur=0;}else return NaN;}return tot+cur;}
+function colAdd(a,b){a=a.split('').reverse();b=b.split('').reverse();let c=0,o='';for(let i=0;i<Math.max(a.length,b.length);i++){const v=(+a[i]||0)+(+b[i]||0)+c;o=(v%10)+o;c=v>9?1:0;}return (c?'1':'')+o;}
+function colSub(a,b){a=a.split('').reverse().map(Number);b=b.split('').reverse().map(Number);let o='',br=0;for(let i=0;i<a.length;i++){let v=a[i]-br-(b[i]||0);br=v<0?1:0;if(v<0)v+=10;o=v+o;}return o.replace(/^0+(?=\d)/,'');}
+function mcheck(id,t,html,it){
+ if(id==='M1'){const m=t.replace(/\{in\}/,'').trim().match(/digits: (.*)$/);return m?String(fromWords(m[1])):null;}
+ if(id==='M2'){let m=t.match(/^10 times as much as ([\d,]+)/);if(m)return m[1].replace(/,/g,'')+'0';
+  const n=(html.match(/<b>(.*?)<\/b>/)||[])[1]||'';const ds=n.replace(/,/g,'').replace(/<mark[^>]*>(\d)<\/mark>/g,'[$1]');const pos=[];let k=0;for(let i=0;i<ds.length;i++){if(ds[i]==='['){pos.push(k);i+=2;}k++;}
+  const plain=n.replace(/<[^>]+>/g,'').replace(/,/g,'');
+  if(/how many times/.test(t)&&pos.length===2&&plain[pos[0]]===plain[pos[1]])return '1'+'0'.repeat(pos[1]-pos[0]);
+  if(/worth\?/.test(t)&&pos.length===1)return plain[pos[0]]+'0'.repeat(plain.length-1-pos[0]);return 'BADREAD';}
+ if(id==='M3'){const v=it.d.map(String);return v.slice().sort((x,y)=>x.length-y.length||(x<y?-1:x>y?1:0)).join(' ');}   /* count the digits first, then from the left */
+ if(id==='M4'){const m=t.match(/^Round ([\d,]+) to the nearest (thousand|ten thousand|hundred thousand)\./);if(!m)return 'BADREAD';const v=m[1].replace(/,/g,''),p={thousand:3,'ten thousand':4,'hundred thousand':5}[m[2]],keep=v.slice(0,v.length-p),look=+v[v.length-p];
+  return (look>=5?colAdd(keep||'0','1'):keep)+'0'.repeat(p);}
+ const m=t.match(/^([\d,]+) ([+−]) ([\d,]+) =/);if(!m)return 'BADREAD';const a=m[1].replace(/,/g,''),b=m[3].replace(/,/g,'');
+ if(id==='M5'&&m[2]==='+')return colAdd(a,b);if(id==='M6'&&m[2]==='−')return colSub(a,b);return 'BADREAD';}
 const num=s=>Number(String(s).replace(/,/g,''));let bad=0,n=0;const seen={};
 for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.item(id,i);const s=H.show(it);const t=(s.html||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();const say=s.say||'';
  const right=B.judge(id,i,'').right; n++;
  let mine=null; const rn=(v,u)=>Math.floor(v/u)*u+(v%u>=u/2?u:0);
  const mr=t.match(/^Round (\d+) to the nearest (ten|hundred)/); const me=t.match(/Round each to the nearest (ten|hundred)\s*\. (\d+) ([+−]) (\d+) ≈/);
- if(mr){const v=num(mr[1]),u=mr[2]==='ten'?10:100,rule=t.match(/(Ones|Tens) digit 5 or more\? Round up\./);   /* YARD-R: the rule is read from the card, and it must name the right digit */
+ if(/^M[1-6]$/.test(id)){mine=mcheck(id,t,s.html,it);}
+ else if(mr){const v=num(mr[1]),u=mr[2]==='ten'?10:100,rule=t.match(/(Ones|Tens) digit 5 or more\? Round up\./);   /* YARD-R: the rule is read from the card, and it must name the right digit */
   if(!rule||(rule[1]==='Ones')!==(u===10)){bad++;console.log('BAD no rule on the card',id,i,t)} const dg=u===10?v%10:Math.floor(v/10)%10;mine=String(Math.floor(v/u)*u+(dg>=5?u:0));}
  else if(me){const a=num(me[2]),b=num(me[4]),u=me[1]==='ten'?10:100;mine=String(me[3]==='+'?rn(a,u)+rn(b,u):rn(a,u)-rn(b,u));}   /* the unit comes from the card, never guessed */
  /* COMING-SOON levels: D5 count up, D6 three numbers, W1/W2 stories, worked from the card's words alone */
