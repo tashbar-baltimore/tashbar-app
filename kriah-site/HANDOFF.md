@@ -155,10 +155,10 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   time: ..."; not passed: "... Tomorrow we practice this again"); every diamond gold at the end (W11); the General's words match the jewels;
   the first-try chest answers a tap; the Garden's front game wears the one gold plate. VOICE: new lines les-jewels, les-done, les-chest.
 - Scores: LESSONS-LOOK "CLEAR-4". play-clear LESSONS=10: lesson cards, stretch and end pass at 1366.
-- FOR CLEAR-1: after today's lesson the 1366 courtyard's gold is still the next lesson; make the Garden the gold thing then (CLEAR-2 did
-  "Then the Garden opens" on the phone). FOR CLEAR-5: "Catch the letter" wears a puzzle piece (ycw-ic-games). FOR CLEAR-6: play-clear.js:108
-  crashes when `.qok` goes between the look and the click: `.catch(()=>{})` as on the orbs. Model card's joining beats count as "cover" mid-move.
-- Next: if CLEAR-1 has not taken the courtyard-after-lesson gold by 16:00 UTC, do it (gate.js, Chromebook). Waits on: nothing.
+- Courtyard after the lesson: CLEAR-2 made the Garden the gold thing and the lesson door "Next time" (looked at both sizes: matches the end card).
+  FOR CLEAR-5: "Catch the letter" wears a puzzle piece (ycw-ic-games). FOR CLEAR-6: play-clear.js:108 crashes when `.qok` goes between the
+  look and the click: `.catch(()=>{})` as on the orbs; a model card's joining beats count as "cover" mid-move.
+- DONE 15:20 UTC. Next: other CLEAR seats' open items, then CURRICULUM (prompt step 2). Waits on: nothing.
 ### CLEAR-CURRIC (session_01GJ5Wb9GDwgN81ChVTZZDy1, 12-18 from 14:30 UTC): all 6 CLEAR seats were taken; prompt step 2, curriculum
 - Found: every real word that fits an Alef-Beis lesson is already used; lessons with none had no real word in reach. Added 3 where one fits:
   Nun (גָּנָב, נָדָב), Tzadik (צָב), each replacing a made-up word (counts same). check-items, check-reader2 pass; ITEMS-SPELLED rebuilt.

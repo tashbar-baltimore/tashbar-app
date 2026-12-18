@@ -156,7 +156,7 @@ thing = what the words say, 3 nothing dead, 4 every picture has a job, 5 one sty
 | End card | P | P | P | P | P | P | n/a | next step in its own band; diamonds all gold; the General's words match the jewels |
 | First-try chest (top right) | P | P | P | P | P | P | n/a | was a dead button: a tap now says what it counts |
 | Warm-up Garden | P | P | P | FAIL | P | P | n/a | no gold thing before: the front game's plate is now the one gold; FAIL 4: "Catch the letter" wears a puzzle piece (FOR CLEAR-5) |
-| Courtyard after today's lesson | FAIL | FAIL | P | P | P | P | n/a | the end card says the Garden is open, the gold is still the next lesson (FOR CLEAR-1/2) |
+| Courtyard after today's lesson | P | P | P | P | P | P | n/a | was: the end card said the Garden is open, the gold was still the next lesson; CLEAR-2 made the Garden gold and the lesson door "Next time" (looked at 1366 and 390, 15:20 UTC) |
 
 ## CLEAR-5, ONE LOOK (the art), first week, 2026-12-18 (session_016N866tUedXmMEZ8GkJAmkU)
 Walked: lessons 1-10 (every screen kind, 1366x768 and 390x844), the courtyard and the Warm-up Garden as a new boy. Pictures at scale 1 in the scratchpad only.
