@@ -12,7 +12,7 @@
 (function () {
   var L = [
     { id: 'R3-1', skill: 'RDG.L03.01', lesson: 'reading/r3-1', name: 'Who, what, where, when', items: [
-      ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. That tells when.'],
+      ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. Winter tells the time of year.'],
       ['word', 'Eli runs into the house. He comes back with a plum.', 'What does Eli bring back? Tap it.', ['plum'], 'He comes back with a <b>plum</b>. House tells where he ran.'],
       ['word', 'Hop sits on the snowman. He is the new nose!', 'Who sits on the snowman? Tap the name.', ['Hop'], '<b>Hop</b> sits on the snowman. Hop is the who.'],
       ['pick', 'After lunch, Abba calls from the door. The boys run in.', 'When does Abba call?', ['after lunch', 'from the door', 'the boys run in'], 'When: <b>after lunch</b>. From the door tells where.'],
@@ -36,7 +36,7 @@
       ['word', 'Inside, it is dark. Zeidy lifts a lamp. They hear maa, maa.', 'A goat is there. Tap the clue word.', ['maa'], '<b>Maa</b> is the sound a goat makes.'],
       ['pick', 'The baby goat is tiny. It is still wet.', 'What do the clues tell you?', ['It was just born.', 'It is very old.', 'It is very big.'], 'Tiny and still wet: <b>it was just born</b>.'],
       ['pick', 'Eli claps his hands. He laughs with Zeidy.', 'How does Eli feel now?', ['happy', 'afraid', 'tired'], 'Claps and laughs: he is <b>happy</b>.'],
-      ['word', 'Shmuli\'s tummy rumbles. He runs to the table.', 'He is hungry. Tap the clue word.', ['rumbles'], 'A tummy that <b>rumbles</b> is hungry.'],
+      ['word', 'Shmuli\'s tummy rumbles. He runs to the table.', 'He is hungry. Tap a clue word.', ['rumbles', 'table'], 'A tummy that <b>rumbles</b> is hungry, and he runs to the <b>table</b> to eat.'],
       ['pick', 'Zeidy winks. “Come and see the barn!”', 'What does the wink tell you?', ['Zeidy has a happy surprise.', 'Zeidy is very sad.', 'The barn is empty.'], 'A wink means <b>a happy surprise</b>.'],
       ['pick', 'Shmuli wears mittens and a hat. He can see his breath.', 'What is the day like?', ['very cold', 'very hot', 'very dark'], 'You see your breath when it is <b>very cold</b>.'],
       ['word', 'The boys walk on the dirt path. Their shoes are full of mud.', 'The path is wet. Tap the clue word.', ['mud'], '<b>Mud</b> is wet dirt.']
@@ -77,7 +77,7 @@
       ['pick', 'The bakery was silent. No one made a sound.', 'What does silent mean?', ['very quiet', 'very cold and dark', 'very busy'], 'No one made a sound: <b>very quiet</b>.'],
       ['word', 'The street was deserted. Nobody was outside at all.', 'Tap the clue to deserted.', ['Nobody'], '<b>Nobody</b> was outside: deserted means empty.'],
       ['pick', 'Prewash the pan, then cook in it.', 'What does prewash mean?', ['to wash it before', 'to wash it again', 'to not wash it'], 'Pre means before: <b>wash it before</b>.'],
-      ['word', 'The challah came out golden, the color of honey.', 'Tap the clue to golden.', ['honey'], 'The color of <b>honey</b>: golden is a deep yellow.'],
+      ['word', 'The challah came out golden, the color of honey.', 'Tap a clue to golden.', ['honey', 'color'], 'The <b>color</b> of <b>honey</b>: golden is a deep yellow.'],
       ['pick', '', 'Where do clues to a new word hide?', ['in the sentences around it', 'in the title only', 'in the page number'], 'Look <b>in the sentences around it</b>.'],
       ['pick', 'He was exhausted after the long night, so he lay down at once.', 'What does exhausted mean?', ['very tired', 'very hungry', 'very happy'], 'A long night, then he lay down: <b>very tired</b>.']
     ] },
@@ -106,7 +106,7 @@
       ['pick', 'His hands shook as he held the paper.', 'What does it show?', ['He was nervous.', 'He was sleepy.', 'He was hungry.'], 'Shaking hands show <b>he was nervous</b>.'],
       ['pick', 'He left the door open. He was careless.', 'What does careless mean?', ['without care', 'full of care', 'care again'], 'Less means without: <b>without care</b>.'],
       ['pick', 'Chaim was hopeful about the game.', 'What does hopeful mean?', ['full of hope', 'without any hope at all', 'hope before'], 'Ful means full of: <b>full of hope</b>.'],
-      ['word', 'Shmuli wiped his forehead and puffed. The steps were clear at last.', 'He worked hard. Tap a word that shows it.', ['wiped', 'puffed'], 'He <b>wiped</b> his forehead and <b>puffed</b>: you see the hard work.'],
+      ['word', 'Shmuli wiped his forehead and puffed. The steps were clear at last.', 'He worked hard. Tap what his body did.', ['wiped', 'puffed'], 'He <b>wiped</b> his forehead and <b>puffed</b>: you see the hard work.'],
       ['pick', '', 'Which line tells, not shows?', ['He was kind.', 'He tiptoed so Zeidy could sleep.', 'He held the door for an old man.'], '<b>He was kind</b> only tells. The others show it.'],
       ['pick', 'Dovid was fearless on the high bridge.', 'What does fearless mean?', ['without fear', 'full of fear', 'fear again'], 'Less means without: <b>without fear</b>.'],
       ['line', 'Avi was happy. He laughed and spun in a circle. The sun was out.', 'Tap the line that shows, not tells.', 'He laughed and spun in a circle.', 'You <b>see</b> him laugh and spin.']

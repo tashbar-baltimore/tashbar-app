@@ -9,6 +9,8 @@ var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var OM = ['One', 'More than one'], NB = ['Now', 'Before'];
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Yesterday the tooth was loose.":["The tooth was loose yesterday."],"Now the tooth is in the jam.":["The tooth is in the jam now.","The tooth is now in the jam."],"Yesterday the boys were at the table.":["The boys were at the table yesterday."],"Eli and Abba are glad.":["Abba and Eli are glad."],"Yesterday my tooth was loose.":["My tooth was loose yesterday."],"Abba and Eli were at the table.":["Eli and Abba were at the table."],"Now the tooth is in a cup.":["The tooth is in a cup now.","The tooth is now in a cup."],"Yesterday Shmuli was at the table.":["Shmuli was at the table yesterday."],"Now the cups are on the table.":["The cups are on the table now.","The cups are now on the table."]},
   id: 'gr-g2-18', code: 'GRAM.L02.17',
   skill: 'I can use is, are, was and were.',
   builds: 'Lesson 17: future with will',

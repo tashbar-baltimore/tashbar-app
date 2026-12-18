@@ -1,0 +1,10 @@
+{
+ "batch": "MATH-L8-A-FIX",
+ "reviewer": "session_01NmKrTheSif6umrBhqSUiss (seats RD2/GAME6, built none of Level 8 math)",
+ "date": "2026-12-18",
+ "kind": "re_review",
+ "how": "Read the change (Bl: a big-moment sum over 14 characters gets a smaller, no-wrap font, in fn9, slope9, line9). G2ONLY=g8-math/fn9,g8-math/slope9,g8-math/line9 with G2SHOTS: 6 OK, 0 FAIL (Done at 1366 and 390 with misses); every slope9 big-moment screen at 390 is 390 px wide (no sideways scroll); looked at step 5 at 390: '(1000 − 400) ÷ (3 − 1) = ?' fits on one line above the pad.",
+ "verdict": "PASS",
+ "fixed": ["slope9 big step 5 at 390 fits the phone; the same guard is in fn9 and line9."],
+ "wrong_answers": []
+}

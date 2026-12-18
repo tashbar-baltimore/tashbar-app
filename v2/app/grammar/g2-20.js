@@ -9,6 +9,8 @@ var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var NP = ['Now', 'Already happened'];
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Yesterday Eli went to Zeidy.":["Eli went to Zeidy yesterday."],"Yesterday Shmuli ran to the bell.":["Shmuli ran to the bell yesterday."],"Yesterday Eli saw Pita by the bell.":["Eli saw Pita by the bell yesterday."],"Yesterday we ran to the bell.":["We ran to the bell yesterday."],"Yesterday Shmuli went home.":["Shmuli went home yesterday."],"Yesterday Zeidy came to the bell.":["Zeidy came to the bell yesterday."]},
   id: 'gr-g2-20', code: 'GRAM.L02.19',
   skill: 'I can use verbs that change for the past.',
   builds: 'Lesson 19: has, have, had',

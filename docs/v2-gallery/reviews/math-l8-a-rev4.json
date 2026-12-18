@@ -1,0 +1,83 @@
+{
+ "batch": "MATH-L8-A",
+ "reviewer": "REV4 (session_01WBvMX3XMUyay7ycvD1dbVJ, built none of Level 8)",
+ "date": "2026-12-18 05:45 UTC",
+ "kind": "lessons (Level 8 math: fn9, slope9, line9)",
+ "how": "chkl8a.js (43,200 items, 0 bad); read every pick, Who's right? and big moment for a second right answer (whichRule fits x = 1 only for all three, a ≥ 2, b ≥ 1; isFn's bad lists repeat one x with a new y; eqPick and storyEq never show the same equation twice since b ≠ |m|; whichSlope never ±1 so 1/m ≠ m); G2SHOTS G2ONLY at 1366 and 390 with misses; looked at the slope9 big moment at 390.",
+ "lessons": {
+  "g8-math/fn9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Strong mistake met head-on (term 10 = 5 + 10 × 3)."
+   ]
+  },
+  "g8-math/line9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Ride story and the swapped m/b mistake are exactly the slip boys make."
+   ]
+  },
+  "g8-math/slope9": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "At 390 the big moment is wider than the screen (the test fails: 'wider than the screen at big (390px with misses)'): step 5 'The hike' shows '(1000 − 400) ÷ (3 − 1) = ?' in one unbroken line (Bs uses white-space:nowrap), so the story card and the keypad run past the right edge ('6' and '.' are cut). Let the sum shrink or wrap at 390 (or a smaller font for long sums), then re-run G2ONLY slope9 at 390."
+   ],
+   "notes": [
+    "The ramp's answer 0.25 needs the decimal key: fine, it is on the pad."
+   ]
+  }
+ },
+ "three_changes": [
+  "slope9 big step 5 at 390: the long sum must fit the screen (it pushes the whole step off the edge)",
+  "Re-run G2ONLY g8-math/slope9 at 390 with misses until 0 FAIL",
+  "Nothing else: fn9 and line9 pass as they are"
+ ]
+}

@@ -9,6 +9,8 @@ var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var NP = ['Now', 'Already happened'];
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Yesterday Eli pulled the rope.":["Eli pulled the rope yesterday."],"Yesterday Pita rolled in the mud.":["Pita rolled in the mud yesterday."],"Yesterday the boys pulled the red rope.":["The boys pulled the red rope yesterday."],"Then Pita jumped out!":["Pita jumped out then!"],"Yesterday Pita jumped in the mud.":["Pita jumped in the mud yesterday."],"Yesterday Zeidy fixed the gate.":["Zeidy fixed the gate yesterday."]},
   id: 'gr-g2-16', code: 'GRAM.L02.15',
   skill: 'I can tell what already happened with -ed.',
   builds: 'Lesson 15: verbs for now',
