@@ -1,0 +1,21 @@
+name: kriyah-prelive-kick
+# KRIYAH KINGDOM PRE-LIVE LINK, the sure trigger (CLEANUP, 2026-12-18).
+# GitHub ran no scheduled workflow here from 2026-12-17 23:40, so the pre-live link stopped refreshing.
+# A push runs the workflow files of the branch pushed, so this file lives on claude/kriyah-system: on each push there
+# it asks main's "kriyah-prelive" workflow to run (workflow_dispatch is the one event the workflow token may start).
+# It deploys nothing itself; kriyah-prelive only builds the "prelive" channel and never touches the live site.
+# Harmless on main: it runs only for pushes to claude/kriyah-system.
+on:
+  push:
+    branches: [claude/kriyah-system]
+concurrency: { group: kriyah-prelive-kick, cancel-in-progress: true }
+permissions:
+  actions: write
+jobs:
+  kick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Start kriyah-prelive on main
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/kriyah-prelive.yml/dispatches" -f ref=main
