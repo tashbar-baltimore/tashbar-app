@@ -320,3 +320,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-18 K1M: stage `pv.js` rank kind takes `it.sep` (what stands between the tapped numbers; default <). Level K uses a comma, since < is not taught yet. New lessons g0-math count10, num05, num610, order10 (rungs K-M3 to K-M6), each with its K Numbers game half (half.js `page`).
 - 2026-12-18 K1M: new Level K lesson g0-math/more10 (K-M7: more, fewer, the same to 10; game half K Numbers `more7.html`).
 - 2026-12-18 K1M: new Level K lesson g0-math/parts5 (K-M8: two parts make 5; game half K Numbers `shake8.html`).
+- 2026-12-18 K1M: new Level K lesson g0-math/sort (K-M22: sort, then count each group). K Shapes `kit.js`: played as a lesson's game half (?from=lesson in a frame), the end and Play again hand him back to the lesson (half-done). HALF.games gets 'k-shapes'.

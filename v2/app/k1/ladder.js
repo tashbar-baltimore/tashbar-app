@@ -29,7 +29,7 @@
         r('K-M19', 'Count to 100', 'g0-math/tens', 'The Builders\u2019 Yard: K5'),
         r('K-M20', 'Longer and shorter', 'g0-math/long', 'Market Street: the ribbon shop'),
         r('K-M21', 'Where is it?', 'g0-math/where', 'Market Street: the fruit shelf'),
-        r('K-M22', 'Sort and count', null, 'K Shapes: Clean-up boxes'),
+        r('K-M22', 'Sort and count', 'g0-math/sort', 'K Shapes: Clean-up boxes'),
         r('K-M23', 'Everything this year', null, 'K Numbers: Graduation')
       ],
       Shapes: [

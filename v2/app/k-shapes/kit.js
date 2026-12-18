@@ -103,6 +103,11 @@ export function startGame(cfg) {
 <button class="btn" id="clapBtn" aria-label="Clap"><svg viewBox="0 0 64 64"><g fill="#F2C9A0" stroke="#B5742A" stroke-width="2.5" stroke-linejoin="round"><path d="M18 52 C10 44 8 34 12 24 L20 12 C22 9 26 10 25 14 L22 22 L30 8 C32 5 36 7 34 11 L28 24 L36 10 C38 7 42 9 40 13 L33 27 L39 18 C41 15 45 17 43 21 L36 36 C34 44 28 52 18 52Z"/></g><path d="M46 8 l4 -4 M52 14 l6 -2 M50 22 l6 2" stroke="#F5B400" stroke-width="3.5" stroke-linecap="round"/></svg></button>
 <div id="nogl">This computer cannot show the 3D game.</div>`);
   const $ = s => document.querySelector(s);
+  /* played as a lesson's game half (?from=lesson in the lesson's frame): Play again and the end hand him back to the lesson (K1M, docs/v2-all/K1-MOVE.md) */
+  const FROM_LESSON = /[?&]from=lesson\b/.test(location.search) && window.parent !== window;
+  let backSent = false;
+  const BACK_TO_LESSON = () => { if (backSent) return; backSent = true; try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); };
+  if (FROM_LESSON) document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#replay')) { e.preventDefault(); e.stopPropagation(); BACK_TO_LESSON(); } }, true);
   $('#gtitle').textContent = cfg.title || document.title;   /* the game's name is always on screen (K-CLARITY-RULES 13) */
   const facers = [], _fq = new THREE.Quaternion(), solidLabels = [];   /* solidLabels: on a phone they float over their own box, never between two rows */   /* box labels that always face the camera (a circle label never looks like an oval, K-CLARITY-RULES 9) */
   const W = window.__shp = { hasBonus: !!(cfg.bonus || cfg.bonusRounds), hasChant: false /* Esti 2026-12-02: no clap-along chant in Shapes */, nb: cfg.boxes.length, game: cfg.id, name: 'start', misses: 0, stars: 0, said: [], done: false, again: 0, found: 0, ready: false };
@@ -1843,6 +1848,7 @@ export function startGame(cfg) {
     $('#end').classList.add('show');
     document.querySelectorAll('.star').forEach((s, i) => setTimeout(() => s.classList.add('pop'), FAST ? 0 : 250 + i * 250));
     play([cfg.endLine, stars === 3 || cfg.certificate ? cfg.praise : 'Great work! Play again for more stars.']);   /* graduation: every boy hears the certificate line (review 4) */
+    if (FROM_LESSON) setTimeout(BACK_TO_LESSON, 6000);   /* the game half of a lesson (v2/app/games/half.js page): after his stars, back to the lesson's Done */
   }
   function showCertificate() {   /* graduation: a certificate with a gold medal of shapes, and fireworks (no name: nothing about a real boy is shown) */
     let c = $('#cert'); if (!c) { c = document.createElement('div'); c.id = 'cert'; c.className = 'cert'; $('#end').prepend(c); }

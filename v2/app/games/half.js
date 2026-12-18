@@ -22,6 +22,7 @@
     'g0-math/order10': { game: 'k-numbers', page: '/k-numbers/race6.html', name: 'K Numbers: Path race', skill: 'MATH.NUM.L01.06', does: 'race along the number path' },
     'g0-math/more10': { game: 'k-numbers', page: '/k-numbers/more7.html', name: 'K Numbers: More or less', skill: 'MATH.NUM.L01.04', does: 'tell which has more' },
     'g0-math/parts5': { game: 'k-numbers', page: '/k-numbers/shake8.html', name: 'K Numbers: Shake and Spill', skill: 'MATH.OPS.L01.03', does: 'spill 5 and see the two parts' },
+    'g0-math/sort': { game: 'k-shapes', page: '/k-shapes/sort-colors.html', name: 'K Shapes: Clean-up boxes', skill: 'MATH.STAT.L01.01', does: 'sort toys by color and count each box' },
     'g0-math/num610': { game: 'k-numbers', page: '/k-numbers/beads.html', name: 'K Numbers: Bead push', skill: 'MATH.NUM.L01.03', does: 'push beads to show 6 to 10' },
     'g0-math/num05': { game: 'k-numbers', page: '/k-numbers/match4.html', name: 'K Numbers: Match the number', skill: 'MATH.NUM.L01.03', does: 'match numbers 0 to 5' },
     'g0-math/count10': { game: 'k-numbers', page: '/k-numbers/giveme.html', name: 'K Numbers: Give me', skill: 'MATH.NUM.L01.02', does: 'give the right number of things' },
@@ -398,6 +399,7 @@
     /* back: false would mark a game that does not post 'half-done' yet (its lines then show "Coming soon"); every game here hands back now */
     'snowline': { name: 'Snowline', pic: '/pics/snow-pano-day.webp', alt: 'A wide snowy mountain range under a blue sky' },
     'k-numbers': { name: 'K Numbers', pic: '/pics/g1-barn-cover.webp', alt: 'Shmuli, Eli, Abba and Zeidy peek over a fence at a red barn' },
+    'k-shapes': { name: 'K Shapes', pic: '/pics/g2-clue-tidy-room.webp', alt: 'A bedroom split in two: tidy on one side with toys in a box, messy on the other' },
     'yard': { name: 'The Builders’ Yard', pic: '/pics/g1-building-yard-bg.webp', alt: 'A sunny building yard with bricks and boards' },
     'sky-bridges': { name: 'The Sky Bridges', pic: '/pics/dash-bridge-path.webp', alt: 'A wooden plank bridge with rope rails' },
     'switch-yard': { name: 'The Switch Yard', pic: '/pics/core-w13-linking-today.webp', alt: 'A boy links the cars of a wooden toy train' },
