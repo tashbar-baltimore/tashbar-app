@@ -239,8 +239,8 @@ var GC_GAMES = {};
   Y.masters[PV4] = ['Q1', 'Q2', 'Q3'];
 })(GC_GAMES.yard);
 /* 2.0 (2026-12-18, seat 2G): The Quarry's last two levels, for g3-math/est1 (MATH.PV.L04.01) and est2 (MATH.OPS.L04.03).
-   R1, R2 'near': round v to the nearest ten (R1) or hundred (R2); the two wagons are the ten (hundred) below and above; he taps the nearer one.
-   Halfway rounds up (est1's own rule). R3 'est': round each number (tens for 2 digits, hundreds for 3), then add or take away; he builds the
+   R1, R2 'near': round v to the nearest ten (R1) or hundred (R2); d keeps the ten (hundred) below and above; he builds the rounded number on an
+   empty wagon (YARD-R fix: never a two-wagon tap), and the card says the rule (ones/tens digit 5 or more: round up). R3 'est': round each number (tens for 2 digits, hundreds for 3), then add or take away; he builds the
    estimate on an empty wagon. Halfway numbers are left out of R3, as in est2's slips. The answer rule is written here, not taken from 1.0. */
 (function (Y) {
   function range(a, b, st) { var o = []; for (var i = a; i <= b; i += (st || 1)) o.push(i); return o; }
@@ -268,6 +268,45 @@ var GC_GAMES = {};
   Y.show = function (lv, d) { if (lv === 'R1' || lv === 'R2') return 'Round ' + d[0] + ' to the nearest ' + (lv === 'R1' ? 'ten' : 'hundred');
     if (lv === 'R3') return 'Estimate ' + d[0] + (d[1] < 0 ? ' − ' : ' + ') + Math.abs(d[1]); return shw(lv, d); };
   Y.masters[RND] = ['R1', 'R2']; Y.masters[EST] = ['R3'];
+})(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G, COMING-SOON step): four more Stone Yard (c1) levels, one per Level 2 lesson that ended on "Coming soon".
+   D5 'hop' Count up (g2-math/add2, MATH.OPS.L03.08): the wagon comes in with a; he puts pieces on until it holds b, and the jump is read from
+      what he did (as K3): the key is +(b - a). Blocks to the next ten trade into a beam, then beams: the lesson's own way (count up).
+   D6 'sum' Add three numbers (add3, MATH.OPS.L03.05): two of the three make a ten in the ones (the lesson's trio); he builds the sum on an empty wagon.
+   W1, W2 'sum' Story orders (word1 MATH.OPS.L03.06 within 100; word2 MATH.OPS.L03.10 within 1,000): d = [kind, a, b, who, what];
+      kinds 0 more came (add), 1 some went away (take away), 2 how many more does one have (take away), 3 how many more he needs (take away).
+      He builds the answer. The answer rule is written here; every story has one number for its answer. */
+(function (Y) {
+  function range(a, b, st) { var o = []; for (var i = a; i <= b; i += (st || 1)) o.push(i); return o; }
+  var CU = 'MATH.OPS.L03.08', A3N = 'MATH.OPS.L03.05', WP1 = 'MATH.OPS.L03.06', WP2 = 'MATH.OPS.L03.10';
+  var L = [
+    { id: 'D5', ch: 'c1', op: 'hop', skill: CU, name: 'Count up: 47 + ? = 80', items: function () {
+      var o = []; range(21, 68).forEach(function (a) { if (!(a % 10)) return; var t = Math.ceil(a / 10) * 10;
+        if (a % 3 === 0) o.push([a, t + 20]); if (a % 3 === 1 && t + 30 <= 90) o.push([a, t + 30]);   /* to a ten: 43 to 70 */
+        range(a + 15, 96, 7).forEach(function (b) { if (b % 10 && (a + b) % 5 === 0) o.push([a, b]); }); });   /* any: 36 to 82 */
+      o.push([47, 80], [36, 82]); return o; } },
+    { id: 'D6', ch: 'c1', op: 'sum', skill: A3N, name: 'Add three numbers: find a ten', items: function () {
+      var o = []; range(1, 9).forEach(function (u) { range(1, 3).forEach(function (tx) { range(1, 3).forEach(function (ty) { range(11, 39, 3).forEach(function (z) {
+        var x = tx * 10 + u, y = ty * 10 + (10 - u); if (z % 10 === 0 || (x + z) % 10 === 0 || (y + z) % 10 === 0 || x + y + z > 99) return;
+        var k = (u + tx + ty + z) % 3; o.push(k === 0 ? [x, z, y] : k === 1 ? [z, x, y] : [x, y, z]); }); }); }); });   /* the ten pair is not always side by side */
+      return o; } },
+    { id: 'W1', ch: 'c1', op: 'sum', skill: WP1, name: 'Story orders: add or take away?', items: function () {
+      var o = [], n = 0; range(21, 68, 2).forEach(function (a) { range(11, 39, 3).forEach(function (b) { var k = n % 4; n++;
+        if (k && b >= a - 9) return; if (!k && a + b > 99) return; o.push([k, a, b, n % 6, n % 5]); }); }); return o; } },
+    { id: 'W2', ch: 'c1', op: 'sum', skill: WP2, name: 'Story orders to 1,000', items: function () {
+      var o = [], n = 0; range(128, 899, 37).forEach(function (a) { range(105, 799, 43).forEach(function (b) { var k = n % 4; n++;
+        if (a % 10 === 0 || b % 10 === 0) return; if (k ? a - b < 100 : a + b > 999) return; o.push([k, a, b, n % 6, n % 5]); }); }); return o; } }
+  ];
+  var at = Y.levels.map(function (l) { return l.id; }).indexOf('D4') + 1;
+  Array.prototype.splice.apply(Y.levels, [at, 0].concat(L));
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) {
+    if (lv === 'D5') { var k = Number(d[1]) - Number(d[0]); return k > 0 ? '+' + k : null; }
+    if (lv === 'D6') return String(Number(d[0]) + Number(d[1]) + Number(d[2]));
+    if (lv === 'W1' || lv === 'W2') { var a = Number(d[1]), b = Number(d[2]), r = d[0] === 0 ? a + b : a - b; return r > 0 ? String(r) : null; }
+    return ans(lv, d); };
+  Y.show = function (lv, d) { if (lv === 'D5') return d[0] + ' + ? = ' + d[1]; if (lv === 'D6') return d.join(' + '); if (lv === 'W1' || lv === 'W2') return 'Story ' + d.join(','); return shw(lv, d); };
+  Y.masters[CU] = ['D5']; Y.masters[A3N] = ['D6']; Y.masters[WP1] = ['W1']; Y.masters[WP2] = ['W2'];
 })(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
