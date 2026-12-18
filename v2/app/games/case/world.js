@@ -50,11 +50,18 @@ export async function createTown(canvas) {
   const rr = rnd(7), houses = new THREE.Group(); scene.add(houses);
   function roof(w, d, m) { const g = new THREE.Group(), h = w * 0.42; const sh = new THREE.Shape(); sh.moveTo(-w / 2 - 0.3, 0); sh.lineTo(0, h); sh.lineTo(w / 2 + 0.3, 0); sh.lineTo(-w / 2 - 0.3, 0);
     const geo = new THREE.ExtrudeGeometry(sh, { depth: d + 0.6, bevelEnabled: false }); geo.translate(0, 0, -(d + 0.6) / 2); const r = new THREE.Mesh(geo, m); r.castShadow = true; g.add(r); return g; }
+  /* the painted house fronts (GAME-E4-3, from J5, REV1 graphics): about half the houses wear one, square so it never stretches;
+     the painting glows a little so its lit windows read at dusk */
+  /* /pics/game-e4-housefront-1.webp /pics/game-e4-housefront-2.webp /pics/game-e4-housefront-3.webp (named in full for the build) */
+  const fronts = [1, 2, 3].map(n => { const t = TL.load('/pics/game-e4-housefront-' + n + '.webp'); t.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.28, roughness: 0.85, metalness: 0 }); });
   function house(x, z, side, w, h, d) {
+    const painted = rr() < 0.5; if (painted) h = w;
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; g.userData = { w, h, d }; houses.add(g);
     const wm = walls[Math.floor(rr() * walls.length)], body = box(w, h, d, wm); body.position.y = h / 2; g.add(body);
     const rf = roof(w, d, roofs[Math.floor(rr() * roofs.length)]); rf.position.y = h; g.add(rf);
     const ch = box(0.5, 1.4, 0.5, walls[1]); ch.position.set(w * 0.25, h + w * 0.3, -d * 0.2); g.add(ch);
+    if (painted) { g.userData.painted = true; const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), fronts[rr() < 0.18 ? 2 : rr() < 0.5 ? 0 : 1]); f.position.set(0, h / 2, d / 2 + 0.03); f.receiveShadow = true; g.add(f); return g; }
     const door = box(1.0, 1.9, 0.12, doorM); door.position.set(-w * 0.22, 0.95, d / 2 + 0.05); g.add(door);
     for (let fl = 0; fl < Math.floor(h / 2.6); fl++) for (let k = 0; k < 2; k++) {
       if (fl === 0 && k === 0) continue;
@@ -150,7 +157,7 @@ export async function createTown(canvas) {
      boxes (CASE-1-FIX review), sized to each lot and tinted four ways so the street is not one house over and over; the boxes stay if it fails to load */
   if (house2S) {
     const tints = [0xffffff, 0xf3d6b0, 0xe8c9c0, 0xd9dfe6].map(c => { const m = {}; return { c, m }; });
-    houses.children.forEach((g, i) => { const u = g.userData; if (!u.w) return; const t = tints[i % tints.length];
+    houses.children.forEach((g, i) => { const u = g.userData; if (!u.w || u.painted) return; const t = tints[i % tints.length];
       g.children.forEach(c => { c.visible = false; });
       const o = house2S.clone(true); o.scale.set(u.w / 4, u.h / 4.7, u.d / 4);
       o.traverse(m => { if (!m.isMesh) return; m.castShadow = true; m.receiveShadow = true;
