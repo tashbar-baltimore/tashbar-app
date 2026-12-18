@@ -22,6 +22,11 @@ module.exports = async function (browser) {
     const core = w => w.replace(/[^A-Za-z0-9']/g, '').toLowerCase();
     ls.forEach(l => { for (let i = 0; i < l.count; i++) { const it = B.item(l.id, i), a = B._key(l.id, i); if ((it.kind !== 'spot' && it.kind !== 'multi') || a === 'ok') continue;
       const ws = it.text.split(' '); a.split(',').forEach(k => { const t = core(ws[+k]); if (ws.filter(w => core(w) === t).length > 1) out.fails.push('Case lesson level ' + l.id + '#' + i + ': the word to tap (' + ws[+k] + ') is on the note twice'); }); } });
+    /* J5 REV1: one rule for the list comma, the lessons' rule: a comma after each one but the last, so the last comma goes before and.
+       A list of three with no comma before and ("X, Y and Z") on a fixed copy or a clean note teaches the opposite way. */
+    { const lc = []; B.levels.forEach(l => { for (let i = 0; i < l.count; i++) { const d = B._raw(l.id, i); if (!d || d[0] === 'order' || d[0] === 'pick' || d[0] === 'multi') continue;
+      if (/\b[\w']+, (?:the |a )?[\w']+ and /.test(String(d[2]))) lc.push(l.id + '#' + i); } });
+      if (lc.length) out.fails.push('Case bank: ' + lc.length + ' list(s) with no comma before and (the lessons put one there), e.g. ' + lc.slice(0, 6).join(', ')); else out.oks.push('Case bank: every list of three has its comma before and'); }
     if (B.levels.findIndex(l => l.lesson) >= 0 && B.levels.slice(B.levels.findIndex(l => l.lesson)).some(l => !l.lesson)) out.fails.push('Case bank: a map level comes after the lesson levels'); }
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {

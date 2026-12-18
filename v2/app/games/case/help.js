@@ -9,7 +9,7 @@
     S1: ['Who is it about?', 'What did he do?', 'Both: a whole thought. One missing: not whole yet. Two thoughts with no mark: run-on.'],
     A1: ['Find two words pushed together, like do not.', 'The apostrophe goes where letters are left out.', 'do not = don\'t.'],
     A2: ['Who owns it?', 'One owner: add \'s.', 'Many owners that end in s: add only \'.', 'No apostrophe: more than one, and nobody owns anything.'],
-    C1: ['Is there a list of 3 or more?', 'A comma goes after each thing in the list,', 'but not before and.'],
+    C1: ['Is there a list of 3 or more?', 'Put a comma after each one but the last.', 'The last comma goes right before and.'],
     Q1: ['Are these his exact words?', 'Exact words go inside talking marks: one before his first word, one after his last.', '"Said that" tells about it: no talking marks.'],
     U1: ['to: toward a place.', 'too: also, or more than enough.', 'two: the number 2.'],
     U2: ['their: belongs to them.', 'there: a place, or there is.', 'they\'re: they are. its = belongs to it; it\'s = it is.'],
@@ -26,7 +26,7 @@
     Z1: ['Read it like an editor: capitals, marks, spelling, word.', 'One mistake or none.', 'No mistake? Tap Clean.']
   };
   var EX = { M1: 'Where is the box? (it asks)', M2: 'We saw Dovid on Monday.', M3: 'cake, rain, boat, ship', S1: 'The baker locked his shop. (whole)', A1: 'can not = can\'t',
-    A2: 'Eli\'s hat, the boys\' coats', C1: 'eggs, milk and bread', Q1: 'Avi said, "The box is gone."', U1: 'We went to town too.', U2: 'They\'re in their seats over there.',
+    A2: 'Eli\'s hat, the boys\' coats', C1: 'eggs, milk, and bread', Q1: 'Avi said, "The box is gone."', U1: 'We went to town too.', U2: 'They\'re in their seats over there.',
     K1: 'After lunch, we read.', K2: 'It rained, so we stayed in.', T1: 'The Boy and the River', T2: 'Yes, we will.', X1: 'hope → hoping, hop → hopping',
     E1: 'Eli, the new clerk, sorted the mail.', F1: 'Dear Rabbi Gold,', W1: 'We returned (back) home.', W2: 'very big → huge', P1: '"Stop the—" / "If only..."', Z1: 'On Tuesday, the press ran.' };
   /* LESSON LEVELS (seat 3G2): BEGIN */
@@ -50,7 +50,7 @@
     c2: 'The cart\'s letter went to the back door of Town Hall.',
     c3: 'Two men saw Reb Ephraim the gabbai near the cart.',
     c4: 'The box left Town Hall on purpose, to keep it safe.',
-    c5: 'The whole town now knows: nothing was stolen.',
+    c5: 'Nobody took it, but where is the box now?',
     c6: 'The Rav and the council say: open the gabbai\'s storeroom.',
     c7: 'The box is found, safe and full. Case closed!'
   };

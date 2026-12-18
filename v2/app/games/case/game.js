@@ -64,7 +64,7 @@ const SND = (function () {
 })();
 const $ = s => document.querySelector(s), ui = $('#ui');
 let W = null, R = null, cur = null, armed = false, seq = 0, inp = null;
-S.mount({ grower: { label: 'Lanterns lit', slots: RUN }, key: 'case' });
+S.mount({ grower: { label: 'lantern row', slots: RUN }, key: 'case' });
 function go(label, id, dis) { return '<button class="st-go" id="' + (id || 'go') + '"' + (dis ? ' disabled' : '') + '>' + esc(label) + '</button>'; }
 function bubble(lines) { return '<div class="cf-bubble"><b class="cf-who">Reb Tzvi</b>' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>'; }
 const stop = s => /[.?!]$/.test(s) ? s : s + '.';
@@ -138,7 +138,7 @@ function pickRun(lv, boss) {
 function start(id, boss) {
   const ch = boss || B.level(id).ch, n = boss ? BOSS : RUN; armed = false; cur = null; inp = null;
   R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now() };
-  S.mount({ grower: { label: boss ? 'Crack the clue' : 'Lanterns lit', slots: n }, key: 'case' });
+  S.mount({ grower: { label: boss ? 'clue board' : 'lantern row', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
   SND.preload(); W.dark(0); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
   ui.innerHTML = '<div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
@@ -171,7 +171,7 @@ function next() {
   else if (R.again.length) { it = R.again.shift().it; again = true; }
   else return finish();
   /* GDIR change 4, Suspense: the last 3 notes of a run are the big clue: the street darkens, one lantern burns, the music turns tense */
-  if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); S.banner('<b>The big clue!</b> Last 3 notes.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
+  if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); S.banner('<b>The big clue!</b> Last ' + (R.q.length - R.k + R.again.length + 1) + ' notes.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true; SFX.paper();
   const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, tag = R.big ? 'The big clue: ' + left + ' left' : again ? 'Again' : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
   inp = { kind: it.kind, picks: [], v: [] };
@@ -303,7 +303,9 @@ function whyCard(it, rv) {   /* the full card, behind "How to do it" after a mis
   else { const a = words(rv.shown), b = words(rv.fixed); pic = '<p class="cf-line"><small>The note</small>' + a.map((x, i) => x !== b[i] ? strike(x, b[i]) : esc(x)).join(' ') + '</p>' +
     '<p class="cf-line"><small>Fixed</small>' + b.map((x, i) => x !== a[i] ? '<b class="lit">' + esc(x) + '</b>' : esc(x)).join(' ') + '</p>'; }
   w.innerHTML = '<h3>How to do it</h3>' + pic + '<p class="cf-because">' + esc(rv.why) + '</p><p class="cf-rem"><b>Remember:</b> ' + esc(h.steps.join(' ')) + '</p>' + go('Got it', 'gotwhy');
-  S.speak(rv.why.replace(/[“”"]/g, '') + ' ' + h.steps.join(' ')); $('#gotwhy').onclick = () => { w.hidden = true; };
+  S.speak(rv.why.replace(/[“”"]/g, '') + ' ' + h.steps.join(' ')); /* one gold button on the screen (J5 REV1): Next waits under the card until Got it */
+  const nx = $('#gotit'); if (nx) nx.style.display = 'none';
+  $('#gotwhy').onclick = () => { w.hidden = true; const n2 = $('#gotit'); if (n2) n2.style.display = ''; };
 }
 function miss(it, el) {
   if (!it.again) { P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
@@ -323,6 +325,7 @@ function miss(it, el) {
     const t = $('#tools'), keep = rv.kind === 'pick' && !/_{2,}/.test(rv.shown), his = hisStamp(it, rv), a = document.createElement('div');
     a.className = 'cf-after'; a.innerHTML = (keep && his ? '<span class="cf-stamp cf-was" aria-label="Your stamp"><s>' + esc(his) + '</s></span>' : '') + (keep ? '<span class="cf-stamp right" aria-label="The right one">' + esc(rv.right) + '</span>' : '') + '<p class="cf-short">' + esc(rv.why.charAt(0).toUpperCase() + rv.why.slice(1)) + '</p>' + go('Next', 'gotit');
     if (t) t.replaceWith(a); else d.appendChild(a);
+    { const wc = $('#why'); if (wc && !wc.hidden) $('#gotit').style.display = 'none'; }
     S.speak(rv.why.replace(/[“”"]/g, ''));
     let gone = false; $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; next(); }; }, 1600);
   save();
