@@ -83,6 +83,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   lock), app-palace.js (reward, palace, rooms, Treasury, shelf), app-garden.js (Garden games, Read a page, race); app.js the rest.
 - No IIFE: all app*.js are classic scripts sharing one scope; index.html loads the four before app.js; nothing in them runs at load.
   Never use a bare `name` (that is window.name): his name is `hisName()`. To move more: whole top-level functions only.
+- REVIEW 738c4e8 (session_01RHWB45): right; every old line is in a new file (only name->hisName changed); no top-level name twice, none a window property.
 
 - 03:38 UTC: the pre-live link runs the split (b0e60d8): every screen's code there, sign-up opens, 0 errors at 390 and 1366.
 ### SPINE (course.js, system.js, course parts of app.js and quest.js)
