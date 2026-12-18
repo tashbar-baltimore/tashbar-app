@@ -35,7 +35,7 @@ const covers=p=>p.evaluate(()=>{
  while((t=tw.nextNode())){ const s=t.textContent.trim(); if(!s) continue; const el=t.parentElement; if(!el||!vis(el)) continue;
   const rg=document.createRange(); rg.selectNodeContents(t); const tr=rg.getBoundingClientRect(); if(tr.width<2) continue;
   const hit=document.elementFromPoint(Math.min(W-1,Math.max(0,(tr.left+tr.right)/2)), Math.min(H-1,Math.max(0,(tr.top+tr.bottom)/2))); if(!hit || !(el.contains(hit)||hit.contains(el))) continue;   // text he cannot see (under a screen on top) is not a label
-  const box=el.closest('button, .kkhang, .kkplate, .kkplaque, .kkscroll'), br=box?box.getBoundingClientRect():tr;   // a plaque or plate counts with its whole frame
+  const box=el.closest('.kkrname, button, .kkhang, .kkplate, .kkplaque, .kkscroll'), br=box?box.getBoundingClientRect():tr;   // a plaque or plate counts with its whole frame; a floating icon's name with its own band, not the icon above it
   for(const P of pics){ if(P.e && (P.e.contains(el)||el.contains(P.e)||(box&&box.contains(P.e)))) continue;
    const ix=Math.max(0,Math.min(br.right,P.r.right)-Math.max(br.left,P.r.left)), iy=Math.max(0,Math.min(br.bottom,P.r.bottom)-Math.max(br.top,P.r.top));
    let a=ix*iy; if(a>0 && P.e && P.e.tagName==='IMG') a*=solid(P.e, P.r, Math.max(br.left,P.r.left), Math.max(br.top,P.r.top), ix, iy);   // only the painted part of a cut-out picture counts
@@ -45,7 +45,9 @@ const covers=p=>p.evaluate(()=>{
  const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const errs=[];
  for(const W of (process.env.SIZES||"1366,390").split(",").map(Number)){ const vp=W>1000?{width:1366,height:768}:{width:390,height:844}, wide=W>1000;
-  const look=async(p,tag)=>{ await p.waitForTimeout(900); if(out) await p.screenshot({path:`${out}/${tag}-${W}.png`}); const c=await covers(p); ok(!c.length, `${W}: ${tag}: no label on a picture`+(c.length?' ('+c.slice(0,6).join('; ')+')':'')); };
+  const look=async(p,tag)=>{ await p.waitForTimeout(900); if(out) await p.screenshot({path:`${out}/${tag}-${W}.png`}); const c=await covers(p); ok(!c.length, `${W}: ${tag}: no label on a picture`+(c.length?' ('+c.slice(0,6).join('; ')+')':''));
+    const broken=await p.evaluate(()=>[...document.images].filter(i=>i.complete&&i.getBoundingClientRect().width>0&&getComputedStyle(i).visibility!=='hidden'&&!i.naturalWidth).map(i=>i.getAttribute('src')));
+    ok(!broken.length, `${W}: ${tag}: every picture shows`+(broken.length?' (missing: '+broken.slice(0,6).join(', ')+')':'')); };
   const p=await b.newPage({viewport:vp}); p.on('pageerror',e=>errs.push(W+': '+e.message));
   await p.addInitScript(()=>{ sessionStorage.setItem('kk:arrived','1'); });
   await p.goto((process.env.BASE||'http://localhost:'+srv.address().port+'/')+'?debug'); await KK.start(p,'parent');

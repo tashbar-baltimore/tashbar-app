@@ -8,8 +8,8 @@ const main = require.main === module, used = []; if(!main) module.exports = {use
 const copy = (from, to) => { used.push(path.basename(from)); if(main) fs.copyFileSync(from, to); };
 const out=(dir)=>{ if(main) fs.mkdirSync(path.join(pub,dir),{recursive:true}); return path.join(pub,dir); };
 let n=0;
-// pictures: every 'ycw-...' name in the code; a wide one comes in slices -1, -2, -3
-const pics=new Set(code.match(/'ycw-[a-z0-9-]+'/g).map(s=>s.slice(1,-1)));
+// pictures: every 'ycw-...' or 'ycb-...' name in the code; a wide one comes in slices -1, -2, -3
+const pics=new Set(code.match(/'yc[wb]-[a-z0-9-]+'/g).map(s=>s.slice(1,-1)));
 for(const p of pics){ const one=path.join(lib,'pics',p+'.webp');
   const files=fs.existsSync(one)?[p+'.webp']:[1,2,3].map(i=>p+'-'+i+'.webp');
   for(const f of files){ copy(path.join(lib,'pics',f), path.join(out('art'),f)); n++; } }
