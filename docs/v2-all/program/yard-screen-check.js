@@ -3,7 +3,7 @@
 const fs=require('fs');const R=require('path').join(__dirname,'../../../v2/app/games/yard/');const win={};
 new Function('window',fs.readFileSync(R+'bank.js','utf8'))(win);
 try{new Function('window','document',fs.readFileSync(R+'help.js','utf8'))(win,{});}catch(e){console.log('help load',e.message)}
-const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6').split(',');
+const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6,Q7,Q8,Q9,X1').split(',');
 const num=s=>Number(String(s).replace(/,/g,''));let bad=0,n=0;const seen={};
 for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.item(id,i);const s=H.show(it);const t=(s.html||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();const say=s.say||'';
  const right=B.judge(id,i,'').right; n++;
@@ -16,7 +16,9 @@ for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.i
  const mu=t.match(/^(\d+) \+ \{in\} = (\d+)$/); const m3=t.match(/^(\d+) \+ (\d+) \+ (\d+) =/);
  const sw=/^W/.test(id)&&t.match(/^(\w+) (has|needs) (\d+) (\w+)\. (.+?) How many (.+)\?/);
  const mq=t.match(/^(\d+) × (\d+) =/);
- if(id==='Q5'&&mq){mine=String(num(mq[1])*num(mq[2]));}
+ if(/^Q[5789]$/.test(id)&&mq){mine=String(num(mq[1])*num(mq[2]));}
+ else if(id==='X1'){const e=t.replace(' = {in}','').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');   /* the usual order: ( ), then × ÷, then + − left to right */
+   if(!/^[\d\s()+\-*/]+$/.test(e)){bad++;console.log('BAD expr not read',t)} else mine=String(Function('return ('+e+')')());}
  else if(id==='Q6'){const ns=t.match(/\d+/g).map(Number),q=t;   /* worked from the words, two steps */
    if(/rows of .* adds \d+ more\. How many \w+ in all/.test(q))mine=String(ns[0]*ns[1]+ns[2]);
    else if(/boxes of .* uses \d+ of them\. How many are left/.test(q))mine=String(ns[0]*ns[1]-ns[2]);

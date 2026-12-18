@@ -345,6 +345,43 @@ var GC_GAMES = {};
   Y.show = function (lv, d) { if (lv === 'Q4') return shw('J1', d); if (lv === 'Q5') return d[0] + ' × ' + d[1]; if (lv === 'Q6') return 'Story ' + d.join(','); return shw(lv, d); };
   Y.masters[COL] = ['Q4']; Y.masters[MUL] = ['Q5']; Y.masters[TWO] = ['Q6'];
 })(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G, COMING-SOON step 3): Level 4 lessons whose answers fit the Yard (to 9,999), in The Quarry (c2) after Q6.
+   Q7 'sum' Multiply by tens and hundreds (g4-math/mul5a, MATH.OPS.L05.08): 6 × 40, 7 × 300, 30 × 40, 14 × 20; a fact, then the tens.
+   Q8 'sum' Multiply up to 4 digits by 1 digit (mul5b, MATH.OPS.L05.01): products below 10,000; the column way (RULES 18).
+   Q9 'sum' Two digits times two digits (mul5c, MATH.OPS.L05.09): row 1, row 2 (a 0 holds the ones), add; products below 10,000.
+   X1 'sum' Brackets first (expr5, MATH.OPS.L05.13): d = [kind, ...]: 0 a − (b + c), 1 m × (b + c), 2 (x − s) ÷ d, 3 (a + b) × m,
+      4 a × b + c × d, 5 a × b − c × d, 6 a − b + c (no brackets: left to right). Every value is a whole number above 0. */
+(function (Y) {
+  function range(a, b, st) { var o = []; for (var i = a; i <= b; i += (st || 1)) o.push(i); return o; }
+  var M10 = 'MATH.OPS.L05.08', M1 = 'MATH.OPS.L05.01', M2 = 'MATH.OPS.L05.09', EXP = 'MATH.OPS.L05.13';
+  var L = [
+    { id: 'Q7', ch: 'c2', op: 'sum', skill: M10, name: 'Multiply by tens and hundreds: 30 × 40', items: function () {
+      var o = []; range(2, 9).forEach(function (a) { range(2, 9).forEach(function (b) { o.push([a, b * 10]); if (a * b * 100 < 10000) o.push([a, b * 100]); if ((a + b) % 2 === 0) o.push([a * 10, b * 10]); }); });
+      range(11, 49, 3).forEach(function (a) { range(2, 9, 3).forEach(function (b) { o.push([a, b * 10]); }); }); return o; } },
+    { id: 'Q8', ch: 'c2', op: 'sum', skill: M1, name: 'Multiply up to 4 digits by 1 digit', items: function () {
+      var o = []; range(1012, 4999, 113).forEach(function (a) { if (!(a % 10)) return; range(2, 9).forEach(function (b) { var c = 0, k = 0, x = a; while (x >= 10) { c = Math.floor(((x % 10) * b + c) / 10); if (c) k++; x = Math.floor(x / 10); } if (a * b < 10000 && k) o.push([a, b]); }); });   /* at least one carry */
+      range(123, 987, 37).forEach(function (a) { if (a % 10) o.push([a, 2 + a % 8]); }); return o; } },
+    { id: 'Q9', ch: 'c2', op: 'sum', skill: M2, name: 'Two digits times two digits', items: function () {
+      var o = []; range(13, 98, 5).forEach(function (a) { range(12, 98, 7).forEach(function (b) { if (b % 10 && a % 10 && a * b < 10000) o.push([a, b]); }); }); return o; } },
+    { id: 'X1', ch: 'c2', op: 'sum', skill: EXP, name: 'Brackets first', items: function () {
+      var o = [];
+      range(2, 9).forEach(function (b) { range(2, 9, 2).forEach(function (c) { o.push([0, b + c + 3 + (b * c) % 25, b, c]); o.push([1, 2 + (b + c) % 8, b > 6 ? b - 4 : b, c > 6 ? c - 4 : c]); }); });
+      range(2, 9).forEach(function (d) { range(2, 9, 3).forEach(function (q) { var sx = 2 + (d + q) % 7; o.push([2, d * q + sx, sx, d]); o.push([3, 2 + q % 6, 2 + d % 4, d > 6 ? d - 3 : d]); }); });
+      range(2, 6).forEach(function (a) { range(3, 9, 2).forEach(function (b) { var c = 2 + (a + b) % 5, dd = 2 + (a * b) % 8; o.push([4, a, b, c, dd]); if (a * b > c * dd) o.push([5, a, b, c, dd]); }); });
+      range(20, 60, 4).forEach(function (a) { o.push([6, a, 3 + a % 13, 3 + (a * 7) % 13]); });
+      return o; } }
+  ];
+  Array.prototype.push.apply(Y.levels, L);
+  function xv(d) { var k = d[0]; return k === 0 ? d[1] - (d[2] + d[3]) : k === 1 ? d[1] * (d[2] + d[3]) : k === 2 ? (d[1] - d[2]) / d[3] : k === 3 ? (d[1] + d[2]) * d[3]
+    : k === 4 ? d[1] * d[2] + d[3] * d[4] : k === 5 ? d[1] * d[2] - d[3] * d[4] : d[1] - d[2] + d[3]; }
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) {
+    if (lv === 'Q7' || lv === 'Q8' || lv === 'Q9') { var p = Number(d[0]) * Number(d[1]); return p > 0 && p < 10000 ? String(p) : null; }
+    if (lv === 'X1') { var v = xv(d); return v > 0 && v === Math.floor(v) ? String(v) : null; }
+    return ans(lv, d); };
+  Y.show = function (lv, d) { if (/^Q[789]$/.test(lv)) return d[0] + ' × ' + d[1]; if (lv === 'X1') return 'Expr ' + d.join(','); return shw(lv, d); };
+  Y.masters[M10] = ['Q7']; Y.masters[M1] = ['Q8']; Y.masters[M2] = ['Q9']; Y.masters[EXP] = ['X1'];
+})(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }
