@@ -1,0 +1,117 @@
+{
+ "batch": "GRAM-G6-G",
+ "reviewer": "REV5 (session_01NmKrTiFS9VaB1h7DrdHx4t); built none of grammar",
+ "date": "2026-12-18",
+ "kind": "two-right test on every blank, tap and build in the code (tiles tried in every order, alt keys matched, teach token indexes counted); gr-check (right longest 10-31%); choices.js (0 guessable, 2 never-right warnings); played G2ONLY g6-31..35 at 1366 and 390 with misses (10 ok, 0 fail); looked at teach, we, big and check screens.",
+ "lessons": {
+  "grammar/g6-31": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Small: the big build 'Yaakov saw what Yosef sent.' can be built with the names swapped; that changes the meaning, so marking it wrong is fair."
+   ]
+  },
+  "grammar/g6-32": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "grammar/g6-33": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "We item 2: 'Every Friday, either the boys or Zeidy ___ the soup.' choices makes/make/made, right 'makes'. 'made' is also right (a past habit: every Friday he made the soup). Pin the time: e.g. 'Every Friday now, ...' or 'These days, every Friday, ...', or swap 'made' for a choice that cannot fit."
+   ],
+   "notes": [
+    "Small: the check explanation 'I is nearer: am' reads oddly; say 'I is the nearer subject, so we use am.'"
+   ]
+  },
+  "grammar/g6-34": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "grammar/g6-35": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Taps and builds checked: every capital target is a name, day, holiday or first word; no lowercase decoy can tag onto a right build."
+   ]
+  }
+ },
+ "summary": "Needs work: 1 wrong answer (g6-33 we item 2, 'made' also fits). The other four pass."
+}
