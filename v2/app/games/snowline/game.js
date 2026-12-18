@@ -301,14 +301,15 @@ function jumped(on) {
    It moves on the world's clock (STRETCH_MS of world time for 5 gates: it slows with a slow screen and stops while How to do it is open); each first-try right gate moves him one step. No money. */
 const STRETCH = 5;   /* the sled's time is set from his own pace at the start of the stretch (J4) */
 function stretchStart() {
+  if (R.twist && !R.twist.done) twistEnd(true);   /* a short run: the twist ends before the stretch, so only one sled is on the slope */
   /* J4 review 1: the sled runs at HIS pace, so it is a real race: clean he wins by a little over a gate, one miss is close (he still just wins), two lose.
      C = his average world time for a clean gate this run, M = for a missed gate (the tumble and the card); a miss costs M and the gate that comes back (C). */
   const avg = (a, d) => a && a.length ? a.reduce((x, y) => x + y, 0) / a.length : d, C = Math.min(14, Math.max(1.2, avg(R.tc, 8))), M = Math.min(20, Math.max(C, avg(R.tm, C)));   /* the miss card pauses the world, so a miss costs about one more gate */
   /* J4 review 2: a real race. He moves one step on every right gate in the stretch (a gate that comes back too), so a miss costs only its time.
      The sled needs his clean time plus about one missed gate: clean wins clearly, one miss is a close finish, two lose. Crystals from the twist: a head start. */
-  const head = Math.min(3, R.crystals || 0) * 0.25 * C * 1000;
+  const head = (Math.min(3, R.crystals || 0) + (R.caught ? 1 : 0)) * 0.25 * C * 1000;   /* caught the sled at the twist: one more step of head start */
   R.stretch = { got: 0, t: -head, last: W.clock(), done: false, ms: Math.round((STRETCH * C + 1.3 * M) * 1000), C: C * 1000 };
-  if (head) setTimeout(() => S.banner('<b>' + R.crystals + (R.crystals === 1 ? ' crystal' : ' crystals') + ':</b> a head start!'), 1700);
+  if (head) setTimeout(() => S.banner(R.crystals ? '<b>' + R.crystals + (R.crystals === 1 ? ' crystal' : ' crystals') + (R.caught ? ' and the catch' : '') + ':</b> a head start!' : '<b>You caught it before:</b> a head start!'), 1700);
   S.banner(innerWidth < 600 ? '<b>Final stretch!</b> ' + STRETCH + ' clean gates.' : '<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' clean gates.'); SFX.bells(); SFX.music('game-music-boss');   /* a short line on a phone (review 3); the driving loop for the race */
   const el = document.createElement('div'); el.className = 'sl-race'; el.id = 'race';
   el.innerHTML = '<div class="sl-rtrack"><img class="sl-rsled" src="/pics/snow-sled.webp" alt="the supply sled"><img class="sl-rme" src="/pics/snow-skier-back.webp" alt="you"><span class="sl-rlab">Final stretch</span><span class="sl-rflag" aria-label="the hollow"></span></div>';
@@ -337,6 +338,7 @@ function passed(ok) {
   if (ok) {
     if (!it.again) { R.right++; R.answers.push(1); } R.asked += it.again ? 0 : 1;
     if (!it.again && R.twist && !R.twist.done && R.twist.kind === 'crystal') { R.twist.got++; R.crystals = (R.crystals || 0) + 1; }
+    if (!it.again) chaseStep(true);
     if (!it.again) { R.streak++; R.best = Math.max(R.best, R.streak); } P.poles++;
     if (R.stretch && !R.stretch.done && ++R.stretch.got >= STRETCH) stretchEnd(true);   /* J4 review 2: every right gate is a step; a miss costs time, not the race */   /* a gate that comes back is not counted in a row (the chip does not count it either: review 2) */
     SFX.pole(); S.right(spot()); setTimeout(hud, 460); SFX.level(R.streak);
@@ -346,6 +348,7 @@ function passed(ok) {
     challenge(); const run = R; tag(); setTimeout(() => { if (R === run) next(); }, W.zooming() || (R.twist && !R.twist.done && R.twist.kind === 'rush') ? 280 : 650);
   } else {
     if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; } R.asked += it.again ? 0 : 1;
+    if (!it.again) chaseStep(false);
     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) SFX.bells();   /* the sled's bells close in after a miss in the final stretch */
     if (!it.again) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
       const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i)), others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
@@ -372,9 +375,15 @@ const FAST_MS = 3500;
    rush: downhill rush, the gates come quickly one after another. Never in a race or the final stretch. */
 const TWISTS = { crystal: 'Crystal gates! Each one right: a head start on the sled.', whiteout: 'Whiteout! The gates come out of the snow late.', rush: 'Downhill rush! Three gates, one after another.' };
 function twistKind(ch) { const n = parseInt(String(ch).slice(1), 10) || 1; return ['crystal', 'whiteout', 'rush'][(n - 1) % 3]; }
-function twistStart() { const k = twistKind(R.ch); R.twist = { kind: k, left: 2, got: 0 }; S.banner('<b>' + TWISTS[k].split('!')[0] + '!</b>' + TWISTS[k].slice(TWISTS[k].indexOf('!') + 1));
+/* J4 review 3 MUST 8 (an earlier peak): at the twist the supply sled shows up a little ahead of him; each first-try right gate pulls him
+   level, a miss lets it pull away. 2 of the 3 right: he caught it, a head start in the final stretch. No money. */
+function chaseStep(ok) { const t = R && R.twist; if (!t || t.done || t.chase == null) return; t.ok += ok ? 1 : 0; t.chase = Math.max(-0.9, Math.min(0.3, t.chase + (ok ? 0.25 : -0.3))); W.sled(t.chase); }
+function twistStart() { const k = twistKind(R.ch); R.twist = { kind: k, left: 2, got: 0, ok: 0, chase: -0.35 };
+  const run = R; setTimeout(() => { if (R === run && R.twist && !R.twist.done) { W.sled(R.twist.chase); S.banner(innerWidth < 600 ? '<b>The sled!</b> Catch it: 2 of 3 right.' : '<b>The supply sled is ahead!</b> Catch it: 2 of these 3 right.'); SFX.bells(); } }, 1800); S.banner('<b>' + TWISTS[k].split('!')[0] + '!</b>' + TWISTS[k].slice(TWISTS[k].indexOf('!') + 1));
   if (k === 'crystal') W.crystal(true); if (k === 'whiteout') { W.whiteout(true); SFX.wind(true, 0.12); } if (k === 'rush') { SFX.bells(); R.twist.sp = W.want(); W.speed(R.twist.sp * 1.5); W.tuck(true); SFX.wind(true, 0.1); } }   /* J4 review 2: a rush he feels: half again as fast, tucked, wind up */
-function twistEnd(quiet) { const t = R.twist; if (!t || t.done) return; t.done = true; W.crystal(false); W.whiteout(false); if (t.sp) { W.speed(t.sp); if (R.streak < 5) W.tuck(false); SFX.wind(true, 0.04); }
+function twistEnd(quiet) { const t = R.twist; if (!t || t.done) return; t.done = true;
+  if (t.chase != null) { R.caught = t.ok >= 2; W.sled(R.caught ? 0.4 : -0.9); const run = R; setTimeout(() => { if (R === run && !R.stretch) W.sled(null); }, 2200);
+    if (!quiet) setTimeout(() => { if (R === run) S.banner(R.caught ? '<b>You caught the sled!</b> A head start at the end.' : '<b>The sled got away.</b> Catch it at the end!', R.caught); }, 900); } W.crystal(false); W.whiteout(false); if (t.sp) { W.speed(t.sp); if (R.streak < 5) W.tuck(false); SFX.wind(true, 0.04); }
   if (t.kind === 'crystal' && t.got) { P.crystals = (P.crystals || 0) + t.got; save(); if (!quiet) S.banner('<b>' + t.got + (t.got === 1 ? ' crystal' : ' crystals') + '!</b> A head start on the sled.'); }
   else if (t.kind !== 'crystal' && !quiet) S.banner('<b>Through it!</b>', true); }
 function trickPop(name) { const d = document.createElement('div'); d.className = 'sl-trick'; d.textContent = name; document.body.appendChild(d); SFX.carve(); setTimeout(() => d.remove(), 1100); }
