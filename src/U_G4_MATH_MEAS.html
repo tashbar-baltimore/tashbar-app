@@ -11,7 +11,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 (function (B, D) {
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
 
-  L('MATH.MEAS.L05.01', { style: 'discover', band: 'E45', pic: '🪢', today: 'Change big units to small: multiply, then add',
+  L('MATH.MEAS.L05.01', { style: 'discover', band: 'E45', pic: '🪢', today: 'I can change big units to small units: multiply, then add',
     why: 'Helping in a store? The customer asks in yards, but your tape shows feet.',
     hook: { kind: 'puzzle', pic: '🪢', t: 'Mr. Gutman asks Zaidy Abittan for *2 yards* of rope.',
       m: { type: 'photo', id: 'core-math-meas0501-today', file: 'core-math-meas0501-today.webp', w: 1100, h: 620, alt: 'Boys and a father measure a long wooden board in a store' },
@@ -20,7 +20,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'One *yard* is 3 feet. Each orange hop is 1 foot: 12 inches.',
         m: { type: 'line', from: 0, to: 36, hops: [0, 12, 24, 36], label: '1 yard is 3 feet, or 36 inches' } },
-      { t: 'Two yards is 3 feet *and* 3 more.',
+      { t: 'Two yards is 3 feet, *and* 3 feet more.',
         act: { type: 'findall', grid: ['6 feet', '24 inches', '72 inches', '2 feet', '36 inches', '5 feet'], find: ['6 feet', '72 inches'],
           findSay: 'length that is the same as 2 yards',
           say: 'Tap every length that is the same as 2 yards.',
@@ -52,11 +52,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why is the answer 2,008, not 28?', o: ['2 kilometers is 2,000 meters: keep the zeros', 'Put the 2 next to the 8', 'A kilometer is 10 meters'], a: '2 kilometers is 2,000 meters: keep the zeros' } } ],
     done: 'Change big units to small? *Multiply* by how many fit. Add any extras.' });
 
-  L('MATH.MEAS.L05.02', { style: 'workshop', band: 'E45', pic: '🌿', today: 'Use area and perimeter formulas for any rectangle',
-    why: 'Planning a sukkah? Mats cover the top; a chain goes around.',
+  L('MATH.MEAS.L05.02', { style: 'workshop', band: 'E45', pic: '🌿', today: 'I can use area and perimeter formulas for any rectangle',
+    why: 'Planning a sukkah? Mats cover the top. A chain goes around.',
     hook: { kind: 'guess', pic: '🌿', t: 'The yeshiva sukkah is 25 by 12 feet.',
       m: { type: 'photo', id: 'core-c45-p-sukkah', file: 'core-c45-p-sukkah.webp', w: 1100, h: 620, alt: 'A father and son build a sukkah' },
-      q: 'About how many square feet of schach mats?', o: ['about 40', 'about 300', 'about 3,000'],
+      q: 'How many square feet of schach mats does it need?', o: ['about 40', 'about 300', 'about 3,000'],
       pay: 'It needs *300* square feet: 25 × 12. Counting each square would take all day!' },
     learn: [
       { t: '*Area* covers the inside: *length × width*.',
@@ -67,8 +67,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { who: { q: 'A sukkah wall is 8 by 3 feet. How long is the trim around its edge?', o: [['Yaakov', '22 feet'], ['Netanel', '24 feet']], a: 0,
         why: '8 × 3 is the *area*. Around is 8 + 3 + 8 + 3.' } },
       { t: 'A side is missing? *Work backward* from the perimeter.',
-        act: { type: 'cloze', t: 'Around is 20 feet. Take away 6 + 6. Each width is ___ feet.', o: ['4', '8', '14'], a: '4',
-          say: 'Tap the width of each short side.', how: ['20 take away the two lengths leaves 8.', 'That 8 is both widths together.', 'Split it in two.'] } } ],
+        act: { type: 'cloze', t: 'The perimeter is 20 feet. Take away 6 + 6. Each width is ___ feet.', o: ['4', '8', '14'], a: '4',
+          say: 'Tap the width of each short side.', how: ['20 minus the two lengths leaves 8.', 'That 8 is both widths together.', 'Split it in two.'] } } ],
     play: [
       { type: 'organizer', shape: 'compare', story: 'Ezra\'s family sukkah is 9 by 7 feet. Dovid\'s is a square, 6 feet on each side.',
         cols: ['Ezra\'s sukkah', 'Dovid\'s sukkah'], rows: ['Area in square feet', 'Perimeter in feet'],
