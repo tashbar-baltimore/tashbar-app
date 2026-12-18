@@ -185,6 +185,8 @@ export async function createTown(canvas) {
     const tall = camera.aspect < 0.8, z = walk.z;
     if (mode === 'title') { cam.tp.set(-2.2, 4.4, z + 9); cam.tl.set(0.6, 2.6, z - 14); }
     else if (mode === 'walk') { cam.tp.set(0.4, tall ? 3.6 : 2.7, z + (tall ? 7.5 : 5.2)); cam.tl.set(0, tall ? -0.6 : 2.1, z - 9);   /* tall screens: the people sit higher, clear of a two-line document (CASE-ART review) */ }
+    if (mode === 'walk' && tr.big && tr.k >= 0) { const k = (performance.now() - tr.t0) / 1000 / tr.d;   /* CASE-ZOOM note: the camera swoops in on the Super sleuth trick so the move itself is seen, then eases back */
+      if (k < 1) { const a = Math.sin(Math.PI * Math.min(1, k * 1.15)); cam.tp.z -= a * 9; cam.tp.y -= a * (tall ? 1.2 : 0.8); cam.tp.x += a * 1.4; cam.tl.y += a * (tall ? 1.6 : -0.4); cam.tl.z -= a * 3.5; } }
     else if (mode === 'end') { cam.tp.set(0, 5.5, endZ + 26); cam.tl.set(0, 3.5, endZ - 4); }
     else if (mode === 'map') { cam.tp.set(10, 22, z + 6); cam.tl.set(0, 0, z - 30); }
   }
