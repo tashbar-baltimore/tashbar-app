@@ -43,7 +43,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ## Questions waiting (keep working; never decide them yourself)
 - Rebbe: the letter order; the bare ך at a word's end; Mah Tovu's dagesh; a made-up word starting with a soft ב כ פ ת; early beats
   ending in a sounded Alef (בָּאָ); Tuf/Suf or Tov/Sov; a Tzeirei as the look-alike in lessons 38 and 41; `kriah-site/ITEMS-SPELLED.md`;
-  הָיְתָה, לָיְלָה; the stand-in Siddur Palace and Chumash Hall rooms.
+  הָיְתָה, לָיְלָה; new real words גָּנָב "a thief", נָדָב "Nadav" (lesson 19, Nun) and צָב "a turtle" (lesson 27, Tzadik); the stand-in Siddur Palace and Chumash Hall rooms.
 - HoS: who records the 167 voice lines (sent, Gmail thread 1a2867e43a77d840); may the moon shield be a choice; a lawyer reading the
   sign-up agreement; please play the pre-live link (`docs/kriah/PRELIVE-TEST.md`).
 
@@ -147,3 +147,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - LINE-EDIT done 06:31: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
 - LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.
 - REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of 9a75076 (LINE-EDIT 1): right, no Hebrew or teaching changed; of 8eefdf3 (LISTENER): right, no name or path leaves, metadata stripped.
+### CLEAR-CURRIC (session_01GJ5Wb9GDwgN81ChVTZZDy1, 12-18 from 14:30 UTC): all 6 CLEAR seats were taken; prompt step 2, curriculum
+- Found: every real word that fits an Alef-Beis lesson is already used; lessons with none had no real word in reach. Added 3 where one fits:
+  Nun (גָּנָב, נָדָב), Tzadik (צָב), each replacing a made-up word (counts same). check-items, check-reader2 pass; ITEMS-SPELLED rebuilt.
+- CHECK.md #15 closed (the quiet-letter beat in Fix it now is live). Still no real word in reach: Hei, Tes, Kaf, Chaf, Samech, Pei, Fei,
+  Tzadik sofit, Kubutz (kubutz words need a dagesh or Sheva). Next: other CLEAR seats' open items as they post them.
