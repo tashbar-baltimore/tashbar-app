@@ -2303,7 +2303,7 @@
       "plan": "/g7-math/circ8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 3 (2L2), review asked (MATH-L7-C)"
+      "status": "built: Level 7 batch 3 (2L2), passed (MATH-L7-C, RD2)"
      },
      {
       "skill": "Volume of prisms and cylinders",
@@ -2313,7 +2313,7 @@
       "plan": "/g7-math/geo8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 3 (2L2), review asked (MATH-L7-C)"
+      "status": "built: Level 7 batch 3 (2L2), passed (MATH-L7-C, RD2)"
      }
     ],
     "8": [
