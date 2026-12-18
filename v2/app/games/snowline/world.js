@@ -144,13 +144,19 @@ export async function createWorld(canvas, opt) {
   }).catch(() => { spr = null; });
   let airT = null; texL.loadAsync('/pics/snow-skier-air.webp').then(t => { t.colorSpace = THREE.SRGBColorSpace; airT = t; }).catch(() => {});
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), sc3 = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  /* GDIR change 6 (movement): a pine beside the trail shakes and drops its snow as he skis past (the painted pine moves; the snow is an effect) */
+  let fxReady = false;
   function drawProps() {
     for (const p of props) {
-      if (p.s < Tr - 12) { p.s += p.kind === 'lan' ? 32 * NL / 2 : 270; }
+      if (p.s < Tr - 12) { p.s += p.kind === 'lan' ? 32 * NL / 2 : 270; p.shook = false; p.sh = 0; }
       const set = p.kind === 'pine' ? pines : p.kind === 'rock' ? rocks : lans, sp = spr && spr[p.kind] ? spr[p.kind][p.i] : null;
       if (!p.on || (p.kind === 'pine' && M.drop && p.x > 8) || (M.ice && p.kind !== 'lan' && Math.abs(p.x) > 9 && Math.abs(p.x) < 34)) { set.hide(p.i); if (sp) sp.visible = false; continue; }
       const z = -(p.s - Tr);
-      if (sp) { set.hide(p.i); const hh = p.sc * (p.kind === 'pine' ? 3.3 : 1.1); sp.scale.set(hh * sp.userData.asp, hh, 1); sp.position.set(p.x, H(p.x, p.s) - 0.15, z); sp.visible = true; continue; }
+      if (sp) { set.hide(p.i); const hh = p.sc * (p.kind === 'pine' ? 3.3 : 1.1); sp.scale.set(hh * sp.userData.asp, hh, 1); sp.position.set(p.x, H(p.x, p.s) - 0.15, z); sp.visible = true;
+        if (p.kind === 'pine' && fxReady && Math.abs(p.x) < 12) {
+          if (!p.shook && z > -4 && z < 1) { p.shook = true; p.sh = 1; puff(p.x - Math.sign(p.x) * hh * 0.12, H(p.x, p.s) + hh * 0.7, z, 16, 0.45, -Math.sign(p.x) * 0.3); }
+          if (p.sh > 0.01) { sp.position.x += Math.sin(performance.now() / 22) * 0.07 * p.sh * hh / 5; p.sh *= 0.93; } }
+        continue; }
       q.setFromAxisAngle(up, p.rot); v3.set(p.x, H(p.x, p.s) - (p.kind === 'rock' ? 0.25 * p.sc : 0.05), z); sc3.setScalar(p.sc);
       m4.compose(v3, q, sc3); set.set(p.i, m4);
     }
@@ -197,6 +203,7 @@ export async function createWorld(canvas, opt) {
   const spray = new THREE.Points(sprG, new THREE.PointsMaterial({ map: DT, size: 0.3, transparent: true, depthWrite: false, color: 0xf4f8ff })); spray.frustumCulled = false; scene.add(spray);
   function puff(x, y, z, n, power, dir) { for (let k = 0; k < n; k++) { const i = sprI++ % SN; sprP[i * 3] = x + (Math.random() - 0.5) * 0.6; sprP[i * 3 + 1] = y + 0.1; sprP[i * 3 + 2] = z + (Math.random() - 0.5) * 0.6;
     sprV[i * 3] = (Math.random() - 0.5) * 3 * power + (dir || 0) * 3; sprV[i * 3 + 1] = 1.5 + Math.random() * 3 * power; sprV[i * 3 + 2] = 2 + Math.random() * 3; sprL[i] = 0.6 + Math.random() * 0.6; } }
+  fxReady = true;   /* the pines may drop snow now that the spray exists */
 
   /* sparkles (gold) when a pole goes in */
   const GN = 80, glP = new Float32Array(GN * 3), glV = new Float32Array(GN * 3), glL = new Float32Array(GN); let glI = 0;
@@ -234,13 +241,17 @@ export async function createWorld(canvas, opt) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }
   let G = null;   /* the set of gates now on the slope */
+  /* GDIR change 6 (movement): Reb Nosson (painted cut-out, snow-nosson) stands beside every third gate and hops when he skis the right one */
+  const nosM = new THREE.SpriteMaterial({ map: texL.load('/pics/snow-nosson.webp', t => { t.colorSpace = THREE.SRGBColorSpace; }), transparent: true, alphaTest: 0.1 });
+  const nos = new THREE.Sprite(nosM); nos.center.set(0.5, 0.01); nos.scale.set(2.5 * 591 / 1014, 2.5, 1); nos.visible = false; scene.add(nos);
+  let gateN = 0, nosS = 0, nosX = 0, nosT0 = -9;
   const planted = [];
   const flagGeo = new THREE.PlaneGeometry(0.75, 0.75); flagGeo.translate(0.3, 0, 0);   /* a square cell: the pennant blows to the right */
   let goldPoles = false, lanternsOn = false;
   function lanesFor(n) { return n === 2 ? [-2.6, 2.6] : n === 3 ? [-4.1, 0, 4.1] : [-5.4, -1.8, 1.8, 5.4]; }
   function spawnGates(words) {
     clearGates();
-    const xs = lanesFor(words.length), s = Tr + 48, grp = new THREE.Group(); scene.add(grp);
+    const xs = lanesFor(words.length), s = Tr + (st.zoom ? 40 : 48), grp = new THREE.Group(); scene.add(grp);
     const gates = words.map((w, i) => {
       const gg = new THREE.Group(); gg.position.x = xs[i];
       const l = new THREE.Mesh(poleGeo, poleMats[i % 2]), r = new THREE.Mesh(poleGeo, poleMats[i % 2]); l.position.x = -BW / 2 + 0.05; r.position.x = BW / 2 - 0.05;
@@ -250,6 +261,7 @@ export async function createWorld(canvas, opt) {
       return { w, x: xs[i], g: gg, board, bm };
     });
     G = { grp, gates, s, chosen: -1, ok: null, right: -1, passed: false, born: performance.now() };
+    gateN++; if (gateN % 3 === 1) { nos.visible = true; nosS = s - 1.2; nosX = xs[xs.length - 1] + BW / 2 + 1.7; nosT0 = -9; nosM.color.setScalar(M.night ? 0.45 : 1); }
     if (M.night) gates.forEach(g => { g.bm.color.setScalar(0.25); });
     return G;
   }
@@ -275,8 +287,17 @@ export async function createWorld(canvas, opt) {
     [-1.35, 1.35].forEach((dx, k) => { const p = new THREE.Mesh(poleGeo, poleMats[k]); p.position.x = dx; p.scale.y = 0.9; g.add(p); });
     scene.add(g); const o = { m: g, x, s, done: false, ramp: true }; mounds.push(o); return o; }
   /* ---------- the run: speed, steering, the camera ---------- */
-  const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false, stumble: 0, cf: 0.6, air: 0 };
-  let onPass = null, onNear = null;
+  const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false, stumble: 0, cf: 0.6, air: 0, zoom: 0, combo: 0, trick: null };
+  let onPass = null, onNear = null, onTrick = null;
+  /* ZOOM AND TRICKS (HoS 2026-12-18: "if you know the answer, you can zoom through ... do flips and tricks ... so the repetition isn't so great"):
+     a quick right gate (the game says fast) tucks him to the gate at speed and brings the next gate up sooner; through the gate he jumps and
+     does a trick, never the same one twice in a row; 4 quick gates in a row: a big double spin. The painted air pose moves; nothing is drawn. */
+  const TRICKS = [{ n: 'Spin!', spin: 1 }, { n: 'Flip!', spin: -1, hi: 1.25 }, { n: 'Twist!', twist: 1 }, { n: 'Grab!', grab: 1, hi: 1.15 }];
+  let lastTrick = -1;
+  function startTrick() { st.combo++; let t; if (st.combo >= 4 && st.combo % 4 === 0) t = { n: 'Big spin!', spin: 2, hi: 1.5 };
+    else { let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; t = TRICKS[k]; }
+    st.trick = Object.assign({ k: 0, dur: t.spin === 2 ? 1.15 : 0.85 }, t); if (onTrick) onTrick(t.n, st.combo); }
+
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = camera.aspect < 0.8 ? 70 : camera.aspect < 1.2 ? 60 : 50; camera.updateProjectionMatrix(); }
   addEventListener('resize', resize); resize();
@@ -302,13 +323,14 @@ export async function createWorld(canvas, opt) {
     /* speed: glide; while the gates are up and he has not chosen, a steady cruise (7 m/s) so he can read; only in the last few metres,
        if he still has not chosen, slow and stop in front of them and wait (review 1, point 4: he used to brake almost to a stop at every gate) */
     let want = st.ride ? st.want * (st.tuck ? 1.3 : 1) : 4;
+    if (st.zoom && G && G.chosen >= 0 && !G.passed) want = Math.max(want, st.want * 1.9);   /* he knew it: he zooms to the gate */
     if (G && G.chosen < 0) { const d = G.s - Tr; if (d < 40) want = Math.min(want, 7); if (d < 14) want = Math.min(want, 2.2 + (d - 9.5) * 1.1); if (d < 9.5) want = 0; }
     st.speed += (want - st.speed) * Math.min(1, dt * 2.2); Tr += st.speed * dt;
     if (G && G.chosen < 0 && G.s - Tr < 8) { if (st.speed > 1) puff(st.x, H(st.x, Tr), 0, 14, 0.8, 0); Tr = G.s - 8; st.speed = 0; }   /* a snow-spray stop; never past a gate he has not chosen */
     /* steering */
     const ax = (st.tx - st.x) * 9 - st.vx * 4.2; st.vx += ax * dt; st.x += st.vx * dt;
     st.lean += ((Math.abs(st.vx) > 0.9 ? Math.sign(st.vx) : 0) - st.lean) * Math.min(1, dt * 8);
-    skMat.map = st.air > 0 && airT ? airT : st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
+    skMat.map = (st.air > 0 || st.trick) && airT ? airT : st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
     const img = skMat.map.image, asp = img && img.width ? img.width / img.height : 0.6, hgt = st.tuck ? 1.45 : 1.75;
     const gy = H(st.x, Tr); skier.scale.set(hgt * asp, hgt, 1); skier.position.set(st.x, gy + hgt / 2 - 0.05 + Math.sin(st.t * 7) * 0.015, 0);
     if (sl.lead == null) sledM.visible = false; else {   /* he leads: the sled is behind him (z > 0, toward the camera, at most 1.6 on a phone, 0.6 on a wide screen, so it stays in the shot); it gains as the clock runs */
@@ -324,6 +346,13 @@ export async function createWorld(canvas, opt) {
       const b = Math.min(1, ph / 0.2) * (ph > 0.85 ? 1 - (ph - 0.85) / 0.15 : 1); bank.position.set(st.x + side * 0.75, gy - 0.1, -0.15); bank.scale.set(1.1 * b, 0.45 * b, 0.7 * b); bank.visible = b > 0.02;
       if (ph > 0.24 && ph < 0.28 && !st.tumbled) { st.tumbled = true; puff(st.x + side * 0.4, gy + 0.4, 0, 34, 1.8, 0); } if (st.tumble === 0) { st.tumbled = false; bank.visible = false; skier.rotation.z = 0; } }
     else if (st.stumble > 0) { st.stumble = Math.max(0, st.stumble - dt * 0.9); const k = st.stumble; skier.rotation.z = Math.sin(k * 14) * 0.5 * k; skier.position.y -= 0.35 * Math.sin(k * Math.PI); } else if (!(st.air > 0)) skier.rotation.z = 0;
+    if (st.trick && !(st.tumble > 0)) { const tr = st.trick; tr.k = Math.min(1, tr.k + dt / tr.dur); const e = tr.k, up = Math.sin(e * Math.PI);
+      skier.position.y += up * 1.3 * (tr.hi || 1);
+      if (tr.spin) skier.rotation.z = tr.spin * (1 - Math.cos(e * Math.PI)) * Math.PI;   /* one whole turn (two for the big spin), slow at take-off and landing */
+      if (tr.twist) skier.scale.x *= Math.cos(e * Math.PI * 2);   /* turns round in the air and back */
+      if (tr.grab) skier.rotation.z = Math.sin(e * Math.PI) * 0.45;
+      if (e >= 1) { st.trick = null; skier.rotation.z = 0; puff(st.x, gy, 0, 30, 1.3, 0); } }
+
     { const up = st.air > 0 ? Math.sin((1 - st.air) * Math.PI) : 0; const sz = 0.2 - up * 1.1; shadow.position.set(st.x + 0.1, H(st.x + 0.1, Tr - sz) + 0.06, sz); shadow.scale.set(1 - up * 0.2, 1 - up * 0.45, 1); shadow.material.map = up > 0.05 ? airBlob : groundBlob; }   /* in the air his shadow stays on the snow: the gap shows the jump */
     if (Math.abs(st.vx) > 1.2 && st.speed > 3 && Math.random() < 0.6) puff(st.x, gy, 0.5, 2, 0.6, -Math.sign(st.vx));
     /* tracks */
@@ -341,12 +370,14 @@ export async function createWorld(canvas, opt) {
       if (onNear && !G.near && d < (camera.aspect < 0.8 ? 30 : 36)) { G.near = true; onNear(); }   /* a phone zooms in on far gates, so they read from 30 m */
       if (!G.passed && G.chosen >= 0 && d < 0.4) {
         G.passed = true; const g = G.gates[G.chosen];
-        if (G.ok) { plantPole(g.x + BW / 2 + 0.3, G.s - 0.2); puff(st.x, gy, 0, 26, 1.4, 0); sparkle(g.x, gy + 2.6, z); }
+        if (G.ok) { plantPole(g.x + BW / 2 + 0.3, G.s - 0.2); puff(st.x, gy, 0, 26, 1.4, 0); sparkle(g.x, gy + 2.6, z); if (st.zoom && !(st.air > 0)) startTrick(); else st.combo = 0; if (nos.visible && Math.abs(nosS - G.s) < 3) nosT0 = st.t; }
         else { puff(st.x, gy, 0, 70, 2.2, 0); st.tumble = 1; st.speed *= 0.3; bank.visible = true; bank.scale.set(0.2, 0.1, 0.2); }   /* GDIR 1: a miss: he tumbles into a soft snowbank (painted snow), skis up, then gets up */
         if (onPass) onPass(G.ok);
       }
       if (d < -14 && G.passed) clearGates();
     }
+    if (nos.visible) { const nd = nosS - Tr, ht = st.t - nosT0, hop = ht < 0.9 ? Math.abs(Math.sin(ht / 0.9 * Math.PI * 2)) * 0.55 : 0;   /* two happy hops */
+      nos.position.set(nosX, H(nosX, nosS) - 0.1 + hop, -nd); if (nd < -6) nos.visible = false; }
     for (let k = mounds.length - 1; k >= 0; k--) { const o = mounds[k]; o.m.position.set(o.x, H(o.x, o.s) - 0.1, -(o.s - Tr));
       if (o.ramp) { o.m.position.y = H(o.x, o.s); if (!o.done && Tr >= o.s + 1.2) { o.done = true; const on = Math.abs(st.x - o.x) < 1.5; if (on) { st.air = 1; st.speed = Math.max(st.speed, 12); } if (onJump) onJump(on); } }
       else if (!o.done && Tr >= o.s - 0.9) { o.done = true; const hit = Math.abs(st.x - o.x) < 1.35;
@@ -391,12 +422,12 @@ export async function createWorld(canvas, opt) {
     speed(v) { st.want = v; },
     gold(on) { goldPoles = !!on; },
     lanterns(on) { lanternsOn = !!on; props.forEach(p => { if (p.kind === 'lan') p.on = !!M.lan || lanternsOn; }); },
-    onPass(f) { onPass = f; }, onNear(f) { onNear = f; },
+    onPass(f) { onPass = f; }, onNear(f) { onNear = f; }, onTrick(f) { onTrick = f; }, zooming() { return !!st.zoom; },
     gatesUp() { return !!(G && G.chosen < 0); },
     lanes() { return G ? G.gates.length : 0; },
     /* he chose lane i; the game already asked the judge: ok, and the right lane */
-    commit(i, ok, right) {
-      if (!G || G.chosen >= 0) return false; G.chosen = i; G.ok = ok; st.tx = G.gates[i].x; st.ride = true;
+    commit(i, ok, right, fast) {
+      if (!G || G.chosen >= 0) return false; G.chosen = i; G.ok = ok; st.tx = G.gates[i].x; st.ride = true; st.zoom = ok && fast ? 1 : 0; if (!ok) st.combo = 0;
       if (!ok) { G.right = right; G.gates.forEach((g, k) => { g.bm.map.dispose(); g.bm.map = boardTex(g.w, k === right ? 'right' : 'dim'); g.bm.color.setScalar(1); g.bm.needsUpdate = true; }); }
       else { const g = G.gates[i]; g.bm.map.dispose(); g.bm.map = boardTex(g.w, 'right'); g.bm.needsUpdate = true; }
       return true;
