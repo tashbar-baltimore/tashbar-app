@@ -71,7 +71,7 @@ GRU({
     P('Who were the extra challos for?', CH[2] + ' ' + CH[3], ['five homes they drove to', 'the shelf at the front of the shop', 'Abba and Tzvi Hirsch'], 0, '<b>Not for the shelf.</b> They drove them to <b>five homes</b>.'),
     W(RT, CH[4] + ' What does anonymous mean here?', ['Binyamin', 'No one knows who gave it. Abba did not even knock.'], ['Chaim', 'Very big. The challos were big.'], 0, 'Binyamin uses the words around it: <b>no one has to feel shy</b>, and Abba did not knock.', { c: ['Naftali', 'Very early. It was four in the morning.'], pay: 'Binyamin used the clues!' }),
     P('Why was Mr. Rosen\'s order ready?', CH[5], ['He had prepaid for them on Thursday.', 'He came in at four in the morning.', 'Tzvi Hirsch forgot to put them on the shelf.'], 0, 'He <b>prepaid</b>: he paid before, on Thursday.'),
-    T(CH[6], ['never', 'found', 'out', 'who'], 'Tap four words: no one knew who.', '<b>We never found out who</b>: no one knew.', { hint: 'What does the neighbor say?' }),
+    T(CH[6], ['never', 'found', 'out', 'who'], 'Tap 4 words in a row: nobody knew.', '<b>We never found out who</b>: no one knew.', { hint: 'What does the neighbor say?' }),
     P('How did Tzvi Hirsch feel at the end?', CH[6], ['warm inside and glad', 'sad that no one thanked him', 'angry at the neighbor'], 0, 'It says: <b>He just felt warm inside.</b>')
   ],
   L3: [

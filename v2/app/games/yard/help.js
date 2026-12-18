@@ -10,7 +10,7 @@
   function dig(n) { n = Number(n); return [Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10]; }   /* hundreds mod 10: The Quarry has thousands */
   var PLACE = ['hundreds', 'tens', 'ones'], ONE = ['hundred', 'ten', 'one'], WORTH = [100, 10, 1];
   var PIECE = ['slab', 'beam', 'block'], PIECES = ['slabs', 'beams', 'blocks'];
-  var OPS = { K1: 'build', K2: 'build', K3: 'hop', K4: 'jump', K5: 'jump', A1: 'jump', A2: 'build', A3: 'place', A4: 'stretch', A5: 'join', A6: 'jump', A7: 'cmp', A8: 'jump', A9: 'jump', B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop', D1: 'jump', D2: 'jump', D3: 'jump', D4: 'jump', D5: 'hop', D6: 'sum', W1: 'sum', W2: 'sum', Q1: 'build', Q2: 'cmp', Q3: 'jump', Q4: 'jump', Q5: 'sum', Q6: 'sum', Q7: 'sum', Q8: 'sum', Q9: 'sum', X1: 'sum', V1: 'div', V2: 'div', V3: 'div', R1: 'near', R2: 'near', R3: 'est' };
+  var OPS = { K1: 'build', K2: 'build', K3: 'hop', K4: 'jump', K5: 'jump', A1: 'jump', A2: 'build', A3: 'place', A4: 'stretch', A5: 'join', A6: 'jump', A7: 'cmp', A8: 'jump', A9: 'jump', B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop', D1: 'jump', D2: 'jump', D3: 'jump', D4: 'jump', D5: 'hop', D6: 'sum', W1: 'sum', W2: 'sum', Q1: 'build', Q2: 'cmp', Q3: 'jump', Q4: 'jump', Q5: 'sum', Q6: 'sum', Q7: 'sum', Q8: 'sum', Q9: 'sum', X1: 'sum', V1: 'div', V2: 'div', V3: 'div', V4: 'sum', R1: 'near', R2: 'near', R3: 'est' };
   function opOf(lv) { return OPS[lv] || ''; }
   /* numbers in words, for the voice ("nine hundred eighty-seven") */
   var U1 = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -74,6 +74,7 @@
     if (op === 'jump') { var k = Number(d[1]); return { html: '<span class="yd-eq"><b>' + n + '</b> ' + (k > 0 ? '+' : '−') + ' ' + Math.abs(k) + ' = {in}</span>', say: words(n) + (k > 0 ? ' plus ' : ' minus ') + words(Math.abs(k)) + '?', tag: /^(D|Q4)/.test(it.lv) ? (k > 0 ? 'Add' : 'Take away') : Math.abs(k) + (k > 0 ? ' more' : ' less') }; }
     if (it.lv === 'D5') return { html: '<span class="yd-eq"><b>' + d[0] + '</b> + {in} = <b>' + d[1] + '</b></span>', say: words(d[0]) + ' and what make ' + words(d[1]) + '? Count up: put on pieces until the wagon has ' + words(d[1]) + '.', tag: 'Count up', long: true };
     if (it.lv === 'D6') return { html: '<span class="yd-eq"><b>' + d.join(' + ') + '</b> = {in}</span>', say: 'Add ' + words(d[0]) + ', ' + words(d[1]) + ' and ' + words(d[2]) + '. Find a ten first.', tag: 'Three numbers', long: true };
+    if (it.lv === 'V4') { var s4 = story4(d); return { html: '<span class="yd-story">' + s4.lines.join(' ') + '</span>{in}', say: s4.lines.join(' '), tag: 'Left over story', long: true }; }
     if (it.lv === 'V1') return { html: 'Share <b>' + d[0] + '</b> blocks on <b>' + d[1] + '</b> wagons. <span class="yd-eq"><b>' + d[0] + ' ÷ ' + d[1] + '</b></span>', say: 'Share ' + words(d[0]) + ' blocks on ' + words(d[1]) + ' wagons. How many on each? How many are left over?', tag: 'Share it', long: true };
     if (op === 'div') return { html: '<span class="yd-eq"><b>' + d[0] + ' ÷ ' + d[1] + '</b> = ? R ?</span>', say: 'Divide ' + words(d[0]) + ' by ' + words(d[1]) + '. What is left over?', tag: it.lv === 'V3' ? 'Long division' : 'Divide', long: true };
     if (it.lv === 'X1') return { html: '<span class="yd-eq"><b>' + xtxt(d) + '</b> = {in}</span>', say: xsay(d), tag: d[0] === 6 ? 'Left to right' : 'Brackets first', long: true };
@@ -111,8 +112,19 @@
     if (k === 3) return 'First ' + d[1] + ' + ' + d[2] + ' = ' + (d[1] + d[2]) + '. Then ' + (d[1] + d[2]) + ' × ' + d[3];
     if (k === 4 || k === 5) return d[1] + ' × ' + d[2] + ' = ' + d[1] * d[2] + '. ' + d[3] + ' × ' + d[4] + ' = ' + d[3] * d[4] + '. ' + d[1] * d[2] + (k === 4 ? ' + ' : ' − ') + d[3] * d[4];
     return 'No ( ), so left to right: ' + d[1] + ' − ' + d[2] + ' = ' + (d[1] - d[2]) + ', then + ' + d[3]; }
+  /* V4 what the left over means (word5): every line 8 words or fewer */
+  function story4(d) { var a = d[1], b = d[2], n = SNAMES[d[3] % 6];
+    var L = [[a + ' boys come to help. A wagon holds ' + b + '.', 'How many wagons are needed?'],
+      [a + ' stones must go. A cart holds ' + b + '.', 'How many carts are needed?'],
+      ['There are ' + a + ' bricks. A box holds ' + b + '.', 'How many full boxes?'],
+      [n + ' has $' + a + '. A hammer costs $' + b + '.', 'How many hammers can he buy?'],
+      [a + ' tiles go in stacks of ' + b + '.', 'How many are not in a stack?'],
+      [a + ' boys stand in rows of ' + b + '.', 'How many boys are in the short row?']][d[0]];
+    return { lines: L[0].split(/(?<=\.) /).concat([L[1]]) }; }
   function missSay(it, a) {
     var op = opOf(it.lv), d = it.d;
+    if (it.lv === 'V4') { var a4 = d[1], b4 = d[2], q4 = Math.floor(a4 / b4), r4 = a4 % b4, k4 = Math.floor(d[0] / 2);   /* word5's own why */
+      return a4 + '\u00a0÷\u00a0' + b4 + '\u00a0=\u00a0' + q4 + ' R ' + r4 + '. ' + (k4 === 0 ? 'The ' + r4 + ' left still ' + (r4 === 1 ? 'needs' : 'need') + ' a place: ' + q4 + '\u00a0+\u00a01\u00a0=\u00a0' + a + '.' : k4 === 1 ? 'Only full ones count. The ' + r4 + ' left ' + (r4 === 1 ? 'is' : 'are') + ' not enough: ' + a + '.' : 'The question asks what is left: ' + a + '.'); }
     if (op === 'div') { var dq = Math.floor(d[0] / d[1]), dr = d[0] % d[1]; if (!dr) a = dq + ', 0 left over';   /* never 'R 0' in words */   /* each lesson's own why: rem3 (k × q, left over), div5a (b × q, take away), div5b (check by multiplying back) */
       if (it.lv === 'V1') return d[1] + '\u00a0×\u00a0' + dq + '\u00a0=\u00a0' + d[1] * dq + '. ' + dr + ' left over. ' + d[0] + '\u00a0÷\u00a0' + d[1] + '\u00a0=\u00a0' + a + '.';
       if (it.lv === 'V2') return d[1] + '\u00a0×\u00a0' + dq + '\u00a0=\u00a0' + d[1] * dq + '. ' + d[0] + '\u00a0−\u00a0' + d[1] * dq + '\u00a0=\u00a0' + dr + ' left. ' + a + '.';
@@ -184,6 +196,7 @@
     three: [['Find two ones that make 10.', 'Add those two first.', 'Add the last one. Load it.'], '14 + 22 + 16: 14 + 16 = 30. 30 + 22 = 52.'],
     col: [['Start at the ones.', 'Ten blocks? Trade them for a beam.', 'Too few? Break the next piece.'], '2,468 + 1,355 = 3,823.'],
     mul: [['Start at the ones. Multiply.', 'Write the ones. Carry the tens.', 'Next place: multiply, add the carry.'], '26 × 3: 6 × 3 = 18, carry 1. 2 × 3 + 1 = 7. 78.'],
+    left: [['Divide. Find the left over.', 'Need a place for all? Add 1.', 'Only full ones? Drop the left over.'], '22 ÷ 10 = 2 R 2. Vans for 22 boys: 3.'],
     share: [['Use the times table of the wagons.', 'Find the biggest fact not over.', 'Take it away: that is left over.'], '17 ÷ 2: 2 × 8 = 16. 1 left. 8 R 1.'],
     dva: [['Think of the times fact.', 'Take it away. What is left?', 'Left must be less than you divide by.'], '61 ÷ 2: 2 × 30 = 60. 1 left. 30 R 1.'],
     dvb: [['Start on the left. How many fit?', 'Multiply, take away, bring the next digit down.', 'Check: times it back, add what is left.'], '845 ÷ 2 = 422 R 1.'],
@@ -214,7 +227,7 @@
     jump: [['Plus: put on blocks.', 'Minus: take blocks off.', 'Count what is on the wagon.'], '5 + 2 = 7. 5 − 2 = 3.'],
     tens: [['Ten more: put on one beam.', 'Count the beams by tens.'], '30 + 10 = 40.']
   };
-  function howTo(it) { var h = (it.lv === 'V1' && HOWS.share) || (it.lv === 'V2' && HOWS.dva) || (it.lv === 'V3' && HOWS.dvb) || (it.lv === 'Q7' && HOWS.m10) || (it.lv === 'Q8' && HOWS.mul) || (it.lv === 'Q9' && HOWS.m2) || (it.lv === 'X1' && HOWS.expr) || (it.lv === 'Q4' && HOWS.col) || (it.lv === 'Q5' && HOWS.mul) || (it.lv === 'Q6' && HOWS.two) || (it.lv === 'D5' && HOWS.up) || (it.lv === 'D6' && HOWS.three) || (/^W/.test(it.lv) && HOWS.story) || (it.lv === 'K5' && HOW0.tens) || (/^K/.test(it.lv) && HOW0[opOf(it.lv)]) || (it.lv === 'A6' && HOW1.addon) || (it.lv === 'A8' && HOW1.tenml) || (it.lv === 'A9' && HOW1.takt) || (/^D[13]$/.test(it.lv) && HOWD.add) || (/^D[24]$/.test(it.lv) && HOWD.sub) || (it.lv === 'R2' && HOWR.near100) || (/^R/.test(it.lv) && HOWR[opOf(it.lv)]) || (/^Q/.test(it.lv) && HOWQ[opOf(it.lv)]) || (/^A/.test(it.lv) && HOW1[opOf(it.lv)]) || HOW[opOf(it.lv)] || HOW.build, st = h[0];
+  function howTo(it) { var h = (it.lv === 'V4' && HOWS.left) || (it.lv === 'V1' && HOWS.share) || (it.lv === 'V2' && HOWS.dva) || (it.lv === 'V3' && HOWS.dvb) || (it.lv === 'Q7' && HOWS.m10) || (it.lv === 'Q8' && HOWS.mul) || (it.lv === 'Q9' && HOWS.m2) || (it.lv === 'X1' && HOWS.expr) || (it.lv === 'Q4' && HOWS.col) || (it.lv === 'Q5' && HOWS.mul) || (it.lv === 'Q6' && HOWS.two) || (it.lv === 'D5' && HOWS.up) || (it.lv === 'D6' && HOWS.three) || (/^W/.test(it.lv) && HOWS.story) || (it.lv === 'K5' && HOW0.tens) || (/^K/.test(it.lv) && HOW0[opOf(it.lv)]) || (it.lv === 'A6' && HOW1.addon) || (it.lv === 'A8' && HOW1.tenml) || (it.lv === 'A9' && HOW1.takt) || (/^D[13]$/.test(it.lv) && HOWD.add) || (/^D[24]$/.test(it.lv) && HOWD.sub) || (it.lv === 'R2' && HOWR.near100) || (/^R/.test(it.lv) && HOWR[opOf(it.lv)]) || (/^Q/.test(it.lv) && HOWQ[opOf(it.lv)]) || (/^A/.test(it.lv) && HOW1[opOf(it.lv)]) || HOW[opOf(it.lv)] || HOW.build, st = h[0];
     if (it.lv === 'A1' && Math.abs(Number(it.d[1])) === 10) st = [st[1], st[0], st[2]];   /* Remember names the piece this order moves */
     return { steps: st, example: h[1] }; }
   function loadSvg(n, mark) {

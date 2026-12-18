@@ -49,6 +49,7 @@
     'g3-math/rem3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.16', does: 'share and tell what is left over' },
     'g4-math/div5a': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L05.10', does: 'divide with a left over' },
     'g4-math/div5b': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L05.02', does: 'long division by one digit' },
+    'g4-math/word5': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L05.05', does: 'what the left over means in a story' },
     'g1-math/miss': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.06', does: 'missing numbers' },
     'g1-math/ten': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.05', does: 'make a ten' },
     'g1-math/cback': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.03', does: 'count on and back' },
