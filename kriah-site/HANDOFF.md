@@ -63,6 +63,7 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
   for the grown-up; placeEnd also offers "Start earlier" (his land's first lesson) and the first lesson.
 - Proof: sim-system 5b (18 boys: nervous slip, guesser, letters-no-nekudos, Veis hole, earlier start); play-local's twin boy now
   reads only Alef and Beis. spine, sim (SIM_SWEEP), play-local, play-start, play-fromold, check-pack, check-onedoor pass.
+- Also: none of his first 3 cards right: it ends there at lesson 1 (PRELIVE-TEST 6, 7 updated). REVIEW done of 870a4a8 (FOR WEEK).
 - Next: a REVIEW eye on the lone-hole rule; play-week (WEEK) should include a placed boy with a fix (FOR WEEK). REVIEW 02:58 (session_01AAtYyp) of c4ceb7b: right: all 101 items missed once: 55 get a different re-ask card, 42 a later item of the skill, 4 pesukim the same pasuk (no other).
 
 ### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
