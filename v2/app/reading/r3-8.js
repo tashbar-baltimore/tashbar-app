@@ -84,7 +84,7 @@ GRU({
       P('What is like the water?', '', ['the Torah', 'a tub', 'a river'], 0, '<b>The Torah</b> is like the water.', { to: 'The water: the Torah' }),
       P('Who is the fox like?', '', ['someone who pulls us out of the Torah', 'a good friend', 'a fish'], 0, 'He calls them out of the water: <b>someone who pulls us out</b>.', { to: 'The fox: someone who pulls us out of the Torah' }),
       P('What is the big idea?', '', ['We need the Torah to live.', 'Foxes can talk.', 'Fish can swim fast.'], 0, '<b>We need the Torah to live</b>, like fish need water.', { to: 'The big idea: we need the Torah to live.' }),
-      B('I can hear the sea.', 'Fix it. Build it.', 'Ears: <b>hear</b>. Lots of water: <b>sea</b>.', ['here'], { show: fixit('I can here the see.') }),
+      B('I can hear the sea.', 'Fix it. Build it.', 'Ears: <b>hear</b>. Lots of water: <b>sea</b>.', ['hair'], { show: fixit('I can here the see.') }),
       So('Sort them.', ['in the mashal', 'in the nimshal', 'not in the story'], [['a fox', 0], ['fish in a river', 0], ['the Torah', 1], ['us', 1], ['a cat', 2], ['a cake', 2]], 'Mashal: <b>a fox, fish in a river</b>. Nimshal: <b>the Torah, us</b>.')
     ] },
   oops: { who: 'Naftali', say: 'Naftali read the mashal. What went wrong?', wrote: 'Naftali says: <b>The fox wants to help them.</b>',
@@ -107,7 +107,7 @@ GRU({
     P('What is the nimshal?', '', ['what the mashal means', 'the name of the fox', 'a kind of ship'], 0, 'The nimshal tells <b>what the mashal means</b>.'),
     P(WF, '<b>The ship sails on the ___.</b>', ['sea', 'see', 'she'], 0, 'Lots of water: the <b>sea</b>.'),
     P('What is the nest like?', 'A bird flies back to its nest at night. A boy comes back to shul each day.', ['shul', 'the bird', 'the night'], 0, 'Both are a place to come back to: <b>shul</b>.'),
-    B('Come here and see.', 'Fix it. Build it.', 'A place: <b>here</b>.', ['hear'], { show: fixit('Come hear and see.') }),
+    B('Come here and see.', 'Fix it. Build it.', 'A place: <b>here</b>.', ['sea'], { show: fixit('Come hear and see.') }),
     P('What does the fox want?', CH[5], ['the fish to come up on land', 'to swim with the fish', 'to go to sleep'], 0, 'He says: <b>Come up here on the land.</b>'),
     P('What should we do, like the fish?', '', ['Stay in the Torah.', 'Jump up on the land.', 'Hide from Hop.'], 0, 'Fish stay in the water. We <b>stay in the Torah</b>.')
   ],
