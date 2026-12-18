@@ -13,8 +13,8 @@ def asks(L):
 def lab(c):
     m=re.match(r'^([^:.,]{1,20})[:]',c)
     if m: return m.group(1).strip().lower()
-    w=re.sub(r'[^a-z ]','',c.lower()).split()
-    if w and w[0] in('yes','no'): return w[0]
+    m=re.match(r'^(yes|no)\s*[.,:!]',c.lower())
+    if m: return m.group(1)
     if c.lower().startswith(('both','in both')): return 'both'
     return None
 out=collections.Counter()

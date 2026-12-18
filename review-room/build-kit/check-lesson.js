@@ -71,7 +71,7 @@ const qs = [];
 S.forEach(s => { if (s.ask) qs.push({ s, a: s.ask, check: false }); (s.asks || []).forEach(a => qs.push({ s, a, check: s.type === 'check' })); });
 // twins (audit 2026-12-14): a short new text he does alone after two misses; checked like a practice question
 qs.slice().forEach(({ a }) => { if (a.twin) qs.push({ s: { text: a.twin.text }, a: a.twin, check: false, twin: true }); });
-ND.forEach(nd => (nd.asks || []).forEach(a => qs.push({ s: nd, a, check: true, nextDay: true })));
+ND.forEach(nd => [nd.ask, ...(nd.asks || [])].filter(Boolean).forEach(a => qs.push({ s: nd, a, check: true, nextDay: true })));
 let match = 0, counted = 0;
 qs.forEach(({ s, a, check, nextDay }) => {
   const label = `"${a.q}"`;
@@ -171,6 +171,26 @@ if (artDir) {
     if (bad.length >= 2) add('FAIL', 'empty-clicks', `"${a.q}": both wrong choices use no word from the lesson's texts (${bad.map(c => '"' + c + '"').join(', ')}). A wrong choice must be a real mistake a reader could make.`);
     else if (bad.length === 1) add('WARN', 'empty-clicks', `"${a.q}": the wrong choice "${bad[0]}" uses no word from the lesson's texts.`);
   });
+}
+// 4d. MISTAKES 111 (fresh review 18 Dec 2026): the odd one out by its shape. Two choices share a visible label
+// ("Yes." / "No.", "Label: ...", "Both ...") and the right one is the only one with its label (or the only one with one,
+// or the only one with a colon or semicolon),
+// so he can pick it without reading. Same scan as build-kit/oddshape.py.
+{
+  const lab = c => { let m = /^([^:.,]{1,20}):/.exec(c); if (m) return m[1].trim().toLowerCase();
+    m = /^(yes|no)\s*[.,:!]/i.exec(c); if (m) return m[1].toLowerCase();
+    return /^(in )?both\b/i.test(c) ? 'both' : null; };
+  const odd = qs.filter(({ a }) => Array.isArray(a.choices) && a.choices.length >= 3 && a.choices.every(c => typeof c === 'string')).filter(({ a }) => {
+    const labs = a.choices.map(lab), ans = lab(a.answer || ''), cnt = {};
+    labs.forEach(l => { if (l) cnt[l] = (cnt[l] || 0) + 1; });
+    const vals = Object.values(cnt);
+    if ([':', ';'].some(p => String(a.answer).includes(p) && a.choices.filter(c => c.includes(p)).length === 1)) return true;
+    if (ans === null) return vals.length > 0 && vals.reduce((x, y) => x + y, 0) === a.choices.length - 1 && Math.max(...vals) >= 2;
+    if (cnt[ans] === 1 && Object.entries(cnt).some(([k, v]) => k !== ans && v >= 2)) return true;
+    // the right choice is the only one with a colon or semicolon (it alone explains itself)
+    return [':', ';'].some(p => String(a.answer).includes(p) && a.choices.filter(c => c.includes(p)).length === 1);
+  });
+  if (odd.length) add('FAIL', 'odd-shape', `${odd.length} question(s) where the right choice is the odd one out by its label, so he can pick it without reading (MISTAKES 111): ${odd.slice(0, 3).map(q => '"' + q.a.q + '"').join(', ')}. Give every choice its own label, or two of each, or drop the labels.`);
 }
 const M_ = L.meta || {}, G_ = L.gates || {}, SC_ = G_.scores || G_;
 const gateKeys = Object.keys(SC_).filter(k => /^g\d+/.test(k));

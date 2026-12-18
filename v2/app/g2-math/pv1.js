@@ -14,7 +14,8 @@
   var I = {
     build: function (n) { return { kind: 'build', n: n, say: 'Pack <em>' + n + '</em> rugelach.', short: 'Pack ' + n }; },
     read: function (n) { return { kind: 'read', n: n, v: H(n), say: 'How many rugelach? Write the number.', short: PV.nm(0, H(n)[0]) + ', ' + PV.nm(1, H(n)[1]) + ', ' + PV.nm(2, H(n)[2]) }; },
-    words: function (n) { return { kind: 'words', n: n, say: 'Write this number.', show: '<div class="words">' + PV.words(n) + '</div>', short: PV.words(n) }; },
+    words: function (n) { return { kind: 'words', n: n, say: 'Write this number.', show: '<div class="words">' + PV.words(n) + '</div>', short: PV.words(n),
+      why: (function () { var a = H(n); return 'Hundreds: ' + a[0] + '. Tens: ' + a[1] + '. Ones: ' + a[2] + '. It is <b>' + n + '</b>.'; })() }; },
     order: function (n) {
       var a = H(n), parts = [0, 1, 2].map(function (i) { return PV.pl(a[i], i); });
       var mix = [parts[2], parts[0], parts[1]]; if (Math.random() < .5) mix = [parts[1], parts[2], parts[0]];
@@ -76,9 +77,9 @@
       '<button data-m="2"><i class="pc-o" style="--u:13px"></i><b>1</b><small>one</small></button></div>');
     PV.$$('[data-m]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.m; seen[i] = 1; b.classList.add('seen'); PV.info(lines[i]); if (Object.keys(seen).length === 3) { PV.fb('ok', '10 ones make a tray. 10 trays make a box.'); PV.next(); } }; });
   } });
-  var worked = function (sc, n, notes, last) {
+  var worked = function (sc, n, notes, last, head) {
     var a = H(n), step = 0;
-    PV.show(sc, STAGE.say('Watch me write <em>how many</em>.') + '<div class="ask2"><div class="picbox">' + PV.pieces(a[0], a[1], a[2], 9) + '</div><div><div id="w"></div><ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div></div>');
+    PV.show(sc, STAGE.say(head || 'Watch me write <em>how many</em>.') + '<div class="ask2"><div class="picbox">' + PV.pieces(a[0], a[1], a[2], 9) + '</div><div><div id="w"></div><ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div></div>');
     var w = PV.$('#w'), d = ['', '', ''];
     var draw = function () { w.innerHTML = '<div class="chart">' + PLACEW.map(function (p, i) { return '<div class="pl' + (i === step - 1 && step <= 3 ? ' lit' : '') + '"><small>' + p + '</small><b>' + d[i] + '</b></div>'; }).join('') + '</div>'; };
     draw();
@@ -95,9 +96,12 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn', run: function (sc) {
     worked(sc, 305, ['3 boxes: write <b>3</b> in hundreds.', 'No trays! Write <b>0</b> in tens.', '5 ones: write <b>5</b> in ones.', 'The 0 holds the place. Without the 0 it says 35, not 305.'], 'Three hundred five: <b>305</b>.');
   } });
+  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: words', run: function (sc) {
+    worked(sc, 406, ['<b>Four hundred</b>: write <b>4</b> in hundreds.', 'No tens word! Write <b>0</b> in tens.', '<b>Six</b>: write <b>6</b> in ones.', 'Four hundred six is <b>406</b>.'], 'Read the words. Write each place.', 'Watch me write <em>four hundred six</em>.');
+  } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: trade', run: function (sc) {
     var step = 0, st = [[0, 12, 3], [0, 12, 3], [1, 2, 3], [1, 2, 3]];
-    var notes = ['12 trays! Too many for one place.', 'Take 10 trays. Trade them for <b>1 box</b>.', 'Now: 1 box, 2 trays, 3 ones.', 'That is <b>123</b>. 10 of a place trades up.'];
+    var notes = ['12 trays! Too many for one place.', 'Take 10 trays. Trade them for <b>1 box</b>.', 'Now: 1 box, 2 trays, 3 ones.', 'That is <b>123</b>. 10 trays make 1 box.'];
     PV.show(sc, STAGE.say('Watch me <em>trade</em> 10 trays.') + '<div class="ask2"><div class="picbox" id="tp"></div><div><ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div></div>');
     var draw = function () { var v = st[Math.min(step, 3)]; PV.$('#tp').innerHTML = PV.pieces(v[0], v[1], v[2], 9); };
     draw();
@@ -153,7 +157,7 @@
       '<div class="pl" data-p="0"><small>hundreds</small><b></b></div><div class="pl" data-p="1"><small>tens</small><b>4</b></div><div class="pl" data-p="2"><small>ones</small><b>6</b></div></div><div id="w"></div></div></div>');
     PV.$$('#nc .pl').forEach(function (p) { p.onclick = function () {
       if (p.dataset.p === '2') { STAGE.wrong(p); PV.fb('no', 'The 6 ones are right. Look at the boxes and trays.'); return; }
-      STAGE.right(p); p.classList.add('bad'); PV.fb('ok', p.dataset.p === '1' ? 'Yes! He put 4 in the tens, but there are no trays. The 4 boxes are hundreds!' : 'Yes! The hundreds are empty, but there are 4 boxes!');
+      STAGE.right(p); p.classList.add('bad'); PV.fb('ok', p.dataset.p === '1' ? 'Yes! There are no trays. The 4 boxes are hundreds!' : 'Yes! The hundreds are empty, but there are 4 boxes!');
       PV.$$('#nc .pl').forEach(function (q) { q.onclick = null; });
       PV.next('Fix it', function () { PV.ask(sc, { kind: 'read', n: 406, v: [4, 0, 6], say: 'Write Naftali\'s number the right way.', pay: '406: the 0 holds the tens place.' }, 'learn', PV.go); });
     }; });
@@ -184,8 +188,8 @@
     PV.show(sc, STAGE.say('I can build and read numbers to <em>999</em>!') + '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy and the boys pack the rugelach"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your Kiddush order</b></p><div class="product">' +
       PV.log.product.map(function (o) { var a = H(o.n); return '<div class="slip">' + o.who + '<b>' + o.n + '</b>' + PV.pieces(a[0], a[1], a[2], 4) + '</div>'; }).join('') +
-      '<div class="slip">In all<b>' + tot + '</b>rugelach packed</div></div>' +
-      '<div class="home"><b>At home:</b> find a number on a box or a page. Tell Abba its hundreds, tens and ones.</div>');
+      (tot <= 999 ? '<div class="slip">In all<b>' + tot + '</b>rugelach packed</div>' : '') + '</div>' +   /* never a number past 999 in a lesson to 999 (J2 fresh review) */
+      '<div class="home"><b>At home:</b> find a number on a box. Tell Abba its hundreds, tens and ones.</div>');
     window.__pv.done = true;
   } });
   S.forEach(function (s, i) { s.i = i; });

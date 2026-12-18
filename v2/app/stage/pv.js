@@ -261,7 +261,7 @@
       if (gd && html.indexOf('class="guide"') < 0) html = html.replace('<div class="st-cmd">', '<div class="st-cmd"><img class="st-guide" src="' + gd + '" alt="">');
       /* a hint from PV.ask: open, or behind a Hint button (hints shrink across Together) */
       var hn = PV._hint; PV._hint = null;
-      var hh = hn ? (hn.open ? '<p class="hintline">💡 ' + hn.text + '</p>' : '<p class="hintwrap"><button class="trade hintb" id="hintb">💡 Hint</button><span class="hintline" id="hintt" hidden>💡 ' + hn.text + '</span></p>') : '';
+      var hh = hn ? (hn.open ? '<p class="hintline">' + hn.text + '</p>' : '<p class="hintwrap"><button class="trade hintb" id="hintb">Hint</button><span class="hintline" id="hintt" hidden>' + hn.text + '</span></p>') : '';
       app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + (idx === 0 && L.builds ? '<p class="builds">Builds on: ' + L.builds + '</p>' : '') + html + hh + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
       STAGE.wire(); window.scrollTo(0, 0);
       var hb = $('#hintb'); if (hb) hb.onclick = function () { hb.hidden = true; $('#hintt').hidden = false; STAGE.speak(hn.text); };

@@ -107,3 +107,6 @@
 - **06:42 UTC: play look done.** G213 G232 G233 G331 G440 G505 G635 played to the end card at 1366 and 390, each with 2 misses: 0 errors
   (a scratch Playwright script answering from the bank's keys). Zoom: 9 quick answers at both sizes, tricks never repeat.
 - **NEXT (exact), unchanged:** CASE-LL-A and CASE-ZOOM notes when they come back. Waits on: a reviewer for each. Meanwhile review others' batches.
+
+### 2026-12-18 14:19 UTC (session_01T4M7XmBPAWixA958vhZtTx took 3G2 over; quiet since 06:36)
+- Nothing half done. Taking the next step: CASE-LL-A notes (G440 Shimon!/Katz! two-right; G436 No!/Shmuli!/Well!; G439 Sun.; G505 Please,; G508 short first clause) and CASE-ZOOM notes (streak pop over the next miss; tiny tricks). I reviewed CASE-LL-A and CASE-ZOOM, so their re-review goes to someone else.

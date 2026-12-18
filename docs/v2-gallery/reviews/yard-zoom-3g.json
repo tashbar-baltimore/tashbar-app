@@ -1,0 +1,26 @@
+{
+ "batch": "YARD-ZOOM",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of it",
+ "date": "2026-12-18",
+ "kind": "review (GDIR re-score of GREAT-GAMES ingredients 5 and 7)",
+ "how": "Read the zoom and trick code (game.js right/miss/trickPop, FAST_MS, STREAK; world.js startTrick, TRICKS, zoom, the lift stages). Played B1 as a made-up boy at 1366x768 and 390x844: 11 orders each, quick right answers, one miss (order 7), one slow right answer (order 9, 6.5 s), with an in-page log of every pop and every new order. 0 page errors at both sizes. Looked at a trick at 390 and 1366 (scale 1). yard.js bank part: 0 fails (69 levels, 7,963 items). The full yard.js page run did not finish inside my 10-minute limit here (slow headless 3D), so it was not run to the end; my own B1 play at both sizes stands for the page.",
+ "checked": [
+  "Zoom: a quick first-try right answer (under 6 s, no How to do it, not a re-ask) sets the crane to 1.9x; a miss, a slow answer or How to do it turns it off; the next quick right turns it back on. Seen: miss and slow orders gave no trick and zoom off; the next quick one zoomed again.",
+  "A slow boy is never pushed: FAST_MS only changes the wait after he answers; no timer on the order (the rush timer stays only on review/passed/race orders, as before).",
+  "No money for speed: right() pays the same whether fast or not; the server pays.",
+  "Tricks: 5 (Spin, Flip, Crane swing, Bounce, Twirl) plus Big lift at every 4th quick right in a row (seen at 1366 order 6 and 390 order 4); never the same twice in a row in 18 tricks seen. They move the real load and crane (spin, flip, swing, bounce), nothing new drawn. The trick is set before the swing to the gate starts at every crane speed (the fastest, 1.6 x 1.9, still needs 0.54 s to lift; the trick is set at 0.3 s).",
+  "Shticks: streak names at 3, 6, 10, 15 (seen 3 in a row!, On fire!); the foreman talks/waves at a Big lift.",
+  "A miss never gets a trick or a zoom (RULES 20).",
+  "Never covers the order or the buttons: trick name at 1366 y 440-490 and streak name y 310-420, panel from y 590; at 390 trick y 470-560, streak y 390-460, panel from y 600."
+ ],
+ "scores": {
+  "5 feel": 4,
+  "7 new": 4
+ },
+ "notes": [
+  "The trick name and the streak name pop as the next order rolls in (the next wagon comes while the crane swings), so 'On fire!' lands on top of the new order's moment for about 0.7 s. It never blocks a tap, but a boy reading the new order sees the name over the wagon. Popping the streak name with the right answer (not 700 ms later) would keep it with the answer it praises.",
+  "Every trick has the same sound (chisel). A different short sound for the Big lift would make the 4th feel bigger.",
+  "Zoom is off in the Gate Raising race (R.race). That fits its timer, but say it in the HANDOFF so a re-score does not call it missing."
+ ],
+ "verdict": "PASS: zoom, 5 tricks plus a Big lift, streak names, no trick on a miss, no money for speed, nothing over the order or the buttons, 0 errors at 1366 and 390. Three small notes."
+}
