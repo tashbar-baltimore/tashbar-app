@@ -46,6 +46,7 @@ async function ringTo(p, sel){ await p.waitForSelector(sel, {timeout:20000}); aw
 // the Warm-up Garden from the courtyard, the way a boy goes: the garden door, then a game's plaque (catch, build, pegs, listen)
 async function garden(p, g){
   await openDoors(p); await p.waitForTimeout(2500); /* the camera flies in first */ const wide = (p.viewportSize()||{}).width > 1000;
+  await p.waitForSelector('.kkdoors3.cheer', {state:'detached', timeout:15000}).catch(()=>{});   // a rank cheer: the door signs step aside for a while
   await p.click(wide ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]', {force:true});
   await ringTo(p, `.kkring [data-g=${g}]`); await p.click(`.kkring [data-g=${g}]`, {force:true});   // HOS-1218-14: the games float on a ring
 }

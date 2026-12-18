@@ -293,7 +293,7 @@ async function court3(o, K){
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court w3');
-  if(o.rose){ G.pose(4); after(back ? 3000 : 1600, () => { if(W3===W && W.ceremony){ const L=host.querySelector('.kkdoors3'); if(L){ L.classList.add('cheer'); after(10500, () => L.classList.remove('cheer')); }   // HOS-1218-4: the plates step aside while the people stand round him
+  if(o.rose){ G.pose(4); after(back ? 3000 : 1600, () => { if(W3===W && W.ceremony){ const L=host.querySelector('.kkdoors3'); if(L){ const end = () => L.classList.remove('cheer'); L.classList.add('cheer'); after(10500, end); host.addEventListener('pointerdown', end, {once:true, capture:true}); }   // HOS-1218-4: the plates step aside while the people stand round him
       let v=0; try{ const last=+localStorage.getItem('kk:cere')||0; v=1-(last?1:0); localStorage.setItem('kk:cere', v); }catch(e){} W.ceremony(v); }
       after(1400, () => G.pose(3)); snd('open'); for(let k=0;k<6;k++) after(k*380, () => { run.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
       Y.hop(); after(1000, () => Y.set('crown')); }); }
