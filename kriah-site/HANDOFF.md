@@ -176,3 +176,6 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Check: `node kriah-site/tests/play-firstminute.js` (both sizes); also play-room, play-nolabel, play-lessons 0-2 ok.
 - Fixed 15:40: Kometz meet picture at least 100 px at 1366; meet cards narrower, clear of the General's words. Next: play-clear on my screens;
   other seats' open items (prompt step 1). Waits on: nothing.
+- play-clear LESSONS=3 (15:50): every lesson-1-3 card at both sizes passes. FOR CLEAR-6: L2 card 8 "cover" is the beats mid-join (the whole
+  fades in over them for 0.2 s): wait for the card to rest before counting; the faded beats now also go `visibility:hidden` once joined.
+  play-clear crashed at 390 day 1 courtyard (`reopen` -> passGate after the page closed, play-clear.js:98).
