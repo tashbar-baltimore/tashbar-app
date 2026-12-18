@@ -218,11 +218,14 @@
       var rf = new T.Mesh(new T.BoxGeometry(1.55, 0.16, 2.2), gold ? goldRoofMat : carRoofMat); rf.position.y = 1.68; rf.castShadow = true; g.add(rf);
       [-0.66, 0.66].forEach(function (z) { [-0.58, 0.58].forEach(function (x) { var w = new T.Mesh(wheelGeo, wheelMat); w.scale.set(0.75, 1, 0.75); w.rotation.z = Math.PI / 2; w.position.set(x, 0.36, z); g.add(w); }); });
       var holder = new T.Group(); holder.position.y = 1.78; g.add(holder);
-      if (word) { var pw = Math.min(word.length > 14 ? 6.4 : 4.2, Math.max(tall ? 2.6 : 3.0, word.length * 0.3)), ph = tall ? 1.15 : 1.3;
-        var pl = St.plate(word, { w: pw, h: ph, tex: 'plaster', glow: 0.8, font: FONT }); pl.position.y = ph / 2 + 0.05; holder.add(pl); g.userData.plate = pl; }
-      g.userData.holder = holder; g.userData.car = true;
+      g.userData.holder = holder; g.userData.car = true; if (word) label(g, word);
       scene.add(g); return g;
     }
+    /* the word plate on a car's roof; on a miss of a gap line the '?' becomes the right word (SW-8 review, RULES 15: the world shows it) */
+    function label(g, word) { var holder = g.userData.holder, old = g.userData.plate;
+      if (old) { holder.remove(old); old.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
+      var pw = Math.min(word.length > 14 ? 6.4 : 4.2, Math.max(tall ? 2.6 : 3.0, word.length * 0.3)), ph = tall ? 1.15 : 1.3;
+      var pl = St.plate(word, { w: pw, h: ph, tex: 'plaster', glow: 0.8, font: FONT }); pl.position.y = ph / 2 + 0.05; holder.add(pl); g.userData.plate = pl; }
     function placeOn(car, curve, u) { u = Math.max(0, Math.min(1, u)); var p = curve.getPointAt(u), tg = curve.getTangentAt(Math.min(0.999, u)); car.position.set(p.x, 0, p.z); car.rotation.y = Math.atan2(tg.x, tg.z); }
 
     /* the camera: behind the lever frame, looking down the yard to the station and the city */
@@ -308,7 +311,7 @@
         setTimeout(function () { if (done) done(); }, reduce ? 200 : 450);   /* the next car may start rolling in while this one couples */
       },
       /* a wrong lever: the car runs toward the wrong train, bumps to a stop, comes back, and the switch is thrown the right way */
-      wrong: function (k, right, done) {
+      wrong: function (k, right, done, word) {
         var c = cur; cur = null; if (!c) { if (done) done(); return; } throwSwitch(k);
         if (tall) follow = c.car;   /* SW-GDIR-1 review change 1: on a phone the camera follows the wrong car, so he sees it and its words */
         var Rw = routeTo(k, Z0 + 1.2), uw = uOf(Rw, c.car.position);
@@ -319,7 +322,7 @@
           tween(0.35, function (t) { c.car.rotation.z = sd * 0.55 * easeOut(t); }, function () { setTimeout(function () {
           tween(0.35, function (t) { c.car.rotation.z = sd * 0.55 * (1 - ease(t)); }, function () {
           tween(0.7, function (t) { placeOn(c.car, Rw, 1 - (1 - uw) * easeOut(t)); }, function () {
-            throwSwitch(right, true); var Rok = routeTo(right, Z0 + 1.2);
+            throwSwitch(right, true); if (word) label(c.car, word); var Rok = routeTo(right, Z0 + 1.2);
             tween(1.0, function (t) { placeOn(c.car, Rok, uw + (1 - uw) * ease(t)); }, function () {
               for (var g = 0; g < 8; g++) puff(c.car.position.clone().setY(1.2 + Math.random()), '#6fe39a', 0.6, 0.9, 0.8);   /* glowing on the track it belongs on */
               setTimeout(function () { tween(0.5, function (t) { c.car.position.y = -1.6 * easeIn(t); }, function () { scene.remove(c.car); }); }, 700);
@@ -661,7 +664,7 @@
       var mine2 = seq;
       W.wrong(k, rk, function () { if (mine2 !== seq) return;
         $('#levers').innerHTML = '<div class="sw-nextwrap">' + go(last ? 'Next cars' : 'Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
-        $('#nextcar').onclick = function () { cutCar(); }; });
+        $('#nextcar').onclick = function () { cutCar(); }; }, it.plate === '?' ? right : '');
       setTimeout(hud, 160);
     }
   }
@@ -706,7 +709,7 @@
       var mine2 = seq;
       W.wrong(k, rk, function () { if (mine2 !== seq) return;
         $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
-        $('#nextcar').onclick = function () { next(); }; });
+        $('#nextcar').onclick = function () { next(); }; }, it.plate === '?' ? right : '');
       setTimeout(hud, 160);
     }
   }
