@@ -116,3 +116,13 @@ button{font-family:inherit}
 .bk-plain.bk-pm{margin:0;width:54px;height:54px;padding:0;font-size:30px;line-height:1;color:#5a2e0c;border-color:#b8874f;background:#f6e6c6}
 .bk-np{font-size:21px;font-weight:700;color:#4a2208}.bk-np b{font-size:30px}
 #trayhold{width:100%;display:flex;justify-content:center;padding-top:16px}
+/* whole trays (B3C) and kugel pans (B3D) */
+.bk-trays{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}
+.bk-trayb{width:min(300px,44%);padding:10px;border:3px solid #b8874f;border-radius:14px;background:#d9b583;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.bk-trayb .bk-bar{width:100%;height:52px}
+.bk-trayb.up,.bk-pan.up{transform:translateY(-10px);box-shadow:0 0 0 4px #ffd23f,0 0 16px #ffcf4a}
+.bk-pans{display:flex;gap:18px;justify-content:center;width:100%}
+.bk-pan{flex:1;max-width:330px;padding:12px;border:3px solid #6e7a86;border-radius:14px;background:linear-gradient(#c8d0d8,#9aa6b2);cursor:pointer;transition:transform .3s,box-shadow .3s}
+.bk-pan .bk-bar{width:100%;height:64px}
+.bk-fr{display:block;font-size:28px;font-weight:800;color:#2a1a08;margin-bottom:8px}
+@media (max-width:760px){.bk-pans{flex-direction:column;align-items:center}.bk-pan{width:90%}.bk-trayb{width:44%}}
