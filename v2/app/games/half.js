@@ -367,7 +367,8 @@
     'reading/r6-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.02', does: 'guide the boat: what he wants, what is in the way' },
     'reading/r6-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.03', does: 'guide the boat: ways to begin' },
     'reading/r6-4': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.04', does: 'guide the boat: show, don\'t tell' },
-    'reading/r6-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.05', does: 'guide the boat: the facts behind the story' }
+    'reading/r6-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.05', does: 'guide the boat: the facts behind the story' },
+    'reading/r6-6': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.06', does: 'guide the boat: the clue words around a hard word' }
   };
   /* THE GAME HALF (seat BLEND, PROMPT-V4 section 4): every core game, its picture (from art/) and whether it can open from a lesson.
      A level is ready only when MAP above names it (v2/tests/half.js checks it is in the game's bank). Everything else shows "Coming soon". */
