@@ -1,0 +1,15 @@
+{
+ "batch": "SW-15",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of batch 12",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read all 100 cars of BW3, HD3, PN3, PA3, SP3 in bank.js and worked each by hand against its lesson's rule (g3-47, 50, 51, 52, 53). Every car has one right lever: HD3 had/did only after Yesterday / Last night / Last week, never on a present card; PN3 the wrong lever is always a noun on the same card; PA3 the wrong pronoun matches no noun on the card ('The rebbe was proud. We thanked _.' him / them); SP3 never uses you. Switch Yard bank (no browser): 91 lines, 2017 cars ok. SW_ONLY=390:BW3,HD3,PN3,PA3,SP3: 5 ok (4 cars with a miss each), 0 FAILS. Looked myself at BW3 at 390 (3 levers fit the phone) and PA3 at 1366 (the blank box in the line), 0 errors.",
+ "scores": { "1 story": 4, "2 suspense": 4, "3 movement": 4, "4 graphics": 4, "5 feel": 4, "6 mistakes": 4, "7 new": 4, "8 progress": 4, "9 sound": 3, "10 skill": 4 },
+ "score_notes": { "9 sound": "Not heard in a headless run; scored from the code, as in earlier Switch Yard reviews.", "7 new": "BW3's three-lever op (why / when / maybe) is new; the other four reuse pick, find and num." },
+ "wrong_answers": [],
+ "notes": [
+  "BW3 asks 'What does the joined part tell?' but the joined part is not marked on the card. Underline or tint the part from because/when/if to the end so the boy sees which part is meant.",
+  "HD3 'Shmuli _ a hard puzzle.' does / do: fine with two levers; never add 'has' as a lever there (it would also fit)."
+ ],
+ "verdict": "PASS (0 wrong answers, no score below 3)"
+}
