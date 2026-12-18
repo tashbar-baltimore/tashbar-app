@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-18T13:35:13.765Z",
+ "checked": "2026-12-18T14:07:01.384Z",
  "checker": "build-kit/check-lesson.js",
- "ready": 47,
- "drafts": 5,
+ "ready": 23,
+ "drafts": 29,
  "lessons": [
   {
    "job": "T-0001",
@@ -40,44 +40,52 @@
    "title": "The Case of the Tower Clock: prove it from the book",
    "room": "prove-a",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0004",
    "title": "Shabbos at the Lighthouse: prove it with the story's words",
    "room": "prove-b",
    "version": 6,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0005",
    "title": "Enough evidence? Prove it from the text",
    "room": "prove-b",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0006",
    "title": "Prove it: Lost on the Ridge Trail",
    "room": "prove-a",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0007",
@@ -95,22 +103,26 @@
    "title": "The Fact-Checker: evidence that does not belong",
    "room": "prove-b",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0009",
    "title": "Retell It: the whole story and its lesson",
    "room": "theme",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0010",
@@ -128,11 +140,13 @@
    "title": "What Did Binyamin Learn? Theme from the lesson a character learns",
    "room": "theme",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0012",
@@ -161,22 +175,26 @@
    "title": "Theme Tracker: follow the theme through The Clock on Lombard Street",
    "room": "theme",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0015",
    "title": "What It Means to Me: prove what Benny's trip teaches",
    "room": "theme",
    "version": 6,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0016",
@@ -205,33 +223,39 @@
    "title": "Trait Detective: describe a character from what he does, says and thinks",
    "room": "chars",
    "version": 6,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0019",
    "title": "Changed by Each Other: compare two characters and how they change each other",
    "room": "chars",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0020",
    "title": "Plot File: The Letter in the Archive",
    "room": "chars",
    "version": 6,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0021",
@@ -271,33 +295,39 @@
    "title": "Whose View? Mine, the narrator's, or theirs",
    "room": "pov",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0025",
    "title": "Who's Telling? One rescue, two tellers",
    "room": "pov",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0026",
    "title": "The Narrator's View: the captain tells the storm",
    "room": "pov",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0027",
@@ -315,11 +345,13 @@
    "title": "Whose View? Two brothers and Zeidy's house",
    "room": "pov",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0029",
@@ -370,33 +402,39 @@
    "title": "Stanzas and Scenes: The Great Fire, built two ways",
    "room": "struct",
    "version": 2,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0034",
    "title": "Author's Build: The Ground Is Moving",
    "room": "struct",
    "version": 2,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0035",
    "title": "How the Parts Fit: The Polio Pioneers",
    "room": "struct",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0036",
@@ -414,11 +452,13 @@
    "title": "Two Rain Stories: a story and a poem, side by side",
    "room": "compare",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0038",
@@ -436,23 +476,22 @@
    "title": "Two Accounts, One Flight: firsthand and secondhand",
    "room": "compare",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0040",
-   "title": "",
+   "title": "One Event, Many Accounts: three accounts of the Great Fire",
    "room": "",
-   "version": 1,
-   "fails": 4,
+   "version": 3,
+   "fails": 1,
    "failRules": [
-    "audit-twins",
-    "audit-app-words",
-    "audit-longest",
-    "proof-check"
+    "odd-shape"
    ],
    "reviewed": "no",
    "played": "no",
@@ -460,28 +499,25 @@
   },
   {
    "job": "T-0041",
-   "title": "",
+   "title": "Claim Spotter: Keep The Beacon on Paper",
    "room": "",
-   "version": 1,
-   "fails": 2,
+   "version": 3,
+   "fails": 1,
    "failRules": [
-    "audit-twins",
-    "proof-check"
+    "odd-shape"
    ],
-   "reviewed": "no",
-   "played": "no",
+   "reviewed": "yes",
+   "played": "yes",
    "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0042",
-   "title": "",
+   "title": "Side by Side: two authors, one blue crab",
    "room": "",
-   "version": 1,
-   "fails": 3,
+   "version": 3,
+   "fails": 1,
    "failRules": [
-    "audit-twins",
-    "audit-longest",
-    "proof-check"
+    "odd-shape"
    ],
    "reviewed": "no",
    "played": "no",
@@ -489,19 +525,14 @@
   },
   {
    "job": "T-0043",
-   "title": "",
+   "title": "Check a Claim: Test First",
    "room": "",
-   "version": 1,
-   "fails": 4,
-   "failRules": [
-    "audit-twins",
-    "audit-app-words",
-    "audit-longest",
-    "proof-check"
-   ],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0044",
@@ -519,11 +550,13 @@
    "title": "Literal or Not: words that mean what they say, and words that paint a picture",
    "room": "words",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0046",
@@ -552,33 +585,39 @@
    "title": "Word Feelings and Tone: how strong words set the mood",
    "room": "words",
    "version": 6,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0049",
    "title": "Word Choice and Sound: how words and sounds shape meaning and tone",
    "room": "words",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0050",
    "title": "Irony, Word Play and Allusion: words that do two jobs",
    "room": "words",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0051",
