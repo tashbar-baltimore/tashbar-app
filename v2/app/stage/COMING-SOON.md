@@ -8,14 +8,10 @@ Each lesson below is built and passes its check, then shows its game’s picture
 |---|---|
 | g1-words/ws16b | WS.G1.U16B |
 
-## The Builders’ Yard (seat 2G): 41
+## The Builders’ Yard (seat 2G): 37
 
 | Lesson | Skill code |
 |---|---|
-| g2-math/add2 | MATH.OPS.L03.08 |
-| g2-math/add3 | MATH.OPS.L03.05 |
-| g2-math/word1 | MATH.OPS.L03.06 |
-| g2-math/word2 | MATH.OPS.L03.10 |
 | g3-math/col3 | MATH.OPS.L04.14 |
 | g3-math/mul3 | MATH.OPS.L04.15 |
 | g3-math/rem3 | MATH.OPS.L04.16 |
