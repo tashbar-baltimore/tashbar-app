@@ -880,6 +880,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 @media (max-width:600px){.kkplaque .kkpic{width:46px;height:32px;margin-bottom:2px}}
 /* HOS-1218-7: one path. A shut door wears a lock and steps back; a tap on it makes the gold door call him */
 .kkshut{filter:saturate(.45) brightness(.82)}
+.kkdoors3 .kkdoor.kkshut{visibility:hidden;pointer-events:none}   /* CLEAR (SHIP 12-18): before his lesson a shut side door is part of the painting on a wide screen too, as on a phone; the gold door is his one way */
 .kkplaque.kkshut:hover{transform:none;box-shadow:none}
 .kklock{position:absolute;top:-8px;right:-8px;font-style:normal;font-size:18px;line-height:1;background:#1c2340;border:2px solid #fff3b0;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;box-shadow:0 2px 6px #0008}
 .kkdock .kkplaque{position:relative}
