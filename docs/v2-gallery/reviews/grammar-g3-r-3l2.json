@@ -1,0 +1,160 @@
+{
+ "batch": "GRAM-G3-R",
+ "reviewer": "3L2 (session_01AAtYyjqmz7XoaVhpozvfqz, built none of g3-61..65)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read g3-61..65 line by line. Two-right test on every pick, tap, sort and Who's right?; every build checked against pv.js wbuild (exact match of n or alt; tiles may be left unused; with it.low the first tile is capitalized wherever it lands), trying each decoy in every slot and every swap of two nouns or names and every reorder of list items. Teach token indexes checked against PV.WTOK. Every 2026 weekday checked (March 3 Tue, June 1 Mon, June 7 Sun, May 3 Sun, May 8 Fri). Rules tried on breaking words (an hour, unicorn left out as the header says; thin/fast/cool for doubling). gr-check: right-longest 0.10-0.30, no place lean; G2ONLY g3-61..65: 10 OK, 0 FAIL (1366 and 390 with misses).",
+ "lessons": {
+  "grammar/g3-61": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "No wrong answer: every build has one noun phrase, and the clue in brackets rules out the decoy.",
+    "Small, optional: gr-check shows 'has' offered 4 times and never right; swap one for another wrong word."
+   ]
+  },
+  "grammar/g3-62": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "big step 3 'Eli held up a fig.'",
+     "why": "The tiles also build 'Eli held a fig up.' (right English, the article fixed, meets 'Fix the next one'), not in alt (MISTAKES 65)."
+    }
+   ],
+   "notes": [
+    "g3-62.js alt: add {'Eli held up a fig.': ['Eli held a fig up.']}, or make the line 'Eli held a fig.'"
+   ]
+  },
+  "grammar/g3-63": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "date builds that start with On: L3 'On March 3, 2026, the tooth fell out.', L3 'On Monday, June 1, 2026, Eli lost a tooth.', big 1 'On Tuesday, March 3, 2026, my tooth came out.', oops fix 'On May 9, 2026, Dovid lost a tooth.', check 'On Sunday, May 3, 2026, Eli read a book.'",
+     "why": "With it.low the first tile is capitalized, so the date can move to the end: 'The tooth fell out on March 3, 2026.', 'Eli lost a tooth on Monday, June 1, 2026.', 'My tooth came out on Tuesday, March 3, 2026.', 'Dovid lost a tooth on May 9, 2026.', 'Eli read a book on Sunday, May 3, 2026.' (spare commas left unused): right, dates punctuated right, not in alt."
+    },
+    {
+     "item": "list builds: we 'Shmuli bit the toast, gasped, and grinned.', L3 'Abba checked the floor, the cup, and the jar.', check 'Hop hopped, sniffed, and hid.', check 'Eli ate toast, drank milk, and laughed.', big 3 'We checked the floor, the plate, and the cup.', big 5 'Abba laughed, hugged me, and made new toast.', L3 'Hop sniffed the jam and hopped away.'",
+     "why": "The list items swap and stay right: 'Abba checked the cup, the floor, and the jar.', 'Hop sniffed, hopped, and hid.', 'Eli drank milk, ate toast, and laughed.', 'We checked the plate, the floor, and the cup.', 'Abba hugged me, laughed, and made new toast.', 'Hop hopped away and sniffed the jam.' (and each with or without the comma before and): not in alt."
+    }
+   ],
+   "notes": [
+    "Two ways: (a) build alt from every order of the list items (both comma styles) and the date-at-the-end order; or (b) make builds that cannot turn round: a date build that ends the sentence with the date, list items whose order is fixed by the story (found it, held it up, cheered) and named in the show.",
+    "'I bit the toast, felt a pop, and gasped.' and 'Eli found the tooth, held it up, and cheered.' are pinned by time order; fine."
+   ]
+  },
+  "grammar/g3-64": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "we build and oops fix: 'Eli is faster than Shmuli.', 'Eli is taller than Avi.'",
+     "why": "Names swap: 'Shmuli is faster than Eli.', 'Avi is taller than Eli.' are right English and fix the word; not in alt."
+    },
+    {
+     "item": "L3 'The rope is longer than the post.', check 'The bell is louder than the drum.', big 2 'The bell was louder than a drum.'",
+     "why": "Nouns swap: 'The post is longer than the rope.', 'The drum is louder than the bell.', 'A drum was louder than the bell.' (first tile capitalized): right, not in alt."
+    }
+   ],
+   "notes": [
+    "Swaps that are false are fine and were not counted: Hop taller than Eli, Pita faster than Shmuli, Abba older than Zeidy. Make the others one-way: 'Eli is faster than me.', 'The rope is longer than my arm.'-style lines where the swap is not English ('Me is ...'), or add the swaps to alt.",
+    "Small: photo alt g1-ding-p7 says Pita pulls the rope with 'his' teeth; Pita is 'her' in g3-62."
+   ]
+  },
+  "grammar/g3-65": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "L3 'This loaf is bigger than that one.', L3 'The mat is wetter than the floor.', oops fix 'My roll is bigger than yours.'",
+     "why": "Also build 'That one is bigger than this loaf.', 'The floor is wetter than the mat.', 'Yours is bigger than my roll.' (first tile capitalized): right English, spelling fixed, not in alt."
+    }
+   ],
+   "notes": [
+    "Same fix: lines whose swap is not English ('Hop is tinier than a loaf.' is safe because the first word is a name and the low flag is off), or alt."
+   ]
+  }
+ },
+ "also_checked": [
+  "Weekdays all true for 2026.",
+  "Teach token indexes right in all five."
+ ],
+ "result": "Needs work: wrong answers in g3-62 (1), g3-63 (12 builds), g3-64 (5), g3-65 (3), all MISTAKES 65 (a build whose words reorder into a second right line). g3-61 passes. No wrong pick, tap, sort or Who's right?.",
+ "top3_for_builder": [
+  "Every build in g3-62..65: move each phrase (a date with On, a list item, the two nouns around than) and see if it is still right; the first tile is capitalized wherever it lands.",
+  "g3-63: put dates at the end of build sentences or add the moved order to alt; list builds need every right order in alt or an order the story fixes.",
+  "g3-64/65: build lines whose swap is not English (me, a name with no low flag) or add the swap to alt."
+ ]
+}
