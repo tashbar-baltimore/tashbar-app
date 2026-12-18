@@ -122,8 +122,11 @@ const POSTER = {
  'ע':['abp-16-ayin','Ugah'],'פּ':['abp-17-pei','Perach'],'פ':['abp-17a-fei','Sefer'],'ף':['abp-17b-fei-sofit','Tof'],
  'צ':['abp-18-tzadi','Tzitzis'],'ץ':['abp-18b-tzadi-sofit','Mitz'],'ק':['abp-19-kuf','Kof'],'ר':['abp-20-reish','Rimon'],
  'שׁ':['abp-21-shin','Shofar'],'שׂ':['abp-21b-sin','Smichah'],'תּ':['abp-22-tav','Torah'],'ת':['abp-22b-sav','Shabbos']};
-const photoOf = (base, file) =>
-  `<svg viewBox="0 0 200 200" class="pegart photo" role="img"><image href="art/${file}.webp" x="0" y="0" width="200" height="200"/><rect class="veil" width="200" height="200"/><path class="glyph ghost" d="${base}"/></svg>`;
+/* the dagesh and the Shin/Sin dot on the plain letter the picture washes out to (PICTURES-TRUE 2026-12-18: without them a learned
+   Beis showed as Veis, Shin as Sin); where Noto Serif Hebrew itself puts the mark at this size (measured in a browser) */
+const MARK = {'בּ':[94.8,104.9], 'כּ':[96.7,104.9], 'פּ':[111.1,105], 'תּ':[102.8,104.9], 'שׁ':[139.5,43], 'שׂ':[70.3,43]};
+const photoOf = (base, file, ch) => { const m = MARK[ch], g = m ? `<g class="glyph ghost"><path d="${base}"/><circle cx="${m[0]}" cy="${m[1]}" r="6.3"/></g>` : `<path class="glyph ghost" d="${base}"/>`;
+  return `<svg viewBox="0 0 200 200" class="pegart photo" role="img"><image href="art/${file}.webp" x="0" y="0" width="200" height="200"/><rect class="veil" width="200" height="200"/>${g}</svg>`; };
 const svgOf = (base, back, front, extra='', vb='0 0 200 205') =>
   `<svg viewBox="${vb}" class="pegart" role="img"><g class="deco">${back}</g><path class="glyph" d="${base}"/>${extra}<g class="deco">${front}</g></svg>`;
 const out = {letters:{}, neks:{}};
@@ -134,7 +137,7 @@ for (const [ch, b, name, sound, line, how, src, back, front] of L) {
   out.letters[ch] = {name, sound, word, pic: file, heb: [ch], src: 'the school Aleph-Beis poster (shared art library)',
     line: `${nm}. ${word}. ${quiet ? 'Quiet!' : sound + '!'}`,
     how: `Point to the picture. "${nm}. ${word}. ${quiet ? 'Quiet.' : sound + '!'}" He says it 3 times.`,
-    svg: photoOf(glyph(b, 150, 100, 150), file) };
+    svg: photoOf(glyph(b, 150, 100, 150), file, ch) };
 }
 const mem = glyph('מ');
 /* The nekudos poster pictures (order KRIAH-NEK-1, shared library abp-nek-*): the poster boy beside a plain Mem (Vov for

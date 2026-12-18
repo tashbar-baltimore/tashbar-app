@@ -132,5 +132,8 @@ catch(e){ bad++; console.log(String(e.stdout||'').trim() || 'FAIL ITEMS-SPELLED.
     if(JSON.stringify(p.heb) !== JSON.stringify(h)) fail('pegs.js', key, '', 'its heb '+JSON.stringify(p.heb)+' is not what the table says '+p.pic+' shows: '+JSON.stringify(h));
     const at = C.teachOf(C.sid(key)), late = h.filter(t=>!(C.teachOf(C.sid(t)) <= at));
     if(late.length) fail('pegs.js', key, '', p.pic+' shows '+late.join(' ')+', not taught by lesson '+at+' where the picture is first shown'); }));
+  // the plain letter a picture washes out to keeps its dagesh or its Shin/Sin dot (a learned Beis must never look like Veis)
+  ['בּ','כּ','פּ','תּ','שׁ','שׂ'].forEach(c=>{ const g = (PG.letters[c].svg.match(/<g class="glyph ghost">.*?<\/g>/)||[''])[0];
+    if(!/<circle /.test(g)) fail('pegs.js', c, '', 'its picture washes out to the letter without its dot'); });
   if(!bad) console.log('ok   pictures: '+used.length+' the site uses, each with its Hebrew written down; '+n+' memory pictures show only what is taught by their lesson'); }
 if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   chumash lists (ahead of the land): '+Object.keys(CH).length+' lessons'); console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean; bank: '+Object.keys(BANK).length+' skills, '+Object.values(BANK).flat().length+' items');
