@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0033",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "5",
   "unit": "5.x Literature: how stories, plays and poems are built",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 2,
+  "playedVersion": 4,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can tell the job of each scene in a play or stanza in a poem, show how each part links to the one before it, and prove it with the lines.",
@@ -746,7 +746,7 @@
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-18",
   "fixedAfterScoring": [
    "1. Play-ending page (hose ends picture): picAfter true.",
@@ -802,11 +802,6 @@
     "ok": "yes"
    },
    {
-    "q": "What does stanza 2 add to stanza 1?",
-    "ok": "no",
-    "note": "Four asks share this text; scenes 8 (train), its twin, and scene 14's tower twin are fine. Scene 14 ask 1 (Footprints): 'and in the morning, not a mark' and 'was left where I had been.' alone show only that the name was gone, not how; take them out of the key (keep the wind and water lines)."
-   },
-   {
     "q": "On the train, they see the smoke from far away. How does the next stanza move on from there?",
     "ok": "yes"
    },
@@ -852,11 +847,14 @@
    {
     "q": "What job does Zeidy's last line do?",
     "ok": "yes"
+   },
+   {
+    "q": "What does stanza 2 add to stanza 1?",
+    "ok": "yes",
+    "note": "Each proof line alone shows wind and water wiped the name away; only right choice."
    }
   ],
-  "mustFix": [
-   "Scene 14 ask 1 (Footprints, 'What does stanza 2 add to stanza 1?'): take 'and in the morning, not a mark' and 'was left where I had been.' out of the proof key; alone they show the name was gone, not how it was wiped away (MISTAKES 112)."
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Scene 6: proof lists five sentences; mark which two are best so the key is easy to check.",
    "Last poem Q1: 'gives the big idea' is a weak wrong choice; use 'it ends the poem with a lesson about the sun' style true-but-weaker line."

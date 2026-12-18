@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0025",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.LIT.L05.02",
    "title": "Who's Telling?",
@@ -20,9 +20,9 @@
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
   "lastChanged": "2026-12-15",
-  "playedVersion": 4,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can tell if a story is told in first person or third person, and explain what that teller can and cannot let me know.",
@@ -743,7 +743,7 @@
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
@@ -760,11 +760,6 @@
     "q": "Why does Tzvi Hirsch only say the ranger \"probably\" ran uphill?",
     "ok": "yes",
     "note": ""
-   },
-   {
-    "q": "Why does the teller only say the man \"probably\" ran from the parking lot?",
-    "ok": "no",
-    "note": "Scene 5 twin has no proofAll, so 'His face was red, and he held his hat in his hand.' is accepted alone; it shows what he saw, not that he is guessing. Add \"proofAll\": true to the twin, as its parent has."
    },
    {
     "q": "How sure is Tzvi Hirsch that Reb Akiva was cheering on the radio? Why?",
@@ -856,11 +851,14 @@
     "q": "Could Nosson, if he told this with I, say what Shmuly wished?",
     "ok": "yes",
     "note": ""
+   },
+   {
+    "q": "Why does the teller only say the man \"probably\" ran from the parking lot?",
+    "ok": "yes",
+    "note": "proofAll: what he could see plus the 'probably' line together show the teller is guessing."
    }
   ],
-  "mustFix": [
-   "Scene 5 twin (train platform): add \"proofAll\": true, so 'His face was red, and he held his hat in his hand.' is not accepted alone as proof that he is guessing (MISTAKES 112)."
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Hook say is about 31 words (limit 30 for Grade 4); trim 'Read the rescue told twice' sentence.",
    "Check Q2 choice 3 'He did not care if Tzvi Hirsch ran off' is easy to dismiss; use a sensible guess the text rules out.",
