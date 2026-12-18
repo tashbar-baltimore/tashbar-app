@@ -1030,6 +1030,9 @@
       return;
     }
     if (it.kind === 'who' || it.kind === 'compare') {
+      /* L.shufPicks also moves the people and the number cards, so the right one never stands in the same place each time (MISTAKES 3c, 85) */
+      if (PV.L && PV.L.shufPicks && !it.keep && !it._sh && it.opts && it.opts.length > 2) { var wo = PV.shuf(it.opts.map(function (x, j) { return [x, j]; }));
+        it.right = wo.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = wo.map(function (x) { return x[0]; }); it._sh = true; }
       var cards = it.kind === 'who' ? it.opts.map(function (o, i) { return '<button class="card" data-c="' + i + '">' + (o.pic ? '<img src="' + o.pic + '" alt="' + o.name + '">' : '') + '<small>' + o.name + ' says</small><b>' + o.say + '</b></button>'; })
         : it.opts.map(function (n, i) { return '<button class="card" data-c="' + i + '"><b class="num">' + n + '</b></button>'; });
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="cards" style="margin-top:14px">' + cards.join('') + '</div>');

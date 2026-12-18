@@ -131,7 +131,7 @@
   var BIG = [
     ['The bike shops', 'Same cost: 3x + 10 = 5x + 4. x?', '(10 − 4) ÷ (5 − 3)', ['(10 + 4) ÷ (5 + 3)', '(10 − 4) ÷ (5 + 3)'], 3],
     ['The pushkas', 'Same: 5x + 20 = 2x + 50. x?', '(50 − 20) ÷ (5 − 2)', ['(50 − 20) ÷ (5 + 2)', '50 ÷ 5 + 20 ÷ 2'], 10],
-    ['Add the lines', 'x + y = 13 and x − y = 5. x?', '(13 + 5) ÷ 2', ['(13 − 5) ÷ 2', '13 + 5'], 9],
+    ['Take away the lines', 'x + y = 13 and x − y = 5. y?', '(13 − 5) ÷ 2', ['(13 + 5) ÷ 2', '13 − 5'], 4],
     ['Swap it in', 'y = 3x and x + y = 24. x?', '24 ÷ (1 + 3)', ['24 ÷ 3', '24 − 3'], 6],
     ['Where they meet', 'y = 2x + 1 and y = −x + 10. x?', '(10 − 1) ÷ (2 + 1)', ['(10 − 1) ÷ (2 − 1)', '(10 + 1) ÷ (2 + 1)'], 3]
   ], bi = 0, bst = 0;
@@ -141,8 +141,8 @@
     if (!bst) { PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Step ' + (bi + 1) + ': which one finds it?', show: story, opts: [o[2]].concat(o[3]), right: 0, n: o[2], short: 'meet ' + (bi + 1),
       why: 'The right way: <b>' + o[2] + '</b>.' }),
       'learn', function (ok) { if (ok) bst = 1; bigRun(sc); }, hd); return; }
-    PV.ask(sc, { kind: 'pad', n: o[4], max: 2, say: 'Step ' + (bi + 1) + ': work it out.', show: story + Bl(o[2] + ' = ' + Q), short: o[2], pay: 'x = ' + o[4] + '!', why: o[2] + ' = <b>' + o[4] + '</b>.' },
-      'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: 'x = ' + o[4] }); bi++; bst = 0; if (bi < BIG.length) bigRun(sc); else PV.go(); }, hd);
+    PV.ask(sc, { kind: 'pad', n: o[4], max: 2, say: 'Step ' + (bi + 1) + ': work it out.', show: story + Bl(o[2] + ' = ' + Q), short: o[2], pay: (/y\?$/.test(o[1]) ? 'y = ' : 'x = ') + o[4] + '!', why: o[2] + ' = <b>' + o[4] + '</b>.' },
+      'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: (/y\?$/.test(o[1]) ? 'y = ' : 'x = ') + o[4] }); bi++; bst = 0; if (bi < BIG.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, G4.shuf({ kind: 'pick', say: 'What went wrong here?', show: TWO('x + y = 10', 'x − y = 4') + G4.oopsShow(PIC.avrumi, 'Avrumi', 'Answer: 7 ?'),

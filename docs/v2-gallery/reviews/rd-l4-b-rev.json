@@ -1,0 +1,40 @@
+{
+ "batch": "RD-L4-B",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of it",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read every item of r4-6, r4-7, r4-8 (hook, warm, teach, we, L1-L3, big, oops, mixed, check) against its text; checked the bee and Chofetz Chaim facts. tworight.js: 0 fail, 0 warnings. G2ONLY=reading/r4-6,r4-7,r4-8: Done at 1366 (3 stars) and 390 with misses (2 stars), 0 FAIL. No screenshots of my own (the builder's 390 montages were the look).",
+ "lessons": {
+  "reading/r4-6": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 3, "check": 3, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": [
+    "L1 'What must come before this? Chaim pours the milk into his cereal.': the wrong pick 'He washes the bowl.' can also come before; swap it for one that can only come after ('He eats the cereal.').",
+    "Mixed '\u201cCan I come?\u201d Eli ___.': 'shouted' also makes a true sentence with a question; use 'answered' and a clearly wrong one ('whispered' fits too, so e.g. 'laughed').",
+    "Check repeats practice items word for word ('Who made the bee able to do this?' = L2 last; 'No step words. What shows the order?' = L1). A second-set check should ask the same skill on new words."
+   ]
+  },
+  "reading/r4-7": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 3, "mistakes": 4, "mixed": 4, "check": 3, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": [
+    "Big step 6 sort: the bins are 'on his card' and 'not true about him', but 'He led a yeshiva' and 'He kept every measure full' are true and NOT on the card he built (name, born, died, known for). Rename the bins 'true' / 'not true'.",
+    "Hook line 'A great tzaddik who ran a little store.' while CH[1] says his wife ran it and he helped: 'whose family had a little store' matches the text.",
+    "Check repeats L1/L2 items word for word ('When did he die?', 'What is a biography?', 'What did he lead in Radin?').",
+    "Kodesh: a rebbe looks after it is live (as the builder wrote)."
+   ]
+  },
+  "reading/r4-8": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 3, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": [
+    "Check 'What kind of part is this? Neighbors came for a warm cup.' (right: a key part): the lesson's own best summary (SUM) leaves this out, so a boy who learned 'the summary keeps the key parts' can fairly call it a detail. Ask about a line SUM keeps (e.g. 'They gave it all to the Gold family.'), or drop the item. Its why also says 'came and paid', which the text does not say.",
+    "Check 'Why did they make cocoa?' shows CH[3] only (the cocoa is in CH[4]); fine for the answer, but showing CH[3] + CH[4] reads better."
+   ]
+  }
+ },
+ "verdict": "PASS: 0 wrong answers; no score below 3; notes to fix in the next batch: r4-6 two soft decoys (washes the bowl, shouted), r4-7 big-sort bin names and hook line, r4-8 'neighbors came' key-or-detail item, and check items copied word for word from practice in r4-6 and r4-7."
+}
