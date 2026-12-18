@@ -65,7 +65,7 @@ GRU({
     P(VB, sh('Hop took a long nap.'), ['took', 'nap', 'long'], 0, '<b>Took</b> tells what Hop did. Here nap is a thing: a long nap.'),
     P(VB, sh('The splash soaked Hop.'), ['splash', 'soaked', 'Hop'], 1, '<b>Soaked</b> tells what the splash did. The splash is the subject.'),
     P(SN, '', ['A wet bunny on a towel.', 'Hop slept on a towel.', 'The towel in the sun.'], 1, 'It has a verb: <b>slept</b> tells what Hop did.'),
-    B('Hop slept on a towel.', 'Build it. Add the verb.', '<b>Slept</b> is the verb: <b>Hop slept on a towel.</b>', ['cups', 'Shmuli'], { show: sh('Hop ___ on a towel.') }),
+    B('Hop slept on a towel.', 'Build it. Add the verb.', '<b>Slept</b> is the verb: <b>Hop slept on a towel.</b>', ['sleeping'], { show: sh('Hop ___ on a towel.') }),
     T('Shmuli waved. Hop was sleepy.', ['waved', 'was'], TV, '<b>Waved</b> tells what Shmuli did. <b>Was</b> tells what Hop was.'),
     P(VB, sh('Eli gave Hop a hug.'), ['hug', 'gave', 'Hop'], 1, '<b>Gave</b> tells what Eli did. Here hug is a thing he gave.')
   ],
@@ -74,14 +74,14 @@ GRU({
     steps: [
       T('Abba carried the tub. Shmuli held the ship.', ['carried', 'held'], 'Tap the 2 verbs Eli kept.', '<b>Carried</b> and <b>held</b>.', { pay: 'Both!' }),
       B('The ship zoomed across the tub.', 'Add a verb. What did the ship do?', '<b>Zoomed</b> tells what the ship did.', ['towel', 'Abba'], { from: 'The ship ___ across the tub.', to: 'The ship zoomed across the tub.' }),
-      B('Hop jumped onto the ship.', 'Add a verb. What did Hop do?', '<b>Jumped</b> tells what Hop did.', ['soap', 'towel'], { from: 'Hop ___ onto the ship.', to: 'Hop jumped onto the ship.' }),
+      B('Hop jumped onto the ship.', 'Add a verb. What did Hop do?', '<b>Jumped</b> tells what Hop did.', ['jumping'], { from: 'Hop ___ onto the ship.', to: 'Hop jumped onto the ship.' }),
       B('The ship tipped over.', 'Add a verb. What did the ship do?', '<b>Tipped</b> tells what the ship did.', ['soap', 'towel'], { from: 'The ship ___ over.', to: 'The ship tipped over.' }),
       B('Everyone was wet!', 'Add a verb that tells what everyone is.', '<b>Was</b> tells what everyone was.', ['cups', 'towel'], { from: 'Everyone ___ wet!', to: 'Everyone was wet!' })
     ] },
   oops: { who: 'Chaim', say: 'Chaim wrote a sentence. What went wrong?', wrote: '<b>The little red ship in the tub.</b>',
     opts: ['It has no verb. It needs one.', 'Ship needs a capital letter.', 'Tub needs an s: tubs.'], right: 0,
     why: 'Every sentence needs a verb: <b>The little red ship sailed in the tub.</b>', pay: 'A verb!',
-    fix: B('The little red ship sailed in the tub.', 'Fix it. Add a verb.', '<b>Sailed</b> tells what the ship did.', ['ships'], { show: fixit('The little red ship in the tub.') }) },
+    fix: B('The little red ship sailed in the tub.', 'Fix it. Add a verb.', '<b>Sailed</b> tells what the ship did.', ['sailing'], { show: fixit('The little red ship in the tub.') }) },
   mixed: [
     P('Two boys share a ball. Which is right?', '', ['the boy\'s ball', 'the boys ball', 'the boys\' ball'], 2, 'Two boys: <b>the boys\' ball</b>.'),
     P('Which word needs a mark?', sh('Elis ship is red.'), ['Elis', 'ship', 'red'], 0, 'Eli owns the ship: <b>Eli\'s</b>.'),
@@ -95,7 +95,7 @@ GRU({
     P(SN, '', ['The fish on the ship.', 'The fish fell off.', 'A yellow duck.'], 1, 'It has a verb: <b>fell</b>.'),
     P(VB, sh('The boys were happy.'), ['were', 'boys', 'happy'], 0, '<b>Were</b> tells what the boys were.'),
     T('Abba laughed and clapped.', ['laughed', 'clapped'], TV, 'Abba did two things: <b>laughed</b> and <b>clapped</b>.'),
-    B('The duck sat on the ship.', 'Build it. Add the verb.', '<b>Sat</b> tells what the duck did.', ['cups', 'Eli'], { show: sh('The duck ___ on the ship.') }),
+    B('The duck sat on the ship.', 'Build it. Add the verb.', '<b>Sat</b> tells what the duck did.', ['sitting'], { show: sh('The duck ___ on the ship.') }),
     P(VB, sh('Eli gave a big yawn.'), ['yawn', 'gave', 'big'], 1, '<b>Gave</b> tells what Eli did. Here yawn is a thing.'),
     P(VB, sh('The ship sank.'), ['The', 'ship', 'sank'], 2, '<b>Sank</b> tells what the ship did.'),
     T('The tub was full. Abba smiled.', ['was', 'smiled'], TV, '<b>Was</b> and <b>smiled</b>.'),
