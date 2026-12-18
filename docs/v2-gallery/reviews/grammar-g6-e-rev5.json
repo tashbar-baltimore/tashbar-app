@@ -1,0 +1,120 @@
+{
+ "batch": "GRAM-G6-E",
+ "reviewer": "REV5 (session_01NmKrTiFS9VaB1h7DrdHx4t); built none of g6-21..25",
+ "date": "2026-12-18",
+ "kind": "two-right test on every item of the data (hookb, warm, teach token lists, we, L1-L3, big, oops, mixed, check): each wrong choice put in its sentence, each build's tiles tried for a second right sentence; rules tested against the breaking words in each header; gr-check (right longest 16-31%, place clean), choices.js (0 guessable), whocheck (Level 6 rotates, faces too); teach highlight indexes counted by hand with PV.WTOK; played G2ONLY g6-21..25 at 1366 and 390 with misses (10 ok, 0 fail) and looked at the phone screens.",
+ "lessons": {
+  "grammar/g6-21": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Rules true against slower/more slowly, -ly adjectives, particles, as...as; every blank pinned by than / of all / as...as. Teach tokens land (cried bitterly; faster than; better). Who's right? right: Avrumi, Binyamin.",
+    "Small: hookb 'Pharaoh woke suddenly.' is marked how, with 'when' a decoy; some boys hear suddenly as when. When next touched, use a plain how word there (e.g. 'Pharaoh spoke angrily.')."
+   ]
+  },
+  "grammar/g6-22": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Action verb vs linking verb taught and held: no 'well' about a person's health, no feel bad/badly; every 'badly' blank gives its reason (worried, scary dreams). Teach tokens land (answered/well; latkes taste/good; sang/well). Right: Yehuda, Avrumi."
+   ]
+  },
+  "grammar/g6-23": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every build's drop-one sentence its tiles can make is in alt (We saw nothing., The brothers couldn't speak., There wasn't any food in Canaan., I can't wait.). none/any blanks never beside each other where two fit. Teach tokens land with apostrophes kept (didn't = 1). Right: Binyamin, Yehuda."
+   ]
+  },
+  "grammar/g6-24": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "No object, no phrase taught and tested both ways (up/down with and without an object; after + subject and verb). 'down to Egypt' counted as one phrase, with the reason. Join builds have no second order except the one in alt. Right: Avrumi, Binyamin.",
+    "Small (kodesh wording, for the rebbe's look): L2 'Yosef hid the cup inside a sack.' In the pasuk Yosef's man puts the cup in Binyamin's sack on Yosef's order. Suggest 'Yosef's man hid the cup in a sack.' (tap: in, a, sack) when next touched."
+   ]
+  },
+  "grammar/g6-25": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Subject blanks mixed in (Ezra and ___ swept; Dov and ___ lit; Then ___ boys sang), so the boy must look; every X-and-me build has the other order in alt. 'than I/me' and 'myself' kept out as choices (myself only in a wrong Who's right? reason). Pasuk facts right (five sets of clothes to Binyamin, wagons for Yaakov). Right: Yehuda, Avrumi."
+   ]
+  }
+ }
+}
