@@ -47,3 +47,10 @@ Made by `node docs/v2-all/program/game-mistakes.js --md docs/v2-all/GAME-MISTAKE
 ## word-tower: 19 levels, 152 items: G7c 1
 
 - G7c R3-5: the right choice is the only longest in 4 of 7 items
+
+## quiz-show: 1756 levels, 11051 items: G3c 1
+
+- G3c spoken choices: the right one is number 1 in 739 of 862 items
+
+## midbar-dash: 1 levels, 388 items: clean
+

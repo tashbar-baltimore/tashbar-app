@@ -7,9 +7,10 @@
      G118 a fixed choice (the same buttons every item) that is right in under 10% of the level: a 3-way pick that is really 2-way (MISTAKES 118)
      G7c  the right choice is the only longest in more than half of a level's choice items (6+ items; MISTAKES 7c)
      G3f  the same question twice in one level (same text, same answer; the game deals in random order, so it can come twice in a row; 3f)
-     G3c  a choice set the page shows in a fixed order whose right answer sits in the same place every item (MISTAKES 3c, 97)
+     G3c  a choice set the page shows in a fixed order whose right answer sits in the same place every item, or in 75%+ of 20+ items
+          (MISTAKES 3c, 97; Quiz Show: the choices a question says aloud, "The keys, the pad, or the screen?")
    Usage: node docs/v2-all/program/game-mistakes.js [game ...] [-v] [--json] [--md docs/v2-all/GAME-MISTAKE-CHECKS.md]
-   games: case switch-yard sky-bridges yard snowline market bakery word-tower. Exit 1 when anything is found. */
+   games: case switch-yard sky-bridges yard snowline market bakery word-tower quiz-show midbar-dash. Exit 1 when anything is found. */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..'), G = path.join(ROOT, 'v2', 'app', 'games');
 const args = process.argv.slice(2), V = args.includes('-v'), JSON_OUT = args.includes('--json');
@@ -71,28 +72,47 @@ const GAMES = {
   'word-tower': () => { const B = load('word-tower', ['bank.js'], 'TOWERBANK');
     return B.levels.map(l => ({ id: l.id, name: l.name, items: l.items.map(d => ({ q: d[0] + ': ' + txt(d[1]) + ' / ' + txt(d[2]),
       right: d[0] === 'pick' ? txt(d[3][0]) : d[0] === 'word' ? d[3].map(txt).join(' / ') : txt(d[3]),
-      choices: d[0] === 'pick' ? d[3].map(txt) : null, fixed: false })) })); }
+      choices: d[0] === 'pick' ? d[3].map(txt) : null, fixed: false })) })); },
+  /* Quiz Show: teams answer out loud, the teacher taps right or wrong: no choices, so only G3f and G3d, per lesson and per board */
+  'quiz-show': () => { const w = { Math }; w.window = w; const ctx = vm.createContext(w);
+    for (const f of fs.readdirSync(path.join(G, 'quiz-show', 'boards')).filter(f => f.endsWith('.js')).sort()) vm.runInContext(fs.readFileSync(path.join(G, 'quiz-show', 'boards', f), 'utf8'), ctx, { filename: f });
+    const out = [];
+    for (const sj of (w.QS_BANK && w.QS_BANK.subjects) || []) for (const u of sj.units || []) for (const l of u.lessons || [])
+      out.push({ id: l.id, name: l.name, items: (l.items || []).map(x => ({ q: txt(x.q), right: txt(x.a) })) });
+    for (const b of w.QS_BOARDS || []) { const its = []; JSON.stringify(b, (k, v) => { if (v && typeof v === 'object' && typeof v.q === 'string' && v.a != null) its.push({ q: txt(v.q), right: txt(v.a) }); return v; });
+      out.push({ id: 'board ' + b.id, name: b.id, items: its }); }
+    /* a question that says its choices aloud ("The keys, the pad, or the screen?") has them in a fixed order: one level for all of them */
+    const norm = t => t.toLowerCase().replace(/^(the|a|an) /, '').replace(/[.!]$/, '').trim(), sp = [];
+    for (const l of out) for (const x of l.items) { const m = x.q.match(/\?\s*([^?]+), or ([^?]+)\?\s*$/); if (!m) continue;
+      const ch = m[1].split(/, /).concat([m[2]]).map(norm), a = norm(x.right), i = ch.findIndex(c => c === a || c.includes(a) || a.includes(c));
+      if (i >= 0 && ch.length >= 3) sp.push({ q: l.id + ': ' + x.q, right: ch[i], choices: ch, fixed: true }); }
+    out.push({ id: 'spoken choices', name: 'questions that say their choices', said: true, items: sp });
+    return out; },
+  /* Midbar Dash: its play code is a built bundle (game.js), so only its data: the same letter or vowel twice (same picture, same sound) */
+  'midbar-dash': () => { const D = require(path.join(G, 'midbar-dash', 'data.js'));
+    return [{ id: 'items', name: 'all items', items: Object.values(D.items || {}).map(x => ({ q: txt(x.he) + ' ' + txt(x.kind), right: txt(x.say) })) }]; }
 };
 
 /* ---------- the checks, per level ---------- */
 function check(lv) {
   const f = [], its = lv.items, n = its.length;
+  if (lv.said) { lv = Object.assign({}, lv, { drawn: true }); }
   const ci = its.filter(x => x.choices && x.choices.length);
   /* G0b: two things to tap */
   const two = ci.filter(x => x.choices.length === 2);
   if (two.length) f.push(`G0b ${lv.id}: ${two.length} of ${n} items have 2 choices (${[...new Set(two.map(x => x.choices.join(' / ')))].slice(0, 3).join('; ')})`);
   /* G3: broken sets */
-  for (const x of ci) {
+  for (const x of lv.said ? [] : ci) {   /* spoken choices are split at commas, so a date like July 4, 1776 would look like two */
     if (x.right !== '' && !x.choices.includes(x.right)) f.push(`G3 ${lv.id}: the right answer '${x.right}' is not a choice: ${x.q.slice(0, 80)} [${x.choices.join(' / ')}]`);
     if (new Set(x.choices).size < x.choices.length) f.push(`G3 ${lv.id}: two choices the same: ${x.q.slice(0, 80)} [${x.choices.join(' / ')}]`);
   }
   /* G3d: one answer most of the time (categorical answers only) */
-  if (n >= 6) { const c = {}; its.forEach(x => c[x.right] = (c[x.right] || 0) + 1); const ks = Object.keys(c);
+  if (n >= 6 && !lv.said) { const c = {}; its.forEach(x => c[x.right] = (c[x.right] || 0) + 1); const ks = Object.keys(c);
     if (ks.length <= 4) { const top = ks.sort((a, b) => c[b] - c[a])[0];
       if (c[top] / n >= 0.75 && !(lv.drawn && ks.length > 1 && c[top] / n < 0.9)) f.push(`G3d ${lv.id}: '${top}' is right in ${c[top]} of ${n} items`); } }
   /* G118: a fixed button that is (almost) never right */
   const fx = ci.filter(x => x.fixed && x.choices.length >= 3);
-  if (fx.length >= 6) { const sets = {}; fx.forEach(x => { const k = x.choices.join('|'); (sets[k] = sets[k] || []).push(x); });
+  if (fx.length >= 6 && !lv.said) { const sets = {}; fx.forEach(x => { const k = x.choices.join('|'); (sets[k] = sets[k] || []).push(x); });
     for (const [k, xs] of Object.entries(sets)) if (xs.length >= 6) for (const o of k.split('|')) { const r = xs.filter(x => x.right === o).length;
       if (r / xs.length < 0.1) f.push(`G118 ${lv.id}: '${o}' is right in ${r} of ${xs.length} items with the buttons ${k.replace(/\|/g, ' / ')}`); } }
   /* G7c: the right one the only longest */
@@ -104,7 +124,10 @@ function check(lv) {
   if (!lv.drawn) { const seen = {}; its.forEach((x, i) => { const k = x.q + '=>' + x.right; if (seen[k] != null) f.push(`G3f ${lv.id}: items ${seen[k]} and ${i} are the same: ${x.q.slice(0, 80)}`); else seen[k] = i; }); }
   /* G3c: fixed order, right always in one place */
   const fo = ci.filter(x => x.fixed && x.choices.length >= 3 && !x.choices.every((c, j, a) => j === 0 || c === a[0]));
-  if (fo.length >= 6) { const pl = new Set(fo.map(x => x.choices.indexOf(x.right))); if (pl.size === 1) f.push(`G3c ${lv.id}: the right gate is always number ${[...pl][0] + 1} of ${fo[0].choices.length}`); }
+  if (fo.length >= 6) { const pl = new Set(fo.map(x => x.choices.indexOf(x.right))); if (pl.size === 1) f.push(`G3c ${lv.id}: the right gate is always number ${[...pl][0] + 1} of ${fo[0].choices.length}`);
+    /* or nearly always: one place holds 75%+ of 20+ items */
+    else if (fo.length >= 20) { const c = {}; fo.forEach(x => { const k = x.choices.indexOf(x.right) === x.choices.length - 1 ? 'last' : 'number ' + (x.choices.indexOf(x.right) + 1); c[k] = (c[k] || 0) + 1; });
+      const top = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; if (c[top] / fo.length >= 0.75) f.push(`G3c ${lv.id}: the right one is ${top} in ${c[top]} of ${fo.length} items`); } }
   return f;
 }
 
