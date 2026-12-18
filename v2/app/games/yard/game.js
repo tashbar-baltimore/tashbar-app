@@ -296,7 +296,8 @@ function sendNow() {
    decides (slabs, beams or blocks; the order changes each time, MISTAKES 119). Paid only when both are right; a wrong place is a miss. */
 function cmpTap(i) {
   const d = cur.d, sign = i === 0 ? (d[0] === d[1] ? '<' : '>') : '<', key = d[0] > d[1] ? '>' : d[0] < d[1] ? '<' : '=';
-  if (sign !== key || cur.decided) return send(sign, null);
+  if (cur.decided) return;   /* a second tap on a wagon never skips the place (YARD-PV-J2-FIX) */
+  if (sign !== key) return send(sign, null);
   const x = dig(d[0]), y = dig(d[1]); let p = 0; while (p < 2 && x[p] === y[p]) p++;
   const k = 3 - String(Math.max(d[0], d[1])).length, opts = [0, 1, 2].filter(q => q >= k).sort(() => Math.random() - .5);   /* a 2-digit compare offers only beams and blocks */
   const ico = ['h', 't', 'o'], nm = ['slabs', 'beams', 'blocks'], val = ['100', '10', '1'];
@@ -374,7 +375,7 @@ function miss(it, el) {
   }
   /* RULES 15 for the wagon taps and the read-it kinds: the world shows it, the line stays one sentence */
   const d = it.d, place = (n, a, b) => { const x = dig(a), y = dig(b); for (let p = 0; p < 3; p++) if (x[p] !== y[p]) return p; return -1; };
-  if (op === 'cmp') { const p = place(0, d[0], d[1]); if (p >= 0) { W.markPlace(0, p); W.markPlace(1, p); } W.relabel(d[0] >= d[1] ? 0 : 1, String(d[0] >= d[1] ? d[0] : d[1]), true); if (it.sent !== '=') W.rock(it.sent === '>' ? 0 : 1); loadLine = it.badPlace ? 'Look left to right. The ' + it.badPlace + ' decide.' : d[0] + ' ' + a + ' ' + d[1] + ': ' + H.missSay(it, a); }
+  if (op === 'cmp') { const p = place(0, d[0], d[1]); if (p >= 0) { W.markPlace(0, p); W.markPlace(1, p); } W.relabel(d[0] >= d[1] ? 0 : 1, String(d[0] >= d[1] ? d[0] : d[1]), true); if (it.sent !== '=') W.rock((it.sent === '>') !== !!it.badPlace ? 0 : 1);   /* a wrong place rocks the wagon he picked (its sign was sent flipped) */ loadLine = it.badPlace ? 'Look left to right. The ' + it.badPlace + ' decide.' : d[0] + ' ' + a + ' ' + d[1] + ': ' + H.missSay(it, a); }
   if (op === 'has') { [0, 1, 2].forEach(j => W.markPlace(j, d[0])); const r = [d[2], d[3], d[4]].map(String), k = r.indexOf(String(it.sent)); if (k >= 0) W.rock(k); W.relabel(r.indexOf(String(a)), String(a), true); loadLine = H.missSay(it, a); }
   if (op === 'order') { const ord = d.map((n, j) => j).sort((x, y) => d[x] - d[y]); W.reorder(ord); ord.forEach((j, k) => W.relabel(j, (k + 1) + ': ' + fmt(d[j]), true)); W.shot('wide'); loadLine = H.missSay(it, a); }
   if (op === 'which') { const s0 = String(d[0]); W.markPlace(0, 3 - s0.length + d[1]); loadLine = H.missSay(it, a); }
