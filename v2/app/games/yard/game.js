@@ -359,7 +359,10 @@ function miss(it, el) {
   if (op === 'has') { [0, 1, 2].forEach(j => W.markPlace(j, d[0])); const r = [d[2], d[3], d[4]].map(String), k = r.indexOf(String(it.sent)); if (k >= 0) W.rock(k); W.relabel(r.indexOf(String(a)), String(a), true); loadLine = H.missSay(it, a); }
   if (op === 'order') { const ord = d.map((n, j) => j).sort((x, y) => d[x] - d[y]); W.reorder(ord); ord.forEach((j, k) => W.relabel(j, (k + 1) + ': ' + fmt(d[j]), true)); W.shot('wide'); loadLine = H.missSay(it, a); }
   if (op === 'which') { const s0 = String(d[0]); W.markPlace(0, 3 - s0.length + d[1]); loadLine = H.missSay(it, a); }
-  if (op === 'div' || op === 'big') { W.rock(0); if (op === 'big') W.relabel(0, fmt(it.sent)); loadLine = H.missSay(it, a); }
+  if (op === 'div' || op === 'big') { W.rock(0); loadLine = H.missSay(it, a);
+    if (op === 'big') { const mine = Number(it.sent), want = Number(a);   /* YARD-CS3-FIX2 (RULES 15): the mistake is seen in the world, not only read */
+      if (mine >= 0 && mine < 10000 && want < 10000 && mine === Math.floor(mine) && want === Math.floor(want)) { W.setLoad(0, mine, null, undefined, want); W.shot('miss'); W.relabel(0, fmt(it.sent), 'wrong'); }   /* his load, extras tumble off, ghosts where pieces are missing */
+      else W.relabel(0, fmt(it.sent), 'wrong'); } }   /* too big for blocks: his number stays crossed out on the wagon's sign; the right one is on the card */
   if (op === 'stretch') { const g = dig(d[0]), mine = String(it.sent || '').split(' + ').map(Number); W.markPlace(0, [0, 1, 2].filter(p => g[p] * [100, 10, 1][p] && mine.indexOf(g[p] * [100, 10, 1][p]) < 0)); W.rock(0); loadLine = H.missSay(it, a); }
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : (op === 'stretch' || op === 'div') && it.sent ? 'You wrote ' + it.sent + '. ' : op === 'big' && it.sent ? 'You wrote ' + fmt(it.sent) + '. ' : '';

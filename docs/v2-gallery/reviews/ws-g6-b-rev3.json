@@ -1,0 +1,123 @@
+{
+ "batch": "WS-G6-B",
+ "reviewer": "REV3 (session_018i8rBvUyK3ggNF77eCW9yY, built none of Word Study)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read ws6-ws10 line by line against the maker (ws-unit.js: spelling items say the word first, sort cards carry 🔊). Two-right test on every sort card against every bin (hidden root or prefix; in/im/il/ir and con/com/col/cor follow the next-letter rule, e.g. ?formal in, ?polite im, ?nect con, ?munity com), every rhyme set (all true rhymes, wrong cards near misses), every Who's right? (one right spelling; right faces Dovid, Chaim, Eli, Avi, Naftali), every oops (3 choices, one true reason), every paragraph fix list (6 each, every fix a real word), every clue and fact (3 x 4 = 12, supersonic, antibody, semicolon). tworight: no point for these 5. G2ONLY ws6-ws10: 10 OK 0 FAIL (1366 and 390 with misses). Looked at ws10 hook at 1366 and the ws8 sort at 390 (four bins, ?legal ?possible ?regular ?formal).",
+ "lessons": {
+  "g6-words/ws6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "g6-words/ws7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Sort: vertical, version and pendulum start with the root, so the blank hides the whole word and the card shows only \"?\" (he must hear it). Not wrong, but a card of only \"?\" looks odd; consider a word where the root is in the middle."
+   ]
+  },
+  "g6-words/ws8": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "g6-words/ws9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Hook title \"Prefixes that tell where.\" does not fit anti (against) or semi (half); e.g. \"Four prefixes, four meanings.\"",
+    "teach1 end \"Where roads meet between them.\" is awkward; e.g. \"Where roads cross.\"",
+    "Sort card ?ior can also be interior; the 🔊 settles it, so not two-right."
+   ]
+  },
+  "g6-words/ws10": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Hook card 2 \"The boys combine their work.\" sits on a picture of one boy watering and one pointing at a pumpkin; the picture does not show combining."
+   ]
+  }
+ },
+ "result": "Pass: 0 wrong answers in ws6-ws10; 4 small notes (two 3s: ws9 words, ws10 pictures).",
+ "top3_for_builder": [
+  "ws9: hook title \"Prefixes that tell where.\" and teach1 end \"Where roads meet between them.\"",
+  "ws10: hook card 2 picture does not show combining.",
+  "ws7: three sort cards show only \"?\" (root starts the word)."
+ ]
+}
