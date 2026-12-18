@@ -1,0 +1,133 @@
+{
+ "batch": "GRAM-G3-J-FIX",
+ "reviewer": "session_01NmKrTheSif6umrBhqSUiss (RD2/GAME6, built none of grammar Level 3)",
+ "date": "2026-12-18 14:38 UTC",
+ "kind": "re_review",
+ "how": "Read each changed line in g3-47..50 against reviews/grammar-g3-j-rev.json. tworight.js g3-46..50: 25 builds, 14 sorts, 0 to look at. gr-check g3-46..50 (one note). G2ONLY g3-47..50 at 1366 and 390 with misses: 8 ok, 0 FAILS. Looked at the g3-48 oops fix at 390.",
+ "verdict": "PASS",
+ "fixed": [
+  "g3-49 wrong answer (took in the hay) fixed: sat / sitted / sits.",
+  "g3-48 oops fix asks for the leaning part first; the other order in notRight.",
+  "g3-50 L3 build has one order.",
+  "g3-47 'sad'; g3-49 warm hopd / hopt."
+ ],
+ "wrong_answers": [],
+ "lessons": {
+  "grammar/g3-46": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "notes": [
+    "Unchanged; passed in GRAM-G3-J."
+   ]
+  },
+  "grammar/g3-47": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "notes": [
+    "'Dov looked sad because the ball was gone.' (sheepish gone). Words 3 -> 4."
+   ]
+  },
+  "grammar/g3-48": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "notes": [
+    "Oops fix asks 'Put the leaning part first. Build it.' and 'Pickle hid when Hop peeked in.' is in notRight; looked at it at 390. Mistakes 3 -> 4."
+   ]
+  },
+  "grammar/g3-49": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "notes": [
+    "L2 'Last night Eli ___ in the hay.': sat / sitted / sits, one right ('took' gone). Warm: hopped / hopd / hopt (no real word beside it). Practice 1 -> 4.",
+    "Small: gr-check notes sitted and sits are the same two wrong choices twice (the together pick and L2) and never right; fine for verb forms, but a different wrong form in one of them would stop a boy remembering them."
+   ]
+  },
+  "grammar/g3-50": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "notes": [
+    "L3 builds 'The boys had a picnic.' under 'Yesterday: the boys ___ a picnic.': one order. Practice 3 -> 4."
+   ]
+  }
+ }
+}
