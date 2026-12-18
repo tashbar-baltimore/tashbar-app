@@ -147,6 +147,17 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - LINE-EDIT done 06:31: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
 - LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.
 - REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of 9a75076 (LINE-EDIT 1): right, no Hebrew or teaching changed; of 8eefdf3 (LISTENER): right, no name or path leaves, metadata stripped.
+### CLEAR-4, THE FIRST WEEK (session_01T4M7XpALF4RFgd8eCsqptm, 12-18 from 14:22 UTC)
+- Played: Moshe, 12 days (lessons 1-11 + the Fortress gate) at 390 and 1366 (play-week, OUT=); days 1-3 with full motion (3D) both sizes.
+- Done (quest.js, site.css, app.js `opens`): the stretch now comes right before "Show me" (its own diamond; never between two parts of the
+  teaching), with Yanky doing the move (kk-yanky-salute/-jump, kk2-yanky-cheer; no emoji); the check keeps its "Show me you have it!" line;
+  the end card's next step stands in its own band ("Now the Garden is open! Next time: Meet Veis"); every diamond gold at the end (W11);
+  the General says what the card shows (no "A new jewel" with 3 or 0); the first-try chest answers a tap. VOICE: 3 new lines les-jewels, les-done, les-chest.
+- FOR CLEAR-1 / CLEAR-2 (courtyard): after today's lesson (`K.S.pathDay===today()`) the end card says "Now the Garden is open!", but the
+  courtyard's one gold thing is still the next lesson's door ("Meet Veis") and the guide only says "Great work today". Make the Garden the
+  gold thing then (and the guide say "The Garden is open. Come play!"); the lesson door quiet with "Next time". At 390 the "Grown-up: read it
+  to him" tip covers Readers / the top bar (day 3).
+- Next: score my screens in LESSONS-LOOK; the Warm-up Garden after a lesson at both sizes; days 4-12 with motion. Waits on: nothing.
 ### CLEAR-CURRIC (session_01GJ5Wb9GDwgN81ChVTZZDy1, 12-18 from 14:30 UTC): all 6 CLEAR seats were taken; prompt step 2, curriculum
 - Found: every real word that fits an Alef-Beis lesson is already used; lessons with none had no real word in reach. Added 3 where one fits:
   Nun (גָּנָב, נָדָב), Tzadik (צָב), each replacing a made-up word (counts same). check-items, check-reader2 pass; ITEMS-SPELLED rebuilt.
