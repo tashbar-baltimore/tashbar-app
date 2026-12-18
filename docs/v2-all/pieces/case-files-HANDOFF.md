@@ -78,6 +78,10 @@
   The data is written by a scratch script; the JSON in bank.js is the source now: edit it there.
 - **Checks:** `node -e "require('./v2/tests/case.js')(null).then(o=>console.log(o))"` (bank: keys, judge, tiles; now also: each lesson
   level one new MECH code, 20 documents). Played G213 to the end card at 1366 and 390 with 2 misses: 0 errors.
-- **NEXT (exact):** finish the play look for the other 13 levels; ask review CASE-LL-A (Levels 2-3); then Level 4-6: g4-11 g4-36 g4-37
-  g4-38 g4-39 g4-40 (c3 The Herald), g5-5 g5-8 g5-14 (c4 Town Hall), g6-35 (c5), same way; then ZOOM and TRICKS (`docs/v2-all/ZOOM-AND-TRICKS.md`).
+- **07:25 UTC: Levels 4-6 BUILT too** (G411 G436 G437 G438 G439 G440 in c3 The Herald, G505 G508 G514 in c4 Town Hall, G635 in c5):
+  24 lesson levels, 480 documents; Coming soon, case: 24 -> 0. Kept-out lists followed (g4-36 only yes/no/well, never First; g4-37 no
+  ask on where said goes, said-first picks are commands so ? never fits; g4-39 only Mon. Wed. Fri. Sun. Jan. Feb. Oct. Nov. Dec.;
+  g5-5 every name item says who talks to whom, no Wow! decoy; g5-14 and g6-35 no family words but Zeidy as his name, seasons small).
+- **NEXT (exact):** finish the play look (Levels 3-6 samples at 1366 and 390); ask review CASE-LL-A (all 24, a fresh reviewer: two-right
+  test on every document); then ZOOM and TRICKS (`docs/v2-all/ZOOM-AND-TRICKS.md`, model Snowline).
 - Note for 3G: `node v2/tests/half.js` fails on switch-yard rungs (P1 g5-15, D2 g3-61, B1 ...) not in HALF.map; not touched here.

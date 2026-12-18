@@ -124,18 +124,3 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g6-7 | GRAM.L06.07 |
 | grammar/g6-8 | GRAM.L06.08 |
 | grammar/g6-9 | GRAM.L06.09 |
-
-## The Case Files (seat 3G2): 10
-
-| Lesson | Skill code |
-|---|---|
-| grammar/g4-11 | MECH.L04.01 |
-| grammar/g4-36 | MECH.L04.02 |
-| grammar/g4-37 | MECH.L04.03 |
-| grammar/g4-38 | MECH.L04.04 |
-| grammar/g4-39 | MECH.L04.05 |
-| grammar/g4-40 | MECH.L04.06 |
-| grammar/g5-14 | MECH.L05.03 |
-| grammar/g5-5 | MECH.L05.01 |
-| grammar/g5-8 | MECH.L05.02 |
-| grammar/g6-35 | MECH.L06.01 |

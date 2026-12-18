@@ -289,6 +289,16 @@
     'grammar/g3-35': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.09', does: 'short forms: Mr., St., Jan.' },
     'grammar/g3-38': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.10', does: 'book titles: the last word too' },
     'grammar/g3-63': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.15', does: 'commas in lists of actions and dates' },
+    'grammar/g4-11': { game: 'case', name: 'The Case Files', skill: 'MECH.L04.01', does: 'plural or owner? the apostrophe' },
+    'grammar/g4-36': { game: 'case', name: 'The Case Files', skill: 'MECH.L04.02', does: 'commas after yes, with names, in lists' },
+    'grammar/g4-37': { game: 'case', name: 'The Case Files', skill: 'MECH.L04.03', does: 'talking marks with said before or after' },
+    'grammar/g4-38': { game: 'case', name: 'The Case Files', skill: 'MECH.L04.04', does: 'capitals in titles' },
+    'grammar/g4-39': { game: 'case', name: 'The Case Files', skill: 'MECH.L04.05', does: 'short forms: Dr., Ave., Feb.' },
+    'grammar/g4-40': { game: 'case', name: 'The Case Files', skill: 'MECH.L04.06', does: 'letters: the date, greeting and closing' },
+    'grammar/g5-5': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.01', does: 'commas around names and before isn\u2019t it' },
+    'grammar/g5-8': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.02', does: 'commas in compound sentences' },
+    'grammar/g5-14': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.03', does: 'capitals in names of two words' },
+    'grammar/g6-35': { game: 'case', name: 'The Case Files', skill: 'MECH.L06.01', does: 'capitals: titles, months, seasons' },
     /* Reading (seats RD, RD2) -> The Word Tower, one floor per lesson (seat GAME6, 2026-12-18) */
     /* Market Street (seat GAME8, 2026-12-18): time, money, measurement, geometry and data, one shop per lesson, lowest level first */
     'g0-math/long': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L01.01', does: 'find the longest and the shortest ribbon' },
