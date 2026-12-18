@@ -1,0 +1,86 @@
+{
+ "batch": "GRAM-G6-G-FIX3",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of it",
+ "date": "2026-12-18",
+ "kind": "re_review",
+ "how": "Read every fix in the code (alt and notRight of g6-31, g6-32, g6-35); two-right test again on every build of the three lessons by hand; tworight.js g6-31,32,35: 0 fails; G2ONLY=grammar/g6-31,g6-32,g6-35 (g2-math-pv.js): 6 ok, 0 FAIL (Done at 1366, and at 390 with misses).",
+ "lessons": {
+  "grammar/g6-31": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Big 3: 'Yosef saw what Yaakov sent.' in alt; big 1: 'What the brothers said amazed Yosef.' in alt. Every other order of both builds is not English (checked)."
+   ]
+  },
+  "grammar/g6-32": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "L3: 'When Yosef called, Yaakov came.' in alt; the when-last orders are notRight because the ask says Start with When (fair: the ask pins it). 'Dov shoveled, and Ezra salted the steps.': all three other orders in alt.",
+    "Small, not wrong: 'Dov shoveled the steps, and Ezra salted.' can be built from the tiles; 'Ezra salted' with nothing after it is not how people say it, so it stays wrong. No change needed."
+   ]
+  },
+  "grammar/g6-35": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L2 'Pharaoh lived in Egypt.' also builds 'In Egypt lived Pharaoh.' (real English: a place first, then the verb, then who, as in 'In a small town lived a boy.'), not in alt. Fix: add it to alt.",
+    "L3 'Rabbi Gold lives in Baltimore.' also builds 'In Baltimore lives Rabbi Gold.' (same pattern), not in alt. Fix: add it to alt."
+   ],
+   "notes": [
+    "Both fixes asked are in: 'In Egypt Pharaoh lived.' and 'In Baltimore Rabbi Gold lives.' are in alt.",
+    "The other place/time-first builds do not invert into good English with these verbs ('In Shvat was born Ezra', 'All winter fell the snow' are old-fashioned at best); leave them."
+   ]
+  }
+ },
+ "result": "Needs work (small): 3L2's 5 wrong answers are all fixed (g6-31 and g6-32 now Pass). g6-35 has 2 more second-right builds of the same kind: 'In Egypt lived Pharaoh.' and 'In Baltimore lives Rabbi Gold.' (place first, then the verb): add both to alt and it passes.",
+ "top3_for_builder": [
+  "g6-35 alt: add 'In Egypt lived Pharaoh.' and 'In Baltimore lives Rabbi Gold.'",
+  "CHECK2 (tworight.js): a place-first build with a one-word verb (lived, lives) can also invert (In Egypt lived Pharaoh); worth a rule next to B4.",
+  "Re-run G2ONLY=grammar/g6-35 after the alt (MISTAKES 84)."
+ ]
+}

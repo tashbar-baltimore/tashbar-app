@@ -2,7 +2,7 @@
 
 Each lesson below is built and passes its check, then shows its game’s picture and "Coming soon", because the game has no line for its skill yet. These are each game seat’s next lines. When a line is added (its `skill` or `also` names the code), `node v2/tests/half.js` fails until the lesson is added to HALF.map in `v2/app/games/half.js`. The test prints the up-to-date counts on every run ("Coming soon, <game>").
 
-## The Builders’ Yard (seat 2G): 17
+## The Builders’ Yard (seat 2G): 12
 
 | Lesson | Skill code |
 |---|---|
@@ -12,17 +12,22 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g5-math/cgrid6 | MATH.GEO.L06.01 |
 | g5-math/conv6 | MATH.MEAS.L06.02 |
 | g5-math/dfr6 | MATH.FRAC.L06.03 |
-| g5-math/eq6 | MATH.OPS.L06.08 |
-| g5-math/expr6 | MATH.OPS.L06.07 |
 | g5-math/mdec6 | MATH.FRAC.L06.04 |
 | g5-math/mfr6 | MATH.FRAC.L06.02 |
-| g5-math/ord6 | MATH.OPS.L06.05 |
-| g5-math/pv6a | MATH.PV.L06.01 |
 | g5-math/ufr6 | MATH.FRAC.L06.01 |
 | g5-math/vol6 | MATH.MEAS.L06.01 |
 | g6-math/dec7 | MATH.OPS.L07.02 |
-| g6-math/gcf7 | MATH.NUM.L07.02 |
 | g7-math/dec8 | MATH.NUM.L08.04 |
+
+## Snowline (seat 1G): 5
+
+| Lesson | Skill code |
+|---|---|
+| g6-words/ws1 | WS.G6.U01 |
+| g6-words/ws2 | WS.G6.U02 |
+| g6-words/ws3 | WS.G6.U03 |
+| g6-words/ws4 | WS.G6.U04 |
+| g6-words/ws5 | WS.G6.U05 |
 
 ## The Switch Yard (seat 3G): 96
 
@@ -125,17 +130,11 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g6-8 | GRAM.L06.08 |
 | grammar/g6-9 | GRAM.L06.09 |
 
-## The Case Files (seat 3G2): 10
+## word-tower: 4
 
 | Lesson | Skill code |
 |---|---|
-| grammar/g4-11 | MECH.L04.01 |
-| grammar/g4-36 | MECH.L04.02 |
-| grammar/g4-37 | MECH.L04.03 |
-| grammar/g4-38 | MECH.L04.04 |
-| grammar/g4-39 | MECH.L04.05 |
-| grammar/g4-40 | MECH.L04.06 |
-| grammar/g5-14 | MECH.L05.03 |
-| grammar/g5-5 | MECH.L05.01 |
-| grammar/g5-8 | MECH.L05.02 |
-| grammar/g6-35 | MECH.L06.01 |
+| reading/r4-2 | RDG.L04.02 |
+| reading/r4-3 | RDG.L04.03 |
+| reading/r4-4 | RDG.L04.04 |
+| reading/r4-5 | RDG.L04.05 |

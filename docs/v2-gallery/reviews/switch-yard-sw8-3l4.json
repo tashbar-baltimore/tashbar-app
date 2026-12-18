@@ -1,0 +1,17 @@
+{
+"id": "SW-8",
+"batch": "SW-8 (The Switch Yard batch 5: CT2 g2-21, PN2 g2-22, IM2 g2-23, OW2 g2-24, CP2 g2-25; op pick, 20 cars each)",
+"reviewer": "independent (built none of the Switch Yard): session_01GJ5WbBg4i9byRvmwJBt8da, seat 3L4",
+"date": "2026-12-18",
+"kind": "game step",
+"version": "189fb4d10",
+"verdict": "Pass",
+"scores": { "look": 4, "correctness": 5, "excitement": 4, "fun": 4, "feel": 4 },
+"wrong": [],
+"checked": "Two-right test by hand on all 100 cars in bank.js (each wrong lever put in the gap): CT2 the long way in ( ) pins one contraction, the wrong lever is a misspelling or another long way (aren't for is not); PN2 one noun before the gap, he/it/they each wrong by number or person ('He were', 'They is', 'It' for a boy); IM2 every wrong lever is wrong English (me as the doer, I after the action; two names: cover the other); OW2 every car has its whose-note, the speaker's own things are my/our, a third person's his/their; CP2 the long way pins I'm/he's/we're, were never a lever. Capitals: mid-sentence levers small (he, they, we're), first-word levers capital. Rule 12: the 2-lever lines play as cuts of 4-5 cars that count only when all are right (NEVER BEND 12, decided and passed in SW-GDIR-5). switch-yard.js: bank 58 lines, 1,356 cars right; SW_ONLY=390:CT2,PN2,IM2,OW2,CP2 5 ok (4 cars with a miss each). My own look at 1366 (fresh build): CT2 and OW2 car and a miss, 0 page or console errors; the miss line names the right word and why ('Cannot: can't. Didn't means did not.', 'It goes to can't').",
+"flaws": [
+"Small: the miss's answer line keeps the note: 'Eli can't reach the top. (cannot)', 'Shmuli held his red ship. (It belongs to Shmuli.)'. Drop the ( ) part in the answer line; it reads as part of the sentence.",
+"Small: the car's plate still shows '?' while the miss card says the answer; the plate could show the right word as the car rolls to its train (RULES 15: the world shows it)."
+],
+"top3_for_builder": ["Answer line without the ( ) note.", "The plate shows the right word on a miss.", "Nothing else: the 100 cars are right."]
+}

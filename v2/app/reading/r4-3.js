@@ -25,7 +25,7 @@ var CH = [
   'After the siyum, Yehuda is on cloud nine. He smiles and smiles. “I did it!” he says. Abba gives him a big hug.'
 ];
 var t1 = 'Yehuda has butterflies in his stomach. His hands shake.',
-  t2 = '“That was a piece of cake!” he says. It is easy now.',
+  t2 = 'Now the Mishnah is a piece of cake. It is easy.',
   t3 = 'Yehuda is on cloud nine. He smiles and smiles.';
 GRU({
   id: 'rd-r4-3', code: 'RDG.L04.03', game: { game: 'word-tower', skill: 'RDG.L04.03' }, shufPicks: true,
@@ -46,7 +46,7 @@ GRU({
       steps: [['Real butterflies? <b>No!</b>', ix(t1, 'butterflies in his stomach'), 'hA'], ['A clue: <b>his hands shake</b>. He is nervous.', ix(t1, 'His hands shake'), 'hD']],
       end: 'Some phrases do not mean their plain words.' },
     { label: 'clues around it', title: 'Look at the words around it', text: t2,
-      steps: [['<b>a piece of cake</b>: is there cake? No.', ix(t2, 'a piece of cake'), 'hA'], ['The words around it: <b>It is easy now.</b>', ix(t2, 'It is easy now'), 'hD']],
+      steps: [['<b>a piece of cake</b>: is there cake? No.', ix(t2, 'a piece of cake'), 'hA'], ['The words around it: <b>It is easy.</b>', ix(t2, 'It is easy'), 'hD']],
       end: 'Look at the words around the phrase for clues.' },
     { label: 'check it', title: 'Put your meaning in its place', text: t3,
       steps: [['Try a meaning: <b>very happy</b>.', ix(t3, 'on cloud nine'), 'hA'], ['Yehuda is very happy. He smiles and smiles. <b>It makes sense!</b>', ix(t3, 'He smiles and smiles'), 'hD']],
@@ -72,7 +72,7 @@ GRU({
     P('Why was Yehuda nervous?', CH[0], ['He had to say a Mishnah in front of everyone.', 'He ate too much at supper.', 'He saw a bug in the yard.'], 0, 'It says: <b>in front of everyone</b>.'),
     P('How did Abba show he was all ears?', CH[1], ['He sat down and looked right at Yehuda.', 'He put his hands over his ears.', 'He went to read a book.'], 0, 'It says: <b>He sits down and looks right at Yehuda.</b>'),
     P('What does “hit the books” mean here?', CH[2], ['learn hard', 'close the books', 'buy new books'], 0, 'They read it <b>again and again</b>: learn hard.'),
-    W(RT, CH[3] + ' What does “a piece of cake” mean here?', ['Tzvi Hirsch', 'Very easy. It says: It is easy now.'], ['Dovid', 'He ate some cake. It says cake.'], 0, 'Tzvi Hirsch uses the clue: <b>It is easy now.</b>', { c: ['Avi', 'It was still very hard to say.'], pay: 'Tzvi Hirsch used the clue!' }),
+    W(RT, CH[3] + ' What does “a piece of cake” mean here?', ['Tzvi Hirsch', 'Very easy. It says: It is easy now.'], ['Dovid', 'He ate some cake. It says cake.'], 0, 'Tzvi Hirsch uses the clue: <b>It is easy now.</b>', { c: ['Binyamin', 'It was still very hard to say.'], pay: 'Tzvi Hirsch used the clue!' }),
     P('What does “lend a hand” mean?', CH[4], ['help', 'give away a hand', 'wave'], 0, 'Ima is busy: she needs <b>help</b>.'),
     P('How did Yehuda keep an eye on Moishy?', CH[5], ['He watched him.', 'He put his eye on him.', 'He went out to play.'], 0, 'It says: <b>He watches him.</b>'),
     P('What does “on cloud nine” mean?', CH[7], ['very happy', 'up in the sky', 'very tired'], 0, 'He smiles and smiles: <b>very happy</b>.')
@@ -108,7 +108,7 @@ GRU({
   check: [
     P('What does “butterflies in his stomach” mean?', CH[0], ['He feels nervous.', 'He has a bug in his food.', 'He feels happy.'], 0, 'His hands shake: <b>he feels nervous</b>.'),
     P('What does “all ears” mean?', 'Tell me the story. I am all ears!', ['listening closely', 'having big ears', 'about to cry'], 0, 'Tell me: <b>listening closely</b>.'),
-    W(RT, CH[7] + ' What does “on cloud nine” mean?', ['Chaim', 'Very happy. He smiles and smiles.'], ['Naftali', 'He flew up into a cloud.'], 0, 'Chaim uses the clue: <b>He smiles and smiles.</b>', { c: ['Avi', 'He was very sad.'] }),
+    W(RT, CH[7] + ' What does “on cloud nine” mean?', ['Chaim', 'Very happy. He smiles and smiles.'], ['Naftali', 'He flew up into a cloud.'], 0, 'Chaim uses the clue: <b>He smiles and smiles.</b>', { c: ['Avrumi', 'He was very sad.'] }),
     P('How can you tell what a phrase means?', '', ['Look at the words around it.', 'Read the first word only.', 'Look at the page number.'], 0, '<b>Look at the words around it.</b>'),
     P('What does “lend a hand” mean?', 'The table is heavy. Please lend a hand!', ['help', 'shake hands', 'wave hello'], 0, 'A heavy table: <b>help</b>.'),
     P('Why did Yehuda say “a piece of cake”?', CH[3], ['It was easy now.', 'He ate a piece of cake.', 'Abba gave him some cake.'], 0, 'It says: <b>It is easy now.</b>'),

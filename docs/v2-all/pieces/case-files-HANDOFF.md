@@ -66,7 +66,7 @@
 - Since last entry: second review of RD-L3-A, Pass (`docs/v2-gallery/reviews/rd-l3-a-3g2.json`).
 - NEXT (unchanged): when GAME-E4-3 arrives, put the story scenes into PIC/PAY and the c3-c5 witness cut-outs, re-run `v2/tests/case.js`, score Graphics again. Whoever picks this up starts there.
 
-### 2026-12-18 06:50 UTC (session_01GJ5WbANDdunfbkDMmUTCmA took 3G2 over): the Coming soon levels, Levels 2-3 BUILT
+### 2026-12-18 06:17 UTC (session_01GJ5WbANDdunfbkDMmUTCmA took 3G2 over): the Coming soon levels, Levels 2-3 BUILT
 - **Done:** 14 lesson levels, 20 documents each (280), one per waiting grammar lesson: G213 G232 G233 (Level 2, chapter c1 Market Street) and
   G303 G306 G314 G317 G320 G324 G328 G331 G335 G338 G363 (Level 3, c2 The Post Office). Each uses its lesson's rule and kept-out list (read in
   each lesson file's header: serial comma never the point; said always first; no months in g3-17; Dr. only before a name; every weekday true
@@ -78,6 +78,26 @@
   The data is written by a scratch script; the JSON in bank.js is the source now: edit it there.
 - **Checks:** `node -e "require('./v2/tests/case.js')(null).then(o=>console.log(o))"` (bank: keys, judge, tiles; now also: each lesson
   level one new MECH code, 20 documents). Played G213 to the end card at 1366 and 390 with 2 misses: 0 errors.
-- **NEXT (exact):** finish the play look for the other 13 levels; ask review CASE-LL-A (Levels 2-3); then Level 4-6: g4-11 g4-36 g4-37
-  g4-38 g4-39 g4-40 (c3 The Herald), g5-5 g5-8 g5-14 (c4 Town Hall), g6-35 (c5), same way; then ZOOM and TRICKS (`docs/v2-all/ZOOM-AND-TRICKS.md`).
+- **06:21 UTC: Levels 4-6 BUILT too** (G411 G436 G437 G438 G439 G440 in c3 The Herald, G505 G508 G514 in c4 Town Hall, G635 in c5):
+  24 lesson levels, 480 documents; Coming soon, case: 24 -> 0. Kept-out lists followed (g4-36 only yes/no/well, never First; g4-37 no
+  ask on where said goes, said-first picks are commands so ? never fits; g4-39 only Mon. Wed. Fri. Sun. Jan. Feb. Oct. Nov. Dec.;
+  g5-5 every name item says who talks to whom, no Wow! decoy; g5-14 and g6-35 no family words but Zeidy as his name, seasons small).
+- **NEXT (exact):** finish the play look (Levels 3-6 samples at 1366 and 390); ask review CASE-LL-A (all 24, a fresh reviewer: two-right
+  test on every document); then ZOOM and TRICKS (`docs/v2-all/ZOOM-AND-TRICKS.md`, model Snowline).
 - Note for 3G: `node v2/tests/half.js` fails on switch-yard rungs (P1 g5-15, D2 g3-61, B1 ...) not in HALF.map; not touched here.
+- **06:24 UTC: ZOOM AND TRICKS BUILT** (`docs/v2-all/ZOOM-AND-TRICKS.md`, model Snowline). game.js: a right first try within `fastMs`
+  (2.5 s + 0.25 s a word of the note, at most 7 s; never after "How to do it" or on an Again note) calls `W.zoom(true)`: the walkers dash
+  (walk speed x1.8 on top of the streak pace) and the next note comes in 0.6 s instead of 1.1 s; a miss turns it off. `W.trick()` plays one
+  of 5 moves of the painted cut-outs (Spin, Hop, Hat tip, Twirl, Wiggle; never the same twice in a row) and every 4th quick answer in a row
+  is "Super sleuth!" (both hop and spin, sparks). The name pops big over the street (`.cf-trick`, top 24%, above the note). Streak names
+  (3 in a row!, Sharp eyes!, On fire!, Unstoppable!, Top detective!) at 3, 5, 8, 12, 16. No money for speed. Shticks already in: witnesses
+  walk in, the lantern bell climbs, the big clue darkens the street; new: the streak names and the big trick's sparks.
+  Checked: 9 quick right answers at 1366 and 390: zoom on for all 9, tricks `Hat tip! Spin! Twirl! Super sleuth! Wiggle! Twirl! Hop!
+  Super sleuth! Spin!`, 0 repeats, 0 errors. `__case.tricks()` and `__case.zooming()` for tests.
+- **NEXT (exact):** the helper pre-check of the 480 lesson-level documents (fix what it finds), then ask review CASE-LL-A (the 24 levels)
+  and GDIR re-score of feel (5) and new (7) with zoom and tricks (CASE-ZOOM).
+- **06:25 UTC:** helper pre-check of the 480 documents: 0 two-right, 0 wrong keys; 8 points fixed (Chanukah called a holiday, not a Yom Tov;
+  no "up" or a repeated "the" in a tapped title; g5-8 compound sentences made long; one level spells Shvat one way). Review asked: CASE-LL-A
+  (the 24 levels) and CASE-ZOOM (GDIR re-score of feel and new).
+- **NEXT (exact):** fix every point CASE-LL-A and CASE-ZOOM send back. While they wait: review a batch in the LANES queue that you did not
+  build (never Case Files). Shticks still to add if GDIR asks: "a pigeon flies off" needs a painted pigeon (order it, RULES 17).
