@@ -48,6 +48,28 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 
 - 07:23 UTC: three check-ins (07:03, 07:13, 07:23) with nothing new: half.js 0 fails, no unclaimed review, no PROMPT-V7. Stopped checking (credit rule). Nothing of BLEND's waits for review.
 
+## Session session_01WBvMX3XMUyay7ycvD1dbVJ (2026-12-18, from 04:55 UTC, PROMPT-V6 3.4: the day of Learn then Play)
+
+Done (commit 7375a8362, pushed):
+- `v2/app/day/index.html`: `/day/?s=math|grammar|words|reading&l=N`. Today's lesson is the first row of that subject and level (program.json order) not fully done. Two step cards, "1 · Learn" (the lesson) and "2 · Play" (its game at the same skill, or "Coming soon"), one gold Start that always opens the next step, a trail of dots, and "Day done!" with "Tomorrow: ..." once both are done today.
+- `half.js` HALF.day: stores per lesson the date Learn and Play were done (localStorage `tl2-day`, only on this device). In day mode a game round lasts 7 minutes (`HALF_ROUND_MS` in tests), then a card "Great playing! That is today's round." with a gold "Day done".
+- `pv.js`: a passed check marks Learn; the game's hand-back marks Play. A missed check does not mark Learn (he gets a new set, then Finish).
+- `stage.js` STAGE.finish: in day mode the Done screen has a link back to the day ("Day done" or "Back to my day").
+- `v2/tests/day.js`: a made-up Level 3 boy, three days each of Math L3, Grammar L3, Word Study L2, at 1366 and 390: 20 ok, 0 fail (day 1 Math also misses the check first).
+
+What he sees (1366 and 390, looked at):
+- Math L3: day 1 Divide (div1) then The Sky Bridges; day 2 div2 then Sky Bridges; day 3 est1 then The Builders' Yard.
+- Grammar L3: day 1 g3-1 then The Switch Yard; day 2 g3-2 then Switch Yard; day 3 g3-3 "Capitals and end marks" then The Case Files "Coming soon" (Start after Learn just ends the day).
+- Word Study L2: day 1 ws1 then Snowline; day 2 g1-words/ws16b (program.json lists it in Level 2) then Snowline; day 3 ws2 then Snowline.
+
+Open (HOS QUESTION style, not blocking):
+- No door to /day/ yet. One Door: it belongs where the boy's Start is (My Learning, his gold Start); the boy's level and subject should come from the server, not the address. Next step for whoever owns the home screen.
+- Level 3 Math starts with Divide because program.json's Level 3 row order puts div1 first; the order is the skill map's (2L / program owner), not the day page's.
+- A game opened from the day still says "Back to the lesson" on its own end card in some games; the round card is what ends the day.
+- Progress is per device (localStorage) until the server keeps it.
+
+Next (exact): fix what BLEND-6's review finds; then a door to /day/ from the boy's home (One Door rules, `docs/ONE-DOOR.md`), with the server's level placement.
+
 ## Next (exact)
 0. DONE 2026-12-16 16:00: BLEND-2 notes fixed, in queue row SW-4 (one batch): g4-8 now opens PL4 Spell the Plural (not P1); GR.tap sets `mark` (fix when the ask says wrong/mistake; a lesson may pass its own), ws-unit note mark fix. half.js static 0 fails.
 1. DONE 2026-12-16: Snowline posts half-done; `back: false` removed; g2-words ws1-15 open Snowline.
