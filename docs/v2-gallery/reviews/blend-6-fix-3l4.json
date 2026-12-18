@@ -1,0 +1,16 @@
+{
+"batch": "BLEND-6-FIX",
+"reviewer": "independent: session_01GJ5WbBg4i9byRvmwJBt8da (seat 3L4, built none of the day)",
+"date": "2026-12-18",
+"kind": "re_review",
+"version": "e157fb11b",
+"verdict": "PASS",
+"checked": "Read v2/app/day/index.html (HOME link, step() for Play with !ready, the Finish my day button) and BLEND-HANDOFF 'BLEND-6 fixes'. node v2/tests/day.js: 20 ok, 0 fail (Home, one tick on a Coming soon day, Finish my day). Looked at DAYSHOTS: math 1366 day 1, grammar 390 day 3 before and after (Coming soon kept, no tick on Play, Day done, Tomorrow: Commands).",
+"points": {
+"1 way home": "fixed: a quiet white '← Home' pill top left (to /), never gold; on a phone it sits above the title; Start stays the one gold button.",
+"2 Coming soon never Done": "fixed: the Play card keeps 'Coming soon' and gets no tick before or after; after Learn the gold button says 'Finish my day'.",
+"3 the door in": "decided and written in BLEND-HANDOFF: My Learning (the avenue's one gold Start) -> the subject room's first tile opens /day/?s=..&l=<his level>; waits on his level per subject from the server. Not built yet, as the point asked only for the decision."
+},
+"wrong": [],
+"small": ["When the door in is built, the day page's Home could go back to the subject room he came from rather than the avenue (one step back, not two)."]
+}

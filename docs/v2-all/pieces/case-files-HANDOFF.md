@@ -65,3 +65,19 @@
 - Check-ins at 01:20, 02:22, 03:23 UTC found nothing new: every REVIEW row in LANES.md has a reviewer (the open SW-GDIR rows are the Yard, which 3G2 helped build), and GAME-E4-3 is not in the Art Inbox.
 - Since last entry: second review of RD-L3-A, Pass (`docs/v2-gallery/reviews/rd-l3-a-3g2.json`).
 - NEXT (unchanged): when GAME-E4-3 arrives, put the story scenes into PIC/PAY and the c3-c5 witness cut-outs, re-run `v2/tests/case.js`, score Graphics again. Whoever picks this up starts there.
+
+### 2026-12-18 06:50 UTC (session_01GJ5WbANDdunfbkDMmUTCmA took 3G2 over): the Coming soon levels, Levels 2-3 BUILT
+- **Done:** 14 lesson levels, 20 documents each (280), one per waiting grammar lesson: G213 G232 G233 (Level 2, chapter c1 Market Street) and
+  G303 G306 G314 G317 G320 G324 G328 G331 G335 G338 G363 (Level 3, c2 The Post Office). Each uses its lesson's rule and kept-out list (read in
+  each lesson file's header: serial comma never the point; said always first; no months in g3-17; Dr. only before a name; every weekday true
+  for 2026; feeling said for every . or ! item). In `bank.js` between the LESSON LEVELS markers (`LDATA`, `LLV`), in `help.js` (`LHOW`,
+  `LEX`, `LASK` per kind, `LMARK` for mark fixes); `half.js` maps the 14 lessons; program.json `game` names each level; mk.py run.
+  Coming soon, case: 24 -> 10.
+- **Decided:** lesson levels carry `lesson: true`: they open only from their lesson (?skill=), never on the case map or in a chapter test
+  (`chLevels` skips them), and their 4 review notes come only from lesson levels he passed. So the map game stays exactly as GDIR scored it.
+  The data is written by a scratch script; the JSON in bank.js is the source now: edit it there.
+- **Checks:** `node -e "require('./v2/tests/case.js')(null).then(o=>console.log(o))"` (bank: keys, judge, tiles; now also: each lesson
+  level one new MECH code, 20 documents). Played G213 to the end card at 1366 and 390 with 2 misses: 0 errors.
+- **NEXT (exact):** finish the play look for the other 13 levels; ask review CASE-LL-A (Levels 2-3); then Level 4-6: g4-11 g4-36 g4-37
+  g4-38 g4-39 g4-40 (c3 The Herald), g5-5 g5-8 g5-14 (c4 Town Hall), g6-35 (c5), same way; then ZOOM and TRICKS (`docs/v2-all/ZOOM-AND-TRICKS.md`).
+- Note for 3G: `node v2/tests/half.js` fails on switch-yard rungs (P1 g5-15, D2 g3-61, B1 ...) not in HALF.map; not touched here.
