@@ -185,6 +185,7 @@ When a review comes back:
      - **Pixabay** (`PIXABAY-PROMPT.md`), put in `art/` with its catalog row;
      - **an order from the HoS's image account** for the main cast, the story pictures and anything the others cannot match ("much more accurate ... but it takes a little bit longer"). This is ONE numbered kit per game, sent the same day (model: `docs/art-orders/GAME-E5-3.md`). Returned pictures arrive in the Art Inbox (issue #1489).
   3. Puts each picture in as soon as it is ready. Code keeps only movement, light and effects. GDIR lists every stand-in it sees in its review.
+- **Zoom, tricks and fun shticks (HoS 2026-12-18: "Ask everyone to add Zoom and tricks and any other shticks that add fun and excitement to the games to make the boys want to keep on learning").** Every game seat adds them next, after its Coming soon levels: `docs/v2-all/ZOOM-AND-TRICKS.md` (model: Snowline). No money for speed; a slow boy is never punished.
 - After the check, the lesson opens its game at the same skill. This is BLEND's shared code in the stage. If a game is not ready, it shows a "Coming soon" placeholder.
 - Every lesson fills its `game`.
 - Every game level starts at the lesson's skill code.
