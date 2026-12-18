@@ -92,28 +92,43 @@ function beamPic(a, b) { let o = '', x = 4; for (let i = 0; i < a + b; i++) { o 
 /* ---------- 2. the map of the sky road: seven chapters, a level per island ---------- */
 function map() {
   W.reset(); W.upgrades(gear()); W.shot('title'); S.speak('');
-  const nx = nextLevel(), chs = B.chapters;
-  let svg = '<svg class="sk-map" viewBox="0 0 900 560" role="img" aria-label="The map of the sky road"><defs><linearGradient id="skm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dff0fb"/><stop offset="1" stop-color="#9fcdf0"/></linearGradient></defs>' +
-    '<rect width="900" height="560" rx="26" fill="url(#skm)"/>';
-  const pts = []; B.levels.forEach((l, i) => { const c = chs.findIndex(c => c.id === l.ch), inCh = B.levels.filter(x => x.ch === l.ch), k = inCh.indexOf(l);
-    pts.push({ x: 75 + c * (750 / Math.max(1, chs.length - 1)), y: 500 - k * (420 / Math.max(3, inCh.length)) - (c % 2) * 30 }); });
-  let path = 'M ' + pts.map(p => p.x + ' ' + p.y).join(' L ');
-  svg += '<path d="' + path + '" fill="none" stroke="#c99a52" stroke-width="7" stroke-dasharray="14 8" stroke-linecap="round"/>';
-  chs.forEach((c, i) => { svg += '<text x="' + (75 + i * (750 / Math.max(1, chs.length - 1))) + '" y="' + (chs.length > 6 && i % 2 === 0 ? 56 : 34) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#2b4a6a">' + esc(c.name.replace('The ', '')) + '</text>'; });   /* many chapters: names on two rows so they never run together (the even columns' islands sit lower) */
-  B.levels.forEach((l, i) => { const p = pts[i], done = passed(l.id), here = l.id === nx.id, st = P.lv[l.id] || {}, open = done || here;
-    svg += '<g class="sk-isl' + (here ? ' here' : '') + '" data-lv="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(l.name) + '">' +
-      '<ellipse cx="' + p.x + '" cy="' + p.y + '" rx="' + (chs.length > 6 ? 48 : 54) + '" ry="' + Math.min(20, Math.floor(210 / Math.max(3, B.levels.filter(x => x.ch === l.ch).length))) + '" fill="' + (done ? '#7cc36a' : open ? '#a8d890' : '#cfe0d0') + '" stroke="' + (here ? '#e0452b' : '#5a7a4a') + '" stroke-width="' + (here ? 5 : 2) + '"/>' +
-      '<path d="M ' + (p.x - 50) + ' ' + (p.y + 4) + ' Q ' + p.x + ' ' + (p.y + 62) + ' ' + (p.x + 50) + ' ' + (p.y + 4) + '" fill="' + (open ? '#b08a62' : '#c9bcae') + '"/>' +
-      '<text x="' + p.x + '" y="' + (p.y + 6) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#20311a">' + esc(l.name.length > 13 ? l.name.slice(0, 12) + '…' : l.name) + '</text>' +
-      (st.stars ? '<text x="' + p.x + '" y="' + (p.y - 26) + '" text-anchor="middle" font-size="18" fill="#e0a200">' + '★'.repeat(st.stars) + '</text>' : '') + '</g>'; });
-  svg += '</svg>';
+  const nx = nextLevel();
   const gearL = GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Finish ' + CH[g.ch]) + '</span></li>').join('');
-  ui.innerHTML = '<div class="sk-mappage"><div class="sk-mapcol">' + svg + '</div><div class="sk-side">' + bubble(['Next road: ' + nx.name + '.']) +
+  ui.innerHTML = '<div class="sk-mappage"><div class="sk-mapcol"></div><div class="sk-side">' + bubble(['Next road: ' + nx.name + '.']) +
     '<div class="sk-next"><small>' + esc(CH[nx.ch]) + '</small><b>' + esc(nx.name) + '</b><span>' + P.bridges + ' bridges built · ' + P.crystals + ' crystals</span></div>' +
     go('Build the road') + '<h3>Your gear</h3><ul class="sk-gear">' + gearL + '</ul></div></div>';
   S.speak('Next road: ' + nx.name + '.');
   $('#go').onclick = () => start(nx.id);
-  ui.querySelectorAll('.sk-isl').forEach(g => { g.onclick = g.onkeydown = e => { if (e.type === 'keydown' && e.key !== 'Enter') return; const id = g.dataset.lv, L = B.level(id); if (passed(id) || L.n === 0 || passed(B.levels[L.n - 1].id)) start(id); }; });
+  const chs = B.chapters, K = innerWidth < 700 ? 1 : 3, cur = Math.max(0, chs.findIndex(c => c.id === nx.ch));
+  drawMap(Math.max(0, Math.min(chs.length - K, cur - (K > 1 ? 1 : 0))), K, nx);
+}
+/* the map shows a window of chapters around his own (3 on a computer, 1 on a phone), islands two to a row snaking up the
+   chapter, so every name is big enough to read with 11 chapters and 61 roads; Earlier / Later move the window */
+function wrap2(t, n) { if (t.length <= n) return [t]; const w = t.split(' '); let a = ''; while (w.length && (a + ' ' + w[0]).trim().length <= n) a = (a + ' ' + w.shift()).trim(); if (!a) a = w.shift(); let b = w.join(' '); if (b.length > n) b = b.slice(0, n - 1) + '…'; return b ? [a, b] : [a]; }
+function drawMap(st, K, nx) {
+  const chs = B.chapters, win = chs.slice(st, st + K), CW = K > 1 ? 300 : 360, RH = 74, top = 70;
+  const rows = Math.max(...win.map(c => Math.ceil(B.levels.filter(l => l.ch === c.id).length / 2))), Hh = top + rows * RH + 46, Wd = CW * K;
+  let svg = '<svg class="sk-map" viewBox="0 0 ' + Wd + ' ' + Hh + '" role="img" aria-label="The map of the sky road"><defs><linearGradient id="skm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dff0fb"/><stop offset="1" stop-color="#9fcdf0"/></linearGradient></defs>' +
+    '<rect width="' + Wd + '" height="' + Hh + '" rx="26" fill="url(#skm)"/>';
+  const pts = [];
+  win.forEach((c, j) => { const inCh = B.levels.filter(l => l.ch === c.id), cx = CW * j + CW / 2, dx = CW * 0.25;
+    inCh.forEach((l, k) => { const r = Math.floor(k / 2), left = (k % 2 === 0) === (r % 2 === 0); pts.push({ l, x: cx + (left ? -dx : dx), y: Hh - 56 - r * RH }); });
+    const allDone = inCh.every(l => passed(l.id));
+    svg += '<text x="' + cx + '" y="34" text-anchor="middle" font-size="21" font-weight="900" fill="#2b4a6a">' + esc(c.name.replace('The ', '')) + (allDone ? ' ✓' : '') + '</text>'; });
+  win.forEach(c => { const q = pts.filter(p => p.l.ch === c.id); if (q.length > 1) svg += '<path d="M ' + q.map(p => p.x + ' ' + p.y).join(' L ') + '" fill="none" stroke="#c99a52" stroke-width="7" stroke-dasharray="14 8" stroke-linecap="round"/>'; });   /* one road per chapter (a line from one chapter's top to the next one's bottom crossed the islands) */
+  const rx = CW * 0.23;
+  pts.forEach(({ l, x, y }) => { const done = passed(l.id), here = l.id === nx.id, s = P.lv[l.id] || {}, open = done || here, n0 = K > 1 ? 13 : 15, fit = wrap2(l.name, n0).join(' ').indexOf('…') < 0, ln = wrap2(l.name, fit ? n0 : n0 + 4), fs = fit ? 16 : 14;   /* a long name gets a smaller letter before it is cut */
+    svg += '<g class="sk-isl' + (here ? ' here' : '') + '" data-lv="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(l.name) + '">' +
+      '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="25" fill="' + (done ? '#7cc36a' : open ? '#a8d890' : '#cfe0d0') + '" stroke="' + (here ? '#e0452b' : '#5a7a4a') + '" stroke-width="' + (here ? 5 : 2) + '"/>' +
+      '<path d="M ' + (x - rx + 6) + ' ' + (y + 6) + ' Q ' + x + ' ' + (y + 52) + ' ' + (x + rx - 6) + ' ' + (y + 6) + '" fill="' + (open ? '#b08a62' : '#c9bcae') + '"/>' +
+      ln.map((t, i) => '<text x="' + x + '" y="' + (y + (ln.length > 1 ? -2 + i * 17 : 6)) + '" text-anchor="middle" font-size="' + fs + '" font-weight="900" fill="#20311a">' + esc(t) + '</text>').join('') +
+      (s.stars ? '<text x="' + x + '" y="' + (y + 42) + '" text-anchor="middle" font-size="15" fill="#ffd23a" stroke="#7a5320" stroke-width=".8">' + '★'.repeat(s.stars) + '</text>' : '') + '</g>'; });
+  svg += '</svg>';
+  const nav = chs.length > K ? '<div class="sk-mapnav"><button class="sk-mapbtn" data-d="-1"' + (st ? '' : ' disabled') + ' aria-label="Earlier chapters">◀ Earlier</button>' +
+    '<span>' + (st + 1) + (K > 1 ? '–' + (st + win.length) : '') + ' of ' + chs.length + '</span><button class="sk-mapbtn" data-d="1"' + (st + K < chs.length ? '' : ' disabled') + ' aria-label="Later chapters">Later ▶</button></div>' : '';
+  const col = ui.querySelector('.sk-mapcol'); col.innerHTML = nav + svg;
+  col.querySelectorAll('.sk-mapbtn').forEach(bt => { bt.onclick = () => drawMap(Math.max(0, Math.min(chs.length - K, st + (+bt.dataset.d) * K)), K, nx); });
+  col.querySelectorAll('.sk-isl').forEach(g => { g.onclick = g.onkeydown = e => { if (e.type === 'keydown' && e.key !== 'Enter') return; const id = g.dataset.lv, L = B.level(id); if (passed(id) || L.n === 0 || passed(B.levels[L.n - 1].id)) start(id); }; });
 }
 
 /* ---------- 3. a run: one road of 20 bridges ---------- */
