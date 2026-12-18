@@ -13,7 +13,7 @@ Read CLAUDE.md, then docs/TONIGHT.md on branch claude/kriyah-board, and take the
 
 **How to take a row:** write your session id and the UTC time (`date -u`) in "Taken by", commit and push to `claude/kriyah-board`
 (only this file), then do the work on the row's own branch. Before you start, look at the row's branch: if it has a commit in the last 2 hours, someone is on it:
-write "busy" in its row and take the next one. Your job's own prompt is its block in `RESTART-PROMPTS.md` (paste the TOP PART's
+write "busy" in its row and take the next one. Your job's own prompt is its block in `docs/v2-all/RESTART-PROMPTS.md` (and `STATUS.md`, `GREAT-GAMES.md`, `RULES.md` there) on `claude/v2-all` (paste the TOP PART's
 rules into your head first: take over, never start over; push every 20 minutes; HANDOFF.md; see it as a boy at 1366x768 and phone
 size; update your line in `STATUS.md`). Everything in `CLAUDE.md` is binding: the HoS's teaching standard, line edit every word,
 picture rules, never the Divine Name, Kodesh reviewed by a rebbe, nothing goes live without a 2.0 approver, never `hold`.
