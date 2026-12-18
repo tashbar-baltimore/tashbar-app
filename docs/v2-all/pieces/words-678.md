@@ -23,6 +23,8 @@ Why this order: roots first (Level 5 ended on Latin roots), then prefixes that c
 - **Fresh helper read (not the review):** no wrong answers; fixed: ws4 oops line said 'tion' (now 'ion'), ws4 rupture clue could fit erupt, ws3 teach line about b to p, ws2 near-rhymes biome/geode.
 - **WS-G6-A PASSED** (3L4, `reviews/g6-words-a-3l4.json`, all 4, 0 wrong); its 3 small notes fixed (ws5 tap 'spelled with vis/vid', Zeidy, biome 'bio + me'); audit: ws1-5 meet every rule; CHANGES lines written. Also reviewed for others while waiting: YARD-CS3-FIX2, GAME7-1.
 - **Waits on:** Snowline levels for Level 6 (Coming soon until then; game seat 1G).
-- **Exact next step:** build WS-G6-B, units 6-10 (ject/duct/duce; vert/vers/pend; in/im/il/ir; anti/inter/super/semi; con/com/col/cor).
+- **06:48: WS-G6-B (units 6-10) built and asked for review** (play 0 fails both sizes, tworight 0, whocheck clean, a helper read fixed 3 two-right points: inpatient is a real word, immature/reject sentences fit two words). Review gate: while it waits, review others' batches.
+- **Exact next step:** when WS-G6-B comes back, fix every point; then WS-G6-C, units 11-15 (ous/ious/eous; ant/ent; ive/ative; ment/ity; drop or keep the e). Who's right? right for 11-15: Chaim, Naftali, Dovid, Eli, Avi.
+- **Old next step (done):** build WS-G6-B, units 6-10 (ject/duct/duce; vert/vers/pend; in/im/il/ir; anti/inter/super/semi; con/com/col/cor).
 - **Who's right? for units 6-10:** right in order Dovid, Chaim, Eli, Avi, Naftali (no face twice in any 5 in a row).
 - **Rules read at:** RULES/PROMPT-V6/MISTAKES as of b32e273.
