@@ -112,7 +112,13 @@ module.exports = async function (browser) {
       } else out.oks.push('Market Street ' + tag + ': first ' + seen + ' errands played');
       if (wide) out.fails.push('Market Street ' + tag + ': wider than the screen on ' + wide + ' errands');
       if (errs.length) out.fails.push('Market Street ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
-      if (SHOTS && all) { await pg.goto('http://v2.test/games/market/index.html'); await pg.waitForSelector('#go'); await pg.evaluate(() => window.__market.map()); await pg.waitForTimeout(300); await shot('map'); }
+      if (lv.n === 0) {   /* the street map: the shops on the Royal Road ring (RULES 19), or the plain row where there is no 3D */
+        await pg.goto('http://v2.test/games/market/index.html'); await pg.waitForSelector('#go'); await pg.evaluate(() => window.__market.map()); await pg.waitForTimeout(1500); await shot('map');
+        const m = await pg.evaluate(() => ({ ring: !document.querySelector('.mk-map.noring'), name: (document.querySelector('#rn') || {}).textContent, n: document.querySelectorAll('.mk-shop').length }));
+        if (!m.name || m.n !== B.levels.length) out.fails.push('Market Street ' + tag + ': the street map does not name the front shop or lacks a shop');
+        else out.oks.push('Market Street ' + tag + ': street map ' + (m.ring ? 'on the ring' : 'as the plain row (no 3D here)') + ', front shop ' + m.name);
+        if (m.ring) { await pg.mouse.click(w / 2, h / 2); await pg.waitForTimeout(600); }
+      }
     } catch (e) { out.fails.push('Market Street ' + tag + ': ' + String(e).slice(0, 220)); }
     await ctx.close();
   }

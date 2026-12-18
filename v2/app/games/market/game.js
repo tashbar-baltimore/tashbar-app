@@ -67,20 +67,42 @@
         { bg: PIC.street, alt: 'A quiet stone street in golden light', line: 'Do each one right, and the wagon rolls on!' }],
       onDone: function () { seen = true; try { localStorage.setItem('mk-seen', '1'); } catch (e) {} done(); } });
   }
+  /* the street map: the shops float on the Royal Road ring (RULES 19: v2/app/royal/ring.js, never a second ring); the front one's name,
+     level and stars show under it. No 3D on this device: the same icons as a plain row (the ring's own fallback). */
+  var ring = null;
   function map() {
-    hush(); if (K) K.music.play('game-music-city');
-    var shops = B.levels.map(function (l) { var st = STARS[l.id] || 0;
-      return '<button class="mk-shop' + (st ? ' done' : '') + '" data-lv="' + l.id + '" aria-label="' + esc(l.name) + '"><i style="background-image:url(' + SHOP[l.shop].bg + ')"></i>' +
-        '<b>' + esc(l.name) + '</b><span class="mk-lv">Level ' + l.level + '</span><span class="mk-st">' + [1, 2, 3].map(function (i) { return '<em class="' + (i <= st ? 'on' : '') + '">★</em>'; }).join('') + '</span></button>'; }).join('');
-    $('#ui').innerHTML = '<div class="mk-map" style="background-image:url(' + PIC.square + ')"><div class="mk-map-in"><h1>Market Street</h1><p class="mk-sub">Pick a shop.</p>' +
-      '<div class="mk-shops">' + shops + '</div><button class="mk-plain" id="again">Watch the story</button></div></div>';
+    hush(); if (K) K.music.play('game-music-city'); if (ring) { ring.dispose(); ring = null; }
+    var row = B.levels.map(function (l) { var st = STARS[l.id] || 0;
+      return '<button class="mk-shop' + (st ? ' done' : '') + '" data-lv="' + l.id + '" aria-label="' + esc(l.name) + '"><i style="background-image:url(' + l.icon + ')"></i>' +
+        '<b>' + esc(l.name) + '</b><span class="mk-lv">Level ' + l.level + '</span>' + stars(st) + '</button>'; }).join('');
+    $('#ui').innerHTML = '<div class="mk-map" style="background-image:url(' + PIC.square + ')"><canvas class="mk-rcv" id="rcv" aria-hidden="true"></canvas>' +
+      '<div class="mk-maphead"><h1>Market Street</h1><p class="mk-sub">' + home() + '</p></div>' +
+      '<button class="mk-rarrow l" id="rl" aria-label="Turn left">&#8249;</button><button class="mk-rarrow r" id="rr" aria-label="Turn right">&#8250;</button>' +
+      '<div class="mk-rname" aria-live="polite"><b id="rn"></b><span id="rs"></span></div>' +
+      '<div class="mk-shops" id="flat">' + row + '</div><button class="mk-plain mk-story" id="again">Watch the story</button></div>';
     [].forEach.call(document.querySelectorAll('.mk-shop'), function (b) { b.onclick = function () { start(b.dataset.lv); }; });
-    $('#again').onclick = function () { story(map); };
+    $('#again').onclick = function () { if (ring) { ring.dispose(); ring = null; } story(map); };
+    var here = Math.max(0, B.levels.findIndex(function (l) { return !STARS[l.id]; }));   /* the ring turns to the first shop he has not done */
+    var flat = function () { var m = $('.mk-map'); if (m) m.classList.add('noring'); };
+    var front = function (i) { var l = B.levels[i]; if (!l) return; $('#rn').textContent = l.name; $('#rs').innerHTML = 'Level ' + l.level + ' ' + stars(STARS[l.id] || 0); };
+    front(here);
+    var ok = false; try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+    if (!ok) return flat();
+    Promise.all([import('../../lib/three.module.min.js'), import('../../royal/ring.js')]).then(function (m) {
+      var cv = $('#rcv'); if (!cv) return;
+      ring = m[1].createRing(m[0], cv, { bg: PIC.square, items: B.levels.map(function (l) { return { name: l.name, pic: l.icon }; }), start: here,
+        open: function (i) { var l = B.levels[i]; if (!l) return; if (ring) { ring.dispose(); ring = null; } start(l.id); }, front: front, lost: flat });
+      $('#rl').onclick = function () { ring && ring.turn(-1); }; $('#rr').onclick = function () { ring && ring.turn(1); };
+    }).catch(function (e) { if (window.console) console.warn('ring', e); flat(); });
   }
+  function stars(st) { return '<span class="mk-st">' + [1, 2, 3].map(function (i) { return '<em class="' + (i <= st ? 'on' : '') + '">★</em>'; }).join('') + '</span>'; }
+  /* progress he keeps (GREAT-GAMES 8): every shop finished lights its lamp on the street */
+  function home() { var n = 0, st = 0; B.levels.forEach(function (l) { if (STARS[l.id]) { n++; st += STARS[l.id]; } });
+    return '<b>' + n + '</b> of ' + B.levels.length + ' shops done · <b>' + st + '</b> ★'; }
 
   /* ---------- the run ---------- */
   function start(lv) {
-    var l = B.by[lv]; if (!l) return map();
+    var l = B.by[lv]; if (!l) return map(); if (ring) { ring.dispose(); ring = null; }
     S.mount({ grower: { label: 'Errands', slots: RUN }, key: 'market' });
     R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0 };
     var sh = SHOP[l.shop];

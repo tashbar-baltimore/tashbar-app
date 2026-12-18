@@ -539,6 +539,32 @@ var GC_GAMES = {};
   Y.show = function (lv, d) { if (/^(X2|X3|Z1|M7|G1)$/.test(lv)) return lv + ' ' + d.join(','); return shw(lv, d); };
   Y.masters[EX] = ['X2']; Y.masters[OR] = ['X3']; Y.masters[EQ] = ['Z1']; Y.masters[PB] = ['M7']; Y.masters[GL] = ['G1'];
 })(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G, COMING-SOON): the last three Level 5 lessons left to the Yard (GAME8 left them here), in The Quarry; he builds each answer ('sum').
+   U1 Volume of a crate (g5-math/vol6, MATH.MEAS.L06.01): d = [kind, l, w, h]: 0 l × w × h cubes; 1 a layer of n cubes, h layers; 2 the volume and the bottom, how high.
+   U2 A rule makes the points (cgrid6, MATH.GEO.L06.01): d = [kind, k, x]: rule + k, × k or − k; y when x is given (the chart shows x 1-3 first).
+   U3 Change the units (conv6, MATH.MEAS.L06.02): d = [kind, u, n]: 0 big to small (times), 1 small to big (divide); u is a pair from UNITS. */
+(function (Y) {
+  var VO = 'MATH.MEAS.L06.01', CG = 'MATH.GEO.L06.01', CV = 'MATH.MEAS.L06.02';
+  var L = [
+    { id: 'U1', ch: 'c2', op: 'sum', skill: VO, name: 'Cubes that fill a crate', items: function () {
+      var o = []; [[4, 3, 2], [5, 2, 3], [6, 4, 2], [3, 3, 3], [8, 5, 4], [7, 3, 5], [10, 6, 3], [9, 4, 2], [6, 5, 5], [4, 4, 6]].forEach(function (b) { o.push([0, b[0], b[1], b[2]]); o.push([1, b[0], b[1], b[2]]); o.push([2, b[0], b[1], b[2]]); }); return o; } },
+    { id: 'U2', ch: 'c2', op: 'sum', skill: CG, name: 'A rule makes the points', items: function () {
+      var o = []; [2, 3, 4, 5, 6].forEach(function (k) { [5, 6, 7, 8, 10].forEach(function (x) { o.push([0, k, x]); o.push([1, k, x]); if (x > k) o.push([2, k, x + 4]); }); }); return o; } },
+    { id: 'U3', ch: 'c2', op: 'sum', skill: CV, name: 'Change the units', items: function () {
+      var o = []; [0, 1, 2, 3, 4, 5, 6].forEach(function (u) { [2, 3, 4, 5, 7, 9].forEach(function (n) { o.push([0, u, n]); o.push([1, u, n]); }); }); return o; } }
+  ];
+  Array.prototype.push.apply(Y.levels, L);
+  var UNITS = [['foot', 'feet', 'inch', 'inches', 12], ['pound', 'pounds', 'ounce', 'ounces', 16], ['yard', 'yards', 'foot', 'feet', 3], ['gallon', 'gallons', 'quart', 'quarts', 4], ['hour', 'hours', 'minute', 'minutes', 60], ['meter', 'meters', 'centimeter', 'centimeters', 100], ['kilogram', 'kilograms', 'gram', 'grams', 1000]];
+  Y.UNITS = UNITS;
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) { var k = d[0];
+    if (lv === 'U1') return String(k === 2 ? d[3] : d[1] * d[2] * d[3]);
+    if (lv === 'U2') return String(k === 0 ? d[2] + d[1] : k === 1 ? d[2] * d[1] : d[2] - d[1]);
+    if (lv === 'U3') { var r = UNITS[d[1]][4]; return String(k === 0 ? d[2] * r : d[2]); }
+    return ans(lv, d); };
+  Y.show = function (lv, d) { if (/^U[1-3]$/.test(lv)) return lv + ' ' + d.join(','); return shw(lv, d); };
+  Y.masters[VO] = ['U1']; Y.masters[CG] = ['U2']; Y.masters[CV] = ['U3'];
+})(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }
