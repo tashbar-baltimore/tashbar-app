@@ -5,7 +5,7 @@ carried from day to day and the clock set to each day. Day 4 he does not come. E
 gold door (warm-up + lesson, a repair, or a land gate) to the end, then the grown-up's "In the course" card, read in the evening.
 `node kriah-site/tests/play-chromebook.js` runs the courtyard, a door and a lesson on a 4x slower CPU at 1366x768 (PROFILE=1 lists files and long tasks).
 
-## The three weeks (all checks pass, 0 page errors)
+## The three weeks (all checks pass at 390 and at 1366x768, 0 page errors)
 
 | Boy | Week |
 |---|---|

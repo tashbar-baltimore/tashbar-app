@@ -71,7 +71,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Done: play-week.js (3 boys x 7 days at 390, all pass) and play-chromebook.js (4x CPU; PROFILE=1). Fixed W1, W2, W5, W6, W9: see
   `docs/kriah/WEEK.md` (the week, every finding). FOR HEART W7 (jewel flood), FOR PLACE W8, FOR ROOMS-WORLD/STAGE W10 (11 s yard, 4.2 s door).
 - FOR SHIP: test.yml has a new row "a week of three boys (play-week)" (~20 min, own machine); play-chromebook fails on 3 s only with STRICT=1.
-- Next: SIZE=1366 week (running); then REVIEW.
+- Done also at 1366 (all pass). Seat done; waits on: owners of W7, W8, W10, W11. Next: REVIEW.
 
 ### STRUCTURE (DONE 03:24 UTC, session_01RHWB4AadgYrmngrR2ysfxB)
 - app.js split, no change in behaviour: app-door.js (sign-in, sign-up, microphone), app-grownups.js (boys, class, school, Voice Library,
