@@ -1528,7 +1528,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     PR4: ['Is it before the verb, or after it?', 'Before: I, he, we, they. After, or after to, for, with: me, him, us, them.', 'Two names? Cover one and say it alone.'],
     W17: ['Find will.', 'The action word right after will is plain.', 'No -s and no -ed: will bake.'],
     IS2: ['Find who or what.', 'One? is (now) or was (before).', 'More than one? are (now) or were (before).'],
-    HH2: ['Find who has it.', 'One, like Abba or Hop? has. More than one, or I or you? have.', 'Before, like yesterday? had, for everyone.'],
+    HH2: ['Find who has it.', 'One person or thing, like Abba: has. More than one, or I or you: have.', 'In the past, like yesterday: had, for everyone.'],
     Y3: ['Look at the letter before the y.', 'Not a vowel, like bunny? Change y to i and add es: bunnies.', 'A vowel (a, e, i, o, u), like tray? Just add s: trays.'],
     AG4: ['Find the subject.', 'One, or one group? Add -s, -es or -ies: sings, fixes, carries.', 'More than one, or I, you, we, they, or two joined by and? No -s: sing.'],
     V14: ['Find who does it.', 'One, like Eli or the dog? Add -s: runs.', 'More than one, or I or you? No -s: run.'],

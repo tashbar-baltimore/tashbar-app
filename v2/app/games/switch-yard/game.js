@@ -260,7 +260,7 @@
       },
       /* something new (GDIR 8): weather on some lines: morning fog over the far yard, or a rain shower (the words stay on the card and the near cars) */
       setWeather: function (w) {
-        if (scene.fog) { scene.fog.near = w === 'fog' ? 18 : 90; scene.fog.far = w === 'fog' ? 95 : 420; }
+        if (scene.fog) { scene.fog.near = w === 'fog' ? 16 : 90; scene.fog.far = w === 'fog' ? 50 : 420; }   /* SW-GDIR-4 note 3: the fog comes over the trains (the far platforms go grey), the cars at the switch stay sharp */
         if (w === 'rain' && !rain) { var n = 1800, pos = new Float32Array(n * 6); for (var i = 0; i < n; i++) { var x = (Math.random() - 0.5) * 60, y = Math.random() * 20, z = -45 + Math.random() * 45;
             pos.set([x, y, z, x + 0.06, y + 0.7, z], i * 6); }
           var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3));
@@ -429,6 +429,7 @@
     if (W && W.setTracks) W.setTracks(colorsOf(lv));
     if (W && W.setNight) W.setNight(l.ch === 'q4');
     if (W && W.setWeather) W.setWeather(twist(lv));
+    S.slots = runOf(lv); S.filled = 0; hud();   /* SW-GDIR-4 note 5: the bar shows this line's count (15 on a cut line) from the intro on */
     var levs = B.PAIR[l.op] ? '' : '<div class="sw-tracks">' + B.tracks[l.op].map(function (t) { return '<span style="--c:' + (B.colors[t] || '#2f6fd0') + '">' + esc(B.label(t)) + '</span>'; }).join('') + '</div>';
     ui.innerHTML = '<div class="sw-panel sw-intro"><small>' + esc(chName(l.ch)) + '</small><h1>' + esc(l.name) + '</h1>' + (STORY[l.ch] ? bubble([STORY[l.ch]]) : '') + levs +
       '<ol class="sw-steps">' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
@@ -598,74 +599,75 @@
       gold: !!goal().gold && !take.some(function (c) { return c.again; }) && R.cuts % 3 === 2 };
     seq++; S.item(); if (allAgain) S.paid = true;
     R.shown += take.length; R.fresh += fresh; if (cur.gold) R.golds++;
-    var ta = pair ? null : trackAsk(B.label(target)), ask = pair ? cutAsk(l.op, R.lv) : ta[0];
     var tag = cur.gold ? 'Golden cars: get every one right!' : take.some(function (c) { return c.again; }) ? 'A car is back' : take.some(function (c) { return c.review; }) ? 'With review cars' : '';
     if (sidingOn() && R.siding) tag = (tag ? tag + ' · ' : '') + 'On the siding: ' + R.siding + (R.siding === 1 ? ' car' : ' cars') + ' to win back';
-    var col = pair ? B.pcol[0] : colorsOf(R.lv)[tr.indexOf(target)];
-    $('#card').innerHTML = (tag ? '<div class="sw-tag">' + esc(tag) + '</div>' : '') + '<div class="sw-cutask" style="--c:' + col + '">' + (ta ? esc(ask).replace(esc(ta[1]), '<b>' + esc(ta[1]) + '</b>') : esc(ask)) + '</div>' + (l.op === 'cmps' ? '<div class="sw-note">(commas left out)</div>' : '') +
-      '<div class="sw-cut">' + cur.cut.map(function (c, k) { return '<button class="sw-chip" data-c="' + k + '" aria-pressed="false" style="--c:' + col + '">' + cardHtml(c.word ? { text: chipText(c.it, c.word), op: 'cut' } : c.it).replace('class="sw-q', 'class="sw-q sw-cq') + '</button>'; }).join('') + '</div>';
-    $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Send the cars', 'send') + '</div>'; $('#levers').className = 'sw-levers';
-    $('#send').disabled = true; $('#send').onclick = send;
-    var wh = stretch(R.queue.length === 0, 30); if (wh) $('#card').insertAdjacentHTML('beforeend', wh);
-    speak(ask); armed = true;
+    /* SW-GDIR-4 (GDIR 1, 6, 10): the cut plays on the track. The cars roll up one by one and he pulls a lever for each (as on the 3- and 4-track
+       lines); a wrong car tips at once with one short line. NEVER BEND 12 still holds: the cut counts (and pays) only when every car is right
+       the first time, so a coin-flip on each car almost never wins (MISTAKES 43). */
+    R.cut = { cars: cur.cut, k: -1, ok: true, gold: cur.gold, target: target, tag: tag, last: R.queue.length === 0, allAgain: allAgain };
+    cutCar();
   }
-  function chip(k) {
-    if (!armed || !cur || !cur.cut || !cur.cut[k]) return;
-    var c = cur.cut[k]; c.on = !c.on;
-    var b = document.querySelector('.sw-chip[data-c="' + k + '"]'); if (b) { b.classList.toggle('on', c.on); b.setAttribute('aria-pressed', String(c.on)); }
-    S.tone && S.tone([[c.on ? 660 : 440, .05]]);
-    $('#send').disabled = !cur.cut.some(function (x) { return x.on; });
+  function cutHead(G) {
+    var n = G.cars.length;
+    return (G.tag ? '<div class="sw-tag">' + esc(G.tag) + '</div>' : '') + '<div class="sw-cutn">Car ' + (G.k + 1) + ' of ' + n + '. Get all ' + n + ' right!</div>';
   }
-  function send() {
-    if (!armed || !cur || !cur.cut) return; armed = false;
-    var l = B.level(R.lv), pair = !!B.PAIR[l.op], tr = pair ? null : B.tracks[l.op], cs = cur.cut, ok = cs.every(function (c) { return c.on === c.truth; }), btn = $('#send');
-    cs.forEach(function (c, k) { var b = document.querySelector('.sw-chip[data-c="' + k + '"]'); if (b) { b.disabled = true; b.classList.add(c.on === c.truth ? 'good' : 'bad'); } });
-    var whole = function (c) { return !pair && /^(ask|cmd|kind4|cmps|cap)$/.test(c.it.op) ? revealText(c.it, trackOf(c)) : ''; };   /* the end mark, the comma or the capital comes back */
-    cs.forEach(function (c, k) { var w = whole(c), q = document.querySelector('.sw-chip[data-c="' + k + '"] .sw-q'); if (w && q) q.innerHTML = esc(w).replace(/\*([^*]+)\*/, '<mark>$1</mark>'); });
-    if (l.op === 'cmps') { var nt = document.querySelector('#card .sw-note'); if (nt) nt.textContent = '(commas put back)'; }
-    var other = function (t) { return tr[0] === t ? tr[1] : tr[0]; };
-    cs.forEach(function (c) { if (c.on === c.truth && !c.again) R.first++; });
-    var after = '', bad = [];
-    if (ok) {
-      beat();
-      R.streak += cs.length; R.best = Math.max(R.best, R.streak); W.streak(R.streak); W.cheer();
-      S.right(btn); S.filled = Math.min(S.slots, S.filled + cs.length - 1);   /* S.right put one car on the train: the rest of the cut joins it */
-      if (cur.gold) { R.gold++; setTimeout(function () { S.banner('<b>Golden cars delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, 500); }
-      var g = GOAL[l.ch]; if (g && g.streak && R.streak >= g.streak && !R.goal) { R.goal = true; W.signal('#2fbf4f'); if (W.express) W.express(); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 1400); }
-      after = '<div class="sw-why ok">Every car is right!</div>';
+  function cutCar() {
+    var G = R && R.cut; if (!G) return next();
+    G.k++;
+    if (G.k >= G.cars.length) { R.cut = null; return next(); }
+    var c = G.cars[G.k], it = c.it;
+    cur = { lv: c.lv, i: c.i, it: it, again: c.again, review: c.review, missed: false, gold: G.gold, cut: G }; seq++;
+    $('#card').innerHTML = cutHead(G) + cardHtml(it) + '<div class="sw-ask">' + esc(it.ask) + '</div>';
+    var wh = stretch(G.last && !c.again, 12); if (wh) $('#card').insertAdjacentHTML('beforeend', wh);
+    levers(false);
+    speak((G.k ? '' : 'Get all ' + G.cars.length + ' cars right. ') + it.say + ' ' + it.ask);
+    var secs = Math.min(3.2, 1.0 + it.say.split(' ').length * 0.18);
+    var mine = seq; W.arrive(it.plate || '', secs, function () { if (mine === seq && R) { armed = true; levers(true); } }, G.gold);
+  }
+  function cutEnd(btn) {   /* the last car of a cut: pay once, only if every car was right the first time */
+    var G = cur.cut, l = B.level(R.lv);
+    if (!G.ok) return;
+    S.right(btn); S.filled = Math.min(S.slots, S.filled + G.cars.length - 1);   /* S.right put one car on the train: the rest of the cut joins it */
+    if (G.gold) { R.gold++; setTimeout(function () { S.banner('<b>Golden cars delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, 500); }
+    var w = document.querySelector('#card .sw-why.ok'); if (w) w.insertAdjacentHTML('beforeend', '<b class="sw-all"> All ' + G.cars.length + ' cars right!</b>');
+  }
+  function cutChoose(k) {
+    var G = cur.cut, it = cur.it, pick = it.levers[k], j = B.judge(it.lv, it.i, pick), rv = B.reveal(it.lv, it.i), right = j.right, rk = it.levers.indexOf(right), last = G.k >= G.cars.length - 1;
+    var btn = document.querySelector('.sw-lv[data-k="' + k + '"]');
+    levers(false, { picked: pick, right: right });
+    if (j.ok) {
+      if (!cur.again) R.first++; beat();
+      R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak); W.cheer();
+      var g = GOAL[B.level(R.lv).ch]; if (g && g.streak && R.streak === g.streak && !R.goal) { R.goal = true; W.signal('#2fbf4f'); if (W.express) W.express(); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 700); }
+      if (cur.again && R.siding > 0) { R.siding--; if (!R.siding && sidingOn()) setTimeout(function () { S.banner('<b>Empty siding!</b> Every car is back.'); }, 700); }
+      var rt = revealText(it, right);
+      $('#card').innerHTML = cutHead(G) + cardHtml(it, rt || null) + '<div class="sw-why ok">' + esc(rv.why) + '</div>';
+      if (last) cutEnd(btn);
+      var mine = seq; W.right(k, function () { if (mine !== seq) return; setTimeout(function () { if (mine === seq) cutCar(); }, reduce ? 300 : (last ? 1100 : 600)); });
+      setTimeout(hud, 460);
     } else {
-      cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn);
-      bad = cs.filter(function (c) { return c.on !== c.truth; });
-      bad.forEach(function (c) {
-        if (!c.again) R.siding = (R.siding || 0) + 1;
-        R.queue.splice(Math.min(2, R.queue.length), 0, { lv: c.lv, i: c.i, again: true });
-        if (!pair && !c.again) { var t = trackOf(c), fr = []; for (var i = 0; i < l.count; i++) if (!R.used[R.lv + '#' + i] && trackOf({ lv: R.lv, i: i }) === t) fr.push(i);
-          if (fr.length) { var fi = fr[Math.floor(Math.random() * fr.length)]; R.used[R.lv + '#' + fi] = 1; R.queue.splice(Math.min(5, R.queue.length), 0, { lv: R.lv, i: fi }); } }
-      });
-      var h = B.howTo(R.lv);
-      after = '<div class="sw-why no">' + bad.map(function (c) {
-        var rv = B.reveal(c.lv, c.i), where = pair ? (c.truth ? 'Tap this one too.' : 'Do not tap this one.') : 'It goes to ' + B.label(trackOf(c)) + '.';
-        return '<p><b>' + esc((c.word ? chipText(c.it, c.word) : whole(c) || c.it.text).replace(/\*/g, '')) + '</b> ' + esc(where) + ' ' + esc(rv.why) + '</p>';
-      }).join('') + '<details class="sw-how"><summary>How to do it</summary><ol>' + h.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></details></div>';
+      G.ok = false; if (!cur.again) R.siding = (R.siding || 0) + 1;
+      cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f');
+      if (!G.wrong) { G.wrong = true; S.wrong(btn); }   /* one miss per cut on the stage: the cut is the question that counts */
+      var h = B.howTo(it.lv);
+      $('#card').innerHTML = cutHead(G) + cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
+        '<p class="sw-right">It goes to <b style="color:' + colorsOf(R.lv)[rk] + '">' + esc(it.pair ? right : B.label(right)) + '</b>.</p>' +
+        '<details class="sw-how"><summary>How to do it</summary><ol>' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details></div>';
+      speak(rv.why);
+      R.queue.splice(Math.min(2, R.queue.length), 0, { lv: it.lv, i: it.i, again: true });   /* it comes back in a later cut (no pay) */
+      var l = B.level(it.lv), fresh = [];
+      for (var i = 0; i < l.count; i++) if (!R.used[it.lv + '#' + i] && (B.PAIR[l.op] || B.judge(it.lv, i, '').right === right)) fresh.push(i);
+      if (fresh.length && !cur.again) { var fi = fresh[Math.floor(Math.random() * fresh.length)]; R.used[it.lv + '#' + fi] = 1; R.queue.splice(Math.min(5, R.queue.length), 0, { lv: it.lv, i: fi }); }
+      var mine2 = seq;
+      W.wrong(k, rk, function () { if (mine2 !== seq) return;
+        $('#levers').innerHTML = '<div class="sw-nextwrap">' + go(last ? 'Next cars' : 'Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
+        $('#nextcar').onclick = function () { cutCar(); }; });
+      setTimeout(hud, 160);
     }
-    $('#levers').innerHTML = '';
-    var mine = seq, k = 0, card = $('#card'); card.classList.add('rolling');   /* GDIR changes 1-2: the yard is the show while the cars roll */
-    (function roll() {   /* the cars go through the switch, one after the other, to the train he sent each one to */
-      if (mine !== seq) return;
-      if (k >= cs.length) {
-        card.classList.remove('rolling'); card.insertAdjacentHTML('beforeend', after);
-        if (!ok) speak(bad.length === 1 ? 'One car is not right. Read why.' : bad.length + ' cars are not right. Read why.');
-        if (ok) setTimeout(function () { if (mine === seq) next(); }, reduce ? 300 : 900);
-        else { $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Next cars', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers'; $('#nextcar').onclick = function () { next(); }; }
-        setTimeout(hud, 160); return;
-      }
-      var c = cs[k++], sent = pair ? (c.on ? 0 : 1) : tr.indexOf(c.on ? cur.target : other(cur.target)), right = pair ? (c.truth ? 0 : 1) : tr.indexOf(trackOf(c));
-      var b = document.querySelector('.sw-chip[data-c="' + (k - 1) + '"]'); if (b) b.classList.add('gone');
-      W.arrive(c.it.plate || String(c.word ? chipText(c.it, c.word) : (whole(c) || c.it.text)).replace(/<[^>]*>|\*/g, ''), 0.5, function () { if (mine !== seq) return; if (sent === right) W.right(sent, roll); else W.wrong(sent, right, roll); }, cur.gold);
-    })();
   }
   function choose(k) {
     if (!armed || !cur || !R) return; armed = false;
+    if (cur.cut) return cutChoose(k);
     var it = cur.it, pick = it.levers[k], j = B.judge(it.lv, it.i, pick), rv = B.reveal(it.lv, it.i), right = j.right, rk = it.levers.indexOf(right);
     var btn = document.querySelector('.sw-lv[data-k="' + k + '"]');
     levers(false, { picked: pick, right: right });
@@ -739,12 +741,11 @@
 
   /* ---------- his hands: tap a lever, or keys 1 to 4 ---------- */
   $('#levers').addEventListener('click', function (e) { var b = e.target.closest('.sw-lv[data-k]'); if (b && !b.disabled) choose(Number(b.getAttribute('data-k'))); });
-  $('#card').addEventListener('click', function (e) { var b = e.target.closest('.sw-chip[data-c]'); if (b && !b.disabled) chip(Number(b.getAttribute('data-c'))); });
-  addEventListener('keydown', function (e) { if (armed && cur && cur.cut) { if (/^[1-5]$/.test(e.key)) { e.preventDefault(); chip(Number(e.key) - 1); } else if (e.key === 'Enter' && !$('#send').disabled) { e.preventDefault(); send(); } return; }
+  addEventListener('keydown', function (e) {
     if (/^[1-4]$/.test(e.key) && armed && cur && Number(e.key) <= cur.it.levers.length) { e.preventDefault(); choose(Number(e.key) - 1); } });
 
-  window.__sw = { R: function () { return R; }, cur: function () { return cur; }, B: B, start: start, intro: intro, map: map, title: title, choose: choose, chip: chip, send: send, world: function () { return W; },
-    state: function () { return { seq: seq, armed: armed, lv: R && R.lv, cur: cur && { lv: cur.lv, i: cur.i, again: cur.again, cut: cur.cut && { target: cur.target, cars: cur.cut.map(function (c) { return { lv: c.lv, i: c.i, word: c.word, again: c.again }; }) } }, left: R ? R.queue.length : 0, R: R && { first: R.first, fresh: R.fresh }, P: P, stage: S.state(), flat: !W || W.flat }; } };
+  window.__sw = { R: function () { return R; }, cur: function () { return cur; }, B: B, start: start, intro: intro, map: map, title: title, choose: choose, world: function () { return W; },
+    state: function () { return { seq: seq, armed: armed, lv: R && R.lv, cur: cur && { lv: cur.lv, i: cur.i, again: cur.again, cut: cur.cut && { target: cur.cut.target, k: cur.cut.k, n: cur.cut.cars.length, cars: cur.cut.cars.map(function (c) { return { lv: c.lv, i: c.i, word: c.word, again: c.again }; }) } }, left: R ? R.queue.length : 0, R: R && { first: R.first, fresh: R.fresh }, P: P, stage: S.state(), flat: !W || W.flat }; } };
 
   /* ---------- start: the world, then the line the lesson asked for (or the opening) ---------- */
   function boot(St) {
