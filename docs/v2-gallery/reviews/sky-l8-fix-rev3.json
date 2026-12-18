@@ -1,0 +1,22 @@
+{
+ "batch": "SKY-L8-FIX",
+ "reviewer": "REV3 (session_018i8rBvUyK3ggNF77eCW9yY, built none of The Sky Bridges)",
+ "date": "2026-12-18",
+ "kind": "re-review",
+ "supersedes": "sky-l8-rev3.json",
+ "how": "Point 2: ran SKYHELP.howTo on all 536 written-out cards of every level: 0 without an example, and each card kind gets its own (FN rule, x from y, next term, jar; SL two points, table, tank, path; LN slope, crossing, b, ride; MS like terms, share +, share −, share then like terms; SY they meet at x, where they meet y, y = kx and x + y, add them; XP times, divide, power of a power, 10ⁿ). Worked each example by hand: all right (e.g. y = 3x + 1 and y = x + 7: x = 3, y = 10; 4(x + 1) + x = 24: x = 4). Point 1: at 390 measured the crystal chip against the card on 3 cards each of SY, SL, MS, XP, FN, LN: it sits under the card; when a 3-line card follows a 2-line one it is placed one frame late (overlap at the first check, gone by 100 ms), not visible in play. Small points: equations stay whole at 390 (SY card looked at), XP name \"Powers and 10ⁿ\" fits. node v2/tests/sky-bridges.js: 11 ok, 0 fails.",
+ "wrong_answers": [],
+ "scores": {
+  "look": 4,
+  "correctness": 5,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4,
+  "skill": 4
+ },
+ "notes": [
+  "The chip is moved by requestAnimationFrame after the card is drawn, so for one frame it can sit on the third line of a taller card. Placing it in the same frame as the card (or tying it to a ResizeObserver on #card) would remove even that.",
+  "Not in this batch: IQ cards write \"1x\" (4x + 2 = 1x + 20); the lessons write x."
+ ],
+ "result": "PASS: both must-fix points fixed; 0 wrong; feel and skill now 4."
+}
