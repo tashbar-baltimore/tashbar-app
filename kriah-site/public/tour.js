@@ -1,6 +1,6 @@
 /* Kriyah Kingdom: THE OPENING TOUR (HoS 2026-12-18, HOS-1218-3: "a quick demo ... get the kid excited where you can go.
    Where's the steps? Where's he going with all of it?").
-   About 25 seconds over the painted map of the whole kingdom (kk-kingdom-map, in six sharp pieces kk-kingdom-map-t1..t6):
+   About 25 seconds over the painted map of the whole kingdom (order KRIAH-GATE-1, cut from its original into six sharp pieces, the TILES below):
    the gate where his road starts, then the 10 lands in order up to the Chumash Hall, each light coming on as the camera reaches it,
    a light at "You are here", what he wins on the way (each castle, and a new rank at the lands that give one), and the General:
    "This is your kingdom. Let's go!" Then one gold button: his first step.
@@ -86,7 +86,8 @@ async function play(o){
   const show = (t, w, src) => { name.textContent = t; win.textContent = w || ''; if(src){ pic.src = A(src); pic.hidden = false; } else pic.hidden = true; };
   const end = how => { if(over) return; over = true; timers.forEach(clearTimeout); removeEventListener('resize', onSize); removeEventListener('keydown', key);
     document.body.classList.remove('kkhold'); if(root.KKSay) KKSay.stop(); el.classList.add('out'); setTimeout(() => el.remove(), still() ? 0 : 450);
-    if(o.onEnd) o.onEnd(how); if(how === 'go' && o.onGo) o.onGo(); };
+    if(o.onEnd) o.onEnd(how); if(how === 'go' && o.onGo) o.onGo();
+    else { const w = document.querySelector('.kkguide .kkscroll p'); if(w && w.textContent.trim()) setTimeout(() => say(w.textContent.trim()), 500); } };   // skipped: the courtyard's General says his line (the tour spoke over it)
   const key = e => { if(e.key === 'Escape') end('skip'); };
   addEventListener('keydown', key);
   el.querySelector('[data-t=skip]').onclick = () => { snd('tap'); end('skip'); };
