@@ -246,3 +246,10 @@ HoS: "Ask everyone to add Zoom and tricks and any other shticks ... to make the 
 - Shticks: streak names at 3, 6, 10, 15 in a row ("3 in a row!", "On fire!", "Unstoppable!", "Master builder!"), the foreman waves at Big lift, workers already cheer each stone.
 - Checked: 9 quick rights in a row at 1366 and 390 (scratch zoom.js): tricks change every time, Big lift on the 4th and 8th, streak names at 3 and 6, no errors; YARD_ONLY=taps:A2,Q8 and play:A2,M1 ok.
 Next: re-score ingredients 5 and 7 (ask GDIR), then graphics (3, waits on order GAME-E5-4), then the other GREAT-GAMES ingredients to 4.
+
+## YARD-CS3-FIX3 (review points of CS3-FIX2, CS8, CS9; 2026-12-18)
+- RULES 15 for the slip levels ('big': N1, M1-M7, X2, X3, Z1, G1): a wrong answer below 10,000 now loads his number in the wagon (extras tumble off, ghosts where pieces are missing); a bigger one stays crossed out in red on the wagon's own sign (world.js board 'wrong', missFx().signs). play() checks every 'big' miss shows something in the world.
+- Q7-Q9 cards write 4-digit numbers with a comma (1,238 × 7), like the miss lines.
+- X3 brackets-then-minus kind: the last step too ('Brackets first: 48÷6 = 8. 8−3 = 5.'); G1 LCM '12: the first number 4 and 6 both reach.'; M7 words 'Groups of three: 4·006·000·000. 4,006,000,000.'; U1 'One layer has 12 cubes' kind: '12 cubes × 2 layers = 24.' (only numbers on the screen).
+- Checked: screen check 7,690 / 0 bad; play:N1,M7,X3,G1,U1,Q8,M1,Z1 ok; looked at the N1 miss at 1366 and 390.
+- Open (CS9 note 2, a bigger change): U1 builds rods and ones; filling the crate layer by layer would make the skill the action.
