@@ -1,7 +1,7 @@
 # Lane 3 HANDOFF: My Learning and the Morning Door
 
 - **Branch:** `claude/wonderful-gauss-wdxtyo` (made from `claude/royal-road`; claim branch `claude/royal-claim-lane3`).
-- **Look page:** not yet (comes with the first build).
+- **Look page (before and after, Chromebook and phone, private until shared):** https://claude.ai/artifact/KgUMDhcrci1FCWWEVAkPgm
 - **Waits on:** nothing for the 2.0 screens. The real data waits on the 1.0 change `ycMyDay` (plan: `patch-1.0-core-addon.md`, its own 1.0 pull request); until then 2.0 reads `sgMyDesk` + `tdlToday`.
 
 ## Done
@@ -19,7 +19,8 @@
 1. Merge into `claude/royal-road`: MERGED 2026-12-18 (whole morning re-filmed on the combined branch, no page errors).
 2. DONE 2026-12-18: Give Work asks "Does he have to do it?" for each piece (Core: he has to do it / Add-on: he can do it; core by default for Reading, Writing, Math) and sends `need` on `libApply`, one call per kind (the 1.0 server ignores it until the 1.0 change). Looked at it as 7777 at both sizes; no page errors.
 3. Lane 5: hook `RoyalSound` into `openGarden` (a piece done, all core done) and `morningDoor`.
-4. A look page for Lane 3 (before and after, both sizes).
+4. DONE: the look page (link at the top).
+5. When the 1.0 change `ycMyDay` is live: nothing to change in 2.0 (`loadDay` asks it first). Then re-film with a real test boy.
 
 ## A boy's "work for today": what it is made of and where each part comes from (1.0 server, read 2026-12-18)
 | Part | 1.0 source | Core or add-on | Can a boy read it now? |
