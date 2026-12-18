@@ -43,7 +43,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ## Questions waiting (keep working; never decide them yourself)
 - Rebbe: the letter order; the bare ך at a word's end; Mah Tovu's dagesh; a made-up word starting with a soft ב כ פ ת; early beats
   ending in a sounded Alef (בָּאָ); Tuf/Suf or Tov/Sov; a Tzeirei as the look-alike in lessons 38 and 41; `kriah-site/ITEMS-SPELLED.md`;
-  הָיְתָה, לָיְלָה; the stand-in Siddur Palace and Chumash Hall rooms.
+  הָיְתָה, לָיְלָה; new real words גָּנָב "a thief", נָדָב "Nadav" (lesson 19, Nun) and צָב "a turtle" (lesson 27, Tzadik); the stand-in Siddur Palace and Chumash Hall rooms.
 - HoS: who records the 167 voice lines (sent, Gmail thread 1a2867e43a77d840); may the moon shield be a choice; a lawyer reading the
   sign-up agreement; please play the pre-live link (`docs/kriah/PRELIVE-TEST.md`).
 
@@ -98,9 +98,10 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### CHECK (docs/kriah/CHECK.md, tests/check-reader2.js)
 - Next: read each new piece on `claude/kriyah-system` the day it lands (git log), letter by letter; weekly fresh read of ITEMS-SPELLED.md. 06:34: 7 new rooms + 11 ring icons looked at, no writing.
 
-### CHUMASH
-- Next: Bereishis 1:14-19 only from a printed text, every mark certain. Waits on: a printed chumash page.
-
+### CHUMASH (session_01GJ5Wb7, 12-18 15:00; all CLEAR seats taken: fallback 2)
+- Done: 1:1-10,13 match a 2nd text (Leningrad Codex, morphhb) exactly; 1:11-12, 1:14-19 from it: PASUK, PESUKIM, lists ch:4-6 in CHUMASH_NEXT (checked, off the road); rebbe notes in ITEMS-SPELLED.
+- Waits: checkup at its 80-card cap; 3 lessons = 83 (every-other probe breaks exact placement). Then add the SEQ lines (course.js land 9 note).
+- HOS QUESTION: the Chumash Hall can grow to day four (Bereishis 1:19); a strong reader's first checkup gets 3 cards longer (83, cap 80). Allow 85?
 ### LIB (library.js)
 - Shelf in course order, numbered 1, 2, 3 (SPINE 12-18, c2c3b36; `courseOrder` in library.js). Next: pictures beside the early books' words when KRIAH-WORDS-1 comes.
 
@@ -147,3 +148,19 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - LINE-EDIT done 06:31: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
 - LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.
 - REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of 9a75076 (LINE-EDIT 1): right, no Hebrew or teaching changed; of 8eefdf3 (LISTENER): right, no name or path leaves, metadata stripped.
+### CLEAR-4, THE FIRST WEEK (session_01T4M7XpALF4RFgd8eCsqptm, 12-18 from 14:22 UTC)
+- Played: Moshe, 12 days (lessons 1-11 + the Fortress gate) at 390 and 1366 (play-week, OUT=); days 1-3 with full motion (3D) both sizes.
+- Done (quest.js, site.css, app.js `opens`): the stretch now comes right before "Show me" (its own diamond; never between two parts of the
+  teaching), with Yanky doing the move (kk-yanky-salute/-jump, kk2-yanky-cheer; no emoji); the check keeps its "Show me you have it!" line;
+  the end card's next step stands in its own band ("Now the Garden is open! Next time: Meet Veis"); every diamond gold at the end (W11);
+  the General says what the card shows (no "A new jewel" with 3 or 0); the first-try chest answers a tap. VOICE: 3 new lines les-jewels, les-done, les-chest.
+- FOR CLEAR-1 / CLEAR-2 (courtyard): after today's lesson (`K.S.pathDay===today()`) the end card says "Now the Garden is open!", but the
+  courtyard's one gold thing is still the next lesson's door ("Meet Veis") and the guide only says "Great work today". Make the Garden the
+  gold thing then (and the guide say "The Garden is open. Come play!"); the lesson door quiet with "Next time". At 390 the "Grown-up: read it
+  to him" tip covers Readers / the top bar (day 3).
+- Next: score my screens in LESSONS-LOOK; the Warm-up Garden after a lesson at both sizes; days 4-12 with motion. Waits on: nothing.
+### CLEAR-CURRIC (session_01GJ5Wb9GDwgN81ChVTZZDy1, 12-18 from 14:30 UTC): all 6 CLEAR seats were taken; prompt step 2, curriculum
+- Found: every real word that fits an Alef-Beis lesson is already used; lessons with none had no real word in reach. Added 3 where one fits:
+  Nun (גָּנָב, נָדָב), Tzadik (צָב), each replacing a made-up word (counts same). check-items, check-reader2 pass; ITEMS-SPELLED rebuilt.
+- CHECK.md #15 closed (the quiet-letter beat in Fix it now is live). Still no real word in reach: Hei, Tes, Kaf, Chaf, Samech, Pei, Fei,
+  Tzadik sofit, Kubutz (kubutz words need a dagesh or Sheva). Next: other CLEAR seats' open items as they post them.

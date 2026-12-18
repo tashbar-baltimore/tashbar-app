@@ -133,8 +133,8 @@ Walked: lessons 1-10 (every screen kind, 1366x768 and 390x844), the courtyard an
 
 | # | Where | What is off (yardstick point) | Fix | State |
 |---|---|---|---|---|
-| A1 | Royal stretch card, every lesson | A flat phone emoji (🙌 🥁 🧍 🦘) in the painted room (5) | Yanky, painted, doing the move (kk-yanky-salute, kk2-yanky-cheer, kk-yanky-step-3, kk-yanky-jump); quest.js stretch() | DONE (code) |
-| A2 | Stretch "March in place" | Yanky shown walking away from us; "Touch your toes" shows him jumping (4: the picture does not show the move) | Order KRIAH-MOVES-1: Yanky marching in place, touching his toes, reaching up | ORDERED |
+| A1 | Royal stretch card, every lesson | A flat phone emoji (🙌 🥁 🧍 🦘) in the painted room (5) | Yanky, painted, doing the move; quest.js stretch() | DONE by CLEAR-4 (same fix, same hour; theirs kept) |
+| A2 | Stretch "Touch your toes, then reach the sky" | Shows Yanky cheering in the air, not touching his toes (4) | Order KRIAH-MOVES-1: Yanky touching his toes, Yanky reaching up; then March can come back with its own picture | ORDERED |
 | A3 | Warm-up Garden, both sizes | The game signs are flat 2.0 icons (ycw-ic-games, -blocks, -detective, ycb-ic-worksheet, -music, -trophy) floating over the garden path; the magnifier covers the path (4, 5) | Order KRIAH-MOVES-1 part 2: painted garden game stands in the kingdom style; until then the icons stay (they work) | ORDERED |
 | A4 | Warm-up Garden, centre | A locked "Which picture? Not yet" plaque in the middle of the path on day 1 (3) | Garden opens on the first game he can play (code, Garden owner: PRACTICE / ROOMS-WORLD) | FOR PRACTICE |
 | A5 | Fix-it card, every lesson | Pale blue card while every other card is warm cream (5) | Leave: the colour marks "fix it" on purpose (HOS-1218 look); listed only | KEEP |
@@ -143,4 +143,4 @@ Walked: lessons 1-10 (every screen kind, 1366x768 and 390x844), the courtyard an
 | A8 | Courtyard, 1366 | Four sticker cards (Garden, Library, Treasury, My palace) on the scene, three locked (3, 4) | CLEAR-1 | CLEAR-1 |
 | A9 | Courtyard, 390 | A jewellery stand, a tree and books float on a band under the fountain; "Garden, after your lesson" locked plaque and two arrows (3, 4) | CLEAR-2 | CLEAR-2 |
 
-Yardstick, screens CLEAR-5 touched (stretch card): 1 pass, 2 pass (no gold), 3 pass (a tap goes on), 4 pass at 1366 and 390 for 2 of 4 moves (A2 waits on the order), 5 pass (one painted style), 6 pass, 7 n/a (not a learning card).
+Yardstick, the stretch card (looked at 1366 and 390): 1 pass, 2 pass (no gold), 3 pass (a tap goes on), 4 pass for 2 of 3 moves (A2 waits on the order), 5 pass (one painted style), 6 pass, 7 n/a (not a learning card).
