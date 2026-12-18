@@ -150,7 +150,7 @@ function fit(c){ const F = c.closest('.kkfront.inroom'); if(!F || !c.isConnected
   { const r = c.getBoundingClientRect(); document.querySelectorAll('.kkroompic .kkrl').forEach(l => { const b = l.getBoundingClientRect(), ix = b.width*.2;
     if(b.width && b.right - ix > r.left && b.left + ix < r.right) ceil = Math.max(ceil, b.bottom - b.height*.1 + 6); }); }
   const up = top - ceil - 6, low = Math.max(top, Math.min(innerHeight - (wide ? 170 : 280), top + innerHeight*.3)),   /* a phone keeps the General, his gold button and the strip clear */ room = h > up && low > top ? low - ceil : up;
-  const settle = () => { const v = Math.min(c.offsetHeight, room), drop = Math.max(0, Math.round(v - up)); c.style.translate = drop ? `0 ${drop}px` : ''; F.classList.toggle('lowcard', drop > 0); };
+  const settle = () => { const z = parseFloat(c.style.zoom) || 1, v = Math.min(c.offsetHeight * z, room), drop = Math.max(0, Math.round(v - up)); c.style.translate = drop ? `0 ${Math.ceil(drop / z)}px` : '';   /* offsetHeight is before the zoom and the zoom scales the translate too */ F.classList.toggle('lowcard', drop > 0); };
   if(h <= room || room <= 120) return settle();
   // first the picture gives way, then the big Hebrew down to a floor it never goes below (a siddur line or pasuk with its nekudos stays
   // readable: line 36 px, word 56 px, letter 80 px; PROOF a22fa0e): the tap circles and the small lines keep their size (REVIEW dc04216)
