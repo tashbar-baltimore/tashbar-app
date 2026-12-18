@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 8 step (RI.8.8). He judges a real argument, Akiva Feldman's editorial 'Test First: Why a Cure Must Wait for Proof' (library text C68.POL.05): the claim, whether the reasoning is sound, whether the evidence is real, relevant and enough, what is only a guess, which lines add no evidence, and a fair verdict. Then he checks claims against an article with help, and a new claim with three sources alone.",
  "meta": {
   "jobId": "T-0043",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -195,8 +195,7 @@
     "answer": "Holding the shots back was right.",
     "proof": [
      "I believe it was the most responsible choice the scientists could have made, and that the story of polio proves it.",
-     "I believe the waiting was not cruel at all.",
-     "But after reading more about what happened, I have come to the opposite view."
+     "I believe the waiting was not cruel at all."
     ],
     "pickHint": "Eli asks the question, and Akiva grants that waiting feels cruel. What does Akiva himself believe?",
     "hint": "Find where Akiva says what he himself thinks.",
@@ -214,8 +213,7 @@
      ],
      "answer": "Too little practice cost them the game.",
      "proof": [
-      "But I think we lost because we stopped practicing.",
-      "That is the real reason."
+      "But I think we lost because we stopped practicing."
      ],
      "hint": "Some say one thing. What does Mendy think?"
     }
@@ -251,7 +249,7 @@
      "choices": [
       "Reasoning with numbers, not a real case",
       "A real bakery that had a problem",
-      "A rule a rabbi gave the bakery"
+      "A count of spots the bakery found"
      ],
      "answer": "Reasoning with numbers, not a real case",
      "proof": [
@@ -331,8 +329,7 @@
     ],
     "answer": "Data from a huge number of children",
     "proof": [
-     "Scientists could point to the giant field trial, with its careful records from almost two million children.",
-     "They could show that the vaccine itself was safe and that the problem had come from one company's mistakes."
+     "Scientists could point to the giant field trial, with its careful records from almost two million children."
     ],
     "pickHint": "Afraid parents are the problem, not the evidence. What could scientists point to?",
     "hint": "Find the proof he says brought parents back. Is it a feeling or a record?",
@@ -371,9 +368,7 @@
     ],
     "answer": "He honors their reason, then turns it around.",
     "proof": [
-     "I just think that love for children is exactly the reason to test carefully, not the reason to skip it.",
-     "Their impatience came from love.",
-     "The people who wanted the vaccine sooner were not foolish."
+     "I just think that love for children is exactly the reason to test carefully, not the reason to skip it."
     ],
     "pickHint": "Does he call them foolish? Read his last sentence: what does he do with their love?",
     "hint": "Find where he turns their reason around.",
@@ -385,12 +380,11 @@
      "choices": [
       "He agrees it matters, then shows his plan solves it.",
       "He says money does not matter.",
-      "He says the worry is wrong."
+      "He agrees, so the trip should be called off."
      ],
      "answer": "He agrees it matters, then shows his plan solves it.",
      "proof": [
-      "That is exactly why we found a free museum day.",
-      "They are right to worry: money is tight for many families."
+      "That is exactly why we found a free museum day."
      ],
      "hint": "Does he say they are wrong? What does he do about it?"
     }
@@ -406,8 +400,8 @@
     "q": "Which line is only someone agreeing with Akiva?",
     "choices": [
      "Eli's reply when Akiva told him",
-     "The records from almost two million children",
-     "The April 1955 factory mistake"
+     "What Rabbi Rosen once told the class",
+     "The scientists still insisting on proof"
     ],
     "answer": "Eli's reply when Akiva told him",
     "proof": [
@@ -491,7 +485,7 @@
      "choices": [
       "Not backed: only a few ended up paralyzed.",
       "Backed: it attacked the nerves in the spine.",
-      "Backed: two brothers could catch it."
+      "Partly backed: two brothers could catch it."
      ],
      "answer": "Not backed: only a few ended up paralyzed.",
      "proof": [
@@ -513,7 +507,7 @@
       "choices": [
        "Backed: lightning hits about 100 times a second.",
        "Not backed: most who are hit survive it.",
-       "Backed: some are hurt for life."
+       "Partly backed: some are hurt for life."
       ],
       "answer": "Not backed: most who are hit survive it.",
       "proof": [
@@ -668,11 +662,11 @@
    {
     "q": "Is the champion's habit good proof?",
     "choices": [
-     "No: one winner who drinks it does not show it helped.",
+     "No: one winner does not show the drink helped.",
      "Yes: he won, so it works.",
-     "Yes: he has it daily, so it must help."
+     "No: the ad does not say how fast he ran."
     ],
-    "answer": "No: one winner who drinks it does not show it helped.",
+    "answer": "No: one winner does not show the drink helped.",
     "proof": [
      "Star runner Avi Klein drinks ZoomUp every day, and he won the city race."
     ],
@@ -848,7 +842,8 @@
    "Off-text twin choices replaced; the cut words 'and the virus spread to some of their families' restored; the hook no longer states Eli's view as fact; hints teach the move instead of giving the opening words; Watch me is an electric bill, to match the heater picture.",
    "After the re-check: the verdict uses backed / partly backed / not backed; 'I think that is right.' left out of the agreeing proof; the 1916 claim says 'most people polio struck were young children'.",
    "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes).",
-   "v2 checker fixes: twins for the 3 claim checks (lightning, tornado, 1972 flood); factory-mistake why cut to 30 words; right answers no longer the longest; two right choices no longer copy the proof."
+   "v2 checker fixes: twins for the 3 claim checks (lightning, tornado, 1972 flood); factory-mistake why cut to 30 words; right answers no longer the longest; two right choices no longer copy the proof.",
+   "fresh-review must-fixes applied: claim keys drop 'the opposite view' and 'That is the real reason.'; trust evidence keyed only to the field-trial records; 'only agreeing' choices are Rabbi Rosen's words and the scientists' proof from the same page; 'always' claims use three different verdicts (Backed / Not backed / Partly backed); next-day champion ask has two 'No:' choices; also the text-free bakery choice, half-proofs in the 'honors, then turns' asks, and the free-museum twin's odd-one-out label."
   ]
  }
 }

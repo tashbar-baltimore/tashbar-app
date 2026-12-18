@@ -5957,7 +5957,7 @@
   "kind": "Story Case",
   "title": "One Event, Many Accounts: three accounts of the Great Fire",
   "from1": "READ.COMP.L06.14 “One Event, Many Accounts”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "",
@@ -5971,7 +5971,8 @@
    "He judges which account to trust for which fact: for how much burned, the report, not the fireman.",
    "Twins: after a shown answer he gets a short new text with the same move. A because screen: he builds why the fireman tells about hoses, with the fireman's exact words.",
    "The new case is 1.0's own check passage (a memory and a history), shortened. The last case is three new accounts of a hachnasas Sefer Torah, no hints, scored on the first try; tomorrow's case is three accounts of a bus that broke down.",
-   "v2: checker fixes: twins for the 3 new-case questions; hook line shortened; lengths balanced (right answer no longer the longest so often)."
+   "v2: checker fixes: twins for the 3 new-case questions; hook line shortened; lengths balanced (right answer no longer the longest so often).",
+   "v3: fresh-review must-fixes applied: every 'which account to trust' choice names a different source (Mendel's line added to the trust page; 'Both: ...' in the twins and the case); big-snow twin answer said as a fact; Mendel's wrong choice is now a guess the text rules out; also the 'nobody had electricity' overstatement, two case pick hints that ruled out choices, the check's two 'Zeidy ...' choices, and the next-day ask that let him match 'every'."
   ],
   "kept": [
    "The same skill and path place (READ.COMP.L06.14, after Two Sources, before Why Accounts Differ).",
@@ -6082,7 +6083,7 @@
   "kind": "Story Case",
   "title": "Claim Spotter: Keep The Beacon on Paper",
   "from1": "READ.COMP.L07.04 “Claim Spotter”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "",
@@ -6094,7 +6095,8 @@
    "Wrong choices are tempting on purpose: the other side's claim, evidence that backs a different reason, a number that is not there, and 'paper costs less' when Akiva says it costs a little more.",
    "Twins on a class-trip argument after a shown answer; a because screen where he proves the money answer is backed, with Akiva's exact words.",
    "The new case is Eli's real reply: his reason on speed, his thinner evidence on cost, and his own wish for a second price. The last case is a new letter about a yeshiva garden, alone; tomorrow's case is a student-council note about a water fountain.",
-   "v2: checker fixes: twins for the 2 new-case questions (shul clock bell, class fish tank)."
+   "v2: checker fixes: twins for the 2 new-case questions (shul clock bell, class fish tank).",
+   "v3: fresh-review must-fixes applied: review choices name three different sources; Akiva's claim is proofAll (the question + 'I say no.'); twins: a real second reason (open late on Sundays), no 'Dovi is right about one thing.' in the key, 'Rabbi Weiss said' replaces the also-right page count, a checkable $8 line replaces the same-idea choice and only 'Everyone falls asleep there.' proves it; odd-one-out labels evened ('He ...', 'By ...'); half-proofs dropped (speed, Mr. Gross asked, I called); admits-then-shows twin is proofAll; 'Zaidy' is 'Zeidy'."
   ],
   "kept": [
    "The same skill and path place (READ.COMP.L07.04 Claim Spotter).",
@@ -6205,7 +6207,7 @@
   "kind": "Story Case",
   "title": "Side by Side: two authors, one blue crab",
   "from1": "READ.COMP.L08.01 “Side by Side”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "",
@@ -6217,7 +6219,8 @@
    "Wrong choices are tempting on purpose: the article's mascot opening, true details that are not the focus, 'both warn about danger', and a waterman who wants to quit.",
    "1.0's Mistake Detective ('same topic, same message') becomes the because screen, proved with the exact words.",
    "The new case pairs the oyster article with the waterman's oyster season. The last case is a lighthouse, told by a history book and a keeper, alone; tomorrow's case is Fort McHenry, told by a history book and a soldier.",
-   "v2: checker fixes: twins for the 3 new-case questions (honeybees, earthworm, hummingbird); lengths balanced; a check decoy now matches the text."
+   "v2: checker fixes: twins for the 3 new-case questions (honeybees, earthworm, hummingbird); lengths balanced; a check decoy now matches the text.",
+   "v3: fresh-review must-fixes applied: squirrel key only 'Few know it plants thousands of trees.'; snow twin has two 'One ...; one ...' choices; waterman limits keyed only to the limits sentence; lake twin and race twin wrong choices are reversed or real mistakes from the text; 'plain shell' and 'plain worm' are proofAll (a dull line + the 'Yet' line); also the farmer twin's weak choices, the molting fact out of the ending key, the text-free check choice, the check's 'near Annapolis' proof, and a bay-morning picture on the endings page."
   ],
   "kept": [
    "The same skill and path place (READ.COMP.L08.01).",
@@ -6329,7 +6332,7 @@
   "kind": "Story Case",
   "title": "Check a Claim: Test First",
   "from1": "READ.COMP.L09.19 “Check a Claim”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "",
@@ -6341,7 +6344,8 @@
    "Wrong choices are tempting on purpose: the question instead of the claim, an overstated 'it proves exactly', 'nothing to do with it', a friend agreeing, a big word like 'always'.",
    "The because screen is his verdict: mostly backed, with one guess, proved with the strongest line.",
    "The new case checks three claims against a polio article (one false because of 'always', one the source contradicts, one backed). The last case is a new claim with three sources, alone (numbers, the weakest evidence, another cause); tomorrow's case is a sports-drink claim.",
-   "v2: checker fixes: twins for the 3 claim checks (lightning, tornado, 1972 flood); a long why line cut; lengths balanced."
+   "v2: checker fixes: twins for the 3 claim checks (lightning, tornado, 1972 flood); a long why line cut; lengths balanced.",
+   "v3: fresh-review must-fixes applied: claim keys drop 'the opposite view' and 'That is the real reason.'; trust evidence keyed only to the field-trial records; 'only agreeing' choices are Rabbi Rosen's words and the scientists' proof from the same page; 'always' claims use three different verdicts (Backed / Not backed / Partly backed); next-day champion ask has two 'No:' choices; also the text-free bakery choice, half-proofs in the 'honors, then turns' asks, and the free-museum twin's odd-one-out label."
   ],
   "kept": [
    "The same skill and path place (READ.COMP.L09.19).",
