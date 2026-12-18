@@ -1,0 +1,16 @@
+{
+ "batch": "MARKET-1-FIX3",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of Market Street, not session_018i8rBvUyK3ggNF77eCW9yY",
+ "date": "2026-12-18",
+ "kind": "GDIR re-score (3 movement)",
+ "on": "reviews/market-1-fix2-3l4.json",
+ "how": "node v2/tests/market.js (a copy that also takes pictures at errands 5-8): 0 FAILS. Looked at the wagon at 1366 late in the clock and coin runs: six coloured parcels (ribbons) stacked 3 to a row in the cart, Eli riding, lamps lit behind it; at the last errand the Shabbos clock is shown large beside the wagon with the bubble '1 more errand!'.",
+ "wrong_answers": [],
+ "scores": { "3 movement": 4 },
+ "score_notes": { "3 movement": "Up from 3 (MARKET-1-FIX, 3G). Every right answer now drops a parcel into the wagon (my note asked for exactly this), the wagon rolls, the lamps light and the clock moves: the work shows in the world. Not 5: it all happens on the strip above the painting; the shops in the painting never react." },
+ "notes": [
+  "My MARKET-1-FIX clock note is done too: the clock shows large with 'N more errands!' late in the run.",
+  "For a 5: let the shop in the painting answer a right errand once (a bell swings, the stall basket fills)."
+ ],
+ "verdict": "PASS (movement 4)"
+}
