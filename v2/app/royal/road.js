@@ -33,6 +33,11 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  function enter(){ if(B.role&&!B.long){ B.x=WING[B.role].side*WSTART; B.z=WZ; } if(B.mode!=='gate'||reduce||B.quick){ dropSparks(); codeLights(4,'done'); $s.codeDone=true; $s.coverA=0; snap=true; arrive(); return; } B.mode='enter'; B.ph='unlock'; B.ut=0; B.pt=0; B.t=0; B.speed=0; dirty(); }
  function arrive(){ setTimeout(flushLater,1500); if(B.role&&!B.long){ B.mode='wing'; B.ph='walk'; B.t=0; B.wd=0; B.speed=0; B.x=WING[B.role].side*WSTART; B.z=WZ; B.hx=WING[B.role].side; B.hz=0; B.cb=null; delete WPATH[B.role]; if(B.camIn) snap=true; B.camIn=false; dirty(); return; }
   B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
+ /* back Home from a hall (look log B6): he stands at the doors again, in front of the door he came out of, and it swings shut behind him; no walk again.
+    Grown-ups and a boy who never went through a door get arrive(), as before. */
+ function back(){ const id=B.target&&B.target.id; if(B.role||!id||(B.mode!=='gone'&&B.mode!=='run')){ arrive(); return; }
+  B.mode='ready'; B.t=0; B.ph='walk'; B.wd=0; B.speed=0; B.hx=0; B.hz=-1; B.z=REST; B.x=cam.aspect<1&&doors[id]?doors[id].x:0; B.x0=B.x; laneX=0; B.target=null; B.cb=null; B.cheer=0; flash=0;
+  Object.values(doors).forEach(o=>{ o.want=0; }); hot=id; snap=true; dirty(); }
  function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.x0=B.x; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
  let hot=null, propsOff=false;
  function focus(id){ const o=doors[id]; if(!o||B.mode!=='ready') { hot=id; return; } hot=id; idleAt=performance.now(); dirty(); }
@@ -157,7 +162,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height;
    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${o.id==='@today'?'-100%':'-50%'})`; el.style.visibility=hide?'hidden':''; el.style.opacity=B.mode==='arrive'?String(Math.min(1,Math.max(0,(B.t-1)/.8))):String(Math.max(0,1-o.open*3)); el.classList.toggle('sw-on',o.id===hot); }); }
  if(opts.start==='wait') wait(); else arrive();
- return { layout, focus, step, cam, arrive, wait, enter, runTo, wing:(r,auto,long)=>{ B.role=WING[r]?r:null; B.auto=B.role&&auto||null; B.long=!!(B.role&&long); delete WPATH.staff; delete WPATH.parent; }, enterWing:cb=>{ if(!B.role){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='wingin'; B.ph='go'; B.t=0; B.cb=cb; B.camIn=true; dirty(); }, plate:setPlate, code:codeIn, quick:on=>{ B.quick=!!on; },   /* staff get in fast (HoS 2026-12-18: "they just want to get their work done as fast as possible"): no unlock show, no walk */
+ return { layout, focus, step, cam, arrive, back, wait, enter, runTo, wing:(r,auto,long)=>{ B.role=WING[r]?r:null; B.auto=B.role&&auto||null; B.long=!!(B.role&&long); delete WPATH.staff; delete WPATH.parent; }, enterWing:cb=>{ if(!B.role){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='wingin'; B.ph='go'; B.t=0; B.cb=cb; B.camIn=true; dirty(); }, plate:setPlate, code:codeIn, quick:on=>{ B.quick=!!on; },   /* staff get in fast (HoS 2026-12-18: "they just want to get their work done as fast as possible"): no unlock show, no walk */
   press, get mode(){ return B.mode; },
   start(){ if(running) return; running=true; $s.dirtyN=3; last=0; if(!raf) raf=requestAnimationFrame(frame); },
   stop(){ running=false; if(raf){ cancelAnimationFrame(raf); raf=0; } },

@@ -185,7 +185,9 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
   - **Done, staff get in fast:** a staff code opens Headquarters with one short fade (0.8–1.0 s here); behind it the road jumps to their door, so back Home they stand at Headquarters' ENTER door. Parents keep their walk; boys keep the full walk.
   - **Done, speed meter:** add `&fps=1` to the address (`/?demo=1&fps=1`, or on the real site `/?fps=1`). A small meter in the top-left corner shows frames a second, the time to draw one frame and the slowest frame in the last second. On a school Chromebook: sign in, stand at the doors 10 seconds, read the numbers; 50+ fps and a slowest frame under 40 ms is smooth.
   - **Safety facts (no change, HoS 2026-12-18: no lockout for now):** the 1.0 server (`src/Kiosk.js` `msSignInCode`) takes a 4–8 digit code with no name, has no limit on wrong tries ("no lockout", HoS 2026-11-08) and no rate limit in `functions/index.js` (up to 50 server copies). Boys' codes are stored salted and hashed; a sign-in gives a token that lasts 6 hours. A 4-digit code is one of 10,000.
-  - **Next:** the first screen under 2 MB (measure again after the split); then the combined look page when the other lanes merge.
+  - **Done, back from a hall (look log B6):** Home puts him at the doors again, in front of the door he came out of, and it swings shut; no walk again (`road.back()`). Grown-ups still get their short walk.
+  - **Look log B4 (phone: the greeting over the TASHBAR band): left as it is for now.** Showing the band below the greeting would pull the camera back and shrink the door names, which matter more (Lane 2's 18 px rule). Lane 2 may move the band in `gate.js` if it wants it seen.
+  - **Next:** measure the first screen again after the split (Lane 6's `tools/royal-look.js`; it was 1.76 MB before; the split adds about 5 KB and the preview school no longer loads for a real boy). Then, when the other lanes have merged, the combined look page (a boy, a K boy, staff, a parent) with every HOS QUESTION.
 - Lane 2:
 - Lane 3:
 - Lane 4:
