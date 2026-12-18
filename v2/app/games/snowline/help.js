@@ -176,7 +176,7 @@
   }
   /* J4 review 4 MUST 2: How to do it opened from the question card (before he skis) never shows the answer: no step and no example names the
      right gate, and a blanked sort never prints its hidden word. Opened from the miss card (no key passed), it shows everything. */
-  function howTo(it, key) { var h = howTo0(it); if (!key) return h;
+  function howTo(it, key) { var h = howTo0(it); if (!key) return { steps: h.steps.map(function (x) { return String(x).replace(/\u{1F50A}/gu, 'the speaker'); }), example: h.example };   /* review 5 SMALL 10: no emoji printed in the steps */
     var hide = [String(key)]; if (it.kind === 'sort' && /sl-blank/.test(prompt(it).html)) hide.push(String(D(it)[1]));
     var hit = function (w, t) { return new RegExp('(^|[^a-z])' + String(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z])', 'i').test(String(t)); };
     var gs = []; (it.gates || []).forEach(function (g) { if (String(g) !== String(key)) String(g).split(/[\/,]\s*|\s+\(/).forEach(function (p) { p = p.replace(/\)$/, '').replace(/^-|-$/g, '').trim(); if (p && p !== String(key)) gs.push(p); }); });   /* 'ai/ay' names ai and ay */
@@ -213,7 +213,7 @@
       return { steps: ['Say ' + w + ' slowly.', rule(it), /sound|vowel|hear/i.test(ss0) ? 'Ski the gate with that sound.' : 'Ski the gate that fits it.'], example: wex }; }
     if (k === 'find') { var fr = pileRule(D(it)[1]) || rule(it); return { steps: ['Say each word on the gates.'].concat(/^say each/i.test(fr) ? [] : [fr]).concat(['Ski the word that ' + findTail(it) + '.']), example: wex }; }   /* J4 review 1: 'Say each word' said once */
     if (k === 'fit') return { steps: ['Read the sentence. Say blank for the gap.', 'Try each word in the gap.', 'Pick the one that makes sense.'], example: wex };
-    if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same from the vowel on: bag, wag.'], example: wex };
+    if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same from the vowel on: bag, wag.'], example: '' };   /* review 5 SMALL 6: the level's vowel example is not about rhyme */
     return { steps: [], example: '' };
   }
   var BEATS = { rabbit: 'rab-bit', banana: 'ba-na-na', pencil: 'pen-cil', computer: 'com-pu-ter', sunset: 'sun-set', caterpillar: 'cat-er-pil-lar', basketball: 'bas-ket-ball', basket: 'bas-ket', teacher: 'teach-er', tomato: 'to-ma-to', table: 'ta-ble', watermelon: 'wa-ter-mel-on', water: 'wa-ter', melon: 'mel-on', elephant: 'el-e-phant', elbow: 'el-bow', butterfly: 'but-ter-fly' };

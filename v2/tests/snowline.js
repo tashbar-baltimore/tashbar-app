@@ -115,12 +115,12 @@ module.exports = async function (browser) {
       await pg.click('.gk-skip').catch(() => {});
       await pg.waitForFunction(() => window.__snow.state().R, null, { timeout: 15000 });
       await pg.evaluate(() => window.__snow.W.speed(40));
-      let missed = 0, rightN = 0, sawWhy = false, sawRem = false, openedHow = false, sawAgain = false, keyOnPage = false, howNext = false, sawSled = false, sawTwist = '';
+      let missed = 0, moreN = 0, rightN = 0, sawWhy = false, sawRem = false, openedHow = false, sawAgain = false, keyOnPage = false, howNext = false, sawSled = false, sawTwist = '';
       for (let g = 0; g < gates; g++) {
         await pg.waitForFunction(() => { const s = window.__snow.state(); return !s.R || (s.armed && window.__snow.W.gatesUp()); }, null, { timeout: 60000 });
         if (await pg.evaluate(() => { const s = window.__snow.state(); return !!(s.R && s.R.stretch && !s.R.stretch.done && window.__snow.W.stats().sled); })) sawSled = true;
         sawTwist = sawTwist || await pg.evaluate(() => { const R = window.__snow.state().R; return R && R.twist ? R.twist.kind : ''; });
-        const s = await pg.evaluate(() => { const s = window.__snow.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test(document.querySelector('.sl-qt small') ? document.querySelector('.sl-qt small').textContent : '') }; });
+        const s = await pg.evaluate(() => { const s = window.__snow.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test(document.querySelector('.sl-qt small') ? document.querySelector('.sl-qt small').textContent : ''), more: /One more like it/.test(document.querySelector('.sl-qt small') ? document.querySelector('.sl-qt small').textContent : '') }; });
         if (!s.R) break;
         if (g === 0) {   /* GDIR change 9: the slope plays the recorded loop (GKIT.music), and every sound the game names is in the build */
           const mu = await pg.evaluate(() => window.GKIT && window.GKIT.state.music);
@@ -146,7 +146,7 @@ module.exports = async function (browser) {
         if (s.again) sawAgain = true;
         keyOnPage = keyOnPage || await pg.evaluate(() => JSON.stringify(window.__snow.state().cur).indexOf('right') >= 0);
         const words = await pg.evaluate(() => window.__snow.W.stats().gates), right = B.judge(s.cur.lv, s.cur.i, '').right;
-        let lane = words.indexOf(right); const m = !s.again && miss.indexOf(g) >= 0; if (m) { lane = (lane + 1) % words.length; missed++; } else rightN++;
+        let lane = words.indexOf(right); const m = !s.again && !s.more && miss.indexOf(g) >= 0; if (s.more) moreN++;   /* review 5: a new gate with the same rule is a real gate: it pays */ if (m) { lane = (lane + 1) % words.length; missed++; } else rightN++;
         const seq0 = await pg.evaluate(() => window.__snow.state().seq);
         if (wait && g === 0) {   /* he does not choose for 40 s: the skier waits in front of the gates, they never go away */
           await pg.waitForTimeout(40000);
@@ -190,7 +190,7 @@ module.exports = async function (browser) {
         else out.oks.push('Snowline ' + tag + ': the sled races beside him in the final stretch');
         if (miss.length && !sawAgain) out.fails.push('Snowline ' + tag + ': a missed gate never came back');
         const st = await pg.evaluate(() => window.__snow.state().stage);
-        if (st.firstTry !== 20 - missed) out.fails.push('Snowline ' + tag + ': paid ' + st.firstTry + ' first-try gates, want ' + (20 - missed));
+        if (st.firstTry !== 20 - missed + moreN) out.fails.push('Snowline ' + tag + ': paid ' + st.firstTry + ' first-try gates, want ' + (20 - missed + moreN));
       }
       if (errs.length) out.fails.push('Snowline ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
       else out.oks.push('Snowline ' + tag + ': played ' + (rightN + missed) + ' gates (' + missed + ' missed on purpose), no errors');

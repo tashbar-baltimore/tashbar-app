@@ -227,18 +227,18 @@ function next() {
   $('#why').hidden = true; W.pause(false);   /* the card that paused the slope (How to do it) is gone: never leave him frozen with no button (G6 found it) */
   lastMiss = null;   /* SNOW-GDIR-1 review: How to do it at the next gate explains that gate, never the one he missed before */
   { const nw = W.clock(); if (R.pt && R.pt.ok != null) (R.pt.ok ? (R.tc = R.tc || []) : (R.tm = R.tm || [])).push(nw - R.pt.w); R.pt = { w: nw, ok: null }; }   /* J4: his own time per gate (world clock), to pace the sled */
-  let it = null, again = false;
+  let it = null, again = false, more = false;
   const due = R.again.findIndex(a => a.at <= R.k);
-  if (due >= 0 && R.asked >= 1 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { it = R.again.splice(due, 1)[0].it; again = true; }   /* never the gate he just had, twice in a row */
+  if (due >= 0 && R.asked >= 1 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { const a = R.again.splice(due, 1)[0]; it = a.it; again = !a.more; more = !!a.more; }   /* never the gate he just had, twice in a row */
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
-  else if (R.again.length) { it = R.again.shift().it; again = true; }
+  else if (R.again.length) { const a = R.again.shift(); it = a.it; again = !a.more; more = !!a.more; }   /* review 5 SMALL 7: a NEW gate with the same rule is a real gate: it counts and pays */
   else return afterBanner(finish);   /* the end card waits until a banner ('20 in a row! +$1.00') has gone, so it never covers the summary (review 3) */
   if (!again && !R.race && !R.stretch && R.q.length >= STRETCH * 2 && R.k === R.q.length - STRETCH + 1) stretchStart();
   if (!again && R.twist && R.twist.left-- <= 0) twistEnd();
   if (!again && !R.race && !R.twist && R.q.length >= 15 && R.k === 9) twistStart();   /* the 5th gate from the end */
   it.again = again; cur = it; armed = false; seq++; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
   const p = HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
-  card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
+  card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : more ? 'One more like it' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
     '<button class="sl-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5a3d0a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5a3d0a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="sl-how" id="how">How to do it</button></div>');
   $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
@@ -359,7 +359,7 @@ function passed(ok) {
     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) SFX.bells();   /* the sled's bells close in after a miss in the final stretch */
     if (!it.again) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
       const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i)), others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
-      R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) });
+      R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j), more: true });
     }
     const qc = $('#card'); if (qc) qc.style.visibility = 'hidden';   /* J4 review 1: the question card never peeks out under the miss card */
     const h = HP.howTo(it), w = $('#why'); w.hidden = false; w.className = 'sl-why miss';
