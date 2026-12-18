@@ -21,3 +21,8 @@ Next (exact): B4 for frac3e (what a fraction means) and frac3b (equal fractions:
 B3E Name the part: a long honey cake; he sets how many equal pieces with − and + (the bottom number), then lifts the parts the order means (the top) and sends the box. B3B The same amount: the sold tray shows its part (shaded); his tray is cut in more (or fewer) pieces; he lifts until it covers the same. Level order in the bank follows the lessons: B1, B2, B3E, B3, B3B.
 Checks: `node v2/tests/bakery.js` 0 fails (5 levels, 50 orders; every level played at 1366 with misses and at 390). Looked at both new screens at 1366 and 390.
 Next (exact): frac3c (wholes: 8/4 = 2, trays of challah) and frac3d (compare: same top or same bottom), then dec3 (the till). Then ZOOM and TRICKS (`docs/v2-all/ZOOM-AND-TRICKS.md`).
+
+## 06:36 UTC: Level 3 B3C (frac3c, MATH.FRAC.L04.04) and B3D (frac3d, MATH.FRAC.L04.05) built
+B3C Whole trays: the order is n/d; trays of challah are each cut in d; he taps whole trays and sends the order (8/4 = 2 trays). B3D Which is more?: two kugel pans the same size, each with its share shaded and named; he hands over the bigger (same top or same bottom, never equal).
+Checks: `node v2/tests/bakery.js` 0 fails (7 levels, 70 orders, every level played at 1366 with misses and at 390). Looked at both at 1366 and 390.
+Next (exact): dec3 (tenths and hundredths, money with a point: the till), then Level 4 dec5/adec5 (the flour scale), Level 6 fdp7/pct7/ratio7. Then ZOOM and TRICKS. Fix whatever GAME7-1 review (1L3) sends back first.

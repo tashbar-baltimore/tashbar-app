@@ -28,7 +28,7 @@ var CH = [
   'In the morning they learned that every silo in town had the same plight. The mice were eating all the wheat.',
   'Rabbi Pinchas ben Yair was visiting the town. He summoned all the mice. He listened to them. Then he turned to the people.',
   '“The mice say your wheat is not me\'usar,” he said. “You did not take maaser.” The people promised to take maaser. The mice never came back.',
-  'In another town, the wells dried up. Rabbi Pinchas asked, “Are you careful with maaser?” They were not. They promised to mend their ways. The wells filled up again.'
+  'In another town, the wells dried up. Rabbi Pinchas asked, “Are you careful with maaser?” They were not. They promised to keep maaser. The wells filled up again.'
 ];
 GRU({
   id: 'rd-r4-1', code: 'RDG.L04.01', game: { game: 'word-tower', skill: 'RDG.L04.01' }, shufPicks: true,
@@ -113,10 +113,10 @@ GRU({
     P(WF, '<b>Rosh Chodesh is next ___.</b>', ['week', 'weak', 'woke'], 0, 'Seven days: <b>week</b>.'),
     W(RT, CH[5] + ' What did Rabbi Pinchas do?', ['Naftali', 'He called the mice. It says: He summoned all the mice.'], ['Yehuda', 'He set a trap. Mice go in traps.'], 0, 'Naftali points to the words: <b>He summoned all the mice.</b>', { c: ['Avrumi', 'He ran away. Mice are scary.'] }),
     P('How do you prove an answer?', '', ['Point to the sentence that shows it.', 'Say it in a loud voice so all can hear.', 'Pick the one you like.'], 0, '<b>Point to the sentence that shows it.</b>'),
-    T('The mice never came back.', ['never'], 'Did they leave for good? Tap the proof.', '<b>never</b> came back: they left for good.'),
+    T('The mice never came back.', ['never'], 'Did they leave for good? Tap the word.', '<b>never</b> came back: they left for good.'),
     P('Why did the wells dry up?', CH[7], ['They were not careful with maaser.', 'It did not rain all winter long.', 'Mice drank the water.'], 0, 'They were not careful with <b>maaser</b>.'),
     P(WF, '<b>The sick man felt ___.</b>', ['weak', 'week', 'wick'], 0, 'Not strong: <b>weak</b>.'),
-    P('Which sentence proves Rabbi Pinchas was right?', CH[7], ['The wells filled up again.', 'In another town, the wells dried up.', 'They promised to mend their ways.'], 0, 'They kept maaser, and <b>the wells filled up again</b>.'),
+    P('Which sentence proves Rabbi Pinchas was right?', CH[7], ['The wells filled up again.', 'In another town, the wells dried up.', 'They promised to keep maaser.'], 0, 'They kept maaser, and <b>the wells filled up again</b>.'),
     B('Shimon felt weak.', 'Fix it. Build it.', 'Not strong: <b>weak</b>.', ['week'], { show: fixit('Shimon felt week.') }),
     P('What did the people promise?', CH[6], ['to take maaser', 'to catch the mice', 'to give him wheat'], 0, 'It says: <b>The people promised to take maaser.</b>'),
     P('Where did the men wait?', CH[2], ['in the cold, dark silo', 'in their warm beds at home', 'by the well'], 0, 'It says: <b>in the cold, dark silo</b>.')

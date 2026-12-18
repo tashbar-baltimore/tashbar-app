@@ -77,7 +77,7 @@ GRU({
     P(MS, CH[6], ['Give back what you find.', 'Always walk home very fast.', 'Wallets are brown.'], 0, 'Moshe learns it: <b>give back what you find</b>.')
   ],
   L3: [
-    So('How did he say it?', ['loudly', 'softly', 'sadly'], [['shouted', 0], ['yelled', 0], ['whispered', 1], ['murmured', 1], ['sobbed', 2], ['wept', 2]], 'Loudly: <b>shouted, yelled</b>. Softly: <b>whispered, murmured</b>. Sadly: <b>sobbed, wept</b>.'),
+    So('How did he say it?', ['loudly', 'softly', 'as a question'], [['shouted', 0], ['yelled', 0], ['whispered', 1], ['said quietly', 1], ['asked', 2], ['wanted to know', 2]], 'Loudly: <b>shouted, yelled</b>. Softly: <b>whispered, said quietly</b>. A question: <b>asked, wanted to know</b>.'),
     P(WF, '<b>“Shh!” he ___. “The baby is sleeping.”</b>', ['whispered', 'shouted', 'cheered'], 0, 'A sleeping baby: <b>whispered</b>.'),
     P(WF, '<b>“Where is my hat?” Eli ___.</b>', ['asked', 'answered', 'explained'], 0, 'A question mark: <b>asked</b>.'),
     P(WF, '<b>“Fire! Get out!” the man ___.</b>', ['shouted', 'whispered', 'asked'], 0, 'Fire! Get out!: <b>shouted</b>.'),
@@ -92,7 +92,7 @@ GRU({
       P('Which reason backs it up?', '', ['“The money is for my rent.”', '“Look! A brown wallet!”', 'The boys walk home from the park.'], 0, 'Mr. Levy needed it: <b>The money is for my rent.</b>', { to: 'Reason: Mr. Levy needed it for his rent.' }),
       P('Who learned it at the end?', '', ['Moshe', 'Mr. Levy', 'a man at the park'], 0, '<b>Moshe</b>: I will give it back too.', { to: 'At the end: Moshe learns it.' }),
       B('Return what is not yours.', 'Build the message.', 'The message: <b>Return what is not yours.</b>', ['lose']),
-      So('Sort them.', ['the message', 'a reason from the story', 'not in the story'], [['Give back what you find.', 0], ['Return what is not yours.', 0], ['The money is for his rent.', 1], ['Returning it is a mitzvah.', 1], ['Mr. Levy has a dog.', 2], ['The boys keep the money.', 2]], 'The message, backed up <b>with reasons from the story</b>.')
+      So('Sort them.', ['the message', 'a reason from the story', 'not in the story'], [['Give back what you find.', 0], ['Return what is not yours.', 0], ['The money is for his rent.', 1], ['Mr. Levy must be so worried.', 1], ['Mr. Levy has a dog.', 2], ['The boys keep the money.', 2]], 'The message, backed up <b>with reasons from the story</b>.')
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda has an answer. What went wrong?', wrote: 'What is the message? Yehuda says: <b>Wallets are brown.</b>',
     opts: ['That is a detail, not the lesson the story teaches.', 'Brown needs a capital.', 'Wallets needs no s.'], right: 0,

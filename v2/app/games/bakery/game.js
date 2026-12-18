@@ -93,7 +93,7 @@
     $('#tag').textContent = R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + RUN;
     cur.say = ask(d); S.speak(cur.say);
     c.querySelector('.bk-say').onclick = function () { S.speak(cur.say); };
-    ({ cut: cutOrder, box: boxOrder, big: bigOrder, share: shareOrder, line: lineOrder, tray: trayOrder, equal: equalOrder })[kind]();
+    ({ cut: cutOrder, box: boxOrder, big: bigOrder, share: shareOrder, line: lineOrder, tray: trayOrder, equal: equalOrder, wholes: wholesOrder, cmp: cmpOrder })[kind]();
     c.classList.remove('bk-in'); void c.offsetWidth; c.classList.add('bk-in');
   }
   function ask(d) { return d[d.length - 2]; }   /* every order: [kind, ..., ask, why] */
@@ -247,6 +247,28 @@
     $('#send').onclick = function () { if (busy) return; busy = true; var k = count(), v = B.judge(R.lv, cur.i, k);
       if (v.ok) { snd('sfx-box-open', 0.5); return right($('#mybar'), v); }
       wrong($('#mybar'), v, k * d[1] < d[2] * d[3] ? 'Not enough! Compare the two trays.' : 'Too much! Compare the two trays.'); };
+  }
+
+  /* WHOLES: trays of challah, each cut in d; he taps whole trays to send them (tap again to keep it) */
+  function wholesOrder() {
+    var d = cur.d, w = $('#work'), T = Math.max(3, d[2] / d[1] + 1), sent = {};
+    var h = ''; for (var t = 0; t < T; t++) h += '<button class="bk-trayb" data-t="' + t + '" aria-label="Tray ' + (t + 1) + ', ' + d[1] + ' pieces">' + bar('tb' + t, d[1], 0, false) + '</button>';
+    w.innerHTML = '<div class="bk-trays">' + h + '</div><p class="bk-hint">Tap a tray to send it. Each tray is one whole.</p>' +
+      '<div class="bk-boxbar"><div class="bk-crate"><b id="inbox">0</b> trays</div><button class="bk-gold" id="send">Send the order</button></div>';
+    var n = function () { return Object.keys(sent).filter(function (k) { return sent[k]; }).length; };
+    [].forEach.call(document.querySelectorAll('.bk-trayb'), function (b) { b.onclick = function () { if (busy) return; sent[b.dataset.t] = !sent[b.dataset.t]; b.classList.toggle('up', sent[b.dataset.t]);
+      snd(sent[b.dataset.t] ? 'sfx-card-place-1' : 'sfx-drop-1', 0.4); $('#inbox').textContent = n(); }; });
+    $('#send').onclick = function () { if (busy) return; busy = true; var k = n(), v = B.judge(R.lv, cur.i, k);
+      if (v.ok) { snd('sfx-box-open', 0.5); return right($('.bk-trays'), v); }
+      wrong($('.bk-trays'), v, k * d[1] < d[2] ? 'Not enough trays! Count the pieces.' : 'Too many trays! Count the pieces.'); };
+  }
+  /* CMP: two kugel pans the same size, each with its share shaded; he hands over the bigger share */
+  function cmpOrder() {
+    var d = cur.d, w = $('#work'), two = shuf([d[1], d[2]]);
+    w.innerHTML = '<div class="bk-pans">' + two.map(function (f, j) { return '<button class="bk-pan" data-j="' + j + '" aria-label="' + f[0] + ' of ' + f[1] + ' pieces"><span class="bk-fr">' + f[0] + '/' + f[1] + '</span>' + bar('pan' + j, f[1], f[0], false) + '</button>'; }).join('') +
+      '</div><p class="bk-hint">Tap the pan with the bigger share.</p>';
+    [].forEach.call(document.querySelectorAll('.bk-pan'), function (b) { b.onclick = function () { if (busy) return; busy = true; b.classList.add('up'); var v = B.judge(R.lv, cur.i, two[+b.dataset.j]);
+      if (v.ok) right(b, v); else wrong(b, v, 'That share is smaller. Look again!'); }; });
   }
 
   /* ---------- right and wrong ---------- */

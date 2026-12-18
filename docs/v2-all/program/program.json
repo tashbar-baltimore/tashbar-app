@@ -1354,7 +1354,7 @@
       "lesson": "/g1-math/shp.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: plane shapes, sides and corners), Level 1 skill MATH.GEO.L02.01; polygons stay at Level 2 (g2-math/geo1)",
       "code": "MATH.GEO.L02.01",
-      "game": "none yet: no game practices shapes at Level 1 (waits on 2G)"
+      "game": "Market Street, The sign-maker (Level 1)"
      },
      {
       "skill": "Halves and quarters: cut a whole into equal parts",
@@ -1368,7 +1368,7 @@
       "lesson": "/g1-math/graph.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: picture and bar graphs), Level 1 skill MATH.STAT.L02.01; bar graphs and surveys stay at Level 2 (g2-math/data1)",
       "code": "MATH.STAT.L02.01",
-      "game": "none yet: no game practices graphs at Level 1 (waits on 2G)"
+      "game": "Market Street, What we sold (Level 1)"
      },
      {
       "skill": "Add and take away review (book 1.4)",
@@ -1651,14 +1651,14 @@
      {
       "skill": "Whole numbers as fractions",
       "lesson": "/g3-math/frac3c.html",
-      "game": "none yet: no game practices whole numbers as fractions (waits on a game for it)",
+      "game": "The Bakery, Level 3 Whole trays (B3C): send whole trays for an order like 8/4",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Compare fractions",
       "lesson": "/g3-math/frac3d.html",
-      "game": "none yet: no game practices comparing fractions (waits on a game for it)",
+      "game": "The Bakery, Level 3 Which is more? (B3D): hand over the bigger share of two kugel pans",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
@@ -2046,7 +2046,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.01",
       "plan": "/g4-math/efr5.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2056,7 +2056,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.03",
       "plan": "/g4-math/mix5.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2066,7 +2066,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.02",
       "plan": "/g4-math/afr5.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2215,7 +2215,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/ufr6.html",
       "code": "MATH.FRAC.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2225,7 +2225,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/mfr6.html",
       "code": "MATH.FRAC.L06.02",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2235,7 +2235,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/dfr6.html",
       "code": "MATH.FRAC.L06.03",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2245,7 +2245,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/mdec6.html",
       "code": "MATH.FRAC.L06.04",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2255,7 +2255,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/vol6.html",
       "code": "MATH.MEAS.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: U1 Cubes that fill a crate",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2265,7 +2265,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/cgrid6.html",
       "code": "MATH.GEO.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: U2 A rule makes the points",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2275,7 +2275,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/conv6.html",
       "code": "MATH.MEAS.L06.02",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: U3 Change the units",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2318,7 +2318,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L07.02",
       "plan": "/g6-math/dec7.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-B)"
      },
@@ -2490,7 +2490,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.04",
       "plan": "/g7-math/dec8.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
@@ -4999,7 +4999,7 @@
      },
      {
       "skill": "Commas: series, introductory words, clauses, direct address",
-      "lesson": "",
+      "lesson": "/grammar/g6-36.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "MECH.L06.02",
       "game": "The Case Files (level to come)"

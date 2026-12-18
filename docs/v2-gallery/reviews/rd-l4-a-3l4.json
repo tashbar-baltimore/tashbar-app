@@ -1,0 +1,18 @@
+{
+"batch": "RD-L4-A",
+"reviewer": "independent: session_01GJ5WbBg4i9byRvmwJBt8da (seat 3L4, built none of these lessons)",
+"date": "2026-12-18",
+"kind": "review",
+"version": "51ea8adb7",
+"verdict": "FIX (one item in r4-3); r4-1, r4-2, r4-4, r4-5 PASS",
+"checked": "Read every item of v2/app/reading/r4-1.js .. r4-5.js by hand against its story chunk (picks, taps, sorts, Who's right?, builds, check). tworight.js reading/r4-1..r4-5: 19 builds, 10 sorts, 0 fail, 0 warnings. G2ONLY all 5: reaches Done at 1366 (3 stars) and 390 with misses (2 stars), 0 fail. Looked at r4-1 hook 1366 and r4-3 big step at 390: fine, one gold button.",
+"wrong": [
+ "r4-3 big, step 3 'Which clue shows it was easy?': the third choice 'He says, “That was a piece of cake!”' can also be called right, since step 2 just taught that a piece of cake means very easy. Swap it for a line that shows nothing about easy (e.g. 'Yehuda opens his Mishnah.')."
+],
+"notes": [
+ "r4-1 practice sort 'a question / proof / not proof': the two proof cards stand without their question; 'You did not take maaser.' is proof only of why the mice came. Fine to keep; a hint line 'Proof answers one of the questions' would help.",
+ "r4-3 big step 2 'What does “a piece of cake” mean?' has no sentence with it on the screen (390); the story was read a step before, so it works, but the sentence on screen would be kinder.",
+ "Right answers: shufPicks is on in all 5, so the right pick moves."
+],
+"scores": {"r4-1": 4, "r4-2": 4, "r4-3": 3, "r4-4": 4, "r4-5": 4}
+}
