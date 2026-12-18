@@ -96,7 +96,7 @@
     if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
     if (k === 'find') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* the miss card's heading already says 'nest has s, not sh.' */
     if (k === 'fit') { var pre = d[1].split('_'), wd = pre[0] ? a : String(a).charAt(0).toUpperCase() + String(a).slice(1); return '<div>' + esc(pre[0]) + '<b>' + esc(wd) + '</b>' + esc(pre[1] || '') + '</div>'; }   /* the right word marked; a capital when it starts the sentence */
-    if (k === 'rhyme') return '<div><b>' + esc(d[1]) + '</b> and <b>' + esc(a) + '</b> end the same.</div>';
+    if (k === 'rhyme') { var m = /[aeiou][^aeiouy]+e$/.exec(a) || /[aeiou]+[^aeiouy]*$/.exec(a), r = m && d[1].slice(-m[0].length) === m[0] ? m[0] : ''; return '<div><b>' + esc(d[1]) + '</b> and <b>' + esc(a) + '</b> end the same' + (r ? ': <b>' + esc(r) + '</b>' : '') + '.</div>'; }
     return '';
   }
   function missSay(it, a) {
@@ -120,14 +120,21 @@
   }
   /* "Remember" after a miss: the real rule (review 2: "Ski the gate with that sound" is not a rule) */
   var SHORTEX = { a: 'cat', e: 'pet', i: 'sit', o: 'pot', u: 'cub' };
+  /* J4 review 3: a find names its own pile, so its help is about that pile, not the level's rule (G1U2: short a, not 'Short i, like igloo') */
+  function pileRule(p) { var m = /^short ([aeiou])$/.exec(String(p)), l = /^long ([aeiou])$/.exec(String(p)), e = /^ends like ([a-z]+)$/.exec(String(p));
+    if (m) return m[1] + ' in the middle of a short word says /' + m[1] + '/, as in ' + SHORTEX[m[1]] + '.';
+    if (l) return 'Long ' + l[1] + ' says its name.';
+    if (e) { var t = e[1].replace(/^[^aeiou]*[aeiou]+/, ''); return t ? e[1].charAt(0).toUpperCase() + e[1].slice(1) + ' ends with ' + t + '.' : ''; }
+    return ''; }
   function remember(it, a) {
+    if (it.kind === 'find' && pileRule(D(it)[1])) return pileRule(D(it)[1]);
     if (it.kind === 'find') { it = Object.assign({}, it, { kind: 'sort' }); a = D(it)[1]; }   /* find: the rule of its pile */
     var k = it.kind, m = /^short ([aeiou])$/.exec(String(a)), l = /^long ([aeiou])$/.exec(String(a));
     if (k === 'sort' && m) return m[1] + ' in the middle of a short word says /' + m[1] + '/, as in ' + SHORTEX[m[1]] + '.';
     if (k === 'sort' && l) return 'Long ' + l[1] + ' says its name.';
     var TS = WSL[it.lv] && WSL[it.lv].tapSay; if (k === 'sort' && TS && TS[a]) return TS[a];   /* Level 1 piles in the lesson's words: Sh, like fish. */
     if (k === 'fit') return 'Try each word in the gap. Pick the one that makes sense.';
-    if (k === 'rhyme') return 'Rhymes end the same: bag, wag.';
+    if (k === 'rhyme') return 'Rhymes end the same from the vowel on: bag, wag.';
     var LG = WSL[it.lv] && WSL[it.lv].long;   /* the contractions unit: its rule is only for its contractions, not for review words like peel */
     if (LG && k === 'read' && !LG[a]) return 'Say each sound. Find the letters for each sound.';
     return rule(it);
@@ -150,12 +157,13 @@
     if (k === 'split') return String(d[1]).charAt(0) === '#' ? { steps: ['Find the vowels.', 'Each beat has one vowel.', 'Clap each word. Count the claps.'], example: 'ba-na-na: 3 claps.' }
       : { steps: ['Find the vowels. Each beat has one vowel.', 'Two consonants between them? Split between the two: rab-bit.', 'Only one? Try after the vowel, so it says its name: ti-ger. Not a word? Split after the consonant: cam-el.'], example: 'rab-bit, ti-ger, cam-el.' };
     var wex = (WSL[it.lv] && WSL[it.lv].example) || '';
+    if (k === 'find' && pileRule(D(it)[1])) wex = '';   /* J4 review 3: the level's example is about another pile (G1U2: igloo) */
     if (k === 'sort') { var vg = (it.gates || []).every(function (g) { return /^(short|long) [aeiou]$/.test(g); }), ss0 = (WSL[it.lv] && WSL[it.lv].sortSay) || 'sound';
       if (vg) return { steps: ['Say ' + w + ' slowly.', 'Listen to the vowel in the middle.', 'Ski the gate with that vowel.'], example: it.gates.slice().sort().map(function (g) { var v = g.slice(-1); return /^short/.test(g) ? g + ': ' + SHORTEX[v] : g + ': says its name'; }).join('. ') + '.' };   /* J4 review 2: never one fixed vowel (cat got 'Short o') */
       return { steps: ['Say ' + w + ' slowly.', rule(it), /sound|vowel|hear/i.test(ss0) ? 'Ski the gate with that sound.' : 'Ski the gate that fits it.'], example: wex }; }
-    if (k === 'find') { var fr = rule(it); return { steps: ['Say each word on the gates.'].concat(/^say each/i.test(fr) ? [] : [fr]).concat(['Ski the word that ' + findTail(it) + '.']), example: wex }; }   /* J4 review 1: 'Say each word' said once */
+    if (k === 'find') { var fr = pileRule(D(it)[1]) || rule(it); return { steps: ['Say each word on the gates.'].concat(/^say each/i.test(fr) ? [] : [fr]).concat(['Ski the word that ' + findTail(it) + '.']), example: wex }; }   /* J4 review 1: 'Say each word' said once */
     if (k === 'fit') return { steps: ['Read the sentence. Say blank for the gap.', 'Try each word in the gap.', 'Pick the one that makes sense.'], example: wex };
-    if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same: bag, wag.'], example: wex };
+    if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same from the vowel on: bag, wag.'], example: wex };
     return { steps: [], example: '' };
   }
   var BEATS = { rabbit: 'rab-bit', banana: 'ba-na-na', pencil: 'pen-cil', computer: 'com-pu-ter', sunset: 'sun-set', caterpillar: 'cat-er-pil-lar', basketball: 'bas-ket-ball', basket: 'bas-ket', teacher: 'teach-er', tomato: 'to-ma-to', table: 'ta-ble', watermelon: 'wa-ter-mel-on', water: 'wa-ter', melon: 'mel-on', elephant: 'el-e-phant', elbow: 'el-bow', butterfly: 'but-ter-fly' };

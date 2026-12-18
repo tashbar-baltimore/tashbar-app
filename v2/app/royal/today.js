@@ -18,9 +18,19 @@ const SUBJ = {MATH:'Math', READ:'Reading', LANG:'Writing', WRIT:'Writing', SCI:'
 const CORE_BY_DEFAULT = {READ:1, LANG:1, WRIT:1, MATH:1};   /* the plan's default when a pick carries no mark */
 export const GARDEN_PIC = '/pics/kk-garden-open.webp', STOP_PIC = '/pics/ycw-k-stop.webp', GLOW_PIC = '/pics/ycw-k-board-glow.webp';
 
+/* 2.0 lessons given as work (1.0 Give Work, #1519): a pick's id is V2.<its id on lessons/LESSONS.json>. Only ids on that approved list are
+   shown (index.html hands the list in with setLessons); its subject and title come from the list. A V2 id not on it is left out. */
+const V2SUBJ = {math:'MATH', reading:'READ', english:'READ', 'word study':'READ', spelling:'READ', writing:'LANG', grammar:'LANG',
+ science:'SCI', 'social studies':'SOC', kodesh:'KODESH', kriyah:'KODESH'};
+let V2L = [];
+export function setLessons(list) { V2L = Array.isArray(list) ? list : []; }
+export const v2Lesson = id => { const m = /^V2\.(.+)$/.exec(String(id || '')); return m ? V2L.find(l => l && l.id === m[1]) || null : null; };
+const isV2 = id => /^V2\./.test(String(id || ''));
+const v2Fix = p => { if (!p || !isV2(p.id)) return p; const L = v2Lesson(p.id); if (!L) return null;
+ return {...p, subj: V2SUBJ[String(L.subject || '').toLowerCase()] || String(L.subject || '').toUpperCase(), name: L.title, L}; };
 const subjOf = p => { const s = String(p.subj || p.k || String(p.id || '').split('.')[0] || '').toUpperCase();
  return /^K:/.test(s) ? 'KODESH' : s === 'MR' ? 'REVIEW' : s; };
-const clean = (p, need) => { if (!p || !(p.id || p.name)) return null; const s = subjOf(p);
+const clean = (p, need) => { p = v2Fix(p); if (!p || !(p.id || p.name)) return null; const s = subjOf(p);
  return {id: String(p.id || p.skill || p.name), name: String(p.name || SUBJ[s] || 'Lesson').slice(0, 60), subj: s, subjName: SUBJ[s] || s,
   kind: p.kind || 'lesson', done: !!p.done, due: p.due || '', by: p.by || '', need, L: p.L || null}; };
 
@@ -39,7 +49,7 @@ export function fromDeskAndList(desk, tdl) {
  const core = [], addons = [];
  ((tdl && tdl.items) || []).forEach(it => { const g = it.game; for (let i = 0; i < (it.n || 0); i++) core.push({id: (g ? g.skill : 'TDL.' + it.k) + (it.n > 1 ? '#' + i : ''),
   name: g ? g.name : it.name, subj: it.k === 'KNOW' ? 'SCI' : it.k, kind: g ? 'game' : 'lesson', done: i < (it.c || 0)}); });
- ((desk && desk.picks) || []).forEach(p => { const s = subjOf(p), x = {id: p.id, name: p.name, subj: s, done: !!p.done, by: p.by};
+ ((desk && desk.picks) || []).forEach(p0 => { const p = v2Fix(p0); if (!p) return; const s = subjOf(p), x = {id: p.id, name: p.name, subj: s, done: !!p.done, by: p.by, L: p.L || null};
   (p.need ? p.need === 'core' : CORE_BY_DEFAULT[s]) ? core.push(x) : addons.push(x); });
  return normalizeDay({core, addons});
 }

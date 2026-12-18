@@ -1283,7 +1283,10 @@ const myLessons = () => LESSONS.filter(l => boy && (boy.grade == null || Number(
 const lessonsFor = subj => myLessons().filter(l => String(l.subject).toLowerCase() === String(subj).toLowerCase());
 function withLessons(rooms) { return rooms.map(r => { const ls = r[2] ? [] : lessonsFor(r[0]); if (!ls.length) return r;
  return [r[0], r[1], ls.map(l => [l.title, r[1], null, null, 'lesson', doneToday[l.id] ? 'Done today ✓' : (l.skill || 'Tap to open'), l]), null, null, ls.length === 1 ? '1 lesson' : ls.length + ' lessons']; }); }
-function setToday() { if (!boy || boy.cls || boy.kind === 'staff') return; const L = myLessons().find(l => !doneToday[l.id]);
+function setToday() { if (!boy || boy.cls || boy.kind === 'staff') return;
+ /* his assigned 2.0 work first (core, then add-ons; Give Work sends V2.<id>), then the first approved lesson for his grade */
+ const d = boy.day, given = d ? [...d.core, ...d.addons].find(p => !p.done && p.L && !doneToday[p.L.id] && LESSONS.some(l => l.id === p.L.id)) : null;
+ const L = given ? LESSONS.find(l => l.id === given.L.id) : myLessons().find(l => !doneToday[l.id]);
  boy.today = L ? {name: L.title, sub: L.subject + ' · ' + (L.skill || ''), L} : null;
  $('#t-name').textContent = boy.today ? boy.today.name : 'Coming to 2.0'; $('#t-sub').textContent = boy.today ? boy.today.sub : 'Your lessons move in as they are approved.'; }
 TOOLS.lesson = r => playLesson(r[6]);
@@ -1316,7 +1319,7 @@ let k1 = null, k1Wait = null;
 async function enterK1(b) {
  boy = b; document.body.classList.remove('locked'); $('#signin-ui').hidden = true; $('#home').hidden = true;
  const K = await import('./royal/k1.js'), packs = await K.k1Packs(b.grade, './', '/pics/'); if (boy !== b) return;
- if (!b.k1 && !DEMO) { try { TODAY = TODAY || await import('./royal/today.js'); b.k1 = K.k1FromDay(await TODAY.loadDay(call, b.token), packs); } catch (e) { b.k1 = null; } if (boy !== b) return; }   /* Lane 3's day feeds his path */
+ if (!b.k1 && !DEMO) { try { TODAY = TODAY || await import('./royal/today.js'); TODAY.setLessons(await loadLessons()); b.k1 = K.k1FromDay(await TODAY.loadDay(call, b.token), packs); } catch (e) { b.k1 = null; } if (boy !== b) return; }   /* Lane 3's day feeds his path */
  const stones = () => K.k1Stones((b.k1 && b.k1.assigned) || [], packs, [...((b.k1 && b.k1.done) || []), ...K.k1Passed(packs)]);
  const show = () => { k1Wait = null; if (boy !== b) return; if (road) road.stop();
   const s0 = stones();
@@ -1348,8 +1351,9 @@ $('#out').addEventListener('click', () => { $('#mstep').hidden = true; document.
 let TODAY = null;
 async function loadToday(b) {
  try { TODAY = TODAY || await import('./royal/today.js');
+  if (!DEMO) TODAY.setLessons(await loadLessons());   /* 2.0 lessons given as work arrive as V2.<id>: only approved ones show */
   const day = DEMO ? TODAY.normalizeDay(demoDay(b)) : await TODAY.loadDay(call, b.token);
-  if (boy !== b) return; b.day = day; showDoor();
+  if (boy !== b) return; b.day = day; showDoor(); setToday();
  } catch (e) { console.error('today', e); }
 }
 function showDoor() { const d = boy && boy.day, st = TODAY && d ? TODAY.doorState(d) : {start: false, glow: false};
@@ -1361,12 +1365,12 @@ function openToday(p, rooms) {
  const g = TODAY.openGarden(p, {day: boy.day, rooms,
   room: i => { g.el.hidden = true; back.hidden = false; if (ring3) ring3.goTo(i); },
   open: piece => {
-   const L = LESSONS.find(l => l.id === piece.id);
+   const L = LESSONS.find(l => l.id === piece.id || 'V2.' + l.id === piece.id);
    if (L) { const onDone = e => { const d = e.data || {}; if (d.tl2 === 'done') { window.removeEventListener('message', onDone); done(piece.id); } }; window.addEventListener('message', onDone); playLesson(L); return; }
    if (DEMO) { g.note('Preview: ' + piece.name + ' opens here.'); setTimeout(() => done(piece.id), 1400); return; }   /* the preview has no real lessons: it shows the gold mark */
    g.note(piece.name + ' is coming to 2.0');
   }});
- const done = id => { if (!boy || !boy.day) return; boy.day = TODAY.markDone(boy.day, id); self.RoyalSound?.play(boy.day.complete ? 'royal-garden-glow' : 'royal-done-mark'); g.update(boy.day); showDoor(); };
+ const done = id => { if (!boy || !boy.day) return; boy.day = TODAY.markDone(boy.day, id); self.RoyalSound?.play(boy.day.complete ? 'royal-garden-glow' : 'royal-done-mark'); g.update(boy.day); showDoor(); setToday(); };
  back.addEventListener('click', () => { g.el.hidden = false; back.hidden = true; g.focusFirst(); });
  g.focusFirst();
 }

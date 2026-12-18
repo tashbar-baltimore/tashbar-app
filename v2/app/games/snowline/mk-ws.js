@@ -10,6 +10,9 @@ const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, 'ws-bank.js');
 const CH = (n) => 'c' + Math.min(8, Math.ceil(n / 4));   /* 4 units a slope: units 1-4 slope 1 ... units 29-30 slope 8 */
 const BLOCK = {
+  /* J4 fresh review 3 (2026-12-18): a decoy also fits */
+  'WS28:fit:mid': 'The middle part of the day is noon also fits',
+  'G4U25:fit:tickle': 'Don\u2019t trouble me! also fits',
   /* J4 fresh review 1 (2026-12-18): a decoy also fits */
   'G5U13:fit:grownup': 'a lawyer can light the candles too',
   /* G1U16B two-right test (1G, 2026-12-18): a decoy gate also makes a true sentence */
@@ -191,6 +194,20 @@ function dist(a, b) {   /* edit distance, with a bonus for the same first and la
   return d[m][n] - (a[0] === b[0] ? 0.5 : 0) - (a[m - 1] === b[n - 1] ? 0.3 : 0);
 }
 function nearest(w, pool, k) { return pool.filter((x) => x !== w && !(SAME[w] || []).includes(x)).map((x) => [dist(w, x), x]).sort((p, q) => p[0] - q[0] || (p[1] < q[1] ? -1 : 1)).slice(0, k).map((p) => p[1]); }
+/* J4 review 2 SMALL (2026-12-18): in 36% of rhyme items only the right gate shared the word's last letters, so he could match letters
+   without listening. Where that happens, one wrong gate becomes a near miss from his own words: the same last letter, a different short
+   vowel (mix: fox, not six), so only the sound from the vowel on tells them apart. Short-vowel words only (no r, w, y or silent e at the end). */
+const IRREG = ['was', 'put', 'push', 'pull', 'full', 'what', 'want', 'son', 'ton', 'won', 'done', 'gone', 'one', 'some', 'come', 'have', 'give', 'live', 'love', 'move', 'lose', 'whose', 'said', 'does', 'dove', 'wash', 'watch', 'bull', 'bush', 'were', 'there', 'where'];   /* their vowels do not say the letter's usual sound */
+const RIM = (w) => { if (!/^[a-z]{3,6}$/.test(w) || /[rwy]$/.test(w) || IRREG.includes(w)) return null;
+  let m = /([aeiou])([^aeiouy]+)e$/.exec(w); if (m && !/[aeiou]{2}/.test(w)) return { v: m[1] + '_e', c: m[2] + 'e', r: m[0] };   /* take: a_e, ke */
+  m = /([aeiou]+)([^aeiouy]+)$/.exec(w); return m ? { v: m[1], c: m[2], r: m[0] } : null; };
+function nearMiss(p, right, wr, pool, fam) {
+  const P = RIM(p), E = P && P.v.length === 3, K = E ? 2 : 1; if (!P || P.v.length === 2 || wr.some((x) => x.slice(-K) === p.slice(-K))) return wr;
+  const no = [p, right].concat(wr, fam || [], ALSO_RHYME[p] || []);
+  const c = pool.filter((x) => { const X = RIM(x); return X && X.v.length === P.v.length && X.v !== P.v && x.slice(-K) === p.slice(-K) && X.r !== P.r && !no.includes(x); })
+    .sort((a, b) => dist(p, a) - dist(p, b) || (a < b ? -1 : 1));
+  return c.length ? [wr[0], c[0]] : wr;
+}
 const rows = [], SEEN = {};
 units.forEach(({ g, n, U }) => {
   const seen = SEEN[g] = SEEN[g] || [];   /* the closest words come from this unit and the earlier units of the same book */
@@ -210,7 +227,7 @@ units.forEach(({ g, n, U }) => {
     const other = words.filter((x) => x !== w && groupOf[x] !== groupOf[w]), dd = nearest(w, other.length >= 2 ? other : words, 2);
     if (dd.length === 2) items.push(['fit', s.replace('___', '_'), w].concat(dd)); });
   /* rhyme: her rhymes (a word, the rhymes, the words that do not) */
-  (U.RHY || []).forEach((r) => { const rt = clean(r[1][0]), wr = (r[2] || []).map(clean).filter(Boolean).slice(0, 2); if (!rt || !clean(r[0]) || wr.length < 2 || skip('rhyme', rt)) return; items.push(['rhyme', clean(r[0]), rt].concat(wr)); });
+  (U.RHY || []).forEach((r) => { const rt = clean(r[1][0]), wr = (r[2] || []).map(clean).filter(Boolean).slice(0, 2); if (!rt || !clean(r[0]) || wr.length < 2 || skip('rhyme', rt)) return; items.push(['rhyme', clean(r[0]), rt].concat(nearMiss(clean(r[0]), rt, wr, pool, (r[1] || []).map(clean)))); });
   const EX = g !== 2 ? {} : { 1: 'Short a: cat. Short i: sit.', 3: 'gr is an r-blend: grab. st is an s-blend: stop. fl is an l-blend: flag.' };   /* review 2: the lesson's first example did not help him sort */
   const ex = EX[n] || (U.teach && U.teach[0] ? String(U.teach[0].end).replace(/<[^>]+>/g, '') : '');
   /* a contraction's two long words, from her sentence's hint: doesn’t → does not (help shows doesn’t = does + not) */
@@ -249,7 +266,7 @@ units.forEach(({ g, n, U }) => {
       const dd = nearest(w, words.filter((x) => x !== w), 2); if (dd.length === 2) items.push(['fit', st.replace('___', '_'), w].concat(dd)); });
     words.forEach((w) => { const fam = RIME.find((r) => r.indexOf(w) > 0); if (!fam || skip('rhyme', w)) return; const tgt = fam[0];
       const wr = words.filter((x) => fam.indexOf(x) < 0 && x.slice(-2) !== w.slice(-2) && !(ALSO_RHYME[tgt] || []).includes(x)).sort((a, b) => dist(w, a) - dist(w, b)).slice(0, 2);
-      if (wr.length === 2) items.push(['rhyme', tgt, w].concat(wr)); });
+      if (wr.length === 2) items.push(['rhyme', tgt, w].concat(nearMiss(tgt, w, wr, pool, fam))); });
     const note = U.teach && U.teach[0] && U.teach[0].note ? String(U.teach[0].note).replace(/<[^>]+>/g, '') : '';
     const RULE1 = { 6: 'Two sounds side by side at the start make a blend: f and l in flag.', 7: 'Two letters, one sound: sh in ship, th in thin.',
       8: 'Two letters, one sound: ch in chin. At the end, tch says ch: match.', 9: 'A quiet e at the end makes the a say its name: cape.',
