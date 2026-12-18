@@ -73,8 +73,17 @@ module.exports = async function (browser) {
           if (!back || back[0] !== 'Day done' || !/^\/day\/\?s=/.test(back[1])) throw new Error('the lesson end shows ' + JSON.stringify(back));
           await Promise.all([pg.waitForNavigation(), pg.click('.st-dayback a')]);
           await pg.waitForFunction(() => window.__day, null, { timeout: 15000 });
-          const end = await pg.evaluate(() => ({ done: !!document.querySelector('.daydone'), tom: (document.querySelector('.tomorrow') || {}).textContent || '', gold: document.querySelectorAll('.st-go').length, ticks: document.querySelectorAll('.step .tick').length }));
-          if (!end.done || end.gold !== 0 || end.ticks !== 2) throw new Error('back on the day page: ' + JSON.stringify(end));
+          const end = await pg.evaluate(() => ({ done: !!document.querySelector('.daydone'), tom: (document.querySelector('.tomorrow') || {}).textContent || '', gold: document.querySelectorAll('.st-go').length, ticks: document.querySelectorAll('.step .tick').length, home: !!document.querySelector('a.dhome[href="/"]') }));
+          const want = half && half.ready ? 2 : 1;   /* a Coming soon game is never ticked Done (BLEND-6) */
+          if (!end.done || end.gold !== 0 || end.ticks !== want || !end.home) throw new Error('back on the day page: ' + JSON.stringify(end));
+          if (!(half && half.ready)) {   /* Learn done, the game has no level: the Play card still says Coming soon and the gold button says what it does */
+            const f = await pg.evaluate(k => { const a = JSON.parse(localStorage.getItem('tl2-day') || '{}'); if (a[k]) delete a[k].play; localStorage.setItem('tl2-day', JSON.stringify(a)); window.__day.draw();
+              const b = document.querySelector('#start'); return { btn: b && b.textContent, soon: !!document.querySelector('.step .soon'), ticks: document.querySelectorAll('.step .tick').length }; }, k);
+            if (f.btn !== 'Finish my day' || !f.soon || f.ticks !== 1) throw new Error('Coming soon day, Learn done: ' + JSON.stringify(f));
+            await pg.click('#start');
+            const g = await pg.evaluate(() => ({ done: !!document.querySelector('.daydone'), soon: !!document.querySelector('.step .soon') }));
+            if (!g.done || !g.soon) throw new Error('after Finish my day: ' + JSON.stringify(g));
+          }
           if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, `${s}-${w}-d${day}-b.png`) });
           out.oks.push(`${tag} day ${day}: ${k}: Learn → ${half ? (half.ready ? half.name + ' (one round)' : half.name + ' Coming soon') : 'no game'} → Day done; ${end.tom}`);
           /* the next day: move every saved date back one day */

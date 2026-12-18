@@ -1,0 +1,15 @@
+{"batch": "GAME7-1", "game": "The Bakery (world 1: B1 g1-math/half, B2 g2-math/frac1, B3 g3-math/frac3a)", "reviewer": "session_01GJ5WbCAfRFnz2BixMvLqgp (seat 1L3; built none of the Bakery)", "date": "2026-12-18", "kind": "review",
+ "how": "node v2/tests/bakery.js: 0 fails. Looked at every BK_SHOTS screen of B1-B3 at 1366 and 390 (title, opening, each order kind, right, miss, How to do it, payoff, end). Read bank.js: every order's right answer checked by hand (box k of n, the bigger piece = fewer parts, cut counts, babka line n/d).",
+ "answers": "No wrong answer found. Every box, big, cut, share and line order has one right answer; the why lines are true ('fewer parts means bigger parts' with both pies the same size, said on screen).",
+ "verdict": "NEEDS WORK (game scorecard below 4)",
+ "great_scores": {"1 story": 3, "2 suspense": 2, "3 movement": 2, "4 graphics": 2, "5 feel": 3, "6 miss costs": 4, "7 something new": 3, "8 progress": 3, "9 sound": 3, "10 skill is the action": 4},
+ "why_and_one_change": {
+  "2 suspense": "The big Shabbos orders change the music, but nothing builds on screen. One change: a clock on the bakery wall moves toward candle lighting as orders go out (never a timer on him), and the last order is a big one that looks different (a whole tray for the shul kiddush).",
+  "3 movement": "The play is a still cream card over a still painting; at 390 the card covers the whole bakery. One change: put the pie on the counter in the world (the card only for the order line), people take the box and walk out, steam and the oven glow move.",
+  "4 graphics": "The pie, the plates, the rolls row and the babka bar are drawn in code (RULES 17: a code-drawn prop caps this at 2). Known by the builder: waits on order bake-cake-top. One change: send the order today and swap in each picture as it comes.",
+  "5 feel": "A right answer gives a short line and a coin; no ZOOM or TRICKS yet (ZOOM-AND-TRICKS.md caps this at 3). One change: a run of right orders speeds the line of customers and the baker cheers; a trick order now and then (a customer changes his mind).",
+  "7 something new": "B3 is 8 babka-line orders in a row, the same screen 8 times. One change: mix in a box or big order on the same fractions, or a second line kind (find where 1/2 sits, then cut 3/4).",
+  "8 progress": "Order bar and sent boxes are there; no map of the road and nothing he builds up. One change: the shop window fills with what he sent this morning, kept between visits.",
+  "9 sound": "Music and kit sounds are there; I could not judge the voice lines in a headless run. One change: a voice for the order line of each customer."},
+ "notes": ["390: the miss card sits over the order line, so 'Cut it in thirds' is only seen again in How to do it; keep the order line visible under the miss card.",
+  "B1 'The shul wants the whole pie. Box both halves.' tells him the number in the words; fine as the first order, but not as a later one."]}

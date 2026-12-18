@@ -796,23 +796,302 @@
     ],
     "6": [
      {
-      "skill": "Greek and Latin roots, prefixes and suffixes (to write)",
+      "skill": "Greek roots tele, phon, graph, scope",
+      "lesson": "/g6-words/ws1.html",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U01",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Greek roots bio, geo, logy, meter",
+      "lesson": "/g6-words/ws2.html",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U02",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Latin roots dict, scrib and script",
+      "lesson": "/g6-words/ws3.html",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U03",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Latin roots rupt, struct and mot",
+      "lesson": "/g6-words/ws4.html",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U04",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Latin roots vis, vid and aud",
+      "lesson": "/g6-words/ws5.html",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U05",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Latin roots ject, duct and duce",
+      "lesson": "/g6-words/ws6.html",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U06",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Latin roots vert, vers and pend",
+      "lesson": "/g6-words/ws7.html",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U07",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Prefixes in, im, il, ir: not",
+      "lesson": "/g6-words/ws8.html",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U08",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Prefixes anti, inter, super, semi",
+      "lesson": "/g6-words/ws9.html",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U09",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Prefixes con, com, col, cor: with",
+      "lesson": "/g6-words/ws10.html",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U10",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Suffixes ous, ious, eous",
       "lesson": "",
-      "source": "to build in her style"
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U11",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Suffixes ant and ent",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U12",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Suffixes ive and ative",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U13",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Suffixes ment and ity",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U14",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Adding a suffix: drop the e or keep it",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U15",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Adding a suffix: double the last letter or not",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G6.U16",
+      "game": "Snowline"
      }
     ],
     "7": [
      {
-      "skill": "Roots, word families, commonly confused words (to write)",
+      "skill": "Latin roots spir, flect and fract",
       "lesson": "",
-      "source": "to build in her style"
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U01",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Latin roots ced, cede, ceed and cess",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U02",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Latin roots voc, voke, cap and cept",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U03",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Greek roots chron, auto, micro, photo",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U04",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Greek roots therm, hydr, path",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U05",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Word families: a silent letter you can hear (sign, signal)",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U06",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Word families: the vowel changes (compete, competition)",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U07",
+      "game": "Snowline"
+     },
+     {
+      "skill": "The quiet vowel: find it in a word from the same family",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U08",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Often mixed up: affect, effect, accept, except",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U09",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Often mixed up: than, then, lose, loose, quiet, quite",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U10",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Often mixed up: advice, advise, breath, breathe",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U11",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Endings tion, sion and cian",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U12",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Prefix ad becomes ac, af, al, an, ap, at",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U13",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Number roots mono, poly, multi, kilo, milli",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G7.U14",
+      "game": "Snowline"
      }
     ],
     "8": [
      {
-      "skill": "Roots, academic words, spelling rules review (to write)",
+      "skill": "Latin roots ten, tain and ver",
       "lesson": "",
-      "source": "to build in her style"
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U01",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Latin roots grad, gress, sequ and secu",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U02",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Greek roots phys, astr, cycl",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U03",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Words in directions: analyze, evaluate, evidence, summarize",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U04",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Words in directions: compare, contrast, cause, consequence",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U05",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Words from French: que, ette, ch says sh",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U06",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Words from Greek: ph, ch says k, y says i",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U07",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Silent letters in word families (column, columnist)",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U08",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Endings ary, ery, ory",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U09",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Families with ant, ance, ent, ence",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U10",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Words people often misspell",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U11",
+      "game": "Snowline"
+     },
+     {
+      "skill": "Review: the spelling rules for suffixes",
+      "lesson": "",
+      "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
+      "code": "WS.G8.U12",
+      "game": "Snowline"
      }
     ]
    }
@@ -898,14 +1177,14 @@
       "lesson": "/g0-math/long.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.MEAS.L01.01",
-      "game": "none yet: no game practices longer and shorter (waits on a game for it)"
+      "game": "Market Street, The ribbon shop (Level K)"
      },
      {
       "skill": "Where is it? above, below, beside, between",
       "lesson": "/g0-math/where.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.GEO.L01.02",
-      "game": "none yet: no game practices above, below, beside and between (waits on a game for it)"
+      "game": "Market Street, The fruit shelf (Level K)"
      },
      {
       "skill": "Count each one once: in a line, a circle, all over",
@@ -998,7 +1277,7 @@
       "lesson": "/g1-math/clock.html",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.MEAS.L02.02",
-      "game": "none yet: no game practices telling time (waits on 2G)"
+      "game": "Market Street, The tower clock (Level 1)"
      },
      {
       "skill": "Make a ten to add (8 + 5 = 10 + 3)",
@@ -1061,35 +1340,35 @@
       "lesson": "/g1-math/coins.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: coins), Level 1 skill MATH.MEAS.L02.03; 1 dollar and change stay at Level 2 (g2-math/money1)",
       "code": "MATH.MEAS.L02.03",
-      "game": "none yet: no game practices coins at Level 1 (waits on 2G)"
+      "game": "Market Street, The fruit stall (Level 1)"
      },
      {
       "skill": "Measure length with cubes (end to end, no gaps); compare lengths",
       "lesson": "/g1-math/meas.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: measure length), Level 1 skill MATH.MEAS.L02.01; inches and feet stay at Level 2 (g2-math/len1)",
       "code": "MATH.MEAS.L02.01",
-      "game": "none yet: no game practices measuring at Level 1 (waits on 2G)"
+      "game": "Market Street, The ribbon counter (Level 1)"
      },
      {
       "skill": "Shape rules: name a shape by its sides and corners (triangle, square, rectangle, pentagon, hexagon)",
       "lesson": "/g1-math/shp.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: plane shapes, sides and corners), Level 1 skill MATH.GEO.L02.01; polygons stay at Level 2 (g2-math/geo1)",
       "code": "MATH.GEO.L02.01",
-      "game": "none yet: no game practices shapes at Level 1 (waits on 2G)"
+      "game": "Market Street, The sign-maker (Level 1)"
      },
      {
       "skill": "Halves and quarters: cut a whole into equal parts",
       "lesson": "/g1-math/half.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: parts of a whole), Level 1 skill MATH.GEO.L02.02; thirds and fractions stay at Level 2 (g2-math/frac1)",
       "code": "MATH.GEO.L02.02",
-      "game": "none yet: no game practices halves and quarters at Level 1 (waits on 2G)"
+      "game": "The Bakery, Level 1 Halves and quarters (B1): cut pies fair, box halves and quarters"
      },
      {
       "skill": "Picture graphs: read and make one, most, fewest, how many more",
       "lesson": "/g1-math/graph.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: picture and bar graphs), Level 1 skill MATH.STAT.L02.01; bar graphs and surveys stay at Level 2 (g2-math/data1)",
       "code": "MATH.STAT.L02.01",
-      "game": "none yet: no game practices graphs at Level 1 (waits on 2G)"
+      "game": "Market Street, What we sold (Level 1)"
      },
      {
       "skill": "Add and take away review (book 1.4)",
@@ -1140,7 +1419,7 @@
      {
       "skill": "Fair shares · halves, thirds, fourths",
       "lesson": "/g2-math/frac1.html",
-      "game": "none yet: no game practices halves, thirds and fourths (waits on a game for it)",
+      "game": "The Bakery, Level 2 Fair shares (B2): cut thirds and fourths, share rolls fairly",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
@@ -1358,35 +1637,35 @@
      {
       "skill": "Fractions on a number line",
       "lesson": "/g3-math/frac3a.html",
-      "game": "none yet: no game practices fractions on a number line (waits on a game for it)",
+      "game": "The Bakery, Level 3 The babka line (B3): cut the babka at a fraction on the line from 0 to 1",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Equal fractions",
       "lesson": "/g3-math/frac3b.html",
-      "game": "none yet: no game practices equal fractions (waits on a game for it)",
+      "game": "The Bakery, Level 3 The same amount (B3B): box the same amount from a tray cut in more pieces",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Whole numbers as fractions",
       "lesson": "/g3-math/frac3c.html",
-      "game": "none yet: no game practices whole numbers as fractions (waits on a game for it)",
+      "game": "The Bakery, Level 3 Whole trays (B3C): send whole trays for an order like 8/4",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Compare fractions",
       "lesson": "/g3-math/frac3d.html",
-      "game": "none yet: no game practices comparing fractions (waits on a game for it)",
+      "game": "The Bakery, Level 3 Which is more? (B3D): hand over the bigger share of two kugel pans",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "What a fraction means",
       "lesson": "/g3-math/frac3e.html",
-      "game": "none yet: no game practices what a fraction means (waits on a game for it)",
+      "game": "The Bakery, Level 3 Name the part (B3E): cut the honey cake in equal pieces, box the part",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
@@ -1576,7 +1855,7 @@
       "plan": "/g4-math/pv5a.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md); place value to millions",
       "code": "MATH.PV.L05.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: M1 Big numbers: write it in digits",
       "family": "2. Place value and facts",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -1586,7 +1865,7 @@
       "plan": "/g4-math/pv5b.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md); place value to millions",
       "code": "MATH.PV.L05.03",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: M2 Each place is 10 times the next",
       "family": "2. Place value and facts",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -1596,7 +1875,7 @@
       "plan": "/g4-math/pv5c.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.PV.L05.04",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: M3 Line up four big loads",
       "family": "2. Place value and facts",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -1606,7 +1885,7 @@
       "plan": "/g4-math/pv5d.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.PV.L05.02",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: M4 Round big numbers",
       "family": "2. Place value and facts",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -1616,7 +1895,7 @@
       "plan": "/g4-math/add5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.03",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: M5 Add in columns past 9,999",
       "family": "2. Place value and facts",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -1626,7 +1905,7 @@
       "plan": "/g4-math/sub5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.06",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: M6 Take away in columns past 9,999",
       "family": "2. Place value and facts",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -1737,7 +2016,7 @@
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.02",
       "note": "taught in Grade 5 (div6a, div6b), after long division by 1 digit is solid",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: V6 Long division by a 2-digit number",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -1767,7 +2046,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.01",
       "plan": "/g4-math/efr5.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -1777,7 +2056,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.03",
       "plan": "/g4-math/mix5.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -1787,7 +2066,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.02",
       "plan": "/g4-math/afr5.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -1865,7 +2144,7 @@
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.PV.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: M7 To the billions, and powers of ten",
       "plan": "/g5-math/pv6a.html",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -1875,7 +2154,7 @@
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: N1 Multiply in two rows",
       "plan": "/g5-math/mul6.html",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -1885,7 +2164,7 @@
       "plan": "/g5-math/div6a.html",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "code": "MATH.OPS.L06.06",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: V5 Divide by a 2-digit number",
       "family": "2. Place value and facts",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -1905,7 +2184,7 @@
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.05",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: X3 Brackets, then × ÷, then + −",
       "plan": "/g5-math/ord6.html",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
@@ -1916,7 +2195,7 @@
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "code": "MATH.OPS.L06.07",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: X2 Words into expressions",
       "family": "2. Place value and facts"
      },
      {
@@ -1924,7 +2203,7 @@
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.08",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: Z1 Find the letter",
       "plan": "/g5-math/eq6.html",
       "lesson": "/g5-math/eq6.html",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
@@ -1936,7 +2215,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/ufr6.html",
       "code": "MATH.FRAC.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -1946,7 +2225,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/mfr6.html",
       "code": "MATH.FRAC.L06.02",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -1956,7 +2235,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/dfr6.html",
       "code": "MATH.FRAC.L06.03",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -1966,7 +2245,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/mdec6.html",
       "code": "MATH.FRAC.L06.04",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -1976,7 +2255,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/vol6.html",
       "code": "MATH.MEAS.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: U1 Cubes that fill a crate",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -1986,7 +2265,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/cgrid6.html",
       "code": "MATH.GEO.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: U2 A rule makes the points",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -1996,7 +2275,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/conv6.html",
       "code": "MATH.MEAS.L06.02",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: U3 Change the units",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2039,7 +2318,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L07.02",
       "plan": "/g6-math/dec7.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-B)"
      },
@@ -2049,7 +2328,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.NUM.L07.02",
       "plan": "/g6-math/gcf7.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: G1 GCF and LCM",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-A2)"
      },
@@ -2211,7 +2490,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.04",
       "plan": "/g7-math/dec8.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
@@ -2673,47 +2952,47 @@
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end; stories 1-2 of her Our Sages Showed the Way (DAGPtD-_Plc), retold in docs/v2-all/pieces/reading-sages.md",
       "code": "RDG.L04.01",
       "game": "The Word Tower (key words)",
-      "status": "built (waits to go to review: RD-L4-A)",
+      "status": "built (waits for review: RD-L4-A)",
       "family": "her reading ladder",
       "note": "word-study strand: homophones: week, weak"
      },
      {
       "skill": "Why did he do it? A character's reason",
-      "lesson": "",
+      "lesson": "/reading/r4-2.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L04.02",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (waits for review: RD-L4-A)",
       "family": "her reading ladder",
       "note": "word-study strand: define from context"
      },
      {
       "skill": "Explain a phrase that does not mean its plain words",
-      "lesson": "",
+      "lesson": "/reading/r4-3.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L04.03",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (waits for review: RD-L4-A)",
       "family": "her reading ladder",
       "note": "word-study strand: a figurative phrase"
      },
      {
       "skill": "Infer: what the story does not say",
-      "lesson": "",
+      "lesson": "/reading/r4-4.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L04.04",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (waits for review: RD-L4-A)",
       "family": "her reading ladder",
       "note": "word-study strand: homophones: for, four"
      },
      {
       "skill": "The message, with a reason from the story",
-      "lesson": "",
+      "lesson": "/reading/r4-5.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L04.05",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (waits for review: RD-L4-A)",
       "family": "her reading ladder",
       "note": "word-study strand: words that mean said"
      },
@@ -2723,7 +3002,8 @@
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L04.06",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "lesson": "/reading/r4-6.html",
+      "status": "built (waits for review: RD-L4-B)",
       "family": "her reading ladder",
       "note": "word-study strand: base word + ing"
      },
@@ -2733,7 +3013,8 @@
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L04.07",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "lesson": "/reading/r4-7.html",
+      "status": "built (waits for review: RD-L4-B)",
       "family": "her reading ladder",
       "note": "word-study strand: proper nouns"
      },
@@ -2743,7 +3024,8 @@
       "source": "her Summarizing in 5 steps (DAF1SSxITas), canva.md section 4 Reading routines",
       "code": "RDG.L04.08",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "lesson": "/reading/r4-8.html",
+      "status": "built (waits for review: RD-L4-B)",
       "family": "her reading ladder"
      }
     ],
@@ -3063,7 +3345,7 @@
       "lesson": "/grammar/g2-13.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.01",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G213 Commas in a list and a date"
      },
      {
       "skill": "Action verbs",
@@ -3119,35 +3401,35 @@
       "lesson": "/grammar/g2-21.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.20",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line CT2 Isn't and Don't"
      },
      {
       "skill": "Pronouns (I, you, he, it, we, they)",
       "lesson": "/grammar/g2-22.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.21",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line PN2 He, It, They"
      },
      {
       "skill": "I and me",
       "lesson": "/grammar/g2-23.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.22",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line IM2 I or Me?"
      },
      {
       "skill": "Possessive pronouns (my, his, our, their)",
       "lesson": "/grammar/g2-24.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.23",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line OW2 My, His, Our, Their"
      },
      {
       "skill": "Contractions with pronouns (I'm, he's, we're)",
       "lesson": "/grammar/g2-25.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.24",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line CP2 I'm, He's, We're"
      },
      {
       "skill": "Adjectives: what kind, how many",
@@ -3161,49 +3443,49 @@
       "lesson": "/grammar/g2-27.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.26",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line AN2 A or An?"
      },
      {
       "skill": "Adjectives that compare (-er, -est)",
       "lesson": "/grammar/g2-28.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.27",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line CM2 Taller, Tallest"
      },
      {
       "skill": "Adverbs: how, when, where",
       "lesson": "/grammar/g2-29.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.28",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line AV2 How, When, Where"
      },
      {
       "skill": "Prepositions (in, on, under)",
       "lesson": "/grammar/g2-30.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.29",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line PR2 In, On, Under"
      },
      {
       "skill": "Compound sentences with and, but",
       "lesson": "/grammar/g2-31.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.30",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line JN2 Two Become One"
      },
      {
       "skill": "Quotation marks for what someone says",
       "lesson": "/grammar/g2-32.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.02",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G232 Talking marks for what he says"
      },
      {
       "skill": "Titles of books",
       "lesson": "/grammar/g2-33.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.03",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G233 Capitals in book titles"
      }
     ],
     "3": [
@@ -3226,7 +3508,7 @@
       "lesson": "/grammar/g3-3.html",
       "source": "her Grade 3 grammar book, lesson 3",
       "code": "MECH.L03.01",
-      "game": "The Case Files (Level 3 level to come: capitals and end marks)"
+      "game": "The Case Files, level G303 Capitals and end marks"
      },
      {
       "skill": "Commands",
@@ -3247,7 +3529,7 @@
       "lesson": "/grammar/g3-6.html",
       "source": "her Grade 3 grammar book, lesson 7-8 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.02",
-      "game": "The Case Files (Level 3 line to come: commands and exclamations)"
+      "game": "The Case Files, level G306 Commands and exclamations: . or !"
      },
      {
       "skill": "Subjects",
@@ -3303,7 +3585,7 @@
       "lesson": "/grammar/g3-14.html",
       "source": "her Grade 3 grammar book, lesson 17-18 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.03",
-      "game": "The Case Files (Level 3 level to come: commas in compound sentences)"
+      "game": "The Case Files, level G314 A comma before and, but, or"
      },
      {
       "skill": "Nouns",
@@ -3324,7 +3606,7 @@
       "lesson": "/grammar/g3-17.html",
       "source": "her Grade 3 grammar book, lesson 21",
       "code": "MECH.L03.04",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G317 Capitals on names"
      },
      {
       "skill": "Singular and plural nouns",
@@ -3345,7 +3627,7 @@
       "lesson": "/grammar/g3-20.html",
       "source": "her Grade 3 grammar book, lesson 24",
       "code": "MECH.L03.05",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G320 The right end mark for each kind"
      },
      {
       "skill": "Irregular plurals and collective nouns",
@@ -3359,21 +3641,21 @@
       "lesson": "/grammar/g3-22.html",
       "source": "her Grade 3 grammar book, lesson 27",
       "code": "GRAM.L03.17",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line PL3 Leaves and Shelves"
      },
      {
       "skill": "Special nouns",
       "lesson": "/grammar/g3-23.html",
       "source": "her Grade 3 grammar book, lesson 28",
       "code": "GRAM.L03.18",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line SN3 Sheep and Scissors"
      },
      {
       "skill": "Commas",
       "lesson": "/grammar/g3-24.html",
       "source": "her Grade 3 grammar book, lesson 29",
       "code": "MECH.L03.06",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G324 Commas: city and state, letters"
      },
      {
       "skill": "Combining sentences",
@@ -3387,28 +3669,28 @@
       "lesson": "/grammar/g3-26.html",
       "source": "her Grade 3 grammar book, lesson 31",
       "code": "GRAM.L03.20",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line PS3 Zeidy's Barn"
      },
      {
       "skill": "Plural possessive nouns",
       "lesson": "/grammar/g3-27.html",
       "source": "her Grade 3 grammar book, lesson 32",
       "code": "GRAM.L03.21",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line PP3 The Boys' Ball"
      },
      {
       "skill": "Apostrophes in possessive nouns",
       "lesson": "/grammar/g3-28.html",
       "source": "her Grade 3 grammar book, lesson 33-34 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.07",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G328 Whose is it? The apostrophe"
      },
      {
       "skill": "Verbs",
       "lesson": "/grammar/g3-29.html",
       "source": "her Grade 3 grammar book, lesson 35",
       "code": "GRAM.L03.22",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line VB3 Find the Verb"
      },
      {
       "skill": "Action verbs",
@@ -3422,7 +3704,7 @@
       "lesson": "/grammar/g3-31.html",
       "source": "her Grade 3 grammar book, lesson 37",
       "code": "MECH.L03.08",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G331 Talking marks and times"
      },
      {
       "skill": "Present-tense verbs",
@@ -3443,14 +3725,14 @@
       "lesson": "/grammar/g3-34.html",
       "source": "her Grade 3 grammar book, lesson 40-41 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.26",
-      "game": "The Switch Yard, line T3 Walked, Walk, Will Walk (from 1.0)"
+      "game": "The Switch Yard, line ED3 Yesterday's Train"
      },
      {
       "skill": "Abbreviations and name titles",
       "lesson": "/grammar/g3-35.html",
       "source": "her Grade 3 grammar book, lesson 42",
       "code": "MECH.L03.09",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G335 Short forms: Mr., St., Jan."
      },
      {
       "skill": "Future-tense verbs",
@@ -3471,7 +3753,7 @@
       "lesson": "/grammar/g3-38.html",
       "source": "her Grade 3 grammar book, lesson 45",
       "code": "MECH.L03.10",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G338 Book titles: the last word too"
      },
      {
       "skill": "Combining sentences with verbs",
@@ -3489,70 +3771,70 @@
      },
      {
       "skill": "End marks and complete sentences",
-      "lesson": "",
+      "lesson": "/grammar/g3-41.html",
       "source": "her Grade 3 grammar book, lesson 51",
       "code": "MECH.L03.11",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Contractions with not",
-      "lesson": "",
+      "lesson": "/grammar/g3-42.html",
       "source": "her Grade 3 grammar book, lesson 52-53 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.31",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Using apostrophes",
-      "lesson": "",
+      "lesson": "/grammar/g3-43.html",
       "source": "her Grade 3 grammar book, lesson 54",
       "code": "MECH.L03.12",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Main and helping verbs",
-      "lesson": "",
+      "lesson": "/grammar/g3-44.html",
       "source": "her Grade 3 grammar book, lesson 55-56 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.32",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas and quotation marks in dialogue",
-      "lesson": "",
+      "lesson": "/grammar/g3-45.html",
       "source": "her Grade 3 grammar book, lesson 57",
       "code": "MECH.L03.13",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Complex sentences",
-      "lesson": "",
+      "lesson": "/grammar/g3-46.html",
       "source": "her Grade 3 grammar book, lesson 58",
       "code": "GRAM.L03.33",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subordinating conjunctions (because, when, if)",
-      "lesson": "",
+      "lesson": "/grammar/g3-47.html",
       "source": "her Grade 3 grammar book, lesson 59",
       "code": "GRAM.L03.34",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas in complex sentences",
-      "lesson": "",
+      "lesson": "/grammar/g3-48.html",
       "source": "her Grade 3 grammar book, lesson 60",
       "code": "MECH.L03.14",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Irregular verbs",
-      "lesson": "",
+      "lesson": "/grammar/g3-49.html",
       "source": "her Grade 3 grammar book, lesson 61",
       "code": "GRAM.L03.35",
-      "game": "The Switch Yard, line T4 Sang, Brought, Thought 1 (from 1.0)"
+      "game": "The Switch Yard, line IR3 Went, Saw, Ate"
      },
      {
       "skill": "Forms of have and do",
-      "lesson": "",
+      "lesson": "/grammar/g3-50.html",
       "source": "her Grade 3 grammar book, lesson 62-63 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.36",
       "game": "The Switch Yard (level to come)"
@@ -3646,7 +3928,7 @@
       "lesson": "/grammar/g3-63.html",
       "source": "her Grade 3 grammar book, lesson 82-83 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.15",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G363 Commas: lists of actions and dates"
      },
      {
       "skill": "Adjectives that compare",
@@ -3788,7 +4070,7 @@
       "lesson": "/grammar/g4-11.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.01",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G411 Plural or owner?"
      },
      {
       "skill": "Action verbs",
@@ -3956,35 +4238,35 @@
       "lesson": "/grammar/g4-36.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.02",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G436 Commas: yes, names, lists"
      },
      {
       "skill": "Quotation marks and dialogue",
       "lesson": "/grammar/g4-37.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.03",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G437 Talking marks: said before or after"
      },
      {
       "skill": "Titles",
       "lesson": "/grammar/g4-38.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.04",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G438 Capitals in titles"
      },
      {
       "skill": "Abbreviations",
       "lesson": "/grammar/g4-39.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.05",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G439 Short forms: Dr., Ave., Feb."
      },
      {
       "skill": "Letters: greeting, closing, commas",
       "lesson": "/grammar/g4-40.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.06",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G440 Letters: date, greeting, closing"
      },
      {
       "skill": "Commonly confused words (to, too, two)",
@@ -4028,7 +4310,7 @@
       "lesson": "/grammar/g5-5.html",
       "source": "her Grade 5 grammar book, lesson 6",
       "code": "MECH.L05.01",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G505 Commas: names in the middle, isn’t it?"
      },
      {
       "skill": "Compound sentences and conjunctions",
@@ -4049,7 +4331,7 @@
       "lesson": "/grammar/g5-8.html",
       "source": "her Grade 5 grammar book, lesson 9-10 (book lessons joined: the review lesson goes to the game)",
       "code": "MECH.L05.02",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G508 Commas in compound sentences"
      },
      {
       "skill": "Sentence combining",
@@ -4091,14 +4373,14 @@
       "lesson": "/grammar/g5-14.html",
       "source": "her Grade 5 grammar book, lesson 17",
       "code": "MECH.L05.03",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G514 Capitals in names of two words"
      },
      {
       "skill": "Singular and plural nouns",
       "lesson": "/grammar/g5-15.html",
       "source": "her Grade 5 grammar book, lesson 18-19 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.12",
-      "game": "The Switch Yard, line P1 One or Many (from 1.0)"
+      "game": "The Switch Yard, line PL5 Plurals at Sea"
      },
      {
       "skill": "More plurals and collective nouns",
@@ -4716,39 +4998,39 @@
       "lesson": "/grammar/g6-35.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "MECH.L06.01",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G635 Capitals: titles, months, seasons"
      },
      {
       "skill": "Commas: series, introductory words, clauses, direct address",
-      "lesson": "",
+      "lesson": "/grammar/g6-36.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "MECH.L06.02",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Semicolons and colons",
-      "lesson": "",
+      "lesson": "/grammar/g6-37.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "MECH.L06.03",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Quotation marks and italics",
-      "lesson": "",
+      "lesson": "/grammar/g6-38.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "MECH.L06.04",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Apostrophes, hyphens, dashes and parentheses",
-      "lesson": "",
+      "lesson": "/grammar/g6-39.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "MECH.L06.05",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Usage: commonly confused words (accept, except; affect, effect; than, then)",
-      "lesson": "",
+      "lesson": "/grammar/g6-40.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.35",
       "game": "The Switch Yard (level to come)"

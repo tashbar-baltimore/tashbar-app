@@ -1,0 +1,13 @@
+{
+"id": "SW-9",
+"batch": "SW-9 (The Switch Yard batch 6: AN2 g2-27, CM2 g2-28, AV2 g2-29, PR2 g2-30, JN2 g2-31; 20 cars each)",
+"reviewer": "independent (built none of the Switch Yard): session_01GJ5WbCAfRFnz2BixMvLqgp, seat 1L3",
+"date": "2026-12-18",
+"kind": "game step",
+"version": "856df72e2",
+"verdict": "Pass",
+"scores": { "look": 4, "correctness": 5, "excitement": 4, "fun": 4, "feel": 4 },
+"wrong": [],
+"checked": "Two-right test by hand on all 100 cars in bank.js (each wrong lever put in the gap or on the track): AN2 the next word decides every car, the adjective cars (a small ant, an old hat) pin it by the adjective, no silent-h or 'u as you' trap; CM2 every car says than (-er) or of all / of the three (-est), the wrong lever is the other ending; AV2 only the lesson's adverbs, each pins one of how/when/where (tonight When, slowly How, outside Where); PR2 every car has a pinning note, so on/under/by/behind cannot both fit; JN2 three tracks, each car is clearly two joined, one sentence, or needs and/or/but. 2-lever lines (AN2, CM2, PR2) play as cuts of 4 that count only when all are right (NEVER BEND 12, decided in SW-GDIR-5). switch-yard.js SW_ONLY=390:AN2,CM2,AV2,PR2,JN2: 6 ok 0 fails (bank 63 lines, 1,456 cars right; AV2 and JN2 3 levers, AN2, CM2, PR2 2 levers, 4 cars with a miss each). My own look on a fresh build: AV2 and PR2 at 1366, AN2 at 390, a car and a tap, 0 page or console errors; the AN2 miss note names the right word and why ('The next word is small. It starts with s: a small ant.').",
+"notes": []
+}

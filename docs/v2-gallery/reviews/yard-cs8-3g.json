@@ -1,0 +1,47 @@
+{
+ "batch": "YARD-CS8",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of the Yard",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read the five makers and Y.answer (bank.js X2, X3, Z1, M7, G1) and worked every kind by hand (X3's six kinds: all 36 items whole numbers, left to right where it should be); dumped every item's screen text, spoken line, key and miss line from help.js (show, missSay) and read them; yard-screen-check.js 0 bad; YARD_ONLY=play:X2,X3,Z1,M7,G1 (390, a miss each, MISTAKES 107): 5 ok, 0 FAIL; looked at the X3, M7 and G1 miss cards at 390.",
+ "levels": {
+  "X2": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "'twice the sum of 6 and 4' 20; '5 less than the product of 9 and 8' 67; order 2 '3 × (329 + 58)' 1,161 from order 1 (387), '(329 + 58) + 3' 390. Only one reading of each phrase."
+  },
+  "X3": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "18 + 2 × 45 = 108; 36 ÷ 6 × 3 = 18 left to right; 3 × [10 + (8 − 2)] = 48; (40 + 8) ÷ 6 − 3 = 5; 50 − 12 ÷ 4 × 3 = 41; 6 × 4 − 3 × 5 = 9. Standard order only (RULES 18)."
+  },
+  "Z1": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "n − 248 = 365: 613; 248 + n = 613: 365; 6 × n = 84: 14; n ÷ 6 = 14: 84."
+  },
+  "M7": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "52 × 10³ = 52,000; 7,000 ÷ 10³ = 7; 'four billion, six million' 4,006,000,000; 'three billion, forty million' 3,040,000,000. Every ÷ item ends in enough zeros, so 'zeros off' is true."
+  },
+  "G1": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "GCF 12, 18: 6; 32, 48: 16; LCM 4, 6: 12; 5, 7: 35; 3, 8: 24."
+  }
+ },
+ "scores": {
+  "look": 4,
+  "correctness": 4,
+  "excitement": 3,
+  "fun": 4,
+  "feel": 4
+ },
+ "result": "PASS: 0 wrong keys in X2, X3, Z1, M7, G1. Correctness 4, not 5, for one miss line that skips its last step (note 1).",
+ "top3_for_builder": [
+  "X3 kind 3 miss line skips the last step: '( ) first: 48 ÷ 6 = 8. 5.' Make it '( ) first: 48 ÷ 6 = 8. 8 − 3 = 5.' (help.js shortSay, the (d1 + d2) ÷ d3 − d4 kind).",
+  "G1 LCM miss line '12: the first both 4 and 6 count to.' is missing a word: '12: the first number 4 and 6 both reach.' (or 'both count to').",
+  "M7 words miss line '4 billion, 006 million, 000 thousand, 000: 4,006,000,000.' is hard to read aloud; 'Groups of three: 4 | 006 | 000 | 000.' or just 'Six million is 006: 4,006,000,000.'"
+ ]
+}

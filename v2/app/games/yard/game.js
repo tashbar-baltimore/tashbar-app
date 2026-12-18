@@ -10,7 +10,7 @@
    3 and 8 orders later). Money: the lesson stage shows the server's rates as PREVIEW only. Right or wrong: only YARDBANK.judge says. */
 import { createYard } from './world.js';
 
-const B = window.YARDBANK, H = window.YARDHELP, S = window.STAGE, esc = H.esc, dig = H.dig;
+const B = window.YARDBANK, H = window.YARDHELP, S = window.STAGE, esc = H.esc, dig = H.dig, fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const KEY = 'yard2', RUN = 20, REVIEW = 4, PASS = 17, RACE = 10, RACE_PASS = 9;
 const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', A6: 'the woodshed', A7: 'the scale house', A8: 'the rope store', A9: 'the tool rack', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
   C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash', D1: 'the market stalls', D2: 'the cobbler’s shop', D3: 'the school house', D4: 'the water tower', Q1: 'the quarry face', Q2: 'the stone scales', Q3: 'the quarry ramp' };
@@ -32,8 +32,8 @@ function ladder() { const small = P.small || B.levels.some(l => l.ch === 'c0' &&
   return B.levels.filter(l => (small || l.ch !== 'c0') && (tiny || l.ch !== 'c00')); }
 function nextLevel() { const L = ladder(); return L.find(l => !passed(l.id)) || L[L.length - 1]; }
 const allDone = () => ladder().every(l => passed(l.id));
-const QUARRY = id => /^Q[1-57-9]$/.test(id || '');   /* Q6 (two-step stories, answers below 100): no cubes */   /* The Quarry (YARD-3): numbers to 9,999, a fourth piece, the cube = 1000 */
-const SMALL = id => /^(A[235689]|K\d|Q6|X1|V4)$/.test(id || '');   /* numbers below 100: no slabs on the panel (The Little Yard, The Tiny Yard) */
+const QUARRY = id => /^(Q[1-57-9]|U3)$/.test(id || '');   /* Q6 (two-step stories, answers below 100): no cubes */   /* The Quarry (YARD-3): numbers to 9,999, a fourth piece, the cube = 1000 */
+const SMALL = id => /^(A[235689]|K\d|Q6|X1|V4|U2)$/.test(id || '');   /* numbers below 100: no slabs on the panel (The Little Yard, The Tiny Yard) */
 
 /* sounds of the yard: recorded files from art/sounds (GREAT-GAMES 9: never made in code). Named here so v2/build.js copies them:
    /sounds/game-sfx-stone-2.mp3 /sounds/game-sfx-stone-3.mp3 /sounds/sfx-thunk.mp3 /sounds/sfx-bump-1.mp3 /sounds/sfx-place-1.mp3 /sounds/sfx-drop-1.mp3
@@ -136,7 +136,7 @@ function start(id, race) {
   MUSIC.play(race ? 'game-music-boss' : 'game-music-city'); if (W) { W.day(race ? 'B' : id.charAt(0)); W.big(id === 'K5' ? 1.5 : /^K/.test(id) ? 2.4 : 0); W.quarry(QUARRY(id));   /* Level K: big pieces he can count; up to 9 beams stack lower */ W.dusk(race ? 0.35 : 0); W.glint(false); }
   R = { lv: id, race: !!race, practice: !!(id && passed(id)), glintAt: race ? -1 : 6 + Math.floor(Math.random() * 7), q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [] };
   S.mount({ grower: { label: race ? 'Gate Raising' : 'Gate stones', slots: race ? RACE : RUN }, key: 'yard' });
-  W.archMode(!!race); if (race) W.gateTo(18);   /* the Gate Raising: the piers stand; each right load sets an arch stone, the 9th the keystone */
+  W.archMode(!!race); if (race) W.gateTo(18); R.base = W.stones();   /* the Gate Raising: the piers stand; each right load sets an arch stone, the 9th the keystone */
   W.quarterTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
   ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-trade" id="trade" hidden></div><div class="yd-why" id="why" hidden></div></div>';
   hud();
@@ -162,10 +162,10 @@ function next() {
   it.rush = !again && R.k > 0 && R.k % 5 === 0 && (R.race || R.practice || it.review);   /* GREAT-GAMES 2: never a timer on a skill he is still learning: only review orders, a level he passed, the Gate Raising */ it.t0 = performance.now();
   const sh = H.show(it), op = it.op, d = it.d; if (sh.ear && S.mute) { sh.html = sh.quiet; sh.tag = 'Order'; }
   const tag = again ? 'Again: ' + (sh.tag || '') : it.review ? 'Review: ' + (sh.tag || '') : sh.tag || '';
-  $('#card').innerHTML = (it.rush ? '<div class="yd-rush"><b>Rush order!</b><span><i style="animation-duration:' + RUSH_MS + 'ms"></i></span></div>' : '') + '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', it.lv === 'K3' || it.lv === 'D5' ? '<span class="yd-slot">?</span>' : op === 'part' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' || op === 'est' || op === 'near' || op === 'sum' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
+  $('#card').innerHTML = (it.rush ? '<div class="yd-rush"><b>Rush order!</b><span><i style="animation-duration:' + RUSH_MS + 'ms"></i></span></div>' : '') + '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', it.lv === 'K3' || it.lv === 'D5' ? '<span class="yd-slot">?</span>' : op === 'part' || op === 'big' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' || op === 'est' || op === 'near' || op === 'sum' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
     '<button class="yd-hear" id="hear" aria-label="Hear it again">🔊</button><button class="yd-how" id="how">How to do it</button></div>';
   $('#card').classList.toggle('yd-muted', !!S.mute);
-  $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
+  $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => { it.helped = true; howTo(it); };   /* How to do it turns zoom off for this order */
   S.speak((it.rush ? 'Rush order! ' : '') + sh.say); W.talk(); if (it.rush) SFX.creak();
   /* the wagons for this order */
   if (op === 'build' || op === 'est' || op === 'near' || op === 'sum') W.wagonsIn([0]);   /* YARD-R: R1/R2 are a build too (he loads the rounded number), never a two-wagon tap */
@@ -176,9 +176,10 @@ function next() {
   else if (op === 'has') W.wagonsIn([d[2], d[3], d[4]], [d[2], d[3], d[4]]);
   else if (op === 'cmp') W.wagonsIn([d[0], d[1]], [d[0], d[1]]);
   else if (op === 'hop') W.wagonsIn([d[0], d[1]], [d[0], d[1]]);
-  else if (op === 'div') W.wagonsIn([d[0] < 1000 ? d[0] : 0], [d[0]]);   /* the load to share; from 1,000 only its sign (a tower of cubes would stand behind the order card) */
+  else if (op === 'div') W.wagonsIn([d[0] < 1000 ? d[0] : 0], [fmt(d[0])]);   /* the load to share; from 1,000 only its sign (a tower of cubes would stand behind the order card) */
   else if (op === 'order') { if (d.every((x, i) => !i || Number(d[i - 1]) <= Number(x))) d.push(d.shift());   /* never already in order (YARD-R15): he must see them roll into line */
-    W.wagonsIn(d.slice(), d.slice()); }
+    W.wagonsIn(d.map(x => x < 1000 ? x : 0), d.map(fmt)); }   /* big loads (M3): only their signs */
+  else if (op === 'big') W.wagonsIn([0], ['?']);   /* the wagon carries his number: '?' until he sends (YARD-CS6 note) */   /* The Big Numbers: he writes the number on the slip */
   W.shot(op === 'order' || op === 'has' ? 'wide' : 'wagon');
   if (seq % 3 === 0 && op !== 'order' && op !== 'has') W.follow();
   if (!R.race && !again && R.k === RUN - 4 && !R.last) { R.last = true; MUSIC.play('game-music-boss'); S.banner('<b>The last loads!</b> The families are coming.'); W.talk(); }   /* GREAT-GAMES 2: a rising stretch at the end of every run, never a timer */
@@ -211,6 +212,9 @@ function panel(it) {
       '<button class="yd-pile' + (i === inp.at ? ' on' : '') + '" data-i="' + i + '"><b>' + r[0] + '</b><span class="yd-pileset">' + (g[i] ? ('<i class="yd-ico yd-' + r[1] + '"></i>').repeat(g[i]) : '<em>none: type 0</em>') + '</span><span class="yd-slot" id="pile-' + i + '">?</span></button>').join('') + '</div>' +
       '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-pile').forEach(b => b.onclick = () => { if (armed) pileAt(+b.dataset.i); });
+    p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
+  } else if (op === 'big') {   /* M1-M6: one slip and the keypad, up to 7 digits; the card's slot shows it with its commas */
+    p.innerHTML = '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
   } else if (op === 'part-keypad') {
     p.innerHTML = '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
@@ -265,15 +269,15 @@ function key(k) {
     inp.parts[i] = k === '⌫' ? v.slice(0, -1) : v.length < (inp.op === 'div' ? 4 : 3) ? (v === '0' ? '' : v) + k : v;
     $('#pile-' + i).textContent = inp.parts[i] || '?'; SFX.chisel();
     const s = $('#send'); if (s) s.disabled = inp.parts.some(x => x === ''); return; }
-  if (k === '⌫') inp.v = inp.v.slice(0, -1); else if (inp.v.length < 4) inp.v += k;
-  const sl = $('#slot'); if (sl) sl.textContent = inp.v || '?'; SFX.chisel();
+  if (k === '⌫') inp.v = inp.v.slice(0, -1); else if (inp.v.length < (inp.op === 'big' ? (cur && cur.lv === 'M7' ? 10 : 7) : 4)) inp.v = (inp.v === '0' ? '' : inp.v) + k;
+  const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel();
   const s = $('#send'); if (s) s.disabled = !inp.v;
 }
 function orderTap(i) {
   if (!armed) return; const at = inp.picks.indexOf(i);
   if (at >= 0) inp.picks.splice(at); else inp.picks.push(i);
   document.querySelectorAll('.yd-tile').forEach(b => { const k = inp.picks.indexOf(+b.dataset.i); b.classList.toggle('on', k >= 0); b.dataset.n = k >= 0 ? k + 1 : ''; });
-  cur.d.forEach((n, j) => { const k = inp.picks.indexOf(j); W.relabel(j, (k >= 0 ? (k + 1) + ': ' : '') + n, k >= 0); });
+  cur.d.forEach((n, j) => { const k = inp.picks.indexOf(j); W.relabel(j, (k >= 0 ? (k + 1) + ': ' : '') + fmt(n), k >= 0); });
   $('#send').disabled = inp.picks.length !== 4;
 }
 function sendNow() {
@@ -304,22 +308,32 @@ function right(it, el) {
   const op = it.op;
   if (!it.again) { R.right++; R.answers.push(1); }
   R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
-  if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right)); if (op === 'hop') { W.setLoad(0, Number(it.d[1])); W.relabel(0, String(it.d[1])); tradeSay('That was ' + it.right + '!'); } if (op === 'cmp') tradeSay(it.d[0] + ' ' + it.right + ' ' + it.d[1], H.missSay(it, it.right), true);   /* YARD-3A: the sign of her Lesson 16, after every right tap */   /* the proof: the load of his slip */
+  if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right)); if (op === 'big') W.relabel(0, fmt(it.right), true); if (op === 'hop') { W.setLoad(0, Number(it.d[1])); W.relabel(0, String(it.d[1])); tradeSay('That was ' + it.right + '!'); } if (op === 'cmp') tradeSay(it.d[0] + ' ' + it.right + ' ' + it.d[1], H.missSay(it, it.right), true);   /* YARD-3A: the sign of her Lesson 16, after every right tap */   /* the proof: the load of his slip */
   S.right(spot(proofLane(it))); W.cheer(); if (R.streak > 1) setTimeout(() => SFX.streak(R.streak), 180); MUSIC.level(R.streak);   /* a streak chime that climbs with each one in a row (GREAT-GAMES 5) */ setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
+  const fast = !it.again && !it.helped && it.t0 && performance.now() - it.t0 < FAST_MS && !R.race;   /* ZOOM (HoS 2026-12-18): he knew it, the crane flies; no money for speed (the server pays only for right) */
+  W.zoom(!!fast); if (fast) setTimeout(() => { if (R === run) W.trick(); }, 300);
+  const nm = STREAK[R.streak]; if (nm) setTimeout(() => trickPop(nm, true), 700);
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
   const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, big = R.race || gold || nS % 4 === 0 || nS === 10;
   const lay = () => { W.lay(gold, R.race && R.right >= RACE_PASS); SFX.stone(big); if (R.race) W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
   if (!big) { setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
-      W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => setTimeout(() => { if (R === run) next(); }, 120)); }, 250); save(); return; }
+      W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => setTimeout(() => { if (R === run) next(); }, fast ? 40 : 120)); }, fast ? 120 : 250); save(); return; }
   setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; lay();
       let hold = R.race ? 1500 : 650; /* YARD-GDIR-5: hold on each new arch stone for a beat */ if (!R.race) { const n = W.stones(); W.quarterTo(Math.floor(n / 4)); if (gold || n % 4 === 0 || n === 10) hold = 2400; if (gold) S.speak('Just in time! A gold stone!'); else if (n === 10) S.speak('Halfway! Look, the new houses are going up.'); else if (n % 4 === 0) S.speak('A new house is up!'); } setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 1100); }, hold); }); }, 500);
   save();
 }
+/* ZOOM AND TRICKS (HoS 2026-12-18): a right first try within FAST_MS of the order coming up (and without How to do it) zooms the crane and earns a trick;
+   its name pops by him; a streak name at 3, 6, 10 and 15 in a row (words rotate, never "Grade"); the foreman waves at a big trick */
+const FAST_MS = 6000, STREAK = { 3: '3 in a row!', 6: 'On fire!', 10: 'Unstoppable!', 15: 'Master builder!' };
+function trickPop(name, streak) { const d = document.createElement('div'); d.className = 'yd-trick' + (streak ? ' yd-streakpop' : ''); d.textContent = name; document.body.appendChild(d); if (!streak) SFX.chisel(); setTimeout(() => d.remove(), 1100); }
 function miss(it, el) {
+  W.zoom(false);
   const op = it.op, a = it.right;
   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
-  R.streak = 0; MUSIC.level(0); S.wrong(el); W.oops(); setTimeout(hud, 160);
+  R.streak = 0; MUSIC.level(0); S.wrong(el); W.oops();
+  if (!it.again && !R.race && W.stones() > R.base) { W.unlay(); if (S.filled > 0) { S.filled--; S.fresh = false; } }   /* RULES 20 (HoS 2026-12-18): a miss costs the last stone he laid this run; the order comes back and he earns it again. Never a stone from an earlier day. The Gate Raising keeps its arch: there one miss already costs the keystone (9 of 10). */
+  setTimeout(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, taken = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(x => x.it.lv + ':' + x.it.i))); let j = it.i; for (let t = 0; t < 40 && (j === it.i || taken.has(it.lv + ':' + j)); t++) j = Math.floor(Math.random() * n);   /* never an order already in this run */   /* at most two more: the same order soon, then a new order of the same job */
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
   let loadLine = '';
@@ -328,7 +342,7 @@ function miss(it, el) {
     const mine = op === 'hop' ? (inp.made || 0) : (Number(it.sent) || 0) + (op === 'part' ? inp.known || 0 : 0), want = op === 'part' || op === 'hop' ? Number(it.d[op === 'hop' ? 1 : 0]) : Number(a), md = dig(mine), rd = dig(want);
     /* RULES 15 (HoS 2026-12-16: "the mistake somehow should be visible"): his load stays; extra pieces tumble off the wagon, missing ones glow where they belong */
     if (it.lv === 'K3' && mine < want) { md[2] = mine; md[1] = 0; rd[1] = 0; rd[2] = want; }   /* make ten (YARD-K): short of the beam is blocks missing, never "1 beam missing, 7 blocks too many" */
-    if (mine < 1000 && want < 1000) { W.setLoad(0, mine, null, undefined, it.lv === 'K3' && mine < want ? rd : want); W.shot('miss');
+    if (mine < 10000 && want < 10000) { W.setLoad(0, mine, null, undefined, it.lv === 'K3' && mine < want ? rd : want); W.shot('miss');
       md[3] = Math.floor(mine / 1000); rd[3] = Math.floor(want / 1000);   /* The Quarry: the cubes first */
       const nm = ['slab', 'beam', 'block', 'cube'], bits = [3, 0, 1, 2].filter(p => md[p] !== rd[p]).map(p => { const k = Math.abs(md[p] - rd[p]); return k + ' ' + nm[p] + (k > 1 ? 's' : '') + (md[p] > rd[p] ? ' too many' : ' missing'); });
       if (bits.length) loadLine = bits.join(', ') + '.'; loadLine = loadLine && loadLine.charAt(0).toUpperCase() + loadLine.slice(1); }
@@ -343,12 +357,12 @@ function miss(it, el) {
   const d = it.d, place = (n, a, b) => { const x = dig(a), y = dig(b); for (let p = 0; p < 3; p++) if (x[p] !== y[p]) return p; return -1; };
   if (op === 'cmp') { const p = place(0, d[0], d[1]); if (p >= 0) { W.markPlace(0, p); W.markPlace(1, p); } W.relabel(d[0] >= d[1] ? 0 : 1, String(d[0] >= d[1] ? d[0] : d[1]), true); if (it.sent !== '=') W.rock(it.sent === '>' ? 0 : 1); loadLine = d[0] + ' ' + a + ' ' + d[1] + ': ' + H.missSay(it, a); }
   if (op === 'has') { [0, 1, 2].forEach(j => W.markPlace(j, d[0])); const r = [d[2], d[3], d[4]].map(String), k = r.indexOf(String(it.sent)); if (k >= 0) W.rock(k); W.relabel(r.indexOf(String(a)), String(a), true); loadLine = H.missSay(it, a); }
-  if (op === 'order') { const ord = d.map((n, j) => j).sort((x, y) => d[x] - d[y]); W.reorder(ord); ord.forEach((j, k) => W.relabel(j, (k + 1) + ': ' + d[j], true)); W.shot('wide'); loadLine = H.missSay(it, a); }
+  if (op === 'order') { const ord = d.map((n, j) => j).sort((x, y) => d[x] - d[y]); W.reorder(ord); ord.forEach((j, k) => W.relabel(j, (k + 1) + ': ' + fmt(d[j]), true)); W.shot('wide'); loadLine = H.missSay(it, a); }
   if (op === 'which') { const s0 = String(d[0]); W.markPlace(0, 3 - s0.length + d[1]); loadLine = H.missSay(it, a); }
-  if (op === 'div') { W.rock(0); loadLine = H.missSay(it, a); }
+  if (op === 'div' || op === 'big') { W.rock(0); if (op === 'big') W.relabel(0, fmt(it.sent)); loadLine = H.missSay(it, a); }
   if (op === 'stretch') { const g = dig(d[0]), mine = String(it.sent || '').split(' + ').map(Number); W.markPlace(0, [0, 1, 2].filter(p => g[p] * [100, 10, 1][p] && mine.indexOf(g[p] * [100, 10, 1][p]) < 0)); W.rock(0); loadLine = H.missSay(it, a); }
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
-  const said = (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : (op === 'stretch' || op === 'div') && it.sent ? 'You wrote ' + it.sent + '. ' : '';
+  const said = (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : (op === 'stretch' || op === 'div') && it.sent ? 'You wrote ' + it.sent + '. ' : op === 'big' && it.sent ? 'You wrote ' + fmt(it.sent) + '. ' : '';
   if (loadLine) {   /* the wagon shows it: one short line, then on (the steps stay behind How to do it) */
     w.classList.add('yd-short'); w.innerHTML = '<div class="yd-missline"><h3>' + (loadLine.indexOf('\n') >= 0 ? loadLine.split('\n').map(l => '<span class="yd-step">' + esc(l) + '</span>').join('') : esc(loadLine)) + '</h3>' + go('Got it', 'gotit') + '</div>';
     S.speak(loadLine);
@@ -432,7 +446,7 @@ addEventListener('keydown', e => {
 });
 
 (async function () {
-  W = await createYard($('#world')); W.onFall(() => SFX.fall());
+  W = await createYard($('#world')); W.onFall(() => SFX.fall()); W.onTrick((n, big) => { trickPop(n); if (big) W.talk(); });
   window.__yard = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, d: cur.d }, armed, P, stage: S.state() }), send, start, plan, title, sendNow, key, orderTap, inp: () => inp };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;

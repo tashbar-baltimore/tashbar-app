@@ -1,0 +1,12 @@
+{
+ "batch": "GRAM-G5-C-FIX2",
+ "reviewer": "session_01NmKrTheSif6umrBhqSUiss (seats RD2/GAME6, built none of grammar)",
+ "date": "2026-12-18",
+ "kind": "re_review (one alt)",
+ "how": "The alt of 'Set out ten knives for the latkes.' now holds 'Set ten knives out for the latkes.' and 'For the latkes set ten knives out.'; altchk.js: both use exactly the tiles, 0 bad. G2ONLY grammar/g5-15: Done at 1366 and 390 with misses, 0 FAILS.",
+ "verdict": "PASS",
+ "lessons": {
+  "grammar/g5-15": { "verdict": "Pass", "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 3, "words": 4 }, "overall": 4, "wrong_answers": [],
+   "notes": ["Every second right order now has its alt. Pictures stays 3 (3L4: the big step picture shows the crew charting accounts, not a party list)."] }
+ }
+}

@@ -17,7 +17,7 @@ let P = load();
 function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.lv) return p; } catch (e) {} return { lv: {}, miss: {}, boss: {}, docs: 0, seen: false }; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
 const passed = id => !!(P.lv[id] && P.lv[id].pass);
-const chLevels = ch => B.levels.filter(l => l.ch === ch);
+const chLevels = ch => B.levels.filter(l => l.ch === ch && !l.lesson);   /* lesson levels (one per 2.0 lesson) open only from their lesson: never on the map or in a chapter test */
 const chReady = ch => chLevels(ch).every(l => passed(l.id));      /* every level passed: the chapter test is open */
 const chDone = ch => !!P.boss[ch];                                 /* the chapter test won: its clue is pinned */
 function nextStep() {   /* the next thing on the case: a level, or a chapter test */
@@ -129,7 +129,7 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 function pickRun(lv, boss) {
   const q = [], used = new Set(), pick = id => { const n = B.level(id).count; let i = 0; for (let t = 0; t < 40; t++) { i = Math.floor(Math.random() * n); if (!used.has(id + ':' + i)) break; } used.add(id + ':' + i); return { lv: id, i }; };   /* never the same document twice in a run */
   if (boss) { const ids = chLevels(boss).map(l => l.id); for (let k = 0; k < BOSS; k++) q.push(pick(ids[k % ids.length])); return shuffle(q); }
-  const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
+  const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id) && !!l.lesson === !!L.lesson), nRev = prev.length ? REVIEW : 0;
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(3 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
@@ -181,7 +181,7 @@ function next() {
   wire(it);
   $('#hear').onclick = () => S.speak(H.sayDoc(it) + '. ' + ask); $('#how').onclick = () => howTo(it);
   S.speak(H.sayDoc(it) + '. ' + ask); W.talk();
-  armed = true;
+  armed = true; it.t0 = performance.now();
 }
 /* the document on his desk: every word is a button where his tap is the answer */
 function words(s) { return String(s).split(' '); }
@@ -249,13 +249,22 @@ function right(it, el) {
     caseStrip(wit ? wit[2] : TZVI[R.right / NOTE - 1] || '', true, wit && wit[1]); if (wit) W.visit(wit[0]); W.note(); SND.play('game-sfx-page', 0.6); }
   else if (!it.again && R.boss) caseStrip(R.right + ' of ' + BOSS_PASS + ' to crack the clue.');
   R.streak++; R.best = Math.max(R.best, R.streak); P.docs++; W.pace(R.streak);   /* the walkers speed up with his streak; 5 in a row and they jog */
+  const fast = !it.again && !it.how && !!it.t0 && performance.now() - it.t0 < fastMs(it);   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */
+  W.zoom(fast); if (fast) trickPop(W.trick()); if (STREAK[R.streak]) setTimeout(() => trickPop(STREAK[R.streak], true), fast ? 520 : 0);
   const rv = B.reveal(it.lv, it.i);
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
   if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = rv.right; g.classList.add('fixed'); } }
   S.right(el || $('#paper')); SFX.lamp(W.lit()); SND.play('sfx-whoosh-2', 0.22, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
-  const run = R; setTimeout(() => { if (R === run) next(); }, 1100);
+  const run = R; setTimeout(() => { if (R === run) next(); }, W.zooming() ? 600 : 1100);
   save();
 }
+/* ZOOM AND TRICKS (HoS 2026-12-18): a right first try, quick for the length of the note (2.5 s and a quarter second a word, at most 7 s),
+   with no "How to do it" opened, makes the detectives dash to the next lantern and do a trick; its name pops up big. A slow, careful boy
+   loses nothing: the note always waits for him, and zoom only shortens the walk after he answers. A miss turns zoom off. */
+const fastMs = it => Math.min(7000, 2500 + 250 * String(it.text || '').split(' ').length);
+const STREAK = { 3: '3 in a row!', 5: 'Sharp eyes!', 8: 'On fire!', 12: 'Unstoppable!', 16: 'Top detective!' };   /* streak names: never the word Grade */
+function trickPop(name, streak) { const d = document.createElement('div'); d.className = 'cf-trick' + (streak ? ' streak' : ''); d.textContent = name; document.body.appendChild(d);
+  SND.play('game-sfx-sparkle', 0.25, streak ? 1 : 1.3); setTimeout(() => d.remove(), 1100); }
 /* the note's wrong word: strike only what is wrong; a missing mark (comma, apostrophe, talking mark) gets a red caret where it goes,
    so a right word is never struck out (CASE-1 review). A word mostly changed (totally -> completely) is struck whole. */
 function strike(x, y) { let p = 0; while (p < x.length && p < y.length && x[p] === y[p]) p++;
@@ -297,7 +306,7 @@ function whyCard(it, rv) {   /* the full card, behind "How to do it" after a mis
 }
 function miss(it, el) {
   if (!it.again) { P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
-  R.streak = 0; W.pace(0); S.wrong(el); W.miss(); SFX.fizzle(); setTimeout(hud, 160);
+  R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); SFX.fizzle(); setTimeout(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
     const free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x); const j = free.length ? free[Math.floor(Math.random() * free.length)] : it.i;
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
@@ -317,6 +326,7 @@ function miss(it, el) {
   save();
 }
 function howTo(it) {
+  it.how = true;   /* opening How to do it turns zoom off for this note */
   const h = H.howTo(it.lv), w = $('#why'); w.hidden = false;
   w.innerHTML = '<h3>How to do it</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="cf-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
   S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; };
@@ -373,7 +383,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   W = await createTown($('#world'));
-  window.__case = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state() };
+  window.__case = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
   const want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];

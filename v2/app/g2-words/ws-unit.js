@@ -140,10 +140,12 @@
     var rhyme = function (k) { var r = C.RHY[k == null ? Math.floor(Math.random() * C.RHY.length) : k];
       return { kind: 'findall', say: 'Tap the words that rhyme with ' + r[0] + '.', show: '<p class="spsent">Rhymes with <b>' + r[0] + '</b></p>', cards: shuffle(r[1].concat(r[2])).map(function (w) { return w + cueOf(w); }), find: r[1].map(function (w) { return w + cueOf(w); }), why: r[1].join(' and ') + ' end like <b>' + r[0] + '</b>.', short: 'Rhymes with ' + r[0], ansText: r[1].join(', ') }; };
     var gi = function (k) { return k % G.length; };
+    /* cfg.perLevel (optional, Levels 6-8: 5, so the ladder has 15, STANDARD.md Grades 6-8); every older unit keeps 4 */
+    var PER = C.perLevel || 4;
     var LEVELS = [
-      { name: 'Level 1: hear it', n: 4, gen: function (k) { return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0))][k]; } },
-      { name: 'Level 2: spell it', n: 4, gen: function (k) { return spellHear(k < G.length ? P(G[k].words) : P(ALL)); } },
-      { name: 'Level 3: use it', n: 4, gen: function (k) { return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
+      { name: 'Level 1: hear it', n: PER, gen: function (k) { return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0)), sameGroup(gi(2))][k]; } },
+      { name: 'Level 2: spell it', n: PER, gen: function (k) { return spellHear(k < G.length ? P(G[k].words) : P(ALL)); } },
+      { name: 'Level 3: use it', n: PER, gen: function (k) { return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
     ];
     var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), rhyme(), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
 

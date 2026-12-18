@@ -15,7 +15,14 @@ module.exports = async function (browser) {
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.CASEBANK, H = win.CASEHELP;
   const want = 'M1 M2 M3 S1 A1 A2 C1 Q1 U1 U2 K1 K2 T1 T2 X1 E1 F1 W1 W2 P1 Z1';
-  if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Case bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
+  if (B.levels.filter(l => !l.lesson).map(l => l.id).join(' ') !== want) out.fails.push('Case bank: map levels are ' + B.levels.filter(l => !l.lesson).map(l => l.id).join(' ') + ', want ' + want);
+  /* lesson levels (seat 3G2): after the map's 21, one per 2.0 grammar lesson, each opened by its own MECH code and never by another */
+  { const ls = B.levels.filter(l => l.lesson), seen = {}; ls.forEach(l => { if (!/^MECH\.L\d\d\.\d\d$/.test(l.skill) || seen[l.skill]) out.fails.push('Case lesson level ' + l.id + ': skill ' + l.skill + ' is not one new MECH code'); seen[l.skill] = 1; if (l.count < 20) out.fails.push('Case lesson level ' + l.id + ': ' + l.count + ' documents, want 20 (a run of 20 with no repeat)'); });
+    /* a tapped word never twice on the note (CASE-LL-A pre-check): the boy could tap the right word in the wrong place */
+    const core = w => w.replace(/[^A-Za-z0-9']/g, '').toLowerCase();
+    ls.forEach(l => { for (let i = 0; i < l.count; i++) { const it = B.item(l.id, i), a = B._key(l.id, i); if ((it.kind !== 'spot' && it.kind !== 'multi') || a === 'ok') continue;
+      const ws = it.text.split(' '); a.split(',').forEach(k => { const t = core(ws[+k]); if (ws.filter(w => core(w) === t).length > 1) out.fails.push('Case lesson level ' + l.id + '#' + i + ': the word to tap (' + ws[+k] + ') is on the note twice'); }); } });
+    if (B.levels.findIndex(l => l.lesson) >= 0 && B.levels.slice(B.levels.findIndex(l => l.lesson)).some(l => !l.lesson)) out.fails.push('Case bank: a map level comes after the lesson levels'); }
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
     if (l.n !== k) bad.push(l.id + ' out of order');
@@ -38,7 +45,7 @@ module.exports = async function (browser) {
     const used = new Set(); src.replace(/'([a-z0-9-]+)'/g, (m, n) => { if (/^(sfx|mus|game-sfx|game-jingle|game-music)-/.test(n)) used.add(n); });   /* every quoted sound name, a ternary's too (CASE-GDIR-2-FIX note) */
     const miss = [...used].filter(n => !full.has(n) || !fs.existsSync(path.join(R, 'art', 'sounds', n + '.mp3')));
     if (miss.length) out.fails.push('Case sounds: not named in full or not in art/sounds: ' + miss.join(', ')); else out.oks.push('Case sounds: all ' + used.size + ' sounds are named in full and in art/sounds (the build copies them)'); }
-  if (bad.length) out.fails.push('Case bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Case bank: 21 levels in order, all ' + n + ' documents: keys, judge, tiles, blocks, parts and reasons right');
+  if (bad.length) out.fails.push('Case bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Case bank: ' + B.levels.length + ' levels in order (21 on the map), all ' + n + ' documents: keys, judge, tiles, blocks, parts and reasons right');
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2case-'));
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }

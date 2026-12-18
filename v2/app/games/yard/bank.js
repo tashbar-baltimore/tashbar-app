@@ -421,6 +421,150 @@ var GC_GAMES = {};
   Y.show = function (lv, d) { if (lv === 'V4') return 'Left over story ' + d.join(','); return shw(lv, d); };
   Y.masters[WR] = ['V4'];
 })(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G, COMING-SOON): The Big Numbers, past 9,999 (g4-math pv5a-d, add5, sub5). Too big to build in blocks, so a new kind
+   'big': he writes the number on one slip with the keypad (it shows its commas as he types). M3 lines up four big loads ('order').
+   M1 Read and write to a million (pv5a, MATH.PV.L05.01): the words, he writes the digits; a 0 holds a place (305,060).
+   M2 Each place is 10 times the next (pv5b, MATH.PV.L05.03): 0 [0, n, i, j] a digit that comes twice: the first is worth how many times the
+      second (10, 100, 1,000); 1 [1, x] 10 times as much as x; 2 [2, n, i] what is this digit worth (a digit that comes once, so one answer).
+   M3 Compare and order big numbers (pv5c, MATH.PV.L05.04): four 5- and 6-digit loads, the traps of the lesson (more digits; the same front digits).
+   M4 Round big numbers (pv5d, MATH.PV.L05.02): d = [n, place]: nearest thousand, ten thousand or hundred thousand; a 5 rounds up.
+   M5 Add in columns past 9,999 (add5, MATH.OPS.L05.03): two or more carries, sums below 100,000.
+   M6 Take away in columns past 9,999 (sub5, MATH.OPS.L05.06): trades, and trades across zeros (100,000 − 63,482). */
+(function (Y) {
+  function range(a, b, st) { var o = []; for (var i = a; i <= b; i += (st || 1)) o.push(i); return o; }
+  function carries(a, b) { var c = 0, k = 0; while (a || b) { var t = a % 10 + b % 10 + c; c = t >= 10 ? 1 : 0; k += c; a = Math.floor(a / 10); b = Math.floor(b / 10); } return k; }
+  function trades(a, b) { var c = 0, k = 0; while (b || a) { var t = a % 10 - c - b % 10; c = t < 0 ? 1 : 0; k += c; a = Math.floor(a / 10); b = Math.floor(b / 10); } return k; }
+  var P5A = 'MATH.PV.L05.01', P5B = 'MATH.PV.L05.03', P5C = 'MATH.PV.L05.04', P5D = 'MATH.PV.L05.02', AD5 = 'MATH.OPS.L05.03', SB5 = 'MATH.OPS.L05.06';
+  var L = [
+    { id: 'M1', ch: 'c2', op: 'big', skill: P5A, name: 'Big numbers: write it in digits', items: function () {
+      var o = []; [12, 35, 40, 90, 108, 205, 340, 476, 608, 750].forEach(function (t) { [0, 6, 25, 60, 81, 309, 400, 960].forEach(function (u) { o.push([t * 1000 + u]); }); }); return o; } },
+    { id: 'M2', ch: 'c2', op: 'big', skill: P5B, name: 'Each place is 10 times the next', items: function () {
+      var o = [];
+      [55320, 505120, 7007, 22104, 404215, 60016, 818250, 9190, 34831, 770412, 202561, 13310].forEach(function (n) { var c = String(n).split(''), g = c.filter(function (x) { return c.indexOf(x) !== c.lastIndexOf(x); })[0], i = c.indexOf(g), j = c.lastIndexOf(g);
+        if (c.filter(function (x) { return x === g; }).length === 2) o.push([0, n, i, j]); });   /* the digit that comes twice: the first one is worth how many times the second? */
+      [45, 73, 305, 450, 608, 730, 1250, 3050, 4800, 9070].forEach(function (x) { o.push([1, x, 0]); });
+      [472315, 38160, 905247, 61734, 250, 586203, 74019, 316582].forEach(function (n) { String(n).split('').forEach(function (c, i, a) { if (c !== '0' && a.indexOf(c) === a.lastIndexOf(c)) o.push([2, n, i]); }); });
+      return o; } },
+    { id: 'M3', ch: 'c2', op: 'order', skill: P5C, name: 'Line up four big loads', items: function () {
+      return [[102300, 98450, 120300, 99999], [45210, 45120, 452100, 41520], [306000, 360000, 36000, 300600], [89999, 102000, 98000, 100200], [75432, 75342, 754320, 74532],
+        [210500, 201500, 21050, 250100], [64000, 640000, 60400, 64400], [99100, 100900, 91900, 109900], [123456, 132456, 12345, 123465], [50050, 55000, 500500, 50500],
+        [87600, 86700, 870600, 80760], [400040, 404000, 40400, 440000]]; } },
+    { id: 'M4', ch: 'c2', op: 'big', skill: P5D, name: 'Round big numbers', items: function () {
+      var o = []; [38650, 46825, 45500, 92718, 64381, 27049, 85500, 349620, 715280, 503999, 168450, 81962, 455000, 230705, 649999].forEach(function (n) { [3, 4, 5].forEach(function (p) { if (Math.pow(10, p) < n && n % Math.pow(10, p) && Math.round(n / Math.pow(10, p)) * Math.pow(10, p) < 1000000) o.push([n, p]); }); }); return o; } },
+    { id: 'M5', ch: 'c2', op: 'big', skill: AD5, name: 'Add in columns past 9,999', items: function () {
+      var o = []; range(10475, 68990, 4183).forEach(function (a) { range(2648, 38597, 3317).forEach(function (b) { if (a + b < 100000 && carries(a, b) >= 2) o.push([a, b]); }); }); return o; } },
+    { id: 'M6', ch: 'c2', op: 'big', skill: SB5, name: 'Take away in columns past 9,999', items: function () {
+      var o = []; [100000, 50000, 30004, 70200, 40000, 60035].forEach(function (a) { range(12357, Math.min(a - 1000, 63482), 4729).forEach(function (b) { if (b < a) o.push([a, b]); }); });
+      range(23514, 91234, 5411).forEach(function (a) { range(6758, 48769, 3907).forEach(function (b) { if (b < a && trades(a, b) >= 2) o.push([a, b]); }); }); return o; } }
+  ];
+  Array.prototype.push.apply(Y.levels, L);
+  var ans = Y.answer, shw = Y.show;
+  function rnd(n, p) { var t = Math.pow(10, p); return Math.floor(n / t + 0.5) * t; }   /* a 5 rounds up */
+  Y.answer = function (lv, d) {
+    if (lv === 'M1') return String(d[0]);
+    if (lv === 'M2') { if (d[0] === 0) return String(Math.pow(10, d[3] - d[2])); if (d[0] === 1) return String(d[1] * 10); var c = String(d[1]); return String(Number(c.charAt(d[2])) * Math.pow(10, c.length - 1 - d[2])); }
+    if (lv === 'M3') { var m3 = d.map(Number); if (m3.length !== 4 || m3.some(isNaN) || new Set(m3).size !== 4) return null; return m3.slice().sort(function (x, y) { return x - y; }).join(', '); }
+    if (lv === 'M4') return String(rnd(d[0], d[1]));
+    if (lv === 'M5') return String(d[0] + d[1]);
+    if (lv === 'M6') return String(d[0] - d[1]);
+    return ans(lv, d); };
+  Y.show = function (lv, d) { if (/^M[1-6]$/.test(lv)) return lv + ' ' + d.join(','); return shw(lv, d); };
+  Y.masters[P5A] = ['M1']; Y.masters[P5B] = ['M2']; Y.masters[P5C] = ['M3']; Y.masters[P5D] = ['M4']; Y.masters[AD5] = ['M5']; Y.masters[SB5] = ['M6'];
+})(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G, COMING-SOON): Level 5 multiply and divide (g5-math mul6, div6a, div6b), in The Quarry.
+   N1 Multiply by a 2-digit number in two rows (mul6, MATH.OPS.L06.01): 2-4 digits × 2 digits, he writes the product ('big'); miss: row 1, row 2, add.
+   V5 Divide by a 2-digit number (div6a, MATH.OPS.L06.06): a 2-digit divisor, a 1-digit answer, a left over or none ('div'); miss: guess with tens, then check.
+   V6 Long division by a 2-digit number (div6b, MATH.OPS.L06.02): 3- and 4-digit numbers, 2- and 3-digit answers, a 0 in the answer; miss: one place at a time. */
+(function (Y) {
+  var M6 = 'MATH.OPS.L06.01', D6A = 'MATH.OPS.L06.06', D6B = 'MATH.OPS.L06.02';
+  var L = [
+    { id: 'N1', ch: 'c2', op: 'big', skill: M6, name: 'Multiply in two rows', items: function () {
+      var o = []; [24, 46, 78, 125, 346, 208, 517, 693, 1234, 2075, 3608].forEach(function (a) { [12, 23, 36, 45, 58, 64, 87, 31].forEach(function (b) { if (a * b < 1000000) o.push([a, b]); }); }); return o; } },
+    { id: 'V5', ch: 'c2', op: 'div', skill: D6A, name: 'Divide by a 2-digit number', items: function () {
+      var o = []; [14, 17, 19, 21, 23, 28, 32, 37, 41, 46, 52, 58, 63, 67, 72, 78, 84, 89].forEach(function (b) { for (var q = 2; q <= 9; q++) o.push([b * q + (q * 7 + b) % b, b]); }); return o; } },
+    { id: 'V6', ch: 'c2', op: 'div', skill: D6B, name: 'Long division by a 2-digit number', items: function () {
+      var o = []; [12, 15, 18, 24, 25, 32, 36, 45, 48, 64].forEach(function (b, k) { [104, 36, 40, 125, 207, 58, 90, 316, 23, 160, 74, 309].forEach(function (q, j) { var r = (j + k) % 3 ? 0 : (q + b) % b, a = b * q + r; if (a < 10000) o.push([a, b]); }); }); return o; } }
+  ];
+  Array.prototype.push.apply(Y.levels, L);
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) {
+    if (lv === 'N1') return String(d[0] * d[1]);
+    if (lv === 'V5' || lv === 'V6') { var a = Number(d[0]), b = Number(d[1]); if (!(a > 0 && b > 9)) return null; return Math.floor(a / b) + ' R ' + a % b; }
+    return ans(lv, d); };
+  Y.show = function (lv, d) { if (lv === 'N1') return d[0] + ' × ' + d[1]; if (lv === 'V5' || lv === 'V6') return d[0] + ' ÷ ' + d[1]; return shw(lv, d); };
+  Y.masters[M6] = ['N1']; Y.masters[D6A] = ['V5']; Y.masters[D6B] = ['V6'];
+})(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G, COMING-SOON): Level 5-6 expressions, equations, big place value and factors, in The Quarry; he writes each answer ('big').
+   X2 Words and expressions (g5-math/expr6, MATH.OPS.L06.07): [kind, ...]: 0 'twice the sum of a and b'; 1 'c less than the product of a and b';
+      2 order 1 is a + b = S, order 2 is m × (a + b) (m times as big, not worked out again); 3 order 2 is (a + b) + m.
+   X3 Order of operations (ord6, MATH.OPS.L06.05): ( ) and [ ], then × and ÷ left to right, then + and − left to right.
+   Z1 Find the letter (eq6, MATH.OPS.L06.08): n − a = b, a + n = c, k × n = c, n ÷ k = c.
+   M7 To the billions, and powers of ten (pv6a, MATH.PV.L06.01): a × 10^p, a ÷ 10^p, billions in words to digits.
+   G1 GCF and LCM (g6-math/gcf7, MATH.NUM.L07.02). */
+(function (Y) {
+  var EX = 'MATH.OPS.L06.07', OR = 'MATH.OPS.L06.05', EQ = 'MATH.OPS.L06.08', PB = 'MATH.PV.L06.01', GL = 'MATH.NUM.L07.02';
+  var L = [
+    { id: 'X2', ch: 'c2', op: 'big', skill: EX, name: 'Words into expressions', items: function () {
+      var o = []; [[6, 4], [12, 8], [25, 15], [7, 9], [30, 18], [14, 6]].forEach(function (p, i) { [2, 3, 4].forEach(function (m) { o.push([0, p[0], p[1], m]); }); o.push([1, p[0] % 9 + 3, p[1] % 7 + 4, i + 5]); });
+      [[329, 58], [41, 55], [120, 36], [207, 93], [64, 32], [85, 15]].forEach(function (p) { [3, 4, 5, 10].forEach(function (m) { o.push([2, p[0], p[1], m]); o.push([3, p[0], p[1], m]); }); }); return o; } },
+    { id: 'X3', ch: 'c2', op: 'big', skill: OR, name: 'Brackets, then × ÷, then + −', items: function () {
+      var o = []; [[18, 2, 45], [7, 3, 9], [40, 6, 8], [15, 4, 12], [100, 5, 6], [9, 8, 7]].forEach(function (t) { o.push([0, t[0], t[1], t[2]]); });
+      [[36, 6, 3], [48, 8, 2], [60, 5, 4], [72, 9, 6], [90, 10, 7], [24, 4, 5]].forEach(function (t) { o.push([1, t[0], t[1], t[2]]); });
+      [[3, 10, 8, 2], [4, 12, 9, 5], [5, 20, 7, 3], [6, 15, 10, 4], [2, 30, 12, 6], [7, 9, 6, 1]].forEach(function (t) { o.push([2, t[0], t[1], t[2], t[3]]); });
+      [[40, 8, 6, 3], [27, 9, 4, 2], [50, 10, 6, 7], [33, 3, 9, 1], [64, 8, 8, 5], [45, 15, 10, 4]].forEach(function (t) { o.push([3, t[0], t[1], t[2], t[3]]); });
+      [[50, 12, 4, 3], [80, 20, 5, 6], [99, 18, 6, 2], [70, 36, 9, 4], [65, 30, 6, 5], [40, 16, 8, 7]].forEach(function (t) { o.push([4, t[0], t[1], t[2], t[3]]); });
+      [[6, 4, 3, 5], [8, 7, 6, 2], [9, 9, 4, 8], [12, 5, 7, 3], [11, 6, 5, 9], [7, 8, 3, 6]].forEach(function (t) { o.push([5, t[0], t[1], t[2], t[3]]); }); return o; } },
+    { id: 'Z1', ch: 'c2', op: 'big', skill: EQ, name: 'Find the letter', items: function () {
+      var o = []; [[248, 365], [127, 86], [530, 270], [64, 199], [315, 485], [76, 58]].forEach(function (p) { o.push([0, p[0], p[1]]); o.push([1, p[0], p[0] + p[1]]); });
+      [[6, 14], [8, 12], [4, 25], [7, 13], [9, 16], [5, 36], [3, 48], [12, 11]].forEach(function (p) { o.push([2, p[0], p[0] * p[1]]); o.push([3, p[0], p[1]]); }); return o; } },
+    { id: 'M7', ch: 'c2', op: 'big', skill: PB, name: 'To the billions, and powers of ten', items: function () {
+      var o = []; [52, 46, 7, 350, 81, 9, 125, 3].forEach(function (a) { [2, 3, 4, 6].forEach(function (p) { o.push([0, a, p]); }); });
+      [7, 52, 46, 3, 80, 125].forEach(function (a) { [2, 3, 6].forEach(function (p) { o.push([1, a * Math.pow(10, p), p]); }); });
+      [4006000000, 3040000000, 2500300000, 7000050000, 1200000000, 9008000000, 5030200000, 6000400000].forEach(function (n) { o.push([2, n]); }); return o; } },
+    { id: 'G1', ch: 'c2', op: 'big', skill: GL, name: 'GCF and LCM', items: function () {
+      var o = []; [[12, 18], [24, 36], [60, 48], [16, 40], [27, 45], [14, 35], [18, 30], [32, 48], [20, 50], [21, 28], [36, 54], [42, 56]].forEach(function (p) { o.push([0, p[0], p[1]]); });
+      [[4, 6], [6, 8], [9, 12], [10, 15], [8, 12], [6, 10], [4, 10], [12, 18], [5, 7], [3, 8], [6, 9], [8, 10]].forEach(function (p) { o.push([1, p[0], p[1]]); }); return o; } }
+  ];
+  Array.prototype.push.apply(Y.levels, L);
+  function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) { var k = d[0];
+    if (lv === 'X2') return String(k === 0 ? d[3] * (d[1] + d[2]) : k === 1 ? d[1] * d[2] - d[3] : k === 2 ? d[3] * (d[1] + d[2]) : d[1] + d[2] + d[3]);
+    if (lv === 'X3') { var v = k === 0 ? d[1] + d[2] * d[3] : k === 1 ? d[1] / d[2] * d[3] : k === 2 ? d[1] * (d[2] + (d[3] - d[4])) : k === 3 ? (d[1] + d[2]) / d[3] - d[4] : k === 4 ? d[1] - d[2] / d[3] * d[4] : d[1] * d[2] - d[3] * d[4];
+      return v === Math.floor(v) && v >= 0 ? String(v) : null; }
+    if (lv === 'Z1') return String(k === 0 ? d[1] + d[2] : k === 1 ? d[2] - d[1] : k === 2 ? d[2] / d[1] : d[1] * d[2]);
+    if (lv === 'M7') return String(k === 0 ? d[1] * Math.pow(10, d[2]) : k === 1 ? d[1] / Math.pow(10, d[2]) : d[1]);
+    if (lv === 'G1') return String(k === 0 ? gcd(d[1], d[2]) : d[1] * d[2] / gcd(d[1], d[2]));
+    return ans(lv, d); };
+  Y.show = function (lv, d) { if (/^(X2|X3|Z1|M7|G1)$/.test(lv)) return lv + ' ' + d.join(','); return shw(lv, d); };
+  Y.masters[EX] = ['X2']; Y.masters[OR] = ['X3']; Y.masters[EQ] = ['Z1']; Y.masters[PB] = ['M7']; Y.masters[GL] = ['G1'];
+})(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G, COMING-SOON): the last three Level 5 lessons left to the Yard (GAME8 left them here), in The Quarry; he builds each answer ('sum').
+   U1 Volume of a crate (g5-math/vol6, MATH.MEAS.L06.01): d = [kind, l, w, h]: 0 l × w × h cubes; 1 a layer of n cubes, h layers; 2 the volume and the bottom, how high.
+   U2 A rule makes the points (cgrid6, MATH.GEO.L06.01): d = [kind, k, x]: rule + k, × k or − k; y when x is given (the chart shows x 1-3 first).
+   U3 Change the units (conv6, MATH.MEAS.L06.02): d = [kind, u, n]: 0 big to small (times), 1 small to big (divide); u is a pair from UNITS. */
+(function (Y) {
+  var VO = 'MATH.MEAS.L06.01', CG = 'MATH.GEO.L06.01', CV = 'MATH.MEAS.L06.02';
+  var L = [
+    { id: 'U1', ch: 'c2', op: 'sum', skill: VO, name: 'Cubes that fill a crate', items: function () {
+      var o = []; [[4, 3, 2], [5, 2, 3], [6, 4, 2], [3, 3, 3], [8, 5, 4], [7, 3, 5], [10, 6, 3], [9, 4, 2], [6, 5, 5], [4, 4, 6]].forEach(function (b) { o.push([0, b[0], b[1], b[2]]); o.push([1, b[0], b[1], b[2]]); o.push([2, b[0], b[1], b[2]]); }); return o; } },
+    { id: 'U2', ch: 'c2', op: 'sum', skill: CG, name: 'A rule makes the points', items: function () {
+      var o = []; [2, 3, 4, 5, 6].forEach(function (k) { [5, 6, 7, 8, 10].forEach(function (x) { o.push([0, k, x]); o.push([1, k, x]); if (x > k) o.push([2, k, x + 4]); }); }); return o; } },
+    { id: 'U3', ch: 'c2', op: 'sum', skill: CV, name: 'Change the units', items: function () {
+      var o = []; [0, 1, 2, 3, 4, 5, 6].forEach(function (u) { [2, 3, 4, 5, 7, 9].forEach(function (n) { o.push([0, u, n]); o.push([1, u, n]); }); }); return o; } }
+  ];
+  Array.prototype.push.apply(Y.levels, L);
+  var UNITS = [['foot', 'feet', 'inch', 'inches', 12], ['pound', 'pounds', 'ounce', 'ounces', 16], ['yard', 'yards', 'foot', 'feet', 3], ['gallon', 'gallons', 'quart', 'quarts', 4], ['hour', 'hours', 'minute', 'minutes', 60], ['meter', 'meters', 'centimeter', 'centimeters', 100], ['kilogram', 'kilograms', 'gram', 'grams', 1000]];
+  Y.UNITS = UNITS;
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) { var k = d[0];
+    if (lv === 'U1') return String(k === 2 ? d[3] : d[1] * d[2] * d[3]);
+    if (lv === 'U2') return String(k === 0 ? d[2] + d[1] : k === 1 ? d[2] * d[1] : d[2] - d[1]);
+    if (lv === 'U3') { var r = UNITS[d[1]][4]; return String(k === 0 ? d[2] * r : d[2]); }
+    return ans(lv, d); };
+  Y.show = function (lv, d) { if (/^U[1-3]$/.test(lv)) return lv + ' ' + d.join(','); return shw(lv, d); };
+  Y.masters[VO] = ['U1']; Y.masters[CG] = ['U2']; Y.masters[CV] = ['U3'];
+})(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }

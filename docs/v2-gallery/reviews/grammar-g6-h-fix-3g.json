@@ -1,0 +1,30 @@
+{
+ "batch": "GRAM-G6-H-FIX",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of it",
+ "date": "2026-12-18",
+ "kind": "re_review",
+ "how": "Checked each point of reviews/grammar-g6-h-3l2.json in g6-40.js: no ', then' join is left (grep); both 'written wrong' picks now have one wrong line ('and then'); we tap, L3 tap, L3 sort card, big step 5 and its notice line, check build all read ', and then'. tworight.js g6-40: 0 fails; G2ONLY=grammar/g6-40: Done at 1366 and at 390 with misses, 0 FAIL.",
+ "lessons": {
+  "grammar/g6-40": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  }
+ },
+ "verdict": "PASS: both wrong answers and the must-fix are fixed; 0 wrong."
+}

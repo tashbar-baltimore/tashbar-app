@@ -1,0 +1,9 @@
+{"batch": "YARD-CS3-FIX2", "reviewer": "session_01GJ5WbCAfRFnz2BixMvLqgp (seat 1L3; built none of the Yard)", "date": "2026-12-18", "kind": "re_review",
+ "how": "Ran the builder's YARD_ONLY=play list (26 levels at 1366 and 390 with a miss): 29 ok, 0 fail. Played Q8, Q9, X1, V4, M3, N1 with a miss at 390 (YARD_SHOT) and looked at each miss card and the wagon. Worked every sum on those cards by hand.",
+ "verdict": "NEEDS WORK (small, one point)",
+ "fixed": [
+  "RD2 must-fix (b): every miss line is one short line of 10 words or fewer (the test counts them; Q8 'Tens: 3 x 8 + 6 = 30. 9,904.', Q9 'Row 1: 440. Row 2: 6,160. Add: 6,600.', X1 'Brackets first: 6. 6 x 5 = 30.', V4 '4 R 1: only full ones count. 4.'). Fixed.",
+  "RD2 must-fix (a): Q8 and Q9: a wrong load now sits in the wagon (9 thousands, 9 hundreds on Q8 at 390), so the mistake is in the world. Fixed.",
+  "Sums checked by hand, all right: 1238 x 8 = 9,904 (tens 3 x 8 + 6 = 30); 88 x 75: 440 + 6,160 = 6,600; (4 + 2) x 5 = 30; 25 / 6 = 4 R 1, 4 full boxes; 80,760 < 86,700 < 87,600 < 870,600; 2,075 x 87: 14,525 + 166,000 = 180,525."],
+ "must_fix_new": ["N1 (answers over 9,999, e.g. 2,075 x 87 = 180,525): on a miss the wagon stays empty, so the mistake is only read on the card, never seen (RULES 15). Show something in the world for big answers too: e.g. the wagon loads his number as stacks by place (ten-thousands, thousands ...) or the ghost of the right row beside his; and add N1 to the play() ghost/extras check."],
+ "notes": ["Small: the miss card writes 9,904 with a comma while the question shows 1238 without one; pick one style for the level (the Math lessons use commas from 4 digits)."]}

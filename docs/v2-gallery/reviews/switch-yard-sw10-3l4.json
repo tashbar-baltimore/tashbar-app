@@ -1,0 +1,15 @@
+{
+"batch": "SW-10",
+"reviewer": "independent: session_01GJ5WbBg4i9byRvmwJBt8da (seat 3L4, built none of the Switch Yard)",
+"date": "2026-12-18",
+"kind": "review",
+"version": "75f1f344a",
+"verdict": "PASS",
+"checked": "Read all 40 cars of ED3 and PL5 in v2/app/games/switch-yard/bank.js against grammar/g3-34 and grammar/g5-15 rules: one right lever each, reasons true (look/jump/want/help/pull just -ed; smile/bake/wave/close/taste only -d; hop/clap/drop/stop/hug double; cry/try/carry/dry/hurry y to i; gull/boat/rope/tray/donkey -s; bench/dish/fox/glass/match -es; family/pony/cherry/party/penny -ies; leaf/loaf/shelf/half/knife -ves). SW_ONLY=390:ED3,PL5 node v2/tests/switch-yard.js: 3 ok, 0 fail (bank 65 lines, 1496 cars). Looked at ED3 and PL5 at 1366 with a miss: 0 console errors; the miss card says the rule and the right track.",
+"wrong": [],
+"notes": [
+ "The miss card capitalizes the first word of the reason ('Drop: one short o ...'), so the plain verb reads like a name; 'drop:' in small letters would match the plate.",
+ "The progress bar says 0 of 12 cars a play while the ask says 20 cars a line: fine if a play takes 12 of the 20."
+],
+"scores": {"ED3": 4, "PL5": 4}
+}

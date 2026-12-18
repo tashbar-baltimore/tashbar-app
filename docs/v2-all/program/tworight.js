@@ -12,6 +12,7 @@
      B7 a shorter sentence from the first tiles: 'He held it up and taped it.' -> 'He held it up.'
      B8 an extra tile in place of a word, when the two are listed as both right (SAME below): 'a' / 'the', 'big' / 'large' ...
    Every candidate must be made from the tiles on the screen (the first word gets its capital when the build is low).
+   BLANKS: a pick with ___ whose choices hold two words from SAME (big / large ...): both fit (a / the are left out: their lessons give the cue).
    PICKS AND SORTS (parts of speech): a sort card or a "tap every <noun/verb/adjective/adverb>" card that the word list
    below also lists for another bin on the screen (cold is an adjective and a noun) fails.
 
@@ -180,6 +181,11 @@ for (const [pg, f] of files) {
       if (bins.filter(Boolean).length >= 2) cards.forEach(c => { const word = strip(Array.isArray(c) ? c[0] : (c.w || c.t || c.text || c)), right = Array.isArray(c) ? c[1] : c.b;
         if (/\s/.test(word)) return;
         const P = posOf(word); bins.forEach((b, j) => { if (b && j !== right && P.has(b) && !(NR[word] && NR[word][b])) bad.push(`${where}: sort card "${word}" can also be ${b === 'adjective' || b === 'adverb' ? 'an' : 'a'} ${b} (bin "${strip((o.bins || o.cats || o.groups)[j])}")`); }); });
+    }
+    /* a blank with two choices that are right in each other's place (SAME, and a / the) */
+    if (o.kind === 'pick' && Array.isArray(o.opts) && typeof o.right === 'number' && o.opts.every(x => typeof x === 'string') && /___/.test(strip(o.show || '') + ' ' + strip(o.say || ''))) {
+      const op = o.opts.map(x => strip(x).toLowerCase()), r = op[o.right];
+      SAME.forEach(g => { if (!g.includes(r)) return; op.forEach((x, j) => { if (j !== o.right && g.includes(x) && !(NR[strip(o.opts[j])])) bad.push(`${where}: blank "${strip(o.show || o.say).slice(0, 60)}": "${strip(o.opts[j])}" fits as well as "${strip(o.opts[o.right])}"`); }); });
     }
     if (o.kind === 'findall' && Array.isArray(o.cards) && Array.isArray(o.find)) {
       const m = !o.inline && strip(o.say).toLowerCase().match(/^tap (?:every|each|all the|the) (nouns?|verbs?|adjectives?|adverbs?|pronouns?)\.?$/);
