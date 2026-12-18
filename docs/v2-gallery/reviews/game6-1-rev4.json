@@ -39,7 +39,7 @@
  "re_score": {
   "row": "GAME6-1-FIX",
   "by": "REV4 (session_01WBvMX3XMUyay7ycvD1dbVJ)",
-  "date": "2026-12-18 05:55 UTC",
+  "date": "2026-12-18 05:48 UTC",
   "how": "word-tower.js with WT_SHOTS (0 fails; the test now checks the beam lands on every pick and a miss never shows the answer); looked at message, aim, miss, How to do it at 1366 and 390.",
   "scores": {
    "1 story": 3,
