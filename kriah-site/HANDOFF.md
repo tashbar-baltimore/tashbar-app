@@ -82,8 +82,7 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
   Fixed W1 (a "just starting" boy's grown-up page offered only "Start the checkup"; now his day and map once he passed a lesson) and
   W2 (SOLID lost the same day: jewel said "for good", card said 0 solid; now the run since the last slip, 3+ on 2+ days; a day's 4th
   right read is not kept; solid skills back once a week in the warm-up, 2 places kept). `tests/play-chromebook.js` (4x CPU) first cut.
-- Next: Dovid (placed at Pasach, reaches the Tower door gate) and Yosef (Beis/Veis mixer, a repair) findings; run play-chromebook.
-- Checks: `node kriah-site/tests/play-week.js` (BOYS=Dovid DAYS=7 SIZE=1366 OUT=...); `node kriah-site/tests/play-chromebook.js`.
+- Next: Dovid (Pasach, to the Tower door gate) and Yosef (Beis/Veis, a repair) findings; run play-chromebook (both: OUT=... node).
 
 ### STRUCTURE (open after CLEANUP)
 - Next: split app.js (128 KB) by screen with no change in behaviour (sign-up and gate, grown-up pages, palace and Treasury);
