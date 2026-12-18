@@ -90,7 +90,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   Sheva: the reader read דִּבְּרוּ "dee-b'roo", now "dib-b'roo"; dot lesson line names it; check-items reads 10 such words.
 - FOR ITEMS: n:dagesh and later lists may use such real words (דִּבְּרוּ); FOR ROOMS-ART: check-items has 42 FAILs, all room
   pictures with no row in tests/picture-hebrew.js (kk-room-tower3-*).
-- 06:17 (25c762a): WEEK W2 read; fixed push() folding reads into a 'point to' entry (spine has the boy). Next: LIB shelf numbers.
+- 06:17 (25c762a): WEEK W2 read; fixed push() folding reads into a 'point to' entry (spine has the boy).
+- 06:22 (c2c3b36): course shelf sorted by the lesson each book opens at, numbered 1, 2, 3 (play-library checks it).
 
 ### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
 - Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1
@@ -110,8 +111,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Next: Bereishis 1:14-19 only from a printed text, every mark certain. Waits on: a printed chumash page.
 
 ### LIB (library.js)
-- Open, your call: on the course shelf book numbers follow the old step order (at lesson 49 book 4 is locked while 5, 7, 8 are open);
-  maybe number the shelf in the course's opening order. Next: pictures beside the early books' words when KRIAH-WORDS-1 comes.
+- Shelf in course order, numbered 1, 2, 3 (SPINE 12-18, c2c3b36; `courseOrder` in library.js). Next: pictures beside the early books' words when KRIAH-WORDS-1 comes.
 
 ### Warm-up Garden (PRACTICE)
 - Done: every Garden game reads the one record; HOS-1218-15 a miss costs a step, quietly (race: same one again after 0.8 s; Catch: one back; Build: last piece off; Which picture?: comes back at the end; tests/play-miss.js). Waits on: hear-it-tap-it needs the rebbe's recordings.
