@@ -75,6 +75,7 @@
     'g1-words/ws14': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U14', does: 'ski the gates for Level 1 Word Study Unit 14' },
     'g1-words/ws15': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U15', does: 'ski the gates for Level 1 Word Study Unit 15' },
     'g1-words/ws16': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U16', does: 'ski the gates for Level 1 Word Study Unit 16' },
+    'g1-words/ws16b': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U16B', does: 'ski the gates for Level 1 Word Study Unit 16b' },
     'g2-words/ws1': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U01', does: 'ski the gates for Word Study Unit 1' },
     'g2-words/ws2': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U02', does: 'ski the gates for Word Study Unit 2' },
     'g2-words/ws3': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U03', does: 'ski the gates for Word Study Unit 3' },
