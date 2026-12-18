@@ -221,20 +221,20 @@ WSU({
 "show": "<p class=\"spsent\">Hang the wet mat to ___.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
-"say": "dry"
-},
-{
 "name": "Avi",
 "pic": "/pics/ws-pose-avi-think.webp",
 "say": "drigh"
+},
+{
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "dry"
 }
 ],
 "c": "drie",
-"right": 0,
+"right": 1,
 "why": "After a consonant, <b>y</b> at the end of a short word often says long i: <b>dry</b>, <b>my</b>.",
-"pay": "Dovid used y at the end!",
+"pay": "Chaim used y at the end!",
 "hint": "Which letter says long i at the end?"
 },
 "we3": {

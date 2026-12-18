@@ -218,18 +218,18 @@ WSU({
 "show": "<p class=\"spsent\">I hope Max ___ get well.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
-"say": "wil"
-},
-{
 "name": "Avi",
 "pic": "/pics/ws-pose-avi-think.webp",
 "say": "will"
+},
+{
+"name": "Dovid",
+"pic": "/pics/ws-pose-dovid-think.webp",
+"say": "wil"
 }
 ],
 "c": "wel",
-"right": 1,
+"right": 0,
 "why": "Short i, then l at the end: write <b>ll</b>. <b>will</b>.",
 "pay": "Avi used the ll rule!",
 "hint": "Short vowel, then l at the end: ll."

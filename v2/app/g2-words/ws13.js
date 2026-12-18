@@ -234,20 +234,21 @@ WSU({
 "show": "<p class=\"spsent\">Rex will ___ you the way.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
-"say": "shoa"
-},
-{
 "name": "Avi",
 "pic": "/pics/ws-pose-avi-think.webp",
 "say": "show"
+},
+{
+"name": "Dovid",
+"pic": "/pics/ws-pose-dovid-think.webp",
+"say": "shoa"
 }
 ],
-"right": 1,
+"right": 0,
 "why": "Long o at the end is often <b>ow</b>. <b>show</b>.",
 "pay": "Avi used ow at the end!",
-"hint": "Say show. Which letters end it?"
+"hint": "Say show. Which letters end it?",
+"c": "sho"
 },
 "we3": {
 "w": "toast",

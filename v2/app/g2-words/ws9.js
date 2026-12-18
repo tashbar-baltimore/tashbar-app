@@ -226,20 +226,20 @@ WSU({
 "show": "<p class=\"spsent\">Did you ___ the dish?</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
-"say": "cach"
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "catch"
 },
 {
 "name": "Avi",
 "pic": "/pics/ws-pose-avi-think.webp",
-"say": "catch"
+"say": "cach"
 }
 ],
 "c": "kach",
-"right": 1,
+"right": 0,
 "why": "After short a, /ch/ at the end is <b>tch</b>. <b>catch</b>.",
-"pay": "Avi used the tch rule!",
+"pay": "Chaim used the tch rule!",
 "hint": "Short vowel, then /ch/: often tch."
 },
 "we3": {

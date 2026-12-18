@@ -238,20 +238,20 @@ WSU({
 "show": "<p class=\"spsent\">The big cat can ___.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
-"say": "rore"
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "roar"
 },
 {
 "name": "Avi",
 "pic": "/pics/ws-pose-avi-think.webp",
-"say": "roar"
+"say": "rore"
 }
 ],
 "c": "ror",
-"right": 1,
+"right": 0,
 "why": "Roar has <b>oar</b>, like the oar of a boat: r · oar.",
-"pay": "Avi wrote oar!",
+"pay": "Chaim wrote oar!",
 "hint": "Think of the oar of a boat."
 },
 "we3": {

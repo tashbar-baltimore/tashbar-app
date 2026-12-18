@@ -224,20 +224,20 @@ WSU({
 "show": "<p class=\"spsent\">The cop has a ___ on his vest.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
 "say": "baje"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
+"name": "Dovid",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "badge"
 }
 ],
 "c": "bage",
 "right": 1,
 "why": "Short a, then /j/ at the end: write <b>dge</b>. <b>badge</b>.",
-"pay": "Avi used the dge rule!",
+"pay": "Dovid used the dge rule!",
 "hint": "Short vowel, then /j/ at the end."
 },
 "we3": {

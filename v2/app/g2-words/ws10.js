@@ -232,20 +232,20 @@ WSU({
 "show": "<p class=\"spsent\">Plants grow in the ___.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
+"name": "Avi",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "spring"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
+"name": "Dovid",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "sping"
 }
 ],
 "c": "sprin",
 "right": 0,
 "why": "Say it slowly: s · p · <b>r</b> · i · ng. Don't lose the r! <b>spring</b>.",
-"pay": "Dovid kept all three!",
+"pay": "Avi kept all three!",
 "hint": "Say all three: s, p, r."
 },
 "we3": {

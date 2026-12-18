@@ -228,20 +228,20 @@ WSU({
 "show": "<p class=\"spsent\">What ___ do you like?</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
+"name": "Avi",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "mewsic"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
 "say": "music"
 }
 ],
 "c": "musik",
 "right": 1,
 "why": "Music is mu · sic. Long u at the end of a part is often just <b>u</b>. <b>music</b>.",
-"pay": "Avi wrote u alone!",
+"pay": "Chaim wrote u alone!",
 "hint": "Say mu · sic. What is at the end of mu?"
 },
 "we3": {
