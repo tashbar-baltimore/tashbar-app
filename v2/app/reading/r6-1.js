@@ -51,11 +51,11 @@ GRU({
   ],
   we: [
     P('What does preheat mean?', CH[1], ['to heat it before you bake', 'to heat it again after you bake', 'to keep it cold all day'], 0, 'Pre means before: <b>heat it before you bake</b>.', { hint: 'Pre means before.' }),
-    T(CH[0], ['predawn', 'dark'], 'Tap the two words that show the sun was not up.', '<b>predawn</b> and <b>dark</b>: the sun was not up.', { hint: 'Look in the second sentence.' }),
+    T(CH[0], ['predawn', 'dark'], 'Tap two clues that the sun was down.', '<b>predawn</b> and <b>dark</b>: the sun was not up.', { hint: 'Look in the second sentence.' }),
     P('What does knead mean?', CH[1], ['to push and fold dough', 'to weigh the flour on a scale', 'to turn on the oven'], 0, 'The words around it say: <b>pushing and folding it</b>.', { hint: 'Read the words right after knead.' }),
     W(RT, 'Look at <b>pretzel</b>. Is pre a word part here?', ['Yehuda', 'No. Tzel is not a word, so pre is just letters.'], ['Avrumi', 'Yes. It starts with p, r, e.'], 0, 'Yehuda takes off pre: <b>tzel</b> is not a word.', { c: ['Binyamin', 'Yes. A pretzel is baked before bread.'], hint: 'Take off pre. Is the rest a word?', pay: 'Yehuda checked the rest!' })
   ],
-  levels: ['Level 1: words from the words around them', 'Level 2: The Friday Before Dawn', 'Level 3: the word part pre'],
+  levels: ['Level 1: clues to a new word', 'Level 2: The Friday Before Dawn', 'Level 3: the word part pre'],
   L1: [
     P('What does anonymous mean?', 'The gift was anonymous. No one knew who gave it.', ['no one knows who did it', 'everyone knows who did it', 'it cost a lot of money'], 0, 'The next sentence says: <b>No one knew who gave it.</b>'),
     P('What does predawn mean?', 'We left at predawn. The sky was black, and the sun was not up yet.', ['before the sun comes up', 'just after the sun sets', 'in the middle of the day'], 0, 'The sun was not up yet: <b>before the sun comes up</b>.'),
@@ -70,8 +70,8 @@ GRU({
     P('What did Abba do to preheat the oven?', CH[1], ['He turned it on before baking.', 'He turned it off after baking.', 'He opened its door to let it cool down.'], 0, 'Pre means before: he <b>turned it on before baking</b>.'),
     P('Who were the extra challos for?', CH[2] + ' ' + CH[3], ['five homes they drove to', 'the shelf at the front of the shop', 'Abba and Tzvi Hirsch'], 0, '<b>Not for the shelf.</b> They drove them to <b>five homes</b>.'),
     W(RT, CH[4] + ' What does anonymous mean here?', ['Binyamin', 'No one knows who gave it. Abba did not even knock.'], ['Chaim', 'Very big. The challos were big.'], 0, 'Binyamin uses the words around it: <b>no one has to feel shy</b>, and Abba did not knock.', { c: ['Naftali', 'Very early. It was four in the morning.'], pay: 'Binyamin used the clues!' }),
-    P('Why were Mr. Rosen\'s challos ready in a box?', CH[5], ['He had prepaid for them on Thursday.', 'He came in at four in the morning.', 'Tzvi Hirsch forgot to put them on the shelf.'], 0, 'He <b>prepaid</b>: he paid before, on Thursday.'),
-    T(CH[6], ['never', 'found', 'out'], 'Tap the words that show the gift stayed anonymous.', '<b>We never found out who</b>: no one knew.', { hint: 'What does the neighbor say?' }),
+    P('Why was Mr. Rosen\'s order ready?', CH[5], ['He had prepaid for them on Thursday.', 'He came in at four in the morning.', 'Tzvi Hirsch forgot to put them on the shelf.'], 0, 'He <b>prepaid</b>: he paid before, on Thursday.'),
+    T(CH[6], ['never', 'found', 'out'], 'Tap the words: no one knew who.', '<b>We never found out who</b>: no one knew.', { hint: 'What does the neighbor say?' }),
     P('How did Tzvi Hirsch feel at the end?', CH[6], ['warm inside and glad', 'sad that no one thanked him', 'angry at the neighbor'], 0, 'It says: <b>He just felt warm inside.</b>')
   ],
   L3: [
@@ -86,9 +86,9 @@ GRU({
     lines: ['<b>Make a card to get ready for the story.</b>', 'Predict, learn the key words, then the word part.'],
     steps: [
       P('The title is The Friday Before Dawn. What will it be about?', '', ['something done early on a Friday', 'a long trip by boat in the middle of the night', 'a game played after school'], 0, 'Before dawn on a Friday: <b>something done early</b>.', { to: 'Predict: something done early on Friday.' }),
-      P('Which key word means before the sun comes up?', '', ['predawn', 'preheat', 'prepaid'], 0, 'Pre + dawn: <b>predawn</b>.', { to: 'Key word: predawn, before dawn.' }),
-      P('Which key word means to press and fold dough?', '', ['knead', 'need', 'batch'], 0, 'With a silent k: <b>knead</b>.', { to: 'Key word: knead, press and fold dough.' }),
-      P('Which key word means no one knows who gave it?', '', ['anonymous', 'generous', 'prepaid'], 0, '<b>anonymous</b>.', { to: 'Key word: anonymous, no one knows who.' }),
+      P('Which key word means before sunrise?', '', ['predawn', 'preheat', 'prepaid'], 0, 'Pre + dawn: <b>predawn</b>.', { to: 'Key word: predawn, before dawn.' }),
+      P('Which key word means press and fold dough?', '', ['knead', 'need', 'batch'], 0, 'With a silent k: <b>knead</b>.', { to: 'Key word: knead, press and fold dough.' }),
+      P('Which key word means given by someone unknown?', '', ['anonymous', 'generous', 'prepaid'], 0, '<b>anonymous</b>.', { to: 'Key word: anonymous, no one knows who.' }),
       P('What does the word part pre mean?', '', ['before', 'again', 'not'], 0, 'Pre means <b>before</b>.', { to: 'Word part: pre means before.' }),
       So('Sort them.', BINS, [['predawn', 0], ['precut', 0], ['retell', 1], ['refill', 1], ['pretzel', 2], ['press', 2]], 'Before: <b>predawn, precut</b>. Again: <b>retell, refill</b>. Just letters: <b>pretzel, press</b>.')
     ] },
@@ -112,7 +112,7 @@ GRU({
     P('Why did Abba not knock?', CH[4], ['He wanted the gift to be anonymous.', 'He had to hurry back to open the shop.', 'The family was away.'], 0, 'Abba says: <b>A gift is best when it is anonymous.</b>'),
     P('What does prepaid mean?', CH[5], ['paid before', 'paid again', 'not paid'], 0, 'He paid on Thursday: <b>paid before</b>.'),
     P(WF, '<b>Do you ___ help with the bags?</b>', ['need', 'knead', 'kneel'], 0, 'Do you want help? <b>need</b>.'),
-    P('Before you read a new story, what helps most?', '', ['Learn its key words first.', 'Read only the last line of the story.', 'Skip every long word.'], 0, '<b>Learn its key words first.</b>'),
+    P('Before a new story, what helps most?', '', ['Learn its key words first.', 'Read only the last line of the story.', 'Skip every long word.'], 0, '<b>Learn its key words first.</b>'),
     P('What does anonymous mean?', CH[6], ['no one knows who did it', 'everyone in shul saw who did it', 'it was very late'], 0, 'They <b>never found out who</b>.'),
     P('Which part of preview means before?', '<b>preview</b>', ['pre', 'view', 'iew'], 0, '<b>pre</b> means before. View is the rest of the word.')
   ],
