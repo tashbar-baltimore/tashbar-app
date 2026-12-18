@@ -284,11 +284,16 @@ async function court3(o, K){
       if(!o || Math.abs(o.width-r.width)>1 || Math.abs(o.height-r.height)>1){ b.style.width=r.width.toFixed(0)+'px'; b.style.height=r.height.toFixed(0)+'px'; b.style.fontSize=Math.max(9,Math.min(18,r.width/7)).toFixed(0)+'px'; b._r={...r}; }
       else b._r={...r, width:o.width, height:o.height};
       if(b.classList.contains('kkgold')){ const d=Math.round(fr ? Math.max(0, fr.bottom-(r.top+r.height)) : 0); if(d!==dropW){ dropW=d; b.style.setProperty('--drop', d+'px'); } } }
-    requestAnimationFrame(place); };
+    hangDock(fr); requestAnimationFrame(place); };
+  // CLEAR-2: on a narrow screen the gold sign hangs right under the fountain, before the gold door (the words point there), never at the far bottom
+  const narrow = matchMedia('(max-aspect-ratio:1599/1000)'); let dockY = -1, dockH = 0, dockRO = null;
+  const hangDock = fr => { const d = front.querySelector('.kkdock.kknear'); if(!d || !fr || !narrow.matches){ if(d && dockY>=0){ d.style.transform=''; d.style.top=''; dockY=-1; } return; }
+    if(!dockRO){ dockRO = new ResizeObserver(() => { dockH = d.offsetHeight; dockY = -1; }); dockRO.observe(d); dockH = d.offsetHeight; d.style.top = '0px'; d.style.bottom = 'auto'; }
+    const y = Math.round(Math.max(60, Math.min(fr.bottom + 4, innerHeight - dockH - 10))); if(Math.abs(y-dockY) < 1) return; dockY = y; d.style.transform = `translate3d(-50%,${y}px,0)`; };
   place();
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
-  doorDress(host, o); ringDock(front);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
+  doorDress(host, o); ringDock(front, o);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
   if(o.land && K.Rm && K.Rm.prewarm) after(2500, () => { if(W3===W) K.Rm.prewarm(o.land, 'art/'); });   // today's room is ready before he taps the gold door (WEEK, the Chromebook test)
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
@@ -324,7 +329,7 @@ async function courtyard(o){
       <span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
-  doorDress(host, o); ringDock(front);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
+  doorDress(host, o); ringDock(front, o);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court');
   if(o.rose){   // a new rank: the whole courtyard celebrates (HoS: the castle ceremony on a new rank)
@@ -438,12 +443,17 @@ async function land(o){
 /* HOS-1218-14: on a phone the courtyard's four places float on the ring (ring.js) above today's gold plaque: an icon each, the front one's
    name under it; a shut door (HOS-1218-7) keeps its lock in the line under its name, never on the picture. Wide screens walk to the doors. */
 const PLACEIC = {garden:'ycw-ic-skills', library:'ycw-ic-library', treasury:'ycw-ic-bank', map:'ycw-ic-arena'};
-function ringDock(front){ const d = front.querySelector('.kkdock'); if(!d || !root.KriahRing) return;
+function ringDock(front, o){ const d = front.querySelector('.kkdock'); if(!d) return; o = o || {};
+  /* CLEAR-2 (phone): before today's lesson the dock is the gold sign alone (a shut place is no button, no sticker: its door is part of the
+     painting); his lesson's end is named on the sign. The places rise on the ring the day they are open, with a little gold. */
+  if(o.shut){ d.classList.add('kknear', 'kkalone');   // the shut plaques stay in the page, hidden (site.css), so a wide screen's doors keep their names
+    const m = d.querySelector('.main'); if(m && !m.querySelector('.kkthen')) m.insertAdjacentHTML('beforeend', '<small class="kkthen">Then the Garden opens</small>'); return; }
+  if(!root.KriahRing) return;
   const nav = document.createElement('nav'); nav.className = 'kkring kkplaces'; nav.setAttribute('aria-label', 'Places');
   d.querySelectorAll('.kkplaque:not(.main)').forEach(b => { const k = b.dataset.door; if(!PLACEIC[k]) return; const t = (b.querySelector('span')||b).textContent.trim(), shut = b.classList.contains('kkshut');
     b.className = 'kkri' + (shut ? ' kkshut' : ''); b.removeAttribute('style');
     b.innerHTML = `<img class="kkrimg" alt="" src="${A(PLACEIC[k])}"><b class="kkrname"><span>${esc(t)}</span>${shut ? '<small><i aria-hidden="true">&#128274;</i> After your lesson</small>' : ''}</b>`; nav.appendChild(b); });
-  if(!nav.children.length) return; d.classList.add('kkringdock'); d.insertBefore(nav, d.firstChild); KriahRing.make(nav, {start: 0}); }
+  if(!nav.children.length) return; d.classList.add('kkringdock', 'kknear'); if(o.won) nav.classList.add('kkrise'); d.appendChild(nav); KriahRing.make(nav, {start: 0}); }
 function iconDock(front){ const d = front.querySelector('.kkdock'); if(!d) return;
   fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(!J || !J.icons || !d.isConnected) return; const I = {garden:'lamp', library:'scroll', treasury:'chest', map:'crown'};
     d.classList.add('kkicons'); d.querySelectorAll('.kkplaque:not(.main)').forEach((b, i) => { const k = I[b.dataset.door]; if(k){ b.classList.add('kkobjb'); b.style.setProperty('--b', (i*.45)+'s'); { const q=b.querySelector('.kkpic'); if(q) q.remove(); } b.insertAdjacentHTML('afterbegin', `<img class="kkobj" alt="" src="${A('kk-icon-'+k)}">`); } }); }).catch(() => {}); }
