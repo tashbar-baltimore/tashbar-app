@@ -28,7 +28,8 @@ const load = (src, ms) => new Promise(r => { const i = new Image(); let d = fals
   i.onload = () => (i.decode ? i.decode().then(() => end(true), () => end(true)) : end(true)); i.onerror = () => end(false); i.src = src; setTimeout(() => end(false), ms); });
 let pre = null;
 // start loading the map early (while the gate plays), so the tour is ready the moment he walks in
-function preload(){ return pre || (pre = Promise.all(TILES.map(n => load(A(n), 4000))).then(a => a.every(Boolean))); }
+const PICS = ['kk-fortress-open','kk-bridge-open','kk-gate-open','kk-tower-open','kk-secrets-open','kk-siddur-open','kk2-yanky-wave','kk2-general-salute','kk2-general-cheer'];
+function preload(){ return pre || (pre = (PICS.forEach(n => load(A(n), 8000)), Promise.all(TILES.map(n => load(A(n), 4000))).then(a => a.every(Boolean)))); }   // the small pictures load alongside, never waited for
 const CSS = `
 .kktour{position:fixed;inset:0;z-index:60;background:#0d1a2b;display:flex;flex-direction:column;color:#fff;opacity:0;transition:opacity .5s}
 .kktour.in{opacity:1}.kktour.out{opacity:0}
@@ -83,7 +84,7 @@ async function play(o){
     map.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${s.toFixed(4)})`; };
   const onSize = () => { if(at){ map.style.transition = 'none'; look(at[0], at[1]); void map.offsetWidth; map.style.transition = ''; } };
   addEventListener('resize', onSize);
-  const show = (t, w, src) => { name.textContent = t; win.textContent = w || ''; if(src){ pic.src = A(src); pic.hidden = false; } else pic.hidden = true; };
+  const show = (t, w, src) => { name.textContent = t; win.textContent = w || ''; if(src){ const u = A(src); if(pic.getAttribute('src') !== u){ pic.hidden = true; pic.onload = () => { pic.hidden = false; }; pic.src = u; } else pic.hidden = !pic.complete; } else pic.hidden = true; };   // the box shows only with its picture in
   const end = how => { if(over) return; over = true; timers.forEach(clearTimeout); removeEventListener('resize', onSize); removeEventListener('keydown', key);
     document.body.classList.remove('kkhold'); if(root.KKSay) KKSay.stop(); el.classList.add('out'); setTimeout(() => el.remove(), still() ? 0 : 450);
     if(o.onEnd) o.onEnd(how); if(how === 'go' && o.onGo) o.onGo();
