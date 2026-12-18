@@ -423,6 +423,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 
 <script type="module">
 const DEMO = new URLSearchParams(location.search).has('demo');
+import('./royal/sound.js').then(m => m.default.button(document.querySelector('#home .me'))).catch(() => {});   /* Lane 5: the palace's sounds and the speaker button beside Sign out (docs/world-home/SOUND.md) */
 const API = '__V2_API_URL__';
 const HALLS = [
  {id:'map', name:'The Arena', css:'#1E40AF', pic:'world-r-room-arena', ic:'/pics/ycw-ic-arena.webp', head:'/pics/world-r-room-arena.webp',
@@ -1142,7 +1143,7 @@ async function key(k) {
  if (!r) { if (road && road.code) { road.code(4, 'bad'); setTimeout(dots, 900); } else dots(); say("That code didn't work. Try again."); $('#signin').classList.remove('shake'); void $('#signin').offsetWidth; $('#signin').classList.add('shake'); return; }
   if (r.kind === 'error') { dots(); say('The school server did not answer. Try again in a minute.'); return; }
  say(''); if (r.kind === 'kid' && !DEMO && r.crew === undefined) kidCrewCheck(r);   /* in the background: is he on the Canteen Crew? (never slows his sign-in) */
- if (r.kind === 'staff' || r.kind === 'parent') enterWing(r); else enter(r);
+ self.RoyalSound?.who(r.kind); if (r.kind === 'staff' || r.kind === 'parent') enterWing(r); else enter(r);
 }
 document.querySelectorAll('.keys [data-k]').forEach(b => b.addEventListener('click', () => key(b.dataset.k)));
 document.addEventListener('keydown', e => { if ($('#signin-ui').hidden) return; if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('back'); });
