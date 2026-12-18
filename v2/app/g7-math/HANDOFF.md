@@ -3,6 +3,7 @@
 Session: session_019CjfB5C9Czo8Lgnvr7EfFc, seat taken 2026-12-17 04:50 UTC.
 
 ## NOW
+- **2026-12-18 03:15 UTC, session_01NmKrTjYpvzhGPYFLkqUd61 took 2L2 over (also REV3).** MATH-L7-B passed (REV3 06:05); CHANGES lines and program.json status written. Batch 3 (MATH-L7-C) under way: **circ8 built** (bike wheel; around 3.14 × d, from r double first, area from d halve first, back d = C ÷ 3.14; checker `docs/v2-all/program/l7-checks/chkl7c.js`: 0 bad; G2ONLY 2 OK at 1366 and 390). Exact next step: build **geo8** as "I can find the volume of a prism and a cylinder" (Level 6 vol7 already has boxes and surface area, area7 has the flat shapes: so geo8 = base area × height for a triangle prism and a cylinder, 3.14 × r × r × h), add it to chkl7c.js, then section 4 and ask MATH-L7-C (circ8, geo8). int8 still waits on a rebbe.
 - MATH-L7-A PASSED (REV3); its notes fixed; CHANGES lines written. YARD-K reviewed (Needs work, MISTAKES 81).
 - Level 7 batch 2 (story8, ineq8, prop8, scale8, pct8) is BUILT, section 4 done, and waits for review (LANES MATH-L7-B, asked 2026-12-17).
 - After batch 2: Who's right? in all ten lessons rotates the right person and every person gives a reason (MISTAKES 83, 85); this touched batch 1 after its pass (noted in the MATH-L7-A row).
