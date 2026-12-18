@@ -70,7 +70,7 @@ function buildWords(){
 const endSay = (stars, nb) => { if(window.KKSay) KKSay.speak(nb ? 'A new best! Well done!' : stars===3 ? 'Three stars! Well done!' : 'Well done! Play again?'); };
 /* the Garden's games his lessons have not opened yet: their plaques look locked, and a tap says "Not yet!" where he is (no dead end) */
 function gardenLocked(){ const t=f=>{ try{ return !!f(); }catch(e){ return false; } };
-  return {train:t(()=>trainRounds(trainMet()).length<8), mistake:t(()=>mistakeRounds(trainMet()).length<6), memory:t(()=>memoryPairs().length<4), build:t(()=>buildWords().length<4), pegs:t(()=>pegRound().pool.length<3), trace:t(()=>!traceList().length), race:t(()=>K.raceItems().length<5)}; }
+  return {train:t(()=>trainRounds(trainMet()).length<8), mistake:t(()=>mistakeRounds(trainMet()).length<6), memory:t(()=>memoryPairs().length<4), ends:t(()=>endPairs().length<3), build:t(()=>buildWords().length<4), pegs:t(()=>pegRound().pool.length<3), trace:t(()=>!traceList().length), race:t(()=>K.raceItems().length<5)}; }
 function notYet(t){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>${t}</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; if(window.KKSay) KKSay.speak('Not yet! Your lessons open it.'); }
 function buildPage(){
   const ws=buildWords();
@@ -271,14 +271,19 @@ function mistakePage(){
 function memoryPairs(){ const R=pegRound(), seen=new Set(), out=[];
   for(const it of R.qs.concat(R.L)){ if(it.step!=='let') continue; const P=pegFor(it); if(!P || seen.has(P.name)) continue; seen.add(P.name); out.push({show:it.show, P}); if(out.length===4) break; }
   return out; }
-function memoryPage(){
-  const pairs=memoryPairs(); Stage.off();
-  if(pairs.length<4){ return notYet(`Memory match opens once ${hisName()} has learned 4 letters in his lessons.`); }
-  const order=[0,5,2,7,4,1,6,3], cards=order.map(k=>({pair:k>>1, pic:!!(k&1)}));   // fixed places, letters and pictures mixed
-  let open=[], moves=0, found=0, misses=0, lock=false; Stage.on(); Stage.setCount(0); if(window.KKSay) KKSay.speak('Find the pairs! A letter and its picture.');
-  app.innerHTML=`<section class="panel run memq"><div class="hud"><div class="top"><span>Memory match</span><span class="mmoves">0 turns</span></div></div>
-   <div class="kid"><div class="mgrid">${cards.map((c,k)=>`<button class="mcard" data-k="${k}" aria-label="card ${k+1}"><span class="mback"></span><span class="mface">${c.pic?`<span class="pegpic">${pairs[c.pair].P.svg}</span>`:`<bdi class="hx">${esc(pairs[c.pair].show)}</bdi>`}</span></button>`).join('')}</div>
-   <p class="bhint">Turn two cards. Find a letter and its picture.</p></div>
+/* End partners (ONE-COURSE, from the 2.0 K Kriyah "Partner Match", Unit 9): the same cards, each letter with its end form
+   (כ ך, מ ם, נ ן, פ ף, צ ץ), only end letters his lessons taught. 3 pairs or more. */
+const ENDS = [['כ','ך'],['מ','ם'],['נ','ן'],['פ','ף'],['צ','ץ']];
+function endPairs(){ const G=gardenKnown(), knows=c=>G ? gardenShows(G, c) : K.BANK.some(i=>i.show===c&&K.S.items[i.id]&&K.S.items[i.id].h.length);
+  return ENDS.filter(([a,b])=>knows(a)&&knows(b)).slice(-4).map(([a,b])=>({show:a, end:b})); }
+function memoryPage(mode){
+  const ends=mode==='ends', pairs=ends ? endPairs() : memoryPairs(), np=pairs.length; Stage.off();
+  if(np<(ends?3:4)){ return notYet(ends ? `End partners opens once ${hisName()} has learned 3 end letters in his lessons.` : `Memory match opens once ${hisName()} has learned 4 letters in his lessons.`); }
+  const order=(np===3?[0,3,4,1,2,5]:[0,5,2,7,4,1,6,3]), cards=order.map(k=>({pair:k>>1, pic:!!(k&1)}));   // fixed places, the two halves of each pair apart
+  let open=[], moves=0, found=0, misses=0, lock=false; Stage.on(); Stage.setCount(0); if(window.KKSay) KKSay.speak(ends ? 'Find the partners! A letter and its end letter.' : 'Find the pairs! A letter and its picture.');
+  app.innerHTML=`<section class="panel run memq${ends?' endq':''}"><div class="hud"><div class="top"><span>${ends?'End partners':'Memory match'}</span><span class="mmoves">0 turns</span></div></div>
+   <div class="kid"><div class="mgrid" style="--cols:${np===3?3:4}">${cards.map((c,k)=>`<button class="mcard" data-k="${k}" aria-label="card ${k+1}"><span class="mback"></span><span class="mface">${c.pic?(ends?`<bdi class="hx">${esc(pairs[c.pair].end)}</bdi>`:`<span class="pegpic">${pairs[c.pair].P.svg}</span>`):`<bdi class="hx">${esc(pairs[c.pair].show)}</bdi>`}</span></button>`).join('')}</div>
+   <p class="bhint">${ends?'Turn two cards. Find a letter and its end letter.':'Turn two cards. Find a letter and its picture.'}</p></div>
    <div class="row"><button data-go="home">Stop</button></div></section>`;
   const el=k=>app.querySelector(`.mcard[data-k="${k}"]`), hint=t=>{ app.querySelector('.bhint').textContent=t; };
   app.querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{ handOff(); const k=+b.dataset.k; if(lock || b.classList.contains('up')) return;
@@ -286,17 +291,17 @@ function memoryPage(){
     b.classList.add('up'); open.push(k); Game.Sound.play('sfx-pop-1', .25); if(open.length<2) return;
     moves++; app.querySelector('.mmoves').textContent=moves+(moves===1?' turn':' turns'); const [a,c]=open; open=[];
     if(cards[a].pair===cards[c].pair){ misses=0; found++; [a,c].forEach(x=>el(x).classList.add('done')); Stage.right(el(c), true); Game.Sound.play('sfx-coin-1'); Stage.setCount(found);
-      hint(pairs[cards[a].pair].P.line || 'A pair!'); if(found===4) setTimeout(end, 1300); }
+      hint(ends ? 'Partners! The end letter goes at the end of a word.' : (pairs[cards[a].pair].P.line || 'A pair!')); if(found===np) setTimeout(end, 1300); }
     else { misses++; lock=true; Game.Sound.play('sfx-pop-1', .35); hint('Not a pair. Look, then try again.');
       setTimeout(()=>{ [a,c].forEach(x=>el(x).classList.remove('up')); lock=false;
         if(misses>=2){ const partner=cards.findIndex((x,j)=>j!==c && x.pair===cards[c].pair); el(partner).classList.add('glow'); hint('Look! Its partner glows.'); } }, 1100); } });
   Stage.demo([[el(0), 'Tap a card.'], [el(1), 'Find its partner.']], ()=>{}, (sec=>()=>sec.isConnected && !sec.querySelector('.mcard.up'))(app.querySelector('.memq')), (K.S.memories||[]).length>=3);
-  const end=()=>{ const day=today(), best=Math.min(99,...(K.S.memories||[]).map(b=>b.moves)), nb=moves<best;
-    K.S.memories=(K.S.memories||[]).concat([{day,moves}]).slice(-40); save();
-    const stars=moves<=6?3:moves<=9?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
+  const end=()=>{ const day=today(), best=Math.min(99,...(K.S.memories||[]).filter(b=>(b.mode||'pics')===(mode||'pics')).map(b=>b.moves)), nb=moves<best;
+    K.S.memories=(K.S.memories||[]).concat([{day,moves,mode:mode||'pics'}]).slice(-40); save();
+    const stars=moves<=np+2?3:moves<=np+5?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
     app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
-     <h2>4 pairs in ${moves} turns!</h2><ul class="won"><li>&#9733; ${nb&&best<99?`A new best: <b>${moves}</b> turns!`:best<99?`Your best: ${Math.min(best,moves)} turns`:'Play again to beat it!'}</li></ul>
-     <div class="row"><button class="gold" data-go="memory">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb&&best<99); };
+     <h2>${np} pairs in ${moves} turns!</h2><ul class="won"><li>&#9733; ${nb&&best<99?`A new best: <b>${moves}</b> turns!`:best<99?`Your best: ${Math.min(best,moves)} turns`:'Play again to beat it!'}</li></ul>
+     <div class="row"><button class="gold" data-go="${ends?'ends':'memory'}">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb&&best<99); };
   RUN={race:true, stop:()=>{}}; }
 /* Trace it (the Warm-up Garden, BLUEPRINT: "tracing"): he traces 3 letters with his finger, 3 times each, beside each one's memory picture.
    Fed by the one record: his slipping letters first, then those read right once, then the look-alikes he mixes up, then his newest.

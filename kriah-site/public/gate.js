@@ -365,7 +365,7 @@ async function garden(o){
     guide(front, 2, 'Warm up your eyes and ears! These games are just for you.'); }
   buddy(front, 'jump', 'garden');
   // HOS-1218-14: the games float on a ring of picture icons (like 2.0's Royal Road rooms), the front one's name under it; the way back stays a quiet plaque
-  const GAMES = [['catch','Catch the letter','ycw-ic-games'],['build','Build the word','ycw-ic-blocks'],['pegs','Which picture?','ycw-ic-detective'],['trace','Trace it','ycb-ic-worksheet'],['train','The letter train','kkriyah-toytrain'],['mistake','Find the mistake','kkriyah-yaakov-think'],['memory','Memory match','ycw-ic-detective'],['listen','Listening game','ycw-ic-music'],['race','One-minute race','ycw-ic-trophy']];
+  const GAMES = [['catch','Catch the letter','ycw-ic-games'],['build','Build the word','ycw-ic-blocks'],['pegs','Which picture?','ycw-ic-detective'],['trace','Trace it','ycb-ic-worksheet'],['train','The letter train','kkriyah-toytrain'],['mistake','Find the mistake','kkriyah-yaakov-think'],['memory','Memory match','ycw-ic-detective'],['ends','End partners','kkriyah-shoe'],['listen','Listening game','ycw-ic-music'],['race','One-minute race','ycw-ic-trophy']];
   const firstOpen = Math.max(0, GAMES.findIndex(([g]) => !LK[g]));
   front.insertAdjacentHTML('beforeend', `<nav class="kkring kkgames" aria-label="Games">${GAMES.map(([g,t,ic])=>
     `<button class="kkri ${LK[g]?'kklocked':''}" data-g="${g}"><img class="kkrimg" alt="" src="${A(ic)}"><b class="kkrname"><span>${t}</span>${LK[g]?'<small><i aria-hidden="true">&#128274;</i> Not yet</small>':''}</b></button>`).join('')}</nav>

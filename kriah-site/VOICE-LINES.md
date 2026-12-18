@@ -198,7 +198,7 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | shelf-off | Taken down. |
 
 ### Names of places (said when he points at them, `KKSay.label`)
-Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups · Add a reader · Catch the letter · Build the word · Which picture? · Listening game · One-minute race · Trace it · The letter train · Find the mistake · Memory match · Back to the courtyard
+Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups · Add a reader · Catch the letter · Build the word · Which picture? · Listening game · One-minute race · Trace it · The letter train · Find the mistake · Memory match · End partners · Back to the courtyard
 
 ### The showing hand in the games (`Stage.demo`, said with `KKSay.label`)
 | id | Words |
@@ -220,6 +220,7 @@ Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups
 | memory-start | Find the pairs! A letter and its picture. |
 | demo-card | Tap a card. |
 | demo-partner | Find its partner. |
+| ends-start | Find the partners! A letter and its end letter. |
 | tour-kingdom | This is your kingdom! |
 | tour-road | Your road starts here. |
 | tour-here | You are here! |
