@@ -133,10 +133,16 @@ export async function createTown(canvas) {
   /* chapter 7: Reb Ephraim waits on the bridge; the missing box shows when the last lantern is lit */
   cut('reb-ephraim', 2.05, 733 / 1100, 1.75, 1.1, -1.4, river); const tbox = cut('tzedakah-box', 0.8, 1, 0.8, 1.1, -0.9, river); tbox.visible = false;
   const boxGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85 })); boxGlow.scale.set(2.2, 2.2, 1); boxGlow.position.y = 0.45; tbox.add(boxGlow);   /* the found box glows, so it reads from the end view (CASE-ART3 note) */
+  /* the post office and the newspaper office wear their painted shop signs (GAME-E4-3, J5's last unused pictures); these halls face
+     the boy at the street's end, so the sign hangs flat on the front above the door (a sign out from the wall would be edge-on)
+     /pics/game-e4-sign-post.webp /pics/game-e4-sign-herald.webp (named in full for the build) */
+  function frontSign(name, d, z0) { const t = TL.load('/pics/game-e4-sign-' + name + '.webp'); t.colorSpace = THREE.SRGBColorSpace;
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.3, transparent: true, alphaTest: 0.05 }));
+    sg.position.set(0, 3.75, z0 + d / 2 + 0.14); placeG.add(sg); }
   const PLACES = {
     c1: () => { [[-3.5, 0, '#b8442f'], [0, -1.6, '#2f6ea8'], [3.5, 0, '#3f8a4a']].forEach(s => placeG.add(stall(s[0], s[1], s[2]))); cut('baker', 2.0, 733 / 1100, -4.6, 0, 0.2, placeG); },
-    c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); cut('/pics/kabc-pic-mailbox.webp', 1.5, 1, 3.2, 0, -0.4, placeG);   /* the post box: the library's painted mailbox, not a red box (RULES 17) */  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
-    c3: () => { const h = hall(10, 7.5, 7, plasterM, tileM); h.position.z = -4; placeG.add(h); const press = box(1.4, 1.6, 1, brassM); press.position.set(-3.2, 0.8, 0); placeG.add(press); },
+    c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); frontSign('post', 6, -4); cut('/pics/kabc-pic-mailbox.webp', 1.5, 1, 3.2, 0, -0.4, placeG);   /* the post box: the library's painted mailbox, not a red box (RULES 17) */  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
+    c3: () => { const h = hall(10, 7.5, 7, plasterM, tileM); h.position.z = -4; placeG.add(h); frontSign('herald', 7, -4); const press = box(1.4, 1.6, 1, brassM); press.position.set(-3.2, 0.8, 0); placeG.add(press); },
     c4: () => { const h = hall(14, 7, 8, sandM, slateM); h.position.z = -6; placeG.add(h); const tw = box(3, 17, 3, sandM); tw.position.set(0, 8.5, -6);   /* tall enough that the clock clears the hall's roof */ placeG.add(tw);
       /* the clock face: the library's painted clock (kabc-pic-clock-nohands, RULES 17); code turns its two hands */
       const ct = TL.load('/pics/kabc-pic-clock-nohands.webp'); ct.colorSpace = THREE.SRGBColorSpace;
