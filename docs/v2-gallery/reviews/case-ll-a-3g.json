@@ -1,0 +1,19 @@
+{
+ "batch": "CASE-LL-A",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of the Case Files",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read every document of all 24 levels against its key and its lesson header (bank.js LDATA; Levels 2-3 by me, Levels 4-6 by one helper, its findings checked against bank.js); script check: every spot/fix item differs from its fixed form in exactly one tappable word; node v2/tests/case.js: all ok (1366 and 390, a miss each, 0 errors).",
+ "verdict": "NEEDS WORK (small): 1 two-right fix, a few wording notes. 0 wrong keys.",
+ "levels": {
+  "G213 G232 G233 G303 G306 G314 G317 G320 G324 G328 G331 G335 G338 G363": {"verdict": "Pass", "wrong_answers": [], "note": "G314: a short compound with no comma is keyed wrong; g3-14 teaches the comma as a firm rule, so accepted."},
+  "G411 G437 G438 G514 G635": {"verdict": "Pass", "wrong_answers": []},
+  "G440": {"verdict": "Needs work", "two_right": ["bank.js 959 'Dear Shimon' offers Shimon! and 962 'Dear Dr. Katz' offers Katz!: 'Dear Shimon!' is accepted in friendly letters. Use Shimon? / Katz? (or Shimon;) as the wrong mark."]},
+  "G436": {"verdict": "Pass, note", "note": "875/876/880 offer No! / Shmuli! / Well!. The rest of each sentence stays lowercase, so they are wrong as shown, but '!' after No/Well/a name is a mark grown-ups use; g5-5 already keeps 'Wow!' out for this. Safer: No? / Shmuli? / Well?. Same at 375."},
+  "G439": {"verdict": "Pass, note", "note": "933 'On Sun. the press is quiet.' reads like a sentence end before small 'the', and Sun is also a word. Better: 'The press is quiet on Sun.'"},
+  "G505": {"verdict": "Pass, note", "note": "967/985 'Please, Dovid, ...': the comma after Please looks like the stray one; drop 'Please,'. Speech after a colon with no talking marks may look like a mistake to a boy fresh from G437."},
+  "G508": {"verdict": "Pass, note", "note": "998 'The rain stopped and the town...': first clause of 3 words, the comma is optional in many guides; lengthen it."}
+ },
+ "scores": {"look": 4, "correctness": 4, "excitement": 4, "fun": 4, "feel": 4},
+ "result": "Fix G440 (two '!' wrong marks) before the batch counts as passed; the notes are optional and cheap."
+}
