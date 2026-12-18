@@ -7,8 +7,8 @@ Lane 6 plays the whole morning as each made-up user after every merge into `clau
 ## HANDOFF (Lane 6)
 - **Branch:** `claude/optimistic-cori-uznqdl` (claim `claude/royal-claim-lane6`), made from `claude/royal-road`.
 - **Preview page for the HoS:** https://claude.ai/artifact/NBdcKZtUdKenRa6Bn1MW6g (artifact slug ab8be91f-8cde-443d-af5c-4e7cebaef69d; private until shared from its page). Baseline version now; new pictures after each merge.
-- **Done:** look after merge aa45388 (Lane 1 split + Lane 4 module; see below). Before that: baseline look of `claude/royal-road` at `a61eadd` (before any lane merged): boy, boy in class, crew boy, staff, parent, both sizes, plus "reduce motion" and no 3D. The look tool `tools/royal-look.js`.
-- **Next step:** when `claude/royal-road` moves past aa45388, `git merge origin/claude/royal-road`, rebuild, run the tool, compare with the baseline below (the split must match frame for frame), log what changed, update the preview page.
+- **Done:** looks after merges 709e0f4 (Lanes 2 and 5) and aa45388 (Lane 1 split, Lane 4 module); see below. Before that: baseline look of `claude/royal-road` at `a61eadd` (before any lane merged): boy, boy in class, crew boy, staff, parent, both sizes, plus "reduce motion" and no 3D. The look tool `tools/royal-look.js`.
+- **Next step:** when `claude/royal-road` moves past 709e0f4, `git merge origin/claude/royal-road`, rebuild, run the tool, compare with the baseline below (the split must match frame for frame), log what changed, update the preview page.
 - **Waits on:** every lane's merges. Until then, nothing in shared code is touched.
 
 ## Baseline, 2026-12-18 (`claude/royal-road` at a61eadd, before any lane)
@@ -16,16 +16,16 @@ No page errors and no missing files for any user, size or mode.
 
 | # | Where | What a boy (or grown-up) sees | Owner | Status |
 |---|---|---|---|---|
-| B1 | Chromebook, at the doors | Carved door names are about 9–10 px tall; a Grade 2 boy cannot read them (audit 6). | Lane 2 | open |
-| B2 | Chromebook, at the doors | Pointing the mouse at the middle door shows no visible light at film size. | Lane 2 | open |
+| B1 | Chromebook, at the doors | Carved door names are about 9–10 px tall; a Grade 2 boy cannot read them (audit 6). | Lane 2 | nearly fixed by Lane 2: at the doors the capitals now measure 17–18 px by Lane 6 (dark letter rows on a 1366×768 frame); Lane 2 measures 19–21 px. Goal 18 px: agree on the measure, then a touch bigger if needed |
+| B2 | Chromebook, at the doors | Pointing the mouse at the middle door shows no visible light at film size. | Lane 2 | fixed by Lane 2: the door he points at lights and its leaves part with gold light (seen 709e0f4) |
 | B3 | Phone, sign-in and walk | The round arrows show on top of the gold coins as soon as he types, and through the whole walk (audit 9). | Lane 1 | fixed by Lane 1 (f510086), seen aa45388 |
 | B4 | Phone, at the doors | "Good morning, PREVIEW" and the money sit on top of the TASHBAR frieze. Same with "reduce motion". | Lane 1 | left as it is by Lane 1 for now: moving the band below the greeting would shrink the door names (B1) |
 | B5 | Phone, next door | The name plate of the door he moved to ("My Money", blue ring) sits under the left arrow, half covered. | Lane 1 (arrows) / Lane 2 (names) | Lane 1: could not see it after the arrows fix (arrows at the bottom, names at the frieze); please look again |
 | B6 | Phone, back from a hall | Escape (Home) puts him back far down the avenue, not at the doors where he was: names too small, he must walk again. On Chromebook he comes back to a middle spot, also not at the doors. | Lane 1 (camera, `road.js`) | fixed by Lane 1: back Home he stands at the doors, in front of the door he came out of, and it shuts behind him (phone and Chromebook checked) |
 | B7 | Staff, both sizes | 7777 walks the full avenue (about 12 s) before Headquarters opens. The HoS wants staff in within 1.5 s. | Lane 1 | fixed by Lane 1: Headquarters open under 2 s at both sizes, seen aa45388 |
 | B8 | No 3D, boy | A gold **Start** stands in "My Learning · today: Coming to 2.0" even with nothing assigned. The HoS: the one gold Start is on the Morning Door, and only when he has work. | Lane 3 (Start) / Lane 2 (no-3D look) | open |
-| B9 | No 3D, sign-in | A small white keypad card with plain numbers, not the gold coins (audit 10). | Lane 2 | open (planned) |
-| B10 | No 3D, boy | The halls are small plain cards with 7 px grey lines under each name. Arrow-up does not open My Learning (it does in 3D). | Lane 2 | open |
+| B9 | No 3D, sign-in | A small white keypad card with plain numbers, not the gold coins (audit 10). | Lane 2 | fixed by Lane 2: no 3D now has the gold coins on the painting (seen 709e0f4) |
+| B10 | No 3D, boy | The halls are small plain cards with 7 px grey lines under each name. Arrow-up does not open My Learning (it does in 3D). | Lane 2 | mostly fixed by Lane 2: painted door buttons with big names; arrow-up opens My Learning on Chromebook. See N3, N4 |
 | B11 | No 3D, staff on phone | Only a small "ENTER HEADQUARTERS" plate on the painting; easy to miss. | Lane 1 (staff) | fixed by Lane 1: without 3D staff land in Headquarters with clear buttons, seen aa45388 |
 | B12 | Speed | Measured again with real bytes: 1.76 MB by 3 s after opening, at both sizes (three.js 655 KB, the page 198 KB, the two gate paintings 376 KB, road.js 89 KB). Under the 2 MB goal; keep it there after the split. | Lane 1 | ok, watch |
 | B13 | Phone, My Learning | The gold title "MY LEARNING" on the bright window is hard to read. | Lane 3 | open |
@@ -34,6 +34,17 @@ Kept as they are by the HoS (not problems): the "Coming to 2.0" room tiles, the 
 
 ## After each merge
 (newest first: date, `claude/royal-road` commit, what changed, new problems with their owner, problems closed)
+
+### 2026-12-18 ~07:00 UTC, `claude/royal-road` at 709e0f4 (Lane 2 palace: names, life, lawns, no-3D look; Lane 5 sound)
+- Played: boy, boy in class, staff, parent at both sizes; boy and staff without 3D; boy on phone with "reduce motion". No page errors, no missing files (only N1's caught console line without 3D).
+- First screen 0.9–1.1 MB.
+- Closed: B2, B9. Nearly: B1 (17–18 px by my measure). Mostly: B10.
+- Still open: B4 (left as is by Lane 1), B5 (phone: the door name plate under the left arrow), B8 (gold Start, nothing assigned), B13, N1.
+- **N2 (Lane 5, small):** on a phone the speaker button sits in the middle of the top bar, between the money and Sign out, and during the walk it sits on the TASHBAR name. The plan says "beside Sign out".
+- **N3 (Lane 2, small):** no 3D on a phone: the first arrow-right only lights the door and does not move; arrow-left then moves to My Library. Keys should move one door each press, both ways.
+- **N4 (Lane 3 / Lane 2):** no 3D, inside My Learning: 17 small chips in two rows at the bottom (Kodesh, Chumash Lab, ... Building) with words about 8 px tall on a Chromebook. Too small to read. Lane 3's garden of work will replace this; until then bigger chips.
+- **N5 (Lane 3 / Lane 2):** no 3D, at the doors: the "My Learning · today: Coming to 2.0" card with its gold Start sits over the bottom of the middle door on both sizes (part of B8).
+- Not seen: motion and sound (stills cannot show them; Lane 2 and Lane 5 checked their own); the K-1 castle (not wired yet).
 
 ### 2026-12-18 ~06:10 UTC, `claude/royal-road` at aa45388 (Lane 1 split, B6 fix, staff fast path; Lane 4 K-1 castle module and picture order 14)
 - Played: boy, boy in class, crew boy, staff, parent at both sizes; boy and staff without 3D. No page errors, no missing files.
