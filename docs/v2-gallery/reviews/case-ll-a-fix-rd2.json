@@ -1,0 +1,45 @@
+{
+ "batch": "CASE-LL-A-FIX",
+ "reviewer": "session_01NmKrTheSif6umrBhqSUiss (RD2/GAME6, built none of the Case)",
+ "date": "2026-12-18 14:31 UTC",
+ "kind": "re_review",
+ "how": "Read every changed document in v2/app/games/case/bank.js against reviews/case-ll-a-3g.json and the miss path in game.js and the swoop in world.js against reviews/case-zoom-3g.json. node v2/tests/case.js: 20 ok, 0 FAIL (bank 1016 documents; M1 at 1366 and S1, Q1, X1, F1 at 390, each with misses).",
+ "verdict": "PASS",
+ "wrong_answers": [],
+ "levels": {
+  "G440": {
+   "verdict": "Pass",
+   "checked": "Dear Shimon: wrong marks Shimon. / Shimon?; Dear Dr. Katz: Katz. / Katz?; Dear Chaim and Dear Reb Tzvi the same. No '!' left that a letter could use."
+  },
+  "G436": {
+   "verdict": "Pass",
+   "checked": "No / Shmuli / Well / Avi wrong marks are now . and ?; line 375 too."
+  },
+  "G439": {
+   "verdict": "Pass",
+   "checked": "'Wed. and Sun are quiet days at the press.' -> 'Sun.': no sentence end before a small word now."
+  },
+  "G505": {
+   "verdict": "Pass",
+   "checked": "'Thank you, Dovid, for the pen.' and 'Come here, Dovid, and sit.': a name in the middle, one comma each side; the stray 'Please,' is gone."
+  },
+  "G508": {
+   "verdict": "Pass",
+   "checked": "'The heavy rain stopped at last, and the town came out to read the notice.': first part long enough that the comma is not optional."
+  }
+ },
+ "fixed": [
+  "A miss clears every .cf-trick and cancels the pending streak name (clearTimeout(popT)) before the wrong sound: no show over a miss (RULES 20).",
+  "'Super sleuth!' swoops the camera to the trick and eases back (world.js)."
+ ],
+ "scores": {
+  "look": 4,
+  "correctness": 4,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4
+ },
+ "notes": [
+  "Still optional from the first review: G505 speech after a colon with no talking marks ('Reb Tzvi says to his helper: Thank you, ...') may look like a mistake to a boy fresh from talking marks."
+ ]
+}
