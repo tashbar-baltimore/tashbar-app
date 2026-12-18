@@ -63,6 +63,9 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | les-treasure | A treasure word! You can read it! |
 | les-castle | The castle is yours! |
 | les-jewel | Well done! A new jewel for your crown. |
+| les-jewels | Well done! New jewels for your crown! |
+| les-done | Well done! |
+| les-chest | Every one you read right the first time goes in your chest! |
 | les-proud | I am proud of you. Tomorrow it gets easier! |
 | les-rest | Let's rest a moment. Breathe with the lantern. |
 | str-guard | Royal stretch! Stand up tall like a guard! |
