@@ -46,15 +46,29 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
   L03.05 'words that mean look' (the tooth story is a search).
 
 ## Exact next step
-6. RD-L3-B: Needs work (5 build wrong answers) -> FIX: 1 more (r3-6 'two' decoy; now 'Eli runs to the garden.') -> FIX2: 2L said r3-9's
-   alts kept the wrong word (MISTAKES 104; decided: a Fix it has one answer; tag-on items became taps). RD-L3-B-FIX3 waits for re-review. Review gate: no new reading lessons until it is reviewed; do
-   reviews as REV5 meanwhile. When it comes back: fix every note, re-run the play test, rdcheck, gr-check, audit, mk. Then Level 4
-   (RDG.L04.01-08, program.json; Level 4 rule 11 = Level 3 spelling taught; check decodable.py for the Level 4 limits first).
-   2026-12-18 ~03:00: r4-1 "The Mice and the Maaser" (RDG.L04.01, Prove it; week/weak) was built while RD-L3-B-FIX waited:
-   that broke the review gate (PROMPT-V6 line 131), my slip. It is finished and checked (two-right test; gr-check 18%; choices
-   0 guessable; Level 4 rule 11: only taught -ed/-ing endings flagged; G2ONLY 2 OK 0 FAIL at 1366 and 390; screens looked at)
-   and goes to review as the first lesson of RD-L4-A. Nothing more is built until RD-L3-B-FIX passes. Then r4-2..r4-5
-   (story 2 Tzedakah With Honor, reading-sages/02-tzedakah-honor.md, for L04.02) and send RD-L4-A (r4-1..r4-5).
+7. (session_01T4M7XmK4XtwSBwhjW8TZ35, 2026-12-18 06:05-07:00 UTC) RD-L3-B passed (REV3, FIX3). **Level 4 Lessons 2-5 built**
+   (r4-2 reason, Tzedakah With Honor; r4-3 figurative phrases, Yehuda's Siyum; r4-4 infer, The Late Bus, for/four/fur; r4-5 message,
+   The Wallet on the Bench, said-words). r4-1 fixed: the Reuven build tile kept small (MISTAKES 101, now `low: false`); its teach texts
+   moved to `ix()` (place found from the phrase). **RD-L4-A (r4-1..5) waits for review**: the review gate is on, no new reading
+   lessons until it comes back. When it does: fix every point, re-run the play test (G2ONLY), tworight, gr-check, audit, mk.
+   Then Level 4 Lessons 6-8 (RDG.L04.06 nonfiction steps, the bees; L04.07 biography card; L04.08 sum it up), RD-L4-B.
+   Then Levels 1-2 (her decodable stories; rule 11: Level 1 = her Grade 1 book patterns only, Level 2 = the unit's taught patterns:
+   run `decodable.py` rules on every word), then Level 5.
+   Waits on: a REV seat for RD-L4-A.
+
+## Decided (and why), Level 4
+- Teach texts have no quote marks and no colons: the stage's word split (PV.WTOK) drops them, so "That was a piece of cake!" he says
+  showed as That was a piece of cake! he says. Every teach step finds its words with `ix(text, phrase)` (it throws if the phrase is
+  missing), never hand-counted places.
+- Who's right? in Level 4: right faces rotate over the Glen Avenue Crew plus Chaim, Naftali, Dovid; the story's own boy is never a
+  Who's right? person in his story; Avi is not used (he was wrong 6 times, never right: MISTAKES 99).
+- Said-words: each blank pinned by a mark or a scene (?, Shh and a sleeping baby, Fire!); 'cried' never in the sort (it can mean
+  called out), 'murmured' never next to a quiet 'yes'.
+- Level 4 stories: 1-2 from her Our Sages (as decided), 3-5 our own, with the Levels 4-5 cast and their library pictures.
+
+## For the engine's owner (3L, gr-unit.js; not changed here)
+- A teach line can wrap before its last mark: at 390 "He sits next to Binyamin ." put the period alone on the next line (the word spans
+  are inline-blocks, so the browser may break between a word and its mark). Worked around in r4-4 by a shorter line.
 
 ## Open
 - Pita the donkey: 'he' in r3-6 and the g1-ding catalog rows; 'her' in g3-62 and some g1-pita rows. One pronoun for the cast note
