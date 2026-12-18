@@ -176,14 +176,8 @@ module.exports.page = async function (pg, map) {
       if (window.KQX && KQX.ok()) { await go('games'); click('games', '[data-cy="kq"]'); await sleep(60); const kq = document.getElementById('kkov'); o.kq = !!kq && hostOk('kq') && !!(pageOf('kq') || {}).contains && pageOf('kq').contains(kq) && !document.querySelector('.kkov');
         K.close('kq'); o.kqBack = !document.getElementById('kkov') && !!pageOf('games');
         await go('games'); click('games', '[data-cy="kqk"]'); await sleep(60); const kq2 = document.getElementById('kkov'); o.kqk = !!kq2 && /"kodesh":true/.test(kq2.querySelector('iframe').srcdoc || ''); K.close('kq'); }
-      /* Torah Games (TorahGames.org): a list of games; each opens in a sealed frame that cannot leave for another site; Close and Escape shut it */
-      { await go('games'); o.tgTile = !!pageOf('games').querySelector('.tlk-tile[data-cy="tg"]'); click('games', '[data-cy="tg"]'); await sleep(40); screen('games', 'torah games', true);
-        const tp = pageOf('games'), tl = [...tp.querySelectorAll('.tlk-tile[data-cy="tgplay"]')]; o.tgList = tl.length >= 20 && !/Alef Beis|Gematria/.test(tp.textContent);
-        tl[1].click(); await sleep(40); const ov = document.getElementById('tgov'), fr = ov && ov.querySelector('iframe'), sb = fr ? String(fr.getAttribute('sandbox')) : '';
-        o.tgFrame = !!fr && /^https:\/\/torahgames\.org\/wp-content\/games\//.test(fr.src) && /allow-scripts/.test(sb) && !/top-navigation|allow-popups|allow-forms|allow-modals/.test(sb) && !!ov.querySelector('.tlk-x[data-tg="x"]') && !!pageOf('games');
-        ov && ov.querySelector('[data-tg="x"]').click(); await sleep(20); o.tgClose = !document.getElementById('tgov') && !!pageOf('games');
-        tl[0].click(); await sleep(20); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await sleep(20); o.tgEsc = !document.getElementById('tgov') && !!pageOf('games');
-        tl[0].click(); await sleep(20); K.closeAll(); await sleep(20); o.tgShut = !document.getElementById('tgov'); }
+      /* Torah Games was taken out (HoS 2026-12-17): no tile, no list, and nothing in the Pavilion points to torahgames.org */
+      { await go('games'); const gp = pageOf('games'); o.tgGone = !!gp && !gp.querySelector('[data-cy="tg"],[data-cy="tgplay"],iframe[src*="torahgames"]') && !/torahgames/i.test(gp.innerHTML) && !document.getElementById('tgov'); }
       /* the Workshop and its two doors */
       const ws = async (id, g, m) => { boy(id, g, m, true); K.closeAll(); const shown = K.shown('workshop'); K.go('workshop'); await sleep(60); const p = pageOf('workshop');
         const r = { shown, bb: !!(p && p.querySelector('.tlk-tile[data-cy="bb"][data-shdoor="blockbuilders"]')), cl: !!(p && p.querySelector('.tlk-tile[data-cy="clab"][data-shdoor="chumashlab"]')) }; if (p) screen('workshop', 'workshop', false); return r; };
@@ -235,14 +229,13 @@ module.exports.page = async function (pg, map) {
   chk(o.mixTile && rOk(o.mix), 'the Daily Mix starts from the Pavilion as a round: the lesson frame at once with the clock and money, then one shell page with what happened, Practice for the missed skill, one gold Done (got ' + JSON.stringify(o.mix) + ')');
   chk(rOk(o.mr) && o.mrDue === 0, 'Keep it strong plays as a round and lands on one shell page; its skills move on to the next review day (got ' + JSON.stringify([o.mr, o.mrDue]) + ')');
   chk(o.kq !== false && o.kqk !== false && o.kqBack !== false, 'Kodesh Quest opens in a shell page (house, Back, clock and money on top; all lands, and Kodesh lands only), and Back returns to the Pavilion (got ' + JSON.stringify([o.kq, o.kqk, o.kqBack]) + ')');
-  chk(o.tgTile && o.tgList, 'the Pavilion shows Torah Games, and its list has 20 or more games (not Alef Beis Game or Gematria Grapes)');
-  chk(o.tgFrame && o.tgClose && o.tgEsc && o.tgShut, 'a Torah Game opens over the Pavilion in a sealed torahgames.org frame (no leaving the page, no pop-ups), with the kit Close; Close, Escape and leaving the Pavilion shut it');
+  chk(o.tgGone, 'Torah Games is gone: the Pavilion has no Torah Games tile and nothing that opens torahgames.org');
   chk(o.w5m3 && o.w5m3.shown && o.w5m3.bb && o.w5m3.cl, 'a grade 5 boy at Math level 3 sees Block Builders (door blockbuilders) and the Chumash Lab (door chumashlab) (got ' + JSON.stringify(o.w5m3) + ')');
   chk(o.w5m6 && !o.w5m6.bb && o.w5m6.cl, 'Block Builders is not shown above Math level 4 (got ' + JSON.stringify(o.w5m6) + ')');
   chk(o.wTest && o.wTest.bb && o.wTest.cl, 'a TEST- boy sees both workbooks (got ' + JSON.stringify(o.wTest) + ')');
   chk(o.w2m6 && !o.w2m6.shown && !o.w2m6.bb && !o.w2m6.cl, 'a grade 2 boy above Math level 4 sees no Workshop (got ' + JSON.stringify(o.w2m6) + ')');
   chk(o.bbOpen && o.clOpen && o.bbBack && o.clBack, 'the Block Builders and Chumash Lab tiles open their workbooks in a shell page (house, Back, clock and money on top; no old top bar or floating door), and Back returns to the Workshop (got ' + JSON.stringify([o.bbOpen, o.clOpen, o.bbBack, o.clBack]) + ')');
   chk(o.left === 0, 'no page is left open');
-  if (!fails.length) oks.push('new shell D (city games): ' + (o.screens || 0) + ' screens with only kit buttons, one house top left, Back only inside, no money; open all day (everything is learning); K-1 sees nothing; Arena (' + (o.calls || []).length + ' server calls: ' + (o.calls || []).join(', ') + '), lesson through SHK.openLesson; Mistake Detective to a rank; Daily Mix and Keep it strong as rounds; Kodesh Quest; Torah Games in a sealed frame; Workshop doors (Block Builders Math 2-4 or TEST-, Chumash Lab grade 3+ or TEST-)');
+  if (!fails.length) oks.push('new shell D (city games): ' + (o.screens || 0) + ' screens with only kit buttons, one house top left, Back only inside, no money; open all day (everything is learning); K-1 sees nothing; Arena (' + (o.calls || []).length + ' server calls: ' + (o.calls || []).join(', ') + '), lesson through SHK.openLesson; Mistake Detective to a rank; Daily Mix and Keep it strong as rounds; Kodesh Quest; no Torah Games; Workshop doors (Block Builders Math 2-4 or TEST-, Chumash Lab grade 3+ or TEST-)');
   return { fails, oks };
 };
