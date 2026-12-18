@@ -83,7 +83,10 @@ function title() {
 /* The story SHOWN (GSHARED, GREAT-GAMES 1): three paintings that play by themselves, one voice line each, the first time only.
    Library paintings until the GAME-E4-3 story scenes come (then game-e4-story-open and the c1-c7 scenes take their place). */
 const PIC = { shul: '/pics/kkriyah-shul.webp', street: '/pics/g1-shabbos-street-bg.webp', square: '/pics/g1-clock-tower-town-bg.webp', market: '/pics/g1-market-square-bg.webp',
-  tzvi: '/pics/game-e4-reb-tzvi.webp', boys: '/pics/game-e4-boys.webp', ephraim: '/pics/game-e4-reb-ephraim.webp', baker: '/pics/game-e4-baker.webp', clerk: '/pics/game-e4-clerk.webp', box: '/pics/game-e4-tzedakah-box.webp' };
+  tzvi: '/pics/game-e4-reb-tzvi.webp', boys: '/pics/game-e4-boys.webp', ephraim: '/pics/game-e4-reb-ephraim.webp', baker: '/pics/game-e4-baker.webp', clerk: '/pics/game-e4-clerk.webp', box: '/pics/game-e4-tzedakah-box.webp',
+  /* GAME-E4-3 story paintings (came 2026-12-17; used from J5): the case opens on the empty shelf, each clue found shows its scene */
+  open: '/pics/game-e4-story-open.webp', c1: '/pics/game-e4-story-c1.webp', c2: '/pics/game-e4-story-c2.webp', c3: '/pics/game-e4-story-c3.webp', c4: '/pics/game-e4-story-c4.webp',
+  c5: '/pics/game-e4-story-c5.webp', c6: '/pics/game-e4-story-c6.webp', c7: '/pics/game-e4-story-c7.webp' };
 const WHO = { tzvi: 'Reb Tzvi of the Herald', boys: 'Avi and Dov', ephraim: 'Reb Ephraim the gabbai', baker: 'The baker', clerk: 'The post office clerk', box: 'The tzedakah box' };
 const who = (k, side, h) => ({ pic: PIC[k], alt: WHO[k], side: side, h: h || 60 });
 function story(done) {
@@ -91,15 +94,20 @@ function story(done) {
   ui.innerHTML = ''; W.shot('title');
   GKIT.opening({ title: 'The Case Files', music: 'mus-silly-think',
     scenes: [
-      { bg: PIC.shul, alt: 'The shul, quiet before Pesach', line: 'Two weeks before Pesach, the shul’s tzedakah box is gone!', who: [who('boys', 'right', 52)] },
+      { bg: PIC.open, alt: 'Reb Tzvi and the boys point at the empty place on the shul shelf', line: 'Two weeks before Pesach, the shul’s tzedakah box is gone!', who: [] },
       { bg: PIC.street, alt: 'A quiet street of Lanternford', line: 'Reb Tzvi of the Herald reads every note in town.', who: [who('tzvi', 'left', 64)] },
       { bg: PIC.square, alt: 'The town square with its clock tower', line: 'One wrong mark can fool everyone. Help us find it!', who: [who('tzvi', 'left', 62), who('boys', 'right', 50)] }],
     onDone: () => { GKIT.music.play(null); done(); } });
 }
 /* the payoff SHOWN on a win: the place, the people of that chapter walk in and cheer, one line, the stars (GSHARED 4) */
+const STORYALT = { c1: 'The baker points down the misty street where a cart takes a box away', c2: 'The clerk holds a sealed letter and points at Town Hall',
+  c3: 'Two townsmen tell Reb Tzvi what they saw', c4: 'A councilman raises a calm hand at Town Hall', c5: 'Townsmen look relieved by the notice board',
+  c6: 'The Rav hands Reb Tzvi an old iron key', c7: 'Reb Ephraim holds up the tzedakah box, full; everyone cheers' };
 const PAY = { c1: ['market', 'baker'], c2: ['street', 'clerk'], c3: ['street', 'tzvi'], c4: ['square', 'tzvi'], c5: ['street', 'tzvi'], c6: ['shul', 'ephraim'], c7: ['shul', 'ephraim'] };
-function payoff(ch, line, stars, closed, then) {
+function payoff(ch, line, stars, closed, then, clue) {
   if (!window.GKIT) return then();
+  /* a clue found (or the case closed) shows that chapter's story painting: the people are in it, so no cut-outs walk in */
+  if (clue || closed) return GKIT.payoff({ bg: PIC[closed ? 'c7' : ch] || PIC.shul, alt: STORYALT[closed ? 'c7' : ch] || 'Lanternford', who: [], line: line, stars: stars, go: 'Next', jingle: closed ? 'game-sfx-sparkle' : 'game-jingle-chapter', onDone: then });
   const p = PAY[ch] || PAY.c1, ppl = closed ? [who('boys', 'left', 52), who('ephraim', 'right', 64)] : [who(p[1], 'left', 62), who('boys', 'right', 50)];
   GKIT.payoff({ bg: PIC[closed ? 'shul' : p[0]], alt: 'Lanternford', who: ppl, line: line, stars: stars, go: 'Next', jingle: closed ? 'game-sfx-sparkle' : 'game-jingle-chapter', onDone: then });
 }
@@ -173,7 +181,7 @@ function next() {
   /* GDIR change 4, Suspense: the last 3 notes of a run are the big clue: the street darkens, one lantern burns, the music turns tense */
   if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); S.banner('<b>The big clue!</b> Last ' + (R.q.length - R.k + R.again.length + 1) + ' notes.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true; SFX.paper();
-  const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, tag = R.big ? 'The big clue: ' + left + ' left' : again ? 'Again' : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
+  const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, tag = R.big ? 'The big clue: ' + left + ' left' + (again ? ' · Again' : '') : again ? 'Again' : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
   inp = { kind: it.kind, picks: [], v: [] };
   $('#desk').innerHTML = '<div class="cf-doc"><div class="cf-dochead"><small' + (R.big ? ' class="cf-big"' : '') + '>' + esc(tag) + '</small><span class="cf-ask">' + esc(ask) + '</span>' +
     '<button class="cf-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path d="M8 18h8l11-9v30l-11-9H8z" fill="#7a2a00"/><path d="M33 16c3 2 5 5 5 8s-2 6-5 8M37 10c5 3 8 8 8 14s-3 11-8 14" stroke="#7a2a00" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button><button class="cf-how" id="how">How to do it</button></div>' +
@@ -366,7 +374,7 @@ function finish() {
   const again = () => r.boss ? start(null, r.boss) : start(r.lv);
   if (win && !r.shown) { r.shown = true; const closed = r.boss && r.ch === 'c7';
     const line = closed ? 'Case closed! The tzedakah box is back, in time for Pesach!' : r.boss ? 'Clue found! It goes up on the case board.' : 'Notes read! They go up on the case board.';
-    const stars = r.boss ? 3 : (ok >= 19 ? 3 : 2); ui.innerHTML = ''; return payoff(r.ch, line, stars, closed, () => endCard(r, html, say, win, again)); }
+    const stars = r.boss ? 3 : (ok >= 19 ? 3 : 2); ui.innerHTML = ''; return payoff(r.ch, line, stars, closed, () => endCard(r, html, say, win, again), !!r.boss); }
   endCard(r, html, say, win, again);
 }
 function endCard(r, html, say, win, again) {
