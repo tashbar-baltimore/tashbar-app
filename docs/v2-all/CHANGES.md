@@ -268,3 +268,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Next: The Word Tower (GAME6, a reading game with a floor for each of these and Levels 3-4) waits for its GDIR score; then r6-6..r6-10.
 - 2026-12-18 05:35 UTC: RULES 20, a miss in a game costs progress and is never more fun than a right answer (HoS); RULES 15 and GREAT-GAMES ingredient 6 changed to match; PROMPT-V6 step 3 says every game seat re-scores ingredient 6 first.
 - 2026-12-18 05:55 UTC: seats GAME7 (fractions, decimals, percents, ratios) and GAME8 (time, money, measurement, geometry, data) for the ~80 math lessons with no game (HoS: games across all skill levels); PROMPT-V6 step 3.5.
+- 2026-12-18 2G The Builders' Yard: six more Level 4 math lessons end in their own game level, not 'Coming soon' (big numbers past 9,999: write, place, line up, round, add and take away in columns; review asked as YARD-CS6); a miss now takes his last stone off the gate (RULES 20).
