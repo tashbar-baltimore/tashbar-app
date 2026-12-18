@@ -384,7 +384,7 @@ const FAST_MS = 3500;
 /* THE MID-RUN TWIST (J4 review 1: 'the same screen 20+ times'): at gate 9 of a run, 3 gates that play differently, by slope.
    crystal: the boards turn to ice; each right one first try is a crystal he keeps (no money). whiteout: the boards come out of the snow late.
    rush: downhill rush, the gates come quickly one after another. Never in a race or the final stretch. */
-const TWISTS = { crystal: 'Crystal gates! Each one right: a head start on the sled.', whiteout: 'Whiteout! The gates come out of the snow late.', rush: 'Downhill rush! Three gates, one after another.' };
+const TWISTS = { crystal: 'Crystal gates! Get all 3 for a spare miss in the race.', whiteout: 'Whiteout! The gates come out of the snow late.', rush: 'Downhill rush! Three gates, one after another.' };
 function twistKind(ch) { const n = parseInt(String(ch).slice(1), 10) || 1; return ['crystal', 'whiteout', 'rush'][(n - 1) % 3]; }
 /* J4 review 3 MUST 8 (an earlier peak): at the twist the supply sled shows up a little ahead of him; each first-try right gate pulls him
    level, a miss lets it pull away. 2 of the 3 right: he caught it, a head start in the final stretch. No money. */
