@@ -157,7 +157,7 @@ const ALSO_RHYME = { see: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', '
 const NOFIT = { G5U28: 'every word of the unit describes, so the other gates fit the sentence too' };
 /* J4 review 1: a sort ask that must match its gates */
 const SORTSAY = { G5U9: 'Which short ending does it have?' };
-const RULEX = { G5U9: 'n\u2019t is not. \u2019ve is have. \u2019ll is will. \u2019re is are.' };
+const RULEX = { WS22: 'In the middle, it is oi. At the end, it is oy.', G5U9: 'n\u2019t is not. \u2019ve is have. \u2019ll is will. \u2019re is are.' };
 const NOSORT = { G5U22: 'meaning piles of sound-alike words: waste, poll, presents and counsel are each a thing and an action',  G5U18: 'first or last part loud: contest, present, desert ... are each said both ways' };
 const SAME = {}; HOMO.forEach((g) => g.forEach((w) => { SAME[w] = (SAME[w] || []).concat(g.filter((x) => x !== w)); }));
 const clean = (w) => { const t = String(w).trim().replace(/'/g, '\u2019');   /* plain words, and contractions with their apostrophe (Level 5 Unit 9: doesn’t, I’ve) */
@@ -166,7 +166,7 @@ const LABEL = {   /* J4 review 1: a gate label he can read at speed (12 letters 
   'a and silent e': 'a_e', 'i and silent e': 'i_e', 'o or e with silent e': 'o_e/e_e', 'o and silent e': 'o_e', '/er/ at the end': 'er (end)',
   'ey at the end': 'ey (end)', 'y or i alone': 'y/i', 'eigh, ey or a': 'eigh/ey/a', 'ch (no t)': 'ch', 'th, wh or ng': 'th/wh/ng',
   'a suffix that makes a thing': 'a thing', 'a suffix that makes a describing word': 'describing', 'a suffix that tells how': 'tells how',
-  'c that says /s/': 'c says s', 'ge, no d before it': 'ge', 'just s added': '+ s', 'just es added': '+ es', 'y changed to i': 'y to i',
+  'c that says /s/': 'soft c', 'short a or e': 'short a or e', 'short o or u': 'short o or u', 'mb, bt or sw': 'mb, bt, sw',   /* J4 review 3 SMALL 10: words he reads, no slashes */ 'ge, no d before it': 'ge', 'just s added': '+ s', 'just es added': '+ es', 'y changed to i': 'y to i',
   'when, where or how': 'when/where', 'a doubled letter': 'double it', 'a doubled last letter': 'double it', 'a dropped e': 'drop the e', 'just added': 'just add', 'nothing changed': 'no change',
   'oo like moon': 'oo (moon)', 'ew, u or ui': 'ew/u/ui', 'oo like book': 'oo (book)', 'oo as in book': 'oo (book)',
   'er at the end': '-er', 'or at the end': '-or', 'ar at the end': '-ar', 'en at the end': '-en', 'in at the end': '-in', 'on at the end': '-on',

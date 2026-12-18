@@ -340,6 +340,14 @@
     'g8-math/nonlin9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'g8-math/nonlin9', lv: 'NL', does: 'linear or not' },
     'g8-math/root9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L09.02', does: 'square and cube roots' },
     'g8-math/real9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L09.01', does: 'rational or irrational' },
+    /* passed lessons that had no game (seat 2G2, 2026-12-18): Level 4 in chapter c7, Level 7 in chapter c9 */
+    'g4-math/area5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', does: 'area and perimeter' },
+    'g4-math/unit5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.01', does: 'change big units to small' },
+    'g4-math/plot5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L05.01', does: 'mode, median and range' },
+    'g4-math/neg5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'g4-math/neg5', lv: 'NG', does: 'temperatures below zero' },
+    'g4-math/ang5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L05.01', does: 'angles in degrees' },
+    'g7-math/circ8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L08.02', does: 'around a circle' },
+    'g7-math/geo8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L08.03', does: 'volume of prisms and cylinders' },
     /* Grammar mechanics (seat 3L family) -> The Case Files, one lesson level each (seat 3G2, 2026-12-18): the lesson's rule and words, in Lanternford */
     'grammar/g2-13': { game: 'case', name: 'The Case Files', skill: 'MECH.L02.01', does: 'fix the commas in lists and dates' },
     'grammar/g2-32': { game: 'case', name: 'The Case Files', skill: 'MECH.L02.02', does: 'put talking marks on what he says' },
