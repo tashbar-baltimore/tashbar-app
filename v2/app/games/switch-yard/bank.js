@@ -1765,10 +1765,120 @@ var SW_NEW = {
     ["The rain stopped, and the boys went out.", "Compound", "Both parts can stand alone, joined with and. Compound."],
     ["The room was dark, but Avi found the lamp.", "Compound", "Both parts can stand alone, joined with but. Compound."],
     ["The bell rang, and the dog barked.", "Compound", "Both parts can stand alone, joined with and. Compound."],
-    ["Eli can read, or Dov can draw.", "Compound", "Both parts can stand alone, joined with or. Compound."],
+    ["We can walk, or we can take the bus.", "Compound", "Both parts can stand alone, joined with or. Compound."],
     ["The game ended, and the boys cheered.", "Compound", "Both parts can stand alone, joined with and. Compound."],
     ["Zeidy fed the goats, and the sun set.", "Compound", "Both parts can stand alone, joined with and. Compound."],
     ["The team played hard, but the score stayed close.", "Compound", "Both parts can stand alone, joined with but. Compound."]
+  ],
+  BW3: [   /* GRAM.L03.34 because, when, if (grammar/g3-47): the joining word decides what the part tells: because why, when the time, if maybe. No I, you, he, it, him (pronouns are Lesson 51). */
+    ["We stayed inside because the rain was cold.", "Tells why", "Because tells why."],
+    ["Dov smiled because Zeidy came.", "Tells why", "Because tells why."],
+    ["Eli ran because the bus was late.", "Tells why", "Because tells why."],
+    ["The boys cheered because Shmuli scored.", "Tells why", "Because tells why."],
+    ["Abba lit the lamp because the room was dark.", "Tells why", "Because tells why."],
+    ["Chaim ate fast because the game was starting.", "Tells why", "Because tells why."],
+    ["The plants grew because the sun was warm.", "Tells why", "Because tells why."],
+    ["We sang when Zeidy came in.", "Tells when", "When tells the time."],
+    ["Dov waved when the bus came.", "Tells when", "When tells the time."],
+    ["The boys clapped when the play ended.", "Tells when", "When tells the time."],
+    ["Eli wakes up when the sun comes up.", "Tells when", "When tells the time."],
+    ["Abba smiles when the baby laughs.", "Tells when", "When tells the time."],
+    ["Avi reads when the house is quiet.", "Tells when", "When tells the time."],
+    ["The lights go on when the sun sets.", "Tells when", "When tells the time."],
+    ["We will play outside if the rain stops.", "Tells maybe", "If tells maybe: it might happen."],
+    ["The team will win if Dov scores.", "Tells maybe", "If tells maybe: it might happen."],
+    ["Shmuli can come if Ima says yes.", "Tells maybe", "If tells maybe: it might happen."],
+    ["We can bake a cake if there are eggs.", "Tells maybe", "If tells maybe: it might happen."],
+    ["The ice will melt if the sun comes out.", "Tells maybe", "If tells maybe: it might happen."],
+    ["Chaim will be late if the bus is slow.", "Tells maybe", "If tells maybe: it might happen."]
+  ],
+  HD3: [   /* GRAM.L03.36 forms of have and do (grammar/g3-50): has, does for one; have, do for more; had, did only with a past cue (Yesterday, Last night, Last week), whose wrong lever is the present. No present card has a time cue (had and did fit a habit); no I, you, he, it, they. */
+    ["Zeidy _ a big mug.", "has", "Zeidy: one person, now. Has.", "have"],
+    ["The boys _ a plan.", "have", "The boys: more than one. Have.", "has"],
+    ["Eli _ the dishes.", "does", "Eli: one boy. Does.", "do"],
+    ["The twins _ the dishes.", "do", "The twins: more than one. Do.", "does"],
+    ["Abba _ a new hat.", "has", "Abba: one person. Has.", "have"],
+    ["Dov and Avi _ red bikes.", "have", "Dov and Avi: more than one. Have.", "has"],
+    ["The cousins _ a farm.", "have", "The cousins: more than one. Have.", "has"],
+    ["Shmuli _ a hard puzzle.", "does", "Shmuli: one boy. Does.", "do"],
+    ["The boys _ the puzzles together.", "do", "The boys: more than one. Do.", "does"],
+    ["Yesterday the boys _ figs.", "had", "Yesterday is before: had.", "have"],
+    ["Yesterday Eli _ a cold.", "had", "Yesterday is before: had.", "has"],
+    ["Last week Dov _ the dishes.", "did", "Last week is before: did.", "does"],
+    ["Last night the boys _ a puzzle.", "did", "Last night is before: did.", "do"],
+    ["Last week Abba _ a cold.", "had", "Last week is before: had.", "has"],
+    ["_ Zeidy have a mug?", "Does", "Zeidy: one person. Does.", "Do"],
+    ["_ the boys have a ball?", "Do", "The boys: more than one. Do.", "Does"],
+    ["Last night Chaim _ the dishes.", "did", "Last night is before: did.", "does"],
+    ["The baby _ a red ball.", "has", "The baby: one. Has.", "have"],
+    ["Yesterday the twins _ the shopping.", "did", "Yesterday is before: did.", "do"],
+    ["Avi and Chaim _ the sweeping.", "do", "Avi and Chaim: more than one. Do.", "does"]
+  ],
+  PN3: [   /* GRAM.L03.37 pronouns (grammar/g3-51): only I, you, he, it, we, they, me, him, us, them; the wrong lever is a noun of the same card. No this, that, who, his, my, our, their, its, your, she, her; it never for the weather. */
+    ["Dov gave us a snack.", "us", "Us takes the place of a noun. Dov is a noun.", "Dov"],
+    ["They found the ball.", "They", "They takes the place of a noun. Ball is a noun.", "ball"],
+    ["Zeidy hugged me.", "me", "Me takes the place of a noun. Zeidy is a noun.", "Zeidy"],
+    ["We baked challah.", "We", "We takes the place of a noun. Challah is a noun.", "challah"],
+    ["Abba called him.", "him", "Him takes the place of a noun. Abba is a noun.", "Abba"],
+    ["Eli lost it in the yard.", "it", "It takes the place of a noun. Eli is a noun.", "Eli"],
+    ["The rebbe thanked them.", "them", "Them takes the place of a noun. Rebbe is a noun.", "rebbe"],
+    ["He ran to the gate.", "He", "He takes the place of a noun. Gate is a noun.", "gate"],
+    ["I fed the fish.", "I", "I takes the place of a noun. Fish is a noun.", "fish"],
+    ["Can you pass the salt?", "you", "You takes the place of a noun. Salt is a noun.", "salt"],
+    ["Chaim saw us at the park.", "us", "Us takes the place of a noun. Chaim is a noun.", "Chaim"],
+    ["The boys asked him.", "him", "Him takes the place of a noun. Boys is a noun.", "boys"],
+    ["It rolled under the bed.", "It", "It takes the place of a noun. Bed is a noun.", "bed"],
+    ["We met Zeidy at shul.", "We", "We takes the place of a noun. Zeidy is a noun.", "Zeidy"],
+    ["Ima gave them the cups.", "them", "Them takes the place of a noun. Cups is a noun.", "cups"],
+    ["They sang a song.", "They", "They takes the place of a noun. Song is a noun.", "song"],
+    ["Dov showed me the map.", "me", "Me takes the place of a noun. Map is a noun.", "map"],
+    ["He fixed the bike.", "He", "He takes the place of a noun. Bike is a noun.", "bike"],
+    ["Shmuli and I read a book.", "I", "I takes the place of a noun. Book is a noun.", "book"],
+    ["The coach picked us.", "us", "Us takes the place of a noun. Coach is a noun.", "coach"]
+  ],
+  PA3: [   /* GRAM.L03.38 pronoun agreement and capital I (grammar/g3-52): the wrong pronoun matches no noun on the card (a they or it where a he could be one of two boys is never offered); I against i. No animals, no group words, no you, no she. */
+    ["The boys were hungry. _ ate lunch.", "They", "The boys: more than one. They.", "It"],
+    ["Zeidy told a story. _ smiled.", "He", "Zeidy: one man. He.", "They"],
+    ["The cake was warm. _ smelled sweet.", "It", "The cake: one thing. It.", "They"],
+    ["The cups fell. Abba picked _ up.", "them", "The cups: more than one. Them.", "it"],
+    ["The rebbe was proud. We thanked _.", "him", "The rebbe: one man. Him.", "them"],
+    ["The books were heavy. Chaim carried _.", "them", "The books: more than one. Them.", "it"],
+    ["The door was stuck. Avi pushed _.", "it", "The door: one thing. It.", "them"],
+    ["Dov and Avi came early. _ set the table.", "They", "Dov and Avi: more than one. They.", "It"],
+    ["Eli and _ went home.", "I", "The word I is always a capital.", "i"],
+    ["Can _ come too?", "I", "I is a capital, even in the middle.", "i"],
+    ["Tomorrow Dov and _ will play.", "I", "The word I is always a capital.", "i"],
+    ["The ball was flat. Shmuli pumped _ up.", "it", "The ball: one thing. It.", "them"],
+    ["The boys were tired. Ima let _ rest.", "them", "The boys: more than one. Them.", "it"],
+    ["Zeidy was sick. We visited _.", "him", "Zeidy: one man. Him.", "them"],
+    ["The apples were ripe. _ fell off the tree.", "They", "The apples: more than one. They.", "He"],
+    ["The bus was late. _ came at nine.", "It", "The bus: one thing. It.", "They"],
+    ["Chaim and Dov both won. Abba hugged _.", "them", "Chaim and Dov: more than one. Them.", "it"],
+    ["Abba bought a lamp. _ is bright.", "It", "The lamp: one thing. It.", "They"],
+    ["The boys and _ ate pizza.", "I", "The word I is always a capital.", "i"],
+    ["The plates were dirty. Eli washed _.", "them", "The plates: more than one. Them.", "it"]
+  ],
+  SP3: [   /* GRAM.L03.39 singular and plural pronouns (grammar/g3-53): I, me, he, him, it are one; we, us, they, them are more than one. You is never a card (one or more). */
+    ["*We* baked a cake.", "Many", "We: more than one."],
+    ["*He* found a coin.", "One", "He: just one."],
+    ["Zeidy called *us*.", "Many", "Us: more than one."],
+    ["*I* lost a mitten.", "One", "I: just one."],
+    ["Dov saw *them* at shul.", "Many", "Them: more than one."],
+    ["Abba helped *me*.", "One", "Me: just one."],
+    ["*It* rolled away.", "One", "It: just one."],
+    ["*They* sang loudly.", "Many", "They: more than one."],
+    ["The rebbe thanked *him*.", "One", "Him: just one."],
+    ["*We* won the game.", "Many", "We: more than one."],
+    ["Ima gave *us* cookies.", "Many", "Us: more than one."],
+    ["*He* rode the bike.", "One", "He: just one."],
+    ["Chaim met *them* at the park.", "Many", "Them: more than one."],
+    ["*It* was on the shelf.", "One", "It: just one."],
+    ["Eli waved at *me*.", "One", "Me: just one."],
+    ["*They* ran to the bus.", "Many", "They: more than one."],
+    ["*I* fed the dog.", "One", "I: just one."],
+    ["Avi called *him* home.", "One", "Him: just one."],
+    ["Zeidy took *us* to the zoo.", "Many", "Us: more than one."],
+    ["Dov threw *it* far.", "One", "It: just one."]
   ],
   IR3: [   /* GRAM.L03.35 irregular past verbs (grammar/g3-49): only its ten verbs (went, saw, ate, came, sat, ran, gave, took, made, wrote); every car has a past cue (Yesterday, Last night); the wrong lever is the -ed form or the present, never gone, eaten, seen, taken, given, written. */
     ["Yesterday Eli _ to the park.", "went", "Go changes in the past: went.", "goed"],
@@ -2169,7 +2279,12 @@ var SW_LEVELS = [
   {id: "CN3", ch: "p5", op: "pick", skill: "GRAM.L03.31", name: "Can't and Won't"},
   {id: "HV3", ch: "p5", op: "find", skill: "GRAM.L03.32", name: "The Helper Verb"},
   {id: "CX3", ch: "p5", op: "cxc", skill: "GRAM.L03.33", name: "Leaning Parts"},
+  {id: "BW3", ch: "p5", op: "bwi", skill: "GRAM.L03.34", name: "Because, When, If"},
   {id: "IR3", ch: "p5", op: "pick", skill: "GRAM.L03.35", name: "Went, Saw, Ate"},
+  {id: "HD3", ch: "p5", op: "pick", skill: "GRAM.L03.36", name: "Has, Have, Did"},
+  {id: "PN3", ch: "p5", op: "find", skill: "GRAM.L03.37", name: "In Place of a Name"},
+  {id: "PA3", ch: "p5", op: "pick", skill: "GRAM.L03.38", name: "They, He, It"},
+  {id: "SP3", ch: "p5", op: "num", skill: "GRAM.L03.39", name: "We or He?"},
   {id: "T3", ch: "p5", op: "time", skill: "LANG.GRAM.L04.06", name: "Walked,  Walk,  Will Walk", also: ["GRAM.L04.12", "GRAM.L05.22"]},
   {id: "T4", ch: "p5", op: "time", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 1"},
   {id: "F2", ch: "p5", op: "fix", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 2", also: ["GRAM.L04.17", "GRAM.L05.27"]},
@@ -2196,7 +2311,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
 (function () {
   var NEW = SW_NEW;
   /* the tracks of each kind of line (1.0's GSW_TRACKS + the 2.0 Level 2 kinds) */
-  var TR = { jv3: ["Joined right", "Needs commas", "Time mix-up"], ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], cmb: ["Two doers", "Two things", "Two ideas"], cf3: ["Command", "Fragment", "Statement"], prd: ["One predicate", "Two predicates", "No predicate"], smp: ["Simple", "Two joined", "Fragment"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
+  var TR = { bwi: ["Tells why", "Tells when", "Tells maybe"], jv3: ["Joined right", "Needs commas", "Time mix-up"], ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], cmb: ["Two doers", "Two things", "Two ideas"], cf3: ["Command", "Fragment", "Statement"], prd: ["One predicate", "Two predicates", "No predicate"], smp: ["Simple", "Two joined", "Fragment"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
     join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
@@ -2204,7 +2319,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
-  var COL = { 'Joined right': '#2f9e57', 'Needs commas': '#d9891f', 'Time mix-up': '#7a5ad0', 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', 'Two doers': '#2f6fd0', 'Two things': '#d9891f', 'Two ideas': '#7a5ad0', Simple: '#2f6fd0', 'One predicate': '#2f6fd0', 'Two predicates': '#e0662f', 'No predicate': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
+  var COL = { 'Tells why': '#2f6fd0', 'Tells when': '#7a5ad0', 'Tells maybe': '#d9891f', 'Joined right': '#2f9e57', 'Needs commas': '#d9891f', 'Time mix-up': '#7a5ad0', 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', 'Two doers': '#2f6fd0', 'Two things': '#d9891f', 'Two ideas': '#7a5ad0', Simple: '#2f6fd0', 'One predicate': '#2f6fd0', 'Two predicates': '#e0662f', 'No predicate': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
     'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', Correct: '#2f9e57', 'Run-on': '#d0451b', 'Linking verb': '#2f6fd0', 'Helping verb': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
@@ -2244,13 +2359,14 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     return w + ' ' + RULE[a] + '.';
   }
   /* what the car asks (1.0's TAG + the 2.0 kinds) */
-  var ASK = { jv3: 'Is it joined right?', ppt: 'A person, a place or a thing?', pos2: 'Noun or action word?', num: 'One or many?', pos3: 'Noun, action word or describing word?', time: 'When does it happen?',
+  var ASK = { bwi: 'What does the joined part tell?', jv3: 'Which one is it?', ppt: 'A person, a place or a thing?', pos2: 'Noun or action word?', num: 'One or many?', pos3: 'Noun, action word or describing word?', time: 'When does it happen?',
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
     kind4: 'What kind of sentence is it?', ed4: "How do you add -ed?", hww: "How, when or where?", jn: "Which kind of car is it?", cmb: "How do the two sentences join?", cf3: "Command, fragment or statement?", prd: "How many predicates?", smp: "Which kind of sentence is it?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
+    bwi: ["Find the joining word: because, when or if.", "Because tells why. When tells the time.", "If tells maybe: it might happen."],
     jv3: ["Find the doer and every action.", "Three actions? Commas between, and before the last.", "Are all the actions in the same time? If not, it is a time mix-up."],
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
     pos2: ['Read the sentence. Find the lit word.', 'Does it name a person, an animal, a place or a thing? Noun.', 'Does it tell what someone or something does? Action word.'],
@@ -2290,6 +2406,10 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
   var STEPS_LV = {
+    HD3: ['Find the doer: one, or more than one?', 'One: has, does. More: have, do.', 'Yesterday or last week? Had, did.'],
+    PN3: ['A pronoun takes the place of a noun.', 'Look for I, you, he, it, we, they.', 'Or me, him, us, them.'],
+    PA3: ['Find the noun the gap stands for.', 'More than one: they, them. One boy or man: he, him. One thing: it.', 'The word I is always a capital.'],
+    SP3: ['Find the lit word.', 'I, me, he, him, it: just one. Tap One.', 'We, us, they, them: more than one. Tap Many.'],
     LK3: ['Find the doer: I, one, or more than one?', 'Now: am with I, is with one, are with more.', 'Before (yesterday, last night): was with one or I, were with more.'],
     CN3: ['Say the two words: did not.', "The ' goes where the letters left: didn't.", "Will not is won't. Cannot is can't."],
     HV3: ['Find the action word.', 'Is a word like is, has or will right before it?', 'That word is the helping verb.'],
@@ -2331,7 +2451,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     SS4: ['Find the verb first.', 'Ask: who or what did it? That is the complete subject.', 'Its main word is the simple subject, not a describing word.'],
     O12: ['Read the sentence. Does something belong to someone?', 'Yes? Add the owner\'s mark: Eli\'s hat.', 'Just more than one? No mark: two cakes.']
   };
-  var ASK_LV = { LK3: "Which verb fits?", CN3: "Which word fits?", HV3: "Which word is the helping verb?", EX3: "Which end mark fits?", PD3: "Which word starts the predicate?", PR3: "Which verb fits?", AG3: "Which verb fits?", WL3: "Which verb fits?", IR3: "Which verb fits?", SN3: "Which word fits?", PS3: "Which word fits?", PP3: "Which owner word fits?", VB3: "Which word is the verb?", AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
+  var ASK_LV = { HD3: "Which word fits?", PN3: "Which word is the pronoun?", PA3: "Which word fits?", LK3: "Which verb fits?", CN3: "Which word fits?", HV3: "Which word is the helping verb?", EX3: "Which end mark fits?", PD3: "Which word starts the predicate?", PR3: "Which verb fits?", AG3: "Which verb fits?", WL3: "Which verb fits?", IR3: "Which verb fits?", SN3: "Which word fits?", PS3: "Which word fits?", PP3: "Which owner word fits?", VB3: "Which word is the verb?", AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
 
   var L = SW_LEVELS, C = SW_CHAPTERS, BY = {};
   L.forEach(function (l, n) { l.n = n; l.items = (OLD[l.id] || NEW[l.id]); l.count = l.items.length; l.kind = l.id.charAt(0) === 'J' && l.ch === 'p4' && l.op !== 'pos4' ? 'J' : l.op; BY[l.id] = l; });

@@ -46,7 +46,7 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g7-words/ws8 | WS.G7.U08 |
 | g7-words/ws9 | WS.G7.U09 |
 
-## The Case Files (seat 3G2): 12
+## The Case Files (seat 3G2): 13
 
 | Lesson | Skill code |
 |---|---|
@@ -58,20 +58,16 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g5-36 | MECH.L05.06 |
 | grammar/g5-40 | MECH.L05.07 |
 | grammar/g5-42 | MECH.L05.08 |
+| grammar/g5-45 | MECH.L05.09 |
 | grammar/g6-36 | MECH.L06.02 |
 | grammar/g6-37 | MECH.L06.03 |
 | grammar/g6-38 | MECH.L06.04 |
 | grammar/g6-39 | MECH.L06.05 |
 
-## The Switch Yard (seat 3G): 88
+## The Switch Yard (seat 3G): 87
 
 | Lesson | Skill code |
 |---|---|
-| grammar/g3-47 | GRAM.L03.34 |
-| grammar/g3-50 | GRAM.L03.36 |
-| grammar/g3-51 | GRAM.L03.37 |
-| grammar/g3-52 | GRAM.L03.38 |
-| grammar/g3-53 | GRAM.L03.39 |
 | grammar/g3-54 | GRAM.L03.40 |
 | grammar/g3-55 | GRAM.L03.41 |
 | grammar/g3-56 | GRAM.L03.42 |
@@ -117,6 +113,10 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g5-41 | GRAM.L05.34 |
 | grammar/g5-43 | GRAM.L05.35 |
 | grammar/g5-44 | GRAM.L05.36 |
+| grammar/g5-46 | GRAM.L05.37 |
+| grammar/g5-47 | GRAM.L05.38 |
+| grammar/g5-48 | GRAM.L05.39 |
+| grammar/g5-49 | GRAM.L05.40 |
 | grammar/g5-6 | GRAM.L05.05 |
 | grammar/g5-7 | GRAM.L05.06 |
 | grammar/g5-9 | GRAM.L05.07 |

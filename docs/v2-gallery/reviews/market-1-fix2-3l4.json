@@ -1,0 +1,20 @@
+{
+  "batch": "MARKET-1-FIX2",
+  "reviewer": "3L4 (session_01GJ5WbBg4i9byRvmwJBt8da), built none of Market Street, not REV3",
+  "date": "2026-12-18 17:23 UTC",
+  "kind": "GDIR re-score (movement and suspense)",
+  "on": "reviews/market-1-fix-3g.json notes 1 and 2",
+  "how": "node v2/tests/market.js with MK_SHOTS: every check ok, 0 FAIL. Looked at the coin shop errand and payoff at 1366, and the coin errand at 390. Read load(), clockPop() and sclock() in game.js. Coin sums worked by hand (34 cents, 33 cents): right.",
+  "wrong_answers": [],
+  "scores": { "3 movement": 3, "2 suspense": 4 },
+  "score_notes": {
+    "3 movement": "Stays 3. A parcel now drops into the wagon after each errand, but each parcel is about 8 px (9 px apart), so at 1366 the first one is a red speck and a boy will not notice it land. The street painting still does not answer a right answer. For a 4: parcels 2 to 3 times bigger with a short bounce, or the item he just bought (ribbon, fruit, coins) flying from the stall into the wagon.",
+    "2 suspense": "Up to 4. The Shabbos clock is now big (about 100 px at 1366), comes forward after each errand with '7 more errands!', glows in the last 3 and the banner says 'Three more errands before the clock strikes!'. A boy feels the clock now."
+  },
+  "verdict": "PASS (no score below 3)",
+  "notes": [
+    "Make the parcels bigger, and let the newest one bounce (see movement).",
+    "390: the 'Next errand!' speech bubble sits over the street strip, next to the wagon; move it below the strip on phones.",
+    "Note 3 (shop fronts) still waits on the picture order, as the row says."
+  ]
+}
