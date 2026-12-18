@@ -106,7 +106,7 @@ async function screen(p, size, label, opts={}){
     if(st.sig && st.sig!==last){ last=st.sig; k++; const kind=(st.sig.match(/\b(meet|model|together|check|fixit|end|stretch|breathe)\b/)||[])[1]||'read'; await screen(p,size,`d${day} L${day} card ${k} ${kind}`,{wait:900}); }
     if(st.orb){ for(let j=0;j<3;j++){ await p.click('.qorb:not(.on)',{force:true}).catch(()=>{}); await p.waitForTimeout(40);} await p.waitForTimeout(400); stuck=0; continue; }
     if(st.tw){ await p.click('[data-tw=""]',{force:true}); await p.waitForTimeout(400); stuck=0; continue; }
-    if(st.ok){ await p.click('.qok',{force:true}); await p.waitForTimeout(450); stuck=0; continue; }
+    if(st.ok){ await p.click('.qok',{force:true,timeout:3000}).catch(()=>{}); await p.waitForTimeout(450); stuck=0; continue; }
     if(st.go){ if(/courtyard/i.test(st.go)){ done=true; break; } await p.click('.qgo',{force:true}); await p.waitForTimeout(300); stuck=0; continue; }
     if(++stuck>80) break; await p.waitForTimeout(150); }
    if(!done){ bad++; console.log(`FAIL ${size} day ${day}: the lesson did not reach "back to the courtyard" (${k} cards)`); await p.close(); continue; }
