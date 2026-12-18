@@ -25,7 +25,7 @@ var CH = [
   'On Shabbos, a neighbor told everyone in shul, “Someone left us fresh challos! We never found out who.” Tzvi Hirsch did not say a word. He just felt warm inside.'
 ];
 GRU({
-  id: 'rd-r6-1', code: 'RDG.L06.01', game: { game: 'word-tower', skill: 'RDG.L06.01' }, shufPicks: true,
+  id: 'rd-r6-1', code: 'RDG.L06.01', game: { game: 'word-tower', skill: 'RDG.L06.01' }, shufPicks: true, per: 5,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can get ready to read: learn the key words and a word part first.',
   builds: 'Level 5, Lesson 7: the message, and how the story shows it',
