@@ -31,18 +31,13 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-words/ws8 | WS.G6.U08 |
 | g6-words/ws9 | WS.G6.U09 |
 
-## The Switch Yard (seat 3G): 90
+## The Switch Yard (seat 3G): 85
 
 | Lesson | Skill code |
 |---|---|
 | grammar/g3-10 | GRAM.L03.08 |
 | grammar/g3-11 | GRAM.L03.09 |
 | grammar/g3-12 | GRAM.L03.10 |
-| grammar/g3-25 | GRAM.L03.19 |
-| grammar/g3-32 | GRAM.L03.24 |
-| grammar/g3-33 | GRAM.L03.25 |
-| grammar/g3-36 | GRAM.L03.27 |
-| grammar/g3-37 | GRAM.L03.28 |
 | grammar/g3-39 | GRAM.L03.29 |
 | grammar/g3-4 | GRAM.L03.03 |
 | grammar/g3-40 | GRAM.L03.30 |
