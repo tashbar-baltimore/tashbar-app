@@ -160,3 +160,28 @@ export function markDone(day, id) {
  const f = p => p.id === id ? {...p, done: true} : p;
  return normalizeDay({day: day.day, core: day.core.map(f), addons: day.addons.map(f)});
 }
+
+/* THE MORNING DOOR (the middle door outside, when core work is waiting): it glows warm, light spills from under it onto the step, and the gold
+   Start stands on its step (index.html places that kit button with the label hook '@step'). Built into the door's own group, so it moves with
+   it. Hook (one line in the palace file, after the doors are made): `const md = morningDoor(THREE, doors['@today'])`; each frame `md.tick(dt, open)`;
+   `md.set(on)` from index.html with doorState(day).glow. Cost: two sprites and one plane. Reduce motion: steady light, no breathing. */
+export function morningDoor(THREE, o) {
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, s = o.s;
+ const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+ const warm = tex(128, 128, (x) => { const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,236,170,.9)'); g.addColorStop(.35, 'rgba(255,200,96,.45)'); g.addColorStop(1, 'rgba(255,180,70,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
+ /* light from under the door: bright at the sill, fading out over the step */
+ const spill = tex(64, 128, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,240,190,.95)'); g.addColorStop(.25, 'rgba(255,214,120,.55)'); g.addColorStop(1, 'rgba(255,200,90,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  const m = x.createLinearGradient(0, 0, w, 0); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(.18, 'rgba(0,0,0,0)'); m.addColorStop(.82, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); x.globalCompositeOperation = 'destination-out'; x.fillStyle = m; x.fillRect(0, 0, w, h); });
+ const add = (m) => { m.transparent = true; m.depthWrite = false; m.blending = THREE.AdditiveBlending; m.toneMapped = false; m.opacity = 0; return m; };
+ const halo = new THREE.Sprite(add(new THREE.SpriteMaterial({map: warm}))); halo.scale.set(s.lw * 4.2, s.lw * 4.2, 1); halo.position.set(0, s.lh * .55, .5); o.g.add(halo);
+ const floor = new THREE.Mesh(new THREE.PlaneGeometry(s.lw * 2, 1.4), add(new THREE.MeshBasicMaterial({map: spill}))); floor.rotation.x = -Math.PI / 2; floor.position.set(0, .2, .72); floor.renderOrder = 3; o.g.add(floor);
+ const pool = new THREE.Sprite(add(new THREE.SpriteMaterial({map: warm}))); pool.scale.set(s.lw * 2.6, s.lw * .9, 1); pool.position.set(0, .3, 1.0); o.g.add(pool);
+ let on = false, k = 0, t = 0;
+ return {
+  set(v) { on = !!v; },
+  /* dt in seconds; open = how far the leaves are open (0..1): the light gives way to the room as he walks in */
+  tick(dt, open) { t += dt; k += ((on ? 1 : 0) - k) * Math.min(1, dt * 2.5); const b = reduce ? 1 : .9 + .1 * Math.sin(t * 1.3), f = k * b * Math.max(0, 1 - (open || 0) * 2);
+   halo.material.opacity = .55 * f; floor.material.opacity = .9 * f; pool.material.opacity = .5 * f; return k > .001; },
+  get on() { return on; },
+  dispose() { [halo, floor, pool].forEach(m => { o.g.remove(m); m.material.map && m.material.map.dispose(); m.material.dispose(); m.geometry && m.geometry !== halo.geometry && m.geometry.dispose(); }); }};
+}
