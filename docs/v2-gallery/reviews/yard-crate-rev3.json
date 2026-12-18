@@ -1,0 +1,20 @@
+{
+ "batch": "YARD-CRATE",
+ "reviewer": "REV3 (session_018i8rBvUyK3ggNF77eCW9yY, built none of the Yard)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read world.js crateShow/crateFill/crateStep and game.js lines 171, 315, 347: the crate is fed his number for every U1 kind (cubes for kinds 0 and 1; height x bottom for kind 2, whose height posts stay hidden until he answers); short leaves glowing places, too many stacks red cubes (capped at 2 layers) that tumble off; nothing fills while he builds. Played U1 at 390 (right; short by a layer: 12 for 24; too many: 180 for 150) and 1366 (height 3 for 2; right; 80 for 96): 0 page errors. YARD_ONLY=play:U1 ok; taps:U1 ok when run alone (a first run beside my own look script timed out).",
+ "scores": {
+  "look": 4,
+  "correctness": 4,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4
+ },
+ "wrong_answers": [],
+ "notes": [
+  "Too many: once the red cubes tumble off, the crate looks exactly full and right while he reads the miss line. Leave the spilled red cubes on the ground by the crate until Got it, so the mistake stays seen (RULES 15).",
+  "At 390 the crate is small behind the wagon; the glowing empty layer is hard to tell from a filled one. A slightly bigger crate or a stronger glow on a phone would help."
+ ],
+ "result": "Pass: 0 wrong; the crate fills with his number by layers for all three kinds; 2 small notes."
+}

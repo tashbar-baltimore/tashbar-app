@@ -27,3 +27,6 @@ Builder branch: claude/funny-thompson-f34ryz (based on claude/focused-cerf-9arl4
 ## Open
 - After-screenshots (shots/T-00NN-after-*.png) are made in the work folder by shoot.js with MOMENTS and are never committed; the owner session re-makes them when it publishes.
 - See each index entry's "open" list.
+
+## RETIRED 2026-12-18 (J3)
+The JSON in lessons/T-0040..43.json is now the source (v2: twins, lengths balanced). Do not re-run src/t00NN.py: it would undo those fixes.

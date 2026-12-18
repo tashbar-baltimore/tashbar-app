@@ -1,5 +1,5 @@
 {
- "engine": "c46aa5f845b3",
+ "engine": "d2cccc2758f6",
  "lessons": {
   "g3-math/frac3e": {
    "version": "4de59995e7ef",
@@ -29,7 +29,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 2,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -46,7 +46,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 4,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -63,7 +63,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 4,
    "rightIsLongest": 1,
    "longestOk": true,
@@ -80,7 +80,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 2,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -97,7 +97,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 7,
    "rightIsLongest": 1,
    "longestOk": true,
@@ -131,7 +131,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 6,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -148,7 +148,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 2,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -165,7 +165,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 7,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -250,7 +250,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 6,
    "rightIsLongest": 2,
    "longestOk": true,
@@ -267,78 +267,78 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 2,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "pv1": {
-   "version": "0d901de6dc7c",
-   "engine": "c87c8d517e48",
+   "version": "5b87307db70c",
+   "engine": "d2cccc2758f6",
    "fails": 0,
    "failList": [],
    "played": {
     "by": "v2/tests/g2-math-pv.js",
     "sizes": "1366x768 all right; 390x844 with misses",
-    "date": "2026-12-15"
+    "date": "2026-12-18"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "no outside review",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "pv2": {
-   "version": "c95095d4889b",
-   "engine": "c87c8d517e48",
+   "version": "9999b9fb60f2",
+   "engine": "d2cccc2758f6",
    "fails": 0,
    "failList": [],
    "played": {
     "by": "v2/tests/g2-math-pv.js",
     "sizes": "1366x768 all right; 390x844 with misses",
-    "date": "2026-12-15"
+    "date": "2026-12-18"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "no outside review",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "pv3": {
-   "version": "ec4ca4ebff4f",
-   "engine": "c87c8d517e48",
+   "version": "c83c6ab64a89",
+   "engine": "d2cccc2758f6",
    "fails": 0,
    "failList": [],
    "played": {
     "by": "v2/tests/g2-math-pv.js",
     "sizes": "1366x768 all right; 390x844 with misses",
-    "date": "2026-12-15"
+    "date": "2026-12-18"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "no outside review",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "pv4": {
-   "version": "86a4fb38e1b2",
-   "engine": "c87c8d517e48",
+   "version": "7982171712a5",
+   "engine": "d2cccc2758f6",
    "fails": 0,
    "failList": [],
    "played": {
     "by": "v2/tests/g2-math-pv.js",
     "sizes": "1366x768 all right; 390x844 with misses",
-    "date": "2026-12-15"
+    "date": "2026-12-18"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
-   "picks": 5,
+   "reviewNote": "no outside review",
+   "picks": 1,
    "rightIsLongest": 1,
-   "longestOk": true,
+   "longestOk": false,
    "shown": "DRAFT, not reviewed"
   },
   "add1": {
@@ -352,7 +352,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 2,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -369,7 +369,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -386,7 +386,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -403,7 +403,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -454,7 +454,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -471,7 +471,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -505,7 +505,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -522,7 +522,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -539,7 +539,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -607,7 +607,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 12,
    "rightIsLongest": 1,
    "longestOk": true,
@@ -624,7 +624,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 11,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -641,7 +641,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 9,
    "rightIsLongest": 1,
    "longestOk": true,

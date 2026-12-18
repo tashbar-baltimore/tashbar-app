@@ -1,0 +1,28 @@
+{
+ "batch": "MATH-L8-B",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of it",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "chkl8b.js N=300 on solve9, sys9, exp9: 47,100 items, 0 bad. Read every screen of the three files (makers, big steps worked by hand, oops, mixed, check). G2ONLY=g8-math/solve9,g8-math/sys9,g8-math/exp9: Done at 1366 (3 stars) and at 390 with misses (2 stars), 0 FAIL.",
+ "lessons": {
+  "g8-math/solve9": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 3, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["Big step 2 (4(x + 2) = 36): the right option is '36 ÷ 4 − 2', a divide-first path, while the lesson teaches 'share first' (4x + 8 = 36). Both are right, but a boy who does what he was taught looks for '36 − 8 ÷ 4' style steps and may doubt himself. Make the option follow the taught path, or say once in I do that dividing first also works."]
+  },
+  "g8-math/sys9": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 3, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["The big moment asks only for x, while the oops screen teaches 'find y too'. Add one step that asks for y, so the big moment practises the whole answer."]
+  },
+  "g8-math/exp9": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["Big step 3 (384,000 → power 5): the right option reads '6 − 1', which is valid (6 digits, one before the point) but odd wording; 'count the jumps: 5' would match how the lesson teaches it."]
+  }
+ },
+ "verdict": "PASS: 0 wrong answers in 47,100 checked items and every big step; no score below 3; three small notes (solve9 big step 2 method, sys9 big moment x only, exp9 big step 3 wording)."
+}

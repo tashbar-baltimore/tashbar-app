@@ -112,7 +112,7 @@
   /* five bakery orders: [name, story, right way, two slips, answer] */
   var BIG = [
     ['Friday challos', 'Same count: 3x + 4 = x + 10. x?', '(10 − 4) ÷ (3 − 1)', ['(10 + 4) ÷ (3 + 1)', '10 − 4 − 3 − 1'], 3],
-    ['The rolls', 'Bags of rolls: 4(x + 2) = 36. x?', '36 ÷ 4 − 2', ['(36 − 2) ÷ 4', '36 ÷ 4 + 2'], 7],
+    ['The rolls', 'Bags of rolls: 4(x + 2) = 36. x?', '(36 − 8) ÷ 4', ['(36 − 2) ÷ 4', '(36 + 8) ÷ 4'], 7],
     ['The cake boxes', 'Same count: 5x − 3 = 2x + 12. x?', '(12 + 3) ÷ (5 − 2)', ['(12 − 3) ÷ (5 − 2)', '(12 + 3) ÷ (5 + 2)'], 5],
     ['The trays', 'Same count: 6(x − 1) = 2x + 10. x?', '(10 + 6) ÷ (6 − 2)', ['(10 + 1) ÷ (6 − 2)', '(10 − 6) ÷ (6 − 2)'], 4],
     ['The big order', 'In all: 2(x + 5) + 3x = 40. x?', '(40 − 10) ÷ 5', ['(40 − 5) ÷ 5', '(40 − 10) ÷ 2'], 6]

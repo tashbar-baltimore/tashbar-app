@@ -67,6 +67,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 ## The scoreboard (seat GDIR; newest first per game; the files have the why and the one change per weak score)
 | Game | 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill | Done? | File |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| The Bakery RE-SCORE (2026-12-18 13:45, GAME7-1-FIX, REV3) | 4 | 4 | 4 | 2 | 4 | 4 | 3 | 4 | 4 | 4 | no | `docs/v2-gallery/reviews/game7-1-fix-rev3.json` |
 | The Builders' Yard RE-SCORE (2026-12-17 13:55, YARD-ART by REV4: story and graphics re-scored, the rest kept from 03:34) | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no | `docs/v2-gallery/reviews/yard-art-rev4.json` |
 | The Builders' Yard RE-SCORE (2026-12-17 03:34, 3f38c14d) | 2 | 3 | 4 | 2 | 4 | 4 | 4 | 4 | 4 | 4 | no | `reviews/builders-yard-great.md` |
 | The Builders' Yard RE-SCORE (2026-12-17 23:12, 9fe1fdf1c, YARD-GDIR-5-FIX, REV3) | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no | `reviews/yard-gdir-5-fix-rev3.json` |

@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 8 step (RI.8.8). He judges a real argument, Akiva Feldman's editorial 'Test First: Why a Cure Must Wait for Proof' (library text C68.POL.05): the claim, whether the reasoning is sound, whether the evidence is real, relevant and enough, what is only a guess, which lines add no evidence, and a fair verdict. Then he checks claims against an article with help, and a new claim with three sources alone.",
  "meta": {
   "jobId": "T-0043",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -188,11 +188,11 @@
    "ask": {
     "q": "What exactly is Akiva claiming?",
     "choices": [
-     "Holding the shots back was the right call.",
+     "Holding the shots back was right.",
      "The vaccine should have come out in 1953.",
      "Waiting for tests feels cruel to parents."
     ],
-    "answer": "Holding the shots back was the right call.",
+    "answer": "Holding the shots back was right.",
     "proof": [
      "I believe it was the most responsible choice the scientists could have made, and that the story of polio proves it.",
      "I believe the waiting was not cruel at all.",
@@ -270,11 +270,11 @@
    "ask": {
     "q": "Does the factory mistake prove that rushing in 1953 would have been worse?",
     "choices": [
-     "Partly: the mistake is real, but the 1953 part is a guess.",
+     "Partly: the event is real, but the “worse” part is a guess.",
      "Fully: it shows exactly what rushing would have done.",
      "Not at all: a factory mistake has nothing to do with testing."
     ],
-    "answer": "Partly: the mistake is real, but the 1953 part is a guess.",
+    "answer": "Partly: the event is real, but the “worse” part is a guess.",
     "proof": [
      [
       "Even after the biggest test in history, a mistake in one factory hurt hundreds of children.",
@@ -289,7 +289,7 @@
     "partNote": "Yes, that is the real event. Now find the part that is only his guess.",
     "pickHint": "One part happened. One part asks you to imagine. Which is which?",
     "hint": "Find a real fact about the mistake. Then find where he asks you to picture something that never happened.",
-    "showWhy": "The mistake really happened, and it is about making the vaccine safely, so it is relevant. But no one can know how much worse 1953 would have been: a guess. Notice too: the mistake came after the big test, so testing alone did not stop it.",
+    "showWhy": "The mistake is real and about making the vaccine safely, so it counts. How much worse 1953 would have been is a guess. And the test did not stop it.",
     "slot": "weak",
     "fill": "“how much worse” in 1953",
     "kind": "relevant evidence vs. a guess (proofAll; traps: overstated, irrelevant)",
@@ -325,11 +325,11 @@
    "ask": {
     "q": "What evidence backs his point that testing won back parents' trust?",
     "choices": [
-     "Data gathered on a huge number of children",
+     "Data from a huge number of children",
      "Parents who were afraid after the mistake",
      "A promise from the company that made it"
     ],
-    "answer": "Data gathered on a huge number of children",
+    "answer": "Data from a huge number of children",
     "proof": [
      "Scientists could point to the giant field trial, with its careful records from almost two million children.",
      "They could show that the vaccine itself was safe and that the problem had come from one company's mistakes."
@@ -365,11 +365,11 @@
    "ask": {
     "q": "How does Akiva answer the people who wanted the vaccine sooner?",
     "choices": [
-     "He honors their reason, then shows it points the other way.",
+     "He honors their reason, then turns it around.",
      "He says they did not really care about children.",
      "He agrees with them that the wait was a mistake."
     ],
-    "answer": "He honors their reason, then shows it points the other way.",
+    "answer": "He honors their reason, then turns it around.",
     "proof": [
      "I just think that love for children is exactly the reason to test carefully, not the reason to skip it.",
      "Their impatience came from love.",
@@ -489,11 +489,11 @@
     {
      "q": "Claim to check: “Polio always crippled the people who caught it.” What does the article show?",
      "choices": [
-      "Not backed: most cases passed without anyone noticing.",
+      "Not backed: only a few ended up paralyzed.",
       "Backed: it attacked the nerves in the spine.",
       "Backed: two brothers could catch it."
      ],
-     "answer": "Not backed: most cases passed without anyone noticing.",
+     "answer": "Not backed: only a few ended up paralyzed.",
      "proof": [
       "Most people who caught it never knew they had it.",
       "Some felt sick for a few days, with a fever and an upset stomach, and then got better.",
@@ -506,7 +506,22 @@
      "slot": "always",
      "label": "Always crippled?",
      "icon": "when",
-     "kind": "check a claim with a big word"
+     "kind": "check a claim with a big word",
+     "twin": {
+      "text": "From an article about lightning: Lightning strikes the earth about 100 times every second. Most people who are struck by lightning live through it. Many have burns or trouble hearing for a while, and then they heal. A small number are hurt for the rest of their lives.",
+      "q": "Claim to check: “A lightning strike always kills.” What does the article show?",
+      "choices": [
+       "Backed: lightning hits about 100 times a second.",
+       "Not backed: most who are hit survive it.",
+       "Backed: some are hurt for life."
+      ],
+      "answer": "Not backed: most who are hit survive it.",
+      "proof": [
+       "Most people who are struck by lightning live through it.",
+       "Many have burns or trouble hearing for a while, and then they heal."
+      ],
+      "hint": "Watch the big word “always.” Does the article say that everyone dies?"
+     }
     },
     {
      "q": "Claim to check: “Doctors could tell which children polio would hurt.” Verdict?",
@@ -526,16 +541,31 @@
      "slot": "doctors",
      "label": "Doctors knew?",
      "icon": "who",
-     "kind": "claim the source contradicts"
+     "kind": "claim the source contradicts",
+     "twin": {
+      "text": "From an article about storms: Weather experts watch the sky with radar and satellites. They can say when a tornado may form in an area. But they cannot say which street it will hit. Two houses on one block can stand side by side. One may lose its roof, while the other loses only a few leaves.",
+      "q": "Claim to check: “Experts know which houses a tornado will hit.” Verdict?",
+      "choices": [
+       "Backed: they watch the sky with radar.",
+       "Partly backed: they can tell for one block.",
+       "Not backed: the article says they cannot."
+      ],
+      "answer": "Not backed: the article says they cannot.",
+      "proof": [
+       "But they cannot say which street it will hit.",
+       "One may lose its roof, while the other loses only a few leaves."
+      ],
+      "hint": "Knowing a storm may come is not knowing where it lands. Read what the experts cannot do."
+     }
     },
     {
      "q": "Claim to check: “In 1916, most people polio struck were young children.” Is it backed?",
      "choices": [
-      "Backed: most of the victims were small kids.",
-      "Not backed: the article gives no ages.",
+      "Backed: the article names the age group.",
+      "Not backed: the article never gives any ages.",
       "Partly: only for families who fled."
      ],
-     "answer": "Backed: most of the victims were small kids.",
+     "answer": "Backed: the article names the age group.",
      "proof": [
       "Most of them were young children."
      ],
@@ -545,7 +575,21 @@
      "slot": "kids",
      "label": "1916:",
      "icon": "glass",
-     "kind": "claim the source backs"
+     "kind": "claim the source backs",
+     "twin": {
+      "text": "From an article about a flood: In 1972, a great storm brought floods to Maryland. Rivers rose higher than anyone had seen. Many roads and bridges were washed away. Most of the damage was to homes near the water. Families who lived up on hills were mostly safe.",
+      "q": "Claim to check: “In 1972, homes near the water took most of the damage.” Is it backed?",
+      "choices": [
+       "Not backed: the article gives no places.",
+       "Backed: the article says just that.",
+       "Partly: only for families on hills."
+      ],
+      "answer": "Backed: the article says just that.",
+      "proof": [
+       "Most of the damage was to homes near the water."
+      ],
+      "hint": "Read the 1972 part to the end. Where did the worst damage happen?"
+     }
     }
    ]
   },
@@ -562,7 +606,7 @@
      "q": "Do the numbers support it all the way?",
      "choices": [
       "No: most improved, but a fifth did not.",
-      "Yes: 96 out of 120 is close enough.",
+      "Yes: 96 out of 120 is close enough to all.",
       "No: hardly anyone improved."
      ],
      "answer": "No: most improved, but a fifth did not.",
@@ -640,7 +684,7 @@
     "q": "What did the trial find?",
     "choices": [
      "No real gain over plain water",
-     "A big jump in speed",
+     "A big jump in speed for every runner",
      "That water slows you down"
     ],
     "answer": "No real gain over plain water",
@@ -673,23 +717,129 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 5,
-  "g7_realTeaching": 5,
+  "g7_realTeaching": 3,
   "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 4,
+  "g10_interesting": 5,
   "g11_connection": 5,
-  "g12_independentProof": 5,
-  "scoredBy": "fresh reviewer (re-check)",
-  "scoredVersion": 1,
-  "date": "2026-12-14",
-  "firstScoring": {
-   "scoredBy": "fresh reviewer",
-   "scores": "4,4,4,4,3,4,4,2,3,4,4,4",
-   "why": "A true proof sentence was missing (case: 'a small number of cases'), and the trust page reworded the source so the 1954 trial seemed to explain a 1955 factory problem. Also off-text twin choices and a yes/no question with a muddy key."
-  },
-  "notes": {},
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-18",
   "wrongAnswers": [],
-  "mustFix": [],
+  "proofCheck": [
+   {
+    "q": "What does each writer put in front?",
+    "ok": "yes"
+   },
+   {
+    "q": "What exactly is Akiva claiming?",
+    "ok": "no",
+    "note": "'But after reading more about what happened, I have come to the opposite view.' is accepted but alone does not say what the view is."
+   },
+   {
+    "q": "What is Mendy claiming?",
+    "ok": "no",
+    "note": "'That is the real reason.' is accepted but names no reason."
+   },
+   {
+    "q": "What kind of support is his first reason, and does it hold?",
+    "ok": "yes"
+   },
+   {
+    "q": "What kind of support is this?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does the factory mistake prove that rushing in 1953 would have been worse?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is the one slide enough to prove dozens of crashes?",
+    "ok": "yes"
+   },
+   {
+    "q": "What evidence backs his point that testing won back parents' trust?",
+    "ok": "no",
+    "note": "'They could show that the vaccine itself was safe...' is accepted but says nothing about data from many children."
+   },
+   {
+    "q": "What evidence won the parents over?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Akiva answer the people who wanted the vaccine sooner?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the writer answer the worry?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line is only someone agreeing with Akiva?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line adds no real evidence?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “Polio always crippled the people who caught it.” What does the article show?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “A lightning strike always kills.” What does the article show?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “Doctors could tell which children polio would hurt.” Verdict?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “Experts know which houses a tornado will hit.” Verdict?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “In 1916, most people polio struck were young children.” Is it backed?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “In 1972, homes near the water took most of the damage.” Is it backed?",
+    "ok": "yes"
+   },
+   {
+    "q": "Do the numbers support it all the way?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which piece of evidence is weakest?",
+    "ok": "yes"
+   },
+   {
+    "q": "What other cause might explain the gains?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is the champion's habit good proof?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did the trial find?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 4 and its twin: drop 'But after reading more..., I have come to the opposite view.' and 'That is the real reason.' from the keys; neither says what the claim is.",
+   "Scene 7: drop 'They could show that the vaccine itself was safe and that the problem had come from one company's mistakes.' from the key; key the field-trial sentence.",
+   "Scene 9: both wrong choices ('The records from almost two million children', 'The April 1955 factory mistake') are plainly evidence and not on this page, so a boy who did not read can pick 'Eli's reply'. Use tempting choices from the page, e.g. 'What Rabbi Rosen told the class' (ask: 'Which line is only a friend agreeing?') and 'The scientists insisting on proof'.",
+   "Scene 13 ask 1 and its twin: two 'Backed: ...' choices and one 'Not backed: ...', so the odd verdict is the answer by form. Make the verdicts all different ('Partly backed: ...').",
+   "Next day ask 1: two 'Yes: ...' choices and one 'No: ...'; the odd one out is the answer. Make one wrong choice a 'No' with a wrong reason, e.g. 'No: the ad does not say how fast he ran.'"
+  ],
+  "shouldFix": [
+   "Scene 5 twin: 'A rule a rabbi gave the bakery' is text-free. Kodesh touch for a rebbe: checking eggs for blood spots.",
+   "Grade 8 own-words sentence (master prompt 5) not present. Scene 8 picture (boy in a cast with a letter) only loosely fits."
+  ],
+  "notes": "The best of the four: real history, a real verdict skill; a few verdict asks can be answered from the shape of the choices.",
   "fixedAfterScoring": [
    "Trust page: 'They could show that the vaccine itself was safe...', as in the source; proof updated.",
    "Case: missing proof sentences added; 'New York City was hit the hardest.' restored, so 'fled the city' makes sense.",
@@ -697,7 +847,8 @@
    "'What adds no evidence?' asks which line is only someone agreeing; the wrong choices are real evidence.",
    "Off-text twin choices replaced; the cut words 'and the virus spread to some of their families' restored; the hook no longer states Eli's view as fact; hints teach the move instead of giving the opening words; Watch me is an electric bill, to match the heater picture.",
    "After the re-check: the verdict uses backed / partly backed / not backed; 'I think that is right.' left out of the agreeing proof; the 1916 claim says 'most people polio struck were young children'.",
-   "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes)."
+   "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes).",
+   "v2 checker fixes: twins for the 3 claim checks (lightning, tornado, 1972 flood); factory-mistake why cut to 30 words; right answers no longer the longest; two right choices no longer copy the proof."
   ]
  }
 }

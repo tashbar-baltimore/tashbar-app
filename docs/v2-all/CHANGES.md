@@ -291,6 +291,11 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-18 2G The Builders' Yard: zoom and tricks (a quick first-try right answer makes the crane fly; 5 tricks never twice in a row, Big lift every 4th; streak names). Review row YARD-ZOOM.
 - 2026-12-18 13:25 UTC: Grammar Level 5 (g5-12 to g5-15) and Level 6 (g6-33): every sentence he can build in another right order is now marked right, and two fill-ins with two right answers fixed. All passed review.
 - Level 8 math slope9 passed with full scores; all three Level 8 lessons so far now meet every rule.
+- 2026-12-18 J2 (stage, every lesson with `shufPicks`): Who's right? people and compare number cards now move each time, like picks (MISTAKES 3c, 85). g2-math pv1-pv4 set shufPicks; pv4 'What happened?' is a move on the mat.
+- 2026-12-18 1L3 Word Study Level 6: units 6-10 (Latin ject, duct, duce; vert, vers, pend; prefixes in/im/il/ir; anti, inter, super, semi; con/com/col/cor) meet every rule (WS-G6-B passed, REV3, 0 wrong); its 4 small notes fixed (ws7 sort cards keep their ending, ws9 hook title and teach line, ws10 hook card matches its picture).
+- Waits: their Snowline levels (game seat 1G); Level 6 units 11-16 and Levels 7-8 (seat 1L3, next WS-G6-C units 11-15).
 - 2026-12-18 13:38 UTC, 3G: The Switch Yard batch 9: lines PR3, AG3, TF3, WL3 for grammar g3-32, 33, 36, 37; review SW-12 asked.
 - 2026-12-18 3L4 (session_01GJ5WbBg4i9byRvmwJBt8da): GRAM-G6-H passed (3L2, then FIX by 3G): Level 6 grammar Lessons 36-40 (commas; semicolons and colons; quotation marks and italics; apostrophes, hyphens, dashes, parentheses; accept/except, affect/effect, than/then) meet every rule; g6-40 now joins two whole sentences with ', and then' (no comma splices). Level 6 grammar is complete: 40 of 40.
 - 2026-12-18 2G The Builders' Yard: U1 (volume) crate fills layer by layer with his answer; short or too many is seen in the crate. Review row YARD-CRATE.
+- 2026-12-18 13:50 UTC: Level 8 math adds three lessons: equations with brackets and x on both sides (solve9, the bakery), two equations together (sys9, the bike shops), and powers with scientific notation (exp9, the moon at Kiddush Levana). Passed review (MATH-L8-B).
+- Next in Level 8: lines that bend (nonlin9), square roots (root9) and real numbers (real9).

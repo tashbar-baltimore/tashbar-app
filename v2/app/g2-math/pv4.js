@@ -13,9 +13,10 @@
   var I = {
     jump: function (n, d) { return { kind: 'jump', n: n + d, say: 'What is <em>' + WORD[d] + '</em> than ' + n + '?', show: '<div class="num" style="text-align:center">' + n + (d > 0 ? ' + ' : ' − ') + Math.abs(d) + '</div>', short: WORD[d] + ' than ' + n, why: jumpWhy(n, d) }; },
     matJump: function (n, d) { return { kind: 'build', n: n + d, start: H(n), brk: true, say: 'This is ' + n + '. Show <em>' + WORD[d] + '</em>.', short: WORD[d] + ' than ' + n, why: jumpWhy(n, d) }; },
-    changed: function () { var n = R(2, 7) * 100 + R(1, 8) * 10 + R(0, 9), d = P([10, 100, -10, -100]), m = n + d, opts = ['10 more', '100 more', '10 less', '100 less'];
-      return { kind: 'pick', say: n + ' became ' + m + '. What happened?', show: '<div class="num" style="text-align:center">' + n + ' → ' + m + '</div>', opts: opts, right: opts.indexOf(WORD[d]), n: WORD[d], short: n + ' → ' + m,
-        why: 'Compare place by place. The ' + PV.PLACE[Math.abs(d) === 100 ? 0 : 1] + ' changed by 1: <b>' + WORD[d] + '</b>.' }; },
+    /* REV2 b3 change: "What happened?" is shown on the mat, not picked from 4: the mat starts at n, he turns it into m (MISTAKES 0b/3c), and the jump is said after */
+    changed: function (ds) { var n = R(2, 7) * 100 + R(1, 8) * 10 + R(0, 9), d = P(ds || [10, 100, -10, -100]), m = n + d;   /* ds: the jumps a level teaches (Level 1 more, Level 2 less) */
+      return { kind: 'build', n: m, start: H(n), brk: true, say: n + ' became ' + m + '. What happened? Show it on the mat.', show: '<div class="num" style="text-align:center">' + n + ' → ' + m + '</div>', short: n + ' → ' + m,
+        pay: 'That was <b>' + WORD[d] + '</b>!', why: 'Compare place by place. Only the ' + PV.PLACE[Math.abs(d) === 100 ? 0 : 1] + ' changed: <b>' + WORD[d] + '</b>. ' + m + '.' }; },
     pattern: function () { var st = R(1, 8) * 100 + R(6, 7) * 10 + R(0, 9), s = [st, st + 10, st + 20, st + 30, st + 40], k = R(2, 3);
       return { kind: 'jump', n: s[k], say: 'Count by tens. What is missing?', show: '<div class="num" style="text-align:center;font-size:42px">' + s.map(function (x, i) { return i === k ? '<span style="color:#e0452b">?</span>' : x; }).join(', ') + '</div>', short: s.map(function (x, i) { return i === k ? '?' : x; }).join(', '),
         why: 'Each jump adds a ten. After ' + s[k - 1] + ' comes <b>' + s[k] + '</b>.' }; },
@@ -23,8 +24,8 @@
     cross: function (up) { var h = R(2, 8); return up ? I.jump(h * 100 + 90 + R(0, 9), 10) : I.jump(h * 100 + R(0, 9), -10); }
   };
   var LEVELS = [
-    { name: 'Level 1: 10 more, 100 more', n: 4, gen: function (k) { return [function () { return I.plain(10); }, function () { var n = R(1, 7) * 100 + R(1, 8) * 10 + R(0, 9); return I.matJump(n, 10); }, function () { return I.plain(100); }, I.changed][k](); } },
-    { name: 'Level 2: 10 less, 100 less', n: 4, gen: function (k) { return [function () { return I.plain(-10); }, function () { var n = R(2, 8) * 100 + R(1, 8) * 10 + R(0, 9); return I.matJump(n, -100); }, function () { return I.plain(-100); }, I.changed][k](); } },
+    { name: 'Level 1: 10 more, 100 more', n: 4, gen: function (k) { return [function () { return I.plain(10); }, function () { var n = R(1, 7) * 100 + R(1, 8) * 10 + R(0, 9); return I.matJump(n, 10); }, function () { return I.plain(100); }, function () { return I.changed([10, 100]); }][k](); } },
+    { name: 'Level 2: 10 less, 100 less', n: 4, gen: function (k) { return [function () { return I.plain(-10); }, function () { var n = R(2, 8) * 100 + R(1, 8) * 10 + R(0, 9); return I.matJump(n, -100); }, function () { return I.plain(-100); }, function () { return I.changed([-10, -100]); }][k](); } },
     { name: 'Level 3: across a hundred', n: 4, gen: function (k) { return [function () { return I.cross(true); }, function () { var h = R(2, 8); return I.matJump(h * 100 + R(0, 9), -10); }, function () { return I.cross(false); }, I.pattern][k](); } }
   ];
   var checkSet = function () { return [I.plain(10), I.plain(-100), I.cross(true), I.cross(false), I.changed(), I.pattern()]; };
@@ -81,8 +82,8 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['10 more changes the tens.', true];
     PV.ask(sc, { kind: 'who', say: '10 more than 195? <em>Who\'s right?</em>', show: '<div class="num" style="text-align:center">195 + 10</div>',
-      opts: [{ name: 'Chaim', say: '196', pic: PIC.chaim }, { name: 'Avi', say: '205', pic: PIC.avi }, { name: 'Eli', say: '295', pic: PIC.eli }], right: 1,
-      why: '196 is only 1 more. 10 trays make a new box: <b>205</b>. Eli added 100.', pay: 'Avi traded 10 trays for a box: 205.' }, 'learn', PV.go);
+      opts: [{ name: 'Naftali', say: '205', pic: PIC.naftali }, { name: 'Chaim', say: '196', pic: PIC.chaim }, { name: 'Eli', say: '295', pic: PIC.eli }], right: 0,
+      why: '196 is only 1 more. 10 trays make a new box: <b>205</b>. Eli added 100.', pay: 'Naftali traded 10 trays for a box: 205.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Only the hundreds digit changes.', true];
     PV.ask(sc, { kind: 'jump', n: 508, say: '<em>100 less</em> than 608? Only the hundreds change.', show: '<div class="num" style="text-align:center">608 − 100</div>', why: 'One box less: 6 hundreds become 5. <b>508</b>.', pay: '6 hundreds became 5: 508.' }, 'learn', PV.go);
@@ -111,7 +112,7 @@
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     window.__oops = 0;
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 395 + 10 = 3105. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><b class="num">395 + 10 = 3105</b></div>',
-      opts: ['He wrote 10 trays in one place.', 'He added 100.', 'He added only 1.'], right: 0,
+      opts: ['He added 100 by mistake.', 'He forgot to trade.', 'He added only 1 more.'], right: 1,
       why: 'He wrote "10" in the tens place. 10 trays must trade for a box.', pay: '10 trays trade for a box.' }, 'learn', function () {
       PV.ask(sc, { kind: 'jump', n: 405, say: 'Fix it. What is 395 + 10?', show: '<div class="num" style="text-align:center">395 + 10</div>', why: '9 trays + 1 = 10 trays = 1 box. <b>405</b>.', pay: '405!' }, 'learn', PV.go);
     });
@@ -140,5 +141,5 @@
       '<div class="home"><b>At home:</b> say a number to Abba. He says 10 more. You say 100 more!</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv4', skill: 'I can find 10 or 100 more and less.', builds: 'Comparing numbers, and 10 more (Grade 1)', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv4', skill: 'I can find 10 or 100 more and less.', builds: 'Comparing numbers, and 10 more (Grade 1)', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();
