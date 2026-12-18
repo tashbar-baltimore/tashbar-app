@@ -54,7 +54,8 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
    Then Level 4 Lessons 6-8 (RDG.L04.06 nonfiction steps, the bees; L04.07 biography card; L04.08 sum it up), RD-L4-B.
    Then Levels 1-2 (her decodable stories; rule 11: Level 1 = her Grade 1 book patterns only, Level 2 = the unit's taught patterns:
    run `decodable.py` rules on every word), then Level 5.
-   Waits on: a REV seat for RD-L4-A.
+   Waits on: RD-L4-A review (3L4, session_01GJ5WbBg4i9byRvmwJBt8da, claimed 06:34 UTC). Before the ask, a fresh helper ran the
+   two-right test on every question: 8 notes, all fixed, re-played 10 OK.
    While it waits: Level 1 stories drafted and checked (`docs/v2-all/pieces/reading-L1-plan.md`, rule 11 at Word Study Level 1: 0 flags).
    Also: Level 2 stories (`reading-L2-plan.md`, rule 11 by her Level 2 units: 6, 12, 20, 24, 30; 0 flags) and the RD-L4-B plan (`reading-L4-B-plan.md`).
 

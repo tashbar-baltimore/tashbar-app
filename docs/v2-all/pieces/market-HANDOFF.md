@@ -24,9 +24,27 @@ Next (exact): (1) shops K where (g0-math/where), L1 meas, shp, graph, in that or
 (2) the street map on the Royal Road ring (RULES 19: reuse v2/app/royal/ring.js; today plain floating picture buttons: a stand-in);
 (3) self-score on GREAT-GAMES, then ask GDIR and a review (MARKET-1) in LANES.
 
+## 2026-12-18 07:05 UTC: street 1 has 7 shops, zoom and tricks; MARKET-1 asked for review
+Done: shops K fruit shelf (g0-math/where: he puts the pear above/below/beside/between; only the 4 cells next to the apple are open, so
+"above" never means a corner), L1 ribbon counter (g1-math/meas: lay cubes end to end to the ribbon's end; how many cubes longer), L1
+sign-maker (g1-math/shp: find the sign with N sides or corners, turned and stretched; name it; never "rectangle" beside a square), L1 What
+we sold (g1-math/graph: picture graph of apples, pears, bananas: how many, most, fewest, how many more, in all). Street order = lesson
+order: K long, K where, L1 clock (12), coins (21), meas (22), shp (23), graph (25). HALF.map 7 lines, program.json games, plan.js.
+Zoom and tricks (ZOOM-AND-TRICKS.md): first-try right within 4 s = the next errand comes sooner and Eli's wagon does a trick (hop,
+spin, wheelie, flip, zoom; never the same twice in a row; every 4th quick one in a row "Super ..." and the street swoops); streak names
+(3 in a row, On a roll, Super shopper); no zoom after a miss or How to do it; no money for speed.
+Test `node v2/tests/market.js`: bank 7 shops x 400 errands (exactly one right; put: beside takes both sides), 7 full runs at 1366 with
+2 misses each (wagon back one shop, a trick played), 7 starts at 390: 0 fails. Looked at every new screen at 1366 and 390.
+Self-score (GREAT-GAMES): 1 story 3, 2 suspense 3, 3 movement 3, 4 graphics 3 (stand-ins below), 5 feel 4, 6 mistakes 4, 7 new 3,
+8 progress 3, 9 sound 3, 10 skill 4. Weakest first next: the ring map (8, RULES 19), the order's pictures (4), a clock over the street
+that moves toward Shabbos with each errand (2), the cut-outs' poses (3).
+Next (exact): while MARKET-1 waits (review gate: no new shops): (1) the street map on the Royal Road ring (RULES 19); (2) send or hand
+over the picture order; then fix MARKET-1's notes. After it passes: Level 2 shops (time1, money1, money2, len1, len2, geo1, data1).
+
 ## Stand-ins (RULES 17)
 - Shmuli and Eli: cut out of the library cast cards (`mkt-cast-shmuli-cut`, `mkt-cast-eli-cut`): one pose each, until order 2, 3.
-- The ribbons: code-drawn satin bars until `mkt-ribbon` (order 6).
+- The ribbons: code-drawn satin bars until `mkt-ribbon` (order 6). The cubes: code-drawn red squares until `mkt-cube` (order 8).
+- The signs (Level 1 shapes): code-drawn wooden polygons (the shape is the math model); the shop fronts (order 5) will frame them.
 - The wagon on the road: Eli's face in a circle until `mkt-wagon` (order 1).
 - The street map: floating picture buttons, not yet the Royal Road ring (RULES 19).
 - The wagon: none yet (order 1); until then the street progress is the row of shop lights (light only, code).

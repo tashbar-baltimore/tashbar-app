@@ -33,6 +33,12 @@ module.exports = async function (browser) {
       else if (e.kind === 'units') { for (let c = 1; c <= 12; c++) if (B.judge(e, c).ok !== (c === e.n)) bad.push(t + ': ' + c + ' cubes judged wrongly'); }
       else if (e.kind === 'diff') { if (new Set(e.opts).size !== 3 || e.opts.some(o => o <= 0)) bad.push(t + ': not 3 different choices above 0');
         const yes = e.opts.filter(o => B.judge(e, String(o)).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' choices judged right'); }
+      else if (e.kind === 'sides') { if (new Set(e.shapes.map(x => x.n)).size !== 3) bad.push(t + ': two signs with the same number of sides');
+        const yes = [0, 1, 2].filter(i => B.judge(e, i).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' signs judged right'); }
+      else if (e.kind === 'sname' || e.kind === 'graph') { if (new Set(e.opts.map(String)).size !== 3) bad.push(t + ': not 3 different choices');
+        const yes = e.opts.filter(o => B.judge(e, String(o)).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' choices judged right');
+        if (e.kind === 'sname' && e.shape.name === 'square' && e.opts.indexOf('rectangle') >= 0) bad.push(t + ': a square with rectangle offered');
+        if (e.kind === 'graph' && (new Set(e.v).size !== 3 || e.opts.some(o => typeof o === 'number' && o <= 0))) bad.push(t + ': graph columns not all different, or a choice of 0'); }
       else if (e.kind === 'pay') { const f = B.fewest(e.n); if (!B.judge(e, f).ok) bad.push(t + ': the fewest coins judged wrong');
         if (B.judge(e, f.concat('p')).ok || B.judge(e, f.slice(1)).ok) bad.push(t + ': a wrong amount judged right'); }
       else bad.push(t + ': unknown kind'); } });
@@ -53,7 +59,9 @@ module.exports = async function (browser) {
     if (e.kind === 'len') { const t = e.most ? Math.max(...e.lens) : Math.min(...e.lens), ri = e.lens.indexOf(t); await pg.click('.mk-rib[data-v="' + (wrong ? (ri + 1) % 3 : ri) + '"]'); }
     else if (e.kind === 'put') { const ok = e.slots.filter(c => B.judge(e, c).ok), no = e.slots.filter(c => !B.judge(e, c).ok); await pg.click('.mk-cell[data-v="' + (wrong ? no[0] : ok[0]) + '"]'); }
     else if (e.kind === 'units') { const n = wrong ? e.n - 1 : e.n; for (let i = 0; i < n; i++) await pg.click('#more'); await pg.click('#done'); }
-    else if (e.kind === 'tread' || e.kind === 'count' || e.kind === 'diff') { const right = e.kind === 'tread' ? T(e.h, e.m) : String(e.n); const o = e.opts.map(String).find(x => wrong ? x !== right : x === right); await pg.click('.mk-pick[data-v="' + o + '"]'); }
+    else if (e.kind === 'sides') { const ri = e.shapes.findIndex(x => x.n === e.n); await pg.click('.mk-sign[data-v="' + (wrong ? (ri + 1) % 3 : ri) + '"]'); }
+    else if (e.kind === 'sname') { const o = e.opts.find(x => wrong ? x !== e.shape.name : x === e.shape.name); await pg.click('.mk-pick[data-v="' + o + '"]'); }
+    else if (e.kind === 'tread' || e.kind === 'count' || e.kind === 'diff' || e.kind === 'graph') { const right = e.kind === 'tread' ? T(e.h, e.m) : String(e.n); const o = e.opts.map(String).find(x => wrong ? x !== right : x === right); await pg.click('.mk-pick[data-v="' + o + '"]'); }
     else if (e.kind === 'tset') { await pg.click('.mk-hand[data-h="min"]'); await pg.click('.mk-num[data-n="' + (e.m ? 6 : 12) + '"]');
       await pg.click('.mk-hand[data-h="hour"]'); await pg.click('.mk-num[data-n="' + (wrong ? e.h % 12 + 1 : e.h) + '"]'); await pg.click('#ring'); }
     else if (e.kind === 'pay') { const cs = B.fewest(e.n); if (wrong) cs.push('p'); for (const c of cs) await pg.click('.mk-coin[data-c="' + c + '"]'); await pg.click('#paybtn'); }
@@ -96,6 +104,7 @@ module.exports = async function (browser) {
         await pg.waitForSelector('.gk-pay', { timeout: 15000 }); await pg.waitForTimeout(600); await shot('payoff'); await pg.click('.gk-payok');
         await pg.waitForSelector('.mk-end #back', { timeout: 8000 }); await shot('end');
         const s = await pg.evaluate(() => window.__market.state());
+        if (!s.tricks) out.fails.push('Market Street ' + tag + ': quick right answers played no trick (ZOOM-AND-TRICKS)');
         if (s.stage.firstTry !== s.firsts) out.fails.push('Market Street ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
         await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
         if (posted.indexOf('half-done') < 0) out.fails.push('Market Street ' + tag + ': Back to the lesson did not post half-done');
