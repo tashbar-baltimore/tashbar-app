@@ -189,6 +189,7 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
   - **Done, back from a hall (look log B6):** Home puts him at the doors again, in front of the door he came out of, and it swings shut; no walk again (`road.back()`). Grown-ups still get their short walk.
   - **Look log B4 (phone: the greeting over the TASHBAR band): left as it is for now.** Showing the band below the greeting would pull the camera back and shrink the door names, which matter more (Lane 2's 18 px rule). Lane 2 may move the band in `gate.js` if it wants it seen.
   - **Next:** measure the first screen again after the split (Lane 6's `tools/royal-look.js`; it was 1.76 MB before; the split adds about 5 KB and the preview school no longer loads for a real boy). Then, when the other lanes have merged, the combined look page (a boy, a K boy, staff, a parent) with every HOS QUESTION.
+  - **From Lane 6 (look at aa45388):** first screen after the split is 0.9–1.0 MB at both sizes; the split matches the baseline; B3, B6, B7, B11 seen fixed. New small one for you: look log N1 (no 3D: `openRoom` imports `ring.js` without three.js, a caught console error; a `T3` guard stops it).
 - Lane 2:
 - Lane 3:
 - Lane 4: **claimed** (claude/royal-claim-lane4); working branch `claude/royal-lane4-k1`.
