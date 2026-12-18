@@ -717,23 +717,129 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 5,
-  "g7_realTeaching": 5,
+  "g7_realTeaching": 3,
   "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 4,
+  "g10_interesting": 5,
   "g11_connection": 5,
-  "g12_independentProof": 5,
-  "scoredBy": "fresh reviewer (re-check)",
-  "scoredVersion": 1,
-  "date": "2026-12-14",
-  "firstScoring": {
-   "scoredBy": "fresh reviewer",
-   "scores": "4,4,4,4,3,4,4,2,3,4,4,4",
-   "why": "A true proof sentence was missing (case: 'a small number of cases'), and the trust page reworded the source so the 1954 trial seemed to explain a 1955 factory problem. Also off-text twin choices and a yes/no question with a muddy key."
-  },
-  "notes": {},
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-18",
   "wrongAnswers": [],
-  "mustFix": [],
+  "proofCheck": [
+   {
+    "q": "What does each writer put in front?",
+    "ok": "yes"
+   },
+   {
+    "q": "What exactly is Akiva claiming?",
+    "ok": "no",
+    "note": "'But after reading more about what happened, I have come to the opposite view.' is accepted but alone does not say what the view is."
+   },
+   {
+    "q": "What is Mendy claiming?",
+    "ok": "no",
+    "note": "'That is the real reason.' is accepted but names no reason."
+   },
+   {
+    "q": "What kind of support is his first reason, and does it hold?",
+    "ok": "yes"
+   },
+   {
+    "q": "What kind of support is this?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does the factory mistake prove that rushing in 1953 would have been worse?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is the one slide enough to prove dozens of crashes?",
+    "ok": "yes"
+   },
+   {
+    "q": "What evidence backs his point that testing won back parents' trust?",
+    "ok": "no",
+    "note": "'They could show that the vaccine itself was safe...' is accepted but says nothing about data from many children."
+   },
+   {
+    "q": "What evidence won the parents over?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Akiva answer the people who wanted the vaccine sooner?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the writer answer the worry?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line is only someone agreeing with Akiva?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line adds no real evidence?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “Polio always crippled the people who caught it.” What does the article show?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “A lightning strike always kills.” What does the article show?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “Doctors could tell which children polio would hurt.” Verdict?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “Experts know which houses a tornado will hit.” Verdict?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “In 1916, most people polio struck were young children.” Is it backed?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim to check: “In 1972, homes near the water took most of the damage.” Is it backed?",
+    "ok": "yes"
+   },
+   {
+    "q": "Do the numbers support it all the way?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which piece of evidence is weakest?",
+    "ok": "yes"
+   },
+   {
+    "q": "What other cause might explain the gains?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is the champion's habit good proof?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did the trial find?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 4 and its twin: drop 'But after reading more..., I have come to the opposite view.' and 'That is the real reason.' from the keys; neither says what the claim is.",
+   "Scene 7: drop 'They could show that the vaccine itself was safe and that the problem had come from one company's mistakes.' from the key; key the field-trial sentence.",
+   "Scene 9: both wrong choices ('The records from almost two million children', 'The April 1955 factory mistake') are plainly evidence and not on this page, so a boy who did not read can pick 'Eli's reply'. Use tempting choices from the page, e.g. 'What Rabbi Rosen told the class' (ask: 'Which line is only a friend agreeing?') and 'The scientists insisting on proof'.",
+   "Scene 13 ask 1 and its twin: two 'Backed: ...' choices and one 'Not backed: ...', so the odd verdict is the answer by form. Make the verdicts all different ('Partly backed: ...').",
+   "Next day ask 1: two 'Yes: ...' choices and one 'No: ...'; the odd one out is the answer. Make one wrong choice a 'No' with a wrong reason, e.g. 'No: the ad does not say how fast he ran.'"
+  ],
+  "shouldFix": [
+   "Scene 5 twin: 'A rule a rabbi gave the bakery' is text-free. Kodesh touch for a rebbe: checking eggs for blood spots.",
+   "Grade 8 own-words sentence (master prompt 5) not present. Scene 8 picture (boy in a cast with a letter) only loosely fits."
+  ],
+  "notes": "The best of the four: real history, a real verdict skill; a few verdict asks can be answered from the shape of the choices.",
   "fixedAfterScoring": [
    "Trust page: 'They could show that the vaccine itself was safe...', as in the source; proof updated.",
    "Case: missing proof sentences added; 'New York City was hit the hardest.' restored, so 'fled the city' makes sense.",
