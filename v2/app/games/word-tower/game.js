@@ -49,12 +49,15 @@
       return '<button class="wt-floor' + (st ? ' done' : '') + '" data-lv="' + l.id + '"><span class="wt-fl">Level ' + lvl + '</span><b>' + esc(l.name) + '</b>' +
         '<span class="wt-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span></button>';
     }).join('');
-    $('#ui').innerHTML = '<div class="wt-map" style="background-image:url(' + PIC.watch + ')"><div class="wt-map-in"><h1>The Word Tower</h1><p class="wt-sub">Pick a floor. Each one is a night of messages.</p>' +
+    $('#ui').innerHTML = '<div class="wt-map" style="background-image:url(' + PIC.watch + ')"><div class="wt-map-in"><h1>The Word Tower</h1><p class="wt-home">' + home() + '</p><p class="wt-sub">Pick a floor. Each one is a night of messages.</p>' +
       '<div class="wt-floors">' + floors + '</div><button class="wt-plain" id="again">Watch the story</button></div></div>';
     [].forEach.call(document.querySelectorAll('.wt-floor'), function (b) { b.onclick = function () { start(b.dataset.lv); }; });
     $('#again').onclick = function () { story(map); };
   }
 
+  /* progress he keeps (GREAT-GAMES 8): every floor finished brought a boat home and lights its lantern on the map */
+  function home() { var n = 0, st = 0; B.levels.forEach(function (l) { if (STARS[l.id]) { n++; st += STARS[l.id]; } });
+    return '<b>' + n + '</b> of ' + B.levels.length + ' boats brought home · <b>' + st + '</b> ★'; }
   /* ---------- a night: 8 messages, the last 3 by the rocks ---------- */
   function start(lv) {
     var l = B.by[lv]; if (!l) return map();
