@@ -74,7 +74,7 @@ GRU({
     W(RT, CH[4] + ' What did Binyamin do about his problem?', ['Yehuda', 'He made a rule to stop and think. He counted to ten.'], ['Tzvi Hirsch', 'He asked Zeidy to play slower.'], 0, 'Yehuda points to the words: <b>counted to ten</b> before every move.', { c: ['Avi', 'He stopped playing chess with Zeidy.'], pay: 'Yehuda found what he did!' }),
     P('What does impatient mean?', 'Binyamin was impatient. He could not wait even one second to move.', ['not able to wait', 'very kind to others', 'good at chess'], 0, 'He <b>could not wait</b>: impatient.'),
     P('Who won the second game?', CH[5], ['Zeidy', 'Binyamin', 'No one won.'], 0, 'It says: <b>Still, in the end, Zeidy won.</b>'),
-    T(CH[6], ['think', 'hard'], 'Tap two words: Binyamin played well.', 'Zeidy says: <b>You made me think hard.</b>', { hint: 'What did Zeidy have to do?' }),
+    T(CH[6], ['think', 'hard'], 'Tap two words Zeidy says about thinking.', 'Zeidy says: <b>You made me think hard.</b>', { hint: 'What did Zeidy have to do?' }),
     P('What did Binyamin beat in the end?', CH[7], ['his own fast hand', 'Zeidy at chess', 'the clock on the kitchen wall'], 0, 'It says: <b>he had beaten his own fast hand</b>.')
   ],
   L3: [

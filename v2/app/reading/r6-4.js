@@ -78,7 +78,7 @@ GRU({
     P('What does careful mean?', 'He put salt down so no one would slip. He was careful.', ['full of care', 'without care', 'care again'], 0, 'Ful means full of: <b>full of care</b>.'),
     P(WF, '<b>Reb Gedalya was ___ for the clear steps.</b>', ['thankful', 'thankless', 'careless'], 0, 'Full of thanks: <b>thankful</b>.'),
     P('What does tireless mean?', 'Shmuli was tireless. He worked a whole hour and did not stop.', ['without getting tired', 'full of being tired all day', 'tired again'], 0, 'Less means without: <b>without getting tired</b>.'),
-    T('A careful, fearless boy will help, unless it is too icy.', ['careful', 'fearless'], 'Tap the words with ful or less parts.', '<b>careful</b>: full of care. <b>fearless</b>: without fear. Unless is just letters.'),
+    T('A careful, fearless boy will help, unless it is too icy.', ['careful', 'fearless'], 'Tap words that mean full of or without.', '<b>careful</b>: full of care. <b>fearless</b>: without fear. Unless is just letters.'),
     P('Which word has less that means without?', '', ['helpless', 'unless', 'blessing'], 0, 'Without help: <b>helpless</b>.')
   ],
   big: { label: 'My show-don\'t-tell chart', pic: '/pics/core-c45-p-snow.webp', alt: 'A quiet snowy street of rowhouses, a father shovels',
@@ -94,7 +94,7 @@ GRU({
   oops: { who: 'Dovid', say: 'Dovid has an answer. What went wrong?', wrote: 'Dovid says: <b>The story tells us Shmuli is kind.</b>',
     opts: ['It never says kind. It shows it by what he does.', 'Kind needs a capital letter in the middle.', 'Shmuli is not in this story at all, not even once.'], right: 0,
     why: 'The word kind is not in the story. His <b>actions</b> show it.', pay: 'Show, not tell!',
-    fix: B('The story shows that Shmuli is kind.', 'Fix it. Build it.', 'His actions <b>show</b> it.', ['tells'], { show: fixit('The story tells us Shmuli is kind.') }) },
+    fix: B('The story shows Shmuli is kind.', 'Fix it. Build it.', 'His actions <b>show</b> it.', ['tells'], { show: fixit('The story tells us Shmuli is kind.') }) },
   mixed: [
     P('Which kind of beginning is it?', '“Who cleared my steps?” asked Reb Gedalya.', ['someone talking', 'a question', 'an action'], 0, 'His words are in quote marks: <b>someone talking</b>.'),
     P('What stands in Shmuli\'s way?', CH[2], ['deep, wet snow and aching arms', 'his brother, who asked where he was all morning', 'Reb Gedalya\'s cane'], 0, 'The snow was <b>deep and wet</b>, and his <b>arms ached</b>.'),
