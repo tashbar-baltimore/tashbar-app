@@ -25,7 +25,7 @@ var CH = [
 ];
 var t1 = 'The street is white, and the trees are bare. He pulls on his boots and his warm hat.',
   t2 = 'His lip shakes. He holds a new backpack tight.',
-  t3 = 'Shaya\'s face lights up. He sits next to Binyamin.';
+  t3 = 'Shaya\'s face lights up. He sits with Binyamin.';
 GRU({
   id: 'rd-r4-4', code: 'RDG.L04.04', game: { game: 'word-tower', skill: 'RDG.L04.04' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
@@ -48,7 +48,7 @@ GRU({
       steps: [['Clue: <b>his lip shakes</b>. You know: a shaking lip often means scared.', ix(t2, 'His lip shakes'), 'hA'], ['Another clue: he holds tight. <b>He is scared.</b>', ix(t2, 'He holds a new backpack tight'), 'hD']],
       end: 'Clues plus what you know make an inference.' },
     { label: 'check it', title: 'Check your guess', text: t3,
-      steps: [['Guess: Shaya is <b>happy</b>.', ix(t3, 'Shaya\'s face lights up'), 'hA'], ['Check the next clue: <b>he sits next to Binyamin</b>. It fits!', ix(t3, 'He sits next to Binyamin'), 'hD']],
+      steps: [['Guess: Shaya is <b>happy</b>.', ix(t3, 'Shaya\'s face lights up'), 'hA'], ['Check the next clue: <b>he sits with Binyamin</b>. It fits!', ix(t3, 'He sits with Binyamin'), 'hD']],
       end: 'Check your guess: every clue must fit.' }
   ],
   we: [
