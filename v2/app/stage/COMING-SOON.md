@@ -2,15 +2,12 @@
 
 Each lesson below is built and passes its check, then shows its game’s picture and "Coming soon", because the game has no line for its skill yet. These are each game seat’s next lines. When a line is added (its `skill` or `also` names the code), `node v2/tests/half.js` fails until the lesson is added to HALF.map in `v2/app/games/half.js`. The test prints the up-to-date counts on every run ("Coming soon, <game>").
 
-## The Builders’ Yard (seat 2G): 30
+## The Builders’ Yard (seat 2G): 26
 
 | Lesson | Skill code |
 |---|---|
-| g3-math/rem3 | MATH.OPS.L04.16 |
 | g4-math/add5 | MATH.OPS.L05.03 |
 | g4-math/afr5 | MATH.FRAC.L05.02 |
-| g4-math/div5a | MATH.OPS.L05.10 |
-| g4-math/div5b | MATH.OPS.L05.02 |
 | g4-math/efr5 | MATH.FRAC.L05.01 |
 | g4-math/mix5 | MATH.FRAC.L05.03 |
 | g4-math/pv5a | MATH.PV.L05.01 |
@@ -18,7 +15,6 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g4-math/pv5c | MATH.PV.L05.04 |
 | g4-math/pv5d | MATH.PV.L05.02 |
 | g4-math/sub5 | MATH.OPS.L05.06 |
-| g4-math/word5 | MATH.OPS.L05.05 |
 | g5-math/cgrid6 | MATH.GEO.L06.01 |
 | g5-math/conv6 | MATH.MEAS.L06.02 |
 | g5-math/dfr6 | MATH.FRAC.L06.03 |

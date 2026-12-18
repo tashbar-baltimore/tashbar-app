@@ -84,6 +84,12 @@ There are two kinds of rules:
    - **Word problems are plain, real, frum family life** (shopping, the shul, a simcha, building, travel). No social, political or "theme" content of any kind.
    - **When unsure, do it the way her books and the Harcourt and Glencoe practice books she sent do it.**
 
+19. **Choices float; they are not buttons (HoS 2026-12-18: "I like the floating icon type symbol things that we have in the rooms of Royal Road ... very clean and very fun to use. They float and they're not buttons ... a better alternative to buttons ... wherever we can put them").** Wherever a boy picks where to go or what to open (places, rooms, games, levels, books, prizes, a game's menu), the choices are floating picture icons on the Royal Road room ring (`v2/app/royal/ring.js`: icons only, a slow ring, the front one grows and its name shows below it, tap or swipe), never a row of buttons. Reuse that ring; never build a second one.
+   - **How they move:** a slow gentle float and turn, the same in every place. Never a loop that grows and shrinks or pops in and out (the HoS found that "weird" in Kriyah Kingdom on 2026-12-18). With reduce motion: still.
+   - **The name is under the icon, never on it,** and only for the front one.
+   - **What stays a button:** answering inside a lesson or a game (the answer tiles and the one gold "Next"/"Check"), and grown-up and staff screens.
+   - Reviewers: a pick of places or items drawn as plain buttons, or an icon that pulses, is "needs work".
+
 ## AIM FOR (a shortfall needs a written reason the reviewer accepts)
 | Target | Number |
 |---|---|
@@ -109,5 +115,5 @@ A NEVER BEND rule has no exceptions. The checker never accepts one, even if some
 
 ## How it is checked
 - **Automatically:** `audit.py` (LAUNCH-PROMPT.md 4b). It plays each lesson and shows MEETS THE RULES or FAILS on the Core Program page. A part that is missing entirely breaks NEVER BEND 3. A part that is there but below its number misses an AIM FOR target.
-- **By the reviewer:** rules 1, 2, 7, 8, 11, 12 and 14 (games: 15, 16 the scorecard, 17 real pictures; math: 18 traditional math), the appeal, and the exceptions (rule 11 with `decodable.py`'s list in hand).
+- **By the reviewer:** rules 1, 2, 7, 8, 11, 12 and 14 (games: 15, 16 the scorecard, 17 real pictures; math: 18 traditional math; every pick of places or items: 19 floating icons), the appeal, and the exceptions (rule 11 with `decodable.py`'s list in hand).
 - **Fix it once:** a problem in many lessons is fixed in the lesson maker or the stage. It is logged in `docs/v2-all/CHANGES.md`, and every lesson using it is checked again.

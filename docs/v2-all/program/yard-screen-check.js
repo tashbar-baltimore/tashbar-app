@@ -3,7 +3,7 @@
 const fs=require('fs');const R=require('path').join(__dirname,'../../../v2/app/games/yard/');const win={};
 new Function('window',fs.readFileSync(R+'bank.js','utf8'))(win);
 try{new Function('window','document',fs.readFileSync(R+'help.js','utf8'))(win,{});}catch(e){console.log('help load',e.message)}
-const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6,Q7,Q8,Q9,X1').split(',');
+const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6,Q7,Q8,Q9,X1,V1,V2,V3,V4').split(',');
 const num=s=>Number(String(s).replace(/,/g,''));let bad=0,n=0;const seen={};
 for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.item(id,i);const s=H.show(it);const t=(s.html||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();const say=s.say||'';
  const right=B.judge(id,i,'').right; n++;
@@ -17,11 +17,17 @@ for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.i
  const sw=/^W/.test(id)&&t.match(/^(\w+) (has|needs) (\d+) (\w+)\. (.+?) How many (.+)\?/);
  const mq=t.match(/^(\d+) × (\d+) =/);
  if(/^Q[5789]$/.test(id)&&mq){mine=String(num(mq[1])*num(mq[2]));}
+ else if(id==='V4'){const ns=t.match(/\d+/g).map(Number),x=ns[0],y=ns[1];let q=0;while((q+1)*y<=x)q++;const r=x-q*y;   /* the meaning is read from the question's words */
+   if(/needed\?/.test(t))mine=String(q+1);else if(/full boxes\?|can he buy\?/.test(t))mine=String(q);else if(/not in a stack\?|short row\?/.test(t))mine=String(r);else{bad++;console.log('BAD meaning not read',t)}
+   if(!r){bad++;console.log('BAD no left over',t)}
+   if(t.replace(' {in}','').split(/[.?]/).some(x=>x.trim().split(/\s+/).length>8)){bad++;console.log('BAD line over 8 words',id,i,t)}}
+ else if(/^V/.test(id)){const dv=t.match(/(\d+) ÷ (\d+)/);if(!dv){bad++;console.log('BAD div not read',t)}else{const x=num(dv[1]),y=num(dv[2]);let q=0;while((q+1)*y<=x)q++;mine=q+' R '+(x-q*y);   /* counted up by the divisor, never Math.floor */
+   if(id==='V1'){const sh=t.match(/Share (\d+) blocks on (\d+) wagons/);if(!sh||num(sh[1])!==x||num(sh[2])!==y){bad++;console.log('BAD share words disagree',t)}}}}
  else if(id==='X1'){const e=t.replace(' = {in}','').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');   /* the usual order: ( ), then × ÷, then + − left to right */
    if(!/^[\d\s()+\-*/]+$/.test(e)){bad++;console.log('BAD expr not read',t)} else mine=String(Function('return ('+e+')')());}
  else if(id==='Q6'){const ns=t.match(/\d+/g).map(Number),q=t;   /* worked from the words, two steps */
-   if(/rows of .* adds \d+ more\. How many \w+ in all/.test(q))mine=String(ns[0]*ns[1]+ns[2]);
-   else if(/boxes of .* uses \d+ of them\. How many are left/.test(q))mine=String(ns[0]*ns[1]-ns[2]);
+   if(/rows of \d+ (\w+)\. Then he adds \d+ more \1\. How many \1 in all/.test(q))mine=String(ns[0]*ns[1]+ns[2]);
+   else if(/boxes of \d+ (\w+)\. He uses \d+ \1\. How many are left/.test(q))mine=String(ns[0]*ns[1]-ns[2]);
    else if(/gets \d+ more\. \d+ wagons each get the same\. How many on each wagon/.test(q)){const tot=ns[0]+ns[1];if(tot%ns[2]){bad++;console.log('BAD does not share evenly',id,i,t)}mine=String(tot/ns[2]);}
    else if(/needs \d+ .* has \d+ piles of \d+\. How many more does he need/.test(q))mine=String(ns[0]-ns[1]*ns[2]);
    else {bad++;console.log('BAD story not read',id,i,t)}

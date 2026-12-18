@@ -1,0 +1,55 @@
+{
+ "batch": "YARD-CS2",
+ "reviewer": "REV4 (session_01WBvMX3XMUyay7ycvD1dbVJ, built none of the Yard)",
+ "date": "2026-12-18 05:20 UTC",
+ "kind": "game levels (The Builders' Yard, The Quarry Q4, Q5, Q6)",
+ "how": "Read bank.js Q4-Q6 and help.js story2/missSay; two-right test on every story kind; yard-screen-check.js (5,207 items, 0 bad); YARD_ONLY=taps:Q4,Q5,Q6 node v2/tests/yard.js (3 ok); looked at Q4 and Q6 at 1366.",
+ "result": "PASS after YARD-CS2-FIX (REV4 2026-12-18 05:22 UTC): Q6 kinds 0 and 1 name the thing; 0 wrong answers",
+ "levels": {
+  "Q4": {
+   "verdict": "Pass",
+   "notes": [
+    "4-digit add and take away with 1 or 2 carries or trades; the miss names the places (7620 - 3285: trade in the ones and tens). Cubes, slabs, beams, blocks all on the panel at 1366."
+   ]
+  },
+  "Q5": {
+   "verdict": "Pass",
+   "notes": [
+    "Every item has a real carry; the miss is mul3's column way, start at the ones."
+   ]
+  },
+  "Q6": {
+   "verdict": "Pass (YARD-CS2-FIX re-review)",
+   "notes": [
+    "Kinds 2 and 3 read one way only.",
+    "Every line stays 8 words or fewer with the thing named ('Then he adds 5 more bricks.' is 6)."
+   ],
+   "before_fix": {
+    "verdict": "Needs work",
+    "wrong_answers": [
+     {
+      "item": "kind 0: 'Eli loads 6 rows of 8 bricks. Then he adds 5 more. How many bricks in all?'",
+      "why": "'5 more' can be 5 more rows: 11 x 8 = 88 is a second right answer to the words on the screen (the key is 53). Say 'Then he adds 5 more bricks.'"
+     },
+     {
+      "item": "kind 1: 'Avi gets 3 boxes of 4 boards. He uses 2 of them. How many are left?'",
+      "why": "'2 of them' can be 2 boxes: 1 box of 4 = 4 left is a second reading (the key is 10). Say 'He uses 2 boards.' (and in 'How many are left?' nothing else changes)."
+     }
+    ]
+   }
+  }
+ },
+ "three_changes": [
+  "Q6 kind 0: name the thing in 'Then he adds z more <things>.'",
+  "Q6 kind 1: 'He uses z <things>.' not 'z of them'",
+  "Re-run yard-screen-check.js and look at one kind 0 and one kind 1 story at 390"
+ ],
+ "re_review": {
+  "row": "YARD-CS2-FIX",
+  "checked": [
+   "kind 0 'Then he adds z more <things>.'",
+   "kind 1 'He uses z <things>.'",
+   "yard-screen-check.js 6,388 items, 0 bad"
+  ]
+ }
+}

@@ -382,6 +382,45 @@ var GC_GAMES = {};
   Y.show = function (lv, d) { if (/^Q[789]$/.test(lv)) return d[0] + ' × ' + d[1]; if (lv === 'X1') return 'Expr ' + d.join(','); return shw(lv, d); };
   Y.masters[M10] = ['Q7']; Y.masters[M1] = ['Q8']; Y.masters[M2] = ['Q9']; Y.masters[EXP] = ['X1'];
 })(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G, COMING-SOON step 4): division with a left over, a new kind 'div' (two answers: how many each, how many left).
+   The wagon holds the load to share; he writes the answer and the left over (the lessons' own 'q R r'). In The Quarry (c2).
+   V1 Share and what is left (g3-math/rem3, MATH.OPS.L04.16): k wagons 3-6, each 3-9, 1 to k-1 left (rem3's trip).
+   V2 Divide with a left over (g4-math/div5a, MATH.OPS.L05.10): div5a's trio (b 3-9, q 5-12, r 1 to b-1) and tens and hundreds (350 ÷ 5 = 70 R 0).
+   V3 Long division (div5b, MATH.OPS.L05.02): div5b's kinds: 2-digit answers, 3-digit numbers with a left over, a 0 in the answer, 4-digit numbers. */
+(function (Y) {
+  function range(a, b, st) { var o = []; for (var i = a; i <= b; i += (st || 1)) o.push(i); return o; }
+  var REM = 'MATH.OPS.L04.16', DVA = 'MATH.OPS.L05.10', DVB = 'MATH.OPS.L05.02';
+  var L = [
+    { id: 'V1', ch: 'c2', op: 'div', skill: REM, name: 'Share: each, and what is left', items: function () {
+      var o = []; range(3, 6).forEach(function (k) { range(3, 9).forEach(function (q) { range(1, k - 1).forEach(function (r) { o.push([k * q + r, k]); }); }); }); return o; } },
+    { id: 'V2', ch: 'c2', op: 'div', skill: DVA, name: 'Divide with a left over', items: function () {
+      var o = []; range(3, 9).forEach(function (b) { range(5, 12).forEach(function (q) { range(1, b - 1, 2).forEach(function (r) { o.push([q * b + r, b]); }); }); });
+      range(2, 9).forEach(function (b) { range(2, 9, 3).forEach(function (f) { o.push([b * f * 10, b]); if (b * f * 100 < 1000) o.push([b * f * 100, b]); }); }); return o; } },
+    { id: 'V3', ch: 'c2', op: 'div', skill: DVB, name: 'Long division by one digit', items: function () {
+      var o = []; range(2, 6).forEach(function (b) { range(12, Math.floor(99 / b), 5).forEach(function (q) { o.push([q * b, b]); }); });
+      range(3, 9).forEach(function (b) { range(103, 997, 61).forEach(function (a) { if (a % b) o.push([a, b]); }); });
+      range(2, 9).forEach(function (b) { [1, 3, 5, 7].forEach(function (h) { [2, 4, 8].forEach(function (u) { var a = (h * 100 + u) * b; if (a < 1000) o.push([a, b]); }); }); });   /* a 0 in the answer: 618 ÷ 3 = 206 */
+      range(3, 9).forEach(function (b) { range(1013, 9876, 677).forEach(function (a) { o.push([a, b]); }); }); return o; } }
+  ];
+  Array.prototype.push.apply(Y.levels, L);
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) { if (/^V[123]$/.test(lv)) { var a = Number(d[0]), b = Number(d[1]); if (!(a > 0 && b > 1)) return null; return Math.floor(a / b) + ' R ' + a % b; } return ans(lv, d); };
+  Y.show = function (lv, d) { if (/^V[123]$/.test(lv)) return d[0] + ' ÷ ' + d[1]; return shw(lv, d); };
+  Y.masters[REM] = ['V1']; Y.masters[DVA] = ['V2']; Y.masters[DVB] = ['V3'];
+})(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G): V4 What the left over means (g4-math/word5, MATH.OPS.L05.05): word5's three meanings in the yard, one number
+   answers each: 0-1 one more is needed (wagons, round up: q + 1), 2-3 only full ones count (full boxes, hammers: q), 4-5 the left over is the
+   answer (not in a stack, the short row: r). d = [kind, a, b, who]; b 4-9, q 3-9, r 1 to b-1 (word5's draw). He builds the answer ('sum'). */
+(function (Y) {
+  function range(a, b, st) { var o = []; for (var i = a; i <= b; i += (st || 1)) o.push(i); return o; }
+  var WR = 'MATH.OPS.L05.05', n = 0;
+  Y.levels.push({ id: 'V4', ch: 'c2', op: 'sum', skill: WR, name: 'What the left over means', items: function () {
+    var o = []; range(4, 9).forEach(function (b) { range(3, 9).forEach(function (q) { range(1, b - 1, 2).forEach(function (r) { n++; o.push([n % 6, q * b + r, b, n % 5]); }); }); }); return o; } });
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) { if (lv === 'V4') { var a = Number(d[1]), b = Number(d[2]), q = Math.floor(a / b), r = a % b, k = Math.floor(d[0] / 2); if (!r) return null; return String(k === 0 ? q + 1 : k === 1 ? q : r); } return ans(lv, d); };
+  Y.show = function (lv, d) { if (lv === 'V4') return 'Left over story ' + d.join(','); return shw(lv, d); };
+  Y.masters[WR] = ['V4'];
+})(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }
