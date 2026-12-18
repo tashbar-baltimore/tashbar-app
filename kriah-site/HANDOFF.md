@@ -145,12 +145,13 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Next: step 2, the K Kriyah pictures into `art/` with catalog rows; then the Garden moves, Train first.
 - Waits on: HOS QUESTIONS 1-4 (INTO-2.0 section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).
 ### SHIP (the branch, the one pull request) session_01BjtXCR4nEzGShwzMFntkfE took over 17:10 UTC 12-18 (before: 01AAtYynoJjwKceXgeYE3qjp)
-- HoS 12-18: open the one pull request now (no wait for his yes). Done 17:30: main merged (up to date); check-items (Yanky salute/jump
-  rows) and check-onedoor (kkrise defined twice -> kkringrise for the ring) fixed; every Kriyah check + sim sweep + play-start/firstminute
-  pass at both sizes; 10-minute play list at the top of PRELIVE-TEST; the pull request opened from SHIP-PR-DRAFT.
-- Next: watch its `test` check; a failing part: fix on this branch (re-run a failed job at most once). When live: play the live site at
-  both sizes, tell the HoS in one line + the 10-minute list. His answers -> FEEDBACK.md, fixed the same day.
-- Local screen tests need `node kriah-site/tools/site-art.js` first. Never commit the `node_modules` symlink (`.gitignore` has `node_modules/` only).
+- DONE 21:50: PR #1518 merged, every test green; kriyah deploy from main 51407ca8 "Deploy complete!" (kriyah-kingdom.web.app).
+- Fixed on the way: kkrise defined twice; Yanky salute/jump rows; play-cloud allows `talk`; play-week reads the opening tile as seen;
+  1366 shut doors are painting (as phone; play-path, play-noread); Garden "Back to the courtyard" centred with `translate` (hover jumped
+  it off screen); CI runs site-art first; Kriyah CI in more parts (i-r, s-z, play-clear alone 90 min); play-clear moves only the date.
+- Next: the HoS plays the live site (10-minute list, top of PRELIVE-TEST); his lines -> FEEDBACK.md, fixed the same day. Not played live
+  by SHIP: this session's network does not reach kriyah-kingdom.web.app (play it from a session that can, no real accounts).
+- The next pull request from claude/kriyah-system: main is merged in after the squash merge; open it the same way (SHIP-PR-DRAFT).
 ### LINE-EDIT, LISTENER (session_011PPoh4ju3Q, 12-18 from 06:23 UTC)
 - LINE-EDIT done 06:31: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
 - LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.
