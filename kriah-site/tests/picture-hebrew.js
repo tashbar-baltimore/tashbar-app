@@ -74,6 +74,12 @@ module.exports = {
   'kk-room-fortress2-secret',
   'kk-room-fortress2-stand',
   'kk-room-fortress2-wait',
+  'kk-room-garden-glory',   // 2026-12-18 03:58, ROOMS-1 Listening Garden
+  'kk-room-garden-light-off',   // 2026-12-18 03:58, ROOMS-1 Listening Garden
+  'kk-room-garden-light-on',   // 2026-12-18 03:58, ROOMS-1 Listening Garden
+  'kk-room-garden-spots',   // 2026-12-18 03:58, ROOMS-1 Listening Garden
+  'kk-room-garden-stand',   // 2026-12-18 03:58, ROOMS-1 Listening Garden
+  'kk-room-garden-wait',   // 2026-12-18 03:58, ROOMS-1 Listening Garden
   'kk-room-letters3-glory',
   'kk-room-letters3-light-off',
   'kk-room-letters3-light-on',
