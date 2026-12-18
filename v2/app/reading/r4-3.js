@@ -54,7 +54,7 @@ GRU({
   ],
   we: [
     P('What does “butterflies in his stomach” mean?', CH[0], ['He feels nervous.', 'He ate some bugs at supper.', 'He feels very sleepy.'], 0, 'His hands shake. He cannot sleep: <b>he feels nervous</b>.', { hint: 'Look at his hands. Can he sleep?' }),
-    T(CH[0], ['shake', 'sleep'], 'He is nervous. Tap the 2 clue words.', 'His hands <b>shake</b>. He cannot <b>sleep</b>.', { hint: 'Read the last sentence.' }),
+    T(CH[0], ['shake', 'sleep'], 'Tap what his hands do. Tap what he cannot do.', 'His hands <b>shake</b>. He cannot <b>sleep</b>.', { hint: 'Read the last sentence.' }),
     P('What does “all ears” mean?', CH[1], ['listening closely', 'having very big ears', 'falling asleep'], 0, 'Abba sits and looks at him: <b>listening closely</b>.', { hint: 'What does Abba do next?' }),
     W(RT, CH[2] + ' What does “hit the books” mean?', ['Avrumi', 'Learn hard. They read it again and again.'], ['Naftali', 'Close the books and go to bed.'], 0, 'Avrumi uses the clue: <b>again and again, for a whole hour</b>.', { c: ['Binyamin', 'Read for one minute, then stop.'], hint: 'Who uses a clue?', pay: 'Avrumi used the clue!' })
   ],
