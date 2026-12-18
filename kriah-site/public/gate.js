@@ -112,7 +112,8 @@ function live(h, o){
   const calm=still();
   // floating golden motes in the air
   if(!calm && !w3) for(let i=0;i<(indoor?12:46);i++) parts.push({mote:1, x:Math.random()*innerWidth, y:Math.random()*innerHeight, vx:(Math.random()-.5)*(indoor?4:8), vy:indoor?-1.5-Math.random()*3:-4-Math.random()*10, s:indoor?1.2+Math.random()*1.8:2+Math.random()*5, life:1e9, ph:Math.random()*6, c:Math.random()<.7?'#ffe38a':'#ffffff'});
-  function frame(t){ if(!on) return; const dt=Math.min(.05,(t-last)/1000); last=t;
+  function frame(t){ if(!on) return; if(document.body.classList.contains('kkhold')){ last=t; raf=requestAnimationFrame(frame); return; }   // the opening tour covers it (tour.js)
+    const dt=Math.min(.05,(t-last)/1000); last=t;
     if(tw){ const k=Math.min(1,(t-tw.t0)/tw.ms), e=tw.e(k); for(const p of ['z','x','y']) cam[p]=tw.a[p]+(tw.b[p]-tw.a[p])*e; if(k>=1){ const d=tw.done; tw=null; if(d) d(); } }
     const k=1-Math.pow(.025,dt); ptr.x+=(ptr.tx-ptr.x)*k; ptr.y+=(ptr.ty-ptr.y)*k;
     const br = calm?0:Math.sin(t/4200)*.008, dx = calm?0:Math.sin(t/7300)*.4, dy = calm?0:Math.cos(t/9100)*.3;
@@ -257,7 +258,8 @@ async function court3(o, K){
   layer.innerHTML = Object.keys(DOORS).map((k,i)=>`<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="--i:${i}" aria-label="${esc(NAME[k])}"><span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k])}</b></span></button>`).join('');
   const btns = [...layer.querySelectorAll('.kkdoor')];
   // the buttons follow the painted doors: moved by transform (no new layout), resized only when the size really changes (FEEDBACK HOS-1218-1)
-  const place = () => { if(!host || W3!==W) return; for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ if(b.style.display!=='none') b.style.display='none'; b._r=null; continue; }
+  let placed = false;   // placed once, they rest while the opening tour covers the courtyard
+  const place = () => { if(!host || W3!==W) return; if(placed && document.body.classList.contains('kkhold')) return requestAnimationFrame(place); placed = true; for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ if(b.style.display!=='none') b.style.display='none'; b._r=null; continue; }
       const o=b._r; if(!o){ b.style.display=''; b.style.left='0px'; b.style.top='0px'; }
       if(!o || Math.abs(o.left-r.left)>.4 || Math.abs(o.top-r.top)>.4) b.style.transform=`translate3d(${r.left.toFixed(1)}px,${r.top.toFixed(1)}px,0)`;
       if(!o || Math.abs(o.width-r.width)>1 || Math.abs(o.height-r.height)>1){ b.style.width=r.width.toFixed(0)+'px'; b.style.height=r.height.toFixed(0)+'px'; b.style.fontSize=Math.max(9,Math.min(18,r.width/7)).toFixed(0)+'px'; b._r={...r}; }

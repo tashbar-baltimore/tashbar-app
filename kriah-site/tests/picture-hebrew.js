@@ -62,6 +62,12 @@ module.exports = {
   'kk-guard-leftb',
   'kk-guard-right',
   'kk-guard-rightb',
+  'kk-kingdom-map-t1',   // HOS-1218-3: the painted kingdom map in six pieces (the opening tour), looked at whole: no writing
+  'kk-kingdom-map-t2',
+  'kk-kingdom-map-t3',
+  'kk-kingdom-map-t4',
+  'kk-kingdom-map-t5',
+  'kk-kingdom-map-t6',
   'kk-room-fortress-glory',
   'kk-room-fortress-light-off',
   'kk-room-fortress-light-on',
