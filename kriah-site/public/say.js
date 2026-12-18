@@ -54,6 +54,8 @@ const Say = {
     try { s.cancel(); const u = new SpeechSynthesisUtterance(m); if(voice) u.voice = voice; u.lang = (voice && voice.lang) || 'en-US'; u.rate = .95; s.speak(u); return 'machine'; } catch(e){ return ''; } },
   /* a game's direction, said by the showing hand (or not at all after his first rounds): the ear says it again (REVIEW 2026-12-17) */
   hold(t){ t = norm(t); if(t){ last = t; lastHeb = false; } return t; },
+  /* is the General speaking right now (a recording or the machine voice)? voice.js does not count that as talk in a clip */
+  busy(){ try { const s = syn(); return !!((s && s.speaking) || (cur && !cur.paused && !cur.ended)); } catch(e){ return false; } },
   again(){ return last ? this.speak(last, lastHeb) : ''; },
   last(){ return last; },
   machineOk };

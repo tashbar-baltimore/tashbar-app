@@ -19,16 +19,27 @@ const Voice = {
     this.chunks = []; this.item = item; this.t0 = Date.now();
     this.rec = new MediaRecorder(this.stream, mime ? {mimeType:mime, audioBitsPerSecond:24000} : {});
     this.rec.ondataavailable = e => { if(e.data && e.data.size) this.chunks.push(e.data); };
-    this.rec.start(); this.timer = setTimeout(()=>this.cancel(), MAX_MS);
+    this.rec.start(); this.timer = setTimeout(()=>this.cancel(), MAX_MS); this.talkWatch();
   },
+  /* while a clip records, note WHEN someone is talking (loudness only; nothing else is kept): [start, end, start, end ...] in ms.
+     A grown-up often talks him into reading while the card is up ("Come on, look at it ..."), so the clip holds chatter too.
+     His reading is almost always the LAST stretch of talk before the grown-up taps; training uses these times to cut it out
+     and to skip clips with too much talk (kriah LISTENER-PLAN, step 3). */
+  talkWatch(){ clearInterval(this.vt); const t0 = this.t0, segs = this.talk = []; let floor = 1, cur = -1, lastOn = 0;
+    this.vt = setInterval(() => { if(!this.rec){ clearInterval(this.vt); return; } const t = Date.now()-t0, lv = this.level();
+      floor = Math.min(floor * 1.02 + .0002, Math.max(lv, .001));   // the room's own noise: follows the quiet moments
+      const on = lv > Math.max(.012, floor * 3) && !(root.KKSay && KKSay.busy && KKSay.busy());   // the General's own voice from the speakers is never taken for talk
+      if(on){ if(cur < 0) cur = t; lastOn = t; }
+      else if(cur >= 0 && t - lastOn > 300){ if(lastOn - cur >= 120) segs.push(cur, lastOn); cur = -1; } }, 50);
+    this.talkEnd = () => { clearInterval(this.vt); if(cur >= 0 && lastOn - cur >= 120) segs.push(cur, lastOn); cur = -1; return segs.slice(-24); }; },
   /* stops the clip; gives {blob, ms, item, type} or null */
   stop(){
     clearTimeout(this.timer); const r = this.rec, item = this.item, chunks = this.chunks, t0 = this.t0; this.rec = null;
     if(!r || r.state === 'inactive') return Promise.resolve(null);
     return new Promise(res=>{ r.onstop = () => { const type = (r.mimeType||'audio/webm').split(';')[0], blob = new Blob(chunks, {type});
-      res(blob.size ? {blob, ms:Date.now()-t0, item, type} : null); }; r.stop(); });
+      const talk = this.talkEnd ? this.talkEnd() : []; res(blob.size ? {blob, ms:Date.now()-t0, item, type, talk} : null); }; r.stop(); });
   },
-  cancel(){ clearTimeout(this.timer); if(this.rec && this.rec.state !== 'inactive'){ this.rec.onstop = null; try{ this.rec.stop(); }catch(e){} } this.rec = null; },
+  cancel(){ clearTimeout(this.timer); clearInterval(this.vt); if(this.rec && this.rec.state !== 'inactive'){ this.rec.onstop = null; try{ this.rec.stop(); }catch(e){} } this.rec = null; },
   /* how loud the microphone is right now, 0 when off (an analyser on the same stream; nothing is saved by this) */
   level(){
     if(!this.stream) return 0;

@@ -92,7 +92,8 @@ service cloud.firestore {
     // The app can add one; nobody can read, change or list them from the app (only the school's own tools).
     match /clips/{cid} {
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['item','say','step','mark','ms','type','path','at'])
+        && request.resource.data.keys().hasOnly(['item','say','step','mark','ms','type','path','at','talk'])
+        && (!('talk' in request.resource.data) || (request.resource.data.talk is list && request.resource.data.talk.size() <= 24))
         && request.resource.data.item is string && request.resource.data.item.size() < 80
         && request.resource.data.path is string && request.resource.data.path.matches('clips/' + cid + '[.](webm|m4a)');
       allow read, update, delete: if false;

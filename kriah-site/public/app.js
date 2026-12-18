@@ -997,7 +997,7 @@ function courseJewels(){ const C=window.KriahCourse; if(!C) return ''; const at=
    ${ws.length?`<p>Words you can read:</p><div class="tiles jewels words">${ws.slice(-40).map(w=>`<button class="tile jw ${shelfWords().includes(w)?'onshelf':''}" data-shelf="${esc(w.show)}">${C.wordPic&&C.wordPic(w)?`<img src="art/${C.wordPic(w)}.webp" alt="" onerror="this.remove()">`:''}<b><bdi dir="rtl" lang="he">${esc(w.show)}</bdi></b><small>${esc(w.mean)}</small></button>`).join('')}</div>`:''}`; }
 
 function keepClip(it, mark){
-  Voice.stop().then(c=>{ if(c) return Store.addClip({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark}); })
+  Voice.stop().then(c=>{ if(c) return Store.addClip({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark, talk:c.talk}); })
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const t = e.target.closest('[data-shelf]'); if(!t || !window.KriahHeart || !KriahHeart.toShelf) return;   // HEART: his shelf (WORLD-PLAN 4.5)

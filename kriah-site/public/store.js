@@ -164,7 +164,7 @@ function CloudStore(F, config){
        only the item, what he should say, and the adult's mark. Nobody can read them back from the app. */
     addClip: wrap(async c=>{ need(); if(!st) return; const ref=F.doc(col('clips')), path='clips/'+ref.id+(c.type==='audio/mp4'?'.m4a':'.webm');
       await F.uploadBytes(F.ref(st, path), c.blob, {contentType:c.type});
-      await F.setDoc(ref, {item:c.item, say:c.say, step:c.step, mark:c.mark||null, ms:c.ms|0, type:c.type, path, at:TS()});
+      await F.setDoc(ref, Object.assign({item:c.item, say:c.say, step:c.step, mark:c.mark||null, ms:c.ms|0, type:c.type, path, at:TS()}, Array.isArray(c.talk) ? {talk:c.talk.slice(-24).map(x=>x|0)} : {}));   // talk: when someone spoke (ms), see voice.js talkWatch()
       bump({clips:F.increment(1), ms:F.increment(Math.min(20000, c.ms|0)), steps:{[String(c.step||'other').slice(0,20)]:F.increment(1)}, weeks:{['w'+Math.floor(Date.now()/6048e5)]:F.increment(1)}}); }),
     /* the Voice Library: how many recordings, hours and readers, by step and by week. Numbers only: no names, no recordings */
     library: wrap(async ()=>{ need(); const d=await F.getDoc(F.doc(fs,'stats','library')); return Object.assign({clips:0, ms:0, readers:0, steps:{}, weeks:{}}, d.exists()?d.data():{}); })
