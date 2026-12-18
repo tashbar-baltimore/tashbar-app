@@ -21,6 +21,15 @@ const covers=p=>p.evaluate(()=>{
   K3.people.forEach(P=>{ if(!P.m.visible || P.mat.opacity<.35) return; const f=sp(P.m.position), h=sp(P.m.position.clone().setY(P.h)); if(f[2]>1) return; const hw=(f[1]-h[1])*.22;
    if(f[1]-h[1]>20) pics.push({e:null, r:{left:f[0]-hw,right:f[0]+hw,top:h[1],bottom:f[1],width:2*hw,height:f[1]-h[1]}, n:'a person ('+P.kind+')'}); });
   const fr=K3.fountainRect&&K3.fountainRect(); if(fr) pics.push({e:null, r:Object.assign({width:fr.right-fr.left,height:fr.bottom-fr.top},fr), n:'the fountain'}); }
+ // the share of a box that is painted (not see-through) in a picture: drawn into a canvas, sampled 10 x 10, object-fit and object-position kept
+ const cache=new Map(); const solid=(img,r,x,y,w,h)=>{ if(!img.naturalWidth||!w||!h) return 1; let c=cache.get(img.src);
+  if(!c){ const cv=document.createElement('canvas'); cv.width=img.naturalWidth; cv.height=img.naturalHeight; const g=cv.getContext('2d'); try{ g.drawImage(img,0,0); g.getImageData(0,0,1,1); }catch(e){ return 1; } c=g; cache.set(img.src,c); }
+  const cs=getComputedStyle(img), nw=img.naturalWidth, nh=img.naturalHeight, fit=cs.objectFit; let sx=r.width/nw, sy=r.height/nh;
+  if(fit==='contain'){ sx=sy=Math.min(sx,sy); } else if(fit==='cover'){ sx=sy=Math.max(sx,sy); }
+  const pos=(cs.objectPosition||'50% 50%').split(' ').map((q,k)=>q.endsWith('%')?parseFloat(q)/100*((k?r.height:r.width)-(k?nh*sy:nw*sx)):parseFloat(q)||0);
+  let n=0,on=0; for(let i=0;i<10;i++) for(let j=0;j<10;j++){ const px=x+(i+.5)*w/10, py=y+(j+.5)*h/10, ux=Math.floor((px-r.left-pos[0])/sx), uy=Math.floor((py-r.top-pos[1])/sy); n++;
+   if(ux<0||uy<0||ux>=nw||uy>=nh) continue; if(c.getImageData(ux,uy,1,1).data[3]>60) on++; }
+  return on/n; };
  const out=[];
  const tw=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let t;
  while((t=tw.nextNode())){ const s=t.textContent.trim(); if(!s) continue; const el=t.parentElement; if(!el||!vis(el)) continue;
@@ -29,7 +38,8 @@ const covers=p=>p.evaluate(()=>{
   const box=el.closest('button, .kkhang, .kkplate, .kkplaque, .kkscroll'), br=box?box.getBoundingClientRect():tr;   // a plaque or plate counts with its whole frame
   for(const P of pics){ if(P.e && (P.e.contains(el)||el.contains(P.e)||(box&&box.contains(P.e)))) continue;
    const ix=Math.max(0,Math.min(br.right,P.r.right)-Math.max(br.left,P.r.left)), iy=Math.max(0,Math.min(br.bottom,P.r.bottom)-Math.max(br.top,P.r.top));
-   const a=ix*iy; if(a>Math.min(600,Math.max(60,.05*P.r.width*P.r.height))) out.push(`"${s.slice(0,24)}" (${name(el)}) on ${P.n} ${Math.round(100*a/(P.r.width*P.r.height))}%`); } }
+   let a=ix*iy; if(a>0 && P.e && P.e.tagName==='IMG') a*=solid(P.e, P.r, Math.max(br.left,P.r.left), Math.max(br.top,P.r.top), ix, iy);   // only the painted part of a cut-out picture counts
+   if(a>Math.min(600,Math.max(60,.05*P.r.width*P.r.height))) out.push(`"${s.slice(0,24)}" (${name(el)}) on ${P.n} ${Math.round(100*a/(P.r.width*P.r.height))}%`); } }
  return [...new Set(out)]; });
 (async()=>{await new Promise(r=>srv.listen(0,r));
  const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
