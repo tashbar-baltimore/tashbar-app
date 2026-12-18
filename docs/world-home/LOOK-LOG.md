@@ -6,7 +6,7 @@ Lane 6 plays the whole morning as each made-up user after every merge into `clau
 
 ## HANDOFF (Lane 6)
 - **Branch:** `claude/optimistic-cori-uznqdl` (claim `claude/royal-claim-lane6`), made from `claude/royal-road`.
-- **Preview page for the HoS:** https://claude.ai/artifact/NBdcKZtUdKenRa6Bn1MW6g (artifact slug ab8be91f-8cde-443d-af5c-4e7cebaef69d; private until shared from its page). Baseline version now; new pictures after each merge.
+- **Preview page for the HoS:** https://claude.ai/artifact/NBdcKZtUdKenRa6Bn1MW6g (artifact slug ab8be91f-8cde-443d-af5c-4e7cebaef69d; private until shared from its page). Version 1797574660-b2b5: "Now" after Lanes 1, 2, 5 and "Before". New pictures after each merge.
 - **Done:** looks after merges 709e0f4 (Lanes 2 and 5) and aa45388 (Lane 1 split, Lane 4 module); see below. Before that: baseline look of `claude/royal-road` at `a61eadd` (before any lane merged): boy, boy in class, crew boy, staff, parent, both sizes, plus "reduce motion" and no 3D. The look tool `tools/royal-look.js`.
 - **Next step:** when `claude/royal-road` moves past 709e0f4, `git merge origin/claude/royal-road`, rebuild, run the tool, compare with the baseline below (the split must match frame for frame), log what changed, update the preview page.
 - **Waits on:** every lane's merges. Until then, nothing in shared code is touched.
