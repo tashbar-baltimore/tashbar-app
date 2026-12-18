@@ -157,6 +157,8 @@ for(const k of [atId('n:chirik'), atId('n:sheva')]){ const knows = knowsBefore(k
   const B = boy('Veis hole at '+SEQ[k].id); Y.placeApply(B.S, r.start, 1, r.fix);
   ok(Y.today(B.S, 2).repair && Y.today(B.S, 2).repair.id==='L:ב' && C.at(B.S)===r.start, `Veis hole: his first day is not the Veis repair (${JSON.stringify(Y.today(B.S,2).repair)})`);
   ok(r.n < 200, `Veis hole: ${r.n} items`); PLACE5B++; }
+// (4b) a boy who reads nothing yet: it ends after his first 3 cards, kindly, at the first lesson
+{ const r = placeRun(()=>false); ok(r.start===0 && r.n<=3, `reads nothing: ${r.n} cards, placed at ${r.start}`); PLACE5B++; }
 // (5) starting earlier, by the grown-up's choice, before the hole: no repair (he meets Veis in its lesson)
 { const B = boy('Earlier start'); Y.placeApply(B.S, 1, 1, 'L:ב'); ok(!Y.today(B.S, 2).repair, 'a start before the hole still repairs it first'); }
 

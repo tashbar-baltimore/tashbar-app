@@ -190,6 +190,7 @@ function againItem(it, P){ const t = placeTally(P), bad = new Set(Object.keys(t)
 function placeItem(P){ const secs = placeSections(), holes = placeHoles(P), cut = holes.length >= 2 ? holes[1].lesson : Infinity, holeIds = new Set(holes.map(h=>h.id));
   const skip = it => needsUpTo(it) >= cut || [...PSK(it)].some(id=>holeIds.has(id));
   P.again = P.again.filter(a => !holeIds.has(a.it.skill) && needsUpTo(a.it) < cut);
+  if(P.res.length >= TUNE.placeStop && !P.res.some(x=>x.ok)){ P.done = true; P.none = true; return null; }   // none of his first 3 cards right: it ends, kindly (he starts at the first lesson; nothing is earlier)
   while(P.si < secs.length){ const sec = secs[P.si];
     const stop = placeTrouble(P, sec.id) >= TUNE.placeStop;
     const due = P.again.find(a => a.it.sec===sec.id && (a.after <= P.n || stop || P.k >= sec.items.length));
