@@ -1,6 +1,6 @@
 # The Royal Road: picture order 14, the Kindergarten and Grade 1 castle (2026-12-18)
 
-Status: **WRITTEN, not sent yet** (lane 4). To go by email to the HoS image account (address not written here), with the Kriyah Kingdom pictures `kk-courtyard`, `kk-warmup-garden` and `kk-garden-open` attached as the style reference. Arrivals come to the Drive "Tashbar Art Inbox" (issue #1489).
+Status: **SENT** 2026-12-18 by email to the HoS image account (address not written here), waiting (lane 4). Sent with the Kriyah Kingdom pictures `kk-courtyard`, `kk-warmup-garden` and `kk-garden-open` attached as the style reference. Arrivals come to the Drive "Tashbar Art Inbox" (issue #1489).
 Asked for (HoS 2026-12-18): "We should get a new castle, a much more kindergarten and grade 1 castle ... a kindergarten and first grade face to this with things that are applicable to the kindergarten and first grade," with the garden path ("100%"). Plan: `K1-CASTLE.md`.
 
 Searched first (art rule a): the Kriyah Kingdom set (`kk-*`) has a courtyard with five colored doors and a garden with stepping stones, and they stand in until these arrive. What is missing: a castle front painted straight on with its doors at known places (so the app can name them, light them and open them), a garden path seen from above for the stones, and the stones themselves as separate pictures.

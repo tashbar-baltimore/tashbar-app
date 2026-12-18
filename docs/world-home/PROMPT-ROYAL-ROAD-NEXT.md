@@ -176,8 +176,8 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
 - Lane 2:
 - Lane 3:
 - Lane 4: **claimed** (claude/royal-claim-lane4); working branch `claude/royal-lane4-k1`.
-  - Done: the plan `K1-CASTLE.md` (who, sign-in, walk, castle front, garden path, data, pictures); picture order 14 written (`PICTURE-ORDER-14.md`), Kriyah Kingdom pictures chosen (`kk-courtyard` front, `kk-garden-open` path, `kk-warmup-garden` style).
-  - Next: send order 14; when SPLIT DONE, build `v2/app/royal/k1.js` with `kk-*` brought into `art/`, preview boys 3333 (K) and 4444 (Grade 1).
+  - Done: the plan `K1-CASTLE.md` (who, sign-in, walk, castle front, garden path, data, pictures); picture order 14 sent 2026-12-18 (`PICTURE-ORDER-14.md`), Kriyah Kingdom pictures chosen (`kk-courtyard` front, `kk-garden-open` path, `kk-warmup-garden` style).
+  - Next: when SPLIT DONE, build `v2/app/royal/k1.js` with `kk-*` brought into `art/`, preview boys 3333 (K) and 4444 (Grade 1).
   - Waits: k1.js on lane 1's split; the real assignment list on lane 3's data plan.
   - HOS QUESTION: for K–1, the middle door (his garden path) plus My Jar and My Rebbe; is that right, or a different second and third door?
 - Lane 5:
