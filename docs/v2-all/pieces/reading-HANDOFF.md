@@ -46,7 +46,8 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
   L03.05 'words that mean look' (the tooth story is a search).
 
 ## Exact next step
-6. RD-L3-B came back Needs work (5 build wrong answers, all fixed); RD-L3-B-FIX waits for re-review. Review gate: no new reading lessons until it is reviewed; do
+6. RD-L3-B: Needs work (5 build wrong answers) -> FIX: 1 more (r3-6 'two' decoy; now 'Eli runs to the garden.') -> FIX2: 2L said r3-9's
+   alts kept the wrong word (MISTAKES 104; decided: a Fix it has one answer; tag-on items became taps). RD-L3-B-FIX3 waits for re-review. Review gate: no new reading lessons until it is reviewed; do
    reviews as REV5 meanwhile. When it comes back: fix every note, re-run the play test, rdcheck, gr-check, audit, mk. Then Level 4
    (RDG.L04.01-08, program.json; Level 4 rule 11 = Level 3 spelling taught; check decodable.py for the Level 4 limits first).
    2026-12-18 ~03:00: r4-1 "The Mice and the Maaser" (RDG.L04.01, Prove it; week/weak) was built while RD-L3-B-FIX waited:
