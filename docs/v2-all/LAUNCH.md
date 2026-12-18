@@ -45,7 +45,8 @@ PL = played as a made-up boy at 1366x768 and 390x844, every screen looked at · 
 - [ ] RV fresh review of the 13 levels (every answer right, no score under 3).
 - [ ] PL every screen of the 13 levels at both sizes (title, plan, a run with misses, WHY, How to do it, end card, Gate Raising).
 - [x] $ game money only from the server: each run is a GameCore round (`src/GameYard.js` re-checks every answer); `v2/tests/server-pay.js` 0 FAIL (2026-12-18).
-- [ ] ART: order GAME-E5-2 (and E5-3, E5-4) checked in the Art Inbox and issue #1489; every picture the Yard shows is in `art/` with a row.
+- [x] ART (arrived): GAME-E5-2/E5-3 are in `art/pics/` with catalog rows (`game-e5-title`, `-reb-avraham`, `-family`, `-workers`, `-mule`). The 2.0 build refuses any picture not in `art/`.
+- [ ] S0.3 (Yard): still drawn in code: the wagons, the crane, the gate frame (boxes with painted textures) and the right half of the far city. Order GAME-E5-4 (`docs/art-orders/GAME-E5-4.md`) replaces them: still a DRAFT, not sent; not in the Art Inbox (searched 2026-12-18) and no thread in this account. Seat 2G2 was asked to send it (its mailbox reached the image account).
 - [x] Launch list: with `lessons/LESSONS.json` the Yard's plan, Next and Gate Raising offer only B1-J4 (server-pay.js checks the Gate Raising).
 
 ### Behind the Royal Road
@@ -73,7 +74,8 @@ PL = played as a made-up boy at 1366x768 and 390x844, every screen looked at · 
 - **Royal Road:** `v2/app/lessons/LESSONS.json`, the Morning Door and "Start here" live on `claude/royal-road`, not yet merged into the one
   spot (Prompt C's step 1). Step 4 of this launch waits on that merge; everything else goes on.
 - **Give Work for 2.0 ids** (`libApply`): a small 1.0 change (Prompt C step 4). The set shows on the Morning Door as given work only after it.
-- **Yard pictures:** GAME-E5-2/3/4 (the people, the mule, the title painting, the kit). Graphics scored 3 in the last re-review.
+- **Yard pictures:** GAME-E5-4 (wagon side, crane, scaffold, the far city without a dome). HOS QUESTION: please send GAME-E5-4 from the image account (`docs/art-orders/GAME-E5-4.md`), or tell a builder its address. Until it comes, the Yard fails S0.3 (code-drawn wagons, crane, gate) and graphics stays at 3.
+- **The Royal Road on main:** main's `v2/app/index.html` is the old front page; the Royal Road (with the lesson player that reads LESSONS.json, the Morning Door and "Start here") is only on `claude/royal-road`. "Behind the Royal Road" on the live site needs the Royal Road to go live first (its own 2.0 pull request, Prompt C), or to come in the same pull request. Until then the launch pull request can open the set only from its own pages.
 
 ## Code for the launch
 - **Server half (1.0, branch `claude/blissful-ride-7s2nu3`):** `src/GameYard.js` (from `claude/work-game-G-E5-1`, unchanged), `src/V2Lessons.js`
