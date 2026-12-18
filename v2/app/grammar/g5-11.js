@@ -43,7 +43,7 @@ GRU({
     P('Which word fits the meaning?', '<b>We stayed inside ___ the storm was strong.</b> (the reason)', ['because', 'before', 'if'], 0, 'The reason: <b>because</b>.')
   ],
   teach: [
-    { label: 'which one?', title: 'First ask: which one is it?', text: 'Rocked in the waves. The boat rocked the waves were high.',
+    { label: 'Which one?', title: 'First ask: which one is it?', text: 'Rocked in the waves. The boat rocked the waves were high.',
       steps: [['<b>Rocked in the waves</b> has no subject. A fragment.', [0, 1, 2, 3], 'hB'],
         ['<b>The boat rocked</b> is whole.', [5, 6, 7], 'hA'],
         ['<b>The waves were high</b> is whole too. No stop: a run-on.', [8, 9, 10, 11], 'hD']],

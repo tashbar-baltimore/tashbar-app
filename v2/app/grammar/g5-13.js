@@ -60,7 +60,7 @@ GRU({
       end: 'Ask one question: can I see, hear, touch, smell or taste it?' }
   ],
   we: [
-    W('Who is right?', 'Which one is an abstract noun?', ['Yehuda', 'thunder<br>You cannot touch it.'], ['Avrumi', 'hope<br>It is a feeling, not a thing.'], 1, 'You can hear thunder, so it is concrete. <b>Hope</b> is a feeling: abstract.', { c: ['Binyamin', 'fog<br>It is hard to hold.'], hint: 'Can you sense it at all?', pay: 'Avrumi got it!' }),
+    W('Who is right?', 'Which one is an abstract noun?', ['Yehuda', 'Thunder<br>You cannot touch it.'], ['Avrumi', 'Hope<br>It is a feeling, not a thing.'], 1, 'You can hear thunder, so it is concrete. <b>Hope</b> is a feeling: abstract.', { c: ['Binyamin', 'Fog<br>It is hard to hold.'], hint: 'Can you sense it at all?', pay: 'Avrumi got it!' }),
     P(CA, 'The <b>bell</b> rang across the water.', CAO, 0, 'You can see and hear a bell: <b>concrete</b>.', { hint: 'Can you sense it?' }),
     So('Sort the nouns.', ['Concrete', 'Abstract'], [['lighthouse', 0], ['fear', 1], ['soup', 0], ['friendship', 1]], 'Concrete: <b>lighthouse, soup</b>. Abstract: <b>fear, friendship</b>.', { hint: 'Can you see, hear, touch, smell or taste it?' }),
     B('Reb Shimon showed great kindness.', AB, '<b>Kindness</b> is the noun. Kind only describes.', ['kind'], { show: sp('Reb Shimon showed great ___. (kind)'), hint: 'Which word is the noun?' })
@@ -95,7 +95,7 @@ GRU({
       B('Your bravery kept us safe.', AB, 'From brave: <b>bravery</b>.', ['brave'], { from: 'You were brave.', to: 'Your bravery kept us safe.' }),
       B('We felt great joy at the dock.', AB, 'From joyful: <b>joy</b>.', ['joyful'], { from: 'We were joyful.', to: 'We felt great joy at the dock.' }),
       B('We will remember your patience.', AB, 'From patient: <b>patience</b>.', ['patient'], { from: 'You were patient.', to: 'We will remember your patience.' }),
-      W('Who is right?', 'Which noun in the note is concrete?', ['Binyamin', 'patience<br>Everyone can see it.'], ['Tzvi Hirsch', 'dock<br>You can see and touch it.'], 1, 'You can see and touch a <b>dock</b>: concrete.', { c: ['Avrumi', 'joy<br>You can see a smile.'] })
+      W('Who is right?', 'Which noun in the note is concrete?', ['Binyamin', 'Patience<br>Everyone can see it.'], ['Tzvi Hirsch', 'Dock<br>You can see and touch it.'], 1, 'You can see and touch a <b>dock</b>: concrete.', { c: ['Avrumi', 'Joy<br>You can see a smile.'] })
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda sorted these. What went wrong?', wrote: 'Yehuda wrote: <b>Abstract nouns: hope, thunder, courage</b>',
     opts: ['You can hear thunder. It is concrete.', 'Hope is concrete.', 'Nothing. It is right.'], right: 0,
@@ -117,7 +117,7 @@ GRU({
     B('The captain thanked us for our honesty.', AB, '<b>Honesty</b> is the noun.', ['honest'], { show: sp('The captain thanked us for our ___. (honest)') }),
     B('Reb Shimon spoke with patience.', AB, '<b>Patience</b> is the noun.', ['patient'], { show: sp('Reb Shimon spoke with ___. (patient)') }),
     P('Which noun is concrete?', '<b>With courage, Cody climbed the ladder.</b>', ['courage', 'ladder', 'climbed'], 1, 'You can see and touch the <b>ladder</b>.'),
-    W('Who is right?', 'Which one is a concrete noun?', ['Tzvi Hirsch', 'bravery<br>You can see a brave boy.'], ['Yehuda', 'smoke<br>You can see and smell it.'], 1, 'You can see and smell <b>smoke</b>: concrete. Bravery is an idea.', { c: ['Avrumi', 'fear<br>It can be very big.'] })
+    W('Who is right?', 'Which one is a concrete noun?', ['Tzvi Hirsch', 'Bravery<br>You can see a brave boy.'], ['Yehuda', 'Smoke<br>You can see and smell it.'], 1, 'You can see and smell <b>smoke</b>: concrete. Bravery is an idea.', { c: ['Avrumi', 'Fear<br>It can be very big.'] })
   ],
   done: { say: 'I can tell concrete from abstract!', pic: '/pics/core-c45-b5-ch12.webp', alt: 'A boy rings the fog bell at sunset',
     made: 'The boys\' thank-you note', home: 'Name one thing you can touch and one you cannot.' }

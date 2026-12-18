@@ -60,7 +60,7 @@ GRU({
       end: 'Days and months are proper nouns.' }
   ],
   we: [
-    W('Who is right?', 'Which one is a proper noun?', ['Avrumi', 'lighthouse<br>It is one big building.'], ['Tzvi Hirsch', 'Baltimore<br>It is the name of one city.'], 1, '<b>Baltimore</b> is the name of one city. A lighthouse can be any lighthouse.', { c: ['Binyamin', 'captain<br>A captain is important.'], hint: 'Is it a name?', pay: 'Tzvi Hirsch got it!' }),
+    W('Who is right?', 'Which one is a proper noun?', ['Avrumi', 'Lighthouse<br>It is one big building.'], ['Tzvi Hirsch', 'Baltimore<br>It is the name of one city.'], 1, '<b>Baltimore</b> is the name of one city. A lighthouse can be any lighthouse.', { c: ['Binyamin', 'Captain<br>A captain is important.'], hint: 'Is it a name?', pay: 'Tzvi Hirsch got it!' }),
     P(CP, 'The <b>radio</b> crackled all night.', CPO, 0, 'Any radio: a <b>common</b> noun.', { hint: 'Is it a name?' }),
     So('Sort the nouns.', ['Common', 'Proper'], [['lighthouse', 0], ['Cody', 1], ['bay', 0], ['Tuesday', 1]], 'Common: <b>lighthouse, bay</b>. Proper: <b>Cody, Tuesday</b>.', { hint: 'A name of one special one is proper.' }),
     B('Captain Turner waved.', NM, 'His name: <b>Captain Turner</b>.', ['captain'], { show: sp('The captain waved. (His name is Captain Turner.)'), hint: 'Use his name.' })
@@ -95,7 +95,7 @@ GRU({
       B('Captain Turner met us.', NM, 'A title with a name: <b>Captain Turner</b>.', ['captain'], { from: 'A captain met us.', to: 'Captain Turner met us.' }),
       B('Cody held the rope.', NM, 'His name: <b>Cody</b>.', ['boy'], { from: 'His boy held the rope.', to: 'Cody held the rope.' }),
       B('We got home on Thursday.', NM, 'The day\'s name: <b>Thursday</b>.', ['day'], { from: 'We got home on a day.', to: 'We got home on Thursday.' }),
-      W('Who is right?', 'Which word in the notes is a common noun?', ['Tzvi Hirsch', 'Baltimore<br>It is a big place.'], ['Yehuda', 'rope<br>It can be any rope.'], 1, '<b>Rope</b> can be any rope: a common noun.', { c: ['Avrumi', 'Thursday<br>Every week has one.'] })
+      W('Who is right?', 'Which word in the notes is a common noun?', ['Tzvi Hirsch', 'Baltimore<br>It is a big place.'], ['Yehuda', 'Rope<br>It can be any rope.'], 1, '<b>Rope</b> can be any rope: a common noun.', { c: ['Avrumi', 'Thursday<br>Every week has one.'] })
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi sorted these. What went wrong?', wrote: 'Avrumi wrote: <b>Proper nouns: Cody, captain, Baltimore</b>',
     opts: ['Captain alone is common.', 'Cody is common.', 'Nothing. It is right.'], right: 0,
@@ -118,7 +118,7 @@ GRU({
     T('In June, Cody met the keeper.', ['June', 'Cody'], 'Tap every proper noun.', 'Proper: <b>June</b> and <b>Cody</b>. A keeper can be any keeper.'),
     B('We waved to Cody.', NM, 'His name: <b>Cody</b>.', ['boy'], { show: sp('We waved to the boy. (His name is Cody.)') }),
     B('The boat reached Baltimore.', NM, 'The city\'s name: <b>Baltimore</b>.', ['city'], { show: sp('The boat reached the city. (Its name is Baltimore.)') }),
-    W('Who is right?', 'Which one is a common noun?', ['Yehuda', 'Shoshana<br>It is only a boat.'], ['Binyamin', 'bay<br>It can be any bay.'], 1, '<b>Bay</b> alone can be any bay: common.', { c: ['Tzvi Hirsch', 'Chesapeake Bay<br>It has the word bay.'] })
+    W('Who is right?', 'Which one is a common noun?', ['Yehuda', 'Shoshana<br>It is only a boat.'], ['Binyamin', 'Bay<br>It can be any bay.'], 1, '<b>Bay</b> alone can be any bay: common.', { c: ['Tzvi Hirsch', 'Chesapeake Bay<br>It has the word bay.'] })
   ],
   done: { say: 'I can tell common from proper!', pic: '/pics/core-c45-b5-cover.webp', alt: 'A screwpile lighthouse in a stormy bay at night',
     made: 'Nosson\'s exact trip notes', home: 'Name three proper nouns in your home.' }
