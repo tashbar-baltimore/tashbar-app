@@ -111,18 +111,18 @@ function candidates(n, it) {
     /* not when the second action shares the first one's object ('washed and dried the cups') or the 's' word is a noun ('plums and buns sold') */
     if (f2 && !(f2 === 's' && !/^(he|she|it)$/i.test(body[0]) && !name(body[0]))) { for (let i = 0; i < a; i++) if (form(body[i]) === f2) { if ((a - i === 1 && R.length > 1) || /^(is|was|are|were|am)$/i.test(body[i]) || R.some(y => /^(him|her|it|them|one)$/i.test(y))) break; fix(body.slice(0, i).concat(R, [body[a]], body.slice(i, a)), 'B1 two actions swapped'); break; } }
     const L1 = body[a - 1], R1 = body[a + 1];
-    if (L1 && R1 && name(L1) && name(R1) && L1 !== 'I' && R1 !== 'I' && !(body[a + 2] && /^[A-Z]/.test(body[a + 2])) && !(a >= 2 && /^[A-Z]/.test(body[a - 2]) && a - 2 > 0)) {   /* not a two-word name (Tzvi Hirsch) */   /* 'Zeidy and I': I goes last (the rule the lessons teach) */ const s = body.slice(); s[a - 1] = R1; s[a + 1] = L1; fix(s, 'B3 two names swapped'); }
+    if (L1 && R1 && name(L1) && name(R1) && L1 !== 'I' && R1 !== 'I' && !(body[a + 2] && /^[A-Z]/.test(body[a + 2])) && !(a >= 2 && /^[A-Z]/.test(body[a - 2]) && (a - 2 > 0 || name(body[a - 2])))) {   /* not a two-word name (Tzvi Hirsch) */   /* 'Zeidy and I': I goes last (the rule the lessons teach) */ const s = body.slice(); s[a - 1] = R1; s[a + 1] = L1; fix(s, 'B3 two names swapped'); }
     else if (body[a - 2] && body[a + 2] && /^(the|a|an|his|my|her|their|our)$/i.test(body[a - 2]) && /^(the|a|an|his|my|her|their|our)$/i.test(body[a + 1])) {
       const s = body.slice(0, a - 2).concat([body[a + 1], body[a + 2], body[a], body[a - 2], body[a - 1]], body.slice(a + 3)); fix(s, 'B3 two things swapped'); }
   }
   /* B4 a time word moved: to the end, to the start (with or without its comma), after is/was/are */
-  body.forEach((x, i) => { const lx = x.toLowerCase(); if (!MOVE.has(lx) || (i && PREP.test(body[i - 1])) || end === '?' || body.some(y => /^(and|but|or|so)$/.test(y))) return;
+  body.forEach((x, i) => { const lx = x.toLowerCase(); if (!MOVE.has(lx) || (i && PREP.test(body[i - 1])) || end === '?' || body.some(y => /^(and|but|or|so)$/.test(y)) || SUB.test(body[0]) || (i === 0 && /^(is|was|will|would|can|has|had|seems|seemed|feels|felt)$/i.test(body[1] || ''))) return;   /* not a time word that is the subject ('Today was colder') */
     const rest = body.slice(0, i).concat(body.slice(i + 1)).filter((y, k, A) => !(y === ',' && (k === 0 || k === A.length - 1)));
     if (i !== body.length - 1) fix(rest.concat([lx]), 'B4 "' + lx + '" moved to the end');
     if (i !== 0 && i === body.length - 1) { fix([lx].concat(rest), 'B4 "' + lx + '" moved to the start'); fix([lx, ','].concat(rest), 'B4 "' + lx + '," moved to the start'); }
     const be = rest.findIndex(y => /^(is|was|are|were|am)$/.test(y)); if (lx === 'now' && be >= 0 && i !== be + 1) fix(rest.slice(0, be + 1).concat([lx], rest.slice(be + 1)), 'B4 "' + lx + '" after ' + rest[be]); });
   /* B5 the time part moved */
-  if (SUB.test(body[0]) && commas.length >= 1) { const c = commas[0]; fix(body.slice(c + 1).concat([low(body[0])], body.slice(1, c)), 'B5 the "' + body[0].toLowerCase() + '" part moved to the end'); }
+  if (SUB.test(body[0]) && commas.length >= 1 && !body.slice(commas[0] + 1).some(y => /^(he|she|it|they|him|her|them|his|its|their)$/i.test(y))) { const c = commas[0]; fix(body.slice(c + 1).concat([low(body[0])], body.slice(1, c)), 'B5 the "' + body[0].toLowerCase() + '" part moved to the end'); }
   const si = body.findIndex((x, i) => i > 1 && SUB.test(x) && body[i - 1] !== ',');
   if (si > 1 && !commas.length) fix(body.slice(si).concat([','], body.slice(0, si).map((x, k) => k === 0 && !name(x) ? low(x) : x)), 'B5 the "' + body[si] + '" part moved to the start');
   /* B6 a word the sentence does not need */
