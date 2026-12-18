@@ -97,7 +97,7 @@
     worked(sc, 305, ['3 boxes: write <b>3</b> in hundreds.', 'No trays! Write <b>0</b> in tens.', '5 ones: write <b>5</b> in ones.', 'The 0 holds the place. Without the 0 it says 35, not 305.'], 'Three hundred five: <b>305</b>.');
   } });
   S.push({ id: 'teach5', sec: 'learn', label: 'Learn: words', run: function (sc) {
-    worked(sc, 406, ['<b>four hundred</b>: write <b>4</b> in hundreds.', 'No tens said! Write <b>0</b> in tens.', '<b>six</b>: write <b>6</b> in ones.', 'Four hundred six is <b>406</b>.'], 'Read the words. Write each place.', 'Watch me write <em>four hundred six</em>.');
+    worked(sc, 406, ['<b>Four hundred</b>: write <b>4</b> in hundreds.', 'No tens word! Write <b>0</b> in tens.', '<b>Six</b>: write <b>6</b> in ones.', 'Four hundred six is <b>406</b>.'], 'Read the words. Write each place.', 'Watch me write <em>four hundred six</em>.');
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: trade', run: function (sc) {
     var step = 0, st = [[0, 12, 3], [0, 12, 3], [1, 2, 3], [1, 2, 3]];

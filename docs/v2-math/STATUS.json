@@ -274,7 +274,7 @@
    "shown": "DRAFT, not reviewed"
   },
   "pv1": {
-   "version": "fbe5cc66d8be",
+   "version": "1167120e57a1",
    "engine": "ad3ae3fe189c",
    "fails": 0,
    "failList": [],
@@ -283,30 +283,32 @@
     "sizes": "1366x768 all right; 390x844 with misses",
     "date": "2026-12-18"
    },
-   "reviewed": false,
-   "reviewNote": "review is for an older version",
+   "reviewed": true,
+   "reviewNote": "ok",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
-   "shown": "DRAFT, not reviewed"
+   "shown": "PREVIEW READY"
   },
   "pv2": {
-   "version": "72257dcc4dc7",
+   "version": "2bbcc5c53de4",
    "engine": "ad3ae3fe189c",
-   "fails": 1,
-   "failList": [
-    "2.0 G2 Math pv2: a failed check (4 of 6) should give set B"
-   ],
-   "played": null,
-   "reviewed": false,
-   "reviewNote": "review is for an older version",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-18"
+   },
+   "reviewed": true,
+   "reviewNote": "ok",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
-   "shown": "DRAFT, not reviewed"
+   "shown": "PREVIEW READY"
   },
   "pv3": {
-   "version": "6d8600f8c99d",
+   "version": "a87a581263da",
    "engine": "ad3ae3fe189c",
    "fails": 0,
    "failList": [],
@@ -315,15 +317,15 @@
     "sizes": "1366x768 all right; 390x844 with misses",
     "date": "2026-12-18"
    },
-   "reviewed": false,
-   "reviewNote": "review is for an older version",
+   "reviewed": true,
+   "reviewNote": "ok",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
-   "shown": "DRAFT, not reviewed"
+   "shown": "PREVIEW READY"
   },
   "pv4": {
-   "version": "cab48684dece",
+   "version": "1b350e67c70c",
    "engine": "ad3ae3fe189c",
    "fails": 0,
    "failList": [],
@@ -332,12 +334,12 @@
     "sizes": "1366x768 all right; 390x844 with misses",
     "date": "2026-12-18"
    },
-   "reviewed": false,
-   "reviewNote": "review is for an older version",
+   "reviewed": true,
+   "reviewNote": "ok",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
-   "shown": "DRAFT, not reviewed"
+   "shown": "PREVIEW READY"
   },
   "add1": {
    "version": "3e5932cede59",
