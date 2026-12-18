@@ -138,12 +138,13 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   A small garden @36 (Pasach), A pretty city @39 (Chirik). check-library pins each. FOR LIB: analyze() marks Kometz-Katan words 'line', so they wait for the Siddur Palace (58), not lesson 56. REVIEW 07:05 (018i8rBt) of 9f9f7ed, 7911a12, b865315: right, letter by letter (kometz katan חָכְמָה/קָרְבָּן, patach genuva, dagesh after הַ); check-library OK.
 ### HEBREW-PROOF DONE 06:29 (session_01AAtYyjqmz7XoaVhpozvfqz): all pointed words linted (clean, no Divine Name); 674 words, meanings,
   pegs, library, course.js, Bereishis by eye. Fixed fc128a02c (זָקָן = a beard; doubled letters). Second eye 06:35 (011PPoh4ju3Q): right, +3 Yuds.
-### SHIP (the branch, the pre-live link, the one pull request) session_01AAtYynoJjwKceXgeYE3qjp took over 13:54 UTC 12-18
-- Done 14:00: HoS note has 1-15 and the week of three boys; origin/main merged (#1517; v2/screens kept as on main, Kriyah never
-  touches v2/); pre-live built from 16b189b (log: TESTDB kriyah-test); PRELIVE-TEST 17 says "Done today" and the repair door.
-  Local screen tests need `node kriah-site/tools/site-art.js` first (else play-path's pictures FAIL).
-- Next: the HoS plays the link (asked 14:00 in chat); merge origin/main every few hours. When he says yes: the one pull request
-  from `docs/kriah/SHIP-PR-DRAFT.md`; play live at both sizes. Waits on: the HoS's look.
+### SHIP (the branch, the one pull request) session_01BjtXCR4nEzGShwzMFntkfE took over 17:10 UTC 12-18 (before: 01AAtYynoJjwKceXgeYE3qjp)
+- HoS 12-18: open the one pull request now (no wait for his yes). Done 17:30: main merged (up to date); check-items (Yanky salute/jump
+  rows) and check-onedoor (kkrise defined twice -> kkringrise for the ring) fixed; every Kriyah check + sim sweep + play-start/firstminute
+  pass at both sizes; 10-minute play list at the top of PRELIVE-TEST; the pull request opened from SHIP-PR-DRAFT.
+- Next: watch its `test` check; a failing part: fix on this branch (re-run a failed job at most once). When live: play the live site at
+  both sizes, tell the HoS in one line + the 10-minute list. His answers -> FEEDBACK.md, fixed the same day.
+- Local screen tests need `node kriah-site/tools/site-art.js` first. Never commit the `node_modules` symlink (`.gitignore` has `node_modules/` only).
 ### LINE-EDIT, LISTENER (session_011PPoh4ju3Q, 12-18 from 06:23 UTC)
 - LINE-EDIT done 06:31: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
 - LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.
