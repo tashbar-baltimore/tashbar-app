@@ -1,6 +1,6 @@
 # The two-right report (made by docs/v2-all/program/tworight.js)
 
-CHECK2 two-right: 300 lessons, 2182 builds (0 marked one order), 399 sorts; 227 to look at (fail), 134 warnings (-w lists them); 0 listed as not right by their builders.
+CHECK2 two-right: 300 lessons, 2182 builds (2 marked one order), 399 sorts; 217 to look at (fail), 134 warnings (-w lists them); 0 listed as not right by their builders.
 
 - **grammar/g2-4** (3)
   - C.L3[2]: build "Zeidy and I sang together.": B3 two names swapped: "I and Zeidy sang together ." is also right? (add it to alt, or to C.notRight with why it is not)
@@ -213,17 +213,6 @@ CHECK2 two-right: 300 lessons, 2182 builds (0 marked one order), 399 sorts; 227 
   - warn: C.big.steps[1]: build "Dov asked Shmuli and me to camp.": W7 a shorter sentence (warning: right only if the ask does not name the whole sentence): "Dov asked Shmuli ." is also right? (add it to alt, or to C.notRight with why it is not)
   - warn: C.oops.fix: build "Abba made cupcakes for Dov and me.": W7 a shorter sentence (warning: right only if the ask does not name the whole sentence): "Abba made cupcakes for Dov ." is also right? (add it to alt, or to C.notRight with why it is not)
   - warn: C.check[9]: build "Abba thanked Dov and me.": W7 a shorter sentence (warning: right only if the ask does not name the whole sentence): "Abba thanked Dov ." is also right? (add it to alt, or to C.notRight with why it is not)
-- **grammar/g3-63** (10)
-  - C.L3[0]: build "Eli found the tooth, held it up, and cheered.": B2 the list in another order: "Eli found the tooth , cheered , and held it up ." is also right? (add it to alt, or to C.notRight with why it is not)
-  - C.L3[0]: build "Eli found the tooth, held it up, and cheered.": B2 the list in another order: "Eli held it up , found the tooth , and cheered ." is also right? (add it to alt, or to C.notRight with why it is not)
-  - C.L3[0]: build "Eli found the tooth, held it up, and cheered.": B2 the list in another order: "Eli held it up , cheered , and found the tooth ." is also right? (add it to alt, or to C.notRight with why it is not)
-  - C.L3[0]: build "Eli found the tooth, held it up, and cheered.": B2 the list in another order: "Eli cheered , found the tooth , and held it up ." is also right? (add it to alt, or to C.notRight with why it is not)
-  - C.L3[0]: build "Eli found the tooth, held it up, and cheered.": B2 the list in another order: "Eli cheered , held it up , and found the tooth ." is also right? (add it to alt, or to C.notRight with why it is not)
-  - C.big.steps[1]: build "I bit the toast, felt a pop, and gasped.": B2 the list in another order: "I bit the toast , gasped , and felt a pop ." is also right? (add it to alt, or to C.notRight with why it is not)
-  - C.big.steps[1]: build "I bit the toast, felt a pop, and gasped.": B2 the list in another order: "I felt a pop , bit the toast , and gasped ." is also right? (add it to alt, or to C.notRight with why it is not)
-  - C.big.steps[1]: build "I bit the toast, felt a pop, and gasped.": B2 the list in another order: "I felt a pop , gasped , and bit the toast ." is also right? (add it to alt, or to C.notRight with why it is not)
-  - C.big.steps[1]: build "I bit the toast, felt a pop, and gasped.": B2 the list in another order: "I gasped , bit the toast , and felt a pop ." is also right? (add it to alt, or to C.notRight with why it is not)
-  - C.big.steps[1]: build "I bit the toast, felt a pop, and gasped.": B2 the list in another order: "I gasped , felt a pop , and bit the toast ." is also right? (add it to alt, or to C.notRight with why it is not)
 - **grammar/g3-apos**: could not read (ReferenceError: document is not defined)
 - **grammar/g4-3** (3)
   - C.we[3]: build "Avrumi and Tzvi Hirsch waved.": B3 two names swapped: "Tzvi and Avrumi Hirsch waved ." is also right? (add it to alt, or to C.notRight with why it is not)

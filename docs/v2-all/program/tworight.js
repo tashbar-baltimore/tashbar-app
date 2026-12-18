@@ -17,7 +17,7 @@
 
    A candidate that is NOT right goes in the lesson's C.notRight: { 'the sentence': 'why it is not right' }; one that is right goes in
    alt (C.alt or the item's alt). An item whose order is fixed by its meaning (events in time order) may say so: { one: 'time order' }
-   on the build; the check then skips B1-B3 for it and counts it.
+   on the build, or C.oneOrder: { 'the sentence': 'why' } for the lesson; the check then skips B1-B3 for it and counts it.
    Usage: node docs/v2-all/program/tworight.js [pages: grammar/g3-61 reading/r6-1 ...] [-v] [--json] [--md docs/v2-all/TWORIGHT.md]
    Exit 1 when anything fails. Math makes its items in code: each math seat's own checker (chkl8a.js, yard-screen-check.js ...)
    works every key from the screen; this check does not read them. Word Study spelling builds are dictated (he hears the word),
@@ -166,7 +166,7 @@ for (const [pg, f] of files) {
   const walk = (o, where) => {
     if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o);
     if (Array.isArray(o)) { o.forEach((x, i) => walk(x, where + '[' + i + ']')); return; }
-    if (o.kind === 'wbuild' && o.n) { builds++; if (o.one) oneOrder++;
+    if (o.kind === 'wbuild' && o.n) { builds++; if (!o.one && C.oneOrder && C.oneOrder[o.n]) o.one = C.oneOrder[o.n]; if (o.one) oneOrder++;
       const oks = new Set([J(tok(o.n))].concat(((o.alt || []).concat((C.alt || {})[o.n] || [])).map(a => J(tok(a)))));
       const done = new Set();
       candidates(o.n, o).forEach(c => { const k = J(tok(c.s)); if (oks.has(k) || done.has(k)) return; done.add(k);
