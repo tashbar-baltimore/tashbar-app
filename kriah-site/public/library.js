@@ -234,6 +234,15 @@ const BOOKS = [
   ["דְּבַר אֱמֶת","d'var e-mes",'A true word.'],
   ['חֲלוֹם טוֹב','cha-lom tov','A good dream.'],
   ['אֲנִי אוֹהֵב לִלְמֹד','a-nee o-hayv lil-mod','I love to learn.']]},
+ {id:'lion', name:'A big lion', cover:'אֲרִי', lines:[
+  ['אֲרִי גָּדוֹל','a-ree gaw-dol','A big lion.'],
+  ['חֲמוֹר חָזָק','cha-mor chaw-zawk','A strong donkey.'],
+  ['אֲרוֹן גָּדוֹל','a-ron gaw-dol','A big aron.'],
+  ['יָרֵחַ לָבָן','yaw-ray-ach law-vawn','A white moon.'],
+  ['לוּחַ חָדָשׁ','loo-ach chaw-dawsh','A new board.'],
+  ['שָׁבוּעַ טוֹב','shaw-voo-a tov','A good week.'],
+  ['כֹּחַ גָּדוֹל','ko-ach gaw-dol','Great strength.'],
+  ['מִדְבָּר גָּדוֹל','mid-bawr gaw-dol','A big midbar.']]},
  {id:'sukkah', name:'In the sukkah', cover:'סֻכָּה', lines:[
   ["אַבָּא וְסַבָּא","ab-baw v'sab-baw",'Father and Grandfather.'],
   ["חַלָּה לְשַׁבָּת","chal-law l'shab-baws",'Challah for Shabbos.'],

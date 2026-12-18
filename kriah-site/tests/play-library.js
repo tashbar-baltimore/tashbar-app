@@ -31,7 +31,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  await p.waitForSelector('.library .shelf');
  ok(await p.$$eval('button.gold',x=>x.length)===1, vp.width+': one gold button on the shelf');
  ok((await p.textContent('button.gold')).includes('Short words'), vp.width+': the gold button opens "Short words"');
- ok(await p.$$eval('.book.open',x=>x.length)===14 && await p.$$eval('.book.locked',x=>x.length)===13, vp.width+': 14 books open at lesson 49 (the two Kometz books read; "Many things" too: every word is taught by then), 13 wait');
+ ok(await p.$$eval('.book.open',x=>x.length)===14 && await p.$$eval('.book.locked',x=>x.length)===14, vp.width+': 14 books open at lesson 49 (the two Kometz books read; "Many things" too: every word is taught by then), 14 wait');
  { const nums = await p.$$eval('.book .bname', x=>x.map(e=>parseInt(e.textContent))), open = await p.$$eval('.book', x=>x.map(e=>e.classList.contains('open')));
    ok(nums.every((n,i)=>n===i+1) && open.lastIndexOf(true) < open.indexOf(false), vp.width+': the shelf is numbered 1, 2, 3 ... in course order, every open book before every locked one'); }
  await p.screenshot({path:out+'/library-shelf-'+vp.width+'.png',fullPage:true});
