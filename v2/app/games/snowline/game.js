@@ -314,9 +314,10 @@ function stretchStart() {
      1.4 more. Clean he wins by about a gate and a half, one miss is close (he still wins), two misses lose, even with the biggest head start.
      Inside a gate the sled creeps on with the world clock (at his own clean pace), but it never takes a step he has not skied: no clock decides it. */
   const med = (a) => { a = (a || []).slice().sort((x, y) => x - y); return a.length ? a[a.length >> 1] : 0; }, C = Math.min(14, Math.max(1.2, med((R.tc || []).slice(-8)) || 6));
-  const head = Math.min(4, Math.min(3, R.crystals || 0) + (R.caught ? 1 : 0)) * 0.12;   /* up to about half a gate: it helps a close race, never wins a lost one */
-  R.stretch = { got: 0, faced: 0, tg: 0, t: 0, last: W.clock(), done: false, need: STRETCH + 1.4 + head, C: C * 1000, cs: [], ms: Math.round((STRETCH + 1.4) * C * 1000) };
-  if (head) setTimeout(() => S.banner(innerWidth < 600 ? '<b>A head start!</b>' : R.crystals ? '<b>' + R.crystals + (R.crystals === 1 ? ' crystal' : ' crystals') + (R.caught ? ' and the catch' : '') + ':</b> a head start!' : '<b>You caught it before:</b> a head start!'), 1700);
+  const pts = Math.min(3, R.crystals || 0) + (R.caught ? 1 : 0), spare = pts >= 3 ? 1 : 0, head = pts * 0.12 + spare;   /* review 8 MUST 1: 3 or more (crystals and the catch) earn a spare miss: he can miss twice and still win, and the sled starts further back */
+  R.stretch = { got: 0, faced: 0, tg: 0, t: 0, last: W.clock(), done: false, need: STRETCH + 1.4 + head, spare, C: C * 1000, cs: [], ms: Math.round((STRETCH + 1.4) * C * 1000) };
+  if (spare) { setTimeout(() => { TELL('A big head start! You can miss two and still win.'); S.banner(innerWidth < 600 ? '<b>Big head start!</b> Miss 2, still win.' : '<b>Big head start!</b> You can miss two gates and still win.'); }, 1700); }
+  else if (head) setTimeout(() => S.banner(innerWidth < 600 ? '<b>A head start!</b>' : '<b>A head start!</b> The sled starts behind you. 3 earns a spare miss.'), 1700);   /* review 8: says what it does */
   TELL('Final stretch! Beat the sled to the hollow.'); S.banner(innerWidth < 600 ? '<b>Final stretch!</b> ' + STRETCH + ' right gates.' : '<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' right gates.'); SFX.bells(); SFX.music('game-music-boss');   /* a short line on a phone (review 3); the driving loop for the race */
   const el = document.createElement('div'); el.className = 'sl-race'; el.id = 'race';
   el.innerHTML = '<div class="sl-rtrack"><img class="sl-rsled" src="/pics/snow-sled.webp" alt="the supply sled"><img class="sl-rme" src="/pics/snow-skier-back.webp" alt="you"><span class="sl-rlab">Final stretch</span><span class="sl-rflag" aria-label="the hollow"></span></div>';
@@ -350,7 +351,7 @@ function passed(ok) {
     if (!it.again) chaseStep(true);
     if (!it.again) { R.streak++; R.best = Math.max(R.best, R.streak); } P.poles++;
     if (R.stretch && !R.stretch.done) { const st = R.stretch; st.cs.push(st.tg); st.faced++; st.tg = 0; }   /* a gate skied: a step for the sled too; his clean time sets its creep */
-    if (R.stretch && !R.stretch.done && ++R.stretch.got >= STRETCH) stretchEnd(R.stretch.faced <= STRETCH + 1);   /* review 7: at most one miss wins; with two the sled is first, however fast his last gate */   /* J4 review 2: every right gate is a step; a miss costs time, not the race */   /* a gate that comes back is not counted in a row (the chip does not count it either: review 2) */
+    if (R.stretch && !R.stretch.done && ++R.stretch.got >= STRETCH) stretchEnd(R.stretch.faced <= STRETCH + 1 + R.stretch.spare);   /* review 7: at most one miss wins; with two the sled is first, however fast his last gate */   /* J4 review 2: every right gate is a step; a miss costs time, not the race */   /* a gate that comes back is not counted in a row (the chip does not count it either: review 2) */
     SFX.pole(); S.right(spot()); setTimeout(hud, 460); SFX.level(R.streak);
     const need = has('wax') ? 4 : 5;
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row', true); if (has('lanterns')) SFX.bells(); }

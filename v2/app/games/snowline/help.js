@@ -108,11 +108,17 @@
   }
   function lsWhy(w, a) { var v = vowelOf(w); return a === 'long' ? 'The <b>' + esc(v) + '</b> says its name, so it is long.' : 'The <b>' + esc(v) + '</b> does not say its name, so it is short.'; }
   function fill(s, a) { return s.replace('_', s.charAt(0) === '_' ? String(a).charAt(0).toUpperCase() + String(a).slice(1) : a); }   /* a gap at the start gets a capital: That’s a great idea! */
+  /* J4 review 8 MUST 2a: after a miss on a read item, the letters that differ: 'bees has ee, not ay' */
+  function diffOf(a, c) { a = String(a || '').toLowerCase(); c = String(c || '').toLowerCase(); if (!a || !c || a === c || !/^[a-z]+$/.test(a + c)) return null;
+    var p = 0; while (p < a.length && p < c.length && a[p] === c[p]) p++; var q = 0; while (q < a.length - p && q < c.length - p && a[a.length - 1 - q] === c[c.length - 1 - q]) q++;
+    var ra = a.slice(p, a.length - q), rc = c.slice(p, c.length - q); if (!ra || ra.length > 4 || rc.length > 4) return null;
+    return { r: ra, c: rc, at: p === 0 ? 'At the start' : q === 0 ? 'At the end' : 'In the middle' }; }
   function why(it, a) {
+    if (it.kind === 'sort' && WSL[it.lv] && /mean/i.test(WSL[it.lv].sortSay || '')) return '';   /* review 8: no letter-by-letter line on a meaning sort */
     var d = D(it), k = it.kind;
     var LG = WSL[it.lv] && WSL[it.lv].long, cw = k === 'sort' ? d[1] : a;   /* a contraction: doesn’t = does + not */
     if (LG && LG[cw] && (k === 'read' || k === 'sort')) return '<div><b>' + esc(cw) + '</b> = ' + esc(LG[cw]).replace(' ', ' + ') + '</div>';
-    if (k === 'read' || k === 'non' || k === 'spell') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* his gate and the right gate are shown by game.js (both kinds) */
+    if (k === 'read' || k === 'non' || k === 'spell') { var df = diffOf(a, it.chosen); return (safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '') + (df ? '<div>' + df.at + ', <b>' + esc(a) + '</b> has <b>' + esc(df.r) + '</b>' + (df.c ? ', not ' + esc(df.c) : '') + '.</div>' : ''); }   /* his gate and the right gate are shown by game.js (both kinds) */
     if (k === 'swap') return '<div>' + esc(d[1]) + ' → <b>' + esc(a) + '</b></div>' + (safe(a) ? '<div>' + soundLine(a) + '</div>' : '');
     if (k === 'ls') return '<div>' + lsWhy(d[1], a) + '</div>';
     if (k === 'chop') return '<div>' + (sounds(d[1]).filter(function (x) { return x !== '(e)'; }).length === Number(a) ? soundLine(d[1]) + ': ' : '') + '<b>' + esc(a) + ' sounds</b>.</div>';
@@ -131,7 +137,7 @@
   }
   function missSay(it, a) {
     var d = D(it), k = it.kind;
-    if (k === 'read' || k === 'non' || k === 'spell') return a + '.';
+    if (k === 'read' || k === 'non' || k === 'spell') { var df2 = diffOf(a, it.chosen); return a + '.' + (df2 ? ' It has ' + df2.r + (df2.c ? ', not ' + df2.c : '') + '.' : ''); }
     if (k === 'swap') return d[1] + ' becomes ' + a + '.';
     if (k === 'ls') return d[1] + ' is ' + a + '.';
     if (k === 'chop') return d[1] + ' has ' + a + ' sounds.';
@@ -214,6 +220,7 @@
     if (k === 'find' && pileRule(D(it)[1])) wex = '';   /* J4 review 3: the level's example is about another pile (G1U2: igloo) */
     if (k === 'sort') { var vg = (it.gates || []).every(function (g) { return /^(short|long) [aeiou]$/.test(g); }), ss0 = (WSL[it.lv] && WSL[it.lv].sortSay) || 'sound';
       if (vg) return { steps: ['Say ' + w + ' slowly.', 'Listen to the vowel in the middle.', 'Ski the gate with that vowel.'], example: it.gates.slice().sort().map(function (g) { var v = g.slice(-1); return /^short/.test(g) ? g + ': ' + SHORTEX[v] : g + ': says its name'; }).join('. ') + '.' };   /* J4 review 2: never one fixed vowel (cat got 'Short o') */
+      if (/mean/i.test(ss0)) return { steps: ['Read the word.', rule(it), 'Ski the gate that fits it.'], example: wex };   /* review 8: a meaning sort is not about sounds */
       return { steps: ['Say ' + w + ' slowly.', rule(it), /sound|vowel|hear/i.test(ss0) ? 'Ski the gate with that sound.' : 'Ski the gate that fits it.'], example: wex }; }
     if (k === 'find') { var fr = pileRule(D(it)[1]) || rule(it); return { steps: ['Say each word on the gates.'].concat(/^say each/i.test(fr) ? [] : [fr]).concat(['Ski the word that ' + findTail(it) + '.']), example: wex }; }   /* J4 review 1: 'Say each word' said once */
     if (k === 'fit') return { steps: ['Read the sentence. Say blank for the gap.', 'Try each word in the gap.', 'Pick the one that makes sense.'], example: wex };
