@@ -21,10 +21,20 @@ Why this order: roots first (Level 5 ended on Latin roots), then prefixes that c
 - **Done:** seat claimed (0968190); skill list in `program.json` (U4 renamed to rupt, struct and mot so every sort has 3 piles: a 2-pile sort is a 2-choice question, RULES 12); Level 6 units 1-5 built (`v2/app/g6-words/ws1-ws5`), in the play test list, `whocheck.js`, the review page `/all/`. Maker: `cfg.perLevel` (Levels 6-8 use 5, ladder 15).
 - **Checks run:** play test 0 fails at 1366 and 390 with misses (all 5); `tworight.js` 0; `whocheck.js` Level 6 Chaim, Avi, Dovid, Naftali, Eli (no window); `focus.py` nothing for g6; audit: all rules but the independent review; count 462 -> 462; g5-words/ws26 and g2-words/ws5 still play after the maker change. Looked at every ws1 screen at 1366 and 390 (sorts hide the root and its ending, so cards like tele? must be heard).
 - **Fresh helper read (not the review):** no wrong answers; fixed: ws4 oops line said 'tion' (now 'ion'), ws4 rupture clue could fit erupt, ws3 teach line about b to p, ws2 near-rhymes biome/geode.
-- **WS-G6-A PASSED** (3L4, `reviews/g6-words-a-3l4.json`, all 4, 0 wrong); its 3 small notes fixed (ws5 tap 'spelled with vis/vid', Zeidy, biome 'bio + me'); audit: ws1-5 meet every rule; CHANGES lines written. Also reviewed for others while waiting: YARD-CS3-FIX2, GAME7-1.
+- **WS-G6-A PASSED** (3L4, `reviews/g6-words-a-3l4.json`, all 4, 0 wrong); its 3 small notes fixed (ws5 tap 'spelled with vis/vid', Zeidy, biome 'bio + me'); audit: ws1-5 meet every rule; CHANGES lines written. Also reviewed for others while waiting: YARD-CS3-FIX2, GAME7-1, SW-9 (passed 06:56), MARKET-1 (needs work small, 07:00).
 - **Waits on:** Snowline levels for Level 6 (Coming soon until then; game seat 1G).
 - **06:48: WS-G6-B (units 6-10) built and asked for review** (play 0 fails both sizes, tworight 0, whocheck clean, a helper read fixed 3 two-right points: inpatient is a real word, immature/reject sentences fit two words). Review gate: while it waits, review others' batches.
+- **07:02: WS-G6-B claimed by REV3** (session_018i8rBvUyK3ggNF77eCW9yY); no other review open.
 - **Exact next step:** when WS-G6-B comes back, fix every point; then WS-G6-C, units 11-15 (ous/ious/eous; ant/ent; ive/ative; ment/ity; drop or keep the e). Who's right? right for 11-15: Chaim, Naftali, Dovid, Eli, Avi.
 - **Old next step (done):** build WS-G6-B, units 6-10 (ject/duct/duce; vert/vers/pend; in/im/il/ir; anti/inter/super/semi; con/com/col/cor).
 - **Who's right? for units 6-10:** right in order Dovid, Chaim, Eli, Avi, Naftali (no face twice in any 5 in a row).
 - **Rules read at:** RULES/PROMPT-V6/MISTAKES as of b32e273.
+
+## WS-G6-C word lists (prepared 07:05 while WS-G6-B waits; check each word against the rule and a second right pile before building)
+Three piles in every sort (RULES 12). The blank hides the ending, so each card must be heard.
+- **U11 ous / ious / eous:** ous famous, nervous, dangerous, enormous, generous, joyous; ious curious, furious, delicious, various, serious, previous; eous gorgeous, courageous, outrageous, advantageous, hideous, spontaneous. Point: soft g keeps its e (courage + ous).
+- **U12 ant / ent / ient:** ant important, distant, elegant, pleasant, vacant, tolerant; ent different, absent, excellent, confident, independent, urgent; ient patient, ancient, efficient, convenient, ingredient, sufficient.
+- **U13 ive / ative / itive:** ive active, massive, expensive, attractive, protective, effective; ative talkative, imaginative, informative, cooperative, decorative, representative; itive positive, sensitive, competitive, repetitive, definitive, additive. (Never 'creative' as a card: it fits ive and ative.)
+- **U14 ment / ity / ship:** ment equipment, agreement, excitement, payment, movement, argument; ity ability, activity, reality, electricity, curiosity, generosity; ship friendship, leadership, hardship, ownership, membership, citizenship.
+- **U15 drop the e / keep the e / keep it after soft c or g:** drop hoping, making, usable, writing, caring, closing; keep hopeful, careful, movement, useless, lovely, statement; soft keeps noticeable, manageable, changeable, peaceable, courageous, outrageous.
+- Who's right? right in order: Chaim, Naftali, Dovid, Eli, Avi.
