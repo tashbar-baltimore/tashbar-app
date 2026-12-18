@@ -10,6 +10,23 @@ Next (exact): build street 1 on the shared kit in `v2/app/games/market/` from li
 Waits on: the picture order being sent (the image account's address is not in this repository; HOS QUESTION if no session has it:
 "May I have the image account's address for GAME8's order?").
 
+## 2026-12-18 06:20 UTC: street 1 plays (3 shops)
+Done: `v2/app/games/market/` (index, bank.js MARKETBANK with THE JUDGE, game.js, market.css) on the shared kit: title, opening (3 library
+paintings), run of 8 errands, the road of 8 lamps with Eli's wagon, the last 3 "before the clock strikes" (boss music, dusk), payoff
+(street, Shmuli and Eli), end card, Back to the lesson (half-done). Shops: K ribbon shop (g0-math/long), L1 tower clock (g1-math/clock:
+he points both hands and rings the bell; the painted tower clock shows the same time), L1 fruit stall (g1-math/coins: pay with dimes,
+nickels, pennies into the tray; count Eli's coins). Miss (RULES 20): the wagon rolls back one shop, its lamp goes out, a new errand of the
+same kind; RULES 15: ribbons slide to line up and the right one glows / the right hands glow / the right time or total glows and the coins
+count up. Stars count misses (0 = 3 stars). HALF.map: 3 lines; program.json game for the 3 lessons; mk.py knows 'market street'.
+Test: `node v2/tests/market.js` (bank: 400 errands a shop, exactly one right; page: 3 full runs at 1366 with 2 misses, 3 starts at 390):
+0 fails. Looked at every screen at 1366 and 390. Library: Shmuli and Eli cut out of their cards (`mkt-cast-*-cut`, catalog rows).
+Next (exact): (1) shops K where (g0-math/where), L1 meas, shp, graph, in that order, each with its errands, judge and test lines;
+(2) the street map on the Royal Road ring (RULES 19: reuse v2/app/royal/ring.js; today plain floating picture buttons: a stand-in);
+(3) self-score on GREAT-GAMES, then ask GDIR and a review (MARKET-1) in LANES.
+
 ## Stand-ins (RULES 17)
-- Shmuli and Eli: library cast cards `core-f-cast-shmuli`, `core-f-cast-eli` until cut-outs (order 2, 3).
+- Shmuli and Eli: cut out of the library cast cards (`mkt-cast-shmuli-cut`, `mkt-cast-eli-cut`): one pose each, until order 2, 3.
+- The ribbons: code-drawn satin bars until `mkt-ribbon` (order 6).
+- The wagon on the road: Eli's face in a circle until `mkt-wagon` (order 1).
+- The street map: floating picture buttons, not yet the Royal Road ring (RULES 19).
 - The wagon: none yet (order 1); until then the street progress is the row of shop lights (light only, code).

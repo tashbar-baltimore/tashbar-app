@@ -1361,7 +1361,7 @@
       "lesson": "/g1-math/half.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: parts of a whole), Level 1 skill MATH.GEO.L02.02; thirds and fractions stay at Level 2 (g2-math/frac1)",
       "code": "MATH.GEO.L02.02",
-      "game": "none yet: no game practices halves and quarters at Level 1 (waits on 2G)"
+      "game": "The Bakery, Level 1 Halves and quarters (B1): cut pies fair, box halves and quarters"
      },
      {
       "skill": "Picture graphs: read and make one, most, fewest, how many more",
@@ -1419,7 +1419,7 @@
      {
       "skill": "Fair shares · halves, thirds, fourths",
       "lesson": "/g2-math/frac1.html",
-      "game": "none yet: no game practices halves, thirds and fourths (waits on a game for it)",
+      "game": "The Bakery, Level 2 Fair shares (B2): cut thirds and fourths, share rolls fairly",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
@@ -3342,7 +3342,7 @@
       "lesson": "/grammar/g2-13.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.01",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G213 Commas in a list and a date"
      },
      {
       "skill": "Action verbs",
@@ -3398,35 +3398,35 @@
       "lesson": "/grammar/g2-21.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.20",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line CT2 Isn't and Don't"
      },
      {
       "skill": "Pronouns (I, you, he, it, we, they)",
       "lesson": "/grammar/g2-22.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.21",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line PN2 He, It, They"
      },
      {
       "skill": "I and me",
       "lesson": "/grammar/g2-23.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.22",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line IM2 I or Me?"
      },
      {
       "skill": "Possessive pronouns (my, his, our, their)",
       "lesson": "/grammar/g2-24.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.23",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line OW2 My, His, Our, Their"
      },
      {
       "skill": "Contractions with pronouns (I'm, he's, we're)",
       "lesson": "/grammar/g2-25.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.24",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line CP2 I'm, He's, We're"
      },
      {
       "skill": "Adjectives: what kind, how many",
@@ -3475,14 +3475,14 @@
       "lesson": "/grammar/g2-32.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.02",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G232 Talking marks for what he says"
      },
      {
       "skill": "Titles of books",
       "lesson": "/grammar/g2-33.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.03",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G233 Capitals in book titles"
      }
     ],
     "3": [
@@ -3505,7 +3505,7 @@
       "lesson": "/grammar/g3-3.html",
       "source": "her Grade 3 grammar book, lesson 3",
       "code": "MECH.L03.01",
-      "game": "The Case Files (Level 3 level to come: capitals and end marks)"
+      "game": "The Case Files, level G303 Capitals and end marks"
      },
      {
       "skill": "Commands",
@@ -3526,7 +3526,7 @@
       "lesson": "/grammar/g3-6.html",
       "source": "her Grade 3 grammar book, lesson 7-8 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.02",
-      "game": "The Case Files (Level 3 line to come: commands and exclamations)"
+      "game": "The Case Files, level G306 Commands and exclamations: . or !"
      },
      {
       "skill": "Subjects",
@@ -3582,7 +3582,7 @@
       "lesson": "/grammar/g3-14.html",
       "source": "her Grade 3 grammar book, lesson 17-18 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.03",
-      "game": "The Case Files (Level 3 level to come: commas in compound sentences)"
+      "game": "The Case Files, level G314 A comma before and, but, or"
      },
      {
       "skill": "Nouns",
@@ -3603,7 +3603,7 @@
       "lesson": "/grammar/g3-17.html",
       "source": "her Grade 3 grammar book, lesson 21",
       "code": "MECH.L03.04",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G317 Capitals on names"
      },
      {
       "skill": "Singular and plural nouns",
@@ -3624,7 +3624,7 @@
       "lesson": "/grammar/g3-20.html",
       "source": "her Grade 3 grammar book, lesson 24",
       "code": "MECH.L03.05",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G320 The right end mark for each kind"
      },
      {
       "skill": "Irregular plurals and collective nouns",
@@ -3652,7 +3652,7 @@
       "lesson": "/grammar/g3-24.html",
       "source": "her Grade 3 grammar book, lesson 29",
       "code": "MECH.L03.06",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G324 Commas: city and state, letters"
      },
      {
       "skill": "Combining sentences",
@@ -3680,7 +3680,7 @@
       "lesson": "/grammar/g3-28.html",
       "source": "her Grade 3 grammar book, lesson 33-34 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.07",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G328 Whose is it? The apostrophe"
      },
      {
       "skill": "Verbs",
@@ -3701,7 +3701,7 @@
       "lesson": "/grammar/g3-31.html",
       "source": "her Grade 3 grammar book, lesson 37",
       "code": "MECH.L03.08",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G331 Talking marks and times"
      },
      {
       "skill": "Present-tense verbs",
@@ -3729,7 +3729,7 @@
       "lesson": "/grammar/g3-35.html",
       "source": "her Grade 3 grammar book, lesson 42",
       "code": "MECH.L03.09",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G335 Short forms: Mr., St., Jan."
      },
      {
       "skill": "Future-tense verbs",
@@ -3750,7 +3750,7 @@
       "lesson": "/grammar/g3-38.html",
       "source": "her Grade 3 grammar book, lesson 45",
       "code": "MECH.L03.10",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G338 Book titles: the last word too"
      },
      {
       "skill": "Combining sentences with verbs",
@@ -3925,7 +3925,7 @@
       "lesson": "/grammar/g3-63.html",
       "source": "her Grade 3 grammar book, lesson 82-83 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.15",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G363 Commas: lists of actions and dates"
      },
      {
       "skill": "Adjectives that compare",
