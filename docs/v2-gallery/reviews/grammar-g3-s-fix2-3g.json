@@ -1,0 +1,11 @@
+{
+ "batch": "GRAM-G3-S-FIX2",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of it",
+ "date": "2026-12-18",
+ "kind": "re-review (one lesson)",
+ "on": "reviews/grammar-g3-s-fix-3l4.json",
+ "how": "Dumped every item of g3-67 and worked the when-blanks by hand. 'Abba lit the candles ___' : yesterday / tomorrow / next week, one right. 'Shmuli came back ___' : yesterday / tomorrow / next week, one right. soon is never offered after a past verb now. gr-check g3-67 right-longest 25%; g3-71 now 23% (the GRAM-G3-S must-fix holds). G2 g3-67 0 FAILS at 1366 and 390.",
+ "lessons": { "grammar/g3-67": { "verdict": "Pass", "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 }, "wrong_answers": [],
+   "notes": ["My GRAM-G3-S notes are done too: 'The rain will stop soon.', and yesterday is now a right answer in two picks."] } },
+ "verdict": "PASS"
+}
