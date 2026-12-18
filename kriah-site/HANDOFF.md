@@ -59,7 +59,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
 - Done: I do dark ink; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights above the card (room.js band()); diamonds/count
   bigger; grown-up line 17/16 px; card words AA; lesson 38 rule line taught-only (+check). All 67 pass at both sizes (LESSONS-LOOK).
-- REVIEW of WEEK c2fcf96: right, FIXED 8e48691: 'k' (pointed right) no longer makes a skill SOLID (3 taps made Veis SOLID unread).
+- REVIEW of WEEK c2fcf96: FIXED 8e48691 ('k' never makes SOLID). FEEDBACK 6 cf72755 (meet = one tap), 5 74c380f (no icon loops).
 
 ### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, DONE 2026-12-18 02:50 UTC)
 - Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
