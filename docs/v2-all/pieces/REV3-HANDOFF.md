@@ -1,0 +1,1 @@
+- 14:34 UTC: SKY-L8 reviewed (REV3): NEEDS WORK, 0 wrong; gem badge hides line 3 at 390; How-to examples by kind. reviews/sky-l8-rev3.json.
