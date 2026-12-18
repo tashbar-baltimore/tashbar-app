@@ -311,6 +311,45 @@ export async function createYard(canvas) {
 
   /* ---------- the camera ---------- */
   const cam = { pos: new THREE.Vector3(0, 4.2, 10), look: new THREE.Vector3(0, 1.6, -2), tp: new THREE.Vector3(0, 4.2, 10), tl: new THREE.Vector3(0, 1.6, -2) };
+
+  /* ---------- U1 (vol6): the crate that fills layer by layer (YARD-CS9 note 2, GDIR ingredient 1: the skill is the action) ----------
+     The crate stands by the wagon, empty, while he works it out (it never fills as he builds, so it is never a counting game).
+     When he sends, it fills with HIS number, one layer at a time, the running count on a sign by each layer (12, 24, ...).
+     Short: the empty places glow. Too many: the extra cubes stack on top in red and tumble off (RULES 15). */
+  let crate = null; const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const cubeM = new THREE.MeshStandardMaterial({ color: 0xd8b878, roughness: 0.75 }), cubeBad = new THREE.MeshStandardMaterial({ color: 0xe0553a, roughness: 0.7 });
+  const holeM = new THREE.MeshBasicMaterial({ color: 0xffd23a, transparent: true, opacity: 0.6, depthWrite: false });
+  function crateAt() { return tallNow() ? { x: 0.3, y: 1.15, z: -2.8 } : { x: 4.1, z: 0.4 };   /* a phone: on a trestle behind the wagon, so the wagon never hides it */ }
+  function crateShow(l, w, h, hideH) {
+    if (crate) { scene.remove(crate.g); crate = null; } if (!l) return;
+    const c = Math.min(0.4, 2.6 / Math.max(l, w), 2 / h), g = new THREE.Group(), at = crateAt(); g.position.set(at.x, at.y || 0, at.z); g.rotation.y = tallNow() ? 0 : -0.35; scene.add(g);
+    const X = l * c, Z = w * c, Y = h * c, base = box(X + 0.16, 0.1, Z + 0.16, plank); base.position.y = 0.05; g.add(base);
+    const posts = new THREE.Group(); g.add(posts);
+    if (at.y) [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(q => { const leg = box(0.12, at.y, 0.12, plank); leg.position.set(q[0] * X / 2, -at.y / 2, q[1] * Z / 2); g.add(leg); });
+    [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(q => { const p = box(0.07, Y + 0.05, 0.07, plank); p.position.set(q[0] * (X / 2 + 0.04), 0.1 + Y / 2, q[1] * (Z / 2 + 0.04)); posts.add(p); });
+    [[X + 0.16, 0.06, 0.06, 0, 1], [X + 0.16, 0.06, 0.06, 0, -1], [0.06, 0.06, Z + 0.16, 1, 0], [0.06, 0.06, Z + 0.16, -1, 0]].forEach(r => { const b = box(r[0], r[1], r[2], plank); b.position.set(r[3] * (X / 2 + 0.04), 0.1 + Y + 0.03, r[4] * (Z / 2 + 0.04)); posts.add(b); });
+    posts.visible = !hideH;   /* "how high?": the height is not shown until he answers */
+    crate = { g, l, w, h, c, X, Z, posts, layers: [], tags: [], extra: null, holes: null, t: 0, run: false, fx: null, hideH };
+  }
+  function crateFill(n, perMs) {   /* returns how long the fill takes, in ms */
+    if (!crate) return 0; const C = crate, ly = C.l * C.w, full = ly * C.h, geo = new THREE.BoxGeometry(C.c * 0.92, C.c * 0.92, C.c * 0.92), per = (perMs || 380) / 1000;
+    C.layers.forEach(m => C.g.remove(m)); C.tags.forEach(t => C.g.remove(t)); if (C.extra) C.g.remove(C.extra); if (C.holes) C.g.remove(C.holes); C.layers = []; C.tags = []; C.extra = C.holes = null;
+    const cell = (i, j, out) => { const a = i % C.l, b = Math.floor(i / C.l); out.position.set(-C.X / 2 + C.c * (a + 0.5), 0.1 + C.c * (j + 0.5), -C.Z / 2 + C.c * (b + 0.5)); };
+    const dummy = new THREE.Object3D(), mk = (count, j, m) => { const im = new THREE.InstancedMesh(geo, m, ly); for (let i = 0; i < ly; i++) { cell(i, j, dummy); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); } im.count = count; im.castShadow = true; im.visible = false; im.userData.j = j; C.g.add(im); return im; };
+    const good = Math.min(n, full), nL = Math.ceil(good / ly);
+    for (let j = 0; j < nL; j++) { const m = mk(Math.min(ly, good - j * ly), j, cubeM); C.layers.push(m);
+      const t = board(fmt(Math.min(good, (j + 1) * ly))); const tb = tallNow() ? 1.6 : 1; t.scale.set(0.62 * tb, 0.27 * tb, 1); t.position.set(C.X / 2 + 0.5 * tb, 0.1 + C.c * (j + 0.5), C.Z / 2); t.visible = false; t.userData.j = j; C.g.add(t); C.tags.push(t); }
+    if (n < full) { const hm = new THREE.InstancedMesh(geo, holeM, full - good); let k = 0; for (let i = good; i < full; i++) { cell(i % ly, Math.floor(i / ly), dummy); dummy.updateMatrix(); hm.setMatrixAt(k++, dummy.matrix); } hm.visible = false; hm.renderOrder = 5; C.g.add(hm); C.holes = hm; }
+    if (n > full) { const ex = Math.min(n - full, ly * 2), em = new THREE.InstancedMesh(geo, cubeBad, ex); for (let i = 0; i < ex; i++) { cell(i % ly, C.h + Math.floor(i / ly), dummy); dummy.updateMatrix(); em.setMatrixAt(i, dummy.matrix); } em.visible = false; C.g.add(em); C.extra = em; }
+    C.posts.visible = true; C.t = 0; C.per = per; C.nL = nL; C.run = true; C.fx = { ghosts: n < full ? 1 : 0, marks: n < full ? 1 : 0, extras: n > full ? 1 : 0, fallen: 0 };
+    return Math.round((nL + (n !== full ? 1.2 : 0.3)) * per * 1000);
+  }
+  function crateStep(dt) {
+    const C = crate; if (!C || !C.run) return; C.t += dt; const fl = C.t / C.per;
+    C.layers.forEach((m, j) => { const k = fl - j; if (k <= 0) return; if (!m.visible) { m.visible = true; C.tags[j].visible = true; } const e = Math.min(1, k); m.position.y = (1 - e) * (1 - e) * 0.8; });
+    if (C.holes && fl > C.nL) { C.holes.visible = true; holeM.opacity = 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(C.t * 6)); }
+    if (C.extra && fl > C.nL) { C.extra.visible = true; const k = (fl - C.nL - 0.5) * 1.6; if (k > 0) { C.extra.position.set(k * 1.2, -k * k * 2.2, 0); C.extra.rotation.z = -k * 0.6; if (k > 1.3) { C.extra.visible = false; C.fx.fallen = 1; } } }
+  }
   function shot(kind) {
     const tall = camera.aspect < 0.8;
     /* YARD-GDIR-5 (REV3: "at 1366 the growing arch is out of the picture while he plays"): in the Gate Raising a wide screen frames the
@@ -323,6 +362,7 @@ export async function createYard(canvas) {
     else if (kind === 'wagon' && tall && BIG >= 2) { cam.tp.set(0.3, 4.3, 9.6); cam.tl.set(0.3, 0.9, -0.8); }   /* Level K on a phone: closer, so he can count the blocks (YARD-K-FIX note) */
     else if (kind === 'wagon') { cam.tp.set(0.3, tall ? 5.6 : 4.4, tall ? 13 : 10.2); cam.tl.set(0.3, tall ? 0.8 : 1.1, -0.8); }
     else if (kind === 'wide') { cam.tp.set(0, tall ? 11 : 6.2, tall ? 27 : 14.5); cam.tl.set(0, tall ? 1.6 : 2.2, -4); }
+    else if (kind === 'crate') { if (tall) { cam.tp.set(0.3, 6.4, 12.5); cam.tl.set(0.3, 0.5, -1.4); } else { cam.tp.set(2.2, 3.8, 9.6); cam.tl.set(2.2, 0.8, -0.2); } }   /* U1 miss: the wagon and the crate */
     else if (kind === 'miss') { cam.tp.set(0.3, tall ? 5.2 : 3.6, tall ? 11.6 : 8.2);   /* a phone sees the whole wagon (YARD-R15) */ cam.tl.set(0.3, 0.5, -0.2); }   /* a wrong load: close on the wagon, the ground in view (RULES 15) */
     else if (kind === 'arch') { cam.tp.set(0.6, tall ? 5.2 : 3.8, tall ? 12.5 : 6.8); cam.tl.set(0, tall ? 4.8 : 4.6, -10); }   /* the raised gate, the family coming through it */
     else if (kind === 'gate') { cam.tp.set(-1.5, 4.8, 5.5); cam.tl.set(0, 3.2, -9); }
@@ -393,6 +433,7 @@ export async function createYard(canvas) {
       poseCrane();
     } else { crn.drop += (3 - crn.drop) * Math.min(1, dt * 1.5); poseCrane(); }
     /* stones settle into place */
+    crateStep(raw);   /* real time, so a slow Chromebook still sees the crate fill on time */
     laid.forEach(l => { if (l.k < 1) { l.k = Math.min(1, l.k + dt * 2.2); l.m.position.y = l.y + (1 - l.k) * (1 - l.k) * 1.2; }
       else if (l.b > 0) { l.b = Math.max(0, l.b - dt * 1.6); l.m.position.y = l.y + Math.abs(Math.sin(l.b * Math.PI * 2)) * 0.5 * l.b; } });   /* Bounce! the new stone hops twice and settles */
     /* the boy and the foreman breathe; a cheer lifts the boy's arms */
@@ -465,7 +506,8 @@ export async function createYard(canvas) {
     busy() { return !!lift; },
     stats() { return { pr, stones: laid.length, wagons: wagons.map(w => w.n) }; },
     /* RULES 15: what his miss shows (the test reads it): ghosts where pieces are missing, extras that fell off */
-    missFx() { const o = { ghosts: 0, extras: 0, fallen: 0, marks: 0, signs: wagons.filter(w => w.wrongSeen).length }; wagons.forEach(w => ((w.load && w.load.userData.fx) || []).forEach(f => { if (f.k === 'mark') { o.marks++; return; } if (f.k === 'ghost') o.ghosts++; else { o.extras++; if (f.done) o.fallen++; } })); return o; },
+    crate: crateShow, crateFill, crateFx() { return crate && crate.fx; },
+    missFx() { const o = { ghosts: 0, extras: 0, fallen: 0, marks: 0, signs: wagons.filter(w => w.wrongSeen).length }; if (crate && crate.fx) ['ghosts', 'extras', 'fallen', 'marks'].forEach(k => { o[k] += crate.fx[k]; }); wagons.forEach(w => ((w.load && w.load.userData.fx) || []).forEach(f => { if (f.k === 'mark') { o.marks++; return; } if (f.k === 'ghost') o.ghosts++; else { o.extras++; if (f.done) o.fallen++; } })); return o; },
     onFall(f) { SFX_FALL = f || (() => {}); },
     /* RULES 15 for the wagon taps: the wagon he picked rocks; the deciding place glows on each load; lined-up wagons roll into the right order */
     rock(i) { const w = wagons[i]; if (w) { w.tip = 1.4; SFX_FALL(); } },
