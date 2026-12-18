@@ -18,3 +18,16 @@
 
 ## Her one drop folder (2026-12-17)
 The HoS's Drive folder "Mrs. Khaver's Curriculum (drop everything here)" (id `1LKtPWiSM5CIaO4xNhhYZcgaiWjLaAPQv`, shared only with her) is where she now drags everything: the Math Builders lessons (her 77 MB zip of 2026-12-16 was too big to open), Math 1.3, 1.4, KG Student 1, Preschool Math, and anything else. Check it before asking her for a file again. Read the files there; never copy her files or publisher pages into this public repository.
+
+## Sent 2026-12-18 (by email, read 02:40 UTC)
+- **The Writing Process, Books 1 and 2** (73 pages each; her compilation, with frum prompts written in). Each book has 6 informative prompts and 6 narrative (story) prompts. Every prompt goes through the same 5 steps:
+  1. brainstorm (a list or a mind map);
+  2. organize: a title, a topic sentence that catches the reader, 3 supporting details (facts, examples, definitions), and a closing sentence that restates the topic;
+  3. a first draft of 5-8 sentences, skipping lines;
+  4. revise and edit with a checklist and editing marks (capital, lower case, end mark, insert, delete, spelling);
+  5. a final draft.
+  - Her informative prompts: helping a new boy in class; life without computers; planning a class party; cheering up a friend; one vessel in the Mishkan; my morning until school; life without electricity; why we clean up after ourselves; a thank-you letter; what I do when my jobs are done; my "Moshiach bag"; how to make something.
+  - Her narrative prompts: a trip; a mysterious box in the woods; my Shabbos table; something special with my family; in charge of the class for a day; the first time I did something; a great-great-grandparent; a boy who wants to learn Torah; a decision and how it turned out; my robot; a story set in the Spanish Inquisition.
+  - **For 2.0:** this is the writing ladder's paragraph unit (Levels 3-5). Teach one step a lesson with taps: pick the topic sentence; sort details from off-topic lines; pick the closing that restates; find the edit marks' mistakes. Then he writes one paragraph from her prompt list. Writing seat when it opens; RULES 11 and 14 apply.
+- **Long U (u_e) and review** (62 pages; worksheets from teacher-store sellers she collected). Skills in order: tell u_e from short u (cub/cube, tub/tube); read and match; write the word; long-vowel review across a_e, i_e, o_e, u_e; sight-word fill-ins and "fix the sentence". Word Study Level 2 already teaches u_e: use it only to check our word lists and add her fix-the-sentence step. Never copy the sellers' pages (they are not ours, and this repository is public).
+- **Too big to download here (just over 12 MB each), asked again:** Grade 3 spelling ("Complete Spelling Grade 3"), Long I ("Ride a Bike" worksheets plus review), and "Wheels: EE and EA".
