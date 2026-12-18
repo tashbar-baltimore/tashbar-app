@@ -1,0 +1,39 @@
+{
+ "batch": "MARKET-1 (GAME8 Market Street, first build: 7 shops, K long, K where, L1 clock, coins, meas, shp, graph)",
+ "game": "v2/app/games/market/",
+ "reviewer": "independent (built none of Market Street): session_01GJ5WbCAfRFnz2BixMvLqgp, seat 1L3",
+ "date": "2026-12-18",
+ "kind": "game step (SCORE on GREAT-GAMES and REVIEW: rules, two-right)",
+ "version": "4831b762c",
+ "how": "Read bank.js (MARKETBANK and THE JUDGE) line by line against each lesson's own numbers and words (g0-math/long, where; g1-math/clock, coins, meas, shp, graph). Ran node v2/tests/market.js with MK_SHOTS: 17 ok, 0 fails (bank 7 shops x 400 errands, exactly one right; 7 full runs at 1366 with 2 misses; 7 starts at 390; the ring map). Looked at the title, an errand, a miss, How to do it, the payoff and the end card of every shop at 1366, and the clock, coins and graph shops at 390.",
+ "answers": "All right, 0 wrong. len: three different lengths, the trap ribbon (shorter, starts further in) is never the longest. tread: 3 different times (h:m, h:30-m, next hour). count: total, number of coins, total 5 more or less, all different and above 0. pay: any tray that makes the price is right. put: one cell for above, below, between; beside takes left and right (both true). diff: difference, one off, red's length (never equal). sides: 3 signs with 3 different numbers of sides. sname: a square is never offered with rectangle. graph: 3 different counts per column, so most and fewest have one answer; the choices for how many, how many more and in all are 3 different numbers. Coin prices (6-19, 21-49) and graph numbers (1-9) are the lessons' own.",
+ "verdict": "NEEDS WORK (small; no wrong answers)",
+ "great_scores": {
+  "1 story": 3,
+  "2 suspense": 3,
+  "3 movement": 3,
+  "4 graphics": 3,
+  "5 feel": 4,
+  "6 miss costs": 4,
+  "7 something new": 3,
+  "8 progress": 3,
+  "9 sound": 3,
+  "10 skill is the action": 4
+ },
+ "why_and_one_change": {
+  "1 story": "Zeidy's errands before Shabbos is warm and real, but after the opening each shop is a card over a painting. One change: Zeidy's one-line reason for each errand on the card (\"Zeidy needs the longest ribbon for the challah cover\").",
+  "2 suspense": "The last 3 errands bring dusk and new music, but nothing on the street counts down. One change (as the builder's own list says): a clock over the street that moves toward Shabbos with each errand (never a timer on him).",
+  "3 movement": "The wagon is Eli's face in a circle on a lamp line; it rolls back on a miss, which is good. One change: the wagon picture (order 1) driving down the painted street.",
+  "4 graphics": "The paintings are lovely; ribbons, cubes and signs are plain code bars (stand-ins listed). One change: the ordered shop fronts and wagon, starting with the wagon.",
+  "7 something new": "Each shop is one kind of task, and the run of 8 repeats it. One change: one errand in each run that joins two shops (pay for the ribbon you measured).",
+  "8 progress": "The ring map shows the shops and stars; nothing on the street stays changed between runs. One change: each finished shop gets its awning and lamp lit on the map.",
+  "9 sound": "I could not hear sound in the headless browser; the coin and bell sounds are in the code."
+ },
+ "notes": [
+  "End card (every shop, 1366): the 'Super shopper!' streak badge sits on top of the title 'The wagon is home!' and covers the stars. Show the streak name under the stars, or let it fade before the end card.",
+  "Two gold buttons on a miss: 'Ring the bell', 'Pay' and 'Done' stay gold on the card while the miss bar's 'Got it' is gold too (c-clock, c-coins, c-meas). One gold per screen: grey the card's button while the miss bar is up.",
+  "End card line '8 on the Errands' is unclear to a K boy; say '8 errands done!'.",
+  "k-where: between with the apples above and below (apples [1,7]) is not taught; the lesson teaches between as two on one shelf (where.js: 'between: two red on one shelf'). Keep between on one shelf, or teach the up-and-down one first.",
+  "c-coins at 390: 'Zeidy wants a pear.' sits under the top bar, far from 'Pay 16¢.'; put what he buys in the pay line ('A pear costs 16¢. Pay 16¢.')."
+ ]
+}
