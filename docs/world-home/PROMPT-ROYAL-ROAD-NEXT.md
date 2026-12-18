@@ -25,6 +25,10 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
 
 **The one line to check everything against:** a royal, rich, "$1 billion company" palace, bright and fun for boys. He walks in by his own choice, chooses his door, and in My Learning sees his own work lit up and chooses what to do first. Calm, never silly, never plain, every word readable.
 
+## Do not change (HoS 2026-12-18)
+- **The floating icons stay exactly as they are** (HoS: "I really like the floating icons ... Don't mess with the icons. They're very nice."). That means the hall icons that float at the doors and the floating gold number coins. Do not redraw, replace, move or restyle them. A lane may only reuse them.
+- **The one gold Start stays on the Morning Door outside.**
+
 ## Where things are
 - **The Royal Road (2.0):**
   - Code: `v2/app/index.html` and `v2/app/royal/road.js` (`ring.js` draws the rooms).
@@ -150,6 +154,11 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
    - A small speaker button from the kit beside Sign out; the choice is remembered on that computer.
    - No sound with "reduce motion" unless he turns it on. Quiet enough for a classroom.
 3. Wire each sound with one-line hooks in the other lanes' files, after each lane has merged.
+
+## Lane 6 (only if there are six builders): look and fix
+- Play the whole morning as each made-up user (a boy in K–1, a boy in grades 2–8, a crew boy, staff, a parent) at Chromebook size (1366×768) and phone size, after each merge into `claude/royal-road`.
+- Write every problem in `docs/world-home/LOOK-LOG.md` with the lane that owns the file. Fix small problems yourself in a file no lane is working in; otherwise tell the owning lane in its HANDOFF block.
+- Keep one up-to-date preview page for the HoS (pictures, desktop and phone) and give its link in your HANDOFF.
 
 ## Every lane: finish and show
 - **Your own look page:** publish a private look page for your lane, before and after at both sizes, and write its link at the top of your lane's HANDOFF.
