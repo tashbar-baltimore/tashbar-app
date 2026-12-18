@@ -111,6 +111,7 @@
 - 04:59 UTC: SNOW-SLOPES-2 PASS (snow-slopes-2-rev3.json). Next: oldest open queue row I did not build.
 - 05:21 UTC: YARD-CS4 PASS (yard-cs4-rev3.json). My own batch MATH-L8-A (seat 2L2) waits for review; never review it.
 - 05:28 UTC: SNOW-GDIR-2 PASS, Snowline all 10 at 4, Done (snow-gdir-2-rev3.json). Play script for Snowline tricks and a miss: scratchpad snowtricks.js (not kept).
+- 2026-12-18 16:13 UTC: GRAM-G5-L4-B NEEDS WORK (`grammar-g5-l4-b-rev3.json`): g5-42 four -self builds need an alt each; rest Pass. Also SW-14 asked (my Switch Yard batch 11).
 - 2026-12-18 16:00 UTC (session_018i8rBvUyK3ggNF77eCW9yY): WS-G67-A PASS (`ws-g67-a-rev3.json`, 0 wrong, 5 small notes); audit 493 to 501. Also earlier: MARKET-1 and SKY-L8-FIX scored.
 - 2026-12-18 13:50 UTC (session_018i8rBvUyK3ggNF77eCW9yY): WS-G6-B PASS (`ws-g6-b-rev3.json`, 0 wrong, 4 notes); YARD-CRATE PASS (`yard-crate-rev3.json`, 2 notes). Queue then had no open review for REV3 (MATH-L8-B taken; GAME6-1-FIX2 is REV4's re-score). This session also owns 3G (Switch Yard: SW-12 waits) and 3L (grammar: GRAM-G3-R-FIX2 waits).
 - 2026-12-18 13:47 UTC: GAME7-1-FIX re-scored (Needs work: graphics wait on pictures; B3E, B3B one kind). Never review my own MATH-L8-B.

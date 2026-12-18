@@ -1,0 +1,121 @@
+{
+ "batch": "GRAM-G5-L4-B",
+ "reviewer": "REV3 (session_018i8rBvUyK3ggNF77eCW9yY, built none of g5-40..44)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read every pick, sort, tap, build, Who's right?, big step and mixed review item of grammar g5-40..44 against its rule (two-right test on each choice and each built order, using the alt lists). Owner picks (g5-42) each say how many own it: one right each. Homophone blanks (g5-43): one right each. G2ONLY g5-40..44: 10 ok, 0 fails (1366 and 390 with misses).",
+ "lessons": {
+  "grammar/g5-40": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "So 'What kind of short form': Y. Feldman sits in 'Before a name'; an initial is part of the name, but it does come before Feldman, so it holds."
+   ]
+  },
+  "grammar/g5-41": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "grammar/g5-42": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "Build 'We fixed it ourselves.' (practice), 'They found it themselves.' (practice), 'We made the board ourselves.' (big step) and 'They solved it themselves.' (check): the tiles also build a right sentence with the -self word after the doer: 'We ourselves fixed it.', 'They themselves found it.', 'We ourselves made the board.', 'They themselves solved it.' The page marks these wrong. Fix: add each to the alt list (as g5-41 does for 'Ours is the map.')."
+   ],
+   "notes": [
+    "Every other owner and -self item has one right answer."
+   ]
+  },
+  "grammar/g5-43": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "grammar/g5-44": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Who's right? '___ at the door.' decoy There gives 'There at the door.': a fragment, so not two-right."
+   ]
+  }
+ },
+ "result": "Needs work: g5-42 has 4 builds with a second right order (the -self word right after the doer); add 4 alts. g5-40, 41, 43, 44 Pass, 0 wrong.",
+ "must_fix": [
+  "g5-42: alt for 'We fixed it ourselves.', 'They found it themselves.', 'We made the board ourselves.', 'They solved it themselves.' (We ourselves fixed it. / They themselves found it. / We ourselves made the board. / They themselves solved it.)."
+ ]
+}
