@@ -224,20 +224,20 @@ WSU({
 "show": "<p class=\"spsent\">I feel ___ now.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
-"say": "beter"
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "better"
 },
 {
 "name": "Avi",
 "pic": "/pics/ws-pose-avi-think.webp",
-"say": "better"
+"say": "beter"
 }
 ],
 "c": "bettur",
-"right": 1,
+"right": 0,
 "why": "Short e: close it with t. Then ter: bet · ter.",
-"pay": "Avi wrote tt and er!",
+"pay": "Chaim wrote tt and er!",
 "hint": "Is the e short?"
 },
 "we3": {

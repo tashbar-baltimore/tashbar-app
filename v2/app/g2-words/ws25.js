@@ -230,18 +230,18 @@ WSU({
 "show": "<p class=\"spsent\">Take a deep ___.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
-"say": "breth"
-},
-{
 "name": "Avi",
 "pic": "/pics/ws-pose-avi-think.webp",
 "say": "breath"
+},
+{
+"name": "Dovid",
+"pic": "/pics/ws-pose-dovid-think.webp",
+"say": "breth"
 }
 ],
 "c": "brath",
-"right": 1,
+"right": 0,
 "why": "Breath has <b>ea</b> for short e: br · ea · th.",
 "pay": "Avi wrote ea!",
 "hint": "It looks like bread."

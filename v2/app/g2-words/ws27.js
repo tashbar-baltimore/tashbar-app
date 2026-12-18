@@ -211,20 +211,20 @@ WSU({
 "show": "<p class=\"spsent\">Ride your bike on the ___.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
+"name": "Avi",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "sidwalk"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
 "say": "sidewalk"
 }
 ],
 "c": "sydewalk",
 "right": 1,
 "why": "Side keeps its silent e: side · walk.",
-"pay": "Avi kept the e!",
+"pay": "Chaim kept the e!",
 "hint": "Find the silent e part."
 },
 "we3": {

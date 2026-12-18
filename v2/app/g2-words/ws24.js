@@ -243,20 +243,20 @@ WSU({
 "show": "<p class=\"spsent\">Write on the board with ___.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
+"name": "Avi",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "chawk"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
 "say": "chalk"
 }
 ],
 "c": "chok",
 "right": 1,
 "why": "Chalk has <b>al</b>, and the l is silent. Walk and talk have it too.",
-"pay": "Avi wrote al!",
+"pay": "Chaim wrote al!",
 "hint": "Think of walk."
 },
 "we3": {

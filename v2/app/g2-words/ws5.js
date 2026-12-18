@@ -230,18 +230,18 @@ WSU({
 {
 "name": "Dovid",
 "pic": "/pics/ws-pose-dovid-think.webp",
-"say": "pik"
+"say": "pick"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
-"say": "pick"
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "pik"
 }
 ],
 "c": "pikc",
-"right": 1,
+"right": 0,
 "why": "Short i, then /k/ at the end: write <b>ck</b>. <b>pick</b>.",
-"pay": "Avi used the ck rule!",
+"pay": "Dovid used the ck rule!",
 "hint": "Short vowel, then /k/ at the end."
 },
 "we3": {

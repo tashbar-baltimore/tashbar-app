@@ -223,18 +223,18 @@ WSU({
 {
 "name": "Dovid",
 "pic": "/pics/ws-pose-dovid-think.webp",
-"say": "displai"
+"say": "display"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
-"say": "display"
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "displai"
 }
 ],
 "c": "dysplay",
-"right": 1,
+"right": 0,
 "why": "Long a at the end: ay. dis · play.",
-"pay": "Avi wrote ay!",
+"pay": "Dovid wrote ay!",
 "hint": "Where is the long a?"
 },
 "we3": {

@@ -224,20 +224,20 @@ WSU({
 "show": "<p class=\"spsent\">A dog has a wet ___.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
-"say": "nos"
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "nose"
 },
 {
 "name": "Avi",
 "pic": "/pics/ws-pose-avi-think.webp",
-"say": "nose"
+"say": "nos"
 }
 ],
 "c": "noze",
-"right": 1,
+"right": 0,
 "why": "Long o: add a silent <b>e</b>. <b>nose</b>.",
-"pay": "Avi added the silent e!",
+"pay": "Chaim added the silent e!",
 "hint": "Long o needs a silent e."
 },
 "we3": {

@@ -224,20 +224,20 @@ WSU({
 "show": "<p class=\"spsent\">Cows give us ___ to drink.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
+"name": "Avi",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "mlk"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
 "say": "milk"
 }
 ],
 "c": "mik",
 "right": 1,
 "why": "Say it slowly: m · <b>i</b> · l · k. Every word needs a vowel. <b>milk</b>.",
-"pay": "Avi kept the vowel!",
+"pay": "Chaim kept the vowel!",
 "hint": "Every word needs a vowel."
 },
 "we3": {

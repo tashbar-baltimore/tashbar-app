@@ -226,20 +226,20 @@ WSU({
 "show": "<p class=\"spsent\">The bear is big and ___.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
-"say": "broun"
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "brown"
 },
 {
 "name": "Avi",
 "pic": "/pics/ws-pose-avi-think.webp",
-"say": "brown"
+"say": "broun"
 }
 ],
 "c": "bron",
-"right": 1,
+"right": 0,
 "why": "Before n, /ow/ is often <b>ow</b>: br · ow · n.",
-"pay": "Avi wrote ow!",
+"pay": "Chaim wrote ow!",
 "hint": "It ends with n. Think of crown."
 },
 "we3": {

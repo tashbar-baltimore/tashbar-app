@@ -222,20 +222,20 @@ WSU({
 "show": "<p class=\"spsent\">Horses eat ___.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
 "say": "hai"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
+"name": "Dovid",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "hay"
 }
 ],
 "c": "hae",
 "right": 1,
 "why": "Long a at the end is most often <b>ay</b>. <b>hay</b>.",
-"pay": "Avi used ay at the end!",
+"pay": "Dovid used ay at the end!",
 "hint": "Long a at the end: most often ay."
 },
 "we3": {

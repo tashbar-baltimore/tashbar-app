@@ -229,18 +229,18 @@ WSU({
 {
 "name": "Dovid",
 "pic": "/pics/ws-pose-dovid-think.webp",
-"say": "use"
+"say": "us"
 },
 {
 "name": "Avi",
 "pic": "/pics/ws-pose-avi-think.webp",
-"say": "us"
+"say": "use"
 }
 ],
 "c": "uze",
-"right": 0,
+"right": 1,
 "why": "Long u: add a silent <b>e</b>. <b>use</b>.",
-"pay": "Dovid added the silent e!",
+"pay": "Avi added the silent e!",
 "hint": "Long u needs a silent e."
 },
 "we3": {

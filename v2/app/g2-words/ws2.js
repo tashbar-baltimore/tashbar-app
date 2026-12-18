@@ -229,8 +229,8 @@ WSU({
 "say": "tell"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
 "say": "tel"
 }
 ],

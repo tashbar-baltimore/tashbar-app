@@ -215,18 +215,18 @@ WSU({
 {
 "name": "Dovid",
 "pic": "/pics/ws-pose-dovid-think.webp",
-"say": "leter"
+"say": "letter"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
-"say": "letter"
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "leter"
 }
 ],
 "c": "lettr",
-"right": 1,
+"right": 0,
 "why": "Short e: close it with t. let · ter.",
-"pay": "Avi wrote tt!",
+"pay": "Dovid wrote tt!",
 "hint": "Is the first e short?"
 },
 "we3": {

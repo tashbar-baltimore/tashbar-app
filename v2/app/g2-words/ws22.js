@@ -227,18 +227,18 @@ WSU({
 "show": "<p class=\"spsent\">We sang with ___.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
-"say": "joi"
-},
-{
 "name": "Avi",
 "pic": "/pics/ws-pose-avi-think.webp",
 "say": "joy"
+},
+{
+"name": "Dovid",
+"pic": "/pics/ws-pose-dovid-think.webp",
+"say": "joi"
 }
 ],
 "c": "jooy",
-"right": 1,
+"right": 0,
 "why": "At the end, /oi/ is <b>oy</b>: j · oy.",
 "pay": "Avi wrote oy!",
 "hint": "The sound is at the end."

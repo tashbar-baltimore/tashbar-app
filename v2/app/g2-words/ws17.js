@@ -251,18 +251,18 @@ WSU({
 {
 "name": "Dovid",
 "pic": "/pics/ws-pose-dovid-think.webp",
-"say": "hurd"
+"say": "herd"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
-"say": "herd"
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
+"say": "hurd"
 }
 ],
 "c": "hird",
-"right": 1,
+"right": 0,
 "why": "Herd has <b>er</b>, like her: h · er · d.",
-"pay": "Avi wrote er!",
+"pay": "Dovid wrote er!",
 "hint": "It has the er of her."
 },
 "we3": {

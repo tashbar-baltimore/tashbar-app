@@ -220,20 +220,20 @@ WSU({
 "show": "<p class=\"spsent\">A plum is a ___.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
 "say": "froot"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
+"name": "Dovid",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "fruit"
 }
 ],
 "c": "frute",
 "right": 1,
 "why": "Fruit has <b>ui</b>: fr · ui · t.",
-"pay": "Avi wrote ui!",
+"pay": "Dovid wrote ui!",
 "hint": "It has u and i."
 },
 "we3": {

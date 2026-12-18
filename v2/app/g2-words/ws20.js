@@ -242,20 +242,20 @@ WSU({
 "show": "<p class=\"spsent\">Put the box ___, not here.</p>",
 "opts": [
 {
-"name": "Dovid",
-"pic": "/pics/ws-pose-dovid-think.webp",
+"name": "Chaim",
+"pic": "/pics/ws-pose-chaim-think.webp",
 "say": "thair"
 },
 {
-"name": "Avi",
-"pic": "/pics/ws-pose-avi-think.webp",
+"name": "Dovid",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "there"
 }
 ],
 "c": "thare",
 "right": 1,
 "why": "<b>There</b> ends with <b>ere</b>, like where. Look: there has here in it!",
-"pay": "Avi wrote ere!",
+"pay": "Dovid wrote ere!",
 "hint": "There and here go together."
 },
 "we3": {
