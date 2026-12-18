@@ -138,6 +138,7 @@ export function createRoom(THREE, canvas, opts){
 
   /* ---- his lights: one per skill of the land, round the walls (stars: in the sky through the window) ---- */
   const lit = (opts.lights||[]).slice(), N = lit.length, L = [];
+  const tallR = () => innerWidth < innerHeight;
   const spots = (() => { const out = [];
     if(K.light==='star'){ for(let i=0;i<N;i++){ const a=(i+.5)/N; out.push({p:[(a-.5)*2*WW*1.05, WC+.25+Math.sin(i*2.1)*.55+(i%2)*.35, BZ-.6], sky:true}); } return out; }
     // first on the back wall, in a column each side of the window (seen on every screen), from low to high, left and right in turn;
@@ -170,7 +171,8 @@ export function createRoom(THREE, canvas, opts){
   function setOn(l, v, k){ l.on = v; const a = v ? 1 : 0;   // k: 0..1 of the way lit
     if(l.body){ if(l.kind==='banner') l.body.scale.y = .15 + .85*k; else if(l.kind==='sefer'){ l.body.visible = k>0; l.body.scale.y = Math.max(.05,k); l.body.material.color.copy(l.offC).lerp(l.onC, k*.4); }
       else l.body.material.color.copy(l.offC).lerp(l.onC, k); }
-    l.halo.material.opacity = (l.kind==='banner'||l.kind==='sefer' ? .35 : .9) * k + (l.kind==='sefer' ? 0 : .07);   // even unlit, a faint glint: a light waiting for him if(l.dot){ l.dot.material.opacity = .12 + .88*k; l.dot.scale.setScalar(.12 + .1*k); }
+    l.halo.material.opacity = (l.kind==='banner'||l.kind==='sefer' ? .35 : .9) * k + (l.kind==='sefer' ? 0 : l.kind==='star' && tallR() ? .25 : .07);   // even unlit, a faint glint: a light waiting for him
+    if(l.dot){ l.dot.material.opacity = (tallR() ? .75 : .12) + (tallR() ? .25 : .88)*k; l.dot.scale.setScalar((tallR() ? .2 : .12) + .1*k); }   // LESSON-POLISH: this line sat inside the comment above, so a star's dot never lit; on a phone an unlit star shows a little more
     void a; }
   L.forEach((l, i) => { setOn(l, !!lit[i], lit[i] ? 1 : 0); });
   const warm = () => L.length ? L.filter(l=>l.on).length / L.length : 0;
@@ -180,8 +182,18 @@ export function createRoom(THREE, canvas, opts){
   /* ---- the camera: a 7-year-old's eyes, straight on, still; only a slow breath and a little look toward the pointer ---- */
   const EYE=1.18; let CZ=3.7, aimY=2.2;   // on a phone (tall screen) he stands further back, so the walls and his lights show beside the stand
   const ptr={x:0,y:0,tx:0,ty:0}; const move=e=>{ ptr.tx=(e.clientX/innerWidth-.5)*2; ptr.ty=(e.clientY/innerHeight-.5)*2; }; addEventListener('pointermove', move);
-  function size(){ const w=innerWidth, h=innerHeight; R3.setSize(w,h,false); cam.aspect=w/h; CZ = cam.aspect<1 ? 6.2 : 3.7; aimY = cam.aspect<1 ? 1.2 : 2.2;   /* a phone looks a little lower: the stand sits higher, room for the guide and the grown-up's strip below */ cam.fov = cam.aspect<1 ? 70 : Math.min(62, Math.max(46, 2*Math.atan(Math.tan(30*Math.PI/180)/cam.aspect*1.6)*180/Math.PI)); cam.updateProjectionMatrix(); }
-  size(); addEventListener('resize', size);
+  function size(){ const w=innerWidth, h=innerHeight; R3.setSize(w,h,false); cam.aspect=w/h; CZ = cam.aspect<1 ? 6.2 : 3.7; aimY = cam.aspect<1 ? (L.length ? 1.55 : 1.2) : 2.2;   /* a phone looks a little lower: the stand sits higher, room for the guide and the grown-up's strip below */ cam.fov = cam.aspect<1 ? 70 : Math.min(62, Math.max(46, 2*Math.atan(Math.tan(30*Math.PI/180)/cam.aspect*1.6)*180/Math.PI)); cam.updateProjectionMatrix(); }
+  /* LESSON-POLISH: on a phone the card fills the middle of the screen, so his lights hang in a band across the top of the back wall,
+     under the door and chest and above the card (rows of up to 7, placed from the screen, the camera at rest), so he sees them
+     while he reads and sees one light up the moment it happens */
+  const rest = new THREE.PerspectiveCamera(), ray = new THREE.Vector3(), LB = {top: 132, row: 50};
+  function band(){ if(!(cam.aspect < 1) || !L.length) return; rest.copy(cam); rest.position.set(0, EYE, CZ); rest.lookAt(0, aimY, BZ); rest.updateMatrixWorld(); rest.updateProjectionMatrix();
+    const W = innerWidth, Hh = innerHeight, n = L.length, R = Math.ceil(n / 7), per = Math.ceil(n / R), z = BZ + .25;
+    L.forEach((l, i) => { const r = Math.floor(i / per), k = i % per, m = Math.min(per, n - r*per), x = W/2 + (k - (m-1)/2) * Math.min(52, (W-40)/per), y = LB.top + r*LB.row;
+      ray.set(x/W*2-1, -(y/Hh*2-1), .5).unproject(rest).sub(rest.position).normalize(); let t = (z - rest.position.z) / ray.z;
+      if(rest.position.y + ray.y*t > H - .55) t = (H - .55 - rest.position.y) / ray.y;   // the back wall's top is above the ceiling there: hang it from the ceiling, nearer
+      l.g.position.copy(rest.position).addScaledVector(ray, t); l.g.rotation.y = 0; l.g.scale.setScalar(l.kind==='star' ? 1.1 : .55 * t / 10 + .25); }); }
+  size(); band(); addEventListener('resize', () => { size(); band(); });
   const look = new THREE.Vector3(), v = new THREE.Vector3();
   let on=true, raf=0, last=performance.now(), t0=last;
   function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); const dt=Math.min(.05,(t-last)/1000); last=t; kit.pace(dt, size);
