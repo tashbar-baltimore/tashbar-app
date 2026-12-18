@@ -3342,7 +3342,7 @@
       "lesson": "/grammar/g2-13.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.01",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G213 Commas in a list and a date"
      },
      {
       "skill": "Action verbs",
@@ -3475,14 +3475,14 @@
       "lesson": "/grammar/g2-32.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.02",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G232 Talking marks for what he says"
      },
      {
       "skill": "Titles of books",
       "lesson": "/grammar/g2-33.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.03",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G233 Capitals in book titles"
      }
     ],
     "3": [
@@ -3505,7 +3505,7 @@
       "lesson": "/grammar/g3-3.html",
       "source": "her Grade 3 grammar book, lesson 3",
       "code": "MECH.L03.01",
-      "game": "The Case Files (Level 3 level to come: capitals and end marks)"
+      "game": "The Case Files, level G303 Capitals and end marks"
      },
      {
       "skill": "Commands",
@@ -3526,7 +3526,7 @@
       "lesson": "/grammar/g3-6.html",
       "source": "her Grade 3 grammar book, lesson 7-8 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.02",
-      "game": "The Case Files (Level 3 line to come: commands and exclamations)"
+      "game": "The Case Files, level G306 Commands and exclamations: . or !"
      },
      {
       "skill": "Subjects",
@@ -3582,7 +3582,7 @@
       "lesson": "/grammar/g3-14.html",
       "source": "her Grade 3 grammar book, lesson 17-18 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.03",
-      "game": "The Case Files (Level 3 level to come: commas in compound sentences)"
+      "game": "The Case Files, level G314 A comma before and, but, or"
      },
      {
       "skill": "Nouns",
@@ -3603,7 +3603,7 @@
       "lesson": "/grammar/g3-17.html",
       "source": "her Grade 3 grammar book, lesson 21",
       "code": "MECH.L03.04",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G317 Capitals on names"
      },
      {
       "skill": "Singular and plural nouns",
@@ -3624,7 +3624,7 @@
       "lesson": "/grammar/g3-20.html",
       "source": "her Grade 3 grammar book, lesson 24",
       "code": "MECH.L03.05",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G320 The right end mark for each kind"
      },
      {
       "skill": "Irregular plurals and collective nouns",
@@ -3652,7 +3652,7 @@
       "lesson": "/grammar/g3-24.html",
       "source": "her Grade 3 grammar book, lesson 29",
       "code": "MECH.L03.06",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G324 Commas: city and state, letters"
      },
      {
       "skill": "Combining sentences",
@@ -3680,7 +3680,7 @@
       "lesson": "/grammar/g3-28.html",
       "source": "her Grade 3 grammar book, lesson 33-34 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.07",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G328 Whose is it? The apostrophe"
      },
      {
       "skill": "Verbs",
@@ -3701,7 +3701,7 @@
       "lesson": "/grammar/g3-31.html",
       "source": "her Grade 3 grammar book, lesson 37",
       "code": "MECH.L03.08",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G331 Talking marks and times"
      },
      {
       "skill": "Present-tense verbs",
@@ -3729,7 +3729,7 @@
       "lesson": "/grammar/g3-35.html",
       "source": "her Grade 3 grammar book, lesson 42",
       "code": "MECH.L03.09",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G335 Short forms: Mr., St., Jan."
      },
      {
       "skill": "Future-tense verbs",
@@ -3750,7 +3750,7 @@
       "lesson": "/grammar/g3-38.html",
       "source": "her Grade 3 grammar book, lesson 45",
       "code": "MECH.L03.10",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G338 Book titles: the last word too"
      },
      {
       "skill": "Combining sentences with verbs",
@@ -3925,7 +3925,7 @@
       "lesson": "/grammar/g3-63.html",
       "source": "her Grade 3 grammar book, lesson 82-83 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.15",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G363 Commas: lists of actions and dates"
      },
      {
       "skill": "Adjectives that compare",
