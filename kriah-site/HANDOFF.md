@@ -77,9 +77,13 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
   picture with untaught Hebrew fails. A NEW PICTURE: look at it, add its row. `tools/site-art.js` exports `used` (ROOMS-ART's file).
 - Waits on: order `orders/KRIAH-NEK-2.md` written, NOT sent (no image-account address here): FOR ROOMS-ART to send. Nothing else left.
 
-### WEEK (open)
-- Next: `tests/play-week.js`: three made-up boys x 7 days at 390 (warm-ups, lessons, a repair, a land gate, a missed day, welcome
-  back, the grown-up's card); the 4x CPU-throttled Chromebook test at 1366x768 (room open under 3 s). Findings "FOR <SEAT>: W<n>".
+### WEEK (session_01AAtYynoJjwKceXgeYE3qjp, 2026-12-18)
+- Done: `tests/play-week.js` (3 boys x 7 days at 390, clock set per day, saved on the device; story to OUT/week.md); Moshe's week green.
+  Fixed W1 (a "just starting" boy's grown-up page offered only "Start the checkup"; now his day and map once he passed a lesson) and
+  W2 (SOLID lost the same day: jewel said "for good", card said 0 solid; now the run since the last slip, 3+ on 2+ days; a day's 4th
+  right read is not kept; solid skills back once a week in the warm-up, 2 places kept). `tests/play-chromebook.js` (4x CPU) first cut.
+- Next: Dovid (placed at Pasach, reaches the Tower door gate) and Yosef (Beis/Veis mixer, a repair) findings; run play-chromebook.
+- Checks: `node kriah-site/tests/play-week.js` (BOYS=Dovid DAYS=7 SIZE=1366 OUT=...); `node kriah-site/tests/play-chromebook.js`.
 
 ### STRUCTURE (open after CLEANUP)
 - Next: split app.js (128 KB) by screen with no change in behaviour (sign-up and gate, grown-up pages, palace and Treasury);
@@ -89,6 +93,8 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - Done: the one record, placement, daily order, gates, repair, one ladder, the Chumash Hall (67 lessons, 10 lands).
 - Next: help PLACE. Open: ONE-LADDER rows for (a) library shelf by brain.js steps, (b) live chumash steps cword/pasuk, (c) tracing,
   (d) "Read a page" (check they exist; add if not). A dotted letter with a said Sheva (דִּבְּרוּ) needs the sheva2 line widened first.
+- FOR SPINE (WEEK W2, done by WEEK, please read): system.js state() SOLID = run since last slip; push() skips a day's 4th right read;
+  warmup() keeps 2 places for solid skills unread 7 days (TUNE.solidBack, solidMax). Spine, sim sweep, play-system pass.
 
 ### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
 - Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1
