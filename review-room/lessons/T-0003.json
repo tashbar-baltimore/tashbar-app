@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. He reads chapters 1 to 3 of a real library chapter book as a detective. Most questions are pick-and-prove: he picks the answer (said in other words than the book), then taps the sentence in the book that prove it. A few are plain tap questions. The last case is a new text he has never seen, with no hints, and its picture shows only after he answers.",
  "meta": {
   "jobId": "T-0003",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 3 reading, path position 228, after READ.COMP.L04.01 Five Questions; first of the four Clock Tower lessons (ch. 1-3). Next: READ.LIT.L04.04 (ch. 4-6).",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-18",
   "from1": {
    "lessonId": "READ.COMP.L04.02",
    "title": "Prove It: Clock Tower",
@@ -549,8 +549,8 @@
      "q": "Is Naftali's idea proved?",
      "choices": [
       "No. It is only his guess.",
-      "Yes. It rained last week.",
-      "Yes. The kite is stuck in the tree."
+      "No. Chaim saw the kite fall.",
+      "Yes. It rained last week."
      ],
      "answer": "No. It is only his guess.",
      "proof": [
@@ -568,8 +568,8 @@
       "q": "Is Gavriel's idea proved?",
       "choices": [
        "No. It is only his guess.",
-       "Yes. The ball is on the roof.",
-       "Yes. It was a windy day."
+       "No. Gavriel saw it fly up.",
+       "Yes. The ball is on the roof."
       ],
       "answer": "No. It is only his guess.",
       "proof": [
@@ -679,11 +679,11 @@
    {
     "q": "Is Naftali's idea proved?",
     "choices": [
-     "Yes. He tested the yeast and it bubbled.",
-     "No. The dough still did not rise.",
+     "Yes. He tested it, and it bubbled.",
+     "Yes. A cold wind blew across the table.",
      "No. He only guessed it was fine."
     ],
-    "answer": "Yes. He tested the yeast and it bubbled.",
+    "answer": "Yes. He tested it, and it bubbled.",
     "proof": [
      "It bubbled up right away."
     ],
@@ -847,7 +847,12 @@
    "Check Q1: Dovid says \"I bet a rabbit took them\", so he must reason, not spot \"maybe\".",
    "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
    "15 Dec 2026: fresh-review must-fixes applied: gears and push questions need two proofs, feather and chaim choices come from the page, last case and tomorrow Q1/Q2 rebuilt (tomorrow Q1 is now a proved idea).",
-   "15 Dec 2026 (2nd review): watch me rebuilt so it matches the story; scene 8/9 wrong choices from the page; shouldFix choices cleaned."
+   "15 Dec 2026 (2nd review): watch me rebuilt so it matches the story; scene 8/9 wrong choices from the page; shouldFix choices cleaned.",
+   "18 Dec 2026: odd-shape fix (MISTAKES 111): 3 'Proved?' questions rewritten so the right Yes/No is one of two."
+  ],
+  "changedQs": [
+   "Is Naftali's idea proved?",
+   "Is Gavriel's idea proved?"
   ]
  }
 }
