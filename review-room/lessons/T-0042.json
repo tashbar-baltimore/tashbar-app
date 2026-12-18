@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 7 step (RI.7.9). He compares two authors who write about the same topic, the blue crab of the Chesapeake Bay: the article 'The Blue Crab' (C68.BAY.02) and 'A Waterman's Year' (C68.BAY.04). He finds what they share, what each puts in front, what each one's strong words show, how each shapes the same fact (limits on the catch), and what each leaves you with at the end. Then oysters with help, and a lighthouse alone.",
  "meta": {
   "jobId": "T-0042",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -207,8 +207,7 @@
      ],
      "answer": "As a secret forest helper",
      "proof": [
-      "Few know it plants thousands of trees.",
-      "It buries nuts and forgets many of them."
+      "Few know it plants thousands of trees."
      ],
      "hint": "The pest is how most people see it. What does the writer turn to?"
     }
@@ -247,8 +246,8 @@
      "q": "What does this writer follow?",
      "choices": [
       "His own long day of work",
-      "How cows make milk",
-      "Why hay is heavy"
+      "The cows, which never take a day off",
+      "The hay he must haul by noon"
      ],
      "answer": "His own long day of work",
      "proof": [
@@ -297,7 +296,7 @@
      "choices": [
       "One gives plain facts; one shows joy.",
       "Both are excited about the snow.",
-      "Both only give the facts."
+      "One warns of danger; one shows joy."
      ],
      "answer": "One gives plain facts; one shows joy.",
      "proof": [
@@ -333,10 +332,7 @@
       "The count helps Maryland and Virginia decide how many crabs watermen may take, especially how many females, so enough remain to lay eggs."
      ],
      [
-      "Maryland sets limits on how many crabs and oysters may be taken and requires each waterman to hold a license.",
-      "The work has changed a great deal.",
-      "Radios, depth finders and GPS now help watermen find their way.",
-      "Wooden sailboats gave way to diesel engines."
+      "Maryland sets limits on how many crabs and oysters may be taken and requires each waterman to hold a license."
      ]
     ],
     "proofAll": true,
@@ -353,7 +349,7 @@
      "choices": [
       "One gives the reason; one shows it as a bother.",
       "Both say the limit keeps the lake full.",
-      "One tells about fish; one tells about the weather."
+      "One shows it as a bother; one says it keeps the lake full."
      ],
      "answer": "One gives the reason; one shows it as a bother.",
      "proof": [
@@ -373,8 +369,8 @@
   {
    "type": "page",
    "title": "How each one ends",
-   "pic": "baltimore-skyline",
-   "alt": "Tall city buildings lit up in the evening, reflected in harbor water.",
+   "pic": "t2c-bay-pier-calm-morning",
+   "alt": "A long wooden pier reaching into a calm bay in the early morning.",
    "text": "How the crab article ends:\n\n“There is even something to learn from the crab's molting. To grow, it must leave behind a shell that has become too small. Growing is not always comfortable, but the crab does it again and again. In its own quiet way, the blue crab is a reminder that every creature in the bay has its place and its purpose.”\n\nHow the waterman piece ends:\n\n“Yet on any summer morning, before the sun is up, engines still rumble to life in harbors around the bay. A waterman might say, 'The water's in my blood. I can't imagine doing anything else.'”",
    "ask": {
     "q": "What does each author leave you with at the end?",
@@ -388,8 +384,7 @@
      [
       "In its own quiet way, the blue crab is a reminder that every creature in the bay has its place and its purpose.",
       "Growing is not always comfortable, but the crab does it again and again.",
-      "There is even something to learn from the crab's molting.",
-      "To grow, it must leave behind a shell that has become too small."
+      "There is even something to learn from the crab's molting."
      ],
      [
       "I can't imagine doing anything else.",
@@ -409,8 +404,8 @@
      "q": "What does each writer leave you with?",
      "choices": [
       "The money raised; one runner's will to finish",
-      "A list of winners; a runner who gave up",
-      "The hospital's name; the runner's shoes"
+      "One runner's will to finish; the money raised",
+      "The money raised; a runner who quit at mile 25"
      ],
      "answer": "The money raised; one runner's will to finish",
      "proof": [
@@ -543,13 +538,16 @@
      ],
      "answer": "He makes it sound dull, then shows its big job.",
      "proof": [
-      "Yet this quiet creature does one of the most important jobs in the Chesapeake.",
-      "An oyster does not look like much.",
-      "It is a lumpy gray shell that sits on the bottom of the bay and never moves.",
-      "It cleans the water."
+      [
+       "An oyster does not look like much.",
+       "It is a lumpy gray shell that sits on the bottom of the bay and never moves."
+      ],
+      [
+       "Yet this quiet creature does one of the most important jobs in the Chesapeake."
+      ]
      ],
      "pickHint": "Watch for the turn. Which word flips the picture?",
-     "hint": "Find the sentence that starts with a turn word.",
+     "hint": "Find how he first describes it. Then find the word where the picture turns.",
      "showWhy": "First a lumpy gray shell that never moves. Then “Yet”: one of the most important jobs in the bay. The turn makes you care.",
      "slot": "shape",
      "label": "Shaped by:",
@@ -565,12 +563,18 @@
       ],
       "answer": "First it seems dull; then he shows its big job.",
       "proof": [
-       "Yet this small creature keeps whole farms alive.",
-       "An earthworm is not much to look at.",
-       "It is a thin, pink tube with no eyes and no legs."
+       [
+        "An earthworm is not much to look at.",
+        "It is a thin, pink tube with no eyes and no legs."
+       ],
+       [
+        "Yet this small creature keeps whole farms alive."
+       ]
       ],
-      "hint": "The gardener is Text B. In Text A, look for the word where the picture flips."
-     }
+      "hint": "The gardener is Text B. In Text A, find how he first describes it, then the word where the picture flips.",
+      "proofAll": true
+     },
+     "proofAll": true
     },
     {
      "q": "Which detail did Text A's author choose to amaze you?",
@@ -622,7 +626,7 @@
      "q": "What does each author follow?",
      "choices": [
       "The building's story; one man's days in it",
-      "The paint on the cottage; the color of the water",
+      "Why no keeper lives there now; one bad storm",
       "How the light works; how to polish glass"
      ],
      "answer": "The building's story; one man's days in it",
@@ -671,8 +675,7 @@
      "answer": "It was a small home on legs in the bay.",
      "proof": [
       [
-       "It is a six-sided wooden cottage on iron legs.",
-       "Thomas Point Shoal Light stands in the bay near Annapolis."
+       "It is a six-sided wooden cottage on iron legs."
       ],
       [
        "In a storm, the whole cottage shook, and ice piled against the legs.",
@@ -761,27 +764,123 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 4,
+  "g5_noConfusion": 3,
   "g6_flow": 5,
-  "g7_realTeaching": 5,
-  "g8_fairContent": 3,
-  "g9_graphics": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (re-check)",
-  "scoredVersion": 1,
-  "date": "2026-12-14",
-  "firstScoring": {
-   "scoredBy": "fresh reviewer",
-   "scores": "4,4,3,3,3,4,4,1,3,4,4,3",
-   "why": "Two proof lists held a line that did not prove the answer (Fort McHenry: 'shells screamed'; lighthouse: 'polished the lens'), the limits quote was spliced, the ending page cut the article's real last line, and several wrong choices were about things the text never says."
-  },
-  "notes": {
-   "g8_fairContent": "Re-check: every key right and every proof line proves its answer. One wrong choice (oyster: 'compares it to a bathtub') could be defended and some quotes were not word for word; both fixed after the re-check."
-  },
-  "wrongAnswers": [],
-  "mustFix": [],
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-18",
+  "wrongAnswers": [
+   "Scene 7 twin: 'Both tell about the five-fish limit. How does each writer shape it?' The wrong choice 'One shows it as a bother; one says it keeps the lake full.' is also true ('one ... one' names no order).",
+   "Scene 8 twin: 'What does each writer leave you with?' The wrong choice 'One runner's will to finish; the money raised' is the right pair in the other order; the question names no order, so it is also right.",
+   "Scene 12 ask 1 twin: 'What does each author put in front?' The wrong choice 'The farmer's hard day; how bees make honey' is the right pair swapped; nothing on screen says the first half is Text A."
+  ],
+  "proofCheck": [
+   {
+    "q": "Which claim has nothing behind it?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does this author want you to see the blue crab?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does this writer want you to see the squirrel?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does this author follow?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does this writer follow?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the strong words show about each author?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the words show about each writer?",
+    "ok": "yes"
+   },
+   {
+    "q": "Both tell about limits on the catch. How does each author shape that fact?",
+    "ok": "yes"
+   },
+   {
+    "q": "Both tell about the five-fish limit. How does each writer shape it?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each author leave you with at the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each writer leave you with?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each author put in front?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each author put in front?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Text A's author make a plain shell seem important?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Text A's author make a plain worm seem important?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which detail did Text A's author choose to amaze you?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which detail did Text A's author choose to amaze you?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each author follow?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line shows the second writer's love for the place?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do both writers give?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each author follow?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which words show the second writer's feeling?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scenes 7, 8 and 12 (the three twins above): a swapped pair is not a reading mistake and is also right. Name each text inside every choice, e.g. scene 7 twin: 'The sign gives the reason; the diary shows it as a bother.' (right) / 'The sign shows it as a bother; the diary gives the reason.' / 'Both say the limit keeps the lake full.'; scene 8 twin: 'The news story: the money raised; the diary: one runner's will to finish' and a wrong pair with a wrong fact ('The news story: the hospital's thanks; the diary: a runner who quit'); scene 12 twin: 'Text A: what bees do; Text B: the farmer's work' with wrong pairs 'Text A: the bees' wings; Text B: full jars' and 'Text A: how honey is sold; Text B: the farmer's bees'.",
+   "Scene 12 ask 3 twin (hummingbird): the right choice 'A speed you can compare to your own pulse' is the only one that is not a full sentence with a period, so it stands out by its shape (MISTAKES 111). Write all three the same way, e.g. 'Its heart beats far faster than yours.' / 'It visits Maryland each summer to drink nectar.' / 'A boy fills a feeder with sugar water.'"
+  ],
+  "shouldFix": [
+   "Scene 4: 'The first part, Callinectes, comes from Greek words...' alone does not show 'a wonder hiding in plain sight'; key the 'Yet many people...' line (and 'true swimmer') only (MISTAKES 112).",
+   "Case ask 1: 'How oysters eat; how oysters grow' and 'The bay's dirty water; the bay's storms' are weak (storms are not in Text B); use true details that are not the focus, e.g. 'The oyster's gray shell; the oyster season's start'.",
+   "Next day ask 1: the right choice is much the longest; make the wrong pairs as full.",
+   "Pictures: a coiled rope (scene 5), a satellite photo (scene 4) and a boat on sea sand (case) set the scene only loosely. Grade 7 own-words sentence not in the player (known gap)."
+  ],
+  "notes": "First-review must-fixes are done (keys trimmed, text-free choices replaced), but the new 'reversed' wrong choices in three twins are the right pair swapped, so they are also right.",
   "fixedAfterScoring": [
    "Proof lines that did not prove the answer removed (Fort McHenry tomorrow; lighthouse check).",
    "Limits page quotes the waterman paragraph as written (engines, radios and GPS, then limits); the answer now says he lists limits as one more change, with no reason.",
@@ -791,7 +890,8 @@
    "Endings picture is the Baltimore harbor, not an unrelated davening scene.",
    "After the re-check: crab and oyster quotes restored word for word; the oyster 'bathtub' wrong choice is now 'compares it to a crab to show its speed'; more true proof lines added; Fort McHenry and lighthouse wrong choices made clearly off-focus.",
    "Kept: one 27-word source sentence on the oyster page (quoted as written).",
-   "v2 checker fixes: twins for the 3 new-case questions (honeybees, earthworm, hummingbird); right answers no longer the longest (10 of 14 down to 0); check decoy 'in winter' (not in the text) now 'in a storm'."
+   "v2 checker fixes: twins for the 3 new-case questions (honeybees, earthworm, hummingbird); right answers no longer the longest (10 of 14 down to 0); check decoy 'in winter' (not in the text) now 'in a storm'.",
+   "fresh-review must-fixes applied: squirrel key only 'Few know it plants thousands of trees.'; snow twin has two 'One ...; one ...' choices; waterman limits keyed only to the limits sentence; lake twin and race twin wrong choices are reversed or real mistakes from the text; 'plain shell' and 'plain worm' are proofAll (a dull line + the 'Yet' line); also the farmer twin's weak choices, the molting fact out of the ending key, the text-free check choice, the check's 'near Annapolis' proof, and a bay-morning picture on the endings page."
   ]
  }
 }

@@ -5,24 +5,24 @@
    The sort hides the ending: he hears equip? and picks ment, ity or ship. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 id: 'g6-ws14', skill: 'I can spell words with ment, ity and ship.', builds: 'Unit 13: ive, ative and itive', teams: 'ment|ity|ship',
-say: { equipment: 'e + quip + ment', agreement: 'a + gree + ment', excitement: 'ex + cite + ment', payment: 'pay + ment', movement: 'move + ment', argument: 'ar + gu + ment',
+say: { equipment: 'e + quip + ment', agreement: 'a + gree + ment', excitement: 'ex + cite + ment', payment: 'pay + ment', movement: 'move + ment', amusement: 'a + muse + ment',
  ability: 'a + bil + i + ty', activity: 'ac + tiv + i + ty', reality: 're + al + i + ty', electricity: 'e + lec + tric + i + ty', curiosity: 'cur + i + os + i + ty', generosity: 'gen + er + os + i + ty',
  friendship: 'friend + ship', leadership: 'lead + er + ship', hardship: 'hard + ship', ownership: 'own + er + ship', membership: 'mem + ber + ship', citizenship: 'cit + i + zen + ship',
- ancient: 'an + cient', different: 'dif + fer + ent', talkative: 'talk + ative', positive: 'pos + itive' },
+ ancient: 'an + cient', different: 'dif + fer + ent', creative: 'cre + ative', positive: 'pos + itive' },
 groups: [
- { blank: 'ment$', bin: 'ment', tap: 'ment', tapSay: 'Tap the words spelled with ment.', words: ['equipment', 'agreement', 'excitement', 'payment', 'movement', 'argument'] },
+ { blank: 'ment$', bin: 'ment', tap: 'ment', tapSay: 'Tap the words spelled with ment.', words: ['equipment', 'agreement', 'excitement', 'payment', 'movement', 'amusement'] },
  { blank: 'ity$', bin: 'ity', tap: 'ity', tapSay: 'Tap the words spelled with ity.', words: ['ability', 'activity', 'reality', 'electricity', 'curiosity', 'generosity'] },
  { blank: 'ship$', bin: 'ship', tap: 'ship', tapSay: 'Tap the words spelled with ship.', words: ['friendship', 'leadership', 'hardship', 'ownership', 'membership', 'citizenship'] }
 ],
 SENT: {
- equipment: 'We packed our camping ___.', agreement: 'The boys came to an ___ about the game.', excitement: 'The ___ grew as the bus came.', payment: 'Abba made the last ___ on the car.', movement: 'I saw a ___ in the bushes.', argument: 'The two brothers ended the ___ with a handshake.',
+ equipment: 'We packed our camping ___.', agreement: 'The boys came to an ___ about the game.', excitement: 'The ___ grew as the bus came.', payment: 'Abba made the last ___ on the car.', movement: 'I saw a ___ in the bushes.', amusement: 'The puppet show was for our ___.',
  ability: 'He has the ___ to swim far.', activity: 'Our favorite ___ is baseball.', reality: 'His dream became a ___.', electricity: 'The lamp needs ___ to work.', curiosity: 'His ___ made him ask questions.', generosity: 'We thanked Zeidy for his ___.',
- friendship: 'Their ___ lasted many years.', leadership: 'The captain showed good ___.', hardship: 'The family had a ___ when the store burned.', ownership: 'Write your name to show ___ of the book.', membership: 'He has a ___ in the chess club.', citizenship: 'He got his American ___.'
+ friendship: 'Their ___ lasted many years.', leadership: 'The captain showed good ___.', hardship: 'The family had a ___ when Abba lost his job.', ownership: 'Write your name to show ___ of the book.', membership: 'He has a ___ in the chess club.', citizenship: 'He got his American ___.'
 },
 CLUE: { electricity: 'the power that runs lamps and machines', equipment: 'the tools you need for a job', hardship: 'a very hard time', ability: 'being able to do something', payment: 'money you give for something', reality: 'what is real' },
-RHY: [ ['electricity', ['simplicity', 'publicity'], ['electric', 'simple']], ['curiosity', ['generosity', 'ferocity'], ['curious', 'cross']], ['ability', ['agility', 'stability'], ['able', 'agile']] ],
+RHY: [ ['pay', ['day', 'play'], ['payment', 'pie']], ['need', ['seed', 'feed'], ['leader', 'nod']], ['friend', ['bend', 'send'], ['fried', 'friendship']] ],
 warm: [ ['ancient', 'The pyramids are very ancient.'], ['different', 'Each snowflake is different.'] ],
-review: [ ['talkative', 'The talkative boy never stops talking.'], ['positive', 'Stay positive and try again.'] ],
+review: [ ['creative', 'He made a creative card for Bubby.'], ['positive', 'Stay positive and try again.'] ],
 heart: [ ['science', 'We did an experiment in science.'], ['cough', 'Cover your mouth when you cough.'] ],
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Is it ment, ity or ship?',
 hook: { label: 'Thing words', title: 'Ment, ity or ship?', pic: '/pics/core-math-ops0409-today.webp', alt: 'Friends share juice boxes on a bench',
@@ -41,8 +41,8 @@ who: { kind: 'who', say: 'How do you spell "ability"? Who’s right?', show: '<p
  why: 'Able changes to abil: abil + ity. <b>ability</b>.', pay: 'Avi changed able to abil!', hint: 'Able changes to abil.' },
 we3: { w: 'citizenship', hint: 'It is citizen, then ship.' },
 par: { who: 'Ari', pic: '/pics/core-math-ops0409-today.webp', alt: 'Friends share juice boxes on a bench',
- text: 'Our class went on a trip. The excitment was huge! We packed our equipmint. Each boy had a job, so there was no arguement. Our rebbe showed great leadershipp. It was the best activety of the year. Our frendship grew too.',
- fix: [['excitment', 'excitement'], ['equipmint', 'equipment'], ['arguement', 'argument'], ['leadershipp', 'leadership'], ['activety', 'activity'], ['frendship', 'friendship']] },
+ text: 'Our class went on a trip. The excitment was huge! We packed our equipmint. The rides gave us lots of amusment. Our rebbe showed great leadershipp. It was the best activety of the year. Our frendship grew too.',
+ fix: [['excitment', 'excitement'], ['equipmint', 'equipment'], ['amusment', 'amusement'], ['leadershipp', 'leadership'], ['activety', 'activity'], ['frendship', 'friendship']] },
 oops: { say: 'Dovid spelled generosity as generousity. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
  wrote: 'We thanked Zeidy for his <b>generousity</b>.', opts: ['Generous drops its u: generosity.', 'Generosity starts with j.', 'Generosity ends in ment.'], right: 0, n: 'o',
  why: 'generos + ity: <b>generosity</b>.', pay: 'The u drops!', w: 'generosity' },

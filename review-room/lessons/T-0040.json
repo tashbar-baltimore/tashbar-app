@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 5 step (RI.5.6). He reads three accounts of the Great Baltimore Fire of 1904: a fireman's, a newspaper-style report and a shopkeeper's letter (1.0's own passage). He finds the facts they share, what each writer cares about most, and how each writer's point of view (who he is, where he stood, why he wrote) shapes what he tells. Then he judges which account to trust for which kind of fact. Then a memory and a history with help, and three new accounts alone.",
  "meta": {
   "jobId": "T-0040",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -267,7 +267,7 @@
     "q": "Why does Mendel never tell how many buildings burned?",
     "choices": [
      "He tells his family what matters to them: his people and his shop.",
-     "He did not know how big the fire was, so he left it out.",
+     "He was not downtown that night, so he never saw the fire.",
      "He wants to hide from his family how much he lost."
     ],
     "answer": "He tells his family what matters to them: his people and his shop.",
@@ -329,11 +329,11 @@
      "text": "Yaakov: “The lights blinked and went out.” The electric company: “A fallen tree cut power to 3,000 homes.” The gabbai: “Twelve men came.”",
      "q": "Which fact do two of the accounts share?",
      "choices": [
-      "Nobody had electricity for a while.",
+      "Houses lost electricity.",
       "A tree fell down.",
       "Twelve men came."
      ],
-     "answer": "Nobody had electricity for a while.",
+     "answer": "Houses lost electricity.",
      "proof": [
       "The lights blinked and went out.",
       "A fallen tree cut power to 3,000 homes."
@@ -352,7 +352,7 @@
     "q": "The report and Mendel both tell good news. How is it the same, and how is it different?",
     "choices": [
      "Both say people lived: the city, and Mendel's family.",
-     "Both mean the whole city: everyone in Baltimore was safe, Mendel too.",
+     "Each means the whole city: everyone in Baltimore was safe.",
      "They disagree: the report says no one died, but Mendel says he lost his store."
     ],
     "answer": "Both say people lived: the city, and Mendel's family.",
@@ -393,15 +393,15 @@
    "title": "Which account for which fact?",
    "pic": "core-c45-b4-ch3-microfilm",
    "alt": "Boys of the crew crowd around an old microfilm reader in a library while a father points at the screen.",
-   "text": "Chaim is writing a report on the Great Fire. He needs to know how much of the city burned.\n\nThe fireman: “We stood beside a full engine with no water while the building in front of us burned.”\n\nThe report: “More than 1,500 buildings are gone, across about 70 city blocks of downtown.”",
+   "text": "Chaim is writing a report on the Great Fire. He needs to know how much of the city burned.\n\nThe fireman: “We stood beside a full engine with no water while the building in front of us burned.”\n\nThe report: “More than 1,500 buildings are gone, across about 70 city blocks of downtown.”\n\nMendel: “My little seforim store is gone.”",
    "ask": {
     "q": "Which account should Chaim trust to tell how much of the city burned?",
     "choices": [
-     "The report: its writer gathered facts for the whole city.",
+     "The report: it gathered facts for the whole city.",
      "The fireman: he was there all night, so he saw it all.",
-     "The fireman: he fought the fire, so he knows the most."
+     "Mendel: his own store burned, so he knows how bad it was."
     ],
-    "answer": "The report: its writer gathered facts for the whole city.",
+    "answer": "The report: it gathered facts for the whole city.",
     "proof": [
      "More than 1,500 buildings are gone, across about 70 city blocks of downtown."
     ],
@@ -415,7 +415,7 @@
      "choices": [
       "The electric company: it counts every home.",
       "Yaakov: he was in the dark himself.",
-      "Yaakov: he says the whole street went dark."
+      "Both: each one says the power went out."
      ],
      "answer": "The electric company: it counts every home.",
      "proof": [
@@ -491,7 +491,7 @@
       "On Monday the fire stopped at the Jones Falls, and our bakery was saved.",
       "That Friday, Tatty baked challah for every family on our street."
      ],
-     "pickHint": "Wind and hours are in Account B. What does Account A keep talking about?",
+     "pickHint": "Read Account A again, one sentence at a time. What do most of them tell about?",
      "hint": "Find a sentence that is about his family.",
      "showWhy": "He tells about his family's bakery and their street. That is his point of view: a boy who lived there.",
      "slot": "memory",
@@ -542,9 +542,9 @@
       "choices": [
        "Abba could not get the front door open.",
        "Schools stayed closed for a whole week.",
-       "Both tell the day the plows came."
+       "The day the streets were cleared."
       ],
-      "answer": "Both tell the day the plows came.",
+      "answer": "The day the streets were cleared.",
       "proof": [
        "On Tuesday the plows finally reached our street.",
        "Plows reached the side streets on Tuesday."
@@ -559,13 +559,13 @@
      "choices": [
       "The history book: it tells the cause.",
       "The memory: he lived right there as a boy.",
-      "The memory: it tells the day the fire stopped."
+      "Both: each one tells the day the fire stopped."
      ],
      "answer": "The history book: it tells the cause.",
      "proof": [
       "Strong winds carried the flames from block to block."
      ],
-     "pickHint": "Does the boy ever say why the fire spread? Which account tells the cause?",
+     "pickHint": "Being there is not the same as knowing why. Look for a sentence that explains what pushed the fire.",
      "hint": "Find the sentence that tells what pushed the fire along.",
      "showWhy": "The boy tells what happened to his home. The history book gathered why it happened: the wind. For the cause, trust the history book.",
      "slot": "trust",
@@ -578,7 +578,7 @@
       "choices": [
        "The boy: he was right there in the shul.",
        "The power company: it found what broke.",
-       "The boy: he tells when the lights went out."
+       "Both: each one tells that the lights went out."
       ],
       "answer": "The power company: it found what broke.",
       "proof": [
@@ -618,7 +618,7 @@
      "q": "Why does only Mr. Klein tell about Zeidy?",
      "choices": [
       "It is his own family's story, written for his children.",
-      "Zeidy wrote the note to his own children.",
+      "Mr. Klein was there, and the other two were not.",
       "Zeidy was the one who held the chuppah."
      ],
      "answer": "It is his own family's story, written for his children.",
@@ -681,13 +681,13 @@
     "icon": "what"
    },
    {
-    "q": "Which account tells every parent that all the boys are all right?",
+    "q": "Yanky was on the bus too. His father is worried. Which account calms him best?",
     "choices": [
-     "The camp head's note: it tells about every boy.",
-     "The bus company's: it gives the exact times.",
+     "The camp head's note: it tells about all of them.",
+     "The bus company's: it says a new bus came.",
      "Shmuel's postcard: he was on the bus and loved it."
     ],
-    "answer": "The camp head's note: it tells about every boy.",
+    "answer": "The camp head's note: it tells about all of them.",
     "proof": [
      "All 48 boys are safe and happy."
     ],
@@ -715,30 +715,134 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
+  "g5_noConfusion": 4,
   "g6_flow": 5,
-  "g7_realTeaching": 5,
-  "g8_fairContent": 3,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer",
-  "scoredVersion": 1,
-  "date": "2026-12-14",
-  "notes": {
-   "g5_noConfusion": "nextDay trust question could be defended for Shmuel's postcard; check 'two of the accounts' when all three tell the walk.",
-   "g8_fairContent": "Some proof lists left out real proof; several wrong choices were silly; the right choice was often the longest."
-  },
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-18",
   "wrongAnswers": [],
-  "mustFix": [],
+  "proofCheck": [
+   {
+    "q": "Which account could only be written by someone who was there?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the fireman care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Coach Levi care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the report's point of view?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the newsletter's point of view?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Mendel never tell how many buildings burned?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the boy never tell how many boys tried out?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do two of the accounts share?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do two of the accounts share?",
+    "ok": "yes"
+   },
+   {
+    "q": "The report and Mendel both tell good news. How is it the same, and how is it different?",
+    "ok": "yes"
+   },
+   {
+    "q": "How are the two good-news lines different?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account should Chaim trust to tell how much of the city burned?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account should Moshe trust for the number?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the man's memory care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the boy's diary care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do both accounts share?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do both accounts share?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account would you trust for why the fire spread so fast?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account would you trust for why the lights went out?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Account 2 care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does only Mr. Klein tell about Zeidy?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do all three tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the bus company care about most?",
+    "ok": "yes"
+   },
+   {
+    "q": "Yanky was on the bus too. His father is worried. Which account calms him best?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 6 twin (hockey): the right choice 'He writes his Bubby what she cares about: him.' is the only one with a colon and nearly twice as long as 'He did not see the other boys.' / 'He is sad he fell twice.', so it can be picked by its shape (MISTAKES 111). Make the wrong choices just as full, e.g. 'He did not stay to see the others: he left early.' and 'He is upset: he fell twice at the tryout.' (scene 6's main ask has the same pattern, the only colon and the longest; give one wrong choice a colon too)."
+  ],
+  "shouldFix": [
+   "Scene 5: 'The fire was stopped at the Jones Falls, a river through the city.' and 'It burned for about thirty hours.' alone do not show a writer who gathered facts for the whole city (a fireman could say either); keep the numbers, 'reported' and the three-cities lines in the key (MISTAKES 112).",
+   "Scene 8 twin: the right choice is the only contrast and much the longest ('One is about the whole city, and one is about one home.'); make one wrong choice a contrast too, e.g. 'One is about the basement, and one is about the roads.'",
+   "Check ask 3 ('Which fact do all three tell?'): a single sentence is accepted, so one tap proves the fact for one account only; consider proofAll with one line from two accounts.",
+   "Rebbe flags: 'Baruch Hashem', Shabbos at Mama's table, Maariv by candlelight, Mincha by a cow fence, walking a Sefer Torah under a chuppah."
+  ],
+  "notes": "All three first-review must-fixes are done: every trust choice names its own source, the snow twin answer is a fact, and Mendel's wrong choice is ruled out by the text. One twin is still answerable by shape.",
   "fixedAfterScoring": [
    "nextDay: asks which account tells EVERY parent that all the boys are all right.",
    "Check: 'Which fact do all three tell?'; Dovid's chuppah line counts as proof.",
    "Report: the Jones Falls and no-deaths lines count as proof; silly 'counted every building' choice replaced by 'a fireman telling what he saw from where he stood'.",
    "'Same fact, two sizes': 'Tell Mama ... Shabbos' counts as proof; silly choice replaced by 'Both mean the whole city'.",
    "Should-fix also done: right answers no longer the longest; '140 acres' is '70 city blocks'; the Jones Falls explained as a river; dateline says the fire was brought under control on Monday; 'hoarse' is 'sore'; 'outside writer' is 'a writer who gathered facts for the whole city'; a 'which to trust' question added to the new case; silly choices in the trust page, its twin and check Q2 replaced; watch alt text and the Mendel slot icon fixed.",
-   "v2 checker fixes: twins for the 3 new-case questions (flood diary, big snow, shul lights); hook line shortened to 28 words; right answers no longer the longest (review, shared fact, new case)."
+   "v2 checker fixes: twins for the 3 new-case questions (flood diary, big snow, shul lights); hook line shortened to 28 words; right answers no longer the longest (review, shared fact, new case).",
+   "fresh-review must-fixes applied: every 'which account to trust' choice names a different source (Mendel's line added to the trust page; 'Both: ...' in the twins and the case); big-snow twin answer said as a fact; Mendel's wrong choice is now a guess the text rules out; also the 'nobody had electricity' overstatement, two case pick hints that ruled out choices, the check's two 'Zeidy ...' choices, and the next-day ask that let him match 'every'."
   ]
  }
 }

@@ -113,3 +113,4 @@ Seat FIX2 (session_011aBuQpsJpUt6WAiopfswPi) found 230 "sort" gates with only 2 
 - Job J4: fresh review, fix every note, repeat until all scores are 4+ and the random-tapping test (G6) passes.
 - State found: `node v2/tests/snowline.js` 19 ok, 0 fail (1366, 390). Last commit 05:03 UTC (1G: G1U16B, zoom and tricks).
 - NEXT (exact): fresh review (reviewer never built Snowline) of the whole game, GREAT-GAMES 10 ingredients + look/correctness/excitement/fun/feel; meanwhile a kept G6 monkey test `v2/tests/snowline-monkey.js`.
+- 14:10 UTC (J4): G6 PASSED on this build (ec364e1f3): `MONKEY_MS=300000 node v2/tests/snowline-monkey.js`: 1366, 300 s at CPU 4x, 274 taps, 41 keys, 0 errors, longest still 17 s; 390, 300 s, 419 taps, 75 keys, 0 errors, longest still 15 s. Fresh review 1 (J4) running.

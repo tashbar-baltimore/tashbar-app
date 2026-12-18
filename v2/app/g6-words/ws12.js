@@ -5,22 +5,22 @@
    The sort hides the ending: he hears dist? and picks ant, ent or ient. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 id: 'g6-ws12', skill: 'I can spell words with ant, ent and ient.', builds: 'Unit 11: ous, ious and eous', teams: 'ant|ent|ient|tient|cient',
-say: { important: 'im + port + ant', distant: 'dis + tant', elegant: 'el + e + gant', pleasant: 'pleas + ant', vacant: 'va + cant', tolerant: 'tol + er + ant',
- different: 'dif + fer + ent', absent: 'ab + sent', excellent: 'ex + cel + lent', confident: 'con + fi + dent', urgent: 'ur + gent', present: 'pres + ent',
- patient: 'pa + tient (shent)', ancient: 'an + cient (shent)', convenient: 'con + ven + i + ent', ingredient: 'in + gre + di + ent', efficient: 'ef + fi + cient (shent)',
+say: { important: 'im + port + ant', distant: 'dis + tant', elegant: 'el + e + gant', brilliant: 'bril + li + ant', abundant: 'a + bun + dant', assistant: 'as + sis + tant',
+ different: 'dif + fer + ent', absent: 'ab + sent', excellent: 'ex + cel + lent', confident: 'con + fi + dent', innocent: 'in + no + cent', present: 'pres + ent',
+ patient: 'pa + tient (shent)', ancient: 'an + cient (shent)', quotient: 'quo + tient (shent)', efficient: 'ef + fi + cient (shent)',
  collide: 'col + lide', compound: 'com + pound', curious: 'cur + i + ous', courageous: 'cour + age + ous' },
 groups: [
- { blank: 'ant$', bin: 'ant', tap: 'ant', tapSay: 'Tap the words spelled with ant.', words: ['important', 'distant', 'elegant', 'pleasant', 'vacant', 'tolerant'] },
- { blank: 'ent$', bin: 'ent', tap: 'ent', tapSay: 'Tap the words spelled with ent.', words: ['different', 'absent', 'excellent', 'confident', 'urgent', 'present'] },
- { blank: 'ient$', bin: 'ient', tap: 'ient', tapSay: 'Tap the words spelled with ient.', words: ['patient', 'ancient', 'convenient', 'ingredient', 'efficient'] }
+ { blank: 'ant$', bin: 'ant', tap: 'ant', tapSay: 'Tap the words spelled with ant.', words: ['important', 'distant', 'elegant', 'brilliant', 'abundant', 'assistant'] },
+ { blank: 'ent$', bin: 'ent', tap: 'ent', tapSay: 'Tap the words spelled with ent.', words: ['different', 'absent', 'excellent', 'confident', 'innocent', 'present'] },
+ { blank: 'ient$', bin: 'ient', tap: 'ient', tapSay: 'Tap the words spelled with ient.', words: ['patient', 'ancient', 'efficient', 'quotient'] }
 ],
 SENT: {
- important: 'It is ___ to wash before we eat bread.', distant: 'We saw a ___ ship far out at sea.', elegant: 'Zeidy wore an ___ new suit to the wedding.', pleasant: 'We had a ___ walk in the park.', vacant: 'The ___ lot has no house on it.', tolerant: 'A good friend is ___ of small mistakes.',
- different: 'Each snowflake is ___.', absent: 'Two boys were ___ from school today.', excellent: 'You did an ___ job!', confident: 'He felt ___ before the race.', urgent: 'The doctor got an ___ call.', present: 'Every boy was ___ for davening.',
- patient: 'Be ___ and wait your turn.', ancient: 'The pyramids are very ___.', convenient: 'The store is close and ___.', ingredient: 'Flour is the main ___ in bread.', efficient: 'A dishwasher is fast and ___.'
+ important: 'It is ___ to wash before we eat bread.', distant: 'We saw a ___ ship far out at sea.', elegant: 'Zeidy wore an ___ new suit to the wedding.', brilliant: 'The stars were ___ last night.', abundant: 'We had an ___ crop of apples.', assistant: 'The doctor’s ___ took my temperature.',
+ different: 'Each snowflake is ___.', absent: 'Two boys were ___ from school today.', excellent: 'You did an ___ job!', confident: 'He felt ___ before the race.', innocent: 'He was ___: he did not break it.', present: 'Every boy was ___ for davening.',
+ patient: 'Be ___ and wait your turn.', ancient: 'The pyramids are very ___.', efficient: 'A dishwasher is fast and ___.', quotient: 'In 12 ÷ 3 = 4, the ___ is 4.'
 },
-CLUE: { vacant: 'empty, with no one in it', ancient: 'very, very old', absent: 'not here', urgent: 'it must be done right now', ingredient: 'one thing that goes into a recipe', distant: 'far away' },
-RHY: [ ['pleasant', ['present', 'peasant'], ['plant', 'patient']], ['patient', ['ancient', 'impatient'], ['pleasant', 'important']], ['distant', ['instant', 'assistant'], ['absent', 'elegant']] ],
+CLUE: { brilliant: 'very bright or very smart', ancient: 'very, very old', absent: 'not in class today', innocent: 'did nothing wrong', quotient: 'the answer to a division problem', distant: 'far away' },
+RHY: [ ['ant', ['plant', 'chant'], ['and', 'distant']], ['patient', ['ancient', 'impatient'], ['pleasant', 'important']], ['distant', ['instant', 'assistant'], ['absent', 'elegant']] ],
 warm: [ ['collide', 'Two carts can collide.'], ['compound', 'Sunflower is a compound word.'] ],
 review: [ ['curious', 'The curious boy asked many questions.'], ['courageous', 'The courageous firefighter ran in.'] ],
 heart: [ ['calendar', 'Mark the date on the calendar.'], ['knowledge', 'Learning Torah gives us knowledge.'] ],
@@ -39,7 +39,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "excellent"? Who’s right?', show: '<p class="spsent">You did an ___ job!</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'excellent' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'excellant' } ], right: 0, c: 'exelent',
  why: 'The family word is excellence: <b>excellent</b> ends in ent.', pay: 'Chaim thought of excellence!', hint: 'Think of excellence.' },
-we3: { w: 'convenient', hint: 'It is con, then ven, then i, then ent.' },
+we3: { w: 'efficient', hint: 'It is ef, then fi, then cient.' },
 par: { who: 'Shimon', pic: '/pics/core-map-explorer-sea-routes.webp', alt: 'A map of the ocean with sailing ships on dotted routes',
  text: 'Long ago, ships sailed to distent lands. The trip was very importent. The sailors had to be pashent for many weeks. Each day at sea was diffrent. The captain was confadent. He did an excelent job.',
  fix: [['distent', 'distant'], ['importent', 'important'], ['pashent', 'patient'], ['diffrent', 'different'], ['confadent', 'confident'], ['excelent', 'excellent']] },

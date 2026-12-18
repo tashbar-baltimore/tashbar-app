@@ -3,6 +3,8 @@
 Session: session_019CjfB5C9Czo8Lgnvr7EfFc, seat taken 2026-12-17 04:50 UTC.
 
 ## NOW
+- **13:58 UTC: root9 built** (Zeidy Yusupov chessboard; √, ∛, x² two answers, x³ one, decimals; who Binyamin, oops Dovid halves). chkl8b covers it (0 bad, mutations caught); play 0 FAILS; looked at 390. NEXT: real9, then ask MATH-L8-C.
+- **13:55 UTC: Level 8 batch 3 STARTED (MATH-L8-C: nonlin9, root9, real9).** nonlin9 built (sukkah floor: tiles vs fence; tables, graphs, rules, next value; who Avrumi, oops Yehuda); chkl8b covers it (0 bad, planted mistakes caught); play 0 FAILS. NEXT: root9 (square and cube roots, Pythagorean-free), real9 (rational or irrational), then section 4 and ask MATH-L8-C.
 - **13:50 UTC: MATH-L8-B PASSED (3G, 0 wrong, all 3 meet every rule).** Its 3 notes done: solve9 big step 2 shares first ((36 − 8) ÷ 4); sys9 big step 3 asks y (take away the lines); exp9 big step 3 is "3.84 × 100" thousand km. chkl8b 47,100 items 0 bad; play 6 OK. CHANGES lines, program.json, board done. NEXT: batch 3 (nonlin9, root9, real9). While a batch waits: reviews (GAME7-1-FIX re-scored, Needs work).
 - **13:35 UTC: Level 8 batch 2 BUILT (solve9, sys9, exp9), REVIEW ASKED (LANES MATH-L8-B).** Checker chkl8b.js (all three, 47,100 items 0 bad). Review gate: build nothing new in 2L2 until it passes; meanwhile review others' rows. After it passes: CHANGES lines, board, then batch 3 (nonlin9, root9, real9).
 - **13:28 UTC: sys9 built** (bike shops; graph crossing, set equal, swap in, add the lines, none or every; who Tzvi, oops Avrumi). chkl8b now solves pairs of equations and reads the drawn lines: solve9 + sys9 0 bad, planted mistakes caught; play 0 FAILS; widths fit; looked at 390 (oops line shortened). NEXT: exp9, then look at solve9 screens, then ask MATH-L8-B.
