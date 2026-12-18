@@ -10,7 +10,7 @@
   var R = PV.rnd, B = G4.big, sg = PV.signed;
   var PIC = { scene: '/pics/baltimore-map-with-key.webp', alt: 'An old colored map of Baltimore streets around the harbor, with a key at the top',
     avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
-  var Bs = function (t) { return B('<span style="font-size:.68em;white-space:nowrap">' + t + '</span>'); };
+  var Bs = function (t) { return B('<span style="font-size:' + (t.replace(/<[^>]*>/g, '').length > 20 ? '.6' : '.68') + 'em;white-space:nowrap">' + t + '</span>'); };   /* a long line fits at 390 */
   var Q = '<span style="color:#e0452b">?</span>';
   var N = function (v) { return String(Math.round(v * 1000) / 1000); };
   /* two similar rectangles side by side; labels: [small w, small h, big w, big h] (a label may be '?') */
