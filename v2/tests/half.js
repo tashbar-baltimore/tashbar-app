@@ -15,13 +15,18 @@ module.exports = async function (browser) {
   /* every game folder with a bank, so a built lesson whose rung is ready is caught even before its first line in HALF.map */
   fs.readdirSync(path.join(APP, 'games')).forEach(g => { if (fs.existsSync(path.join(APP, 'games', g, 'bank.js')) && GAMES[g]) bank(g); });
   /* a game named in HALF.map must hand back ('half-done'), or be marked back: false (then its lines show "Coming soon"): it must never trap him */
-  [...new Set(Object.values(MAP).map(h => h.game))].forEach(g => { const f = path.join(APP, 'games', g, 'game.js');
+  /* a game half outside games/ (h.page, e.g. the K Numbers games, K1M): its page must exist and its folder's kit must hand back */
+  Object.keys(MAP).filter(k => MAP[k].page).forEach(k => { const h = MAP[k], pf = path.join(APP, h.page.replace(/^\//, '').split('?')[0]);
+    if (!fs.existsSync(pf)) bad.push(k + ': no game page ' + h.page);
+    else { const dir = path.dirname(pf), src = fs.readdirSync(dir).filter(f => /\.js$/.test(f)).map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('') + fs.readFileSync(pf, 'utf8');
+      if (!/half-done/.test(src)) bad.push(k + ': ' + h.page + ' never posts half-done, so a boy could not get back to the lesson'); } });
+  [...new Set(Object.values(MAP).filter(h => !h.page).map(h => h.game))].forEach(g => { const f = path.join(APP, 'games', g, 'game.js');
     const back = fs.existsSync(f) && /half-done/.test(fs.readFileSync(f, 'utf8'));
     if (!back && !(GAMES[g] && GAMES[g].back === false)) bad.push(g + ': never posts half-done, so a boy could not get back to the lesson (mark it back: false in HALF.games until it does)');
     if (back && GAMES[g] && GAMES[g].back === false) bad.push(g + ': now posts half-done; remove back: false in HALF.games so its lessons open it'); });
   /* a level opens for its own code and for each 2.0 lesson code in its `also` (the game's rung(code) does the same) */
   const opens = (l, code) => l.skill === code || (l.also || []).indexOf(code) >= 0;
-  Object.keys(MAP).forEach(k => { const h = MAP[k], B = bank(h.game);
+  Object.keys(MAP).forEach(k => { const h = MAP[k], B = h.page ? { levels: [{ skill: h.skill }] } : bank(h.game);
     if (!fs.existsSync(path.join(APP, k + '.html'))) bad.push(k + ': no lesson page');
     else if (!/games\/half\.js|stage\/pv\.js/.test(fs.readFileSync(path.join(APP, k + '.html'), 'utf8'))) bad.push(k + ': the lesson page loads neither games/half.js nor the stage (stage/pv.js loads it)');
     if (!B) bad.push(k + ': no game ' + h.game); else if (!(B.every || B.levels).some(l => opens(l, h.skill))) bad.push(k + ': ' + h.game + ' has no level for ' + h.skill); });

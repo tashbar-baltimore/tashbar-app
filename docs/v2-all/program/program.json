@@ -1103,6 +1103,13 @@
    "grades": {
     "K": [
      {
+      "skill": "See how many, 1 to 5, at a glance",
+      "lesson": "/g0-math/look5.html",
+      "source": "1.0 K Numbers (Hat Match, MATH.NUM.L01.01) and 2.0 K Numbers Unit 1; K-1 ladder rung K-M1 (docs/v2-all/K1-MOVE.md)",
+      "code": "MATH.NUM.L01.01",
+      "game": "K Numbers, Unit 1: Peek"
+     },
+     {
       "skill": "Numbers 11 to 20: 10 and some more",
       "lesson": "/g0-math/teen.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
