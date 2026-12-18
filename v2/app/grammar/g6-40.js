@@ -21,8 +21,8 @@ GRU({
   builds: 'Level 6, Lesson 39: apostrophes',
   game: { game: 'switch-yard', skill: 'GRAM.L06.35' },
   notRight: { 'Ezra is taller than Dov.': 'the show says Dov is 5 feet and Ezra is 4 feet', 'Avi is taller than Eli.': 'Avrumi wrote that Eli is taller; the fix keeps his meaning',
-    'First we ate, then we lit candles.': 'the show says the candles came first',
-    'First bring the coat, we will hang it then.': 'two whole sentences joined by a comma alone (Lesson 37)', 'First we lit candles, we ate then.': 'two whole sentences joined by a comma alone (Lesson 37)' },
+    'First we ate, and then we lit candles.': 'the show says the candles came first', 'First we lit candles.': 'the ask is to tell what came next too',
+    },
   photos: [['/pics/lang-mech7-coat-rack.webp', 'At the chesed sale a boy in a navy sweater holds up a warm winter coat to show a younger boy'], ['/pics/lang-mech-newsletter-desk.webp', 'A boy with glasses marks a printed newsletter page with a red pen while a friend leans over his shoulder']],
   hook: { label: 'One letter', title: '<em>accept</em> or <em>except</em>?',
     pic: '/pics/lang-mech7-coat-rack.webp', alt: 'At the chesed sale a boy in a navy sweater holds up a warm winter coat to show a younger boy',
@@ -47,7 +47,7 @@ GRU({
   ],
   we: [
     P(FIT, S('Everyone came ___ Dov.'), ['except', 'accept', 'expert'], 0, 'All but Dov: <b>except</b>.', { hint: 'Does it mean take, or but not?' }),
-    T('First we ate, then we sang.', ['then'], WHEN, 'Next, after that: <b>then</b>.', { hint: 'Which word means next?' }),
+    T('First we ate, and then we sang.', ['then'], WHEN, 'Next, after that: <b>then</b>.', { hint: 'Which word means next?' }),
     P(FIT, S('The cold had a big ___ on the plants.'), ['effect', 'affect', 'effort'], 0, 'A big ___ is a noun, the result: <b>effect</b>.', { hint: 'Is it a thing, or a doing word?' }),
     W('Who is right?', '<b>Please except this gift.</b> Is it right?', ['Yehuda', 'No. To take it is accept.'], ['Avrumi', 'Yes. Except means take.'], 0, 'To take it: <b>Please accept this gift.</b>', { c: ['Binyamin', 'No. It should be expect.'], pay: 'Yehuda got it!' })
   ],
@@ -71,19 +71,19 @@ GRU({
   L3: [
     P(FIT, S('Avi is older ___ Eli.'), ['than', 'then', 'thin'], 0, 'Comparing: <b>than</b>.'),
     P(FIT, S('We davened, and ___ we ate.'), ['then', 'than', 'them'], 0, 'Next: <b>then</b>.'),
-    So(FIT, ['than: compares', 'then: tells when'], [['This hill is bigger ___ that one.', 0], ['I like cocoa more ___ tea.', 0], ['Snow is colder ___ rain.', 0], ['First wash, ___ eat.', 1], ['We left, and ___ it snowed.', 1], ['Back ___, Zeidy was a boy.', 1]], 'Comparing: <b>than</b>. Time: <b>then</b>.'),
+    So(FIT, ['than: compares', 'then: tells when'], [['This hill is bigger ___ that one.', 0], ['I like cocoa more ___ tea.', 0], ['Snow is colder ___ rain.', 0], ['Wash first, and ___ eat.', 1], ['We left, and ___ it snowed.', 1], ['Back ___, Zeidy was a boy.', 1]], 'Comparing: <b>than</b>. Time: <b>then</b>.'),
     B('Dov is taller than Ezra.', 'Compare them. Build it.', 'Comparing: <b>than</b>.', ['then'], { show: S('Dov: 5 feet tall. Ezra: 4 feet tall.') }),
-    P(WRONG, '', ['My sled is faster then yours.', 'My sled is faster than yours.', 'We sledded, then we rested.'], 0, 'Comparing: <b>than</b>.'),
-    T('First we shoveled, then we drank cocoa.', ['then'], WHEN, 'Next: <b>then</b>.')
+    P(WRONG, '', ['My sled is faster then yours.', 'My sled is faster than yours.', 'We sledded, and then we rested.'], 0, 'Comparing: <b>than</b>.'),
+    T('First we shoveled, and then we drank cocoa.', ['then'], WHEN, 'Next: <b>then</b>.')
   ],
   big: { label: 'Fix the coat drive notice', pic: '/pics/lang-mech-newsletter-desk.webp', alt: 'A boy with glasses marks a printed newsletter page with a red pen while a friend leans over his shoulder',
-    lines: ['<b>The coat drive notice has five mixed-up words:</b>', 'We except coats every day. We take them every day accept Shabbos. The cold can effect the little ones. A warm coat has a good affect. First bring the coat, than we will hang it.'],
+    lines: ['<b>The coat drive notice has five mixed-up words:</b>', 'We except coats every day. We take them every day accept Shabbos. The cold can effect the little ones. A warm coat has a good affect. First bring the coat, and than we will hang it.'],
     steps: [
       P(FIT, '', ['accept', 'except', 'exit'], 0, 'To take them: <b>accept</b>.', { from: 'We except coats every day.', to: 'We accept coats every day.' }),
       P(FIT, '', ['except', 'accept', 'exist'], 0, 'All days but Shabbos: <b>except</b>.', { from: 'We take them every day accept Shabbos.', to: 'We take them every day except Shabbos.' }),
       B('The cold can affect the little ones.', 'Fix it. Build it.', 'To change, a verb: <b>affect</b>.', ['effect'], { from: 'The cold can effect the little ones.', to: 'The cold can affect the little ones.' }),
       P(FIT, '', ['effect', 'affect', 'effective'], 0, 'A good ___ is a noun: <b>effect</b>.', { from: 'A warm coat has a good affect.', to: 'A warm coat has a good effect.' }),
-      B('First bring the coat, then we will hang it.', 'Fix it. Build it.', 'Next: <b>then</b>.', ['than'], { from: 'First bring the coat, than we will hang it.', to: 'First bring the coat, then we will hang it.' })
+      B('First bring the coat, and then we will hang it.', 'Fix it. Build it.', 'Next: <b>then</b>.', ['than'], { from: 'First bring the coat, and than we will hang it.', to: 'First bring the coat, and then we will hang it.' })
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>Eli is taller then Avi.</b>',
     opts: ['Comparing needs than, not then.', 'Taller needs a capital letter.', 'Nothing is wrong with it.'], right: 0,
@@ -104,9 +104,9 @@ GRU({
     P(FIT, S('Shovel the snow, and ___ come in.'), ['then', 'than', 'when'], 0, 'Next: <b>then</b>.'),
     P(WRONG, '', ['The noise did not effect him.', 'The noise did not affect him.', 'The noise had no effect.'], 0, 'To change, a verb: <b>affect</b>.'),
     P(MEAN, S('except'), ['but not', 'to take', 'the result'], 0, '<b>except</b>: but not.'),
-    B('First we lit candles, then we ate.', 'Tell what came next. Build it.', 'Next: <b>then</b>.', ['than'], { show: S('First we lit candles. Next we ate.') }),
+    B('First we lit candles, and then we ate.', 'Tell what came next. Build it.', 'Next: <b>then</b>.', ['than'], { show: S('First we lit candles. Next we ate.') }),
     P(FIT, S('What ___ did the fast have on you?'), ['effect', 'affect', 'event'], 0, 'A thing, the result: <b>effect</b>.'),
-    P(WRONG, '', ['Avi is older then Dov.', 'Avi is older than Dov.', 'We ate, then we left.'], 0, 'Comparing: <b>than</b>.'),
+    P(WRONG, '', ['Avi is older then Dov.', 'Avi is older than Dov.', 'We ate, and then we left.'], 0, 'Comparing: <b>than</b>.'),
     P(FIT, S('Will you ___ my thanks?'), ['accept', 'except', 'expel'], 0, 'To take it: <b>accept</b>.')
   ],
   done: { say: 'I can pick the right word!', pic: '/pics/lang-mech-newsletter-desk.webp', alt: 'A boy with glasses marks a printed newsletter page with a red pen while a friend leans over his shoulder',
