@@ -321,6 +321,9 @@
     'g8-math/solve9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L09.03', does: 'equations with brackets' },
     'g8-math/sys9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L09.04', does: 'where two lines meet' },
     'g8-math/exp9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L09.02', does: 'powers and big numbers' },
+    'g8-math/nonlin9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'g8-math/nonlin9', lv: 'NL', does: 'linear or not' },
+    'g8-math/root9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L09.02', does: 'square and cube roots' },
+    'g8-math/real9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L09.01', does: 'rational or irrational' },
     /* Grammar mechanics (seat 3L family) -> The Case Files, one lesson level each (seat 3G2, 2026-12-18): the lesson's rule and words, in Lanternford */
     'grammar/g2-13': { game: 'case', name: 'The Case Files', skill: 'MECH.L02.01', does: 'fix the commas in lists and dates' },
     'grammar/g2-32': { game: 'case', name: 'The Case Files', skill: 'MECH.L02.02', does: 'put talking marks on what he says' },

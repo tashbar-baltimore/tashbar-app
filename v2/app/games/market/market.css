@@ -39,15 +39,33 @@ body { font-family: 'Andika', system-ui, sans-serif; background: #2b2118; color:
 
 .mk-top { position: absolute; top: 0; left: 0; right: 0; padding: 8px 10px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
 .mk-top > * { pointer-events: auto; }
-.mk-road { position: relative; width: min(560px, 90vw); height: 34px; display: flex; justify-content: space-between; align-items: center; padding: 0 14px; box-sizing: border-box;
-  background: rgba(60,40,20,.55); border-radius: 18px; }
-.mk-lamp { width: 16px; height: 16px; border-radius: 50%; background: #5a4a36; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); transition: background .4s, box-shadow .4s; }
+.mk-road { position: relative; width: min(560px, 90vw); height: 40px; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 22px; box-sizing: border-box; margin-top: 18px;
+  /* MARKET-1 note 1: a cobbled street with a lamp post at each shop */
+  background: linear-gradient(#6b5a45 0 3px, transparent 3px calc(100% - 4px), #4c3c2a calc(100% - 4px)),
+    repeating-linear-gradient(90deg, #9a8466 0 15px, #7a6750 15px 17px), #9a8466;
+  border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.35); }
+.mk-lamp { position: relative; top: -16px; width: 13px; height: 13px; border-radius: 50%; background: #5a4a36; box-shadow: inset 0 0 0 2px rgba(255,255,255,.3); transition: background .4s, box-shadow .4s; }
+.mk-lamp::after { content: ''; position: absolute; left: 5px; top: 12px; width: 3px; height: 16px; background: #2e2116; border-radius: 1px; }
 .mk-lamp.on { background: #ffd54a; box-shadow: 0 0 12px 4px rgba(255,213,74,.85); }
 .mk-lamp.flare { animation: mk-flare .8s ease; }
 @keyframes mk-flare { 0% { box-shadow: 0 0 0 0 rgba(255,230,120,1); } 50% { box-shadow: 0 0 22px 10px rgba(255,213,74,.9); } }
-.mk-wagon { background-color: #fff3d6; position: absolute; top: -12px; left: calc(6px + var(--p, 0) * (100% - 52px)); width: 40px; height: 50px; border-radius: 50% 50% 12px 12px; background-size: 120%; background-position: 50% 8%;
-  border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.4); transition: left .8s cubic-bezier(.3,1.3,.5,1); }
+.mk-wagon { position: absolute; bottom: 2px; left: calc(4px + var(--p, 0) * (100% - 86px)); width: 82px; height: 70px; transition: left .8s cubic-bezier(.3,1.2,.5,1); filter: drop-shadow(0 3px 3px rgba(0,0,0,.45)); }
+.mk-cart { position: absolute; left: 0; bottom: 0; width: 82px; height: 52px; overflow: visible; }
+.mk-face { position: absolute; left: 34px; top: 0; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; background-color: #fff3d6; background-size: 125%; background-position: 50% 10%; }
+.mk-wh { transform-box: fill-box; transform-origin: center; }
+.mk-wagon.go .mk-wh { animation: mk-wh .85s cubic-bezier(.3,.8,.5,1); }
+.mk-wagon.back .mk-wh { animation: mk-wh-b .4s ease-in; }
+@keyframes mk-wh { to { transform: rotate(540deg); } }
+@keyframes mk-wh-b { to { transform: rotate(-300deg); } }
+.mk-wagon.go .mk-face { animation: mk-bob .85s ease; }
+@keyframes mk-bob { 30% { transform: translateY(-3px) rotate(-6deg); } 60% { transform: translateY(1px) rotate(3deg); } }
 .mk-jolt .mk-wagon { transition: left .35s ease-in; }
+.mk-s-clock .mk-sclock { display: none; }   /* never a second clock beside the one he reads */
+.mk-sclock { position: absolute; right: -14px; top: -30px; width: 40px; height: 40px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+.mk-sclock svg { width: 100%; height: 100%; } .mk-sclock line { transition: transform .8s ease; }
+.mk-final .mk-sclock { animation: mk-sc 1.2s ease-in-out infinite; } .mk-final .mk-sclock circle:first-child { fill: #ffe9a8; }
+@keyframes mk-sc { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg) scale(1.08); } 75% { transform: rotate(8deg) scale(1.08); } }
+.gk-still .mk-sclock { animation: none !important; }
 
 .mk-guide { position: absolute; left: 14px; bottom: 16px; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; z-index: 2; }
 .mk-shmuli { width: 130px; height: 190px; background-size: cover; background-position: 50% 0; border-radius: 18px; border: 4px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
@@ -127,7 +145,7 @@ body { font-family: 'Andika', system-ui, sans-serif; background: #2b2118; color:
   .mk-pick { min-width: 80px; font-size: 22px; padding: 10px 12px; }
   .mk-title h1, .mk-map h1, .mk-end h1 { font-size: 34px; }
 }
-.gk-still .mk-shop, .gk-still .mk-paint, .gk-still .mk-wagon { animation: none !important; transition: none !important; }
+.gk-still .mk-shop, .gk-still .mk-paint, .gk-still .mk-wagon, .gk-still .mk-wh, .gk-still .mk-face { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .mk-shop, .mk-paint, .mk-shmuli { animation: none !important; } }
 /* Shmuli stands over the street (a cut-out): no card, a soft shadow */
 .mk-shmuli { background-size: contain; background-repeat: no-repeat; background-position: 50% 100%; border: 0; border-radius: 0; box-shadow: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }

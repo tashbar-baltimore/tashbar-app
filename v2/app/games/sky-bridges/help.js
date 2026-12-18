@@ -44,6 +44,9 @@
     LN: [['In y = mx + b, m is the number with x: the slope.', 'b is the number added: where the line crosses the y-axis. b = y \u2212 m \u00d7 x.'], ['Example: y = 4x + 9. The slope is 4. It crosses at 9.', 'Example: slope 3, through (1, 8). b = 8 \u2212 3 \u00d7 1 = 5.']],
     MS: [['Share first: times everything in the brackets.', 'Put like terms together. Then undo the plus or minus, then the times.'], ['Example: 2(x + 4) = 14. 2x + 8 = 14. 2x = 6. x = 3.', 'Example: 4x + x + 2 = 17. 5x + 2 = 17. 5x = 15. x = 3.']],
     SY: [['Set them equal: where the lines meet, the two y\'s are the same.', 'Swap in: put what y equals in place of y. Or add them: the y\'s cancel.'], ['Example: y = 2x and y = x + 3. 2x = x + 3, so x = 3.', 'Example: x + y = 10 and x \u2212 y = 2. Add them: 2x = 12, x = 6.']],
+    NL: [['Linear: the same step each time. Not linear: the steps change.', 'Find the steps first. Doubling: times 2. Squares: the steps grow by 2 (3, 5, 7, 9).'], ['Example: 9, 18, 36, 72. It doubles: 72 \u00d7 2 = 144.', 'Example: y = x\u00b2 + 6. x = 2: 2 \u00d7 2 = 4, + 6 = 10.']],
+    RT: [['\u221a asks: what times itself makes it?', '\u221b asks: what three times makes it?'], ['Example: \u221a289 = 17, because 17 \u00d7 17 = 289.', 'Example: \u221b729 = 9, because 9 \u00d7 9 \u00d7 9 = 729.']],
+    RL: [['Rational: it can be a fraction. A decimal that ends or repeats is rational.', 'Irrational: \u221a of a number that is not a perfect square, and \u03c0. They never end and never repeat.'], ['Example: 0.9 = 9/10. \u221a16 = 4: rational.', 'Example: \u221a17 and 3\u03c0 are irrational.']],
     XP: [['Times adds the powers. Divide takes them away.', 'A power of a power multiplies. A big number: count how many places the point jumps.'], ['Example: 3\u00b2 \u00d7 3\u00b3 = 3\u2075.', 'Example: 4,200 = 4.2 \u00d7 10\u00b3. The point jumps 3 places.']],
     Q7: [['Do the opposite to both sides.', 'Check: put your answer back in.'], ['Example: x + 3 = 10. Take 3 from both sides: x = 7.', 'Example: 2x = 18. Divide both sides by 2: x = 9.']] };
   function steps(it) {
@@ -127,6 +130,12 @@
       [/\(x \+/, 'Example: 2(x + 4) = 14. Share first: 2x + 8 = 14. 2x = 6. x = 3.'], [/x \+ \d+x/, 'Example: 4x + x + 2 = 17. 5x + 2 = 17. 5x = 15. x = 3.']],
     SY: [[/They meet/, 'Example: y = 4x \u2212 1 and y = x + 8. 4x \u2212 1 = x + 8. 3x = 9. x = 3.'], [/Where they meet/, 'Example: y = 3x + 1 and y = x + 7. 2x = 6, x = 3. Then y = 3 + 7 = 10.'],
       [/^y = \d+x and/, 'Example: y = 6x and x + y = 14. x + 6x = 7x = 14. x = 2.'], [/^x \+ y/, 'Example: x + y = 10 and x \u2212 y = 2. Add them: 2x = 12. x = 6.']],
+    NL: [[/^y: \d+, \d+, \d+, \d+/, 'Example: 9, 18, 36, 72 doubles: 72 \u00d7 2 = 144. 11, 14, 19, 26 has steps 3, 5, 7, so next 9: 26 + 9 = 35.'], [/^y = x/, 'Example: y = x\u00b2 + 6. When x = 2: 2 \u00d7 2 = 4, then + 6: y = 10.'],
+      [/Tiles/, 'Example: side 5. Tiles: 5 \u00d7 5 = 25.'], [/Fence/, 'Example: side 5. Fence: 4 \u00d7 5 = 20.']],
+    RT: [[/^\u221a/, 'Example: \u221a289. 17 \u00d7 17 = 289, so \u221a289 = 17.'], [/^\u221b/, 'Example: \u221b729. 9 \u00d7 9 \u00d7 9 = 729, so \u221b729 = 9.'],
+      [/area/, 'Example: area 324. Side \u00d7 side = 324. \u221a324 = 18.'], [/cubes/, 'Example: 729 small cubes. 9 \u00d7 9 \u00d7 9 = 729: 9 on an edge.']],
+    RL: [[/= \{in\}\//, 'Example: 0.9 = ?/10. 0.9 \u00d7 10 = 9. So 0.9 = 9/10.'], [/= 1\/\{in\}/, 'Example: 0.04 = 1/?. 1 \u00f7 25 = 0.04. So 1/25.'],
+      [/Irrational count/, 'Example: \u221a17, 4, 3\u03c0, 1/2. \u221a17 and 3\u03c0 never end or repeat: 2.'], [/rational one/, 'Example: \u221a17, \u221a16, \u03c0. 16 = 4 \u00d7 4, so \u221a16 = 4: rational. The answer is 16.']],
     XP: [[/^[\d,]+ = [\d.]+ \u00d7/, 'Example: 4,200 = 4.2 \u00d7 10\u00b3. The point jumps 3 places.'], [/^\(/, 'Example: (6\u00b2)\u2075 = 6\u00b9\u2070. 2 \u00d7 5 = 10.'],
       [/\u00f7/, 'Example: 6\u2079 \u00f7 6\u00b2 = 6\u2077. 9 \u2212 2 = 7.'], [/\u00d7/, 'Example: 6\u00b2 \u00d7 6\u00b3 = 6\u2075. 2 + 3 = 5.']] };
   function howTo(it) { if (it.op === 'ex') { var kx = (EXK[it.lv] || []).filter(function (k) { return k[0].test(String(it.t)); })[0]; if (kx) return { steps: steps(it), example: kx[1] };
