@@ -1346,7 +1346,7 @@ async function loadToday(b) {
  } catch (e) { console.error('today', e); }
 }
 function showDoor() { const d = boy && boy.day, st = TODAY && d ? TODAY.doorState(d) : {start: false, glow: false};
-$('#mstep').hidden = !st.start; document.body.classList.toggle('haswork', !!st.start); if (road && road.morning && TODAY) road.morning(TODAY.morningDoor, st.glow); }
+$('#mstep').hidden = !st.start; if (st.glow && !document.body.classList.contains('haswork')) self.RoyalSound?.play('royal-morning-light'); document.body.classList.toggle('haswork', !!st.start); if (road && road.morning && TODAY) road.morning(TODAY.morningDoor, st.glow); }
 /* the preview school: 6666 is a boy with work today (math, reading, writing core; science, an elective, a trade as add-ons); others have none */
 const demoDay = b => b && b.code === '6666' ? TODAY.DEMO_DAY : null;
 function openToday(p, rooms) {
@@ -1359,7 +1359,7 @@ function openToday(p, rooms) {
    if (DEMO) { g.note('Preview: ' + piece.name + ' opens here.'); setTimeout(() => done(piece.id), 1400); return; }   /* the preview has no real lessons: it shows the gold mark */
    g.note(piece.name + ' is coming to 2.0');
   }});
- const done = id => { if (!boy || !boy.day) return; boy.day = TODAY.markDone(boy.day, id); g.update(boy.day); showDoor(); };
+ const done = id => { if (!boy || !boy.day) return; boy.day = TODAY.markDone(boy.day, id); self.RoyalSound?.play(boy.day.complete ? 'royal-garden-glow' : 'royal-done-mark'); g.update(boy.day); showDoor(); };
  back.addEventListener('click', () => { g.el.hidden = false; back.hidden = true; g.focusFirst(); });
  g.focusFirst();
 }
