@@ -271,8 +271,9 @@ export async function createYard(canvas) {
   }
   /* number boards over wagons (for comparing and lining up) */
   function board(text, hot) { const c = document.createElement('canvas'); c.width = 320; c.height = 140; const x = c.getContext('2d');
-    x.fillStyle = hot ? '#ffe07a' : '#fff3d8'; x.strokeStyle = '#6b4320'; x.lineWidth = 12; x.beginPath(); x.roundRect(8, 8, 304, 124, 26); x.fill(); x.stroke();
-    x.fillStyle = '#2b1d10'; x.font = '900 ' + (String(text).length > 6 ? 70 : 92) + 'px Andika, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 160, 76, 284);   /* big loads (754,320; '1: 754,320') fit the board */
+    x.fillStyle = hot === 'wrong' ? '#ffd9cf' : hot ? '#ffe07a' : '#fff3d8'; x.strokeStyle = '#6b4320'; x.lineWidth = 12; x.beginPath(); x.roundRect(8, 8, 304, 124, 26); x.fill(); x.stroke();
+    x.fillStyle = '#2b1d10'; x.font = '900 ' + (String(text).length > 6 ? 70 : 92) + 'px Andika, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 160, 76, 284);
+    if (hot === 'wrong') { const tw = Math.min(284, x.measureText(text).width); x.strokeStyle = '#c0392b'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(160 - tw / 2 - 6, 80); x.lineTo(160 + tw / 2 + 6, 72); x.stroke(); }   /* YARD-CS3-FIX2: his wrong number, crossed out on the wagon's own sign (RULES 15) */   /* big loads (754,320; '1: 754,320') fit the board */
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); s.scale.set(1.5, 0.66, 1); s.renderOrder = 9; return s; }
 
   let wagons = [];   /* { g, n, load, x, tx, board } */
@@ -296,7 +297,7 @@ export async function createYard(canvas) {
     else if (L.userData.w * s > room) L.scale.x = room / L.userData.w;   /* The Quarry: smaller all over, never squeezed (a cube stays a cube) */ cg.add(L); w.load = L;
     L.userData.tags.forEach(t => t.scale.set(t.userData.base[0] / L.scale.x, t.userData.base[1] / L.scale.y, 1));
   }
-  function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; const sc = w.board.scale.clone(), at = w.board.position.clone(); w.g.remove(w.board); w.board = board(text, hot); w.board.scale.copy(sc); w.board.position.copy(at);   /* YARD-K review: keep the sign where it hung (it was moved onto the load) */ w.g.add(w.board); }
+  function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; const sc = w.board.scale.clone(), at = w.board.position.clone(); w.g.remove(w.board); w.board = board(text, hot); if (hot === 'wrong') w.wrongSeen = true; w.board.scale.copy(sc); w.board.position.copy(at);   /* YARD-K review: keep the sign where it hung (it was moved onto the load) */ w.g.add(w.board); }
 
   /* ---------- particles: dust and gold sparkle ---------- */
   function dotTex(rgb) { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const g = x.createRadialGradient(16, 16, 0, 16, 16, 15); g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); }
@@ -464,7 +465,7 @@ export async function createYard(canvas) {
     busy() { return !!lift; },
     stats() { return { pr, stones: laid.length, wagons: wagons.map(w => w.n) }; },
     /* RULES 15: what his miss shows (the test reads it): ghosts where pieces are missing, extras that fell off */
-    missFx() { const o = { ghosts: 0, extras: 0, fallen: 0, marks: 0 }; wagons.forEach(w => ((w.load && w.load.userData.fx) || []).forEach(f => { if (f.k === 'mark') { o.marks++; return; } if (f.k === 'ghost') o.ghosts++; else { o.extras++; if (f.done) o.fallen++; } })); return o; },
+    missFx() { const o = { ghosts: 0, extras: 0, fallen: 0, marks: 0, signs: wagons.filter(w => w.wrongSeen).length }; wagons.forEach(w => ((w.load && w.load.userData.fx) || []).forEach(f => { if (f.k === 'mark') { o.marks++; return; } if (f.k === 'ghost') o.ghosts++; else { o.extras++; if (f.done) o.fallen++; } })); return o; },
     onFall(f) { SFX_FALL = f || (() => {}); },
     /* RULES 15 for the wagon taps: the wagon he picked rocks; the deciding place glows on each load; lined-up wagons roll into the right order */
     rock(i) { const w = wagons[i]; if (w) { w.tip = 1.4; SFX_FALL(); } },
