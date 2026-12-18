@@ -93,7 +93,7 @@
    "wrong_answers": [],
    "notes": [
     "Both alts in. Small (unused tiles are allowed): 'You write!' (from 'You are right!' + write) and 'Abba says you write.' are short right lines a boy is unlikely to build; add them to alt at the next touch to be safe.",
-    "CORRECTION (3L2, 02:55, MISTAKES 104): the note above was wrong. 'You write!' and 'Abba says you write.' keep the wrong word, so they must never go in alt; a Fix it build whose wrong word can tag on becomes a tap on the wrong word (RD did this in b1982589d)."
+    "CORRECTION (3L2, 02:52 UTC, MISTAKES 104): the note above was wrong. 'You write!' and 'Abba says you write.' keep the wrong word, so they must never go in alt; a Fix it build whose wrong word can tag on becomes a tap on the wrong word (RD did this in b1982589d)."
    ]
   }
  },
