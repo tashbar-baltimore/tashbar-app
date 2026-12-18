@@ -67,12 +67,27 @@ module.exports = async function (browser) {
         if (seen === 0) await shot('message');
         const miss = missed < misses && no.length && seen % 3 === 1;
         const v = miss ? no[0] : keys[0];
-        await pg.click('.wt-card [data-v="' + v.replace(/"/g, '\\"') + '"]');
+        const sel = '.wt-card [data-v="' + v.replace(/"/g, '\\"') + '"]';
+        await pg.click(sel);
+        /* the beam swings from the lamp onto what he tapped (GAME6-1 review) */
+        await pg.waitForTimeout(500); if (seen === 0) await shot('aim');
+        const bm = await pg.evaluate(s => { const t = window.__tower.state(), b = document.querySelector(s).getBoundingClientRect(), a = document.querySelector('#aim').getBoundingClientRect();
+          const tx = b.left + b.width / 2, ty = b.top + b.height / 2, ex = t.lamp.x + Math.cos(t.aim.ang * Math.PI / 180) * t.aim.len, ey = t.lamp.y + Math.sin(t.aim.ang * Math.PI / 180) * t.aim.len;
+          return { off: Math.hypot(ex - tx, ey - ty), on: document.querySelector('#aim').classList.contains('on'), box: a.width > 20 }; }, sel);
+        if (!bm.on || !bm.box || bm.off > 25) out.fails.push('Word Tower ' + tag + ': the beam did not land on his pick (' + JSON.stringify(bm) + ')');
         if (miss) {
           missed++; await pg.waitForSelector('.gk-miss', { timeout: 5000 }); await pg.waitForTimeout(400); await shot('miss');
+          const sm = await pg.evaluate(s => ({ shown: !!document.querySelector('.wt-show, .wt-ok'), dim: document.querySelector(s).disabled, moved: [document.documentElement, document.body, document.querySelector('#ui'), document.querySelector('.wt-play')].some(e => e && (e.scrollLeft || e.scrollTop)) }), sel);
+          if (sm.moved) out.fails.push('Word Tower ' + tag + ': the scene scrolled away on a miss');
+          if (sm.shown) out.fails.push('Word Tower ' + tag + ': a miss showed the answer');
+          if (!sm.dim) out.fails.push('Word Tower ' + tag + ': his wrong pick is not dimmed');
           const how = await pg.$('.gk-miss .gk-how'); if (how && missed === 1) { await how.click(); await pg.waitForSelector('.wt-why'); await shot('how'); await pg.click('.wt-why button'); }
           else await pg.click('.gk-miss .gk-gotit');
-        } else { await pg.waitForTimeout(950); if (seen === 1) await shot('right'); }
+          await pg.waitForTimeout(300);
+          const same = await pg.evaluate(() => window.__tower.state().cur);
+          if (same.i !== st.cur.i || same.seq !== st.cur.seq) out.fails.push('Word Tower ' + tag + ': after a miss the same message did not stay');
+        } else { await pg.waitForTimeout(500); if (seen === 1) await shot('right');
+          await pg.waitForFunction(q => (window.__tower.state().cur || {}).seq !== q || document.querySelector('.gk-pay, .wt-end'), st.cur.seq, { timeout: 15000 }); }
         seen++;
       }
       if (all) {
@@ -83,7 +98,7 @@ module.exports = async function (browser) {
         if (s.firsts !== 8 - missed) out.fails.push('Word Tower ' + tag + ': ' + s.firsts + ' first-try, want ' + (8 - missed));
         await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
         if (posted.indexOf('half-done') < 0) out.fails.push('Word Tower ' + tag + ': Back to the lesson did not post half-done');
-        else out.oks.push('Word Tower ' + tag + ': opened at ' + lv.id + ' from the lesson, played the night with ' + missed + ' misses (each came back), payoff and end card, ' + s.firsts + ' paid, Back to the lesson posts half-done');
+        else out.oks.push('Word Tower ' + tag + ': opened at ' + lv.id + ' from the lesson, played the night with ' + missed + ' misses (he found each one himself, the answer never shown), the beam on every pick, payoff and end card, ' + s.firsts + ' paid, Back to the lesson posts half-done');
       } else out.oks.push('Word Tower ' + tag + ': first ' + seen + ' messages played');
       if (wide) out.fails.push('Word Tower ' + tag + ': wider than the screen on ' + wide + ' messages');
       if (errs.length) out.fails.push('Word Tower ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
