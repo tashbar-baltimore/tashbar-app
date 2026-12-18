@@ -334,12 +334,12 @@ body.inkk{overflow:hidden}
 .kkscene.opening img.kkyanky{animation:kkup 3.6s cubic-bezier(.4,.1,.6,1) .3s forwards}
 @keyframes kkup{0%{bottom:-4%;height:60%;opacity:0}12%{opacity:1}100%{bottom:31%;height:22%;opacity:.9}}
 /* the General and his scroll */
-.kkguide{position:absolute;left:1.5vw;bottom:0;display:flex;align-items:flex-start;gap:4px;max-width:min(600px,62vw);opacity:0;transform:translateX(-60px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.kkguide{position:absolute;left:1.5vw;bottom:0;display:flex;align-items:flex-start;gap:4px;max-width:min(600px,62vw);opacity:0;transition:opacity .45s ease}   /* HOS-1218-9: he is simply there; no sliding in and out */
 .kkguide.in{opacity:1;transform:none}
 .kkgen-wrap{position:relative;height:min(58vh,560px);aspect-ratio:596/1113;flex:none;margin-right:-2%}
-.kkgen{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .28s ease;
+.kkgen{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .2s ease .22s;z-index:0;
  transform-origin:50% 100%;animation:kkbreathe 3.8s ease-in-out infinite;filter:drop-shadow(0 14px 22px #000a)}
-.kkgen.on{opacity:1}
+.kkgen.on{opacity:1;z-index:1;transition-delay:0s}   /* HOS-1218-9: the new pose comes in over the old one, then the old one goes: he never turns see-through */
 .kkguide.court{top:54px;bottom:auto}.kkguide.court .kkgen-wrap{height:min(34vh,300px)}.kkguide.court .kkscroll{margin-top:3vh}
 @keyframes kkbreathe{50%{transform:scale(1.006,1.014)}}
 .kkscroll{position:relative;margin-top:7vh;background:linear-gradient(170deg,#fffdf4,#f7ead0);color:#3a2a10;border:2px solid #d9b45a;border-radius:18px;padding:14px 20px;box-shadow:0 16px 40px #000a,inset 0 0 0 4px #fff8;opacity:0}
@@ -649,7 +649,7 @@ body.inkk{overflow:hidden}
 .kkname .glint{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff9 50%,transparent 60%);transform:translateX(-120%);animation:kkglint 3.2s ease-in-out 2.4s infinite}
 @keyframes kkglint{40%,100%{transform:translateX(120%)}}
 .kkname.away{opacity:0;transform:translate(-50%,-50%) scale(1.4);pointer-events:none}
-.kkguide.away{opacity:0;transform:translateX(-60px);transition:opacity .6s,transform .8s}
+.kkguide.away{opacity:0;transition:opacity .35s}
 @keyframes kknamein{from{opacity:0;transform:translate(-50%,-10%) scale(.6)}}
 .kkdoor .kkhang{animation:kkhangbob 4.5s ease-in-out infinite;animation-delay:calc(var(--i) * -.8s)}
 @keyframes kkhangbob{50%{transform:translateX(-50%) translateY(-.35em) rotate(.6deg)}}
@@ -867,3 +867,17 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkshown{animation:kkshown 1s ease-in-out 2}
 .myshelf .shelfslot.next{animation:none;box-shadow:0 0 12px #ffd34d}
 @media(prefers-reduced-motion:no-preference){.tr-ring{animation:ringp 1s ease-in-out 3}}
+/* HOS-1218-8: a small picture of what is inside each door, its name under it (never on the picture) */
+.kkplaque .kkpic{width:64px;height:44px;object-fit:cover;border-radius:9px;border:2px solid #fff3b0aa;margin-bottom:4px;display:block;box-shadow:0 2px 8px #0006}
+.kkplaque:has(.kkpic){padding-top:8px}
+/* on the 3D doors the picture sits in the sign that hangs under the door */
+.kkhang .kkpic{width:4.2em;height:2.9em;object-fit:cover;border-radius:.5em;border:2px solid #fff3b0aa;margin-bottom:.25em;display:block}
+@media (max-width:600px){.kkplaque .kkpic{width:46px;height:32px;margin-bottom:2px}}
+/* HOS-1218-7: one path. A shut door wears a lock and steps back; a tap on it makes the gold door call him */
+.kkshut{filter:saturate(.45) brightness(.82)}
+.kkplaque.kkshut:hover{transform:none;box-shadow:none}
+.kklock{position:absolute;top:-8px;right:-8px;font-style:normal;font-size:18px;line-height:1;background:#1c2340;border:2px solid #fff3b0;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;box-shadow:0 2px 6px #0008}
+.kkdock .kkplaque{position:relative}
+.kkcall{animation:kkcall .5s ease-in-out 3}
+@keyframes kkcall{50%{transform:scale(1.14);box-shadow:0 0 0 5px #fff6c8,0 0 56px 20px #ffe58a}}
+@media (prefers-reduced-motion:reduce){.kkcall{animation:none;box-shadow:0 0 0 5px #fff6c8,0 0 56px 20px #ffe58a}}

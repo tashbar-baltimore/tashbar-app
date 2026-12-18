@@ -70,7 +70,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  ok(await p.evaluate(w=>{ try{ return Object.values(JSON.parse(localStorage.getItem('kriahsite:db')).states).some(s=>((s.heart||{}).shelf||[]).includes(w)); }catch(e){ return false; } }, cw.w), W+': a word put on his shelf is saved at once');
  await p.click('.roomcard [data-go=court]');   /* from a courtyard door, back to the courtyard */ await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(1500);
  // his shelf hangs in My palace as his banner; a tap on it opens the Treasury (one door)
- await p.click(W>1000?'.kkdoor[data-door=map]':'.kkdock [data-door=map]',{force:true}); await p.waitForSelector('.palace',{timeout:15000});
+ await KK.openDoors(p); await p.click(W>1000?'.kkdoor[data-door=map]':'.kkdock [data-door=map]',{force:true}); await p.waitForSelector('.palace',{timeout:15000});
  const ps=await p.evaluate(()=>{ const s=document.querySelector('.palshelf'), r=s&&s.getBoundingClientRect(); return s?{w:(s.querySelector('b')||{}).textContent, n:s.querySelectorAll('.shelfw').length, fits:r.left>=0&&r.right<=innerWidth+1}:null; });
  ok(ps && ps.n===1 && ps.w===cw.w && ps.fits, W+': My palace shows his shelf as his banner (his word, fits)');
  if(W<1000) await p.screenshot({path:out+'/heart-palace-'+W+'.png'});
