@@ -1,0 +1,25 @@
+{
+ "id": "SKY-L4L7",
+ "batch": "SKY-L4L7 (The Sky Bridges: 7 new levels for passed lessons that said '(game to find)': c7 AR area5, UN unit5, PL plot5, NG neg5, AN ang5; c9 CI circ8, GV geo8; 167 cards)",
+ "reviewer": "independent (built none of the Sky Bridges levels; made only the map screen today): session_01RHWB483mkBjRKNyHvbWJFX, REV-3 (claude/claim-v2-review-3)",
+ "date": "2026-12-18",
+ "kind": "game step",
+ "version": "81de49b78",
+ "verdict": "Pass",
+ "scores": {
+  "look": 4,
+  "correctness": 5,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4,
+  "skill": 4
+ },
+ "wrong": [],
+ "checked": "Worked all 167 cards by hand from the built bank (SKYBANK.item/judge/choices). AR 24: rug areas (7x3=21 ... 11x6=66), fence perimeters (9+2+9+2=22 ... 10+7+10+7=34), missing side from area (24/4=6 ... 44/4=11) and from perimeter (26-8=18, half 9 ... 18-4=14, half 7): all right; slips are the lesson's own (perimeter for area, half the fence, the number left before halving). UN 24: ft/in, yd/ft, lb/oz, hr/min, min/sec, m/cm (x12, x3, x16, x60, x100), mixed units (2 ft 5 in = 29 ... 4 yd 2 ft = 14), board and rope stories (72-8=64, 60-9=51, 36+10=46, 48+7=55, 84-20=64, 24+11=35): all right. PL 24: six lists of 5 seedlings, mode, median (always the 3rd, lists sorted), range and 'taller than' (counts strictly taller): all right. NG 24: up from below 0 (−4 to 9 = 13 ...), up between two negatives (−12 to −5 = 7 ...), a drop below 0 (3 drop 8 = −5 ...), the colder of two (−9 vs −2: −9 ...): all right, the minus printed before the box. AN 24: protractor rows told in words (inside 0 -> inside number), adjacent sums, whole minus part, 90 and 180 minus a part: all right. CI 23: 3.14 x d with d 50-200, turns x 157 or 314, d and r back from around (12.56/3.14=4 ... 56.52/3.14=18, r 9): all right. GV 24: triangle prism b x h / 2 x length (6x4/2x10=120 ...), box (5x4x3=60 ...), cylinder r=5 (78.5 x h: 157, 314, 471) and h back from V (157 ... 942 -> 2 ... 12): all right. Method lines match each lesson (neg5 'Up to 0 first', ang5 inside/outside row, plot5 'the middle seedling', circ8 3.14 x d, geo8 'Base: ...', unit5 'x 12 ... then add'). Played (scale 1) at 390x844: AN, UN, NG, PL, GV (with a miss); at 1366x768: GV, CI, AN (with a miss): each opens at its own level from ?lv=, type, Check the beam and Who's right? turns came, the miss drops the short beam with one line and he builds it right; nothing wider than the screen; 0 page errors. half.js maps all 7 lessons (neg5 by lv 'NG', it has no skill code).",
+ "notes": [
+  "SHOULD (skill, visual support): AN's protractor cards are words only ('From the outside 0: 60 inside, 120 outside'). ang5 teaches reading the row on a drawn protractor; a small drawn protractor on these 6 cards (the two rows, the 0 he starts from lit) would make them the lesson's skill, not a rule about words.",
+  "SMALL: GV cards show no unit ('Triangle prism: b 4, height 5, length 8. V = ?'); the why line says cubic cm. Add 'cm' to the card (and 'base 4' for 'b 4', which a boy may not read as base).",
+  "SMALL (engine, not this batch): on a miss in an 'ex' level the line repeats the card with the answer ('Box: 5 by 4, height 3. V = 60.'); the worked line ('Base: 5 x 4 = 20. x 3 = 60') would teach more in the same space.",
+  "SMALL: NG's skill field in bank.js is 'g4-math/neg5' (the lesson has no skill code); it works through half.js lv 'NG'. When neg5 gets a code, put it on the level."
+ ]
+}
