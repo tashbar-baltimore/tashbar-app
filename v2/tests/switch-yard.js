@@ -62,27 +62,29 @@ module.exports = async function (browser) {
   }
   /* plays cars with real taps; miss: the car numbers (0 = first) he gets wrong on purpose. Stops at the end card or after max cars. */
   async function play(f, tag, miss, max) {
-    let k = 0, missed = 0, small = '', wide = false, again = 0, sawWhy = false, golds = 0, cuts = 0, cutSmall = ''; const firstRight = [];
+    let k = 0, missed = 0, small = '', wide = false, again = 0, sawWhy = false, golds = 0, cuts = 0, cutSmall = '', cutC0 = 0, cutMiss = false, cutAgain = false; const firstRight = [];
     for (; k < max; k++) {
       await f.waitForFunction(() => { const s = window.__sw.state(); return !s.lv || s.armed; }, null, { timeout: 90000 });
       const s = await f.evaluate(() => window.__sw.state()); if (!s.lv) break;
-      if (s.cur.again || (s.cur.cut && s.cur.cut.cars.some(c => c.again))) again++;
+      if (s.cur.again) again++;
       if (await f.evaluate(() => /Golden car/.test((document.querySelector('.sw-tag') || {}).textContent || ''))) golds++;
-      if (s.cur.cut) {   /* NEVER BEND 12: a cut of cars, tap every car for the track; a miss flips one car */
-        const cars = s.cur.cut.cars, truth = cars.map(c => c.word ? c.word === B.judge(c.lv, c.i, '').right : B.judge(c.lv, c.i, '').right === s.cur.cut.target);
-        const m = !s.cur.again && miss.indexOf(k) >= 0, tap = truth.map((t, j) => m && j === 0 ? !t : t);
-        if (cars.length < 3 || truth.filter(Boolean).length < 1) cutSmall = cutSmall || cars.length + ' cars, ' + truth.filter(Boolean).length + ' to tap';
-        if (!tap.some(Boolean)) tap[truth.indexOf(false)] = true;   /* he must tap at least one: a miss that taps a wrong car */
-        small = small || await f.evaluate(() => { const b = [...document.querySelectorAll('.sw-chip')].find(b => b.getBoundingClientRect().height < 63.5); return b ? Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
-        const c0 = s.stage.cents;
-        for (let j = 0; j < tap.length; j++) if (tap[j]) await f.click('.sw-chip[data-c="' + j + '"]');
-        await f.click('#send'); cuts++;
-        const mm = tap.some((t, j) => t !== truth[j]);
-        if (mm) { missed++; await f.waitForSelector('#nextcar', { timeout: 60000 }); sawWhy = sawWhy || await f.evaluate(() => /goes to|this one/.test((document.querySelector('.sw-why.no') || {}).textContent || ''));
+      if (s.cur.cut) {   /* NEVER BEND 12 (SW-GDIR-4): a cut of 4-5 cars, one lever pull per car; it pays once, only when every car is right the first time */
+        const cut = s.cur.cut, tracks = new Set(cut.cars.map(c => B.judge(c.lv, c.i, '').right));
+        if (cut.k === 0) { cuts++; cutC0 = s.stage.cents; cutMiss = false; cutAgain = cut.cars.every(c => c.again);
+          if (cut.n < 4 || (!B.PAIR[B.level(s.lv).op] && tracks.size < 2)) cutSmall = cutSmall || cut.n + ' cars, ' + tracks.size + ' tracks'; }
+        const a = B.judge(s.cur.lv, s.cur.i, '').right, it = B.item(s.cur.lv, s.cur.i);
+        const m = !s.cur.again && cut.k === 0 && miss.indexOf(k) >= 0, pick = m ? it.levers.find(v => v !== a) : a;   /* k counts cuts here: a miss is the cut's first car */
+        small = small || await f.evaluate(() => { const b = [...document.querySelectorAll('.sw-lv')].find(b => b.getBoundingClientRect().height < 63.5); return b ? Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
+        if (it.levers.length < 2) cutSmall = cutSmall || 'a car with ' + it.levers.length + ' levers';
+        await f.click('.sw-lv[data-k="' + it.levers.indexOf(pick) + '"]');
+        if (m) { missed++; cutMiss = true; await f.waitForSelector('#nextcar', { timeout: 60000 }); sawWhy = sawWhy || await f.evaluate(() => /goes to/.test((document.querySelector('.sw-why.no') || {}).textContent || ''));
+          const mid = await f.evaluate(() => window.__sw.state().stage.cents); if (cut.k < cut.n - 1 && mid !== cutC0) firstRight.push(false);   /* nothing is paid in the middle of a cut */
           await f.click('#nextcar'); }
-        else { await f.waitForFunction(q => window.__sw.state().seq !== q || !window.__sw.state().lv, s.seq, { timeout: 60000 });
-          const c1 = await f.evaluate(() => window.__sw.state().stage.cents); firstRight.push(s.cur.again ? c1 === c0 : c1 > c0); }
+        else { if (cut.k < cut.n - 1) { const mid = await f.evaluate(() => window.__sw.state().stage.cents); if (mid !== cutC0) firstRight.push(false); }
+          await f.waitForFunction(q => window.__sw.state().seq !== q || !window.__sw.state().lv, s.seq, { timeout: 60000 }); }
+        if (cut.k === cut.n - 1 && !cutMiss) { const c1 = await f.evaluate(() => window.__sw.state().stage.cents); firstRight.push(cutAgain ? c1 === cutC0 : c1 > cutC0); }
         wide = wide || await f.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+        if (cut.k < cut.n - 1) k--;   /* the cut goes on: k counts it once */
         continue;
       }
       const a = B.judge(s.cur.lv, s.cur.i, '').right, it = B.item(s.cur.lv, s.cur.i);
@@ -104,7 +106,8 @@ module.exports = async function (browser) {
     if (firstRight.some(x => !x)) out.fails.push('Switch Yard ' + tag + ': pay wrong (a first-try right car unpaid, or a car that came back paid)');
     return { cars: k, missed, golds, cuts };
   }
-  try {   /* 1366x768: from a lesson, a whole line to the end card, then back to the lesson */
+  const ONLY = process.env.SW_ONLY || '';   /* SW_ONLY=1366 | 390:S5,J3 | g6: run one part (a builder's quick check); unset runs all */
+  if (!ONLY || ONLY === '1366') try {   /* 1366x768: from a lesson, a whole line to the end card, then back to the lesson */
     const { ctx, pg, f, errs } = await open(1366, 768, 'http://v2.test/games/switch-yard/index.html?skill=GRAM.L02.01&from=lesson', true);
     await f.waitForSelector('#go'); const t = await f.textContent('.sw-intro h1'); await f.click('#go');
     const r = await play(f, '1366 S1', [1, 5], 40);
@@ -117,7 +120,8 @@ module.exports = async function (browser) {
     else out.oks.push('Switch Yard 1366x768: from the lesson (GRAM.L02.01) ' + r.cars + ' cars with ' + r.missed + ' misses and ' + r.golds + ' golden cars to the end card (' + stars + ' stars), back to the lesson');
     await ctx.close();
   } catch (e) { out.fails.push('Switch Yard 1366: ' + String(e).slice(0, 200)); }
-  for (const lv of ['S5', 'E10', 'J3', 'K4', 'SS4', 'CP4', 'CS4', 'CX4', 'PL4', 'V14', 'RO4', 'PO4', 'W17', 'IS2', 'HH2', 'Y3', 'AG4', 'HV4', 'LV4', 'CM4']) {
+  const L390 = (ONLY.startsWith('390:') ? ONLY.slice(4).split(',') : ONLY ? [] : ['S5', 'E10', 'J3', 'K4', 'SS4', 'CP4', 'CS4', 'CX4', 'PL4', 'V14', 'RO4', 'PO4', 'W17', 'IS2', 'HH2', 'Y3', 'AG4', 'HV4', 'LV4', 'CM4']);
+  for (let q = 0; q < L390.length; q += 4) await Promise.all(L390.slice(q, q + 4).map(async lv => {   /* four lines at a time: each car is now pulled on its own lever, so one by one takes too long */
     try {
       const { ctx, f, errs } = await open(390, 844, 'http://v2.test/games/switch-yard/index.html?lv=' + lv);
       await f.waitForSelector('.sw-intro #go'); await f.click('.sw-intro #go');
@@ -127,9 +131,9 @@ module.exports = async function (browser) {
       else out.oks.push('Switch Yard 390x844 ' + lv + ': ' + r.cars + ' cars with a miss, ' + n + ' levers');
       await ctx.close();
     } catch (e) { out.fails.push('Switch Yard 390 ' + lv + ': ' + String(e).slice(0, 200)); }
-  }
+  }));
   /* G6: random tapping on a 4x slower computer (G6=1: the full 5 minutes; otherwise 30 seconds), then a right lever still works */
-  try {
+  if (!ONLY || ONLY === 'g6') try {
     const { ctx, pg, f, errs } = await open(1366, 768, 'http://v2.test/games/switch-yard/index.html');
     const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     const secs = process.env.G6 ? 300 : 30, t0 = Date.now(); let taps = 0; const seqs = new Set();
