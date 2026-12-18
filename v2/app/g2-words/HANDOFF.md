@@ -42,7 +42,7 @@ Session session_019CjfB6DGCuJjAeUUC4VjGr, 2026-12-17 (PROMPT-V6 seat 5).
 - NEXT (exact): wait for WS-G2-D-FIX2; then Level 3 spelling (her `spelling-g1-g3.md`), Units 30-31 first if program.json has them. 1L is free for a session with no review seat.
 - 15:20 UTC: WS-G2-D-FIX2 PASSED (REV3): Level 2 Units 1-30 all meet the rules. No Unit 31 in program.json. Level 3 spelling waits on her Grade 3 book (PLAN.md S3, too big; not in this account's Drive: searched 'spelling' titles). HOS QUESTION in the 1L row. 1L released.
 
-## 2026-12-18 03:00 UTC: session_01NmKrTheSif6umrBhqSUiss took 1L (and 1L0, 1L2) for PROMPT-V6 step 2 (MISTAKES 85)
+## 2026-12-18 02:40 UTC: session_01NmKrTheSif6umrBhqSUiss took 1L (and 1L0, 1L2) for PROMPT-V6 step 2 (MISTAKES 85)
 - DONE: Together "Who's right?" rotates who is right in every Word Study level. Level 2: Avi, Dovid, Chaim in turn (ws1-30); the right card's place follows its own pattern (0,0,1,1,...), and whoAsk still adds the third speller in a random place. Level 1 (g1-words): Shmuli, Eli, Naftali in turn, the right card in all 3 places. Level 5 ws10-28: Naftali, Avi, Shmuli, Eli, Dovid, Chaim (was Shmuli/Dovid only). Level 4: ws11 Avi right (was Naftali). Each name keeps his own picture; `pay` names the right boy; no other line named them.
 - ws13 (Level 2) had no third speller: `c: 'sho'` added (RULES 12).
 - Checks: `node docs/v2-all/program/whocheck.js`: Word Study 0 windows (grammar windows are 3L's). decodable.py 0 READS.
