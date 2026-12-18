@@ -149,20 +149,16 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.
 - REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of 9a75076 (LINE-EDIT 1): right, no Hebrew or teaching changed; of 8eefdf3 (LISTENER): right, no name or path leaves, metadata stripped.
 ### CLEAR-4, THE FIRST WEEK (session_01T4M7XpALF4RFgd8eCsqptm, 12-18 from 14:22 UTC)
-- Played: Moshe, 12 days (lessons 1-11 + the Fortress gate) at 390 and 1366 (play-week, OUT=); days 1-3 with full motion (3D) both sizes.
-- Done (quest.js, site.css, app.js `opens`): the stretch now comes right before "Show me" (its own diamond; never between two parts of the
-  teaching), with Yanky doing the move (kk-yanky-salute/-jump, kk2-yanky-cheer; no emoji); the check keeps its "Show me you have it!" line;
-  the end card's next step stands in its own band ("Now the Garden is open! Next time: Meet Veis"); every diamond gold at the end (W11);
-  the General says what the card shows (no "A new jewel" with 3 or 0); the first-try chest answers a tap. VOICE: 3 new lines les-jewels, les-done, les-chest.
-- FOR CLEAR-1 / CLEAR-2 (courtyard): after today's lesson (`K.S.pathDay===today()`) the end card says "Now the Garden is open!", but the
-  courtyard's one gold thing is still the next lesson's door ("Meet Veis") and the guide only says "Great work today". Make the Garden the
-  gold thing then (and the guide say "The Garden is open. Come play!"); the lesson door quiet with "Next time". At 390 the "Grown-up: read it
-  to him" tip covers Readers / the top bar (day 3).
-- Garden: the front game's name plate is the one gold thing (site.css). FOR CLEAR-5: "Catch the letter" wears a puzzle piece (ycw-ic-games): its own icon.
-- Scores: LESSONS-LOOK "CLEAR-4". play-clear (LESSONS=10, 14:55): every lesson card, stretch and end card at 1366 pass; left: courtyard
-  locks (CLEAR-1) and a model card's joining beats counted as "cover" mid-move (L2 card 8). FOR CLEAR-6: play-clear.js:108 can crash when
-  `.qok` goes between the look and the click (day 9): `.click(...).catch(()=>{})` as on the orbs.
-- Next: other CLEAR seats' open items; the courtyard after today's lesson myself if CLEAR-1/2 have not taken it by 16:00 UTC.
+- Played: Moshe 12 days (lessons 1-11 + the Fortress gate) at 390 and 1366; days 1-3 + the Garden with full motion; Yosef's day 1 (not passed).
+- Done (quest.js, site.css, app.js `opens`): the stretch comes right before "Show me" (its diamond), Yanky doing the move, never between two
+  parts of the teaching; the check keeps "Show me you have it!"; the end card's next step in its own band ("Now the Garden is open! Next
+  time: ..."; not passed: "... Tomorrow we practice this again"); every diamond gold at the end (W11); the General's words match the jewels;
+  the first-try chest answers a tap; the Garden's front game wears the one gold plate. VOICE: new lines les-jewels, les-done, les-chest.
+- Scores: LESSONS-LOOK "CLEAR-4". play-clear LESSONS=10: lesson cards, stretch and end pass at 1366.
+- FOR CLEAR-1: after today's lesson the 1366 courtyard's gold is still the next lesson; make the Garden the gold thing then (CLEAR-2 did
+  "Then the Garden opens" on the phone). FOR CLEAR-5: "Catch the letter" wears a puzzle piece (ycw-ic-games). FOR CLEAR-6: play-clear.js:108
+  crashes when `.qok` goes between the look and the click: `.catch(()=>{})` as on the orbs. Model card's joining beats count as "cover" mid-move.
+- Next: if CLEAR-1 has not taken the courtyard-after-lesson gold by 16:00 UTC, do it (gate.js, Chromebook). Waits on: nothing.
 ### CLEAR-CURRIC (session_01GJ5Wb9GDwgN81ChVTZZDy1, 12-18 from 14:30 UTC): all 6 CLEAR seats were taken; prompt step 2, curriculum
 - Found: every real word that fits an Alef-Beis lesson is already used; lessons with none had no real word in reach. Added 3 where one fits:
   Nun (גָּנָב, נָדָב), Tzadik (צָב), each replacing a made-up word (counts same). check-items, check-reader2 pass; ITEMS-SPELLED rebuilt.
