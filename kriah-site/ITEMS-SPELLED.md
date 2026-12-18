@@ -938,7 +938,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| כָּנָז | kaw-nawz | Kaf Kometz, Nun Kometz, Zayin | made-up |
+| גָּנָב | gaw-nawv (a thief) | Gimmel with a dot Kometz, Nun Kometz, Veis | real word |
 | נ | Nun | Nun | letter name |
 | נ · ג | Nun | answer: Nun (Which one is Nun?) | point to |
 | כָּ · חָ · נָ | kaw chaw naw | Kaf Kometz / Ches Kometz / Nun Kometz | row |
@@ -951,7 +951,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| כָּנָח | kaw-nawch | Kaf Kometz, Nun Kometz, Ches | made-up |
+| נָדָב | Naw-dawv (Nadav, a son of Aharon) | Nun Kometz, Daled Kometz, Veis | real word |
 | יָנָב | yaw-nawv | Yud Kometz, Nun Kometz, Veis | made-up |
 | נָמָז | naw-mawz | Nun Kometz, Mem Kometz, Zayin | made-up |
 | ג · נ | Nun | answer: Nun (Which one is Nun?) | point to |
@@ -1336,7 +1336,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| נָצָס | naw-tzaws | Nun Kometz, Tzadik Kometz, Samech | made-up |
+| צָב | tzawv (a turtle) | Tzadik Kometz, Veis | real word |
 | צ | Tzadik | Tzadik | letter name |
 | צ · ע | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
 | צָ · אָ · דָּ | tzaw aw daw | Tzadik Kometz / Alef Kometz / Daled with a dot Kometz | row |
