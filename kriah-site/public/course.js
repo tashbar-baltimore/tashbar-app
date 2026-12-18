@@ -290,7 +290,7 @@ const TWINS = [['בּ','כּ','Beis has a corner. Kaf is round.'],['ב','כ','Ve
  ['kometz','pasach','Kometz is a little T: aw. Pasach is a flat line: ah.'],['segol','tzeirei','Segol: three eggs, eh. Tzeirei: two eggs, ay.'],['chirik','tzeirei','Chirik: one dot, ee. Tzeirei: two dots, ay.'],['cholam','shuruk','Dot up high: o. Dot in the Vov: oo.']];
 function meet(t, K){   // everything the "meet" screen needs for one new thing
   if(t==='sheva') return {kind:'nek', t, glyph:'מ'+NEK[t][0], name:NEK[t][1], sound:'a quick sound', hint:RULES.sheva.hint, rule:RULES.sheva.line, ex:RULES.sheva.ex,
-    line:'Sheva. Two dots. Quick!', how:'Point to it. He says it 3 times, tapping a light each time.', twins:[]};   // this lesson is the Sheva he says (at the start); the quiet one comes next lesson, so not "Shh!"
+    line:'Sheva. Two dots. Quick!', how:'Point to it. He says it 3 times. Then tap "He said it 3 times".', twins:[]};   // this lesson is the Sheva he says (at the start); the quiet one comes next lesson, so not "Shh!"
   if(NEK[t]) return {kind:'nek', t, glyph:t==='shuruk'?'וּ':(K.has('מ')?'מ':'א')+NEK[t][0], name:NEK[t][1], sound:NEK[t][2], twins:TWINS.filter(x=>(x[0]===t&&K.has(x[1]))||(x[1]===t&&K.has(x[0])))};
   if(t==='cholamvav') return {kind:'nek', t, glyph:'וֹ', name:'Vov with a dot on top', sound:'o', hint:'Dot on top says o', rule:'A Vov with a dot on its head is not a letter. It says o: שָׁלוֹם says "shaw-lom".', ex:'שָׁלוֹם', twins:[]};
   if(t==='kaf-sheva') return {kind:'rule', t, glyph:'ךְ', name:'Chaf at the end with a Sheva', sound:'ch', hint:'It still says ch', rule:'Chaf at the end often has a Sheva inside. It still says ch: מֶלֶךְ says "me-lech".', ex:'מֶלֶךְ', twins:[]};
