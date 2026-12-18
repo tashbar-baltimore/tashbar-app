@@ -61,7 +61,8 @@
 ## D. The grown-ups
 
 17. **The parent's page** (For grown-ups). *Should:* where he is in the course, what is solid, what slips and when it comes back,
-    and "Slow and big" (calm mode). Plain and true; no score to be ashamed of.
+    and "Slow and big" (calm mode). Plain and true; no score to be ashamed of. After today's lesson it says "Done today: ...
+    Next time: ..."; on a day a repair is due, the golden door and the card both name it ("Fix it: Beis").
 18. **His report.** *Should:* where he is, his gap in plain words (what we saw, what it looks like, why it happens, what the app
     does), and progress over time.
 19. **A tutor.** On the parent's page, make a code for a tutor. In another browser (or a private window) make a second account as
