@@ -129,8 +129,8 @@
     hop: [['Find the digit that changed.', 'Its place says the piece: block, beam, slab.', 'Bigger? Put one on. Smaller? Take one off.'], '624 into 524: take off one slab. -100.']
   };
   var HOWR = {   /* The Quarry's rounding levels (est1, est2) */
-    near: [['Look at the ones digit.', '0 to 4: round down. 5 to 9: round up.', 'Load that number.'], '47: the ones digit is 7. Round up: 50.'],
-    near100: [['Look at the tens digit.', '0 to 4: round down. 5 to 9: round up.', 'Load that number.'], '262: the tens digit is 6. Round up: 300.'],
+    near: [['Look at the ones digit.', '0 to 4: round down. 5 to 9: round up.', 'Load that number.'], '386: the ones digit is 6. Round up: 390.'],
+    near100: [['Look at the tens digit.', '0 to 4: round down. 5 to 9: round up.', 'Load that number.'], '736: the tens digit is 3. Round down: 700.'],
     est: [['Round the first number.', 'Round the second number.', 'Add or take away. Load it.'], '312 + 489: 300 + 500 = 800.']
   };
   var HOWQ = {   /* The Quarry (to 9,999): the cube is a thousand */
@@ -139,7 +139,7 @@
     jump: [['Which piece moves? Cube 1000, slab 100.', 'More: put one on. Less: take one off.', 'Ten slabs make a cube. A cube breaks into ten slabs.'], '2,950 + 100 = 3,050. 6,400 − 1000 = 5,400.']
   };
   var HOWS = {   /* D5 count up, D6 three numbers, W1/W2 story orders (her g2-math add2, add3, word1, word2) */
-    up: [['Put on blocks up to the next ten.', 'Then put on beams, then blocks.', 'Count what you put on.'], '36 + ? = 82: 4, then 40, then 2. 46.'],
+    up: [['Put on blocks up to the next ten.', 'Then put on beams, then blocks.', 'Count what you put on.'], '38 + ? = 81: 2, then 40, then 1. 43.'],
     three: [['Find two ones that make 10.', 'Add those two first.', 'Add the last one. Load it.'], '14 + 22 + 16: 14 + 16 = 30. 30 + 22 = 52.'],
     story: [['More came, or in all? Add.', 'Left, or how many more? Take away.', 'Load the answer.'], 'Avi has 30 nails. He uses 12. 30 − 12 = 18.']
   };
