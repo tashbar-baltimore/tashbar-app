@@ -69,12 +69,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   card guarded (Mem taught first). Waits on: `orders/KRIAH-NEK-2.md` to be SENT (FOR ROOMS-ART). Nothing else left.
 
 - REVIEW 03:45 UTC (session_01RHWB4A): aba2948's Kometz-on-Alef picture (Alef shape, Kometz centred under it, no other Hebrew, modest) and c33402d's six marks (dagesh in בּ כּ פּ תּ, Shin/Sin dots) looked at: right.
-### WEEK (session_01AAtYynoJjwKceXgeYE3qjp, 2026-12-18)
-- Done: `tests/play-week.js` (3 boys x 7 days at 390, clock set per day, saved on the device; story to OUT/week.md); Moshe's week green.
-  Fixed W1 (a "just starting" boy's grown-up page offered only "Start the checkup"; now his day and map once he passed a lesson) and
-  W2 (SOLID lost the same day: jewel said "for good", card said 0 solid; now the run since the last slip, 3+ on 2+ days; a day's 4th
-  right read is not kept; solid skills back once a week in the warm-up, 2 places kept). `tests/play-chromebook.js` (4x CPU) first cut.
-- Next: Dovid (Pasach, to the Tower door gate) and Yosef (Beis/Veis, a repair) findings; run play-chromebook (both: OUT=... node).
+### WEEK (session_018i8rBu took over 2026-12-18 05:20 UTC; before: session_01AAtYynoJjwKceXgeYE3qjp)
+- Done: `tests/play-week.js` (3 boys x 7 days at 390, story to OUT/week.md); Moshe green. Fixed W1 (a "just starting" boy's page)
+  and W2 (SOLID: the run since the last slip, 3+ on 2+ days). `tests/play-chromebook.js` (4x CPU) first cut.
+- 05:40 Dovid: the test boy missed only Pasach and read Chirik on, so PLACE rightly made Pasach a lone hole; now every nekudah but
+  Kometz is "Not yet". The room's opening card (HOS-1218-11) has a grown-up line. Next: Dovid green, then Yosef; play-chromebook (FOR ROOMS-WORLD).
 
 - REVIEW (session_01RHWB487gdhCwa1dvhX5zEe) FOR WEEK: 870a4a8 read and right, except push() counted all of the day's reads, not the
   run of right reads its comment names: 2 slips + 3 rights the same day stayed 'slipping'. Fixed to count the run (smallest change).
