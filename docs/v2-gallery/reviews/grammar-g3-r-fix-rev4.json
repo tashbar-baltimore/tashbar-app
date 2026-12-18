@@ -1,0 +1,155 @@
+{
+ "batch": "GRAM-G3-R-FIX",
+ "reviewer": "REV4 (session_01WBvMX3XMUyay7ycvD1dbVJ, built none of grammar)",
+ "date": "2026-12-18",
+ "kind": "re-review",
+ "how": "Every item of g3-61..65 dumped from the data with its alt lists applied (as gr-unit.js does). Two-right test on every pick, tap, sort and Who's right?; every build tried with each decoy in each slot, swaps of names and nouns, list orders, a time or place word moved (house standard of GRAM-G5-C and MISTAKES 96), and with the first tile capitalized when low. Every 2026 weekday checked (Mar 3 Tue, Jun 1 Mon, Jun 7 Sun, May 3 Sun, May 8 Fri). gr-check clean of place lean (right longest 0.10-0.30); whocheck: right faces Chaim, Avi, Yehuda, Dovid, Yehuda, no window in g3-61..65. G2ONLY g3-61..65: 10 OK, 0 FAIL (1366 and 390 with misses), run by REV4. Screens not looked at by REV4 (the builder looked at 390).",
+ "lessons": {
+  "grammar/g3-61": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "L1 sort 'Sort the words.' adjective / noun: card 'cold' in adjective",
+     "why": "Cold is also a noun ('Shmuli has a cold'), so a boy who puts it under noun is right too (check every sort word against every bin)."
+    }
+   ],
+   "notes": [
+    "Swap 'cold' for a word that is only an adjective (tall, tiny, round).",
+    "Small: check sort 'white' is also a noun (the white of an egg); swap it too while there (tiny, round).",
+    "Small: gr-check still shows 'has' offered 3 times and never right (the HANDOFF says one became 'pink'; it is still 3x)."
+   ]
+  },
+  "grammar/g3-62": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "big 3 alt 'Eli held a fig up.' is in. Every a/an/the pick has one right choice; every Fix it build has one fix."
+   ]
+  },
+  "grammar/g3-63": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 2,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "L3 'Hop sniffed the jam and hopped away.' (Build it. Use commas only if needed.)",
+     "why": "Still not fixed from 3L2's review: 'Hop hopped away and sniffed the jam.' is the same two-action swap that LIST_ALT now accepts for every three-part list, and it is not in alt."
+    },
+    {
+     "item": "LIST_ALT on lists whose order is the story's time order: L3 'Eli found the tooth, held it up, and cheered.', big 2 'I bit the toast, felt a pop, and gasped.'",
+     "why": "Every order is now paid, so 'Eli held it up, found the tooth, and cheered.' and 'I felt a pop, gasped, and bit the toast.' are marked right: 'it' comes before the tooth is found, and the pop comes before the bite. 3L2's review named these two as pinned by time order (fine as one order); LIST_ALT should skip them, keeping only the no-serial-comma line."
+    }
+   ],
+   "notes": [
+    "Fix: in LIST_ALT, give each list a flag (free: true for the floor/cup/jar, floor/plate/cup, ate toast/drank milk/laughed lists; false for found/held it up/cheered and bit the toast/felt a pop/gasped) and add only the no-comma-before-and line for the pinned ones. Shmuli bit the toast/gasped/grinned, Abba laughed/hugged me/made new toast and Hop hopped/sniffed/hid read fine in any order.",
+    "Add alt 'Hop hopped away and sniffed the jam.' to L3 'Hop sniffed the jam and hopped away.'",
+    "Every On date build keeps its capital On: seen in the data (low: false); the date cannot move to the end. Every count and pick is right; weekdays are the true 2026 weekdays."
+   ]
+  },
+  "grammar/g3-64": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "The noun swaps are now in alt, so no right build is marked wrong.",
+    "Small, for the next pass (MISTAKES 104: a Fix it build has one answer, the shown line with the one word fixed): the swap alts pay a line that says the opposite of the story ('A drum was louder than the bell.', 'Shmuli is faster than Eli.'). The cleaner fix is 3L2's option (b): one-way lines ('Eli is faster than me.', 'The rope is longer than my arm.'), then drop those alts.",
+    "Photo alt now says 'her teeth' for Pita."
+   ]
+  },
+  "grammar/g3-65": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "check 'Fix it: Shmuli is happyer now.' -> 'Shmuli is happier now.'",
+     "why": "The tiles also build 'Shmuli is now happier.' (natural English, the word fixed); not in alt. Same kind as GRAM-G5-C (a time word moved)."
+    },
+    {
+     "item": "big 5 'Then I was the happiest boy!'",
+     "why": "With the first tile capitalized, the tiles also build 'I was the happiest boy then!' (right English, the word fixed); not in alt."
+    }
+   ],
+   "notes": [
+    "Fix: alt {'Shmuli is happier now.': ['Shmuli is now happier.'], 'Then I was the happiest boy!': ['I was the happiest boy then!', 'I was then the happiest boy!']}, or end the lines another way ('Shmuli is happier today.' still moves; 'Shmuli is happier than Dov.' does not).",
+    "L2 'Shmuli was the ___ boy in the bakery.' (happyest / happiest / happier): the story has two boys in the bakery (Shmuli and Dov), so 'the happier boy' can be argued; make it 'the ___ boy of all.' Same small point, check 'It is the ___ oven in town.' (hotter): 'of all the ovens' pins it.",
+    "Swap alts (That one is bigger than this loaf; The room is hotter than the oven) pay lines that go against the story; same small note as g3-64."
+   ]
+  }
+ },
+ "three_changes": [
+  "g3-63: LIST_ALT must not pay the time-pinned lists in any order (found / held it up / cheered; bit / felt a pop / gasped), and add the missed swap alt for 'Hop sniffed the jam and hopped away.'",
+  "g3-65: alt for the moved time words (Shmuli is now happier; I was the happiest boy then!).",
+  "g3-61: 'cold' (and 'white') are also nouns; use sort words that are only adjectives."
+ ]
+}
