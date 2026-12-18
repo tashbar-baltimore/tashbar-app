@@ -1,0 +1,102 @@
+{
+ "batch": "GRAM-G3-Q-FIX (second look, with scores)",
+ "reviewer": "REV3 (session_01NmKrTjYpvzhGPYFLkqUd61, built none of grammar)",
+ "date": "2026-12-18",
+ "kind": "re-review",
+ "why": "3G2's gram-g3-q-fix-3g2.json passed g3-57..60 but gave no number scores, so audit.py kept REV5's 2s and the four lessons still showed FAILS. This is a fresh full look, not a copy of 3G2's verdict.",
+ "how": "Read g3-57..60 line by line. Two-right test on every question (each wrong choice put in; every sort card against every bin; every build's tiles tried in other orders, unused tiles allowed, punctuation tiles separate as in pv.js wbuild). gr-check.js: right-longest 0.33/0.15/0.00/0.15, place check clean. whocheck.js: no BREAKS or ONE FACE in g3-56..60. G2ONLY grammar/g3-57..60: 8 OK, 0 FAIL at 1366 and 390 with misses; looked at the g3-59 Who's right? at 390 (three boys, three faces).",
+ "lessons": {
+  "grammar/g3-57": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every owner blank is pinned by its note; every build decoy (he, they, me, us, it, him, them) gives only wrong English or a changed meaning ('Abba carried them.' drops whose tub)."
+   ]
+  },
+  "grammar/g3-58": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Small, for the next touch: big step 2 'Shaul drew a hawk by himself.' can also be built 'By himself Shaul drew a hawk.' (no comma tile, so not standard; not scored wrong). Add it to alt or leave it."
+   ]
+  },
+  "grammar/g3-59": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L1 sort: the card it's (bin 'am, is or are') also fits the bin 'have': it's = it has (It's been cold). With no sentence around the card, both bins are right. Fix: use you're or we're in its place.",
+    "Check sort: the card he's (bin 'am, is or are') also fits 'have': he's = he has (He's found it). Fix: use I'm or we're. (g3-60's own note already says it's = it has is never used; g3-59's lone sort cards break that.)"
+   ],
+   "notes": [
+    "Everything else passes the two-right test; the W2 pick 'he's' offers he will / he was / he is, so it has one answer."
+   ]
+  },
+  "grammar/g3-60": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every blank is pinned by the word after it; sorts use it's and you're/they're in 'two words joined', which holds for it has too."
+   ]
+  }
+ },
+ "result": "g3-57, g3-58, g3-60 Pass (all 4). g3-59 Needs work: 2 wrong answers (sort cards it's and he's fit two bins). 3 changes that matter most: (1) swap the two sort cards; (2) look for any lone it's/he's/she's card in a sort in other lessons; (3) g3-58 big step 2 alt."
+}
