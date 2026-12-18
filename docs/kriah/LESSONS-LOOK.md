@@ -143,3 +143,20 @@ thing = what the words say, 3 nothing dead, 4 every picture has a job, 5 one sty
 | First-try chest (top right) | P | P | P | P | P | P | n/a | was a dead button: a tap now says what it counts |
 | Warm-up Garden | P | P | P | FAIL | P | P | n/a | no gold thing before: the front game's plate is now the one gold; FAIL 4: "Catch the letter" wears a puzzle piece (FOR CLEAR-5) |
 | Courtyard after today's lesson | FAIL | FAIL | P | P | P | P | n/a | the end card says the Garden is open, the gold is still the next lesson (FOR CLEAR-1/2) |
+
+## CLEAR-5, ONE LOOK (the art), first week, 2026-12-18 (session_016N866tUedXmMEZ8GkJAmkU)
+Walked: lessons 1-10 (every screen kind, 1366x768 and 390x844), the courtyard and the Warm-up Garden as a new boy. Pictures at scale 1 in the scratchpad only.
+
+| # | Where | What is off (yardstick point) | Fix | State |
+|---|---|---|---|---|
+| A1 | Royal stretch card, every lesson | A flat phone emoji (🙌 🥁 🧍 🦘) in the painted room (5) | Yanky, painted, doing the move; quest.js stretch() | DONE by CLEAR-4 (same fix, same hour; theirs kept) |
+| A2 | Stretch "Touch your toes, then reach the sky" | Shows Yanky cheering in the air, not touching his toes (4) | Order KRIAH-MOVES-1: Yanky touching his toes, Yanky reaching up; then March can come back with its own picture | ORDERED |
+| A3 | Warm-up Garden, both sizes | The game signs are flat 2.0 icons (ycw-ic-games, -blocks, -detective, ycb-ic-worksheet, -music, -trophy) floating over the garden path; the magnifier covers the path (4, 5) | Order KRIAH-MOVES-1 part 2: painted garden game stands in the kingdom style; until then the icons stay (they work) | ORDERED |
+| A4 | Warm-up Garden, centre | A locked "Which picture? Not yet" plaque in the middle of the path on day 1 (3) | Garden opens on the first game he can play (code, Garden owner: PRACTICE / ROOMS-WORLD) | FOR PRACTICE |
+| A5 | Fix-it card, every lesson | Pale blue card while every other card is warm cream (5) | Leave: the colour marks "fix it" on purpose (HOS-1218 look); listed only | KEEP |
+| A6 | Lesson room, both sizes | The wall of hanging lamps clutters; on the phone it fills the top third (1, 5) | CLEAR-3 (soften the lamps behind the card) | CLEAR-3 |
+| A7 | Meet card | The letter's picture is a small square beside the plain letter (7) | CLEAR-3 (picture big, each part when the king names it) | CLEAR-3 |
+| A8 | Courtyard, 1366 | Four sticker cards (Garden, Library, Treasury, My palace) on the scene, three locked (3, 4) | CLEAR-1 | CLEAR-1 |
+| A9 | Courtyard, 390 | A jewellery stand, a tree and books float on a band under the fountain; "Garden, after your lesson" locked plaque and two arrows (3, 4) | CLEAR-2 | CLEAR-2 |
+
+Yardstick, the stretch card (looked at 1366 and 390): 1 pass, 2 pass (no gold), 3 pass (a tap goes on), 4 pass for 2 of 3 moves (A2 waits on the order), 5 pass (one painted style), 6 pass, 7 n/a (not a learning card).
