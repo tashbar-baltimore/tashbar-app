@@ -15,6 +15,7 @@ import { createSky } from './world.js';
 const B = window.SKYBANK, H = window.SKYHELP, S = window.STAGE, esc = H.esc;
 const KEY = 'sky2', RUN = 20, REVIEW = 4, PASS = 17, FAST = 6, ZOOM = 4.5;   /* FAST: seconds for a crystal; ZOOM: a right first try this quick zooms him over with a trick (no money for speed) */
 const CH = { c1: 'The Meadow Valley', c2: 'The River Gorge', c3: 'The Pine Cliffs', c4: 'The High Falls', c5: 'The Eagle Peaks', c6: 'The Summit Road' };
+B.chapters.forEach(c => { if (!CH[c.id]) CH[c.id] = c.name; });   /* chapters 7-10 name themselves in bank.js (the map's chapter label was blank there) */
 const GEAR = [   /* things he keeps: a chapter finished upgrades his road, and they change the game */
   { id: 'rails', ch: 'c1', name: 'Rope rails', what: 'Every bridge you build gets rope rails.' },
   { id: 'lamps', ch: 'c2', name: 'Bridge lamps', what: 'A lamp lights at the end of every bridge.' },
