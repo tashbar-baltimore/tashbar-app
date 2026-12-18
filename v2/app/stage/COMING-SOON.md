@@ -16,14 +16,6 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-math/dec7 | MATH.OPS.L07.02 |
 | g7-math/dec8 | MATH.NUM.L08.04 |
 
-## The Builders’ Yard (seat 2G): 3
-
-| Lesson | Skill code |
-|---|---|
-| g5-math/cgrid6 | MATH.GEO.L06.01 |
-| g5-math/conv6 | MATH.MEAS.L06.02 |
-| g5-math/vol6 | MATH.MEAS.L06.01 |
-
 ## Snowline (seat 1G): 5
 
 | Lesson | Skill code |
