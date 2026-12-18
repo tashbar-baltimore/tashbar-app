@@ -138,6 +138,12 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   A small garden @36 (Pasach), A pretty city @39 (Chirik). check-library pins each. FOR LIB: analyze() marks Kometz-Katan words 'line', so they wait for the Siddur Palace (58), not lesson 56. REVIEW 07:05 (018i8rBt) of 9f9f7ed, 7911a12, b865315: right, letter by letter (kometz katan חָכְמָה/קָרְבָּן, patach genuva, dagesh after הַ); check-library OK.
 ### HEBREW-PROOF DONE 06:29 (session_01AAtYyjqmz7XoaVhpozvfqz): all pointed words linted (clean, no Divine Name); 674 words, meanings,
   pegs, library, course.js, Bereishis by eye. Fixed fc128a02c (זָקָן = a beard; doubled letters). Second eye 06:35 (011PPoh4ju3Q): right, +3 Yuds.
+### ONE-COURSE (session_01BjtXCSsX8VNJYuNMMBpZXC, 12-18 from 17:13 UTC): Kingdom is THE K-1 Kriyah in 2.0
+- Done: the plan, `docs/kriah/INTO-2.0.md` (inventory, moves onto the one ladder, one sign-in and one record, the 2.0 rules, steps).
+- Found: K Kriyah's games are solo; Kingdom counts only with a listener, so they move in as Warm-up Garden games (never count).
+- Found: live 2.0 K Kriyah has Mommy and Bubby pictures (rule e): left out of every move until the creator answers (HOS QUESTION 4).
+- Next: step 2, the K Kriyah pictures into `art/` with catalog rows; then the Garden moves, Train first.
+- Waits on: HOS QUESTIONS 1-4 (INTO-2.0 section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).
 ### SHIP (the branch, the one pull request) session_01BjtXCR4nEzGShwzMFntkfE took over 17:10 UTC 12-18 (before: 01AAtYynoJjwKceXgeYE3qjp)
 - HoS 12-18: open the one pull request now (no wait for his yes). Done 17:30: main merged (up to date); check-items (Yanky salute/jump
   rows) and check-onedoor (kkrise defined twice -> kkringrise for the ring) fixed; every Kriyah check + sim sweep + play-start/firstminute
