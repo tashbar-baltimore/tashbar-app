@@ -7,8 +7,10 @@
    Reduce motion: no idle spin, no bob; turns are quick. Used by v2/app/index.html (openPage); the plain list stays for the flat page. */
 export function createRing(THREE, canvas, o) {
   let items = o.items || [], n = items.length; const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2;
-  const R3 = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); R3.setClearColor(0x000000, 0);   /* clear: the page's own copy of the room picture shows until this one is drawn */
-  R3.setPixelRatio(Math.min(1.5, devicePixelRatio || 1));
+  /* Chromebooks (4 cores or fewer) and phones: no antialias, pixel ratio 1, about 30 frames a second (HoS 2026-12-15: "no slowness") */
+  const lite = Math.min(innerWidth, innerHeight) < 600 || innerWidth < 700 || (navigator.hardwareConcurrency || 4) <= 4;
+  const R3 = new THREE.WebGLRenderer({ canvas, antialias: !lite, alpha: true, powerPreference: 'high-performance' }); R3.setClearColor(0x000000, 0);   /* clear: the page's own copy of the room picture shows until this one is drawn */
+  R3.setPixelRatio(Math.min(lite ? 1 : 1.5, devicePixelRatio || 1));
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); canvas.style.visibility = 'hidden'; o.lost && o.lost(); }); R3.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 200); scene.add(cam);
   const loader = new THREE.TextureLoader(); let dirtyN = 4;
@@ -38,7 +40,7 @@ export function createRing(THREE, canvas, o) {
   /* a layer of places on the ring; a new layer (setItems) flies in while the old one rises and fades away */
   let R = 2.1, STEP = TAU / 6, wrap = false, Rv = 0;
   const ring = new THREE.Group(); scene.add(ring); let nodes = []; const leaving = [];
-  function build(list) { items = list || []; n = items.length; R = Math.min(4.6, Math.max(2.1, n * .62)); STEP = n >= 4 ? TAU / n : TAU / 6; wrap = n >= 4;   /* fewer than four: a fan in front, so none hides behind another */
+  function build(list) { items = list || []; n = items.length; R = Math.min(4.6, Math.max(2.1, n * .62)); STEP = n >= 3 ? TAU / n : TAU / 4; wrap = n >= 3;   /* three or more go round (three: one each side, never two in one spot); two: a quarter apart so neither hides */
     nodes = items.map((it, i) => { const g = new THREE.Group(); ring.add(g); const th = i * STEP; g.position.set(Math.sin(th) * R, 0, Math.cos(th) * R);
       const icM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, toneMapped: false, side: THREE.DoubleSide, opacity: 0, color: 0xffffff });
       const ic = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), icM); ic.position.y = 1.1; g.add(ic);
@@ -69,7 +71,7 @@ export function createRing(THREE, canvas, o) {
     const D = 40, hh = 2 * D * Math.tan(cam.fov * Math.PI / 360), ww = hh * cam.aspect; if (ww / hh > bgAsp) bg.scale.set(ww, ww / bgAsp, 1); else bg.scale.set(hh * bgAsp, hh, 1); dirtyN = 4; }
   let raf = 0, last = 0, t0 = performance.now(), running = true, px = 0, py = 0;
   addEventListener('pointermove', e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; });
-  function frame(now) { raf = requestAnimationFrame(frame); const dt = Math.min(.1, (now - (last || now)) / 1000); last = now; const t = (now - t0) / 1000; size();
+  function frame(now) { raf = requestAnimationFrame(frame); if (lite && now - (last || 0) < 30) return; const dt = Math.min(.1, (now - (last || now)) / 1000); last = now; const t = (now - t0) / 1000; size();
     /* when he has not touched it for a while, the ring turns on by itself, one place at a time */
     if (!reduce && !drag && wrap && now - idleAt > 15000) { turn(1); idleAt = now - 11000; }
     if (!drag) { const target = -idx * STEP; if (reduce) ang = target; else { const K = 38; angV += ((target - ang) * K - angV * 2 * Math.sqrt(K)) * dt; ang += angV * dt; } } else angV = 0;
