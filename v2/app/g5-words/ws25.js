@@ -34,8 +34,8 @@ teach: [
  { label: 'sion', title: 'Now <em>confusion</em>.', parts: ['confus', 'ion'], notes: ['Base word: <b>confuse</b>. Drop the e.', 'Add <b>ion</b>. One s + ion says /zhun/. Double ss + ion says /shun/.'], end: 'confuse + ion: confusion.' }
 ],
 who: { kind: 'who', say: 'How do you spell "discussion"? Who’s right?', show: '<p class="spsent">We had a long ___ about the trip.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'discution' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'discussion' } ], right: 1, c: 'discusion',
- why: 'discuss + ion: keep the ss. <b>Discussion</b>.', pay: 'Dovid kept the base word!', hint: 'Spell discuss first.' },
+ opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'discution' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'discussion' } ], right: 1, c: 'discusion',
+ why: 'discuss + ion: keep the ss. <b>Discussion</b>.', pay: 'Eli kept the base word!', hint: 'Spell discuss first.' },
 we3: { w: 'concentration', hint: 'Concentrate: drop the e, add ion.' },
 par: { who: 'Yehuda', pic: '/pics/core-c45-p-sukkah.webp', alt: 'A father and son build a sukkah at night',
  text: 'We built the sukkah in a good locaton. Abba led a discusion about each decorasion. I made an estimetion of the paper chains. Abba made one correcsion. Then we felt exaustion and went to sleep.',

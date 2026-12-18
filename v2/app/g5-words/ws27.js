@@ -40,8 +40,8 @@ teach: [
  { label: 'cent', title: 'Now <em>century</em>.', parts: ['cent', 'ury'], notes: ['Prefix: <b>cent</b>, a hundred. Write c, not s!', 'Then <b>ury</b>.'], end: 'cent + ury: century. A hundred years. A hundred centimeters make a meter.' }
 ],
 who: { kind: 'who', say: 'How do you spell "binoculars"? Who’s right?', show: '<p class="spsent">Zeidy looked at the birds with ___.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'bynoculars' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'binoculars' } ], right: 1, c: 'binoculers',
- why: 'The prefix bi means two: two eyes, <b>binoculars</b>.', pay: 'Dovid spelled bi!', hint: 'Two eyepieces: which prefix?' },
+ opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'binoculars' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'bynoculars' } ], right: 0, c: 'binoculers',
+ why: 'The prefix bi means two: two eyes, <b>binoculars</b>.', pay: 'Chaim spelled bi!', hint: 'Two eyepieces: which prefix?' },
 we3: { w: 'tricycle', hint: 'It is tri, then cycle.' },
 par: { who: 'Yehuda', pic: '/pics/old-binoculars-on-books.webp', alt: 'Old binoculars resting on a stack of books',
  text: 'I looked through Zeidy’s binoculers. A boy rode by on a unicicle. His brother rode a tricycal. A centapede crawled on the path. Three birds sang like a treo. The roof was a triangel.',

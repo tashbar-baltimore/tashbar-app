@@ -39,7 +39,7 @@ teach: [
  { label: 'tract', title: 'Now <em>tractor</em>.', parts: ['tract', 'or'], notes: ['Root: <b>tract</b>, pull.', 'Add <b>or</b>: a thing that does it.'], end: 'tract + or: tractor. It pulls!' }
 ],
 who: { kind: 'who', say: 'How do you spell "spectator"? Who’s right?', show: '<p class="spsent">Each ___ cheered for the team.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'specktator' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'spectator' } ], right: 1, c: 'spectater',
+ opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'spectator' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'specktator' } ], right: 0, c: 'spectater',
  why: 'The root is spect: no k. <b>Spectator</b>: one who looks.', pay: 'Dovid kept the root!', hint: 'Spell the root spect first.' },
 we3: { w: 'attraction', hint: 'It is at, then tract, then ion.' },
 par: { who: 'Yehuda', pic: '/pics/ws-w-train.webp', alt: 'A red steam train engine',

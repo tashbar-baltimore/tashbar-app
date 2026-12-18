@@ -33,8 +33,8 @@ teach: [
  { label: 'x', title: 'Now <em>excite</em>.', parts: ['ex', 'cite'], notes: ['First part: <b>ex</b>. Short e, closed by x.', 'Next part: <b>cite</b>. The c says /s/ before i.'], end: 'ex · cite: excite.' }
 ],
 who: { kind: 'who', say: 'How do you spell "kennel"? Who’s right?', show: '<p class="spsent">The dog sleeps in a ___.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'kennel' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'kenel' } ], right: 0, c: 'kennle',
- why: 'ken · nel: here the n is doubled: <b>kennel</b>. Clap it to hear both parts.', pay: 'Shmuli doubled the n!', hint: 'Clap it: ken-nel.' },
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'kennel' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'kenel' } ], right: 0, c: 'kennle',
+ why: 'ken · nel: here the n is doubled: <b>kennel</b>. Clap it to hear both parts.', pay: 'Naftali doubled the n!', hint: 'Clap it: ken-nel.' },
 we3: { w: 'dentist', hint: 'Spell it: den, then tist.' },
 par: { who: 'Yehuda', pic: '/pics/emek-haelah-valley-view.webp', alt: 'A wide valley of fields and hills',
  text: 'We hiked into the valy. I counted fiveteen sheep. A horse began to galop. I found a fragmint of clay. Then a vulcher flew overhead. Two boys were absint that day.',

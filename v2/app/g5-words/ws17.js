@@ -36,8 +36,8 @@ teach: [
  { label: 'dis', title: 'Now <em>dishonest</em>.', parts: ['dis', 'honest'], notes: ['Prefix: <b>dis</b>. It means not.', 'Whole word: <b>honest</b>. Keep the silent h!'], end: 'dis + honest: dishonest.' }
 ],
 who: { kind: 'who', say: 'How do you spell "refreeze"? Who’s right?', show: '<p class="spsent">Do not ___ melted ice cream.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'refreeze' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'refreze' } ], right: 0, c: 'refreaze',
- why: 're + freeze: keep the whole word. <b>Refreeze</b>.', pay: 'Shmuli kept freeze!', hint: 'Spell freeze first.' },
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'refreze' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'refreeze' } ], right: 1, c: 'refreaze',
+ why: 're + freeze: keep the whole word. <b>Refreeze</b>.', pay: 'Avi kept freeze!', hint: 'Spell freeze first.' },
 we3: { w: 'disconnect', hint: 'It is dis, then connect.' },
 par: { who: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda',
  text: 'Abba repaird the old chair. I was unawear he had started. The paint was still unfinnished. He did not want to discurage me. Then I helped him rewrapp a gift. It was not unimportent work.',

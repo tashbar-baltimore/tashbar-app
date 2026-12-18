@@ -37,8 +37,8 @@ teach: [
  { label: 'sure', title: 'Now <em>treasure</em>.', parts: ['trea', 'sure'], notes: ['First part: <b>trea</b>. The team ea says short e.', 'Last part: <b>sure</b>. It says /zher/.'], end: 'trea · sure: treasure.' }
 ],
 who: { kind: 'who', say: 'How do you spell "rancher"? Who’s right?', show: '<p class="spsent">The ___ rode out to check his cows.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'rancher' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'ranture' } ], right: 0, c: 'ranchur',
- why: 'ranch + er: the base word ends in ch. <b>Rancher</b>.', pay: 'Shmuli found ranch!', hint: 'What is the base word?' },
+ opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'rancher' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'ranture' } ], right: 0, c: 'ranchur',
+ why: 'ranch + er: the base word ends in ch. <b>Rancher</b>.', pay: 'Eli found ranch!', hint: 'What is the base word?' },
 we3: { w: 'nature', hint: 'Spell it: na, then ture.' },
 par: { who: 'Yehuda', pic: '/pics/brown-white-cow-field.webp', alt: 'A cow in a field',
  text: 'We visited a ranch. The ranchur showed us the pastur. A strange creeture ran by. It was a plesure to see it. We took pictures of nachure. I will remember it in the fucher.',

@@ -39,8 +39,8 @@ teach: [
  { label: 'el', title: 'Now <em>pretzel</em>.', parts: ['pret', 'zel'], notes: ['First part: <b>pret</b>.', 'Next: <b>zel</b>. /ul/ spelled el.'], end: 'pret · zel: pretzel.' }
 ],
 who: { kind: 'who', say: 'How do you spell "signal"? Who’s right?', show: '<p class="spsent">The coach gave a ___ to start.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'signle' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'signal' } ], right: 1, c: 'signel',
- why: 'sig · nal: this one ends with al. <b>Signal</b>.', pay: 'Dovid used al!', hint: 'Think of sign + al.' },
+ opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'signle' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'signal' } ], right: 1, c: 'signel',
+ why: 'sig · nal: this one ends with al. <b>Signal</b>.', pay: 'Naftali used al!', hint: 'Think of sign + al.' },
 we3: { w: 'lengthen', hint: 'Length, then en.' },
 par: { who: 'Yehuda', pic: '/pics/blue-ridge-mountains.webp', alt: 'Rows of mountains',
  text: 'We hiked up a mountin. The captin led the way. We saw a gray herron by a lake. I ate a pretsel. Then my sandle broke. We sat down to lissen to the wind.',

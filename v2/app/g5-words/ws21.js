@@ -39,8 +39,8 @@ teach: [
  { label: 'ion', title: 'Now <em>direction</em>.', parts: ['direct', 'ion'], notes: ['Base word: <b>direct</b>.', 'Add <b>ion</b>. No change!'], end: 'direct + ion: direction.' }
 ],
 who: { kind: 'who', say: 'How do you spell "completely"? Who’s right?', show: '<p class="spsent">The cup is ___ full.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'completely' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'completly' } ], right: 0, c: 'compleatly',
- why: 'complete + ly: keep the e. <b>Completely</b>.', pay: 'Shmuli kept the e!', hint: 'Spell complete first.' },
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'completly' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'completely' } ], right: 1, c: 'compleatly',
+ why: 'complete + ly: keep the e. <b>Completely</b>.', pay: 'Chaim kept the e!', hint: 'Spell complete first.' },
 we3: { w: 'forgetful', hint: 'Forget, then ful.' },
 par: { who: 'Yehuda', pic: '/pics/classic-microscope.webp', alt: 'A microscope',
  text: 'Our class did a sientific test. We looked carefuly at a leaf. Finaly we saw the germs. They were completly tiny. Rebbi talked about safty. Now we usualy wash our hands.',

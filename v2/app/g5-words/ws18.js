@@ -39,8 +39,8 @@ teach: [
  { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'Say con-DUCT for to lead a band. Same spelling.'], end: 'con · duct: conduct.' }
 ],
 who: { kind: 'who', say: 'How do you spell "research"? Who’s right?', show: '<p class="spsent">He did ___ for his report.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'reserch' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'research' } ], right: 1, c: 'reaserch',
- why: 're + search: <b>research</b>.', pay: 'Dovid found search!', hint: 'Spell search inside it.' },
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'research' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'reserch' } ], right: 0, c: 'reaserch',
+ why: 're + search: <b>research</b>.', pay: 'Shmuli found search!', hint: 'Spell search inside it.' },
 we3: { w: 'entrance', hint: 'It is en, then trance.' },
 par: { who: 'Yehuda', pic: '/pics/g2m-gift-box-ribbon.webp', alt: 'A wrapped present',
  text: 'I won the spelling contesst. Bubby gave me a presant. It was a book about the dessert. One minit later I began to read. I did reserch on camels. I was very contant.',
