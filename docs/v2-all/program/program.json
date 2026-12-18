@@ -1145,6 +1145,13 @@
       "game": "K Numbers, Unit 6: Path race"
      },
      {
+      "skill": "More, fewer, the same to 10; one more and one less",
+      "lesson": "/g0-math/more10.html",
+      "source": "1.0 K Numbers (Which Is More?, MATH.NUM.L01.04) and 2.0 K Numbers Unit 7; K-1 ladder rung K-M7 (docs/v2-all/K1-MOVE.md)",
+      "code": "MATH.NUM.L01.04",
+      "game": "K Numbers, Unit 7: More or less"
+     },
+     {
       "skill": "Numbers 11 to 20: 10 and some more",
       "lesson": "/g0-math/teen.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
