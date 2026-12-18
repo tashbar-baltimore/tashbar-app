@@ -18,9 +18,9 @@
    "title": "New for 2.0: fills a gap",
    "seenHow": "1.0 has no lesson for this skill in this grade"
   },
-  "playedVersion": 4,
+  "playedVersion": 5,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can tell my own view apart from what a character thinks and from what the narrator shows.",
@@ -722,9 +722,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 5,
+  "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -752,10 +752,6 @@
     "ok": "yes"
    },
    {
-    "q": "Does Yanky agree with Gedalya?",
-    "ok": "yes"
-   },
-   {
     "q": "The narrator gives clues. What do the clues show?",
     "ok": "yes"
    },
@@ -773,10 +769,6 @@
    },
    {
     "q": "Was Dovid's first idea right?",
-    "ok": "yes"
-   },
-   {
-    "q": "Was Mati's first idea right?",
     "ok": "yes"
    },
    {
@@ -817,7 +809,8 @@
    },
    {
     "q": "Now YOU: was Yossi's day really ruined? Say your view from the clues.",
-    "ok": "yes"
+    "ok": "yes",
+    "note": "'He cheered for the fast one.' is a weaker proof alone but still shows Ari having fun."
    },
    {
     "q": "How does Mendy see the dove?",
@@ -833,7 +826,23 @@
    },
    {
     "q": "Now YOU: was Mendy right about the dove? Say your view from the clues.",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
+   },
+   {
+    "q": "What does Yanky think about the rain?",
+    "ok": "yes",
+    "note": ""
+   },
+   {
+    "q": "What really happened to the bell?",
+    "ok": "yes",
+    "note": ""
+   },
+   {
+    "q": "Now YOU: why do you think Chaim is late? Take a guess. There are no clues yet.",
+    "ok": "yes",
+    "note": "A guess with no marked answer; nothing to prove yet."
    }
   ],
   "mustFix": [],

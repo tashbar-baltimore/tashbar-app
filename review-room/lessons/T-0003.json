@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 5,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can prove what I know about a story by pointing to the words in the book, and I can tell a fact the book shows from a guess.",
@@ -734,9 +734,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -809,11 +809,13 @@
    },
    {
     "q": "Is Naftali's idea proved?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": "Both the scene 15 and nextDay versions checked; 'Yes. A cold wind blew' is a fair trap (true fact, wrong reason)."
    },
    {
     "q": "Is Gavriel's idea proved?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "What does Chaim know about the kite?",

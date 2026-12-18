@@ -4,7 +4,7 @@
  "NOTE": "Story Case, upper-grade form. Skill: prove an answer with the story's exact words (RL.5.1). He reads the opening of a real Grade 5 library chapter book. Some answers the story says outright; most it only shows. Each question is pick-and-prove: he picks the answer (said in other words than the story), then taps the exact story words that prove it. A tap on words that are only about the same thing, but do not prove the answer, is a miss.",
  "meta": {
   "jobId": "T-0004",
-  "version": 7,
+  "version": 8,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L06.06",
@@ -431,8 +431,8 @@
      "q": "When was this box last opened?",
      "choices": [
       "Many years ago",
-      "Just this morning",
-      "Just last night"
+      "A few days ago",
+      "Earlier this morning"
      ],
      "answer": "Many years ago",
      "proof": [
@@ -450,8 +450,8 @@
       "q": "When was this jar last used?",
       "choices": [
        "A long time ago",
-       "Just this morning",
-       "Just last night"
+       "A few days ago",
+       "Earlier this morning"
       ],
       "answer": "A long time ago",
       "proof": [
@@ -632,15 +632,16 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 6,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 7,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix applied.",
    "wrong choices made real mistakes from the text (scenes 4-8, case, last case, tomorrow); one long sentence split",
    "15 Dec 2026 (lead): tomorrow Shloimy question: new wrong choices the proof rules out; proof is \"slid half across the table without a word\".",
-   "18 Dec 2026: odd-shape fix (MISTAKES 111): box and jar questions now ask when, with three plain time choices (no lone 'No,')."
+   "18 Dec 2026: odd-shape fix (MISTAKES 111): box and jar questions now ask when, with three plain time choices (no lone 'No,').",
+   "v8: delta-review must-fix: last-opened / last-used choices: no shared \"Just\" prefix"
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -697,14 +698,6 @@
     "ok": "yes"
    },
    {
-    "q": "Has anyone opened this box lately?",
-    "ok": "yes"
-   },
-   {
-    "q": "Has anyone used this jar lately?",
-    "ok": "yes"
-   },
-   {
     "q": "Why does Yehuda take so long to pick?",
     "ok": "yes"
    },
@@ -731,9 +724,22 @@
    {
     "q": "What kind of friend is Shloimy?",
     "ok": "yes"
+   },
+   {
+    "q": "When was this box last opened?",
+    "ok": "yes",
+    "note": ""
+   },
+   {
+    "q": "When was this jar last used?",
+    "ok": "yes",
+    "note": ""
    }
   ],
-  "mustFix": [],
+  "mustFix": [
+   "scene 13 asks[0] \"When was this box last opened?\": the two wrong choices both start \"Just\" (\"Just this morning\", \"Just last night\"), so \"Many years ago\" stands out by its look (MISTAKES 111). E.g. \"Many years ago\" / \"A few days ago\" / \"Earlier this morning\".",
+   "scene 13 asks[0] twin \"When was this jar last used?\": same pattern (\"Just this morning\", \"Just last night\" vs \"A long time ago\"). E.g. \"A long time ago\" / \"A few days ago\" / \"Earlier this morning\"."
+  ],
   "shouldFix": [
    "Last case Q1 (Avrumi's project) is a find-the-word question; add a harder one if room."
   ],
