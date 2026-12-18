@@ -146,6 +146,5 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### SHIP (the branch, the pre-live link, the one pull request)
 - Done 05:55 UTC 12-18: HoS note lists his 12-18 changes 1-13 and links straight to the pre-live link; branch green locally (checks,
   sim, play-system/start/path). Local screen tests need `node kriah-site/tools/site-art.js` first (else play-path's pictures FAIL).
-- Next: when HOS-1218-14/-15 show "What he sees now", add them to the note; ask the HoS (one line) to play the link again;
-  merge origin/main every few hours. When he says yes: the one pull request from `docs/kriah/SHIP-PR-DRAFT.md`; play live at both sizes.
+- Next: HOS-1218-14/-15 into the note when fixed; ask the HoS (one line) to play the link again; merge origin/main every few hours. When he says yes: the one pull request from `docs/kriah/SHIP-PR-DRAFT.md`; play live at both sizes.
 - Waits on: the HoS's look.
