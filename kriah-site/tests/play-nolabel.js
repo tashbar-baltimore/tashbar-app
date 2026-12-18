@@ -47,6 +47,10 @@ const covers=p=>p.evaluate(()=>{
  for(const W of (process.env.SIZES||"1366,390").split(",").map(Number)){ const vp=W>1000?{width:1366,height:768}:{width:390,height:844}, wide=W>1000;
   const look=async(p,tag)=>{ await p.waitForTimeout(900); if(out) await p.screenshot({path:`${out}/${tag}-${W}.png`}); const c=await covers(p); ok(!c.length, `${W}: ${tag}: no label on a picture`+(c.length?' ('+c.slice(0,6).join('; ')+')':''));
     const broken=await p.evaluate(()=>[...document.images].filter(i=>i.complete&&i.getBoundingClientRect().width>0&&getComputedStyle(i).visibility!=='hidden'&&!i.naturalWidth).map(i=>i.getAttribute('src')));
+    const onSign=await p.evaluate(()=>{ const o=[]; document.querySelectorAll('.kkri.front .kkrname').forEach(n=>{ const a=n.getBoundingClientRect(); if(!a.width) return;
+      document.querySelectorAll('.kkplaque, .kkhang, .kkplate, .kkscroll').forEach(s=>{ if(s.contains(n)||n.contains(s)||s.closest('.kkri')) return; const c=s.getBoundingClientRect(), cs=getComputedStyle(s); if(!c.width||cs.visibility==='hidden'||+cs.opacity<.1) return;
+        const ix=Math.min(a.right,c.right)-Math.max(a.left,c.left), iy=Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top); if(ix>4&&iy>-6) o.push(n.textContent.trim().slice(0,20)+' on '+s.textContent.trim().slice(0,20)); }); }); return o; });
+    ok(!onSign.length, `${W}: ${tag}: a floating icon's name sits clear of every sign`+(onSign.length?' ('+onSign.join('; ')+')':''));
     ok(!broken.length, `${W}: ${tag}: every picture shows`+(broken.length?' (missing: '+broken.slice(0,6).join(', ')+')':'')); };
   const p=await b.newPage({viewport:vp}); p.on('pageerror',e=>errs.push(W+': '+e.message));
   await p.addInitScript(()=>{ sessionStorage.setItem('kk:arrived','1'); });

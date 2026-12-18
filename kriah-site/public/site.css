@@ -919,7 +919,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .palace .kkring .kkrname .rname{font-size:inherit;padding:0}
 @media (max-aspect-ratio:1599/1000){.kkdock.kkringdock{display:flex;flex-direction:column;align-items:center;gap:2px}.kkdock.kkringdock .main{flex:none;width:min(92vw,440px)}}
 .kkdock.kkringdock .kkring.kkplaces{position:relative;left:auto;bottom:auto;transform:none;width:100%;height:min(190px,23vh);--sz:min(22vw,92px)}
-.kkdock.kkringdock .kkring.kkplaces .kkri{top:62%}
+.kkdock.kkringdock .kkring.kkplaces .kkri{top:32%}
 .kkri.kkshut .kkrimg{filter:saturate(.45) brightness(.82) drop-shadow(0 10px 12px #0009)}
 /* FEEDBACK HOS-1218-13: a card that comes down in front of the stand: the stand's lip steps back so it never cuts across the card */
 .kkfront.inroom .qlip,.kkfront.inroom .kkroomlip{transition:opacity .4s}.kkfront.inroom.lowcard .qlip,.kkfront.inroom.lowcard .kkroomlip{opacity:0}
