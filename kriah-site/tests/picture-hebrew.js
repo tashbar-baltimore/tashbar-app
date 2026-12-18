@@ -104,6 +104,10 @@ module.exports = {
   'kk-room-tower2-secret',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Garden: looked at, no writing (the Tower's scroll is a star map)
   'kk-room-tower2-stand',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Garden: looked at, no writing (the Tower's scroll is a star map)
   'kk-room-tower2-wait',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Garden: looked at, no writing (the Tower's scroll is a star map)
+  'kk-room-mine-jewel',   // 2026-12-18 06:40 (01WBvMX1), his own room (a blue jewel): looked at, no writing
+  'kk-room-mine-shield',   // 2026-12-18 06:40 (01WBvMX1), his own room (a plain silver shield): looked at, no writing
+  'kk-room-mine-stand',   // 2026-12-18 06:40 (01WBvMX1), his own room (two small shelf brackets): looked at, no writing
+  'kk-room-mine-trophy',   // 2026-12-18 06:40 (01WBvMX1), his own room (a gold cup): looked at, no writing
   'kk-room-tower3-glory',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Top: looked at, no writing (the Tower's scroll is a star map)
   'kk-room-tower3-light-off',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Top: looked at, no writing (the Tower's scroll is a star map)
   'kk-room-tower3-light-on',   // 2026-12-18 06:25 (018i8rBu), ROOMS-1 Tower Top: looked at, no writing (the Tower's scroll is a star map)
