@@ -100,6 +100,9 @@ jobs:
             echo "::group::$t"; if $fb emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/$t"; then echo "ok $t"; else echo "FAIL $t"; fail=1; fi; echo "::endgroup::"
           done
           exit $fail
+      - name: The site's pictures, sounds and 3D library, as the real site has them (tools/site-art.js; without it the door pictures 404 and the 3D walk is off)
+        if: matrix.only != 'cloud'
+        run: node kriah-site/tools/site-art.js
       - name: Play Kriyah Kingdom's screens (${{ matrix.part }})
         if: matrix.only != 'cloud'
         env: { ONLY: '${{ matrix.only }}', HALF: '${{ matrix.half }}', SIZES: '${{ matrix.sizes }}', FROM: '${{ matrix.from }}', TO: '${{ matrix.to }}' }
