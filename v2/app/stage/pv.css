@@ -429,3 +429,9 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 
 /* a power in the expression player (Level 6): the exponent is a small raised button */
 .xexp .xo.xpow{font-size:24px;min-width:40px;min-height:40px;padding:0 6px;margin:0 2px 0 -2px;align-self:flex-start}
+
+/* K-1 (K1M): a choice's own speaker (PV.hearBtn), at the choice's right edge, so a tap in the middle always chooses; hearing never chooses */
+.pk:has(.pk-hear){position:relative;padding-right:60px}
+.card:has(.pk-hear){position:relative}
+.pk-hear{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#fff3cf;border:2px solid #e8c873;font-size:20px;cursor:pointer}
+.card .pk-hear{top:8px;right:8px;transform:none}

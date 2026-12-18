@@ -93,5 +93,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can say <em>where</em> it is!', pic: PIC.end, alt: PIC.endAlt, title: 'Hop hides', home: 'Put a spoon above a cup. Then beside it.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-where', skill: 'I can say where something is.', builds: 'Level K, Lesson 2: after and before', grower: { label: 'Finds', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-where', skill: 'I can say where something is.', builds: 'Level K, Lesson 2: after and before', grower: { label: 'Finds', slots: 40 }, hear: true, screens: S }); });
 })();

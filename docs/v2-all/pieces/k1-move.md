@@ -1,0 +1,8 @@
+- Piece: All K-1 learning and games from 1.0 into 2.0 (the K-1 ladders)
+- What the HoS asked, in his words: "All of K-1 learning and games moves from 1.0 to 2.0", rebuilt the 2.0 way (HoS 2026-12-18; ASSESSMENT-2026-12-18 section 5, answer 4). And: "anyone who's using this app is going to have to learn their numbers as the most basic entry into here."
+- Code (folders): `v2/app/k1/` (the ladder file and its review page), `v2/app/g0-math/` (Level K lessons), `v2/app/k-numbers/` (game halves), `v2/app/k-shapes/`, `v2/app/k-abc/`
+- Open it: /all/ → The K-1 ladders (`/k1/`)
+- Status: building. K Math: K-M1 and K-M2 built (K-M1 review asked, K1M-A); K-M9 to K-M21 built by 2L0 (reviewed). Grade 1 Math (25) and Word Study Level 1 (21) built by 2L0 and 1L0. Shapes and K English: lessons to build.
+- Shared core it uses: the lesson engine (`v2/app/stage/`), games/half.js for the game halves; Level K lessons set `hear: true` (a speaker on every word choice).
+- Its own pull request to main: none yet (one per finished subject year).
+- Open questions: HOS QUESTION: should K-1 Science, Social Studies and Electives (logic, speaking, music, art) become stones on the K-1 garden path, or stay out of K-1 as in 1.0 today?

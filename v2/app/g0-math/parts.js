@@ -89,5 +89,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can break a number into <em>two parts</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Hide and seek', home: 'Hide 5 buttons in two hands. How many in each?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-parts', skill: 'I can break a number into two parts.', builds: 'Level K, Lesson 6: take away', grower: { label: 'Bunnies', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-parts', skill: 'I can break a number into two parts.', builds: 'Level K, Lesson 6: take away', grower: { label: 'Bunnies', slots: 40 }, hear: true, screens: S }); });
 })();
