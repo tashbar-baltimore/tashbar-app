@@ -77,7 +77,7 @@
     if (it.lv === 'V4') { var s4 = story4(d); return { html: '<span class="yd-story">' + s4.lines.join(' ') + '</span>{in}', say: s4.lines.join(' '), tag: 'Left over story', long: true }; }
     if (it.lv === 'V1') return { html: 'Share <b>' + d[0] + '</b> blocks into <b>' + d[1] + '</b> equal loads. <span class="yd-eq"><b>' + d[0] + ' ÷ ' + d[1] + '</b></span>', say: 'Share ' + words(d[0]) + ' blocks into ' + words(d[1]) + ' equal loads. How many in each load? How many are left over?', tag: 'Share it', long: true };
     if (op === 'div') return { html: '<span class="yd-eq"><b>' + d[0] + ' ÷ ' + d[1] + '</b> = ? R ?</span>', say: 'Divide ' + words(d[0]) + ' by ' + words(d[1]) + '. What is left over?', tag: it.lv === 'V3' ? 'Long division' : 'Divide', long: true };
-    if (it.lv === 'X1') return { html: '<span class="yd-eq"><b>' + xtxt(d) + '</b> = {in}</span>', say: xsay(d), tag: d[0] === 6 ? 'Left to right' : 'Brackets first', long: true };
+    if (it.lv === 'X1') return { html: '<span class="yd-eq"><b>' + xtxt(d) + '</b> = {in}</span>', say: xsay(d), tag: d[0] === 6 ? 'Left to right' : d[0] >= 4 ? 'Times first' : 'Brackets first', long: true };
     if (/^Q[789]$/.test(it.lv)) return { html: '<span class="yd-eq"><b>' + d[0] + ' × ' + d[1] + '</b> = {in}</span>', say: words(d[0]) + ' times ' + words(d[1]) + '?', tag: 'Multiply', long: true };
     if (it.lv === 'Q5') return { html: '<span class="yd-eq"><b>' + d[0] + ' × ' + d[1] + '</b> = {in}</span>', say: words(d[0]) + ' times ' + words(d[1]) + '? Start at the ones.', tag: 'Multiply', long: true };
     if (it.lv === 'Q6') { var s2 = story2(d); return { html: '<span class="yd-story">' + s2.lines.join(' ') + '</span>{in}', say: s2.lines.join(' '), tag: 'Two-step order', long: true }; }
@@ -131,7 +131,7 @@
       if (it.lv === 'V2') return d[1] + '\u00a0×\u00a0' + dq + '\u00a0=\u00a0' + d[1] * dq + '. ' + d[0] + '\u00a0−\u00a0' + d[1] * dq + '\u00a0=\u00a0' + dr + ' left. ' + a + '.';
       return d[0] + '\u00a0÷\u00a0' + d[1] + '\u00a0=\u00a0' + a + '. Check: ' + dq + '\u00a0×\u00a0' + d[1] + (dr ? '\u00a0+\u00a0' + dr : '') + '\u00a0=\u00a0' + d[0] + '.'; }
     if (it.lv === 'Q7') { var z0 = 0, ua = Number(d[0]), ub = Number(d[1]); while (ua % 10 === 0) { ua /= 10; z0++; } while (ub % 10 === 0) { ub /= 10; z0++; }   /* mul5a: the fact, then the zeros */
-      return ua + '\u00a0×\u00a0' + ub + '\u00a0=\u00a0' + ua * ub + '. ' + ua * ub + '\u00a0×\u00a0' + Math.pow(10, z0) + '\u00a0=\u00a0' + a + '.'; }
+      return ua + '\u00a0×\u00a0' + ub + '\u00a0=\u00a0' + ua * ub + '. ' + ua * ub + ' ' + (['tens', 'hundreds', 'thousands', 'ten thousands'][z0 - 1]) + ' = ' + a + '.'; }   /* the lesson's words: 16 tens = 160 (YARD-CS3 review) */
     if (it.lv === 'Q9') { var r1 = Number(d[1]) % 10, r2 = Number(d[1]) - r1;   /* mul5c: row 1, row 2, add */
       return 'Row 1: ' + d[0] + '\u00a0×\u00a0' + r1 + '\u00a0=\u00a0' + d[0] * r1 + '. Row 2: ' + d[0] + '\u00a0×\u00a0' + r2 + '\u00a0=\u00a0' + d[0] * r2 + '. Add: ' + a + '.'; }
     if (it.lv === 'X1') return xwhy(d) + ' = ' + a + '.';
@@ -159,8 +159,8 @@
       var x = d[pr[0]], y = d[pr[1]], z = d[3 - pr[0] - pr[1]];
       return (x % 10) + ' + ' + (y % 10) + ' make a ten. ' + x + '\u00a0+\u00a0' + y + '\u00a0=\u00a0' + (x + y) + '. ' + (x + y) + '\u00a0+\u00a0' + z + '\u00a0=\u00a0' + a + '.'; }
     if (it.lv === 'Q5' || it.lv === 'Q8') { var md = String(d[0]).split('').map(Number), mb = Number(d[1]), mc = 0, mo = [];   /* the lesson's column way (g3-math/mul3 cwhy) */
-      for (var mk = md.length - 1; mk >= 0; mk--) { var mt = md[mk] * mb + mc; mo.push(md[mk] + '\u00a0×\u00a0' + mb + (mc ? '\u00a0+\u00a0' + mc : '') + '\u00a0=\u00a0' + mt + (mk ? (mt >= 10 ? ': write ' + mt % 10 + ', carry ' + Math.floor(mt / 10) + '.' : ': write ' + mt + '.') : '.')); mc = Math.floor(mt / 10); }
-      return mo.join(' ') + ' ' + a + '.'; }
+      for (var mk = md.length - 1; mk >= 0; mk--) { var mt = md[mk] * mb + mc; mo.push(md[mk] + '\u00a0×\u00a0' + mb + (mc ? '\u00a0+\u00a0' + mc : '') + '\u00a0=\u00a0' + mt + (mk ? (mt >= 10 ? ': write ' + mt % 10 + ', carry\u00a0' + Math.floor(mt / 10) + '.' : ': write ' + mt + '.') : '.')); mc = Math.floor(mt / 10); }
+      return mo.join('\n') + '\n' + a + '.'; }   /* one step a line (YARD-CS3 review) */
     if (it.lv === 'Q6') return story2(d).why + ' ' + a + '.';
     if (op === 'sum') { var sw = story(d); return sw.why + ' ' + d[1] + (d[0] === 0 ? '\u00a0+\u00a0' : '\u00a0−\u00a0') + d[2] + '\u00a0=\u00a0' + a + '.'; }
     if (it.lv === 'K3') return d[0] + ' and ' + (d[1] - d[0]) + ' make 10.';

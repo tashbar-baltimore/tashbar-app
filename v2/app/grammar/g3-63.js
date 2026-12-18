@@ -32,6 +32,8 @@ var LIST_ALT = LISTS.reduce(function (o, L) {
   return o; }, {});
 GRU({
   id: 'gr-g3-63', code: 'MECH.L03.15', shufPicks: true, game: { game: 'case', skill: 'MECH.L03.15' },
+  /* CHECK2 (docs/v2-all/program/tworight.js): the 'time' lists keep their one order, by their meaning */
+  oneOrder: LISTS.filter(function (L) { return L[2] === 'time'; }).reduce(function (o, L) { o[L[0] + ' ' + L[1][0] + ', ' + L[1][1] + ', and ' + L[1][2] + '.'] = 'time order: first, next, last'; return o; }, {}),
   alt: Object.assign(LIST_ALT, { 'Hop sniffed the jam and hopped away.': ['Hop hopped away and sniffed the jam.'] }),
   skill: 'I can put commas in a list of actions and in a full date.',
   builds: 'Level 2, Lesson 13: commas in a list and a date',
