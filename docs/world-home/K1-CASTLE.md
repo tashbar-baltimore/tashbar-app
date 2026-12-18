@@ -82,7 +82,11 @@ HoS 2026-12-18: "We should get a new castle, a much more kindergarten and grade 
 - One-line hooks in other lanes' files, named in the commit.
 - **Checks:** `tests/lib/v2check.js` and `tests/lib/art.js` pass, no page errors; a K boy and a Grade 1 boy filmed at Chromebook and phone size; a boy with no grade still gets the big palace.
 
+## 8b. Picture order 14 arrived (2026-12-18)
+- The castle front is now `world-k1-castle` (three doors: My Jar green, My Path gold, the red door quiet; the names sit on the castle's own blank marble bands), standing on a marble plaza with gold inlay before the soft garden (`kk-garden-open`, blurred).
+- The garden path is `world-k1-path`: up to nine stones on its nine painted clearings, from the bottom up; with more pieces, a window of nine around the glowing one. The stones are `world-k1-stone-1..3` (plain, glowing, star); a locked stone is the plain one, dimmed, with the little gold lock.
+- `kk-courtyard` is no longer used by the castle (it stays in the library for the Kriyah Kingdom).
+
 ## 9. What waits on what
 - Building `k1.js`: waits on lane 1's split (SPLIT DONE on `claude/royal-road`).
 - The real assignment list: waits on lane 3's data plan; until then the preview boys carry the shape lane 3 writes.
-- The measured castle front and the path: wait on picture order 14; `kk-courtyard` and `kk-garden-open` stand in until then.
