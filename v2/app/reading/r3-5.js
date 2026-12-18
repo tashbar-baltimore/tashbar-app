@@ -31,9 +31,9 @@ GRU({
   hook: { label: 'The Lost Tooth', title: 'What is the message?',
     pic: '/pics/g1-tooth-cover.webp', alt: 'Shmuli grins at the table showing a gap in his front teeth and holding a bitten slice of toast with jam while Eli looks amazed',
     lines: ['<b>Shmuli loses a tooth at lunch.</b>', 'Then the tooth is lost too!', 'Today: find the lesson of the story.'] },
-  hookb: P('What does Shmuli have?', CH[0], ['a loose tooth', 'a new pen', 'a cold'], 0, 'It says: <b>Shmuli has a loose tooth.</b>', { pay: 'A loose tooth!' }),
+  hookb: P('What does Shmuli have?', CH[0], ['a loose tooth', 'a new red pen', 'a bad cold'], 0, 'It says: <b>Shmuli has a loose tooth.</b>', { pay: 'A loose tooth!' }),
   warm: [
-    P('Abba is kind. Which reason fits?', '', ['He helps look for the tooth.', 'He has an apron.', 'He is tall.'], 0, 'It shows he cares: <b>He helps look for the tooth.</b>'),
+    P('Abba is kind. Which reason fits?', '', ['He helps look for the tooth.', 'He has a blue apron on today.', 'He is tall.'], 0, 'It shows he cares: <b>He helps look for the tooth.</b>'),
     P('How does Shmuli feel now?', CH[2], ['upset', 'sleepy', 'hungry'], 0, 'Hands on his mouth, and the tooth is gone: he is <b>upset</b>.')
   ],
   teach: [
@@ -48,16 +48,16 @@ GRU({
       end: 'A message fits all of us, not just the story.' }
   ],
   we: [
-    P('What does Eli tell Shmuli?', CH[4], ['Do not blame Hop yet.', 'Give Hop a carrot.', 'Look in the oven.'], 0, 'Eli says: <b>Do not blame Hop yet.</b>', { hint: 'Find what Eli says.' }),
+    P('What does Eli tell Shmuli?', CH[4], ['Do not blame Hop yet.', 'Give Hop a carrot to eat.', 'Look in the oven.'], 0, 'Eli says: <b>Do not blame Hop yet.</b>', { hint: 'Find what Eli says.' }),
     W(RT, 'Shmuli says, “I am glad we did not blame Hop. You were right, Eli.” What is the message?', ['Yehuda', 'Do not blame before you know. Shmuli learns it.'], ['Avi', 'Teeth are small. The tooth is tiny.'], 0, 'The lesson: <b>do not blame before you know</b>.', { c: ['Naftali', 'Jam is sweet. They eat toast.'], hint: 'A message is a lesson, not a fact.', pay: 'Yehuda got it!' }),
     P('Which line shows the message?', '', ['Do not blame Hop yet.', 'The tooth is out.', 'Abba lifts the cloth.'], 0, '<b>Do not blame Hop yet.</b> That is the lesson.', { hint: 'Which one is a lesson?' }),
     P('Is the message just about Hop?', '', ['No. It is for all of us.', 'Yes. It is just for Hop.', 'Yes. It is for bunnies.'], 0, '<b>No. It is for all of us.</b>', { hint: 'Who can learn it?' })
   ],
   levels: ['Level 1: the message of a little story', 'Level 2: the message of The Lost Tooth', 'Level 3: message or detail?'],
   L1: [
-    P(WM, 'Dov wants to quit. He tries again. At last, he can ride his bike!', ['Try and try again.', 'Bikes are fun.', 'Dov has a bike.'], 0, 'He tries again and rides: <b>Try and try again.</b>'),
-    P(WM, 'Avi has two apples. His friend has none. Avi gives him one. They both smile.', ['Share with others.', 'Apples are red.', 'Avi likes fruit.'], 0, 'He gives one away: <b>Share with others.</b>'),
-    P(WM, 'Chaim says a mean thing. Then he says sorry. His friend forgives him.', ['Say sorry when you are wrong.', 'Chaim has a friend.', 'Friends play ball.'], 0, 'He says sorry: <b>Say sorry when you are wrong.</b>'),
+    P(WM, 'Dov wants to quit. He tries again. At last, he can ride his bike!', ['Try and try again.', 'Bikes are fun to ride.', 'Dov has a bike.'], 0, 'He tries again and rides: <b>Try and try again.</b>'),
+    P(WM, 'Avi has two apples. His friend has none. Avi gives him one. They both smile.', ['Share with others.', 'Apples are red and sweet.', 'Avi likes fruit.'], 0, 'He gives one away: <b>Share with others.</b>'),
+    P(WM, 'Chaim says a mean thing. Then he says sorry. His friend forgives him.', ['Say sorry when you are wrong.', 'Chaim has a friend next door.', 'Friends play ball in the yard.'], 0, 'He says sorry: <b>Say sorry when you are wrong.</b>'),
     P(WM, 'Naftali sees an old man drop his hat. Naftali picks it up for him.', ['Help others.', 'Hats are big.', 'The man is old.'], 0, 'He picks it up: <b>Help others.</b>'),
     P(WM, 'Eli says thank you to Abba for the soup. Abba smiles.', ['Say thank you.', 'Soup is hot.', 'Abba makes soup.'], 0, 'He thanks Abba: <b>Say thank you.</b>'),
     P(WM, 'Dovid broke a cup. He tells Abba the truth. Abba hugs him.', ['Tell the truth.', 'Cups can break.', 'Abba is home.'], 0, 'He tells the truth: <b>Tell the truth.</b>')
@@ -65,18 +65,18 @@ GRU({
   L2: [
     P('What does Shmuli learn?', CH[7], ['Do not blame before you know.', 'Toast is good.', 'Teeth come out.'], 0, 'He is glad they did not blame Hop: <b>do not blame before you know</b>.'),
     P('Who teaches the message?', CH[4], ['Eli', 'Abba', 'Hop'], 0, '<b>Eli</b> says: Do not blame Hop yet.'),
-    P('Why was it right not to blame Hop?', CH[6], ['Hop did not eat the tooth.', 'Hop is a bunny.', 'Hop is sleepy.'], 0, 'The tooth is in the jam: <b>Hop did not eat it</b>.'),
+    P('Why was it right not to blame Hop?', CH[6], ['Hop did not eat the tooth.', 'Hop is a bunny with long ears.', 'Hop is sleepy.'], 0, 'The tooth is in the jam: <b>Hop did not eat it</b>.'),
     W(RT, 'Eli picks up the toast. There, stuck in the jam, is the tiny tooth! Shmuli thinks Hop ate the tooth. Was he right?', ['Naftali', 'No. The tooth is in the jam.'], ['Dovid', 'Yes. Hop eats a lot.'], 0, 'The tooth is <b>in the jam</b>. Hop did not eat it.', { c: ['Yehuda', 'Yes. Hop is near the plate.'], pay: 'Naftali got it!' }),
     P('How does the story show the message?', '', ['They find the tooth in the jam, not in Hop.', 'Shmuli wiggles his tooth.', 'They eat lunch.'], 0, '<b>The tooth is in the jam.</b> Hop did not do it.'),
-    P('What can you do to keep the message?', '', ['Find out first, then talk.', 'Blame the bunny.', 'Hide your toast.'], 0, '<b>Find out first, then talk.</b>')
+    P('What can you do to keep the message?', '', ['Find out first, then talk.', 'Blame the bunny when a thing is lost.', 'Hide your toast.'], 0, '<b>Find out first, then talk.</b>')
   ],
   L3: [
     So('Sort them.', ['the message', 'a detail from the story', 'not in the story'], [['Do not blame before you know.', 0], ['The tooth is in the jam.', 1], ['Hop eats the tooth.', 2], ['Shmuli bites his toast.', 1], ['Find out first.', 0], ['Abba bakes a cake.', 2]], 'Message: <b>Do not blame before you know. Find out first.</b> Details: <b>the tooth is in the jam; Shmuli bites his toast</b>.'),
-    P('Which one is a message, not a detail?', '', ['Find out before you blame.', 'Eli peeks in a cup.', 'The tooth is tiny.'], 0, '<b>Find out before you blame.</b> It is a lesson.'),
+    P('Which one is a message, not a detail?', '', ['Find out before you blame.', 'Eli peeks in a cup on the table.', 'The tooth is tiny.'], 0, '<b>Find out before you blame.</b> It is a lesson.'),
     P('Which one is a detail, not the message?', '', ['Abba lifts the cloth.', 'Do not blame before you know.', 'Find out first.'], 0, '<b>Abba lifts the cloth.</b> It is a fact from the story.'),
     P('A boy says Dov took his pen. What should he do?', '', ['Find out first.', 'Yell at Dov.', 'Take Dov\'s pen.'], 0, 'The message: <b>find out first</b>.'),
     P(SM, '', ['Avi thinks Dov broke the cup. He asks first. The cat did it!', 'Avi eats a big lunch.', 'Dov rides his bike.'], 0, 'Avi <b>asks first</b>. He does not blame Dov.'),
-    P('Which one says the message best?', '', ['Do not blame before you know.', 'Teeth can get lost.', 'Jam is sticky.'], 0, '<b>Do not blame before you know.</b>')
+    P('Which one says the message best?', '', ['Do not blame before you know.', 'Teeth can get lost in the jam pot.', 'Jam is sticky.'], 0, '<b>Do not blame before you know.</b>')
   ],
   big: { label: 'The message card', pic: '/pics/g1-tooth-p8.webp', alt: 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth on his fingertip while Eli and Abba laugh',
     lines: ['<b>Make a message card for The Lost Tooth.</b>', 'Then find words that mean look.'],
@@ -94,21 +94,21 @@ GRU({
     fix: B('Do not blame before you know.', 'Write the lesson. Build it.', 'A lesson for all of us: <b>Do not blame before you know.</b>', ['jam'], { show: fixit('The tooth is in the jam.') }) },
   mixed: [
     P('Where is the tooth?', CH[6], ['in the jam', 'under the table', 'in a cup'], 0, 'It says: stuck <b>in the jam</b>.'),
-    P('Why does Shmuli look at Hop?', CH[4], ['He thinks Hop ate the tooth.', 'Hop wants jam.', 'Hop is in the cup.'], 0, 'He asks: <b>Did Hop eat my tooth?</b>'),
+    P('Why does Shmuli look at Hop?', CH[4], ['He thinks Hop ate the tooth.', 'Hop wants a lick of the sweet jam.', 'Hop is in the cup.'], 0, 'He asks: <b>Did Hop eat my tooth?</b>'),
     P('How does Shmuli feel at the end?', CH[7], ['glad', 'upset', 'sleepy'], 0, 'He grins and says: <b>I am glad</b>.'),
-    P('Eli is wise. Which reason fits?', '', ['He says to wait and find out.', 'He has a cup.', 'He likes toast.'], 0, '<b>He says to wait and find out.</b>')
+    P('Eli is wise. Which reason fits?', '', ['He says to wait and find out.', 'He has a cup of milk at lunch.', 'He likes toast with lots of jam.'], 0, '<b>He says to wait and find out.</b>')
   ],
   check: [
     P('What is the message of the story?', '', ['Do not blame before you know.', 'Toast is good with jam.', 'Teeth come out.'], 0, '<b>Do not blame before you know.</b>'),
     P('Who tells them to wait?', CH[4], ['Eli', 'Abba', 'Shmuli'], 0, '<b>Eli</b> says: Wait.'),
-    P(WM, 'Dov finds a lost coat. He gives it back.', ['Give back what is lost.', 'Coats are warm.', 'Dov has a coat.'], 0, 'He gives it back: <b>Give back what is lost.</b>'),
+    P(WM, 'Dov finds a lost coat. He gives it back.', ['Give back what is lost.', 'Coats are warm in the snow.', 'Dov has a coat.'], 0, 'He gives it back: <b>Give back what is lost.</b>'),
     P('Which one is a detail, not the message?', '', ['Eli peeks in a cup.', 'Find out first.', 'Do not blame before you know.'], 0, '<b>Eli peeks in a cup.</b> It is a fact.'),
     W(RT, 'Eli picks up the toast. There, stuck in the jam, is the tiny tooth! How does the story show the message?', ['Avrumi', 'The tooth is in the jam, so Hop did not do it.'], ['Chaim', 'Hop has long ears.'], 0, 'The tooth is <b>in the jam</b>. Hop did not do it.', { c: ['Dovid', 'Shmuli likes jam.'] }),
-    P('What should Shmuli do next time?', '', ['Find out before he blames.', 'Hide the toast.', 'Blame Hop at once.'], 0, '<b>Find out before he blames.</b>'),
+    P('What should Shmuli do next time?', '', ['Find out before he blames.', 'Hide the toast from the bunny.', 'Blame Hop at once.'], 0, '<b>Find out before he blames.</b>'),
     T('Eli peeks in a cup.', ['peeks'], 'Tap the word that means look.', '<b>Peeks</b> means looks.'),
-    P('Was Eli right? Pick the best answer.', '', ['Yes. Hop did not eat the tooth.', 'Yes. Eli is big.', 'No. Hop ate it.'], 0, 'Yes: <b>Hop did not eat the tooth</b>.'),
+    P('Was Eli right? Pick the best answer.', '', ['Yes. Hop did not eat the tooth.', 'Yes. Eli is big and has a red hat.', 'No. Hop ate it.'], 0, 'Yes: <b>Hop did not eat the tooth</b>.'),
     P(WM, 'Avi wants to win. He plays fair. He loses, but he is proud.', ['Play fair.', 'Avi likes games.', 'Avi loses.'], 0, 'He plays fair and is proud: <b>Play fair.</b>'),
-    P('What does Shmuli say at the end?', CH[7], ['You were right, Eli.', 'Hop ate it.', 'I want more toast.'], 0, 'He says: <b>You were right, Eli.</b>'),
+    P('What does Shmuli say at the end?', CH[7], ['You were right, Eli.', 'Hop ate it.', 'I want more toast and jam.'], 0, 'He says: <b>You were right, Eli.</b>'),
     P(SM, '', ['Dov thinks Avi took his pen. He asks. It is in his bag!', 'Dov has a red pen.', 'Avi has a new bag.'], 0, 'Dov <b>asks first</b>. Avi did not take it.'),
     P('Which word means look?', '', ['peek', 'hop', 'munch'], 0, '<b>Peek</b> means look.')
   ],

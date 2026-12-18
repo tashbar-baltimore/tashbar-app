@@ -10,6 +10,10 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
   to/too/two, see/sea + here/hear, write/right, week/weak, for/four, one/won, not/knot). `"reviewroom": true` keeps the 48 Reading
   Review Room lessons: mk.py now adds them after her ladder in each Level (before, `auto:review-room` replaced the whole list).
 - mk.py run: data.js 648 skills.
+- 2026-12-18, same session: **steps 2-3, Level 3 Lessons 1-5** (`v2/app/reading/r3-1..5`; detail, why, infer, opinion + reason,
+  the message), program.json rows (lesson, status), play test entries in `v2/tests/g2-math-pv.js`. Section 4 done; review ask RD-L3-A.
+  Fixes found by the checks: right answer the longest choice in 63-74% of picks in r3-2/4/5 (decoys made as long; now 17-47%),
+  'where' never an answer, an 'old or new?' ask with 3 choices, rule 11 words (nothing, trying, tired, scared, going).
 
 ## Decided (and why)
 - Code family RDG (free; see above).
@@ -36,11 +40,9 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
   L03.05 'words that mean look' (the tooth story is a search).
 
 ## Exact next step
-3. (r3-1 done) Build r3-2 .. r3-5 (RDG.L03.02-05): cake = why, barn = infer, sukkah = what do you think and why, tooth = the message.
-   Then section 4 on all five, program.json rows (lesson, status), audit, mk, review ask. Original note: build the first 5 Level 3 lessons (RDG.L03.01-05) with the lesson stage, in `v2/app/reading/` (new files only). First read how a
-   grammar page is wired (`v2/app/grammar/g3-56.html`, `gr-unit.js`) and decide: reuse GRU with the story chunk in each item's `show`,
-   or a thin `rd-unit.js`. Rule 11: every word he reads is taught by Level 3 (Level 2 spelling Units 1-30 + heart words): run
-   `python3 docs/v2-all/program/decodable.py` on the story text.
+4. RD-L3-A (r3-1..r3-5) waits for review in LANES (review gate: one batch at a time, so no new reading lessons until it is
+   reviewed). Meanwhile do reviews as REV5. When the review comes back: fix every note on the same files, re-run the play test
+   (`G2ONLY=reading/r3-1,...`), gr-check, rule 11, audit; then build r3-6 .. r3-9 (RDG.L03.06-09) the same way.
 
 ## Open
 - None yet.

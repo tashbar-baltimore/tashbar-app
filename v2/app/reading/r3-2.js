@@ -34,7 +34,7 @@ GRU({
   hook: { label: 'The Flat Cake', title: 'Why did it happen?',
     pic: '/pics/g1-cake-p3.webp', alt: 'Shmuli rests his chin on his hands and dreams of Zeidy smiling as he looks at a tall frosted cake on a stand',
     lines: ['<b>Shmuli bakes a cake for Zeidy.</b>', 'Then it is flat! Why?', 'Today: find the reason.'] },
-  hookb: P('What is the cake for?', CH[2], ['a gift for Zeidy', 'a snack for Hop', 'the shop window'], 0, 'It says: <b>It is a gift for Zeidy!</b>', { pay: 'A gift!' }),
+  hookb: P('What is the cake for?', CH[2], ['a gift for Zeidy', 'a snack for Hop', 'the window of the shop'], 0, 'It says: <b>It is a gift for Zeidy!</b>', { pay: 'A gift!' }),
   warm: [
     P('Who is in the bakery?', CH[0], ['Shmuli and Abba', 'Eli and Zeidy', 'Shmuli and Eli'], 0, 'It says: <b>Shmuli and Abba</b> are in the bakery.'),
     P('Where does Hop sit?', CH[0], ['in a sack of flour', 'in the big bowl', 'on the oven'], 0, 'It says: Hop sits <b>in a sack of flour</b>.')
@@ -59,16 +59,16 @@ GRU({
   levels: ['Level 1: find because', 'Level 2: think it out', 'Level 3: which sentence tells why?'],
   L1: [
     P('Why is the gift a mess?', 'The gift is a mess because the cake is flat.', ['The cake is flat.', 'Zeidy is late.', 'The oven is cold.'], 0, 'After because: <b>the cake is flat</b>.'),
-    P('Why does Shmuli smile?', 'Shmuli smiles because the cake is so tall.', ['The cake is so tall.', 'Hop is in the sack.', 'Abba laughs.'], 0, 'After because: <b>the cake is so tall</b>.'),
-    P('Why must they wait?', 'They must wait because the cake must bake.', ['The cake must bake.', 'The door is shut.', 'Zeidy is not home.'], 0, 'After because: <b>the cake must bake</b>.'),
-    P('Why does the stand tip over?', 'The stand tips over because Hop lands on the cake.', ['Hop lands on the cake.', 'Shmuli bumps it.', 'The cake is too big.'], 0, 'After because: <b>Hop lands on the cake</b>.'),
-    P('Why does Hop want the cake?', 'Hop wants the cake because it smells so sweet.', ['It smells so sweet.', 'He is cold.', 'It is his gift.'], 0, 'After because: <b>it smells so sweet</b>.'),
-    P('Why does Zeidy come in?', 'Zeidy comes in because he wants to see Shmuli.', ['He wants to see Shmuli.', 'He smells smoke.', 'He is lost.'], 0, 'After because: <b>he wants to see Shmuli</b>.')
+    P('Why does Shmuli smile?', 'Shmuli smiles because the cake is so tall.', ['The cake is so tall.', 'Hop is in the sack of flour.', 'Abba laughs.'], 0, 'After because: <b>the cake is so tall</b>.'),
+    P('Why must they wait?', 'They must wait because the cake must bake.', ['The cake must bake.', 'The door of the shop is shut.', 'Zeidy is not home.'], 0, 'After because: <b>the cake must bake</b>.'),
+    P('Why does the stand tip over?', 'The stand tips over because Hop lands on the cake.', ['Hop lands on the cake.', 'Shmuli bumps it with his arm.', 'The cake is too big.'], 0, 'After because: <b>Hop lands on the cake</b>.'),
+    P('Why does Hop want the cake?', 'Hop wants the cake because it smells so sweet.', ['It smells so sweet.', 'He is cold and wants to get warm.', 'It is his gift.'], 0, 'After because: <b>it smells so sweet</b>.'),
+    P('Why does Zeidy come in?', 'Zeidy comes in because he wants to see Shmuli.', ['He wants to see Shmuli.', 'He smells smoke from the oven.', 'He is lost.'], 0, 'After because: <b>he wants to see Shmuli</b>.')
   ],
   L2: [
-    P('Why does Hop jump up?', CH[3], ['He wants a taste.', 'He is afraid.', 'Abba calls him.'], 0, 'It says: <b>He wants a taste.</b>'),
+    P('Why does Hop jump up?', CH[3], ['He wants a taste.', 'He is afraid of the oven.', 'Abba calls him.'], 0, 'It says: <b>He wants a taste.</b>'),
     P('Why does Shmuli throw up his hands?', CH[5], ['The gift is a mess.', 'He wants a hug.', 'He sees Zeidy.'], 0, 'It says: <b>The gift is a mess.</b>'),
-    P('Why will Zeidy be glad?', CH[2], ['The cake is a gift for him.', 'He likes to bake.', 'Hop is his pet.'], 0, 'It says: <b>It is a gift for Zeidy!</b>'),
+    P('Why will Zeidy be glad?', CH[2], ['The cake is a gift for him.', 'He likes to bake cakes at home.', 'Hop is his pet.'], 0, 'It says: <b>It is a gift for Zeidy!</b>'),
     W(RT, 'Shmuli stirs and stirs. Abba puts the pan in the hot oven. The cake must bake a long time. Why does the pan go in the oven?', ['Dovid', 'So the cake can bake. It must bake a long time.'], ['Chaim', 'So the cake gets flat. Hop likes it flat.'], 0, 'It says: <b>The cake must bake</b> a long time.', { c: ['Yehuda', 'So Hop can not reach it. Hop jumps high.'], pay: 'Dovid got it!' }),
     P('Why is it the best cake for Zeidy?', CH[7], ['Shmuli made it for him.', 'It is so tall.', 'Hop gave it to him.'], 0, 'Zeidy says: <b>You made it for me!</b>'),
     P('Why can Hop reach the cake?', CH[3], ['He jumps up high.', 'Abba gives it to him.', 'The cake is on the floor.'], 0, 'It says: Hop jumps up, <b>high in the air</b>!')
@@ -84,10 +84,10 @@ GRU({
   big: { label: 'The why chain', pic: '/pics/g1-cake-p5.webp', alt: 'Shmuli and Hop stare in shock at the flat cake splattered on the table, with the empty cake stand tipped over',
     lines: ['<b>Make a why chain for The Flat Cake.</b>', 'Then fix the words with wrong letters.'],
     steps: [
-      P('Why does Shmuli bake a cake?', '', ['It is a gift for Zeidy.', 'He is hungry.', 'Hop asks for one.'], 0, 'It is <b>a gift for Zeidy</b>.', { to: 'Shmuli bakes a gift for Zeidy.' }),
+      P('Why does Shmuli bake a cake?', '', ['It is a gift for Zeidy.', 'He is hungry and wants a snack.', 'Hop asks for one.'], 0, 'It is <b>a gift for Zeidy</b>.', { to: 'Shmuli bakes a gift for Zeidy.' }),
       P('Why does Hop jump?', '', ['He wants a taste.', 'He is afraid of Abba.', 'He wants to nap.'], 0, 'He <b>wants a taste</b>.', { to: 'Hop wants a taste, so he jumps.' }),
       P('Why is the cake flat?', '', ['Hop lands on it.', 'It bakes too long.', 'Abba sits on it.'], 0, '<b>Hop lands on it.</b>', { to: 'Hop lands on it. The cake is flat.' }),
-      P('Why does Zeidy love the flat cake?', '', ['Shmuli made it for him.', 'He likes flat things.', 'It is still tall.'], 0, '<b>Shmuli made it for him.</b>', { to: 'Zeidy loves it: Shmuli made it.' }),
+      P('Why does Zeidy love the flat cake?', '', ['Shmuli made it for him.', 'He likes cakes that are flat.', 'It is still tall.'], 0, '<b>Shmuli made it for him.</b>', { to: 'Zeidy loves it: Shmuli made it.' }),
       T('Hop wantz a tayst. He jumps up.', ['wantz', 'tayst'], 'Tap the 2 words with wrong letters.', 'Wrong: <b>wantz</b> (wants) and <b>tayst</b> (taste).', { pay: 'Both!' }),
       B('The cake is sweet.', 'Fix the word. Build it.', 'Cake: a, then silent e. <b>The cake is sweet.</b>', ['caik'], { show: fixit('The caik is sweet.') })
     ] },
@@ -98,18 +98,18 @@ GRU({
   mixed: [
     P('Who opens the door?', CH[6], ['Zeidy', 'Abba', 'Shmuli'], 0, 'The door opens. <b>It is Zeidy!</b>'),
     P('Where is the story?', '', ['in the bakery', 'in the yard', 'on a farm'], 0, 'It is <b>in the bakery</b>.'),
-    P('What comes first?', '', ['They pour flour and eggs.', 'Hop jumps up.', 'Zeidy takes a bite.'], 0, 'First they <b>pour flour and eggs</b>.'),
+    P('What comes first?', '', ['They pour flour and eggs.', 'Hop jumps up on the stand.', 'Zeidy takes a bite.'], 0, 'First they <b>pour flour and eggs</b>.'),
     P('How does the cake look at the end?', CH[4], ['flat as a plate', 'tall and white', 'cut in half'], 0, 'It says: <b>flat as a plate</b>!')
   ],
   check: [
-    P('Why does Shmuli bake the cake?', CH[2], ['It is a gift for Zeidy.', 'He wants to sell it.', 'Hop is hungry.'], 0, 'It says: <b>It is a gift for Zeidy!</b>'),
+    P('Why does Shmuli bake the cake?', CH[2], ['It is a gift for Zeidy.', 'He wants to sell it in the shop.', 'Hop is hungry.'], 0, 'It says: <b>It is a gift for Zeidy!</b>'),
     P('Why does Hop jump up?', 'Hop smells the cake. He wants a taste. Hop jumps up, high in the air!', ['He wants a taste.', 'He is afraid.', 'He wants to nap.'], 0, 'It says: <b>He wants a taste.</b>'),
     P(WS + ' the stand tips?', '', ['Hop lands on the cake.', 'The cake is a gift.', 'But Abba just laughs.'], 0, '<b>Hop lands on the cake.</b>'),
-    P('Why must the cake stay in the oven?', CH[1], ['It must bake a long time.', 'The oven is cold.', 'Abba forgets it.'], 0, 'It says: <b>The cake must bake a long time.</b>'),
+    P('Why must the cake stay in the oven?', CH[1], ['It must bake a long time.', 'The oven is cold and will not work.', 'Abba forgets it.'], 0, 'It says: <b>The cake must bake a long time.</b>'),
     W(RT, 'Zeidy takes a big bite. “It is the best cake. You made it for me!” Why is it the best cake for Zeidy?', ['Avi', 'Shmuli made it for him. He says so.'], ['Naftali', 'It is so tall. Tall cakes are best.'], 0, 'Zeidy says: <b>You made it for me!</b>', { c: ['Chaim', 'Hop made it. Hop jumps on it.'] }),
     P('Why can Hop get on the cake?', CH[3], ['He jumps up high.', 'Abba lifts him.', 'It is on the floor.'], 0, 'It says: Hop jumps up, <b>high in the air</b>!'),
     T('He wants a taste. Hop jumps up, high in the air!', ['wants', 'taste'], 'Why does Hop jump? Tap the 2 words.', 'He <b>wants</b> a <b>taste</b>.'),
-    P('Why does Shmuli say oh no?', CH[5], ['The gift is a mess.', 'He sees Zeidy.', 'The oven is hot.'], 0, 'It says: <b>The gift is a mess.</b>'),
+    P('Why does Shmuli say oh no?', CH[5], ['The gift is a mess.', 'He sees Zeidy at the door.', 'The oven is hot.'], 0, 'It says: <b>The gift is a mess.</b>'),
     P('Which word comes right before a reason?', '', ['because', 'then', 'but'], 0, '<b>Because</b> comes right before the reason.'),
     P('Why is the cake flat?', 'The cake is flat because Hop lands on it.', ['Hop lands on it.', 'It bakes too long.', 'Abba drops it.'], 0, 'After because: <b>Hop lands on it</b>.'),
     P('Why does the cake fall?', 'Hop lands on the cake. The stand tips over.', ['The stand tips over.', 'Abba cuts it.', 'Shmuli drops it.'], 0, 'It says: <b>The stand tips over.</b>'),

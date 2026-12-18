@@ -1,4 +1,4 @@
-# Order GAMES-SKY-6 (2026-12-17) · status: SENT 2026-12-17 ~23:40 UTC (Gmail thread 1a2863e48f71b79e) by seat 2G2 (session_018i8rBt6sEmEQj1FzmkbuM4), waiting
+# Order GAMES-SKY-6 (2026-12-17) · status: SENT 2026-12-17 ~23:40 UTC (Gmail thread 1a2863e48f71b79e) by seat 2G2 (session_018i8rBt6sEmEQj1FzmkbuM4); arrived 23:38, IN art/ (`game-sky-shul`, checked against the order) by REV4/2G session_01NmKrTkVVYZ6Ez7gHjE3rTW
 
 For: **The Sky Bridges 2.0** (`v2/app/games/sky-bridges/`), seat 2G2. GDIR's SKY-GDIR-4 re-score left graphics at 3 for one thing:
 the island shul is the library 3D model `game-shul-2` (a brick box) beside the painted cottages of GAMES-SKY-5, and at 390 it fills half
