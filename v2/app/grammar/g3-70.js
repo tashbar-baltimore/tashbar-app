@@ -10,7 +10,7 @@
    the extra tile is a preposition that does not mean it. Every "What does it tell?" choice (where, when, how) is right at least once
    in practice and once in the check (MISTAKES 47).
    Two-right test: one preposition per line; every pinned build has one word for its meaning among the tiles.
-   Who's right?: Avi (we), Naftali (L2), Dovid (check).
+   Who's right?: Avi (we), Shmuli (L2), Dovid (check).
    Builds on: Level 3, Lesson 67 (adverbs that tell where and when). Story: Zeidy's barn party (g1-barn). Seat 3L. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
@@ -62,7 +62,7 @@ GRU({
   L2: [
     P(HAS, '', ['Hop hid under the hay.', 'Hop hid there.', 'Hop hid quickly.'], 0, 'Under comes before the hay: <b>Hop hid under the hay.</b>'),
     P(QP, S('The donkey looked in the window.'), ['looked', 'in', 'window'], 1, 'In links the donkey to the window: <b>in</b>.'),
-    W(RT, S('We sang during the party.'), ['Naftali', 'During. It tells when.'], ['Shmuli', 'Sang. It is the action.'], 0, 'During links singing to the party: <b>during</b>.', { c: ['Dovid', 'Party. It is a thing.'], pay: 'Naftali got it!' }),
+    W(RT, S('We sang during the party.'), ['Shmuli', 'During. It tells when.'], ['Naftali', 'Sang. It is the action.'], 0, 'During links singing to the party: <b>during</b>.', { c: ['Dovid', 'Party. It is a thing.'], pay: 'Shmuli got it!' }),
     P(WT, S('Eli ate corn with a fork.'), TELL, 2, 'With a fork tells <b>how</b> he ate.'),
     P(HAS, '', ['Zeidy walked slowly.', 'Zeidy walked to the barn.', 'Zeidy walked away.'], 1, 'To comes before the barn: <b>Zeidy walked to the barn.</b>'),
     P(QP, S('Shmuli ran across the field.'), ['ran', 'across', 'field'], 1, 'Across links running to the field: <b>across</b>.')
