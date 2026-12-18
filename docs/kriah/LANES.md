@@ -40,3 +40,4 @@ of the prompt, take the first of these with no session in "Taken by", in this or
 ## CLEAR seats (prompt: clarity, 2026-12-18; work on `claude/kriyah-system`)
 
 CLEAR-1: session_01MRZDZKx58J3oEfVtFaoZaV, 14:22 UTC (THE COURTYARD, Chromebook)
+CLEAR-2: session_016N866tFFisnfQMD6NS7rgv, 14:22 UTC (THE COURTYARD, phone)
