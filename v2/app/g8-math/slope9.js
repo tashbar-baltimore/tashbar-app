@@ -13,7 +13,7 @@
   var R = PV.rnd, B = G4.big;
   var PIC = { scene: '/pics/g1-cable-car-mountain-bg.webp', alt: 'A snowy mountain with red cable cars climbing up a cable to the top',
     avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
-  var Bs = function (t) { return B('<span style="font-size:.68em;white-space:nowrap">' + t + '</span>'); };
+  var Bs = function (t) { return B('<span style="font-size:' + (t.replace(/<[^>]*>/g, '').length > 20 ? '.6' : '.68') + 'em;white-space:nowrap">' + t + '</span>'); };   /* a long line fits at 390 */
   var Q = '<span style="color:#e0452b">?</span>';
   /* a long sum (the big moment's) gets a smaller font so it fits a phone (MATH-L8-A review, REV4) */
   var Bl = function (t) { return t.length > 14 ? B('<span style="font-size:.5em;white-space:nowrap">' + t + '</span>') : Bs(t); };
