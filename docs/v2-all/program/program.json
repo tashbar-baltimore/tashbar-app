@@ -1124,6 +1124,13 @@
       "game": "K Numbers, Unit 3: Give me"
      },
      {
+      "skill": "Read and write 0 to 5 (zero is an empty plate)",
+      "lesson": "/g0-math/num05.html",
+      "source": "1.0 K Numbers (Number Names, MATH.NUM.L01.03) and 2.0 K Numbers Unit 4; K-1 ladder rung K-M4 (docs/v2-all/K1-MOVE.md)",
+      "code": "MATH.NUM.L01.03",
+      "game": "K Numbers, Unit 4: Match the number"
+     },
+     {
       "skill": "Numbers 11 to 20: 10 and some more",
       "lesson": "/g0-math/teen.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
