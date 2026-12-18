@@ -55,7 +55,7 @@ GRU({
   we: [
     P(FIT, S('Today Ezra and Dov ___ in shul.'), ['are', 'is', 'was'], 0, 'Two boys, today: <b>are</b>.', { hint: 'How many subjects? What time?' }),
     T('Neither the boys nor Dov was late.', ['Dov'], NEAR, '<b>Dov</b> is nearer: was.', { hint: 'Which one touches the verb?' }),
-    P(FIT, S('Every Friday, either the boys or Zeidy ___ the soup.'), ['makes', 'make', 'made'], 0, 'Zeidy is nearer, and it is every Friday: <b>makes</b>.', { hint: 'Who is nearer the verb?' }),
+    P(FIT, S('Every Friday, either the boys or Zeidy ___ the soup.'), ['makes', 'make', 'making'], 0, 'Zeidy is nearer, and it is every Friday: <b>makes</b>.', { hint: 'Who is nearer the verb?' }),
     W('Who is right?', '<b>Neither Dov nor his brothers ___ cold today.</b> Which fits?', ['Binyamin', 'Is. Dov is one boy.'], ['Avrumi', 'Are. Brothers is nearer.'], 1, 'Brothers is nearer: <b>are</b>.', { c: ['Yehuda', 'Am. It sounds right.'], pay: 'Avrumi got it!' })
   ],
   levels: ['Level 1: joined by and', 'Level 2: or and nor', 'Level 3: fix the verb'],
@@ -112,9 +112,9 @@ GRU({
     B('The cocoa and the cake are ready.', FIXV, 'Two things: <b>are</b>.', ['is'], { show: S('The cocoa and the cake is ready.') }),
     P(FIT, S('Either the boys or Abba ___ salting the steps.'), ['is', 'are', 'were'], 0, 'Abba is nearer: <b>is</b>.'),
     W('Who is right?', '<b>Either Abba or the boys ___ shoveling.</b> Which fits?', ['Binyamin', 'Are. The boys are nearer.'], ['Yehuda', 'Is. Abba is one.'], 0, 'The boys are nearer: <b>are</b>.', { c: ['Avrumi', 'Am. It sounds right.'] }),
-    P(FIT, S('Either the boys or Ezra ___ the key.'), ['has', 'have', 'is'], 0, 'Ezra is nearer: <b>has</b>.'),
+    P(FIT, S('Either the boys or Ezra ___ the key.'), ['has', 'have', 'having'], 0, 'Ezra is nearer: <b>has</b>.'),
     B('Either the twins or Ezra is coming.', FIXV, 'Ezra is nearer: <b>is</b>.', ['are'], { show: S('Either the twins or Ezra are coming.') }),
-    P(FIT, S('Neither Dov nor I ___ late today.'), ['am', 'is', 'are'], 0, 'I is nearer: <b>am</b>.'),
+    P(FIT, S('Neither Dov nor I ___ late today.'), ['am', 'is', 'are'], 0, 'I is the nearer subject, so we use <b>am</b>.'),
     F('Tap every one that is right.', ['Dov and Ezra are here.', 'Dov and Ezra is here.', 'Neither the boys nor Dov is here.', 'Neither the boys nor Dov are here.'], ['Dov and Ezra are here.', 'Neither the boys nor Dov is here.'], 'And: <b>are</b>. Nor with Dov nearer: <b>is</b>.'),
     P(FIT, S('Neither Dov nor his friends ___ late now.'), ['are', 'is', 'was'], 0, 'His friends are nearer: <b>are</b>.')
   ],
