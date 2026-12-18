@@ -188,3 +188,17 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - FOR CLEAR-6: play-clear's "courtyard after" gold 2 is the painted gold floor path behind the treasury icon (the box measured includes
   the floor), not a gold button; count only the icon's own pixels for `.kkri`.
 - Next: match CLEAR-1's top bar on a phone when it lands; then other CLEAR seats' open items.
+
+### CLEAR-6, THE GUARD AND THE LOOK (session_01T4M7XohLYB1uhfqGnpszgu, 12-18 from 14:22 UTC)
+- DONE `tests/play-clear.js`: a made-up boy, lessons 1-7 one a day, every screen at 1366 and 390: gold things he can tap (by colour,
+  only the thing's own pixels) <=1, taps that do nothing 0 (courtyard: each one tapped for real), a shut door still a button or a
+  locked sticker 0, cut off 0, a letter/name/person/button covered 0, Hebrew smaller than English on a card 0. Not in run.js until green.
+- BEFORE (a1fc9d9a, no CLEAR change): 408 screens, 16 fail: the courtyard before his lesson every day at both sizes (4 shut doors still
+  buttons, on the phone up to 8 with the dock); phone: a door half off the edge. Lesson cards, ends, gate: 0 fails (its 2 "covered"
+  on lesson 2's blend card were layers of one word: fixed in the test).
+- NOW (cb803516, 15:10): lesson 1 all pass both sizes; courtyard still 4 shut doors as buttons (1366) / 2 (390). 15:40 (48f67500+): 390
+  first day passes every screen (gold now measured on the thing only: the treasury icon is not gold). 1366: to re-run.
+- Look page (private, for the HoS; before/now of each first-day screen): https://claude.ai/artifact/C4cpoJBzFuhZMQ1jGK8LwT
+- Run: `node kriah-site/tests/play-clear.js` (~60 min both sizes, 7 lessons); quick: `SIZES=390 LESSONS=1 DEAD=0` (~4 min).
+- NEXT: every 2 hours merge, run LESSONS=1 both sizes with OUT=, rebuild the look page (`CLEAR_DIR=... python3 kriah-site/tools/clear-look.py`, b4/ af/ = OUT pictures; same artifact slug
+  5995d57e-6c71-48ce-a6ea-d64675d1721a), counts here. When all pass: add to run.js.
