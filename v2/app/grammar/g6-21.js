@@ -29,7 +29,7 @@ GRU({
     pair: [{ text: 'The brothers spoke <b>angry</b>.' }, { text: 'The brothers spoke <b>angrily</b>.' }],
     point: 'How did they speak? An adverb tells how: <b>angrily</b>.',
     lines: ['The brothers spoke angry.', 'The brothers spoke angrily.'] },
-  hookb: P(TELL, S('Pharaoh woke <b>suddenly</b>.'), ['how', 'when', 'where'], 0, '<b>Suddenly</b> tells how he woke.', { pay: 'How!' }),
+  hookb: P(TELL, S('Pharaoh spoke <b>kindly</b> to Yosef.'), ['how', 'when', 'where'], 0, '<b>Kindly</b> tells how he spoke.', { pay: 'How!' }),
   warm: [
     P(FIT, '<b>This box is ___ than that one.</b>', ['heavy', 'heavier', 'heaviest'], 1, 'Two boxes: <b>heavier</b>.'),
     T('Menachem took the best pictures.', ['best'], 'Tap the word that compares.', '<b>Best</b> compares all his pictures.')
