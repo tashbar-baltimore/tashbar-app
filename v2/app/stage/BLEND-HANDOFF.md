@@ -70,7 +70,7 @@ Open (HOS QUESTION style, not blocking):
 
 Next (exact): fix what BLEND-6's review finds; then a door to /day/ from the boy's home (One Door rules, `docs/ONE-DOOR.md`), with the server's level placement.
 
-### BLEND-6 fixes (2026-12-18 06:55 UTC, same session)
+### BLEND-6 fixes (2026-12-18 05:47 UTC, same session)
 REV (RD2/GAME6) found 3 points (`docs/v2-gallery/reviews/blend-6-rd2.json`):
 1. **Way home:** the day page now has a quiet "← Home" link (top left, to `/`, his avenue; never gold, so Start stays the one gold button); on a phone it sits above the title.
 2. **Coming soon is never "Done":** a game with no level keeps "Coming soon" and gets no tick, before and after; when Learn is done and the game has no level, the gold button says "Finish my day" (it marks the day and shows Day done).
