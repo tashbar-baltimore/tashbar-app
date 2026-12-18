@@ -234,7 +234,9 @@ async function gate3(o, K){
   const jl = host.querySelector('.kkdoors3'); jl.innerHTML = JEWELS.map((j,i)=>`<i class="kkjewel w3" data-j="${i}" style="--j:${i}"><b></b></i>`).join('');
   const jw = [...jl.querySelectorAll('.kkjewel')];
   const placeJ = () => { if(!host || W3!==W || host.dataset.w3!=='1' || !jl.isConnected) return; jw.forEach((el,i) => { const q=W.jewelAt(JEWELS[i]); if(!q){ el.style.display='none'; return; }
-      el.style.display=''; el.style.left=q.x+'px'; el.style.top=q.y+'px'; el.style.width=Math.max(14,q.d*.72)+'px'; }); requestAnimationFrame(placeJ); };
+      const o=el._q; if(!o) el.style.display='';   // written only when it moved (its own animation owns transform)
+      if(!o || Math.abs(o.x-q.x)>.4 || Math.abs(o.y-q.y)>.4){ el.style.left=q.x.toFixed(1)+'px'; el.style.top=q.y.toFixed(1)+'px'; }
+      const w=Math.max(14,q.d*.72); if(!o || Math.abs(o.w-w)>1){ el.style.width=w.toFixed(0)+'px'; el._q={...q, w}; } else el._q={...q, w:o.w}; }); requestAnimationFrame(placeJ); };
   placeJ();
   tap(nm, () => opened()); if(o.auto) after(2600, () => opened());
   function opened(){ if(!host || host.dataset.opened) return; host.dataset.opened='1'; nm.classList.add('away');
@@ -255,9 +257,13 @@ async function court3(o, K){
   const layer = host.querySelector('.kkdoors3');
   layer.innerHTML = Object.keys(DOORS).map((k,i)=>`<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="--i:${i}" aria-label="${esc(NAME[k])}"><span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k])}</b></span></button>`).join('');
   const btns = [...layer.querySelectorAll('.kkdoor')];
+  // the buttons follow the painted doors: moved by transform (no new layout), resized only when the size really changes (FEEDBACK HOS-1218-1)
   let placed = false;   // placed once, they rest while the opening tour covers the courtyard
-  const place = () => { if(!host || W3!==W) return; if(placed && document.body.classList.contains('kkhold')) return requestAnimationFrame(place); placed = true; for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ b.style.display='none'; continue; }
-      b.style.display=''; b.style.left=r.left+'px'; b.style.top=r.top+'px'; b.style.width=r.width+'px'; b.style.height=r.height+'px'; b.style.fontSize=Math.max(9,Math.min(18,r.width/7))+'px'; }
+  const place = () => { if(!host || W3!==W) return; if(placed && document.body.classList.contains('kkhold')) return requestAnimationFrame(place); placed = true; for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ if(b.style.display!=='none') b.style.display='none'; b._r=null; continue; }
+      const o=b._r; if(!o){ b.style.display=''; b.style.left='0px'; b.style.top='0px'; }
+      if(!o || Math.abs(o.left-r.left)>.4 || Math.abs(o.top-r.top)>.4) b.style.transform=`translate3d(${r.left.toFixed(1)}px,${r.top.toFixed(1)}px,0)`;
+      if(!o || Math.abs(o.width-r.width)>1 || Math.abs(o.height-r.height)>1){ b.style.width=r.width.toFixed(0)+'px'; b.style.height=r.height.toFixed(0)+'px'; b.style.fontSize=Math.max(9,Math.min(18,r.width/7)).toFixed(0)+'px'; b._r={...r}; }
+      else b._r={...r, width:o.width, height:o.height}; }
     requestAnimationFrame(place); };
   place();
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="tour" aria-label="See the whole kingdom">&#128506;&#65039; The kingdom</button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
@@ -281,7 +287,7 @@ async function court3(o, K){
     G.el.classList.add('away'); Y.away();
     layer.classList.add('going'); wentIn = {k:d, at:Date.now()};
     // the door swings open as he comes; he glides through into its warm light; the outside sound fades behind him (WORLD-PLAN 1.2)
-    W.toDoor(d, () => { snd('ambience', false); const v=document.createElement('i'); v.className='kkveil warm'; host.appendChild(v); after(420, () => { close(); o.onGo(d); }); }); }); });
+    W.toDoor(d, () => { snd('ambience', false); const v=document.createElement('i'); v.className='kkveil warm'; host.appendChild(v); after(280, () => { close(); o.onGo(d); }); }); }); });
 }
 
 /* The courtyard. o: {rank (html), read: words on the golden door, line, onGo(where)} where = read|garden|library|treasury|map|grownups|boys */
