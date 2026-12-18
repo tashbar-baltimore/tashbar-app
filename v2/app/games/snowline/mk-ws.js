@@ -10,6 +10,9 @@ const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, 'ws-bank.js');
 const CH = (n) => 'c' + Math.min(8, Math.ceil(n / 4));   /* 4 units a slope: units 1-4 slope 1 ... units 29-30 slope 8 */
 const BLOCK = {
+  /* J4 fresh review 3 (2026-12-18): a decoy also fits */
+  'WS28:fit:mid': 'The middle part of the day is noon also fits',
+  'G4U25:fit:tickle': 'Don\u2019t trouble me! also fits',
   /* J4 fresh review 1 (2026-12-18): a decoy also fits */
   'G5U13:fit:grownup': 'a lawyer can light the candles too',
   /* G1U16B two-right test (1G, 2026-12-18): a decoy gate also makes a true sentence */
