@@ -1,0 +1,20 @@
+{
+ "batch": "MARKET-1-FIX",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of Market Street, not REV3",
+ "date": "2026-12-18",
+ "kind": "GDIR re-score (movement and suspense)",
+ "on": "reviews/market-1-rev3.json notes 1 and 2",
+ "how": "node v2/tests/market.js: 0 fails, 17 ok. Looked at MK_SHOTS pictures at 1366 and 390 (title, errands, miss, how, payoff, end). A copy of the test also took a picture at errands 5-8 of the coin shop, to see the Shabbos clock late in the run: hands at about 2 o'clock at errand 0 and about half past 5 at errand 8; the lamp posts light one by one as errands are done; the wagon (wooden box, spoked wheels, Eli riding) has rolled to the last post.",
+ "wrong_answers": [],
+ "scores": { "3 movement": 3, "2 suspense": 3 },
+ "score_notes": {
+  "3 movement": "Up from 2. The wagon is now a real cart that rolls post to post, and the lamps light behind it: progress you can see. It is still a thin strip above the painting; the street, the shops and the stalls do not react to a right answer (the old note's ideas: ribbon into the wagon, basket filling) so not 4.",
+  "2 suspense": "Up to 3 (was 3, now earned). The Shabbos clock moves toward candle-lighting with every errand and glows in the last 3, and the sky darkens. It is about 40 px at the end of the strip, so at 1366 a boy hardly sees it; make it bigger (or show it large for a moment after each errand) for a 4."
+ },
+ "verdict": "PASS (both points 3, no score below 3)",
+ "notes": [
+  "Shabbos clock: about 40 px at the end of the strip. Bring it forward: larger, or a short close-up after each errand ('The clock says 4. Two more errands!').",
+  "The street itself still does not move with the work; one reaction per shop (item into the wagon, bell, basket) would lift movement to 4.",
+  "Note 3 (shop fronts) still waits on the picture order, as the row says."
+ ]
+}
