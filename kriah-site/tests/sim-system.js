@@ -183,7 +183,7 @@ let CHN = 0;
 // THE CHUMASH LISTS (ITEMS, for the Chumash land, PROMPT 5b): every item is an exact run of words of a pasuk as the live chumash
 // step prints it (brain.js PASUK: checked mark by mark against the printed page), letter, nekudah, dagesh and maqaf; and its sound
 // is the pasuk's, word for word, but for how a doubling dagesh is spelled (ham-ma-yim / ha-ma-yim: the same reading). Never from memory.
-{ const fs = require('fs'), src = fs.readFileSync(P('brain.js'), 'utf8'), m = src.match(/const PASUK = (\[[\s\S]*?\]\]);/), CH = Object.assign({}, require(P('course-items.js')).CHUMASH || {});
+{ const fs = require('fs'), src = fs.readFileSync(P('brain.js'), 'utf8'), m = src.match(/const PASUK = (\[[\s\S]*?\]\]);/), CH = Object.assign({}, require(P('course-items.js')).CHUMASH || {}, require(P('course-items.js')).CHUMASH_NEXT || {});   // the ready-not-on-the-road lessons too
   // and what the boy really sees in the Chumash Hall: every list of every lesson in the land, the guide's model (I do) too
   C.SEQ.forEach((s, i) => { if(!/chumash/i.test((C.LANDS[s.u]||{}).name||'')) return; const L = C.lesson(i, {course:{at:i, v:2}}, 20000);
     CH['seen '+s.id] = {}; ['ido','wedo','youdo','check','check2'].forEach(k => { if(Array.isArray(L[k])) CH['seen '+s.id][k] = L[k].filter(x => x && x.show); }); });

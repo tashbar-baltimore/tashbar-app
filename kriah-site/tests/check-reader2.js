@@ -49,13 +49,13 @@ let n = 0, fails = 0; const seen = new Set();
         const kat = o.show.normalize('NFC').split(/\s+/).some(w => KAT.has(w));
         const a = mine(o.show, kat), b = norm(o.say);
         if(a !== b){ fails++; console.log('FAIL', src, o.show, '"' + o.say + '"', 'second reader:', a, 'written:', b); } } }
-    for(const k in o) walk(o[k], src || k); } })({ITEMS: K.ITEMS, BANK: K.BANK, CHUMASH: K.CHUMASH}, '');
+    for(const k in o) walk(o[k], src || k); } })({ITEMS: K.ITEMS, BANK: K.BANK, CHUMASH: K.CHUMASH, CHUMASH_NEXT: K.CHUMASH_NEXT}, '');
 /* the point-to cards: the answer is one of the two shown, and the other one is different */
 let picks = 0;
 (function walk(o){ if(!o) return; if(Array.isArray(o)) return o.forEach(walk);
   if(typeof o === 'object'){ if(o.kind === 'pick'){ picks++; const two = o.show.split(/\s+/).filter(Boolean);
       if(two.length !== 2 || !two.includes(o.answer) || two[0] === two[1]){ fails++; console.log('FAIL point-to card', JSON.stringify(o)); } }
-    for(const k in o) walk(o[k]); } })([K.ITEMS, K.BANK, K.CHUMASH]);
+    for(const k in o) walk(o[k]); } })([K.ITEMS, K.BANK, K.CHUMASH, K.CHUMASH_NEXT]);
 
 /* ONLY WHAT WAS TAUGHT, read apart from course.js's need(): every lesson's items use only letters, nekudos, the Sheva, the
    Chataf, the doubling dot, the helper Yud and the Vav vowels taught by that lesson or before it (the "n" lists of SEQ). */
@@ -106,7 +106,7 @@ const FIN = 'ךםןףץ', NOFIN = 'כמנפצ';
         c.forEach((x, i) => { if(FIN.includes(x.b) && i < n-1) bad('an end letter inside the word'); });
         if(NOFIN.includes(c[n-1].b)) bad('a plain letter at the end');
         if(c[n-1].b === 'ה' && /[\u05B0-\u05BB]/.test(c[n-1].m) && !c[n-1].m.includes('\u05BC')) bad('a Hei with a nekudah at the end'); }); }
-    for(const k in o) walk(o[k], src || k); } })({ITEMS: K.ITEMS, BANK: K.BANK, CHUMASH: K.CHUMASH}, '');
+    for(const k in o) walk(o[k], src || k); } })({ITEMS: K.ITEMS, BANK: K.BANK, CHUMASH: K.CHUMASH, CHUMASH_NEXT: K.CHUMASH_NEXT}, '');
 /* brain.js's made-up words (they still feed "Read a page" and Build the word outside the course): read by the second reader
    and clean by the school's list (tools/item-check.js RUDE, BADSK, HOLY). CHECK 2026-12-17 replaced 7 that were not. */
 { const Br = require(path.join(__dirname, '../public/brain.js')), T = require(path.join(__dirname, '../tools/item-check.js'));

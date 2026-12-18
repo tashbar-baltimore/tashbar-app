@@ -153,7 +153,9 @@ const SEQ = [
   {u:8, phrase:2, t:'Mah Tovu',      hook:'What we say walking into shul.'},
   {u:8, phrase:3, t:'Torah Tziva',   hook:'The first pasuk a child learns.'},
   {u:8, check:true, t:'The Siddur Palace', hook:'Read like a real Yid in shul!'},
-  // 9 The Chumash Hall: Bereishis, as the live chumash step has it (1:1-10 and 1:13; more only from a printed chumash). Lists: ITEMS' CHUMASH
+  // 9 The Chumash Hall: Bereishis 1:1-10 and 1:13. READY, NOT ON THE ROAD YET (12-18): 1:11-12 and 1:14-19, checked mark by mark against a
+  // second text (PESUKIM below, lists ch:4-ch:6 in course-items.js). To add: ch:3 ps [9,10], then {chumash:4, ps:[11,12,13]}, {5, [14,15,16]},
+  // {6, [17,18,19]}. Waits on: the checkup is at its 80-card cap (tests/sim-system.js 4d) and asks one pasuk per chumash lesson. Lists: ITEMS' CHUMASH
   {u:9, chumash:0, ps:[1,2],     t:'Bereishis',          hook:'The first words of the Torah!'},
   {u:9, chumash:1, ps:[3,4,5],   t:'Day one: light',     hook:'Let there be light!'},
   {u:9, chumash:2, ps:[6,7,8],   t:'Day two: the sky',   hook:'Water above, water below.'},
@@ -216,7 +218,15 @@ const PESUKIM = [
  {n:8, show:'וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי', say:'vai-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vai-hee-e-rev vai-hee-vo-ker yom shay-nee'},
  {n:9, show:'וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן', say:'vai-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v\'say-raw-eh hai-yab-baw-shaw vai-hee-chayn'},
  {n:10, show:'וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב', say:'vai-yik-raw e-lo-keem lai-yab-baw-shaw e-retz oo-l\'mik-vay ham-ma-yim kaw-raw yam-meem vai-yar e-lo-keem kee-tov'},
- {n:13, show:'וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי', say:'vai-hee-e-rev vai-hee-vo-ker yom sh\'lee-shee'}
+ {n:11, show:'וַיֹּאמֶר אֱלֹקִים תַּדְשֵׁא הָאָרֶץ דֶּשֶׁא עֵשֶׂב מַזְרִיעַ זֶרַע עֵץ פְּרִי עֹשֶׂה פְּרִי לְמִינוֹ אֲשֶׁר זַרְעוֹ־בוֹ עַל־הָאָרֶץ וַיְהִי־כֵן', say:'vai-yo-mer e-lo-keem tad-shay haw-aw-retz de-sheh ay-sev maz-ree-a ze-ra aytz p\'ree o-seh p\'ree l\'mee-no a-sher zar-o-vo al-haw-aw-retz vai-hee-chayn'},
+ {n:12, show:'וַתּוֹצֵא הָאָרֶץ דֶּשֶׁא עֵשֶׂב מַזְרִיעַ זֶרַע לְמִינֵהוּ וְעֵץ עֹשֶׂה־פְּרִי אֲשֶׁר זַרְעוֹ־בוֹ לְמִינֵהוּ וַיַּרְא אֱלֹקִים כִּי־טוֹב', say:'vat-to-tzay haw-aw-retz de-sheh ay-sev maz-ree-a ze-ra l\'mee-nay-hoo v\'aytz o-seh-p\'ree a-sher zar-o-vo l\'mee-nay-hoo vai-yar e-lo-keem kee-tov'},
+ {n:13, show:'וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי', say:'vai-hee-e-rev vai-hee-vo-ker yom sh\'lee-shee'},
+ {n:14, show:'וַיֹּאמֶר אֱלֹקִים יְהִי מְאֹרֹת בִּרְקִיעַ הַשָּׁמַיִם לְהַבְדִּיל בֵּין הַיּוֹם וּבֵין הַלָּיְלָה וְהָיוּ לְאֹתֹת וּלְמוֹעֲדִים וּלְיָמִים וְשָׁנִים', say:'vai-yo-mer e-lo-keem y\'hee m\'o-ros bir-kee-a hash-shaw-ma-yim l\'hav-deel bayn hai-yom oo-vayn hal-law-y\'law v\'haw-yoo l\'o-sos oo-l\'mo-a-deem oo-l\'yaw-meem v\'shaw-neem'},
+ {n:15, show:'וְהָיוּ לִמְאוֹרֹת בִּרְקִיעַ הַשָּׁמַיִם לְהָאִיר עַל־הָאָרֶץ וַיְהִי־כֵן', say:'v\'haw-yoo lim-o-ros bir-kee-a hash-shaw-ma-yim l\'haw-eer al-haw-aw-retz vai-hee-chayn'},
+ {n:16, show:'וַיַּעַשׂ אֱלֹקִים אֶת־שְׁנֵי הַמְּאֹרֹת הַגְּדֹלִים אֶת־הַמָּאוֹר הַגָּדֹל לְמֶמְשֶׁלֶת הַיּוֹם וְאֶת־הַמָּאוֹר הַקָּטֹן לְמֶמְשֶׁלֶת הַלַּיְלָה וְאֵת הַכּוֹכָבִים', say:'vai-ya-as e-lo-keem es-sh\'nay ham-m\'o-ros hag-g\'do-leem es-ham-maw-or hag-gaw-dol l\'mem-she-les hai-yom v\'es-ham-maw-or hak-kaw-ton l\'mem-she-les hal-lai-law v\'ays hak-ko-chaw-veem'},
+ {n:17, show:'וַיִּתֵּן אֹתָם אֱלֹקִים בִּרְקִיעַ הַשָּׁמָיִם לְהָאִיר עַל־הָאָרֶץ', say:'vai-yit-tayn o-sawm e-lo-keem bir-kee-a hash-shaw-maw-yim l\'haw-eer al-haw-aw-retz'},
+ {n:18, show:'וְלִמְשֹׁל בַּיּוֹם וּבַלַּיְלָה וּלֲהַבְדִּיל בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ וַיַּרְא אֱלֹקִים כִּי־טוֹב', say:'v\'lim-shol bai-yom oo-val-lai-law oo-la-hav-deel bayn haw-or oo-vayn ha-cho-shech vai-yar e-lo-keem kee-tov'},
+ {n:19, show:'וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם רְבִיעִי', say:'vai-hee-e-rev vai-hee-vo-ker yom r\'vee-ee'}
 ].map(p=>Object.assign(p, {mean:'Bereishis 1:'+p.n}));
 /* the first chumash lesson meets two things a printed chumash has (rule cards; the line under each is for the grown-up). Both true on
    every page: a maqaf joins words (עַל־פְּנֵי, וַיְהִי־אוֹר, כִּי־טוֹב), and a word may start with ב כ פ ת with no dot (תֹהוּ, בֹקֶר, תְהוֹם). */

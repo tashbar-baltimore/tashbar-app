@@ -67,8 +67,8 @@ function soundWord(w, katan){
 function sound(text, opt){ return text.split(/\s+/).filter(Boolean).map(w=>w.split('\u05BE').filter(Boolean).map(x=>soundWord(x, (opt&&opt.katan) || KATW.has(x.normalize('NFC')))).join('-')).join(' '); }
 /* REBBE QUESTION (2026-12-17): a Sheva after a Kometz with no meteg mark. The live chumash step (CHUMASH seat, checked mark by
    mark) reads these two with the Sheva said ("haw-y'saw", "law-y'law"); the plain rule would close the beat ("hawy-saw"). One
-   reading everywhere, as live, until the rebbe answers. */
-const NAW = new Set(['הָיְתָה','לָיְלָה'].map(w=>w.normalize('NFC')));
+   reading everywhere, as live, until the rebbe answers. הַלָּיְלָה (1:14, same word) added 12-18. */
+const NAW = new Set(['הָיְתָה','לָיְלָה','הַלָּיְלָה'].map(w=>w.normalize('NFC')));
 const KATW = new Set(['כָּל','חָכְמָה','קָרְבָּן','אָזְנַיִם','חָפְשִׁי','חָדְשִׁי'].map(w=>w.normalize('NFC')));
 /* compare a written sound with the worked-out one (case, and "ah"/"a" and "eh"/"e" at the end of a beat, are alike) */
 const norm = s => String(s).toLowerCase().replace(/’/g,"'").replace(/\b(ah)\b/g,'a').replace(/ah(?=-|\s|$)/g,'a').replace(/eh(?=-|\s|$)/g,'e').trim();
