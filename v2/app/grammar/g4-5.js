@@ -15,6 +15,8 @@ var CC = 'What kind of sentence is it?', CX = ['simple', 'compound', 'complex'];
 var PART = 'Tap the part that cannot stand alone.';
 var ALONE = ['A sentence', 'Cannot stand alone'];
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Because the trail was dark, the boys stayed put.":["The boys stayed put because the trail was dark."],"When the drone beeped, Dovid looked up.":["Dovid looked up when the drone beeped."],"When the rain stopped, the stars came out.":["The stars came out when the rain stopped."],"Because the fog was thick, the drone flew low.":["The drone flew low because the fog was thick."],"Because the rock was wet, Tzvi Hirsch slipped.":["Tzvi Hirsch slipped because the rock was wet."]},
   id: 'gr-g4-5', shufPicks: true, code: 'GRAM.L04.05',
   skill: 'I can write complex sentences with because, when, if and until.',
   builds: 'Level 4, Lesson 4: compound sentences',

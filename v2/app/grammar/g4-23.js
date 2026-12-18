@@ -15,6 +15,8 @@ var OWN = 'Tap every word that tells who owns.';
 var PB = 'Build it. Use the right word.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"The book is ours now.":["Now the book is ours.","The book is now ours."]},
   id: 'gr-g4-23', shufPicks: true, code: 'GRAM.L04.22',
   skill: 'I can use my, his, our and their.',
   builds: 'Level 4, Lesson 11: apostrophe or plain plural',
