@@ -1,0 +1,37 @@
+{
+ "batch": "YARD-CS9",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of the Yard",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read the three makers (bank.js U1, U2, U3); dumped every item's screen text, spoken line, key and miss line (help.js show, missSay) and worked them by hand (U3: every one of the 7 unit pairs both ways; U2: every rule and x); yard-screen-check.js 0 bad; YARD_ONLY=play:U1,U2,U3 (390, a miss each): 3 ok, 0 FAIL; looked at the U1 miss card at 390.",
+ "levels": {
+  "U1": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "4 × 3 × 2 = 24; one layer 12, 2 layers: 24; holds 24, bottom 4 by 3: 2 high. 3 × 3 × 3 = 27 on screen."
+  },
+  "U2": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "add k, times k, take away k (x is always more than k, so y is never below 1); every shown point keeps its rule."
+  },
+  "U3": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "feet/inches 12, pounds/ounces 16, yards/feet 3, gallons/quarts 4, hours/minutes 60, meters/centimeters 100, kilograms/grams 1,000: big to small times, small to big divide, every key right both ways."
+  }
+ },
+ "scores": {
+  "look": 4,
+  "correctness": 4,
+  "excitement": 3,
+  "fun": 4,
+  "feel": 4
+ },
+ "result": "PASS: 0 wrong keys in U1, U2, U3. Correctness 4: one miss line uses numbers the screen does not show (note 1).",
+ "top3_for_builder": [
+  "U1's second kind ('One layer has 12 cubes. There are 2 layers.') shows the miss line 'Layer 4 × 3 = 12. × 2 layers: 24.': 4 and 3 are not on that screen (MISTAKES 86). Say '12 cubes × 2 layers = 24.' for that kind.",
+  "U1 asks for cubes in a crate, but he builds the number with tens rods and ones in the wagon; the crate filling layer by layer (or the layers stacked in the wagon) would make the skill the action (GDIR ingredient 1).",
+  "Nothing else: the 3 levels read one way and every key is right."
+ ]
+}
