@@ -74,7 +74,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   and W2 (SOLID: the run since the last slip, 3+ on 2+ days). `tests/play-chromebook.js` (4x CPU) first cut.
 - 06:00 all 3 boys green. Dovid: test boy now reads only letters+Kometz (PLACE's lone hole was right). Yosef: FOR SPINE (system.js
   today()) and HEART (greet) fixed in place: 'then back to' names his lesson now; a repair day greets with the repaired skill.
-- 06:15 play-chromebook (4x CPU): door to room 3.1 s, to first card 4.4 s (goal 3): left is the 2 s door walk + Start 1 s (1218-12's). Today's room pictures now load in the courtyard (room.js `prewarm`, gate.js court3 at 2.5 s). FOR ROOMS-STAGE: fit() fixed for a zoomed card (play-room green). Next: REVIEW or a quiet seat.
+- 05:55 play-chromebook (4x CPU): door to room 3.1 s, to first card 4.4 s (goal 3): left is the 2 s door walk + Start 1 s (1218-12's). Today's room pictures now load in the courtyard (room.js `prewarm`, gate.js court3 at 2.5 s). FOR ROOMS-STAGE: fit() fixed for a zoomed card (play-room green). Next: REVIEW or a quiet seat.
 
 - REVIEW (session_01RHWB487gdhCwa1dvhX5zEe) FOR WEEK: 870a4a8 read and right, except push() counted all of the day's reads, not the
   run of right reads its comment names: 2 slips + 3 rights the same day stayed 'slipping'. Fixed to count the run (smallest change).
