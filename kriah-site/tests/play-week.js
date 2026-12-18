@@ -1,6 +1,6 @@
 // WEEK seat (PROMPT seat 4): one boy's real week, proven on the real screens. Three made-up boys, 7 days each, at phone size (390):
 //   Moshe   starts at Alef ("He is just starting");
-//   Dovid   reads some Hebrew: the checkup places him at Pasach (every letter and Kometz right, every Pasach item "Not yet");
+//   Dovid   reads some Hebrew: the checkup places him at Pasach (every letter and Kometz right; Pasach and every nekudah after it "Not yet");
 //   Yosef   mixes Beis and Veis: knows the letters up to Samech (the checkup places him at Ayin), then every Beis or Veis card he reads as the other one.
 // Each boy has his own browser, so what he did yesterday is saved on the device; each day the clock is set to that day (4 pm),
 // he walks through his gate, the courtyard says what it says, he plays the golden door (warm-up + lesson, or a repair, or a
@@ -18,7 +18,7 @@ const hasBV = s => /[ב]/.test(bare(s));   // Beis or Veis on the card
 const taughtBy = i => { const K=C.knownAfter(i); return w => w.split(/\s+/).filter(Boolean).every(x=>{ const cs=T.clusters(x); if(cs.length===1 && !/[\u05B0-\u05BB]/.test(cs[0].m)) return true; return C.can(x,K) && !(T.DOUBLE(x)&&!K.has('dagesh')); }); };
 const BOYS=[
  {name:'Moshe', start:'new', expect:0, wrong:(heb,day,n)=>day===2 && n===2},   // one slip on day 2, the rest right
- {name:'Dovid', start:'place', miss:show=>/\u05B7/.test(show.normalize('NFD')), expect:C.SEQ.findIndex(s=>s.id==='n:pasach'), wrong:()=>false},
+ {name:'Dovid', start:'place', miss:show=>/[\u05B0-\u05B7\u05B9-\u05BB]|\u05D5\u05BC/.test(show.normalize('NFD')),   /* every nekudah but Kometz is 'Not yet' (Pasach and on): a lone Pasach slip in a boy who reads Chirik is PLACE's lone hole, not this boy (WEEK 05:40) */ expect:C.SEQ.findIndex(s=>s.id==='n:pasach'), wrong:()=>false},
  {name:'Yosef', start:'place', miss:show=>/[עפףצץקרשת]/.test(bare(show)), expect:C.SEQ.findIndex(s=>s.id==='n:ע'), wrong:heb=>hasBV(heb), twin:true},
 ].filter(B=>!process.env.BOYS || process.env.BOYS.split(',').includes(B.name));
 const BASE=Date.UTC(2027,0,3,21,0,0);   // a Sunday, 4 pm in New York
@@ -88,7 +88,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
   ok(!/Today: /.test(D.card) || !done, `${tag}: the evening card never calls tomorrow's plan "Today"`);
   story.push(`- **Day ${day}:**${D.placed?` checkup (${D.asked} cards): "${D.placed}"`:''} courtyard: "${D.guide}" · door: "${D.door}" · plan: "${D.line}"${D.warm.length?` · warm-up (${D.warm.length}): ${D.warm.join(' · ')}`:''}`,
    `  - played "${D.banner}": ${[...new Set(D.seen)].length} things read${D.nos.length?`, Not yet on ${D.nos.join(' ')}`:''}; end: "${(D.end||'did not end').slice(0,140)}"${D.chest?' (a treasure chest)':''}`,
-   `  - grown-up at the end: "${D.praise||''}"`, `  - card: "${D.card.slice(0,400)}"`);
+   `  - grown-up at the end: "${D.praise||''}"`, `  - card: "${D.card.slice(0,400)}"${(D.card.match(/Worth checking[^.]*\./)||[''])[0] ? ' ... ' + D.card.match(/Worth checking[^.]*\./)[0] : ''}`);
   console.log(`     ${tag}: ${D.guide.slice(0,70)} | ${D.banner} -> ${(D.end||'').slice(0,60)} | now ${C.SEQ[D.after.at].t}${D.after.next!==D.after.at?' (next: '+D.after.next+')':''}`);
   if(process.env.DEBUG) console.log(JSON.stringify(D.after), await p.evaluate(()=>{ const S=window.__kriah.K.S, Y=S.sys; return JSON.stringify({miss:(Y.miss||[]).slice(-6), reps:Y.reps, signs:Y.signs, k:Y.r['N:kometz'], v:Y.r['L:ב'], b:Y.r['L:בּ']}); })); B.days=(B.days||[]).concat([D]); await p.close(); }
  // the week as a whole: what a rebbe would expect of each boy

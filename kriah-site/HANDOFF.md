@@ -34,7 +34,7 @@ node kriah-site/tests/check-voice.js      # every spoken line on VOICE-LINES, no
 node kriah-site/tests/spine.test.js && SIM_SWEEP=1 node kriah-site/tests/sim-system.js   # the one record, placement, made-up boys
 node kriah-site/tests/play-system.js && node kriah-site/tests/play-start.js && node kriah-site/tests/play-local.js
 FROM=0 TO=66 node kriah-site/tests/play-lessons.js   # all 67 lessons at 390 and 1366 (slow; use FROM/TO)
-node kriah-site/tests/play-room.js && node kriah-site/tests/play-nolabel.js   # rooms, lights, GLORY; no label on any picture (390, 1366)
+node kriah-site/tests/play-room.js && node kriah-site/tests/play-nolabel.js   # rooms, lights, GLORY; no label on a picture (BASE=<pre-live link> plays it there)
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
    (also tests/rules.test.js, tests/storage.test.js; needs Java and www.gstatic.com allowed)
 ```
@@ -69,12 +69,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   card guarded (Mem taught first). Waits on: `orders/KRIAH-NEK-2.md` to be SENT (FOR ROOMS-ART). Nothing else left.
 
 - REVIEW 03:45 UTC (session_01RHWB4A): aba2948's Kometz-on-Alef picture (Alef shape, Kometz centred under it, no other Hebrew, modest) and c33402d's six marks (dagesh in בּ כּ פּ תּ, Shin/Sin dots) looked at: right.
-### WEEK (session_01AAtYynoJjwKceXgeYE3qjp, 2026-12-18)
-- Done: `tests/play-week.js` (3 boys x 7 days at 390, clock set per day, saved on the device; story to OUT/week.md); Moshe's week green.
-  Fixed W1 (a "just starting" boy's grown-up page offered only "Start the checkup"; now his day and map once he passed a lesson) and
-  W2 (SOLID lost the same day: jewel said "for good", card said 0 solid; now the run since the last slip, 3+ on 2+ days; a day's 4th
-  right read is not kept; solid skills back once a week in the warm-up, 2 places kept). `tests/play-chromebook.js` (4x CPU) first cut.
-- Next: Dovid (Pasach, to the Tower door gate) and Yosef (Beis/Veis, a repair) findings; run play-chromebook (both: OUT=... node).
+### WEEK (session_018i8rBu took over 2026-12-18 05:20 UTC; before: session_01AAtYynoJjwKceXgeYE3qjp)
+- Done: `tests/play-week.js` (3 boys x 7 days at 390, story to OUT/week.md); Moshe green. Fixed W1 (a "just starting" boy's page)
+  and W2 (SOLID: the run since the last slip, 3+ on 2+ days). `tests/play-chromebook.js` (4x CPU) first cut.
+- 05:40 Dovid: the test boy missed only Pasach and read Chirik on, so PLACE rightly made Pasach a lone hole; now every nekudah but
+  Kometz is "Not yet". The room's opening card (HOS-1218-11) has a grown-up line. Next: Dovid green, then Yosef; play-chromebook (FOR ROOMS-WORLD).
 
 - REVIEW (session_01RHWB487gdhCwa1dvhX5zEe) FOR WEEK: 870a4a8 read and right, except push() counted all of the day's reads, not the
   run of right reads its comment names: 2 slips + 3 rights the same day stayed 'slipping'. Fixed to count the run (smallest change).
@@ -130,13 +129,14 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 - REVIEW 03:38 UTC (session_01RHWB4A): the Listening Garden room (4bca1dc) looked at: 12 bell lights, no people, writing or symbols, halves join: right.
 ### ROOMS-STAGE (quest.js, room.js, site.css lesson parts)
+- Done: painted rooms in lessons (lights fitted, dim/glow, phone lists + `phoneSize`, the secret glide on a phone, fit(): picture then Hebrew with floors, re-fit after the word picture); Fortress, Bridge, Golden Gate looked at as a boy. Garden: nothing to set up (no listening lessons). Scheduled check-ins stopped 05:15 (session_01NmKrTkgs).
 - Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
   and Chumash Hall: make sure fit()'s last-resort zoom never takes the Hebrew under its floor (grow wider or sit lower instead).
 - Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile).
 
 ### ROOMS-WORLD (world.js, gate.js, kksound.js)
 - Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain (`--drop`); people fade behind any plate (world.js `clear`).
-- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE.
+- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FOR ROOMS-WORLD (018i8rBu 05:20): play-local.js:30 fails, "kkdoor garden outside of the viewport" (also with the tour off).
 
 ### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
 - Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says
