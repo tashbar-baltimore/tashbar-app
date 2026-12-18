@@ -2,7 +2,7 @@
  "batch": "RD-L3-A",
  "reviewer": "3G2 (session_011aBuQs6CkwubUvM79NbfNW, built none of reading)",
  "date": "2026-12-18",
- "kind": "lesson batch review (13 points of STANDARD.md, two-right test on every item)",
+ "kind": "second lesson batch review (3L4 passed it first); 13 points of STANDARD.md, two-right test on every item",
  "how": "Read every story part and every item of r3-1 .. r3-5 and worked each answer from the text on screen. Teach tokens: printed the words each teach step highlights (PV.WTOK); every step lands on its intended words, none missing. G2ONLY=the five: 10 OK, 0 FAIL (Done at 1366 with 3 stars, at 390 with misses 2 stars). shufPicks on in all five, so the right pick is not always first.",
  "lessons": {
   "reading/r3-1": {
@@ -131,5 +131,9 @@
   "r3-3 CH[4]: 'Next to her is a baby goat.'",
   "r3-4: replace the near-same sky decoys with one off-point story line each.",
   "r3-2 check: swap the repeated tap and the repeated 'get on / reach the cake' item for new ones."
+ ],
+ "agrees_with_first_review": [
+  "r3-2 CH[3] starts 'He wants a taste.' right after 'a gift for Zeidy', so He reads as Zeidy.",
+  "r3-4 'He keeps the boys dry' / 'keeps them dry' is not in the story (they hold a box over their heads)."
  ]
 }
