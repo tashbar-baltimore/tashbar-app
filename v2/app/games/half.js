@@ -307,6 +307,8 @@
     'g1-math/clock': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L02.02', does: 'set the tower clock' },
     'g1-math/coins': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L02.03', does: 'pay at the fruit stall' },
     'g1-math/meas': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L02.01', does: 'measure the ribbon with cubes' },
+    'g1-math/shp': { game: 'market', name: 'Market Street', skill: 'MATH.GEO.L02.01', does: 'find the sign by its sides and corners' },
+    'g1-math/graph': { game: 'market', name: 'Market Street', skill: 'MATH.STAT.L02.01', does: 'read the picture graph of what sold' },
     'reading/r3-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.01', does: 'guide the boat: who, what, where and when' },
     'reading/r3-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.02', does: 'guide the boat: why it happened' },
     'reading/r3-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.03', does: 'guide the boat: read the clues' },
