@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0015",
   "version": 8,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
   "unit": "Grade 8 · What a story means",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 6,
+  "playedVersion": 8,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can say what a whole story means, show how its setting, plot and characters build that theme, test a reading against the text, and sum the story up fairly.",
@@ -683,7 +683,7 @@
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 7,
+  "scoredVersion": 8,
   "date": "2026-12-18",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page; suitcase and apple pictures shown after he answers.",
@@ -797,13 +797,11 @@
    },
    {
     "q": "A reader says, 'Yitzy was unlucky to miss his van.' What does the story show?",
-    "ok": "no",
-    "note": "Next day: 'and he was not sorry.' alone does not show he chose to stay. Add 'Then he sat down, found the page, and said Aleinu slowly beside him, word by word.' and make the key proofAll with 'and he was not sorry.'"
+    "ok": "yes",
+    "note": "Both proof sentences together show he chose to stay and was glad; wrong choices ruled out."
    }
   ],
-  "mustFix": [
-   "Next day ask 1 (Yitzy): 'and he was not sorry.' alone does not prove 'He chose to stay'. Make the key proofAll: ['Then he sat down, found the page, and said Aleinu slowly beside him, word by word.'], ['and he was not sorry.'] (MISTAKES 112)."
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Page 5 twin: the long summary choice is much longer than the others; trim."
   ],

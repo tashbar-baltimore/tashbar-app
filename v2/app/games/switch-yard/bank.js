@@ -1539,15 +1539,15 @@ var SW_NEW = {
     ["Shmuli found a stick. Shmuli found a carrot.", "Two things", "Join the things: Shmuli found a stick and a carrot."],
     ["Abba brought a shovel. Abba brought a sled.", "Two things", "Join the things: Abba brought a shovel and a sled."],
     ["Dov drank cocoa. Dov drank tea.", "Two things", "Join the things: Dov drank cocoa and tea."],
-    ["The snowman got a hat. The snowman got a nose.", "Two things", "Join the things: The snowman got a hat and a nose."],
+    ["The snowman got a hat. The snowman got a nose.", "Two things", "Join the things: the snowman got a hat and a nose."],
     ["Ima baked rolls. Ima baked cookies.", "Two things", "Join the things: Ima baked rolls and cookies."],
     ["Avi packed mittens. Avi packed boots.", "Two things", "Join the things: Avi packed mittens and boots."],
     ["Eli made a fort. Dov drank tea.", "Two ideas", "All different: Eli made a fort, and Dov drank tea."],
-    ["The snow fell. Abba shoveled the path.", "Two ideas", "All different: The snow fell, and Abba shoveled the path."],
+    ["The snow fell. Abba shoveled the path.", "Two ideas", "All different: the snow fell, and Abba shoveled the path."],
     ["Shmuli slid. Zeidy laughed.", "Two ideas", "All different: Shmuli slid, and Zeidy laughed."],
-    ["The wind blew. Eli shut the window.", "Two ideas", "All different: The wind blew, and Eli shut the window."],
+    ["The wind blew. Eli shut the window.", "Two ideas", "All different: the wind blew, and Eli shut the window."],
     ["Dov lost a mitten. Avi found a hat.", "Two ideas", "All different: Dov lost a mitten, and Avi found a hat."],
-    ["The sun came out. The snowman melted.", "Two ideas", "All different: The sun came out, and the snowman melted."]
+    ["The sun came out. The snowman melted.", "Two ideas", "All different: the sun came out, and the snowman melted."]
   ],
   IR3: [   /* GRAM.L03.35 irregular past verbs (grammar/g3-49): only its ten verbs (went, saw, ate, came, sat, ran, gave, took, made, wrote); every car has a past cue (Yesterday, Last night); the wrong lever is the -ed form or the present, never gone, eaten, seen, taken, given, written. */
     ["Yesterday Eli _ to the park.", "went", "Go changes in the past: went.", "goed"],

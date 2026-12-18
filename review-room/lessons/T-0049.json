@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0049",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "Grade 7 · Reading Vocabulary",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app local checkout @ b9251ae, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 4,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can show how a writer's word choices and repeated sounds shape the meaning and tone of an article or a poem, with proof.",
@@ -762,7 +762,7 @@
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-18",
   "notes": "A real article and poem, with word choice, hyperbole and sound each taught and proved. Last case covers hyperbole, metaphor, repetition and tone.",
   "wrongAnswers": [],
@@ -775,11 +775,6 @@
     "q": "Why does the writer call it a wall of water, and not a lot of water?",
     "ok": "yes",
     "note": ""
-   },
-   {
-    "q": "Why does the writer say a white wall, and not a lot of snow?",
-    "ok": "no",
-    "note": "Scene 4 twin: 'Every road out of town closed by noon.' alone does not show the snow was too thick to see through (roads close for deep snow too). Take it out of the key; keep 'Drivers could not see the car ahead.'"
    },
    {
     "q": "Their repairs were done with mud, rocks and straw. What do those words make you think of the dam?",
@@ -888,11 +883,14 @@
    {
     "q": "We’ll get there next year. What is it, and why say it?",
     "ok": "yes"
+   },
+   {
+    "q": "Why does the writer say a white wall, and not a lot of snow?",
+    "ok": "yes",
+    "note": "Proof sentence alone shows the snow was too thick to see through; wrong choices not supported."
    }
   ],
-  "mustFix": [
-   "Scene 4 twin (snow wall): take 'Every road out of town closed by noon.' out of the proof key; it does not alone show the snow was too thick to see through (MISTAKES 112)."
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Scene 11: also accept 'But I have seen what rivers miss, what flood can never take' as proof, since the hint sends him there.",
    "Scenes 8, 9 and last case: some wrong choices are silly ('borrowed the bridge', 'full of water'); use real near-misses.",
