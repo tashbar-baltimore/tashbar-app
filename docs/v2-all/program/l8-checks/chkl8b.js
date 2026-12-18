@@ -30,19 +30,32 @@ const calc = e => { e = e.replace(/(\d+)\/(\d+)/g, '($1/$2)').replace(/(\d+)²/g
   if (!/^[\d.()+\-*/ ]+$/.test(e)) return NaN; return Function('return (' + e + ')')(); };
 /* "the one right choice" check for a pick: tr[i] says whether choice i is right */
 const one = (it, tr, what) => { if (tr.filter(Boolean).length !== 1 || !tr[it.right]) fail(it, what + ': right choices ' + tr.map((t, i) => t ? it.opts[i] : '').filter(Boolean).join(' / ') + ', marked ' + it.opts[it.right]); };
-/* linear expressions: [a, b] means a·x + b; any one letter is the unknown */
-function lin(s) {
+/* linear expressions in x and y: [a, b, c] means a·x + b·y + c (n counts as x) */
+function lin2(s) {
   const t = s.replace(/−/g, '-').match(/\d+(?:\.\d+)?|[a-z]|[-+×÷*/()]/g) || []; let i = 0;
   const peek = () => t[i], take = () => t[i++];
-  const mul = (p, q) => { if (p[0] && q[0]) throw Error('x times x'); return [p[0] * q[1] + q[0] * p[1], p[1] * q[1]]; };
-  function expr() { let v = term(); while (peek() === '+' || peek() === '-') { const o = take(), w = term(); v = o === '+' ? [v[0] + w[0], v[1] + w[1]] : [v[0] - w[0], v[1] - w[1]]; } return v; }
-  function term() { let v = fac(); for (;;) { const p = peek(); if (p === '×' || p === '*') { take(); v = mul(v, fac()); } else if (p === '÷' || p === '/') { take(); const w = fac(); if (w[0]) throw Error('÷ x'); v = [v[0] / w[1], v[1] / w[1]]; } else if (p === '(' || /^[a-z]$/.test(p || '')) v = mul(v, fac()); else return v; } }
-  function fac() { const p = take(); if (p === '-') { const v = fac(); return [-v[0], -v[1]]; } if (p === '(') { const v = expr(); if (take() !== ')') throw Error('bracket'); return v; } if (/^[a-z]$/.test(p)) return [1, 0]; if (/^\d/.test(p)) return [0, +p]; throw Error('token ' + p); }
+  const mul = (p, q) => { if ((p[0] || p[1]) && (q[0] || q[1])) throw Error('x times x'); const k = p[0] || p[1] ? q[2] : p[2], v = p[0] || p[1] ? p : q; return [v[0] * k, v[1] * k, p[2] * q[2]]; };
+  function expr() { let v = term(); while (peek() === '+' || peek() === '-') { const o = take(), w = term(); v = v.map((a, j) => o === '+' ? a + w[j] : a - w[j]); } return v; }
+  function term() { let v = fac(); for (;;) { const p = peek(); if (p === '×' || p === '*') { take(); v = mul(v, fac()); } else if (p === '÷' || p === '/') { take(); const w = fac(); if (w[0] || w[1]) throw Error('÷ x'); v = v.map(a => a / w[2]); } else if (p === '(' || /^[a-z]$/.test(p || '')) v = mul(v, fac()); else return v; } }
+  function fac() { const p = take(); if (p === '-') return fac().map(a => -a); if (p === '(') { const v = expr(); if (take() !== ')') throw Error('bracket'); return v; } if (p === 'y') return [0, 1, 0]; if (/^[a-z]$/.test(p)) return [1, 0, 0]; if (/^\d/.test(p)) return [0, 0, +p]; throw Error('token ' + p); }
   const v = expr(); if (i !== t.length) throw Error('left over ' + t.slice(i).join('')); return v;
 }
-/* an equation L = R: {kind: one|none|every, x} */
+const lin = s => { const v = lin2(s); if (v[1]) throw Error('y in a one-letter equation'); return [v[0], v[2]]; };
+/* an equation L = R in x alone: {kind: one|none|every, x} */
 function solve(eq) { const [L, Rr] = eq.split('='), l = lin(L), r = lin(Rr), a = l[0] - r[0], b = r[1] - l[1];
   if (Math.abs(a) < 1e-9) return { kind: Math.abs(b) < 1e-9 ? 'every' : 'none' }; return { kind: 'one', x: b / a }; }
+/* two equations in x and y: {kind, x, y} */
+const row = eq => { const [L, Rr] = eq.split('='), l = lin2(L), r = lin2(Rr); return [l[0] - r[0], l[1] - r[1], r[2] - l[2]]; };
+function solve2(e1, e2) { const p = row(e1), q = row(e2), D = p[0] * q[1] - p[1] * q[0];
+  if (Math.abs(D) < 1e-9) { const k = Math.abs(p[0]) > 1e-9 ? q[0] / p[0] : q[1] / p[1]; return { kind: near(q[2], k * p[2]) ? 'every' : 'none' }; }
+  return { kind: 'one', x: (p[2] * q[1] - p[1] * q[2]) / D, y: (p[0] * q[2] - p[2] * q[0]) / D }; }
+const on = (eq, x, y) => { const r = row(eq); return near(r[0] * x + r[1] * y, r[2]); };
+const nums = h => [...String(h).matchAll(/<div class="num">([\s\S]*?)<\/div>/g)].map(m => strip(m[1]));
+const PT = /^\((−?\d+), (−?\d+)\)$/;
+/* the crossing of the two lines drawn on the grid (o = 26, u = 20, y up) */
+function drawn(h) { const L = ['#1f6fb2', '#c0392b'].map(c => { const m = String(h).match(new RegExp('<line x1="([\\d.]+)" y1="([\\d.]+)" x2="([\\d.]+)" y2="([\\d.]+)" stroke="' + c + '"'));
+    const P = [[+m[1], +m[2]], [+m[3], +m[4]]].map(p => [(p[0] - 26) / 20, 10 - (p[1] - 26) / 20]); const s = (P[1][1] - P[0][1]) / (P[1][0] - P[0][0]); return [s, P[0][1] - s * P[0][0]]; });
+  const x = (L[1][1] - L[0][1]) / (L[0][0] - L[1][0]); return { x, y: L[0][0] * x + L[0][1] }; }
 const same = (p, q) => near(p[0], q[0]) && near(p[1], q[1]);
 const EQ = /([-−\d(][^=?]*?[a-z][^=?]*=[^=?]*?[\d)a-z])(?=$|[.?] )/;
 function checkItem(it) {
@@ -50,6 +63,21 @@ function checkItem(it) {
   const show = strip(it.show || ''), say = strip(it.say || ''); let m;
   const key = v => { if (it.kind === 'pad') { if (!near(+it.n, v)) fail(it, 'key ' + it.n + ' but the screen gives ' + v); } else if (it.kind === 'pick') one(it, it.opts.map(o => near(num(o), v)), 'value pick'); hand.done = 1; };
   if (/What went wrong/.test(say)) return;
+  if (it.then) checkItem(it.then);
+  /* systems: two equations on the screen, or two lines on the grid */
+  const E2 = nums(it.show || '').filter(e => /=/.test(e) && /y/.test(e + nums(it.show || '').join(' ')));
+  if (/<svg/.test(it.show || '') && say === 'Where do the lines cross?') { const c = drawn(it.show); return one(it, it.opts.map(o => { const m = o.match(PT); return !!m && near(num(m[1]), c.x) && near(num(m[2]), c.y); }), 'crossing'); }
+  if ((m = show.match(/Shop A: \$(\d+) to start, \$(\d+) an hour\. Shop B: \$(\d+) to start, \$(\d+) an hour\./))) return key(solve(m[2] + 'x + ' + m[1] + ' = ' + m[4] + 'x + ' + m[3]).x);
+  if (E2.length === 2) { const s = solve2(E2[0], E2[1]);
+    if (say === 'How many points are on both?') { const k = { one: 'One point', none: 'No point', every: 'Every point on the line' }[s.kind]; return one(it, it.opts.map(o => o === k), 'how many points'); }
+    if (s.kind !== 'one') return fail(it, 'system has ' + s.kind);
+    if (say === 'Which point is on both lines?') return one(it, it.opts.map(o => { const m = o.match(PT); return !!m && on(E2[0], num(m[1]), num(m[2])) && on(E2[1], num(m[1]), num(m[2])); }), 'point on both');
+    if (it.kind === 'who') return one(it, it.opts.map(o => { const m = o.say.match(/^It is \((−?\d+), (−?\d+)\)/); return !!m && near(num(m[1]), s.x) && near(num(m[2]), s.y); }), 'who point');
+    if ((m = show.match(/x = (−?\d+)\.$/))) { if (!near(num(m[1]), s.x)) fail(it, 'shown x ' + m[1] + ' is not ' + s.x); if (/What is y\?/.test(say)) return key(s.y); }
+    if (/What is x\?/.test(say)) return key(s.x); return fail(it, 'system item with no rule'); }
+  if (/which one finds it|work it out/.test(say) && (m = show.match(/: ([^:]*= [^:]*?)\. x\?/)) && / and /.test(m[1])) { const [a, b] = m[1].split(' and '), s = solve2(a, b);
+    if (it.kind === 'pick') return one(it, it.opts.map(o => near(calc(o), s.x)), 'big way');
+    const w = show.match(/x\? (.*) = \?$/); if (!w || !near(calc(w[1]), s.x)) fail(it, 'big way does not give x'); return key(s.x); }
   /* the bakery story: Shmuli has m boxes and e more, Eli has k boxes and f more */
   if ((m = show.match(/Shmuli has (\d+) boxes and (\d+) more challos\. Eli has (\d+) box(?:es)? and (\d+) more\. They have the same/))) return key(solve(m[1] + 'x + ' + m[2] + ' = ' + m[3] + 'x + ' + m[4]).x);
   /* the big moment: a story with an equation, then the way */
