@@ -1,0 +1,17 @@
+{
+ "batch": "K1M-B",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of it",
+ "date": "2026-12-18",
+ "kind": "review (say10) and re-look (look5, K1M-A notes)",
+ "how": "Read all of v2/app/g0-math/say10.js and worked each maker by hand: on() stays at 10 or below (a 1-6, hops 2 to min(4, 10 - a)); back() from 10 by 2-4; next() shows three numbers in a row, keypad answer; gap() offers the number and two neighbours within 0-10, only one fits between a - 1 and a + 1, and the right one is not always the middle value; the oops says [a, a+1, a+3] (skipped) or [a, a+1, a+1, a+2] (two times) and the option follows it. G2ONLY say10 and look5: Done at 1366 (3 stars) and 390 with misses (2 stars), 0 FAILS. audit.py: look5 now meets every rule (4 together, 4 mixed); say10 only lacks the review. look5 teach 1 reads 'Three, corner to corner'; hear: true is on in look5.",
+ "lessons": {
+  "g0-math/say10": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 3 },
+   "wrong_answers": [],
+   "notes": ["Words 3: the K-M1 warm-up says 'Two and two: 4.' but G1M.count(4) is a ten frame, where 4 sits as one row of four (the same line is in count10.js). Say 'One row of 4: 4.' or show the dot card in two rows."]
+  },
+  "g0-math/look5": { "verdict": "Pass (re-look)", "scores": { "together": 4, "mixed": 4 }, "wrong_answers": [], "notes": ["K1M-A notes done: 4 together, 4 mixed, the oops sentences have the speaker, teach 1 'corner to corner'."] }
+ },
+ "verdict": "PASS (0 wrong answers, no score below 3)"
+}
