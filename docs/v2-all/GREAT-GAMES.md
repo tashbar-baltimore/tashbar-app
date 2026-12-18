@@ -77,6 +77,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 | The Sky Bridges RE-SCORE (2026-12-17 14:55, 1d83326b, story opening and finale in) | 4 | 4 | 4 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | no | `reviews/sky-bridges-great.md` |
 | The Sky Bridges RE-SCORE (2026-12-17 03:42, 92517f1b, rule 15 in) | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | no | `reviews/sky-bridges-great.md` |
 | The Sky Bridges (2026-12-17, 4724c86d, before 2G2's rule-15 upgrade) | 3 | 3 | 3 | 3 | 3 | 2 | 4 | 4 | 4 | 4 | no | `reviews/sky-bridges-great.md` |
+| The Switch Yard RE-SCORE 3 (2026-12-18 02:25, d8b64a8f0, SW-GDIR-5, REV 2L) | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | no | `reviews/switch-yard-sw-gdir-5-2l.json` |
 | The Switch Yard RE-SCORE 2 (2026-12-17 14:40, e1ba83b9, SW-GDIR-4, REV3) | 3 | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | no | `reviews/switch-yard-great.md` |
 | The Switch Yard RE-SCORE (2026-12-17 04:55, 905c6224) | 3 | 2 | 3 | 3 | 3 | 2 | 3 | 4 | 4 | 3 | no | `reviews/switch-yard-great.md` |
 | The Switch Yard (2026-12-17, d83cb80b) | 2 | 2 | 2 | 2 | 3 | 2 | 3 | 4 | 2 | 3 | no | `reviews/switch-yard-great.md` |
