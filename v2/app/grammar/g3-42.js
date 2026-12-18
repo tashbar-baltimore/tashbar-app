@@ -58,7 +58,7 @@ GRU({
   L2: [
     P(SP, S('does not'), ['doesn\'t', 'does\'nt', 'doesnt'], 0, 'The apostrophe goes where the o was: <b>doesn\'t</b>.'),
     P(SP, S('were not'), ['weren\'t', 'were\'nt', 'werent'], 0, 'The apostrophe goes where the o was: <b>weren\'t</b>.'),
-    W('How do you write has not? Who\'s right?', S('has not'), ['Dovid', 'Has\'nt. The apostrophe goes before the t.'], ['Avi', 'Hasn\'t. It takes the place of the o.'], 1, '<b>Hasn\'t</b>: the apostrophe goes where the o was.', { c: ['Eli', 'Hasnt. No apostrophe.'], pay: 'Avi is right!' }),
+    W('How do you write has not? Who\'s right?', S('has not'), ['Dovid', 'Has\'nt. The apostrophe goes before the t.'], ['Avi', 'Hasn\'t. It takes the place of the o.'], 1, '<b>Hasn\'t</b>: the apostrophe goes where the o was.', { c: ['Naftali', 'Hasnt. No apostrophe.'], pay: 'Avi is right!' }),
     P(SP, S('do not'), ['don\'t', 'do\'nt', 'dont'], 0, 'The apostrophe goes where the o was: <b>don\'t</b>.'),
     P(SP, S('are not'), ['aren\'t', 'are\'nt', 'arent'], 0, 'The apostrophe goes where the o was: <b>aren\'t</b>.'),
     P(SP, S('will not'), ['won\'t', 'willn\'t', 'wo\'nt'], 0, 'Will not changes: <b>won\'t</b>.')
