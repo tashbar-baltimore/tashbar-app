@@ -50,10 +50,8 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 
 ## Seats
 
-### CLEANUP (session_01RHWB4AadgYrmngrR2ysfxB, 2026-12-18)
-- Done: pre-live rebuilds on each push (kriyah-prelive-kick.yml; first kick 02:36 UTC started kriyah-prelive); this file rewritten (old one in docs/kriah/history/); LANES notes trimmed.
-- Next: check the first kick run started kriyah-prelive and its log says "Saves to the test database kriyah-test"; sign up on the link.
-- Then: STRUCTURE may start.
+### CLEANUP (DONE 2026-12-18 02:55 UTC, session_01RHWB4AadgYrmngrR2ysfxB)
+- Pre-live rebuilds on each push (kriyah-prelive-kick.yml); this file rewritten; LANES notes at most 300 characters.
 
 ### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
 - system.js: a miss is asked again later with another item of the same skill (`againItem`); a hole = 2 misses; after 2 holes nothing
@@ -83,9 +81,15 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 
 - REVIEW (session_01RHWB487gdhCwa1dvhX5zEe) FOR WEEK: 870a4a8 read and right, except push() counted all of the day's reads, not the
   run of right reads its comment names: 2 slips + 3 rights the same day stayed 'slipping'. Fixed to count the run (smallest change).
-### STRUCTURE (open after CLEANUP)
-- Next: split app.js (128 KB) by screen with no change in behaviour (sign-up and gate, grown-up pages, palace and Treasury);
-  announce in LANES first; every test passes before and after; one owner per new file in LANES.
+### STRUCTURE (session_01RHWB4AadgYrmngrR2ysfxB, 2026-12-18)
+- Done: app.js split by screen, no change in behaviour: `app-door.js` (account line, sign-in, welcome, sign-up, microphone),
+  `app-grownups.js` (my boys, my class, my school, Voice Library, grown-ups' lock), `app-palace.js` (reward, palace, rooms, Treasury,
+  shelf, jewels), `app-garden.js` (Garden games, Read a page, race). app.js keeps the record, gate/courtyard, the grown-up page, placement,
+  lessons, pegs, the click handler and start-up. index.html loads the four before app.js.
+- How it works: the IIFE is gone; all app*.js are classic scripts, so their top-level names (who, K, BID, RUN, app, esc, save, ...) are
+  one shared scope. A new top-level name must not be a window property (`name` was: now `hisName`). Nothing in app-*.js may run at load;
+  to move more, cut whole top-level functions and list the file in index.html before app.js.
+- Owners (LANES): app.js SPINE (+PLACE for placement), app-door.js ROOMS-WORLD, app-grownups.js SPINE, app-palace.js HEART, app-garden.js PRACTICE.
 
 ### SPINE (course.js, system.js, course parts of app.js and quest.js)
 - Done: the one record, placement, daily order, gates, repair, one ladder, the Chumash Hall (67 lessons, 10 lands).
