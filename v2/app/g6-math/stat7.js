@@ -73,7 +73,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The mishnayos chart', run: function (sc) {
     PV.show(sc, STAGE.say('What is a <em>typical</em> month?') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>The boys keep a mishnayos chart.</p><p>This month: 7, 12, 9, 7, 15.</p><p>One number to tell the class?</p></div></div>');
+      '<p>The boys keep a mishnayos chart.</p><p>This month: 7, 12, 9, 7, 15.</p><p>What one number tells the rebbe?</p></div></div>');
     PV.next('Let\'s find it');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The mishnayos chart', run: function (sc) {
@@ -105,7 +105,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add them. Divide by 4.', false];
     PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'What is the mean?', show: list([6, 10, 5, 11]), short: 'mean 6,10,5,11', why: '6 + 10 + 5 + 11 = 32. 32 ÷ 4 = <b>8</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Put them in order first.', true];
-    PV.ask(sc, { kind: 'who', say: 'Median of 2, 9, 4, 8, 5? Who\'s right?', show: list([2, 9, 4, 8, 5]),
+    PV.ask(sc, { kind: 'who', say: 'Find the median. Who\'s right?', show: list([2, 9, 4, 8, 5]),
       opts: [{ name: 'Avrumi', say: 'The middle one is 4', pic: PIC.avrumi }, { name: 'Tzvi', say: '2, 4, 5, 8, 9. It is 5', pic: PIC.tzvi }, { name: 'Yehuda', say: '9 − 2 = 7', pic: PIC.yehuda }], right: 1,
       why: 'In order: 2, 4, 5, 8, 9. The middle: <b>5</b>. Avrumi did not order them. Yehuda found the range.', pay: 'Tzvi put them in order!' }, 'learn', PV.go);
   } });
@@ -119,10 +119,10 @@
     { kind: 'pad', n: 9, max: 2, say: 'Step 2: what is the median?', show: chart, short: 'median', why: '7, 7, 9, 12, 15. The middle: <b>9</b>.', pay: 'Median 9!' },
     { kind: 'pad', n: 10, max: 2, say: 'Step 3: what is the mean?', show: chart, short: 'mean', why: '50 ÷ 5 = <b>10</b>.', pay: 'Mean 10!' },
     { kind: 'pad', n: 8, max: 2, say: 'Step 4: what is the range?', show: chart, short: 'range', why: '15 − 7 = <b>8</b>.', pay: 'Range 8!' },
-    { kind: 'pad', n: 8, max: 2, dec: true, say: 'Step 5: a new boy learned 4. Median now?', show: list([7, 12, 9, 7, 15, 4]), short: 'new median', why: '4, 7, 7, 9, 12, 15. (7 + 9) ÷ 2 = <b>8</b>.', pay: 'Median 8!' }
+    { kind: 'pad', n: 8, max: 2, dec: true, say: 'Step 5: a new boy learned 4. Median?', show: list([7, 12, 9, 7, 15, 4]), short: 'new median', why: '4, 7, 7, 9, 12, 15. (7 + 9) ÷ 2 = <b>8</b>.', pay: 'Median 8!' }
   ], mi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The mishnayos chart', run: function bigRun(sc) {
-    var hd = G4.bigHead(PIC.scene, PIC.alt, 'Tell the class about the chart.'); window.__big = { ask: true }; STAGE.item();
+    var hd = G4.bigHead(PIC.scene, PIC.alt, 'Tell the rebbe about the chart.'); window.__big = { ask: true }; STAGE.item();
     var it = Object.assign({}, MY[mi]);
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Step ' + (mi + 1), slip: String(MY[mi].n) }); mi++; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
   } });
@@ -144,5 +144,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Order first. Then find the <em>middle</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your mishnayos chart', home: 'Find the mean of your family\'s ages.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-stat7', skill: 'I can find the mean, median, mode and range, and read a box plot.', builds: 'Line plots: mode and median', grower: { label: 'Mishnayos learned', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-stat7', skill: 'I can find the mean, median, mode and range, and read a box plot.', builds: 'Level 4: line plots, the mode and the median', grower: { label: 'Mishnayos learned', slots: 40 }, screens: S }); });
 })();
