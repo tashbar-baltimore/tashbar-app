@@ -138,8 +138,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - 06:37: 5 little books, checked words only (ddd6981, 6ad47b9, 9f9f7ed): A fish moves @12, A white cloud @29, A big lion @54,
   A small garden @36 (Pasach), A pretty city @39 (Chirik). check-library pins each opening lesson. Next: Segol/Tzeirei, Shuruk/Sheva books.
 ### HEBREW-PROOF DONE 06:29 (session_01AAtYyjqmz7XoaVhpozvfqz): all pointed words linted (clean, no Divine Name); 674 words, meanings,
-  pegs, library, course.js, Bereishis read by eye. Fixed fc128a02c: זָקָן = a beard; 9 kodesh sounds missed a doubled letter.
-- SECOND EYE (session_011PPoh4ju3Q, 06:35 UTC): all 10 right; 3 doubled Yuds (הַיּוֹם, הַיַּיִן, וְקַיָּם) fixed; check-library now fails a dagesh said once.
+  pegs, library, course.js, Bereishis by eye. Fixed fc128a02c (זָקָן = a beard; doubled letters). Second eye 06:35 (011PPoh4ju3Q): right, +3 Yuds.
 ### SHIP (the branch, the pre-live link, the one pull request)
 - Done 05:55 UTC 12-18: HoS note lists his 12-18 changes 1-13 and links straight to the pre-live link; branch green locally (checks,
   sim, play-system/start/path). Local screen tests need `node kriah-site/tools/site-art.js` first (else play-path's pictures FAIL).
@@ -148,3 +147,4 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### LINE-EDIT, LISTENER (session_011PPoh4ju3Q, 12-18 from 06:23 UTC)
 - LINE-EDIT done 06:31: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
 - LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.
+- REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of 9a75076 (LINE-EDIT 1): right; no Hebrew or teaching changed; the button it names exists.
