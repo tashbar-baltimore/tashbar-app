@@ -12,7 +12,7 @@ say: { hoping: 'hope, drop the e, + ing', making: 'make, drop the e, + ing', wri
 groups: [
  { blank: 'ing$', bin: 'drop the e', tap: 'dropped the e', tapSay: 'Tap the words that dropped the e.', words: ['hoping', 'making', 'writing', 'closing', 'sharing', 'smiling'] },
  { blank: 'e(ful|ment|less|ly|ty)$', bin: 'keep the e', tap: 'kept the e', tapSay: 'Tap the words with a consonant ending.', words: ['careful', 'basement', 'useless', 'lovely', 'statement', 'safety'] },
- { blank: 'eable$', bin: 'soft c or g: keep', tap: 'soft c or g', tapSay: 'Tap the words with a soft c or g.', words: ['noticeable', 'manageable', 'changeable', 'replaceable'] }
+ { blank: 'eable$', bin: 'soft c or g: keep', tap: 'soft c or g', tapSay: 'Tap the soft c or g words.', words: ['noticeable', 'manageable', 'changeable', 'replaceable'] }
 ],
 SENT: {
  hoping: 'I am ___ for snow tomorrow.', making: 'Bubby is ___ soup.', writing: 'He is ___ a letter to Zeidy.', closing: 'The store is ___ early today.', sharing: 'Thank you for ___ your snack.', smiling: 'The baby is ___ at me.',
