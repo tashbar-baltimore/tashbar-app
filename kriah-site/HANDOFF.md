@@ -57,11 +57,9 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Proof: sim-system 5b (23 boys, incl. a fresh reviewer's cases). Next FOR WEEK: a placed boy with a fix in play-week.
 
 ### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
-- Done: I do dark ink, 0.2 s join; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights in a band above the card (room.js
-  band()), star dots light; diamonds/count bigger; grown-up line 17/16 px; card words AA; lesson 38's rule line lost untaught לְפָנֶיךָ
-  (check-items now checks rule lines). All 67 replayed at both sizes: pass (LESSONS-LOOK). Next: REVIEW; FEEDBACK when the HoS writes.
-- REVIEW of WEEK c2fcf96 (x[4] counts, evening card, 'k'): right, and FIXED: state() counted 'k' (pointed right) toward SOLID, so 3 taps
-  over 2 days made Veis SOLID unread; now 'k' never makes a skill SOLID (spine, heart, sim sweep, play-system pass). FOR WEEK: yours to recheck.
+- Done: I do dark ink; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights above the card (room.js band()); diamonds/count
+  bigger; grown-up line 17/16 px; card words AA; lesson 38 rule line taught-only (+check). All 67 pass at both sizes (LESSONS-LOOK).
+- REVIEW of WEEK c2fcf96: right, FIXED 8e48691: 'k' (pointed right) no longer makes a skill SOLID (3 taps made Veis SOLID unread).
 
 ### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, DONE 2026-12-18 02:50 UTC)
 - Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
