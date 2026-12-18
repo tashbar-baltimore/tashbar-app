@@ -25,6 +25,7 @@ GRU({
   game: { game: 'case', skill: 'MECH.L06.01' },
   alt: { 'Gavriel wrote to Zeidy on Sunday.': ['On Sunday Gavriel wrote to Zeidy.', 'Gavriel wrote on Sunday to Zeidy.'],
     'We light the menorah on Chanukah.': ['On Chanukah we light the menorah.'], 'Ezra was born in Shvat.': ['In Shvat Ezra was born.'],
+    'Pharaoh lived in Egypt.': ['In Egypt Pharaoh lived.'], 'Rabbi Gold lives in Baltimore.': ['In Baltimore Rabbi Gold lives.'],
     'The snow fell all winter.': ['All winter the snow fell.'], 'Last Sunday we read about Yosef.': ['We read about Yosef last Sunday.'],
     'Thank you for the sled, Zeidy.': ['Zeidy, thank you for the sled.'], 'We sledded on Sunday.': ['On Sunday we sledded.'],
     'We will visit you in Lakewood.': ['In Lakewood we will visit you.'], 'We have no school in winter.': ['In winter we have no school.'],
