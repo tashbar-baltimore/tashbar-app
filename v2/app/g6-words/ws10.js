@@ -29,7 +29,7 @@ heart: [ ['tongue', 'Do not stick out your tongue.'], ['debt', 'He paid back his
 sortSay: 'Sort by the first part.', sortHint: 'Look at the next letter. Then pick con, com, col or cor.',
 hook: { label: 'Together', title: 'Con changes too.', pic: '/pics/core-math-meas0403-today.webp', alt: 'A grandfather and boys run string around a vegetable garden',
  pair: [ { text: 'We <b>connect</b> the stakes with string.', pic: '/pics/core-math-meas0403-today.webp', alt: 'A grandfather and boys run string around a vegetable garden' },
-         { text: 'The boys <b>combine</b> their work.', pic: '/pics/core-f-flu0301-today.webp', alt: 'Two boys in a garden with corn and a big pumpkin' } ],
+         { text: 'The boys <b>compare</b> the corn and the pumpkin.', pic: '/pics/core-f-flu0301-today.webp', alt: 'Two boys in a garden with corn and a big pumpkin' } ],
  point: 'Con means with. Before b, m or p, write com. Before l, write col. Before r, write cor.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">I ___ stamps from many lands.</p>', opts: ['colect', 'collect'], right: 1, n: 'collect',
  why: 'col + lect: two l’s. <b>collect</b>.', pay: 'collect!' },
