@@ -104,3 +104,6 @@
 - **06:35 UTC:** played G232 G233 G331 G440 (letter sealing) G505 to the end card at 1366 and 390 (G635 still running), 0 errors. The phone look
   found a real problem: a lead-in like "Reb Tzvi says to Dovid:" put the name twice, so he could tap the wrong Dovid. Lead-ins now name the
   listener by role ("to his helper"); 4 more notes changed so no tapped word is on the note twice; `v2/tests/case.js` now fails on that.
+- **06:42 UTC: play look done.** G213 G232 G233 G331 G440 G505 G635 played to the end card at 1366 and 390, each with 2 misses: 0 errors
+  (a scratch Playwright script answering from the bank's keys). Zoom: 9 quick answers at both sizes, tricks never repeat.
+- **NEXT (exact), unchanged:** CASE-LL-A and CASE-ZOOM notes when they come back. Waits on: a reviewer for each. Meanwhile review others' batches.

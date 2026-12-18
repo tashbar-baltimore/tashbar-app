@@ -15,6 +15,8 @@
     'g3-math/frac3e': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.02', does: 'cut the honey cake and box the part' },
     'g3-math/frac3a': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.01', does: 'cut the babka on the number line' },
     'g3-math/frac3b': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.03', does: 'box the same amount from another tray' },
+    'g3-math/frac3c': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.04', does: 'send whole trays: 8/4 = 2' },
+    'g3-math/frac3d': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.05', does: 'hand over the bigger share' },
     /* Level K Math (g0-math) -> The Builders' Yard, chapter c00 The Tiny Yard (seat 2G, YARD-K 2026-12-17): K1 count, K2 teens, K3 make ten, K4 put together and take away, K5 tens */
     'g0-math/count': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.02', does: 'count blocks to 10' },
     'g0-math/teen': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.03', does: 'build 11 to 20' },

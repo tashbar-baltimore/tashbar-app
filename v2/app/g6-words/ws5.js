@@ -9,8 +9,8 @@ say: { visible: 'vis + ible', vision: 'vis + ion', visitor: 'vis + it + or', rev
  audience: 'aud + i + ence', audio: 'aud + i + o', audible: 'aud + ible', auditorium: 'aud + i + tor + i + um', audition: 'aud + i + tion',
  interrupt: 'inter + rupt', locomotive: 'loco + mot + ive', dictionary: 'dict + ion + ary', microscope: 'micro + scope' },
 groups: [
- { blank: 'vis[a-z]*', bin: 'vis: see', tap: 'vis (see)', tapSay: 'Tap the words with vis: see.', words: ['visible', 'vision', 'visitor', 'revise', 'supervise', 'visual'] },
- { blank: 'vid[a-z]*', bin: 'vid: see', tap: 'vid (see)', tapSay: 'Tap the words with vid: see.', words: ['video', 'evident', 'evidence', 'provide'] },
+ { blank: 'vis[a-z]*', bin: 'vis: see', tap: 'vis (see)', tapSay: 'Tap the words spelled with vis.', words: ['visible', 'vision', 'visitor', 'revise', 'supervise', 'visual'] },
+ { blank: 'vid[a-z]*', bin: 'vid: see', tap: 'vid (see)', tapSay: 'Tap the words spelled with vid.', words: ['video', 'evident', 'evidence', 'provide'] },
  { blank: 'aud[a-z]*', bin: 'aud: hear', tap: 'aud (hear)', tapSay: 'Tap the words with aud: hear.', words: ['audience', 'audio', 'audible', 'auditorium', 'audition'] }
 ],
 SENT: {
