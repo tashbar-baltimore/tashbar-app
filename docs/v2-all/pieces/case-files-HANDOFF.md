@@ -114,3 +114,4 @@
 - DONE: CASE-ZOOM notes. A miss clears every .cf-trick and cancels a pending streak name (popT); the camera swoops in on "Super sleuth!" (world.js aim(), only while the big trick runs). Played G314 at 1366 and 390: Spin, Hop, Wiggle, Super sleuth at the 4th quick right; 0 trick names on screen right after a miss; 0 errors.
 - Re-review asked: CASE-LL-A-FIX (not 3G: I reviewed CASE-LL-A and CASE-ZOOM and fixed them).
 - EXACT NEXT STEP for 3G2: when CASE-LL-A-FIX comes back, fix its notes; then GDIR's lowest ingredients (case-files-great.md: story first, the miss in the street).
+- 2026-12-18 14:35 UTC: CASE-LL-A-FIX PASSED (RD2, reviews/case-ll-a-fix-rd2.json, 0 wrong). Next for 3G2: GDIR's lowest ingredients in case-files-great.md.

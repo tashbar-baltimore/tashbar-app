@@ -51,4 +51,5 @@ GAME6-1 is asked (GDIR score and review). While it waits: change 3 (progress: ea
 - Still waits: GAME6-1 cut-outs (order written, not sent: needs the image-account address), which would replace the spyglass crop with a real workboat on the sea.
 - REV4 re-score (05:48): 3 3 3 3 4 4 3 3 3 3, next 3 done at 13:28 UTC: sharp painting at 390; the 3 choices as lanterns on the gallery (beam lands on the lit one); the boat's call sign and a sea chart (rocks to dock). Floors added for r4-2..r4-8 (18 in all).
 - 3L4 re-score of FIX2: 3 4 3 3 4 4 4 4 3 4; its 3 changes and 3 notes done at 14:22 UTC (big moving sea chart lower right at 1366, swell in the painting, crew line per message, bell and wave crash).
-- Next: re-score (row GAME6-1-FIX3); then floors for r6-6..r6-10 as they are built (word-tower.js fails when a built lesson with game word-tower has no floor).
+- 3G re-score of FIX3: 3 4 4 4 3 4 4 4 4 4, 1 two-right (R4-5). Fixed at 14:35 UTC with zoom and tricks (FAST_MS 9 s, 5 tricks + Lighthouse legend, streak names, all cleared on a miss), the radio-is-broken opening, crew lines naming the danger.
+- Next: re-score (row GAME6-1-FIX4); then floors for r6-6..r6-10 as they are built (word-tower.js fails when a built lesson with game word-tower has no floor).

@@ -26,7 +26,7 @@ GRU({
     lines: ['<b>Zeidy made a party at the barn.</b>', 'Something new was waiting inside!', 'Today: verbs that change in the past.'] },
   hookb: P(PAST('go'), '', ['went', 'goed', 'wented'], 0, 'Go changes: <b>went</b>.', { pay: 'Went!' }),
   warm: [
-    P('Which one is spelled right?', S('Yesterday Eli (hop) on one foot.'), ['hopped', 'hoped', 'hopt'], 0, 'One short vowel, one last letter: double it. <b>hopped</b>.'),
+    P('Which one is spelled right?', S('Yesterday Eli (hop) on one foot.'), ['hopped', 'hopd', 'hopt'], 0, 'One short vowel, one last letter: double it. <b>hopped</b>.'),
     P(FIT, S('<b>Yesterday Zeidy ___ the lights.</b>'), ['fixed', 'fixes', 'fixing'], 0, 'Yesterday: <b>fixed</b>.')
   ],
   teach: [
@@ -61,7 +61,7 @@ GRU({
     W('Which verb fits? Who\'s right?', S('<b>Yesterday Zeidy ___ a note.</b>'), ['Shmuli', 'Writed.'], ['Avi', 'Wrote.'], 1, 'Write changes: <b>wrote</b>.', { c: ['Dovid', 'Writes.'], pay: 'Avi is right!' }),
     P(FIT, S('<b>Last night Shmuli ___ the baby goat.</b>'), ['hugged', 'hug', 'hugs'], 0, 'Hug adds -ed, with a double g: <b>hugged</b>.'),
     P(FIT, S('<b>Yesterday the goat ___ the corn.</b>'), ['ate', 'eats', 'went'], 0, 'Eat changes: <b>ate</b>.'),
-    P(FIT, S('<b>Last night Eli ___ in the hay.</b>'), ['sat', 'took', 'gave'], 0, 'Sit changes: <b>sat</b>.')
+    P(FIT, S('<b>Last night Eli ___ in the hay.</b>'), ['sat', 'sitted', 'sits'], 0, 'Sit changes: <b>sat</b>.')
   ],
   L3: [
     B('Eli went to the barn.', BU('go'), 'Go changes: <b>went</b>.', ['goed'], { show: S('Yesterday: Eli (go) to the barn.') }),
