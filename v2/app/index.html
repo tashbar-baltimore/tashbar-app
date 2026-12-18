@@ -1376,7 +1376,7 @@ function go(id) {
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 document.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest('[data-door]'); if (t && road) road.focus(t.dataset.door); });
 document.addEventListener('keydown', e => { if ($('#home').hidden || document.querySelector('.page') || !road || busy) return;
- if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const id = road.step(e.key === 'ArrowRight' ? 1 : -1); const b = document.querySelector(`[data-door="${id}"] [data-go]`) || (id === '@today' && !$('#mstep').hidden && $('#mstep [data-go]')); if (b) b.focus({preventScroll:true}); }   /* N6: with work today the Morning Door's Start takes the focus */
+ if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const id = road.step(e.key === 'ArrowRight' ? 1 : -1); const b = (id === '@today' && !$('#mstep').hidden) ? ($('#mstep').style.visibility = '', $('#mstep [data-go]')) : document.querySelector(`[data-door="${id}"] [data-go]`); if (b) b.focus({preventScroll:true}); }   /* N6: with work today the Morning Door's Start takes the focus */
  if (e.key === 'ArrowUp' && road.mode === 'ready') { e.preventDefault(); const t = document.activeElement && document.activeElement.closest('[data-door]'); go(t ? t.dataset.door : '@today'); } });
 
 /* ---------- the pages behind the doors ---------- */
@@ -1424,6 +1424,7 @@ async function openRoom(h, p) {
  back.addEventListener('click', up);
  p.querySelector('.home').addEventListener('click', () => { closePage(); if (k1) { if (road) road.stop(); return; } if (road) (road.back || road.arrive)(); });   /* Lane 4: from My Jar back to his castle */ p.querySelector('.home').focus({preventScroll:true}); wireFind(p);
  show();
+ if (!T3) { p.classList.add('noring'); return; }   /* look log N1: no 3D, no ring (and no console error) */
  try { const {createRing} = await import('./royal/ring.js'); if (!p.isConnected) return;
   ring3 = createRing(T3, p.querySelector('.rcv'), {bg: h.head, items: items(), start: tIx, open, lost: () => p.classList.add('noring'),
    front: i => { const r = cur().rooms[i]; name.textContent = r ? r[0] : ''; note.textContent = status(i); note.classList.remove('pop'); }});

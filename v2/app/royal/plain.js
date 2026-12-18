@@ -123,8 +123,8 @@ export function plainPalace(o) {
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     const open = DOORS.filter(d => !parts[d.id].el.classList.contains('quiet')).map(d => d.id);
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      const i = open.indexOf(aimed), k = e.key === 'ArrowLeft' ? -1 : 1;
-      aim(open[i < 0 ? open.indexOf('@today') : Math.max(0, Math.min(open.length - 1, i + k))]); e.preventDefault();
+      const i = open.indexOf(open.includes(aimed) ? aimed : '@today'), k = e.key === 'ArrowLeft' ? -1 : 1;   /* look log N3: one door each press, both ways, from My Learning */
+      aim(open[Math.max(0, Math.min(open.length - 1, i + k))]); e.preventDefault();
       if (phone) { const d = parts[aimed].d; nav.scrollLeft = (d.cx - CROP.x0) * s - innerWidth / 2; }
     } else if (e.key === 'ArrowUp' || (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button')))) {
       const b = nav.querySelector(`[data-go="${aimed || '@today'}"]`); if (b) { e.preventDefault(); b.click(); }
