@@ -36,7 +36,8 @@ async function play(o){
     card(F.querySelector('.qstage'), `<div class="qtoday" dir="rtl">${L.meet.map(m=>`<div class="qbig glyph">${heb(m.glyph)}</div>`).join('')}</div>`, 'today');
     F.querySelector('.qbanner').classList.add('gone');   // the room's English title steps aside: nothing covers the card
     const ad = F.querySelector('.qadult'), ns = L.meet.map(m => esc(m.name));
-    ad.innerHTML = `<p class="qwhat">Today he meets <b>${ns.length > 1 ? ns.slice(0,-1).join(', ') + ' and ' + ns[ns.length-1] : ns[0]}</b>. Point to each one.</p>`; ad.hidden = false; }
+    const nl = ns.length > 1 ? ns.slice(0,-1).join(', ') + ' and ' + ns[ns.length-1] : ns[0];   // a repair day: he knows it already, it slipped
+    ad.innerHTML = `<p class="qwhat">${L.repair ? `Today he makes <b>${nl}</b> strong again.` : `Today he meets <b>${nl}</b>.`} ${ns.length > 1 ? 'Point to each one.' : 'Point to it.'}</p>`; ad.hidden = false; }
   if(W.room) lamps(F);   // before he starts: he can tap any light and hear what it is
   if(W.room && W.room.secret && HT && HT.secret){ const sc = HT.secret(o.S, L.u); if(sc && sc.line) W.after(2700, () => { say(sc.line); if(W.room.look && W.room.look(4500)){ F.classList.add('secretpeek'); W.after(4500, () => F.classList.remove('secretpeek')); } }); }   /* a phone: the room glides to the secret place while the guide points to it */   // HEART's secret place: shown, the first time the guide points to it
   W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });

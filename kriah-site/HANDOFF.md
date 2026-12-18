@@ -34,7 +34,7 @@ node kriah-site/tests/check-voice.js      # every spoken line on VOICE-LINES, no
 node kriah-site/tests/spine.test.js && SIM_SWEEP=1 node kriah-site/tests/sim-system.js   # the one record, placement, made-up boys
 node kriah-site/tests/play-system.js && node kriah-site/tests/play-start.js && node kriah-site/tests/play-local.js
 FROM=0 TO=66 node kriah-site/tests/play-lessons.js   # all 67 lessons at 390 and 1366 (slow; use FROM/TO)
-node kriah-site/tests/play-room.js && node kriah-site/tests/play-nolabel.js   # rooms, lights, GLORY; no label on a picture (BASE=<pre-live link> plays it there)
+node kriah-site/tests/play-room.js && node kriah-site/tests/play-secret.js && node kriah-site/tests/play-nolabel.js   # rooms, lights, GLORY, a finished land's secret place; no label on a picture (BASE=<pre-live link> plays it there)
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
    (also tests/rules.test.js, tests/storage.test.js; needs Java and www.gstatic.com allowed)
 ```
@@ -98,7 +98,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 ### PROOF (tests/sim-system.js, tests/play-system.js)
 - Next: re-run SIM_SWEEP sim, spine, play-system, play-garden, check-onedoor after each SPINE/ITEMS/PLACE change; add PLACE's boys
-  with PLACE. Open: a whole lesson in a finished land's room with its secret place is still untested.
+  with PLACE. 06:02 (018i8rBu): play-secret.js plays a repair in a finished land's room (secret place, General once, phone glide) green.
 
 ### LESSONS (tests/play-lessons.js, docs/kriah/LESSONS-LOOK.md)
 - Done: all 67 replayed at 390 and 1366 on the pre-live system. Next: each painted room's lessons (FROM/TO) as ROOMS-ART brings it.
