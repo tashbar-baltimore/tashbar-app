@@ -98,9 +98,10 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### CHECK (docs/kriah/CHECK.md, tests/check-reader2.js)
 - Next: read each new piece on `claude/kriyah-system` the day it lands (git log), letter by letter; weekly fresh read of ITEMS-SPELLED.md. 06:34: 7 new rooms + 11 ring icons looked at, no writing.
 
-### CHUMASH
-- Next: Bereishis 1:14-19 only from a printed text, every mark certain. Waits on: a printed chumash page.
-
+### CHUMASH (session_01GJ5Wb7, 12-18 15:00; all CLEAR seats taken: fallback 2)
+- Done: 1:1-10,13 match a 2nd text (Leningrad Codex, morphhb) exactly; 1:11-12, 1:14-19 from it: PASUK, PESUKIM, lists ch:4-6 in CHUMASH_NEXT (checked, off the road); rebbe notes in ITEMS-SPELLED.
+- Waits: checkup at its 80-card cap; 3 lessons = 83 (every-other probe breaks exact placement). Then add the SEQ lines (course.js land 9 note).
+- HOS QUESTION: the Chumash Hall can grow to day four (Bereishis 1:19); a strong reader's first checkup gets 3 cards longer (83, cap 80). Allow 85?
 ### LIB (library.js)
 - Shelf in course order, numbered 1, 2, 3 (SPINE 12-18, c2c3b36; `courseOrder` in library.js). Next: pictures beside the early books' words when KRIAH-WORDS-1 comes.
 
