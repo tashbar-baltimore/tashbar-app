@@ -54,21 +54,6 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-math/gcf7 | MATH.NUM.L07.02 |
 | g7-math/dec8 | MATH.NUM.L08.04 |
 
-## The Sky Bridges (seat 2G2): 10
-
-| Lesson | Skill code |
-|---|---|
-| g6-math/frac7 | MATH.FRAC.L07.01 |
-| g7-math/eq8 | MATH.ALG.L08.04 |
-| g7-math/ineq8 | MATH.ALG.L08.05 |
-| g7-math/pct8 | MATH.ALG.L08.02 |
-| g7-math/prop8 | MATH.ALG.L08.01 |
-| g7-math/rat8a | MATH.NUM.L08.01 |
-| g7-math/rat8b | MATH.NUM.L08.03 |
-| g7-math/scale8 | MATH.GEO.L08.01 |
-| g7-math/simp8 | MATH.ALG.L08.03 |
-| g7-math/story8 | MATH.NUM.L08.05 |
-
 ## The Case Files (seat 3G2): 24
 
 | Lesson | Skill code |

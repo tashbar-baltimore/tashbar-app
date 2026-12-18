@@ -10,7 +10,7 @@
    /pics/game-tex-plaster.webp /pics/game-tex-rooftile.webp /pics/game-tex-water.webp /pics/game-tex-goldstone.webp
    /pics/ycb-cloud-1.webp /pics/ycb-cloud-2.webp /pics/ycb-cloud-3.webp /pics/ycb-cloud-4.webp /pics/game-cloudsea-1.webp /pics/game-cloudsea-2.webp
    /pics/game-falls-2.webp /pics/game-tex-brick.webp
-   /models/game-shul-2.glb (GAMES-SKY-5 replaced the library peaks, lanterns, houses, crystal and eagle with painted cut-outs) */
+   /pics/game-sky-shul.webp (GAMES-SKY-6, 2026-12-18: the painted shul replaced the library model game-shul-2.glb; GAMES-SKY-5 replaced the library peaks, lanterns, houses, crystal and eagle with painted cut-outs) */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 
@@ -69,12 +69,16 @@ export async function createSky(canvas) {
   function pinePanel(h, i) { const s = h / PINE_H[i], p = cellPanel(PINES, 3, i, s, 366, 366, 25); const g = new THREE.Group(); g.add(p); g.add(blob(h * 0.28)); return g; }
   function rockPanel(w, i) { const s = w / ROCK_W[i], p = cellPanel(ROCKS, 3, i, s, 366, 366, 26); const g = new THREE.Group(); g.add(p); return g; }
   /* GAMES-SKY-5 (RULES 17): the village houses, the lamp posts, the crystal, the eagle and the far peaks are painted cut-outs (no library models left) */
-  const HOUSES = '/pics/game-sky-houses.webp', LAMPS = '/pics/game-sky-lamps.webp', CRYS = '/pics/game-sky-crystal.webp', EAG1 = '/pics/game-sky-eagle-1.webp', EAG2 = '/pics/game-sky-eagle-2.webp', PEAKS = '/pics/game-sky-peaks.webp';
+  const HOUSES = '/pics/game-sky-houses.webp', LAMPS = '/pics/game-sky-lamps.webp', CRYS = '/pics/game-sky-crystal.webp', EAG1 = '/pics/game-sky-eagle-1.webp', EAG2 = '/pics/game-sky-eagle-2.webp', PEAKS = '/pics/game-sky-peaks.webp', SHUL = '/pics/game-sky-shul.webp';
   let houseN = 0;
   function housePanel(h, i) { if (i == null) i = houseN++ % 3; const p = cellPanel(HOUSES, 3, i, h / 305, 366, 366, 17); const g = new THREE.Group(); g.add(p); g.add(blob(h * 1.0)); return g; }
   /* a lamp post: cell 1 dark, cell 2 lit; g.userData.lit(true) swaps in the lit lantern */
   function lampPanel(h, lit) { const s = h / 468, off = cellPanel(LAMPS, 2, 0, s, 512, 512, 23), on = cellPanel(LAMPS, 2, 1, s, 512, 512, 23), g = new THREE.Group();
     g.add(off); g.add(on); g.add(blob(h * 0.22)); g.userData.lit = v => { on.visible = !!v; off.visible = !v; }; g.userData.lit(lit); return g; }
+  /* the village shul (GAMES-SKY-6): cell 1 by day, cell 2 with every window lit gold (the finale lights them all); 414 px of building over a 27-row foot */
+  const shuls = [];
+  function shulPanel(h) { const s = h / 414, day = cellPanel(SHUL, 2, 0, s, 512, 512, 27), lit = cellPanel(SHUL, 2, 1, s, 512, 512, 27), g = new THREE.Group();
+    g.add(day); g.add(lit); g.add(blob(h * 1.05)); g.userData.lit = v => { lit.visible = !!v; day.visible = !v; }; g.userData.lit(false); shuls.push(g); if (shuls.length > 12) shuls.shift(); return g; }
 
   /* ---------- sky and light: a gold morning that turns to evening as the road nears the market ---------- */
   const DAY = { top: new THREE.Color(0x3d7fd0), hor: new THREE.Color(0xcfe8fb), glow: new THREE.Color(0xfff0c8), fog: new THREE.Color(0xd8ecfa), sun: new THREE.Color(0xfff0d0), hemi: new THREE.Color(0xdbeaff) };
@@ -119,7 +123,7 @@ export async function createSky(canvas) {
   /* ---------- the shared models ---------- */
   const gl = new GLTFLoader(), MODELS = {};
   const load = u => new Promise(res => gl.load('/models/' + u + '.glb', g => res(g.scene), undefined, () => res(null)));
-  await Promise.all(['game-shul-2'].map(async n => { MODELS[n] = await load(n); }));
+  await Promise.all([].map(async n => { MODELS[n] = await load(n); }));
   /* a model at height h (its own proportions kept) */
   function model(n, h, shadow) { const src = MODELS[n]; if (!src) return new THREE.Group(); const o = src.clone(true);
     const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()); o.scale.setScalar(h / Math.max(0.01, sz.y));
@@ -163,7 +167,7 @@ export async function createSky(canvas) {
   function landmark(isl, kind, r) {
     const sh = -(isl.userData.len || 9) * 0.2, add = (o, x, z, ry) => { o.position.set(x + sh, 0, z); o.rotation.y = ry || 0; isl.add(o); grow(o); return o; };
     if (kind === 'house') { add(housePanel(2.9), 0.6, -1.0); add(pine(3.6), -1.9, -1.3); }
-    else if (kind === 'shul') { add(model('game-shul-2', 3.0), 0.4, -1.2, -0.3); add(pine(3.4), -2.1, -1.3); }   /* SKY-GDIR-2 (RULES 17): the code-built mill and well are gone; library model and painted cut-outs only */
+    else if (kind === 'shul') { add(shulPanel(3.0), 0.4, -1.2); add(pine(3.4), -2.1, -1.3); }   /* SKY-GDIR-2 (RULES 17): the code-built mill and well are gone; library model and painted cut-outs only */
     else if (kind === 'rocks') { add(rockPanel(1.3, 1), -0.9, -0.9); add(rockPanel(0.9, 0), 0.7, -0.6); add(pine(3.8), 1.7, -1.5); add(pine(3.0), -2.1, -1.4); }
     else if (kind === 'grove') { add(pine(3.4), -1.6, -1.3); add(pine(4.4), 0.2, -1.7); add(pine(3.0), 1.9, -1.2); add(rockPanel(1.1, 0), -0.6, -0.5); add(rockPanel(0.8, 2), 1.1, -0.4); }   /* the code-drawn stone gate looked out of place (HoS 2026-12-17): a grove of painted pines and rocks */
     else if (kind === 'lamps') { add(lampPanel(1.9, false), -1.2, -0.8); add(lampPanel(1.9, false), 1.2, -0.8); add(pine(3.8), 0, -1.6); }
@@ -243,7 +247,7 @@ export async function createSky(canvas) {
   function market(isl) {
     const len = isl.userData.len;
     const h1 = housePanel(3.1, 0); h1.position.set(-3.2, 0, -1.3); isl.add(h1);
-    const h2 = housePanel(2.6, 2); h2.position.set(3.6, 0, -1.4); isl.add(h2);
+    const h2 = shulPanel(3.0); h2.position.set(3.6, 0, -1.4); isl.add(h2);   /* the market's shul: its windows light in the finale */
     [[-0.6, GOLD], [1.6, BLUE]].forEach(([x, c]) => { const aw = mesh(new THREE.BoxGeometry(1.7, 0.08, 0.9), plankMat(c)); aw.position.set(x, 1.45, -0.6); aw.rotation.x = 0.25; isl.add(aw);
       [-0.75, 0.75].forEach(dx => { const p = mesh(new THREE.BoxGeometry(0.08, 1.45, 0.08), planks); p.position.set(x + dx, 0.72, -0.25); isl.add(p); });
       const tb = mesh(new THREE.BoxGeometry(1.5, 0.12, 0.6), planks); tb.position.set(x, 0.78, -0.5); isl.add(tb); });
@@ -625,6 +629,7 @@ export async function createSky(canvas) {
     upgrades(u) { railsOn = !!u.rails; lampsOn = !!u.lamps; countSpeed = u.fast ? 1.7 : 1; eagle.visible = !!u.eagle; goldBeams = !!u.gold; },
     /* the finale: the market's lamps light, one for each crystal; the villagers cross his road; a rainbow over the Great Gap */
     finale(nLamps) {
+      shuls.forEach(g => g.userData.lit(true));   /* the shul's windows glow gold for the finale */
       lamps.forEach((l, i) => setTimeout(() => { l.visible = i < Math.max(1, nLamps); if (l.userData.post) l.userData.post.userData.lit(l.visible); if (l.visible) SND.chime(); }, 300 + i * 260));
       rainbow.position.set(far ? far.position.x - 8 : boyX, -6, -14); rainbow.material.opacity = 0.01;
       [0, 1, 2, 3].forEach(i => { const o = villagerFig(i); o.rotation.y = Math.PI / 2; o.position.set(boyX - 14 - i * 2.2, 0, 0.2 - (i % 2) * 0.9); scene.add(o); walkers.push({ o, x0: o.position.x, k: -i * 0.25, v: 1.2, end: 3 + i * 1.3 }); });
