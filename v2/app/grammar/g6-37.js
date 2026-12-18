@@ -82,7 +82,7 @@ GRU({
   ],
   L3: [
     P(RIGHTW, '', ['Maariv is at 6:15.', 'Maariv is at 6;15.', 'Maariv is at 6,15.'], 0, 'Time: a colon between the hour and the minutes.'),
-    P(NAME, S('A letter to a store: <b>Dear Mr. Stein</b>'), OO, 1, 'A letter to a store: a colon. <b>Dear Mr. Stein:</b>'),
+    P('Which mark goes after the name?', S('A letter to a store: <b>Dear Mr. Stein</b>'), OO, 1, 'A letter to a store: a colon. <b>Dear Mr. Stein:</b>'),
     P(NAME, S('A letter to Zeidy: <b>Dear Zeidy</b>'), ['a comma', 'a colon', 'a semicolon'], 0, 'A letter to Zeidy: a comma. <b>Dear Zeidy,</b>'),
     P(OR, S('We need two things ___ soap and towels.'), OO, 1, 'A whole sentence, then a list: a colon.'),
     P(OR, S('Dov read a book ___ Ezra played chess.'), OO, 0, 'Two whole sentences, no and: a semicolon.'),
@@ -91,7 +91,7 @@ GRU({
   big: { label: 'Fix the thank-you letter', pic: '/pics/lang-mech-writing-back.webp', alt: 'At night in a shul library a boy with a fountain pen rests his chin on his hand and thinks',
     lines: ['<b>The letter to Mr. Stein is missing five marks:</b>', 'Dear Mr. Stein / The coats came on Sunday they kept the boys warm. We gave out three things coats, hats, and scarves. The sale opened at 9 30. Many boys came the coats were gone by noon.'],
     steps: [
-      P(NAME, '', OO, 1, 'A letter to a store: <b>Dear Mr. Stein:</b>', { from: 'Dear Mr. Stein', to: 'Dear Mr. Stein:' }),
+      P('What goes after Dear Mr. Stein?', '', OO, 1, 'A letter to a store: <b>Dear Mr. Stein:</b>', { from: 'Dear Mr. Stein', to: 'Dear Mr. Stein:' }),
       P(SEMIW, '', ['after Sunday', 'after came', 'after kept'], 0, 'Two whole sentences: <b>The coats came on Sunday;</b>', { from: 'The coats came on Sunday they kept the boys warm.', to: 'The coats came on Sunday; they kept the boys warm.' }),
       P(RIGHTW, '', ['We gave out three things: coats, hats, and scarves.', 'We gave out: three things coats, hats, and scarves.', 'We gave out three things; coats, hats, and scarves.'], 0, 'A whole sentence, then the list: <b>three things:</b>', { from: 'We gave out three things coats, hats, and scarves.', to: 'We gave out three things: coats, hats, and scarves.' }),
       P('What goes between 9 and 30?', '', ['a colon', 'a semicolon', 'a comma'], 0, 'Time: <b>9:30</b>.', { from: 'The sale opened at 9 30.', to: 'The sale opened at 9:30.' }),
@@ -114,7 +114,7 @@ GRU({
     W('Who is right?', '<b>Ezra read a book Dov played chess.</b> What does it need?', ['Yehuda', 'A colon after book.'], ['Avrumi', 'A semicolon after book.'], 1, 'Two whole sentences, no and: <b>Ezra read a book; Dov played chess.</b>', { c: ['Binyamin', 'A semicolon after Ezra.'] }),
     P(WRONG, '', ['We bought: rolls and fish.', 'We bought two things: rolls and fish.', 'We bought rolls and fish.'], 0, 'No colon right after <b>bought</b>.'),
     T('The snow stopped we went sledding.', ['stopped'], SEMI, 'Two whole sentences: <b>The snow stopped;</b> we went sledding.'),
-    P(NAME, S('A letter to a store: <b>Dear Mr. Katz</b>'), OO, 1, 'A letter to a store: a colon. <b>Dear Mr. Katz:</b>'),
+    P('Which mark ends the greeting?', S('A letter to a store: <b>Dear Mr. Katz</b>'), OO, 1, 'A letter to a store: a colon. <b>Dear Mr. Katz:</b>'),
     B('The wind blew, and the door slammed.', 'Say it with and. Build it.', 'With and: a comma before <b>and</b>.', [], { show: S('The wind blew; the door slammed.') }),
     P('Which one needs a semicolon?', '', ['Dov sang Ezra clapped.', 'Dov sang and clapped.', 'Dov and Ezra sang.'], 0, 'Two whole sentences: <b>Dov sang; Ezra clapped.</b>'),
     P(OR, S('Pack three things ___ a coat, a hat, and boots.'), OO, 1, 'A whole sentence, then a list: a colon.'),
