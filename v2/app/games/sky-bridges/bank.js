@@ -346,9 +346,9 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     [[3, 4], [2, 5], [5, 1], [4, 2], [6, 3], [7, 0]].forEach(function (x) { var m = x[0], b = x[1], ys = [b, b + m, b + 2 * m, b + 3 * m];
       o.push([m, 0, 'x: 0, 1, 2, 3. y: ' + ys.join(', ') + '. The slope is {in}', 'x is 0, 1, 2, 3. y is ' + ys.join(', ') + '. What is the slope?', 'Each step: ' + ys[1] + ' ' + M + ' ' + ys[0] + ' = ' + m + '. That is the slope.', b]); });
     [[2, 3, 5, 10], [1, 4, 3, 6], [3, 2, 6, 20], [4, 5, 2, 9], [2, 2, 7, 15], [5, 3, 4, 12]].forEach(function (x) { var t1 = x[0], dt = x[1], r = x[2], v1 = x[3], v2 = v1 + r * dt;
-      o.push([r, 0, 'At ' + t1 + ' min the tank holds ' + v1 + ' L. At ' + (t1 + dt) + ' min: ' + v2 + ' L. Liters a minute: {in}', 'At ' + t1 + ' minutes the tank holds ' + v1 + ' liters. At ' + (t1 + dt) + ' minutes it holds ' + v2 + '. How many liters each minute?', '(' + v2 + ' ' + M + ' ' + v1 + ') \u00f7 (' + (t1 + dt) + ' ' + M + ' ' + t1 + ') = ' + r * dt + ' \u00f7 ' + dt + ' = ' + r + ' liters a minute.', r * dt]); });
+      o.push([r, 0, 'A tank: ' + v1 + ' L at ' + t1 + ' min, ' + v2 + ' L at ' + (t1 + dt) + ' min. Liters a minute: {in}', 'At ' + t1 + ' minutes the tank holds ' + v1 + ' liters. At ' + (t1 + dt) + ' minutes it holds ' + v2 + '. How many liters each minute?', '(' + v2 + ' ' + M + ' ' + v1 + ') \u00f7 (' + (t1 + dt) + ' ' + M + ' ' + t1 + ') = ' + r * dt + ' \u00f7 ' + dt + ' = ' + r + ' liters a minute.', r * dt]); });
     [[600, 200], [150, 50], [400, 100], [90, 30], [500, 100], [240, 40]].forEach(function (x) { var up = x[0], ac = x[1], r = up / ac;
-      o.push([r, 0, 'A path climbs ' + up + ' m over ' + ac + ' m across. The slope is {in}', 'A mountain path goes up ' + up + ' meters over ' + ac + ' meters across. What is the slope?', 'Up \u00f7 across: ' + up + ' \u00f7 ' + ac + ' = ' + r + '.', up - ac]); });
+      o.push([r, 0, 'A path: up ' + up + ' m, across ' + ac + ' m. The slope is {in}', 'A mountain path goes up ' + up + ' meters over ' + ac + ' meters across. What is the slope?', 'Up \u00f7 across: ' + up + ' \u00f7 ' + ac + ' = ' + r + '.', up - ac]); });
     return o; };
   EX7.LN = function () { var o = [];
     [[3, 5], [2, 7], [4, 1], [5, 8], [6, 2], [7, 4]].forEach(function (x) { var m = x[0], b = x[1];
@@ -395,7 +395,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     { id: 'LN', ch: 'c10', op: 'ex', skill: 'MATH.FUNC.L09.02', name: 'y = mx + b', items: EX7.LN },
     { id: 'MS', ch: 'c10', op: 'ex', skill: 'MATH.ALG.L09.03', name: 'Multi-step equations', items: EX7.MS },
     { id: 'SY', ch: 'c10', op: 'ex', skill: 'MATH.ALG.L09.04', name: 'Two lines meet', items: EX7.SY },
-    { id: 'XP', ch: 'c10', op: 'ex', skill: 'MATH.ALG.L09.02', name: 'Powers and big numbers', items: EX7.XP });
+    { id: 'XP', ch: 'c10', op: 'ex', skill: 'MATH.ALG.L09.02', name: 'Powers and 10\u207f', items: EX7.XP });
   sky.chapters.push({ id: 'c10', name: 'The Star Bridge' });
   var ans3 = sky.answer, duel3 = sky.duel;
   sky.answer = function (lv, d) { return EX7[lv] ? (d && isFinite(d[0]) ? Number(d[0]) : null) : ans3(lv, d); };
