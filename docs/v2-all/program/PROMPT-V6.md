@@ -1,4 +1,4 @@
-# 2.0 BUILDER PROMPT, VERSION 6 (HoS 2026-12-17; sections 1-2 updated 2026-12-18 02:15 UTC; the newest: it wins over every older prompt)
+# 2.0 BUILDER PROMPT, VERSION 6 (HoS 2026-12-17; sections 1-2 updated 2026-12-18 04:10 UTC: games come third; the newest: it wins over every older prompt)
 
 **What the HoS asked, in his words:** "I want work done right the first time." And on 2026-12-16: "I can't be fixing mistakes ... the things that matter most should not be neglected ... Don't make it so tight also that the work can't flow quickly."
 
@@ -32,7 +32,7 @@ You are one of several builders working at the same time. Nobody answers questio
   - conflict markers committed after a merge that stopped.
   
   Read them once; section 4 checks for each.
-- **Games:** none is done yet (done means 4 on all 10). Midbar Dash is closest. The Switch Yard's re-score 3 (02:25) has four 3s. The shared game kit (GSHARED) is built and passed review.
+- **Games:** none is done yet (done means 4 on all 10). **179 built lessons end on "Coming soon"** because their game has no level for that skill yet (section 2, step 3). Midbar Dash is closest. The Switch Yard's re-score 3 (02:25) has four 3s. The shared game kit (GSHARED) is built and passed review.
 - **The preview board** (https://tashbar-learning-v2--board-att1d7su.web.app, review page `/all/`, the program `/program/`) updates only when GitHub runs its schedule, which can be hours apart. After a batch passes review, refresh it by hand (it changes only the preview, never the live site):
   ```
   gh api -X POST repos/tashbar-baltimore/tashbar-app/actions/workflows/v2-board.yml/dispatches -f ref=main
@@ -64,10 +64,20 @@ Never redo what is done; never re-decide what was decided. If two of you land on
    - **1L (Level 2 spelling) and 1L0 (Word Study Level 1):** rotate who is right in "Who's right?" (MISTAKES 85).
      - Keep each picture and every name in *why* and *pay* with its own person.
      - `node docs/v2-all/program/whocheck.js` must show 0 windows and no NEVER RIGHT for your level.
-3. **Grammar Level 5: 3L3 and 3L4.** 3L4 first finishes Level 6 (5 left), then takes the second half of Level 5. Write the split in 3L's HANDOFF.
+3. **GAMES: get them done, then weave each one into the day (HoS 2026-12-18).** His words: "to work on the games, to get games done, and then after that to link the games to the actual each lesson plan. So when we launch it and we give someone ... a 3rd grade level ... each lesson is threaded together with that game ... the games just naturally will ... be part of that day's work." Every game seat works in this order:
+   1. **A level for every lesson that waits.** 179 built lessons end on "Coming soon" because their game has no level at that skill (`v2/app/stage/COMING-SOON.md`, remade by `node v2/app/stage/coming-soon.js`): **3G Switch Yard 103, 2G Builders' Yard 41, 3G2 Case Files 24, 2G2 Sky Bridges 10, 1G Snowline 1, the Word Tower 9.** Add the levels in skill order (lowest level first). Each one practises exactly that lesson's skill with that lesson's words or numbers, hands back to the lesson (`half-done`), and is added to `HALF.map`. Re-run `coming-soon.js`; the count may only go down. Two-right test on every question, as in lessons.
+   2. **Great (RULES 16).** Take every ingredient still at 3 to 4, lowest first, on your own row of `GREAT-GAMES.md`, with the shared kit in `v2/app/stage/` (GSHARED); never your own copy. Pictures follow RULES 17 (library, Pixabay, Canva for backgrounds and scenes, an order for the cast). The Builders' Yard uses her 12 engineering stations; the Case Files her detective stories. **GDIR** re-scores each game the day it asks; a game is "done" at 4 on all 10.
+   3. **GAME6 (new): The Word Tower**, the reading and key-words game: the 9 reading lessons wait on it, and every new reading lesson will. Build it on the shared kit, one level per reading lesson, then to 4 on all 10.
+   4. **BLEND: the game is part of the day, not a prize after it.** A boy placed at a level in a subject gets one day's work: the lesson, then its game at the same skill, and the day is done only when both are done. Build that:
+      - the day's path shows two steps, "Learn" and "Play", and the gold Start always opens the next one;
+      - the game opens straight at that lesson's level (never the game's map), ends after a fixed round (5-8 minutes), and hands back to "Day done";
+      - a missed check sends him to the lesson's second set, never to the game; the game still counts only right answers the server pays for;
+      - "Coming soon" keeps its place for a lesson whose game level is not built yet, and is gone when its level arrives;
+      - play it as a made-up Level 3 boy in Math, Grammar and Word Study for three days in a row, at 1366 and 390: write what he sees each day.
+4. **Grammar Level 5: 3L3 and 3L4.** 3L4 first finishes Level 6 (5 left), then takes the second half of Level 5. Write the split in 3L's HANDOFF.
    - **3L and 3L2:** finish Level 3 (17 left).
    - Her Grades 3-4 order and her growing homophone review are in `canva.md` section 6.
-4. **Reading: RD and RD2 (new).**
+5. **Reading: RD and RD2 (new).**
    - **RD** takes Levels 1-5:
      - finish Levels 3 and 4;
      - then Levels 1-2 from *Stories for You and Me* and her decodable readers (RULES 11: he reads only what he has been taught);
@@ -79,20 +89,13 @@ Never redo what is done; never re-decide what was decided. If two of you land on
      - one word-study strand per story;
      - the message at the end.
    - Questions are taps, not writing. Build with the lesson stage. RD's HANDOFF is `docs/v2-all/pieces/reading-HANDOFF.md`. RD2 starts its own HANDOFF beside it.
-5. **Math:**
+6. **Math:**
    - **2L:** finish Level 6 batch 3, then the 2 left in Level 5. Fix REV4's 3 notes on MATH-L5-A in the same pass.
    - **2L2:** Level 7 (3 left), then Level 8 (12), from her whole Pre-Algebra book.
    - **2L0:** the 1 skill each in Levels 1 and 2.
    - All math is traditional (RULES 18): standard methods, facts memorized, no area model.
-6. **Games:** 2G Builders' Yard, 2G2 Sky Bridges, 3G Switch Yard, 3G2 Case Files, 1G Snowline, GAME5 Midbar Dash.
-   - Take every 3 to a 4, starting with the lowest ingredient on your own row of `GREAT-GAMES.md`. Use the shared kit in `v2/app/stage/` (GSHARED); never build your own copy.
-   - The Builders' Yard uses her 12 engineering stations. The Case Files uses her detective stories.
-   - Pictures follow RULES 17: our library, then Pixabay, then Canva for backgrounds and scenes, then an order for the cast.
-   - Score yourself after each step, and never wait.
-7. **GDIR:** re-score each game the day it asks. A game is "done" at 4 on all 10.
-8. **1L: spelling.** After step 2, do her Rabbit Rule and syllables (`canva.md` section 5), then fill Word Study Level 3.
-9. **ART, BLEND, FIX4, GSHARED:** go on from their HANDOFF.
-   - BLEND opens the game at the same skill after every newly passed lesson.
+7. **1L: spelling.** After step 2, do her Rabbit Rule and syllables (`canva.md` section 5), then fill Word Study Level 3.
+8. **ART, FIX4, GSHARED:** go on from their HANDOFF.
    - ART puts in every picture the day it arrives (Art Inbox, issue #1489).
 
 ## 3. Start (once, 10 minutes)
