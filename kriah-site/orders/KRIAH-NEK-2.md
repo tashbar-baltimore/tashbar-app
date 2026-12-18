@@ -1,5 +1,5 @@
 Picture order KRIAH-NEK-2: Kriyah Kingdom, the Kometz memory picture on an Alef (1 picture)
-Status: WRITTEN 2026-12-18 03:40 UTC by seat PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy), NOT SENT: this session's mailbox has
+Status: WRITTEN 2026-12-18 02:40 UTC by seat PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy), NOT SENT: this session's mailbox has
 no thread with the HoS image account and the address is never written here. FOR ROOMS-ART (or any session with the address): send it
 as a reply in the KRIAH-NEK-1 thread (1a27ba18b7bd40ef), attach art/originals/abp-nek-kometz.jpg for the look, then write "Sent" here.
 Nothing waits on it: lesson 1 already shows a stand-in (abp-nek-kometz-alef, the same picture with its Mem changed to an Alef by

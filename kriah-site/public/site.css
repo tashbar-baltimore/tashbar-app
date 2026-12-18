@@ -850,3 +850,5 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkscroll.aloud::after{content:"Grown-up: read it to him";position:absolute;left:18px;top:-40px;white-space:nowrap;background:#1b2a4a;color:#fff;font:700 14px/1 Nunito,system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 4px 10px #0006}
 .kksaid{animation:kksaid 1.6s ease-in-out 2}
 @keyframes kksaid{50%{text-shadow:0 0 18px #ffd34d,0 0 36px #ffd34daa;filter:drop-shadow(0 0 10px #ffd34d)}}
+/* every word on a card at least WCAG AA on the cream (was 2.2-3.7 : 1): "says", "or", the + and the arrow */
+.qname i,.qvs{color:#6b5530}.qbeats i{color:#7d6538}.qpeg .qplus{color:#86600a}
