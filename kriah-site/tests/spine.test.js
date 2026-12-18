@@ -77,5 +77,10 @@ const U = {}; [[1,1],[1,1],[1,1]].forEach(([d,r]) => Y.recordItem(U, 'בָּ', !
 const W = {}; [[1,1],[2,0],[3,1],[4,0]].forEach(([d,r]) => Y.recordItem(W, 'בּ', !!r, {day:d, kind:'name'})); ok(Y.state(W,'L:בּ')==='slipping', '2 of the last 4 wrong is not slipping');
 
 if(process.env.SPINE_DEBUG){ console.log(Bm.repairs, Bm.miss, Bm.back, Bm.log.filter(x=>x.endsWith("-")).join(" ")); console.log(Bf.repairs, Bf.miss, Bf.back, Bf.log.filter(x=>x.endsWith("-")).join(" ")); }
+// pointing to a letter ('k') and reading it never share an entry (SPINE 2026-12-18): 3 right points, 3 right reads on day 1, 1 read on day 2 = SOLID
+{ const S = {}; for(let k=0;k<3;k++) Y.recordItem(S, 'בּ', true, {day:1, kind:'pick', answer:'בּ'}); for(let k=0;k<3;k++) Y.recordItem(S, 'בָּ', true, {day:1, kind:'beat'});
+  Y.recordItem(S, 'בָּ', true, {day:2, kind:'beat'}); ok(Y.state(S, 'L:בּ')==='solid', 'reads after 3 points: '+JSON.stringify(Y.hist(S, 'L:בּ'))+' is '+Y.state(S, 'L:בּ'));
+  const T = {}; for(let k=0;k<3;k++) Y.recordItem(T, 'בָּ', true, {day:1, kind:'beat'}); for(let k=0;k<3;k++) Y.recordItem(T, 'בּ', true, {day:1, kind:'pick', answer:'בּ'});
+  ok(Y.hist(T, 'L:בּ').filter(x=>x[3]!=='k').reduce((n,x)=>n+(x[4]||1),0)===3, 'points after 3 reads must not count as reading: '+JSON.stringify(Y.hist(T, 'L:בּ'))); }
 console.log(fails ? `${fails} FAIL` : 'spine: all passed', `(never-errs ${A.log.length} days; mixer ${Bm.log.length} days, ${Bm.repairs.length} repairs; forgets-Kometz ${Bf.log.length} days, ${Bf.repairs.length} repairs)`);
 process.exit(fails ? 1 : 0);

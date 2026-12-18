@@ -48,7 +48,7 @@ function soundWord(w, katan){
   // beats: each unit with a vowel starts a beat; a unit with none closes the beat before it
   const beats=[]; let pre='';
   U.forEach((u,k)=>{
-    if(u.na){ pre += u.c+"'"; return; }
+    if(u.na){ if(u.dbl && beats.length) beats[beats.length-1].coda += u.c; pre += u.c+"'"; return; }   // a doubled letter with a said Sheva closes the beat before too: דִּבְּרוּ dib-b'roo (SPINE 2026-12-18)
     if(u.v){ if(u.dbl && beats.length) beats[beats.length-1].coda += u.c; beats.push({on:pre+u.c, v:u.v, yud:u.yud, ai:u.ai, coda:'', end:u.end||''}); pre=''; if(u.end) beats[beats.length-1].coda += u.end; return; }
     if(beats.length) beats[beats.length-1].coda += u.c; else pre += u.c;
   });

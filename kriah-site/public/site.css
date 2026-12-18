@@ -921,3 +921,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkri.kkshut .kkrimg{filter:saturate(.45) brightness(.82) drop-shadow(0 10px 12px #0009)}
 /* FEEDBACK HOS-1218-13: a card that comes down in front of the stand: the stand's lip steps back so it never cuts across the card */
 .kkfront.inroom .qlip,.kkfront.inroom .kkroomlip{transition:opacity .4s}.kkfront.inroom.lowcard .qlip,.kkfront.inroom.lowcard .kkroomlip{opacity:0}
+/* a miss in a game (HoS 2026-12-18): it greys where it stands, under a second; the choices rest; never a show */
+.kkmiss{color:#8a93a3!important;opacity:.55;transition:opacity .15s,color .15s}
+.btiles.resting,.pchoices.resting{pointer-events:none;opacity:.6;transition:opacity .15s}
+
