@@ -10,7 +10,7 @@ let bad=0; const ok=(c,m)=>{ if(!c||process.env.VERBOSE) console.log((c?'ok   ':
 const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/sounds'),out=process.env.OUT||require('os').tmpdir();
 const C=require('../public/course.js'), N=C.SEQ.length, FROM=+(process.env.FROM||0), TO=Math.min(N-1, process.env.TO!=null?+process.env.TO:N-1);
 const SIZES=(process.env.SIZES||'1366,390').split(',').map(Number), SPEED=+(process.env.SPEED||3);   // the page's own timers run SPEED times faster
-const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.mp3')?'audio/mpeg':f.endsWith('.webp')?'image/webp':'text/html'});fs.createReadStream(f).pipe(r);});
+const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):u.startsWith('/lib/')?path.join(__dirname,'../../web/vendor/three',path.basename(u)):path.join(root,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.mp3')?'audio/mpeg':f.endsWith('.webp')?'image/webp':'text/html'});fs.createReadStream(f).pipe(r);});
 const said=new Map();   // every line the guide says, with the lessons where it is said (for the look)
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
 for(const W of SIZES){ const vp=W>1000?{width:1366,height:768}:{width:390,height:844};
@@ -24,6 +24,7 @@ for(const W of SIZES){ const vp=W>1000?{width:1366,height:768}:{width:390,height
   const banner=await p.textContent('.qbanner'); ok(banner.includes(s.t), tag+': the lesson opens with its name ('+banner.trim()+')');
   const seen={}, probs=new Set(); let slipped=false, reads=0, stuck=0, n=0, done=false;
   const shot=async k=>{ if(seen[k]) return; seen[k]=1; await p.screenshot({path:`${out}/L${String(i).padStart(2,'0')}-${W}-${k}.png`}); };
+  await p.waitForTimeout(400); await shot('open');   // the room's opening line (VOICE: a silent one asks the grown-up to read it)
   for(;n<400;n++){
    const st=await p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out):not(.won):not(.slip)'), r=q&&q.getBoundingClientRect(), vis=e=>{ const r=e.getBoundingClientRect(), cs=getComputedStyle(e); return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>0.05; };
     const golds=[...document.querySelectorAll('.qgo.in:not(.gone), button.gold')].filter(vis).length, ad=document.querySelector('.qadult:not([hidden])');

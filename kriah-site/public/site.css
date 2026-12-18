@@ -828,3 +828,27 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkplaque.kkshake{animation:bshake .35s}
 @media (prefers-reduced-motion:reduce){.kkplaque.kkshake{animation:none}}
 .palshelf{display:flex;width:auto;max-width:640px;margin:0 auto 14px;cursor:pointer;font:inherit;color:inherit}.palshelf .shelfw{max-width:96px;min-height:64px}
+/* LESSON-POLISH (PROMPT seat 2): the Hebrew he reads is the darkest thing on the card, never pale. I do: the parts are the same dark ink
+   as the whole word, and the join is a quick swap (0.2 s) when the parts meet, so no moment shows the Hebrew half-faded. */
+.qpart{color:#1b1206;font-weight:500}
+.qcard.model .qwhole{transition:opacity .2s .65s}
+.qcard.model.joined .qpart{transition:transform .8s cubic-bezier(.5,0,.3,1),gap .8s,opacity .2s .65s}
+/* the grown-up's line: at least 16 px, bright, firm; the words to say in bold gold; it wraps, never cut off */
+.qwhat,.kkfront.inroom .qwhat{font:700 17px/1.4 Nunito,sans-serif;color:#fff;overflow-wrap:anywhere}
+.qwhat b{color:#ffd54a;font-weight:900}
+.kkfront.inroom .qadult{background:linear-gradient(#1a0f06ee,#0e0804fa)}
+@media (max-width:760px){.qwhat,.kkfront.inroom .qwhat{font-size:16px;line-height:1.35}}
+/* the progress diamonds and the chest's count: big enough to read at arm's length, clear on a bright room */
+.qpath{gap:14px}.qpath i{width:22px;height:22px;background:#0006;border:2.5px solid #fff;box-shadow:0 1px 4px #0008}
+.qpath i.done{background:#ffd34d;border-color:#fff3c0}
+.kkfront.inroom .qchest .kkplate{font-size:21px;padding:2px 14px;min-width:46px}
+@media (max-width:760px){.qpath{gap:8px}.qpath i{width:19px;height:19px}
+ /* the lesson's name on the first screen sits on a dark plate under his row of lights, never ghosting through them */
+ .kkfront.inroom .qbanner{top:282px;padding:8px 16px;border-radius:16px;background:#120a04cc;width:auto;max-width:92vw}}
+
+/* VOICE: a line that waits for its recording: the Hebrew he looks at glows; the grown-up is asked to read the scroll to him */
+.kkscroll.aloud::after{content:"Grown-up: read it to him";position:absolute;left:18px;top:-40px;white-space:nowrap;background:#1b2a4a;color:#fff;font:700 14px/1 Nunito,system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 4px 10px #0006}
+.kksaid{animation:kksaid 1.6s ease-in-out 2}
+@keyframes kksaid{50%{text-shadow:0 0 18px #ffd34d,0 0 36px #ffd34daa;filter:drop-shadow(0 0 10px #ffd34d)}}
+/* every word on a card at least WCAG AA on the cream (was 2.2-3.7 : 1): "says", "or", the + and the arrow */
+.qname i,.qvs{color:#6b5530}.qbeats i{color:#7d6538}.qpeg .qplus{color:#86600a}

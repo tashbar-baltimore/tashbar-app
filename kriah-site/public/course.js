@@ -327,7 +327,7 @@ function lesson(i, S, day){
     out.ido=[]; out.wedo=[]; out.youdo=uniq(unitWords.slice(0,6).concat(pool.slice(0,8-Math.min(6,unitWords.length)), older.slice(0,2))).slice(0,10);
     out.words=unitWords.slice(0,4); out.check=uniq(unitWords.slice(6,9).concat(pool.slice(8,12))).slice(0,6); if(s.u===8){ out.youdo=PHRASES.concat(MORE); out.check=shuffle(PHRASES.concat(MORE),R).slice(0,4); } const FXc = fixed(s.id); if(FXc) useFixed(out, FXc, s, C, R); return out; }
   const FX = fixed(s.id);
-  out.kind='lesson'; out.meet = s.n.map(t=>meet(t, K0)); const t = s.n[s.n.length-1];
+  out.kind='lesson'; out.meet = s.n.filter(t=>!NEK[t]).concat(s.n.filter(t=>NEK[t])).map(t=>meet(t, K0));   // LESSON-POLISH: letters first, then the nekudah that sits under them (lesson ids keep s.n's order)
   const real = WORDS.filter(w=>can(w.show,K)), realNew = shuffle(real.filter(w=>s.n.some(x=>uses(w,x))), R), pool = [];
   const newPool = pool.filter(it=>s.n.some(x=>uses(it,x))), oldPool = pool.filter(it=>!s.n.some(x=>uses(it,x)));
   const easy = newPool.filter(x=>x.kind==='beat'), hard = newPool.filter(x=>x.kind!=='beat');

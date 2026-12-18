@@ -55,27 +55,24 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - Next: check the first kick run started kriyah-prelive and its log says "Saves to the test database kriyah-test"; sign up on the link.
 - Then: STRUCTURE may start.
 
-### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
-- Done: system.js placement: a miss is asked again later (after 2 cards, or at the section's end) with another item of the same
-  skill (`againItem`, from the checked pools); a hole = 2 misses; after 2 holes nothing past the second is asked; a section stops at
-  3 misses not cleared by a right re-ask. Start = first hole, unless it is a lone hole (4+ items of later lessons read, 80% right):
-  then `placeApply(S, start, day, fix)` sets a repair of it for day one and he starts at the next hole. `placeLine()`: one sentence
-  for the grown-up; placeEnd also offers "Start earlier" (his land's first lesson) and the first lesson.
-- Proof: sim-system 5b (18 boys: nervous slip, guesser, letters-no-nekudos, Veis hole, earlier start); play-local's twin boy now
-  reads only Alef and Beis. spine, sim (SIM_SWEEP), play-local, play-start, play-fromold, check-pack, check-onedoor pass.
-- Next: a REVIEW eye on the lone-hole rule; play-week (WEEK) should include a placed boy with a fix (FOR WEEK).
+### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
+- system.js: a miss is asked again later with another item of the same skill (`againItem`); a hole = 2 misses; after 2 holes nothing
+  past the second is asked; a section stops at 3 uncleared misses; nothing right in his first 3 cards: it ends at lesson 1. Start =
+  first hole, or past a lone hole (4+ later items, 80% right) with a repair of it on day one (`placeApply(S, start, day, fix)`).
+  `placeLine()` is the grown-up's one sentence; placeEnd offers "Start earlier" and the first lesson. Proof: sim-system 5b (19 boys).
+- Next: a REVIEW eye on the lone-hole rule; FOR WEEK: a placed boy with a fix in play-week.
 
-### LESSON-POLISH (open)
-- Next: "I do" Hebrew full strength (pale grey today); every card kind WCAG AA; letters before the nekudah (lesson 1 opens with Kometz);
-  phone room: card and this lesson's lights both visible; diamonds and chest count readable; grown-up's line 16 px+, key words bold.
-- Then: replay all 67 at both sizes, update LESSONS-LOOK.md.
+### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
+- Done (44e7c1b+): I do dark ink, 0.2 s join; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights in a band above the card
+  (room.js band()), star dots light; diamonds/count bigger; grown-up line 17/16 px; card words AA; play-lessons serves three.js.
+- Next: replay all 67 at both sizes in the 3D rooms, LESSONS-LOOK.md. Waits on: nothing. REVIEW 02:57 (session_01AAtYyp): right; fixed a course.js comment that swallowed `const t` (unused).
 
-### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, 2026-12-18 03:45 UTC)
+### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, DONE 2026-12-18 02:50 UTC)
 - Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
   picture is now `abp-nek-kometz-alef` (Mem changed to Alef, `tools/nek-alef.py`); washed-out letters keep dagesh / Shin-Sin dot.
-- Guard: `tests/picture-hebrew.js` (the Hebrew in every picture, by file name) + check-items: an unlisted picture or a memory
-  picture with untaught Hebrew fails. A NEW PICTURE: look at it, add its row. `tools/site-art.js` exports `used` (ROOMS-ART's file).
-- Waits on: order `orders/KRIAH-NEK-2.md` written, NOT sent (no image-account address here): FOR ROOMS-ART to send. Nothing else left.
+- Guard: `tests/picture-hebrew.js` (Hebrew in every picture, by file name) + check-items. A NEW PICTURE: look at it, add its row.
+- 03:00: the sign-up mic test showed אַ (Pasach) to a boy who knows nothing yet: now "ah!" (app.js, FOR STRUCTURE); look-alike nekudah
+  card guarded (Mem taught first). Waits on: `orders/KRIAH-NEK-2.md` to be SENT (FOR ROOMS-ART). Nothing else left.
 
 ### WEEK (session_01AAtYynoJjwKceXgeYE3qjp, 2026-12-18)
 - Done: `tests/play-week.js` (3 boys x 7 days at 390, clock set per day, saved on the device; story to OUT/week.md); Moshe's week green.
@@ -84,14 +81,16 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
   right read is not kept; solid skills back once a week in the warm-up, 2 places kept). `tests/play-chromebook.js` (4x CPU) first cut.
 - Next: Dovid (Pasach, to the Tower door gate) and Yosef (Beis/Veis, a repair) findings; run play-chromebook (both: OUT=... node).
 
+- REVIEW (session_01RHWB487gdhCwa1dvhX5zEe) FOR WEEK: 870a4a8 read and right, except push() counted all of the day's reads, not the
+  run of right reads its comment names: 2 slips + 3 rights the same day stayed 'slipping'. Fixed to count the run (smallest change).
 ### STRUCTURE (open after CLEANUP)
 - Next: split app.js (128 KB) by screen with no change in behaviour (sign-up and gate, grown-up pages, palace and Treasury);
   announce in LANES first; every test passes before and after; one owner per new file in LANES.
 
 ### SPINE (course.js, system.js, course parts of app.js and quest.js)
 - Done: the one record, placement, daily order, gates, repair, one ladder, the Chumash Hall (67 lessons, 10 lands).
-- Next: help PLACE. Open: ONE-LADDER rows for (a) library shelf by brain.js steps, (b) live chumash steps cword/pasuk, (c) tracing,
-  (d) "Read a page" (check they exist; add if not). A dotted letter with a said Sheva (דִּבְּרוּ) needs the sheva2 line widened first.
+- Next: a dotted letter with a said Sheva (דִּבְּרוּ) needs the sheva2 line widened first. (Checked 2026-12-18 by PLACE's session:
+  ONE-LADDER rows for the library shelf by steps, chumash cword/pasuk, tracing and "Read a page" all exist; PLACE done.)
 - FOR SPINE (WEEK W2, done by WEEK, please read): system.js state() SOLID = run since last slip; push() skips a day's 4th right read;
   warmup() keeps 2 places for solid skills unread 7 days (TUNE.solidBack, solidMax). Spine, sim sweep, play-system pass.
 
@@ -123,12 +122,12 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - Done: wins, welcome back, calm, chest, shield, his shelf in My palace, land-won line.
 - Waits on: secret places (KRIAH-HEART-1, 3 of 10), his own room (a picture), the moon shield (HoS).
 
-### ROOMS-ART (kriah-site/orders/, art/, tools/room-intake.py, rooms.json)
-- Done: Letter Fortress, Fortress Bridge, Golden Gate rooms (ROOMS-1: 18 of 73), 3 secret places.
-- Next: look in the Art Inbox (Drive connector, folder listing by parentId); each room: room-intake, check against its order and the
-  picture rules, catalog rows, set `size`, `phone`, `secret` x in rooms.json by eye (how: history file, "ROOMS-ART" 21:20 and 01:00).
-- Also: ROOMS-2 door leaves and icons (then `"icons": true` in rooms.json). FOR ROOMS-ART: send `orders/KRIAH-NEK-2.md` (PICTURES-TRUE;
-  steps in its Status line). `tools/site-art.js` now also exports the list it copies (`used`) for check-items; behaviour unchanged.
+### ROOMS-ART (kriah-site/orders/, art/, tools/room-intake.py, rooms.json) - session_01AAtYypGuCBzqqzeDtWsFNy since 02:45 UTC 12-18
+- Done: Letter Fortress, Fortress Bridge, Golden Gate rooms + 3 secret places; 02:55 the Listening Garden room (ROOMS-1: 24 of 73),
+  lights set by eye (fit said LOOK BY EYE: composite light-on over WAIT, compare with GLORY; garden: size 9.25, on the dots).
+- FOR ROOMS-STAGE: no screen opens a listening lesson now (they moved to the Warm-up Garden), so the garden room is in but unseen.
+- Next: Art Inbox (Drive `parentId = '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W' and createdTime > '2026-12-18T02:40:00Z'`), room-intake, check, rows.
+- Waits on: the image account (one room an hour); `orders/KRIAH-NEK-2.md` to be SENT by a session with the image-account address.
 
 ### ROOMS-STAGE (quest.js, room.js, site.css lesson parts)
 - Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
