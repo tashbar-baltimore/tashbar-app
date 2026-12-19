@@ -422,7 +422,7 @@ function finish() {
     if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
     win = pass;
     S.filled = Math.min(S.filled, ok);   /* review 15 SMALL 4: the trail count matches 'ok of n gates right' (extra 'one more' gates paid but are not trail) */
-    html = '<h2>' + (pass ? 'Slope marked!' : 'Good run!') + '</h2>' + S.finish(stars) +
+    html = '<h2>' + (pass ? 'Slope marked!' : r.stretch && !r.beatSled ? 'The sled won this time.' : 'Good run!') + '</h2>'   /* review 16 SMALL 5 */ + S.finish(stars) +
       '<p class="sl-res">' + ok + ' of ' + n + ' gates right on the first try' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
       '<p class="sl-res2">' + (pass ? 'You marked this slope. The sleds can follow your line.' : 'Get ' + need + ' of ' + n + ' to mark it. Ski it again!') + '</p>' +
       (r.twist && r.twist.kind === 'crystal' ? '<p class="sl-chal' + (r.twist.got ? ' done' : '') + '">Crystal gates: ' + r.twist.got + ' of 3' + (r.twist.got ? ', a head start on the sled' : '') + '.</p><br>' : '') +
