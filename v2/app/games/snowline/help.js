@@ -185,6 +185,7 @@
   /* review 11: the part his right word has and his pick does not: never 'It has ai' when his pick has ai too */
   /* review 12: ONE line for a read miss, used by the miss card and Remember. Always true: a sound for a sound, or a real word part
      (the rest is a real word: ill + ness, never re + d), or the unit's pile his pick does not have */
+  var NOTPART = ' present presence presents pressure pretzel prequel recent regal rebel reptile reptiles remainder reason really ready reach real union unit uniform unicorn unison universe distance substance pigment news relied interest insect inch under dismiss display import insert respect distract mistaken ';   /* review 17: they only look like a part + a word */
   function readMiss(it, a) { var c = String(it.chosen || '').toLowerCase(), la = String(a).toLowerCase(); if (!c || c === la) return '';
     var VE = /^([a-z]*?)([aeiou])([^aeiouy]{1,2})e$/, va = VE.exec(la), vc = VE.exec(c);
     if (va && vc && !oddW(la) && !oddW(c)) { if (va[1] === vc[1] && va[3] === vc[3] && va[2] !== vc[2]) return 'It has ' + va[2] + '_e, not ' + vc[2] + '_e.';   /* bike / bake */
@@ -193,25 +194,27 @@
     var df = diffOf(la, c); if (df) return 'It has ' + df.r + ' ' + { 'At the start': 'at the start', 'At the end': 'at the end', 'In the middle': 'in the middle' }[df.at] + (df.c ? ', not ' + df.c : '') + '.';   /* review 12: where, so tent/ten is plain */
     for (var i = 0; i < AFFIX.length; i++) { var f = AFFIX[i], pre = /-$/.test(f), x = f.replace(/-/g, ''); if (la.length < x.length + 3 || (pre && la.length < 7)) continue;   /* a prefix only on a long word: never re in refuse or red */
       var on = function (w) { return pre ? w.indexOf(x) === 0 : w.slice(-x.length) === x; }, stem = function (w) { return pre ? w.slice(x.length) : w.slice(0, -x.length); };
-      if (!on(la) || !realWord(stem(la))) continue;
+      if (!on(la) || !realWord(stem(la)) || NOTPART.indexOf(' ' + la + ' ') >= 0) continue;
       if (on(c) && c.length >= x.length + 3 && realWord(stem(c))) return pre ? 'It is ' + x + ' + ' + stem(la) + ', not ' + x + ' + ' + stem(c) + '.' : 'It is ' + stem(la) + ' + ' + x + ', not ' + stem(c) + ' + ' + x + '.';
       if (!on(c)) return 'It has ' + x + (pre ? ' at the start.' : ' at the end.'); }
     var pl = WSL[it.lv] ? unitPile(it.lv, la) : '', T = pl ? toks(pl) : null;
-    var tk = T ? T.filter(function (t) { return t.at !== 'vce' && !(t.at === 'any' && t.p.length < 2) && region(la, t) && !region(c, t); })[0] : null;
+    var tk = T ? T.filter(function (t) { return t.at !== 'vce' && !(t.at === 'any' && t.p.length < 2) && region(la, t) && !region(c, t) && t.p !== la && t.p.length < la.length - 1; })[0] : null;   /* review 17: never 'open has open' */
     if (tk) { var rg = region(la, tk); return 'It has ' + tk.p + (rg[0] === 0 ? ' at the start.' : rg[1] === la.length ? ' at the end.' : ' in the middle.'); }
-    var lc = String(c).toLowerCase(), UP = (unitPile(it.lv, la) || '') + ' ' + (unitPile(it.lv, lc) || '') + ' ' + (RULE[it.lv] || (WSL[it.lv] && WSL[it.lv].rule) || ''), PARTS = ['-ance', '-ence', '-ness', '-ful', '-less', '-ment', '-able', '-ible', '-tion', '-sion', '-ies', '-ing', '-est', '-ous', '-ly', '-ed', '-es', 'inter-', 'under-', 'trans-', 'over-', 'tele-', 'dis-', 'mis-', 'pre-', 'non-', 'sub-', 'com-', 'con-', 'un-', 're-', 'in-', 'im-'];   /* review 16: the unit's part, only when it is really a part */
-    var hasP = function (w, f) { var p = f.replace('-', ''), end = f.charAt(0) === '-', unitP = new RegExp('(^|[^a-z])' + p + '([^a-z]|$)').test(UP); if (w.length - p.length < (end && unitP ? 1 : 3) || (!end && w.length < 7) || (end ? w.slice(-p.length) !== p : w.indexOf(p) !== 0)) return false; var st = end ? w.slice(0, -p.length) : w.slice(p.length);
-      if (unitP) return true;   /* this unit teaches that part */
+    var lc = String(c).toLowerCase(), UP = (unitPile(it.lv, la) || '') + ' ' + (unitPile(it.lv, lc) || '') + ' ' + (RULE[it.lv] || '') + ' ' + ((WSL[it.lv] && WSL[it.lv].rule) || '') + ' ' + ((WSL[it.lv] && WSL[it.lv].sortSay) || ''), PARTS = ['-ance', '-ence', '-ness', '-ful', '-less', '-ment', '-able', '-ible', '-tion', '-sion', '-ies', '-ing', '-est', '-ous', '-ly', '-ed', '-es', 'inter-', 'under-', 'trans-', 'over-', 'tele-', 'dis-', 'mis-', 'pre-', 'non-', 'sub-', 'com-', 'con-', 'un-', 're-', 'in-', 'im-'];   /* review 16: the unit's part, only when it is really a part */
+    var hasP = function (w, f) { var p = f.replace('-', ''), end = f.charAt(0) === '-', unitP = new RegExp('(^|[^a-z])' + p + '([^a-z]|$)', 'i').test(UP) || (!end && /prefix|parts added/i.test(UP));   /* a prefix unit teaches every prefix */ if (NOTPART.indexOf(' ' + w + ' ') >= 0) return false; if (w.length - p.length < (end && unitP ? 1 : 3) || (!end && !unitP && w.length < 7) || (end ? w.slice(-p.length) !== p : w.indexOf(p) !== 0)) return false; var st = end ? w.slice(0, -p.length) : w.slice(p.length);
+      if (unitP) return end || st.length >= 4 || realWord(st);   /* this unit teaches that part */
       return realWord(st) || (end && (realWord(st + 'e') || (p === 'ies' && realWord(st + 'y')) || (/(ed|ing|est)$/.test(p) && /([^aeiou])\1$/.test(st) && realWord(st.slice(0, -1))))); };
+    var yi = /^(.{2,})i(ly|ed|er|est|ness|es)$/.exec(la);   /* review 17: prettily is pretty + ly, y to i */
+    if (yi && realWord(yi[1] + 'y') && !new RegExp('i' + yi[2] + '$').test(lc)) return 'It is ' + yi[1] + 'y + ' + yi[2] + ': y to i.';
     var pa = PARTS.filter(function (f) { return hasP(la, f); })[0], pc = PARTS.filter(function (f) { return hasP(lc, f); })[0];
     if (pa && pc && pa !== pc && (pa.charAt(0) === '-') === (pc.charAt(0) === '-')) return pa.charAt(0) === '-' ? 'It ends with ' + pa.slice(1) + ', not ' + pc.slice(1) + '.' : 'It starts with ' + pa.slice(0, -1) + ', not ' + pc.slice(0, -1) + '.';
     if (pa && pa !== pc && !(pa.charAt(0) === '-' ? lc.slice(1 - pa.length) === pa.slice(1) : lc.indexOf(pa.slice(0, -1)) === 0)) return pa.charAt(0) === '-' ? 'It has ' + pa.slice(1) + ' at the end.' : 'It starts with ' + pa.slice(0, -1) + '.';
     var dw = diffWide(la, c); if (dw) return dw;
     var qa = la.replace(/’/g, "'"), qc = String(c).toLowerCase().replace(/’/g, "'");   /* review 15: a shared start (pre-heats, pre-sent; does-n't, do-n't), or one added ending (lose + r) */
     if (/^[a-z']+$/.test(qa + qc) && qa !== qc) { var kk = 0; while (kk < qa.length && qa.charAt(kk) === qc.charAt(kk)) kk++;
-      if (kk === qc.length && qa.length - kk <= 3) return 'It has ' + qa.slice(kk) + ' at the end.';
+      if (kk === qc.length && qa.length - kk <= 3 && NOTPART.indexOf(' ' + qa + ' ') < 0) return 'It has ' + qa.slice(kk) + ' at the end.';
       var cls = function (w) { var o = []; for (var j = 0; j < w.length; j++) { var ch = w.charAt(j), pv = j && o[j - 1]; o.push(/[aeiou]/.test(ch) || (ch === 'y' && j > 0) || (/[wy]/.test(ch) && pv) || (ch === 'g' && w.charAt(j + 1) === 'h' && pv) || (ch === 'h' && w.charAt(j - 1) === 'g' && j > 1 && o[j - 2]) || (ch === 'u' && w.charAt(j - 1) === 'q') ? 1 : 0); } return o; }, ca = cls(qa), cc = cls(qc);   /* review 16: aw, ew, ow, ay, igh, augh count as one vowel sound; never cut inside them */
-      var keep = ['inter', 'under', 'trans', 'over', 'tele', 'com', 'con', 'dis', 'mis', 'pre', 'non', 'sub', 'un', 're', 'in', 'im'].filter(function (p) { return kk >= p.length && qa.indexOf(p) === 0 && qc.indexOf(p) === 0 && qa.length - p.length >= 3; })[0];   /* com-bat, com-mit: the shared part is the prefix */
+      var keep = ['inter', 'under', 'trans', 'over', 'tele', 'com', 'con', 'dis', 'mis', 'pre', 'non', 'sub', 'un', 're', 'in', 'im'].filter(function (p) { return kk >= p.length && hasP(qa, p + '-') && hasP(qc, p + '-'); })[0];   /* com-bat, com-mit: the shared part is the prefix */
       var fl = keep ? keep.length : 0; if (kk < qa.length && kk < qc.length) while (kk > fl && (ca[kk - 1] === ca[kk] || cc[kk - 1] === cc[kk])) kk--;
       if (kk >= 1 && kk < qa.length && kk < qc.length) { var run = function (w, o) { var j = kk; while (j < w.length && o[j] === o[kk]) j++; return [0, w.slice(kk, j)]; }, xa = run(qa, ca), xc = run(qc, cc); if (xa && xc && !/'/.test(xa[1] + xc[1])) return 'After ' + qa.slice(0, kk) + ', it has ' + xa[1] + ', not ' + xc[1] + '.'; } }
     var on = function (w) { var m = /^(qu|y?[^aeiouy]*)/.exec(w); return m ? m[1] : ''; }, oa = on(la), oc = on(String(c).toLowerCase());   /* review 14: a different start is a true line about his word */
