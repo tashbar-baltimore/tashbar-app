@@ -188,4 +188,9 @@ Seat FIX2 (session_011aBuQpsJpUt6WAiopfswPi) found 230 "sort" gates with only 2 
 - Review 15 (docs/v2-all/reviews/snowline-j4-rev15.md): Story 3, Skill 3, Correctness 3, the rest 4. MUST 1: the start line named first letters, not the unit's part (0 of 32 prefix misses). MUST 2: y called a vowel, 226 "starts with s, not sl" where his pick starts with s too, wrong sounds (toe, shoe, buy, laugh).
 - Fixed: the unit's part first ("It has un at the start", "It has ly at the end"; AFFIX list, stem 3+ letters, his pick lacks it). y at the start is a consonant. When one start begins the other: "After s, it has ee, not l." No "Its sounds" line (the card already shows the sounds: it printed twice). toe/shoe/buy/laugh get no sound line.
 - Node over every read pick: 0 false start/after lines; prefix misses name the prefix. Levels 4-5 only the word: 729 of 3,257 (22%; mostly pairs alike at the start and the end, like beware/bear, and contractions). Test 28 ok. Phone miss card checked (m15).
-- NEXT (exact): review 15 SMALL 4 (end card "19 on the Trail" over "17 of 19"), SMALL 5 (sled half off the left edge on a phone in the stretch); compounds (hand + book) and one added letter (eyes/eye) for MUST 1; then fresh review 16.
+- (superseded by the next entry)
+
+## 2026-12-19T03:57Z: MUST 1 rest (help.js)
+- Shared start of the two words: "After pre, it has h, not s." (preheats/present), "After do, it has es, not n" style; one added ending: "It has r at the end." (loser/lose). The cut never lands inside a letter team (s-ai-d) or a two-letter sound (ch, sh, th, wh, ph, gh, kn, wr, ck).
+- Node over every read pick: 0 false lines, 0 split teams. Levels 4-5 showing only the word: 115 of 3,256 (3.5%; was 1,772 at review 14). Test 28 ok.
+- NEXT (exact): review 15 SMALL 4 (end card "19 on the Trail" over "17 of 19"), SMALL 5 (sled half off the left edge on a phone in the stretch); then fresh review 16.
