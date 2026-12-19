@@ -110,8 +110,11 @@
   function fill(s, a) { return s.replace('_', s.charAt(0) === '_' ? String(a).charAt(0).toUpperCase() + String(a).slice(1) : a); }   /* a gap at the start gets a capital: That’s a great idea! */
   /* J4 review 8 MUST 2a: after a miss on a read item, the letters that differ: 'bees has ee, not ay' */
   function diffOf(a, c) { a = String(a || '').toLowerCase(); c = String(c || '').toLowerCase(); if (!a || !c || a === c || !/^[a-z]+$/.test(a + c)) return null;
-    var p = 0; while (p < a.length && p < c.length && a[p] === c[p]) p++; var q = 0; while (q < a.length - p && q < c.length - p && a[a.length - 1 - q] === c[c.length - 1 - q]) q++;
-    var ra = a.slice(p, a.length - q), rc = c.slice(p, c.length - q); if (!ra || ra.length > 4 || rc.length > 4) return null;
+    /* review 9 MUST 1: whole sounds, never half a team: 'when has wh, not t', 'match has tch' */
+    var sa = sounds(a), sc = sounds(c); if (!sa || !sc || !sa.length || !sc.length || sa.concat(sc).indexOf('(e)') >= 0) return null;   /* a silent e changes the vowel too: no letter line */
+    var p = 0; while (p < sa.length && p < sc.length && sa[p] === sc[p]) p++; var q = 0; while (q < sa.length - p && q < sc.length - p && sa[sa.length - 1 - q] === sc[sc.length - 1 - q]) q++;
+    var A = sa.slice(p, sa.length - q), Cc = sc.slice(p, sc.length - q); if (A.length !== 1 || Cc.length > 1) return null;   /* one sound for one sound: the line is always true */
+    var j = function (x) { return x.join('').replace(/[()]/g, ''); }, ra = j(A), rc = j(Cc); if (!ra) return null;
     return { r: ra, c: rc, at: p === 0 ? 'At the start' : q === 0 ? 'At the end' : 'In the middle' }; }
   function why(it, a) {
     if (it.kind === 'sort' && WSL[it.lv] && /mean/i.test(WSL[it.lv].sortSay || '')) return '';   /* review 8: no letter-by-letter line on a meaning sort */
@@ -191,7 +194,7 @@
     /* J4 review 6 MUST 2: the unit's own rule is the same for every word of the unit, so it teaches and stays ('Look for ai, ay, or the rest.') */
     var ss1 = (WSL[it.lv] && WSL[it.lv].sortSay) || '', blank = hide.length > 1, ur = it.kind === 'sort' && !/mean/i.test(ss1) ? String(rule(it) || '') : null;   /* a sort's pile rule (never a find's example word, never a meaning rule: that is the answer) */
     var bad = function (t) { if (hide.slice(1).some(function (w) { return hit(w, t); })) return true; if (ur && String(t) === ur && gs.some(function (g) { return hit(g, t); })) return false; return hit(key, t) && (it.kind === 'read' || gs.filter(function (g) { return hit(g, t); }).length < 2); };
-    var mean = it.kind === 'sort' && /mean/i.test(ss1), fb = mean ? 'Read the word. Think what it means.' : it.kind === 'sort' ? 'Which gate fits the sound you hear?' : 'Say each word on the gates. Pick the right one.', st = blank ? ['Tap the speaker to hear the word.'] : [];   /* he cannot see a blanked word: hear it first */
+    var mean = it.kind === 'sort' && /mean/i.test(ss1), fb = mean ? 'Think what it means.' : it.kind === 'sort' ? 'Which gate fits the sound you hear?' : 'Say each word on the gates. Pick the right one.', st = blank ? ['Tap the speaker to hear the word.'] : [];   /* he cannot see a blanked word: hear it first */
     h.steps.forEach(function (x) { if (blank) x = String(x).replace(/^Tap (the speaker|\u{1F50A})( to hear it)?\.\s*/u, '') || x; var pic = function (t) { return blank ? String(t).replace(/^Look for /, 'Think: is it ').replace(/Which one did you see\?/, 'Which one do you picture?').replace(/^(Think: is it .*)\.$/, '$1?') : t; };   /* review 7: the letters are hidden: he pictures the word, he cannot look */
       var y = bad(x) ? (/^Say .+ slowly\.$/.test(x) ? (blank ? 'Say it slowly.' : 'Say the word slowly.') : fb) : String(x).replace(/\u{1F50A}/gu, 'the speaker'); y = pic(y); if (st.indexOf(y) < 0) st.push(y); });   /* the help step stays where the rule was; no step twice */
     return { steps: st, example: bad(h.example || '') || hit(D(it)[1], h.example || '') ? '' : h.example }; }   /* review 7: never the item itself as the example */

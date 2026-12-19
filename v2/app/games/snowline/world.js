@@ -401,9 +401,10 @@ export async function createWorld(canvas, opt) {
     /* camera behind him, lower in a tuck; further back on a tall phone so every gate shows */
     const tall = camera.aspect < 0.8, back = tall ? 9.5 : 7.2, high = (st.tuck ? 2.6 : 3.3) + (tall ? 1.4 : 0);
     /* between gates a phone follows him closer, so after an outer gate he never rides at the edge of the screen (smoothed, no jump) */
-    st.cf += ((tall ? (G && !G.passed && G.chosen < 0 ? 0.35 : 0.8) : 0.6) - st.cf) * Math.min(1, dt * 4);   /* once he has chosen, the other gates need not stay in view (re-review: half off the edge after an outer gate) */
+    const choosing = tall && G && !G.passed && G.chosen < 0; st.cf += ((tall ? (choosing ? 0 : 0.8) : 0.6) - st.cf) * Math.min(1, dt * 4);   /* review 9 MUST 3: on a phone the camera faces the middle while he decides, so both outer boards stay on screen */
+    st.lf = st.lf == null ? 0.45 : st.lf + ((choosing ? 0 : 0.45) - st.lf) * Math.min(1, dt * 4);   /* once he has chosen, the other gates need not stay in view (re-review: half off the edge after an outer gate) */
     const cx = st.x * st.cf;
-    camera.position.set(cx, gy + high, back); camera.lookAt(st.x * 0.45, gy + 1.2, -16);   /* the camera stays put in a jump: he rises above his shadow on the snow */
+    camera.position.set(cx, gy + high, back); camera.lookAt(st.x * st.lf, gy + 1.2, -16);   /* the camera stays put in a jump: he rises above his shadow on the snow */
     /* a tall phone: zoom in on gates that are still far (54 degrees at 20 m or more), out to 76 at the stop (10 m), so the gate
        words read big while he decides and all three whole boards show when he waits (at a fixed 70 the far words were about 16 px and the outer boards were cut off at the stop) */
     { const gd = G && !G.passed ? G.s - Tr : 99, base = tall ? 76 : camera.aspect < 1.2 ? 60 : 50, far = tall ? 54 : base - 10,

@@ -314,17 +314,17 @@ function stretchStart() {
      1.4 more. Clean he wins by about a gate and a half, one miss is close (he still wins), two misses lose, even with the biggest head start.
      Inside a gate the sled creeps on with the world clock (at his own clean pace), but it never takes a step he has not skied: no clock decides it. */
   const med = (a) => { a = (a || []).slice().sort((x, y) => x - y); return a.length ? a[a.length >> 1] : 0; }, C = Math.min(14, Math.max(1.2, med((R.tc || []).slice(-8)) || 6));
-  const pts = Math.min(3, R.crystals || 0) + (R.caught ? 1 : 0), spare = pts >= 3 ? 1 : 0, head = pts * 0.12 + spare;   /* review 8 MUST 1: 3 or more (crystals and the catch) earn a spare miss: he can miss twice and still win, and the sled starts further back */
-  R.stretch = { got: 0, faced: 0, tg: 0, t: 0, last: W.clock(), done: false, need: STRETCH + 1.4 + head, spare, C: C * 1000, cs: [], ms: Math.round((STRETCH + 1.4) * C * 1000) };
+  const pts = Math.min(3, (R.crystals || 0) + (R.tpts || 0)) + (R.caught ? 1 : 0), spare = pts >= 3 ? 1 : 0, head = pts * 0.12 + spare;   /* review 8 MUST 1: 3 or more (crystals and the catch) earn a spare miss: he can miss twice and still win, and the sled starts further back */
+  R.stretch = { got: 0, faced: 0, tg: 0, t: 0, last: W.clock(), done: false, need: STRETCH + 1.4 + head, spare, hs: Math.min(1, head), C: C * 1000, cs: [], ms: Math.round((STRETCH + 1.4) * C * 1000) };
   if (spare) { setTimeout(() => { TELL('A big head start! You can miss two and still win.'); S.banner(innerWidth < 600 ? '<b>Big head start!</b> Miss 2, still win.' : '<b>Big head start!</b> You can miss two gates and still win.'); }, 1700); }
-  else if (head) setTimeout(() => S.banner(innerWidth < 600 ? '<b>A head start!</b>' : '<b>A head start!</b> The sled starts behind you. 3 earns a spare miss.'), 1700);   /* review 8: says what it does */
+  else if (head) setTimeout(() => { TELL('A head start! Three points earn a spare miss.'); S.banner(innerWidth < 600 ? '<b>A head start!</b>' : '<b>A head start!</b> 3 points earn a spare miss.'); }, 1700);   /* review 8: says what it does */
   TELL('Final stretch! Beat the sled to the hollow.'); S.banner(innerWidth < 600 ? '<b>Final stretch!</b> ' + STRETCH + ' right gates.' : '<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' right gates.'); SFX.bells(); SFX.music('game-music-boss');   /* a short line on a phone (review 3); the driving loop for the race */
   const el = document.createElement('div'); el.className = 'sl-race'; el.id = 'race';
   el.innerHTML = '<div class="sl-rtrack"><img class="sl-rsled" src="/pics/snow-sled.webp" alt="the supply sled"><img class="sl-rme" src="/pics/snow-skier-back.webp" alt="you"><span class="sl-rlab">Final stretch</span><span class="sl-rflag" aria-label="the hollow"></span></div>';
   const hud = $('#hud'); if (hud) hud.after(el);
   const run = R; (function tick(now) { if (R !== run || !R.stretch || R.stretch.done) return; const st = R.stretch, wt = W.clock(), dt = (wt - st.last) * 1000; st.last = wt;
     st.t += dt;   /* world time (re-review: on a slow screen the skier slows, so the sled must too; it stops while paused) */ const sl = $('.sl-rsled'), me = $('.sl-rme');
-    st.tg += dt; const c = med(st.cs) || st.C, fr = Math.min(0.95, st.tg / c), sp = st.faced + fr, mine = Math.min(1, (st.got + fr) / STRETCH), its = Math.min(1, sp / st.need);
+    st.tg += dt; const c = med(st.cs) || st.C, fr = Math.min(0.95, st.tg / c), sp = st.faced + fr, mine = Math.min(1, (st.got + fr + st.hs) / (STRETCH + st.hs)), its = Math.min(1, sp / st.need);
     W.sled(mine - its);   /* the sled in the world, beside him (GDIR change 4) */
     if (sl) sl.style.left = its * 88 + '%'; if (me) me.style.left = mine * 88 + '%'; const lab = $('.sl-rlab'); if (lab) lab.style.opacity = Math.max(its, mine) > 0.55 ? 0 : 1;   /* the label fades as they near the flag, so it never lies across the lanes (2L) */
     if (!st.warned && its > mine + 0.08) { st.warned = 1; S.banner('The sled is pulling ahead!', true); TELL('The sled is pulling ahead!'); SFX.bells(); }   /* only when it is truly ahead of him */
@@ -348,6 +348,7 @@ function passed(ok) {
   if (ok) {
     if (!it.again) { R.right++; R.answers.push(1); } R.asked += it.again ? 0 : 1;
     if (!it.again && R.twist && !R.twist.done && R.twist.kind === 'crystal') { R.twist.got++; R.crystals = (R.crystals || 0) + 1; }
+    else if (!it.again && R.twist && !R.twist.done) R.tpts = (R.tpts || 0) + 1;   /* review 9 MUST 2: on a whiteout or rush slope, each right twist gate is a head-start point too */
     if (!it.again) chaseStep(true);
     if (!it.again) { R.streak++; R.best = Math.max(R.best, R.streak); } P.poles++;
     if (R.stretch && !R.stretch.done) { const st = R.stretch; st.cs.push(st.tg); st.faced++; st.tg = 0; }   /* a gate skied: a step for the sled too; his clean time sets its creep */
@@ -384,7 +385,7 @@ const FAST_MS = 3500;
 /* THE MID-RUN TWIST (J4 review 1: 'the same screen 20+ times'): at gate 9 of a run, 3 gates that play differently, by slope.
    crystal: the boards turn to ice; each right one first try is a crystal he keeps (no money). whiteout: the boards come out of the snow late.
    rush: downhill rush, the gates come quickly one after another. Never in a race or the final stretch. */
-const TWISTS = { crystal: 'Crystal gates! Get all 3 for a spare miss in the race.', whiteout: 'Whiteout! The gates come out of the snow late.', rush: 'Downhill rush! Three gates, one after another.' };
+const TWISTS = { crystal: 'Crystal gates! Each one right is a head-start point.', whiteout: 'Whiteout! Gates come late. Each one right is a head-start point.', rush: 'Downhill rush! Three fast gates. Each one right is a point.' };
 function twistKind(ch) { const n = parseInt(String(ch).slice(1), 10) || 1; return ['crystal', 'whiteout', 'rush'][(n - 1) % 3]; }
 /* J4 review 3 MUST 8 (an earlier peak): at the twist the supply sled shows up a little ahead of him; each first-try right gate pulls him
    level, a miss lets it pull away. 2 of the 3 right: he caught it, a head start in the final stretch. No money. */
@@ -431,7 +432,7 @@ function finish() {
   save();
   const card = () => endCard(r, html, say, win);
   if (win) { ui.innerHTML = ''; const fin = !r.race && !wasAll && B.levels.every(l => P.lv[l.id] && P.lv[l.id].pass);   /* the finale: the whole mountain marked */
-    payoff(r.race ? 3 : (P.lv[r.lv] || {}).stars || 2, fin ? 'Every sled is in! Tonight the hollow lights the menorahs.' : r.race ? 'You won the race! The sleds are on their way.' : storyLine(r), card,
+    payoff(r.race ? 3 : (P.lv[r.lv] || {}).stars || 2, fin ? 'Every sled is in! Tonight the hollow lights the menorahs.' : r.race ? 'You won the race! The sleds are on their way.' : r.stretch && !r.beatSled ? 'Slope marked! The sled got there first. Beat it next time.' : storyLine(r), card,   /* review 9: a lost race does not deliver the cargo */
       fin ? ['/pics/read-flu-zeidy-chanukah-table.webp', 'A family at the Chanukah table, the menorah lit in the window'] : r.race ? null : SCENE[r.ch]); }
   else { K.sound('game-sfx-soft-miss', 0.6); card(); }
 }
