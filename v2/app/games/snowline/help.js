@@ -19,8 +19,8 @@
   /* a sound line is shown only where the splitter is sure: one beat (after the quiet e), and not a tricky-word level */
   function beats(w) { w = String(w).toLowerCase(); if (/[^aeiou]le$/.test(w)) return 2; w = w.replace(/([^aeiou])e$/, '$1'); return (w.replace(/^y/, '').match(/[aeiouy]+/g) || []).length; }
   var ODD = ' one two once ache eye said says does were where there their they what who whom whose put push pull full both sure busy any many some come done gone love move give have live friend school answer island listen often castle '; /* review 10: no sound line for these */
-  function oddW(w) { return ODD.indexOf(' ' + String(w).toLowerCase() + ' ') >= 0 || /sc[eiy]|gn|alf|alm|lk$|stle|ften|mb$|^kn|^wr/i.test(String(w)); }   /* silent letters: no letter-by-letter line */
-  function safe(w, lv) { return ODD.indexOf(' ' + String(w).toLowerCase() + ' ') < 0 && !/sc[eiy]|gn|alf|alm|lk$|stle|ften/i.test(String(w)) &&   /* review 11: silent letters (scene, sign, half): no sound line */ /^[a-z]+$/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && beats(w) === 1 && !/^(L7|K5|K6)$/.test(lv || '') && !/(ed|es)$/.test(String(w).toLowerCase()) || false; }
+  function oddW(w) { return ODD.indexOf(' ' + String(w).toLowerCase() + ' ') >= 0 || /sc[eiy]|gn|alf|alm|[ao]lk|stle|ften|mb$|^kn|^wr|^gu[aei]|swor/i.test(String(w)); }   /* silent letters: no letter-by-letter line */
+  function safe(w, lv) { return ODD.indexOf(' ' + String(w).toLowerCase() + ' ') < 0 && !/sc[eiy]|gn|alf|alm|[ao]lk|stle|ften|^gu[aei]|swor/i.test(String(w)) &&   /* review 11: silent letters (scene, sign, half): no sound line */ /^[a-z]+$/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && beats(w) === 1 && !/^(L7|K5|K6)$/.test(lv || '') && !/(ed|es)$/.test(String(w).toLowerCase()) || false; }
   function soundLine(w) { return '<span class="snd">' + sounds(w).map(function (s, i) { return s === '(e)' ? '<span style="color:#8a94a6">e</span>' : /[aeiou]/.test(s) || (i && s === 'y') ? '<b class="vw">' + esc(s) + '</b>' : '<b>' + esc(s) + '</b>'; }).join(' · ') + '</span>'; }   /* the vowel sound marked (review 2: "w-A-g, the middle sound") */
   /* the rule of each read and spell level, in the lesson's words: How to do it, the WHY and "Remember" all say it */
   var RULE = {
@@ -116,7 +116,7 @@
     if (oddW(a) || oddW(c)) return null; var sa = sounds(a), sc = sounds(c); if (!sa || !sc || sa.concat(sc).indexOf('(e)') >= 0) return null;
     var p = 0; while (p < sa.length && p < sc.length && sa[p] === sc[p]) p++; var q = 0; while (q < sa.length - p && q < sc.length - p && sa[sa.length - 1 - q] === sc[sc.length - 1 - q]) q++;
     var A = sa.slice(p, sa.length - q), C = sc.slice(p, sc.length - q), shared = sa.slice(0, p).join('').length + sa.slice(sa.length - q).join('').length;
-    if (!A.length || !C.length || A.length > 3 || C.length > 3 || shared < 3 || (p && q)) return null;
+    if (!A.length || !C.length || A.length > 2 || C.length > 2 || shared < 3 || (p && q)) return null;
     return p ? 'It ends with ' + A.join('') + ', not ' + C.join('') + '.' : 'It starts with ' + A.join('') + ', not ' + C.join('') + '.'; }
   function diffOf(a, c) { a = String(a || '').toLowerCase(); c = String(c || '').toLowerCase(); if (!a || !c || a === c || !/^[a-z]+$/.test(a + c)) return null;
     /* review 9 MUST 1: whole sounds, never half a team: 'when has wh, not t', 'match has tch' */
@@ -149,7 +149,7 @@
   }
   function missSay(it, a) {
     var d = D(it), k = it.kind;
-    if (k === 'read' || k === 'non' || k === 'spell') { var df2 = diffOf(a, it.chosen), ps = !df2 && WSL[it.lv] ? pileSay(a, missPile(it.lv, a, it.chosen)) : ''; var dw = !df2 && !ps ? diffWide(a, it.chosen) : null; return a + '.' + (df2 ? ' It has ' + df2.r + (df2.c ? ', not ' + df2.c : '') + '.' : ps ? ' ' + ps.replace(/^\S+ has/, 'It has') : dw ? ' ' + dw : ''); }
+    if (k === 'read' || k === 'non' || k === 'spell') { var rm = readMiss(it, a); return a + '.' + (rm ? ' ' + rm : ''); }
     if (k === 'swap') return d[1] + ' becomes ' + a + '.';
     if (k === 'ls') return d[1] + ' is ' + a + '.';
     if (k === 'chop') return d[1] + ' has ' + a + ' sounds.';
@@ -181,8 +181,24 @@
       return w + ' has ' + t.p + (r[0] === 0 && t.at !== 'any' ? ' at the start' : r[1] === lw.length && t.at !== 'any' ? ' at the end' : '') + '.'; }
     return ''; }
   /* review 10: a read word not in a sort: the unit's own pile it plainly has (2+ letters, or one marked at the start or end) */
-  var AFFIX = ['un-', 're-', 'dis-', 'mis-', 'pre-', 'non-', 'over-', 'under-', 'sub-', 'inter-', 'tele-', 'trans-', '-ness', '-ful', '-less', '-ment', '-able', '-ible', '-tion', '-sion', '-ly', '-ous', '-est', '-ing'];
+  var AFFIX = ['-ness', '-ful', '-less', '-ment', '-able', '-ible', '-tion', '-sion', '-ly', '-ous', '-est', '-ing', 'un-', 're-', 'dis-', 'mis-', 'pre-', 'non-', 'over-', 'under-', 'sub-', 'inter-', 'tele-', 'trans-'];   /* endings first: unkindly is unkind + ly */
   /* review 11: the part his right word has and his pick does not: never 'It has ai' when his pick has ai too */
+  /* review 12: ONE line for a read miss, used by the miss card and Remember. Always true: a sound for a sound, or a real word part
+     (the rest is a real word: ill + ness, never re + d), or the unit's pile his pick does not have */
+  function readMiss(it, a) { var c = String(it.chosen || '').toLowerCase(), la = String(a).toLowerCase(); if (!c || c === la) return '';
+    var VE = /^([a-z]*?)([aeiou])([^aeiouy]{1,2})e$/, va = VE.exec(la), vc = VE.exec(c);
+    if (va && vc && !oddW(la) && !oddW(c)) { if (va[1] === vc[1] && va[3] === vc[3] && va[2] !== vc[2]) return 'It has ' + va[2] + '_e, not ' + vc[2] + '_e.';   /* bike / bake */
+      var dv = diffOf(la.slice(0, -1), c.slice(0, -1)); if (dv && !/[aeiou]/.test(dv.r + dv.c)) return 'It has ' + dv.r + ' ' + { 'At the start': 'at the start', 'At the end': 'at the end', 'In the middle': 'in the middle' }[dv.at] + (dv.c ? ', not ' + dv.c : '') + '.'; }   /* gate / late */
+    var df = diffOf(la, c); if (df) return 'It has ' + df.r + ' ' + { 'At the start': 'at the start', 'At the end': 'at the end', 'In the middle': 'in the middle' }[df.at] + (df.c ? ', not ' + df.c : '') + '.';   /* review 12: where, so tent/ten is plain */
+    for (var i = 0; i < AFFIX.length; i++) { var f = AFFIX[i], pre = /-$/.test(f), x = f.replace(/-/g, ''); if (la.length < x.length + 3 || (pre && la.length < 7)) continue;   /* a prefix only on a long word: never re in refuse or red */
+      var on = function (w) { return pre ? w.indexOf(x) === 0 : w.slice(-x.length) === x; }, stem = function (w) { return pre ? w.slice(x.length) : w.slice(0, -x.length); };
+      if (!on(la) || !realWord(stem(la))) continue;
+      if (on(c) && c.length >= x.length + 3 && realWord(stem(c))) return pre ? 'It is ' + x + ' + ' + stem(la) + ', not ' + x + ' + ' + stem(c) + '.' : 'It is ' + stem(la) + ' + ' + x + ', not ' + stem(c) + ' + ' + x + '.';
+      if (!on(c)) return 'It has ' + x + (pre ? ' at the start.' : ' at the end.'); }
+    var pl = WSL[it.lv] ? unitPile(it.lv, la) : '', T = pl ? toks(pl) : null;
+    var tk = T ? T.filter(function (t) { return t.at !== 'vce' && !(t.at === 'any' && t.p.length < 2) && region(la, t) && !region(c, t); })[0] : null;
+    if (tk) { var rg = region(la, tk); return 'It has ' + tk.p + (rg[0] === 0 ? ' at the start.' : rg[1] === la.length ? ' at the end.' : ' in the middle.'); }
+    var dw = diffWide(la, c); return dw || ''; }
   function missPile(lv, a, c) { var lc = String(c || '').toLowerCase(), cand = [unitPile(lv, a)].concat(AFFIX);
     for (var i = 0; i < cand.length; i++) { var pl = cand[i]; if (!pl) continue; var T = toks(pl); if (!T) continue;
       var ok = T.some(function (t) { return t.at !== 'vce' && !(t.at === 'any' && t.p.length < 2) && region(String(a).toLowerCase(), t) && !region(lc, t); }); if (ok && pileSay(a, pl)) return pl; }
@@ -204,6 +220,7 @@
     if (k === 'rhyme') return 'Rhymes end the same from the vowel on: bag, wag.';
     var LG = WSL[it.lv] && WSL[it.lv].long;   /* the contractions unit: its rule is only for its contractions, not for review words like peel */
     if (LG && k === 'read' && !LG[a]) return 'Say each sound. Find the letters for each sound.';
+    if (k === 'read' && it.chosen) { var rmr = readMiss(it, a); if (rmr) return rmr.replace(/^It /, a + ' '); }   /* review 12: How to do it after a miss keeps the miss card's lesson */
     if (k === 'read' && WSL[it.lv]) { var pl = readPile(it.lv, a), rr = rule(it);   /* J4 review 4 MUST 3: the same as How to do it: his own pile, or no unit rule */
       if (/^([a-z]{1,4}|(short|long) [aeiou])$/.test(pl)) return a + ' has ' + pl + '.';
       if (pileSay(a, pl)) return pileSay(a, pl);

@@ -329,7 +329,7 @@ export async function createWorld(canvas, opt) {
     st.speed += (want - st.speed) * Math.min(1, dt * 2.2); Tr += st.speed * dt;
     if (G && G.chosen < 0 && G.s - Tr < 8) { if (st.speed > 1) puff(st.x, H(st.x, Tr), 0, 14, 0.8, 0); Tr = G.s - 8; st.speed = 0; }   /* a snow-spray stop; never past a gate he has not chosen */
     /* steering */
-    const ax = (st.tx - st.x) * 9 - st.vx * 4.2; st.vx += ax * dt; st.x += st.vx * dt;
+    const dodge = mounds.some(o => !o.done && !o.ramp && o.s - Tr < 26 && o.s > Tr), ax = (st.tx - st.x) * (dodge ? 16 : 9) - st.vx * (dodge ? 5.6 : 4.2);   /* a mound close ahead: he steers out of its way snappily (also on a slow screen) */ st.vx += ax * dt; st.x += st.vx * dt;
     st.lean += ((Math.abs(st.vx) > 0.9 ? Math.sign(st.vx) : 0) - st.lean) * Math.min(1, dt * 8);
     skMat.map = (st.air > 0 || st.trick) && airT ? airT : st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
     const img = skMat.map.image, asp = img && img.width ? img.width / img.height : 0.6, hgt = st.tuck ? 1.45 : 1.75;
