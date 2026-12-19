@@ -3,7 +3,7 @@
    it = SNOWBANK.item(...) (no key); a = the right gate, given by the judge only AFTER he skied. */
 (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var TEAMS = ['eigh', 'tch', 'dge', 'igh', 'air', 'are', 'ear', 'sh', 'ch', 'th', 'wh', 'ck', 'ng', 'ph', 'kn', 'wr', 'mb', 'qu', 'ai', 'ay', 'ee', 'ea', 'oa', 'ow', 'ou', 'oi', 'oy', 'oo', 'ue', 'ew', 'ui', 'ie', 'au', 'aw', 'ar', 'or', 'er', 'ir', 'ur', 'ff', 'll', 'ss', 'zz'];
+  var TEAMS = ['augh', 'ough', 'ould', 'alk', 'eigh', 'tch', 'dge', 'igh', 'air', 'are', 'ear', 'sh', 'ch', 'th', 'wh', 'ck', 'ng', 'ph', 'kn', 'wr', 'mb', 'qu', 'ai', 'ay', 'ee', 'ea', 'oa', 'ow', 'ou', 'oi', 'oy', 'oo', 'ue', 'ew', 'ui', 'ie', 'au', 'aw', 'ar', 'or', 'er', 'ir', 'ur', 'ff', 'll', 'ss', 'zz'];
   function sounds(w) {   /* "ship" -> ['sh','i','p']; a quiet e at the end is marked (e); a doubled consonant is one sound */
     w = String(w).toLowerCase(); var out = [], i = 0;
     var quiet = w.length >= 3 && /[^aeiou]e$/.test(w) && /[aeiouy]/.test(w.slice(0, -2));   /* cake, horse, table: the last e says nothing */
@@ -18,7 +18,8 @@
   }
   /* a sound line is shown only where the splitter is sure: one beat (after the quiet e), and not a tricky-word level */
   function beats(w) { w = String(w).toLowerCase(); if (/[^aeiou]le$/.test(w)) return 2; w = w.replace(/([^aeiou])e$/, '$1'); return (w.replace(/^y/, '').match(/[aeiouy]+/g) || []).length; }
-  function safe(w, lv) { return /^[a-z]+$/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && beats(w) === 1 && !/^(L7|K5|K6)$/.test(lv || '') && !/(ed|es)$/.test(String(w).toLowerCase()) || false; }
+  var ODD = ' one two once ache eye said says does were where there their they what who whom whose put push pull full both sure busy any many some come done gone love move give have live friend school answer island listen often castle '; /* review 10: no sound line for these */
+  function safe(w, lv) { return ODD.indexOf(' ' + String(w).toLowerCase() + ' ') < 0 && /^[a-z]+$/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && beats(w) === 1 && !/^(L7|K5|K6)$/.test(lv || '') && !/(ed|es)$/.test(String(w).toLowerCase()) || false; }
   function soundLine(w) { return '<span class="snd">' + sounds(w).map(function (s, i) { return s === '(e)' ? '<span style="color:#8a94a6">e</span>' : /[aeiou]/.test(s) || (i && s === 'y') ? '<b class="vw">' + esc(s) + '</b>' : '<b>' + esc(s) + '</b>'; }).join(' · ') + '</span>'; }   /* the vowel sound marked (review 2: "w-A-g, the middle sound") */
   /* the rule of each read and spell level, in the lesson's words: How to do it, the WHY and "Remember" all say it */
   var RULE = {
@@ -121,7 +122,7 @@
     var d = D(it), k = it.kind;
     var LG = WSL[it.lv] && WSL[it.lv].long, cw = k === 'sort' ? d[1] : a;   /* a contraction: doesn’t = does + not */
     if (LG && LG[cw] && (k === 'read' || k === 'sort')) return '<div><b>' + esc(cw) + '</b> = ' + esc(LG[cw]).replace(' ', ' + ') + '</div>';
-    if (k === 'read' || k === 'non' || k === 'spell') { var df = diffOf(a, it.chosen); return (safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '') + (df ? '<div>' + df.at + ', <b>' + esc(a) + '</b> has <b>' + esc(df.r) + '</b>' + (df.c ? ', not ' + esc(df.c) : '') + '.</div>' : ''); }   /* his gate and the right gate are shown by game.js (both kinds) */
+    if (k === 'read' || k === 'non' || k === 'spell') { var df = diffOf(a, it.chosen); return (safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '') + (df ? '<div>' + df.at + ', <b>' + esc(a) + '</b> has <b>' + esc(df.r) + '</b>' + (df.c ? ', not ' + esc(df.c) : '') + '.</div>' : (k === 'read' && WSL[it.lv] && pileSay(a, unitPile(it.lv, a)) ? '<div>' + esc(pileSay(a, unitPile(it.lv, a))) + '</div>' : '')); }   /* his gate and the right gate are shown by game.js (both kinds) */
     if (k === 'swap') return '<div>' + esc(d[1]) + ' → <b>' + esc(a) + '</b></div>' + (safe(a) ? '<div>' + soundLine(a) + '</div>' : '');
     if (k === 'ls') return '<div>' + lsWhy(d[1], a) + '</div>';
     if (k === 'chop') return '<div>' + (sounds(d[1]).filter(function (x) { return x !== '(e)'; }).length === Number(a) ? soundLine(d[1]) + ': ' : '') + '<b>' + esc(a) + ' sounds</b>.</div>';
@@ -140,7 +141,7 @@
   }
   function missSay(it, a) {
     var d = D(it), k = it.kind;
-    if (k === 'read' || k === 'non' || k === 'spell') { var df2 = diffOf(a, it.chosen); return a + '.' + (df2 ? ' It has ' + df2.r + (df2.c ? ', not ' + df2.c : '') + '.' : ''); }
+    if (k === 'read' || k === 'non' || k === 'spell') { var df2 = diffOf(a, it.chosen), ps = !df2 && WSL[it.lv] ? pileSay(a, unitPile(it.lv, a)) : ''; return a + '.' + (df2 ? ' It has ' + df2.r + (df2.c ? ', not ' + df2.c : '') + '.' : ps ? ' ' + ps.replace(/^\S+ has/, 'It has') : ''); }
     if (k === 'swap') return d[1] + ' becomes ' + a + '.';
     if (k === 'ls') return d[1] + ' is ' + a + '.';
     if (k === 'chop') return d[1] + ' has ' + a + ' sounds.';
@@ -166,6 +167,16 @@
     if (e) { var t = e[1].replace(/^[^aeiou]*[aeiou]+/, ''); return t ? e[1].charAt(0).toUpperCase() + e[1].slice(1) + ' ends with ' + t + '.' : ''; }
     if (/^[a-z]{2,4}$/.test(String(p))) return 'Find the letters ' + p + ' side by side.';   /* review 4: G1U8 'has sh?' taught ch and tch */
     return ''; }
+  /* review 10 MUST 1: his own pile, said plainly: 'dismiss has dis at the start', 'spoonful has ful at the end' */
+  function pileSay(w, pl) { var lw = String(w || '').toLowerCase(), T = pl ? toks(pl) : null; if (!T) return '';
+    for (var i = 0; i < T.length; i++) { var t = T[i]; if (t.at === 'vce') continue; var r = region(lw, t.at === 'any' && /\(/.test(pl) && lw.indexOf(t.p) === 0 ? { p: t.p, at: 'start' } : t); if (!r) continue;
+      return w + ' has ' + t.p + (r[0] === 0 && t.at !== 'any' ? ' at the start' : r[1] === lw.length && t.at !== 'any' ? ' at the end' : '') + '.'; }
+    return ''; }
+  /* review 10: a read word not in a sort: the unit's own pile it plainly has (2+ letters, or one marked at the start or end) */
+  function unitPile(lv, w) { var own = readPile(lv, w); if (own) return own; var best = '', bl = 0, lw = String(w).toLowerCase();
+    (WSL[lv] && WSL[lv].items || []).forEach(function (q) { (q[0] === 'sort' ? q.slice(2) : q[0] === 'find' ? [q[1]] : []).forEach(function (pl) { var T = toks(pl); if (!T) return;
+      T.forEach(function (t) { if (t.at === 'vce' || (t.at === 'any' && t.p.length < 2)) return; if (region(lw, t) && t.p.length > bl) { bl = t.p.length; best = pl; } }); }); });
+    return best; }
   function readPile(lv, w) { var pl = ''; (WSL[lv].items || []).some(function (q) { var hit = (q[0] === 'sort' && q[1] === w) || (q[0] === 'find' && q[2] === w); if (hit) pl = q[0] === 'sort' ? q[2] : q[1]; return hit; }); return pl; }
   function remember(it, a) { return String(remember0(it, a) || '').replace(/\u{1F50A}/gu, 'the speaker'); }   /* review 6 MUST 2c: no emoji on the miss card */
   function remember0(it, a) {
@@ -181,6 +192,7 @@
     if (LG && k === 'read' && !LG[a]) return 'Say each sound. Find the letters for each sound.';
     if (k === 'read' && WSL[it.lv]) { var pl = readPile(it.lv, a), rr = rule(it);   /* J4 review 4 MUST 3: the same as How to do it: his own pile, or no unit rule */
       if (/^([a-z]{1,4}|(short|long) [aeiou])$/.test(pl)) return a + ' has ' + pl + '.';
+      if (pileSay(a, pl)) return pileSay(a, pl);
       return pl && !/gap|hide|sentence|mean|\?|_/i.test(rr) ? rr : 'Say each sound. Find the letters for each sound.'; }
     return rule(it);
   }
@@ -204,8 +216,9 @@
       /* J4 review 3 MUST 3: the level's rule only for a word of the unit's own sound groups, and never a gap or meaning rule ('Un and in mean not' on back) */
       var rr = rule(it), L0 = WSL[it.lv], pl = '', own = !L0 || (L0.items || []).some(function (q) { var hit = (q[0] === 'sort' && q[1] === w) || (q[0] === 'find' && q[2] === w); if (hit) pl = q[0] === 'sort' ? q[2] : q[1]; return hit; });
       if (L0 && (!own || /gap|hide|sentence|mean|\?|_/i.test(rr))) rr = '';
-      if (L0 && /^([a-z]{1,4}|(short|long) [aeiou])$/.test(pl)) rr = w + ' has ' + pl + '.';   /* his own pile, always true of the word: 'sound has ou.' */
-      return { steps: ['Say the word slowly.', 'Touch each sound as you say it.'].concat(rr ? [rr] : ['Ski the gate with those sounds.']), example: ex + ': ' + sounds(ex).filter(function (x) { return x !== '(e)'; }).join(', ') + '.' }; }
+      if (L0 && /^([a-z]{1,4}|(short|long) [aeiou])$/.test(pl)) rr = w + ' has ' + pl + '.'; else if (L0 && pileSay(w, pl)) rr = pileSay(w, pl);
+      if (L0 && (L0.g || 2) >= 4 && L0.example && !gs.some(function (g) { return new RegExp('\\b' + g + '\\b', 'i').test(L0.example); })) ex = '';   /* review 10: Levels 4-5 use the unit's own example */   /* his own pile, always true of the word: 'sound has ou.' */
+      return { steps: ['Say the word slowly.', 'Touch each sound as you say it.'].concat(rr ? [rr] : ['Ski the gate with those sounds.']), example: ex ? ex + ': ' + sounds(ex).filter(function (x) { return x !== '(e)'; }).join(', ') + '.' : L0.example }; }
     if (k === 'non') return { steps: ['It is a made-up word. It is not in a book.', 'Say each sound.', 'Find the letters for each sound.'], example: a === 'zat' ? 'mip: m, i, p.' : 'zat: z, a, t.' };
     if (k === 'spell') { var ex = (SPELLEX[it.lv] || ['Say each sound. Check there are letters for every sound.']).filter(function (e) { return e.toLowerCase().indexOf(w.toLowerCase()) < 0; })[0] || 'Say each sound. Check there are letters for every sound.';   /* never the word he is spelling now */
       return { steps: ['Say the word slowly.', 'Look at each gate.', rule(it)], example: ex }; }

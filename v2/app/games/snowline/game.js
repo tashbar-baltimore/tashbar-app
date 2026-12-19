@@ -327,7 +327,7 @@ function stretchStart() {
     st.tg += dt; const c = med(st.cs) || st.C, fr = Math.min(0.95, st.tg / c), sp = st.faced + fr, mine = Math.min(1, (st.got + fr + st.hs) / (STRETCH + st.hs)), its = Math.min(1, sp / st.need);
     W.sled(mine - its);   /* the sled in the world, beside him (GDIR change 4) */
     if (sl) sl.style.left = its * 88 + '%'; if (me) me.style.left = mine * 88 + '%'; const lab = $('.sl-rlab'); if (lab) lab.style.opacity = Math.max(its, mine) > 0.55 ? 0 : 1;   /* the label fades as they near the flag, so it never lies across the lanes (2L) */
-    if (!st.warned && its > mine + 0.08) { st.warned = 1; S.banner('The sled is pulling ahead!', true); TELL('The sled is pulling ahead!'); SFX.bells(); }   /* only when it is truly ahead of him */
+    if (!st.warned && its > mine + 0.08) { st.warned = 1; if ($('#why').hidden) S.banner('The sled is pulling ahead!', true);   /* never over How to do it */ TELL('The sled is pulling ahead!'); SFX.bells(); }   /* only when it is truly ahead of him */
     if (sp >= st.need) return stretchEnd(false); requestAnimationFrame(tick); })(performance.now());
 }
 function stretchEnd(win) {
@@ -367,7 +367,7 @@ function passed(ok) {
       R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j), more: true });
     }
     const qc = $('#card'); if (qc) qc.style.visibility = 'hidden';   /* J4 review 1: the question card never peeks out under the miss card */
-    const h = HP.howTo(it), w = $('#why'); w.hidden = false; w.className = 'sl-why miss';
+    const h = HP.howTo(it), w = $('#why'); w.hidden = false; w.className = 'sl-why miss' + (R.stretch && !R.stretch.done ? ' race' : '');   /* review 10: in the race the miss card sits under the race strip */
     const rem = HP.remember(it, it.right);   /* his gate crossed out beside the right one (review 2), the sounds, the real rule */
     w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>'   /* a fit card says its sentence once, under the gates (re-review) */ +
       '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div></div></div>' + '<div class="sl-missgo"><button class="sl-how" id="mhow">How to do it</button>' + go('Ski on', 'skion') + '</div>';
