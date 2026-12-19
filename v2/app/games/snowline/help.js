@@ -130,7 +130,7 @@
     var d = D(it), k = it.kind;
     var LG = WSL[it.lv] && WSL[it.lv].long, cw = k === 'sort' ? d[1] : a;   /* a contraction: doesn’t = does + not */
     if (LG && LG[cw] && (k === 'read' || k === 'sort')) return '<div><b>' + esc(cw) + '</b> = ' + esc(LG[cw]).replace(' ', ' + ') + '</div>';
-    if (k === 'read' || k === 'non' || k === 'spell') { var df = diffOf(a, it.chosen); return (safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '') + (df ? '<div>' + df.at + ', <b>' + esc(a) + '</b> has <b>' + esc(df.r) + '</b>' + (df.c ? ', not ' + esc(df.c) : '') + '.</div>' : ''); }   /* review 11: the pile line is in Remember, not twice */   /* his gate and the right gate are shown by game.js (both kinds) */
+    if (k === 'read' || k === 'non' || k === 'spell') { var df = diffOf(a, it.chosen); return (safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '') + '';   /* review 14: the comparison is in Remember only (it was printed twice) */ }   /* review 11: the pile line is in Remember, not twice */   /* his gate and the right gate are shown by game.js (both kinds) */
     if (k === 'swap') return '<div>' + esc(d[1]) + ' → <b>' + esc(a) + '</b></div>' + (safe(a) ? '<div>' + soundLine(a) + '</div>' : '');
     if (k === 'ls') return '<div>' + lsWhy(d[1], a) + '</div>';
     if (k === 'chop') return '<div>' + (sounds(d[1]).filter(function (x) { return x !== '(e)'; }).length === Number(a) ? soundLine(d[1]) + ': ' : '') + '<b>' + esc(a) + ' sounds</b>.</div>';
@@ -189,7 +189,7 @@
     var VE = /^([a-z]*?)([aeiou])([^aeiouy]{1,2})e$/, va = VE.exec(la), vc = VE.exec(c);
     if (va && vc && !oddW(la) && !oddW(c)) { if (va[1] === vc[1] && va[3] === vc[3] && va[2] !== vc[2]) return 'It has ' + va[2] + '_e, not ' + vc[2] + '_e.';   /* bike / bake */
       var dv = diffOf(la.slice(0, -1), c.slice(0, -1)); if (dv && !/[aeiou]/.test(dv.r + dv.c)) return 'It has ' + dv.r + ' ' + { 'At the start': 'at the start', 'At the end': 'before the e', 'In the middle': 'in the middle' }[dv.at] + (dv.c ? ', not ' + dv.c : '') + '.'; }   /* gate / late */
-    var dx = diffOf(c, la); if (dx && !dx.c && !diffOf(la, c)) return 'It has no ' + dx.r + '.';   /* cash / crash: his pick has one more sound */
+    var dx = diffOf(c, la); if (dx && !dx.c && !diffOf(la, c) && la.indexOf(dx.r) < 0) return 'It has no ' + dx.r + '.';   /* cash / crash: his pick has one more sound */
     var df = diffOf(la, c); if (df) return 'It has ' + df.r + ' ' + { 'At the start': 'at the start', 'At the end': 'at the end', 'In the middle': 'in the middle' }[df.at] + (df.c ? ', not ' + df.c : '') + '.';   /* review 12: where, so tent/ten is plain */
     for (var i = 0; i < AFFIX.length; i++) { var f = AFFIX[i], pre = /-$/.test(f), x = f.replace(/-/g, ''); if (la.length < x.length + 3 || (pre && la.length < 7)) continue;   /* a prefix only on a long word: never re in refuse or red */
       var on = function (w) { return pre ? w.indexOf(x) === 0 : w.slice(-x.length) === x; }, stem = function (w) { return pre ? w.slice(x.length) : w.slice(0, -x.length); };
@@ -199,7 +199,11 @@
     var pl = WSL[it.lv] ? unitPile(it.lv, la) : '', T = pl ? toks(pl) : null;
     var tk = T ? T.filter(function (t) { return t.at !== 'vce' && !(t.at === 'any' && t.p.length < 2) && region(la, t) && !region(c, t); })[0] : null;
     if (tk) { var rg = region(la, tk); return 'It has ' + tk.p + (rg[0] === 0 ? ' at the start.' : rg[1] === la.length ? ' at the end.' : ' in the middle.'); }
-    var dw = diffWide(la, c); return dw || ''; }
+    var dw = diffWide(la, c); if (dw) return dw;
+    var on = function (w) { var m = /^(qu|[^aeiouy]*)/.exec(w); return m ? m[1] : ''; }, oa = on(la), oc = on(String(c).toLowerCase());   /* review 14: a different start is a true line about his word */
+    if (/^[a-z]+$/.test(la) && /^[a-z]+$/i.test(c) && oa !== oc && (oa || oc)) return oa ? 'It starts with ' + oa + (oc ? ', not ' + oc : ', not a vowel') + '.' : 'It starts with a vowel, ' + la.charAt(0) + '.';
+    if (safe(la, it.lv) && !oddW(la)) return 'Its sounds: ' + sounds(la).filter(function (x) { return x !== '(e)'; }).join(', ') + '.';   /* review 14: a true line about his word alone (one-beat words, where the sounds are sure) */
+    return ''; }
   function missPile(lv, a, c) { var lc = String(c || '').toLowerCase(), cand = [unitPile(lv, a)].concat(AFFIX);
     for (var i = 0; i < cand.length; i++) { var pl = cand[i]; if (!pl) continue; var T = toks(pl); if (!T) continue;
       var ok = T.some(function (t) { return t.at !== 'vce' && !(t.at === 'any' && t.p.length < 2) && region(String(a).toLowerCase(), t) && !region(lc, t); }); if (ok && pileSay(a, pl)) return pl; }
@@ -223,7 +227,8 @@
     if (LG && k === 'read' && !LG[a]) return 'Say each sound. Find the letters for each sound.';
     if (k === 'read' && it.chosen) { var rmr = readMiss(it, a); if (rmr) return rmr.replace(/^It /, a + ' '); }   /* review 12: How to do it after a miss keeps the miss card's lesson */
     if (k === 'read' && WSL[it.lv]) { var pl = readPile(it.lv, a), rr = rule(it);   /* J4 review 4 MUST 3: the same as How to do it: his own pile, or no unit rule */
-      var his = it.chosen && (pileSay(it.chosen, pl) || (/^[a-z]{1,4}$/.test(pl) && String(it.chosen).indexOf(pl) >= 0));   /* review 13: never a part his own pick has */
+      if (/^[a-z]{1,4}$/.test(pl) && String(a).toLowerCase().indexOf(pl) < 0) pl = '';   /* review 14: a group name (open, both) is not letters */
+      var his = it.chosen && pl && (pileSay(it.chosen, pl) || (/^[a-z]{1,4}$/.test(pl) && String(it.chosen).indexOf(pl) >= 0));   /* review 13: never a part his own pick has */
       if (!his && /^([a-z]{1,4}|(short|long) [aeiou])$/.test(pl)) return a + ' has ' + pl + '.';
       if (!his && pileSay(a, pl)) return pileSay(a, pl);
       if (his) return 'Say each sound. Find the letters for each sound.';
@@ -250,7 +255,8 @@
       /* J4 review 3 MUST 3: the level's rule only for a word of the unit's own sound groups, and never a gap or meaning rule ('Un and in mean not' on back) */
       var rr = rule(it), L0 = WSL[it.lv], pl = '', own = !L0 || (L0.items || []).some(function (q) { var hit = (q[0] === 'sort' && q[1] === w) || (q[0] === 'find' && q[2] === w); if (hit) pl = q[0] === 'sort' ? q[2] : q[1]; return hit; });
       if (L0 && (!own || /gap|hide|sentence|mean|\?|_/i.test(rr))) rr = '';
-      if (L0 && /^([a-z]{1,4}|(short|long) [aeiou])$/.test(pl)) rr = w + ' has ' + pl + '.'; else if (L0 && pileSay(w, pl)) rr = pileSay(w, pl);
+      var hisP = it.chosen && pl && (pileSay(it.chosen, pl) || String(it.chosen).toLowerCase().indexOf(pl) >= 0);   /* review 14: no step naming his own pick's part */
+      if (L0 && !hisP && /^[a-z]{1,4}$/.test(pl) && w.toLowerCase().indexOf(pl) >= 0) rr = w + ' has ' + pl + '.'; else if (L0 && !hisP && /^(short|long) [aeiou]$/.test(pl)) rr = w + ' has ' + pl + '.'; else if (L0 && !hisP && pileSay(w, pl)) rr = pileSay(w, pl); else if (L0 && hisP) rr = '';
       if (L0 && (L0.g || 2) >= 4 && L0.example && !gs.some(function (g) { return new RegExp('\\b' + g + '\\b', 'i').test(L0.example); })) ex = '';   /* review 10: Levels 4-5 use the unit's own example */   /* his own pile, always true of the word: 'sound has ou.' */
       return { steps: ['Say the word slowly.', 'Touch each sound as you say it.'].concat(rr ? [rr] : ['Ski the gate with those sounds.']), example: ex ? ex + ': ' + sounds(ex).filter(function (x) { return x !== '(e)'; }).join(', ') + '.' : L0.example }; }
     if (k === 'non') return { steps: ['It is a made-up word. It is not in a book.', 'Say each sound.', 'Find the letters for each sound.'], example: a === 'zat' ? 'mip: m, i, p.' : 'zat: z, a, t.' };
