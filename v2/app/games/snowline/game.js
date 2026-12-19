@@ -421,6 +421,7 @@ function finish() {
     P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
     if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
     win = pass;
+    S.filled = Math.min(S.filled, ok);   /* review 15 SMALL 4: the trail count matches 'ok of n gates right' (extra 'one more' gates paid but are not trail) */
     html = '<h2>' + (pass ? 'Slope marked!' : 'Good run!') + '</h2>' + S.finish(stars) +
       '<p class="sl-res">' + ok + ' of ' + n + ' gates right on the first try' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
       '<p class="sl-res2">' + (pass ? 'You marked this slope. The sleds can follow your line.' : 'Get ' + need + ' of ' + n + ' to mark it. Ski it again!') + '</p>' +

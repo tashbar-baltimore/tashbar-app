@@ -193,4 +193,10 @@ Seat FIX2 (session_011aBuQpsJpUt6WAiopfswPi) found 230 "sort" gates with only 2 
 ## 2026-12-19T03:57Z: MUST 1 rest (help.js)
 - Shared start of the two words: "After pre, it has h, not s." (preheats/present), "After do, it has es, not n" style; one added ending: "It has r at the end." (loser/lose). The cut never lands inside a letter team (s-ai-d) or a two-letter sound (ch, sh, th, wh, ph, gh, kn, wr, ck).
 - Node over every read pick: 0 false lines, 0 split teams. Levels 4-5 showing only the word: 115 of 3,256 (3.5%; was 1,772 at review 14). Test 28 ok.
-- NEXT (exact): review 15 SMALL 4 (end card "19 on the Trail" over "17 of 19"), SMALL 5 (sled half off the left edge on a phone in the stretch); then fresh review 16.
+- (superseded by the next entry)
+
+## 2026-12-19T04:17Z: review 15 SMALL 4 and 5
+- End card: the trail count is the first-try gates of the run ("17 on the Trail", "17 of 19 gates right"); extra "One more like it" gates still pay but are not trail. game.js.
+- Phone race: the sled runs closer beside him and further up the slope, and crosses to the open side sooner; the whole sled stays in the shot (s15 strip at 390). world.js.
+- Test 28 ok. Seen: phone stretch (3 gates), 1366 end card.
+- NEXT (exact): fresh review 16 (a reviewer that never built Snowline); then its notes. Still open: SMALL 6 (big head start every run: waits on the HOS QUESTION about two misses), SMALL 7-9 and rev14 leftovers in review 15's list; SNOW4 cargo art (waits on the image account).
