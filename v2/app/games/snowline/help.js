@@ -188,7 +188,8 @@
   function readMiss(it, a) { var c = String(it.chosen || '').toLowerCase(), la = String(a).toLowerCase(); if (!c || c === la) return '';
     var VE = /^([a-z]*?)([aeiou])([^aeiouy]{1,2})e$/, va = VE.exec(la), vc = VE.exec(c);
     if (va && vc && !oddW(la) && !oddW(c)) { if (va[1] === vc[1] && va[3] === vc[3] && va[2] !== vc[2]) return 'It has ' + va[2] + '_e, not ' + vc[2] + '_e.';   /* bike / bake */
-      var dv = diffOf(la.slice(0, -1), c.slice(0, -1)); if (dv && !/[aeiou]/.test(dv.r + dv.c)) return 'It has ' + dv.r + ' ' + { 'At the start': 'at the start', 'At the end': 'at the end', 'In the middle': 'in the middle' }[dv.at] + (dv.c ? ', not ' + dv.c : '') + '.'; }   /* gate / late */
+      var dv = diffOf(la.slice(0, -1), c.slice(0, -1)); if (dv && !/[aeiou]/.test(dv.r + dv.c)) return 'It has ' + dv.r + ' ' + { 'At the start': 'at the start', 'At the end': 'before the e', 'In the middle': 'in the middle' }[dv.at] + (dv.c ? ', not ' + dv.c : '') + '.'; }   /* gate / late */
+    var dx = diffOf(c, la); if (dx && !dx.c && !diffOf(la, c)) return 'It has no ' + dx.r + '.';   /* cash / crash: his pick has one more sound */
     var df = diffOf(la, c); if (df) return 'It has ' + df.r + ' ' + { 'At the start': 'at the start', 'At the end': 'at the end', 'In the middle': 'in the middle' }[df.at] + (df.c ? ', not ' + df.c : '') + '.';   /* review 12: where, so tent/ten is plain */
     for (var i = 0; i < AFFIX.length; i++) { var f = AFFIX[i], pre = /-$/.test(f), x = f.replace(/-/g, ''); if (la.length < x.length + 3 || (pre && la.length < 7)) continue;   /* a prefix only on a long word: never re in refuse or red */
       var on = function (w) { return pre ? w.indexOf(x) === 0 : w.slice(-x.length) === x; }, stem = function (w) { return pre ? w.slice(x.length) : w.slice(0, -x.length); };
@@ -222,8 +223,10 @@
     if (LG && k === 'read' && !LG[a]) return 'Say each sound. Find the letters for each sound.';
     if (k === 'read' && it.chosen) { var rmr = readMiss(it, a); if (rmr) return rmr.replace(/^It /, a + ' '); }   /* review 12: How to do it after a miss keeps the miss card's lesson */
     if (k === 'read' && WSL[it.lv]) { var pl = readPile(it.lv, a), rr = rule(it);   /* J4 review 4 MUST 3: the same as How to do it: his own pile, or no unit rule */
-      if (/^([a-z]{1,4}|(short|long) [aeiou])$/.test(pl)) return a + ' has ' + pl + '.';
-      if (pileSay(a, pl)) return pileSay(a, pl);
+      var his = it.chosen && (pileSay(it.chosen, pl) || (/^[a-z]{1,4}$/.test(pl) && String(it.chosen).indexOf(pl) >= 0));   /* review 13: never a part his own pick has */
+      if (!his && /^([a-z]{1,4}|(short|long) [aeiou])$/.test(pl)) return a + ' has ' + pl + '.';
+      if (!his && pileSay(a, pl)) return pileSay(a, pl);
+      if (his) return 'Say each sound. Find the letters for each sound.';
       return pl && !/gap|hide|sentence|mean|\?|_/i.test(rr) ? rr : 'Say each sound. Find the letters for each sound.'; }
     return rule(it);
   }

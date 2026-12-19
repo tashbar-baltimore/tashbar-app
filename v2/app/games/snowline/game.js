@@ -237,7 +237,7 @@ function next() {
   if (!again && !R.race && !R.stretch && R.q.length >= STRETCH * 2 && R.k === R.q.length - STRETCH + 1) stretchStart();
   if (!again && R.twist && R.twist.left-- <= 0) twistEnd();
   if (!again && !R.race && !R.twist && R.q.length >= 15 && R.k === 9) twistStart();   /* the 5th gate from the end */
-  it.again = again; cur = it; armed = false; seq++; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
+  it.again = again; it.more = more; cur = it; armed = false; seq++; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
   const p = HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
   card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : more ? 'One more like it' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
     '<button class="sl-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5a3d0a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5a3d0a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="sl-how" id="how">How to do it</button></div>');
@@ -257,7 +257,7 @@ function howTo(it, after) {   /* after: what Got it does next (from the miss car
   const w = $('#why'); w.hidden = false; w.className = 'sl-why';
   const lm = lastMiss && document.querySelector('#skion') ? lastMiss : null; if (lm) it = lm.it;   /* opened over the miss card: the gate he just missed, its sounds and the rule first */
   const h = lm ? HP.howTo(it) : HP.howTo(it, B.judge(it.lv, it.i, '').right);   /* before he skis: no answer in it (review 4) */
-  w.innerHTML = '<h3>How to do it</h3>' + (lm ? HP.why(lm.it, lm.it.right) + '<p class="sl-rem"><b>Remember:</b> ' + esc(lm.rem) + '</p>' : '') + '<ol>' + h.steps.filter(s => !lm || lm.rem.indexOf(s.replace(/\.$/, '')) < 0).map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (lm && lm.it.kind === 'fit' && HP.safe(lm.it.right, lm.it.lv) ? '<p class="sl-ex">' + esc(lm.it.right) + ': ' + esc(HP.sounds(lm.it.right).join(' · ')) + '.</p>' : '') + (h.example && !lm ? '<p class="sl-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
+  w.innerHTML = '<h3>How to do it</h3>' + (lm ? HP.why(lm.it, lm.it.right) + '<p class="sl-rem"><b>Remember:</b> ' + esc(lm.rem) + '</p>' : '') + '<ol>' + h.steps.filter(s => !lm || (lm.rem.indexOf(s.replace(/\.$/, '')) < 0 && !(lm.it.kind === 'read' && / has /.test(s) && / (has|is) /.test(lm.rem))))   /* review 13: his miss line once (Remember), not again as a step */.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (lm && lm.it.kind === 'fit' && HP.safe(lm.it.right, lm.it.lv) ? '<p class="sl-ex">' + esc(lm.it.right) + ': ' + esc(HP.sounds(lm.it.right).join(' · ')) + '.</p>' : '') + (h.example && !lm ? '<p class="sl-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
   SP(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; W.pause(false); if (after) after(); };
 }
 function choose(lane) {
@@ -346,7 +346,7 @@ function passed(ok) {
   const it = cur; if (!it) return;
   if (R && R.pt && R.pt.ok == null) R.pt.ok = !!ok;
   if (ok) {
-    if (!it.again) { R.right++; R.answers.push(1); } R.asked += it.again ? 0 : 1;
+    if (!it.again && !it.more) { R.right++; R.answers.push(1); } R.asked += it.again || it.more ? 0 : 1;   /* review 13: 'One more like it' pays and counts in the race, but the score stays out of the run's 20 */
     if (!it.again && R.twist && !R.twist.done && R.twist.kind === 'crystal') { R.twist.got++; R.crystals = (R.crystals || 0) + 1; }
     else if (!it.again && R.twist && !R.twist.done) R.tpts = (R.tpts || 0) + 1;   /* review 9 MUST 2: on a whiteout or rush slope, each right twist gate is a head-start point too */
     if (!it.again) chaseStep(true);
@@ -359,7 +359,7 @@ function passed(ok) {
     if (R.streak === 10 && has('horn')) SFX.horn();
     challenge(); const run = R; tag(); setTimeout(() => { if (R === run) next(); }, W.zooming() || (R.twist && !R.twist.done && R.twist.kind === 'rush') ? 280 : 650);
   } else {
-    if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; } R.asked += it.again ? 0 : 1;
+    if (!it.again && !it.more) { R.answers.push(0); } if (!it.again) P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; R.asked += it.again || it.more ? 0 : 1;
     if (!it.again) chaseStep(false);
     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) { R.stretch.faced++; R.stretch.tg = 0; SFX.bells(); }   /* the sled's bells close in after a miss in the final stretch */
     if (!it.again) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
@@ -407,7 +407,7 @@ function afterBanner(fn) { setTimeout(function wait() { if (document.querySelect
 function finish() {
   if (R && R.twist && !R.twist.done) { twistEnd(true); }
   const r = R; R = null; cur = null; W.sled(null); W.ride(false); W.tuck(false); SFX.wind(false); K.music.stop();
-  const n = r.race ? RACE : RUN, ok = r.right, wasAll = B.levels.every(l => P.lv[l.id] && P.lv[l.id].pass);
+  const n = r.race ? RACE : Math.min(RUN, Math.max(1, r.asked)), ok = r.right, need = r.race ? RACE_PASS : Math.ceil(PASS * n / RUN),   /* review 13: of the gates he really skied (a race ends the run early) */ wasAll = B.levels.every(l => P.lv[l.id] && P.lv[l.id].pass);
   let html, say, win = false;
   if (r.race) {
     win = ok >= RACE_PASS; if (win) P.races[r.ch] = true;
@@ -417,17 +417,17 @@ function finish() {
       (win && g ? '<div class="sl-newgear"><small>New patrol gear</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>' : '');
     say = win ? 'You won the race! The sleds are on their way.' + (g ? ' New gear: ' + g.name + '.' : '') : 'So close! Try the race again.';
   } else {
-    const L = B.level(r.lv), stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {};
+    const L = B.level(r.lv), stars = ok >= n - 1 ? 3 : ok >= need ? 2 : 1, pass = ok >= need, old = P.lv[r.lv] || {};
     P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
     if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
     win = pass;
     html = '<h2>' + (pass ? 'Slope marked!' : 'Good run!') + '</h2>' + S.finish(stars) +
       '<p class="sl-res">' + ok + ' of ' + n + ' gates right on the first try' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
-      '<p class="sl-res2">' + (pass ? 'You marked this slope. The sleds can follow your line.' : 'Get ' + PASS + ' of ' + n + ' to mark it. Ski it again!') + '</p>' +
+      '<p class="sl-res2">' + (pass ? 'You marked this slope. The sleds can follow your line.' : 'Get ' + need + ' of ' + n + ' to mark it. Ski it again!') + '</p>' +
       (r.twist && r.twist.kind === 'crystal' ? '<p class="sl-chal' + (r.twist.got ? ' done' : '') + '">Crystal gates: ' + r.twist.got + ' of 3' + (r.twist.got ? ', a head start on the sled' : '') + '.</p><br>' : '') +
       (r.stretch && !(r.beatSled && r.chDone && CHALLENGE[r.ch] && /sled/i.test(CHALLENGE[r.ch][0])) ? '<p class="sl-chal' + (r.beatSled ? ' done' : '') + '">' + (r.beatSled ? 'You beat the sled in the final stretch.' : 'The sled won the final stretch. Next run!') + '</p><br>' : '') +
       (CHALLENGE[r.ch] && !(r.stretch && !r.beatSled && !r.chDone && /sled/i.test(CHALLENGE[r.ch][0])) ? '<p class="sl-chal' + (r.chDone ? ' done' : '') + '">' + (r.chDone ? '✓ Slope challenge done: ' : 'Slope challenge, next time: ') + esc(CHALLENGE[r.ch][0]) + '</p>' : '');
-    say = pass ? 'Slope marked! The sleds can follow your line.' : 'Good run! Get ' + PASS + ' right to mark it. Ski it again!';
+    say = pass ? 'Slope marked! The sleds can follow your line.' : 'Good run! Get ' + need + ' right to mark it. Ski it again!';
   }
   save();
   const card = () => endCard(r, html, say, win);
