@@ -58,7 +58,11 @@ Seat M4, session_01Ub8m74rdbD4AdrvAk2kRrp, lock `claude/claim-math-M4`, taken 20
 - Sky test run 13: FAILS 0, OKS 15. game-mistakes sky clean.
 - Left small: c9 snow reads as grey gravel; c7 and c11 look alike; Reb Ezra cut at 390; Storm Gate banner before the night is dark.
 
+## 2026-12-20 14:40 UTC: review rev4 (fresh agent): It teaches 4, EQ 4, OE 4, feel 4; 66 cards by hand all right
+- Taken from its small notes: the send-back counts only the card's slip or off by exactly the same amount; the teach card opens with the card's own why line; a missed "Which is odd/even?" card says the reason ("17 makes 8 pairs and 1 left over: odd."), not a plank count. Sky test run 14: FAILS 0, OKS 15.
+- Scores now: every GREAT-GAMES ingredient 4 except story 3 (waits on GAMES-SKY-7 pictures). Ideas for 5 (not needed): half the EQ "Check" cards false; OE cards on the pick turns.
+
 ## Next step
-- Fresh re-score of It teaches + EQ and OE pairs (rev4). Then GAMES-SKY-7 pictures when they arrive (story). Then the small looks above.
+- WAITS on GAMES-SKY-7 (11 payoff pictures, emailed 2026-12-20 11:20 UTC; check the Art Inbox / issue #1489). Then pictures when they arrive (story). Then the small looks above.
 - Sky test run 9 (send-back): FAILS 0, OKS 15 (2 roads show the teaching coming back). Next: fresh review of ingredient 11 + story/new + feel/pair. F2: play lesson then level for EQ OE PT EL AZ PU RO SD BX ES PY.
 - Sky test run 7 on this code: FAILS 0, OKS 15. Then a fresh re-score of "something new" (and the rest). When GAMES-SKY-7 arrives: check each, add to art/ with catalog rows, point CHPIC c1-c11 at game-sky-pay-<ch>, look at 1366 and 390, ask a re-score of story.

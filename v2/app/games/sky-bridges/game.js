@@ -383,12 +383,12 @@ function missNow(it) {
 /* after the fall and the climb back (or the teeter): one short line, then he builds it right (HoS 2026-12-16: "not a whole written text") */
 function miss(it, res) {
   missNow(it);
-  const sl = B.slip ? B.slip(it.lv, it.i) : null, dd = Number(it.sent) - Number(it.right), how = sl != null && String(sl) === String(it.sent) ? 'slip' : (dd < 0 ? 'short' : 'long') + (Math.abs(dd) <= 2 ? Math.abs(dd) : Math.abs(dd) % 10 === 0 ? 'ten' : 'far');
+  const sl = B.slip ? B.slip(it.lv, it.i) : null, dd = Number(it.sent) - Number(it.right), how = sl != null && String(sl) === String(it.sent) ? 'slip' : (dd < 0 ? 'short' : 'long') + Math.abs(dd);   /* rev4: off by exactly the same amount */
   const mk = it.lv + ':' + H.kind(it) + ':' + how; R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it;   /* rev3: the SAME mistake twice (the lesson's slip again, or off the same way), not just the same kind of card */   /* F1: the same mistake twice: after he builds it right, the teaching comes back */
   const a = it.right, short = Number(it.sent) < Number(a);
   const d = Math.abs(Number(a) - Number(it.sent)), cnt = isFinite(d) && d > 0 && Number.isInteger(d) ? d + (d === 1 ? ' plank ' : ' planks ') : '';   /* SKY-GDIR-2: say how many planks, so a 2-plank gap on a big fact is not missed */
   const what = cnt ? cnt + (short ? 'short! ' : 'too long! ') : (short ? 'Too short! ' : 'Too long! ');
-  const line = (it.by ? it.by + '\u2019s beam: ' + (cnt ? what : what.toLowerCase()) : what) + H.fact(it, a) + '.';   /* at most 10 words (GKIT's miss rule) */
+  const line = /^Which is/.test(String(it.t || '')) && it.w ? it.w : (it.by ? it.by + '\u2019s beam: ' + (cnt ? what : what.toLowerCase()) : what) + H.fact(it, a) + '.';   /* at most 10 words (GKIT's miss rule) */
   const steps = H.steps(it), whyl = it.op === 'ex' && it.w ? it.w : (steps[0] || '');   /* F1 (M2 review rev2): the level's own why line shows under the card, by the fallen beam */
   fixMode(it, line, whyl);
   S.speak(sayMath(line) + ' ' + sayMath(whyl) + ' Now you. Type ' + a + '.');
@@ -413,9 +413,9 @@ function sendFix() {
    an example, and from a lesson the way back to it. The road waits (no storm, no clock) until he is ready. */
 function teachAgain(it, then) {
   R.teach = null; const run = R, h = H.howTo(it), w = $('#why'); w.hidden = false; armed = false; W.storm(false);
-  w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="sk-ex">' + esc(h.example) + '</p>' : '') +
+  w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3>' + (it.op === 'ex' && it.w ? '<p class="sk-whyline">' + esc(it.w) + '</p>' : '') + '<ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="sk-ex">' + esc(h.example) + '</p>' : '') +
     '<div class="sk-endbtns">' + go('Keep building', 'gotit') + (FROM ? '<button class="sk-plain" id="relearn">Back to the lesson</button>' : '') + '</div>';
-  S.speak('The same mistake again. Let\u2019s look at how. ' + h.steps.join(' '));
+  S.speak('The same mistake again. Let\u2019s look at how. ' + (it.op === 'ex' && it.w ? sayMath(it.w) + ' ' : '') + h.steps.join(' '));
   $('#gotit').onclick = () => { w.hidden = true; if (R === run) { W.storm(true); then(); } };
   if (FROM) $('#relearn').onclick = backToLesson;
 }

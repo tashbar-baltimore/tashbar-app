@@ -1,0 +1,44 @@
+{
+ "batch": "SKY-M4 re-review (rev4): why line on every miss, send-back only on the same mistake, EQ and OE match their lessons (EQ2 climbs), a chapter line on every road",
+ "reviewer": "fresh agent (built none of the Sky Bridges)",
+ "date": "2026-12-20",
+ "kind": "great-games review (ingredient 11 and the EQ / OE pairs)",
+ "how": "Read GREAT-GAMES ingredient 11, rev3, the lessons g1-math/eqs.js (sums 5 to 10, + on both sides, the ? on either side, true or not, Dovid's 'What went wrong? Fix it') and g2-math/num1.js (make pairs, doubles, count by 2s, the ones digit to 99; Naftali says 7 is even), and the rev3 diff of bank.js, game.js, help.js. Played the built site (localhost:8765) with Playwright at device scale 1 and looked at the screenshots (scratchpad rev4/): EQ 1366 three roads, EQ2 1366 one road, OE 1366, OE 390, AZ 1366 two roads and AZ 390. Send-back tests by sending the bank's slip (B.slip) or chosen wrong numbers on 'type' turns of one card kind only, every other card right.",
+ "sendback_tests": [
+  { "road": "EQ 1366", "made": "the slip twice on 'a + b = c + ?' (typed the total 9, then 8)", "result": "teach card after the second, after he built it right: 'The same mistake again. Let's look at how.' Steps: '= means both sides are the same amount', 'Add up the full side. Then find what makes the other side the same.' Example '3 + 4 = 2 + ?. 3 + 4 = 7. 2 + 5 = 7. So 5.' Fits the card kind and the slip.", "pass": true },
+  { "road": "EQ 1366", "made": "three different mistakes on 'a + b = c + ?': the slip (9), 1 short (3 for 4), 7 too long (10 for 3)", "result": "no teach card", "pass": true },
+  { "road": "EQ 1366", "made": "the slip on 'a + b = c + ?' and the slip on a 'Fix it' card (two kinds)", "result": "no teach card", "pass": true },
+  { "road": "AZ 1366", "made": "forgot ÷ 2 twice on Triangle (42 for 21, 66 for 33)", "result": "teach card; example 'base 13, height 4. 13 × 4 = 52. ÷ 2 = 26.' fits; but step 1 is the parallelogram line (the level's two steps, not the triangle step)", "pass": true },
+  { "road": "AZ 390", "made": "three different mistakes on Triangle: the slip (60), 1 short (29), 7 too long (35)", "result": "no teach card", "pass": true },
+  { "road": "AZ 1366", "made": "two unrelated over-guesses on Triangle: 38 for 33 (+5), 38 for 30 (+8)", "result": "teach card fired: the 'far' bucket counts any two misses more than 2 off the same way as 'the same mistake', not 'the same amount'", "pass": "loose" },
+  { "road": "OE 1366", "made": "the lesson's slip twice on 'Which is odd?' (tapped an even)", "result": "teach card: 'Make pairs. One left over: odd. None left over: even.' / 'Big numbers: look at the ones.' Example '8, 7, 4. 7 makes 3 pairs and 1 left over. 7 is odd.' Fits.", "pass": true },
+  { "road": "OE 390", "made": "three different mistakes on 'Which is even?'", "result": "no teach card", "pass": true }
+ ],
+ "why_line": "Shown on every miss, under the card, at 1366 and 390: EQ 'Both sides must be the same. 5 + 4 = 9. 7 + 2 = 9 too.'; AZ 'A triangle is half of a rectangle: 12 × 5 = 60. ÷ 2 = 30.'; OE 'Look at the ones: 8 is even, so 48 is even.' Fixed.",
+ "road_end_line": "Names the chapter: EQ and EQ2 'One road closer to the cheder!' (c1), OE 'The flour cart is one road closer!' (c2), AZ 'The sefarim are one road closer to the shul!' (c8). The picture under it is still the same generic cliff of villagers (waits on GAMES-SKY-7).",
+ "scores": {
+  "teaches": 4,
+  "feel": 4
+ },
+ "pairs": {
+  "EQ": { "lesson": "g1-math/eqs", "score": 4, "why": "Now the lesson's numbers and skill: all 24 cards are sums 7 to 10, + on both sides, the ? on the right or in the middle (the lesson's Level 2), six 'Check: ... Each side = ?' cards and six 'is not true. Fix it' cards (the lesson's Dovid). The slip is the lesson's own (writing the total). Teens, take away and the start unknown moved to EQ2, which opens after. Short of 5: every Check card is true, so he works out the sides but never finds by himself that a sentence is NOT true; the 'not true' cards tell him first.", "change": "Make half the Check cards false (e.g. 'Check: 6 + 3 = 4 + 4. Left side = ?' then 'Right side = ?', or the friend's 'It fits / Fix it' move with a true-or-false sentence) so he decides true or not as the lesson does." },
+  "OE": { "lesson": "g2-math/num1", "score": 4, "why": "Now he decides: 'Which is odd? 14, 17, 12', 'Which is even? 63, 25, 48' (the ones digit, 2-digit numbers to 90), socks to pairs with 1 left over (the why line says 'so 15 is odd'), count by 2s from odd and even starts. The slip is the lesson's (calling an even the odd one, or an odd the even one), and the teach example is the lesson's pairs. Short of 5: a typed 'Which is' card is a copy of one of three numbers on the card, and its miss banner speaks in planks ('15 planks too long! ... Even = 48'), which means nothing for odd or even.", "change": "On 'Which is odd/even' misses drop the plank count and say the decision in one line ('63 ends in 3: odd. 48 ends in 8: even.'); keep these cards on the pick/who turns rather than the keypad." }
+ },
+ "feel": "4: roads run clean with no page errors at either size; misses show the fall, the why line and BUILD IT RIGHT; the teach card stops the storm and waits for Keep building. The plank count on odd/even misses reads oddly.",
+ "wrong_answers": [],
+ "cards_checked_by_hand": "All 66 cards of EQ (24), EQ2 (18) and OE (24): every key, slip and why line worked out by hand (e.g. 6 + 1 = 2 + 4 not true, fix 2 + 5; 17 − 8 = 5 + 4; ? − 9 = 6 + 6 is 21; 'Which is even? 59, 90, 77' is 90; 13 socks is 6 pairs; 3, 5, 7 then 9). All right; each 'Which is' card has exactly one odd (or one even).",
+ "page_errors": [],
+ "below4": [],
+ "notes": [
+  "Ingredient 11 is now 4: the why line shows on every miss; the send-back needs the same slip (or the same direction) on the same kind of card and does not fire on two different mistakes; EQ and OE are the lessons' skills and numbers; levels climb (EQ to EQ2).",
+  "Send-back is looser than claimed: two random misses more than 2 off in the same direction (AZ +5 and +8) count as 'the same mistake' (how = long/short + 'far'). Not a fail (both were over-guesses), but it is not 'the same amount'. Suggest: 'far' only fires on the bank's slip, or on two misses off by the same amount.",
+  "The teach card shows the level's two steps, not the step for the mistake: after two 'forgot ÷ 2' triangle misses, step 1 is the parallelogram line. It also never names what went wrong. Suggest one line first: 'You used base × height. A triangle is half: ÷ 2.' (the card's own why line works).",
+  "Road-end pictures are still the one generic cliff (art waits on GAMES-SKY-7); the lines now name each chapter.",
+  "Sound not heard (headless)."
+ ],
+ "verdict": "Ingredient 11 at 4; EQ 4, OE 4. No wrong answers. Passes on ingredient 11.",
+ "screens": [
+  "rev4/EQ-same-intro,miss1,miss2,teach,end", "rev4/EQ-diff-*", "rev4/EQ2-intro,b1,b5,b9,b13,end",
+  "rev4/OE-intro,b1,b5,b9,b13,miss1,miss2,teach,end", "rev4/OE390-*", "rev4/AZ-same-teach, AZ-diff-miss1,miss2 (390), AZ-far-teach"
+ ]
+}
