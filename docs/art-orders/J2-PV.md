@@ -1,5 +1,7 @@
 # Order J2-PV (2026-12-18) · status: DRAFT, NOT SENT (the image account's address is not in this session; any session that has it: send this as written, then mark SENT with the thread)
 
+**ARRIVED 2026-12-20 ~04:00 UTC (email reply), ALL 4 IN THE LIBRARY** (`g2pv-van-leaves`, `g2pv-zeidy-slip`, `g2pv-load-van`, `g2pv-zeidy-phone`). Checked by the HoS's session: match their lines and the cast (Zeidy, boys in kippahs), no writing on slips, boxes or van. Next: J2 uses them in the lessons (pv1 Done `PIC`, pv2/pv3/pv4 `PIC.scene`).
+
 **SENT 2026-12-20 ~03:30 UTC** by the HoS's session (from rabbikhaver@ to the image account, subject "Picture order J2-PV: ...", reference pictures attached). Pictures will arrive in the Tashbar Art Inbox; bring them in as the checklist below says.
 
 For: **Grade 2 place value, g2-math pv1-pv4** (`v2/app/g2-math/`), job J2 (session_011PPoh7dQTVdUjpbgqAYbC3). Asked by the fresh review (`docs/v2-gallery/reviews/g2-math-j2-fresh-2.json`): each lesson's picture score is 4 because its one scene does not show its own story. Catalog searched 2026-12-18 (Zeidy, van, phone, slip): nothing fits.
