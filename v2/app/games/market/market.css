@@ -324,3 +324,18 @@ button.mk-tk { cursor: pointer; border-radius: 6px; } button.mk-tk:hover { backg
 @keyframes mk-walkhop { 0% { opacity: 1; transform: translateX(-110%); } 20% { transform: translateX(12vw) translateY(-40px) rotate(-6deg); } 40% { transform: translateX(32vw) translateY(0); } 55% { transform: translateX(46vw) translateY(-60px) rotate(8deg) scale(1.1); } 70% { transform: translateX(60vw) translateY(0); } 99% { opacity: 1; transform: translateX(100vw); } 100% { opacity: 0; transform: translateX(100vw); } }
 @media (prefers-reduced-motion: reduce) { .mk-walker.go.hop { animation: none; } }
 .mk-boss .mk-dusk { transition: opacity 1.2s ease; background: linear-gradient(#0b1440, #3a2a5a); }
+/* F2: he makes the picture graph (g1-math/graph): faint pictures he fills from the bottom */
+.mk-gcell { padding: 0; margin: 0; border: 0; border-bottom: 1px dashed #c9b48a; background: transparent; cursor: pointer; line-height: 0; }
+.mk-gcell img { opacity: .18; }
+.mk-gcell.on img { opacity: 1; }
+.mk-gcell:hover img { opacity: .5; }
+.mk-gcell.mk-glow { box-shadow: 0 0 10px 3px rgba(255,213,74,.9); }
+.mk-col.set .mk-marks { outline: 3px solid rgba(255,201,60,.6); border-radius: 6px; }
+/* F2: he makes the picture graph (g1-math/graph): faint pictures he fills from the bottom */
+.mk-gcell { padding: 0; margin: 0; border: 0; border-bottom: 1px dashed #c9b48a; background: transparent; cursor: pointer; line-height: 0; }
+.mk-gcell img { opacity: .18; }
+.mk-gcell.on img { opacity: 1; }
+.mk-gcell:hover img { opacity: .5; }
+.mk-gcell.mk-glow { box-shadow: 0 0 10px 3px rgba(255,213,74,.9); }
+.mk-col.set .mk-marks { outline: 3px solid rgba(255,201,60,.6); border-radius: 6px; }
+.mk-bstack { height: 198px; } @media (max-width: 760px) { .mk-bstack { height: 158.4px; } }

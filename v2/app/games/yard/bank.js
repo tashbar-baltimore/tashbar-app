@@ -176,7 +176,7 @@ var GC_GAMES = {};
     { id: 'K3', ch: 'c00', op: 'hop', as: 'K3', skill: TEN, name: 'Make a beam: what makes 10?', items: function () { return range(1, 9).map(function (k) { return [k, 10]; }); } },
     { id: 'K4', ch: 'c00', op: 'jump', as: 'J1', skill: JT, name: 'Put together, take away', items: function () {   /* within 10: a + b, and a - b (1.0 writes a take-away jump as a minus number) */
       var o = []; range(1, 9).forEach(function (a) { range(1, 10 - a).forEach(function (b) { o.push([a, b]); }); range(1, a).forEach(function (b) { if (b < a) o.push([a, -b]); }); }); return o; } },
-    { id: 'K5', ch: 'c00', op: 'jump', as: 'J1', skill: TENS, name: 'Count by tens', items: function () { return range(1, 8).map(function (t) { return [t * 10, 10]; }); } }
+    { id: 'K5', ch: 'c00', op: 'jump', as: 'J1', skill: TENS, name: 'Count by tens', items: function () { return range(1, 9).map(function (t) { return [t * 10, 10]; }); } }
   ];
   var AS = {}; C00.forEach(function (l) { AS[l.id] = l.as; });
   Array.prototype.unshift.apply(Y.levels, C00);

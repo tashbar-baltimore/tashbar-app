@@ -66,7 +66,7 @@
     if (op === 'part') { var ps = String(n).split('').map(function (c, i) { return i === d[1] ? '{in}' : String(Number(c) * WORTH[i]); }).filter(function (x) { return x !== '0'; });
       return { html: '<span class="yd-eq"><b>' + n + '</b> = ' + ps.join(' + ') + '</span>', say: words(n) + ' is ' + ps.map(function (x) { return x === '{in}' ? 'what' : words(x); }).join(' plus ') + '?', tag: 'The missing part', long: true }; }
     if (op === 'join') { var js = [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }); return { html: '<span class="yd-eq">' + js.join(' + ') + ' = {in}</span>', say: 'Load ' + js.map(words).join(' plus ') + '.', tag: 'Squeeze it back: load it' }; }
-    if (op === 'cmp') return { html: 'Which is bigger: <b>' + d[0] + '</b> or <b>' + d[1] + '</b>?{in}', say: 'Which load is bigger, ' + words(d[0]) + ' or ' + words(d[1]) + '? Or are they the same?', tag: 'Compare the loads' };
+    if (op === 'cmp') return { html: 'Which is bigger: <b>' + fmt(d[0]) + '</b> or <b>' + fmt(d[1]) + '</b>?{in}', say: 'Which load is bigger, ' + words(d[0]) + ' or ' + words(d[1]) + '? Or are they the same?', tag: 'Compare the loads' };
     if (op === 'near') { var un = Number(d[2]) - Number(d[1]) === 100 ? 'hundred' : 'ten', rp = un === 'ten' ? 'ones' : 'tens';   /* YARD-R: he builds the rounded number; the rule is on the card, so a halfway number has one answer */
       return { html: 'Round <b>' + d[0] + '</b> to the nearest ' + un + '. <span class="yd-eq"><b>' + d[0] + '</b> → {in}</span><small class="yd-rule">' + (un === 'ten' ? 'Ones' : 'Tens') + ' digit 5 or more? Round up.</small>', say: 'Round ' + words(d[0]) + ' to the nearest ' + un + '. Look at the ' + rp + ' digit. 5 or more? Round up. Then load it.', tag: 'Round it', long: true }; }
     if (op === 'est') { var bb = Number(d[1]), eu = Number(d[2]) === 100 ? 'hundred' : 'ten'; return { html: 'Round each to the nearest <b>' + eu + '</b>. <span class="yd-eq"><b>' + d[0] + ' ' + (bb < 0 ? '−' : '+') + ' ' + Math.abs(bb) + '</b> ≈ {in}</span>', say: 'About how much is ' + words(d[0]) + (bb < 0 ? ' minus ' : ' plus ') + words(Math.abs(bb)) + '? Round each to the nearest ' + eu + '. Then load it.', tag: 'Estimate', long: true }; }
@@ -207,7 +207,7 @@
     if (op === 'has') return a + ' has ' + d[1] + ' in the ' + PLACE[d[0]] + '.';
     if (op === 'stretch') return d[0] + ' = ' + a + '.';
     if (op === 'part') return 'The missing part is ' + a + '.';
-    if (op === 'cmp') return d[0] + (a === '<' ? ' is less than ' : a === '>' ? ' is more than ' : ' is the same as ') + d[1] + '.';
+    if (op === 'cmp') return fmt(d[0]) + (a === '<' ? ' is less than ' : a === '>' ? ' is more than ' : ' is the same as ') + fmt(d[1]) + '.';
     if (op === 'order') return 'Smallest first: ' + a + '.';
     if (op === 'near') { var lo = Number(d[1]), hi = Number(d[2]), v = Number(d[0]), hu = hi - lo === 100, dg = hu ? Math.floor(v / 10) % 10 : v % 10;   /* YARD-R: the same rule as the card */
       return v + ': the ' + (hu ? 'tens' : 'ones') + ' digit is ' + dg + '. Round ' + (dg >= 5 ? 'up' : 'down') + ': ' + a + '.'; }
@@ -258,7 +258,7 @@
   var PL = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands'], PL1 = ['one', 'ten', 'hundred', 'thousand', 'ten thousand', 'hundred thousand'];
   function hl(n, at) { var c = fmt(n).split(''), k = -1; return c.map(function (x) { if (x === ',') return x; k++; return at.indexOf(k) >= 0 ? '<mark class="tly-lit">' + x + '</mark>' : x; }).join(''); }
   function bigCard(lv, d) {
-    if (lv === 'M1') return { html: 'Write it in digits: <b>' + words(d[0]) + '</b>{in}', say: 'Write it in digits. ' + cap(words(d[0])) + '.', tag: 'Write the number', long: true };
+    if (lv === 'M1') return { html: 'Write it in digits: <b>' + words(d[0]) + '</b> {in}', say: 'Write it in digits. ' + cap(words(d[0])) + '.', tag: 'Write the number', long: true };
     if (lv === 'M2') { var c = String(d[1]);
       if (d[0] === 0) return { html: 'In <b>' + hl(d[1], [d[2], d[3]]) + '</b>, the first bright ' + c.charAt(d[2]) + ' is worth how many times the second?{in}', say: 'In ' + words(d[1]) + ', the first bright ' + c.charAt(d[2]) + ' is worth how many times the second?', tag: '10 times the next', long: true };
       if (d[0] === 1) return { html: '10 times as much as <b>' + fmt(d[1]) + '</b> = {in}', say: 'What is ten times as much as ' + words(d[1]) + '?', tag: '10 times as much', long: true };
@@ -291,8 +291,8 @@
         : { html: UTHING[d[1]] + ' <b>' + fmt(d[2] * U[4]) + ' ' + U[3] + '</b>' + ULONG[d[1]] + '. How many ' + U[1] + '?{in}<small class="yd-rule">1 ' + U[0] + ' = ' + fmt(U[4]) + ' ' + U[3] + '</small>', say: UTHING[d[1]] + ' ' + d[2] * U[4] + ' ' + U[3] + ULONG[d[1]] + '. How many ' + U[1] + '?', tag: 'Small to big', long: true }; }
     if (lv === 'X3') return { html: '<span class="yd-eq"><b>' + xp(d) + '</b> = {in}</span>', say: 'Work it out in the right order: brackets first, then times and divide, then plus and minus.', tag: 'Right order', long: true };
     if (lv === 'Z1') { var eq = k === 0 ? 'n − ' + d[1] + ' = ' + d[2] : k === 1 ? d[1] + ' + n = ' + d[2] : k === 2 ? d[1] + ' × n = ' + d[2] : 'n ÷ ' + d[1] + ' = ' + d[2];
-      return { html: 'Find n. <span class="yd-eq"><b>' + eq + '</b></span> n = {in}', say: 'Find n in ' + eq.replace('n', 'n') + '.', tag: 'Find the letter', long: true }; }
-    if (lv === 'M7') { if (k === 2) return { html: 'Write it in digits: <b>' + bw(d[1]) + '</b>{in}', say: 'Write it in digits. ' + cap(bw(d[1])) + '.', tag: 'Billions', long: true };
+      return { html: 'Find n. <span class="yd-eq"><b>' + eq + '</b></span><br>So n = {in}', say: 'Find n in ' + eq.replace('n', 'n') + '.', tag: 'Find the letter', long: true }; }
+    if (lv === 'M7') { if (k === 2) return { html: 'Write it in digits: <b>' + bw(d[1]) + '</b> {in}', say: 'Write it in digits. ' + cap(bw(d[1])) + '.', tag: 'Billions', long: true };
       return { html: '<span class="yd-eq"><b>' + fmt(d[1]) + ' ' + (k === 0 ? '×' : '÷') + ' 10<sup>' + d[2] + '</sup></b> = {in}</span>', say: 'What is ' + bw(d[1]) + (k === 0 ? ' times ' : ' divided by ') + 'ten to the ' + ['', '', 'second', 'third', 'fourth', '', 'sixth'][d[2]] + '?', tag: 'Powers of ten', long: true }; }
     return { html: 'The <b>' + (k === 0 ? 'GCF' : 'LCM') + '</b> of <b>' + d[1] + '</b> and <b>' + d[2] + '</b> = {in}<small class="yd-rule">' + (k === 0 ? 'GCF: the biggest number that goes into both.' : 'LCM: the smallest number both count to.') + '</small>', say: 'What is the ' + (k === 0 ? 'greatest common factor' : 'least common multiple') + ' of ' + d[1] + ' and ' + d[2] + '?', tag: k === 0 ? 'GCF' : 'LCM', long: true };
   }

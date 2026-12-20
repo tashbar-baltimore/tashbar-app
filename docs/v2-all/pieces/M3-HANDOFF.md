@@ -47,3 +47,23 @@ Older history: `builders-yard-HANDOFF.md` (2G), `J2-HANDOFF.md` (pv levels), car
 - Checks: game-mistakes yard clean; taps Q2, C1, V3, M5, N1, G1 ok; play Q2, V3, M5, N1, G1 ok at 390.
 - Review 2 saved: docs/v2-gallery/reviews/yard-m3-all-2.json.
 - Next: merge v2-all, read docs/v2-all/UPGRADE-PROMPT-2026-12-20.md and follow its order (games first).
+
+## Step: upgrade prompt 2026-12-20 (games first, F1)
+- Merged v2-all; read UPGRADE-PROMPT-2026-12-20.md, TEACH-PRACTICE-DEEPEN.md, GREAT-GAMES ingredient 11.
+- Same miss twice on one level in a run: the level's teaching card opens ("Let us learn it again." + its steps and example) before he goes on. Checked on Q5 at 390, no errors. The send-back to the lesson itself is the shared F4 (open), not built here.
+- Next: a fresh reviewer scores Yard on ingredient 11 and the lesson-to-level pairs (F2); fix each under 4.
+
+## Step: ingredient 11 "It teaches", review 1 (docs/v2-gallery/reviews/yard-m3-teach.json: a3 b4 c4 d3 e4 f3, overall 3)
+Done in this step:
+- Each lesson opens its own level: the yard reads `?lv=A4,A2` (first not passed). half.js: count20→K2, tens1→K5, tens2→A2, tens3→A3, tens4→A4, pv1→A4,A2. K5 now counts by tens to 100.
+- Re-teach: the same KIND of mistake (miss line with numbers out) twice or more opens "Let us learn it again." with the picture of his order and his order's worked line, every time it repeats.
+- Mixed review: the last three earlier levels of this yard come back even if he never played them (a boy straight from a lesson), plus every level he passed.
+- Commas on every sign, card and miss line (5,443). Z1: "So n = ?" on its own line. M1/M7 space before the slot.
+- Checks: game-mistakes clean (25,276); taps Q2, C1, V3, M5, N1, G1 ok; play Q2, Q4, M5, K1, Z1, M1 ok; A4 from a lesson: review A2/A3, re-teach card seen at 1366.
+- half.js: 2 fails, neither this seat's: switch-yard grammar/g3-66 map line; g2-math/pv1 test expects Finish on a missed SHOW ME, the new F3 "Learn it again" gate (M1) changed that.
+Next (from the review's list, in order):
+1. g0 join / take: K4 mixes take-aways into "Put together"; split it (a put-together level and a take-away level, to 10, and to 20 for the lesson that goes to 20); g0 count: K1 stops at 10, lesson to 20 (open K1,K2).
+2. g2 add4: more orders that need a trade. est2: an "is it about right?" order. pv5c: compare orders, more than 12. conv6: a line-plot level.
+3. Grow the small banks (K1-K5, M3, G1, Z1); one line on every miss (N1, V5 give 2-3).
+4. Plain words: "Which place decides?" → "Which place shows it?"... see the review's words list (7 lines).
+5. Then a fresh re-review of ingredient 11 and the 10 GREAT-GAMES points.

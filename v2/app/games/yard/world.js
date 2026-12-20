@@ -270,7 +270,7 @@ export async function createYard(canvas) {
     scene.add(w); return w;
   }
   /* number boards over wagons (for comparing and lining up) */
-  function board(text, hot) { const c = document.createElement('canvas'); c.width = 320; c.height = 140; const x = c.getContext('2d');
+  function board(text, hot) { text = String(text).replace(/\d{4,}/g, m => m.replace(/\B(?=(\d{3})+(?!\d))/g, ','));   /* every number on a sign has its commas (M3 review 2: 4567 read as 4,567) */ const c = document.createElement('canvas'); c.width = 320; c.height = 140; const x = c.getContext('2d');
     x.fillStyle = hot === 'wrong' ? '#ffd9cf' : hot ? '#ffe07a' : '#fff3d8'; x.strokeStyle = '#6b4320'; x.lineWidth = 12; x.beginPath(); x.roundRect(8, 8, 304, 124, 26); x.fill(); x.stroke();
     x.fillStyle = '#2b1d10'; x.font = '900 ' + (String(text).length > 6 ? 70 : 92) + 'px Andika, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 160, 76, 284);
     if (hot === 'wrong') { const tw = Math.min(284, x.measureText(text).width); x.strokeStyle = '#c0392b'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(160 - tw / 2 - 6, 80); x.lineTo(160 + tw / 2 + 6, 72); x.stroke(); }   /* YARD-CS3-FIX2: his wrong number, crossed out on the wagon's own sign (RULES 15) */   /* big loads (754,320; '1: 754,320') fit the board */

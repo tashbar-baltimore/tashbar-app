@@ -49,16 +49,16 @@
       ['big', [4, 2], 'Avi wants the bigger piece. Give it to him.', 'A half is bigger than a quarter: the pie in <b>2 parts</b> has the big pieces.']
     ] },
     { id: 'B2', skill: 'BAKE.FRAC.L02', lesson: 'g2-math/frac1', name: 'Fair shares', words: NM2, items: [
-      ['share', 6, 3, 'Six rolls for three families. Share them fairly.', 'Fair shares are <b>the same</b>: 2 rolls on each plate.'],
+      ['cut', 2, 'Two boys share this pie. Cut it in halves.', 'Halves are <b>2 equal parts</b>. One cut right through the middle.'],
       ['cut', 3, 'Three brothers share this pie. Cut it in thirds.', 'Thirds are <b>3 equal parts</b>. Cut from the middle out, 3 times, evenly.'],
       ['box', 3, 1, 'Yaakov wants one third. Box it.', 'The pie is in 3 equal parts. <b>One part</b> is one third.'],
       ['cut', 4, 'Four cousins share this pie. Cut it in fourths.', 'Fourths are <b>4 equal parts</b>. Two cuts through the middle, across each other.'],
       ['big', [3, 4], 'Which piece is bigger? Give Chaim the bigger one.', 'A third is bigger than a fourth. <b>Fewer parts</b> means bigger parts.'],
-      ['share', 8, 2, 'Eight rolls for two boys. Share them fairly.', 'Deal them out one at a time: <b>4 rolls each</b>.'],
+      ['box', 2, 1, 'Eli wants one half. Box it.', 'The pie is in 2 equal parts. <b>One part</b> is one half.'],
       ['box', 4, 3, 'The Gold family wants 3 fourths. Box them.', '3 fourths is <b>3 of the 4</b> equal parts.'],
       ['cut', 3, 'Three brothers want fair pieces. Cut it in thirds.', 'Thirds: <b>3 equal parts</b>, each cut from the middle to the edge.'],
       ['box', 3, 3, 'The shul wants the whole pie. Box it.', 'The whole pie is <b>3 thirds</b>. Box all 3.'],
-      ['share', 12, 4, 'Twelve rolls for four families. Share them fairly.', 'Fair shares: <b>3 rolls on each plate</b>.']
+      ['box', 4, 1, 'Moshe wants one fourth. Box it.', 'The pie is in 4 equal parts. <b>One part</b> is one fourth.']
     ] },
     { id: 'B3E', skill: 'MATH.FRAC.L04.02', lesson: 'g3-math/frac3e', name: 'Name the part', items: [
       ['tray', 4, 3, 'The Kahns want 3/4 of the honey cake.', 'The bottom, <b>4</b>: cut 4 equal pieces. The top, <b>3</b>: box 3 of them.'],
@@ -68,7 +68,7 @@
       ['tray', 8, 3, 'Avi wants 3/8 of the honey cake.', 'The bottom, <b>8</b>: cut 8 equal pieces. The top, <b>3</b>: box 3.'],
       ['tray', 2, 1, 'Rabbi Stern wants 1/2 of the honey cake.', 'The bottom, <b>2</b>: cut 2 equal pieces. The top, <b>1</b>: box 1.'],
       ['tray', 6, 1, 'Chaim wants 1/6 of the honey cake.', 'The bottom, <b>6</b>: cut 6 equal pieces. The top, <b>1</b>: box 1.'],
-      ['tray', 4, 4, 'The shul wants 4/4 of the honey cake.', 'The bottom, <b>4</b>: cut 4 equal pieces. The top, <b>4</b>: box all 4, the whole cake.'],
+      ['tray', 6, 4, 'The Levins want 4/6 of the honey cake.', 'The bottom, <b>6</b>: cut 6 equal pieces. The top, <b>4</b>: box 4 of them.'],
       ['tray', 8, 5, 'The Golds want 5/8 of the honey cake.', 'The bottom, <b>8</b>: cut 8 equal pieces. The top, <b>5</b>: box 5.'],
       ['tray', 3, 2, 'Yaakov wants 2/3 of the honey cake.', 'The bottom, <b>3</b>: cut 3 equal pieces. The top, <b>2</b>: box 2.'],
       ['name', 5, 2, 'The Kahns took 2 pieces. Write their label.', '5 equal pieces, 2 in the box: <b>2/5</b>. Top: in the box. Bottom: all the pieces.'],
@@ -85,7 +85,7 @@
       ['line', 6, 5, 'Rabbi Stern wants 5/6 of the babka. Cut there.', '6 equal jumps. Count <b>5 jumps</b> from 0.'],
       ['line', 8, 3, 'Moshe wants 3/8 of the babka. Cut there.', '8 equal jumps. Count <b>3 jumps</b> from 0.'],
       ['line', 3, 1, 'Avi wants 1/3 of the babka. Cut there.', '3 equal jumps. <b>1 jump</b> from 0 is 1/3.'],
-      ['line', 4, 4, 'The shul wants 4/4 of the babka. Cut there.', '4/4 is <b>all 4 jumps</b>: the whole babka, at 1.'],
+      ['line', 6, 5, 'Zeidy wants 5/6 of the babka. Cut there.', 'The line has 6 equal jumps. Count <b>5 jumps</b> from 0.'],
       ['line', 8, 6, 'The Golds want 6/8 of the babka. Cut there.', '8 equal jumps. Count <b>6 jumps</b> from 0.'],
       ['line', 6, 2, 'Chaim wants 2/6 of the babka. Cut there.', '6 equal jumps. Count <b>2 jumps</b> from 0.'],
       ['line', 4, 1, 'Yaakov wants 1/4 of the babka. Cut there.', '4 equal jumps. <b>1 jump</b> from 0 is 1/4.'],
@@ -104,7 +104,6 @@
       ['equal', 2, 1, 8, 'Rabbi Stern got 1/2 of a tray. Box the same amount.', '1/2 = 4/8: <b>4 of the 8</b> pieces cover the same.'],
       ['equal', 4, 2, 8, 'The Golds got 2/4 of a tray. Box the same amount.', '2/4 = 4/8: <b>4 of the 8</b> pieces cover the same.'],
       ['equal', 3, 3, 6, 'The shul got 3/3 of a tray. Box the same amount.', '3/3 is the whole tray = 6/6: <b>all 6</b> pieces.'],
-      ['equal', 4, 2, 2, 'Yaakov got 2/4 of a tray. Box the same amount.', '2/4 = 1/2: <b>1 of the 2</b> big pieces covers the same.'],
       ['same', [1, 2], [2, 4], 'Two pans of kugel. Give the bigger share, or ring Same!', '1/2 = 2/4: <b>the same</b> amount of kugel.'],
       ['same', [2, 3], [4, 6], 'Two pans of kugel. Give the bigger share, or ring Same!', '2/3 = 4/6: <b>the same</b> amount of kugel.'],
       ['same', [2, 4], [3, 8], 'Two pans of kugel. Give the bigger share, or ring Same!', '2/4 = 4/8, more than 3/8: <b>2/4 is bigger</b>.'],
@@ -125,16 +124,16 @@
       ['wholes', 6, 12, 'Rabbi Stern wants 12/6 of a tray. Send whole trays.', '12/6: 12 sixths, 6 in each tray. <b>2 whole trays</b>.']
     ] },
     { id: 'B3D', skill: 'MATH.FRAC.L04.05', lesson: 'g3-math/frac3d', name: 'Which is more?', items: [
-      ['cmp', [1, 4], [1, 2], 'Chaim is hungry. Give him the bigger share.', '1/2 is more than 1/4. Same top: <b>fewer pieces, bigger pieces</b>.'],
+      ['cmp', [1, 4], [1, 2], 'Chaim is hungry. Give him the bigger share.', '1/2 is more than 1/4. Both have the same number of pieces. <b>Fewer cuts make bigger pieces</b>.'],
       ['cmp', [3, 8], [5, 8], 'Avi wants more kugel. Give him the bigger share.', '5/8 is more than 3/8. Same bottom: <b>more pieces is more</b>.'],
-      ['cmp', [2, 3], [2, 6], 'Moshe wants the bigger share. Give it to him.', '2/3 is more than 2/6. Same top: <b>thirds are bigger than sixths</b>.'],
+      ['cmp', [2, 3], [2, 6], 'Moshe wants the bigger share. Give it to him.', '2/3 is more than 2/6. Both have the same number of pieces. <b>thirds are bigger than sixths</b>.'],
       ['cmp', [1, 6], [4, 6], 'Zeidy wants the bigger share. Give it to him.', '4/6 is more than 1/6. Same bottom: <b>4 pieces beat 1</b>.'],
-      ['cmp', [3, 4], [3, 8], 'The Kahns want the bigger share. Give it to them.', '3/4 is more than 3/8. Same top: <b>fourths are bigger than eighths</b>.'],
+      ['cmp', [3, 4], [3, 8], 'The Kahns want the bigger share. Give it to them.', '3/4 is more than 3/8. Both have the same number of pieces. <b>fourths are bigger than eighths</b>.'],
       ['cmp', [2, 4], [3, 4], 'Yaakov wants more kugel. Give him the bigger share.', '3/4 is more than 2/4. Same bottom: <b>more pieces is more</b>.'],
-      ['cmp', [1, 3], [1, 8], 'The Golds want the bigger share. Give it to them.', '1/3 is more than 1/8. Same top: <b>fewer pieces, bigger pieces</b>.'],
+      ['cmp', [1, 3], [1, 8], 'The Golds want the bigger share. Give it to them.', '1/3 is more than 1/8. Both have the same number of pieces. <b>Fewer cuts make bigger pieces</b>.'],
       ['cmp', [5, 6], [2, 6], 'The shul wants the bigger share. Give it to them.', '5/6 is more than 2/6. Same bottom: <b>5 pieces beat 2</b>.'],
-      ['cmp', [2, 8], [2, 4], 'Rabbi Stern wants the bigger share. Give it to him.', '2/4 is more than 2/8. Same top: <b>fourths are bigger than eighths</b>.'],
-      ['cmp', [1, 2], [1, 3], 'Eli wants the bigger share. Give it to him.', '1/2 is more than 1/3. Same top: <b>halves are bigger than thirds</b>.']
+      ['cmp', [2, 8], [2, 4], 'Rabbi Stern wants the bigger share. Give it to him.', '2/4 is more than 2/8. Both have the same number of pieces. <b>fourths are bigger than eighths</b>.'],
+      ['cmp', [1, 2], [1, 3], 'Eli wants the bigger share. Give it to him.', '1/2 is more than 1/3. Both have the same number of pieces. <b>halves are bigger than thirds</b>.']
     ] }
   ];
   /* the cut: n cuts from the middle, the pieces between them all the same size (each within 12% of a fair piece; a cut by hand is never exact) */
@@ -156,9 +155,9 @@
     tray: ['The bottom number: how many equal pieces.', 'Cut the cake into that many.', 'The top number: how many to box.'],
     equal: ['Look at the tray that was sold.', 'Lift pieces from your tray.', 'Stop when you cover the same amount.'],
     wholes: ['The bottom number: pieces in one tray.', 'The top number: pieces in the order.', 'How many full trays make that many pieces?'],
-    cmp: ['Same bottom? More pieces is more.', 'Same top? Fewer pieces means bigger pieces.', 'Give the pan with more kugel.'],
+    cmp: ['Same bottom? More pieces is more.', 'Same number on top? The pan cut in fewer pieces has bigger pieces.', 'Give the pan with more kugel.'],
     name: ['Count all the pieces: that is the bottom number.', 'Count the dark pieces in the box: that is the top number.', 'Set the top and the bottom, then label the box.'],
-    same: ['Look how much of each pan is dark.', 'Cut the big pieces in your head: 1/2 is 2/4.', 'The same amount? Ring Same! If not, give the bigger.'],
+    same: ['Look how much of each pan is dark.', 'Cut the half in 2 smaller pieces. Is it 2/4?', 'The same amount? Ring Same! If not, give the bigger.'],
     share: ['Give one roll to each plate.', 'Go around again and again.', 'Stop when the tray is empty. Every plate has the same.'] };
   /* REV3 (suspense): the last level, the Erev Shabbos rush. The gabbai's list mixes every kind of order from Grade 2 and 3; it plays
      as a rush from the first order (the clock is late, boss music) and ends with its own two-part kiddush. */
@@ -171,19 +170,19 @@
     B1: [['cut', 4, "The shul's kiddush pie! Cut it in quarters for the tables.", 'Quarters are <b>4 equal parts</b>: one cut down the middle, one across.'],
       ['box', 4, 1, "Now box 1 quarter of the kiddush pie for the Rav's table.", 'The pie is in 4 equal parts. <b>One part</b> is one quarter.']],
     B2: [['cut', 3, "The shul's kiddush pie! Cut it in thirds.", 'Thirds are <b>3 equal parts</b>. Cut from the middle out, 3 times, evenly.'],
-      ['share', 12, 4, 'Now 12 rolls for the 4 kiddush tables. Share them fairly.', 'Fair shares are <b>the same</b>: 3 rolls on each plate.']],
+      ['box', 3, 1, "Now box 1 third of the kiddush pie for the Rav's table.", 'The pie is in 3 equal parts. <b>One part</b> is one third.']],
     B3E: [['tray', 6, 5, "The shul's kiddush honey cake: box 5/6 of it.", 'The bottom, <b>6</b>: cut 6 equal pieces. The top, <b>5</b>: box 5 of them.'],
       ['name', 6, 1, "The Rav's piece of the kiddush cake is in the box. Write its label.", '6 equal pieces, 1 in the box: <b>1/6</b>. Top: in the box. Bottom: all the pieces.']],
     B3: [['line', 8, 5, "The shul's kiddush babka. Cut it at 5/8.", 'The line has 8 equal jumps. Count <b>5 jumps</b> from 0.'],
       ['jumps', 8, 3, 'A second kiddush babka, with no marks. Cut it at 3/8.', 'Make <b>8 equal jumps</b>. Then count 3 jumps from 0.']],
     B3B: [['equal', 3, 2, 6, 'The shul ordered 2/3 of a tray for the kiddush. Box the same amount.', '2/3 = 4/6: <b>4 of the 6</b> pieces cover the same.'],
-      ['same', [4, 6], [2, 3], 'The gabbai checks two kiddush pans. Give the bigger share, or ring Same!', '4/6 = 2/3: <b>the same</b> amount of kugel.']],
+      ['same', [4, 6], [2, 3], 'The shul checks two kiddush pans. Give the bigger share, or ring Same!', '4/6 = 2/3: <b>the same</b> amount of kugel.']],
     B3C: [['wholes', 6, 18, "The shul's kiddush wants 18/6 of a tray. Send whole trays.", '18/6: 18 sixths, 6 in each tray. <b>3 whole trays</b>.'],
       ['wholes', 3, 3, "And 3/3 of a tray for the Rav's table. Send whole trays.", '3/3: all 3 thirds of one tray. <b>1 whole tray</b>.']],
     B4: [['cut', 4, "The big Shabbos kiddush! Cut the pie in fourths.", 'Fourths are <b>4 equal parts</b>: one cut down the middle, one across.'],
       ['box', 4, 3, 'Now box 3 fourths of the kiddush pie for the tables.', '3 fourths is <b>3 of the 4</b> equal parts.']],
     B3D: [['cmp', [5, 8], [7, 8], 'Kiddush table 1 needs the bigger share. Give it.', '7/8 is more than 5/8. Same bottom: <b>7 pieces beat 5</b>.'],
-      ['cmp', [1, 4], [1, 6], 'Kiddush table 2 needs the bigger share too. Give it.', '1/4 is more than 1/6. Same top: <b>fourths are bigger than sixths</b>.']] };
+      ['cmp', [1, 4], [1, 6], 'Kiddush table 2 needs the bigger share too. Give it.', '1/4 is more than 1/6. Both have the same number of pieces. <b>fourths are bigger than sixths</b>.']] };
   L.forEach(function (l) { var k = KD[l.id]; if (k) { l.kid = [l.items.length, l.items.length + 1]; l.items = l.items.concat(k); } });
   var by = {}; L.forEach(function (l, n) { l.n = n; by[l.id] = l; });
   window.BAKEBANK = {
