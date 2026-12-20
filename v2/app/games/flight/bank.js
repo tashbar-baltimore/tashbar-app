@@ -66,7 +66,7 @@
   function gate(id) {
     var p = pt(), sw = [p[1], p[0]], off = R(0, 1) ? [p[0] + (p[0] < 9 ? 1 : -1), p[1]] : [p[0], p[1] + (p[1] < 9 ? 1 : -1)];
     if (off[0] === off[1] || K(off[0], off[1]) === K(sw[0], sw[1])) return false;
-    return push(id, { kind: 'gate', t: 'Find the red flare. Fly through its gate.', say: 'Find the red flare. Fly through its gate.', d: { flare: p },
+    return push(id, { kind: 'gate', t: 'Find the flare. Fly through the gate with its point.', say: 'Find the flare. Fly through the gate with its point.', d: { flare: p },
       right: P(p[0], p[1]), wrong: [{ x: P(sw[0], sw[1]), slip: 'swap', why: 'Across first: ' + p[0] + '. Then up: ' + p[1] + '.' },
         { x: P(off[0], off[1]), slip: 'off', why: 'Count the posts again: ' + P(p[0], p[1]) + '.' }],
       why: 'Across ' + p[0] + ', then up ' + p[1] + ': ' + P(p[0], p[1]) + '.', path: [[0, 0], [p[0], 0], p] });
@@ -139,7 +139,7 @@
   var QWHY = { rect: '2 pairs of parallel sides, 4 square corners.', rhom: '4 equal sides and no square corners.', para: '2 pairs of parallel sides, no square corners.',
     trap: 'Just 1 pair of parallel sides.', kite: 'Two short sides meet. Two long sides meet.' };
   function byName(id, k) { var s = QUAD[k][R(0, QUAD[k].length - 1)];
-    return land(id, 'Land on the ' + SH[k].name + '.', k, s, 'A ' + SH[k].name + ': ' + QWHY[k].charAt(0).toLowerCase() + QWHY[k].slice(1), function (x) { return 'That is a ' + SH[x].name + '. Look at its sides and corners.'; }, false); }
+    return land(id, 'Land on the ' + SH[k].name + '.', k, s, 'A ' + SH[k].name + ': ' + QWHY[k].charAt(0).toLowerCase() + QWHY[k].slice(1), function (x) { return 'That is a ' + SH[x].name + '. Look at its sides and corners.'; }, true); }
   var PP = { 0: [['kite', 'trap', 'para'], ['kite', 'trap', 'rect']], 1: [['trap', 'rect', 'kite'], ['trap', 'para', 'kite'], ['trap', 'rhom', 'kite']], 2: [['para', 'trap', 'kite'], ['rect', 'trap', 'kite'], ['rhom', 'kite', 'trap']] };
   var PPW = ['no parallel sides', '1 pair of parallel sides', '2 pairs of parallel sides'];
   function byPairs(id, c) { var s = PP[c][R(0, PP[c].length - 1)];
@@ -151,7 +151,7 @@
     var ask = what === 'pp' ? 'How many pairs of parallel sides?' : 'How many lines of symmetry?';
     return push(id, { kind: 'count', t: ask, say: ask, d: { fields: [field(k)], what: what }, right: String(c),
       wrong: opts.filter(function (o) { return o !== c; }).map(function (o) { return { x: String(o), slip: what + o,
-        why: what === 'pp' ? 'This field has ' + PPW[c] + '.' : (k === 'rect' && o === 4 ? 'The slant lines do not fold it. Just 2.' : k === 'para' && o === 2 ? 'No fold makes its halves match. 0.' : 'Fold it: ' + c + ' ' + (c === 1 ? 'line makes' : 'lines make') + ' halves match.') }; }),
+        why: what === 'pp' ? 'This field has ' + PPW[c] + '.' : (k === 'rect' && o === 4 ? 'The slant lines do not fold it. Just 2.' : c === 0 ? 'No fold makes its halves match. 0.' : 'Fold it: ' + c + ' ' + (c === 1 ? 'line makes' : 'lines make') + ' halves match.') }; }),
       why: what === 'pp' ? 'This field has ' + PPW[c] + '.' : c + (c === 1 ? ' fold line.' : ' fold lines.') });
   }
   var RD = ['Parallel', 'Perpendicular', 'Neither'], RDW = ['They never meet.', 'They cross at a square corner.', 'They cross, not at a square corner.'];

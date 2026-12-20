@@ -7,7 +7,7 @@ Seat L-45 of `docs/v2-all/MATH-FINISH-PROMPT.md`. Lock `claude/claim-math-finish
 - 2026-12-20: **unit 1 (Grade 4 times, Sky Bridges): g4-math/fact12 DONE on the new shape** (today, warm-up, watch me / together x3, short try 6, check 6 with Eli's missing row, own `L.reteach` = the split tray 70 + 14). Scene: bake-counter-wide + a plain helper tray, rolls = kabc-pic-bun, pile = px-bun. mistakes.js 0; audit meets; play test 1366 + 390 + G2FAILB pass; looked at teach1, we2, practice at 1366 and we2 at 390. Test entry now minPaid 9, product 0.
 - 2026-12-20: **g4-math/fact5 DONE on the new shape**: he picks how many rows, the rolls snap into equal rows, leftovers glow orange; acts for every factor pair, "is k a factor", prime or composite, multiples (rows of k with totals); check has Elis missed 1 × 24; own reteach = times facts in order until the numbers meet. mistakes.js 0, audit meets, play test both sizes x2 + G2FAILB pass.
 - 2026-12-20: **g4-math/cmp5 DONE on the new shape**: two lanes (Tzvi, Abba) of real kugel pans; times as many = put same-size boxes, the smaller amount = share into k boxes one round at a time, "how many times" = boxes until the total, "more or times" = single pans or whole boxes; check has Eli reading 4 more as 4 times; own reteach = numbers in the boxes. mistakes.js 0, audit meets, play test + G2FAILB pass.
-- 2026-12-20: fresh review `docs/v2-gallery/reviews/l45-g4-times-fresh.json`: 0 wrong answers; feel 3 (fact12, cmp5), pair 3 (fact5, cmp5), words 2 (fact5, cmp5). Fixes 1-14 applied (commit 41e194763); re-review running as `l45-g4-times-fresh2.json`.
+- 2026-12-20: fresh review `docs/v2-gallery/reviews/l45-g4-times-fresh.json`: 0 wrong answers; feel 3 (fact12, cmp5), pair 3 (fact5, cmp5), words 2 (fact5, cmp5). Fixes 1-14 applied (commit 41e194763). **Re-review `l45-g4-times-fresh2.json`: 0 wrong answers, feel 4 on all three, no score below 3**; fact12 pair 4; fact5 and cmp5 pair 3 (game levels, see OPEN). Re-review fix 1 (cmp5 accepts v + k single pans) applied; audit: all three meet every rule.
 - 2026-12-20: picture order L45-BAKE (3: top-down baking sheet scene, roll from above, open box) written in `docs/art-orders/L45-BAKE.md` and emailed.
 
 ## Lessons in this seat (43)
@@ -15,7 +15,7 @@ Seat L-45 of `docs/v2-all/MATH-FINISH-PROMPT.md`. Lock `claude/claim-math-finish
 - `v2/app/g5-math/`: cgrid6 conv6 dfr6 div6a div6b eq6 expr6 mdec6 mfr6 mul6 (+ the rest of the folder)
 
 ## Exact next step
-1. (unit 1 built: fact12, fact5, cmp5)
+1. Unit 1 (fact12, fact5, cmp5) is built and reviewed. Left on it: re-review fix 2 (fact5 factor item: make Yes/No a conclusion, e.g. ask how many are left over first); the OPEN items below.
 2. Fresh review of the unit (fact12, fact5, cmp5) with feel and pair 4+, saved in docs/v2-gallery/reviews/l45-unit1.json.
 3. Then the other Sky Bridges units: measurement (area5, unit5), data (plot5), neg5, ang5. Then units whose action game exists (G-SKI takes the Builders' Yard lessons: pv5a-d, add5, sub5, mul5a-c, div5a-b, word5, expr5, g5 mul6 div6a/b ord6 expr6 eq6 pv6a).
 4. When L45-BAKE arrives (Art Inbox, issue #1489): swap the scene to g4-bake-sheet-top and the roll to g4-bake-roll-top, add catalog rows.
