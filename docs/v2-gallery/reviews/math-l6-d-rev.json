@@ -1,0 +1,42 @@
+{
+ "batch": "MATH-L6-D + L8-D",
+ "reviewer": "fresh review agent, built none of it",
+ "date": "2026-12-20",
+ "kind": "review",
+ "how": "chkl6d.js N=300 on vol7, prob7, quad7: 37,800 items, 0 bad. chkl8d.js N=300 on est9, rep9: 26,700 items, 0 bad. mistakes.js on all five: 5 lessons, 0 found, 0 with parts not read. Read all five .js files in full; reasoned through every maker's range (distinct choices, one right, why matches) and worked by hand every fixed item (hookb, warm-ups, teach steps, Who's right?, big steps, oops and fix, mixed review) plus the checker's by-hand items (prob7 'Which is more likely?', quad7 'The boat is 3 left of 0', est9 'About how long is a side?', rep9 'What fraction does each boy get?'). Looked at the opening pictures for vol7 and est9.",
+ "lessons": {
+  "g6-math/vol7": {
+   "verdict": "Pass",
+   "scores": { "skill": 5, "hook": 4, "review": 4, "teach": 4, "together": 5, "practice": 5, "big": 5, "mistakes": 5, "mixed": 5, "check": 5, "walkaway": 5, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["teach2 shows the same net picture in steps 2 and 3; highlighting one face of each colour pair in step 3 would show 'three matching pairs' better.", "Opening picture is stacked fabric-covered boxes, not mishloach manos; it fits the boxes idea but not the exact story."]
+  },
+  "g6-math/prob7": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 5, "practice": 4, "big": 4, "mistakes": 5, "mixed": 5, "check": 4, "walkaway": 4, "pictures": 5, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["big step 4: 'how many show a hei?' is 7 (at least one hei); a boy could read it as exactly one hei (6). Change the say to 'how many have at least one hei?'.", "I.two can draw the same device twice ('a coin and a coin', 'a dreidel and a dreidel') with 'You want heads and heads'; say 'a second coin' like I.outs does.", "Skill covers two things (chance of one event, outcomes of two); fine, but the walk-away line only states the one-event rule. Add 'Two at once: multiply.'"]
+  },
+  "g6-math/quad7": {
+   "verdict": "Pass",
+   "scores": { "skill": 3, "hook": 4, "review": 4, "teach": 4, "together": 5, "practice": 4, "big": 4, "mistakes": 5, "mixed": 5, "check": 5, "walkaway": 3, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": ["Skill is two skills in one lesson (inequalities on a number line, and points in four quadrants). Both are taught well, but the 'I can' is a pair. Consider splitting later.", "Done line says only 'Across first, then up or down'; the inequality rule (open dot: not in, filled: in) is dropped. Add it.", "Big moment has just one inequality item (last); the other five are grid items. Fine, but the number-line half gets little weight there.", "oops fix shuffles the roman numerals I to IV; keep them in order."]
+  },
+  "g8-math/est9": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 5, "together": 5, "practice": 4, "big": 5, "mistakes": 5, "mixed": 5, "check": 5, "walkaway": 4, "pictures": 3, "words": 3 },
+   "wrong_answers": [],
+   "notes": ["words: I.rug says 'The side is more than how many feet?'. Any smaller whole number is also 'more than', so 3 is true for a side near 4. Reword: 'The side is more than ___ feet and less than 5' or 'Fill in the whole number below the side.'", "pictures: the story is a square rug, but the picture shows a long rectangular rug being rolled out on a patio. Use a square rug or add a line saying this rug is a different one.", "skill line (PV.run) omits 'nearer' and 'to a tenth', both taught and practised."]
+  },
+  "g8-math/rep9": {
+   "verdict": "Fix first",
+   "scores": { "skill": 5, "hook": 5, "review": 4, "teach": 4, "together": 5, "practice": 3, "big": 5, "mistakes": 5, "mixed": 5, "check": 4, "walkaway": 4, "pictures": 5, "words": 4 },
+   "wrong_answers": [
+    "I.mixed (Level 3 and check), the 'why' for 0.08333... = 1/12: it says 'Times 10 and times 100, take away', but 0.08333... has two digits before the repeat, so the multipliers are 100 and 1000 (100x = 8.333..., 1000x = 83.333...; 900x = 75; x = 1/12). The key (12 on the bottom) is right; the explanation is false for this one item. Use per-item multipliers or a general 'line up the repeats' line."
+   ],
+   "notes": ["I.mixed draws from only six fixed values (1/6, 1/12, 1/15, 1/18, 1/30, 5/6), so the practice ladder level 3 can be learned by rote; add more values or make the digits random.", "teach4 lists 'Times 100' before 'Times 10'; order 10 then 100 reads more naturally.", "Check set has one I.mixed item, so a boy who meets 1/12 there sees the wrong explanation."]
+  }
+ },
+ "result": "4 Pass, 1 Fix first: no marked answer is wrong in any of the 64,500 generated items, but rep9's 'why' for 0.08333... gives the wrong multipliers; also fix est9's 'more than how many feet' wording."
+}
