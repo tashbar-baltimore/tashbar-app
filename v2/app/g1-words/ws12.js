@@ -3,7 +3,7 @@
    me he we see bee tree feet seed eat team leaf peach. Our own sentences (6 words or fewer). Left out: be (bee), sea (see), read (two ways).
    Builds on: Unit 11 (a vowel that says its name). Engine: l1-unit.js (pattern mode; ee and ea are one tile). */
 L1U({
-id: 'g1-ws12', skill: 'I can read and spell long e words with e, ee and ea.', builds: 'Long o and u with magic e (cone, cube)',
+id: 'g1-ws12', scene: 'ding', skill: 'I can read and spell long e words with e, ee and ea.', builds: 'Long o and u with magic e (cone, cube)',
 game: { game: 'snowline', skill: 'WS.G1.U12' },
 v: 'e', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['me', 'he', 'we', 'see', 'bee', 'tree', 'feet', 'seed', 'eat', 'team', 'leaf', 'peach'],

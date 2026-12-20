@@ -38,15 +38,15 @@ const PIC = { title: '/pics/game-harbour-title.webp', storm: '/pics/game-harbour
 const SOUND = { right: 'game-sfx-water', glide: 'game-sfx-glide', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn', page: 'game-sfx-page' };   /* /sounds/game-sfx-water.mp3 /sounds/game-sfx-glide.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 /sounds/game-sfx-sparkle.mp3 */
 const MOOD = { W1: 'c1', W2: 'c2', W3: 'c3', W4: 'c4' };   /* review 1 (ingredient 7): each level its own stretch: morning pines, the golden bend, the misty narrows, the evening approach */
 const LINE = {   /* Reb Shimon at the start of each level: what this stretch of river is */
-  W1: 'Two names can mark one place on the rope.',
+  W1: 'One place on the rope can have two names.',
   W2: 'The river widens. The ropes run past 1 now.',
-  W3: 'Here the ropes are marked in tenths.',
+  W3: 'These ropes show tenths, hundredths and thousandths.',
   W4: 'Last stretch! Add the parts, then find the place.'
 };
 const STORY = {   /* the payoff line when a level is marked (12 words at most) */
   W1: 'You passed the first ropes! The boat is on its way.',
-  W2: 'Past the wide bend! The harbour bells can be heard.',
-  W3: 'Through the tenths! The shul is in sight.',
+  W2: 'Past the wide bend! The harbour is closer now.',
+  W3: 'You passed the decimals! The shul is in sight.',
   W4: 'The Sefer Torah is home! The whole shul is dancing.'
 };
 
@@ -61,8 +61,8 @@ function title() {
 function story(then) {
   K.opening({ title: 'The River Run', music: 'game-music-play', onDone: then, scenes: [
     { bg: PIC.title, alt: 'The harbour town with its shul on the hill', line: 'The harbour shul is waiting for its new Sefer Torah.', who: [{ pic: PIC.men, alt: 'The men of the shul', side: 'right' }] },
-    { bg: PIC.storm, alt: 'The harbour town in a storm', line: 'The spring flood washed every buoy off the river.', who: [] },
-    { bg: PIC.title, alt: 'The river boat at the foot of the town', focus: { x: 22, y: 70, zoom: 1.7 }, line: 'Reb Shimon roped the river. Steer to the right place!', who: [{ pic: PIC.keeper, alt: 'Reb Shimon, the river keeper', side: 'left' }, { pic: PIC.yossi, alt: 'Yossi, the pilot', side: 'right' }] }
+    { bg: PIC.storm, alt: 'The harbour town in a storm', line: 'The big flood washed away every sign on the river.', who: [] },
+    { bg: PIC.title, alt: 'The river boat at the foot of the town', focus: { x: 22, y: 70, zoom: 1.7 }, line: 'Reb Shimon put number ropes across the river.', who: [{ pic: PIC.keeper, alt: 'Reb Shimon, the river keeper', side: 'left' }, { pic: PIC.yossi, alt: 'Yossi, the pilot', side: 'right' }] }
   ] });
 }
 function stars(n) { return '<span class="rv-stars">' + [1, 2, 3].map(i => '<b class="' + (i <= n ? 'on' : '') + '">★</b>').join('') + '</span>'; }
@@ -70,13 +70,16 @@ function map() {
   W.ride(false); K.music.play('game-music-play'); W.goal(B.levels.filter(l => passed(l.id)).length / B.levels.length);
   const nx = nextLevel(), ch = B.chapters[0];
   /* the way down the river: a stop per level, the boat at his place, the harbour shul at the end (the painted map, order GAME-RIVER-1 item 7, replaces this) */
+  /* FOCUS-TRAINING 2.4 (review 3): the day's session ends on its own: after 5 rides the map offers no new ride (a student sent from a lesson still gets his level) */
+  const rest = !FROM && P.day && P.day.d === new Date().toDateString() && P.day.runs >= DAY_RUNS;
   const here = ch.lv.indexOf(nx), path = '<div class="rv-path" aria-label="Your way down the river">' + ch.lv.map((l, i) => '<span class="rv-stop' + (passed(l.id) ? ' done' : '') + (l === nx ? ' here' : '') + '"><i></i><small>' + esc(l.short) + '</small></span>').join('<b class="rv-water"></b>') +
     '<b class="rv-water"></b><img class="rv-port" src="/pics/game-harbour-shul-front.webp" alt="The harbour shul at the end of the river"></div>';
   ui.innerHTML = '<div class="rv-map"><div class="rv-mapcard"><h2>' + esc(ch.name) + '</h2>' + path + (P.cargo ? '<p class="rv-cargo">Crates for the shul: <b>' + P.cargo + '</b></p>' : '') + '<ol class="rv-levels">' +
     ch.lv.map(l => '<li class="' + (passed(l.id) ? 'done' : open(l) ? 'open' : 'shut') + (l.id === nx.id ? ' here' : '') + '"><button class="rv-lv" data-lv="' + l.id + '"' + (open(l) ? '' : ' disabled') + '>' +
       '<b>' + esc(l.name) + '</b><span>' + esc(l.short) + '</span>' + stars((P.lv[l.id] || {}).stars || 0) + '</button></li>').join('') + '</ol>' +
-    '<div class="rv-mapgo">' + go('Ride: ' + nx.name) + '<label class="rv-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm water (no speed-up, no crates)</label></div>' +
+    '<div class="rv-mapgo">' + (rest ? '<p class="rv-rest">That is ' + DAY_RUNS + ' rides today. The river opens again tomorrow.</p>' : go('Ride: ' + nx.name)) + '<label class="rv-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm water (no speed-up, no crates)</label></div>' +
     '<ul class="rv-gear">' + GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Pass ' + B.level(g.lv).name + ' to earn it.') + '</span></li>').join('') + '</ul></div></div>';
+  if (rest) { ui.querySelectorAll('.rv-lv').forEach(b => { b.disabled = true; }); return; }
   $('#go').onclick = () => start(nx.id);
   ui.querySelectorAll('.rv-lv').forEach(b => { b.onclick = () => start(b.dataset.lv); });
   $('#calm').onchange = (e) => { P.calm = e.target.checked; save(); };
@@ -133,7 +136,7 @@ function next() {
   if (!again && !more && R.k === RUN - rapidsN() + 1 && !R.rapids) rapidsStart();
   it.again = again; it.more = more; cur = it; armed = false; S.item(); if (again) S.paid = true;   /* a rope that comes back does not pay twice */
   const p = HP.prompt(it), lvl = B.level(it.lv);
-  card('<div class="rv-q"><div class="rv-qt"><small>' + esc(again ? 'Again: ' + p.tag : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
+  card('<div class="rv-q"><div class="rv-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.twin ? 'Twin rope: the same place' : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
     '<button class="rv-hear" id="hear" aria-label="Hear it again">🔊</button><button class="rv-how" id="how">How to do it</button></div>');
   $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
@@ -149,7 +152,7 @@ function rapidsStep(ok) { const r = R && R.rapids; if (!r || r.done) return; if 
   if (r.got + r.miss >= rapidsN() || r.miss > 1) { r.done = true; r.won = r.miss <= 1; W.rapids(false); K.music.play('game-music-play');
     if (r.won) { K.sound(SOUND.bell, 0.6); S.banner('<b>You got through the fast water!</b>'); } } }
 /* zoom and tricks (HoS 2026-12-18): a right rope he knew quickly zooms him through, and a trick name pops by the boat; never the same twice in a row */
-const TRICKS = ['Spray turn!', 'Wave hop!', 'Full steam!', 'Clean line!', 'Bow wave!', 'Swift water!'];
+const TRICKS = ['Good steering!', 'Fast and right!', 'Well done!', 'Great!', 'Right place!', 'Nice turn!'];
 let lastTrick = -1;
 function trick() { if (!R) return; let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; R.tricks = (R.tricks || 0) + 1;
   const p = W.boatScreen() || { x: innerWidth / 2, y: innerHeight * 0.7 }, d = document.createElement('div'); d.className = 'rv-trick'; d.textContent = TRICKS[k];
@@ -187,6 +190,16 @@ function pressure() {   /* every 3 ropes: toward about 8 of 10 right; only after
   W.speed(speedNow());
   if (last === 3 && !P.calm) S.banner('<b>Faster water!</b>', true);
 }
+/* review 2 (ingredient 7): one surprise each run: the twin rope. Right after the 5th rope, a second rope asks for the SAME place
+   by another name (3/4 then 6/8; 9/4 then 2 1/4; 0.5 then 0.50 or 5 tenths; 2/8 + 4/8 then 5/8 + 1/8). An extra rope: it never counts against him. */
+function rightV(lv, i) { const x = B.item(lv, i), r = B.judge(lv, i, '').right, g = x.gates.find(g => g.key === r); return g ? g.v : NaN; }
+function twin(it) {
+  const v = rightV(it.lv, it.i), L = B.level(it.lv), c = L.items.map((_, j) => j).filter(j => j !== it.i && L.items[j].t !== it.t && Math.abs(rightV(it.lv, j) - v) < 1e-9);
+  if (!c.length) return;
+  R.twin = true; const t = B.item(it.lv, c[Math.floor(Math.random() * c.length)]); t.twin = true;
+  R.again.push({ at: R.k, it: t, more: true });
+  setTimeout(() => { S.banner('<b>Twin rope!</b> The same place, another name.', true); SP('Twin rope! The same place, another name.'); }, 700);
+}
 function passedRope(ok) {
   const it = cur; if (!it || !R) return;
   const counts = !it.again && !it.more;
@@ -197,7 +210,8 @@ function passedRope(ok) {
     S.right(spot()); K.sound(SOUND.right, 0.6); K.music.level(R.streak); setTimeout(hud, 460);
     if (R.streak === 5 && has('bell')) { K.sound(SOUND.bell, 0.5); S.banner('<b>Ding!</b> 5 in a row', true); }
     if (counts) { pressure(); rapidsStep(true); }
-    if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && Math.random() < 0.6) crate(it);
+    if (counts && R.asked === 5 && !R.twin) twin(it);
+    else if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && Math.random() < 0.6) crate(it);
     const run = R; save(); tag(); setTimeout(() => { if (R === run) whenClear(next); }, W.zooming() ? 500 : 900);
     return;
   }

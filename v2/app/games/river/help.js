@@ -36,7 +36,6 @@
     'W3:end': ['0 is on the left. Count to the right.'],
     'W3:count': ['Each mark is one more step.', 'Count the marks from the start.'],
     'W3:place': ['After the point: tenths, then hundredths, then thousandths.', '0.7 is 7 tenths. 0.07 is 7 hundredths.'],
-    'W3:swap': ['The first digit after the point is tenths.', 'Then hundredths: 0.45 is 4 tenths and 5 hundredths.'],
     'W3:longer': ['More digits is not bigger.', 'Put 0s at the end so they line up: 0.4 = 0.400.'],
     'W3:compare': ['Line up the points.', 'Look at the tenths first, then the hundredths.'],
     'W4:bottoms': ['The bottom is the size of the parts.', 'Add or take away the tops. The bottom stays.'],
@@ -44,9 +43,11 @@
     'W4:plus': ['Look at the sign: − is take away.'],
     'W4:count': ['Add or take away the tops again, slowly.'],
     'W4:regroup': ['When the top is as big as the bottom, that is 1 whole.', 'Add 1 to the wholes. Keep what is left.'],
-    'W4:wholes': ['Take away the parts only.', 'Keep the wholes as they are.']
+    'W4:wholes': ['Take away the parts only.', 'Keep the wholes, unless you broke one.'],
+    'W4:flip': ['Top too small? Break 1 whole into parts.', '1 whole is 4 fourths: 2 1/4 is 1 5/4.', 'Then take away the tops.'],
+    'W3:swap': ['After the point: tenths, then hundredths, then thousandths.', 'Read each digit in its own place.']
   };
-  var TAG = { spot: 'Find the place', pick: 'Which channel?' };
+  var TAG = { spot: 'Find the place', pick: 'Pick the right number' };
   window.RIVERHELP = {
     esc: esc, num: num, nums: nums,
     prompt: function (it) { return { html: nums(it.t), say: it.say, tag: TAG[it.kind] || '' }; },

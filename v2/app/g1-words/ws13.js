@@ -3,7 +3,7 @@
    go no so boat goat coat road soap snow grow show slow. Our own sentences (6 words or fewer). No ow words that say "ow" (cow, now) yet.
    Builds on: Unit 12 (two letters for one long vowel). Engine: l1-unit.js (pattern mode; oa and ow are one tile). */
 L1U({
-id: 'g1-ws13', skill: 'I can read and spell long o words with o, oa and ow.', builds: 'Long e (bee, leaf)',
+id: 'g1-ws13', scene: 'snow', skill: 'I can read and spell long o words with o, oa and ow.', builds: 'Long e (bee, leaf)',
 game: { game: 'snowline', skill: 'WS.G1.U13' },
 v: 'o', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['go', 'no', 'so', 'boat', 'goat', 'coat', 'road', 'soap', 'snow', 'grow', 'show', 'slow'],
