@@ -34,7 +34,7 @@ Its results were real but modest. Boys did better on a computer attention test, 
 - **No speed pressure on a shaky skill.** Pressure starts only once he gets the skill right at an easy pace (for example 8 of the first 10 right).
 - **The extras can be turned off.** The steering and the speed can be switched off for a boy (by him, his teacher or his parent), and he still gets the full academic practice.
 - **Measure what matters.** The game reports right answers on the skill, and which look-alikes caught him. Reaction time is not a grade.
-- No money for focus training (2.0 has no money for now).
+- **Focus-training games pay, a little (HoS 2026-12-20: "there should be money ... focused training games, payment ... the money should be linked with everything ... It should be a very small amount for games, much less amount than for hard work.").** Like every game, the server sets the amount and the game shows only what the server paid. See the games pay rule in `CLAUDE.md` (decision 7).
 
 ## What we may say
 
