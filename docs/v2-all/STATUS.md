@@ -94,6 +94,7 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 
 | Seat | Who | State |
 |---|---|---|
+| AUDIT | session_01JPKZXHQLY9mCGdHr8nUR5s, 2026-12-20 | MOVING: audit leads checked against the code; fixed in the shared stage with regression tests: G2 trade words, spelling boxes, late pictures moving buttons, G7 Gedalya inference. Next: spelling retry, G2 place-value hints. HANDOFF `docs/v2-all/pieces/AUDIT-FIXES-HANDOFF.md` |
 | G-SKI | session_01Ub8m75wP8Bo44KhBCJA47o, lock `claude/claim-math-finish-G-SKI`, 2026-12-20 | CLAIMED: reading Snowline, GREAT-GAMES, FOCUS-TRAINING; next: chapter 1 plan and the Builders' Yard lessons it takes. HANDOFF `docs/v2-all/pieces/G-SKI-HANDOFF.md` |
 | G-WATER | session_01XZmJ1bEH2v8bRuYzH2NKJY, lock `claude/claim-math-finish-G-WATER`, 2026-12-20 | CLAIMED: reading Snowline, GREAT-GAMES, FOCUS-TRAINING, the Harbour item bank; next: chapter 1 plan (river, boat, buoys on a number line) and the Bakery/decimal lessons it takes. HANDOFF `docs/v2-all/pieces/G-WATER-HANDOFF.md` |
 | G-MOTO | session_01Ub8m74rdbD4AdrvAk2kRrp, lock `claude/claim-math-finish-G-MOTO`, 2026-12-20 | CLAIMED: next: read Snowline, GREAT-GAMES, FOCUS-TRAINING; chapter 1 plan (trail, bike, jumps from his answer) and the lessons it takes. HANDOFF `docs/v2-all/pieces/G-MOTO-HANDOFF.md` |
