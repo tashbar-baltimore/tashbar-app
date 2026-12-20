@@ -15,6 +15,9 @@ const MOODS = {   /* sky top, horizon, fog, sun colour and strength, hemi light,
   c1: { top: 0x3b78c9, hor: 0xd8e8f2, fog: 0xcfe2ea, sun: 0xfff2d8, sunI: 2.4, hemi: 1.1, water: 0x4f8fa0, trees: 0.9, rocks: 0.4 },
   c2: { top: 0x4a6fb0, hor: 0xffdcb4, fog: 0xf0dccb, sun: 0xffcf98, sunI: 2.0, hemi: 0.95, water: 0x4a7d92, trees: 0.6, rocks: 0.8 },
   c3: { top: 0x2f5f9e, hor: 0xd6e2ea, fog: 0xc4d3dc, sun: 0xf4f0e6, sunI: 1.6, hemi: 0.9, water: 0x3d6f80, trees: 0.4, rocks: 1.2, near: 22, far: 160 },
+  c5: { top: 0x2f6fd6, hor: 0xe6f2ff, fog: 0xd8ecf4, sun: 0xffffff, sunI: 2.6, hemi: 1.15, water: 0x3f8f9c, trees: 1.0, rocks: 0.5 },
+  c6: { top: 0x5d6f86, hor: 0xc9d2da, fog: 0xbfc9d1, sun: 0xe8eef2, sunI: 1.4, hemi: 1.05, water: 0x46707e, trees: 0.8, rocks: 0.9, near: 34, far: 220 },
+  c7: { top: 0x2b3d7a, hor: 0xff9f7a, fog: 0xe0a890, sun: 0xff9a60, sunI: 1.7, hemi: 0.85, water: 0x405e80, trees: 0.6, rocks: 0.7 },
   c4: { top: 0x3a4f8f, hor: 0xffc999, fog: 0xe8c9b0, sun: 0xffbf80, sunI: 1.9, hemi: 0.9, water: 0x4a6f8a, trees: 0.7, rocks: 0.6 }
 };
 const RW = 9, RA = 7, WAIT = 12, AGROUND = 7.5;   /* AGROUND: a wrong channel's sand bar stops the boat here, every channel's number in view */   /* WAIT: how far before the rope the boat stops and waits for his choice (close enough to read every mark) */   /* the river's half width; the rope's half length (where 'lo' and 'hi' sit) */
@@ -91,7 +94,7 @@ export async function createWorld(canvas) {
   { const r = rnd(555); for (let i = 0; i < 12; i++) { const side = i % 2 ? 1 : -1; land.push({ k: 'house', i, x: side * (RW + 5 + r() * 9), off: i * 24 + r() * 10, sc: 5 + r() * 2, rot: (side > 0 ? -1.2 : 1.2) + r() * 0.5, s: 0 }); }
     for (let i = 0; i < 4; i++) { const side = i % 2 ? 1 : -1; land.push({ k: 'lock', i, x: side * (RW + 0.6), off: 40 + Math.floor(i / 2) * 140, sc: 6, rot: side > 0 ? Math.PI : 0, s: 0 }); } }
   function placeLand() {
-    const mood = M === MOODS.c2 ? 'c2' : M === MOODS.c3 ? 'c3' : M === MOODS.c4 ? 'c4' : 'c1';
+    const mood = M === MOODS.c2 || M === MOODS.c5 ? 'c2' : M === MOODS.c3 || M === MOODS.c6 ? 'c3' : M === MOODS.c4 || M === MOODS.c7 ? 'c4' : 'c1';   /* chapter 2 meets the same places again */
     for (const p of land) { const set = p.k === 'house' ? houses : locks, on = (p.k === 'house' && mood === 'c4') || (p.k === 'lock' && mood === 'c2');
       if (!on) { set.hide(p.i); continue; }
       if (!p.s || p.s < Tr - 25) p.s = (p.s ? p.s + (p.k === 'house' ? 300 : 280) : Tr + p.off);
@@ -139,10 +142,14 @@ export async function createWorld(canvas) {
   const boat = fit(boatS, 4.2) || new THREE.Group(); scene.add(boat);
   boat.rotation.y = Math.PI;   /* the model's bow is toward +z: turn it to face down the river (-z) */
   const boatRoot = new THREE.Group(); boatRoot.add(boat); scene.add(boatRoot);
+  const cargoSt = {};
   /* review 1 (ingredient 1): the goal rides with him: the new Sefer Torah stands on the deck at the stern, where he can see it the whole way (/pics/kkriyah-torah.webp) */
   { const bb = new THREE.Box3().setFromObject(boat), t = texL.load('/pics/kkriyah-torah.webp'); t.colorSpace = THREE.SRGBColorSpace;
-    const torah = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true })); torah.scale.set(1.5, 1.5, 1);
-    torah.position.set(0, bb.min.y + (bb.max.y - bb.min.y) * 0.42 + 0.55, bb.max.z - 0.75); torah.center.set(0.5, 0.1); boatRoot.add(torah); }
+    const torah = cargoSt.torah = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true })); torah.scale.set(1.5, 1.5, 1);
+    torah.position.set(0, bb.min.y + (bb.max.y - bb.min.y) * 0.42 + 0.55, bb.max.z - 0.75); torah.center.set(0.5, 0.1); boatRoot.add(torah);
+    /* chapter 2: the wood for the new aron, a stack of planks on the deck */
+    const wood = cargoSt.wood = new THREE.Group(); [0, 1, 2].forEach(k => { const p = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.16, 0.34), new THREE.MeshStandardMaterial({ map: T.planks, color: 0xd9a066 })); p.position.set(0, k * 0.17, (k - 1) * 0.36); wood.add(p); });
+    wood.position.set(0, bb.min.y + (bb.max.y - bb.min.y) * 0.42 + 0.6, bb.max.z - 0.75); wood.visible = false; boatRoot.add(wood); }
   /* the wake: foam drops behind and beside the boat */
   const NW = 160, wakeG = new THREE.BufferGeometry(), wakeP = new Float32Array(NW * 3), wakeV = []; for (let i = 0; i < NW; i++) wakeV.push({ x: 0, y: -5, z: 0, vx: 0, vz: 0, life: 0 });
   wakeG.setAttribute('position', new THREE.BufferAttribute(wakeP, 3));
@@ -336,6 +343,7 @@ export async function createWorld(canvas) {
     /* the shul's place: 0 at the top of the river, 1 at the harbour */
     /* review 5: each rope passed in the gorge, its walls close in a little more */
     gorgeStep() { gorge.kTo = Math.min(1, gorge.kTo + 0.2); },
+    cargo(k) { if (cargoSt.torah) cargoSt.torah.visible = k !== 'wood'; if (cargoSt.wood) cargoSt.wood.visible = k === 'wood'; },
     goal(p) { goalSt.p = Math.max(0, Math.min(1, p)); },
     rapids(on, boss) { st.rapidsTo = on ? 1 : 0;
       const was = gorge.on; gorge.on = !!(on && boss); if (gorge.on && !was) { gorge.k = gorge.kTo = 0; wall.forEach(p => { p.s = Tr + 70 + p.off; }); }
