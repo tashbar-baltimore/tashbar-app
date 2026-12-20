@@ -302,6 +302,13 @@ module.exports = {
   'ycw-k-trophies',
   'ycw-k-vault',
   'kk-icon-shield',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-teach-dag',   // 2026-12-20 (01RmCu9p), KRIAH-ROOMS-3 second pass: looked at against its order, no letter, number or writing
+  'kk-teach-keser',   // 2026-12-20 (01RmCu9p), KRIAH-ROOMS-3 second pass: looked at against its order, no letter, number or writing
+  'kk-teach-kiddush-cup',   // 2026-12-20 (01RmCu9p), KRIAH-ROOMS-3 second pass: looked at against its order, no letter, number or writing
+  'kk-teach-shield-tower',   // 2026-12-20 (01RmCu9p), KRIAH-ROOMS-3 second pass: looked at against its order, no letter, number or writing
+  'kk-teach-tapuach',   // 2026-12-20 (01RmCu9p), KRIAH-ROOMS-3 second pass: looked at against its order, no letter, number or writing
+  'kk-teach-tzitzis',   // 2026-12-20 (01RmCu9p), KRIAH-ROOMS-3 second pass: looked at against its order, no letter, number or writing
+  'kk-teach-ugah',   // 2026-12-20 (01RmCu9p), KRIAH-ROOMS-3 second pass: looked at against its order, no letter, number or writing
   'kk-land-bridge',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
   'kk-land-chumash',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
   'kk-land-fortress',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing

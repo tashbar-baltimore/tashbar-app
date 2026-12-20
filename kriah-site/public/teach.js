@@ -40,13 +40,13 @@ const AT = {
   chumash:   [[7, 46], [93, 46], [19, 52], [81, 52]]};
 // the painted pieces (KRIAH-ROOMS-3, art/pics): each nekudah object, each land's own shield, and an object for a letter's sound
 const PAINT = {kometz:'kometz-table', pasach:'pasach-plank', chirik:'chirik-pearl', segol:'segol-nest', tzeirei:'tzeirei-eggs', cholam:'cholam-moon', kubutz:'kubutz-stones', sheva:'sheva-lanterns', chataf:'chataf-plank'};
-const SHIELDS = ['fortress','fortress2','letters3','tower2','tower3','bridge','secrets'];   // kk-teach-shield-<land>; the rest wear kk-icon-shield (kk-teach-shield-tower did not come)
-const DARK = ['secrets'];   // a dark shield face: the letter is written light
-// a thing whose name starts with the letter's sound (no Ayin, Tzadik, Fei or Suf yet: their pictures did not come or do not start with it)
-const SOUND = {'א':['avatiach','Avatiach, a watermelon'], 'בּ':['balonim','Balonim, balloons'], 'ג':['gevinah','Gevinah, cheese'], 'ה':['havdalah','Havdalah'],
-  'ו':['vered','Vered, a rose'], 'ז':['zayis','Zayis, an olive'], 'ח':['challah','Challah'], 'ט':['tallis','Tallis'], 'י':['yad','Yad, the Torah pointer'],
-  'ל':['lulav','Lulav'], 'מ':['matzah','Matzah'], 'נ':['ner','Ner, a candle'], 'ס':['sufganiyah','Sufganiyah, a doughnut'], 'פּ':['perach','Perach, a flower'],
-  'ר':['rimon','Rimon, a pomegranate'], 'שׁ':['shofar','Shofar']};
+const SHIELDS = ['fortress','fortress2','letters3','tower','tower2','tower3','bridge','secrets'];   // kk-teach-shield-<land>; the Siddur Palace and the Chumash Hall wear kk-icon-shield
+const DARK = ['secrets','tower'];   // a dark shield face: the letter is written light
+// a thing whose name starts with the letter's sound (none for Veis, Chaf, Fei, Sin and Suf: no Hebrew word for a child starts with those sounds)
+const SOUND = {'א':['avatiach','Avatiach, a watermelon'], 'בּ':['balonim','Balonim, balloons'], 'ג':['gevinah','Gevinah, cheese'], 'ד':['dag','Dag, a fish'], 'ה':['havdalah','Havdalah'],
+  'ו':['vered','Vered, a rose'], 'ז':['zayis','Zayis, an olive'], 'ח':['challah','Challah'], 'ט':['tallis','Tallis'], 'י':['yad','Yad, the Torah pointer'], 'כּ':['keser','Keser, a crown'],
+  'ל':['lulav','Lulav'], 'מ':['matzah','Matzah'], 'נ':['ner','Ner, a candle'], 'ס':['sufganiyah','Sufganiyah, a doughnut'], 'ע':['ugah','Ugah, a cake'], 'פּ':['perach','Perach, a flower'], 'צ':['tzitzis','Tzitzis'], 'ק':['kiddush-cup','The Kiddush cup'],
+  'ר':['rimon','Rimon, a pomegranate'], 'שׁ':['shofar','Shofar'], 'תּ':['tapuach','Tapuach, an apple']};
 // the Siddur Palace and the Chumash Hall (HoS 2026-12-20: "the basic davening that a young boy davens. Very simple, very clear ... and Chumash
 // should teach Bereshis ... First parak"): the first word of each tefillah and pasuk he has read, on a shield; tap: what it is
 const WORDS = {

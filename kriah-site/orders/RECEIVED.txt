@@ -1910,3 +1910,10 @@ kk-teach-tzeirei-eggs
 kk-teach-vered
 kk-teach-yad
 kk-teach-zayis
+kk-teach-dag
+kk-teach-keser
+kk-teach-kiddush-cup
+kk-teach-shield-tower
+kk-teach-tapuach
+kk-teach-tzitzis
+kk-teach-ugah
