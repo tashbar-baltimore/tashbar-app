@@ -1,0 +1,49 @@
+/* v2/app/games/focus-cart/cart.css: THE FRUIT CART's own layout over its painted road. Money, streak, sound, the gold button, stars and
+   sparks come from the lesson stage (v2/app/stage/stage.css), never restyled here. A calm screen (FOCUS-TRAINING rule 2.5): one fact
+   card, the road, the cart; nothing else moves. */
+body.st{background:#cfe8fb;overflow:hidden;height:100vh;margin:0}
+#world{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#road{position:fixed;inset:0;touch-action:none;overflow:hidden}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column}
+#ui button,#ui .fc-panel,#ui .st-hud,#ui .fc-top{pointer-events:auto}
+.fc-loading{margin:auto;font-size:50px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(20,50,90,.5)}
+/* the start screen */
+.fc-panel{margin:auto;max-width:640px;width:calc(100% - 24px);text-align:center;background:rgba(255,253,246,.94);border-radius:28px;padding:20px 24px 24px;box-shadow:0 18px 50px rgba(20,40,70,.35)}
+.fc-panel h1{margin:0;font-size:54px;line-height:1.05;font-weight:900;color:#8a3d12;text-shadow:0 3px 0 #fff,0 6px 0 #f2c86a}
+.fc-panel h2{margin:8px 0 4px;font-size:26px;color:#2b4a6a}
+.fc-panel p{font-size:22px;margin:8px 0;color:#1d2b3a}
+.fc-panel .st-go{margin-top:10px}
+.fc-small{font:inherit;font-size:18px;font-weight:800;color:#2b4a6a;background:#fff;border:2px solid #9fbad3;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;margin:6px}
+.fc-levels{display:grid;gap:8px;margin:10px 0}
+.fc-levels button{font:inherit;font-size:21px;font-weight:800;background:#eef5fb;border:2px solid #9fbad3;border-radius:16px;padding:10px 14px;cursor:pointer;color:#1d2b3a}
+.fc-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:22px;font-weight:800;margin:10px 0;text-align:left}
+.fc-switch button{min-width:96px}
+.fc-switch button[aria-pressed=true]{background:#2e9e4f;color:#fff;border-color:#1f7a3a}
+/* the top: money and streak (stage), the fact card, the road to town */
+.fc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:8px 10px 0}
+.fc-top .st-hud{margin:0;flex:0 1 auto}
+.fc-fact{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:rgba(255,253,246,.96);border-radius:22px;padding:6px 30px 8px;box-shadow:0 6px 0 rgba(120,80,30,.25);font-size:56px;font-weight:900;color:#1d2b3a;white-space:nowrap;transition:opacity .5s,background .25s}
+.fc-fact.ok{background:#dff5e4}.fc-fact.no{background:#fde8d8}
+.fc-fact.dim{opacity:.18}
+.fc-fact small{display:block;font-size:17px;font-weight:800;color:#7a5a2a;text-align:center;margin-top:-4px}
+.fc-map{display:flex;align-items:center;gap:6px;background:rgba(255,253,246,.9);border-radius:999px;padding:6px 12px;font-size:16px;font-weight:800;color:#2b4a6a}
+.fc-map i{display:block;width:120px;height:10px;border-radius:6px;background:#d9e4ee;position:relative;overflow:hidden}
+.fc-map i b{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f2b33a,#e07a1f);border-radius:6px}
+.fc-set{font-size:16px;padding:6px 12px;min-height:40px}
+/* the world: cart, student, crates (pictures from art/, placed by game.js) */
+.fc-spr{position:absolute;left:0;top:0;background-repeat:no-repeat;pointer-events:none;will-change:transform}
+.fc-crate{position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;will-change:transform;touch-action:none}
+.fc-crate .fc-bk{position:absolute;inset:0;background-repeat:no-repeat}
+.fc-crate .fc-tag{position:absolute;left:50%;top:-6%;transform:translateX(-50%);min-width:74%;padding:2px 10px 4px;background:url(/pics/dash-card.webp) center/100% 100% no-repeat;font:900 34px/1.1 Andika,system-ui,sans-serif;color:#3a2400;text-align:center;filter:drop-shadow(0 3px 2px rgba(60,40,10,.35))}
+.fc-crate.hit{transition:transform .45s cubic-bezier(.5,-0.4,.6,1),opacity .45s}
+.fc-crate.bump{animation:fc-bump .6s}
+@keyframes fc-bump{30%{margin-left:30px;rotate:12deg}100%{margin-left:0;rotate:0deg}}
+.fc-why{position:absolute;background:#fff;border-radius:16px;padding:8px 14px;font-size:21px;font-weight:800;color:#8a3d12;box-shadow:0 4px 0 #e4c9a8;max-width:320px;pointer-events:none;transform:translate(-50%,-100%)}
+.fc-lanes{position:absolute;left:0;right:0;pointer-events:none}
+/* how to do it */
+.fc-how ol{text-align:left;font-size:22px;margin:8px 0 8px 18px;padding:0}.fc-how li{margin:6px 0}
+.fc-dots{display:inline-grid;gap:4px;margin:8px auto;padding:8px;background:#f4efe3;border-radius:12px}
+.fc-dots i{width:14px;height:14px;border-radius:50%;background:#4aa3ff}.fc-dots i.g{background:#f5b800}
+/* phone */
+@media (max-width:700px){.fc-panel h1{font-size:40px}.fc-fact{font-size:44px;top:150px;padding:4px 22px}.fc-map{margin-left:auto}.fc-map i{width:60px}.fc-map span{display:none}.fc-crate .fc-tag{font-size:26px}.fc-top{padding:6px 6px 0;flex-wrap:wrap}}
+.gk-still .fc-crate.bump{animation:none}
