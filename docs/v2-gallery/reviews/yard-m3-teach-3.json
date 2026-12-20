@@ -1,0 +1,36 @@
+{
+  "reviewer": "fresh",
+  "build": "2da07948c",
+  "teach": { "a": 4, "b": 4, "c": 4, "d": 4, "e": 4, "f": 4, "overall": 4 },
+  "why": {
+    "a": "Checked all 61 half.js yard lines (lv list, else game.js:697-698 opens the first unpassed level with the skill code, in bank array order). 58 match the lesson's skill and numbers. The new Grade 1 levels AW (pv1), D7 (add3n), W3 (story) and U4 (conv6 line plot) close three of the five old gaps. But D7 and W3 broke two Grade 2 lessons: g2-math/add3 and g2-math/word1 have no lv, and D7 (n 16) and W3 (n 17) now come before D6 (37) and W1 (38) with the same skill code. A Grade 2 boy sent from add3 gets 1 + 5 + 9 to 20, and one from word1 gets stories to 20. He is also marked P.small, so the Little Yard opens for him. Verified with node: the rung for MATH.OPS.L03.05 is [D7, D6] and for MATH.OPS.L03.06 it is [W3, W1]. Both fixes are one line each. pv5c on M3: partly accepted (see pairs).",
+    "b": "No change since review 2, re-checked. Every round is a build, keypad or board answer judged only by YARDBANK.judge. R4 counts the Close/Far call only after a right estimate is built. AW is a 1-in-3 tap, but PASS 17 of RUN 20 (game.js:16) cannot be reached by guessing. D7, W3 and U4 are keypad rounds.",
+    "c": "One line on every miss, with the load, ghost pieces or the lit place on the wagon; on board levels the board stays and his wrong digits show red. Most lines still give the worked answer, not why his answer is wrong. Some new lines are not plain: D7 'Make a ten first: 5 + 5 = 10. 16.', G1 '12: the first number 4 and 6 both reach.', and R4's arrows.",
+    "d": "game.js:592-595, as in review 2: kind = level + wrong place + miss line with the numbers taken out. On the second miss of the same kind it opens 'Let us learn it again.' with the picture, the steps and the worked line, and it does so on every repeat after that. As before, on div/big/sum levels the kind is really 'any miss on this level' because the miss line is the worked answer. That over-triggers, so it never misses a repeat. The send-back to the lesson (F4) is not built, which is not marked down.",
+    "e": "There are now 76 levels: K6/K7 come before the mixed K4, D7 and W3 add Grade 1 steps, R3 is followed by R4, U3 by U4, and AW is new. There is still no climb inside a level (pickRun deals a flat shuffle), and K3 and K5 have only 9 orders.",
+    "f": "Fixed and verified. bank.js:614 YORDER is the lesson order; I remade it from LADDER.json and half.js with the test's own rule and it matches (true), and every half.js lesson is on the ladder. pickRun (game.js:162) no longer filters by ladder(). Review comes from levels before his in YORDER: the last six he passed plus the last three before his, even if he has not played them, and only when there is at least one. Checked: V1 gets Q6-Q5 (Grade 3), not Q8/Q9/X1; U1 gets X3/X2/Z1, not G1; K6 gets K2, not K3; Q8 gets X1/M-levels, not Q7. The one leak comes from (a): a Grade 2 boy wrongly opened at D7 or W3 gets Level 1 review."
+  },
+  "pairs": [
+    { "lesson": "g2-math/add3", "levels": "D7 (first unpassed with MATH.OPS.L03.05; no lv)", "problem": "The lesson adds three or four 2-digit numbers by finding a ten first (Grade 2). D7 is three single digits to 20 (Level 1), and it marks him P.small.", "fix": "half.js g2-math/add3: lv: 'D6'." },
+    { "lesson": "g2-math/word1", "levels": "W3 (first unpassed with MATH.OPS.L03.06; no lv)", "problem": "The lesson's stories are within 100 (Grade 2). W3 is stories to 20 (Level 1).", "fix": "half.js g2-math/word1: lv: 'W1'." },
+    { "lesson": "g4-math/pv5c", "levels": "M3", "problem": "Reason partly accepted. Putting four big loads in order does need every compare rule (more digits is bigger; same digits, compare from the left), and the M3 orders test both rules (98,450 vs 102,300; 87,600 vs 870,600). But the lesson also teaches writing >, < and = between two big numbers (its own sign rounds), and turning the sign the wrong way is never practised. The yard already has the cmp move (C1, Q2).", "fix": "Mix a few >, <, = orders for 5-6 digit numbers into M3 (the cmp op without a load, as the HANDOFF says), or a small M3b before M3 with half.js lv 'M3b,M3'." }
+  ],
+  "pairs_checked": 61,
+  "words": [
+    { "where": "v2/app/games/yard/help.js:330 (G1 miss line)", "now": "12: the first number 4 and 6 both reach.", "plain": "4, 8, 12. 6, 12. 12 is the first number in both rows." },
+    { "where": "help.js missSay, D7 (add three to 20)", "now": "Make a ten first: 5 + 5 = 10. 16.", "plain": "5 + 5 = 10. 10 + 6 = 16." },
+    { "where": "help.js missSay, R4/R3 (estimate)", "now": "87 → 90 and 62 → 60: 150.", "plain": "87 is about 90. 62 is about 60. 90 + 60 = 150." },
+    { "where": "bank.js level names W3/W1/W2/Q6 and the tag 'Story order' (help.js show)", "now": "Story orders to 20: add or take away?", "plain": "Stories to 20: add or take away? (to a young reader, 'order' means putting things in order, which is a different lesson)" },
+    { "where": "bank.js J3 level name", "now": "More or less across a 9 or a 0", "plain": "10 more, 10 less: 395 + 10" },
+    { "where": "bank.js U2 level name", "now": "A rule makes the points", "plain": "Use the rule. Find the points." },
+    { "where": "help.js:371 (M1 How to do it)", "now": "Then three digits. A 0 holds a place.", "plain": "Then three digits. Write 0 when a place has none." },
+    { "where": "bank.js A3 level name / say 'Load 1 ten and 3 ones.'", "now": "Tens and Ones: load the words", "plain": "Tens and ones: build it from the words" }
+  ],
+  "fixes": [
+    "half.js: g2-math/add3 lv 'D6' and g2-math/word1 lv 'W1'. Today a Grade 2 boy opens the Level 1 levels D7 and W3, is marked P.small, and gets Level 1 review. Then add a test that each no-lv half.js line opens a level from its own yard chapter or grade.",
+    "pv5c: add >, <, = orders for 5-6 digit numbers (in M3 or a level just before it).",
+    "Add a climb inside each level: easy orders first (small numbers, no trade), harder ones after 5 right, not a flat shuffle.",
+    "Make the 'kind' of a miss the mistake itself (wrong digit in which place, no trade, sign turned around), not the worked line, so the 'learn it again' card points at the step he got wrong on div/big/sum levels.",
+    "Fix the 8 word lines above. The new miss lines (D7, G1, R4) should say why his answer is wrong, in plain steps."
+  ]
+}

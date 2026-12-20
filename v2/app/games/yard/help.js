@@ -90,7 +90,7 @@
     if (/^Q[789]$/.test(it.lv)) return { html: '<span class="yd-eq"><b>' + fmt(d[0]) + ' × ' + d[1] + '</b> = {in}</span>', say: words(d[0]) + ' times ' + words(d[1]) + '?', tag: 'Multiply', long: true };
     if (it.lv === 'Q5') return { html: '<span class="yd-eq"><b>' + d[0] + ' × ' + d[1] + '</b> = {in}</span>', say: words(d[0]) + ' times ' + words(d[1]) + '? Start at the ones.', tag: 'Multiply', long: true };
     if (it.lv === 'Q6') { var s2 = story2(d); return { html: '<span class="yd-story">' + s2.lines.join(' ') + '</span>{in}', say: s2.lines.join(' '), tag: 'Two-step order', long: true }; }
-    if (op === 'sum') { var st = story(d); return { html: '<span class="yd-story">' + st.lines.join(' ') + '</span>{in}', say: st.lines.join(' '), tag: 'Story order', long: true }; }
+    if (op === 'sum') { var st = story(d); return { html: '<span class="yd-story">' + st.lines.join(' ') + '</span>{in}', say: st.lines.join(' '), tag: 'Story', long: true }; }
     if (it.lv === 'K3') return { html: '<b>' + d[0] + '</b> and {in} make <b>10</b>.', say: words(d[0]) + ' and what make ten? Put on blocks to make a beam.', tag: 'Make a beam' };
     if (op === 'hop') return { html: 'Turn <b>' + d[0] + '</b> into <b>' + d[1] + '</b>.{in}', say: 'Turn ' + words(d[0]) + ' into ' + words(d[1]) + '. Which piece moves?', tag: 'Which jump?' };
     return { text: String(d.join(' ')), say: '' };
@@ -139,10 +139,10 @@
     var lv = it.lv, op = opOf(lv), d = it.d, N = '\u00a0', E = function (x, o, y, z) { return x + N + o + N + y + N + '=' + N + z; };
     if (lv === 'D5') return 'Count up from ' + d[0] + ' to ' + d[1] + ': ' + String(a).replace('+', '') + '.';
     if (lv === 'D6' || lv === 'D7') { var q = [0, 1, 2], pr = null; q.forEach(function (i) { q.forEach(function (j) { if (!pr && j > i && (d[i] + d[j]) % 10 === 0) pr = [i, j]; }); });
-      return 'Make a ten first: ' + E(d[pr[0]], '+', d[pr[1]], d[pr[0]] + d[pr[1]]) + '. ' + a + '.'; }
+      var rest = [0, 1, 2].filter(function (i) { return i !== pr[0] && i !== pr[1]; })[0]; return E(d[pr[0]], '+', d[pr[1]], d[pr[0]] + d[pr[1]]) + '. ' + E(d[pr[0]] + d[pr[1]], '+', d[rest], a) + '.'; }
     if (lv === 'W1' || lv === 'W2' || lv === 'W3') return ['More came: add.', 'Some went away: take away.', 'How many more: take away.', 'Find the rest: take away.'][d[0]] + ' ' + E(d[1], d[0] === 0 ? '+' : '−', d[2], a) + '.';
     if (op === 'est') { var u2 = Number(d[2]), x = Number(d[0]), y = Math.abs(Number(d[1])), R = function (v) { return Math.floor(v / u2) * u2 + (v % u2 >= u2 / 2 ? u2 : 0); };
-      return x + ' → ' + R(x) + ' and ' + y + ' → ' + R(y) + ': ' + a + '.'; }
+      return x + ' is about ' + R(x) + '. ' + y + ' is about ' + R(y) + '. ' + E(R(x), Number(d[1]) < 0 ? '−' : '+', R(y), a) + '.'; }
     if (lv === 'Q5' || lv === 'Q8') { var md = String(d[0]).split('').reverse().map(Number), mb = Number(d[1]), c = 0, steps = [], fc = -1;
       for (var k = 0; k < md.length; k++) { var t = md[k] * mb + c; steps.push(md[k] + N + '×' + N + mb + (c ? N + '+' + N + c : '') + N + '=' + N + t); if (fc < 0 && t >= 10 && k < md.length - 1) fc = k; c = Math.floor(t / 10); }
       var wc = wrongCol(it, a); k = wc >= 0 ? Math.min(wc, md.length - 1) : Math.max(0, fc);
@@ -327,7 +327,7 @@
     if (lv === 'M7') { if (k === 2) { var n = d[1]; return 'Groups of three: ' + [Math.floor(n / 1e9), Math.floor(n / 1e6) % 1000, Math.floor(n / 1e3) % 1000, n % 1000].map(function (g, j) { return j ? String(g).padStart(3, '0') : g; }).join('·') + '. ' + fmt(n) + '.'; }
       return (k === 0 ? 'Times ' : 'Divide by ') + POW[d[2]] + ': ' + ['', '', 'two', 'three', 'four', '', 'six'][d[2]] + ' zeros ' + (k === 0 ? 'on' : 'off') + '. ' + fmt(a) + '.'; }
     if (k === 0) return a + ': the biggest that goes into ' + d[1] + ' and ' + d[2] + '.';
-    return a + ': the first number ' + d[1] + ' and ' + d[2] + ' both reach.';
+    var sk = function (n) { var o = []; for (var x = n; x <= a; x += n) o.push(x); return o.join(', '); }; return sk(d[1]) + '. ' + sk(d[2]) + '. ' + a + ' is the first number in both rows.';   /* plain: the two counts (fresh review 3) */
   }
   function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
   function bigWhy(lv, d, a) {   /* one step a line ('\n'), the lessons' own words */
@@ -368,7 +368,7 @@
     N1: [['Row 1: times the ones digit.', 'Row 2: times the tens. It ends in 0.', 'Add the two rows.'], '125 × 32: 250 + 3,750 = 4,000.'],
     V5: [['Round the 2-digit number to tens.', 'Guess with the tens.', 'Check: times it back. Too big? Try one less.'], '147 ÷ 23: try 7. 23 × 7 = 161: too big. 6 R 9.'],
     V6: [['Start where it fits.', 'Divide, then bring the next digit down.', 'Too small? Write 0. Check at the end.'], '1,560 ÷ 15 = 104. Check: 104 × 15 = 1,560.'],
-    M1: [['Say it in two parts: thousands, then the rest.', 'Write the thousands, then a comma.', 'Then three digits. A 0 holds a place.'], 'Forty thousand, six: 40,006.'],
+    M1: [['Say it in two parts: thousands, then the rest.', 'Write the thousands, then a comma.', 'Then three digits. Write 0 when a place has none.'], 'Forty thousand, six: 40,006.'],
     M2: [['One place left: 10 times as much.', 'Two places left: 100 times.', 'Three places left: 1,000 times.'], 'In 7,070 the first 7 is 100 times the second.'],
     M3: [['Count the digits first.', 'More digits: bigger.', 'Same digits? Look from the left.'], '98,450 < 102,300.'],
     M4: [['Find the place to round to.', 'Look one place right.', '5 or more? Round up. Less? Round down.'], '46,825 to the nearest thousand: 47,000.'],
