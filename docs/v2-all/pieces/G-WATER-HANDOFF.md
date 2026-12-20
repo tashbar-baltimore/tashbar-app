@@ -5,11 +5,29 @@ Session: session_01XZmJ1bEH2v8bRuYzH2NKJY. Working branch `claude/brave-carson-l
 
 ## Done
 - 2026-12-20: seat claimed (lock branch + STATUS F line).
+- 2026-12-20: **chapter 1 "The Upper River" playable** in `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html):
+  - bank: W1 efr5 (35 ropes), W2 mix5 (18), W3 dec5 (28), W4 afr5 (57) = 138; every right answer checked by a script (0 errors),
+    every miss line 10 words or fewer, `game-mistakes.js river` clean (registered there).
+  - 3D river (three.js): banks, pines, rocks, peaks, flowing water, wake; the marker rope = a number line with cork floats at every
+    mark and boards at the labelled marks; lantern floats mark each channel; the boat waits 12 m before the rope (every mark readable);
+    a wrong channel: the boat runs aground on a sand bar 7.5 m before the rope, every channel shows its number (his red, the right one
+    green), one line why, "Row on" rows off and through the right channel; the rope comes back 2 later and one like it 6 later.
+  - run of 12 (3 review ropes from earlier levels), pass 10; pressure every 3 ropes after 4 of the first 5; driftwood to steer around;
+    "Calm water" switch; the rapids (last 4 ropes: faster, white water, boss music; won with at most 1 miss); trick names on fast
+    right answers; gear (brass bell, long oars, keeper's flag); story opening (GKIT, harbour cast) and payoff; handoff `?lv=` /
+    `?skill=` with "Back to the lesson"; the same mistake twice opens "How to do it" with "Back to the lesson" (until F4 lands).
+  - checks: `v2/tests/river-monkey.js` (random tapping) 60 s per size: 0 page errors, no freeze. Looked at 1366 and 390: run, miss,
+    reveal, title, opening, map.
 
 ## Next step (exact)
-1. Read Snowline (`v2/app/games/snowline/`), `v2/app/stage/game-kit.js`, `docs/v2-all/GREAT-GAMES.md`, FOCUS-TRAINING (on main), `v2/app/games/half.js`.
-2. Pull the lesson list it takes (Bakery fraction lessons, decimal lessons dec3 dec5 adec5 mdec6 dec7 dec8 fdp7, Grades 6-8 integer and number-line rows) from `docs/v2-all/program/program.json`.
-3. Write the chapter 1 plan here (story, river, boat, buoy rule, near-miss bank per level), then build chapter 1 in `v2/app/games/river/`.
+1. Fresh review of chapter 1 (all 11 GREAT-GAMES ingredients + pairs efr5/W1 mix5/W2 dec5/W3 afr5/W4) -> `docs/v2-gallery/reviews/river-rev1.json`.
+2. Fix every point under 4 (expected weak: 8 "progress he can see" = the map is a list, not a river map; 4 graphics = peaks low-poly,
+   channels are lantern floats, no painted river pictures yet).
+3. When every point is 4+: add `half.js` lines for g4-math/efr5 (W1), mix5 (W2), dec5 (W3, also g3-math/dec3), afr5 (W4), and the
+   `half.js` GAMES entry for 'river'; then chapter 2 (ufr6 mfr6 dfr6), chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8).
+4. Picture kit GAME-RIVER-1 (8 pictures: title, 3 opening scenes, c1 payoff, horizon strip, river map, buoy texture) SENT by email
+   2026-12-20 (`docs/art-orders/GAME-RIVER-1.md`). When they arrive in the Art Inbox: check each against the order, add to art/ with
+   catalog rows, swap the stand-ins in game.js (PIC) and world.js (pano, buoy texture), map screen on game-river-map.
 
 ## Chapter 1 plan (decided 2026-12-20)
 **Name: The River Run.** Folder `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html), built like Snowline
@@ -44,4 +62,6 @@ Session: session_01XZmJ1bEH2v8bRuYzH2NKJY. Working branch `claude/brave-carson-l
 - M6 started The Harbour Pilot in 2.0 (`v2/app/games/harbour/`) for decimals; the finish prompt says no new work on it as designed. Check what exists and reuse its item bank.
 
 ## Checks
-- `node v2/tests/game-mistakes.js` on the new banks; random-tapping test; play at 1366x768 and 390x844.
+- `node docs/v2-all/program/game-mistakes.js river -v` (bank check), `node v2/tests/game-mistakes.js` (all banks vs baseline).
+- `MONKEY_MS=60000 node v2/tests/river-monkey.js` (random tapping at 1366 and 390, CPU 4x slower).
+- Look: build with `V2_OUT=<dir> node v2/build.js`, open `<dir>/games/river/index.html?lv=W1` through a route (see river-monkey.js).
