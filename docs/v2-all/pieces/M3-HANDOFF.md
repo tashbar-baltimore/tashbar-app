@@ -26,8 +26,10 @@ Older history: `builders-yard-HANDOFF.md` (2G), `J2-HANDOFF.md` (pv levels), car
 
 - 2026-12-20: STEP BOARD for X3 (the right order): the expression's signs are buttons; he taps the one that comes first (innermost brackets, then × ÷, then + −, left to right), writes what that part makes, 'Next step', and the expression shrinks until one number is left; a sign out of order is the miss (the wagon sign shows what that order makes, crossed out; the miss line gives the right steps). Looked at X3 1366 (a step) and 390 (a miss). taps:X3,X2 and play:X3 ok.
 
+- 2026-12-20: N1 TWO ROWS on the column board: Row 1 (× the ones), Row 2 (× the tens, its 0 already there), then the sum, each typed from the right; 'Next row', then 'Send the slip'; a row can be tapped to fix it. Looked at 1366 (3,608 × 87) and 390 (46 × 12). taps:N1, play:N1 ok.
+
 ## EXACT NEXT STEP
-1. Work the review's below-4 list (yard-m3-all.json 'below4'), in this order (DONE: (a) finales, (b) story openings, the V3/V5/V6 board): (b2) the Little Yard building goes up after a pass; (c) keypad levels (DONE: M1/M2/M4/M7 place chart): N1 rows on the column board, X1 (Brackets first, a 'sum' level) on the same step board, Z1 scales, G1 piles, V1 shares blocks onto carts, the wrong column lit on a miss; (d) c0 one new move mid-chapter; (e) 390 notes (wagon sign behind panel on A4/V2/V3; flat beige flash after a right answer).
+1. Work the review's below-4 list (yard-m3-all.json 'below4'), in this order (DONE: (a) finales, (b) story openings, the V3/V5/V6 board): (b2) the Little Yard building goes up after a pass; (c) keypad levels (DONE: M1/M2/M4/M7 place chart, N1 rows, X3 steps): X1 (Brackets first, a 'sum' level) on the same step board, Z1 scales, G1 piles, V1 shares blocks onto carts, the wrong column lit on a miss; (d) c0 one new move mid-chapter; (e) 390 notes (wagon sign behind panel on A4/V2/V3; flat beige flash after a right answer).
 2. Re-review all 69 levels; repeat until every score is 4+ (graphics waits on GAME-E5-4).
 3. Graphics: when GAME-E5-4 arrives, put it in (`world.js` stand-ins listed in the order).
 

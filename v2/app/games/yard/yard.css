@@ -223,3 +223,10 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 .yd-xsh{font-size:17px;font-weight:800;color:#8a4b12}
 .yd-panel:has(.yd-xs) .yd-pad{grid-template-columns:repeat(6,54px);gap:6px}.yd-panel:has(.yd-xs) .yd-key{height:54px;font-size:26px}
 @media (max-width:600px){.yd-xse{font-size:25px}.yd-xop{min-width:38px;height:40px;font-size:24px}.yd-xs{min-width:0}.yd-panel:has(.yd-xs) .yd-pad{grid-template-columns:repeat(6,50px);gap:5px}.yd-panel:has(.yd-xs) .yd-key{height:46px;font-size:22px}}
+
+/* M3 seat: N1's two rows */
+.yd-cline{border-top:4px solid #2b1d10;margin:2px 0 2px 26px}
+.yd-nrow{cursor:pointer;border-radius:10px}.yd-nrow.yd-nnow{background:rgba(255,214,102,.45)}
+.yd-n1 .yd-cc{height:32px;font-size:26px}
+.yd-panel:has(.yd-n1) .yd-pad{grid-template-columns:repeat(6,54px);gap:6px}
+@media (max-width:600px){.yd-n1 .yd-cc{height:28px;font-size:22px}}

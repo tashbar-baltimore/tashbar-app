@@ -280,6 +280,16 @@ function panel(it) {
       '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
     colsShow(); if (!inp.cols.add) colTrade(-1, true);   /* a trade the ones column needs shows at once */
+  } else if (op === 'big' && it.lv === 'N1') {   /* M3 seat (GREAT-GAMES 10): multiply in two rows ON the column board: Row 1 (times the ones), Row 2 (times the tens: its 0 is already there), then add; each row from the right */
+    const a = String(it.d[0]), b = String(it.d[1]), n = a.length + b.length; inp.rows = { n, r: [[], [0], []], at: 0 };
+    const cell = (id, ch) => '<span class="yd-cc" id="' + id + '">' + (ch === ' ' ? '' : ch) + '</span>';
+    const line = (sg, str) => '<div class="yd-crow"><span class="yd-csg">' + sg + '</span>' + str.padStart(n, ' ').split('').map((ch, j) => cell('', ch)).join('') + '</div>';
+    const slots = (r, sg) => '<div class="yd-crow yd-nrow" data-r="' + r + '"><span class="yd-csg">' + sg + '</span>' + Array.from({ length: n }, (_, j) => '<span class="yd-cc yd-cslot" id="nr-' + r + '-' + (n - 1 - j) + '"></span>').join('') + '</div>';
+    p.innerHTML = '<div class="yd-cols yd-n1">' + line('', a) + line('×', b) + '<div class="yd-cline"></div>' + slots(0, '') + slots(1, '+') + '<div class="yd-cline"></div>' + slots(2, '') + '<div class="yd-chint" id="chint">Row 1: ' + a + ' × ' + b.slice(-1) + '</div></div>' +
+      '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Next row', 'send', true);
+    p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
+    p.querySelectorAll('.yd-nrow').forEach(r => r.onclick = () => { if (armed) { inp.rows.at = +r.dataset.r; rowsShow(); } });
+    rowsShow();
   } else if (op === 'big' && it.lv === 'X3') {   /* M3 seat (GREAT-GAMES 10): the right order ON a step board: he taps the sign to do first, writes what that part makes, and the expression shrinks; a sign out of order is the miss */
     const m = /<b>(.*?)<\/b>/.exec(H.show(it).html), toks = (m ? m[1] : '').match(/\d+|[+−×÷()\[\]]/g) || [];
     inp.xs = { toks: toks.map(t => /\d/.test(t) ? Number(t) : t), at: -1, steps: 0 };
@@ -343,6 +353,7 @@ function tally() {
 function pileAt(i) { inp.at = i; document.querySelectorAll('.yd-pile').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); }
 function key(k) {
   if (!armed) return;
+  if (inp.rows) { const Q = inp.rows, r = Q.r[Q.at]; if (k === '⌫') { if (r.length > (Q.at === 1 ? 1 : 0)) r.pop(); } else if (r.length < Q.n) r.push(Number(k)); rowsShow(); SFX.chisel(); return; }
   if (inp.xs) { const X = inp.xs; if (X.at < 0) { xsShow('Tap the sign to do first.'); return; } X.v = k === '⌫' ? (X.v || '').slice(0, -1) : ((X.v || '') + k).slice(0, 5); xsShow(); SFX.chisel(); return; }
   if (inp.ld) { const L = inp.ld; if (k === '⌫') L.q.pop(); else if (L.q.length < L.A.length - L.s0) L.q.push(Number(k)); ldShow(); SFX.chisel();
     const s = $('#send'); if (s) s.disabled = L.q.length < L.A.length - L.s0; return; }
@@ -418,6 +429,12 @@ function xsNext() { const X = inp.xs; if (X.toks.length === 1) return send(Strin
   if (X.at < 0 || !X.v) return; const t = X.toks; t.splice(X.at - 1, 3, Number(X.v));
   for (let j = 0; j < t.length - 2; j++) if ((t[j] === '(' || t[j] === '[') && typeof t[j + 1] === 'number' && (t[j + 2] === ')' || t[j + 2] === ']')) t.splice(j, 3, t[j + 1]);
   X.at = -1; X.v = ''; X.steps++; SFX.stone && SFX.stone(false); xsShow(); }
+function rowsShow() { const Q = inp.rows, b = String(cur.d[1]);
+  Q.r.forEach((r, k) => { for (let i = 0; i < Q.n; i++) { const e = $('#nr-' + k + '-' + i); if (e) { e.textContent = i < r.length ? r[i] : ''; e.classList.toggle('on', k === Q.at && i === r.length); } } });
+  document.querySelectorAll('.yd-nrow').forEach(r => r.classList.toggle('yd-nnow', +r.dataset.r === Q.at));
+  const hi = $('#chint'); if (hi) hi.textContent = Q.at === 0 ? 'Row 1: ' + cur.d[0] + ' × ' + b.slice(-1) : Q.at === 1 ? 'Row 2: ' + cur.d[0] + ' × ' + b.slice(0, -1) + '0' : 'Add the two rows';
+  const s = $('#send'); if (s) { s.textContent = Q.at < 2 ? 'Next row' : 'Send the slip'; s.disabled = !(Q.r[Q.at].length > (Q.at === 1 ? 1 : 0)); }
+  const v = Q.r[2].slice().reverse().join(''); W.relabel(0, v ? fmt(Number(v)) : '?'); }
 function orderTap(i) {
   if (!armed) return; const at = inp.picks.indexOf(i);
   if (at >= 0) inp.picks.splice(at); else inp.picks.push(i);
@@ -430,6 +447,7 @@ function sendNow() {
   if (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') return send(String(inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
   if (op === 'part') return send(String(inp.h * 100 + inp.t * 10 + inp.o - inp.known), $('#send'));
   if (op === 'hop') { const k = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o - inp.start; inp.made = inp.start + k; return send(k ? (k > 0 ? '+' : '-') + Math.abs(k) : '0', $('#send')); }   /* the jump is read from what he did */
+  if (inp.rows) { const Q = inp.rows; if (Q.at < 2) { Q.at++; return rowsShow(); } return send(String(Number(Q.r[2].slice().reverse().join('') || '0')), $('#send')); }
   if (inp.xs) return xsNext();
   if (op === 'div' && inp.ld) { const w = ldWork(inp.ld); return send(Number(inp.ld.q.join('')) + ' R ' + w.left, $('#send')); }
   if (op === 'div') return send(Number(inp.parts[0]) + ' R ' + Number(inp.parts[1]), $('#send'));
