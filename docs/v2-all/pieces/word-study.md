@@ -12,7 +12,7 @@
 | K | none (letters and sounds live in `k-abc/` and K Kriyah) | - | - | - |
 | 1 | 21 | 21 | 21 | 0 (all on the S1 list) |
 | 2 | 30 | 30 | 25 (U26-30 missing) | 0 |
-| 3 | **none** (her Grade 3 book never arrived: file too big, PLAN.md S3) | 0 | 0 | - |
+| 3 | 28 (our own, seat WS3, 2026-12-20: `khaver-core/sources/spelling-g3-ours.md`) | 0 | 0 | - |
 | 4 | 28 | 28 | 28 | 0 |
 | 5 | 28 | 28 | 28 | 0 |
 | 6 | 16 | 16 | 16 | 0 |
@@ -34,7 +34,7 @@ All 137 built lessons are on `mistakes-baseline.json` for S1: they are the old w
 |---|---|---|
 | **WS1** | **The maker upgrade, then Levels K-1.** First (everyone else builds on it): `ws-unit.js` gets the new shape once: `scene: { pic, grows }` per unit, acts on the scene, the short try of 6 when the unit has a game level, `reteach` per unit, the 18-step ladder kept only for a unit with no game level; written in `docs/v2-all/CHANGES.md` and the stage README. Then Level 1 (21 units) to the bar, and Level K: a Word Study door that opens the K letters-and-sounds lessons already built (`k-abc`), with program.json rows `WS.GK.*`. | maker landed and documented; 21 Level 1 lessons off the S1 list, reviewed; K rows and door |
 | WS2 | Level 2: 30 units to the bar (her 30 weekly units) | 30 off the S1 list, reviewed, pair 4+ |
-| WS3 | Level 3: build it. Write the 28 rows between her Level 2 and Level 4 books (what Level 4 assumes and Level 2 does not finish: vowel teams in two-syllable words, r-controlled review, endings with spelling changes, common prefixes/suffixes, homophones, contractions, syllable types). Her Grade 3 book replaces the words when it comes (HOS QUESTION in the card). Build `g3-words/` on the new maker. | 28 rows, 28 lessons at the bar, reviewed |
+| WS3 | Level 3: build it. Write the 28 rows between her Level 2 and Level 4 books (what Level 4 assumes and Level 2 does not finish: vowel teams in two-syllable words, r-controlled review, endings with spelling changes, common prefixes/suffixes, homophones, contractions, syllable types). Our own words (HoS 2026-12-20: create it yourself); her Grade 3 book replaces them if it ever comes. Build `g3-words/` on the new maker. | 28 rows, 28 lessons at the bar, reviewed |
 | WS4 | Level 4: 28 units to the bar | 28 off the S1 list, reviewed |
 | WS5 | Level 5: 28 units to the bar | 28 off the S1 list, reviewed |
 | WS6 | Levels 6-8: 30 units to the bar, and build the 12 Level 8 lessons (`g8-words/`, skill list `pieces/words-678.md`) | 42 at the bar, reviewed |
@@ -45,7 +45,10 @@ All 137 built lessons are on `mistakes-baseline.json` for S1: they are the old w
 **Pictures:** each seat writes its orders in `docs/art-orders/WS<n>.md` and emails them to the HoS's image account the moment they are written (subject "Picture order WS<n>-<k>: <what> (<n> pictures)"). Search `art/CATALOG.md` first. One world per level, the same cast in every picture of it (cast notes in `docs/CORE-GROWTH-LANES.md`).
 
 ## HOS QUESTION
-- HOS QUESTION: Mrs. Khaver's Grade 3 spelling book (the orange one) never arrived (the file was too big). Can she send it in parts or as a smaller file? Until then Level 3 is built from the gap between her Level 2 and Level 4 books, and her words go in when it comes.
+- ANSWERED (HoS 2026-12-20): "regarding this grade 3 spelling, create it yourself based on what she sent till now, unless you really need it ... if it ever comes in, you'll swap it out." So WS3 builds Level 3 itself from her Level 2 and Level 4 books (what Level 4 assumes and Level 2 does not finish), with our own word lists; no one waits for the book. If it ever arrives, her order and words replace ours.
+- HoS 2026-12-20: "I need the full K through 8th curriculum finished." Every seat works to the end of its levels.
 
 ## Log
 - 2026-12-20: plan written, WS1 taken (session_016N866vVn9ddNo1i3zy2wkE). HANDOFF: `pieces/word-study-HANDOFF.md`.
+- 2026-12-20: WS2 taken (session_01MRZDZLtJgZ9PoWfU6i9Kno). Scene and act for all 30 Level 2 units written (`pieces/word-study-WS2-HANDOFF.md`); picture order WS2-1 (21 growing pieces) sent (`docs/art-orders/WS2.md`); plain-word lines fixed in ws12, ws28, ws29, ws30 (and the Snowline WS28 level name). Lessons wait on the WS1 maker.
+- 2026-12-20: WS3 taken (session_01MRZDZMAPpXnwDoENcex7qi); 28 Level 3 rows written (program.json, spelling-g3-ours.md); scenes per unit in `pieces/word-study-WS3-HANDOFF.md`.

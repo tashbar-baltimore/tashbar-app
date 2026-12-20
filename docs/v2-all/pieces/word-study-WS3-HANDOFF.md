@@ -1,0 +1,58 @@
+# Word Study seat WS3 HANDOFF: Level 3 (session_01MRZDZMAPpXnwDoENcex7qi)
+
+## Done
+- 2026-12-20: took WS3 (lock `claude/claim-word-study-WS3`, STATUS section H).
+- 2026-12-20: wrote the 28 Level 3 rows in `docs/v2-all/program/program.json` (codes `WS.G3.U01`-`U28`, each with skill, "I can", the unit it builds on, 10 words, ladder code, game Snowline; `plan` `/g3-words/wsN.html`, `status` "planned (seat WS3)", so no row links a page that is not built). Word lists and why: `docs/v2-all/khaver-core/sources/spelling-g3-ours.md` (none of her Grade 2, 4 or 5 words; kosher; checked by script). `mk.py` rerun (data.js).
+
+## Next step (exact)
+1. Write and send picture order WS3-1 (the Level 3 world: Shabbos Street before Shabbos, Shabbos Street Club cast) in `docs/art-orders/WS3.md`, then email it.
+2. When WS1's maker upgrade lands in `v2/app/g2-words/ws-unit.js` (watch `git log origin/claude/v2-all -- v2/app/g2-words/ws-unit.js`), build `v2/app/g3-words/ws1.js` on it as the sample (scene, acts, short try of 6, reteach), check it, then the other 27.
+3. Until then: Snowline levels for Level 3 are WS7's; tell WS7 the 28 codes are written (done here: they are in program.json).
+
+## The Level 3 world and each unit's scene and act
+**World (one for the level):** Shabbos Street on a Friday. A wind in the night mixed up every sign, label and tag on the street, and the Shabbos Street Club (Avi, Chaim, Dovid, Naftali: `core-f-cast-*` in `art/`, cast B23) fix the street before Shabbos. Each unit is one place on the street; the scene fills back in (shelves full, lamps lit, the bridge whole) with each first-try right answer. He always handles the word itself: builds it, fixes the wrong letter, sorts it to its shelf, cuts it at its parts.
+
+| Unit | Place (scene, grows) | What he does to the word (the act) | Why it fits the rule |
+|---|---|---|---|
+| 1 short vowels + blends | hardware store, empty bins fill | hears the word, builds it sound by sound on the bin's tag | blends are two sounds he must both hear and place |
+| 2 long a | paint shop, three shelves of cans | sorts each word to the a_e, ai or ay shelf, then builds it on its can | ay sits at the end, ai in the middle: the shelf shows where |
+| 3 long e | snack stand on the boardwalk, baskets fill | drops the right long-e team (ee, ea, y, ey) into the gap on the basket tag | y and ey come at the end of two-part words |
+| 4 long i | street at dusk, lamps light up | fixes the one wrong letter on each lamp's tag; the lamp turns on | igh vs i_e vs y: the wrong spelling is the usual mistake |
+| 5 long o | lake boatyard, boats float back in | builds the word on the boat's side; oa in the middle, ow at the end | where the sound sits decides the spelling |
+| 6 oo in moon | music room at night, instruments come out | sorts words to four jars (u_e, ew, ue, oo), then spells two from the jar | one sound, four spellings: the sort is the thinking |
+| 7 soft c and g, dge | wooden bridge over the creek, planks go down | puts c or s, g or j, dge or ge on each plank; plank lands | c/g before e, i, y; dge right after a short vowel |
+| 8 three-letter blends | the train yard, cars couple on | couples the three-letter front car (shr, thr, scr, spl, squ, str) to the word | he hears and places all three sounds |
+| 9 silent letters | doors along the street open | puts the quiet letter in (k, w, g, b) so the door opens | he hears "nock" and must know the k is there |
+| 10 ar, or, ore | farm stand, crates fill | drops the r team into the word on each crate | ore at the end, or in the middle |
+| 11 er, ir, ur | bird park, three nests | hears the word, picks its nest (er, ir, ur), then builds it | same sound, three spellings: he must remember the word |
+| 12 ou, ow, oi, oy | toy store shelves | sorts by where the sound is: end shelf (ow, oy), middle shelf (ou, oi) | the place in the word decides the spelling |
+| 13 aw, au, al | the garden, plant markers | fixes the wrong spelling on each marker | aw at the end, au in the middle, al before l |
+| 14 plurals -s, -es | grocery shelf, one item becomes two | puts -s or -es on the price tag; hears if the word "hisses" | -es after s, x, sh, ch, ss |
+| 15 y to ies | fruit stand, berries fill | cuts the y, slides in ie, adds s; or just adds s after a vowel | consonant + y changes, vowel + y keeps |
+| 16 -ed, -ing | park ball field | adds the ending, then sorts -ed words by what -ed says (t, d, id) | same spelling, three sounds |
+| 17 double it | swimming pool, the board stretches | doubles the last letter before -ing/-ed when one short vowel + one consonant | the double keeps the vowel short |
+| 18 drop the e | bakery (challah, cookies) | drags the silent e off before -ing/-ed goes on | the ending's vowel does the e's job |
+| 19 y to i | laundry line drying in the sun | changes y to i on the tag, then adds -ed/-es/-er/-est; keeps y before -ing | i before every ending but -ing |
+| 20 compound words | the sukkah-building yard, a crane | joins two word blocks into one word that names the picture | the two words make the meaning |
+| 21 contractions | the bus, two words squeeze into one seat | lifts out the letters, the apostrophe takes their place | the apostrophe marks the missing letters |
+| 22 prefixes | kitchen before Shabbos | snaps the front part on; the picture changes (pack/unpack, heat/preheat) | the front part changes what the word means |
+| 23 suffixes | the shul's front garden being cleaned | adds -ful/-less/-ly; the picture shows the new meaning | the end part changes what the word means |
+| 24 homophones | the market's sale day | puts the spelling that fits the picture into its sentence slot | same sound, different meaning, different spelling |
+| 25 closed syllables | picnic in the park | cuts the word between two consonants (rab/bit), then spells each part | two consonants in the middle: cut between |
+| 26 open syllables | the zoo trip | cuts after the long vowel (ti/ger) and hears it say its name | contrast with unit 25: one consonant, vowel long |
+| 27 team and r syllables | the seashore | cuts the word, keeping the vowel team or r team together (pea/nut, cor/ner) | a team never splits |
+| 28 consonant + le | the candle and toy shop before Chanukah | cuts before the consonant + le (can/dle, ta/ble) | the le takes the letter before it |
+
+## Decided and why
+- Our own words, not waiting for the book: the HoS answered (card, 2026-12-20).
+- Order: review of Level 2's vowels in harder words first (units 1-13), then the endings and word parts Level 4 uses without teaching (14-24), then syllables (25-28) so Level 4's syllable units start from what he knows.
+- No words from her other books, so Level 2 and 4 stay fresh; kosher food only (shrimp and church dropped).
+- Rows carry `plan`, not `lesson`, until a page is built, so the program page never links an empty page.
+
+## Open problems
+- Waits on WS1's maker upgrade (`ws-unit.js`) before any lesson is built.
+- Pictures: one order for the world (WS3-1), next.
+
+## Checks
+- `python3 docs/v2-all/program/mk.py` (rows into data.js).
+- Per lesson, once built: `node docs/v2-all/program/mistakes.js g3-words/wsN`; `python3 docs/v2-all/program/audit.py`; `G2ONLY=g3-words/wsN node v2/tests/g2-math-pv.js`; look at 1366x768 and 390x844.

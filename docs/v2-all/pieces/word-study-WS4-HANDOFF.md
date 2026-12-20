@@ -1,9 +1,9 @@
-# Word Study seat WS4 HANDOFF: Level 4, 28 units to the bar (session_01T5wrckMiz7NRSEWdjMijBZ)
+# Word Study seat WS4 HANDOFF: Level 4, 28 units to the bar
 
-Lock `claude/claim-word-study-WS4`, taken 2026-12-20. Card: `pieces/word-study.md`. Lessons: `v2/app/g4-words/ws1.js` ... `ws28.js` (maker `v2/app/g2-words/ws-unit.js`, owned by WS1).
+**Owner: session_016N866ut7J4quBHRzngUeSC** (wrote WS4 into STATUS first). This design and the WS4 orders were written by session_01T5wrckMiz7NRSEWdjMijBZ, which claimed WS4 a minute later, saw the clash, handed this over and moved to WS6. Owner: change anything here you judge better; it is yours. Card: `pieces/word-study.md`. Lessons: `v2/app/g4-words/ws1.js` ... `ws28.js` (maker `v2/app/g2-words/ws-unit.js`, owned by WS1).
 
 ## Done
-- 2026-12-20: seat taken; read the rules; listed all 28 units (skill, sort bins, words); designed each unit's scene, act and reteach (below); wrote picture orders WS4-1, WS4-2, WS4-3 in `docs/art-orders/WS4.md` and emailed them (see the status lines there).
+- 2026-12-20 (by 01T5wrck): read the rules; listed all 28 units (skill, sort bins, words); designed each unit's scene, act and reteach (below); wrote picture orders WS4-1, WS4-2, WS4-3 in `docs/art-orders/WS4.md` and emailed them (see the status lines there).
 
 ## The exact next step
 1. Check whether WS1's maker upgrade has landed (`grep -n "scene\|reteach\|short try" v2/app/g2-words/ws-unit.js`). If not: fix wrong answers and plain-word (W1) lines in `g4-words/ws*.js` (list "Wrong answers and W1 lines found" below; run `node docs/v2-all/program/mistakes.js g4-words/wsN` per unit, W1 only, since S1 waits on the maker).
