@@ -1,59 +1,59 @@
 {
-  "reviewer": "fresh reviewer, rev1, 2026-12-20 (read quad7.js, tran9.js, sky-bridges bank.js QU/MV; ~12 screenshots per lesson at 1366 and 390)",
-  "quad7": {
-    "scores": {
-      "feel": 4,
-      "words": 3,
-      "teach": 4,
-      "answers": 5,
-      "pair": 3
-    },
-    "why": {
-      "feel": "Placing booths at (x, y) on the yard grid is the skill itself, and the booths stay on the yard. The inequality half (the fair rules) is drawn on a plain number line below while the yard sits idle, so half the skill is off the scene.",
-      "words": "Mostly short and plain. Bad lines: 'Put the games booth 1 steps right.' (far: d can be 1); done line 'Filled dot: equal too.' (unclear); 'The ring toss line is at most 3 meters away.' (unclear what x is); 'Which one says it? x is the number.'",
-      "teach": "Worked number lines for >, >=, <, <=, a walk-through on the yard to (-2, 3) with the quadrants, and a worked how-far. How to work the draw tool (tap twice to fill, then pick the arrow) is only in a hint on we1.",
-      "answers": "Checked every item maker (draw, rule, put, far, read, graph, sol, words, name, quad, dist, BIG, oops, mixed). Every key is right and the choices are distinct. Display bug only: dist uses c from -5 to 5, so dots on y = 5 have their A/B labels cut off at the top of the grid (seen in the 390 check).",
-      "pair": "QU practises quadrants, how far on one line and smallest/biggest whole x, which fits. But it never asks him to place or name a point (the lesson's main act), and it asks for quadrants as 'Type 1, 2, 3 or 4' while the lesson teaches I, II, III, IV."
-    },
-    "fixes": [
-      "Pair: add QU rounds that use the point itself (for example '3 left, 2 down. x = ?' / 'y = ?', or 'Point (-4, 3): how far from the y-axis?'), and link 1-4 to I-IV in the prompt ('quadrant II: type 2'), or teach both names in the lesson.",
-      "far(): write 'step' when d is 1 ('1 step right').",
-      "dist(): keep c in -4..4 so the A/B labels stay inside the grid.",
-      "Done line: say it plainly, e.g. 'Across, then up or down. A filled dot means that number is in.'",
-      "Feel: put at least the big-moment fair rule on the scene (for example a number line along the yard's edge or the gate sign), or write a look.why for why the number line stays off the yard.",
-      "STORY: rewrite the ring toss rule so the number is clear ('A boy stands at least 3 meters from the ring toss.')."
-    ]
+ "reviewer": "fresh reviewer, rev1, 2026-12-20 (read quad7.js, tran9.js, sky-bridges bank.js QU/MV; ~12 screenshots per lesson at 1366 and 390)",
+ "quad7": {
+  "scores": {
+   "feel": 4,
+   "words": 3,
+   "teach": 4,
+   "answers": 5,
+   "pair": 3
   },
-  "tran9": {
-    "scores": {
-      "feel": 3,
-      "words": 3,
-      "teach": 4,
-      "answers": 2,
-      "pair": 4
-    },
-    "why": {
-      "feel": "Laying the moved tile on the floor grid is a real act, and the tiles line the floor as he goes. But the tile is a plain square with no mark now, so after a flip or a turn it looks the same as after a slide: on the scene he moves a point, not a shape. The skill is 'slide, flip and turn a shape', and the only shape-orientation task (which) is on a separate small grid while the floor sits blank.",
-      "words": "Mostly plain. Bad lines: done line 'Slide: add. Flip: one sign. Turn: both signs.' (wrong for a quarter turn, which he was taught); 'One slide does it all.' (false, see answers); 'Fill in the whole number below.' (mixed, unclear); 'Over the x-axis. What went wrong?' (no subject).",
-      "teach": "A clear demo on the floor for each move (slide, flip over x and y, half turn, quarter turn both ways), then congruence. With no mark on the tile he cannot see why a flip and a turn are different moves.",
-      "answers": "Every key in slideP/flipP/halfP/quarterP/slidePad/slide/rule/flip/half/quarter/which/ang, the oops item, the mixed items and the check is right. But big step 4 says 'One slide does it all. How many right?' after slide 4, flip over x, half turn. Those three together make a flip over the y-axis (x -> -x - 4), not a slide: the tile's corner at -2 stays at -2 while A goes from -3 to -1. So the answer 2 is right for point A, but the line teaches a false fact (that a flip then a half turn is a slide). This is a wrong statement in the lesson and must be fixed.",
-      "pair": "MV practises the same moves with the same rules (slide new x/y, flip, half turn, quarter turn clockwise), with typed numbers up to 9. Counterclockwise and which-move are not in the game, which is acceptable."
-    },
-    "fixes": [
-      "Answers: rewrite big step 4. Either ask only about point A ('A started at (-3, 2) and ended at (-1, 2). How far right did A move?'), or make the five steps truly end in a slide (for example slide, flip over x, flip over x again).",
-      "Feel: give the floor tile a clear one-way pattern (a corner mark or an arrow from the art library, or a triangle tile) and show it flipping or turning with pinT, so a flip, a half turn and a slide look different on the floor. Let him see the shape, not just the spot.",
-      "Done line: 'Slide: add. Flip: change one sign. Half turn: change both signs.' (or drop the turn part).",
-      "Mixed: 'Fill in the whole number below.' -> 'Which whole number is just below the square root of 20?'.",
-      "Oops: 'Dovid flipped (3, 2) over the x-axis. What went wrong?'.",
-      "Stale comments in the file header ('Zeidy's five-move puzzle', 'new shul hall') do not match the screens; tidy them."
-    ]
+  "why": {
+   "feel": "Placing booths at (x, y) on the yard grid is the skill itself, and the booths stay on the yard. The inequality half (the fair rules) is drawn on a plain number line below while the yard sits idle, so half the skill is off the scene.",
+   "words": "Mostly short and plain. Bad lines: 'Put the games booth 1 steps right.' (far: d can be 1); done line 'Filled dot: equal too.' (unclear); 'The ring toss line is at most 3 meters away.' (unclear what x is); 'Which one says it? x is the number.'",
+   "teach": "Worked number lines for >, >=, <, <=, a walk-through on the yard to (-2, 3) with the quadrants, and a worked how-far. How to work the draw tool (tap twice to fill, then pick the arrow) is only in a hint on we1.",
+   "answers": "Checked every item maker (draw, rule, put, far, read, graph, sol, words, name, quad, dist, BIG, oops, mixed). Every key is right and the choices are distinct. Display bug only: dist uses c from -5 to 5, so dots on y = 5 have their A/B labels cut off at the top of the grid (seen in the 390 check).",
+   "pair": "QU practises quadrants, how far on one line and smallest/biggest whole x, which fits. But it never asks him to place or name a point (the lesson's main act), and it asks for quadrants as 'Type 1, 2, 3 or 4' while the lesson teaches I, II, III, IV."
   },
-  "verdict": {
-    "quad7": "fail",
-    "tran9": "fail"
+  "fixes": [
+   "Pair: add QU rounds that use the point itself (for example '3 left, 2 down. x = ?' / 'y = ?', or 'Point (-4, 3): how far from the y-axis?'), and link 1-4 to I-IV in the prompt ('quadrant II: type 2'), or teach both names in the lesson.",
+   "far(): write 'step' when d is 1 ('1 step right').",
+   "dist(): keep c in -4..4 so the A/B labels stay inside the grid.",
+   "Done line: say it plainly, e.g. 'Across, then up or down. A filled dot means that number is in.'",
+   "Feel: put at least the big-moment fair rule on the scene (for example a number line along the yard's edge or the gate sign), or write a look.why for why the number line stays off the yard.",
+   "STORY: rewrite the ring toss rule so the number is clear ('A boy stands at least 3 meters from the ring toss.')."
+  ]
+ },
+ "tran9": {
+  "scores": {
+   "feel": 3,
+   "words": 3,
+   "teach": 4,
+   "answers": 2,
+   "pair": 4
   },
-  "verdict_why": {
-    "quad7": "pair 3 (the game never asks him to place or name a point, and uses 1-4 for the quadrants). Everything else is 3 or more.",
-    "tran9": "answers 2 ('One slide does it all' is false) and feel 3 (the square tile hides flips and turns)."
-  }
+  "why": {
+   "feel": "Laying the moved tile on the floor grid is a real act, and the tiles line the floor as he goes. But the tile is a plain square with no mark now, so after a flip or a turn it looks the same as after a slide: on the scene he moves a point, not a shape. The skill is 'slide, flip and turn a shape', and the only shape-orientation task (which) is on a separate small grid while the floor sits blank.",
+   "words": "Mostly plain. Bad lines: done line 'Slide: add. Flip: one sign. Turn: both signs.' (wrong for a quarter turn, which he was taught); 'One slide does it all.' (false, see answers); 'Fill in the whole number below.' (mixed, unclear); 'Over the x-axis. What went wrong?' (no subject).",
+   "teach": "A clear demo on the floor for each move (slide, flip over x and y, half turn, quarter turn both ways), then congruence. With no mark on the tile he cannot see why a flip and a turn are different moves.",
+   "answers": "Every key in slideP/flipP/halfP/quarterP/slidePad/slide/rule/flip/half/quarter/which/ang, the oops item, the mixed items and the check is right. But big step 4 says 'One slide does it all. How many right?' after slide 4, flip over x, half turn. Those three together make a flip over the y-axis (x -> -x - 4), not a slide: the tile's corner at -2 stays at -2 while A goes from -3 to -1. So the answer 2 is right for point A, but the line teaches a false fact (that a flip then a half turn is a slide). This is a wrong statement in the lesson and must be fixed.",
+   "pair": "MV practises the same moves with the same rules (slide new x/y, flip, half turn, quarter turn clockwise), with typed numbers up to 9. Counterclockwise and which-move are not in the game, which is acceptable."
+  },
+  "fixes": [
+   "Answers: rewrite big step 4. Either ask only about point A ('A started at (-3, 2) and ended at (-1, 2). How far right did A move?'), or make the five steps truly end in a slide (for example slide, flip over x, flip over x again).",
+   "Feel: give the floor tile a clear one-way pattern (a corner mark or an arrow from the art library, or a triangle tile) and show it flipping or turning with pinT, so a flip, a half turn and a slide look different on the floor. Let him see the shape, not just the spot.",
+   "Done line: 'Slide: add. Flip: change one sign. Half turn: change both signs.' (or drop the turn part).",
+   "Mixed: 'Fill in the whole number below.' -> 'Which whole number is just below the square root of 20?'.",
+   "Oops: 'Dovid flipped (3, 2) over the x-axis. What went wrong?'.",
+   "Stale comments in the file header ('Zeidy's five-move puzzle', 'new shul hall') do not match the screens; tidy them."
+  ]
+ },
+ "verdict": {
+  "quad7": "fail",
+  "tran9": "fail"
+ },
+ "verdict_why": {
+  "quad7": "pair 3 (the game never asks him to place or name a point, and uses 1-4 for the quadrants). Everything else is 3 or more.",
+  "tran9": "answers 2 ('One slide does it all' is false) and feel 3 (the square tile hides flips and turns)."
+ }
 }

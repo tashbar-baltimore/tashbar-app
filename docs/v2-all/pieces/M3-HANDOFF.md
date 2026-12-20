@@ -97,11 +97,20 @@ Next (from the review's list, in order):
 ## NEXT (exact order, 2026-12-20)
 1. pv5c: a few >, <, = orders for 5-6 digit numbers (fresh review 3). Signs only (no loads past 9,999); the place question over 6 places.
 2. Miss lines that say why HIS answer is wrong, not only the worked answer (fresh review 3), starting with sum/div/big levels.
-3. From fresh review 2: finales shown in the world (the cart rolls out, the cornerstone rises); X2 step board; boards for Q5-Q9 and V1/V2; at 390 the trick word must not cover board digits and the V1 sign must show whole; the plan as a floating ring (rule 19).
-4. Then a fresh re-review of all 10 GREAT-GAMES points + ingredient 11 at both sizes. Graphics stays under 4 until art order GAME-E5-4 arrives (HOS QUESTION open).
+3. From fresh review 2 (finales in the world: DONE): X2 step board; boards for Q5-Q9 and V1/V2; at 390 the trick word must not cover board digits and the V1 sign must show whole; the plan as a floating ring (rule 19).
+4. Then a fresh re-review of all 10 GREAT-GAMES points + ingredient 11 at both sizes (review 4).
 Checks: `node docs/v2-all/program/game-mistakes.js yard`; `node docs/v2-all/program/yard-screen-check.js`; `YARD_ONLY=taps:<ids> node v2/tests/yard.js` and `YARD_ONLY=play:<ids> YARD_SHOT=<prefix> ...` (one prefix per list, e.g. taps:M5,M6).
 
 ## Step: graphics, order GAME-E5-4 (all 8 had arrived in art/ by another session)
 - In the yard now (world.js, paint()): the painted crane tower (code wheel hidden, boom in code), scaffold at both sides of the gate, the new quarter's 5 houses, the finished gate arch (shown when the keystone goes in; his code stones hide; archMode hides it again), the far city's own right half (-2b). game.js: the Quarry opening paints the quarry; the Tiny Yard opening shows the little cart; the finale win cards show the little cart / mule / quarry.
 - wagon-side not used (it would cover the bottom of his load). Picture names that paint() builds in code are listed in world.js's header so the build copies them.
 - Looked at 1366 and 390 (wide shot with 5 houses; the gate arch shot).
+
+## Step: fresh review 3 (yard-m3-all-3.json, build 1519bc2ba): c00 3 3 4 2 4 4 3 4 4 4, c0 3 3 4 2 4 4 4 4 4 4, c1 4 4 4 2 4 4 4 4 4 4, c2 3 3 3 2 4 4 4 4 4 3; teaches 4
+Fixed after it:
+- Graphics (2 everywhere): the wagon's sides are now the painted wagon (game-e5-wagon-side cut in three: left end with shaft, planks that stretch, right end; both sides; the planks on the floor and ends); the painted wheels stay. The load still shows on top. The gate footing is six dressed stones (was one sandstone slab, the "brick platform").
+- Skill c2: U1 (crate) and U4 (line plot) are answered on the keypad (KEYPAD() in game.js), not with base-ten pegs; U4's plot columns light when he taps them as he counts; a U4 miss crosses out his number on the wagon sign.
+- Suspense/skill c2: a finale deals from every level he has passed in that yard (3 or more), not only his lesson's.
+- Story c00/c0/c2: a won finale shows its payoff in the yard before the card (W.payoff: the little cart crosses before the gate; the mule; the cornerstone comes down onto the gate's corner), with Skip.
+- New c00: K8 'Find the wagon with 7': three wagons with no signs, close numbers (6, 7, 8), he counts and taps (op has, d[0] 3). In the count lesson's list (half.js 'K1,K8,K2'); YORDER remade.
+- Small: finale end card never says more right than orders ('9 of 8'); the compare card asks 'Or the same?'.

@@ -264,16 +264,16 @@ export async function createYard(canvas) {
   function wsMat(x0, x1, y0, y1) { const t = WS.clone(); t.repeat.set((x1 - x0) / 1100, (y1 - y0) / 733); t.offset.set(x0 / 1100, 1 - y1 / 733);
     return new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.35, roughness: 0.85, side: THREE.DoubleSide }); }
   const WSL = wsMat(50, 490, 236, 500), WSM = wsMat(490, 860, 236, 500), WSR = wsMat(860, 1047, 236, 500), WSP = wsMat(500, 850, 290, 380);
-  const WTOP = 1.25, WK = 0.9 / 264;   /* the picture's top edge stands at 1.25; 264 picture rows make 0.9 */
+  const WTOP = 1.08, WK = 0.74 / 264;   /* the picture's top edge stands at 1.08; 264 picture rows make 0.74 (low sides: his load shows whole) */
   function wsPlane(m, wpx, x, z, ry) { const g = new THREE.Mesh(new THREE.PlaneGeometry(wpx, 264 * WK), m); g.position.set(x, WTOP - 132 * WK, z); if (ry) g.rotation.y = ry; g.castShadow = true; g.receiveShadow = true; return g; }
   function makeWagon(len) {
     const w = new THREE.Group(), bedL = len || 4.6, L = -bedL / 2, lw = 440 * WK, rw = 187 * WK, lx = L - 262 * WK, rx = L + bedL + 15 * WK, mid = (rx - rw) - (lx + lw);
     [0.75, -0.75].forEach(z => { w.add(wsPlane(WSL, lw, lx + lw / 2, z)); w.add(wsPlane(WSM, mid, lx + lw + mid / 2, z)); w.add(wsPlane(WSR, rw, rx - rw / 2, z)); });
-    const bed = new THREE.Mesh(new THREE.PlaneGeometry(bedL, 1.5), WSP); bed.rotation.x = -Math.PI / 2; bed.position.y = 0.8; bed.receiveShadow = true; w.add(bed);
-    [-1, 1].forEach(s => { const end = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.55), WSP); end.rotation.y = Math.PI / 2; end.position.set(s * bedL / 2, 1.0, 0); w.add(end); });
+    const bed = new THREE.Mesh(new THREE.PlaneGeometry(bedL, 1.5), WSP); bed.rotation.x = -Math.PI / 2; bed.position.y = 0.9; bed.receiveShadow = true; w.add(bed);
+    [-1, 1].forEach(s => { const end = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.55), WSP); end.rotation.y = Math.PI / 2; end.position.set(s * bedL / 2, 0.85, 0); w.add(end); });
     [[L + 0.5, 1], [L + 0.5, -1], [-L - 0.5, 1], [-L - 0.5, -1]].forEach(p => { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.12, 20, 1, true), ironM); const face = new THREE.Mesh(new THREE.CircleGeometry(0.5, 28), wheelFace); face.rotation.x = -Math.PI / 2; face.position.y = 0.062; wh.add(face); const back = face.clone(); back.position.y = -0.062; back.rotation.x = Math.PI / 2; wh.add(back); wh.rotation.x = Math.PI / 2; wh.position.set(p[0], 0.5, p[1] * 0.85); wh.castShadow = true; w.add(wh);
       const rim = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.04, 6, 20), ironM); rim.position.copy(wh.position); w.add(rim); w.userData.wheels = (w.userData.wheels || []).concat([wh, rim]); });
-    const cargo = new THREE.Group(); cargo.position.set(-bedL / 2 + 0.25, 0.84, 0); w.add(cargo); w.userData.cargo = cargo; w.userData.len = bedL;
+    const cargo = new THREE.Group(); cargo.position.set(-bedL / 2 + 0.25, 0.92, 0); w.add(cargo); w.userData.cargo = cargo; w.userData.len = bedL;
     scene.add(w); return w;
   }
   /* number boards over wagons (for comparing and lining up) */
@@ -369,6 +369,7 @@ export async function createYard(canvas) {
     else if (kind === 'wagon' && tall && QQ) { cam.tp.set(0.6, 6.2, 15.5); cam.tl.set(0.6, -3.2, -0.8); }
     else if (kind === 'wagon' && tall && BIG >= 2) { cam.tp.set(0.3, 4.3, 9.6); cam.tl.set(0.3, 0.9, -0.8); }   /* Level K on a phone: closer, so he can count the blocks (YARD-K-FIX note) */
     else if (kind === 'wagon') { cam.tp.set(0.3, tall ? 5.6 : 4.4, tall ? 13 : 10.2); cam.tl.set(0.3, tall ? 0.8 : 1.1, -0.8); }
+    else if (kind === 'wide' && !tall && BIG >= 2 && wagons.length > 1) { cam.tp.set(0, 5, 10.8); cam.tl.set(0, 0.7, -0.6); }   /* Level K (K8): close, so he can count each block */
     else if (kind === 'wide') { cam.tp.set(0, tall ? 11 : 6.2, tall ? 27 : 14.5); cam.tl.set(0, tall ? 1.6 : 2.2, -4); }
     else if (kind === 'crate') { if (tall) { cam.tp.set(0.3, 6.4, 12.5); cam.tl.set(0.3, 0.5, -1.4); } else { cam.tp.set(2.2, 3.8, 9.6); cam.tl.set(2.2, 0.8, -0.2); } }   /* U1 miss: the wagon and the crate */
     else if (kind === 'miss') { cam.tp.set(0.3, tall ? 5.2 : 3.6, tall ? 11.6 : 8.2);   /* a phone sees the whole wagon (YARD-R15) */ cam.tl.set(0.3, 0.5, -0.2); }   /* a wrong load: close on the wagon, the ground in view (RULES 15) */
@@ -413,7 +414,7 @@ export async function createYard(canvas) {
     wagons.forEach(w => { const dx = w.tx - w.x; w.x += dx * Math.min(1, raw * 2.4); w.g.position.x = w.x; if (w.tz != null) { w.z += (w.tz - w.z) * Math.min(1, raw * 2.4); w.g.position.z = w.z; } (w.g.userData.wheels || []).forEach(wh => { wh.rotation.y += 0; wh.rotation.z = -w.x / 0.5; }); });
     /* RULES 15: a wrong load shows itself. Ghosts pulse; extra pieces slide off the wagon and tumble to the ground; the wagon rocks. */
     wagons.forEach(w => { const L = w.load; if (!L || !L.userData.fx || !L.userData.fx.length) { if (w.tip) { w.tip = Math.max(0, w.tip - raw); w.g.rotation.x = Math.sin(t * 14) * 0.06 * w.tip; } return; }
-      const sy = L.scale.y || 1, floor = -0.84 / sy;
+      const sy = L.scale.y || 1, floor = -0.92 / sy;   /* the ground, from the cargo's floor */
       L.userData.fx.forEach(f => {
         if (f.k === 'ghost') { const a = 0.5 + 0.5 * Math.sin(t * 5); f.o.userData.ghost[0].opacity = 0.35 + 0.35 * a; f.o.userData.ghost[1].opacity = 0.3 + 0.5 * a; f.o.userData.ghost[2].opacity = 0.7 + 0.3 * a; f.o.scale.setScalar(1 + 0.12 * a); return; }
         if (f.k === 'mark') { f.o.position.y = f.o.userData.y0 + Math.abs(Math.sin(t * 3.2)) * 0.18 / sy; return; }

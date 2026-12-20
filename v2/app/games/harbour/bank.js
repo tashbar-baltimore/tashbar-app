@@ -5,8 +5,8 @@
      c3 The Cargo Quay     g4-math/adec5 MATH.OPS.L06.03   add and take away decimals (line up the points)
      c4 The Crane Docks    g5-math/mdec6 MATH.FRAC.L06.04  move the point (10, 100, 1000); decimal times and divided by a whole
      c5 The Market Quay    g6-math/dec7  MATH.OPS.L07.02   decimal times decimal; divide by a decimal
-     c6 The Tide Gauge     g6-math/fdp7  MATH.ALG.L07.07   fraction, decimal, percent
-     c7 The Night Channel  g7-math/dec8  MATH.NUM.L08.04   a fraction as a decimal that ends or repeats
+     c6 The Snow Locks     g6-math/fdp7  MATH.ALG.L07.07   fraction, decimal, percent
+     c7 The Storm Channel  g7-math/dec8  MATH.NUM.L08.04   a fraction as a decimal that ends or repeats
    An item: { lv, i, kind, t, say, ans, w, slip, g }
      kind 'fill': he sets the lock's water to the mark (the gauge g = { max, step }); his answer is where the water stands.
      kind 'read': the water already stands at ans on the gauge; he types what it reads.
@@ -78,10 +78,10 @@
   lv({ id: 'Q1', ch: 'c3', skill: SK3, name: 'Load the boat', items: function () {
     var a = R(5, 18) * 100 + R(1, 9) * 10, b = R(2, 9) * 100, f = pick([0, 1]);
     if (f === 0) return ['fill', 'The boat sits at ' + fmt(a) + ' m. Load ' + fmt(b) + ' m more. {in}', 'The boat sits at ' + fmt(a) + ' metres. Load ' + fmt(b) + ' more. Fill to the new mark.', a + b,
-      'Points in one line: ' + fmt(a) + ' + ' + fmt(b) + ' = ' + fmt(a + b) + '.', fmt(a + b / 10), GL];
+      'Points in one line: ' + fmt(a) + ' + ' + fmt(b) + ' = ' + fmt(a + b) + '.', fmt(a + b / 10), GL, null, a];
     var c = R(11, 19) * 100 + R(1, 9) * 10, d = R(2, 9) * 100 + R(1, 9) * 10;
     return ['fill', 'The water is at ' + fmt(c) + ' m. Let out ' + fmt(d) + ' m. {in}', 'The water is at ' + fmt(c) + ' metres. Let out ' + fmt(d) + '. Fill to the new mark.', c - d,
-      'Points in one line: ' + fmt(c) + ' − ' + fmt(d) + ' = ' + fmt(c - d) + '.', null, GL]; } });
+      'Points in one line: ' + fmt(c) + ' − ' + fmt(d) + ' = ' + fmt(c - d) + '.', null, GL, null, c]; } });   /* [8]: the water starts where the boat sits */
   lv({ id: 'Q2', ch: 'c3', skill: SK3, name: 'Pay the dock', items: function () {
     var f = pick([0, 1, 2]);
     if (f === 0) { var a = R(105, 895), b = R(105, 495); return ['pad', '$' + money(a) + ' + $' + money(b) + ' = ${in}', money(a) + ' dollars plus ' + money(b) + ' dollars.', (a + b) * 10, 'Line up the points, then add: $' + money(a + b) + '.', null]; }
@@ -123,7 +123,7 @@
     var dv2 = R(12, 25), q2 = R(2, 9); return ['pad', fmt(dv2 * q2 * 100) + ' ÷ ' + fmt(dv2 * 100) + ' = {in}', fmt(dv2 * q2 * 100) + ' divided by ' + fmt(dv2 * 100) + '.', q2 * 1000,
       'Move both points one place: ' + dv2 * q2 + ' ÷ ' + dv2 + ' = ' + q2 + '.', fmt(q2 * 100)]; } });
 
-  /* ---------- c6 The Tide Gauge: g6-math/fdp7 (fraction, decimal, percent; the gauge reads in percent) ---------- */
+  /* ---------- c6 The Snow Locks: g6-math/fdp7 (fraction, decimal, percent; the gauge reads in percent) ---------- */
   var SK6 = 'MATH.ALG.L07.07';
   var FR = [[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [9, 10], [1, 20], [3, 20], [7, 20], [9, 25], [12, 25]];
   lv({ id: 'P1', ch: 'c6', skill: SK6, name: 'Out of 100', items: function () {
@@ -137,7 +137,7 @@
     if (f === 1) return ['pad', pc + '% = {in}', pc + ' percent as a decimal.', k, pc + '% = ' + pc + '/100 = ' + fmt(k) + '.', fmt(k * 10)];
     return ['pad', fr[0] + '/' + fr[1] + ' = {in}%', fr[0] + ' out of ' + fr[1] + ' is what percent?', pc * 1000, 'Make it out of 100: ' + fr[0] + '/' + fr[1] + ' = ' + pc + '/100 = ' + pc + '%.', String(fr[0])]; } });
 
-  /* ---------- c7 The Night Channel: g7-math/dec8 (top ÷ bottom; ends or repeats) ---------- */
+  /* ---------- c7 The Storm Channel: g7-math/dec8 (top ÷ bottom; ends or repeats) ---------- */
   var SK7 = 'MATH.NUM.L08.04';
   var EN = [[1, 8], [3, 8], [5, 8], [7, 8], [1, 4], [3, 4], [1, 5], [3, 5], [1, 20], [7, 20], [3, 40], [9, 40]];
   var RP = [[1, 3, 3, null], [2, 3, 6, null], [1, 6, 6, 1], [5, 6, 3, 8], [1, 12, 3, 8], [7, 12, 3, 5], [4, 15, 6, 2], [2, 15, 3, 1]];   /* [top, bottom, the digit that repeats, the first digit (the slip)] */
@@ -155,11 +155,11 @@
 
   /* ---------- the bank's surface (the game asks only these) ---------- */
   var BY = {}; L.forEach(function (l) { BY[l.id] = l; });
-  var CH = { c1: 'The Low Locks', c2: 'The Scale House', c3: 'The Cargo Quay', c4: 'The Crane Docks', c5: 'The Market Quay', c6: 'The Tide Gauge', c7: 'The Night Channel' };
+  var CH = { c1: 'The Low Locks', c2: 'The Scale House', c3: 'The Cargo Quay', c4: 'The Crane Docks', c5: 'The Market Quay', c6: 'The Snow Locks', c7: 'The Storm Channel' };
   function item(id, i) {
     var l = BY[id], d = l.items(), g = d[6] || null;
     return { lv: id, i: i, kind: d[0], t: d[1], say: d[2], k: d[3], ans: fmt(d[3]), w: d[4], slip: d[5] == null ? null : String(d[5]), g: g, ch: l.ch,
-      level: d[7] != null ? d[7] : d[0] === 'pad' ? null : d[3] };   /* level: where the water stands (fill: where it must stand) */
+      level: d[7] != null ? d[7] : d[0] === 'pad' ? null : d[3], from: d[8] || 0 };   /* level: where the water stands (fill: where it must stand) */
   }
   /* right or wrong: only here (the stage pays only what the judge says). Money answers may be typed $3.5 or 3.50: the value is judged. */
   function judge(it, typed) { var k = toK(typed); return { right: k === it.k, sentK: k, ans: it.ans }; }
