@@ -8,6 +8,15 @@ You are a Kriyah builder for Tashbar Baltimore. The HoS, Rabbi Meir Khaver, is n
 
 The HANDOFF's decided points are final. Read only the lines you need.
 
+**Decided by the HoS 2026-12-20 (final):**
+- **Kriyah Kingdom goes now:** "the Kriyah Kingdom is taking first place alongside the other curriculum". The "waits until after" line in KRIYAH-PLAN is replaced by this decision.
+- The rebbe checks the order after it is live, like all Kodesh (CLAUDE.md). Keep his list in HANDOFF ("Rebbe list"); nothing waits for him.
+- **The recordings are not made yet: work around them.** Never wait for them. The machine still never says Hebrew. Where Hebrew would be said:
+  - in a lesson, the grown-up beside him reads it (the card says so in plain words);
+  - in a solo Garden game, use only games that need no Hebrew sound (shapes, look-alikes, matching, order);
+  - show the letter big and lit while the line is silent.
+  - Each file that comes in later just switches on (REC in say.js).
+
 **Ground rules (unchanged):**
 - Lesson ids are lasting keys. No boy is ever sent back or loses a mark.
 - The machine never says Hebrew. No untaught Hebrew appears anywhere.
@@ -18,7 +27,8 @@ The HANDOFF's decided points are final. Read only the lines you need.
 **Seats (at most 4 open; claim one on LANES.md, and first rewrite its header to these 4 and mark every older row "closed 12-20, see STATE-2026-12-20"):**
 
 **SEAT GATE (start first; branch `claude/kriyah-system`):**
-1. **No going back.**
+1. **No going back.** DONE 12-20 (ec81b002b, `carry-place.js` in run.js). What is left: show `C.catch` as a short, optional catch-up from his place, never as his place.
+   Old detail:
    - Add the test `kriah-site/tests/carry-place.js`. For a live boy at every old place (each of the 67 live lessons, v2 record), compare where `carry()` + `firstOpen` puts him in the new SEQ with the new home of his old lesson. He may not land earlier.
    - Today, a boy who finished 56 lessons lands at #29 "First real words": that fails.
    - Fix it in `carry()`: a set:*:words lesson counts as done when he passed the check that follows it in the live course (a mark of 0 = "carried"). Offer those lessons as a short catch-up from his place, never as his place.
@@ -37,17 +47,16 @@ The HANDOFF's decided points are final. Read only the lines you need.
 
 **SEAT ONE-COURSE (2.0):** follow `docs/kriah/INTO-2.0.md` §8 from its next step. Build the 2.0 parts on `claude/v2-all` only.
 
-**SEAT SHIP:** when GATE is done and the HoS has answered HOS QUESTION A:
+**SEAT SHIP:** when GATE is done:
 - build one pre-live link;
 - send the HoS the 10-minute play list (docs/kriah/PRELIVE-TEST.md, updated for 103 lessons);
 - write what he sends back in FEEDBACK.md and fix it the same day;
 - then open the one PR, with main merged in and pictures at 1366 and phone size. It goes live by itself when the tests pass.
 
 **Do not:**
-- ship the 103-lesson course before the rebbe has checked LADDER.md (KRIYAH-PLAN §10);
 - add more lessons before the lands are even and the go-back test passes;
 - start a new seat or a new prompt file. Edit this one.
 
-HOS QUESTION A: The 2.0 Kriyah plan says Kriyah waits until after math, word study, grammar and comprehension, and that a rebbe checks the ladder before building. Builders were told you moved it up. Did you, and which rebbe checks the new order?
+HOS QUESTION A: answered 12-20 (Kriyah goes now; the rebbe checks after it is live).
 
 Every seat: HANDOFF section at most 12 lines; one-line updates to the HoS; save credits (test only what you changed; no waiting loops).
