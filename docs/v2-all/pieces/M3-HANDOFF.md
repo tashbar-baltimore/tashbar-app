@@ -39,3 +39,16 @@ Older history: `builders-yard-HANDOFF.md` (2G), `J2-HANDOFF.md` (pv levels), car
 - `node docs/v2-all/program/game-mistakes.js yard -v` (0)
 - `node docs/v2-all/program/yard-screen-check.js | tail -1` (bad 0)
 - `YARD_ONLY=play:<ids> node v2/tests/yard.js` (each level with a miss at 390), `YARD_ONLY=taps:<ids>`, `YARD_ONLY=race`.
+
+## Step: review 2 fixes, part 1 (2026-12-20)
+- Q2 "Which place decides?" now has four places (cubes, slabs, beams, blocks); the cubes are offered when the thousands decide. The miss lights the cubes (mask 3). Test `taps` uses 4 places.
+- Long division: the sign never shows a negative left over ("R ?").
+- A miss on a work board (M5/M6, V3/V5/V6, N1, X3, G1, Z1) keeps the board on screen. The keypad goes, and his wrong digits are lit red (G1: the right number green). The card is one short line.
+- Checks: game-mistakes yard clean; taps Q2, C1, V3, M5, N1, G1 ok; play Q2, V3, M5, N1, G1 ok at 390.
+- Review 2 saved: docs/v2-gallery/reviews/yard-m3-all-2.json.
+- Next: merge v2-all, read docs/v2-all/UPGRADE-PROMPT-2026-12-20.md and follow its order (games first).
+
+## Step: upgrade prompt 2026-12-20 (games first, F1)
+- Merged v2-all; read UPGRADE-PROMPT-2026-12-20.md, TEACH-PRACTICE-DEEPEN.md, GREAT-GAMES ingredient 11.
+- Same miss twice on one level in a run: the level's teaching card opens ("Let us learn it again." + its steps and example) before he goes on. Checked on Q5 at 390, no errors. The send-back to the lesson itself is the shared F4 (open), not built here.
+- Next: a fresh reviewer scores Yard on ingredient 11 and the lesson-to-level pairs (F2); fix each under 4.

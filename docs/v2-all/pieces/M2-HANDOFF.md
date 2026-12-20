@@ -12,10 +12,15 @@ Build the missing Grade 5-8 math lessons in ladder order (program.json Math grad
 - Missing: Grade 6 vol7, prob7, quad7; Grade 7 int8 (interest: ribbis, a rebbe checks); Grade 8 est9, rep9, pyth9 (designed in `v2/app/g7-math/HANDOFF.md` "Batch 4 design"), tran9, ang9, vol9, data9, table9.
 
 ## Next step
-All 12 lessons of the seat are built and PASSED fresh review. Their game halves are Sky Bridges levels: M6 built BX (vol7), ES (est9), PY (pyth9); M2 built the other 9 (bank.js M2 block, help.js M2 block, half.js lines, program rows "The Sky Bridges, level XX").
-Next: a fresh GREAT-GAMES review of M2's 9 levels (CH QU SI RD MV PA CS BP TW). Fix anything below 4. Play each lesson to its "On to The Sky Bridges" at both sizes. Then write MATH SEAT M2 DONE in STATUS.md and on the math card, and take over a math seat that is not done.
-Waits: int8 and its level SI wait on a rebbe's look for ribbis (HOS QUESTION in STATUS.md). The work goes on.
-How to check: N=300 node docs/v2-all/program/l6-checks/chkl6d.js; N=300 node docs/v2-all/program/l8-checks/chkl8d.js; N=300 node docs/v2-all/program/l8-checks/chkl8e.js; node docs/v2-all/program/mistakes.js <pages>; node docs/v2-all/program/game-mistakes.js sky-bridges; node docs/v2-all/program/run-test.js $PWD/v2/tests/sky-bridges.js; G2ONLY=<pages> G2SHOTS=<dir> STDAUDIT=<json> node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js
+HoS 2026-12-20 upgrade (docs/v2-all/UPGRADE-PROMPT-2026-12-20.md), games first. M2's game work is its 9 Sky Bridges skills: CH QU SI RD MV PA CS BP TW (M6 has BX ES PY).
+Done: each skill now climbs over 2 rungs. Rung 1 is plain practice. Rung 2 (CH2 ... TW2) adds stories from a boy's life, harder numbers, earlier skills mixed in, and the skill used somewhere new.
+Next:
+1. A fresh reviewer scores ingredient 11 ("It teaches") for the 9 skills and writes a row on the GREAT-GAMES scoreboard.
+2. F2: play each lesson, then its level, and check that skill and numbers match.
+3. Lessons: plain words (W1) and the Khan Academy bar (S1) in mistakes.js. Use M1's shared scene, gate and short try in pv.js once they land; never build a new 18-question practice where a game follows.
+Waits on Sky Bridges game code (M4, not M2): "a wrong answer shows why with the picture" and "the same mistake twice sends him back" (F4) are shared parts.
+int8 / SI wait on a rebbe's look (HOS QUESTION).
+How to check: node docs/v2-all/program/game-mistakes.js sky-bridges; node docs/v2-all/program/run-test.js $PWD/v2/tests/sky-bridges.js; node docs/v2-all/program/mistakes.js <pages>; the checkers in l6-checks/l8-checks.
 
 ## Log
 - 2026-12-20 02:40 UTC: MATH-L6-C (ratio7, fdp7, pct7, stat7, area7) and MATH-L8-C (nonlin9, root9, real9) rows set reviewed; their small review notes fixed (ratio7 "1 hamantasch", area7 "square inches", stat7 picture core-math-stat0401-today (a sticker chart), nonlin9 picture core-math-meas0401-today (mats on a sukkah floor), real9 three word lines). Grade 5's 2 empty rows removed (the same skills as cgrid6, conv6). Board + /all/ list Levels 5-8 (14, 14, 12, 9). Audit: 0 fails in Grades 5-8 (517 of 540 overall).
@@ -27,3 +32,4 @@ How to check: N=300 node docs/v2-all/program/l6-checks/chkl6d.js; N=300 node doc
 - 2026-12-20: game halves: 12 Sky Bridges levels, 20-26 written facts each, whole answers, the likely mistake as the friend's beam. game-mistakes sky-bridges: 80 levels, 2702 items, clean. Told M4/M6 (same session) so they do not build them twice.
 - 2026-12-20: merge: M6 had built BX, ES, PY for vol7, est9, pyth9 at the same time. Kept theirs and dropped mine; M2 keeps 9 levels. game-mistakes sky-bridges: 84 levels, 2804 items, clean.
 - 2026-12-20: fresh GREAT-GAMES review of M2's 9 Sky levels (docs/v2-gallery/reviews/sky-m2-levels-rev.json): every answer right; SI and CS pass. Every fix below 4 is done: CH plain words + new example; QU clockwise-count beam, shuffled points, examples not the card's; RD duplicates gone, real beams (over 10, first digit), 7/{in} cards; MV cards for the coordinate that stays + y-axis example + 'the point zero, zero'; PA no repeated 120, real beams; CS 7, 2; BP lists out of order + 'more spread out' cards; TW no repeated 75%. sky test FAILS 0. Next: a re-review of those 7 levels, then (HoS 2026-12-20) docs/v2-all/UPGRADE-PROMPT-2026-12-20.md.
+- 2026-12-20: lessons: W1 (plain words) 0 on all 12; S1 (scene) found on all 12, all already on mistakes-baseline. The shared scene part is not in pv.js yet (M1). Wrote the scene plan per lesson (docs/v2-all/pieces/M2-SCENES.md) and two world kits (docs/art-orders/M2-MATH-KITS.md: Chanukah fair, new shul hall). The order is NOT SENT: the image-account address is not in the repo.
