@@ -528,13 +528,14 @@
      "/g7-math/prop8.html",
      "/g7-math/scale8.html",
      "/g7-math/pct8.html",
+     "/g7-math/int8.html",
      "/g7-math/circ8.html",
      "/g7-math/geo8.html"
     ],
     "games": []
    },
    {
-    "name": "Level 8 math: functions, slope, lines, equations, systems, exponents, roots, real numbers, repeating decimals, the Pythagorean rule",
+    "name": "Level 8 math: functions, slope, lines, equations, systems, exponents, roots, real numbers, repeating decimals, the Pythagorean rule, moves, angles, volume, box plots, two-way tables",
     "note": "Math seat M2 (HoS 2026-12-20: \"100% finish math\"). Second half: the game level named on each lesson.",
     "kind": "M",
     "lessons": [
@@ -549,7 +550,12 @@
      "/g8-math/real9.html",
      "/g8-math/est9.html",
      "/g8-math/rep9.html",
-     "/g8-math/pyth9.html"
+     "/g8-math/pyth9.html",
+     "/g8-math/tran9.html",
+     "/g8-math/ang9.html",
+     "/g8-math/vol9.html",
+     "/g8-math/data9.html",
+     "/g8-math/table9.html"
     ],
     "games": []
    }

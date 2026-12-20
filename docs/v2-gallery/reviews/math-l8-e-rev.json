@@ -1,9 +1,9 @@
 {
- "batch": "MATH-L8-E",
+ "batch": "MATH-L8-E (+ int8)",
  "reviewer": "fresh review agent, built none of it",
  "date": "2026-12-20",
  "kind": "review",
- "how": "chkl8e.js N=300 on tran9, ang9, vol9, data9, table9: 63,000 items, 0 bad. mistakes.js on all five: 0 found, 0 with parts not read. Read all five .js files in full; reasoned through every maker range (distinct choices, one right, why matches, whole numbers) and worked by hand every fixed item (hookb, warm-ups, teach, Who's right?, big steps, oops and fix, mixed). Checked ang9 label places against the svg slant (sharp at 1,2,5,6) and the KIND() pair names; tran9 which-move orientations; data9 quartile indices for 7 and 11 values. Re-ran table9 maker 9,000 items myself: the checker does not test that table cells are whole numbers, and the link pick (assoc) fails that. Looked at all five opening pictures.",
+ "how": "chkl8e.js N=300 on tran9, ang9, vol9, data9, table9: 63,000 items, 0 bad. mistakes.js on all five: 0 found, 0 with parts not read. Read all five .js files in full; reasoned through every maker range (distinct choices, one right, why matches, whole numbers) and worked by hand every fixed item (hookb, warm-ups, teach, Who's right?, big steps, oops and fix, mixed). Checked ang9 label places against the svg slant (sharp at 1,2,5,6) and the KIND() pair names; tran9 which-move orientations; data9 quartile indices for 7 and 11 values. Re-ran table9 maker 9,000 items myself: the checker does not test that table cells are whole numbers, and the link pick (assoc) fails that. Looked at all five opening pictures. RE-REVIEW after fixes: pulled claude/v2-all; chkl8e.js N=300 on table9 and int8: 25,200 items, 0 bad. Re-ran my own table9 link-pick test on 9,000 items: 0 fractional cells (was 2,304). Confirmed tran9 \"about (0, 0)\", ang9 \"Not to scale\", data9 \"Which box is wider, so more spread out\" are in. int8: read in full, worked every maker range and every fixed item by hand, read all lines for ribbis.",
  "lessons": {
   "g8-math/tran9": {
    "verdict": "Pass",
@@ -107,32 +107,56 @@
    ]
   },
   "g8-math/table9": {
-   "verdict": "Fix first",
+   "verdict": "Pass",
    "scores": {
     "skill": 5,
     "hook": 5,
     "review": 5,
-    "teach": 4,
+    "teach": 5,
     "together": 5,
-    "practice": 1,
+    "practice": 5,
     "big": 5,
     "mistakes": 5,
     "mixed": 5,
-    "check": 1,
+    "check": 5,
     "walkaway": 5,
     "pictures": 5,
     "words": 4
    },
-   "wrong_answers": [
-    "table9 I.assoc (\"Is grade linked to the choice?\", used in practice level 2 item 5, level 3 items 1 and 5, we4 and the check set): when a row total is 25 the zoo cell is 25 × p / 100 with p any multiple of 10, so about one table in four shows half boys (for example Grade 8 zoo 2.5, museum 22.5, column totals 14.5). A boy cannot be half a person and the table cannot add to whole totals. In my 9,000 generated link items, 2,304 had a fractional cell. The pick answer itself is right, but the table is impossible. The header claims totals of 10, 20, 25, 50 give whole numbers; that holds for percents, not for these cells."
-   ],
+   "wrong_answers": [],
    "notes": [
-    "Fix: when a row total is 25, keep p and q to multiples of 20 (20, 40, 60, 80), or drop 25 from the link totals. Also add a whole-cell check to chkl8e.js, which tests the link answer but not the cells.",
-    "All other makers right: cell (one hidden, others shown), total, row percent (totals 10/20/25/50 always whole), column percent (loop keeps it whole). Fixed items worked: 12, 6, 60%, 30%, Grade 7 link; we2 Dovid 75%; oops 60%; mixed 50, 6, 20π, 50, 5.",
-    "Column percent is asked three times in practice and once in the check, but no teach step shows it (teach3 is row percents only). One short teach line \"Of the zoo boys: divide by the zoo total\" would close it.",
-    "Opening picture (rebbe with clipboard, boys climbing into vans) fits the trip."
+    "Fixed: assoc now loops until both cells are whole (a*p and b*q multiples of 100); 9,000 generated link tables, 0 fractional cells. Whole-cell check is in chkl8e.js.",
+    "teach3 column step checked: zoo column 18 + 6 = 24, 18 of 24 = 75%. Column percents are now taught before they are asked.",
+    "All other makers and fixed items right as before (12, 6, 60%, 30%; we2 75% Dovid; oops 60%; mixed 50, 6, 20π, 50, 5).",
+    "Opening picture (rebbe with clipboard, boys at vans) fits."
+   ]
+  },
+  "g7-math/int8": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 5
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Makers: P is a multiple of $100, so interest, total, rate and years are all whole dollars; rate and years have one answer; months uses 6, 18, 30 and loops until interest is whole; the three accounts in the which-pick always earn three different amounts, so one is right. The \"why\" 0.0r / 0.1 text is right for rates 2-10.",
+    "Fixed items worked: hookb $20; warm-ups 10, 25%; teach 20, 60, $460, 10, 30; we2 $540 (Tzvi; Dovid $40, Yehuda $520); big 36, 144, 1,344, 5%, 5 years; oops 60; mixed total, 25%, 9π, 20 m, x = 5. All right. 25,200 checker items, 0 bad.",
+    "RIBBIS frame: no line a boy sees breaks it. Every line is a bank paying interest on money Moshe saves (\"the bank pays you\", \"another bank pays $60\", \"what rate did the bank pay\"). No loan, borrow, lend, owe or debt anywhere; money only goes in and grows. The only mention of lending is in a code comment (not shown to boys). The rebbe should still decide whether a bank paying interest on savings is acceptable to teach at all.",
+    "Opening picture (coin stacks with sprouts and a jar of coins) fits \"money that grows\"; it is a photo, not the cast style.",
+    "Time pad max 2 digits and years 2-6: fine. teach5 steps for months are short and clear."
    ]
   }
  },
- "result": "Four Pass, one Fix first. 0 marked answers wrong in 63,000 checker items for the five lessons, but table9 shows impossible half-boy cells in about a quarter of its link-pick tables (practice, together and check). Fix that maker and re-run; the rest are small word and picture notes, none blocking."
+ "result": "All five Pass after fixes (table9 re-checked: 0 fractional cells in 9,000 link tables, column step taught). int8 Pass: 0 wrong answers, frame is a bank paying interest on savings only; no line breaks it. A rebbe still decides on the topic itself."
 }
