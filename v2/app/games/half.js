@@ -35,8 +35,8 @@
     'g0-math/count': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.02', does: 'count blocks to 10' },
     'g0-math/teen': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.03', does: 'build 11 to 20' },
     'g0-math/ten': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L01.04', does: 'make ten' },
-    'g0-math/join': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L01.02', does: 'put together and take away' },
-    'g0-math/take': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L01.02', does: 'put together and take away' },
+    'g0-math/join': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L01.02', lv: 'K6', does: 'put together and take away' },
+    'g0-math/take': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L01.02', lv: 'K7', does: 'put together and take away' },
     'g0-math/tens': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.05', does: 'count by tens' },
     /* Level 1 Math (seat 2L0) -> The Builders' Yard, chapter c0 The Little Yard (seat 2G, 2026-12-16): A1 count on, A2-A4 tens and ones, A5 add tens and ones */
     'g1-math/count20': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L02.01', lv: 'K2', does: 'count on by ones and tens' },

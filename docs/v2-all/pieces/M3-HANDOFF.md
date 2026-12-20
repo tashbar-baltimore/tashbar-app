@@ -67,3 +67,6 @@ Next (from the review's list, in order):
 3. Grow the small banks (K1-K5, M3, G1, Z1); one line on every miss (N1, V5 give 2-3).
 4. Plain words: "Which place decides?" → "Which place shows it?"... see the review's words list (7 lines).
 5. Then a fresh re-review of ingredient 11 and the 10 GREAT-GAMES points.
+- DONE: plain words (place question "Which place shows it is bigger?", A4 "Write 38 as tens plus ones.", "Put it together", C1/C2 names, Q4 "Trade 10 ones for 1 ten." / "Break 1 ten into 10 ones.", story step 1). X2 "the sum of / the product of" stay: that level teaches those words.
+- DONE: K6 "Put together" (to 10, then 10 and some more) and K7 "Take away" (within 10), before the mixed K4; half.js join→K6, take→K7. 71 levels; tests updated; taps K6, K7, K4 and play K6, K7 at 390 ok.
+- Next: item 2 of the list (add4 trades, est2, pv5c, conv6), then 3, then a fresh re-review.
