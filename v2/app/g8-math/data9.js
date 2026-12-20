@@ -65,7 +65,7 @@
     /* which bed is more spread out? */
     cmp: function () { var a, b; do { a = five(data(7)); b = five(data(7)); } while (Math.abs((a[3] - a[1]) - (b[3] - b[1])) < 2);
       var A = a[3] - a[1], Bq = b[3] - b[1], L = ['Bed A', 'Bed B', 'The same'];
-      return { kind: 'pick', keep: true, say: 'Which middle half is more spread out?', show: plot(a, 'Bed A', true) + plot(b, 'Bed B', true), opts: L, right: A > Bq ? 0 : 1, n: A > Bq ? 'Bed A' : 'Bed B', short: 'cmp',
+      return { kind: 'pick', keep: true, say: 'Which box is wider, so more spread out?', show: plot(a, 'Bed A', true) + plot(b, 'Bed B', true), opts: L, right: A > Bq ? 0 : 1, n: A > Bq ? 'Bed A' : 'Bed B', short: 'cmp',
         why: 'IQR of A: ' + a[3] + ' − ' + a[1] + ' = ' + A + '. IQR of B: ' + b[3] + ' − ' + b[1] + ' = ' + Bq + '. The wider box: <b>' + (A > Bq ? 'Bed A' : 'Bed B') + '</b>.' }; }
   };
   var LEVELS = [

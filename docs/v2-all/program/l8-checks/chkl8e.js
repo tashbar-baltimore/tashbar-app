@@ -62,6 +62,7 @@ function checkItem(it) {
   const TW = show.match(/<table data-table="tw"[\s\S]*?<\/table>/);
   if (TW) { const C = {}; for (const q of TW[0].matchAll(/<td [^>]*data-c="(\w+)">([\s\S]*?)<\/td>/g)) C[q[1]] = /\?/.test(q[2]) ? '?' : q[2] === '' ? null : +q[2];
     const rows = [['00', '01', '0t'], ['10', '11', '1t'], ['t0', 't1', 'tt']], cols = [['00', '10', 't0'], ['01', '11', 't1'], ['0t', '1t', 'tt']];
+    for (const k in C) if (typeof C[k] === 'number' && (!Number.isInteger(C[k]) || C[k] < 0)) fail(it, 'cell ' + k + ' is not a whole count: ' + C[k]);
     /* check every full line adds up, then solve the ? from a line where it is the only unknown */
     [...rows, ...cols].forEach(L3 => { const v = L3.map(k => C[k]); if (v.every(x => typeof x === 'number') && v[0] + v[1] !== v[2]) fail(it, 'line ' + L3 + ' does not add up'); });
     const qk = Object.keys(C).filter(k => C[k] === '?');
@@ -161,7 +162,7 @@ function checkItem(it) {
     return one(it, it.opts.map(o => { const q = o.match(/\(x ([+−]) (\d+), y ([+−]) (\d+)\)/); return q && (q[1] === '+' ? 1 : -1) * q[2] === dx && (q[3] === '+' ? 1 : -1) * q[4] === dy; }), 'rule'); }
   if (D.length === 1 && (m = say.match(/[Ff]lip (?:it )?over the (x|y)-axis/))) { const p = D[0].p; return pick(m[1] === 'x' ? [p[0], -p[1]] : [-p[0], p[1]]); }
   if (D.length === 1 && /half ?(way|turn)/i.test(say)) { const p = D[0].p; return pick([-p[0], -p[1]]); }
-  if (D.length === 1 && (m = say.match(/quarter turn (clockwise|counterclockwise)/))) { const p = D[0].p; return pick(m[1] === 'clockwise' ? [p[1], -p[0]] : [-p[1], p[0]]); }
+  if (D.length === 1 && (m = say.match(/quarter turn about \(0, 0\), (clockwise|counterclockwise)/i))) { const p = D[0].p; return pick(m[1] === 'clockwise' ? [p[1], -p[0]] : [-p[1], p[0]]); }
   if (D.length === 1 && /slides? (\d+) (right|left|up|down)/.test(say)) { const [dx, dy] = dir(say); return pick([D[0].p[0] + dx, D[0].p[1] + dy]); }
   if (D.length === 1 && /Which quadrant/.test(say)) { const p = D[0].p, q = p[0] > 0 ? (p[1] > 0 ? 'I' : 'IV') : (p[1] > 0 ? 'II' : 'III'); return one(it, it.opts.map(o => o === q), 'quadrant'); }
   if ((m = txt.match(/angle A is (\d+)° and angle B is (\d+)°/)) || (m = txt.match(/angles of (\d+)° and (\d+)°/))) return key(180 - m[1] - m[2]);

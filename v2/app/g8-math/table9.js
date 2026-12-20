@@ -50,7 +50,7 @@
         why: c[r][j] + ' of the ' + tot + ' boys who chose ' + ch + '. ' + c[r][j] + ' ÷ ' + tot + ' × 100 = <b>' + c[r][j] * 100 / tot + '%</b>.' }; },
     /* is there a link? */
     assoc: function () { var a = TOT[R(1, 3)], b = TOT[R(1, 3)], k = kb(3, 'as'), p, q;
-      if (k === 2) { p = q = PV.pick([20, 40, 60, 80]); } else { do { p = R(1, 9) * 10; q = R(1, 9) * 10; } while (Math.abs(p - q) < 30 || (k === 0) !== (p > q)); }
+      if (k === 2) { p = q = PV.pick([20, 40, 60, 80]); } else { do { p = R(1, 9) * 10; q = R(1, 9) * 10; } while (Math.abs(p - q) < 30 || (k === 0) !== (p > q) || (a * p) % 100 || (b * q) % 100); }
       var c = [[a * p / 100, a - a * p / 100], [b * q / 100, b - b * q / 100]], O = ['Yes: Grade 7 chose the zoo more.', 'Yes: Grade 8 chose the zoo more.', 'No: about the same.'];
       return { kind: 'pick', keep: true, say: 'Is grade linked to the choice?', show: tw(c), opts: O, right: k, n: O[k], short: 'link',
         why: 'Grade 7: ' + c[0][0] + ' of ' + a + ' = ' + p + '% zoo. Grade 8: ' + c[1][0] + ' of ' + b + ' = ' + q + '% zoo. <b>' + O[k] + '</b>' }; }
@@ -86,8 +86,8 @@
       ['Grade 7 has 30 boys. 18 chose the zoo.', 'The rest chose the museum: 30 − 18 = 12.'], 'Total minus the part you know.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: row percents', run: function (sc) {
-    G4.worked(sc, 'Percent of a <em>row</em>.', [Bs('Grade 7: 18 of 30'), Bs('18 ÷ 30 × 100 = 60%'), Bs('Grade 8: 6 of 20 = 30%')],
-      ['Grade 7 has more boys, so compare percents.', 'Part ÷ the row total × 100.', 'Grade 8: 6 ÷ 20 × 100 = 30%.'], 'Divide by the row total.');
+    G4.worked(sc, 'Percent of a <em>row</em>.', [Bs('Grade 7: 18 of 30'), Bs('18 ÷ 30 × 100 = 60%'), Bs('Grade 8: 6 of 20 = 30%'), Bs('Zoo column: 18 of 24 = 75%')],
+      ['Grade 7 has more boys, so compare percents.', 'Part ÷ the row total × 100.', 'Grade 8: 6 ÷ 20 × 100 = 30%.', 'A column works the same way. 24 boys chose the zoo. 18 ÷ 24 × 100 = 75%.'], 'Divide by the row or column total.');
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: is there a link?', run: function (sc) {
     G4.worked(sc, 'Compare the rows: a <em>link</em>?', [Bs('zoo: 60% and 30%'), Bs('60% ≠ 30%: a link')],

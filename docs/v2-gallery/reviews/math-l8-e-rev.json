@@ -1,0 +1,162 @@
+{
+ "batch": "MATH-L8-E (+ int8)",
+ "reviewer": "fresh review agent, built none of it",
+ "date": "2026-12-20",
+ "kind": "review",
+ "how": "chkl8e.js N=300 on tran9, ang9, vol9, data9, table9: 63,000 items, 0 bad. mistakes.js on all five: 0 found, 0 with parts not read. Read all five .js files in full; reasoned through every maker range (distinct choices, one right, why matches, whole numbers) and worked by hand every fixed item (hookb, warm-ups, teach, Who's right?, big steps, oops and fix, mixed). Checked ang9 label places against the svg slant (sharp at 1,2,5,6) and the KIND() pair names; tran9 which-move orientations; data9 quartile indices for 7 and 11 values. Re-ran table9 maker 9,000 items myself: the checker does not test that table cells are whole numbers, and the link pick (assoc) fails that. Looked at all five opening pictures. RE-REVIEW after fixes: pulled claude/v2-all; chkl8e.js N=300 on table9 and int8: 25,200 items, 0 bad. Re-ran my own table9 link-pick test on 9,000 items: 0 fractional cells (was 2,304). Confirmed tran9 \"about (0, 0)\", ang9 \"Not to scale\", data9 \"Which box is wider, so more spread out\" are in. int8: read in full, worked every maker range and every fixed item by hand, read all lines for ribbis.",
+ "lessons": {
+  "g8-math/tran9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "All makers sound: pt() keeps |x| different from |y| and off the axes, so the three coordinate choices are always different and only one is right; the which-move triangle has a different corner for slide, flip and half turn, so only one move fits.",
+    "Quarter turn says \"A quarter turn clockwise. Where?\" and never says about (0, 0) (the half turn does). Add \"round (0, 0)\".",
+    "The which-move pick tells blue from red by colour only; a few words (\"red is blue upside down\") in the why is fine, but a weak reader or colour-blind boy has no second clue.",
+    "Opening picture is a real photo of chess pieces, not the cast illustration style, and shows no grid; it fits the chess story.",
+    "Angle item draws no triangle (words only); fine. \"congruent\" in teach5 is a formal word."
+   ]
+  },
+  "g8-math/ang9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Parallel-line svg checked: slant from (80,200) to (200,10) crosses y=60 at x=168 and y=150 at x=112; labels at 1,2,5,6 sit in the sharp wedges. par/why/same values (sharp = a 40-80, wide = 180-a) and KIND pair names are all right; the reason pick offers three different reasons, one true for the marked pair.",
+    "The triangle drawing is always the same shape, so a 90 or 30 degree angle looks like about 55. Add \"not drawn to scale\" or draw to the numbers.",
+    "teach5 shows \"ABC ≅ DEF: AB matches DE\" under a parallel-line picture with no triangles; the symbol is new and unexplained.",
+    "Fixed items all worked: hookb 60, 125; we2 110 (Tzvi); big 55, 125, alternate, 55, 125; oops 110; mixed ext angle, 13, 7, 5/9, -4."
+   ]
+  },
+  "g8-math/vol9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every cone has r squared times h divisible by 3 (loop), sphere r is 3 or 6, so every answer in π is whole; the 3.14 answers have at most two decimals (max 169.56 fits 6 boxes).",
+    "Hand check: 45π, 15π, 36π, 141.3, 48π surface area; we2 20π (Yehuda), big 100π, 314, 36π, 36π (d=6), 20π; oops 18π; mixed 70, -2, 2/9, 15 all right.",
+    "The \"label\" of a cylinder is taught in teach5 but is an unusual word; \"side\" may be friendlier.",
+    "Opening picture (cutaway stone water tower with tank and pipe) fits the story well."
+   ]
+  },
+  "g8-math/data9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "five() is right for 7 and 11 distinct values (Q1 = 2nd or 3rd value, Q3 = 6th or 9th), so every quartile is a listed value; the which-plot decoys change median, or Q1 and Q3, so exactly one plot fits; compared IQRs always differ by 2 or more.",
+    "Fixed items worked: SUN median 15, Q1 12, Q3 18, range 11, IQR 6; SHADE 8,10,11,13,22 with IQR 3; we2 IQR 7 (Avrumi); oops median 15; mixed 36π, 65, 3/8, 10.",
+    "\"Which middle half is more spread out?\" is the hardest line to read; \"Which box is wider?\" (as the hint says) is clearer.",
+    "Opening picture (boys measuring seedlings, one with a clipboard) fits."
+   ]
+  },
+  "g8-math/table9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Fixed: assoc now loops until both cells are whole (a*p and b*q multiples of 100); 9,000 generated link tables, 0 fractional cells. Whole-cell check is in chkl8e.js.",
+    "teach3 column step checked: zoo column 18 + 6 = 24, 18 of 24 = 75%. Column percents are now taught before they are asked.",
+    "All other makers and fixed items right as before (12, 6, 60%, 30%; we2 75% Dovid; oops 60%; mixed 50, 6, 20π, 50, 5).",
+    "Opening picture (rebbe with clipboard, boys at vans) fits."
+   ]
+  },
+  "g7-math/int8": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 5
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Makers: P is a multiple of $100, so interest, total, rate and years are all whole dollars; rate and years have one answer; months uses 6, 18, 30 and loops until interest is whole; the three accounts in the which-pick always earn three different amounts, so one is right. The \"why\" 0.0r / 0.1 text is right for rates 2-10.",
+    "Fixed items worked: hookb $20; warm-ups 10, 25%; teach 20, 60, $460, 10, 30; we2 $540 (Tzvi; Dovid $40, Yehuda $520); big 36, 144, 1,344, 5%, 5 years; oops 60; mixed total, 25%, 9π, 20 m, x = 5. All right. 25,200 checker items, 0 bad.",
+    "RIBBIS frame: no line a boy sees breaks it. Every line is a bank paying interest on money Moshe saves (\"the bank pays you\", \"another bank pays $60\", \"what rate did the bank pay\"). No loan, borrow, lend, owe or debt anywhere; money only goes in and grows. The only mention of lending is in a code comment (not shown to boys). The rebbe should still decide whether a bank paying interest on savings is acceptable to teach at all.",
+    "Opening picture (coin stacks with sprouts and a jar of coins) fits \"money that grows\"; it is a photo, not the cast style.",
+    "Time pad max 2 digits and years 2-6: fine. teach5 steps for months are short and clear."
+   ]
+  }
+ },
+ "result": "All five Pass after fixes (table9 re-checked: 0 fractional cells in 9,000 link tables, column step taught). int8 Pass: 0 wrong answers, frame is a bank paying interest on savings only; no line breaks it. A rebbe still decides on the topic itself."
+}
