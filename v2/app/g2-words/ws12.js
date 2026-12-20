@@ -233,7 +233,7 @@ WSU({
 ],
 "c": "drie",
 "right": 1,
-"why": "After a consonant, <b>y</b> at the end of a short word often says long i: <b>dry</b>, <b>my</b>.",
+"why": "At the end of a short word, <b>y</b> often says long i: <b>dry</b>, <b>my</b>.",
 "pay": "Chaim used y at the end!",
 "hint": "Which letter says long i at the end?"
 },

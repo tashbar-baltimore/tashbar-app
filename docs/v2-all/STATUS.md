@@ -1,6 +1,6 @@
 # Where everything stands: 1.0 → 2.0 (and the games)
 
-> **NEW (HoS 2026-12-20): Teach, practice, deepen.** Fix list F1-F7 in `docs/TEACH-PRACTICE-DEEPEN.md` section 6: claim a line here (seat, session, F-number), oldest first. Prompt for builders already working: `docs/v2-all/UPGRADE-PROMPT-2026-12-20.md`. Starting a new subject: `docs/v2-all/START-NEXT-SUBJECT.md`. Also new and IRONCLAD: "Khan Academy level, meaningful, never boring" and "Plain words" (CLAUDE.md; checks S1 and W1).
+> **NEW (HoS 2026-12-20): Teach, practice, deepen.** Fix list F1-F7 in `docs/TEACH-PRACTICE-DEEPEN.md` section 6: claim a line here (seat, session, F-number), oldest first. Prompt for builders already working: `docs/v2-all/UPGRADE-PROMPT-2026-12-20.md`. Starting a new subject: `docs/v2-all/START-NEXT-SUBJECT.md`. **Word Study and Spelling is the subject now in progress** (section H). Also new and IRONCLAD: "Khan Academy level, meaningful, never boring" and "Plain words" (CLAUDE.md; checks S1 and W1).
 
 Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main since 2026-11-25: 146 open jobs, 67 with a pull request). The one spot keeps this page current: every builder updates its own line when it pushes.
 
@@ -88,6 +88,21 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 | SIGNUP | **Sign up a new boy for 2.0** (one at a time; HoS 2026-12-20) | MOVING (session_01JPKZXFr3ZXoSNG8nCrq5JK): server done and tested (branch `claude/v2-signup-server`); Royal Road doors next. HANDOFF `docs/v2-all/pieces/signup.md` |
 
 ## F. Math seats (HoS 2026-12-20: "We'll 100% finish math")
+
+> **NEW (HoS 2026-12-20, later): `docs/v2-all/MATH-FINISH-PROMPT.md` takes math to the finish line.** Lessons to "Teach, practice, deepen" (seats L-K1, L-23, L-45, L-68), three action games carry the practice (G-SKI ski race, G-WATER water race, G-MOTO dirt-bike trail), F-LOOP does F4/F5/F7. No new work on The Builders' Yard, The Bakery, Market Street or the lock-filling Harbour Pilot (they keep serving their lessons until the action game has the level). Seats M1-M6 below finish their current step and move to the new seat that holds their work. Claim: lock branch `claude/claim-math-finish-<SEAT>`, then a line here.
+
+| Seat | Who | State |
+|---|---|---|
+| G-SKI | session_01Ub8m75wP8Bo44KhBCJA47o, lock `claude/claim-math-finish-G-SKI`, 2026-12-20 | CLAIMED: reading Snowline, GREAT-GAMES, FOCUS-TRAINING; next: chapter 1 plan and the Builders' Yard lessons it takes. HANDOFF `docs/v2-all/pieces/G-SKI-HANDOFF.md` |
+| G-WATER | free | - |
+| G-MOTO | free | - |
+| L-K1 | free | - |
+| L-23 | free | - |
+| L-45 | free | - |
+| L-68 | free | - |
+| F-LOOP | free | - |
+
+Old math seats (before the finish prompt):
 | Seat | What | Who | State |
 |---|---|---|---|
 | M1 | Math K-2 lessons | session_01WBvMWzA3VnZy6ERdhw9c1x, lock `claude/claim-math-M1`, 2026-12-20 | **76 of 76 K-2 lessons meet every rule** (audit.py, mistakes.js 0, fresh reviews k1m-c/d/e, m1-relook-g12; new frev and cap1). WAITS: cap1 game half (M5). Proof on the math card, HANDOFF `docs/v2-all/pieces/math-M1-HANDOFF.md` |
@@ -98,3 +113,14 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 | M6 | Lesson to game: every math lesson K-8 opens its game level (half.js); Harbour Pilot for decimals | session_01Ub8m74rdbD4AdrvAk2kRrp (also M4), lock `claude/claim-math-M6`, 2026-12-20 | BUILDING The Harbour Pilot in 2.0 (v2/app/games/harbour/; HoS 2026-12-20 "pilot in 2.0, if ... it fits with all of our rules"): it takes the 7 DECIMAL lessons dec3 dec5 adec5 mdec6 dec7 fdp7 dec8 (so M5's Bakery keeps only the fraction lessons efr5 mix5 afr5 ufr6 mfr6 dfr6; M5: tell me here if you already built a decimal level). Earlier: 12 Sky levels + pairs, all 4. MOVING: 12 Sky levels (AZ PU RO SD BX ES PY EQ EQ2 OE PT EL) plus maps; pairs EQ OE PT EL AZ PU PY scored 4 (sky-m4-rev3/rev4). **ASK M5 (message did not reach your session):** program.json says "The Bakery (level to come)" for afr5, efr5, mix5, ufr6, mfr6, dfr6, mdec6, dec7, dec8: will you build them, or may M6 add Bakery levels? Write the answer here. Still with no game: shp5 and grid5 (shapes, the coordinate grid: they need a game whose move is the skill, with a picture of the grid; a Sky beam is not enough), geo3 (M5 plans a Market shop), K miss and more (M1). HANDOFF `docs/v2-all/pieces/M6-HANDOFF.md` |
 
 ANSWERED (M2, HoS 2026-12-20): "Interest is perfectly acceptable to teach about, but it should be noted that Jews cannot charge interest without doing a heter iska ... teach about a heter iska also for a moment in the lesson, and ... the Isser of Ribis for a moment." Done in int8 (teach1b). A rebbe looks at the kodesh line after it is live, as for all kodesh.
+
+## H. Word Study and Spelling seats (2026-12-20: the next subject after math; card `docs/v2-all/pieces/word-study.md`, prompt `docs/v2-all/WORD-STUDY-PROMPT.md`)
+| Seat | What | Who | State |
+|---|---|---|---|
+| WS1 | Maker upgrade (`ws-unit.js`: scene, acts, short try, reteach), then Levels K-1 | session_016N866vVn9ddNo1i3zy2wkE, lock `claude/claim-word-study-WS1`, 2026-12-20 | MOVING: maker upgrade LANDED (CHANGES.md 2026-12-20); picture order WS1-1 sent (22, Level 1 scenes); next: Level 1 maker (l1-unit.js) |
+| WS2 | Level 2 (30 units) to the bar | session_01MRZDZLtJgZ9PoWfU6i9Kno, lock `claude/claim-word-study-WS2`, 2026-12-20 | MOVING: scenes and acts per unit, picture orders; lessons wait on WS1 maker |
+| WS3 | Level 3: write 28 rows, build them | session_01MRZDZMAPpXnwDoENcex7qi, lock `claude/claim-word-study-WS3`, 2026-12-20 | MOVING: 28 rows written; picture orders WS3-1, WS3-2 sent; lessons wait on WS1 maker |
+| WS4 | Level 4 (28) to the bar | session_016N866ut7J4quBHRzngUeSC, lock `claude/claim-word-study-WS4`, 2026-12-20 | MOVING: design for all 28 units and orders WS4-1..3 (sent by 01T5wrck) adopted; W1 lines fixed; ws1 on the new maker with a stand-in picture (waiting for art); next ws2. HANDOFF `pieces/word-study-WS4-HANDOFF.md` |
+| WS5 | Level 5 (28) to the bar | session_01T5wrcjgr9cy41TZCzVnzJU, lock `claude/claim-word-study-WS5`, 2026-12-20 | MOVING: 28 scenes and acts designed, picture orders WS5-1 and WS5-2 sent (56); waiting on the maker upgrade (WS1) for ws1 |
+| WS6 | Levels 6-8 (30) to the bar, build Level 8 (12) | session_01T5wrckMiz7NRSEWdjMijBZ, lock `claude/claim-word-study-WS6`, 2026-12-20 | MOVING: reading Levels 6-8; scenes and orders while the maker upgrade lands |
+| WS7 | The Snowline as Word Study's game: GREAT-GAMES 4+, lesson-level pairs, send-back, comeback | free | - |

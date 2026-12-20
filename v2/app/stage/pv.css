@@ -435,3 +435,47 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .card:has(.pk-hear){position:relative}
 .pk-hear{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#fff3cf;border:2px solid #e8c873;font-size:20px;cursor:pointer}
 .card .pk-hear{top:8px;right:8px;transform:none}
+
+/* SCENE MODE (pv.js PV.run({ scene })): the story picture beside the task on a wide screen, above it on a phone; pieces grow in it */
+.pv-scwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.pv-scene{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.22);position:sticky;top:8px;background:#f4ead6}
+.pv-scene.solo{position:relative;max-width:720px;margin:10px auto}
+.pv-scene-bg{display:block;width:100%;height:auto}
+.pv-grow,.pv-spots{position:absolute;inset:0}
+.pv-grow{pointer-events:none}
+.pv-piece{position:absolute;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.pv-piece.new{animation:pvgrow .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pvgrow{0%{opacity:0;width:0}100%{opacity:1}}
+.pv-spot{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border:4px dashed rgba(255,255,255,.95);border-radius:16px;background:rgba(255,236,170,.28);cursor:pointer;padding:0;box-shadow:0 0 0 3px rgba(80,50,0,.35)}
+.pv-spot.pic{border-style:solid;background:rgba(255,255,255,.55)}
+.pv-spot img{width:100%;height:100%;object-fit:contain}
+.pv-spot b{font:800 clamp(14px,2vw,22px)/1 system-ui;color:#3a2400;background:#fff;border-radius:10px;padding:3px 8px}
+.pv-spot:hover,.pv-spot:focus{background:rgba(255,220,120,.55)}
+.pv-spot.picked{border-color:#ffd23c;background:rgba(255,210,60,.5)}
+@media (max-width:999px),(orientation:portrait){.pv-scwrap{grid-template-columns:1fr;gap:12px}.pv-scene{position:relative;top:0}}
+.pv-pc,.pv-pile{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;cursor:default;aspect-ratio:1}
+.pv-pc img,.pv-pile img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.pv-pc.tap{cursor:pointer}.pv-pc.tap:hover img{filter:drop-shadow(0 0 6px #ffd23c)}
+.pv-pc.gone{opacity:.18;transform:translate(-50%,-10%) rotate(25deg);transition:all .35s}
+.pv-pc.new{animation:pvgrow .5s cubic-bezier(.2,1.6,.4,1)}
+.pv-pile{cursor:pointer;aspect-ratio:auto;border-radius:14px}.pv-pile img{animation:pvpulse 1.6s ease-in-out infinite}
+@keyframes pvpulse{50%{transform:scale(1.08)}}
+ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo li{margin:4px 0}
+@media (max-width:700px){.pv-pc{min-width:26px}.pv-pile{min-width:58px}}
+
+/* Word Study on the scene (2026-12-20): spelling boxes and sort piles placed on things in the scene picture */
+.pv-onsc{position:absolute;transform:translate(-50%,-50%);display:flex;justify-content:center}
+.pv-onsc .spboxes{margin:0;gap:4px;flex-wrap:nowrap;width:100%}
+.pv-onsc .spbox{min-width:0;flex:1 1 0;height:auto;aspect-ratio:.86;padding:0;font-size:clamp(18px,3vw,40px);border-width:3px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.pv-onbin{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.82);border-width:3px;padding:4px;min-height:0;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+.pv-onbin>b{font-size:clamp(14px,2vw,22px);margin-bottom:2px}
+.pv-onbin .sochip{font-size:clamp(12px,1.6vw,18px)}
+/* a grid on the scene picture (PV.sceneGrid) */
+.pv-ongrid{position:absolute}.pv-ongrid svg{width:100%;height:100%;display:block;overflow:visible}
+/* a tall scene (a map from above) never runs off a wide screen */
+.pv-scene.tall{justify-self:center}.pv-scene.tall .pv-scene-bg{max-height:64vh;width:auto;max-width:100%}
+.pv-sc.tallsc .pv-scwrap{grid-template-columns:auto minmax(0,1fr)}.pv-task{min-width:0}
+.iqbox{text-align:center;margin:8px 0}.iqbox .runline{margin:4px 0 0}
+.iqbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+@media (max-width:700px){.pv-scene.tall .pv-scene-bg{max-height:46vh}.iqbtns .trade{font-size:18px;padding:9px 14px}}
+@media (max-width:999px),(orientation:portrait){.pv-sc.tallsc .pv-scwrap{grid-template-columns:1fr}}

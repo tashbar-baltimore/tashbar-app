@@ -1,0 +1,62 @@
+{
+ "game": "The Builders' Yard",
+ "reviewer": "fresh",
+ "date": "2026-12-20",
+ "build": "1519bc2ba",
+ "order": "1 story, 2 suspense, 3 movement, 4 graphics, 5 feel, 6 mistakes, 7 new, 8 progress, 9 sound, 10 skill",
+ "scores": {
+  "c00": [3, 3, 4, 2, 4, 4, 3, 4, 4, 4],
+  "c0":  [3, 3, 4, 2, 4, 4, 4, 4, 4, 4],
+  "c1":  [4, 4, 4, 2, 4, 4, 4, 4, 4, 4],
+  "c2":  [3, 3, 3, 2, 4, 4, 4, 4, 4, 3]
+ },
+ "teach": 4,
+ "wrong_answers": [],
+ "wrong_note": "None found. Spot check of every level's bank (cmp, div, M5/M6 sums and differences) and every order played (K6, A4/A2, M5, M6, Q2, Q6, V3, Q9, U4, U1, c00 and c2 finales) judged right. Q2's place question bug from review 2 is gone (cubes tile present).",
+ "why": {
+  "4 graphics (all)": "Crane tower, scaffold, 5 houses, far city, quarry opening, little cart and the finished gate arch are painted and look good (arch shot at 1366 is the best screen in the game). But the wagon, on every order screen and the centre of the game, is still built in code (boxes and a painted wheel), and so is the brick platform. GREAT-GAMES 4: a code-built prop caps this at 2.",
+  "1 story (c00, c0, c2)": "Win cards now show the painted little cart / quarry, but the payoff is still only on the card: no cart rolls out, no cornerstone rises in the world. c2 win card says 'The cornerstone is cut!' over a quarry picture.",
+  "2 suspense (c00, c0, c2)": "Finales are the normal screen with dusk and a red Rush bar. The Great Cornerstone deals only Q1-Q3 (build, compare, 100 more/less) though the Quarry runs to Grade 5; nothing grows toward the gate during it.",
+  "7 new (c00)": "K1-K7 are all the same wagon with beam/block pegs and Send; K6/K7 split helps, but the screen never changes in the Tiny Yard.",
+  "3 movement (c2)": "Board levels (M5/M6, V3, U4 chart) put a big still panel over a still yard; at 390 the panel covers half the screen.",
+  "10 skill (c2)": "Carries and breaks are now his (M5 refuses a wrong digit: 'Ten or more! Write the 1 up top.'; M6 waits for his tap on the 3). Still: U4 line plot, U1 volume, Q6 stories are answered by loading slabs/beams/blocks, which is not the skill (eighths answered as base-ten blocks); the finale tests none of the Quarry's later skills."
+ },
+ "fixes": [
+  "Graphics (all chapters): replace the code wagon and brick platform with a painted/modelled wagon (order it, or a .glb) so the load still shows on top; this is the one cap keeping every chapter at 2.",
+  "Skill (c2): give U4 a line plot he works on (tap the Xs to count / drag screws end to end on an eighths ruler) and give story/volume levels a keypad or their own model, not base-ten pegs; make the Great Cornerstone deal from the whole Quarry (M5/M6 columns, V3 division, U levels), not only Q1-Q3.",
+  "Story (c00, c0, c2): show the payoff in the world at the end of each finale: the little cart / mule cart rolls out through the gate arch; the cornerstone is lifted by the crane and set in the gate (W.shot('arch') already exists).",
+  "Suspense (c00, c0, c2): during a finale make something rise with each right load (the cornerstone climbing on the crane rope, the cart filling), and make the last two orders bigger; use the boss music build.",
+  "New (c00): one different move in the Tiny Yard, e.g. a 'make this wagon match that one' order or a count-the-crane-drop order, halfway through K levels.",
+  "Movement (c2): on board levels keep the yard alive above the panel (crane swings each finished column, the boy points at the column), and at 390 shrink the panel so the wagon stays in view."
+ ],
+ "other_issues": [
+  "c00 finale end card read '9 of 8 right.' with 2 stars after all right answers. Seen after calling start(null,'c00') while a K1 order was armed, so it may be the old run's answer counted into the new one; check that a race can never count more right than its orders.",
+  "Q2 miss line has no comma on the second number: '2,489 < 2579: 2,489 is less than 2,579.' The sign '<' in the line is not needed; say only '2,489 is less than 2,579.'",
+  "Q2 equal pairs (16 of 114) are asked 'Which is bigger: 6,498 or 6,498?'; for plain words ask 'Which load is bigger, or are they the same?' every time.",
+  "U4 and U1 cards end in '??' (the question mark, then the ? slot).",
+  "c2 finale at 390: the Q2 compare was armed before the two wagons rolled in (screen shows only cobbles and 'The same').",
+  "c2 finale opening at 1366: Reb Avraham stands floating on the crane wheel frame.",
+  "K levels: the peg panel says 'beam 10' and a +10 miss says '1 beam too many' in a to-10 level where beams are not used."
+ ],
+ "verified": [
+  "Painted crane, scaffold, houses, far city, gate arch (W.walkIn + shot('arch'), 1366 and 390), quarry painting and little cart on win cards: seen.",
+  "Board misses keep the board, one short line: M5 'Tens: 7 + 9 + 1 = 17. 23,074.' (390).",
+  "Column carries and breaks are his: M5 1366 typed ones, board waits for the 1 and refuses another digit; M6 390 waits for 'Tap the 3 to break it.'",
+  "Review in lesson order: K6 -> K2, A4 -> A2, M5 -> M3, Q2 -> Q6, U4 -> U1, V3 -> Q9.",
+  "Climb in a level: orders run small to bigger in groups (V3, M5).",
+  "A miss sends the gate-stone count back one (1 -> 0) and resets the streak.",
+  "Re-teach card on a repeated mistake: not triggered in my runs (taken from the teach-3 review and handoff)."
+ ],
+ "screens": [
+  "K6 1366 order + miss; K6 390 order + miss",
+  "A4 1366 order + miss (review A2 seen)",
+  "M5 390 order + miss; M5 1366 carry wait; M6 390 break wait",
+  "Q2 1366 order + miss; Q2 390 three orders",
+  "V3 390 order + miss",
+  "U4 1366 line plot order + miss (review U1)",
+  "c00 finale (Little Cart) 390 open + end card",
+  "c2 finale (Great Cornerstone) 1366 opening, 390 rush order + end card",
+  "Finished gate arch, 1366 and 390"
+ ],
+ "not_heard": "Sound not heard (headless); music and mute button present, 9 kept at 4."
+}

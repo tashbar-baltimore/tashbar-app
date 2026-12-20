@@ -1,0 +1,55 @@
+# Piece: 2.0 Word Study and Spelling, Kindergarten to Grade 8 (the next core subject after math)
+
+- **Chosen 2026-12-20** by the first Word Study builder (session_016N866vVn9ddNo1i3zy2wkE), from the HoS's order in CLAUDE.md: "math first, then word study and spelling, grammar, reading comprehension". Start prompt: `docs/v2-all/START-NEXT-SUBJECT.md`. Prompt for the other builders: `docs/v2-all/WORD-STUDY-PROMPT.md`.
+- **What the HoS asked, in his words:** "Teach these kids, and then reinforce it, and then deepen it." (2026-12-20) and "Khan Academy level, meaningful, never boring ... it just becomes a tapping game ... use judgment." Built the way math was built.
+- **Code (folders):** lessons `v2/app/g1-words/` ... `g8-words/` (one data file per unit, `wsN.js`), the shared unit maker `v2/app/g2-words/ws-unit.js`, the game half The Snowline `v2/app/games/snowline/` (levels `WS*` from `mk-ws.js`), the map `docs/v2-all/program/program.json` (codes `WS.G<n>.U<nn>`).
+- **Open it:** `/all/` and `/program/` → Word Study and Spelling.
+- **Sources:** her books, skill order and word lists only (`docs/v2-all/khaver-core/sources/spelling-g1-g3.md`, `spelling-g2.md`, `spelling-g4.md`, `spelling-g5.md`, `phonics-k1.md`); Levels 6-8 skill list `pieces/words-678.md`. Earlier work: `pieces/core-words-45.md`, `pieces/khaver-core.md`.
+
+## Where it stands (2026-12-20, counted from the branch)
+| Level | Rows in program.json | Lessons built | Snowline level | Meets the 2026-12-20 bar |
+|---|---|---|---|---|
+| K | none (letters and sounds live in `k-abc/` and K Kriyah) | - | - | - |
+| 1 | 21 | 21 | 21 | 0 (all on the S1 list) |
+| 2 | 30 | 30 | 25 (U26-30 missing) | 0 |
+| 3 | 28 (our own, seat WS3, 2026-12-20: `khaver-core/sources/spelling-g3-ours.md`) | 0 | 0 | - |
+| 4 | 28 | 28 | 28 | 0 |
+| 5 | 28 | 28 | 28 | 0 |
+| 6 | 16 | 16 | 16 | 0 |
+| 7 | 14 | 14 | 14 | 0 |
+| 8 | 12 | **0** | 12 (made before the lessons) | - |
+
+All 137 built lessons are on `mistakes-baseline.json` for S1: they are the old worksheet shape (hook, warm-ups, watch me, together, an 18-step ladder, note, What went wrong?, review, test) with a picture on the opening screen only. None has a scene he acts on, a short try, its own "teach it again, another way", or a pair review with its Snowline level.
+
+## What "done" means for every Word Study lesson (the math bar, for words)
+1. **Teach, practice, deepen.** Review (what it builds on), I do, we do, a short try of about 6, the check (the gate: Snowline opens only when he passes; second miss plays the lesson's own `reteach`, another way, then set C).
+2. **A scene he acts on (S1).** One big real picture that stays the middle of the screen and grows with each first-try right answer; at least two of every three try and check questions are acts on it. For words that means he handles the word itself in a place where it matters: sorts letter tiles onto the right shelf of a sign, builds the word on a door before it opens, fixes the wrong letter on a label, splits a long word at its parts on a train of cars, drops the right ending onto a jar. Not the same scene for every unit: each level has its own world, and each unit its own act that fits the rule it teaches.
+3. **Plain words (W1).** "Tap the word with long a." "Fix the word." Never "pattern", "strategy", "digraph" unless the lesson teaches that word first, with a picture (`PLAIN-WORDS-TAUGHT:` line in the unit file).
+4. **Spelling is spelled.** Every unit still ends with him spelling the words (hear it, build it) in the check, not only picking.
+5. **Real art.** Scenes and pieces from `art/` or ordered from the HoS's image account (address in CLAUDE.md, never copied anywhere else). A lesson waiting for its pieces is labelled "waiting for art".
+6. **Checks:** `node docs/v2-all/program/mistakes.js <page>` 0 findings (S1, W1, M-checks); `audit.py` MEETS; play test to Done at 1366x768 and 390x844 with misses; a fresh reviewer: every answer right, no score under 3, "feel" 4+, "pair" (lesson then its Snowline level) 4+. Remove the lesson from `mistakes-baseline.json` in the same commit.
+
+## Seats (claim with a lock branch `claude/claim-word-study-<seat>`, write your line in `docs/v2-all/STATUS.md` section H)
+| Seat | What | Done means |
+|---|---|---|
+| **WS1** | **The maker upgrade, then Levels K-1.** First (everyone else builds on it): `ws-unit.js` gets the new shape once: `scene: { pic, grows }` per unit, acts on the scene, the short try of 6 when the unit has a game level, `reteach` per unit, the 18-step ladder kept only for a unit with no game level; written in `docs/v2-all/CHANGES.md` and the stage README. Then Level 1 (21 units) to the bar, and Level K: a Word Study door that opens the K letters-and-sounds lessons already built (`k-abc`), with program.json rows `WS.GK.*`. | maker landed and documented; 21 Level 1 lessons off the S1 list, reviewed; K rows and door |
+| WS2 | Level 2: 30 units to the bar (her 30 weekly units) | 30 off the S1 list, reviewed, pair 4+ |
+| WS3 | Level 3: build it. Write the 28 rows between her Level 2 and Level 4 books (what Level 4 assumes and Level 2 does not finish: vowel teams in two-syllable words, r-controlled review, endings with spelling changes, common prefixes/suffixes, homophones, contractions, syllable types). Our own words (HoS 2026-12-20: create it yourself); her Grade 3 book replaces them if it ever comes. Build `g3-words/` on the new maker. | 28 rows, 28 lessons at the bar, reviewed |
+| WS4 | Level 4: 28 units to the bar | 28 off the S1 list, reviewed |
+| WS5 | Level 5: 28 units to the bar | 28 off the S1 list, reviewed |
+| WS6 | Levels 6-8: 30 units to the bar, and build the 12 Level 8 lessons (`g8-words/`, skill list `pieces/words-678.md`) | 42 at the bar, reviewed |
+| WS7 | **The Snowline as Word Study's game:** every ingredient of `GREAT-GAMES.md` at 4+ (11 "It teaches" first), every lesson opens its own level (`half.js`, same words, same rule), levels for Level 2 U26-30 and Level 3 as they land, the send-back (F4: the same mistake twice opens that unit's teaching), the comeback (F5: units return at 2 and 4 weeks in mixed runs), its picture orders | fresh GREAT-GAMES review all 4+; `snowline.js`, `half.js`, `game-mistakes.js` clean |
+
+**Order of work:** WS1's maker upgrade lands first (aim: the same day). Until it lands, the other lesson seats do what does not wait on it: design each unit's scene and act (one line per unit in their HANDOFF), write and send their picture orders, fix wrong answers and W1 lines, and WS3 writes its 28 rows. Nobody copies `ws-unit.js` into a private maker.
+
+**Pictures:** each seat writes its orders in `docs/art-orders/WS<n>.md` and emails them to the HoS's image account the moment they are written (subject "Picture order WS<n>-<k>: <what> (<n> pictures)"). Search `art/CATALOG.md` first. One world per level, the same cast in every picture of it (cast notes in `docs/CORE-GROWTH-LANES.md`).
+
+## HOS QUESTION
+- ANSWERED (HoS 2026-12-20): "regarding this grade 3 spelling, create it yourself based on what she sent till now, unless you really need it ... if it ever comes in, you'll swap it out." So WS3 builds Level 3 itself from her Level 2 and Level 4 books (what Level 4 assumes and Level 2 does not finish), with our own word lists; no one waits for the book. If it ever arrives, her order and words replace ours.
+- HoS 2026-12-20: "I need the full K through 8th curriculum finished." Every seat works to the end of its levels.
+
+## Log
+- 2026-12-20 (WS5): Level 5 scenes and acts designed for all 28 units, pictures ordered (WS5-1, WS5-2, 56). Missing in the core for Levels 4-8: a **split** act (cut a word into its parts on the scene) and a **snap** act (put a front or end piece on a word). One seat builds each once in `pv.js` + `ws-unit.js` + `ACT` in mistakes.js; claim it in STATUS H first (WS5 offers). Details: `pieces/word-study-WS5-HANDOFF.md`.
+- 2026-12-20: plan written, WS1 taken (session_016N866vVn9ddNo1i3zy2wkE). HANDOFF: `pieces/word-study-HANDOFF.md`.
+- 2026-12-20: WS2 taken (session_01MRZDZLtJgZ9PoWfU6i9Kno). Scene and act for all 30 Level 2 units written (`pieces/word-study-WS2-HANDOFF.md`); picture order WS2-1 (21 growing pieces) sent (`docs/art-orders/WS2.md`); plain-word lines fixed in ws12, ws28, ws29, ws30 (and the Snowline WS28 level name). Lessons wait on the WS1 maker.
+- 2026-12-20: WS3 taken (session_01MRZDZMAPpXnwDoENcex7qi); 28 Level 3 rows written (program.json, spelling-g3-ours.md); scenes per unit in `pieces/word-study-WS3-HANDOFF.md`.
