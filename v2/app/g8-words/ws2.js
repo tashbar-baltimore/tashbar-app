@@ -58,5 +58,5 @@ par: { who: 'Yoni', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on
 oops: { say: 'Gavriel spelled sequel as secuel. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
  wrote: 'The second book is a <b>secuel</b>.', opts: ['You hear kw, so write qu.', 'Sequel ends in al.', 'Sequel starts with c.'], right: 0, n: 'qu',
  why: 'se + quel: <b>sequel</b>.', pay: 'kw is qu!', w: 'sequel' },
-done: { say: 'I can spell grad, gress, sequ and secu words!', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box', home: 'Tell the sequence of your morning: first, next, last.' }
+done: { say: 'I can spell grad, gress, sequ, secu words!', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box', home: 'Tell the sequence of your morning: first, next, last.' }
 });
