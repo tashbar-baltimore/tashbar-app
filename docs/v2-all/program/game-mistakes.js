@@ -19,9 +19,10 @@ const want = args.filter((a, i) => !/^-/.test(a) && !(mdAt >= 0 && i === mdAt + 
 
 /* a fixed seed, so the kit never flips on luck (banks that shuffle use Math.random) */
 function seeded(s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
-function load(g, files, name) {
+function load(g, files, name, search) {
   const M = Object.create(Math); M.random = seeded(12345);
   const w = { Math: M, console: { log() {}, warn() {}, error() {} } }; w.window = w; w.self = w;
+  if (search) { w.location = { search }; w.localStorage = { getItem() { return null; }, setItem() {} }; w.URLSearchParams = URLSearchParams; }   /* Snowline: one mountain per ?m= (WS7) */
   const ctx = vm.createContext(w);
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(G, g, f), 'utf8'), ctx, { filename: g + '/' + f });
   if (!w[name]) throw new Error(name + ' not set');
@@ -63,10 +64,11 @@ const GAMES = {
     return B.levels.map(l => { const c = (B.level(l.id) || {}).count || 0;
       return { id: l.id, name: l.name, items: range(c).map(i => { const it = B.item(l.id, i); if (!it) return null;
         return { q: l.op + ' ' + JSON.stringify(it.d), right: txt(B.judge(l.id, i, '\u0000').right), math: true }; }).filter(Boolean) }; }); },
-  'snowline': () => { const B = load('snowline', ['ws-bank.js', 'bank.js'], 'SNOWBANK');
-    return B._all().map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i), b = B.item(l.id, i), c = B.item(l.id, i); if (!a) return null;
+  /* WS7 2026-12-20: every Word Study mountain (Levels 1, 2, 4-7 ...), not only the default one */
+  'snowline': () => [1, 2, 3, 4, 5, 6, 7, 8].reduce((all, m) => { const B = load('snowline', ['ws-bank.js', 'bank.js'], 'SNOWBANK', '?m=' + m); if (B.mountain !== m) return all;
+    return all.concat(B._all().filter(l => !all.some(x => x.id === l.id)).map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i), b = B.item(l.id, i), c = B.item(l.id, i); if (!a) return null;
       const fixed = JSON.stringify(a.gates) === JSON.stringify(b.gates) && JSON.stringify(b.gates) === JSON.stringify(c.gates);
-      return { q: a.kind + ': ' + txt(a.word) + ' ' + a.extra.map(txt).join(' '), right: txt(B.judge(l.id, i, '\u0000').right), choices: a.gates.map(txt), fixed }; }).filter(Boolean) })); },
+      return { q: a.kind + ': ' + txt(a.word) + ' ' + a.extra.map(txt).join(' '), right: txt(B.judge(l.id, i, '\u0000').right), choices: a.gates.map(txt), fixed }; }).filter(Boolean) }))); }, []),
   'river': () => { const B = load('river', ['bank.js'], 'RIVERBANK');   /* The River Run (G-WATER): a 'spot' rope's channels sit at their places on the number line (the place is the answer), a 'pick' rope's boards are shuffled */
     return B.levels.map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i), b = B.item(l.id, i), c = B.item(l.id, i); if (!a) return null;
       const fixed = JSON.stringify(a.keys) === JSON.stringify(b.keys) && JSON.stringify(b.keys) === JSON.stringify(c.keys);
