@@ -184,7 +184,7 @@
     wire(e, card);
     card.classList.toggle('mk-rushcard', rush);
     S.speak(e.ask); say(rush ? 'A rush errand! Get it right for a golden parcel!' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
-    if (rush) { R.rushed = true; if (K) K.sound('sfx-bell-1', 0.5); S.banner('<b>Rush errand!</b>'); }
+    if (rush) { R.rushed = true; if (K) K.sound('sfx-bell-1', 0.5); }   /* no banner: it covered the question (M5-REV1); Shmuli says it and the card goes gold */
     card.querySelector('.mk-say').onclick = function () { S.speak(e.ask); };
     card.classList.remove('mk-in'); void card.offsetWidth; card.classList.add('mk-in');
     if (R.l.shop === 'clock' && e.kind === 'tread') tower({ hour: e.h, min: e.m === 0 ? 12 : 6 });
