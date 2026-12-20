@@ -4,6 +4,8 @@ Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main
 
 **The plan (HoS):** what needs to be learned is learned in a lesson; everything else is played in a game. Every rung of the skill ladder = a lesson (first half) + its game level (second half). Review it all at once: `/all/` in the one spot, and the picture page (every screen, no playing).
 
+**Kriyah (HoS 2026-12-20):** every 2.0 Kriyah piece (A3, A3b, B9 and anything new) follows `KRIYAH-PLAN.md`: Morah Rottenberg's order and her aloud, whisper, think method, with the 2.0 changes written there. Its turn comes after math, word study and spelling, grammar, and reading.
+
 **Status words:** MOVING = a commit in the last 2 days · QUIET = nothing for 3+ days, needs a builder (prompt in `RESTART-PROMPTS.md`) · WAITS = waits on something named · IN = already in the one spot.
 
 ## A. 2.0 lessons and pieces (in the one spot, `claude/v2-all`)
