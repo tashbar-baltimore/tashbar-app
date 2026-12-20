@@ -376,6 +376,20 @@
   /* ======================= THE GAME ======================= */
   var ui = $('#ui'), R = null, armed = false, seq = 0, FROM = false;
   function go(label, id) { return '<button class="st-go" id="' + (id || 'go') + '">' + esc(label) + '</button>'; }
+  /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20; GREAT-GAMES 11): the same mistake twice in a run brings the teaching back: the line's
+     steps and its example open on the card, and from a lesson a plain button goes back to it. Same mistake = the same wrong track for
+     the same right one (a two-word line: the other word again). */
+  function twice(it, pick, right) { R.mist = R.mist || {}; var key = it.lv + ':' + (it.pair ? 'pair' : pick + '>' + right); R.mist[key] = (R.mist[key] || 0) + 1; return R.mist[key] === 2; }
+  function missedEx(it) { var l = B.level(it.lv), r0 = B.judge(it.lv, it.i, '').right, c = [];
+    for (var i = 0; i < l.count; i++) if (i !== it.i && (it.pair || B.judge(it.lv, i, '').right === r0)) c.push(i);
+    if (!c.length) return null; var x = c[Math.floor(Math.random() * c.length)], rv = B.reveal(it.lv, x), r1 = B.judge(it.lv, x, '').right;
+    return { text: rv.whole || B.plain(B.item(it.lv, x).text), why: rv.why, right: it.pair ? r1 : B.label(r1) }; }
+  function howHtml(it, t) { var h = B.howTo(it.lv), ex = t ? missedEx(it) : null;
+    if (ex) return '<details class="sw-how" open><summary>Same mistake again. Here is how.</summary><ol>' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+      '<p class="sw-ex"><b>Another one:</b> ' + esc(ex.text) + ' ' + esc(ex.why) + ' It goes to <b>' + esc(ex.right) + '</b>.</p></details>';
+    return '<details class="sw-how"' + (t ? ' open' : '') + '><summary>' + (t ? 'Same mistake again. Here is how.' : 'How to do it') + '</summary><ol>' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+      (t && h.exSent ? '<p class="sw-ex"><b>Example:</b> ' + esc(h.exSent) + ' ' + esc(h.exRest || '') + '</p>' : '') + '</details>'; }
+  function backBtn(t) { if (!t || !FROM) return; var w = document.querySelector('.sw-nextwrap'); if (!w) return; w.insertAdjacentHTML('beforeend', plainBtn('Back to the lesson', 'backles')); $('#backles').onclick = backToLesson; }
   function plainBtn(label, id) { return '<button class="sw-plain" id="' + id + '">' + esc(label) + '</button>'; }
   function bubble(lines) { return '<div class="sw-bubble"><b class="sw-who">Reb Yona</b>' + lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>'; }
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } }
@@ -418,12 +432,20 @@
     q1: { text: 'Golden cars: get them right the first time. The express comes at 6 in a row.', streak: 6, done: 'The express is through!', gold: true },
     q2: { text: 'Golden cars: get them right the first time. Missed cars wait on the siding: win them back.', gold: true, siding: true },
     /* the Level 4 lines (seat 3G, 2026-12-16): golden cars, the siding, and the night express at 8 in a row */
-    q4: { text: 'Night run: golden cars, the siding, and the night express at 8 in a row.', streak: 8, done: 'The night express is through!', gold: true, siding: true } };
+    q4: { text: 'Night run: golden cars, the siding, and the night express at 8 in a row.', streak: 8, done: 'The night express is through!', gold: true, siding: true },
+    q3a: { text: 'Golden cars: get them right the first time. The express comes at 6 in a row.', streak: 6, done: 'The express is through!', gold: true },
+    q3b: { text: 'The new bridge: 7 right in a row turns the signal green. Missed cars wait on the siding.', streak: 7, done: 'Green signal! The bridge is open!', siding: true },
+    q4b: { text: 'Morning run: golden cars, the siding, and the express at 7 in a row.', streak: 7, done: 'The Morning Express is through!', gold: true, siding: true },
+    q5a: { text: 'Golden cars: get them right the first time. The harbor express comes at 8 in a row.', streak: 8, done: 'The harbor express is through!', gold: true },
+    q5b: { text: 'The lake run: 8 right in a row turns the signal green. Missed cars wait on the siding.', streak: 8, done: 'Green signal at the lake!', siding: true },
+    q6a: { text: 'Golden cars: right the first time. Express at 8 in a row.', streak: 8, done: 'The mountain express is over the top!', gold: true },
+    q6b: { text: '8 in a row turns the signal green. Missed cars wait on the siding.', streak: 8, done: 'Green signal in the valley!', siding: true },
+    q6c: { text: 'Golden cars: right the first time. Express at 8 in a row.', streak: 8, done: 'The night express is home!', gold: true } };
   /* the story of each chapter (GDIR 1): who is waiting for these trains; Reb Yona says it before every line */
   var STORY = { p1: 'These families packed their Shabbos food. Fill their trains!', p2: 'The market is closing. The shoppers need to get home.',
     p3: 'Crates of fresh challah must get to town before Shabbos.', p4: 'The Levi family changes trains here. Read each car with care!',
     p5: 'The clock is moving. These are the last trains of the day.', q1: 'Boys from the yeshiva are going home for Shabbos.',
-    q2: 'A family is moving to a new home. Their things must get there before Shabbos.', q4: 'Shabbos is over. The Night Express takes the families back home.' };
+    q2: 'A family is moving to a new home. Their things must get there before Shabbos.', q4: 'Shabbos is over. The Night Express takes the families back home.', q6c: "It is a long winter night. The night express must bring everyone home before morning.", q6b: "The valley towns are deep in snow. Bring them coats, cocoa and the newsletter.", q6a: "Snow is on the mountain. The winter newsletter must get to every town.", q5b: "The boys are going to camp at the lake. Get them there on time.", q5a: "The ships are in the harbor. Their crews must get home before Shabbos.", q4b: "It is Sunday morning. The Morning Express takes the boys to day camp.", q3b: "The new bridge is open. Get everyone across before Shabbos.", q3a: "The new shul is up the hill. Families are going there for Shabbos." };
   function goal() { return R ? GOAL[B.level(R.lv).ch] || {} : {}; }
   function sidingOn() { return R && (B.level(R.lv).ch === 'p5' || !!goal().siding); }
   /* ---------- 3. before a line: How to do it (the lesson's steps and one worked car) ---------- */
@@ -436,7 +458,7 @@
     var levs = B.PAIR[l.op] ? '' : '<div class="sw-tracks">' + B.tracks[l.op].map(function (t) { return '<span style="--c:' + (B.colors[t] || '#2f6fd0') + '">' + esc(B.label(t)) + '</span>'; }).join('') + '</div>';
     ui.innerHTML = '<div class="sw-panel sw-intro"><small>' + esc(chName(l.ch)) + '</small><h1>' + esc(l.name) + '</h1>' + (STORY[l.ch] ? bubble([STORY[l.ch]]) : '') + levs +
       '<ol class="sw-steps">' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-      '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (function () { var g = [boss(lv) ? 'Chapter finale: more cars!' : '', twist(lv) ? TWIST[twist(lv)] : '', GOAL[l.ch] ? GOAL[l.ch].text : ''].filter(Boolean).join(' '); return g ? '<p class="sw-goal">' + esc(g) + '</p>' : ''; })()   /* one goal line (SW-GDIR-3) */ + go('Start the line') + '</div>';
+      '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4|ceq)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (function () { var g = [boss(lv) ? 'Chapter finale: more cars!' : '', twist(lv) ? TWIST[twist(lv)] : '', GOAL[l.ch] ? GOAL[l.ch].text : ''].filter(Boolean).join(' '); return g ? '<p class="sw-goal">' + esc(g) + '</p>' : ''; })()   /* one goal line (SW-GDIR-3) */ + go('Start the line') + '</div>';
     speak((STORY[l.ch] ? STORY[l.ch] + ' ' : '') + l.name + '. ' + h.steps.join(' '));
     $('#go').onclick = function () { start(lv); };
   }
@@ -449,18 +471,21 @@
   function boss(lv) { var l = B.level(lv), ls = B.levels.filter(function (o) { return o.ch === l.ch; }); return ls.length > 1 && ls[ls.length - 1].id === lv; }
   function runOf(lv) { var l = B.level(lv), cut = !!B.PAIR[l.op] || B.tracks[l.op].length === 2; return cut ? (boss(lv) ? 20 : 15) : (boss(lv) ? 15 : RUN); }
   /* ---------- 4. a line: RUN cars, a little review from lines he passed, a miss comes back ---------- */
+  /* the run climbs (GREAT-GAMES 11e): the cars go short to long, in three groups shuffled inside, so the longer sentences come later */
+  function climb(lv, a) { var len = function (i) { return String(B.item(lv, i).text).length; }, b = a.slice().sort(function (x, y) { return len(x) - len(y); }), n = Math.ceil(b.length / 3), o = [];
+    for (var g = 0; g < b.length; g += n) o = o.concat(shuffle(b.slice(g, g + n))); return o; }
   function deal(lv) {
     var l = B.level(lv), idx = [], i;
     for (i = 0; i < l.count; i++) idx.push(i);
     var pick = null;
     for (var tries = 0; tries < 200; tries++) {   /* shuffled, never three of one track in a row (1.0 review 1: a pattern lets him win without reading) */
-      var a = shuffle(idx.slice()).slice(0, Math.min(runOf(lv), l.count)), ok = true;   /* a cut line: 3 cuts of 5 */
+      var a = climb(lv, shuffle(idx.slice()).slice(0, Math.min(runOf(lv), l.count))), ok = true;   /* a cut line: 3 cuts of 5 */
       if (!B.PAIR[l.op]) for (var k = 2; k < a.length; k++) { var r0 = B.judge(lv, a[k], '').right; if (r0 === B.judge(lv, a[k - 1], '').right && r0 === B.judge(lv, a[k - 2], '').right) { ok = false; break; } }
       pick = a; if (ok) break;
     }
     var q = pick.map(function (i) { return { lv: lv, i: i }; });
     /* REVIEW: up to two cars from lines he passed with the same levers (the levers never change in a line) */
-    var rev = B.levels.filter(function (o) { return o.id !== lv && o.op === l.op && passed(o.id); });
+    var rev = B.levels.filter(function (o) { return o.id !== lv && (o.op === l.op || (l.op === 'pick' && o.op === 'pick')) && passed(o.id); });
     for (var r = 0; r < REVIEW && rev.length; r++) { var o = rev[Math.floor(Math.random() * rev.length)]; q.splice(Math.min(q.length, 4 + r * 4), 0, { lv: o.id, i: Math.floor(Math.random() * o.count), review: true }); }
     return q;
   }
@@ -480,8 +505,8 @@
   function cardHtml(it, revealed) {
     var t = esc(it.text), mark = function (s) { return s.replace(/\*([^*]+)\*/, '<mark>$1</mark>'); };
     if (revealed) t = esc(revealed);
-    else if (it.op === 'ask' || it.op === 'cmd' || it.op === 'kind4') t = t + '<span class="sw-endbox" aria-label="end mark missing"></span>';
-    else if (it.pair && it.op !== 'find') t = t.replace('_', '<span class="sw-gap" aria-label="gap"></span>');
+    else if (it.op === 'ask' || it.op === 'cmd' || it.op === 'kind4' || it.op === 'ceq') t = t + '<span class="sw-endbox" aria-label="end mark missing"></span>';
+    else if (it.op !== 'find' && it.text.indexOf('_') >= 0) t = t.replace('_', '<span class="sw-gap" aria-label="gap"></span>');   /* a gap: two-word lines, and 3-lever lines that fill a gap (TH4) */
     return '<div class="sw-q' + (it.text.length > 34 ? ' long' : '') + '">' + mark(t) + '</div>';
   }
   /* suspense (GDIR 2): the last cars of every run build up (banner, faster music); in a line he has passed, the last cars race the
@@ -652,10 +677,10 @@
       G.ok = false; if (!cur.again) R.siding = (R.siding || 0) + 1;
       cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f');
       if (!G.wrong) { G.wrong = true; S.wrong(btn); }   /* one miss per cut on the stage: the cut is the question that counts */
-      var h = B.howTo(it.lv);
+      var t2 = twice(it, pick, right);
       $('#card').innerHTML = cutHead(G) + cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
         '<p class="sw-right">It goes to <b style="color:' + colorsOf(R.lv)[rk] + '">' + esc(it.pair ? right : B.label(right)) + '</b>.</p>' +
-        '<details class="sw-how"><summary>How to do it</summary><ol>' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details></div>';
+        howHtml(it, t2) + '</div>';
       speak(rv.why);
       R.queue.splice(Math.min(2, R.queue.length), 0, { lv: it.lv, i: it.i, again: true });   /* it comes back in a later cut (no pay) */
       var l = B.level(it.lv), fresh = [];
@@ -664,7 +689,7 @@
       var mine2 = seq;
       W.wrong(k, rk, function () { if (mine2 !== seq) return;
         $('#levers').innerHTML = '<div class="sw-nextwrap">' + go(last ? 'Next cars' : 'Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
-        $('#nextcar').onclick = function () { cutCar(); }; }, (it.plate === '?' || it.plate === '…') ? right : '');
+        $('#nextcar').onclick = function () { cutCar(); };  backBtn(t2); }, (it.plate === '?' || it.plate === '…') ? right : '');
       setTimeout(hud, 160);
     }
   }
@@ -696,10 +721,10 @@
     } else {
       if (!cur.again) R.siding = (R.siding || 0) + 1;
       cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn);
-      var h = B.howTo(it.lv);
+      var t2 = twice(it, pick, right);
       $('#card').innerHTML = cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
         '<p class="sw-right">It goes to <b style="color:' + colorsOf(R.lv)[rk] + '">' + esc(it.pair ? right : B.label(right)) + '</b>.</p>' +
-        '<details class="sw-how"><summary>How to do it</summary><ol>' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details></div>';
+        howHtml(it, t2) + '</div>';
       speak(rv.why);
       /* it comes back 2 cars later (no pay), and a fresh car of the same track later still */
       R.queue.splice(Math.min(2, R.queue.length), 0, { lv: it.lv, i: it.i, again: true });
@@ -709,7 +734,7 @@
       var mine2 = seq;
       W.wrong(k, rk, function () { if (mine2 !== seq) return;
         $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
-        $('#nextcar').onclick = function () { next(); }; }, (it.plate === '?' || it.plate === '…') ? right : '');
+        $('#nextcar').onclick = function () { next(); };  backBtn(t2); }, (it.plate === '?' || it.plate === '…') ? right : '');
       setTimeout(hud, 160);
     }
   }

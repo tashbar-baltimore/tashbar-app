@@ -5,9 +5,14 @@
 ## Done
 - 2026-12-20 (by 01T5wrck): read the rules; listed all 28 units (skill, sort bins, words); designed each unit's scene, act and reteach (below); wrote picture orders WS4-1, WS4-2, WS4-3 in `docs/art-orders/WS4.md` and emailed them (see the status lines there).
 
+- 2026-12-20 (owner 016N866ut): adopted this design and the sent orders as WS4's own (no second order sent). Plain-word (W1) fixes: ws7 "digraphs" (skill, sort line, done line) gone; untaught "consonant" lines in ws1, 5, 14, 16, 17, 21 said plainly; ws27 third bin renamed "not a person, not a thing to touch" (route was wrong under "an idea, action or time"). All 8 changed units play to Done at 1366 and 390 with misses, 0 fails.
+
+- 2026-12-20 (owner): **ws1 on the new maker, waiting for art.** `scene` with the stand-in `ws-bg-library` (ws4-sc-shul-library not arrived): three piles, a spelling place, word pictures that grow; Glen Avenue Crew in Who's right?, the note and What went wrong?; mistakes.js 0 findings; plays to Done at 1366 and 390 with misses. All 28 Level 4 pages now load `games/half.js`, so a unit with a scene gets the short try of 6 (checked in a browser: `PV.half().ready` true for ws1; the test robot turns the game half off, so it still plays the long ladder). ws1 stays on `mistakes-baseline.json` until its fresh review.
+- Looked at as a boy (1366 and 390): works; the spelling boxes on the stand-in are small on a phone. When the real scene comes, put the three piles SIDE BY SIDE or with short names (stacked shelves overlap on a 390 phone).
+
 ## The exact next step
 1. Check whether WS1's maker upgrade has landed (`grep -n "scene\|reteach\|short try" v2/app/g2-words/ws-unit.js`). If not: fix wrong answers and plain-word (W1) lines in `g4-words/ws*.js` (list "Wrong answers and W1 lines found" below; run `node docs/v2-all/program/mistakes.js g4-words/wsN` per unit, W1 only, since S1 waits on the maker).
-2. When the maker lands: give `g4-words/ws1.js` its `scene`, its acts (table below) and its `reteach`; play it (`G2ONLY=g4-words/ws1 node v2/tests/g2-math-pv.js`), look at 1366x768 and 390x844, fresh review (feel 4+, pair 4+), take it off `mistakes-baseline.json`. Then units 2-28 in order, one commit each.
+2. (ws1 wired, waiting for art; see Done.) Next: ws2 the same way, with a stand-in from the library until ws4 scenes arrive; for each unit give `g4-words/wsN.js` its `scene`, its acts (table below) and its `reteach`; play it (`G2ONLY=g4-words/ws1 node v2/tests/g2-math-pv.js`), look at 1366x768 and 390x844, fresh review (feel 4+, pair 4+), take it off `mistakes-baseline.json`. Then units 2-28 in order, one commit each.
 3. When pictures arrive (Tashbar Art Inbox, issue #1489): check each against its line in `docs/art-orders/WS4.md`, bring it into `art/` with a catalog row (`node tools/art-catalog.js`).
 
 ## The Level 4 world: Glen Avenue, one school year
@@ -53,11 +58,13 @@ The act is always on the word itself. Acts are not the same two units in a row.
 - **Orders kept small (41 pictures):** 28 scenes, 7 cut-outs, 6 guide poses. Everything else reuses the library (LESSON-STAGE.md: "you can't order every single thing").
 
 ## Wrong answers and W1 lines found (fix list)
-- ws27: "route" is sorted under "an idea, action or time"; a route is a way you go, a thing. Move it to the thing bin and rename that bin "a thing or a place".
+- ws27 route: FIXED (bin renamed, see Done).
+- Words each unit teaches (prefix, base word, suffix, plural, compound word, syllable, vowel team, homophone): its I do teaches the word first on the scene, and the file gets a `PLAIN-WORDS-TAUGHT:` line when it is rebuilt.
 - (to be filled as each unit is read.)
 
 ## Open problems
-- The maker upgrade (WS1) has not landed: every scene and act waits on it.
+- For WS1 (the maker): the hook still shows a "The point" box (LESSON-STAGE.md: no extra boxes like "The point"). (Guide face: done, `cfg.guide`, CHANGES.md; ws1 uses Avrumi.)
+- The maker upgrade (WS1) LANDED 2026-12-20 (CHANGES.md): next is ws1 on it.
 - Pictures WS4-1 to WS4-3: sent, not arrived.
 
 ## How to run the checks

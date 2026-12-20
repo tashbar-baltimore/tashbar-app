@@ -2,6 +2,7 @@
    SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 15: her skill and words (fishbowl campfire railroad bedroom yourself lookout overhead snowstorm blindfold overdo).
    Added (same pattern, until the full list is in): overnight, overcoat. Our own sentences.
    New rule: a compound word is two words joined. Spell each small word just as it is; drop nothing and add nothing (over + do = overdo).
+   PLAIN-WORDS-TAUGHT: compound word (the hook shows camp + fire = campfire, with both pictures).
    Builds on: Unit 6 (prefixes: a part added to the start). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g4-ws15', skill: 'I can spell compound words.', builds: 'Unit 6: prefixes (a part added to a word)', teams: 'ow|ir|oa|oo|ou|ea|er|sh|ight|ind',
@@ -10,7 +11,7 @@ say: { fishbowl: 'fish + bowl, keep both whole', campfire: 'camp + fire, keep bo
 groups: [
  { bin: 'a thing', tap: 'a thing', tapSay: 'Tap the words that name a thing.', words: ['campfire', 'fishbowl', 'overcoat', 'blindfold', 'snowstorm'] },
  { bin: 'a place', tap: 'a place', tapSay: 'Tap the words that name a place.', words: ['bedroom', 'railroad', 'lookout'] },
- { bin: 'tells when, where or how', tap: 'when, where or how', tapSay: 'Tap words that tell when, where, how.', words: ['overhead', 'overnight', 'upstairs'] }
+ { bin: 'when, where, how', tap: 'when, where or how', tapSay: 'Tap words that tell when, where, how.', words: ['overhead', 'overnight', 'upstairs'] }
 ],
 SENT: {
  upstairs: 'He ran ___ to bed.',
@@ -23,8 +24,16 @@ RHY: [ ['goal', ['fishbowl', 'roll'], ['ball', 'bedroom']], ['red', ['overhead',
 warm: [ ['babies', 'The babies slept.'], ['boxes', 'Stack the boxes.'] ],
 review: [ ['bridge', 'Walk over the bridge.'], ['thumbs', 'He gave two thumbs up.'] ],
 heart: [ ['something', 'I found something good.'], ['everyone', 'Everyone came to shul.'], ['answer', 'Raise your hand to answer.'] ],
-sortSay: 'Sort by what the word means.', sortHint: 'A thing? A place? Or when, where, how?',
-hook: { label: 'The campfire', title: 'Two words make one.', pic: '/pics/read-flu-campfire-niggun.webp', alt: 'Camp boys singing a quiet niggun around a campfire at night by a lake',
+/* THE SCENE (WS4): the Lag BaOmer campout (order WS4-1 #15). He writes each word on the big signboard at top right and sorts words
+   onto the other three signboards; the pictures of the words he spelled gather by the fire. */
+scene: { pic: '/pics/ws4-sc-campout.webp', alt: 'A campout at dusk: two boys roast marshmallows at a campfire, tents, a lookout tower and four blank signboards',
+ places: [ { x: 15, y: 22, w: 26, h: 20 }, { x: 13, y: 53, w: 24, h: 20 }, { x: 87, y: 56, w: 24, h: 20 } ],
+ at: { x: 85, y: 22, w: 26 },
+ grows: { pieces: ['/pics/ws-w-campfire.webp', '/pics/ws-w-railroad.webp', '/pics/ws-w-snowstorm.webp', '/pics/ws-w-fishbowl.webp'], size: 7, n: 10, path: [[26, 91], [74, 91], 0] } },
+guide: '/pics/core-c45-avrumi-guide.webp',
+cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
+sortSay: 'Put each word on its sign.', sortHint: 'A thing? A place? Or when, where, how?',
+hook: { label: 'The campfire', title: 'Two words make one.', pic: '/pics/ws4-sc-campout.webp', alt: 'Two boys at a campfire at dusk',
  pair: [ { text: 'We sang at the <b>campfire</b>.', pic: '/pics/ws-w-campfire.webp', alt: 'A crackling campfire with logs' },
          { text: 'I left a <b>footprint</b> on the floor.', pic: '/pics/ws-w-footprint.webp', alt: 'A muddy boot print on a floor' } ],
  point: 'Camp + fire = campfire. Foot + print = footprint. Two small words make one new word.' },
@@ -36,13 +45,13 @@ teach: [
  { label: 'self', title: 'Now <em>yourself</em>.', parts: ['your', 'self'], notes: ['First word: <b>your</b>. Keep the u!', 'Second word: <b>self</b>.'], end: 'your + self: yourself.' }
 ],
 who: { kind: 'who', say: 'How do you spell "railroad"? Who’s right?', show: '<p class="spsent">The train runs on the ___.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'railroad' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'railrode' } ], right: 0, c: 'raleroad',
- why: 'rail + road, a road for trains: <b>railroad</b>.', pay: 'Naftali kept road!', hint: 'What two small words make it?' },
+ opts: [ { name: 'Dovid', pic: '/pics/ws4-pose-dovid-cheer.webp', say: 'railroad' }, { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp', say: 'railrode' } ], right: 0, c: 'raleroad',
+ why: 'rail + road, a road for trains: <b>railroad</b>.', pay: 'Dovid kept road!', hint: 'What two small words make it?' },
 we3: { w: 'campfire', hint: 'Camp, then fire.' },
-par: { who: 'Yossi', pic: '/pics/read-flu-campfire-niggun.webp', alt: 'Boys singing around a campfire',
- text: 'At camp we sat by the campfyre. Stars shone overhed. I stayed overnite in the cabin. We played a game with a blindfoled. Then I stood on the lookowt. My counselor asked, \u201cDid you make your bed by yourslef?\u201d',
+par: { who: 'Tzvi Hirsch', pic: '/pics/ws4-sc-campout.webp', alt: 'The campout',
+ text: 'At camp we sat by the campfyre. Stars shone overhed. I stayed overnite in the tent. We played a game with a blindfoled. Then I stood on the lookowt. My counselor asked, \u201cDid you make your bed by yourslef?\u201d',
  fix: [['campfyre', 'campfire'], ['overhed', 'overhead'], ['overnite', 'overnight'], ['blindfoled', 'blindfold'], ['lookowt', 'lookout'], ['yourslef', 'yourself']] },
-oops: { say: 'Avi spelled bedroom as bedrom. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+oops: { say: 'Binyamin spelled bedroom as bedrom. Why is it wrong?', pic: '/pics/core-c45-cast-binyamin.webp', alt: 'Binyamin',
  wrote: 'Clean up your <b>bedrom</b>.', opts: ['bed + room: keep the whole word room.', 'Bedroom has two d’s.', 'Bedroom ends with e.'], right: 0, n: 'room',
  why: 'Spell both words whole: bed + room = <b>bedroom</b>.', pay: 'Both words whole!', w: 'bedroom' },
 done: { say: 'I can spell compound words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }

@@ -32,7 +32,7 @@ hookb: { kind: 'pick', say: 'Which plural is spelled right?', show: '<p class="s
 teach: [
  { label: 's', title: 'Watch me spell <em>parents</em>.', parts: ['parent', 's'], notes: ['One: <b>parent</b>.', 'More than one? Just add <b>s</b>.'], end: 'parent + s: parents.' },
  { label: 'es', title: 'Now <em>dresses</em>.', parts: ['dress', 'es'], notes: ['One: <b>dress</b>. It ends in s.', 'After s, x, ch or sh, add <b>es</b>. You hear an extra beat.'], end: 'dress + es: dresses.' },
- { label: 'ies', title: 'Now <em>babies</em>.', parts: ['bab', 'i', 'es'], notes: ['One: <b>baby</b>. Before y there is a consonant, b.', 'So change y to <b>i</b>.', 'Then add <b>es</b>.'], end: 'Baby → babies.' }
+ { label: 'ies', title: 'Now <em>babies</em>.', parts: ['bab', 'i', 'es'], notes: ['One: <b>baby</b>. Before y there is b, not a vowel.', 'So change y to <b>i</b>.', 'Then add <b>es</b>.'], end: 'Baby → babies.' }
 ],
 who: { kind: 'who', say: 'How do you spell "hobbies"? Who’s right?', show: '<p class="spsent">His ___ are chess and baseball.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'hobbys' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'hobbies' } ], right: 1, c: 'hobbyes',

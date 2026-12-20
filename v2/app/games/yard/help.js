@@ -10,7 +10,7 @@
   function dig(n) { n = Number(n); return [Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10]; }   /* hundreds mod 10: The Quarry has thousands */
   var PLACE = ['hundreds', 'tens', 'ones'], ONE = ['hundred', 'ten', 'one'], WORTH = [100, 10, 1];
   var PIECE = ['slab', 'beam', 'block'], PIECES = ['slabs', 'beams', 'blocks'];
-  var OPS = { K1: 'build', K2: 'build', K3: 'hop', K4: 'jump', K6: 'jump', K7: 'jump', K5: 'jump', A1: 'jump', AW: 'has', R4: 'est', D7: 'sum', W3: 'sum', A2: 'build', A3: 'place', A4: 'stretch', A5: 'join', A6: 'jump', A7: 'cmp', A8: 'jump', A9: 'jump', B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop', D1: 'jump', D2: 'jump', D3: 'jump', D4: 'jump', D5: 'hop', D6: 'sum', W1: 'sum', W2: 'sum', Q1: 'build', Q2: 'cmp', Q3: 'jump', Q4: 'jump', Q5: 'sum', Q6: 'sum', Q7: 'sum', Q8: 'sum', Q9: 'sum', X1: 'sum', V1: 'div', V2: 'div', V3: 'div', V4: 'sum', M1: 'big', M2: 'big', M3: 'order', M4: 'big', M5: 'big', M6: 'big', N1: 'big', V5: 'div', V6: 'div', X2: 'big', X3: 'big', Z1: 'big', M7: 'big', G1: 'big', U1: 'sum', U2: 'sum', U3: 'sum', U4: 'sum', R1: 'near', R2: 'near', R3: 'est' };
+  var OPS = { K8: 'has', K1: 'build', K2: 'build', K3: 'hop', K4: 'jump', K6: 'jump', K7: 'jump', K5: 'jump', A1: 'jump', AW: 'has', R4: 'est', D7: 'sum', W3: 'sum', A2: 'build', A3: 'place', A4: 'stretch', A5: 'join', A6: 'jump', A7: 'cmp', A8: 'jump', A9: 'jump', B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop', D1: 'jump', D2: 'jump', D3: 'jump', D4: 'jump', D5: 'hop', D6: 'sum', W1: 'sum', W2: 'sum', Q1: 'build', Q2: 'cmp', Q3: 'jump', Q4: 'jump', Q5: 'sum', Q6: 'sum', Q7: 'sum', Q8: 'sum', Q9: 'sum', X1: 'sum', V1: 'div', V2: 'div', V3: 'div', V4: 'sum', M1: 'big', M2: 'big', M3: 'order', M4: 'big', M5: 'big', M6: 'big', N1: 'big', V5: 'div', V6: 'div', X2: 'big', X3: 'big', Z1: 'big', M7: 'big', G1: 'big', U1: 'sum', U2: 'sum', U3: 'sum', U4: 'sum', R1: 'near', R2: 'near', R3: 'est' };
   function opOf(lv) { return OPS[lv] || ''; }
   /* numbers in words, for the voice ("nine hundred eighty-seven") */
   var U1 = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -63,6 +63,7 @@
     }
     if (op === 'place') return { html: placeWords(d, !!d[3]) + ' = {in}', say: 'Load ' + placeWords(d, !!d[3]) + '.', tag: 'Load the wagon', long: true };
     if (op === 'which') return { html: 'In <b>' + lit(n, d[1]) + '</b>, the bright ' + String(n).charAt(d[1]) + ' is in which place?{in}', say: 'In ' + words(n) + ', which place is the ' + String(n).charAt(d[1]) + ' in?', tag: 'Which place?', long: true };
+    if (it.lv === 'K8') return { html: 'Find the wagon with <b>' + d[1] + '</b> blocks.{in}', say: 'Find the wagon with ' + words(d[1]) + ' blocks. Count them.', tag: 'Count and find' };
     if (it.lv === 'AW') { var wv = d[1] * (d[0] === 1 ? 10 : 1); return { html: 'Which load has a <b>' + d[1] + '</b> worth <b>' + wv + '</b>?{in}', say: 'Which load has a ' + words(d[1]) + ' worth ' + words(wv) + '?', tag: 'What is it worth?', long: true }; }
     if (op === 'has') return { html: 'Which load has <b>' + d[1] + '</b> in the <b>' + PLACE[d[0]] + '</b>?{in}', say: 'Which load has ' + d[1] + ' in the ' + PLACE[d[0]] + ' place?', tag: 'Find the place', long: true };
     if (op === 'stretch' && it.lv === 'A4') return { html: 'Write <b>' + n + '</b> as tens plus ones.{in}', say: 'Write ' + words(n) + ' as tens plus ones.', tag: 'Tens plus ones', long: true };   /* Level 1 (tens4): his lesson's own words; "stretch" is taught in Level 2 */
@@ -70,7 +71,7 @@
     if (op === 'part') { var ps = String(n).split('').map(function (c, i) { return i === d[1] ? '{in}' : String(Number(c) * WORTH[i]); }).filter(function (x) { return x !== '0'; });
       return { html: '<span class="yd-eq"><b>' + n + '</b> = ' + ps.join(' + ') + '</span>', say: words(n) + ' is ' + ps.map(function (x) { return x === '{in}' ? 'what' : words(x); }).join(' plus ') + '?', tag: 'The missing part', long: true }; }
     if (op === 'join') { var js = [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }); return { html: '<span class="yd-eq">' + js.join(' + ') + ' = {in}</span>', say: 'Load ' + js.map(words).join(' plus ') + '.', tag: 'Put it together' }; }
-    if (op === 'cmp') return { html: 'Which is bigger: <b>' + fmt(d[0]) + '</b> or <b>' + fmt(d[1]) + '</b>?{in}', say: 'Which load is bigger, ' + words(d[0]) + ' or ' + words(d[1]) + '? Or are they the same?', tag: 'Compare the loads' };
+    if (op === 'cmp') return { html: 'Which is bigger: <b>' + fmt(d[0]) + '</b> or <b>' + fmt(d[1]) + '</b>? Or the same?{in}', say: 'Which load is bigger, ' + words(d[0]) + ' or ' + words(d[1]) + '? Or are they the same?', tag: 'Compare the loads' };
     if (op === 'near') { var un = Number(d[2]) - Number(d[1]) === 100 ? 'hundred' : 'ten', rp = un === 'ten' ? 'ones' : 'tens';   /* YARD-R: he builds the rounded number; the rule is on the card, so a halfway number has one answer */
       return { html: 'Round <b>' + d[0] + '</b> to the nearest ' + un + '. <span class="yd-eq"><b>' + d[0] + '</b> → {in}</span><small class="yd-rule">' + (un === 'ten' ? 'Ones' : 'Tens') + ' digit 5 or more? Round up.</small>', say: 'Round ' + words(d[0]) + ' to the nearest ' + un + '. Look at the ' + rp + ' digit. 5 or more? Round up. Then load it.', tag: 'Round it', long: true }; }
     if (it.lv === 'R4') { var b4 = Number(d[1]), u4 = Number(d[2]) === 100 ? 'hundred' : 'ten', q4 = d[0] + ' ' + (b4 < 0 ? '−' : '+') + ' ' + Math.abs(b4);
@@ -211,6 +212,7 @@
     if (op === 'build' || op === 'place' || op === 'join') { var th = Math.floor(Number(a) / 1000), rest = Number(a) % 1000;   /* The Quarry: the thousands first */
       return a + ' is ' + (th ? th + ' thousand' + (th > 1 ? 's' : '') + (rest ? ', ' : '') : '') + (rest || !th ? placeWords(dig(a), true) : '') + '.'; }
     if (op === 'which') return 'The ' + String(d[0]).charAt(d[1]) + ' is in the ' + a + ' place.';
+    if (it.lv === 'K8') return 'Count each block once. This wagon has ' + a + '.';
     if (it.lv === 'AW') return 'In ' + a + ', the ' + d[1] + ' is worth ' + d[1] * (d[0] === 1 ? 10 : 1) + '.';
     if (op === 'has') return a + ' has ' + d[1] + ' in the ' + PLACE[d[0]] + '.';
     if (op === 'stretch') return d[0] + ' = ' + a + '.';
@@ -405,7 +407,8 @@
     jump: [['Plus: put on blocks.', 'Minus: take blocks off.', 'Count what is on the wagon.'], '5 + 2 = 7. 5 − 2 = 3.'],
     tens: [['Ten more: put on one beam.', 'Count the beams by tens.'], '30 + 10 = 40.']
   };
-  function howTo(it) { if (it.lv === 'AW') return { steps: ['A digit in the tens is worth tens: 4 is worth 40.', 'A digit in the ones is worth just that: 4 is worth 4.', 'Tap the load with the digit in that place.'], example: '47: the 4 is worth 40. The 7 is worth 7.' };   /* g1 pv1, her book 1.2 */
+  function howTo(it) { if (it.lv === 'K8') return { steps: ['Count the blocks on each wagon.', 'Count each block one time.', 'Tap the wagon with ' + it.d[1] + '.'], example: '1, 2, 3, 4, 5, 6, 7. This wagon has 7.' };
+    if (it.lv === 'AW') return { steps: ['A digit in the tens is worth tens: 4 is worth 40.', 'A digit in the ones is worth just that: 4 is worth 4.', 'Tap the load with the digit in that place.'], example: '47: the 4 is worth 40. The 7 is worth 7.' };   /* g1 pv1, her book 1.2 */
     var h = (/^(M[1-7]|N1|V5|V6|X2|X3|Z1|G1|U1|U2|U3|U4)$/.test(it.lv) && HOWS[it.lv]) || (it.lv === 'V4' && HOWS.left) || (it.lv === 'V1' && HOWS.share) || (it.lv === 'V2' && HOWS.dva) || (it.lv === 'V3' && HOWS.dvb) || (it.lv === 'Q7' && HOWS.m10) || (it.lv === 'Q8' && HOWS.mul) || (it.lv === 'Q9' && HOWS.m2) || (it.lv === 'X1' && HOWS.expr) || (it.lv === 'Q4' && HOWS.col) || (it.lv === 'Q5' && HOWS.mul) || (it.lv === 'Q6' && HOWS.two) || (it.lv === 'D5' && HOWS.up) || ((it.lv === 'D6' || it.lv === 'D7') && HOWS.three) || (/^W/.test(it.lv) && HOWS.story) || (it.lv === 'K5' && HOW0.tens) || (/^K/.test(it.lv) && HOW0[opOf(it.lv)]) || (it.lv === 'A6' && HOW1.addon) || (it.lv === 'A8' && HOW1.tenml) || (it.lv === 'A9' && HOW1.takt) || (/^D[13]$/.test(it.lv) && HOWD.add) || (/^D[24]$/.test(it.lv) && HOWD.sub) || (it.lv === 'R2' && HOWR.near100) || (/^R/.test(it.lv) && HOWR[opOf(it.lv)]) || (/^Q/.test(it.lv) && HOWQ[opOf(it.lv)]) || (/^A/.test(it.lv) && HOW1[opOf(it.lv)]) || HOW[opOf(it.lv)] || HOW.build, st = h[0];
     if (it.lv === 'A1' && Math.abs(Number(it.d[1])) === 10) st = [st[1], st[0], st[2]];   /* Remember names the piece this order moves */
     return { steps: st, example: h[1] }; }
@@ -442,7 +445,7 @@
     if (op === 'big') return '<div class="tly-line">' + esc(fmt(a)) + '</div>';   /* past 9,999 no blocks are drawn: the number itself */
     if (op === 'which') return loadSvg(d[0], [d[1]]);
     if (op === 'part') return loadSvg(d[0], [d[1]]);
-    if (op === 'has') return loadSvg(Number(a), [d[0]]);
+    if (op === 'has') return d[0] === 3 ? loadSvg(Number(a)) : loadSvg(Number(a), [d[0]]);
     if (op === 'near') return '<div class="tly-line">' + d[1] + ' ← ' + d[0] + ' → ' + d[2] + '</div>' + loadSvg(Number(a));
     return loadSvg(op === 'stretch' ? d[0] : Number(a));
   }

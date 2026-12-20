@@ -174,8 +174,10 @@
     /* Who's right? with a third speller (RULES 12, MISTAKES 56): who.c is a second, different misspelling; a cast boy not already on the screen says it, in a random place; a boy with a thinking pose first, so the three cards match (WS-G2-A-WHO, REV5) */
     var whoAsk = function () {
       var w = C.who; if (!w || !w.c || w.opts.length > 2) return w;
-      var used = w.opts.map(function (o) { return o.name; }), name = ['Chaim', 'Avi', 'Dovid', 'Naftali', 'Eli', 'Shmuli'].filter(function (x) { return used.indexOf(x) < 0; })[0];
-      var opts = w.opts.slice(), at = Math.floor(Math.random() * 3), right = w.right;
+      var used = w.opts.map(function (o) { return o.name; }), opts = w.opts.slice(), at = Math.floor(Math.random() * 3), right = w.right;
+      var own = (C.cast || []).filter(function (x) { return used.indexOf(x.name) < 0; })[0];   /* a level's own cast (cfg.cast [{ name, pic }]), e.g. Level 4's Glen Avenue Crew */
+      if (own) { opts.splice(at, 0, { name: own.name, pic: own.pic, say: w.c }); if (at <= right) right++; var o2 = {}; for (var k2 in w) o2[k2] = w[k2]; o2.opts = opts; o2.right = right; return o2; }
+      var name = ['Chaim', 'Avi', 'Dovid', 'Naftali', 'Eli', 'Shmuli'].filter(function (x) { return used.indexOf(x) < 0; })[0];
       opts.splice(at, 0, { name: name, pic: ({ Chaim: '/pics/ws-pose-chaim-think.webp', Avi: '/pics/ws-pose-avi-think.webp', Dovid: '/pics/ws-pose-dovid-think.webp' })[name] || '/pics/core-f-cast-' + name.toLowerCase() + '.webp', say: w.c }); if (at <= right) right++;
       var o = {}; for (var k in w) o[k] = w[k]; o.opts = opts; o.right = right; return o;
     };
@@ -190,12 +192,12 @@
     S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, hookAsk(), 'learn', PV.go); } });
     C.warm.forEach(function (p, i) { S.push({ id: 'review' + (i + 1), sec: 'warm', label: 'Warm-up', run: function (sc) {
       PV.ask(sc, BOX({ kind: 'spell', n: p[0], say: 'Warm-up from last week! Spell it.', hear: p[0] + '. ' + p[1] + ' ' + p[0] + '.', why: spellWhy(p[0]), short: 'Spell "' + p[0] + '"', pay: 'You remember ' + p[0] + '!' }), 'learn', PV.go); } }); });
-    var boxes = function (sc, t) {
+    var boxes = function (sc, t, done) {
       var k = 0;
       PV.show(sc, STAGE.say(t.title) + '<div class="spboxes" id="tb">' + t.parts.map(function () { return '<span class="spbox"></span>'; }).join('') + '</div><ul class="steps">' + t.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>');
       var more = function () { var bx = PV.$$('#tb .spbox'); if (bx[k]) { bx[k].textContent = t.parts[k]; bx[k].classList.add('on'); } k++;
         var li = PV.$$('.steps li')[k - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-        if (k < t.notes.length) PV.next('Show me', more); else { PV.fb('ok', t.end, false); PV.next(); } };
+        if (k < t.notes.length) PV.next('Show me', more); else { PV.fb('ok', t.end, false); PV.next(null, done); } };
       PV.next('Show me', more);
     };
     C.teach.forEach(function (t, i) { S.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Learn: ' + t.label, run: function (sc) { boxes(sc, t); } }); });
@@ -249,7 +251,16 @@
     /* TEACH IT AGAIN, ANOTHER WAY (F3): the unit's own cfg.reteach(sc, back), else this one: instead of sound boxes, he sees one word of
        each group whole, big, with the letters that make the rule lit up, hears it, and then writes a new word of that group on the scene
        with a hint. */
-    var reteach = C.reteach || function (sc, back) {
+    /* cfg.reteach may also be data (seat WS3, 2026-12-20): { way: 'how this way differs', teach: [{title, parts, notes, end}, ...] }:
+       its steps play on the same sound-box screens as "watch me", then he writes a word of the unit he has not just seen. */
+    var RT = C.reteach && typeof C.reteach === 'object' && C.reteach.teach ? C.reteach : null;
+    var reteach = typeof C.reteach === 'function' ? C.reteach : RT ? function (sc, back) {
+      var k = 0, one = function () {
+        if (k < RT.teach.length) { boxes(sc, RT.teach[k++], one); return; }
+        PV.nextHint = ['Say it slowly.', true]; PV.ask(sc, spellHear(P(ALL), 'Now you. Write it.'), 'learn', back);
+      };
+      one();
+    } : function (sc, back) {
       var gs = G.slice(0, 3), k = 0;
       var lit = function (w, g) { if (g.blank) { var m = new RegExp(g.blank).exec(w); if (m) return w.slice(0, m.index) + '<mark class="wslit">' + m[0] + '</mark>' + w.slice(m.index + m[0].length); }
         var t = String(g.tap).replace(/^(short|long)\s+/, '').split(/[\s,]+/).filter(function (x) { return /^[a-z]+$/.test(x) && w.indexOf(x) >= 0; })[0];   /* "short e" lights the e in pet */
@@ -264,7 +275,7 @@
       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one);
     };
     if (!document.getElementById('wsre-css')) { var rs = document.createElement('style'); rs.id = 'wsre-css'; rs.textContent = '.wsre{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.wsre .wspic img{max-height:180px}.wsbig{font-size:72px;font-weight:900;letter-spacing:4px;margin:10px 0;color:#2c3e66}.wslit{background:#ffe27a;color:#b5321b;border-radius:10px;padding:0 6px}'; document.head.appendChild(rs); }
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, guide: C.guide, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
       /* the unit's story pictures beside every screen that shows none of its own (STANDARD.md: no screen only words) */
       photos: C.photos || [[C.hook.pic, C.hook.alt], [C.par.pic, C.par.alt]] }); });
   };
