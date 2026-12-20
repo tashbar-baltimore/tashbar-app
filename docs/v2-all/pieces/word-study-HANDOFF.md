@@ -5,3 +5,6 @@
 - **Decided and why:** seats by level, like math M1-M6, because each level has its own book and its own world; one seat for the game (Snowline already holds every level); the maker change once, by WS1, because all 137 lessons share it.
 - **Open:** Grade 3: answered, we build it ourselves (card). Level 8 Snowline levels exist before their lessons (WS6/WS7 match them).
 - **Checks:** `node docs/v2-all/program/mistakes.js g1-words/ws1`; `python3 docs/v2-all/program/audit.py`; play: `G2ONLY=g1-words/ws1 node v2/tests/g2-math-pv.js`; `node v2/tests/snowline.js`; `node v2/tests/half.js`.
+- **2026-12-20 later: maker upgrade LANDED** (CHANGES.md, same date). Engine `spell.at`, `sort.places`; maker `cfg.scene`, short try, default reteach. A stand-in scene (`mkt-shopfronts`, 3:1) was tried on g2-words/ws2 and taken out again: too small, the boxes tiny, the shops do not fit the words; it would pass S1 without meeting the bar. Every level needs its own tall scene: picture order WS1-1.
+- **Picture order WS1-1 SENT 2026-12-20** (22 pictures, `docs/art-orders/WS1.md`); watch issue #1489 and the Art Inbox.
+- **Next step (exact):** upgrade `v2/app/g1-words/l1-unit.js` the same way (Level 1 has its own maker); design one scene and act per Level 1 unit (list in this file); K rows `WS.GK.*` and the door to `k-abc`.
