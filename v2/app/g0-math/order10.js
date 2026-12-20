@@ -41,7 +41,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop back 1. That is just before.', false]; PV.ask(sc, K.hop(5, 4, { say: 'The duck is on 5. What comes just before? Hop back 1.' }), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me put them in order', run: function (sc) {
     var mx = [8, 3, 5], sp = SC3(), line = function (k) { var ps = mx.map(function (v, i) { var at = [3, 5, 8].indexOf(v), put = at < k;
-        return { x: put ? 39 + at * 11 : sp[i][0], y: put ? 49 : sp[i][1], src: '/pics/kabc-pic-rock.webp', tag: v, cls: 'kw-rock' + (put ? ' hit' : '') }; });
+        return { x: put ? 39 + at * 11 : sp[i][0], y: put ? 49 : sp[i][1], src: '/pics/g1y-stone.webp', tag: v, cls: 'kw-rock' + (put ? ' hit' : '') }; });
       return { boxes: [K.ONE], pieces: ps }; };
     K.watch(sc, 'Watch me put <em>8, 3, 5</em> in order.', [
       { o: line(0), line: 'I count 1, 2, 3. I say 3 first.' }, { o: line(1), line: '3 goes first.' }, { o: line(2), line: 'Then 4, 5. 5 is next.' },

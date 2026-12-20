@@ -15,7 +15,7 @@
   var far = function () { var s = R(3, 5); return K.hop(s, R(8, 10)); };
   var back = function () { var e = R(5, 8); return K.hop(10, e); };
   var next = function () { var s = R(3, 8); return K.hop(s, s + 1, { say: 'The duck is on ' + s + '. What comes next? Hop 1.' }); };
-  var oops = function () { var s = R(3, 6); return K.hop(s, s + 3, { say: 'Eli said ' + s + ', ' + (s + 1) + ', ' + (s + 2) + '. Count to ' + (s + 3) + ' the right way.',
+  var oops = function () { var s = R(3, 6); return K.hop(s, s + 3, { say: 'The duck is on ' + s + '. Eli said ' + s + ' again first. Count to ' + (s + 3) + '.',
     why: 'The duck is on ' + s + '. Do not say ' + s + ' again. Say ' + (s + 1) + ', ' + (s + 2) + ', <b>' + (s + 3) + '</b>.' }); };
   var LEVELS = [
     { name: 'Count on', n: 2, gen: on },
@@ -53,7 +53,7 @@
       { o: ap(4), line: 'There are 4 apples.' }, { o: ap(5, 1), line: 'One more: 5.' }, { o: ap(6, 1), line: 'One more: 6.' }, { o: ap(7, 1), line: 'One more: 7.' },
       { o: ap(7, 1), line: 'Each one more is the next number.' }], function () {
       g.we(); PV.nextHint = ['Put one more. Say the next number.', false];
-      PV.ask(sc, K.give(s + 2, { max: 10, src: K.APPLE, say: 'Put 6 apples. Count as you put.' }), 'learn', g.back);
+      PV.ask(sc, K.give(s + 2, { start: s, max: 10, src: K.APPLE, say: 'There are 4 apples. Put more to make 6.' }), 'learn', g.back);
     });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: K.SCENE, reteach: reteach, id: 'g0-say10', game: { game: 'k-numbers', skill: 'MATH.NUM.L01.06' }, skill: 'I can count to 10 from any number.', builds: 'Level K, see how many, 1 to 5', grower: { label: 'Apples', slots: 24 }, hear: true, screens: S }); });
