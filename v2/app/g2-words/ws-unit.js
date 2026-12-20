@@ -264,7 +264,7 @@
       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one);
     };
     if (!document.getElementById('wsre-css')) { var rs = document.createElement('style'); rs.id = 'wsre-css'; rs.textContent = '.wsre{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.wsre .wspic img{max-height:180px}.wsbig{font-size:72px;font-weight:900;letter-spacing:4px;margin:10px 0;color:#2c3e66}.wslit{background:#ffe27a;color:#b5321b;border-radius:10px;padding:0 6px}'; document.head.appendChild(rs); }
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, guide: C.guide, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
       /* the unit's story pictures beside every screen that shows none of its own (STANDARD.md: no screen only words) */
       photos: C.photos || [[C.hook.pic, C.hook.alt], [C.par.pic, C.par.alt]] }); });
   };

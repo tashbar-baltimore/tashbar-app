@@ -32,6 +32,7 @@ scene: { pic: '/pics/ws-bg-library.webp', alt: 'A quiet shul library: a tall boo
  places: [ { x: 17, y: 80, w: 31, h: 22 }, { x: 50, y: 80, w: 31, h: 22 }, { x: 83, y: 80, w: 31, h: 22 } ],
  at: { x: 32, y: 38, w: 58 },
  grows: { pieces: ['/pics/ws-w-shelf.webp', '/pics/ws-w-bell.webp', '/pics/ws-w-mill.webp', '/pics/ws-w-dock.webp', '/pics/ws-w-plum.webp'], size: 9, n: 12, path: [[6, 52], [40, 52], 0] } },
+guide: '/pics/core-c45-avrumi-guide.webp',
 sortSay: 'Put each word on its shelf.', sortHint: 'Say the word. Listen to the vowel sound.',
 hook: { label: 'The shul library', title: 'Short i, a new way.', pic: '/pics/ws-bg-library.webp', alt: 'A quiet shul library with a tall bookcase',
  pair: [ { text: 'We play ball in the <b>gym</b>.' },

@@ -63,7 +63,7 @@ The act is always on the word itself. Acts are not the same two units in a row.
 - (to be filled as each unit is read.)
 
 ## Open problems
-- For WS1 (the maker): the hook still shows a "The point" box (LESSON-STAGE.md: no extra boxes like "The point"), and the default guide face is the Level 2 Zaidy; Level 4 needs the Glen Avenue Crew guide (`core-c45-avrumi-guide`) via cfg.
+- For WS1 (the maker): the hook still shows a "The point" box (LESSON-STAGE.md: no extra boxes like "The point"). (Guide face: done, `cfg.guide`, CHANGES.md; ws1 uses Avrumi.)
 - The maker upgrade (WS1) LANDED 2026-12-20 (CHANGES.md): next is ws1 on it.
 - Pictures WS4-1 to WS4-3: sent, not arrived.
 
