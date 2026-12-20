@@ -21,7 +21,7 @@
   var why = { above: 'Blue is on the shelf <b>above</b> red: up.', below: 'Blue is on the shelf <b>below</b> red: down.', beside: 'Blue is on the same shelf, next to red: <b>beside</b>.', between: 'Blue has red on both sides: <b>between</b>.' };
   var where = function (w) { w = w || WORDS[R(0, 3)]; var others = (w === 'between' ? ['above', 'below'] : WORDS.filter(function (x) { return x !== w; }).sort(function () { return Math.random() - .5; })), opts = [w, others[0], others[1]];   /* blue between two reds on a shelf is also beside them: never offer beside then */
     /* each word with its arrow, so a Kindergarten boy who cannot read the word yet still knows the choice (K-C review note) */
-    var ARW = { above: '↑ above', below: '↓ below', beside: '↔ beside', between: '→ between ←' };
+    var ARW = { above: '↑ above ↑', below: '↓ below ↓', beside: '↔ beside', between: '→between←' };   /* even lengths, so the long word between is not a give-away (MISTAKES 7c) */
     return G4.shuf({ kind: 'pick', say: w === 'between' ? 'Where is blue?' : 'Where is blue? Look at red.', show: GRID(place(w)), opts: opts.map(function (x) { return '<span style="font-size:1.15em">' + ARW[x] + '</span>'; }), right: 0, n: w, short: 'where ' + w, why: why[w] }); };
   /* the other way: which shelf picture shows blue above / below / beside red? */
   var show = function (w) { w = w || WORDS[R(0, 2)]; var ws = [w].concat(WORDS.slice(0, 3).filter(function (x) { return x !== w; })), opts = ws.map(function (x) { return '<div style="zoom:.7">' + GRID(place(x)) + '</div>'; });
