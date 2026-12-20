@@ -5,6 +5,7 @@
    except means "but not". The sort is by meaning (action / thing / describing word), like Level 5 Unit 22; the real work is
    choosing the word for the sentence. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws9', skill: 'I can choose affect or effect, accept or except.', builds: 'Unit 8: the quiet vowel', teams: 'ff|cc|ct|pt',
 say: { affect: 'affect: an action, to change', affected: 'affected: changed', accept: 'accept: an action, to take', accepted: 'accepted: took',
  effect: 'effect: a thing, the result', effects: 'effects: results', acceptance: 'acceptance: taking it', exception: 'exception: one that is left out',

@@ -3,6 +3,7 @@
    New rule: vert and vers = turn; pend = hang. Each keeps its spelling. The sort hides each root and what follows it:
    con? can be convert or conversation, in? invert or independent, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws7', skill: 'I can spell words with the Latin roots vert, vers and pend.', builds: 'Unit 6: Latin roots ject, duct and duce', teams: 'vert|vers|pend|tion|ion',
 say: { convert: 'con + vert', invert: 'in + vert', vertical: 'vert + i + cal', divert: 'di + vert', advertise: 'ad + vert + ise',
  reverse: 're + verse', universe: 'uni + verse', version: 'vers + ion', anniversary: 'anni + vers + ary', conversation: 'con + vers + a + tion',

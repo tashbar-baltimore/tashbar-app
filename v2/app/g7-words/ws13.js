@@ -4,6 +4,7 @@
    ad + count = account, ad + pear = appear, ad + tach = attach. The sort hides the doubled pair; he hears the sound after a
    and writes it twice. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws13', skill: 'I can spell words where ad becomes acc, app, att.', builds: 'Unit 12: tion, sion and cian', teams: 'cc|pp|tt',
 say: { account: 'ac + count: double c', accurate: 'ac + cu + rate: double c', accompany: 'ac + com + pa + ny: double c', accuse: 'ac + cuse: double c',
  appear: 'ap + pear: double p', approve: 'ap + prove: double p', applause: 'ap + plause: double p', appoint: 'ap + point: double p',

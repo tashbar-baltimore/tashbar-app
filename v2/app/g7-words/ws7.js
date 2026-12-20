@@ -4,6 +4,7 @@
    define, definition. Say the short word to know the letter.
    The sort hides the vowel that changes; he thinks of the short family word and picks a, e or i. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws7', skill: 'I can spell a vowel that changes in a family.', builds: 'Unit 6: silent letters in word families', teams: 'tion|sion|al|ity',
 say: { national: 'national: nation', sanity: 'sanity: sane', natural: 'natural: nature', gratitude: 'gratitude: grateful',
  competition: 'competition: compete', athletic: 'athletic: athlete', serenity: 'serenity: serene',

@@ -4,6 +4,7 @@
    a whole word like protect just adds ive.
    The sort hides the ending: he hears talk? and picks ive, ative or itive. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws13', skill: 'I can spell words with ive, ative and itive.', builds: 'Unit 12: ant, ent and ient', teams: 'ive|ative|itive',
 say: { active: 'act + ive', massive: 'mass + ive', expensive: 'ex + pens + ive', attractive: 'at + tract + ive', protective: 'pro + tect + ive', effective: 'ef + fect + ive',
  creative: 'cre + ative', imaginative: 'im + ag + in + ative', informative: 'in + form + ative', cooperative: 'co + op + er + ative', decorative: 'dec + or + ative',

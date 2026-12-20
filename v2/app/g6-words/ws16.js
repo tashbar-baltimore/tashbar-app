@@ -5,6 +5,7 @@
    or when the word ends in two consonants or two vowels and a consonant (jump: jumping; rain: rained).
    The sort hides the last consonant and the ending: he hears sto? and picks a pile by the rule. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws16', skill: 'I can double the last letter or not.', builds: 'Unit 15: drop the silent e or keep it', teams: 'ing|ed|en',
 say: { hopping: 'hop + p + ing', stopped: 'stop + p + ed', planned: 'plan + n + ed', beginning: 'be + gin + n + ing', admitted: 'ad + mit + t + ed', forgotten: 'for + got + t + en',
  opening: 'o + pen + ing', visited: 'vis + it + ed', happened: 'hap + pen + ed', listening: 'lis + ten + ing', limited: 'lim + it + ed', gardening: 'gar + den + ing',

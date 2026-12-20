@@ -4,6 +4,7 @@
    autumn, autumnal (n). Think of the family word to spell the silent letter.
    The sort hides the silent letter; the 🔊 cannot help (it is silent), so he must think of the family word. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws6', skill: 'I can spell a silent letter by its family word.', builds: 'Unit 5: therm, hydr and path', teams: 'gn|mb|mn|bt',
 say: { sign: 'sign: silent g (signal)', design: 'design: silent g (designate)', resign: 'resign: silent g (resignation)', assign: 'assign: silent g (sign is inside: signal)',
  bomb: 'bomb: silent b (bombard)', crumb: 'crumb: silent b (crumble)', debt: 'debt: silent b (debit)',

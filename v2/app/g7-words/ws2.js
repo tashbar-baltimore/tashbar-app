@@ -4,6 +4,7 @@
    The thing word uses cess: succeed, success; proceed, process.
    The sort hides the ending: pro? can be proceed or process, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws2', skill: 'I can spell words with cede, ceed and cess.', builds: 'Unit 1: spir, flect and fract', teams: 'cede|ceed|cess',
 say: { precede: 'pre + cede', recede: 're + cede', concede: 'con + cede', secede: 'se + cede',
  exceed: 'ex + ceed', proceed: 'pro + ceed', succeed: 'suc + ceed',

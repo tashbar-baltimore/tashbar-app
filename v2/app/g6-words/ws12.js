@@ -4,6 +4,7 @@
    The shent sound at the end is spelled tient or cient (patient, ancient).
    The sort hides the ending: he hears dist? and picks ant, ent or ient. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws12', skill: 'I can spell words with ant, ent and ient.', builds: 'Unit 11: ous, ious and eous', teams: 'ant|ent|ient|tient|cient',
 say: { important: 'im + port + ant', distant: 'dis + tant', elegant: 'el + e + gant', brilliant: 'bril + li + ant', abundant: 'a + bun + dant', assistant: 'as + sis + tant',
  different: 'dif + fer + ent', absent: 'ab + sent', excellent: 'ex + cel + lent', confident: 'con + fi + dent', innocent: 'in + no + cent', present: 'pres + ent',

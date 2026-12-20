@@ -3,6 +3,7 @@
    New roots: mono means one (monorail); poly and multi mean many (polygon, multiply); kilo means a thousand (kilogram) and milli
    means a thousandth part (millimeter). The sort hides the root: he hears it and picks one, many, or a thousand and a thousandth. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws14', skill: 'I can spell words with mono, poly, multi, kilo, milli.', builds: 'Unit 13: ad becomes acc, app, att', teams: 'mono|poly|multi|kilo|milli',
 say: { monorail: 'mono + rail', monotone: 'mono + tone', monologue: 'mono + logue', monogram: 'mono + gram',
  polygon: 'poly + gon', multiply: 'multi + ply', multitude: 'multi + tude', multicolored: 'multi + col + ored',

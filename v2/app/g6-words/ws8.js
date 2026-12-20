@@ -3,6 +3,7 @@
    New rule: in means not, and it changes to match the next letter: im before m, b or p; il before l; ir before r. So illegal, immature and irregular have a double letter.
    The sort hides the prefix: he sees ?legal and must choose il by the rule. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws8', skill: 'I can spell words with in, im, il and ir, which mean not.', builds: 'Level 5, Unit 23: pre, dis, mis and in', teams: 'in|im|il|ir|ible|able',
 say: { invisible: 'in + visible', inactive: 'in + active', incomplete: 'in + complete', informal: 'in + formal', incapable: 'in + capable',
  impossible: 'im + possible', impatient: 'im + patient', imperfect: 'im + perfect', immature: 'im + mature (two m’s)', impolite: 'im + polite',
