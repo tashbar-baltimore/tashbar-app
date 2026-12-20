@@ -74,7 +74,11 @@ Nothing from 2.0 goes live for now. This one spot is the board where the HoS see
 
 J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYgfT (part 1, T-0001 to T-0026; part 2: https://claude.ai/artifact/2yiQyJdFkHHVnLdtLgppQZ)
 
-## F. Math seats (HoS 2026-12-20: "We'll 100% finish math ... K until 8th pass all the rules, and they flow from lesson to game.")
-| Seat | What | Who (lock branch) | State | Next step |
-|---|---|---|---|---|
-| M1 | Math K-2 lessons: fix the K lessons that fail, build the missing Grade 1 and Grade 2 lesson, K Numbers Units 9-15 as game halves | session_01WBvMWzA3VnZy6ERdhw9c1x (`claude/claim-math-M1`), 2026-12-20 | MOVING: miss and where fixed (mistakes.js g0-math 0); say10/count10 K1M-B note done; fresh review K1M-C asked | handoff `docs/v2-all/pieces/math-M1-HANDOFF.md` |
+## F. Math seats (HoS 2026-12-20: "We'll 100% finish math")
+| Seat | What | Who | State |
+|---|---|---|---|
+| M1 | Math K-2 lessons: fix the failing K lessons, build the missing G1 and G2 lesson, K Numbers Units 9-15 as game halves | session_01WBvMWzA3VnZy6ERdhw9c1x, lock `claude/claim-math-M1`, 2026-12-20 | MOVING: miss and where fixed (mistakes.js g0-math 0); fresh review K1M-C next. HANDOFF `docs/v2-all/pieces/math-M1-HANDOFF.md` |
+| M2 | Math 5-8 lessons: build the missing (G5 2, G6 3, G7 1, G8 8), fix the 3 failing G8 | session_01Ub8m78pXi2xXNNvttUtgyX, lock `claude/claim-math-M2`, 2026-12-20 | MOVING: HANDOFF `docs/v2-all/pieces/M2-HANDOFF.md` |
+| M3 | The Builders' Yard: every level to GREAT-GAMES 4+, its picture orders | session_01RHWB46NiU4vYH19YunJa2r, lock `claude/claim-math-M3`, 2026-12-20 | MOVING: G3f 19 -> 0; next a fresh GREAT-GAMES review of all 69 levels. HANDOFF `docs/v2-all/pieces/M3-HANDOFF.md` |
+| M4 | The Sky Bridges: every level to GREAT-GAMES (every score 4+), storm and fuse rules, its pictures | session_01Ub8m74rdbD4AdrvAk2kRrp, lock `claude/claim-math-M4`, 2026-12-20 | MOVING: HANDOFF `docs/v2-all/pieces/M4-HANDOFF.md` |
+| M5 | The Bakery and Market Street: every level to GREAT-GAMES (every score 4+), their pictures | session_01RHWB4AFs5HA836FPH2kbsP, lock `claude/claim-math-M5`, 2026-12-20 | MOVING: HANDOFF `docs/v2-all/pieces/M5-HANDOFF.md` |
