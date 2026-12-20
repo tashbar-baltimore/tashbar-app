@@ -47,8 +47,19 @@ Bank: all items right, every why true. Fixed after it (2026-12-20):
 Still open: "no lesson opens the game" (half.js lines come only after the level passes review: the rule); recorded voices (9);
 painted scenery (4) and the painted map (8) wait on GAME-RIVER-1; one surprise per level (7).
 
+## Review 3 (docs/v2-gallery/reviews/river-rev3.json): NOT DONE, scores 3,4,4,3,4,4,3,4,3,4,3; pairs 3,4,3,3
+Fixed after it (2026-12-20):
+- W4: take away that breaks a whole (2 1/4 − 3/4), sums within 1 on a 0-1 rope;
+- W3: no mirror channels; thousandths on a 0.x-0.x+1 hundredths rope with swapped-digit look-alikes;
+- W1: multiply lines only; compare ropes cut in the biggest bottom;
+- the map ends the day after 5 rides (not when sent from a lesson);
+- the twin rope is gold;
+- revealed boards get their own heights when close;
+- words: flood/keeper opening lines, level and payoff lines, plain trick names, "Pick the right number", map stop names.
+Still open: W4 finale scene and painted backdrop (art: GAME-RIVER-1); recorded voices; lesson picture on the same slip twice.
+
 ## Next step (exact)
-1. Fresh review 3 (a NEW reviewer) -> `docs/v2-gallery/reviews/river-rev3.json`; fix every point under 4.
+1. Fresh review 4 (a NEW reviewer) -> `docs/v2-gallery/reviews/river-rev4.json`; fix every point under 4.
 2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9); painted river map/title/payoffs wait
    on order GAME-RIVER-1. DONE since: the Sefer Torah rides on the deck (library picture kkriyah-torah, a sprite at the stern);
    plain words on the map and end card ("pass", not "mark"; "Calm water (no speed-up, no crates)"); W4 gorge checked at 390 (9 right, 0 errors).
