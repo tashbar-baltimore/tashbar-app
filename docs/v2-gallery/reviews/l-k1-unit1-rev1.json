@@ -1,0 +1,123 @@
+{
+  "reviewer": "fresh agent",
+  "date": "2026-12-20",
+  "unit": "Grade 1 facts (sukkah yard)",
+  "method": "Played all six lessons to Done at 1366 (all right) and 390 (with misses, reteach screens teach9/we9) with G2FAILB=1 (12 of 12 runs passed); looked at hook, teach1/we1, teach2/we2, practice, check, teach9/we9 and done screens at both sizes; brute-forced every generator (cback, add1, addsub, dbl, miss, ten: 27,000 items each, practice levels plus check set) and compared each key and each bold number in the why line with the fact on screen: no mismatch, no negative number, no run past the slots or the stones; read half.js and sky-bridges bank.js for the game levels.",
+  "lessons": {
+    "g1-math/cback": {
+      "scores": { "feel": 4, "words": 4, "teach": 4, "answers": 4, "pair": 3 },
+      "notes": {
+        "feel": "The stepping stones 1-20 are the number line and he taps each landing stone, so the picture is the math and he always knows what to tap (runline 'Tap each stone he lands on'). Eli's slip in the check shows red stones. Weaknesses: stone 11 sits at the front-left and stone 10 at the back-right, so counting back across ten (12, 11, 10, 9) jumps across the whole picture; at 390 the stones are about 28px wide, small for a 6-year-old finger.",
+        "words": "Lines are short and plain ('Do not count it', 'Hop back 3'). One slip: the check pad item '15 - 3 = ?' explains itself with 'Eli is on 15. Do not count it...', but there is no Eli or stone on that screen.",
+        "teach": "Watch me then together for each way, one thing at a time. The mistake (do not count the stone you stand on) is taught head-on in the watch and the hint and tested by Eli's slip. The reteach is a truly different picture and method (apples taken away one at a time, saying the number left).",
+        "answers": "Every key is right for every random number (a 4-20, hop 1-3, landing 1-18). But the reteach apple question (cback.js reteach, we9) uses why: Y.why(a, -k), so a boy who misses 13 - 3 with apples on the screen is told 'Eli is on 13. Do not count it. Hop back 12, 11, 10' (an explanation of a picture that is not there). Numbers are right, explanation does not match; counted as one wrong why line, so 4 not 5.",
+        "pair": "Opens level C1 'Count on and back'. Half its cards are count ON (4-12 plus 1-3), which this lesson never teaches (only the add1 and addsub reteaches touch hopping on), and its back cards stop at 15 while the lesson practices back from 20. The back half is a good match; the lesson and game do not practice exactly the same skill and range."
+      },
+      "mustFix": [
+        "cback.js reteach(): the apples question's why is Y.why(a, -k) (Eli hopping on stones). Give it an apple why, e.g. a + ' apples. Take away ' + k + '. <b>' + (a - k) + '</b> are left.'",
+        "Pair: half.js 'g1-math/cback' opens C1, which is half count-on cards and back only to 15. Either add a back-only Sky Bridges level for L02.03 and name it with lv, or add a short 'hop on' watch and together to this lesson so the count-on cards are taught."
+      ],
+      "suggest": [
+        "checkSet pad item (c - 3): use a plain why ('c take away 3 leaves n') instead of Y.why, which talks about Eli and stones.",
+        "Make the stones bigger or give them a 44px tap area at 390 wide; lay the second row as a snake (11 under 10) or draw an arrow from 10 down to 11 so counting back across ten does not jump across the yard.",
+        "Done screen shows the empty yard again; let the hops he made show."
+      ],
+      "pass": false
+    },
+    "g1-math/add1": {
+      "scores": { "feel": 4, "words": 5, "teach": 4, "answers": 5, "pair": 4 },
+      "notes": {
+        "feel": "Two apple trays of 10 on the grass with an apple box he taps: what he puts IS the second number, and 8 + 5 visibly fills the first tray then spills into the next (a ten frame in disguise). Clear and alive. Small minus: the apples already there and the apples he puts look the same, and the apple box sits in the corner of the picture (about 60px) so it is easy to miss.",
+        "words": "Every line is a few short words ('4 apples in the tray', 'I put 3 more', 'The tray needs 2 more'). A weak reader can follow all of it.",
+        "teach": "Watch me for 4 + 3, then together; watch me for going past 10 (8 + 5), then together. Count-all and 'count each apple once' (Eli counted one apple two times) are taught and checked. The reteach is a truly different method on a different picture (stones: stand on the first number, hop the second), which also sets up cback. The oops line 'Eli counted one apple two times' is a little abstract for the check.",
+        "answers": "All keys and why lines right for every generated pair (small 2-9 sums to 9; past 10: first 6-9, second 5-8, sums 11-17; story 5-14; reteach hops 5-11). 'a and (10 - a) fill the tray: 10. n more: total' is right in every case.",
+        "pair": "Opens A1 'Add 0, 1 and 2', then A5 'Add 8 and 9' and A6 'All facts to 20'. The climb reaches the lesson's 8 + 5 and 9 + 4 facts, but the first rung is easier than what the lesson taught (and includes 0 and 10 + 10 later), so a boy who passes the check plays an easy level first. Acceptable, not exact."
+      },
+      "mustFix": [],
+      "suggest": [
+        "Show the apples he puts in a different shade or with a light ring, so the first number and the put number can be told apart on the trays.",
+        "Consider lv 'A5,A1' in half.js so the first game level is the lesson's own 8 and 9 facts.",
+        "Make the apple box bigger or label it 'Apples' on the picture."
+      ],
+      "pass": true
+    },
+    "g1-math/addsub": {
+      "scores": { "feel": 4, "words": 4, "teach": 4, "answers": 5, "pair": 3 },
+      "notes": {
+        "feel": "Pumpkins on ten places: tap the pile to put, tap one to take, then Check. The sign decides what he does, so the picture is the math. In the sign act he can put or take freely, which is the point, but the runline 'Tap the pile to put. Tap one to take.' is the same for every question, so it does not tell him which to do (the question line does). At 390 the pumpkins crowd the tray.",
+        "words": "Short and plain. '- means take away', '+ means put more', 'Read the sign. Then put or take.' One cryptic hint in the reteach (we9): '+ : hop on.' and '- : hop back.' are symbols, not words, for a weak reader.",
+        "teach": "Take away first (watch 9 - 4, together 8 - 3), then read the sign (watch 6 + 3, together 7 - 2 on the sign act). The second watch only shows a plus, so he never sees the sign flip the action in a demo; the contrast comes only in the practice. The reteach (stones: + hops on, - hops back) is a different picture and method.",
+        "answers": "All keys and why lines right (add sums 2-9, take away 4-10 minus 1 to a-1, oops 6-9 minus 2-3). The oops item 'Eli says 9 - 3 = 12' is a right wrong-answer (Eli added) and 12 cannot even be built in ten places, which is a fine hint.",
+        "pair": "The lesson is 'add OR take away within 10, read the sign', but it opens S1 'Take away within 10' (take away only, includes 0 and a - a) and then S2 'Take away within 20' (a 11-20, beyond the lesson). The adding half and reading the sign (the lesson's whole mistake) are never practiced in the game, and the game goes past 10. Does not practice exactly this skill and range."
+      },
+      "mustFix": [
+        "Pair: half.js 'g1-math/addsub' (MATH.OPS.L02.02) opens take-away-only levels. Add a Sky Bridges level of mixed + and - facts within 10 (each card carries its sign, like C1/FX) and name it with lv, so reading the sign is practiced; keep S2 for the next lesson."
+      ],
+      "suggest": [
+        "Make the second watch contrast: show 6 + 3 then 6 - 3 on the same pumpkins.",
+        "Reteach hints in words: 'The sign is +. Hop on.' / 'The sign is minus. Hop back.'"
+      ],
+      "pass": false
+    },
+    "g1-math/dbl": {
+      "scores": { "feel": 4, "words": 5, "teach": 4, "answers": 5, "pair": 4 },
+      "notes": {
+        "feel": "Eli's tray on the left and Shmuli's on the right, with name tags: he fills Shmuli's tray to match Eli's, so 'the same and the same' is something he sees and does, and one more pear shows near doubles. Alive and clear. Small: the pear box sits in the corner and is easy to miss; the pears sit in rows of five so 'match row for row' is a little hard to see at 390.",
+        "words": "Plain and short ('7 is one more than 6', 'The trays match: 12').",
+        "teach": "Watch me do a double (6 + 6), together (7 + 7), watch me do one more (6 + 7: match, then one more), together (5 + 6). One idea at a time. The mistake (7 + 8 = 14: the double, forgetting the one more) is taught head-on and used in the check. The reteach is different (stones) but is really count-on, so it does not rebuild the doubles idea; it ends with 'so 5 + 6 is one more: 11', and we9 asks for up to 7 hops (4 + 4 to 6 + 7).",
+        "answers": "All keys and why lines right (doubles 4-9, near doubles 4-8 plus the next, oops 5-8; reteach hop d by d or d+1 lands 2d or 2d+1 with the right why). Slots never run out (at most 9 per tray).",
+        "pair": "Opens A2 'Doubles' (0-10) then A4 'Near doubles' (1-9 and 2-10, both orders). Same skill, same range and it climbs. Small gap: near doubles come in both orders (8 + 7) but the lesson only ever builds the bigger number second (7 + 8); a short sentence or one practice card with the bigger number first would close it."
+      },
+      "mustFix": [],
+      "suggest": [
+        "Reteach: after the hops, show the two matching groups (5 and 5) before 'one more', so the doubles idea survives.",
+        "Add one card or watch line where the bigger number comes first (8 + 7) to match A4.",
+        "Make the pear box bigger."
+      ],
+      "pass": true
+    },
+    "g1-math/miss": {
+      "scores": { "feel": 3, "words": 4, "teach": 3, "answers": 5, "pair": 4 },
+      "notes": {
+        "feel": "The grape trays show exactly the places to fill (13 places for 8 + ? = 13) and the check leaves the empty places showing, which is a good picture of a missing number. But in the teaching and practice the engine's runline counts for him: after each grape he sees '9 and 3 more' above the keypad (miss-1366-006-we1.png, 014-practice.png), so the missing number is printed on the screen before he types it, and the pile stops after exactly the right number ('That is 3 more already'). The reteach follow-up screen (miss-390-044-we9.png) draws an empty yard with no stones at all, so 'How many hops?' asks him to remember hops that are gone.",
+        "words": "Plain and short ('Fill every place', 'Count only the ones you put', 'The missing number is 5').",
+        "teach": "Watch me (8 + ? = 13: fill every place, count only what I put) and together, then watch me take away (12 - 9 by filling up) and together: the idea is right and one thing at a time. But in together he is told the answer by the running label, so he does not have to think. The reteach (stones: hop from 8 to 13 and count hops) is a different method, but its last screen loses the picture.",
+        "answers": "All keys and why lines right for every generated fact (to 10: 3-8 start; past 10: total 11-16, start 3-9, put 2-8; subtract; story to 15 with start up to 13; oops 7-9 to 12-15). Eli's 'wrote the total' slip is the right usual mistake.",
+        "pair": "Opens A7 'Missing piece' (a 2-9, total 5-18, missing 2-9), which is a + ? = c, the lesson's main form and range (the lesson runs a little lower, 10-16). The take-away-by-adding-up form (13 - 8) is taught but never appears in the game, a small gap."
+      },
+      "mustFix": [
+        "miss.js: in learn mode the runline from the 'scene' kind (pv.js line ~561, line()) shows 'a and N more' above the keypad, which is the answer. Draw the act yourself (like ten.js and addsub.js do) or hide the runline for this kind, so he counts the places he filled instead of reading the number.",
+        "miss.js reteach(), it.then: the pad screen 'How many hops? That is the missing number.' shows an empty yard (stones gone). Keep the stones, the gold start and the blue hop numbers drawn while he types."
+      ],
+      "suggest": [
+        "Let the pile keep going past the missing number (it stops at exactly t - a, which also gives it away) or stop only at the full places.",
+        "Colour the grapes he put differently from the ones already there so 'count only the new ones' is visible."
+      ],
+      "pass": false
+    },
+    "g1-math/ten": {
+      "scores": { "feel": 4, "words": 4, "teach": 4, "answers": 5, "pair": 3 },
+      "notes": {
+        "feel": "The best act in the unit: Abba's crate holds 10, some pumpkins are in it, the rest wait on the grass with a live tag ('on the grass: 3'), and he taps pumpkins in until the crate is full and then sees what is left. The two parts of the second number (2 go in, 3 are left) are what he moves, so the picture is the math. At 390 the tags 'The crate: 10' and 'on the grass: 2' overlap the pumpkins (ten-390-012-practice.png).",
+        "words": "Plain: 'It needs 1 more', 'Only 3 are left. I add only those', 'Fill the crate first.'",
+        "teach": "Watch me make a ten (9 + 4: 1 in, 3 left), together (9 + 6); watch me add the rest (7 + 6: 3 in, only 3 left), together (8 + 5). The mistake (adding the whole second number to 10) is taught in the watch and used in the check (Eli says 8 + 5 = 15). The reteach (stones: hop to 10 first, then the rest) is a different picture and method.",
+        "answers": "All keys and why lines right (first number 7-9, crate always filled with the right split, sums 11-17, W() line correct in every case; reteach a 7-9, b so the sum is 11-15). The crate never overflows and the grass row holds up to 9.",
+        "pair": "Opens only A3 'Make 10': 7 + ? = 10. That practices the first half of the method (how many to make ten) but never adds 8 + 5 by making a ten, which is the lesson's skill, and it repeats the missing-number skill of the next lesson (miss). One level, no climb to the lesson's range."
+      },
+      "mustFix": [
+        "Pair: half.js 'g1-math/ten' (MATH.OPS.L02.05) opens only A3 'Make 10' (a + ? = 10). Name two levels with lv ('A3,A5'): A5 'Add 8 and 9' has exactly the make-a-ten facts (8 + 5, 9 + 4), or add a level of sums 11-17 whose card shows the crate. The game must also ask the sum, not only the partner to ten."
+      ],
+      "suggest": [
+        "At 390 move the two tags above the pumpkins or shrink them so they do not cover the crate and the grass row.",
+        "The pad appears immediately in the check (quiet), so he can type the answer without moving a pumpkin; fine for a check, but a 'make the crate full first' line would keep the strategy in his head."
+      ],
+      "pass": false
+    }
+  },
+  "unit_notes": [
+    "All six lessons reach Done at 1366 and at 390 with misses, and open the reteach after two failed checks (teach9, we9).",
+    "Same yard picture in every lesson is a good unit world; the hook, watch, together, six try, check shape is kept with no busy work.",
+    "Small touch targets for the stones at 390 wide (about 28px) apply to cback and to the reteach screens of add1, addsub, dbl, miss and ten, since they all use YARD.stones.",
+    "Done screens show the empty yard again; the grower bar fills but the picture does not keep what he did."
+  ]
+}

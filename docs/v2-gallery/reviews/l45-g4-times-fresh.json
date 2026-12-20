@@ -1,0 +1,98 @@
+{
+  "reviewer": "fresh (did not write these lessons)",
+  "date": "2026-12-20",
+  "build": "c3b60e747",
+  "method": "Read fact12.js, fact5.js, cmp5.js in full; worked every item generator by hand over its random range incl. edge values (11/12 x 3-12, divide to 12 x 12, miss, heart, Eli; factor pairs of 12,16,18,20,24,30,36, factor k 3-9 of nine numbers, both prime lists, multiples k 3-9 with m up to 71; big/small/times/build/Eli with k 2-5, v 2-6); looked at about 40 screenshots at 1366 and 390 (hook, each watch me, each together, practice, check, Eli item, done) plus the G2FAILB teach-it-again path (recap, reteach, retake); looked up Sky Bridges M11,M12,MZ,DZ,FP,TA in bank.js and help.js. The G2FAILB run reported two fails for fact5 at 390 (no new question at check; did not reach Done): see fixes.",
+  "lessons": {
+    "g4-math/fact12": {
+      "scores": { "1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 3, "5 words a weak reader gets": 4,
+                  "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum, warm, kosher": 5, "feel": 3, "pair": 4, "words": 4 },
+      "wrongAnswers": 0,
+      "proofCheck": [
+        { "q": "review1: 10 x b, b 4-9 (why: 10 x b = 10b)", "yes": true },
+        { "q": "times 11 x b, b 3-12 (we1, practice, check 1): why '10b, b more = 11b'", "yes": true },
+        { "q": "times 12 x b, b 3-12 (we2, practice, check 2): why '10b + 2b = 12b'", "yes": true },
+        { "q": "div n / a with a 11 or 12, q 3-12 (we3, practice, check 3): why 'a x q = n, so n / a = q'; rows needed = q <= 12 fits the tray", "yes": true },
+        { "q": "miss a x ? = n, ? 3-12 (practice, check 5)", "yes": true },
+        { "q": "heart a x b, b 6-12 (check 4): why 'a x (b-1) = X, and one more a'", "yes": true },
+        { "q": "Eli: 11 x 12 says 121, or 12 x 11 says 120 (check 6): 121 + 11 = 132; 120 + 12 = 132", "yes": true },
+        { "q": "reteach 12 x 7 = 70 + 14 = 84 and 11 x 7 = 70 + 7 = 77", "yes": true }
+      ],
+      "why": {
+        "4 every tap thinks": "Practice and together items show the running total at the end of every row (11, 22, 33 ...), so the answer is read off the tray and the keypad copies it (fact12-1366-020: the tray shows 84, the boy types 84). The row taps are counted out for him ('Put 7 rows of 12'). Only the check (totals hidden), 'by heart' and the Eli item make him produce a fact. The facts he must learn by heart are never asked in practice without the answer on screen.",
+        "5 words a weak reader gets": "Short and clear. Minor: 'count by 12' in watch me 2 and the we2 hint is a method name; 'one more 11' in the heart why.",
+        "8 pictures": "The rolls are 12 tiny buns (about 40 px) on a translucent helper panel laid over the counter art, rows only fill the left half of each column, the pile sits on the oven door, and the '10 in a row +$1.00' toast covers the question in the check (fact12-1366-030). At 390 the rolls are very small. Known stand-in until order G4-BAKE.",
+        "feel": "Calm and on one world, but the lesson is rows of rolls with the total printed on them: a lot of tapping the pile and reading, little to work out. Watch me 12 x 8 is repeated adding ('I count by 12') with the 10-and-2 split hidden until the reteach.",
+        "pair": "M11, M12 practise exactly this. MZ (every fact 2-12 x 2-12) and DZ (divide by 2-12) are wider than the lesson, which only taught 11 and 12; they review Grade 3 facts. Fine as a ladder, but the lesson does not name them.",
+        "words": "No unclear line found. Done 'At home: A carton holds 12 eggs. How many in 4 cartons?' is a good, real task."
+      }
+    },
+    "g4-math/fact5": {
+      "scores": { "1 skill stated": 4, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 3, "5 words a weak reader gets": 3,
+                  "6 How to do it": 4, "7 right answers": 4, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 4, "pair": 3, "words": 2 },
+      "wrongAnswers": 0,
+      "proofCheck": [
+        { "q": "review1: a x b, a 3-6, b 4-8", "yes": true },
+        { "q": "pairs n in 12,16,18,20,24,30,36: plist = every a <= sqrt(n) with a | n (e.g. 16: 1 x 16, 2 x 8, 4 x 4; 36 ends 6 x 6); found keyed by min(r, n/r) so r = 9 and r = 12 count as 4 and 3", "yes": true },
+        { "q": "factor: k 3-9 of 24,28,30,32,36,40,42,45,48; why 'n rolls make k rows of n/k' or 'leave n mod k over'", "yes": true },
+        { "q": "prime: PR (7..43) all prime, CO (12..36) all composite; composite why lists plist(n)", "yes": true },
+        { "q": "mult: m = k x (3-8) or plus 1..k-1; count-by line ends at m+k-1; 'is there' / 'skips m' right in all cases", "yes": true },
+        { "q": "Eli: 24 with 2 x 12, 3 x 8, 4 x 6 found; missing 1 x 24 (the 1 button)", "yes": true },
+        { "q": "watch me: 12 rolls 5 rows 2 left; 7 in 2 rows and 3 rows 1 left; 28 is 4 x 7", "yes": true },
+        { "q": "reteach 18: 1 x 18, 2 x 9, 3 x 6; 4 x 4 = 16, 4 x 5 = 20; 5 x 3 = 15, 5 x 4 = 20", "yes": true }
+      ],
+      "why": {
+        "1 skill stated": "The skill line names factor pairs and prime/composite, but the lesson also teaches multiples (a whole watch-me, together and practice level 3) and 'multiple' is not in the 'I can' line or the today screen.",
+        "4 every tap thinks": "A prime or composite item opens its Prime/Composite buttons after one try of 1 row (which always works), so a guess is possible. 'Is k a factor of n?' has a single button, then the picture says '8 rows of 5, 2 left over' and he reads it. The pairs item can be solved by tapping all of 1-12 with no thought. The tray does the math each time (by design), but nothing makes him predict first.",
+        "5 words a weak reader gets": "'5 is not a factor' (watch me 1, step 4) uses 'factor' before it is taught (the word comes in step 6). 'Is 13 a multiple of 3?' shows '13 = rows of 3?' which is not a sentence he can read. 'Only 1 row of 7 works' is contradicted on screen for n = 7: the button 7 gives '7 rows of 1' and also works (same pair).",
+        "7 right answers": "All answers right. 7 rows of 1 also fits, so 'Only 1 row works' is loose for 7 (only n = 7 can show it, since the buttons stop at 9).",
+        "pair": "FP asks 'n = f x ?' for n 12-72 with at least three factors: a missing-factor drill. It does not practise finding every pair, prime/composite or multiples, so only one of the three things taught is practised, and with numbers to 72 (the lesson stays to 48).",
+        "words": "The 'What slipped' recap prints the raw labels and answers after a miss: '5 factor of 45? -> y', 'prime? 41 -> p', 'm multiple of k? -> n' (fact5-390 recap in the G2FAILB run). A weak reader cannot read 'y' / 'p' / 'c'. One bad line is a 1; two bad ones here, scored 2 because the main lesson text is plain.",
+        "8 pictures": "Best of the three: big rolls in true equal rows, left-overs glow orange, rolls snap into the grid. Left over: the 1-row case for 36 is 36 tiny rolls, the toast covers the check question, and the panel is a stand-in until G4-BAKE.",
+        "feel": "Good: the picture is the math (equal rows and leftovers). It is still a row of buttons to tap and read, but each tap shows a different arrangement."
+      }
+    },
+    "g4-math/cmp5": {
+      "scores": { "1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 3, "5 words a weak reader gets": 3,
+                  "6 How to do it": 4, "7 right answers": 2, "8 pictures": 2, "9 frum, warm, kosher": 4, "feel": 3, "pair": 3, "words": 2 },
+      "wrongAnswers": 0,
+      "proofCheck": [
+        { "q": "big: Tzvi v (2-6), Abba k times as many (2-5), answer k x v", "yes": true },
+        { "q": "small: Abba has k x v (k 2-4), shares into k boxes, answer v", "yes": true },
+        { "q": "times: T = ? x v, boxes of v until T, answer k", "yes": true },
+        { "q": "build 'more' (k 2-4, v 3-6): answer v + k; v + k never equals k x v in this range (k = 2, v = 2 is out)", "yes": true },
+        { "q": "build 'times': answer k x v", "yes": true },
+        { "q": "Eli: Tzvi 5 or 6, Abba 4 more, Eli says 20 or 24; answer 9 or 10", "yes": true },
+        { "q": "build 'more' on screen: tray line says 'Abba has 4.' while the right answer is 7 (fact: cmp5 1366 and 390, 'Tzvi has 3. Abba has 4 more.')", "yes": false },
+        { "q": "reteach: 3 x 6 = 18 and 18 / 3 = 6", "yes": true }
+      ],
+      "why": {
+        "7 right answers": "No answer is wrong, but in every 'more' item (we3, practice, check 5, the Eli item) the tray shows only the single pans and prints 'Abba has 3.' (or 4) while the right answer is Tzvi's number plus that. A boy who believes the screen types 3 and is marked wrong. The right answer and the picture disagree. Also 'Abba has 4 more' can be read as 'Abba has 4 pans more'.",
+        "8 pictures": "The 'more' lane leaves Tzvi's pans out of Abba's lane while the 'times as many' lane holds all of Abba's pans, so the same lane means two things. The pans are small orange bars, the boxes and tray are plain panels, and the check toast covers the question. Same stand-in note as the others.",
+        "4 every tap thinks": "The 'build' item opens the keypad after one tap on anything (ready() is any pan or box), and never checks what he built; the equation is printed in the question for big/small ('4 x 5 = ?', '12 / 4 = ?'), so he only has to put boxes and copy.",
+        "5 words a weak reader gets": "'Abba has 3 more' (no 'than Tzvi'), 'Share one round', 'T is k times n' / '18 is 3 times n -> 6' in the recap (a letter n and a bare arrow), and the Eli line 'Eli says 20. Build it.' never says what Eli did wrong.",
+        "9 frum, warm, kosher": "Kugel for a simcha is fine. Abba as a second baker against Tzvi is a little odd (a father having '3 times as many pans' as a boy named Tzvi); reads like an adult. Warm enough.",
+        "pair": "TA is 'a times as many as b = ?' only, a 2-6, b 3-12 (the beam is the bar model). The lesson also teaches sharing (a / k), 'how many times' and 'more or times', and uses b up to 6. Matches the first third only.",
+        "feel": "Boxes and pans are a clear model and the share rounds are nice. It becomes a button-press loop ('Put a box of 5' x k) and then a copied equation; 'more or times' does not make him choose before the picture is made.",
+        "words": "Two or more unclear lines (recap 'n', 'Abba has 4 more', 'Share one round') score 2."
+      }
+    }
+  },
+  "fixes": [
+    "g4-math/cmp5 build 'more' (we3, practice level 2 and 3, check 5, Eli item): put Tzvi's pans in Abba's lane first (a copy of his box), then the loose pans, and let the tag read the total; or change the line 'Abba has 4.' to 'Tzvi has 3. 4 more pans.' Today the picture says Abba has 4 and the answer is 7.",
+    "g4-math/cmp5 say line: 'Abba has 4 more.' becomes 'Abba has 4 more than Tzvi.' everywhere (I.build, watch me 3 title, we3, Eli).",
+    "g4-math/cmp5 build item: ready() opens the keypad after any tap. Open it only when the lane matches (more: loose = k; times: boxes = k) so building is the thinking; drop the printed equation 'k x v = ?' in the first practice level.",
+    "g4-math/cmp5 recap labels: I.small short 'T is k times n' reads in the recap as '18 is 3 times n -> 6': write 'Abba 18, 3 times as many as Tzvi'. Eli say: add 'Eli added 4 instead of ...' or ask 'What did Eli do wrong?' with a pick.",
+    "g4-math/fact5 recap: it.n for factor, mult and prime items is 'y', 'n', 'p', 'c' and shows as '5 factor of 45? -> y'. Make the Yes/No/Prime/Composite buttons carry the words (data-yn 'Yes', 'No', 'Prime', 'Composite', and o.ans the same) and make short a sentence ('Is 5 a factor of 45?').",
+    "g4-math/fact5 checkSet: after the reteach the retake can ask the same pairs number as the reteach try (20 or 16) as its first question (the G2FAILB run: 'no new question at check' and 'did not reach Done' at 390). Draw the check pairs number from a list that excludes the number just asked, and keep the two I.prime() items in the check different.",
+    "g4-math/fact5 watch me 1 step 4: '5 is not a factor' uses the word before it is taught. Say '5 rows? 2 are left over. 5 rows do not work.' and teach 'factor' in the last line ('1, 2, 3, 4, 6 and 12 are the factors of 12').",
+    "g4-math/fact5 mult item show line: '13 = rows of 3?' is not a sentence. Use 'Do rows of 3 reach exactly 13?'.",
+    "g4-math/fact5 prime/composite: open the Prime/Composite buttons only after he has tried at least 2 row counts (and for a number of 7, say 'Only 1 way: 1 x 7', not 'only 1 row works').",
+    "g4-math/fact5 today and skill line: add multiples to the 'I can' line and the today screen, or move multiples out; and pair it: FP only drills the missing factor of n up to 72, so either add a multiples level to the game or say in the plan that prime/composite and multiples are lesson only.",
+    "g4-math/fact12 practice and we items: the tray prints the running total at the end of each row (tags: !quiet), so the keypad copies the tray. Hide the totals in practice from level 2 on (show only the rows), keep them in the watch-mes and the first together item.",
+    "g4-math/fact12 watch me 12 x 8: the picture has the 10-and-2 gap but the lines count by 12 only. Add a line 'Each row is 10 and 2. 8 rows of 10 make 80, 8 twos make 16. 96.' with split on, so the 12 fact has a reason, not only counting; and avoid we1 and we2 asking the watched facts (11 x 6, 12 x 8): skip b equal to the watch me number.",
+    "g4-math/fact12 checkSet: I.heart can repeat a fact already asked by I.times(11 or 12) in check 1 or 2. Draw heart until its a x b differs from the first two.",
+    "All three: the '10 in a row +$1.00' toast covers the check question (fact12-1366-030, fact5 check shots). Engine issue (pv.js), not the lesson: move the toast off the question or hold it until Next.",
+    "All three: the tray / box panel is a plain translucent helper (rolls about 40 px, 390 px tiny). Keep the stand-in note until order G4-BAKE; at 390 make the rolls and pans at least 18 px."
+  ]
+}
