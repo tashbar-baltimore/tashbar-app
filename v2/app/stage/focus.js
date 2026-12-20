@@ -53,13 +53,13 @@
       var near = function (v) { return Math.abs(v - r) <= 10 ? 3 : 2; };
       /* the next fact in the table: one group too many or too few */
       /* said as rows, so the picture (k rows of the other number) shows the same thing */
-      if (b > 0) add(a * (b - 1), 'next', 'That is ' + (b - 1) + ' rows of ' + a + '. One row too few.', near(a * (b - 1)), b);
+      if (b > 0) add(a * (b - 1), 'next', 'That is ' + (b - 1) + (b - 1 === 1 ? ' row of ' : ' rows of ') + a + '. One row too few.', near(a * (b - 1)), b);
       if (b < 10) add(a * (b + 1), 'next', 'That is ' + (b + 1) + ' rows of ' + a + '. One row too many.', near(a * (b + 1)), b);
-      if (a > 0 && a !== b) add((a - 1) * b, 'next', 'That is ' + (a - 1) + ' rows of ' + b + '. One row too few.', near((a - 1) * b), a);
+      if (a > 0 && a !== b) add((a - 1) * b, 'next', 'That is ' + (a - 1) + (a - 1 === 1 ? ' row of ' : ' rows of ') + b + '. One row too few.', near((a - 1) * b), a);
       if (a !== b && a < 10) add((a + 1) * b, 'next', 'That is ' + (a + 1) + ' rows of ' + b + '. One row too many.', near((a + 1) * b), a);
       (MIXUP[r] || []).forEach(function (v) { add(v, 'mixup', name(v, a, b) || 'That is a different fact.', 3); });
       /* the lesson's quick way, done wrong */
-      [[a, b], [b, a]].forEach(function (p) { var s = waySlip(p[0], p[1]); add(s[0], 'way', s[1], Math.abs(s[0] - r) <= 10 ? 3 : 2); if (out.length && out[out.length - 1].v === s[0]) out[out.length - 1].k = p[0]; });
+      [[a, b], [b, a]].forEach(function (p) { var s = waySlip(p[0], p[1]); add(s[0], 'way', s[1], Math.abs(s[0] - r) <= 10 ? 3 : 2, p[0]); });
       add(a + b, 'add', 'That is ' + a + ' + ' + b + '. This is times.', a + b === r ? 0 : 1);
       add(swap(r), 'swap', 'The digits are turned around.', 2);
     } else if (op === '+') {
