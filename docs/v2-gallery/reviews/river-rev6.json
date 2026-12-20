@@ -1,0 +1,149 @@
+{
+  "game": "river",
+  "chapter": "c1",
+  "reviewer": "fresh reviewer 6",
+  "date": "2026-12-20",
+  "branch": "claude/brave-carson-lfxquw",
+  "ingredients": {
+    "1": {
+      "score": 3,
+      "why": "The goal is clear and shown: the painted 3-scene opening with a voice line ('The harbour shul is waiting for its new Sefer Torah.', s2-s3), the Torah on the deck, the shul on the horizon growing nearer in every shot (w4 g0-g9). Review 5's ask is not done in code and cannot be: the W1 payoff (s6) is still a crop of the same harbour painting, so the harbour steps are seen after the first level, and the W4 finale is that painting with cut-outs. He never sees the Torah carried in. The finale and on-the-way paintings are on order (accepted).",
+      "change": "When the ordered paintings arrive: W1-W3 payoffs of places up the river, and a W4 finale of the Sefer Torah carried up the harbour steps with the men dancing.",
+      "waits_on_art": true
+    },
+    "2": {
+      "score": 4,
+      "why": "Every run ends with fast water (banner, boss music, the rope swings), pressure rises every 3 ropes once he is steady, and W4 ends in the gorge. Review 5's ask is half done: the gorge walls now close in rope by rope (world.js gorgeStep, kTo + 0.2 per rope; seen narrowing from w4 g8 to g9, rock walls on both sides). The foam at each gorge rope's banks was not added. No timer on a shaky skill; Calm water turns the gorge off.",
+      "change": "A foam burst at both banks as each gorge rope comes up, and a little darker light per rope, so the last gorge rope feels like the last."
+    },
+    "3": {
+      "score": 4,
+      "why": "Water flows, the boat rocks and leaves a wake, foam and spray on right channels and in the rapids, the cheering men and Reb Shimon bounce, logs drift, the eagle circles over W3/W4, the camera kicks and zooms on quick answers. Review 5's ask (sway the pines) is not done: the pines, peaks and houses, half of every frame, never move. 60 fps not measured (screenshots only).",
+      "change": "Sway the pine instances a little with st.clock."
+    },
+    "4": {
+      "score": 3,
+      "why": "People and story scenes are painted library pictures; boat, lantern, lock, houses, eagle are models. Review 5's asks are done in part: each channel is now one gold arch (w4 g0-g9, w1miss), so a channel reads as one gate even on twelfths ropes, and the mist boards on the phone are big (w3phone g1, g3: about 25 px digits). Left: (a) the valley is still low-poly (faceted pines, striped peaks, faceted rocks; painted scenery on order); (b) on the phone, when the mist lifts, the boards overlap: in w3phone/p3 the 0.003 board covers the left of the green 0.3 board and the 0 board covers its own lantern; p1/p2 show '1 0' boards overlapping at the right edge and the 0 board cut off at the left, so the picture that shows why is hard to read; (c) neighbour arches touch on tenths and eighths ropes (w1miss g1/g2: 2/10, 3/10, 4/10 arches side by side; w4 p6 the 3/3 arch over the 1 board).",
+      "change": "On the phone, give each revealed board its own row (the 'tight' rank stacking) whenever two boards are closer than a board width, and keep end boards inside the screen; when the scenery art arrives, replace the low-poly valley.",
+      "waits_on_art": false
+    },
+    "5": {
+      "score": 4,
+      "why": "The tap answers at once (glide sound, the boat turns, the arch lights). A right answer: foam at both lanterns, camera kick, the person at the rope cheers, streak music climbs, the bell at 5 in a row, and a zoom with a trick line that never repeats twice on a quick answer. Review 5's asks are not done: no hit-stop freeze, and the cheer does not grow with the streak. The school's best game has the same gaps, so this meets the bar, just.",
+      "change": "A 0.1 s freeze as the bow crosses a right arch; at 5 and 10 in a row, more people cheer on the bank."
+    },
+    "6": {
+      "score": 4,
+      "why": "A wrong channel runs the boat aground on a sand bar (w1miss m0, m1, m2): it stops, quieter sound, the boards show red and green, one plain line says why, the question stays up, the streak goes to 0 and the rope comes back; the same slip twice brings 'Show me how' (m2) with that slip's teaching and now the rope drawn with the right place green and his choice red (game.js ropePic). Ten wrong in a row: no money, no streak, no crates, no stars, slower boat; duller and further from the shul.",
+      "change": "None needed for 4."
+    },
+    "7": {
+      "score": 4,
+      "why": "Each level has its own place (W1 morning pines, W2 the old lock gates, W3 the misty narrows with an eagle, W4 the town's houses then the gorge), a twin-rope surprise each run, crates, and fast water every run. Review 5's ask is not done: the twin rope is still the same rope recoloured gold (w4 g5), not two ropes, and inside a level a 12-rope run is the same rope again.",
+      "change": "Make the twin rope two ropes one behind the other: the first lights the place, the second asks for it by another name."
+    },
+    "8": {
+      "score": 4,
+      "why": "Map with a path strip to the shul and plain stop names, stars per level, saved place, gear he keeps that changes the run (brass bell, long oars, flag), crates counted, money from the stage marked 'preview', 5 rides a day. Review 5's ask is done: the end card (s7) now says '12 of 12 ropes right on the first try · best: 12 in a row' (game.js caps the best at the ropes).",
+      "change": "None needed for 4."
+    },
+    "9": {
+      "score": 4,
+      "why": "Play music, a boss track for fast water and the gorge, streak music that climbs, sounds for right, glide, miss, bell, crate and trick, mute in the HUD at all times, every character line spoken by the browser voice (same as Snowline; recorded voices accepted as not yet in any game).",
+      "change": "Record Reb Shimon's and Yossi's lines when the school records voices."
+    },
+    "10": {
+      "score": 4,
+      "why": "The place he steers through is his answer and the bank judges it; runs climb by h with review ropes from earlier levels; the crate is a real second job. My checker: all 242 right channels match the prompt's value (W1 46, W2 44, W3 69, W4 83). Review 5's ask is done: every take-away rope with both numbers under 1 is now 0 to 1 (W4 items 1, 5, 6, 12, 16, 19, 26, 30, 33, 35, 36, 42, 47, 49, 50, 51). Small: W4 '1/3 + 1/3' sits on a sixths rope, so he also needs 2/3 = 4/6 (fine as mixing, but it is the only one).",
+      "change": "None needed for 4."
+    },
+    "11": {
+      "score": 4,
+      "why": "Review 5's asks are done: item 75 (was 76) now says 'Count again: 9 − 3 = 6.' on afr5's way; ninths are gone (W1 item 8 is now 1/3 = 2/6); 'Show me how' after the same slip twice draws this rope with the right place green and his choice red, then that slip's teaching in the lesson's words ('Change it to a fraction first', 'Line up the points', mix5's trays). Left: (a) the 'How to do it' button card shows the rope but its steps are fixed per level, so on a thirds rope (how-1366x768, 'Steer to 2 1/3') the steps talk about fourths; (b) 22 items still give both wrong channels the same line; (c) W4's 'wholes' look-alike on the change-to-a-fraction ropes (1 2/3 for 1 1/3 − 2/3) is not a slip a student makes; its line is true but teaches little.",
+      "change": "Write the 'How to do it' example from the rope on screen (its own bottom and numbers); give each count channel its own line."
+    }
+  },
+  "pairs": {
+    "efr5-W1": {
+      "score": 4,
+      "why": "46 items, all right; every right line says multiply; the look-alikes are efr5's mistakes (add 1 to top and bottom, bottom only, top only, small parts, bigger bottom). Ninths are gone (review 5 ask done). Not done: count channels two marks off (2/6 and 4/12 on a thirds rope: 3/3; 6/10: 1/5; 10/12: 3/6), and 8 count pairs share one line ('4/12 is 1/3. Count 1 from 0.' for both 2/3 and 3/3).",
+      "change": "Make each count channel one mark off and give it its own line ('That is 2 thirds. Count 1.')."
+    },
+    "mix5-W2": {
+      "score": 4,
+      "why": "44 items, all right, rope 0 to 3. mix5's headline mistake on every rope that has one ('2 wholes are 8 fourths, not 2 fourths.'); '2 × 4 + 1 = 9, so 9/4.' matches mix5; 'One whole too few / too many' lines for the n/d boards. Small: the 0-3 rope's right half is unused on 1 1/3, 1 1/4.",
+      "change": "None needed for 4."
+    },
+    "dec5-W3": {
+      "score": 4,
+      "why": "69 items, all right. Place look-alikes (0.03 for 0.3), digit swaps (0.53 for 0.35), longer-is-not-bigger, 0.5 = 0.50, thousandths, in dec5's words ('Line up the points'). Not done from review 5: the thousandths count look-alike is still one hundredth off (0.467 for 0.457, items 52-59) with the right line repeated as its why; hundredths count pairs share one line.",
+      "change": "Make the thousandths count look-alike one thousandth off (0.458) with its own line."
+    },
+    "afr5-W4": {
+      "score": 4,
+      "why": "83 items, all right. afr5's add-the-bottoms mistake on almost every rope, plus/take mix-ups, sums past 1 with regroup, mixed plus a fraction, take away from a mixed number with and without changing to a fraction first, in afr5's words. Review 5's asks done: item 75's line is on afr5's way; take-away ropes are 0 to 1. Weak: take-away 'bottoms' look-alikes (1/6 for 2/3 − 1/3: tops taken, bottoms added) and the 'wholes' look-alikes on the change-first ropes.",
+      "change": "On the change-first ropes, replace the 'wholes' channel with a slip a student really makes, with a line that says what went wrong; none needed for 4."
+    }
+  },
+  "focus_checklist": [
+    {
+      "item": "Focus training only in the game half, on a skill the lesson taught.",
+      "kept": true,
+      "why": "Each level is its lesson's practice in its lesson's words. Lesson links not wired yet (accepted). No ninths left."
+    },
+    {
+      "item": "Every catch and every skip is a real answer; the look-alikes are the skill's real mistakes.",
+      "kept": true,
+      "why": "Crates are his answer in another form or one of the rope's own wrong channels. Weak spots: W3 thousandths count look-alike one hundredth off; W4 take-away 'bottoms' and change-first 'wholes' look-alikes."
+    },
+    {
+      "item": "Pressure adjusts every few answers; the skill never moves inside the game; repeated misses lead to 'How to do it'.",
+      "kept": true,
+      "why": "pressure() every 3 ropes, only after 4 of the first 5 right; skill fixed per level; the same slip twice opens 'Show me how' with the rope and that slip's teaching, and from a lesson 'Back to the lesson'."
+    },
+    {
+      "item": "Session about 15 to 20 minutes and ends on its own.",
+      "kept": true,
+      "why": "DAY_RUNS = 5; the map then says 'That is 5 rides today. The river opens again tomorrow.'"
+    },
+    {
+      "item": "Steering and speed can be turned off.",
+      "kept": true,
+      "why": "'Calm water (no speed-up, no crates)' on the map (s4), saved; it also turns off the gorge; full practice remains."
+    },
+    {
+      "item": "No ADHD or health words anywhere.",
+      "kept": true,
+      "why": "None in v2/app/games/river."
+    },
+    {
+      "item": "Measure what matters: right answers and which look-alikes caught him.",
+      "kept": false,
+      "why": "P.slips counts each look-alike per level, but only in this browser's localStorage (game.js line 242, 'F-LOOP F7 reads it', not built); a teacher cannot see it. Not changed since review 5."
+    }
+  ],
+  "wrong_answers": [
+    "No right answer is wrong. My checker (scratchpad r6/check.js) parsed every prompt, worked out its value and compared it with the right channel for all 242 items (W1 46, W2 44, W3 69, W4 83): every right channel matches, no wrong channel has the right value, every 'biggest' has the biggest, judge() returns ok for the right key and the item's own line for each wrong key, every channel is on its rope.",
+    "Every wrong-choice line is 10 words or fewer (longest 10).",
+    "Same line for both wrong channels in 22 items: W1 count pairs (items 6, 9, 11, 19, 21, 27, 30, 36) and W3 tenths and hundredths count pairs (1-15 odd, 37-42). True, but not written for that choice.",
+    "Weak near misses: W1 count channels two marks off (items 4 and 6: 3/3 for 1/3; 27: 1/5 for 3/5; 36: 3/6 for 5/6); W3 items 52-59, count look-alike one hundredth off (0.467 for 0.457) with the right line as its why; W4 take-away 'bottoms' channels (1/6 for 2/3 − 1/3) and change-first 'wholes' channels (1 2/3 for 1 1/3 − 2/3, 2 3/5 for 2 2/5 − 4/5), whose lines ('1 1/3 is 4/3. Take 2/3 from that.') are true but do not say what went wrong.",
+    "Fixed since review 5: W4 count line now 'Count again: 9 − 3 = 6.'; no ninths; take-away ropes 0 to 1."
+  ],
+  "words": [
+    "W1 right line for 'Steer to the biggest': 'Make the bottoms the same. Then the bigger top wins.' 'wins' is a figure of speech; help.js already says 'Then the bigger top is more.' Use that.",
+    "W4 right lines 66-74: '2 3/4 − 1/4: 3 − 1 = 2, and keep 2.' 'keep 2' does not say 2 what; write 'Keep the 2 wholes.' (as the wrong line already does).",
+    "End card (s7): 'Crates for the shul: 1 · good skips: 1'. 'good skips' is unclear to a Grade 4 student; say 'Crates you left in the water: 1' or drop it.",
+    "'How to do it' card on a thirds rope (how-1366x768) gives steps about fourths ('2 1/4 is 2 whole jumps, then 1 more fourth.'), not about the rope he sees.",
+    "Fixed since review 5: '12 of 12 ropes right on the first try · best: 12 in a row' now agrees.",
+    "Plain otherwise: 'Steer to 2/5.', 'Tap the right place on the rope. The boat goes there.', 'Row on', 'Show me how', 'Got it', map stops 'Find equal fractions' / 'Find numbers past 1' / 'Find decimals' / 'Add and take away', 'Calm water (no speed-up, no crates)'. 'Two names, one place' and 'trays' are the lessons' own ideas and pictures.",
+    "Screens say 'you'; the only 'boy' is a picture key in code. Money only from the stage and server, marked 'preview'. No ADHD or health words."
+  ],
+  "screens_looked_at": [
+    "1366x768 w4 g0-g9 and p0-p9: a full W4 run with right answers. Gold arches read as one gate per channel; houses and the shul on the horizon; review ropes from W2 and W3 (2 tenths and 7 hundredths, 7/3); the twin rope (g5, 'Twin rope: the same place', 3/5 − 1/5, gold rope); the gorge from rope 8 (g8, g9: rock walls both sides, narrower at g9); the revealed boards with the right one green (p0-p9); W4 p6 the 3/3 arch over the 1 board.",
+    "1366x768 w1miss a, g0-g2, m0-m2, p0-p2: Reb Shimon's line 'One place on the rope can have two names.'; 'Steer to 2/5' on a tenths rope with three touching arches; misses 'These are tenths. 2/5 is 4/10.' and '4/5 is 8/10. Count 8 from 0.' with How to do it and Row on, question still up; the second small slip gives 'Show me how' (m2).",
+    "1366x768 w1miss/how: the How to do it card on W2 'Steer to 2 1/3': a drawn 0-3 rope in thirds, no place lit, steps about fourths; the card covers the question.",
+    "390x844 w3phone a, g0-g3, p0-p3: W3 in mist with big pick boards (0.7 | 0.07 | 0.007, 0.3 | 0.03 | 0.003, edge to edge but readable); after the mist lifts the boards overlap (p3: 0.003 over the green 0.3; p1/p2 '1 0' boards overlapping at the right, 0 board cut off at the left).",
+    "390x844 s1-s7: title, opening scenes 1 and 3 (painted, Skip), map (path strip, stars, Calm water, gear), the twin rope 'Steer to 4/12' with crates 1, W1 payoff (Yossi on the harbour steps, 'The boat is on its way.'), end card ('$2.30 earned (preview) · 12 ropes right', '12 of 12 ... best: 12 in a row', the brass bell).",
+    "Code read for what the shots cannot show: world.js gorge walls and gorgeStep, arches, board stacking; game.js ropePic, howTo, pressure, twin, end card; help.js STEPS and TEACH; bank.js all items via my checker."
+  ]
+}

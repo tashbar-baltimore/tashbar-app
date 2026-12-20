@@ -15,9 +15,15 @@
     return '<span class="rv-x">' + x.split(/ ([+\u2212×÷]) /).map(function (p, i) { return i % 2 ? ' ' + p + ' ' : /[\/.]/.test(p) ? num(p) : p; }).join('') + '</span>'; }); }
   var STEPS = {
     W1: ['Find 0 and 1 on the rope.', 'Count the parts from 0 to 1. That is the bottom.', 'Multiply the top and the bottom by the same number.', 'Two names, one place: 1/2 = 2/4 = 3/6.', 'Never add the same number to top and bottom.'],
-    W2: ['Each whole is a jump from one big board to the next.', '2 1/4 is 2 whole jumps, then 1 more fourth.', 'Every 4 fourths make 1 whole: 9/4 = 2 1/4.', 'A whole is never 1 piece: 2 wholes are 8 fourths.'],
+    W2: ['Each whole is a jump from one big board to the next.', 'Example: 2 1/4 is 2 whole jumps, then 1 more fourth.', 'Example: 4 fourths make 1 whole, so 9/4 = 2 1/4.', 'A whole is never 1 piece: 2 wholes are 8 fourths.'],
     W3: ['Tenths are the big steps from 0 to 1.', '0.7 is 7 tenths. 0.07 is only 7 hundredths.', '0.45 is 4 tenths and 5 more hundredths.', 'To compare, look at the tenths first. More digits is not bigger.'],
-    W4: ['The bottom says the size of the parts.', 'Add or take away the tops only.', 'The bottom stays the same: 2/5 + 1/5 = 3/5.', 'More than the bottom? That is 1 whole and some more.']
+    W5: ['Find a bottom both fractions can have.', 'Rename each fraction to that bottom.', 'Then add or take away the tops.', 'Example: 1/2 + 1/3 = 3/6 + 2/6 = 5/6.', 'Never add the bottoms.'],
+    W6: ['Tops times tops.', 'Bottoms times bottoms.', 'A whole number is over 1: 3 is 3/1.', 'Times a part makes it smaller: 1/2 of 8 is 4.'],
+    W7: ['Flip the number you divide by.', 'Then multiply.', 'Example: 1/2 ÷ 3 = 1/2 × 1/3 = 1/6.', 'Example: 4 ÷ 1/3 = 4 × 3 = 12.'],
+    W8: ['Line up the points.', 'Write a 0 at the end if you need: 2.5 = 2.50.', 'Add or take away like whole numbers. Carry or trade 1.', 'Example: 2.50 + 1.25 = 3.75.', 'A whole number has its point at the end: 5 = 5.0.'],
+    W9: ['Times 10: move the point 1 place right.', 'Multiply as if there were no points.', 'Count the places after the point in both numbers.', 'Put that many places in the answer.', 'Example: 1.5 × 0.3: 15 × 3 = 45. 2 places: 0.45.'],
+    W10: ['Tenths times tenths are hundredths.', 'Example: 0.3 × 0.2 = 0.06.', 'To divide by a decimal, move both points the same.', 'Example: 1.2 ÷ 0.3 = 12 ÷ 3 = 4.', 'Divide by less than 1: the answer gets bigger.'],
+    W4: ['The bottom says the size of the parts.', 'Add or take away the tops only.', 'Example: the bottom stays the same: 2/5 + 1/5 = 3/5.', 'More than the bottom? That is 1 whole and some more.']
   };
   /* review 2 (ingredient 11): the same mistake twice: the teaching for THAT mistake, in the lesson's own words, then this rope worked out */
   var TEACH = {
@@ -44,6 +50,36 @@
     'W4:count': ['Add or take away the tops again, slowly.'],
     'W4:regroup': ['When the top is as big as the bottom, that is 1 whole.', 'Add 1 to the wholes. Keep what is left.'],
     'W4:wholes': ['Take away the parts only. Keep the wholes.', 'Not enough pieces? Change it to a fraction first.'],
+    'W8:edge': ['Line up the points, not the ends.', 'Write 2.5 as 2.50. Then add: 2.50 + 1.25 = 3.75.'],
+    'W8:zero': ['A 0 at the end changes nothing: 2.5 = 2.50.', 'A 0 after the point does: 2.05 is less.'],
+    'W8:carry': ['10 tenths make 1 whole.', 'Carry the 1 into the wholes.'],
+    'W8:flip': ['Not enough tenths? Trade 1 whole for 10 tenths.', 'Then take away.'],
+    'W8:whole': ['5 is 5.0. Take the tenths from the 0.', 'Trade 1 whole for 10 tenths first.'],
+    'W9:way': ['Times 10 makes it bigger.', 'The point moves right.'],
+    'W9:places': ['Times 10: 1 place. Times 100: 2 places.'],
+    'W9:zero': ['A 0 at the end changes nothing.', 'Move the point instead.'],
+    'W9:point': ['Multiply as if there were no points.', 'Then count the places after the point.', 'Put that many places in the answer.'],
+    'W9:count': ['Count the places in both numbers.', '1.5 × 0.3: 1 + 1 = 2 places. 0.45.'],
+    'W9:part': ['Times the whole number AND the part after the point.'],
+    'W10:count': ['Tenths times tenths are hundredths.', '0.3 × 0.2: 3 × 2 = 6. 2 places: 0.06.'],
+    'W10:add': ['Times is not plus.', 'Multiply as if there were no points.'],
+    'W10:point': ['Move both points the same.', '1.2 ÷ 0.3 = 12 ÷ 3 = 4.'],
+    'W10:times': ['Divide means how many fit.', '6 ÷ 0.5: twelve 0.5s fit in 6.'],
+    'W5:bottoms': ['Never add the bottoms.', 'Find a bottom both can have. Rename both. Add the tops.'],
+    'W5:one': ['Rename BOTH fractions to the same bottom.', 'Then add or take away the tops.'],
+    'W5:tops': ['First make the bottoms the same.', 'Then add the new tops.'],
+    'W5:count': ['Rename both. Then add the new tops again, slowly.'],
+    'W5:whole': ['Keep the wholes. Add the parts.'],
+    'W6:add': ['Times is not plus.', 'Tops times tops. Bottoms times bottoms.'],
+    'W6:bottoms': ['Bottoms times bottoms too.'],
+    'W6:bottom': ['A whole number is over 1.', 'The bottom times 1 stays the same.'],
+    'W6:count': ['Tops times tops, slowly.'],
+    'W6:bigger': ['Times a part makes it smaller.', '1/2 of 8 is 4: half as much.'],
+    'W6:same': ['Times a part makes it smaller, not the same.'],
+    'W7:times': ['Divide means flip the number you divide by.', 'Then multiply.'],
+    'W7:flipfrac': ['Flip only the number you divide by.', 'Keep the first number as it is.'],
+    'W7:add': ['Flip, then multiply. Do not add.'],
+    'W7:count': ['Flip, then multiply again, slowly.'],
     'W4:flip': ['Not enough pieces? Change it to a fraction first.', '2 1/4 = 9/4.', 'Then take away: 9/4 − 3/4 = 6/4 = 1 2/4.'],
     'W3:swap': ['After the point: tenths, then hundredths, then thousandths.', 'Read each digit in its own place.']
   };
