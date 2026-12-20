@@ -158,7 +158,7 @@ function pegsPage(){
   const R=pegRound(); Stage.off();
   if(R.pool.length<3){ return notYet(`Which picture? opens once ${hisName()} has learned 3 letters in his lessons.`); }
   let n=0, clean=0; const again=new Set(); Stage.on(); Stage.setCount(0);
-  const one=()=>{ const it=R.qs[n], P=pegFor(it), nek=it.step==='nek', tw=(nek?ntwinsOf(it.neks[0]):twinsOf(it.parts[0]||it.show)).map(t=>t.o);
+  const one=()=>{ handOff(); const it=R.qs[n], P=pegFor(it), nek=it.step==='nek', tw=(nek?ntwinsOf(it.neks[0]):twinsOf(it.parts[0]||it.show)).map(t=>t.o);
     const others=(nek?R.Nk:R.L).filter(x=>pegFor(x).name!==P.name), near=others.filter(x=>tw.includes(nek?x.neks[0]:(x.parts[0]||x.show)));
     const pick=near.concat(others.filter(x=>!near.includes(x)).sort(()=>Math.random()-.5)).slice(0,2);
     const ch=[it].concat(pick).sort(()=>Math.random()-.5); let slip=false;
@@ -167,14 +167,14 @@ function pegsPage(){
      <div class="pchoices">${ch.map((x,k)=>`<button class="pchoice" data-k="${k}"><span class="pegpic">${pegFor(x).svg}</span></button>`).join('')}</div>
      <p class="bhint">Tap its picture.</p></div>
      <div class="row"><button data-go="home">Stop</button></div></section>`;
-    app.querySelectorAll('.pchoice').forEach(b=>b.onclick=()=>{ const x=ch[+b.dataset.k]; if(app.querySelector('.pchoices.resting')) return;
+    app.querySelectorAll('.pchoice').forEach(b=>b.onclick=()=>{ handOff(); const x=ch[+b.dataset.k]; if(app.querySelector('.pchoices.resting')) return;
       if(x===it){ if(!slip) clean++; b.classList.add('right'); Stage.right(app.querySelector('.kid .big'), !slip); Game.Sound.play('sfx-coin-1'); Stage.setCount(clean);
         app.querySelector('.bhint').textContent=P.line; app.querySelectorAll('.pchoice').forEach(c=>c.disabled=true); n++; setTimeout(()=>n<R.qs.length?one():end(), 1600); }
       else { if(!slip && !again.has(it)){ again.add(it); R.qs.push(it); app.querySelector('.hud .top span:last-child').textContent=`${n+1} of ${R.qs.length}`; }   // a miss costs a step: this one comes back at the end (HoS 2026-12-18)
         slip=true; b.disabled=true; b.classList.add('wrongpick'); Game.Sound.play('sfx-pop-1', .35); app.querySelector('.bhint').textContent=`That one is ${pegFor(x).name}. Look again.`;
         const box=app.querySelector('.pchoices'); box.classList.add('resting'); setTimeout(()=>box.classList.remove('resting'), 700); } });
     // his first 3 games: the hand shows the letter, then sweeps the pictures (it does not pick one for him)
-    if(n===0) Stage.demo([[app.querySelector('.kid .big'), 'Look at this one.'], ...[...app.querySelectorAll('.pchoice')].map((b,k)=>[b, k ? '' : 'Which picture goes with it?'])], ()=>{}, ()=>!!app.querySelector('.pegq'), (K.S.pegrevs||[]).length>=3); };
+    if(n===0) Stage.demo([[app.querySelector('.kid .big'), 'Look at this one.'], ...[...app.querySelectorAll('.pchoice')].map((b,k)=>[b, k ? '' : 'Which picture goes with it?'])], ()=>{}, (sec=>()=>sec.isConnected)(app.querySelector('.pegq')), (K.S.pegrevs||[]).length>=3); };   // the hand lives only in this round's screen (GATE 4)
   const end=()=>{ const day=today(), best=Math.max(0,...(K.S.pegrevs||[]).map(b=>b.clean)), nb=clean>best;
     K.S.pegrevs=(K.S.pegrevs||[]).concat([{day,clean,of:R.qs.length}]).slice(-40); save();
     const stars=clean===R.qs.length?3:clean>=R.qs.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
