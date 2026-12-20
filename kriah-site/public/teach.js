@@ -50,14 +50,14 @@ const SOUND = {'א':['avatiach','Avatiach, a watermelon'], 'בּ':['balonim','Ba
 // the Siddur Palace and the Chumash Hall (HoS 2026-12-20: "the basic davening that a young boy davens. Very simple, very clear ... and Chumash
 // should teach Bereshis ... First parak"): the first word of each tefillah and pasuk he has read, on a shield; tap: what it is
 const WORDS = {
-  siddur: [[57, 'מוֹדֶה', 'Modeh Ani! The first words a boy says when he wakes up.'],
-           [58, 'מֶלֶךְ', 'Melech chai v\'kayam: the King who lives forever!'],
-           [59, 'מַה טֹּבוּ', 'Mah Tovu! We say it walking into shul.'],
-           [60, 'תּוֹרָה', 'Torah Tziva! The first pasuk a little boy learns.']],
-  chumash: [[62, 'בְּרֵאשִׁית', 'Bereishis! The very first word of the Torah.'],
-            [63, 'אוֹר', 'Ohr means light. On day one, Hashem made light!'],
-            [64, 'רָקִיעַ', 'Rakia means the sky. That was day two!'],
-            [65, 'יַבָּשָׁה', 'Yabasha means dry land. That was day three!']]};
+  siddur: [['ph:0', 'מוֹדֶה', 'Modeh Ani! The first words a boy says when he wakes up.'],
+           ['ph:1', 'מֶלֶךְ', 'Melech chai v\'kayam: the King who lives forever!'],
+           ['ph:2', 'מַה טֹּבוּ', 'Mah Tovu! We say it walking into shul.'],
+           ['ph:3', 'תּוֹרָה', 'Torah Tziva! The first pasuk a little boy learns.']],
+  chumash: [['ch:0', 'בְּרֵאשִׁית', 'Bereishis! The very first word of the Torah.'],
+            ['ch:1', 'אוֹר', 'Ohr means light. On day one, Hashem made light!'],
+            ['ch:2', 'רָקִיעַ', 'Rakia means the sky. That was day two!'],
+            ['ch:3', 'יַבָּשָׁה', 'Yabasha means dry land. That was day three!']]};
 const SIZE = 6.4;   // a shield's width, % of the picture's width
 const PREF = ['בּ','מ','ל','ד','נ','ר','ש','ג'];   // a nekudah land shows it under a letter he knows well
 
@@ -89,7 +89,7 @@ function obj(k, u){   // u: an id prefix (gradients are document-wide)
 const hebL = t => /[\u05D0-\u05EA]/.test(t);
 function pieces(u, i, land){
   const Co = C(); if(!Co || u == null) return [];
-  if(WORDS[land]) return WORDS[land].filter(w => w[0] <= i).slice(-4).reverse().map(w => ({word: w[1], line: w[2]}));
+  if(WORDS[land]) return WORDS[land].filter(w => { const k = Co.SEQ.findIndex(x => x.id === w[0]); return k >= 0 && k <= i; }).slice(-4).reverse().map(w => ({word: w[1], line: w[2]}));
   const K = Co.knownAfter(i), mine = Co.SEQ.filter(s => s.u === u).flatMap(s => s.n || []).filter(t => K.has(t));
   const letters = mine.filter(hebL), neks = mine.filter(t => OBJ.includes(t));
   const known = PREF.filter(l => K.has(l)), base = k => (known.length ? known[k % known.length] : 'בּ');   // a different letter he knows under each piece
