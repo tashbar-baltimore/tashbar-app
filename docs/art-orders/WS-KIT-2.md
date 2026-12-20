@@ -1,5 +1,7 @@
 # Picture order WS-KIT-2: Word Study opening scenes, Level 2 Units 16-30 (to the HoS's image account; status: WRITTEN 2026-12-17, NOT SENT YET)
 
+**SENT 2026-12-20 ~03:30 UTC** by the HoS's session (from rabbikhaver@ to the image account, subject "Picture order WS-KIT-2: ...", reference pictures attached). Pictures will arrive in the Tashbar Art Inbox; bring them in as the checklist below says.
+
 For 2.0 Word Study Level 2 (`v2/app/g2-words/ws16`-`ws30`, maker `ws-unit.js`). Units 1-15 have their own opening scene from WS-KIT-1; Units 16-30 use the kit's plain backgrounds (`ws-bg-*`) until these arrive. Each scene matches the unit's opening and its "Fix the note" story (the stories are written to these scenes). Ordered by seat 1L (session_019CjfB6DGCuJjAeUUC4VjGr).
 
 **Not sent yet:** this session's mailbox has no thread with the HoS's image account and its address is not in this public repository. The next session that has the address (the ART line of its pasted prompt) sends this list as a reply in the WS-KIT-1 thread and changes the status line above to SENT.
