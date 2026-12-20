@@ -220,7 +220,7 @@
       hop:    { pic: '/pics/ws1-scene-hop.webp', piece: '/pics/ws1-piece-hop.webp', alt: 'Shmuli, his brother and Abba by Hop the bunny\'s hutch, three empty garden boxes in front', at: { x: 72, y: 16, w: 30 }, places: [[17, 83, 30, 22], [50, 83, 30, 22], [82, 83, 30, 22]], path: [[30, 62], [58, 62], 0] },
       pita:   { pic: '/pics/ws1-scene-pita.webp', piece: '/pics/ws1-piece-pita.webp', alt: 'Abba takes pitas out of the oven; two boys watch; three empty trays on the counter', at: { x: 86, y: 52, w: 22 }, places: [[18, 82, 30, 18], [50, 82, 30, 18], [82, 82, 30, 18]], path: [[4, 64], [40, 64], 0] },
       ship:   { pic: '/pics/ws1-scene-ship.webp', piece: '/pics/ws1-piece-ship.webp', alt: 'Two boys on a dock with three toy sailboats and a blank flag', at: { x: 53, y: 27, w: 24 }, places: [[28, 72, 22, 20], [50, 76, 22, 20], [73, 72, 22, 20]], path: [[6, 94], [94, 94], 0] },
-      reads:  { pic: '/pics/ws1-scene-reads.webp', piece: '/pics/ws1-piece-reads.webp', alt: 'Abba reads to two boys in a big armchair; an empty chalkboard and empty shelves', at: { x: 42, y: 22, w: 40 }, places: [[82, 14, 30, 16], [82, 35, 30, 16], [82, 55, 30, 16]], path: [[70, 76], [96, 76], 0] },
+      reads:  { pic: '/pics/ws1-scene-reads.webp', piece: '/pics/ws1-piece-reads.webp', alt: 'Abba reads to two boys in a big armchair; an empty chalkboard and empty shelves', at: { x: 42, y: 22, w: 40 }, places: [[82, 4, 34, 12, 1], [82, 31, 34, 12, 1], [82, 58, 34, 12, 1]], path: [[70, 76], [96, 76], 0] },
       snack:  { pic: '/pics/ws1-scene-snack.webp', piece: '/pics/ws1-piece-snack.webp', alt: 'Abba brings a snack plate to two boys at the table; three empty plates; a blank note on the fridge', at: { x: 87, y: 18, w: 22 }, places: [[21, 82, 26, 16], [50, 82, 26, 16], [79, 82, 26, 16]], path: [[60, 33], [70, 33], 0] },
       tooth:  { pic: '/pics/ws1-scene-tooth.webp', piece: '/pics/ws1-piece-tooth.webp', alt: 'Shmuli brushes his teeth by a big mirror; three cups on a shelf', at: { x: 66, y: 27, w: 40 }, places: [[53, 58, 16, 16], [67, 58, 16, 16], [80, 58, 16, 16]], path: [[40, 90], [96, 90], 0] },
       ding:   { pic: '/pics/ws1-scene-ding.webp', piece: '/pics/ws1-piece-ding.webp', alt: 'Abba and two boys on a street of three houses with blank door plates and a blank sign', at: { x: 73, y: 70, w: 36 }, places: [[25, 35, 18, 28], [57, 35, 18, 28], [89, 35, 18, 28]], path: [[10, 11], [96, 11], 0] },
@@ -232,7 +232,7 @@
     var SCN = null, W = WORLDS[C.scene];
     if (C.scene && !W) throw new Error('L1U ' + C.id + ': no world ' + C.scene);
     if (W) SCN = { pic: W.pic, alt: W.alt, at: W.at,
-      places: W.places.map(function (q) { return { x: q[0], y: q[1], w: q[2], h: q[3] }; }),
+      places: W.places.map(function (q) { return { x: q[0], y: q[1], w: q[2], h: q[3], top: !!q[4] }; }),
       grows: { pieces: [W.piece], size: 6, n: 10, path: W.path } };
     var onScene = function (it) { if (!SCN || !it) return it;
       if (it.kind === 'spell') { it.at = SCN.at; it.act = true; }
