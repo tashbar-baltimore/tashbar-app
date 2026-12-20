@@ -63,7 +63,10 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Also done: Part B step 2 (`n:chirik` as a set, `set:b2:2`, `set:b2:words`). `listen:` = the Part's end check (LADDER).
 - Also done: Part B step 3 (`n:tzeirei+segol`, `set:b3:2`, `set:b3:words`). Checkup cap 85 -> 90 (one card a set; a skip rule was tried
   and reverted: it misplaced a boy weak in the skipped set).
-- Next (exact): Part B step 4-6 in land 5 (`n:cholam` as a set + `set:b4:2`; `n:kubutz+shuruk` + `set:b6:2`; `cmp:וֹ+וּ`; `set:b6:words`), then
+- Also done: Part B steps 4-6 (land 5, see LADDER). system.js repairDone: a failed repair whose slips all share an older letter or
+  nekudah repairs that one next (וֹ slips were blamed on Vov-Cholam twice before Cholam). sim: a beat's repair counts as its
+  nekudah coming back (as its o.fixed already did).
+- Next (exact): Part B steps 7-8 in land 6 (`n:sheva` + `set:b7:2`; `n:chataf` moves to land 6), then
   (`listen:A` at the Golden Gate); Chirik / Tzeirei-Segol / Cholam / Kubutz-Shuruk sets; then C, D (move `n:closed` to land 7), E, F, H.
 - Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
 - Open: `n:closed` sits in land 3 until Part D. Library Kometz books open at `n:quiet`. rules.test needs @firebase/rules-unit-testing (not here).

@@ -132,10 +132,12 @@ const SEQ = [
   {u:4, key:'set:b3:words', n:[], words:true, t:'Words with Tzeirei and Segol', hook:'Real words! The helper Yud after Tzeirei too!'},
   {u:4, check:true, t:'The Tower Garden gate', hook:'Show me eh and ay!'},
   // 5 The Tower Top: Cholam, and the Oo sounds
-  L(5, 'cholam',   'Cholam: a dot up high. o!'),
-  L(5, 'cholamvav','A Vov with a dot on top: o!'),
-  L(5, 'kubutz',   'Kubutz slides down. oo!'),
-  L(5, 'shuruk',   'A dot in the Vov: oo!'),
+  Object.assign(L(5, 'cholam', 'Cholam: a dot up high. o!'), {set:{v:['cholam'], c:['א','בּ','ג','ד','ה','ז','ח','ט']}}),   // Part B step 4 (no Vov: וֹ is the Vov-vowel, next lesson)
+  SET(5, 'set:b4:2', ['cholam'], ['י','כּ','ל','מ','נ','ס','ע','פּ','צ','ק','ר','שׁ','תּ','ב','כ','פ','ת','שׂ'], 'Cholam: Yud to Tuf'),
+  L(5, 'cholamvav','A Vov with a dot on top: o!'),   // step 5
+  Object.assign(L(5, ['kubutz','shuruk'], 'Kubutz and Shuruk both say oo!', 'Meet Kubutz and Shuruk'), {set:{v:['kubutz','shuruk'], c:['א','בּ','ג','ד','ה','ז','ח','ט']}}),   // step 6 (no Vov: a Vov with Shuruk is not a beat he reads)
+  SET(5, 'set:b6:2', ['kubutz','shuruk'], ['י','כּ','ל','מ','נ','ס','ע','צ','ק','ר','שׁ','תּ','ב','כ','פ','ת','שׂ'], 'Kubutz and Shuruk: Yud to Tuf'),   // no Pei with a dot: "poo" alone is never a card
+  {u:5, key:'set:b6:words', n:[], words:true, t:'Words with every nekudah', hook:'Real words with every nekudah!'},
   {u:5, check:true, t:'The Tower top', hook:'Read from the tower top!'},
   // 6 The Bridge of Beats: Sheva
   L(6, 'sheva',  'Sheva: a tiny, quick sound.'),

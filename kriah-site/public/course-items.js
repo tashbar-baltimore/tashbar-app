@@ -1548,41 +1548,80 @@ const ITEMS = {
  },
  "n:cholam": {
   ido: [
-    {"show":"מֹ","say":"mo","parts":["מ","ֹ"],"partsSay":["m","o"],"kind":"beat"},
-    {"show":"שֹׁ","say":"sho","parts":["שׁ","ֹ"],"partsSay":["sh","o"],"kind":"beat"},
-    {"show":"מֹשֶׁה","say":"Mo-sheh","parts":["Mo","sheh"],"mean":"Moshe","real":true,"kind":"real"}
+    {"show":"אֹ","say":"o","parts":["א","ֹ"],"partsSay":["(quiet)","o"],"kind":"beat"},
+    {"show":"אֹהֶל","say":"o-hel","kind":"real","mean":"a tent","parts":["o","hel"],"real":true},
+    {"show":"בֹּקֶר","say":"bo-ker","kind":"real","mean":"morning","parts":["bo","ker"],"real":true}
   ],
   wedo: [
-    {"show":"אֹ","say":"o","kind":"beat"},
     {"show":"בֹּ","say":"bo","kind":"beat"},
-    {"show":"לֹא","say":"lo","kind":"real","mean":"no"}
+    {"show":"גֹּ","say":"go","kind":"beat"},
+    {"show":"אֹזֶן","say":"o-zen","kind":"real","mean":"an ear"}
   ],
   youdo: [
-    {"show":"צֹאן","say":"tzon","kind":"real","mean":"sheep"},
-    {"show":"רֹאשׁ","say":"rosh","kind":"real","mean":"a head"},
-    {"show":"אֹהֶל","say":"o-hel","kind":"real","mean":"a tent"},
-    {"show":"יִסֹט","say":"yee-sot","kind":"made"},
-    {"show":"זֵשֹׁם","say":"zay-shom","kind":"made"},
-    {"show":"חֶדֹג","say":"che-dog","kind":"made"},
-    {"show":"בֹּ   בִּ","say":"bo","kind":"pick","ask":"Which one says \"bo\"?","answer":"בֹּ"},
-    {"show":"מַ  אֹ  טֶ","say":"mah o teh","kind":"row"}
+    {"show":"דֹּ  הֹ  זֹ","say":"do ho zo","kind":"row"},
+    {"show":"חֹ  טֹ  אֹ","say":"cho to o","kind":"row"},
+    {"show":"אֹ   אָ","say":"o","kind":"pick","ask":"Which one says \"o\"?","answer":"אֹ"},
+    {"show":"חֹדֶשׁ","say":"cho-desh","kind":"real","mean":"a month"},
+    {"show":"אֹכֶל","say":"o-chel","kind":"real","mean":"food"},
+    {"show":"דֹּזָ","say":"do-zaw","kind":"made"},
+    {"show":"חֹגָ","say":"cho-gaw","kind":"made"},
+    {"show":"גֹּדֶל","say":"go-del","kind":"real","mean":"how big it is"}
   ],
   check: [
-    {"show":"אֹזֶן","say":"o-zen","kind":"real","mean":"an ear"},
-    {"show":"אֹכֶל","say":"o-chel","kind":"real","mean":"food"},
-    {"show":"בֹּקֶר","say":"bo-ker","kind":"real","mean":"morning"},
-    {"show":"מֹפִץ","say":"mo-fitz","kind":"made"},
-    {"show":"מִ   מֹ","say":"mo","kind":"pick","ask":"Which one says \"mo\"?","answer":"מֹ"},
-    {"show":"חֹדֶשׁ","say":"cho-desh","kind":"real","mean":"a month"}
+    {"show":"זֹ","say":"zo","kind":"beat"},
+    {"show":"טֹ","say":"to","kind":"beat"},
+    {"show":"חֹמֶשׁ","say":"cho-mesh","kind":"real","mean":"a Chumash"},
+    {"show":"בֹּ   בִּ","say":"bo","kind":"pick","ask":"Which one says \"bo\"?","answer":"בֹּ"},
+    {"show":"הֹדָ","say":"ho-daw","kind":"made"},
+    {"show":"אֹטֶ","say":"o-teh","kind":"made"}
   ],
   check2: [
-    {"show":"כֹּהֵן","say":"ko-hayn","kind":"real","mean":"a kohen"},
-    {"show":"מֹשֶׁה","say":"Mo-sheh","kind":"real","mean":"Moshe"},
-    {"show":"פֶּתֹן","say":"pe-son","kind":"made"},
-    {"show":"קֹשֶׂס","say":"ko-ses","kind":"made"},
-    {"show":"קֹדֶשׁ","say":"ko-desh","kind":"real","mean":"holy"},
-    {"show":"נֶשֹׁג","say":"ne-shog","kind":"made"}
+    {"show":"גֹּ  חֹ  הֹ","say":"go cho ho","kind":"row"},
+    {"show":"בֹּקֶר","say":"bo-ker","kind":"real","mean":"morning"},
+    {"show":"אֹזֶן","say":"o-zen","kind":"real","mean":"an ear"},
+    {"show":"זֹגָ","say":"zo-gaw","kind":"made"},
+    {"show":"טֹגֶ","say":"to-geh","kind":"made"},
+    {"show":"דֹּ   דֵּ","say":"do","kind":"pick","ask":"Which one says \"do\"?","answer":"דֹּ"}
+  ]
+ },
+ "set:b4:2": {
+  ido: [
+    {"show":"יֹ","say":"yo","parts":["י","ֹ"],"partsSay":["y","o"],"kind":"beat"},
+    {"show":"מֹשֶׁה","say":"mo-sheh","kind":"real","mean":"Moshe","parts":["mo","sheh"],"real":true},
+    {"show":"לֹא","say":"lo","kind":"real","mean":"no","parts":["lo"],"real":true}
   ],
+  wedo: [
+    {"show":"כֹּ","say":"ko","kind":"beat"},
+    {"show":"לֹ","say":"lo","kind":"beat"},
+    {"show":"עֹמֶר","say":"o-mer","kind":"real","mean":"the Omer"}
+  ],
+  youdo: [
+    {"show":"יֹ  כֹּ  לֹ","say":"yo ko lo","kind":"row"},
+    {"show":"מֹ  נֹ  סֹ","say":"mo no so","kind":"row"},
+    {"show":"עֹ  פֹּ  צֹ","say":"o po tzo","kind":"row"},
+    {"show":"קֹ  רֹ  שֹׁ","say":"ko ro sho","kind":"row"},
+    {"show":"תֹּ  שֹׂ  מֹ","say":"to so mo","kind":"row"},
+    {"show":"שֹׁ   שֹׂ","say":"so","kind":"pick","ask":"Which one says \"so\"?","answer":"שֹׂ"},
+    {"show":"קֹדֶשׁ","say":"ko-desh","kind":"real","mean":"holy"},
+    {"show":"כֹּהֵן","say":"ko-hayn","kind":"real","mean":"a kohen"},
+    {"show":"אָבֹ","say":"aw-vo","kind":"made"}
+  ],
+  check: [
+    {"show":"לָכֹדָ","say":"law-cho-daw","kind":"made"},
+    {"show":"סָפֹרָ","say":"saw-fo-raw","kind":"made"},
+    {"show":"דָּתֹ","say":"daw-so","kind":"made"},
+    {"show":"שֹׁמֵר","say":"sho-mayr","kind":"real","mean":"a guard"},
+    {"show":"רֹ   רִ","say":"ro","kind":"pick","ask":"Which one says \"ro\"?","answer":"רֹ"},
+    {"show":"נֹסָ","say":"no-saw","kind":"made"}
+  ],
+  check2: [
+    {"show":"לֹא","say":"lo","kind":"real","mean":"no"},
+    {"show":"עֹמֶר","say":"o-mer","kind":"real","mean":"the Omer"},
+    {"show":"צֹלָ","say":"tzo-law","kind":"made"},
+    {"show":"יֹרֶ","say":"yo-reh","kind":"made"},
+    {"show":"קֹדָ","say":"ko-daw","kind":"made"},
+    {"show":"נֹ  עֹ  רֹ","say":"no o ro","kind":"row"}
+  ]
  },
  "n:cholamvav": {
   ido: [
@@ -1622,80 +1661,120 @@ const ITEMS = {
     {"show":"תּוֹרָה","say":"to-raw","kind":"real","mean":"Torah"}
   ],
  },
- "n:kubutz": {
+ "n:kubutz+shuruk": {
   ido: [
-    {"show":"מֻ","say":"moo","parts":["מ","ֻ"],"partsSay":["m","oo"],"kind":"beat"},
-    {"show":"שֻׁ","say":"shoo","parts":["שׁ","ֻ"],"partsSay":["sh","oo"],"kind":"beat"}
+    {"show":"אֻ","say":"oo","parts":["א","ֻ"],"partsSay":["(quiet)","oo"],"kind":"beat"},
+    {"show":"אוּ","say":"oo","parts":["א","וּ"],"partsSay":["(quiet)","oo"],"kind":"beat"},
+    {"show":"הוּא","say":"hoo","kind":"real","mean":"he","parts":["hoo"],"real":true}
   ],
   wedo: [
-    {"show":"אֻ","say":"oo","kind":"beat"},
     {"show":"בֻּ","say":"boo","kind":"beat"},
-    {"show":"וֶרֻם","say":"ve-room","kind":"made"}
+    {"show":"בּוּ","say":"boo","kind":"beat"},
+    {"show":"חוּט","say":"choot","kind":"real","mean":"a thread"}
   ],
   youdo: [
-    {"show":"פֹּשֻׁל","say":"po-shool","kind":"made"},
-    {"show":"וַזֻר","say":"va-zoor","kind":"made"},
-    {"show":"גֻּ","say":"goo","kind":"beat"},
-    {"show":"דֻּ","say":"doo","kind":"beat"},
-    {"show":"הֻ","say":"hoo","kind":"beat"},
-    {"show":"זֻ","say":"zoo","kind":"beat"},
+    {"show":"גֻּ  דּוּ  הֻ","say":"goo doo hoo","kind":"row"},
+    {"show":"זוּ  חֻ  טוּ","say":"zoo choo too","kind":"row"},
     {"show":"בֻּ   בֶּ","say":"boo","kind":"pick","ask":"Which one says \"boo\"?","answer":"בֻּ"},
-    {"show":"דֻּ  צֵ  סָ","say":"doo tzay saw","kind":"row"}
+    {"show":"גּוּף","say":"goof","kind":"real","mean":"a body"},
+    {"show":"אוּלָם","say":"oo-lawm","kind":"real","mean":"a hall"},
+    {"show":"דֻּזָ","say":"doo-zaw","kind":"made"},
+    {"show":"חוּגָ","say":"choo-gaw","kind":"made"},
+    {"show":"טֻבָ","say":"too-vaw","kind":"made"}
   ],
   check: [
-    {"show":"תִּגֻק","say":"tee-gook","kind":"made"},
-    {"show":"עֹקֻשׁ","say":"o-koosh","kind":"made"},
-    {"show":"הִמֻן","say":"hee-moon","kind":"made"},
-    {"show":"חֻ","say":"choo","kind":"beat"},
-    {"show":"מֶ   מֻ","say":"moo","kind":"pick","ask":"Which one says \"moo\"?","answer":"מֻ"},
-    {"show":"חָמֻד","say":"chaw-mood","kind":"made"}
+    {"show":"אוּ  גֻּ  הוּ","say":"oo goo hoo","kind":"row"},
+    {"show":"בּוּל","say":"bool","kind":"real","mean":"a stamp"},
+    {"show":"גּוּ   גּוֹ","say":"goo","kind":"pick","ask":"Which one says \"goo\"?","answer":"גּוּ"},
+    {"show":"הֻטָ","say":"hoo-taw","kind":"made"},
+    {"show":"זוּדָ","say":"zoo-daw","kind":"made"},
+    {"show":"דֻּ","say":"doo","kind":"beat"}
   ],
   check2: [
-    {"show":"עִהֻף","say":"ee-hoof","kind":"made"},
-    {"show":"לָתֻץ","say":"law-sootz","kind":"made"},
-    {"show":"תֹּמֻן","say":"to-moon","kind":"made"},
-    {"show":"גָּלֻט","say":"gaw-loot","kind":"made"},
-    {"show":"בָּתֻן","say":"baw-soon","kind":"made"},
-    {"show":"הִשֻׂז","say":"hee-sooz","kind":"made"}
-  ],
+    {"show":"טֻ  חוּ  זֻ","say":"too choo zoo","kind":"row"},
+    {"show":"הוּא","say":"hoo","kind":"real","mean":"he"},
+    {"show":"אֻגָ","say":"oo-gaw","kind":"made"},
+    {"show":"בּוּטָ","say":"boo-taw","kind":"made"},
+    {"show":"גֻּ","say":"goo","kind":"beat"},
+    {"show":"אוּ   אוֹ","say":"oo","kind":"pick","ask":"Which one says \"oo\"?","answer":"אוּ"}
+  ]
  },
- "n:shuruk": {
+ "set:b6:2": {
   ido: [
-    {"show":"מוּ","say":"moo","parts":["מ","וּ"],"partsSay":["m","oo"],"kind":"made"},
-    {"show":"שׁוּ","say":"shoo","parts":["שׁ","וּ"],"partsSay":["sh","oo"],"kind":"made"},
-    {"show":"פּוּרִים","say":"Poo-reem","parts":["Poo","reem"],"mean":"Purim","real":true,"kind":"real"}
+    {"show":"יֻ","say":"yoo","parts":["י","ֻ"],"partsSay":["y","oo"],"kind":"beat"},
+    {"show":"יוּ","say":"yoo","parts":["י","וּ"],"partsSay":["y","oo"],"kind":"beat"},
+    {"show":"סוּס","say":"soos","kind":"real","mean":"a horse","parts":["soos"],"real":true}
   ],
   wedo: [
-    {"show":"אוּ","say":"oo","kind":"beat"},
-    {"show":"בּוּ","say":"boo","kind":"beat"},
-    {"show":"הוּא","say":"hoo","kind":"real","mean":"he"}
+    {"show":"כֻּ","say":"koo","kind":"beat"},
+    {"show":"כּוּ","say":"koo","kind":"beat"},
+    {"show":"שׁוּק","say":"shook","kind":"real","mean":"a market"}
   ],
   youdo: [
-    {"show":"סוּס","say":"soos","kind":"real","mean":"a horse"},
+    {"show":"יֻ  כּוּ  לֻ  מוּ","say":"yoo koo loo moo","kind":"row"},
+    {"show":"נֻ  סוּ  עֻ  צוּ","say":"noo soo oo tzoo","kind":"row"},
+    {"show":"קֻ  רוּ  שֻׁ  תּוּ","say":"koo roo shoo too","kind":"row"},
+    {"show":"שֻׂ  יוּ  כֻּ  לוּ","say":"soo yoo koo loo","kind":"row"},
+    {"show":"מֻ  נוּ  סֻ  עוּ","say":"moo noo soo oo","kind":"row"},
+    {"show":"צֻ  קוּ  רֻ  שׁוּ","say":"tzoo koo roo shoo","kind":"row"},
+    {"show":"סוּ   סוֹ","say":"soo","kind":"pick","ask":"Which one says \"soo\"?","answer":"סוּ"},
     {"show":"צוּר","say":"tzoor","kind":"real","mean":"a rock"},
-    {"show":"רוּת","say":"Roos","kind":"real","mean":"Rus"},
-    {"show":"פֵּבוּ","say":"pay-voo","kind":"made"},
-    {"show":"יֶחוּ","say":"ye-choo","kind":"made"},
-    {"show":"טָרוּ","say":"taw-roo","kind":"made"},
-    {"show":"זֶ  לִ  נוּ","say":"zeh lee noo","kind":"row"},
-    {"show":"סֹ  זַ  גּוּ","say":"so zah goo","kind":"row"}
+    {"show":"קוּם","say":"koom","kind":"real","mean":"get up"}
   ],
   check: [
-    {"show":"שׁוּם","say":"shoom","kind":"real","mean":"garlic"},
-    {"show":"שׁוּק","say":"shook","kind":"real","mean":"a market"},
-    {"show":"תּוּת","say":"toos","kind":"real","mean":"a strawberry"},
-    {"show":"אוּט","say":"oot","kind":"made"},
-    {"show":"אוּלָם","say":"oo-lawm","kind":"real","mean":"a hall"},
-    {"show":"פּוּרִים","say":"Poo-reem","kind":"real","mean":"Purim"}
+    {"show":"תֻּ  שׂוּ  רֻ","say":"too soo roo","kind":"row"},
+    {"show":"לָבֻכוּ","say":"law-voo-choo","kind":"made"},
+    {"show":"סָפֻתוּ","say":"saw-foo-soo","kind":"made"},
+    {"show":"רָכֻבוּ","say":"raw-choo-voo","kind":"made"},
+    {"show":"מָתֻפוּ","say":"maw-soo-foo","kind":"made"},
+    {"show":"סוּס","say":"soos","kind":"real","mean":"a horse"}
   ],
   check2: [
-    {"show":"אוּת","say":"oos","kind":"made"},
-    {"show":"קַפוּ","say":"ka-foo","kind":"made"},
-    {"show":"מִיוּ","say":"mee-yoo","kind":"made"},
-    {"show":"מֵזוּ","say":"may-zoo","kind":"made"},
-    {"show":"מֶבוּ","say":"me-voo","kind":"made"},
-    {"show":"דִּתוּ","say":"dee-soo","kind":"made"}
+    {"show":"תּוּת","say":"toos","kind":"real","mean":"a strawberry"},
+    {"show":"עוּגָה","say":"oo-gaw","kind":"real","mean":"a cake"},
+    {"show":"שׁוּרָה","say":"shoo-raw","kind":"real","mean":"a row"},
+    {"show":"כּוּס","say":"koos","kind":"real","mean":"a cup"},
+    {"show":"רוּת","say":"roos","kind":"real","mean":"Rus"},
+    {"show":"נֻלָ","say":"noo-law","kind":"made"}
+  ]
+ },
+ "set:b6:words": {
+  ido: [
+    {"show":"תּוֹרָה","say":"to-raw","kind":"real","mean":"the Torah","parts":["to","raw"],"real":true},
+    {"show":"שָׁלוֹם","say":"shaw-lom","kind":"real","mean":"peace","parts":["shaw","lom"],"real":true},
+    {"show":"פּוּרִים","say":"poo-reem","kind":"real","mean":"Purim","parts":["poo","reem"],"real":true}
   ],
+  wedo: [
+    {"show":"יוֹם","say":"yom","kind":"real","mean":"a day"},
+    {"show":"טוֹב","say":"tov","kind":"real","mean":"good"},
+    {"show":"אוֹר","say":"or","kind":"real","mean":"light"}
+  ],
+  youdo: [
+    {"show":"עוֹלָם","say":"o-lawm","kind":"real","mean":"the world"},
+    {"show":"שׁוֹפָר","say":"sho-fawr","kind":"real","mean":"a shofar"},
+    {"show":"גָּדוֹל","say":"gaw-dol","kind":"real","mean":"big"},
+    {"show":"קוֹל","say":"kol","kind":"real","mean":"a voice"},
+    {"show":"יוֹסֵף","say":"yo-sayf","kind":"real","mean":"Yosef"},
+    {"show":"סוֹף","say":"sof","kind":"real","mean":"the end"},
+    {"show":"דּוֹד","say":"dod","kind":"real","mean":"an uncle"},
+    {"show":"חוֹל","say":"chol","kind":"real","mean":"sand"}
+  ],
+  check: [
+    {"show":"סוּס","say":"soos","kind":"real","mean":"a horse"},
+    {"show":"עוּגָה","say":"oo-gaw","kind":"real","mean":"a cake"},
+    {"show":"כֹּהֵן","say":"ko-hayn","kind":"real","mean":"a kohen"},
+    {"show":"מֹשֶׁה","say":"mo-sheh","kind":"real","mean":"Moshe"},
+    {"show":"חֹמֶשׁ","say":"cho-mesh","kind":"real","mean":"a Chumash"},
+    {"show":"תּוּת","say":"toos","kind":"real","mean":"a strawberry"}
+  ],
+  check2: [
+    {"show":"שׁוּק","say":"shook","kind":"real","mean":"a market"},
+    {"show":"אוֹר","say":"or","kind":"real","mean":"light"},
+    {"show":"בֹּקֶר","say":"bo-ker","kind":"real","mean":"morning"},
+    {"show":"אֹהֶל","say":"o-hel","kind":"real","mean":"a tent"},
+    {"show":"הוּא","say":"hoo","kind":"real","mean":"he"},
+    {"show":"לֹא","say":"lo","kind":"real","mean":"no"}
+  ]
  },
  "check:tower3": {
   wedo: [
@@ -1749,7 +1828,7 @@ const ITEMS = {
     {"show":"זָ  בְּגֹץ  שֻׂ","say":"zaw b'gotz soo","kind":"row"},
     {"show":"בָּ  לְרֵשׂ  קְזֵשׂ","say":"baw l'rays k'zays","kind":"row"},
     {"show":"תֶּ  בְּשָׁג  שָׂ","say":"teh b'shawg saw","kind":"row"},
-    {"show":"זֹ  בְּשָׁג  סָ","say":"zo b'shawg saw","kind":"row"}
+    {"show":"צוּ  בְּשָׁג  סָ","say":"tzoo b'shawg saw","kind":"row"}
   ],
   check: [
     {"show":"בְּרָכָה","say":"b'raw-chaw","kind":"real","mean":"a bracha"},

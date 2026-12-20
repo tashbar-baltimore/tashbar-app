@@ -2111,54 +2111,108 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| מֹ | mo | Mem Cholam | beat |
-| שֹׁ | sho | Shin Cholam | beat |
-| מֹשֶׁה | Mo-sheh (Moshe) | Mem Cholam, Shin Segol, Hei | real word |
+| אֹ | o | Alef Cholam | beat |
+| אֹהֶל | o-hel (a tent) | Alef Cholam, Hei Segol, Lamed | real word |
+| בֹּקֶר | bo-ker (morning) | Beis Cholam, Kuf Segol, Reish | real word |
 
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| אֹ | o | Alef Cholam | beat |
 | בֹּ | bo | Beis Cholam | beat |
-| לֹא | lo (no) | Lamed Cholam, Alef | real word |
+| גֹּ | go | Gimmel with a dot Cholam | beat |
+| אֹזֶן | o-zen (an ear) | Alef Cholam, Zayin Segol, Nun sofis | real word |
 
 **You do**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| צֹאן | tzon (sheep) | Tzadik Cholam, Alef, Nun sofis | real word |
-| רֹאשׁ | rosh (a head) | Reish Cholam, Alef, Shin | real word |
-| אֹהֶל | o-hel (a tent) | Alef Cholam, Hei Segol, Lamed | real word |
-| יִסֹט | yee-sot | Yud Chirik, Samech Cholam, Tes | made-up |
-| זֵשֹׁם | zay-shom | Zayin Tzeirei, Shin Cholam, Mem sofis | made-up |
-| חֶדֹג | che-dog | Ches Segol, Daled Cholam, Gimmel | made-up |
-| בֹּ · בִּ | bo | answer: Beis Cholam (Which one says "bo"?) | point to |
-| מַ · אֹ · טֶ | mah o teh | Mem Pasach / Alef Cholam / Tes Segol | row |
+| דֹּ · הֹ · זֹ | do ho zo | Daled with a dot Cholam / Hei Cholam / Zayin Cholam | row |
+| חֹ · טֹ · אֹ | cho to o | Ches Cholam / Tes Cholam / Alef Cholam | row |
+| אֹ · אָ | o | answer: Alef Cholam (Which one says "o"?) | point to |
+| חֹדֶשׁ | cho-desh (a month) | Ches Cholam, Daled Segol, Shin | real word |
+| אֹכֶל | o-chel (food) | Alef Cholam, Chaf Segol, Lamed | real word |
+| דֹּזָ | do-zaw | Daled with a dot Cholam, Zayin Kometz | made-up |
+| חֹגָ | cho-gaw | Ches Cholam, Gimmel Kometz | made-up |
+| גֹּדֶל | go-del (how big it is) | Gimmel with a dot Cholam, Daled Segol, Lamed | real word |
 
 **Check**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| אֹזֶן | o-zen (an ear) | Alef Cholam, Zayin Segol, Nun sofis | real word |
-| אֹכֶל | o-chel (food) | Alef Cholam, Chaf Segol, Lamed | real word |
-| בֹּקֶר | bo-ker (morning) | Beis Cholam, Kuf Segol, Reish | real word |
-| מֹפִץ | mo-fitz | Mem Cholam, Fei Chirik, Tzadik sofis | made-up |
-| מִ · מֹ | mo | answer: Mem Cholam (Which one says "mo"?) | point to |
-| חֹדֶשׁ | cho-desh (a month) | Ches Cholam, Daled Segol, Shin | real word |
+| זֹ | zo | Zayin Cholam | beat |
+| טֹ | to | Tes Cholam | beat |
+| חֹמֶשׁ | cho-mesh (a Chumash) | Ches Cholam, Mem Segol, Shin | real word |
+| בֹּ · בִּ | bo | answer: Beis Cholam (Which one says "bo"?) | point to |
+| הֹדָ | ho-daw | Hei Cholam, Daled Kometz | made-up |
+| אֹטֶ | o-teh | Alef Cholam, Tes Segol | made-up |
 
 **Second check**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| כֹּהֵן | ko-hayn (a kohen) | Kaf Cholam, Hei Tzeirei, Nun sofis | real word |
-| מֹשֶׁה | Mo-sheh (Moshe) | Mem Cholam, Shin Segol, Hei | real word |
-| פֶּתֹן | pe-son | Pei Segol, Sov Cholam, Nun sofis | made-up |
-| קֹשֶׂס | ko-ses | Kuf Cholam, Sin Segol, Samech | made-up |
-| קֹדֶשׁ | ko-desh (holy) | Kuf Cholam, Daled Segol, Shin | real word |
-| נֶשֹׁג | ne-shog | Nun Segol, Shin Cholam, Gimmel | made-up |
+| גֹּ · חֹ · הֹ | go cho ho | Gimmel with a dot Cholam / Ches Cholam / Hei Cholam | row |
+| בֹּקֶר | bo-ker (morning) | Beis Cholam, Kuf Segol, Reish | real word |
+| אֹזֶן | o-zen (an ear) | Alef Cholam, Zayin Segol, Nun sofis | real word |
+| זֹגָ | zo-gaw | Zayin Cholam, Gimmel Kometz | made-up |
+| טֹגֶ | to-geh | Tes Cholam, Gimmel Segol | made-up |
+| דֹּ · דֵּ | do | answer: Daled with a dot Cholam (Which one says "do"?) | point to |
 
-## 41. Vov with a dot on top (`n:cholamvav`)
+## 41. Cholam: Yud to Tuf (`set:b4:2`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| יֹ | yo | Yud Cholam | beat |
+| מֹשֶׁה | mo-sheh (Moshe) | Mem Cholam, Shin Segol, Hei | real word |
+| לֹא | lo (no) | Lamed Cholam, Alef | real word |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| כֹּ | ko | Kaf Cholam | beat |
+| לֹ | lo | Lamed Cholam | beat |
+| עֹמֶר | o-mer (the Omer) | Ayin Cholam, Mem Segol, Reish | real word |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| יֹ · כֹּ · לֹ | yo ko lo | Yud Cholam / Kaf Cholam / Lamed Cholam | row |
+| מֹ · נֹ · סֹ | mo no so | Mem Cholam / Nun Cholam / Samech Cholam | row |
+| עֹ · פֹּ · צֹ | o po tzo | Ayin Cholam / Pei Cholam / Tzadik Cholam | row |
+| קֹ · רֹ · שֹׁ | ko ro sho | Kuf Cholam / Reish Cholam / Shin Cholam | row |
+| תֹּ · שֹׂ · מֹ | to so mo | Tov Cholam / Sin Cholam / Mem Cholam | row |
+| שֹׁ · שֹׂ | so | answer: Sin Cholam (Which one says "so"?) | point to |
+| קֹדֶשׁ | ko-desh (holy) | Kuf Cholam, Daled Segol, Shin | real word |
+| כֹּהֵן | ko-hayn (a kohen) | Kaf Cholam, Hei Tzeirei, Nun sofis | real word |
+| אָבֹ | aw-vo | Alef Kometz, Veis Cholam | made-up |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| לָכֹדָ | law-cho-daw | Lamed Kometz, Chaf Cholam, Daled Kometz | made-up |
+| סָפֹרָ | saw-fo-raw | Samech Kometz, Fei Cholam, Reish Kometz | made-up |
+| דָּתֹ | daw-so | Daled with a dot Kometz, Sov Cholam | made-up |
+| שֹׁמֵר | sho-mayr (a guard) | Shin Cholam, Mem Tzeirei, Reish | real word |
+| רֹ · רִ | ro | answer: Reish Cholam (Which one says "ro"?) | point to |
+| נֹסָ | no-saw | Nun Cholam, Samech Kometz | made-up |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| לֹא | lo (no) | Lamed Cholam, Alef | real word |
+| עֹמֶר | o-mer (the Omer) | Ayin Cholam, Mem Segol, Reish | real word |
+| צֹלָ | tzo-law | Tzadik Cholam, Lamed Kometz | made-up |
+| יֹרֶ | yo-reh | Yud Cholam, Reish Segol | made-up |
+| קֹדָ | ko-daw | Kuf Cholam, Daled Kometz | made-up |
+| נֹ · עֹ · רֹ | no o ro | Nun Cholam / Ayin Cholam / Reish Cholam | row |
+
+## 42. Vov with a dot on top (`n:cholamvav`)
 
 **I do (the guide shows)**
 
@@ -2211,112 +2265,167 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שָׁלוֹם | shaw-lom (peace, hello) | Shin Kometz, Lamed, Cholam (Vov with a dot on top), Mem sofis | real word |
 | תּוֹרָה | to-raw (Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei | real word |
 
-## 42. Meet Kubutz (`n:kubutz`)
+## 43. Meet Kubutz and Shuruk (`n:kubutz+shuruk`)
 
 **I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מֻ | moo | Mem Kubutz | beat |
-| שֻׁ | shoo | Shin Kubutz | beat |
-
-**We do**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
 | אֻ | oo | Alef Kubutz | beat |
-| בֻּ | boo | Beis Kubutz | beat |
-| וֶרֻם | ve-room | Vov Segol, Reish Kubutz, Mem sofis | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| פֹּשֻׁל | po-shool | Pei Cholam, Shin Kubutz, Lamed | made-up |
-| וַזֻר | va-zoor | Vov Pasach, Zayin Kubutz, Reish | made-up |
-| גֻּ | goo | Gimmel with a dot Kubutz | beat |
-| דֻּ | doo | Daled with a dot Kubutz | beat |
-| הֻ | hoo | Hei Kubutz | beat |
-| זֻ | zoo | Zayin Kubutz | beat |
-| בֻּ · בֶּ | boo | answer: Beis Kubutz (Which one says "boo"?) | point to |
-| דֻּ · צֵ · סָ | doo tzay saw | Daled with a dot Kubutz / Tzadik Tzeirei / Samech Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| תִּגֻק | tee-gook | Tov Chirik, Gimmel Kubutz, Kuf | made-up |
-| עֹקֻשׁ | o-koosh | Ayin Cholam, Kuf Kubutz, Shin | made-up |
-| הִמֻן | hee-moon | Hei Chirik, Mem Kubutz, Nun sofis | made-up |
-| חֻ | choo | Ches Kubutz | beat |
-| מֶ · מֻ | moo | answer: Mem Kubutz (Which one says "moo"?) | point to |
-| חָמֻד | chaw-mood | Ches Kometz, Mem Kubutz, Daled | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| עִהֻף | ee-hoof | Ayin Chirik, Hei Kubutz, Fei sofis | made-up |
-| לָתֻץ | law-sootz | Lamed Kometz, Sov Kubutz, Tzadik sofis | made-up |
-| תֹּמֻן | to-moon | Tov Cholam, Mem Kubutz, Nun sofis | made-up |
-| גָּלֻט | gaw-loot | Gimmel with a dot Kometz, Lamed Kubutz, Tes | made-up |
-| בָּתֻן | baw-soon | Beis Kometz, Sov Kubutz, Nun sofis | made-up |
-| הִשֻׂז | hee-sooz | Hei Chirik, Sin Kubutz, Zayin | made-up |
-
-## 43. Meet Shuruk (`n:shuruk`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מוּ | moo | Mem, Shuruk (Vov with a dot inside) | made-up |
-| שׁוּ | shoo | Shin, Shuruk (Vov with a dot inside) | made-up |
-| פּוּרִים | Poo-reem (Purim) | Pei, Shuruk (Vov with a dot inside), Reish Chirik, Yud, Mem sofis | real word |
+| אוּ | oo | Alef, Shuruk (Vov with a dot inside) | beat |
+| הוּא | hoo (he) | Hei, Shuruk (Vov with a dot inside), Alef | real word |
 
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| אוּ | oo | Alef, Shuruk (Vov with a dot inside) | beat |
+| בֻּ | boo | Beis Kubutz | beat |
 | בּוּ | boo | Beis, Shuruk (Vov with a dot inside) | beat |
-| הוּא | hoo (he) | Hei, Shuruk (Vov with a dot inside), Alef | real word |
+| חוּט | choot (a thread) | Ches, Shuruk (Vov with a dot inside), Tes | real word |
 
 **You do**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| סוּס | soos (a horse) | Samech, Shuruk (Vov with a dot inside), Samech | real word |
-| צוּר | tzoor (a rock) | Tzadik, Shuruk (Vov with a dot inside), Reish | real word |
-| רוּת | Roos (Rus) | Reish, Shuruk (Vov with a dot inside), Sov | real word |
-| פֵּבוּ | pay-voo | Pei Tzeirei, Veis, Shuruk (Vov with a dot inside) | made-up |
-| יֶחוּ | ye-choo | Yud Segol, Ches, Shuruk (Vov with a dot inside) | made-up |
-| טָרוּ | taw-roo | Tes Kometz, Reish, Shuruk (Vov with a dot inside) | made-up |
-| זֶ · לִ · נוּ | zeh lee noo | Zayin Segol / Lamed Chirik / Nun, Shuruk (Vov with a dot inside) | row |
-| סֹ · זַ · גּוּ | so zah goo | Samech Cholam / Zayin Pasach / Gimmel with a dot, Shuruk (Vov with a dot inside) | row |
+| גֻּ · דּוּ · הֻ | goo doo hoo | Gimmel with a dot Kubutz / Daled with a dot, Shuruk (Vov with a dot inside) / Hei Kubutz | row |
+| זוּ · חֻ · טוּ | zoo choo too | Zayin, Shuruk (Vov with a dot inside) / Ches Kubutz / Tes, Shuruk (Vov with a dot inside) | row |
+| בֻּ · בֶּ | boo | answer: Beis Kubutz (Which one says "boo"?) | point to |
+| גּוּף | goof (a body) | Gimmel with a dot, Shuruk (Vov with a dot inside), Fei sofis | real word |
+| אוּלָם | oo-lawm (a hall) | Alef, Shuruk (Vov with a dot inside), Lamed Kometz, Mem sofis | real word |
+| דֻּזָ | doo-zaw | Daled with a dot Kubutz, Zayin Kometz | made-up |
+| חוּגָ | choo-gaw | Ches, Shuruk (Vov with a dot inside), Gimmel Kometz | made-up |
+| טֻבָ | too-vaw | Tes Kubutz, Veis Kometz | made-up |
 
 **Check**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| שׁוּם | shoom (garlic) | Shin, Shuruk (Vov with a dot inside), Mem sofis | real word |
-| שׁוּק | shook (a market) | Shin, Shuruk (Vov with a dot inside), Kuf | real word |
-| תּוּת | toos (a strawberry) | Tov, Shuruk (Vov with a dot inside), Sov | real word |
-| אוּט | oot | Alef, Shuruk (Vov with a dot inside), Tes | made-up |
-| אוּלָם | oo-lawm (a hall) | Alef, Shuruk (Vov with a dot inside), Lamed Kometz, Mem sofis | real word |
-| פּוּרִים | Poo-reem (Purim) | Pei, Shuruk (Vov with a dot inside), Reish Chirik, Yud, Mem sofis | real word |
+| אוּ · גֻּ · הוּ | oo goo hoo | Alef, Shuruk (Vov with a dot inside) / Gimmel with a dot Kubutz / Hei, Shuruk (Vov with a dot inside) | row |
+| בּוּל | bool (a stamp) | Beis, Shuruk (Vov with a dot inside), Lamed | real word |
+| גּוּ · גּוֹ | goo | answer: Gimmel with a dot, Shuruk (Vov with a dot inside) (Which one says "goo"?) | point to |
+| הֻטָ | hoo-taw | Hei Kubutz, Tes Kometz | made-up |
+| זוּדָ | zoo-daw | Zayin, Shuruk (Vov with a dot inside), Daled Kometz | made-up |
+| דֻּ | doo | Daled with a dot Kubutz | beat |
 
 **Second check**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| אוּת | oos | Alef, Shuruk (Vov with a dot inside), Sov | made-up |
-| קַפוּ | ka-foo | Kuf Pasach, Fei, Shuruk (Vov with a dot inside) | made-up |
-| מִיוּ | mee-yoo | Mem Chirik, Yud, Shuruk (Vov with a dot inside) | made-up |
-| מֵזוּ | may-zoo | Mem Tzeirei, Zayin, Shuruk (Vov with a dot inside) | made-up |
-| מֶבוּ | me-voo | Mem Segol, Veis, Shuruk (Vov with a dot inside) | made-up |
-| דִּתוּ | dee-soo | Daled with a dot Chirik, Sov, Shuruk (Vov with a dot inside) | made-up |
+| טֻ · חוּ · זֻ | too choo zoo | Tes Kubutz / Ches, Shuruk (Vov with a dot inside) / Zayin Kubutz | row |
+| הוּא | hoo (he) | Hei, Shuruk (Vov with a dot inside), Alef | real word |
+| אֻגָ | oo-gaw | Alef Kubutz, Gimmel Kometz | made-up |
+| בּוּטָ | boo-taw | Beis, Shuruk (Vov with a dot inside), Tes Kometz | made-up |
+| גֻּ | goo | Gimmel with a dot Kubutz | beat |
+| אוּ · אוֹ | oo | answer: Alef, Shuruk (Vov with a dot inside) (Which one says "oo"?) | point to |
 
-## 44. The Tower top (`check:tower3`)
+## 44. Kubutz and Shuruk: Yud to Tuf (`set:b6:2`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| יֻ | yoo | Yud Kubutz | beat |
+| יוּ | yoo | Yud, Shuruk (Vov with a dot inside) | beat |
+| סוּס | soos (a horse) | Samech, Shuruk (Vov with a dot inside), Samech | real word |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| כֻּ | koo | Kaf Kubutz | beat |
+| כּוּ | koo | Kaf, Shuruk (Vov with a dot inside) | beat |
+| שׁוּק | shook (a market) | Shin, Shuruk (Vov with a dot inside), Kuf | real word |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| יֻ · כּוּ · לֻ · מוּ | yoo koo loo moo | Yud Kubutz / Kaf, Shuruk (Vov with a dot inside) / Lamed Kubutz / Mem, Shuruk (Vov with a dot inside) | row |
+| נֻ · סוּ · עֻ · צוּ | noo soo oo tzoo | Nun Kubutz / Samech, Shuruk (Vov with a dot inside) / Ayin Kubutz / Tzadik, Shuruk (Vov with a dot inside) | row |
+| קֻ · רוּ · שֻׁ · תּוּ | koo roo shoo too | Kuf Kubutz / Reish, Shuruk (Vov with a dot inside) / Shin Kubutz / Tov, Shuruk (Vov with a dot inside) | row |
+| שֻׂ · יוּ · כֻּ · לוּ | soo yoo koo loo | Sin Kubutz / Yud, Shuruk (Vov with a dot inside) / Kaf Kubutz / Lamed, Shuruk (Vov with a dot inside) | row |
+| מֻ · נוּ · סֻ · עוּ | moo noo soo oo | Mem Kubutz / Nun, Shuruk (Vov with a dot inside) / Samech Kubutz / Ayin, Shuruk (Vov with a dot inside) | row |
+| צֻ · קוּ · רֻ · שׁוּ | tzoo koo roo shoo | Tzadik Kubutz / Kuf, Shuruk (Vov with a dot inside) / Reish Kubutz / Shin, Shuruk (Vov with a dot inside) | row |
+| סוּ · סוֹ | soo | answer: Samech, Shuruk (Vov with a dot inside) (Which one says "soo"?) | point to |
+| צוּר | tzoor (a rock) | Tzadik, Shuruk (Vov with a dot inside), Reish | real word |
+| קוּם | koom (get up) | Kuf, Shuruk (Vov with a dot inside), Mem sofis | real word |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| תֻּ · שׂוּ · רֻ | too soo roo | Tov Kubutz / Sin, Shuruk (Vov with a dot inside) / Reish Kubutz | row |
+| לָבֻכוּ | law-voo-choo | Lamed Kometz, Veis Kubutz, Chaf, Shuruk (Vov with a dot inside) | made-up |
+| סָפֻתוּ | saw-foo-soo | Samech Kometz, Fei Kubutz, Sov, Shuruk (Vov with a dot inside) | made-up |
+| רָכֻבוּ | raw-choo-voo | Reish Kometz, Chaf Kubutz, Veis, Shuruk (Vov with a dot inside) | made-up |
+| מָתֻפוּ | maw-soo-foo | Mem Kometz, Sov Kubutz, Fei, Shuruk (Vov with a dot inside) | made-up |
+| סוּס | soos (a horse) | Samech, Shuruk (Vov with a dot inside), Samech | real word |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| תּוּת | toos (a strawberry) | Tov, Shuruk (Vov with a dot inside), Sov | real word |
+| עוּגָה | oo-gaw (a cake) | Ayin, Shuruk (Vov with a dot inside), Gimmel Kometz, Hei | real word |
+| שׁוּרָה | shoo-raw (a row) | Shin, Shuruk (Vov with a dot inside), Reish Kometz, Hei | real word |
+| כּוּס | koos (a cup) | Kaf, Shuruk (Vov with a dot inside), Samech | real word |
+| רוּת | roos (Rus) | Reish, Shuruk (Vov with a dot inside), Sov | real word |
+| נֻלָ | noo-law | Nun Kubutz, Lamed Kometz | made-up |
+
+## 45. Words with every nekudah (`set:b6:words`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| תּוֹרָה | to-raw (the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei | real word |
+| שָׁלוֹם | shaw-lom (peace) | Shin Kometz, Lamed, Cholam (Vov with a dot on top), Mem sofis | real word |
+| פּוּרִים | poo-reem (Purim) | Pei, Shuruk (Vov with a dot inside), Reish Chirik, Yud, Mem sofis | real word |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| יוֹם | yom (a day) | Yud, Cholam (Vov with a dot on top), Mem sofis | real word |
+| טוֹב | tov (good) | Tes, Cholam (Vov with a dot on top), Veis | real word |
+| אוֹר | or (light) | Alef, Cholam (Vov with a dot on top), Reish | real word |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| עוֹלָם | o-lawm (the world) | Ayin, Cholam (Vov with a dot on top), Lamed Kometz, Mem sofis | real word |
+| שׁוֹפָר | sho-fawr (a shofar) | Shin, Cholam (Vov with a dot on top), Fei Kometz, Reish | real word |
+| גָּדוֹל | gaw-dol (big) | Gimmel with a dot Kometz, Daled, Cholam (Vov with a dot on top), Lamed | real word |
+| קוֹל | kol (a voice) | Kuf, Cholam (Vov with a dot on top), Lamed | real word |
+| יוֹסֵף | yo-sayf (Yosef) | Yud, Cholam (Vov with a dot on top), Samech Tzeirei, Fei sofis | real word |
+| סוֹף | sof (the end) | Samech, Cholam (Vov with a dot on top), Fei sofis | real word |
+| דּוֹד | dod (an uncle) | Daled with a dot, Cholam (Vov with a dot on top), Daled | real word |
+| חוֹל | chol (sand) | Ches, Cholam (Vov with a dot on top), Lamed | real word |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| סוּס | soos (a horse) | Samech, Shuruk (Vov with a dot inside), Samech | real word |
+| עוּגָה | oo-gaw (a cake) | Ayin, Shuruk (Vov with a dot inside), Gimmel Kometz, Hei | real word |
+| כֹּהֵן | ko-hayn (a kohen) | Kaf Cholam, Hei Tzeirei, Nun sofis | real word |
+| מֹשֶׁה | mo-sheh (Moshe) | Mem Cholam, Shin Segol, Hei | real word |
+| חֹמֶשׁ | cho-mesh (a Chumash) | Ches Cholam, Mem Segol, Shin | real word |
+| תּוּת | toos (a strawberry) | Tov, Shuruk (Vov with a dot inside), Sov | real word |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| שׁוּק | shook (a market) | Shin, Shuruk (Vov with a dot inside), Kuf | real word |
+| אוֹר | or (light) | Alef, Cholam (Vov with a dot on top), Reish | real word |
+| בֹּקֶר | bo-ker (morning) | Beis Cholam, Kuf Segol, Reish | real word |
+| אֹהֶל | o-hel (a tent) | Alef Cholam, Hei Segol, Lamed | real word |
+| הוּא | hoo (he) | Hei, Shuruk (Vov with a dot inside), Alef | real word |
+| לֹא | lo (no) | Lamed Cholam, Alef | real word |
+
+## 46. The Tower top (`check:tower3`)
 
 **You do**
 
@@ -2355,7 +2464,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | רוּת | Roos (Rus) | Reish, Shuruk (Vov with a dot inside), Sov | real word |
 | אֹזֶן | o-zen (an ear) | Alef Cholam, Zayin Segol, Nun sofis | real word |
 
-## 45. Meet Sheva (`n:sheva`)
+## 47. Meet Sheva (`n:sheva`)
 
 **I do (the guide shows)**
 
@@ -2384,7 +2493,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | זָ · בְּגֹץ · שֻׂ | zaw b'gotz soo | Zayin Kometz / Beis Sheva, Gimmel Cholam, Tzadik sofis / Sin Kubutz | row |
 | בָּ · לְרֵשׂ · קְזֵשׂ | baw l'rays k'zays | Beis Kometz / Lamed Sheva, Reish Tzeirei, Sin / Kuf Sheva, Zayin Tzeirei, Sin | row |
 | תֶּ · בְּשָׁג · שָׂ | teh b'shawg saw | Tov Segol / Beis Sheva, Shin Kometz, Gimmel / Sin Kometz | row |
-| זֹ · בְּשָׁג · סָ | zo b'shawg saw | Zayin Cholam / Beis Sheva, Shin Kometz, Gimmel / Samech Kometz | row |
+| צוּ · בְּשָׁג · סָ | tzoo b'shawg saw | Tzadik, Shuruk (Vov with a dot inside) / Beis Sheva, Shin Kometz, Gimmel / Samech Kometz | row |
 
 **Check**
 
@@ -2408,7 +2517,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | פְּמֹד | p'mod | Pei Sheva, Mem Cholam, Daled | made-up |
 | דְּטָת | d'taws | Daled with a dot Sheva, Tes Kometz, Sov | made-up |
 
-## 46. The quiet Sheva (`n:sheva2`)
+## 48. The quiet Sheva (`n:sheva2`)
 
 **I do (the guide shows)**
 
@@ -2461,7 +2570,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שִׂמְחָה | sim-chaw (joy) | Sin Chirik, Mem Sheva, Ches Kometz, Hei | real word |
 | תַּלְמִיד | tal-meed (a talmid) | Tov Pasach, Lamed Sheva, Mem Chirik, Yud, Daled | real word |
 
-## 47. Chaf at the end with a Sheva (`n:kaf-sheva`)
+## 49. Chaf at the end with a Sheva (`n:kaf-sheva`)
 
 **I do (the guide shows)**
 
@@ -2514,7 +2623,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | צָקֵךְ | tzaw-kaych | Tzadik Kometz, Kuf Tzeirei, Chaf sofis Sheva | made-up |
 | אָהִךְ | aw-hich | Alef Kometz, Hei Chirik, Chaf sofis Sheva | made-up |
 
-## 48. Across the bridge (`check:bridge`)
+## 50. Across the bridge (`check:bridge`)
 
 **You do**
 
@@ -2553,7 +2662,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שִׂמְחָה | sim-chaw (joy) | Sin Chirik, Mem Sheva, Ches Kometz, Hei | real word |
 | מִצְוָה | mitz-vaw (a mitzvah) | Mem Chirik, Tzadik Sheva, Vov Kometz, Hei | real word |
 
-## 49. Chataf (`n:chataf`)
+## 51. Chataf (`n:chataf`)
 
 **I do (the guide shows)**
 
@@ -2606,7 +2715,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | עֲשֵׁ | a-shay | Ayin Chataf Pasach, Shin Tzeirei | made-up |
 | חֲטֵ | cha-tay | Ches Chataf Pasach, Tes Tzeirei | made-up |
 
-## 50. Pasach at the end (`n:endpasach`)
+## 52. Pasach at the end (`n:endpasach`)
 
 **I do (the guide shows)**
 
@@ -2658,7 +2767,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | לֵחַ | lay-ach | Lamed Tzeirei, Ches Pasach | made-up |
 | נוּחַ | noo-ach | Nun, Shuruk (Vov with a dot inside), Ches Pasach | made-up |
 
-## 51. The dot that works twice (`n:dagesh`)
+## 53. The dot that works twice (`n:dagesh`)
 
 **I do (the guide shows)**
 
@@ -2709,7 +2818,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | צַדִּיק | tzad-deek (a tzaddik) | Tzadik Pasach, Daled with a dot Chirik, Yud, Kuf | real word |
 | שַׁבָּת | shab-baws (Shabbos) | Shin Pasach, Beis Kometz, Sov | real word |
 
-## 52. Kometz Katan (`n:katan`)
+## 54. Kometz Katan (`n:katan`)
 
 **I do (the guide shows)**
 
@@ -2761,7 +2870,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | אָזְנַיִם · גְּדוֹלוֹת | oz-na-yim g'do-los | Alef Kometz, Zayin Sheva, Nun Pasach, Yud Chirik, Mem sofis / Gimmel with a dot Sheva, Daled, Cholam (Vov with a dot on top), Lamed, Cholam (Vov with a dot on top), Sov | row |
 | חָדְשִׁי · וְשָׁנָה | chod-shee v'shaw-naw | Ches Kometz, Daled Sheva, Shin Chirik, Yud / Vov Sheva, Shin Kometz, Nun Kometz, Hei | row |
 
-## 53. The Hall of Secrets (`check:secrets`)
+## 55. The Hall of Secrets (`check:secrets`)
 
 **You do**
 
@@ -2800,7 +2909,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | עֲבוֹדָה | a-vo-daw (work) | Ayin Chataf Pasach, Veis, Cholam (Vov with a dot on top), Daled Kometz, Hei | real word |
 | חָכְמָה | choch-maw (wisdom) | Ches Kometz, Chaf Sheva, Mem Kometz, Hei | real word |
 
-## 54. Modeh Ani (`ph:0`)
+## 56. Modeh Ani (`ph:0`)
 
 **We do**
 
@@ -2844,7 +2953,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | בִּי | bee | Beis Chirik, Yud | siddur |
 | נִשְׁמָתִי | nish-maw-see | Nun Chirik, Shin Sheva, Mem Kometz, Sov Chirik, Yud | siddur |
 
-## 55. Modeh Ani, part 2 (`ph:1`)
+## 57. Modeh Ani, part 2 (`ph:1`)
 
 **We do**
 
@@ -2888,7 +2997,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | רַבָּה | rab-baw | Reish Pasach, Beis Kometz, Hei | siddur |
 | אֱמוּנָתֶךָ | e-moo-naw-se-chaw | Alef Chataf Segol, Mem, Shuruk (Vov with a dot inside), Nun Kometz, Sov Segol, Chaf sofis Kometz | siddur |
 
-## 56. Mah Tovu (`ph:2`)
+## 58. Mah Tovu (`ph:2`)
 
 **We do**
 
@@ -2933,7 +3042,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מִשְׁכְּנֹתֶיךָ | mish-k'no-se-chaw | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz | siddur |
 | יִשְׂרָאֵל | yis-raw-ayl | Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur |
 
-## 57. Torah Tziva (`ph:3`)
+## 59. Torah Tziva (`ph:3`)
 
 **We do**
 
@@ -2978,7 +3087,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | קְהִלַּת | k'hil-las | Kuf Sheva, Hei Chirik, Lamed with a dot Pasach, Sov | siddur |
 | יַעֲקֹב | ya-a-kov | Yud Pasach, Ayin Chataf Pasach, Kuf Cholam, Veis | siddur |
 
-## 58. The Siddur Palace (`check:siddur`)
+## 60. The Siddur Palace (`check:siddur`)
 
 **You do**
 
@@ -3011,7 +3120,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מִשְׁכְּנֹתֶיךָ · יִשְׂרָאֵל | mish-k'no-se-chaw yis-raw-ayl (your homes, Yisrael) | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz / Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur line |
 | תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov with a dot Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
 
-## 59. Bereishis (`ch:0`)
+## 61. Bereishis (`ch:0`)
 
 **We do**
 
@@ -3062,7 +3171,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | וְרוּחַ · אֱלֹקִים | v'roo-ach e-lo-keem | Vov Sheva, Reish, Shuruk (Vov with a dot inside), Ches Pasach / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis | siddur |
 | הָיְתָה · תֹהוּ | haw-y'saw so-hoo | Hei Kometz, Yud Sheva, Sov Kometz, Hei / Sov Cholam, Hei, Shuruk (Vov with a dot inside) | siddur |
 
-## 60. Day one: light (`ch:1`)
+## 62. Day one: light (`ch:1`)
 
 **We do**
 
@@ -3116,7 +3225,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | כִּי־טוֹב | kee-tov | Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis | siddur |
 | קָרָא · לָיְלָה | kaw-raw law-y'law | Kuf Kometz, Reish Kometz, Alef / Lamed Kometz, Yud Sheva, Lamed Kometz, Hei | siddur |
 
-## 61. Day two: the sky (`ch:2`)
+## 63. Day two: the sky (`ch:2`)
 
 **We do**
 
@@ -3169,7 +3278,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מֵעַל | may-al | Mem Tzeirei, Ayin Pasach, Lamed | siddur |
 | לָרָקִיעַ | law-raw-kee-a | Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach | siddur |
 
-## 62. Day three: dry land (`ch:3`)
+## 64. Day three: dry land (`ch:3`)
 
 **We do**
 
@@ -3218,7 +3327,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | יַמִּים | yam-meem | Yud Pasach, Mem with a dot Chirik, Yud, Mem sofis | siddur |
 | יוֹם · שְׁלִישִׁי | yom sh'lee-shee | Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Sheva, Lamed Chirik, Yud, Shin Chirik, Yud | siddur |
 
-## 63. The Chumash Hall (`check:chumash`)
+## 65. The Chumash Hall (`check:chumash`)
 
 **You do**
 

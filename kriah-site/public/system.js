@@ -92,6 +92,8 @@ const repairDue = S => sys(S).repair || null;
 function repairDone(S, day, pass){ const Y = sys(S), r = Y.repair; if(!r) return; Y.reps.push({id:r.id, day, pass:!!pass}); if(Y.reps.length>30) Y.reps.shift();
   if(pass){ Y.repair = null; return; }
   r.fails = (r.fails||0) + 1;
+  { const C = CO(), today = (Y.miss||[]).filter(m => m.d===day), common = today.length ? today[0].ids.filter(id => id!==r.id && /^[LN]:/.test(id) && C.teachOf(id) < C.teachOf(r.id) && today.every(m => m.ids.includes(id))) : [];
+    if(r.fails===1 && common.length){ const nid = common.sort((a,b) => C.teachOf(b)-C.teachOf(a))[0]; if(poolFor(nid, C.teachOf(nid)+1).length){ Y.repair = {id:nid, lesson:C.teachOf(nid), back:r.back, day, fails:0}; return; } } }   // every slip of a failed repair shares an older letter or nekudah (וֹ needs the Cholam dot): that one is repaired next
   if(r.fails >= TUNE.repairTries){ Y.signs = (Y.signs||[]).concat([{id:r.id, day}]).slice(-10); (Y.cool = Y.cool || {})[r.id] = day + TUNE.repairRest; Y.repair = null; } }
 
 /* ---------- items for one skill: fixed, checked lists only (never the random maker) ----------
