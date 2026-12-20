@@ -28,5 +28,12 @@ ok(spoken >= 20, `most course lines are plain English and spoken (${spoken})`);
 { const fs = require('fs'), dir = path.join(__dirname, '../public'), list = fs.readFileSync(path.join(__dirname, '../VOICE-LINES.md'), 'utf8');
   fs.readdirSync(dir).filter(f => f.endsWith('.js')).forEach(f => { const src = fs.readFileSync(path.join(dir, f), 'utf8');
     for(const m of src.matchAll(/KKSay\.speak\(([^;]*?)\)\s*[;}]/g)) for(const q of m[1].matchAll(/'([^']{3,})'/g)) ok(list.includes(q[1]), f + ': "' + q[1] + '" is spoken but not on VOICE-LINES.md'); }); }
+// the rebbe's one recording list (REBBE-LIST.md, tools/rebbe-list.js) is current with the course, and every id in REC is on a list
+{ const cp = require('child_process'), r = cp.spawnSync(process.execPath, [path.join(__dirname, '../tools/rebbe-list.js'), '--check'], {encoding: 'utf8'});
+  ok(r.status === 0, (r.stdout || r.stderr || '').trim());
+  const fs = require('fs'), lists = fs.readFileSync(path.join(__dirname, '../VOICE-LINES.md'), 'utf8') + fs.readFileSync(path.join(__dirname, '../REBBE-LIST.md'), 'utf8');
+  const m = fs.readFileSync(path.join(__dirname, '../public/say.js'), 'utf8').match(/const REC = (\{[\s\S]*?\});/), rec = m ? Function('return ' + m[1])() : {};
+  Object.keys(rec).forEach(id => { ok(lists.includes('| ' + id + ' |'), `REC id ${id} is on VOICE-LINES.md or REBBE-LIST.md`);
+    ok(fs.existsSync(path.join(__dirname, '../../art/sounds/kk-say-' + id + '.mp3')), `REC id ${id} has its file art/sounds/kk-say-${id}.mp3`); }); }
 console.log(fails ? `check-voice: ${fails} of ${n} FAILED` : `check-voice: all passed (${lines.length} course lines: ${silent} with Hebrew stay silent, ${spoken} spoken)`);
 process.exit(fails ? 1 : 0);

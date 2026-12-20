@@ -298,6 +298,7 @@ A thing that starts with the letter's sound, beside the letter's shield in its l
 | teach-sound-tuf | Tapuach, an apple! It starts with Tuf. |
 
 ### Waiting for the rebbe's recordings (Hebrew inside; never a machine)
+**The one list of these lines, word for word with ids, is `kriah-site/REBBE-LIST.md`** (made from the 103-lesson course by `tools/rebbe-list.js`; check-voice fails when it is out of date). The older `docs/kriah/RECORDINGS.csv` script (the first course) is replaced by it.
 - The memory-picture lines ("Name. Thing. sound!", `pegs.js`) with "Say it 3 times!".
 - "Listen: {sound}!", "Quiet letter! Just: {sound}!", the look-alike lines, and "{letter}: yours for good!" / "read it to light it!" / "coming soon!" in the rooms.
 - The lesson titles with letter names ("Meet Alef, Beis and Kometz").

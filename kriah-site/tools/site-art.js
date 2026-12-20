@@ -30,4 +30,6 @@ for(const f of ['three.module.min.js','LICENSE']){ copy(path.join(__dirname,'../
 const all=fs.readdirSync(path.join(lib,'sounds'));
 for(const s of new Set(code.match(/sfx-[a-z0-9-]+/g))){ for(const f of all.filter(f=>f.endsWith('.mp3')&&(s.endsWith('-')?f.startsWith(s)&&/^\d+\.mp3$/.test(f.slice(s.length)):f===s+'.mp3'))){
   copy(path.join(lib,'sounds',f), path.join(out('sfx'),f)); n++; } }
+// the General's recorded lines (VOICE-LINES.md, REBBE-LIST.md): every kk-say-<id>.mp3 in the library; say.js plays it once its id is in REC
+for(const f of all.filter(f=>/^kk-say-[a-z0-9-]+\.mp3$/.test(f))){ copy(path.join(lib,'sounds',f), path.join(out('sfx'),f)); n++; }
 if(main) console.log('copied', n, 'library files into kriah-site/public/art and /sfx');
