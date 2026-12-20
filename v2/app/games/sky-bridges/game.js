@@ -180,7 +180,9 @@ function pickRun(lv) {
   /* each level deals from its own shuffled deck: no fact twice in a run while a fact of that level is still unused (Doubles has 11) */
   const q = [], deck = {}, pick = id => { const d = deck[id] = deck[id] && deck[id].length ? deck[id] : shuffle([...Array(B.level(id).count).keys()]); return { lv: id, i: d.pop() }; };
   const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
-  for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
+  const own = Math.min(RUN - nRev, L.count), mix = B.levels.slice(Math.max(0, L.n - 4), L.n);   /* F1 (M2 review rev2): a short level never repeats a card in one road: */
+  for (let k = 0; k < RUN - nRev; k++) q.push(k < own || !mix.length ? pick(lv) : Object.assign(pick(mix[k % mix.length].id), { review: true }));   /* the rest are earlier skills, mixed in */
+  if (own < RUN - nRev) { const tail = q.splice(own); tail.forEach((x, j) => q.splice(Math.min(q.length, 3 + j * 3), 0, x)); }
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(2 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
   return q.slice(0, RUN);
@@ -381,13 +383,14 @@ function miss(it, res) {
   const d = Math.abs(Number(a) - Number(it.sent)), cnt = isFinite(d) && d > 0 && Number.isInteger(d) ? d + (d === 1 ? ' plank ' : ' planks ') : '';   /* SKY-GDIR-2: say how many planks, so a 2-plank gap on a big fact is not missed */
   const what = cnt ? cnt + (short ? 'short! ' : 'too long! ') : (short ? 'Too short! ' : 'Too long! ');
   const line = (it.by ? it.by + '\u2019s beam: ' + (cnt ? what : what.toLowerCase()) : what) + H.fact(it, a) + '.';   /* at most 10 words (GKIT's miss rule) */
-  const steps = H.steps(it);
-  fixMode(it, line);
-  S.speak(line.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' take away ') + ' ' + (steps[0] || '') + ' Now you. Type ' + a + '.');
+  const steps = H.steps(it), whyl = it.op === 'ex' && it.w ? it.w : (steps[0] || '');   /* F1 (M2 review rev2): the level's own why line shows under the card, by the fallen beam */
+  fixMode(it, line, whyl);
+  S.speak(line.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' take away ') + ' ' + whyl.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' minus ') + ' Now you. Type ' + a + '.');
 }
 /* after a miss HE builds it right: the fact stays on the card, he types the answer the WHY card showed, and only then the beam goes in */
-function fixMode(it, line) {
+function fixMode(it, line, whyl) {
   R.fix = it; inp = '';
+  const qt = $('#card .sk-qt'); if (qt && whyl) { const p = document.createElement('p'); p.className = 'sk-whyline'; p.textContent = whyl; qt.appendChild(p); } requestAnimationFrame(crysPlace);
   const sl = $('#slot'); if (sl) { sl.textContent = '?'; sl.classList.add('sk-fixing'); }
   $('#card small').textContent = 'Build it right';
   panel(); armed = true; banner(line, true);

@@ -1149,5 +1149,143 @@
       "From a lesson, the gold button on the end card goes back to the lesson and 'Play on' goes to rung 2. Check that half.js counts the skill as learned only after rung 1 is passed (TEACH-PRACTICE-DEEPEN 2: 'learned means he passed the game level')."
     ],
     "verdict": "Levels: QU, SI, MV, PA, BP pass ingredient 11 at the level part (4). CH, RD, CS, TW are 'Fix first' (one unclear line each, and RD's why). Ingredient 11 for the game as a boy meets it is 2 until M4 shows the why with a picture and builds the send-back."
+  },
+  "rev3": {
+    "date": "2026-12-20, after 8391be856 (M4 F1: why line, send-back, deal) and the M2 level fixes",
+    "method": "Pulled claude/v2-all. Read game.js miss() / fixMode() / sendFix() / teachAgain() / pickRun(). Re-worked the changed and new items: CH2, RD2 whys, CS2, SI2 (new items 8 and 10), TW2 (now 17 items: 6 new). Listed SKYHELP.kind for every item of the 18 M2 levels. All answers right.",
+    "answers_wrong_total": 0,
+    "fixes_confirmed": [
+      "CH: 'Chance of glasses', the CH2 step 'tries ÷ 4 for a 1 in 4 chance', the /[Nn]o rain/ example (CH items 8-13 now show 'rain 81%')",
+      "RD2: method whys for 0.2777..., 0.0555..., 0.3888... (×100, ×10, take away, /90); the step 'divide the top and the bottom by the same number'; beam 7 on 7/20",
+      "CS2: 'Circle at the bottom: area 50. h = 3' (150, beam 53); cone, ball, dome, diameter and base cards each get an example of their own kind",
+      "TW2: plain why for pizza ('Both grades: 80%. The grade does not change the choice.'), '75 − 40 = {in}' for the gap, 6 more items (17)",
+      "SI2: two interest stories in place of plain percent (Dovid $500 at 3%; Bank A vs bank B, still a boy's savings in the bank: the ribbis frame holds)"
+    ],
+    "shared_game_checked": {
+      "why_line": "Done: the item's why (d[4]) shows under the card and is spoken after the miss line. No math picture for word-card levels (the fallen beam is the only picture); acceptable for Grades 6-8 cards.",
+      "why_line_bug": "SHARED (M4): miss() speaks the miss line with '−' replaced by ' take away '. The line holds the card's fact, so negative numbers are spoken wrong: QU '(−3, 2) to (5, 2): 8 units' is heard as '( take away 3, 2) to (5, 2)'. QU2 '−7 + 12 = 5' is heard as 'take away 7 plus 12'. The same happens on MV and MV2 cards ('Slide (−3, 1) right 7'). Fix: in miss(), replace /−(?=\\d)/ with ' minus ' (a minus sign right before a digit) first, and say 'take away' only for a '−' between two spaces.",
+      "send_back": "Done: the same level:kind missed twice in one road opens 'The same mistake again' with the steps and an example of that kind; 'Back to the lesson' when he came from a lesson; the road waits. It shows the game's steps (the lesson's words), not the lesson's own teaching screen; acceptable.",
+      "deal": "Done: a short level deals each card once, then mixes in the 4 levels before it on the map. RISK (M4): those 4 are taken whether he has passed them or not. Examples: QU2 mixes CH and CH2, RD2 mixes ES and PY, CS2 mixes PA. When the map order is not the teaching order, he gets cards from a lesson he has not had, and they count toward the pass (17 of 20). Fix: take mix only from passed levels plus the same skill's rung 1 (mix = B.levels.slice(...).filter(l => passed(l.id) || l.skill === L.skill)).",
+      "kinds": "SKYHELP.kind = the index of the first EXK pattern that matches. For the M2 levels it mostly groups one card type = one mistake. Exceptions:\n- RD2 k3 lumps 7 cards with three different mistakes: simplify 45/99 (0.4545... = {in}/11; also 5/33, 1/33), the ×10/×100 method (0.2777..., 0.0555..., 0.3888...) and 0.6 = {in}/5. A miss on one and a miss on another counts as 'the same mistake'.\n- BP2 k4 lumps median, Q1, IQR and 'half are at most' / 'a quarter below' (7 cards).\n- Minor: QU2 k4 puts 'Floor −2, up 7' (adding integers) with the distance cards; MV2 k7 puts a quarter turn with the two-flip cards. Everything else is sensible."
+    },
+    "table": {
+      "CH": {
+        "same_skill": 5,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass",
+        "notes": "All fixes in."
+      },
+      "QU": {
+        "same_skill": 4,
+        "every_round": 4,
+        "why_shown": 3,
+        "send_back": 4,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 3,
+        "plain_words": 1,
+        "verdict": "Fix first (M4: spoken minus)",
+        "notes": "Plain words 1 only because the game speaks − as 'take away' (shared). The level's own words are fine. Minor kind: QU2 floor card."
+      },
+      "SI": {
+        "same_skill": 5,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 5,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass",
+        "notes": "Ribbis frame holds on all 34 items."
+      },
+      "RD": {
+        "same_skill": 5,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 3,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 3,
+        "plain_words": 4,
+        "verdict": "Fix first (kinds)",
+        "notes": "RD2 k3 mixes three mistakes."
+      },
+      "MV": {
+        "same_skill": 4,
+        "every_round": 4,
+        "why_shown": 3,
+        "send_back": 4,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 3,
+        "plain_words": 1,
+        "verdict": "Fix first (M4: spoken minus)",
+        "notes": "Same shared speech bug as QU. Minor kind: MV2 k7."
+      },
+      "PA": {
+        "same_skill": 4,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 5,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass",
+        "notes": ""
+      },
+      "CS": {
+        "same_skill": 5,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 5,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass",
+        "notes": "All fixes in."
+      },
+      "BP": {
+        "same_skill": 5,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 3,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 3,
+        "plain_words": 4,
+        "verdict": "Fix first (kinds)",
+        "notes": "BP2 k4 mixes median, Q1 and IQR."
+      },
+      "TW": {
+        "same_skill": 4,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 1,
+        "verdict": "Fix first (words)",
+        "notes": "New TW2 item 12: 'Minyan: 45 men, 15 at Mincha only. Both = {in}' / 'The rest come to both'. Both what? Mincha and Maariv are never named."
+      }
+    },
+    "fixes_still_needed": [
+      "M4, game.js miss(): speak a minus sign before a digit as 'minus' ('−3' → 'minus 3'). Today every negative number on QU, QU2, MV and MV2 miss lines is spoken 'take away 3'.",
+      "M4, game.js pickRun(): mix only levels he has passed, plus the same skill's rung 1, so a short level never deals cards from a lesson he has not had (and they never count toward the pass).",
+      "M2, help.js EXK.RD2: split today's k3 into three kinds, each with its own example. (1) Over 99, then simplify: 0.4545... = {in}/11, 0.151515... = 5/{in}, 0.030303... = 1/{in}. (2) One digit, then a repeat, using x10 and x100: 0.2777..., 0.0555..., 0.3888... (example: '0.1666... x100: 16.66..., x10: 1.66... Take away: 15/90 = 1/6.'). (3) A decimal that ends: 0.6 = {in}/5. Simplest: match each card by its own text.",
+      "M2, help.js EXK.BP2: separate /Median|Half/, /Q1|quarter/ and /IQR/ (each with its own example) ahead of the catch-all.",
+      "M2, bank.js TW2 item 12: 'Minyan: 45 men at Mincha. 15 leave before Maariv. Stay for Maariv = {in}' / spoken '45 men come to Mincha. 15 leave before Maariv. How many stay for Maariv?' (30, friend's beam 60).",
+      "Optional, help.js EXK.QU2 and EXK.MV2: give 'Floor' cards and the quarter-turn card their own patterns."
+    ],
+    "verdict": "Ingredient 11 as a boy meets it is now 4 for CH, SI, PA and CS, and 3 for QU, RD, MV and BP. QU and MV are down only from the shared speech bug; RD and BP from coarse mistake kinds. TW passes ingredient 11 but fails plain words on one new item. No answer is wrong."
   }
 }
