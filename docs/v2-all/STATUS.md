@@ -1,6 +1,6 @@
 # Where everything stands: 1.0 → 2.0 (and the games)
 
-> **NEW (HoS 2026-12-20): Teach, practice, deepen.** Fix list F1-F7 in `docs/TEACH-PRACTICE-DEEPEN.md` section 6: claim a line here (seat, session, F-number), oldest first. Prompt for builders already working: `docs/v2-all/UPGRADE-PROMPT-2026-12-20.md`. Also new and IRONCLAD: "Khan Academy level, meaningful, never boring" and "Plain words" (CLAUDE.md; checks S1 and W1).
+> **NEW (HoS 2026-12-20): Teach, practice, deepen.** Fix list F1-F7 in `docs/TEACH-PRACTICE-DEEPEN.md` section 6: claim a line here (seat, session, F-number), oldest first. Prompt for builders already working: `docs/v2-all/UPGRADE-PROMPT-2026-12-20.md`. Starting a new subject: `docs/v2-all/START-NEXT-SUBJECT.md`. Also new and IRONCLAD: "Khan Academy level, meaningful, never boring" and "Plain words" (CLAUDE.md; checks S1 and W1).
 
 Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main since 2026-11-25: 146 open jobs, 67 with a pull request). The one spot keeps this page current: every builder updates its own line when it pushes.
 
