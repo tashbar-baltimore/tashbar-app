@@ -25,6 +25,11 @@
     var g = R(6, 9), h = R(2, 8); if (g + h > 18) h = 18 - g; if (h === g) h = g - 1;   /* never 12 − 6 = 6: in the oops Eli would be right (review K1M-D) */ return { op: '−', a: g + h, b: g, n: h };   /* think addition: take away 6 to 9 */
   };
   var txt = function (f) { return f.a + ' ' + f.op + ' ' + f.b; };
+  /* the links he works with hang on the sukkah wall in rows of ten (red, then green), under the long chain the boys hang */
+  var SLOTS = []; for (var r0 = 0; r0 < 2; r0++) for (var c0 = 0; c0 < 10; c0++) SLOTS.push([24 + c0 * 5.7, 52 + r0 * 16]);
+  var LINKS = ['/pics/g1-chain-link-red.webp', '/pics/g1-chain-link-green.webp'];
+  var PILE = { src: '/pics/g1-chain-strips-pile.webp', x: 50, y: 89, w: 13, label: 'paper strips: make one link', cue: 'Tap the strips to make a link.' };
+  var chain = function (o) { o.kind = 'scene'; o.slots = SLOTS; o.pieces = LINKS; o.size = 5.2; o.pile = PILE; return o; };
   var WHY = {
     on: function (f) { var h = []; for (var i = 1; i <= f.b; i++) h.push(f.a + i); return 'Start at ' + f.a + '. Hop ' + f.b + ': ' + h.join(', ') + '. <b>' + f.n + '</b>.'; },
     dbl: function (f) { return f.a === f.b ? f.a + ' and ' + f.a + ' make <b>' + f.n + '</b>.' : f.a + ' + ' + f.a + ' is ' + (2 * f.a) + '. One more: <b>' + f.n + '</b>.'; },
@@ -38,14 +43,14 @@
   var hopBack = function () { var f = fact('back'); return { kind: 'nline', from: f.a, by: -f.b, max: 20, say: txt(f) + '. Start at ' + f.a + '. Hop back ' + f.b + '.', short: txt(f) + ' hop', why: WHY.back(f) }; };
   var miss = function () { var f = fact('think'); return { kind: 'pad', n: f.n, max: 2, say: 'What number is missing?', show: BG(f.b + ' + ? = ' + f.a), short: f.b + ' + ? = ' + f.a, why: f.b + ' + ' + f.n + ' = ' + f.a + '. The missing number is <b>' + f.n + '</b>.' }; };
   /* counters: he fills the ten frame (8 or 9 + more), puts a double, or takes away a lot, then writes how many */
-  var tenPut = function () { var f = fact('ten'); return { kind: 'tenf', op: '+', a: f.a, b: f.b, n: f.n, cells: 20, say: txt(f) + '. Put ' + f.b + ' more.', cue: 'Fill the top row first.', short: txt(f), why: WHY.ten(f) }; };
-  var dblPut = function () { var f = fact('dbl'); return { kind: 'tenf', op: '+', a: f.a, b: f.b, n: f.n, cells: 20, say: txt(f) + '. Put ' + f.b + ' more.', short: txt(f), why: WHY.dbl(f) }; };
-  var takeAway = function () { var f = fact('think'); return { kind: 'tenf', op: '-', a: f.a, b: f.b, n: f.n, cells: 20, say: f.a + ' − ' + f.b + '. Take away ' + f.b + '.', short: f.a + ' − ' + f.b, why: WHY.think(f) }; };
+  var tenPut = function () { var f = fact('ten'); return chain({ op: '+', a: f.a, b: f.b, n: f.n, say: txt(f) + '. Put ' + f.b + ' more links.', cue: 'Fill the top row first.', short: txt(f), why: WHY.ten(f) }); };
+  var dblPut = function () { var f = fact('dbl'); return chain({ op: '+', a: f.a, b: f.b, n: f.n, say: txt(f) + '. Put ' + f.b + ' more links.', short: txt(f), why: WHY.dbl(f) }); };
+  var takeAway = function () { var f = fact('think'); return chain({ op: '-', a: f.a, b: f.b, n: f.n, say: f.a + ' − ' + f.b + '. Take away ' + f.b + ' links.', short: f.a + ' − ' + f.b, why: WHY.think(f) }); };
   /* a story: he decides + or − from the words, then solves */
   /* a story he acts out with counters (scene mode, check S1): more links, he puts them; links rip, he takes them away */
   var story = function () { var put = R(0, 1) === 1, a = R(7, 12), b = R(3, 6);
-    return put ? { kind: 'tenf', op: '+', a: a, b: b, n: a + b, cells: 20, say: 'Eli has ' + a + ' links. He makes ' + b + ' more. Put ' + b + ' more.', qsay: 'Eli has ' + a + ' links. He makes ' + b + ' more. How many now?', short: 'story ' + a + ' + ' + b, why: 'More links: add. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>.' }
-      : { kind: 'tenf', op: '-', a: a + 5, b: b, n: a + 5 - b, cells: 20, say: 'Shmuli has ' + (a + 5) + ' links. ' + b + ' rip. Take away ' + b + '.', qsay: 'Shmuli has ' + (a + 5) + ' links. ' + b + ' rip. How many are left?', short: 'story ' + (a + 5) + ' − ' + b, why: 'Some rip: take away. ' + (a + 5) + ' − ' + b + ' = <b>' + (a + 5 - b) + '</b>.' }; };
+    return put ? chain({ op: '+', a: a, b: b, n: a + b, say: 'Eli has ' + a + ' links. He makes ' + b + ' more. Put ' + b + ' more.', qsay: 'Eli has ' + a + ' links. He makes ' + b + ' more. How many now?', short: 'story ' + a + ' + ' + b, why: 'More links: add. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>.' })
+      : chain({ op: '-', a: a + 5, b: b, n: a + 5 - b, say: 'Shmuli has ' + (a + 5) + ' links. ' + b + ' rip. Take away ' + b + '.', qsay: 'Shmuli has ' + (a + 5) + ' links. ' + b + ' rip. How many are left?', short: 'story ' + (a + 5) + ' − ' + b, why: 'Some rip: take away. ' + (a + 5) + ' − ' + b + ' = <b>' + (a + 5 - b) + '</b>.' }); };
   var I = { s: function () { return solve(); }, on: hopOn, bk: hopBack, m: miss, tp: tenPut, dp: dblPut, tk: takeAway, st: story,
     st10: function () { return solve('ten'); }, sth: function () { return solve('think'); }, sdb: function () { return solve('dbl'); } };
   var LEVELS = [
@@ -64,16 +69,16 @@
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var it = solve('ten', 'Warm-up! Solve it.'); it.pay = 'A new link!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) { PV.ask(sc, hopBack(), 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: 9 + 4', run: function (sc) {
-    G4.worked(sc, '<em>9 + 4</em>. Fill the ten first.', [BG('9 + 4'), BG('10 + 3'), BG('13')],
-      ['9 needs 1 more to make 10.', 'Take 1 from the 4. 3 are left.', '10 and 3 make 13.'], 'Fill the ten. Then add the rest.');
+    PV.sceneDemo(sc, 'Watch: <em>9 + 4</em>.', chain({ a: 9 }), [{ line: 'Here are 9 links.' }, { put: 1, line: 'Put 1. Now the top row has 10.' },
+      { put: 3, line: 'Put 3 more. That is all 4.' }, { line: '10 and 3 make <b>13</b>.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: hop', run: function (sc) {
-    G4.worked(sc, 'Adding a little? <em>Hop</em>.', [BG('7 + 2'), BG('12 − 2'), BG('6 + 6')],
-      ['7 + 2. Start at 7. Hop: 8, 9.', '12 − 2. Start at 12. Hop back: 11, 10.', '6 + 6. Same two numbers. 12.'], 'Adding 1, 2 or 3? Just hop.');
+  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: 7 + 2', run: function (sc) {
+    PV.sceneDemo(sc, 'Watch: <em>7 + 2</em>.', chain({ a: 7 }), [{ line: 'Here are 7 links.' }, { put: 2, line: 'Put 2 more. Count on: 8, 9.' },
+      { line: '7 + 2 = <b>9</b>.' }, { take: 2, line: 'Now take 2 away: 8, 7. 9 − 2 = <b>7</b>.' }]);
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: 13 − 8', run: function (sc) {
-    G4.worked(sc, '<em>13 − 8</em>. Count up from 8.', [BG('13 − 8'), BG('8 + ? = 13'), BG('8 + 5 = 13')],
-      ['Take away 8. That is a lot.', 'Start at 8. How many to 13?', '5! So 13 − 8 = 5.'], 'Taking away a lot? Count up.');
+    PV.sceneDemo(sc, 'Watch: <em>13 − 8</em>.', chain({ a: 8 }), [{ line: 'Start with 8 links.' }, { put: 5, line: 'Put links up to 13: 9, 10, 11, 12, 13.' },
+      { line: 'We put 5. So 13 − 8 = <b>5</b>.' }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Fill the top row. Then put the rest.', false]; PV.ask(sc, tenPut(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['8 needs 2 to make 10.', true];
@@ -82,7 +87,7 @@
       why: '8 takes 2 from the 6. 4 are left. 10 + 4 = 14. Eli forgot to take the 2 out.', pay: 'Dovid made a ten!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at the small number. Count up.', true]; PV.ask(sc, miss(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put them all. Then count all the dots.', true]; PV.ask(sc, dblPut(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put them all. Then count all the links.', true]; PV.ask(sc, dblPut(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var BIG = [function () { var it = hopOn(); it.say = 'Link 1: ' + it.say; it.pay = 'A new link!'; return it; },
     function () { var it = dblPut(); it.say = 'Link 2: ' + it.say; it.pay = 'A new link!'; return it; },
@@ -99,7 +104,7 @@
     var tn = R(0, 1) === 1, b = R(3, 7), f = fact('think');
     PV.ask(sc, { kind: 'pick', say: tn ? 'Eli says 9 + ' + b + ' = ' + (10 + b) + '. What went wrong?' : 'Eli says ' + f.a + ' − ' + f.b + ' = ' + f.b + '. What went wrong?',
       show: (tn ? BG('9 + ' + b) : BG(f.a + ' − ' + f.b)) + G4.oopsShow(PIC.eli, 'Eli', (tn ? 10 + b : f.b) + '!'),
-      opts: tn ? ['He did not take 1 from the ' + b + '.', 'He should take away.', 'Nothing. It is right.'] : ['He wrote the number he took away.', 'He should add.', 'Nothing. It is right.'], right: 0,   /* decoys fit each case (review K1M-E) */ n: tn ? 'kept all' : 'took away',
+      opts: tn ? ['He did not take 1 from the ' + b + '.', 'He should take away.', 'Nothing. It is right.'] : ['He wrote ' + f.b + '. He took away ' + f.b + '.', 'He should add.', 'Nothing. It is right.'], right: 0,   /* decoys fit each case (review K1M-E) */ n: tn ? 'kept all' : 'took away',
       why: tn ? '9 takes 1 from the ' + b + '. ' + (b - 1) + ' are left. 10 + ' + (b - 1) + ' = <b>' + (9 + b) + '</b>.' : f.b + ' + ' + f.n + ' = ' + f.a + '. So ' + f.a + ' − ' + f.b + ' = <b>' + f.n + '</b>.',
       pay: tn ? 'Take the 1 out!' : 'Count up to check!' }, 'learn', function () {
       PV.ask(sc, tn ? solve('ten') : solve('think'), 'learn', PV.go);

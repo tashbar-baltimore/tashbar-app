@@ -72,6 +72,7 @@ module.exports = async function (browser) {
       if (/^teach/.test(id) && await pg.$('[data-g]:not(.pick)')) { await clickAll('[data-g]:not(.pick)'); continue; }
       if (id === 'teach1' && await pg.$('[data-m]')) { for (const i of [0, 1, 2]) await pg.click(`[data-m="${i}"]`); continue; }
       if (id === 'oops' && await pg.$('#nc [data-p]')) { const k = await pg.evaluate(() => window.__oops); await pg.click(`#nc [data-p="${k}"]`); continue; }
+      if (/^teach/.test(id) && !st.next && await pg.$('#dmo')) { await pg.waitForSelector('#next', { timeout: 30000 }); continue; }   /* PV.sceneDemo: the guide shows it, then Next */
       if (!fresh && !st.next && id !== 'big') { bad(`no new question at ${id} (${w}px)`); break; }
       lastAi = JSON.stringify(ai);
       const wrong = miss && ((inCheck && (process.env.G2FAILB ? /· [12] of/.test(st.head) && ++checkMiss && checkMiss <= 4 : checkMiss < 2 && ++checkMiss)) || (!inCheck && id === 'practice' && !practiceMissed && (practiceMissed = true)));
@@ -124,6 +125,9 @@ module.exports = async function (browser) {
         if (ai.act === 'onerow') for (let v = 0; v < ai.n - (wrong ? 1 : 0); v++) await pg.click(`[data-or="${v}"]`);
         if (ai.act === 'pieces') await pg.evaluate(k => { for (let v = 0; v < k; v++) document.querySelector(`[data-pc="${v}"]`).dispatchEvent(new MouseEvent('click')); }, ai.n - (wrong ? 1 : 0));
         await pg.click('#actok'); await pg.waitForTimeout(60); continue; }
+      if (ai.kind === 'scene' && ai.op) { if (await pg.$('.pv-pc.tap, #pvpile')) { for (let i = 0; i < ai.b; i++) { if (ai.op === '+') await pg.click('#pvpile'); else await pg.click(`[data-scp="${i}"]`); } }
+        const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
+      if (ai.kind === 'scene' && ai.spots) { await pg.click(`[data-sp="${wrong ? (ai.ans + 1) % ai.spots.length : ai.ans}"]`); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'tenf') { const tap = await pg.$$('.tf-cell.tap'); if (tap.length && ai.op !== 'n') { const idx = ai.op === '+' ? [...Array(ai.b).keys()].map(i => ai.a + i) : [...Array(ai.b).keys()]; for (const i of idx) await pg.click(`[data-tf="${i}"]`); }
         const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'scat') { if (!wrong) for (let i = 0; i < ai.n; i++) await pg.click(`[data-sc="${i}"]`); const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
