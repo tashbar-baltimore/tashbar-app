@@ -3,6 +3,12 @@
    New rule: anti = against, inter = between, super = above or more, semi = half. The prefix keeps its spelling, and the word after it does not change.
    The sort hides the prefix: he reads ?circle and picks the prefix by its meaning. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
+ places: [ { x: 51, y: 5, w: 12.5, h: 12, top: true }, { x: 64, y: 5, w: 12.5, h: 12, top: true }, { x: 77, y: 5, w: 12.5, h: 12, top: true }, { x: 91, y: 5, w: 12.5, h: 12, top: true } ],
+ at: { x: 82, y: 50, w: 16 },
+ grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
+cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws9', skill: 'I can spell words with anti, inter, super and semi.', builds: 'Unit 8: in, im, il and ir', teams: 'anti|inter|super|semi|tion',
 say: { antifreeze: 'anti + freeze', antiseptic: 'anti + septic', antidote: 'anti + dote', antibody: 'anti + body',
@@ -28,10 +34,9 @@ warm: [ ['impossible', 'It is impossible to see in the dark.'], ['irregular', 'T
 review: [ ['triangle', 'A triangle has three sides.'], ['unicycle', 'He rode a unicycle in the park.'] ],
 heart: [ ['height', 'We measured the height of the tree.'], ['chocolate', 'We ate chocolate cake.'] ],
 sortSay: 'Sort by the first part.', sortHint: 'What does the word mean? Against, between, above or half?',
-hook: { label: 'Four prefixes', title: 'Four prefixes, four meanings.', pic: '/pics/orange-traffic-cone.webp', alt: 'An orange traffic cone on the road',
+hook: { label: 'Four prefixes', title: 'Four prefixes, four meanings.', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
  pair: [ { text: 'Cones block the <b>intersection</b>.', pic: '/pics/orange-traffic-cone.webp', alt: 'An orange traffic cone on the road' },
-         { text: 'We shop at the <b>supermarket</b>.', pic: '/pics/core-math-alg0702-today.webp', alt: 'Two boys in a grocery aisle look at cereal boxes' } ],
- point: 'Anti means against. Inter means between. Super means above. Semi means half. Each prefix keeps its spelling.' },
+         { text: 'We shop at the <b>supermarket</b>.', pic: '/pics/core-math-alg0702-today.webp', alt: 'Two boys in a grocery aisle look at cereal boxes' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We sat in a ___ around Rebbi.</p>', opts: ['semmicircle', 'semicircle'], right: 1, n: 'semicircle',
  why: 'semi + circle: <b>semicircle</b>.', pay: 'semicircle!' },
 teach: [
@@ -39,15 +44,15 @@ teach: [
  { label: 'anti', title: 'Now <em>antifreeze</em>.', parts: ['anti', 'freeze'], notes: ['Prefix: <b>anti</b>, against. It ends in i.', 'Then the word <b>freeze</b>.'], end: 'anti + freeze: antifreeze. It works against freezing.' },
  { label: 'semi', title: 'Now <em>semifinal</em>.', parts: ['semi', 'final'], notes: ['Prefix: <b>semi</b>, half. It ends in i too.', 'Then the word <b>final</b>.'], end: 'semi + final: semifinal. The game before the final.' }
 ],
-who: { kind: 'who', say: 'How do you spell "supervisor"? Who’s right?', show: '<p class="spsent">The ___ checks the workers’ jobs.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'supervisser' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'supervisor' } ], right: 1, c: 'suppervisor',
- why: 'super + vis + or: one p, the root vis, and or. <b>Supervisor</b>.', pay: 'Avi kept every part!', hint: 'Super has one p.' },
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ___ checks the workers’ jobs.</p>',
+ opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'supervisser' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'supervisor' } ], right: 1, c: 'suppervisor',
+ why: 'super + vis + or: one p, the root vis, and or. <b>Supervisor</b>.', pay: 'Akiva kept every part!', hint: 'Super has one p.' },
 we3: { w: 'international', hint: 'It is inter, then national.' },
-par: { who: 'Ari', pic: '/pics/core-math-alg0702-today.webp', alt: 'Two boys in a grocery aisle look at cereal boxes',
+par: { who: 'Ari', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
  text: 'On Sunday we drove on the interstat to Bubby. We stopped at a big supermarkit. I bought simisweet chips for baking. Then a man came to enterview Abba for the paper. We crossed the intersecshun to get back to the car. Abba got antifreez for the trip home.',
  fix: [['interstat', 'interstate'], ['supermarkit', 'supermarket'], ['simisweet', 'semisweet'], ['enterview', 'interview'], ['intersecshun', 'intersection'], ['antifreez', 'antifreeze']] },
-oops: { say: 'Shmuli spelled antidote as antydote. Why is it wrong?', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli',
+oops: { say: 'Yoni spelled antidote as antydote. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
  wrote: 'The doctor gave an <b>antydote</b> for the snake bite.', opts: ['Antidote ends in a t.', 'The prefix is anti: it ends in i.', 'Antidote starts with aunt.'], right: 1, n: 'i',
  why: 'anti + dote: <b>antidote</b>.', pay: 'Keep the prefix whole!', w: 'antidote' },
-done: { say: 'I can spell anti, inter, super and semi!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find a semicircle and a supermarket bag at home. Spell both.' }
+done: { say: 'I can spell anti, inter, super and semi!', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box', home: 'Find a semicircle and a supermarket bag at home. Spell both.' }
 });

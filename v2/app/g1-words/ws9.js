@@ -13,7 +13,7 @@ SENT: {
  name: 'His ___ is Shmuli.', same: 'The two hats are the ___.', cave: 'A bat is in the ___.', wave: 'I ___ to Zeidy.'
 },
 pat: { test: /^[^aeiou]+a[^aeiou]e$/, ls: ['short a, like cat', 'long a, like cake'],
- sort: [['long a, like cake', ['cake', 'gate', 'rake', 'cape', 'snake', 'cage']], ['short a, like cat', ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam', 'bat']]],
+ sort: [['long a, like cake', ['cake', 'gate', 'rake', 'cape', 'snake', 'cage']], ['short a, like cat', ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam']]],
  findSay: 'Tap the pictures with long a.', sortSay: 'Sort: long a or short a?',
  near: ['t', 'p', 'm', 'n', 'd', 'g', 'l'],
  other: ['cap', 'tap', 'man', 'mad', 'can', 'hat', 'van', 'pat'],

@@ -22,6 +22,22 @@
     'g3-math/frac3c': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.04', does: 'send whole trays: 8/4 = 2' },
     'g3-math/frac3d': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.05', does: 'hand over the bigger share' },
     /* Level K Math (g0-math) -> The Builders' Yard, chapter c00 The Tiny Yard (seat 2G, YARD-K 2026-12-17): K1 count, K2 teens, K3 make ten, K4 put together and take away, K5 tens */
+    /* Kindergarten reading K-R1..K-R15 (Word Study K, seat WS1, k-read/mk.js): the K ABC games are the game halves */
+'k-read/r1': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=opener', name: 'K ABC: Ears On!', skill: 'WS.GK.R01', does: "read pictures from left to right" },
+    'k-read/r2': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=rhyme', name: 'K ABC: Rhyme Pond', skill: 'WS.GK.R02', does: "hear words that rhyme" },
+    'k-read/r3': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=clap', name: 'K ABC: Drum Hill', skill: 'WS.GK.R03', does: "clap the parts of a word" },
+    'k-read/r4': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=sort', name: 'K ABC: Sound Garden', skill: 'WS.GK.R04', does: "hear the first sound of a word" },
+    'k-read/r5': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=s-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R05', does: "find the letter for the start of sun" },
+    'k-read/r6': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=a-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R06', does: "find the letter for the start of apple" },
+    'k-read/r7': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=t-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R07', does: "find the letter for the start of top" },
+    'k-read/r8': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=p-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R08', does: "find the letter for the start of pot" },
+    'k-read/r9': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=slide', name: 'K ABC: The Word Slide', skill: 'WS.GK.R09', does: "put sounds together to read a word" },
+    'k-read/r10': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=i-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R10', does: "find the letter for the start of igloo" },
+    'k-read/r11': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=n-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R11', does: "find the letter for the start of nest" },
+    'k-read/r12': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=m-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R12', does: "find the letter for the start of moon" },
+    'k-read/r13': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=d-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R13', does: "find the letter for the start of dog" },
+    'k-read/r14': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=boxes', name: 'K ABC: Sound Boxes', skill: 'WS.GK.R14', does: "hear each sound in a word" },
+    'k-read/r15': { game: 'k-abc', page: '/k-abc/play.html?u=ra&g=opener', name: 'K ABC: Review Day', skill: 'WS.GK.R15', does: "read and build words with 8 letters" },
     /* Level K rungs (K1M, docs/v2-all/K1-MOVE.md): the K Numbers games are the game halves; h.page opens a page outside games/ */
     'g0-math/order10': { game: 'k-numbers', page: '/k-numbers/race6.html', name: 'K Numbers: Path race', skill: 'MATH.NUM.L01.06', does: 'race along the number path' },
     'g0-math/more10': { game: 'k-numbers', page: '/k-numbers/more7.html', name: 'K Numbers: More or less', skill: 'MATH.NUM.L01.04', does: 'tell which has more' },
@@ -248,6 +264,18 @@
     'g7-words/ws12': { game: 'snowline', name: 'Snowline', skill: 'WS.G7.U12', does: 'ski the gates for Level 7 Word Study Unit 12' },
     'g7-words/ws13': { game: 'snowline', name: 'Snowline', skill: 'WS.G7.U13', does: 'ski the gates for Level 7 Word Study Unit 13' },
     'g7-words/ws14': { game: 'snowline', name: 'Snowline', skill: 'WS.G7.U14', does: 'ski the gates for Level 7 Word Study Unit 14' },
+    'g8-words/ws1': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U01', does: 'ski the gates for Level 8 Word Study Unit 1' },
+    'g8-words/ws2': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U02', does: 'ski the gates for Level 8 Word Study Unit 2' },
+    'g8-words/ws3': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U03', does: 'ski the gates for Level 8 Word Study Unit 3' },
+    'g8-words/ws4': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U04', does: 'ski the gates for Level 8 Word Study Unit 4' },
+    'g8-words/ws5': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U05', does: 'ski the gates for Level 8 Word Study Unit 5' },
+    'g8-words/ws6': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U06', does: 'ski the gates for Level 8 Word Study Unit 6' },
+    'g8-words/ws7': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U07', does: 'ski the gates for Level 8 Word Study Unit 7' },
+    'g8-words/ws8': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U08', does: 'ski the gates for Level 8 Word Study Unit 8' },
+    'g8-words/ws9': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U09', does: 'ski the gates for Level 8 Word Study Unit 9' },
+    'g8-words/ws10': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U10', does: 'ski the gates for Level 8 Word Study Unit 10' },
+    'g8-words/ws11': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U11', does: 'ski the gates for Level 8 Word Study Unit 11' },
+    'g8-words/ws12': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U12', does: 'ski the gates for Level 8 Word Study Unit 12' },
     /* Grade 2 Grammar (seat 3L) -> The Switch Yard (v2/app/games/switch-yard, seat 3G: one line per lesson, SWBANK.rung(code)); g2-7 opens
        1.0's Noun or Action word lines, g2-11 its group-word line; a lesson code in a line's `also` opens that line (SWBANK.rung). */
     'grammar/g2-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.01', does: 'sort word groups: sentence or fragment' },
@@ -473,7 +501,11 @@
     'g7-math/circ8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L08.02', does: 'around a circle' },
     'g7-math/geo8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L08.03', does: 'volume of prisms and cylinders' },
     'g3-math/dec3': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.FRAC.L06.02', lv: 'T1,T2,T3', does: 'fill the lock to tenths and hundredths' },
-    'g4-math/dec5': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.FRAC.L05.04', lv: 'K1,K2', does: 'thousandths, and which mark is higher' },
+    /* Level 4 Math fractions and decimals (seat G-WATER, docs/v2-all/pieces/G-WATER-HANDOFF.md) -> The River Run, chapter 1 The Upper River (reviews river-rev5/rev6: each pair 4) */
+    'g4-math/efr5': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L05.01', lv: 'W1', does: 'steer to equal fractions on the river ropes' },
+    'g4-math/mix5': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L05.03', lv: 'W2', does: 'steer to mixed numbers past 1' },
+    'g4-math/dec5': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L05.04', lv: 'W3', does: 'steer to decimals to thousandths' },
+    'g4-math/afr5': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L05.02', lv: 'W4', does: 'add and take away fractions, then steer to the answer' },
     'g4-math/adec5': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.OPS.L06.03', lv: 'Q1,Q2', does: 'add and take away decimals' },
     'g5-math/mdec6': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.FRAC.L06.04', lv: 'C1,C2', does: 'times a decimal' },
     'g6-math/dec7': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.OPS.L07.02', lv: 'M1,M2', does: 'times and share by a decimal' },
@@ -601,6 +633,7 @@
     /* back: false would mark a game that does not post 'half-done' yet (its lines then show "Coming soon"); every game here hands back now */
     'snowline': { name: 'Snowline', pic: '/pics/snow-pano-day.webp', alt: 'A wide snowy mountain range under a blue sky' },
     'k-numbers': { name: 'K Numbers', pic: '/pics/g1-barn-cover.webp', alt: 'Shmuli, Eli, Abba and Zeidy peek over a fence at a red barn' },
+    'k-abc': { name: 'Kindergarten ABC', pic: '/pics/ws1-scene-reads.webp', alt: 'Abba reads to two boys in a big armchair' },
     'k-shapes': { name: 'K Shapes', pic: '/pics/g2-clue-tidy-room.webp', alt: 'A bedroom split in two: tidy on one side with toys in a box, messy on the other' },
     'yard': { name: 'The Builders’ Yard', pic: '/pics/g1-building-yard-bg.webp', alt: 'A sunny building yard with bricks and boards' },
     'harbour': { name: 'The Harbour Pilot', pic: '/pics/game-harbour-title.webp', alt: 'A harbour town where canal locks climb a hill to a stone shul with glowing windows' },
@@ -613,6 +646,7 @@
     'cable-car': { name: 'The Last Cable Car', pic: '/pics/g1-cable-car-mountain-bg.webp', alt: 'A snowy mountain slope with red cable cars on a cable' },
     'flight': { name: 'The Valley Flight', pic: '/pics/emek-haelah-valley-view.webp', alt: 'A wide green valley of fields between hills' },
     'focus-cart': { name: 'The Fruit Cart', pic: '/pics/g1-harvest-market-bg.webp', alt: 'A farm market with crates of fruit and a wooden cart' },
+    'river': { name: 'The River Run', pic: '/pics/game-harbour-title.webp', alt: 'A harbour town where the river climbs a hill to a stone shul' },
     'bakery': { name: 'The Bakery', pic: '/pics/core-c45-p-bakery.webp', alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery' }
   };
   /* the family's game when nothing names one (a lesson builder fills `game` in its data; this is only the safety net) */

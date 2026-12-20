@@ -3,6 +3,12 @@
    New roots: chron means time (ch says k); auto means self; micro means small; photo means light (ph says f).
    The sort hides the root: ?graph can be autograph or photograph, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates',
+ places: [ { x: 40, y: 5, w: 15, h: 12, top: true }, { x: 56, y: 5, w: 15, h: 12, top: true }, { x: 72, y: 5, w: 15, h: 12, top: true }, { x: 88, y: 5, w: 15, h: 12, top: true } ],
+ at: { x: 62, y: 57, w: 16 },
+ grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[40,93],[90,93],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws4', skill: 'I can spell words with chron, auto, micro and photo.', builds: 'Unit 3: voc, cap and cept', teams: 'chron|auto|micro|photo|ph|ch',
 say: { chronicle: 'chron + i + cle', chronic: 'chron + ic', synchronize: 'syn + chron + ize', chronological: 'chron + o + log + i + cal',
@@ -28,26 +34,25 @@ warm: [ ['proceed', 'Please proceed to the next room.'], ['access', 'You need a 
 review: [ ['capable', 'He is capable of hard math.'], ['concept', 'Fractions are a hard concept.'] ],
 heart: [ ['schedule', 'Check the class schedule.'], ['soldier', 'The soldier stood guard.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Time, self, small or light?',
-hook: { label: 'Greek roots', title: 'Four Greek roots.', pic: '/pics/blood-cells-in-vessel.webp', alt: 'A drawing of the inside of a blood vessel with many tiny cells floating in it',
+hook: { label: 'Greek roots', title: 'Four Greek roots.', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates',
  pair: [ { text: 'Under a <b>microscope</b>, we see tiny cells.', pic: '/pics/blood-cells-in-vessel.webp', alt: 'A drawing of the inside of a blood vessel with many tiny cells floating in it' },
-         { text: 'An old <b>photograph</b> of a boy on a bike.', pic: '/pics/boy-on-bicycle.webp', alt: 'An old black and white photo of a smiling boy in a cap sitting on a bicycle' } ],
- point: 'Chron means time. Auto means self. Micro means small. Photo means light.' },
+         { text: 'An old <b>photograph</b> of a boy on a bike.', pic: '/pics/boy-on-bicycle.webp', alt: 'An old black and white photo of a smiling boy in a cap sitting on a bicycle' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The author signed his ___ in my book.</p>', opts: ['ottograph', 'autograph'], right: 1, n: 'autograph',
  why: 'auto + graph: auto means self. <b>autograph</b>.', pay: 'autograph!' },
 teach: [
  { label: 'chron', title: 'Watch me spell <em>chronological</em>.', parts: ['chron', 'o', 'logical'], notes: ['Root: <b>chron</b>, time. Ch says k.', 'Then the letter <b>o</b>.', 'Then <b>logical</b>.'], end: 'chron + o + logical: chronological. In time order.' },
  { label: 'auto', title: 'Now <em>automatic</em>.', parts: ['auto', 'matic'], notes: ['Root: <b>auto</b>, self.', 'Then <b>matic</b>.'], end: 'auto + matic: automatic. It works by itself.' },
- { label: 'micro', title: 'Now <em>microbe</em>.', parts: ['micro', 'be'], notes: ['Root: <b>micro</b>, small.', 'Then <b>be</b>. It comes from bio: life.'], end: 'micro + be: microbe. A small living thing.' }
+ { label: 'micro', title: 'Now <em>microscope</em>.', parts: ['micro', 'scope'], notes: ['Root: <b>micro</b>, small.', 'Then <b>scope</b>: look.'], end: 'micro + scope: microscope. It lets you look at small things.' }
 ],
-who: { kind: 'who', say: 'How do you spell "photocopy"? Who’s right?', show: '<p class="spsent">Make a ___ of the page.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'photocopy' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'fotocopy' } ], right: 0, c: 'photocoppy',
- why: 'Photo starts with ph: <b>photocopy</b>.', pay: 'Naftali wrote ph!', hint: 'Photo is spelled with ph.' },
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Make a ___ of the page.</p>',
+ opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'photocopy' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'fotocopy' } ], right: 0, c: 'photocoppy',
+ why: 'Photo starts with ph: <b>photocopy</b>.', pay: 'Gavriel wrote ph!', hint: 'Photo is spelled with ph.' },
 we3: { w: 'synchronize', hint: 'It is syn, then chron, then ize.' },
-par: { who: 'Dani', pic: '/pics/blood-cells-in-vessel.webp', alt: 'A drawing of the inside of a blood vessel with many tiny cells floating in it',
+par: { who: 'Dani', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates',
  text: 'In science we used a microskope. We looked at a tiny mikrobe. Our teacher used a microfone so we could hear. Then we took a fotograph of the cells. We wrote our notes in cronological order. Nothing was automatik. We did it all by hand.',
  fix: [['microskope', 'microscope'], ['mikrobe', 'microbe'], ['microfone', 'microphone'], ['fotograph', 'photograph'], ['cronological', 'chronological'], ['automatik', 'automatic']] },
-oops: { say: 'Chaim spelled chronic as cronic. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+oops: { say: 'Yoni spelled chronic as cronic. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
  wrote: 'He has a <b>cronic</b> cough.', opts: ['The root chron has an h: chronic.', 'Chronic starts with s.', 'Chronic ends in ick.'], right: 0, n: 'h',
  why: 'chron + ic: <b>chronic</b>.', pay: 'Ch says k!', w: 'chronic' },
-done: { say: 'I can spell chron, auto, micro, photo!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find a photograph at home. Spell photograph and microwave.' }
+done: { say: 'I can spell chron, auto, micro, photo!', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates', home: 'Find a photograph at home. Spell photograph and microwave.' }
 });

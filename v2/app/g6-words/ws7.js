@@ -3,6 +3,12 @@
    New rule: vert and vers = turn; pend = hang. Each keeps its spelling. The sort hides each root and what follows it:
    con? can be convert or conversation, in? invert or independent, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board',
+ places: [ { x: 64, y: 5, w: 12.5, h: 12, top: true }, { x: 77.5, y: 5, w: 12.5, h: 12, top: true }, { x: 91, y: 5, w: 12.5, h: 12, top: true } ],
+ at: { x: 53, y: 62, w: 18 },
+ grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[4,97],[40,97],0] } },
+cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws7', skill: 'I can spell words with the Latin roots vert, vers and pend.', builds: 'Unit 6: Latin roots ject, duct and duce', teams: 'vert|vers|pend|tion|ion',
 say: { convert: 'con + vert', invert: 'in + vert', vertical: 'vert + i + cal', divert: 'di + vert', advertise: 'ad + vert + ise',
@@ -25,10 +31,9 @@ warm: [ ['project', 'Our science project is about magnets.'], ['produce', 'Our g
 review: [ ['visible', 'The stars are visible tonight.'], ['geography', 'We find rivers on a map in geography.'] ],
 heart: [ ['beautiful', 'The sky is beautiful tonight.'], ['enough', 'We have enough chairs.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear vert, vers or pend?',
-hook: { label: 'Turn and hang', title: 'Roots that move.', pic: '/pics/core-w13-define-today.webp', alt: 'A boy swings his arm like the pendulum of a tall clock',
- pair: [ { text: 'A <b>pendulum</b> hangs and swings.', pic: '/pics/core-w13-define-today.webp', alt: 'A boy swings his arm like the pendulum of a tall clock' },
-         { text: 'The stars turn in the <b>universe</b>.', pic: '/pics/milky-way-night-sky.webp', alt: 'A night sky full of stars' } ],
- point: 'Vert and vers mean turn. Pend means hang. At the end of a word, vers is spelled verse.' },
+hook: { label: 'Turn and hang', title: 'Roots that move.', pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board',
+ pair: [ { text: 'The lamp is <b>suspended</b> from the ceiling.', pic: '/pics/ws6-sc-print.webp', alt: 'A lamp hangs over the boys in the print room' },
+         { text: 'The stars turn in the <b>universe</b>.', pic: '/pics/milky-way-night-sky.webp', alt: 'A night sky full of stars' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Abba put the car in ___ to back out.</p>', opts: ['reverce', 'reverse'], right: 1, n: 'reverse',
  why: 're + verse: <b>reverse</b>.', pay: 'reverse!' },
 teach: [
@@ -36,15 +41,15 @@ teach: [
  { label: 'vers', title: 'Now <em>reverse</em>.', parts: ['re', 'verse'], notes: ['First part: <b>re</b>, back.', 'Root: <b>vers</b>, turn, then a silent e.'], end: 're + verse: reverse. Turn back.' },
  { label: 'pend', title: 'Now <em>suspend</em>.', parts: ['sus', 'pend'], notes: ['First part: <b>sus</b>, under.', 'Root: <b>pend</b>, hang. It ends in d.'], end: 'sus + pend: suspend. Hang it up.' }
 ],
-who: { kind: 'who', say: 'How do you spell "anniversary"? Who’s right?', show: '<p class="spsent">Bubby and Zeidy had their 50th ___.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'aniversary' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'anniversary' } ], right: 1, c: 'anniversery',
- why: 'anni + vers + ary: two n’s, then the root vers. <b>Anniversary</b>.', pay: 'Chaim found the root!', hint: 'Anni has two n’s.' },
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Bubby and Zeidy had their 50th ___.</p>',
+ opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'aniversary' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'anniversary' } ], right: 1, c: 'anniversery',
+ why: 'anni + vers + ary: two n’s, then the root vers. <b>Anniversary</b>.', pay: 'Yoni found the root!', hint: 'Anni has two n’s.' },
 we3: { w: 'pendulum', hint: 'It is pend, then u, then lum.' },
-par: { who: 'Shloime', pic: '/pics/round-wall-clock-white.webp', alt: 'A round wall clock',
+par: { who: 'Shloime', pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board',
  text: 'For Bubby and Zeidy’s aniversary, we made a clock. Its pendelum swings back and forth. Zeidy hung it so it stands vertikal. We had a long conversashun at dinner. Zeidy said, “I depened on you boys.” We sang a new verzion of an old song.',
  fix: [['aniversary', 'anniversary'], ['pendelum', 'pendulum'], ['vertikal', 'vertical'], ['conversashun', 'conversation'], ['depened', 'depend'], ['verzion', 'version']] },
-oops: { say: 'Avi spelled universe as univers. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+oops: { say: 'Akiva spelled universe as univers. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
  wrote: 'Hashem created the whole <b>univers</b>.', opts: ['At the end of a word, vers is spelled verse.', 'Universe starts with you.', 'Universe has two s’s.'], right: 0, n: 'e',
  why: 'uni + verse: <b>universe</b>.', pay: 'Keep the root whole!', w: 'universe' },
-done: { say: 'I can spell vert, vers and pend words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something vertical and something that hangs. Spell vertical and suspend.' }
+done: { say: 'I can spell vert, vers and pend words!', pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board', home: 'Find something vertical and something that hangs. Spell vertical and suspend.' }
 });

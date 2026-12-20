@@ -1,0 +1,44 @@
+{"reviewer":"fresh agent","date":"2026-12-20",
+"read":"v2/app/g6-words/ws8.js, g7-words/ws4.js, g8-words/ws5.js in full; g2-words/ws-unit.js (screen order, sort, build, Who's right, fix the note, reteach, check set); games/snowline/ws-bank.js rows G6U8, G7U4, G8U5 (every item) and mk-ws.js BLOCK list; help.js sort handling. Walked every screen of all three lessons with PV.go() at 1366x768 (G7 also at 390x844), clicked through the G8 and G7 'watch me' boxes, played the G8 fix-the-note to Check, and opened Snowline at G6U8 and G8U5.",
+"across_all":[
+ "Who's right? gives the answer away: the say line is 'How do you spell \"immature\"? Who's right?' (same for photocopy, similar), so he matches letters to the heading. Say the word aloud only, or ask 'Which boy spelled the missing word right?'.",
+ "The hook still has a 'The point' box (ws-unit.js line 174); CLAUDE.md forbids extra boxes of writing such as 'The point'.",
+ "The spelling test (checkSet) includes a rhyme item; rhyming is not the unit's skill in any of these units. Use a build-from-parts or sort item instead.",
+ "Default reteach uses G.slice(0,3), so G6U8 never reteaches ir and G7U4 never reteaches photo.",
+ "At 1366x768 the third Who's right card sits below the fold (g6 screenshot 08): he has to scroll to see all three choices.",
+ "What went wrong? has two silly choices ('Chronic starts with s.', 'Irregular starts with ear.', 'Differ starts with th.'): an easy guess, not thinking. Then 'Fix it' asks him to spell the word that was just shown spelled right.",
+ "The new 'Build the word from its parts' act works and is the best screen in these units (G6: perfect | legible | il | im is a real choice by the rule). But in G7 and G8 it builds from syllables ('pho + tog + ra + pher', 'sim + i + lar + i + ty'), not from the root, so it turns into a tapping puzzle.",
+ "Feel: real scenes, with piles and build boxes placed on them. It is a clear step up, but the same screen order with a long text proofreading screen keeps it at 3."
+],
+"units":{
+"g6-words/ws8":{"answers":4,"words":1,"teach":4,"feel":3,"pair":3,"problems":[
+ "Words: done.home 'Make the not word: legal, polite, regular.' is unclear. Change it to 'Put not in front: legal, polite, regular. Spell illegal, impolite, irregular.'",
+ "Words: teach notes 'Before p, not is im.' / 'Before l, not is il.' are awkward. Write 'Before p, write im.'",
+ "Words: reteach line from tap label: 'Write it. It has in (not), like invisible.' Add reTry to each group.",
+ "Snowline fit 'It was _ to leave the gate open.': gate 'impossible' also fits. Two right answers; add G6U8:fit:irresponsible to BLOCK or change the sentence.",
+ "Snowline fit 'The baby bird was still _ and could not fly yet.': 'inactive' nearly fits.",
+ "Snowline read items 'night/divert/eject', 'ache/bone/eagle', 'eagle/ache/half' are rhyme targets and heart words, filler off the skill; no read gate tests the rule itself (e.g. impossible vs inpossible vs ilpossible).",
+ "The rule names b ('im before m, b or p') but no word in the unit has b (imbalance, imbalanced). Either add one or drop b.",
+ "SENT 'It is ___ to see in the dark.' is not quite true; try 'It is ___ to see through a brick wall.'",
+ "Reteach skips the ir group (G.slice(0,3)); ir is the double-letter case he most needs."]},
+"g7-words/ws4":{"answers":4,"words":2,"teach":3,"feel":3,"pair":3,"problems":[
+ "Words: teach microbe 'Then be. It comes from bio: life.' 'be' is not a part he knows. Use a different word (microscope: micro + scope).",
+ "Words: 'Sort by the root.' and the hook 'Four Greek roots.' use 'root' without teaching what a root is with a picture.",
+ "Teach: say photographer 'pho + tog + ra + pher' and autobiography 'auto + bi + og + ra + phy' make the build act use syllables that hide 'photo' and 'graph'. Use 'photo + graph + er', 'auto + bio + graph + y'.",
+ "Teach: chronological is 'chron + o + logical' on the teach screen but 'chron + o + log + i + cal' in say/build. Pick one.",
+ "Teach: the meaning 'photo means light' is never shown (no picture or example of light); the hook shows a photograph only.",
+ "Build: tiles 'phone graph photo micro' allow microphone and photograph; only the voice decides. That is fine, but note it relies on audio.",
+ "Reteach skips the photo group (G.slice(0,3)).",
+ "Snowline: autograph/photograph fits are correctly BLOCKed; rhyme items (rope, wave, phone) do not practice the roots; no item asks the meaning of a root, so the game does not deepen the meaning part of the lesson."]},
+"g8-words/ws5":{"answers":1,"words":1,"teach":2,"feel":3,"pair":2,"problems":[
+ "ANSWER KEY BUG: fix-the-note text 'shows the diffrence: one camp' - the tokenizer in ws-unit.js (line 226) does not allow ':' after a word, so 'diffrence:' is plain text, not a card. He cannot tap it, and Check says 'You missed diffrence.' Tested at 1366x768. Change the text ('...shows the diffrence. One camp is in the woods.') or let the regex accept ':' and ';'.",
+ "TEACH BUG: 'watch me' boxes fill one part per note. comparison has 4 parts and 2 notes, so 'i' and 'son' never appear (screenshot g8-teachend). difference (3 parts and 2 notes) and consequence (3 parts and 2 notes) lose their last part too. Give one note per part.",
+ "Teach: the consequence note 'The root sequ: follow.' but the parts shown are 'con + se + quence'; sequ never appears.",
+ "Words: hookb 'Tap the words that mean alike.' is unclear (compare does not mean alike). Write 'Tap the words that tell how things are the same.'",
+ "Words: sortHint 'Tap 🔊. The same, different, why, or what came after?' but the cards are whole words with no 🔊. The same line is the Snowline level's 'rule'.",
+ "Skill mismatch: 'I can spell compare, contrast and cause words', but the sort, hook, reteach and the whole Snowline level test meaning; spelling is only in spell items. Say the skill as both, or make the game check the spelling.",
+ "Build uses syllables ('sim + i + lar + i + ty', tiles 'ty lar i i son sim rea'): a puzzle, not the skill.",
+ "Scene: the four pile places (y:34) sit over the boys' faces, not on the four columns of the page.",
+ "Lesson SENT 'Getting wet was the ___ of forgetting my umbrella.' also fits 'result'; comment says only one word fits each. In Snowline, 'The chart makes a _ of the two teams.' with the gate 'contrast' nearly fits.",
+ "Snowline rule is a hint line, not a rule; the example is a spelling ('com + par + i + son') for a meaning game."]}
+}}

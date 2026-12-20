@@ -58,16 +58,49 @@ Fixed after it (2026-12-20):
 - words: flood/keeper opening lines, level and payoff lines, plain trick names, "Pick the right number", map stop names.
 Still open: W4 finale scene and painted backdrop (art: GAME-RIVER-1); recorded voices; lesson picture on the same slip twice.
 
+## Review 4 (docs/v2-gallery/reviews/river-rev4.json): NOT DONE, scores 3,4,4,3,4,4,3,4,3,4,3; pairs 4,4,4,3
+Fixed after it (2026-12-20):
+- W4 take-away from a mixed number in afr5's words ("change it to a fraction first"), right lines whole;
+- W2 boards: each wrong board has its own line; "You need 3 tenths";
+- the question stays up during a miss;
+- each stretch its own place (W2 the old lock gates, W3 an eagle, W4 the town's houses: library models);
+- each level's payoff its own scene (focus on the harbour painting: the boat, the water steps, the shul, the whole harbour);
+- end card "12 ropes right"; plain first hint.
+Still open: recorded voices (9); painted scenery/finale/map (art order GAME-RIVER-1); the teacher's view of the look-alikes (F-LOOP F7).
+
+## Review 5 (docs/v2-gallery/reviews/river-rev5.json): scores 3,4,4,3,4,4,4,4,4,4,4; pairs 4,4,4,4 (fun and feel 4)
+Fixed after it (2026-12-20):
+- each channel is one gold arch;
+- "Show me how" draws this rope (marks, the right place green, his choice red);
+- the gorge walls close in rope by rope;
+- bigger boards in the mist on phones;
+- no sevenths or ninths;
+- take-away ropes 0 to 1;
+- best streak capped at the ropes;
+- hints match the rope kind; item 76 line fixed.
+Under 4 and waiting on art (GAME-RIVER-1): story (its own finale and on-the-way paintings) and graphics (painted backdrop).
+Also waiting: the teacher's view of P.slips waits on F-LOOP F7.
+
+## Review 6 (docs/v2-gallery/reviews/river-rev6.json): 3,4,4,3,4,4,4,4,4,4,4; pairs 4,4,4,4
+Story (1) and graphics (4) are the two points under 4: story waits on art; graphics' code part (boards on the phone) fixed after it.
+Done since: half.js lines g4-math/efr5 mix5 dec5 afr5 -> river W1-W4 (dec5 moved from the Harbour Pilot); GAMES 'river'.
+Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37; all answers checked; game-mistakes clean; moods c5-c7;
+cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
+
 ## Next step (exact)
-1. Fresh review 4 (a NEW reviewer) -> `docs/v2-gallery/reviews/river-rev4.json`; fix every point under 4.
-2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9); painted river map/title/payoffs wait
-   on order GAME-RIVER-1. DONE since: the Sefer Torah rides on the deck (library picture kkriyah-torah, a sprite at the stern);
-   plain words on the map and end card ("pass", not "mark"; "Calm water (no speed-up, no crates)"); W4 gorge checked at 390 (9 right, 0 errors).
-3. When every point is 4+: `half.js` lines for g4-math/efr5 (W1), mix5 (W2), dec5 (W3), afr5 (W4) and the GAMES entry 'river';
-   then chapter 2 (ufr6 mfr6 dfr6), chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8, then g3 frac and g6-8 integers).
-4. Picture kit GAME-RIVER-1 (8 pictures) SENT by email 2026-12-20 (`docs/art-orders/GAME-RIVER-1.md`). When they arrive in the Art
-   Inbox: check each against the order, add to art/ with catalog rows, swap the stand-ins in game.js (PIC), world.js (pano, buoy
-   texture), map screen on game-river-map.
+1. Screens of chapter 2 (W5-W7 at 1366 and 390, W7 the boss) and a fresh review of chapter 2 -> river-rev7.json; fix under 4;
+   then half.js lines g5-math/ufr6 mfr6 dfr6 -> W5 W6 W7.
+2. Chapter 3 "The Lower River" is BUILT in the bank (W8 adec5 34 items, W9 mdec6 40, W10 dec7 38; cargo: oil barrels for the shul lamps,
+   code stand-in; moods c8 dawn mist, c9 green afternoon, c10 purple dusk). Each meets its lesson's mistake head-on: W8 lining up the
+   ends (2.5 + 1.25 = 1.50) and 2.5 read as 2.05; W9 the point in the wrong place (pick ropes 'auto' fit the boards, so 0.48 and 48 land
+   far apart) and counting one number's places; W10 0.3 x 0.2 = 0.6, and moving only one point when dividing. Checked: chk.js PROBS [],
+   no miss line over 10 words, game-mistakes clean (10 levels, 493 items). Next: screens + monkey of W8-W10, a fresh review (rev8),
+   then half.js lines adec5 -> W8, mdec6 -> W9, dec7 -> W10 (they now point to the Harbour Pilot Q1/Q2: move them, as dec5 was moved).
+   Then chapter 4 (fdp7 dec8), g3-math/dec3 (own level) and the Grade 6-8 integer and number-line rows.
+   Art for chapter 3 still to order (GAME-RIVER-2): oil barrels on the deck, the shul lamps lit for the W10 payoff.
+3. GAME-RIVER-1 art (sent 2026-12-20): when it arrives, check, add to art/ with catalog rows, swap the stand-ins (title, payoffs,
+   finale, pano, map); then a review for story and graphics -> the HoS look link (gate 6).
+4. Still waiting: recorded voices (no game has them); the teacher's view of P.slips (F-LOOP F7).
 
 ## Chapter 1 plan (decided 2026-12-20)
 **Name: The River Run.** Folder `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html), built like Snowline

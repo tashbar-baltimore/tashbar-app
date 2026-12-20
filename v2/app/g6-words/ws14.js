@@ -4,6 +4,12 @@
    curious drops its u: curiosity.
    The sort hides the ending: he hears equip? and picks ment, ity or ship. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
+ places: [ { x: 36, y: 5, w: 12, h: 12, top: true }, { x: 48, y: 5, w: 12, h: 12, top: true }, { x: 60, y: 5, w: 12, h: 12, top: true } ],
+ at: { x: 45, y: 25, w: 34 },
+ grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
+cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws14', skill: 'I can spell words with ment, ity and ship.', builds: 'Unit 13: ive, ative and itive', teams: 'ment|ity|ship',
 say: { equipment: 'e + quip + ment', agreement: 'a + gree + ment', excitement: 'ex + cite + ment', payment: 'pay + ment', movement: 'move + ment', amusement: 'a + muse + ment',
@@ -26,10 +32,9 @@ warm: [ ['ancient', 'The pyramids are very ancient.'], ['different', 'Each snowf
 review: [ ['creative', 'He made a creative card for Bubby.'], ['positive', 'Stay positive and try again.'] ],
 heart: [ ['science', 'We did an experiment in science.'], ['cough', 'Cover your mouth when you cough.'] ],
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Is it ment, ity or ship?',
-hook: { label: 'Thing words', title: 'Ment, ity or ship?', pic: '/pics/core-math-ops0409-today.webp', alt: 'Friends share juice boxes on a bench',
- pair: [ { text: 'Good friends share. That is <b>friendship</b>.', pic: '/pics/core-math-ops0409-today.webp', alt: 'Friends share juice boxes on a bench' },
-         { text: 'The <b>excitement</b> fills the stadium.', pic: '/pics/core-math-pv0502-today.webp', alt: 'Two boys look out at a huge crowd filling a stadium' } ],
- point: 'These endings make a thing word. Ment and ship add on. Ity can change the word.' },
+hook: { label: 'Thing words', title: 'Ment, ity or ship?', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
+ pair: [ { text: 'Five boys work as one. That is <b>friendship</b>.', pic: '/pics/ws6-sc-headline.webp', alt: 'Five boys work together at a headline board' },
+         { text: 'The <b>excitement</b> fills the hall.', pic: '/pics/ws6-sc-election.webp', alt: 'Boys walk down a busy hallway on election day' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The lamp needs ___ to work.</p>', opts: ['electricety', 'electricity'], right: 1, n: 'electricity',
  why: 'electric + ity: <b>electricity</b>.', pay: 'electricity!' },
 teach: [
@@ -37,15 +42,15 @@ teach: [
  { label: 'ity', title: 'Now <em>curiosity</em>.', parts: ['curios', 'ity'], notes: ['Curious drops its u.', 'Then add <b>ity</b>.'], end: 'curios + ity: curiosity.' },
  { label: 'ship', title: 'Now <em>leadership</em>.', parts: ['leader', 'ship'], notes: ['Leader is a whole word.', 'Add <b>ship</b>.'], end: 'leader + ship: leadership.' }
 ],
-who: { kind: 'who', say: 'How do you spell "ability"? Who’s right?', show: '<p class="spsent">He has the ___ to swim far.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'ability' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'ablity' } ], right: 0, c: 'abillity',
- why: 'Able changes to abil: abil + ity. <b>ability</b>.', pay: 'Avi changed able to abil!', hint: 'Able changes to abil.' },
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">He has the ___ to swim far.</p>',
+ opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'ability' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'ablity' } ], right: 0, c: 'abillity',
+ why: 'Able changes to abil: abil + ity. <b>ability</b>.', pay: 'Akiva changed able to abil!', hint: 'Able changes to abil.' },
 we3: { w: 'citizenship', hint: 'It is citizen, then ship.' },
-par: { who: 'Ari', pic: '/pics/core-math-ops0409-today.webp', alt: 'Friends share juice boxes on a bench',
+par: { who: 'Ari', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  text: 'Our class went on a trip. The excitment was huge! We packed our equipmint. The rides gave us lots of amusment. Our Rebbi showed great leadershipp. It was the best activety of the year. Our frendship grew too.',
  fix: [['excitment', 'excitement'], ['equipmint', 'equipment'], ['amusment', 'amusement'], ['leadershipp', 'leadership'], ['activety', 'activity'], ['frendship', 'friendship']] },
-oops: { say: 'Dovid spelled generosity as generousity. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
+oops: { say: 'Benny spelled generosity as generousity. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
  wrote: 'We thanked Zeidy for his <b>generousity</b>.', opts: ['Generous drops its u: generosity.', 'Generosity starts with j.', 'Generosity ends in ment.'], right: 0, n: 'o',
  why: 'generos + ity: <b>generosity</b>.', pay: 'The u drops!', w: 'generosity' },
-done: { say: 'I can spell ment, ity and ship words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find some equipment at home. Spell equipment and friendship.' }
+done: { say: 'I can spell ment, ity and ship words!', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards', home: 'Find some equipment at home. Spell equipment and friendship.' }
 });

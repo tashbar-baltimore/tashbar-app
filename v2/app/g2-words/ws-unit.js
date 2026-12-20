@@ -113,6 +113,17 @@
     var SCN = C.scene || null;
     var BOX = function (o) { o.tiles = tilesOf(o.n); o.boxes = o.n.length + 2; var pc = picOf(o.n); if (pc) o.show = pc + (o.show || ''); if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
     var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
+    /* BUILD IT FROM ITS PARTS (WS6 2026-12-20; opt-in cfg.build, for root and affix units, Levels 6-8): the parts of the word (cfg.say
+       'con + vert') are the tiles, with 2 parts of other words; he puts the parts in order on the scene. Used in the short try and we4. */
+    var PARTS = function (w) { return SAY[w] && / \+ /.test(SAY[w]) ? SAY[w].split(' + ').map(function (p) { return p.trim(); }) : null; };
+    var partOK = function (w) { var p = PARTS(w); if (!p || p.join('') !== w) return false;   /* one part must be the pile's own root or ending (its blank): never a syllable puzzle */
+      var g = G.filter(function (x) { return x.words.indexOf(w) >= 0; })[0]; if (!g || !g.blank) return false;
+      var re = new RegExp('^(?:' + g.blank.replace(/^\^/, '').replace(/\$$/, '') + ')$'); return p.some(function (q) { return re.test(q); }); };
+    var buildParts = function (w, say) { var p = PARTS(w), others = [];
+      shuffle(ALL.filter(partOK)).forEach(function (x) { PARTS(x).forEach(function (q) { if (q.length > 1 && p.indexOf(q) < 0 && others.indexOf(q) < 0 && others.length < 2) others.push(q); }); });
+      var o = BOX({ kind: 'spell', n: w, say: say || 'Build the word from its parts.', hear: hearOf(w), why: '<b>' + p.join(' + ') + '</b> = <b>' + w + '</b>.', short: 'Build "' + w + '"', pay: p.join(' + ') + ' = ' + w + '!' });
+      o.tiles = shuffle(p.concat(others)); o.boxes = p.length + 1; o.chunk = true; return o; };
+    var buildFrom = function (ws) { var ok = (ws || ALL).filter(partOK); return ok.length ? buildParts(P(ok)) : null; };
     var spellSent = function (w) { return BOX({ kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: w + '. ' + SENT[w].replace('___', 'blank'), why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }); };   /* every unit says the word first, like a spelling test (a blank alone can fit two words) */
     var spellClue = function (w) { return BOX({ kind: 'spell', n: w, say: 'Read the clue. Spell the word.', clue: CLUE[w], hear: CLUE[w], why: CLUE[w] + ': <b>' + w + '</b>.', short: 'Clue: ' + CLUE[w], pay: w + '!' }); };
     var spellList = function (pair, say) { return BOX({ kind: 'spell', n: pair[0], say: say || 'Spell it.', hear: pair[0] + '. ' + pair[1] + ' ' + pair[0] + '.', why: spellWhy(pair[0]), short: 'Spell "' + pair[0] + '"' }); };
@@ -146,12 +157,32 @@
     var gi = function (k) { return k % G.length; };
     /* cfg.perLevel (optional, Levels 6-8: 5, so the ladder has 15, STANDARD.md Grades 6-8); every older unit keeps 4 */
     var PER = C.perLevel || 4;
+    /* FILL THE GAP and FIX IT (2026-12-20, WS2's ask; engine pv.js it.parts/it.gap/it.fix): the word is shown in parts, the part its
+       group's rule decides (g.blank) is empty (gap) or wrong (fix); the tiles are that part and the same-sound parts of the other groups,
+       so he must know which spelling this word takes. A look-alike that makes another word of this unit is never a tile. */
+    var keyOf = function (g, w) { if (!g) return null; if (g.blank) { var q = new RegExp(g.blank).exec(w); return q && q[0] ? { index: q.index, 0: q[0] } : null; }   /* no blank: the letters its label names ("short e", "ck") */
+      var t = String(g.tap || '').replace(/^(short|long)\s+/, '').split(/[\s,]+/).filter(function (x) { return /^[a-z]+$/.test(x) && w.indexOf(x) >= 0; })[0]; return t ? { index: w.indexOf(t), 0: t } : null; };
+    var GAPON = !/\/g[6-8]-words\//.test(location.pathname);   /* Levels 6-8 (roots and word parts) keep their own build act (seat WS6) */
+    var ruleOf = function (w) { var g = G[gOf(w)], m = GAPON && keyOf(g, w); if (!m || m[0].length > 4) return null;
+      var MAGIC = /^[aeiouy][^aeiouy]e$/; if (MAGIC.test(m[0])) return null;   /* magic e (o_e) is not one part: those words are spelled whole */
+      var pre = w.slice(0, m.index), post = w.slice(m.index + m[0].length), parts = [pre, m[0], post].filter(Boolean), at = pre ? 1 : 0;
+      var alt = [], ok = function (a) { return a && a !== m[0] && alt.indexOf(a) < 0 && !MAGIC.test(a) && ALL.indexOf(pre + a + post) < 0 && Math.abs(a.length - m[0].length) <= 1; };
+      G.forEach(function (h, j) { if (j === gOf(w)) return; h.words.forEach(function (x) { var q = keyOf(h, x); if (q && ok(q[0])) alt.push(q[0]); }); });
+      /* too few look-alikes: the same part with another vowel (a: e, i, o, u; ance: ence, ince) */
+      shuffle(['a', 'e', 'i', 'o', 'u']).forEach(function (v) { if (alt.length >= 3) return; var k = m[0].search(/[aeiou]/); if (k < 0 || !/^([aeiou]|[aeiou]n[ct]e?)$/.test(m[0])) return;   /* only a short vowel (a: i, o) or an ending like ance (ence): never nonsense like agh */ var a = m[0].slice(0, k) + v + m[0].slice(k + 1); if (ok(a)) alt.push(a); });
+      return alt.length >= 2 ? { parts: parts, at: at, part: m[0], alt: shuffle(alt).slice(0, 3) } : null; };
+    var PART = function (o, w) { var pc = picOf(w); if (pc) o.show = pc; if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
+    var gapItem = function (w) { var r = ruleOf(w); if (!r) return spellHear(w);
+      return PART({ kind: 'spell', n: w, parts: r.parts, gap: [r.at], tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. Put in the missing part.', hear: hearOf(w), why: spellWhy(w), short: 'Fill in "' + w + '"', pay: w + ' is on the word wall!' }, w); };
+    var fixItem = function (w) { var r = ruleOf(w); if (!r) return spellHear(w);
+      return PART({ kind: 'spell', n: w, parts: r.parts, fix: { at: r.at, put: r.alt[0] }, tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. One part is wrong. Tap it, then fix it.', hear: hearOf(w), why: spellWhy(w), short: 'Fix "' + w + '"', pay: 'Fixed: ' + w + '!' }, w); };
+    window.__WSU = { gapItem: gapItem, fixItem: fixItem, ruleOf: ruleOf, ALL: ALL };   /* for checks and looks */
     var LEVELS = [
       { name: 'Level 1: hear it', n: PER, gen: function (k) { return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0)), sameGroup(gi(2))][k]; } },
-      { name: 'Level 2: spell it', n: PER, gen: function (k) { return spellHear(k < G.length ? P(G[k].words) : P(ALL)); } },
+      { name: 'Level 2: spell it', n: PER, gen: function (k) { var w = k < G.length ? P(G[k].words) : P(ALL); return [spellHear, gapItem, fixItem][k % 3](w); } },
       { name: 'Level 3: use it', n: PER, gen: function (k) { return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
     ];
-    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), rhyme(), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
+    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), (C.build && buildFrom()) || rhyme(), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
 
     var S = [];
     /* HoS 2026-12-16: "the point that should be highlighted ... sentence number 1, proudly, prominently displayed ...
@@ -196,6 +227,7 @@
       var k = 0;
       PV.show(sc, STAGE.say(t.title) + '<div class="spboxes" id="tb">' + t.parts.map(function () { return '<span class="spbox"></span>'; }).join('') + '</div><ul class="steps">' + t.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>');
       var more = function () { var bx = PV.$$('#tb .spbox'); if (bx[k]) { bx[k].textContent = t.parts[k]; bx[k].classList.add('on'); } k++;
+          if (k >= t.notes.length) for (var r = k; r < bx.length; r++) { bx[r].textContent = t.parts[r]; bx[r].classList.add('on'); }   /* more parts than notes: the last Show me fills every box left (WS6 review 2026-12-20) */
         var li = PV.$$('.steps li')[k - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
         if (k < t.notes.length) PV.next('Show me', more); else { PV.fb('ok', t.end, false); PV.next(null, done); } };
       PV.next('Show me', more);
@@ -204,17 +236,17 @@
     S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [C.sortHint, false]; PV.ask(sc, sortItem(4), 'learn', PV.go); } });
     S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = [C.who.hint, true]; PV.ask(sc, whoAsk(), 'learn', PV.go); } });
     S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [C.we3.hint, true]; PV.ask(sc, spellHear(C.we3.w), 'learn', PV.go); } });
-    S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rhymes end the same.', true]; PV.ask(sc, rhyme(1), 'learn', PV.go); } });
+    S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var bp = C.build && buildFrom(); PV.nextHint = [bp ? 'Put the parts in order.' : 'Rhymes end the same.', true]; PV.ask(sc, bp || rhyme(1), 'learn', PV.go); } });   /* cfg.build: we4 builds a word from its parts (the rhyme does not test a root unit's rule) */
     /* A SHORT TRY (HoS 2026-12-20, TEACH-PRACTICE-DEEPEN.md 1): a unit with a scene and a game level gets about 6 acts on the scene
        instead of the 18-step ladder; the Snowline level practices the rest. A unit with no game level keeps the full ladder. */
     var TRY = [{ name: 'Try it', n: 6, gen: function (k) { var w = shuffle(ALL);
-      return [sortItem(4), spellHear(P(G[0].words)), spellSent(P(Object.keys(SENT))), spellHear(P(G[1 % G.length].words)), sortItem(Math.min(6, ALL.length)), (CLUE && Object.keys(CLUE).length ? spellClue(P(Object.keys(CLUE))) : spellHear(w[0]))][k]; } }];
+      return [sortItem(4), (C.build && buildFrom(G[0].words)) || gapItem(P(G[0].words)), spellSent(P(Object.keys(SENT))), (C.build && buildFrom(G[1 % G.length].words)) || fixItem(P(G[1 % G.length].words)), sortItem(Math.min(6, ALL.length)), (CLUE && Object.keys(CLUE).length ? spellClue(P(Object.keys(CLUE))) : spellHear(w[0]))][k]; } }];
     var SHORT = function () { var h = PV.half && PV.half(); return !!(SCN && h && h.ready); };   /* its Snowline level is there (games/half.js) */
     S.push({ id: 'practice', sec: 'practice', label: SCN ? 'Try it' : 'Practice', run: function (sc) { PV.ladder(sc, SHORT() ? TRY : LEVELS, PV.go); } });
     var PAR = C.par.fix, n = PAR.length;
     S.push({ id: 'big', sec: 'build', label: 'Fix the note', run: function (sc) {
       var toks = C.par.text.split(/\s+/), cards = [], tail = [];
-      toks.forEach(function (t) { var m = t.match(/^(["“]?)([A-Za-z'’]+)([.,!?"”]*)$/); if (!m) { tail[tail.length - 1] += t + ' '; return; }
+      toks.forEach(function (t) { var m = t.match(/^(["“]?)([A-Za-z'’]+)([.,!?:;"”]*)$/); if (!m) { tail[tail.length - 1] += t + ' '; return; }
         if (m[1] && tail.length) tail[tail.length - 1] += m[1]; cards.push(m[2]); tail.push((m[3] || '') + ' '); });
       PV.ask(sc, { kind: 'findall', inline: true, mark: 'fix', tail: tail, say: C.par.who + '\'s note has ' + n + ' mistakes. Tap them.', show: '<div class="story"><img src="' + C.par.pic + '" alt="' + C.par.alt + '"><div><p>Read ' + C.par.who + '\'s note. Tap each word he spelled wrong.</p></div></div>',
         cards: cards, find: PAR.map(function (p) { return p[0]; }), why: 'The ' + n + ' mistakes: <b>' + PAR.map(function (p) { return p[0]; }).join(', ') + '</b>.', pay: 'You found all ' + n + '!' }, 'learn', PV.go);
@@ -236,15 +268,45 @@
       var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of ' + items.length + '</p>' }); };
       one();
     } });
+    /* TEACH, PRACTICE, DEEPEN 1b (HoS 2026-12-20: "just simply teaching ... no busy work and empty slides"; docs/TEACH-PRACTICE-DEEPEN.md 1b,
+       model g1-math/frev.js): a unit with a scene whose Snowline level is ready (games/half.js MAP) only teaches and checks:
+       Today, Warm-up, Watch me + Together for each way, the try of 6 on the scene, the check. No pair box, no "The point", no Fix the note,
+       no What went wrong, no mixed review: the game practices and deepens. Read from the map itself, so the lesson tests play this shape too.
+       cfg.lean: false keeps the long shape; cfg.today: the one Today line (else hook.title). */
+    var LEAN = (function () { if (!SCN || C.lean === false || !window.HALF || !HALF.map) return false;
+      var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/), h = m && HALF.map[m[1]]; return !!(h && HALF.games && HALF.games[h.game] && HALF.games[h.game].back !== false); })();
+    var groupOfTeach = function (t, i) { var w = t.parts.join('');
+      for (var j = 0; j < G.length; j++) if (G[j].words.indexOf(w) >= 0 || (G[j].blank && new RegExp(G[j].blank).test(w))) return j; return i % G.length; };
+    var watch = function (sc, t) {   /* My turn. Just watch: the boxes fill by themselves, each step said aloud */
+      PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(t.title) + '<div class="spboxes" id="tb">' + t.parts.map(function () { return '<span class="spbox"></span>'; }).join('') + '</div><ol class="demo" id="dmo"></ol>');
+      var k = 0, step = function () { var bx = PV.$$('#tb .spbox'), ol = document.getElementById('dmo'); if (!ol) return;
+        if (k >= t.notes.length) { for (var r = k; r < bx.length; r++) { bx[r].textContent = t.parts[r]; bx[r].classList.add('on'); }
+          ol.insertAdjacentHTML('beforeend', '<li><b>' + t.end + '</b></li>'); STAGE.speak(t.end); PV.next('Your turn! I will help', PV.go); return; }
+        if (bx[k]) { bx[k].textContent = t.parts[k]; bx[k].classList.add('on'); }
+        ol.insertAdjacentHTML('beforeend', '<li>' + t.notes[k] + '</li>'); STAGE.speak(t.notes[k]); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; setTimeout(step, 1500); };
+      setTimeout(step, 700);
+    };
+    if (LEAN) {
+      var L = [];
+      L.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title)); PV.next('Let\'s start'); } });
+      L = L.concat(S.filter(function (x) { return /^review/.test(x.id); }).slice(0, 2));
+      C.teach.forEach(function (t, i) { var g = G[groupOfTeach(t, i)];
+        L.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, t); } });
+        L.push({ id: 'we' + (i + 1), sec: 'together', label: 'Together', run: function (sc) { var w = shuffle(g.words.filter(function (x) { return x !== t.parts.join(''); }))[0] || P(g.words);
+          var tl = g.reTry ? g.reTry.replace('#', t.parts.join('')) : t.end; PV.nextHint = [tl, true]; PV.ask(sc, spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });
+      });
+      L.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, TRY, PV.go); } });
+      S = L;
+    }
     var stars = 1;
     S.push({ id: 'check', sec: 'check', label: 'Spelling test', run: function (sc) {
       PV.show(sc, STAGE.say('Now your <em>spelling test</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass. Tap 🔊 to hear again.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
     } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
+      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' + (LEAN ? '' :
         '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>The words you fixed in ' + C.par.who + '\'s note</b></p><div class="product">' +
-        PV.log.product.map(function (o) { return '<div class="slip"><s>' + o.from + '</s><b>' + o.to + '</b></div>'; }).join('') + '</div>' +
+        PV.log.product.map(function (o) { return '<div class="slip"><s>' + o.from + '</s><b>' + o.to + '</b></div>'; }).join('') + '</div>') +
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
@@ -261,21 +323,22 @@
       };
       one();
     } : function (sc, back) {
-      var gs = G.slice(0, 3), k = 0;
-      var lit = function (w, g) { if (g.blank) { var m = new RegExp(g.blank).exec(w); if (m) return w.slice(0, m.index) + '<mark class="wslit">' + m[0] + '</mark>' + w.slice(m.index + m[0].length); }
+      var gs = G.slice(0, 4), k = 0;   /* every pile, up to 4 (a 4-pile unit re-teaches its 4th too: WS6 review 2026-12-20) */
+      var lit = function (w, g) { if (g.reLit) { var r = new RegExp(g.reLit).exec(w); if (r) return w.slice(0, r.index) + '<mark class="wslit">' + r[0] + '</mark>' + w.slice(r.index + r[0].length); }   /* group.reLit: what to light up (WS4) */
+        if (g.blank) { var m = new RegExp(g.blank).exec(w); if (m) return w.slice(0, m.index) + '<mark class="wslit">' + m[0] + '</mark>' + w.slice(m.index + m[0].length); }
         var t = String(g.tap).replace(/^(short|long)\s+/, '').split(/[\s,]+/).filter(function (x) { return /^[a-z]+$/.test(x) && w.indexOf(x) >= 0; })[0];   /* "short e" lights the e in pet */
         if (t) { var at = w.indexOf(t); return w.slice(0, at) + '<mark class="wslit">' + t + '</mark>' + w.slice(at + t.length); } return w; };
       var one = function () {
         if (k >= gs.length) { back(); return; }
         var g = gs[k], ws = shuffle(g.words), a = ws[0], b = ws[1] || ws[0];
-        PV.show(sc, STAGE.say('Look. <em>' + g.tap + '</em>.') + '<div class="wsre">' + picOf(a) + '<p class="wsbig">' + lit(a, g) + '</p></div>');
+        PV.show(sc, STAGE.say(g.reSay || ('Look. <em>' + g.tap + '</em>.')) + '<div class="wsre">' + picOf(a) + '<p class="wsbig">' + lit(a, g) + '</p></div>');
         setTimeout(function () { STAGE.speak(a + '. ' + sounds(a) + '. ' + a + '.'); }, 300);
-        PV.next('Now you', function () { PV.nextHint = ['It has ' + g.tap + ', like ' + a + '.', true]; PV.ask(sc, spellHear(b, 'Write it. It has ' + g.tap + ', like ' + a + '.'), 'learn', function () { k++; one(); }); });
+        PV.next('Now you', function () { var tl = g.reTry ? g.reTry.replace('#', a) : 'It has ' + g.tap + ', like ' + a + '.'; PV.nextHint = [tl, true]; PV.ask(sc, spellHear(b, 'Write it. ' + tl), 'learn', function () { k++; one(); }); });
       };
       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one);
     };
     if (!document.getElementById('wsre-css')) { var rs = document.createElement('style'); rs.id = 'wsre-css'; rs.textContent = '.wsre{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.wsre .wspic img{max-height:180px}.wsbig{font-size:72px;font-weight:900;letter-spacing:4px;margin:10px 0;color:#2c3e66}.wslit{background:#ffe27a;color:#b5321b;border-radius:10px;padding:0 6px}'; document.head.appendChild(rs); }
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, guide: C.guide, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game || (LEAN ? 'snowline' : undefined), lean: LEAN, guide: C.guide, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
       /* the unit's story pictures beside every screen that shows none of its own (STANDARD.md: no screen only words) */
       photos: C.photos || [[C.hook.pic, C.hook.alt], [C.par.pic, C.par.alt]] }); });
   };

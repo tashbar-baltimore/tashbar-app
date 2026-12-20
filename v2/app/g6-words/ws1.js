@@ -3,6 +3,12 @@
    New rule: a Greek root holds the meaning and keeps its spelling: tele = far, phon = sound, graph = write, scope = look at. In these roots ph says /f/.
    The sort hides the root: he hears the word and finds the root by its sound and meaning. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
+ places: [ { x: 28, y: 5, w: 18, h: 12, top: true }, { x: 50, y: 5, w: 18, h: 12, top: true }, { x: 86, y: 5, w: 18, h: 12, top: true } ],
+ at: { x: 87, y: 55, w: 20 },
+ grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[6,93],[70,93],0] } },
+cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws1', skill: 'I can spell words with the Greek roots tele, phon, graph and scope.', builds: 'Level 5, Unit 26: Latin roots', teams: 'tele|phon|graph|scope|ph',
 say: { telephone: 'tele + phone (ph says /f/)', microphone: 'micro + phone', saxophone: 'saxo + phone', symphony: 'sym + phon + y', headphones: 'head + phones', phonics: 'phon + ics',
@@ -26,10 +32,9 @@ warm: [ ['comfortable', 'The new couch is comfortable.'], ['invisible', 'Air is 
 review: [ ['transport', 'Trucks transport food to the store.'], ['inspect', 'Abba will inspect the sukkah.'] ],
 heart: [ ['island', 'We sailed to a small island.'], ['busy', 'The kitchen is busy before Shabbos.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Which root do you hear?',
-hook: { label: 'Look far, look close', title: 'Greek roots carry meaning.', pic: '/pics/brass-telescope-on-stand.webp', alt: 'An old brass telescope on a stand',
+hook: { label: 'Look far, look close', title: 'Greek roots carry meaning.', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
  pair: [ { text: 'A <b>telescope</b> looks far.', pic: '/pics/brass-telescope-on-stand.webp', alt: 'An old brass telescope on a stand' },
-         { text: 'A <b>microscope</b> looks close.', pic: '/pics/classic-microscope.webp', alt: 'A microscope on a table' } ],
- point: 'Scope means look at. Tele means far. Micro means small. Each root keeps its spelling in every word.' },
+         { text: 'A <b>microscope</b> looks close.', pic: '/pics/classic-microscope.webp', alt: 'A microscope on a table' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We saw the moon through a ___.</p>', opts: ['teleskope', 'telescope'], right: 1, n: 'telescope',
  why: 'tele + scope: <b>telescope</b>.', pay: 'telescope!' },
 teach: [
@@ -37,15 +42,15 @@ teach: [
  { label: 'graph', title: 'Now <em>autograph</em>.', parts: ['auto', 'graph'], notes: ['First part: <b>auto</b>, self.', 'Root: <b>graph</b>, write. Spell it with ph.'], end: 'auto + graph: autograph. Your name, written by you.' },
  { label: 'scope', title: 'Now <em>microscope</em>.', parts: ['micro', 'scope'], notes: ['First part: <b>micro</b>, small.', 'Root: <b>scope</b>, look at. Spell it with a c.'], end: 'micro + scope: microscope. It looks at small things.' }
 ],
-who: { kind: 'who', say: 'How do you spell "paragraph"? Who’s right?', show: '<p class="spsent">Read the first ___ of the story.</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'paragraph' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'paragraf' } ], right: 0, c: 'parragraph',
- why: 'The root is graph: it ends in ph, and para has one r. <b>Paragraph</b>.', pay: 'Chaim kept the root!', hint: 'Spell the root graph with ph.' },
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Read the first ___ of the story.</p>',
+ opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'paragraph' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'paragraf' } ], right: 0, c: 'parragraph',
+ why: 'The root is graph: it ends in ph, and para has one r. <b>Paragraph</b>.', pay: 'Yoni kept the root!', hint: 'Spell the root graph with ph.' },
 we3: { w: 'periscope', hint: 'It is peri, then scope.' },
-par: { who: 'Yehuda', pic: '/pics/milky-way-night-sky.webp', alt: 'A dark night sky full of stars',
+par: { who: 'Yehuda', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
  text: 'Last night Zeidy set up his telescoap in the yard. We saw the moon up close. I called my friend on the telefone. He came over with his microscop. He showed me a biografy of a great rav. Then I wrote a paragraf about the night. Zeidy signed it with his autograf.',
  fix: [['telescoap', 'telescope'], ['telefone', 'telephone'], ['microscop', 'microscope'], ['biografy', 'biography'], ['paragraf', 'paragraph'], ['autograf', 'autograph']] },
-oops: { say: 'Avi spelled microscope as microskope. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+oops: { say: 'Akiva spelled microscope as microskope. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
  wrote: 'A <b>microskope</b> makes tiny things look big.', opts: ['Microscope starts with mike.', 'The root is scope: spell it with a c.', 'Microscope ends in a p.'], right: 1, n: 'c',
  why: 'micro + scope: <b>microscope</b>.', pay: 'Keep the root whole!', w: 'microscope' },
-done: { say: 'I can spell words with Greek roots!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find 3 things at home with a Greek root. Spell each one.' }
+done: { say: 'I can spell words with Greek roots!', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles', home: 'Find 3 things at home with a Greek root. Spell each one.' }
 });

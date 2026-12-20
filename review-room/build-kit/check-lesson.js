@@ -80,6 +80,9 @@ qs.forEach(({ s, a, check, nextDay }) => {
   // the hint must teach the move, never quote the proof (audit A7)
   const h = (a.hint || '') + ' ' + (a.pickHint || '');
   (proofs || []).forEach(x => { const xs = toks(x).map(norm); for (let i = 0; i + 4 <= xs.length; i++) if (spans(h, xs.slice(i, i + 4).join(' ')).length) { add('FAIL', 'misses-teach', `${label}: the hint quotes the proof ("${xs.slice(i, i + 4).join(' ')}"). Teach the move instead.`); break; } });
+  // an inference is a good guess from clues, never a rule about all people (audit 2026-12-20: Gedalya's face-down paper was explained
+  // "A boy proud of his mark would show it off"; a modest boy hides a good mark too)
+  ['showWhy', 'why', 'hint', 'pickHint'].forEach(k => { if (/\b(a|any|every|no)\s+(boy|person|kid|child|man|one)\b[^.]{0,60}\b(would|always|never)\b/i.test(a[k] || '')) add('FAIL', 'inference-overclaim', `${label}: the ${k} states a rule about all people ("${(a[k] || '').slice(0, 60)}..."). Say what the clues point to, as a good guess.`); });
   // the right choice should not name the proof (audit A2)
   if (a.choices) { const pw = new Set(proofs.flatMap(x => toks(x).map(norm)).filter(w => w.length > 3 && !STOP.has(w)).map(stem)); const named = toks(a.answer).map(norm).filter(w => w.length > 3 && !STOP.has(w)).map(stem).filter(w => pw.has(w)); if (named.length > 1) add('WARN', 'right-names-proof', `${label}: the right choice uses the proof's own words (${named.join(', ')}). Say it as a conclusion.`); }
   if (a.choices) {

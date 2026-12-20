@@ -12,3 +12,21 @@
 - **Level 1 maker (`l1-unit.js`) upgraded:** `cfg.scene` names a world (hop, pita, ship, reads, snack, tooth, ding, cake, sukkah, snow, barn); spelling and one-sound items go onto the world's blank board, sorts onto its three places (two piles use the outer two), the world's piece grows; short try of 6 when the Snowline level is there; its own "teach it again" (the word big with its vowel lit, said sound by sound, then he spells another). Every unit has its world; neighbours never share one. Practice step 3 in pattern units now mixes other words (M3d on ws16b fixed).
 - **Checks:** `mistakes.js g1-words`: 21 lessons, 0 found. Looked at ws1, ws4, ws9, ws15 at 1366 and 390 (spell on the board, sort onto shelves and stands).
 - **Engine:** `sort.places` may be longer than the piles; placed cards shrink to fit the place.
+
+## 2026-12-20, review 1 of Level 1 (docs/v2-all/reviews/ws1-level1-rev1.json) and fixes (WS1)
+- Scores: correct 4-5, words 4, feel 3-4, pair 3-4, fit 3-5. Fail: feel under 4 on ws8, ws15, ws16b; pair under 4 on ws1, ws4, ws8, ws9.
+- FIXED (WS1): pattern units no longer ask an off-skill rhyme (they find today's pattern instead); unclear photo cards out of the sorts
+  (match, chess, chicks, sheep, bat, horse; in: chips bowl, chair, shelf, popcorn, milk); "nab" and "Sort by the vowel sound" reworded;
+  spelling on the scene keeps Check on the screen (pv.js `pv-sponsc`, 390x844 and 1366x768 measured); ws16b piles on the mirror, bigger doors (ding) and barn openings.
+- Checks after: check-keys 0 fails; mistakes g1-words 21 lessons 0 found; play test of the 10 changed lessons 20 oks, 0 fails; the full Level 1 play test before these fixes 42 oks, 0 fails.
+- FOR WS7 (Snowline, pair): the Level 1 Snowline levels only read a word and pick a gate; the lessons' act is spelling. The game needs a spelling step
+  (build the word to open the gate), and gates that differ by the rule (ws9: cap / cape / cop, not game / same / name). The intro words
+  ("buried in snow", "Slope challenge") are too hard for Grade 1.
+- Next (WS1): a second fresh review of ws8, ws15, ws16b (feel) once WS7 has the spelling step in; then take g1-words off mistakes-baseline.json.
+- 2026-12-20 (WS1): WS2's ask is IN: fill the gap and fix it (CHANGES.md). Played: g2 ws1, ws12; g4 ws5, ws12; g5 ws20; g8 ws3; g1 ws9 (14 oks, 0 fails), reteach path on g4 ws12; mistakes counts unchanged. Split / snap parts already exist (`C.build`). Next for WS1: Level 1 second review after WS7's spelling step; then help where a seat is quiet (Level 3 waits only for its pictures WS3-1/2).
+
+## 2026-12-20, Kindergarten reading K-R1..K-R15 (WS1)
+- Built `v2/app/k-read/` (maker `kr-unit.js`; edit the table in `mk.js`, then `node v2/app/k-read/mk.js`). Acts: tap the pictures that start like the key picture; put pictures on two piles on the scene by first sound; find the letter among look-alikes; rhyme; clap and sort 1/2/3; order left to right; build a word on the scene board.
+- Checks: mistakes k-read 15 lessons 0 found; play test all 15 at 1366 and 390 with misses (30 oks, 0 fails); reteach path (r3, r5, r14) 0 fails; half.js passes.
+- Program: Word Study grade K = 15 built rungs + 16 planned rows (K-R16..K-R46, waiting for their K ABC games, Units 4-14).
+- Open: (1) a fresh review of K-R lessons; (2) the scenes are the Grade 1 storybook scenes (order WS1-1); K-only scenes would keep K and Grade 1 apart; (3) K-R16 on: the lesson maker is ready, each rung needs only its table line once its K ABC game exists (Unit 4 is on branch `v2-k-abc-unit4`).
