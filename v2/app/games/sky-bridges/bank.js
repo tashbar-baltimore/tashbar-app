@@ -667,7 +667,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     /* tran9: slide: add to x and y; flip over the x-axis: y changes sign; over the y-axis: x changes sign; half turn: both; quarter turn clockwise: (x, y) \u2192 (y, \u2212x) */
     X.MV = function () { var o = [];
       [[2, 5, 4, 'right', 'x', 6], [-3, 1, 7, 'right', 'x', 4], [6, 2, 5, 'up', 'y', 7], [1, -4, 9, 'up', 'y', 5], [8, -2, 3, 'left', 'x', 5], [-1, 9, 6, 'down', 'y', 3]].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')';
-        add(o, x[5], 'Slide ' + P + ' ' + x[3] + ' ' + x[2] + '. New ' + x[4] + ' = {in}', 'Slide the point ' + P + ' ' + x[2] + ' ' + x[3] + '. What is the new ' + x[4] + '?', (x[4] === 'x' ? S(x[0]) : S(x[1])) + (x[3] === 'right' || x[3] === 'up' ? ' + ' : ' \u2212 ') + x[2] + ' = ' + x[5] + '.', x[4] === 'x' ? Math.abs(x[1]) + x[2] : Math.abs(x[0]) + x[2]); });
+        add(o, x[5], 'Slide ' + P + ' ' + x[3] + ' ' + x[2] + '. New ' + x[4] + ' = {in}', 'Slide the point ' + P + ' ' + x[2] + ' ' + x[3] + '. What is the new ' + x[4] + '?', (x[4] === 'x' ? S(x[0]) : S(x[1])) + (x[3] === 'right' || x[3] === 'up' ? ' + ' : ' \u2212 ') + x[2] + ' = ' + x[5] + '.', x[3] === 'left' || x[3] === 'down' ? (x[4] === 'x' ? x[0] : x[1]) + x[2] : x[4] === 'x' ? Math.abs(x[1]) + x[2] : Math.abs(x[0]) + x[2]); });   /* left or down: he adds instead of taking away */
       [[4, -3, 'x'], [-5, -2, 'x'], [7, -6, 'x'], [-5, 2, 'y'], [-8, 3, 'y'], [-2, -9, 'y']].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', y = x[2] === 'x', n = y ? -x[1] : -x[0];
         add(o, n, 'Flip ' + P + ' over the ' + x[2] + '-axis. New ' + (y ? 'y' : 'x') + ' = {in}', 'Flip the point ' + P + ' over the ' + x[2] + '-axis. What is the new ' + (y ? 'y' : 'x') + '?', 'Over the ' + x[2] + '-axis, ' + (y ? 'y' : 'x') + ' changes sign: ' + S(y ? x[1] : x[0]) + ' becomes ' + n + '.', y ? Math.abs(x[0]) : Math.abs(x[1])); });
       [[4, -3, 'x'], [-6, 5, 'y'], [9, -2, 'x']].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', y = x[2] === 'x', n = y ? x[0] : x[1];   /* the one that stays */
@@ -830,7 +830,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       [40, 'Box plot 20, 35, 40, 55, 80. Half are at most {in}', 'A box plot shows 20, 35, 40, 55, 80. Half the data is at most what number?', 'The median: 40.', 55],
       [35, 'Box plot 20, 35, 40, 55, 80. A quarter are below {in}', 'A box plot shows 20, 35, 40, 55, 80. A quarter of the data is below what number?', 'Q1: 35.', 20],
       [7, 'Box plot 2, 6, 10, 13, 20. IQR = {in}', 'A box plot shows 2, 6, 10, 13, 20. What is the interquartile range?', '13 \u2212 6 = 7.', 18],
-      [8, 'Mean of 4, 8, 9, 11 = {in}', 'What is the mean of 4, 8, 9 and 11?', '4 + 8 + 9 + 11 = 32. \u00f7 4 = 8.', 9],
+      [8, 'Mean of 4, 8, 9, 11 = {in}', 'What is the mean of 4, 8, 9 and 11?', '4 + 8 + 9 + 11 = 32. \u00f7 4 = 8.', 32],
       [5, 'Mode of 3, 5, 5, 7, 9 = {in}', 'What is the mode of 3, 5, 5, 7, 9?', 'Two are 5: the mode is 5.', 7],
       [18, 'Range of 12, 30, 18, 25 = {in}', 'What is the range of 12, 30, 18, 25?', '30 \u2212 12 = 18.', 13],
       [6, 'Rain days: 4, 9, 2, 7, 5, 11, 6. Median = {in}', 'Rain days each month: 4, 9, 2, 7, 5, 11, 6. What is the median?', 'In order: 2, 4, 5, 6, 7, 9, 11. The 4th: 6.', 7]]);
