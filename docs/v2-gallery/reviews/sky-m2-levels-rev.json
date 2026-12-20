@@ -1287,5 +1287,138 @@
       "Optional, help.js EXK.QU2 and EXK.MV2: give 'Floor' cards and the quarter-turn card their own patterns."
     ],
     "verdict": "Ingredient 11 as a boy meets it is now 4 for CH, SI, PA and CS, and 3 for QU, RD, MV and BP. QU and MV are down only from the shared speech bug; RD and BP from coarse mistake kinds. TW passes ingredient 11 but fails plain words on one new item. No answer is wrong."
+  },
+  "rev4": {
+    "date": "2026-12-20, after 146cada11 (M4 rev3 game fixes, M2 kind split and TW2 minyan)",
+    "method": "Pulled claude/v2-all. Read game.js sayMath, miss() (mistake key = level : kind : slip or off-by bucket) and pickRun (mix filter). Ran sayMath on the QU, QU2, MV and MV2 miss lines and why lines. Listed SKYHELP.kind for QU2, MV2, RD2, BP2 and TW2. Checked SKYBANK.slip (d[5]) on every item of the 18 M2 levels: none is empty or 0 or less, and exactly one equals the answer.",
+    "answers_wrong_total": 0,
+    "confirmed": [
+      "sayMath: \"(−3, 2) to (5, 2): 8 units\" is now spoken \"( minus 3, 2) to (5, 2): 8 units\". \"8 − (−4) = 12\" is spoken \"8 take away ( minus 4) = 12\". The why lines read right too (\"8 take away 1 = 7\").",
+      "pickRun: the mix is only passed levels, or rung 1 of the same skill.",
+      "Send-back fires on the same level, the same kind and the same mistake: the card's slip again, or off the same way by the same amount (1, 2, a ten, or far).",
+      "The kinds are split. RD2: simplify / x10 and x100 / ends / root / pie. BP2: median and half / Q1 and quarter / IQR / range / spread / mean / mode. QU2: the floor card has its own kind. MV2: the quarter turn has its own kind.",
+      "TW2 item 12: \"45 men at Mincha, 15 leave. Stay for Maariv = {in}\" (30, slip 60). Plain and right."
+    ],
+    "slips": {
+      "summary": "The slips are real mistakes on almost every card: adding instead of subtracting, forgetting ÷ years or ÷ 3, using the diameter, not simplifying, the unsorted middle, IQR and range swapped, counting clockwise, the other grade's share. Two of them must be fixed; a few are weak but harmless, because a weak slip only means the off-by rule catches the repeat instead.",
+      "must_fix": [
+        "MV item 4, \"Slide (8, −2) left 3. New x\": the slip (|y| + 3 = 5) equals the answer 5. The real mistake on a left slide is adding: 8 + 3 = 11.",
+        "MV item 5, \"Slide (−1, 9) down 6. New y\": the slip 7 (|x| + 6) is weak. The real mistake is 9 + 6 = 15. Fix in bank.js X.MV: for left and down slides, slip = the start + the move."
+      ],
+      "weak_optional": [
+        "QU, quadrant 1 and 3 cards (slip 2 and 4): counting clockwise does not change 1 or 3, so these slips are not real; acceptable.",
+        "RD, the {in}/9 cards (slip 44, 22): weak.",
+        "BP, Q1 (slip = the 3rd value): weak.",
+        "CH bag cards (slip = the red count, e.g. 3 for 30%): weak but believable.",
+        "CH2 \"25% of 80\" (slip 25), PA2 \"3 equal angles\" (slip 90): weak.",
+        "BP2 \"Mean of 4, 8, 9, 11\" (slip 9): use 32 (forgot ÷ 4)."
+      ]
+    },
+    "table": {
+      "CH": {
+        "same_skill": 5,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass"
+      },
+      "QU": {
+        "same_skill": 4,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass"
+      },
+      "SI": {
+        "same_skill": 5,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 5,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass"
+      },
+      "RD": {
+        "same_skill": 5,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass"
+      },
+      "MV": {
+        "same_skill": 4,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass (fix the two slide slips)"
+      },
+      "PA": {
+        "same_skill": 4,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 5,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass"
+      },
+      "CS": {
+        "same_skill": 5,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 5,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass"
+      },
+      "BP": {
+        "same_skill": 5,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass"
+      },
+      "TW": {
+        "same_skill": 4,
+        "every_round": 4,
+        "why_shown": 4,
+        "send_back": 4,
+        "climbs": 4,
+        "earlier_skills": 4,
+        "ingredient_11_as_met": 4,
+        "plain_words": 4,
+        "verdict": "Pass"
+      }
+    },
+    "fixes_still_needed": [
+      "bank.js X.MV: left and down slides take \"the start + the move\" as the slip (item 4: 11, item 5: 15). Today item 4's slip is the answer itself.",
+      "Optional: BP2 mean slip 9 → 32; leave the other weak slips."
+    ],
+    "verdict": "All 9 M2 skills now reach 4 on ingredient 11 as a boy meets it, and 4 on plain words. No answer is wrong. One small fix remains: the MV left and down slide slips."
   }
 }

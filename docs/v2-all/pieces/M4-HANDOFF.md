@@ -49,6 +49,16 @@ Seat M4, session_01Ub8m74rdbD4AdrvAk2kRrp, lock `claude/claim-math-M4`, taken 20
 - A short level never repeats a card in one road: it deals its own cards once, then earlier skills (the 4 levels before) are mixed in.
 - game-mistakes G7c on D1 (random): `choices` never leaves the right beam as the only long one; game-mistakes sky clean 3 of 3 runs. Sky test run 10: FAILS 0, OKS 15.
 
+## 2026-12-20 13:50 UTC: review SKY-M4 rev3 (fresh agent, new rules): 9 of 11 at 4; story 3, It teaches 3; pairs EQ 3, OE 3, PT EL AZ PU PY 4
+- File `docs/v2-gallery/reviews/sky-m4-rev3.json` (it played a build from before the why-line fix).
+- It teaches: the why line under the card (done before); the teach card now fires on the SAME mistake twice (the lesson's slip again, or off the same way and amount: `SKYBANK.slip`, `how` in miss()), not on the same kind of card. A new fact after a miss reads "One more like it", not "Again".
+- Pairs: EQ is now the lesson's own range (sums to 10, + both sides, "Check: ... Each side =", "not true. Fix it"); the bigger cards moved to a new level EQ2 (teens, take away, the blank first). OE now asks him to decide: "Which is odd?" / "Which is even?" (with its own three numbers as the choices), socks into pairs with one left over, count by 2s; the slip is calling the wrong one.
+- Story: a road that opens but does not end its chapter says its own chapter line (`CHMID`); chapter ends keep their payoff lines. The pictures still wait on GAMES-SKY-7 (emailed).
+- M2 rev3: "minus" before a number, "take away" between numbers (`sayMath`); a short road mixes only levels he passed or rung 1 of the same skill.
+- Sky test run 13: FAILS 0, OKS 15. game-mistakes sky clean.
+- Left small: c9 snow reads as grey gravel; c7 and c11 look alike; Reb Ezra cut at 390; Storm Gate banner before the night is dark.
+
 ## Next step
+- Fresh re-score of It teaches + EQ and OE pairs (rev4). Then GAMES-SKY-7 pictures when they arrive (story). Then the small looks above.
 - Sky test run 9 (send-back): FAILS 0, OKS 15 (2 roads show the teaching coming back). Next: fresh review of ingredient 11 + story/new + feel/pair. F2: play lesson then level for EQ OE PT EL AZ PU RO SD BX ES PY.
 - Sky test run 7 on this code: FAILS 0, OKS 15. Then a fresh re-score of "something new" (and the rest). When GAMES-SKY-7 arrives: check each, add to art/ with catalog rows, point CHPIC c1-c11 at game-sky-pay-<ch>, look at 1366 and 390, ask a re-score of story.
