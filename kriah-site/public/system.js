@@ -80,7 +80,8 @@ function blame(S, ids, day){ const C = CO(), Y = sys(S), recent = (Y.miss||[]).f
 /* ---------- the repair lesson (PROMPT B5) ----------
    A beat is never repaired alone (PROOF F3: a soft בַ cannot stand alone): its newer part (the letter or the nekudah) is.
    A repair that fails twice stops (PROOF F2): the grown-up sees it as a sign worth checking, and it is not repaired again for a week. */
-function coreOf(id){ if(!id.startsWith('B:')) return id; const C = CO(), parts = [...C.skillsOf(id.slice(2))].filter(x=>!x.startsWith('B:') && !x.startsWith('RU:'));
+function coreOf(id){ if(!id.startsWith('B:')) return id; const C = CO(), own = C.SEQ[C.teachOf(id)]; if(own && own.set && poolFor(id, own.i+1).length >= 2) return id;   // a beat a set teaches (Part B): its own set is its repair
+  const parts = [...C.skillsOf(id.slice(2))].filter(x=>!x.startsWith('B:') && !x.startsWith('RU:'));
   return parts.sort((a,b)=>C.teachOf(b)-C.teachOf(a))[0] || id; }
 function repairCheck(S, id0, day){ const Y = sys(S), C = CO(); if(missRun(S, id0) < TUNE.repairRun) return;
   const id = coreOf(id0), t = C.teachOf(id); if(t<0) return;
@@ -154,13 +155,22 @@ function placeSections(){ return PSEC || (PSEC = placeSectionsOf()); }   // fixe
 function placeSectionsOf(){ const C = CO(), SEQ = C.SEQ, lastLetter = SEQ.reduce((m,s,i)=>s.u<=2 && s.n ? i : m, 0), out = [];
   const known = i => C.knownAfter(i), canAt = (w, i) => C.can(w, known(i));
   // letters, in course order: each letter by its name and sound (the closed-beat rule goes with the rules)
-  out.push({id:'letters', name:'Letters', items: SEQ.filter(s=>s.u<=2 && s.n && s.n.some(t=>C.NAME[t])).flatMap(s => s.n.filter(t=>C.NAME[t]).map(t => ({lesson:s.i, skill:C.sid(t), show:t, say:C.NAME[t]+' — '+(C.V[t]||'quiet'), kind:'name'})))});
+  // and each pair of look-alikes he learns to tell apart (TW:, Part A side by side, LADDER.md): one "point to" card
+  const twCard = (s, id) => { const [a, b] = id.slice(3).split('|').sort((x,y)=>C.teachOf(C.sid(x))-C.teachOf(C.sid(y))); /* he points to the one he met first */ return {lesson:s.i, skill:id, show:b+'   '+a, say:C.NAME[a], kind:'pick', ask:'Which one is '+C.NAME[a]+'?', answer:a}; };
+  out.push({id:'letters', name:'Letters', items: SEQ.filter(s=>s.u<=2 && s.n).flatMap(s => s.n.filter(t=>C.NAME[t]).map(t => ({lesson:s.i, skill:C.sid(t), show:t, say:C.NAME[t]+' — '+(C.V[t]||'quiet'), kind:'name'}))
+    .concat(s.cmp ? (s.teaches||[]).filter(id=>id.startsWith('TW:')).map(id=>twCard(s, id)) : []))});
   // nekudos: each one in two beats (with letters he has met by then) and a real word
   const nekL = SEQ.filter(s=>s.n && s.teaches.some(id=>id.startsWith('N:')));
-  out.push({id:'nekudos', name:'Nekudos', items: nekL.flatMap(s => { const id = s.teaches.find(x=>x.startsWith('N:')), t = id.slice(2), at = Math.max(s.i, lastLetter)+1;
-    const beats = (s.i===0 ? ['בּ','א'] : ['מ','שׁ']).map(c => t==='shuruk' ? c+'וּ' : t==='cholamvav' ? c+'וֹ' : c+C.NEK[t][0]).map(b => ({show:b, say:C.sayOf(b), kind:'beat'}));
+  const I = LISTS(), LL = I && (I.ITEMS || I.LESSONS);
+  const setCards = i0 => { const out2 = []; for(let i=i0; i<=i0; i++){ const s = SEQ[i], L = LL && LL[s.id]; if(!L) continue;
+      const xs = (L.youdo||[]).concat(L.check||[]).filter(it => it.kind!=='pick' && it.kind!=='row' && [...C.skillsOf(it.show, it.kind)].every(x=>{ const t=C.teachOf(x); return t>=0 && t<=s.i; }));
+      const mine = it => [...C.skillsOf(it.show, it.kind)].find(x=>x.startsWith('B:') && C.teachOf(x)===s.i);
+      const two = xs.filter(mine).slice(0, 1); two.forEach(it => out2.push(Object.assign({lesson:s.i, skill:mine(it)}, it))); } return out2; };
+  out.push({id:'nekudos', name:'Nekudos', items: nekL.flatMap(s => s.teaches.filter(x=>x.startsWith('N:')).map(id => [s, id])).flatMap(([s, id]) => { const t = id.slice(2), at = Math.max(s.i, lastLetter)+1;   // every nekudah of the lesson (2.0 plan: Kometz and Pasach come together)
+    const beats = (s.i===0 || s.set ? ['בּ','א'] : ['מ','שׁ']).map(c => t==='shuruk' ? c+'וּ' : t==='cholamvav' ? c+'וֹ' : c+C.NEK[t][0]).map(b => ({show:b, say:C.sayOf(b), kind:'beat'}));
     const word = C.WORDS.filter(w=>C.skillsOf(w.show).has(id) && canAt(w.show, Math.max(s.i, lastLetter))).sort((a,b)=>a.show.length-b.show.length)[0];
     return beats.concat(word?[word]:[]).filter(it=>C.can(it.show, known(at-1))).map(it => Object.assign({lesson:s.i, skill:id}, it)); })});
+  { const nk = out[out.length-1]; nk.items = nk.items.concat(SEQ.filter(s=>s.set && !(s.n||[]).length).flatMap(s=>setCards(s.i))).sort((a,b)=>a.lesson-b.lesson); }   // each set (Part B) after its nekudos
   // rules: at least 4 real words each, only letters and nekudos that come before the rule (or the whole Alef-Beis)
   const ruleL = SEQ.filter(s=>s.n && s.teaches.some(id=>id.startsWith('RU:')));
   out.push({id:'rules', name:'Reading rules', items: ruleL.flatMap(s => { const id = s.teaches.find(x=>x.startsWith('RU:')), i = Math.max(s.i, lastLetter);
@@ -185,7 +195,7 @@ const isHole = r => r.miss >= 2;
 function placeHoles(P){ const t = placeTally(P); return Object.keys(t).filter(id=>isHole(t[id])).sort((a,b)=>t[a].lesson-t[b].lesson).map(id=>({id, lesson:t[id].lesson})); }
 function placeTrouble(P, secId){ const t = placeTally(P); return Object.keys(t).filter(id=>t[id].sec===secId).reduce((n,id)=>{ const r=t[id]; return n + (r.right && r.miss<2 ? 0 : Math.min(r.miss, 2)); }, 0); }
 function againItem(it, P){ const t = placeTally(P), bad = new Set(Object.keys(t).filter(id=>t[id].miss && id!==it.skill)), nf = x => CO().nfc(x);
-  const pool = poolFor(it.skill, needsUpTo(it)+1).filter(x => nf(x.show)!==nf(it.show) && x.kind!=='pick' && x.kind!=='name' && ![...PSK(x)].some(id=>bad.has(id)));
+  const pool = poolFor(it.skill, needsUpTo(it)+1).filter(x => nf(x.show)!==nf(it.show) && (x.kind!=='pick' || /^(L|TW):/.test(it.skill)) && x.kind!=='name' && ![...PSK(x)].some(id=>bad.has(id)));
   const len = x => x.show.replace(/[^\u05D0-\u05EA]/g,'').length, kindRank = x => ({beat:0, made:1, real:1, part:2, line:3, row:4}[x.kind] ?? 2);
   let pick = pool.slice().sort((a,b)=> (it.kind==='line' ? 0 : kindRank(a)-kindRank(b)) || len(a)-len(b) || (a.show<b.show?-1:1))[0];
   if(!pick){ const I = LISTS(), LL = I && (I.ITEMS || I.LESSONS), L = LL && LL[CO().SEQ[it.lesson].id];   // a pasuk or siddur line alone in its skill: another line of the same lesson
@@ -219,12 +229,16 @@ function placeAnswer(S, P, ok, day, code){ const it = placeItem(P); if(!it) retu
 function placeResult(P){ const C = CO(), t = placeTally(P), holes = placeHoles(P);
   Object.keys(t).forEach(id => { if(t[id].miss===1 && !t[id].right && !holes.some(h=>h.id===id)) holes.push({id, lesson:t[id].lesson}); });   // a miss that could not be asked again: not yet
   holes.sort((a,b)=>a.lesson-b.lesson);
+  if(holes.length && holes[0].id.startsWith('L:')){ const h0 = holes[0], x = h0.id.slice(2);   // one missing letter also misses its beats (Part B sets) and its look-alike cards: one gap
+    const same = h => h!==h0 && (h.id.startsWith('B:') && C.skillsOf(h.id.slice(2)).has(h0.id) || h.id.startsWith('TW:') && h.id.slice(3).split('|').includes(x));
+    for(let k=holes.length-1; k>0; k--) if(same(holes[k])) holes.splice(k, 1); }
   const fallback = () => { const lastRead = P.res.length ? Math.max(...P.res.map(x=>x.lesson)) : -1; return P.done && !P.stopped && lastRead>=0 ? C.SEQ.length-1 : lastRead+1; };
   let start, fix = null;
   if(!holes.length) start = fallback();
   else { const h1 = holes[0], h2 = holes.find(h=>h.lesson>h1.lesson), hi = h2 ? h2.lesson : Infinity;
     const between = P.res.filter(x => x.lesson>h1.lesson && x.lesson<hi), right = between.filter(x=>x.ok).length;
-    const lone = h1.lesson > 0 && holes.filter(h=>h.lesson===h1.lesson).length===1 && right >= 4 && right >= .8*between.length;   // the first lesson (Alef, Beis, Kometz: every beat) is never a lone hole
+    const lone = h1.lesson > 0 && holes.filter(h=>h.lesson===h1.lesson).length===1 && right >= 4 && right >= .8*between.length
+      && !C.SEQ.some((s,i) => i>h1.lesson && i<hi && s.set && s.set.v.some(v => 'N:'+v===h1.id));   // a nekudah the next sets read with every letter (Part B) is never skipped   // the first lesson (Alef, Beis, Kometz: every beat) is never a lone hole
     if(lone){ fix = h1.id; start = h2 ? h2.lesson : fallback();
       const asked = new Set(P.res.map(x=>x.skill)), inPlace = new Set(placeSections().flatMap(sec=>sec.items.map(x=>x.skill)));
       const untold = C.SEQ.findIndex((s,i) => i < start && (s.teaches||[]).some(id => id!==fix && inPlace.has(id) && !asked.has(id)));   // a skill skipped because of the hole (or never reached) is not known

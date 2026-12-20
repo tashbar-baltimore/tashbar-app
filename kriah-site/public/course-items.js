@@ -12,113 +12,1090 @@
 (function(root){
 "use strict";
 const ITEMS = {
- "n:kometz+א+בּ": {
+ "n:א+בּ": {
   ido: [
-    {"show":"אָ","say":"aw","parts":["א","ָ"],"partsSay":["(quiet)","aw"],"kind":"beat"},
-    {"show":"בָּ","say":"baw","parts":["בּ","ָ"],"partsSay":["b","aw"],"kind":"beat"}
+    {"show":"א","say":"Alef","kind":"name"},
+    {"show":"בּ","say":"Beis","kind":"name"}
   ],
   wedo: [
-    {"show":"אָ","say":"aw","kind":"beat"},
-    {"show":"בָּ","say":"baw","kind":"beat"},
-    {"show":"בָּאָ","say":"baw-aw","kind":"made"}
+    {"show":"א   בּ","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
+    {"show":"בּ   א","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"}
   ],
   youdo: [
-    {"show":"בָּ  אָ","say":"baw aw","kind":"row"},
-    {"show":"אָ  בָּ","say":"aw baw","kind":"row"},
-    {"show":"בָּ  אָ  בָּ","say":"baw aw baw","kind":"row"},
-    {"show":"אָ  בָּ  אָ","say":"aw baw aw","kind":"row"},
-    {"show":"בָּאָ  בָּ","say":"baw-aw baw","kind":"row"},
     {"show":"א","say":"Alef","kind":"name"},
     {"show":"בּ","say":"Beis","kind":"name"},
-    {"show":"בּ   כּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"}
+    {"show":"בּ   א","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
+    {"show":"א   בּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"א   ל","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
+    {"show":"בּ   ל","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"ל   א","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
+    {"show":"ל   בּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"א   שׁ","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"}
   ],
   check: [
-    {"show":"אָ  בָּאָ","say":"aw baw-aw","kind":"row"},
-    {"show":"בָּ  בָּאָ","say":"baw baw-aw","kind":"row"},
-    {"show":"כּ   בּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
-    {"show":"א   בּ","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
-    {"show":"אָ   בָּ","say":"baw","kind":"pick","ask":"Which one says \"baw\"?","answer":"בָּ"},
-    {"show":"בָּ   אָ","say":"aw","kind":"pick","ask":"Which one says \"aw\"?","answer":"אָ"}
+    {"show":"א","say":"Alef","kind":"name"},
+    {"show":"בּ","say":"Beis","kind":"name"},
+    {"show":"ק   בּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"ק   א","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
+    {"show":"בּ   ק","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"א   ק","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"}
   ],
   check2: [
-    {"show":"בָּאָ  אָ","say":"baw-aw aw","kind":"row"},
-    {"show":"אָ  בָּאָ  בָּ","say":"aw baw-aw baw","kind":"row"},
-    {"show":"בּ   א","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
-    {"show":"בּ   כּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
-    {"show":"בָּ   אָ","say":"baw","kind":"pick","ask":"Which one says \"baw\"?","answer":"בָּ"},
-    {"show":"בָּ  אָ  בָּאָ","say":"baw aw baw-aw","kind":"row"}
+    {"show":"ל   א","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
+    {"show":"ל   בּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"א   שׁ","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
+    {"show":"בּ   שׁ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"שׁ   א","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
+    {"show":"שׁ   בּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"}
   ],
  },
- "n:ב": {
+ "n:ג+ד": {
   ido: [
-    {"show":"אָבָ","say":"aw-vaw","parts":["אָ","בָ"],"partsSay":["aw","vaw"],"kind":"made"}
-  ],
-  wedo: [
-    {"show":"בָּבָ","say":"baw-vaw","kind":"made"},
-    {"show":"אָבָ","say":"aw-vaw","kind":"made"},
-    {"show":"בּ   ב","say":"Beis, Veis","kind":"name"}
-  ],
-  youdo: [
-    {"show":"בָּבָ","say":"baw-vaw","kind":"made"},
-    {"show":"אָבָ","say":"aw-vaw","kind":"made"},
-    {"show":"בָּאָבָ","say":"baw-aw-vaw","kind":"made"},
-    {"show":"בָּבָאָ","say":"baw-vaw-aw","kind":"made"},
-    {"show":"אָבָאָ","say":"aw-vaw-aw","kind":"made"},
-    {"show":"ב","say":"Veis","kind":"name"},
-    {"show":"ב   בּ","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
-    {"show":"בָּ  אָבָ","say":"baw aw-vaw","kind":"row"}
-  ],
-  check: [
-    {"show":"אָבָ  בָּבָ","say":"aw-vaw baw-vaw","kind":"row"},
-    {"show":"בָּאָבָ  אָ","say":"baw-aw-vaw aw","kind":"row"},
-    {"show":"בּ   ב","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
-    {"show":"ב   כ","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
-    {"show":"בָּבָ   אָבָ","say":"aw-vaw","kind":"pick","ask":"Which one says \"aw-vaw\"?","answer":"אָבָ"},
-    {"show":"ב","say":"Veis","kind":"name"}
-  ],
-  check2: [
-    {"show":"בָּבָאָ  בָּ","say":"baw-vaw-aw baw","kind":"row"},
-    {"show":"אָבָאָ  בָּבָ","say":"aw-vaw-aw baw-vaw","kind":"row"},
-    {"show":"כ   ב","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
-    {"show":"ב   בּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
-    {"show":"אָבָ   בָּבָ","say":"baw-vaw","kind":"pick","ask":"Which one says \"baw-vaw\"?","answer":"בָּבָ"},
-    {"show":"בָּ  בָּבָ  אָבָ","say":"baw baw-vaw aw-vaw","kind":"row"}
-  ],
- },
- "n:ג": {
-  ido: [
-    {"show":"גָּ","say":"gaw","parts":["גּ","ָ"],"partsSay":["g","aw"],"kind":"beat"}
-  ],
-  wedo: [
-    {"show":"גָּ","say":"gaw","kind":"beat"},
-    {"show":"גָּבָ","say":"gaw-vaw","kind":"made"},
-    {"show":"בָּגָ","say":"baw-gaw","kind":"made"}
-  ],
-  youdo: [
-    {"show":"גָּאָ","say":"gaw-aw","kind":"made"},
-    {"show":"אָגָ","say":"aw-gaw","kind":"made"},
-    {"show":"גָּבָאָ","say":"gaw-vaw-aw","kind":"made"},
-    {"show":"בָּגָאָ","say":"baw-gaw-aw","kind":"made"},
-    {"show":"גָּ  בָּ  אָ","say":"gaw baw aw","kind":"row"},
     {"show":"ג","say":"Gimmel","kind":"name"},
-    {"show":"ג   נ","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
-    {"show":"אָגָ  גָּבָ","say":"aw-gaw gaw-vaw","kind":"row"}
+    {"show":"ד","say":"Daled","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ג   א","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"ד   א","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"}
+  ],
+  youdo: [
+    {"show":"ג","say":"Gimmel","kind":"name"},
+    {"show":"ד","say":"Daled","kind":"name"},
+    {"show":"א   ג","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"א   ד","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"ג   בּ","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"ד   בּ","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"בּ   ג","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"בּ","say":"Beis","kind":"name"},
+    {"show":"א","say":"Alef","kind":"name"}
   ],
   check: [
-    {"show":"אָבָגָ","say":"aw-vaw-gaw","kind":"made"},
-    {"show":"גָּבָ  בָּגָ","say":"gaw-vaw baw-gaw","kind":"row"},
-    {"show":"בָּ  גָּ  אָבָ","say":"baw gaw aw-vaw","kind":"row"},
-    {"show":"נ   ג","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
-    {"show":"גָּ   בָּ","say":"gaw","kind":"pick","ask":"Which one says \"gaw\"?","answer":"גָּ"},
+    {"show":"ג","say":"Gimmel","kind":"name"},
+    {"show":"ד","say":"Daled","kind":"name"},
+    {"show":"ג   ד","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"ד   ג","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"ד   ג","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"ג   ד","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"}
+  ],
+  check2: [
+    {"show":"בּ   ג","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"בּ   ד","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"ג   א","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"ד   א","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"א   ג","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"א   ד","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"}
+  ],
+ },
+ "n:ה+ו": {
+  ido: [
+    {"show":"ה","say":"Hei","kind":"name"},
+    {"show":"ו","say":"Vov","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ה   א","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ו   א","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"}
+  ],
+  youdo: [
+    {"show":"ה","say":"Hei","kind":"name"},
+    {"show":"ו","say":"Vov","kind":"name"},
+    {"show":"א   ה","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"א   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ה   בּ","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ו   בּ","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"בּ   ה","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ד","say":"Daled","kind":"name"},
     {"show":"ג","say":"Gimmel","kind":"name"}
   ],
+  check: [
+    {"show":"ה","say":"Hei","kind":"name"},
+    {"show":"ו","say":"Vov","kind":"name"},
+    {"show":"ה   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ו   ה","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ו   ה","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ה   ו","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"}
+  ],
   check2: [
-    {"show":"גָּאָבָ","say":"gaw-aw-vaw","kind":"made"},
-    {"show":"אָגָ  בָּבָ","say":"aw-gaw baw-vaw","kind":"row"},
-    {"show":"גָּ  אָבָ  בָּגָ","say":"gaw aw-vaw baw-gaw","kind":"row"},
-    {"show":"ג   ו","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
-    {"show":"בָּגָ   גָּבָ","say":"gaw-vaw","kind":"pick","ask":"Which one says \"gaw-vaw\"?","answer":"גָּבָ"},
-    {"show":"גָּאָ  אָגָ","say":"gaw-aw aw-gaw","kind":"row"}
+    {"show":"בּ   ה","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"בּ   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ה   ג","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ו   ג","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ג   ה","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ג   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"}
+  ],
+ },
+ "n:ז+ח": {
+  ido: [
+    {"show":"ז","say":"Zayin","kind":"name"},
+    {"show":"ח","say":"Ches","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ז   א","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ח   א","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"}
+  ],
+  youdo: [
+    {"show":"ז","say":"Zayin","kind":"name"},
+    {"show":"ח","say":"Ches","kind":"name"},
+    {"show":"א   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"א   ח","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"ז   בּ","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ח   בּ","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"בּ   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ו","say":"Vov","kind":"name"},
+    {"show":"ה","say":"Hei","kind":"name"}
+  ],
+  check: [
+    {"show":"ז","say":"Zayin","kind":"name"},
+    {"show":"ח","say":"Ches","kind":"name"},
+    {"show":"ז   ח","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"ח   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ח   ז","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"ז   ח","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"}
+  ],
+  check2: [
+    {"show":"בּ   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"בּ   ח","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"ז   ג","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ח   ג","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"ג   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ג   ח","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"}
+  ],
+ },
+ "n:ט": {
+  ido: [
+    {"show":"ט","say":"Tes","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ט   א","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"א   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"}
+  ],
+  youdo: [
+    {"show":"ט","say":"Tes","kind":"name"},
+    {"show":"א   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ט   בּ","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"בּ   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ט   ג","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ג   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ט   ד","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ח","say":"Ches","kind":"name"},
+    {"show":"ז","say":"Zayin","kind":"name"}
+  ],
+  check: [
+    {"show":"ט","say":"Tes","kind":"name"},
+    {"show":"ח   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ט   ח","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ז   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ט   ז","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ו   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"}
+  ],
+  check2: [
+    {"show":"בּ   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ט   ג","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ג   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ט   ד","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ד   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ט   ה","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"}
+  ],
+ },
+ "cmp:ו+ז": {
+  ido: [
+    {"show":"ו","say":"Vov","kind":"name"},
+    {"show":"ז","say":"Zayin","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ו   ז","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ז   ו","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"}
+  ],
+  youdo: [
+    {"show":"ו   ז","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ז   ו","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ו","say":"Vov","kind":"name"},
+    {"show":"ז","say":"Zayin","kind":"name"},
+    {"show":"ו   א","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ז   א","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"א   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"א   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ו   בּ","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"}
+  ],
+  check: [
+    {"show":"ז   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ו   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ו","say":"Vov","kind":"name"},
+    {"show":"ז","say":"Zayin","kind":"name"},
+    {"show":"ז   בּ","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"בּ   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"בּ   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ו   ג","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"}
+  ],
+  check2: [
+    {"show":"ו   ז","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ז   ו","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ו","say":"Vov","kind":"name"},
+    {"show":"ז","say":"Zayin","kind":"name"},
+    {"show":"ז   ג","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ג   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ג   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ו   ד","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"}
+  ],
+ },
+ "check:fortress": {
+  ido: [
+    {"show":"א","say":"Alef","kind":"name"},
+    {"show":"בּ","say":"Beis","kind":"name"},
+    {"show":"ג","say":"Gimmel","kind":"name"}
+  ],
+  wedo: [
+    {"show":"א   בּ","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
+    {"show":"בּ   א","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"ג   א","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"ד   א","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"}
+  ],
+  youdo: [
+    {"show":"א","say":"Alef","kind":"name"},
+    {"show":"א   בּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"ג","say":"Gimmel","kind":"name"},
+    {"show":"א   ד","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"ה","say":"Hei","kind":"name"},
+    {"show":"ז   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ז","say":"Zayin","kind":"name"},
+    {"show":"א   ח","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"ט","say":"Tes","kind":"name"}
+  ],
+  check: [
+    {"show":"א   ג","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
+    {"show":"בּ","say":"Beis","kind":"name"},
+    {"show":"ג   בּ","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"ד","say":"Daled","kind":"name"},
+    {"show":"ה   בּ","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ו","say":"Vov","kind":"name"},
+    {"show":"ז   א","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ח","say":"Ches","kind":"name"},
+    {"show":"ט   בּ","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"}
+  ],
+  check2: [
+    {"show":"ג   א","say":"Alef","kind":"pick","ask":"Which one is Alef?","answer":"א"},
+    {"show":"בּ   ד","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"בּ   ג","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"ד   ג","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"בּ   ה","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ו   בּ","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"א   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ח   ג","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"בּ   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"}
+  ],
+ },
+ "n:י+כּ+ך": {
+  ido: [
+    {"show":"י","say":"Yud","kind":"name"},
+    {"show":"כּ","say":"Kaf","kind":"name"},
+    {"show":"ך","say":"Chaf at the end","kind":"name"}
+  ],
+  wedo: [
+    {"show":"י   א","say":"Yud","kind":"pick","ask":"Which one is Yud?","answer":"י"},
+    {"show":"כּ   ך","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"ך   כּ","say":"Chaf at the end","kind":"pick","ask":"Which one is Chaf at the end?","answer":"ך"}
+  ],
+  youdo: [
+    {"show":"י","say":"Yud","kind":"name"},
+    {"show":"כּ","say":"Kaf","kind":"name"},
+    {"show":"ך","say":"Chaf at the end","kind":"name"},
+    {"show":"א   י","say":"Yud","kind":"pick","ask":"Which one is Yud?","answer":"י"},
+    {"show":"ך   כּ","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"כּ   ך","say":"Chaf at the end","kind":"pick","ask":"Which one is Chaf at the end?","answer":"ך"},
+    {"show":"י   בּ","say":"Yud","kind":"pick","ask":"Which one is Yud?","answer":"י"},
+    {"show":"ט","say":"Tes","kind":"name"},
+    {"show":"ח","say":"Ches","kind":"name"}
+  ],
+  check: [
+    {"show":"י","say":"Yud","kind":"name"},
+    {"show":"כּ","say":"Kaf","kind":"name"},
+    {"show":"ך","say":"Chaf at the end","kind":"name"},
+    {"show":"ח   ך","say":"Chaf at the end","kind":"pick","ask":"Which one is Chaf at the end?","answer":"ך"},
+    {"show":"ח   כּ","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"ט   י","say":"Yud","kind":"pick","ask":"Which one is Yud?","answer":"י"}
+  ],
+  check2: [
+    {"show":"בּ   י","say":"Yud","kind":"pick","ask":"Which one is Yud?","answer":"י"},
+    {"show":"א   כּ","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"א   ך","say":"Chaf at the end","kind":"pick","ask":"Which one is Chaf at the end?","answer":"ך"},
+    {"show":"י   ג","say":"Yud","kind":"pick","ask":"Which one is Yud?","answer":"י"},
+    {"show":"כּ   ג","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"ך   בּ","say":"Chaf at the end","kind":"pick","ask":"Which one is Chaf at the end?","answer":"ך"}
+  ],
+ },
+ "n:ל+מ+ם": {
+  ido: [
+    {"show":"ל","say":"Lamed","kind":"name"},
+    {"show":"מ","say":"Mem","kind":"name"},
+    {"show":"ם","say":"Mem at the end","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ל   א","say":"Lamed","kind":"pick","ask":"Which one is Lamed?","answer":"ל"},
+    {"show":"מ   ם","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
+    {"show":"ם   מ","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"}
+  ],
+  youdo: [
+    {"show":"ל","say":"Lamed","kind":"name"},
+    {"show":"מ","say":"Mem","kind":"name"},
+    {"show":"ם","say":"Mem at the end","kind":"name"},
+    {"show":"א   ל","say":"Lamed","kind":"pick","ask":"Which one is Lamed?","answer":"ל"},
+    {"show":"ם   מ","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
+    {"show":"מ   ם","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"},
+    {"show":"ל   בּ","say":"Lamed","kind":"pick","ask":"Which one is Lamed?","answer":"ל"},
+    {"show":"ך","say":"Chaf at the end","kind":"name"},
+    {"show":"כּ","say":"Kaf","kind":"name"}
+  ],
+  check: [
+    {"show":"ל","say":"Lamed","kind":"name"},
+    {"show":"מ","say":"Mem","kind":"name"},
+    {"show":"ם","say":"Mem at the end","kind":"name"},
+    {"show":"ז   ם","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"},
+    {"show":"ז   מ","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
+    {"show":"ח   ל","say":"Lamed","kind":"pick","ask":"Which one is Lamed?","answer":"ל"}
+  ],
+  check2: [
+    {"show":"בּ   ל","say":"Lamed","kind":"pick","ask":"Which one is Lamed?","answer":"ל"},
+    {"show":"א   מ","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
+    {"show":"א   ם","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"},
+    {"show":"ל   ג","say":"Lamed","kind":"pick","ask":"Which one is Lamed?","answer":"ל"},
+    {"show":"מ   בּ","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
+    {"show":"ם   בּ","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"}
+  ],
+ },
+ "n:נ+ן": {
+  ido: [
+    {"show":"נ","say":"Nun","kind":"name"},
+    {"show":"ן","say":"Nun at the end","kind":"name"}
+  ],
+  wedo: [
+    {"show":"נ   ן","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"ן   נ","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"}
+  ],
+  youdo: [
+    {"show":"נ","say":"Nun","kind":"name"},
+    {"show":"ן","say":"Nun at the end","kind":"name"},
+    {"show":"ן   נ","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"נ   ן","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"נ   א","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"ן   א","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"א   נ","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"ם","say":"Mem at the end","kind":"name"},
+    {"show":"מ","say":"Mem","kind":"name"}
+  ],
+  check: [
+    {"show":"נ","say":"Nun","kind":"name"},
+    {"show":"ן","say":"Nun at the end","kind":"name"},
+    {"show":"ט   ן","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"ח   נ","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"ן   ט","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"נ   ח","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"}
+  ],
+  check2: [
+    {"show":"א   נ","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"א   ן","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"נ   בּ","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"ן   בּ","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"בּ   נ","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"בּ   ן","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"}
+  ],
+ },
+ "n:ס": {
+  ido: [
+    {"show":"ס","say":"Samech","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ס   א","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"א   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"}
+  ],
+  youdo: [
+    {"show":"ס","say":"Samech","kind":"name"},
+    {"show":"א   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ס   בּ","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"בּ   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ס   ג","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ג   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ס   ד","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ן","say":"Nun at the end","kind":"name"},
+    {"show":"נ","say":"Nun","kind":"name"}
+  ],
+  check: [
+    {"show":"ס","say":"Samech","kind":"name"},
+    {"show":"ח   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ס   ח","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ז   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ס   ז","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ו   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"}
+  ],
+  check2: [
+    {"show":"בּ   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ס   ג","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ג   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ס   ד","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ד   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ס   ה","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"}
+  ],
+ },
+ "cmp:בּ+כּ": {
+  ido: [
+    {"show":"בּ","say":"Beis","kind":"name"},
+    {"show":"כּ","say":"Kaf","kind":"name"},
+    {"show":"ג","say":"Gimmel","kind":"name"}
+  ],
+  wedo: [
+    {"show":"בּ   כּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"כּ   בּ","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"ג   נ","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"נ   ג","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"}
+  ],
+  youdo: [
+    {"show":"בּ   כּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"כּ   בּ","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"ג   נ","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"נ   ג","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"ט   מ","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"מ   ט","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
+    {"show":"בּ","say":"Beis","kind":"name"},
+    {"show":"כּ","say":"Kaf","kind":"name"},
+    {"show":"ג","say":"Gimmel","kind":"name"}
+  ],
+  check: [
+    {"show":"כּ   בּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"בּ   כּ","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"נ   ג","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"ג   נ","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"מ   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"ט   מ","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
+    {"show":"בּ","say":"Beis","kind":"name"},
+    {"show":"כּ","say":"Kaf","kind":"name"}
+  ],
+  check2: [
+    {"show":"בּ   כּ","say":"Beis","kind":"pick","ask":"Which one is Beis?","answer":"בּ"},
+    {"show":"כּ   בּ","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"ג   נ","say":"Gimmel","kind":"pick","ask":"Which one is Gimmel?","answer":"ג"},
+    {"show":"נ   ג","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"ט   מ","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
+    {"show":"מ   ט","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
+    {"show":"בּ","say":"Beis","kind":"name"},
+    {"show":"כּ","say":"Kaf","kind":"name"}
+  ],
+ },
+ "cmp:ן+ם": {
+  ido: [
+    {"show":"ו","say":"Vov","kind":"name"},
+    {"show":"ז","say":"Zayin","kind":"name"},
+    {"show":"ן","say":"Nun at the end","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ו   ז","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ז   ו","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ן   ו","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"ס   ם","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"}
+  ],
+  youdo: [
+    {"show":"ו   ז","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ו   ן","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ז   ו","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ז   ן","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ן   ו","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"ן   ז","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"ס   ם","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ם   ס","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"},
+    {"show":"ו","say":"Vov","kind":"name"}
+  ],
+  check: [
+    {"show":"ז   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ן   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ו   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ן   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ו   ן","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"ז   ן","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"ם   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ס   ם","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"}
+  ],
+  check2: [
+    {"show":"ו   ז","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ו   ן","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
+    {"show":"ז   ו","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ז   ן","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
+    {"show":"ן   ו","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"ן   ז","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"ס   ם","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
+    {"show":"ם   ס","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"}
+  ],
+ },
+ "check:fortress2": {
+  ido: [
+    {"show":"י","say":"Yud","kind":"name"},
+    {"show":"כּ","say":"Kaf","kind":"name"},
+    {"show":"ך","say":"Chaf at the end","kind":"name"}
+  ],
+  wedo: [
+    {"show":"י   א","say":"Yud","kind":"pick","ask":"Which one is Yud?","answer":"י"},
+    {"show":"כּ   ך","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"ך   כּ","say":"Chaf at the end","kind":"pick","ask":"Which one is Chaf at the end?","answer":"ך"},
+    {"show":"ל   א","say":"Lamed","kind":"pick","ask":"Which one is Lamed?","answer":"ל"}
+  ],
+  youdo: [
+    {"show":"י","say":"Yud","kind":"name"},
+    {"show":"ך   כּ","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"ך","say":"Chaf at the end","kind":"name"},
+    {"show":"א   ל","say":"Lamed","kind":"pick","ask":"Which one is Lamed?","answer":"ל"},
+    {"show":"מ","say":"Mem","kind":"name"},
+    {"show":"מ   ם","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"},
+    {"show":"נ","say":"Nun","kind":"name"},
+    {"show":"נ   ן","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"ס","say":"Samech","kind":"name"}
+  ],
+  check: [
+    {"show":"י   בּ","say":"Yud","kind":"pick","ask":"Which one is Yud?","answer":"י"},
+    {"show":"כּ","say":"Kaf","kind":"name"},
+    {"show":"ך   א","say":"Chaf at the end","kind":"pick","ask":"Which one is Chaf at the end?","answer":"ך"},
+    {"show":"ל","say":"Lamed","kind":"name"},
+    {"show":"מ   ט","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
+    {"show":"ם","say":"Mem at the end","kind":"name"},
+    {"show":"נ   ג","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"ן","say":"Nun at the end","kind":"name"},
+    {"show":"ס   א","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"}
+  ],
+  check2: [
+    {"show":"בּ   י","say":"Yud","kind":"pick","ask":"Which one is Yud?","answer":"י"},
+    {"show":"כּ   א","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
+    {"show":"א   ך","say":"Chaf at the end","kind":"pick","ask":"Which one is Chaf at the end?","answer":"ך"},
+    {"show":"ל   ג","say":"Lamed","kind":"pick","ask":"Which one is Lamed?","answer":"ל"},
+    {"show":"ט   מ","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
+    {"show":"ם   א","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"},
+    {"show":"ג   נ","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
+    {"show":"ן   ז","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
+    {"show":"א   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"}
+  ],
+ },
+ "n:ע+פּ+ף": {
+  ido: [
+    {"show":"ע","say":"Ayin","kind":"name"},
+    {"show":"פּ","say":"Pei","kind":"name"},
+    {"show":"ף","say":"Fei at the end","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ע   בּ","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"},
+    {"show":"פּ   ף","say":"Pei","kind":"pick","ask":"Which one is Pei?","answer":"פּ"},
+    {"show":"ף   פּ","say":"Fei at the end","kind":"pick","ask":"Which one is Fei at the end?","answer":"ף"}
+  ],
+  youdo: [
+    {"show":"ע","say":"Ayin","kind":"name"},
+    {"show":"פּ","say":"Pei","kind":"name"},
+    {"show":"ף","say":"Fei at the end","kind":"name"},
+    {"show":"בּ   ע","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"},
+    {"show":"ף   פּ","say":"Pei","kind":"pick","ask":"Which one is Pei?","answer":"פּ"},
+    {"show":"פּ   ף","say":"Fei at the end","kind":"pick","ask":"Which one is Fei at the end?","answer":"ף"},
+    {"show":"ע   ג","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"},
+    {"show":"ס","say":"Samech","kind":"name"},
+    {"show":"ן","say":"Nun at the end","kind":"name"}
+  ],
+  check: [
+    {"show":"ע","say":"Ayin","kind":"name"},
+    {"show":"פּ","say":"Pei","kind":"name"},
+    {"show":"ף","say":"Fei at the end","kind":"name"},
+    {"show":"ז   ף","say":"Fei at the end","kind":"pick","ask":"Which one is Fei at the end?","answer":"ף"},
+    {"show":"ז   פּ","say":"Pei","kind":"pick","ask":"Which one is Pei?","answer":"פּ"},
+    {"show":"ט   ע","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"}
+  ],
+  check2: [
+    {"show":"ג   ע","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"},
+    {"show":"א   פּ","say":"Pei","kind":"pick","ask":"Which one is Pei?","answer":"פּ"},
+    {"show":"א   ף","say":"Fei at the end","kind":"pick","ask":"Which one is Fei at the end?","answer":"ף"},
+    {"show":"ע   ד","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"},
+    {"show":"פּ   בּ","say":"Pei","kind":"pick","ask":"Which one is Pei?","answer":"פּ"},
+    {"show":"ף   בּ","say":"Fei at the end","kind":"pick","ask":"Which one is Fei at the end?","answer":"ף"}
+  ],
+ },
+ "n:צ+ץ+ק": {
+  ido: [
+    {"show":"צ","say":"Tzadik","kind":"name"},
+    {"show":"ץ","say":"Tzadik at the end","kind":"name"},
+    {"show":"ק","say":"Kuf","kind":"name"}
+  ],
+  wedo: [
+    {"show":"צ   ץ","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"},
+    {"show":"ץ   צ","say":"Tzadik at the end","kind":"pick","ask":"Which one is Tzadik at the end?","answer":"ץ"},
+    {"show":"ק   א","say":"Kuf","kind":"pick","ask":"Which one is Kuf?","answer":"ק"}
+  ],
+  youdo: [
+    {"show":"צ","say":"Tzadik","kind":"name"},
+    {"show":"ץ","say":"Tzadik at the end","kind":"name"},
+    {"show":"ק","say":"Kuf","kind":"name"},
+    {"show":"ץ   צ","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"},
+    {"show":"צ   ץ","say":"Tzadik at the end","kind":"pick","ask":"Which one is Tzadik at the end?","answer":"ץ"},
+    {"show":"א   ק","say":"Kuf","kind":"pick","ask":"Which one is Kuf?","answer":"ק"},
+    {"show":"צ   א","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"},
+    {"show":"ף","say":"Fei at the end","kind":"name"},
+    {"show":"פּ","say":"Pei","kind":"name"}
+  ],
+  check: [
+    {"show":"צ","say":"Tzadik","kind":"name"},
+    {"show":"ץ","say":"Tzadik at the end","kind":"name"},
+    {"show":"ק","say":"Kuf","kind":"name"},
+    {"show":"ט   ק","say":"Kuf","kind":"pick","ask":"Which one is Kuf?","answer":"ק"},
+    {"show":"ז   ץ","say":"Tzadik at the end","kind":"pick","ask":"Which one is Tzadik at the end?","answer":"ץ"},
+    {"show":"ז   צ","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"}
+  ],
+  check2: [
+    {"show":"א   צ","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"},
+    {"show":"א   ץ","say":"Tzadik at the end","kind":"pick","ask":"Which one is Tzadik at the end?","answer":"ץ"},
+    {"show":"בּ   ק","say":"Kuf","kind":"pick","ask":"Which one is Kuf?","answer":"ק"},
+    {"show":"צ   בּ","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"},
+    {"show":"ץ   בּ","say":"Tzadik at the end","kind":"pick","ask":"Which one is Tzadik at the end?","answer":"ץ"},
+    {"show":"ק   ג","say":"Kuf","kind":"pick","ask":"Which one is Kuf?","answer":"ק"}
+  ],
+ },
+ "n:ר+שׁ": {
+  ido: [
+    {"show":"ר","say":"Reish","kind":"name"},
+    {"show":"שׁ","say":"Shin","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ר   א","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"שׁ   א","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"}
+  ],
+  youdo: [
+    {"show":"ר","say":"Reish","kind":"name"},
+    {"show":"שׁ","say":"Shin","kind":"name"},
+    {"show":"א   ר","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"א   שׁ","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"},
+    {"show":"ר   בּ","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"שׁ   בּ","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"},
+    {"show":"בּ   ר","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"ק","say":"Kuf","kind":"name"},
+    {"show":"ץ","say":"Tzadik at the end","kind":"name"}
+  ],
+  check: [
+    {"show":"ר","say":"Reish","kind":"name"},
+    {"show":"שׁ","say":"Shin","kind":"name"},
+    {"show":"ח   שׁ","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"},
+    {"show":"י   ר","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"שׁ   ח","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"},
+    {"show":"ר   י","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"}
+  ],
+  check2: [
+    {"show":"בּ   ר","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"בּ   שׁ","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"},
+    {"show":"ר   ג","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"שׁ   ג","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"},
+    {"show":"ג   ר","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"ג   שׁ","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"}
+  ],
+ },
+ "n:תּ": {
+  ido: [
+    {"show":"תּ","say":"Tuf","kind":"name"}
+  ],
+  wedo: [
+    {"show":"תּ   א","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"א   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"}
+  ],
+  youdo: [
+    {"show":"תּ","say":"Tuf","kind":"name"},
+    {"show":"א   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"תּ   בּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"בּ   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"תּ   ג","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"ג   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"תּ   ד","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"שׁ","say":"Shin","kind":"name"},
+    {"show":"ר","say":"Reish","kind":"name"}
+  ],
+  check: [
+    {"show":"תּ","say":"Tuf","kind":"name"},
+    {"show":"י   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"תּ   י","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"ט   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"תּ   ט","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"ז   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"}
+  ],
+  check2: [
+    {"show":"בּ   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"תּ   ג","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"ג   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"תּ   ד","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"ד   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"תּ   ו","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"}
+  ],
+ },
+ "cmp:ר+ת": {
+  ido: [
+    {"show":"ד","say":"Daled","kind":"name"},
+    {"show":"ר","say":"Reish","kind":"name"},
+    {"show":"ה","say":"Hei","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ד   ר","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"ר   ד","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"ה   ח","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ח   ה","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"}
+  ],
+  youdo: [
+    {"show":"ד   ר","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"ר   ד","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"ה   ח","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ה   תּ","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ח   ה","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"ח   תּ","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"תּ   ה","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"תּ   ח","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"ע   צ","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"}
+  ],
+  check: [
+    {"show":"ר   ד","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"ד   ר","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"ח   ה","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"תּ   ה","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ה   ח","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"תּ   ח","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"ה   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"ח   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"}
+  ],
+  check2: [
+    {"show":"ד   ר","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
+    {"show":"ר   ד","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"ה   ח","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ה   תּ","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
+    {"show":"ח   ה","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"ח   תּ","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
+    {"show":"תּ   ה","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"תּ   ח","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"}
+  ],
+ },
+ "n:ב+כ": {
+  ido: [
+    {"show":"ב","say":"Veis","kind":"name"},
+    {"show":"כ","say":"Chaf","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ב   בּ","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
+    {"show":"כ   כּ","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"}
+  ],
+  youdo: [
+    {"show":"ב","say":"Veis","kind":"name"},
+    {"show":"כ","say":"Chaf","kind":"name"},
+    {"show":"בּ   ב","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
+    {"show":"כּ   כ","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"},
+    {"show":"ב   א","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
+    {"show":"כ   א","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"},
+    {"show":"א   ב","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
+    {"show":"תּ","say":"Tuf","kind":"name"},
+    {"show":"שׁ","say":"Shin","kind":"name"}
+  ],
+  check: [
+    {"show":"ב","say":"Veis","kind":"name"},
+    {"show":"כ","say":"Chaf","kind":"name"},
+    {"show":"ז   כ","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"},
+    {"show":"ח   ב","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
+    {"show":"כ   ז","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"},
+    {"show":"ב   ח","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"}
+  ],
+  check2: [
+    {"show":"א   ב","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
+    {"show":"א   כ","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"},
+    {"show":"ב   ג","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
+    {"show":"כ   בּ","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"},
+    {"show":"ג   ב","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
+    {"show":"בּ   כ","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"}
+  ],
+ },
+ "n:פ+ת+שׂ": {
+  ido: [
+    {"show":"פ","say":"Fei","kind":"name"},
+    {"show":"ת","say":"Suf","kind":"name"},
+    {"show":"שׂ","say":"Sin","kind":"name"}
+  ],
+  wedo: [
+    {"show":"פ   פּ","say":"Fei","kind":"pick","ask":"Which one is Fei?","answer":"פ"},
+    {"show":"ת   תּ","say":"Suf","kind":"pick","ask":"Which one is Suf?","answer":"ת"},
+    {"show":"שׂ   שׁ","say":"Sin","kind":"pick","ask":"Which one is Sin?","answer":"שׂ"}
+  ],
+  youdo: [
+    {"show":"פ","say":"Fei","kind":"name"},
+    {"show":"ת","say":"Suf","kind":"name"},
+    {"show":"שׂ","say":"Sin","kind":"name"},
+    {"show":"פּ   פ","say":"Fei","kind":"pick","ask":"Which one is Fei?","answer":"פ"},
+    {"show":"תּ   ת","say":"Suf","kind":"pick","ask":"Which one is Suf?","answer":"ת"},
+    {"show":"שׁ   שׂ","say":"Sin","kind":"pick","ask":"Which one is Sin?","answer":"שׂ"},
+    {"show":"פ   א","say":"Fei","kind":"pick","ask":"Which one is Fei?","answer":"פ"},
+    {"show":"כ","say":"Chaf","kind":"name"},
+    {"show":"ב","say":"Veis","kind":"name"}
+  ],
+  check: [
+    {"show":"פ","say":"Fei","kind":"name"},
+    {"show":"ת","say":"Suf","kind":"name"},
+    {"show":"שׂ","say":"Sin","kind":"name"},
+    {"show":"ז   שׂ","say":"Sin","kind":"pick","ask":"Which one is Sin?","answer":"שׂ"},
+    {"show":"ז   ת","say":"Suf","kind":"pick","ask":"Which one is Suf?","answer":"ת"},
+    {"show":"ז   פ","say":"Fei","kind":"pick","ask":"Which one is Fei?","answer":"פ"}
+  ],
+  check2: [
+    {"show":"א   פ","say":"Fei","kind":"pick","ask":"Which one is Fei?","answer":"פ"},
+    {"show":"א   ת","say":"Suf","kind":"pick","ask":"Which one is Suf?","answer":"ת"},
+    {"show":"א   שׂ","say":"Sin","kind":"pick","ask":"Which one is Sin?","answer":"שׂ"},
+    {"show":"פ   בּ","say":"Fei","kind":"pick","ask":"Which one is Fei?","answer":"פ"},
+    {"show":"ת   בּ","say":"Suf","kind":"pick","ask":"Which one is Suf?","answer":"ת"},
+    {"show":"שׂ   בּ","say":"Sin","kind":"pick","ask":"Which one is Sin?","answer":"שׂ"}
+  ],
+ },
+ "check:letters3": {
+  ido: [
+    {"show":"ע","say":"Ayin","kind":"name"},
+    {"show":"פּ","say":"Pei","kind":"name"},
+    {"show":"ף","say":"Fei at the end","kind":"name"}
+  ],
+  wedo: [
+    {"show":"ע   צ","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"},
+    {"show":"פּ   ף","say":"Pei","kind":"pick","ask":"Which one is Pei?","answer":"פּ"},
+    {"show":"ף   פּ","say":"Fei at the end","kind":"pick","ask":"Which one is Fei at the end?","answer":"ף"},
+    {"show":"צ   ץ","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"}
+  ],
+  youdo: [
+    {"show":"ע","say":"Ayin","kind":"name"},
+    {"show":"ף   פּ","say":"Pei","kind":"pick","ask":"Which one is Pei?","answer":"פּ"},
+    {"show":"ף","say":"Fei at the end","kind":"name"},
+    {"show":"ץ   צ","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"},
+    {"show":"ץ","say":"Tzadik at the end","kind":"name"},
+    {"show":"א   ק","say":"Kuf","kind":"pick","ask":"Which one is Kuf?","answer":"ק"},
+    {"show":"ר","say":"Reish","kind":"name"},
+    {"show":"שׂ   שׁ","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"},
+    {"show":"תּ","say":"Tuf","kind":"name"},
+    {"show":"בּ   ב","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
+    {"show":"כ","say":"Chaf","kind":"name"},
+    {"show":"פּ   פ","say":"Fei","kind":"pick","ask":"Which one is Fei?","answer":"פ"},
+    {"show":"ת","say":"Suf","kind":"name"},
+    {"show":"שׁ   שׂ","say":"Sin","kind":"pick","ask":"Which one is Sin?","answer":"שׂ"}
+  ],
+  check: [
+    {"show":"ע   בּ","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"},
+    {"show":"פּ","say":"Pei","kind":"name"},
+    {"show":"ף   א","say":"Fei at the end","kind":"pick","ask":"Which one is Fei at the end?","answer":"ף"},
+    {"show":"צ","say":"Tzadik","kind":"name"},
+    {"show":"ץ   א","say":"Tzadik at the end","kind":"pick","ask":"Which one is Tzadik at the end?","answer":"ץ"},
+    {"show":"ק","say":"Kuf","kind":"name"},
+    {"show":"ר   א","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"שׁ","say":"Shin","kind":"name"},
+    {"show":"תּ   ה","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"ב","say":"Veis","kind":"name"},
+    {"show":"כ   א","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"},
+    {"show":"פ","say":"Fei","kind":"name"},
+    {"show":"ת   א","say":"Suf","kind":"pick","ask":"Which one is Suf?","answer":"ת"},
+    {"show":"שׂ","say":"Sin","kind":"name"}
+  ],
+  check2: [
+    {"show":"בּ   ע","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"},
+    {"show":"פּ   א","say":"Pei","kind":"pick","ask":"Which one is Pei?","answer":"פּ"},
+    {"show":"א   ף","say":"Fei at the end","kind":"pick","ask":"Which one is Fei at the end?","answer":"ף"},
+    {"show":"צ   א","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"},
+    {"show":"א   ץ","say":"Tzadik at the end","kind":"pick","ask":"Which one is Tzadik at the end?","answer":"ץ"},
+    {"show":"ק   ג","say":"Kuf","kind":"pick","ask":"Which one is Kuf?","answer":"ק"},
+    {"show":"א   ר","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
+    {"show":"שׁ   בּ","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"},
+    {"show":"ה   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
+    {"show":"ב   ג","say":"Veis","kind":"pick","ask":"Which one is Veis?","answer":"ב"},
+    {"show":"א   כ","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"},
+    {"show":"פ   בּ","say":"Fei","kind":"pick","ask":"Which one is Fei?","answer":"פ"},
+    {"show":"א   ת","say":"Suf","kind":"pick","ask":"Which one is Suf?","answer":"ת"},
+    {"show":"שׂ   בּ","say":"Sin","kind":"pick","ask":"Which one is Sin?","answer":"שׂ"}
+  ],
+ },
+ "n:kometz+pasach": {
+  ido: [
+    {"show":"אָ","say":"aw","parts":["א","ָ"],"partsSay":["(quiet)","aw"],"kind":"beat"},
+    {"show":"אַ","say":"ah","parts":["א","ַ"],"partsSay":["(quiet)","ah"],"kind":"beat"},
+    {"parts":["aw","gaw"],"show":"אָגָ","say":"aw-gaw","kind":"made"}
+  ],
+  wedo: [
+    {"show":"בָּ","say":"baw","kind":"beat"},
+    {"show":"בַּ","say":"bah","kind":"beat"},
+    {"show":"אַדָ","say":"a-daw","kind":"made"}
+  ],
+  youdo: [
+    {"show":"אָ","say":"aw","kind":"beat"},
+    {"show":"אַ","say":"ah","kind":"beat"},
+    {"show":"בָּ","say":"baw","kind":"beat"},
+    {"show":"בַּ","say":"bah","kind":"beat"},
+    {"show":"אַ   אָ","say":"ah","kind":"pick","ask":"Which one says \"ah\"?","answer":"אַ"},
+    {"show":"אָ  בַּ  גָּ","say":"aw bah gaw","kind":"row"},
+    {"show":"בָּדָ","say":"baw-daw","kind":"made"},
+    {"show":"דַּגָ","say":"da-gaw","kind":"made"},
+    {"show":"הָדָ","say":"haw-daw","kind":"made"}
+  ],
+  check: [
+    {"show":"גָּ","say":"gaw","kind":"beat"},
+    {"show":"גַּ","say":"gah","kind":"beat"},
+    {"show":"דָּ","say":"daw","kind":"beat"},
+    {"show":"דַּ","say":"dah","kind":"beat"},
+    {"show":"הָ","say":"haw","kind":"beat"},
+    {"show":"הַ","say":"hah","kind":"beat"}
+  ],
+  check2: [
+    {"show":"בָּ   בַּ","say":"baw","kind":"pick","ask":"Which one says \"baw\"?","answer":"בָּ"},
+    {"show":"גַּ   גָּ","say":"gah","kind":"pick","ask":"Which one says \"gah\"?","answer":"גַּ"},
+    {"show":"דָּ   דַּ","say":"daw","kind":"pick","ask":"Which one says \"daw\"?","answer":"דָּ"},
+    {"show":"הַ   הָ","say":"hah","kind":"pick","ask":"Which one says \"hah\"?","answer":"הַ"},
+    {"show":"בָּ  גַּ  דָּ","say":"baw gah daw","kind":"row"},
+    {"show":"גָּ  דַּ  הָ","say":"gaw dah haw","kind":"row"}
+  ],
+ },
+ "set:b1:2": {
+  ido: [
+    {"show":"וָ","say":"vaw","parts":["ו","ָ"],"partsSay":["v","aw"],"kind":"beat"},
+    {"show":"וַ","say":"vah","parts":["ו","ַ"],"partsSay":["v","ah"],"kind":"beat"},
+    {"parts":["vaw","gaw"],"show":"וָגָ","say":"vaw-gaw","kind":"made"}
+  ],
+  wedo: [
+    {"show":"זָ","say":"zaw","kind":"beat"},
+    {"show":"זַ","say":"zah","kind":"beat"},
+    {"show":"וַדָ","say":"va-daw","kind":"made"}
+  ],
+  youdo: [
+    {"show":"וָ","say":"vaw","kind":"beat"},
+    {"show":"וַ","say":"vah","kind":"beat"},
+    {"show":"זָ","say":"zaw","kind":"beat"},
+    {"show":"זַ","say":"zah","kind":"beat"},
+    {"show":"וַ   וָ","say":"vah","kind":"pick","ask":"Which one says \"vah\"?","answer":"וַ"},
+    {"show":"וָ  זַ  חָ","say":"vaw zah chaw","kind":"row"},
+    {"show":"וָחָ","say":"vaw-chaw","kind":"made"},
+    {"show":"וַטָ","say":"va-taw","kind":"made"},
+    {"show":"זָדָ","say":"zaw-daw","kind":"made"}
+  ],
+  check: [
+    {"show":"חָ","say":"chaw","kind":"beat"},
+    {"show":"חַ","say":"chah","kind":"beat"},
+    {"show":"טָ","say":"taw","kind":"beat"},
+    {"show":"טַ","say":"tah","kind":"beat"},
+    {"show":"זָ   זַ","say":"zaw","kind":"pick","ask":"Which one says \"zaw\"?","answer":"זָ"},
+    {"show":"זַוָ","say":"za-vaw","kind":"made"}
+  ],
+  check2: [
+    {"show":"חַ   חָ","say":"chah","kind":"pick","ask":"Which one says \"chah\"?","answer":"חַ"},
+    {"show":"טָ   טַ","say":"taw","kind":"pick","ask":"Which one says \"taw\"?","answer":"טָ"},
+    {"show":"זָ  חַ  טָ","say":"zaw chah taw","kind":"row"},
+    {"show":"חָ  טַ  זָ","say":"chaw tah zaw","kind":"row"},
+    {"show":"חַזָ","say":"cha-zaw","kind":"made"},
+    {"show":"טָגָ","say":"taw-gaw","kind":"made"}
+  ],
+ },
+ "set:b1:3": {
+  ido: [
+    {"show":"יָ","say":"yaw","parts":["י","ָ"],"partsSay":["y","aw"],"kind":"beat"},
+    {"show":"יַ","say":"yah","parts":["י","ַ"],"partsSay":["y","ah"],"kind":"beat"},
+    {"parts":["yaw","gaw"],"show":"יָגָ","say":"yaw-gaw","kind":"made"}
+  ],
+  wedo: [
+    {"show":"כָּ","say":"kaw","kind":"beat"},
+    {"show":"כַּ","say":"kah","kind":"beat"},
+    {"show":"יַדָ","say":"ya-daw","kind":"made"}
+  ],
+  youdo: [
+    {"show":"יָ","say":"yaw","kind":"beat"},
+    {"show":"יַ","say":"yah","kind":"beat"},
+    {"show":"כָּ","say":"kaw","kind":"beat"},
+    {"show":"כַּ","say":"kah","kind":"beat"},
+    {"show":"יַ   יָ","say":"yah","kind":"pick","ask":"Which one says \"yah\"?","answer":"יַ"},
+    {"show":"יָ  כַּ  לָ","say":"yaw kah law","kind":"row"},
+    {"show":"לָ  מַ  נָ","say":"law mah naw","kind":"row"},
+    {"show":"לַ  סָ  מָ","say":"lah saw maw","kind":"row"},
+    {"show":"נַ  סַ  יָ","say":"nah sah yaw","kind":"row"},
+    {"show":"לָךָ","say":"law-chaw","kind":"made"}
+  ],
+  check: [
+    {"show":"לָ","say":"law","kind":"beat"},
+    {"show":"לַ","say":"lah","kind":"beat"},
+    {"show":"מָ","say":"maw","kind":"beat"},
+    {"show":"מַ","say":"mah","kind":"beat"},
+    {"show":"נָ","say":"naw","kind":"beat"},
+    {"show":"נַ","say":"nah","kind":"beat"}
+  ],
+  check2: [
+    {"show":"סָ","say":"saw","kind":"beat"},
+    {"show":"סַ","say":"sah","kind":"beat"},
+    {"show":"כָּ   כַּ","say":"kaw","kind":"pick","ask":"Which one says \"kaw\"?","answer":"כָּ"},
+    {"show":"לַ   לָ","say":"lah","kind":"pick","ask":"Which one says \"lah\"?","answer":"לַ"},
+    {"show":"מָ   מַ","say":"maw","kind":"pick","ask":"Which one says \"maw\"?","answer":"מָ"},
+    {"show":"נַ   נָ","say":"nah","kind":"pick","ask":"Which one says \"nah\"?","answer":"נַ"}
+  ],
+ },
+ "set:b1:4": {
+  ido: [
+    {"show":"עָ","say":"aw","parts":["ע","ָ"],"partsSay":["(quiet)","aw"],"kind":"beat"},
+    {"show":"עַ","say":"ah","parts":["ע","ַ"],"partsSay":["(quiet)","ah"],"kind":"beat"},
+    {"parts":["aw","gaw"],"show":"עָגָ","say":"aw-gaw","kind":"made"}
+  ],
+  wedo: [
+    {"show":"פָּ","say":"paw","kind":"beat"},
+    {"show":"פַּ","say":"pah","kind":"beat"},
+    {"show":"עַדָ","say":"a-daw","kind":"made"}
+  ],
+  youdo: [
+    {"show":"עָ","say":"aw","kind":"beat"},
+    {"show":"עַ","say":"ah","kind":"beat"},
+    {"show":"פָּ","say":"paw","kind":"beat"},
+    {"show":"פַּ","say":"pah","kind":"beat"},
+    {"show":"עַ   עָ","say":"ah","kind":"pick","ask":"Which one says \"ah\"?","answer":"עַ"},
+    {"show":"עָ  פַּ  צָ","say":"aw pah tzaw","kind":"row"},
+    {"show":"צָ  קַ  רָ","say":"tzaw kah raw","kind":"row"},
+    {"show":"צַ  קָ  רַ","say":"tzah kaw rah","kind":"row"},
+    {"show":"שָׁ  תַּ  שַׁ","say":"shaw tah shah","kind":"row"},
+    {"show":"תָּ  צָ  קַ","say":"taw tzaw kah","kind":"row"}
+  ],
+  check: [
+    {"show":"צָ","say":"tzaw","kind":"beat"},
+    {"show":"צַ","say":"tzah","kind":"beat"},
+    {"show":"קָ","say":"kaw","kind":"beat"},
+    {"show":"קַ","say":"kah","kind":"beat"},
+    {"show":"רָ","say":"raw","kind":"beat"},
+    {"show":"רַ","say":"rah","kind":"beat"}
+  ],
+  check2: [
+    {"show":"שָׁ","say":"shaw","kind":"beat"},
+    {"show":"שַׁ","say":"shah","kind":"beat"},
+    {"show":"תָּ","say":"taw","kind":"beat"},
+    {"show":"תַּ","say":"tah","kind":"beat"},
+    {"show":"פָּ   פַּ","say":"paw","kind":"pick","ask":"Which one says \"paw\"?","answer":"פָּ"},
+    {"show":"צַ   צָ","say":"tzah","kind":"pick","ask":"Which one says \"tzah\"?","answer":"צַ"}
+  ],
+ },
+ "set:b1:5": {
+  ido: [
+    {"show":"שָׂ","say":"saw","parts":["שׂ","ָ"],"partsSay":["s","aw"],"kind":"beat"},
+    {"show":"שַׂ","say":"sah","parts":["שׂ","ַ"],"partsSay":["s","ah"],"kind":"beat"},
+    {"show":"מָכָדָ","say":"maw-chaw-daw","parts":["maw","chaw","daw"],"kind":"made"}
+  ],
+  wedo: [
+    {"show":"אַבָ","say":"a-vaw","kind":"made"},
+    {"show":"לָפָגָ","say":"law-faw-gaw","kind":"made"},
+    {"show":"נָתָ","say":"naw-saw","kind":"made"}
+  ],
+  youdo: [
+    {"show":"שָׂ","say":"saw","kind":"beat"},
+    {"show":"שַׂ","say":"sah","kind":"beat"},
+    {"show":"שָׂ   שָׁ","say":"saw","kind":"pick","ask":"Which one says \"saw\"?","answer":"שָׂ"},
+    {"show":"דַּכָלָ","say":"da-chaw-law","kind":"made"},
+    {"show":"יָפָטָ","say":"yaw-faw-taw","kind":"made"},
+    {"show":"אָבָ  אַכָרָ  אָפָלָ","say":"aw-vaw a-chaw-raw aw-faw-law","kind":"row"},
+    {"show":"אָבַגָ","say":"aw-va-gaw","kind":"made"},
+    {"show":"יָכַדָ","say":"yaw-cha-daw","kind":"made"},
+    {"show":"מָפַזָ","say":"maw-fa-zaw","kind":"made"},
+    {"show":"רָתַגָ","say":"raw-sa-gaw","kind":"made"}
+  ],
+  check: [
+    {"show":"שָׂחָ","say":"saw-chaw","kind":"made"},
+    {"show":"מַבָ","say":"ma-vaw","kind":"made"},
+    {"show":"קָכָזָ","say":"kaw-chaw-zaw","kind":"made"},
+    {"show":"סַפָדָ","say":"sa-faw-daw","kind":"made"},
+    {"show":"דָּתָ","say":"daw-saw","kind":"made"},
+    {"show":"שַׁ   שַׂ","say":"sah","kind":"pick","ask":"Which one says \"sah\"?","answer":"שַׂ"}
+  ],
+  check2: [
+    {"show":"צָבָ","say":"tzaw-vaw","kind":"made"},
+    {"show":"טַכָגָ","say":"ta-chaw-gaw","kind":"made"},
+    {"show":"עָפָלָ","say":"aw-faw-law","kind":"made"},
+    {"show":"זַתָ","say":"za-saw","kind":"made"},
+    {"show":"שָׂרָ","say":"saw-raw","kind":"made"},
+    {"show":"שָׂבָ","say":"saw-vaw","kind":"made"}
   ],
  },
  "n:closed": {
@@ -155,1167 +1132,6 @@ const ITEMS = {
     {"show":"אָבָב","say":"aw-vawv","kind":"made"},
     {"show":"גָּבָג","say":"gaw-vawg","kind":"made"},
     {"show":"בָּגָג","say":"baw-gawg","kind":"made"}
-  ],
- },
- "n:ד": {
-  ido: [
-    {"show":"דָּ","say":"daw","parts":["דּ","ָ"],"partsSay":["d","aw"],"kind":"beat"},
-    {"show":"דָּג","say":"dawg","parts":["dawg"],"mean":"a fish","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"דָּ","say":"daw","kind":"beat"},
-    {"show":"דָּג","say":"dawg","kind":"real","mean":"a fish"},
-    {"show":"אָדָג","say":"aw-dawg","kind":"made"}
-  ],
-  youdo: [
-    {"show":"דָּגָב","say":"daw-gawv","kind":"made"},
-    {"show":"גָּדָב","say":"gaw-dawv","kind":"made"},
-    {"show":"ד","say":"Daled","kind":"name"},
-    {"show":"ד   ר","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
-    {"show":"גָּ  אָ  דָּ","say":"gaw aw daw","kind":"row"},
-    {"show":"בָּ  דָּ  גָּ","say":"baw daw gaw","kind":"row"},
-    {"show":"בָּ  גָּ  דָּ","say":"baw gaw daw","kind":"row"},
-    {"show":"אָ  גָּ  דָּ","say":"aw gaw daw","kind":"row"}
-  ],
-  check: [
-    {"show":"בָּדָ","say":"baw-daw","kind":"made"},
-    {"show":"דָּגָ","say":"daw-gaw","kind":"made"},
-    {"show":"דָּב","say":"dawv","kind":"made"},
-    {"show":"ר   ד","say":"Daled","kind":"pick","ask":"Which one is Daled?","answer":"ד"},
-    {"show":"דָּבָ","say":"daw-vaw","kind":"made"},
-    {"show":"דָּבָג","say":"daw-vawg","kind":"made"}
-  ],
-  check2: [
-    {"show":"גָּבָד","say":"gaw-vawd","kind":"made"},
-    {"show":"אָד","say":"awd","kind":"made"},
-    {"show":"אָדָ","say":"aw-daw","kind":"made"},
-    {"show":"אָבָד","say":"aw-vawd","kind":"made"},
-    {"show":"בָּדָג","say":"baw-dawg","kind":"made"},
-    {"show":"אָדָב","say":"aw-dawv","kind":"made"}
-  ],
- },
- "n:ה": {
-  ido: [
-    {"show":"הָ","say":"haw","parts":["ה","ָ"],"partsSay":["h","aw"],"kind":"beat"}
-  ],
-  wedo: [
-    {"show":"הָ","say":"haw","kind":"beat"},
-    {"show":"בָּהָד","say":"baw-hawd","kind":"made"},
-    {"show":"דָּהָב","say":"daw-hawv","kind":"made"}
-  ],
-  youdo: [
-    {"show":"אָהָד","say":"aw-hawd","kind":"made"},
-    {"show":"ה","say":"Hei","kind":"name"},
-    {"show":"ה   ח","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
-    {"show":"בָּ  גָּ  הָ","say":"baw gaw haw","kind":"row"},
-    {"show":"הָ  אָ  בָּ","say":"haw aw baw","kind":"row"},
-    {"show":"אָ  הָ  גָּ","say":"aw haw gaw","kind":"row"},
-    {"show":"בָּ  דָּ  הָ","say":"baw daw haw","kind":"row"},
-    {"show":"בָּ  הָ  גָּ","say":"baw haw gaw","kind":"row"}
-  ],
-  check: [
-    {"show": "אָהָב", "say": "aw-hawv", "kind": "made"},
-    {"show":"הָבָ","say":"haw-vaw","kind":"made"},
-    {"show":"הָגָ","say":"haw-gaw","kind":"made"},
-    {"show":"ח   ה","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
-    {"show":"הָד","say":"hawd","kind":"made"},
-    {"show": "גָּהָד", "say": "gaw-hawd", "kind": "made"}
-  ],
-  check2: [
-    {"show":"הָב","say":"hawv","kind":"made"},
-    {"show":"גָּהָב","say":"gaw-hawv","kind":"made"},
-    {"show": "בָּהָב", "say": "baw-hawv", "kind": "made"},
-    {"show":"הָדָג","say":"haw-dawg","kind":"made"},
-    {"show":"הָגָב","say":"haw-gawv","kind":"made"},
-    {"show":"דָּהָד","say":"daw-hawd","kind":"made"}
-  ],
- },
- "n:ו": {
-  ido: [
-    {"show":"וָ","say":"vaw","parts":["ו","ָ"],"partsSay":["v","aw"],"kind":"beat"},
-    {"show":"וָו","say":"vawv","parts":["vawv"],"mean":"a hook","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"וָ","say":"vaw","kind":"beat"},
-    {"show":"וָו","say":"vawv","kind":"real","mean":"a hook"},
-    {"show":"הָוָג","say":"haw-vawg","kind":"made"}
-  ],
-  youdo: [
-    {"show":"הָוָד","say":"haw-vawd","kind":"made"},
-    {"show":"וָגָב","say":"vaw-gawv","kind":"made"},
-    {"show":"ו","say":"Vov","kind":"name"},
-    {"show":"ו   ז","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
-    {"show":"דָּ  גָּ  וָ","say":"daw gaw vaw","kind":"row"},
-    {"show":"וָ  אָ  בָּ","say":"vaw aw baw","kind":"row"},
-    {"show":"וָ  בָּ  הָ","say":"vaw baw haw","kind":"row"},
-    {"show":"אָ  הָ  וָ","say":"aw haw vaw","kind":"row"}
-  ],
-  check: [
-    {"show":"בָּוָג","say":"baw-vawg","kind":"made"},
-    {"show":"גָּוָד","say":"gaw-vawd","kind":"made"},
-    {"show":"אָוָג","say":"aw-vawg","kind":"made"},
-    {"show":"ז   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
-    {"show":"וָג","say":"vawg","kind":"made"},
-    {"show":"וָהָב","say":"vaw-hawv","kind":"made"}
-  ],
-  check2: [
-    {"show":"אָוָב","say":"aw-vawv","kind":"made"},
-    {"show":"אָוָד","say":"aw-vawd","kind":"made"},
-    {"show":"דָּוָ","say":"daw-vaw","kind":"made"},
-    {"show": "וָהָד", "say": "vaw-hawd", "kind": "made"},
-    {"show":"וָב","say":"vawv","kind":"made"},
-    {"show":"דָּוָב","say":"daw-vawv","kind":"made"}
-  ],
- },
- "n:ז": {
-  ido: [
-    {"show":"זָ","say":"zaw","parts":["ז","ָ"],"partsSay":["z","aw"],"kind":"beat"},
-    {"show":"זָז","say":"zawz","parts":["zawz"],"mean":"moves","real":true,"kind":"real"},
-    {"show":"זָהָב","say":"zaw-hawv","parts":["zaw","hawv"],"mean":"gold","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"זָ","say":"zaw","kind":"beat"},
-    {"show":"זָז","say":"zawz","kind":"real","mean":"moves"},
-    {"show":"בָּדָז","say":"baw-dawz","kind":"made"}
-  ],
-  youdo: [
-    {"show":"זָהָב","say":"zaw-hawv","kind":"real","mean":"gold"},
-    {"show":"וָז","say":"vawz","kind":"made"},
-    {"show":"הָבָז","say":"haw-vawz","kind":"made"},
-    {"show":"ז","say":"Zayin","kind":"name"},
-    {"show":"ז   ו","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
-    {"show":"הָ  זָ  וָ","say":"haw zaw vaw","kind":"row"},
-    {"show":"בָּ  זָ  אָ","say":"baw zaw aw","kind":"row"},
-    {"show":"זָ  דָּ  הָ","say":"zaw daw haw","kind":"row"}
-  ],
-  check: [
-    {"show":"וָהָז","say":"vaw-hawz","kind":"made"},
-    {"show":"דָּזָב","say":"daw-zawv","kind":"made"},
-    {"show":"בָּז","say":"bawz","kind":"made"},
-    {"show":"ו   ז","say":"Zayin","kind":"pick","ask":"Which one is Zayin?","answer":"ז"},
-    {"show":"זָדָב","say":"zaw-dawv","kind":"made"},
-    {"show":"דָּזָג","say":"daw-zawg","kind":"made"}
-  ],
-  check2: [
-    {"show":"זָוָ","say":"zaw-vaw","kind":"made"},
-    {"show":"זָהָד","say":"zaw-hawd","kind":"made"},
-    {"show":"גָּז","say":"gawz","kind":"made"},
-    {"show":"בָּוָז","say":"baw-vawz","kind":"made"},
-    {"show":"גָּוָז","say":"gaw-vawz","kind":"made"},
-    {"show":"הָוָז","say":"haw-vawz","kind":"made"}
-  ],
- },
- "n:ח": {
-  ido: [
-    {"show":"חָ","say":"chaw","parts":["ח","ָ"],"partsSay":["ch","aw"],"kind":"beat"}
-  ],
-  wedo: [
-    {"show":"חָ","say":"chaw","kind":"beat"},
-    {"show":"אָח","say":"awch","kind":"real","mean":"a brother"},
-    {"show":"אָזָח","say":"aw-zawch","kind":"made"}
-  ],
-  youdo: [
-    {"show":"גָּחָב","say":"gaw-chawv","kind":"made"},
-    {"show":"חָדָז","say":"chaw-dawz","kind":"made"},
-    {"show":"ח","say":"Ches","kind":"name"},
-    {"show":"ח   ה","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
-    {"show":"וָ  חָ  דָּ","say":"vaw chaw daw","kind":"row"},
-    {"show":"גָּ  חָ  הָ","say":"gaw chaw haw","kind":"row"},
-    {"show":"הָ  גָּ  חָ","say":"haw gaw chaw","kind":"row"},
-    {"show":"חָ  זָ  וָ","say":"chaw zaw vaw","kind":"row"}
-  ],
-  check: [
-    {"show":"גָּח","say":"gawch","kind":"made"},
-    {"show":"בָּדָח","say":"baw-dawch","kind":"made"},
-    {"show":"חָבָד","say":"chaw-vawd","kind":"made"},
-    {"show":"ה   ח","say":"Ches","kind":"pick","ask":"Which one is Ches?","answer":"ח"},
-    {"show":"הָחָד","say":"haw-chawd","kind":"made"},
-    {"show":"חָב","say":"chawv","kind":"made"}
-  ],
-  check2: [
-    {"show":"דָּחָב","say":"daw-chawv","kind":"made"},
-    {"show":"חָהָד","say":"chaw-hawd","kind":"made"},
-    {"show":"בָּחָד","say":"baw-chawd","kind":"made"},
-    {"show":"דָּבָח","say":"daw-vawch","kind":"made"},
-    {"show":"זָדָח","say":"zaw-dawch","kind":"made"},
-    {"show":"גָּחָ","say":"gaw-chaw","kind":"made"}
-  ],
- },
- "n:ט": {
-  ido: [
-    {"show":"טָ","say":"taw","parts":["ט","ָ"],"partsSay":["t","aw"],"kind":"beat"}
-  ],
-  wedo: [
-    {"show":"טָ","say":"taw","kind":"beat"},
-    {"show":"טָגָ","say":"taw-gaw","kind":"made"},
-    {"show":"בָּוָט","say":"baw-vawt","kind":"made"}
-  ],
-  youdo: [
-    {"show":"הָטָז","say":"haw-tawz","kind":"made"},
-    {"show":"ט","say":"Tes","kind":"name"},
-    {"show":"ט   מ","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
-    {"show":"וָ  טָ  אָ","say":"vaw taw aw","kind":"row"},
-    {"show":"טָ  אָ  דָּ","say":"taw aw daw","kind":"row"},
-    {"show":"הָ  דָּ  טָ","say":"haw daw taw","kind":"row"},
-    {"show":"טָ  דָּ  חָ","say":"taw daw chaw","kind":"row"},
-    {"show":"הָ  טָ  דָּ","say":"haw taw daw","kind":"row"}
-  ],
-  check: [
-    {"show":"גָּוָט","say":"gaw-vawt","kind":"made"},
-    {"show":"חָטָז","say":"chaw-tawz","kind":"made"},
-    {"show":"דָּטָ","say":"daw-taw","kind":"made"},
-    {"show":"מ   ט","say":"Tes","kind":"pick","ask":"Which one is Tes?","answer":"ט"},
-    {"show":"טָוָז","say":"taw-vawz","kind":"made"},
-    {"show":"טָהָב","say":"taw-hawv","kind":"made"}
-  ],
-  check2: [
-    {"show": "דָּט", "say": "dawt", "kind": "made"},
-    {"show":"גָּטָד","say":"gaw-tawd","kind":"made"},
-    {"show":"בָּטָ","say":"baw-taw","kind":"made"},
-    {"show":"טָגָז","say":"taw-gawz","kind":"made"},
-    {"show":"הָטָח","say":"haw-tawch","kind":"made"},
-    {"show":"וָטָג","say":"vaw-tawg","kind":"made"}
-  ],
- },
- "check:fortress": {
-  wedo: [
-
-  ],
-  youdo: [
-    {"show":"גָּג","say":"gawg","kind":"real","mean":"a roof"},
-    {"show":"זָהָב","say":"zaw-hawv","kind":"real","mean":"gold"},
-    {"show":"אָח","say":"awch","kind":"real","mean":"a brother"},
-    {"show":"וָו","say":"vawv","kind":"real","mean":"a hook"},
-    {"show":"דָּג","say":"dawg","kind":"real","mean":"a fish"},
-    {"show":"אָב","say":"awv","kind":"real","mean":"a father"},
-    {"show":"זָז","say":"zawz","kind":"real","mean":"moves"},
-    {"show":"טָזָד","say":"taw-zawd","kind":"made"},
-    {"show":"זָד","say":"zawd","kind":"made"},
-    {"show":"טָדָב","say":"taw-dawv","kind":"made"}
-  ],
-  check: [
-    {"show":"טָז","say":"tawz","kind":"made"},
-    {"show":"דָּבָט","say":"daw-vawt","kind":"made"},
-    {"show":"חָוָח","say":"chaw-vawch","kind":"made"},
-    {"show":"דָּחָ","say":"daw-chaw","kind":"made"},
-    {"show":"וָאָט","say":"vaw-awt","kind":"made"},
-    {"show":"חָגָז","say":"chaw-gawz","kind":"made"}
-  ],
-  check2: [
-    {"show":"אָזָט","say":"aw-zawt","kind":"made"},
-    {"show":"וָח","say":"vawch","kind":"made"},
-    {"show":"בָּזָט","say":"baw-zawt","kind":"made"},
-    {"show":"הָד","say":"hawd","kind":"made"},
-    {"show":"אָדָט","say":"aw-dawt","kind":"made"},
-    {"show":"חָזָז","say":"chaw-zawz","kind":"made"}
-  ],
- },
- "n:י": {
-  ido: [
-    {"show":"יָ","say":"yaw","parts":["י","ָ"],"partsSay":["y","aw"],"kind":"beat"},
-    {"show":"יָד","say":"yawd","parts":["yawd"],"mean":"a hand","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"יָ","say":"yaw","kind":"beat"},
-    {"show":"יָד","say":"yawd","kind":"real","mean":"a hand"},
-    {"show":"וָיָ","say":"vaw-yaw","kind":"made"}
-  ],
-  youdo: [
-    {"show":"גָּיָד","say":"gaw-yawd","kind":"made"},
-    {"show":"יָוָ","say":"yaw-vaw","kind":"made"},
-    {"show":"י","say":"Yud","kind":"name"},
-    {"show":"י   ו","say":"Yud","kind":"pick","ask":"Which one is Yud?","answer":"י"},
-    {"show":"דָּ  יָ  גָּ","say":"daw yaw gaw","kind":"row"},
-    {"show":"גָּ  יָ  הָ","say":"gaw yaw haw","kind":"row"},
-    {"show":"יָ  וָ  בָּ","say":"yaw vaw baw","kind":"row"},
-    {"show":"חָ  דָּ  יָ","say":"chaw daw yaw","kind":"row"}
-  ],
-  check: [
-    {"show":"יָבָט","say":"yaw-vawt","kind":"made"},
-    {"show":"יָדָז","say":"yaw-dawz","kind":"made"},
-    {"show":"יָדָט","say":"yaw-dawt","kind":"made"},
-    {"show":"ו   י","say":"Yud","kind":"pick","ask":"Which one is Yud?","answer":"י"},
-    {"show":"דָּיָז","say":"daw-yawz","kind":"made"},
-    {"show":"יָחָד","say":"yaw-chawd","kind":"made"}
-  ],
-  check2: [
-    {"show":"טָיָ","say":"taw-yaw","kind":"made"},
-    {"show":"זָיָב","say":"zaw-yawv","kind":"made"},
-    {"show":"יָוָב","say":"yaw-vawv","kind":"made"},
-    {"show":"יָחָג","say":"yaw-chawg","kind":"made"},
-    {"show":"יָחָט","say":"yaw-chawt","kind":"made"},
-    {"show":"אָיָח","say":"aw-yawch","kind":"made"}
-  ],
- },
- "n:כּ": {
-  ido: [
-    {"show":"כָּ","say":"kaw","parts":["כּ","ָ"],"partsSay":["k","aw"],"kind":"beat"}
-  ],
-  wedo: [
-    {"show":"כָּ","say":"kaw","kind":"beat"},
-    {"show":"כָּטָב","say":"kaw-tawv","kind":"made"},
-    {"show":"כָּבָט","say":"kaw-vawt","kind":"made"}
-  ],
-  youdo: [
-    {"show":"כָּטָד","say":"kaw-tawd","kind":"made"},
-    {"show":"כּ","say":"Kaf","kind":"name"},
-    {"show":"כּ   בּ","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
-    {"show":"אָ  כָּ  חָ","say":"aw kaw chaw","kind":"row"},
-    {"show":"אָ  כָּ  וָ","say":"aw kaw vaw","kind":"row"},
-    {"show":"בָּ  טָ  כָּ","say":"baw taw kaw","kind":"row"},
-    {"show":"אָ  כָּ  בָּ","say":"aw kaw baw","kind":"row"},
-    {"show":"בָּ  דָּ  כָּ","say":"baw daw kaw","kind":"row"}
-  ],
-  check: [
-    {"show":"כָּזָח","say":"kaw-zawch","kind":"made"},
-    {"show":"כָּט","say":"kawt","kind":"made"},
-    {"show":"כָּדָ","say":"kaw-daw","kind":"made"},
-    {"show":"בּ   כּ","say":"Kaf","kind":"pick","ask":"Which one is Kaf?","answer":"כּ"},
-    {"show":"כָּיָז","say":"kaw-yawz","kind":"made"},
-    {"show":"כָּגָב","say":"kaw-gawv","kind":"made"}
-  ],
-  check2: [
-    {"show":"כָּחָג","say":"kaw-chawg","kind":"made"},
-    {"show":"כָּבָז","say":"kaw-vawz","kind":"made"},
-    {"show":"כָּד","say":"kawd","kind":"made"},
-    {"show":"כָּחָ","say":"kaw-chaw","kind":"made"},
-    {"show":"כָּזָט","say":"kaw-zawt","kind":"made"},
-    {"show":"כָּיָט","say":"kaw-yawt","kind":"made"}
-  ],
- },
- "n:כ": {
-  ido: [
-    {"show":"אָכָב","say":"aw-chawv","parts":["אָ","כָב"],"partsSay":["aw","chawv"],"kind":"made"}
-  ],
-  wedo: [
-    {"show":"וָכָג","say":"vaw-chawg","kind":"made"},
-    {"show":"יָכָז","say":"yaw-chawz","kind":"made"}
-  ],
-  youdo: [
-    {"show":"בָּכָח","say":"baw-chawch","kind":"made"},
-    {"show":"כ","say":"Chaf","kind":"name"},
-    {"show":"כ   ב","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"},
-    {"show":"כָּ  וָ  זָכָח","say":"kaw vaw zaw-chawch","kind":"row"},
-    {"show":"וָכָג  וָ  דָּכָג","say":"vaw-chawg vaw daw-chawg","kind":"row"},
-    {"show":"גָּ  כָּ  אָכָז","say":"gaw kaw aw-chawz","kind":"row"},
-    {"show":"דָּ  דָּכָג  גָּ","say":"daw daw-chawg gaw","kind":"row"},
-    {"show":"בָּכָח  יָכָז  וָ","say":"baw-chawch yaw-chawz vaw","kind":"row"}
-  ],
-  check: [
-    {"show":"זָכָח","say":"zaw-chawch","kind":"made"},
-    {"show":"אָכָז","say":"aw-chawz","kind":"made"},
-    {"show":"דָּכָג","say":"daw-chawg","kind":"made"},
-    {"show":"ב   כ","say":"Chaf","kind":"pick","ask":"Which one is Chaf?","answer":"כ"},
-    {"show":"וָכָח","say":"vaw-chawch","kind":"made"},
-    {"show":"דָּכָז","say":"daw-chawz","kind":"made"}
-  ],
-  check2: [
-    {"show":"וָכָז","say":"vaw-chawz","kind":"made"},
-    {"show":"הָכָט","say":"haw-chawt","kind":"made"},
-    {"show":"הָכָח","say":"haw-chawch","kind":"made"},
-    {"show":"וָכָט","say":"vaw-chawt","kind":"made"},
-    {"show":"בָּכָג","say":"baw-chawg","kind":"made"},
-    {"show":"טָכָז","say":"taw-chawz","kind":"made"}
-  ],
- },
- "n:ך": {
-  ido: [
-    {"show":"דָּךָ","say":"daw-chaw","parts":["דָּ","ךָ"],"partsSay":["daw","chaw"],"kind":"made"}
-  ],
-  wedo: [
-    {"show":"גָּךָ","say":"gaw-chaw","kind":"made"},
-    {"show":"הָךָ","say":"haw-chaw","kind":"made"},
-    {"show":"בָּאָךָ","say":"baw-aw-chaw","kind":"made"}
-  ],
-  youdo: [
-    {"show":"זָךָ","say":"zaw-chaw","kind":"made"},
-    {"show":"טָבָךָ","say":"taw-vaw-chaw","kind":"made"},
-    {"show":"יָדָךָ","say":"yaw-daw-chaw","kind":"made"},
-    {"show":"חָגָךָ","say":"chaw-gaw-chaw","kind":"made"},
-    {"show":"דָּבָךָ","say":"daw-vaw-chaw","kind":"made"},
-    {"show":"ך","say":"Chaf at the end","kind":"name"},
-    {"show":"ך   ן","say":"Chaf at the end","kind":"pick","ask":"Which one is Chaf at the end?","answer":"ך"},
-    {"show":"כָּ  גָּךָ","say":"kaw gaw-chaw","kind":"row"}
-  ],
-  check: [
-    {"show":"אָזָךָ","say":"aw-zaw-chaw","kind":"made"},
-    {"show":"וָזָךָ","say":"vaw-zaw-chaw","kind":"made"},
-    {"show":"בָּגָךָ","say":"baw-gaw-chaw","kind":"made"},
-    {"show":"כָּךָ  הָ","say":"kaw-chaw haw","kind":"row"},
-    {"show":"ד   ך","say":"Chaf at the end","kind":"pick","ask":"Which one is Chaf at the end?","answer":"ך"},
-    {"show":"ך","say":"Chaf at the end","kind":"name"}
-  ],
-  check2: [
-    {"show":"הָבָךָ","say":"haw-vaw-chaw","kind":"made"},
-    {"show":"יָטָךָ","say":"yaw-taw-chaw","kind":"made"},
-    {"show":"גָּאָךָ","say":"gaw-aw-chaw","kind":"made"},
-    {"show":"טָ  זָךָ","say":"taw zaw-chaw","kind":"row"},
-    {"show":"ן   ך","say":"Chaf at the end","kind":"pick","ask":"Which one is Chaf at the end?","answer":"ך"},
-    {"show":"גָּבָךָ  כָּ","say":"gaw-vaw-chaw kaw","kind":"row"}
-  ],
- },
- "n:ל": {
-  ido: [
-    {"show":"לָ","say":"law","parts":["ל","ָ"],"partsSay":["l","aw"],"kind":"beat"},
-    {"show":"חָלָב","say":"chaw-lawv","parts":["chaw","lawv"],"mean":"milk","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"לָ","say":"law","kind":"beat"},
-    {"show":"חָלָב","say":"chaw-lawv","kind":"real","mean":"milk"},
-    {"show":"כָּלָג","say":"kaw-lawg","kind":"made"}
-  ],
-  youdo: [
-    {"show":"אָטָל","say":"aw-tawl","kind":"made"},
-    {"show":"הָכָל","say":"haw-chawl","kind":"made"},
-    {"show":"ל","say":"Lamed","kind":"name"},
-    {"show":"ל   ך","say":"Lamed","kind":"pick","ask":"Which one is Lamed?","answer":"ל"},
-    {"show":"יָ  לָ  טָ","say":"yaw law taw","kind":"row"},
-    {"show":"לָ  חָ  בָּ","say":"law chaw baw","kind":"row"},
-    {"show":"לָ  כָּ  גָּ","say":"law kaw gaw","kind":"row"},
-    {"show":"הָ  לָ  זָ","say":"haw law zaw","kind":"row"}
-  ],
-  check: [
-    {"show":"הָדָל","say":"haw-dawl","kind":"made"},
-    {"show":"יָלָ","say":"yaw-law","kind":"made"},
-    {"show":"טָלָ","say":"taw-law","kind":"made"},
-    {"show":"ך   ל","say":"Lamed","kind":"pick","ask":"Which one is Lamed?","answer":"ל"},
-    {"show":"טָיָל","say":"taw-yawl","kind":"made"},
-    {"show":"יָכָל","say":"yaw-chawl","kind":"made"}
-  ],
-  check2: [
-    {"show":"לָכָז","say":"law-chawz","kind":"made"},
-    {"show":"הָלָט","say":"haw-lawt","kind":"made"},
-    {"show":"הָלָח","say":"haw-lawch","kind":"made"},
-    {"show":"זָלָג","say":"zaw-lawg","kind":"made"},
-    {"show":"בָּגָל","say":"baw-gawl","kind":"made"},
-    {"show":"גָּזָל","say":"gaw-zawl","kind":"made"}
-  ],
- },
- "n:מ": {
-  ido: [
-    {"show":"מָ","say":"maw","parts":["מ","ָ"],"partsSay":["m","aw"],"kind":"beat"}
-  ],
-  wedo: [
-    {"show":"מָ","say":"maw","kind":"beat"},
-    {"show":"גָּמָל","say":"gaw-mawl","kind":"real","mean":"a camel"},
-    {"show":"מָוָז","say":"maw-vawz","kind":"made"}
-  ],
-  youdo: [
-    {"show":"כָּמָט","say":"kaw-mawt","kind":"made"},
-    {"show":"אָמָח","say":"aw-mawch","kind":"made"},
-    {"show":"מ","say":"Mem","kind":"name"},
-    {"show":"מ   ט","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
-    {"show":"יָ  מָ  טָ","say":"yaw maw taw","kind":"row"},
-    {"show":"מָ  וָ  זָ","say":"maw vaw zaw","kind":"row"},
-    {"show":"זָ  מָ  הָ","say":"zaw maw haw","kind":"row"},
-    {"show":"בָּ  הָ  מָ","say":"baw haw maw","kind":"row"}
-  ],
-  check: [
-    {"show":"מָטָב","say":"maw-tawv","kind":"made"},
-    {"show":"מָזָג","say":"maw-zawg","kind":"made"},
-    {"show":"מָחָג","say":"maw-chawg","kind":"made"},
-    {"show":"ט   מ","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
-    {"show":"מָדָל","say":"maw-dawl","kind":"made"},
-    {"show":"מָכָב","say":"maw-chawv","kind":"made"}
-  ],
-  check2: [
-    {"show":"לָמָב","say":"law-mawv","kind":"made"},
-    {"show":"וָמָב","say":"vaw-mawv","kind":"made"},
-    {"show":"מָהָד","say":"maw-hawd","kind":"made"},
-    {"show":"מָבָל","say":"maw-vawl","kind":"made"},
-    {"show": "בָּמָג", "say": "baw-mawg", "kind": "made"},
-    {"show":"בָּמָח","say":"baw-mawch","kind":"made"}
-  ],
- },
- "n:ם": {
-  ido: [
-    {"show":"בָּם","say":"bawm","parts":["בָּ","ם"],"partsSay":["baw","m"],"kind":"made"},
-    {"show":"חָכָם","say":"chaw-chawm","parts":["chaw","chawm"],"mean":"wise","real":true,"kind":"real"},
-    {"show":"אָדָם","say":"aw-dawm","parts":["aw","dawm"],"mean":"a person","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"יָם","say":"yawm","kind":"real","mean":"the sea"},
-    {"show":"זָיָם","say":"zaw-yawm","kind":"made"},
-    {"show":"הָזָם","say":"haw-zawm","kind":"made"}
-  ],
-  youdo: [
-    {"show":"אָדָם","say":"aw-dawm","kind":"real","mean":"a person"},
-    {"show":"חָכָם","say":"chaw-chawm","kind":"real","mean":"wise"},
-    {"show":"טָחָם","say":"taw-chawm","kind":"made"},
-    {"show":"ם","say":"Mem at the end","kind":"name"},
-    {"show":"ם   ס","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"},
-    {"show":"טָבָם  לָמָם  טָחָם","say":"taw-vawm law-mawm taw-chawm","kind":"row"},
-    {"show":"טָבָם  טָחָם  דָּ","say":"taw-vawm taw-chawm daw","kind":"row"},
-    {"show":"יָ  טָבָם  כָּלָם","say":"yaw taw-vawm kaw-lawm","kind":"row"}
-  ],
-  check: [
-    {"show":"טָבָם","say":"taw-vawm","kind":"made"},
-    {"show":"לָמָם","say":"law-mawm","kind":"made"},
-    {"show":"כָּלָם","say":"kaw-lawm","kind":"made"},
-    {"show":"ס   ם","say":"Mem at the end","kind":"pick","ask":"Which one is Mem at the end?","answer":"ם"},
-    {"show":"כָּגָם","say":"kaw-gawm","kind":"made"},
-    {"show":"לָחָם","say":"law-chawm","kind":"made"}
-  ],
-  check2: [
-    {"show":"מָלָם","say":"maw-lawm","kind":"made"},
-    {"show":"בָּהָם","say":"baw-hawm","kind":"made"},
-    {"show":"מָחָם","say":"maw-chawm","kind":"made"},
-    {"show":"דָּיָם","say":"daw-yawm","kind":"made"},
-    {"show":"גָּיָם","say":"gaw-yawm","kind":"made"},
-    {"show":"אָהָם","say":"aw-hawm","kind":"made"}
-  ],
- },
- "n:נ": {
-  ido: [
-    {"show":"נָ","say":"naw","parts":["נ","ָ"],"partsSay":["n","aw"],"kind":"beat"}
-  ],
-  wedo: [
-    {"show":"נָ","say":"naw","kind":"beat"},
-    {"show":"נָכָל","say":"naw-chawl","kind":"made"},
-    {"show":"נָהָם","say":"naw-hawm","kind":"made"}
-  ],
-  youdo: [
-    {"show":"גָּנָב","say":"gaw-nawv","kind":"real","mean":"a thief"},
-    {"show":"נ","say":"Nun","kind":"name"},
-    {"show":"נ   ג","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
-    {"show":"כָּ  חָ  נָ","say":"kaw chaw naw","kind":"row"},
-    {"show":"יָ  חָ  נָ","say":"yaw chaw naw","kind":"row"},
-    {"show":"נָ  טָ  הָ","say":"naw taw haw","kind":"row"},
-    {"show":"אָ  לָ  נָ","say":"aw law naw","kind":"row"},
-    {"show":"נָ  הָ  טָ","say":"naw haw taw","kind":"row"}
-  ],
-  check: [
-    {"show":"נָדָב","say":"Naw-dawv","kind":"real","mean":"Nadav, a son of Aharon"},
-    {"show":"יָנָב","say":"yaw-nawv","kind":"made"},
-    {"show":"נָמָז","say":"naw-mawz","kind":"made"},
-    {"show":"ג   נ","say":"Nun","kind":"pick","ask":"Which one is Nun?","answer":"נ"},
-    {"show":"הָנָט","say":"haw-nawt","kind":"made"},
-    {"show":"נָיָז","say":"naw-yawz","kind":"made"}
-  ],
-  check2: [
-    {"show":"מָנָם","say":"maw-nawm","kind":"made"},
-    {"show":"נָחָ","say":"naw-chaw","kind":"made"},
-    {"show":"נָזָב","say":"naw-zawv","kind":"made"},
-    {"show":"נָהָב","say":"naw-hawv","kind":"made"},
-    {"show":"נָוָב","say":"naw-vawv","kind":"made"},
-    {"show":"חָנָג","say":"chaw-nawg","kind":"made"}
-  ],
- },
- "n:ן": {
-  ido: [
-    {"show":"בָּן","say":"bawn","parts":["בָּ","ן"],"partsSay":["baw","n"],"kind":"made"},
-    {"show":"דָּן","say":"Dawn","parts":["Dawn"],"mean":"Dan, a shevet","real":true,"kind":"real"},
-    {"show":"מָן","say":"mawn","parts":["mawn"],"mean":"the mon in the midbar","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"דָּן","say":"Dawn","kind":"real","mean":"Dan, a shevet"},
-    {"show":"טָנָן","say":"taw-nawn","kind":"made"},
-    {"show":"זָדָן","say":"zaw-dawn","kind":"made"}
-  ],
-  youdo: [
-    {"show":"מָן","say":"mawn","kind":"real","mean":"the mon in the midbar"},
-    {"show":"לָבָן","say":"law-vawn","kind":"real","mean":"white"},
-    {"show":"כָּמָן","say":"kaw-mawn","kind":"made"},
-    {"show":"ן","say":"Nun at the end","kind":"name"},
-    {"show":"ן   ו","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
-    {"show":"חָמָן  דָּ  גָּכָן","say":"chaw-mawn daw gaw-chawn","kind":"row"},
-    {"show":"זָדָן  דָּ  יָ","say":"zaw-dawn daw yaw","kind":"row"},
-    {"show":"נָ  מָ  גָּכָן","say":"naw maw gaw-chawn","kind":"row"}
-  ],
-  check: [
-    {"show":"נָלָן","say":"naw-lawn","kind":"made"},
-    {"show":"חָמָן","say":"chaw-mawn","kind":"made"},
-    {"show":"גָּכָן","say":"gaw-chawn","kind":"made"},
-    {"show":"ו   ן","say":"Nun at the end","kind":"pick","ask":"Which one is Nun at the end?","answer":"ן"},
-    {"show":"דָּגָן","say":"daw-gawn","kind":"made"},
-    {"show":"מָיָן","say":"maw-yawn","kind":"made"}
-  ],
-  check2: [
-    {"show":"וָחָן","say":"vaw-chawn","kind":"made"},
-    {"show":"כָּיָן","say":"kaw-yawn","kind":"made"},
-    {"show":"מָגָן","say":"maw-gawn","kind":"made"},
-    {"show":"וָנָן","say":"vaw-nawn","kind":"made"},
-    {"show":"גָּוָן","say":"gaw-vawn","kind":"made"},
-    {"show":"הָחָן","say":"haw-chawn","kind":"made"}
-  ],
- },
- "n:ס": {
-  ido: [
-    {"show":"סָ","say":"saw","parts":["ס","ָ"],"partsSay":["s","aw"],"kind":"beat"}
-  ],
-  wedo: [
-    {"show":"סָ","say":"saw","kind":"beat"},
-    {"show":"נָגָס","say":"naw-gaws","kind":"made"},
-    {"show":"סָגָז","say":"saw-gawz","kind":"made"}
-  ],
-  youdo: [
-    {"show":"דָּמָס","say":"daw-maws","kind":"made"},
-    {"show":"ס","say":"Samech","kind":"name"},
-    {"show":"ס   ם","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
-    {"show":"דָּ  נָ  סָ","say":"daw naw saw","kind":"row"},
-    {"show":"בָּ  זָ  סָ","say":"baw zaw saw","kind":"row"},
-    {"show":"סָ  טָ  גָּ","say":"saw taw gaw","kind":"row"},
-    {"show":"סָ  וָ  מָ","say":"saw vaw maw","kind":"row"},
-    {"show":"סָ  מָ  טָ","say":"saw maw taw","kind":"row"}
-  ],
-  check: [
-    {"show":"סָוָח","say":"saw-vawch","kind":"made"},
-    {"show":"לָסָם","say":"law-sawm","kind":"made"},
-    {"show":"טָסָם","say":"taw-sawm","kind":"made"},
-    {"show":"ם   ס","say":"Samech","kind":"pick","ask":"Which one is Samech?","answer":"ס"},
-    {"show":"הָלָס","say":"haw-laws","kind":"made"},
-    {"show":"סָנָד","say":"saw-nawd","kind":"made"}
-  ],
-  check2: [
-    {"show":"הָסָב","say":"haw-sawv","kind":"made"},
-    {"show":"וָטָס","say":"vaw-taws","kind":"made"},
-    {"show":"סָזָם","say":"saw-zawm","kind":"made"},
-    {"show":"בָּגָס","say":"baw-gaws","kind":"made"},
-    {"show":"הָטָס","say":"haw-taws","kind":"made"},
-    {"show":"זָסָח","say":"zaw-sawch","kind":"made"}
-  ],
- },
- "check:fortress2": {
-  wedo: [
-
-  ],
-  youdo: [
-    {"show":"מָן","say":"mawn","kind":"real","mean":"the mon in the midbar"},
-    {"show":"אָדָם","say":"aw-dawm","kind":"real","mean":"a person"},
-    {"show":"גָּמָל","say":"gaw-mawl","kind":"real","mean":"a camel"},
-    {"show":"לָבָן","say":"law-vawn","kind":"real","mean":"white"},
-    {"show":"חָלָב","say":"chaw-lawv","kind":"real","mean":"milk"},
-    {"show":"דָּן","say":"Dawn","kind":"real","mean":"Dan, a shevet"},
-    {"show":"יָם","say":"yawm","kind":"real","mean":"the sea"},
-    {"show":"יָד","say":"yawd","kind":"real","mean":"a hand"},
-    {"show":"חָכָם","say":"chaw-chawm","kind":"real","mean":"wise"},
-    {"show":"סָאָן","say":"saw-awn","kind":"made"}
-  ],
-  check: [
-    {"show":"חָגָם","say":"chaw-gawm","kind":"made"},
-    {"show":"בָּיָם","say":"baw-yawm","kind":"made"},
-    {"show":"וָהָל","say":"vaw-hawl","kind":"made"},
-    {"show":"בָּיָג","say":"baw-yawg","kind":"made"},
-    {"show":"חָהָן","say":"chaw-hawn","kind":"made"},
-    {"show":"דָּלָח","say":"daw-lawch","kind":"made"}
-  ],
-  check2: [
-    {"show":"זָמָם","say":"zaw-mawm","kind":"made"},
-    {"show":"סָוָט","say":"saw-vawt","kind":"made"},
-    {"show":"לָמָס","say":"law-maws","kind":"made"},
-    {"show":"מָיָם","say":"maw-yawm","kind":"made"},
-    {"show":"לָז","say":"lawz","kind":"made"},
-    {"show":"לָמָל","say":"law-mawl","kind":"made"}
-  ],
- },
- "n:ע": {
-  ido: [
-    {"show":"עָ","say":"aw","parts":["ע","ָ"],"partsSay":["(quiet)","aw"],"kind":"beat"}
-  ],
-  wedo: [
-    {"show":"עָ","say":"aw","kind":"beat"},
-    {"show":"עָנָן","say":"aw-nawn","kind":"real","mean":"a cloud"},
-    {"show":"עָנָח","say":"aw-nawch","kind":"made"}
-  ],
-  youdo: [
-    {"show":"עָטָם","say":"aw-tawm","kind":"made"},
-    {"show":"עָבָס","say":"aw-vaws","kind":"made"},
-    {"show":"ע","say":"Ayin","kind":"name"},
-    {"show":"ע   צ","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"},
-    {"show":"עָ  כָּ  זָ","say":"aw kaw zaw","kind":"row"},
-    {"show":"סָ  טָ  עָ","say":"saw taw aw","kind":"row"},
-    {"show":"גָּ  לָ  עָ","say":"gaw law aw","kind":"row"},
-    {"show":"טָ  כָּ  עָ","say":"taw kaw aw","kind":"row"}
-  ],
-  check: [
-    {"show":"עָטָח","say":"aw-tawch","kind":"made"},
-    {"show":"עָיָם","say":"aw-yawm","kind":"made"},
-    {"show":"עָם","say":"awm","kind":"made"},
-    {"show":"צ   ע","say":"Ayin","kind":"pick","ask":"Which one is Ayin?","answer":"ע"},
-    {"show":"עָסָג","say":"aw-sawg","kind":"made"},
-    {"show":"עָלָב","say":"aw-lawv","kind":"made"}
-  ],
-  check2: [
-    {"show":"עָכָל","say":"aw-chawl","kind":"made"},
-    {"show":"עָלָם","say":"aw-lawm","kind":"made"},
-    {"show":"עָוָ","say":"aw-vaw","kind":"made"},
-    {"show":"עָוָד","say":"aw-vawd","kind":"made"},
-    {"show":"עָמָם","say":"aw-mawm","kind":"made"},
-    {"show":"עָט","say":"awt","kind":"made"}
-  ],
- },
- "n:פּ": {
-  ido: [
-    {"show":"פָּ","say":"paw","parts":["פּ","ָ"],"partsSay":["p","aw"],"kind":"beat"}
-  ],
-  wedo: [
-    {"show":"פָּ","say":"paw","kind":"beat"},
-    {"show":"פָּבָג","say":"paw-vawg","kind":"made"},
-    {"show":"פָּחָס","say":"paw-chaws","kind":"made"}
-  ],
-  youdo: [
-    {"show":"פָּכָז","say":"paw-chawz","kind":"made"},
-    {"show":"פּ","say":"Pei","kind":"name"},
-    {"show":"פּ   פ","say":"Pei","kind":"pick","ask":"Which one is Pei?","answer":"פּ"},
-    {"show":"עָ  יָ  פָּ","say":"aw yaw paw","kind":"row"},
-    {"show":"יָ  פָּ  בָּ","say":"yaw paw baw","kind":"row"},
-    {"show":"הָ  פָּ  דָּ","say":"haw paw daw","kind":"row"},
-    {"show":"פָּ  מָ  אָ","say":"paw maw aw","kind":"row"},
-    {"show":"מָ  פָּ  גָּ","say":"maw paw gaw","kind":"row"}
-  ],
-  check: [
-    {"show":"פָּמָב","say":"paw-mawv","kind":"made"},
-    {"show":"פָּנָב","say":"paw-nawv","kind":"made"},
-    {"show":"פָּסָם","say":"paw-sawm","kind":"made"},
-    {"show":"פ   פּ","say":"Pei","kind":"pick","ask":"Which one is Pei?","answer":"פּ"},
-    {"show":"פָּטָם","say":"paw-tawm","kind":"made"},
-    {"show":"פָּלָב","say":"paw-lawv","kind":"made"}
-  ],
-  check2: [
-    {"show":"פָּזָט","say":"paw-zawt","kind":"made"},
-    {"show":"פָּדָט","say":"paw-dawt","kind":"made"},
-    {"show":"פָּיָד","say":"paw-yawd","kind":"made"},
-    {"show":"פָּנָח","say":"paw-nawch","kind":"made"},
-    {"show":"פָּדָז","say":"paw-dawz","kind":"made"},
-    {"show":"פָּהָט","say":"paw-hawt","kind":"made"}
-  ],
- },
- "n:פ": {
-  ido: [
-    {"show":"מָפָל","say":"maw-fawl","parts":["מָ","פָל"],"partsSay":["maw","fawl"],"kind":"made"}
-  ],
-  wedo: [
-    {"show":"בָּפָל","say":"baw-fawl","kind":"made"},
-    {"show":"מָפָח","say":"maw-fawch","kind":"made"}
-  ],
-  youdo: [
-    {"show":"וָפָם","say":"vaw-fawm","kind":"made"},
-    {"show":"פ","say":"Fei","kind":"name"},
-    {"show":"פ   פּ","say":"Fei","kind":"pick","ask":"Which one is Fei?","answer":"פ"},
-    {"show":"וָפָז  וָפָם  מָ","say":"vaw-fawz vaw-fawm maw","kind":"row"},
-    {"show":"סָפָב  מָפָח  וָפָם","say":"saw-fawv maw-fawch vaw-fawm","kind":"row"},
-    {"show":"מָפָח  נָפָם  יָ","say":"maw-fawch naw-fawm yaw","kind":"row"},
-    {"show":"בָּפָל  וָ  נָפָם","say":"baw-fawl vaw naw-fawm","kind":"row"},
-    {"show":"וָ  מָפָח  וָפָם","say":"vaw maw-fawch vaw-fawm","kind":"row"}
-  ],
-  check: [
-    {"show":"וָפָז","say":"vaw-fawz","kind":"made"},
-    {"show":"נָפָם","say":"naw-fawm","kind":"made"},
-    {"show":"סָפָב","say":"saw-fawv","kind":"made"},
-    {"show":"פּ   פ","say":"Fei","kind":"pick","ask":"Which one is Fei?","answer":"פ"},
-    {"show":"גָּפָב","say":"gaw-fawv","kind":"made"},
-    {"show":"מָפָט","say":"maw-fawt","kind":"made"}
-  ],
-  check2: [
-    {"show":"חָפָן","say":"chaw-fawn","kind":"made"},
-    {"show":"בָּפָם","say":"baw-fawm","kind":"made"},
-    {"show":"הָפָם","say":"haw-fawm","kind":"made"},
-    {"show":"הָפָן","say":"haw-fawn","kind":"made"},
-    {"show":"חָפָם","say":"chaw-fawm","kind":"made"},
-    {"show":"חָפָב","say":"chaw-fawv","kind":"made"}
-  ],
- },
- "n:ף": {
-  ido: [
-    {"show":"בָּף","say":"bawf","parts":["בָּ","ף"],"partsSay":["baw","f"],"kind":"made"},
-    {"show":"עָף","say":"awf","parts":["awf"],"mean":"it flies","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"עָף","say":"awf","kind":"real","mean":"it flies"},
-    {"show":"הָמָף","say":"haw-mawf","kind":"made"},
-    {"show":"אָגָף","say":"aw-gawf","kind":"made"}
-  ],
-  youdo: [
-    {"show":"כָּנָף","say":"kaw-nawf","kind":"real","mean":"a wing"},
-    {"show":"פָּהָף","say":"paw-hawf","kind":"made"},
-    {"show":"ף","say":"Fei at the end","kind":"name"},
-    {"show":"ף   ך","say":"Fei at the end","kind":"pick","ask":"Which one is Fei at the end?","answer":"ף"},
-    {"show":"יָ  בָּוָף  גָּ","say":"yaw baw-vawf gaw","kind":"row"},
-    {"show":"הָמָף  גָּ  עָ","say":"haw-mawf gaw aw","kind":"row"},
-    {"show":"בָּוָף  פָּהָף  מָ","say":"baw-vawf paw-hawf maw","kind":"row"},
-    {"show":"בָּ  כָּ  בָּגָף","say":"baw kaw baw-gawf","kind":"row"}
-  ],
-  check: [
-    {"show":"נָף","say":"nawf","kind":"made"},
-    {"show":"בָּוָף","say":"baw-vawf","kind":"made"},
-    {"show":"בָּגָף","say":"baw-gawf","kind":"made"},
-    {"show":"ך   ף","say":"Fei at the end","kind":"pick","ask":"Which one is Fei at the end?","answer":"ף"},
-    {"show":"חָבָף","say":"chaw-vawf","kind":"made"},
-    {"show":"אָחָף","say":"aw-chawf","kind":"made"}
-  ],
-  check2: [
-    {"show":"סָחָף","say":"saw-chawf","kind":"made"},
-    {"show":"פָּמָף","say":"paw-mawf","kind":"made"},
-    {"show":"פָּגָף","say":"paw-gawf","kind":"made"},
-    {"show":"מָוָף","say":"maw-vawf","kind":"made"},
-    {"show":"סָהָף","say":"saw-hawf","kind":"made"},
-    {"show":"נָיָף","say":"naw-yawf","kind":"made"}
-  ],
- },
- "n:צ": {
-  ido: [
-    {"show":"צָ","say":"tzaw","parts":["צ","ָ"],"partsSay":["tz","aw"],"kind":"beat"}
-  ],
-  wedo: [
-    {"show":"צָ","say":"tzaw","kind":"beat"},
-    {"show":"צָבָג","say":"tzaw-vawg","kind":"made"},
-    {"show": "גָּצָב", "say": "gaw-tzawv", "kind": "made"}
-  ],
-  youdo: [
-    {"show":"צָב","say":"tzawv","kind":"real","mean":"a turtle"},
-    {"show":"צ","say":"Tzadik","kind":"name"},
-    {"show":"צ   ע","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"},
-    {"show":"צָ  אָ  דָּ","say":"tzaw aw daw","kind":"row"},
-    {"show":"יָ  נָ  צָ","say":"yaw naw tzaw","kind":"row"},
-    {"show":"צָ  בָּ  עָ","say":"tzaw baw aw","kind":"row"},
-    {"show":"בָּ  צָ  מָ","say":"baw tzaw maw","kind":"row"},
-    {"show":"אָ  זָ  צָ","say":"aw zaw tzaw","kind":"row"}
-  ],
-  check: [
-    {"show":"פָּצָף","say":"paw-tzawf","kind":"made"},
-    {"show":"זָצָד","say":"zaw-tzawd","kind":"made"},
-    {"show":"צָוָם","say":"tzaw-vawm","kind":"made"},
-    {"show":"ע   צ","say":"Tzadik","kind":"pick","ask":"Which one is Tzadik?","answer":"צ"},
-    {"show":"לָצָם","say":"law-tzawm","kind":"made"},
-    {"show":"צָבָן","say":"tzaw-vawn","kind":"made"}
-  ],
-  check2: [
-    {"show":"מָצָן","say":"maw-tzawn","kind":"made"},
-    {"show":"עָצָט","say":"aw-tzawt","kind":"made"},
-    {"show":"גָּצָם","say":"gaw-tzawm","kind":"made"},
-    {"show":"צָס","say":"tzaws","kind":"made"},
-    {"show":"צָנָן","say":"tzaw-nawn","kind":"made"},
-    {"show":"בָּצָז","say":"baw-tzawz","kind":"made"}
-  ],
- },
- "n:ץ": {
-  ido: [
-    {"show":"בָּץ","say":"bawtz","parts":["בָּ","ץ"],"partsSay":["baw","tz"],"kind":"made"}
-  ],
-  wedo: [
-    {"show":"טָחָץ","say":"taw-chawtz","kind":"made"},
-    {"show":"צָמָץ","say":"tzaw-mawtz","kind":"made"}
-  ],
-  youdo: [
-    {"show":"דָּחָץ","say":"daw-chawtz","kind":"made"},
-    {"show":"ץ","say":"Tzadik at the end","kind":"name"},
-    {"show":"ץ   ן","say":"Tzadik at the end","kind":"pick","ask":"Which one is Tzadik at the end?","answer":"ץ"},
-    {"show":"וָ  טָחָץ  דָּחָץ","say":"vaw taw-chawtz daw-chawtz","kind":"row"},
-    {"show":"דָּחָץ  אָ  חָ","say":"daw-chawtz aw chaw","kind":"row"},
-    {"show":"נָצָץ  לָ  טָחָץ","say":"naw-tzawtz law taw-chawtz","kind":"row"},
-    {"show":"בָּ  דָּטָץ  עָיָץ","say":"baw daw-tawtz aw-yawtz","kind":"row"},
-    {"show":"חָ  דָּטָץ  דָּחָץ","say":"chaw daw-tawtz daw-chawtz","kind":"row"}
-  ],
-  check: [
-    {"show":"דָּטָץ","say":"daw-tawtz","kind":"made"},
-    {"show":"נָצָץ","say":"naw-tzawtz","kind":"made"},
-    {"show":"עָיָץ","say":"aw-yawtz","kind":"made"},
-    {"show":"ן   ץ","say":"Tzadik at the end","kind":"pick","ask":"Which one is Tzadik at the end?","answer":"ץ"},
-    {"show":"גָּסָץ","say":"gaw-sawtz","kind":"made"},
-    {"show":"כָּפָץ","say":"kaw-fawtz","kind":"made"}
-  ],
-  check2: [
-    {"show":"גָּלָץ","say":"gaw-lawtz","kind":"made"},
-    {"show":"לָנָץ","say":"law-nawtz","kind":"made"},
-    {"show":"בָּץ","say":"bawtz","kind":"made"},
-    {"show":"טָצָץ","say":"taw-tzawtz","kind":"made"},
-    {"show":"סָגָץ","say":"saw-gawtz","kind":"made"},
-    {"show":"עָסָץ","say":"aw-sawtz","kind":"made"}
-  ],
- },
- "n:ק": {
-  ido: [
-    {"show":"קָ","say":"kaw","parts":["ק","ָ"],"partsSay":["k","aw"],"kind":"beat"},
-    {"show":"קָם","say":"kawm","parts":["kawm"],"mean":"got up","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"קָ","say":"kaw","kind":"beat"},
-    {"show":"קָם","say":"kawm","kind":"real","mean":"got up"},
-    {"show":"קָפָט","say":"kaw-fawt","kind":"made"}
-  ],
-  youdo: [
-    {"show":"אָבָק","say":"aw-vawk","kind":"real","mean":"dust"},
-    {"show":"בָּצָק","say":"baw-tzawk","kind":"real","mean":"dough"},
-    {"show":"זָקָן","say":"zaw-kawn","kind":"real","mean":"a beard"},
-    {"show":"עָדָק","say":"aw-dawk","kind":"made"},
-    {"show":"קָדָן","say":"kaw-dawn","kind":"made"},
-    {"show":"ק","say":"Kuf","kind":"name"},
-    {"show":"ק   ה","say":"Kuf","kind":"pick","ask":"Which one is Kuf?","answer":"ק"},
-    {"show":"זָ  קָ  פָּ","say":"zaw kaw paw","kind":"row"}
-  ],
-  check: [
-    {"show":"חָזָק","say":"chaw-zawk","kind":"real","mean":"strong"},
-    {"show":"קָהָל","say":"kaw-hawl","kind":"real","mean":"a crowd"},
-    {"show":"קָטָן","say":"kaw-tawn","kind":"real","mean":"small"},
-    {"show":"לָבָק","say":"law-vawk","kind":"made"},
-    {"show":"ה   ק","say":"Kuf","kind":"pick","ask":"Which one is Kuf?","answer":"ק"},
-    {"show":"קָב","say":"kawv","kind":"made"}
-  ],
-  check2: [
-    {"show":"טָהָק","say":"taw-hawk","kind":"made"},
-    {"show":"קָמָן","say":"kaw-mawn","kind":"made"},
-    {"show":"זָקָל","say":"zaw-kawl","kind":"made"},
-    {"show":"וָקָד","say":"vaw-kawd","kind":"made"},
-    {"show":"צָיָק","say":"tzaw-yawk","kind":"made"},
-    {"show":"זָקָט","say":"zaw-kawt","kind":"made"}
-  ],
- },
- "n:ר": {
-  ido: [
-    {"show":"רָ","say":"raw","parts":["ר","ָ"],"partsSay":["r","aw"],"kind":"beat"},
-    {"show":"מָר","say":"mawr","parts":["mawr"],"mean":"bitter","real":true,"kind":"real"},
-    {"show":"הָדָר","say":"haw-dawr","parts":["haw","dawr"],"mean":"beauty","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"רָ","say":"raw","kind":"beat"},
-    {"show":"דָּר","say":"dawr","kind":"real","mean":"lives"},
-    {"show":"רָיָל","say":"raw-yawl","kind":"made"}
-  ],
-  youdo: [
-    {"show":"הָר","say":"hawr","kind":"real","mean":"a mountain"},
-    {"show":"מָר","say":"mawr","kind":"real","mean":"bitter"},
-    {"show":"רָם","say":"rawm","kind":"real","mean":"high"},
-    {"show":"מָלָר","say":"maw-lawr","kind":"made"},
-    {"show":"אָר","say":"awr","kind":"made"},
-    {"show":"ר","say":"Reish","kind":"name"},
-    {"show":"ר   ד","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
-    {"show":"רָ  מָ  זָ","say":"raw maw zaw","kind":"row"}
-  ],
-  check: [
-    {"show":"רָן","say":"rawn","kind":"real","mean":"sings with joy"},
-    {"show":"בָּקָר","say":"baw-kawr","kind":"real","mean":"cattle"},
-    {"show":"בָּרָד","say":"baw-rawd","kind":"real","mean":"hail"},
-    {"show":"אָרָן","say":"aw-rawn","kind":"made"},
-    {"show":"ד   ר","say":"Reish","kind":"pick","ask":"Which one is Reish?","answer":"ר"},
-    {"show":"דָּבָר","say":"daw-vawr","kind":"real","mean":"a thing"}
-  ],
-  check2: [
-    {"show":"הָדָר","say":"haw-dawr","kind":"real","mean":"beauty"},
-    {"show":"נָהָר","say":"naw-hawr","kind":"real","mean":"a river"},
-    {"show":"רָחָז","say":"raw-chawz","kind":"made"},
-    {"show":"חָרָז","say":"chaw-rawz","kind":"made"},
-    {"show":"רָחָב","say":"raw-chawv","kind":"real","mean":"wide"},
-    {"show":"רָעָב","say":"raw-awv","kind":"real","mean":"hungry"}
-  ],
- },
- "n:שׁ": {
-  ido: [
-    {"show":"שָׁ","say":"shaw","parts":["שׁ","ָ"],"partsSay":["sh","aw"],"kind":"beat"},
-    {"show":"מָשָׁל","say":"maw-shawl","parts":["maw","shawl"],"mean":"a mashal","real":true,"kind":"real"},
-    {"show":"שָׁפָן","say":"shaw-fawn","parts":["shaw","fawn"],"mean":"a rock badger (in the Torah)","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"שָׁ","say":"shaw","kind":"beat"},
-    {"show":"שָׁם","say":"shawm","kind":"real","mean":"there"},
-    {"show":"טָשָׁם","say":"taw-shawm","kind":"made"}
-  ],
-  youdo: [
-    {"show":"שָׁר","say":"shawr","kind":"real","mean":"he sings"},
-    {"show":"חָדָשׁ","say":"chaw-dawsh","kind":"real","mean":"new"},
-    {"show":"יָשָׁר","say":"yaw-shawr","kind":"real","mean":"straight"},
-    {"show":"שָׁלָן","say":"shaw-lawn","kind":"made"},
-    {"show":"כָּשָׁק","say":"kaw-shawk","kind":"made"},
-    {"show":"שׁ","say":"Shin","kind":"name"},
-    {"show":"שׁ   שׂ","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"},
-    {"show":"שָׁ  קָ  צָ","say":"shaw kaw tzaw","kind":"row"}
-  ],
-  check: [
-    {"show":"מָשָׁל","say":"maw-shawl","kind":"real","mean":"a mashal"},
-    {"show":"נָחָשׁ","say":"naw-chawsh","kind":"real","mean":"a snake"},
-    {"show":"עָשָׁן","say":"aw-shawn","kind":"real","mean":"smoke"},
-    {"show":"פָּבָשׁ","say":"paw-vawsh","kind":"made"},
-    {"show":"שׂ   שׁ","say":"Shin","kind":"pick","ask":"Which one is Shin?","answer":"שׁ"},
-    {"show":"שָׁגָז","say":"shaw-gawz","kind":"made"}
-  ],
-  check2: [
-    {"show":"רָשָׁם","say":"raw-shawm","kind":"made"},
-    {"show":"פָּקָשׁ","say":"paw-kawsh","kind":"made"},
-    {"show":"וָנָשׁ","say":"vaw-nawsh","kind":"made"},
-    {"show":"שָׁיָק","say":"shaw-yawk","kind":"made"},
-    {"show":"אָהָשׁ","say":"aw-hawsh","kind":"made"},
-    {"show":"סָשׁ","say":"sawsh","kind":"made"}
-  ],
- },
- "n:שׂ": {
-  ido: [
-    {"show":"שָׂ","say":"saw","parts":["שׂ","ָ"],"partsSay":["s","aw"],"kind":"beat"},
-    {"show":"בָּשָׂר","say":"baw-sawr","parts":["baw","sawr"],"mean":"meat","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"שָׂ","say":"saw","kind":"beat"},
-    {"show":"בָּשָׂר","say":"baw-sawr","kind":"real","mean":"meat"},
-    {"show":"רָשָׂח","say":"raw-sawch","kind":"made"}
-  ],
-  youdo: [
-    {"show":"שָׂגָף","say":"saw-gawf","kind":"made"},
-    {"show":"לָשָׂג","say":"law-sawg","kind":"made"},
-    {"show":"שׂ","say":"Sin","kind":"name"},
-    {"show":"שׂ   שׁ","say":"Sin","kind":"pick","ask":"Which one is Sin?","answer":"שׂ"},
-    {"show":"נָ  שָׂ  עָ","say":"naw saw aw","kind":"row"},
-    {"show":"דָּ  כָּ  שָׂ","say":"daw kaw saw","kind":"row"},
-    {"show":"שָׁ  שָׂ  לָ","say":"shaw saw law","kind":"row"},
-    {"show":"קָ  שָׂ  זָ","say":"kaw saw zaw","kind":"row"}
-  ],
-  check: [
-    {"show":"עָשָׂס","say":"aw-saws","kind":"made"},
-    {"show":"שָׂהָח","say":"saw-hawch","kind":"made"},
-    {"show":"קָשָׂף","say":"kaw-sawf","kind":"made"},
-    {"show":"שׁ   שׂ","say":"Sin","kind":"pick","ask":"Which one is Sin?","answer":"שׂ"},
-    {"show":"הָבָשׂ","say":"haw-vaws","kind":"made"},
-    {"show":"מָשָׂג","say":"maw-sawg","kind":"made"}
-  ],
-  check2: [
-    {"show":"נָשָׂל","say":"naw-sawl","kind":"made"},
-    {"show":"שָׂהָץ","say":"saw-hawtz","kind":"made"},
-    {"show":"רָשָׂ","say":"raw-saw","kind":"made"},
-    {"show":"וָשָׂן","say":"vaw-sawn","kind":"made"},
-    {"show":"כָּשָׂם","say":"kaw-sawm","kind":"made"},
-    {"show":"הָשָׂט","say":"haw-sawt","kind":"made"}
-  ],
- },
- "n:תּ": {
-  ido: [
-    {"show":"תָּ","say":"taw","parts":["תּ","ָ"],"partsSay":["t","aw"],"kind":"beat"},
-    {"show":"תָּם","say":"tawm","parts":["tawm"],"mean":"whole and simple","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"תָּ","say":"taw","kind":"beat"},
-    {"show":"תָּם","say":"tawm","kind":"real","mean":"whole and simple"},
-    {"show":"תָּהָל","say":"taw-hawl","kind":"made"}
-  ],
-  youdo: [
-    {"show":"תָּגָשׂ","say":"taw-gaws","kind":"made"},
-    {"show":"תָּזָג","say":"taw-zawg","kind":"made"},
-    {"show":"תּ","say":"Tuf","kind":"name"},
-    {"show":"תּ   ת","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
-    {"show":"חָ  תָּ  הָ","say":"chaw taw haw","kind":"row"},
-    {"show":"תָּ  חָ  בָּ","say":"taw chaw baw","kind":"row"},
-    {"show":"כָּ  יָ  תָּ","say":"kaw yaw taw","kind":"row"},
-    {"show":"פָּ  רָ  תָּ","say":"paw raw taw","kind":"row"}
-  ],
-  check: [
-    {"show":"תָּחָג","say":"taw-chawg","kind":"made"},
-    {"show": "תָּגָח", "say": "taw-gawch", "kind": "made"},
-    {"show":"תָּלָח","say":"taw-lawch","kind":"made"},
-    {"show":"ת   תּ","say":"Tuf","kind":"pick","ask":"Which one is Tuf?","answer":"תּ"},
-    {"show":"תָּפָשׂ","say":"taw-faws","kind":"made"},
-    {"show":"תָּוָץ","say":"taw-vawtz","kind":"made"}
-  ],
-  check2: [
-    {"show":"תָּשָׁט","say":"taw-shawt","kind":"made"},
-    {"show":"תָּוָז","say":"taw-vawz","kind":"made"},
-    {"show":"תָּקָשׁ","say":"taw-kawsh","kind":"made"},
-    {"show":"תָּקָ","say":"taw-kaw","kind":"made"},
-    {"show":"תָּדָק","say":"taw-dawk","kind":"made"},
-    {"show":"תָּד","say":"tawd","kind":"made"}
-  ],
- },
- "n:ת": {
-  ido: [
-    {"show":"חָתָן","say":"chaw-sawn","parts":["chaw","sawn"],"mean":"a chosson","real":true,"kind":"real"},
-    {"show":"חָתָ","say":"chaw-saw","parts":["חָ","תָ"],"partsSay":["chaw","saw"],"kind":"made"}
-  ],
-  wedo: [
-    {"show":"חָתָן","say":"chaw-sawn","kind":"real","mean":"a chosson"},
-    {"show":"לָשָׁת","say":"law-shaws","kind":"made"},
-    {"show":"זָכָת","say":"zaw-chaws","kind":"made"}
-  ],
-  youdo: [
-    {"show":"קָיָת","say":"kaw-yaws","kind":"made"},
-    {"show":"ת","say":"Suf","kind":"name"},
-    {"show":"ת   תּ","say":"Suf","kind":"pick","ask":"Which one is Suf?","answer":"ת"},
-    {"show":"וָ  קָיָת  לָשָׁת","say":"vaw kaw-yaws law-shaws","kind":"row"},
-    {"show":"זָכָת  עָ  בָּ","say":"zaw-chaws aw baw","kind":"row"},
-    {"show":"עָ  לָתָם  יָ","say":"aw law-sawm yaw","kind":"row"},
-    {"show":"לָתָם  לָ  דָּ","say":"law-sawm law daw","kind":"row"},
-    {"show":"טָ  קָוָת  קָיָת","say":"taw kaw-vaws kaw-yaws","kind":"row"}
-  ],
-  check: [
-    {"show":"קָוָת","say":"kaw-vaws","kind":"made"},
-    {"show":"דָּמָת","say":"daw-maws","kind":"made"},
-    {"show":"לָתָם","say":"law-sawm","kind":"made"},
-    {"show":"תּ   ת","say":"Suf","kind":"pick","ask":"Which one is Suf?","answer":"ת"},
-    {"show":"כָּמָת","say":"kaw-maws","kind":"made"},
-    {"show":"בָּתָר","say":"baw-sawr","kind":"made"}
-  ],
-  check2: [
-    {"show":"זָצָת","say":"zaw-tzaws","kind":"made"},
-    {"show":"פָּכָת","say":"paw-chaws","kind":"made"},
-    {"show":"סָפָת","say":"saw-faws","kind":"made"},
-    {"show":"רָתָץ","say":"raw-sawtz","kind":"made"},
-    {"show":"וָיָת","say":"vaw-yaws","kind":"made"},
-    {"show":"גָּשָׁת","say":"gaw-shaws","kind":"made"}
-  ],
- },
- "check:letters3": {
-  wedo: [
-
-  ],
-  youdo: [
-    {"show":"שָׁר","say":"shawr","kind":"real","mean":"he sings"},
-    {"show":"חָזָק","say":"chaw-zawk","kind":"real","mean":"strong"},
-    {"show":"הָדָר","say":"haw-dawr","kind":"real","mean":"beauty"},
-    {"show":"שָׁפָן","say":"shaw-fawn","kind":"real","mean":"a rock badger (in the Torah)"},
-    {"show":"שָׁם","say":"shawm","kind":"real","mean":"there"},
-    {"show":"רָם","say":"rawm","kind":"real","mean":"high"},
-    {"show":"יָשָׁר","say":"yaw-shawr","kind":"real","mean":"straight"},
-    {"show":"בָּקָר","say":"baw-kawr","kind":"real","mean":"cattle"},
-    {"show":"מָשָׁל","say":"maw-shawl","kind":"real","mean":"a mashal"},
-    {"show":"נָהָר","say":"naw-hawr","kind":"real","mean":"a river"}
-  ],
-  check: [
-    {"show":"בָּרָד","say":"baw-rawd","kind":"real","mean":"hail"},
-    {"show":"עָנָן","say":"aw-nawn","kind":"real","mean":"a cloud"},
-    {"show":"בָּצָק","say":"baw-tzawk","kind":"real","mean":"dough"},
-    {"show":"קָם","say":"kawm","kind":"real","mean":"got up"},
-    {"show":"רָן","say":"rawn","kind":"real","mean":"sings with joy"},
-    {"show":"חָדָשׁ","say":"chaw-dawsh","kind":"real","mean":"new"}
-  ],
-  check2: [
-    {"show":"עָף","say":"awf","kind":"real","mean":"it flies"},
-    {"show":"דָּר","say":"dawr","kind":"real","mean":"lives"},
-    {"show":"רָעָב","say":"raw-awv","kind":"real","mean":"hungry"},
-    {"show":"נָחָשׁ","say":"naw-chawsh","kind":"real","mean":"a snake"},
-    {"show":"כָּנָף","say":"kaw-nawf","kind":"real","mean":"a wing"},
-    {"show":"הָר","say":"hawr","kind":"real","mean":"a mountain"}
-  ],
- },
- "n:pasach": {
-  ido: [
-    {"show":"מַ","say":"mah","parts":["מ","ַ"],"partsSay":["m","ah"],"kind":"beat"},
-    {"show":"שַׁ","say":"shah","parts":["שׁ","ַ"],"partsSay":["sh","ah"],"kind":"beat"},
-    {"show":"טַל","say":"tal","parts":["tal"],"mean":"dew","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"אַ","say":"ah","kind":"beat"},
-    {"show":"בַּ","say":"bah","kind":"beat"},
-    {"show":"אַל","say":"al","kind":"real","mean":"do not"}
-  ],
-  youdo: [
-    {"show":"אַף","say":"af","kind":"real","mean":"a nose"},
-    {"show":"בַּר","say":"bar","kind":"real","mean":"a son (bar mitzvah)"},
-    {"show":"גַּם","say":"gam","kind":"real","mean":"also"},
-    {"show":"שַׂמָח","say":"sa-mawch","kind":"made"},
-    {"show":"גַּשָׁס","say":"ga-shaws","kind":"made"},
-    {"show":"זָכַת","say":"zaw-chas","kind":"made"},
-    {"show":"בַּ   בָּ","say":"bah","kind":"pick","ask":"Which one says \"bah\"?","answer":"בַּ"},
-    {"show":"בָּ  עַ  פַּ","say":"baw ah pah","kind":"row"}
-  ],
-  check: [
-    {"show":"גַּן","say":"gan","kind":"real","mean":"a garden"},
-    {"show":"דַּל","say":"dal","kind":"real","mean":"poor"},
-    {"show":"דַּף","say":"daf","kind":"real","mean":"a page"},
-    {"show":"צַוָט","say":"tza-vawt","kind":"made"},
-    {"show":"מָ   מַ","say":"mah","kind":"pick","ask":"Which one says \"mah\"?","answer":"מַ"},
-    {"show":"חַג","say":"chag","kind":"real","mean":"a Yom Tov"}
-  ],
-  check2: [
-    {"show":"חַם","say":"cham","kind":"real","mean":"hot"},
-    {"show":"טַל","say":"tal","kind":"real","mean":"dew"},
-    {"show":"פָּסַב","say":"paw-sav","kind":"made"},
-    {"show":"שַׁתַם","say":"sha-sam","kind":"made"},
-    {"show":"כַּף","say":"kaf","kind":"real","mean":"a spoon"},
-    {"show":"סַל","say":"sal","kind":"real","mean":"a basket"}
   ],
  },
  "n:quiet": {
@@ -2562,134 +2378,6 @@ const CHUMASH_NEXT = {
 /* THE BANK: for each skill whose lessons have fewer than 4 items for it, more fixed items made only of what was taught by its
    lesson, for its warm-ups and repair lesson (key = the skill id in course.js: B:<beat>, L:<letter>, N:<nekudah>, RU:<rule>). */
 const BANK = {
- "B:אַ": [
-  {"show":"אַב","say":"av","kind":"made"},
-  {"show":"אַג","say":"ag","kind":"made"}
- ],
- "B:בַּ": [
-  {"show":"בַּב","say":"bav","kind":"made"},
-  {"show":"בַּג","say":"bag","kind":"made"},
-  {"show":"בַּד","say":"bad","kind":"made"}
- ],
- "B:בַ": [
-  {"show":"אָבַב","say":"aw-vav","kind":"made"},
-  {"show":"אָבַג","say":"aw-vag","kind":"made"},
-  {"show":"אָבַד","say":"aw-vad","kind":"made"},
-  {"show":"אָבַז","say":"aw-vaz","kind":"made"},
-  {"show":"אָבַח","say":"aw-vach","kind":"made"}
- ],
- "B:דַ": [
-  {"show":"דַּב","say":"dav","kind":"made"},
-  {"show":"דַּג","say":"dag","kind":"made"}
- ],
- "B:הַ": [
-  {"show":"הַב","say":"hav","kind":"made"},
-  {"show":"הַד","say":"had","kind":"made"}
- ],
- "B:וַ": [
-  {"show":"וַב","say":"vav","kind":"made"},
-  {"show":"וַג","say":"vag","kind":"made"},
-  {"show":"וַד","say":"vad","kind":"made"},
-  {"show":"וַז","say":"vaz","kind":"made"}
- ],
- "B:זַ": [
-  {"show":"זַג","say":"zag","kind":"made"},
-  {"show":"זַד","say":"zad","kind":"made"},
-  {"show":"זַז","say":"zaz","kind":"made"},
-  {"show":"זַח","say":"zach","kind":"made"}
- ],
- "B:חַ": [
-  {"show":"חַב","say":"chav","kind":"made"},
-  {"show":"חַד","say":"chad","kind":"made"}
- ],
- "B:טַ": [
-  {"show":"טַב","say":"tav","kind":"made"},
-  {"show":"טַג","say":"tag","kind":"made"},
-  {"show":"טַד","say":"tad","kind":"made"}
- ],
- "B:יַ": [
-  {"show":"יַב","say":"yav","kind":"made"},
-  {"show":"יַג","say":"yag","kind":"made"},
-  {"show":"יַד","say":"yad","kind":"made"},
-  {"show":"יַז","say":"yaz","kind":"made"}
- ],
- "B:כַּ": [
-  {"show":"כַּב","say":"kav","kind":"made"},
-  {"show":"כַּג","say":"kag","kind":"made"},
-  {"show":"כַּד","say":"kad","kind":"made"}
- ],
- "B:כַ": [
-  {"show":"אָכַב","say":"aw-chav","kind":"made"},
-  {"show":"אָכַג","say":"aw-chag","kind":"made"},
-  {"show":"אָכַד","say":"aw-chad","kind":"made"},
-  {"show":"אָכַז","say":"aw-chaz","kind":"made"}
- ],
- "B:לַ": [
-  {"show":"לַב","say":"lav","kind":"made"},
-  {"show":"לַג","say":"lag","kind":"made"},
-  {"show":"לַד","say":"lad","kind":"made"},
-  {"show":"לַז","say":"laz","kind":"made"}
- ],
- "B:מַ": [
-  {"show":"מַב","say":"mav","kind":"made"},
-  {"show":"מַג","say":"mag","kind":"made"},
-  {"show":"מַד","say":"mad","kind":"made"}
- ],
- "B:נַ": [
-  {"show":"נַב","say":"nav","kind":"made"},
-  {"show":"נַג","say":"nag","kind":"made"}
- ],
- "B:סַ": [
-  {"show":"סַב","say":"sav","kind":"made"},
-  {"show":"סַג","say":"sag","kind":"made"}
- ],
- "B:פַּ": [
-  {"show":"פַּב","say":"pav","kind":"made"},
-  {"show":"פַּג","say":"pag","kind":"made"},
-  {"show":"פַּד","say":"pad","kind":"made"}
- ],
- "B:פַ": [
-  {"show":"אָפַב","say":"aw-fav","kind":"made"},
-  {"show":"אָפַד","say":"aw-fad","kind":"made"},
-  {"show":"אָפַז","say":"aw-faz","kind":"made"},
-  {"show":"אָפַח","say":"aw-fach","kind":"made"},
-  {"show":"אָפַל","say":"aw-fal","kind":"made"}
- ],
- "B:צַ": [
-  {"show":"צַב","say":"tzav","kind":"made"},
-  {"show":"צַג","say":"tzag","kind":"made"}
- ],
- "B:קַ": [
-  {"show":"קַב","say":"kav","kind":"made"},
-  {"show":"קַג","say":"kag","kind":"made"}
- ],
- "B:רַ": [
-  {"show":"רַב","say":"rav","kind":"made"},
-  {"show":"רַג","say":"rag","kind":"made"},
-  {"show":"רַד","say":"rad","kind":"made"},
-  {"show":"רַז","say":"raz","kind":"made"}
- ],
- "B:שַׁ": [
-  {"show":"שַׁב","say":"shav","kind":"made"},
-  {"show":"שַׁז","say":"shaz","kind":"made"}
- ],
- "B:שַׂ": [
-  {"show":"שַׂב","say":"sav","kind":"made"},
-  {"show":"שַׂג","say":"sag","kind":"made"},
-  {"show":"שַׂז","say":"saz","kind":"made"}
- ],
- "B:תַּ": [
-  {"show":"תַּב","say":"tav","kind":"made"},
-  {"show":"תַּג","say":"tag","kind":"made"},
-  {"show":"תַּד","say":"tad","kind":"made"},
-  {"show":"תַּז","say":"taz","kind":"made"}
- ],
- "B:תַ": [
-  {"show":"אָתַב","say":"aw-sav","kind":"made"},
-  {"show":"אָתַג","say":"aw-sag","kind":"made"},
-  {"show":"אָתַד","say":"aw-sad","kind":"made"},
-  {"show":"אָתַז","say":"aw-saz","kind":"made"}
- ],
  "B:אִ": [
   {"show":"אִב","say":"iv","kind":"made"},
   {"show":"אִג","say":"ig","kind":"made"}
@@ -3627,6 +3315,152 @@ const BANK = {
   {"show":"אִתוּב","say":"ee-soov","kind":"made"},
   {"show":"אִתוּג","say":"ee-soog","kind":"made"},
   {"show":"אִתוּד","say":"ee-sood","kind":"made"}
+ ],
+ "B:וַ": [
+  {"show":"וַדָ","say":"va-daw","kind":"made"},
+  {"show":"וַזָ","say":"va-zaw","kind":"made"}
+ ],
+ "B:זַ": [
+  {"show":"זַדָ","say":"za-daw","kind":"made"},
+  {"show":"זַזָ","say":"za-zaw","kind":"made"}
+ ],
+ "B:חַ": [
+  {"show":"חַדָ","say":"cha-daw","kind":"made"},
+  {"show":"חַזָ","say":"cha-zaw","kind":"made"}
+ ],
+ "B:טַ": [
+  {"show":"טַדָ","say":"ta-daw","kind":"made"},
+  {"show":"טַזָ","say":"ta-zaw","kind":"made"}
+ ],
+ "B:יָ": [
+  {"show":"יָלָ","say":"yaw-law","kind":"made"},
+  {"show":"לָיָלָ","say":"law-yaw-law","kind":"made"}
+ ],
+ "B:יַ": [
+  {"show":"יַלָ","say":"ya-law","kind":"made"},
+  {"show":"לָיַלָ","say":"law-ya-law","kind":"made"},
+  {"show":"לָיַדָ","say":"law-ya-daw","kind":"made"}
+ ],
+ "B:ךָ": [
+  {"show":"לַךָ","say":"la-chaw","kind":"made"}
+ ],
+ "B:לַ": [
+  {"show":"לַלָ","say":"la-law","kind":"made"},
+  {"show":"לָלַלָ","say":"law-la-law","kind":"made"}
+ ],
+ "B:מָ": [
+  {"show":"מָלָ","say":"maw-law","kind":"made"},
+  {"show":"לָמָלָ","say":"law-maw-law","kind":"made"}
+ ],
+ "B:מַ": [
+  {"show":"מַלָ","say":"ma-law","kind":"made"},
+  {"show":"לָמַלָ","say":"law-ma-law","kind":"made"}
+ ],
+ "B:נָ": [
+  {"show":"נָלָ","say":"naw-law","kind":"made"},
+  {"show":"לָנָלָ","say":"law-naw-law","kind":"made"}
+ ],
+ "B:נַ": [
+  {"show":"נַלָ","say":"na-law","kind":"made"},
+  {"show":"לָנַלָ","say":"law-na-law","kind":"made"}
+ ],
+ "B:סָ": [
+  {"show":"סָלָ","say":"saw-law","kind":"made"},
+  {"show":"לָסָלָ","say":"law-saw-law","kind":"made"}
+ ],
+ "B:סַ": [
+  {"show":"סַלָ","say":"sa-law","kind":"made"},
+  {"show":"לָסַלָ","say":"law-sa-law","kind":"made"}
+ ],
+ "B:עָ": [
+  {"show":"עָלָ","say":"aw-law","kind":"made"},
+  {"show":"עָרָ","say":"aw-raw","kind":"made"}
+ ],
+ "B:עַ": [
+  {"show":"עַלָ","say":"a-law","kind":"made"},
+  {"show":"עַרָ","say":"a-raw","kind":"made"},
+  {"show":"עַדָ","say":"a-daw","kind":"made"}
+ ],
+ "B:צַ": [
+  {"show":"צַלָ","say":"tza-law","kind":"made"},
+  {"show":"לָצַלָ","say":"law-tza-law","kind":"made"}
+ ],
+ "B:קָ": [
+  {"show":"קָלָ","say":"kaw-law","kind":"made"},
+  {"show":"לָקָלָ","say":"law-kaw-law","kind":"made"}
+ ],
+ "B:קַ": [
+  {"show":"קַלָ","say":"ka-law","kind":"made"},
+  {"show":"לָקַלָ","say":"law-ka-law","kind":"made"}
+ ],
+ "B:רָ": [
+  {"show":"רָלָ","say":"raw-law","kind":"made"},
+  {"show":"לָרָלָ","say":"law-raw-law","kind":"made"}
+ ],
+ "B:רַ": [
+  {"show":"רַלָ","say":"ra-law","kind":"made"},
+  {"show":"לָרַלָ","say":"law-ra-law","kind":"made"}
+ ],
+ "B:שָׁ": [
+  {"show":"שָׁלָ","say":"shaw-law","kind":"made"},
+  {"show":"לָשָׁלָ","say":"law-shaw-law","kind":"made"}
+ ],
+ "B:שַׁ": [
+  {"show":"שַׁלָ","say":"sha-law","kind":"made"},
+  {"show":"לָשַׁלָ","say":"law-sha-law","kind":"made"}
+ ],
+ "B:בַ": [
+  {"show":"לָבַלָ","say":"law-va-law","kind":"made"},
+  {"show":"לָבַרָ","say":"law-va-raw","kind":"made"},
+  {"show":"לָבַדָ","say":"law-va-daw","kind":"made"}
+ ],
+ "B:כַ": [
+  {"show":"לָכַלָ","say":"law-cha-law","kind":"made"},
+  {"show":"לָכַרָ","say":"law-cha-raw","kind":"made"},
+  {"show":"לָכַדָ","say":"law-cha-daw","kind":"made"}
+ ],
+ "B:פַ": [
+  {"show":"לָפַלָ","say":"law-fa-law","kind":"made"},
+  {"show":"לָפַרָ","say":"law-fa-raw","kind":"made"},
+  {"show":"לָפַדָ","say":"law-fa-daw","kind":"made"}
+ ],
+ "B:שַׂ": [
+  {"show":"שַׂלָ","say":"sa-law","kind":"made"},
+  {"show":"לָשַׂלָ","say":"law-sa-law","kind":"made"},
+  {"show":"לָשַׂרָ","say":"law-sa-raw","kind":"made"}
+ ],
+ "B:תָ": [
+  {"show":"לָתָלָ","say":"law-saw-law","kind":"made"},
+  {"show":"לַתָ","say":"la-saw","kind":"made"}
+ ],
+ "B:תַ": [
+  {"show":"לָתַלָ","say":"law-sa-law","kind":"made"},
+  {"show":"לָתַרָ","say":"law-sa-raw","kind":"made"},
+  {"show":"לָתַדָ","say":"law-sa-daw","kind":"made"}
+ ],
+ "B:כָּ": [
+  {"show":"כָּלָ","say":"kaw-law","kind":"made"},
+  {"show":"כָּדָ","say":"kaw-daw","kind":"made"}
+ ],
+ "B:כַּ": [
+  {"show":"כַּלָ","say":"ka-law","kind":"made"},
+  {"show":"כַּדָ","say":"ka-daw","kind":"made"}
+ ],
+ "B:פָּ": [
+  {"show":"פָּלָ","say":"paw-law","kind":"made"},
+  {"show":"פָּרָ","say":"paw-raw","kind":"made"}
+ ],
+ "B:פַּ": [
+  {"show":"פַּלָ","say":"pa-law","kind":"made"},
+  {"show":"פַּרָ","say":"pa-raw","kind":"made"}
+ ],
+ "B:תָּ": [
+  {"show":"תָּלָ","say":"taw-law","kind":"made"},
+  {"show":"תָּרָ","say":"taw-raw","kind":"made"}
+ ],
+ "B:תַּ": [
+  {"show":"תַּלָ","say":"ta-law","kind":"made"},
+  {"show":"תַּרָ","say":"ta-raw","kind":"made"}
  ]
 };
 /* NOT ALONE (ITEMS 2026-12-17): beats the system must never show by themselves (system.js poolOf builds a lone beat for a B: skill).

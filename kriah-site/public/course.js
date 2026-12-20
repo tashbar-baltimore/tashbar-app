@@ -81,47 +81,44 @@ const EARS = [
   {ear:'blend', t:'Push the sounds together', hook:'I say the sounds apart. You push them together!'}
 ].map(s=>Object.assign({u:-1, id:'ear:'+s.ear}, s));
 const L = (u, n, hook, t) => ({u, n:[].concat(n), hook, t});
+const CMP = (u, key, pairs, t, hook) => ({u, key, n:[], cmp:pairs, t, hook});   // side by side (cmp:) or every letter (a:all): "point to" and name cards, nothing new
+const SET = (u, key, v, c, t) => ({u, key, n:[], set:{v, c}, t, hook:t+'!'});   // a set: the step's vowels with more letters (their beats are taught here)
 const SEQ = [
-  // 0 The Letter Fortress: Kometz, and the Alef-Beis from Alef to Tes. He reads from today.
-  L(0, ['kometz','א','בּ'], 'Alef, Beis, Kometz. Let\'s read!', 'Meet Alef, Beis and Kometz'),
-  L(0, 'ב',   'Veis is Beis without the dot: v!'),
-  L(0, 'ג',   'Gimmel walks with one foot out. g!'),
-  L(0, 'closed', 'The last letter closes it!'),
-  L(0, 'ד',   'Daled has a corner on top. d!'),
-  L(0, 'ה',   'Hei has a little window open. h!'),
-  L(0, 'ו',   'Vov: a line with a head. v!'),
-  L(0, 'ז',   'Zayin wears a hat. z!'),
-  L(0, 'ח',   'Ches has no window on top. ch!'),
-  L(0, 'ט',   'Tes is a basket. t!'),
-  {u:0, check:true, t:'The Fortress gate', hook:'Read these. The gate opens!'},
+  // THE 2.0 KRIYAH PLAN (HoS 2026-12-20; docs/kriah/LADDER.md). Part A: the letters alone, by shape and name, a few a lesson;
+  // look-alikes in different lessons first, then side by side (cmp:); each end letter beside its letter; then the dot pairs.
+  // 0 The Letter Fortress: Alef to Tes
+  L(0, ['א','בּ'], 'Alef and Beis. Look at them!', 'Meet Alef and Beis'),
+  L(0, ['ג','ד'], 'Gimmel has a foot. Daled has a corner.'),
+  L(0, ['ה','ו'], 'Hei has a window. Vov is a line.'),
+  L(0, ['ז','ח'], 'Zayin wears a hat. Ches is closed.'),
+  L(0, 'ט',   'Tes is a basket.'),
+  CMP(0, 'cmp:ו+ז', [['ו','ז']], 'Side by side: Vov and Zayin', 'Vov or Zayin? Look at the hat!'),
+  {u:0, check:true, t:'The Fortress gate', hook:'Show me the letters. The gate opens!'},
   // 1 The Fortress Bridge: Yud to Samech
-  L(1, 'י',   'Yud: tiny, up high. y!'),
-  L(1, 'כּ',  'Kaf is round. k!'),
-  L(1, 'כ',   'Chaf is Kaf without the dot: ch!'),
-  L(1, 'ך',   'Chaf at the end goes down low.'),
-  L(1, 'ל',   'Lamed: the tallest letter. l!'),
-  L(1, 'מ',   'Mem opens at the bottom. m!'),
-  L(1, 'ם',   'Mem at the end: a box. m!'),
-  L(1, 'נ',   'Nun bows like a boy. n!'),
-  L(1, 'ן',   'Nun at the end: tall. n!'),
-  L(1, 'ס',   'Samech is round all around. s!'),
-  {u:1, check:true, t:'The Bridge gate', hook:'Read them all. Cross the bridge!'},
-  // 2 The Golden Gate: Ayin to Suf
-  L(2, 'ע',   'Ayin is quiet. Its nekudah talks.'),
-  L(2, 'פּ',  'Pei has a dot inside. p!'),
-  L(2, 'פ',   'Fei is Pei without the dot: f!'),
-  L(2, 'ף',   'Fei at the end goes down low.'),
-  L(2, 'צ',   'Tzadik: straight back, arms up!'),
-  L(2, 'ץ',   'Tzadik at the end goes down straight.'),
-  L(2, 'ק',   'Kuf\'s leg goes down low. k!'),
-  L(2, 'ר',   'Reish is round. r!'),
-  L(2, 'שׁ',  'Shin: dot on the right. sh!'),
-  L(2, 'שׂ',  'Sin: dot on the left. s!'),
-  L(2, 'תּ',  'Tuf: two legs, a dot. t!'),
-  L(2, 'ת',   'Suf is Tuf without the dot: s!'),
-  {u:2, check:true, t:'The Golden Gate', hook:'Read it all. The gate opens!'},
-  // 3 The Nekudos Tower: Pasach, Chirik and the helper Yud
-  L(3, 'pasach', 'Pasach: a flat line. ah!'),
+  L(1, ['י','כּ','ך'], 'Yud is tiny. Kaf is round.'),
+  L(1, ['ל','מ','ם'], 'Lamed is tall. Mem has two forms.'),
+  L(1, ['נ','ן'], 'Nun bows. At the end it stands tall.'),
+  L(1, 'ס',   'Samech is round all around.'),
+  CMP(1, 'cmp:בּ+כּ', [['בּ','כּ'],['ג','נ'],['ט','מ']], 'Side by side: Beis and Kaf', 'Look close. Which one is it?'),
+  CMP(1, 'cmp:ן+ם', [['ו','ז','ן'],['ס','ם']], 'Side by side: Nun and Mem at the end', 'Look close. Which one is it?'),
+  {u:1, check:true, t:'The Bridge gate', hook:'Show me them all. Cross the bridge!'},
+  // 2 The Golden Gate: Ayin to Tuf, then the dot pairs
+  L(2, ['ע','פּ','ף'], 'Ayin, Pei, and Fei at the end.'),
+  L(2, ['צ','ץ','ק'], 'Tzadik has a straight back.'),
+  L(2, ['ר','שׁ'], 'Reish is round. Shin has three heads.'),
+  L(2, 'תּ',  'Tuf has two legs and a dot.'),
+  CMP(2, 'cmp:ר+ת', [['ד','ר'],['ה','ח','תּ'],['ע','צ']], 'Side by side: Daled and Reish', 'Look close. Which one is it?'),
+  L(2, ['ב','כ'], 'No dot! Veis and Chaf.', 'Dot or no dot: Veis and Chaf'),
+  L(2, ['פ','ת','שׂ'], 'No dot: Fei, Suf. Dot on the left: Sin.', 'Dot or no dot: Fei, Suf and Sin'),
+  {u:2, check:true, t:'The Golden Gate', hook:'Show me every letter. The gate opens!'},
+  // Part B (docs/kriah/LADDER.md): each step goes through the whole Alef-Beis in short sets (S(): the vowels and the letters of the set).
+  // 3 The Nekudos Tower: Kometz and Pasach together, then the first real words, then Chirik
+  Object.assign(L(3, ['kometz','pasach'], 'Kometz and Pasach. Now you read!', 'Meet Kometz and Pasach'), {set:{v:['kometz','pasach'], c:['א','בּ','ג','ד','ה']}}),
+  SET(3, 'set:b1:2', ['kometz','pasach'], ['ו','ז','ח','ט'], 'Kometz and Pasach: Vov to Tes'),
+  SET(3, 'set:b1:3', ['kometz','pasach'], ['י','כּ','ך','ל','מ','נ','ס'], 'Kometz and Pasach: Yud to Samech'),
+  SET(3, 'set:b1:4', ['kometz','pasach'], ['ע','פּ','צ','ק','ר','שׁ','תּ'], 'Kometz and Pasach: Ayin to Tuf'),
+  SET(3, 'set:b1:5', ['kometz','pasach'], ['ב','כ','פ','ת','שׂ'], 'Kometz and Pasach: no dot'),
+  L(3, 'closed', 'The last letter closes it!'),   // NOW HERE UNTIL PART D IS BUILT (LADDER land 7, D2): the lists of lands 3-9 still use closed endings
   L(3, 'quiet','Quiet letters at the end. Shhh!'),
   L(3, 'chirik', 'Chirik: one little dot. ee!'),
   L(3, 'yud',  'A Yud that just helps!'),
@@ -161,8 +158,8 @@ const SEQ = [
   {u:9, chumash:2, ps:[6,7,8],   t:'Day two: the sky',   hook:'Water above, water below.'},
   {u:9, chumash:3, ps:[9,10,13], t:'Day three: dry land', hook:'The water gathers. Dry land!'},
   {u:9, check:true, t:'The Chumash Hall', hook:'Read Bereishis like a talmid!'}
-].map((s,i)=>Object.assign({i, id:keyOf(s)}, s, s.n?{t:s.t||titleOf(s.n)}:{}));
-function keyOf(s){ return s.n ? 'n:'+s.n.join('+') : s.ear ? 'ear:'+s.ear : s.phrase!=null ? 'ph:'+s.phrase : s.chumash!=null ? 'ch:'+s.chumash : 'check:'+LANDS[s.u].id; }
+].map((s,i)=>Object.assign({i, id:keyOf(s)}, s, s.n&&s.n.length?{t:s.t||titleOf(s.n)}:{}));
+function keyOf(s){ return s.key ? s.key : s.n ? 'n:'+s.n.join('+') : s.ear ? 'ear:'+s.ear : s.phrase!=null ? 'ph:'+s.phrase : s.chumash!=null ? 'ch:'+s.chumash : 'check:'+LANDS[s.u].id; }
 function titleOf(n){ const k=n[n.length-1]; if(NEK[k]) return 'Meet '+NEK[k][1]; if(RULES[k]) return RULES[k].name; if(k==='cholamvav') return 'Vov with a dot on top'; if(k==='kaf-sheva') return 'Chaf at the end with a Sheva';
   const ns=n.map(x=>NEK[x]?NEK[x][1]:NAME[x]); return 'Meet '+(ns.length>1 ? ns.slice(0,-1).join(', ')+' and '+ns[ns.length-1] : NAME[k]); }
 
@@ -270,7 +267,7 @@ function sid(t){ if(RULE_T.has(t)) return 'RU:'+t; if(NEK[t] || t==='cholamvav')
 const lid = c => { const {b,m}=c; if(b==='ש') return m.includes('\u05C2') ? 'שׂ' : 'שׁ'; if('בכפת'.includes(b) && m.includes('\u05BC')) return b+'\u05BC'; return b; };
 /* skillsOf(word): every skill id reading this word uses (letters, nekudos, rules, and its letter+nekudah beats) */
 function skillsOf(show, kind, answer){ const out = new Set(), w0 = nfc(show||'').trim(); if(!w0) return out;
-  if(kind==='pick'){ const x = sid(nfc(answer||'')); if(x) out.add(x); return out; }   // "Which one is Beis?": only the letter he was asked for
+  if(kind==='pick'){ const x = sid(nfc(answer||'')); if(x) out.add(x); const two = w0.split(/\s+/); if(two.length===2 && TEACH[twId(two[0], two[1])]!=null) out.add(twId(two[0], two[1])); return out; }   // "Which one is Beis?": only the letter he was asked for
   const one = clusters(w0); if(kind==='name' || (one.length===1 && !vowelOf(one[0].m) && !/\s/.test(w0) && !(one[0].b==='ו' && /[\u05B9\u05BC]/.test(one[0].m)))){ const x=sid(lid(one[0])); if(x) out.add(x); return out; }   // a letter by its name
   need(w0).forEach(t=>{ const x=sid(t); if(x) out.add(x); });
   PHRASES.forEach((p,k)=>{ if(nfc(p.show)===w0 || nfc(MORE[k].show)===w0) out.add('PH:'+k); });
@@ -283,11 +280,20 @@ function skillsOf(show, kind, answer){ const out = new Set(), w0 = nfc(show||'')
       if(v && VOWELS.includes(v)) out.add('B:'+nfc(lid(c)+NEK[v][0])); }); }
   return out; }
 const TEACH = {};   // skill id -> the lesson that teaches it
-const teachOf = id => { if(TEACH[id]!=null) return TEACH[id]; if(id.startsWith('B:')){ let m=0; need(id.slice(2)).forEach(t=>{ const x=TEACH[sid(t)]; if(x!=null && x>m) m=x; }); return TEACH[id]=m; } return -1; };
-function buildMap(){ SEQ.forEach((s,i)=>{ s.teaches = (s.n||[]).map(sid).filter(Boolean).concat(s.phrase!=null?['PH:'+s.phrase]:[], (s.ps||[]).map(n=>'PS:'+n)); s.teaches.forEach(id=>{ if(TEACH[id]==null) TEACH[id]=i; }); s.beats = []; });
-  LETTERS.forEach(c=>VOWELS.concat(['cholamvav']).forEach(v=>{ if('ךםןףץ'.includes(c) && !(c==='ך' && v==='kometz')) return; if(c==='ו' && ['cholam','kubutz','shuruk','cholamvav'].includes(v)) return;   /* PROMPT 5c (ITEMS for SPINE): no beat a printed page never has: an end letter with a nekudah (only ךָ, as in לְפָנֶיךָ), a Vav with Cholam/Kubutz as a letter, ווֹ ווּ */ const b = beatOf(c, v), id='B:'+nfc(b.show), i=teachOf(id); if(SEQ[i] && !SEQ[i].beats.includes(id)) SEQ[i].beats.push(id); })); }
+const setOf = id => { const cs=clusters(id.slice(2)); if(!cs.length) return -1; const l=lid(cs[0]), v = cs[1] ? (cs[1].m.includes('\u05BC')?'shuruk':'cholamvav') : vowelOf(cs[0].m); return SEQ.findIndex(s=>s.set && s.set.v.includes(v) && s.set.c.includes(l)); };
+const teachOf = id => { if(TEACH[id]!=null) return TEACH[id]; if(id.startsWith('B:')){ let m=0; need(id.slice(2)).forEach(t=>{ const x=TEACH[sid(t)]; if(x!=null && x>m) m=x; }); const j=setOf(id); if(j>m) m=j; return TEACH[id]=m; } return -1; };
+/* TW:<a>|<b>: telling two look-alikes apart (Part A side by side, LADDER.md), read in a "point to" card that shows just those two */
+const twId = (a, b) => 'TW:'+[nfc(a), nfc(b)].sort().join('|');
+const FINALS = [['כּ','ך'],['מ','ם'],['נ','ן'],['פּ','ף'],['צ','ץ']];
+const base = x => x.replace(/[\u05BC\u05C1\u05C2]/g,'');
+const partners = x => FINALS.filter(p=>p.includes(x)).map(p=>p[0]===x?p[1]:p[0]).concat(LETTERS.filter(y=>y!==x && !'ךםןףץ'.includes(y) && base(y)===base(x)));
+const twinsOf = (s, i) => s.cmp ? s.cmp.flatMap(g=>g.flatMap((a,j)=>g.slice(j+1).map(b=>twId(a,b))))   // side by side
+  : s.u<=2 && s.n ? s.n.flatMap(x=>partners(x).filter(y=>knownAfter(i).has(y)).map(y=>twId(x,y))) : [];   // an end letter beside its letter; a dot pair
+function buildMap(){ SEQ.forEach((s,i)=>{ s.teaches = (s.n||[]).map(sid).filter(Boolean).concat(s.phrase!=null?['PH:'+s.phrase]:[], (s.ps||[]).map(n=>'PS:'+n), [...new Set(twinsOf(s, i))].filter(id=>TEACH[id]==null)); s.teaches.forEach(id=>{ if(TEACH[id]==null) TEACH[id]=i; }); s.beats = []; });
+  LETTERS.forEach(c=>VOWELS.concat(['cholamvav']).forEach(v=>{ if('ךםןףץ'.includes(c) && !(c==='ך' && v==='kometz')) return; if(c==='ו' && ['cholam','kubutz','shuruk','cholamvav'].includes(v)) return;   /* PROMPT 5c (ITEMS for SPINE): no beat a printed page never has: an end letter with a nekudah (only ךָ, as in לְפָנֶיךָ), a Vav with Cholam/Kubutz as a letter, ווֹ ווּ */ const b = beatOf(c, v), id='B:'+nfc(b.show), i=teachOf(id); if(SEQ[i] && !SEQ[i].beats.includes(id)) SEQ[i].beats.push(id); }));
+  SEQ.forEach(s=>{ if(s.set && !s.n.length) s.teaches = s.beats.slice(); });   /* a set (Part B): its beats are what it teaches */ }
 const skillName = id => { const [k,x] = [id.slice(0,id.indexOf(':')), id.slice(id.indexOf(':')+1)];
-  return k==='L' ? NAME[x]||x : k==='N' ? (x==='cholamvav'?'Vov with a dot on top':NEK[x]?NEK[x][1]:x) : k==='RU' ? (RULES[x]?RULES[x].name:x==='kaf-sheva'?'Chaf at the end with a Sheva':x) : k==='PH' ? (PHRASES[+x]?PHRASES[+x].show:'') : k==='PS' ? 'Bereishis 1:'+x : k==='B' ? (()=>{ const cs=clusters(x), l=lid(cs[0]), vv=cs[1] ? (cs[1].m.includes('\u05BC')?'shuruk':'cholamvav') : vowelOf(cs[0].m); return (NAME[l]||l)+' with '+(vv==='cholamvav'?'Cholam':NEK[vv]?NEK[vv][1]:vv); })() : x; };
+  return k==='TW' ? x.split('|').map(y=>NAME[y]||y).join(' or ') : k==='L' ? NAME[x]||x : k==='N' ? (x==='cholamvav'?'Vov with a dot on top':NEK[x]?NEK[x][1]:x) : k==='RU' ? (RULES[x]?RULES[x].name:x==='kaf-sheva'?'Chaf at the end with a Sheva':x) : k==='PH' ? (PHRASES[+x]?PHRASES[+x].show:'') : k==='PS' ? 'Bereishis 1:'+x : k==='B' ? (()=>{ const cs=clusters(x), l=lid(cs[0]), vv=cs[1] ? (cs[1].m.includes('\u05BC')?'shuruk':'cholamvav') : vowelOf(cs[0].m); return (NAME[l]||l)+' with '+(vv==='cholamvav'?'Cholam':NEK[vv]?NEK[vv][1]:vv); })() : x; };
 /* the step of the old checkup ladder (brain.js) a skill belongs to: brain.js steps are a view of this one map */
 const stepOf = id => { const [k,x] = [id.slice(0,id.indexOf(':')), id.slice(id.indexOf(':')+1)];
   return k==='L' ? 'let' : k==='N' ? (x==='cholamvav'||x==='shuruk' ? 'vav' : 'nek') : k==='B' ? 'beat' : k==='PH' ? 'phrase' : k==='PS' ? 'pasuk' : x==='kaf-sheva' ? 'long' : x; };
@@ -429,11 +435,18 @@ function sayOf(w){ const it = WORDS.find(x=>x.show===w); if(it) return it.say; c
 /* progress from the first order (2026-12-15/16: listening lessons, then Mem and Shin ...): what he learned there counts here.
    A lesson is passed when every letter or nekudah it teaches was passed before; the gates (checks) he takes again in the new order. */
 const OLD_ORDER = ["ear:clap", "ear:first", "ear:blend", "n:kometz+מ+שׁ", "n:ל", "n:closed", "n:ם", "n:בּ", "n:תּ", "n:ר", "n:נ", "n:ן", "n:ד", "n:ה", "check:fortress", "n:pasach", "n:א", "n:ג", "n:ק", "n:ח", "n:ע", "n:ט", "n:ס", "n:quiet", "n:צ", "n:ז", "n:ו", "n:י", "check:fortress2", "n:chirik", "n:yud", "n:ב", "n:כּ", "n:כ", "n:ך", "n:פּ", "n:פ", "n:ף", "check:tower", "n:segol", "n:tzeirei", "n:ת", "n:שׂ", "n:ץ", "check:tower2", "n:cholam", "n:cholamvav", "n:kubutz", "n:shuruk", "check:tower3", "n:sheva", "n:sheva2", "n:kaf-sheva", "check:bridge", "n:chataf", "n:endpasach", "n:dagesh", "n:katan", "check:secrets", "ph:0", "ph:1", "ph:2", "ph:3", "check:siddur"];
-function carry(C){ if(C.v===2) return; const got=new Set(), was={}, oldAt=C.at||0;
-  OLD_ORDER.forEach((k,i)=>{ const id='c'+String(i).padStart(2,'0'); if(C.done[id]!=null || i<oldAt){ was[k]=C.done[id]!=null?C.done[id]:0; if(k.startsWith('n:')) k.slice(2).split('+').forEach(t=>got.add(t)); } });
-  const done={}; SEQ.forEach(s=>{ if((s.n && s.n.every(t=>got.has(t))) || (s.phrase!=null && was[s.id]!=null)) done[s.id]=was[s.id]!=null?was[s.id]:0; });
-  C.done=done; C.tries={}; C.at=0; C.v=2; }
-function firstOpen(C){ let a=C.at||0; while(a<SEQ.length-1 && C.done[SEQ[a].id]!=null) a++; return a; }
+/* carry: old progress counts here (a boy is never sent back to Alef). v1: the first order (OLD_ORDER); v2: the course of 2026-12-17
+   (each letter read with Kometz); v3: the 2.0 Kriyah plan (LADDER.md). What he had is kept by what it taught: a lesson is done when
+   everything it teaches (its letters and nekudos, a side-by-side lesson's letters, a set's vowels) he had before. Checks and siddur
+   and chumash lessons he passed stay passed. */
+const PART_A = () => SEQ.filter(s=>s.u<=2).flatMap(s=>s.n||[]);
+const toksOf = s => s.n && s.n.length ? s.n : s.cmp ? (s.cmp.length ? s.cmp.flat() : PART_A()) : s.set ? s.set.v : null;
+function carry(C){ if(C.v===3) return; const got=new Set(), was={};
+  if(C.v!==2){ const oldAt=C.at||0; OLD_ORDER.forEach((k,i)=>{ const id='c'+String(i).padStart(2,'0'); if(C.done[id]!=null || i<oldAt){ was[k]=C.done[id]!=null?C.done[id]:0; if(k.startsWith('n:')) k.slice(2).split('+').forEach(t=>got.add(t)); } }); }
+  else Object.keys(C.done||{}).forEach(k=>{ was[k]=C.done[k]; if(k.startsWith('n:')) k.slice(2).split('+').forEach(t=>got.add(t)); });
+  const done={}; SEQ.forEach(s=>{ const t=toksOf(s); if(was[s.id]!=null) done[s.id]=was[s.id]; else if(t && t.length && t.every(x=>got.has(x))) done[s.id]=0; });
+  C.done=done; C.tries={}; C.at=0; C.v=3; }
+function firstOpen(C){ let a=Math.max(0, Math.min(C.at||0, SEQ.length-1)); while(a<SEQ.length-1 && C.done[SEQ[a].id]!=null) a++; return a; }
 const cs = S => { const C = S.course = S.course || {}; C.at = C.at || 0; C.done = C.done || {}; C.tries = C.tries || {}; C.h = C.h || {}; carry(C); C.at = firstOpen(C); return C; };
 function mark(S, show, ok, o){ const C = cs(S); const h = C.h[show] = C.h[show] || []; h.push(ok?1:0); if(h.length>8) h.shift();
   if(o && SY()) SY().recordItem(S, show, ok, o); }   // THE ONE SYSTEM: one record per skill

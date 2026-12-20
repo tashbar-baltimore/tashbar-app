@@ -52,8 +52,9 @@ Object.keys(PAIRS).forEach(id => { ok(Bm.miss[id]!=null, `Mixer: ${id} never sli
   ok(Bm.back[id]!=null && Bm.back[id]-Bm.miss[id] <= 3, `Mixer: ${id} first missed day ${Bm.miss[id]}, came back day ${Bm.back[id]}`); });
 ok(finished(Bm), 'Mixer did not finish after his repairs: ' + Bm.log.slice(-4).join(' '));
 
-/* 3b. a boy who forgets Kometz after 10 days (he says Pasach) until its repair lesson */
-const Bf = boy('Forgets-Kometz', {wrong:(id, d, B) => id==='N:kometz' && d>=10 && !B.fixedK ? 'NTWIN:kometz|pasach' : null, repaired:(id, d, B) => { if(id==='N:kometz') B.fixedK = 1; }});
+/* 3b. a boy who forgets Kometz 10 days after he meets it (he says Pasach) until its repair lesson (2.0 plan: Kometz comes after the letters) */
+const KD = C.teachOf('N:kometz');
+const Bf = boy('Forgets-Kometz', {wrong:(id, d, B) => id==='N:kometz' && d>=KD+10 && !B.fixedK ? 'NTWIN:kometz|pasach' : null, repaired:(id, d, B) => { if(id==='N:kometz') B.fixedK = 1; }});
 run(Bf, 250);
 ok(Bf.repairs.some(r=>r.id==='N:kometz'), 'Forgets-Kometz: no Kometz repair: ' + Bf.repairs.map(r=>r.id));
 ok(Bf.back['N:kometz']!=null && Bf.back['N:kometz']-Bf.miss['N:kometz'] <= 3, `Forgets-Kometz: missed day ${Bf.miss['N:kometz']}, came back day ${Bf.back['N:kometz']}`);
@@ -63,10 +64,10 @@ ok(finished(Bf), 'Forgets-Kometz did not finish: ' + Bf.log.slice(-4).join(' '))
 const a1 = run(boy('Twin-1'), 30).log.join(), a2 = run(boy('Twin-2'), 30).log.join(); ok(a1===a2, 'two runs differ');
 const L1 = JSON.stringify(C.lesson(12, {}, 7)), L2 = JSON.stringify(C.lesson(12, {}, 7)); ok(L1===L2, 'same boy, same day, different items');
 
-/* 5. placement: a boy who reads every letter and Kometz but no other nekudah starts at the first nekudah lesson he missed */
-const K = boy('Letters-only'); const knowsL = id => /^L:/.test(id) || id==='N:kometz' || /^B:.ָ/.test(id) || /^B:..ָ/.test(id) || id==='RU:closed';
+/* 5. placement: a boy who reads every letter and Kometz but no other nekudah starts where Pasach comes (2.0 plan: with Kometz) */
+const K = boy('Letters-only'); const knowsL = id => /^L:/.test(id) || id==='N:kometz' || /^B:.ָ/.test(id) || /^B:..ָ/.test(id) || id==='RU:closed' || /^TW:/.test(id);   // he reads every letter: he tells the look-alikes apart
 const P0 = Y.placeStart(); let it = Y.placeItem(P0); for(let n=0; it && n<200; n++){ const r = [...C.skillsOf(it.show, it.kind, it.answer)].every(knowsL); it = Y.placeAnswer(K.S, P0, r, 1); }
-const pr = Y.placeResult(P0); ok(pr.lesson && pr.lesson.id==='n:pasach', 'Letters-only placed at ' + (pr.lesson && pr.lesson.id));
+const pr = Y.placeResult(P0); ok(pr.lesson && pr.lesson.id==='n:kometz+pasach', 'Letters-only placed at ' + (pr.lesson && pr.lesson.id));
 Y.placeApply(K.S, pr.start, 1); ok(C.at(K.S)===pr.start, 'placement not applied');
 ok(Y.state(K.S, 'L:בּ')==='once', 'a letter before the start is not "right once": ' + Y.state(K.S, 'L:בּ'));
 const w = C.lesson(C.next(K.S), K.S, 2).review; ok(w.length>0 && w.length<=Y.TUNE.warmMax, 'placed boy: warm-up has ' + w.length + ' items');

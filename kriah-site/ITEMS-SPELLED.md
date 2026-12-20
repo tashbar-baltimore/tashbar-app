@@ -4,161 +4,1498 @@ Made by `tools/spell-items.js` from `public/course-items.js` (THE ONE SYSTEM, IT
 
 Open questions for the rebbe (until he answers, printed-page rules): the bare ך at the end of a word (none used here); a made-up word starting with a soft ב כ פ ת (none used here); Mah Tovu's dagesh in טֹּבוּ.
 
-## 1. Meet Alef, Beis and Kometz (`n:kometz+א+בּ`)
+## 1. Meet Alef and Beis (`n:א+בּ`)
 
 **I do (the guide shows)**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| אָ | aw | Alef Kometz | beat |
-| בָּ | baw | Beis Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָ | aw | Alef Kometz | beat |
-| בָּ | baw | Beis Kometz | beat |
-| בָּאָ | baw-aw | Beis Kometz, Alef Kometz | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּ · אָ | baw aw | Beis Kometz / Alef Kometz | row |
-| אָ · בָּ | aw baw | Alef Kometz / Beis Kometz | row |
-| בָּ · אָ · בָּ | baw aw baw | Beis Kometz / Alef Kometz / Beis Kometz | row |
-| אָ · בָּ · אָ | aw baw aw | Alef Kometz / Beis Kometz / Alef Kometz | row |
-| בָּאָ · בָּ | baw-aw baw | Beis Kometz, Alef Kometz / Beis Kometz | row |
 | א | Alef | Alef | letter name |
 | בּ | Beis | Beis | letter name |
-| בּ · כּ | Beis | answer: Beis (Which one is Beis?) | point to |
 
-**Check**
+**We do**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| אָ · בָּאָ | aw baw-aw | Alef Kometz / Beis Kometz, Alef Kometz | row |
-| בָּ · בָּאָ | baw baw-aw | Beis Kometz / Beis Kometz, Alef Kometz | row |
-| כּ · בּ | Beis | answer: Beis (Which one is Beis?) | point to |
 | א · בּ | Alef | answer: Alef (Which one is Alef?) | point to |
-| אָ · בָּ | baw | answer: Beis Kometz (Which one says "baw"?) | point to |
-| בָּ · אָ | aw | answer: Alef Kometz (Which one says "aw"?) | point to |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּאָ · אָ | baw-aw aw | Beis Kometz, Alef Kometz / Alef Kometz | row |
-| אָ · בָּאָ · בָּ | aw baw-aw baw | Alef Kometz / Beis Kometz, Alef Kometz / Beis Kometz | row |
 | בּ · א | Beis | answer: Beis (Which one is Beis?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| א | Alef | Alef | letter name |
+| בּ | Beis | Beis | letter name |
+| בּ · א | Alef | answer: Alef (Which one is Alef?) | point to |
+| א · בּ | Beis | answer: Beis (Which one is Beis?) | point to |
+| א · ל | Alef | answer: Alef (Which one is Alef?) | point to |
+| בּ · ל | Beis | answer: Beis (Which one is Beis?) | point to |
+| ל · א | Alef | answer: Alef (Which one is Alef?) | point to |
+| ל · בּ | Beis | answer: Beis (Which one is Beis?) | point to |
+| א · שׁ | Alef | answer: Alef (Which one is Alef?) | point to |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| א | Alef | Alef | letter name |
+| בּ | Beis | Beis | letter name |
+| ק · בּ | Beis | answer: Beis (Which one is Beis?) | point to |
+| ק · א | Alef | answer: Alef (Which one is Alef?) | point to |
+| בּ · ק | Beis | answer: Beis (Which one is Beis?) | point to |
+| א · ק | Alef | answer: Alef (Which one is Alef?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ל · א | Alef | answer: Alef (Which one is Alef?) | point to |
+| ל · בּ | Beis | answer: Beis (Which one is Beis?) | point to |
+| א · שׁ | Alef | answer: Alef (Which one is Alef?) | point to |
+| בּ · שׁ | Beis | answer: Beis (Which one is Beis?) | point to |
+| שׁ · א | Alef | answer: Alef (Which one is Alef?) | point to |
+| שׁ · בּ | Beis | answer: Beis (Which one is Beis?) | point to |
+
+## 2. Meet Gimmel and Daled (`n:ג+ד`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ג | Gimmel | Gimmel | letter name |
+| ד | Daled | Daled | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ג · א | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| ד · א | Daled | answer: Daled (Which one is Daled?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ג | Gimmel | Gimmel | letter name |
+| ד | Daled | Daled | letter name |
+| א · ג | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| א · ד | Daled | answer: Daled (Which one is Daled?) | point to |
+| ג · בּ | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| ד · בּ | Daled | answer: Daled (Which one is Daled?) | point to |
+| בּ · ג | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| בּ | Beis | Beis | letter name |
+| א | Alef | Alef | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ג | Gimmel | Gimmel | letter name |
+| ד | Daled | Daled | letter name |
+| ג · ד | Daled | answer: Daled (Which one is Daled?) | point to |
+| ד · ג | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| ד · ג | Daled | answer: Daled (Which one is Daled?) | point to |
+| ג · ד | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · ג | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| בּ · ד | Daled | answer: Daled (Which one is Daled?) | point to |
+| ג · א | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| ד · א | Daled | answer: Daled (Which one is Daled?) | point to |
+| א · ג | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| א · ד | Daled | answer: Daled (Which one is Daled?) | point to |
+
+## 3. Meet Hei and Vov (`n:ה+ו`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ה | Hei | Hei | letter name |
+| ו | Vov | Vov | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ה · א | Hei | answer: Hei (Which one is Hei?) | point to |
+| ו · א | Vov | answer: Vov (Which one is Vov?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ה | Hei | Hei | letter name |
+| ו | Vov | Vov | letter name |
+| א · ה | Hei | answer: Hei (Which one is Hei?) | point to |
+| א · ו | Vov | answer: Vov (Which one is Vov?) | point to |
+| ה · בּ | Hei | answer: Hei (Which one is Hei?) | point to |
+| ו · בּ | Vov | answer: Vov (Which one is Vov?) | point to |
+| בּ · ה | Hei | answer: Hei (Which one is Hei?) | point to |
+| ד | Daled | Daled | letter name |
+| ג | Gimmel | Gimmel | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ה | Hei | Hei | letter name |
+| ו | Vov | Vov | letter name |
+| ה · ו | Vov | answer: Vov (Which one is Vov?) | point to |
+| ו · ה | Hei | answer: Hei (Which one is Hei?) | point to |
+| ו · ה | Vov | answer: Vov (Which one is Vov?) | point to |
+| ה · ו | Hei | answer: Hei (Which one is Hei?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · ה | Hei | answer: Hei (Which one is Hei?) | point to |
+| בּ · ו | Vov | answer: Vov (Which one is Vov?) | point to |
+| ה · ג | Hei | answer: Hei (Which one is Hei?) | point to |
+| ו · ג | Vov | answer: Vov (Which one is Vov?) | point to |
+| ג · ה | Hei | answer: Hei (Which one is Hei?) | point to |
+| ג · ו | Vov | answer: Vov (Which one is Vov?) | point to |
+
+## 4. Meet Zayin and Ches (`n:ז+ח`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ז | Zayin | Zayin | letter name |
+| ח | Ches | Ches | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ז · א | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ח · א | Ches | answer: Ches (Which one is Ches?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ז | Zayin | Zayin | letter name |
+| ח | Ches | Ches | letter name |
+| א · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| א · ח | Ches | answer: Ches (Which one is Ches?) | point to |
+| ז · בּ | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ח · בּ | Ches | answer: Ches (Which one is Ches?) | point to |
+| בּ · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ו | Vov | Vov | letter name |
+| ה | Hei | Hei | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ז | Zayin | Zayin | letter name |
+| ח | Ches | Ches | letter name |
+| ז · ח | Ches | answer: Ches (Which one is Ches?) | point to |
+| ח · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ח · ז | Ches | answer: Ches (Which one is Ches?) | point to |
+| ז · ח | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| בּ · ח | Ches | answer: Ches (Which one is Ches?) | point to |
+| ז · ג | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ח · ג | Ches | answer: Ches (Which one is Ches?) | point to |
+| ג · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ג · ח | Ches | answer: Ches (Which one is Ches?) | point to |
+
+## 5. Meet Tes (`n:ט`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ט | Tes | Tes | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ט · א | Tes | answer: Tes (Which one is Tes?) | point to |
+| א · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ט | Tes | Tes | letter name |
+| א · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+| ט · בּ | Tes | answer: Tes (Which one is Tes?) | point to |
+| בּ · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+| ט · ג | Tes | answer: Tes (Which one is Tes?) | point to |
+| ג · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+| ט · ד | Tes | answer: Tes (Which one is Tes?) | point to |
+| ח | Ches | Ches | letter name |
+| ז | Zayin | Zayin | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ט | Tes | Tes | letter name |
+| ח · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+| ט · ח | Tes | answer: Tes (Which one is Tes?) | point to |
+| ז · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+| ט · ז | Tes | answer: Tes (Which one is Tes?) | point to |
+| ו · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+| ט · ג | Tes | answer: Tes (Which one is Tes?) | point to |
+| ג · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+| ט · ד | Tes | answer: Tes (Which one is Tes?) | point to |
+| ד · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+| ט · ה | Tes | answer: Tes (Which one is Tes?) | point to |
+
+## 6. Side by side: Vov and Zayin (`cmp:ו+ז`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ו | Vov | Vov | letter name |
+| ז | Zayin | Zayin | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ו · ז | Vov | answer: Vov (Which one is Vov?) | point to |
+| ז · ו | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ו · ז | Vov | answer: Vov (Which one is Vov?) | point to |
+| ז · ו | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ו | Vov | Vov | letter name |
+| ז | Zayin | Zayin | letter name |
+| ו · א | Vov | answer: Vov (Which one is Vov?) | point to |
+| ז · א | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| א · ו | Vov | answer: Vov (Which one is Vov?) | point to |
+| א · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ו · בּ | Vov | answer: Vov (Which one is Vov?) | point to |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ז · ו | Vov | answer: Vov (Which one is Vov?) | point to |
+| ו · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ו | Vov | Vov | letter name |
+| ז | Zayin | Zayin | letter name |
+| ז · בּ | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| בּ · ו | Vov | answer: Vov (Which one is Vov?) | point to |
+| בּ · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ו · ג | Vov | answer: Vov (Which one is Vov?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ו · ז | Vov | answer: Vov (Which one is Vov?) | point to |
+| ז · ו | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ו | Vov | Vov | letter name |
+| ז | Zayin | Zayin | letter name |
+| ז · ג | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ג · ו | Vov | answer: Vov (Which one is Vov?) | point to |
+| ג · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ו · ד | Vov | answer: Vov (Which one is Vov?) | point to |
+
+## 7. The Fortress gate (`check:fortress`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| א | Alef | Alef | letter name |
+| בּ | Beis | Beis | letter name |
+| ג | Gimmel | Gimmel | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| א · בּ | Alef | answer: Alef (Which one is Alef?) | point to |
+| בּ · א | Beis | answer: Beis (Which one is Beis?) | point to |
+| ג · א | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| ד · א | Daled | answer: Daled (Which one is Daled?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| א | Alef | Alef | letter name |
+| א · בּ | Beis | answer: Beis (Which one is Beis?) | point to |
+| ג | Gimmel | Gimmel | letter name |
+| א · ד | Daled | answer: Daled (Which one is Daled?) | point to |
+| ה | Hei | Hei | letter name |
+| ז · ו | Vov | answer: Vov (Which one is Vov?) | point to |
+| ז | Zayin | Zayin | letter name |
+| א · ח | Ches | answer: Ches (Which one is Ches?) | point to |
+| ט | Tes | Tes | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| א · ג | Alef | answer: Alef (Which one is Alef?) | point to |
+| בּ | Beis | Beis | letter name |
+| ג · בּ | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| ד | Daled | Daled | letter name |
+| ה · בּ | Hei | answer: Hei (Which one is Hei?) | point to |
+| ו | Vov | Vov | letter name |
+| ז · א | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ח | Ches | Ches | letter name |
+| ט · בּ | Tes | answer: Tes (Which one is Tes?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ג · א | Alef | answer: Alef (Which one is Alef?) | point to |
+| בּ · ד | Beis | answer: Beis (Which one is Beis?) | point to |
+| בּ · ג | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| ד · ג | Daled | answer: Daled (Which one is Daled?) | point to |
+| בּ · ה | Hei | answer: Hei (Which one is Hei?) | point to |
+| ו · בּ | Vov | answer: Vov (Which one is Vov?) | point to |
+| א · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ח · ג | Ches | answer: Ches (Which one is Ches?) | point to |
+| בּ · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+
+## 8. Meet Yud, Kaf and Chaf at the end (`n:י+כּ+ך`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| י | Yud | Yud | letter name |
+| כּ | Kaf | Kaf | letter name |
+| ך | Chaf at the end | Chaf sofis | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| י · א | Yud | answer: Yud (Which one is Yud?) | point to |
+| כּ · ך | Kaf | answer: Kaf (Which one is Kaf?) | point to |
+| ך · כּ | Chaf at the end | answer: Chaf sofis (Which one is Chaf at the end?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| י | Yud | Yud | letter name |
+| כּ | Kaf | Kaf | letter name |
+| ך | Chaf at the end | Chaf sofis | letter name |
+| א · י | Yud | answer: Yud (Which one is Yud?) | point to |
+| ך · כּ | Kaf | answer: Kaf (Which one is Kaf?) | point to |
+| כּ · ך | Chaf at the end | answer: Chaf sofis (Which one is Chaf at the end?) | point to |
+| י · בּ | Yud | answer: Yud (Which one is Yud?) | point to |
+| ט | Tes | Tes | letter name |
+| ח | Ches | Ches | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| י | Yud | Yud | letter name |
+| כּ | Kaf | Kaf | letter name |
+| ך | Chaf at the end | Chaf sofis | letter name |
+| ח · ך | Chaf at the end | answer: Chaf sofis (Which one is Chaf at the end?) | point to |
+| ח · כּ | Kaf | answer: Kaf (Which one is Kaf?) | point to |
+| ט · י | Yud | answer: Yud (Which one is Yud?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · י | Yud | answer: Yud (Which one is Yud?) | point to |
+| א · כּ | Kaf | answer: Kaf (Which one is Kaf?) | point to |
+| א · ך | Chaf at the end | answer: Chaf sofis (Which one is Chaf at the end?) | point to |
+| י · ג | Yud | answer: Yud (Which one is Yud?) | point to |
+| כּ · ג | Kaf | answer: Kaf (Which one is Kaf?) | point to |
+| ך · בּ | Chaf at the end | answer: Chaf sofis (Which one is Chaf at the end?) | point to |
+
+## 9. Meet Lamed, Mem and Mem at the end (`n:ל+מ+ם`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ל | Lamed | Lamed | letter name |
+| מ | Mem | Mem | letter name |
+| ם | Mem at the end | Mem sofis | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ל · א | Lamed | answer: Lamed (Which one is Lamed?) | point to |
+| מ · ם | Mem | answer: Mem (Which one is Mem?) | point to |
+| ם · מ | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ל | Lamed | Lamed | letter name |
+| מ | Mem | Mem | letter name |
+| ם | Mem at the end | Mem sofis | letter name |
+| א · ל | Lamed | answer: Lamed (Which one is Lamed?) | point to |
+| ם · מ | Mem | answer: Mem (Which one is Mem?) | point to |
+| מ · ם | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
+| ל · בּ | Lamed | answer: Lamed (Which one is Lamed?) | point to |
+| ך | Chaf at the end | Chaf sofis | letter name |
+| כּ | Kaf | Kaf | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ל | Lamed | Lamed | letter name |
+| מ | Mem | Mem | letter name |
+| ם | Mem at the end | Mem sofis | letter name |
+| ז · ם | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
+| ז · מ | Mem | answer: Mem (Which one is Mem?) | point to |
+| ח · ל | Lamed | answer: Lamed (Which one is Lamed?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · ל | Lamed | answer: Lamed (Which one is Lamed?) | point to |
+| א · מ | Mem | answer: Mem (Which one is Mem?) | point to |
+| א · ם | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
+| ל · ג | Lamed | answer: Lamed (Which one is Lamed?) | point to |
+| מ · בּ | Mem | answer: Mem (Which one is Mem?) | point to |
+| ם · בּ | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
+
+## 10. Meet Nun and Nun at the end (`n:נ+ן`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| נ | Nun | Nun | letter name |
+| ן | Nun at the end | Nun sofis | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| נ · ן | Nun | answer: Nun (Which one is Nun?) | point to |
+| ן · נ | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| נ | Nun | Nun | letter name |
+| ן | Nun at the end | Nun sofis | letter name |
+| ן · נ | Nun | answer: Nun (Which one is Nun?) | point to |
+| נ · ן | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| נ · א | Nun | answer: Nun (Which one is Nun?) | point to |
+| ן · א | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| א · נ | Nun | answer: Nun (Which one is Nun?) | point to |
+| ם | Mem at the end | Mem sofis | letter name |
+| מ | Mem | Mem | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| נ | Nun | Nun | letter name |
+| ן | Nun at the end | Nun sofis | letter name |
+| ט · ן | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| ח · נ | Nun | answer: Nun (Which one is Nun?) | point to |
+| ן · ט | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| נ · ח | Nun | answer: Nun (Which one is Nun?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| א · נ | Nun | answer: Nun (Which one is Nun?) | point to |
+| א · ן | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| נ · בּ | Nun | answer: Nun (Which one is Nun?) | point to |
+| ן · בּ | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| בּ · נ | Nun | answer: Nun (Which one is Nun?) | point to |
+| בּ · ן | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+
+## 11. Meet Samech (`n:ס`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ס | Samech | Samech | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ס · א | Samech | answer: Samech (Which one is Samech?) | point to |
+| א · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ס | Samech | Samech | letter name |
+| א · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+| ס · בּ | Samech | answer: Samech (Which one is Samech?) | point to |
+| בּ · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+| ס · ג | Samech | answer: Samech (Which one is Samech?) | point to |
+| ג · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+| ס · ד | Samech | answer: Samech (Which one is Samech?) | point to |
+| ן | Nun at the end | Nun sofis | letter name |
+| נ | Nun | Nun | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ס | Samech | Samech | letter name |
+| ח · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+| ס · ח | Samech | answer: Samech (Which one is Samech?) | point to |
+| ז · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+| ס · ז | Samech | answer: Samech (Which one is Samech?) | point to |
+| ו · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+| ס · ג | Samech | answer: Samech (Which one is Samech?) | point to |
+| ג · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+| ס · ד | Samech | answer: Samech (Which one is Samech?) | point to |
+| ד · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+| ס · ה | Samech | answer: Samech (Which one is Samech?) | point to |
+
+## 12. Side by side: Beis and Kaf (`cmp:בּ+כּ`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ | Beis | Beis | letter name |
+| כּ | Kaf | Kaf | letter name |
+| ג | Gimmel | Gimmel | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
 | בּ · כּ | Beis | answer: Beis (Which one is Beis?) | point to |
-| בָּ · אָ | baw | answer: Beis Kometz (Which one says "baw"?) | point to |
-| בָּ · אָ · בָּאָ | baw aw baw-aw | Beis Kometz / Alef Kometz / Beis Kometz, Alef Kometz | row |
-
-## 2. Meet Veis (`n:ב`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָבָ | aw-vaw | Alef Kometz, Veis Kometz | made-up |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּבָ | baw-vaw | Beis Kometz, Veis Kometz | made-up |
-| אָבָ | aw-vaw | Alef Kometz, Veis Kometz | made-up |
-| בּ · ב | Beis, Veis | Beis / Veis | letter name |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּבָ | baw-vaw | Beis Kometz, Veis Kometz | made-up |
-| אָבָ | aw-vaw | Alef Kometz, Veis Kometz | made-up |
-| בָּאָבָ | baw-aw-vaw | Beis Kometz, Alef Kometz, Veis Kometz | made-up |
-| בָּבָאָ | baw-vaw-aw | Beis Kometz, Veis Kometz, Alef Kometz | made-up |
-| אָבָאָ | aw-vaw-aw | Alef Kometz, Veis Kometz, Alef Kometz | made-up |
-| ב | Veis | Veis | letter name |
-| ב · בּ | Veis | answer: Veis (Which one is Veis?) | point to |
-| בָּ · אָבָ | baw aw-vaw | Beis Kometz / Alef Kometz, Veis Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָבָ · בָּבָ | aw-vaw baw-vaw | Alef Kometz, Veis Kometz / Beis Kometz, Veis Kometz | row |
-| בָּאָבָ · אָ | baw-aw-vaw aw | Beis Kometz, Alef Kometz, Veis Kometz / Alef Kometz | row |
-| בּ · ב | Veis | answer: Veis (Which one is Veis?) | point to |
-| ב · כ | Veis | answer: Veis (Which one is Veis?) | point to |
-| בָּבָ · אָבָ | aw-vaw | answer: Alef Kometz, Veis Kometz (Which one says "aw-vaw"?) | point to |
-| ב | Veis | Veis | letter name |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּבָאָ · בָּ | baw-vaw-aw baw | Beis Kometz, Veis Kometz, Alef Kometz / Beis Kometz | row |
-| אָבָאָ · בָּבָ | aw-vaw-aw baw-vaw | Alef Kometz, Veis Kometz, Alef Kometz / Beis Kometz, Veis Kometz | row |
-| כ · ב | Veis | answer: Veis (Which one is Veis?) | point to |
-| ב · בּ | Beis | answer: Beis (Which one is Beis?) | point to |
-| אָבָ · בָּבָ | baw-vaw | answer: Beis Kometz, Veis Kometz (Which one says "baw-vaw"?) | point to |
-| בָּ · בָּבָ · אָבָ | baw baw-vaw aw-vaw | Beis Kometz / Beis Kometz, Veis Kometz / Alef Kometz, Veis Kometz | row |
-
-## 3. Meet Gimmel (`n:ג`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּ | gaw | Gimmel with a dot Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּ | gaw | Gimmel with a dot Kometz | beat |
-| גָּבָ | gaw-vaw | Gimmel with a dot Kometz, Veis Kometz | made-up |
-| בָּגָ | baw-gaw | Beis Kometz, Gimmel Kometz | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּאָ | gaw-aw | Gimmel with a dot Kometz, Alef Kometz | made-up |
-| אָגָ | aw-gaw | Alef Kometz, Gimmel Kometz | made-up |
-| גָּבָאָ | gaw-vaw-aw | Gimmel with a dot Kometz, Veis Kometz, Alef Kometz | made-up |
-| בָּגָאָ | baw-gaw-aw | Beis Kometz, Gimmel Kometz, Alef Kometz | made-up |
-| גָּ · בָּ · אָ | gaw baw aw | Gimmel with a dot Kometz / Beis Kometz / Alef Kometz | row |
-| ג | Gimmel | Gimmel | letter name |
+| כּ · בּ | Kaf | answer: Kaf (Which one is Kaf?) | point to |
 | ג · נ | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
-| אָגָ · גָּבָ | aw-gaw gaw-vaw | Alef Kometz, Gimmel Kometz / Gimmel with a dot Kometz, Veis Kometz | row |
+| נ · ג | Nun | answer: Nun (Which one is Nun?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · כּ | Beis | answer: Beis (Which one is Beis?) | point to |
+| כּ · בּ | Kaf | answer: Kaf (Which one is Kaf?) | point to |
+| ג · נ | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| נ · ג | Nun | answer: Nun (Which one is Nun?) | point to |
+| ט · מ | Tes | answer: Tes (Which one is Tes?) | point to |
+| מ · ט | Mem | answer: Mem (Which one is Mem?) | point to |
+| בּ | Beis | Beis | letter name |
+| כּ | Kaf | Kaf | letter name |
+| ג | Gimmel | Gimmel | letter name |
 
 **Check**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| אָבָגָ | aw-vaw-gaw | Alef Kometz, Veis Kometz, Gimmel Kometz | made-up |
-| גָּבָ · בָּגָ | gaw-vaw baw-gaw | Gimmel with a dot Kometz, Veis Kometz / Beis Kometz, Gimmel Kometz | row |
-| בָּ · גָּ · אָבָ | baw gaw aw-vaw | Beis Kometz / Gimmel with a dot Kometz / Alef Kometz, Veis Kometz | row |
+| כּ · בּ | Beis | answer: Beis (Which one is Beis?) | point to |
+| בּ · כּ | Kaf | answer: Kaf (Which one is Kaf?) | point to |
 | נ · ג | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
-| גָּ · בָּ | gaw | answer: Gimmel with a dot Kometz (Which one says "gaw"?) | point to |
-| ג | Gimmel | Gimmel | letter name |
+| ג · נ | Nun | answer: Nun (Which one is Nun?) | point to |
+| מ · ט | Tes | answer: Tes (Which one is Tes?) | point to |
+| ט · מ | Mem | answer: Mem (Which one is Mem?) | point to |
+| בּ | Beis | Beis | letter name |
+| כּ | Kaf | Kaf | letter name |
 
 **Second check**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| גָּאָבָ | gaw-aw-vaw | Gimmel with a dot Kometz, Alef Kometz, Veis Kometz | made-up |
-| אָגָ · בָּבָ | aw-gaw baw-vaw | Alef Kometz, Gimmel Kometz / Beis Kometz, Veis Kometz | row |
-| גָּ · אָבָ · בָּגָ | gaw aw-vaw baw-gaw | Gimmel with a dot Kometz / Alef Kometz, Veis Kometz / Beis Kometz, Gimmel Kometz | row |
-| ג · ו | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
-| בָּגָ · גָּבָ | gaw-vaw | answer: Gimmel with a dot Kometz, Veis Kometz (Which one says "gaw-vaw"?) | point to |
-| גָּאָ · אָגָ | gaw-aw aw-gaw | Gimmel with a dot Kometz, Alef Kometz / Alef Kometz, Gimmel Kometz | row |
+| בּ · כּ | Beis | answer: Beis (Which one is Beis?) | point to |
+| כּ · בּ | Kaf | answer: Kaf (Which one is Kaf?) | point to |
+| ג · נ | Gimmel | answer: Gimmel (Which one is Gimmel?) | point to |
+| נ · ג | Nun | answer: Nun (Which one is Nun?) | point to |
+| ט · מ | Tes | answer: Tes (Which one is Tes?) | point to |
+| מ · ט | Mem | answer: Mem (Which one is Mem?) | point to |
+| בּ | Beis | Beis | letter name |
+| כּ | Kaf | Kaf | letter name |
 
-## 4. A letter at the end (`n:closed`)
+## 13. Side by side: Nun and Mem at the end (`cmp:ן+ם`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ו | Vov | Vov | letter name |
+| ז | Zayin | Zayin | letter name |
+| ן | Nun at the end | Nun sofis | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ו · ז | Vov | answer: Vov (Which one is Vov?) | point to |
+| ז · ו | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ן · ו | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| ס · ם | Samech | answer: Samech (Which one is Samech?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ו · ז | Vov | answer: Vov (Which one is Vov?) | point to |
+| ו · ן | Vov | answer: Vov (Which one is Vov?) | point to |
+| ז · ו | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ז · ן | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ן · ו | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| ן · ז | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| ס · ם | Samech | answer: Samech (Which one is Samech?) | point to |
+| ם · ס | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
+| ו | Vov | Vov | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ז · ו | Vov | answer: Vov (Which one is Vov?) | point to |
+| ן · ו | Vov | answer: Vov (Which one is Vov?) | point to |
+| ו · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ן · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ו · ן | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| ז · ן | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| ם · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+| ס · ם | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ו · ז | Vov | answer: Vov (Which one is Vov?) | point to |
+| ו · ן | Vov | answer: Vov (Which one is Vov?) | point to |
+| ז · ו | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ז · ן | Zayin | answer: Zayin (Which one is Zayin?) | point to |
+| ן · ו | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| ן · ז | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| ס · ם | Samech | answer: Samech (Which one is Samech?) | point to |
+| ם · ס | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
+
+## 14. The Bridge gate (`check:fortress2`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| י | Yud | Yud | letter name |
+| כּ | Kaf | Kaf | letter name |
+| ך | Chaf at the end | Chaf sofis | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| י · א | Yud | answer: Yud (Which one is Yud?) | point to |
+| כּ · ך | Kaf | answer: Kaf (Which one is Kaf?) | point to |
+| ך · כּ | Chaf at the end | answer: Chaf sofis (Which one is Chaf at the end?) | point to |
+| ל · א | Lamed | answer: Lamed (Which one is Lamed?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| י | Yud | Yud | letter name |
+| ך · כּ | Kaf | answer: Kaf (Which one is Kaf?) | point to |
+| ך | Chaf at the end | Chaf sofis | letter name |
+| א · ל | Lamed | answer: Lamed (Which one is Lamed?) | point to |
+| מ | Mem | Mem | letter name |
+| מ · ם | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
+| נ | Nun | Nun | letter name |
+| נ · ן | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| ס | Samech | Samech | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| י · בּ | Yud | answer: Yud (Which one is Yud?) | point to |
+| כּ | Kaf | Kaf | letter name |
+| ך · א | Chaf at the end | answer: Chaf sofis (Which one is Chaf at the end?) | point to |
+| ל | Lamed | Lamed | letter name |
+| מ · ט | Mem | answer: Mem (Which one is Mem?) | point to |
+| ם | Mem at the end | Mem sofis | letter name |
+| נ · ג | Nun | answer: Nun (Which one is Nun?) | point to |
+| ן | Nun at the end | Nun sofis | letter name |
+| ס · א | Samech | answer: Samech (Which one is Samech?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · י | Yud | answer: Yud (Which one is Yud?) | point to |
+| כּ · א | Kaf | answer: Kaf (Which one is Kaf?) | point to |
+| א · ך | Chaf at the end | answer: Chaf sofis (Which one is Chaf at the end?) | point to |
+| ל · ג | Lamed | answer: Lamed (Which one is Lamed?) | point to |
+| ט · מ | Mem | answer: Mem (Which one is Mem?) | point to |
+| ם · א | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
+| ג · נ | Nun | answer: Nun (Which one is Nun?) | point to |
+| ן · ז | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
+| א · ס | Samech | answer: Samech (Which one is Samech?) | point to |
+
+## 15. Meet Ayin, Pei and Fei at the end (`n:ע+פּ+ף`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ע | Ayin | Ayin | letter name |
+| פּ | Pei | Pei | letter name |
+| ף | Fei at the end | Fei sofis | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ע · בּ | Ayin | answer: Ayin (Which one is Ayin?) | point to |
+| פּ · ף | Pei | answer: Pei (Which one is Pei?) | point to |
+| ף · פּ | Fei at the end | answer: Fei sofis (Which one is Fei at the end?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ע | Ayin | Ayin | letter name |
+| פּ | Pei | Pei | letter name |
+| ף | Fei at the end | Fei sofis | letter name |
+| בּ · ע | Ayin | answer: Ayin (Which one is Ayin?) | point to |
+| ף · פּ | Pei | answer: Pei (Which one is Pei?) | point to |
+| פּ · ף | Fei at the end | answer: Fei sofis (Which one is Fei at the end?) | point to |
+| ע · ג | Ayin | answer: Ayin (Which one is Ayin?) | point to |
+| ס | Samech | Samech | letter name |
+| ן | Nun at the end | Nun sofis | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ע | Ayin | Ayin | letter name |
+| פּ | Pei | Pei | letter name |
+| ף | Fei at the end | Fei sofis | letter name |
+| ז · ף | Fei at the end | answer: Fei sofis (Which one is Fei at the end?) | point to |
+| ז · פּ | Pei | answer: Pei (Which one is Pei?) | point to |
+| ט · ע | Ayin | answer: Ayin (Which one is Ayin?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ג · ע | Ayin | answer: Ayin (Which one is Ayin?) | point to |
+| א · פּ | Pei | answer: Pei (Which one is Pei?) | point to |
+| א · ף | Fei at the end | answer: Fei sofis (Which one is Fei at the end?) | point to |
+| ע · ד | Ayin | answer: Ayin (Which one is Ayin?) | point to |
+| פּ · בּ | Pei | answer: Pei (Which one is Pei?) | point to |
+| ף · בּ | Fei at the end | answer: Fei sofis (Which one is Fei at the end?) | point to |
+
+## 16. Meet Tzadik, Tzadik at the end and Kuf (`n:צ+ץ+ק`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| צ | Tzadik | Tzadik | letter name |
+| ץ | Tzadik at the end | Tzadik sofis | letter name |
+| ק | Kuf | Kuf | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| צ · ץ | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
+| ץ · צ | Tzadik at the end | answer: Tzadik sofis (Which one is Tzadik at the end?) | point to |
+| ק · א | Kuf | answer: Kuf (Which one is Kuf?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| צ | Tzadik | Tzadik | letter name |
+| ץ | Tzadik at the end | Tzadik sofis | letter name |
+| ק | Kuf | Kuf | letter name |
+| ץ · צ | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
+| צ · ץ | Tzadik at the end | answer: Tzadik sofis (Which one is Tzadik at the end?) | point to |
+| א · ק | Kuf | answer: Kuf (Which one is Kuf?) | point to |
+| צ · א | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
+| ף | Fei at the end | Fei sofis | letter name |
+| פּ | Pei | Pei | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| צ | Tzadik | Tzadik | letter name |
+| ץ | Tzadik at the end | Tzadik sofis | letter name |
+| ק | Kuf | Kuf | letter name |
+| ט · ק | Kuf | answer: Kuf (Which one is Kuf?) | point to |
+| ז · ץ | Tzadik at the end | answer: Tzadik sofis (Which one is Tzadik at the end?) | point to |
+| ז · צ | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| א · צ | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
+| א · ץ | Tzadik at the end | answer: Tzadik sofis (Which one is Tzadik at the end?) | point to |
+| בּ · ק | Kuf | answer: Kuf (Which one is Kuf?) | point to |
+| צ · בּ | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
+| ץ · בּ | Tzadik at the end | answer: Tzadik sofis (Which one is Tzadik at the end?) | point to |
+| ק · ג | Kuf | answer: Kuf (Which one is Kuf?) | point to |
+
+## 17. Meet Reish and Shin (`n:ר+שׁ`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ר | Reish | Reish | letter name |
+| שׁ | Shin | Shin | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ר · א | Reish | answer: Reish (Which one is Reish?) | point to |
+| שׁ · א | Shin | answer: Shin (Which one is Shin?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ר | Reish | Reish | letter name |
+| שׁ | Shin | Shin | letter name |
+| א · ר | Reish | answer: Reish (Which one is Reish?) | point to |
+| א · שׁ | Shin | answer: Shin (Which one is Shin?) | point to |
+| ר · בּ | Reish | answer: Reish (Which one is Reish?) | point to |
+| שׁ · בּ | Shin | answer: Shin (Which one is Shin?) | point to |
+| בּ · ר | Reish | answer: Reish (Which one is Reish?) | point to |
+| ק | Kuf | Kuf | letter name |
+| ץ | Tzadik at the end | Tzadik sofis | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ר | Reish | Reish | letter name |
+| שׁ | Shin | Shin | letter name |
+| ח · שׁ | Shin | answer: Shin (Which one is Shin?) | point to |
+| י · ר | Reish | answer: Reish (Which one is Reish?) | point to |
+| שׁ · ח | Shin | answer: Shin (Which one is Shin?) | point to |
+| ר · י | Reish | answer: Reish (Which one is Reish?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · ר | Reish | answer: Reish (Which one is Reish?) | point to |
+| בּ · שׁ | Shin | answer: Shin (Which one is Shin?) | point to |
+| ר · ג | Reish | answer: Reish (Which one is Reish?) | point to |
+| שׁ · ג | Shin | answer: Shin (Which one is Shin?) | point to |
+| ג · ר | Reish | answer: Reish (Which one is Reish?) | point to |
+| ג · שׁ | Shin | answer: Shin (Which one is Shin?) | point to |
+
+## 18. Meet Tuf (`n:תּ`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| תּ | Tuf | Tov | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| תּ · א | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| א · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| תּ | Tuf | Tov | letter name |
+| א · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| תּ · בּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| בּ · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| תּ · ג | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| ג · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| תּ · ד | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| שׁ | Shin | Shin | letter name |
+| ר | Reish | Reish | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| תּ | Tuf | Tov | letter name |
+| י · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| תּ · י | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| ט · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| תּ · ט | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| ז · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| תּ · ג | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| ג · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| תּ · ד | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| ד · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| תּ · ו | Tuf | answer: Tov (Which one is Tuf?) | point to |
+
+## 19. Side by side: Daled and Reish (`cmp:ר+ת`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ד | Daled | Daled | letter name |
+| ר | Reish | Reish | letter name |
+| ה | Hei | Hei | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ד · ר | Daled | answer: Daled (Which one is Daled?) | point to |
+| ר · ד | Reish | answer: Reish (Which one is Reish?) | point to |
+| ה · ח | Hei | answer: Hei (Which one is Hei?) | point to |
+| ח · ה | Ches | answer: Ches (Which one is Ches?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ד · ר | Daled | answer: Daled (Which one is Daled?) | point to |
+| ר · ד | Reish | answer: Reish (Which one is Reish?) | point to |
+| ה · ח | Hei | answer: Hei (Which one is Hei?) | point to |
+| ה · תּ | Hei | answer: Hei (Which one is Hei?) | point to |
+| ח · ה | Ches | answer: Ches (Which one is Ches?) | point to |
+| ח · תּ | Ches | answer: Ches (Which one is Ches?) | point to |
+| תּ · ה | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| תּ · ח | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| ע · צ | Ayin | answer: Ayin (Which one is Ayin?) | point to |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ר · ד | Daled | answer: Daled (Which one is Daled?) | point to |
+| ד · ר | Reish | answer: Reish (Which one is Reish?) | point to |
+| ח · ה | Hei | answer: Hei (Which one is Hei?) | point to |
+| תּ · ה | Hei | answer: Hei (Which one is Hei?) | point to |
+| ה · ח | Ches | answer: Ches (Which one is Ches?) | point to |
+| תּ · ח | Ches | answer: Ches (Which one is Ches?) | point to |
+| ה · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| ח · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ד · ר | Daled | answer: Daled (Which one is Daled?) | point to |
+| ר · ד | Reish | answer: Reish (Which one is Reish?) | point to |
+| ה · ח | Hei | answer: Hei (Which one is Hei?) | point to |
+| ה · תּ | Hei | answer: Hei (Which one is Hei?) | point to |
+| ח · ה | Ches | answer: Ches (Which one is Ches?) | point to |
+| ח · תּ | Ches | answer: Ches (Which one is Ches?) | point to |
+| תּ · ה | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| תּ · ח | Tuf | answer: Tov (Which one is Tuf?) | point to |
+
+## 20. Dot or no dot: Veis and Chaf (`n:ב+כ`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ב | Veis | Veis | letter name |
+| כ | Chaf | Chaf | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ב · בּ | Veis | answer: Veis (Which one is Veis?) | point to |
+| כ · כּ | Chaf | answer: Chaf (Which one is Chaf?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ב | Veis | Veis | letter name |
+| כ | Chaf | Chaf | letter name |
+| בּ · ב | Veis | answer: Veis (Which one is Veis?) | point to |
+| כּ · כ | Chaf | answer: Chaf (Which one is Chaf?) | point to |
+| ב · א | Veis | answer: Veis (Which one is Veis?) | point to |
+| כ · א | Chaf | answer: Chaf (Which one is Chaf?) | point to |
+| א · ב | Veis | answer: Veis (Which one is Veis?) | point to |
+| תּ | Tuf | Tov | letter name |
+| שׁ | Shin | Shin | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ב | Veis | Veis | letter name |
+| כ | Chaf | Chaf | letter name |
+| ז · כ | Chaf | answer: Chaf (Which one is Chaf?) | point to |
+| ח · ב | Veis | answer: Veis (Which one is Veis?) | point to |
+| כ · ז | Chaf | answer: Chaf (Which one is Chaf?) | point to |
+| ב · ח | Veis | answer: Veis (Which one is Veis?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| א · ב | Veis | answer: Veis (Which one is Veis?) | point to |
+| א · כ | Chaf | answer: Chaf (Which one is Chaf?) | point to |
+| ב · ג | Veis | answer: Veis (Which one is Veis?) | point to |
+| כ · בּ | Chaf | answer: Chaf (Which one is Chaf?) | point to |
+| ג · ב | Veis | answer: Veis (Which one is Veis?) | point to |
+| בּ · כ | Chaf | answer: Chaf (Which one is Chaf?) | point to |
+
+## 21. Dot or no dot: Fei, Suf and Sin (`n:פ+ת+שׂ`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| פ | Fei | Fei | letter name |
+| ת | Suf | Sov | letter name |
+| שׂ | Sin | Sin | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| פ · פּ | Fei | answer: Fei (Which one is Fei?) | point to |
+| ת · תּ | Suf | answer: Sov (Which one is Suf?) | point to |
+| שׂ · שׁ | Sin | answer: Sin (Which one is Sin?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| פ | Fei | Fei | letter name |
+| ת | Suf | Sov | letter name |
+| שׂ | Sin | Sin | letter name |
+| פּ · פ | Fei | answer: Fei (Which one is Fei?) | point to |
+| תּ · ת | Suf | answer: Sov (Which one is Suf?) | point to |
+| שׁ · שׂ | Sin | answer: Sin (Which one is Sin?) | point to |
+| פ · א | Fei | answer: Fei (Which one is Fei?) | point to |
+| כ | Chaf | Chaf | letter name |
+| ב | Veis | Veis | letter name |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| פ | Fei | Fei | letter name |
+| ת | Suf | Sov | letter name |
+| שׂ | Sin | Sin | letter name |
+| ז · שׂ | Sin | answer: Sin (Which one is Sin?) | point to |
+| ז · ת | Suf | answer: Sov (Which one is Suf?) | point to |
+| ז · פ | Fei | answer: Fei (Which one is Fei?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| א · פ | Fei | answer: Fei (Which one is Fei?) | point to |
+| א · ת | Suf | answer: Sov (Which one is Suf?) | point to |
+| א · שׂ | Sin | answer: Sin (Which one is Sin?) | point to |
+| פ · בּ | Fei | answer: Fei (Which one is Fei?) | point to |
+| ת · בּ | Suf | answer: Sov (Which one is Suf?) | point to |
+| שׂ · בּ | Sin | answer: Sin (Which one is Sin?) | point to |
+
+## 22. The Golden Gate (`check:letters3`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ע | Ayin | Ayin | letter name |
+| פּ | Pei | Pei | letter name |
+| ף | Fei at the end | Fei sofis | letter name |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ע · צ | Ayin | answer: Ayin (Which one is Ayin?) | point to |
+| פּ · ף | Pei | answer: Pei (Which one is Pei?) | point to |
+| ף · פּ | Fei at the end | answer: Fei sofis (Which one is Fei at the end?) | point to |
+| צ · ץ | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ע | Ayin | Ayin | letter name |
+| ף · פּ | Pei | answer: Pei (Which one is Pei?) | point to |
+| ף | Fei at the end | Fei sofis | letter name |
+| ץ · צ | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
+| ץ | Tzadik at the end | Tzadik sofis | letter name |
+| א · ק | Kuf | answer: Kuf (Which one is Kuf?) | point to |
+| ר | Reish | Reish | letter name |
+| שׂ · שׁ | Shin | answer: Shin (Which one is Shin?) | point to |
+| תּ | Tuf | Tov | letter name |
+| בּ · ב | Veis | answer: Veis (Which one is Veis?) | point to |
+| כ | Chaf | Chaf | letter name |
+| פּ · פ | Fei | answer: Fei (Which one is Fei?) | point to |
+| ת | Suf | Sov | letter name |
+| שׁ · שׂ | Sin | answer: Sin (Which one is Sin?) | point to |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| ע · בּ | Ayin | answer: Ayin (Which one is Ayin?) | point to |
+| פּ | Pei | Pei | letter name |
+| ף · א | Fei at the end | answer: Fei sofis (Which one is Fei at the end?) | point to |
+| צ | Tzadik | Tzadik | letter name |
+| ץ · א | Tzadik at the end | answer: Tzadik sofis (Which one is Tzadik at the end?) | point to |
+| ק | Kuf | Kuf | letter name |
+| ר · א | Reish | answer: Reish (Which one is Reish?) | point to |
+| שׁ | Shin | Shin | letter name |
+| תּ · ה | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| ב | Veis | Veis | letter name |
+| כ · א | Chaf | answer: Chaf (Which one is Chaf?) | point to |
+| פ | Fei | Fei | letter name |
+| ת · א | Suf | answer: Sov (Which one is Suf?) | point to |
+| שׂ | Sin | Sin | letter name |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בּ · ע | Ayin | answer: Ayin (Which one is Ayin?) | point to |
+| פּ · א | Pei | answer: Pei (Which one is Pei?) | point to |
+| א · ף | Fei at the end | answer: Fei sofis (Which one is Fei at the end?) | point to |
+| צ · א | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
+| א · ץ | Tzadik at the end | answer: Tzadik sofis (Which one is Tzadik at the end?) | point to |
+| ק · ג | Kuf | answer: Kuf (Which one is Kuf?) | point to |
+| א · ר | Reish | answer: Reish (Which one is Reish?) | point to |
+| שׁ · בּ | Shin | answer: Shin (Which one is Shin?) | point to |
+| ה · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
+| ב · ג | Veis | answer: Veis (Which one is Veis?) | point to |
+| א · כ | Chaf | answer: Chaf (Which one is Chaf?) | point to |
+| פ · בּ | Fei | answer: Fei (Which one is Fei?) | point to |
+| א · ת | Suf | answer: Sov (Which one is Suf?) | point to |
+| שׂ · בּ | Sin | answer: Sin (Which one is Sin?) | point to |
+
+## 23. Meet Kometz and Pasach (`n:kometz+pasach`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אָ | aw | Alef Kometz | beat |
+| אַ | ah | Alef Pasach | beat |
+| אָגָ | aw-gaw | Alef Kometz, Gimmel Kometz | made-up |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בָּ | baw | Beis Kometz | beat |
+| בַּ | bah | Beis Pasach | beat |
+| אַדָ | a-daw | Alef Pasach, Daled Kometz | made-up |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אָ | aw | Alef Kometz | beat |
+| אַ | ah | Alef Pasach | beat |
+| בָּ | baw | Beis Kometz | beat |
+| בַּ | bah | Beis Pasach | beat |
+| אַ · אָ | ah | answer: Alef Pasach (Which one says "ah"?) | point to |
+| אָ · בַּ · גָּ | aw bah gaw | Alef Kometz / Beis Pasach / Gimmel with a dot Kometz | row |
+| בָּדָ | baw-daw | Beis Kometz, Daled Kometz | made-up |
+| דַּגָ | da-gaw | Daled with a dot Pasach, Gimmel Kometz | made-up |
+| הָדָ | haw-daw | Hei Kometz, Daled Kometz | made-up |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| גָּ | gaw | Gimmel with a dot Kometz | beat |
+| גַּ | gah | Gimmel with a dot Pasach | beat |
+| דָּ | daw | Daled with a dot Kometz | beat |
+| דַּ | dah | Daled with a dot Pasach | beat |
+| הָ | haw | Hei Kometz | beat |
+| הַ | hah | Hei Pasach | beat |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בָּ · בַּ | baw | answer: Beis Kometz (Which one says "baw"?) | point to |
+| גַּ · גָּ | gah | answer: Gimmel with a dot Pasach (Which one says "gah"?) | point to |
+| דָּ · דַּ | daw | answer: Daled with a dot Kometz (Which one says "daw"?) | point to |
+| הַ · הָ | hah | answer: Hei Pasach (Which one says "hah"?) | point to |
+| בָּ · גַּ · דָּ | baw gah daw | Beis Kometz / Gimmel with a dot Pasach / Daled with a dot Kometz | row |
+| גָּ · דַּ · הָ | gaw dah haw | Gimmel with a dot Kometz / Daled with a dot Pasach / Hei Kometz | row |
+
+## 24. Kometz and Pasach: Vov to Tes (`set:b1:2`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| וָ | vaw | Vov Kometz | beat |
+| וַ | vah | Vov Pasach | beat |
+| וָגָ | vaw-gaw | Vov Kometz, Gimmel Kometz | made-up |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| זָ | zaw | Zayin Kometz | beat |
+| זַ | zah | Zayin Pasach | beat |
+| וַדָ | va-daw | Vov Pasach, Daled Kometz | made-up |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| וָ | vaw | Vov Kometz | beat |
+| וַ | vah | Vov Pasach | beat |
+| זָ | zaw | Zayin Kometz | beat |
+| זַ | zah | Zayin Pasach | beat |
+| וַ · וָ | vah | answer: Vov Pasach (Which one says "vah"?) | point to |
+| וָ · זַ · חָ | vaw zah chaw | Vov Kometz / Zayin Pasach / Ches Kometz | row |
+| וָחָ | vaw-chaw | Vov Kometz, Ches Kometz | made-up |
+| וַטָ | va-taw | Vov Pasach, Tes Kometz | made-up |
+| זָדָ | zaw-daw | Zayin Kometz, Daled Kometz | made-up |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| חָ | chaw | Ches Kometz | beat |
+| חַ | chah | Ches Pasach | beat |
+| טָ | taw | Tes Kometz | beat |
+| טַ | tah | Tes Pasach | beat |
+| זָ · זַ | zaw | answer: Zayin Kometz (Which one says "zaw"?) | point to |
+| זַוָ | za-vaw | Zayin Pasach, Vov Kometz | made-up |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| חַ · חָ | chah | answer: Ches Pasach (Which one says "chah"?) | point to |
+| טָ · טַ | taw | answer: Tes Kometz (Which one says "taw"?) | point to |
+| זָ · חַ · טָ | zaw chah taw | Zayin Kometz / Ches Pasach / Tes Kometz | row |
+| חָ · טַ · זָ | chaw tah zaw | Ches Kometz / Tes Pasach / Zayin Kometz | row |
+| חַזָ | cha-zaw | Ches Pasach, Zayin Kometz | made-up |
+| טָגָ | taw-gaw | Tes Kometz, Gimmel Kometz | made-up |
+
+## 25. Kometz and Pasach: Yud to Samech (`set:b1:3`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| יָ | yaw | Yud Kometz | beat |
+| יַ | yah | Yud Pasach | beat |
+| יָגָ | yaw-gaw | Yud Kometz, Gimmel Kometz | made-up |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| כָּ | kaw | Kaf Kometz | beat |
+| כַּ | kah | Kaf Pasach | beat |
+| יַדָ | ya-daw | Yud Pasach, Daled Kometz | made-up |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| יָ | yaw | Yud Kometz | beat |
+| יַ | yah | Yud Pasach | beat |
+| כָּ | kaw | Kaf Kometz | beat |
+| כַּ | kah | Kaf Pasach | beat |
+| יַ · יָ | yah | answer: Yud Pasach (Which one says "yah"?) | point to |
+| יָ · כַּ · לָ | yaw kah law | Yud Kometz / Kaf Pasach / Lamed Kometz | row |
+| לָ · מַ · נָ | law mah naw | Lamed Kometz / Mem Pasach / Nun Kometz | row |
+| לַ · סָ · מָ | lah saw maw | Lamed Pasach / Samech Kometz / Mem Kometz | row |
+| נַ · סַ · יָ | nah sah yaw | Nun Pasach / Samech Pasach / Yud Kometz | row |
+| לָךָ | law-chaw | Lamed Kometz, Chaf sofis Kometz | made-up |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| לָ | law | Lamed Kometz | beat |
+| לַ | lah | Lamed Pasach | beat |
+| מָ | maw | Mem Kometz | beat |
+| מַ | mah | Mem Pasach | beat |
+| נָ | naw | Nun Kometz | beat |
+| נַ | nah | Nun Pasach | beat |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| סָ | saw | Samech Kometz | beat |
+| סַ | sah | Samech Pasach | beat |
+| כָּ · כַּ | kaw | answer: Kaf Kometz (Which one says "kaw"?) | point to |
+| לַ · לָ | lah | answer: Lamed Pasach (Which one says "lah"?) | point to |
+| מָ · מַ | maw | answer: Mem Kometz (Which one says "maw"?) | point to |
+| נַ · נָ | nah | answer: Nun Pasach (Which one says "nah"?) | point to |
+
+## 26. Kometz and Pasach: Ayin to Tuf (`set:b1:4`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| עָ | aw | Ayin Kometz | beat |
+| עַ | ah | Ayin Pasach | beat |
+| עָגָ | aw-gaw | Ayin Kometz, Gimmel Kometz | made-up |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| פָּ | paw | Pei Kometz | beat |
+| פַּ | pah | Pei Pasach | beat |
+| עַדָ | a-daw | Ayin Pasach, Daled Kometz | made-up |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| עָ | aw | Ayin Kometz | beat |
+| עַ | ah | Ayin Pasach | beat |
+| פָּ | paw | Pei Kometz | beat |
+| פַּ | pah | Pei Pasach | beat |
+| עַ · עָ | ah | answer: Ayin Pasach (Which one says "ah"?) | point to |
+| עָ · פַּ · צָ | aw pah tzaw | Ayin Kometz / Pei Pasach / Tzadik Kometz | row |
+| צָ · קַ · רָ | tzaw kah raw | Tzadik Kometz / Kuf Pasach / Reish Kometz | row |
+| צַ · קָ · רַ | tzah kaw rah | Tzadik Pasach / Kuf Kometz / Reish Pasach | row |
+| שָׁ · תַּ · שַׁ | shaw tah shah | Shin Kometz / Tov Pasach / Shin Pasach | row |
+| תָּ · צָ · קַ | taw tzaw kah | Tov Kometz / Tzadik Kometz / Kuf Pasach | row |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| צָ | tzaw | Tzadik Kometz | beat |
+| צַ | tzah | Tzadik Pasach | beat |
+| קָ | kaw | Kuf Kometz | beat |
+| קַ | kah | Kuf Pasach | beat |
+| רָ | raw | Reish Kometz | beat |
+| רַ | rah | Reish Pasach | beat |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| שָׁ | shaw | Shin Kometz | beat |
+| שַׁ | shah | Shin Pasach | beat |
+| תָּ | taw | Tov Kometz | beat |
+| תַּ | tah | Tov Pasach | beat |
+| פָּ · פַּ | paw | answer: Pei Kometz (Which one says "paw"?) | point to |
+| צַ · צָ | tzah | answer: Tzadik Pasach (Which one says "tzah"?) | point to |
+
+## 27. Kometz and Pasach: no dot (`set:b1:5`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| שָׂ | saw | Sin Kometz | beat |
+| שַׂ | sah | Sin Pasach | beat |
+| מָכָדָ | maw-chaw-daw | Mem Kometz, Chaf Kometz, Daled Kometz | made-up |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אַבָ | a-vaw | Alef Pasach, Veis Kometz | made-up |
+| לָפָגָ | law-faw-gaw | Lamed Kometz, Fei Kometz, Gimmel Kometz | made-up |
+| נָתָ | naw-saw | Nun Kometz, Sov Kometz | made-up |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| שָׂ | saw | Sin Kometz | beat |
+| שַׂ | sah | Sin Pasach | beat |
+| שָׂ · שָׁ | saw | answer: Sin Kometz (Which one says "saw"?) | point to |
+| דַּכָלָ | da-chaw-law | Daled with a dot Pasach, Chaf Kometz, Lamed Kometz | made-up |
+| יָפָטָ | yaw-faw-taw | Yud Kometz, Fei Kometz, Tes Kometz | made-up |
+| אָבָ · אַכָרָ · אָפָלָ | aw-vaw a-chaw-raw aw-faw-law | Alef Kometz, Veis Kometz / Alef Pasach, Chaf Kometz, Reish Kometz / Alef Kometz, Fei Kometz, Lamed Kometz | row |
+| אָבַגָ | aw-va-gaw | Alef Kometz, Veis Pasach, Gimmel Kometz | made-up |
+| יָכַדָ | yaw-cha-daw | Yud Kometz, Chaf Pasach, Daled Kometz | made-up |
+| מָפַזָ | maw-fa-zaw | Mem Kometz, Fei Pasach, Zayin Kometz | made-up |
+| רָתַגָ | raw-sa-gaw | Reish Kometz, Sov Pasach, Gimmel Kometz | made-up |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| שָׂחָ | saw-chaw | Sin Kometz, Ches Kometz | made-up |
+| מַבָ | ma-vaw | Mem Pasach, Veis Kometz | made-up |
+| קָכָזָ | kaw-chaw-zaw | Kuf Kometz, Chaf Kometz, Zayin Kometz | made-up |
+| סַפָדָ | sa-faw-daw | Samech Pasach, Fei Kometz, Daled Kometz | made-up |
+| דָּתָ | daw-saw | Daled with a dot Kometz, Sov Kometz | made-up |
+| שַׁ · שַׂ | sah | answer: Sin Pasach (Which one says "sah"?) | point to |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| צָבָ | tzaw-vaw | Tzadik Kometz, Veis Kometz | made-up |
+| טַכָגָ | ta-chaw-gaw | Tes Pasach, Chaf Kometz, Gimmel Kometz | made-up |
+| עָפָלָ | aw-faw-law | Ayin Kometz, Fei Kometz, Lamed Kometz | made-up |
+| זַתָ | za-saw | Zayin Pasach, Sov Kometz | made-up |
+| שָׂרָ | saw-raw | Sin Kometz, Reish Kometz | made-up |
+| שָׂבָ | saw-vaw | Sin Kometz, Veis Kometz | made-up |
+
+## 28. A letter at the end (`n:closed`)
 
 **I do (the guide shows)**
 
@@ -209,1621 +1546,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | גָּבָג | gaw-vawg | Gimmel with a dot Kometz, Veis Kometz, Gimmel | made-up |
 | בָּגָג | baw-gawg | Beis Kometz, Gimmel Kometz, Gimmel | made-up |
 
-## 5. Meet Daled (`n:ד`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| דָּ | daw | Daled with a dot Kometz | beat |
-| דָּג | dawg (a fish) | Daled with a dot Kometz, Gimmel | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| דָּ | daw | Daled with a dot Kometz | beat |
-| דָּג | dawg (a fish) | Daled with a dot Kometz, Gimmel | real word |
-| אָדָג | aw-dawg | Alef Kometz, Daled Kometz, Gimmel | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| דָּגָב | daw-gawv | Daled with a dot Kometz, Gimmel Kometz, Veis | made-up |
-| גָּדָב | gaw-dawv | Gimmel with a dot Kometz, Daled Kometz, Veis | made-up |
-| ד | Daled | Daled | letter name |
-| ד · ר | Daled | answer: Daled (Which one is Daled?) | point to |
-| גָּ · אָ · דָּ | gaw aw daw | Gimmel with a dot Kometz / Alef Kometz / Daled with a dot Kometz | row |
-| בָּ · דָּ · גָּ | baw daw gaw | Beis Kometz / Daled with a dot Kometz / Gimmel with a dot Kometz | row |
-| בָּ · גָּ · דָּ | baw gaw daw | Beis Kometz / Gimmel with a dot Kometz / Daled with a dot Kometz | row |
-| אָ · גָּ · דָּ | aw gaw daw | Alef Kometz / Gimmel with a dot Kometz / Daled with a dot Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּדָ | baw-daw | Beis Kometz, Daled Kometz | made-up |
-| דָּגָ | daw-gaw | Daled with a dot Kometz, Gimmel Kometz | made-up |
-| דָּב | dawv | Daled with a dot Kometz, Veis | made-up |
-| ר · ד | Daled | answer: Daled (Which one is Daled?) | point to |
-| דָּבָ | daw-vaw | Daled with a dot Kometz, Veis Kometz | made-up |
-| דָּבָג | daw-vawg | Daled with a dot Kometz, Veis Kometz, Gimmel | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּבָד | gaw-vawd | Gimmel with a dot Kometz, Veis Kometz, Daled | made-up |
-| אָד | awd | Alef Kometz, Daled | made-up |
-| אָדָ | aw-daw | Alef Kometz, Daled Kometz | made-up |
-| אָבָד | aw-vawd | Alef Kometz, Veis Kometz, Daled | made-up |
-| בָּדָג | baw-dawg | Beis Kometz, Daled Kometz, Gimmel | made-up |
-| אָדָב | aw-dawv | Alef Kometz, Daled Kometz, Veis | made-up |
-
-## 6. Meet Hei (`n:ה`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| הָ | haw | Hei Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| הָ | haw | Hei Kometz | beat |
-| בָּהָד | baw-hawd | Beis Kometz, Hei Kometz, Daled | made-up |
-| דָּהָב | daw-hawv | Daled with a dot Kometz, Hei Kometz, Veis | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָהָד | aw-hawd | Alef Kometz, Hei Kometz, Daled | made-up |
-| ה | Hei | Hei | letter name |
-| ה · ח | Hei | answer: Hei (Which one is Hei?) | point to |
-| בָּ · גָּ · הָ | baw gaw haw | Beis Kometz / Gimmel with a dot Kometz / Hei Kometz | row |
-| הָ · אָ · בָּ | haw aw baw | Hei Kometz / Alef Kometz / Beis Kometz | row |
-| אָ · הָ · גָּ | aw haw gaw | Alef Kometz / Hei Kometz / Gimmel with a dot Kometz | row |
-| בָּ · דָּ · הָ | baw daw haw | Beis Kometz / Daled with a dot Kometz / Hei Kometz | row |
-| בָּ · הָ · גָּ | baw haw gaw | Beis Kometz / Hei Kometz / Gimmel with a dot Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָהָב | aw-hawv | Alef Kometz, Hei Kometz, Veis | made-up |
-| הָבָ | haw-vaw | Hei Kometz, Veis Kometz | made-up |
-| הָגָ | haw-gaw | Hei Kometz, Gimmel Kometz | made-up |
-| ח · ה | Hei | answer: Hei (Which one is Hei?) | point to |
-| הָד | hawd | Hei Kometz, Daled | made-up |
-| גָּהָד | gaw-hawd | Gimmel with a dot Kometz, Hei Kometz, Daled | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| הָב | hawv | Hei Kometz, Veis | made-up |
-| גָּהָב | gaw-hawv | Gimmel with a dot Kometz, Hei Kometz, Veis | made-up |
-| בָּהָב | baw-hawv | Beis Kometz, Hei Kometz, Veis | made-up |
-| הָדָג | haw-dawg | Hei Kometz, Daled Kometz, Gimmel | made-up |
-| הָגָב | haw-gawv | Hei Kometz, Gimmel Kometz, Veis | made-up |
-| דָּהָד | daw-hawd | Daled with a dot Kometz, Hei Kometz, Daled | made-up |
-
-## 7. Meet Vov (`n:ו`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| וָ | vaw | Vov Kometz | beat |
-| וָו | vawv (a hook) | Vov Kometz, Vov | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| וָ | vaw | Vov Kometz | beat |
-| וָו | vawv (a hook) | Vov Kometz, Vov | real word |
-| הָוָג | haw-vawg | Hei Kometz, Vov Kometz, Gimmel | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| הָוָד | haw-vawd | Hei Kometz, Vov Kometz, Daled | made-up |
-| וָגָב | vaw-gawv | Vov Kometz, Gimmel Kometz, Veis | made-up |
-| ו | Vov | Vov | letter name |
-| ו · ז | Vov | answer: Vov (Which one is Vov?) | point to |
-| דָּ · גָּ · וָ | daw gaw vaw | Daled with a dot Kometz / Gimmel with a dot Kometz / Vov Kometz | row |
-| וָ · אָ · בָּ | vaw aw baw | Vov Kometz / Alef Kometz / Beis Kometz | row |
-| וָ · בָּ · הָ | vaw baw haw | Vov Kometz / Beis Kometz / Hei Kometz | row |
-| אָ · הָ · וָ | aw haw vaw | Alef Kometz / Hei Kometz / Vov Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּוָג | baw-vawg | Beis Kometz, Vov Kometz, Gimmel | made-up |
-| גָּוָד | gaw-vawd | Gimmel with a dot Kometz, Vov Kometz, Daled | made-up |
-| אָוָג | aw-vawg | Alef Kometz, Vov Kometz, Gimmel | made-up |
-| ז · ו | Vov | answer: Vov (Which one is Vov?) | point to |
-| וָג | vawg | Vov Kometz, Gimmel | made-up |
-| וָהָב | vaw-hawv | Vov Kometz, Hei Kometz, Veis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָוָב | aw-vawv | Alef Kometz, Vov Kometz, Veis | made-up |
-| אָוָד | aw-vawd | Alef Kometz, Vov Kometz, Daled | made-up |
-| דָּוָ | daw-vaw | Daled with a dot Kometz, Vov Kometz | made-up |
-| וָהָד | vaw-hawd | Vov Kometz, Hei Kometz, Daled | made-up |
-| וָב | vawv | Vov Kometz, Veis | made-up |
-| דָּוָב | daw-vawv | Daled with a dot Kometz, Vov Kometz, Veis | made-up |
-
-## 8. Meet Zayin (`n:ז`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| זָ | zaw | Zayin Kometz | beat |
-| זָז | zawz (moves) | Zayin Kometz, Zayin | real word |
-| זָהָב | zaw-hawv (gold) | Zayin Kometz, Hei Kometz, Veis | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| זָ | zaw | Zayin Kometz | beat |
-| זָז | zawz (moves) | Zayin Kometz, Zayin | real word |
-| בָּדָז | baw-dawz | Beis Kometz, Daled Kometz, Zayin | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| זָהָב | zaw-hawv (gold) | Zayin Kometz, Hei Kometz, Veis | real word |
-| וָז | vawz | Vov Kometz, Zayin | made-up |
-| הָבָז | haw-vawz | Hei Kometz, Veis Kometz, Zayin | made-up |
-| ז | Zayin | Zayin | letter name |
-| ז · ו | Zayin | answer: Zayin (Which one is Zayin?) | point to |
-| הָ · זָ · וָ | haw zaw vaw | Hei Kometz / Zayin Kometz / Vov Kometz | row |
-| בָּ · זָ · אָ | baw zaw aw | Beis Kometz / Zayin Kometz / Alef Kometz | row |
-| זָ · דָּ · הָ | zaw daw haw | Zayin Kometz / Daled with a dot Kometz / Hei Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| וָהָז | vaw-hawz | Vov Kometz, Hei Kometz, Zayin | made-up |
-| דָּזָב | daw-zawv | Daled with a dot Kometz, Zayin Kometz, Veis | made-up |
-| בָּז | bawz | Beis Kometz, Zayin | made-up |
-| ו · ז | Zayin | answer: Zayin (Which one is Zayin?) | point to |
-| זָדָב | zaw-dawv | Zayin Kometz, Daled Kometz, Veis | made-up |
-| דָּזָג | daw-zawg | Daled with a dot Kometz, Zayin Kometz, Gimmel | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| זָוָ | zaw-vaw | Zayin Kometz, Vov Kometz | made-up |
-| זָהָד | zaw-hawd | Zayin Kometz, Hei Kometz, Daled | made-up |
-| גָּז | gawz | Gimmel with a dot Kometz, Zayin | made-up |
-| בָּוָז | baw-vawz | Beis Kometz, Vov Kometz, Zayin | made-up |
-| גָּוָז | gaw-vawz | Gimmel with a dot Kometz, Vov Kometz, Zayin | made-up |
-| הָוָז | haw-vawz | Hei Kometz, Vov Kometz, Zayin | made-up |
-
-## 9. Meet Ches (`n:ח`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| חָ | chaw | Ches Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| חָ | chaw | Ches Kometz | beat |
-| אָח | awch (a brother) | Alef Kometz, Ches | real word |
-| אָזָח | aw-zawch | Alef Kometz, Zayin Kometz, Ches | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּחָב | gaw-chawv | Gimmel with a dot Kometz, Ches Kometz, Veis | made-up |
-| חָדָז | chaw-dawz | Ches Kometz, Daled Kometz, Zayin | made-up |
-| ח | Ches | Ches | letter name |
-| ח · ה | Ches | answer: Ches (Which one is Ches?) | point to |
-| וָ · חָ · דָּ | vaw chaw daw | Vov Kometz / Ches Kometz / Daled with a dot Kometz | row |
-| גָּ · חָ · הָ | gaw chaw haw | Gimmel with a dot Kometz / Ches Kometz / Hei Kometz | row |
-| הָ · גָּ · חָ | haw gaw chaw | Hei Kometz / Gimmel with a dot Kometz / Ches Kometz | row |
-| חָ · זָ · וָ | chaw zaw vaw | Ches Kometz / Zayin Kometz / Vov Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּח | gawch | Gimmel with a dot Kometz, Ches | made-up |
-| בָּדָח | baw-dawch | Beis Kometz, Daled Kometz, Ches | made-up |
-| חָבָד | chaw-vawd | Ches Kometz, Veis Kometz, Daled | made-up |
-| ה · ח | Ches | answer: Ches (Which one is Ches?) | point to |
-| הָחָד | haw-chawd | Hei Kometz, Ches Kometz, Daled | made-up |
-| חָב | chawv | Ches Kometz, Veis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| דָּחָב | daw-chawv | Daled with a dot Kometz, Ches Kometz, Veis | made-up |
-| חָהָד | chaw-hawd | Ches Kometz, Hei Kometz, Daled | made-up |
-| בָּחָד | baw-chawd | Beis Kometz, Ches Kometz, Daled | made-up |
-| דָּבָח | daw-vawch | Daled with a dot Kometz, Veis Kometz, Ches | made-up |
-| זָדָח | zaw-dawch | Zayin Kometz, Daled Kometz, Ches | made-up |
-| גָּחָ | gaw-chaw | Gimmel with a dot Kometz, Ches Kometz | made-up |
-
-## 10. Meet Tes (`n:ט`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| טָ | taw | Tes Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| טָ | taw | Tes Kometz | beat |
-| טָגָ | taw-gaw | Tes Kometz, Gimmel Kometz | made-up |
-| בָּוָט | baw-vawt | Beis Kometz, Vov Kometz, Tes | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| הָטָז | haw-tawz | Hei Kometz, Tes Kometz, Zayin | made-up |
-| ט | Tes | Tes | letter name |
-| ט · מ | Tes | answer: Tes (Which one is Tes?) | point to |
-| וָ · טָ · אָ | vaw taw aw | Vov Kometz / Tes Kometz / Alef Kometz | row |
-| טָ · אָ · דָּ | taw aw daw | Tes Kometz / Alef Kometz / Daled with a dot Kometz | row |
-| הָ · דָּ · טָ | haw daw taw | Hei Kometz / Daled with a dot Kometz / Tes Kometz | row |
-| טָ · דָּ · חָ | taw daw chaw | Tes Kometz / Daled with a dot Kometz / Ches Kometz | row |
-| הָ · טָ · דָּ | haw taw daw | Hei Kometz / Tes Kometz / Daled with a dot Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּוָט | gaw-vawt | Gimmel with a dot Kometz, Vov Kometz, Tes | made-up |
-| חָטָז | chaw-tawz | Ches Kometz, Tes Kometz, Zayin | made-up |
-| דָּטָ | daw-taw | Daled with a dot Kometz, Tes Kometz | made-up |
-| מ · ט | Tes | answer: Tes (Which one is Tes?) | point to |
-| טָוָז | taw-vawz | Tes Kometz, Vov Kometz, Zayin | made-up |
-| טָהָב | taw-hawv | Tes Kometz, Hei Kometz, Veis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| דָּט | dawt | Daled with a dot Kometz, Tes | made-up |
-| גָּטָד | gaw-tawd | Gimmel with a dot Kometz, Tes Kometz, Daled | made-up |
-| בָּטָ | baw-taw | Beis Kometz, Tes Kometz | made-up |
-| טָגָז | taw-gawz | Tes Kometz, Gimmel Kometz, Zayin | made-up |
-| הָטָח | haw-tawch | Hei Kometz, Tes Kometz, Ches | made-up |
-| וָטָג | vaw-tawg | Vov Kometz, Tes Kometz, Gimmel | made-up |
-
-## 11. The Fortress gate (`check:fortress`)
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּג | gawg (a roof) | Gimmel with a dot Kometz, Gimmel | real word |
-| זָהָב | zaw-hawv (gold) | Zayin Kometz, Hei Kometz, Veis | real word |
-| אָח | awch (a brother) | Alef Kometz, Ches | real word |
-| וָו | vawv (a hook) | Vov Kometz, Vov | real word |
-| דָּג | dawg (a fish) | Daled with a dot Kometz, Gimmel | real word |
-| אָב | awv (a father) | Alef Kometz, Veis | real word |
-| זָז | zawz (moves) | Zayin Kometz, Zayin | real word |
-| טָזָד | taw-zawd | Tes Kometz, Zayin Kometz, Daled | made-up |
-| זָד | zawd | Zayin Kometz, Daled | made-up |
-| טָדָב | taw-dawv | Tes Kometz, Daled Kometz, Veis | made-up |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| טָז | tawz | Tes Kometz, Zayin | made-up |
-| דָּבָט | daw-vawt | Daled with a dot Kometz, Veis Kometz, Tes | made-up |
-| חָוָח | chaw-vawch | Ches Kometz, Vov Kometz, Ches | made-up |
-| דָּחָ | daw-chaw | Daled with a dot Kometz, Ches Kometz | made-up |
-| וָאָט | vaw-awt | Vov Kometz, Alef Kometz, Tes | made-up |
-| חָגָז | chaw-gawz | Ches Kometz, Gimmel Kometz, Zayin | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָזָט | aw-zawt | Alef Kometz, Zayin Kometz, Tes | made-up |
-| וָח | vawch | Vov Kometz, Ches | made-up |
-| בָּזָט | baw-zawt | Beis Kometz, Zayin Kometz, Tes | made-up |
-| הָד | hawd | Hei Kometz, Daled | made-up |
-| אָדָט | aw-dawt | Alef Kometz, Daled Kometz, Tes | made-up |
-| חָזָז | chaw-zawz | Ches Kometz, Zayin Kometz, Zayin | made-up |
-
-## 12. Meet Yud (`n:י`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| יָ | yaw | Yud Kometz | beat |
-| יָד | yawd (a hand) | Yud Kometz, Daled | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| יָ | yaw | Yud Kometz | beat |
-| יָד | yawd (a hand) | Yud Kometz, Daled | real word |
-| וָיָ | vaw-yaw | Vov Kometz, Yud Kometz | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּיָד | gaw-yawd | Gimmel with a dot Kometz, Yud Kometz, Daled | made-up |
-| יָוָ | yaw-vaw | Yud Kometz, Vov Kometz | made-up |
-| י | Yud | Yud | letter name |
-| י · ו | Yud | answer: Yud (Which one is Yud?) | point to |
-| דָּ · יָ · גָּ | daw yaw gaw | Daled with a dot Kometz / Yud Kometz / Gimmel with a dot Kometz | row |
-| גָּ · יָ · הָ | gaw yaw haw | Gimmel with a dot Kometz / Yud Kometz / Hei Kometz | row |
-| יָ · וָ · בָּ | yaw vaw baw | Yud Kometz / Vov Kometz / Beis Kometz | row |
-| חָ · דָּ · יָ | chaw daw yaw | Ches Kometz / Daled with a dot Kometz / Yud Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| יָבָט | yaw-vawt | Yud Kometz, Veis Kometz, Tes | made-up |
-| יָדָז | yaw-dawz | Yud Kometz, Daled Kometz, Zayin | made-up |
-| יָדָט | yaw-dawt | Yud Kometz, Daled Kometz, Tes | made-up |
-| ו · י | Yud | answer: Yud (Which one is Yud?) | point to |
-| דָּיָז | daw-yawz | Daled with a dot Kometz, Yud Kometz, Zayin | made-up |
-| יָחָד | yaw-chawd | Yud Kometz, Ches Kometz, Daled | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| טָיָ | taw-yaw | Tes Kometz, Yud Kometz | made-up |
-| זָיָב | zaw-yawv | Zayin Kometz, Yud Kometz, Veis | made-up |
-| יָוָב | yaw-vawv | Yud Kometz, Vov Kometz, Veis | made-up |
-| יָחָג | yaw-chawg | Yud Kometz, Ches Kometz, Gimmel | made-up |
-| יָחָט | yaw-chawt | Yud Kometz, Ches Kometz, Tes | made-up |
-| אָיָח | aw-yawch | Alef Kometz, Yud Kometz, Ches | made-up |
-
-## 13. Meet Kaf (`n:כּ`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| כָּ | kaw | Kaf Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| כָּ | kaw | Kaf Kometz | beat |
-| כָּטָב | kaw-tawv | Kaf Kometz, Tes Kometz, Veis | made-up |
-| כָּבָט | kaw-vawt | Kaf Kometz, Veis Kometz, Tes | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| כָּטָד | kaw-tawd | Kaf Kometz, Tes Kometz, Daled | made-up |
-| כּ | Kaf | Kaf | letter name |
-| כּ · בּ | Kaf | answer: Kaf (Which one is Kaf?) | point to |
-| אָ · כָּ · חָ | aw kaw chaw | Alef Kometz / Kaf Kometz / Ches Kometz | row |
-| אָ · כָּ · וָ | aw kaw vaw | Alef Kometz / Kaf Kometz / Vov Kometz | row |
-| בָּ · טָ · כָּ | baw taw kaw | Beis Kometz / Tes Kometz / Kaf Kometz | row |
-| אָ · כָּ · בָּ | aw kaw baw | Alef Kometz / Kaf Kometz / Beis Kometz | row |
-| בָּ · דָּ · כָּ | baw daw kaw | Beis Kometz / Daled with a dot Kometz / Kaf Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| כָּזָח | kaw-zawch | Kaf Kometz, Zayin Kometz, Ches | made-up |
-| כָּט | kawt | Kaf Kometz, Tes | made-up |
-| כָּדָ | kaw-daw | Kaf Kometz, Daled Kometz | made-up |
-| בּ · כּ | Kaf | answer: Kaf (Which one is Kaf?) | point to |
-| כָּיָז | kaw-yawz | Kaf Kometz, Yud Kometz, Zayin | made-up |
-| כָּגָב | kaw-gawv | Kaf Kometz, Gimmel Kometz, Veis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| כָּחָג | kaw-chawg | Kaf Kometz, Ches Kometz, Gimmel | made-up |
-| כָּבָז | kaw-vawz | Kaf Kometz, Veis Kometz, Zayin | made-up |
-| כָּד | kawd | Kaf Kometz, Daled | made-up |
-| כָּחָ | kaw-chaw | Kaf Kometz, Ches Kometz | made-up |
-| כָּזָט | kaw-zawt | Kaf Kometz, Zayin Kometz, Tes | made-up |
-| כָּיָט | kaw-yawt | Kaf Kometz, Yud Kometz, Tes | made-up |
-
-## 14. Meet Chaf (`n:כ`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָכָב | aw-chawv | Alef Kometz, Chaf Kometz, Veis | made-up |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| וָכָג | vaw-chawg | Vov Kometz, Chaf Kometz, Gimmel | made-up |
-| יָכָז | yaw-chawz | Yud Kometz, Chaf Kometz, Zayin | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּכָח | baw-chawch | Beis Kometz, Chaf Kometz, Ches | made-up |
-| כ | Chaf | Chaf | letter name |
-| כ · ב | Chaf | answer: Chaf (Which one is Chaf?) | point to |
-| כָּ · וָ · זָכָח | kaw vaw zaw-chawch | Kaf Kometz / Vov Kometz / Zayin Kometz, Chaf Kometz, Ches | row |
-| וָכָג · וָ · דָּכָג | vaw-chawg vaw daw-chawg | Vov Kometz, Chaf Kometz, Gimmel / Vov Kometz / Daled with a dot Kometz, Chaf Kometz, Gimmel | row |
-| גָּ · כָּ · אָכָז | gaw kaw aw-chawz | Gimmel with a dot Kometz / Kaf Kometz / Alef Kometz, Chaf Kometz, Zayin | row |
-| דָּ · דָּכָג · גָּ | daw daw-chawg gaw | Daled with a dot Kometz / Daled with a dot Kometz, Chaf Kometz, Gimmel / Gimmel with a dot Kometz | row |
-| בָּכָח · יָכָז · וָ | baw-chawch yaw-chawz vaw | Beis Kometz, Chaf Kometz, Ches / Yud Kometz, Chaf Kometz, Zayin / Vov Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| זָכָח | zaw-chawch | Zayin Kometz, Chaf Kometz, Ches | made-up |
-| אָכָז | aw-chawz | Alef Kometz, Chaf Kometz, Zayin | made-up |
-| דָּכָג | daw-chawg | Daled with a dot Kometz, Chaf Kometz, Gimmel | made-up |
-| ב · כ | Chaf | answer: Chaf (Which one is Chaf?) | point to |
-| וָכָח | vaw-chawch | Vov Kometz, Chaf Kometz, Ches | made-up |
-| דָּכָז | daw-chawz | Daled with a dot Kometz, Chaf Kometz, Zayin | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| וָכָז | vaw-chawz | Vov Kometz, Chaf Kometz, Zayin | made-up |
-| הָכָט | haw-chawt | Hei Kometz, Chaf Kometz, Tes | made-up |
-| הָכָח | haw-chawch | Hei Kometz, Chaf Kometz, Ches | made-up |
-| וָכָט | vaw-chawt | Vov Kometz, Chaf Kometz, Tes | made-up |
-| בָּכָג | baw-chawg | Beis Kometz, Chaf Kometz, Gimmel | made-up |
-| טָכָז | taw-chawz | Tes Kometz, Chaf Kometz, Zayin | made-up |
-
-## 15. Meet Chaf at the end (`n:ך`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| דָּךָ | daw-chaw | Daled with a dot Kometz, Chaf sofis Kometz | made-up |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּךָ | gaw-chaw | Gimmel with a dot Kometz, Chaf sofis Kometz | made-up |
-| הָךָ | haw-chaw | Hei Kometz, Chaf sofis Kometz | made-up |
-| בָּאָךָ | baw-aw-chaw | Beis Kometz, Alef Kometz, Chaf sofis Kometz | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| זָךָ | zaw-chaw | Zayin Kometz, Chaf sofis Kometz | made-up |
-| טָבָךָ | taw-vaw-chaw | Tes Kometz, Veis Kometz, Chaf sofis Kometz | made-up |
-| יָדָךָ | yaw-daw-chaw | Yud Kometz, Daled Kometz, Chaf sofis Kometz | made-up |
-| חָגָךָ | chaw-gaw-chaw | Ches Kometz, Gimmel Kometz, Chaf sofis Kometz | made-up |
-| דָּבָךָ | daw-vaw-chaw | Daled with a dot Kometz, Veis Kometz, Chaf sofis Kometz | made-up |
-| ך | Chaf at the end | Chaf sofis | letter name |
-| ך · ן | Chaf at the end | answer: Chaf sofis (Which one is Chaf at the end?) | point to |
-| כָּ · גָּךָ | kaw gaw-chaw | Kaf Kometz / Gimmel with a dot Kometz, Chaf sofis Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָזָךָ | aw-zaw-chaw | Alef Kometz, Zayin Kometz, Chaf sofis Kometz | made-up |
-| וָזָךָ | vaw-zaw-chaw | Vov Kometz, Zayin Kometz, Chaf sofis Kometz | made-up |
-| בָּגָךָ | baw-gaw-chaw | Beis Kometz, Gimmel Kometz, Chaf sofis Kometz | made-up |
-| כָּךָ · הָ | kaw-chaw haw | Kaf Kometz, Chaf sofis Kometz / Hei Kometz | row |
-| ד · ך | Chaf at the end | answer: Chaf sofis (Which one is Chaf at the end?) | point to |
-| ך | Chaf at the end | Chaf sofis | letter name |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| הָבָךָ | haw-vaw-chaw | Hei Kometz, Veis Kometz, Chaf sofis Kometz | made-up |
-| יָטָךָ | yaw-taw-chaw | Yud Kometz, Tes Kometz, Chaf sofis Kometz | made-up |
-| גָּאָךָ | gaw-aw-chaw | Gimmel with a dot Kometz, Alef Kometz, Chaf sofis Kometz | made-up |
-| טָ · זָךָ | taw zaw-chaw | Tes Kometz / Zayin Kometz, Chaf sofis Kometz | row |
-| ן · ך | Chaf at the end | answer: Chaf sofis (Which one is Chaf at the end?) | point to |
-| גָּבָךָ · כָּ | gaw-vaw-chaw kaw | Gimmel with a dot Kometz, Veis Kometz, Chaf sofis Kometz / Kaf Kometz | row |
-
-## 16. Meet Lamed (`n:ל`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| לָ | law | Lamed Kometz | beat |
-| חָלָב | chaw-lawv (milk) | Ches Kometz, Lamed Kometz, Veis | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| לָ | law | Lamed Kometz | beat |
-| חָלָב | chaw-lawv (milk) | Ches Kometz, Lamed Kometz, Veis | real word |
-| כָּלָג | kaw-lawg | Kaf Kometz, Lamed Kometz, Gimmel | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָטָל | aw-tawl | Alef Kometz, Tes Kometz, Lamed | made-up |
-| הָכָל | haw-chawl | Hei Kometz, Chaf Kometz, Lamed | made-up |
-| ל | Lamed | Lamed | letter name |
-| ל · ך | Lamed | answer: Lamed (Which one is Lamed?) | point to |
-| יָ · לָ · טָ | yaw law taw | Yud Kometz / Lamed Kometz / Tes Kometz | row |
-| לָ · חָ · בָּ | law chaw baw | Lamed Kometz / Ches Kometz / Beis Kometz | row |
-| לָ · כָּ · גָּ | law kaw gaw | Lamed Kometz / Kaf Kometz / Gimmel with a dot Kometz | row |
-| הָ · לָ · זָ | haw law zaw | Hei Kometz / Lamed Kometz / Zayin Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| הָדָל | haw-dawl | Hei Kometz, Daled Kometz, Lamed | made-up |
-| יָלָ | yaw-law | Yud Kometz, Lamed Kometz | made-up |
-| טָלָ | taw-law | Tes Kometz, Lamed Kometz | made-up |
-| ך · ל | Lamed | answer: Lamed (Which one is Lamed?) | point to |
-| טָיָל | taw-yawl | Tes Kometz, Yud Kometz, Lamed | made-up |
-| יָכָל | yaw-chawl | Yud Kometz, Chaf Kometz, Lamed | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| לָכָז | law-chawz | Lamed Kometz, Chaf Kometz, Zayin | made-up |
-| הָלָט | haw-lawt | Hei Kometz, Lamed Kometz, Tes | made-up |
-| הָלָח | haw-lawch | Hei Kometz, Lamed Kometz, Ches | made-up |
-| זָלָג | zaw-lawg | Zayin Kometz, Lamed Kometz, Gimmel | made-up |
-| בָּגָל | baw-gawl | Beis Kometz, Gimmel Kometz, Lamed | made-up |
-| גָּזָל | gaw-zawl | Gimmel with a dot Kometz, Zayin Kometz, Lamed | made-up |
-
-## 17. Meet Mem (`n:מ`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מָ | maw | Mem Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מָ | maw | Mem Kometz | beat |
-| גָּמָל | gaw-mawl (a camel) | Gimmel with a dot Kometz, Mem Kometz, Lamed | real word |
-| מָוָז | maw-vawz | Mem Kometz, Vov Kometz, Zayin | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| כָּמָט | kaw-mawt | Kaf Kometz, Mem Kometz, Tes | made-up |
-| אָמָח | aw-mawch | Alef Kometz, Mem Kometz, Ches | made-up |
-| מ | Mem | Mem | letter name |
-| מ · ט | Mem | answer: Mem (Which one is Mem?) | point to |
-| יָ · מָ · טָ | yaw maw taw | Yud Kometz / Mem Kometz / Tes Kometz | row |
-| מָ · וָ · זָ | maw vaw zaw | Mem Kometz / Vov Kometz / Zayin Kometz | row |
-| זָ · מָ · הָ | zaw maw haw | Zayin Kometz / Mem Kometz / Hei Kometz | row |
-| בָּ · הָ · מָ | baw haw maw | Beis Kometz / Hei Kometz / Mem Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מָטָב | maw-tawv | Mem Kometz, Tes Kometz, Veis | made-up |
-| מָזָג | maw-zawg | Mem Kometz, Zayin Kometz, Gimmel | made-up |
-| מָחָג | maw-chawg | Mem Kometz, Ches Kometz, Gimmel | made-up |
-| ט · מ | Mem | answer: Mem (Which one is Mem?) | point to |
-| מָדָל | maw-dawl | Mem Kometz, Daled Kometz, Lamed | made-up |
-| מָכָב | maw-chawv | Mem Kometz, Chaf Kometz, Veis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| לָמָב | law-mawv | Lamed Kometz, Mem Kometz, Veis | made-up |
-| וָמָב | vaw-mawv | Vov Kometz, Mem Kometz, Veis | made-up |
-| מָהָד | maw-hawd | Mem Kometz, Hei Kometz, Daled | made-up |
-| מָבָל | maw-vawl | Mem Kometz, Veis Kometz, Lamed | made-up |
-| בָּמָג | baw-mawg | Beis Kometz, Mem Kometz, Gimmel | made-up |
-| בָּמָח | baw-mawch | Beis Kometz, Mem Kometz, Ches | made-up |
-
-## 18. Meet Mem at the end (`n:ם`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּם | bawm | Beis Kometz, Mem sofis | made-up |
-| חָכָם | chaw-chawm (wise) | Ches Kometz, Chaf Kometz, Mem sofis | real word |
-| אָדָם | aw-dawm (a person) | Alef Kometz, Daled Kometz, Mem sofis | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| יָם | yawm (the sea) | Yud Kometz, Mem sofis | real word |
-| זָיָם | zaw-yawm | Zayin Kometz, Yud Kometz, Mem sofis | made-up |
-| הָזָם | haw-zawm | Hei Kometz, Zayin Kometz, Mem sofis | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָדָם | aw-dawm (a person) | Alef Kometz, Daled Kometz, Mem sofis | real word |
-| חָכָם | chaw-chawm (wise) | Ches Kometz, Chaf Kometz, Mem sofis | real word |
-| טָחָם | taw-chawm | Tes Kometz, Ches Kometz, Mem sofis | made-up |
-| ם | Mem at the end | Mem sofis | letter name |
-| ם · ס | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
-| טָבָם · לָמָם · טָחָם | taw-vawm law-mawm taw-chawm | Tes Kometz, Veis Kometz, Mem sofis / Lamed Kometz, Mem Kometz, Mem sofis / Tes Kometz, Ches Kometz, Mem sofis | row |
-| טָבָם · טָחָם · דָּ | taw-vawm taw-chawm daw | Tes Kometz, Veis Kometz, Mem sofis / Tes Kometz, Ches Kometz, Mem sofis / Daled with a dot Kometz | row |
-| יָ · טָבָם · כָּלָם | yaw taw-vawm kaw-lawm | Yud Kometz / Tes Kometz, Veis Kometz, Mem sofis / Kaf Kometz, Lamed Kometz, Mem sofis | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| טָבָם | taw-vawm | Tes Kometz, Veis Kometz, Mem sofis | made-up |
-| לָמָם | law-mawm | Lamed Kometz, Mem Kometz, Mem sofis | made-up |
-| כָּלָם | kaw-lawm | Kaf Kometz, Lamed Kometz, Mem sofis | made-up |
-| ס · ם | Mem at the end | answer: Mem sofis (Which one is Mem at the end?) | point to |
-| כָּגָם | kaw-gawm | Kaf Kometz, Gimmel Kometz, Mem sofis | made-up |
-| לָחָם | law-chawm | Lamed Kometz, Ches Kometz, Mem sofis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מָלָם | maw-lawm | Mem Kometz, Lamed Kometz, Mem sofis | made-up |
-| בָּהָם | baw-hawm | Beis Kometz, Hei Kometz, Mem sofis | made-up |
-| מָחָם | maw-chawm | Mem Kometz, Ches Kometz, Mem sofis | made-up |
-| דָּיָם | daw-yawm | Daled with a dot Kometz, Yud Kometz, Mem sofis | made-up |
-| גָּיָם | gaw-yawm | Gimmel with a dot Kometz, Yud Kometz, Mem sofis | made-up |
-| אָהָם | aw-hawm | Alef Kometz, Hei Kometz, Mem sofis | made-up |
-
-## 19. Meet Nun (`n:נ`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| נָ | naw | Nun Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| נָ | naw | Nun Kometz | beat |
-| נָכָל | naw-chawl | Nun Kometz, Chaf Kometz, Lamed | made-up |
-| נָהָם | naw-hawm | Nun Kometz, Hei Kometz, Mem sofis | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּנָב | gaw-nawv (a thief) | Gimmel with a dot Kometz, Nun Kometz, Veis | real word |
-| נ | Nun | Nun | letter name |
-| נ · ג | Nun | answer: Nun (Which one is Nun?) | point to |
-| כָּ · חָ · נָ | kaw chaw naw | Kaf Kometz / Ches Kometz / Nun Kometz | row |
-| יָ · חָ · נָ | yaw chaw naw | Yud Kometz / Ches Kometz / Nun Kometz | row |
-| נָ · טָ · הָ | naw taw haw | Nun Kometz / Tes Kometz / Hei Kometz | row |
-| אָ · לָ · נָ | aw law naw | Alef Kometz / Lamed Kometz / Nun Kometz | row |
-| נָ · הָ · טָ | naw haw taw | Nun Kometz / Hei Kometz / Tes Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| נָדָב | Naw-dawv (Nadav, a son of Aharon) | Nun Kometz, Daled Kometz, Veis | real word |
-| יָנָב | yaw-nawv | Yud Kometz, Nun Kometz, Veis | made-up |
-| נָמָז | naw-mawz | Nun Kometz, Mem Kometz, Zayin | made-up |
-| ג · נ | Nun | answer: Nun (Which one is Nun?) | point to |
-| הָנָט | haw-nawt | Hei Kometz, Nun Kometz, Tes | made-up |
-| נָיָז | naw-yawz | Nun Kometz, Yud Kometz, Zayin | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מָנָם | maw-nawm | Mem Kometz, Nun Kometz, Mem sofis | made-up |
-| נָחָ | naw-chaw | Nun Kometz, Ches Kometz | made-up |
-| נָזָב | naw-zawv | Nun Kometz, Zayin Kometz, Veis | made-up |
-| נָהָב | naw-hawv | Nun Kometz, Hei Kometz, Veis | made-up |
-| נָוָב | naw-vawv | Nun Kometz, Vov Kometz, Veis | made-up |
-| חָנָג | chaw-nawg | Ches Kometz, Nun Kometz, Gimmel | made-up |
-
-## 20. Meet Nun at the end (`n:ן`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּן | bawn | Beis Kometz, Nun sofis | made-up |
-| דָּן | Dawn (Dan, a shevet) | Daled with a dot Kometz, Nun sofis | real word |
-| מָן | mawn (the mon in the midbar) | Mem Kometz, Nun sofis | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| דָּן | Dawn (Dan, a shevet) | Daled with a dot Kometz, Nun sofis | real word |
-| טָנָן | taw-nawn | Tes Kometz, Nun Kometz, Nun sofis | made-up |
-| זָדָן | zaw-dawn | Zayin Kometz, Daled Kometz, Nun sofis | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מָן | mawn (the mon in the midbar) | Mem Kometz, Nun sofis | real word |
-| לָבָן | law-vawn (white) | Lamed Kometz, Veis Kometz, Nun sofis | real word |
-| כָּמָן | kaw-mawn | Kaf Kometz, Mem Kometz, Nun sofis | made-up |
-| ן | Nun at the end | Nun sofis | letter name |
-| ן · ו | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
-| חָמָן · דָּ · גָּכָן | chaw-mawn daw gaw-chawn | Ches Kometz, Mem Kometz, Nun sofis / Daled with a dot Kometz / Gimmel with a dot Kometz, Chaf Kometz, Nun sofis | row |
-| זָדָן · דָּ · יָ | zaw-dawn daw yaw | Zayin Kometz, Daled Kometz, Nun sofis / Daled with a dot Kometz / Yud Kometz | row |
-| נָ · מָ · גָּכָן | naw maw gaw-chawn | Nun Kometz / Mem Kometz / Gimmel with a dot Kometz, Chaf Kometz, Nun sofis | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| נָלָן | naw-lawn | Nun Kometz, Lamed Kometz, Nun sofis | made-up |
-| חָמָן | chaw-mawn | Ches Kometz, Mem Kometz, Nun sofis | made-up |
-| גָּכָן | gaw-chawn | Gimmel with a dot Kometz, Chaf Kometz, Nun sofis | made-up |
-| ו · ן | Nun at the end | answer: Nun sofis (Which one is Nun at the end?) | point to |
-| דָּגָן | daw-gawn | Daled with a dot Kometz, Gimmel Kometz, Nun sofis | made-up |
-| מָיָן | maw-yawn | Mem Kometz, Yud Kometz, Nun sofis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| וָחָן | vaw-chawn | Vov Kometz, Ches Kometz, Nun sofis | made-up |
-| כָּיָן | kaw-yawn | Kaf Kometz, Yud Kometz, Nun sofis | made-up |
-| מָגָן | maw-gawn | Mem Kometz, Gimmel Kometz, Nun sofis | made-up |
-| וָנָן | vaw-nawn | Vov Kometz, Nun Kometz, Nun sofis | made-up |
-| גָּוָן | gaw-vawn | Gimmel with a dot Kometz, Vov Kometz, Nun sofis | made-up |
-| הָחָן | haw-chawn | Hei Kometz, Ches Kometz, Nun sofis | made-up |
-
-## 21. Meet Samech (`n:ס`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| סָ | saw | Samech Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| סָ | saw | Samech Kometz | beat |
-| נָגָס | naw-gaws | Nun Kometz, Gimmel Kometz, Samech | made-up |
-| סָגָז | saw-gawz | Samech Kometz, Gimmel Kometz, Zayin | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| דָּמָס | daw-maws | Daled with a dot Kometz, Mem Kometz, Samech | made-up |
-| ס | Samech | Samech | letter name |
-| ס · ם | Samech | answer: Samech (Which one is Samech?) | point to |
-| דָּ · נָ · סָ | daw naw saw | Daled with a dot Kometz / Nun Kometz / Samech Kometz | row |
-| בָּ · זָ · סָ | baw zaw saw | Beis Kometz / Zayin Kometz / Samech Kometz | row |
-| סָ · טָ · גָּ | saw taw gaw | Samech Kometz / Tes Kometz / Gimmel with a dot Kometz | row |
-| סָ · וָ · מָ | saw vaw maw | Samech Kometz / Vov Kometz / Mem Kometz | row |
-| סָ · מָ · טָ | saw maw taw | Samech Kometz / Mem Kometz / Tes Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| סָוָח | saw-vawch | Samech Kometz, Vov Kometz, Ches | made-up |
-| לָסָם | law-sawm | Lamed Kometz, Samech Kometz, Mem sofis | made-up |
-| טָסָם | taw-sawm | Tes Kometz, Samech Kometz, Mem sofis | made-up |
-| ם · ס | Samech | answer: Samech (Which one is Samech?) | point to |
-| הָלָס | haw-laws | Hei Kometz, Lamed Kometz, Samech | made-up |
-| סָנָד | saw-nawd | Samech Kometz, Nun Kometz, Daled | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| הָסָב | haw-sawv | Hei Kometz, Samech Kometz, Veis | made-up |
-| וָטָס | vaw-taws | Vov Kometz, Tes Kometz, Samech | made-up |
-| סָזָם | saw-zawm | Samech Kometz, Zayin Kometz, Mem sofis | made-up |
-| בָּגָס | baw-gaws | Beis Kometz, Gimmel Kometz, Samech | made-up |
-| הָטָס | haw-taws | Hei Kometz, Tes Kometz, Samech | made-up |
-| זָסָח | zaw-sawch | Zayin Kometz, Samech Kometz, Ches | made-up |
-
-## 22. The Bridge gate (`check:fortress2`)
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מָן | mawn (the mon in the midbar) | Mem Kometz, Nun sofis | real word |
-| אָדָם | aw-dawm (a person) | Alef Kometz, Daled Kometz, Mem sofis | real word |
-| גָּמָל | gaw-mawl (a camel) | Gimmel with a dot Kometz, Mem Kometz, Lamed | real word |
-| לָבָן | law-vawn (white) | Lamed Kometz, Veis Kometz, Nun sofis | real word |
-| חָלָב | chaw-lawv (milk) | Ches Kometz, Lamed Kometz, Veis | real word |
-| דָּן | Dawn (Dan, a shevet) | Daled with a dot Kometz, Nun sofis | real word |
-| יָם | yawm (the sea) | Yud Kometz, Mem sofis | real word |
-| יָד | yawd (a hand) | Yud Kometz, Daled | real word |
-| חָכָם | chaw-chawm (wise) | Ches Kometz, Chaf Kometz, Mem sofis | real word |
-| סָאָן | saw-awn | Samech Kometz, Alef Kometz, Nun sofis | made-up |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| חָגָם | chaw-gawm | Ches Kometz, Gimmel Kometz, Mem sofis | made-up |
-| בָּיָם | baw-yawm | Beis Kometz, Yud Kometz, Mem sofis | made-up |
-| וָהָל | vaw-hawl | Vov Kometz, Hei Kometz, Lamed | made-up |
-| בָּיָג | baw-yawg | Beis Kometz, Yud Kometz, Gimmel | made-up |
-| חָהָן | chaw-hawn | Ches Kometz, Hei Kometz, Nun sofis | made-up |
-| דָּלָח | daw-lawch | Daled with a dot Kometz, Lamed Kometz, Ches | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| זָמָם | zaw-mawm | Zayin Kometz, Mem Kometz, Mem sofis | made-up |
-| סָוָט | saw-vawt | Samech Kometz, Vov Kometz, Tes | made-up |
-| לָמָס | law-maws | Lamed Kometz, Mem Kometz, Samech | made-up |
-| מָיָם | maw-yawm | Mem Kometz, Yud Kometz, Mem sofis | made-up |
-| לָז | lawz | Lamed Kometz, Zayin | made-up |
-| לָמָל | law-mawl | Lamed Kometz, Mem Kometz, Lamed | made-up |
-
-## 23. Meet Ayin (`n:ע`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| עָ | aw | Ayin Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| עָ | aw | Ayin Kometz | beat |
-| עָנָן | aw-nawn (a cloud) | Ayin Kometz, Nun Kometz, Nun sofis | real word |
-| עָנָח | aw-nawch | Ayin Kometz, Nun Kometz, Ches | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| עָטָם | aw-tawm | Ayin Kometz, Tes Kometz, Mem sofis | made-up |
-| עָבָס | aw-vaws | Ayin Kometz, Veis Kometz, Samech | made-up |
-| ע | Ayin | Ayin | letter name |
-| ע · צ | Ayin | answer: Ayin (Which one is Ayin?) | point to |
-| עָ · כָּ · זָ | aw kaw zaw | Ayin Kometz / Kaf Kometz / Zayin Kometz | row |
-| סָ · טָ · עָ | saw taw aw | Samech Kometz / Tes Kometz / Ayin Kometz | row |
-| גָּ · לָ · עָ | gaw law aw | Gimmel with a dot Kometz / Lamed Kometz / Ayin Kometz | row |
-| טָ · כָּ · עָ | taw kaw aw | Tes Kometz / Kaf Kometz / Ayin Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| עָטָח | aw-tawch | Ayin Kometz, Tes Kometz, Ches | made-up |
-| עָיָם | aw-yawm | Ayin Kometz, Yud Kometz, Mem sofis | made-up |
-| עָם | awm | Ayin Kometz, Mem sofis | made-up |
-| צ · ע | Ayin | answer: Ayin (Which one is Ayin?) | point to |
-| עָסָג | aw-sawg | Ayin Kometz, Samech Kometz, Gimmel | made-up |
-| עָלָב | aw-lawv | Ayin Kometz, Lamed Kometz, Veis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| עָכָל | aw-chawl | Ayin Kometz, Chaf Kometz, Lamed | made-up |
-| עָלָם | aw-lawm | Ayin Kometz, Lamed Kometz, Mem sofis | made-up |
-| עָוָ | aw-vaw | Ayin Kometz, Vov Kometz | made-up |
-| עָוָד | aw-vawd | Ayin Kometz, Vov Kometz, Daled | made-up |
-| עָמָם | aw-mawm | Ayin Kometz, Mem Kometz, Mem sofis | made-up |
-| עָט | awt | Ayin Kometz, Tes | made-up |
-
-## 24. Meet Pei (`n:פּ`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| פָּ | paw | Pei Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| פָּ | paw | Pei Kometz | beat |
-| פָּבָג | paw-vawg | Pei Kometz, Veis Kometz, Gimmel | made-up |
-| פָּחָס | paw-chaws | Pei Kometz, Ches Kometz, Samech | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| פָּכָז | paw-chawz | Pei Kometz, Chaf Kometz, Zayin | made-up |
-| פּ | Pei | Pei | letter name |
-| פּ · פ | Pei | answer: Pei (Which one is Pei?) | point to |
-| עָ · יָ · פָּ | aw yaw paw | Ayin Kometz / Yud Kometz / Pei Kometz | row |
-| יָ · פָּ · בָּ | yaw paw baw | Yud Kometz / Pei Kometz / Beis Kometz | row |
-| הָ · פָּ · דָּ | haw paw daw | Hei Kometz / Pei Kometz / Daled with a dot Kometz | row |
-| פָּ · מָ · אָ | paw maw aw | Pei Kometz / Mem Kometz / Alef Kometz | row |
-| מָ · פָּ · גָּ | maw paw gaw | Mem Kometz / Pei Kometz / Gimmel with a dot Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| פָּמָב | paw-mawv | Pei Kometz, Mem Kometz, Veis | made-up |
-| פָּנָב | paw-nawv | Pei Kometz, Nun Kometz, Veis | made-up |
-| פָּסָם | paw-sawm | Pei Kometz, Samech Kometz, Mem sofis | made-up |
-| פ · פּ | Pei | answer: Pei (Which one is Pei?) | point to |
-| פָּטָם | paw-tawm | Pei Kometz, Tes Kometz, Mem sofis | made-up |
-| פָּלָב | paw-lawv | Pei Kometz, Lamed Kometz, Veis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| פָּזָט | paw-zawt | Pei Kometz, Zayin Kometz, Tes | made-up |
-| פָּדָט | paw-dawt | Pei Kometz, Daled Kometz, Tes | made-up |
-| פָּיָד | paw-yawd | Pei Kometz, Yud Kometz, Daled | made-up |
-| פָּנָח | paw-nawch | Pei Kometz, Nun Kometz, Ches | made-up |
-| פָּדָז | paw-dawz | Pei Kometz, Daled Kometz, Zayin | made-up |
-| פָּהָט | paw-hawt | Pei Kometz, Hei Kometz, Tes | made-up |
-
-## 25. Meet Fei (`n:פ`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מָפָל | maw-fawl | Mem Kometz, Fei Kometz, Lamed | made-up |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּפָל | baw-fawl | Beis Kometz, Fei Kometz, Lamed | made-up |
-| מָפָח | maw-fawch | Mem Kometz, Fei Kometz, Ches | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| וָפָם | vaw-fawm | Vov Kometz, Fei Kometz, Mem sofis | made-up |
-| פ | Fei | Fei | letter name |
-| פ · פּ | Fei | answer: Fei (Which one is Fei?) | point to |
-| וָפָז · וָפָם · מָ | vaw-fawz vaw-fawm maw | Vov Kometz, Fei Kometz, Zayin / Vov Kometz, Fei Kometz, Mem sofis / Mem Kometz | row |
-| סָפָב · מָפָח · וָפָם | saw-fawv maw-fawch vaw-fawm | Samech Kometz, Fei Kometz, Veis / Mem Kometz, Fei Kometz, Ches / Vov Kometz, Fei Kometz, Mem sofis | row |
-| מָפָח · נָפָם · יָ | maw-fawch naw-fawm yaw | Mem Kometz, Fei Kometz, Ches / Nun Kometz, Fei Kometz, Mem sofis / Yud Kometz | row |
-| בָּפָל · וָ · נָפָם | baw-fawl vaw naw-fawm | Beis Kometz, Fei Kometz, Lamed / Vov Kometz / Nun Kometz, Fei Kometz, Mem sofis | row |
-| וָ · מָפָח · וָפָם | vaw maw-fawch vaw-fawm | Vov Kometz / Mem Kometz, Fei Kometz, Ches / Vov Kometz, Fei Kometz, Mem sofis | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| וָפָז | vaw-fawz | Vov Kometz, Fei Kometz, Zayin | made-up |
-| נָפָם | naw-fawm | Nun Kometz, Fei Kometz, Mem sofis | made-up |
-| סָפָב | saw-fawv | Samech Kometz, Fei Kometz, Veis | made-up |
-| פּ · פ | Fei | answer: Fei (Which one is Fei?) | point to |
-| גָּפָב | gaw-fawv | Gimmel with a dot Kometz, Fei Kometz, Veis | made-up |
-| מָפָט | maw-fawt | Mem Kometz, Fei Kometz, Tes | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| חָפָן | chaw-fawn | Ches Kometz, Fei Kometz, Nun sofis | made-up |
-| בָּפָם | baw-fawm | Beis Kometz, Fei Kometz, Mem sofis | made-up |
-| הָפָם | haw-fawm | Hei Kometz, Fei Kometz, Mem sofis | made-up |
-| הָפָן | haw-fawn | Hei Kometz, Fei Kometz, Nun sofis | made-up |
-| חָפָם | chaw-fawm | Ches Kometz, Fei Kometz, Mem sofis | made-up |
-| חָפָב | chaw-fawv | Ches Kometz, Fei Kometz, Veis | made-up |
-
-## 26. Meet Fei at the end (`n:ף`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּף | bawf | Beis Kometz, Fei sofis | made-up |
-| עָף | awf (it flies) | Ayin Kometz, Fei sofis | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| עָף | awf (it flies) | Ayin Kometz, Fei sofis | real word |
-| הָמָף | haw-mawf | Hei Kometz, Mem Kometz, Fei sofis | made-up |
-| אָגָף | aw-gawf | Alef Kometz, Gimmel Kometz, Fei sofis | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| כָּנָף | kaw-nawf (a wing) | Kaf Kometz, Nun Kometz, Fei sofis | real word |
-| פָּהָף | paw-hawf | Pei Kometz, Hei Kometz, Fei sofis | made-up |
-| ף | Fei at the end | Fei sofis | letter name |
-| ף · ך | Fei at the end | answer: Fei sofis (Which one is Fei at the end?) | point to |
-| יָ · בָּוָף · גָּ | yaw baw-vawf gaw | Yud Kometz / Beis Kometz, Vov Kometz, Fei sofis / Gimmel with a dot Kometz | row |
-| הָמָף · גָּ · עָ | haw-mawf gaw aw | Hei Kometz, Mem Kometz, Fei sofis / Gimmel with a dot Kometz / Ayin Kometz | row |
-| בָּוָף · פָּהָף · מָ | baw-vawf paw-hawf maw | Beis Kometz, Vov Kometz, Fei sofis / Pei Kometz, Hei Kometz, Fei sofis / Mem Kometz | row |
-| בָּ · כָּ · בָּגָף | baw kaw baw-gawf | Beis Kometz / Kaf Kometz / Beis Kometz, Gimmel Kometz, Fei sofis | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| נָף | nawf | Nun Kometz, Fei sofis | made-up |
-| בָּוָף | baw-vawf | Beis Kometz, Vov Kometz, Fei sofis | made-up |
-| בָּגָף | baw-gawf | Beis Kometz, Gimmel Kometz, Fei sofis | made-up |
-| ך · ף | Fei at the end | answer: Fei sofis (Which one is Fei at the end?) | point to |
-| חָבָף | chaw-vawf | Ches Kometz, Veis Kometz, Fei sofis | made-up |
-| אָחָף | aw-chawf | Alef Kometz, Ches Kometz, Fei sofis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| סָחָף | saw-chawf | Samech Kometz, Ches Kometz, Fei sofis | made-up |
-| פָּמָף | paw-mawf | Pei Kometz, Mem Kometz, Fei sofis | made-up |
-| פָּגָף | paw-gawf | Pei Kometz, Gimmel Kometz, Fei sofis | made-up |
-| מָוָף | maw-vawf | Mem Kometz, Vov Kometz, Fei sofis | made-up |
-| סָהָף | saw-hawf | Samech Kometz, Hei Kometz, Fei sofis | made-up |
-| נָיָף | naw-yawf | Nun Kometz, Yud Kometz, Fei sofis | made-up |
-
-## 27. Meet Tzadik (`n:צ`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| צָ | tzaw | Tzadik Kometz | beat |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| צָ | tzaw | Tzadik Kometz | beat |
-| צָבָג | tzaw-vawg | Tzadik Kometz, Veis Kometz, Gimmel | made-up |
-| גָּצָב | gaw-tzawv | Gimmel with a dot Kometz, Tzadik Kometz, Veis | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| צָב | tzawv (a turtle) | Tzadik Kometz, Veis | real word |
-| צ | Tzadik | Tzadik | letter name |
-| צ · ע | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
-| צָ · אָ · דָּ | tzaw aw daw | Tzadik Kometz / Alef Kometz / Daled with a dot Kometz | row |
-| יָ · נָ · צָ | yaw naw tzaw | Yud Kometz / Nun Kometz / Tzadik Kometz | row |
-| צָ · בָּ · עָ | tzaw baw aw | Tzadik Kometz / Beis Kometz / Ayin Kometz | row |
-| בָּ · צָ · מָ | baw tzaw maw | Beis Kometz / Tzadik Kometz / Mem Kometz | row |
-| אָ · זָ · צָ | aw zaw tzaw | Alef Kometz / Zayin Kometz / Tzadik Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| פָּצָף | paw-tzawf | Pei Kometz, Tzadik Kometz, Fei sofis | made-up |
-| זָצָד | zaw-tzawd | Zayin Kometz, Tzadik Kometz, Daled | made-up |
-| צָוָם | tzaw-vawm | Tzadik Kometz, Vov Kometz, Mem sofis | made-up |
-| ע · צ | Tzadik | answer: Tzadik (Which one is Tzadik?) | point to |
-| לָצָם | law-tzawm | Lamed Kometz, Tzadik Kometz, Mem sofis | made-up |
-| צָבָן | tzaw-vawn | Tzadik Kometz, Veis Kometz, Nun sofis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מָצָן | maw-tzawn | Mem Kometz, Tzadik Kometz, Nun sofis | made-up |
-| עָצָט | aw-tzawt | Ayin Kometz, Tzadik Kometz, Tes | made-up |
-| גָּצָם | gaw-tzawm | Gimmel with a dot Kometz, Tzadik Kometz, Mem sofis | made-up |
-| צָס | tzaws | Tzadik Kometz, Samech | made-up |
-| צָנָן | tzaw-nawn | Tzadik Kometz, Nun Kometz, Nun sofis | made-up |
-| בָּצָז | baw-tzawz | Beis Kometz, Tzadik Kometz, Zayin | made-up |
-
-## 28. Meet Tzadik at the end (`n:ץ`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּץ | bawtz | Beis Kometz, Tzadik sofis | made-up |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| טָחָץ | taw-chawtz | Tes Kometz, Ches Kometz, Tzadik sofis | made-up |
-| צָמָץ | tzaw-mawtz | Tzadik Kometz, Mem Kometz, Tzadik sofis | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| דָּחָץ | daw-chawtz | Daled with a dot Kometz, Ches Kometz, Tzadik sofis | made-up |
-| ץ | Tzadik at the end | Tzadik sofis | letter name |
-| ץ · ן | Tzadik at the end | answer: Tzadik sofis (Which one is Tzadik at the end?) | point to |
-| וָ · טָחָץ · דָּחָץ | vaw taw-chawtz daw-chawtz | Vov Kometz / Tes Kometz, Ches Kometz, Tzadik sofis / Daled with a dot Kometz, Ches Kometz, Tzadik sofis | row |
-| דָּחָץ · אָ · חָ | daw-chawtz aw chaw | Daled with a dot Kometz, Ches Kometz, Tzadik sofis / Alef Kometz / Ches Kometz | row |
-| נָצָץ · לָ · טָחָץ | naw-tzawtz law taw-chawtz | Nun Kometz, Tzadik Kometz, Tzadik sofis / Lamed Kometz / Tes Kometz, Ches Kometz, Tzadik sofis | row |
-| בָּ · דָּטָץ · עָיָץ | baw daw-tawtz aw-yawtz | Beis Kometz / Daled with a dot Kometz, Tes Kometz, Tzadik sofis / Ayin Kometz, Yud Kometz, Tzadik sofis | row |
-| חָ · דָּטָץ · דָּחָץ | chaw daw-tawtz daw-chawtz | Ches Kometz / Daled with a dot Kometz, Tes Kometz, Tzadik sofis / Daled with a dot Kometz, Ches Kometz, Tzadik sofis | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| דָּטָץ | daw-tawtz | Daled with a dot Kometz, Tes Kometz, Tzadik sofis | made-up |
-| נָצָץ | naw-tzawtz | Nun Kometz, Tzadik Kometz, Tzadik sofis | made-up |
-| עָיָץ | aw-yawtz | Ayin Kometz, Yud Kometz, Tzadik sofis | made-up |
-| ן · ץ | Tzadik at the end | answer: Tzadik sofis (Which one is Tzadik at the end?) | point to |
-| גָּסָץ | gaw-sawtz | Gimmel with a dot Kometz, Samech Kometz, Tzadik sofis | made-up |
-| כָּפָץ | kaw-fawtz | Kaf Kometz, Fei Kometz, Tzadik sofis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גָּלָץ | gaw-lawtz | Gimmel with a dot Kometz, Lamed Kometz, Tzadik sofis | made-up |
-| לָנָץ | law-nawtz | Lamed Kometz, Nun Kometz, Tzadik sofis | made-up |
-| בָּץ | bawtz | Beis Kometz, Tzadik sofis | made-up |
-| טָצָץ | taw-tzawtz | Tes Kometz, Tzadik Kometz, Tzadik sofis | made-up |
-| סָגָץ | saw-gawtz | Samech Kometz, Gimmel Kometz, Tzadik sofis | made-up |
-| עָסָץ | aw-sawtz | Ayin Kometz, Samech Kometz, Tzadik sofis | made-up |
-
-## 29. Meet Kuf (`n:ק`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| קָ | kaw | Kuf Kometz | beat |
-| קָם | kawm (got up) | Kuf Kometz, Mem sofis | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| קָ | kaw | Kuf Kometz | beat |
-| קָם | kawm (got up) | Kuf Kometz, Mem sofis | real word |
-| קָפָט | kaw-fawt | Kuf Kometz, Fei Kometz, Tes | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אָבָק | aw-vawk (dust) | Alef Kometz, Veis Kometz, Kuf | real word |
-| בָּצָק | baw-tzawk (dough) | Beis Kometz, Tzadik Kometz, Kuf | real word |
-| זָקָן | zaw-kawn (a beard) | Zayin Kometz, Kuf Kometz, Nun sofis | real word |
-| עָדָק | aw-dawk | Ayin Kometz, Daled Kometz, Kuf | made-up |
-| קָדָן | kaw-dawn | Kuf Kometz, Daled Kometz, Nun sofis | made-up |
-| ק | Kuf | Kuf | letter name |
-| ק · ה | Kuf | answer: Kuf (Which one is Kuf?) | point to |
-| זָ · קָ · פָּ | zaw kaw paw | Zayin Kometz / Kuf Kometz / Pei Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| חָזָק | chaw-zawk (strong) | Ches Kometz, Zayin Kometz, Kuf | real word |
-| קָהָל | kaw-hawl (a crowd) | Kuf Kometz, Hei Kometz, Lamed | real word |
-| קָטָן | kaw-tawn (small) | Kuf Kometz, Tes Kometz, Nun sofis | real word |
-| לָבָק | law-vawk | Lamed Kometz, Veis Kometz, Kuf | made-up |
-| ה · ק | Kuf | answer: Kuf (Which one is Kuf?) | point to |
-| קָב | kawv | Kuf Kometz, Veis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| טָהָק | taw-hawk | Tes Kometz, Hei Kometz, Kuf | made-up |
-| קָמָן | kaw-mawn | Kuf Kometz, Mem Kometz, Nun sofis | made-up |
-| זָקָל | zaw-kawl | Zayin Kometz, Kuf Kometz, Lamed | made-up |
-| וָקָד | vaw-kawd | Vov Kometz, Kuf Kometz, Daled | made-up |
-| צָיָק | tzaw-yawk | Tzadik Kometz, Yud Kometz, Kuf | made-up |
-| זָקָט | zaw-kawt | Zayin Kometz, Kuf Kometz, Tes | made-up |
-
-## 30. Meet Reish (`n:ר`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| רָ | raw | Reish Kometz | beat |
-| מָר | mawr (bitter) | Mem Kometz, Reish | real word |
-| הָדָר | haw-dawr (beauty) | Hei Kometz, Daled Kometz, Reish | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| רָ | raw | Reish Kometz | beat |
-| דָּר | dawr (lives) | Daled with a dot Kometz, Reish | real word |
-| רָיָל | raw-yawl | Reish Kometz, Yud Kometz, Lamed | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| הָר | hawr (a mountain) | Hei Kometz, Reish | real word |
-| מָר | mawr (bitter) | Mem Kometz, Reish | real word |
-| רָם | rawm (high) | Reish Kometz, Mem sofis | real word |
-| מָלָר | maw-lawr | Mem Kometz, Lamed Kometz, Reish | made-up |
-| אָר | awr | Alef Kometz, Reish | made-up |
-| ר | Reish | Reish | letter name |
-| ר · ד | Reish | answer: Reish (Which one is Reish?) | point to |
-| רָ · מָ · זָ | raw maw zaw | Reish Kometz / Mem Kometz / Zayin Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| רָן | rawn (sings with joy) | Reish Kometz, Nun sofis | real word |
-| בָּקָר | baw-kawr (cattle) | Beis Kometz, Kuf Kometz, Reish | real word |
-| בָּרָד | baw-rawd (hail) | Beis Kometz, Reish Kometz, Daled | real word |
-| אָרָן | aw-rawn | Alef Kometz, Reish Kometz, Nun sofis | made-up |
-| ד · ר | Reish | answer: Reish (Which one is Reish?) | point to |
-| דָּבָר | daw-vawr (a thing) | Daled with a dot Kometz, Veis Kometz, Reish | real word |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| הָדָר | haw-dawr (beauty) | Hei Kometz, Daled Kometz, Reish | real word |
-| נָהָר | naw-hawr (a river) | Nun Kometz, Hei Kometz, Reish | real word |
-| רָחָז | raw-chawz | Reish Kometz, Ches Kometz, Zayin | made-up |
-| חָרָז | chaw-rawz | Ches Kometz, Reish Kometz, Zayin | made-up |
-| רָחָב | raw-chawv (wide) | Reish Kometz, Ches Kometz, Veis | real word |
-| רָעָב | raw-awv (hungry) | Reish Kometz, Ayin Kometz, Veis | real word |
-
-## 31. Meet Shin (`n:שׁ`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| שָׁ | shaw | Shin Kometz | beat |
-| מָשָׁל | maw-shawl (a mashal) | Mem Kometz, Shin Kometz, Lamed | real word |
-| שָׁפָן | shaw-fawn (a rock badger (in the Torah)) | Shin Kometz, Fei Kometz, Nun sofis | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| שָׁ | shaw | Shin Kometz | beat |
-| שָׁם | shawm (there) | Shin Kometz, Mem sofis | real word |
-| טָשָׁם | taw-shawm | Tes Kometz, Shin Kometz, Mem sofis | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| שָׁר | shawr (he sings) | Shin Kometz, Reish | real word |
-| חָדָשׁ | chaw-dawsh (new) | Ches Kometz, Daled Kometz, Shin | real word |
-| יָשָׁר | yaw-shawr (straight) | Yud Kometz, Shin Kometz, Reish | real word |
-| שָׁלָן | shaw-lawn | Shin Kometz, Lamed Kometz, Nun sofis | made-up |
-| כָּשָׁק | kaw-shawk | Kaf Kometz, Shin Kometz, Kuf | made-up |
-| שׁ | Shin | Shin | letter name |
-| שׁ · שׂ | Shin | answer: Shin (Which one is Shin?) | point to |
-| שָׁ · קָ · צָ | shaw kaw tzaw | Shin Kometz / Kuf Kometz / Tzadik Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מָשָׁל | maw-shawl (a mashal) | Mem Kometz, Shin Kometz, Lamed | real word |
-| נָחָשׁ | naw-chawsh (a snake) | Nun Kometz, Ches Kometz, Shin | real word |
-| עָשָׁן | aw-shawn (smoke) | Ayin Kometz, Shin Kometz, Nun sofis | real word |
-| פָּבָשׁ | paw-vawsh | Pei Kometz, Veis Kometz, Shin | made-up |
-| שׂ · שׁ | Shin | answer: Shin (Which one is Shin?) | point to |
-| שָׁגָז | shaw-gawz | Shin Kometz, Gimmel Kometz, Zayin | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| רָשָׁם | raw-shawm | Reish Kometz, Shin Kometz, Mem sofis | made-up |
-| פָּקָשׁ | paw-kawsh | Pei Kometz, Kuf Kometz, Shin | made-up |
-| וָנָשׁ | vaw-nawsh | Vov Kometz, Nun Kometz, Shin | made-up |
-| שָׁיָק | shaw-yawk | Shin Kometz, Yud Kometz, Kuf | made-up |
-| אָהָשׁ | aw-hawsh | Alef Kometz, Hei Kometz, Shin | made-up |
-| סָשׁ | sawsh | Samech Kometz, Shin | made-up |
-
-## 32. Meet Sin (`n:שׂ`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| שָׂ | saw | Sin Kometz | beat |
-| בָּשָׂר | baw-sawr (meat) | Beis Kometz, Sin Kometz, Reish | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| שָׂ | saw | Sin Kometz | beat |
-| בָּשָׂר | baw-sawr (meat) | Beis Kometz, Sin Kometz, Reish | real word |
-| רָשָׂח | raw-sawch | Reish Kometz, Sin Kometz, Ches | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| שָׂגָף | saw-gawf | Sin Kometz, Gimmel Kometz, Fei sofis | made-up |
-| לָשָׂג | law-sawg | Lamed Kometz, Sin Kometz, Gimmel | made-up |
-| שׂ | Sin | Sin | letter name |
-| שׂ · שׁ | Sin | answer: Sin (Which one is Sin?) | point to |
-| נָ · שָׂ · עָ | naw saw aw | Nun Kometz / Sin Kometz / Ayin Kometz | row |
-| דָּ · כָּ · שָׂ | daw kaw saw | Daled with a dot Kometz / Kaf Kometz / Sin Kometz | row |
-| שָׁ · שָׂ · לָ | shaw saw law | Shin Kometz / Sin Kometz / Lamed Kometz | row |
-| קָ · שָׂ · זָ | kaw saw zaw | Kuf Kometz / Sin Kometz / Zayin Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| עָשָׂס | aw-saws | Ayin Kometz, Sin Kometz, Samech | made-up |
-| שָׂהָח | saw-hawch | Sin Kometz, Hei Kometz, Ches | made-up |
-| קָשָׂף | kaw-sawf | Kuf Kometz, Sin Kometz, Fei sofis | made-up |
-| שׁ · שׂ | Sin | answer: Sin (Which one is Sin?) | point to |
-| הָבָשׂ | haw-vaws | Hei Kometz, Veis Kometz, Sin | made-up |
-| מָשָׂג | maw-sawg | Mem Kometz, Sin Kometz, Gimmel | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| נָשָׂל | naw-sawl | Nun Kometz, Sin Kometz, Lamed | made-up |
-| שָׂהָץ | saw-hawtz | Sin Kometz, Hei Kometz, Tzadik sofis | made-up |
-| רָשָׂ | raw-saw | Reish Kometz, Sin Kometz | made-up |
-| וָשָׂן | vaw-sawn | Vov Kometz, Sin Kometz, Nun sofis | made-up |
-| כָּשָׂם | kaw-sawm | Kaf Kometz, Sin Kometz, Mem sofis | made-up |
-| הָשָׂט | haw-sawt | Hei Kometz, Sin Kometz, Tes | made-up |
-
-## 33. Meet Tuf (`n:תּ`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| תָּ | taw | Tov Kometz | beat |
-| תָּם | tawm (whole and simple) | Tov Kometz, Mem sofis | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| תָּ | taw | Tov Kometz | beat |
-| תָּם | tawm (whole and simple) | Tov Kometz, Mem sofis | real word |
-| תָּהָל | taw-hawl | Tov Kometz, Hei Kometz, Lamed | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| תָּגָשׂ | taw-gaws | Tov Kometz, Gimmel Kometz, Sin | made-up |
-| תָּזָג | taw-zawg | Tov Kometz, Zayin Kometz, Gimmel | made-up |
-| תּ | Tuf | Tov | letter name |
-| תּ · ת | Tuf | answer: Tov (Which one is Tuf?) | point to |
-| חָ · תָּ · הָ | chaw taw haw | Ches Kometz / Tov Kometz / Hei Kometz | row |
-| תָּ · חָ · בָּ | taw chaw baw | Tov Kometz / Ches Kometz / Beis Kometz | row |
-| כָּ · יָ · תָּ | kaw yaw taw | Kaf Kometz / Yud Kometz / Tov Kometz | row |
-| פָּ · רָ · תָּ | paw raw taw | Pei Kometz / Reish Kometz / Tov Kometz | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| תָּחָג | taw-chawg | Tov Kometz, Ches Kometz, Gimmel | made-up |
-| תָּגָח | taw-gawch | Tov Kometz, Gimmel Kometz, Ches | made-up |
-| תָּלָח | taw-lawch | Tov Kometz, Lamed Kometz, Ches | made-up |
-| ת · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
-| תָּפָשׂ | taw-faws | Tov Kometz, Fei Kometz, Sin | made-up |
-| תָּוָץ | taw-vawtz | Tov Kometz, Vov Kometz, Tzadik sofis | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| תָּשָׁט | taw-shawt | Tov Kometz, Shin Kometz, Tes | made-up |
-| תָּוָז | taw-vawz | Tov Kometz, Vov Kometz, Zayin | made-up |
-| תָּקָשׁ | taw-kawsh | Tov Kometz, Kuf Kometz, Shin | made-up |
-| תָּקָ | taw-kaw | Tov Kometz, Kuf Kometz | made-up |
-| תָּדָק | taw-dawk | Tov Kometz, Daled Kometz, Kuf | made-up |
-| תָּד | tawd | Tov Kometz, Daled | made-up |
-
-## 34. Meet Suf (`n:ת`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| חָתָן | chaw-sawn (a chosson) | Ches Kometz, Sov Kometz, Nun sofis | real word |
-| חָתָ | chaw-saw | Ches Kometz, Sov Kometz | made-up |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| חָתָן | chaw-sawn (a chosson) | Ches Kometz, Sov Kometz, Nun sofis | real word |
-| לָשָׁת | law-shaws | Lamed Kometz, Shin Kometz, Sov | made-up |
-| זָכָת | zaw-chaws | Zayin Kometz, Chaf Kometz, Sov | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| קָיָת | kaw-yaws | Kuf Kometz, Yud Kometz, Sov | made-up |
-| ת | Suf | Sov | letter name |
-| ת · תּ | Suf | answer: Sov (Which one is Suf?) | point to |
-| וָ · קָיָת · לָשָׁת | vaw kaw-yaws law-shaws | Vov Kometz / Kuf Kometz, Yud Kometz, Sov / Lamed Kometz, Shin Kometz, Sov | row |
-| זָכָת · עָ · בָּ | zaw-chaws aw baw | Zayin Kometz, Chaf Kometz, Sov / Ayin Kometz / Beis Kometz | row |
-| עָ · לָתָם · יָ | aw law-sawm yaw | Ayin Kometz / Lamed Kometz, Sov Kometz, Mem sofis / Yud Kometz | row |
-| לָתָם · לָ · דָּ | law-sawm law daw | Lamed Kometz, Sov Kometz, Mem sofis / Lamed Kometz / Daled with a dot Kometz | row |
-| טָ · קָוָת · קָיָת | taw kaw-vaws kaw-yaws | Tes Kometz / Kuf Kometz, Vov Kometz, Sov / Kuf Kometz, Yud Kometz, Sov | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| קָוָת | kaw-vaws | Kuf Kometz, Vov Kometz, Sov | made-up |
-| דָּמָת | daw-maws | Daled with a dot Kometz, Mem Kometz, Sov | made-up |
-| לָתָם | law-sawm | Lamed Kometz, Sov Kometz, Mem sofis | made-up |
-| תּ · ת | Suf | answer: Sov (Which one is Suf?) | point to |
-| כָּמָת | kaw-maws | Kaf Kometz, Mem Kometz, Sov | made-up |
-| בָּתָר | baw-sawr | Beis Kometz, Sov Kometz, Reish | made-up |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| זָצָת | zaw-tzaws | Zayin Kometz, Tzadik Kometz, Sov | made-up |
-| פָּכָת | paw-chaws | Pei Kometz, Chaf Kometz, Sov | made-up |
-| סָפָת | saw-faws | Samech Kometz, Fei Kometz, Sov | made-up |
-| רָתָץ | raw-sawtz | Reish Kometz, Sov Kometz, Tzadik sofis | made-up |
-| וָיָת | vaw-yaws | Vov Kometz, Yud Kometz, Sov | made-up |
-| גָּשָׁת | gaw-shaws | Gimmel with a dot Kometz, Shin Kometz, Sov | made-up |
-
-## 35. The Golden Gate (`check:letters3`)
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| שָׁר | shawr (he sings) | Shin Kometz, Reish | real word |
-| חָזָק | chaw-zawk (strong) | Ches Kometz, Zayin Kometz, Kuf | real word |
-| הָדָר | haw-dawr (beauty) | Hei Kometz, Daled Kometz, Reish | real word |
-| שָׁפָן | shaw-fawn (a rock badger (in the Torah)) | Shin Kometz, Fei Kometz, Nun sofis | real word |
-| שָׁם | shawm (there) | Shin Kometz, Mem sofis | real word |
-| רָם | rawm (high) | Reish Kometz, Mem sofis | real word |
-| יָשָׁר | yaw-shawr (straight) | Yud Kometz, Shin Kometz, Reish | real word |
-| בָּקָר | baw-kawr (cattle) | Beis Kometz, Kuf Kometz, Reish | real word |
-| מָשָׁל | maw-shawl (a mashal) | Mem Kometz, Shin Kometz, Lamed | real word |
-| נָהָר | naw-hawr (a river) | Nun Kometz, Hei Kometz, Reish | real word |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בָּרָד | baw-rawd (hail) | Beis Kometz, Reish Kometz, Daled | real word |
-| עָנָן | aw-nawn (a cloud) | Ayin Kometz, Nun Kometz, Nun sofis | real word |
-| בָּצָק | baw-tzawk (dough) | Beis Kometz, Tzadik Kometz, Kuf | real word |
-| קָם | kawm (got up) | Kuf Kometz, Mem sofis | real word |
-| רָן | rawn (sings with joy) | Reish Kometz, Nun sofis | real word |
-| חָדָשׁ | chaw-dawsh (new) | Ches Kometz, Daled Kometz, Shin | real word |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| עָף | awf (it flies) | Ayin Kometz, Fei sofis | real word |
-| דָּר | dawr (lives) | Daled with a dot Kometz, Reish | real word |
-| רָעָב | raw-awv (hungry) | Reish Kometz, Ayin Kometz, Veis | real word |
-| נָחָשׁ | naw-chawsh (a snake) | Nun Kometz, Ches Kometz, Shin | real word |
-| כָּנָף | kaw-nawf (a wing) | Kaf Kometz, Nun Kometz, Fei sofis | real word |
-| הָר | hawr (a mountain) | Hei Kometz, Reish | real word |
-
-## 36. Meet Pasach (`n:pasach`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| מַ | mah | Mem Pasach | beat |
-| שַׁ | shah | Shin Pasach | beat |
-| טַל | tal (dew) | Tes Pasach, Lamed | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אַ | ah | Alef Pasach | beat |
-| בַּ | bah | Beis Pasach | beat |
-| אַל | al (do not) | Alef Pasach, Lamed | real word |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אַף | af (a nose) | Alef Pasach, Fei sofis | real word |
-| בַּר | bar (a son (bar mitzvah)) | Beis Pasach, Reish | real word |
-| גַּם | gam (also) | Gimmel with a dot Pasach, Mem sofis | real word |
-| שַׂמָח | sa-mawch | Sin Pasach, Mem Kometz, Ches | made-up |
-| גַּשָׁס | ga-shaws | Gimmel with a dot Pasach, Shin Kometz, Samech | made-up |
-| זָכַת | zaw-chas | Zayin Kometz, Chaf Pasach, Sov | made-up |
-| בַּ · בָּ | bah | answer: Beis Pasach (Which one says "bah"?) | point to |
-| בָּ · עַ · פַּ | baw ah pah | Beis Kometz / Ayin Pasach / Pei Pasach | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| גַּן | gan (a garden) | Gimmel with a dot Pasach, Nun sofis | real word |
-| דַּל | dal (poor) | Daled with a dot Pasach, Lamed | real word |
-| דַּף | daf (a page) | Daled with a dot Pasach, Fei sofis | real word |
-| צַוָט | tza-vawt | Tzadik Pasach, Vov Kometz, Tes | made-up |
-| מָ · מַ | mah | answer: Mem Pasach (Which one says "mah"?) | point to |
-| חַג | chag (a Yom Tov) | Ches Pasach, Gimmel | real word |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| חַם | cham (hot) | Ches Pasach, Mem sofis | real word |
-| טַל | tal (dew) | Tes Pasach, Lamed | real word |
-| פָּסַב | paw-sav | Pei Kometz, Samech Pasach, Veis | made-up |
-| שַׁתַם | sha-sam | Shin Pasach, Sov Pasach, Mem sofis | made-up |
-| כַּף | kaf (a spoon) | Kaf Pasach, Fei sofis | real word |
-| סַל | sal (a basket) | Samech Pasach, Lamed | real word |
-
-## 37. Quiet letters at the end (`n:quiet`)
+## 29. Quiet letters at the end (`n:quiet`)
 
 **I do (the guide shows)**
 
@@ -1876,7 +1599,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שָׁנָה | shaw-naw (a year) | Shin Kometz, Nun Kometz, Hei | real word |
 | שָׂפָה | saw-faw (a language) | Sin Kometz, Fei Kometz, Hei | real word |
 
-## 38. Meet Chirik (`n:chirik`)
+## 30. Meet Chirik (`n:chirik`)
 
 **I do (the guide shows)**
 
@@ -1929,7 +1652,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | סָהִן | saw-hin | Samech Kometz, Hei Chirik, Nun sofis | made-up |
 | וָמִן | vaw-min | Vov Kometz, Mem Chirik, Nun sofis | made-up |
 
-## 39. The helper Yud (`n:yud`)
+## 31. The helper Yud (`n:yud`)
 
 **I do (the guide shows)**
 
@@ -1982,7 +1705,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שִׁירָה | shee-raw (singing) | Shin Chirik, Yud, Reish Kometz, Hei | real word |
 | לִיץ | leetz | Lamed Chirik, Yud, Tzadik sofis | made-up |
 
-## 40. The Tower door (`check:tower`)
+## 32. The Tower door (`check:tower`)
 
 **You do**
 
@@ -2021,7 +1744,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | סַל | sal (a basket) | Samech Pasach, Lamed | real word |
 | גִּיל | geel (joy) | Gimmel with a dot Chirik, Yud, Lamed | real word |
 
-## 41. Meet Segol (`n:segol`)
+## 33. Meet Segol (`n:segol`)
 
 **I do (the guide shows)**
 
@@ -2074,7 +1797,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | פֶּסַח | pe-sach (Pesach) | Pei Segol, Samech Pasach, Ches | real word |
 | רֶגֶל | re-gel (a foot) | Reish Segol, Gimmel Segol, Lamed | real word |
 
-## 42. Meet Tzeirei (`n:tzeirei`)
+## 34. Meet Tzeirei (`n:tzeirei`)
 
 **I do (the guide shows)**
 
@@ -2127,7 +1850,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | קֵלַם | kay-lam | Kuf Tzeirei, Lamed Pasach, Mem sofis | made-up |
 | טֵלֵף | tay-layf | Tes Tzeirei, Lamed Tzeirei, Fei sofis | made-up |
 
-## 43. The Tower Garden gate (`check:tower2`)
+## 35. The Tower Garden gate (`check:tower2`)
 
 **You do**
 
@@ -2166,7 +1889,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | לַכֵת | la-chays | Lamed Pasach, Chaf Tzeirei, Sov | made-up |
 | צֶסִף | tze-sif | Tzadik Segol, Samech Chirik, Fei sofis | made-up |
 
-## 44. Meet Cholam (`n:cholam`)
+## 36. Meet Cholam (`n:cholam`)
 
 **I do (the guide shows)**
 
@@ -2219,7 +1942,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | קֹדֶשׁ | ko-desh (holy) | Kuf Cholam, Daled Segol, Shin | real word |
 | נֶשֹׁג | ne-shog | Nun Segol, Shin Cholam, Gimmel | made-up |
 
-## 45. Vov with a dot on top (`n:cholamvav`)
+## 37. Vov with a dot on top (`n:cholamvav`)
 
 **I do (the guide shows)**
 
@@ -2272,7 +1995,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שָׁלוֹם | shaw-lom (peace, hello) | Shin Kometz, Lamed, Cholam (Vov with a dot on top), Mem sofis | real word |
 | תּוֹרָה | to-raw (Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei | real word |
 
-## 46. Meet Kubutz (`n:kubutz`)
+## 38. Meet Kubutz (`n:kubutz`)
 
 **I do (the guide shows)**
 
@@ -2324,7 +2047,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | בָּתֻן | baw-soon | Beis Kometz, Sov Kubutz, Nun sofis | made-up |
 | הִשֻׂז | hee-sooz | Hei Chirik, Sin Kubutz, Zayin | made-up |
 
-## 47. Meet Shuruk (`n:shuruk`)
+## 39. Meet Shuruk (`n:shuruk`)
 
 **I do (the guide shows)**
 
@@ -2377,7 +2100,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מֶבוּ | me-voo | Mem Segol, Veis, Shuruk (Vov with a dot inside) | made-up |
 | דִּתוּ | dee-soo | Daled with a dot Chirik, Sov, Shuruk (Vov with a dot inside) | made-up |
 
-## 48. The Tower top (`check:tower3`)
+## 40. The Tower top (`check:tower3`)
 
 **You do**
 
@@ -2416,7 +2139,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | רוּת | Roos (Rus) | Reish, Shuruk (Vov with a dot inside), Sov | real word |
 | אֹזֶן | o-zen (an ear) | Alef Cholam, Zayin Segol, Nun sofis | real word |
 
-## 49. Meet Sheva (`n:sheva`)
+## 41. Meet Sheva (`n:sheva`)
 
 **I do (the guide shows)**
 
@@ -2469,7 +2192,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | פְּמֹד | p'mod | Pei Sheva, Mem Cholam, Daled | made-up |
 | דְּטָת | d'taws | Daled with a dot Sheva, Tes Kometz, Sov | made-up |
 
-## 50. The quiet Sheva (`n:sheva2`)
+## 42. The quiet Sheva (`n:sheva2`)
 
 **I do (the guide shows)**
 
@@ -2522,7 +2245,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שִׂמְחָה | sim-chaw (joy) | Sin Chirik, Mem Sheva, Ches Kometz, Hei | real word |
 | תַּלְמִיד | tal-meed (a talmid) | Tov Pasach, Lamed Sheva, Mem Chirik, Yud, Daled | real word |
 
-## 51. Chaf at the end with a Sheva (`n:kaf-sheva`)
+## 43. Chaf at the end with a Sheva (`n:kaf-sheva`)
 
 **I do (the guide shows)**
 
@@ -2575,7 +2298,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | צָקֵךְ | tzaw-kaych | Tzadik Kometz, Kuf Tzeirei, Chaf sofis Sheva | made-up |
 | אָהִךְ | aw-hich | Alef Kometz, Hei Chirik, Chaf sofis Sheva | made-up |
 
-## 52. Across the bridge (`check:bridge`)
+## 44. Across the bridge (`check:bridge`)
 
 **You do**
 
@@ -2614,7 +2337,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שִׂמְחָה | sim-chaw (joy) | Sin Chirik, Mem Sheva, Ches Kometz, Hei | real word |
 | מִצְוָה | mitz-vaw (a mitzvah) | Mem Chirik, Tzadik Sheva, Vov Kometz, Hei | real word |
 
-## 53. Chataf (`n:chataf`)
+## 45. Chataf (`n:chataf`)
 
 **I do (the guide shows)**
 
@@ -2667,7 +2390,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | עֲשֵׁ | a-shay | Ayin Chataf Pasach, Shin Tzeirei | made-up |
 | חֲטֵ | cha-tay | Ches Chataf Pasach, Tes Tzeirei | made-up |
 
-## 54. Pasach at the end (`n:endpasach`)
+## 46. Pasach at the end (`n:endpasach`)
 
 **I do (the guide shows)**
 
@@ -2719,7 +2442,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | לֵחַ | lay-ach | Lamed Tzeirei, Ches Pasach | made-up |
 | נוּחַ | noo-ach | Nun, Shuruk (Vov with a dot inside), Ches Pasach | made-up |
 
-## 55. The dot that works twice (`n:dagesh`)
+## 47. The dot that works twice (`n:dagesh`)
 
 **I do (the guide shows)**
 
@@ -2770,7 +2493,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | צַדִּיק | tzad-deek (a tzaddik) | Tzadik Pasach, Daled with a dot Chirik, Yud, Kuf | real word |
 | שַׁבָּת | shab-baws (Shabbos) | Shin Pasach, Beis Kometz, Sov | real word |
 
-## 56. Kometz Katan (`n:katan`)
+## 48. Kometz Katan (`n:katan`)
 
 **I do (the guide shows)**
 
@@ -2822,7 +2545,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | אָזְנַיִם · גְּדוֹלוֹת | oz-na-yim g'do-los | Alef Kometz, Zayin Sheva, Nun Pasach, Yud Chirik, Mem sofis / Gimmel with a dot Sheva, Daled, Cholam (Vov with a dot on top), Lamed, Cholam (Vov with a dot on top), Sov | row |
 | חָדְשִׁי · וְשָׁנָה | chod-shee v'shaw-naw | Ches Kometz, Daled Sheva, Shin Chirik, Yud / Vov Sheva, Shin Kometz, Nun Kometz, Hei | row |
 
-## 57. The Hall of Secrets (`check:secrets`)
+## 49. The Hall of Secrets (`check:secrets`)
 
 **You do**
 
@@ -2861,7 +2584,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | עֲבוֹדָה | a-vo-daw (work) | Ayin Chataf Pasach, Veis, Cholam (Vov with a dot on top), Daled Kometz, Hei | real word |
 | חָכְמָה | choch-maw (wisdom) | Ches Kometz, Chaf Sheva, Mem Kometz, Hei | real word |
 
-## 58. Modeh Ani (`ph:0`)
+## 50. Modeh Ani (`ph:0`)
 
 **We do**
 
@@ -2905,7 +2628,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | בִּי | bee | Beis Chirik, Yud | siddur |
 | נִשְׁמָתִי | nish-maw-see | Nun Chirik, Shin Sheva, Mem Kometz, Sov Chirik, Yud | siddur |
 
-## 59. Modeh Ani, part 2 (`ph:1`)
+## 51. Modeh Ani, part 2 (`ph:1`)
 
 **We do**
 
@@ -2949,7 +2672,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | רַבָּה | rab-baw | Reish Pasach, Beis Kometz, Hei | siddur |
 | אֱמוּנָתֶךָ | e-moo-naw-se-chaw | Alef Chataf Segol, Mem, Shuruk (Vov with a dot inside), Nun Kometz, Sov Segol, Chaf sofis Kometz | siddur |
 
-## 60. Mah Tovu (`ph:2`)
+## 52. Mah Tovu (`ph:2`)
 
 **We do**
 
@@ -2994,7 +2717,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מִשְׁכְּנֹתֶיךָ | mish-k'no-se-chaw | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz | siddur |
 | יִשְׂרָאֵל | yis-raw-ayl | Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur |
 
-## 61. Torah Tziva (`ph:3`)
+## 53. Torah Tziva (`ph:3`)
 
 **We do**
 
@@ -3039,7 +2762,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | קְהִלַּת | k'hil-las | Kuf Sheva, Hei Chirik, Lamed with a dot Pasach, Sov | siddur |
 | יַעֲקֹב | ya-a-kov | Yud Pasach, Ayin Chataf Pasach, Kuf Cholam, Veis | siddur |
 
-## 62. The Siddur Palace (`check:siddur`)
+## 54. The Siddur Palace (`check:siddur`)
 
 **You do**
 
@@ -3072,7 +2795,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מִשְׁכְּנֹתֶיךָ · יִשְׂרָאֵל | mish-k'no-se-chaw yis-raw-ayl (your homes, Yisrael) | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz / Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur line |
 | תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov with a dot Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
 
-## 63. Bereishis (`ch:0`)
+## 55. Bereishis (`ch:0`)
 
 **We do**
 
@@ -3123,7 +2846,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | וְרוּחַ · אֱלֹקִים | v'roo-ach e-lo-keem | Vov Sheva, Reish, Shuruk (Vov with a dot inside), Ches Pasach / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis | siddur |
 | הָיְתָה · תֹהוּ | haw-y'saw so-hoo | Hei Kometz, Yud Sheva, Sov Kometz, Hei / Sov Cholam, Hei, Shuruk (Vov with a dot inside) | siddur |
 
-## 64. Day one: light (`ch:1`)
+## 56. Day one: light (`ch:1`)
 
 **We do**
 
@@ -3177,7 +2900,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | כִּי־טוֹב | kee-tov | Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis | siddur |
 | קָרָא · לָיְלָה | kaw-raw law-y'law | Kuf Kometz, Reish Kometz, Alef / Lamed Kometz, Yud Sheva, Lamed Kometz, Hei | siddur |
 
-## 65. Day two: the sky (`ch:2`)
+## 57. Day two: the sky (`ch:2`)
 
 **We do**
 
@@ -3230,7 +2953,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מֵעַל | may-al | Mem Tzeirei, Ayin Pasach, Lamed | siddur |
 | לָרָקִיעַ | law-raw-kee-a | Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach | siddur |
 
-## 66. Day three: dry land (`ch:3`)
+## 58. Day three: dry land (`ch:3`)
 
 **We do**
 
@@ -3279,7 +3002,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | יַמִּים | yam-meem | Yud Pasach, Mem with a dot Chirik, Yud, Mem sofis | siddur |
 | יוֹם · שְׁלִישִׁי | yom sh'lee-shee | Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Sheva, Lamed Chirik, Yud, Shin Chirik, Yud | siddur |
 
-## 67. The Chumash Hall (`check:chumash`)
+## 59. The Chumash Hall (`check:chumash`)
 
 **You do**
 
@@ -3584,84 +3307,6 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 
 | Skill | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|---|
-| B:אַ | אַב | av | Alef Pasach, Veis | made-up |
-| B:אַ | אַג | ag | Alef Pasach, Gimmel | made-up |
-| B:בַּ | בַּב | bav | Beis Pasach, Veis | made-up |
-| B:בַּ | בַּג | bag | Beis Pasach, Gimmel | made-up |
-| B:בַּ | בַּד | bad | Beis Pasach, Daled | made-up |
-| B:בַ | אָבַב | aw-vav | Alef Kometz, Veis Pasach, Veis | made-up |
-| B:בַ | אָבַג | aw-vag | Alef Kometz, Veis Pasach, Gimmel | made-up |
-| B:בַ | אָבַד | aw-vad | Alef Kometz, Veis Pasach, Daled | made-up |
-| B:בַ | אָבַז | aw-vaz | Alef Kometz, Veis Pasach, Zayin | made-up |
-| B:בַ | אָבַח | aw-vach | Alef Kometz, Veis Pasach, Ches | made-up |
-| B:דַ | דַּב | dav | Daled with a dot Pasach, Veis | made-up |
-| B:דַ | דַּג | dag | Daled with a dot Pasach, Gimmel | made-up |
-| B:הַ | הַב | hav | Hei Pasach, Veis | made-up |
-| B:הַ | הַד | had | Hei Pasach, Daled | made-up |
-| B:וַ | וַב | vav | Vov Pasach, Veis | made-up |
-| B:וַ | וַג | vag | Vov Pasach, Gimmel | made-up |
-| B:וַ | וַד | vad | Vov Pasach, Daled | made-up |
-| B:וַ | וַז | vaz | Vov Pasach, Zayin | made-up |
-| B:זַ | זַג | zag | Zayin Pasach, Gimmel | made-up |
-| B:זַ | זַד | zad | Zayin Pasach, Daled | made-up |
-| B:זַ | זַז | zaz | Zayin Pasach, Zayin | made-up |
-| B:זַ | זַח | zach | Zayin Pasach, Ches | made-up |
-| B:חַ | חַב | chav | Ches Pasach, Veis | made-up |
-| B:חַ | חַד | chad | Ches Pasach, Daled | made-up |
-| B:טַ | טַב | tav | Tes Pasach, Veis | made-up |
-| B:טַ | טַג | tag | Tes Pasach, Gimmel | made-up |
-| B:טַ | טַד | tad | Tes Pasach, Daled | made-up |
-| B:יַ | יַב | yav | Yud Pasach, Veis | made-up |
-| B:יַ | יַג | yag | Yud Pasach, Gimmel | made-up |
-| B:יַ | יַד | yad | Yud Pasach, Daled | made-up |
-| B:יַ | יַז | yaz | Yud Pasach, Zayin | made-up |
-| B:כַּ | כַּב | kav | Kaf Pasach, Veis | made-up |
-| B:כַּ | כַּג | kag | Kaf Pasach, Gimmel | made-up |
-| B:כַּ | כַּד | kad | Kaf Pasach, Daled | made-up |
-| B:כַ | אָכַב | aw-chav | Alef Kometz, Chaf Pasach, Veis | made-up |
-| B:כַ | אָכַג | aw-chag | Alef Kometz, Chaf Pasach, Gimmel | made-up |
-| B:כַ | אָכַד | aw-chad | Alef Kometz, Chaf Pasach, Daled | made-up |
-| B:כַ | אָכַז | aw-chaz | Alef Kometz, Chaf Pasach, Zayin | made-up |
-| B:לַ | לַב | lav | Lamed Pasach, Veis | made-up |
-| B:לַ | לַג | lag | Lamed Pasach, Gimmel | made-up |
-| B:לַ | לַד | lad | Lamed Pasach, Daled | made-up |
-| B:לַ | לַז | laz | Lamed Pasach, Zayin | made-up |
-| B:מַ | מַב | mav | Mem Pasach, Veis | made-up |
-| B:מַ | מַג | mag | Mem Pasach, Gimmel | made-up |
-| B:מַ | מַד | mad | Mem Pasach, Daled | made-up |
-| B:נַ | נַב | nav | Nun Pasach, Veis | made-up |
-| B:נַ | נַג | nag | Nun Pasach, Gimmel | made-up |
-| B:סַ | סַב | sav | Samech Pasach, Veis | made-up |
-| B:סַ | סַג | sag | Samech Pasach, Gimmel | made-up |
-| B:פַּ | פַּב | pav | Pei Pasach, Veis | made-up |
-| B:פַּ | פַּג | pag | Pei Pasach, Gimmel | made-up |
-| B:פַּ | פַּד | pad | Pei Pasach, Daled | made-up |
-| B:פַ | אָפַב | aw-fav | Alef Kometz, Fei Pasach, Veis | made-up |
-| B:פַ | אָפַד | aw-fad | Alef Kometz, Fei Pasach, Daled | made-up |
-| B:פַ | אָפַז | aw-faz | Alef Kometz, Fei Pasach, Zayin | made-up |
-| B:פַ | אָפַח | aw-fach | Alef Kometz, Fei Pasach, Ches | made-up |
-| B:פַ | אָפַל | aw-fal | Alef Kometz, Fei Pasach, Lamed | made-up |
-| B:צַ | צַב | tzav | Tzadik Pasach, Veis | made-up |
-| B:צַ | צַג | tzag | Tzadik Pasach, Gimmel | made-up |
-| B:קַ | קַב | kav | Kuf Pasach, Veis | made-up |
-| B:קַ | קַג | kag | Kuf Pasach, Gimmel | made-up |
-| B:רַ | רַב | rav | Reish Pasach, Veis | made-up |
-| B:רַ | רַג | rag | Reish Pasach, Gimmel | made-up |
-| B:רַ | רַד | rad | Reish Pasach, Daled | made-up |
-| B:רַ | רַז | raz | Reish Pasach, Zayin | made-up |
-| B:שַׁ | שַׁב | shav | Shin Pasach, Veis | made-up |
-| B:שַׁ | שַׁז | shaz | Shin Pasach, Zayin | made-up |
-| B:שַׂ | שַׂב | sav | Sin Pasach, Veis | made-up |
-| B:שַׂ | שַׂג | sag | Sin Pasach, Gimmel | made-up |
-| B:שַׂ | שַׂז | saz | Sin Pasach, Zayin | made-up |
-| B:תַּ | תַּב | tav | Tov Pasach, Veis | made-up |
-| B:תַּ | תַּג | tag | Tov Pasach, Gimmel | made-up |
-| B:תַּ | תַּד | tad | Tov Pasach, Daled | made-up |
-| B:תַּ | תַּז | taz | Tov Pasach, Zayin | made-up |
-| B:תַ | אָתַב | aw-sav | Alef Kometz, Sov Pasach, Veis | made-up |
-| B:תַ | אָתַג | aw-sag | Alef Kometz, Sov Pasach, Gimmel | made-up |
-| B:תַ | אָתַד | aw-sad | Alef Kometz, Sov Pasach, Daled | made-up |
-| B:תַ | אָתַז | aw-saz | Alef Kometz, Sov Pasach, Zayin | made-up |
 | B:אִ | אִב | iv | Alef Chirik, Veis | made-up |
 | B:אִ | אִג | ig | Alef Chirik, Gimmel | made-up |
 | B:בִּ | בִּב | biv | Beis Chirik, Veis | made-up |
@@ -4252,3 +3897,79 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:תוּ | אִתוּב | ee-soov | Alef Chirik, Sov, Shuruk (Vov with a dot inside), Veis | made-up |
 | B:תוּ | אִתוּג | ee-soog | Alef Chirik, Sov, Shuruk (Vov with a dot inside), Gimmel | made-up |
 | B:תוּ | אִתוּד | ee-sood | Alef Chirik, Sov, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:וַ | וַדָ | va-daw | Vov Pasach, Daled Kometz | made-up |
+| B:וַ | וַזָ | va-zaw | Vov Pasach, Zayin Kometz | made-up |
+| B:זַ | זַדָ | za-daw | Zayin Pasach, Daled Kometz | made-up |
+| B:זַ | זַזָ | za-zaw | Zayin Pasach, Zayin Kometz | made-up |
+| B:חַ | חַדָ | cha-daw | Ches Pasach, Daled Kometz | made-up |
+| B:חַ | חַזָ | cha-zaw | Ches Pasach, Zayin Kometz | made-up |
+| B:טַ | טַדָ | ta-daw | Tes Pasach, Daled Kometz | made-up |
+| B:טַ | טַזָ | ta-zaw | Tes Pasach, Zayin Kometz | made-up |
+| B:יָ | יָלָ | yaw-law | Yud Kometz, Lamed Kometz | made-up |
+| B:יָ | לָיָלָ | law-yaw-law | Lamed Kometz, Yud Kometz, Lamed Kometz | made-up |
+| B:יַ | יַלָ | ya-law | Yud Pasach, Lamed Kometz | made-up |
+| B:יַ | לָיַלָ | law-ya-law | Lamed Kometz, Yud Pasach, Lamed Kometz | made-up |
+| B:יַ | לָיַדָ | law-ya-daw | Lamed Kometz, Yud Pasach, Daled Kometz | made-up |
+| B:ךָ | לַךָ | la-chaw | Lamed Pasach, Chaf sofis Kometz | made-up |
+| B:לַ | לַלָ | la-law | Lamed Pasach, Lamed Kometz | made-up |
+| B:לַ | לָלַלָ | law-la-law | Lamed Kometz, Lamed Pasach, Lamed Kometz | made-up |
+| B:מָ | מָלָ | maw-law | Mem Kometz, Lamed Kometz | made-up |
+| B:מָ | לָמָלָ | law-maw-law | Lamed Kometz, Mem Kometz, Lamed Kometz | made-up |
+| B:מַ | מַלָ | ma-law | Mem Pasach, Lamed Kometz | made-up |
+| B:מַ | לָמַלָ | law-ma-law | Lamed Kometz, Mem Pasach, Lamed Kometz | made-up |
+| B:נָ | נָלָ | naw-law | Nun Kometz, Lamed Kometz | made-up |
+| B:נָ | לָנָלָ | law-naw-law | Lamed Kometz, Nun Kometz, Lamed Kometz | made-up |
+| B:נַ | נַלָ | na-law | Nun Pasach, Lamed Kometz | made-up |
+| B:נַ | לָנַלָ | law-na-law | Lamed Kometz, Nun Pasach, Lamed Kometz | made-up |
+| B:סָ | סָלָ | saw-law | Samech Kometz, Lamed Kometz | made-up |
+| B:סָ | לָסָלָ | law-saw-law | Lamed Kometz, Samech Kometz, Lamed Kometz | made-up |
+| B:סַ | סַלָ | sa-law | Samech Pasach, Lamed Kometz | made-up |
+| B:סַ | לָסַלָ | law-sa-law | Lamed Kometz, Samech Pasach, Lamed Kometz | made-up |
+| B:עָ | עָלָ | aw-law | Ayin Kometz, Lamed Kometz | made-up |
+| B:עָ | עָרָ | aw-raw | Ayin Kometz, Reish Kometz | made-up |
+| B:עַ | עַלָ | a-law | Ayin Pasach, Lamed Kometz | made-up |
+| B:עַ | עַרָ | a-raw | Ayin Pasach, Reish Kometz | made-up |
+| B:עַ | עַדָ | a-daw | Ayin Pasach, Daled Kometz | made-up |
+| B:צַ | צַלָ | tza-law | Tzadik Pasach, Lamed Kometz | made-up |
+| B:צַ | לָצַלָ | law-tza-law | Lamed Kometz, Tzadik Pasach, Lamed Kometz | made-up |
+| B:קָ | קָלָ | kaw-law | Kuf Kometz, Lamed Kometz | made-up |
+| B:קָ | לָקָלָ | law-kaw-law | Lamed Kometz, Kuf Kometz, Lamed Kometz | made-up |
+| B:קַ | קַלָ | ka-law | Kuf Pasach, Lamed Kometz | made-up |
+| B:קַ | לָקַלָ | law-ka-law | Lamed Kometz, Kuf Pasach, Lamed Kometz | made-up |
+| B:רָ | רָלָ | raw-law | Reish Kometz, Lamed Kometz | made-up |
+| B:רָ | לָרָלָ | law-raw-law | Lamed Kometz, Reish Kometz, Lamed Kometz | made-up |
+| B:רַ | רַלָ | ra-law | Reish Pasach, Lamed Kometz | made-up |
+| B:רַ | לָרַלָ | law-ra-law | Lamed Kometz, Reish Pasach, Lamed Kometz | made-up |
+| B:שָׁ | שָׁלָ | shaw-law | Shin Kometz, Lamed Kometz | made-up |
+| B:שָׁ | לָשָׁלָ | law-shaw-law | Lamed Kometz, Shin Kometz, Lamed Kometz | made-up |
+| B:שַׁ | שַׁלָ | sha-law | Shin Pasach, Lamed Kometz | made-up |
+| B:שַׁ | לָשַׁלָ | law-sha-law | Lamed Kometz, Shin Pasach, Lamed Kometz | made-up |
+| B:בַ | לָבַלָ | law-va-law | Lamed Kometz, Veis Pasach, Lamed Kometz | made-up |
+| B:בַ | לָבַרָ | law-va-raw | Lamed Kometz, Veis Pasach, Reish Kometz | made-up |
+| B:בַ | לָבַדָ | law-va-daw | Lamed Kometz, Veis Pasach, Daled Kometz | made-up |
+| B:כַ | לָכַלָ | law-cha-law | Lamed Kometz, Chaf Pasach, Lamed Kometz | made-up |
+| B:כַ | לָכַרָ | law-cha-raw | Lamed Kometz, Chaf Pasach, Reish Kometz | made-up |
+| B:כַ | לָכַדָ | law-cha-daw | Lamed Kometz, Chaf Pasach, Daled Kometz | made-up |
+| B:פַ | לָפַלָ | law-fa-law | Lamed Kometz, Fei Pasach, Lamed Kometz | made-up |
+| B:פַ | לָפַרָ | law-fa-raw | Lamed Kometz, Fei Pasach, Reish Kometz | made-up |
+| B:פַ | לָפַדָ | law-fa-daw | Lamed Kometz, Fei Pasach, Daled Kometz | made-up |
+| B:שַׂ | שַׂלָ | sa-law | Sin Pasach, Lamed Kometz | made-up |
+| B:שַׂ | לָשַׂלָ | law-sa-law | Lamed Kometz, Sin Pasach, Lamed Kometz | made-up |
+| B:שַׂ | לָשַׂרָ | law-sa-raw | Lamed Kometz, Sin Pasach, Reish Kometz | made-up |
+| B:תָ | לָתָלָ | law-saw-law | Lamed Kometz, Sov Kometz, Lamed Kometz | made-up |
+| B:תָ | לַתָ | la-saw | Lamed Pasach, Sov Kometz | made-up |
+| B:תַ | לָתַלָ | law-sa-law | Lamed Kometz, Sov Pasach, Lamed Kometz | made-up |
+| B:תַ | לָתַרָ | law-sa-raw | Lamed Kometz, Sov Pasach, Reish Kometz | made-up |
+| B:תַ | לָתַדָ | law-sa-daw | Lamed Kometz, Sov Pasach, Daled Kometz | made-up |
+| B:כָּ | כָּלָ | kaw-law | Kaf Kometz, Lamed Kometz | made-up |
+| B:כָּ | כָּדָ | kaw-daw | Kaf Kometz, Daled Kometz | made-up |
+| B:כַּ | כַּלָ | ka-law | Kaf Pasach, Lamed Kometz | made-up |
+| B:כַּ | כַּדָ | ka-daw | Kaf Pasach, Daled Kometz | made-up |
+| B:פָּ | פָּלָ | paw-law | Pei Kometz, Lamed Kometz | made-up |
+| B:פָּ | פָּרָ | paw-raw | Pei Kometz, Reish Kometz | made-up |
+| B:פַּ | פַּלָ | pa-law | Pei Pasach, Lamed Kometz | made-up |
+| B:פַּ | פַּרָ | pa-raw | Pei Pasach, Reish Kometz | made-up |
+| B:תָּ | תָּלָ | taw-law | Tov Kometz, Lamed Kometz | made-up |
+| B:תָּ | תָּרָ | taw-raw | Tov Kometz, Reish Kometz | made-up |
+| B:תַּ | תַּלָ | ta-law | Tov Pasach, Lamed Kometz | made-up |
+| B:תַּ | תַּרָ | ta-raw | Tov Pasach, Reish Kometz | made-up |

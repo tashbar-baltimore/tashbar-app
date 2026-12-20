@@ -51,7 +51,8 @@ for(let i=0;i<SEQ.length;i++){ const s=SEQ[i], L=I[s.id], K=knownAfter(i);
   for(const n of (s.ps||[])){ const P = C.PESUKIM.find(p=>p.n===n); if(!P){ fail(s.id,'',null,'no pasuk 1:'+n+' in course.js'); continue; }
     for(const k of ['youdo','check','check2']) if(!L[k].some(x=>x.kind==='line' && C.nfc(x.show)===C.nfc(P.show) && T.same(x.say,P.say))) fail(s.id,k,null,'never reads Bereishis 1:'+n+' whole (as course.js has it)'); }
   // every new thing of the lesson is read in his you-do and in each check
-  for(const t of (s.n||[])){ const uses = x => x.kind==='name'||x.kind==='pick' ? false : words(x.show).some(w=>t==='dagesh'?T.DOUBLE(w):t==='katan'?T.KAT.has(w):need(w).has(t));
+  const lettersOnly = ![...K].some(t=>C.NEK[t]);   // Part A (LADDER.md): the letters alone; naming one or pointing to it is how he shows it
+  for(const t of (s.n||[])){ const uses = x => x.kind==='name' ? lettersOnly && x.show.split(/\s+/).includes(t) : x.kind==='pick' ? lettersOnly && x.answer===t : words(x.show).some(w=>t==='dagesh'?T.DOUBLE(w):t==='katan'?T.KAT.has(w):need(w).has(t));
     for(const k of ['youdo','check','check2']) if(!L[k].some(uses)) fail(s.id,k,null,'never reads the new '+t); }
 }
 // THE BANK: extra items per skill, each readable at that skill's own lesson, printed, sounded, clean, and really holding the skill

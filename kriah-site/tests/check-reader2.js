@@ -122,6 +122,6 @@ for(const name of ['WORDS','PHRASES','MORE','PESUKIM']){ const v = CO[name]; con
     const kat = he.normalize('NFC').split(/\s+/).some(w => KAT.has(w));
     if(mine(he, kat) !== norm(say)){ fails++; console.log('FAIL course.js', name, he, '"' + say + '"', 'second reader:', mine(he, kat)); } }
   if(!read){ fails++; console.log('FAIL course.js', name, 'read nothing'); } }
-if(n < 1500){ fails++; console.log('FAIL only', n, 'items read (expected 1,500+)'); }
+if(n < 1200){ fails++; console.log('FAIL only', n, 'items read (expected 1,200+; Part A, the letters alone, has name and point-to cards, not reading)'); }
 console.log(fails ? 'FAIL' : 'ok  ', 'second reader: ' + n + ' items read, ' + picks + ' point-to cards; only what was taught in ' + CO.SEQ.length + ' lessons and the bank; the printed page');
 process.exit(fails ? 1 : 0);
