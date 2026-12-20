@@ -71,7 +71,7 @@
   /* GIVE: put n on the blanket (tap the pile; tap one to take it back), then Done */
   K.give = function (n, o) { o = o || {}; var src = o.src || K.APPLE, max = o.max || 10;
     var it = { kind: 'kwgive', q: ++Q, act: true, drawn: 1, n: n, say: o.say || 'Put ' + n + ' on the blanket.', short: o.short || 'put ' + n, why: o.why || 'Count as you put: 1 to ' + n + '. Stop at <b>' + n + '</b>.' };
-    it.draw = function (sc, head, finish, quiet) { var c = 0;
+    it.draw = function (sc, head, finish, quiet) { var c = o.start || 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="kwok">Done</button></div>');
       var sp = K.place(max > 5 ? 'frame' : 'row', max, K.ONE);
       var draw = function () { K.draw({ boxes: [K.ONE], pieces: pieces(sp.slice(0, c), src, { tap: true }), pile: { src: src, x: 90, y: 74, w: 13 } });
@@ -80,12 +80,12 @@
         $$('[data-kp]').forEach(function (b) { b.onclick = function () { c--; draw(); }; }); };
       $('#kwok').onclick = function () { if (!c) { PV.info('Put some on the blanket first.'); return; } finish(c === n, c, $('#kwok'), it.why); };
       draw(); };
-    it.auto = function (wrong) { for (var i = 0; i < (wrong ? n + 1 : n); i++) $('#kwpile').click(); $('#kwok').click(); };
+    it.auto = function (wrong) { var c0 = o.start || 0, want = wrong ? (n < max ? n + 1 : n - 1) : n; while (c0 < want) { $('#kwpile').click(); c0++; } while (c0 > want) { $('[data-kp="' + (c0 - 1) + '"]').click(); c0--; } $('#kwok').click(); };
     return it; };
   /* PATH: rocks 1 to 10 across the grass; the duck stands on one. HOP: start at s, tap each rock to e (counting on, or back when e < s) */
   var rockAt = function (v) { return [6 + (v - 1) * 9.8, 84]; };
   K.path = function (o) { o = o || {}; var hits = o.hits || [], ps = [];
-    for (var v = 1; v <= 10; v++) { var q = rockAt(v); ps.push({ x: q[0], y: q[1], src: '/pics/kabc-pic-rock.webp', tag: v, tap: !!o.tap, cls: 'kw-rock' + (hits.indexOf(v) >= 0 ? ' hit' : '') + ((o.bad || {})[v] ? ' bad' : '') }); }
+    for (var v = 1; v <= 10; v++) { var q = rockAt(v); ps.push({ x: q[0], y: q[1], src: '/pics/kabc-pic-rock.webp', tag: o.hide === v ? '?' : v, tap: !!o.tap, cls: 'kw-rock' + (hits.indexOf(v) >= 0 ? ' hit' : '') + ((o.bad || {})[v] ? ' bad' : '') }); }
     K.draw({ pieces: ps }); var on = o.duck; if (on) { var d = rockAt(on); $('#pvspots').insertAdjacentHTML('beforeend', '<div class="kw-duck" style="left:' + d[0] + '%;top:' + (d[1] - 4) + '%"><img src="' + K.DUCK + '" alt="the duck"></div>'); } };
   K.hop = function (s, e, o) { o = o || {}; var d = e < s ? -1 : 1, k = Math.abs(e - s), list = [];
     for (var v = s + d; d > 0 ? v <= e : v >= e; v += d) list.push(v);
@@ -103,15 +103,43 @@
       draw(); };
     it.auto = function (wrong) { if (wrong) { var w = s + d * 2; if (w < 1 || w > 10) w = s; $('[data-kp="' + (w - 1) + '"]').click(); return; } list.forEach(function (v) { $('[data-kp="' + (v - 1) + '"]').click(); }); };
     return it; };
+  /* ORDER: number rocks mixed up on the blanket; he taps them from smallest to biggest and each one goes into the line on the grass */
+  K.order = function (list, o) { o = o || {}; var want = list.slice().sort(function (x, y) { return x - y; });
+    var it = { kind: 'kworder', q: ++Q, act: true, drawn: 1, n: want.join(' '), say: o.say || 'Put the rocks in order. Tap the smallest first.', short: o.short || 'order ' + want.join(' '),
+      why: o.why || ('Count 1, 2, 3 ... The one you say first goes first: <b>' + want.join(', ') + '</b>.') };
+    it.draw = function (sc, head, finish, quiet) { var done = [], sp = SC.slice(0, list.length);
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">' + (quiet ? '' : 'Tap the smallest number first.') + '</div>');
+      var draw = function () { var ps = list.map(function (v, i) { var k = done.indexOf(v), x, y;
+          if (k >= 0) { x = 50 - (list.length - 1) * 5.5 + k * 11; y = 49; } else { x = K.ONE.x + sp[i][0] * K.ONE.w; y = K.ONE.y + sp[i][1] * K.ONE.h; }
+          return { x: x, y: y, src: '/pics/kabc-pic-rock.webp', tag: v, tap: k < 0, cls: 'kw-rock' + (k >= 0 ? ' hit' : '') }; });
+        K.draw({ boxes: [K.ONE], pieces: ps });
+        $$('[data-kp]').forEach(function (b) { b.onclick = function () { var v = list[+b.dataset.kp]; if (done.indexOf(v) >= 0) return;
+          if (v !== want[done.length]) { finish(false, v, b, it.why); return; }
+          done.push(v); STAGE.tone([[500 + done.length * 60, .05, .08, 'triangle']]); STAGE.speak(String(v)); draw();
+          if (!quiet) $('#rl').textContent = done.join(', ') + (done.length < list.length ? '…' : '');
+          if (done.length === list.length) finish(true, v, $('[data-kp="' + list.indexOf(v) + '"]'), it.why); }; }); };
+      draw(); };
+    it.auto = function (wrong) { var seq = wrong ? [want[want.length - 1]] : want; seq.forEach(function (v) { var b = $('[data-kp="' + list.indexOf(v) + '"]'); if (b) b.click(); }); };
+    return it; };
+  /* GAP: one rock on the path lost its number; he taps the number that goes there */
+  K.gap = function (v, o) { o = o || {};
+    var it = { kind: 'kwgap', q: ++Q, act: true, drawn: 1, n: v, say: o.say || 'One rock lost its number. Which number goes there?', short: o.short || 'gap ' + v,
+      why: o.why || ('Count along the rocks: ' + (v - 1) + ', <b>' + v + '</b>, ' + (v + 1) + '. ' + v + ' comes just after ' + (v - 1) + '.') };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + nums(1, 10)); K.path({ hide: v, duck: o.duck });
+      $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === v, +b.dataset.kn, b, it.why); }; }); };
+    it.auto = function (wrong) { pressNum(wrong ? (v === 10 ? 9 : v + 1) : v); };
+    return it; };
   /* MORE: two blankets; he taps the one with more (o.fewer: the one with fewer) */
   K.more = function (a, b, o) { o = o || {}; var src = o.src || K.DUCK, fewer = !!o.fewer, ans = o.find != null ? (a === o.find ? 0 : 1) : fewer ? (a < b ? 0 : 1) : (a > b ? 0 : 1);
+    if (o.same && a === b) ans = 2;
     var it = { kind: 'kwmore', q: ++Q, act: true, drawn: 1, n: ans, a: a, b: b, say: o.say || (fewer ? 'Which blanket has fewer?' : 'Which blanket has more?'), short: o.short || a + ' or ' + b,
       why: o.why || (a + ' and ' + b + '. ' + Math.max(a, b) + ' is more. ' + Math.min(a, b) + ' is fewer. Tap the one with <b>' + (fewer ? Math.min(a, b) : Math.max(a, b)) + '</b>.') };
-    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + '<div class="runline">Tap a blanket.</div>');
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + '<div class="runline">Tap a blanket.</div>' + (o.same ? '<div class="hopbtns"><button class="trade" id="kwsame">The same</button></div>' : ''));
+      if (o.same) $('#kwsame').onclick = function () { finish(ans === 2, 2, $('#kwsame'), it.why); };
       var L = { x: K.LEFT.x, y: K.LEFT.y, w: K.LEFT.w, h: K.LEFT.h, tap: true }, Rt = { x: K.RIGHT.x, y: K.RIGHT.y, w: K.RIGHT.w, h: K.RIGHT.h, tap: true };
       K.draw({ boxes: [L, Rt], pieces: pieces(K.place(o.shape || 'scatter', a, K.LEFT), src).concat(pieces(K.place(o.shape2 || 'row', b, K.RIGHT), o.src2 || src)) });
       $$('[data-kb]').forEach(function (el) { el.onclick = function () { finish(+el.dataset.kb === ans, +el.dataset.kb, el, it.why); }; }); };
-    it.auto = function (wrong) { $('[data-kb="' + (wrong ? 1 - ans : ans) + '"]').click(); };
+    it.auto = function (wrong) { var t = wrong ? (ans === 2 ? 0 : 1 - ans) : ans; if (t === 2) $('#kwsame').click(); else $('[data-kb="' + t + '"]').click(); };
     return it; };
   /* "Watch me": plays by itself; each step { o: what K.draw shows, line } */
   K.watch = function (sc, title, steps, done) {
