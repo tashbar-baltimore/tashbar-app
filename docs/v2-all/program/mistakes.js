@@ -14,6 +14,8 @@
           ladder after its own guard; MISTAKES 3f).
      W1   a grown-up name for a method or idea ("fast way", "strategy", "fact family") in a line he sees, unless the lesson
           teaches that word (HoS 2026-12-20, plain words; LESSON-STAGE.md section 0).
+     S1   no big story scene that stays the middle of the screen, nothing in it that grows, or fewer than two of every three
+          practice and check questions are acts on it (HoS 2026-12-20, the scene rule; LESSON-STAGE.md section 0).
    A word not yet taught (MISTAKES 0a) is the job of decodable.py (Word Study Level 1-2 and Reading), run beside this one by
    v2/tests/mistakes.js.
    Usage: node docs/v2-all/program/mistakes.js [pages ...] [-v] [--json] [--md docs/v2-all/MISTAKE-CHECKS.md] [N=120]
@@ -225,6 +227,16 @@ function analyse(L) {
   /* screens asked once (hook, teach, together, big moment): count toward the longest rule too */
   for (const [id, items] of Object.entries(got.screens)) items.forEach(it => { if (Array.isArray(it.opts) && it.opts.length >= 2 && it.kind !== 'who' && rightIndex(it) >= 0 && it.opts.every(o => !Array.isArray(o) && optText(o))) { choiceMakers++; const Ls = it.opts.map(o => optText(o).length), r = Ls[rightIndex(it)]; if (r === Math.max(...Ls) && Ls.filter(x => x === r).length === 1) { longestMakers++; longestList.push(id); } } });
   if (choiceMakers >= 3 && longestMakers > choiceMakers / 3) F.push({ code: 'M7c', where: 'lesson', msg: `the right choice is the longest in ${longestMakers} of ${choiceMakers} choice questions (at most a third): ${longestList.slice(0, 6).join(', ')}` });
+  /* S1 (HoS 2026-12-20, the scene is the lesson; LESSON-STAGE.md section 0): the lesson has one big story scene that stays the
+     middle of the screen (PV.run({ scene: { pic, grows } })), and at least two of every three practice and check questions are
+     acts on it (a kind in ACT, or an item marked act: true), not a keypad or a row of choice boxes. */
+  { const keys = Object.keys(makers).filter(k => /^(practice|check)/.test(k)), acts = keys.filter(k => makers[k].some(it => ACT.test(it.kind) || it.act === true));
+    const sc = lesson && lesson.scene, miss = [], why = lesson && lesson.look && String(lesson.look.why || '').trim();
+    if (why && why.split(/\s+/).length >= 8) { /* a written reason a scene does not fit; the reviewer's "feel" score judges it */ } else {
+    if (!sc || !sc.pic) miss.push('no scene (PV.run needs scene: { pic, grows }: one big story picture that stays the middle of every screen)');
+    else if (!sc.grows) miss.push('the scene has nothing that grows with each right answer (scene.grows)');
+    if (keys.length && acts.length * 3 < keys.length * 2) miss.push(`only ${acts.length} of ${keys.length} practice and check questions are acts on the scene (at least two of every three)`);
+    if (miss.length) F.push({ code: 'S1', where: 'scene', msg: miss.join('; ') + ' (or PV.run({ look: { why } }): why a scene does not fit this lesson)' }); } }
   /* W1 (HoS 2026-12-20, plain words): a grown-up name for a method or idea in a line he sees, unless the lesson teaches that word
      (a comment "PLAIN-WORDS-TAUGHT: fact family, ..." in the lesson's own file names the words it teaches, with a picture). */
   const id = L.page.split('/')[1], own = L.scripts.filter(x => path.basename(x) === id + '.js').map(x => resolve(L.dir, x)).filter(x => fs.existsSync(x));
@@ -241,12 +253,14 @@ function analyse(L) {
   return { page: L.page, F: uniq };
 }
 
+/* S1: kinds where he moves or taps things in a picture (not a keypad, not a row of sentences to pick from) */
+const ACT = /^(tenf|nline|hop|build|wbuild|trays|trace|sort|shapes|shade|plot|pairs|make|group|fline|findall|fcut|fbar|dots|discs|deal|count|arr|area|area2|atile|rmeas|rcut|rank|mcol|bset|scat|units|tset|stretch|scene)$/;
 /* W1: names for methods and ideas that tell a child nothing about what to do (HoS 2026-12-20) */
 const GROWN = /\b(fast(est)? ways?|best way|smart way|strateg(y|ies)|think (addition|subtraction)|fact famil(y|ies)|use a double|decompos(e|ing)|mental math|which method|which tool)\b/g;
 /* ---------- run ---------- */
 const all = lessonPages().filter(L => !want.length || want.some(w => L.page === w || L.page.startsWith(w.replace(/\/$/, '') + '/')));
 const rep = {}; let found = 0; const lines = [];
-const CODES = { M3: 'a wrong choice that is also right', M3c: 'the answer always in one place', M3e: 'the answer always the middle number', M7c: 'the answer too often the longest', M3d: 'the answer always the same', M7: "today's skill missing from the mixed review", M28: 'an answer the keypad cannot type', M3f: 'the same question twice in a row', W1: 'grown-up words for a method (plain words rule)', ERR: 'the check could not read it' };
+const CODES = { M3: 'a wrong choice that is also right', M3c: 'the answer always in one place', M3e: 'the answer always the middle number', M7c: 'the answer too often the longest', M3d: 'the answer always the same', M7: "today's skill missing from the mixed review", M28: 'an answer the keypad cannot type', M3f: 'the same question twice in a row', W1: 'grown-up words for a method (plain words rule)', S1: 'the easy way: no scene he acts on, and no reason given (Khan Academy level rule)', ERR: 'the check could not read it' };
 for (const L of all) {
   const r = analyse(L); const fails = r.F.filter(f => f.code !== 'ERR'), errs = r.F.filter(f => f.code === 'ERR').map(f => f.where + ': ' + f.msg).concat(r.error ? [r.error] : []);
   rep[L.page] = { fail: fails.map(f => `${f.code} ${f.where}: ${f.msg}`), codes: fails.reduce((o, f) => (o[f.code] = (o[f.code] || 0) + 1, o), {}), errors: errs };
