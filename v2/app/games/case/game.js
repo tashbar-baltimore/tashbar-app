@@ -151,7 +151,7 @@ function start(id, boss) {
   SND.preload(); W.dark(0); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
   ui.innerHTML = '<div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
   hud(); caseStrip();
-  const st = H.STORY[ch], lines = boss ? [st[0] + ': crack the clue!', 'Notes from every lesson here. Get ' + BOSS_PASS + ' of ' + BOSS + ' right.'] : [st[0] + '. ' + st[1], 'Today: ' + stop(B.level(id).name)];
+  const st = H.STORY[ch], lines = boss ? [st[0] + ': crack the clue!', 'Get ' + BOSS_PASS + ' of ' + BOSS + ' right. Only one slip, or the trail goes cold!'] : [st[0] + '. ' + st[1], 'Today: ' + stop(B.level(id).name)];
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now use it on the case!'); }
   $('#desk').innerHTML = '<div class="cf-intro">' + bubble(lines) + '</div>';
   S.speak(lines.join(' ')); W.talk();
@@ -164,6 +164,11 @@ const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep read
 const NOTE = 4, TZVI = ['A note for the case! Five notes finish this street.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more case note finishes the street.'];
 function caseStrip(line, fresh, who) { const c = $('#case'); if (!c || !R) return; const n = B.chapters.filter(x => chDone(x.id)).length, got = Math.min(RUN / NOTE, Math.floor(R.right / NOTE));
   /* one chip, one goal (CASE-1-FIX2 review): the run's notes lead to the place's clue; the clues found so far ride along */
+  /* the chapter test (REV2 Suspense): a pin for each note cracked, and the slips he has left: one more slip and the trail goes cold */
+  const slips = BOSS - BOSS_PASS - (R.slips || 0);
+  if (R.boss) { c.innerHTML = '<span class="cf-pins cf-notes" aria-label="' + R.right + ' of ' + BOSS_PASS + ' pins; ' + slips + ' slips left"><b>Clue: ' + Math.min(R.right, BOSS_PASS) + ' of ' + BOSS_PASS + '</b> ' +
+      Array.from({ length: BOSS_PASS }, (_, k) => '<i class="' + (k < R.right ? 'on' : '') + (fresh && k === R.right - 1 ? ' new' : '') + '"></i>').join('') + ' · <b class="cf-slips' + (slips <= 0 ? ' last' : '') + '">' + (slips > 0 ? 'One slip left' : 'No slips left!') + '</b></span>' +
+      (line ? '<span class="cf-tzvi"><b>' + esc(who || 'Reb Tzvi') + ':</b> ' + esc(line) + '</span>' : ''); return; }
   const notes = R.boss ? '' : ' · <b>Case notes ' + got + ' of ' + RUN / NOTE + '</b> ' + Array.from({ length: RUN / NOTE }, (_, k) => '<i class="' + (k < got ? 'on' : '') + (fresh && k === got - 1 ? ' new' : '') + '"></i>').join('');
   c.innerHTML = '<span class="cf-pins cf-notes" aria-label="' + got + ' of ' + RUN / NOTE + ' case notes; ' + n + ' of ' + B.chapters.length + ' clues on the board">Clues ' + n + ' of ' + B.chapters.length + '<em class="cf-place-n"> · ' + esc(H.STORY[R.ch][0]) + '</em>' + notes + '</span>' +
     (line ? '<span class="cf-tzvi"><b>' + esc(who || 'Reb Tzvi') + ':</b> ' + esc(line) + '</span>' : ''); }
@@ -171,6 +176,7 @@ function hud() { const h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); 
 
 function next() {
   if (!R || !$('#why')) return;
+  if (R.cold) return finish();   /* the chapter test lost: the trail went cold */
   $('#why').hidden = true;
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
@@ -259,7 +265,7 @@ function right(it, el) {
   if (!it.again) R.right++;
   if (!it.again && !R.boss && R.right % NOTE === 0) { const wit = R.right === 2 * NOTE && WITNESS[R.ch];   /* the second note brings the place's witness into the street (GDIR change 7, New) */
     caseStrip(wit ? wit[2] : TZVI[R.right / NOTE - 1] || '', true, wit && wit[1]); if (wit) W.visit(wit[0]); W.note(); SND.play('game-sfx-page', 0.6); }
-  else if (!it.again && R.boss) caseStrip(R.right + ' of ' + BOSS_PASS + ' to crack the clue.');
+  else if (!it.again && R.boss) caseStrip(R.right >= BOSS_PASS ? 'Cracked! Finish the last notes.' : BOSS_PASS - R.right + ' more to crack the clue.', true);
   R.streak++; R.best = Math.max(R.best, R.streak); P.docs++; W.pace(R.streak);   /* the walkers speed up with his streak; 5 in a row and they jog */
   const fast = !it.again && !it.how && !!it.t0 && performance.now() - it.t0 < fastMs(it);   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */
   W.zoom(fast); if (fast) trickPop(W.trick()); if (STREAK[R.streak]) popT = setTimeout(() => trickPop(STREAK[R.streak], true), fast ? 520 : 0);
@@ -321,6 +327,7 @@ function whyCard(it, rv) {   /* the full card, behind "How to do it" after a mis
 }
 function miss(it, el) {
   if (!it.again) { P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
+  if (R.boss && !it.again) { R.slips = (R.slips || 0) + 1; if (R.slips > BOSS - BOSS_PASS) R.cold = true; caseStrip(R.cold ? 'The trail went cold. We will find it next time!' : 'Careful! No more slips.'); }   /* REV2 Suspense: the test can be lost */
   clearTimeout(popT); document.querySelectorAll('.cf-trick').forEach(d => d.remove());   /* CASE-ZOOM note: no streak name over a miss */
   R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); SFX.fizzle(); setTimeout(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
@@ -407,7 +414,7 @@ function finish() {
   if (r.boss) {
     win = ok >= BOSS_PASS; if (win) P.boss[r.ch] = true;
     const closed = win && r.ch === 'c7';
-    html = '<h2>' + (closed ? 'Case closed!' : win ? 'Clue found!' : 'Almost!') + '</h2>' + S.finish(win ? 3 : ok >= 7 ? 2 : 1) + '<p class="cf-res">' + ok + ' of ' + BOSS + ' right.</p>' +
+    html = '<h2>' + (closed ? 'Case closed!' : win ? 'Clue found!' : r.cold ? 'The trail went cold!' : 'Almost!') + '</h2>' + S.finish(win ? 3 : ok >= 7 ? 2 : 1) + '<p class="cf-res">' + ok + ' of ' + BOSS + ' right' + (r.cold ? ', two slips' : '') + '.</p>' +
       (win ? '<div class="cf-pin"><small>Pinned to the case board</small><b class="cf-pinned">' + esc(H.CLUE[r.ch]) + '</b></div>' : '<p class="cf-res2">You need ' + BOSS_PASS + '. Try again!</p>') +
       (closed ? '<p class="cf-res2">There was no thief. Reb Ephraim the gabbai moved the box to keep it safe, and one missing comma fooled the whole town. The box is back, full, in time for Pesach!</p>' : '');
     say = closed ? 'Case closed! There was no thief. Reb Ephraim moved the box to keep it safe. One missing comma fooled the whole town!' : win ? 'Clue found! ' + H.CLUE[r.ch] : 'Almost! Try again.';
