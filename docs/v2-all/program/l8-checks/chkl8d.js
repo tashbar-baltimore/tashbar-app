@@ -45,6 +45,12 @@ function checkItem(it) {
   let m, f;
   if (/What went wrong/.test(say)) return;   /* oops reasons: by hand */
   /* ---- pyth9: the drawn triangle's labels ---- */
+  /* the ladder act: the story's numbers are the two known sides; the key is worked from them alone */
+  if (it.kind === 'ladder') { const ns = (txt.match(/\d+ ft/g) || []).map(x => parseInt(x)), t = it.t, sq = x => x * x;
+    if (sq(t[0]) + sq(t[1]) !== sq(t[2])) return fail(it, 'not a right triangle ' + t);
+    let k; if (it.mode === 'long') { if (ns.join() !== [t[0], t[1]].join()) fail(it, 'story ' + ns); k = Math.sqrt(sq(ns[0]) + sq(ns[1])); }
+    else { if (ns.join() !== [t[2], it.mode === 'top' ? t[0] : t[1]].join()) fail(it, 'story ' + ns); k = Math.sqrt(sq(ns[0]) - sq(ns[1])); }
+    if (!Number.isInteger(k) || k !== it.ans) fail(it, 'ladder key ' + it.ans + ' vs ' + k); if (/^(\d+)/.test(it.n) && +it.n.match(/^(\d+)/)[1] !== k) fail(it, 'n'); return; }
   const tr = show.match(/aria-label="a right triangle: legs (\?|\d+) and (\?|\d+), long side (\?|\d+)"/);
   if (tr) { const L = [tr[1], tr[2], tr[3]], q = L.indexOf('?'), v = L.map(Number), sq = x => x * x;
     if (L.filter(x => x === '?').length !== 1) return fail(it, 'triangle does not have one ?');
@@ -89,6 +95,16 @@ function checkItem(it) {
   if (/Solve\. What is x/.test(say)) { const e = txt.replace(/−/g, '-'); let sol = null; for (let x = -50; x <= 50; x++) { const [l, r] = e.split('=').map(s => Function('x', 'return ' + s.replace(/(\d)x/g, '$1*x'))(x)); if (l === r) sol = x; } return key(sol); }
   if ((m = txt.match(/^2³ × 2² = 2\^\?$/))) return key(5);
   /* ---- rep9 ---- */
+  /* the board acts, worked a second way: the digits before the repeat = the most 2s or 5s in the bottom; the repeat's length =
+     the smallest k with 10^k - 1 a multiple of what is left of the bottom (number theory, not long division) */
+  if (it.kind === 'barput' || it.kind === 'times10') { const g = gcd(it.a, it.b), b = it.b / g; let t = b, p2 = 0, p5 = 0; while (t % 2 === 0) { t /= 2; p2++; } while (t % 5 === 0) { t /= 5; p5++; }
+    const pre = Math.max(p2, p5); let per = 1, x = 10 % t; while (x !== 1 % t) { x = x * 10 % t; per++; } if (t === 1) return fail(it, 'it ends');
+    if (it.pre !== undefined && it.pre !== pre) fail(it, 'pre ' + it.pre + ' vs ' + pre); if (it.per !== per) fail(it, 'per ' + it.per + ' vs ' + per);
+    const ds = digits(it.a, it.b, 12); if (!ds.startsWith(it.digits.slice(0, 9))) fail(it, 'digits shown ' + it.digits + ' vs ' + ds);
+    if (it.kind === 'barput') { if (it.ans !== ds.substr(pre, per)) fail(it, 'bar key ' + it.ans); const st = txt.match(/Cut 1 m into (\d+)\. Take (\d+) piece/);
+      if (st && (+st[1] !== it.b || +st[2] !== it.a)) fail(it, 'story ' + st[0]); if (!(m = txt.match(/(\d+) ÷ (\d+)$/)) || +m[1] !== it.a || +m[2] !== it.b) fail(it, 'a ÷ b shown'); return; }
+    if (pre) fail(it, 'line up with a digit first'); if (it.ans !== per) fail(it, 'times key ' + it.ans);
+    const tp = txt.match(/reads (0\.\d+\.\.\.) m/); if (tp) { const fq = dec(tp[1]); if (!fq || fq[0] * it.b !== fq[1] * it.a) fail(it, 'tape ' + tp[1] + ' is not ' + it.a + '/' + it.b); } return; }
   if ((m = txt.match(/^(\d+) ÷ (\d+)$/)) && /digits repeat/.test(say)) { const a = +m[1], b = +m[2], ds = digits(a, b, 12), r = dec('0.' + ds + '...');
     if (!r || !near(val(r), a / b)) return fail(it, 'no repeat found'); /* the repeating block */ for (let per = 1; per <= 2; per++) if (ds.slice(0, per).repeat(12).slice(0, 12) === ds) return key(+ds.slice(0, per)); return fail(it, 'repeat has a digit first'); }
   if ((m = txt.match(/^(\d+)\/(\d+) = 0\.\?\?\?\.\.\.$/))) { const ds = digits(+m[1], +m[2], 6); if (!/^(\d)\1+$/.test(ds)) return fail(it, 'not one repeating digit'); return key(+ds[0]); }

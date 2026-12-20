@@ -10,6 +10,21 @@ Every skill has three parts. The lesson teaches, the game practices and deepens,
 - **The check is the gate.** The game opens only when he passes the check on his own, without hints. The check tests understanding, not just answers: he shows it ("Show 8 + 5 on the chain") and finds the usual mistake ("Eli says 8 + 5 = 15. What went wrong?").
 - **Not yet? Teach again, another way.** A boy who does not pass is never sent to the game confused: the guide shows it again in a different way, then a new short try and check.
 
+## 1b. The lesson shape when a game follows (HoS 2026-12-20, binding: "just simply teaching ... no busy work and empty slides ... most of the reinforcement is gonna be done in the game"; the model is the Grade 2 reading "Why?" lesson and the Grade 1 paper chain, `v2/app/g1-math/frev.js`)
+The lesson only teaches and checks. In this order, and nothing else:
+1. **Today:** one line, what he will learn, on the picture.
+2. **Warm-up:** one or two questions on the skill it builds on.
+3. **Watch me** for each way of the skill: "My turn. Just watch." It plays by itself on the picture, one short line at a time (`PV.sceneDemo`), and ends "Your turn! I will help".
+4. **Together** right after each Watch me: he does one on the picture, with the help line showing.
+5. **On your own:** a short try of about 6, each done on the picture.
+6. **The check**, then the game.
+
+Rules for every screen:
+- **The picture is the math.** What he puts, takes, moves or marks in the picture IS the numbers in the question (9 + 4: 9 links, then he puts 4). Nothing in the picture is decoration that grows on its own.
+- **One thing at a time.** Teach one way, let him do it, then the next way. Never three ways in a row before he touches anything.
+- **He always knows what to do:** the question is the big line; one short line says exactly what to tap.
+- **No busy work:** no big moment, no "What went wrong?" screen, no mixed review, no take-home slips, no screen with only words, when a game follows. The game does the practice, the mistakes and the mixing (section 2). The rules check (`audit.py`, `mistakes.js`) no longer asks for them in a lesson with a game.
+
 ## 2. The game practices and deepens
 - **The same skill, the same numbers.** Every lesson opens one level of its game (`v2/app/games/half.js`), with the lesson's skill and range (a "to 20" lesson gets a "to 20" level), and enough rounds to make it stick.
 - **The levels climb, to deepen:** the plain skill first, then harder numbers, then story problems, then mixed with earlier skills, then the skill used somewhere new.
