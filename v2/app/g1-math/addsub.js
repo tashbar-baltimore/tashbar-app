@@ -73,9 +73,9 @@
     Y.watch(sc, 'Let\'s hop it. <em>7 − 3</em>.', 7, [
       { line: 'The sign is −. Hop back.' }, { line: 'Eli is on 7.' }, { to: 6, line: 'Hop: 6.' }, { to: 5, line: 'Hop: 5.' }, { to: 4, line: 'Hop: 4.' },
       { line: '+ would hop on. − hops back. 7 − 3 = <b>4</b>.' }], function () {
-      g.we(); var add = R(0, 1) === 1, a = add ? R(3, 6) : R(6, 10), b = R(2, 3); PV.nextHint = [add ? '+ : hop on.' : '− : hop back.', false];
+      g.we(); var add = R(0, 1) === 1, a = add ? R(3, 6) : R(6, 10), b = R(2, 3); PV.nextHint = [add ? 'Plus: hop on.' : 'Minus: hop back.', false];
       PV.ask(sc, Y.hop(a, add ? b : -b), 'learn', g.back);
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-addsub', skill: 'I can add or take away within 10.', builds: 'Level 1, Lesson 1: adding with counters', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.02' }, grower: { label: 'Pumpkins', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-addsub', skill: 'I can add or take away within 10.', builds: 'Level 1, Lesson 1: adding with counters', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.02', lv: 'S1,C1' }, grower: { label: 'Pumpkins', slots: 24 }, screens: S }); });
 })();

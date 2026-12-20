@@ -560,11 +560,11 @@
       var st = { n: it.a + (quiet && it.op === '+' && !it.qleave ? it.b : 0), gone: {}, tap: quiet ? '' : it.op }, padOn = false;   /* it.qleave: the check leaves the empty places showing (the missing number) */
       if (quiet && it.op === '-') for (var q = it.a - it.b; q < it.a; q++) st.gone[q] = 1;
       var ngone = function () { return Object.keys(st.gone).length; }, put = function () { return st.n - it.a; };
-      var line = function () { return it.op === '+' ? (put() ? it.a + ' and ' + put() + ' more' : (it.pile && it.pile.cue) || 'Tap the pile to put one.') : (ngone() ? it.a + ' take away ' + ngone() : 'Tap one to take it away.'); };
+      var line = function () { return it.op === '+' ? (put() && !it.hideCount ? it.a + ' and ' + put() + ' more' : (it.pile && it.pile.cue) || 'Tap the pile to put one.') : (ngone() ? it.a + ' take away ' + ngone() : 'Tap one to take it away.'); };
       PV.show(sc, head + STAGE.say((quiet && it.qsay) || it.say) + (it.show || '') + (it.cue && !quiet ? '<p class="tf-cue">' + it.cue + '</p>' : '') + '<div class="runline" id="rl"></div><div id="tfp" hidden></div>');
       var padUp = function () { if (padOn) return; if (quiet || (it.op === '+' && put() === it.b) || (it.op === '-' && ngone() === it.b)) { padOn = true; $('#tfp').hidden = false; } };
       var draw = function () { PV.scenePieces(it, st); $('#rl').innerHTML = quiet ? '' : line();
-        var pl = $('#pvpile'); if (pl) pl.onclick = function () { if (put() >= it.b) { PV.info('That is ' + it.b + ' more already.'); return; } st.n++; st.fresh = st.n - 1; STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); draw(); padUp(); };
+        var pl = $('#pvpile'); if (pl) pl.onclick = function () { if (put() >= it.b) { PV.info(it.hideCount ? 'Every place is full.' : 'That is ' + it.b + ' more already.'); return; } st.n++; st.fresh = st.n - 1; STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); draw(); padUp(); };
         $$('.pv-pc.tap').forEach(function (b) { b.onclick = function () { var i = +b.dataset.scp;
           if (it.op === '+') { st.n--; st.fresh = -1; }
           else if (st.gone[i]) delete st.gone[i]; else if (ngone() < it.b) st.gone[i] = 1; else { PV.info('You took away ' + it.b + ' already.'); return; }

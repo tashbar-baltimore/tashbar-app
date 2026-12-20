@@ -89,5 +89,5 @@
       PV.ask(sc, Y.hop(a, b, a + ' + ' + b + '. Eli is on ' + a + '. Hop ' + b + '.', null, W(a, b)), 'learn', g.back);
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-ten', skill: 'I can make a ten to add.', builds: 'Level 1, Lesson 9: doubles and doubles + 1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.05' }, grower: { label: 'Pumpkins', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-ten', skill: 'I can make a ten to add.', builds: 'Level 1, Lesson 9: doubles and doubles + 1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.05', lv: 'A3,A5' }, grower: { label: 'Pumpkins', slots: 24 }, screens: S }); });
 })();
