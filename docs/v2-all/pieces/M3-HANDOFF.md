@@ -114,3 +114,12 @@ Fixed after it:
 - Story c00/c0/c2: a won finale shows its payoff in the yard before the card (W.payoff: the little cart crosses before the gate; the mule; the cornerstone comes down onto the gate's corner), with Skip.
 - New c00: K8 'Find the wagon with 7': three wagons with no signs, close numbers (6, 7, 8), he counts and taps (op has, d[0] 3). In the count lesson's list (half.js 'K1,K8,K2'); YORDER remade.
 - Small: finale end card never says more right than orders ('9 of 8'); the compare card asks 'Or the same?'.
+
+## Step: fresh review 4 (yard-m3-all-4.json, build d8b4cb59d): c00 4 3 4 4 4 4 4 4 4 4, c0 4 3 4 4 4 4 4 4 4 4, c1 all 4, c2 3 3 3 3 4 4 4 4 4 4; teaches 4; no wrong answers
+Fixed after it:
+- Suspense (c00, c0, c2): the finale's prize is in the yard from the first order and comes closer with each right one (W.finaleStep: the little cart rolls in from the right, the mule from the left, the great stone hangs on its rope over the gate's corner and comes lower); a win finishes it (W.payoff: the cart and mule cross, the stone lands, its ropes let go). The last two finale orders are the hardest levels dealt.
+- Story/graphics c2: the cornerstone is the gate's own dressed stone on crane ropes (no plain box from the sky); the card and the voice both say 'The cornerstone is set!'; the win card shows the gate arch.
+- K8: a miss puts a sign on every wagon (his crossed out, the right one lit); no '1' tags over K8 blocks (W.noTags).
+- U1: a miss shows only the crate (no beams and blocks on the wagon); U1/U4 typed digits show in the card's slot (no '??').
+- Q2 '=' miss line: 'They are the same: 2,700.'; a finale card never counts more right than orders (stars too).
+Open: U1 crate is a code frame (a measuring model); c2 movement (yard still while boards are up); K6 shows the beam row because K6 has 10 + b orders.
