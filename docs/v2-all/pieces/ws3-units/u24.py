@@ -14,7 +14,7 @@ U[24] = dict(
  groups=[
   {'bin': 'something you do', 'tap': 'do', 'tapSay': 'Tap the words for something you do.', 'words': ['blew', 'rode', 'meet', 'wait']},
   {'bin': 'not something you do', 'tap': 'not', 'tapSay': 'Tap the things, people and colors.', 'words': ['blue', 'road', 'meat', 'son', 'sun', 'weight']}],
- SENT={'blue': 'The sky is ___.', 'blew': 'The wind ___ hard.', 'son': 'Zaidy has one ___.', 'sun': 'The ___ is hot.',
+ SENT={'blue': 'The sky is ___.', 'blew': 'The wind ___ hard.', 'son': 'Zaidy has one ___.', 'sun': 'The ___ is high in the sky.',
   'road': 'Cross the ___ with Abba.', 'rode': 'He ___ his bike.', 'meet': 'Come ___ my friend.', 'meat': 'We eat ___ on Shabbos.',
   'wait': '___ for the bus.', 'weight': 'What is the ___ of the box?'},
  CLUE={'blew': 'what the wind did', 'weight': 'how heavy it is', 'son': 'a boy in the family', 'rode': 'went on a bike or a horse', 'meet': 'to see someone new'},

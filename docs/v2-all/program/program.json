@@ -400,7 +400,7 @@
       "source": "Our own Level 3 list (HoS 2026-12-20: \"create it yourself based on what she sent till now\"), between her Grade 2 and Grade 4 books; her Grade 3 book replaces it if it comes",
       "code": "WS.G3.U01",
       "builds_on": "WS.G2.U03",
-      "ican": "I can spell short-vowel words that start or end with two consonants.",
+      "ican": "I can spell short-vowel words with two sounds together.",
       "words": "stamp blend crisp chunk plump frost swept cliff trunk drift",
       "ladder": "READ.PHON.L02.02",
       "game": "Snowline"
@@ -453,7 +453,7 @@
       "code": "WS.G3.U05",
       "builds_on": "WS.G2.U13",
       "ican": "I can spell long o with o_e, oa, ow and oe.",
-      "words": "stone globe coast roast soap snow grown tiptoe elbow rowboat",
+      "words": "stone globe coast roast soap snow grown tiptoe elbow window",
       "ladder": "READ.LV.L03.01",
       "game": "Snowline"
      },
@@ -491,7 +491,7 @@
       "source": "Our own Level 3 list (HoS 2026-12-20: \"create it yourself based on what she sent till now\"), between her Grade 2 and Grade 4 books; her Grade 3 book replaces it if it comes",
       "code": "WS.G3.U08",
       "builds_on": "WS.G2.U10",
-      "ican": "I can spell words that start with three consonants.",
+      "ican": "I can spell words that start with three sounds together.",
       "words": "shrank shrink thrill throw scrub scrap splat squint squash stream",
       "ladder": "READ.PHON.L02.02",
       "game": "Snowline"
@@ -544,7 +544,7 @@
       "code": "WS.G3.U12",
       "builds_on": "WS.G2.U22",
       "ican": "I can spell ou, ow, oi and oy.",
-      "words": "mouth couch sprout towel crowd spoil boil voice oyster loyal",
+      "words": "mouth couch sprout towel power spoil boil voice annoy loyal",
       "ladder": "READ.LV.L03.01",
       "game": "Snowline"
      },
@@ -557,7 +557,7 @@
       "code": "WS.G3.U13",
       "builds_on": "WS.G2.U24",
       "ican": "I can spell aw, au and al.",
-      "words": "crawl yawn hawk lawn haul launch fault tall salt bald",
+      "words": "crawl yawn hawk lawn author launch fault tall salt bald",
       "ladder": "READ.LV.L03.03",
       "game": "Snowline"
      },
@@ -622,7 +622,7 @@
       "code": "WS.G3.U18",
       "builds_on": "WS.G3.U17",
       "ican": "I can drop the e before -ing and -ed.",
-      "words": "baking hoping riding smiled skating shining napping tapping grinned wagged",
+      "words": "baking hoping riding smiled skating shining napping tapping hugged wagged",
       "ladder": "READ.PHON.L03.13",
       "game": "Snowline"
      },
@@ -635,7 +635,7 @@
       "code": "WS.G3.U19",
       "builds_on": "WS.G3.U15",
       "ican": "I can change y to i before an ending.",
-      "words": "cried tried dried carried hurried happier busiest crying carrying studying",
+      "words": "cried tried carried hurried happier busiest crying carrying studying stayed",
       "ladder": "READ.PHON.L03.15",
       "game": "Snowline"
      },
@@ -726,7 +726,7 @@
       "code": "WS.G3.U26",
       "builds_on": "WS.G3.U25",
       "ican": "I can split a word after a long vowel.",
-      "words": "baby tiger robot paper pilot even tulip bacon zebra hero",
+      "words": "baby tiger robot paper pilot even tulip bagel zebra hero",
       "ladder": "READ.PHON.L03.04",
       "game": "Snowline"
      },
@@ -739,7 +739,7 @@
       "code": "WS.G3.U27",
       "builds_on": "WS.G3.U26",
       "ican": "I can keep a vowel team or an r team in one part.",
-      "words": "peanut seaweed sailboat toaster mushroom corner perfect cartoon farmer harbor",
+      "words": "peanut seaweed sailboat raincoat mushroom corner perfect teapot farmer harbor",
       "ladder": "READ.PHON.L03.01",
       "game": "Snowline"
      },
