@@ -6,9 +6,9 @@
 WSU({
 id: 'g4-ws1', skill: 'I can spell short vowels, even tricky ones.', builds: 'Level 2 Units 1-2: short vowels', teams: 'ea|ui',
 groups: [
- { bin: 'short a, short e', tap: 'short a or e', words: ['flat', 'cash', 'band', 'shelf', 'left', 'bell', 'wealth'] },
+ { bin: 'short a, e', tap: 'short a or e', words: ['flat', 'cash', 'band', 'shelf', 'left', 'bell', 'wealth'] },
  { bin: 'short i', tap: 'short i', words: ['mill', 'hint', 'grim', 'gym', 'build'] },
- { bin: 'short o, short u', tap: 'short o or u', words: ['blot', 'odd', 'dock', 'plot', 'bluff', 'crunch', 'plum', 'sum'] }
+ { bin: 'short o, u', tap: 'short o or u', words: ['blot', 'odd', 'dock', 'plot', 'bluff', 'crunch', 'plum', 'sum'] }
 ],
 SENT: {
  flat: 'The tire is ___, so we need air.', cash: 'Abba paid in ___ at the store.', band: 'A rubber ___ holds the cards.', shelf: 'Put the sefer back on the ___.',
@@ -25,8 +25,15 @@ RHY: [ ['spell', ['bell', 'shell'], ['bill', 'band']], ['hand', ['band', 'sand']
 warm: [ ['spring', 'Flowers grow in the spring.'], ['catch', 'Catch the ball.'] ],
 review: [ ['black', 'The night was black.'], ['stuck', 'The door is stuck.'] ],
 heart: [ ['friend', 'Chaim is my friend.'], ['said', 'Rebbi said to sit.'], ['again', 'Read it again.'] ],
-sortSay: 'Sort by the vowel sound.', sortHint: 'Say the word. Listen to the vowel sound.',
-hook: { label: 'The long shelf', title: 'Short i, a new way.', pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks along a long shelf of seforim',
+/* THE SCENE (WS4, 2026-12-20): the shul library in Elul. He shelves each word on the shelf of its vowel sound, and writes each word
+   on the spine of the top book on the table. WAITING FOR ART: ws-bg-library stands in until ws4-sc-shul-library (order WS4-1 #1) arrives;
+   then only pic, alt, places and at change. What grows: the pictures of the words he spelled come into the room. */
+scene: { pic: '/pics/ws-bg-library.webp', alt: 'A quiet shul library: a tall bookcase, a table with a stack of seforim, a sunny window',
+ places: [ { x: 17, y: 80, w: 31, h: 22 }, { x: 50, y: 80, w: 31, h: 22 }, { x: 83, y: 80, w: 31, h: 22 } ],
+ at: { x: 32, y: 38, w: 58 },
+ grows: { pieces: ['/pics/ws-w-shelf.webp', '/pics/ws-w-bell.webp', '/pics/ws-w-mill.webp', '/pics/ws-w-dock.webp', '/pics/ws-w-plum.webp'], size: 9, n: 12, path: [[6, 52], [40, 52], 0] } },
+sortSay: 'Put each word on its shelf.', sortHint: 'Say the word. Listen to the vowel sound.',
+hook: { label: 'The shul library', title: 'Short i, a new way.', pic: '/pics/ws-bg-library.webp', alt: 'A quiet shul library with a tall bookcase',
  pair: [ { text: 'We play ball in the <b>gym</b>.' },
          { text: 'Let’s <b>build</b> a sukkah.' } ],
  point: 'Gym and build both say short i, like pin. Short i can be spelled y or ui.' },
@@ -38,13 +45,13 @@ teach: [
  { label: 'ea = short e', title: 'Now <em>wealth</em>.', parts: ['w', 'ea', 'l', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short e. In this word it is spelled <b>ea</b>.', '/l/. Write <b>l</b>.', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'The team ea can say short e: wealth, like head and bread.' }
 ],
 who: { kind: 'who', say: 'How do you spell "build"? Who’s right?', show: '<p class="spsent">Let’s ___ a sukkah in the yard.</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'bild' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'build' } ], right: 1, c: 'biuld',
- why: 'Build has a tricky short i: <b>ui</b>. Spell it b · ui · l · d: <b>build</b>.', pay: 'Dovid knew the ui!', hint: 'This short i hides in two letters.' },
+ opts: [ { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'bild' }, { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'build' } ], right: 1, c: 'biuld',
+ why: 'Build has a tricky short i: <b>ui</b>. Spell it b · ui · l · d: <b>build</b>.', pay: 'Avrumi knew the ui!', hint: 'This short i hides in two letters.' },
 we3: { w: 'shelf', hint: 'Spell it: sh, then short e, then l and f.' },
-par: { who: 'Naftali', pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy by a long shelf of seforim',
+par: { who: 'Tzvi Hirsch', pic: '/pics/core-c45-cast-tzvi.webp', alt: 'Tzvi Hirsch',
  text: 'Our class wants to bild a new shelf for the seforim. Rebbi gave us a hent. Measure first! Moshe left a big blott of ink on the plan. We counted the summ of all the boards. Then the bel rang, and we went to the jim.',
  fix: [['bild', 'build'], ['hent', 'hint'], ['blott', 'blot'], ['summ', 'sum'], ['bel', 'bell'], ['jim', 'gym']] },
-oops: { say: 'Eli spelled wealth as welth. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
+oops: { say: 'Binyamin spelled wealth as welth. Why is it wrong?', pic: '/pics/core-c45-cast-binyamin.webp', alt: 'Binyamin',
  wrote: 'Torah is worth more than all the <b>welth</b> in the world.', opts: ['In wealth, short e is spelled ea.', 'He needs a silent e at the end.', 'wealth has two l’s.'], right: 0, n: 'ea',
  why: 'Short e in this word is <b>ea</b>, like head: <b>wealth</b>.', pay: 'The team ea can say short e!', w: 'wealth' },
 done: { say: 'I can spell tricky short vowels!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one. Which ones have a tricky short sound?' }
