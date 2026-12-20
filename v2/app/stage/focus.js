@@ -22,18 +22,19 @@
   /* the lesson's own "quick way" slips (v2/app/g3-math/times1-4: 9 = ten rows less one row, 8 = times 4 then double, 7 = 5 rows and 2
      more rows, 6 = times 3 then double, 4 = double and double again, 3 = a double and one more group, 5 = half of times 10) */
   function waySlip(k, c) {
+    var r = k * c;
     switch (k) {
       case 9: return [10 * c - 10, 'Take away one ' + c + ', not 10.'];
-      case 8: return [4 * c + 4, 'Double ' + 4 * c + '. Do not add 4.'];
-      case 7: return [5 * c + 2, 'Add 2 × ' + c + ', not 2.'];
-      case 6: return [4 * c, 'That is 4 × ' + c + '. Times 3, then double.'];
-      case 4: return [2 * c + 4, 'Double ' + 2 * c + '. Do not add 4.'];
-      case 3: return [4 * c, 'That is 4 × ' + c + '.'];
-      case 5: return [10 * c, 'That is 10 × ' + c + '. Take half.'];
-      case 2: return [c + 2, 'That is ' + c + ' + 2. Double ' + c + '.'];
-      case 10: return [c === 0 ? null : c, 'Put a 0 on the end.'];
-      case 1: return [c + 1, 'That is ' + c + ' + 1.'];
-      case 0: return [c, '0 groups make 0.'];
+      case 8: return [4 * c + 4, '4 × ' + c + ' is ' + 4 * c + '. Double it.'];
+      case 7: return [5 * c + 2, '5 × ' + c + ' is ' + 5 * c + '. Add 2 × ' + c + '.'];
+      case 6: return [4 * c, '3 × ' + c + ' is ' + 3 * c + '. Double it.'];
+      case 4: return [2 * c + 4, 'Double ' + c + ', then double again.'];
+      case 3: return [4 * c, 'Double ' + c + ', then add one ' + c + '.'];
+      case 5: return [10 * c, 'That is 10 × ' + c + '. Half is ' + r + '.'];
+      case 2: return [c + 2, 'Times 2 is double: ' + c + ' + ' + c + '.'];
+      case 10: return [c === 0 ? null : c, 'Put a 0 after ' + c + '.'];
+      case 1: return [c + 1, '1 × ' + c + ' is just ' + c + '.'];
+      case 0: return [c, '0 rows make 0.'];
     }
     return [null, ''];
   }
@@ -51,10 +52,10 @@
     if (op === '×') {
       var near = function (v) { return Math.abs(v - r) <= 10 ? 3 : 2; };
       /* the next fact in the table: one group too many or too few */
-      if (b > 0) add(a * (b - 1), 'next', 'That is ' + a + ' × ' + (b - 1) + '. One group short.', near(a * (b - 1)));
-      add(a * (b + 1), 'next', 'That is ' + a + ' × ' + (b + 1) + '. One group too many.', near(a * (b + 1)));
-      if (a > 0 && a !== b) add((a - 1) * b, 'next', 'That is ' + (a - 1) + ' × ' + b + '. One group short.', near((a - 1) * b));
-      if (a !== b) add((a + 1) * b, 'next', 'That is ' + (a + 1) + ' × ' + b + '. One group too many.', near((a + 1) * b));
+      if (b > 0) add(a * (b - 1), 'next', 'That is ' + a + ' × ' + (b - 1) + '. One row too few.', near(a * (b - 1)));
+      if (b < 10) add(a * (b + 1), 'next', 'That is ' + a + ' × ' + (b + 1) + '. One row too many.', near(a * (b + 1)));
+      if (a > 0 && a !== b) add((a - 1) * b, 'next', 'That is ' + (a - 1) + ' × ' + b + '. One row too few.', near((a - 1) * b));
+      if (a !== b && a < 10) add((a + 1) * b, 'next', 'That is ' + (a + 1) + ' × ' + b + '. One row too many.', near((a + 1) * b));
       (MIXUP[r] || []).forEach(function (v) { add(v, 'mixup', name(v, a, b) || 'That is a different fact.', 3); });
       /* the lesson's quick way, done wrong */
       [[a, b], [b, a]].forEach(function (p) { var s = waySlip(p[0], p[1]); add(s[0], 'way', s[1], Math.abs(s[0] - r) <= 10 ? 3 : 2); });
@@ -76,7 +77,8 @@
       add(r + 2, 'off', b + ' × ' + (r + 2) + ' is ' + b * (r + 2) + '. Too many.', 2);
     }
     /* a fact with few real slips (0 × 5, 1 × 1): counting slips fill up to 3 */
-    if (out.filter(function (x) { return x.close > 0; }).length < 3) [1, 2, 10].forEach(function (d) { add(r + d, 'off', 'Count the groups again.', 2); });
+    if (op === '×' && (a === 0 || b === 0)) add(a + b, 'other', '0 rows make 0.', 2);   /* 0 × 5: "5" (times 1 by mistake) */
+    if (out.filter(function (x) { return x.close > 0; }).length < 3) [1, 2].forEach(function (d) { add(r + d, 'off', 'That is ' + d + ' too many.', 2); });
     out = out.filter(function (x) { return x.close > 0; });
     return out;
   };

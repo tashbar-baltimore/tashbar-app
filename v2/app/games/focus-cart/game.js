@@ -78,7 +78,13 @@
   var session = F.session({ key: 'focus-cart', minutes: 15, ms: Q.get('ms') ? Number(Q.get('ms')) : null });
   var P = null;   /* the pressure dial */
   var G = { mode: 'start', road: 0, inRoad: 0, roadRight: 0, rows: 0, scroll: 0, lane: 1, laneY: 1, stall: 1, rowEl: [], row: null,
-    queue: [], last: [], missed: {}, done: 0, skipped: 0, caught: 0 };
+    queue: [], last: [], missed: {}, done: 0, skipped: 0, caught: 0, gold: 0, towns: 0, roadStart: 0, freeze: 0, zoom: 0, twist: 'plain', lastRoad: false, friend: null };
+  /* the towns he filled: today and every day (things he keeps, GREAT-GAMES 8) */
+  var TK = 'focus-cart-towns';
+  function loadTowns() { try { return JSON.parse(localStorage.getItem(TK) || '{}') || {}; } catch (e) { return {}; } }
+  function saveTowns() { var t = loadTowns(), d = new Date().toDateString(); if (t.day !== d) { t.day = d; t.today = 0; } t.today = (t.today || 0) + 1; t.total = (t.total || 0) + 1; try { localStorage.setItem(TK, JSON.stringify(t)); } catch (e) {} }
+  G.dayTowns = function () { var t = loadTowns(); return t.day === new Date().toDateString() ? t.today || 0 : 0; };
+  G.allTowns = function () { return loadTowns().total || 0; };
 
   /* ---------- layout ---------- */
   var L = {};
@@ -142,12 +148,13 @@
     var lanes = F.shuffle([0, 1, 2]).slice(0, row.length);
     G.row = { i: i, it: it, t0: performance.now(), x: L.W + 30, done: false, items: row.map(function (o, j) { return { v: o.v, kind: o.kind, why: o.why, lane: lanes[j] }; }) };
     G.rows++; S.item();
+    if (G.twist === 'gold' && Math.random() < 0.34) G.row.items.forEach(function (o) { if (B.judge(LV.id, i, o.v).ok) o.gold = true; });   /* a golden basket: only the right one can be golden */
     G.rowEl = G.row.items.map(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'fc-crate'; b.dataset.v = o.v; b.dataset.lane = o.lane;
       b.setAttribute('aria-label', 'Basket ' + o.v);
       var k = L.k(o.lane), w = L.bw * k, bk = document.createElement('i'); bk.className = 'fc-bk'; b.appendChild(bk);
       var h = sprite(bk, BOX.basket, w); b.style.width = w + 'px'; b.style.height = h + 'px';
-      b.innerHTML += '<span class="fc-tag">' + esc(o.v) + '</span>';
+      b.innerHTML += '<span class="fc-tag' + (o.gold ? ' gold' : '') + '">' + esc(o.v) + '</span>';
       b.style.zIndex = 12 + o.lane * 10; o.el = b; o.w = w; o.h = h;
       b.addEventListener('pointerdown', function (e) { e.stopPropagation(); tapCrate(o); });
       b.style.transform = 'translate(' + (L.W + 30) + 'px,' + (L.lane(o.lane) + L.lh * 0.38 - h) + 'px)'; b.dataset.x = L.W + 30;
@@ -173,89 +180,133 @@
     var got = null; r.items.forEach(function (o) { if (o.lane === G.lane) got = o; });
     land(got);
   }
+  /* THE LESSON'S WAY, in plain words with this fact's own numbers (g3-math times1-4: 9 = ten rows take away one row, 8 = times 4 then
+     double, 7 = 5 rows and 2 more rows, 6 = times 3 then double, 4 = double and double again, 3 = double and one more row) */
+  function way(it) {
+    var a = it.a, b = it.b, T = { T1: [10, 5, 2, 1, 0], T2: [6, 4, 3], T3: [9, 8, 7] }[LV.id] || [9, 8, 7, 6, 4, 3, 5, 2, 10, 1, 0];
+    var k = T.filter(function (n) { return n === a || n === b; })[0]; if (k == null) k = Math.min(a, b);
+    var c = k === a ? b : a, r = a * b;
+    switch (k) {
+      case 0: return { rows: 0, cols: c, steps: ['0 rows of ' + c + ' is nothing.', a + ' × ' + b + ' = 0.'] };
+      case 1: return { rows: 1, cols: c, steps: ['1 row of ' + c + ' is just ' + c + '.'] };
+      case 2: return { rows: 2, cols: c, steps: ['Double ' + c + '.', c + ' + ' + c + ' = ' + r + '.'] };
+      case 5: return { rows: 5, cols: c, steps: ['10 × ' + c + ' = ' + 10 * c + '.', 'Half of ' + 10 * c + ' is ' + r + '.'] };
+      case 10: return { rows: 10, cols: c, steps: ['Write ' + c + '. Put a 0 after it.', 'That is ' + r + '.'] };
+      case 3: return { rows: 3, cols: c, split: 2, steps: ['Double ' + c + ' is ' + 2 * c + '.', 'Add one more ' + c + ': ' + r + '.'] };
+      case 4: return { rows: 4, cols: c, split: 2, steps: ['Double ' + c + ' is ' + 2 * c + '.', 'Double ' + 2 * c + ' is ' + r + '.'] };
+      case 6: return { rows: 6, cols: c, split: 3, steps: ['3 × ' + c + ' is ' + 3 * c + '.', 'Double ' + 3 * c + ' is ' + r + '.'] };
+      case 7: return { rows: 7, cols: c, split: 5, steps: ['5 × ' + c + ' is ' + 5 * c + '. 2 × ' + c + ' is ' + 2 * c + '.', 5 * c + ' + ' + 2 * c + ' = ' + r + '.'] };
+      case 8: return { rows: 8, cols: c, split: 4, steps: ['4 × ' + c + ' is ' + 4 * c + '.', 'Double ' + 4 * c + ' is ' + r + '.'] };
+      case 9: return { rows: 9, cols: c, steps: ['10 × ' + c + ' is ' + 10 * c + '.', 'Take away one ' + c + ': ' + r + '.'] };
+    }
+    return { rows: a, cols: b, steps: [a + ' rows of ' + b + ' is ' + r + '.'] };
+  }
+  /* the picture: rows of the table number, the first part blue and the rest gold, as the lesson splits it */
+  function dots(w, px) {
+    if (!w.rows || !w.cols || w.rows > 10 || w.cols > 10) return '';
+    var h = ''; px = px || 14;
+    for (var r = 0; r < w.rows; r++) for (var c = 0; c < w.cols; c++) h += '<i class="' + (w.split && r >= w.split ? 'g' : '') + '" style="width:' + px + 'px;height:' + px + 'px"></i>';
+    return '<div class="fc-dots" style="grid-template-columns:repeat(' + w.cols + ',' + px + 'px)" role="img" aria-label="' + w.rows + ' rows of ' + w.cols + '">' + h + '</div>';
+  }
+  /* ZOOM AND TRICKS (docs/v2-all/ZOOM-AND-TRICKS.md): a quick right first try makes the cart fly for a moment and the student does a
+     trick; never the same trick twice in a row; no money for speed; a miss never gets one */
+  var TRICKS = [['fc-t-hop', 'Hop!'], ['fc-t-spin', 'Spin!'], ['fc-t-flip', 'Flip!'], ['fc-t-wiggle', 'Wiggle!'], ['fc-t-jump', 'High jump!']], lastTrick = -1;
+  function trick(big) {
+    var n; do { n = Math.floor(Math.random() * TRICKS.length); } while (n === lastTrick); lastTrick = n;
+    var t = TRICKS[n], el = cart.boy; el.classList.remove.apply(el.classList, TRICKS.map(function (x) { return x[0]; })); void el.offsetWidth; el.classList.add(t[0]);
+    var pop = document.createElement('div'); pop.className = 'fc-trick' + (big ? ' big' : ''); pop.textContent = big ? 'Zoom! ' + t[1] : t[1];
+    pop.style.left = (L.cartX + cart.w * 1.2) + 'px'; pop.style.top = (L.lane(G.laneY) - L.lh * 1.4) + 'px'; road.appendChild(pop);
+    K.sound('sfx-whoosh-2', 0.35); setTimeout(function () { pop.remove(); el.classList.remove(t[0]); }, 1000);
+    G.zoom = 1;
+  }
+  var STREAK = ['3 in a row!', 'On fire!', 'Super cart!', 'Unstoppable!'];
   function land(o) {
     var r = G.row; if (!r || r.done) return; r.done = true; clearTimeout(G.fadeT);
     var right = null; r.items.forEach(function (x) { if (B.judge(LV.id, r.i, x.v).ok) right = x; });
     var ok = !!o && B.judge(LV.id, r.i, o.v).ok, f = $('.fc-fact');
-    if (f) { f.classList.remove('dim'); f.classList.add(ok ? 'ok' : 'no'); f.innerHTML = r.it.a + ' × ' + r.it.b + ' = ' + esc(right ? right.v : '') + '<small>' + (ok ? 'Right!' : 'Look again.') + '</small>'; }
+    if (f) { f.classList.remove('dim'); f.classList.add(ok ? 'ok' : 'no'); f.innerHTML = r.it.a + ' × ' + r.it.b + ' = ' + esc(right ? right.v : '') + '<small>' + (ok ? 'Right!' : 'This is the answer.') + '</small>'; }
     F.note(r.it, ok, ok ? null : o);
-    var res = P.answer(ok);
+    var res = P.answer(ok), quick = ok && !r.helped && performance.now() - r.t0 < (BASE_T * 1000) * 0.55;
     if (ok) {
-      G.inRoadRight++; G.roadRight++; G.caught++; G.skipped += r.items.length - 1;
+      G.inRoadRight++; G.roadRight++; G.caught++; G.skipped += r.items.length - 1; G.kind = null;
       var el = o.el; S.right(el); K.sound('game-sfx-sparkle', 0.5); K.music.level(S.streak);
+      /* the catch: a short freeze, a small kick of the road, the basket flies into the cart */
+      G.freeze = 0.12; road.classList.remove('fc-kick'); void road.offsetWidth; road.classList.add('fc-kick');
       var dx = L.cartX + cart.w * 0.4 - parseFloat(el.dataset.x || 0), dy = (L.lane(G.lane) - L.lh * 0.6) - parseFloat(el.dataset.y || 0);
       el.classList.add('hit'); el.style.transform = 'translate(' + (parseFloat(el.dataset.x) + dx) + 'px,' + (parseFloat(el.dataset.y) + dy) + 'px) scale(.3)'; el.style.opacity = 0;
-      G.pose = BOX.cheer; setTimeout(function () { G.pose = null; }, 500);
+      if (o.gold) { G.gold++; S.banner('<b>A golden basket!</b>'); K.sound('game-sfx-crystal', 0.6); }
+      if (quick) trick(S.streak > 0 && S.streak % 4 === 0); else { G.pose = BOX.cheer; setTimeout(function () { G.pose = null; }, 500); }
+      if (S.streak >= 3 && S.streak % 3 === 0) setTimeout(function () { S.banner('<b>' + STREAK[(S.streak / 3 - 1) % STREAK.length] + '</b>'); }, 300);
+      if (G.friend) G.friend.classList.add('fc-cheer');
       r.items.forEach(function (x) { if (x !== o) { x.el.style.opacity = 0.35; } });
-      next(650, res);
+      next(quick ? 420 : 650, res);
     } else {
+      /* a miss costs: the cart stops, one basket falls out of it, the streak ends */
       S.wrong(o ? o.el : f); K.sound('game-sfx-stone-2', 0.4); G.stall = 0.05; G.pose = BOX.oops; setTimeout(function () { G.pose = null; }, 900);
+      if (G.inRoadRight > 0) { G.inRoadRight--; S.filled = Math.max(0, S.filled - 1); S.redraw(); }
       if (o) o.el.classList.add('bump');
-      if (right) right.el.style.outline = '4px solid #2e9e4f', right.el.style.borderRadius = '18px';
-      var line = o ? o.why : right.v + ' went by. Catch it next time.';
-      why(o || right, line);
+      if (right) right.el.classList.add('fc-right');
+      why(r.it, o ? o.why : 'You let ' + right.v + ' go by.');
       G.queue.push({ i: r.i, due: G.rows + 2 });   /* it comes back 2 facts later */
       var k = r.it.a + 'x' + r.it.b; G.missed[k] = (G.missed[k] || 0) + 1;
-      if (res.stuck) { setTimeout(function () { howTo(r.it, true); }, 1300); return; }
-      if (G.missed[k] === 2) { setTimeout(function () { twice(r.it); }, 1300); return; }
-      next(1700, res);
+      var sameKind = o && o.kind && G.kind === o.kind; G.kind = o ? o.kind : null;
+      if (res.stuck) { setTimeout(function () { howTo(r.it, true); }, 2300); return; }
+      if (G.missed[k] === 2 || sameKind) { G.kind = null; setTimeout(function () { twice(r.it); }, 2300); return; }
+      next(2300, res);
     }
   }
-  function why(o, line) {
-    var w = document.createElement('div'); w.className = 'fc-why'; w.textContent = line;
-    var x = Math.max(150, Math.min(L.W - 150, parseFloat(o.el.dataset.x || L.catchX) + o.w / 2)), y = parseFloat(o.el.dataset.y || L.top) - 34;
-    w.style.left = x + 'px'; w.style.top = Math.max(L.top - 40, y) + 'px'; w.style.zIndex = 60; road.appendChild(w);
-    S.speak(line); setTimeout(function () { w.remove(); }, 1900);
+  /* the reason for a miss: one plain line and the lesson's picture of the fact, under the fact card (the right basket stays in view) */
+  function why(it, line) {
+    var w = document.createElement('div'); w.className = 'fc-why'; var wy = way(it);
+    w.innerHTML = '<b>' + esc(line) + '</b>' + dots(wy, L.phone ? 8 : 10);
+    w.style.zIndex = 60; ui.appendChild(w);
+    S.speak(line); setTimeout(function () { w.remove(); }, 2200);
   }
   function clearRow() { G.rowEl.forEach(function (b) { b.remove(); }); G.rowEl = []; G.row = null; }
-  function next(ms, res) {
+  function next(ms) {
     G.wait = setTimeout(function () {
-      clearRow(); G.inRoad++;
-      if (G.inRoad >= ROAD) return town();
-      if (session.done()) return town();
+      clearRow();
+      if (G.inRoadRight >= ROAD) return town(true);
+      if (session.done()) return town(false);
       spawn();
     }, ms);
   }
 
-  /* ---------- How to do it: the lesson's own way (SKYHELP: the same steps as g3-math times1-4) ---------- */
-  /* the lesson's picture: rows of the table number (7 × 6: 7 rows of 6), the first part blue and the rest gold, as the lesson splits it */
-  function dots(a, b) {
-    if (a > 10 || b > 10 || !a || !b) return '';
-    var split = { 3: 2, 4: 2, 6: 3, 7: 5, 8: 4 }[a] || 0, h = '';
-    for (var r = 0; r < a; r++) for (var c = 0; c < b; c++) h += '<i class="' + (split && r >= split ? 'g' : '') + '"></i>';
-    return '<div class="fc-dots" style="grid-template-columns:repeat(' + b + ',14px)" role="img" aria-label="' + a + ' rows of ' + b + '">' + h + '</div>';
-  }
+  /* ---------- How to do it: the lesson's own way, with this fact's numbers and its picture ---------- */
   function howTo(it, stuck) {
     G.mode = 'help'; session.pause(); K.music.level(0);
-    var si = SB.item(it.sky, it.si), steps = H.steps(si), T = { T1: [10, 5, 2, 1, 0], T2: [6, 4, 3], T3: [9, 8, 7] }[LV.id] || [9, 8, 7, 6, 5, 4, 3, 2],
-      k = T.filter(function (n) { return n === it.a || n === it.b; })[0], rows = k == null ? Math.min(it.a, it.b) : k, cols = rows === it.a ? it.b : it.a;
+    var wy = way(it), right = B.judge(LV.id, it.i, '\u0000').right;
     var panel = document.createElement('div'); panel.className = 'fc-panel fc-how';
-    panel.innerHTML = '<h2>' + (stuck ? 'Slow down. Here is how.' : 'How to do it') + '</h2><p><b>' + it.a + ' × ' + it.b + '</b></p>' +
-      '<ol>' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' + dots(rows, cols) +
-      '<p><b>' + it.a + ' × ' + it.b + ' = ' + esc(B.judge(LV.id, it.i, '\u0000').right) + '</b></p><button class="st-go" type="button">Back on the road</button>';
-    var cover = document.createElement('div'); cover.className = 'fc-cover'; cover.appendChild(panel); ui.appendChild(cover); S.speak(steps.join(' '));
+    panel.innerHTML = '<h2>' + (stuck ? 'Let\u2019s learn this one.' : 'How to do it') + '</h2><p class="fc-big">' + it.a + ' × ' + it.b + '</p>' + dots(wy, L.phone ? 16 : 20) +
+      '<ol>' + wy.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+      '<p class="fc-big">' + it.a + ' × ' + it.b + ' = ' + esc(right) + '</p><button class="st-go" type="button">Back on the road</button>';
+    var cover = document.createElement('div'); cover.className = 'fc-cover'; cover.appendChild(panel); ui.appendChild(cover); S.speak(wy.steps.join(' '));
     [].forEach.call(document.querySelectorAll('.fc-why'), function (w) { w.remove(); });
     panel.querySelector('.st-go').onclick = function () { K.hush(); cover.remove(); G.mode = 'play'; session.go(); if (stuck) P.step = 0; next(200); };
   }
+  /* the same fact (or the same kind of mistake) twice: the gold button opens the lesson's way */
   function twice(it) {
     G.mode = 'help'; session.pause();
-    K.miss({ host: document.body, line: it.a + ' × ' + it.b + ' slipped twice. See how.', howTo: function (h) { h.close(true); G.mode = 'play'; howTo(it, false); },
-      onGo: function () { G.mode = 'play'; session.go(); next(200); } });
+    K.miss({ host: document.body, at: 'top', line: 'You missed ' + it.a + ' × ' + it.b + ' again. Learn it now.', go: 'Learn it',
+      onGo: function () { howTo(it, false); } });
   }
 
-  /* ---------- a town: the stall fills (GKIT.payoff), then the next road ---------- */
-  function town() {
-    G.mode = 'town'; session.pause(); clearRow();
-    var stars = G.roadRight >= 9 ? 3 : G.roadRight >= 7 ? 2 : 1, last = session.done(), pl = PLACES[G.road % PLACES.length];
+  /* ---------- a town: the stall fills only with baskets caught right (GKIT.payoff), then the next road ---------- */
+  function town(full) {
+    G.mode = 'town'; session.pause(); clearRow(); K.music.play('game-music-play');
+    if (full) { G.towns++; saveTowns(); }
+    var stars = G.roadRight >= ROAD + 0 && G.rows - G.roadStart <= ROAD + 1 ? 3 : G.rows - G.roadStart <= ROAD + 4 ? 2 : 1, last = session.done(), pl = PLACES[G.road % PLACES.length];
     var who = F.shuffle(KIDS.slice()).slice(0, 2).map(function (k, j) { return { pic: k, alt: 'A boy jumps for joy', side: j ? 'right' : 'left' }; });
-    K.payoff({ bg: last ? 'g1-shabbos-street-bg' : pl.town, alt: 'A town street in the sun', who: who, stars: stars,
-      line: last ? 'All the towns have fruit. Good Shabbos!' : 'The stall is full. On to the next town!', go: last ? (FROM_LESSON ? 'Back to the lesson' : 'Done') : 'Next road',
-      onDone: function () { if (last) return end(); G.road++; G.inRoad = 0; G.roadRight = 0; G.inRoadRight = 0; S.filled = 0; S.redraw(); top(); G.mode = 'play'; session.go(); spawn(); } });
+    var line = full ? (last ? 'The last stall is full. Good Shabbos!' : 'The stall is full. On to the next town!') : 'The sun has set. Good Shabbos!';
+    K.payoff({ bg: last ? 'g1-shabbos-street-bg' : pl.town, alt: 'A town street in the sun', who: full ? who : [], stars: full ? stars : 0, line: line,
+      go: last ? 'Next' : 'Next road',
+      onDone: function () { if (last) return end(); G.road++; G.roadRight = 0; G.inRoadRight = 0; G.roadStart = G.rows; S.filled = 0; S.redraw(); top(); G.mode = 'play'; session.go(); roadTwist(); spawn(); } });
   }
   function end() {
     G.mode = 'end'; K.music.stop(); var rep = F.report();
-    ui.innerHTML = '<div class="fc-panel"><h1>Good Shabbos!</h1><p>You caught <b>' + rep.right + '</b> right baskets.</p><p>You skipped <b>' + G.skipped + '</b> wrong ones.</p>' +
-      S.finish(rep.right >= 3 * ROAD ? 3 : rep.right >= ROAD ? 2 : 1) + '<button class="st-go" type="button">' + (FROM_LESSON ? 'Back to the lesson' : 'Done') + '</button></div>';
+    ui.innerHTML = '<div class="fc-cover"><div class="fc-panel"><h1>Good Shabbos!</h1><p class="fc-big">You filled <b>' + G.dayTowns() + '</b> ' + (G.dayTowns() === 1 ? 'town' : 'towns') + ' today.</p>' +
+      '<p>' + rep.right + ' right baskets. ' + G.skipped + ' wrong ones you did not take.' + (G.gold ? ' ' + G.gold + ' golden.' : '') + '</p>' +
+      S.finish(G.dayTowns() >= 4 ? 3 : G.dayTowns() >= 2 ? 2 : G.dayTowns() >= 1 ? 1 : 0) + '<button class="st-go" type="button">' + (FROM_LESSON ? 'Back to the lesson' : 'Done') + '</button></div></div>';
     try { localStorage.setItem('focus-cart-report', JSON.stringify({ day: new Date().toDateString(), level: LV.id, report: rep })); } catch (e) {}
     ui.querySelector('.fc-panel > .st-go').onclick = back;
   }
@@ -263,7 +314,7 @@
 
   /* ---------- the screens ---------- */
   function top() {
-    ui.innerHTML = '<div class="fc-top">' + S.hud() + '<div class="fc-map" aria-label="The road to Shabbos"><span>Shabbos</span><i><b style="width:' + Math.round(session.part() * 100) + '%"></b></i>' +
+    ui.innerHTML = '<div class="fc-top">' + S.hud() + '<div class="fc-map" aria-label="The road to Shabbos"><span>Town ' + (G.road + 1) + '</span><i><b style="width:' + Math.round(session.part() * 100) + '%"></b></i>' +
       '<button class="fc-small fc-set" type="button">Settings</button></div></div><div class="fc-fact" aria-live="polite"></div>';
     S.wire(); ui.querySelector('.fc-set').onclick = settings;
   }
@@ -274,7 +325,7 @@
       p.innerHTML = '<h2>Settings</h2>' +
         '<div class="fc-switch"><span>Steering</span><button class="fc-small" data-k="steer" aria-pressed="' + prefs.steer + '">' + (prefs.steer ? 'On' : 'Off') + '</button></div>' +
         '<div class="fc-switch"><span>Speed</span><button class="fc-small" data-k="speed" aria-pressed="' + prefs.speed + '">' + (prefs.speed ? 'On' : 'Off') + '</button></div>' +
-        '<p>Off: tap the basket with the answer.</p><button class="st-go" type="button">Back</button>';
+        '<p>With these off, the baskets wait for you. Tap the right one.</p><button class="st-go" type="button">Back</button>';
       [].forEach.call(p.querySelectorAll('[data-k]'), function (b) { b.onclick = function () { prefs[b.dataset.k] = !prefs[b.dataset.k]; prefs.save(); draw(); }; });
       p.querySelector('.st-go').onclick = function () { cover.remove(); if (was === 'play') { G.mode = 'play'; session.go(); } };
     }
@@ -314,10 +365,22 @@
       { bg: 'g1-shabbos-street-bg', alt: 'A long street to town', line: 'Pull the cart. Catch the answer. Skip the wrong ones.', who: [{ pic: 'kabc-dovid-happy', alt: 'A boy', side: 'left' }, { pic: 'kabc-tzvi-happy', alt: 'A boy', side: 'right' }] }
     ], onDone: function () { try { localStorage.setItem('focus-cart-opened', new Date().toDateString()); } catch (e) {} play(); } });
   }
+  /* SOMETHING NEW EVERY ROAD (GREAT-GAMES 7): a friend who cheers, golden baskets, lamps that light, and the last road at sunset */
+  var TWISTS = ['plain', 'friend', 'gold', 'lamps'];
+  function roadTwist() {
+    if (G.friend) { G.friend.remove(); G.friend = null; }
+    G.twist = TWISTS[G.road % TWISTS.length];
+    G.lastRoad = G.road > 0 && session.left() < 160000;
+    if (G.twist === 'friend') { var f = document.createElement('img'); f.className = 'fc-friend'; f.src = pic(KIDS[(G.road / 4 | 0) % KIDS.length]); f.alt = 'A friend cheers by the road';
+      road.appendChild(f); G.friend = f; f.addEventListener('animationend', function () { f.classList.remove('fc-cheer'); }); }
+    var say = G.lastRoad ? 'The last road! The sun is going down.' : { friend: 'A friend waits on this road.', gold: 'Look for golden baskets!', lamps: 'Light the lamps on this road.', plain: '' }[G.twist];
+    if (G.lastRoad) K.music.play('game-music-boss');
+    if (say) setTimeout(function () { S.banner('<b>' + say + '</b>'); S.speak(say); }, 300);
+  }
   function play() {
     P = F.pressure({ steps: STEPS, every: 4, warm: { first: 10, need: 8 } });
     G.inRoad = 0; G.roadRight = 0; G.inRoadRight = 0;
-    top(); G.mode = 'play'; session.go(); spawn();
+    G.roadStart = G.rows; top(); G.mode = 'play'; session.go(); roadTwist(); spawn();
   }
 
   /* ---------- input: arrows, W and S, a tap on a lane, a swipe ---------- */
@@ -346,7 +409,7 @@
   }
   var pat = null;
   function draw() {
-    var W = L.W, Hh = L.H, part = session ? session.part() : 0, pl = PLACES[G.road % PLACES.length];
+    var W = L.W, Hh = L.H, part = session ? Math.max(session.part(), G.lastRoad ? 0.9 : 0) : 0, pl = PLACES[G.road % PLACES.length];
     /* the sky: day, then gold, then dusk as Shabbos comes */
     cover(img('game-sky-day-1'), 0, 0, W, L.top + 20);
     if (part > 0.35) cover(img('game-sky-gold-1'), 0, 0, W, L.top + 20, Math.min(1, (part - 0.35) / 0.3));
@@ -357,7 +420,9 @@
     for (var k = Math.floor(off / step) - 1; k * step - off < W + step; k++) {
       var x = k * step - off, n = ((k % 6) + 6) % 6;
       if (n === 1 || n === 4) { var hb = BOX.houses[(k >>> 0) % 3], s = L.lh * 1.25 / (hb[4] - hb[2]); if (hs.naturalWidth) cx.drawImage(hs, hb[1], hb[2], hb[3] - hb[1], hb[4] - hb[2], x, L.top - (hb[4] - hb[2]) * s + 6, (hb[3] - hb[1]) * s, (hb[4] - hb[2]) * s); }
-      else { var lb = BOX.lamp, s2 = L.lh * 1.15 / (lb[4] - lb[2]); if (lp.naturalWidth) cx.drawImage(lp, lb[1], lb[2], lb[3] - lb[1], lb[4] - lb[2], x + 200, L.top - (lb[4] - lb[2]) * s2 + 8, (lb[3] - lb[1]) * s2, (lb[4] - lb[2]) * s2); }
+      else { var lb = BOX.lamp, s2 = L.lh * 1.15 / (lb[4] - lb[2]), ly = L.top - (lb[4] - lb[2]) * s2 + 8; if (lp.naturalWidth) cx.drawImage(lp, lb[1], lb[2], lb[3] - lb[1], lb[4] - lb[2], x + 200, ly, (lb[3] - lb[1]) * s2, (lb[4] - lb[2]) * s2);
+        if (G.twist === 'lamps' && G.inRoadRight > 0) { var gx = x + 200 + (lb[3] - lb[1]) * s2 / 2, gy = ly + 28 * s2 * 4, rr = 18 + 6 * G.inRoadRight, gg = cx.createRadialGradient(gx, gy, 2, gx, gy, rr);   /* light only: the lamps glow as the stall fills */
+          gg.addColorStop(0, 'rgba(255,220,120,.85)'); gg.addColorStop(1, 'rgba(255,200,90,0)'); cx.fillStyle = gg; cx.fillRect(gx - rr, gy - rr, rr * 2, rr * 2); } }
     }
     /* the road: the trail picture, moving under the cart */
     var t = img('game-tex-trail');
@@ -377,7 +442,9 @@
     if (G.mode === 'play' || G.mode === 'start') {
       var kn = P ? P.knobs() : STEPS[0], sp = (L.W - L.catchX) / (BASE_T / (prefs.speed ? kn.speed : 0.85));
       G.stall = Math.min(1, G.stall + dt / 1.2);
-      var v = sp * (G.mode === 'play' ? G.stall : 0.35);
+      if (G.freeze > 0) { G.freeze -= dt; dt = 0; }
+      G.zoom = Math.max(0, G.zoom - dt / 1.1);
+      var v = sp * (G.mode === 'play' ? G.stall : 0.35) * (1 + G.zoom * 1.2);
       if (G.mode === 'play' && G.row && !G.row.done) {
         var stopAt = prefs.speed ? -1e9 : L.catchX + 40;   /* speed off: the baskets wait in front of the cart */
         G.row.x = Math.max(stopAt, G.row.x - v * dt);
@@ -392,6 +459,7 @@
       o.el.dataset.x = x; o.el.dataset.y = y; o.el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     });
     if (G.mode === 'play') { var b = ui.querySelector('.fc-map b'); if (b) b.style.width = Math.round(session.part() * 100) + '%'; }
+    if (G.friend) { var fh = L.lh * 1.5; G.friend.style.height = fh + 'px'; G.friend.style.left = (L.W * (L.phone ? 0.62 : 0.5)) + 'px'; G.friend.style.top = (L.top - fh + 6) + 'px'; }
     draw(); if (cart.el) placeCart(false);
     requestAnimationFrame(tick);
   }
