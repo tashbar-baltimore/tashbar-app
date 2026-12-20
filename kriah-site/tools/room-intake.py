@@ -7,7 +7,7 @@ For every arrived file named kk-room-*, kk-door-* or kk-icon-* (and nothing else
   - a picture that came on a flat green (#00FF00) or magenta (#FF00FF) background instead of a transparent one gets its
     background taken out (soft edge, the green or magenta spill taken off the outline);
   - the original is NOT kept in the project (HoS 2026-12-18); its name goes to kriah-site/orders/RECEIVED.txt;
-  - the app-ready picture goes to art/pics/ as WebP (at most 1,100 px wide and 200 KB, the library's limits):
+  - the app-ready picture goes to art/pics/ as WebP (at most 1,100 px wide and 150 KB (ROOMS-ART 2026-12-20; the library allows 200)):
       a room (wait, glory, secret) and its stand lip are 2048 x 1152 and are kept sharp as two halves, <name>-1.webp (left) and
       <name>-2.webp (right), 1024 x 1152 each, the way the 3D road pictures are sliced (tools/site-art.js copies both);
       a door frame or leaf: 825 x 1100; a light, an icon, a trophy, a jewel, a shield: 512 x 512; a name plate: 1024 x 320;
@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 ART = os.environ.get('KK_ART') or os.path.join(ROOT, 'art')          # KK_ART / KK_ROOMS: only for a dry run in a scratch folder
 ROOMS_JSON = os.environ.get('KK_ROOMS') or os.path.join(ROOT, 'kriah-site', 'public', 'rooms.json')
-PIC_MAX, ORIG_MAX = 195 * 1024, int(1.45 * 1024 * 1024)
+PIC_MAX, ORIG_MAX = 150 * 1024, int(1.45 * 1024 * 1024)
 NAME = re.compile(r'^kk-(room|door|icon)-[a-z0-9-]+\.png$')
 
 

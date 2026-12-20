@@ -107,7 +107,7 @@ if(process.env.SIM_SWEEP){ const skills = [...new Set(SEQ.flatMap(s=>s.teaches||
   ok(!slow.length, 'a forgotten skill cost more than 12 extra days: ' + slow.join(', '));
   ok(!SWEPT.never.length, 'a skill never read again after its lesson, even 14 days after the course (a gap nothing would find): ' + SWEPT.never.join(' ')); }
 /* 4d. a boy who fails a lesson's check twice: the second time it comes back the check is new items (check2), then he passes */
-for(const id of ['n:ג','n:ל','n:pasach','n:sheva2']){ const k = SEQ.findIndex(s=>s.id===id), checks = [];
+for(const id of ['n:ג+ד','n:ל+מ+ם','n:kometz+pasach','n:sheva2']){ const k = SEQ.findIndex(s=>s.id===id), checks = [];
   const B = boy('Fails '+id+' twice', {slip:(x, d, B) => (B.tries||0) < 2 && (SEQ[k].teaches||[]).includes(x) && B.inCheck ? '?' : null});
   Y.placeApply(B.S, k, 1); SEQ.slice(0,k).forEach(s => (s.teaches||[]).concat(s.beats||[]).forEach(x => B.knows.add(x)));
   for(let d=2; d<12 && C.at(B.S)===k; d++){ const L = C.lesson(C.next(B.S), B.S, d); checks.push((L.check||[]).map(x=>x.show+'|'+(x.ask||'')).sort().join(',')); B.inCheck = true; const r = day(B, d, {quiet:true}); B.inCheck = false; if(!r.pass) B.tries = (B.tries||0)+1; }
@@ -138,7 +138,7 @@ for(const k of [atId('n:sheva'), atId('n:chirik'), atId('ph:0')]){ const knows =
   ok(r.seen.filter(x=>x.again && x.skill===r.seen[2].skill).length===1 && r.seen.find(x=>x.again).show!==r.seen[2].show, `nervous slip: his slip on ${r.seen[2].show} was not asked again once with a different item`);
   ok(!r.fix && r.n < 200, `nervous slip: ${r.n} items, fix ${r.fix}`); PLACE5B++; }
 // (2) a boy who guesses: reads the first lessons, then guesses (right 1 time in 3); a lucky guess never moves him more than a lesson past what he knows
-for(const k of [6, 12, atId('n:pasach'), atId('n:segol')]) for(const seed of [0,1,2]){ const knows = knowsBefore(k);
+for(const k of [6, 12, atId('n:kometz+pasach'), atId('n:segol')]) for(const seed of [0,1,2]){ const knows = knowsBefore(k);
   const r = placeRun((it,n)=>pReads(knows,it) || (n+seed)%3===0);
   let want = k; while(want < SEQ.length-1 && !(SEQ[want].teaches||[]).some(id=>!knows.has(id))) want++;
   ok(r.start>=want && r.start<=want+1 && !r.fix, `guesser: knows to ${SEQ[k].id} (seed ${seed}), placed at ${SEQ[r.start].id}${r.fix?' fixing '+r.fix:''}`);
@@ -146,7 +146,7 @@ for(const k of [6, 12, atId('n:pasach'), atId('n:segol')]) for(const seed of [0,
 // (3) a boy who knows every letter (and Kometz, and the closed beat) but no other nekudah: he starts at Pasach
 { const knows = id => /^L:/.test(id) || id==='N:kometz' || /^B:.ָ$/.test(id) || /^B:..ָ$/.test(id) || id==='RU:closed';
   const r = placeRun(it=>[...C.skillsOf(it.show, it.kind, it.answer)].every(knows));
-  ok(r.lesson.id==='n:pasach' && !r.fix, `letters, no nekudos: placed at ${r.lesson.id}`);
+  ok(r.lesson.id==='n:kometz+pasach' && !r.fix, `letters, no nekudos: placed at ${r.lesson.id}`);
   ok(/every letter/.test(r.line) && /Kometz/.test(r.line) && /Pasach/.test(r.line), `letters, no nekudos: the grown-up's sentence: "${r.line}"`); PLACE5B++; }
 // (4) one hole in the middle: reads to Chirik, but every Veis is read as Beis. He starts at Chirik; his first day is a short fix of Veis
 for(const k of [atId('n:chirik'), atId('n:sheva')]){ const knows = knowsBefore(k); [...knows].filter(id=>id==='L:ב' || /^B:ב[^\u05BC]/.test(id)).forEach(id=>knows.delete(id));
@@ -160,19 +160,19 @@ for(const k of [atId('n:chirik'), atId('n:sheva')]){ const knows = knowsBefore(k
 // (4b) a boy who reads nothing yet: it ends after his first 3 cards, kindly, at the first lesson
 { const r = placeRun(()=>false); ok(r.start===0 && r.n<=3, `reads nothing: ${r.n} cards, placed at ${r.start}`); PLACE5B++; }
 // (4c) REVIEW 2026-12-18: a lone hole never moves him past what no card asked (a skill whose items all need the hole is not known)
-for(const [k, gap, want] of [['ph:2','L:ו','ph:1'], ['n:chataf','L:ך','n:kaf-sheva'], [10,'N:kometz',0]]){ const kk = typeof k==='number' ? k : atId(k), knows = knowsBefore(kk);
+for(const [k, gap, want] of [['ph:2','L:ו','ph:1'], ['n:chataf','L:ך','n:kaf-sheva'], ['set:b1:3','N:kometz','n:kometz+pasach']]){ const kk = typeof k==='number' ? k : atId(k), knows = knowsBefore(kk);
   [...knows].filter(id => id===gap || (gap.startsWith('L:') && id.startsWith('B:'+gap.slice(2)) && !/^B:.\u05BC/.test(id))).forEach(id=>knows.delete(id));
   const r = placeRun(it=>pReads(knows,it)), w = typeof want==='number' ? want : atId(want);
   ok(r.start===w, `no ${gap}, reads to ${SEQ[kk].id}: placed at ${SEQ[r.start].id}, not ${SEQ[w].id} ("${r.line}")`); PLACE5B++; }
 // (4d) a re-ask is never the very same card; a strong reader is done in at most 80 cards
 { const r = placeRun(it=>!['siddur','chumash'].includes(it.sec) || it.again);
   ok(r.seen.filter(x=>x.again).every(a => !r.seen.some(x=>!x.again && x.skill===a.skill && x.show===a.show)), 'a re-ask showed the same card again');
-  for(const k of [45, 62, 66]){ const q = placeRun(it=>pReads(knowsBefore(k),it)); ok(q.n <= 80, `a boy who reads to ${SEQ[k].id} took ${q.n} cards (about 2 minutes: at most 80)`); } PLACE5B++; }
+  for(const k of [atId('n:kubutz'), atId('ch:0'), SEQ.length-1]){ const q = placeRun(it=>pReads(knowsBefore(k),it)); ok(q.n <= 80, `a boy who reads to ${SEQ[k].id} took ${q.n} cards (about 2 minutes: at most 80)`); } PLACE5B++; }
 // (5) starting earlier, by the grown-up's choice, before the hole: no repair (he meets Veis in its lesson)
 { const B = boy('Earlier start'); Y.placeApply(B.S, 1, 1, 'L:ב'); ok(!Y.today(B.S, 2).repair, 'a start before the hole still repairs it first'); }
 
 /* 6. a boy placed at the Nekudos Tower walks to the end */
-{ const B = boy('Placed at the Tower'), first = SEQ.findIndex(s=>s.id==='n:pasach');
+{ const B = boy('Placed at the Tower'), first = SEQ.findIndex(s=>s.id==='n:kometz+pasach');
   SEQ.slice(0, first).forEach(s => (s.teaches||[]).concat(s.beats||[]).forEach(id => B.knows.add(id)));
   Y.placeApply(B.S, first, 1); ok(C.at(B.S)===first, 'Tower boy: placement not applied');
   run(B, 120); ok(done(B), 'Tower boy did not finish: ' + B.log.filter(x=>x.endsWith('-')).slice(0,4).join(' '));

@@ -41,6 +41,7 @@ module.exports = {
   'abp-nek-cholam': ['מ', 'cholam'],
   'abp-nek-kometz': ['מ', 'kometz'],
   'abp-nek-kometz-alef': ['א', 'kometz'],
+  'abp-nek-kometz-on-alef': ['א', 'kometz'],   // KRIAH-NEK-2, 2026-12-20 (01RmCu9p): looked at: one Alef, a blue T under it, a boy beside
   'abp-nek-kubutz': ['מ', 'kubutz'],
   'abp-nek-pasach': ['מ', 'pasach'],
   'abp-nek-segol': ['מ', 'segol'],
@@ -300,5 +301,96 @@ module.exports = {
   'ycw-k-summit',
   'ycw-k-trophies',
   'ycw-k-vault',
+  'kk-icon-shield',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-land-bridge',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-land-chumash',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-land-fortress',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-land-fortress2',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-land-letters3',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-land-secrets',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-land-siddur',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-land-tower',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-land-tower2',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-land-tower3',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-avatiach',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-balonim',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-challah',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-chataf-plank',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-chirik-pearl',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-cholam-moon',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-gevinah',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-havdalah',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-kometz-table',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-kubutz-stones',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-lulav',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-matzah',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-ner',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-pasach-plank',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-perach',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-rimon',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-sefer',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-segol-nest',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-shabbos-candles',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-sheva-lanterns',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-shield-bridge',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-shield-fortress',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-shield-fortress2',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-shield-letters3',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-shield-secrets',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-shield-tower2',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-shield-tower3',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-shofar',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-sufganiyah',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-tallis',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-tzeirei-eggs',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-vered',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-yad',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-teach-zayis',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-3: looked at against its order, no letter, number or writing
+  'kk-door-bridge-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-bridge-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-bridge-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-chumash-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-chumash-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-chumash-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-fortress-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-fortress-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-fortress-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-fortress2-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-fortress2-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-fortress2-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-garden-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-garden-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-garden-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-letters3-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-letters3-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-letters3-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-light',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-mine-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-mine-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-mine-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-secrets-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-secrets-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-secrets-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-siddur-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-siddur-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-siddur-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-tower-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-tower-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-tower-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-tower2-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-tower2-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-tower2-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-tower3-frame',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-tower3-left',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-door-tower3-right',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-icon-chest',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-icon-crown',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-icon-key',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-icon-lamp',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-icon-plate-gold',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-icon-plate',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-icon-scroll',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-room-mine-glory',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-room-mine-wait',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
  ]
 };

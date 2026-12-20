@@ -48,6 +48,12 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   sign-up agreement; please play the pre-live link (`docs/kriah/PRELIVE-TEST.md`).
 
 ## Seats
+### CURRICULUM (session_01RmCu9r5RXoTh17oU3uDMaM, 2026-12-20): the course to the 2.0 Kriyah plan (docs/kriah/CURRICULUM-PROMPT.md)
+- Done: the new ladder on paper, `docs/kriah/LADDER.md` (Parts A-H on the 10 lands; which lessons stay, move, are new).
+- Next: Part A in course.js (lands 0-2 letters alone, a few a lesson; `cmp:` side by side; dot pairs), its items, carry, placement.
+- Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
+- For the rebbe: Part B order, Part D steps, rule examples, Part G as built, new word lists, new recordings (LADDER section 6).
+
 ### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)
 ### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
 - system.js: a miss is re-asked later with another item (`againItem`); hole = 2 misses; 2 holes end it; nothing right in 3 cards ends
@@ -113,13 +119,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Done: wins, welcome back, calm, chest, shield, his shelf in My palace, land-won line.
 - Waits on: secret places (KRIAH-HEART-1, 3 of 10), his own room (a picture), the moon shield (HoS).
 
-### ROOMS-ART (kriah-site/orders/, art/, tools/room-intake.py, rooms.json) - session_011PPoh4 since 05:36 UTC 12-18 (from 01AAtYyp)
-- Done: all 11 land rooms + 9 secret places (ROOMS-1: 70 of 73; 7 rooms by 011PPoh4, looked at in the app at 1366/390, 0 errors). Lights fitted by
-  eye against art/pics webp (it holds the object at HALF its box; never size from originals); a phone without `phone` gets one spot per light in 2 columns above the card (room.js cols); a spot may carry its own size [x,y,size] (room.js); Tower Top has a phone row. Mine: stand, shield, jewel, trophy.
-- HOS QUESTION: his own room (kk-room-mine-wait/glory/spots): a tiny castle banner in the window has a gold emblem that may read as a cross (or a sword); left OUT of art/ until answered (rule g). Its stand box: [40.1,60.0,19.7,5.4].
-- Next: Art Inbox (Drive `parentId = '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W' and createdTime > '2026-12-18T03:37:00Z'`): door leaves (KRIAH-ROOMS-2).
-- Waits on: the image account; `orders/KRIAH-NEK-2.md` to be SENT by a session with the image-account address.
-- REVIEW 03:38 UTC (session_01RHWB4A): the Listening Garden room (4bca1dc) looked at: 12 bell lights, no people, writing or symbols, halves join: right.
+### ROOMS-ART (orders, art/, room-intake.py, rooms.json, teach.js) - session_01RmCu9pagcmCzW3DWYhsirY since 2026-12-20 (from 011PPoh4)
+- HoS RULE 2026-12-20 (PROMPT 6, WORLD-PLAN 3): every room, door, icon and landscape teaches its land (nekudah-shaped objects, letters by code on blank spots, things that start with its letters' sounds); magnificent first, 3-6 per room.
+- Done 12-20: the 48 Art Inbox pictures in (12 doors + door light, 8 icons, his own room wait/glory/spots); each looked at against its order; ROOMS-1 73/73, ROOMS-2 45/45, HEART-1 10/10 ARRIVED (nothing left to re-ask). His room's cross-like banner emblem painted out to plain blue (HOS QUESTION closed). rooms.json `mine`: stand + 13 spots (spot 0 = the plaque). Pictures now at most 150 KB. Catalog 0 problems.
+- Next: (1) when the re-asked ROOMS-3 pictures come (ugah, tzitzis, shield-tower) and the 4 added (dag, keser, kiddush-cup, tapuach): `python3 -I kriah-site/tools/teach-intake.py <folder>`, crop to the painted edge (as done for the others), catalog rows, picture-hebrew rows, then add them to teach.js SOUND (Ayin, Tzadik, Daled, Kaf, Kuf, Tuf) and SHIELDS (tower). (2) Hand the landscapes to seat WORLD (below). (3) Then the new Kriyah rules the HoS says are coming.
+- Waits on: the HoS image account (limit reached on 2026-12-20; re-asked in thread 1a291a1c12a400e4). Nothing else.
 ### ROOMS-STAGE (quest.js, room.js, site.css lesson parts)
 - Done: painted rooms in lessons (lights fitted, dim/glow, phone lists + `phoneSize`, the secret glide on a phone, fit(): picture then Hebrew with floors, re-fit after the word picture); Fortress, Bridge, Golden Gate looked at as a boy. Garden: nothing to set up (no listening lessons). Scheduled check-ins stopped 05:15 (session_01NmKrTkgs).
 - Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
@@ -145,12 +149,13 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Next: step 2, the K Kriyah pictures into `art/` with catalog rows; then the Garden moves, Train first.
 - Waits on: HOS QUESTIONS 1-4 (INTO-2.0 section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).
 ### SHIP (the branch, the one pull request) session_01BjtXCR4nEzGShwzMFntkfE took over 17:10 UTC 12-18 (before: 01AAtYynoJjwKceXgeYE3qjp)
-- HoS 12-18: open the one pull request now (no wait for his yes). Done 17:30: main merged (up to date); check-items (Yanky salute/jump
-  rows) and check-onedoor (kkrise defined twice -> kkringrise for the ring) fixed; every Kriyah check + sim sweep + play-start/firstminute
-  pass at both sizes; 10-minute play list at the top of PRELIVE-TEST; the pull request opened from SHIP-PR-DRAFT.
-- Next: watch its `test` check; a failing part: fix on this branch (re-run a failed job at most once). When live: play the live site at
-  both sizes, tell the HoS in one line + the 10-minute list. His answers -> FEEDBACK.md, fixed the same day.
-- Local screen tests need `node kriah-site/tools/site-art.js` first. Never commit the `node_modules` symlink (`.gitignore` has `node_modules/` only).
+- DONE 21:50: PR #1518 merged, every test green; kriyah deploy from main 51407ca8 "Deploy complete!" (kriyah-kingdom.web.app).
+- Fixed on the way: kkrise defined twice; Yanky salute/jump rows; play-cloud allows `talk`; play-week reads the opening tile as seen;
+  1366 shut doors are painting (as phone; play-path, play-noread); Garden "Back to the courtyard" centred with `translate` (hover jumped
+  it off screen); CI runs site-art first; Kriyah CI in more parts (i-r, s-z, play-clear alone 90 min); play-clear moves only the date.
+- Next: the HoS plays the live site (10-minute list, top of PRELIVE-TEST); his lines -> FEEDBACK.md, fixed the same day. Not played live
+  by SHIP: this session's network does not reach kriyah-kingdom.web.app (play it from a session that can, no real accounts).
+- The next pull request from claude/kriyah-system: main is merged in after the squash merge; open it the same way (SHIP-PR-DRAFT).
 ### LINE-EDIT, LISTENER (session_011PPoh4ju3Q, 12-18 from 06:23 UTC)
 - LINE-EDIT done 06:31: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
 - LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.
@@ -207,3 +212,19 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Run: `node kriah-site/tests/play-clear.js` (~60 min); quick: `SIZES=390 LESSONS=1 DEAD=0` (~4 min). Look page: OUT= pictures into
   b4/ af/, then `CLEAR_DIR=... python3 kriah-site/tools/clear-look.py`, publish to artifact 5995d57e-6c71-48ce-a6ea-d64675d1721a.
 - NEXT: every 2 hours merge, play, refresh the page and these counts; when all pass, add play-clear to the GitHub run (run.js).
+
+**ROOMS-ART 2026-12-20 (session 01RmCu9p), done today:**
+- `public/teach.js` (new): each land's room teaches its land. A round shield with a letter he has met (set by code); under it the nekudah as a real object of exactly its shape (Kometz table, Pasach plank, Chirik pearl, Segol 3 eggs two up one down, Tzeirei 2 eggs, Cholam moon high left, Kubutz 3 stones from upper left to lower right as the font prints it, Sheva 2 stones stacked, Chataf plank with 2 stones on its right, under Alef); one shield with the printed mark. Only what he has met (knownAfter); a nekudah land with fewer than 3 new shows older ones beside them (review). Taps: the shape in English (spoken), a letter or mark: its peg line (Hebrew, silent until the rebbe records it). Taps never count. A piece touching any button is hidden. Hook: one line in quest.js `seat()`; CSS in site.css after `.qlamp[hidden]`; lines in VOICE-LINES.md "The room teaches its land".
+- Phone: two pieces in the top corners; the Fortress, Fortress Bridge and Golden Gate rooms fill that space with their lights, so a phone shows none there (the Chromebook shows all).
+- HoS 2026-12-20 "a moment to look" (PROMPT 6): quest.js `look()`: the whole room for 3 s before the first card, 1.8 s between sets, and halfway through the stretch the card steps aside; a tap brings it back at once. (ROOMS-STAGE's file; that seat is DONE and quiet, so ROOMS-ART made it.)
+- Orders: KRIAH-ROOMS-3 (57 teaching pieces: painted nekudah objects, letter-sound objects, blank shields per land, outdoor landscapes with nekudah shapes + -spots copies) and KRIAH-NEK-2 SENT from the 08 account.
+- tests/picture-hebrew.js: rows for the 47 new pictures (looked at, no writing).
+
+**What a Kindergarten boy learns from a room without anyone telling him (1366, played):** Fortress: the new letter on a shield with a little T-table under it, and beside it the same letter printed with its Kometz: the table is the Kometz. Tower: a plank and a single pearl under letters = Pasach and Chirik. Tower Garden: a nest of three eggs (two up, one down) and two eggs side by side under letters = Segol and Tzeirei. Tower Top: a moon high on the left and three stones down a slide = Cholam and Kubutz. Bridge: two stacked stones = Sheva. Secret Rooms: a plank with two stones beside it under Alef = Chataf. Each object's tap says its shape aloud.
+
+**Next (ROOMS-ART):** 1) when ROOMS-3 arrives (Art Inbox), check each against its line, bring A and C in with room-intake-style webp, and switch teach.js to the painted objects and per-land shields (same shapes, same places); B objects beside each letter's shield; D to seat WORLD. 2) a 390 look at every land after that.
+**Checks:** `node kriah-site/tests/look-teach.js` (SIZES=1366,390, LANDS=4,41..., OUT=folder), plus check-items, check-voice, play-room, play-nolabel.
+**ROOMS-ART later 2026-12-20 (01RmCu9p):** KRIAH-ROOMS-3 ARRIVED 54 of 57 and KRIAH-NEK-2 ARRIVED; all looked at against the order and in art/ (`tools/teach-intake.py`; objects and shields cropped to their painted edge; 55 catalog rows; picture-hebrew rows). teach.js now uses the painted pieces: each nekudah object (Sheva is two lanterns one above the other, as in the Bridge landscape), each land's own shield (tower: the silver kk-icon-shield until its shield comes; the Hall of Secrets writes its letter light on dark wood), and in the letter lands a thing that starts with the letter's sound beside the letter (SOUND: watermelon for Alef ... shofar for Shin; tap: "<name>! It starts with <letter>."). Two of my order lines were wrong (sefer for Fei, Shabbos candles for Suf: no Hebrew word starts with those sounds): kept in the library, not used. Lesson 1's Kometz memory picture is the real one now (abp-nek-kometz-on-alef; the stand-in stays).
+**HoS 2026-12-20 on the Siddur Palace and the Chumash Hall (PROMPT 6):** "the basic davening that a young boy davens. Very simple, very clear ... Chumash should teach Bereshis ... First parak". teach.js WORDS: a shield with the first word of each tefillah he has read (מוֹדֶה, מֶלֶךְ, מַה טֹּבוּ, תּוֹרָה) or pasuk (בְּרֵאשִׁית, אוֹר, רָקִיעַ, יַבָּשָׁה); a tap says what it is in English (the rebbe says the Hebrew; VOICE-LINES teach-word-*). FOR THE COURSE SEAT: the HoS wants a young boy's basic davening; Shema's first line (with ה׳) is a natural next Siddur lesson.
+**FOR WORLD:** the ten land landscapes are in art/ as kk-land-<land>-1/-2 (halves of 2048 x 1152, like the rooms; site-art.js copies them), each with the land's nekudah shapes in the scenery; `public/lands.json` has the blank banner spots (% of the picture) where code writes a letter he has met. Not used yet.
+**Rebbe list (ROOMS-ART):** are the nekudah objects right (Chataf under Alef; Kubutz upper left to lower right; Sheva as two lanterns)? Are the letter-sound objects right for each letter?
