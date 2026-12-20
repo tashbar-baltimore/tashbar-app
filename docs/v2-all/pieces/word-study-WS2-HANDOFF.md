@@ -71,6 +71,7 @@ Notes:
 
 ## Open problems
 - Unit 1 fresh review (feel, pair) not yet on record.
+- For WS4/WS7: re-running `mk-ws.js` would copy Level 4 Units 15-19 scene lines ("Put each word on its sign", "in its bowl") into Snowline, which has no signs or bowls. WS2 did not re-run it; it changed only the WS1 line by hand.
 - The richer acts need the maker (see Progress).
 
 ## The exact next step (now)
