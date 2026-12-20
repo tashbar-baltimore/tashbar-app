@@ -37,3 +37,14 @@ A new kind is added here once, with its test step in `v2/tests/g2-math-pv.js`, s
 ## Moving a piece onto the core
 
 A piece with its own engine (K Kriyah, K Numbers, K ABC, K Shapes, Grade 1 Math, the Reading Review Rooms, the Extras) moves one lesson at a time: rebuild the lesson as `<id>.js` on `PV.run`, add a kind here only when no kind fits, run its check, and say on the piece's card (`docs/v2-all/pieces/<piece>.md`) how many lessons are on the core.
+
+## The send-back (F4): the same mistake twice in a game teaches it again
+A game names each mistake by a short key it chooses (`'carry'`, `'slip'`, `'short1'`) and calls, on every miss:
+```js
+GKIT.sameTwice(key, { skill, line: 'You forgot to carry the 1.', onBack: how => resumeRun(), fallback: done => myOwnSteps(done) });
+```
+Pause the run (clock, world) when it returns `true`. From a lesson, `games/half.js` hides the game and the lesson teaches that mistake
+(`PV.reteachFor`): `L.reteachFor[key](sc, back, m)` if the lesson has one, else `L.reteach(sc, back, m)`, else its learn and together
+screens; then one gold "Back to the game" and `onBack('lesson')`. Played on its own: `fallback` (the game's own "How to do it"),
+then `onBack('game')`. A lesson that knows its game's mistake keys adds `reteachFor: { carry: fn }` to `PV.run`. Every send-back is kept
+on the device (`localStorage['tl2-sendback']`) for the comeback (F5) and the teacher view (F7). Test: `node v2/tests/sendback.js`.
