@@ -200,6 +200,7 @@ const SEQ = [
   L(7, 'katan',     'A secret: sometimes Kometz says o.'),
   {u:7, check:true, t:'The Hall of Secrets', hook:'You know every secret. Prove it!'},
   // 8 The Siddur Palace: real tefillah, smooth
+  {u:8, key:'h:mix', n:[], words:true, part:'H', t:'Everything mixed', hook:'Every rule you know, all mixed up!'},   // Part H: everything mixed, before the siddur
   {u:8, phrase:0, t:'Modeh Ani',     hook:'The first words every morning.'},
   {u:8, phrase:1, t:'Modeh Ani, part 2', hook:'Now the end of Modeh Ani.'},
   {u:8, phrase:2, t:'Mah Tovu',      hook:'What we say walking into shul.'},

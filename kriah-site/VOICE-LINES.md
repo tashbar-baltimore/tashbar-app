@@ -183,6 +183,7 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | hook n:dagesh | The dot that works twice | A dot that works twice! | yes |
 | hook n:katan | Kometz Katan | A secret: sometimes Kometz says o. | yes |
 | hook check:secrets | The Hall of Secrets | You know every secret. Prove it! | yes |
+| hook h:mix | Everything mixed | Every rule you know, all mixed up! | yes |
 | hook ph:0 | Modeh Ani | The first words every morning. | yes |
 | hook ph:1 | Modeh Ani, part 2 | Now the end of Modeh Ani. | yes |
 | hook ph:2 | Mah Tovu | What we say walking into shul. | yes |

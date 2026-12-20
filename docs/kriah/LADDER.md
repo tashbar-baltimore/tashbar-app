@@ -189,6 +189,8 @@ About 109 steps (some are short). Shema's first line (with ה׳) stays the natur
   and tests/check-reader2.js now read ָיו as "awv". Then `n:endpasach` (Part F) as before.
 - Soft-letter beats (כִ, פֶ, תוּ ...) never start a word, so before Part D their only bank items were closed; the bank now also has
   open ones (לָכִלָ, מָתוּ ...) so a boy who forgets one gets it back before land 7.
+- **Part H started (2026-12-20):** `h:mix` opens land 8 (every rule mixed: real words only, about two of each rule). Not yet:
+  timed rereading inside the `ph:` and `ch:` lessons (a fluency round needs a timer screen in quest.js).
 - Library: two books of open words, "He came, he ran" (opens with `n:quiet`) and "Who came?" (with Tzeirei and Segol); the
   closed-word books open with `n:closed`.
 - Aloud, whisper, think: built for the Kometz-Pasach sets and their first words (section 1); the multi-beat I-do model shows no names yet.

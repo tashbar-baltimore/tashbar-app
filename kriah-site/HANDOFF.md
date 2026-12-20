@@ -74,11 +74,16 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   (LADDER, Built so far); two open library books. Fixer was a one-time script (not kept).
 - Also done: Part D (d:1, d:3:*, d:4, d:6-d:9; see LADDER Built so far). Lists from one-time generators (not kept).
 - Also done: Part E (n:endyud, n:mapik, n:yo, e:mid, n:ui; LADDER). Soft-letter beats got open bank items (sim sweep).
-- Next (exact): Part H: `h:mix` (everything mixed) before `ph:0`, and timed rereading in the ph:/ch: lessons; then the rebbe list
-  (HANDOFF "For the rebbe") and the LANES row.
+- Also done: Part H `h:mix` (land 8, before ph:0).
+- Next (exact): timed rereading in ph:/ch: (a "read it again, a little faster" round at the end of each line lesson, quest.js;
+  the time shows only to the grown-up, never a race for the boy), then LANES row and the rebbe list below.
 - Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
 - Open: Part B/C words lessons have some open real words of other vowels (few open words exist; rebbe may add). rules.test needs @firebase/rules-unit-testing (not here).
-- For the rebbe: Part B order, Part D steps, rule examples, Part G as built, new word lists (course-items.js Part A/B1), recordings (LADDER 6).
+- For the rebbe (one list): (1) the order of Parts A-E and Part G as built; (2) word lists made new here: Part B open words,
+  Part C made-up words (course-items.js c:*), Part D lists (d:3:*, d:4, d:6-d:9) and the ears-only words of d:1 (course.js EAR.closed),
+  Part E words (n:endyud, n:mapik, n:yo, e:mid, n:ui), h:mix; ITEMS-SPELLED.md spells every one; (3) ָיו read "awv" (עָלָיו aw-lawv);
+  (4) the rule lines in course.js RULES (endyud, mapik, yo, ui; sheva now uses בְּרָכָה); (5) recordings: the names under the letters
+  ("Kometz Alef, aw" ...), the new hooks (VOICE-LINES.md, hook rows), and every new word above.
 
 ### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)
 ### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE

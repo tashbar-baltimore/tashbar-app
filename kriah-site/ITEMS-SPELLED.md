@@ -4821,7 +4821,60 @@ Ears only: the grown-up says the words (course.js EAR).
 | עֲבוֹדָה | a-vo-daw (work) | Ayin Chataf Pasach, Veis, Cholam (Vov with a dot on top), Daled Kometz, Hei | real word |
 | חָכְמָה | choch-maw (wisdom) | Ches Kometz, Chaf Sheva, Mem Kometz, Hei | real word |
 
-## 93. Modeh Ani (`ph:0`)
+## 93. Everything mixed (`h:mix`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בָּנַי | baw-nai (my sons) | Beis Kometz, Nun Pasach, Yud | real word |
+| שְׁמָהּ | sh'mawh (her name) | Shin Sheva, Mem Kometz, Hei with a dot | real word |
+| דְּבָרָיו | d'vaw-rawv (his words) | Daled with a dot Sheva, Veis Kometz, Reish Kometz, Yud, Vov | real word |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| גָּלוּי | gaw-looy (open) | Gimmel with a dot Kometz, Lamed, Shuruk (Vov with a dot inside), Yud | real word |
+| מָשִׁיחַ | Maw-shee-ach (Moshiach) | Mem Kometz, Shin Chirik, Yud, Ches Pasach | real word |
+| עֻגָּה | oog-gaw (a cake) | Ayin Kubutz, Gimmel with a dot Kometz, Hei | real word |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אָזְנַיִם | oz-na-yim (ears) | Alef Kometz, Zayin Sheva, Nun Pasach, Yud Chirik, Mem sofis | real word |
+| בָּרוּךְ | baw-rooch (blessed) | Beis Kometz, Reish, Shuruk (Vov with a dot inside), Chaf sofis Sheva | real word |
+| מִדְבָּר | mid-bawr (the midbar) | Mem Chirik, Daled Sheva, Beis Kometz, Reish | real word |
+| אַהֲרֹן | A-ha-ron (Aharon) | Alef Pasach, Hei Chataf Pasach, Reish Cholam, Nun sofis | real word |
+| זְמַן | z'man (time) | Zayin Sheva, Mem Pasach, Nun sofis | real word |
+| שְׁנַיִם | sh'na-yim (two) | Shin Sheva, Nun Pasach, Yud Chirik, Mem sofis | real word |
+| לְבָנָה | l'vaw-naw (the moon) | Lamed Sheva, Veis Kometz, Nun Kometz, Hei | real word |
+| בִּימָה | bee-maw (the bimah) | Beis Chirik, Yud, Mem Kometz, Hei | real word |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| חַי | chai (alive) | Ches Pasach, Yud | real word |
+| בָּהּ | bawh (in her) | Beis Kometz, Hei with a dot | real word |
+| עֵינָיו | ay-nawv (his eyes) | Ayin Tzeirei, Yud, Nun Kometz, Yud, Vov | real word |
+| רָאוּי | raw-ooy (right for it) | Reish Kometz, Alef, Shuruk (Vov with a dot inside), Yud | real word |
+| לוּחַ | loo-ach (a board) | Lamed, Shuruk (Vov with a dot inside), Ches Pasach | real word |
+| עַתָּה | at-taw (now) | Ayin Pasach, Tov Kometz, Hei | real word |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| קָרְבָּן | kor-bawn (a korban) | Kuf Kometz, Reish Sheva, Beis Kometz, Nun sofis | real word |
+| מֶלֶךְ | me-lech (a king) | Mem Segol, Lamed Segol, Chaf sofis Sheva | real word |
+| מִנְיָן | min-yawn (a minyan) | Mem Chirik, Nun Sheva, Yud Kometz, Nun sofis | real word |
+| אֲרוֹן | a-ron (an aron) | Alef Chataf Pasach, Reish, Cholam (Vov with a dot on top), Nun sofis | real word |
+| תְּפִלָּה | t'fil-law (tefillah) | Tov Sheva, Fei Chirik, Lamed with a dot Kometz, Hei | real word |
+| קַיִץ | ka-yitz (summer) | Kuf Pasach, Yud Chirik, Tzadik sofis | real word |
+
+## 94. Modeh Ani (`ph:0`)
 
 **We do**
 
@@ -4865,7 +4918,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | בִּי | bee | Beis Chirik, Yud | siddur |
 | נִשְׁמָתִי | nish-maw-see | Nun Chirik, Shin Sheva, Mem Kometz, Sov Chirik, Yud | siddur |
 
-## 94. Modeh Ani, part 2 (`ph:1`)
+## 95. Modeh Ani, part 2 (`ph:1`)
 
 **We do**
 
@@ -4909,7 +4962,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | רַבָּה | rab-baw | Reish Pasach, Beis Kometz, Hei | siddur |
 | אֱמוּנָתֶךָ | e-moo-naw-se-chaw | Alef Chataf Segol, Mem, Shuruk (Vov with a dot inside), Nun Kometz, Sov Segol, Chaf sofis Kometz | siddur |
 
-## 95. Mah Tovu (`ph:2`)
+## 96. Mah Tovu (`ph:2`)
 
 **We do**
 
@@ -4954,7 +5007,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | מִשְׁכְּנֹתֶיךָ | mish-k'no-se-chaw | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz | siddur |
 | יִשְׂרָאֵל | yis-raw-ayl | Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur |
 
-## 96. Torah Tziva (`ph:3`)
+## 97. Torah Tziva (`ph:3`)
 
 **We do**
 
@@ -4999,7 +5052,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | קְהִלַּת | k'hil-las | Kuf Sheva, Hei Chirik, Lamed with a dot Pasach, Sov | siddur |
 | יַעֲקֹב | ya-a-kov | Yud Pasach, Ayin Chataf Pasach, Kuf Cholam, Veis | siddur |
 
-## 97. The Siddur Palace (`check:siddur`)
+## 98. The Siddur Palace (`check:siddur`)
 
 **You do**
 
@@ -5032,7 +5085,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | מִשְׁכְּנֹתֶיךָ · יִשְׂרָאֵל | mish-k'no-se-chaw yis-raw-ayl (your homes, Yisrael) | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz / Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur line |
 | תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov with a dot Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
 
-## 98. Bereishis (`ch:0`)
+## 99. Bereishis (`ch:0`)
 
 **We do**
 
@@ -5083,7 +5136,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | וְרוּחַ · אֱלֹקִים | v'roo-ach e-lo-keem | Vov Sheva, Reish, Shuruk (Vov with a dot inside), Ches Pasach / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis | siddur |
 | הָיְתָה · תֹהוּ | haw-y'saw so-hoo | Hei Kometz, Yud Sheva, Sov Kometz, Hei / Sov Cholam, Hei, Shuruk (Vov with a dot inside) | siddur |
 
-## 99. Day one: light (`ch:1`)
+## 100. Day one: light (`ch:1`)
 
 **We do**
 
@@ -5137,7 +5190,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | כִּי־טוֹב | kee-tov | Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis | siddur |
 | קָרָא · לָיְלָה | kaw-raw law-y'law | Kuf Kometz, Reish Kometz, Alef / Lamed Kometz, Yud Sheva, Lamed Kometz, Hei | siddur |
 
-## 100. Day two: the sky (`ch:2`)
+## 101. Day two: the sky (`ch:2`)
 
 **We do**
 
@@ -5190,7 +5243,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | מֵעַל | may-al | Mem Tzeirei, Ayin Pasach, Lamed | siddur |
 | לָרָקִיעַ | law-raw-kee-a | Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach | siddur |
 
-## 101. Day three: dry land (`ch:3`)
+## 102. Day three: dry land (`ch:3`)
 
 **We do**
 
@@ -5239,7 +5292,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | יַמִּים | yam-meem | Yud Pasach, Mem with a dot Chirik, Yud, Mem sofis | siddur |
 | יוֹם · שְׁלִישִׁי | yom sh'lee-shee | Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Sheva, Lamed Chirik, Yud, Shin Chirik, Yud | siddur |
 
-## 102. The Chumash Hall (`check:chumash`)
+## 103. The Chumash Hall (`check:chumash`)
 
 **You do**
 

@@ -3362,6 +3362,44 @@ const ITEMS = {
     {"show":"אָפוּי","say":"aw-fooy","kind":"real","mean":"baked"}
   ]
  },
+ "h:mix": {
+  ido: [
+    {"show":"בָּנַי","say":"baw-nai","kind":"real","mean":"my sons","parts":["baw","nai"],"real":true},
+    {"show":"שְׁמָהּ","say":"sh'mawh","kind":"real","mean":"her name","parts":["sh'mawh"],"real":true},
+    {"show":"דְּבָרָיו","say":"d'vaw-rawv","kind":"real","mean":"his words","parts":["d'vaw","rawv"],"real":true}
+  ],
+  wedo: [
+    {"show":"גָּלוּי","say":"gaw-looy","kind":"real","mean":"open"},
+    {"show":"מָשִׁיחַ","say":"Maw-shee-ach","kind":"real","mean":"Moshiach"},
+    {"show":"עֻגָּה","say":"oog-gaw","kind":"real","mean":"a cake"}
+  ],
+  youdo: [
+    {"show":"אָזְנַיִם","say":"oz-na-yim","kind":"real","mean":"ears"},
+    {"show":"בָּרוּךְ","say":"baw-rooch","kind":"real","mean":"blessed"},
+    {"show":"מִדְבָּר","say":"mid-bawr","kind":"real","mean":"the midbar"},
+    {"show":"אַהֲרֹן","say":"A-ha-ron","kind":"real","mean":"Aharon"},
+    {"show":"זְמַן","say":"z'man","kind":"real","mean":"time"},
+    {"show":"שְׁנַיִם","say":"sh'na-yim","kind":"real","mean":"two"},
+    {"show":"לְבָנָה","say":"l'vaw-naw","kind":"real","mean":"the moon"},
+    {"show":"בִּימָה","say":"bee-maw","kind":"real","mean":"the bimah"}
+  ],
+  check: [
+    {"show":"חַי","say":"chai","kind":"real","mean":"alive"},
+    {"show":"בָּהּ","say":"bawh","kind":"real","mean":"in her"},
+    {"show":"עֵינָיו","say":"ay-nawv","kind":"real","mean":"his eyes"},
+    {"show":"רָאוּי","say":"raw-ooy","kind":"real","mean":"right for it"},
+    {"show":"לוּחַ","say":"loo-ach","kind":"real","mean":"a board"},
+    {"show":"עַתָּה","say":"at-taw","kind":"real","mean":"now"}
+  ],
+  check2: [
+    {"show":"קָרְבָּן","say":"kor-bawn","kind":"real","mean":"a korban"},
+    {"show":"מֶלֶךְ","say":"me-lech","kind":"real","mean":"a king"},
+    {"show":"מִנְיָן","say":"min-yawn","kind":"real","mean":"a minyan"},
+    {"show":"אֲרוֹן","say":"a-ron","kind":"real","mean":"an aron"},
+    {"show":"תְּפִלָּה","say":"t'fil-law","kind":"real","mean":"tefillah"},
+    {"show":"קַיִץ","say":"ka-yitz","kind":"real","mean":"summer"}
+  ]
+ },
  "n:endpasach": {
   ido: [
     {"show":"שָׂמֵחַ","say":"saw-may-ach","parts":["saw","may","ach"],"mean":"happy","real":true,"kind":"real"},
