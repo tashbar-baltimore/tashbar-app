@@ -73,3 +73,9 @@ Nothing from 2.0 goes live for now. This one spot is the board where the HoS see
 | J2 | session_011PPoh7dQTVdUjpbgqAYbC3 | MOVING (17:45 UTC): **g2-math pv1-pv4 PREVIEW READY** (all 4s and 5s). **Yard B1-J4: every score 4+ except graphics 3** (0 wrong of 16,606; `reviews/yard-pv-j2-fix.json`). Handoff `docs/v2-all/pieces/J2-HANDOFF.md` | WAITS on paintings: Yard order GAME-E5-4 and lesson order J2-PV (both drafted, not sent: need the image account's address); then the ready line |
 
 J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYgfT (part 1, T-0001 to T-0026; part 2: https://claude.ai/artifact/2yiQyJdFkHHVnLdtLgppQZ)
+
+## F. Math seats (HoS 2026-12-20: "We'll 100% finish math")
+| Seat | What | Who | State |
+|---|---|---|---|
+| M1 | Math K-2 lessons | lock `claude/claim-math-M1` | taken |
+| M2 | Math 5-8 lessons: build the missing (G5 2, G6 3, G7 1, G8 8), fix the 3 failing G8 | session_01Ub8m78pXi2xXNNvttUtgyX, lock `claude/claim-math-M2`, 2026-12-20 | MOVING: HANDOFF `docs/v2-all/pieces/M2-HANDOFF.md` |
