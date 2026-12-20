@@ -42,7 +42,7 @@
   } });
   /* review of K-M1: see how many at a glance (a full frame row) */
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    var it = G1M.count(4, 'Warm-up! How many? Look fast.', 'Two and two: <b>4</b>.'); PV.ask(sc, it, 'learn', PV.go); } });
+    var it = G1M.count(4, 'Warm-up! How many? Look fast.', 'One row of 4: <b>4</b>.'); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, next(4), 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: start anywhere', run: function (sc) {

@@ -130,7 +130,7 @@
       { kind: 'pad', n: 4, max: 2, neg: true, say: 'Solve. What is x?', show: Bs('6x − 5 = 2x + 11'), short: '6x − 5 = 2x + 11', why: '4x − 5 = 11. 4x = 16. x = <b>4</b>.' },
       { kind: 'pad', n: 21, max: 2, neg: true, say: 'What is y when x is 5?', show: '<table style="margin:6px auto;border-collapse:collapse;font-size:24px;background:#fff"><tr><th style="border:2px solid #e3cf9e;padding:4px 12px">x</th><td style="border:2px solid #e3cf9e;padding:4px 12px">1</td><td style="border:2px solid #e3cf9e;padding:4px 12px">2</td><td style="border:2px solid #e3cf9e;padding:4px 12px">3</td><td style="border:2px solid #e3cf9e;padding:4px 12px">4</td><td style="border:2px solid #e3cf9e;padding:4px 12px">5</td></tr><tr><th style="border:2px solid #e3cf9e;padding:4px 12px">y</th><td style="border:2px solid #e3cf9e;padding:4px 12px">5</td><td style="border:2px solid #e3cf9e;padding:4px 12px">9</td><td style="border:2px solid #e3cf9e;padding:4px 12px">13</td><td style="border:2px solid #e3cf9e;padding:4px 12px">17</td><td style="border:2px solid #e3cf9e;padding:4px 12px">' + Q + '</td></tr></table>', short: 'next 5,9,13,17', why: 'The same step, 4: 17 + 4 = <b>21</b>.' },
       { kind: 'pad', n: 2, max: 2, neg: true, say: 'What is the slope?', show: Bs('(2, 3) and (5, 9)'), short: 'slope (2,3)(5,9)', why: '(9 − 3) ÷ (5 − 2) = 6 ÷ 3 = <b>2</b>.' },
-      I.sq()   /* today's skill in the mixed review (MISTAKES 7) */
+      I.area()   /* today's skill in the mixed review (MISTAKES 7); not I.sq(), the check's first (MISTAKES 3f) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);

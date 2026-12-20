@@ -60,6 +60,10 @@ module.exports = async function (browser) {
       const moves = {}; let missed = 0, sent = 0, sawWhy = false, fitsSeen = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
       for (let k = 0; k < facts; k++) {
         await pg.waitForFunction(() => { const s = window.__sky.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
+        if (k === 0) {   /* M4 (GREAT-GAMES 2): on his first road of a skill the storm never creeps by the clock */
+          const d0 = await pg.evaluate(() => window.__sky.W.storm(true)); await pg.waitForTimeout(2000); const d1 = await pg.evaluate(() => window.__sky.state().armed ? window.__sky.W.storm(true) : null);
+          if (d1 !== null && d1 < d0 - 0.01 && !(await pg.evaluate(() => window.__sky.state().R.practice))) out.fails.push('Sky ' + tag + ': the storm crept in by the clock on his first road (' + d0.toFixed(2) + ' -> ' + d1.toFixed(2) + '; GREAT-GAMES 2)');
+        }
         const s = await pg.evaluate(() => { const s = window.__sky.state(); return { R: !!s.R, move: s.R && s.R.move, rush: s.R && s.R.rush, cur: s.cur, again: /Again/.test((document.querySelector('.sk-qt small') || {}).textContent || ''), gap: s.world.gap }; });
         if (!s.R) break;
         if (k === 0 && s.cur.lv !== lv.split(',').find(x => B.level(x))) out.fails.push('Sky ' + tag + ': opened at ' + s.cur.lv + ', not the first level it was sent to');   /* PROMPT-V4 section 4 */

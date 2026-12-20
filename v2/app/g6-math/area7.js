@@ -58,7 +58,7 @@
         why: (dia ? 'Radius is half: ' + r + '. ' : '') + '3.14 × ' + r + ' × ' + r + ' = <b>' + A + '</b>.' }; },
     /* a missing height from the area */
     missing: function () { var b = R(3, 12), h = R(2, 12), tri = R(0, 1), A = tri ? b * h / 2 : b * h; if (A % 1) return I.missing();
-      return { kind: 'pad', n: h, max: 2, say: 'What is the height?', show: '<div class="tstory">A ' + (tri ? 'triangle' : 'parallelogram') + ' has a base of ' + b + ' in. Its area is ' + A + ' square in.</div>', short: 'missing height',
+      return { kind: 'pad', n: h, max: 2, say: 'What is the height?', show: '<div class="tstory">A ' + (tri ? 'triangle' : 'parallelogram') + ' has a base of ' + b + ' in. Its area is ' + A + ' square inches.</div>', short: 'missing height',
         why: tri ? A + ' × 2 = ' + 2 * A + '. ' + 2 * A + ' ÷ ' + b + ' = <b>' + h + '</b>.' : A + ' ÷ ' + b + ' = <b>' + h + '</b>.' }; },
     /* Torah Math: the Aron, the Shulchan, the Yam of Shlomo */
     aron: function () { var c = R(0, 2);

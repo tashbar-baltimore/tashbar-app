@@ -41,7 +41,7 @@
   } });
   /* review of K-M1 and K-M2 */
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, G1M.count(4, 'Warm-up! How many? Look fast.', 'Two and two: <b>4</b>.'), 'learn', PV.go); } });
+    PV.ask(sc, G1M.count(4, 'Warm-up! How many? Look fast.', 'One row of 4: <b>4</b>.'), 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up! What comes next?', show: BG('5, 6, 7, ?'), short: 'after 7', why: 'After 7 comes <b>8</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: one touch, one number', run: function (sc) {
