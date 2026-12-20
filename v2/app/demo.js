@@ -1,13 +1,74 @@
 /* Tashbar Learning 2.0: the preview's made-up school (?demo=1). Made-up names only; nothing is saved.
    Moved out of index.html (Royal Road Lane 1, 2026-12-18) so a real boy never downloads it: index.html imports it only in a preview.
-   Codes: 7777 staff, 5555 parent, 2222 a Canteen Crew boy, 1111 a boy in class (locked to its lessons), 6666 a boy with work today, 3333 a Kindergarten boy, 4444 a Grade 1 boy (both: the K-1 castle), any other 4 digits a boy.
+   Codes: 8888 a made-up 2.0 boy (signed up, his own levels), 7777 staff, 5555 parent, 2222 a Canteen Crew boy, 1111 a boy in class (locked to its lessons), 6666 a boy with work today, 3333 a Kindergarten boy, 4444 a Grade 1 boy (both: the K-1 castle), any other 4 digits a boy.
    app gives the two things the made-up school reads from the page: the signed-in boy (app.boy) and the money format (app.d$). */
 export function makeDemo(app) {
  /* Lane 4 (the K-1 castle): 3333 a Kindergarten boy with K Numbers assigned today (two done, the next glowing), 4444 a Grade 1 boy (no Grade 1 games in 2.0 yet: his path stands closed) */
  const K1 = {
   '3333': {kind:'kid', name:'Preview K Boy', money:3, grade:0, today:null, k1:{assigned:['u1-opener', 'meet123', 'meet45', 'match', 'fingers'].map(id => ({pack:'K Numbers', id})), done:['u1-opener', 'meet123']}},
   '4444': {kind:'kid', name:'Preview Grade 1 Boy', money:4, grade:1, today:null, k1:{assigned:[], done:[]}}};
- const signIn = c => K1[c] ? JSON.parse(JSON.stringify(K1[c])) : c === '6666' ? {kind:'kid', name:'Preview Boy', money:12.5, grade:5, today:null, code:'6666'} :   /* Lane 3: a boy with work today (royal/today.js DEMO_DAY) */ c === '7777' ? {kind:'staff', name:'Preview Rebbe'} : c === '5555' ? {kind:'parent', name:'Preview Parent'} : c === '2222' ? {kind:'kid', name:'Preview Crew', money:12.5, grade:5, today:null, crew:true} : c === '1111' ? {kind:'kid', name:'Preview Boy', money:12.5, grade:5, today:null, cls:{id:'r1', clsName:'5th grade Math', name:'Factor Hunt', skill:'MATH.L05.03', skills:['MATH.L05.03'], by:'Preview Rebbe', until:Date.now() + 25 * 60000}} : {kind:'kid', name:'Preview Boy', money:12.5, grade:5, today:null};   /* preview: 7777 staff, 5555 a parent, 1111 a boy in a locked class, 2222 a Canteen Crew boy, any other code a boy */;
+ const signIn0 = c => K1[c] ? JSON.parse(JSON.stringify(K1[c])) : c === '6666' ? {kind:'kid', name:'Preview Boy', money:12.5, grade:5, today:null, code:'6666'} :   /* Lane 3: a boy with work today (royal/today.js DEMO_DAY) */ c === '7777' ? {kind:'staff', name:'Preview Rebbe'} : c === '5555' ? {kind:'parent', name:'Preview Parent'} : c === '2222' ? {kind:'kid', name:'Preview Crew', money:12.5, grade:5, today:null, crew:true} : c === '1111' ? {kind:'kid', name:'Preview Boy', money:12.5, grade:5, today:null, cls:{id:'r1', clsName:'5th grade Math', name:'Factor Hunt', skill:'MATH.L05.03', skills:['MATH.L05.03'], by:'Preview Rebbe', until:Date.now() + 25 * 60000}} : {kind:'kid', name:'Preview Boy', money:12.5, grade:5, today:null};   /* preview: 7777 staff, 5555 a parent, 1111 a boy in a locked class, 2222 a Canteen Crew boy, any other code a boy */;
+
+ /* SIGN UP A NEW BOY FOR 2.0 (HoS 2026-12-20; server: src/V2Boys.js; card docs/v2-all/pieces/signup.md). The preview's made-up 2.0 boys; nothing is saved.
+    8888 is a made-up boy already signed up (Grade 2, Math at Place Value 1). A boy signed up in the preview signs in with the code you gave him.
+    Same rules as the server: every field given, codes not in use, a parent sees only his own sons, teachers change levels (recorded), no money. */
+ const V2 = (() => {
+  let LAD = null, AP = null;
+  const lad = async () => LAD || (LAD = (await (await fetch('lessons/LADDER.json', {cache:'no-cache'})).json()).subjects);
+  const appr = async () => AP || (AP = await fetch('lessons/LESSONS.json', {cache:'no-cache'}).then(r => r.json()).then(j => (j.lessons || []).filter(l => l && l.approvedBy)).catch(() => []));
+  const gw = g => g === 0 ? 'Kindergarten' : 'Grade ' + g, label = (S, r) => gw(r.g) + ' ' + S.name + ': ' + (r.u && r.s.toLowerCase().indexOf(r.u.toLowerCase()) !== 0 ? r.u + ' \u00b7 ' : '') + r.s;
+  const words = (S, k) => k === 'none' ? S.name + ': not this subject yet' : (r => r ? label(S, r) : S.name + ': not set')(S.rungs.find(r => r.k === k));
+  const GAMES = {yard:"The Builders' Yard", 'sky-bridges':'The Sky Bridges', snowline:'Snowline', 'case-files':'The Case Files', bakery:'The Bakery', market:'Market Street'};
+  const SUBJ = {math:'MATH', 'word study and spelling':'WORDS', grammar:'GRAMMAR', 'reading comprehension':'READING'};
+  const classes = [{id:'c1', name:'5th grade Math', teacher:'Preview Rebbe'}, {id:'c2', name:'5th grade Reading', teacher:'Preview Rebbe'}];
+  const used = ['7777', '5555', '2222', '1111', '6666', '3333', '4444'], boys = [], log = [];
+  const who = () => { const a = app.adult; return a ? {kind:a.kind, name:a.name, id: a.kind === 'parent' ? 'PP1' : 'PS1'} : null; };
+  const mine = (w, b) => w && (w.kind === 'staff' || b.parent === w.id);
+  const card = async (b, withLog) => { const L = await lad();
+   return {id:b.id, name:b.first + ' ' + b.li + '.', grade:b.grade, gradeName:gw(b.grade), classes:b.classes, by:b.by, levels:L.map(S => ({key:S.key, subject:S.name, k:b.levels[S.key], words:words(S, b.levels[S.key])})),
+    log: withLog ? log.filter(x => x.id === b.id).slice().reverse() : undefined}; };
+  const seed = (async () => { const L = await lad(), at = g => k => (L.find(S => S.key === k).rungs.find(r => r.g === g) || {}).k;
+   boys.push({id:'V2B0001', first:'Preview', li:'N', grade:2, code:'8888', parent:'', classes:[], by:'Preview Rebbe', done:[],
+    levels:{MATH:'/g2-math/pv1.html', WORDS:at(2)('WORDS'), GRAMMAR:at(2)('GRAMMAR'), READING:at(2)('READING')}});
+   L.forEach(S => log.push({id:'V2B0001', at:Date.now() - 864e5, subject:S.key, from:'', to:words(S, boys[0].levels[S.key]), why:'sign-up', by:'Preview Rebbe', byKind:'staff'})); })();
+  const easy = c => /^(\d)\1{3}$/.test(c) || '0123456789'.includes(c) || '9876543210'.includes(c) || c === '7300';
+  const next = async (b, S) => { const k = b.levels[S.key]; if (k === 'none') return {off:true, note:'Not part of your work yet.'};
+   const i = S.rungs.findIndex(r => r.k === k); if (i < 0) return {note:'Your teacher will set your level.'}; const A = await appr();
+   for (let j = i; j < S.rungs.length && S.rungs[j].g === S.rungs[i].g; j++) { const l = A.find(x => SUBJ[String(x.subject).toLowerCase()] === S.key && '/' + x.page === S.rungs[j].p && !b.done.includes(x.id)); if (l) return {l, j}; }
+   return {note:'No lesson is ready at your level yet.'}; };
+  return {
+   kid: c => { const b = boys.find(x => x.code === c); return b ? {kind:'kid2', name:b.first + ' ' + b.li + '.', sid:b.id, token:null, money:null, grade:b.grade, today:null, code:c} : null; },
+   seed,
+   api: {
+    v2bLadders: async () => ({subjects:(await lad()).map(S => ({key:S.key, name:S.name, rungs:S.rungs.map(r => ({k:r.k, grade:r.g, unit:r.u || '', skill:r.s, label:label(S, r)}))})), grades:[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g => ({grade:g, name:gw(g)}))}),
+    v2bSignUp: async (t, f) => { const w = who(), L = await lad(); f = f || {}; const lv = f.levels || {}, miss = [];
+     if (!w) throw new Error('Please sign in as a staff member or a parent.');
+     if (!String(f.first || '').trim()) miss.push('his first name'); if (!String(f.lastInitial || '').trim()) miss.push('the first letter of his last name');
+     if (f.grade === '' || f.grade == null) miss.push('his grade'); if (!String(f.code || '')) miss.push('his sign-in code'); L.forEach(S => { if (!lv[S.key]) miss.push('his level in ' + S.name); });
+     if (miss.length) throw new Error('Please fill in ' + miss.join(', ') + '.');
+     const first = String(f.first).trim(), li = String(f.lastInitial).replace(/[\s.]/g, '').toUpperCase(), code = String(f.code).trim();
+     if (!/^[A-Za-z][A-Za-z' -]{0,23}$/.test(first)) throw new Error('His first name: letters only, up to 24.'); if (!/^[A-Z]$/.test(li)) throw new Error('The last name: only its first letter.');
+     if (!/^\d{4}$/.test(code)) throw new Error('His sign-in code must be 4 digits.'); if (easy(code)) throw new Error('That code is too easy to guess (like 1234 or 1111). Pick a different one.');
+     if (used.includes(code) || boys.some(b => b.code === code)) throw new Error('That code is already used. Pick a different 4-digit code.');
+     const b = {id:'V2B' + String(boys.length + 1).padStart(4, '0'), first:first[0].toUpperCase() + first.slice(1), li, grade:Number(f.grade), code, parent: w.kind === 'parent' ? w.id : '', classes:[], by:w.name + (w.kind === 'parent' ? ' (parent)' : ''), done:[], levels:{...lv}};
+     boys.push(b); L.forEach(S => log.push({id:b.id, at:Date.now(), subject:S.key, from:'', to:words(S, lv[S.key]), why:'sign-up', by:w.name, byKind:w.kind})); return {ok:true, id:b.id, name:b.first + ' ' + li + '.'}; },
+    v2bList: async () => { const w = who(); await seed; return {kind:w && w.kind, boys: await Promise.all(boys.filter(b => mine(w, b)).map(b => card(b, false)))}; },
+    v2bBoy: async (t, id) => { const w = who(), b = boys.find(x => x.id === id); if (!b || !mine(w, b)) throw new Error('That boy is not on your list.'); return card(b, true); },
+    v2bSetLevel: async (t, id, key, k) => { const w = who(); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); if (!k) throw new Error('Pick his new level.');
+     const b = boys.find(x => x.id === id), S = (await lad()).find(x => x.key === key); const from = b.levels[key]; if (from !== k) { b.levels[key] = k; log.push({id, at:Date.now(), subject:key, from:words(S, from), to:words(S, k), why:'teacher change', by:w.name, byKind:'staff'}); }
+     return {ok:true, boy: await card(b, true)}; },
+    v2bClasses: async () => ({classes}),
+    v2bAddToClass: async (t, id, cid) => { const b = boys.find(x => x.id === id), c = classes.find(x => x.id === cid); if (!c) throw new Error('Pick one of your classes.');
+     if (!b.classes.some(x => x.id === cid)) b.classes.push({...c, by:(who() || {}).name}); return {ok:true, boy: await card(b, true)}; },
+    v2bMyDay: async kid => { const b = boys.find(x => x.id === (kid && kid.sid)), L = await lad(); if (!b) throw new Error('Please sign in with your code.');
+     return {name:b.first + ' ' + b.li + '.', first:b.first, grade:b.grade, subjects: await Promise.all(L.map(async S => { const n = await next(b, S), o = {key:S.key, subject:S.name, level:words(S, b.levels[S.key])};
+      if (n.l) { o.lesson = {id:n.l.id, title:n.l.title, page:n.l.page}; if (n.l.game) o.game = {id:n.l.game, name:GAMES[n.l.game] || n.l.game, rung:n.l.rung}; } else { o.note = n.note; if (n.off) o.off = true; } return o; }))}; },
+    v2bFinished: async (kid, id) => { const b = boys.find(x => x.id === (kid && kid.sid)), L = await lad(), A = await appr(), l = A.find(x => x.id === id); if (!b || !l) throw new Error('That lesson is not in 2.0.');
+     const S = L.find(x => x.key === SUBJ[String(l.subject).toLowerCase()]), n = await next(b, S); if (!n.l || n.l.id !== id) return {ok:true, moved:false};
+     const from = b.levels[S.key], to = (S.rungs[n.j + 1] || S.rungs[n.j]).k; b.done.push(id); b.levels[S.key] = to;
+     log.push({id:b.id, at:Date.now(), subject:S.key, from:words(S, from), to:words(S, to), why:'finished ' + l.title, by:b.first + ' ' + b.li + '.', byKind:'kid2'}); return {ok:true, moved:true, level:words(S, to)}; }}};
+ })();
+ const signIn = c => V2.seed.then(() => V2.kid(c) || signIn0(c));
  const DEMO_API = (() => {   /* the preview's made-up school; nothing is saved */
   const boys = ['Dovid S.', 'Moshe L.', 'Yosef R.', 'Ari B.', 'Shmuel K.', 'Eli T.', 'Chaim G.', 'Yehuda M.'].map((n, i) => ({id:'P' + i, name:n}));
   const classes = [{id:'c1', name:'5th grade Math', sids:['P0', 'P1', 'P2', 'P3']}, {id:'c2', name:'5th grade Reading', sids:['P4', 'P5', 'P6', 'P7']}];
@@ -130,5 +191,6 @@ export function makeDemo(app) {
    sgShoutSeen: (ids, thx) => { ids.forEach(i => { thanked[i] = thx; }); return {ok:true}; }
   };
  })());
+ Object.assign(DEMO_API, V2.api);
  return {signIn, DEMO_API, DEMO_CN, DEMO_PAR, DEMO_KID};
 }

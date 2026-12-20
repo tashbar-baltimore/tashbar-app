@@ -15,8 +15,12 @@
 **Done**
 - Server pull request #1525 (branch `claude/v2-signup-server`, also in `claude/v2-all`): `v2bLadders`, `v2bSignUp`, `v2bList`, `v2bBoy`, `v2bSetLevel`, `v2bClasses`, `v2bAddToClass`, `v2bMyDay`, `v2bFinished`. Test `tests/lib/v2signup.js`: 14 checks pass (made-up people only). 1.0's canteen, Keser, self-test and Firestore-store tests still pass.
 
+**Done (step 2)**
+- Royal Road on `claude/v2-all`: "Sign up a new boy" in Headquarters and in the Parent Clubhouse (every field picked by the person, nothing preselected; a parent sees "Your sons"); "Boys' Levels" in Headquarters (his levels, Change with who/when recorded, add to one of your classes, the list of changes); the 2.0 boy (`kid2`) signs in with `msSignInCode(code,'v2')`, My Learning shows per subject his next approved lesson then its game, or "No lesson is ready at your level yet."; the lesson's Done calls `v2bFinished` and he moves up; no money (`?nomoney=1` hides the jar and coins on the stage). Preview: `?demo`, codes 7777 staff, 5555 parent, 8888 a made-up 2.0 boy.
+- Played at 1366x768 and 390x844 as staff, parent and new boy; every screen looked at; no page errors. Fixed from the look: plainer ladder words, "signed up by <name>", "Boys' Levels" is a button on the done screen, long tool title wraps on the phone.
+
 **Next step**
-- Royal Road (2.0): "Sign up a new boy" door in Headquarters and in the Parent Clubhouse; a "2.0 boys" tool in Headquarters (his levels, change a level, add to a class, the record of changes); the 2.0 boy (role `kid2`) signs in with `msSignInCode(code,'v2')`, his Morning Door and My Learning come from `v2bMyDay`; the lesson player's done message calls `v2bFinished`; no money jar for him. Preview school in `demo.js`. Then play it as staff, parent and the new boy at 1366x768 and 390x844, open the server pull request and the 2.0 pull request.
+- Open the 2.0 pull request (branch `claude/v2-signup-royal`, stacked on #1524 `claude/adoring-ramanujan-royal-launch`, only `v2/`), with its look link; it waits for an approver. Watch server PR #1525.
 
 **Decided, and why**
 - The approved list in `src/V2Ladder.js` follows the LESSONS.json of its own branch: on `claude/v2-all` 4 lessons (Grade 2 Place Value); on main none (the Royal Road launch, #1524, starts LESSONS.json empty). For a server pull request to main run `LESSONS=<main's LESSONS.json> node tools/v2-ladder.js`. The test uses its own made-up approved lessons (only inside its SELFTEST database).

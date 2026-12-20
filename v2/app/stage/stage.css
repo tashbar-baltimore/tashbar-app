@@ -52,3 +52,6 @@ main.st-ok{animation:st-glow .7s}@keyframes st-glow{0%{box-shadow:0 0 0 0 rgba(4
 .st-nb{background:#e0452b;color:#fff;border-radius:10px;padding:2px 10px}
 .st-preview{font-size:10px;opacity:.75;display:block}
 @media (max-width:700px){.st-cmd h1{font-size:26px}main.st-card{padding:14px 12px 18px;border-radius:18px;margin:8px 6px 18px;min-height:0}.st-grow>b,.st-grow>span{display:none}.st-streak,.st-jar{min-width:56px;padding:3px 8px}.st-streak b,.st-jar b{font-size:18px}.st-go{font-size:21px;padding:12px 26px}.st-fb{font-size:20px}}
+
+/* a 2.0 boy signed up on the Royal Road (HoS 2026-12-20: no money for now): no jar */
+body.st-nomoney #st-jar,body.st-nomoney .st-coin{display:none!important}
