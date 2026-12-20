@@ -24,6 +24,8 @@
     '.kw-pc.tap:hover img{filter:drop-shadow(0 0 6px #ffd23f)}.kw-pc i{position:absolute;right:-12%;top:-14%;font:900 clamp(11px,1.6vw,18px)/1.5 system-ui,sans-serif;font-style:normal;background:#2d6cdf;color:#fff;border-radius:50%;width:1.6em;text-align:center}' +
     '.kw-pile{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;aspect-ratio:1}.kw-pile img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 8px #ffd23f)}' +
     '.kw-tag{position:absolute;transform:translate(-50%,-50%);font:900 clamp(12px,1.8vw,20px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(60,40,20,.8);border-radius:8px;padding:1px 8px;pointer-events:none;white-space:nowrap}' +
+    '.kw-pc.kw-rock{width:9%}.kw-pc.kw-rock i{right:auto;left:50%;top:58%;transform:translate(-50%,-50%);width:auto;padding:0 .25em;border-radius:6px;background:none;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;font-size:clamp(11px,1.5vw,19px)}.kw-pc.kw-rock.hit i{color:#ffd23f}.kw-pc.kw-rock.bad i{color:#ff8a8a}' +
+    '.kw-duck{position:absolute;width:8%;transform:translate(-50%,-100%);pointer-events:none}.kw-duck img{width:100%}' +
     '.kw-nums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.kw-nums .key{min-width:62px;min-height:62px;font-size:30px}';
     document.head.appendChild(s); };
   /* ---- where the pieces sit in a blanket ---- */
@@ -80,6 +82,27 @@
       draw(); };
     it.auto = function (wrong) { for (var i = 0; i < (wrong ? n + 1 : n); i++) $('#kwpile').click(); $('#kwok').click(); };
     return it; };
+  /* PATH: rocks 1 to 10 across the grass; the duck stands on one. HOP: start at s, tap each rock to e (counting on, or back when e < s) */
+  var rockAt = function (v) { return [6 + (v - 1) * 9.8, 84]; };
+  K.path = function (o) { o = o || {}; var hits = o.hits || [], ps = [];
+    for (var v = 1; v <= 10; v++) { var q = rockAt(v); ps.push({ x: q[0], y: q[1], src: '/pics/kabc-pic-rock.webp', tag: v, tap: !!o.tap, cls: 'kw-rock' + (hits.indexOf(v) >= 0 ? ' hit' : '') + ((o.bad || {})[v] ? ' bad' : '') }); }
+    K.draw({ pieces: ps }); var on = o.duck; if (on) { var d = rockAt(on); $('#pvspots').insertAdjacentHTML('beforeend', '<div class="kw-duck" style="left:' + d[0] + '%;top:' + (d[1] - 4) + '%"><img src="' + K.DUCK + '" alt="the duck"></div>'); } };
+  K.hop = function (s, e, o) { o = o || {}; var d = e < s ? -1 : 1, k = Math.abs(e - s), list = [];
+    for (var v = s + d; d > 0 ? v <= e : v >= e; v += d) list.push(v);
+    var it = { kind: 'kwhop', q: ++Q, act: true, drawn: 1, n: e, s: s, say: o.say || ('The duck is on ' + s + '. Count ' + (d < 0 ? 'back ' : '') + 'to ' + e + '.'), short: o.short || s + (d < 0 ? ' back to ' : ' to ') + e,
+      why: o.why || ('Start at ' + s + '. Then say ' + list.join(', ') + '. Stop at <b>' + e + '</b>.') };
+    it.draw = function (sc, head, finish, quiet) { var hits = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">' + (quiet ? '' : 'Tap each rock. Say its number.') + '</div>');
+      if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var draw = function () { K.path({ duck: hits.length ? hits[hits.length - 1] : s, hits: hits, tap: true });
+        $$('[data-kp]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.kp + 1, want = s + d * (hits.length + 1);
+          if (v !== want) { finish(false, v, b, (v === s ? 'The duck is on ' + s + ' already. ' : '') + it.why); return; }
+          hits.push(v); STAGE.tone([[500 + v * 40, .05, .08, 'triangle']]); STAGE.speak(String(v)); draw();
+          if (!quiet) $('#rl').textContent = hits.join(', ') + (hits.length < k ? '…' : '');
+          if (hits.length === k) finish(true, v, $('[data-kp="' + (v - 1) + '"]'), it.why); }; }); };
+      draw(); };
+    it.auto = function (wrong) { if (wrong) { var w = s + d * 2; if (w < 1 || w > 10) w = s; $('[data-kp="' + (w - 1) + '"]').click(); return; } list.forEach(function (v) { $('[data-kp="' + (v - 1) + '"]').click(); }); };
+    return it; };
   /* MORE: two blankets; he taps the one with more (o.fewer: the one with fewer) */
   K.more = function (a, b, o) { o = o || {}; var src = o.src || K.DUCK, fewer = !!o.fewer, ans = fewer ? (a < b ? 0 : 1) : (a > b ? 0 : 1);
     var it = { kind: 'kwmore', q: ++Q, act: true, drawn: 1, n: ans, a: a, b: b, say: o.say || (fewer ? 'Which blanket has fewer?' : 'Which blanket has more?'), short: o.short || a + ' or ' + b,
@@ -93,9 +116,9 @@
   /* "Watch me": plays by itself; each step { o: what K.draw shows, line } */
   K.watch = function (sc, title, steps, done) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
-    var k = 0; $('#nav').innerHTML = ''; if (steps[0] && steps[0].o) K.draw(steps[0].o);
+    var k = 0; $('#nav').innerHTML = ''; if (steps[0] && steps[0].o) K.draw(steps[0].o); if (steps[0] && steps[0].f) steps[0].f();
     var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', done || function () { PV.go(); }); return; }
-      var s = steps[k++]; if (s.o) K.draw(s.o); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
+      var s = steps[k++]; if (s.o) K.draw(s.o); if (s.f) s.f(); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
       setTimeout(step, s.wait || 1700); };
     setTimeout(step, 500); };
   /* a "teach it again" helper: names the screens as PV.reteach does (the test robot reads them) */
