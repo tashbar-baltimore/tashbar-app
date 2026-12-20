@@ -509,11 +509,25 @@ const OLD_ORDER = ["ear:clap", "ear:first", "ear:blend", "n:kometz+מ+שׁ", "n:
    and chumash lessons he passed stay passed. */
 const PART_A = () => SEQ.filter(s=>s.u<=2).flatMap(s=>s.n||[]);
 const toksOf = s => s.n && s.n.length ? s.n : s.cmp ? (s.cmp.length ? s.cmp.flat() : PART_A()) : s.set ? s.set.v : null;
+/* the live order of 2026-12-17/18 (v2), so a boy's place is the new home of the last lesson he did in it */
+const V2_ORDER = ["n:kometz+א+בּ", "n:ב", "n:ג", "n:closed", "n:ד", "n:ה", "n:ו", "n:ז", "n:ח", "n:ט", "check:fortress", "n:י", "n:כּ", "n:כ", "n:ך", "n:ל", "n:מ", "n:ם", "n:נ", "n:ן", "n:ס", "check:fortress2", "n:ע", "n:פּ", "n:פ", "n:ף", "n:צ", "n:ץ", "n:ק", "n:ר", "n:שׁ", "n:שׂ", "n:תּ", "n:ת", "check:letters3", "n:pasach", "n:quiet", "n:chirik", "n:yud", "check:tower", "n:segol", "n:tzeirei", "check:tower2", "n:cholam", "n:cholamvav", "n:kubutz", "n:shuruk", "check:tower3", "n:sheva", "n:sheva2", "n:kaf-sheva", "check:bridge", "n:chataf", "n:endpasach", "n:dagesh", "n:katan", "check:secrets", "ph:0", "ph:1", "ph:2", "ph:3", "check:siddur", "ch:0", "ch:1", "ch:2", "ch:3", "check:chumash"];
+/* where he was: the furthest new home of an old lesson he did, up to the earliest new home of an old lesson he had not done yet
+   (a lesson the new order moved far later, like closed endings, does not pull his place). A home is the same id, or else the earliest letter lesson that teaches part of it
+   (the earliest, so he is never moved past something he has not met) */
+function homeOf(id){ const k=SEQ.findIndex(s=>s.id===id); if(k>=0) return k;
+  const t=id.startsWith('n:')? id.slice(2).split('+') : null; if(!t) return -1;
+  const at=t.map(x=>SEQ.findIndex(s=>s.n && s.n.includes(x))).filter(i=>i>=0); return at.length? Math.min(...at) : -1; }
+function placeOf(order,was){ let cap=Infinity; order.forEach(id=>{ if(was[id]==null){ const h=homeOf(id); if(h>=0) cap=Math.min(cap,h); } });
+  let r=-1; order.forEach(id=>{ if(was[id]==null) return; const h=homeOf(id); if(h>=0 && h<=cap) r=Math.max(r,h); }); return r; }
 function carry(C){ if(C.v===3) return; const got=new Set(), was={};
   if(C.v!==2){ const oldAt=C.at||0; OLD_ORDER.forEach((k,i)=>{ const id='c'+String(i).padStart(2,'0'); if(C.done[id]!=null || i<oldAt){ was[k]=C.done[id]!=null?C.done[id]:0; if(k.startsWith('n:')) k.slice(2).split('+').forEach(t=>got.add(t)); } }); }
   else Object.keys(C.done||{}).forEach(k=>{ was[k]=C.done[k]; if(k.startsWith('n:')) k.slice(2).split('+').forEach(t=>got.add(t)); });
   const done={}; SEQ.forEach(s=>{ const t=toksOf(s); if(was[s.id]!=null) done[s.id]=was[s.id]; else if(t && t.length && t.every(x=>got.has(x))) done[s.id]=0; });
-  C.done=done; C.tries={}; C.at=0; C.v=3; }
+  /* never further back than he was (HoS 2026-12-20): a lesson the new order puts before the place he reached counts as carried (0);
+     it stays on C.catch, a short catch-up offered from his place, never his place. */
+  const cat=[], reach=placeOf(C.v!==2? OLD_ORDER : V2_ORDER, was);
+  SEQ.forEach((s,i)=>{ if(i<reach && done[s.id]==null){ done[s.id]=0; cat.push(s.id); } });
+  C.done=done; C.catch=cat; C.tries={}; C.at=0; C.v=3; }
 function firstOpen(C){ let a=Math.max(0, Math.min(C.at||0, SEQ.length-1)); while(a<SEQ.length-1 && C.done[SEQ[a].id]!=null) a++; return a; }
 const cs = S => { const C = S.course = S.course || {}; C.at = C.at || 0; C.done = C.done || {}; C.tries = C.tries || {}; C.h = C.h || {}; carry(C); C.at = firstOpen(C); return C; };
 function mark(S, show, ok, o){ const C = cs(S); const h = C.h[show] = C.h[show] || []; h.push(ok?1:0); if(h.length>8) h.shift();
@@ -535,6 +549,7 @@ const at = S => S ? Math.min(cs(S).at, SEQ.length-1) : 0;
 const progress = S => { const a = S ? cs(S).at : 0; return {at:a, of:SEQ.length, land:LANDS[(SEQ[Math.min(a,SEQ.length-1)]||{}).u||0], pct:Math.round(100*a/SEQ.length)}; };
 
 buildMap();
-const API = {next, begin, skillsOf, teachOf, sid, skillName, stepOf, nfc, SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, PESUKIM, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, meet, sayOf, clusters, drill, TWINS};
+const placeFrom = ids => placeOf(V2_ORDER, Object.fromEntries(ids.map(i=>[i,1])));
+const API = {placeFrom, next, begin, skillsOf, teachOf, sid, skillName, stepOf, nfc, SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, PESUKIM, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, meet, sayOf, clusters, drill, TWINS};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahCourse = API;
 })(typeof self !== 'undefined' ? self : this);

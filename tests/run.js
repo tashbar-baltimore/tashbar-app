@@ -61,6 +61,8 @@ function staticChecks() {
   /* Kriyah Kingdom's little books: every word read mark by mark and its sound spelled back (kriah-site/tests/check-library.js) */
   try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-library.js')], {stdio: 'pipe'}); ok('Kriyah library: every word and sound checked'); }
   catch (e) { fail('Kriyah library check: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+  /* Kriyah Kingdom: a live boy at every old place lands at or past where he was, no mark lost (HoS 2026-12-20) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/carry-place.js')], {stdio: 'pipe'}); ok('Kriyah: a boy from the live course is never sent back'); } catch (e) { fail('Kriyah: a boy from the live course is sent back: ' + String(e.stdout || e.message).slice(-400)); }
   /* Kriyah Kingdom, THE ONE SYSTEM: made-up boys walk the whole course (kriah-site/tests/spine.test.js) */
   try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/spine.test.js')], {stdio: 'pipe'}); ok('Kriyah system: made-up boys walk the course, gaps found and repaired'); }
   catch (e) { fail('Kriyah system check: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
