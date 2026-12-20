@@ -13,7 +13,7 @@ SENT: {
  eat: 'We ___ lunch at ten.', team: 'We are on the same ___.', leaf: 'A green ___ fell.', peach: 'I ate a sweet ___.'
 },
 pat: { test: /ee|ea|^[^aeiou]+e$/, isLong: /ee|ea|^[^aeiou]+e$/, ls: ['short e, like bed', 'long e, like bee'],
- sort: [['long e, like bee', ['bee', 'tree', 'sheep', 'leaf', 'peach', 'eagle']], ['short e, like bed', ['net', 'bell', 'tent', 'nest', 'belt', 'shell']]],
+ sort: [['long e, like bee', ['bee', 'tree', 'leaf', 'peach', 'eagle']], ['short e, like bed', ['net', 'bell', 'tent', 'nest', 'belt', 'shell']]],
  findSay: 'Tap the pictures with long e.', sortSay: 'Sort: long e or short e?',
  near: ['t', 'p', 'm', 'n', 'd', 's', 'l', 'b'],
  other: ['bed', 'pet', 'men', 'red', 'ten', 'wet', 'leg', 'net'],

@@ -1148,7 +1148,7 @@
         $('#spk').onclick = function (e) { var got = ''; for (var i = 0; i < nb; i++) { if (sx[i] == null) { if (i < wd.length && !it.boxes) { PV.info('Fill every box.'); return; } continue; } got += tl[sx[i]]; } if (!got) { PV.info('Tap the letters.'); return; }
           finish(got === wd, got, e.currentTarget, it.why); };
       };
-      onSc = it.at ? $('#pvspots') : null; if (onSc && $('#pvsc')) $('#pvsc').classList.add('asking');   /* after PV.show: the scene of THIS screen */
+      onSc = it.at ? $('#pvspots') : null; if (onSc && $('#pvsc')) $('#pvsc').classList.add('asking'); if (onSc && $('#spw')) $('#spw').parentNode.classList.add('pv-sponsc');   /* boxes are on the scene: a smaller clue picture and tiles keep Check on the screen (review 2026-12-20) */   /* after PV.show: the scene of THIS screen */
       drawSp(); setTimeout(function () { STAGE.speak(hear); }, 450); return;
     }
     if (it.kind === 'sort') {   /* WORD STUDY: sort word cards into piles. Tap a card, then its pile (tap a card in a pile to take it back); Check when every card is in a pile.
