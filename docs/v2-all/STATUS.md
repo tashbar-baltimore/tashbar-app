@@ -93,7 +93,7 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 
 | Seat | Who | State |
 |---|---|---|
-| G-SKI | session_01Ub8m75wP8Bo44KhBCJA47o, lock `claude/claim-math-finish-G-SKI`, 2026-12-20 | CLAIMED: reading Snowline, GREAT-GAMES, FOCUS-TRAINING; next: chapter 1 plan and the Builders' Yard lessons it takes. HANDOFF `docs/v2-all/pieces/G-SKI-HANDOFF.md` |
+| G-SKI | session_01Ub8m75wP8Bo44KhBCJA47o, lock `claude/claim-math-finish-G-SKI`, 2026-12-20 | MOVING: **The Cedar Peak Cup** (`v2/app/games/cedar-peak/`, on Snowline's slope) chapter 1 Lodge Run built and played: 4 levels P1-P4 = g2-math/pv1-pv4 (half.js points them here), 177 items, every wrong gate a named mistake with its one line and a place chart, same mistake twice = learn it again + half-teach; cedar-peak.js test and game-mistakes clean. Pictures: order SKI1 emailed (stand-ins until then). NOW: fresh review ski-g1-rev1, then chapter 2 (Grade 2 add and subtract). HANDOFF `docs/v2-all/pieces/G-SKI-HANDOFF.md` |
 | G-WATER | free | - |
 | G-MOTO | free | - |
 | L-K1 | free | - |
