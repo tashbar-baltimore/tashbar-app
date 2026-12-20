@@ -174,6 +174,11 @@ var GC_GAMES = {};
     { id: 'K1', ch: 'c00', op: 'build', as: 'B1', skill: CNT, name: 'Count the blocks: 1 to 10', items: function () { return range(1, 10).map(function (n) { return [n]; }); } },
     { id: 'K2', ch: 'c00', op: 'build', as: 'B1', skill: TEEN, name: 'Ten and some more: 11 to 20', items: function () { return range(11, 20).map(function (n) { return [n]; }); } },
     { id: 'K3', ch: 'c00', op: 'hop', as: 'K3', skill: TEN, name: 'Make a beam: what makes 10?', items: function () { return range(1, 9).map(function (k) { return [k, 10]; }); } },
+    /* TEACH, PRACTICE, DEEPEN (fresh review F2): the put-together lesson (g0 join) and the take-away lesson (g0 take) each get their own level; K4 mixes both after them */
+    { id: 'K6', ch: 'c00', op: 'jump', as: 'J1', skill: JT, name: 'Put together', items: function () {   /* within 10, then 10 and some more (the lesson counts on past 10) */
+      var o = []; range(1, 9).forEach(function (a) { range(1, 10 - a).forEach(function (b) { o.push([a, b]); }); }); range(1, 9).forEach(function (b) { o.push([10, b]); }); return o; } },
+    { id: 'K7', ch: 'c00', op: 'jump', as: 'J1', skill: JT, name: 'Take away', items: function () {   /* within 10: how many are left */
+      var o = []; range(2, 10).forEach(function (a) { range(1, a - 1).forEach(function (b) { o.push([a, -b]); }); }); return o; } },
     { id: 'K4', ch: 'c00', op: 'jump', as: 'J1', skill: JT, name: 'Put together, take away', items: function () {   /* within 10: a + b, and a - b (1.0 writes a take-away jump as a minus number) */
       var o = []; range(1, 9).forEach(function (a) { range(1, 10 - a).forEach(function (b) { o.push([a, b]); }); range(1, a).forEach(function (b) { if (b < a) o.push([a, -b]); }); }); return o; } },
     { id: 'K5', ch: 'c00', op: 'jump', as: 'J1', skill: TENS, name: 'Count by tens', items: function () { return range(1, 9).map(function (t) { return [t * 10, 10]; }); } }
@@ -199,7 +204,7 @@ var GC_GAMES = {};
     { id: 'D2', ch: 'c1', op: 'jump', as: 'J1', skill: S100, name: 'Subtract within 100: 52 − 27', items: function () {   /* most break a beam into ten blocks */
       var o = []; range(21, 100).forEach(function (a) { range(11, a - 1).forEach(function (b) { if (b % 10 && (a * 5 + b * 3) % 13 === 0 && (a % 10 < b % 10 || (a + b) % 6 === 0)) o.push([a, -b]);   /* YARD-3A: 131 of 156 break a beam */ }); }); return o; } },
     { id: 'D3', ch: 'c1', op: 'jump', as: 'J1', skill: A1K, name: 'Add within 1,000: 456 + 278', items: function () {
-      var o = []; range(101, 899, 37).forEach(function (a) { range(19, 899, 41).forEach(function (b) { if (a + b <= 999) o.push([a, b]); }); }); o.push([456, 278], [199, 1], [390, 210]); return o; } },
+      var o = []; range(101, 899, 37).forEach(function (a) { range(101, 899, 41).forEach(function (b) { if (a + b <= 999 && (a % 10 + b % 10 >= 10 || a % 100 + b % 100 >= 100)) o.push([a, b]); }); }); o.push([456, 278], [199, 101], [390, 210]); return o; } },   /* fresh review F2 (add4): 3-digit + 3-digit, every one needs a trade */
     { id: 'D4', ch: 'c1', op: 'jump', as: 'J1', skill: S1K, name: 'Subtract within 1,000: 403 − 157', items: function () {   /* across zeros: a slab breaks into beams, a beam into blocks */
       var o = []; range(200, 1000, 37).forEach(function (a) { range(19, a - 1, 43).forEach(function (b) { o.push([a, -b]); }); }); o.push([403, -157], [300, -1], [500, -123]); return o; } }
   ];
@@ -446,9 +451,14 @@ var GC_GAMES = {};
       [472315, 38160, 905247, 61734, 250, 586203, 74019, 316582].forEach(function (n) { String(n).split('').forEach(function (c, i, a) { if (c !== '0' && a.indexOf(c) === a.lastIndexOf(c)) o.push([2, n, i]); }); });
       return o; } },
     { id: 'M3', ch: 'c2', op: 'order', skill: P5C, name: 'Line up four big loads', items: function () {
+    /* the same kinds of near numbers the hand-made sets use: two digits swapped, a zero moved, the number with one digit more or less */
+    function bigSets() { var o = [], seen = {}; [31425, 52017, 70350, 46802, 93140, 28507, 60431, 84260, 15903, 77015, 40926, 63580, 25140, 98301, 51270, 36048, 82905, 47160, 19830, 65402].forEach(function (n, k) {
+      var s = String(n), sw = s.charAt(0) + s.charAt(2) + s.charAt(1) + s.slice(3), z = s.slice(0, 2) + '0' + s.slice(2, 4), up = s + String(k % 9 + 1);
+      var set = [n, Number(sw), Number(z), k % 2 ? Number(up) : Number(s.slice(0, 4))].filter(function (x, i, a) { return a.indexOf(x) === i; });
+      if (set.length === 4 && !seen[set.join()]) { seen[set.join()] = 1; o.push(set); } }); return o; }
       return [[102300, 98450, 120300, 99999], [45210, 45120, 452100, 41520], [306000, 360000, 36000, 300600], [89999, 102000, 98000, 100200], [75432, 75342, 754320, 74532],
         [210500, 201500, 21050, 250100], [64000, 640000, 60400, 64400], [99100, 100900, 91900, 109900], [123456, 132456, 12345, 123465], [50050, 55000, 500500, 50500],
-        [87600, 86700, 870600, 80760], [400040, 404000, 40400, 440000]]; } },
+        [87600, 86700, 870600, 80760], [400040, 404000, 40400, 440000]].concat(bigSets()); } },   /* fresh review F2 (pv5c): 12 orders were too few; more sets made the same way (swap two digits, move a zero, one digit more) */
     { id: 'M4', ch: 'c2', op: 'big', skill: P5D, name: 'Round big numbers', items: function () {
       var o = []; [38650, 46825, 45500, 92718, 64381, 27049, 85500, 349620, 715280, 503999, 168450, 81962, 455000, 230705, 649999].forEach(function (n) { [3, 4, 5].forEach(function (p) { if (Math.pow(10, p) < n && n % Math.pow(10, p) && Math.round(n / Math.pow(10, p)) * Math.pow(10, p) < 1000000) o.push([n, p]); }); }); return o; } },
     { id: 'M5', ch: 'c2', op: 'big', skill: AD5, name: 'Add in columns past 9,999', items: function () {
