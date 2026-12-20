@@ -277,7 +277,7 @@
       '<button class="mk-pick mk-word" data-v="same">The same</button></div>';
     if (e.kind === 'jugfill') return '<div class="mk-urn"><div class="mk-jugs" id="poured"></div><b class="mk-urnlabel">The urn: ' + e.cups + ' cups. Each ' + (e.w === 'pint' ? 'bottle is 1 pint.' : 'pitcher is 1 quart.') + '</b></div>' +
       '<div class="mk-hands"><button class="mk-hand" id="jless" aria-label="Take one out">−</button><span class="mk-cn" id="jn"></span><button class="mk-hand mk-add" id="jmore">+ ' + (e.w === 'pint' ? 'bottle' : 'pitcher') + '</button></div><button class="mk-gold" id="jok">Done</button>';
-    if (e.kind === 'heavy') return '<div class="mk-picks mk-jm">' + e.items.map(function (x, i) { return '<button class="mk-pick" data-v="' + i + '"><img class="mk-heavy" src="/pics/' + x.pic + '.webp" alt=""><b>' + esc(x.w) + '</b></button>'; }).join('') + '</div>';
+    if (e.kind === 'heavy') return '<div class="mk-picks mk-jm">' + e.items.map(function (x, i) { return '<button class="mk-pick" data-v="' + i + '"><img class="mk-heavy" src="' + x.pic + '" alt=""><b>' + esc(x.w) + '</b></button>'; }).join('') + '</div>';
     if (e.kind === 'bar' || e.kind === 'barset') return bars(e) + (e.kind === 'bar' ? pickRow(e.opts, '') : '');
     return '';
   }

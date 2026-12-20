@@ -97,7 +97,7 @@
   function three3(a, b, c) { var o = [a]; [b, c, a + 1, a + 2, a - 1].forEach(function (x) { if (o.length < 3 && x > 0 && o.indexOf(x) < 0) o.push(x); }); return shuf(o); }
   function graph(q, nf) { var v = gdata(nf), big = v.indexOf(Math.max.apply(null, v)), sm = v.indexOf(Math.min.apply(null, v)), i = rnd(0, v.length - 1);
     /* F2 (lesson g1-math/graph makes the graph): he puts the pictures in one column, up to the number sold */
-    if (q === 'set') return { kind: 'graph', q: q, v: v, i: i, n: v[i], ask: v[i] === 1 ? '1 ' + FR[i].slice(0, -1) + ' was sold. Put it on the graph.' : v[i] + ' ' + FR[i] + ' were sold. Put them on the graph.' };
+    if (q === 'set') return { kind: 'graph', q: q, v: v, i: i, n: v[i], ask: 'Show ' + v[i] + ' ' + (v[i] === 1 ? FR[i].slice(0, -1) : FR[i]) + ' on the graph.' };
     if (q === 'read') return { kind: 'graph', q: q, v: v, i: i, n: v[i], opts: three3(v[i], v[i] + 1, v[(i + 1) % v.length]), ask: 'How many ' + FR[i] + ' were sold?' };
     if (q === 'most' || q === 'fewest') { var r = q === 'most' ? big : sm; return { kind: 'graph', q: q, v: v, n: FR[r], opts: FR.slice(0, v.length), ask: 'Which sold the ' + q + '?' }; }
     if (q === 'more') { var j = rnd(0, 1) ? sm : v.map(function (x, ii) { return ii; }).filter(function (x) { return x !== big && x !== sm; })[0], d = v[big] - v[j];
@@ -129,8 +129,8 @@
       if (Math.abs(ta - tb) > 2) continue; var o = rnd(0, 1) ? [a, b] : [b, a];
       return { kind: 'jugmore', o: o, ask: 'Which holds more milk? Or the same?' }; } }
   /* F2 (lesson cap1's things): which one do we weigh in pounds (or ounces, grams, kilograms)? Three pictures, one fits */
-  var HEAVY = [{ w: 'a pin', pic: 'px-pin', h: 0 }, { w: 'a leaf', pic: 'px-leaf', h: 0 }, { w: 'an apple', pic: 'cn-food-apple', h: 0 }, { w: 'a set of keys', pic: 'px-keys', h: 0 },
-    { w: 'a dog', pic: 'px-dog', h: 1 }, { w: 'a chair', pic: 'px-chair', h: 1 }, { w: 'a pony', pic: 'px-pony', h: 1 }, { w: 'a hay bale', pic: 'px-hay', h: 1 }];
+  var HEAVY = [{ w: 'a pin', pic: '/pics/px-pin.webp', h: 0 }, { w: 'a leaf', pic: '/pics/px-leaf.webp', h: 0 }, { w: 'an apple', pic: '/pics/cn-food-apple.webp', h: 0 }, { w: 'a set of keys', pic: '/pics/px-keys.webp', h: 0 },
+    { w: 'a dog', pic: '/pics/px-dog.webp', h: 1 }, { w: 'a chair', pic: '/pics/px-chair.webp', h: 1 }, { w: 'a pony', pic: '/pics/px-pony.webp', h: 1 }, { w: 'a hay bale', pic: '/pics/px-hay.webp', h: 1 }];
   function heavy() { var h = rnd(0, 1), met = rnd(0, 1), unit = met ? (h ? 'kilograms' : 'grams') : (h ? 'pounds' : 'ounces');
     var yes = shuf(HEAVY.filter(function (x) { return x.h === h; }))[0], no = shuf(HEAVY.filter(function (x) { return x.h !== h; })).slice(0, 2), items = shuf([yes].concat(no));
     return { kind: 'heavy', h: h, unit: unit, items: items, right: items.indexOf(yes), ask: 'Which one do we weigh in ' + unit + '?' }; }
