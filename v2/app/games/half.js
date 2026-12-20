@@ -6,6 +6,9 @@
    HALF.map is the one list: add a line here when a lesson or a game level is built. Test: node v2/tests/half.js. */
 (function () {
   var MAP = {
+    /* Level 4 Math geometry (seat C-GEO, docs/v2-all/pieces/C-GEO.md) -> The Valley Flight */
+    'g4-math/grid5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.03', lv: 'G1,G2,G3', does: 'drop crates on points of the farm grid' },
+    'g4-math/shp5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.02', lv: 'F1,F2,F3', does: 'land on fields by their sides, corners and folds' },
     /* Level 1 Math (seat 2L0) -> The Sky Bridges, chapter 1 (add and take away facts to 20) */
     'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', does: 'add facts to 20' },
     'g1-math/addsub': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.02', does: 'take-away facts' },
@@ -466,6 +469,7 @@
     'word-tower': { name: 'The Word Tower', pic: '/pics/core-c45-b5-cover.webp', alt: 'A lighthouse on iron legs in a stormy bay at night' },
     'market': { name: 'Market Street', pic: '/pics/g1-market-square-bg.webp', alt: 'A market square with fruit stalls under striped awnings' },
     'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' },
+    'flight': { name: 'The Valley Flight', pic: '/pics/emek-haelah-valley-view.webp', alt: 'A wide green valley of fields between hills' },
     'bakery': { name: 'The Bakery', pic: '/pics/core-c45-p-bakery.webp', alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery' }
   };
   /* the family's game when nothing names one (a lesson builder fills `game` in its data; this is only the safety net) */

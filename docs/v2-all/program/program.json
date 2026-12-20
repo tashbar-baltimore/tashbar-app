@@ -2469,7 +2469,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.GEO.L05.02",
       "plan": "/g4-math/shp5.html",
-      "game": "(game to find)",
+      "game": "The Valley Flight (C-GEO)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2565,8 +2565,8 @@
       "lesson": "/g4-math/grid5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
-      "plan": "/g4-math/grid5.html",
-      "game": "(game to find)",
+      "code": "MATH.GEO.L05.03", "plan": "/g4-math/grid5.html",
+      "game": "The Valley Flight (C-GEO)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-c-3g2.json); HoS look on the panel next (MATH-L4-C)"
      }
     ],
