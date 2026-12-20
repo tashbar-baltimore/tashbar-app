@@ -81,16 +81,19 @@ Fixed after it (2026-12-20):
 Under 4 and waiting on art (GAME-RIVER-1): story (its own finale and on-the-way paintings) and graphics (painted backdrop).
 Also waiting: the teacher's view of P.slips waits on F-LOOP F7.
 
+## Review 6 (docs/v2-gallery/reviews/river-rev6.json): 3,4,4,3,4,4,4,4,4,4,4; pairs 4,4,4,4
+Story (1) and graphics (4) are the two points under 4: story waits on art; graphics' code part (boards on the phone) fixed after it.
+Done since: half.js lines g4-math/efr5 mix5 dec5 afr5 -> river W1-W4 (dec5 moved from the Harbour Pilot); GAMES 'river'.
+Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37; all answers checked; game-mistakes clean; moods c5-c7;
+cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
+
 ## Next step (exact)
-1. Fresh review 6 (a NEW reviewer) on the rev6 shots (the gorge captured at last); then, while art GAME-RIVER-1 is out, build chapter 2 (ufr6 mfr6 dfr6).
-2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9); painted river map/title/payoffs wait
-   on order GAME-RIVER-1. DONE since: the Sefer Torah rides on the deck (library picture kkriyah-torah, a sprite at the stern);
-   plain words on the map and end card ("pass", not "mark"; "Calm water (no speed-up, no crates)"); W4 gorge checked at 390 (9 right, 0 errors).
-3. When every point is 4+: `half.js` lines for g4-math/efr5 (W1), mix5 (W2), dec5 (W3), afr5 (W4) and the GAMES entry 'river';
-   then chapter 2 (ufr6 mfr6 dfr6), chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8, then g3 frac and g6-8 integers).
-4. Picture kit GAME-RIVER-1 (8 pictures) SENT by email 2026-12-20 (`docs/art-orders/GAME-RIVER-1.md`). When they arrive in the Art
-   Inbox: check each against the order, add to art/ with catalog rows, swap the stand-ins in game.js (PIC), world.js (pano, buoy
-   texture), map screen on game-river-map.
+1. Screens of chapter 2 (W5-W7 at 1366 and 390, W7 the boss) and a fresh review of chapter 2 -> river-rev7.json; fix under 4;
+   then half.js lines g5-math/ufr6 mfr6 dfr6 -> W5 W6 W7.
+2. Chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8), then g3-math/dec3 (own level) and the Grade 6-8 integer and number-line rows.
+3. GAME-RIVER-1 art (sent 2026-12-20): when it arrives, check, add to art/ with catalog rows, swap the stand-ins (title, payoffs,
+   finale, pano, map); then a review for story and graphics -> the HoS look link (gate 6).
+4. Still waiting: recorded voices (no game has them); the teacher's view of P.slips (F-LOOP F7).
 
 ## Chapter 1 plan (decided 2026-12-20)
 **Name: The River Run.** Folder `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html), built like Snowline
