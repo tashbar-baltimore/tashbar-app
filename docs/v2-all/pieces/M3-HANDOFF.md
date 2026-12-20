@@ -100,3 +100,8 @@ Next (from the review's list, in order):
 3. From fresh review 2: finales shown in the world (the cart rolls out, the cornerstone rises); X2 step board; boards for Q5-Q9 and V1/V2; at 390 the trick word must not cover board digits and the V1 sign must show whole; the plan as a floating ring (rule 19).
 4. Then a fresh re-review of all 10 GREAT-GAMES points + ingredient 11 at both sizes. Graphics stays under 4 until art order GAME-E5-4 arrives (HOS QUESTION open).
 Checks: `node docs/v2-all/program/game-mistakes.js yard`; `node docs/v2-all/program/yard-screen-check.js`; `YARD_ONLY=taps:<ids> node v2/tests/yard.js` and `YARD_ONLY=play:<ids> YARD_SHOT=<prefix> ...` (one prefix per list, e.g. taps:M5,M6).
+
+## Step: graphics, order GAME-E5-4 (all 8 had arrived in art/ by another session)
+- In the yard now (world.js, paint()): the painted crane tower (code wheel hidden, boom in code), scaffold at both sides of the gate, the new quarter's 5 houses, the finished gate arch (shown when the keystone goes in; his code stones hide; archMode hides it again), the far city's own right half (-2b). game.js: the Quarry opening paints the quarry; the Tiny Yard opening shows the little cart; the finale win cards show the little cart / mule / quarry.
+- wagon-side not used (it would cover the bottom of his load). Picture names that paint() builds in code are listed in world.js's header so the build copies them.
+- Looked at 1366 and 390 (wide shot with 5 houses; the gate arch shot).
