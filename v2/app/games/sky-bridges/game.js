@@ -64,6 +64,8 @@ const CHPIC = {
   c10: ['/pics/game-sky-pay-c10.webp', 'Men and boys stand on the lantern bridge under the new moon for Kiddush Levanah'],
   c11: ['/pics/game-sky-pay-c11.webp', 'Every island is joined; the villagers cross and cheer with the bridge builder and Reb Ezra']
 };
+/* rev5: on a phone each payoff painting shows the part where its people are (% across the painting) */
+const PAYX = { c1: 34, c2: 38, c3: 40, c4: 45, c5: 40, c6: 62, c7: 35, c8: 52, c9: 42, c10: 46, c11: 52 };
 /* M4 (SKY-M4 rev2, GREAT-GAMES 7): every chapter a new place from bridge 1: its own painted skies (art library), island tops, light and dressing */
 const PLACES = {
   c2: { sky: ['day-2', 'gold-1', 'dusk-1', 'night-1'], tint: 0xf2f8ff, settings: ['house', 'grove', 'shul', 'rocks', 'lamps'] },
@@ -457,14 +459,14 @@ function finish() {
   const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0), win = pass, chNow = !chWas && chDone(L.ch) && CHSTORY[L.ch] ? CHSTORY[L.ch][1] : '';   /* M4: the chapter's payoff line when its last road opens */
   const html = '<h2>' + (pass ? 'The road is open!' : 'Good building!') + '</h2>' + S.finish(stars) +
     '<p class="sk-res">' + ok + ' of ' + n + ' beams right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + ' · <img src="/pics/game-crystal-flat.webp" alt="crystals" class="sk-crysi"> ' + r.crystals + '</p>' +
-    '<p class="sk-res2">' + (pass ? esc(L.name) + ': done.' : 'Get ' + PASS + ' of ' + n + ' to open the road. Try again!') + '</p>' +
+    '<p class="sk-res2">' + (pass ? 'The road is open.' : 'Get ' + PASS + ' of ' + n + ' to open the road. Try again!') + '</p>' +
     got.map(g => '<div class="sk-newgear"><small>New gear</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
   const say = pass ? 'The road is open! ' + got.map(g => 'New gear: ' + g.name + '.').join(' ') : 'Good building! Get ' + PASS + ' right to open the road. Try again!';
   save(); W.upgrades(gear());
   /* GSHARED (GKIT.payoff): the road shown open with its villagers, the stars, one voice line; then the end card */
   const pl = chNow || (pass ? (CHMID[L.ch] || 'The road is open! The villagers can cross.') : 'Good building! Try again to open the road.');
   const cp = chNow && CHPIC[L.ch];
-  GKIT.payoff({ bg: cp ? cp[0] : pass ? '/pics/game-sky-open-2.webp' : '/pics/game-sky-dusk-1.webp', alt: cp ? cp[1] : pass ? 'Villagers wave across to the bridge builder' : 'Floating islands in the dusk sky', line: pl, stars: stars, go: 'Next', onDone: endCard });
+  GKIT.payoff({ phone: cp ? PAYX[L.ch] : null, bg: cp ? cp[0] : pass ? '/pics/game-sky-open-2.webp' : '/pics/game-sky-dusk-1.webp', alt: cp ? cp[1] : pass ? 'Villagers wave across to the bridge builder' : 'Floating islands in the dusk sky', line: pl, stars: stars, go: 'Next', onDone: endCard });
   function endCard() {
   if (FROM) {   /* from a lesson: the gold button takes him back to it; he may play on first */
     ui.innerHTML = '<div class="sk-end"><div class="sk-endcard">' + html + '<div class="sk-endbtns">' + go('Back to the lesson') + '<button class="sk-plain" id="tomap">' + (win ? 'Play on' : 'Try again') + '</button></div></div></div>';
