@@ -660,7 +660,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       return o; };
     /* rep9: 0.333... = 3/9 = 1/3; two digits repeat: over 99; the common mistake is over 10 or 100 */
     X.RD = function () { var o = [];
-      [['0.333...', 3, 9], ['0.111...', 9, 10], ['0.0909...', 11, 10], ['0.1666...', 6, 10], ['0.0833...', 12, 10], ['0.142857...', 7, 10]].forEach(function (x) {
+      [['0.333...', 3, 9], ['0.111...', 9, 10], ['0.0909...', 11, 10], ['0.1666...', 6, 10], ['0.0833...', 12, 10]].forEach(function (x) {
         add(o, x[1], x[0] + ' = 1/{in}', 'The decimal ' + x[0] + ' equals 1 over what number?', '1 \u00f7 ' + x[1] + ' = ' + x[0] + ' So 1/' + x[1] + '.', x[2]); });
       [4, 5, 2].forEach(function (d) { add(o, d, '0.' + d + d + d + '... = {in}/9', 'The decimal 0.' + d + d + d + ' repeating equals what over 9?', 'One digit repeats: put it over 9. ' + d + '/9.', d * 11); });
       [7, 8].forEach(function (d) { add(o, 9, '0.' + d + d + d + '... = ' + d + '/{in}', 'The decimal 0.' + d + d + d + ' repeating equals ' + d + ' over what?', 'One digit repeats: over 9, not 10. ' + d + '/9.', 10); });
@@ -752,8 +752,8 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       [6, 'Corners (5, 2) and (5, \u22124). Height = {in}', 'A rectangle has corners at 5, 2 and 5, minus 4. How tall is it?', 'Across zero: 2 + 4 = 6.', 2],
       [11, 'Fewer than 12 boys: x < 12. Most = {in}', 'Fewer than 12 boys may come. What is the most boys that may come?', '12 is not in. The most is 11.', 12],
       [5, 'At least 5 seats: x \u2265 5. Fewest = {in}', 'There must be at least 5 seats. What is the fewest seats?', '5 is in. The fewest is 5.', 6],
-      [4, 'Right 3, down 8 from (0, 0). Quadrant {in}', 'Start at 0, 0. Go right 3 and down 8. Which quadrant are you in?', 'Right and down: quadrant 4.', 2],
-      [2, 'Left 5, up 2 from (0, 0). Quadrant {in}', 'Start at 0, 0. Go left 5 and up 2. Which quadrant are you in?', 'Left and up: quadrant 2.', 4],
+      [4, 'Right 3, down 8 from (0, 0). Quadrant {in}', 'Start at 0, 0. Go right 3 and down 8. Which quadrant are you in? Type 1 for I, 2 for II, 3 for III, 4 for IV.', 'Right and down: quadrant 4.', 2],
+      [2, 'Left 5, up 2 from (0, 0). Quadrant {in}', 'Start at 0, 0. Go left 5 and up 2. Which quadrant are you in? Type 1 for I, 2 for II, 3 for III, 4 for IV.', 'Left and up: quadrant 2.', 4],
       [5, '\u22127 + 12 = {in}', 'What is minus 7 plus 12?', '12 \u2212 7 = 5.', 19],
       [12, '8 \u2212 (\u22124) = {in}', 'What is 8 minus minus 4?', 'Take away a minus: add. 8 + 4 = 12.', 4],
       [9, '3x = 27. x = {in}', '3 x equals 27. What is x?', '27 \u00f7 3 = 9.', 24],

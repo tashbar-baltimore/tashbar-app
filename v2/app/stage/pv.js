@@ -313,17 +313,22 @@
   PV.scenePieces = function (it, st) {
     var host = $('#pvspots'); if (!host) { $('.st-nav').insertAdjacentHTML('beforebegin', '<div class="pv-scene solo" id="pvsc"><img class="pv-scene-bg" src="' + (PV.L.scene || {}).pic + '" alt=""><div class="pv-spots" id="pvspots"></div></div>'); host = $('#pvspots'); }
     var h = '';
+    /* it.frame: every empty place shows as an outline, so he sees the row of 10 fill (HoS 2026-12-20: the picture is the math) */
+    if (it.frame) for (var e = st.n; e < it.slots.length; e++) h += '<span class="pv-slot" style="left:' + it.slots[e][0] + '%;top:' + it.slots[e][1] + '%;width:' + (it.size || 5) + '%"></span>';
     for (var i = 0; i < st.n; i++) { var p = it.slots[i], tap = st.tap === '-' && i < it.a || st.tap === '+' && i >= it.a;
       h += '<button class="pv-pc' + (st.gone[i] ? ' gone' : '') + (i === st.fresh ? ' new' : '') + (tap ? ' tap' : '') + '" data-scp="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + (it.size || 5) + '%"' + (tap ? '' : ' tabindex="-1"') + ' aria-label="link ' + (i + 1) + '"><img src="' + it.pieces[Math.floor(i / 10) % it.pieces.length] + '" alt=""></button>'; }
     if (st.tap === '+' && it.pile) h += '<button class="pv-pile" id="pvpile" style="left:' + it.pile.x + '%;top:' + it.pile.y + '%;width:' + (it.pile.w || 14) + '%" aria-label="' + (it.pile.label || 'add one') + '"><img src="' + it.pile.src + '" alt=""></button>';
     host.innerHTML = h;
   };
   /* "I do" in the scene: the guide does it, step by step (it.a pieces there, then each step puts or takes some, with its line) */
+  /* "Watch me" in the scene (HoS 2026-12-20, the Why? lesson shape: "This one is MY turn. Just watch me."): it plays by itself, one short
+     line at a time, the pieces moving in the picture; it.end names the button after it (e.g. 'Your turn! I will help'). it.tap: true keeps
+     the old "Show me" tap before it plays. */
   PV.sceneDemo = function (sc, title, it, steps, done) {
-    PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
+    PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
     var st = { n: it.a, gone: {}, tap: '' }, k = 0; PV.scenePieces(it, st);
     var step = function () {
-      if (k >= steps.length) { PV.next('Next', done || function () { PV.go(); }); return; }
+      if (k >= steps.length) { PV.next(it.end || 'Next', done || function () { PV.go(); }); return; }
       var s = steps[k++], add = s.put || 0, take = s.take || 0, t = 0;
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
       var one = function () {
@@ -332,7 +337,8 @@
         STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); PV.scenePieces(it, st); setTimeout(one, 420); };
       setTimeout(one, 700);
     };
-    PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+    if (it.tap) PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+    else { $('#nav').innerHTML = ''; setTimeout(step, 600); }
   };
   /* a coordinate grid drawn over the scene picture (seat M2, g6-math quad7: the fair yard from above). o = { box: [x0, y0, x1, y1] in % of the
      scene (where the lines from min to max sit), min, max, pts: [[x, y, label]], pins: [[x, y, src]] (pictures standing on points),
@@ -1635,7 +1641,7 @@
       PV.log['check' + which] = right;
       var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.short || r.it.say).replace(/<[^>]+>/g, '') + ' → <b>' + (r.it.ansText != null ? r.it.ansText : r.it.n) + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
       PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
-        (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>'));
+        (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : (PV.L && PV.L.scene ? '' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>')));   /* a scene lesson shows no stray hundred block (HoS 2026-12-20: nothing decorative) */
       if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]);
         var D = window.HALF && window.HALF.day; if (D) D.mark('learn');   /* the day (BLEND, PROMPT-V6 3.4): Learn is done; Play is done when the game (or Coming soon) hands back */
         var half = PV.half(), fin = function () { if (D) D.mark('play'); done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */
