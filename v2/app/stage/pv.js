@@ -1614,15 +1614,32 @@
   /* TEACH IT AGAIN (HoS 2026-12-20, docs/TEACH-PRACTICE-DEEPEN.md F3): he did not pass set A or B, so the game stays closed and the
      guide teaches it again before set C. A lesson's own L.reteach(sc, back) teaches it another way; without one, the lesson's
      learn and together screens play again. */
-  PV.reteach = function (sc, back) {
+  PV.reteach = function (sc, back, m) {   /* m: the game's mistake when the send-back (PV.reteachFor) calls it */
     var L = PV.L || {};
-    if (typeof L.reteach === 'function') { L.reteach(sc, back); return; }
+    if (typeof L.reteach === 'function') { L.reteach(sc, back, m); return; }
     var ls = (L.screens || []).filter(function (x) { return x.sec === 'learn' || x.sec === 'together'; }), k = 0, realGo = PV.go, keep = window.__pv;
     if (!ls.length) { back(); return; }
     PV.go = function () { k++; if (k < ls.length) { window.__pv = { idx: -1, id: ls[k].id }; ls[k].run(ls[k]); } else { PV.go = realGo; window.__pv = keep; back(); } };
     var ph = (L.photos || [])[0];
+    if (m) { window.__pv = { idx: -1, id: ls[0].id }; ls[0].run(ls[0]); return; }   /* from the send-back: its own first line already said "learn it again" */
     PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>. You can do it!') + (ph ? '<div class="scene"><img src="' + ph[0] + '" alt="' + ph[1] + '"></div>' : ''));
     PV.next('Show me', function () { window.__pv = { idx: -1, id: ls[0].id }; ls[0].run(ls[0]); });
+  };
+
+  /* THE SEND-BACK (F4, seat F-LOOP 2026-12-20): in his game he made the same mistake twice, so the game steps aside (games/half.js) and
+     the lesson teaches that mistake: m = { mistake, skill, line }. The lesson's own teaching for that mistake, L.reteachFor[mistake](sc, back, m),
+     if it has one; else its L.reteach(sc, back, m) ("another way"); else its learn and together screens again. Then one gold button back to
+     the game. A lesson that knows its game's mistake keys writes them in reteachFor (the keys are the game's, named in its bank). */
+  PV.reteachFor = function (m, back) {
+    m = m || {}; var L = PV.L || {}, sc = { id: 'sendback', sec: 'learn', label: 'Learn it again' }, own = L.reteachFor && L.reteachFor[m.mistake];
+    (PV.log.sendBack = PV.log.sendBack || []).push({ mistake: m.mistake || '', skill: m.skill || '' });
+    var home = function () {
+      PV.show(sc, STAGE.say('Now you have it. <em>Back to the game!</em>'));
+      PV.next('Back to the game', back);
+    };
+    var teach = function () { if (typeof own === 'function') own(sc, home, m); else PV.reteach(sc, home, m); };
+    PV.show(sc, STAGE.say((m.line ? m.line.replace(/[<>]/g, '') + ' ' : '') + 'Let\'s <em>learn it again</em>.'));
+    PV.next('Show me', teach);
   };
 
   /* CHECK: 6 items, no hints, no live feedback; pass at 5 of 6; a fail shows what slipped and gives set B; a second fail teaches

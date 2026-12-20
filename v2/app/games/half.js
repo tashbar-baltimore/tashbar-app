@@ -566,19 +566,42 @@
       f.addEventListener('load', function () { clearTimeout(timer); timer = setTimeout(showX, 360000); });
       /* the day's round (BLEND, PROMPT-V6 3.4): from the day, the game ends after one fixed round and hands back, whatever level he is on */
       var inDay = !!(DAY.back() || window.HALF_DAY), rt = null;
-      if (inDay) rt = setTimeout(function () {
+      var roundEnd = function () {
         var c = document.createElement('div'); c.className = 'half-round';
         c.style.cssText = 'position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(13,26,51,.72);font-family:Andika,system-ui,sans-serif';
         c.innerHTML = '<div style="background:#fffdf6;border-radius:22px;padding:26px 30px;text-align:center;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,.35)"><p style="font-size:28px;font-weight:800;margin:0 0 6px;color:#3550a0">Great playing!</p><p style="font-size:20px;margin:0 0 18px">That is today\u2019s round.</p><button type="button" class="half-roundgo" style="font:800 24px Andika,system-ui,sans-serif;border:0;border-radius:18px;padding:14px 34px;background:linear-gradient(#ffd34d,#f4b400);color:#3a2400;box-shadow:0 5px 0 #a67400;cursor:pointer">Day done</button></div>';
-        d.appendChild(c); c.querySelector('button').onclick = close; }, (window.HALF_ROUND_MS || ROUND));
+        d.appendChild(c); c.querySelector('button').onclick = close; };
+      if (inDay) rt = setTimeout(roundEnd, (window.HALF_ROUND_MS || ROUND));
       var close = function () {
         clearTimeout(timer); clearTimeout(rt); window.removeEventListener('message', open); open = null; d.remove();
         try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (y) {}
         if (onClose) onClose();
       };
       x.onclick = close;
+      /* THE SEND-BACK (F4, seat F-LOOP): the game says {half:'reteach', mistake, skill, line} when he made the same mistake twice.
+         The game steps aside (hidden, waiting where he was), the lesson teaches that mistake (HALF.reteach, by default PV.reteachFor),
+         then the game shows again and hears {half:'resume'}. A page with no teaching answers {half:'resume', none:true} (the game's own steps). */
+      var tell = function (m) { try { f.contentWindow.postMessage(m, location.origin); } catch (y) {} };
+      var roundLeft = inDay ? (window.HALF_ROUND_MS || ROUND) : 0, roundAt = Date.now();
       open = function (e) {
-        if (e.source !== f.contentWindow || e.data !== 'half-done') return;
+        if (e.source !== f.contentWindow) return;
+        var m = e.data;
+        if (m && typeof m === 'object' && m.half === 'reteach') {
+          var teach = window.HALF.reteach || (window.PV && window.PV.reteachFor);
+          if (typeof teach !== 'function') { tell({ half: 'resume', none: true }); return; }
+          tell({ half: 'reteach-ok' });
+          if (rt) { clearTimeout(rt); roundLeft = Math.max(60000, roundLeft - (Date.now() - roundAt)); rt = null; }   /* the day's round waits while he learns */
+          clearTimeout(timer); d.style.visibility = 'hidden';
+          try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (y) {}
+          teach({ mistake: String(m.mistake || ''), skill: String(m.skill || ''), line: String(m.line || '') }, function () {
+            if (!d.parentNode) return;
+            d.style.visibility = ''; timer = setTimeout(showX, 360000);
+            if (inDay && !rt) { roundAt = Date.now(); rt = setTimeout(roundEnd, roundLeft); }
+            tell({ half: 'resume' });
+          });
+          return;
+        }
+        if (m !== 'half-done') return;
         close();
       };
       window.addEventListener('message', open);
