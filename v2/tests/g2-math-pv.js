@@ -75,6 +75,7 @@ module.exports = async function (browser) {
       if (!fresh && !st.next && id !== 'big') { bad(`no new question at ${id} (${w}px)`); break; }
       lastAi = JSON.stringify(ai);
       const wrong = miss && ((inCheck && (process.env.G2FAILB ? /· [12] of/.test(st.head) && ++checkMiss && checkMiss <= 4 : checkMiss < 2 && ++checkMiss)) || (!inCheck && id === 'practice' && !practiceMissed && (practiceMissed = true)));
+      if (ai.drawn) { await pg.evaluate(w => window.__ai.auto(w), !!wrong); await pg.waitForTimeout(120); continue; }   /* a lesson's own act on its scene (it.draw): its auto(wrong) plays it with real taps (M1 2026-12-20) */
       const pack = async (a, start) => { start = start || [0, 0, 0]; for (let i = 0; i < 3; i++) for (let k = start[i]; k < a[i]; k++) await pg.click(`[data-add="${i}"]`); await pg.click('#matck'); await pg.waitForTimeout(60); };
       const hto = n => [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10];
       const takeTo = async tgt => { for (let g = 0; g < 60; g++) { const cur = await pg.evaluate(() => [0, 1, 2].map(i => document.querySelectorAll(`[data-rm="${i}"]`).length));

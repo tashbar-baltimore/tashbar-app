@@ -37,6 +37,47 @@
   var hopOn = function () { var f = fact('on'); return { kind: 'nline', from: f.a, by: f.b, max: 20, say: txt(f) + '. Start at ' + f.a + '. Hop ' + f.b + '.', short: txt(f) + ' hop', why: WHY.on(f) }; };
   var hopBack = function () { var f = fact('back'); return { kind: 'nline', from: f.a, by: -f.b, max: 20, say: txt(f) + '. Start at ' + f.a + '. Hop back ' + f.b + '.', short: txt(f) + ' hop', why: WHY.back(f) }; };
   var miss = function () { var f = fact('think'); return { kind: 'pad', n: f.n, max: 2, say: 'What number is missing?', show: BG(f.b + ' + ? = ' + f.a), short: f.b + ' + ? = ' + f.a, why: f.b + ' + ' + f.n + ' = ' + f.a + '. The missing number is <b>' + f.n + '</b>.' }; };
+  /* THE PAPER CHAIN (HoS 2026-12-20: the scene is the lesson). The chain hangs across the sukkah. Adding: he taps the strips to put
+     links on; the first ten turn gold, so he sees 10 and the rest. Taking away: he taps links off. Then he taps the number the chain
+     makes. In the check the links are already on (or off): he only reads the chain. The rings are plain stand-ins until the link
+     pictures (order M1-FREV-SCENE) arrive. */
+  var chain = function (f, take) {
+    var a = f.a, b = f.b, n = f.n;
+    /* the usual slip first (kept all b: 10 + b; wrote what he took away: b), then a near miss above or below at random, so the right
+       number is not always the middle one (MISTAKES 3e) */
+    var slip = take ? b : (a >= 8 ? 10 + b : null), near = [[1, 2], [-1, -2], [1, -1]][R(0, 2)];
+    var wr = [slip, n + near[0], n + near[1], n + 3, n - 3].filter(function (x, i, l) { return x != null && x !== n && x >= 0 && l.indexOf(x) === i; });
+    var opts = [n, wr[0], wr[1]].sort(function () { return Math.random() - .5; });
+    var it = { kind: 'chain', act: true, drawn: 1, n: n, opts: opts, right: opts.indexOf(n), short: a + (take ? ' − ' : ' + ') + b,
+      say: take ? a + ' − ' + b + '. Take off ' + b + '.' : a + ' + ' + b + '. Put on ' + b + ' more.', why: take ? a + ' take away ' + b + ' leaves ' + n + '. ' + WHY.think(f) : (a >= 8 ? WHY.ten(f) : a + ' links and ' + b + ' more make <b>' + n + '</b>.') };
+    it.draw = function (sc, head, finish, quiet) {
+      var cur = quiet ? (take ? a - b : a + b) : a, done = quiet;
+      PV.show(sc, head + STAGE.say(it.say));
+      var box = document.getElementById('pvact');
+      var draw = function () {
+        var h = '<div class="chainrow">';
+        for (var i = 0; i < cur; i++) h += '<i class="clink r' + (i % 2) + (i < 10 && cur >= 10 && done ? ' ten' : '') + '"' + (take && !done && i >= cur - 1 ? ' data-off="1"' : '') + '></i>';
+        h += '</div>';
+        if (!done) h += take ? '<p class="chint">Tap the last link to take it off.</p>' : '<button class="trade cpile" data-pile="1">Tap: one more link</button>';
+        else h += '<div class="ctags">' + opts.map(function (o, k) { return '<button class="trade ctag" data-tag="' + k + '">' + o + '</button>'; }).join('') + '</div>';
+        box.innerHTML = h;
+        var pile = box.querySelector('[data-pile]'), off = box.querySelector('[data-off]');
+        if (pile) pile.onclick = function () { cur++; STAGE.tone([[520 + 20 * (cur - a), .06]]); if (cur === a + b) done = true; draw(); };
+        if (off) off.onclick = function () { cur--; STAGE.tone([[700 - 20 * (a - cur), .06]]); if (cur === a - b) done = true; draw(); };
+        [].forEach.call(box.querySelectorAll('[data-tag]'), function (bt) { bt.onclick = function () { var v = opts[+bt.getAttribute('data-tag')]; PV.lock(); finish(v === n, v, bt, it.why); }; });
+      };
+      draw();
+    };
+    it.auto = function (wrong) {   /* the test robot: real taps */
+      var box = document.getElementById('pvact'), g = 0, el;
+      while (g++ < 40 && (el = box.querySelector('[data-pile],[data-off]'))) el.click();
+      var k = wrong ? opts.findIndex(function (o) { return o !== n; }) : opts.indexOf(n);
+      box.querySelector('[data-tag="' + k + '"]').click();
+    };
+    return it;
+  };
+  var chainAdd = function () { return chain(fact(R(0, 1) ? 'ten' : 'on')); };
+  var chainTake = function () { return chain(fact('think'), true); };
   /* counters: he fills the ten frame (8 or 9 + more), puts a double, or takes away a lot, then writes how many */
   var tenPut = function () { var f = fact('ten'); return { kind: 'tenf', op: '+', a: f.a, b: f.b, n: f.n, cells: 20, say: txt(f) + '. Put ' + f.b + ' more.', cue: 'Fill the top row first.', short: txt(f), why: WHY.ten(f) }; };
   var dblPut = function () { var f = fact('dbl'); return { kind: 'tenf', op: '+', a: f.a, b: f.b, n: f.n, cells: 20, say: txt(f) + '. Put ' + f.b + ' more.', short: txt(f), why: WHY.dbl(f) }; };
@@ -45,18 +86,17 @@
   var story = function () { var put = R(0, 1) === 1, a = R(7, 12), b = R(3, 6);
     return put ? { kind: 'pad', n: a + b, max: 2, say: 'Eli has ' + a + ' links. He makes ' + b + ' more. How many now?', show: BG(a + ' links, ' + b + ' more'), short: 'story ' + a + ' + ' + b, why: 'More links: add. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>.' }
       : { kind: 'pad', n: a + 5 - b, max: 2, say: 'Shmuli has ' + (a + 5) + ' links. ' + b + ' rip. How many are left?', show: BG((a + 5) + ' links, ' + b + ' rip'), short: 'story ' + (a + 5) + ' − ' + b, why: 'Some rip: take away. ' + (a + 5) + ' − ' + b + ' = <b>' + (a + 5 - b) + '</b>.' }; };
-  var I = { s: function () { return solve(); }, on: hopOn, bk: hopBack, m: miss, tp: tenPut, dp: dblPut, tk: takeAway, st: story,
+  var I = { s: function () { return solve(); }, on: hopOn, bk: hopBack, m: miss, tp: tenPut, dp: dblPut, tk: takeAway, st: story, ca: chainAdd, ct: chainTake,
     st10: function () { return solve('ten'); }, sth: function () { return solve('think'); }, sdb: function () { return solve('dbl'); } };
   var LEVELS = [
-    { name: 'Level 1: add', n: 4, gen: function (k) { return [I.tp, I.on, I.dp, I.st10][k](); } },
-    { name: 'Level 2: take away', n: 4, gen: function (k) { return [I.tk, I.bk, I.m, I.sth][k](); } },
-    { name: 'Level 3: stories', n: 4, gen: function (k) { return [I.st, I.s, I.st, I.sdb][k](); } }
+    { name: 'Level 1: add', n: 4, gen: function (k) { return [I.ca, I.on, I.tp, I.ca][k](); } },
+    { name: 'Level 2: take away', n: 4, gen: function (k) { return [I.ct, I.bk, I.tk, I.ct][k](); } },
+    { name: 'Level 3: stories', n: 4, gen: function (k) { return [I.st, I.ca, I.st, I.dp][k](); } }
   ];
-  var checkSet = function () { return [I.tp(), I.st10(), I.sth(), I.m(), I.st(), I.sdb()]; };
+  var checkSet = function () { return [I.ca(), I.tp(), I.ct(), I.m(), I.st(), I.on()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The paper chain', run: function (sc) {
-    PV.show(sc, STAGE.say('A long <em>paper chain</em> for the sukkah!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Every right answer adds a link.</p><p>Make it long!</p></div></div>' + '<div class="hpoint"><span>The point</span>' + BG('Add and take away to 20.') + '</div>');
+    PV.show(sc, STAGE.say('Every right answer adds a <em>link</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"></div>');
     PV.next('Let\'s look');
   } });
   /* review of the fact lessons: make a ten, count back */
@@ -85,9 +125,9 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var BIG = [function () { var it = hopOn(); it.say = 'Link 1: ' + it.say; it.pay = 'A new link!'; return it; },
     function () { var it = dblPut(); it.say = 'Link 2: ' + it.say; it.pay = 'A new link!'; return it; },
-    function () { var it = tenPut(); it.say = 'Link 3: ' + it.say; it.pay = 'A new link!'; return it; },
+    function () { var it = chainAdd(); it.say = 'Link 3: ' + it.say; it.pay = 'A new link!'; return it; },
     function () { var it = hopBack(); it.say = 'Link 4: ' + it.say; it.pay = 'A new link!'; return it; },
-    function () { var it = takeAway(); it.say = 'Link 5: ' + it.say; it.pay = 'The chain is long!'; return it; }], bi = 0;
+    function () { var it = chainTake(); it.say = 'Link 5: ' + it.say; it.pay = 'The chain is long!'; return it; }], bi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Five links', run: function bigRun(sc) {
     var hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Make five links!'); window.__big = { ask: true }; STAGE.item();
     var it = BIG[bi]();
@@ -115,5 +155,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can add and take away to <em>20</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The paper chain', home: 'At supper, ask: what is 8 + 5? Show how you got it.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-frev', skill: 'I can add and take away to 20.', builds: 'Level 1 adding and taking away', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06', lv: 'C1,A2,A3,A5,A7,S2' }, grower: { label: 'Chain links', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.cover, alt: PIC.coverAlt, pos: 'center 12%', grows: { label: 'Chain links', max: 40 } }, shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-frev', skill: 'I can add and take away to 20.', builds: 'Level 1 adding and taking away', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06', lv: 'C1,A2,A3,A5,A7,S2' }, grower: { label: 'Chain links', slots: 40 }, screens: S }); });
 })();

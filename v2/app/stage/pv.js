@@ -253,7 +253,7 @@
       var gd = L.guide === undefined ? '/pics/core-f-cast-zaidy.webp' : L.guide;
       /* a real-object photo from the lesson's story beside the instruction on mid-lesson screens that show no picture of their own */
       var ph = L.photos || [];
-      if (ph.length && /^(warm|learn|together|practice|build|mixed)$/.test(sc.sec) && html.indexOf('<img') < 0 && html.indexOf('st-cmd') >= 0) {
+      if (!L.scene && ph.length && /^(warm|learn|together|practice|build|mixed)$/.test(sc.sec) && html.indexOf('<img') < 0 && html.indexOf('st-cmd') >= 0) {
         /* photos with a key word show only on a screen whose words name it (no challah beside "kugel"); the others take turns */
         var words = (html.match(/<h1>([\s\S]*?)<\/h1>/) || ['', ''])[1] + ' ' + html.replace(/<[^>]+>/g, ' ');
         var keyed = ph.filter(function (x) { return x[2]; }), p = null;
@@ -263,11 +263,21 @@
         if (!p && plain.length) p = plain[(PV._ph = ((PV._ph || 0) + 1)) % plain.length];
         if (p) html = html.replace(/(<div class="st-cmd">[\s\S]*?<\/h1>)/, '$1<img class="st-photo" src="' + p[0] + '" alt="' + p[1] + '">');
       }
+      /* THE SCENE (HoS 2026-12-20, CLAUDE.md "Khan Academy level"): L.scene = { pic, alt, grows: { pics: [...], max, label } } is the
+         middle of every screen but Done: one big story picture, the thing that grows across it (one piece per right answer, PV.grown),
+         and a place where a lesson's own act is drawn on the scene (#pvact, see it.draw in PV.ask). */
+      if (L.scene && sc.sec !== 'done' && html.indexOf('pvscene') < 0 && html.indexOf('class="scene"') < 0 && html.indexOf('st-cmd') >= 0) {
+        var slim = !PV._drawing; PV._drawing = false;   /* a screen whose work sits below the scene (a ten frame, a number line) gets a slim scene */
+        var gw = L.scene.grows || {}, gp = gw.pics || [], gn = Math.min(PV.grown || 0, gw.max || 40), gh = '';
+        for (var gi = 0; gi < gn; gi++) gh += gp.length ? '<img class="pvpiece" src="' + gp[gi % gp.length] + '" alt="">' : '<i class="pvring r' + (gi % 2) + '"></i>';
+        var band = '<div class="pvscene' + (slim ? ' slim' : '') + '"><img class="pvbg" style="object-position:' + (L.scene.pos || 'center') + '" src="' + L.scene.pic + '" alt="' + (L.scene.alt || '') + '"><div class="pvgrow" aria-label="' + (gw.label || '') + ' ' + gn + '">' + gh + '</div><div class="pvact" id="pvact"></div></div>';
+        html = html.replace(/(<div class="st-cmd">[\s\S]*?<\/h1>(?:[\s\S]*?<\/div>)?)/, '$1' + band);
+      }
       if (gd && html.indexOf('class="guide"') < 0) html = html.replace('<div class="st-cmd">', '<div class="st-cmd"><img class="st-guide" src="' + gd + '" alt="">');
       /* a hint from PV.ask: open, or behind a Hint button (hints shrink across Together) */
       var hn = PV._hint; PV._hint = null;
       var hh = hn ? (hn.open ? '<p class="hintline">' + hn.text + '</p>' : '<p class="hintwrap"><button class="trade hintb" id="hintb">Hint</button><span class="hintline" id="hintt" hidden>' + hn.text + '</span></p>') : '';
-      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + (idx === 0 && L.builds ? '<p class="builds">Builds on: ' + L.builds + '</p>' : '') + html + hh + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
+      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + (idx === 0 && L.builds && !L.scene ? '<p class="builds">Builds on: ' + L.builds + '</p>' : '') + html + hh + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
       STAGE.wire(); window.scrollTo(0, 0);
       var hb = $('#hintb'); if (hb) hb.onclick = function () { hb.hidden = true; $('#hintt').hidden = false; STAGE.speak(hn.text); };
       var h = $('.st-cmd h1'); if (h) setTimeout(function () { STAGE.speak(h.innerHTML); }, 200);
@@ -459,7 +469,8 @@
     var head = (extra && extra.head) || '';
     var finish = function (ok, ans, el, why) {
       if (quiet) { done(ok, it, ans); return; }
-      if (ok) { STAGE.right(el); PV.fb('ok', PV.pick(['Right!', 'Yes!', 'You got it!', 'Exactly!']) + ' ' + (it.pay || '')); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
+      if (ok) { PV.grown = (PV.grown || 0) + 1; var gl = $('.pvgrow'); if (gl && PV.L.scene) { var gp2 = ((PV.L.scene.grows || {}).pics || []), k2 = PV.grown - 1; gl.insertAdjacentHTML('beforeend', gp2.length ? '<img class="pvpiece new" src="' + gp2[k2 % gp2.length] + '" alt="">' : '<i class="pvring new r' + (k2 % 2) + '"></i>'); }
+        STAGE.right(el); PV.fb('ok', PV.pick(['Right!', 'Yes!', 'You got it!', 'Exactly!']) + ' ' + (it.pay || '')); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
       else {
         /* in the big moment, a wrong move first shows what it made (you packed 142; your coins make 30¢), then how to fix it */
         var res = sc.sec === 'build' && it.why ? PV.resultOf(it, ans) : '';
@@ -483,6 +494,8 @@
       PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); });
       return;
     }
+    /* A LESSON'S OWN ACT ON ITS SCENE: it.draw(sc, head, finish, quiet) draws into the scene (#pvact) and calls finish(ok, ans, el, why). */
+    if (typeof it.draw === 'function') { PV._drawing = true; it.draw(sc, head, finish, quiet); return; }
     if (it.kind === 'tenf') {   /* Level 1 (seat 2L0): counters on ten frames. it.op '+': it.a red counters are there, he taps empty places to put it.b blue ones;
        '-': it.a red counters, he taps it.b of them to take them away; 'n': he counts it.a counters (tapping is his finger, not needed). Then he writes it.n.
        The keypad shows once he has put (or taken) it.b. In the check the counters are already placed or taken, so he only writes. it.cue: a short line over the frames */
