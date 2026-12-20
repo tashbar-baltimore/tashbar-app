@@ -37,6 +37,9 @@
     else if (shape === 'row') for (i = 0; i < n; i++) p.push([(i + .5) / n, .5]);
     else if (shape === 'ring') for (i = 0; i < n; i++) { var t = i / n * 2 * Math.PI - Math.PI / 2; p.push([.5 + .36 * Math.cos(t), .5 + .36 * Math.sin(t)]); }
     else if (shape === 'frame') for (i = 0; i < n; i++) p.push([(i % 5 + .5) / 5, i < 5 ? .3 : .72]);
+    else if (shape === 'pack') for (i = 0; i < n; i++) p.push([.3 + .2 * (i % 3), .22 + .28 * Math.floor(i / 3)]);
+    else if (shape === 'pair') for (i = 0; i < n; i++) p.push([(i + .5) / 10, .3]);
+    else if (shape === 'pair2') for (i = 0; i < n; i++) p.push([(i + .5) / 10, .72]);
     else p = SC.slice(0, n);
     return p.map(function (q) { return [b.x + q[0] * b.w, b.y + q[1] * b.h]; }); };
   /* ---- draw the scene: blankets, pieces, the pile ---- */
@@ -137,7 +140,7 @@
     it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + '<div class="runline">Tap a blanket.</div>' + (o.same ? '<div class="hopbtns"><button class="trade" id="kwsame">The same</button></div>' : ''));
       if (o.same) $('#kwsame').onclick = function () { finish(ans === 2, 2, $('#kwsame'), it.why); };
       var L = { x: K.LEFT.x, y: K.LEFT.y, w: K.LEFT.w, h: K.LEFT.h, tap: true }, Rt = { x: K.RIGHT.x, y: K.RIGHT.y, w: K.RIGHT.w, h: K.RIGHT.h, tap: true };
-      K.draw({ boxes: [L, Rt], pieces: pieces(K.place(o.shape || 'scatter', a, K.LEFT), src).concat(pieces(K.place(o.shape2 || 'row', b, K.RIGHT), o.src2 || src)) });
+      K.draw({ boxes: [L, Rt], pieces: pieces(K.place(o.shape || 'scatter', a, K.LEFT), src).concat(pieces(K.place(o.shape2 || (b > 6 ? 'frame' : 'row'), b, K.RIGHT), o.src2 || src)) });
       $$('[data-kb]').forEach(function (el) { el.onclick = function () { finish(+el.dataset.kb === ans, +el.dataset.kb, el, it.why); }; }); };
     it.auto = function (wrong) { var t = wrong ? (ans === 2 ? 0 : 1 - ans) : ans; if (t === 2) $('#kwsame').click(); else $('[data-kb="' + t + '"]').click(); };
     return it; };
