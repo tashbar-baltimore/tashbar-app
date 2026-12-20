@@ -1,0 +1,104 @@
+/* v2/app/g0-math/kworld.js: the Level K counting world (seat L-K1, 2026-12-20): a picnic in the treehouse village. One world for the
+   K counting unit (MATH-FINISH-PROMPT section 4.1); each lesson does its own act in it. Everyday things (apples, ducks, stars, nuts)
+   on picnic blankets on the grass (HoS 2026-12-20: regular examples are fine when they are easier or better).
+   - KW.draw(o): o = { boxes: [{ x, y, w, h, label }] (blankets, in % of the scene), pieces: [{ x, y, src, tag, tap, cls }], pile: { src, x, y, w } }
+   - KW.place(shape, n, box): spots for n pieces in a blanket: 'die' (the shapes on a die, 1 to 6), 'row', 'scatter', 'ring', 'frame' (two rows of 5).
+   - Acts (drawn, with auto for the test robot): KW.look (see how many, tap the number), KW.count (touch each one, then tap the number),
+     KW.give (put n on the blanket, then Done), KW.more (tap the blanket with more), KW.num (tap the number for what is said).
+   - KW.watch(sc, title, steps): "My turn. Just watch." Each step { o (what the scene shows), line }.
+   Stand-in art until the picnic kit (order K-PICNIC) comes: the K picture cut-outs; the blankets are drawn boxes. */
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var Q = 0; /* every question is new to the test robot, even with the same number */
+  var K = window.KW = {
+    SCENE: { pic: '/pics/g1-treehouse-village-bg.webp', alt: 'Three wooden treehouses in big oak trees joined by rope bridges, with wide green grass in front', work: true },
+    APPLE: '/pics/kabc-pic-apple.webp', DUCK: '/pics/kabc-pic-duck.webp', STAR: '/pics/kabc-pic-star.webp', NUT: '/pics/kabc-pic-nut.webp',
+    FISH: '/pics/kabc-pic-fish.webp', CUPCAKE: '/pics/kabc-pic-cupcake.webp', PEAR: '/pics/kabc-pic-pear.webp', BALL: '/pics/kabc-pic-top.webp',
+    ONE: { x: 22, y: 58, w: 56, h: 38 }, LEFT: { x: 5, y: 58, w: 41, h: 38 }, RIGHT: { x: 54, y: 58, w: 41, h: 38 }
+  };
+  var css = K.css = function () { if ($('#kwcss')) return; var s = document.createElement('style'); s.id = 'kwcss'; s.textContent =
+    '.kw-box{position:absolute;box-sizing:border-box;border-radius:14px;background:repeating-linear-gradient(45deg,rgba(220,60,60,.42) 0 14px,rgba(255,255,255,.42) 14px 28px);border:3px solid rgba(150,30,30,.7);pointer-events:none}' +
+    '.kw-box.tap{pointer-events:auto;cursor:pointer}.kw-box.tap:hover{box-shadow:0 0 0 4px #ffd23f}.kw-box.on{box-shadow:0 0 0 5px #ffd23f}' +
+    '.kw-pc{position:absolute;width:8%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;padding:0;pointer-events:none}' +
+    '.kw-pc img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.kw-pc.tap{pointer-events:auto;cursor:pointer}' +
+    '.kw-pc.tap:hover img{filter:drop-shadow(0 0 6px #ffd23f)}.kw-pc i{position:absolute;right:-12%;top:-14%;font:900 clamp(11px,1.6vw,18px)/1.5 system-ui,sans-serif;font-style:normal;background:#2d6cdf;color:#fff;border-radius:50%;width:1.6em;text-align:center}' +
+    '.kw-pile{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;aspect-ratio:1}.kw-pile img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 8px #ffd23f)}' +
+    '.kw-tag{position:absolute;transform:translate(-50%,-50%);font:900 clamp(12px,1.8vw,20px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(60,40,20,.8);border-radius:8px;padding:1px 8px;pointer-events:none;white-space:nowrap}' +
+    '.kw-nums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.kw-nums .key{min-width:62px;min-height:62px;font-size:30px}';
+    document.head.appendChild(s); };
+  /* ---- where the pieces sit in a blanket ---- */
+  var DIE = { 1: [[.5, .5]], 2: [[.3, .3], [.7, .7]], 3: [[.25, .25], [.5, .5], [.75, .75]], 4: [[.3, .3], [.7, .3], [.3, .7], [.7, .7]],
+    5: [[.25, .25], [.75, .25], [.5, .5], [.25, .75], [.75, .75]], 6: [[.3, .22], [.7, .22], [.3, .5], [.7, .5], [.3, .78], [.7, .78]] };
+  var SC = [[.18, .3], [.62, .22], [.42, .62], [.82, .55], [.25, .8], [.7, .82], [.5, .28], [.12, .58], [.9, .25], [.38, .9]];
+  K.place = function (shape, n, b) { var p = [], i;
+    if (shape === 'die' && DIE[n]) p = DIE[n];
+    else if (shape === 'row') for (i = 0; i < n; i++) p.push([(i + .5) / n, .5]);
+    else if (shape === 'ring') for (i = 0; i < n; i++) { var t = i / n * 2 * Math.PI - Math.PI / 2; p.push([.5 + .36 * Math.cos(t), .5 + .36 * Math.sin(t)]); }
+    else if (shape === 'frame') for (i = 0; i < n; i++) p.push([(i % 5 + .5) / 5, i < 5 ? .3 : .72]);
+    else p = SC.slice(0, n);
+    return p.map(function (q) { return [b.x + q[0] * b.w, b.y + q[1] * b.h]; }); };
+  /* ---- draw the scene: blankets, pieces, the pile ---- */
+  K.draw = function (o) { css(); var h = '';
+    (o.boxes || []).forEach(function (b, i) { h += '<div class="kw-box' + (b.tap ? ' tap' : '') + (b.on ? ' on' : '') + '"' + (b.tap ? ' role="button" data-kb="' + i + '" aria-label="' + (b.label || 'blanket ' + (i + 1)) + '"' : '') + ' style="left:' + b.x + '%;top:' + b.y + '%;width:' + b.w + '%;height:' + b.h + '%"></div>' +
+      (b.label ? '<span class="kw-tag" style="left:' + (b.x + b.w / 2) + '%;top:' + (b.y - 4) + '%">' + b.label + '</span>' : ''); });
+    (o.pieces || []).forEach(function (p, i) { h += '<button class="kw-pc' + (p.tap ? ' tap' : '') + (p.cls ? ' ' + p.cls : '') + '" data-kp="' + i + '"' + (p.tap ? '' : ' tabindex="-1"') + ' aria-label="one" style="left:' + p.x + '%;top:' + p.y + '%' + (p.w ? ';width:' + p.w + '%' : '') + '"><img src="' + p.src + '" alt="">' + (p.tag ? '<i>' + p.tag + '</i>' : '') + '</button>'; });
+    if (o.pile) h += '<button class="kw-pile" id="kwpile" style="left:' + o.pile.x + '%;top:' + o.pile.y + '%;width:' + (o.pile.w || 11) + '%" aria-label="put one"><img src="' + o.pile.src + '" alt=""></button>';
+    var host = $('#pvspots'); if (host) host.innerHTML = h; if ($('#pvsc')) $('#pvsc').classList.add('asking'); };
+  var pieces = function (spots, src, extra) { return spots.map(function (s) { var p = { x: s[0], y: s[1], src: src }; for (var k in extra || {}) p[k] = extra[k]; return p; }); };
+  K.pieces = pieces;
+  var nums = function (lo, hi) { var h = '<div class="kw-nums keys">'; for (var v = lo; v <= hi; v++) h += '<button class="key" data-kn="' + v + '">' + v + '</button>'; return h + '</div>'; };
+  var pressNum = function (v) { var b = $('[data-kn="' + v + '"]'); if (b) b.click(); };
+  /* LOOK: n pieces in a shape on the blanket; he taps how many (no counting one by one needed) */
+  K.look = function (n, o) { o = o || {}; var src = o.src || K.APPLE, shape = o.shape || 'die', hi = o.hi || 5;
+    var it = { kind: 'kwlook', q: ++Q, act: true, drawn: 1, n: n, say: o.say || 'How many? Look!', short: o.short || 'look ' + n, why: o.why || 'There are <b>' + n + '</b>. ' + (n > 3 && shape === 'die' ? 'It looks like ' + (n === 4 ? '2 and 2' : n === 5 ? '4 and 1 in the middle' : 'two rows of 3') + '.' : '') };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + nums(o.lo || 1, hi));
+      K.draw({ boxes: [K.ONE], pieces: pieces(K.place(shape, n, K.ONE), src) });
+      $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === n, +b.dataset.kn, b, it.why); }; }); };
+    it.auto = function (wrong) { pressNum(wrong ? (n === hi ? n - 1 : n + 1) : n); };
+    return it; };
+  /* COUNT: he touches each one (it gets its number), then taps how many */
+  K.count = function (n, o) { o = o || {}; var src = o.src || K.APPLE, shape = o.shape || 'scatter', hi = o.hi || 10;
+    var it = { kind: 'kwcount', q: ++Q, act: true, drawn: 1, n: n, say: o.say || 'Touch each one. How many?', short: o.short || 'count ' + n, why: o.why || 'Touch each one once: 1 to ' + n + '. There are <b>' + n + '</b>.' };
+    it.draw = function (sc, head, finish, quiet) { var tags = {}, k = 0, sp = K.place(shape, n, K.ONE);
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">' + (quiet ? '' : 'Touch each one. Then tap the number.') + '</div>' + nums(o.lo || 1, hi));
+      var draw = function () { K.draw({ boxes: [K.ONE], pieces: pieces(sp, src, { tap: true }).map(function (p, i) { if (tags[i]) p.tag = tags[i]; return p; }) });
+        $$('[data-kp]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.kp; if (tags[i]) { PV.info('You counted that one.'); return; } tags[i] = ++k; STAGE.tone([[500 + k * 40, .05, .08, 'triangle']]); STAGE.speak(String(k)); draw(); }; }); };
+      draw(); $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === n, +b.dataset.kn, b, it.why); }; }); };
+    it.auto = function (wrong) { for (var i = 0; i < n; i++) { var b = $('[data-kp="' + i + '"]'); if (b) b.click(); } pressNum(wrong ? (n === hi ? n - 1 : n + 1) : n); };
+    return it; };
+  /* GIVE: put n on the blanket (tap the pile; tap one to take it back), then Done */
+  K.give = function (n, o) { o = o || {}; var src = o.src || K.APPLE, max = o.max || 10;
+    var it = { kind: 'kwgive', q: ++Q, act: true, drawn: 1, n: n, say: o.say || 'Put ' + n + ' on the blanket.', short: o.short || 'put ' + n, why: o.why || 'Count as you put: 1 to ' + n + '. Stop at <b>' + n + '</b>.' };
+    it.draw = function (sc, head, finish, quiet) { var c = 0;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="kwok">Done</button></div>');
+      var sp = K.place(max > 5 ? 'frame' : 'row', max, K.ONE);
+      var draw = function () { K.draw({ boxes: [K.ONE], pieces: pieces(sp.slice(0, c), src, { tap: true }), pile: { src: src, x: 90, y: 72, w: 11 } });
+        $('#rl').textContent = quiet ? '' : (c ? String(c) : 'Tap the big one to put one.');
+        $('#kwpile').onclick = function () { if (c >= max) { PV.info('The blanket is full.'); return; } c++; STAGE.tone([[500 + c * 40, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String(c)); draw(); };
+        $$('[data-kp]').forEach(function (b) { b.onclick = function () { c--; draw(); }; }); };
+      $('#kwok').onclick = function () { if (!c) { PV.info('Put some on the blanket first.'); return; } finish(c === n, c, $('#kwok'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { for (var i = 0; i < (wrong ? n + 1 : n); i++) $('#kwpile').click(); $('#kwok').click(); };
+    return it; };
+  /* MORE: two blankets; he taps the one with more (o.fewer: the one with fewer) */
+  K.more = function (a, b, o) { o = o || {}; var src = o.src || K.DUCK, fewer = !!o.fewer, ans = fewer ? (a < b ? 0 : 1) : (a > b ? 0 : 1);
+    var it = { kind: 'kwmore', q: ++Q, act: true, drawn: 1, n: ans, a: a, b: b, say: o.say || (fewer ? 'Which blanket has fewer?' : 'Which blanket has more?'), short: o.short || a + ' or ' + b,
+      why: o.why || (a + ' and ' + b + '. ' + Math.max(a, b) + ' is more. ' + Math.min(a, b) + ' is fewer. Tap the one with <b>' + (fewer ? Math.min(a, b) : Math.max(a, b)) + '</b>.') };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + '<div class="runline">Tap a blanket.</div>');
+      var L = { x: K.LEFT.x, y: K.LEFT.y, w: K.LEFT.w, h: K.LEFT.h, tap: true }, Rt = { x: K.RIGHT.x, y: K.RIGHT.y, w: K.RIGHT.w, h: K.RIGHT.h, tap: true };
+      K.draw({ boxes: [L, Rt], pieces: pieces(K.place(o.shape || 'scatter', a, K.LEFT), src).concat(pieces(K.place(o.shape2 || 'row', b, K.RIGHT), o.src2 || src)) });
+      $$('[data-kb]').forEach(function (el) { el.onclick = function () { finish(+el.dataset.kb === ans, +el.dataset.kb, el, it.why); }; }); };
+    it.auto = function (wrong) { $('[data-kb="' + (wrong ? 1 - ans : ans) + '"]').click(); };
+    return it; };
+  /* "Watch me": plays by itself; each step { o: what K.draw shows, line } */
+  K.watch = function (sc, title, steps, done) {
+    PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
+    var k = 0; $('#nav').innerHTML = ''; if (steps[0] && steps[0].o) K.draw(steps[0].o);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', done || function () { PV.go(); }); return; }
+      var s = steps[k++]; if (s.o) K.draw(s.o); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
+      setTimeout(step, s.wait || 1700); };
+    setTimeout(step, 500); };
+  /* a "teach it again" helper: names the screens as PV.reteach does (the test robot reads them) */
+  K.again = function (back) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    return { we: function () { window.__pv = { idx: -1, id: 'we9' }; }, back: function () { window.__pv = keep; back(); } }; };
+})();
