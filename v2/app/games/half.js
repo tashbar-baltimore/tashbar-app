@@ -22,6 +22,22 @@
     'g3-math/frac3c': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.04', does: 'send whole trays: 8/4 = 2' },
     'g3-math/frac3d': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.05', does: 'hand over the bigger share' },
     /* Level K Math (g0-math) -> The Builders' Yard, chapter c00 The Tiny Yard (seat 2G, YARD-K 2026-12-17): K1 count, K2 teens, K3 make ten, K4 put together and take away, K5 tens */
+    /* Kindergarten reading K-R1..K-R15 (Word Study K, seat WS1, k-read/mk.js): the K ABC games are the game halves */
+'k-read/r1': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=opener', name: 'K ABC: Ears On!', skill: 'WS.GK.R01', does: "read pictures from left to right" },
+    'k-read/r2': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=rhyme', name: 'K ABC: Rhyme Pond', skill: 'WS.GK.R02', does: "hear words that rhyme" },
+    'k-read/r3': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=clap', name: 'K ABC: Drum Hill', skill: 'WS.GK.R03', does: "clap the parts of a word" },
+    'k-read/r4': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=sort', name: 'K ABC: Sound Garden', skill: 'WS.GK.R04', does: "hear the first sound of a word" },
+    'k-read/r5': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=s-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R05', does: "find the letter for the start of sun" },
+    'k-read/r6': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=a-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R06', does: "find the letter for the start of apple" },
+    'k-read/r7': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=t-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R07', does: "find the letter for the start of top" },
+    'k-read/r8': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=p-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R08', does: "find the letter for the start of pot" },
+    'k-read/r9': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=slide', name: 'K ABC: The Word Slide', skill: 'WS.GK.R09', does: "put sounds together to read a word" },
+    'k-read/r10': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=i-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R10', does: "find the letter for the start of igloo" },
+    'k-read/r11': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=n-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R11', does: "find the letter for the start of nest" },
+    'k-read/r12': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=m-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R12', does: "find the letter for the start of moon" },
+    'k-read/r13': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=d-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R13', does: "find the letter for the start of dog" },
+    'k-read/r14': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=boxes', name: 'K ABC: Sound Boxes', skill: 'WS.GK.R14', does: "hear each sound in a word" },
+    'k-read/r15': { game: 'k-abc', page: '/k-abc/play.html?u=ra&g=opener', name: 'K ABC: Review Day', skill: 'WS.GK.R15', does: "read and build words with 8 letters" },
     /* Level K rungs (K1M, docs/v2-all/K1-MOVE.md): the K Numbers games are the game halves; h.page opens a page outside games/ */
     'g0-math/order10': { game: 'k-numbers', page: '/k-numbers/race6.html', name: 'K Numbers: Path race', skill: 'MATH.NUM.L01.06', does: 'race along the number path' },
     'g0-math/more10': { game: 'k-numbers', page: '/k-numbers/more7.html', name: 'K Numbers: More or less', skill: 'MATH.NUM.L01.04', does: 'tell which has more' },
@@ -613,6 +629,7 @@
     /* back: false would mark a game that does not post 'half-done' yet (its lines then show "Coming soon"); every game here hands back now */
     'snowline': { name: 'Snowline', pic: '/pics/snow-pano-day.webp', alt: 'A wide snowy mountain range under a blue sky' },
     'k-numbers': { name: 'K Numbers', pic: '/pics/g1-barn-cover.webp', alt: 'Shmuli, Eli, Abba and Zeidy peek over a fence at a red barn' },
+    'k-abc': { name: 'Kindergarten ABC', pic: '/pics/ws1-scene-reads.webp', alt: 'Abba reads to two boys in a big armchair' },
     'k-shapes': { name: 'K Shapes', pic: '/pics/g2-clue-tidy-room.webp', alt: 'A bedroom split in two: tidy on one side with toys in a box, messy on the other' },
     'yard': { name: 'The Builders’ Yard', pic: '/pics/g1-building-yard-bg.webp', alt: 'A sunny building yard with bricks and boards' },
     'harbour': { name: 'The Harbour Pilot', pic: '/pics/game-harbour-title.webp', alt: 'A harbour town where canal locks climb a hill to a stone shul with glowing windows' },
