@@ -13,7 +13,7 @@ import { createWorld } from './world.js';
 const B = window.RIVERBANK, HP = window.RIVERHELP, S = window.STAGE, K = window.GKIT, esc = HP.esc;
 const $ = (q) => document.querySelector(q), ui = $('#ui');
 const SP = (x) => S.speak(HP.spoken(x));
-const KEY = 'riverrun1', RUN = 12, PASS = 10, REVIEW = 3, FAST_MS = 4000;
+const KEY = 'riverrun1', RUN = 12, PASS = 10, REVIEW = 3, FAST_MS = 4000, RAPIDS = 4;   /* RAPIDS: the last ropes of a run are white water (GREAT-GAMES 2: a rising stretch every run) */
 const FROM = new URLSearchParams(location.search).get('from') === 'lesson';
 let W = null, R = null, cur = null, armed = false;
 
@@ -34,7 +34,7 @@ const open = (l) => l.n === 0 || passed(B.levels[l.n - 1].id) || passed(l.id);
 /* ---------- the people and places (all from art/: the harbour cast, PICTURES ONLY, RULES 17) ---------- */
 const PIC = { title: '/pics/game-harbour-title.webp', storm: '/pics/game-harbour-title-storm.webp', keeper: '/pics/game-harbour-keeper.webp',
   yossi: '/pics/game-harbour-pilot-front.webp', men: '/pics/game-harbour-men-group.webp', boy: '/pics/game-harbour-boy-rope.webp' };
-const SOUND = { right: 'game-sfx-water', glide: 'game-sfx-glide', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn', page: 'game-sfx-page' };   /* /sounds/game-sfx-water.mp3 /sounds/game-sfx-glide.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 */
+const SOUND = { right: 'game-sfx-water', glide: 'game-sfx-glide', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn', page: 'game-sfx-page' };   /* /sounds/game-sfx-water.mp3 /sounds/game-sfx-glide.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 */
 const LINE = {   /* Reb Shimon at the start of each level: what this stretch of river is */
   W1: 'Two names can mark one place on the rope.',
   W2: 'The river widens. The ropes run past 1 now.',
@@ -116,6 +116,7 @@ function next() {
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = !a.more; more = !!a.more; }
   else return finish();
+  if (!again && !more && R.k === RUN - RAPIDS + 1 && !R.rapids) rapidsStart();
   it.again = again; it.more = more; cur = it; armed = false; S.item(); if (again) S.paid = true;   /* a rope that comes back does not pay twice */
   const p = HP.prompt(it), lvl = B.level(it.lv);
   card('<div class="rv-q"><div class="rv-qt"><small>' + esc(again ? 'Again: ' + p.tag : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
@@ -126,6 +127,17 @@ function next() {
   W.speed(speedNow());
   setTimeout(() => { if (cur === it && R) W.spawnGate(it); }, 500);
 }
+/* the rapids: the last ropes of every run. Win them with at most one miss: the harbour hears the boat's horn */
+function rapidsStart() { R.rapids = { got: 0, miss: 0, done: false }; W.rapids(!P.calm); K.music.play('game-music-boss'); S.banner('<b>The rapids!</b> ' + RAPIDS + ' ropes to the harbour'); SP('The rapids! Four ropes to the harbour.'); }
+function rapidsStep(ok) { const r = R && R.rapids; if (!r || r.done) return; if (ok) r.got++; else r.miss++;
+  if (r.got + r.miss >= RAPIDS || r.miss > 1) { r.done = true; r.won = r.miss <= 1; W.rapids(false); K.music.play('game-music-play');
+    if (r.won) { K.sound(SOUND.bell, 0.6); S.banner('<b>You shot the rapids!</b>'); } } }
+/* zoom and tricks (HoS 2026-12-18): a right rope he knew quickly zooms him through, and a trick name pops by the boat; never the same twice in a row */
+const TRICKS = ['Spray turn!', 'Wave hop!', 'Full steam!', 'Clean line!', 'Bow wave!', 'Swift water!'];
+let lastTrick = -1;
+function trick() { if (!R) return; let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; R.tricks = (R.tricks || 0) + 1;
+  const p = W.boatScreen() || { x: innerWidth / 2, y: innerHeight * 0.7 }, d = document.createElement('div'); d.className = 'rv-trick'; d.textContent = TRICKS[k];
+  d.style.left = p.x + 'px'; d.style.top = (p.y - 90) + 'px'; document.body.appendChild(d); K.sound('sfx-whoosh-2', 0.4); setTimeout(() => d.remove(), 1200); }
 function hint(t) { const h = $('#hint'); if (!h) return; h.hidden = false; h.textContent = t; setTimeout(() => { if (h.textContent === t) h.hidden = true; }, 4500); }
 function howTo(it, after) {
   W.pause(true);
@@ -142,6 +154,7 @@ function choose(lane) {
   const v = B.judge(it.lv, it.i, chosen);          /* THE JUDGE decides, never the screen */
   armed = false; P.taught = 1; const h = $('#hint'); if (h) h.hidden = true;
   const fast = v.ok && !it.again && it.t0 && performance.now() - it.t0 < FAST_MS;
+  if (fast) setTimeout(() => trick(), 650);
   W.commit(lane, v.ok, keys.indexOf(v.right), fast);
   K.sound(SOUND.glide, 0.35);
   it.ok = v.ok; it.v = v; it.chosen = chosen; it.lane = lane;
@@ -165,15 +178,15 @@ function passedRope(ok) {
     R.streak++; R.best = Math.max(R.best, R.streak); P.ropes++;
     S.right(spot()); K.sound(SOUND.right, 0.6); K.music.level(R.streak); setTimeout(hud, 460);
     if (R.streak === 5 && has('bell')) { K.sound(SOUND.bell, 0.5); S.banner('<b>Ding!</b> 5 in a row', true); }
-    if (counts) pressure();
-    if (!P.calm && R.asked >= 2 && R.asked < RUN && Math.random() < 0.55 && W.log()) { if (!P.logTold) { P.logTold = 1; hint('Driftwood! Steer around it: tap left or right.'); } }
+    if (counts) { pressure(); rapidsStep(true); }
+    if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && Math.random() < 0.55 && W.log()) { if (!P.logTold) { P.logTold = 1; hint('Driftwood! Steer around it: tap left or right.'); } }
     const run = R; save(); tag(); setTimeout(() => { if (R === run) whenClear(next); }, W.zooming() ? 500 : 900);
     return;
   }
   /* a miss: the boat scraped the shallows; one line why, with the rope showing every channel's place */
   if (!it.again) P.miss[it.lv] = (P.miss[it.lv] || 0) + 1;
   R.streak = 0; S.wrong(spot()); K.music.level(0); setTimeout(hud, 160);
-  if (counts) pressure();
+  if (counts) { pressure(); rapidsStep(false); }
   const slip = it.v.slip || 'other'; R.slips[it.lv + ':' + slip] = (R.slips[it.lv + ':' + slip] || 0) + 1;
   R.sendBack = R.slips[it.lv + ':' + slip] >= 2;   /* the same mistake twice: the teaching for that mistake (F4 lands later in game-kit) */
   if (!it.again) {   /* the same rope 2 later, then a new one like it 6 later */
@@ -191,7 +204,7 @@ function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) retur
 function bumped(hit) { if (!R) return; if (hit) { R.bumps++; K.sound(SOUND.miss, 0.3); hint('Bump! Steer around the driftwood.'); } else R.dodges++; }
 
 function finish() {
-  const r = R; R = null; cur = null; W.ride(false); K.music.stop();
+  const r = R; R = null; cur = null; W.ride(false); W.rapids(false); K.music.stop();
   const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : 1, old = P.lv[r.lv] || {};
   P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
@@ -200,6 +213,7 @@ function finish() {
   const html = '<h2>' + (pass ? 'River marked!' : 'Good run!') + '</h2>' + S.finish(st) +
     '<p class="rv-res">' + ok + ' of ' + n + ' ropes right on the first try' + (r.best >= 4 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
     '<p class="rv-res2">' + (pass ? esc(L.name) + ' is marked. The boat goes on!' : 'Get ' + need + ' of ' + n + ' to mark it. Ride it again!') + '</p>' +
+    (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You shot the rapids.' : 'The rapids won this time. Next run!') + '</p>' : '') +
     (gear ? '<div class="rv-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass);
   if (pass) { ui.innerHTML = ''; K.payoff({ bg: PIC.title, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }],

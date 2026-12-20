@@ -1,104 +1,81 @@
 /* v2/app/g1-math/addsub.js: Level 1 Math, Lesson 2: add and take away within 10 (MATH.OPS.L02.02; her book 1.2: adding and taking away mixed).
    I can add or take away within 10. Builds on Lesson 1 (adding with counters).
-   Story: a day at Zeidy's farm. The tenf kind: '-' he taps the counters to take away; in the mix he reads the sign first.
-   Big moment: five farm stories: pick + or −, then do it (one makes 10, one leaves 0). Shared pieces: g4.js, g1m.js. */
+   TEACH, PRACTICE, DEEPEN (seat L-K1, 2026-12-20; docs/TEACH-PRACTICE-DEEPEN.md 1b, the model g1-math/frev): the lesson only teaches
+   and checks; The Sky Bridges does the practice.
+   Story (the unit world, yard.js: the sukkah yard): pumpkins go by the sukkah, ten places on the grass. In the sign act he can BOTH put
+   pumpkins (tap the pumpkin pile) and take them away (tap a pumpkin), so the sign decides what he does: he shows the answer with pumpkins.
+   The mistake taught head-on: read the sign first (Eli did 7 − 2 = 9: he added).
+   Teach it again, another way (L.reteach): the stepping stones. + hops on, − hops back. */
 (function () {
-  var R = G1M.rnd, FR = G1M.frames, BG = G1M.big, A = G1M.add, T = G1M.take;
-  var PIC = { scene: '/pics/g1-barn-p3.webp', alt: 'Shmuli, Eli and Abba laugh and eat corn on the cob at a table',
-    cover: '/pics/g1-barn-cover.webp', coverAlt: 'Shmuli, Eli, Abba and Zeidy peek over a fence at a red barn and a long table',
-    end: '/pics/g1-barn-p8.webp', endAlt: 'Shmuli, Eli and Zeidy laugh together in the barn beside the mother goat',
-    dovid: '/pics/core-f-cast-dovid.webp', shmuli: '/pics/core-f-cast-shmuli.webp', avi: '/pics/core-f-cast-avi.webp' };
-  var take = function () { var a = R(3, 10); return T(a, R(1, a - 1)); };
-  /* the sign decides: he must read it (the line does not say put or take) */
-  var mix = function () { var a = R(2, 9), add = R(0, 1), b = add ? R(1, 10 - a) : R(1, a), it = add ? A(a, b) : T(a, b);
-    it.say = 'Look at the sign. Then tap.'; return it; };
-  var STORY = { add: [['Zeidy has ', ' eggs. He finds ', ' more.'], ['Eli picks ', ' apples. Then he picks ', '.'], ['Abba brings ', ' rolls. Shmuli brings ', '.']],
-    take: [['Eli has ', ' ears of corn. He eats ', '.'], ['Zeidy has ', ' eggs. He gives away ', '.'], ['There are ', ' apples. Hop takes ', '.']] };
-  var I = {
-    take: take, mix: mix,
-    picTake: function () { var a = R(4, 10), b = R(1, a - 1);
-      return { kind: 'pad', n: a - b, max: 2, say: 'How many are left?', show: FR(a, 0, { x: b }) + BG(a + ' − ' + b + ' = ?'), short: a + ' − ' + b, why: a + ' take away ' + b + ' leaves <b>' + (a - b) + '</b>.' }; },
-    num: function (add) { var a = R(3, 9), b = add ? R(1, 10 - a) : R(1, a);
-      return { kind: 'pad', n: add ? a + b : a - b, max: 2, say: 'Look at the sign. Write the answer.', show: BG(a + (add ? ' + ' : ' − ') + b + ' = ?'), short: a + (add ? ' + ' : ' − ') + b,
-        why: add ? a + ' and ' + b + ' more make <b>' + (a + b) + '</b>.' : a + ' take away ' + b + ' leaves <b>' + (a - b) + '</b>.' }; },
-    /* a story: which sentence tells it? (half add, half take away) */
-    story: function () { var add = R(0, 1), s = (add ? STORY.add : STORY.take)[R(0, 2)], a = R(3, 8), b = R(1, add ? 10 - a : a - 1), right = a + (add ? ' + ' : ' − ') + b, wrong = a + (add ? ' − ' : ' + ') + b, off = (a + 1) + (add ? ' + ' : ' − ') + b;
-      return G4.shuf({ kind: 'pick', say: 'Which one tells the story?', show: '<p class="tf-cue">' + s[0] + a + s[1] + b + s[2] + '</p>', opts: [right, wrong, off], right: 0, n: right, short: 'story ' + right,
-        why: (add ? 'More come. That is + : ' : 'Some go away. That is − : ') + '<b>' + right + '</b>. The story starts with ' + a + '.' }); }
+  var R = G1M.rnd, BG = G1M.big, Y = YARD;
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var PIC = { end: '/pics/g1-sukkah-p7.webp', endAlt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah with challah, chicken and salads on the table' };
+  var SL = Y.tray(10, 22, 66, 9.4, 15), PILE = { src: Y.PUMPKIN, x: 88, y: 86, w: 10, label: 'the pumpkin pile: put one pumpkin' };
+  var UNDER = Y.trayBox(22, 66, 9.4, 15, '', 8);
+  var W = function (a, b, add) { return add ? a + ' and ' + b + ' more make <b>' + (a + b) + '</b>.' : a + ' take away ' + b + ' leaves <b>' + (a - b) + '</b>.'; };
+  /* the engine's put or take (one way only), for the watch-me and together screens */
+  var one = function (a, b, add, say) { return Y.fruit({ op: add ? '+' : '-', a: a, b: b, n: add ? a + b : a - b, slots: SL, pieces: [Y.PUMPKIN], size: 8, pile: PILE, underHtml: UNDER,
+    say: say || (a + (add ? ' + ' : ' − ') + b + '. ' + (add ? 'Put ' : 'Take away ') + b + '.'), qsay: a + (add ? ' + ' : ' − ') + b + '. How many now?', short: a + (add ? ' + ' : ' − ') + b, why: W(a, b, add) }); };
+  /* THE SIGN ACT: a pumpkins there; he may put (tap the pile) or take away (tap a pumpkin); Check when the pumpkins show the answer */
+  var sign = function (a, b, add, say, why) { var ans = add ? a + b : a - b;
+    var it = { kind: 'pumps', act: true, drawn: 1, a: a, b: b, n: ans, say: say || ('Show ' + a + (add ? ' + ' : ' − ') + b + ' with pumpkins.'), short: a + (add ? ' + ' : ' − ') + b, why: why || ((add ? '+ means put more. ' : '− means take away. ') + W(a, b, add)) };
+    it.draw = function (sc, head, finish, quiet) { var n = a;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="pmk">Check</button></div>');
+      if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var draw = function () { var h = UNDER;
+        for (var i = 0; i < SL.length; i++) { var p = SL[i]; h += i < n ? '<button class="pv-pc tap" data-pm="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%;width:8%" aria-label="pumpkin ' + (i + 1) + '"><img src="' + Y.PUMPKIN + '" alt=""></button>' : '<span class="pv-slot" style="left:' + p[0] + '%;top:' + p[1] + '%;width:8%"></span>'; }
+        h += '<button class="pv-pile" id="pmpile" style="left:' + PILE.x + '%;top:' + PILE.y + '%;width:' + PILE.w + '%;cursor:pointer" aria-label="' + PILE.label + '"><img src="' + PILE.src + '" alt=""></button>';
+        $('#pvspots').innerHTML = h; $('#rl').textContent = 'Tap the pile to put. Tap one to take.';
+        $('#pmpile').onclick = function () { if (n >= 10) { PV.info('All 10 places are full.'); return; } n++; STAGE.tone([[520 + n * 25, .05, .08, 'triangle']]); draw(); };
+        $$('[data-pm]').forEach(function (b) { b.onclick = function () { n--; STAGE.tone([[700 - n * 30, .05, .08, 'triangle']]); draw(); }; }); };
+      $('#pmk').onclick = function () { if (n === a) { PV.info('Read the sign. Then put or take.'); return; } finish(n === ans, n, $('#pmk'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { var up = add !== !!wrong; for (var k = 0; k < b; k++) { var el = up ? $('#pmpile') : $('[data-pm]'); if (el) el.click(); } $('#pmk').click(); };
+    return it;
   };
+  var pair = function (add) { var a, b; if (add) { a = R(1, 7); b = R(1, 9 - a); } else { a = R(4, 10); b = R(1, a - 1); } return [a, b]; };
+  var mix = function () { var add = R(0, 1) === 1, p = pair(add); return sign(p[0], p[1], add); };
+  var take = function () { var p = pair(false); return one(p[0], p[1], false); };
+  var story = function () { var add = R(0, 1) === 1, p = pair(add), a = p[0], b = p[1];
+    return sign(a, b, add, add ? 'Abba has ' + a + ' pumpkins. He brings ' + b + ' more. Show it.' : 'Abba has ' + a + ' pumpkins. ' + b + ' roll away. Show it.',
+      (add ? 'He brings more: put. ' : 'They roll away: take away. ') + W(a, b, add)); };
+  var oops = function () { var a = R(6, 9), b = R(2, 3);
+    return sign(a, b, false, 'Eli says ' + a + ' − ' + b + ' = ' + (a + b) + '. Show ' + a + ' − ' + b + '.', 'Eli added. − means take away. ' + W(a, b, false)); };
   var LEVELS = [
-    { name: 'Level 1: take away', n: 4, gen: function (k) { return [I.take, I.take, I.picTake, I.take][k](); } },
-    { name: 'Level 2: + or −?', n: 4, gen: function (k) { return [I.mix, I.mix, I.story, I.mix][k](); } },
-    { name: 'Level 3: just numbers', n: 4, gen: function (k) { return [function () { return I.num(false); }, I.story, function () { return I.num(true); }, function () { return I.num(R(0, 1) === 1); }][k](); } }
+    { name: 'Take away', n: 2, gen: take },
+    { name: 'Read the sign', n: 2, gen: mix },
+    { name: 'Stories', n: 2, gen: story }
   ];
-  var checkSet = function () { return [I.mix(), I.take(), I.num(false), I.story(), I.num(true), I.picTake()]; };
+  var checkSet = function () { var p = pair(false); return [mix(), take(), oops(), story(),
+    { kind: 'pad', n: p[0] - p[1], max: 2, say: 'Read the sign. Write the answer.', show: BG(p[0] + ' − ' + p[1] + ' = ?'), short: p[0] + ' − ' + p[1], why: W(p[0], p[1], false) }, mix()]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s farm', run: function (sc) {
-    PV.show(sc, STAGE.say('A day at <em>Zeidy\'s farm</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>There are 8 ears of corn.</p><p>The boys eat 3.</p><p>How many are left?</p></div></div>');
-    PV.next('Let\'s see');
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: <em>add</em> or <em>take away</em>.') + '<p class="hline">Pumpkins go by the sukkah. Ten places on the grass.</p>');
+    PV.scenePieces(one(6, 0, true), { n: 6, gone: {}, tap: '' }); PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Zeidy\'s farm', run: function (sc) {
-    var it = T(8, 3, 'The boys eat 3. Tap 3 ears.'); it.pay = '5 are left!'; PV.ask(sc, it, 'learn', PV.go);
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
+    PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up. Add. Write the answer.', show: BG('2 + 6 = ?'), short: '2 + 6', why: '2 and 6 more make <b>8</b>.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me take away', run: function (sc) {
+    PV.sceneDemo(sc, 'Watch me do <em>9 − 4</em>.', one(9, 4, false), [
+      { line: '9 pumpkins. − means take away.' }, { take: 4, line: 'I take away 4.' }, { line: '5 are left. So 9 − 4 = <b>5</b>.' }]);
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { PV.ask(sc, A(5, 4, 'Warm-up! Put 4 more. How many?'), 'learn', PV.go); } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up! Add. Write the answer.', show: BG('2 + 6 = ?'), short: '2 + 6', why: '2 and 6 more make <b>8</b>.' }, 'learn', PV.go);
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap 3 pumpkins. Count what is left.', false]; PV.ask(sc, one(8, 3, false), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me read the sign', run: function (sc) {
+    PV.sceneDemo(sc, 'Watch me do <em>6 + 3</em>.', one(6, 3, true), [
+      { line: 'First I read the sign. It is +.' }, { line: '+ means put more.' }, { put: 3, line: 'I put 3 pumpkins.' }, { line: '6 + 3 = <b>9</b>.' }]);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: take away', run: function (sc) {
-    G4.worked(sc, 'Watch me <em>take away</em>.', [FR(8, 0), FR(8, 0, { x: 3 }), FR(8, 0, { x: 3, nums: true }), FR(8, 0, { x: 3, nums: true }) + BG('5')],
-      ['8 ears of corn on the table.', 'The boys eat 3. I cross them out.', 'I count the ones left.', '8 take away 3 leaves 5.'], '8 take away 3 leaves 5.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the − sign', run: function (sc) {
-    G4.worked(sc, 'Write it with <em>−</em>.', [FR(8, 0, { x: 3 }) + BG('8'), FR(8, 0, { x: 3 }) + BG('8 − 3'), FR(8, 0, { x: 3 }) + BG('8 − 3 = 5')],
-      ['8 ears of corn: 8.', '− means minus. Take away.', '= means equals. 5 are left.'], '8 − 3 = 5. Eight minus three equals five.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: read the sign', run: function (sc) {
-    G4.worked(sc, 'Look at the <em>sign</em> first.', [BG('6 ? 2'), FR(6, 2) + BG('6 + 2 = 8'), FR(6, 0, { x: 2 }) + BG('6 − 2 = 4')],
-      ['Same 6 and 2. Which sign?', '+ means put more: 8.', '− means take away: 4.'], 'The sign tells you: put more or take away.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap 2 to take them away.', false]; var it = T(7, 2); it.pay = '5!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at the sign.', true];
-    PV.ask(sc, { kind: 'who', say: 'What is 9 − 4? Who\'s right?', show: FR(9, 0, { x: 4 }) + BG('9 − 4'),
-      opts: [{ name: 'Avi', say: '4', pic: PIC.avi }, { name: 'Dovid', say: '13', pic: PIC.dovid }, { name: 'Shmuli', say: '5', pic: PIC.shmuli }], right: 2,
-      why: '− means take away. 9 take away 4 leaves <b>5</b>. Dovid added. Avi did not take away. He just read the 4.', pay: 'Shmuli read the sign!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the ones not crossed out.', true];
-    PV.ask(sc, { kind: 'pad', n: 6, max: 2, say: 'How many are left?', show: FR(10, 0, { x: 4 }) + BG('10 − 4 = ?'), short: '10 − 4', why: '10 take away 4 leaves <b>6</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Take them all away.', true];
-    PV.ask(sc, T(5, 5, 'Hop eats all 5. How many left?', '5 take away 5 leaves <b>0</b>. None are left.'), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five farm stories: [story, a, b, add?]; one makes 10, one leaves 0 */
-  var ORD = [['The hens lay 6 eggs. Then 3 more.', 6, 3, 1], ['9 ears of corn. The goats eat 4.', 9, 4, 0], ['Eli has 5 apples. He picks 5 more.', 5, 5, 1], ['7 carrots. Hop eats all 7.', 7, 7, 0], ['10 eggs. Abba takes 2 for a cake.', 10, 2, 0]], oi = 0, ost = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Farm day', run: function bigRun(sc) {
-    var o = ORD[oi], add = !!o[3], ex = o[1] + (add ? ' + ' : ' − ') + o[2], n = add ? o[1] + o[2] : o[1] - o[2], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Five farm stories. Do each one.');
-    var story = '<p class="tf-cue">' + o[0] + '</p>'; window.__big = { ask: true }; STAGE.item();
-    if (!ost) {
-      var pk = G4.shuf({ kind: 'pick', say: 'Story ' + (oi + 1) + ': which one tells it?', show: story, opts: [ex, o[1] + (add ? ' − ' : ' + ') + o[2], (o[1] + 1) + (add ? ' + ' : ' − ') + o[2]], right: 0, n: ex, short: 'story ' + (oi + 1),
-        why: (add ? 'More come: + . ' : 'Some go away: − . ') + 'The story starts with ' + o[1] + ': <b>' + ex + '</b>.' });
-      PV.ask(sc, pk, 'learn', function (ok) { if (ok) ost = 1; bigRun(sc); }, hd); return;
-    }
-    var it = add ? A(o[1], o[2], 'Story ' + (oi + 1) + ': put ' + o[2] + ' more.') : T(o[1], o[2], 'Story ' + (oi + 1) + ': take away ' + o[2] + '.', o[2] === o[1] ? o[1] + ' take away ' + o[2] + ' leaves <b>0</b>.' : null);
-    it.show = story; it.pay = ex + ' = ' + n + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Story ' + (oi + 1), slip: ex + ' = ' + n }); oi++; ost = 0; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote this. What went wrong?', show: G4.oopsShow(PIC.dovid, 'Dovid', '7 − 2 = 9 ?'),
-      opts: ['He added.', 'Nothing. It is right.', 'He took away 3.'], right: 0, n: 'added',
-      why: '7 + 2 is 9. But − means take away. 7 − 2 = 5.', pay: '− means take away!' }, 'learn', function () {
-      PV.ask(sc, T(7, 2, 'Fix it. Take away 2. How many left?'), 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var a = R(2, 6);
-    G4.mixed(sc, [
-      A(a, R(1, 10 - a)),
-      { kind: 'pad', n: 8, max: 2, say: 'What comes before 9?', show: BG('?, 9, 10'), why: '<b>8</b>, 9, 10. 8 comes before 9.' },
-      G1M.count(10, 'How many eggs? Count them.', 'Count them: <b>10</b>. A full frame is 10.'),
-      I.take()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The sign is −. Tap pumpkins to take them.', false]; PV.ask(sc, sign(7, 2, false), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can add and <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your farm day', home: 'Put 6 spoons. Take away 2. How many are left?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-addsub', skill: 'I can add or take away within 10.', builds: 'Level 1, Lesson 1: adding with counters', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.02' }, grower: { label: 'Farm jobs', slots: 40 }, screens: S }); });
+  G4.done(S, { say: 'I can <em>add</em> and <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The pumpkins', home: 'Ask at home: 6 + 2? 6 − 2? Read the sign!' }, box);
+  /* TEACH IT AGAIN, ANOTHER WAY (F3): the stepping stones. + hops on, − hops back. */
+  var reteach = function (sc, back) { var g = Y.again(back);
+    Y.watch(sc, 'Let\'s hop it. <em>7 − 3</em>.', 7, [
+      { line: 'The sign is −. Hop back.' }, { line: 'Eli is on 7.' }, { to: 6, line: 'Hop: 6.' }, { to: 5, line: 'Hop: 5.' }, { to: 4, line: 'Hop: 4.' },
+      { line: '+ would hop on. − hops back. 7 − 3 = <b>4</b>.' }], function () {
+      g.we(); var add = R(0, 1) === 1, a = add ? R(3, 6) : R(6, 10), b = R(2, 3); PV.nextHint = [add ? '+ : hop on.' : '− : hop back.', false];
+      PV.ask(sc, Y.hop(a, add ? b : -b), 'learn', g.back);
+    });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-addsub', skill: 'I can add or take away within 10.', builds: 'Level 1, Lesson 1: adding with counters', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.02' }, grower: { label: 'Pumpkins', slots: 24 }, screens: S }); });
 })();

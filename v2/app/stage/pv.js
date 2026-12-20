@@ -312,7 +312,7 @@
      it.pieces [src for the first ten, src for the next ten, ...] (so he sees the ten), it.size in %. st = { n: pieces there, gone: {i: 1}, tap: '+'|'-'|'' } */
   PV.scenePieces = function (it, st) {
     var host = $('#pvspots'); if (!host) { $('.st-nav').insertAdjacentHTML('beforebegin', '<div class="pv-scene solo" id="pvsc"><img class="pv-scene-bg" src="' + (PV.L.scene || {}).pic + '" alt=""><div class="pv-spots" id="pvspots"></div></div>'); host = $('#pvspots'); }
-    var h = '';
+    var h = it.underHtml || '';   /* it.underHtml: html drawn under the pieces (a tray, a shelf; seat L-K1 2026-12-20) */
     /* it.frame: every empty place shows as an outline, so he sees the row of 10 fill (HoS 2026-12-20: the picture is the math) */
     if (it.frame) for (var e = st.n; e < it.slots.length; e++) h += '<span class="pv-slot" style="left:' + it.slots[e][0] + '%;top:' + it.slots[e][1] + '%;width:' + (it.size || 5) + '%"></span>';
     for (var i = 0; i < st.n; i++) { var p = it.slots[i], tap = st.tap === '-' && i < it.a || st.tap === '+' && i >= it.a;
@@ -557,7 +557,7 @@
     var body = '';
     if (it.kind === 'scene' && it.op) {   /* he puts it.b pieces onto it.a (op '+': tap the pile) or takes it.b away (op '-': tap a piece), in the scene
        itself, then writes how many. In the check they are already put or taken, so he only writes (like tenf). */
-      var st = { n: it.a + (quiet && it.op === '+' ? it.b : 0), gone: {}, tap: quiet ? '' : it.op }, padOn = false;
+      var st = { n: it.a + (quiet && it.op === '+' && !it.qleave ? it.b : 0), gone: {}, tap: quiet ? '' : it.op }, padOn = false;   /* it.qleave: the check leaves the empty places showing (the missing number) */
       if (quiet && it.op === '-') for (var q = it.a - it.b; q < it.a; q++) st.gone[q] = 1;
       var ngone = function () { return Object.keys(st.gone).length; }, put = function () { return st.n - it.a; };
       var line = function () { return it.op === '+' ? (put() ? it.a + ' and ' + put() + ' more' : (it.pile && it.pile.cue) || 'Tap the pile to put one.') : (ngone() ? it.a + ' take away ' + ngone() : 'Tap one to take it away.'); };
