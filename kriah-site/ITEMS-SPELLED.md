@@ -2517,7 +2517,60 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | פְּמֹד | p'mod | Pei Sheva, Mem Cholam, Daled | made-up |
 | דְּטָת | d'taws | Daled with a dot Sheva, Tes Kometz, Sov | made-up |
 
-## 48. The quiet Sheva (`n:sheva2`)
+## 48. Chataf (`n:chataf`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אֲשֶׁר | a-sher (that) | Alef Chataf Pasach, Shin Segol, Reish | real word |
+| אַהֲרֹן | A-ha-ron (Aharon) | Alef Pasach, Hei Chataf Pasach, Reish Cholam, Nun sofis | real word |
+| אֱמֶת | e-mes (truth) | Alef Chataf Segol, Mem Segol, Sov | real word |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אֱמֶת | e-mes (truth) | Alef Chataf Segol, Mem Segol, Sov | real word |
+| אֱחֵ | e-chay | Alef Chataf Segol, Ches Tzeirei | made-up |
+| אֱשֵׂ | e-say | Alef Chataf Segol, Sin Tzeirei | made-up |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אֲנִי | a-nee (I) | Alef Chataf Pasach, Nun Chirik, Yud | real word |
+| אֲרוֹן | a-ron (an aron) | Alef Chataf Pasach, Reish, Cholam (Vov with a dot on top), Nun sofis | real word |
+| אֲרִי | a-ree (a lion) | Alef Chataf Pasach, Reish Chirik, Yud | real word |
+| אֲקֹ | a-ko | Alef Chataf Pasach, Kuf Cholam | made-up |
+| חוּ · מֹ · אֲקֹ | choo mo a-ko | Ches, Shuruk (Vov with a dot inside) / Mem Cholam / Alef Chataf Pasach, Kuf Cholam | row |
+| חֲטֵ · מֵ · צֶ | cha-tay may tzeh | Ches Chataf Pasach, Tes Tzeirei / Mem Tzeirei / Tzadik Segol | row |
+| טֹ · אֱחֵ · קֵ | to e-chay kay | Tes Cholam / Alef Chataf Segol, Ches Tzeirei / Kuf Tzeirei | row |
+| חֲטֵ · רֻ · בִּ | cha-tay roo bee | Ches Chataf Pasach, Tes Tzeirei / Reish Kubutz / Beis Chirik | row |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אֲשֶׁר | a-sher (that) | Alef Chataf Pasach, Shin Segol, Reish | real word |
+| חֲלוֹם | cha-lom (a dream) | Ches Chataf Pasach, Lamed, Cholam (Vov with a dot on top), Mem sofis | real word |
+| חֲמוֹר | cha-mor (a donkey) | Ches Chataf Pasach, Mem, Cholam (Vov with a dot on top), Reish | real word |
+| חֲשָׁ | cha-shaw | Ches Chataf Pasach, Shin Kometz | made-up |
+| אַהֲרֹן | A-ha-ron (Aharon) | Alef Pasach, Hei Chataf Pasach, Reish Cholam, Nun sofis | real word |
+| עֲבוֹדָה | a-vo-daw (work) | Ayin Chataf Pasach, Veis, Cholam (Vov with a dot on top), Daled Kometz, Hei | real word |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| עֲנָנִים | a-naw-neem (clouds) | Ayin Chataf Pasach, Nun Kometz, Nun Chirik, Yud, Mem sofis | real word |
+| עֲלֵ | a-lay | Ayin Chataf Pasach, Lamed Tzeirei | made-up |
+| אֱטָ | e-taw | Alef Chataf Segol, Tes Kometz | made-up |
+| אֲטָ | a-taw | Alef Chataf Pasach, Tes Kometz | made-up |
+| עֲשֵׁ | a-shay | Ayin Chataf Pasach, Shin Tzeirei | made-up |
+| חֲטֵ | cha-tay | Ches Chataf Pasach, Tes Tzeirei | made-up |
+
+## 49. The quiet Sheva (`n:sheva2`)
 
 **I do (the guide shows)**
 
@@ -2570,7 +2623,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שִׂמְחָה | sim-chaw (joy) | Sin Chirik, Mem Sheva, Ches Kometz, Hei | real word |
 | תַּלְמִיד | tal-meed (a talmid) | Tov Pasach, Lamed Sheva, Mem Chirik, Yud, Daled | real word |
 
-## 49. Chaf at the end with a Sheva (`n:kaf-sheva`)
+## 50. Chaf at the end with a Sheva (`n:kaf-sheva`)
 
 **I do (the guide shows)**
 
@@ -2623,7 +2676,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | צָקֵךְ | tzaw-kaych | Tzadik Kometz, Kuf Tzeirei, Chaf sofis Sheva | made-up |
 | אָהִךְ | aw-hich | Alef Kometz, Hei Chirik, Chaf sofis Sheva | made-up |
 
-## 50. Across the bridge (`check:bridge`)
+## 51. Across the bridge (`check:bridge`)
 
 **You do**
 
@@ -2661,59 +2714,6 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מִשְׁנָה | mish-naw (Mishnah) | Mem Chirik, Shin Sheva, Nun Kometz, Hei | real word |
 | שִׂמְחָה | sim-chaw (joy) | Sin Chirik, Mem Sheva, Ches Kometz, Hei | real word |
 | מִצְוָה | mitz-vaw (a mitzvah) | Mem Chirik, Tzadik Sheva, Vov Kometz, Hei | real word |
-
-## 51. Chataf (`n:chataf`)
-
-**I do (the guide shows)**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אֲשֶׁר | a-sher (that) | Alef Chataf Pasach, Shin Segol, Reish | real word |
-| אַהֲרֹן | A-ha-ron (Aharon) | Alef Pasach, Hei Chataf Pasach, Reish Cholam, Nun sofis | real word |
-| אֱמֶת | e-mes (truth) | Alef Chataf Segol, Mem Segol, Sov | real word |
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אֱמֶת | e-mes (truth) | Alef Chataf Segol, Mem Segol, Sov | real word |
-| אֱחֵ | e-chay | Alef Chataf Segol, Ches Tzeirei | made-up |
-| אֱשֵׂ | e-say | Alef Chataf Segol, Sin Tzeirei | made-up |
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אֲנִי | a-nee (I) | Alef Chataf Pasach, Nun Chirik, Yud | real word |
-| אֲרוֹן | a-ron (an aron) | Alef Chataf Pasach, Reish, Cholam (Vov with a dot on top), Nun sofis | real word |
-| אֲרִי | a-ree (a lion) | Alef Chataf Pasach, Reish Chirik, Yud | real word |
-| אֲקֹ | a-ko | Alef Chataf Pasach, Kuf Cholam | made-up |
-| חוּ · מֹ · אֲקֹ | choo mo a-ko | Ches, Shuruk (Vov with a dot inside) / Mem Cholam / Alef Chataf Pasach, Kuf Cholam | row |
-| חֲטֵ · מֵ · צֶ | cha-tay may tzeh | Ches Chataf Pasach, Tes Tzeirei / Mem Tzeirei / Tzadik Segol | row |
-| טֹ · אֱחֵ · קֵ | to e-chay kay | Tes Cholam / Alef Chataf Segol, Ches Tzeirei / Kuf Tzeirei | row |
-| חֲטֵ · רֻ · בִּ | cha-tay roo bee | Ches Chataf Pasach, Tes Tzeirei / Reish Kubutz / Beis Chirik | row |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| אֲשֶׁר | a-sher (that) | Alef Chataf Pasach, Shin Segol, Reish | real word |
-| חֲלוֹם | cha-lom (a dream) | Ches Chataf Pasach, Lamed, Cholam (Vov with a dot on top), Mem sofis | real word |
-| חֲמוֹר | cha-mor (a donkey) | Ches Chataf Pasach, Mem, Cholam (Vov with a dot on top), Reish | real word |
-| חֲשָׁ | cha-shaw | Ches Chataf Pasach, Shin Kometz | made-up |
-| אַהֲרֹן | A-ha-ron (Aharon) | Alef Pasach, Hei Chataf Pasach, Reish Cholam, Nun sofis | real word |
-| עֲבוֹדָה | a-vo-daw (work) | Ayin Chataf Pasach, Veis, Cholam (Vov with a dot on top), Daled Kometz, Hei | real word |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| עֲנָנִים | a-naw-neem (clouds) | Ayin Chataf Pasach, Nun Kometz, Nun Chirik, Yud, Mem sofis | real word |
-| עֲלֵ | a-lay | Ayin Chataf Pasach, Lamed Tzeirei | made-up |
-| אֱטָ | e-taw | Alef Chataf Segol, Tes Kometz | made-up |
-| אֲטָ | a-taw | Alef Chataf Pasach, Tes Kometz | made-up |
-| עֲשֵׁ | a-shay | Ayin Chataf Pasach, Shin Tzeirei | made-up |
-| חֲטֵ | cha-tay | Ches Chataf Pasach, Tes Tzeirei | made-up |
 
 ## 52. Pasach at the end (`n:endpasach`)
 

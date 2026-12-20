@@ -303,11 +303,11 @@ function meet(s, stage, ad){
   go(Q.W.front, 'He said it 3 times', () => { orbs.forEach((b, k) => setTimeout(() => light(b), k*110)); on(450); }, 300);   // HOS-1218-12: ready at once; the lights fill as it moves on
 }
 function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || s.twinsShown) return false; s.twinsShown = true;
-  const tw = m.twins[0], other = tw[0]===m.t ? tw[1] : tw[0], N = C().NEK, show = x => N[x] ? (x==='shuruk'?'וּ':(m.base||'מ')+N[x][0]) : x;
+  const tw = m.twins[0], other = tw[0]===m.t ? tw[1] : tw[0], N = C().NEK, show = x => N[x] ? (x==='shuruk'?(m.base||'')+'וּ':(m.base||'מ')+N[x][0]) : x;
   stage.querySelectorAll('.qcard:not(.out)').forEach(x=>{ x.classList.add('out'); setTimeout(()=>x.remove(), 500); });
   const nm = x => N[x] ? N[x][1] : (C().NAME[x] || '');   // the boy sees two names; the how-to-tell line is for the grown-up (and the General says it)
-  card(stage, `<div class="qtwins"><div><div class="qbig">${heb(show(m.t))}</div><p class="qrule">${esc(nm(m.t))}</p></div><div class="qvs">or</div><div><div class="qbig">${heb(show(other))}</div><p class="qrule">${esc(nm(other))}</p></div></div>`, 'meet');
-  say('Look-alikes! ' + tw[2], true); ad.innerHTML = `<p class="qwhat">Tell him: ${esc(tw[2])} Point to one, then the other. He says each one. Then mix them up.</p>`; ad.hidden = false;
+  card(stage, `<div class="qtwins"><div><div class="qbig">${heb(show(m.t))}</div><p class="qrule">${esc(nm(m.t))}</p></div><div class="qvs">${m.same ? 'and' : 'or'}</div><div><div class="qbig">${heb(show(other))}</div><p class="qrule">${esc(nm(other))}</p></div></div>`, 'meet');
+  say((m.same ? 'Two ways, one sound! ' : 'Look-alikes! ') + tw[2], true); ad.innerHTML = `<p class="qwhat">Tell him: ${esc(tw[2])} Point to one, then the other. He says each one.${m.same ? '' : ' Then mix them up.'}</p>`; ad.hidden = false;
   go(Q.W.front, 'He said both', next, 300); return true; }
 
 /* I do: the parts float apart, then slide together into one beat; the grown-up reads the model aloud */

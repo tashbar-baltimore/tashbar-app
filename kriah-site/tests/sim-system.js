@@ -161,7 +161,7 @@ for(const k of [atId('n:chirik'), atId('n:sheva')]){ const knows = knowsBefore(k
 // (4b) a boy who reads nothing yet: it ends after his first 3 cards, kindly, at the first lesson
 { const r = placeRun(()=>false); ok(r.start===0 && r.n<=3, `reads nothing: ${r.n} cards, placed at ${r.start}`); PLACE5B++; }
 // (4c) REVIEW 2026-12-18: a lone hole never moves him past what no card asked (a skill whose items all need the hole is not known)
-for(const [k, gap, want] of [['ph:2','L:ו','ph:1'], ['n:chataf','L:ך','n:kaf-sheva'], ['set:b1:3','N:kometz','n:kometz+pasach']]){ const kk = typeof k==='number' ? k : atId(k), knows = knowsBefore(kk);
+for(const [k, gap, want] of [['ph:2','L:ו','ph:1'], ['n:endpasach','L:ך','n:kaf-sheva'], ['set:b1:3','N:kometz','n:kometz+pasach']]){ const kk = typeof k==='number' ? k : atId(k), knows = knowsBefore(kk);
   [...knows].filter(id => id===gap || (gap.startsWith('L:') && id.startsWith('B:'+gap.slice(2)) && !/^B:.\u05BC/.test(id))).forEach(id=>knows.delete(id));
   const r = placeRun(it=>pReads(knows,it)), w = typeof want==='number' ? want : atId(want);
   ok(r.start===w, `no ${gap}, reads to ${SEQ[kk].id}: placed at ${SEQ[r.start].id}, not ${SEQ[w].id} ("${r.line}")`); PLACE5B++; }

@@ -140,12 +140,12 @@ const SEQ = [
   {u:5, key:'set:b6:words', n:[], words:true, t:'Words with every nekudah', hook:'Real words with every nekudah!'},
   {u:5, check:true, t:'The Tower top', hook:'Read from the tower top!'},
   // 6 The Bridge of Beats: Sheva
-  L(6, 'sheva',  'Sheva: a tiny, quick sound.'),
+  Object.assign(L(6, 'sheva',  'Sheva: a tiny, quick sound.'), {names:true}),   // Part B step 7 (names under the letters)
+  Object.assign(L(6, 'chataf', 'Chataf: a quick nekudah!'), {names:true}),        // step 8 (LADDER: moved here from land 7)
   L(6, 'sheva2', 'Sheva stops the beat!'),
   L(6, 'kaf-sheva','Chaf at the end: ch!'),
   {u:6, check:true, t:'Across the bridge', hook:'Long words! Cross the bridge!'},
   // 7 The Hall of Secrets: the rules
-  L(7, 'chataf',    'Chataf: a quick nekudah!'),
   L(7, 'endpasach', 'Pasach at the end comes first: roo-ach!'),
   L(7, 'dagesh',    'A dot that works twice!'),
   L(7, 'katan',     'A secret: sometimes Kometz says o.'),
@@ -367,10 +367,11 @@ function lesson(i, S, day){
   const FX = fixed(s.id);
   const strip = x => x.replace(/\u05BC/g,''), howTell = (a,b) => { const k = (x,y) => [x,y].sort().join(), t = TWINS.find(x=>k(x[0],x[1])===k(a,b)) || TWINS.find(x=>k(x[0],x[1])===k(strip(a),strip(b))); return t ? t[2] : 'Look close. They are not the same.'; };
   const cmpMeet = s.cmp ? s.cmp.flatMap(g=>g.flatMap((a,j)=>g.slice(j+1).filter(b=>teachOf(twId(a,b))===SEQ.indexOf(s)).map(b=>({kind:'tw', t:a, glyph:a+' '+b, name:NAME[a]+' or '+NAME[b], twins:[[a,b,howTell(a,b)]], twinOnly:true})))) : [];   /* side by side: each look-alike pair together (LADDER Part A) */
-  const setMeet = s.set && !s.n.length ? (()=>{ const c0 = s.set.c[0], v = s.set.v, k = (x,y) => [x,y].sort().join(), tw = TWINS.find(x=>k(x[0],x[1])===k(v[0],v[1]||v[0]));
+  const setMeet = s.set && !s.n.length ? (()=>{ const c0 = s.set.c.includes('מ') ? 'מ' : s.set.c[0], v = s.set.v, k = (x,y) => [x,y].sort().join(), tw = TWINS.find(x=>k(x[0],x[1])===k(v[0],v[1]||v[0]));
     if(v.length===1){ const m = meet(v[0], K0); return [Object.assign({}, m, {glyph:c0+NEK[v[0]][0], twins:[]})]; }   /* one nekudah: meet it again, under the set's first letter */
+    if(v.length===2 && !tw && NEK[v[0]][2]===NEK[v[1]][2]) return [{kind:'tw', t:v[0], base:c0, glyph:c0+NEK[v[0]][0]+' '+c0+'וּ', name:NEK[v[0]][1]+' and '+NEK[v[1]][1], twins:[[v[0],v[1],`${NEK[v[0]][1]} and ${NEK[v[1]][1]} both say ${NEK[v[0]][2]}.`]], twinOnly:true, same:true}];   /* two shapes, one sound (Kubutz, Shuruk) */
     return v.length===2 && tw ? [{kind:'tw', t:v[0], base:c0, glyph:c0+NEK[v[0]][0]+' '+c0+NEK[v[1]][0], name:NEK[v[0]][1]+' and '+NEK[v[1]][1], twins:[[v[0],v[1],tw[2]]], twinOnly:true}] : []; })() : [];   /* a set: its two nekudos side by side, under its first letter */
-  out.names = !!(s.set || s.words);   // Part B: names under the letters (aloud, whisper, think: quest.js)
+  out.names = !!(s.set || s.words || s.names);   // Part B: names under the letters (aloud, whisper, think: quest.js)
   out.kind='lesson'; out.meet = s.n.filter(t=>!NEK[t]).concat(s.n.filter(t=>NEK[t])).map(t=>meet(t, K0)).map(m => s.set && m.kind==='nek' && NEK[m.t] ? Object.assign(m, {glyph:s.set.c[0]+NEK[m.t][0]}) : m)   /* a set lesson: the nekudah under the set's own first letter */.concat(cmpMeet, setMeet);   // LESSON-POLISH: letters first, then the nekudah that sits under them (lesson ids keep s.n's order)
   const real = WORDS.filter(w=>can(w.show,K)), realNew = shuffle(real.filter(w=>s.n.some(x=>uses(w,x))), R), pool = [];
   const newPool = pool.filter(it=>s.n.some(x=>uses(it,x))), oldPool = pool.filter(it=>!s.n.some(x=>uses(it,x)));

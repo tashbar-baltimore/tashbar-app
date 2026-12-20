@@ -155,6 +155,7 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | id | Words |
 |---|---|
 | tw-0 | Look-alikes! |
+| tw-same | Two ways, one sound! Kubutz and Shuruk both say oo. |
 | tw-1 | Beis has a corner. Kaf is round. |
 | tw-2 | Veis has a corner. Chaf is round. |
 | tw-3 | Daled has a corner. Reish is round. |
