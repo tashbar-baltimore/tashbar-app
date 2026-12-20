@@ -171,11 +171,23 @@ const HOMO = [['we\u2019re','were'],['for','fur','four'],['medal','metal','meddl
 const ALSO_RHYME = { see: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', 'pea'], bee: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', 'pea'], tree: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', 'pea'], go: ['so', 'no', 'toe', 'snow', 'grow', 'row', 'show', 'low', 'blow', 'boat'], my: ['pie', 'tie', 'high', 'sigh', 'lie', 'bye'], cake: ['break', 'steak'], day: ['they', 'grey', 'weigh', 'hey'] };
 /* units whose piles a printed card cannot show: every card is said two ways with no sentence (MISTAKES 3b) */
 /* J4 review 1: levels whose fit sentences take any word of the unit (every -able/-ible word describes: 'The air is enjoyable') */
+/* SPELLGATE (WS4 2026-12-20, review 2 of Level 4 15-28): a level whose skill is spelling the join (compound words) reads each word with
+   two misspellings as the other gates, made at the join from the lesson's own parts (say 'camp + fire'): the first word's last letter dropped
+   (camfire) and one sound spelled another way in the second word (campfier). Its rhyme words get no read gates. */
+/* TWIN (WS4 2026-12-20, review 3 of Level 4): a sound-alike unit's gates put each word next to its twin (root and route), so he picks by meaning */
+const TWIN = { G4U27: { root: 'route', route: 'root', prince: 'prints', prints: 'prince', patience: 'patients', patients: 'patience', flour: 'flower', flower: 'flour', knight: 'night', night: 'knight', guest: 'guessed', guessed: 'guest' } };
+const twinIn = (id, w, dd) => { const t = (TWIN[id] || {})[w]; return t ? [t].concat(dd.filter((x) => x !== t)).slice(0, 2) : dd.slice(0, 2); };
+const SPELLGATE = { G4U15: true };
+const SOUNDALIKE = [['ight', 'ite'], ['ire', 'ier'], ['ow', 'o'], ['oa', 'o'], ['ea', 'e'], ['ead', 'ed'], ['oo', 'u'], ['ou', 'ow'], ['ai', 'a'], ['air', 'are'], ['ir', 'er'], ['or', 'er'], ['oad', 'ode'], ['old', 'ould'], ['elf', 'elph']];
+const missAt = (w, say) => { const m = /^([a-z]+) \+ ([a-z]+)$/.exec(String(say || '').trim()); if (!m || m[1] + m[2] !== w) return null; const a = m[1], b = m[2], out = [];
+  out.push(a.slice(0, -1) + b);
+  const sw = SOUNDALIKE.find((x) => b.indexOf(x[0]) >= 0); out.push(a + (sw ? b.replace(sw[0], sw[1]) : b[0] + b));
+  return out.filter((x, k) => x !== w && out.indexOf(x) === k).length === 2 ? out : null; };
 const NOFIT = { G5U28: 'every word of the unit describes, so the other gates fit the sentence too' };
 /* J4 review 1: a sort ask that must match its gates */
 const SORTSAY = { G5U9: 'Which short ending does it have?' };
 const RULEX = { WS22: 'In the middle, it is oi. At the end, it is oy.', G4U21: 'Look in the middle. Two of the same letter side by side is a double.', G5U20: 'Look at the last four letters: ance or ence.', WS24: 'aw is often at the end. au is in the middle. all and alk are whole word parts.', G4U13: 'c before e, i or y says s. After a short vowel, use dge. Else, ge.', G5U5: 'er, ir, ur, or and ear can all say er. After w, it is often or.', G4U27: 'Read the meaning. Is it a person, an object, or something else?', G5U16: 'en, an, on, ain, al, el and le can sound the same at the end. Picture the word you know.', G4U11: 'er, ir and ur all say er. Picture the word. Which one did you see?', WS20: 'air, are and ear can all say air. Picture the word you know.', G5U9: 'n\u2019t is not. \u2019ve is have. \u2019ll is will. \u2019re is are.' };
-const NOSORT = { G5U22: 'meaning piles of sound-alike words: waste, poll, presents and counsel are each a thing and an action',  G5U18: 'first or last part loud: contest, present, desert ... are each said both ways' };
+const NOSORT = { G4U15: 'over or not is not the skill: the gates show the word and two misspellings at the join (SPELLGATE)', G5U22: 'meaning piles of sound-alike words: waste, poll, presents and counsel are each a thing and an action',  G5U18: 'first or last part loud: contest, present, desert ... are each said both ways' };
 const SAME = {}; HOMO.forEach((g) => g.forEach((w) => { SAME[w] = (SAME[w] || []).concat(g.filter((x) => x !== w)); }));
 const NOWORD = { bomb: 'a weapon word (WS7 answer-key read; the Level 7 Unit 6 lesson owner is told)' };   /* never on a card, not even as a wrong gate */
 const clean = (w) => { const t = String(w).trim().replace(/'/g, '\u2019'); if (NOWORD[t.toLowerCase()]) return '';   /* plain words, and contractions with their apostrophe (Level 5 Unit 9: doesn’t, I’ve) */
@@ -233,11 +245,11 @@ units.forEach(({ g, n, U, newRule }) => {
   const id = g === 2 ? 'WS' + n : 'G' + g + 'U' + n, words = [], groupOf = {};
   U.groups.forEach((g) => g.words.forEach((w) => { w = clean(w); if (w && words.indexOf(w) < 0) { words.push(w); groupOf[w] = gate(g.tap); } }));
   const rhy = []; (U.RHY || []).forEach((r) => [r[0]].concat(r[1] || []).forEach((x) => { x = clean(x); if (x && words.indexOf(x) < 0 && rhy.indexOf(x) < 0) rhy.push(x); }));   /* her rhyme words (fill, rag) */
-  const extra = (U.review || []).concat(U.heart || []).map((x) => clean(x[0])).concat(rhy).filter((w, k, a) => w && words.indexOf(w) < 0 && a.indexOf(w) === k);
+  const extra = (U.review || []).concat(U.heart || []).map((x) => clean(x[0])).concat(SPELLGATE[id] ? [] : rhy).filter((w, k, a) => w && words.indexOf(w) < 0 && a.indexOf(w) === k);
   extra.forEach((w) => seen.push(w)); words.forEach((w) => seen.push(w));
   const pool = Array.from(new Set(seen)), items = [], skip = (k, w) => BLOCK[id + ':' + k + ':' + w];
   /* read: every word of the unit (and its review and heart words) */
-  words.concat(extra).forEach((w) => { if (skip('read', w)) return; const dd = nearest(w, pool, 2); if (dd.length === 2) items.push(['read', w].concat(dd)); });
+  words.concat(extra).forEach((w) => { if (skip('read', w)) return; const ms = SPELLGATE[id] && missAt(w, (U.say || {})[w]); if (ms) { items.push(['read', w].concat(ms)); return; } const dd = nearest(w, pool, 2).filter((x) => x !== (TWIN[id] || {})[w]); if (dd.length < 2 && (TWIN[id] || {})[w]) dd.push(nearest(w, pool, 4).filter((x) => x !== (TWIN[id] || {})[w] && dd.indexOf(x) < 0)[0]); if (dd.length === 2) items.push(['read', w].concat(dd)); });
   /* sort: which sound or team? (the lesson's own group names) */
   let taps = U.groups.map((g) => gate(g.tap));
   /* WS7: a level whose root labels do not all fit a gate (graph (write), scope (look at)) shows every root alone: graph, scope (the meaning is in Remember) */
@@ -246,7 +258,7 @@ units.forEach(({ g, n, U, newRule }) => {
   /* fit: her sentences; the other gates are words of the unit from the other groups */
   Object.keys(U.SENT || {}).forEach((w0) => { const w = clean(w0), s = String(U.SENT[w0]); if (!w || NOFIT[id] || skip('fit', w) || s.indexOf('___') < 0) return;
     const other = words.filter((x) => x !== w && groupOf[x] !== groupOf[w]), dd = nearest(w, other.length >= 2 ? other : words, 2);
-    if (dd.length === 2) items.push(['fit', s.replace('___', '_'), w].concat(dd)); });
+    const d2 = twinIn(id, w, dd); if (d2.length === 2) items.push(['fit', s.replace('___', '_'), w].concat(d2)); });
   /* rhyme: her rhymes (a word, the rhymes, the words that do not) */
   (U.RHY || []).forEach((r) => { const rt = clean(r[1][0]), wr = (r[2] || []).map(clean).filter(Boolean).slice(0, 2); if (!rt || !clean(r[0]) || wr.length < 2 || skip('rhyme', rt)) return; items.push(['rhyme', clean(r[0]), rt].concat(nearMiss(clean(r[0]), rt, wr, pool, (r[1] || []).map(clean)))); });
   const EX = g !== 2 ? {} : { 1: 'Short a: cat. Short i: sit.', 3: 'gr is an r-blend: grab. st is an s-blend: stop. fl is an l-blend: flag.' };   /* review 2: the lesson's first example did not help him sort */
@@ -313,7 +325,7 @@ units.forEach(({ g, n, U, newRule }) => {
    the unit itself, so only one gate has the pile. Decoys rotate through the other pile, so every word is a wrong gate somewhere. */
 /* the question each pile asks (default 'Which word has <pile>?'); where a pile's letters sit inside the other pile's (s in sh, a in ar)
    the question says 'not'; a pile named by an example word never has that word as its answer (see the filter below) */
-const FINDASK = { 'G4U21:double': 'Which word has a double letter?',  'WS26:closed': 'Which word has a short first vowel?', 'WS26:open': 'Which word has a long first vowel?', 'WS28:le': 'Which word ends with le?',
+const FINDASK = { 'G4U15:over': 'Which word starts with over?', 'G4U15:another first word': 'Which word does not start with over?', 'G4U21:double': 'Which word has a double letter?',  'WS26:closed': 'Which word has a short first vowel?', 'WS26:open': 'Which word has a long first vowel?', 'WS28:le': 'Which word ends with le?',
   'G1U6:blend': 'Which word starts with a blend?', 'G1U6:one sound': 'Which word starts with just one sound?', 'G1U7:s': 'Which word has s, not sh?', 'G1U15:a': 'Which word has a, not ar?', 'G1U16:ow (cow)': 'Which word has the sound in cow?', 'WS19:ear/ere': 'Which word has ear or ere?' };
 /* WS7 (game-mistakes G7c): Unit 26's closed words are all long and its open words short, so length told the answer; these wrong gates (never
    answers) even it out: two-beat words whose first beat is plainly open (ti-ger) or closed (cab-in) */

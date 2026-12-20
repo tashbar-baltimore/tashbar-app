@@ -88,19 +88,22 @@ Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37;
 cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
 
 ## Next step (exact)
-1. Screens of chapter 2 (W5-W7 at 1366 and 390, W7 the boss) and a fresh review of chapter 2 -> river-rev7.json; fix under 4;
-   then half.js lines g5-math/ufr6 mfr6 dfr6 -> W5 W6 W7.
-2. Chapter 3 "The Lower River" is BUILT in the bank (W8 adec5 34 items, W9 mdec6 40, W10 dec7 38; cargo: oil barrels for the shul lamps,
-   code stand-in; moods c8 dawn mist, c9 green afternoon, c10 purple dusk). Each meets its lesson's mistake head-on: W8 lining up the
-   ends (2.5 + 1.25 = 1.50) and 2.5 read as 2.05; W9 the point in the wrong place (pick ropes 'auto' fit the boards, so 0.48 and 48 land
-   far apart) and counting one number's places; W10 0.3 x 0.2 = 0.6, and moving only one point when dividing. Checked: chk.js PROBS [],
-   no miss line over 10 words, game-mistakes clean (10 levels, 493 items). Next: screens + monkey of W8-W10, a fresh review (rev8),
-   then half.js lines adec5 -> W8, mdec6 -> W9, dec7 -> W10 (they now point to the Harbour Pilot Q1/Q2: move them, as dec5 was moved).
-   Then chapter 4 (fdp7 dec8), g3-math/dec3 (own level) and the Grade 6-8 integer and number-line rows.
-   Art for chapter 3 still to order (GAME-RIVER-2): oil barrels on the deck, the shul lamps lit for the W10 payoff.
-3. GAME-RIVER-1 art (sent 2026-12-20): when it arrives, check, add to art/ with catalog rows, swap the stand-ins (title, payoffs,
-   finale, pano, map); then a review for story and graphics -> the HoS look link (gate 6).
-4. Still waiting: recorded voices (no game has them); the teacher's view of P.slips (F-LOOP F7).
+1. Review 7 (chapter 2, `docs/v2-gallery/reviews/river-rev7.json`): 3,4,4,3,4,4,3,4,4,3,3; pairs ufr6-W5 3, mfr6-W6 2, dfr6-W7 3.
+   FIXED after it (commit "review 7 fixes"): the broken W6 board (16/3 shown as a decimal over 1); W5 in ufr6's words ("Change it too",
+   "Make both sixths first", "Wholes with wholes", "Count by each bottom" in steps), right lines end with the answer, the made-up
+   extra-whole channel is now "forgot the whole", 1/2 - 1/6 = 3/6 has its own line; W6 tops-only board (Eli's mistake), "Times less
+   than 1 makes it less" (mfr6's words), no w+1 board; W7 dfr6's own decoys (flipped the wrong one, did not divide, one whole only);
+   ropes show the model: W5 boards at the two fractions he adds, W6 boards at the second fraction's pieces, small W6 answers on a 0 to 1/2
+   rope, W7 1/b / w on 0-1 when it fits. NOT done: a new kind of rope for chapter 2 (ingredient 7, e.g. pieces dropping onto a 0-4 rope
+   for 4 / 1/3), the phone board placement under the question card (ingredient 4).
+2. Chapters 3 and 4 are BUILT (W8 adec5, W9 mdec6, W10 dec7; W11 fdp7, W12 dec8; 12 levels, 566 items, game-mistakes clean, chk PROBS []).
+   W12 writes repeating decimals with the bar (0.3 with a combining overline, as dec8 does). Cargo stand-ins: oil barrels (c3), sefarim
+   boxes (c4). Next: screens of chapter 2 again + chapters 3-4, then ONE fresh review of chapters 2-4 -> river-rev8.json; fix under 4;
+   then half.js: ufr6 mfr6 dfr6 -> W5 W6 W7, adec5 mdec6 dec7 -> W8 W9 W10, fdp7 dec8 -> W11 W12 (move them off the Harbour Pilot,
+   as dec5 was), and `node v2/tests/half.js`.
+3. Then g3-math/dec3 (own level) and the Grade 6-8 integer and number-line rows (needs negative channels: push() now refuses n <= 0).
+4. Art: GAME-RIVER-1 and GAME-RIVER-2 (both SENT 2026-12-20, docs/art-orders/) not arrived; swap them in when they land in the Art Inbox.
+5. Still waiting: recorded voices; the teacher's view of P.slips (F-LOOP F7).
 
 ## Chapter 1 plan (decided 2026-12-20)
 **Name: The River Run.** Folder `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html), built like Snowline

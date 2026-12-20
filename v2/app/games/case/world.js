@@ -293,6 +293,7 @@ export async function createTown(canvas) {
     /* the lantern that puffs out is the one by the walkers, where his eye is (CASE-GDIR-1 review), never a lit one */
     miss() { let L = null; if (guide) lanterns.forEach((q, k) => { if (k >= lit && (!L || Math.abs(q.z - guide.position.z) < Math.abs(L.z - guide.position.z))) L = q; }); L = L || lanterns[Math.min(N - 1, lit)]; const P = lanterns[Math.max(0, lit - 1)]; if (L) { puff(L.x, 3.2, L.z); if (L.want === 0) L.on = 0.9; L.flick = 0.8; }   /* it flares, sputters and goes out */ if (P && lit) P.flick = 1.4;
       blow(); shake = 1.3; slump = 0.9; sway = 0.5; },
+    crew(v) { if (guide) guide.visible = v; if (boy) boy.visible = v; },   /* REV3: on a wide screen the cast stands big beside the desk, so the small pair in the street hides */
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, note, visit, visitors: () => visitors.length, dark(k) { darkT = k || 0; }, pace(streak) { walk.pace = Math.min(2.2, 1 + (streak || 0) * 0.15); },
     zoom(on) { walk.zoom = on ? 1.8 : 1; if (!on) combo = 0; }, zooming() { return walk.zoom > 1; },
     trick() { combo++; tr.big = combo >= 4 && combo % 4 === 0; let k = 0; if (!tr.big) { do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; }

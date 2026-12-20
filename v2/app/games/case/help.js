@@ -67,9 +67,12 @@
   var MARK_FIX = /^(C1|K1|K2|T2|E1)$/;   /* levels whose fix documents are about a mark, not the word */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ask(it) { if (LASK[it.lv] && LASK[it.lv][it.kind]) return LASK[it.lv][it.kind];
-    if (it.kind === 'fix' && LMARK.indexOf(it.lv) >= 0) return 'Look at the mark after the glowing word. Stamp the right way to write it.';
+    if (it.kind === 'fix' && LMARK.indexOf(it.lv) >= 0) return 'Look at the mark after the glowing word. Stamp the right one.';
+    if (it.kind === 'multi' && it.lv === 'S1') return 'Two thoughts run together. Tap the two words where they meet.';   /* REV2 New: a second kind in S1, W1, W2 */
+    if (it.kind === 'multi' && it.lv === 'W1') return 'Tap every word that can go.';
+    if (it.kind === 'multi' && it.lv === 'W2') return 'Tap very and the word after it.';
     if (it.kind === 'multi' && it.lv === 'Q1') return ASK_LV.Q1m; if (it.kind === 'multi' && it.lv === 'T1') return ASK_LV.T1;
-    if (it.kind === 'fix' && MARK_FIX.test(it.lv)) return 'Look at the mark after the glowing word. Stamp the right way to write it.';   /* the word is right; its mark is missing or wrong (CASE-1-FIX) */
+    if (it.kind === 'fix' && MARK_FIX.test(it.lv)) return 'Look at the mark after the glowing word. Stamp the right one.';   /* the word is right; its mark is missing or wrong (CASE-1-FIX) */
     if (it.kind === 'pick' && it.lv === 'Q1') return (it.tiles || []).indexOf('Add talking marks') >= 0 ? 'What should you do with talking marks?' : 'Who is talking?';   /* three choices each (rule 4) */
     if (it.kind === 'pick' && it.lv === 'A2') return 'Who owns it?';
     if (it.kind === 'pick' && ASK_LV[it.lv]) return ASK_LV[it.lv]; if (it.kind === 'pick' && it.lv === 'M1') return 'Which mark ends it?'; return ASK[it.kind] || ''; }

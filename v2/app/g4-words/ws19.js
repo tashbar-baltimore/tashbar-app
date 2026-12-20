@@ -7,7 +7,7 @@ WSU({
 id: 'g4-ws19', skill: 'I can spell oi, oy, ou and ow.', builds: 'Unit 18: the oo sounds in moon and book', teams: 'oi|oy|ou|ow|es|nd',
 say: { destroy: 'd · e · s · t · r · oy', crowd: 'c · r · ow · d (learn this one: ow before d)', wound: 'w · ou · n · d (wound up, like a clock)', noises: 'n · oi · s · es' },
 groups: [
- { blank: 'oi|oy', bin: 'oi, oy', tap: 'oi or oy', tapSay: 'Tap the words with oi or oy.', reSay: 'Look. oy at the end, oi inside.', reTry: 'Where does the sound sit? Spell it like #.', words: ['noises', 'coin', 'point', 'destroy', 'enjoy'] },
+ { blank: 'oi|oy', bin: 'oi, oy', tap: 'oi or oy', tapSay: 'Tap the words with oi or oy.', reSay: 'Look. oy at the end, oi inside.', reTry: 'oy at the end. oi inside the word.', words: ['noises', 'coin', 'point', 'destroy', 'enjoy'] },
  { blank: 'ou', bin: 'ou', tap: 'ou', tapSay: 'Tap the words with ou.', reSay: 'Look. ou inside the word.', reTry: 'Spell it with ou, like #.', words: ['pound', 'sound', 'loud', 'cloud'] },
  { blank: 'ow', bin: 'ow', tap: 'ow', tapSay: 'Tap the words with ow.', reSay: 'Look. ow at the end, or before n or l.', reTry: 'Spell it with ow, like #.', words: ['frown', 'crowd', 'town', 'growl'] }
 ],
@@ -26,7 +26,7 @@ heart: [ ['young', 'My brother is young.'], ['country', 'We love our country.'],
    writes each word on the last banner; flags and coins for tzedakah gather on the street. */
 scene: { pic: '/pics/ws4-sc-parade.webp', alt: 'The Lag BaOmer parade on Glen Avenue: boys carry four blank banners, a crowd watches, a float behind',
  places: [ { x: 20, y: 22, w: 21, h: 22 }, { x: 41, y: 22, w: 21, h: 22 }, { x: 64, y: 22, w: 21, h: 22 } ],
- at: { x: 84, y: 24, w: 26 },
+ at: { x: 70, y: 24, w: 50 },
  grows: { pieces: ['/pics/ws4-cut-flag.webp', '/pics/ws-w-coin.webp', '/pics/ws-w-cloud.webp'], size: 6, n: 9, path: [[30, 93], [80, 93], 0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
@@ -39,8 +39,8 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'At the end of a word, /oi/ is <b>oy</b>: <b>enjoy</b>.', pay: 'It is oy at the end!' },
 teach: [
  { label: 'oi, oy', title: 'Watch me spell <em>destroy</em>.', parts: ['d', 'e', 's', 't', 'r', 'oy'], notes: ['/d/. Write <b>d</b>.', 'A quick e. Write <b>e</b>.', '/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/r/. Write <b>r</b>.', '/oi/ at the end. Write <b>oy</b>.'], end: 'At the end: oy. Destroy.' },
- { label: 'ou', title: 'Now <em>pound</em>.', parts: ['p', 'ou', 'n', 'd'], notes: ['/p/. Write <b>p</b>.', '/ou/ in the middle, before nd. Write <b>ou</b>.', '/n/. Write <b>n</b>.', '/d/. Write <b>d</b>.'], end: 'The ou is often in the middle: pound. (Crowd and flower use ow.)' },
- { label: 'ow', title: 'Now <em>frown</em>.', parts: ['f', 'r', 'ow', 'n'], notes: ['/f/. Write <b>f</b>.', '/r/. Write <b>r</b>.', '/ou/ before just n. Here it is <b>ow</b>. Like town and growl.', '/n/. Write <b>n</b>.'], end: 'Before just n or l, often ow: frown. (Noun and foul use ou.)' }
+ { label: 'ou', title: 'Now <em>pound</em>.', parts: ['p', 'ou', 'n', 'd'], notes: ['/p/. Write <b>p</b>.', '/ou/ in the middle, before nd. Write <b>ou</b>.', '/n/. Write <b>n</b>.', '/d/. Write <b>d</b>.'], end: 'The ou is often in the middle: pound.' },
+ { label: 'ow', title: 'Now <em>frown</em>.', parts: ['f', 'r', 'ow', 'n'], notes: ['/f/. Write <b>f</b>.', '/r/. Write <b>r</b>.', '/ou/ before just n. Here it is <b>ow</b>. Like town and growl.', '/n/. Write <b>n</b>.'], end: 'Before just n or l, often ow: frown.' }
 ],
 who: { kind: 'who', say: 'How do you spell "noises"? Who’s right?', show: '<p class="spsent">We heard strange ___ in the attic.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-c45-cast-dovid.webp', say: 'noises' }, { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'noyses' } ], right: 0, c: 'noizes',
