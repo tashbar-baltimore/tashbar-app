@@ -114,7 +114,8 @@ export async function createYard(canvas) {
   function quarterTo(n) { quarter.forEach((q, i) => { const was = q.on; q.on = i < n; if (q.on) { q.g.visible = true; if (!was) dust(q.x, 0.3, q.z, 40); } }); }
   const gateG = new THREE.Group(); gateG.position.set(0, 0, -9); scene.add(gateG);
   const stoneM = mat('dressed-stone', 1, 1), stoneTop = new THREE.MeshStandardMaterial({ map: tex('goldstone', 1), color: 0xffe9a8, roughness: 0.6, metalness: 0.15, emissive: 0x332200 });
-  const footing = box(9, 0.4, 2.6, mat('sandstone', 4, 1)); footing.position.y = 0.2; gateG.add(footing);
+  /* GAME-E5-4: the footing is a row of the same dressed stones the gate is built of (was one long sandstone slab) */
+  for (let i = 0; i < 6; i++) { const f = box(1.48, 0.4, 2.6, stoneM); f.position.set(-3.75 + i * 1.5, 0.2, 0); gateG.add(f); }
   const COURSES = 9, SW = 1.5, SH = 0.62;
   let slots = [];   /* 20 stones: 9 courses x 2 piers, then the 2 lintel halves; in the Gate Raising the piers stand and 9 arch stones go up (archMode) */
   for (let c = 0; c < COURSES; c++) for (const side of [-1, 1]) slots.push({ x: side * 2.6 + (c % 2 ? 0.05 : -0.05) * side, y: 0.4 + SH / 2 + c * SH, w: SW, h: SH, d: 1.6 });
@@ -257,14 +258,21 @@ export async function createYard(canvas) {
   const wheelPic = TL.load('/pics/game-wheel-wagon.webp'); wheelPic.colorSpace = THREE.SRGBColorSpace;
   const wheelFace = new THREE.MeshStandardMaterial({ map: wheelPic, emissiveMap: wheelPic, emissive: 0x806040, transparent: true, alphaTest: 0.4, roughness: 0.85, side: THREE.DoubleSide });
   const wheelM = mat('planks', 1, 1), ironM = new THREE.MeshStandardMaterial({ color: 0x3a3530, roughness: 0.6, metalness: 0.5 });
+  /* GAME-E5-4 (graphics): the wagon's sides are the painted wagon (game-e5-wagon-side, 1100x733), cut in three: the left end with its shaft,
+     the planks between (they stretch to any length), the right end; the same on the far side, the planks on the ends and the floor */
+  const WS = TL.load('/pics/game-e5-wagon-side.webp'); WS.colorSpace = THREE.SRGBColorSpace;
+  function wsMat(x0, x1, y0, y1) { const t = WS.clone(); t.repeat.set((x1 - x0) / 1100, (y1 - y0) / 733); t.offset.set(x0 / 1100, 1 - y1 / 733);
+    return new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.35, roughness: 0.85, side: THREE.DoubleSide }); }
+  const WSL = wsMat(50, 490, 236, 500), WSM = wsMat(490, 860, 236, 500), WSR = wsMat(860, 1047, 236, 500), WSP = wsMat(500, 850, 290, 380);
+  const WTOP = 1.25, WK = 0.9 / 264;   /* the picture's top edge stands at 1.25; 264 picture rows make 0.9 */
+  function wsPlane(m, wpx, x, z, ry) { const g = new THREE.Mesh(new THREE.PlaneGeometry(wpx, 264 * WK), m); g.position.set(x, WTOP - 132 * WK, z); if (ry) g.rotation.y = ry; g.castShadow = true; g.receiveShadow = true; return g; }
   function makeWagon(len) {
-    const w = new THREE.Group(), bedL = len || 4.6;
-    const bed = box(bedL, 0.18, 1.5, plank); bed.position.y = 0.75; w.add(bed);
-    [-1, 1].forEach(s => { const side = box(bedL, 0.32, 0.08, plank); side.position.set(0, 0.98, s * 0.73); w.add(side); });
-    [-1, 1].forEach(s => { const end = box(0.08, 0.32, 1.5, plank); end.position.set(s * bedL / 2, 0.98, 0); w.add(end); });
-    [[-bedL / 2 + 0.6, 1], [-bedL / 2 + 0.6, -1], [bedL / 2 - 0.6, 1], [bedL / 2 - 0.6, -1]].forEach(p => { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.12, 20, 1, true), ironM); const face = new THREE.Mesh(new THREE.CircleGeometry(0.5, 28), wheelFace); face.rotation.x = -Math.PI / 2; face.position.y = 0.062; wh.add(face); const back = face.clone(); back.position.y = -0.062; back.rotation.x = Math.PI / 2; wh.add(back); wh.rotation.x = Math.PI / 2; wh.position.set(p[0], 0.5, p[1] * 0.85); wh.castShadow = true; w.add(wh);
+    const w = new THREE.Group(), bedL = len || 4.6, L = -bedL / 2, lw = 440 * WK, rw = 187 * WK, lx = L - 262 * WK, rx = L + bedL + 15 * WK, mid = (rx - rw) - (lx + lw);
+    [0.75, -0.75].forEach(z => { w.add(wsPlane(WSL, lw, lx + lw / 2, z)); w.add(wsPlane(WSM, mid, lx + lw + mid / 2, z)); w.add(wsPlane(WSR, rw, rx - rw / 2, z)); });
+    const bed = new THREE.Mesh(new THREE.PlaneGeometry(bedL, 1.5), WSP); bed.rotation.x = -Math.PI / 2; bed.position.y = 0.8; bed.receiveShadow = true; w.add(bed);
+    [-1, 1].forEach(s => { const end = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.55), WSP); end.rotation.y = Math.PI / 2; end.position.set(s * bedL / 2, 1.0, 0); w.add(end); });
+    [[L + 0.5, 1], [L + 0.5, -1], [-L - 0.5, 1], [-L - 0.5, -1]].forEach(p => { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.12, 20, 1, true), ironM); const face = new THREE.Mesh(new THREE.CircleGeometry(0.5, 28), wheelFace); face.rotation.x = -Math.PI / 2; face.position.y = 0.062; wh.add(face); const back = face.clone(); back.position.y = -0.062; back.rotation.x = Math.PI / 2; wh.add(back); wh.rotation.x = Math.PI / 2; wh.position.set(p[0], 0.5, p[1] * 0.85); wh.castShadow = true; w.add(wh);
       const rim = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.04, 6, 20), ironM); rim.position.copy(wh.position); w.add(rim); w.userData.wheels = (w.userData.wheels || []).concat([wh, rim]); });
-    const shaft = box(1.6, 0.08, 0.08, plank); shaft.position.set(-bedL / 2 - 0.8, 0.8, 0); w.add(shaft);
     const cargo = new THREE.Group(); cargo.position.set(-bedL / 2 + 0.25, 0.84, 0); w.add(cargo); w.userData.cargo = cargo; w.userData.len = bedL;
     scene.add(w); return w;
   }
@@ -275,6 +283,7 @@ export async function createYard(canvas) {
     if (hot === 'wrong') { const tw = Math.min(284, x.measureText(text).width); x.strokeStyle = '#c0392b'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(160 - tw / 2 - 6, 80); x.lineTo(160 + tw / 2 + 6, 72); x.stroke(); }   /* YARD-CS3-FIX2: his wrong number, crossed out on the wagon's own sign (RULES 15) */   /* big loads (754,320; '1: 754,320') fit the board */
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); s.scale.set(1.5, 0.66, 1); s.renderOrder = 9; return s; }
 
+  let pay = null;   /* the finale's payoff (payoff()) */
   let wagons = [];   /* { g, n, load, x, tx, board } */
   function clearWagons() { wagons.forEach(w => scene.remove(w.g)); wagons = []; }
   const LANE = { 1: [0], 2: [-2.7, 2.7], 3: [-4.6, 0, 4.6], 4: [-5.7, -1.9, 1.9, 5.7] };
@@ -396,7 +405,11 @@ export async function createYard(canvas) {
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;   /* raw: wagons and camera keep real time on a slow machine */
     /* the new quarter's houses rise (or sink at a new run) */
     quarter.forEach(q => { const want = q.on ? 1 : 0; if (Math.abs(q.s - want) > 0.002) { q.s += (want - q.s) * Math.min(1, raw * 1.6); q.g.scale.y = Math.max(0.001, q.s); if (!q.on && q.s < 0.01) q.g.visible = false; } });
-    /* wagons roll to their places */
+    /* M3 review 3 (story): a finale's payoff in the world: the little cart or the mule crosses the yard before the gate; the cornerstone comes down onto the gate's corner */
+    if (pay) { pay.t += raw; const e = Math.min(1, pay.t / pay.dur), k = e * e * (3 - 2 * e);
+      if (pay.stone) { pay.o.position.y = pay.y0 + (pay.y1 - pay.y0) * k; pay.o.rotation.y = (1 - k) * 1.2; if (e >= 1 && !pay.hit) { pay.hit = true; dust(-2.25, 0.5, -9, 24); kick = 0.5; } }
+      else { pay.o.position.x = pay.x0 + (pay.x1 - pay.x0) * k; pay.o.position.y = Math.abs(Math.sin(pay.t * 9)) * 0.06; }
+      if (e >= 1 && (!pay.stone || pay.t > pay.dur + 8)) { scene.remove(pay.o); pay = null; } }
     wagons.forEach(w => { const dx = w.tx - w.x; w.x += dx * Math.min(1, raw * 2.4); w.g.position.x = w.x; if (w.tz != null) { w.z += (w.tz - w.z) * Math.min(1, raw * 2.4); w.g.position.z = w.z; } (w.g.userData.wheels || []).forEach(wh => { wh.rotation.y += 0; wh.rotation.z = -w.x / 0.5; }); });
     /* RULES 15: a wrong load shows itself. Ghosts pulse; extra pieces slide off the wagon and tumble to the ground; the wagon rocks. */
     wagons.forEach(w => { const L = w.load; if (!L || !L.userData.fx || !L.userData.fx.length) { if (w.tip) { w.tip = Math.max(0, w.tip - raw); w.g.rotation.x = Math.sin(t * 14) * 0.06 * w.tip; } return; }
@@ -491,6 +504,10 @@ export async function createYard(canvas) {
     /* the Gate Raising: piers up, the arch stones next (on), or the everyday gate with its lintel (off); never while stones are laid */
     archMode(on) { archPic.visible = false; gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
     keyIn() { return slots === LINTEL ? false : laid.length >= slots.length; },
+    payoff(kind) { if (pay) scene.remove(pay.o); pay = null;
+      if (kind === 'stone') { const o = box(1.6, 0.9, 1.9, stoneTop); o.position.set(-2.25, 9, -9); scene.add(o); pay = { o, stone: true, t: 0, dur: 3.4, y0: 9, y1: 0.85 }; return; }   /* the cornerstone comes down onto the gate's corner */
+      const cart = kind === 'cart', o = paint(cart ? 'game-e5-little-cart' : 'game-e5-mule', cart ? 2.4 : 2.6, cart ? 1 : 997 / 921); o.position.set(cart ? 7 : -7, 0, -6); scene.add(o);
+      pay = { o, t: 0, dur: 5, x0: cart ? 7 : -7, x1: cart ? -7 : 7 }; },   /* the cart's shaft leads it left; the mule faces right */
     walkIn() { archPic.visible = true; laid.forEach(l => { l.m.visible = false; }); family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
     zoom(on) { zoomK = on ? 1.9 : 1; if (!on) combo = 0; }, trick() { startTrick(); }, onTrick(f) { onTrick = f; }, zooming() { return zoomK > 1; },
     lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
