@@ -5,7 +5,7 @@
    in nk the n is heard before the k (sink, not sik: the oops and the Who's right?). Heart words: they, there.
    Builds on: Unit 8, ch tch wh ph. Engine: l1-unit.js (pattern mode). Every word he reads: check-read.js. */
 L1U({
-id: 'g1-ws8b', skill: 'I can hear, read and spell words that end in ng and nk.', builds: 'ch, tch, wh and ph (chin, match)',
+id: 'g1-ws8b', scene: 'snack', skill: 'I can hear, read and spell words that end in ng and nk.', builds: 'ch, tch, wh and ph (chin, match)',
 game: { game: 'snowline', skill: 'WS.G1.U08B' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['ring', 'king', 'sing', 'long', 'hang', 'song', 'sink', 'pink', 'bunk', 'junk', 'thank', 'honk'],

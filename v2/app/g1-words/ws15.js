@@ -3,7 +3,7 @@
    car star jar farm park cart for corn fork horn born sport. Our own sentences (6 words or fewer). er, ir, ur come in Level 2.
    Builds on: Unit 14 and the short a and o of Units 1 and 3. Engine: l1-unit.js (pattern mode; ar and or are one tile). */
 L1U({
-id: 'g1-ws15', skill: 'I can read and spell words with ar and or.', builds: 'Long i (my, night)',
+id: 'g1-ws15', scene: 'barn', skill: 'I can read and spell words with ar and or.', builds: 'Long i (my, night)',
 game: { game: 'snowline', skill: 'WS.G1.U15' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['car', 'star', 'jar', 'farm', 'park', 'cart', 'for', 'corn', 'fork', 'horn', 'born', 'sport'],
