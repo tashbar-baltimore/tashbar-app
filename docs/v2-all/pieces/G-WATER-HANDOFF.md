@@ -19,15 +19,32 @@ Session: session_01XZmJ1bEH2v8bRuYzH2NKJY. Working branch `claude/brave-carson-l
   - checks: `v2/tests/river-monkey.js` (random tapping) 60 s per size: 0 page errors, no freeze. Looked at 1366 and 390: run, miss,
     reveal, title, opening, map.
 
+## Review 1 (docs/v2-gallery/reviews/river-rev1.json): NOT DONE, scores 3,2,3,3,3,4,3,3,3,3,2; pairs 3,3,4,4
+Fixed after it (2026-12-20):
+- Bank rebuilt (243 ropes): every wrong channel comes from the number he sees, with its own why line (W1 compare: "3/4 is 9/12.
+  5/6 is 10/12."; W3 compare: "Line them up: 0.200 is less than 0.250."); on a spot rope the wrong channels are on marks exactly when
+  the right one is (none can be ruled out by place); no channel at 0; "1 tenth" grammar; W2 has 2-whole numbers (2 3/4 vs 11/4 vs
+  5/4) and "which mixed number" boards; W3 has word boards ("Steer to 7 tenths": 0.7 / 0.07 / 0.007); W4 ropes in half-size parts so
+  "added the bottoms" sits on a mark. Checked by script: 0 wrong keys, 0 untrue why lines, all 10 words or fewer, game-mistakes clean.
+- Second job is academic: crates float down with a number; catch only the one equal to your last answer (6/8 for 3/4, 0.70 for 0.7,
+  9/4 for 2 1/4), steer around the look-alike (the rope's own wrong channels). Driftwood is gone. Calm water turns crates off.
+- Boss: W4's last 6 ropes are the gorge (the boat never fully stops, the rope swings, white water, boss music); other levels 4 rapids.
+- World: people of the river on the bank at each rope (Reb Shimon at the first), cheering a right channel; spray from the lanterns and
+  a camera kick on a right channel; a stretch per level (W1 morning pines, W2 golden bend, W3 misty narrows, W4 evening approach);
+  the harbour shul in the bar grows nearer with every rope and level; the map has a river path with the shul at the end and the
+  crates kept; reveal boards staggered and pulled in at the rope ends (phone); boards drop away after a right rope.
+- Daily session: 5 runs a day, then "That is today's river" and only the map (FOCUS 2.4). Which look-alike caught him: P.slips
+  (localStorage `riverrun1`), for F-LOOP F7 to send to the teacher's view.
+
 ## Next step (exact)
-1. Fresh review of chapter 1 (all 11 GREAT-GAMES ingredients + pairs efr5/W1 mix5/W2 dec5/W3 afr5/W4) -> `docs/v2-gallery/reviews/river-rev1.json`.
-2. Fix every point under 4 (expected weak: 8 "progress he can see" = the map is a list, not a river map; 4 graphics = peaks low-poly,
-   channels are lantern floats, no painted river pictures yet).
-3. When every point is 4+: add `half.js` lines for g4-math/efr5 (W1), mix5 (W2), dec5 (W3, also g3-math/dec3), afr5 (W4), and the
-   `half.js` GAMES entry for 'river'; then chapter 2 (ufr6 mfr6 dfr6), chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8).
-4. Picture kit GAME-RIVER-1 (8 pictures: title, 3 opening scenes, c1 payoff, horizon strip, river map, buoy texture) SENT by email
-   2026-12-20 (`docs/art-orders/GAME-RIVER-1.md`). When they arrive in the Art Inbox: check each against the order, add to art/ with
-   catalog rows, swap the stand-ins in game.js (PIC) and world.js (pano, buoy texture), map screen on game-river-map.
+1. Fresh review 2 (a NEW reviewer, not review 1's) -> `docs/v2-gallery/reviews/river-rev2.json`; fix every point under 4.
+2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9), Sefer Torah on deck (needs a model or
+   picture: ask in the next kit), painted river map/title/payoffs wait on order GAME-RIVER-1.
+3. When every point is 4+: `half.js` lines for g4-math/efr5 (W1), mix5 (W2), dec5 (W3), afr5 (W4) and the GAMES entry 'river';
+   then chapter 2 (ufr6 mfr6 dfr6), chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8, then g3 frac and g6-8 integers).
+4. Picture kit GAME-RIVER-1 (8 pictures) SENT by email 2026-12-20 (`docs/art-orders/GAME-RIVER-1.md`). When they arrive in the Art
+   Inbox: check each against the order, add to art/ with catalog rows, swap the stand-ins in game.js (PIC), world.js (pano, buoy
+   texture), map screen on game-river-map.
 
 ## Chapter 1 plan (decided 2026-12-20)
 **Name: The River Run.** Folder `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html), built like Snowline
