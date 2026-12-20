@@ -7,7 +7,7 @@
 **When they arrive** (Tashbar Art Inbox, issue #1489): check each against its line, add the WebP to `art/pics/` as `<name>.webp` (scenes 1100 px wide, cut-outs 800 px, at most 200 KB) with a catalog row, then put it in its unit file.
 
 ## WS6-1: grown-ups and growing pieces (8 pictures)
-**Status: SENT 2026-12-20 ~16:45 UTC (thread 1a294dd393fec7c1)** by email to the image account (from the 2.0c school mailbox, session 01T5wrck), cast picture attached. Not arrived yet.
+**Status: SENT 2026-12-20 ~16:45 UTC (thread 1a294dd393fec7c1)** by email to the image account (from the 2.0c school mailbox, session 01T5wrck), cast picture attached. ARRIVED 19:22 UTC; every picture checked against its line (blank boards, same five boys, men only) and in `art/pics/` with catalog rows.
 
 | # | File name | Screen | Size | Exact prompt |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@
 | 8 | ws6-cut-poster.png | Grows on P9: an election poster | 800 x 800 PNG, transparent | Storybook illustration in the same look and with the same five boys as the attached Beacon newsroom cast picture: soft colored-pencil and gouache texture, clean ink outlines, calm muted colors, warm light. The boys are about 12 to 14 and dress exactly as in the reference: a kippah, a collared shirt, tzitzis showing; the boy with thin glasses and a brown clipboard is Gavriel. One object only, centered, on a fully transparent background, no shadow on the ground, soft ink outline. A rectangular paper poster with a blue border and a star in one corner, blank in the middle, with two strips of tape at the top. No words, letters or numbers anywhere: every sign, board, card, label, page and screen is blank. Boys and men only. No logos, no other religions' symbols. |
 
 ## WS6-2: the 14 Beacon places (14 pictures)
-**Status: SENT 2026-12-20 ~16:45 UTC (thread 1a294dd86f057bcb)** by email to the image account (from the 2.0c school mailbox, session 01T5wrck), cast picture attached. Not arrived yet.
+**Status: SENT 2026-12-20 ~16:45 UTC (thread 1a294dd86f057bcb)** by email to the image account (from the 2.0c school mailbox, session 01T5wrck), cast picture attached. ARRIVED 19:22 UTC; every picture checked against its line (blank boards, same five boys, men only) and in `art/pics/` with catalog rows.
 
 | # | File name | Screen | Size | Exact prompt |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@
 
 ## WS6-3: the five Beacon cast cards (5 pictures)
 **Why:** the Levels 6-7 "Who's right?" and "oops" screens still show the Level 2 boys (`core-f-cast-avi`, `-chaim`, `-dovid` ...). They switch to the Beacon boys, one card each, in the same full-body card format (800 x 1000). **Who is who in `w48-beacon-cast`** (left to right; written here so every picture keeps it): Eli Mizrahi (tan jacket, curly black hair, green kippah, talking with his hand); Akiva Feldman (straight black hair, navy kippah, blue shirt, camera on a strap); Gavriel Shirazi (center, wavy brown hair, thin glasses, white shirt, brown clipboard, as in `guide-m68-gavriel-*`); Yoni Kaplan (curly red hair, freckles, maroon sweater, notebook and pen); Benny Okafor-Levine (dark skin, gray kippah, blue cardigan, a book).
-**Status: SENT 2026-12-20 ~16:55 UTC (thread 1a294de6be1ff9a4)** by email to the image account (session 01T5wrck), cast picture attached. Not arrived yet.
+**Status: SENT 2026-12-20 ~16:55 UTC (thread 1a294de6be1ff9a4)** by email to the image account (session 01T5wrck), cast picture attached. ARRIVED 19:22 UTC; every picture checked against its line (blank boards, same five boys, men only) and in `art/pics/` with catalog rows.
 
 | # | File name | Screen | Size | Exact prompt |
 |---|---|---|---|---|
