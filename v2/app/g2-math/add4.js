@@ -65,7 +65,7 @@
     var grid = function (rows) { return '<div class="addgrid g4">' + rows.map(function (r) { return r.map(function (c) { return '<span>' + c + '</span>'; }).join(''); }).join('') + '</div>'; };
     worked(sc, 'Now on paper: <em>365 + 258</em>.', [[grid([['', '3', '6', '5'], ['+', '2', '5', '8'], ['', '', '', '']]), '365 + 258'], [grid([['', '3', '¹6', '5'], ['+', '2', '5', '8'], ['', '', '', '3']]), '5 + 8 = 13'],
       [grid([['', '¹3', '¹6', '5'], ['+', '2', '5', '8'], ['', '', '2', '3']]), '1 + 6 + 5 = 12'], [grid([['', '¹3', '¹6', '5'], ['+', '2', '5', '8'], ['', '6', '2', '3']]), '1 + 3 + 2 = 6'], [grid([['', '¹3', '¹6', '5'], ['+', '2', '5', '8'], ['', '6', '2', '3']]), '623']],
-      ['Ones: 5 + 8 = 13. Write 3, trade the ten.', 'Tens: 1 + 6 + 5 = 12. Write 2, trade the hundred.', 'Hundreds: 1 + 3 + 2 = 6.', 'The little 1s are the trades: <b>623</b>.'], '365 + 258 = 623');
+      ['Ones: 5 + 8 = 13 ones. Write the 3. The other 10 ones are a new ten: a little 1 over the tens.', 'Tens: 1 + 6 + 5 = 12 tens. Write the 2. The other 10 tens are a new hundred: a little 1 over the hundreds.', 'Hundreds: 1 + 3 + 2 = 6.', 'The little 1s are the trades: <b>623</b>.'], '365 + 258 = 623');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 541, start: [3, 6, 7], bins: [1, 1, 1], counts: true, hint: true, say: 'This is 367. Add <em>174</em>. The glow helps.', why: why(367, 174), pay: 'Two trades: 541.' }, 'learn', PV.go);
