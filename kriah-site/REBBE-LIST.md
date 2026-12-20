@@ -14,7 +14,7 @@ When files come in: put them (mono, trimmed) in `art/sounds/` with catalog rows,
 | land-b8d23e90 | land 2 | Yud to Samech: the middle of the Alef-Beis. | The land's line in the courtyard. |
 | land-c748ea95 | land 3 | Ayin to Suf: the end of the Alef-Beis! | The land's line in the courtyard. |
 | land-65d68060 | land 4 | Every floor of the tower is a new nekudah. | The land's line in the courtyard. |
-| land-807636f5 | land 5 | Segol and Tzeirei: eh and ay. | The land's line in the courtyard. |
+| land-c6e09548 | land 5 | Chirik, Tzeirei and Segol: ee, ay and eh. | The land's line in the courtyard. |
 | land-ee94480c | land 6 | Cholam and the two Oo sounds. | The land's line in the courtyard. |
 | land-ecf1b138 | land 7 | Sheva: the beats join into long words. | The land's line in the courtyard. |
 | land-3536d5bd | land 9 | Now you read real tefillah, smooth and proud. | The land's line in the courtyard. |
@@ -119,16 +119,16 @@ When files come in: put them (mono, trimmed) in `art/sounds/` with catalog rows,
 | title-93e33570 | 27 set:b1:5 | Kometz and Pasach: no dot | The lesson's name. |
 | hook-0c843c27 | 27 set:b1:5 | Kometz and Pasach: no dot! | Said when the lesson opens. |
 | meet-ad6ca80a | 28 n:quiet | Quiet at the end. Say it 3 times! | Memory picture: say it slowly, then "Say it 3 times!" |
-| title-f774fed1 | 30 n:chirik | Meet Chirik | The lesson's name. |
-| hook-74e10f3a | 30 n:chirik | Chirik: one little dot. ee! | Said when the lesson opens. |
-| meet-f6221c05 | 30 n:chirik | Chirik. One pea. ee! Say it 3 times! | Memory picture: say it slowly, then "Say it 3 times!" |
-| title-70bc039d | 31 set:b2:2 | Chirik: Yud to Tuf | The lesson's name. |
-| hook-6fdae014 | 31 set:b2:2 | Chirik: Yud to Tuf! | Said when the lesson opens. |
-| title-965b5cd1 | 32 n:yud | The helper Yud | The lesson's name. |
-| hook-5e0027c6 | 32 n:yud | A Yud that just helps! | Said when the lesson opens. |
-| meet-6f4b2866 | 32 n:yud | Yud just helps. Say it 3 times! | Memory picture: say it slowly, then "Say it 3 times!" |
-| mean-d4e620fd | 32 n:yud | the bimah! | Said when his word's picture shows. |
-| title-c38817f0 | 33 set:b2:words | Words with Chirik | The lesson's name. |
+| title-f774fed1 | 31 n:chirik | Meet Chirik | The lesson's name. |
+| hook-74e10f3a | 31 n:chirik | Chirik: one little dot. ee! | Said when the lesson opens. |
+| meet-f6221c05 | 31 n:chirik | Chirik. One pea. ee! Say it 3 times! | Memory picture: say it slowly, then "Say it 3 times!" |
+| title-70bc039d | 32 set:b2:2 | Chirik: Yud to Tuf | The lesson's name. |
+| hook-6fdae014 | 32 set:b2:2 | Chirik: Yud to Tuf! | Said when the lesson opens. |
+| title-965b5cd1 | 33 n:yud | The helper Yud | The lesson's name. |
+| hook-5e0027c6 | 33 n:yud | A Yud that just helps! | Said when the lesson opens. |
+| meet-6f4b2866 | 33 n:yud | Yud just helps. Say it 3 times! | Memory picture: say it slowly, then "Say it 3 times!" |
+| mean-d4e620fd | 33 n:yud | the bimah! | Said when his word's picture shows. |
+| title-c38817f0 | 34 set:b2:words | Words with Chirik | The lesson's name. |
 | title-c5738b91 | 35 n:tzeirei+segol | Meet Tzeirei and Segol | The lesson's name. |
 | hook-1a6318a6 | 35 n:tzeirei+segol | Tzeirei says ay. Segol says eh! | Said when the lesson opens. |
 | meet-d5d7d2a5 | 35 n:tzeirei+segol | Tzeirei. Two eggs. ay! Say it 3 times! | Memory picture: say it slowly, then "Say it 3 times!" |
@@ -139,7 +139,7 @@ When files come in: put them (mono, trimmed) in `art/sounds/` with catalog rows,
 | twin-ce7d546d | 36 set:b3:2 | Look-alikes! Segol: three eggs, eh. Tzeirei: two eggs, ay. | Look-alikes, on the side-by-side card. |
 | title-a3c7985a | 37 set:b3:words | Words with Tzeirei and Segol | The lesson's name. |
 | hook-cf41ada6 | 37 set:b3:words | Real words! The helper Yud after Tzeirei too! | Said when the lesson opens. |
-| hook-d95312a2 | 38 check:tower2 | Show me eh and ay! | Said when the lesson opens. |
+| hook-feeaa0c7 | 38 check:tower2 | Show me ee, ay and eh! | Said when the lesson opens. |
 | title-a05c8406 | 39 n:cholam | Meet Cholam | The lesson's name. |
 | hook-838292a3 | 39 n:cholam | Cholam: a dot up high. o! | Said when the lesson opens. |
 | meet-e7281534 | 39 n:cholam | Cholam. Ball up high. oh! Say it 3 times! | Memory picture: say it slowly, then "Say it 3 times!" |
@@ -316,17 +316,17 @@ When files come in: put them (mono, trimmed) in `art/sounds/` with catalog rows,
 | listen-1aa7be01 | 29 set:b1:words | Listen: yaw … faw … yaw-faw! | I do: read it slowly, beat by beat, then whole. |
 | listen-02d8fc3a | 29 set:b1:words | Listen: kaw … naw … kaw-naw! | I do: read it slowly, beat by beat, then whole. |
 | listen-0bf64f55 | 29 set:b1:words | Listen: shaw … saw … shaw-saw! | I do: read it slowly, beat by beat, then whole. |
-| listen-a1f2e062 | 30 n:chirik | Quiet letter! Just: ee! | I do: read it slowly, beat by beat, then whole. |
-| listen-b6dd3628 | 30 n:chirik | Listen: ee … gaw … ee-gaw! | I do: read it slowly, beat by beat, then whole. |
-| listen-234d0dc5 | 31 set:b2:2 | Listen: y … ee … yee! | I do: read it slowly, beat by beat, then whole. |
-| listen-ebb942c1 | 31 set:b2:2 | Listen: baw … naw … baw-naw! | I do: read it slowly, beat by beat, then whole. |
-| listen-35e46377 | 31 set:b2:2 | Listen: aw … vee … aw-vee! | I do: read it slowly, beat by beat, then whole. |
-| listen-5fa28599 | 32 n:yud | Listen: kee! | I do: read it slowly, beat by beat, then whole. |
-| listen-0f69ef8b | 32 n:yud | Listen: bee! | I do: read it slowly, beat by beat, then whole. |
-| listen-36f4c3ca | 32 n:yud | Listen: bee … maw … bee-maw! | I do: read it slowly, beat by beat, then whole. |
-| listen-de47b214 | 33 set:b2:words | Listen: mee … law … mee-law! | I do: read it slowly, beat by beat, then whole. |
-| listen-0ff5fbe9 | 33 set:b2:words | Listen: see … vaw … see-vaw! | I do: read it slowly, beat by beat, then whole. |
-| listen-6bd0f019 | 33 set:b2:words | Listen: mee! | I do: read it slowly, beat by beat, then whole. |
+| listen-a1f2e062 | 31 n:chirik | Quiet letter! Just: ee! | I do: read it slowly, beat by beat, then whole. |
+| listen-b6dd3628 | 31 n:chirik | Listen: ee … gaw … ee-gaw! | I do: read it slowly, beat by beat, then whole. |
+| listen-234d0dc5 | 32 set:b2:2 | Listen: y … ee … yee! | I do: read it slowly, beat by beat, then whole. |
+| listen-ebb942c1 | 32 set:b2:2 | Listen: baw … naw … baw-naw! | I do: read it slowly, beat by beat, then whole. |
+| listen-35e46377 | 32 set:b2:2 | Listen: aw … vee … aw-vee! | I do: read it slowly, beat by beat, then whole. |
+| listen-5fa28599 | 33 n:yud | Listen: kee! | I do: read it slowly, beat by beat, then whole. |
+| listen-0f69ef8b | 33 n:yud | Listen: bee! | I do: read it slowly, beat by beat, then whole. |
+| listen-36f4c3ca | 33 n:yud | Listen: bee … maw … bee-maw! | I do: read it slowly, beat by beat, then whole. |
+| listen-de47b214 | 34 set:b2:words | Listen: mee … law … mee-law! | I do: read it slowly, beat by beat, then whole. |
+| listen-0ff5fbe9 | 34 set:b2:words | Listen: see … vaw … see-vaw! | I do: read it slowly, beat by beat, then whole. |
+| listen-6bd0f019 | 34 set:b2:words | Listen: mee! | I do: read it slowly, beat by beat, then whole. |
 | listen-808114e5 | 35 n:tzeirei+segol | Quiet letter! Just: ay! | I do: read it slowly, beat by beat, then whole. |
 | listen-bea0f6b6 | 35 n:tzeirei+segol | Quiet letter! Just: eh! | I do: read it slowly, beat by beat, then whole. |
 | listen-ca30a606 | 35 n:tzeirei+segol | Listen: zeh! | I do: read it slowly, beat by beat, then whole. |
@@ -750,63 +750,63 @@ When files come in: put them (mono, trimmed) in `art/sounds/` with catalog rows,
 | lamp-49cf1953 | 27 set:b1:5 | Suf with Pasach: yours for good! | A tap on a lamp in the room. |
 | lamp-ec7b3ec3 | 27 set:b1:5 | Suf with Pasach: read it to light it! | A tap on a lamp in the room. |
 | lamp-8032df8a | 27 set:b1:5 | Suf with Pasach: coming soon! | A tap on a lamp in the room. |
-| lamp-77a82f5c | 30 n:chirik | Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-c403f72c | 30 n:chirik | Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-8df5fcd3 | 30 n:chirik | Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-46592bb2 | 31 set:b2:2 | Veis with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-73169eb4 | 31 set:b2:2 | Veis with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-a95d0177 | 31 set:b2:2 | Veis with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-7b567788 | 31 set:b2:2 | Yud with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-89dc6a33 | 31 set:b2:2 | Yud with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-60549b37 | 31 set:b2:2 | Yud with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-022c5e26 | 31 set:b2:2 | Kaf with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-2f0840a1 | 31 set:b2:2 | Kaf with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-8f44e809 | 31 set:b2:2 | Kaf with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-adbff08b | 31 set:b2:2 | Chaf with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-051b2c5d | 31 set:b2:2 | Chaf with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-b7a3fa84 | 31 set:b2:2 | Chaf with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-6fc4f4ea | 31 set:b2:2 | Lamed with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-0a6c7dbd | 31 set:b2:2 | Lamed with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-8d3ca769 | 31 set:b2:2 | Lamed with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-00735dd5 | 31 set:b2:2 | Mem with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-81772c22 | 31 set:b2:2 | Mem with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-9fe16b46 | 31 set:b2:2 | Mem with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-186f5041 | 31 set:b2:2 | Nun with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-001a84c2 | 31 set:b2:2 | Nun with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-296ee944 | 31 set:b2:2 | Nun with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-efd8ac99 | 31 set:b2:2 | Samech with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-cf27d6a1 | 31 set:b2:2 | Samech with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-d023c853 | 31 set:b2:2 | Samech with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-7e3a9d4f | 31 set:b2:2 | Ayin with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-879e9251 | 31 set:b2:2 | Ayin with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-ff78b83b | 31 set:b2:2 | Ayin with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-ba984bf2 | 31 set:b2:2 | Fei with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-ef2419cd | 31 set:b2:2 | Fei with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-1ca90548 | 31 set:b2:2 | Fei with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-ffcf93e9 | 31 set:b2:2 | Tzadik with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-95b91d4d | 31 set:b2:2 | Tzadik with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-064aec8d | 31 set:b2:2 | Tzadik with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-298c466f | 31 set:b2:2 | Kuf with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-c1eebe47 | 31 set:b2:2 | Kuf with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-72ef1352 | 31 set:b2:2 | Kuf with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-92534e9d | 31 set:b2:2 | Reish with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-d947011f | 31 set:b2:2 | Reish with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-756e708a | 31 set:b2:2 | Reish with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-f8b5f499 | 31 set:b2:2 | Shin with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-fe8bb1df | 31 set:b2:2 | Shin with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-0b8111a2 | 31 set:b2:2 | Shin with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-949bf609 | 31 set:b2:2 | Sin with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-9fcdd28e | 31 set:b2:2 | Sin with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-26d2eae0 | 31 set:b2:2 | Sin with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-838c7508 | 31 set:b2:2 | Tuf with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-9a6abfad | 31 set:b2:2 | Tuf with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-8682c35c | 31 set:b2:2 | Tuf with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-2d2f0eb8 | 31 set:b2:2 | Suf with Chirik: yours for good! | A tap on a lamp in the room. |
-| lamp-b81d0a58 | 31 set:b2:2 | Suf with Chirik: read it to light it! | A tap on a lamp in the room. |
-| lamp-c5340408 | 31 set:b2:2 | Suf with Chirik: coming soon! | A tap on a lamp in the room. |
-| lamp-e57337a2 | 32 n:yud | The helper Yud: yours for good! | A tap on a lamp in the room. |
-| lamp-8650ce2d | 32 n:yud | The helper Yud: read it to light it! | A tap on a lamp in the room. |
-| lamp-0ac76b9e | 32 n:yud | The helper Yud: coming soon! | A tap on a lamp in the room. |
+| lamp-77a82f5c | 31 n:chirik | Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-c403f72c | 31 n:chirik | Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-8df5fcd3 | 31 n:chirik | Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-46592bb2 | 32 set:b2:2 | Veis with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-73169eb4 | 32 set:b2:2 | Veis with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-a95d0177 | 32 set:b2:2 | Veis with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-7b567788 | 32 set:b2:2 | Yud with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-89dc6a33 | 32 set:b2:2 | Yud with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-60549b37 | 32 set:b2:2 | Yud with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-022c5e26 | 32 set:b2:2 | Kaf with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-2f0840a1 | 32 set:b2:2 | Kaf with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-8f44e809 | 32 set:b2:2 | Kaf with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-adbff08b | 32 set:b2:2 | Chaf with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-051b2c5d | 32 set:b2:2 | Chaf with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-b7a3fa84 | 32 set:b2:2 | Chaf with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-6fc4f4ea | 32 set:b2:2 | Lamed with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-0a6c7dbd | 32 set:b2:2 | Lamed with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-8d3ca769 | 32 set:b2:2 | Lamed with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-00735dd5 | 32 set:b2:2 | Mem with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-81772c22 | 32 set:b2:2 | Mem with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-9fe16b46 | 32 set:b2:2 | Mem with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-186f5041 | 32 set:b2:2 | Nun with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-001a84c2 | 32 set:b2:2 | Nun with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-296ee944 | 32 set:b2:2 | Nun with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-efd8ac99 | 32 set:b2:2 | Samech with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-cf27d6a1 | 32 set:b2:2 | Samech with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-d023c853 | 32 set:b2:2 | Samech with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-7e3a9d4f | 32 set:b2:2 | Ayin with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-879e9251 | 32 set:b2:2 | Ayin with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-ff78b83b | 32 set:b2:2 | Ayin with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-ba984bf2 | 32 set:b2:2 | Fei with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-ef2419cd | 32 set:b2:2 | Fei with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-1ca90548 | 32 set:b2:2 | Fei with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-ffcf93e9 | 32 set:b2:2 | Tzadik with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-95b91d4d | 32 set:b2:2 | Tzadik with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-064aec8d | 32 set:b2:2 | Tzadik with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-298c466f | 32 set:b2:2 | Kuf with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-c1eebe47 | 32 set:b2:2 | Kuf with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-72ef1352 | 32 set:b2:2 | Kuf with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-92534e9d | 32 set:b2:2 | Reish with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-d947011f | 32 set:b2:2 | Reish with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-756e708a | 32 set:b2:2 | Reish with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-f8b5f499 | 32 set:b2:2 | Shin with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-fe8bb1df | 32 set:b2:2 | Shin with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-0b8111a2 | 32 set:b2:2 | Shin with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-949bf609 | 32 set:b2:2 | Sin with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-9fcdd28e | 32 set:b2:2 | Sin with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-26d2eae0 | 32 set:b2:2 | Sin with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-838c7508 | 32 set:b2:2 | Tuf with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-9a6abfad | 32 set:b2:2 | Tuf with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-8682c35c | 32 set:b2:2 | Tuf with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-2d2f0eb8 | 32 set:b2:2 | Suf with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-b81d0a58 | 32 set:b2:2 | Suf with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-c5340408 | 32 set:b2:2 | Suf with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-e57337a2 | 33 n:yud | The helper Yud: yours for good! | A tap on a lamp in the room. |
+| lamp-8650ce2d | 33 n:yud | The helper Yud: read it to light it! | A tap on a lamp in the room. |
+| lamp-0ac76b9e | 33 n:yud | The helper Yud: coming soon! | A tap on a lamp in the room. |
 | lamp-39664bb8 | 35 n:tzeirei+segol | Tzeirei: yours for good! | A tap on a lamp in the room. |
 | lamp-2a650527 | 35 n:tzeirei+segol | Tzeirei: read it to light it! | A tap on a lamp in the room. |
 | lamp-18774590 | 35 n:tzeirei+segol | Tzeirei: coming soon! | A tap on a lamp in the room. |
