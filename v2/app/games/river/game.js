@@ -227,7 +227,7 @@ function passedRope(ok) {
     const j = fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : (it.i + 1) % L.items.length;
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 6, it: B.item(it.lv, j), more: true });
   }
-  const qc = $('#card'); if (qc && innerWidth < 700) qc.style.visibility = 'hidden';   /* review 3: on a wide screen the question stays up while he reads why */
+  /* review 3-4: the question stays up while he reads why */
   const run = R, on = () => { if (R === run) { W.free(); const c = $('#card'); if (c) c.style.visibility = ''; setTimeout(() => { if (R === run) whenClear(next); }, 1300); } };
   const line = it.v.why;
   K.miss({ line, go: R.sendBack ? 'Show me how' : 'Row on', onGo: R.sendBack ? () => howTo(it, on, it.v) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on, it.v); } });
@@ -263,7 +263,7 @@ function finish() {
   const dayDone = P.day.runs >= DAY_RUNS;
   save();
   const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass);
-  const html = '<h2>' + (pass ? 'You passed!' : 'Good run!') + '</h2>' + S.finish(st) +
+  const html = '<h2>' + (pass ? 'You passed!' : 'Good run!') + '</h2>' + S.finish(st).replace('</b> on the River', '</b> ropes right') +
     '<p class="rv-res">' + ok + ' of ' + n + ' ropes right on the first try' + (r.best >= 4 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
     '<p class="rv-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boat goes on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
     (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You got through the fast water.' : 'The fast water was too hard this time. Try again next run!') + '</p>' : '') +
@@ -303,8 +303,8 @@ $('#world').addEventListener('pointerdown', e => {
 (async function () {
   W = await createWorld($('#world'));
   W.onPass(ok => passedRope(ok)); W.onBump(bumped);
-  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.taught) hint('Tap the channel to steer through it.');
-    const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint('Tap the channel to steer through it.'); } setTimeout(nudge, 12000); };
+  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.taught) hint('Tap the right place on the rope. The boat goes there.');
+    const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint('Tap the right place on the rope.'); } setTimeout(nudge, 12000); };
     setTimeout(nudge, 12000); });
   window.__river = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('rv-ready');
