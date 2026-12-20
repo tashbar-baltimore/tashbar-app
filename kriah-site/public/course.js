@@ -121,8 +121,10 @@ const SEQ = [
   L(3, 'closed', 'The last letter closes it!'),   // NOW HERE UNTIL PART D IS BUILT (LADDER land 7, D2): the lists of lands 3-9 still use closed endings
   L(3, 'quiet','Quiet letters at the end. Shhh!'),
   {u:3, key:'set:b1:words', n:[], words:true, t:'First real words', hook:'Real words! You can read them!'},   // Part B: the first "I can read!" (nothing new: real words, each with its meaning)
-  L(3, 'chirik', 'Chirik: one little dot. ee!'),
+  Object.assign(L(3, 'chirik', 'Chirik: one little dot. ee!'), {set:{v:['chirik'], c:['א','בּ','ג','ד','ה','ו','ז','ח','ט']}}),   // Part B step 2: Chirik with Alef to Tes
+  SET(3, 'set:b2:2', ['chirik'], ['י','כּ','ל','מ','נ','ס','ע','צ','ק','ר','שׁ','תּ','ב','כ','פ','ת','שׂ'], 'Chirik: Yud to Tuf'),   // no Pei: pee alone is not a card (tools/item-check.js RUDE); פִּ is read in פִּיל (set:b2:words)
   L(3, 'yud',  'A Yud that just helps!'),
+  {u:3, key:'set:b2:words', n:[], words:true, t:'Words with Chirik', hook:'More real words! You can read them!'},
   {u:3, check:true, t:'The Tower door', hook:'Read these. The Tower opens!'},
   // 4 The Tower Garden: Segol and Tzeirei
   L(4, 'segol',  'Segol is three eggs: eh!'),
@@ -363,8 +365,10 @@ function lesson(i, S, day){
   const strip = x => x.replace(/\u05BC/g,''), howTell = (a,b) => { const k = (x,y) => [x,y].sort().join(), t = TWINS.find(x=>k(x[0],x[1])===k(a,b)) || TWINS.find(x=>k(x[0],x[1])===k(strip(a),strip(b))); return t ? t[2] : 'Look close. They are not the same.'; };
   const cmpMeet = s.cmp ? s.cmp.flatMap(g=>g.flatMap((a,j)=>g.slice(j+1).filter(b=>teachOf(twId(a,b))===SEQ.indexOf(s)).map(b=>({kind:'tw', t:a, glyph:a+' '+b, name:NAME[a]+' or '+NAME[b], twins:[[a,b,howTell(a,b)]], twinOnly:true})))) : [];   /* side by side: each look-alike pair together (LADDER Part A) */
   const setMeet = s.set && !s.n.length ? (()=>{ const c0 = s.set.c[0], v = s.set.v, k = (x,y) => [x,y].sort().join(), tw = TWINS.find(x=>k(x[0],x[1])===k(v[0],v[1]||v[0]));
+    if(v.length===1){ const m = meet(v[0], K0); return [Object.assign({}, m, {glyph:c0+NEK[v[0]][0], twins:[]})]; }   /* one nekudah: meet it again, under the set's first letter */
     return v.length===2 && tw ? [{kind:'tw', t:v[0], base:c0, glyph:c0+NEK[v[0]][0]+' '+c0+NEK[v[1]][0], name:NEK[v[0]][1]+' and '+NEK[v[1]][1], twins:[[v[0],v[1],tw[2]]], twinOnly:true}] : []; })() : [];   /* a set: its two nekudos side by side, under its first letter */
-  out.kind='lesson'; out.meet = s.n.filter(t=>!NEK[t]).concat(s.n.filter(t=>NEK[t])).map(t=>meet(t, K0)).concat(cmpMeet, setMeet);   // LESSON-POLISH: letters first, then the nekudah that sits under them (lesson ids keep s.n's order)
+  out.names = !!(s.set || s.words);   // Part B: names under the letters (aloud, whisper, think: quest.js)
+  out.kind='lesson'; out.meet = s.n.filter(t=>!NEK[t]).concat(s.n.filter(t=>NEK[t])).map(t=>meet(t, K0)).map(m => s.set && m.kind==='nek' && NEK[m.t] ? Object.assign(m, {glyph:s.set.c[0]+NEK[m.t][0]}) : m)   /* a set lesson: the nekudah under the set's own first letter */.concat(cmpMeet, setMeet);   // LESSON-POLISH: letters first, then the nekudah that sits under them (lesson ids keep s.n's order)
   const real = WORDS.filter(w=>can(w.show,K)), realNew = shuffle(real.filter(w=>s.n.some(x=>uses(w,x))), R), pool = [];
   const newPool = pool.filter(it=>s.n.some(x=>uses(it,x))), oldPool = pool.filter(it=>!s.n.some(x=>uses(it,x)));
   const easy = newPool.filter(x=>x.kind==='beat'), hard = newPool.filter(x=>x.kind!=='beat');
@@ -458,12 +462,13 @@ function mark(S, show, ok, o){ const C = cs(S); const h = C.h[show] = C.h[show] 
 /* today's lesson: a repair lesson first when one is due, else where he is on the road */
 const next = S => { const r = S && SY() ? SY().repairDue(S) : null; return r ? 'rep:'+r.id : at(S); };
 const begin = (S, id) => { if(SY()) SY().begin(S, id); };
-function finish(S, i, score, total, day){   // THE ONE SYSTEM gates: the check 90% right and every new skill read right in the lesson; a land also needs each of its skills right at least once
+function finish(S, i, score, total, day, opts){   // THE ONE SYSTEM gates: the check 90% right and every new skill read right in the lesson; a land also needs each of its skills right at least once
   const C = cs(S), Y = SY();
   if(typeof i==='string' && i.startsWith('rep:')){ const p = total ? score/total >= Y.TUNE.lessonPass : true; Y.repairDone(S, day, p); return {pass:p, next:C.at, repair:true, landDone:false, land:LANDS[(SEQ[teachOf(i.slice(4))]||SEQ[0]).u]}; }
   const s = SEQ[i]; let pass = total ? score/total >= .9 : true, why = null;
   if(Y){ const g = Y.lessonGate(S, i, score, total); pass = g.pass; why = g.missing.length ? {missing:g.missing} : null;
     if(pass && s.check){ const lg = Y.landGate(S, s.u); if(!lg.pass){ pass = false; why = {weak:lg.weak}; } } }
+  if(pass && opts && opts.whisper){ pass = false; why = {whisper:true}; }   // LADDER section 1: he still needed the names on more than a third of his cards: the lesson comes back
   if(pass){ C.done[s.id] = day; if(C.at === i) C.at = firstOpen(Object.assign(C, {at:i+1})); } else C.tries[s.id] = (C.tries[s.id]||0)+1;
   return {pass, why, next: C.at, landDone: pass && (!SEQ[i+1] || SEQ[i+1].u !== s.u), land: LANDS[s.u]};
 }

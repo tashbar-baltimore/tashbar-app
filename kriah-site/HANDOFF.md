@@ -57,7 +57,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   Tests changed for the new order (ids, not numbers): sim-system, spine, heart, check-items (letters-only lessons), check-reader2 floor
   1500 -> 1200 (Part A has no reading items), sim card cap 80 -> 85 (4 sets + 4 side-by-side lessons to find: 84).
 - Also done: `set:b1:words` (first real words, after `n:quiet`); side-by-side and set lessons have a meet card (the pair together).
-- Next (exact): Part B rest: names under the letters (aloud, whisper, think, tap count); `listen:` kind
+- Also done: names under the letters in Part B lessons (quest.js named/modeOf, L.names): aloud in I do/we do, whisper in you do
+  (faded, a tap shows them, cards tapped are counted), think in the check; tapped on more than a third: the check stays at whisper and
+  finish(..., {whisper:true}) does not pass (the lesson comes back). Not yet: names on the multi-beat I-do model (parts slide together).
+- Also done: Part B step 2 (`n:chirik` as a set, `set:b2:2`, `set:b2:words`). `listen:` = the Part's end check (LADDER).
+- Next (exact): Part B step 3 (Tzeirei+Segol sets in land 4), then
   (`listen:A` at the Golden Gate); Chirik / Tzeirei-Segol / Cholam / Kubutz-Shuruk sets; then C, D (move `n:closed` to land 7), E, F, H.
 - Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
 - Open: `n:closed` sits in land 3 until Part D. Library Kometz books open at `n:quiet`. rules.test needs @firebase/rules-unit-testing (not here).

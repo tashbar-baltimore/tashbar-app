@@ -1041,3 +1041,9 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkplayed .kkdoor[data-door=garden] .kkhang{background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);color:#2a1a00;border-color:#fff3b0;box-shadow:0 0 1.2em .3em #ffe58a99,0 .6em 1.4em #0009;font-size:1.3em}
 .kkplayed .kkplaque.quiet .kknext,.kkplayed .kkdoors3 .kkgold .kkhang .kknext{color:#ffe9a8;opacity:1}
 @media (max-width:400px){.kktop .kkglass{padding:4px 7px;font-size:11.5px}.kktop{column-gap:4px;padding-right:52px}.kktop .rank{font-size:11px;padding:2px 6px}}   /* CLEAR-2: a small phone keeps the top row on one line (it wrapped under the General) */
+/* Part B names under the letters (quest.js named): aloud shows them, whisper fades them (a tap brings them back), think hides them */
+.qnames .qw{display:inline-flex;gap:.06em;align-items:flex-start}
+.qnames .qcl{display:inline-flex;flex-direction:column;align-items:center;cursor:default}
+.qnames .qnm{font-family:"Nunito",system-ui,sans-serif;font-size:clamp(12px,1.2vw,16px);line-height:1.1;font-weight:700;color:#7a5410;width:min-content;padding:0 .15em;margin-top:-.2em;transition:opacity .35s}
+.qnames.whisper .qcl{cursor:pointer}.qnames.whisper .qnm{opacity:.12}.qnames.whisper .qcl.shown .qnm{opacity:1}
+.qnames.think .qnm{visibility:hidden}

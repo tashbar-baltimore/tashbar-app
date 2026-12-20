@@ -83,5 +83,10 @@ if(process.env.SPINE_DEBUG){ console.log(Bm.repairs, Bm.miss, Bm.back, Bm.log.fi
   Y.recordItem(S, 'בָּ', true, {day:2, kind:'beat'}); ok(Y.state(S, 'L:בּ')==='solid', 'reads after 3 points: '+JSON.stringify(Y.hist(S, 'L:בּ'))+' is '+Y.state(S, 'L:בּ'));
   const T = {}; for(let k=0;k<3;k++) Y.recordItem(T, 'בָּ', true, {day:1, kind:'beat'}); for(let k=0;k<3;k++) Y.recordItem(T, 'בּ', true, {day:1, kind:'pick', answer:'בּ'});
   ok(Y.hist(T, 'L:בּ').filter(x=>x[3]!=='k').reduce((n,x)=>n+(x[4]||1),0)===3, 'points after 3 reads must not count as reading: '+JSON.stringify(Y.hist(T, 'L:בּ'))); }
+// LADDER section 1 (aloud, whisper, think): a Part B lesson whose you-do names he tapped on more than a third of the cards comes back
+{ const i = C.SEQ.findIndex(x=>x.id==='set:b1:2'), mk = () => { const S={}; C.at(S); Y.placeApply(S, i, 1); S.sys.now = {id:'set:b1:2', right:Object.fromEntries(C.SEQ[i].teaches.map(x=>[x,1]))}; return S; };   /* every new beat read right today */
+  const L = C.lesson(i, mk(), 5); ok(L.names===true && C.lesson(0, {}, 5).names===false, 'names under the letters: in the Kometz-Pasach sets only');
+  const a = mk(), ra = C.finish(a, i, L.check.length, L.check.length, 5, {whisper:true}), b = mk(), rb = C.finish(b, i, L.check.length, L.check.length, 5, {whisper:false});
+  ok(!ra.pass && ra.why && ra.why.whisper && rb.pass, 'still at whisper: the lesson comes back; at think: he moves on ('+JSON.stringify(ra.why)+' / '+rb.pass+')'); }
 console.log(fails ? `${fails} FAIL` : 'spine: all passed', `(never-errs ${A.log.length} days; mixer ${Bm.log.length} days, ${Bm.repairs.length} repairs; forgets-Kometz ${Bf.log.length} days, ${Bf.repairs.length} repairs)`);
 process.exit(fails ? 1 : 0);

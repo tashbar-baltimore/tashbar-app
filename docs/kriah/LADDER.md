@@ -155,10 +155,14 @@ About 109 steps (some are short). Shema's first line (with ה׳) stays the natur
 ### Built so far (2026-12-20): Part A and Part B step 1
 - Lands 0-2 as above (21 lessons; `a:all` folded into the Golden Gate check, so the land is not one lesson longer).
 - Land 3 today: `n:kometz+pasach`, `set:b1:2` to `set:b1:5`, then `n:closed` (sits here only until Part D moves it to land 7),
-  `n:quiet`, `set:b1:words` (built: first real words, each with its meaning; nothing new to meet), `n:chirik`, `n:yud`, `check:tower`. Lands 4-9 are the old course, unchanged, until their part is built.
+  `n:quiet`, `set:b1:words` (built: first real words, each with its meaning; nothing new to meet), `n:chirik` (now a set: Alef to Tes),
+  `set:b2:2` (Chirik, Yud to Tuf; no Pei: "pee" alone is never a card, so פִּ is first read in פִּיל), `n:yud`, `set:b2:words`, `check:tower`.
+- A Part's end check is its "Read to me" (plan section 7): every card is already marked Right / Not yet by a grown-up and no path
+  marks a reading by itself, so no separate `listen:` lessons were added (they would make each Part a lesson longer for the same thing). Lands 4-9 are the old course, unchanged, until their part is built.
 - Look-alikes are their own skills (`TW:` ids, e.g. Veis or Chaf), taught in the `cmp:` lesson; a "point to" card with both of a taught
   pair counts for it. A Kometz or Pasach beat (B:) is taught in the set lesson that holds its letter.
 - Library books of real Kometz words open at `n:quiet` (they need a quiet end letter), the lesson before `set:b1:words`.
+- Aloud, whisper, think: built for the Kometz-Pasach sets and their first words (section 1); the multi-beat I-do model shows no names yet.
 - A side-by-side lesson meets each new look-alike pair together; a set lesson meets its two nekudos side by side under its first letter.
 
 ## 3. Why Part G stays as built

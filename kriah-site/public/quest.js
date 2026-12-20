@@ -181,16 +181,32 @@ function card(stage, inner, cls){ const c = document.createElement('div'); c.cla
     d.insertAdjacentHTML('beforeend', '<i></i>'); snd('tap'); pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); const r = pad.getBoundingClientRect(); Q.W.R.burst(r.left+r.width/2, r.top+r.height/2, 14, ['#ffd34d','#fff'], 160, .6); });
   return c; }
 const bigOf = it => { const w = it.show||''; const len = w.replace(/[^א-ת]/g,'').length; return it.ear ? 'ear' : len>9 ? 'line' : len>4 ? 'word' : ''; };
-function face(it, later){   // later: the meaning shows only once he has read it (he reads the word, not guesses it from its meaning) if(it.ear) return it.kid==='👏' ? `<button class="qpad" aria-label="Clap">👏</button><div class="qdots" aria-hidden="true"></div>` : `<div class="qbig ear">${esc(it.kid||'👂')}</div>`;
+/* Part B (KRIYAH-PLAN section 2, LADDER section 1): aloud, whisper, think. In a lesson with names (L.names: the Kometz-Pasach sets and
+   their first real words), the names show under each letter, the nekudah first ("Kometz Beis"): in I do and we do they show (aloud);
+   in you do they are faded and a tap on a letter brings its names back (whisper; the app counts the cards he tapped on); in the check
+   they are hidden (think), unless he tapped on more than a third of the you-do cards: then the check stays at whisper and the lesson
+   comes back tomorrow. The names are never spoken by the machine voice (Hebrew waits for the rebbe's recording). */
+const DOTS = /[\u05BC\u05C1\u05C2]/g;
+function nameOf(c){ const Co = C(), N = Co.NEK || {}, dots = (c.m.match(DOTS)||[]).join(''), key = Co.nfc ? Co.nfc(c.b + dots) : c.b + dots, ln = (Co.NAME||{})[key] || (Co.NAME||{})[c.b] || '';
+  const v = Object.keys(N).find(k => N[k] && N[k][0] && N[k][0].length===1 && c.m.includes(N[k][0]));
+  return v ? N[v][1] + ' ' + ln : ln; }
+function named(it, mode){ const Co = C(); if(!mode || !Co.clusters || bigOf(it)==='line') return null;
+  return `<div class="qbig ${bigOf(it)} qnames ${mode}"><bdi dir="rtl" lang="he">${String(it.show).trim().split(/\s+/).map(w => `<span class="qw">${Co.clusters(w).map((c, k) =>
+    `<span class="qcl" data-k="${k}"><span class="qg">${esc(c.b + c.m)}</span><small class="qnm" dir="ltr">${esc(nameOf(c))}</small></span>`).join('')}</span>`).join(' ')}</bdi></div>`; }
+const whisperCheck = () => { if(Q.whisper==null){ const n = Q.steps.filter(x => x.ph==='youdo' && x.type==='read' && !x.again).length; Q.whisper = n > 0 && (Q.taps||0) * 3 > n; } return Q.whisper; };   // more than a third of the you-do cards tapped: the check stays at whisper
+const modeOf = s => !Q || !Q.L.names || (s.it && (s.it.ear || s.it.kind==='pick')) ? null : s.type==='together' || s.type==='model' ? 'aloud' : s.score ? (whisperCheck() ? 'whisper' : 'think') : s.type==='read' && s.ph==='youdo' ? 'whisper' : null;
+function face(it, later, mode){ const nm = named(it, mode); if(nm) return nm + (it.mean && !later ? `<p class="qmean">${esc(it.mean)}</p>` : '');   // later: the meaning shows only once he has read it (he reads the word, not guesses it from its meaning) if(it.ear) return it.kid==='👏' ? `<button class="qpad" aria-label="Clap">👏</button><div class="qdots" aria-hidden="true"></div>` : `<div class="qbig ear">${esc(it.kid||'👂')}</div>`;
   return `<div class="qbig ${bigOf(it)}">${heb(it.show)}</div>${it.mean && !later ? `<p class="qmean">${esc(it.mean)}</p>` : ''}`; }
 
 /* read: he reads it, the grown-up taps */
 function read(s, stage, ad){
-  const it = s.it, c = card(stage, face(it, true), s.score ? 'check' : ''), id = 'c:' + (it.show || it.ear);
+  const it = s.it, c = card(stage, face(it, true, modeOf(s)), s.score ? 'check' : ''), id = 'c:' + (it.show || it.ear);
+  const md = modeOf(s); if(md==='whisper') c.querySelectorAll('.qcl').forEach(e => Q.W.tap(e, () => { e.classList.add('shown'); if(!s.score && !s.tapped){ s.tapped = 1; Q.taps = (Q.taps||0) + 1; } }));
   const rec = {id, show:it.show, say:it.say, step:'course'}; if(!it.ear) Q.o.start(rec);
   const pn = it.real && C().wordPic ? C().wordPic(it) : null, pim = pn ? Object.assign(new Image(), {src:'art/'+pn+'.webp', alt:it.mean||''}) : null;   // his word's picture, shown once he has read it
   ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear)+'<br>' : ''}${it.kind==='pick' ? `Ask: <b>${esc(it.ask)}</b> He points to ${heb(it.answer)}.` : `He should say: <b>${esc(it.say).split(' ').map(w=>`<span class="qnb">${w}</span>`).join(' ')}</b>`}</p>
     <div class="qbtns"><button class="qok" data-a="1">&#10003; Right</button><button class="qno" data-a="0">Not yet</button></div>${!it.ear && root.KriahVoice && root.KriahVoice.on ? `<span class="kkmic" title="The microphone is on. His reading is saved with no name."><i>${MICSVG}</i></span>` : ''}`;
+  if(md){ const w = ad.querySelector('.qwhat'); if(w) w.insertAdjacentHTML('afterbegin', md==='whisper' ? 'He whispers the names (a tap shows them). ' : 'He thinks the names. '); }
   ad.hidden = false; const t0 = performance.now(); { const mic = ad.querySelector('.kkmic'); if(mic) root.KriahVoice.pulse(mic); }   // the grown-up sees the microphone is on (as the old practice screen showed; SHIP)
   ad.querySelectorAll('[data-a]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.done) return; ad.dataset.done = '1'; const ok = b.dataset.a==='1';
     if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); const ms = performance.now()-t0, tw = !ok && !it.ear && Q.o.twins ? Q.o.twins(it) : []; if(!it.ear && Q.o.record && !tw.length) Q.o.record(it, ok, ms); const mo = {day:Q.o.day, hint:!!s.again, src:s.ph==='review'?'w':'l', kind:it.kind, answer:it.answer, say:it.say, ask:it.ask, mean:it.mean}; if(it.show && !it.ear && (ok || !tw.length)) C().mark(Q.o.S, it.show, ok, mo); Q.o.save();
@@ -297,7 +313,7 @@ function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || 
 /* I do: the parts float apart, then slide together into one beat; the grown-up reads the model aloud */
 function model(s, stage, ad){
   const it = s.it;
-  if(it.ear || !it.parts || (it.parts.length===1 && !/\s/.test(it.parts[0]))){ /* one beat: nothing to join */ card(stage, face(it)); if(!it.ear) say(`Listen: ${it.say}!`, true); ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Show him how: ' : 'Read it to him smoothly: '}<b>${esc(it.say)}</b></p>`; ad.hidden=false; go(Q.W.front, 'He said it', next, 900); return; }
+  if(it.ear || !it.parts || (it.parts.length===1 && !/\s/.test(it.parts[0]))){ /* one beat: nothing to join */ card(stage, face(it, false, modeOf(s))); if(!it.ear) say(`Listen: ${it.say}!`, true); ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Show him how: ' : 'Read it to him smoothly: '}<b>${esc(it.say)}</b></p>`; ad.hidden=false; go(Q.W.front, 'He said it', next, 900); return; }
   const parts = it.parts, line = bigOf(it)==='line' || parts.some(x=>/\s/.test(x)), heb1 = !line && /[֐-׿]/.test(parts[0]);
   const ps = line || !it.partsSay || it.partsSay.some(x=>/[֐-׿]/.test(x)) ? (line ? String(it.say).split(/\s+/) : (it.partsSay||parts)) : it.partsSay;   // a siddur line: whole, word by word
   const q0 = !line && ps[0]==='(quiet)';   // HOS-1218-11: a quiet letter shows one thing, its sound (no "(quiet) + aw" sum to work out)
@@ -312,8 +328,8 @@ function model(s, stage, ad){
   go(Q.W.front, 'He said it', next, 400);   // HOS-1218-12: a quick grown-up need not wait for the parts to slide together
 }
 /* we do: read it together (not scored) */
-function together(s, stage, ad){ const it = s.it; card(stage, face(it));
-  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Do it together.' : 'Read it together, out loud:'} <b>${esc(it.say)}</b></p>`; ad.hidden = false; go(Q.W.front, it.ear ? 'We did it' : 'We read it', next, 300); }
+function together(s, stage, ad){ const it = s.it; card(stage, face(it, false, modeOf(s)));
+  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Do it together.' : modeOf(s) ? 'Say the names, then read it together:' : 'Read it together, out loud:'} <b>${esc(it.say)}</b></p>`; ad.hidden = false; go(Q.W.front, it.ear ? 'We did it' : 'We read it', next, 300); }
 /* every few minutes he stands up (kids with gaps and ADHD do not sit still long) */
 /* HoS 2026-12-20 ("Do a moment to look first ... in between sets or during a break ... when they're stretching"): in a painted room the
    cards and the banner step aside and he sees the whole room (its teaching pieces stay: teach.js); they come back by themselves */
@@ -337,7 +353,7 @@ function breathe(s, stage, ad){ const B = root.KriahHeart.breathe(Q.o.name);
   ad.innerHTML = `<p class="qwhat">${esc(B.adult)}</p>`; ad.hidden = false; go(Q.W.front, 'Next', next, B.ms); }
 /* the end: the check decides (80%); a new jewel; the castle opens at the end of a land */
 function end(s, stage, ad){
-  const o = Q.o, r = typeof Q.i==='string' && !Q.i.startsWith('rep:') ? {pass:true, next:-1, landDone:false, land:Q.L.land} : C().finish(o.S, Q.i, Q.score, Q.total, o.day); o.save(true); setPhase('end');
+  const o = Q.o, r = typeof Q.i==='string' && !Q.i.startsWith('rep:') ? {pass:true, next:-1, landDone:false, land:Q.L.land} : C().finish(o.S, Q.i, Q.score, Q.total, o.day, {whisper: !!(Q.L.names && Q.whisper)}); o.save(true); setPhase('end');
   const nextL = C().SEQ[r.next];
   Q.W.G.pose(r.pass ? 3 : 4);
   const stars = Q.total ? (Q.score===Q.total ? 3 : Q.score/Q.total>=.8 ? 2 : 1) : 3;
