@@ -4,8 +4,10 @@
 - 2026-12-20: took WS3 (lock `claude/claim-word-study-WS3`, STATUS section H).
 - 2026-12-20: wrote the 28 Level 3 rows in `docs/v2-all/program/program.json` (codes `WS.G3.U01`-`U28`, each with skill, "I can", the unit it builds on, 10 words, ladder code, game Snowline; `plan` `/g3-words/wsN.html`, `status` "planned (seat WS3)", so no row links a page that is not built). Word lists and why: `docs/v2-all/khaver-core/sources/spelling-g3-ours.md` (none of her Grade 2, 4 or 5 words; kosher; checked by script). `mk.py` rerun (data.js).
 
+- 2026-12-20: picture orders WS3-1 (28 unit scenes) and WS3-2 (8 growing pieces) written in `docs/art-orders/WS3.md` and SENT. Other growing pieces come from the library `ws-w-*` (bins: screw, nail, rope, pipe, key, lock; snack stand: peach, lemon, honey, pretzel, milk; farm: hay, potatoes, plum, apple, basket; birds: bird, robin, eagle, heron; toys: robot, marble, wagon, train, bubble; garden: fern, shrub, leaf; grocery: box, milk, bag, jam, tuna, pickle; bakery: bun, pretzel, toast, `challah-on-shabbos-tray`; laundry: shirt, blanket, napkin; crane: `game-e5-crane`, wood, ladder; kitchen: kettle, pot, tray, saucer, pitcher; picnic: basket, napkin, blanket, apple; zoo: tiger, bison, pony, penguin, cub, fox; candle shop: candle, marble).
+
 ## Next step (exact)
-1. Write and send picture order WS3-1 (the Level 3 world: Shabbos Street before Shabbos, Shabbos Street Club cast) in `docs/art-orders/WS3.md`, then email it.
+1. Watch issue #1489 and the Art Inbox for WS3-1/WS3-2; check each against its line and add to `art/` with a catalog row.
 2. When WS1's maker upgrade lands in `v2/app/g2-words/ws-unit.js` (watch `git log origin/claude/v2-all -- v2/app/g2-words/ws-unit.js`), build `v2/app/g3-words/ws1.js` on it as the sample (scene, acts, short try of 6, reteach), check it, then the other 27.
 3. Until then: Snowline levels for Level 3 are WS7's; tell WS7 the 28 codes are written (done here: they are in program.json).
 
@@ -51,7 +53,7 @@
 
 ## Open problems
 - Waits on WS1's maker upgrade (`ws-unit.js`) before any lesson is built.
-- Pictures: one order for the world (WS3-1), next.
+- Pictures: WS3-1 and WS3-2 sent 2026-12-20; lessons are "waiting for art" until they arrive.
 
 ## Checks
 - `python3 docs/v2-all/program/mk.py` (rows into data.js).
