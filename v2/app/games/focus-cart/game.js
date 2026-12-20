@@ -60,6 +60,7 @@
   function img(n) { if (!IMG[n]) { IMG[n] = new Image(); IMG[n].src = pic(n); } return IMG[n]; }
   ['game-sky-day-1', 'game-sky-gold-1', 'game-sky-dusk-1', 'game-tex-trail', 'game-sky-houses', 'game-sky-lamps'].forEach(img);
   PLACES.forEach(function (p) { p.far.forEach(img); });
+  function nb(t) { return String(t).replace(/(\d) × (\d)/g, '$1\u00a0×\u00a0$2'); }   /* "10 × 4" never breaks across lines */
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function $(s) { return document.querySelector(s); }
   var ui = $('#ui'), road = $('#road'), cv = $('#world'), cx = cv.getContext('2d');
@@ -81,7 +82,7 @@
   var session = F.session({ key: 'focus-cart', minutes: 15, ms: Q.get('ms') ? Number(Q.get('ms')) : null });
   var P = null;   /* the pressure dial */
   var G = { mode: 'start', road: 0, inRoad: 0, roadRight: 0, rows: 0, scroll: 0, lane: 1, laneY: 1, stall: 1, rowEl: [], row: null,
-    queue: [], last: [], missed: {}, kinds: [], done: 0, skipped: 0, caught: 0, gold: 0, towns: 0, roadStart: 0, freeze: 0, zoom: 0, twist: 'plain', lastRoad: false, friend: null };
+    queue: [], last: [], missed: {}, kinds: [], prevMiss: {}, done: 0, skipped: 0, caught: 0, gold: 0, towns: 0, roadStart: 0, freeze: 0, zoom: 0, twist: 'plain', lastRoad: false, friend: null };
   /* the towns he filled: today and every day (things he keeps, GREAT-GAMES 8) */
   var TK = 'focus-cart-towns';
   function loadTowns() { try { return JSON.parse(localStorage.getItem(TK) || '{}') || {}; } catch (e) { return {}; } }
@@ -261,16 +262,17 @@
       var k = r.it.a + 'x' + r.it.b; G.missed[k] = (G.missed[k] || 0) + 1;
       /* the same kind of mistake twice in the last 5 answers: name it and teach it */
       G.kinds.push(o ? o.kind : 'pass'); if (G.kinds.length > 5) G.kinds.shift();
+      var prev = o && o.kind ? G.prevMiss[o.kind] : null; if (o && o.kind) G.prevMiss[o.kind] = { v: o.v, why: o.why, r: r.it.a * r.it.b };
       var kind = o && o.kind && G.kinds.filter(function (x) { return x === o.kind; }).length >= 2 ? o.kind : null;
       if (res.stuck) { setTimeout(function () { howTo(r.it, true); }, 2300); return; }
-      if (G.missed[k] === 2 || kind) { G.kinds = []; var byFact = G.missed[k] === 2; setTimeout(function () { twice(r.it, byFact ? null : kind, o); }, 2300); return; }
+      if (G.missed[k] === 2 || kind) { G.kinds = []; var byFact = G.missed[k] === 2; setTimeout(function () { twice(r.it, byFact ? null : kind, o, prev); }, 2300); return; }
       next(2300, res);
     }
   }
   /* the reason for a miss: one plain line and the lesson's picture of the fact, under the fact card (the right basket stays in view) */
   function why(it, line, k) {
     var w = document.createElement('div'); w.className = 'fc-why'; var wy = way(it, k);
-    w.innerHTML = '<b>' + esc(line) + '</b>' + dots(wy, L.phone ? 8 : 10);
+    w.innerHTML = '<b>' + nb(esc(line)) + '</b>' + dots(wy, L.phone ? 8 : 10);
     w.style.zIndex = 60; ui.appendChild(w);
     S.speak(line); setTimeout(function () { w.remove(); }, 2200);
   }
@@ -291,7 +293,7 @@
     if (!m) return '';
     if (m.kind === 'swap') return 'The answer is ' + R + ', not ' + v + '. Look at the first digit.';
     if (m.kind === 'add') return a + ' + ' + b + ' is ' + (a + b) + '. But ' + a + ' × ' + b + ' is ' + R + '.';
-    if (m.kind === 'next') { var w = way(it, m.k); return 'Count the rows: ' + w.rows + ' rows of ' + w.cols + '.'; }
+    if (m.kind === 'next') { var w = way(it, m.k); return w.rows + (w.rows === 1 ? ' row of ' : ' rows of ') + w.cols + ' is ' + R + '. Count the rows.'; }
     if (m.kind === 'mixup') { for (var x = 2; x <= 10; x++) if (v % x === 0 && v / x <= 10 && x !== a && x !== b) return v + ' is ' + x + ' × ' + v / x + '. ' + a + ' × ' + b + ' is ' + R + '.'; }
     if (m.kind === 'way') return 'You took ' + v + '. ' + m.why;
     var d = v - Number(R); if (d) return 'You took ' + v + '. That is ' + Math.abs(d) + (d > 0 ? ' too many.' : ' too few.');
@@ -301,23 +303,25 @@
     G.mode = 'help'; session.pause(); K.music.level(0);
     var right = B.judge(LV.id, it.i, '\u0000').right, wy = way(it, m && m.k != null ? m.k : null), first = mistake(it, m, right);
     var panel = document.createElement('div'); panel.className = 'fc-panel fc-how';
-    panel.innerHTML = '<h2>' + (stuck ? 'Let\u2019s learn this one.' : 'How to do it') + '</h2>' + (first ? '<p class="fc-first">' + esc(first) + '</p>' : '') + '<p class="fc-big">' + it.a + ' × ' + it.b + '</p>' + dots(wy, L.phone ? 16 : 20) +
-      '<ol>' + wy.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+    panel.innerHTML = '<h2>' + (stuck ? 'Let\u2019s learn this one.' : 'How to do it') + '</h2>' + (first ? '<p class="fc-first">' + nb(esc(first)) + '</p>' : '') + '<p class="fc-big">' + it.a + ' × ' + it.b + '</p>' + dots(wy, L.phone ? 16 : 20) +
+      '<ol>' + wy.steps.map(function (s) { return '<li>' + nb(esc(s)) + '</li>'; }).join('') + '</ol>' +
       '<p class="fc-big">' + it.a + ' × ' + it.b + ' = ' + esc(right) + '</p><button class="st-go" type="button">Back on the road</button>';
     var cover = document.createElement('div'); cover.className = 'fc-cover'; cover.appendChild(panel); ui.appendChild(cover); S.speak((first ? first + ' ' : '') + wy.steps.join(' '));
     [].forEach.call(document.querySelectorAll('.fc-why'), function (w) { w.remove(); });
     panel.querySelector('.st-go').onclick = function () { K.hush(); cover.remove(); G.mode = 'play'; session.go(); if (stuck) P.step = 0; next(200); };
   }
   /* the same fact (or the same kind of mistake) twice: the gold button opens the lesson's way */
-  var KIND = { next: 'You took the wrong number of rows again.', way: 'The same step went wrong again.', swap: 'You turned the digits around again.', add: 'You added again. This is times.' };
-  function again(it, kind, o) {   /* one line, 10 words at most, that names this mistake */
-    if (KIND[kind]) return KIND[kind];
-    if (kind === 'mixup' && /^That is \d+ × \d+\.$/.test(o.why)) return 'You took ' + o.v + ' again. ' + o.why;
-    var d = Number(o.v) - it.a * it.b; return 'You took ' + Math.abs(d) + (d > 0 ? ' too many' : ' too few') + ' again.';
+  var KIND = { next: 'You took the wrong number of rows again.', swap: 'You turned the digits around again.', add: 'You added again. This is times.' };
+  function again(it, kind, o, prev) {   /* one line, 10 words at most, that names this mistake; "again" only when it really is the same */
+    var d = Number(o.v) - it.a * it.b, pd = prev ? Number(prev.v) - prev.r : null;
+    if (kind === 'swap' || kind === 'add' || kind === 'next') return KIND[kind];
+    if (kind === 'way') { var l = prev && prev.why === o.why ? 'Again: ' + o.why : 'You took ' + o.v + '. ' + o.why; return l.split(' ').length <= 10 ? l : 'You took ' + o.v + '. Learn the steps.'; }
+    if (kind === 'mixup' && /^That is \d+ × \d+\.$/.test(o.why)) return 'You took ' + o.v + (prev && prev.v === o.v ? ' again. ' : '. ') + o.why;
+    return 'You took ' + Math.abs(d) + (d > 0 ? ' too many' : ' too few') + (pd === d ? ' again.' : '. Count again.');
   }
-  function twice(it, kind, o) {
+  function twice(it, kind, o, prev) {
     G.mode = 'help'; session.pause();
-    K.miss({ host: document.body, at: 'top', line: kind ? again(it, kind, o) : 'You missed ' + it.a + ' × ' + it.b + ' again. Learn it now.', go: 'Learn it',
+    K.miss({ host: document.body, at: 'top', line: kind ? nb(again(it, kind, o, prev)) : 'You missed ' + it.a + ' × ' + it.b + ' again. Learn it now.', go: 'Learn it',
       onGo: function () { howTo(it, false, kind ? o : null); } });
   }
 

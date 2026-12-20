@@ -175,20 +175,20 @@ export async function createWorld(canvas) {
     /* the rope itself, slack between two posts on the banks */
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-RW - 2, 1.2, 0), new THREE.Vector3(-RA - 0.6, 0.35, 0), new THREE.Vector3(0, 0.28, 0), new THREE.Vector3(RA + 0.6, 0.35, 0), new THREE.Vector3(RW + 2, 1.2, 0)]);
     const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.1, 6, false), ropeMat.clone()); g.add(rope);
-    if (it.twin) { rope.material.color.setHex(0xffc23a); rope.material.emissive && rope.material.emissive.setHex(0x5a3a00); }   /* review 3: the twin rope is gold */
+    if (it.twin) { rope.material.map = null; rope.material.color.setHex(0xffc23a); rope.material.emissive.setHex(0x8a5a00); rope.material.needsUpdate = true; }   /* review 3: the twin rope is gold */
     [-1, 1].forEach(sd => { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 2.6, 8), logMat); post.position.set(sd * (RW + 2), 0.3, 0); g.add(post); });
     /* a cork float at every mark; a plank board with the number at every labelled mark */
     const corks = [], boards = [];
     const n = Math.round((line.hi - line.lo) / line.tick);
     for (let k = 0; k <= n && n <= 40; k++) { const v = line.lo + k * line.tick, lab = line.marks.find(m => Math.abs(m.v - v) < 1e-9);
-      const ck = new THREE.Mesh(new THREE.CylinderGeometry(lab ? 0.3 : 0.2, lab ? 0.3 : 0.2, lab ? 0.7 : 0.5, 12), corkMat.clone()); ck.rotation.x = Math.PI / 2; ck.position.set(xOf(v, line), 0.3, 0); g.add(ck); corks.push(ck);
+      const ck = new THREE.Mesh(new THREE.CylinderGeometry(lab ? 0.3 : 0.2, lab ? 0.3 : 0.2, lab ? 0.7 : 0.5, 12), corkMat.clone()); ck.rotation.x = Math.PI / 2; ck.position.set(xOf(v, line), 0.3, 0); g.add(ck); corks.push(ck); if (it.twin) { ck.material.color.setHex(0xffd24a); ck.material.map = null; ck.material.needsUpdate = true; }
       if (lab) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(lab.label, 300, 210), transparent: true })); b.scale.setScalar(BS()); b.position.set(xOf(v, line), 1.2 + 0.7 * BS(), 0.05); g.add(b); boards.push(b);
         const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 6), logMat); stick.position.set(xOf(v, line), 0.9, 0); g.add(stick); } }
     /* the channels: a lantern float on each side of the channel; 'pick' channels carry a board with the number */
     const lanes = it.gates.map((c, i) => ({ key: c.key, label: c.label, v: c.v, x: it.kind === 'pick' ? [-4.6, 0, 4.6][i] : xOf(c.v, line) }));
     /* review 2: the two lanterns of a channel stay clear of the next channel and of every number board's stick */
     const near = it.kind === 'pick' ? [] : lanes.map(o => o.x).concat(line.marks.map(m => xOf(m.v, line)));
-    const room = (x, sd) => { let r = 0.75; near.forEach(o => { const d = (o - x) * sd; if (d > 0.05) r = Math.min(r, d * 0.45); }); return Math.max(0.32, r); };
+    const room = (x, sd) => { let r = 0.75; near.forEach(o => { const d = (o - x) * sd; if (d > 0.05) r = Math.min(r, d * 0.36); }); return Math.max(0.26, r); };
     const lanG = lanes.map(l => { const lg = new THREE.Group(); lg.position.x = l.x;
       [-room(l.x, -1), room(l.x, 1)].forEach(dx => { const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.46, 0.6, 14), floatMat); fl.position.set(dx, 0.15, 0.3); lg.add(fl);
         if (lanTpl) { const L = lanTpl.clone(); L.position.set(dx, 0.45, 0.3); lg.add(L); } });

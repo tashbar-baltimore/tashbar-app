@@ -85,3 +85,24 @@ Places: P1 newsroom headline board (blank) · P2 print room: type case and compo
 ## How to run the checks
 - `node docs/v2-all/program/mistakes.js g6-words/ws1`; `python3 docs/v2-all/program/audit.py`
 - `G2ONLY=g6-words/ws1 node v2/tests/g2-math-pv.js`; `node v2/tests/snowline.js`; `node v2/tests/half.js`
+
+## Level 8 status (2026-12-20)
+- **All 12 data files written** (`v2/app/g8-words/ws1.js`-`ws12.js`), each with guide Gavriel, a third speller from the Beacon cast, a reteach of its own (data form) and the Beacon cast in Who's right? and oops (`ws6-cast-*`, order WS6-3). Played on a temporary page (not committed): every screen runs, the only finding is S1 (no scene yet), no page errors, every proofreading paragraph holds each wrong word once. `whocheck.js` now reads `g8-words`; Level 8's right speller never passes 2 in 5 (its failures are in the grammar lessons, there before).
+- **To put a unit live when its place arrives:** add `scene: { pic: '/pics/ws6-sc-<place>.webp', alt, grows: { pieces: [...], size, n, path }, at: {x,y,w}, places: [{x,y,w,h} per pile] }` (model `g4-words/ws15.js`), copy `g7-words/ws13.html` to `g8-words/wsN.html` (title), set the `lesson` of `WS.G8.U0N` in `program.json`, run `python3 docs/v2-all/program/mk.py`, add the `half.js` row, run `node v2/app/games/snowline/mk-ws.js`, then `node docs/v2-all/program/mistakes.js g8-words/wsN` must show nothing.
+
+## Level 8 word lists (WS6, 2026-12-20; each word checked against its rule and for a second right pile)
+Files: `v2/app/g8-words/wsN.js` (data) are written first. **The page `wsN.html`, the `lesson` in `program.json` (then `python3 docs/v2-all/program/mk.py`), the `half.js` row and the Snowline level are added when the unit's Beacon place (WS6-2) arrives**, because a page with no scene fails S1 and nothing may be added to `mistakes-baseline.json`.
+| Unit | Piles (bin: words) | Heart words |
+|---|---|---|
+| U1 ten, tain, ver | ten (hold): tenant, tenacious, retention, detention · tain (hold): contain, maintain, obtain, retain, sustain, entertain · ver (true): verify, verdict, veracity, verifiable | guarantee, rhythm |
+| U2 grad, gress, sequ, secu | grad (step): gradual, graduate, graduation, gradient · gress (step, go): progress, congress, aggressive, regress · sequ (follow, says kw): sequence, sequel, consequence, subsequent · secu (follow, says ku): consecutive, persecute, prosecute | queue, league |
+| U3 phys, astr, cycl | phys (nature, the body): physical, physics, physicist, physique · astr, aster (star): astronaut, astronomy, asteroid, disaster · cycl (circle): bicycle, recycle, cyclone, encyclopedia | island, colonel |
+| U4 words in directions | ize: summarize, organize, emphasize, categorize · ate: evaluate, demonstrate, illustrate, indicate · ify: identify, justify, clarify, classify | analyze (yze), evidence |
+| U5 compare, contrast, cause, consequence | the same: compare, comparison, similar, similarity · different: contrast, difference, differ, unlike · why: cause, because, reason, motive · what came after: consequence, result, outcome, effect | although, therefore |
+| U6 from French | que (k): boutique, antique, unique, technique, plaque · ette (et): baguette, palette, silhouette, kitchenette · ch says sh: chef, machine, brochure, parachute, mustache | bouquet, ballet |
+| U7 from Greek | ph (f): phrase, sphere, pharmacy, alphabet · ch (k): chorus, character, chemistry, orchestra, scheme · y (short i): rhythm, myth, gym, system, symbol, crystal | psychology, pneumonia |
+| U8 silent letters in families | silent n: column (columnist), hymn (hymnal), autumn (autumnal) · silent t: soften (soft), fasten (fast), moisten (moist) · silent c or g: muscle (muscular), malign (malignant), resign (resignation) | knowledge, wrestle |
+| U9 ary, ery, ory | ary: library, dictionary, secretary, ordinary, vocabulary · ery: bakery, bravery, scenery, machinery, stationery · ory: history, laboratory, factory, memory, territory | cemetery, stationary |
+| U10 ant/ance, ent/ence | ance: importance, distance, tolerance, elegance, abundance · ence: confidence, difference, patience, absence, silence · ancy or ency: vacancy, urgency, frequency, emergency | independence, maintenance |
+| U11 words people often misspell | a double letter: necessary, accommodate, embarrass, occasion, committee, recommend · ie or ei: receive, believe, weird, seize, achieve, ceiling · a letter you hardly hear: separate, definitely, environment, government, privilege | conscience, rhythm |
+| U12 the suffix rules | drop the e: hoping, writing, arrival, using · keep the e: hopeful, statement, noticeable, lonely · double: committed, preferred, beginning, regretted · y to i: happiness, carried, easily, studied | argument, truly |

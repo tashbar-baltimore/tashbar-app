@@ -53,10 +53,12 @@
       var near = function (v) { return Math.abs(v - r) <= 10 ? 3 : 2; };
       /* the next fact in the table: one group too many or too few */
       /* said as rows, so the picture (k rows of the other number) shows the same thing */
+      if (a > 0 && b > 0) {   /* a 0 fact has its own look-alike below ('0 rows make 0.') */
       if (b > 0) add(a * (b - 1), 'next', 'That is ' + (b - 1) + (b - 1 === 1 ? ' row of ' : ' rows of ') + a + '. One row too few.', near(a * (b - 1)), b);
-      if (b < 10) add(a * (b + 1), 'next', 'That is ' + (b + 1) + ' rows of ' + a + '. One row too many.', near(a * (b + 1)), b);
+      if (b < 10) add(a * (b + 1), 'next', 'That is ' + (b + 1) + (b + 1 === 1 ? ' row of ' : ' rows of ') + a + '. One row too many.', near(a * (b + 1)), b);
       if (a > 0 && a !== b) add((a - 1) * b, 'next', 'That is ' + (a - 1) + (a - 1 === 1 ? ' row of ' : ' rows of ') + b + '. One row too few.', near((a - 1) * b), a);
-      if (a !== b && a < 10) add((a + 1) * b, 'next', 'That is ' + (a + 1) + ' rows of ' + b + '. One row too many.', near((a + 1) * b), a);
+      if (a !== b && a < 10) add((a + 1) * b, 'next', 'That is ' + (a + 1) + (a + 1 === 1 ? ' row of ' : ' rows of ') + b + '. One row too many.', near((a + 1) * b), a);
+      }
       (MIXUP[r] || []).forEach(function (v) { add(v, 'mixup', name(v, a, b) || 'That is a different fact.', 3); });
       /* the lesson's quick way, done wrong */
       [[a, b], [b, a]].forEach(function (p) { var s = waySlip(p[0], p[1]); add(s[0], 'way', s[1], Math.abs(s[0] - r) <= 10 ? 3 : 2, p[0]); });
