@@ -87,7 +87,7 @@
     });
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var a = R(3, 8), k = R(2, 3);
+    var a = R(3, 8), k = R(2, Math.min(3, 10 - a));   /* lands on 10 at most: the strip ends at 10 (review K1M-C) */
     G4.mixed(sc, [
       G1M.count(R(2, 5), 'How many? Look fast.'),
       { kind: 'nline', from: a, by: k, max: 10, say: 'Hop is on ' + a + '. Hop ' + k + '. Tap where he lands.', short: 'from ' + a, why: 'Hop is on <b>' + (a + k) + '</b>.' },

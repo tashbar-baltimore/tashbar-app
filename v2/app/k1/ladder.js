@@ -16,14 +16,14 @@
         r('K-M6', 'Numbers in order to 10', 'g0-math/order10', 'K Numbers: Path race'),
         r('K-M7', 'More, fewer, the same', 'g0-math/more10', 'K Numbers: More or less'),
         r('K-M8', 'Two parts make 5', 'g0-math/parts5', 'K Numbers: Shake and Spill'),
-        r('K-M9', 'Two parts make the whole', 'g0-math/parts', 'K Numbers Unit 9'),
+        r('K-M9', 'Two parts make the whole', 'g0-math/parts', 'K Numbers: Shake and Spill to Ten'),
         r('K-M10', 'What makes 10', 'g0-math/ten', 'The Builders\u2019 Yard: K3'),
         r('K-M11', 'Put together', 'g0-math/join', 'The Builders\u2019 Yard: K4'),
         r('K-M12', 'Take away', 'g0-math/take', 'The Builders\u2019 Yard: K4'),
-        r('K-M13', 'Add or take away?', 'g0-math/which', 'K Numbers Unit 12'),
+        r('K-M13', 'Add or take away?', 'g0-math/which', 'K Numbers: Story builder'),
         r('K-M14', '11 to 20: ten and some more', 'g0-math/teen', 'The Builders\u2019 Yard: K2'),
         r('K-M15', 'Count each one once, to 20', 'g0-math/count', 'The Builders\u2019 Yard: K1'),
-        r('K-M16', 'After and before, to 20', 'g0-math/next', null),
+        r('K-M16', 'After and before, to 20', 'g0-math/next', 'K Numbers: Path race to 20'),
         r('K-M17', 'Missing numbers to 20', 'g0-math/miss', null),
         r('K-M18', 'More and less to 20', 'g0-math/more', null),
         r('K-M19', 'Count to 100', 'g0-math/tens', 'The Builders\u2019 Yard: K5'),
@@ -58,7 +58,7 @@
         ['addt', 'Add tens and ones'], ['dbl', 'Doubles'], ['pv1', 'What a digit is worth'], ['cback', 'Count back'], ['clock', 'Time to the hour and half hour'],
         ['ten', 'Make a ten'], ['add1', 'Add with counters'], ['addsub', 'Add or take away'], ['miss', 'The missing number'], ['add3n', 'Add three numbers'],
         ['cmp', 'Compare with >, <, ='], ['tenml', '10 more, 10 less'], ['takt', 'Take away tens'], ['eqs', 'The equal sign'], ['story', 'Story problems'],
-        ['coins', 'Pennies, nickels, dimes'], ['meas', 'Measure with cubes'], ['shp', 'Shape rules'], ['half', 'Halves and quarters'], ['graph', 'Picture graphs']
+        ['coins', 'Pennies, nickels, dimes'], ['meas', 'Measure with cubes'], ['shp', 'Shape rules'], ['half', 'Halves and quarters'], ['graph', 'Picture graphs'], ['frev', 'Add and take away review']
       ].map(function (x, i) { return r('G1-M' + (i + 1), x[1], 'g1-math/' + x[0], null); }),
       English: ['ws1', 'ws2', 'ws3', 'ws4', 'ws5', 'ws5b', 'ws6', 'ws7', 'ws8', 'ws8b', 'ws8c', 'ws9', 'ws9b', 'ws10', 'ws11', 'ws12', 'ws13', 'ws14', 'ws15', 'ws16', 'ws16b']
         .map(function (w, i) { return r('G1-R' + (i + 1), 'Word Study ' + w.slice(2), 'g1-words/' + w, 'Snowline'); }),

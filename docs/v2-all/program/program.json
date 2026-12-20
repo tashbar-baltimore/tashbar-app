@@ -1184,7 +1184,7 @@
       "lesson": "/g0-math/next.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.NUM.L01.06",
-      "game": "none yet: no game practices what comes right after and before (waits on a game for it)"
+      "game": "K Numbers, Unit 13: Path race to 20"
      },
      {
       "skill": "Missing numbers to 20",
@@ -1219,7 +1219,7 @@
       "lesson": "/g0-math/parts.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.OPS.L01.03",
-      "game": "none yet: no game practices breaking a number into two parts (waits on a game for it)"
+      "game": "K Numbers, Unit 9: Shake and Spill to Ten"
      },
      {
       "skill": "Ten friends: what makes 10",
@@ -1240,7 +1240,7 @@
       "lesson": "/g0-math/which.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.OPS.L01.01",
-      "game": "none yet: no game practices choosing add or take away in a story (waits on a game for it)"
+      "game": "K Numbers, Unit 12: Story builder"
      },
      {
       "skill": "Longer and shorter: line up the ends, count cubes",
@@ -1442,8 +1442,10 @@
      },
      {
       "skill": "Add and take away review (book 1.4)",
-      "lesson": "",
-      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
+      "lesson": "/g1-math/frev.html",
+      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
+      "code": "MATH.OPS.L02.06",
+      "game": "The Sky Bridges, levels C1, A2, A3, A5, A7, S2 (every Level 1 fact bridge)"
      }
     ],
     "2": [
@@ -1646,9 +1648,11 @@
      },
      {
       "skill": "Measure: cups, pints, quarts, pounds, kilograms",
-      "lesson": "",
+      "lesson": "/g2-math/cap1.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "code": "MATH.MEAS.L03.05",
+      "game": "none yet: no game practices cups, pints, quarts and weight (asked seat M5: a Market Street level, the milk and flour shop)"
      },
      {
       "skill": "Times: equal groups, x2, x5, x10 (her Book 4 starts here)",
@@ -2492,33 +2496,33 @@
      },
      {
       "skill": "Surface area and volume",
-      "lesson": "",
+      "lesson": "/g6-math/vol7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.GEO.L07.02",
       "plan": "/g6-math/vol7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "planned: Level 6 batch 4 (docs/v2-all/pieces/math.md)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Probability: simple and compound events",
-      "lesson": "",
+      "lesson": "/g6-math/prob7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.STAT.L08.02",
       "plan": "/g6-math/prob7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "planned: Level 6 batch 4 (docs/v2-all/pieces/math.md)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Inequalities; graph on the coordinate plane",
-      "lesson": "",
+      "lesson": "/g6-math/quad7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.NUM.L07.05",
       "plan": "/g6-math/quad7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "planned: Level 6 batch 4 (docs/v2-all/pieces/math.md)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      }
     ],
     "7": [
@@ -2745,30 +2749,33 @@
      },
      {
       "skill": "Estimate a square root between two whole numbers",
-      "lesson": "",
+      "lesson": "/g8-math/est9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L09.03",
       "plan": "/g8-math/est9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Repeating decimals to fractions",
-      "lesson": "",
+      "lesson": "/g8-math/rep9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L09.04",
       "plan": "/g8-math/rep9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      },
      {
       "skill": "The Pythagorean theorem and the distance formula",
-      "lesson": "",
+      "lesson": "/g8-math/pyth9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.GEO.L09.03",
       "plan": "/g8-math/pyth9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Angles, congruent triangles, transformations",

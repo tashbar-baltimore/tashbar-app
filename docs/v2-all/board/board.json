@@ -489,7 +489,7 @@
     "games": []
    },
    {
-    "name": "Level 6 math: powers, properties, decimals, fractions, integers, expressions, equations, ratios, percents, statistics, area",
+    "name": "Level 6 math: powers, properties, decimals, fractions, integers, expressions, equations, ratios, percents, statistics, area, volume, probability, inequalities and the four quadrants",
     "note": "Seat 2L, HoS 2026-12-16 ('Start level 6 to 8 math'). Second half: The Sky Bridges level named on each lesson.",
     "kind": "M",
     "lessons": [
@@ -497,16 +497,19 @@
      "/g6-math/prop7.html",
      "/g6-math/dec7.html",
      "/g6-math/gcf7.html",
+     "/g6-math/fdp7.html",
      "/g6-math/frac7.html",
      "/g6-math/int7a.html",
      "/g6-math/int7b.html",
      "/g6-math/expr7.html",
      "/g6-math/eq7.html",
      "/g6-math/ratio7.html",
-     "/g6-math/fdp7.html",
      "/g6-math/pct7.html",
      "/g6-math/stat7.html",
-     "/g6-math/area7.html"
+     "/g6-math/area7.html",
+     "/g6-math/vol7.html",
+     "/g6-math/prob7.html",
+     "/g6-math/quad7.html"
     ],
     "games": []
    },
@@ -531,7 +534,7 @@
     "games": []
    },
    {
-    "name": "Level 8 math: functions, slope, lines, equations, systems, exponents, roots, real numbers",
+    "name": "Level 8 math: functions, slope, lines, equations, systems, exponents, roots, real numbers, repeating decimals, the Pythagorean rule",
     "note": "Math seat M2 (HoS 2026-12-20: \"100% finish math\"). Second half: the game level named on each lesson.",
     "kind": "M",
     "lessons": [
@@ -543,7 +546,10 @@
      "/g8-math/exp9.html",
      "/g8-math/nonlin9.html",
      "/g8-math/root9.html",
-     "/g8-math/real9.html"
+     "/g8-math/real9.html",
+     "/g8-math/est9.html",
+     "/g8-math/rep9.html",
+     "/g8-math/pyth9.html"
     ],
     "games": []
    }

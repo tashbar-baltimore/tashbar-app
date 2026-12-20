@@ -1,5 +1,7 @@
 # Piece: The Sky Bridges 2.0 (math facts game; row G-E1G)
 
+> **MATH SEAT M4 (2026-12-20, session_01Ub8m74rdbD4AdrvAk2kRrp; HoS: "We'll 100% finish math").** Every level to GREAT-GAMES 4+. Done: no clock on a first road (the storm creeps, the fuse burns and crystals need speed only on roads he has passed); a story line for each of the 11 chapters and its payoff; gear for chapters 6-9 (light only); a light per later chapter and a calm starry night in the Star Bridge; a Storm Gate half way in chapters of 9+ roads. Fresh GREAT-GAMES review SKY-M4 under way. HANDOFF: `docs/v2-all/pieces/M4-HANDOFF.md`.
+
 > **RULES 17 (HoS 2026-12-17): every picture in this game is a real picture: our art library first, then Pixabay, then an order from the HoS's image account (the main cast and story pictures). Code draws only movement, light and effects. List every code-drawn stand-in in the HANDOFF and replace it.**
 >
 > **RULES 16 (HoS 2026-12-17): this game must be a great game.** It scores 4+ on every ingredient of `docs/v2-all/GREAT-GAMES.md` (story, suspense and a finale, movement, painted graphics, feel, dramatic mistakes, something new, progress, sound and music, the skill as the action). Score it before each review; lift the weakest first.

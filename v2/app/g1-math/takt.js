@@ -19,8 +19,10 @@
   var pad = function (n, t, say) { return { kind: 'pad', n: n - t * 10, max: 2, say: say || 'How many are left?', show: BG(eq(n, t) + ' = ?'), short: eq(n, t), why: why(n, t) }; };
   /* the right one, the ones taken by mistake, and one ten off */
   var pick = function (n, t) { var r = n - t * 10, o = n % 10, bad = o >= t ? n - t : r + 10;
-    var opts = [r, bad, r === 10 ? r + 10 : r - 10].map(String);
-    if (opts[1] === opts[0] || opts[1] === opts[2]) opts[1] = String(r + 10);
+    var off = (R(0, 1) && r >= 10) ? r - 10 : r + 10;   /* one ten off, up or down at random, so the right number is not always the middle (MISTAKES 3e) */
+    if (off === bad) off = r >= 10 ? (off > r ? r - 10 : r + 10) : r + 20;
+    var opts = [r, bad, off].map(String);
+    if (opts[1] === opts[0] || opts[1] === opts[2]) opts[1] = String(r + 20 === off ? r + 30 : r + 20);
     return G4.shuf({ kind: 'pick', say: 'Which is right?', show: BG(eq(n, t) + ' = ?'), opts: opts, right: 0, n: opts[0], short: 'which ' + eq(n, t), why: why(n, t) }); };
   /* n with ones 1-9 and at least t+1 tens, so the answer is never 0 and the 'took the ones' slip is a real number */
   var nt = function (t) { return R(t + 1, 9) * 10 + R(1, 9); };

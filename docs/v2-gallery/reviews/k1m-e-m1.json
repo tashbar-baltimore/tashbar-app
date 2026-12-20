@@ -1,0 +1,23 @@
+{
+ "batch": "K1M-E",
+ "reviewer": "fresh agent for seat M1, built none of it",
+ "date": "2026-12-20",
+ "how": "Read all of v2/app/g1-math/frev.js and worked every maker by hand over its whole random range. fact(on): a 4-7, b 1-3 (b reset to 1 when b >= a-1, so no 4+3), 4+2 to 7+3; never a double or next-door pair. fact(dbl): 4+4, 4+5, 5+5, 5+6, 6+6, 6+7, 7+7 (no addend of 3 or less, no 8 or 9). fact(ten): 9+4..9+7 and 8+4..8+6 (no 8+7). fact(back): 8-1 to 15-3. fact(think): taking 6-9, answer 2-8, never answer equal to number taken (12-6 gone), sum at most 17. way(): adding items offer the two other adding ways, count back offers two adding ways, think addition offers Count back (taking more than 3) plus one adding way; exactly one fits each. solve, hopOn (sum at most 10), hopBack, miss, fam (a, b differ so c-a=a and b-a=c are false), story (+ and - both 2-digit pad), the five big-moment links, we2 Who's right (Dovid, 14), the oops (both branches: 9+b is not 10+b; a-g is not g since h differs from g), mixed review and check set all give the right answer. Both K1M-D wrong answers are fixed. Ran mistakes.js g1-math/frev (0 found) and g2-math-pv.js with G2ONLY=g1-math/frev (FAILS 0, Done at 1366 with 3 stars).",
+ "supersedes": ["k1m-d-m1.json"],
+ "lessons": {
+  "g1-math/frev": {
+   "verdict": "Pass",
+   "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 3, "big": 4, "mistakes": 3, "mixed": 4, "check": 3, "walkaway": 4, "pictures": 4, "words": 4 },
+   "wrong_answers": [],
+   "notes": [
+    "K1M-D note 1 (3+3, 3+4 with Count on): FIXED. Doubles now start at 4+4, adding items offer only adding ways. No K1M-D wrong answer remains.",
+    "K1M-D note 2 (12-6=6 oops): FIXED. fact(think) never gives h = g.",
+    "K1M-D note 3 (sign gives it away): FIXED for adding and count back; think addition still pairs Count back with one adding way, acceptable.",
+    "Practice 3 / Check 3: 7 + 3 can come from fact(on) (a=7, b=3). A boy may say 7 needs 3 to make 10, so Make a ten also fits, though the lesson says make a ten is for an 8 or a 9. Rare (about 1 in 12 count-on items). Fix: cap b at 2 when a is 7, e.g. if (a + b === 10) b = 2.",
+    "Mistakes 3: in the oops, the wrong choices do not always fit the case. In the take-away case 'He gave 1 to the 9 but kept all b' names a 9 that is not in the problem (b is a random 3-7), and in the make-a-ten case 'He wrote down the number he took away' has nothing taken away, so a boy can answer by elimination. Answers are right and exactly one is right. Fix: give each case its own decoy, e.g. for take-away 'He took away instead of thinking addition' or 'He counted back 6 hops'.",
+    "Not scored: fam() decoy 'b - a = c' (e.g. 5 - 8 = 13) is a weak decoy; fine."
+   ]
+  }
+ },
+ "verdict": "Pass. g1-math/frev: no wrong answers; lowest score 3 (practice, mistakes, check), each with a note."
+}

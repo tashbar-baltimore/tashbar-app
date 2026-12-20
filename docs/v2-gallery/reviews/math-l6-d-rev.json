@@ -1,0 +1,153 @@
+{
+ "batch": "MATH-L6-D + L8-D",
+ "reviewer": "fresh review agent, built none of it",
+ "date": "2026-12-20",
+ "kind": "review",
+ "how": "Re-review after fixes. chkl6d.js N=300 on vol7, prob7, quad7: 37,800 items, 0 bad. chkl8d.js N=300 on est9, rep9, pyth9: 39,300 items, 0 bad. mistakes.js on all six: 0 found, 0 with parts not read. Read all six .js files in full; reasoned through every maker's range (distinct choices, one right, why matches) and worked by hand every fixed item (hookb, warm-ups, teach, Who's right?, big steps, oops and fix, mixed) and the checker's by-hand items. Re-checked every changed item (rep9 ONE list and why, prob7 step 4, I.two and done line, quad7 keep order and done line, est9 I.rug and skill line). pyth9: every triple in T verified, right-triangle decoys, est pair options, grid distance, corner, all five big steps. Looked at the vol7, est9 and pyth9 opening pictures.",
+ "lessons": {
+  "g6-math/vol7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "teach2 shows the same net picture in steps 2 and 3; highlighting one face of each colour pair in step 3 would show 'three matching pairs' better.",
+    "Opening picture is stacked fabric-covered boxes, not mishloach manos; it fits the boxes idea but not the exact story."
+   ]
+  },
+  "g6-math/prob7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 5,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 4,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "All earlier notes fixed (step 4 now 'at least one hei', 'second coin', done line adds 'Two at once: multiply').",
+    "Level 2 and 3 use I.count twice each; fine, but the 'at least one' case (7) is the hard one; the why explains it."
+   ]
+  },
+  "g6-math/quad7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 5,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Skill is still two skills in one lesson (inequalities and four quadrants); both taught well. Consider splitting later.",
+    "Quadrant picks now keep I to IV in order; done line adds 'Filled dot: equal too.'",
+    "Big moment has one inequality item out of six; fine."
+   ]
+  },
+  "g8-math/est9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "I.rug now asks 'The whole foot just above/below?' with 'k < sqrt(n) < ?' shown: one answer, fixed.",
+    "Picture still shows a long rectangular rug while the story is a square rug; art library has no square-rug picture. Pictures 3, not blocking.",
+    "Skill line now names between, nearest and to a tenth."
+   ]
+  },
+  "g8-math/rep9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 4,
+    "together": 5,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 5,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "The 1/12 why is fixed: 'Times 100 and times 1,000' for 0.08333...; the other nine values (all one digit before the repeat, incl. new 2/15, 7/18, 7/30, 1/45, values checked) say 'Times 10 and times 100'.",
+    "teach4 now goes 10x then 100x.",
+    "ONE list has 10 values; still a fixed pool, acceptable."
+   ]
+  },
+  "g8-math/pyth9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 4,
+    "pictures": 5,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "All ten triples in T verified (3-4-5 ... 20-21-29). Right-triangle pick: decoys c+1, c-1, c+2, c-2 are never a triple in any role. Est pick: sum of squares never a square, three distinct pairs. Grid distance and corner rope are always whole.",
+    "Big steps worked: 5, 10, 12 (13-5-12), 15 (9-12-15), 8 (17-15-8). Oops and fix (5) right. Mixed all right (5, 4/9, 3, 6).",
+    "Opening picture (boys holding a carpenter square on a sukkah corner) fits the story well.",
+    "Minor: 'Find the long side' sum is asked as 'Square each leg. Add them.' with no word 'hypotenuse' reminder after teach1; fine. Grid distance draws only from the first four triples, so Level 3 repeats values often."
+   ]
+  }
+ },
+ "result": "All six Pass. 0 marked answers wrong in 77,100 generated items; rep9's wrong 'why' is fixed. Open, not blocking: est9 picture is a rectangular rug (story says square), quad7 skill is a pair."
+}
