@@ -280,6 +280,12 @@ function panel(it) {
       '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
     colsShow(); if (!inp.cols.add) colTrade(-1, true);   /* a trade the ones column needs shows at once */
+  } else if (op === 'big' && it.lv === 'X3') {   /* M3 seat (GREAT-GAMES 10): the right order ON a step board: he taps the sign to do first, writes what that part makes, and the expression shrinks; a sign out of order is the miss */
+    const m = /<b>(.*?)<\/b>/.exec(H.show(it).html), toks = (m ? m[1] : '').match(/\d+|[+−×÷()\[\]]/g) || [];
+    inp.xs = { toks: toks.map(t => /\d/.test(t) ? Number(t) : t), at: -1, steps: 0 };
+    p.innerHTML = '<div class="yd-xs"><div class="yd-xse" id="xse"></div><div class="yd-xsh" id="xsh"></div></div>' + '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Next step', 'send', true);
+    p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
+    xsShow();
   } else if (op === 'big' && /^M[1247]$/.test(it.lv)) {   /* M3 seat (GREAT-GAMES 10, 5): big numbers ON a place chart: each digit he types slides in from the right, the others move up a place; under every digit H T O and under every group its period, so he sees where each digit lands */
     inp.rack = true;
     p.innerHTML = '<div class="yd-rack" id="rack"></div>' + '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
@@ -337,6 +343,7 @@ function tally() {
 function pileAt(i) { inp.at = i; document.querySelectorAll('.yd-pile').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); }
 function key(k) {
   if (!armed) return;
+  if (inp.xs) { const X = inp.xs; if (X.at < 0) { xsShow('Tap the sign to do first.'); return; } X.v = k === '⌫' ? (X.v || '').slice(0, -1) : ((X.v || '') + k).slice(0, 5); xsShow(); SFX.chisel(); return; }
   if (inp.ld) { const L = inp.ld; if (k === '⌫') L.q.pop(); else if (L.q.length < L.A.length - L.s0) L.q.push(Number(k)); ldShow(); SFX.chisel();
     const s = $('#send'); if (s) s.disabled = L.q.length < L.A.length - L.s0; return; }
   if (inp.op === 'stretch' || inp.op === 'div') { const i = inp.at, v = inp.parts[i];
@@ -388,6 +395,29 @@ function rackShow(added) { const el = $('#rack'); if (!el) return; const v = inp
     h += '<div class="yd-rg"><div class="yd-rd">' + [0, 1, 2].map(k => { const c = d[at + k], last = added && at + k === n - 1; return '<span class="yd-cc' + (c === ' ' ? ' yd-rempty' : '') + (last ? ' yd-cfly' : '') + '">' + (c === ' ' ? '' : c) + '</span>'; }).join('') + '</div>' +
       '<div class="yd-rl">' + ['H', 'T', 'O'].map(x => '<i>' + x + '</i>').join('') + '</div><div class="yd-rp">' + PERIOD[g] + '</div></div>'; }
   el.innerHTML = h; }
+/* the step board: which sign comes first (innermost brackets; in them × ÷ before + −, left to right) */
+const XP = { '×': 2, '÷': 2, '+': 1, '−': 1 };
+function xsFirst(t) { let lo = 0, hi = t.length; for (let i = 0; i < t.length; i++) { if (t[i] === '(' || t[i] === '[') lo = i + 1; if (t[i] === ')' || t[i] === ']') { hi = i; break; } }
+  let best = -1; for (let i = lo; i < hi; i++) if (XP[t[i]] && (best < 0 || XP[t[i]] > XP[t[best]])) best = i; return best; }
+function xsCalc(a, o, b) { return o === '×' ? a * b : o === '÷' ? a / b : o === '+' ? a + b : a - b; }
+function xsAll(t) { t = t.slice(); for (let g = 0; g < 20 && t.length > 1; g++) { const i = xsFirst(t); if (i < 0) break; t.splice(i - 1, 3, xsCalc(t[i - 1], t[i], t[i + 1])); for (let j = 0; j < t.length - 2; j++) if ((t[j] === '(' || t[j] === '[') && typeof t[j + 1] === 'number' && (t[j + 2] === ')' || t[j + 2] === ']')) t.splice(j, 3, t[j + 1]); } return t[0]; }
+function xsShow(say) { const X = inp.xs, el = $('#xse'); if (!el) return;
+  el.innerHTML = X.toks.map((t, i) => XP[t] ? '<button class="yd-xop' + (i === X.at ? ' on' : '') + '" data-i="' + i + '">' + t + '</button>' : i === X.at - 1 || i === X.at + 1 ? '<span class="yd-xn on">' + t + '</span>' : '<span class="yd-xn">' + t + '</span>').join('');
+  if (X.at >= 0) { const sl = document.createElement('span'); sl.className = 'yd-xv'; sl.textContent = '= ' + (X.v || '?'); el.appendChild(sl); }
+  el.querySelectorAll('.yd-xop').forEach(b => b.onclick = () => xsTap(+b.dataset.i));
+  const one = X.toks.length === 1; $('#xsh').textContent = say || (one ? 'Done! Send it.' : X.at < 0 ? 'Tap the sign to do first.' : 'What does it make?');
+  const s = $('#send'); if (s) { s.textContent = one ? 'Send the slip' : 'Next step'; s.disabled = !(one || (X.at >= 0 && X.v)); }
+  W.relabel(0, one ? fmt(X.toks[0]) : '?'); }
+function xsTap(i) { if (!armed) return; const X = inp.xs, want = xsFirst(X.toks);
+  if (i === want || (X.toks[i] === X.toks[want] && XP[X.toks[i]] && false)) { X.at = i; X.v = ''; SFX.block(true); xsShow(); return; }
+  /* out of order: the miss (RULES 15: what his order would have made, on the wagon sign) */
+  const t = X.toks.slice(); let wrong = null; if (typeof t[i - 1] === 'number' && typeof t[i + 1] === 'number') { t.splice(i - 1, 3, xsCalc(t[i - 1], t[i], t[i + 1])); wrong = xsAll(t); }
+  const right = xsAll(X.toks); if (wrong == null || wrong === right || !Number.isInteger(wrong) || wrong < 0) wrong = right + 1;
+  send(String(wrong), $('#send')); }
+function xsNext() { const X = inp.xs; if (X.toks.length === 1) return send(String(X.toks[0]), $('#send'));
+  if (X.at < 0 || !X.v) return; const t = X.toks; t.splice(X.at - 1, 3, Number(X.v));
+  for (let j = 0; j < t.length - 2; j++) if ((t[j] === '(' || t[j] === '[') && typeof t[j + 1] === 'number' && (t[j + 2] === ')' || t[j + 2] === ']')) t.splice(j, 3, t[j + 1]);
+  X.at = -1; X.v = ''; X.steps++; SFX.stone && SFX.stone(false); xsShow(); }
 function orderTap(i) {
   if (!armed) return; const at = inp.picks.indexOf(i);
   if (at >= 0) inp.picks.splice(at); else inp.picks.push(i);
@@ -400,6 +430,7 @@ function sendNow() {
   if (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') return send(String(inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
   if (op === 'part') return send(String(inp.h * 100 + inp.t * 10 + inp.o - inp.known), $('#send'));
   if (op === 'hop') { const k = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o - inp.start; inp.made = inp.start + k; return send(k ? (k > 0 ? '+' : '-') + Math.abs(k) : '0', $('#send')); }   /* the jump is read from what he did */
+  if (inp.xs) return xsNext();
   if (op === 'div' && inp.ld) { const w = ldWork(inp.ld); return send(Number(inp.ld.q.join('')) + ' R ' + w.left, $('#send')); }
   if (op === 'div') return send(Number(inp.parts[0]) + ' R ' + Number(inp.parts[1]), $('#send'));
   if (op === 'stretch') return send(inp.parts.map(Number).filter(x => x).join(' + ') || '0', $('#send'));

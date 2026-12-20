@@ -111,6 +111,15 @@ module.exports = async function (browser) {
           const left = await pg.evaluate(() => ((document.querySelector('.yd-ldr b') || {}).textContent || '').trim()); if (left !== r[1]) out.fails.push('Yard taps ' + lv + ': the board left ' + left + ', the answer is R ' + r[1]); }
         else if (it.op === 'div') { const r = String(B.judge(it.lv, it.i, '').right).split(' R ');   /* he writes how many each, then what is left */
           for (let j = 0; j < 2; j++) { await pg.click('.yd-pile[data-i="' + j + '"]'); for (const c of r[j]) await pg.click('.yd-key[data-k="' + c + '"]'); } }
+        else if (it.lv === 'X3') {   /* M3: the step board: tap the sign that comes first, write what it makes, until one number is left */
+          if (!await pg.$('.yd-xs')) out.fails.push('Yard taps X3: no step board');
+          for (let g = 0; g < 8 && await pg.$('.yd-xop'); g++) {
+            const t = await pg.evaluate(() => [...document.querySelectorAll('#xse > *')].filter(e => !e.classList.contains('yd-xv')).map(e => e.textContent)), P = { '×': 2, '÷': 2, '+': 1, '−': 1 };
+            let lo = 0, hi = t.length; for (let i = 0; i < t.length; i++) { if (t[i] === '(' || t[i] === '[') lo = i + 1; if (t[i] === ')' || t[i] === ']') { hi = i; break; } }
+            let b = -1; for (let i = lo; i < hi; i++) if (P[t[i]] && (b < 0 || P[t[i]] > P[t[b]])) b = i;
+            const x = +t[b - 1], y = +t[b + 1], v = t[b] === '×' ? x * y : t[b] === '÷' ? x / y : t[b] === '+' ? x + y : x - y;
+            await pg.click('.yd-xop[data-i="' + b + '"]'); for (const c of String(v)) await pg.click('.yd-key[data-k="' + c + '"]'); await pg.click('#send'); }
+          if (await pg.evaluate(() => document.querySelector('#xse').textContent.trim()) !== String(B.judge(it.lv, it.i, '').right)) out.fails.push('Yard taps X3: the steps did not end at the answer'); }
         else if (it.op === 'big') { const cols = await pg.$('.yd-cols'), r = String(B.judge(it.lv, it.i, '').right).replace(/\D/g, '');   /* M5/M6 (seat M3): a column board, filled from the ones column left */
           if ((it.lv === 'M5' || it.lv === 'M6') && !cols) out.fails.push('Yard taps ' + lv + ': no column board');
           for (const c of (cols ? r.split('').reverse() : r.split(''))) await pg.click('.yd-key[data-k="' + c + '"]');
