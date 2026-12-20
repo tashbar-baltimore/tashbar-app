@@ -66,7 +66,7 @@
         why: 'Across first: ' + sg(p[0]) + (p[0] < 0 ? ' (left)' : ' (right)') + '. Then ' + (p[1] < 0 ? 'down' : 'up') + ': ' + sg(p[1]) + '. <b>' + P(p[0], p[1]) + '</b>.' }); },
     /* which quadrant? */
     quad: function () { var q = kb(4, 'qd'), p = pt(q), Qn = ['I', 'II', 'III', 'IV'];
-      return { kind: 'pick', say: 'Which quadrant is it in?', show: B(P(p[0], p[1])) + grid([], true), opts: Qn.slice(), right: q, n: Qn[q], short: 'quadrant ' + P(p[0], p[1]),
+      return { kind: 'pick', keep: true, say: 'Which quadrant is it in?', show: B(P(p[0], p[1])) + grid([], true), opts: Qn.slice(), right: q, n: Qn[q], short: 'quadrant ' + P(p[0], p[1]),
         why: (p[0] < 0 ? 'Left' : 'Right') + ' and ' + (p[1] < 0 ? 'down' : 'up') + ': quadrant <b>' + Qn[q] + '</b>.' }; },
     /* distance between two points on one line */
     dist: function () { var across = R(0, 1), a = R(1, 5), b = R(1, 5), c = R(-5, 5), cross = kb(2, 'ds'), p, q, d;
@@ -137,7 +137,7 @@
     PV.ask(sc, { kind: 'pick', say: 'He put (−2, 3) here. What went wrong?', show: grid([[3, -2]]) + G4.oopsShow(PIC.binyamin, 'Binyamin', '(−2, 3) ?'),
       opts: ['He swapped them. Go across −2, then up 3.', 'He forgot the minus sign. It goes at (2, 3).', 'Nothing. His dot is at (−2, 3), right.'], right: 0, n: 'swapped',
       why: 'His dot is 3 across and 2 down: (3, −2). Across first: −2.', pay: 'Across first!' }, 'learn', function () {
-      PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Fix it. Which quadrant is (−2, 3) in?', show: grid([], true), opts: ['I', 'II', 'III', 'IV'], right: 1, n: 'II', short: 'fix', why: 'Left and up: <b>II</b>.' }), 'learn', PV.go);
+      PV.ask(sc, { kind: 'pick', keep: true, say: 'Fix it. Which quadrant is (−2, 3) in?', show: grid([], true), opts: ['I', 'II', 'III', 'IV'], right: 1, n: 'II', short: 'fix', why: 'Left and up: <b>II</b>.' }, 'learn', PV.go);
     });
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
@@ -150,6 +150,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Across first, then <em>up or down</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your places on Zeidy\'s map', home: 'Draw a map of your street. Put your house at (0, 0).' }, bx);
+  G4.done(S, { say: 'Across, then <em>up or down</em>. Filled dot: equal too.', pic: PIC.scene, alt: PIC.alt, title: 'Your places on Zeidy\'s map', home: 'Draw a map of your street. Put your house at (0, 0).' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-quad7', skill: 'I can graph an inequality on a number line and name points in all four quadrants.', builds: 'Level 6: negative numbers', grower: { label: 'Places found', slots: 40 }, screens: S }); });
 })();

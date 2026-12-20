@@ -80,7 +80,7 @@ function checkItem(it) {
     return one(it, it.opts.map(o => near(W[o], p)), 'likely'); }
   const SIZE = s => /dreidel/.test(s) ? 4 : /coin/.test(s) ? 2 : /number cube/.test(s) ? 6 : (s.match(/(\d) equal parts/) || [])[1] ? +s.match(/(\d) equal parts/)[1] : NaN;
   if (/How many outcomes in all/.test(say) && (m = txt.match(/^Spin or toss (.*) and (.*)\.$/))) { const A = SIZE(m[1]), B2 = /another one/.test(m[2]) ? A : SIZE(m[2]); return key(A * B2); }
-  if ((m = txt.match(/Spin or toss a (\w+(?: cube)?) and a (\w+(?: cube)?)\. You want/))) return key(SIZE(m[1]) * SIZE(m[2]));
+  if ((m = txt.match(/Spin or toss a (\w+(?: cube)?) and a (?:second )?(\w+(?: cube)?)\. You want/))) return key(SIZE(m[1]) * SIZE(m[2]));
   const tb = tableOf(show);
   if (tb && (m = say.match(/How many: (.*)\?$|How many outcomes|at least one (\w+)|show a (\w+)/))) { if (tb.length !== 16 || new Set(tb).size !== 16) return fail(it, 'table not 16 different');
     const e = say; let f;

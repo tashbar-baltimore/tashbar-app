@@ -1648,9 +1648,11 @@
      },
      {
       "skill": "Measure: cups, pints, quarts, pounds, kilograms",
-      "lesson": "",
+      "lesson": "/g2-math/cap1.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "code": "MATH.MEAS.L03.05",
+      "game": "none yet: no game practices cups, pints, quarts and weight (asked seat M5: a Market Street level, the milk and flour shop)"
      },
      {
       "skill": "Times: equal groups, x2, x5, x10 (her Book 4 starts here)",
@@ -2500,7 +2502,7 @@
       "plan": "/g6-math/vol7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "planned: Level 6 batch 4 (docs/v2-all/pieces/math.md)"
+      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
      },
      {
       "skill": "Probability: simple and compound events",
@@ -2510,7 +2512,7 @@
       "plan": "/g6-math/prob7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "planned: Level 6 batch 4 (docs/v2-all/pieces/math.md)"
+      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
      },
      {
       "skill": "Inequalities; graph on the coordinate plane",
@@ -2520,7 +2522,7 @@
       "plan": "/g6-math/quad7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "planned: Level 6 batch 4 (docs/v2-all/pieces/math.md)"
+      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
      }
     ],
     "7": [
@@ -2752,7 +2754,8 @@
       "code": "MATH.NUM.L09.03",
       "plan": "/g8-math/est9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
      },
      {
       "skill": "Repeating decimals to fractions",
@@ -2761,7 +2764,8 @@
       "code": "MATH.NUM.L09.04",
       "plan": "/g8-math/rep9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
      },
      {
       "skill": "The Pythagorean theorem and the distance formula",
@@ -2770,7 +2774,8 @@
       "code": "MATH.GEO.L09.03",
       "plan": "/g8-math/pyth9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
      },
      {
       "skill": "Angles, congruent triangles, transformations",

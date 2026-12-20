@@ -18,13 +18,13 @@
   var Q = '<span style="color:#e0452b">?</span>';
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
   var gcd = function (a, b) { return b ? gcd(b, a % b) : a; };
-  var bar = function (s) { return '<span style="text-decoration:overline">' + s + '</span>'; };
+  var bar = function (s) { return '<span style="border-top:3px solid currentColor;padding-top:2px">' + s + '</span>'; };
   /* 0.ddd... and 0.ababab... written out */
   var rep1 = function (d) { return '0.' + d + d + d + d + '...'; };
   var rep2 = function (ab) { return '0.' + ab + ab + ab + '...'; };
   var two = function () { var ab; do { ab = R(10, 98); } while (ab % 11 === 0 || gcd(ab, 99) === 1 && R(0, 1)); return ab; };   /* never 11, 22 ...: those are one digit repeating */
   var simple = function (a, b) { var g = gcd(a, b); return (a / g) + '/' + (b / g); };
-  var ONE = [[1, 6, '0.1666...'], [1, 12, '0.08333...'], [1, 15, '0.0666...'], [1, 18, '0.0555...'], [1, 30, '0.0333...'], [5, 6, '0.8333...']];
+  var ONE = [[1, 6, '0.1666...'], [1, 12, '0.08333...'], [1, 15, '0.0666...'], [2, 15, '0.1333...'], [1, 18, '0.0555...'], [7, 18, '0.3888...'], [1, 30, '0.0333...'], [7, 30, '0.2333...'], [1, 45, '0.0222...'], [5, 6, '0.8333...']];
   var bagK = {}, kb = function (n, id) { var b = bagK[id] = bagK[id] || []; if (!b.length) { for (var i = 0; i < n; i++) b.push(i); b.sort(function () { return Math.random() - .5; }); } return b.pop(); };
   var I = {
     /* divide: which digits repeat? */
@@ -50,7 +50,7 @@
     /* a digit before the repeat: 1/? */
     mixed: function () { var o = ONE[R(0, ONE.length - 1)], top = o[0] !== 1;
       return { kind: 'pad', n: top ? o[0] : o[1], max: 2, say: top ? 'Fill in the top.' : 'Fill in the bottom.', show: Bs(o[2] + ' = ' + (top ? Q + '/' + o[1] : '1/' + Q)), short: o[2],
-        why: 'x = ' + o[2] + '. Times 10 and times 100, take away, then simplify: <b>' + o[0] + '/' + o[1] + '</b>. Check: ' + o[0] + ' ÷ ' + o[1] + ' = ' + o[2] + '.' }; },
+        why: 'x = ' + o[2] + '. Times ' + (o[2].length > 9 ? '100 and times 1,000' : '10 and times 100') + ', take away, then simplify: <b>' + o[0] + '/' + o[1] + '</b>. Check: ' + o[0] + ' ÷ ' + o[1] + ' = ' + o[2] + '.' }; },
     /* check by dividing back */
     back: function () { var d = R(1, 8), g = gcd(d, 9);
       return { kind: 'pad', n: d, max: 1, say: 'Divide back. Which digit repeats?', show: Bs(d / g + '/' + 9 / g + ' = 0.' + Q + Q + Q + '...'), short: 'back ' + d + '/9',
@@ -91,8 +91,8 @@
       ['The bar shows the digits that repeat.', 'Two digits repeat: 27 over 99.', 'Divide top and bottom by 9: 3/11.'], 'Two digits repeat: over 99.');
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: a digit first', run: function (sc) {
-    G4.worked(sc, 'A digit <em>before</em> the repeat.', [Bs('x = 0.1666...'), Bs('100x = 16.666...'), Bs('10x = 1.666...'), Bs('90x = 15'), Bs('x = 15/90 = 1/6')],
-      ['Call it x.', 'Times 100.', 'Times 10. The 6s line up.', 'Take away: the 6s are gone.', 'Divide, then simplify: 1/6.'], 'Line up the repeats, then take away.');
+    G4.worked(sc, 'A digit <em>before</em> the repeat.', [Bs('x = 0.1666...'), Bs('10x = 1.666...'), Bs('100x = 16.666...'), Bs('90x = 15'), Bs('x = 15/90 = 1/6')],
+      ['Call it x.', 'Times 10.', 'Times 100. The 6s line up.', 'Take away: the 6s are gone.', 'Divide, then simplify: 1/6.'], 'Line up the repeats, then take away.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One digit repeats: over 9.', false]; PV.ask(sc, I.one(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Does it end, or repeat?', true];
