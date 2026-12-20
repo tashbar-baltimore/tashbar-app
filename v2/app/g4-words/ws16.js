@@ -27,13 +27,13 @@ sortSay: 'Sort by how the word changed.', sortHint: 'Tap 🔊. What changed in t
 hook: { label: 'Baking', title: 'Before you add ed.', pic: '/pics/chocolate-chip-cookies.webp', alt: 'A white bowl full of chocolate chip cookies',
  pair: [ { text: 'Mendy <b>baked</b> cookies.', pic: '/pics/chocolate-chip-cookies.webp', alt: 'A white bowl full of chocolate chip cookies' },
          { text: 'The frog <b>hopped</b> away.', pic: '/pics/bullfrog.webp', alt: 'A green bullfrog sitting at the edge of a pond' } ],
- point: 'Bake ends in e: drop the e, then add ed. Hop has a short vowel and one last consonant: double the p.' },
+ point: 'Bake ends in e: drop the e, then add ed. Hop has a short vowel and one p at the end: double the p.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The bunny was ___ in the grass.</p>', opts: ['hoping', 'hopping'], right: 1, n: 'hopping',
  why: 'Hop has a short o, so double the p: <b>hopping</b>. Hoping means wishing!', pay: 'Short vowel: double it!' },
 teach: [
- { label: 'double', title: 'Watch me spell <em>skipping</em>.', parts: ['skip', 'p', 'ing'], notes: ['The base word: <b>skip</b>. Short i, one p.', 'Short vowel, one consonant? Double it (but never x or w: fixing, snowing). Add another <b>p</b>.', 'Add <b>ing</b>.'], end: 'skip + p + ing: skipping.' },
+ { label: 'double', title: 'Watch me spell <em>skipping</em>.', parts: ['skip', 'p', 'ing'], notes: ['The base word: <b>skip</b>. Short i, one p.', 'Short vowel, then one last letter? Double it (but never x or w: fixing, snowing). Add another <b>p</b>.', 'Add <b>ing</b>.'], end: 'skip + p + ing: skipping.' },
  { label: 'drop e', title: 'Now <em>saving</em>.', parts: ['sav', 'ing'], notes: ['The base word is <b>save</b>. It ends in silent e. Drop it: <b>sav</b>.', 'Add <b>ing</b>.'], end: 'Save, drop the e: saving.' },
- { label: 'just add', title: 'Now <em>jumped</em>.', parts: ['jump', 'ed'], notes: ['The base word: <b>jump</b>. It ends in two consonants.', 'Nothing to change. Just add <b>ed</b>.'], end: 'jump + ed: jumped.' }
+ { label: 'just add', title: 'Now <em>jumped</em>.', parts: ['jump', 'ed'], notes: ['The base word: <b>jump</b>. It ends in two letters that are not vowels: m, p.', 'Nothing to change. Just add <b>ed</b>.'], end: 'jump + ed: jumped.' }
 ],
 who: { kind: 'who', say: 'How do you spell "ripped"? Who’s right?', show: '<p class="spsent">My bag ___ on the fence.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'riped' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'ripped' } ], right: 1, c: 'ript',
@@ -43,7 +43,7 @@ par: { who: 'Mendy', pic: '/pics/chocolate-chip-cookies.webp', alt: 'A bowl of c
  text: 'On Friday we were bakeing cookies. I taped the pan to check it. Then I tastted one. Yossi came skiping in. He smilled at me. We are saveing some for Shabbos.',
  fix: [['bakeing', 'baking'], ['taped', 'tapped'], ['tastted', 'tasted'], ['skiping', 'skipping'], ['smilled', 'smiled'], ['saveing', 'saving']] },
 oops: { say: 'Avi spelled melting as meltting. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'The snow is <b>meltting</b>.', opts: ['Melt ends in two consonants. Just add ing.', 'Melt has a silent e.', 'Melting needs two l’s.'], right: 0, n: 'ing',
- why: 'In a short word, double only after one short vowel and one consonant. Melt + ing: <b>melting</b>.', pay: 'Just add!', w: 'melting' },
+ wrote: 'The snow is <b>meltting</b>.', opts: ['Melt ends in l and t. Just add ing.', 'Melt has a silent e.', 'Melting needs two l’s.'], right: 0, n: 'ing',
+ why: 'In a short word, double only after one short vowel and one last letter. Melt + ing: <b>melting</b>.', pay: 'Just add!', w: 'melting' },
 done: { say: 'I can add ed and ing!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });
