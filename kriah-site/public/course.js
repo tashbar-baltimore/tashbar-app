@@ -301,7 +301,7 @@ const stepOf = id => { const [k,x] = [id.slice(0,id.indexOf(':')), id.slice(id.i
 /* ---------- the memory picture, look-alikes and the "meet" card ---------- */
 const TWINS = [['בּ','כּ','Beis has a corner. Kaf is round.'],['ב','כ','Veis has a corner. Chaf is round.'],['ד','ר','Daled has a corner. Reish is round.'],['ה','ח','Hei has a window open. Ches is closed.'],
  ['ח','ת','Suf has a foot. Ches does not.'],['ו','ז','Zayin has a hat. Vov does not.'],['ו','ן','Nun at the end goes down low.'],['ו','י','Yud is short and stays up top.'],['ג','נ','Gimmel has a foot. Nun does not.'],
- ['ט','מ','Tes opens at the top. Mem opens at the bottom.'],['ס','ם','Samech is round. Mem at the end is a box.'],['ע','צ','Tzadik has a straight back. Ayin does not.'],['ד','ך','Chaf at the end goes down low.'],
+ ['ט','מ','Tes opens at the top. Mem opens at the bottom.'],['ס','ם','Samech is round. Mem at the end is a box.'],['ז','ן','Zayin has a hat. Nun at the end goes down low.'],['ה','תּ','Hei has a window open. Tuf has a foot.'],['ח','תּ','Tuf has a foot. Ches does not.'],['ע','צ','Tzadik has a straight back. Ayin does not.'],['ד','ך','Chaf at the end goes down low.'],
  ['בּ','ב','Dot: b. No dot: v.'],['כּ','כ','Dot: k. No dot: ch.'],['פּ','פ','Dot: p. No dot: f.'],['תּ','ת','Dot: t. No dot: s.'],['שׁ','שׂ','Dot on the right: sh. Dot on the left: s.'],
  ['kometz','pasach','Kometz is a little T: aw. Pasach is a flat line: ah.'],['segol','tzeirei','Segol: three eggs, eh. Tzeirei: two eggs, ay.'],['chirik','tzeirei','Chirik: one dot, ee. Tzeirei: two dots, ay.'],['cholam','shuruk','Dot up high: o. Dot in the Vov: oo.']];
 /* PRACTICE: a quick look-alike drill in the warm-up (points, not reading; never scored). The pair he really mixes up (his look-alike
@@ -359,7 +359,9 @@ function lesson(i, S, day){
     out.ido=[]; out.wedo=[]; out.youdo=uniq(unitWords.slice(0,6).concat(pool.slice(0,8-Math.min(6,unitWords.length)), older.slice(0,2))).slice(0,10);
     out.words=unitWords.slice(0,4); out.check=uniq(unitWords.slice(6,9).concat(pool.slice(8,12))).slice(0,6); if(s.u===8){ out.youdo=PHRASES.concat(MORE); out.check=shuffle(PHRASES.concat(MORE),R).slice(0,4); } const FXc = fixed(s.id); if(FXc) useFixed(out, FXc, s, C, R); return out; }
   const FX = fixed(s.id);
-  out.kind='lesson'; out.meet = s.n.filter(t=>!NEK[t]).concat(s.n.filter(t=>NEK[t])).map(t=>meet(t, K0));   // LESSON-POLISH: letters first, then the nekudah that sits under them (lesson ids keep s.n's order)
+  const strip = x => x.replace(/\u05BC/g,''), howTell = (a,b) => { const k = (x,y) => [x,y].sort().join(), t = TWINS.find(x=>k(x[0],x[1])===k(a,b)) || TWINS.find(x=>k(x[0],x[1])===k(strip(a),strip(b))); return t ? t[2] : 'Look close. They are not the same.'; };
+  const cmpMeet = s.cmp ? s.cmp.flatMap(g=>g.flatMap((a,j)=>g.slice(j+1).map(b=>({kind:'tw', t:a, glyph:a+' '+b, name:NAME[a]+' or '+NAME[b], twins:[[a,b,howTell(a,b)]], twinOnly:true})))) : [];   /* side by side: each look-alike pair together (LADDER Part A) */
+  out.kind='lesson'; out.meet = s.n.filter(t=>!NEK[t]).concat(s.n.filter(t=>NEK[t])).map(t=>meet(t, K0)).concat(cmpMeet);   // LESSON-POLISH: letters first, then the nekudah that sits under them (lesson ids keep s.n's order)
   const real = WORDS.filter(w=>can(w.show,K)), realNew = shuffle(real.filter(w=>s.n.some(x=>uses(w,x))), R), pool = [];
   const newPool = pool.filter(it=>s.n.some(x=>uses(it,x))), oldPool = pool.filter(it=>!s.n.some(x=>uses(it,x)));
   const easy = newPool.filter(x=>x.kind==='beat'), hard = newPool.filter(x=>x.kind!=='beat');

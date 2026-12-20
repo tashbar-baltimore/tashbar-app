@@ -91,73 +91,95 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew name or word** (column "Hebrew"): the machine voice is silent on those today, so a boy who cannot read hears nothing when those lessons open until they are recorded. They need a reader who says the Hebrew names the Ashkenazi way (Alef, Beis, Kometz ...): the rebbe, or someone he chooses. 
 | id | Lesson title | Words | Hebrew |
 |---|---|---|---|
-| hook-1 | Meet Alef, Beis and Kometz | Alef, Beis, Kometz. Let's read! | yes |
-| hook-2 | Meet Veis | Veis is Beis without the dot: v! | yes |
-| hook-3 | Meet Gimmel | Gimmel walks with one foot out. g! | yes |
-| hook-4 | A letter at the end | The last letter closes it! |  |
-| hook-5 | Meet Daled | Daled has a corner on top. d! | yes |
-| hook-6 | Meet Hei | Hei has a little window open. h! | yes |
-| hook-7 | Meet Vov | Vov: a line with a head. v! | yes |
-| hook-8 | Meet Zayin | Zayin wears a hat. z! | yes |
-| hook-9 | Meet Ches | Ches has no window on top. ch! | yes |
-| hook-10 | Meet Tes | Tes is a basket. t! | yes |
-| hook-11 | The Fortress gate | Read these. The gate opens! |  |
-| hook-12 | Meet Yud | Yud: tiny, up high. y! | yes |
-| hook-13 | Meet Kaf | Kaf is round. k! | yes |
-| hook-14 | Meet Chaf | Chaf is Kaf without the dot: ch! | yes |
-| hook-15 | Meet Chaf at the end | Chaf at the end goes down low. | yes |
-| hook-16 | Meet Lamed | Lamed: the tallest letter. l! | yes |
-| hook-17 | Meet Mem | Mem opens at the bottom. m! | yes |
-| hook-18 | Meet Mem at the end | Mem at the end: a box. m! | yes |
-| hook-19 | Meet Nun | Nun bows like a boy. n! | yes |
-| hook-20 | Meet Nun at the end | Nun at the end: tall. n! | yes |
-| hook-21 | Meet Samech | Samech is round all around. s! | yes |
-| hook-22 | The Bridge gate | Read them all. Cross the bridge! |  |
-| hook-23 | Meet Ayin | Ayin is quiet. Its nekudah talks. | yes |
-| hook-24 | Meet Pei | Pei has a dot inside. p! | yes |
-| hook-25 | Meet Fei | Fei is Pei without the dot: f! | yes |
-| hook-26 | Meet Fei at the end | Fei at the end goes down low. | yes |
-| hook-27 | Meet Tzadik | Tzadik: straight back, arms up! | yes |
-| hook-28 | Meet Tzadik at the end | Tzadik at the end goes down straight. | yes |
-| hook-29 | Meet Kuf | Kuf's leg goes down low. k! | yes |
-| hook-30 | Meet Reish | Reish is round. r! | yes |
-| hook-31 | Meet Shin | Shin: dot on the right. sh! | yes |
-| hook-32 | Meet Sin | Sin: dot on the left. s! | yes |
-| hook-33 | Meet Tuf | Tuf: two legs, a dot. t! | yes |
-| hook-34 | Meet Suf | Suf is Tuf without the dot: s! | yes |
-| hook-35 | The Golden Gate | Read it all. The gate opens! |  |
-| hook-36 | Meet Pasach | Pasach: a flat line. ah! | yes |
-| hook-37 | Quiet letters at the end | Quiet letters at the end. Shhh! |  |
-| hook-38 | Meet Chirik | Chirik: one little dot. ee! | yes |
-| hook-39 | The helper Yud | A Yud that just helps! | yes |
-| hook-40 | The Tower door | Read these. The Tower opens! |  |
-| hook-41 | Meet Segol | Segol is three eggs: eh! | yes |
-| hook-42 | Meet Tzeirei | Tzeirei: two eggs. ay! | yes |
-| hook-43 | The Tower Garden gate | Show me eh and ay! | yes |
-| hook-44 | Meet Cholam | Cholam: a dot up high. o! | yes |
-| hook-45 | Vov with a dot on top | A Vov with a dot on top: o! | yes |
-| hook-46 | Meet Kubutz | Kubutz slides down. oo! | yes |
-| hook-47 | Meet Shuruk | A dot in the Vov: oo! | yes |
-| hook-48 | The Tower top | Read from the tower top! |  |
-| hook-49 | Meet Sheva | Sheva: a tiny, quick sound. | yes |
-| hook-50 | The quiet Sheva | Sheva stops the beat! | yes |
-| hook-51 | Chaf at the end with a Sheva | Chaf at the end: ch! | yes |
-| hook-52 | Across the bridge | Long words! Cross the bridge! |  |
-| hook-53 | Chataf | Chataf: a quick nekudah! | yes |
-| hook-54 | Pasach at the end | Pasach at the end comes first: roo-ach! | yes |
-| hook-55 | The dot that works twice | A dot that works twice! |  |
-| hook-56 | Kometz Katan | A secret: sometimes Kometz says o. | yes |
-| hook-57 | The Hall of Secrets | You know every secret. Prove it! |  |
-| hook-58 | Modeh Ani | The first words every morning. |  |
-| hook-59 | Modeh Ani, part 2 | Now the end of Modeh Ani. | yes |
-| hook-60 | Mah Tovu | What we say walking into shul. | yes |
-| hook-61 | Torah Tziva | The first pasuk a child learns. | yes |
-| hook-62 | The Siddur Palace | Read like a real Yid in shul! | yes |
-| hook-63 | Bereishis | The first words of the Torah! | yes |
-| hook-64 | Day one: light | Let there be light! |  |
-| hook-65 | Day two: the sky | Water above, water below. |  |
-| hook-66 | Day three: dry land | The water gathers. Dry land! |  |
-| hook-67 | The Chumash Hall | Read Bereishis like a talmid! | yes |
+| hook n:א+בּ | Meet Alef and Beis | Alef and Beis. Look at them! | yes |
+| hook n:ג+ד | Meet Gimmel and Daled | Gimmel has a foot. Daled has a corner. | yes |
+| hook n:ה+ו | Meet Hei and Vov | Hei has a window. Vov is a line. | yes |
+| hook n:ז+ח | Meet Zayin and Ches | Zayin wears a hat. Ches is closed. | yes |
+| hook n:ט | Meet Tes | Tes is a basket. | yes |
+| hook cmp:ו+ז | Side by side: Vov and Zayin | Vov or Zayin? Look at the hat! | yes |
+| hook check:fortress | The Fortress gate | Show me the letters. The gate opens! | yes |
+| hook n:י+כּ+ך | Meet Yud, Kaf and Chaf at the end | Yud is tiny. Kaf is round. | yes |
+| hook n:ל+מ+ם | Meet Lamed, Mem and Mem at the end | Lamed is tall. Mem has two forms. | yes |
+| hook n:נ+ן | Meet Nun and Nun at the end | Nun bows. At the end it stands tall. | yes |
+| hook n:ס | Meet Samech | Samech is round all around. | yes |
+| hook cmp:בּ+כּ | Side by side: Beis and Kaf | Look close. Which one is it? |  |
+| hook cmp:ן+ם | Side by side: Nun and Mem at the end | Look close. Which one is it? |  |
+| hook check:fortress2 | The Bridge gate | Show me them all. Cross the bridge! | yes |
+| hook n:ע+פּ+ף | Meet Ayin, Pei and Fei at the end | Ayin, Pei, and Fei at the end. | yes |
+| hook n:צ+ץ+ק | Meet Tzadik, Tzadik at the end and Kuf | Tzadik has a straight back. | yes |
+| hook n:ר+שׁ | Meet Reish and Shin | Reish is round. Shin has three heads. | yes |
+| hook n:תּ | Meet Tuf | Tuf has two legs and a dot. | yes |
+| hook cmp:ר+ת | Side by side: Daled and Reish | Look close. Which one is it? |  |
+| hook n:ב+כ | Dot or no dot: Veis and Chaf | No dot! Veis and Chaf. | yes |
+| hook n:פ+ת+שׂ | Dot or no dot: Fei, Suf and Sin | No dot: Fei, Suf. Dot on the left: Sin. | yes |
+| hook check:letters3 | The Golden Gate | Show me every letter. The gate opens! |  |
+| hook n:kometz+pasach | Meet Kometz and Pasach | Kometz and Pasach. Now you read! | yes |
+| hook set:b1:2 | Kometz and Pasach: Vov to Tes | Kometz and Pasach: Vov to Tes! | yes |
+| hook set:b1:3 | Kometz and Pasach: Yud to Samech | Kometz and Pasach: Yud to Samech! | yes |
+| hook set:b1:4 | Kometz and Pasach: Ayin to Tuf | Kometz and Pasach: Ayin to Tuf! | yes |
+| hook set:b1:5 | Kometz and Pasach: no dot | Kometz and Pasach: no dot! | yes |
+| hook n:closed | A letter at the end | The last letter closes it! | yes |
+| hook n:quiet | Quiet letters at the end | Quiet letters at the end. Shhh! | yes |
+| hook n:chirik | Meet Chirik | Chirik: one little dot. ee! | yes |
+| hook n:yud | The helper Yud | A Yud that just helps! | yes |
+| hook check:tower | The Tower door | Read these. The Tower opens! |  |
+| hook n:segol | Meet Segol | Segol is three eggs: eh! | yes |
+| hook n:tzeirei | Meet Tzeirei | Tzeirei: two eggs. ay! | yes |
+| hook check:tower2 | The Tower Garden gate | Show me eh and ay! | yes |
+| hook n:cholam | Meet Cholam | Cholam: a dot up high. o! | yes |
+| hook n:cholamvav | Vov with a dot on top | A Vov with a dot on top: o! | yes |
+| hook n:kubutz | Meet Kubutz | Kubutz slides down. oo! | yes |
+| hook n:shuruk | Meet Shuruk | A dot in the Vov: oo! | yes |
+| hook check:tower3 | The Tower top | Read from the tower top! | yes |
+| hook n:sheva | Meet Sheva | Sheva: a tiny, quick sound. | yes |
+| hook n:sheva2 | The quiet Sheva | Sheva stops the beat! | yes |
+| hook n:kaf-sheva | Chaf at the end with a Sheva | Chaf at the end: ch! | yes |
+| hook check:bridge | Across the bridge | Long words! Cross the bridge! | yes |
+| hook n:chataf | Chataf | Chataf: a quick nekudah! | yes |
+| hook n:endpasach | Pasach at the end | Pasach at the end comes first: roo-ach! | yes |
+| hook n:dagesh | The dot that works twice | A dot that works twice! |  |
+| hook n:katan | Kometz Katan | A secret: sometimes Kometz says o. | yes |
+| hook check:secrets | The Hall of Secrets | You know every secret. Prove it! | yes |
+| hook ph:0 | Modeh Ani | The first words every morning. |  |
+| hook ph:1 | Modeh Ani, part 2 | Now the end of Modeh Ani. | yes |
+| hook ph:2 | Mah Tovu | What we say walking into shul. |  |
+| hook ph:3 | Torah Tziva | The first pasuk a child learns. |  |
+| hook check:siddur | The Siddur Palace | Read like a real Yid in shul! |  |
+| hook ch:0 | Bereishis | The first words of the Torah! | yes |
+| hook ch:1 | Day one: light | Let there be light! |  |
+| hook ch:2 | Day two: the sky | Water above, water below. |  |
+| hook ch:3 | Day three: dry land | The water gathers. Dry land! |  |
+| hook check:chumash | The Chumash Hall | Read Bereishis like a talmid! | yes |
+
+### Look-alikes (`quest.js` twins; `course.js` TWINS): the General says "Look-alikes!" and the line, on the side-by-side card
+| id | Words |
+|---|---|
+| tw-0 | Look-alikes! |
+| tw-1 | Beis has a corner. Kaf is round. |
+| tw-2 | Veis has a corner. Chaf is round. |
+| tw-3 | Daled has a corner. Reish is round. |
+| tw-4 | Hei has a window open. Ches is closed. |
+| tw-5 | Suf has a foot. Ches does not. |
+| tw-6 | Zayin has a hat. Vov does not. |
+| tw-7 | Nun at the end goes down low. |
+| tw-8 | Yud is short and stays up top. |
+| tw-9 | Gimmel has a foot. Nun does not. |
+| tw-10 | Tes opens at the top. Mem opens at the bottom. |
+| tw-11 | Samech is round. Mem at the end is a box. |
+| tw-12 | Zayin has a hat. Nun at the end goes down low. |
+| tw-13 | Hei has a window open. Tuf has a foot. |
+| tw-14 | Tuf has a foot. Ches does not. |
+| tw-15 | Tzadik has a straight back. Ayin does not. |
+| tw-16 | Chaf at the end goes down low. |
+| tw-17 | Dot: b. No dot: v. |
+| tw-18 | Dot: k. No dot: ch. |
+| tw-19 | Dot: p. No dot: f. |
+| tw-20 | Dot: t. No dot: s. |
+| tw-21 | Dot on the right: sh. Dot on the left: s. |
+| tw-22 | Kometz is a little T: aw. Pasach is a flat line: ah. |
+| tw-23 | Segol: three eggs, eh. Tzeirei: two eggs, ay. |
+| tw-24 | Chirik: one dot, ee. Tzeirei: two dots, ay. |
+| tw-25 | Dot up high: o. Dot in the Vov: oo. |
 
 ### In the courtyard: "Today: {lesson title}. {the land's line}" (`app.js`; record "Today:", each title, and each land line)
 | id | Land | Words | Hebrew |

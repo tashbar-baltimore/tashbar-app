@@ -267,6 +267,7 @@ const SHH = `<svg class="qshh" viewBox="0 0 64 64" aria-hidden="true"><circle cx
   <g fill="none" stroke="#8a7450" stroke-width="3" stroke-linecap="round"><path class="w" d="M53 28a8 8 0 0 1 0 12"/><path class="w w2" d="M57 23a14 14 0 0 1 0 22"/><path class="w w3" d="M61 18a20 20 0 0 1 0 32"/></g></svg>`;
 /* meet: the new letter, nekudah or rule, with its memory picture and a story; "say it 3 times" */
 function meet(s, stage, ad){
+  if(s.it.twinOnly){ if(!twins(s, stage, ad)) next(); return; }   // side by side (cmp: lessons): the pair together, its how-to-tell line
   const m = s.it, P = PG(), p = m.kind==='let' ? P.letters[m.t] : m.kind==='nek' ? P.neks[m.t] : null;
   { const C0 = Q.o.S.course = Q.o.S.course || {}; C0.met = C0.met || []; if((m.kind==='let'||m.kind==='nek') && !C0.met.includes(m.t)) C0.met.push(m.t); }   // the Library shelf fills as he meets them
   const pic = p && p.pic ? `<img class="qposter" src="art/${esc(p.pic)}.webp" alt="${esc(p.word||'')}">` : p && p.svg ? `<div class="qsvg">${p.svg}</div>` : '';
