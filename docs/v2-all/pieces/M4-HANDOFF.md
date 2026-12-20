@@ -43,6 +43,12 @@ Seat M4, session_01Ub8m74rdbD4AdrvAk2kRrp, lock `claude/claim-math-M4`, taken 20
 - Added: the same kind of mistake twice in one road (same level and card kind, `SKYHELP.kind`) brings the teaching back after he builds it right: "The same mistake again. Let's look at how." + the steps + an example, "Keep building", and from a lesson "Back to the lesson" (`teachAgain` in game.js). Looked at PU 1366 and A3 390, 0 page errors.
 - F2 (lesson-game pairs) for my M6 levels: each level was written from its lesson's own method and oops; still to play each lesson then its level side by side.
 
+## 2026-12-20 13:00 UTC: M2's ingredient-11 review of the shared game (sky-m2-levels-rev.json rev2): 3 gaps, all fixed
+- A miss now shows the level's own why line under the card (`.sk-whyline`, it.w for worked cards, the first step for facts), by the fallen beam, and says it aloud.
+- Send-back: done above (teachAgain).
+- A short level never repeats a card in one road: it deals its own cards once, then earlier skills (the 4 levels before) are mixed in.
+- game-mistakes G7c on D1 (random): `choices` never leaves the right beam as the only long one; game-mistakes sky clean 3 of 3 runs. Sky test run 10: FAILS 0, OKS 15.
+
 ## Next step
 - Sky test run 9 (send-back): FAILS 0, OKS 15 (2 roads show the teaching coming back). Next: fresh review of ingredient 11 + story/new + feel/pair. F2: play lesson then level for EQ OE PT EL AZ PU RO SD BX ES PY.
 - Sky test run 7 on this code: FAILS 0, OKS 15. Then a fresh re-score of "something new" (and the rest). When GAMES-SKY-7 arrives: check each, add to art/ with catalog rows, point CHPIC c1-c11 at game-sky-pay-<ch>, look at 1366 and 390, ask a re-score of story.

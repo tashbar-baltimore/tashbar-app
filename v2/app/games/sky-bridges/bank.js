@@ -932,6 +932,9 @@ window.SKYBANK = {
      gives nothing away; THE JUDGE still decides the one he taps */
   choices: function (lv, i, k) { var d = BY[lv] && items(lv)[i], x = d ? G.duel(lv, d) : null, a = d ? G.answer(lv, d) : null; if (!x || a == null) return null;
     var o = x.o.slice(0, Math.max(1, (k || 3) - 1)).concat([String(a)]);
+    var A = String(a), longest = o.every(function (v) { return v === A || v.length < A.length; });   /* G7c: the right beam is never the only long one */
+    if (longest && o.length > 2) { var n = Number(A), c = [n + 1, n - 1, n + 2, n - 2, n + 10, n - 10].map(String).filter(function (v) { return v.length === A.length && Number(v) > 0 && o.indexOf(v) < 0; });
+      if (c.length) o[o.length - 2] = c[Math.floor(Math.random() * c.length)]; }
     for (var j = o.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = o[j]; o[j] = o[r]; o[r] = t; } return o; },
   judge: function (lv, i, sent) { var d = BY[lv] && items(lv)[i], a = d ? G.answer(lv, d) : null; if (a == null) return { ok: false, right: '' };
     return { ok: norm(sent) !== '' && norm(sent) === String(a), right: String(a) }; }
