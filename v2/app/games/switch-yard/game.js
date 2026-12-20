@@ -418,12 +418,15 @@
     q1: { text: 'Golden cars: get them right the first time. The express comes at 6 in a row.', streak: 6, done: 'The express is through!', gold: true },
     q2: { text: 'Golden cars: get them right the first time. Missed cars wait on the siding: win them back.', gold: true, siding: true },
     /* the Level 4 lines (seat 3G, 2026-12-16): golden cars, the siding, and the night express at 8 in a row */
-    q4: { text: 'Night run: golden cars, the siding, and the night express at 8 in a row.', streak: 8, done: 'The night express is through!', gold: true, siding: true } };
+    q4: { text: 'Night run: golden cars, the siding, and the night express at 8 in a row.', streak: 8, done: 'The night express is through!', gold: true, siding: true },
+    q3a: { text: 'Golden cars: get them right the first time. The express comes at 6 in a row.', streak: 6, done: 'The express is through!', gold: true },
+    q3b: { text: 'The new bridge: 7 right in a row turns the signal green. Missed cars wait on the siding.', streak: 7, done: 'Green signal! The bridge is open!', siding: true },
+    q4b: { text: 'Morning run: golden cars, the siding, and the express at 7 in a row.', streak: 7, done: 'The Morning Express is through!', gold: true, siding: true } };
   /* the story of each chapter (GDIR 1): who is waiting for these trains; Reb Yona says it before every line */
   var STORY = { p1: 'These families packed their Shabbos food. Fill their trains!', p2: 'The market is closing. The shoppers need to get home.',
     p3: 'Crates of fresh challah must get to town before Shabbos.', p4: 'The Levi family changes trains here. Read each car with care!',
     p5: 'The clock is moving. These are the last trains of the day.', q1: 'Boys from the yeshiva are going home for Shabbos.',
-    q2: 'A family is moving to a new home. Their things must get there before Shabbos.', q4: 'Shabbos is over. The Night Express takes the families back home.' };
+    q2: 'A family is moving to a new home. Their things must get there before Shabbos.', q4: 'Shabbos is over. The Night Express takes the families back home.', q4b: "It is Sunday morning. The Morning Express takes the boys to day camp.", q3b: "The new bridge is open. Get everyone across before Shabbos.", q3a: "The new shul is up the hill. Families are going there for Shabbos." };
   function goal() { return R ? GOAL[B.level(R.lv).ch] || {} : {}; }
   function sidingOn() { return R && (B.level(R.lv).ch === 'p5' || !!goal().siding); }
   /* ---------- 3. before a line: How to do it (the lesson's steps and one worked car) ---------- */
@@ -481,7 +484,7 @@
     var t = esc(it.text), mark = function (s) { return s.replace(/\*([^*]+)\*/, '<mark>$1</mark>'); };
     if (revealed) t = esc(revealed);
     else if (it.op === 'ask' || it.op === 'cmd' || it.op === 'kind4') t = t + '<span class="sw-endbox" aria-label="end mark missing"></span>';
-    else if (it.pair && it.op !== 'find') t = t.replace('_', '<span class="sw-gap" aria-label="gap"></span>');
+    else if (it.op !== 'find' && it.text.indexOf('_') >= 0) t = t.replace('_', '<span class="sw-gap" aria-label="gap"></span>');   /* a gap: two-word lines, and 3-lever lines that fill a gap (TH4) */
     return '<div class="sw-q' + (it.text.length > 34 ? ' long' : '') + '">' + mark(t) + '</div>';
   }
   /* suspense (GDIR 2): the last cars of every run build up (banner, faster music); in a line he has passed, the last cars race the

@@ -2,10 +2,14 @@
    everything else is played through a game." "Games need to be made to be part two of every core skill").
    Each 2.0 lesson names the game level that is its part two. When he passes SHOW ME, the lesson's one gold button opens that game on his
    rung, over the lesson (no menu, no map, no story). The game's "Back to the lesson" (postMessage 'half-done') closes it and the lesson
-   shows its Done screen. A weak SHOW ME (both check sets missed) does not open the game: it shows Finish (1 star) and the stage's "What slipped" list.
+   shows its Done screen. A weak SHOW ME does not open the game: a missed set A gives set B; a missed set B shows "Learn it again" (UPGRADE-PROMPT-2026-12-20: the
+   same mistake twice sends him back to the teaching), then set C; a missed set C shows Finish (1 star). Every miss shows "What slipped".
    HALF.map is the one list: add a line here when a lesson or a game level is built. Test: node v2/tests/half.js. */
 (function () {
   var MAP = {
+    /* Level 4 Math geometry (seat C-GEO, docs/v2-all/pieces/C-GEO.md) -> The Valley Flight */
+    'g4-math/grid5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.03', lv: 'G1,G2,G3', does: 'drop crates on points of the farm grid' },
+    'g4-math/shp5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.02', lv: 'F1,F2,F3', does: 'land on fields by their sides, corners and folds' },
     /* Level 1 Math (seat 2L0) -> The Sky Bridges, chapter 1 (add and take away facts to 20) */
     'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', does: 'add facts to 20' },
     'g1-math/addsub': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.02', does: 'take-away facts' },
@@ -300,6 +304,24 @@
     'grammar/g3-51': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.37', does: 'find the pronoun' },
     'grammar/g3-52': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.38', does: 'the pronoun that matches its noun, and capital I' },
     'grammar/g3-53': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.39', does: 'one or more than one pronoun' },
+    'grammar/g3-7': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.05', does: "pull the lever of the subject" },
+    'grammar/g3-8': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.06', does: "is the yellow part the whole subject?" },
+    'grammar/g3-54': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.40', does: "the doer: he, I, we, they, it" },
+    'grammar/g3-55': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.41', does: "after the action: me, him, us, them" },
+    'grammar/g3-56': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.42', does: "he climbs, they climb" },
+    'grammar/g3-57': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.43', does: "whose: my, his, its, our, their" },
+    'grammar/g3-58': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.44', does: "mine, ours, himself, themselves" },
+    'grammar/g3-59': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.45', does: "we're, I'll, he's, they've" },
+    'grammar/g3-60': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.46', does: "its or it's, their or they're, your or you're" },
+    'grammar/g3-62': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.48', does: "a, an or the" },
+    'grammar/g3-64': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.49', does: "taller than, the tallest of all" },
+    'grammar/g3-65': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.50', does: "bigger, nicer, funniest: spell it right" },
+    'grammar/g3-66': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.51', does: "what kind, or how: quick or quickly" },
+    'grammar/g3-67': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.52', does: "does it tell where, or when?" },
+    'grammar/g3-68': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.53', does: "ran faster, ran the fastest" },
+    'grammar/g3-69': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.54', does: "more careful, the most careful" },
+    'grammar/g3-70': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.55', does: "pull the lever of the preposition" },
+    'grammar/g3-71': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.56', does: "is the yellow part the whole phrase?" },
     'grammar/g3-34': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.26', does: 'how each verb adds -ed: just -ed, only -d, double it, or y to i' },
     'grammar/g3-4': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.03', does: 'command, fragment or statement: who and when' },
     'grammar/g3-5': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.04', does: 'question or exclamation: the word order decides the end mark' },
@@ -322,6 +344,7 @@
     'grammar/g2-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.18', does: 'has, have or had' },
     'grammar/g3-30': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.23', does: 'find the action word' },
     'grammar/g3-61': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.47', does: 'tell a describing word from a noun or a verb' },
+    'grammar/g3-66': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.51', does: 'adverbs that tell how: quickly, softly' },   /* line A1 How Did He Do It? 1 (A1 also opens GRAM.L03.51) */
     'grammar/g5-13': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.11', does: 'sort nouns: a thing you can touch or an idea' },
     'grammar/g3-21': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.16', does: 'plurals that change: men, feet, geese' },
     'grammar/g3-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.15', does: 'plurals of y words: bunnies or trays' },
@@ -331,6 +354,19 @@
     'grammar/g4-17': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.16', does: 'does the verb link or help?' },
     'grammar/g4-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.18', does: 'can, may or must' },
     'grammar/g4-21': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.20', does: 'I or me, he or him' },
+    'grammar/g4-12': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.11', does: "find the action verb, even one you cannot see" },
+    'grammar/g4-20': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.19', does: "he, it, they: match the noun" },
+    'grammar/g4-23': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.22', does: "my map, the map is mine" },
+    'grammar/g4-24': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.23', does: "their, there or they're" },
+    'grammar/g4-26': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.25', does: "two describing words in order" },
+    'grammar/g4-27': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.26', does: "-er or -est, spelled right" },
+    'grammar/g4-28': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.27', does: "more careful, the most careful" },
+    'grammar/g4-29': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.28', does: "good, better, best; bad, worse, worst" },
+    'grammar/g4-31': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.30', does: "ran faster, spoke more politely" },
+    'grammar/g4-32': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.31', does: "one no-word in a sentence" },
+    'grammar/g4-33': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.32', does: "behind, across, after: the preposition that fits" },
+    'grammar/g4-34': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.33', does: "join two short sentences the right way" },
+    'grammar/g4-35': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.34', does: "to, too or two" },
     'grammar/g4-30': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.29', does: 'adverbs: quick or quickly' },
     'grammar/g4-13': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.12', does: 'past, present or future' },
     'grammar/g4-6': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.06', does: 'find run-ons: no mark, or only a comma' },
@@ -450,6 +486,11 @@
     'grammar/g5-8': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.02', does: 'commas in compound sentences' },
     'grammar/g5-14': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.03', does: 'capitals in names of two words' },
     'grammar/g6-35': { game: 'case', name: 'The Case Files', skill: 'MECH.L06.01', does: 'capitals: titles, months, seasons' },
+    'grammar/g3-41': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.11', does: "whole sentences and their end marks" },
+    'grammar/g3-43': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.12', does: "the apostrophe: doesn't, Shmuli's, no mark on two books" },
+    'grammar/g3-45': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.13', does: "talking marks with said after" },
+    'grammar/g3-48': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.14', does: "the comma after a leaning part that comes first" },
+    'grammar/g3-72': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.16', does: "a comma after Yes, Well, First" },
     /* Reading (seats RD, RD2) -> The Word Tower, one floor per lesson (seat GAME6, 2026-12-18) */
     /* Market Street (seat GAME8, 2026-12-18): time, money, measurement, geometry and data, one shop per lesson, lowest level first */
     'g0-math/long': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L01.01', does: 'find the longest and the shortest ribbon' },
@@ -503,6 +544,7 @@
     'word-tower': { name: 'The Word Tower', pic: '/pics/core-c45-b5-cover.webp', alt: 'A lighthouse on iron legs in a stormy bay at night' },
     'market': { name: 'Market Street', pic: '/pics/g1-market-square-bg.webp', alt: 'A market square with fruit stalls under striped awnings' },
     'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' },
+    'flight': { name: 'The Valley Flight', pic: '/pics/emek-haelah-valley-view.webp', alt: 'A wide green valley of fields between hills' },
     'focus-cart': { name: 'The Fruit Cart', pic: '/pics/g1-harvest-market-bg.webp', alt: 'A farm market with crates of fruit and a wooden cart' },
     'bakery': { name: 'The Bakery', pic: '/pics/core-c45-p-bakery.webp', alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery' }
   };

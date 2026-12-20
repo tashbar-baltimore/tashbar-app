@@ -12,10 +12,10 @@
 (function () {
   var R = PV.rnd, BG = G1M.big;
   /* the two bridges of fact1 (stand-in scene until order L23-FACTS arrives) */
-  var A = [], B = []; for (var c = 0; c < 10; c++) { A.push([18 + c * 7.8, 43, 0]); B.push([18 + c * 7.8, 62, 1]); }
+  var A = [], B = []; for (var c = 0; c < 10; c++) { A.push([27 + c * 7.2, 43, 0]); B.push([27 + c * 7.2, 62, 1]); }
   var PLANKS = ['/pics/game-plank-2-flat.webp', '/pics/game-plank-flat.webp'];
   var CART = { src: '/pics/game-sky-cart.webp', half: 'left', x: 87, y: 85, w: 17, label: 'the plank cart: take one plank', cue: 'Tap the cart to put a plank.' };
-  var lay = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'plank'; o.slots = A.concat(B); o.pieces = PLANKS; o.size = 8; o.pile = CART; return o; };
+  var lay = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'plank'; o.slots = A.concat(B); o.pieces = PLANKS; o.size = 7.6; o.pile = CART; return o; };
   /* a take-away fact that crosses 10: 11 to 18 take 3 to 9, more than the ones on the bottom bridge */
   /* k 'lo': 11 to 14; 'hi': 15 to 18; never a fact the guide showed (14 − 6, 13 − 9) (fresh review 2026-12-20) */
   var cross = function (k) { var u, a, b, t = 0; do { u = k === 'lo' ? R(1, 4) : k === 'hi' ? R(5, 7) : R(1, 7); a = 10 + u; b = R(u + 1, 9); } while ((a === 14 && b === 6 || a === 13 && b === 9) && ++t < 30); return [a, b]; };
@@ -46,7 +46,9 @@
     { name: 'Put up to it', n: 2, gen: function () { return I.up(); } },
     { name: 'Stories', n: 2, gen: function () { return I.story(); } }
   ];
-  var checkSet = function () { return [I.take('lo'), I.upChk(R(7, 8)), I.story(), I.oops(), I.take('hi'), I.upChk(9)]; };   /* no fact twice (fresh review) */
+  var checkSet = function () { return uniq(function () { return [I.take('lo'), I.upChk(R(7, 8)), I.story(), I.oops(), I.take('hi'), I.upChk(9)]; }); };   /* no fact twice (fresh review) */
+  /* no fact twice in one check set (fresh review 2026-12-20): the numbers in each question's short line are its key */
+  var uniq = function (mk) { var set, t = 0, k; do { set = mk(); k = set.map(function (x) { return (String(x.short).match(/\d+/g) || []).join(','); }); t++; } while (t < 60 && k.some(function (x, i) { return k.indexOf(x) !== i; })); return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: <em>take away</em> to 20.') + '<p class="hline">The wind blows planks off the bridges. Each bridge holds 10.</p>');
