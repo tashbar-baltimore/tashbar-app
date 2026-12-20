@@ -96,7 +96,7 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 | G-SKI | session_01Ub8m75wP8Bo44KhBCJA47o, lock `claude/claim-math-finish-G-SKI`, 2026-12-20 | CLAIMED: reading Snowline, GREAT-GAMES, FOCUS-TRAINING; next: chapter 1 plan and the Builders' Yard lessons it takes. HANDOFF `docs/v2-all/pieces/G-SKI-HANDOFF.md` |
 | G-WATER | free | - |
 | G-MOTO | free | - |
-| L-K1 | free | - |
+| L-K1 | session_01XZmJ1f9wT8uuWy1pRr3bZT, lock `claude/claim-math-finish-L-K1`, 2026-12-20 | CLAIMED: reading the lesson shape and `g1-math/frev`; next: pick the first K-1 unit (Sky Bridges units first). HANDOFF `docs/v2-all/pieces/L-K1-HANDOFF.md` |
 | L-23 | free | - |
 | L-45 | free | - |
 | L-68 | free | - |
