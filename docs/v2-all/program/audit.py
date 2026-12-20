@@ -87,19 +87,25 @@ for page, a in aud.items():
     def part(name, cnt, need, unit):
         if cnt < 1: return (name, 'never', False, f'missing ({cnt} {unit})')
         return (name, 'aim', cnt >= need, f'{cnt} {unit} (aim {need}+)')
+    # HoS 2026-12-20 ("just simply teaching ... no busy work and empty slides ... most of the reinforcement is gonna be done in the game"):
+    # when a game level follows, the lesson is today, a warm-up, watch me, together, a short try and the check. The big moment,
+    # "What went wrong?", the mixed review and the take-home slips are the game's job, so they are not asked for here.
+    gamed = bool(a.get('game'))
     rules = [
         ('a hook', 'never', 'hook' in scr, 'a hook screen'),
-        part('review of an earlier lesson', n(r'review'), 2, 'questions'),
-        part('teach (I do)', teach, 3, 'teaching screens'),
-        part('together (we do)', n(r'we\d'), 4, 'questions'),
+        part('review of an earlier lesson', n(r'review'), 1 if gamed else 2, 'questions'),
+        part('teach (I do)', teach, 2 if gamed else 3, 'teaching screens'),
+        part('together (we do)', n(r'we\d'), 2 if gamed else 4, 'questions'),
         (('practice ladder', 'never', False, 'missing') if not lv else ('practice ladder', 'aim', len(lv) >= 3 and sum(lv) >= need_p, f'{sum(lv)} questions in {len(lv)} levels (aim {need_p}+ in 3)')),
+        ('check, no hints, new set on a fail', 'never', (a.get('check') or 0) >= 6, f'{a.get("check")} questions'),
+        ('something that grows', 'aim', bool(a.get('grower')), 'the grower on screen'),
+    ]
+    if not gamed: rules[5:5] = [
         ('big hands-on moment', 'aim', n(r'big') >= 5, f'{n(r"big")} steps (aim 5+)'),
         ('What went wrong?', 'aim', n(r'oops') >= 1, 'an oops screen'),
         part('mixed review', n(r'mixed'), 4, 'questions'),
-        ('check, no hints, new set on a fail', 'never', (a.get('check') or 0) >= 6, f'{a.get("check")} questions'),
-        ('walk away with', 'aim', a.get('product', 0) >= 1 and a.get('home'), f'{a.get("product")} things he made; at-home line: {"yes" if a.get("home") else "no"}'),
-        ('something that grows', 'aim', bool(a.get('grower')), 'the grower on screen'),
     ]
+    if not gamed: rules.insert(-1, ('walk away with', 'aim', a.get('product', 0) >= 1 and a.get('home'), f'{a.get("product")} things he made; at-home line: {"yes" if a.get("home") else "no"}'))
     noart = sorted({p for v in pics.values() for p in v if not (p.startswith('/pics/') and p[6:] in ART)})
     rules.append(('pictures only from the art library', 'never', not noart, 'all from art/' if not noart else 'not in art/: ' + ', '.join(noart[:3])))
     mid = [s for s in scr if s not in ('check', 'done') and not s.startswith('review')]
