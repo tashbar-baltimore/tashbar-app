@@ -40,7 +40,7 @@
         why: f(t) + ' × ' + f(t) + ' = ' + (t * t).toFixed(2) + ', close to ' + o.n + ': <b>' + f(t) + '</b>.' }); },
     /* the side of a square rug */
     rug: function () { var o = nsq(3, 12), up = kb(2, 'rg');
-      return { kind: 'pad', n: up ? o.k + 1 : o.k, max: 2, say: up ? 'The side is less than how many feet?' : 'The side is more than how many feet?', show: tell('A square rug covers ' + o.n + ' square feet.') + Bs('side = √' + o.n), short: 'rug ' + o.n,
+      return { kind: 'pad', n: up ? o.k + 1 : o.k, max: 2, say: up ? 'The whole foot just above?' : 'The whole foot just below?', show: tell('A square rug covers ' + o.n + ' square feet. Its side is √' + o.n + ' feet.') + Bs(up ? o.k + ' < √' + o.n + ' < ' + Q : Q + ' < √' + o.n + ' < ' + (o.k + 1)), short: 'rug ' + o.n,
         why: o.k * o.k + ' < ' + o.n + ' < ' + (o.k + 1) * (o.k + 1) + ': between ' + o.k + ' and ' + (o.k + 1) + ' feet. <b>' + (up ? o.k + 1 : o.k) + '</b>.' }; }
   };
   var LEVELS = [
@@ -116,5 +116,5 @@
   } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Find the <em>squares</em> on each side.', pic: PIC.scene, alt: PIC.alt, title: 'Your patio rugs', home: 'Find √40 without a calculator. Check it with one.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g8-est9', skill: 'I can tell which two whole numbers a square root is between.', builds: 'Level 8: square roots and cube roots', grower: { label: 'Rugs', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g8-est9', skill: 'I can estimate a square root: between, nearest, to a tenth.', builds: 'Level 8: square roots and cube roots', grower: { label: 'Rugs', slots: 40 }, screens: S }); });
 })();

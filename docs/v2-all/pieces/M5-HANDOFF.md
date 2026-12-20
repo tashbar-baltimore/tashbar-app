@@ -19,7 +19,11 @@ Seat taken 2026-12-20 by session_01RHWB4AFs5HA836FPH2kbsP (lock `claude/claim-ma
 - Self-score now: Market 1 story 4, 2 suspense 4, 3 movement 4, 4 graphics 4, 5 feel 4, 6 mistakes 4, 7 new 3, 8 progress 3, 9 sound 3, 10 skill 4. Bakery: graphics 2 (waits on GAME7 order), new 4, rest 4.
 - HOS QUESTION: May I have the image account's address for the Bakery picture order (docs/art-orders/GAME7-BAKERY.md)? It is not in this mailbox.
 
+## Step 2 done (Market 7, 8, 9)
+- The tower clock keeps the old time (his clock's start) and swings to his time when he rings the bell (REV3 note). Errand 4 of every street is a Rush errand: gold card, Shmuli's line, a bell; right the first time = a golden parcel in the wagon. Parcels he brings are kept between visits and shown on the street map with the gift picture. The streak climbs in sound (sfx-combo-1..5). Test checks a rush in every full run and shoots it. market.js 0 fails.
+
 ## Next (exact)
-1. Market 9 sound: a voice line per shop arrival, streak sounds climbing; 8 progress: the street map shows the wagon's loot and lit windows kept; 7 new: a twist every 2-3 shops (a guest shopper, a rush errand).
+0. Fresh review (agent that built none of it) of Market (all 7 shops) and Bakery (all 7 levels): docs/v2-gallery/reviews/m5-rev1-market.json and m5-rev1-bakery.json.
+1. (was) Market 9 sound: a voice line per shop arrival, streak sounds climbing; 8 progress: the street map shows the wagon's loot and lit windows kept; 7 new: a twist every 2-3 shops (a guest shopper, a rush errand).
 2. Fresh re-score (REV) of Market and Bakery B3E/B3B.
 3. Then new levels: Bakery dec3, dec5, adec5, fdp7, pct7, ratio7; Market Level 2 shops (time1, money1, money2, len1, len2, geo1, data1).

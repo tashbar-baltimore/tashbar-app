@@ -535,7 +535,7 @@ export async function createSky(canvas) {
     if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { const o = c.userData.o; if (c.isSprite) c.material.opacity = (o || 0.75) * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = o ? o * (0.8 + 0.2 * pulse) : 0.2 + 0.18 * pulse; }); }
     /* the walk across */
     if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / 7.5)) * (walk.z ? 1.8 : 1);   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - 2.6 - walk.g0) * ease(walk.k - 0.15);
-      cartX = boyX + 0.75; shot('cross'); if (walk.z && (trailT -= raw) <= 0) { trailT = 0.06; emit(GL, boyX - 0.3, 0.5, 0.2, 2, 0.4, 1); }   /* zoom: a gold trail behind him */
+      cartX = boyX + 0.75; shot('cross'); if ((walk.z || starsOn) && (trailT -= raw) <= 0) { trailT = 0.06; emit(walk.z ? GL : CR, boyX - 0.3, 0.5, 0.2, 2, 0.4, 1); }   /* zoom: a gold trail behind him */
       if (walk.early && walk.k >= 0.55 && !walk.came) { const f = walk.onDone; walk.onDone = null; walk.came = true; arrive(); f && f(); }   /* GDIR feel: the next fact comes up while he is still crossing */
       if (walk && walk.k >= 1.02) { const W = walk; walk = null; if (!W.came) arrive(); W.onDone && W.onDone(); W.then && W.then(); } }   /* arrive once: a second arrive would swallow the new gap */
     const ph = t * 11, bm = drop ? drop.mood : walk ? 'walk' : cheer > 0 ? 'cheer' : oops > 0 ? 'oops' : shrug > 0 ? 'shrug' : waiting ? 'think' : 'idle';
@@ -578,7 +578,8 @@ export async function createSky(canvas) {
       cutMats.forEach(m => m.color.copy(m.userData.base).lerp(NIGHT.cut, nightT * 0.55).lerp(NIGHT.bolt, bl * 0.5)); }
     else if (nightT > 0) { nightT = 0; seaM.color.setRGB(1, 1, 1); seaFill.material.color.set(0xf4efe6); cutMats.forEach(m => m.color.copy(m.userData.base)); }
     midC.setRGB(1, 1, 1).lerp(EVE.fog, duskT * 0.5); if (nightT > 0.002) midC.lerp(NIGHT.sea, nightT * 0.8).lerp(NIGHT.bolt, Math.max(0, flashT) * 2.4 * nightT); midMats.forEach(m => m.color.copy(midC));   /* the middle cumulus follow dusk and night (they are out of the fog) */
-    if (nightOn) { boltT -= dt; if (boltT <= 0) { boltT = 3.5 + Math.random() * 3; flashT = 0.25; SND.thunder(); } }
+    if (comet) { comet.k += dt; comet.x += dt * 34; comet.y -= dt * 6; emit(CR, comet.x, comet.y, -10, 3, 0.3, 0.2); if (comet.k > 1.2) comet = null; }
+    if (nightOn && !calmNight) { boltT -= dt; if (boltT <= 0) { boltT = 3.5 + Math.random() * 3; flashT = 0.25; SND.thunder(); } }
     sun.intensity = (2.7 - near * 1.2) * (1 - nightT * 0.6); hemi.intensity = 1.2 * (1 - nightT * 0.5); skyU.sunDir.value.set(0.45, 0.25 - duskT * 0.17, -0.86).normalize();
     sun.position.set(boyX + 14, 22 - duskT * 12, 12); sun.target.position.set(boyX + 4, 0, 0);
     /* lamps, sails, clouds, falls, growing pieces, the eagle, the rainbow, the walkers */
@@ -613,9 +614,10 @@ export async function createSky(canvas) {
     while (bridges.length > 12) { const b = bridges.shift(); road.remove(b); }
   }
   /* rope rails along a laid beam (gear) */
-  let railsOn = false, lampsOn = false;
+  let railsOn = false, lampsOn = false, starsOn = false, beaconOn = false, fireworksOn = false, cometOn = false, comet = null, calmNight = false;   /* M4: gear for chapters 6-9 is light only (RULES 17: code draws movement, light and effects) */
   const ropeM = new THREE.MeshStandardMaterial({ map: T('rope', 8, 1), roughness: 1 });
   function railsFor(g, x0, len) {
+    if (beaconOn) { const bc = new THREE.Sprite(glowMat.clone()); bc.material.color.set(0x9fe6ff); bc.material.opacity = 0.55; bc.scale.set(0.9, 7, 1); bc.position.set(len, 3.2, -0.2); g.add(bc); }   /* gear: a beacon of light shines up from every bridge he finishes */
     if (!railsOn && !lampsOn) return;
     if (railsOn) [-0.7, 0.7].forEach(z => { const r = mesh(new THREE.CylinderGeometry(0.035, 0.035, len, 6), ropeM, false); r.rotation.z = Math.PI / 2; r.position.set(len / 2, 0.75, z); g.add(r);
       for (let x = 0; x <= len + 0.01; x += Math.max(0.8, len / 6)) { const p = mesh(new THREE.BoxGeometry(0.07, 0.8, 0.07), planks, false); p.position.set(x, 0.4, z); g.add(p); } });
@@ -627,7 +629,7 @@ export async function createSky(canvas) {
   const proj = new THREE.Vector3();
   return {
     shot, newGap, build, fix, cross, look: (v, r, cb) => build(v, r, cb, true),
-    reset() { zoom = false; combo = 0; trick = null; walk = null; job = null; fallJob = null; drop = null; tip = null; nightOn = false; netOn = false; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
+    reset() { zoom = false; combo = 0; trick = null; walk = null; job = null; fallJob = null; drop = null; tip = null; nightOn = false; calmNight = false; comet = null; netOn = false; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
     gap() { return gap && { w: gap.w, kind: gap.kind, whole: gap.whole, stub: gap.stub }; },
     set band(v) { band = v; if (shotKind === 'gap' || shotKind === 'cross') shot(shotKind); }, get band() { return band; },
     /* the storm: on/off, how far behind him (2 close .. 10 far) */
@@ -643,7 +645,7 @@ export async function createSky(canvas) {
     lose() { if (!crystal.visible) return; crystal.userData.lose = true; crystal.userData.k = 0; },
     zoom(on) { zoom = !!on; }, zooming() { return zoom; }, onTrick(f) { onTrickF = f; },
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, wait(on) { waiting = !!on; },
-    upgrades(u) { railsOn = !!u.rails; lampsOn = !!u.lamps; countSpeed = u.fast ? 1.7 : 1; eagle.visible = !!u.eagle; goldBeams = !!u.gold; },
+    upgrades(u) { railsOn = !!u.rails; lampsOn = !!u.lamps; starsOn = !!u.stars; beaconOn = !!u.beacon; fireworksOn = !!u.fireworks; cometOn = !!u.comet; countSpeed = u.fast ? 1.7 : 1; eagle.visible = !!u.eagle; goldBeams = !!u.gold; },
     /* the finale: the market's lamps light, one for each crystal; the villagers cross his road; a rainbow over the Great Gap */
     finale(nLamps) {
       shuls.forEach(g => g.userData.lit(true));   /* the shul's windows glow gold for the finale */
@@ -651,7 +653,10 @@ export async function createSky(canvas) {
       rainbow.position.set(far ? far.position.x - 8 : boyX, -6, -14); rainbow.material.opacity = 0.01;
       [0, 1, 2, 3].forEach(i => { const o = villagerFig(i); o.rotation.y = Math.PI / 2; o.position.set(boyX - 14 - i * 2.2, 0, 0.2 - (i % 2) * 0.9); scene.add(o); walkers.push({ o, x0: o.position.x, k: -i * 0.25, v: 1.2, end: 3 + i * 1.3 }); });
       emit(GL, boyX, 1, 0.5, 120, 6, 6); cheer = 3;
+      if (fireworksOn) [0, 1, 2, 3, 4].forEach(i => setTimeout(() => { const fx = (far ? far.position.x : boyX + 6) + (i % 2 ? 4 : -4) + Math.random() * 3; emit(i % 2 ? CR : GL, fx, 7 + Math.random() * 3, -6, 40, 7, 3); SND.chime && SND.chime(); }, 900 + i * 650));   /* gear: fireworks over the market */
     },
+    comet() { if (cometOn && !comet) comet = { x: boyX - 18, y: 12, k: 0 }; },   /* gear: a shooting star crosses the sky on a run of 5 */
+    calm(on) { calmNight = !!on; },
     sounds(s) { Object.assign(SND, s); },
     screenOf(what) { let p; if (what === 'boy') p = new THREE.Vector3(boyX, 1.8, 0); else if (gap) p = new THREE.Vector3(gap.x0 + gap.w, 0.3, 0); else p = new THREE.Vector3(boyX + 2, 1, 0);
       proj.copy(p).project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },

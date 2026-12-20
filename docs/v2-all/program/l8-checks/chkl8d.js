@@ -44,6 +44,22 @@ function checkItem(it) {
   const key = v => { if (it.kind === 'pad') { if (!near(+it.n, v)) fail(it, 'key ' + it.n + ' but the screen gives ' + v); } else fail(it, 'pick where a key was looked for'); };
   let m, f;
   if (/What went wrong/.test(say)) return;   /* oops reasons: by hand */
+  /* ---- pyth9: the drawn triangle's labels ---- */
+  const tr = show.match(/aria-label="a right triangle: legs (\?|\d+) and (\?|\d+), long side (\?|\d+)"/);
+  if (tr) { const L = [tr[1], tr[2], tr[3]], q = L.indexOf('?'), v = L.map(Number), sq = x => x * x;
+    if (L.filter(x => x === '?').length !== 1) return fail(it, 'triangle does not have one ?');
+    const ans = q === 2 ? Math.sqrt(sq(v[0]) + sq(v[1])) : Math.sqrt(sq(v[2]) - sq(v[1 - q]));
+    /* the drawn sides' text matches the labels, and the story's numbers are on the triangle */
+    const tx = [...show.matchAll(/<text [^>]*>([^<]*)<\/text>/g)].map(x => x[1]); if (tx.join(',') !== L.join(',')) fail(it, 'drawn text ' + tx + ' vs label ' + L);
+    const st = (show.match(/<div class="tstory">([\s\S]*?)<\/div>/) || [])[1] || ''; for (const n of st.matchAll(/(\d+) ft/g)) if (!L.includes(n[1])) fail(it, 'story ' + n[1] + ' ft not on the triangle');
+    if (/between which two/.test(say)) { const k = Math.floor(ans); if (Number.isInteger(ans)) return fail(it, 'a whole long side'); return one(it, it.opts.map(o => o === k + ' and ' + (k + 1)), 'tri pair'); }
+    if (it.kind === 'pick') return one(it, it.opts.map(o => near(parseFloat(o), ans)), 'tri pick');
+    return key(ans); }
+  if ((m = txt.match(/^(\d+)² \+ (\d+)² = \?$/))) return key(m[1] * m[1] + m[2] * m[2]);
+  if ((m = txt.match(/^(\d+)² \+ (\d+)² = (\d+)\. c = \?$/))) { if (+m[3] !== m[1] * m[1] + m[2] * m[2]) fail(it, 'sum shown'); return key(Math.sqrt(+m[3])); }
+  if (/make a right triangle/.test(say)) return one(it, it.opts.map(o => { const [a, b, c] = o.split(', ').map(Number); return a * a + b * b === c * c; }), 'right?');
+  if ((m = txt.match(/Mark (\d+) ft on one wall and (\d+) ft on the other/))) return key(Math.hypot(+m[1], +m[2]));
+  if ((m = txt.match(/^\((\d+), (\d+)\) and \((\d+), (\d+)\)$/)) && /How far apart/.test(say)) return key(Math.hypot(m[3] - m[1], m[4] - m[2]));
   /* ---- est9 ---- */
   if ((m = txt.match(/^(\?|\d+) < √(\d+) < (\?|\d+)$/))) { const n = +m[2], k = Math.floor(Math.sqrt(n)); if (k * k === n) return fail(it, 'a perfect square');
     if (m[1] === '?') { if (+m[3] !== k + 1) fail(it, 'above shown ' + m[3]); return key(k); } if (+m[1] !== k) fail(it, 'below shown ' + m[1]); return key(k + 1); }
@@ -51,8 +67,8 @@ function checkItem(it) {
   if ((m = txt.match(/√(\d+)$/)) && /between which two|Which two whole numbers/.test(say)) { const k = Math.floor(Math.sqrt(+m[1])); return one(it, it.opts.map(o => o === k + ' and ' + (k + 1)), 'pair'); }
   if ((m = txt.match(/^√(\d+)$/)) && /nearest to it/.test(say)) { const r = Math.sqrt(+m[1]), d = it.opts.map(o => Math.abs(+o - r)), mn = Math.min(...d);
     if (d.filter(x => x - mn < 0.05).length > 1) fail(it, 'two choices nearly as near'); return one(it, d.map(x => x === mn), 'tenth'); }
-  if ((m = txt.match(/covers (\d+) square feet\. ?side = √(\d+)$/))) { if (m[1] !== m[2]) fail(it, 'area and root differ'); const k = Math.floor(Math.sqrt(+m[1]));
-    return key(/less than/.test(say) ? k + 1 : k); }
+  if ((m = txt.match(/covers (\d+) square feet\. Its side is √(\d+) feet\. ?(\?|\d+) < √(\d+) < (\?|\d+)$/))) { if (m[1] !== m[2] || m[2] !== m[4]) fail(it, 'area and root differ'); const k = Math.floor(Math.sqrt(+m[1]));
+    if (m[3] === '?') { if (+m[5] !== k + 1) fail(it, 'above shown'); return key(k); } if (+m[3] !== k) fail(it, 'below shown'); return key(k + 1); }
   if ((m = txt.match(/^√(\d+) = \?$/))) return key(Math.sqrt(+m[1]));
   if ((m = txt.match(/^∛(\d+) = \?$/))) return key(Math.round(Math.cbrt(+m[1])));
   if ((m = txt.match(/^(\d+)\^?² = \?$/))) return key(m[1] * m[1]);
@@ -72,7 +88,7 @@ function checkItem(it) {
   if (/What does the bar mean/.test(say) && (f = dec(txt))) return one(it, it.opts.map(o => { const q = dec(o); return q && q[0] * f[1] === q[1] * f[0]; }), 'bar');
   hand[say] = (hand[say] || 0) + 1; if (process.env.DBG && say === process.env.DBG) console.log('HAND', JSON.stringify(txt));
 }
-const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/est9', 'g8-math/rep9'];
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/est9', 'g8-math/rep9', 'g8-math/pyth9'];
 PAGES.forEach(pg => { PG = pg;
   for (let r = 0; r < N; r++) {
     const cap = load();

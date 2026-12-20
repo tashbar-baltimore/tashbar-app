@@ -70,7 +70,7 @@
         why: ['ננ, גג, הה, שש: <b>4</b>.', 'Its row has 4, its column has 4, and ' + L + L + ' is in both: 4 + 4 − 1 = <b>7</b>.', '3 sides on each: 3 × 3 = <b>9</b>.', 'One row of the table: <b>4</b>.'][k] }; },
     /* chance of two at once: 1/? */
     two: function () { var T = [['dreidel', 4, NM[R(0, 3)]], ['coin', 2, PV.pick(['heads', 'tails'])], ['number cube', 6, String(R(1, 6))]], a = R(0, 2), b = R(0, 2), n = T[a][1] * T[b][1];
-      return { kind: 'pad', n: n, max: 2, say: 'Chance of both? Fill in the bottom.', show: tell('Spin or toss a ' + T[a][0] + ' and a ' + T[b][0] + '. You want ' + T[a][2] + ' and ' + T[b][2] + '.') + B('<span style="font-size:.8em">1/' + Q + '</span>'), short: 'both ' + T[a][2] + ' ' + T[b][2],
+      return { kind: 'pad', n: n, max: 2, say: 'Chance of both? Fill in the bottom.', show: tell('Spin or toss a ' + T[a][0] + ' and a ' + (b === a ? 'second ' : '') + T[b][0] + '. You want ' + T[a][2] + ' and ' + T[b][2] + '.') + B('<span style="font-size:.8em">1/' + Q + '</span>'), short: 'both ' + T[a][2] + ' ' + T[b][2],
         why: T[a][1] + ' × ' + T[b][1] + ' = ' + n + ' outcomes, and 1 is the one you want: <b>1/' + n + '</b>.' }; },
     /* about how many times */
     expect: function () { if (R(0, 1)) { var t = R(2, 10) * 4, s = NM[R(0, 3)];
@@ -133,7 +133,7 @@
     { kind: 'pad', n: 3, max: 1, say: 'Step 1: chance of not shin? Fill in the top.', show: B('<span style="font-size:.8em">' + Q + '/4</span>'), short: 'not shin', why: 'Nun, gimmel, hei: 3 of 4. <b>3/4</b>.', pay: '3/4!' },
     { kind: 'pad', n: 16, max: 2, say: 'Step 2: two dreidels. How many outcomes?', show: tell('Zeidy and Yehuda each spin a dreidel.'), short: 'outcomes', why: '4 × 4 = <b>16</b>.', pay: '16!' },
     { kind: 'pad', n: 16, max: 2, say: 'Step 3: chance both are nun? Fill in the bottom.', show: B('<span style="font-size:.8em">1/' + Q + '</span>'), short: 'both nun', why: 'ננ is 1 of 16: <b>1/16</b>.', pay: '1/16!' },
-    { kind: 'pad', n: 7, max: 1, say: 'Step 4: how many show a hei?', show: table(), short: 'one hei', why: '4 in its row, 4 in its column, הה counted once: <b>7</b>.', pay: '7!' },
+    { kind: 'pad', n: 7, max: 1, say: 'Step 4: at least one hei?', show: table(), short: 'one hei', why: '4 in its row, 4 in its column, הה counted once: <b>7</b>.', pay: '7!' },
     { kind: 'pad', n: 20, max: 2, say: 'Step 5: 80 spins. About how many gimmels?', show: tell('Zeidy spins one dreidel 80 times.'), short: '80 spins', why: '80 ÷ 4 = <b>20</b>.', pay: '20!' }
   ], mi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Chanukah night', run: function bigRun(sc) {
@@ -157,6 +157,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Chance: <em>ways it happens</em> ÷ all ways.', pic: PIC.scene, alt: PIC.alt, title: 'Your Chanukah night', home: 'Toss a coin 20 times. Count the heads. Is it about 10?' }, bx);
+  G4.done(S, { say: 'Chance: <em>ways</em> ÷ all ways. Two at once: multiply.', pic: PIC.scene, alt: PIC.alt, title: 'Your Chanukah night', home: 'Toss a coin 20 times. Count the heads. Is it about 10?' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-prob7', skill: 'I can find the chance of an event, and count the outcomes of two events.', builds: 'Level 6: fractions, decimals and percents', grower: { label: 'Spins', slots: 40 }, screens: S }); });
 })();

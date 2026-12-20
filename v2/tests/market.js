@@ -87,6 +87,7 @@ module.exports = async function (browser) {
         const st = await pg.evaluate(() => window.__market.state());
         if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)) wide++;
         if (seen < 2) { await pg.waitForTimeout(600); await shot('errand-' + st.cur.e.kind); }
+        if (st.cur.rush && !st.cur.missed && SHOTS) { await pg.waitForTimeout(600); await shot('rush'); }
         const miss = missed < misses && seen % 3 === 1;
         await act(pg, st.cur.e, miss);
         if (miss) {
@@ -104,6 +105,7 @@ module.exports = async function (browser) {
         await pg.waitForSelector('.gk-pay', { timeout: 15000 }); await pg.waitForTimeout(600); await shot('payoff'); await pg.click('.gk-payok');
         await pg.waitForSelector('.mk-end #back', { timeout: 8000 }); await shot('end');
         const s = await pg.evaluate(() => window.__market.state());
+        if (!s.rushed) out.fails.push('Market Street ' + tag + ': no rush errand in the run (GREAT-GAMES 7)');
         if (!s.tricks) out.fails.push('Market Street ' + tag + ': quick right answers played no trick (ZOOM-AND-TRICKS)');
         if (s.stage.firstTry !== s.firsts) out.fails.push('Market Street ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
         await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
