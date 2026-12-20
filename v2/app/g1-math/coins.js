@@ -23,7 +23,7 @@
   var one = function (c) { return { kind: 'pad', n: CV[c], max: 2, say: 'How many cents is a ' + CN[c] + '?', show: '<div class="coins" style="pointer-events:none">' + bare(c) + '</div>', short: CN[c],
     why: 'A ' + CN[c] + ' is <b>' + CV[c] + '¢</b>.' }; };
   /* which is more? two handfuls, named (at 390 they stack top and bottom, so never 'left' and 'right': L1-MATH-F review) */
-  var OPTS = ['Shmuli', 'Eli', 'They have the same'];
+  var OPTS = ['Shmuli', 'Eli', 'The same'];
   var two = function (a, b) { var g = function (who, cs) { return '<div class="g1-hand"><i>' + who + '</i><div class="coins" style="pointer-events:none">' + cs.map(function (c) { return PV.coin(c); }).join('') + '</div></div>'; };
     return '<div class="g1-sum">' + g('Shmuli', a) + '<b>or</b>' + g('Eli', b) + '</div>'; };
   var more = function (k) { var a = hand(3), b = hand(3), x = sum(a), y = sum(b); if (x === y) b.push('p'), y++;
@@ -34,15 +34,15 @@
   var SAME = [[['n', 'n'], ['d']], [['n', 'p', 'p', 'p', 'p', 'p'], ['d']], [['d', 'd'], ['n', 'n', 'n', 'n']], [['d', 'n'], ['n', 'n', 'n']], [['d', 'p', 'p'], ['n', 'n', 'p', 'p']], [['d', 'd', 'n'], ['d', 'n', 'n', 'n']]];
   var same = function () { var s = SAME[R(0, SAME.length - 1)], a = s[0], b = s[1]; if (R(0, 1)) { a = s[1]; b = s[0]; } var x = sum(a);
     return { kind: 'pick', keep: true, say: 'Who has more money?', show: two(a, b),
-      opts: OPTS, right: 2, n: OPTS[2], short: 'same ' + x, why: 'Shmuli has ' + x + '¢. Eli has ' + x + '¢. <b>They have the same</b>.' }; };
+      opts: OPTS, right: 2, n: OPTS[2], short: 'same ' + x, why: 'Shmuli has ' + x + '¢. Eli has ' + x + '¢. They have <b>the same</b>.' }; };
   var I = { c1: function () { return count(hand(2)); }, c2: function () { return count(hand(4)); }, p1: function () { return pay(R(6, 19)); }, p2: function () { return pay(R(21, 49)); },
-    m: function () { return more(R(0, 1)); }, s: same, o: function () { return one(BANK[R(0, 2)]); } };
+    m: function () { return more(R(0, 1)); }, s: same, x: function () { var r = R(0, 2); return r === 2 ? same() : more(r); }, o: function () { return one(BANK[R(0, 2)]); } };
   var LEVELS = [
     { name: 'Level 1: count the coins', n: 4, gen: function (k) { return [I.o, I.c1, I.o, I.c1][k](); } },
-    { name: 'Level 2: make an amount', n: 4, gen: function (k) { return [I.p1, I.c2, I.p1, I.s][k](); } },
-    { name: 'Level 3: bigger amounts', n: 4, gen: function (k) { return [I.p2, function () { return more(1); }, I.c2, function () { return more(0); }][k](); } }
+    { name: 'Level 2: make an amount', n: 4, gen: function (k) { return [I.p1, I.c2, I.p1, I.x][k](); }   /* who has more: Shmuli, Eli or the same at random (MISTAKES 3d) */ },
+    { name: 'Level 3: bigger amounts', n: 4, gen: function (k) { return [I.p2, I.x, I.c2, I.x][k](); } }
   ];
-  var checkSet = function () { var m = R(0, 1); return [one('p'), I.c2(), more(m), I.p2(), same(), more(1 - m)]; };
+  var checkSet = function () { var w = [function () { return more(0); }, function () { return more(1); }, same].sort(function () { return Math.random() - .5; }); return [one('p'), I.c2(), w[0](), I.p2(), w[1](), w[2]()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Abba\'s bakery', run: function (sc) {
     PV.show(sc, STAGE.say('Abba needs <em>coins</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -89,7 +89,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid counted this. What went wrong?', show: '<div class="coins" style="pointer-events:none;justify-content:center">' + ['d', 'd', 'n', 'p'].map(function (c) { return PV.coin(c); }).join('') + '</div>' + G4.oopsShow(PIC.dovid, 'Dovid', 'It is 4¢.'),
-      opts: ['He counted coins, not cents.', 'Nothing. It is right.', 'He forgot the penny.'], right: 0, n: 'coins not cents',
+      opts: ['He counted coins, not cents.', 'Nothing. It is right.', 'He forgot to count the penny.'], right: 0, n: 'coins not cents',
       why: '4 coins, but 10, 20, 25, 26. It is 26¢.', pay: 'Count the cents!' }, 'learn', function () {
       PV.ask(sc, count(['d', 'd', 'n', 'p'], 'Fix it. How much money?'), 'learn', PV.go);
     });

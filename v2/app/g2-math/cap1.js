@@ -15,7 +15,7 @@
     end: '/pics/m2-orange-juice-pitcher.webp', endAlt: 'A glass pitcher and a tall glass, both full of orange juice',
     zaidy: '/pics/core-f-cast-zaidy.webp', eli: '/pics/core-f-cast-eli.webp', dovid: '/pics/core-f-cast-dovid.webp', avi: '/pics/core-f-cast-avi.webp' };
   /* the three jars, as library pictures with their name under them */
-  var JAR = { cup: ['/pics/glass-measuring-cup-lines.webp', 'a glass measuring cup', '1 cup'], pint: ['/pics/cn-food-milk.webp', 'a small carton of milk', '1 pint'], quart: ['/pics/px-milk.webp', 'a big bottle of milk', '1 quart'] };
+  var JAR = { cup: ['/pics/glass-of-milk.webp', 'a glass of milk', '1 cup'], pint: ['/pics/px-milk.webp', 'a bottle of milk', '1 pint'], quart: ['/pics/px-pitcher.webp', 'a glass pitcher of water', '1 quart'] };   /* a glass, a bottle, a pitcher: the sizes a boy knows (review K1M-D: the old cup was a big jug, the pint a drink carton) */
   var jar = function (k, n) { var j = JAR[k], h = ''; n = n || 1;
     for (var i = 0; i < n; i++) h += '<img src="' + j[0] + '" alt="' + j[1] + '" style="width:' + (k === 'cup' ? 84 : k === 'pint' ? 96 : 104) + 'px;height:' + (k === 'cup' ? 84 : k === 'pint' ? 96 : 124) + 'px;max-width:28vw;object-fit:cover;border-radius:10px;margin:2px 3px">';
     return '<div style="display:inline-block;text-align:center;margin:4px 10px;vertical-align:bottom"><div>' + h + '</div><b style="font-size:20px">' + (n > 1 ? n + ' ' + k + 's' : j[2]) + '</b></div>'; };
@@ -28,7 +28,7 @@
     return { kind: 'pad', n: c, max: 2, say: pl(n, u) + '. How many cups?', show: '<div style="text-align:center">' + jar(u, n) + '</div>', short: pl(n, u) + ' in cups',
       why: '1 ' + u + ' is ' + CUPS[u] + ' cups. ' + (n > 1 ? rep(n, CUPS[u]) + ' = ' : '') + '<b>' + c + ' cups</b>.' }; };
   var toPints = function () { var n = R(1, 4); return { kind: 'pad', n: n * 2, max: 2, say: pl(n, 'quart') + '. How many pints?', show: '<div style="text-align:center">' + jar('quart', n) + '</div>', short: pl(n, 'quart') + ' in pints',
-    why: '1 quart is 2 pints. ' + n + ' quarts is <b>' + (n * 2) + ' pints</b>.' }; };
+    why: '1 quart is 2 pints. ' + pl(n, 'quart') + ' is <b>' + (n * 2) + ' pints</b>.' }; };
   /* which holds more? the two amounts in cups decide; "Equal" is right some of the time */
   var PAIRS = [['quart', 1, 'cup', 3], ['quart', 1, 'cup', 4], ['quart', 1, 'cup', 5], ['pint', 1, 'cup', 2], ['pint', 1, 'cup', 3], ['pint', 2, 'quart', 1], ['pint', 3, 'quart', 1], ['quart', 2, 'pint', 3], ['pint', 3, 'cup', 5], ['quart', 1, 'pint', 2]];
   var more = function (p) { p = p || PAIRS[R(0, PAIRS.length - 1)]; var a = p[1] * CUPS[p[0]], b = p[3] * CUPS[p[2]];
@@ -63,7 +63,7 @@
   } });
   /* review of len2: a unit is a size you count */
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var b = R(4, 10), a = b + R(3, 8);
-    PV.ask(sc, { kind: 'pad', n: a - b, max: 2, say: 'Warm-up! Red is ' + a + ' cm. Blue is ' + b + ' cm. How much longer is red?', show: BG(a + ' − ' + b + ' = ?'), short: 'longer ' + a + ' ' + b, why: a + ' − ' + b + ' = <b>' + (a - b) + ' cm</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pad', n: a - b, max: 2, say: 'Warm-up! Red is ' + a + ' cm. Blue is ' + b + ' cm. How much longer is red?', show: '<div>' + PV.ruler(0, a, { cm: true, color: '#c0392b' }) + '</div><div>' + PV.ruler(0, b, { cm: true, color: '#2c6aad' }) + '</div>', short: 'longer ' + a + ' ' + b, why: a + ' − ' + b + ' = <b>' + (a - b) + ' cm</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) { var n = R(3, 7);
     PV.ask(sc, { kind: 'pad', n: n * 2, max: 2, say: 'Warm-up! ' + n + ' pairs of socks. How many socks?', show: BG(n + ' + ' + n + ' = ?'), short: n + ' pairs', why: n + ' + ' + n + ' = <b>' + (n * 2) + '</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: cups and pints', run: function (sc) {
@@ -96,7 +96,7 @@
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } tot += it.n; PV.log.product.push({ who: 'Jug ' + (bi + 1), slip: it.n + ' cups' }); bi++; if (bi < JUGS.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Fill the urn', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 24, max: 2, say: 'The urn holds 24 cups. How many cups did you pour?', show: BG('4 + 4 + 6 + 8 + 2 = ?'), short: 'urn total', why: '4 + 4 + 6 + 8 + 2 = <b>24 cups</b>. The urn is full!', pay: 'The urn is full!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pad', n: 24, max: 2, say: 'Add your five jugs. How many cups in the urn?', show: BG('4 + 4 + 6 + 8 + 2 = ?'), short: 'urn total', why: '4 + 4 + 6 + 8 + 2 = <b>24 cups</b>. The urn is full!', pay: 'The urn is full!' }, 'learn', PV.go);
   } });
   /* What went wrong? pints counted as cups, or quarts as 2 cups, at random */
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {

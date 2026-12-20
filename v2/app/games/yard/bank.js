@@ -71,7 +71,7 @@ var GC_GAMES = {};
     { id: 'B3', ch: 'c1', op: 'which', skill: BLD, name: 'Hundreds Blocks: which place is it?', items: function () { var o = []; NUMS.forEach(function (n) { var d = dig(n); if (d[0] !== d[1] && d[1] !== d[2] && d[0] !== d[2]) range(0, 2).forEach(function (p) { o.push([n, p]); }); }); return o; } },
     { id: 'B4', ch: 'c1', op: 'has', skill: BLD, name: 'Hundreds Blocks: find the place', items: hasItems },
     { id: 'E1', ch: 'c1', op: 'stretch', skill: STR, name: 'Stretch It Out: stretch it', items: function () { return NUMS.map(function (n) { return [n]; }); } },
-    { id: 'E2', ch: 'c1', op: 'part', skill: STR, name: 'Stretch It Out: the missing part', items: function () { var o = []; NUMS.forEach(function (n) { range(0, 2).forEach(function (p) { if (n % 100) o.push([n, p]); }); }); return o; } },   /* no lone hundreds (300 = ?): a missing part always has another small part beside it */
+    { id: 'E2', ch: 'c1', op: 'part', skill: STR, name: 'Stretch It Out: the missing part', items: function () { var o = []; NUMS.forEach(function (n) { range(0, 2).forEach(function (p) { if (n % 100 && dig(n)[p]) o.push([n, p]); }); }); return o; } },   /* M3 review: never a 0 part (the lesson leaves 0 parts out) */   /* no lone hundreds (300 = ?): a missing part always has another small part beside it */
     { id: 'E3', ch: 'c1', op: 'join', skill: STR, name: 'Stretch It Out: squeeze it back', items: function () { return NUMS.map(dig).filter(function (d) { return d[1] + d[2]; }); } },
     { id: 'C1', ch: 'c1', op: 'cmp', skill: CMP, name: 'Big Number Battle: compare two loads', items: cmpItems },
     { id: 'C2', ch: 'c1', op: 'order', skill: CMP, name: 'Big Number Battle: line up four loads', items: orderItems },

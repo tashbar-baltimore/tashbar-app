@@ -185,3 +185,4 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 .yd-panel:has(.yd-cols) .yd-key{height:54px;font-size:26px}
 .yd-panel:has(.yd-cols){gap:10px;padding:8px 12px}
 @media (max-width:600px){.yd-panel:has(.yd-cols) .yd-pad{grid-template-columns:repeat(6,50px);gap:5px}.yd-panel:has(.yd-cols) .yd-key{height:46px;font-size:22px}}
+.yd-chint{align-self:flex-end;font-size:15px;font-weight:800;color:#8a4b12;margin-top:2px}.yd-chint[hidden]{display:none}

@@ -51,7 +51,7 @@
       return { kind: 'pad', n: 5 * k, max: 2, say: 'How long must the rope be?', show: tell('Mark ' + (sw ? b : a) + ' ft on one wall and ' + (sw ? a : b) + ' ft on the other. The rope goes from mark to mark.'), short: 'corner ' + a + '-' + b,
         why: a * a + ' + ' + b * b + ' = ' + 25 * k * k + '. √' + 25 * k * k + ' = <b>' + 5 * k + '</b> ft.' }; },
     /* distance between two grid points */
-    dist: function () { var t = T[kb(4, 'ds')], x = R(0, 5), y = R(0, 5), sw = kb(2, 'dsw'), dx = sw ? t[1] : t[0], dy = sw ? t[0] : t[1];
+    dist: function () { var t = T[kb(6, 'ds')], x = R(0, 5), y = R(0, 5), sw = kb(2, 'dsw'), dx = sw ? t[1] : t[0], dy = sw ? t[0] : t[1];
       return { kind: 'pad', n: t[2], max: 2, say: 'How far apart are the points?', show: Bs('(' + x + ', ' + y + ') and (' + (x + dx) + ', ' + (y + dy) + ')'), short: 'dist ' + t[2],
         why: 'Across ' + dx + ', up ' + dy + '. ' + dx * dx + ' + ' + dy * dy + ' = ' + t[2] * t[2] + '. √' + t[2] * t[2] + ' = <b>' + t[2] + '</b>.' }; },
     /* legs that give no whole number: between which two? (est9) */

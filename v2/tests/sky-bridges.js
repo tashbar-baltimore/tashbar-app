@@ -12,7 +12,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'sky-bridges');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.SKYBANK, H = win.SKYHELP;
-  const want = 'C1 A2 A4 A3 A1 A5 A6 A7 S1 S2 FX R1 E1 H1 M1 M2 M3 MQ M4 M5 M6 M7 M8 M9 MX D0 D1 D9 D2 MT M11 M12 MZ DZ TA FP AR UN PL NG AN X7 P7 I7 I8 V7 Q7 F7 RA RB S8 E8 NS IQ PR SC PC CI GV FN SL LN MS SY XP NL RT RL';
+  const want = 'C1 A2 A4 A3 A1 A5 A6 A7 S1 S2 FX R1 E1 H1 M1 M2 M3 MQ M4 M5 M6 M7 M8 M9 MX D0 D1 D9 D2 MT M11 M12 MZ DZ TA FP AR UN PL NG AN X7 P7 I7 I8 V7 Q7 AZ PU RO SD BX F7 RA RB S8 E8 NS IQ PR SC PC CI GV FN SL LN MS SY XP NL RT RL ES PY';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Sky bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
@@ -138,6 +138,7 @@ module.exports = async function (browser) {
   await play(390, 844, 'RL', 4, [1]);
   await play(390, 844, 'PL', 4, [1]);   /* Level 4 (chapter c7): a list of nine heights on a phone */
   await play(1366, 768, 'CI', 4, [2]);   /* Level 7 (chapter c9): 3.14 numbers with a dot on the card */   /* Level 8 (chapter c11): roots and pi on a phone */
+  await play(390, 844, 'PU', 4, [2]);   /* M6: Level 6 percent cards with $ on a phone */
   /* G6: random tapping on a 4x slower computer (G6=1: the full 5 minutes; otherwise 40 seconds) */
   { const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
