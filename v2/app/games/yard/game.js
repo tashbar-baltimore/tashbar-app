@@ -15,7 +15,16 @@ import { createYard } from './world.js';
 const B = window.YARDBANK, H = window.YARDHELP, S = window.STAGE, esc = H.esc, dig = H.dig, fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const KEY = 'yard2', RUN = 20, REVIEW = 4, PASS = 17, RACE = 10, RACE_PASS = 9;
 const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', A6: 'the woodshed', A7: 'the scale house', A8: 'the rope store', A9: 'the tool rack', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
-  C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash', D1: 'the market stalls', D2: 'the cobbler’s shop', D3: 'the school house', D4: 'the water tower', Q1: 'the quarry face', Q2: 'the stone scales', Q3: 'the quarry ramp' };
+  C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash', D1: 'the market stalls', D2: 'the cobbler’s shop', D3: 'the school house', D4: 'the water tower', Q1: 'the quarry face', Q2: 'the stone scales', Q3: 'the quarry ramp',
+  /* M3 seat (fresh review yard-m3-all): every level has a site, so every run ends, the plan opens and the opening names it */
+  K1: 'the sand box', K2: 'the toy shelf', K3: 'the little cart', K4: 'the bird house', K5: 'the garden steps',
+  D5: 'the shul steps', D6: 'the spice shop', W1: 'the post office', W2: 'the inn', R1: 'the milestone', R2: 'the road sign', R3: 'the toll house',
+  Q4: 'the stone sled', Q5: 'the cutting shed', Q6: 'the quarry office', Q7: 'the big pulley', Q8: 'the rock drill', Q9: 'the stone saw', X1: 'the pay table',
+  X2: 'the order board', X3: 'the plan room', V1: 'the sharing tables', V2: 'the crate stacks', V3: 'the lime kiln', V4: 'the wagon line', V5: 'the long shed', V6: 'the great store',
+  M1: 'the number gate', M2: 'the tall tower', M3: 'the counting house', M4: 'the round yard', M5: 'the adding mill', M6: 'the taking-away mill', M7: 'the lookout',
+  N1: 'the two-row wall', Z1: 'the riddle stone', G1: 'the meeting hall', U1: 'the cube store', U2: 'the map wall', U3: 'the measuring post' };
+/* a level added later without a site still gets one (never 'undefined') */
+const siteOf = id => SITES[id] || 'the new site';
 const GEAR = [   /* things he keeps: a rung mastered upgrades his yard, and they change the game */
   { id: 'awning', rung: 'MATH.PV.L03.02', name: 'A striped awning', what: 'Shade over your dispatch table.' },
   { id: 'lanterns', rung: 'MATH.PV.L03.03', name: 'Yard lanterns', what: 'Lanterns light the gate and the yard.' },
@@ -114,19 +123,19 @@ function plan() {
     '<path d="' + Array.from({ length: rows - 1 }, (x, r) => 'M 20 ' + (205 + r * 190) + ' H 800').join(' ') + '" stroke="#d8c39a" stroke-width="34" stroke-linecap="round"/>';
   LD.forEach((l, i) => {
     const p = pts[i], done = passed(l.id), here = l.id === nx.id && !race, st = P.lv[l.id] || {};
-    svg += '<g class="yd-site' + (here ? ' here' : '') + '" data-lv="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(SITES[l.id]) + '">' +
+    svg += '<g class="yd-site' + (here ? ' here' : '') + '" data-lv="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(siteOf(l.id)) + '">' +
       '<rect x="' + (p.x - 62) + '" y="' + (p.y - 62) + '" width="124" height="112" rx="16" fill="' + (done ? '#fff7df' : '#efe3c8') + '" stroke="' + (here ? '#e0452b' : '#b89a66') + '" stroke-width="' + (here ? 6 : 3) + '" stroke-dasharray="' + (done ? '0' : '8 6') + '"/>' +
       '<g opacity="' + (done ? 1 : 0.32) + '"><path d="M' + (p.x - 34) + ' ' + (p.y + 12) + ' V' + (p.y - 16) + ' L' + p.x + ' ' + (p.y - 44) + ' L' + (p.x + 34) + ' ' + (p.y - 16) + ' V' + (p.y + 12) + ' Z" fill="' + (done ? '#e9c98a' : 'none') + '" stroke="#7a4f2c" stroke-width="4" stroke-dasharray="' + (done ? '0' : '7 5') + '"/>' + (done ? '<rect x="' + (p.x - 8) + '" y="' + (p.y - 8) + '" width="16" height="20" fill="#7a4f2c"/><rect x="' + (p.x + 12) + '" y="' + (p.y - 16) + '" width="12" height="11" fill="#ffd54a"/>' : '') + '</g>' +
-      label(SITES[l.id], p.x, p.y + 30) +
+      label(siteOf(l.id), p.x, p.y + 30) +
       (st.stars ? '<text x="' + p.x + '" y="' + (p.y - 44) + '" text-anchor="middle" font-size="18" fill="#e0a200">' + '★'.repeat(st.stars) + '</text>' : '') + '</g>';
   });
   svg += '</svg>';
   const gearL = GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Finish ' + (B.masters[g.rung] || []).join(', ')) + '</span></li>').join('');
   ui.innerHTML = '<div class="yd-planpage"><div class="yd-plancol">' + svg + '</div><div class="yd-side">' +
-    bubble([race ? 'Every site is built. Now raise the gate!' : 'Next order: ' + SITES[nx.id] + '.']) +
+    bubble([race ? 'Every site is built. Now raise the gate!' : 'Next order: ' + siteOf(nx.id) + '.']) +
     '<div class="yd-next"><small>' + esc(race ? 'The big day' : nx.id) + '</small><b>' + esc(race ? 'The Gate Raising' : nx.name.split(': ')[1] || nx.name) + '</b><span>' + P.loads + ' loads sent</span></div>' +
     go(race ? 'Raise the gate!' : 'Start the order') + '<h3>Your yard</h3><ul class="yd-gear">' + gearL + (P.finds ? '<li class="on"><b>Lost tools found</b><span>' + P.finds + '</span></li>' : '') + '</ul></div></div>';
-  S.speak(race ? 'Every site is built. Now raise the gate!' : 'Next order: ' + SITES[nx.id] + '.');
+  S.speak(race ? 'Every site is built. Now raise the gate!' : 'Next order: ' + siteOf(nx.id) + '.');
   $('#go').onclick = () => race ? start(null, true) : start(nx.id);
   ui.querySelectorAll('.yd-site').forEach(g => { g.onclick = g.onkeydown = e => { if (e.type === 'keydown' && e.key !== 'Enter') return; const id = g.dataset.lv, k = LD.findIndex(l => l.id === id); if (passed(id) || k === 0 || passed(LD[k - 1].id) || id === nx.id) start(id); }; });
 }
@@ -134,7 +143,9 @@ function plan() {
 /* ---------- 3. a run ---------- */
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function pickRun(lv, race) {
-  const q = [], used = new Set(), pick = id => { const n = B.level(id).count; let i = 0; for (let t = 0; t < 30; t++) { i = Math.floor(Math.random() * n); if (!used.has(id + ':' + i)) break; } used.add(id + ':' + i); return { lv: id, i }; };   /* never the same order twice in a run */
+  const q = [], deck = {}, last = {}, pick = id => { const n = B.level(id).count;   /* a shuffled deck per level: every order once before any comes again, never the same one twice in a row (M3 review: K1 dealt 'Build 6' four times) */
+    if (!deck[id] || !deck[id].length) { deck[id] = shuffle(Array.from({ length: n }, (x, j) => j)); if (n > 1 && deck[id][deck[id].length - 1] === last[id]) deck[id].unshift(deck[id].pop()); }
+    const i = deck[id].pop(); last[id] = i; return { lv: id, i }; };
   if (race) { const ids = ladder().map(l => l.id); for (let k = 0; k < RACE; k++) q.push(pick(ids[(k * 5) % ids.length])); return shuffle(q); }
   const L = B.level(lv), lad = ladder().map(l => l.id), prev = B.levels.slice(0, L.n).filter(l => passed(l.id) && lad.indexOf(l.id) >= 0), nRev = prev.length ? REVIEW : 0;
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
@@ -151,7 +162,7 @@ function start(id, race) {
   W.quarterTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
   ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-trade" id="trade" hidden></div><div class="yd-why" id="why" hidden></div></div>';
   hud();
-  const L = id && B.level(id), lines = race ? ['The Gate Raising! Orders from every site.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to raise the gate.'] : ['Today’s orders are for ' + SITES[id] + '.', L.name.split(': ')[1] ? 'The job: ' + L.name.split(': ')[1] + '.' : ''];
+  const L = id && B.level(id), lines = race ? ['The Gate Raising! Orders from every site.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to raise the gate.'] : ['Today’s orders are for ' + siteOf(id) + '.', L.name.split(': ')[1] ? 'The job: ' + L.name.split(': ')[1] + '.' : ''];
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now build with it!'); }   /* the bridge from the lesson, once */
   $('#card').innerHTML = '<div class="yd-intro">' + bubble(lines.filter(Boolean)) + '</div>';
   S.speak(lines.join(' ')); W.talk();
@@ -232,7 +243,7 @@ function panel(it) {
     const cell = (r, i, ch) => '<span class="yd-cc" id="cc-' + r + '-' + i + '">' + (ch === ' ' ? '' : ch) + '</span>';
     const row = (r, str, sign) => '<div class="yd-crow"><span class="yd-csg">' + (sign || '') + '</span>' + str.split('').map((ch, j) => cell(r, n - 1 - j, ch)).join('') + '</div>';
     p.innerHTML = '<div class="yd-cols' + (n > 6 ? ' yd-cwide' : '') + '"><div class="yd-crow yd-ctr"' + (it.lv === 'M6' ? ' hidden' : '') + '><span class="yd-csg"></span>' + Array.from({ length: n }, (_, j) => cell('c', n - 1 - j, '')).join('') + '</div>' + row('a', A) + row('b', Bs, it.lv === 'M5' ? '+' : '−') +
-      '<div class="yd-crow yd-cans"><span class="yd-csg"></span>' + Array.from({ length: n }, (_, j) => '<span class="yd-cc yd-cslot" id="cc-s-' + (n - 1 - j) + '"></span>').join('') + '</div></div>' +
+      '<div class="yd-crow yd-cans"><span class="yd-csg"></span>' + Array.from({ length: n }, (_, j) => '<span class="yd-cc yd-cslot" id="cc-s-' + (n - 1 - j) + '"></span>').join('') + '</div><div class="yd-chint" id="chint">Start with the ones ↑</div></div>' +
       '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
     colsShow(); if (!inp.cols.add) colTrade(-1, true);   /* a trade the ones column needs shows at once */
@@ -280,7 +291,7 @@ function change(k, d) {
   } else inp[k] += d;
   SFX.block(d > 0); tally();
 }
-function tradeSay(t, say, big) { S.speak(say || t); const c = $('#trade'); if (c) { c.textContent = t; c.classList.toggle('yd-sign', !!big); c.hidden = false; clearTimeout(c._t); c._t = setTimeout(() => { c.hidden = true; }, 2200); } }
+function tradeSay(t, say, big) { S.speak(say || t); const c = $('#trade'); if (c && inp && inp.cols && innerWidth < 600) return;   /* phone: the column board shows the trade itself; the bubble would cover its answer row (M3 review) */ if (c) { c.textContent = t; c.classList.toggle('yd-sign', !!big); c.hidden = false; clearTimeout(c._t); c._t = setTimeout(() => { c.hidden = true; }, 2200); } }
 function tally() {
   ['m', 'h', 't', 'o'].forEach(k => { const n = inp[k], el = $('#tal-' + k); if (el) el.innerHTML = n ? ('<i class="yd-ico yd-' + k + '"></i>').repeat(n) : '<em>none</em>'; });
   const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop' || (cur && /^K/.test(cur.lv) && inp.start !== undefined)) W.relabel(0, String(n));   /* Level K (YARD-K review): the sign says what is on the wagon now */   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start && inp.op !== 'part' : !n;   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
@@ -308,6 +319,7 @@ function colPlan(c) { const carry = [], top = c.a.slice(), brk = []; let ci = 0;
     else if ((top[i] || 0) < (c.b[i] || 0)) { let j = i + 1; while (j < c.n && !top[j]) j++; if (j < c.n) { brk[i] = []; top[j]--; brk[i].push([j, top[j]]); for (let k = j - 1; k > i; k--) { top[k] = 9; brk[i].push([k, 9]); } top[i] += 10; brk[i].push([i, top[i]]); } } }
   return { carry, brk }; }
 function colsShow() { const c = inp.cols; if (!c) return; const at = c.typed.length;
+  const hi = $('#chint'); if (hi) hi.hidden = at > 0;
   for (let i = 0; i < c.n; i++) { const s = $('#cc-s-' + i); if (s) { s.textContent = i < at ? c.typed[i] : ''; s.classList.toggle('on', i === at); }
     ['a', 'b', 'c'].forEach(r => { const e = $('#cc-' + r + '-' + i); if (e) e.classList.toggle('yd-cnow', i === at); }); } }
 function colTrade(i, quiet) { const c = inp.cols, pl = colPlan(c);
@@ -471,7 +483,7 @@ function finish() {
     win = pass; if (pass) SFX.jingle('game-jingle-summit');
     html = '<h2>' + (pass ? 'Site built!' : 'Good work!') + '</h2>' + S.finish(stars) +
       '<p class="yd-res">' + ok + ' of ' + n + ' loads right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
-      '<p class="yd-res2">' + (pass ? esc(SITES[r.lv].replace(/^./, c => c.toUpperCase())) + ' is built.' : 'Get ' + PASS + ' of ' + n + ' to build ' + esc(SITES[r.lv]) + '. Try again!') + '</p>' +
+      '<p class="yd-res2">' + (pass ? esc(siteOf(r.lv).replace(/^./, c => c.toUpperCase())) + ' is built.' : 'Get ' + PASS + ' of ' + n + ' to build ' + esc(siteOf(r.lv)) + '. Try again!') + '</p>' +
       got.map(g => '<div class="yd-newgear"><small>New for your yard</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
     say = pass ? 'Site built! ' + got.map(g => 'New for your yard: ' + g.name + '.').join(' ') : 'Good work! Get ' + PASS + ' right to build it. Try again!';
   }

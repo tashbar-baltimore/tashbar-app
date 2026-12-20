@@ -2628,13 +2628,13 @@
      },
      {
       "skill": "Simple interest (rebbe checks: ribbis)",
-      "lesson": "",
+      "lesson": "/g7-math/int8.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.06",
       "plan": "/g7-math/int8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 3 (2L2); a rebbe looks first"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l8-e-rev.json); HoS look on the panel next; a rebbe looks for ribbis first (HOS QUESTION in docs/v2-all/STATUS.md)"
      },
      {
       "skill": "Circles: circumference and area",
@@ -2779,48 +2779,53 @@
      },
      {
       "skill": "Angles, congruent triangles, transformations",
-      "lesson": "",
+      "lesson": "/g8-math/tran9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.GEO.L09.01",
       "plan": "/g8-math/tran9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l8-e-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Short proofs: angles, congruent triangles",
-      "lesson": "",
+      "lesson": "/g8-math/ang9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.GEO.L09.02",
       "plan": "/g8-math/ang9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l8-e-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Volume and surface area: cylinders, cones, spheres",
-      "lesson": "",
+      "lesson": "/g8-math/vol9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.GEO.L09.04",
       "plan": "/g8-math/vol9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l8-e-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Data: variation, box plots; probability and counting",
-      "lesson": "",
+      "lesson": "/g8-math/data9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.STAT.L09.01",
       "plan": "/g8-math/data9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l8-e-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Two-way tables",
-      "lesson": "",
+      "lesson": "/g8-math/table9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.STAT.L09.02",
       "plan": "/g8-math/table9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l8-e-rev.json); HoS look on the panel next"
      }
     ]
    }

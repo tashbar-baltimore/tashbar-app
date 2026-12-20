@@ -18,7 +18,8 @@
   var PLUS = ['on', 'dbl', 'ten'], MINUS = ['back', 'think'];
   /* one fact of each kind; the numbers are chosen so only one fast way fits */
   var fact = function (w) {
-    if (w === 'on') { var a = R(4, 7), b = R(1, 3); if (b >= a - 1) b = 1; return { op: '+', a: a, b: b, n: a + b }; }
+    if (w === 'on') { var a = R(4, 7), b = R(1, 3); if (b >= a - 1) b = 1; if (a + b === 10) b = 2;   /* never 7 + 3: make a ten would fit too (review K1M-E) */
+      return { op: '+', a: a, b: b, n: a + b }; }
     if (w === 'dbl') { var d = R(4, 7), nb = d === 7 ? 0 : R(0, 1);   /* never 3 + 3 or 3 + 4: adding 3 is count on too (review K1M-D) */   /* never 7 + 8: an 8 means make a ten */ return { op: '+', a: d, b: d + nb, n: d + d + nb }; }
     if (w === 'ten') { var t = R(0, 1) ? 9 : 8, c = t === 9 ? R(4, 7) : R(4, 6);   /* + 3 would be count on; 8 + 7 a near double */ return { op: '+', a: t, b: c, n: t + c }; }
     if (w === 'back') { var e = R(8, 15), k = R(1, 3); return { op: '−', a: e, b: k, n: e - k }; }
@@ -108,7 +109,7 @@
     var tn = R(0, 1) === 1, b = R(3, 7), f = fact('think');
     PV.ask(sc, { kind: 'pick', say: tn ? 'Eli says 9 + ' + b + ' = ' + (10 + b) + '. What went wrong?' : 'Eli says ' + f.a + ' − ' + f.b + ' = ' + f.b + '. What went wrong?',
       show: (tn ? BG('9 + ' + b) : BG(f.a + ' − ' + f.b)) + G4.oopsShow(PIC.eli, 'Eli', (tn ? 10 + b : f.b) + '!'),
-      opts: ['He gave 1 to the 9 but kept all ' + b + '.', 'He wrote down the number he took away.', 'Nothing. It is right.'], right: tn ? 0 : 1, n: tn ? 'kept all' : 'took away',
+      opts: tn ? ['He gave 1 to the 9 but kept all ' + b + '.', 'He should count back.', 'Nothing. It is right.'] : ['He wrote down the number he took away.', 'He should add the numbers.', 'Nothing. It is right.'], right: 0,   /* decoys fit each case (review K1M-E) */ n: tn ? 'kept all' : 'took away',
       why: tn ? '9 takes 1 from the ' + b + '. ' + (b - 1) + ' are left. 10 + ' + (b - 1) + ' = <b>' + (9 + b) + '</b>.' : f.b + ' + ' + f.n + ' = ' + f.a + '. So ' + f.a + ' − ' + f.b + ' = <b>' + f.n + '</b>.',
       pay: tn ? 'Take the 1 out!' : 'Think addition!' }, 'learn', function () {
       PV.ask(sc, tn ? solve('ten') : solve('think'), 'learn', PV.go);

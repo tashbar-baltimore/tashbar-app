@@ -28,6 +28,10 @@
     return a + ' needs ' + (10 - a) + ' to make 10. ' + b + ' is ' + (10 - a) + ' and ' + (b - 10 + a) + '. 10 + ' + (b - 10 + a) + ' = <b>' + s + '</b>.'; };
   var wayWhy = function (p, k) { var a = Math.max(p[0], p[1]), b = Math.min(p[0], p[1]);
     return (k === 'on' ? b + ' is small: <b>count on</b>.' : k === 'dbl' ? 'Same numbers: <b>a double</b>.' : k === 'near' ? b + ' and ' + a + ' are next-door numbers: <b>double + 1</b>.' : a + ' is close to 10: <b>make a ten</b>.'); };
+  /* make a ten, the wrong ones: 10 + all of b (the slip) and a + the rest; or one more or one less than the rest (MISTAKES 3e) */
+  var wr = function (a, b, r) { var m = R(0, 2), w = m === 1 ? ['10 + ' + b, '10 + ' + (r + 1)] : m === 2 ? [a + ' + ' + r, '10 + ' + (r - 1)] : null;
+    if (!w || (m === 1 && b === r + 1) || (m === 2 && (a === 9 || r === 1))) w =   /* never '10 + 0' */ ['10 + ' + b, a + ' + ' + r];
+    return w; };
   var I = {
     sum: function (k, p) { k = k || any(); p = p || fact(k); return { kind: 'pad', n: p[0] + p[1], max: 2, say: 'Add. Use a fast way.', show: BG(p[0] + ' + ' + p[1] + ' = ?'), short: p[0] + ' + ' + p[1], why: why(p, k) }; },
     /* name the way, then answer (it.then) */
@@ -41,16 +45,16 @@
       return { kind: 'pick', say: p[0] + ' + ' + p[1] + ' is the same as:', show: BG(p[0] + ' + ' + p[1]), opts: [b + ' + ' + b + ' + 1', a + ' + ' + a + ' + 1', b + ' + ' + b + ' + ' + a], right: 0, n: b + ' + ' + b + ' + 1', short: 'near ' + p[0] + ' + ' + p[1], why: why(p, 'near') }; },
     /* make a ten: which is the same? (10 + all of b is the mistake) */
     ten: function () { var p = fact('ten'), a = Math.max(p[0], p[1]), b = Math.min(p[0], p[1]), r = b - (10 - a);
-      return { kind: 'pick', say: p[0] + ' + ' + p[1] + ' is the same as:', show: BG(p[0] + ' + ' + p[1]), opts: ['10 + ' + r, '10 + ' + b, a + ' + ' + r], right: 0, n: '10 + ' + r, short: 'ten ' + p[0] + ' + ' + p[1], why: why(p, 'ten') }; },
+      return { kind: 'pick', say: p[0] + ' + ' + p[1] + ' is the same as:', show: BG(p[0] + ' + ' + p[1]), opts: ['10 + ' + r].concat(wr(a, b, r)), right: 0, n: '10 + ' + r, short: 'ten ' + p[0] + ' + ' + p[1], why: why(p, 'ten') }; },
     /* make a ten on the frames (Level 1's tenf: fill the frame first) */
     frame: function () { var p = fact('ten'), a = Math.max(p[0], p[1]), b = Math.min(p[0], p[1]); return G1M.add(a, b, 'Put ' + b + ' more. Fill the ten first.', why(p, 'ten')); }
   };
   var LEVELS = [
-    { name: 'Level 1: name the way', n: 6, gen: function (k) { return [function () { return I.way('on'); }, function () { return I.sum('dbl'); }, function () { return I.way('near'); }, I.start, function () { return I.way('ten'); }, function () { return I.sum('near'); }][k](); } },
-    { name: 'Level 2: split it', n: 6, gen: function (k) { return [I.ten, function () { return I.way('dbl'); }, I.near, I.frame, function () { return I.way(); }, function () { return I.sum('ten'); }][k](); } },
+    { name: 'Level 1: name the way', n: 6, gen: function (k) { return [function () { return I.way(); }, function () { return I.sum('dbl'); }, function () { return I.way(); }, I.start, function () { return I.way(); }, function () { return I.sum('near'); }][k](); }   /* the way at random (MISTAKES 3d) */ },
+    { name: 'Level 2: split it', n: 6, gen: function (k) { return [I.ten, function () { return I.way(); }, I.near, I.frame, function () { return I.way(); }, function () { return I.sum('ten'); }][k](); } },
     { name: 'Level 3: fast facts', n: 6, gen: function (k) { return k % 3 === 1 ? I.way() : I.sum(); } }
   ];
-  var checkSet = function () { return [I.way('on'), I.sum('near'), I.ten(), I.way('near'), I.sum('on'), I.way(['dbl', 'ten'][R(0, 1)])]; };   /* every way is the answer in practice and check (MISTAKES 47) */
+  var checkSet = function () { var ks = ['on', 'dbl', 'near', 'ten'].sort(function () { return Math.random() - .5; }); return [I.way(ks[0]), I.sum('near'), I.ten(), I.way(ks[1]), I.sum('on'), I.way(ks[2])]; };   /* three different ways, at random (MISTAKES 3d, 47) */   /* every way is the answer in practice and check (MISTAKES 47) */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The stick bridge', run: function (sc) {
     PV.show(sc, STAGE.say('The crew builds a <em>bridge</em>.') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +

@@ -14,14 +14,14 @@
       why: 'Each boy gets <b>' + q + '</b>. Check: ' + k + ' groups of ' + q + ' = ' + n + '.' }; },
     /* is it fair? Yes about half the time (MISTAKES 3d) */
     fair: function () { var k = R(3, 4), q = R(2, 5), ok = R(0, 1), a = []; for (var i = 0; i < k; i++) a.push(q); if (!ok) { var j = R(0, k - 2); a[j]++; a[j + 1]--; }
-      return { kind: 'pick', say: 'Is this a fair share?', show: plates(a), opts: ['Yes: each plate has ' + q, 'Yes: each plate has ' + (q + 1), 'No: one plate has ' + (q + 1)], right: ok ? 0 : 2, keep: true, n: ok ? 'fair' : 'not fair', short: 'fair? ' + a.join(','),
+      return { kind: 'pick', say: 'Is this a fair share?', show: plates(a), opts: ['Yes: each plate has ' + q, 'Yes: each plate has ' + (q + 1), 'No: one plate has ' + (q + 1) + ' cookies'],   /* the no choice is not shorter than the yes ones (MISTAKES 7c) */ right: ok ? 0 : 2, keep: true, n: ok ? 'fair' : 'not fair', short: 'fair? ' + a.join(','),
         why: ok ? 'Every plate has ' + q + ': <b>fair</b>.' : 'The plates have ' + a.join(', ') + ': <b>not fair</b>. Fair is ' + q + ' each.' }; },
     /* how many each? */
     each: function (k, q) { k = k || R(2, 5); q = q || R(2, 5); var n = k * q; return { kind: 'pad', n: q, say: n + ' cookies. ' + k + ' boys. How many each?', show: big(n + ' shared by ' + k + ' = <span style="color:#e0452b">?</span> each'), short: n + ' by ' + k,
       why: 'Give one at a time until they are gone. Each gets <b>' + q + '</b>. ' + k + ' × ' + q + ' = ' + n + '.' }; },
     /* can it be shared fairly? Yes about half the time */
     can: function () { var k = R(2, 3), q = R(2, 5), ok = R(0, 1), n = k * q + (ok ? 0 : R(1, k - 1)), left = n % k, no = (ok ? [1, 2] : [left, left > 1 && R(0, 1) ? left - 1 : left + 1]).sort(function (x, y) { return x - y; });
-      return { kind: 'pick', say: 'Can ' + k + ' boys share ' + n + ' fairly?', show: PV.toks(n) + big(n + ' cookies, ' + k + ' boys'), opts: ['Yes: none left over'].concat(no.map(function (x) { return 'No: ' + x + ' left over'; })), right: ok ? 0 : 1 + no.indexOf(left), keep: true, n: ok ? 'yes' : 'no', short: 'can ' + n + '/' + k,
+      return { kind: 'pick', say: 'Can ' + k + ' boys share ' + n + ' fairly?', show: PV.toks(n) + big(n + ' cookies, ' + k + ' boys'), opts: ['Yes: none left over'].concat(no.map(function (x) { return 'No: ' + x + (x === 1 ? ' is' : ' are') + ' left over'; })), right: ok ? 0 : 1 + no.indexOf(left), keep: true, n: ok ? 'yes' : 'no', short: 'can ' + n + '/' + k,
         why: ok ? n + ' makes ' + k + ' groups of ' + q + ': <b>yes</b>.' : k + ' groups of ' + q + ' is ' + k * q + '. <b>' + left + ' is left over</b>.' }; },
     /* back to times: how many were there? */
     total: function () { var k = R(2, 5), q = PV.pick([2, 5, 10]); return { kind: 'pad', n: k * q, say: k + ' boys got ' + q + ' each. How many in all?', show: plates(rep(q, k)), short: k + ' got ' + q,
@@ -91,7 +91,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid shared 9 cookies. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"></div>' + plates([4, 3, 2]),
-      opts: ['The plates are not the same.', 'He needs more cookies.', 'Nothing. It is fair.'], right: 0, n: 'not the same',
+      opts: ['The plates are not the same.', 'He needs to bake more cookies.', 'Nothing. It is fair.'], right: 0, n: 'not the same',
       why: '4, 3 and 2 are not the same. Fair is 3 each.', pay: 'Fair means the same!' }, 'learn', function () {
       var it = I.deal(3, 3); it.say = 'Fix it. Share 9 cookies with 3 boys.'; PV.ask(sc, it, 'learn', PV.go);
     });
@@ -101,7 +101,7 @@
       { kind: 'pad', n: 30, say: 'What is 3 × 10?', show: big('3 × 10 = <span style="color:#e0452b">?</span>'), why: '10, 20, 30: <b>30</b>.' },
       { kind: 'pad', n: 58, say: 'What is 73 − 15?', show: big('73 − 15 = <span style="color:#e0452b">?</span>'), why: '73 − 10 = 63. 63 − 5 = <b>58</b>.' },
       { kind: 'count', coins: ['d', 'd', 'n', 'n', 'p'], n: 31, say: 'How much money?', why: '10, 20, 25, 30, 31: <b>31¢</b>.' },
-      I.each()   /* today's skill in the mixed review (MISTAKES 7) */
+      I.can()   /* today's skill in the mixed review (MISTAKES 7); not each(), which the check opens with (MISTAKES 3f) */
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
     one();
