@@ -31,7 +31,7 @@ async function play(o){
     <div class="qbanner"><small>${esc(land.name)}</small><b>${esc(L.t)}</b></div>
     <div class="qstage" aria-live="polite"></div>
     <div class="qadult" hidden></div>`);
-  if(W.room) seat(F);   // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
+  if(W.room){ seat(F); look(F, 3000); }   // HOS 2026-12-20: a moment to look at the whole room before the first card // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
   if(L.kind==='lesson' && (L.meet||[]).length){   // HOS-1218-11: the General names today's new ones, and here they are on the stand (never an empty stand), each on its own tile
     /* CLEAR-3 (the first minute): each new one comes onto the stand as the General names it, its memory picture big over it; a
        nekudah lands under its letter (the plain letter first, then the mark drops in, gold). Same ones, same order. */
@@ -146,6 +146,7 @@ function next(){
   stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
   setPhase(s.ph); document.body.classList.toggle('kkreading', !/^(stretch|end|breathe)$/.test(s.type));   // CLEAR-3: while he reads, the card is the brightest thing in the room
   const first = s.type!=='stretch' && Q.steps.findIndex(x=>x.ph===s.ph && !x.win===!s.win && x.type!=='stretch') === Q.k-1;   // HEART's wins open the warm-up with their own line; CLEAR-4: after the stretch, the check still opens with its own line
+  if(first && Q.k > 1 && s.ph !== 'review' && s.type !== 'end') look(F, 1800);   // HOS 2026-12-20: between sets the card steps aside and he sees the room again
   if(first) say(s.win ? 'You know these. Read them!' : {review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you read!', words:'Real words now!', check:'Show me you have it!'}[s.ph] || Q.L.hook);
   ({read, meet, model, together, stretch, end, breathe})[s.type](s, stage, ad, F); lift(F, null);
 }
@@ -313,9 +314,15 @@ function model(s, stage, ad){
 function together(s, stage, ad){ const it = s.it; card(stage, face(it));
   ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Do it together.' : 'Read it together, out loud:'} <b>${esc(it.say)}</b></p>`; ad.hidden = false; go(Q.W.front, it.ear ? 'We did it' : 'We read it', next, 300); }
 /* every few minutes he stands up (kids with gaps and ADHD do not sit still long) */
-function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','kk-yanky-salute'],['Jump 3 times!','kk-yanky-jump'],['Touch your toes, then reach the sky!','kk2-yanky-cheer']], m = moves[Math.floor(Math.random()*moves.length)];   // CLEAR-4: Yanky shows the move (one art style)
+/* HoS 2026-12-20 ("Do a moment to look first ... in between sets or during a break ... when they're stretching"): in a painted room the
+   cards and the banner step aside and he sees the whole room (its teaching pieces stay: teach.js); they come back by themselves */
+function look(F, ms){ if(!Q || !Q.W.room || !F) return; F.classList.add('roomlook'); clearTimeout(Q.lookT);
+  const done = () => { F.classList.remove('roomlook'); F.removeEventListener('pointerdown', done, true); if(Q) clearTimeout(Q.lookT); };
+  F.addEventListener('pointerdown', done, true);   // a tap brings the card back at once (and still does what it taps)
+  Q.lookT = setTimeout(done, ms); }
+function stretch(s, stage, ad, F){ const moves = [['Stand up tall like a guard!','kk-yanky-salute'],['Jump 3 times!','kk-yanky-jump'],['Touch your toes, then reach the sky!','kk2-yanky-cheer']], m = moves[Math.floor(Math.random()*moves.length)];   // CLEAR-4: Yanky shows the move (one art style)
   const sc = card(stage, `<img class="qyanky" alt="" src="${GK().art(m[1])}"><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]);   /* the recorded lines str-guard, str-jump, str-toes (VOICE-LINES) */ Q.W.G.pose(3);
-  let sd = false; const sgo = () => { if(sd || !Q || !sc.isConnected) return; sd = true; Q.W.G.pose(1); next(); }; setTimeout(sgo, 5000); Q.W.tap(sc, sgo); }   // HOS-1218-12: a tap on the card goes on at once   // nothing to tap: the stretch moves on by itself (HOS-1218-6)
+  let sd = false; const sgo = () => { if(sd || !Q || !sc.isConnected) return; sd = true; Q.W.G.pose(1); next(); }; setTimeout(sgo, 5000); setTimeout(() => { if(!sd && Q && sc.isConnected) look(F, 2500); }, 2400);   /* while he stretches, the card steps aside: the room */ Q.W.tap(sc, sgo); }   // HOS-1218-12: a tap on the card goes on at once   // nothing to tap: the stretch moves on by itself (HOS-1218-6)
 
 /* HEART: the treasure chest: a real word he can read now, a gift (no Right / Not yet) */
 function treasure(w, stage, ad, r){ stage.querySelectorAll('.qcard').forEach(x => { x.classList.add('out'); setTimeout(()=>x.remove(), 500); });

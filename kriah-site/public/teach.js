@@ -111,10 +111,14 @@ function mount(F, o){
     let phone = 0;
     els.forEach(({g, at}) => { let x = ox + at[0]/100*PW*sc, y = oy + at[1]/100*PH*sc, s = sz;
       const out = x - s*.6 < 0 || x + s*.6 > W;
-      if(out){ if(phone >= 2){ g.hidden = true; return; } s = Math.min(Math.max(52, sz), W*.15); x = phone ? W - s*.7 : s*.7; y = (o.top || 92) + s*.5; phone++; }
+      if(out){ if(phone >= 2){ g.hidden = true; return; } s = Math.min(Math.max(52, sz), W*.15); x = phone ? W - s*.7 : s*.7; y = (o.top || 128) + s*.5; phone++; }
       g.hidden = false; g.style.left = x + 'px'; g.style.top = y + 'px'; g.style.setProperty('--s', s + 'px'); }); }
-  place(); addEventListener('resize', place);
-  box._off = () => removeEventListener('resize', place);
+  // never under a button (the way out, the chest, the sound): a piece that touches one is hidden
+  const clear = () => { const bs = [...F.querySelectorAll('.kkicon, .qx, .qchest, .qgo, .qmute, button')].filter(b => !box.contains(b)).map(b => b.getBoundingClientRect()).filter(r => r.width);
+    els.forEach(({g}) => { if(g.hidden) return; const q = g.getBoundingClientRect(); if(bs.some(r => q.left < r.right && r.left < q.right && q.top < r.bottom && r.top < q.bottom)) g.hidden = true; }); };
+  const place2 = () => { place(); clear(); };
+  place(); setTimeout(clear, 50); addEventListener('resize', place2);
+  box._off = () => removeEventListener('resize', place2);
   return box;
 }
 function unmount(F){ const b = F && F.querySelector('.kkteach'); if(b){ if(b._off) b._off(); b.remove(); } }

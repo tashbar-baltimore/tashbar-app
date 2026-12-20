@@ -1,5 +1,6 @@
 // ROOMS-ART (HoS 2026-12-20, "every picture teaches its land"): a made-up Kindergarten boy at a lesson in each land; the room shows that land's
-// teaching pieces (teach.js): only what he has met, every piece in view and clear of the card, a tap on each says its line, nothing counts.
+// teaching pieces (teach.js): only what he has met, every piece in view and clear of the card and of every button, a tap on each says its line,
+// nothing counts. On a phone a room whose lights fill the top (the Fortress rooms) may show none: the Chromebook shows them all.
 //   node kriah-site/tests/look-teach.js     (OUT=/folder saves a picture of each room and size; LANDS=4,41 picks lessons)
 const {chromium}=require('playwright'),KK=require('./kk.js'),path=require('path'),http=require('http'),fs=require('fs');
 let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
@@ -20,11 +21,13 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
    const card=document.querySelector('.qcard.in')||document.querySelector('.qcard'), cr=card&&card.getBoundingClientRect(), hit=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
    const g=[...box.querySelectorAll('.kkt:not([hidden])')].map(e=>{ const q=e.getBoundingClientRect(); return {w:Math.round(q.width), s:e.style.getPropertyValue('--s'), sw:Math.round(e.querySelector('.kkts').getBoundingClientRect().width), t:e.querySelector('b').textContent, obj:(e.querySelector('.kkto')||{}).className||'', in:q.left>=0&&q.right<=innerWidth&&q.top>=0&&q.bottom<=innerHeight, card:!!(cr&&hit(q,cr))}; });
    const heb=[...box.querySelectorAll('b')].map(x=>x.textContent).join(''), unmet=[...heb.normalize('NFC')].filter(c=>/[\u05D0-\u05EA]/.test(c)&&![...K].some(k=>k.normalize('NFC').includes(c)));
-   return {land:C.LANDS[s.u].id, title:s.t, g, unmet}; }, at);
+   const btn=[...document.querySelectorAll('.kkfront button, .kkfront .kkicon')].filter(b=>!box.contains(b)&&b.getBoundingClientRect().width).map(b=>b.getBoundingClientRect()), under=[...box.querySelectorAll('.kkt:not([hidden])')].filter(e=>btn.some(r=>hit(e.getBoundingClientRect(),r))).length;
+   return {land:C.LANDS[s.u].id, title:s.t, g, unmet, under}; }, at);
   if(r.none){ ok(false, `${W} ${r.land} (lesson ${at}): no teaching pieces`); await p.close(); continue; }
-  ok(r.g.length>=1, `${W} ${r.land} "${r.title}": ${r.g.length} pieces in view: ${r.g.map(x=>x.w+'|'+x.s+'|'+x.sw+' '+x.t+(x.obj?' + '+x.obj.replace('kkto ',''):'')).join(', ')}`);
+  ok(r.g.length>=1 || W<1000, `${W} ${r.land} "${r.title}": ${r.g.length} pieces in view: ${r.g.map(x=>x.w+'|'+x.s+'|'+x.sw+' '+x.t+(x.obj?' + '+x.obj.replace('kkto ',''):'')).join(', ')}`);
   ok(r.g.every(x=>x.in), `${W} ${r.land}: every piece is wholly on the screen`);
   ok(r.g.every(x=>!x.card), `${W} ${r.land}: no piece over the card`);
+  ok(!r.under, `${W} ${r.land}: no piece touches a button (${r.under})`);
   ok(!r.unmet.length, `${W} ${r.land}: only letters he has met (${r.unmet.join(' ')||'none unmet'})`);
   const said=[]; await p.exposeFunction('__said',t=>said.push(t)).catch(()=>{});
   const before=await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.sys||{}).length);
