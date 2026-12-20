@@ -108,7 +108,6 @@ body:not(.flat) .brand{display:none}
 .flash{position:fixed;inset:0;z-index:50;pointer-events:none;display:none;background:radial-gradient(circle at 50% 46%,#fff 0,#FFF6D8 35%,#F8DC8E 75%,#E9B95A 100%)}
 /* ---- Lane 3: the gold Start on the Morning Door's step (road.js places it), only while core work waits ---- */
 #home .mstep{z-index:3}
-body.haswork #home .tag[data-door="@today"]{display:none!important}   /* the one gold Start is the one on the step */
 #home .mstep .gold{padding:13px 34px;font-size:21px;animation:mstep 3.2s ease-in-out infinite}
 @keyframes mstep{0%,100%{box-shadow:0 4px 0 #A8740F,0 10px 22px rgba(120,80,0,.35),0 0 0 0 rgba(255,214,110,0),inset 0 1px 0 rgba(255,255,255,.7)}50%{box-shadow:0 4px 0 #A8740F,0 10px 22px rgba(120,80,0,.35),0 0 26px 8px rgba(255,214,110,.6),inset 0 1px 0 rgba(255,255,255,.7)}}
 body:not(.atdoors):not(.flat) #home .mstep{visibility:hidden!important}
@@ -1362,7 +1361,7 @@ async function loadToday(b) {
  } catch (e) { console.error('today', e); }
 }
 function showDoor() { const d = boy && boy.day, st = TODAY && d ? TODAY.doorState(d) : {start: false, glow: false};
-$('#mstep').hidden = !st.start; if (st.glow && !document.body.classList.contains('haswork')) self.RoyalSound?.play('royal-morning-light'); document.body.classList.toggle('haswork', !!st.start); if (road && road.morning && TODAY) road.morning(TODAY.morningDoor, st.glow); }
+$('#mstep').hidden = true;   /* HoS 2026-12-20: "I don't like the start button. We don't need a start button. We can just have the doors." The Morning Door still glows when work waits. */ if (st.glow && !document.body.classList.contains('haswork')) self.RoyalSound?.play('royal-morning-light'); document.body.classList.toggle('haswork', !!st.start); if (road && road.morning && TODAY) road.morning(TODAY.morningDoor, st.glow); }
 /* the preview school: 6666 is a boy with work today (math, reading, writing core; science, an elective, a trade as add-ons); others have none */
 const demoDay = b => b && b.code === '6666' ? TODAY.DEMO_DAY : null;
 function openToday(p, rooms) {

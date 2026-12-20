@@ -107,7 +107,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
     if(B.z<=stopZ+.001){ B.ph='push'; B.pt=0; self.RoyalSound?.play('royal-door-open'); self.RoyalSound?.ambience('hall'); } }
    else if(B.ph==='push'){ B.pt+=dt; o.want=1; pose(PUSH,ARI_H,B.pt<.3?0:1); if(B.pt>.75){ B.ph='in'; B.speed=2.2; } }
    else { const dz=B.speed*dt; B.z-=dz; B.dist+=dz; pose(PUSH,ARI_H,2+Math.floor(B.dist/.45)%2); }
-   if(((B.z<GZ-2.8&&cam.position.distanceTo(camPos)<.25)||B.t>9)&&B.cb){ const cb=B.cb; B.cb=null; cb(); }
+   if(((B.z<GZ-2.8&&cam.position.distanceTo(camPos)<.12)||B.t>9)&&B.cb){ const cb=B.cb; B.cb=null; cb(); }
    if(B.z<GZ-4) { B.mode='gone'; } }
   else if(B.mode==='gone'){ }
   boy.position.y=0;
@@ -122,7 +122,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;
   if(B.mode==='gate'||B.mode==='enter'){ const far=FAR; cz=REST+far+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* where the walk-up begins: the palace he sees through the painted door */
   if(B.mode==='arrive'){ const far=B.z-REST; cz=B.z+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* first far back, the whole palace towering over the avenue, then up to the doors */
-  if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,Math.max(0,(REST-B.z)/(REST-(GZ-2.8))))), tn=Math.tan(cam.fov*Math.PI/360), rz=GZ-4.95, d=Math.max(.6,Math.min(o.rw/(2*tn*cam.aspect),o.rh/(2*tn))*.97);
+  if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,Math.max(0,(REST-B.z)/(REST-(GZ-2.8))))), tn=Math.tan(cam.fov*Math.PI/360), rz=GZ-(o.rd||4.95), d=Math.max(.6,Math.min(o.rw/(2*tn*cam.aspect),o.rh/(2*tn)));   /* exactly as the room page frames its picture (ring.js: cover), so the page takes over with no jump */
    cz=REST+restDist+(rz+d-(REST+restDist))*k; cy=restH+(o.rcy-restH)*k; cx=o.x*k; lz=GZ+(rz-GZ)*k; ly=lookY+(o.rcy-lookY)*k; lx=o.x*k; }   /* into the room's own picture: no flash */
   if(B.mode==='wing'||B.mode==='wingin'||(B.mode==='enter'&&B.role&&!B.long)){ const fb=tall?8.5:7, fh=tall?3.4:3.1, hx=B.mode==='wing'&&B.ph==='walk'?B.hx:WING[B.role].side, hz=B.mode==='wing'&&B.ph==='walk'?B.hz:0;   /* walking: the camera follows just behind, looking down the walkway */
    cx=B.x-hx*fb; cy=fh; cz=B.z-hz*fb; lx=B.x+hx*12; ly=3.4; lz=B.z+hz*12; }
@@ -133,7 +133,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
      the next doors just showing at the sides. A swipe or the arrows move along the front; he walks with it. */
   if(tall&&(B.mode==='ready'||B.mode==='run'||B.mode==='gone')){ const o=B.mode==='ready'?(hot&&doors[hot])||doors['@today']:B.target, tn=Math.tan(cam.fov*Math.PI/360), pd=10.5/(2*tn*cam.aspect), pz=GZ+pd, py=2.2, ply=5.6;
    if(o&&B.mode==='ready'){ cx=o.x; lx=o.x; cz=pz; cy=py; lz=GZ; ly=ply; }
-   else if(o){ const k=ease(Math.min(1,Math.max(0,(REST-B.z)/(REST-(GZ-2.8))))), rz=GZ-4.95, d=Math.max(.6,Math.min(o.rw/(2*tn*cam.aspect),o.rh/(2*tn))*.97);
+   else if(o){ const k=ease(Math.min(1,Math.max(0,(REST-B.z)/(REST-(GZ-2.8))))), rz=GZ-(o.rd||4.95), d=Math.max(.6,Math.min(o.rw/(2*tn*cam.aspect),o.rh/(2*tn)));   /* exactly as the room page frames its picture (ring.js: cover), so the page takes over with no jump */
     cx=o.x; lx=o.x; cz=pz+(rz+d-pz)*k; cy=py+(o.rcy-py)*k; lz=GZ+(rz-GZ)*k; ly=ply+(o.rcy-ply)*k; } }
   { const clear=tall&&(B.mode==='ready'||B.mode==='run'||B.mode==='gone'); if(clear||propsOff){ propsOff=clear; PROPS.forEach(p=>{ if(p.wz===undefined){ p.m.getWorldPosition(tmp); p.wx=tmp.x; p.wz=tmp.z; }
    const hide=clear&&p.wz>GZ+2&&p.wz<cz&&Math.abs(p.wx-cx)<p.hw+4.2; p.m.visible=!hide; if(p.sh) p.sh.visible=!hide; }); } }

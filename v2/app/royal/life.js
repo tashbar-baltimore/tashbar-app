@@ -132,9 +132,9 @@ export function createLife(THREE, o) {
     const n = lite ? 2 : 3 + (Math.random() * 3 | 0), dir = Math.random() < .5 ? 1 : -1;
     const y = rnd(10, 15), z = rnd(-12, -5), speed = rnd(4.5, 6);   /* in front of the palace, over the doors */
     for (let i = 0; i < n; i++) {
-      const t = doveTex.clone(); t.needsUpdate = true;
+      const t = doveTex.clone(); t.needsUpdate = true; t.repeat.set(dir / DOVE_F, 1);   /* HoS 2026-12-20 "the birds fly backwards": a sprite ignores a negative scale, so a dove flying left is flipped in its picture */
       const s = new THREE.Sprite(new THREE.SpriteMaterial({map: t, transparent: true, depthWrite: false, fog: false}));
-      s.scale.set(dir * doveSize, doveSize, 1);   /* a negative x flips the dove to fly the other way */
+      s.scale.set(doveSize, doveSize, 1);
       s.position.set(-dir * (40 + i * 2.2 + rnd(0, 1.5)), y + rnd(-1.5, 1.5) - i * .6, z + rnd(-3, 3));
       all.add(s);
       flock.push({s, t, dir, speed, ph: rnd(0, 4), bob: rnd(0, TAU)});
@@ -148,7 +148,7 @@ export function createLife(THREE, o) {
       d.s.position.x += d.dir * d.speed * dt;
       d.s.position.y += Math.sin(t * 1.3 + d.bob) * .15 * dt;
       const glide = Math.sin(t * .6 + d.bob) > .55;    /* now and then a dove glides, wings level */
-      d.t.offset.x = glide ? 1 / DOVE_F : (Math.floor(t * 9 + d.ph) % DOVE_F) / DOVE_F;
+      d.t.offset.x = (glide ? 1 / DOVE_F : (Math.floor(t * 9 + d.ph) % DOVE_F) / DOVE_F) + (d.dir < 0 ? 1 / DOVE_F : 0);
       if (Math.abs(d.s.position.x) > 45 && d.s.position.x * d.dir > 0) { all.remove(d.s); d.s.material.dispose(); d.t.dispose(); flock.splice(i, 1); }
     }
   }

@@ -11,7 +11,7 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
  const archTop=id=>size(id).lh; $r.archTop=archTop;
  /* the palace front (world-r-gate, 4 slices of 4000x2000): its doorways are empty, the doors and rooms are set in behind */
  { const t=picTex(slices('world-r3-gate',6),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; if($r.life) $r.life.gate(gateCv); goldKeys(); setTimeout(()=>gateRelief(c),0); Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>{ Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); dirty(); }).catch(()=>{}); },onload:()=>{ painted=true; codeBits.forEach(m=>m.visible=false); }});
-   const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,GH*GS),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,GH*GS),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.03,toneMapped:false}));   /* the doorways' soft painted edge is kept (a hard cut at .4 left them jagged, "cut and paste") */
    m.position.set(0,GH/2*GS,.06); gate.add(m); }
  /* the shine (HoS 2026-12-17: "shiny, beautiful, sharp marble"; the gold over the doors looked cheap): a thin layer of polished metal over the
     painting, only where world-r3-gate-s says there is gold (bright) or polished marble (faint). It reflects the sky and catches the sun, and the
@@ -51,7 +51,16 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
   /* the outer stile darker, a long soft gleam of varnish */
   const e=x.createLinearGradient(0,0,512,0); e.addColorStop(side<0?0:1,'rgba(0,0,0,.35)'); e.addColorStop(.15,'rgba(0,0,0,0)'); e.addColorStop(side<0?1:0,'rgba(0,0,0,0)'); x.fillStyle=e; x.fillRect(0,0,512,1024);
   const v=x.createLinearGradient(0,0,512,0); v.addColorStop(.25,'rgba(255,220,190,0)'); v.addColorStop(.38,'rgba(255,220,190,.10)'); v.addColorStop(.5,'rgba(255,220,190,0)'); x.fillStyle=v; x.fillRect(0,0,512,1024); }); }
- const leafL=picTex(['world-r-door-l'],{max:2048,fill:'#5A1E12'}), leafR=picTex(['world-r-door-r'],{max:2048,fill:'#5A1E12'}), LEAFM=t=>new THREE.MeshStandardMaterial({map:t,color:0x8C6656,roughness:.26,metalness:.05,envMapIntensity:1.2})   /* deep oxblood walnut, not candy red (HoS 2026-12-17) */, WOOD=new THREE.MeshStandardMaterial({color:0x34120A,roughness:.4});
+ /* HoS 2026-12-20 "the doors on the sides ... look a little bit still like cut and paste": one door picture (two square panels) was squeezed to
+    60% of its width on the narrow side doors. A narrow door now gets three panels cut from the same painting at its own proportions; the
+    middle rail is the knocker rail with the knocker painted out (px of the 768x1536 world-r-door-l; -r is its mirror). */
+ const LEAF={}, leafTex=(nm,tall)=>LEAF[nm+tall]||(LEAF[nm+tall]=picTex([nm],{max:2048,fill:'#5A1E12',draw:tall?(x,c)=>tallLeaf(x,c,/-r$/.test(nm)):undefined}));
+ function tallLeaf(x,c,mir){ const k=c.width/768, t=document.createElement('canvas'); t.width=c.width; t.height=c.height; t.getContext('2d').drawImage(c,0,0);
+  const seg=[[0,706],[706,862,1],[862,1434],[706,862],[862,1536]]; c.height=Math.round(seg.reduce((a,q)=>a+q[1]-q[0],0)*k); let y=0;
+  seg.forEach(([a,b,plain])=>{ x.drawImage(t,0,a*k,c.width,(b-a)*k,0,y*k,c.width,(b-a)*k);
+   if(plain) x.drawImage(t,(mir?178:550)*k,a*k,40*k,(b-a)*k,(mir?52:600)*k,y*k,116*k,(b-a)*k);   /* the rail carried on over where the knocker was */
+   y+=b-a; }); }
+ const LEAFM=t=>new THREE.MeshStandardMaterial({map:t,color:0x8C6656,roughness:.26,metalness:.05,envMapIntensity:1.2})   /* deep oxblood walnut, not candy red (HoS 2026-12-17) */, WOOD=new THREE.MeshStandardMaterial({color:0x34120A,roughness:.4});
  const REVEAL=canvasTex(256,512,(x)=>{ x.clearRect(0,0,256,512);
   let g=x.createLinearGradient(0,0,0,150); g.addColorStop(0,'rgba(18,8,2,.62)'); g.addColorStop(1,'rgba(18,8,2,0)'); x.fillStyle=g; x.fillRect(0,0,256,150);
   g=x.createLinearGradient(0,0,34,0); g.addColorStop(0,'rgba(18,8,2,.5)'); g.addColorStop(1,'rgba(18,8,2,0)'); x.fillStyle=g; x.fillRect(0,0,34,512);
@@ -141,15 +150,18 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
   const D=0;
   /* the room behind: a short tunnel and the hall's painting at its end, lit */
   const RH=archTop(id)+.2, RW=RH*1.5;   /* the whole room picture, wider than the doorway: walking in, it fills the screen as the page will */
-  const tun=new THREE.Mesh(new THREE.BoxGeometry(RW,RH,5,1,1,1),new THREE.MeshBasicMaterial({color:0x5A3418,side:THREE.BackSide})); tun.position.set(0,(archTop(id)+.2)/2,-D-2.5); g.add(tun);
-  const room=new THREE.Mesh(new THREE.PlaneGeometry(RW,RH),new THREE.MeshBasicMaterial({map:roomTex(ROOM[id],1.5),fog:false,toneMapped:false})); room.position.set(0,(archTop(id)+.2)/2,-D-4.95); g.add(room);
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2+.6,D+5.2),MARBLE); fl.rotation.x=-Math.PI/2; fl.position.set(0,.03,-(D+5.2)/2+.05); g.add(fl);
+  /* HoS 2026-12-20: walking in must end IN the room, framed as the room page shows it (no zoom into the desk, then a jump to "another room").
+     The camera stops where the picture just fills the screen (road.js: about RW*0.95 away on a 4:3 screen), so the picture sits deeper than that. */
+  const RD=Math.max(5,RW*1.1);
+  const tun=new THREE.Mesh(new THREE.BoxGeometry(RW,RH,RD,1,1,1),new THREE.MeshBasicMaterial({color:0x5A3418,side:THREE.BackSide})); tun.position.set(0,(archTop(id)+.2)/2,-D-RD/2); g.add(tun);
+  const room=new THREE.Mesh(new THREE.PlaneGeometry(RW,RH),new THREE.MeshBasicMaterial({map:roomTex(ROOM[id],1.5),fog:false,toneMapped:false})); room.position.set(0,(archTop(id)+.2)/2,-D-RD+.05); g.add(room);
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2+.6,D+RD+.2),MARBLE); fl.rotation.x=-Math.PI/2; fl.position.set(0,.03,-(D+RD+.2)/2+.05); g.add(fl);
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0})); glow.scale.set(s.lw*3,s.lw*3,1); glow.position.set(0,s.lh*.7,.4); g.add(glow);   /* a soft hint on the door he is pointing at, never when it opens */
   /* the fan of gold in the arch over the leaves */
   /* the leaves: hinged at the outer edges, they swing in */
   const mk=(tex,side)=>{ const piv=new THREE.Group(); piv.position.set(side*s.lw,0,-.03); g.add(piv); const m=new THREE.Mesh(new THREE.BoxGeometry(s.lw,s.lh,.12),[WOOD,WOOD,WOOD,WOOD,LEAFM(tex),LEAFM(tex)]);
    m.position.set(-side*s.lw/2,s.lh/2,0); m.castShadow=true; piv.add(m); return piv; };
-  const L=mk(leafL,-1), Rr=mk(leafR,1);
+  const tall=s.lw/s.lh<.4, L=mk(leafTex('world-r-door-l',tall),-1), Rr=mk(leafTex('world-r-door-r',tall),1);
   /* the doorway's depth (HoS 2026-12-17: the doors looked cheap, stuck on): a soft shadow falls from the stone onto the top and sides of the
      closed leaves, so they sit deep in the wall. It fades as they open. */
   const rev=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2,s.lh),new THREE.MeshBasicMaterial({map:REVEAL,transparent:true,depthWrite:false,toneMapped:false}));
@@ -169,7 +181,7 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
   nameGlow.position.set((seg[0]+seg[1])/2*GS-GH/2*GS-x,(GH-(FZ[0]+FZ[1])/2)*GS,.12); nameGlow.renderOrder=3; g.add(nameGlow);
   const gapLight=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*.9,s.lh*.96),new THREE.MeshBasicMaterial({map:GAPGLOW,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false}));
   gapLight.position.set(0,s.lh*.48,-s.lw*.3-.2); gapLight.renderOrder=-1; g.add(gapLight);   /* drawn before the leaves, so it shows only between them */
-  g.userData.id=id; const o={id,g,L,R:Rr,glow,rev,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH,nameGlow,gapLight,aim:0,part:0}; doors[id]=o; return o; }
+  g.userData.id=id; const o={id,g,L,R:Rr,glow,rev,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH,rd:RD-.05,nameGlow,gapLight,aim:0,part:0}; doors[id]=o; return o; }
  /* the light textures for the name and the gap, drawn once */
  const NAMEGLOW=canvasTex(512,160,(x)=>{   /* a lit gold frame round the plate and a warm light over the stone, as if lamps inside it came on */
   const R=(i,c,b)=>{ x.save(); x.shadowColor='rgba(255,170,40,1)'; x.shadowBlur=b; x.strokeStyle=c; x.lineWidth=i; x.strokeRect(36,30,440,100); x.restore(); };
