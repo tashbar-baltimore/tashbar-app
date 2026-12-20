@@ -205,6 +205,25 @@
   var ORDER = ['k-long', 'k-where', 'c-clock', 'c-coins', 'c-meas', 'c-shapes', 'c-graph', 'k1-final', 'm2-shapes', 'm2-clock', 'm2-coins', 'm2-change', 'm2-inch', 'm2-cm', 'm2-cap', 'm2-graph', 'm2-final'];
   L.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
   var BY = {}; L.forEach(function (l, n) { l.n = n; BY[l.id] = l; });
+  /* REV4 (ingredient 11e): errand 6 of every ordinary shop is a story errand: the same skill, for someone on the street */
+  function story(e) {
+    if (e.kind === 'tset') e.ask = 'Mincha is at ' + T(e.h, e.m) + '. Set the clock.';
+    else if (e.kind === 'pay' && !e.change) e.ask = 'Bubby wants ' + e.what + '. Pay ' + e.n + '¢.';
+    else if (e.kind === 'len' && !e.trap) e.ask = e.most ? 'Zeidy needs the longest ribbon. Tap it.' : 'The baby needs the shortest ribbon. Tap it.';
+    else if (e.kind === 'units') e.ask = 'How long is Bubby\'s ribbon? Lay cubes.';
+    else if (e.kind === 'rread') e.ask = 'How long is Bubby\'s ribbon?';
+    else if (e.kind === 'rcut') e.ask = 'Bubby needs ' + e.n + ' ' + (e.u === 'in' ? 'inches' : 'cm') + '. Cut it.';
+    else if (e.kind === 'jugfill') e.ask = 'Kiddush needs ' + e.cups + ' cups. Fill the urn.';
+    else if (e.kind === 'smake') e.ask = 'The shul wants a ' + e.name + ' sign.';
+    else if (e.kind === 'put') e.ask = 'Bubby wants the pear ' + e.w + (e.w === 'between' ? ' the apples.' : ' the apple.');
+    else if (e.kind === 'sides') e.ask = e.ask.replace(/^Find the sign/, 'The shul needs the sign');
+    else if (e.kind === 'graph' && e.q === 'set') e.ask = 'Zeidy sold ' + e.n + ' ' + (e.n === 1 ? FR[e.i].slice(0, -1) : FR[e.i]) + (e.n === 1 ? '. Show it.' : '. Show them.');
+    else if (e.kind === 'tread') e.ask = 'Shmuli must leave now. What time is it?';
+    else if (e.kind === 'count') e.ask = 'Eli found coins. How much does he have?';
+    else if (e.kind === 'rdiff') e.ask = 'Bubby wants red. How much longer is it?';
+    else return e;
+    e.story = true; return e; }
+  L.forEach(function (l) { if (l.boss) return; var mk = l.make; l.make = function (k) { var e = mk(k); return k === 5 ? story(e) : e; }; });
 
   /* the minute hand points at 12 for :00 and at 6 for :30; the short hand points at the hour (at :30 it sits just past it) */
   function whyClock(h, m) { return m === 0 ? 'The long hand is on 12. The short hand is on ' + h + '.' : m === 30 ? 'The long hand is on 6. The short hand is just past ' + h + '.'
