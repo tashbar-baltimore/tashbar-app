@@ -35,10 +35,11 @@ module.exports = async function (browser) {
         const yes = e.opts.filter(o => B.judge(e, String(o)).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' choices judged right'); }
       else if (e.kind === 'sides') { if (new Set(e.shapes.map(x => x.n)).size !== 3) bad.push(t + ': two signs with the same number of sides');
         const yes = [0, 1, 2].filter(i => B.judge(e, i).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' signs judged right'); }
+      else if (e.kind === 'graph' && e.q === 'set') { for (let y = 1; y <= 9; y++) if (B.judge(e, y).ok !== (y === e.n)) bad.push(t + ': the picture ' + y + ' judged wrongly'); }
       else if (e.kind === 'sname' || e.kind === 'graph') { if (new Set(e.opts.map(String)).size !== 3) bad.push(t + ': not 3 different choices');
         const yes = e.opts.filter(o => B.judge(e, String(o)).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' choices judged right');
         if (e.kind === 'sname' && e.shape.name === 'square' && e.opts.indexOf('rectangle') >= 0) bad.push(t + ': a square with rectangle offered');
-        if (e.kind === 'graph' && (new Set(e.v).size !== 3 || e.opts.some(o => typeof o === 'number' && o <= 0))) bad.push(t + ': graph columns not all different, or a choice of 0'); }
+        if (e.kind === 'graph' && (new Set(e.v).size !== e.v.length || e.opts.some(o => typeof o === 'number' && o <= 0))) bad.push(t + ': graph columns not all different, or a choice of 0'); }
       else if (e.kind === 'pay') { const f = B.fewest(e.n); if (!B.judge(e, f).ok) bad.push(t + ': the fewest coins judged wrong');
         if (B.judge(e, f.concat('p')).ok || B.judge(e, f.slice(1)).ok) bad.push(t + ': a wrong amount judged right'); }
       else if (e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { if (new Set(e.opts.map(String)).size !== 3 || e.opts.some(o => o <= 0)) bad.push(t + ': not 3 different choices above 0');
@@ -46,13 +47,13 @@ module.exports = async function (browser) {
         if (e.kind === 'rread' && e.s + e.n > e.max) bad.push(t + ': the ribbon runs off the ruler'); }
       else if (e.kind === 'smake') { for (let c = 3; c <= 8; c++) if (B.judge(e, c).ok !== (c === e.n)) bad.push(t + ': ' + c + ' corners judged wrongly'); if (!e.name) bad.push(t + ': no shape name'); }
       else if (e.kind === 'rcut') { for (let c = 0; c <= e.max; c++) if (B.judge(e, c).ok !== (c === e.n)) bad.push(t + ': the mark ' + c + ' judged wrongly'); }
-      else if (e.kind === 'barset') { for (let y = 1; y <= 10; y++) if (B.judge(e, y).ok !== (y === e.n)) bad.push(t + ': the square ' + y + ' judged wrongly'); }
+      else if (e.kind === 'barset') { if (e.v.length !== 4 || Math.max(...e.v) > 9) bad.push(t + ': not 4 bars of 1 to 9'); for (let y = 1; y <= 9; y++) if (B.judge(e, y).ok !== (y === e.n)) bad.push(t + ': the square ' + y + ' judged wrongly'); }
       else if (e.kind === 'jug') { if (new Set(e.opts.map(String)).size !== 3) bad.push(t + ': not 3 different choices'); if (e.n !== e.k * B.JV[e.from] / B.JV[e.to]) bad.push(t + ': wrong number of ' + e.to + 's');
         if (!B.judge(e, String(e.n)).ok || B.judge(e, String(e.k)).ok) bad.push(t + ': judged wrongly'); }
       else if (e.kind === 'jugfill') { for (let c = 1; c <= 8; c++) if (B.judge(e, c).ok !== (c * B.JV[e.w] === e.cups)) bad.push(t + ': ' + c + ' poured judged wrongly'); }
-      else if (e.kind === 'jugmore') { const tt = e.o.map(x => x.k * B.JV[x.u]); if (tt[0] === tt[1]) bad.push(t + ': both hold the same');
-        if ([0, 1].filter(i => B.judge(e, i).ok).length !== 1 || !B.judge(e, tt[0] > tt[1] ? 0 : 1).ok) bad.push(t + ': not exactly the bigger one right'); }
-      else if (e.kind === 'heavy') { if (e.opts.filter(o => B.judge(e, o).ok).length !== 1) bad.push(t + ': not exactly one unit right'); if ((/pound|kilogram/.test(e.unit) ? 1 : 0) !== e.h) bad.push(t + ': unit does not fit the weight'); }
+      else if (e.kind === 'jugmore') { const tt = e.o.map(x => x.k * B.JV[x.u]), want = tt[0] === tt[1] ? 'same' : tt[0] > tt[1] ? '0' : '1';
+        if (['0', '1', 'same'].filter(i => B.judge(e, i).ok).join() !== want) bad.push(t + ': not exactly the right one of the three judged right'); if (Math.max(...e.o.filter(x => x.u === 'cup').map(x => x.k)) > 5) bad.push(t + ': more than 5 cups'); }
+      else if (e.kind === 'heavy') { if ([0, 1, 2].filter(i => B.judge(e, i).ok).length !== 1) bad.push(t + ': not exactly one thing right'); if ((/pound|kilogram/.test(e.unit) ? 1 : 0) !== e.h || e.items[e.right].h !== e.h || e.items.filter(x => x.h === e.h).length !== 1) bad.push(t + ': the things do not fit the unit'); }
       else bad.push(t + ': unknown kind'); } });
   /* every built lesson the plan gives Market Street has its shop */
   const pw = {}; new Function('window', fs.readFileSync(path.join(R, 'v2', 'app', 'stage', 'plan.js'), 'utf8'))(pw);
@@ -69,18 +70,19 @@ module.exports = async function (browser) {
   /* what a boy who knows the answer does, for each kind; wrong = a wrong one on purpose */
   async function act(pg, e, wrong) {
     /* the keypad (M5-REV1): he types the number, or the time as digits */
-    const pad = e.kind === 'count' || e.kind === 'diff' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'tread' || e.kind === 'jug' || ((e.kind === 'graph' || e.kind === 'bar') && e.q !== 'most' && e.q !== 'fewest');
+    const pad = e.kind === 'count' || e.kind === 'diff' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'tread' || e.kind === 'jug' || ((e.kind === 'graph' || e.kind === 'bar') && e.q !== 'most' && e.q !== 'fewest' && e.q !== 'set');
     if (pad) { const v = e.kind === 'tread' ? T(wrong ? e.h % 12 + 1 : e.h, e.m).replace(':', '') : String(wrong ? e.n + 1 : e.n);
       for (const d of v) await pg.click('.mk-key[data-k="' + d + '"]'); return pg.click('#padok'); }
     if (e.kind === 'smake') { const n = wrong ? (e.n < 8 ? e.n + 1 : e.n - 1) : e.n; for (let i = 3; i < n; i++) await pg.click('#cmore'); return pg.click('#mkok'); }
     if (e.kind === 'jugfill') { const n = wrong ? e.n + 1 : e.n; for (let i = 0; i < n; i++) await pg.click('#jmore'); return pg.click('#jok'); }
-    if (e.kind === 'jugmore') { const ri = [0, 1].find(i => B.judge(e, i).ok); return pg.click('.mk-pick[data-v="' + (wrong ? 1 - ri : ri) + '"]'); }
-    if (e.kind === 'heavy') { const o = e.opts.find(x => wrong ? x !== e.unit : x === e.unit); return pg.click('.mk-pick[data-v="' + o + '"]'); }
+    if (e.kind === 'jugmore') { const o = ['0', '1', 'same'].find(i => B.judge(e, i).ok === !wrong); return pg.click('.mk-pick[data-v="' + o + '"]'); }
+    if (e.kind === 'heavy') { return pg.click('.mk-pick[data-v="' + (wrong ? (e.right + 1) % 3 : e.right) + '"]'); }
     if (e.kind === 'len') { const t = e.most ? Math.max(...e.lens) : Math.min(...e.lens), ri = e.lens.indexOf(t); await pg.click('.mk-rib[data-v="' + (wrong ? (ri + 1) % 3 : ri) + '"]'); }
     else if (e.kind === 'put') { const ok = e.slots.filter(c => B.judge(e, c).ok), no = e.slots.filter(c => !B.judge(e, c).ok); await pg.click('.mk-cell[data-v="' + (wrong ? no[0] : ok[0]) + '"]'); }
     else if (e.kind === 'units') { const n = wrong ? e.n - 1 : e.n; for (let i = 0; i < n; i++) await pg.click('#more'); await pg.click('#done'); }
     else if (e.kind === 'sides') { const ri = e.shapes.findIndex(x => x.n === e.n); await pg.click('.mk-sign[data-v="' + (wrong ? (ri + 1) % 3 : ri) + '"]'); }
     else if (e.kind === 'sname') { const o = e.opts.find(x => wrong ? x !== e.shape.name : x === e.shape.name); await pg.click('.mk-pick[data-v="' + o + '"]'); }
+    else if (e.kind === 'graph' && e.q === 'set') { const v = wrong ? (e.n > 1 ? e.n - 1 : e.n + 1) : e.n; await pg.click('.mk-gcell[data-v="' + v + '"]'); }
     else if (e.kind === 'rcut' || e.kind === 'barset') { const v = wrong ? (e.n > 1 ? e.n - 1 : e.n + 1) : e.n; await pg.click((e.kind === 'rcut' ? '.mk-tk' : '.mk-bcell') + '[data-v="' + v + '"]'); }
     else if (e.kind === 'tread' || e.kind === 'count' || e.kind === 'diff' || e.kind === 'graph' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { const right = e.kind === 'tread' ? T(e.h, e.m) : String(e.n); const o = e.opts.map(String).find(x => wrong ? x !== right : x === right); await pg.click('.mk-pick[data-v="' + o + '"]'); }
     else if (e.kind === 'tset') { await pg.click('.mk-hand[data-h="min"]'); await pg.click('.mk-num[data-n="' + B.MP(e.m) + '"]');
@@ -100,7 +102,7 @@ module.exports = async function (browser) {
       await pg.click('#go');
       await pg.waitForSelector('.gk-open', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(500); await shot('opening');
       const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
-      let missed = 0, seen = 0, wide = 0;
+      let missed = 0, seen = 0, wide = 0; const mk = {};
       for (let step = 0; step < 30; step++) {
         await pg.waitForFunction(() => document.querySelector('.mk-card .mk-ask') && !document.querySelector('.gk-miss') || document.querySelector('.gk-pay') || document.querySelector('.mk-end'), null, { timeout: 15000 });
         if (await pg.$('.gk-pay, .mk-end')) break;
@@ -117,7 +119,11 @@ module.exports = async function (browser) {
           if (after.done !== Math.max(0, st.done - (lv.boss ? 2 : 1))) out.fails.push('Market Street ' + tag + ': a miss did not roll the wagon back one shop (' + st.done + ' -> ' + after.done + ')');
           const how = await pg.$('.gk-miss .gk-how'); if (how && missed === 1) { await how.click(); await pg.waitForSelector('.mk-why'); await shot('how'); await pg.click('.mk-why button'); }
           else await pg.click('.gk-miss .gk-gotit');
-          await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q, st.cur.seq, { timeout: 8000 });
+          await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q || document.querySelector('.mk-again'), st.cur.seq, { timeout: 8000 });
+          const hk = st.cur.key || st.cur.e.kind; mk[hk] = (mk[hk] || 0) + 1; const wantTeach = mk[hk] >= 2; if (wantTeach) mk[hk] = 0;
+          if (!wantTeach && await pg.$('.mk-again')) out.fails.push('Market Street ' + tag + ': the teaching came back after one miss');
+          if (await pg.$('.mk-again')) { await pg.waitForTimeout(300); await shot('teach-again'); await pg.click('.mk-again button');   /* the same mistake twice: back to the teaching */
+            await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q, st.cur.seq, { timeout: 8000 }); }
         } else { await pg.waitForTimeout(400); if (seen === 1) await shot('right');
           await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q || document.querySelector('.gk-pay, .mk-end'), st.cur.seq, { timeout: 15000 }); }
         seen++;

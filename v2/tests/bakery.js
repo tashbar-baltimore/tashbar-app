@@ -116,7 +116,7 @@ module.exports = async function (browser) {
       await pg.waitForSelector('.gk-open', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(500); await shot('opening');
       const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
       await pg.waitForSelector('.bk-counter .bk-ask', { timeout: 15000 });
-      let missed = 0, seen = 0, wide = 0; const kinds = {};
+      let missed = 0, seen = 0, wide = 0; const kinds = {}, mk = {};
       for (let step = 0; step < 30; step++) {
         await pg.waitForFunction(() => document.querySelector('.bk-counter.bk-in .bk-work:not(.bk-out):not(.bk-crumbs)') && !document.querySelector('.gk-miss') || document.querySelector('.gk-pay') || document.querySelector('.bk-end'), null, { timeout: 15000 });
         if (await pg.$('.gk-pay, .bk-end')) break;
@@ -136,7 +136,11 @@ module.exports = async function (browser) {
           if (sm.cr !== crumbs + 1) out.fails.push('Bakery ' + tag + ': a miss cost nothing (crumbs ' + crumbs + ' then ' + sm.cr + ')');
           const how = await pg.$('.gk-miss .gk-how'); if (how && missed === 1) { await how.click(); await pg.waitForSelector('.bk-why'); await shot('how'); await pg.click('.bk-why button'); }
           else await pg.click('.gk-miss .gk-gotit');
-          await pg.waitForFunction(q => (window.__bake.state().cur || {}).seq !== q, st.cur.seq, { timeout: 8000 }).catch(() => {});
+          await pg.waitForFunction(q => (window.__bake.state().cur || {}).seq !== q || document.querySelector('.bk-again'), st.cur.seq, { timeout: 8000 }).catch(() => {});
+          mk[st.cur.kind] = (mk[st.cur.kind] || 0) + 1; const wantTeach = mk[st.cur.kind] >= 2; if (wantTeach) mk[st.cur.kind] = 0;
+          if (!!(await pg.$('.bk-again')) !== wantTeach) out.fails.push('Bakery ' + tag + ': ' + (wantTeach ? 'the same mistake twice did not send him back to the teaching' : 'the teaching came back after one miss'));
+          if (await pg.$('.bk-again')) { await pg.waitForTimeout(300); await shot('teach-again'); await pg.click('.bk-again button');   /* the same mistake twice: back to the teaching */
+            await pg.waitForFunction(q => (window.__bake.state().cur || {}).seq !== q, st.cur.seq, { timeout: 8000 }).catch(() => {}); }
           const same = await pg.evaluate(() => window.__bake.state().cur);
           if (same.i !== st.cur.i) out.fails.push('Bakery ' + tag + ': after a miss the same order did not come back');
         } else {

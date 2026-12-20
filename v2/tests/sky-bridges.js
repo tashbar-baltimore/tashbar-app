@@ -57,7 +57,7 @@ module.exports = async function (browser) {
     const tag = w + 'x' + h + ' ' + lv;
     try {
       await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=' + lv); await pg.waitForFunction(() => window.__sky, null, { timeout: 90000 });
-      const moves = {}; let missed = 0, sent = 0, sawWhy = false, fitsSeen = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
+      let taught = false; const moves = {}; let missed = 0, sent = 0, sawWhy = false, fitsSeen = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
       for (let k = 0; k < facts; k++) {
         await pg.waitForFunction(() => { const s = window.__sky.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
         if (k === 0) {   /* M4 (GREAT-GAMES 2): on his first road of a skill the storm never creeps by the clock */
@@ -101,7 +101,9 @@ module.exports = async function (browser) {
             if (!c || !/build it right/i.test(c.textContent) || !b || b.hidden) seen.push(c ? c.textContent : '-'); if (performance.now() - t0 < 1500) requestAnimationFrame(f); else res(seen[0] || ''); })(); }));
           if (flip) out.fails.push('Sky ' + tag + ': the fix screen jumped while he was to build it right ("' + flip + '")');
           await pg.evaluate(v => window.__sky.answer(v), right); }   /* he builds it right himself */
-        await pg.waitForFunction(q => !window.__sky.state().R || window.__sky.state().seq !== q, seq0, { timeout: 60000 });
+        const teachUp = () => { const w = document.querySelector('#why'); return !!(w && !w.hidden && /same mistake/i.test(w.textContent)); };
+        await pg.waitForFunction(([q, tf]) => !window.__sky.state().R || window.__sky.state().seq !== q || new Function('return (' + tf + ')()')(), [seq0, teachUp.toString()], { timeout: 60000 });
+        if (await pg.evaluate(teachUp)) { taught = true; await pg.click('#gotit'); await pg.waitForFunction(q => !window.__sky.state().R || window.__sky.state().seq !== q, seq0, { timeout: 60000 }); }   /* F1: the same mistake twice brings the teaching back; he taps Keep building */
       }
       const first = B.level(lv.split(',').find(x => B.level(x)));   /* review 2: from chapter 2 on, the road has a "Check the beam" turn (bridge 2) */
       if (sent >= 2 && first.ch !== 'c1' && !moves.check) out.fails.push('Sky ' + tag + ': a chapter ' + first.ch + ' road had no Check the beam turn');
@@ -123,7 +125,7 @@ module.exports = async function (browser) {
         if (st.firstTry !== 20 - missed) out.fails.push('Sky ' + tag + ': paid ' + st.firstTry + ' first-try facts, want ' + (20 - missed));
       }
       if (errs.length) out.fails.push('Sky ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
-      else out.oks.push('Sky ' + tag + ': built ' + sent + ' beams (' + missed + ' missed on purpose), no errors');
+      else out.oks.push('Sky ' + tag + ': built ' + sent + ' beams (' + missed + ' missed on purpose' + (taught ? ', the same mistake twice brought the teaching back' : '') + '), no errors');
     } catch (e) { out.fails.push('Sky ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
