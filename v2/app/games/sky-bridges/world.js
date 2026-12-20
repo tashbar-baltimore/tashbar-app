@@ -580,7 +580,7 @@ export async function createSky(canvas) {
     midC.setRGB(1, 1, 1).lerp(EVE.fog, duskT * 0.5); if (nightT > 0.002) midC.lerp(NIGHT.sea, nightT * 0.8).lerp(NIGHT.bolt, Math.max(0, flashT) * 2.4 * nightT); midMats.forEach(m => m.color.copy(midC));   /* the middle cumulus follow dusk and night (they are out of the fog) */
     if (comet) { comet.k += dt; comet.x += dt * 34; comet.y -= dt * 6; emit(CR, comet.x, comet.y, -10, 3, 0.3, 0.2); if (comet.k > 1.2) comet = null; }
     if (nightOn && !calmNight) { boltT -= dt; if (boltT <= 0) { boltT = 3.5 + Math.random() * 3; flashT = 0.25; SND.thunder(); } }
-    sun.intensity = (2.7 - near * 1.2) * (1 - nightT * 0.6); hemi.intensity = 1.2 * (1 - nightT * 0.5); skyU.sunDir.value.set(0.45, 0.25 - duskT * 0.17, -0.86).normalize();
+    sun.intensity = (2.7 - near * 1.2) * (1 - nightT * 0.8); hemi.intensity = 1.2 * (1 - nightT * 0.68);   /* SKY-M4 review: the Storm Gate's islands go dark too */ skyU.sunDir.value.set(0.45, 0.25 - duskT * 0.17, -0.86).normalize();
     sun.position.set(boyX + 14, 22 - duskT * 12, 12); sun.target.position.set(boyX + 4, 0, 0);
     /* lamps, sails, clouds, falls, growing pieces, the eagle, the rainbow, the walkers */
     sails.forEach(s => s.rotation.z -= dt * 1.7);
