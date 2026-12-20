@@ -171,6 +171,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   (it did not before: a recording would never have reached the site).
 - When a file comes in: `art/sounds/kk-say-<id>.mp3` (mono, trimmed) + catalog row, `node kriah-site/tools/rebbe-list.js --rec`
   (fills REC in say.js), `node kriah-site/tests/check-voice.js`. The English General lines (VOICE-LINES ids) go into REC by hand.
+- 12-20 ~17:15 UTC: the list (HTML + CSV) was emailed to Rabbi Khaver (Gmail thread 1a2945b9b3dac0fa).
 - 12-20 16:50 UTC check: Art Inbox has no audio; #1489 no recordings. Next: every check-in, look again. Not in the list: heart.js lines
   made from his record (fixed parts are on VOICE-LINES; the names in them vary). Waits on: the rebbe recording (nothing else waits on it).
 ### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
