@@ -9,6 +9,7 @@
    Stand-in art until the picnic kit (order K-PICNIC) comes: the K picture cut-outs; the blankets are drawn boxes. */
 (function () {
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var PILES = { '/pics/kabc-pic-apple.webp': '/pics/g1y-apple-box.webp', '/pics/kabc-pic-pear.webp': '/pics/g1y-pear-basket.webp' };
   var Q = 0; /* every question is new to the test robot, even with the same number */
   var K = window.KW = {
     SCENE: { pic: '/pics/g1-treehouse-village-bg.webp', alt: 'Three wooden treehouses in big oak trees joined by rope bridges, with wide green grass in front', work: true },
@@ -79,7 +80,7 @@
     it.draw = function (sc, head, finish, quiet) { var c = o.start || 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="kwok">Done</button></div>');
       var sp = K.place(max > 5 ? 'frame' : 'row', max, K.ONE);
-      var draw = function () { K.draw({ boxes: [K.ONE], pieces: pieces(sp.slice(0, c), src, { tap: true }), pile: { src: src, x: 90, y: 74, w: 13 } });
+      var draw = function () { K.draw({ boxes: [K.ONE], pieces: pieces(sp.slice(0, c), src, { tap: true }), pile: { src: o.pile || PILES[src] || src, x: 90, y: 74, w: PILES[src] ? 15 : 13 } });
         $('#rl').textContent = quiet ? '' : (c ? String(c) : 'Tap the big one to put one.');
         $('#kwpile').onclick = function () { if (c >= max) { PV.info('The blanket is full.'); return; } c++; STAGE.tone([[500 + c * 40, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String(c)); draw(); };
         $$('[data-kp]').forEach(function (b) { b.onclick = function () { c--; draw(); }; }); };
@@ -90,7 +91,7 @@
   /* PATH: rocks 1 to 10 across the grass; the duck stands on one. HOP: start at s, tap each rock to e (counting on, or back when e < s) */
   var B = 1, rockAt = function (v) { return [6 + (v - B) * 9.8, 84]; };
   K.path = function (o) { o = o || {}; var hits = o.hits || [], ps = []; B = o.base || 1;
-    for (var v = B; v <= B + 9; v++) { var q = rockAt(v); ps.push({ x: q[0], y: q[1], src: '/pics/kabc-pic-rock.webp', tag: o.hide === v ? '?' : v, tap: !!o.tap, cls: 'kw-rock' + (hits.indexOf(v) >= 0 ? ' hit' : '') + ((o.bad || {})[v] ? ' bad' : '') }); }
+    for (var v = B; v <= B + 9; v++) { var q = rockAt(v); ps.push({ x: q[0], y: q[1], src: '/pics/g1y-stone.webp', tag: o.hide === v ? '?' : v, tap: !!o.tap, cls: 'kw-rock' + (hits.indexOf(v) >= 0 ? ' hit' : '') + ((o.bad || {})[v] ? ' bad' : '') }); }
     K.draw({ pieces: ps }); var on = o.duck; if (on) { var d = rockAt(on); $('#pvspots').insertAdjacentHTML('beforeend', '<div class="kw-duck" style="left:' + d[0] + '%;top:' + (d[1] - 4) + '%"><img src="' + K.DUCK + '" alt="the duck"></div>'); } };
   K.hop = function (s, e, o) { o = o || {}; var base = Math.max(s, e) > 10 ? 11 : 1, d = e < s ? -1 : 1, k = Math.abs(e - s), list = [];
     for (var v = s + d; d > 0 ? v <= e : v >= e; v += d) list.push(v);
@@ -116,7 +117,7 @@
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">' + (quiet ? '' : 'Tap the smallest number first.') + '</div>');
       var draw = function () { var ps = list.map(function (v, i) { var k = done.indexOf(v), x, y;
           if (k >= 0) { x = 50 - (list.length - 1) * 5.5 + k * 11; y = 49; } else { x = K.ONE.x + sp[i][0] * K.ONE.w; y = K.ONE.y + sp[i][1] * K.ONE.h; }
-          return { x: x, y: y, src: '/pics/kabc-pic-rock.webp', tag: v, tap: k < 0, cls: 'kw-rock' + (k >= 0 ? ' hit' : '') }; });
+          return { x: x, y: y, src: '/pics/g1y-stone.webp', tag: v, tap: k < 0, cls: 'kw-rock' + (k >= 0 ? ' hit' : '') }; });
         K.draw({ boxes: [K.ONE], pieces: ps });
         $$('[data-kp]').forEach(function (b) { b.onclick = function () { var v = list[+b.dataset.kp]; if (done.indexOf(v) >= 0) return;
           if (v !== want[done.length]) { finish(false, v, b, it.why); return; }
@@ -196,6 +197,15 @@
     return it; };
   K.named = function (kinds) { return [K.LEFT, K.RIGHT].map(function (b, i) { return { x: b.x, y: b.y, w: b.w, h: b.h, label: kinds[i][1], icon: kinds[i][0] }; }); };
   var R2 = function (a) { return Math.floor(Math.random() * a); };
+  /* TEEN: a full blanket of 10 and some more on the other blanket; he taps the number (11 to 20) */
+  K.teen = function (n, o) { o = o || {}; var src = o.src || K.STAR;
+    var it = { kind: 'kwteen', q: ++Q, act: true, drawn: 1, n: n, say: o.say || 'How many in all? Tap the number.', short: o.short || 'teen ' + n,
+      why: o.why || ('This blanket has 10. That one has ' + (n - 10) + '. 10 and ' + (n - 10) + ' more is <b>' + n + '</b>.') };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + nums(11, 20));
+      K.draw({ boxes: [K.LEFT, K.RIGHT], pieces: pieces(K.place('frame', 10, K.LEFT), src).concat(pieces(K.place('frame', n - 10, K.RIGHT), src)) });
+      $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === n, +b.dataset.kn, b, it.why); }; }); };
+    it.auto = function (wrong) { pressNum(wrong ? (n === 20 ? 19 : n + 1) : n); };
+    return it; };
   /* MORE: two blankets; he taps the one with more (o.fewer: the one with fewer) */
   K.more = function (a, b, o) { o = o || {}; var src = o.src || K.DUCK, fewer = !!o.fewer, ans = o.find != null ? (a === o.find ? 0 : 1) : fewer ? (a < b ? 0 : 1) : (a > b ? 0 : 1);
     if (o.same && a === b) ans = 2;

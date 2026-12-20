@@ -9,10 +9,11 @@
    cut-outs for the fruit. */
 (function () {
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var STONE = '/pics/kabc-pic-rock.webp', ELI = '/pics/core-f-cast-eli.webp';
+  var STONE = '/pics/g1y-stone.webp', ELI = '/pics/g1y-eli-hop.webp';
   var Y = window.YARD = {
     SCENE: { pic: '/pics/g1-sukkah-yard-bg.webp', alt: 'A sunny autumn backyard with a wooden sukkah frame on the right and green grass in front', work: true },
-    APPLE: '/pics/kabc-pic-apple.webp', PEAR: '/pics/kabc-pic-pear.webp', PUMPKIN: '/pics/kabc-pic-pumpkin.webp', GRAPES: '/pics/kabc-pic-grapes.webp'
+    APPLE: '/pics/kabc-pic-apple.webp', PEAR: '/pics/kabc-pic-pear.webp', PUMPKIN: '/pics/kabc-pic-pumpkin.webp', GRAPES: '/pics/kabc-pic-grapes.webp',
+    TRAY: '/pics/g1y-tray.webp', CRATE: '/pics/g1y-crate.webp', APPLEBOX: '/pics/g1y-apple-box.webp', PUMPKINS: '/pics/g1y-pumpkin-pile.webp', PEARBASKET: '/pics/g1y-pear-basket.webp', GRAPEBASKET: '/pics/g1y-grape-basket.webp'
   };
   var css = Y.css = function () { if ($('#yardcss')) return; var s = document.createElement('style'); s.id = 'yardcss'; s.textContent =
     '.cb-stone{position:absolute;width:8.4%;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer}' +
@@ -78,8 +79,8 @@
   Y.tray = function (n, x0, y0, dx, dy) { var s = []; dx = dx || 7.4; dy = dy || 12; for (var i = 0; i < n; i++) { var r = Math.floor(i / 5), c = i % 5; s.push([x0 + c * dx + (r >= 2 ? 5 * dx + 4 : 0), y0 + (r % 2) * dy]); } return s; };
   Y.row = function (n, x0, y, dx) { var s = []; for (var i = 0; i < n; i++) s.push([x0 + i * (dx || 7.6), y]); return s; };
   /* a wooden tray drawn under 10 places made by Y.tray(10, x0, y0, dx, dy), with a name tag above it (it.underHtml) */
-  Y.trayBox = function (x0, y0, dx, dy, label, size) { var sz = (size || 6.4) * 2, top = y0 - sz / 2 - 3, h = dy + sz + 6;
-    return '<div style="position:absolute;left:' + (x0 - dx / 2 - .6) + '%;top:' + top + '%;width:' + (5 * dx + 1.2) + '%;height:' + h + '%;background:rgba(150,92,40,.38);border:3px solid rgba(96,56,20,.75);border-radius:10px;box-sizing:border-box;pointer-events:none"></div>' +
+  Y.trayBox = function (x0, y0, dx, dy, label, size, pic) { var sz = (size || 6.4) * 2, top = y0 - sz / 2 - 3, h = dy + sz + 6;
+    return '<div style="position:absolute;left:' + (x0 - dx / 2 - 1.6) + '%;top:' + (top - 1) + '%;width:' + (5 * dx + 3.2) + '%;height:' + (h + 2) + '%;background:url(' + (pic || Y.TRAY) + ') center/100% 100% no-repeat;pointer-events:none"></div>' +
       (label ? '<span class="yd-tag" style="left:' + (x0 + 2 * dx) + '%;top:' + (top - 4) + '%">' + label + '</span>' : ''); };
   Y.fruit = function (o) { css(); o.kind = 'scene'; if (o.frame == null) o.frame = true; o.size = o.size || 6.4; return o; };
   /* a "teach it again" helper: names the screens as PV.reteach does (the test robot reads them), then hands back */

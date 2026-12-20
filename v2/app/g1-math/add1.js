@@ -11,7 +11,7 @@
   var PIC = { end: '/pics/g1-sukkah-cover.webp', endAlt: 'Shmuli and Eli share an umbrella outside a sukkah decorated with a paper chain and fruit' };
   /* two trays of 10 on the grass; the apple box by the sukkah is the pile he takes from */
   var SL = Y.tray(20, 12, 66);
-  var BOX = { src: Y.APPLE, x: 89, y: 86, w: 9, label: 'the apple box: put one apple', cue: 'Tap the apple box to put one.' };
+  var BOX = { src: Y.APPLEBOX, x: 89, y: 86, w: 9, label: 'the apple box: put one apple', cue: 'Tap the apple box to put one.' };
   var UNDER = Y.trayBox(12, 66, 7.4, 12) + Y.trayBox(53, 66, 7.4, 12);
   var put = function (a, b, say, qsay, why) { return Y.fruit({ op: '+', a: a, b: b, n: a + b, slots: SL, pieces: [Y.APPLE], pile: BOX, underHtml: UNDER,
     say: say || (a + ' + ' + b + '. Put ' + b + ' more apples.'), qsay: qsay || (a + ' + ' + b + '. How many apples in all?'),
