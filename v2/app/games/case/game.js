@@ -394,7 +394,7 @@ const TEACH = {
 };
 /* the rule of a document: its why line with the document's own words taken out ("A list of three: a comma after hats." and
    "... after cups." are one rule). Two documents of one rule are the same mistake, and one is the example when it comes back (ingredient 11 d) */
-function ruleOf(lv, i) { const r = B.reveal(lv, i), own = new Set(), named = H.rule && H.rule(lv, r.why); if (named) return 'rule ' + named.id; ws = t => String(t).toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+function ruleOf(lv, i) { const r = B.reveal(lv, i), own = new Set(), named = H.rule && H.rule(lv, r.why); if (named) return 'rule ' + named.id; const ws = t => String(t).toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
   ws(r.shown + ' ' + (typeof r.fixed === 'string' ? r.fixed : '') + ' ' + (r.right || '')).forEach(w => own.add(w));
   return ws(r.why).filter(w => !own.has(w)).join(' '); }
 function sameRule(it) { if (!/^G\d/.test(it.lv)) return []; const k = ruleOf(it.lv, it.i), n = B.level(it.lv).count, o = []; for (let x = 0; x < n; x++) if (x !== it.i && ruleOf(it.lv, x) === k) o.push(x); return o; }
