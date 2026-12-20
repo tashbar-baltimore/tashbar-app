@@ -255,6 +255,7 @@ export async function createWorld(canvas) {
       else setTimeout(() => foam(st.x, -1, 40, 2.4, 2.2), 600);
       reveal(rightLane); },
     gateDist: () => (G ? G.s - Tr : null),
+    clear() { killGate(); sandMat.opacity = 0; },
     /* after a miss: he rows off the sand and through the right channel (no new answer: the game already counted the miss) */
     free() { if (!G || !G.stuck || G.freed) return; G.freed = true; st.xTo = G.lanes[G.right].x * 0.98; st.slow = 0.8; },
     laneAt(cx) { if (!G || G.done) return -1; let best = -1, bd = 1e9; G.lanes.forEach((l, i) => { const p = screenAt(G.lanG[i].position.x, G.group.position.z); const d = Math.abs(p.x - cx); if (d < bd) { bd = d; best = i; } }); return best; },

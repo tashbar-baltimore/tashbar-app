@@ -204,7 +204,7 @@ function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) retur
 function bumped(hit) { if (!R) return; if (hit) { R.bumps++; K.sound(SOUND.miss, 0.3); hint('Bump! Steer around the driftwood.'); } else R.dodges++; }
 
 function finish() {
-  const r = R; R = null; cur = null; W.ride(false); W.rapids(false); K.music.stop();
+  const r = R; R = null; cur = null; W.ride(false); W.rapids(false); W.clear(); K.music.stop();
   const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : 1, old = P.lv[r.lv] || {};
   P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
