@@ -315,7 +315,8 @@
     var h = it.underHtml || '';   /* it.underHtml: html drawn under the pieces (a tray, a shelf; seat L-K1 2026-12-20) */
     /* it.frame: every empty place shows as an outline, so he sees the row of 10 fill (HoS 2026-12-20: the picture is the math) */
     if (it.frame) for (var e = st.n; e < it.slots.length; e++) h += '<span class="pv-slot" style="left:' + it.slots[e][0] + '%;top:' + it.slots[e][1] + '%;width:' + (it.size || 5) + '%"></span>';
-    for (var i = 0; i < st.n; i++) { var p = it.slots[i], tap = st.tap === '-' && i < it.a || st.tap === '+' && i >= it.a;
+    var lastLive = -1; if (it.fromEnd) for (var j = 0; j < st.n; j++) if (!st.gone[j]) lastLive = j;   /* it.fromEnd: he takes the last one each time (the bottom bridge first) */
+    for (var i = 0; i < st.n; i++) { var p = it.slots[i], tap = st.tap === '-' && i < it.a && (!it.fromEnd || i === lastLive) || st.tap === '+' && i >= it.a;
       h += '<button class="pv-pc' + (st.gone[i] ? ' gone' : '') + (i === st.fresh ? ' new' : '') + (tap ? ' tap' : '') + '" data-scp="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + (it.size || 5) + '%"' + (tap ? '' : ' tabindex="-1"') + ' aria-label="' + (it.pname || 'link') + ' ' + (i + 1) + '"><img src="' + it.pieces[p[2] != null ? p[2] : Math.floor(i / 10) % it.pieces.length] + '" alt=""></button>'; }   /* p[2]: this place's piece (two rows that match: a double) */
     if (st.tap === '+' && it.pile) h += '<button class="pv-pile" id="pvpile" style="left:' + it.pile.x + '%;top:' + it.pile.y + '%;width:' + (it.pile.w || 14) + '%' + (it.pile.half ? ';aspect-ratio:1' : '') + '" aria-label="' + (it.pile.label || 'add one') + '"><img src="' + it.pile.src + '" alt=""' + (it.pile.half ? ' style="object-fit:cover;object-position:' + it.pile.half + ' center"' : '') + '></button>';   /* pile.half 'left'|'right': one cell of a two-cell sheet */
     host.innerHTML = h;
@@ -542,6 +543,7 @@
   PV.ask = function (sc, it, mode, done, extra) {
     if (it.then && done) { var done0 = done; done = function (ok, i0, ans) { if (!ok) { done0(false, it, ans); return; } var t = it.then; PV.ask(sc, t, mode, function (ok2, i2, a2) { done0(ok2, it, a2); }, extra); }; }   /* it.then: he shades or counts first, then answers (one item) */
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
+    if (it.keep) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keep, { n: it.keep.a + (it.keep.op === '+' ? it.keep.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keep: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
     var nh = PV.nextHint; PV.nextHint = null;   /* a Together screen can set PV.nextHint = [text, behindButton] before it asks */
     if (nh && !it.hint) { it.hint = nh[0]; it.hintBtn = nh[1]; }
     PV._hint = (!quiet && it.hint && typeof it.hint === 'string') ? { text: it.hint, open: !it.hintBtn } : null;
@@ -560,11 +562,11 @@
       var st = { n: it.a + (quiet && it.op === '+' && !it.qleave ? it.b : 0), gone: {}, tap: quiet ? '' : it.op }, padOn = false;   /* it.qleave: the check leaves the empty places showing (the missing number) */
       if (quiet && it.op === '-') for (var q = it.a - it.b; q < it.a; q++) st.gone[q] = 1;
       var ngone = function () { return Object.keys(st.gone).length; }, put = function () { return st.n - it.a; };
-      var line = function () { return it.op === '+' ? (put() ? it.a + ' and ' + put() + ' more' : (it.pile && it.pile.cue) || 'Tap the pile to put one.') : (ngone() ? it.a + ' take away ' + ngone() : 'Tap one to take it away.'); };
+      var line = function () { return it.op === '+' ? (put() ? (it.upTo ? st.n + ' ' + (it.pname || 'piece') + 's' : it.a ? it.a + ' and ' + put() + ' more' : put() + ' ' + (it.pname || 'piece') + (put() > 1 ? 's' : '')) : (it.pile && it.pile.cue) || 'Tap the pile to put one.') : (ngone() ? it.a + ' take away ' + ngone() : 'Tap one to take it away.'); };
       PV.show(sc, head + STAGE.say((quiet && it.qsay) || it.say) + (it.show || '') + (it.cue && !quiet ? '<p class="tf-cue">' + it.cue + '</p>' : '') + '<div class="runline" id="rl"></div><div id="tfp" hidden></div>');
       var padUp = function () { if (padOn) return; if (quiet || (it.op === '+' && put() === it.b) || (it.op === '-' && ngone() === it.b)) { padOn = true; $('#tfp').hidden = false; } };
       var draw = function () { PV.scenePieces(it, st); $('#rl').innerHTML = quiet ? '' : line();
-        var pl = $('#pvpile'); if (pl) pl.onclick = function () { if (put() >= it.b) { PV.info('That is ' + it.b + ' more already.'); return; } st.n++; st.fresh = st.n - 1; STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); draw(); padUp(); };
+        var pl = $('#pvpile'); if (pl) pl.onclick = function () { if (put() >= it.b) { PV.info(it.upTo ? 'That makes ' + st.n + ' already.' : 'That is ' + it.b + ' more already.'); return; } st.n++; st.fresh = st.n - 1; STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); draw(); padUp(); };
         $$('.pv-pc.tap').forEach(function (b) { b.onclick = function () { var i = +b.dataset.scp;
           if (it.op === '+') { st.n--; st.fresh = -1; }
           else if (st.gone[i]) delete st.gone[i]; else if (ngone() < it.b) st.gone[i] = 1; else { PV.info('You took away ' + it.b + ' already.'); return; }
@@ -650,6 +652,7 @@
     if (it.kind === 'nline') {   /* Level 1 (seat 2L0): count on or back on a number line of 11 numbers. it.from is gold; he taps each number
        he lands on, one hop at a time (it.by hops; minus counts back). Tapping the start again, or skipping a number, is a miss. */
       var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(it.neg ? -99 : 0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];   /* it.neg (Level 6 integers): the strip goes below 0 */
+      if (top > lo + 10) lo = top - 10;   /* a hop of 9 (17 − 9): keep the start on the strip */
       if (it.max != null && lo + 10 > it.max) lo = Math.max(0, it.max - 10);   /* it.max: the strip never shows a number past it (count back within 20) */
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="nl" id="nl"></div><div class="nlh">' + (quiet ? '' : 'Tap where each hop lands.') + '</div>');
       var drawL = function () { var h = ''; for (var v = lo; v < lo + 11; v++) { var hi = hits.indexOf(v);
