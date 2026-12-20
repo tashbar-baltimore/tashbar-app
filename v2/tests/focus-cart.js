@@ -18,7 +18,7 @@ module.exports = async function (browser) {
   for (const l of B.levels) {
     if (!l.count) bad.push(l.id + ': no facts');
     for (let i = 0; i < l.count; i++) { const it = B.item(l.id, i);
-      if ((l.id === 'T2' || l.id === 'T3') && Math.min(it.a, it.b) < 2) bad.push(l.id + ' ' + it.a + ' × ' + it.b + ': not the lesson\'s numbers');
+      if (Math.min(it.a, it.b) < ({ T2: 2, T3: 3 }[l.id] || 0)) bad.push(l.id + ' ' + it.a + ' × ' + it.b + ': not the lesson\'s numbers');
       for (const [n, c] of [[1, 1], [2, 2], [2, 3]]) { const r = B.row(l.id, i, n, c); rows++;
         const right = r.filter(o => B.judge(l.id, i, o.v).ok);
         if (right.length !== 1 || Number(right[0].v) !== it.a * it.b) bad.push(l.id + ' ' + it.a + ' × ' + it.b + ': ' + right.length + ' right baskets');
