@@ -85,7 +85,7 @@ export async function createWorld(canvas) {
     const px = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), postMat); px.position.set(gx(k), 0.7, gz(0) + 2.6); posts.add(px);
     if (k) { const sy = sprite(String(k), 3, 3, { size: 0.74 }); sy.position.set(gx(0) - 2.8, 2.8, gz(k)); posts.add(sy);
       const py = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), postMat); py.position.set(gx(0) - 2.6, 0.7, gz(k)); posts.add(py); } }
-  const acrossSign = sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }); acrossSign.position.set(gx(N) + 2, 2.2, gz(0) + 7); posts.add(acrossSign);
+  const acrossSign = sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }); acrossSign.position.set(gx(N) + 7, 2.2, gz(0) + 1); posts.add(acrossSign);
   const upSign = sprite('up ↑', 4.4, 2.4, { bg: '#fff6dc', size: 0.56 }); upSign.position.set(gx(0) - 3, 4.6, gz(N) - 3); posts.add(upSign);
 
   /* ---------- the shared painted models ---------- */
@@ -138,10 +138,12 @@ export async function createWorld(canvas) {
     const g = new THREE.Group(); g.position.set(gx(p[0]), 0, gz(p[1]));
     const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.5, 0.7, 10), new THREE.MeshStandardMaterial({ map: T.brass, color: 0x8a6a3a })); pot.position.y = 0.35; g.add(pot);
     const gl1 = glow(col, 6); gl1.position.y = 1.4; g.add(gl1);
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.9, 14, 12, 1, true), new THREE.MeshBasicMaterial({ color: col === 'red' ? 0xff3a22 : 0x2f86ff, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide })); beam.position.y = 7; g.add(beam);
+    const disc = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.5, 28), new THREE.MeshBasicMaterial({ color: col === 'red' ? 0xff3a22 : 0x2f86ff, transparent: true, opacity: 0.9, depthWrite: false })); disc.rotation.x = -Math.PI / 2; disc.position.y = 0.9; g.add(disc);
     const light = new THREE.PointLight(col === 'red' ? 0xff5533 : 0x4f9bff, 30, 16); light.position.y = 2; g.add(light);
     const smoke = []; for (let i = 0; i < 14; i++) { const s = glow('white', 1.6); s.material.opacity = 0; s.material.blending = THREE.NormalBlending; s.material.color = new THREE.Color(col === 'red' ? 0xff8a70 : 0x8ab8ff); g.add(s); smoke.push({ s, t: i / 14 }); }
     turn.add(g);
-    live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; gl1.scale.setScalar(5.6 + Math.sin(t * 9) * 0.8); light.intensity = 24 + Math.sin(t * 13) * 6;
+    live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; gl1.scale.setScalar(5.6 + Math.sin(t * 9) * 0.8); beam.material.opacity = 0.38 + Math.sin(t * 5) * 0.08; light.intensity = 24 + Math.sin(t * 13) * 6;
       smoke.forEach(k => { k.t = (k.t + dt * 0.35) % 1; k.s.position.set(Math.sin(k.t * 6 + t) * 0.6 + k.t * 2.5, 1.4 + k.t * 9, -k.t * 1.5); k.s.scale.setScalar(1.2 + k.t * 4); k.s.material.opacity = 0.55 * (1 - k.t) * Math.min(1, k.t * 6); }); } });
     return g; }
   function lantern(p, lit) { const l = copy('lantern-2', 3.2); l.position.set(gx(p[0]), 0, gz(p[1])); const gw = glow('gold', lit === false ? 0 : 4); gw.position.y = 3; l.add(gw); turn.add(l); return l; }
@@ -150,12 +152,12 @@ export async function createWorld(canvas) {
   const ringMat = new THREE.MeshStandardMaterial({ map: T.brass, color: 0xd9b25a, metalness: 0.5, roughness: 0.4, emissive: 0x2a1c00 });
   function gates(labels) {
     const n = labels.length, ph = camera.aspect < 0.8, xs = n === 3 ? (ph ? [-12.5, 0, 12.5] : [-16, 0, 16]) : labels.map((_, i) => (i - (n - 1) / 2) * 12);
-    labels.forEach((lab, i) => { const g = new THREE.Group(); g.position.set(xs[i], 6, 36);
+    labels.forEach((lab, i) => { const g = new THREE.Group(); g.position.set(xs[i], 6, topDown ? 27 : 36);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(ph ? 3.4 : 3.9, 0.36, 10, 40), ringMat.clone()); g.add(ring);
-      const b = sprite(lab, lab.length > 3 ? 6.4 : 4.2, 3.0, { round: true, bg: '#fffaf0', edge: '#8a5a12', size: 0.6 }); b.position.set(0, 0, 0.2); g.add(b);
+      const b = sprite(lab, lab.length > 8 ? (ph ? 9.6 : 10) : lab.length > 3 ? 6.6 : 4.2, lab.length > 8 ? 2.6 : 3.0, { round: true, bg: '#fffaf0', edge: '#8a5a12', size: 0.6 }); b.position.set(0, 0, 0.2); g.add(b);
 
       turn.add(g); G.push({ g, ring, board: b, key: i, ph: Math.random() * 6 });
-      live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; g.rotation.y = Math.sin(t * 0.8 + i) * 0.12; } }); });
+      live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; if (!topDown) g.rotation.y = Math.sin(t * 0.8 + i) * 0.12; } }); });
   }
   /* fields: shaped plots of a different crop, hedged round, side boards and square-corner marks when the turn asks for them */
   const F = [];
@@ -176,7 +178,7 @@ export async function createWorld(canvas) {
       const c = [p0[0] + (u[0] / lu + v[0] / lv) * s, p0[1] + (u[1] / lu + v[1] / lv) * s];
       const mk = new THREE.Mesh(new THREE.BoxGeometry(s * 1.05, 0.25, s * 1.05), new THREE.MeshStandardMaterial({ map: T.planks, color: 0xffffff })); mk.position.set((p0[0] + c[0]) / 2, 0.3, (p0[1] + c[1]) / 2); mk.rotation.y = -Math.atan2(u[1], u[0]); g.add(mk); });
     turn.add(g); return { g, m, ring, xy, cx, cz }; }
-  function fields(list, o) { const n = list.length, size = n === 1 ? 24 : 12.5, xs = n === 1 ? [0] : [-14.5, 0, 14.5];
+  function fields(list, o) { const n = list.length, size = n === 1 ? 30 : 13, xs = n === 1 ? [0] : [-14.5, 0, 14.5];
     list.forEach((f, i) => { const r = fieldAt(f, xs[i], n === 1 ? 2 : 4, size, Object.assign({ col: [0xf2d78a, 0xd8e8a0, 0xf6c99a][i % 3] }, o)); r.key = i; F.push(r); }); }
   function roads(d) { const g = new THREE.Group(), a = d.turn * Math.PI / 180, mk = (ang, off) => { const r = new THREE.Mesh(new THREE.PlaneGeometry(44, 2.6), new THREE.MeshStandardMaterial({ map: T.gravel, color: 0xeadfc4, polygonOffset: true, polygonOffsetFactor: -2 }));
       r.rotation.x = -Math.PI / 2; r.rotation.z = ang; r.position.set(-Math.sin(ang) * off, 0.14, -Math.cos(ang) * off); g.add(r); };
@@ -186,13 +188,13 @@ export async function createWorld(canvas) {
   const aimRing = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.45, 32), new THREE.MeshBasicMaterial({ color: 0xffd23c, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide }));
   aimRing.rotation.x = -Math.PI / 2; aimRing.visible = false; scene.add(aimRing);
   /* the path that shows why: across first, then up (green boards laid on the floor, one jump at a time) */
-  const pathMat = new THREE.MeshBasicMaterial({ color: 0x35c45a, transparent: true, opacity: 0.9, depthWrite: false });
+  const pathMat = new THREE.MeshBasicMaterial({ color: 0x2ee86a, transparent: true, opacity: 0.9, depthWrite: false });
   function path(pts, col) { const g = new THREE.Group(); turn.add(g); let k = 0; const segs = [];
     for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1], n = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]); if (!n) continue;
       const diag = a[0] !== b[0] && a[1] !== b[1], steps = diag ? 1 : n;
       for (let s = 0; s < steps; s++) { const p = [a[0] + (b[0] - a[0]) * s / steps, a[1] + (b[1] - a[1]) * s / steps], q = [a[0] + (b[0] - a[0]) * (s + 1) / steps, a[1] + (b[1] - a[1]) * (s + 1) / steps];
         const x0 = gx(p[0]), z0 = gz(p[1]), x1 = gx(q[0]), z1 = gz(q[1]), L = Math.hypot(x1 - x0, z1 - z0);
-        const m = new THREE.Mesh(new THREE.BoxGeometry(L - 0.5, 0.2, 0.7), col ? new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9 }) : pathMat); m.position.set((x0 + x1) / 2, 0.35, (z0 + z1) / 2); m.rotation.y = -Math.atan2(z1 - z0, x1 - x0); m.visible = false; g.add(m); segs.push(m); } }
+        const m = new THREE.Mesh(new THREE.BoxGeometry(L - 0.3, 0.3, 1.1), col ? new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9 }) : pathMat); m.position.set((x0 + x1) / 2, 0.95, (z0 + z1) / 2); m.rotation.y = -Math.atan2(z1 - z0, x1 - x0); m.visible = false; g.add(m); segs.push(m); } }
     segs.forEach((m, i) => setTimeout(() => { m.visible = true; }, still ? 0 : 140 + i * 150)); return g; }
 
   /* ---------- effects: sparks, dust, a crate on a chute ---------- */
@@ -239,11 +241,13 @@ export async function createWorld(canvas) {
   function setStorm(s) { storm = Math.max(0, Math.min(1, s)); applyMood(); }
 
   /* ---------- camera: the whole farm in view, numbers readable, the card above ---------- */
-  const look = new THREE.Vector3(0, 0, 6), camBase = new THREE.Vector3(); let topFree = 0.3;
+  const look = new THREE.Vector3(0, 0, 6), camBase = new THREE.Vector3(); let topFree = 0.3, topDown = false;   /* shapes are judged from straight above: a slanted view bends square corners */
   function frameCam() {
     const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight, asp = w / h; camera.aspect = asp; camera.fov = asp < 0.8 ? 56 : 42;
     const off = Math.round(topFree * h * 0.92); camera.setViewOffset(w, h, 0, -off, w, h); camera.updateProjectionMatrix();   /* the picture starts below the card */
-    const dir = new THREE.Vector3(0, asp < 0.8 ? 1.0 : 0.72, asp < 0.8 ? 0.9 : 1).normalize(), corners = [[-26, 0, 26], [24, 0, 26], [-26, 0, -22], [24, 0, -22], [asp < 0.8 ? -16 : -20, 10, 36], [asp < 0.8 ? 16 : 20, 10, 36], [-20, 1.5, 36], [20, 1.5, 36]].map(c => new THREE.Vector3(...c));
+    const tdC = [[-22, 0, -14], [22, 0, -14], [-22, 0, 31], [22, 0, 31]].map(c => new THREE.Vector3(...c));
+    const dir = topDown ? new THREE.Vector3(0, 1, 0.12).normalize() : new THREE.Vector3(0, asp < 0.8 ? 1.0 : 0.72, asp < 0.8 ? 0.9 : 1).normalize(), corners = [[-26, 0, 26], [24, 0, 26], [-26, 0, -22], [24, 0, -22], [asp < 0.8 ? -16 : -20, 10, 36], [asp < 0.8 ? 16 : 20, 10, 36], [-20, 1.5, 36], [20, 1.5, 36]].map(c => new THREE.Vector3(...c));
+    if (topDown) corners.splice(0, corners.length, ...tdC);
     const yHi = 0.97 - 2 * topFree * 0.92; let best = null;
     for (let d = 24; d < 300 && !best; d += 1.5) for (let lz = -12; lz <= 20; lz += 1) {
       look.set(0, 0, lz); camera.position.copy(look).addScaledVector(dir, d); camera.lookAt(look); camera.updateMatrixWorld(true);
@@ -276,7 +280,7 @@ export async function createWorld(canvas) {
     clouds.forEach((c, i) => { c.position.x += dt * (1.2 + i % 3 * 0.5) * (1 + storm * 3); if (c.position.x > 200) c.position.x = -200; });
     if (rain.material.opacity > 0) { const a = rain.geometry.attributes.position.array; for (let i = 0; i < a.length; i += 3) { a[i + 1] -= dt * 40; a[i] += dt * 6; if (a[i + 1] < 0) a[i + 1] += 60; } rain.geometry.attributes.position.needsUpdate = true; }
     if (aimRing.visible) { const s = 1 + Math.sin(t * 6) * 0.12; aimRing.scale.set(s, s, s); }
-    G.forEach((g, i) => { g.g.position.y = 6 + Math.sin(t * 1.6 + i * 2) * 0.4; });
+    G.forEach((g, i) => { g.g.position.y = 6 + Math.sin(t * 1.6 + i * 2) * 0.4; if (topDown) { g.g.quaternion.copy(camera.quaternion); } });
     camera.position.copy(camBase); if (kick > 0 && !still) { camera.position.x += (Math.random() - 0.5) * kick; camera.position.y += (Math.random() - 0.5) * kick; kick = Math.max(0, kick - dt0 * 3); } else kick = 0;
     camera.position.x += Math.sin(t * 0.15) * 0.8; camera.lookAt(look);
     renderer.render(scene, camera);
@@ -304,7 +308,7 @@ export async function createWorld(canvas) {
   return {
     setMood, setStorm, resize, frameFor(top) { topFree = top; frameCam(); },
     pause(p) { paused = !!p; }, isPaused: () => paused, still(s) { still = !!s; }, speed(k) { speedK = k; }, lamps(on) { lampOn = on ? 1 : 0; applyMood(); },
-    grid(on) { gridG.visible = on; farm.visible = true; },
+    grid(on) { gridG.visible = on; farm.visible = true; if (topDown === !on) return; topDown = !on; frameCam(); },
     clear: clearTurn,
     flare, lantern, gates, fields, roads, path, people, burst, gx, gz, U,
     aim(p) { if (!p) { aimRing.visible = false; return; } aimRing.visible = true; aimRing.position.set(gx(p[0]), 0.4, gz(p[1])); },
