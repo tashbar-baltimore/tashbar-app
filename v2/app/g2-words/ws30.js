@@ -7,7 +7,7 @@
 WSU({
 "id": "g2-ws30",
 "skill": "I can spell long words with an r part.",
-"builds": "Unit 29: vowel team parts; Units 17-20: r-controlled vowels",
+"builds": "Unit 29: long words with ai and ay; Units 17-20: er, ir, ur, or, ar",
 "say": {
 "jumper": "jum · per",
 "higher": "high · er",

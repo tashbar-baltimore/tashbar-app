@@ -49,3 +49,4 @@ All 137 built lessons are on `mistakes-baseline.json` for S1: they are the old w
 
 ## Log
 - 2026-12-20: plan written, WS1 taken (session_016N866vVn9ddNo1i3zy2wkE). HANDOFF: `pieces/word-study-HANDOFF.md`.
+- 2026-12-20: WS2 taken (session_01MRZDZLtJgZ9PoWfU6i9Kno). Scene and act for all 30 Level 2 units written (`pieces/word-study-WS2-HANDOFF.md`); picture order WS2-1 (21 growing pieces) sent (`docs/art-orders/WS2.md`); plain-word lines fixed in ws12, ws28, ws29, ws30 (and the Snowline WS28 level name). Lessons wait on the WS1 maker.
