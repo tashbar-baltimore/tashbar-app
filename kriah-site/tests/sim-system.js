@@ -138,7 +138,7 @@ for(const k of [atId('n:sheva'), atId('n:chirik'), atId('ph:0')]){ const knows =
   ok(r.seen.filter(x=>x.again && x.skill===r.seen[2].skill).length===1 && r.seen.find(x=>x.again).show!==r.seen[2].show, `nervous slip: his slip on ${r.seen[2].show} was not asked again once with a different item`);
   ok(!r.fix && r.n < 200, `nervous slip: ${r.n} items, fix ${r.fix}`); PLACE5B++; }
 // (2) a boy who guesses: reads the first lessons, then guesses (right 1 time in 3); a lucky guess never moves him more than a lesson past what he knows
-for(const k of [6, 12, atId('n:kometz+pasach'), atId('n:segol')]) for(const seed of [0,1,2]){ const knows = knowsBefore(k);
+for(const k of [6, 12, atId('n:kometz+pasach'), atId('n:tzeirei+segol')]) for(const seed of [0,1,2]){ const knows = knowsBefore(k);
   const r = placeRun((it,n)=>pReads(knows,it) || (n+seed)%3===0);
   let want = k; while(want < SEQ.length-1 && !(SEQ[want].teaches||[]).some(id=>!knows.has(id))) want++;
   ok(r.start>=want && r.start<=want+1 && !r.fix, `guesser: knows to ${SEQ[k].id} (seed ${seed}), placed at ${SEQ[r.start].id}${r.fix?' fixing '+r.fix:''}`);
@@ -167,7 +167,7 @@ for(const [k, gap, want] of [['ph:2','L:ו','ph:1'], ['n:chataf','L:ך','n:kaf-s
 // (4d) a re-ask is never the very same card; a strong reader is done in at most 80 cards
 { const r = placeRun(it=>!['siddur','chumash'].includes(it.sec) || it.again);
   ok(r.seen.filter(x=>x.again).every(a => !r.seen.some(x=>!x.again && x.skill===a.skill && x.show===a.show)), 'a re-ask showed the same card again');
-  for(const k of [atId('n:kubutz'), atId('ch:0'), SEQ.length-1]){ const q = placeRun(it=>pReads(knowsBefore(k),it)); ok(q.n <= 85, `a boy who reads to ${SEQ[k].id} took ${q.n} cards (about 2 minutes: at most 85)`);   /* 80 until 2026-12-20; the 2.0 plan (LADDER.md) adds 4 Kometz-Pasach sets and 4 side-by-side lessons the checkup must find: 84 */ } PLACE5B++; }
+  for(const k of [atId('n:kubutz'), atId('ch:0'), SEQ.length-1]){ const q = placeRun(it=>pReads(knowsBefore(k),it)); ok(q.n <= 90, `a boy who reads to ${SEQ[k].id} took ${q.n} cards (about 2 minutes: at most 90)`);   /* 80 until 2026-12-20; the 2.0 plan (LADDER.md) adds Part B sets and side-by-side lessons the checkup must each find (one card a set: skipping a set misplaced a boy weak in it, tried and reverted): 86 with steps 1-3 */ } PLACE5B++; }
 // (5) starting earlier, by the grown-up's choice, before the hole: no repair (he meets Veis in its lesson)
 { const B = boy('Earlier start'); Y.placeApply(B.S, 1, 1, 'L:ב'); ok(!Y.today(B.S, 2).repair, 'a start before the hole still repairs it first'); }
 

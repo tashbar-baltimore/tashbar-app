@@ -61,7 +61,9 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   (faded, a tap shows them, cards tapped are counted), think in the check; tapped on more than a third: the check stays at whisper and
   finish(..., {whisper:true}) does not pass (the lesson comes back). Not yet: names on the multi-beat I-do model (parts slide together).
 - Also done: Part B step 2 (`n:chirik` as a set, `set:b2:2`, `set:b2:words`). `listen:` = the Part's end check (LADDER).
-- Next (exact): Part B step 3 (Tzeirei+Segol sets in land 4), then
+- Also done: Part B step 3 (`n:tzeirei+segol`, `set:b3:2`, `set:b3:words`). Checkup cap 85 -> 90 (one card a set; a skip rule was tried
+  and reverted: it misplaced a boy weak in the skipped set).
+- Next (exact): Part B step 4-6 in land 5 (`n:cholam` as a set + `set:b4:2`; `n:kubutz+shuruk` + `set:b6:2`; `cmp:וֹ+וּ`; `set:b6:words`), then
   (`listen:A` at the Golden Gate); Chirik / Tzeirei-Segol / Cholam / Kubutz-Shuruk sets; then C, D (move `n:closed` to land 7), E, F, H.
 - Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
 - Open: `n:closed` sits in land 3 until Part D. Library Kometz books open at `n:quiet`. rules.test needs @firebase/rules-unit-testing (not here).

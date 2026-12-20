@@ -127,8 +127,9 @@ const SEQ = [
   {u:3, key:'set:b2:words', n:[], words:true, t:'Words with Chirik', hook:'More real words! You can read them!'},
   {u:3, check:true, t:'The Tower door', hook:'Read these. The Tower opens!'},
   // 4 The Tower Garden: Segol and Tzeirei
-  L(4, 'segol',  'Segol is three eggs: eh!'),
-  L(4, 'tzeirei','Tzeirei: two eggs. ay!'),
+  Object.assign(L(4, ['tzeirei','segol'], 'Tzeirei says ay. Segol says eh!', 'Meet Tzeirei and Segol'), {set:{v:['tzeirei','segol'], c:['א','בּ','ג','ד','ה','ו','ז','ח','ט']}}),   // Part B step 3
+  SET(4, 'set:b3:2', ['tzeirei','segol'], ['י','כּ','ל','מ','נ','ס','ע','פּ','צ','ק','ר','שׁ','תּ','ב','כ','פ','ת','שׂ'], 'Tzeirei and Segol: Yud to Tuf'),
+  {u:4, key:'set:b3:words', n:[], words:true, t:'Words with Tzeirei and Segol', hook:'Real words! The helper Yud after Tzeirei too!'},
   {u:4, check:true, t:'The Tower Garden gate', hook:'Show me eh and ay!'},
   // 5 The Tower Top: Cholam, and the Oo sounds
   L(5, 'cholam',   'Cholam: a dot up high. o!'),

@@ -76,7 +76,7 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
 { global.self=global; global.KriahCourse=C; const Lib=require('../public/library.js'); delete global.self; const at=i=>{ const S={}; C.at(S); S.course.at=i; return Lib.shelf({S}).filter(x=>x.open).map(x=>x.b.id); };
   ok(at(atId('set:b1:5')).length===0, 'after the Kometz-Pasach sets: no book yet ('+at(atId('set:b1:5')).join(' ')+')');
   ok(at(K).includes('moves') && at(K).includes('kometz1'), 'Kometz words read whole (n:quiet): "A fish moves" and "First words" open ('+at(K).join(' ')+')');
-  ok(at(atId('n:tzeirei')).includes('kometz2') && !at(atId('n:tzeirei')).includes('short'), '"Kometz words" open; "Short words" waits for Pasach and Tzeirei'); }
+  ok(at(atId('n:tzeirei+segol')).includes('kometz2') && !at(atId('n:tzeirei+segol')).includes('short'), '"Kometz words" open; "Short words" waits for Pasach and Tzeirei'); }
 
 // words a boy sees: short, warm, never harsh
 { const lines=['Welcome back, Dovi! Your lights stayed on.','Ches was tricky. Today you\'ll get it!','Last week: 4 letters. Today: 9!','You know these. Read them!'];

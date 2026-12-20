@@ -1341,7 +1341,7 @@ const ITEMS = {
     {"show":"קִיר","say":"keer","kind":"real","mean":"a wall"},
     {"show":"דִּין","say":"deen","kind":"real","mean":"a law"},
     {"show":"גִּיל","say":"geel","kind":"real","mean":"joy"},
-    {"show":"בִּיצָה","say":"bee-tzaw","kind":"real","mean":"an egg"},
+    {"show":"סִיר","say":"seer","kind":"real","mean":"a pot"},
     {"show":"קַיִץ","say":"ka-yitz","kind":"real","mean":"summer"},
     {"show":"נִיסָן","say":"nee-sawn","kind":"real","mean":"Nisan"},
     {"show":"מַיִם","say":"ma-yim","kind":"real","mean":"water"},
@@ -1397,81 +1397,121 @@ const ITEMS = {
     {"show":"גִּיל","say":"geel","kind":"real","mean":"joy"}
   ],
  },
- "n:segol": {
+ "n:tzeirei+segol": {
   ido: [
-    {"show":"מֶ","say":"meh","parts":["מ","ֶ"],"partsSay":["m","eh"],"kind":"beat"},
-    {"show":"שֶׁ","say":"sheh","parts":["שׁ","ֶ"],"partsSay":["sh","eh"],"kind":"beat"},
-    {"show":"אֶרֶץ","say":"e-retz","parts":["e","retz"],"mean":"land","real":true,"kind":"real"}
+    {"show":"אֵ","say":"ay","parts":["א","ֵ"],"partsSay":["(quiet)","ay"],"kind":"beat"},
+    {"show":"אֶ","say":"eh","parts":["א","ֶ"],"partsSay":["(quiet)","eh"],"kind":"beat"},
+    {"show":"זֶה","say":"zeh","kind":"real","mean":"this","parts":["zeh"],"real":true}
   ],
   wedo: [
-    {"show":"אֶ","say":"eh","kind":"beat"},
-    {"show":"בֶּ","say":"beh","kind":"beat"},
-    {"show":"זֶה","say":"zeh","kind":"real","mean":"this"}
-  ],
-  youdo: [
-    {"show":"אֶרֶץ","say":"e-retz","kind":"real","mean":"land"},
-    {"show":"בֶּגֶד","say":"be-ged","kind":"real","mean":"clothes"},
-    {"show":"גֶּשֶׁם","say":"ge-shem","kind":"real","mean":"rain"},
-    {"show":"תָּמֶף","say":"taw-mef","kind":"made"},
-    {"show":"פֶּכַק","say":"pe-chak","kind":"made"},
-    {"show":"שַׂנֶט","say":"sa-net","kind":"made"},
-    {"show":"בֶּ   בֵּ","say":"beh","kind":"pick","ask":"Which one says \"beh\"?","answer":"בֶּ"},
-    {"show":"שִׁ  אֶ  רֶ","say":"shee eh reh","kind":"row"}
-  ],
-  check: [
-    {"show":"דֶּלֶת","say":"de-les","kind":"real","mean":"a door"},
-    {"show":"חֶסֶד","say":"che-sed","kind":"real","mean":"kindness"},
-    {"show":"יֶלֶד","say":"ye-led","kind":"real","mean":"a child"},
-    {"show":"מֶרַם","say":"me-ram","kind":"made"},
-    {"show":"מֵ   מֶ","say":"meh","kind":"pick","ask":"Which one says \"meh\"?","answer":"מֶ"},
-    {"show":"כֶּלֶב","say":"ke-lev","kind":"real","mean":"a dog"}
-  ],
-  check2: [
-    {"show":"לֶחֶם","say":"le-chem","kind":"real","mean":"bread"},
-    {"show":"עֶשֶׂר","say":"e-ser","kind":"real","mean":"ten"},
-    {"show":"דִּכֶט","say":"dee-chet","kind":"made"},
-    {"show":"תֶּכֶג","say":"te-cheg","kind":"made"},
-    {"show":"פֶּסַח","say":"pe-sach","kind":"real","mean":"Pesach"},
-    {"show":"רֶגֶל","say":"re-gel","kind":"real","mean":"a foot"}
-  ],
- },
- "n:tzeirei": {
-  ido: [
-    {"show":"מֵ","say":"may","parts":["מ","ֵ"],"partsSay":["m","ay"],"kind":"beat"},
-    {"show":"שֵׁ","say":"shay","parts":["שׁ","ֵ"],"partsSay":["sh","ay"],"kind":"beat"},
-    {"show":"אֵם","say":"aym","parts":["aym"],"mean":"a mother","real":true,"kind":"real"}
-  ],
-  wedo: [
-    {"show":"אֵ","say":"ay","kind":"beat"},
     {"show":"בֵּ","say":"bay","kind":"beat"},
-    {"show":"אֵם","say":"aym","kind":"real","mean":"a mother"}
+    {"show":"בֶּ","say":"beh","kind":"beat"},
+    {"show":"בֵּן","say":"bayn","kind":"real","mean":"a son"}
   ],
   youdo: [
-    {"show":"אֵשׁ","say":"aysh","kind":"real","mean":"fire"},
-    {"show":"בֵּן","say":"bayn","kind":"real","mean":"a son"},
-    {"show":"עֵץ","say":"aytz","kind":"real","mean":"a tree"},
-    {"show":"עִשֵׁם","say":"ee-shaym","kind":"made"},
-    {"show":"שֶׁכֵז","say":"she-chayz","kind":"made"},
-    {"show":"מֵלִב","say":"may-liv","kind":"made"},
-    {"show":"בֵּ   בֶּ","say":"bay","kind":"pick","ask":"Which one says \"bay\"?","answer":"בֵּ"},
-    {"show":"עֵ  צָ  סֵ","say":"ay tzaw say","kind":"row"}
+    {"show":"דֶּ  הֵ  זֶ","say":"deh hay zeh","kind":"row"},
+    {"show":"וֶ  זֵ  חֶ","say":"veh zay cheh","kind":"row"},
+    {"show":"טֵ  גֶּ  דֵּ","say":"tay geh day","kind":"row"},
+    {"show":"הֶ  וֵ  אֶ","say":"heh vay eh","kind":"row"},
+    {"show":"אֵ   אֶ","say":"ay","kind":"pick","ask":"Which one says \"ay\"?","answer":"אֵ"},
+    {"show":"הֵם","say":"haym","kind":"real","mean":"they"},
+    {"show":"אֶחָ","say":"e-chaw","kind":"made"},
+    {"show":"גֵּר","say":"gayr","kind":"real","mean":"a ger"},
+    {"show":"דֶּטָ","say":"de-taw","kind":"made"}
   ],
   check: [
-    {"show":"שֵׁם","say":"shaym","kind":"real","mean":"a name"},
-    {"show":"סֵפֶר","say":"say-fer","kind":"real","mean":"a sefer"},
-    {"show":"תֵּגֵד","say":"tay-gayd","kind":"made"},
-    {"show":"שֵׁסִב","say":"shay-siv","kind":"made"},
-    {"show":"מֶ   מֵ","say":"may","kind":"pick","ask":"Which one says \"may\"?","answer":"מֵ"},
-    {"show":"יֵמֵם","say":"yay-maym","kind":"made"}
+    {"show":"חֵן","say":"chayn","kind":"real","mean":"charm"},
+    {"show":"אֵ  בֶּ  טֶ","say":"ay beh teh","kind":"row"},
+    {"show":"אֵשׁ","say":"aysh","kind":"real","mean":"fire"},
+    {"show":"בֵּ   בֶּ","say":"beh","kind":"pick","ask":"Which one says \"beh\"?","answer":"בֶּ"},
+    {"show":"חֶטָ","say":"che-taw","kind":"made"},
+    {"show":"זֵדָ","say":"zay-daw","kind":"made"}
   ],
   check2: [
-    {"show":"עִזֵץ","say":"ee-zaytz","kind":"made"},
-    {"show":"עֶחֵם","say":"e-chaym","kind":"made"},
-    {"show":"עֵמֶם","say":"ay-mem","kind":"made"},
-    {"show":"בֵּכֵס","say":"bay-chays","kind":"made"},
-    {"show":"קֵלַם","say":"kay-lam","kind":"made"},
-    {"show":"טֵלֵף","say":"tay-layf","kind":"made"}
+    {"show":"אֶ  חֵ  טֵ","say":"eh chay tay","kind":"row"},
+    {"show":"הֵם","say":"haym","kind":"real","mean":"they"},
+    {"show":"בֵּן","say":"bayn","kind":"real","mean":"a son"},
+    {"show":"דֵּזָ","say":"day-zaw","kind":"made"},
+    {"show":"וֶזָ","say":"ve-zaw","kind":"made"},
+    {"show":"גֵּ   גֶּ","say":"geh","kind":"pick","ask":"Which one says \"geh\"?","answer":"גֶּ"}
+  ]
+ },
+ "set:b3:2": {
+  ido: [
+    {"show":"יֵ","say":"yay","parts":["י","ֵ"],"partsSay":["y","ay"],"kind":"beat"},
+    {"show":"יֶ","say":"yeh","parts":["י","ֶ"],"partsSay":["y","eh"],"kind":"beat"},
+    {"show":"לֵב","say":"layv","kind":"real","mean":"a heart","parts":["layv"],"real":true}
   ],
+  wedo: [
+    {"show":"כֵּ","say":"kay","kind":"beat"},
+    {"show":"כֶּ","say":"keh","kind":"beat"},
+    {"show":"שֵׁם","say":"shaym","kind":"real","mean":"a name"}
+  ],
+  youdo: [
+    {"show":"יֵ  כֶּ  לֵ  מֶ","say":"yay keh lay meh","kind":"row"},
+    {"show":"נֵ  סֶ  עֵ  פֶּ","say":"nay seh ay peh","kind":"row"},
+    {"show":"צֵ  קֶ  רֵ  שֶׁ","say":"tzay keh ray sheh","kind":"row"},
+    {"show":"תֵּ  שֶׂ  יֶ  כֵּ","say":"tay seh yeh kay","kind":"row"},
+    {"show":"לֶ  מֵ  נֶ  סֵ","say":"leh may neh say","kind":"row"},
+    {"show":"עֶ  פֵּ  צֶ  קֵ","say":"eh pay tzeh kay","kind":"row"},
+    {"show":"שֵׁ   שֵׂ","say":"say","kind":"pick","ask":"Which one says \"say\"?","answer":"שֵׂ"},
+    {"show":"סֵפֶר","say":"say-fer","kind":"real","mean":"a book"},
+    {"show":"אָבֶ","say":"aw-veh","kind":"made"}
+  ],
+  check: [
+    {"show":"רֶ  שֵׁ  תֶּ  שֵׂ","say":"reh shay teh say","kind":"row"},
+    {"show":"לָבֵ","say":"law-vay","kind":"made"},
+    {"show":"מָכֶדָ","say":"maw-che-daw","kind":"made"},
+    {"show":"סָפֵרָ","say":"saw-fay-raw","kind":"made"},
+    {"show":"לָתֵ","say":"law-say","kind":"made"},
+    {"show":"רָכֵתֶ","say":"raw-chay-seh","kind":"made"}
+  ],
+  check2: [
+    {"show":"נֵר","say":"nayr","kind":"real","mean":"a candle"},
+    {"show":"עֵץ","say":"aytz","kind":"real","mean":"a tree"},
+    {"show":"יֵשׁ","say":"yaysh","kind":"real","mean":"there is"},
+    {"show":"מֵסָ","say":"may-saw","kind":"made"},
+    {"show":"קֶלָ","say":"ke-law","kind":"made"},
+    {"show":"צֵרָ","say":"tzay-raw","kind":"made"}
+  ]
+ },
+ "set:b3:words": {
+  ido: [
+    {"show":"בֵּית","say":"bays","kind":"real","mean":"the house of","parts":["bays"],"real":true},
+    {"show":"כֶּלֶב","say":"ke-lev","kind":"real","mean":"a dog","parts":["ke","lev"],"real":true},
+    {"show":"יֶלֶד","say":"ye-led","kind":"real","mean":"a boy","parts":["ye","led"],"real":true}
+  ],
+  wedo: [
+    {"show":"סֵפֶר","say":"say-fer","kind":"real","mean":"a book"},
+    {"show":"אֵין","say":"ayn","kind":"real","mean":"there is no"},
+    {"show":"עֵינַיִם","say":"ay-na-yim","kind":"real","mean":"eyes"}
+  ],
+  youdo: [
+    {"show":"דֶּלֶת","say":"de-les","kind":"real","mean":"a door"},
+    {"show":"רֶגֶל","say":"re-gel","kind":"real","mean":"a foot"},
+    {"show":"גֶּשֶׁם","say":"ge-shem","kind":"real","mean":"rain"},
+    {"show":"עֶרֶב","say":"e-rev","kind":"real","mean":"evening"},
+    {"show":"חֶסֶד","say":"che-sed","kind":"real","mean":"kindness"},
+    {"show":"בֵּיצָה","say":"bay-tzaw","kind":"real","mean":"an egg"},
+    {"show":"הֵיכָל","say":"hay-chawl","kind":"real","mean":"a palace"},
+    {"show":"זֵיתִים","say":"zay-seem","kind":"real","mean":"olives"}
+  ],
+  check: [
+    {"show":"לֶחֶם","say":"le-chem","kind":"real","mean":"bread"},
+    {"show":"שֶׁמֶשׁ","say":"she-mesh","kind":"real","mean":"the sun"},
+    {"show":"כֶּסֶף","say":"ke-sef","kind":"real","mean":"money"},
+    {"show":"תֵּבָה","say":"tay-vaw","kind":"real","mean":"an ark"},
+    {"show":"מֶלַח","say":"me-lach","kind":"real","mean":"salt"},
+    {"show":"אֶרֶץ","say":"e-retz","kind":"real","mean":"a land"}
+  ],
+  check2: [
+    {"show":"נֵר","say":"nayr","kind":"real","mean":"a candle"},
+    {"show":"עֵץ","say":"aytz","kind":"real","mean":"a tree"},
+    {"show":"שֵׁם","say":"shaym","kind":"real","mean":"a name"},
+    {"show":"לֵב","say":"layv","kind":"real","mean":"a heart"},
+    {"show":"יֵשׁ","say":"yaysh","kind":"real","mean":"there is"},
+    {"show":"זֶה","say":"zeh","kind":"real","mean":"this"}
+  ]
  },
  "check:tower2": {
   wedo: [
