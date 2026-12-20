@@ -8,7 +8,7 @@
 WSU({
 "id": "g2-ws29",
 "skill": "I can spell long words with a vowel team part.",
-"builds": "Unit 28: consonant + le; Unit 11: ai and ay",
+"builds": "Unit 28: words that end in le; Unit 11: ai and ay",
 "say": {
 "away": "a · way",
 "balloon": "bal · loon",

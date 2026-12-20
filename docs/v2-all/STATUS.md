@@ -102,10 +102,10 @@ ANSWERED (M2, HoS 2026-12-20): "Interest is perfectly acceptable to teach about,
 ## H. Word Study and Spelling seats (2026-12-20: the next subject after math; card `docs/v2-all/pieces/word-study.md`, prompt `docs/v2-all/WORD-STUDY-PROMPT.md`)
 | Seat | What | Who | State |
 |---|---|---|---|
-| WS1 | Maker upgrade (`ws-unit.js`: scene, acts, short try, reteach), then Levels K-1 | session_016N866vVn9ddNo1i3zy2wkE, lock `claude/claim-word-study-WS1`, 2026-12-20 | MOVING: plan written; maker upgrade next |
-| WS2 | Level 2 (30 units) to the bar | free | - |
-| WS3 | Level 3: write 28 rows, build them | session_01MRZDZMAPpXnwDoENcex7qi, lock `claude/claim-word-study-WS3`, 2026-12-20 | MOVING: reading; rows next |
-| WS4 | Level 4 (28) to the bar | free | - |
-| WS5 | Level 5 (28) to the bar | session_01T5wrcjgr9cy41TZCzVnzJU, lock `claude/claim-word-study-WS5`, 2026-12-20 | MOVING: scenes and picture orders while the maker upgrade lands |
-| WS6 | Levels 6-8 (30) to the bar, build Level 8 (12) | free | - |
+| WS1 | Maker upgrade (`ws-unit.js`: scene, acts, short try, reteach), then Levels K-1 | session_016N866vVn9ddNo1i3zy2wkE, lock `claude/claim-word-study-WS1`, 2026-12-20 | MOVING: maker upgrade LANDED (CHANGES.md 2026-12-20); picture order WS1-1 sent (22, Level 1 scenes); next: Level 1 maker (l1-unit.js) |
+| WS2 | Level 2 (30 units) to the bar | session_01MRZDZLtJgZ9PoWfU6i9Kno, lock `claude/claim-word-study-WS2`, 2026-12-20 | MOVING: scenes and acts per unit, picture orders; lessons wait on WS1 maker |
+| WS3 | Level 3: write 28 rows, build them | session_01MRZDZMAPpXnwDoENcex7qi, lock `claude/claim-word-study-WS3`, 2026-12-20 | MOVING: 28 rows written; picture orders WS3-1, WS3-2 sent; lessons wait on WS1 maker |
+| WS4 | Level 4 (28) to the bar | session_016N866ut7J4quBHRzngUeSC, lock `claude/claim-word-study-WS4`, 2026-12-20 | MOVING: design for all 28 units and orders WS4-1..3 (sent by 01T5wrck) adopted; W1 lines fixed; ws1 on the new maker with a stand-in picture (waiting for art); next ws2. HANDOFF `pieces/word-study-WS4-HANDOFF.md` |
+| WS5 | Level 5 (28) to the bar | session_01T5wrcjgr9cy41TZCzVnzJU, lock `claude/claim-word-study-WS5`, 2026-12-20 | MOVING: 28 scenes and acts designed, picture orders WS5-1 and WS5-2 sent (56); waiting on the maker upgrade (WS1) for ws1 |
+| WS6 | Levels 6-8 (30) to the bar, build Level 8 (12) | session_01T5wrckMiz7NRSEWdjMijBZ, lock `claude/claim-word-study-WS6`, 2026-12-20 | MOVING: reading Levels 6-8; scenes and orders while the maker upgrade lands |
 | WS7 | The Snowline as Word Study's game: GREAT-GAMES 4+, lesson-level pairs, send-back, comeback | free | - |

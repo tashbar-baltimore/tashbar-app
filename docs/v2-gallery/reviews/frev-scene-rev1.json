@@ -1,0 +1,21 @@
+{
+  "lesson": "g1-math/frev",
+  "reviewer": "fresh agent",
+  "scores": { "feel": 3, "words": 3, "teach": 3, "answers": 5, "pair": 4 },
+  "notes": {
+    "feel": "The sukkah scene and growing chain look good, but the chain is a reward bar, not the math: he works on red dots in two ten frames and a number strip beside the picture. Even the story ('Shmuli has 15 links. 6 rip.') is done with dots, and a take-away answer still adds a link to the chain. At 1366 the lower-left half of the card is empty; the Who's right screen runs to about 1380px tall.",
+    "words": "Most lines are plain ('9 + 6. Put 6 more.'). Lines a weak Grade 1 reader would not follow: 'Adding a little? Hop.', 'Taking away a lot? Count up.', 'Fill the ten first.' (before he has seen a ten frame in this lesson), 'He wrote the number he took away.' The 'Builds on: Level 1 adding and taking away' line is a side note the rules forbid. The teach2 header 'Hop' sits over '6 + 6. Same two numbers. 12.', which is not a hop.",
+    "teach": "The I do screens (teach1-3) are text steps beside a big number only: no ten frame filling, no number line hopping, nothing on the scene. The we do (ten frame with hint, Who's right, missing number, double) and the oops screen are good and do the teaching the I do should have done.",
+    "answers": "Checked every item maker: on, dbl (incl. near doubles), ten, back, think, miss, tenPut, dblPut, takeAway, story (+ and -), oops (both branches; h != g keeps Eli wrong), mixed (tens/ones, 10 more), Who's right 8 + 6 = 14 (Dovid). All keys and why lines are right; ranges stay within 20.",
+    "pair": "Sky Bridges C1 (count on/back), A2 doubles, A3 make 10, A5 add 8 and 9, A7 missing piece, S2 take away within 20 match the lesson's facts and range. Gaps: near doubles (A4) are in the lesson but not in the levels, and the story problems have no game level; A3 is only 'to 10'."
+  },
+  "fixes": [
+    "Make the scene the work: the counters he puts or takes are the chain links on the sukkah wall (or a strip of links right under it), so 9 + 5 fills a 10-link loop and then 4 more; a story where links rip takes links off the hanging chain instead of adding one.",
+    "Rebuild teach1-3 as shown actions: teach1 fills the ten frame / link loop for 9 + 4 step by step, teach2 hops on the number line for 7 + 2 and 12 - 2 (move 6 + 6 to its own double step), teach3 hops up from 8 to 13 on the line.",
+    "Rewrite the unclear lines: 'Adding a little? Hop.' -> '7 + 2. Start at 7. Hop 2.'; 'Taking away a lot? Count up.' -> '13 - 8. Start at 8. Count up to 13.'; 'He wrote the number he took away.' -> 'He wrote 6. 6 is what he took away.'; drop the 'Builds on' line on the hook.",
+    "Add A4 (near doubles) to the game levels, or drop near doubles from dblPut so the game covers every fact kind the lesson teaches.",
+    "Fill the empty lower-left of the 1366 layout (put the work area under the scene, or widen it) and keep the Who's right cards side by side so the screen fits 768 tall.",
+    "Done screen: 'Link 5: 2' cards are just answers with no fact; show the fact on each link (e.g. '11 - 9 = 2')."
+  ],
+  "verdict": "fail"
+}

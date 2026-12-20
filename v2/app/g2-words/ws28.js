@@ -7,7 +7,7 @@
    Engine: ws-unit.js. Code: WS.G2.U28. */
 WSU({
 "id": "g2-ws28",
-"skill": "I can spell words that end in consonant + le.",
+"skill": "I can spell words that end in le, like little.",
 "builds": "Unit 27: long words in parts",
 "say": {
 "little": "lit · tle",
