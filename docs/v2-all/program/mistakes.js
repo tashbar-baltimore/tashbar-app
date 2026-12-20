@@ -12,6 +12,8 @@
      M28  an answer the keypad cannot type (below 0 with no minus key, a point with no point key, more digits than the pad takes);
      M3f  the same question twice in a row (inside the mixed review, the mixed review's last into the check's first, or the
           ladder after its own guard; MISTAKES 3f).
+     W1   a grown-up name for a method or idea ("fast way", "strategy", "fact family") in a line he sees, unless the lesson
+          teaches that word (HoS 2026-12-20, plain words; LESSON-STAGE.md section 0).
    A word not yet taught (MISTAKES 0a) is the job of decodable.py (Word Study Level 1-2 and Reading), run beside this one by
    v2/tests/mistakes.js.
    Usage: node docs/v2-all/program/mistakes.js [pages ...] [-v] [--json] [--md docs/v2-all/MISTAKE-CHECKS.md] [N=120]
@@ -223,16 +225,28 @@ function analyse(L) {
   /* screens asked once (hook, teach, together, big moment): count toward the longest rule too */
   for (const [id, items] of Object.entries(got.screens)) items.forEach(it => { if (Array.isArray(it.opts) && it.opts.length >= 2 && it.kind !== 'who' && rightIndex(it) >= 0 && it.opts.every(o => !Array.isArray(o) && optText(o))) { choiceMakers++; const Ls = it.opts.map(o => optText(o).length), r = Ls[rightIndex(it)]; if (r === Math.max(...Ls) && Ls.filter(x => x === r).length === 1) { longestMakers++; longestList.push(id); } } });
   if (choiceMakers >= 3 && longestMakers > choiceMakers / 3) F.push({ code: 'M7c', where: 'lesson', msg: `the right choice is the longest in ${longestMakers} of ${choiceMakers} choice questions (at most a third): ${longestList.slice(0, 6).join(', ')}` });
+  /* W1 (HoS 2026-12-20, plain words): a grown-up name for a method or idea in a line he sees, unless the lesson teaches that word
+     (a comment "PLAIN-WORDS-TAUGHT: fact family, ..." in the lesson's own file names the words it teaches, with a picture). */
+  const id = L.page.split('/')[1], own = L.scripts.filter(x => path.basename(x) === id + '.js').map(x => resolve(L.dir, x)).filter(x => fs.existsSync(x));
+  for (const fp of own) {
+    const src = fs.readFileSync(fp, 'utf8'), tm = src.match(/PLAIN-WORDS-TAUGHT:([^*\n]*)/), taught = tm ? tm[1].split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : [];
+    const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/[^\n]*/g, '$1');
+    const strs = (code.match(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g) || []).join(' ').toLowerCase();
+    const hits = [...new Set((strs.match(GROWN) || []).map(x => x.replace(/\s+/g, ' ')))].filter(x => !taught.some(t => x.startsWith(t)));
+    if (hits.length) F.push({ code: 'W1', where: 'words', msg: `grown-up words he is asked to use or name: "${hits.join('", "')}" (say what to do instead: "Hop 2.", "Put 6 more.")` });
+  }
   (got.errors || []).forEach(e => F.push({ code: 'ERR', where: 'screen', msg: 'screen throws in the check: ' + e }));
   /* one line per kind of finding and place */
   const seen = new Set(), uniq = F.filter(f => { const k = f.code + f.where + f.msg.replace(/\d+/g, '#'); if (seen.has(k)) return false; seen.add(k); return true; });
   return { page: L.page, F: uniq };
 }
 
+/* W1: names for methods and ideas that tell a child nothing about what to do (HoS 2026-12-20) */
+const GROWN = /\b(fast(est)? ways?|best way|smart way|strateg(y|ies)|think (addition|subtraction)|fact famil(y|ies)|use a double|decompos(e|ing)|mental math|which method|which tool)\b/g;
 /* ---------- run ---------- */
 const all = lessonPages().filter(L => !want.length || want.some(w => L.page === w || L.page.startsWith(w.replace(/\/$/, '') + '/')));
 const rep = {}; let found = 0; const lines = [];
-const CODES = { M3: 'a wrong choice that is also right', M3c: 'the answer always in one place', M3e: 'the answer always the middle number', M7c: 'the answer too often the longest', M3d: 'the answer always the same', M7: "today's skill missing from the mixed review", M28: 'an answer the keypad cannot type', M3f: 'the same question twice in a row', ERR: 'the check could not read it' };
+const CODES = { M3: 'a wrong choice that is also right', M3c: 'the answer always in one place', M3e: 'the answer always the middle number', M7c: 'the answer too often the longest', M3d: 'the answer always the same', M7: "today's skill missing from the mixed review", M28: 'an answer the keypad cannot type', M3f: 'the same question twice in a row', W1: 'grown-up words for a method (plain words rule)', ERR: 'the check could not read it' };
 for (const L of all) {
   const r = analyse(L); const fails = r.F.filter(f => f.code !== 'ERR'), errs = r.F.filter(f => f.code === 'ERR').map(f => f.where + ': ' + f.msg).concat(r.error ? [r.error] : []);
   rep[L.page] = { fail: fails.map(f => `${f.code} ${f.where}: ${f.msg}`), codes: fails.reduce((o, f) => (o[f.code] = (o[f.code] || 0) + 1, o), {}), errors: errs };
