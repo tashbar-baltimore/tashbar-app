@@ -1,5 +1,5 @@
 Picture order KRIAH-ROOMS-2: Kriyah Kingdom, the room doors and the floating icons (45 pictures)
-Status: sent 2026-12-17 05:53 UTC (Gmail thread 1a282900c9732ed9, from the 14 account) to the HoS image account (same address as KRIAH-GATE-1, not written here), with kk-gate-open.jpg and kk-fortress-open.jpg attached. Fortress door and the icons asked first.
+Status: ARRIVED, 45 of 45 IN 2026-12-20 (12 doors, the door light, 8 icons; checked against each line and the picture rules by ROOMS-ART session 01RmCu9p; in art/pics/). Before: sent 2026-12-17 05:53 UTC (Gmail thread 1a282900c9732ed9, from the 14 account) to the HoS image account (same address as KRIAH-GATE-1, not written here), with kk-gate-open.jpg and kk-fortress-open.jpg attached. Fortress door and the icons asked first.
 Plan: docs/kriah/WORLD-PLAN.md sections 1.2, 3 and 5 (on branch claude/kriyah-board).
 
 Why: a boy walks up to today's door; its two leaves swing inward on their hinges, warm light spills out, and he goes into the reading room (order KRIAH-ROOMS-1). Places and actions are not buttons but objects floating in the scene (a scroll for the library, a lamp for the Warm-up Garden, and so on), with a small carved name plate under each; the app writes the names.

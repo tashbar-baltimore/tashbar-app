@@ -113,13 +113,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Done: wins, welcome back, calm, chest, shield, his shelf in My palace, land-won line.
 - Waits on: secret places (KRIAH-HEART-1, 3 of 10), his own room (a picture), the moon shield (HoS).
 
-### ROOMS-ART (kriah-site/orders/, art/, tools/room-intake.py, rooms.json) - session_011PPoh4 since 05:36 UTC 12-18 (from 01AAtYyp)
-- Done: all 11 land rooms + 9 secret places (ROOMS-1: 70 of 73; 7 rooms by 011PPoh4, looked at in the app at 1366/390, 0 errors). Lights fitted by
-  eye against art/pics webp (it holds the object at HALF its box; never size from originals); a phone without `phone` gets one spot per light in 2 columns above the card (room.js cols); a spot may carry its own size [x,y,size] (room.js); Tower Top has a phone row. Mine: stand, shield, jewel, trophy.
-- HOS QUESTION: his own room (kk-room-mine-wait/glory/spots): a tiny castle banner in the window has a gold emblem that may read as a cross (or a sword); left OUT of art/ until answered (rule g). Its stand box: [40.1,60.0,19.7,5.4].
-- Next: Art Inbox (Drive `parentId = '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W' and createdTime > '2026-12-18T03:37:00Z'`): door leaves (KRIAH-ROOMS-2).
-- Waits on: the image account; `orders/KRIAH-NEK-2.md` to be SENT by a session with the image-account address.
-- REVIEW 03:38 UTC (session_01RHWB4A): the Listening Garden room (4bca1dc) looked at: 12 bell lights, no people, writing or symbols, halves join: right.
+### ROOMS-ART (orders, art/, room-intake.py, rooms.json, teach.js) - session_01RmCu9pagcmCzW3DWYhsirY since 2026-12-20 (from 011PPoh4)
+- HoS RULE 2026-12-20 (PROMPT 6, WORLD-PLAN 3): every room, door, icon and landscape teaches its land (nekudah-shaped objects, letters by code on blank spots, things that start with its letters' sounds); magnificent first, 3-6 per room.
+- Done 12-20: the 48 Art Inbox pictures in (12 doors + door light, 8 icons, his own room wait/glory/spots); each looked at against its order; ROOMS-1 73/73, ROOMS-2 45/45, HEART-1 10/10 ARRIVED (nothing left to re-ask). His room's cross-like banner emblem painted out to plain blue (HOS QUESTION closed). rooms.json `mine`: stand + 13 spots (spot 0 = the plaque). Pictures now at most 150 KB. Catalog 0 problems.
+- Next: step 4, `teach.js`: per land, letters on carved plates + nekudah-shaped objects (code), tappable, never counting; then KRIAH-ROOMS-3.
+- Waits on: nothing for step 4. KRIAH-NEK-2 still unsent (needs the image-account address: send with ROOMS-3).
 ### ROOMS-STAGE (quest.js, room.js, site.css lesson parts)
 - Done: painted rooms in lessons (lights fitted, dim/glow, phone lists + `phoneSize`, the secret glide on a phone, fit(): picture then Hebrew with floors, re-fit after the word picture); Fortress, Bridge, Golden Gate looked at as a boy. Garden: nothing to set up (no listening lessons). Scheduled check-ins stopped 05:15 (session_01NmKrTkgs).
 - Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
