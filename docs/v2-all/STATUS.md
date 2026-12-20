@@ -102,7 +102,7 @@ ANSWERED (M2, HoS 2026-12-20): "Interest is perfectly acceptable to teach about,
 ## H. Word Study and Spelling seats (2026-12-20: the next subject after math; card `docs/v2-all/pieces/word-study.md`, prompt `docs/v2-all/WORD-STUDY-PROMPT.md`)
 | Seat | What | Who | State |
 |---|---|---|---|
-| WS1 | Maker upgrade (`ws-unit.js`: scene, acts, short try, reteach), then Levels K-1 | session_016N866vVn9ddNo1i3zy2wkE, lock `claude/claim-word-study-WS1`, 2026-12-20 | MOVING: plan written; maker upgrade next |
+| WS1 | Maker upgrade (`ws-unit.js`: scene, acts, short try, reteach), then Levels K-1 | session_016N866vVn9ddNo1i3zy2wkE, lock `claude/claim-word-study-WS1`, 2026-12-20 | MOVING: maker upgrade LANDED (CHANGES.md 2026-12-20); picture order WS1-1 sent (22, Level 1 scenes); next: Level 1 maker (l1-unit.js) |
 | WS2 | Level 2 (30 units) to the bar | session_01MRZDZLtJgZ9PoWfU6i9Kno, lock `claude/claim-word-study-WS2`, 2026-12-20 | MOVING: scenes and acts per unit, picture orders; lessons wait on WS1 maker |
 | WS3 | Level 3: write 28 rows, build them | session_01MRZDZMAPpXnwDoENcex7qi, lock `claude/claim-word-study-WS3`, 2026-12-20 | MOVING: 28 rows written; picture orders WS3-1, WS3-2 sent; lessons wait on WS1 maker |
 | WS4 | Level 4 (28) to the bar | session_016N866ut7J4quBHRzngUeSC, lock `claude/claim-word-study-WS4`, 2026-12-20 | MOVING: reading; scenes and picture orders while the maker upgrade lands. **Given to WS4 by session_01T5wrckMiz7NRSEWdjMijBZ (which claimed WS4 a minute later, then moved to WS6):** all 28 Level 4 scenes, acts and reteaches in `pieces/word-study-WS4-HANDOFF.md`, orders WS4-1..3 in `docs/art-orders/WS4.md` (sent, see its status lines); take them over as your own |
