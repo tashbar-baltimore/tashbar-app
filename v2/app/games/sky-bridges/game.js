@@ -457,9 +457,9 @@ function finish() {
   P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
   const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0), win = pass, chNow = !chWas && chDone(L.ch) && CHSTORY[L.ch] ? CHSTORY[L.ch][1] : '';   /* M4: the chapter's payoff line when its last road opens */
-  const html = '<h2>' + (pass ? 'The road is open!' : 'Good building!') + '</h2>' + S.finish(stars) +
-    '<p class="sk-res">' + ok + ' of ' + n + ' beams right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + ' · <img src="/pics/game-crystal-flat.webp" alt="crystals" class="sk-crysi"> ' + r.crystals + '</p>' +
-    '<p class="sk-res2">' + (pass ? 'The road is open.' : 'Get ' + PASS + ' of ' + n + ' to open the road. Try again!') + '</p>' +
+  const html = '<h2>' + (pass ? 'The road is open!' : 'Good building!') + '</h2>' + S.finish(stars).replace(' on the Right first time', ' of ' + n + ' beams right the first time') +   /* rev5: one plain count, said once */
+    '<p class="sk-res">' + (r.best >= 5 ? 'Best: ' + r.best + ' in a row · ' : '') + '<img src="/pics/game-crystal-flat.webp" alt="crystals" class="sk-crysi"> ' + r.crystals + '</p>' +
+    (pass ? '' : '<p class="sk-res2">' + 'Get ' + PASS + ' of ' + n + ' to open the road. Try again!' + '</p>') +
     got.map(g => '<div class="sk-newgear"><small>New gear</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
   const say = pass ? 'The road is open! ' + got.map(g => 'New gear: ' + g.name + '.').join(' ') : 'Good building! Get ' + PASS + ' right to open the road. Try again!';
   save(); W.upgrades(gear());
