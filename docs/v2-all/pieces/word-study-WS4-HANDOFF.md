@@ -1,0 +1,67 @@
+# Word Study seat WS4 HANDOFF: Level 4, 28 units to the bar (session_01T5wrckMiz7NRSEWdjMijBZ)
+
+Lock `claude/claim-word-study-WS4`, taken 2026-12-20. Card: `pieces/word-study.md`. Lessons: `v2/app/g4-words/ws1.js` ... `ws28.js` (maker `v2/app/g2-words/ws-unit.js`, owned by WS1).
+
+## Done
+- 2026-12-20: seat taken; read the rules; listed all 28 units (skill, sort bins, words); designed each unit's scene, act and reteach (below); wrote picture orders WS4-1, WS4-2, WS4-3 in `docs/art-orders/WS4.md` and emailed them (see the status lines there).
+
+## The exact next step
+1. Check whether WS1's maker upgrade has landed (`grep -n "scene\|reteach\|short try" v2/app/g2-words/ws-unit.js`). If not: fix wrong answers and plain-word (W1) lines in `g4-words/ws*.js` (list "Wrong answers and W1 lines found" below; run `node docs/v2-all/program/mistakes.js g4-words/wsN` per unit, W1 only, since S1 waits on the maker).
+2. When the maker lands: give `g4-words/ws1.js` its `scene`, its acts (table below) and its `reteach`; play it (`G2ONLY=g4-words/ws1 node v2/tests/g2-math-pv.js`), look at 1366x768 and 390x844, fresh review (feel 4+, pair 4+), take it off `mistakes-baseline.json`. Then units 2-28 in order, one commit each.
+3. When pictures arrive (Tashbar Art Inbox, issue #1489): check each against its line in `docs/art-orders/WS4.md`, bring it into `art/` with a catalog row (`node tools/art-catalog.js`).
+
+## The Level 4 world: Glen Avenue, one school year
+The Glen Avenue Crew (cast notes `docs/core-growth/C45-map.md` section 5: Yehuda, Avrumi, Dovid, Binyamin, Tzvi Hirsch; Rabbi Feldman their rebbe) through one year on their street in Baltimore, Elul to summer, in unit order. Every scene is a place on Glen Avenue with **clear empty places where his word tiles land** (shelves, cubbies, jars, signs, train cars); the code draws only the word tiles, gaps and highlights. **What grows:** the picture of each word he spells right the first time comes into the scene (the `ws-w-*` word pictures already in `art/`, from WS-WORDS-1), so the scene fills with the very words he learned; units with few word pictures use one ordered cut-out (WS4-3). "Who's right?" and the guide use the Glen Avenue Crew (cast cards `core-c45-cast-*`, poses in WS4-3), never the Level 2 cast.
+
+## Each unit: the scene, what he does to the word, and "teach it again, another way"
+The act is always on the word itself. Acts are not the same two units in a row.
+
+| Unit | Skill | Scene (picture) | The act (try and check) | Grows | Reteach, another way |
+|---|---|---|---|---|---|
+| 1 | short vowels, tricky y, ui, ea | The shul library, three empty shelves (Elul) | **Shelve it:** he hears the word, sorts its tile to the shelf of its vowel sound; then **fixes the wrong letter** on a spine label (bild → build) | word pictures (shelf, bell, mill, dock) | Sound boxes: he taps the box that holds the vowel sound; gym and jim side by side, same sound, different letters |
+| 2 | long a six ways | Yeshiva office, a wall of six mail cubbies (a_e, ai, ay, eigh, ey, a) | **Mail it:** drop the long-a team tile into the word's gap (tr_y, w__gh), then into its cubby | gate, tray, rail, clay | Where in the word: a word train; ay rides at the end, ai in the middle; he moves the team to the car it rides in |
+| 3 | long e many ways | Binyamin's Zeidy's fruit stand (Rosh Hashanah: honey, peaches) | **Label the jar:** fill the long-e team in the gap of each jar label, then spell the whole label | peach, honey, valley, key | Sort by the end: ey sits at the end (key, honey); e_e has a silent e; ee/ea in the middle |
+| 4 | long i many ways | The park on a windy Chol Hamoed day, kites with blank tails | **Build the kite word:** pick i_e, igh, y or i and build the word on the kite's tail; one kite has a wrong word to fix | kite (WS4-3) | Two rules with pictures: y at the end of a short word (shy, pry); i alone before ld, nd, mb (child, wild, climb) |
+| 5 | long o many ways | A moving truck on Glen Avenue, boxes on the curb | **Load it:** build the word on each box, then load it onto its shelf of the truck (o_e, oa/ow, o + two consonants) | mole, scroll, box | Old, bolt, most: o before ld, lt, st, ll says its name; he hears and taps the two consonants after it |
+| 6 | prefixes un, in, re, sub | Dovid's basement workshop, a gadget board | **Snap on the part:** he snaps the prefix onto the base word to make it mean what the gadget needs ("Make it mean not safe.") | submarine, gear | Cover it: he covers the prefix with his thumb; the base word left is a real word; then puts it back and says what it adds |
+| 7 | th, wh, ng, ch, tch | Tzvi Hirsch's bakery kitchen, recipe cards on a board | **Fill the recipe card:** drop th/wh/ng/ch/tch into the gap; tch only right after a short vowel | pitcher, chair, kitchen | Short vowel right before? tch (catch, kitchen). Long vowel or a letter between? ch (reach, chair). Two columns he sorts into |
+| 8 | three-letter blends | The park sprinkler on a hot day | **Build the blend:** three letter tiles snap in front of the vowel (s-p-l + ash) | screw, splash drops | Slide it: he taps each of the three sounds and slides them together; three boxes, three sounds |
+| 9 | ar and or | The backyard snow fort after a storm | **Brick the wall:** drop the ar or or brick into each word gap in the fort wall | fort, torch, horn, carpet | Mouth pictures: car (open) vs corn (round); he hears and taps which mouth |
+| 10 | suffixes ness, ful, ly | The yeshiva chesed board in the hall | **Make it fit:** snap the ending that makes the sentence work ("a ___ boy": help + ful) | star (ws-cut-star) | What each ending does, with a picture: ful = full of, ness = a thing, ly = how he did it |
+| 11 | er, ir, ur | Zeidy Benaim's garden, three flower pots | **Plant it:** the word in its pot (er, ir, ur); then spell it from memory | fern, shirt, bird, turkey | Same sound, three spellings: memory families with one picture each (bird, first, shirt, dirt = ir) |
+| 12 | silent letters | Avrumi's Abba's sofer desk, the quill and blank parchment | **Put back the quiet letter:** the word is missing the letter you do not hear (nife → knife); he puts it in its place | knot, knife, lamb | kn at the start says n, wr says r, mb at the end says m; he hears it, then sees the hidden letter light up |
+| 13 | soft c and soft g | The Purim play stage at school | **Tag the costume:** pick ge or dge for the word on each costume tag; tap the c that says s | wedge, bridge, badge | Short vowel right before? dge (badge). Long vowel or a letter between? ge (page, huge). c before e, i, y says s |
+| 14 | plurals s, es, ies | The bakery's delivery van, boxes for many families | **Make it many:** drag s, es or y→ies onto the word on each box, then stack it | box | Hear the extra beat: box-es (two beats) after s, x, ch, sh; consonant + y: the y flips to i, then es |
+| 15 | compound words | The Lag BaOmer campout | **Join two words:** two small word pieces snap into one (camp + fire) under its picture | campfire, railroad, snowstorm, fishbowl | Split it back: he finds the join; two small words he knows |
+| 16 | ed and ing | Tzvi Hirsch's bakery Friday morning, challah dough | **Add the ending the right way:** on the dough bowl he chooses double, drop the e, or just add, and the word changes | challah (library) | Three rule cards with pictures: short vowel + one consonant, double it; silent e, drop it; else just add |
+| 17 | y to i | The Purim seudah table, mishloach manos baskets | **Flip the y:** he taps the y, it turns to i, then adds er, est, ed or ly | basket | Look before the y: a consonant, flip it (cry → cried); a vowel, keep it (play → played) |
+| 18 | oo in moon and book | Campout in the woods, two pots over the fire | **Two pots:** sort by sound, moon pot or book pot; then build ew, u, ui words | tooth, wood | Mouth pictures again, new pair: moon (lips tight, long) vs book (short) |
+| 19 | oi, oy, ou, ow | The Lag BaOmer parade on Glen Avenue, a crowd | **Fill the banner:** the right team in the word on each blank banner; oy and ow at the end | coin, cloud, flag (WS4-3) | Where in the word: oi and ou inside, oy and ow at the end (or ow before n, l) |
+| 20 | aw, augh, ough, al | Mr. Halpern's classroom, a blank chalkboard | **Fix the board:** each word on the board has a wrong team; he fixes it (chawk → chalk) | straw, chalk (WS4-3) | Families with a picture each: aw at the end (draw); al before k or l (talk, small); augh/ough in caught, taught, fought |
+| 21 | closed syllables | Dovid's model railroad in the basement | **Cut the word into cars:** he taps between the two consonants (bas \| ket), each part rides its own car | train cars, fossil, basket | Find the two vowels, then the two letters between them; cut between those |
+| 22 | open syllables | The class zoo trip, animal signs blank | **Cut and decide:** split ti \| ger or cab \| in, then send it to the open gate (long) or closed gate (short) | tiger, bison, spider, robot | Read both ways: ti-ger and tig-er; which is a real word? |
+| 23 | vowel teams in two-part words | The lake trip, a frog on a log, a boat afloat | **Build the two parts:** drop the team part (croak, afloat) onto the right car | staircase, sleeve, frog (library) | Two vowels team up to make one sound; he taps the pair and hears one sound |
+| 24 | er, or, ar at the end | The Glen Avenue shops, signs blank | **Finish the sign:** the right ending on each shop's word (doct__ → doctor) | ladder, collar, coin | Same sound, three spellings: memory families with a picture (or = a person who does it: actor, doctor) |
+| 25 | -le endings | The park after rain, puddles | **Close the door:** before le he picks double letter, ck, or nothing (pud + dle, pick + le, ta + ble) | bubble, apple, pickle, marble, candle | Short vowel needs a door closed (double or ck); long vowel (ta-ble) stays open |
+| 26 | -en, -in, -on | The frozen pond in winter | **Freeze the ending:** the quiet ending into the gap; he hears the whole word first | robin, penguin, raisin, wagon, lemon | Memory groups with a picture each: -en (frozen, golden), -in (robin, cousin), -on (wagon, lemon) |
+| 27 | homophones | Tzvi Hirsch's bakery counter: a flour sack and a vase of flowers | **Pick by meaning:** the picture shows which one; he puts that spelling into the sentence on the scene | flour, flower (library) | Picture to spelling: each pair side by side with its picture (flour bag, flower; knight, night) |
+| 28 | prefix and suffix | The school science fair, a table of block towers | **Stack it:** prefix block + base word + suffix block (un + kind + ly), the tower stands only if it is a real word | ribbon (WS4-3) | Peel it: take off one part at a time; the base word is left |
+
+## Decided and why
+- **One world, Glen Avenue, through the school year:** the card asks for one world per level and the same cast; the Glen Avenue Crew is the Grades 4-5 cast every other Level 4-5 subject already uses, and their cast cards are in `art/`.
+- **The word pictures are what grows:** the scene fills with the words he learned (meaningful, and 70 of them are already in `art/`), instead of a coin or a star.
+- **Orders kept small (41 pictures):** 28 scenes, 7 cut-outs, 6 guide poses. Everything else reuses the library (LESSON-STAGE.md: "you can't order every single thing").
+
+## Wrong answers and W1 lines found (fix list)
+- ws27: "route" is sorted under "an idea, action or time"; a route is a way you go, a thing. Move it to the thing bin and rename that bin "a thing or a place".
+- (to be filled as each unit is read.)
+
+## Open problems
+- The maker upgrade (WS1) has not landed: every scene and act waits on it.
+- Pictures WS4-1 to WS4-3: sent, not arrived.
+
+## How to run the checks
+- `node docs/v2-all/program/mistakes.js g4-words/ws1`
+- `python3 docs/v2-all/program/audit.py`
+- `G2ONLY=g4-words/ws1 node v2/tests/g2-math-pv.js`
+- `node v2/tests/snowline.js`; `node v2/tests/half.js`
