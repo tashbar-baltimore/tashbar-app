@@ -58,8 +58,18 @@ Fixed after it (2026-12-20):
 - words: flood/keeper opening lines, level and payoff lines, plain trick names, "Pick the right number", map stop names.
 Still open: W4 finale scene and painted backdrop (art: GAME-RIVER-1); recorded voices; lesson picture on the same slip twice.
 
+## Review 4 (docs/v2-gallery/reviews/river-rev4.json): NOT DONE, scores 3,4,4,3,4,4,3,4,3,4,3; pairs 4,4,4,3
+Fixed after it (2026-12-20):
+- W4 take-away from a mixed number in afr5's words ("change it to a fraction first"), right lines whole;
+- W2 boards: each wrong board has its own line; "You need 3 tenths";
+- the question stays up during a miss;
+- each stretch its own place (W2 the old lock gates, W3 an eagle, W4 the town's houses: library models);
+- each level's payoff its own scene (focus on the harbour painting: the boat, the water steps, the shul, the whole harbour);
+- end card "12 ropes right"; plain first hint.
+Still open: recorded voices (9); painted scenery/finale/map (art order GAME-RIVER-1); the teacher's view of the look-alikes (F-LOOP F7).
+
 ## Next step (exact)
-1. Fresh review 4 (a NEW reviewer) -> `docs/v2-gallery/reviews/river-rev4.json`; fix every point under 4.
+1. Fresh review 5 (a NEW reviewer) -> `docs/v2-gallery/reviews/river-rev5.json`; fix every point under 4.
 2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9); painted river map/title/payoffs wait
    on order GAME-RIVER-1. DONE since: the Sefer Torah rides on the deck (library picture kkriyah-torah, a sprite at the stern);
    plain words on the map and end card ("pass", not "mark"; "Calm water (no speed-up, no crates)"); W4 gorge checked at 390 (9 right, 0 errors).
