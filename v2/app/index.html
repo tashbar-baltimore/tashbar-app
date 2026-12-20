@@ -202,6 +202,14 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
  box-shadow:0 30px 70px rgba(14,10,40,.55),0 0 0 2px #E9C66F,0 0 0 5px rgba(255,250,235,.9),0 0 0 6.5px rgba(176,128,40,.85),inset 0 0 0 1px rgba(255,255,255,.8)}
 @keyframes tcin{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 .tcard.wide{width:min(1080px,100%)}
+.suname{display:grid;grid-template-columns:2fr 1fr;gap:12px}.suname label,.sucode{display:block;font:700 14px/1.3 var(--sans);color:var(--soft,#5B6478)}
+.sucode .tin{max-width:180px;font-size:22px;letter-spacing:.3em}
+.sulv{margin:10px 0 14px;padding:12px 14px;border-radius:16px;background:rgba(255,252,243,.7);box-shadow:inset 0 0 0 1px rgba(201,160,74,.45)}.sulvn{display:block;font:700 18px/1.2 var(--serif);margin-bottom:8px}
+.sulv .sug button{padding:7px 12px;font-size:15px}.sulvw{margin:6px 0 0;font:700 15px/1.3 var(--sans);color:#14532D}
+.sulist{margin:2px 0 10px 54px;padding:0;font:600 14px/1.5 var(--sans)}.sudone h3{font-size:24px}.lvrow{width:100%;text-align:left;border:0;background:none;cursor:pointer}
+.lvcls{display:flex;gap:10px;align-items:center}.lvcls .tin{max-width:360px;margin:6px 0}.lvedit{margin:6px 0}
+@media (max-width:700px){.suname{grid-template-columns:1fr;gap:0}.sulist{margin-left:12px}}
+
 .thead{position:relative;padding:26px 28px 22px;background:var(--hpic,linear-gradient(135deg,#2B2160,#4B3A8A)) center 40%/cover;color:#FFF6DA;overflow:hidden}
 .thead::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,12,46,.9) 0%,rgba(28,18,60,.7) 50%,rgba(40,24,10,.3)),linear-gradient(0deg,rgba(18,12,46,.35),transparent 60%)}
 .thead::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.35),transparent);transform:skewX(-18deg);animation:tsweep 6s ease-in-out 1.2s infinite}
@@ -395,7 +403,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .fpaper table{width:100%;border-collapse:collapse;margin:6px 0 12px;font:14px/1.3 var(--sans)}.fpaper th,.fpaper td{padding:7px 6px;border-bottom:1px solid rgba(120,90,40,.2);text-align:left}.fpaper th{font-weight:800;color:#6A4A08}
 .fseal{position:absolute;top:14px;right:16px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:700 20px/1 var(--caps);color:#FFF3C8;background:radial-gradient(circle at 35% 30%,#D9443A,#8A1E16);box-shadow:0 3px 6px rgba(0,0,0,.3),inset 0 0 0 3px rgba(255,220,180,.3)}
 .fcard{margin-top:14px;max-width:760px}.fdate{width:auto;max-width:180px}.fmailto{display:inline-flex;align-items:center;text-decoration:none}
-@media (max-width:560px){ .fbody{padding:0 12px 14px} .cpos-body{grid-template-columns:1fr} .ccase{grid-template-columns:repeat(2,1fr)} .cfood{width:86px;height:86px} .csign-name{font-size:22px} .thead{padding:22px 18px 18px} .tbody{padding:4px 16px 0} .tcard h2{font-size:28px} .cmenu{grid-template-columns:repeat(2,1fr)} .cplate{width:80px;height:80px} }
+@media (max-width:560px){ .fbody{padding:0 12px 14px} .cpos-body{grid-template-columns:1fr} .ccase{grid-template-columns:repeat(2,1fr)} .cfood{width:86px;height:86px} .csign-name{font-size:22px} .thead{padding:22px 18px 18px} .tbody{padding:4px 16px 0} .tcard h2{font-size:28px;padding-right:84px} .cmenu{grid-template-columns:repeat(2,1fr)} .cplate{width:80px;height:80px} }
 @media (prefers-reduced-motion:reduce){ .thead::after,.tlive{animation:none} .tcard,.citem i{animation:none} }
 .locked #home .halls .tag:not([data-door="@today"]){display:none!important}
 </style>
@@ -477,9 +485,10 @@ function call(fn, ...args) {
 }
 async function signIn(c) {
  if (DEMO) return demoSignIn(c);
- const r = await call('msSignInCode', c);
+ const r = await call('msSignInCode', c, 'v2');   /* 'v2': the server also knows the boys signed up for 2.0 (src/V2Boys.js, role kid2) */
  if (!r || !r.ok) return null;
  if (r.role === 'staff' || r.role === 'parent') return {kind:r.role, name:r.name || '', token:r.token};
+ if (r.role === 'kid2') return {kind:'kid2', token:r.token, sid:r.sid, name:r.name, money:null, today:null, cls:null, grade:null};   /* a 2.0 boy: no money (HoS 2026-12-20); his grade and work come from v2bMyDay */
  if (r.role !== 'kid') return null;
  let money = null; try { const L = await call('msLoad', r.token); const st = L && L.states && L.states[r.sid]; if (st && typeof st.balance === 'number') money = st.balance; } catch (e) {}
  let cls = null; try { const m = await call('tmMine', r.token); if (m && m.until > Date.now() && (m.skills || m.skill)) cls = m; } catch (e) {}   /* his teacher's class locks him to its lessons */
@@ -488,8 +497,10 @@ async function signIn(c) {
 }
 
 /* ---------- staff and parent tools (HoS 2026-12-14 audit: one door per job; docs/world-home/STAFF-PARENT-AUDIT.md) ---------- */
-const {DEMO_API, DEMO_CN, DEMO_PAR, DEMO_KID, signIn: demoSignIn} = DEMO ? (await import('./demo.js')).makeDemo({get boy() { return boy; }, d$: c => d$(c)}) : {};   /* the preview's made-up school: demo.js, loaded only in a preview */
+const {DEMO_API, DEMO_CN, DEMO_PAR, DEMO_KID, signIn: demoSignIn} = DEMO ? (await import('./demo.js')).makeDemo({get boy() { return boy; }, get adult() { return adult; }, d$: c => d$(c)}) : {};   /* the preview's made-up school: demo.js, loaded only in a preview */
 function api(fn, ...args) { return DEMO ? Promise.resolve().then(() => DEMO_API[fn](null, ...args)) : call(fn, adult && adult.token, ...args); }
+/* a 2.0 boy's own calls (v2bMyDay, v2bFinished): his token; in the preview, the made-up school's boy */
+function kapi(fn, ...args) { return DEMO ? Promise.resolve().then(() => DEMO_API[fn](boy, ...args)) : call(fn, boy && boy.token, ...args); }
 const TOOLS = {};
 TOOLS.mlesson = r => { location.href = r[6]; };   /* a Math lesson (MATH_ROOMS) */
 TOOLS.quizshow = () => { location.href = '/games/quiz-show/'; };   /* Quiz Showdown: a teacher runs it for the class (HoS 2026-12-16) */
@@ -1173,12 +1184,101 @@ async function key(k) {
 document.querySelectorAll('.keys [data-k]').forEach(b => b.addEventListener('click', () => key(b.dataset.k)));
 document.addEventListener('keydown', e => { if ($('#signin-ui').hidden) return; if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('back'); });
 
+/* ---------- SIGN UP A NEW BOY FOR 2.0 (HoS 2026-12-20; server src/V2Boys.js; card docs/v2-all/pieces/signup.md) ----------
+   HoS: "It's one kid at a time ... there's no automatic sign up. As a boy signs up, that's when he's given everything he needs. There's no like default."
+   A door in Headquarters and in the Parent Clubhouse. One boy per sign-up; the person signing him up fills in every field; nothing is picked for him.
+   A parent's sign-up links the boy to that parent (the server does it). Teachers see and change his levels and add him to a class in "Boys' Levels". */
+let LADDERS = null;
+const ladders = async () => LADDERS || (LADDERS = await api('v2bLadders'));
+const GRADE_W = g => g === 0 ? 'K' : String(g);
+/* one subject's level picker: his grade on that ladder, then where he is in it (plain words), or "Not this subject yet" on purpose */
+function levelPick(S, v, attr) {
+ const gs = [...new Set(S.rungs.map(r => r.grade))], rs = v && v.g != null && v.g !== 'none' ? S.rungs.filter(r => r.grade === v.g) : [];
+ const pick = v && v.k ? (v.k === 'none' ? S.name + ': not this subject yet' : (S.rungs.find(r => r.k === v.k) || {}).label) : '';
+ return `<div class="sulv" data-subj="${esc(S.key)}"><b class="sulvn">${esc(S.name)}</b>
+  <div class="tchips sug">${gs.map(g => `<button type="button" ${attr}-g="${g}" aria-pressed="${v && v.g === g}" aria-label="${esc((g === 0 ? 'Kindergarten' : 'Grade ' + g) + ' ' + S.name)}">${g === 0 ? 'K' : 'Grade ' + g}</button>`).join('')}<button type="button" ${attr}-g="none" aria-pressed="${!!(v && v.g === 'none')}">Not this subject yet</button></div>
+  ${rs.length ? `<select class="tin" ${attr}-k aria-label="Where is he in ${esc(S.name)}?"><option value="">Where is he? Pick one</option>${rs.map(r => `<option value="${esc(r.k)}"${v.k === r.k ? ' selected' : ''}>${esc((r.unit && r.skill.toLowerCase().indexOf(r.unit.toLowerCase()) !== 0 ? r.unit + ' \u00b7 ' : '') + r.skill)}</option>`).join('')}</select>` : ''}
+  ${pick ? `<p class="sulvw">&#10003; ${esc(pick)}</p>` : ''}</div>`;
+}
+TOOLS.signup = async () => {
+ const t = toolCard('Sign up a new boy', 'One boy at a time. Fill in everything: nothing is picked for him.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
+ body.innerHTML = '<p class="tnone">Loading...</p>';
+ let L; try { L = await ladders(); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
+ const st = {f:{first:'', li:'', grade:null, code:''}, lv:{}, done:null, sons:null};
+ const loadSons = async () => { if (!adult || adult.kind !== 'parent') return; try { st.sons = (await api('v2bList')).boys; } catch (e) { st.sons = []; } render(); };
+ function render() {
+  const f = st.f;
+  if (st.done) { body.innerHTML = `<div class="sudone"><h3>${esc(st.done.name)} is signed up.</h3><p>He signs in on the Royal Road with the code you gave him. His Morning Door shows his own work.</p>
+   ${adult && adult.kind === 'staff' ? `<p class="tnone">Add him to a class: <button type="button" class="quiet" data-lvopen="${esc(st.done.id)}">Boys' Levels</button></p>` : ''}<div class="tgo"><button type="button" class="gold" data-again>Sign up another boy</button></div></div>${sonsHtml()}`; return; }
+  body.innerHTML = `<h3>1. His name</h3><div class="suname"><label>First name<input class="tin" id="suf" maxlength="24" autocomplete="off" value="${esc(f.first)}"></label>
+    <label>First letter of his last name<input class="tin" id="sul" maxlength="1" autocomplete="off" value="${esc(f.li)}"></label></div>
+   <h3>2. His grade</h3><div class="tchips">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g => `<button type="button" data-grade="${g}" aria-pressed="${f.grade === g}">${g === 0 ? 'Kindergarten' : 'Grade ' + g}</button>`).join('')}</div>
+   <h3>3. His sign-in code</h3><label class="sucode">4 digits he will remember (not one like 1234 or 1111)<input class="tin" id="suc" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(f.code)}"></label>
+   <h3>4. His level in each subject</h3><p class="tnone">Pick the grade of his work, then where he is in it.</p>${L.subjects.map(S => levelPick(S, st.lv[S.key], 'data-lv')).join('')}
+   <div class="tgo"><button type="button" class="gold" data-go-sign>Sign him up</button><span class="tmsg" aria-live="polite"></span></div>${sonsHtml()}`;
+ }
+ const sonsHtml = () => st.sons && st.sons.length ? `<h3>Your sons</h3>${st.sons.map(b => `<div class="trow"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${esc(b.gradeName)}</small></div>
+   <ul class="sulist">${b.levels.map(x => `<li>${esc(x.words)}</li>`).join('')}</ul>`).join('')}` : '';
+ body.addEventListener('input', e => { const id = e.target.id; if (id === 'suf') st.f.first = e.target.value; else if (id === 'sul') st.f.li = e.target.value; else if (id === 'suc') st.f.code = e.target.value.replace(/\D/g, '').slice(0, 4); });
+ body.addEventListener('keydown', e => e.stopPropagation());
+ body.addEventListener('change', e => { if (!e.target.matches('[data-lv-k]')) return; const key = e.target.closest('[data-subj]').dataset.subj; st.lv[key] = {...st.lv[key], k: e.target.value}; render(); });
+ body.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.grade != null) { st.f.grade = +d.grade; render(); return; }
+  if (d.lvG != null) { const key = b.closest('[data-subj]').dataset.subj; st.lv[key] = d.lvG === 'none' ? {g:'none', k:'none'} : {g:+d.lvG, k:''}; render(); return; }
+  if (d.lvopen) { TOOLS.levels(null, d.lvopen); return; }
+  if ('again' in d) { st.f = {first:'', li:'', grade:null, code:''}; st.lv = {}; st.done = null; render(); t.querySelector('#suf')?.focus(); return; }
+  if ('goSign' in d) { const msg = t.querySelector('.tmsg'); b.disabled = true; msg.textContent = 'Signing him up...';
+   const levels = {}; L.subjects.forEach(S => { if (st.lv[S.key] && st.lv[S.key].k) levels[S.key] = st.lv[S.key].k; });
+   try { st.done = await api('v2bSignUp', {first:st.f.first, lastInitial:st.f.li, grade: st.f.grade == null ? '' : st.f.grade, code:st.f.code, levels}); render(); loadSons(); }
+   catch (er) { b.disabled = false; msg.textContent = er.message || 'That did not work. Try again.'; } }
+ });
+ render(); loadSons(); t.querySelector('#suf')?.focus();
+};
+/* Boys' Levels (teachers): every boy signed up for 2.0, his level on each ladder; change a level (the server records who), add him to one of your classes */
+TOOLS.levels = async (r, open) => {
+ const t = toolCard("Boys' Levels", 'Every boy signed up here: his level in each subject, and his classes.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
+ body.innerHTML = '<p class="tnone">Loading...</p>';
+ let L, list, cls; try { [L, list, cls] = await Promise.all([ladders(), api('v2bList'), api('v2bClasses')]); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
+ const st = {boy:null, edit:null, pick:null, msg:''};
+ if (open) try { st.boy = await api('v2bBoy', open); } catch (e) {}
+ const when = ms => new Date(ms).toLocaleDateString([], {month:'short', day:'numeric'});
+ function render() {
+  if (!st.boy) { body.innerHTML = list.boys.length ? list.boys.map(b => `<button type="button" class="trow lvrow" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${esc(b.gradeName)}${b.classes.length ? ' \u00b7 ' + esc(b.classes.map(c => c.name).join(', ')) : ' \u00b7 no class yet'}</small></button>`).join('')
+   : '<p class="tnone">No boys are signed up yet. Sign one up with "Sign up a new boy".</p>'; return; }
+  const b = st.boy, S = k => L.subjects.find(x => x.key === k);
+  body.innerHTML = `<button type="button" class="quiet" data-list>&#8249; All boys</button><h3 style="margin-top:12px">${esc(b.name)} <small class="tnone">${esc(b.gradeName)}${b.by ? ' \u00b7 signed up by ' + esc(b.by) : ''}</small></h3>
+   <h3>Levels</h3>${b.levels.map(x => st.edit === x.key ? `<div class="lvedit">${levelPick(S(x.key), st.pick, 'data-lv')}<div class="tgo"><button type="button" class="gold" data-save ${st.pick && st.pick.k ? '' : 'disabled'}>Save his ${esc(x.subject)} level</button><button type="button" class="quiet" data-cancel>Cancel</button></div></div>`
+    : `<div class="trow"><b>${esc(x.words)}</b><button type="button" class="quiet" data-edit="${esc(x.key)}" style="margin-left:auto">Change</button></div>`).join('')}
+   <h3>Classes</h3><div class="tchips">${b.classes.map(c => `<span class="tpill">${esc(c.name)}</span>`).join('') || '<span class="tnone">Not in a class yet.</span>'}</div>
+   ${cls.classes.filter(c => !b.classes.some(x => x.id === c.id)).length ? `<div class="lvcls"><select class="tin" id="lvc" aria-label="Add him to a class"><option value="">Add him to one of your classes</option>${cls.classes.filter(c => !b.classes.some(x => x.id === c.id)).map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><button type="button" class="quiet" data-addcls>Add</button></div>` : ''}
+   <p class="tmsg" aria-live="polite">${esc(st.msg)}</p>
+   <h3>Changes</h3>${(b.log || []).map(x => `<div class="trow"><small>${when(x.at)}</small><b>${esc(x.to)}</b><small>${esc(x.why === 'sign-up' ? 'at sign-up' : x.why === 'teacher change' ? 'changed' : x.why)} \u00b7 ${esc(x.by)}</small></div>`).join('')}`;
+ }
+ body.addEventListener('keydown', e => e.stopPropagation());
+ body.addEventListener('change', e => { if (e.target.matches('[data-lv-k]')) { st.pick = {...st.pick, k:e.target.value}; render(); } });
+ body.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; st.msg = '';
+  try {
+   if (d.boy) { st.boy = await api('v2bBoy', d.boy); st.edit = null; }
+   else if ('list' in d) { st.boy = null; list = await api('v2bList'); }
+   else if (d.edit) { st.edit = d.edit; const k = st.boy.levels.find(x => x.key === d.edit).k, r = L.subjects.find(x => x.key === d.edit).rungs.find(x => x.k === k); st.pick = k === 'none' ? {g:'none', k:'none'} : r ? {g:r.grade, k:r.k} : {g:null, k:''}; }
+   else if (d.lvG != null) st.pick = d.lvG === 'none' ? {g:'none', k:'none'} : {g:+d.lvG, k:''};
+   else if ('cancel' in d) st.edit = null;
+   else if ('save' in d) { b.disabled = true; const r = await api('v2bSetLevel', st.boy.id, st.edit, st.pick.k); st.boy = r.boy; st.edit = null; st.msg = 'Saved. The change is recorded with your name.'; }
+   else if ('addcls' in d) { const c = t.querySelector('#lvc').value; if (!c) { st.msg = 'Pick a class first.'; } else { const r = await api('v2bAddToClass', st.boy.id, c); st.boy = r.boy; st.msg = 'Added.'; } }
+   else return;
+  } catch (er) { st.msg = er.message || 'That did not work. Try again.'; }
+  render();
+ });
+ render();
+};
 /* ---------- staff and parents: their own wing (HoS 2026-12-14: "headquarters to the right, and clubhouse to the left") ---------- */
 const WINGS = {
  staff: {id:'@hq', name:'Headquarters', head:'/pics/world-r-room-hq.webp',
-  rooms:[['Today','/pics/ycw-ic-week.webp',null,null,'today'],['My Classes','/pics/ycw-ic-profile.webp',null,null,'classes'],['Give Work','/pics/ycw-ic-lessons.webp',null,null,'give'],['Check Work','/pics/ycw-ic-work.webp',null,null,'check'],['Families','/pics/ycw-ic-talk.webp',null,null,'families'],['Office','/pics/ycw-ic-skills.webp',null,null,'office']]},
+  rooms:[['Today','/pics/ycw-ic-week.webp',null,null,'today'],['My Classes','/pics/ycw-ic-profile.webp',null,null,'classes'],['Give Work','/pics/ycw-ic-lessons.webp',null,null,'give'],['Check Work','/pics/ycw-ic-work.webp',null,null,'check'],['Sign up a new boy','/pics/ycw-ic-passport.webp',null,null,'signup'],['Boys\' Levels','/pics/ycw-ic-trail.webp',null,null,'levels'],['Families','/pics/ycw-ic-talk.webp',null,null,'families'],['Office','/pics/ycw-ic-skills.webp',null,null,'office']]},
  parent: {id:'@club', name:'Parent Clubhouse', head:'/pics/world-r-room-clubhouse.webp',
-  rooms:[['My Sons','/pics/ycw-ic-profile.webp',null,null,'sons'],['Messages','/pics/ycw-ic-talk.webp',null,null,'pmsgs'],['At Home','/pics/ycw-ic-lessons.webp',null,null,'athome']]}};
+  rooms:[['My Sons','/pics/ycw-ic-profile.webp',null,null,'sons'],['Sign up a new boy','/pics/ycw-ic-passport.webp',null,null,'signup'],['Messages','/pics/ycw-ic-talk.webp',null,null,'pmsgs'],['At Home','/pics/ycw-ic-lessons.webp',null,null,'athome']]}};
 let adult = null;
 function enterWing(a) {
  adult = a; boy = null; document.body.classList.add('adult'); $('#signin-ui').hidden = true; $('#home').hidden = false; $('#money').hidden = true;
@@ -1279,14 +1379,14 @@ let LESSONS = [];
 const doneToday = {};
 async function loadLessons() { try { const r = await fetch('lessons/LESSONS.json', {cache:'no-cache'}); const j = await r.json();
  LESSONS = (Array.isArray(j.lessons) ? j.lessons : []).filter(l => l && l.id && l.page && l.title && l.subject && l.approvedBy && !/^(\/|[a-z]+:)|\.\./i.test(l.page)); } catch (e) { LESSONS = []; } return LESSONS; }
-const myLessons = () => LESSONS.filter(l => boy && (boy.grade == null || Number(l.grade) === Number(boy.grade)));
+const myLessons = () => LESSONS.filter(l => boy && (boy.kind === 'kid2' ? (boy.mine || []).includes(l.id) : (boy.grade == null || Number(l.grade) === Number(boy.grade))));   /* a 2.0 boy: his own next lessons only */
 const lessonsFor = subj => myLessons().filter(l => String(l.subject).toLowerCase() === String(subj).toLowerCase());
 function withLessons(rooms) { return rooms.map(r => { const ls = r[2] ? [] : lessonsFor(r[0]); if (!ls.length) return r;
  return [r[0], r[1], ls.map(l => [l.title, r[1], null, null, 'lesson', doneToday[l.id] ? 'Done today ✓' : (l.skill || 'Tap to open'), l]), null, null, ls.length === 1 ? '1 lesson' : ls.length + ' lessons']; }); }
 function setToday() { if (!boy || boy.cls || boy.kind === 'staff') return;
  /* his assigned 2.0 work first (core, then add-ons; Give Work sends V2.<id>), then the first approved lesson for his grade */
  const d = boy.day, given = d ? [...d.core, ...d.addons].find(p => !p.done && p.L && !doneToday[p.L.id] && LESSONS.some(l => l.id === p.L.id)) : null;
- const L = given ? LESSONS.find(l => l.id === given.L.id) : myLessons().find(l => !doneToday[l.id]);
+ const L = given ? LESSONS.find(l => l.id === given.L.id) : boy.kind === 'kid2' ? null : myLessons().find(l => !doneToday[l.id]);   /* a 2.0 boy: only his own next lessons, never a fallback */
  boy.today = L ? {name: L.title, sub: L.subject + ' · ' + (L.skill || ''), L} : null;
  $('#t-name').textContent = boy.today ? boy.today.name : 'Coming to 2.0'; $('#t-sub').textContent = boy.today ? boy.today.sub : 'Your lessons move in as they are approved.'; }
 TOOLS.lesson = r => playLesson(r[6]);
@@ -1294,14 +1394,15 @@ function playLesson(L) {
  if (!L) return; document.querySelector('.lplay')?.remove();
  const p = document.createElement('div'); p.className = 'lplay'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', L.title);
  p.innerHTML = `<div class="lbar"><button type="button" class="quiet lclose">Close</button><div class="ltitle"><small>${esc(L.subject)}${L.skill ? ' · ' + esc(L.skill) : ''}</small><b>${esc(L.title)}</b></div></div>
-  <iframe class="lframe" title="${esc(L.title)}" allow="autoplay; fullscreen" src="${esc(L.page + (L.page.includes('?') ? '&' : '?') + 'in=2')}"></iframe><div class="ldone" hidden></div>`;
+  <iframe class="lframe" title="${esc(L.title)}" allow="autoplay; fullscreen" src="${esc(L.page + (L.page.includes('?') ? '&' : '?') + 'in=2' + (boy && boy.kind === 'kid2' ? '&nomoney=1' : ''))}"></iframe><div class="ldone" hidden></div>`;
  const f = p.querySelector('iframe'), to = location.origin === 'null' ? '*' : location.origin;
  const close = () => { window.removeEventListener('message', onMsg); document.removeEventListener('keydown', onKey, true); p.remove(); const rp = document.querySelector('.room3d'); if (rp) rp.querySelector('.home')?.focus({preventScroll:true}); };
  const onKey = e => { if (e.key === 'Escape' && p.isConnected) { e.stopPropagation(); close(); } };
  const onMsg = e => { if (e.source !== f.contentWindow || (to !== '*' && e.origin !== location.origin)) return; const d = e.data || {};
   if (d.tl2 === 'ready') f.contentWindow.postMessage({tl2:'hello', token: DEMO ? null : (boy && boy.token) || null, sid: (boy && boy.sid) || null, name: (boy && boy.name) || '', grade: boy ? boy.grade : null}, to);
   else if (d.tl2 === 'close') close();
-  else if (d.tl2 === 'done') { doneToday[L.id] = 1; setToday(); const n = Number(d.of) || 0, k = Math.min(n, Number(d.right) || 0), dn = p.querySelector('.ldone');
+  else if (d.tl2 === 'done') { doneToday[L.id] = 1; setToday();
+   if (boy && boy.kind === 'kid2' && d.passed !== false && !L.game2) { const b = boy; kapi('v2bFinished', L.id).then(() => boy === b && loadToday(b)).catch(() => {}); }   /* he finished: the server moves him up his ladder */ const n = Number(d.of) || 0, k = Math.min(n, Number(d.right) || 0), dn = p.querySelector('.ldone');
    dn.innerHTML = `<div class="ldcard"><small>${esc(L.subject)}</small><h2>${d.passed === false ? 'Good work. Try it again soon.' : 'You did it!'}</h2>${n ? `<p class="ldscore"><b>${k}</b> of ${n} right</p>` : ''}<p>${esc(L.title)}</p><button type="button" class="gold">Back to ${esc(L.subject)}</button></div>`;
    dn.hidden = false; dn.querySelector('button').addEventListener('click', close); dn.querySelector('button').focus(); } };
  window.addEventListener('message', onMsg); document.addEventListener('keydown', onKey, true); p.querySelector('.lclose').addEventListener('click', close);
@@ -1339,7 +1440,7 @@ function enter(b) {
  $('#t-name').textContent = b.today ? b.today.name : 'Coming to 2.0';
  $('#t-sub').textContent = b.today ? b.today.sub : 'Your lessons move in as they are approved.';
  loadLessons().then(() => { if (boy === b) setToday(); });
- $('#mstep').hidden = true; if (b.kind === 'kid' && !b.cls) loadToday(b);   /* Lane 3: his work for today (royal/today.js) */
+ $('#mstep').hidden = true; if ((b.kind === 'kid' || b.kind === 'kid2') && !b.cls) loadToday(b);   /* Lane 3: his work for today (royal/today.js) */
  $('.halls').innerHTML = HALLS.map(h => `<div class="tag" data-door="${h.id}"><button type="button" class="hall" style="--c:${h.css}" data-go="${h.id}"><img src="${h.ic}" alt=""><b>${esc(h.name)}</b><small>${esc(h.rooms.map(r => r[0]).join(' · '))}</small></button></div>`).join('');
  if (road) { road.layout(HALLS); road.plate('@today', b.cls ? 'My Class' : 'My Learning', b.cls ? 'My Class' : 'My Learning');   /* the middle door is all his learning (HoS 2026-12-14), not one lesson */ if (road.mode === 'gate') road.enter(); else road.arrive(); }
 }
@@ -1348,13 +1449,27 @@ $('#out').addEventListener('click', () => { $('#mstep').hidden = true; document.
 /* ---------- Lane 3: my work for today (HoS 2026-12-18, docs/world-home/PROMPT-ROYAL-ROAD-NEXT.md, lane 3; code: royal/today.js) ----------
    Only the server says what is assigned; this shows it. The Morning Door glows and its step holds the one gold Start while core work waits;
    My Learning opens on a garden: core with a golden halo (any order), add-ons lit, every room of My Learning in a quiet row. */
-let TODAY = null;
+let TODAY = null, GARDEN = null;
 async function loadToday(b) {
  try { TODAY = TODAY || await import('./royal/today.js');
-  if (!DEMO) TODAY.setLessons(await loadLessons());   /* 2.0 lessons given as work arrive as V2.<id>: only approved ones show */
-  const day = DEMO ? TODAY.normalizeDay(demoDay(b)) : await TODAY.loadDay(call, b.token);
-  if (boy !== b) return; b.day = day; showDoor(); setToday();
+  if (!DEMO || b.kind === 'kid2') TODAY.setLessons(await loadLessons());   /* 2.0 lessons given as work arrive as V2.<id>: only approved ones show */
+  const day = b.kind === 'kid2' ? await kid2Day(b) : DEMO ? TODAY.normalizeDay(demoDay(b)) : await TODAY.loadDay(call, b.token);
+  if (boy !== b || !day) return; b.day = day; showDoor(); setToday(); if (GARDEN && GARDEN.el.isConnected) GARDEN.update(day);
  } catch (e) { console.error('today', e); }
+}
+/* A BOY SIGNED UP FOR 2.0 (HoS 2026-12-20: "his own personal work that he's doing every day ... this level math, this level English"). The server
+   (v2bMyDay, src/V2Boys.js) gives, on each subject, the next approved lesson at his level and then its game; a subject with nothing approved at his
+   level says so plainly and never falls back to something else. The lesson is core (the Morning Door glows for it); its game is lit beside it. */
+const GAME_PIECES = {};
+async function kid2Day(b) {
+ const d = await kapi('v2bMyDay'); if (boy !== b) return null;
+ b.grade = d.grade; b.mine = []; const core = [], addons = [], lines = [];
+ (d.subjects || []).forEach(x => {
+  if (x.lesson && LESSONS.some(l => l.id === x.lesson.id)) { b.mine.push(x.lesson.id); core.push({id:'V2.' + x.lesson.id, name:x.lesson.title});
+   if (x.game) { const id = 'G2.' + x.lesson.id; GAME_PIECES[id] = {title:x.game.name, subject:x.subject, page:'games/' + x.game.id + '/index.html?skill=' + encodeURIComponent(x.game.rung || '') + '&from=lesson'};
+    addons.push({id, name:'Then: ' + x.game.name, subj:'GAME', kind:'game'}); } }
+  else if (!x.off) lines.push({subject:x.subject, note: x.lesson ? 'Your lesson is on its way.' : x.note || 'No lesson is ready at your level yet.'}); });
+ return TODAY.normalizeDay({day:'mine', core, addons, lines});
 }
 function showDoor() { const d = boy && boy.day, st = TODAY && d ? TODAY.doorState(d) : {start: false, glow: false};
 $('#mstep').hidden = !st.start; if (st.glow && !document.body.classList.contains('haswork')) self.RoyalSound?.play('royal-morning-light'); document.body.classList.toggle('haswork', !!st.start); if (road && road.morning && TODAY) road.morning(TODAY.morningDoor, st.glow); }
@@ -1365,11 +1480,13 @@ function openToday(p, rooms) {
  const g = TODAY.openGarden(p, {day: boy.day, rooms,
   room: i => { g.el.hidden = true; back.hidden = false; if (ring3) ring3.goTo(i); },
   open: piece => {
+   const G = GAME_PIECES[piece.id]; if (G) { playLesson({id:piece.id, title:G.title, subject:G.subject, page:G.page, game2:true}); done(piece.id); return; }   /* its game */
    const L = LESSONS.find(l => l.id === piece.id || 'V2.' + l.id === piece.id);
    if (L) { const onDone = e => { const d = e.data || {}; if (d.tl2 === 'done') { window.removeEventListener('message', onDone); done(piece.id); } }; window.addEventListener('message', onDone); playLesson(L); return; }
    if (DEMO) { g.note('Preview: ' + piece.name + ' opens here.'); setTimeout(() => done(piece.id), 1400); return; }   /* the preview has no real lessons: it shows the gold mark */
    g.note(piece.name + ' is coming to 2.0');
   }});
+ GARDEN = g;
  const done = id => { if (!boy || !boy.day) return; boy.day = TODAY.markDone(boy.day, id); self.RoyalSound?.play(boy.day.complete ? 'royal-garden-glow' : 'royal-done-mark'); g.update(boy.day); showDoor(); setToday(); };
  back.addEventListener('click', () => { g.el.hidden = false; back.hidden = true; g.focusFirst(); });
  g.focusFirst();

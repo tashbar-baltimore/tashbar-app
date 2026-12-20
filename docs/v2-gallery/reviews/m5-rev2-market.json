@@ -1,0 +1,51 @@
+{
+ "batch": "M5-REV2",
+ "game": "Market Street",
+ "reviewer": "fresh agent, built none of it",
+ "date": "2026-12-20",
+ "kind": "GDIR re-score, all 10",
+ "how": "Read GREAT-GAMES.md, m5-rev1-market.json, bank.js (all) and game.js (HOW, howKey, usesPad, run, right/miss, trick, end). Worked every errand kind by hand, including the new Level 2 kinds (tread5, qcount, qpay, change, rread, rcut, rdiff, sides2, sname2, bar, barset, smake) and the two final streets. Ran node docs/v2-all/program/game-mistakes.js: market 16 levels, 960 items clean. Did not rerun the browser tests; looked at 34 screens from the existing play-through (scratchpad m5/s7): 1366x768 k1-final len, tset, miss, rush (put between); m2-change pay, how; m2-clock tread (pad), tset 9:10; m2-coins count (pad), pay how; m2-shapes sides, how; m2-inch rread, rcut; m2-graph barset; m2-final opening, rush (rcut), payoff, end; ring map; 390x844 k1-final tread, m2-final sname, m2-final miss, m2-coins how, m2-graph barset, ring map.",
+ "wrong_answers": [
+  "WORDS (bank.js bar('set')): when the count is 1 the ask reads '1 bananas were sold. Make that bar.' (seen at 1366, m2-graph). Fix: n === 1 ? '1 ' + ['apple','pear','banana'][i] + ' was sold. Make that bar.' : n + ' ' + FR[i] + ' were sold. Make that bar.'",
+  "HOW TO DO IT (game.js howKey): Level 2 quarters errands (m2-coins qcount and qpay, and m2-final) use HOW.count / HOW.pay, which say 'Start with the dimes: 10, 20, 30' and 'Biggest first: dimes, then nickels, then pennies'; quarters are never mentioned (seen at 1366 and 390, m2-coins how). Fix: a qcount/qpay How when the errand has quarters (e.coinset or e.coins has 'q'): 'Start with the quarters: 25, 50, 75.', 'Then dimes: 10 more each.', 'Then nickels, then pennies.', 'Stop at the price.'",
+  "HOW TO DO IT (game.js howKey): Level 2 'What shape is this sign?' (sname2) uses HOW.sname ('4 the same is a square', '2 long and 2 short is a rectangle'), but its choices and answer are 'quadrilateral' and square/rectangle are never offered. Fix: a sname2 How: 'Count the sides.', '3 sides: triangle. 4 sides: quadrilateral.', '5 sides: pentagon. 6 sides: hexagon.'",
+  "WORDS (bank.js judge, pay with change): the why says 'Count up from 37¢ to 100¢:' and then gives the fewest coins for 63¢ (25¢ + 25¢ + 10¢ + 1¢ + 1¢ + 1¢), not a count-up from the price. The sum is right, the strategy words are not. Fix: build the count-up stops: pennies to the next 5, a nickel to the next 10, dimes to the next 25 or 50, quarters to 100 ('37, 38, 39, 40, 50, 75, 100: 63¢').",
+  "HOW TO DO IT (minor): c-graph errand 'How many were sold in all?' gets HOW.graph, which has no step for 'in all'. Fix: add 'In all: add the three columns.'"
+ ],
+ "great_scores": {
+  "1 story": 4,
+  "2 suspense": 3,
+  "3 movement": 3,
+  "4 graphics": 4,
+  "5 feel": 3,
+  "6 mistakes": 4,
+  "7 new": 4,
+  "8 progress": 4,
+  "9 sound": 4,
+  "10 skill": 4
+ },
+ "score_notes": {
+  "1 story": "Shown, voiced opening (Friday, Zeidy's errands, home before the clock strikes Shabbos); each right errand rolls the wagon and lights a lamp; payoff is the lit evening street with the full wagon and Zeidy at his door.",
+  "2 suspense": "New: two boss streets (k1-final, m2-final) mixing every shop of the level, with boss music and a 'Before the clock strikes!' banner; the rush errand no longer covers the ask. But the boss looks and plays like any shop: the same opening line ('It is Friday on Market Street'), the same 8-errand card, the tower in bright daylight at 5 of 8 (the dusk layer is too faint to see), the tower's own clock face blank, and a miss costs the same one shop.",
+  "3 movement": "New: Shmuli walks down the street pulling the wagon on each right errand, a small background roll, lamps flare, parcels drop. Still mostly still paintings behind a card; the painted wagon that rolls and does the tricks is the small one on the HUD road; nobody in the street reacts.",
+  "4 graphics": "Painted library streets, cast cut-outs (Shmuli poses, Eli in the wagon, Zeidy at the door), real coins, fruit and evening street; the clock, ruler, ribbons, signs and bars are math models drawn in code, which is fair. Minuses: the HUD clock is a code SVG and the painted tower's own face is blank on the boss street.",
+  "5 feel": "Zoom (4 s), 5 tricks never twice in a row, a super every 4th, climbing combo sounds and streak banners, rush banner removed. But the trick still plays on the small HUD wagon (about 40 px at 1366, hard to see), so the big moment is easy to miss.",
+  "6 mistakes": "A miss jolts the wagon back one shop, its lamp goes out, streak lost, one quiet line, the right place glows, the errand comes again; stars count misses. 10 wrong is slower and further from home than 10 right.",
+  "7 new": "Now 16 levels: 7 Level K-1 shops, 7 Grade 2 shops (5-minute clock, quarters, change from $1, inch and cm rulers, quadrilaterals, bar graphs), each a new action, plus 2 boss streets; a rush errand each street.",
+  "8 progress": "Ring map with each shop's stars, parcels brought to Zeidy, lamps on the road, saved stars, server money jar. Small bug: at 2 misses the payoff shows one gold and one grey star and the end card a single grey star, though 2 stars were earned (S.finish).",
+  "9 sound": "City music, boss music for the last 3 and the boss streets, shop sounds (bell, coins, crystal), climbing combo, spoken asks, mute in the HUD.",
+  "10 skill": "Most errands are now hand work: set the clock, pay and give change with coins, lay cubes, cut a ribbon on the ruler, make the bar, build the sign; the old pick-of-three reads (time, coin totals, cube and ruler differences, graph numbers) are now typed on a number pad. Levels follow the ladder K, 1, 2 with mixed boss review. Left: sname is still one of three names, and errands get harder by their place in the run, not by his answers."
+ },
+ "to_reach_4": {
+  "2 suspense": "Make the boss street look and play different: its own opening line ('The sun is going down! Every shop, one last run.'), start the dusk layer at 0.3 and darken it to night by errand 8, draw the hands on the tower's own painted face and move them each errand, and on a boss miss roll the wagon back 2 shops instead of 1.",
+  "3 movement": "Make the big painted wagon with Shmuli in the street (mkt-shmuli-pull, mkt-eli-wagon) the thing that rolls shop to shop, with the background panning one shop along on every right errand; give the left Shmuli a cheer pose on right and a slump on a miss.",
+  "5 feel": "Play the trick on the big wagon in the street (hop, wheelie, spin with a landing kick and dust), not on the small HUD wagon, keeping it clear of the errand card."
+ },
+ "notes": [
+  "All errand kinds checked by hand (len, tset, tread, tread5, count, qcount, pay, qpay, change, put, units, diff, sides, sides2, sname, sname2, smake, graph, rread, rcut, rdiff, bar, barset): every pick has 3 different choices, every pad answer has one value, and the judge accepts exactly the right one (beside accepts both side cells; a pay accepts any coins making the amount).",
+  "REV1 fixes seen: rush banner gone (Shmuli says it, card goes gold); boss streets added; Shmuli walks the street; tread, count, diff, graph numbers moved to a pad; smake added.",
+  "Clock judge (tset at 5-minute times) wants the short hand on the hour it has passed (e.g. on 9 for 9:50); that matches the How ('the hour it has passed').",
+  "End card / payoff star count disagree at 2 misses (still open from REV1)."
+ ],
+ "verdict": "NEEDS WORK"
+}

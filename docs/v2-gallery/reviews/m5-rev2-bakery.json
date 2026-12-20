@@ -1,0 +1,50 @@
+{
+ "batch": "M5-REV2",
+ "game": "The Bakery",
+ "reviewer": "fresh agent, built none of it",
+ "date": "2026-12-20",
+ "kind": "GDIR re-score, all 10",
+ "how": "Read GREAT-GAMES.md, m5-rev1-bakery.json, bank.js (all) and game.js (order(), next(), kiddush, right/miss, trick, end) and bakery.css (tricks, walk). Worked all 86 orders in the 7 levels by hand and the HOW steps per kind. Ran node docs/v2-all/program/game-mistakes.js: bakery 7 levels, 86 items clean. Did not rerun the browser tests; looked at 32 screens from the existing play-through (scratchpad m5/b3): 1366x768 B1 cut, miss (cut off the middle), right (Flip trick), kiddush part 1 (cut); B3 jumps (Shabbos orders), kiddush part 2 (line 4/4); B3E kiddush part 2 (name); B3B kiddush part 1 (same); B3C wholes; B3D review order (wholes); B3D payoff and end; 390x844 B1 right (Spin), B2 share miss and how, B3C wholes, B3D cmp, B3E tray.",
+ "wrong_answers": [
+  "WORDS (game.js kiddush): the kiddush ticket says 'The shul's kiddush! Two parts, both right!' but the order under it is any order of the level with its own customer ('The Kahn twins want fair pieces...', 'Zeidy took the dark pieces. Write his label.'). Fix: for kid 1 and 2 pick orders whose words name the shul, or replace the customer with 'The shul' in those two tickets.",
+  "WORDS (game.js tag and grower): the ticket counts 'Order 1 of 8' and the bar has 8 slots, while a morning is 9 orders and the end card says '7 of 9 orders right the first time'. Fix: count to 9 (RUN + 1) on the tag and the grower, or call the kiddush 'Order 8, part 1 and 2' everywhere."
+ ],
+ "great_scores": {
+  "1 story": 4,
+  "2 suspense": 3,
+  "3 movement": 3,
+  "4 graphics": 2,
+  "5 feel": 4,
+  "6 mistakes": 4,
+  "7 new": 3,
+  "8 progress": 4,
+  "9 sound": 4,
+  "10 skill": 4
+ },
+ "score_notes": {
+  "1 story": "Shown, voiced opening (Friday morning on Glen Avenue, Abba bakes, you run the counter); named families, Shabbos orders, the shul's kiddush, challah on the Shabbos table as the payoff.",
+  "2 suspense": "New: the morning ends with a two-part kiddush order (bell, gold ticket, 'part 1 of 2'), after 3 Shabbos orders with boss music and the painted clock moving to candle lighting. But the two kiddush parts are two ordinary orders of the level with other customers' names, the same size and screen as the rest, and no level of the game is a big final level.",
+  "3 movement": "New: Tzvi Hirsch hops on a right order and droops on a miss, a customer walks in and waits on a miss, steam, a slow background pan, tricks on the order. But Tzvi is a small round picture on the ticket, the bakery painting is washed out and its people never move, and the walking customer stands over the gold 'Send the order' button at 1366 (B3C, B3D).",
+  "4 graphics": "Score as it is now: the things he works on are drawn in code (pie as a gradient circle, plates as white circles, babka, honey cake, kugel pans and trays as CSS bars). By the scorecard a code-drawn prop caps this at 2. The painted bakery behind is busy and under a white veil; the payoff is a photo of a challah, not the bakery world. Painted pies, babka, honey cake and kugel are on order (docs/art-orders/GAME7-BAKERY.md).",
+  "5 feel": "Instant response, zoom (6 s), 5 tricks plus a Big toss every 4th, streak names and climbing combo sounds, Tzvi hops. REV1 fixes are in: Flip is now a squash and hop (no mirrored words) and the toss is small at 390. To fix (not a score cap): the walking customer covers the gold button text at 1366.",
+  "6 mistakes": "Shake, soft sound, one line ('That cut missed the middle. Not fair!'), the pie to the crumbs tray (counted), streak lost, Tzvi droops, the customer waits, a new pie and the same order again; stars count first tries; never shows the answer.",
+  "7 new": "New: 2 review orders from the level before in each morning ('An order from yesterday!') and the kiddush at the end. Still the same bakery screen in all 7 levels, B3C is 7 'whole trays' orders plus 2 review, and there is no surprise (no guest, no secret, no new place).",
+  "8 progress": "Level list with stars, the shelf of sent orders, crumbs count, saved total sent, server money jar; the map is a plain list. Small bug: at 7 of 9 the payoff shows one gold and one grey star and the end card a single star (S.finish).",
+  "9 sound": "City and boss music, carve, box, bell (kiddush and Shabbos orders), soft miss, drop, crystal, combo and streak sounds, end jingle, spoken orders, mute.",
+  "10 skill": "He cuts, lifts, deals, makes the jumps, slides the knife to a/d, sets the parts and writes the label: the skill is the action, in ladder order, now with review mixed in. Weaker: B3D two labelled shaded pans can be answered by looks, and orders are fixed lists, not climbing with his answers."
+ },
+ "to_reach_4": {
+  "2 suspense": "Make the kiddush one big order of its own: the gabbai at the counter, one big sheet cake carried from part 1 to part 2 (part 1: cut it into d equal pieces; part 2: box k of them for the shul), words that name the shul, the clock at candle lighting and the bell ringing; on a miss the cake goes back to part 1.",
+  "3 movement": "Put a full-size Tzvi Hirsch cut-out (core-c45-cast-tzvi) at the counter beside the work, cheering and drooping, and walk the customer up to the counter at the side (never over the buttons), taking the box and leaving happy on a right order.",
+  "4 graphics": "Bring in the painted top-down pie, babka, honey cake, challah tray and kugel pan from docs/art-orders/GAME7-BAKERY.md and draw only the cuts, shading and labels over them; drop the white veil to a plain painted counter behind the work, and make the payoff the bakery and the Shabbos table in the same painted style.",
+  "7 new": "Add one surprise each morning (a guest at the counter with a rush delivery-bike order, or a golden challah for 5 first-try orders in a row) and move B3C and B3D to a second place (the shop front or the shul's kiddush room), so the screen changes after B3B."
+ },
+ "notes": [
+  "All 86 orders checked by hand: every judge accepts only the right answer; equal and wholes always come out whole; cmp never equal and always same top or same bottom; same is right only for Same! when equal (1/2=2/4, 2/3=4/6, 3/4=6/8, 4/8=1/2) and the bigger pan otherwise (2/4 > 3/8, 3/6 > 1/3).",
+  "REV1 wrong answer fixed: B1 order 8 now reads 'Four cousins want fair pieces. Cut it in quarters.'",
+  "HOW steps match each kind (cut, cut3, box, big, line, jumps, tray, equal, wholes, cmp, name, same, share).",
+  "Review orders from B1 keep B1's word 'quarters' inside B2 (which says 'fourths'); correct but mixed words.",
+  "Code-drawn in play: the pie, plates, babka, honey cake, challah trays, kugel pans, number line, knife and label wheel. Painted: the bakery, shop front, Tzvi Hirsch (small on the ticket), the walking family, rolls; the payoff is a challah photo."
+ ],
+ "verdict": "NEEDS WORK"
+}

@@ -44,7 +44,7 @@
       ['big', [2, 4], 'Reuven is very hungry. Give him the bigger piece.', 'A half is bigger than a quarter. <b>Fewer parts</b> means bigger parts.'],
       ['cut', 2, 'The Kahn twins want fair pieces. Cut it in halves.', 'Halves are <b>2 parts, the same size</b>. Cut through the middle.'],
       ['box', 4, 3, 'The Levin family wants 3 quarters. Box them.', '3 quarters is <b>3 of the 4</b> equal parts.'],
-      ['cut', 4, 'Eight cousins share it. Cut it in quarters, 2 each.', 'Quarters are <b>4 parts, the same size</b>. Two cuts through the middle.'],
+      ['cut', 4, 'Four cousins want fair pieces. Cut it in quarters.', 'Quarters are <b>4 parts, the same size</b>. Two cuts through the middle.'],
       ['box', 2, 2, 'The shul wants the whole pie. Box it.', 'The whole pie is <b>2 halves</b>. Box them both.'],
       ['big', [4, 2], 'Avi wants the bigger piece. Give it to him.', 'A half is bigger than a quarter: the pie in <b>2 parts</b> has the big pieces.']
     ] },
@@ -160,6 +160,24 @@
     name: ['Count all the pieces: that is the bottom number.', 'Count the dark pieces in the box: that is the top number.', 'Set the top and the bottom, then label the box.'],
     same: ['Look how much of each pan is dark.', 'Cut the big pieces in your head: 1/2 is 2/4.', 'The same amount? Ring Same! If not, give the bigger.'],
     share: ['Give one roll to each plate.', 'Go around again and again.', 'Stop when the tray is empty. Every plate has the same.'] };
+  /* M5-REV2: the kiddush, the last order of every morning, is ONE order for the shul in two parts (never another customer's name).
+     Its two items sit at the end of items (l.kid holds their places); they are never used as an ordinary or review order. */
+  var KD = {
+    B1: [['cut', 4, "The shul's kiddush cake! Cut it in quarters for the tables.", 'Quarters are <b>4 equal parts</b>: one cut down the middle, one across.'],
+      ['box', 4, 1, "Now box 1 quarter of the kiddush cake for the Rav's table.", 'The cake is in 4 equal parts. <b>One part</b> is one quarter.']],
+    B2: [['cut', 3, "The shul's kiddush pie! Cut it in thirds.", 'Thirds are <b>3 equal parts</b>. Cut from the middle out, 3 times, evenly.'],
+      ['share', 12, 4, 'Now 12 rolls for the 4 kiddush tables. Share them fairly.', 'Fair shares are <b>the same</b>: 3 rolls on each plate.']],
+    B3E: [['tray', 6, 5, "The shul's kiddush honey cake: box 5/6 of it.", 'The bottom, <b>6</b>: cut 6 equal pieces. The top, <b>5</b>: box 5 of them.'],
+      ['name', 6, 1, "The Rav's piece of the kiddush cake is in the box. Write its label.", '6 equal pieces, 1 in the box: <b>1/6</b>. Top: in the box. Bottom: all the pieces.']],
+    B3: [['line', 8, 5, "The shul's kiddush babka. Cut it at 5/8.", 'The line has 8 equal jumps. Count <b>5 jumps</b> from 0.'],
+      ['jumps', 8, 3, 'A second kiddush babka, with no marks. Cut it at 3/8.', 'Make <b>8 equal jumps</b>. Then count 3 jumps from 0.']],
+    B3B: [['equal', 3, 2, 6, 'The shul ordered 2/3 of a tray for the kiddush. Box the same amount.', '2/3 = 4/6: <b>4 of the 6</b> pieces cover the same.'],
+      ['same', [4, 6], [2, 3], 'The gabbai checks two kiddush pans. Give the bigger share, or ring Same!', '4/6 = 2/3: <b>the same</b> amount of kugel.']],
+    B3C: [['wholes', 6, 18, "The shul's kiddush wants 18/6 of a tray. Send whole trays.", '18/6: 18 sixths, 6 in each tray. <b>3 whole trays</b>.'],
+      ['wholes', 3, 3, "And 3/3 of a tray for the Rav's table. Send whole trays.", '3/3: all 3 thirds of one tray. <b>1 whole tray</b>.']],
+    B3D: [['cmp', [5, 8], [7, 8], 'Kiddush table 1 needs the bigger share. Give it.', '7/8 is more than 5/8. Same bottom: <b>7 pieces beat 5</b>.'],
+      ['cmp', [1, 4], [1, 6], 'Kiddush table 2 needs the bigger share too. Give it.', '1/4 is more than 1/6. Same top: <b>fourths are bigger than sixths</b>.']] };
+  L.forEach(function (l) { var k = KD[l.id]; if (k) { l.kid = [l.items.length, l.items.length + 1]; l.items = l.items.concat(k); } });
   var by = {}; L.forEach(function (l, n) { l.n = n; by[l.id] = l; });
   window.BAKEBANK = {
     levels: L, by: by, NM: NM,

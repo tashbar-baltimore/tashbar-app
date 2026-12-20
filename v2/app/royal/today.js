@@ -20,7 +20,7 @@ export const GARDEN_PIC = '/pics/kk-garden-open.webp', STOP_PIC = '/pics/ycw-k-s
 
 /* 2.0 lessons given as work (1.0 Give Work, #1519): a pick's id is V2.<its id on lessons/LESSONS.json>. Only ids on that approved list are
    shown (index.html hands the list in with setLessons); its subject and title come from the list. A V2 id not on it is left out. */
-const V2SUBJ = {math:'MATH', reading:'READ', english:'READ', 'word study':'READ', spelling:'READ', writing:'LANG', grammar:'LANG',
+const V2SUBJ = {math:'MATH', 'word study and spelling':'READ', 'reading comprehension':'READ', reading:'READ', english:'READ', 'word study':'READ', spelling:'READ', writing:'LANG', grammar:'LANG',
  science:'SCI', 'social studies':'SOC', kodesh:'KODESH', kriyah:'KODESH'};
 let V2L = [];
 export function setLessons(list) { V2L = Array.isArray(list) ? list : []; }
@@ -40,7 +40,9 @@ export function normalizeDay(raw) {
  (raw && raw.core || []).forEach(p => { const x = clean(p, 'core'); if (x && !seen[x.id]) { seen[x.id] = x; core.push(x); } });
  (raw && raw.addons || []).forEach(p => { const x = clean(p, 'addon'); if (x && !seen[x.id]) { seen[x.id] = x; addons.push(x); } });
  const done = core.filter(x => x.done).length;
- return {day: raw && raw.day || '', core, addons, done, total: core.length, complete: core.length > 0 && done >= core.length, has: core.length + addons.length > 0};
+ /* lines: a 2.0 boy's subjects with nothing to do now, said plainly ({subject, note}; sign-up, HoS 2026-12-20). They never become a piece. */
+ const lines = (raw && Array.isArray(raw.lines) ? raw.lines : []).filter(l => l && l.subject && l.note).map(l => ({subject: String(l.subject), note: String(l.note)}));
+ return {day: raw && raw.day || '', core, addons, done, total: core.length, complete: core.length > 0 && done >= core.length, has: core.length + addons.length + lines.length > 0, lines};
 }
 
 /* until 1.0 sends ycMyDay: the same shape from what a boy can read today (sgMyDesk picks: Reading, Writing, Math are core, the rest add-ons;
@@ -120,6 +122,11 @@ function style() { if (css) return; css = true; const s = document.createElement
 .tgdn .tgnote{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:6;padding:12px 20px;border-radius:16px;font:700 20px/1.2 var(--serif);color:#2A1C06;
  background:rgba(255,252,243,.96);box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 0 0 1.5px #C9A04A;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;max-width:80vw}
 .tgdn .tgnote.on{opacity:1}
+.tgdn .tglines{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 12px 0;max-width:min(1000px,96vw)}
+.tgdn .tgline{margin:0;display:flex;flex-direction:column;gap:2px;padding:7px 14px 8px;border-radius:14px;background:rgba(255,252,243,.9);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.7);text-align:center}
+.tgdn .tgline b{font:700 12px/1.1 var(--caps);letter-spacing:.1em;text-transform:uppercase;color:#9A6B12}
+.tgdn .tgline span{font:700 16px/1.2 var(--sans);color:#2A1C06}
+@media (max-width:700px){.tgdn .tgline span{font-size:14px}.tgdn .tglines{gap:6px}}
 .tgin{animation:tgin .6s ease-out both}
 @keyframes tghalo{0%,100%{opacity:.86;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
 @keyframes tgarrow{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
@@ -146,6 +153,7 @@ export function openGarden(host, o) {
   g.classList.toggle('complete', day.complete);
   g.innerHTML = `<div class="tgbg" style="background-image:url(${GARDEN_PIC})"></div><div class="tgglow" style="background-image:url(${GLOW_PIC})"></div>
   <div class="tghead"><h1>My Learning</h1>${day.total ? `<div class="tgdots" role="img" aria-label="${day.done} of ${day.total} done">${day.core.map(p => `<i class="${p.done ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>
+  ${(day.lines || []).length ? `<div class="tglines">${day.lines.map(l => `<p class="tgline"><b>${e(l.subject)}</b><span>${e(l.note)}</span></p>`).join('')}</div>` : ''}
   <div class="tgadd">${day.addons.map((p, i) => piece(p, i, 'add')).join('')}</div>
   <div class="tgcore">${day.core.map((p, i) => piece(p, i, 'core')).join('')}</div>
   <nav class="tgrest" aria-label="More to learn">${(o.rooms || []).map((r, i) => `<button type="button" data-tgr="${i}"><img src="${e(r[1])}" alt="">${e(r[0])}</button>`).join('')}</nav>
@@ -168,7 +176,7 @@ export function openGarden(host, o) {
 /* a piece he finished: the same day with that piece done (the server's next answer replaces it) */
 export function markDone(day, id) {
  const f = p => p.id === id ? {...p, done: true} : p;
- return normalizeDay({day: day.day, core: day.core.map(f), addons: day.addons.map(f)});
+ return normalizeDay({day: day.day, core: day.core.map(f), addons: day.addons.map(f), lines: day.lines});
 }
 
 /* THE MORNING DOOR (the middle door outside, when core work is waiting): it glows warm, light spills from under it onto the step, and the gold

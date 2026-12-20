@@ -41,7 +41,7 @@ module.exports = async function (browser) {
       return r.abort(); });
     const tag = w + 'x' + h + ' ' + lv;
     try {
-      await pg.goto('http://v2.test/games/yard/index.html?lv=' + lv); await pg.waitForFunction(() => window.__yard, null, { timeout: 60000 });
+      await pg.goto('http://v2.test/games/yard/index.html?lv=' + lv); await pg.waitForFunction(() => window.__yard && window.__yard.state().R, null, { timeout: 90000 });   /* past a yard's story opening (M3) */
       let missed = 0, sent = 0, sawWhy = false, seenMiss = false, keyOnPage = false; const seen = {}; let twice = false;
       for (let k = 0; k < orders; k++) {
         await pg.waitForFunction(() => { const s = window.__yard.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
@@ -104,8 +104,28 @@ module.exports = async function (browser) {
           for (let j = 0; j < g; j++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="1"]'); }
         else if (it.op === 'join' || it.op === 'place' || it.op === 'build') { const g = it.op === 'build' ? String(it.d[0]).padStart(3, '0').split('').map(Number) : it.d.slice(0, 3), ks = g.length === 4 ? ['m', 'h', 't', 'o'] : ['h', 't', 'o'];   /* he loads the tens and ones (The Quarry: the cubes first) */
           for (let j = 0; j < g.length; j++) for (let c = 0; c < g[j]; c++) await pg.click('.yd-pm[data-k="' + ks[j] + '"][data-d="1"]'); }
+        else if (it.op === 'div' && /^V[356]$/.test(it.lv)) {   /* M3: the long-division board: he writes each answer digit over its place; the left over comes from his work */
+          const r = String(B.judge(it.lv, it.i, '').right).split(' R '), A = String(it.d[0]), b = Number(it.d[1]); let s0 = 0, part = +A[0]; while (s0 < A.length - 1 && part < b) { s0++; part = part * 10 + +A[s0]; }
+          if (!await pg.$('.yd-ld')) out.fails.push('Yard taps ' + lv + ': no long-division board');
+          for (const c of r[0].padStart(A.length - s0, '0')) await pg.click('.yd-key[data-k="' + c + '"]');
+          const left = await pg.evaluate(() => ((document.querySelector('.yd-ldr b') || {}).textContent || '').trim()); if (left !== r[1]) out.fails.push('Yard taps ' + lv + ': the board left ' + left + ', the answer is R ' + r[1]); }
         else if (it.op === 'div') { const r = String(B.judge(it.lv, it.i, '').right).split(' R ');   /* he writes how many each, then what is left */
           for (let j = 0; j < 2; j++) { await pg.click('.yd-pile[data-i="' + j + '"]'); for (const c of r[j]) await pg.click('.yd-key[data-k="' + c + '"]'); } }
+        else if (it.lv === 'G1') {   /* M3: tap the number both rows share */
+          const r = String(B.judge(it.lv, it.i, '').right); if (!await pg.$('.yd-g1 .yd-gn[data-v="' + r + '"]')) out.fails.push('Yard taps G1: ' + r + ' is not in the rows'); else await pg.click('.yd-g1 .yd-gn[data-v="' + r + '"]'); }
+        else if (it.lv === 'N1') {   /* M3: two rows and the sum, each typed from the right (Row 2's 0 is already there) */
+          if (!await pg.$('.yd-n1')) out.fails.push('Yard taps N1: no two-row board');
+          const a = Number(it.d[0]), b = Number(it.d[1]), rows = [[a * (b % 10), 0], [a * (b - b % 10), 1], [a * b, 0]];
+          for (let k = 0; k < 3; k++) { for (const c of String(rows[k][0]).split('').reverse().slice(rows[k][1])) await pg.click('.yd-key[data-k="' + c + '"]'); if (k < 2) await pg.click('#send'); } }
+        else if (it.lv === 'X3') {   /* M3: the step board: tap the sign that comes first, write what it makes, until one number is left */
+          if (!await pg.$('.yd-xs')) out.fails.push('Yard taps X3: no step board');
+          for (let g = 0; g < 8 && await pg.$('.yd-xop'); g++) {
+            const t = await pg.evaluate(() => [...document.querySelectorAll('#xse > *')].filter(e => !e.classList.contains('yd-xv')).map(e => e.textContent)), P = { '×': 2, '÷': 2, '+': 1, '−': 1 };
+            let lo = 0, hi = t.length; for (let i = 0; i < t.length; i++) { if (t[i] === '(' || t[i] === '[') lo = i + 1; if (t[i] === ')' || t[i] === ']') { hi = i; break; } }
+            let b = -1; for (let i = lo; i < hi; i++) if (P[t[i]] && (b < 0 || P[t[i]] > P[t[b]])) b = i;
+            const x = +t[b - 1], y = +t[b + 1], v = t[b] === '×' ? x * y : t[b] === '÷' ? x / y : t[b] === '+' ? x + y : x - y;
+            await pg.click('.yd-xop[data-i="' + b + '"]'); for (const c of String(v)) await pg.click('.yd-key[data-k="' + c + '"]'); await pg.click('#send'); }
+          if (await pg.evaluate(() => document.querySelector('#xse').textContent.trim()) !== String(B.judge(it.lv, it.i, '').right)) out.fails.push('Yard taps X3: the steps did not end at the answer'); }
         else if (it.op === 'big') { const cols = await pg.$('.yd-cols'), r = String(B.judge(it.lv, it.i, '').right).replace(/\D/g, '');   /* M5/M6 (seat M3): a column board, filled from the ones column left */
           if ((it.lv === 'M5' || it.lv === 'M6') && !cols) out.fails.push('Yard taps ' + lv + ': no column board');
           for (const c of (cols ? r.split('').reverse() : r.split(''))) await pg.click('.yd-key[data-k="' + c + '"]');

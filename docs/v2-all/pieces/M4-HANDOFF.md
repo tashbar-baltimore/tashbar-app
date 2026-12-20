@@ -25,5 +25,12 @@ Seat M4, session_01Ub8m74rdbD4AdrvAk2kRrp, lock `claude/claim-math-M4`, taken 20
 - Checks: sky test FAILS 0 OKS 14; game-mistakes sky clean; half.js run.
 - Self-score (GREAT-GAMES): story 4, suspense 4, movement 4, graphics 4, feel 4, mistakes 4, new 4, progress 4, sound 4, skill 4. Weakest three: story (lines, not scenes, for chapters 7-11), something new inside a long chapter, sound (no new sound per chapter).
 
+## 2026-12-20 04:30 UTC: review SKY-M4 (fresh agent) came back NEEDS WORK; every point fixed
+- File: `docs/v2-gallery/reviews/sky-m4-rev.json`. Scores: story 3, suspense 4, movement 4, graphics 4, feel 4, mistakes 4, new 3, progress 4, sound 4, skill 4. 0 wrong answers (50 cards by hand; 4,130 choice sets one right each); wrong-on-purpose test passes (10 wrong 69.5 s, 0 crystals; 10 right 19.9 s); storm and fuse rule holds; 0 page errors.
+- It also caught a bug in my uncommitted M6 levels: `var X, D, M, SQ, RT` overwrote X7/V7's names (NaN cards). Fixed before any commit: the M6 block has its own scope; game-mistakes clean.
+- Story 3 -> fixed: the chapter payoff shows its own people (`CHPIC`: bakery c2, siyum c6, esrog c9, new moon twilight c10, the title painting as the finale c11); order GAMES-SKY-7 (`docs/art-orders/GAMES-SKY-7.md`, 11 painted payoff scenes, NEW lines in QUEUE.md) for all 11 in the game's own style.
+- New 3 -> fixed: a twist every 3 roads of a chapter (`TWIST`, `TURNS`): the usual road, a road of rock spires (a spire every third gap), a crystal road (a crystal over every gap); each deals who / pick / check turns at its own bridges. Chapter light much clearer (`MOOD` c7 gold 0.5, c8 0.3, c9 dusk 0.9, c10 0.7, c11 0.6). Looked: spire road A2 at 1366, crystal road FX at 390, the c2 bakery payoff at 390.
+- Small notes fixed: the half-way gate says "of this road"; the Storm Gate darkens the islands too (sun and sky light lower at night); the c10 starry night starts at bridge 8; a right "It fits" never repeats a streak banner.
+
 ## Next step
-- A fresh GREAT-GAMES review (an agent that built none of the Sky Bridges) of the whole game, every chapter, both sizes, every score 4+: `docs/v2-gallery/reviews/sky-m4-*.json`. Fix what comes back.
+- Sky test (`node docs/v2-all/program/run-test.js $PWD/v2/tests/sky-bridges.js`) on the final code, push, then a fresh RE-SCORE (story and new, and a look over the rest) by an agent that built none of it.
