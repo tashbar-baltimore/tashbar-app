@@ -168,3 +168,7 @@ button{font-family:inherit}
 .bk-same { display: block; margin: 8px auto 0; }
 
 @media (max-width:760px){@keyframes bk-ttoss{40%{transform:translateY(-22px) rotate(-8deg)}to{transform:none}}@keyframes bk-tbig{35%{transform:translateY(-28px) rotate(360deg) scale(1.05)}to{transform:none}}}   /* M5-REV1: on a phone the toss stays below the order */
+/* M5-REV1: the kiddush ticket; Tzvi Hirsch droops on a miss */
+.bk-ticket.kid { border-color: #c9302c; box-shadow: 0 0 0 4px #ffd54a, 0 0 24px 8px rgba(255,190,60,.75); animation: bk-kid 1.4s ease-in-out infinite; }
+@keyframes bk-kid { 50% { box-shadow: 0 0 0 4px #ffd54a, 0 0 34px 14px rgba(255,150,40,.85); } }
+.bk-tsag { animation: bk-tsag .7s ease; } @keyframes bk-tsag { 30% { transform: translateY(6px) rotate(-8deg); } 70% { transform: translateY(3px) rotate(4deg); } }
