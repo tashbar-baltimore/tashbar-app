@@ -43,6 +43,13 @@ const LINE = {   /* Reb Shimon at the start of each level: what this stretch of 
   W3: 'These ropes show tenths, hundredths and thousandths.',
   W4: 'Last stretch! Add the parts, then find the place.'
 };
+/* review 4 (ingredient 1): each level's payoff its own scene: far up the river, the bend, the keeper's rope, then the whole harbour (finale) */
+const PAY = {
+  W1: { focus: { x: 22, y: 70, zoom: 1.8 }, alt: 'The river boat on its way', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W2: { focus: { x: 62, y: 48, zoom: 1.5 }, alt: 'The water steps up to the town', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W3: { focus: { x: 70, y: 22, zoom: 1.5 }, alt: 'The shul in sight across the water', who: [{ pic: PIC.boy, alt: 'A student pulling the rope', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W4: { focus: null, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul dancing', side: 'right' }, { pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] }
+};
 const STORY = {   /* the payoff line when a level is marked (12 words at most) */
   W1: 'You passed the first ropes! The boat is on its way.',
   W2: 'Past the wide bend! The harbour is closer now.',
@@ -271,7 +278,7 @@ function finish() {
     (dayDone && !FROM ? '<p class="rv-chal done">That is today’s river. Well done! Come back tomorrow.</p>' : '') +
     (gear ? '<div class="rv-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass, dayDone);
-  if (pass) { ui.innerHTML = ''; K.payoff({ bg: PIC.title, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }],
+  if (pass) { ui.innerHTML = ''; const pay = PAY[r.lv] || PAY.W4; K.payoff({ bg: PIC.title, focus: pay.focus, alt: pay.alt, who: pay.who,
     line: STORY[r.lv] || 'You passed!', stars: st, go: 'Next', onDone: end }); }
   else { K.sound(SOUND.miss, 0.5); end(); SP('Good run! Get ' + need + ' right to pass. Ride it again!'); }
 }
