@@ -5,7 +5,7 @@
 /* the opening: three painted scenes, each slowly panning, its people stepping in */
 .gk-scene{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s}
 .gk-scene.on{opacity:1}
-.gk-bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transform-origin:var(--gk-ox,50%) var(--gk-oy,50%);transform:scale(var(--gk-z,1))}
+.gk-bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:var(--gk-px,50%) 50%;transform-origin:var(--gk-ox,50%) var(--gk-oy,50%);transform:scale(var(--gk-z,1))}
 .gk-scene.on .gk-bg{animation:gk-pan 9s ease-out both}
 .gk-scene[data-i="1"].on .gk-bg{animation-name:gk-pan2}
 @keyframes gk-pan{from{transform:scale(calc(var(--gk-z,1) * 1.12)) translate(-2%,1%)}to{transform:scale(var(--gk-z,1)) translate(1%,-1%)}}

@@ -43,12 +43,29 @@ const CHSTORY = {
   c10: ['The stars are out. The villages meet for Kiddush Levanah.', 'The villages bless the new moon together!'],
   c11: ['The orchard island is the last one cut off.', 'Every island is joined. The sky is one again!']
 };
+/* rev3 (story): a road that opens but does not end its chapter says how its own chapter's people are closer */
+const CHMID = { c1: 'One road closer to the cheder!', c2: 'The flour cart is one road closer!', c3: 'The woodcutters are one road closer to home!',
+  c4: 'The water is one road closer to the village!', c5: 'The chasan\u2019s family is one road closer!', c6: 'More people can reach the siyum!',
+  c7: 'The sheep are one road closer to home!', c8: 'The sefarim are one road closer to the shul!', c9: 'The esrog seller is one road closer!',
+  c10: 'One more village can come out under the stars!', c11: 'The orchard island is one road closer!' };
 /* M4 (GREAT-GAMES 7): each later chapter is a new place in the sky: its own light (day, gold, evening, a calm starry night) */
-/* SKY-M4 review (GREAT-GAMES 1): the chapter's payoff shows its own people. Library paintings for now; the painted set in the game's
-   own style is ordered as GAMES-SKY-7 (docs/art-orders/GAMES-SKY-7.md): when it arrives, each line takes game-sky-pay-<chapter>. */
+/* SKY-M4 review (GREAT-GAMES 1): the chapter's payoff shows its own people: the painted set GAMES-SKY-7
+   (docs/art-orders/GAMES-SKY-7.md, arrived 2026-12-20), one painting per chapter, in the game's own style */
 const CHPIC = {
-  c11: ['/pics/game-sky-title.webp', 'The bridge builder and Reb Ezra over the joined sky villages']
+  c1: ['/pics/game-sky-pay-c1.webp', 'Young boys run over the new bridge to their cheder; the bridge builder and Reb Ezra watch'],
+  c2: ['/pics/game-sky-pay-c2.webp', 'The baker and the bridge builder roll a cart of flour over the bridge to the bakery'],
+  c3: ['/pics/game-sky-pay-c3.webp', 'Woodcutters carry firewood over the bridge to the cottages'],
+  c4: ['/pics/game-sky-pay-c4.webp', 'Men carry water buckets from the falls over the bridge to the village well'],
+  c5: ['/pics/game-sky-pay-c5.webp', 'The chasan and his family cross the bridge to the chuppah'],
+  c6: ['/pics/game-sky-pay-c6.webp', 'Men and boys from every island cross the bridges to the siyum'],
+  c7: ['/pics/game-sky-pay-c7.webp', 'Shepherds and a sheepdog lead the sheep over the bridge to their fold'],
+  c8: ['/pics/game-sky-pay-c8.webp', 'Men carry sefarim over the bridge from the citadel to the new shul'],
+  c9: ['/pics/game-sky-pay-c9.webp', 'The esrog seller brings esrogim and lulavim over the bridge to the village'],
+  c10: ['/pics/game-sky-pay-c10.webp', 'Men and boys stand on the lantern bridge under the new moon for Kiddush Levanah'],
+  c11: ['/pics/game-sky-pay-c11.webp', 'Every island is joined; the villagers cross and cheer with the bridge builder and Reb Ezra']
 };
+/* rev5: on a phone each payoff painting shows the part where its people are (% across the painting) */
+const PAYX = { c1: 34, c2: 38, c3: 40, c4: 45, c5: 40, c6: 62, c7: 35, c8: 52, c9: 42, c10: 46, c11: 52 };
 /* M4 (SKY-M4 rev2, GREAT-GAMES 7): every chapter a new place from bridge 1: its own painted skies (art library), island tops, light and dressing */
 const PLACES = {
   c2: { sky: ['day-2', 'gold-1', 'dusk-1', 'night-1'], tint: 0xf2f8ff, settings: ['house', 'grove', 'shul', 'rocks', 'lamps'] },
@@ -56,7 +73,7 @@ const PLACES = {
   c4: { sky: ['day-2', 'gold-2', 'dusk-2', 'night-1'], tint: 0xe2ecff, settings: ['rocks', 'grove', 'shul', 'rocks', 'lamps'] },
   c5: { sky: ['gold-2', 'gold-1', 'dusk-1', 'night-1'], tint: 0xffe4c0, settings: ['rocks', 'rocks', 'house', 'grove'] },
   c6: { sky: ['day-2', 'day-1', 'gold-2', 'night-2'], top: 'snow', tint: 0xf4f8ff, settings: ['rocks', 'grove', 'rocks', 'shul'] },
-  c7: { sky: ['gold-1', 'gold-2', 'dusk-2', 'night-2'], tint: 0xffd4b0, settings: ['house', 'lamps', 'grove', 'rocks'] },
+  c7: { sky: ['dusk-2', 'dusk-1', 'gold-2', 'night-2'], tint: 0xf0dcf0, settings: ['house', 'lamps', 'grove', 'rocks'] },
   c8: { sky: ['gold-2', 'gold-1', 'dusk-2', 'night-2'], top: 'goldstone', tint: 0xfff0d0, settings: ['shul', 'lamps', 'house', 'shul', 'lamps'] },
   c9: { sky: ['day-2', 'gold-2', 'dusk-2', 'night-2'], top: 'snow', tint: 0xe6eeff, settings: ['rocks', 'grove', 'rocks', 'lamps'] },
   c10: { sky: ['night-2', 'night-2', 'night-1', 'night-2'], tint: 0xc0caff, lit: true, night: true, settings: ['lamps', 'shul', 'lamps', 'house', 'lamps'] },
@@ -180,9 +197,9 @@ function pickRun(lv) {
   /* each level deals from its own shuffled deck: no fact twice in a run while a fact of that level is still unused (Doubles has 11) */
   const q = [], deck = {}, pick = id => { const d = deck[id] = deck[id] && deck[id].length ? deck[id] : shuffle([...Array(B.level(id).count).keys()]); return { lv: id, i: d.pop() }; };
   const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
-  const own = Math.min(RUN - nRev, L.count), mix = B.levels.slice(Math.max(0, L.n - 4), L.n);   /* F1 (M2 review rev2): a short level never repeats a card in one road: */
+  const own = Math.min(RUN - nRev, L.count), mix = B.levels.slice(0, L.n).filter(l => passed(l.id) || l.skill === L.skill).slice(-4);   /* M2 rev3: only skills he has passed, or rung 1 of this skill */   /* F1 (M2 review rev2): a short level never repeats a card in one road: */
   for (let k = 0; k < RUN - nRev; k++) q.push(k < own || !mix.length ? pick(lv) : Object.assign(pick(mix[k % mix.length].id), { review: true }));   /* the rest are earlier skills, mixed in */
-  if (own < RUN - nRev) { const tail = q.splice(own); tail.forEach((x, j) => q.splice(Math.min(q.length, 3 + j * 3), 0, x)); }
+  if (own < RUN - nRev && mix.length) { const tail = q.splice(own); tail.forEach((x, j) => q.splice(Math.min(q.length, 3 + j * 3), 0, x)); }
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(2 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
   return q.slice(0, RUN);
@@ -247,7 +264,7 @@ function next() {
   else if (crystal) { banner(R.practice ? 'A crystal! Answer fast to catch it.' : 'A crystal! Build it right to catch it.'); }
   if (n === 14) MUSIC.play('game-music-play');
   W.storm(true); W.shot('gap');
-  const sh = H.show(it), tag = again ? 'Again' : it.review ? 'Review' : B.level(it.lv).name;
+  const sh = H.show(it), tag = again ? (it.fresh ? 'One more like it' : 'Again') : it.review ? 'Review' : B.level(it.lv).name;
   /* the card counts the road's bridges (20), not the turns: a fact asked again is 'Again', not a new bridge (review 2); a phone shows the level name only */
   $('#card').innerHTML = '<div class="sk-q"><div class="sk-qt"><small>' + esc(tag) + (again ? '' : '<span class="sk-bn"> · Bridge ' + Math.min(R.k, R.q.length) + ' of ' + R.q.length + '</span>') + '</small><h2' + (String(it.t || '').length > 14 ? ' class="sk-long"' : '') + '>' + sh.html.replace('{in}', '<span class="sk-slot" id="slot">?</span>') + '</h2></div>' +
     '<button class="sk-hear" id="hear" aria-label="Hear it again">🔊</button><button class="sk-how" id="how">How to do it</button></div>'; requestAnimationFrame(crysPlace);
@@ -371,23 +388,26 @@ function missNow(it) {
   R.streak = 0; GKIT.sound('game-sfx-soft-miss', 0.55); GKIT.music.level(0); S.wrong($('#panel') || $('#card')); setTimeout(hud, 160); W.lose();
   const d = W.storm(true); W.storm(true, d - 1);
   if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* the same fact soon, then a new fact of the same level */
-    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
+    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: Object.assign(B.item(it.lv, j), { fresh: true }) }); }
   $('#panel').innerHTML = '';   /* the keypad steps aside so the whole fall shows, on a phone too */
   save();
 }
 /* after the fall and the climb back (or the teeter): one short line, then he builds it right (HoS 2026-12-16: "not a whole written text") */
 function miss(it, res) {
   missNow(it);
-  const mk = it.lv + ':' + H.kind(it); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it;   /* F1: the same mistake twice: after he builds it right, the teaching comes back */
+  const sl = B.slip ? B.slip(it.lv, it.i) : null, dd = Number(it.sent) - Number(it.right), how = sl != null && String(sl) === String(it.sent) ? 'slip' : (dd < 0 ? 'short' : 'long') + Math.abs(dd);   /* rev4: off by exactly the same amount */
+  const mk = it.lv + ':' + H.kind(it) + ':' + how; R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it;   /* rev3: the SAME mistake twice (the lesson's slip again, or off the same way), not just the same kind of card */   /* F1: the same mistake twice: after he builds it right, the teaching comes back */
   const a = it.right, short = Number(it.sent) < Number(a);
   const d = Math.abs(Number(a) - Number(it.sent)), cnt = isFinite(d) && d > 0 && Number.isInteger(d) ? d + (d === 1 ? ' plank ' : ' planks ') : '';   /* SKY-GDIR-2: say how many planks, so a 2-plank gap on a big fact is not missed */
   const what = cnt ? cnt + (short ? 'short! ' : 'too long! ') : (short ? 'Too short! ' : 'Too long! ');
-  const line = (it.by ? it.by + '\u2019s beam: ' + (cnt ? what : what.toLowerCase()) : what) + H.fact(it, a) + '.';   /* at most 10 words (GKIT's miss rule) */
+  const line = /^Which is/.test(String(it.t || '')) && it.w ? it.w : (it.by ? it.by + '\u2019s beam: ' + (cnt ? what : what.toLowerCase()) : what) + H.fact(it, a) + '.';   /* at most 10 words (GKIT's miss rule) */
   const steps = H.steps(it), whyl = it.op === 'ex' && it.w ? it.w : (steps[0] || '');   /* F1 (M2 review rev2): the level's own why line shows under the card, by the fallen beam */
   fixMode(it, line, whyl);
-  S.speak(line.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' take away ') + ' ' + whyl.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' minus ') + ' Now you. Type ' + a + '.');
+  S.speak(sayMath(line) + ' ' + sayMath(whyl) + ' Now you. Type ' + a + '.');
 }
 /* after a miss HE builds it right: the fact stays on the card, he types the answer the WHY card showed, and only then the beam goes in */
+/* M2 rev3: a minus sign on a number is "minus"; " − " between two numbers is "take away" */
+function sayMath(t) { return String(t).replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/ − /g, ' take away ').replace(/−(?=\d)/g, ' minus ').replace(/−/g, ' minus '); }
 function fixMode(it, line, whyl) {
   R.fix = it; inp = '';
   const qt = $('#card .sk-qt'); if (qt && whyl) { const p = document.createElement('p'); p.className = 'sk-whyline'; p.textContent = whyl; qt.appendChild(p); } requestAnimationFrame(crysPlace);
@@ -405,9 +425,9 @@ function sendFix() {
    an example, and from a lesson the way back to it. The road waits (no storm, no clock) until he is ready. */
 function teachAgain(it, then) {
   R.teach = null; const run = R, h = H.howTo(it), w = $('#why'); w.hidden = false; armed = false; W.storm(false);
-  w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="sk-ex">' + esc(h.example) + '</p>' : '') +
+  w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3>' + (it.op === 'ex' && it.w ? '<p class="sk-whyline">' + esc(it.w) + '</p>' : '') + '<ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="sk-ex">' + esc(h.example) + '</p>' : '') +
     '<div class="sk-endbtns">' + go('Keep building', 'gotit') + (FROM ? '<button class="sk-plain" id="relearn">Back to the lesson</button>' : '') + '</div>';
-  S.speak('The same mistake again. Let\u2019s look at how. ' + h.steps.join(' '));
+  S.speak('The same mistake again. Let\u2019s look at how. ' + (it.op === 'ex' && it.w ? sayMath(it.w) + ' ' : '') + h.steps.join(' '));
   $('#gotit').onclick = () => { w.hidden = true; if (R === run) { W.storm(true); then(); } };
   if (FROM) $('#relearn').onclick = backToLesson;
 }
@@ -437,16 +457,16 @@ function finish() {
   P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
   const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0), win = pass, chNow = !chWas && chDone(L.ch) && CHSTORY[L.ch] ? CHSTORY[L.ch][1] : '';   /* M4: the chapter's payoff line when its last road opens */
-  const html = '<h2>' + (pass ? 'The road is open!' : 'Good building!') + '</h2>' + S.finish(stars) +
-    '<p class="sk-res">' + ok + ' of ' + n + ' beams right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + ' · <img src="/pics/game-crystal-flat.webp" alt="crystals" class="sk-crysi"> ' + r.crystals + '</p>' +
-    '<p class="sk-res2">' + (pass ? esc(L.name) + ': done.' : 'Get ' + PASS + ' of ' + n + ' to open the road. Try again!') + '</p>' +
+  const html = '<h2>' + (pass ? 'The road is open!' : 'Good building!') + '</h2>' + S.finish(stars).replace(' on the Right first time', ' of ' + n + ' beams right the first time') +   /* rev5: one plain count, said once */
+    '<p class="sk-res">' + (r.best >= 5 ? 'Best: ' + r.best + ' in a row · ' : '') + '<img src="/pics/game-crystal-flat.webp" alt="crystals" class="sk-crysi"> ' + r.crystals + '</p>' +
+    (pass ? '' : '<p class="sk-res2">' + 'Get ' + PASS + ' of ' + n + ' to open the road. Try again!' + '</p>') +
     got.map(g => '<div class="sk-newgear"><small>New gear</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
   const say = pass ? 'The road is open! ' + got.map(g => 'New gear: ' + g.name + '.').join(' ') : 'Good building! Get ' + PASS + ' right to open the road. Try again!';
   save(); W.upgrades(gear());
   /* GSHARED (GKIT.payoff): the road shown open with its villagers, the stars, one voice line; then the end card */
-  const pl = chNow || (pass ? 'The road is open! The villagers can cross.' : 'Good building! Try again to open the road.');
+  const pl = chNow || (pass ? (CHMID[L.ch] || 'The road is open! The villagers can cross.') : 'Good building! Try again to open the road.');
   const cp = chNow && CHPIC[L.ch];
-  GKIT.payoff({ bg: cp ? cp[0] : pass ? '/pics/game-sky-open-2.webp' : '/pics/game-sky-dusk-1.webp', alt: cp ? cp[1] : pass ? 'Villagers wave across to the bridge builder' : 'Floating islands in the dusk sky', line: pl, stars: stars, go: 'Next', onDone: endCard });
+  GKIT.payoff({ phone: cp ? PAYX[L.ch] : null, bg: cp ? cp[0] : pass ? '/pics/game-sky-open-2.webp' : '/pics/game-sky-dusk-1.webp', alt: cp ? cp[1] : pass ? 'Villagers wave across to the bridge builder' : 'Floating islands in the dusk sky', line: pl, stars: stars, go: 'Next', onDone: endCard });
   function endCard() {
   if (FROM) {   /* from a lesson: the gold button takes him back to it; he may play on first */
     ui.innerHTML = '<div class="sk-end"><div class="sk-endcard">' + html + '<div class="sk-endbtns">' + go('Back to the lesson') + '<button class="sk-plain" id="tomap">' + (win ? 'Play on' : 'Try again') + '</button></div></div></div>';

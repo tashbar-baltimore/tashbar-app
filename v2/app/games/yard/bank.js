@@ -67,7 +67,7 @@ var GC_GAMES = {};
   }
   var L = [
     { id: 'B1', ch: 'c1', op: 'build', skill: BLD, name: 'Hundreds Blocks: build the number', items: function () { var o = []; NUMS.forEach(function (n) { o.push([n]); if (n % 2 === 0) o.push([n, 1]); }); return o; } },   /* [n, 1]: the order is only spoken, no numeral shown */
-    { id: 'B2', ch: 'c1', op: 'place', skill: BLD, name: 'Hundreds Blocks: a zero holds the place', items: function () { var o = []; NUMS.map(dig).forEach(function (d) { if (d[1] === 0 || d[2] === 0) { o.push(d); if (d[1] + d[2]) o.push(d.concat(1)); } }); return o; } },   /* [h, t, o, 1]: the 0 place is not said ("4 hundreds and 7 ones") */
+    { id: 'B2', ch: 'c1', op: 'place', skill: BLD, name: 'A 0 means none of that piece', items: function () { var o = []; NUMS.map(dig).forEach(function (d) { if (d[1] === 0 || d[2] === 0) { o.push(d); if (d[1] + d[2]) o.push(d.concat(1)); } }); return o; } },   /* [h, t, o, 1]: the 0 place is not said ("4 hundreds and 7 ones") */
     { id: 'B3', ch: 'c1', op: 'which', skill: BLD, name: 'Hundreds Blocks: which place is it?', items: function () { var o = []; NUMS.forEach(function (n) { var d = dig(n); if (d[0] !== d[1] && d[1] !== d[2] && d[0] !== d[2]) range(0, 2).forEach(function (p) { o.push([n, p]); }); }); return o; } },
     { id: 'B4', ch: 'c1', op: 'has', skill: BLD, name: 'Hundreds Blocks: find the place', items: hasItems },
     { id: 'E1', ch: 'c1', op: 'stretch', skill: STR, name: 'Stretch It Out: stretch it', items: function () { return NUMS.map(function (n) { return [n]; }); } },
@@ -75,10 +75,10 @@ var GC_GAMES = {};
     { id: 'E3', ch: 'c1', op: 'join', skill: STR, name: 'Stretch It Out: squeeze it back', items: function () { return NUMS.map(dig).filter(function (d) { return d[1] + d[2]; }); } },
     { id: 'C1', ch: 'c1', op: 'cmp', skill: CMP, name: 'Which load is bigger?', items: cmpItems },
     { id: 'C2', ch: 'c1', op: 'order', skill: CMP, name: 'Line up four loads', items: orderItems },
-    { id: 'J1', ch: 'c1', op: 'jump', skill: JMP, name: 'Jump 100: 1 or 10 more or less', items: function () { var o = []; NUMS.forEach(function (n) { var t = dig(n)[1]; if (t !== 9) o.push([n, 10]); if (t !== 0) o.push([n, -10]); if (n % 9 === 0 && n % 10 !== 9) o.push([n, 1]); if (n % 9 === 4 && n % 10 !== 0) o.push([n, -1]); }); return uniq(o); } },
-    { id: 'J2', ch: 'c1', op: 'jump', skill: JMP, name: 'Jump 100: 100 more, 100 less', items: function () { var o = []; NUMS.forEach(function (n) { if (n <= 899) o.push([n, 100]); if (n >= 200) o.push([n, -100]); }); return o; } },
-    { id: 'J3', ch: 'c1', op: 'jump', skill: JMP, name: 'Jump 100: across a 9 or a 0', items: function () { var o = []; NUMS.forEach(function (n) { var d = dig(n); if (d[1] === 9 && d[0] <= 8) o.push([n, 10]); if (d[1] === 0 && d[0] >= 2) o.push([n, -10]); if (d[2] === 9 && d[1] !== 9) o.push([n, 1]); if (d[2] === 0 && d[1] !== 0) o.push([n, -1]); }); return o; } },   /* also 179 + 1 = 180, 180 - 1 = 179: the lesson's own crossing by 1 */
-    { id: 'J4', ch: 'c1', op: 'hop', skill: JMP, name: 'Jump 100: which jump was it?', items: hopItems }
+    { id: 'J1', ch: 'c1', op: 'jump', skill: JMP, name: '1 or 10 more or less', items: function () { var o = []; NUMS.forEach(function (n) { var t = dig(n)[1]; if (t !== 9) o.push([n, 10]); if (t !== 0) o.push([n, -10]); if (n % 9 === 0 && n % 10 !== 9) o.push([n, 1]); if (n % 9 === 4 && n % 10 !== 0) o.push([n, -1]); }); return uniq(o); } },
+    { id: 'J2', ch: 'c1', op: 'jump', skill: JMP, name: '100 more, 100 less', items: function () { var o = []; NUMS.forEach(function (n) { if (n <= 899) o.push([n, 100]); if (n >= 200) o.push([n, -100]); }); return o; } },
+    { id: 'J3', ch: 'c1', op: 'jump', skill: JMP, name: '10 more, 10 less: 395 + 10', items: function () { var o = []; NUMS.forEach(function (n) { var d = dig(n); if (d[1] === 9 && d[0] <= 8) o.push([n, 10]); if (d[1] === 0 && d[0] >= 2) o.push([n, -10]); if (d[2] === 9 && d[1] !== 9) o.push([n, 1]); if (d[2] === 0 && d[1] !== 0) o.push([n, -1]); }); return o; } },   /* also 179 + 1 = 180, 180 - 1 = 179: the lesson's own crossing by 1 */
+    { id: 'J4', ch: 'c1', op: 'hop', skill: JMP, name: 'How much more or less was it?', items: hopItems }
   ];
   var OP = {}; L.forEach(function (x) { OP[x.id] = x.op; });
   function int3(x) { x = Number(x); return isFinite(x) && x === Math.floor(x) ? x : NaN; }
@@ -135,8 +135,8 @@ var GC_GAMES = {};
     { id: 'A1', ch: 'c0', op: 'jump', as: 'J1', skill: NUM, name: 'Count On: one more, ten more', items: function () {   /* 1 more up to 120; 10 more on whole tens and on numbers to 100 */
       var o = []; range(1, 119).forEach(function (n) { o.push([n, 1]); }); range(1, 10).forEach(function (t) { o.push([t * 10, 10]); }); range(11, 89).forEach(function (n) { if (n % 10) o.push([n, 10]); }); return o; } },
     { id: 'A2', ch: 'c0', op: 'build', as: 'B1', skill: PV, name: 'Tens and Ones: build the number', items: function () { var o = []; range(10, 99).forEach(function (n) { o.push([n]); if (n % 3 === 0) o.push([n, 1]); }); return o; } },
-    { id: 'A3', ch: 'c0', op: 'place', as: 'B2', skill: PV, name: 'Tens and Ones: load the words', items: function () { var o = []; range(1, 9).forEach(function (t) { range(0, 9).forEach(function (u) { o.push([0, t, u, 1]); }); }); return o; } },
-    { id: 'A4', ch: 'c0', op: 'stretch', as: 'E1', skill: PV, name: 'Tens and Ones: stretch it', items: function () { return range(11, 99).filter(function (n) { return n % 10; }).map(function (n) { return [n]; }); } },
+    { id: 'A3', ch: 'c0', op: 'place', as: 'B2', skill: PV, name: 'Tens and ones: build it from the words', items: function () { var o = []; range(1, 9).forEach(function (t) { range(0, 9).forEach(function (u) { o.push([0, t, u, 1]); }); }); return o; } },
+    { id: 'A4', ch: 'c0', op: 'stretch', as: 'E1', skill: PV, name: 'Tens plus ones', items: function () { return range(11, 99).filter(function (n) { return n % 10; }).map(function (n) { return [n]; }); } },
     { id: 'A5', ch: 'c0', op: 'join', as: 'E3', skill: ADD, name: 'Add Tens and Ones', items: function () { var o = []; range(1, 9).forEach(function (t) { range(1, 9).forEach(function (u) { o.push([0, t, u]); }); }); return o; } },
     { id: 'A6', ch: 'c0', op: 'jump', as: 'J1', skill: ADD, name: 'Add On: 34 + 20, 34 + 5', items: function () {   /* a 2-digit load and whole tens or a few ones, no trade, sum below 100 (her Lesson 8) */
       var o = []; range(11, 89).forEach(function (n) { var t = Math.floor(n / 10), u = n % 10; range(1, 8 - t + 1).forEach(function (k) { if (t + k <= 9) o.push([n, k * 10]); }); range(1, 9 - u).forEach(function (k) { if (n % 3 === k % 3) o.push([n, k]); }); }); return o; } },
@@ -154,6 +154,13 @@ var GC_GAMES = {};
       var o = []; range(10, 99).forEach(function (n) { if (n <= 89) o.push([n, 10]); if (n >= 20) o.push([n, -10]); }); return o; } },
     { id: 'A9', ch: 'c0', op: 'jump', as: 'J1', skill: TKT, name: 'Take away tens: 70 − 30, 56 − 20', items: function () {   /* take off beams; the blocks stay (her Lesson 18, g1-math/takt) */
       var o = []; range(20, 99).forEach(function (n) { range(1, Math.floor(n / 10) - (n % 10 ? 0 : 1)).forEach(function (k) { if ((n + k) % 3 === 0 || n % 10 === 0) o.push([n, -10 * k]); }); }); return o; } }
+    /* g1 pv1 "what a digit is worth" (fresh review F2): the lesson's page hunt as a load hunt. "Which load has a 4 worth 40?": three loads, the same digits, only one has
+       that digit in that place (47, not 74 or 14). Judged by B4's rule (op 'has', place 1 tens, 2 ones) */
+    , { id: 'AW', ch: 'c0', op: 'has', as: 'B4', skill: PV, name: 'What is the digit worth?', items: function () {
+      var o = []; range(12, 98).forEach(function (n) { var t = Math.floor(n / 10), u = n % 10; if (!u || t === u) return;
+        var p = n % 2 ? 1 : 2, x = p === 1 ? t : u, sw = u * 10 + t, other = p === 1 ? (((t + 2) % 9) + 1) * 10 + t : u * 10 + ((u + 2) % 9) + 1;
+        if (other === n || other === sw || Math.floor(other / 10) === 0 || (p === 1 ? Math.floor(other / 10) === t : other % 10 === u)) return;
+        var s = [n, sw, other], r = n % 3; o.push([p, x, s[r], s[(r + 1) % 3], s[(r + 2) % 3]]); }); return o; } }
   ];
   var AS = {}; C0.forEach(function (l) { AS[l.id] = l.as; });
   Array.prototype.unshift.apply(Y.levels, C0);
@@ -171,8 +178,8 @@ var GC_GAMES = {};
   function range(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
   var CNT = 'MATH.NUM.L01.02', TEEN = 'MATH.NUM.L01.03', TEN = 'MATH.OPS.L01.04', JT = 'MATH.OPS.L01.02', TENS = 'MATH.NUM.L01.05';
   var C00 = [
-    { id: 'K1', ch: 'c00', op: 'build', as: 'B1', skill: CNT, name: 'Count the blocks: 1 to 10', items: function () { return range(1, 10).map(function (n) { return [n]; }); } },
-    { id: 'K2', ch: 'c00', op: 'build', as: 'B1', skill: TEEN, name: 'Ten and some more: 11 to 20', items: function () { return range(11, 20).map(function (n) { return [n]; }); } },
+    { id: 'K1', ch: 'c00', op: 'build', as: 'B1', skill: CNT, name: 'Count the blocks: 1 to 10', items: function () { return range(1, 10).map(function (n) { return [n]; }).concat(range(1, 10).map(function (n) { return [n, 1]; })); } },   /* shown, then spoken only (Listen!), so a run is 20 different orders */
+    { id: 'K2', ch: 'c00', op: 'build', as: 'B1', skill: TEEN, name: 'Ten and some more: 11 to 20', items: function () { return range(11, 20).map(function (n) { return [n]; }).concat(range(11, 20).map(function (n) { return [n, 1]; })); } },
     { id: 'K3', ch: 'c00', op: 'hop', as: 'K3', skill: TEN, name: 'Make a beam: what makes 10?', items: function () { return range(1, 9).map(function (k) { return [k, 10]; }); } },
     /* TEACH, PRACTICE, DEEPEN (fresh review F2): the put-together lesson (g0 join) and the take-away lesson (g0 take) each get their own level; K4 mixes both after them */
     { id: 'K6', ch: 'c00', op: 'jump', as: 'J1', skill: JT, name: 'Put together', items: function () {   /* within 10, then 10 and some more (the lesson counts on past 10) */
@@ -263,15 +270,22 @@ var GC_GAMES = {};
         if ((a + b) % 2) { if (rd(a, 10) + rd(b, 10) <= 900) o.push([a, b, 10]); } else if (a > b && rd(a, 10) - rd(b, 10) > 0) o.push([a, -b, 10]); }); });
       range(120, 680, 23).forEach(function (a) { range(110, 480, 31).forEach(function (b) { if (a % 100 === 50 || b % 100 === 50) return;
         if ((a + b) % 2) { if (rd(a, 100) + rd(b, 100) <= 900) o.push([a, b, 100]); } else if (a > b && rd(a, 100) - rd(b, 100) > 0) o.push([a, -b, 100]); }); });
-      o.push([312, 489, 100], [538, -207, 100], [48, 31, 10]); return o; } }
+      o.push([312, 489, 100], [538, -207, 100], [48, 31, 10]); return o; } },
+    /* TEACH, PRACTICE, DEEPEN (fresh review F2, est2): "is the answer about right?". Dov gives an answer; he builds his own estimate, then says if Dov's answer is close.
+       Half of Dov's answers are right (always within one ten or hundred of the estimate); half are far off (3 or 4 tens or hundreds away), so the estimate decides, never a guess */
+    { id: 'R4', ch: 'c2', op: 'est', skill: EST, name: 'Is it about right?', items: function () {
+      var o = [], k = 0; BYR.R3.items().forEach(function (d, j) { if (j % 4) return; var u = d[2], t = d[0] + d[1], far = (k % 4 === 1 ? 3 : 4) * u * (k % 3 ? 1 : -1), c = k % 2 ? t + far : t; k++;
+        if (c > 0) o.push([d[0], d[1], u, c]); }); return o; } }
   ];
+  var BYR = {}; R.forEach(function (l) { BYR[l.id] = l; });
   Array.prototype.push.apply(Y.levels, R);
   var ans = Y.answer, shw = Y.show;
   Y.answer = function (lv, d) { if (lv === 'R1' || lv === 'R2') { var v = Number(d[0]), lo = Number(d[1]), hi = Number(d[2]); return isNaN(v + lo + hi) || v < lo || v > hi ? null : String(v - lo < hi - v ? lo : hi); }
-    if (lv === 'R3') { var u = Number(d[2]), a = Number(d[0]), b = Number(d[1]); if (!(u === 10 || u === 100) || isNaN(a + b)) return null; var e = rd(a, u) + (b < 0 ? -rd(-b, u) : rd(b, u)); return e > 0 ? String(e) : null; }
+    if (lv === 'R3' || lv === 'R4') { var u = Number(d[2]), a = Number(d[0]), b = Number(d[1]); if (!(u === 10 || u === 100) || isNaN(a + b)) return null; var e = rd(a, u) + (b < 0 ? -rd(-b, u) : rd(b, u)); return e > 0 ? String(e) : null; }
     return ans(lv, d); };
   Y.show = function (lv, d) { if (lv === 'R1' || lv === 'R2') return 'Round ' + d[0] + ' to the nearest ' + (lv === 'R1' ? 'ten' : 'hundred');
-    if (lv === 'R3') return 'Estimate ' + d[0] + (d[1] < 0 ? ' − ' : ' + ') + Math.abs(d[1]); return shw(lv, d); };
+    if (lv === 'R3') return 'Estimate ' + d[0] + (d[1] < 0 ? ' − ' : ' + ') + Math.abs(d[1]);
+    if (lv === 'R4') return 'Dov got ' + d[3] + ' for ' + d[0] + (d[1] < 0 ? ' − ' : ' + ') + Math.abs(d[1]) + '. Estimate. Is he close?'; return shw(lv, d); };
   Y.masters[RND] = ['R1', 'R2']; Y.masters[EST] = ['R3'];
 })(GC_GAMES.yard);
 /* 2.0 (2026-12-18, seat 2G, COMING-SOON step): four more Stone Yard (c1) levels, one per Level 2 lesson that ended on "Coming soon".
@@ -290,15 +304,22 @@ var GC_GAMES = {};
         if (a % 3 === 0) o.push([a, t + 20]); if (a % 3 === 1 && t + 30 <= 90) o.push([a, t + 30]);   /* to a ten: 43 to 70 */
         range(a + 15, 96, 7).forEach(function (b) { if (b % 10 && (a + b) % 5 === 0) o.push([a, b]); }); });   /* any: 36 to 82 */
       o.push([47, 80], [36, 82]); return o; } },
+    /* TEACH, PRACTICE, DEEPEN (fresh review F2): Level 1's add3n and story stay within 20, so each has its own level before the Level 2 ones (same rules as D6 and W1) */
+    { id: 'D7', ch: 'c0', op: 'sum', skill: A3N, name: 'Add three numbers to 20: find a ten', items: function () {
+      var o = []; range(1, 9).forEach(function (u) { range(1, 9).forEach(function (z) { var x = u, y = 10 - u; if ((x + z) % 10 === 0 || (y + z) % 10 === 0 || x + y + z > 20) return;
+        var k = (u + z) % 3; o.push(k === 0 ? [x, z, y] : k === 1 ? [z, x, y] : [x, y, z]); }); }); return o; } },
+    { id: 'W3', ch: 'c0', op: 'sum', skill: WP1, name: 'Stories to 20: add or take away?', items: function () {
+      var o = [], n = 0; range(4, 18).forEach(function (a) { range(2, 9).forEach(function (b) { var k = n % 4; n++;
+        if (k && b >= a) return; if (!k && a + b > 20) return; o.push([k, a, b, n % 6, n % 5]); }); }); return o; } },
     { id: 'D6', ch: 'c1', op: 'sum', skill: A3N, name: 'Add three numbers: find a ten', items: function () {
       var o = []; range(1, 9).forEach(function (u) { range(1, 3).forEach(function (tx) { range(1, 3).forEach(function (ty) { range(11, 39, 3).forEach(function (z) {
         var x = tx * 10 + u, y = ty * 10 + (10 - u); if (z % 10 === 0 || (x + z) % 10 === 0 || (y + z) % 10 === 0 || x + y + z > 99) return;
         var k = (u + tx + ty + z) % 3; o.push(k === 0 ? [x, z, y] : k === 1 ? [z, x, y] : [x, y, z]); }); }); }); });   /* the ten pair is not always side by side */
       return o; } },
-    { id: 'W1', ch: 'c1', op: 'sum', skill: WP1, name: 'Story orders: add or take away?', items: function () {
+    { id: 'W1', ch: 'c1', op: 'sum', skill: WP1, name: 'Stories: add or take away?', items: function () {
       var o = [], n = 0; range(21, 68, 2).forEach(function (a) { range(11, 39, 3).forEach(function (b) { var k = n % 4; n++;
         if (k && b >= a - 9) return; if (!k && a + b > 99) return; o.push([k, a, b, n % 6, n % 5]); }); }); return o; } },
-    { id: 'W2', ch: 'c1', op: 'sum', skill: WP2, name: 'Story orders to 1,000', items: function () {
+    { id: 'W2', ch: 'c1', op: 'sum', skill: WP2, name: 'Stories to 1,000', items: function () {
       var o = [], n = 0; range(128, 899, 37).forEach(function (a) { range(105, 799, 43).forEach(function (b) { var k = n % 4; n++;
         if (a % 10 === 0 || b % 10 === 0) return; if (k ? a - b < 100 : a + b > 999) return; o.push([k, a, b, n % 6, n % 5]); }); }); return o; } }
   ];
@@ -307,10 +328,11 @@ var GC_GAMES = {};
   var ans = Y.answer, shw = Y.show;
   Y.answer = function (lv, d) {
     if (lv === 'D5') { var k = Number(d[1]) - Number(d[0]); return k > 0 ? '+' + k : null; }
-    if (lv === 'D6') return String(Number(d[0]) + Number(d[1]) + Number(d[2]));
-    if (lv === 'W1' || lv === 'W2') { var a = Number(d[1]), b = Number(d[2]), r = d[0] === 0 ? a + b : a - b; return r > 0 ? String(r) : null; }
+    if (lv === 'D6' || lv === 'D7') return String(Number(d[0]) + Number(d[1]) + Number(d[2]));
+    if (lv === 'W1' || lv === 'W2' || lv === 'W3') { var a = Number(d[1]), b = Number(d[2]), r = d[0] === 0 ? a + b : a - b; return r > 0 ? String(r) : null; }
     return ans(lv, d); };
-  Y.show = function (lv, d) { if (lv === 'D5') return d[0] + ' + ? = ' + d[1]; if (lv === 'D6') return d.join(' + '); if (lv === 'W1' || lv === 'W2') return 'Story ' + d.join(','); return shw(lv, d); };
+  Y.show = function (lv, d) { if (lv === 'D5') return d[0] + ' + ? = ' + d[1]; if (lv === 'D6' || lv === 'D7') return d.join(' + '); if (lv === 'W1' || lv === 'W2' || lv === 'W3') return 'Story ' + d.join(','); return shw(lv, d); };
+  ['W3', 'D7'].forEach(function (id) { var lv = Y.levels, i = -1, a = -1; lv.forEach(function (l, k) { if (l.id === id) i = k; }); var l = lv.splice(i, 1)[0]; lv.forEach(function (x, k) { if (x.id === 'A9') a = k; }); lv.splice(a + 1, 0, l); });   /* Level 1: in the Little Yard, after A9 */
   Y.masters[CU] = ['D5']; Y.masters[A3N] = ['D6']; Y.masters[WP1] = ['W1']; Y.masters[WP2] = ['W2'];
 })(GC_GAMES.yard);
 /* 2.0 (2026-12-18, seat 2G, COMING-SOON step 2): three more Quarry (c2) levels for Level 3 lessons that ended on "Coming soon", after R3.
@@ -332,7 +354,7 @@ var GC_GAMES = {};
       range(2104, 9876, 197).forEach(function (a) { range(120, a - 100, 211).forEach(function (b) { var t = trades(a, b); if (t >= 1 && t <= 2) o.push([a, -b]); }); }); return o; } },
     { id: 'Q5', ch: 'c2', op: 'sum', skill: MUL, name: 'Multiply by one digit: 124 × 3', items: function () {
       var o = []; range(12, 99, 3).concat(range(103, 499, 17)).forEach(function (a) { if (!(a % 10)) return; range(2, 9).forEach(function (b) { if (mcarry(a, b) >= 1 && !(a === 26 && b === 3)) o.push([a, b]); }); }); return o; } },
-    { id: 'Q6', ch: 'c2', op: 'sum', skill: TWO, name: 'Two-step story orders', items: function () {
+    { id: 'Q6', ch: 'c2', op: 'sum', skill: TWO, name: 'Two-step stories', items: function () {
       var o = [], n = 0;
       range(3, 6).forEach(function (x) { range(4, 9).forEach(function (y) { range(2, 9, 3).forEach(function (z) { n++; o.push([0, x, y, z, n % 6, n % 5]); n++; if (x * y - z >= 5) o.push([1, x, y, z + 1, n % 6, n % 5]); }); }); });
       range(3, 5).forEach(function (k) { range(4, 9).forEach(function (q) { range(2, 6, 2).forEach(function (b) { n++; o.push([2, k * q - b, b, k, n % 6, n % 5]); }); }); });
@@ -368,7 +390,7 @@ var GC_GAMES = {};
       range(123, 987, 37).forEach(function (a) { if (a % 10) o.push([a, 2 + a % 8]); }); return o; } },
     { id: 'Q9', ch: 'c2', op: 'sum', skill: M2, name: 'Two digits times two digits', items: function () {
       var o = []; range(13, 98, 5).forEach(function (a) { range(12, 98, 7).forEach(function (b) { if (b % 10 && a % 10 && a * b < 10000) o.push([a, b]); }); }); return o; } },
-    { id: 'X1', ch: 'c2', op: 'sum', skill: EXP, name: 'Brackets first', items: function () {
+    { id: 'X1', ch: 'c2', op: 'sum', skill: EXP, name: 'Do the ( ) first', items: function () {
       var o = [];
       range(2, 9).forEach(function (b) { range(2, 9, 2).forEach(function (c) { o.push([0, b + c + 3 + (b * c) % 25, b, c]); o.push([1, 2 + (b + c) % 8, b > 6 ? b - 4 : b, c > 6 ? c - 4 : c]); }); });
       range(2, 9).forEach(function (d) { range(2, 9, 3).forEach(function (q) { var sx = 2 + (d + q) % 7; o.push([2, d * q + sx, sx, d]); o.push([3, 2 + q % 6, 2 + d % 4, d > 6 ? d - 3 : d]); }); });
@@ -517,7 +539,7 @@ var GC_GAMES = {};
     { id: 'X2', ch: 'c2', op: 'big', skill: EX, name: 'Words into expressions', items: function () {
       var o = []; [[6, 4], [12, 8], [25, 15], [7, 9], [30, 18], [14, 6]].forEach(function (p, i) { [2, 3, 4].forEach(function (m) { o.push([0, p[0], p[1], m]); }); o.push([1, p[0] % 9 + 3, p[1] % 7 + 4, i + 5]); });
       [[329, 58], [41, 55], [120, 36], [207, 93], [64, 32], [85, 15]].forEach(function (p) { [3, 4, 5, 10].forEach(function (m) { o.push([2, p[0], p[1], m]); o.push([3, p[0], p[1], m]); }); }); return o; } },
-    { id: 'X3', ch: 'c2', op: 'big', skill: OR, name: 'Brackets, then × ÷, then + −', items: function () {
+    { id: 'X3', ch: 'c2', op: 'big', skill: OR, name: '( ) first, then × ÷, then + −', items: function () {
       var o = []; [[18, 2, 45], [7, 3, 9], [40, 6, 8], [15, 4, 12], [100, 5, 6], [9, 8, 7]].forEach(function (t) { o.push([0, t[0], t[1], t[2]]); });
       [[36, 6, 3], [48, 8, 2], [60, 5, 4], [72, 9, 6], [90, 10, 7], [24, 4, 5]].forEach(function (t) { o.push([1, t[0], t[1], t[2]]); });
       [[3, 10, 8, 2], [4, 12, 9, 5], [5, 20, 7, 3], [6, 15, 10, 4], [2, 30, 12, 6], [7, 9, 6, 1]].forEach(function (t) { o.push([2, t[0], t[1], t[2], t[3]]); });
@@ -525,15 +547,15 @@ var GC_GAMES = {};
       [[50, 12, 4, 3], [80, 20, 5, 6], [99, 18, 6, 2], [70, 36, 9, 4], [65, 30, 6, 5], [40, 16, 8, 7]].forEach(function (t) { o.push([4, t[0], t[1], t[2], t[3]]); });
       [[6, 4, 3, 5], [8, 7, 6, 2], [9, 9, 4, 8], [12, 5, 7, 3], [11, 6, 5, 9], [7, 8, 3, 6]].forEach(function (t) { o.push([5, t[0], t[1], t[2], t[3]]); }); return o; } },
     { id: 'Z1', ch: 'c2', op: 'big', skill: EQ, name: 'Find the letter', items: function () {
-      var o = []; [[248, 365], [127, 86], [530, 270], [64, 199], [315, 485], [76, 58]].forEach(function (p) { o.push([0, p[0], p[1]]); o.push([1, p[0], p[0] + p[1]]); });
-      [[6, 14], [8, 12], [4, 25], [7, 13], [9, 16], [5, 36], [3, 48], [12, 11]].forEach(function (p) { o.push([2, p[0], p[0] * p[1]]); o.push([3, p[0], p[1]]); }); return o; } },
+      var o = []; [[248, 365], [127, 86], [530, 270], [64, 199], [315, 485], [76, 58], [409, 216], [93, 147], [255, 380], [118, 604], [47, 95], [362, 279]].forEach(function (p) { o.push([0, p[0], p[1]]); o.push([1, p[0], p[0] + p[1]]); });
+      [[6, 14], [8, 12], [4, 25], [7, 13], [9, 16], [5, 36], [3, 48], [12, 11], [6, 17], [8, 15], [4, 32], [7, 19], [9, 14], [11, 13]].forEach(function (p) { o.push([2, p[0], p[0] * p[1]]); o.push([3, p[0], p[1]]); }); return o; } },
     { id: 'M7', ch: 'c2', op: 'big', skill: PB, name: 'To the billions, and powers of ten', items: function () {
       var o = []; [52, 46, 7, 350, 81, 9, 125, 3].forEach(function (a) { [2, 3, 4, 6].forEach(function (p) { o.push([0, a, p]); }); });
       [7, 52, 46, 3, 80, 125].forEach(function (a) { [2, 3, 6].forEach(function (p) { o.push([1, a * Math.pow(10, p), p]); }); });
       [4006000000, 3040000000, 2500300000, 7000050000, 1200000000, 9008000000, 5030200000, 6000400000].forEach(function (n) { o.push([2, n]); }); return o; } },
     { id: 'G1', ch: 'c2', op: 'big', skill: GL, name: 'GCF and LCM', items: function () {
-      var o = []; [[12, 18], [24, 36], [60, 48], [16, 40], [27, 45], [14, 35], [18, 30], [32, 48], [20, 50], [21, 28], [36, 54], [42, 56]].forEach(function (p) { o.push([0, p[0], p[1]]); });
-      [[4, 6], [6, 8], [9, 12], [10, 15], [8, 12], [6, 10], [4, 10], [12, 18], [5, 7], [3, 8], [6, 9], [8, 10]].forEach(function (p) { o.push([1, p[0], p[1]]); }); return o; } }
+      var o = []; [[12, 18], [24, 36], [60, 48], [16, 40], [27, 45], [14, 35], [18, 30], [32, 48], [20, 50], [21, 28], [36, 54], [42, 56], [15, 25], [28, 42], [30, 45], [16, 24], [35, 49], [40, 64], [22, 33], [26, 39]].forEach(function (p) { o.push([0, p[0], p[1]]); });
+      [[4, 6], [6, 8], [9, 12], [10, 15], [8, 12], [6, 10], [4, 10], [12, 18], [5, 7], [3, 8], [6, 9], [8, 10], [3, 5], [4, 9], [6, 15], [10, 12], [5, 6], [9, 6], [12, 16], [7, 4]].forEach(function (p) { o.push([1, p[0], p[1]]); }); return o; } }
   ];
   Array.prototype.push.apply(Y.levels, L);
   function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
@@ -558,10 +580,15 @@ var GC_GAMES = {};
   var L = [
     { id: 'U1', ch: 'c2', op: 'sum', skill: VO, name: 'Cubes that fill a crate', items: function () {
       var o = []; [[4, 3, 2], [5, 2, 3], [6, 4, 2], [3, 3, 3], [8, 5, 4], [7, 3, 5], [10, 6, 3], [9, 4, 2], [6, 5, 5], [4, 4, 6]].forEach(function (b) { o.push([0, b[0], b[1], b[2]]); o.push([1, b[0], b[1], b[2]]); o.push([2, b[0], b[1], b[2]]); }); return o; } },
-    { id: 'U2', ch: 'c2', op: 'sum', skill: CG, name: 'A rule makes the points', items: function () {
+    { id: 'U2', ch: 'c2', op: 'sum', skill: CG, name: 'Use the rule. Find the points.', items: function () {
       var o = []; [2, 3, 4, 5, 6].forEach(function (k) { [5, 6, 7, 8, 10].forEach(function (x) { o.push([0, k, x]); o.push([1, k, x]); if (x > k) o.push([2, k, x + 4]); }); }); return o; } },
     { id: 'U3', ch: 'c2', op: 'sum', skill: CV, name: 'Change the units', items: function () {
-      var o = []; [0, 1, 2, 3, 4, 5, 6].forEach(function (u) { [2, 3, 4, 5, 7, 9].forEach(function (n) { o.push([0, u, n]); o.push([1, u, n]); }); }); return o; } }
+      var o = []; [0, 1, 2, 3, 4, 5, 6].forEach(function (u) { [2, 3, 4, 5, 7, 9].forEach(function (n) { o.push([0, u, n]); o.push([1, u, n]); }); }); return o; } },
+    /* g5 conv6 (fresh review F2): the lesson's line plot of eighths. Screws measured in eighths of an inch, one X per screw at 2/8 to 6/8.
+       d = [kind, X's at 2/8, 3/8, 4/8, 5/8, 6/8, mark]: 0 how many at the mark, 1 all the screws end to end (in eighths), 2 longest take away shortest (in eighths), 3 how many longer than 4/8 */
+    { id: 'U4', ch: 'c2', op: 'sum', skill: CV, name: 'A line plot of eighths', items: function () {
+      var o = [], P = [[1, 3, 2, 0, 1], [2, 1, 4, 2, 0], [0, 2, 3, 1, 2], [3, 0, 1, 4, 1], [1, 2, 0, 3, 2], [2, 4, 1, 0, 3], [0, 1, 4, 3, 1], [4, 2, 1, 2, 0], [1, 1, 3, 2, 4], [2, 0, 2, 4, 1], [3, 2, 2, 1, 0], [0, 3, 1, 2, 3]];
+      P.forEach(function (c, j) { [0, 1, 2, 3].forEach(function (k) { var m = [0, 1, 2, 3, 4].filter(function (i) { return c[i]; })[(j + k) % 3]; o.push([k].concat(c, [m])); }); }); return o; } }
   ];
   Array.prototype.push.apply(Y.levels, L);
   var UNITS = [['foot', 'feet', 'inch', 'inches', 12], ['pound', 'pounds', 'ounce', 'ounces', 16], ['yard', 'yards', 'foot', 'feet', 3], ['gallon', 'gallons', 'quart', 'quarts', 4], ['hour', 'hours', 'minute', 'minutes', 60], ['meter', 'meters', 'centimeter', 'centimeters', 100], ['kilogram', 'kilograms', 'gram', 'grams', 1000]];
@@ -571,8 +598,10 @@ var GC_GAMES = {};
     if (lv === 'U1') return String(k === 2 ? d[3] : d[1] * d[2] * d[3]);
     if (lv === 'U2') return String(k === 0 ? d[2] + d[1] : k === 1 ? d[2] * d[1] : d[2] - d[1]);
     if (lv === 'U3') { var r = UNITS[d[1]][4]; return String(k === 0 ? d[2] * r : d[2]); }
+    if (lv === 'U4') { var c = d.slice(1, 6).map(Number), on = [0, 1, 2, 3, 4].filter(function (i) { return c[i]; });
+      return String(k === 0 ? c[d[6]] : k === 1 ? c.reduce(function (t, x, i) { return t + x * (i + 2); }, 0) : k === 2 ? on[on.length - 1] - on[0] : c[3] + c[4]); }
     return ans(lv, d); };
-  Y.show = function (lv, d) { if (/^U[1-3]$/.test(lv)) return lv + ' ' + d.join(','); return shw(lv, d); };
+  Y.show = function (lv, d) { if (/^U[1-4]$/.test(lv)) return lv + ' ' + d.join(','); return shw(lv, d); };
   Y.masters[VO] = ['U1']; Y.masters[CG] = ['U2']; Y.masters[CV] = ['U3'];
 })(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
@@ -580,8 +609,11 @@ Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 /* one order once per level (MISTAKES 3f): two makers that give the same order and answer keep the first (an order only spoken, one more number, is not the same) */
 function items(id) { if (ITEMS[id]) return ITEMS[id]; var seen = {}; return (ITEMS[id] = BY[id].items().filter(function (d) { var k = Y.show(id, d) + '=>' + Y.answer(id, d) + '|' + d.length; if (seen[k]) return false; seen[k] = 1; return true; })); }
 function norm(s) { return String(s == null ? '' : s).replace(/−/g, '-').replace(/\s+/g, ' ').trim(); }
+/* The levels in LESSON order (v2/app/lessons/LADDER.json, each lesson's levels from games/half.js; a level no lesson opens sits just before the next one).
+   Mixed review comes only from levels before his in this order, never a later lesson or grade (fresh review 2, ingredient 11 f). v2/tests/yard.js remakes it and fails when it is stale. */
+var YORDER = 'K2 K6 K7 K3 K4 K5 K1 A1 A2 A3 A4 A5 A6 AW D7 A7 A8 A9 W3 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D5 W1 D6 D3 D4 W2 R1 R2 R3 R4 Q6 Q1 Q2 Q3 Q4 Q5 V1 M1 M2 M3 M4 M5 M6 X1 Q8 Q7 Q9 V2 V3 V4 V6 M7 N1 V5 X3 X2 Z1 U1 U2 U3 U4 G1';
 window.YARDBANK = {
-  name: Y.name, levels: Y.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name }; }),
+  order: YORDER.split(' '), name: Y.name, levels: Y.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name }; }),
   chapters: Y.chapters, masters: Y.masters, show: Y.show,
   level: function (id) { var l = BY[id]; return l ? { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name, count: items(id).length } : null; },
   /* what the screen may have: the item's numbers (what the order says), never the answer */

@@ -1,0 +1,38 @@
+{
+  "reviewer": "fresh",
+  "build": "6f7dd44bd",
+  "teach": { "a": 4, "b": 4, "c": 4, "d": 4, "e": 4, "f": 2, "overall": 3 },
+  "why": {
+    "a": "Verified: half.js url() passes lv (half.js:499-502); game.js:696 opens the first not-passed level of the lv list, else the first unpassed level with the skill code. 56 of 61 pairs now match skill and range (join->K6, take->K7, tens3->A3, tens4->A4, count->K1,K2, count20->K2, tens1->K5, est2->R3,R4, add4->D3 all trade). 5 do not: two Grade 1 lessons open Grade 2 levels with 2-digit numbers (add3n->D6, story->W1), and three known gaps (g1 pv1 digit worth, pv5c compare, conv6 line plot).",
+    "b": "Rounds are building, keypad or board work judged only by YARDBANK.judge; cmp needs the second place tap; R4 needs a right built estimate before the Close/Far call counts (game.js:506). which/has stay 1-in-3 taps, but PASS 17/20 cannot be guessed.",
+    "c": "One short line on every miss, with the wagon showing his load, ghosts for missing pieces and the wrong place lit; board levels keep the board with wrong digits red and one line (game.js:577, boardMiss 601). Several lines still state the worked answer rather than why his answer is wrong (V2, Q7, X1).",
+    "d": "game.js:592-594: kind = level + wrong place + miss line with numbers removed; re-teach fires on every repeat (>=2), and howTo(it, true) now shows the picture of his order plus the steps. Caveat: for div/big/sum/cmp levels the miss line is the worked answer, so 'kind' collapses to 'any miss of this level' (over-triggers, not under). Send-back to the lesson (F4) not built: not marked down.",
+    "e": "72 levels over 4 yards, story levels, finales per yard, K6/K7 before the mixed K4, R3 then R4. Banks grown (K1/K2 20, Z1 52, G1 40). Still no climb inside a level (pickRun shuffles; easy and hard orders mixed from the first one); K3 and K5 have 9 orders, so a 20-order run deals each twice.",
+    "f": "The 'last three earlier levels even if never played' claim does not hold live. pickRun (game.js:162) keeps only levels on ladder(), and ladder() is limited to ONLY = rungs in /lessons/LESSONS.json, which today lists just the 4 Grade 2 place-value rungs (plus the lesson's own skill code). So a boy sent from almost any lesson gets no mixed review at all (e.g. Q8, V1, M1, G1, D6: nRev 0); only levels sharing his skill code come back (K7<-K6, A4<-A2,A3, R4<-R3). Where review does run (?all=1, or later as LESSONS.json grows), it uses the bank's array order, not lesson order, so it pulls untaught work: V1 (Grade 3 rem3) gets Q8, Q9, X1 (Grade 4); U1-U3 (Grade 5) get G1 (Grade 6 GCF/LCM); K6/K7 (join, take) get K3 make ten, taught later; Q8 (mul5b) gets Q7 (mul5a, which builds on mul5b)."
+  },
+  "pairs": [
+    { "lesson": "g1-math/add3n", "levels": "D6 (code MATH.OPS.L03.05 shared with g2 add3)", "problem": "Lesson adds three single digits within 20 (4 + 5 + 6); D6 is three 2-digit numbers to 99 (Grade 2).", "fix": "New Little Yard level (c0) 'Add three numbers' with single digits, sum to 20, a ten pair inside; half.js lv for add3n." },
+    { "lesson": "g1-math/story", "levels": "W1 (code MATH.OPS.L03.06 shared with g2 word1)", "problem": "Lesson stories are within 20; W1 numbers are 21-68 and 11-39, within 100.", "fix": "New c0 story level within 20 (add or take away), half.js lv for story." },
+    { "lesson": "g1-math/pv1", "levels": "A4, A2", "problem": "Lesson: tell what a digit is worth. A4 (tens plus ones) and A2 (build) never ask the worth of one digit.", "fix": "Level 1 'what is the 4 worth?' level (2-digit, like B3/E2 but tens and ones): tap or load the worth of the lit digit." },
+    { "lesson": "g4-math/pv5c", "levels": "M3", "problem": "Lesson: compare AND order big numbers; M3 only lines up four loads.", "fix": "Add >, <, = orders for 5-6 digit numbers to M3 or a new level before it." },
+    { "lesson": "g5-math/conv6", "levels": "U3", "problem": "Lesson also does fractions on a line plot; U3 is unit changes only.", "fix": "Line-plot level of eighths, or narrow the lesson's game line to units only and say so." }
+  ],
+  "pairs_checked": 61,
+  "words": [
+    { "where": "v2/app/games/yard/help.js:245 and :257 (How to do it, cmp)", "now": "More slabs wins. / 4 hundreds beats 3 hundreds.", "plain": "More slabs is bigger. / 4 hundreds is more than 3 hundreds." },
+    { "where": "v2/app/games/yard/bank.js:139 (A4 level name, Grade 1)", "now": "Tens and Ones: stretch it", "plain": "Tens plus ones" },
+    { "where": "v2/app/games/yard/bank.js:78-81 (J1-J4 level names)", "now": "Jump 100: 1 or 10 more or less", "plain": "10 more, 10 less (J2: 100 more, 100 less)" },
+    { "where": "v2/app/games/yard/bank.js:70 (B2 level name)", "now": "Hundreds Blocks: a zero holds the place", "plain": "A 0 means none of that piece" },
+    { "where": "v2/app/games/yard/bank.js:378 and :527 (X1, X3 names)", "now": "Brackets first / Brackets, then × ÷, then + −", "plain": "Do the ( ) first / ( ) first, then × ÷, then + −  (the lessons say ( ), not brackets)" },
+    { "where": "v2/app/games/yard/bank.js:281 (R4 order)", "now": "Dov got 143 for 98 + 47. Estimate, then check", "plain": "Dov got 143 for 98 + 47. Estimate. Is he close?" },
+    { "where": "v2/app/games/yard/help.js:66 (stretch card, Grade 2)", "now": "Stretch 452. What is each pile worth?", "plain": "Stretch 452: write what each pile is worth." }
+  ],
+  "fixes": [
+    "Mixed review must not depend on LESSONS.json: in pickRun, choose review levels from the levels of the lessons before his lesson on the ladder (the half.js / lesson order), not from ladder() (which is only the approved rungs) and not from bank array order. Never review a level from a later lesson or grade (V1 must not get Q8/Q9/X1; U1-U3 not G1; K6/K7 not K3; Q8 not Q7).",
+    "Give g1-math/add3n and g1-math/story their own Level 1 levels within 20 (they now open Grade 2 levels D6 and W1 with 2-digit numbers), with half.js lv.",
+    "Build the three open levels: Level 1 'what a digit is worth' (g1 pv1), compare for pv5c, line plot for conv6 (or narrow conv6's game line).",
+    "Add a climb inside a level: deal the easier orders first (small numbers, no trade) and the harder ones after 5 right, instead of a flat shuffle.",
+    "Make the 'kind' of a miss the mistake, not the answer: for div/big/sum/cmp record what was wrong (wrong digit in which place, no trade, wrong sign, left over too big) so re-teach targets that step.",
+    "Fix the 7 word lines above (level names are read by the boy too)."
+  ]
+}

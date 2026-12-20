@@ -73,3 +73,30 @@ Next (from the review's list, in order):
 - DONE: g0 count opens K1 then K2 (to 20). D3 (add4): only 3-digit + 3-digit that need a trade (146 orders). M3 (pv5c): 32 line-ups (12 + 20 made the same way). game-mistakes clean, taps M3, D3 ok.
 - STILL OPEN (labelled, not done): est2 "is the answer about right?" order kind (R3); conv6 line plot of eighths (no level); pv1 "what a digit is worth" Level 1 level (opens A4, A2 for now); pv5c compare orders for 5-6 digit numbers; one-line misses on N1 and V5; grow K1-K5, G1, Z1 banks.
 - DONE: one line on a board miss (the line for his first wrong row; else the last line). N1/Q9 miss line in the board's words: 'Row 1: 3,608. Row 2: 108,240. Add: 111,848.'
+- DONE: R4 'Is it about right?' (est2, half.js lv 'R3,R4'): Dov gives an answer; he builds his own estimate, then taps Close or Far off. Half of Dov's answers are right (within one ten/hundred), half 3-4 tens/hundreds away, so the estimate decides. A wrong call: 'Dov says 143. Your estimate is 110. 143 is far off, so he is wrong.' 72 levels; taps R4, R3 ok; looked at 1366 and 390.
+- DONE: bigger banks: K1, K2 20 each (shown, then spoken only), Z1 52, G1 40. K3 (9) and K5 (9) are every fact there is.
+
+## Step: ingredient 11 re-review 2 (yard-m3-teach-2.json: a4 b4 c4 d4 e4 f2, overall 3)
+- f fixed: bank.js YORDER = the levels in LESSON order (LADDER.json + half.js); mixed review comes only from levels before his in it (last six passed + last three before), even with no LESSONS.json ladder. v2/tests/yard.js remakes the order and fails when YORDER is stale (if you add a yard lesson or level, run `YARD_ONLY=taps:K1 node v2/tests/yard.js` and paste the order it prints).
+  Seen: K6→K2, D7→A4/A5, Q8→X1, V1→Q4/Q5, U1→X2/X3, G1→U2.
+- Pairs: g1 add3n → new D7 (three numbers to 20), g1 story → new W3 (stories to 20), both in the Little Yard after A9. 74 levels.
+- Next: the 7 plain-words lines in yard-m3-teach-2.json; then the open pairs (pv1 digit worth, pv5c compare, conv6 line plot); then re-review.
+- DONE: the 7 plain-words lines of re-review 2 ("is bigger", "is more than", level names without 'Jump 100'/'holds the place'/'stretch it' in Level 1, '( ) first' as the lesson says it, R4 'Estimate. Is he close?', stretch card 'write what each pile is worth').
+- DONE: AW 'What is the digit worth?' (g1 pv1, half.js lv 'AW'): 'Which load has a 9 worth 90?' three loads with the same digits, only one has it in that place; miss 'In 95, the 9 is worth 90.'; its own How to do it. 75 levels. Taps test now covers 'has' (AW, B4). Looked at 390.
+- Still open: pv5c compare of 5-6 digit numbers (M3 lines them up; a 'cmp' for big numbers needs signs only, no load); conv6 line plot of eighths (no level).
+- DONE: U4 'A line plot of eighths' (g5 conv6, half.js lv 'U3,U4'): screws, one ✕ each at 2/8-6/8 (a plain chart in the work panel); how many at a mark, all end to end in eighths, longest take away shortest, how many longer than 4/8. 76 levels. Looked at 1366 and 390.
+- pv5c: kept on M3 (line up four big loads). The lesson's big moment is ordering the jars, and every line-up needs its compare rules (more digits is bigger; same digits, from the left). Reason for the reviewer.
+- Next: fresh re-review 3 of ingredient 11.
+
+## Step: ingredient 11 re-review 3 (yard-m3-teach-3.json: a4 b4 c4 d4 e4 f4, overall 4)
+- Its two half.js fixes done: g2 add3 → D6, g2 word1 → W1 (YORDER remade). Its 8 plain-words lines done (G1 counts both rows, D7 '1 + 9 = 10. 10 + 3 = 13.', estimate 'is about', 'Stories', J3/U2/A3/Q6 names, M1 'Write 0 when a place has none').
+- Its open notes, next: >, <, = orders for 5-6 digit numbers (pv5c); a climb inside a level (easier orders first); miss lines that say why HIS answer is wrong, not only the worked answer.
+- DONE: a climb inside each level: the run's orders go from smaller numbers to bigger, shuffled within groups of four (seen: A6 31+10 … 73+4; D3 175+183 … 619+347).
+- DONE: M5/M6 trades are HIS: add, a column of 10 or more lights the box up top and waits for his 1 (another digit is refused: 'Ten or more! Write the 1 up top.'); take away, a top digit too small waits for his tap on the digit to break ('Too few on top. Tap the 5 to break it.'), then the break shows across the zeros. Test makes the trades; looked at 390 (M6) and 1366 (M5).
+
+## NEXT (exact order, 2026-12-20)
+1. pv5c: a few >, <, = orders for 5-6 digit numbers (fresh review 3). Signs only (no loads past 9,999); the place question over 6 places.
+2. Miss lines that say why HIS answer is wrong, not only the worked answer (fresh review 3), starting with sum/div/big levels.
+3. From fresh review 2: finales shown in the world (the cart rolls out, the cornerstone rises); X2 step board; boards for Q5-Q9 and V1/V2; at 390 the trick word must not cover board digits and the V1 sign must show whole; the plan as a floating ring (rule 19).
+4. Then a fresh re-review of all 10 GREAT-GAMES points + ingredient 11 at both sizes. Graphics stays under 4 until art order GAME-E5-4 arrives (HOS QUESTION open).
+Checks: `node docs/v2-all/program/game-mistakes.js yard`; `node docs/v2-all/program/yard-screen-check.js`; `YARD_ONLY=taps:<ids> node v2/tests/yard.js` and `YARD_ONLY=play:<ids> YARD_SHOT=<prefix> ...` (one prefix per list, e.g. taps:M5,M6).

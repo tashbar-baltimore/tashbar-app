@@ -1,0 +1,30 @@
+{
+ "reviewer": "fresh agent rev5",
+ "date": "2026-12-20",
+ "kind": "great-games review (story re-score after the 11 painted chapter payoffs, CHPIC)",
+ "how": "Viewed all 11 art/pics/game-sky-pay-c*.webp on one contact sheet and checked each against CHSTORY/CHPIC. Played the built site (localhost:8765, Playwright, scale 1) at 1366x768 and 390x844: title, map, a full 20-turn run of the last road of chapter 1 (A7 'Make it true: bigger', all earlier c1 roads set passed in localStorage 'sky2'), the GKIT payoff, and the end card (phone). Scratchpad rev5/.",
+ "scores": {
+  "1 story": {"score": 4, "why": "Every chapter now ends on its own painted payoff that matches its CHSTORY line (cheder boys c1, flour cart c2, woodcutters c3, water carriers c4, chuppah c5, siyum table c6, sheep c7, sefarim c8, esrog seller c9, Kiddush Levanah under the moon c10, all islands joined c11); same cast (Reb Ezra, green-shirt bridge builder) in all 11. Opening, per-road lines and mid-chapter lines are in. Only the phone crop below holds it from a firm 5."},
+  "2 suspense": {"score": 4, "why": "Unchanged from rev4: storm, rising practice stretches, a different final road; not re-tested."},
+  "3 movement": {"score": 4, "why": "Unchanged from rev4; payoff has drifting sparkles over the still painting."},
+  "4 graphics": {"score": 4, "why": "The 11 paintings match the game's painted style and the title art; no code-drawn people. The map and world scenes unchanged."},
+  "5 feel": {"score": 4, "why": "Unchanged from rev4; payoff arrives at once after the last beam, one gold Next."},
+  "6 mistakes": {"score": 4, "why": "Unchanged from rev4 (not re-tested this pass)."},
+  "7 new": {"score": 4, "why": "A new painted place and people every chapter lifts this; unchanged otherwise."},
+  "8 progress": {"score": 4, "why": "Map with stars, gear (Rope rails earned on finishing c1, shown on the end card), saved place; all seen working."},
+  "9 sound": {"score": 4, "why": "Unchanged from rev4; voice line spoken on payoff."},
+  "10 skill": {"score": 4, "why": "Unchanged: the answer is the beam; ladder follows the skill."},
+  "11 teaches": {"score": 4, "why": "Unchanged from rev4."}
+ },
+ "page_errors": "none on desktop or phone (pageerror and console error listened for the whole run)",
+ "below4": [],
+ "notes": [
+  "PICTURE CHECK: all 11 are boys and men only, modest dress, no text in the pictures, no other religions' symbols; no rule break. c6 and c11 have many small figures; none looks like a girl or woman at this size.",
+  "PHONE CROP (fix): at 390x844 the payoff shows the picture cropped to its right third (c1: only Reb Ezra's friend in the cheder doorway and a waterfall; the boys, the bridge and the chapter's people are cut off). The chapter payoff is the story's reward, so it does not land on a phone. Fix: in GKIT.payoff (or per-picture) set object-position to about 40-50% x on narrow screens, or fit the painting with 'contain' over the blurred same picture, so the people on the bridge show.",
+  "End card (phone) sits over the 3D world at night while the payoff was a golden-hour painting; harmless, but the chapter picture could stay behind the card.",
+  "END-CARD WORDS: '20 on the Right first time' is a clipped money line; and 'Make it true: bigger: done.' has a double colon. Plain-words rule: change to 'Make it true: bigger is done.' and say what the 20 means.",
+  "Payoff needs the Next tap to reach the end card; fine."
+ ],
+ "verdict": "Story is now 4: the 11 painted payoffs match their chapter lines and pass the picture rules. All 11 ingredients are 4. The game can be called done once the phone crop of the payoff is fixed (it is the one thing a boy on a phone would notice) and the two end-card wording lines are cleaned.",
+ "screens": ["contact sheet of all 11 payoff pictures", "title 1366", "map 1366", "payoff c1 1366 (during and after the run)", "map 390", "payoff c1 390", "end card 390"]
+}

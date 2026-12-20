@@ -71,9 +71,10 @@
      It plays by itself: each painted scene slowly pans, its people step in and move, the guide's voice says its one line, and the next
      scene follows when the voice is done. Skip is always there. Call it from your Start button (that tap lets the browser play sound). */
   /* ground: where the people's feet stand, % up from the bottom of the painting's screen (each painting has its own floor);
+     phone: x (% across the painting) is the part a narrow screen shows, where the people are (default the middle)
      focus: { x, y, zoom } shows one part of a painting (x, y in % of the picture), so one painting can give a close scene on purpose */
   function frame(o) { var f = o.focus || null;
-    return (o.ground != null ? '--gk-g:' + o.ground + '%;' : '') + (f ? '--gk-ox:' + (f.x == null ? 50 : f.x) + '%;--gk-oy:' + (f.y == null ? 50 : f.y) + '%;--gk-z:' + (f.zoom || 1.6) + ';' : ''); }
+    return (o.ground != null ? '--gk-g:' + o.ground + '%;' : '') + (o.phone != null ? '--gk-px:' + o.phone + '%;' : '') + (f ? '--gk-ox:' + (f.x == null ? 50 : f.x) + '%;--gk-oy:' + (f.y == null ? 50 : f.y) + '%;--gk-z:' + (f.zoom || 1.6) + ';' : ''); }
   K.opening = function (o) {
     o = o || {}; var sc = (o.scenes || []).slice(0, 3); if (sc.length < 3) K.warnings.push('opening has ' + sc.length + ' scenes (want 3)');
     sc.forEach(function (s, i) { check('opening', s.line); pic(s.bg);

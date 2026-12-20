@@ -23,15 +23,15 @@ const BOSS = {
   c2: { n: 10, pass: 9, name: 'The Great Cornerstone', tag: 'The quarry’s big day', go: 'Cut the cornerstone!', open: ['The great cornerstone! The city gate needs the biggest stone in the land.', 'Get 9 of 10 before dark.'], win: 'The cornerstone is cut!', winSay: 'The great cornerstone is cut! Off it goes to the city gate.', lose: 'Dark came too soon!' } };
 const Y_CH = { c00: 'The Tiny Yard', c0: 'The Little Yard', c2: 'The Quarry' };
 const bossOf = race => race === true ? 'c1' : race;   /* start(null, true) is still The Gate Raising */
-const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', A6: 'the woodshed', A7: 'the scale house', A8: 'the rope store', A9: 'the tool rack', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
+const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', A6: 'the woodshed', A7: 'the scale house', A8: 'the rope store', AW: 'the book shelf', A9: 'the tool rack', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
   C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash', D1: 'the market stalls', D2: 'the cobbler’s shop', D3: 'the school house', D4: 'the water tower', Q1: 'the quarry face', Q2: 'the stone scales', Q3: 'the quarry ramp',
   /* M3 seat (fresh review yard-m3-all): every level has a site, so every run ends, the plan opens and the opening names it */
   K1: 'the sand box', K2: 'the toy shelf', K3: 'the little cart', K6: 'the swing', K7: 'the bench', K4: 'the bird house', K5: 'the garden steps',
-  D5: 'the shul steps', D6: 'the spice shop', W1: 'the post office', W2: 'the inn', R1: 'the milestone', R2: 'the road sign', R3: 'the toll house',
+  D5: 'the shul steps', D6: 'the spice shop', D7: 'the fruit stand', W3: 'the mail box', W1: 'the post office', W2: 'the inn', R1: 'the milestone', R2: 'the road sign', R3: 'the toll house', R4: 'the weigh bridge',
   Q4: 'the stone sled', Q5: 'the cutting shed', Q6: 'the quarry office', Q7: 'the big pulley', Q8: 'the rock drill', Q9: 'the stone saw', X1: 'the pay table',
   X2: 'the order board', X3: 'the plan room', V1: 'the sharing tables', V2: 'the crate stacks', V3: 'the lime kiln', V4: 'the wagon line', V5: 'the long shed', V6: 'the great store',
   M1: 'the number gate', M2: 'the tall tower', M3: 'the counting house', M4: 'the round yard', M5: 'the adding mill', M6: 'the taking-away mill', M7: 'the lookout',
-  N1: 'the two-row wall', Z1: 'the riddle stone', G1: 'the meeting hall', U1: 'the cube store', U2: 'the map wall', U3: 'the measuring post' };
+  N1: 'the two-row wall', Z1: 'the riddle stone', G1: 'the meeting hall', U1: 'the cube store', U2: 'the map wall', U3: 'the measuring post', U4: 'the screw bins' };
 /* a level added later without a site still gets one (never 'undefined') */
 const siteOf = id => SITES[id] || 'the new site';
 const GEAR = [   /* things he keeps: a rung mastered upgrades his yard, and they change the game */
@@ -159,9 +159,12 @@ function pickRun(lv, race) {
     if (!deck[id] || !deck[id].length) { deck[id] = shuffle(Array.from({ length: n }, (x, j) => j)); if (n > 1 && deck[id][deck[id].length - 1] === last[id]) deck[id].unshift(deck[id].pop()); }
     const i = deck[id].pop(); last[id] = i; return { lv: id, i }; };
   if (race) { const ch = bossOf(race), own = ladder().filter(l => l.ch === ch), ids = (ch === 'c1' || !own.length ? ladder() : own).map(l => l.id), nB = BOSS[ch].n, step = Math.max(1, Math.floor(ids.length / nB)), off = Math.floor(Math.random() * ids.length); for (let k = 0; k < nB; k++) q.push(pick(ids[(off + k * step) % ids.length])); return shuffle(q); }   /* spread over the yard's sites: every site before any comes twice */
-  const L = B.level(lv), lad = ladder().map(l => l.id), before = B.levels.slice(0, L.n).filter(l => lad.indexOf(l.id) >= 0 && l.ch === L.ch || passed(l.id) && lad.indexOf(l.id) >= 0), prev = before.filter(l => passed(l.id)).concat(before.filter(l => !passed(l.id)).slice(-3)), nRev = prev.length ? REVIEW : 0;
-  /* earlier skills come back mixed in (TEACH, PRACTICE, DEEPEN): the levels he passed, and the last three earlier steps of this yard even if he came straight from a lesson and never played them */
+  const L = B.level(lv), lad = ladder().map(l => l.id), ord = B.order || B.levels.map(l => l.id), at = ord.indexOf(lv), before = (at > 0 ? ord.slice(0, at) : []).map(id => B.level(id)), prev = before.filter(l => passed(l.id)).slice(-6).concat(before.filter(l => !passed(l.id)).slice(-3)).filter((l, k, a) => a.indexOf(l) === k), nRev = prev.length ? REVIEW : 0;
+  /* earlier skills come back mixed in (TEACH, PRACTICE, DEEPEN), only from EARLIER lessons in lesson order (B.order): the last six he passed and the last three before this one, even if he came straight from a lesson and never played them; never a later lesson or grade */
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
+  { /* a climb inside the level (fresh review 3, ingredient 11 e): smaller numbers first, bigger ones at the end, shuffled within groups of four so it never feels the same */
+    const size = x => { const it = B.item(x.lv, x.i); return Math.max.apply(null, (it.d || []).map(v => Math.abs(Number(v)) || 0)); };
+    q.sort((x, y) => size(x) - size(y)); for (let g = 0; g < q.length; g += 4) { const part = shuffle(q.slice(g, g + 4)); q.splice(g, part.length, ...part); } }
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(3 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
   return q.slice(0, RUN);
@@ -281,7 +284,7 @@ function panel(it) {
       '<div class="yd-crow yd-cans"><span class="yd-csg"></span>' + Array.from({ length: n }, (_, j) => '<span class="yd-cc yd-cslot" id="cc-s-' + (n - 1 - j) + '"></span>').join('') + '</div><div class="yd-chint" id="chint">Start with the ones ↑</div></div>' +
       '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
-    colsShow(); if (!inp.cols.add) colTrade(-1, true);   /* a trade the ones column needs shows at once */
+    colsShow(); colNeed(); colsShow();   /* a break the ones column needs waits for his tap at once */
   } else if (op === 'big' && it.lv === 'G1') {   /* M3 seat (GREAT-GAMES 10): GCF and LCM the lesson's way: two rows (each number's factors, or its skip-counts); he taps the number both rows share that the order asks for */
     const [k, a, b] = it.d.map(Number), lcm = k === 1, fac = n => Array.from({ length: n }, (_, j) => j + 1).filter(j => n % j === 0);
     const gcd = (x, y) => y ? gcd(y, x % y) : x, L = a * b / gcd(a, b), rowOf = n => lcm ? Array.from({ length: Math.min(16, Math.floor(L / n) + 2) }, (_, j) => n * (j + 1)) : fac(n);   /* the counts go a little past the LCM, so the answer is never the last one shown */
@@ -338,6 +341,7 @@ function panel(it) {
     p.innerHTML = '<div class="yd-tiles' + (op === 'cmp' ? ' yd-signs' : '') + '">' + ch.map(c => '<button class="yd-tile" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
     p.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => send(b.dataset.c, b));
   }
+  if (it.lv === 'U4') p.insertAdjacentHTML('afterbegin', H.plot(it.d));   /* g5 conv6: the line plot sits over his builder */
   const s = $('#send'); if (s) s.onclick = () => sendNow();
 }
 /* one piece on or off the wagon. Past 9 or below 0 the pieces trade, in front of him: that trade is the skill */
@@ -377,10 +381,12 @@ function key(k) {
     $('#pile-' + i).textContent = inp.parts[i] || '?'; SFX.chisel();
     const s = $('#send'); if (s) s.disabled = inp.parts.some(x => x === ''); return; }
   if (inp.cols) { const c = inp.cols;   /* column board: digits go in from the ones column left */
-    if (k === '⌫') c.typed.pop(); else if (c.typed.length < c.n) { const was = c.typed.length; c.typed.push(Number(k)); colTrade(was); }
+    /* M3 review 2 (skill): HE makes each trade. Add: a column of 10 or more lights the box up top and waits for his 1. Take away: a top digit too small waits for him to tap the next digit to break it */
+    if (c.need && k !== '⌫') { if (c.need.kind === 'carry' && k === '1') { colTrade(c.need.col - 1); c.need = null; colNeed(); } else { const h = $('#chint'); if (h) { h.hidden = false; h.textContent = c.need.kind === 'carry' ? 'Ten or more! Write the 1 up top.' : 'Too few on top. Tap the ' + c.need.lend + ' to break it.'; h.classList.remove('yd-cshake'); void h.offsetWidth; h.classList.add('yd-cshake'); } SFX.block(false); } return; }
+    if (k === '⌫') { if (c.need) { c.need = null; colNeed(); } c.typed.pop(); colNeed(true); } else if (c.typed.length < c.n) { const was = c.typed.length; c.typed.push(Number(k)); colNeed(); }
     inp.v = c.typed.slice().reverse().join('').replace(/^0+(?=\d)/, ''); colsShow(); W.relabel(0, inp.v ? fmt(inp.v) : '?');   /* the wagon's sign grows with his number */
     const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel();
-    const s = $('#send'); if (s) s.disabled = !c.typed.length; return; }
+    const s = $('#send'); if (s) s.disabled = !c.typed.length || !!c.need; return; }
   if (k === '⌫') inp.v = inp.v.slice(0, -1); else if (inp.v.length < (inp.op === 'big' ? (cur && cur.lv === 'M7' ? 10 : 7) : 4)) inp.v = (inp.v === '0' ? '' : inp.v) + k;
   const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel(); if (inp.rack) { rackShow(k !== '⌫'); W.relabel(0, inp.v ? fmt(inp.v) : '?'); }
   const s = $('#send'); if (s) s.disabled = !inp.v;
@@ -392,9 +398,21 @@ function colPlan(c) { const carry = [], top = c.a.slice(), brk = []; let ci = 0;
     else if ((top[i] || 0) < (c.b[i] || 0)) { let j = i + 1; while (j < c.n && !top[j]) j++; if (j < c.n) { brk[i] = []; top[j]--; brk[i].push([j, top[j]]); for (let k = j - 1; k > i; k--) { top[k] = 9; brk[i].push([k, 9]); } top[i] += 10; brk[i].push([i, top[i]]); } } }
   return { carry, brk }; }
 function colsShow() { const c = inp.cols; if (!c) return; const at = c.typed.length;
-  const hi = $('#chint'); if (hi) hi.hidden = at > 0;
+  const hi = $('#chint'); if (hi) hi.hidden = at > 0 && !c.need;
   for (let i = 0; i < c.n; i++) { const s = $('#cc-s-' + i); if (s) { s.textContent = i < at ? c.typed[i] : ''; s.classList.toggle('on', i === at); }
     ['a', 'b', 'c'].forEach(r => { const e = $('#cc-' + r + '-' + i); if (e) e.classList.toggle('yd-cnow', i === at); }); } }
+/* what the board waits for from him next: the 1 he carries (add) or the digit he breaks (take away); back: after ⌫, only clear what no longer applies */
+function colNeed(back) { const c = inp.cols; if (!c) return; const pl = colPlan(c), at = c.typed.length;
+  document.querySelectorAll('.yd-cneed').forEach(e => { e.classList.remove('yd-cneed'); e.onclick = null; });
+  if (back) { if (c.add) { for (let j = at + 1; j <= c.n; j++) { const e = $('#cc-c-' + j); if (e) { e.textContent = ''; e.classList.remove('yd-cfly'); } } } return; }
+  if (c.add && at > 0 && pl.carry[at] && !($('#cc-c-' + at) || {}).textContent) c.need = { kind: 'carry', col: at };
+  else if (!c.add && at < c.n && pl.brk[at] && !($('#cc-a-' + pl.brk[at][0][0]) || { dataset: {} }).dataset.was) c.need = { kind: 'break', col: at, lend: c.a[pl.brk[at][0][0]] };
+  if (!c.need) { const h = $('#chint'); if (h) { h.textContent = 'Start with the ones ↑'; h.hidden = at > 0; } return; }
+  const e = c.need.kind === 'carry' ? $('#cc-c-' + c.need.col) : $('#cc-a-' + pl.brk[c.need.col][0][0]); if (!e) return;
+  e.classList.add('yd-cneed'); if (c.need.kind === 'carry') e.textContent = '';
+  else e.onclick = () => { if (!armed || !c.need) return; colTrade(c.need.col - 1); c.need = null; colNeed(); colsShow(); const s = $('#send'); if (s) s.disabled = !c.typed.length; };
+  const h = $('#chint'); if (h) { h.hidden = false; h.textContent = c.need.kind === 'carry' ? 'Ten or more! Write the 1 up top.' : 'Too few on top. Tap the ' + c.need.lend + ' to break it.'; }
+  S.speak(h ? h.textContent : ''); if (c.need.kind === 'carry') { const ct = $('.yd-ctr'); if (ct) ct.hidden = false; } }
 function colTrade(i, quiet) { const c = inp.cols, pl = colPlan(c);
   if (c.add && pl.carry[i + 1]) { const e = $('#cc-c-' + (i + 1)); if (e && !e.textContent) { e.textContent = '1'; e.classList.add('yd-cfly'); tradeSay('Ten ' + PLACE[i] + ' make one ' + PLACE1[i + 1] + '!'); SFX.block(true); } }
   if (!c.add && pl.brk[i + 1]) pl.brk[i + 1].forEach(([j, v]) => { const e = $('#cc-a-' + j); if (e && !e.dataset.was) { e.dataset.was = e.textContent; e.innerHTML = '<s>' + e.textContent + '</s><sup>' + v + '</sup>'; e.classList.add('yd-cfly'); } });
@@ -490,12 +508,21 @@ function cmpTap(i) {
 function send(val, el) {
   if (!armed || !cur) return; armed = false;
   const it = cur, v = B.judge(it.lv, it.i, val), op = it.op;
+  if (it.lv === 'R4' && v.ok && !it.checked) return checkDov(it, val, el);   /* est2: his estimate is right; now he says if Dov's answer is close to it */
   it.sent = val; it.right = v.right;
   if (R && R.answers2 !== undefined && R.answers2.length < 40) R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ms: Math.round(performance.now() - (it.t0 || performance.now())), h: it.helped ? 1 : 0 });   /* for the server's re-check */
   document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
   if (el && el.classList) el.classList.add(v.ok ? 'ok' : 'no');
   if (v.ok) right(it, el); else miss(it, el);
 }
+/* R4 (est2): Dov's answer close to his estimate (within one ten or hundred) is about right; far off is wrong. The estimate decides, not a guess */
+function checkDov(it, val, el) { const d = it.d, est = Number(val), close = Math.abs(d[3] - est) <= d[2], pn = $('#panel'); it.checked = true;
+  if (el && el.classList) el.classList.add('ok'); SFX.block(true); W.setLoad(0, est); W.relabel(0, fmt(est)); const sl = $('#card .yd-slot, #slot'); if (sl) sl.textContent = fmt(est);
+  pn.innerHTML = '<div class="yd-tapw">Your estimate: <b>' + fmt(est) + '</b>. Dov says <b>' + fmt(d[3]) + '</b>.</div><div class="yd-tiles"><button class="yd-tile" data-y="1"><span>Close: he may be right</span></button><button class="yd-tile" data-y="0"><span>Far off: he is wrong</span></button></div>';
+  S.speak('Your estimate is ' + est + '. Dov says ' + d[3] + '. Is he close?'); armed = true;
+  pn.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => { if (!armed) return; const ok = (b.dataset.y === '1') === close; it.checked2 = true;
+    if (!ok) it.badCheck = 'Dov says ' + fmt(d[3]) + '. Your estimate is ' + fmt(est) + '. ' + fmt(d[3]) + (close ? ' is close, so he may be right.' : ' is far off, so he is wrong.');
+    if (ok) return send(val, b); armed = false; it.sent = val; it.right = String(est); R.answers2 && R.answers2.length < 40 && R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ms: 0, h: 0 }); b.classList.add('no'); miss(it, b); }); }
 function proofLane(it) { const op = it.op, d = it.d;
   if (op === 'has') return [d[2], d[3], d[4]].map(String).indexOf(it.right);
   if (op === 'cmp') return d[0] >= d[1] ? 0 : 1;
@@ -564,6 +591,7 @@ function miss(it, el) {
       if (mine >= 0 && mine < 10000 && want < 10000 && mine === Math.floor(mine) && want === Math.floor(want)) { W.setLoad(0, mine, null, undefined, want); W.shot('miss'); W.relabel(0, fmt(it.sent), 'wrong'); }   /* his load, extras tumble off, ghosts where pieces are missing */
       else W.relabel(0, fmt(it.sent), 'wrong'); } }   /* too big for blocks: his number stays crossed out on the wagon's sign; the right one is on the card */
   if (op === 'stretch') { const g = dig(d[0]), mine = String(it.sent || '').split(' + ').map(Number); W.markPlace(0, [0, 1, 2].filter(p => g[p] * [100, 10, 1][p] && mine.indexOf(g[p] * [100, 10, 1][p]) < 0)); W.rock(0); loadLine = H.missSay(it, a); }
+  if (it.badCheck) loadLine = it.badCheck;   /* R4: the estimate was right; the close-or-far call was not */
   const board = boardMiss(it, a); if (board && !loadLine) loadLine = H.missSay(it, a);
   if (board && loadLine.indexOf('\n') >= 0) { const ls = loadLine.split('\n'), row = inp.rows ? [0, 1, 2].find(k => document.querySelector('[id^="nr-' + k + '-"].yd-cbad')) : undefined; loadLine = ls[row != null ? row : ls.length - 1]; }   /* one line: the board shows the rest (fresh review c) */   /* M3 review 2: a board level keeps its board on screen, his wrong digits lit; the card is one short line */
   const h = H.howTo(it), w = $('#why'); w.hidden = false; if (!board) $('#panel').style.visibility = 'hidden';
