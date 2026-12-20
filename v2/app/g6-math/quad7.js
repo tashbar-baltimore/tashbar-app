@@ -127,7 +127,7 @@
   var BIG = PLACES.map(function (o) { var p = o[1]; return G4.shuf({ kind: 'pick', say: 'Where is ' + o[0] + '?', show: grid([[p[0], p[1], 'X']]), opts: [P(p[0], p[1]), P(p[1], p[0]), P(-p[0], p[1])], right: 0, n: P(p[0], p[1]), short: o[0],
     why: '<b>' + P(p[0], p[1]) + '</b>.', pay: P(p[0], p[1]) + '!' }); }).concat([
     { kind: 'pad', n: 7, max: 1, say: 'How far from the boat to the dock?', show: grid([[-5, -2, 'boat'], [2, -2, 'dock']]), short: 'boat to dock', why: '5 left and 2 right: 5 + 2 = <b>7</b>.', pay: '7!' },
-    G4.shuf({ kind: 'pick', say: 'The boat must stay at least 1 mile out. Which one?', show: tell('x is how far out the boat is.'), opts: ['x ≥ 1', 'x > 1', 'x ≤ 1'], right: 0, n: 'x ≥ 1', short: 'at least 1', why: 'At least 1: 1 is allowed. <b>x ≥ 1</b>.', pay: 'x ≥ 1!' })
+    G4.shuf({ kind: 'pick', say: 'Which one says it?', show: tell('The boat must stay at least 1 mile out. x is how far out it is.'), opts: ['x ≥ 1', 'x > 1', 'x ≤ 1'], right: 0, n: 'x ≥ 1', short: 'at least 1', why: 'At least 1: 1 is allowed. <b>x ≥ 1</b>.', pay: 'x ≥ 1!' })
   ]), mi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Zeidy\'s map', run: function bigRun(sc) {
     var hd = G4.bigHead(PIC.scene, PIC.alt, 'Find five places on the map.'); window.__big = { ask: true }; STAGE.item();
