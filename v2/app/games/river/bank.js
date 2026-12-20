@@ -102,7 +102,7 @@
       var r = t[0];
       push(W1, { kind: 'pick', h: 3, t: 'Steer to the biggest.', say: 'Steer to the biggest fraction.', line: rope(1, Math.max(r[1], t[1][1], t[2][1])), right: N(r[0], r[1]),
         cands: [t[1], t[2]].map(function (x) { return { x: N(x[0], x[1]), slip: x[1] > r[1] ? 'bigbottom' : 'compare', why: cmp(x, r) }; }),
-        why: 'Make the bottoms the same. Then the bigger top wins.' });
+        why: 'Make the bottoms the same. Then the bigger top is more.' });
     });
   })();
   /* "3/4 is 9/12. 5/6 is 10/12." : both with the same bottom */
@@ -270,7 +270,7 @@
         { x: N(w * d + a + b, d, 'm'), slip: 'plus', why: 'That is plus. This one takes away.' },
         { x: N(w * 2 * d + a - b, 2 * d, 'm'), slip: 'bottoms', why: 'The bottom stays ' + d + '. Take away the tops only.' },
         { x: N(n + 1, d, 'm'), slip: 'count', why: 'Count again: ' + a + ' − ' + b + ' = ' + (a - b) + '.' }],
-        why: m + ' − ' + b + '/' + d + ': ' + a + ' − ' + b + ' = ' + (a - b) + ', and keep ' + w + '.' });
+        why: m + ' − ' + b + '/' + d + ': ' + a + ' − ' + b + ' = ' + (a - b) + '. Keep the ' + w + ' whole' + (w > 1 ? 's' : '') + '.' });
     });
     /* (f) take away when the top is too small, in afr5's words: change it to a fraction first: 2 1/4 = 9/4; 9/4 − 3/4 = 6/4 = 1 2/4 */
     [[2, 1, 4, 3], [1, 1, 3, 2], [2, 2, 5, 4], [1, 1, 4, 2], [2, 1, 6, 5], [1, 2, 5, 3], [2, 1, 3, 2], [1, 3, 8, 5]].forEach(function (x) {
