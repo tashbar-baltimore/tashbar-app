@@ -72,6 +72,7 @@ const chName = ch => (B.chapters.find(c => c.id === ch) || {}).name || '';
 
 /* ---------- 1. the opening ---------- */
 function title() {
+  W.crew(true);
   W.setChapter('c1'); W.light(Math.min(20, P.docs)); W.shot('title');
   const first = !P.seen;
   const lines = first ? ['Two weeks before Pesach, the tzedakah box is gone from the shul!', 'I am Reb Tzvi of the Herald. Help me read every note in town. One wrong mark can fool everyone.']
@@ -115,6 +116,7 @@ function payoff(ch, line, stars, closed, then, clue) {
 
 /* ---------- 2. the case board: seven places in town, their clues ---------- */
 function board() {
+  W.crew(true);
   const nx = nextStep(); W.setChapter(nx.ch); W.light(0); W.shot('end'); S.speak('');
   const cards = B.chapters.map((c, i) => {
     const ls = chLevels(c.id), done = chDone(c.id), open = i === 0 || chDone(B.chapters[i - 1].id) || ls.some(l => passed(l.id)), here = nx.ch === c.id;
@@ -149,8 +151,9 @@ function start(id, boss) {
   S.mount({ grower: { label: boss ? 'Clue board' : 'Lantern row', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
   SND.preload(); W.dark(0); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
-  ui.innerHTML = '<div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
+  ui.innerHTML = '<img class="cf-host cf-host-l" id="hostT" src="' + PIC.tzvi + '" alt="Reb Tzvi"><img class="cf-host cf-host-r" id="hostB" src="' + PIC.boys + '" alt="Avi and Dov"><div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
   hud(); caseStrip();
+  W.crew(!matchMedia('(min-width:1101px)').matches);
   const st = H.STORY[ch], lines = boss ? [st[0] + ': crack the clue!', 'Get ' + BOSS_PASS + ' of ' + BOSS + ' right. Only one slip, or the trail goes cold!'] : [st[0] + '. ' + st[1], 'Today: ' + stop(B.level(id).name)];
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now use it on the case!'); }
   $('#desk').innerHTML = '<div class="cf-intro">' + bubble(lines) + '</div>';
@@ -261,7 +264,10 @@ function send(val, el) {
   SFX.stamp();
   if (v.ok) right(it, el); else miss(it, el);
 }
+/* REV2/REV3 Movement: Reb Tzvi and the boys stand big beside the desk and answer every note: a hop for a right one, a head shake for a miss */
+function react(k) { ['#hostT', '#hostB'].forEach((q, n) => { const h = $(q); if (!h) return; h.classList.remove('yes', 'no'); void h.offsetWidth; h.style.animationDelay = (n * 0.12) + 's'; h.classList.add(k); }); }
 function right(it, el) {
+  react('yes');
   if (!it.again) R.right++;
   if (!it.again && !R.boss && R.right % NOTE === 0) { const wit = R.right === 2 * NOTE && WITNESS[R.ch];   /* the second note brings the place's witness into the street (GDIR change 7, New) */
     caseStrip(wit ? wit[2] : TZVI[R.right / NOTE - 1] || '', true, wit && wit[1]); if (wit) W.visit(wit[0]); W.note(); SND.play('game-sfx-page', 0.6); }
@@ -328,11 +334,12 @@ function whyCard(it, rv) {   /* the full card, behind "How to do it" after a mis
 function miss(it, el) {
   if (!it.again) { P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
   if (R.boss && !it.again) { R.slips = (R.slips || 0) + 1; if (R.slips > BOSS - BOSS_PASS) R.cold = true; caseStrip(R.cold ? 'The trail went cold. We will find it next time!' : 'Careful! No more slips.'); }   /* REV2 Suspense: the test can be lost */
+  react('no');
   clearTimeout(popT); document.querySelectorAll('.cf-trick').forEach(d => d.remove());   /* CASE-ZOOM note: no streak name over a miss */
   R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); SFX.fizzle(); setTimeout(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
-    const free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x); const j = free.length ? free[Math.floor(Math.random() * free.length)] : it.i;
-    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j), sister: true }); }
+    const free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x); R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) });
+    if (free.length) R.again.push({ at: R.k + 7, it: B.item(it.lv, free[Math.floor(Math.random() * free.length)]), sister: true }); }   /* REV3: no sister note when none is left (never the same note a third time) */
   const rv = B.reveal(it.lv, it.i), d = $('.cf-doc');
   { const mk = it.lv + ':' + mistakeOf(rv); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it; }   /* F1: the same mistake twice: the teaching comes back */
   showOnPaper(it, rv);
@@ -384,7 +391,7 @@ const TEACH = {
 };
 function teachFor(it) {
   const own = H.howTo(it.lv), mixed = R && R.boss || /^(C1|E1|Z1)$/.test(it.lv);
-  if (!mixed) return own;
+  if (!mixed || it.kind === 'type' || /^(M3|X1)$/.test(it.lv)) return own;   /* REV3: a spelling mistake gets its own level's spelling steps */
   const k = mistakeOf(B.reveal(it.lv, it.i)), m = k.startsWith('mark:') ? k.slice(5) : k;
   const key = m.includes('"') ? '"' : m.includes('(') || m.includes(')') ? '(' : m.includes('\u2014') || m.includes('...') ? '\u2014' : TEACH[m] ? m : TEACH[m.charAt(0)] ? m.charAt(0) : null;
   return key ? TEACH[key] : own;
@@ -414,7 +421,7 @@ function finish() {
   if (r.boss) {
     win = ok >= BOSS_PASS; if (win) P.boss[r.ch] = true;
     const closed = win && r.ch === 'c7';
-    html = '<h2>' + (closed ? 'Case closed!' : win ? 'Clue found!' : r.cold ? 'The trail went cold!' : 'Almost!') + '</h2>' + S.finish(win ? 3 : ok >= 7 ? 2 : 1) + '<p class="cf-res">' + ok + ' of ' + BOSS + ' right' + (r.cold ? ', two slips' : '') + '.</p>' +
+    html = '<h2>' + (closed ? 'Case closed!' : win ? 'Clue found!' : r.cold ? 'The trail went cold!' : 'Almost!') + '</h2>' + S.finish(win ? 3 : ok >= 7 ? 2 : 1) + '<p class="cf-res">' + (r.cold ? ok + ' right, then two slips.' : ok + ' of ' + BOSS + ' right.') + '</p>' +
       (win ? '<div class="cf-pin"><small>Pinned to the case board</small><b class="cf-pinned">' + esc(H.CLUE[r.ch]) + '</b></div>' : '<p class="cf-res2">You need ' + BOSS_PASS + '. Try again!</p>') +
       (closed ? '<p class="cf-res2">There was no thief. Reb Ephraim the gabbai moved the box to keep it safe, and one missing comma fooled the whole town. The box is back, full, in time for Pesach!</p>' : '');
     say = closed ? 'Case closed! There was no thief. Reb Ephraim moved the box to keep it safe. One missing comma fooled the whole town!' : win ? 'Clue found! ' + H.CLUE[r.ch] : 'Almost! Try again.';
@@ -440,7 +447,7 @@ function finish() {
 function endCard(r, html, say, win, again) {
   if (FROM) {
     ui.innerHTML = '<div class="cf-end"><div class="cf-endcard">' + html + '<div class="cf-endbtns">' + go('Back to the lesson') + '<button class="cf-plain" id="toboard">' + (win ? 'Play on' : 'Try again') + '</button></div></div></div>';
-    S.speak(say); $('#go').onclick = backToLesson; $('#toboard').onclick = () => { if (!win) return again(); const L = B.level(r.lv), up = L && L.lesson && B.levels.slice(L.n + 1).find(l => l.lesson && !passed(l.id)); if (up) return start(up.id); const n = nextStep(); n.done ? board() : n.boss ? start(null, n.boss) : start(n.lv); };   /* REV2 11e: from a lesson level, Play on climbs the lesson ladder, never back to Grade 2 */
+    S.speak(say); $('#go').onclick = backToLesson; $('#toboard').onclick = () => { if (!win) return again(); const L = B.level(r.lv), up = L && L.lesson && chLevels(L.ch).find(l => !passed(l.id)); if (up) return start(up.id); const n = nextStep(); n.done ? board() : n.boss ? start(null, n.boss) : start(n.lv); };   /* REV2/REV3 11e: from a lesson level, Play on opens his grade's place in town (the map level of the same chapter), never back to Grade 2 and never a lesson he has not had */
     return;
   }
   ui.innerHTML = '<div class="cf-end"><div class="cf-endcard">' + html + '<div class="cf-endbtns">' + go(win ? 'Next' : 'Try again') + '<button class="cf-plain" id="toboard">Case board</button></div></div></div>';
