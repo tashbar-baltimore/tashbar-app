@@ -20,7 +20,9 @@
   var gapPad = function (a, step, gap, say) { var v = a + gap * step;
     return { kind: 'pad', n: v, max: 2, say: say || 'What number is missing?', show: ROW(a, step, 5, gap), short: 'gap ' + a + (step > 0 ? 'up' : 'down') + gap, why: why(a, step, gap) }; };
   /* pick: the right one, one more and one less than it would be (on a row that counts back, one more is the slip) */
-  var gapPick = function (a, step, gap) { var v = a + gap * step, opts = [v, v + 1, v - 1].map(String);   /* the cards on each side are the slips */
+  var gapPick = function (a, step, gap) { var v = a + gap * step, sl = [[1, -1], [1, 2], [-1, -2]][Math.floor(Math.random() * 3)];   /* slips: the cards on each side, or two on one side, so the right card is not always the middle number (MISTAKES M3e) */
+    if (v - 2 < 0) sl = [1, 2];
+    var opts = [v, v + sl[0], v + sl[1]].map(String);
     return G4.shuf({ kind: 'pick', say: 'Which card goes in the gap?', show: ROW(a, step, 5, gap), opts: opts, right: 0, n: opts[0], short: 'pick gap ' + a + (step > 0 ? 'up' : 'down') + gap, why: why(a, step, gap) }); };
   var up = function () { return [R(8, 16), 1, R(1, 3)]; }, dn = function () { return [R(15, 20), -1, R(1, 3)]; };
   var I = { pu: function () { var g = up(); return gapPad(g[0], 1, g[2]); }, pd: function () { var g = dn(); return gapPad(g[0], -1, g[2]); },
