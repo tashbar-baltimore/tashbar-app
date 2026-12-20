@@ -38,3 +38,10 @@
 - r1's game half is now The Picture Train (u1 train).
 - Checks: mistakes k-read 0 found; all 15 played at both sizes, 30 oks, 0 fails.
 - NEXT: second fresh review of K-R1..K-R15 (`docs/v2-all/reviews/kread-rev2.json`); then K-R16..R46 when KR-1 pictures arrive.
+
+### K reading: review 2 (2026-12-20, `docs/v2-all/reviews/kread-rev2.json`) and its fixes
+- Scores: correct 2-4, words 4-5, feel 3 on all 15, pair 3-4. Feel is still below the bar (4): K-R1..R15 are labelled BELOW THE FEEL BAR until a re-review gives 4.
+- Fixed: r1 asks only its own task (no clapping); cup (a mug), top (a dreidel), faucet, cupcake never shown; t's key picture is now tent; new act "hear the sound, tap the letter" in every letter rung (letter mix: two piles, hear-letter, start, letter from memory, hear-letter, shape find); r14 watch-me line reworded; smaller letter cards on a phone.
+- Open: the i pictures (ink, inchworm, iguana) may be named another way; KR-1 has more i pictures? (no: add some in the next order). On a phone the Check button sits just under the fold on letter finds (page scrolls).
+- NEXT for feel: the scene must grow with each right answer in a way a 5-year-old sees (e.g. each right picture walks onto the scene); then review 3.
+- Picture order WS1-2 (30 cards for G1-R22 two-part words and G1-R23 endings) SENT 2026-12-20.
