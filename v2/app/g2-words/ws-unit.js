@@ -157,9 +157,29 @@
     var gi = function (k) { return k % G.length; };
     /* cfg.perLevel (optional, Levels 6-8: 5, so the ladder has 15, STANDARD.md Grades 6-8); every older unit keeps 4 */
     var PER = C.perLevel || 4;
+    /* FILL THE GAP and FIX IT (2026-12-20, WS2's ask; engine pv.js it.parts/it.gap/it.fix): the word is shown in parts, the part its
+       group's rule decides (g.blank) is empty (gap) or wrong (fix); the tiles are that part and the same-sound parts of the other groups,
+       so he must know which spelling this word takes. A look-alike that makes another word of this unit is never a tile. */
+    var keyOf = function (g, w) { if (!g) return null; if (g.blank) { var q = new RegExp(g.blank).exec(w); return q && q[0] ? { index: q.index, 0: q[0] } : null; }   /* no blank: the letters its label names ("short e", "ck") */
+      var t = String(g.tap || '').replace(/^(short|long)\s+/, '').split(/[\s,]+/).filter(function (x) { return /^[a-z]+$/.test(x) && w.indexOf(x) >= 0; })[0]; return t ? { index: w.indexOf(t), 0: t } : null; };
+    var GAPON = !/\/g[6-8]-words\//.test(location.pathname);   /* Levels 6-8 (roots and word parts) keep their own build act (seat WS6) */
+    var ruleOf = function (w) { var g = G[gOf(w)], m = GAPON && keyOf(g, w); if (!m || m[0].length > 4) return null;
+      var MAGIC = /^[aeiouy][^aeiouy]e$/; if (MAGIC.test(m[0])) return null;   /* magic e (o_e) is not one part: those words are spelled whole */
+      var pre = w.slice(0, m.index), post = w.slice(m.index + m[0].length), parts = [pre, m[0], post].filter(Boolean), at = pre ? 1 : 0;
+      var alt = [], ok = function (a) { return a && a !== m[0] && alt.indexOf(a) < 0 && !MAGIC.test(a) && ALL.indexOf(pre + a + post) < 0 && Math.abs(a.length - m[0].length) <= 1; };
+      G.forEach(function (h, j) { if (j === gOf(w)) return; h.words.forEach(function (x) { var q = keyOf(h, x); if (q && ok(q[0])) alt.push(q[0]); }); });
+      /* too few look-alikes: the same part with another vowel (a: e, i, o, u; ance: ence, ince) */
+      shuffle(['a', 'e', 'i', 'o', 'u']).forEach(function (v) { if (alt.length >= 3) return; var k = m[0].search(/[aeiou]/); if (k < 0 || !/^([aeiou]|[aeiou]n[ct]e?)$/.test(m[0])) return;   /* only a short vowel (a: i, o) or an ending like ance (ence): never nonsense like agh */ var a = m[0].slice(0, k) + v + m[0].slice(k + 1); if (ok(a)) alt.push(a); });
+      return alt.length >= 2 ? { parts: parts, at: at, part: m[0], alt: shuffle(alt).slice(0, 3) } : null; };
+    var PART = function (o, w) { var pc = picOf(w); if (pc) o.show = pc; if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
+    var gapItem = function (w) { var r = ruleOf(w); if (!r) return spellHear(w);
+      return PART({ kind: 'spell', n: w, parts: r.parts, gap: [r.at], tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. Put in the missing part.', hear: hearOf(w), why: spellWhy(w), short: 'Fill in "' + w + '"', pay: w + ' is on the word wall!' }, w); };
+    var fixItem = function (w) { var r = ruleOf(w); if (!r) return spellHear(w);
+      return PART({ kind: 'spell', n: w, parts: r.parts, fix: { at: r.at, put: r.alt[0] }, tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. One part is wrong. Tap it, then fix it.', hear: hearOf(w), why: spellWhy(w), short: 'Fix "' + w + '"', pay: 'Fixed: ' + w + '!' }, w); };
+    window.__WSU = { gapItem: gapItem, fixItem: fixItem, ruleOf: ruleOf, ALL: ALL };   /* for checks and looks */
     var LEVELS = [
       { name: 'Level 1: hear it', n: PER, gen: function (k) { return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0)), sameGroup(gi(2))][k]; } },
-      { name: 'Level 2: spell it', n: PER, gen: function (k) { return spellHear(k < G.length ? P(G[k].words) : P(ALL)); } },
+      { name: 'Level 2: spell it', n: PER, gen: function (k) { var w = k < G.length ? P(G[k].words) : P(ALL); return [spellHear, gapItem, fixItem][k % 3](w); } },
       { name: 'Level 3: use it', n: PER, gen: function (k) { return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
     ];
     var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), (C.build && buildFrom()) || rhyme(), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
@@ -220,7 +240,7 @@
     /* A SHORT TRY (HoS 2026-12-20, TEACH-PRACTICE-DEEPEN.md 1): a unit with a scene and a game level gets about 6 acts on the scene
        instead of the 18-step ladder; the Snowline level practices the rest. A unit with no game level keeps the full ladder. */
     var TRY = [{ name: 'Try it', n: 6, gen: function (k) { var w = shuffle(ALL);
-      return [sortItem(4), (C.build && buildFrom(G[0].words)) || spellHear(P(G[0].words)), spellSent(P(Object.keys(SENT))), (C.build && buildFrom(G[1 % G.length].words)) || spellHear(P(G[1 % G.length].words)), sortItem(Math.min(6, ALL.length)), (CLUE && Object.keys(CLUE).length ? spellClue(P(Object.keys(CLUE))) : spellHear(w[0]))][k]; } }];
+      return [sortItem(4), (C.build && buildFrom(G[0].words)) || gapItem(P(G[0].words)), spellSent(P(Object.keys(SENT))), (C.build && buildFrom(G[1 % G.length].words)) || fixItem(P(G[1 % G.length].words)), sortItem(Math.min(6, ALL.length)), (CLUE && Object.keys(CLUE).length ? spellClue(P(Object.keys(CLUE))) : spellHear(w[0]))][k]; } }];
     var SHORT = function () { var h = PV.half && PV.half(); return !!(SCN && h && h.ready); };   /* its Snowline level is there (games/half.js) */
     S.push({ id: 'practice', sec: 'practice', label: SCN ? 'Try it' : 'Practice', run: function (sc) { PV.ladder(sc, SHORT() ? TRY : LEVELS, PV.go); } });
     var PAR = C.par.fix, n = PAR.length;

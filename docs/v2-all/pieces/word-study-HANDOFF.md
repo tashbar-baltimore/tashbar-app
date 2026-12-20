@@ -23,3 +23,4 @@
   (build the word to open the gate), and gates that differ by the rule (ws9: cap / cape / cop, not game / same / name). The intro words
   ("buried in snow", "Slope challenge") are too hard for Grade 1.
 - Next (WS1): a second fresh review of ws8, ws15, ws16b (feel) once WS7 has the spelling step in; then take g1-words off mistakes-baseline.json.
+- 2026-12-20 (WS1): WS2's ask is IN: fill the gap and fix it (CHANGES.md). Played: g2 ws1, ws12; g4 ws5, ws12; g5 ws20; g8 ws3; g1 ws9 (14 oks, 0 fails), reteach path on g4 ws12; mistakes counts unchanged. Split / snap parts already exist (`C.build`). Next for WS1: Level 1 second review after WS7's spelling step; then help where a seat is quiet (Level 3 waits only for its pictures WS3-1/2).

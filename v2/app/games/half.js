@@ -485,7 +485,11 @@
     'g7-math/circ8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L08.02', does: 'around a circle' },
     'g7-math/geo8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L08.03', does: 'volume of prisms and cylinders' },
     'g3-math/dec3': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.FRAC.L06.02', lv: 'T1,T2,T3', does: 'fill the lock to tenths and hundredths' },
-    'g4-math/dec5': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.FRAC.L05.04', lv: 'K1,K2', does: 'thousandths, and which mark is higher' },
+    /* Level 4 Math fractions and decimals (seat G-WATER, docs/v2-all/pieces/G-WATER-HANDOFF.md) -> The River Run, chapter 1 The Upper River (reviews river-rev5/rev6: each pair 4) */
+    'g4-math/efr5': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L05.01', lv: 'W1', does: 'steer to equal fractions on the river ropes' },
+    'g4-math/mix5': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L05.03', lv: 'W2', does: 'steer to mixed numbers past 1' },
+    'g4-math/dec5': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L05.04', lv: 'W3', does: 'steer to decimals to thousandths' },
+    'g4-math/afr5': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L05.02', lv: 'W4', does: 'add and take away fractions, then steer to the answer' },
     'g4-math/adec5': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.OPS.L06.03', lv: 'Q1,Q2', does: 'add and take away decimals' },
     'g5-math/mdec6': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.FRAC.L06.04', lv: 'C1,C2', does: 'times a decimal' },
     'g6-math/dec7': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.OPS.L07.02', lv: 'M1,M2', does: 'times and share by a decimal' },
@@ -625,6 +629,7 @@
     'cable-car': { name: 'The Last Cable Car', pic: '/pics/g1-cable-car-mountain-bg.webp', alt: 'A snowy mountain slope with red cable cars on a cable' },
     'flight': { name: 'The Valley Flight', pic: '/pics/emek-haelah-valley-view.webp', alt: 'A wide green valley of fields between hills' },
     'focus-cart': { name: 'The Fruit Cart', pic: '/pics/g1-harvest-market-bg.webp', alt: 'A farm market with crates of fruit and a wooden cart' },
+    'river': { name: 'The River Run', pic: '/pics/game-harbour-title.webp', alt: 'A harbour town where the river climbs a hill to a stone shul' },
     'bakery': { name: 'The Bakery', pic: '/pics/core-c45-p-bakery.webp', alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery' }
   };
   /* the family's game when nothing names one (a lesson builder fills `game` in its data; this is only the safety net) */

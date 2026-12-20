@@ -28,7 +28,9 @@
 
   /* ---------- the levels ---------- */
   var CH = [
-    { id: 'c1', name: 'The Upper River', levels: ['W1', 'W2', 'W3', 'W4'] }
+    { id: 'c1', name: 'The Upper River', levels: ['W1', 'W2', 'W3', 'W4'] },
+    { id: 'c2', name: 'The Middle River', levels: ['W5', 'W6', 'W7'] },
+    { id: 'c3', name: 'The Lower River', levels: ['W8', 'W9', 'W10'] }
   ];
   var LV = [];
   function level(o) { o.n = LV.length; o.items = []; LV.push(o); return o; }
@@ -38,6 +40,7 @@
      (review 1, ingredient 10). Every candidate has its own why line, written for that choice. */
   function onMark(x, line) { var q = (val(fr(x)) - val(line.lo)) / val(line.tick); return Math.abs(q - Math.round(q)) < 1e-9; }
   function push(L, it) {
+    if (it.line === 'auto') it.line = fit(it);
     var span = val(it.line.hi) - val(it.line.lo), lo = val(it.line.lo), hi = val(it.line.hi), gap = span * (it.kind === 'pick' ? 0.005 : 0.06), rv = val(fr(it.right));
     if (rv < lo - 1e-9 || rv > hi + 1e-9) return false;
     var rm = onMark(it.right, it.line), took = [it.right];
@@ -50,8 +53,8 @@
       took.push(c.x); it.wrong.push(c);
     });
     delete it.cands;
-    if (it.wrong.length !== 2) return false;
-    for (var k = 0; k < L.items.length; k++) if (L.items[k].t === it.t && key(L.items[k].right) === key(it.right)) return false;   /* never the same gate twice in a level */
+    if (it.wrong.length !== 2) { if (typeof RIVERDBG !== 'undefined') RIVERDBG(L.id, it); return false; }
+    for (var k = 0; k < L.items.length; k++) if (L.items[k].t === it.t && key(L.items[k].right) === key(it.right)) { if (typeof RIVERDBG !== 'undefined') RIVERDBG(L.id, it, 'dup'); return false; }   /* never the same gate twice in a level */
     L.items.push(it); return true;
   }
   var NAMES = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve' };
@@ -101,7 +104,7 @@
       var r = t[0];
       push(W1, { kind: 'pick', h: 3, t: 'Steer to the biggest.', say: 'Steer to the biggest fraction.', line: rope(1, Math.max(r[1], t[1][1], t[2][1])), right: N(r[0], r[1]),
         cands: [t[1], t[2]].map(function (x) { return { x: N(x[0], x[1]), slip: x[1] > r[1] ? 'bigbottom' : 'compare', why: cmp(x, r) }; }),
-        why: 'Make the bottoms the same. Then the bigger top wins.' });
+        why: 'Make the bottoms the same. Then the bigger top is more.' });
     });
   })();
   /* "3/4 is 9/12. 5/6 is 10/12." : both with the same bottom */
@@ -269,7 +272,7 @@
         { x: N(w * d + a + b, d, 'm'), slip: 'plus', why: 'That is plus. This one takes away.' },
         { x: N(w * 2 * d + a - b, 2 * d, 'm'), slip: 'bottoms', why: 'The bottom stays ' + d + '. Take away the tops only.' },
         { x: N(n + 1, d, 'm'), slip: 'count', why: 'Count again: ' + a + ' − ' + b + ' = ' + (a - b) + '.' }],
-        why: m + ' − ' + b + '/' + d + ': ' + a + ' − ' + b + ' = ' + (a - b) + ', and keep ' + w + '.' });
+        why: m + ' − ' + b + '/' + d + ': ' + a + ' − ' + b + ' = ' + (a - b) + '. Keep the ' + w + ' whole' + (w > 1 ? 's' : '') + '.' });
     });
     /* (f) take away when the top is too small, in afr5's words: change it to a fraction first: 2 1/4 = 9/4; 9/4 − 3/4 = 6/4 = 1 2/4 */
     [[2, 1, 4, 3], [1, 1, 3, 2], [2, 2, 5, 4], [1, 1, 4, 2], [2, 1, 6, 5], [1, 2, 5, 3], [2, 1, 3, 2], [1, 3, 8, 5]].forEach(function (x) {
@@ -279,6 +282,266 @@
         { x: N(n + d, d, 'm'), slip: 'wholes', why: m + ' is ' + (w * d + a) + '/' + d + '. Take ' + b + '/' + d + ' from that.' },
         { x: N(n - 1, d, 'm'), slip: 'count', why: 'Count again: ' + (w * d + a) + ' − ' + b + ' = ' + n + '.' }],
         why: m + ' = ' + (w * d + a) + '/' + d + '. ' + (w * d + a) + '/' + d + ' − ' + b + '/' + d + ' = ' + n + '/' + d + (n > d ? ' = ' + text(N(n, d, 'm')) : '') + '.' });
+    });
+  })();
+
+  /* ================= CHAPTER 2: The Middle River (Grade 5: g5-math ufr6, mfr6, dfr6) ================= */
+  function wl(hi, step) { var m = []; for (var w = 0; w <= hi; w += step) m.push(N(w, 1, 'm')); return { lo: [0, 1], hi: [hi, 1], tick: [1, 1], marks: m }; }   /* a whole-number rope, labels every 'step' */
+  function lcm(a, b) { return a * b / gcd(a, b); }
+  /* W5 Different bottoms (g5-math/ufr6, MATH.FRAC.L06.01): make the bottoms the same, then add or take away the tops.
+     The lesson's mistake met head-on: adding the bottoms too (1/2 + 1/3 = 2/5). Others: renaming only one fraction; adding tops without renaming. */
+  var W5 = level({ id: 'W5', ch: 'c2', skill: 'MATH.FRAC.L06.01', lesson: 'g5-math/ufr6', name: 'Different bottoms', short: 'Make the bottoms the same' });
+  (function () {
+    var P2 = [[1, 2, 1, 3], [1, 2, 1, 4], [1, 3, 1, 4], [2, 3, 1, 4], [1, 2, 1, 6], [1, 3, 1, 6], [3, 4, 1, 8], [1, 2, 3, 8], [1, 4, 1, 6], [2, 3, 1, 6],
+              [1, 2, 1, 5], [1, 2, 3, 10], [1, 4, 3, 8], [1, 3, 5, 12], [3, 4, 1, 6], [2, 5, 1, 10], [1, 6, 3, 4], [1, 2, 2, 3], [3, 4, 2, 3], [5, 6, 1, 4]];
+    P2.forEach(function (x, xi) {
+      var a = x[0], b = x[1], c = x[2], d = x[3], L = lcm(b, d); if (L > 12) return;
+      var A = a * L / b, C = c * L / d, s = A + C, ren = (b === L ? '' : a + '/' + b + ' is ' + A + '/' + L + '. ') + (d === L ? '' : c + '/' + d + ' is ' + C + '/' + L + '.');
+      var hi = s <= L ? 1 : 2;
+      /* (a) add on a rope cut in the shared bottom */
+      push(W5, { kind: 'spot', h: s > L ? 3 : 2, t: 'Steer to ' + a + '/' + b + ' + ' + c + '/' + d + '.', say: 'Steer to ' + sayF(a, b) + ' plus ' + sayF(c, d) + '.', line: rope(hi, L), right: N(s, L, s > L ? 'm' : 'f'), cands: [
+        { x: N(a + c, b + d), slip: 'bottoms', why: 'Do not add the bottoms. Make them the same.' },
+        { x: N(A + c, L, 'm'), slip: 'one', why: c + '/' + d + ' is ' + C + '/' + L + '. Rename it too.' },
+        { x: N(a + C, L, 'm'), slip: 'one', why: a + '/' + b + ' is ' + A + '/' + L + '. Rename it too.' },
+        { x: N(a + c, L, 'm'), slip: 'tops', why: 'Rename first: ' + A + '/' + L + ' and ' + C + '/' + L + '.' }].concat(
+        (xi % 2 ? [1, -1] : [-1, 1]).map(function (o) { return { x: N(s + o, L, 'm'), slip: 'count', why: 'Count again: ' + A + ' + ' + C + ' = ' + s + '.' }; })),
+        why: (ren + ' ' + A + ' + ' + C + ' = ' + s + '.').trim() });
+      /* (b) the boards: the head-on mistake (bottoms added) next to the right sum */
+      push(W5, { kind: 'pick', h: 1, t: 'Steer to the answer: ' + a + '/' + b + ' + ' + c + '/' + d + '.', say: 'Steer to the answer: ' + sayF(a, b) + ' plus ' + sayF(c, d) + '.', line: rope(hi, L), right: N(s, L, s > L ? 'm' : 'f'), cands: [
+        { x: N(a + c, b + d), slip: 'bottoms', why: 'Do not add the bottoms. Make them the same.' },
+        { x: N(A + c, L, 'm'), slip: 'one', why: c + '/' + d + ' is ' + C + '/' + L + '. Rename it too.' },
+        { x: N(a + C, L, 'm'), slip: 'one', why: a + '/' + b + ' is ' + A + '/' + L + '. Rename it too.' },
+        { x: N(a + c, Math.max(b, d)), slip: 'tops', why: 'Rename first: ' + A + '/' + L + ' and ' + C + '/' + L + '.' }],
+        why: (ren + ' ' + A + ' + ' + C + ' = ' + s + '.').trim() });
+      /* (c) take away: the bigger one first */
+      var big = A >= C ? [a, b, A] : [c, d, C], sm = A >= C ? [c, d, C] : [a, b, A], df = big[2] - sm[2];
+      if (df > 0) push(W5, { kind: 'spot', h: 2, t: 'Steer to ' + big[0] + '/' + big[1] + ' − ' + sm[0] + '/' + sm[1] + '.', say: 'Steer to ' + sayF(big[0], big[1]) + ' take away ' + sayF(sm[0], sm[1]) + '.', line: rope(1, L), right: N(df, L), cands: [
+        { x: N(big[2] - sm[0], L), slip: 'one', why: sm[0] + '/' + sm[1] + ' is ' + sm[2] + '/' + L + '. Rename it too.' },
+        { x: N(big[0] - sm[0], Math.abs(big[1] - sm[1]) || 1), slip: 'bottoms', why: 'Do not take away the bottoms. Make them the same.' },
+        { x: N(df + 1, L), slip: 'count', why: 'Count again: ' + big[2] + ' − ' + sm[2] + ' = ' + df + '.' },
+        { x: N(df - 1, L), slip: 'count', why: 'Count again: ' + big[2] + ' − ' + sm[2] + ' = ' + df + '.' }],
+        why: (big[1] === L ? '' : big[0] + '/' + big[1] + ' is ' + big[2] + '/' + L + '. ') + (sm[1] === L ? '' : sm[0] + '/' + sm[1] + ' is ' + sm[2] + '/' + L + '. ') + big[2] + ' − ' + sm[2] + ' = ' + df + '.' });
+    });
+    /* (d) a mixed number plus a fraction with another bottom */
+    [[1, 1, 2, 1, 3], [1, 1, 4, 1, 2], [2, 1, 3, 1, 6], [1, 2, 3, 1, 4], [2, 1, 2, 3, 8], [1, 1, 6, 2, 3], [1, 3, 4, 1, 8], [2, 1, 4, 1, 3]].forEach(function (x, xi) {
+      var w = x[0], a = x[1], b = x[2], c = x[3], d = x[4], L = lcm(b, d), A = a * L / b, C = c * L / d, n = w * L + A + C;
+      push(W5, { kind: 'spot', h: 3, t: 'Steer to ' + w + ' ' + a + '/' + b + ' + ' + c + '/' + d + '.', say: 'Steer to ' + say(N(w * b + a, b, 'm')) + ' plus ' + sayF(c, d) + '.', line: rope(3, L), right: N(n, L, 'm'), cands: [
+        { x: N(w * L + A + c, L, 'm'), slip: 'one', why: c + '/' + d + ' is ' + C + '/' + L + '. Rename it too.' },
+        { x: N(w * L + a + C, L, 'm'), slip: 'one', why: a + '/' + b + ' is ' + A + '/' + L + '. Rename it too.' },
+        { x: N(n + L, L, 'm'), slip: 'whole', why: 'Keep the ' + w + ' whole' + (w > 1 ? 's' : '') + '. Add the parts.' },
+        { x: N(n - L, L, 'm'), slip: 'whole', why: 'Keep the ' + w + ' whole' + (w > 1 ? 's' : '') + '. Add the parts.' }],
+        why: a + '/' + b + ' + ' + c + '/' + d + ' = ' + A + '/' + L + ' + ' + C + '/' + L + ' = ' + (A + C) + '/' + L + '. Add the ' + w + '.' });
+    });
+  })();
+
+  /* W6 Multiply fractions (g5-math/mfr6, MATH.FRAC.L06.02): tops times tops, bottoms times bottoms; a whole number is over 1.
+     The lesson's mistake met head-on: "times always makes it bigger" (1/2 × 8 = 16). Others: adding instead; multiplying only the tops. */
+  var W6 = level({ id: 'W6', ch: 'c2', skill: 'MATH.FRAC.L06.02', lesson: 'g5-math/mfr6', name: 'Multiply fractions', short: 'Tops times tops' });
+  (function () {
+    [[1, 2, 1, 3], [1, 2, 3, 4], [2, 3, 1, 4], [1, 3, 1, 4], [1, 2, 1, 6], [2, 3, 1, 2], [3, 4, 1, 3], [1, 2, 5, 6], [1, 4, 2, 3], [1, 2, 1, 5], [3, 5, 1, 2], [1, 3, 2, 4]].forEach(function (x, xi) {
+      var a = x[0], b = x[1], c = x[2], d = x[3], T = a * c, D = b * d; if (D > 12) return;
+      var rule = a + '/' + b + ' × ' + c + '/' + d + ': ' + a + ' × ' + c + ' = ' + T + ', ' + b + ' × ' + d + ' = ' + D + '.';
+      /* (a) on a rope cut in b × d parts */
+      push(W6, { kind: 'spot', h: 2, t: 'Steer to ' + a + '/' + b + ' × ' + c + '/' + d + '.', say: 'Steer to ' + sayF(a, b) + ' times ' + sayF(c, d) + '.', line: rope(1, D), right: N(T, D), cands: [
+        { x: N(a + c, D), slip: 'add', why: 'Times, not plus: ' + a + ' × ' + c + ' = ' + T + '.' },
+        { x: N(a + c, b + d), slip: 'add', why: 'That adds. Multiply: tops times tops.' }].concat(
+        (xi % 2 ? [1, -1, 2] : [-1, 1, 2]).map(function (o) { return { x: N(T + o, D), slip: 'count', why: 'Tops times tops: ' + a + ' × ' + c + ' = ' + T + '.' }; })),
+        why: rule });
+      /* (b) the boards */
+      push(W6, { kind: 'pick', h: 1, t: 'Steer to the answer: ' + a + '/' + b + ' × ' + c + '/' + d + '.', say: 'Steer to the answer: ' + sayF(a, b) + ' times ' + sayF(c, d) + '.', line: rope(1, D), right: N(T, D), cands: [
+        { x: N(a + c, b + d), slip: 'add', why: 'That adds. Multiply: tops times tops.' },
+        { x: N(a + c, D), slip: 'add', why: 'Times, not plus: ' + a + ' × ' + c + ' = ' + T + '.' },
+        { x: N(T, b + d), slip: 'bottoms', why: 'Bottoms times bottoms too: ' + b + ' × ' + d + ' = ' + D + '.' },
+        { x: N(T, Math.max(b, d)), slip: 'bottoms', why: 'Bottoms times bottoms too: ' + b + ' × ' + d + ' = ' + D + '.' }],
+        why: rule });
+    });
+    /* (c) a fraction times a whole number: the whole is over 1; the answer on a rope 0 to 3 */
+    [[3, 4, 2], [2, 3, 2], [1, 2, 3], [3, 4, 3], [2, 5, 3], [5, 6, 2], [1, 3, 4], [3, 8, 4], [1, 4, 6], [2, 3, 4]].forEach(function (x, xi) {
+      var a = x[0], b = x[1], w = x[2], T = a * w;
+      push(W6, { kind: 'spot', h: 2, t: 'Steer to ' + a + '/' + b + ' × ' + w + '.', say: 'Steer to ' + sayF(a, b) + ' times ' + w + '.', line: rope(3, b), right: N(T, b, 'm'), cands: [
+        { x: N(a + w * b, b, 'm'), slip: 'add', why: 'Times, not plus. ' + w + ' is ' + w + '/1.' },
+        { x: N(a, b, 'm'), slip: 'bottom', why: w + ' is ' + w + '/1. The bottom times 1 stays ' + b + '.' }].concat(
+        (xi % 2 ? [1, -1] : [-1, 1]).map(function (o) { return { x: N(T + o, b, 'm'), slip: 'count', why: a + ' × ' + w + ' = ' + T + '. So ' + T + '/' + b + '.' }; })),
+        why: a + '/' + b + ' × ' + w + '/1 = ' + T + '/' + b + (T > b ? ' = ' + text(N(T, b, 'm')) : '') + '.' });
+    });
+    /* (d) the head-on mistake: times a fraction makes it SMALLER (half of 8 is 4, not 16) */
+    [[1, 2, 8], [1, 2, 6], [1, 3, 6], [1, 4, 8], [3, 4, 4], [2, 3, 6], [1, 2, 10], [1, 4, 12]].forEach(function (x) {
+      var a = x[0], b = x[1], w = x[2], T = a * w / b;
+      push(W6, { kind: 'pick', h: 3, t: 'Steer to ' + a + '/' + b + ' × ' + w + '.', say: 'Steer to ' + sayF(a, b) + ' times ' + w + '.', line: wl(16, 4), right: N(T, 1, 'm'), cands: [
+        { x: N(w * b / a, 1, 'm'), slip: 'bigger', why: 'Times a part makes it smaller: ' + a + '/' + b + ' of ' + w + '.' },
+        { x: N(w + 1, 1, 'm'), slip: 'bigger', why: 'Times a part makes it smaller: ' + a + '/' + b + ' of ' + w + '.' },
+        { x: N(w, 1, 'm'), slip: 'same', why: a + '/' + b + ' of ' + w + ' is less than ' + w + '.' }],
+        why: a + '/' + b + ' of ' + w + ' is ' + T + '. It is smaller than ' + w + '.' });
+    });
+  })();
+
+  /* W7 Divide (g5-math/dfr6, MATH.FRAC.L06.03): flip the number you divide by, then multiply. Unit fractions only.
+     The lesson's mistake met head-on: 4 ÷ 1/3 = 4/3 (times the fraction instead of flipping it). */
+  var W7 = level({ id: 'W7', ch: 'c2', skill: 'MATH.FRAC.L06.03', lesson: 'g5-math/dfr6', name: 'Divide fractions', short: 'Flip, then multiply' });
+  (function () {
+    /* (a) a unit fraction shared by a whole number: 1/b ÷ w = 1/(b × w), on a rope cut in b × w parts */
+    [[2, 2], [2, 3], [3, 2], [2, 4], [4, 2], [3, 3], [2, 5], [5, 2], [3, 4], [4, 3], [2, 6], [6, 2]].forEach(function (x, xi) {
+      var b = x[0], w = x[1], D = b * w;
+      push(W7, { kind: 'spot', h: 1, t: 'Steer to 1/' + b + ' ÷ ' + w + '.', say: 'Steer to ' + sayF(1, b) + ' divided by ' + w + '.', line: rope(2, D), right: N(1, D), cands: [
+        { x: N(w, b, 'm'), slip: 'times', why: 'That is times ' + w + '. Flip ' + w + ' to 1/' + w + '.' },
+        { x: N(2, D), slip: 'count', why: '1/' + b + ' × 1/' + w + ' = 1/' + D + '.' },
+        { x: N(3, D), slip: 'count', why: '1/' + b + ' × 1/' + w + ' = 1/' + D + '.' }],
+        why: '1/' + b + ' ÷ ' + w + ' = 1/' + b + ' × 1/' + w + ' = 1/' + D + '.' });
+      /* (b) the boards for the same */
+      push(W7, { kind: 'pick', h: 2, t: 'Steer to the answer: 1/' + b + ' ÷ ' + w + '.', say: 'Steer to the answer: ' + sayF(1, b) + ' divided by ' + w + '.', line: rope(2, D), right: N(1, D), cands: [
+        { x: N(w, b, 'm'), slip: 'times', why: 'That is times ' + w + '. Flip ' + w + ' to 1/' + w + '.' },
+        { x: N(1, b + w), slip: 'add', why: 'Multiply the bottoms: ' + b + ' × ' + w + ' = ' + D + '.' },
+        { x: N(b, w, 'm'), slip: 'flipfrac', why: 'Flip the number you divide by: ' + w + ', not 1/' + b + '.' }],
+        why: '1/' + b + ' ÷ ' + w + ' = 1/' + b + ' × 1/' + w + ' = 1/' + D + '.' });
+    });
+    /* (c) a whole number divided by a unit fraction: w ÷ 1/b = w × b (how many 1/b in w), on a rope 0 to 16 */
+    [[4, 3], [2, 4], [3, 2], [5, 2], [3, 4], [4, 2], [2, 3], [6, 2], [5, 3], [3, 3], [4, 4], [2, 5], [7, 2], [3, 5]].forEach(function (x, xi) {
+      var w = x[0], b = x[1], T = w * b;
+      push(W7, { kind: 'pick', h: xi % 2 ? 3 : 2, t: 'Steer to the answer: ' + w + ' ÷ 1/' + b + '.', say: 'Steer to the answer: ' + w + ' divided by ' + sayF(1, b) + '.', line: wl(16, 4), right: N(T, 1, 'm'), cands: [
+        { x: N(w, b, 'm'), slip: 'times', why: 'That is times 1/' + b + '. Flip it: ' + w + ' × ' + b + '.' },
+        { x: N(w + b, 1, 'm'), slip: 'add', why: 'Flip 1/' + b + ' to ' + b + '. Then multiply: ' + w + ' × ' + b + '.' },
+        { x: N(b, w, 'm'), slip: 'flipfrac', why: 'Flip 1/' + b + ' to ' + b + '. Then ' + w + ' × ' + b + '.' }],
+        why: w + ' ÷ 1/' + b + ' = ' + w + ' × ' + b + ' = ' + T + '. ' + T + ' ' + PARTS[b][1] + ' fit in ' + w + '.' });
+      if (xi % 2 === 0 && T <= 12) push(W7, { kind: 'spot', h: 3, t: 'Steer to ' + w + ' ÷ 1/' + b + '.', say: 'Steer to ' + w + ' divided by ' + sayF(1, b) + '.', line: wl(12, 2), right: N(T, 1, 'm'), cands: [
+        { x: N(w + b, 1, 'm'), slip: 'add', why: 'Flip 1/' + b + ' to ' + b + '. Then multiply: ' + w + ' × ' + b + '.' },
+        { x: N(T + w, 1, 'm'), slip: 'count', why: 'How many ' + PARTS[b][1] + ' in ' + w + '? ' + w + ' × ' + b + '.' },
+        { x: N(T - w, 1, 'm'), slip: 'count', why: 'How many ' + PARTS[b][1] + ' in ' + w + '? ' + w + ' × ' + b + '.' }],
+        why: w + ' ÷ 1/' + b + ' = ' + w + ' × ' + b + ' = ' + T + '.' });
+    });
+  })();
+
+  /* ================= CHAPTER 3: The Lower River (decimals: g4-math adec5, g5-math mdec6, g6-math dec7) ================= */
+  /* a decimal rope in thousandths: lo to hi, a cork every 'step', a board every 'lab' (shown with p places) */
+  function dr(lo, hi, step, lab, p) { var m = []; for (var v = lo; v <= hi + 1e-9; v += lab) m.push(N(v, 1000, 'd', p || 0)); return { lo: [lo, 1000], hi: [hi, 1000], tick: [step, 1000], marks: m }; }
+  function D(v, p) { return N(Math.round(v * 1000), 1000, 'd', p); }   /* a decimal from its value, shown with p places */
+  /* a pick rope (it runs in the mist) just long enough for every board: a point in the wrong place lands far away */
+  function fit(it) { var m = val(fr(it.right)); (it.cands || []).forEach(function (c) { m = Math.max(m, val(fr(c.x))); }); var H = [1, 2, 5, 10, 20, 50, 100, 200, 500].filter(function (h) { return h >= m; })[0] || 1000; return dr(0, H * 1000, H * 50, H * 250, 0); }
+  function Dn(v) { v = Math.round(v * 1000) / 1000; return D(v, dp(v)); }   /* shown with just the places it needs */
+  function dp(x) { var t = String(x).split('.')[1]; return t ? t.length : 0; }
+  /* W8 Add and take away decimals (g4-math/adec5, MATH.OPS.L06.03): line up the points.
+     The lesson's mistake met head-on: lining up the right edges (2.5 + 1.25 = 1.50). Others: no carry; taking the small digit from the big one. */
+  var W8 = level({ id: 'W8', ch: 'c3', skill: 'MATH.OPS.L06.03', lesson: 'g4-math/adec5', name: 'Add decimals', short: 'Line up the points' });
+  (function () {
+    /* (a) tenths plus tenths with a carry, on a rope of two wholes cut in tenths */
+    [[2.7, 1.5], [1.8, 2.6], [3.4, 1.9], [2.6, 2.6], [1.7, 1.4], [3.5, 0.8], [2.9, 1.3], [1.6, 2.7], [0.9, 2.4], [3.8, 0.7]].forEach(function (x, xi) {
+      var a = x[0], b = x[1], s = Math.round((a + b) * 10) / 10, lo = Math.floor(s) - 1, nc = Math.round((s - 1) * 10) / 10, o = xi % 2 ? 0.2 : -0.2;
+      push(W8, { kind: 'spot', h: 1, t: 'Steer to ' + a + ' + ' + b + '.', say: 'Steer to ' + say(D(a, 1)) + ' plus ' + say(D(b, 1)) + '.', line: dr(lo * 1000, (lo + 2) * 1000, 100, 1000, 0), right: D(s, 1), cands: [
+        { x: D(nc, 1), slip: 'carry', why: 'The tenths make more than 1. Carry 1.' },
+        { x: D(Math.round((s + o) * 10) / 10, 1), slip: 'count', why: 'Count the tenths again.' },
+        { x: D(Math.round((s - o) * 10) / 10, 1), slip: 'count', why: 'Count the tenths again.' }],
+        why: a + ' + ' + b + ' = ' + s + '.' });
+    });
+    /* (b) the head-on mistake: one place against two; the boards, then the rope 0 to 5 */
+    [[2.5, 1.25], [1.4, 2.35], [3.2, 1.45], [0.6, 2.15], [2.3, 1.62], [1.5, 3.25], [0.8, 1.15], [2.1, 2.48]].forEach(function (x) {
+      var a = x[0], b = x[1], s = Math.round((a + b) * 100) / 100, edge = Math.round((a / 10 + b) * 100) / 100, z = Math.round((Math.floor(a) + (a % 1) / 10 + b) * 100) / 100;
+      push(W8, { kind: 'pick', h: 2, t: 'Steer to ' + a + ' + ' + b + '.', say: 'Steer to ' + say(D(a, 1)) + ' plus ' + say(D(b, 2)) + '.', line: dr(0, 5000, 250, 1000, 0), right: D(s, 2), cands: [
+        { x: D(edge, 2), slip: 'edge', why: 'Line up the points, not the ends.' },
+        { x: D(z, 2), slip: 'zero', why: a + ' is ' + a.toFixed(2) + '. The 0 goes at the end.' },
+        { x: D(s + 1, 2), slip: 'count', why: 'Add the wholes again.' }],
+        why: a.toFixed(2) + ' + ' + b + ' = ' + s.toFixed(2) + '. Points in a line.' });
+    });
+    /* (c) take away with a trade, on the tenths rope */
+    [[5.2, 1.7], [4.3, 1.8], [6.1, 2.4], [3.4, 1.6], [5.5, 2.9], [4.2, 0.5], [6.3, 3.7], [3.1, 1.4]].forEach(function (x, xi) {
+      var a = x[0], b = x[1], d = Math.round((a - b) * 10) / 10, at = Math.round(a * 10) % 10, bt = Math.round(b * 10) % 10, wrongT = Math.floor(a) - Math.floor(b) + Math.abs(at - bt) / 10, lo = Math.floor(d), o = xi % 2 ? 0.2 : -0.2;
+      push(W8, { kind: 'spot', h: 2, t: 'Steer to ' + a + ' − ' + b + '.', say: 'Steer to ' + say(D(a, 1)) + ' take away ' + say(D(b, 1)) + '.', line: dr(Math.max(0, lo) * 1000, (Math.max(0, lo) + 2) * 1000, 100, 1000, 0), right: D(d, 1), cands: [
+        { x: D(Math.round(wrongT * 10) / 10, 1), slip: 'flip', why: at + ' tenths take ' + bt + '? Trade 1 whole first.' },
+        { x: D(Math.round((d + o) * 10) / 10, 1), slip: 'count', why: 'Count the tenths again.' },
+        { x: D(Math.round((d - o) * 10) / 10, 1), slip: 'count', why: 'Count the tenths again.' }],
+        why: a + ' − ' + b + ' = ' + d + '.' });
+    });
+    /* (d) take away from a whole number: the whole is 5.0 */
+    [[5, 1.3], [4, 2.6], [6, 3.4], [3, 1.8], [7, 2.5], [5, 0.7], [4, 1.25], [6, 2.75]].forEach(function (x) {
+      var w = x[0], b = x[1], p = dp(b), d = Math.round((w - b) * 1000) / 1000, keep = Math.round((Math.floor(w - b) + (b % 1)) * 1000) / 1000;
+      push(W8, { kind: 'pick', h: 3, t: 'Steer to ' + w + ' − ' + b + '.', say: 'Steer to ' + w + ' take away ' + say(D(b, p)) + '.', line: dr(0, 8000, 500, 1000, 0), right: D(d, p), cands: [
+        { x: D(keep, p), slip: 'whole', why: w + ' is ' + w + '.' + (p === 2 ? '00' : '0') + '. Take from the 0s too.' },
+        { x: D(Math.round((w - Math.floor(b) - (b % 1)) * 1000) / 1000 + 1, p), slip: 'count', why: 'Take away the wholes again.' },
+        { x: D(Math.round((d - 1) * 1000) / 1000, p), slip: 'count', why: 'Take away the wholes again.' }],
+        why: w + '.' + (p === 2 ? '00' : '0') + ' − ' + b + ' = ' + d.toFixed(p) + '.' });
+    });
+  })();
+
+  /* W9 Multiply and divide decimals (g5-math/mdec6, MATH.FRAC.L06.04): × or ÷ by 10 moves the point; multiply as if no points, then count the digits.
+     The lesson's mistake met head-on: counting only one point's digits (1.5 × 0.3 = 4.5). The ropes run long, so a point in the wrong place lands far away. */
+  var W9 = level({ id: 'W9', ch: 'c3', skill: 'MATH.FRAC.L06.04', lesson: 'g5-math/mdec6', name: 'Multiply decimals', short: 'Put the point in the right place' });
+  (function () {
+    /* (a) times 10: the point moves one place */
+    [[4.5, 10], [3.2, 10], [2.7, 10], [0.45, 10], [0.32, 10], [1.6, 10], [0.28, 10], [3.9, 10]].forEach(function (x) {
+      var a = x[0], k = x[1], r = Math.round(a * k * 100) / 100;
+      push(W9, { kind: 'pick', h: 1, t: 'Steer to ' + a + ' × ' + k + '.', say: 'Steer to ' + say(Dn(a, dp(a))) + ' times ' + k + '.', line: 'auto', right: Dn(r, dp(r)), cands: [
+        { x: Dn(Math.round(a / k * 10000) / 10000, dp(a) + (k === 10 ? 1 : 2)), slip: 'way', why: 'Times ' + k + ' makes it bigger. Move the point right.' },
+        { x: Dn(Math.round(a * k * k * 100) / 100, 0), slip: 'places', why: 'Times ' + k + ': move the point ' + (k === 10 ? '1 place' : '2 places') + '.' },
+        { x: D(a, dp(a) + 1), slip: 'zero', why: 'A 0 at the end changes nothing. Move the point.' }],
+        why: a + ' × ' + k + ' = ' + r + '. The point moved ' + (k === 10 ? '1 place' : '2 places') + ' right.' });
+    });
+    /* (b) a decimal times a whole: multiply, then one place after the point */
+    [[1.5, 3], [2.4, 2], [1.2, 4], [3.5, 2], [0.8, 6], [1.6, 3], [2.3, 4], [0.7, 5]].forEach(function (x, xi) {
+      var a = x[0], w = x[1], r = Math.round(a * w * 10) / 10, n = Math.round(a * 10) * w;
+      push(W9, { kind: 'pick', h: 2, t: 'Steer to the answer: ' + a + ' × ' + w + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + w + '.', line: 'auto', right: Dn(r, 1), cands: [
+        { x: Dn(n, 0), slip: 'point', why: Math.round(a * 10) + ' × ' + w + ' = ' + n + '. Put the point back: 1 place.' },
+        { x: Dn(n / 100, 2), slip: 'point', why: a + ' has 1 place after the point, not 2.' }],
+        why: Math.round(a * 10) + ' × ' + w + ' = ' + n + '. 1 place after the point: ' + r + '.' });
+      /* (b2) on the rope cut in tenths: times the whole part only is the slip */
+      var lo = Math.max(0, Math.floor(r) - 1), o = xi % 2 ? 0.2 : -0.2;
+      push(W9, { kind: 'spot', h: 2, t: 'Steer to ' + a + ' × ' + w + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + w + '.', line: dr(lo * 1000, (lo + 2) * 1000, 100, 1000, 0), right: Dn(r, 1), cands: [
+        { x: Dn(Math.floor(a) * w + (a % 1), 1), slip: 'part', why: 'Times the ' + Math.round((a % 1) * 10) / 10 + ' too.' },
+        { x: Dn(Math.round((r + o) * 10) / 10, 1), slip: 'count', why: Math.round(a * 10) + ' × ' + w + ' = ' + n + ' tenths.' },
+        { x: Dn(Math.round((r - o) * 10) / 10, 1), slip: 'count', why: Math.round(a * 10) + ' × ' + w + ' = ' + n + ' tenths.' }],
+        why: a + ' × ' + w + ' = ' + r + '.' });
+    });
+    /* (c) the head-on mistake: decimal times decimal: count the places in BOTH */
+    [[1.5, 0.3], [2.4, 0.2], [1.2, 0.4], [3.5, 0.2], [0.8, 0.6], [1.6, 0.3], [2.5, 0.5], [0.7, 0.5]].forEach(function (x) {
+      var a = x[0], b = x[1], n = Math.round(a * 10) * Math.round(b * 10), r = n / 100;
+      push(W9, { kind: 'pick', h: 3, t: 'Steer to ' + a + ' × ' + b + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + say(Dn(b, 1)) + '.', line: 'auto', right: Dn(r, 2), cands: [
+        { x: Dn(n / 10, 1), slip: 'count', why: 'Count the places in both: 1 + 1 = 2.' },
+        { x: Dn(n / 1000, 3), slip: 'count', why: 'Count the places in both: 1 + 1 = 2.' }],
+        why: Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + n + '. 2 places: ' + r.toFixed(2) + (String(r) !== r.toFixed(2) ? ' = ' + r : '') + '.' });
+    });
+    /* (d) a decimal shared by a whole number: the point stays above */
+    [[4.8, 4], [3.6, 3], [6.4, 2], [2.5, 5], [7.2, 6], [4.2, 3], [9.6, 4], [5.5, 5]].forEach(function (x) {
+      var a = x[0], w = x[1], r = Math.round(a / w * 100) / 100;
+      push(W9, { kind: 'pick', h: 2, t: 'Steer to ' + a + ' ÷ ' + w + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' divided by ' + w + '.', line: 'auto', right: Dn(r, dp(r)), cands: [
+        { x: Dn(Math.round(r * 10 * 100) / 100, dp(r) > 1 ? 1 : 0), slip: 'point', why: 'The point goes straight up into the answer.' },
+        { x: Dn(Math.round(r / 10 * 1000) / 1000, dp(r) + 1), slip: 'point', why: 'The point goes straight up into the answer.' }],
+        why: a + ' ÷ ' + w + ' = ' + r + '.' });
+    });
+  })();
+
+  /* W10 Times and share by a decimal (g6-math/dec7, MATH.OPS.L07.02): count the places; to divide by a decimal, move both points.
+     The lesson's mistake met head-on: 0.3 × 0.2 = 0.6. */
+  var W10 = level({ id: 'W10', ch: 'c3', skill: 'MATH.OPS.L07.02', lesson: 'g6-math/dec7', name: 'Decimals times decimals', short: 'Count the places, move the points' });
+  (function () {
+    /* (a) the head-on mistake: tenths times tenths are hundredths */
+    [[0.3, 0.2], [0.4, 0.2], [0.5, 0.3], [0.2, 0.2], [0.6, 0.4], [0.7, 0.3], [0.8, 0.5], [0.9, 0.2], [0.4, 0.4], [0.6, 0.3]].forEach(function (x) {
+      var a = x[0], b = x[1], n = Math.round(a * 10) * Math.round(b * 10), r = n / 100;
+      push(W10, { kind: 'pick', h: 1, t: 'Steer to ' + a + ' × ' + b + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + say(Dn(b, 1)) + '.', line: 'auto', right: Dn(r, 2), cands: [
+        { x: Dn(n / 10, 1), slip: 'count', why: 'Tenths times tenths are hundredths: 2 places.' },
+        { x: Dn(n / 1000, 3), slip: 'count', why: 'Count the places in both: 1 + 1 = 2.' },
+        { x: Dn(Math.round((a + b) * 10) / 10, 1), slip: 'add', why: 'Times, not plus: ' + Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + n + '.' }],
+        why: Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + n + '. 2 places: ' + r.toFixed(2) + (String(r) !== r.toFixed(2) ? ' = ' + r : '') + '.' });
+    });
+    /* (b) dividing by a decimal: move both points the same way */
+    [[1.2, 0.3], [2.4, 0.6], [1.5, 0.5], [3.6, 0.4], [2.8, 0.7], [4.5, 0.9], [1.6, 0.2], [3.2, 0.8], [2.1, 0.3], [4.2, 0.6]].forEach(function (x, xi) {
+      var a = x[0], b = x[1], r = Math.round(a / b);
+      push(W10, { kind: 'pick', h: 2, t: 'Steer to ' + a + ' ÷ ' + b + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' divided by ' + say(Dn(b, 1)) + '.', line: 'auto', right: Dn(r, 0), cands: [
+        { x: Dn(r / 10, 1), slip: 'point', why: 'Move both points: ' + Math.round(a * 10) + ' ÷ ' + Math.round(b * 10) + ' = ' + r + '.' },
+        { x: Dn(r * 10, 0), slip: 'point', why: 'Move both points the same: ' + Math.round(a * 10) + ' ÷ ' + Math.round(b * 10) + '.' }],
+        why: a + ' ÷ ' + b + ' is ' + Math.round(a * 10) + ' ÷ ' + Math.round(b * 10) + ' = ' + r + '.' });
+    });
+    /* (c) a whole divided by a decimal: how many 0.5s fit (sharing by less than 1 makes it bigger) */
+    [[6, 0.5], [3, 0.5], [4, 0.2], [2, 0.5], [5, 0.5], [3, 0.2], [8, 0.5], [2, 0.4], [9, 0.3], [4, 0.5]].forEach(function (x) {
+      var w = x[0], b = x[1], r = Math.round(w / b);
+      push(W10, { kind: 'pick', h: 3, t: 'Steer to ' + w + ' ÷ ' + b + '.', say: 'Steer to ' + w + ' divided by ' + say(Dn(b, 1)) + '.', line: 'auto', right: Dn(r, 0), cands: [
+        { x: Dn(Math.round(w * b * 10) / 10, 1), slip: 'times', why: 'That is times ' + b + '. Divide: how many ' + b + 's fit?' },
+        { x: Dn(r / 10, 1), slip: 'point', why: 'Move both points: ' + (w * 10) + ' ÷ ' + Math.round(b * 10) + ' = ' + r + '.' }],
+        why: w + ' ÷ ' + b + ' is ' + (w * 10) + ' ÷ ' + Math.round(b * 10) + ' = ' + r + '.' });
+    });
+    /* (d) on the tenths rope: tenths times a whole */
+    [[0.4, 3], [0.6, 2], [0.3, 3], [0.7, 2], [0.2, 4], [0.9, 2], [0.5, 3], [0.8, 2]].forEach(function (x, xi) {
+      var a = x[0], w = x[1], r = Math.round(a * w * 10) / 10;
+      push(W10, { kind: 'spot', h: 2, t: 'Steer to ' + a + ' × ' + w + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + w + '.', line: dr(0, 2000, 100, 1000, 0), right: Dn(r, 1), cands: [
+        { x: Dn(Math.round((a + w / 10) * 10) / 10, 1), slip: 'add', why: 'Times, not plus: ' + Math.round(a * 10) + ' × ' + w + ' = ' + Math.round(a * 10 * w) + ' tenths.' }].concat(
+        (xi % 2 ? [0.1, -0.1, 0.2] : [-0.1, 0.1, 0.2]).map(function (o) { return { x: Dn(Math.round((r + o) * 10) / 10, 1), slip: 'count', why: Math.round(a * 10) + ' tenths × ' + w + ' = ' + Math.round(a * 10 * w) + ' tenths.' }; })),
+        why: a + ' × ' + w + ' = ' + Math.round(a * 10 * w) + ' tenths = ' + r + '.' });
     });
   })();
   /* an empty level never ships: the console tells the builder */

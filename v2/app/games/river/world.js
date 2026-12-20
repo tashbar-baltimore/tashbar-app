@@ -15,6 +15,12 @@ const MOODS = {   /* sky top, horizon, fog, sun colour and strength, hemi light,
   c1: { top: 0x3b78c9, hor: 0xd8e8f2, fog: 0xcfe2ea, sun: 0xfff2d8, sunI: 2.4, hemi: 1.1, water: 0x4f8fa0, trees: 0.9, rocks: 0.4 },
   c2: { top: 0x4a6fb0, hor: 0xffdcb4, fog: 0xf0dccb, sun: 0xffcf98, sunI: 2.0, hemi: 0.95, water: 0x4a7d92, trees: 0.6, rocks: 0.8 },
   c3: { top: 0x2f5f9e, hor: 0xd6e2ea, fog: 0xc4d3dc, sun: 0xf4f0e6, sunI: 1.6, hemi: 0.9, water: 0x3d6f80, trees: 0.4, rocks: 1.2, near: 22, far: 160 },
+  c5: { top: 0x2f6fd6, hor: 0xe6f2ff, fog: 0xd8ecf4, sun: 0xffffff, sunI: 2.6, hemi: 1.15, water: 0x3f8f9c, trees: 1.0, rocks: 0.5 },
+  c6: { top: 0x5d6f86, hor: 0xc9d2da, fog: 0xbfc9d1, sun: 0xe8eef2, sunI: 1.4, hemi: 1.05, water: 0x46707e, trees: 0.8, rocks: 0.9, near: 34, far: 220 },
+  c7: { top: 0x2b3d7a, hor: 0xff9f7a, fog: 0xe0a890, sun: 0xff9a60, sunI: 1.7, hemi: 0.85, water: 0x405e80, trees: 0.6, rocks: 0.7 },
+  c8: { top: 0x8a9fc0, hor: 0xf2e2d8, fog: 0xe6dcd6, sun: 0xffe2c4, sunI: 1.8, hemi: 1.0, water: 0x587f94, trees: 0.8, rocks: 0.6, near: 26, far: 180 },   /* chapter 3: dawn mist, */
+  c9: { top: 0x2a74c4, hor: 0xcfe9e0, fog: 0xc8e2dc, sun: 0xfff6e0, sunI: 2.5, hemi: 1.1, water: 0x2f8a8c, trees: 1.0, rocks: 0.7 },   /* green afternoon, */
+  c10: { top: 0x1d2a5a, hor: 0xc98ab0, fog: 0xb78aa0, sun: 0xffb27a, sunI: 1.5, hemi: 0.8, water: 0x364f75, trees: 0.5, rocks: 0.9 },   /* purple dusk */
   c4: { top: 0x3a4f8f, hor: 0xffc999, fog: 0xe8c9b0, sun: 0xffbf80, sunI: 1.9, hemi: 0.9, water: 0x4a6f8a, trees: 0.7, rocks: 0.6 }
 };
 const RW = 9, RA = 7, WAIT = 12, AGROUND = 7.5;   /* AGROUND: a wrong channel's sand bar stops the boat here, every channel's number in view */   /* WAIT: how far before the rope the boat stops and waits for his choice (close enough to read every mark) */   /* the river's half width; the rope's half length (where 'lo' and 'hi' sit) */
@@ -91,7 +97,7 @@ export async function createWorld(canvas) {
   { const r = rnd(555); for (let i = 0; i < 12; i++) { const side = i % 2 ? 1 : -1; land.push({ k: 'house', i, x: side * (RW + 5 + r() * 9), off: i * 24 + r() * 10, sc: 5 + r() * 2, rot: (side > 0 ? -1.2 : 1.2) + r() * 0.5, s: 0 }); }
     for (let i = 0; i < 4; i++) { const side = i % 2 ? 1 : -1; land.push({ k: 'lock', i, x: side * (RW + 0.6), off: 40 + Math.floor(i / 2) * 140, sc: 6, rot: side > 0 ? Math.PI : 0, s: 0 }); } }
   function placeLand() {
-    const mood = M === MOODS.c2 ? 'c2' : M === MOODS.c3 ? 'c3' : M === MOODS.c4 ? 'c4' : 'c1';
+    const mood = M === MOODS.c2 || M === MOODS.c5 || M === MOODS.c8 ? 'c2' : M === MOODS.c3 || M === MOODS.c6 || M === MOODS.c9 ? 'c3' : M === MOODS.c4 || M === MOODS.c7 || M === MOODS.c10 ? 'c4' : 'c1';   /* chapter 2 meets the same places again */
     for (const p of land) { const set = p.k === 'house' ? houses : locks, on = (p.k === 'house' && mood === 'c4') || (p.k === 'lock' && mood === 'c2');
       if (!on) { set.hide(p.i); continue; }
       if (!p.s || p.s < Tr - 25) p.s = (p.s ? p.s + (p.k === 'house' ? 300 : 280) : Tr + p.off);
@@ -139,10 +145,17 @@ export async function createWorld(canvas) {
   const boat = fit(boatS, 4.2) || new THREE.Group(); scene.add(boat);
   boat.rotation.y = Math.PI;   /* the model's bow is toward +z: turn it to face down the river (-z) */
   const boatRoot = new THREE.Group(); boatRoot.add(boat); scene.add(boatRoot);
+  const cargoSt = {};
   /* review 1 (ingredient 1): the goal rides with him: the new Sefer Torah stands on the deck at the stern, where he can see it the whole way (/pics/kkriyah-torah.webp) */
   { const bb = new THREE.Box3().setFromObject(boat), t = texL.load('/pics/kkriyah-torah.webp'); t.colorSpace = THREE.SRGBColorSpace;
-    const torah = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true })); torah.scale.set(1.5, 1.5, 1);
-    torah.position.set(0, bb.min.y + (bb.max.y - bb.min.y) * 0.42 + 0.55, bb.max.z - 0.75); torah.center.set(0.5, 0.1); boatRoot.add(torah); }
+    const torah = cargoSt.torah = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true })); torah.scale.set(1.5, 1.5, 1);
+    torah.position.set(0, bb.min.y + (bb.max.y - bb.min.y) * 0.42 + 0.55, bb.max.z - 0.75); torah.center.set(0.5, 0.1); boatRoot.add(torah);
+    /* chapter 2: the wood for the new aron, a stack of planks on the deck */
+    const wood = cargoSt.wood = new THREE.Group(); [0, 1, 2].forEach(k => { const p = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.16, 0.34), new THREE.MeshStandardMaterial({ map: T.planks, color: 0xd9a066 })); p.position.set(0, k * 0.17, (k - 1) * 0.36); wood.add(p); });
+    wood.position.set(0, bb.min.y + (bb.max.y - bb.min.y) * 0.42 + 0.6, bb.max.z - 0.75); wood.visible = false; boatRoot.add(wood);
+    /* chapter 3: barrels of olive oil for the shul's lamps (a stand-in until the GAME-RIVER-2 picture comes) */
+    const oil = cargoSt.oil = new THREE.Group(); [-0.42, 0.42].forEach(x => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.62, 14), new THREE.MeshStandardMaterial({ map: T.planks, color: 0xb57a45 })); b.position.set(x, 0.31, 0); oil.add(b); [0.1, 0.52].forEach(y => { const h = new THREE.Mesh(new THREE.TorusGeometry(0.305, 0.025, 6, 18), new THREE.MeshStandardMaterial({ color: 0x3a3a3a })); h.rotation.x = Math.PI / 2; h.position.set(x, y, 0); oil.add(h); }); });
+    oil.position.copy(wood.position); oil.visible = false; boatRoot.add(oil); }
   /* the wake: foam drops behind and beside the boat */
   const NW = 160, wakeG = new THREE.BufferGeometry(), wakeP = new Float32Array(NW * 3), wakeV = []; for (let i = 0; i < NW; i++) wakeV.push({ x: 0, y: -5, z: 0, vx: 0, vz: 0, life: 0 });
   wakeG.setAttribute('position', new THREE.BufferAttribute(wakeP, 3));
@@ -199,7 +212,7 @@ export async function createWorld(canvas) {
     const n = Math.round((line.hi - line.lo) / line.tick);
     for (let k = 0; k <= n && n <= 40; k++) { const v = line.lo + k * line.tick, lab = line.marks.find(m => Math.abs(m.v - v) < 1e-9);
       const ck = new THREE.Mesh(new THREE.CylinderGeometry(lab ? 0.3 : 0.2, lab ? 0.3 : 0.2, lab ? 0.7 : 0.5, 12), corkMat.clone()); ck.rotation.x = Math.PI / 2; ck.position.set(xOf(v, line), 0.3, 0); g.add(ck); corks.push(ck); if (it.twin) { ck.material.color.setHex(0xffd24a); ck.material.map = null; ck.material.needsUpdate = true; }
-      if (lab) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(lab.label, 300, 210), transparent: true })); b.scale.setScalar(BS()); b.position.set(xOf(v, line), 1.2 + 0.7 * BS(), 0.05); g.add(b); boards.push(b);
+      if (lab) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(lab.label, 300, 210), transparent: true })); b.scale.setScalar(BS()); const E = RA + 1.6 - 2 * 0.95 * BS() * 1.08 + 0.95 * BS(); b.position.set(Math.max(-E, Math.min(E, xOf(v, line))), 1.2 + 0.7 * BS(), 0.05); g.add(b); boards.push(b);   /* review 6: an end board stays on a phone screen */
         const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 6), logMat); stick.position.set(xOf(v, line), 0.9, 0); g.add(stick); } }
     /* the channels: a lantern float on each side of the channel; 'pick' channels carry a board with the number */
     const lanes = it.gates.map((c, i) => ({ key: c.key, label: c.label, v: c.v, x: it.kind === 'pick' ? [-4.6, 0, 4.6][i] : xOf(c.v, line) }));
@@ -226,13 +239,13 @@ export async function createWorld(canvas) {
   /* after he steers: every channel slides to its true place on the rope and shows its number (the rope teaches) */
   function reveal(rightLane) {
     if (!G) return; const line = G.line;
-    /* review 3: when the first and last boards would still touch (all three close), each board gets its own height */
-    const xs = G.lanes.map(o => xOf(o.v, line)).sort((p, q) => p - q), tight = xs[xs.length - 1] - xs[0] < 1.9 * BS() * 1.05;
+    /* review 6: every revealed board fits on the screen and takes the lowest row where it touches no other board */
+    const half = 0.95 * BS() * 1.08, edge = RA + 1.6 - 2 * half, place = G.lanes.map((l, i) => { const lx = xOf(l.v, line); return { i, lx, cx: Math.max(-edge, Math.min(edge, lx)) }; }).sort((p, q) => p.cx - q.cx), rows = [];
+    place.forEach(p => { let r = 0; while (rows[r] != null && p.cx - rows[r] < 2 * half) r++; rows[r] = p.cx; p.row = r; });
+    const rowOf = {}, cxOf = {}; place.forEach(p => { rowOf[p.i] = p.row; cxOf[p.i] = p.cx - p.lx; });
     G.lanes.forEach((l, i) => { l.to = xOf(l.v, line);
       const t = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 300, 210, false, i === rightLane ? '#2e9b47' : i === G.chosen ? '#c8452f' : null), transparent: true, opacity: 0, depthTest: false }));
-      const rank = G.lanes.map(o => xOf(o.v, line)).sort((p, q) => p - q).indexOf(xOf(l.v, line));   /* review 1: neighbours on the rope sit at different heights, so no board hides another */
-      const lx = xOf(l.v, line), nudge = lx < -RA + 1.2 ? 0.9 * BS() : lx > RA - 1.2 ? -0.9 * BS() : 0;   /* a board at the rope's end leans in, so a phone shows all of it */
-      t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(nudge, 2.5 + BS() * (1.4 + (tight ? rank : rank % 2) * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
+      t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(cxOf[i], 2.5 + BS() * (1.4 + rowOf[i] * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
       t.userData.right = i === rightLane; });
     G.reveal = 0;
   }
@@ -336,6 +349,7 @@ export async function createWorld(canvas) {
     /* the shul's place: 0 at the top of the river, 1 at the harbour */
     /* review 5: each rope passed in the gorge, its walls close in a little more */
     gorgeStep() { gorge.kTo = Math.min(1, gorge.kTo + 0.2); },
+    cargo(k) { if (cargoSt.torah) cargoSt.torah.visible = k === 'torah'; if (cargoSt.wood) cargoSt.wood.visible = k === 'wood'; if (cargoSt.oil) cargoSt.oil.visible = k === 'oil'; },
     goal(p) { goalSt.p = Math.max(0, Math.min(1, p)); },
     rapids(on, boss) { st.rapidsTo = on ? 1 : 0;
       const was = gorge.on; gorge.on = !!(on && boss); if (gorge.on && !was) { gorge.k = gorge.kTo = 0; wall.forEach(p => { p.s = Tr + 70 + p.off; }); }
