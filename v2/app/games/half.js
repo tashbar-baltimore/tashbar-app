@@ -2,7 +2,8 @@
    everything else is played through a game." "Games need to be made to be part two of every core skill").
    Each 2.0 lesson names the game level that is its part two. When he passes SHOW ME, the lesson's one gold button opens that game on his
    rung, over the lesson (no menu, no map, no story). The game's "Back to the lesson" (postMessage 'half-done') closes it and the lesson
-   shows its Done screen. A weak SHOW ME (both check sets missed) does not open the game: it shows Finish (1 star) and the stage's "What slipped" list.
+   shows its Done screen. A weak SHOW ME does not open the game: a missed set A gives set B; a missed set B shows "Learn it again" (UPGRADE-PROMPT-2026-12-20: the
+   same mistake twice sends him back to the teaching), then set C; a missed set C shows Finish (1 star). Every miss shows "What slipped".
    HALF.map is the one list: add a line here when a lesson or a game level is built. Test: node v2/tests/half.js. */
 (function () {
   var MAP = {
@@ -322,6 +323,7 @@
     'grammar/g2-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.18', does: 'has, have or had' },
     'grammar/g3-30': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.23', does: 'find the action word' },
     'grammar/g3-61': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.47', does: 'tell a describing word from a noun or a verb' },
+    'grammar/g3-66': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.51', does: 'adverbs that tell how: quickly, softly' },   /* line A1 How Did He Do It? 1 (A1 also opens GRAM.L03.51) */
     'grammar/g5-13': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.11', does: 'sort nouns: a thing you can touch or an idea' },
     'grammar/g3-21': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.16', does: 'plurals that change: men, feet, geese' },
     'grammar/g3-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.15', does: 'plurals of y words: bunnies or trays' },
