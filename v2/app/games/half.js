@@ -2,10 +2,14 @@
    everything else is played through a game." "Games need to be made to be part two of every core skill").
    Each 2.0 lesson names the game level that is its part two. When he passes SHOW ME, the lesson's one gold button opens that game on his
    rung, over the lesson (no menu, no map, no story). The game's "Back to the lesson" (postMessage 'half-done') closes it and the lesson
-   shows its Done screen. A weak SHOW ME (both check sets missed) does not open the game: it shows Finish (1 star) and the stage's "What slipped" list.
+   shows its Done screen. A weak SHOW ME does not open the game: a missed set A gives set B; a missed set B shows "Learn it again" (UPGRADE-PROMPT-2026-12-20: the
+   same mistake twice sends him back to the teaching), then set C; a missed set C shows Finish (1 star). Every miss shows "What slipped".
    HALF.map is the one list: add a line here when a lesson or a game level is built. Test: node v2/tests/half.js. */
 (function () {
   var MAP = {
+    /* Level 4 Math geometry (seat C-GEO, docs/v2-all/pieces/C-GEO.md) -> The Valley Flight */
+    'g4-math/grid5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.03', lv: 'G1,G2,G3', does: 'drop crates on points of the farm grid' },
+    'g4-math/shp5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.02', lv: 'F1,F2,F3', does: 'land on fields by their sides, corners and folds' },
     /* Level 1 Math (seat 2L0) -> The Sky Bridges, chapter 1 (add and take away facts to 20) */
     'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', does: 'add facts to 20' },
     'g1-math/addsub': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.02', does: 'take-away facts' },
@@ -340,6 +344,7 @@
     'grammar/g2-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.18', does: 'has, have or had' },
     'grammar/g3-30': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.23', does: 'find the action word' },
     'grammar/g3-61': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.47', does: 'tell a describing word from a noun or a verb' },
+    'grammar/g3-66': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.51', does: 'adverbs that tell how: quickly, softly' },   /* line A1 How Did He Do It? 1 (A1 also opens GRAM.L03.51) */
     'grammar/g5-13': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.11', does: 'sort nouns: a thing you can touch or an idea' },
     'grammar/g3-21': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.16', does: 'plurals that change: men, feet, geese' },
     'grammar/g3-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.15', does: 'plurals of y words: bunnies or trays' },
@@ -539,6 +544,7 @@
     'word-tower': { name: 'The Word Tower', pic: '/pics/core-c45-b5-cover.webp', alt: 'A lighthouse on iron legs in a stormy bay at night' },
     'market': { name: 'Market Street', pic: '/pics/g1-market-square-bg.webp', alt: 'A market square with fruit stalls under striped awnings' },
     'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' },
+    'flight': { name: 'The Valley Flight', pic: '/pics/emek-haelah-valley-view.webp', alt: 'A wide green valley of fields between hills' },
     'focus-cart': { name: 'The Fruit Cart', pic: '/pics/g1-harvest-market-bg.webp', alt: 'A farm market with crates of fruit and a wooden cart' },
     'bakery': { name: 'The Bakery', pic: '/pics/core-c45-p-bakery.webp', alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery' }
   };
