@@ -42,21 +42,22 @@
   var dblPut = function () { var f = fact('dbl'); return { kind: 'tenf', op: '+', a: f.a, b: f.b, n: f.n, cells: 20, say: txt(f) + '. Put ' + f.b + ' more.', short: txt(f), why: WHY.dbl(f) }; };
   var takeAway = function () { var f = fact('think'); return { kind: 'tenf', op: '-', a: f.a, b: f.b, n: f.n, cells: 20, say: f.a + ' − ' + f.b + '. Take away ' + f.b + '.', short: f.a + ' − ' + f.b, why: WHY.think(f) }; };
   /* a story: he decides + or − from the words, then solves */
+  /* a story he acts out with counters (scene mode, check S1): more links, he puts them; links rip, he takes them away */
   var story = function () { var put = R(0, 1) === 1, a = R(7, 12), b = R(3, 6);
-    return put ? { kind: 'pad', n: a + b, max: 2, say: 'Eli has ' + a + ' links. He makes ' + b + ' more. How many now?', show: BG(a + ' links, ' + b + ' more'), short: 'story ' + a + ' + ' + b, why: 'More links: add. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>.' }
-      : { kind: 'pad', n: a + 5 - b, max: 2, say: 'Shmuli has ' + (a + 5) + ' links. ' + b + ' rip. How many are left?', show: BG((a + 5) + ' links, ' + b + ' rip'), short: 'story ' + (a + 5) + ' − ' + b, why: 'Some rip: take away. ' + (a + 5) + ' − ' + b + ' = <b>' + (a + 5 - b) + '</b>.' }; };
+    return put ? { kind: 'tenf', op: '+', a: a, b: b, n: a + b, cells: 20, say: 'Eli has ' + a + ' links. He makes ' + b + ' more. Put ' + b + ' more.', qsay: 'Eli has ' + a + ' links. He makes ' + b + ' more. How many now?', short: 'story ' + a + ' + ' + b, why: 'More links: add. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>.' }
+      : { kind: 'tenf', op: '-', a: a + 5, b: b, n: a + 5 - b, cells: 20, say: 'Shmuli has ' + (a + 5) + ' links. ' + b + ' rip. Take away ' + b + '.', qsay: 'Shmuli has ' + (a + 5) + ' links. ' + b + ' rip. How many are left?', short: 'story ' + (a + 5) + ' − ' + b, why: 'Some rip: take away. ' + (a + 5) + ' − ' + b + ' = <b>' + (a + 5 - b) + '</b>.' }; };
   var I = { s: function () { return solve(); }, on: hopOn, bk: hopBack, m: miss, tp: tenPut, dp: dblPut, tk: takeAway, st: story,
     st10: function () { return solve('ten'); }, sth: function () { return solve('think'); }, sdb: function () { return solve('dbl'); } };
   var LEVELS = [
-    { name: 'Level 1: add', n: 4, gen: function (k) { return [I.tp, I.on, I.dp, I.st10][k](); } },
-    { name: 'Level 2: take away', n: 4, gen: function (k) { return [I.tk, I.bk, I.m, I.sth][k](); } },
-    { name: 'Level 3: stories', n: 4, gen: function (k) { return [I.st, I.s, I.st, I.sdb][k](); } }
+    /* a short try of 6 (HoS 2026-12-20: a game level follows, so about 6 in place of 18); each one he does with the counters or the hops */
+    { name: 'Add', n: 2, gen: function (k) { return [I.tp, I.on][k](); } },
+    { name: 'Take away', n: 2, gen: function (k) { return [I.tk, I.bk][k](); } },
+    { name: 'Stories', n: 2, gen: function (k) { return [I.st, I.dp][k](); } }
   ];
-  var checkSet = function () { return [I.tp(), I.st10(), I.sth(), I.m(), I.st(), I.sdb()]; };
+  var checkSet = function () { return [I.tp(), I.on(), I.tk(), I.m(), I.st(), I.sdb()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The paper chain', run: function (sc) {
-    PV.show(sc, STAGE.say('A long <em>paper chain</em> for the sukkah!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Every right answer adds a link.</p><p>Make it long!</p></div></div>' + '<div class="hpoint"><span>The point</span>' + BG('Add and take away to 20.') + '</div>');
+    PV.show(sc, STAGE.say('Make a long <em>paper chain</em> for the sukkah!') + '<p class="hline">Each right answer adds a link.</p>');
     PV.next('Let\'s look');
   } });
   /* review of the fact lessons: make a ten, count back */
@@ -115,5 +116,8 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can add and take away to <em>20</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The paper chain', home: 'At supper, ask: what is 8 + 5? Show how you got it.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-frev', skill: 'I can add and take away to 20.', builds: 'Level 1 adding and taking away', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06', lv: 'C1,A2,A3,A5,A7,S2' }, grower: { label: 'Chain links', slots: 40 }, screens: S }); });
+  /* SCENE MODE sample (HoS 2026-12-20): the sukkah stays on every screen; each first-try right answer hangs a link between Shmuli's hands and Eli's */
+  var SCENE = { pic: '/pics/g1-chain-sukkah-wide.webp', alt: 'Shmuli on a step stool and Eli by the table reach up to hang a paper chain across the empty sukkah wall',
+    grows: { pieces: ['/pics/g1-chain-link-red.webp', '/pics/g1-chain-link-green.webp'], path: [[20, 29], [79, 32], 10], size: 4.8, side: true } };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, id: 'g1-frev', skill: 'I can add and take away to 20.', builds: 'Level 1 adding and taking away', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06', lv: 'C1,A2,A3,A5,A7,S2' }, grower: { label: 'Chain links', slots: 24 }, screens: S }); });
 })();

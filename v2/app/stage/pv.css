@@ -435,3 +435,21 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .card:has(.pk-hear){position:relative}
 .pk-hear{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#fff3cf;border:2px solid #e8c873;font-size:20px;cursor:pointer}
 .card .pk-hear{top:8px;right:8px;transform:none}
+
+/* SCENE MODE (pv.js PV.run({ scene })): the story picture beside the task on a wide screen, above it on a phone; pieces grow in it */
+.pv-scwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.pv-scene{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.22);position:sticky;top:8px;background:#f4ead6}
+.pv-scene.solo{position:relative;max-width:720px;margin:10px auto}
+.pv-scene-bg{display:block;width:100%;height:auto}
+.pv-grow,.pv-spots{position:absolute;inset:0}
+.pv-grow{pointer-events:none}
+.pv-piece{position:absolute;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.pv-piece.new{animation:pvgrow .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pvgrow{0%{opacity:0;width:0}100%{opacity:1}}
+.pv-spot{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border:4px dashed rgba(255,255,255,.95);border-radius:16px;background:rgba(255,236,170,.28);cursor:pointer;padding:0;box-shadow:0 0 0 3px rgba(80,50,0,.35)}
+.pv-spot.pic{border-style:solid;background:rgba(255,255,255,.55)}
+.pv-spot img{width:100%;height:100%;object-fit:contain}
+.pv-spot b{font:800 clamp(14px,2vw,22px)/1 system-ui;color:#3a2400;background:#fff;border-radius:10px;padding:3px 8px}
+.pv-spot:hover,.pv-spot:focus{background:rgba(255,220,120,.55)}
+.pv-spot.picked{border-color:#ffd23c;background:rgba(255,210,60,.5)}
+@media (max-width:999px),(orientation:portrait){.pv-scwrap{grid-template-columns:1fr;gap:12px}.pv-scene{position:relative;top:0}}

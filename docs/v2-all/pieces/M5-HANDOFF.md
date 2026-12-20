@@ -56,5 +56,5 @@ Seat taken 2026-12-20 by session_01RHWB4AFs5HA836FPH2kbsP (lock `claude/claim-ma
 0. Market e: one story errand per ordinary shop at k=6 (e.g. "Shul starts at 4:30. Set the clock.", "Eli has 35¢. A plum is 20¢. How much is left?").
 1. d (both): key the send-back by the mistake (hour/half swap, quarter counted as a dime, ends not lined up, ruler read from 0, cut off-centre, wrong top/bottom), not the kind. The lesson host listener for half-teach is shared F4 (not ours).
 2. Bakery b: the remaining "big" orders get a third choice (the same) or shade first.
-3. Graphics: Market clock face/signs/ruler and Bakery pies/pans are drawn in code (cap 2): order painted pieces (docs/art-orders/GAME7-BAKERY.md + a Market order). HOS QUESTION: image account address.
+3. Graphics: pictures ORDERED 2026-12-20 by email to the image account (address from the HoS in chat; never written here): GAME7-BAKERY lines 1-10 and GAME8-MARKET lines 9-11 (clock face, ruler, sign wood). When they arrive in the Tashbar Art Inbox: check each against its line, put it in art/ with a catalog row, swap it in for the code-drawn piece, look at both sizes.
 4. Fresh REV5; then new levels (Bakery dec3...; Market Grade 3).

@@ -80,6 +80,8 @@ for page, a in aud.items():
     teach = len([s for s in scr if s.startswith('teach')])
     need_p = 8 if g == 0 else (15 if g >= 6 else 12)
     lv = a.get('levels') or []
+    # a short try of about 6 when a game level follows (HoS 2026-12-20, TEACH-PRACTICE-DEEPEN F6): the game is the practice
+    if a.get('game') and lv and sum(lv) < need_p: need_p = 5
     # NEVER BEND (docs/v2-all/RULES.md): a part missing entirely; the check; pictures only from art/; the review. AIM FOR: the numbers.
     # rule tuple: (name, kind 'never'|'aim', ok, why)
     def part(name, cnt, need, unit):
