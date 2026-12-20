@@ -80,7 +80,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   sizeUp(); const t=(now-t0)/1000, tall=cam.aspect<1; B.t+=dt;
   /* the boy: he walks calmly, stands, pushes the doors open and steps in */
   const STEP=.3;
-  { const k=Math.floor(B.dist/(STEP*4)); if(k!==B.fs){ if(k>B.fs) self.RoyalSound?.step(B.mode==='wing'?'gravel':'marble'); B.fs=k; } }   /* Lane 5: a footstep each time a foot comes down (SOUND.md) */   /* the page shows the phone arrows only while he stands at the doors (mode 'ready') */
+  { const k=Math.floor(B.dist/(STEP*4)); if(k!==B.fs){ if(k>B.fs&&B.t-(B.ft??-9)>=.4){ self.RoyalSound?.step(B.mode==='wing'?'gravel':'marble'); B.ft=B.t; } B.fs=k; } }   /* HoS 2026-12-20 "the walking is more similar to a drumroll": when the walk speeds up the steps bunched up, so never more than one step in 0.4 s (a calm walking pace) */   /* Lane 5: a footstep each time a foot comes down (SOUND.md) */   /* the page shows the phone arrows only while he stands at the doors (mode 'ready') */
   boy.visible=$s.coverA<1&&!((B.mode==='run'||B.mode==='gone')&&B.z<GZ-.6);   /* staff and parents: the grown-up walker (WK/ST) */
   if(B.mode!=='wingin'){ if(boyMat.opacity!==1) boyMat.opacity=1; B.y=0; Object.values(WING).forEach(w=>{ if(w.rig&&w.rig.open) doorSet(w,0); }); }
   if(B.mode==='gate'){ pose(...ST(),0); }
