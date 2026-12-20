@@ -173,11 +173,11 @@ function pickRun(lv, race) {
 const T0 = '/pics/game-e5-title.webp';
 const CH_STORY = {
   c00: [{ bg: T0, focus: { x: 84, y: 35, zoom: 1.9 }, alt: 'The new quarter on the hill behind the yard', line: 'The little children of the new quarter need a sand box and toys.', who: [{ pic: '/pics/game-e5-family.webp', alt: 'A father and his son', side: 'right', h: 56 }] },
-    { bg: T0, focus: { x: 48, y: 62, zoom: 2.1 }, alt: 'Small blocks of stone on a wagon', line: 'Count the blocks just right. The little cart takes them home!', who: [{ pic: '/pics/game-e5-reb-avraham.webp', alt: 'Reb Avraham, the master builder', side: 'left', flip: true }] }],
+    { bg: T0, focus: { x: 48, y: 62, zoom: 2.1 }, alt: 'Small blocks of stone on a wagon', line: 'Count the blocks just right. The little cart takes them home!', who: [{ pic: '/pics/game-e5-reb-avraham.webp', alt: 'Reb Avraham, the master builder', side: 'left', flip: true }, { pic: '/pics/game-e5-little-cart.webp', alt: 'A small red hand cart with toy blocks', side: 'right', h: 40 }] }],
   c0: [{ bg: T0, focus: { x: 30, y: 50, zoom: 1.8 }, alt: 'The yard with its crane and wagons', line: 'Before the big stones, the yard needs fixing: a stable, a shed, a fence.', who: [{ pic: '/pics/game-e5-mule.webp', alt: 'The mule that pulls the wagon', side: 'right', h: 40 }] },
     { bg: T0, focus: { x: 48, y: 62, zoom: 2.1 }, alt: 'Beams and blocks on a wagon', line: 'Beams of ten and blocks of one. Load them just right!', who: [{ pic: '/pics/game-e5-workers.webp', alt: 'Two stone workers ready to load', side: 'left', h: 58 }] }],
-  c2: [{ bg: T0, focus: { x: 84, y: 30, zoom: 2.2 }, alt: 'The city wall far away on the hill', line: 'The great gate needs the biggest stones in the land.', who: [{ pic: '/pics/game-e5-reb-avraham.webp', alt: 'Reb Avraham, the master builder', side: 'left', flip: true }] },
-    { bg: T0, focus: { x: 48, y: 62, zoom: 2.1 }, alt: 'Big stone loads on the wagons', line: 'In the quarry a cube is a thousand blocks. Cut every load just right!', who: [{ pic: '/pics/game-e5-workers.webp', alt: 'Two stone workers ready to cut stone', side: 'right', h: 58 }] }] };
+  c2: [{ bg: '/pics/game-e5-quarry.webp', alt: 'A stone quarry in the hills, big blocks ready, the golden city far away', line: 'The great gate needs the biggest stones in the land.', who: [{ pic: '/pics/game-e5-reb-avraham.webp', alt: 'Reb Avraham, the master builder', side: 'left', flip: true }] },
+    { bg: '/pics/game-e5-quarry.webp', focus: { x: 40, y: 65, zoom: 1.6 }, alt: 'Big square blocks of stone in the quarry', line: 'In the quarry a cube is a thousand blocks. Cut every load just right!', who: [{ pic: '/pics/game-e5-workers.webp', alt: 'Two stone workers ready to cut stone', side: 'right', h: 58 }] }] };
 function start(id, race) {
   { const ch = !race && id && B.level(id) && B.level(id).ch; if (ch && CH_STORY[ch] && !(P.chSeen || {})[ch] && window.GKIT && !FROM) { (P.chSeen = P.chSeen || {})[ch] = true; save(); ui.innerHTML = ''; S.speak(''); GKIT.opening({ title: Y_CH[ch] || 'The Builders’ Yard', onDone: () => start(id), scenes: CH_STORY[ch] }); return; } }
   MUSIC.play(race ? 'game-music-boss' : 'game-music-city'); if (W) { W.day(race ? 'B' : id.charAt(0)); W.big(id === 'K5' ? 1.5 : /^K/.test(id) ? 2.4 : 0); W.quarry(QUARRY(id));   /* Level K: big pieces he can count; up to 9 beams stack lower */ W.dusk(race ? 0.35 : 0); W.glint(false); }
@@ -651,7 +651,8 @@ function finish() {
       html = '<h2>' + (win ? 'The gate is raised!' : 'Almost raised!') + '</h2>' + S.finish(win ? 3 : ok >= 7 ? 2 : 1) + '<p class="yd-res">' + ok + ' of ' + n + ' right' + (win ? '. The family is home for Pesach!' : '. You need ' + RACE_PASS + '. Try again.') + '</p>';
       say = win ? 'The gate is raised! The family is home for Pesach.' : 'Almost! Try the gate raising again.';
     } else {
-      html = '<h2>' + (win ? BS.win : BS.lose) + '</h2>' + S.finish(win ? (ok === n ? 3 : 2) : 1) + '<p class="yd-res">' + ok + ' of ' + n + ' right' + (win ? '.' : '. You need ' + BS.pass + '. Try again.') + '</p>';
+      const FP = { c00: ['game-e5-little-cart', 'The little red cart full of toy blocks'], c0: ['game-e5-mule', 'The mule ready to pull the cart'], c2: ['game-e5-quarry', 'The quarry with its great stones'] }[r.race];   /* M3: the finale's own picture (GAME-E5-4) */
+      html = (win && FP ? '<img class="yd-endpic" src="/pics/' + FP[0] + '.webp" alt="' + FP[1] + '">' : '') + '<h2>' + (win ? BS.win : BS.lose) + '</h2>' + S.finish(win ? (ok === n ? 3 : 2) : 1) + '<p class="yd-res">' + ok + ' of ' + n + ' right' + (win ? '.' : '. You need ' + BS.pass + '. Try again.') + '</p>';
       say = win ? BS.winSay : BS.lose + ' Try again.'; }
   } else {
     const stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {};

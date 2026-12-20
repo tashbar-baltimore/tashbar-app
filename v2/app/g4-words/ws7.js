@@ -4,7 +4,7 @@
    New rule: two letters, one sound: th, wh, ng, ch. After a short vowel, /ch/ is spelled tch (kitchen, snatch); after a long vowel, two
    vowels or a consonant it is ch (reach, choose). Builds on: Unit 6 (prefixes); Grade 2 digraphs. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws7', skill: 'I can spell digraphs: th, wh, ng, ch, tch.', builds: 'Level 2 Unit 9: ch, tch, sh, th, ph, ng and wh', teams: 'oo|ou|ea|ir|ai|er',
+id: 'g4-ws7', skill: 'I can spell two letters that make one sound: th, wh, ng, ch, tch.', builds: 'Level 2 Unit 9: ch, tch, sh, th, ph, ng and wh', teams: 'oo|ou|ea|ir|ai|er',
 groups: [
  { blank: 'th|wh|ng', bin: 'th, wh, ng', tap: 'th, wh or ng', words: ['thirty', 'width', 'whirl', 'whisper', 'bring'] },
  { blank: 'ch', bin: 'ch', tap: 'ch (no t)', words: ['choose', 'chair', 'touch', 'reach'] },
@@ -20,11 +20,11 @@ RHY: [ ['catch', ['snatch', 'match'], ['much', 'bring']], ['sing', ['bring', 'ri
 warm: [ ['unlock', 'Abba will unlock the shul.'], ['refill', 'Refill my cup, please.'] ],
 review: [ ['scratch', 'The cat can scratch you.'], ['sheet', 'Take a clean sheet.'] ],
 heart: [ ['which', 'Which one is yours?'], ['enough', 'We have enough food.'], ['laugh', 'That joke made me laugh.'] ],
-sortSay: 'Sort by the digraph.', sortHint: 'One short vowel letter, then /ch/? Usually tch.',
+sortSay: 'Sort by the letters that make one sound.', sortHint: 'One short vowel letter, then /ch/? Usually tch.',
 hook: { label: 'Challah day', title: 'Two ways to spell /ch/.', pic: '/pics/core-math-meas0404-today.webp', alt: 'A boy kneads challah dough in a kitchen under a clock',
  pair: [ { text: 'Mendy baked in the <b>kitchen</b>.', pic: '/pics/ws-w-kitchen.webp', alt: 'A cozy kitchen with a stove and table, no people' },
          { text: 'The <b>torch</b> is bright.', pic: '/pics/ws-w-torch.webp', alt: 'A burning wooden torch' } ],
- point: 'Right after a short vowel, /ch/ is often tch: kitchen. After a consonant, it is ch: torch.' },
+ point: 'Right after a short vowel, /ch/ is often tch: kitchen. After a letter like r, it is ch: torch.' },
 hookb: { kind: 'pick', say: 'Which word ends with tch?', show: '<p class="spsent">We often write tch right after a short vowel.</p>', opts: ['snatch', 'reach'], right: 0, n: 'snatch',
  why: '<b>Snatch</b>: short a, then tch.', pay: 'Short vowel, then tch!' },
 teach: [
@@ -42,5 +42,5 @@ par: { who: 'Mendy', pic: '/pics/core-math-meas0404-today.webp', alt: 'A boy kne
 oops: { say: 'Dovid spelled reach as reatch. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
  wrote: 'I can\u2019t <b>reatch</b> the top shelf.', opts: ['After a long vowel, /ch/ is just ch.', 'Reach is spelled with ee.', 'Reach ends with sh.'], right: 0, n: 'ch',
  why: 'The team ea is a long vowel, so just ch: <b>reach</b>.', pay: 'Long vowel, then ch!', w: 'reach' },
-done: { say: 'I can spell digraphs!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I spell th, wh, ng, ch, tch!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

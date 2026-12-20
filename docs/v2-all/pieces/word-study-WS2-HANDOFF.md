@@ -1,0 +1,75 @@
+# Word Study WS2 HANDOFF: Level 2, 30 units to the bar (session_01MRZDZLtJgZ9PoWfU6i9Kno)
+
+Seat WS2 on `pieces/word-study.md`, lock `claude/claim-word-study-WS2`, STATUS section H. Lessons: `v2/app/g2-words/ws1.js` ... `ws30.js` on the shared maker `ws-unit.js` (WS1 owns its upgrade; never copy it).
+
+## Done (2026-12-20)
+- Seat taken; STATUS line written.
+- Counted: `node docs/v2-all/program/mistakes.js g2-words` gives one finding per unit, all S1 (no scene); no W1, no M-findings.
+- Every unit already has a real opening scene in the library (`ws-u01-fishtank` ... `ws-u30-garden`, WS-KIT-1/2) and most words have a word picture (`ws-w-*`, WS-WORDS-1). So the scene for each unit is its own opening picture, kept on every screen; only the growing pieces are missing.
+- The scene and act for all 30 units: the table below.
+- Picture order WS2-1 (the growing pieces, 21 pictures): `docs/art-orders/WS2.md`.
+- Plain-word lines fixed now (do not wait on the maker): see "Plain words" below.
+
+## The scene and act of each unit (one line each)
+Every unit keeps its opening picture as `scene.pic` on every screen. `grows` = what is added to the picture with each first-try right answer. **Act** = what he does to the word itself on the scene (the try of 6 and the check are mostly this act; the check still ends with him spelling words he hears). **Reteach** = the lesson's own "teach it again, another way" after a second miss. No two units in a row use the same act.
+
+| Unit | Rule | Scene (story) | Grows | Act: he handles the word | Reteach, another way |
+|---|---|---|---|---|---|
+| 1 | short a, short i | `ws-u01-fishtank`: Dovid and Avi fill the class fish tank | orange fish swim into the tank (order) | Drop the missing a or i into the word on each fish card; the fish goes in only when the word is right (h_d, s_x) | Mouth pictures: apple (a), igloo (i); he says the word slowly, one sound per box, and hears the middle box |
+| 2 | short e, o, u | `ws-u02-lamb`: Chaim washes the lamb | clean towels hang on the fence (order) | Sort: each word goes to the tub of its middle sound (e, o, u), then he spells one from each tub | Three sound pictures (egg, ox, up); swap the middle letter: pet, pot, put |
+| 3 | two-letter blends | `ws-u03-purim`: Naftali's costume, mishloach manos table | mishloach manos bags on the table (order) | Snap two letters together into one blend card (g + r) and put it at the front or the back of the word (_ass, cla_, be_t) | Say it without the first sound (grass, rass); hear both sounds, two boxes |
+| 4 | short a vs a_e | `ws-u04-park`: boys rake leaves | leaves pile up (`ws-w-leaf`) | Two bags in the scene: short a and long a; he hears the word and puts its leaf in the right bag, then spells it | Silent e jumps on: cap, cape; the picture changes from a cap to a cape |
+| 5 | short i vs i_e | `ws-u05-paint`: Avi paints a long line | paint jars line the table (order) | Build the word letter by letter on the easel; he decides if it needs the silent e at the end (fin / five) | Sound boxes: count the sounds, then see the e has no box |
+| 6 | short o vs o_e | `ws-u06-dog`: Dovid chases his dog | paw prints across the lawn (`ws-w-footprint`) | Fix the word: the dog dropped the label of each thing (nos, rop, lok); he adds or takes away the e, or fixes the letter | Pairs that change with one e: rod/rode, hop/hope, with the two pictures |
+| 7 | short u vs u_e | `ws-u07-mule`: the sock maker and the mule | socks fill the sack (order) | Turn a short word into a long one: put e on cub and the picture turns into a cube (`ws-w-cub`, `ws-w-cube`); some words must stay short | Hum it: short u is the sound in "up"; long u says its name |
+| 8 | soft c, soft g | `ws-u08-mice`: the class mice | peanuts in the mice's dish (order) | Put the right ending on each word card (ce, ge, dge) before it goes on the cage shelf; dge only after a short sound (badge, cage) | c before e says /s/: c-a-t vs i-c-e, the e makes the change; same for g |
+| 9 | ch, tch, sh, th, wh, ph, ng | `ws-u09-sandwich`: Dovid and Abba make lunch | the sandwich stacks up: bread, cheese, tomato (order, 3) | Two-letter teams come as one tile (sh, ch, th); he builds the word with team tiles and single letters (sh-a-p-e, c-a-tch) | Two letters, one sound: he hears s + h vs sh |
+| 10 | three-letter blends | `ws-u10-skunk`: the skunk family at night | flowers open on the bush (order) | Build the start of the word from three tiles in the order he hears them (s-t-r ipe), then the rest | Add one sound at a time: rip, trip, strip |
+| 11 | long a: ai, ay, ea, eigh, ey | `ws-u11-train`: Zaidy and Naftali at the station | suitcases on the platform cart (order) | Put each word on the train car of its spelling (ai, ay, eigh); ay goes at the end, ai inside | Where is the sound? Middle or end decides ai or ay |
+| 12 | long i: igh, y, i, ie | `ws-u12-hike`: Avi and Chaim on the trail | stone markers up the trail (order) | Fill the gap in each word on the trail sign (l_t, cr_, t_) with igh, y or ie; the boys climb one step | Short word ending in long i: y (my, cry); igh in the middle |
+| 13 | long o: oa, ow, o, oe | `ws-u13-float`: Zaidy helps Dovid float | ducks swim up (order) | The word floats in on a ring with its long o missing; he drops in oa, ow or oe (fl_t, gr_, t_) | oa in the middle, ow at the end; the heart words most, told |
+| 14 | long e: ee, ea, ie, y, ey, e | `ws-u14-book`: Chaim reads a nature book | books stack on the table (order) | Each page of the book: he builds the word, and when it is right the page shows its picture (`ws-w-bee`, `ws-w-leaf`, `ws-w-pony`, `ws-w-keys`) | Same sound, different spelling: bee and leaf side by side, both say e |
+| 15 | long u: u_e, u, ew, ue | `ws-u15-canteen`: Naftali orders at the canteen | cups of juice on the tray (order) | Fix the canteen order: each slip has one wrong letter (myusic, cuet, fyool); he fixes it | Where is the sound? Ends in ew or ue; u_e has the e |
+| 16 | silent kn, wr, gn, mb, sc | `ws-u16-snack`: Chaim cuts cheese | crackers on the plate (order) | Build the word, then add the letter you do not hear (k in knife); a ghost tile | Cover the quiet letter and say it; uncover: we still write it |
+| 17 | er, ir, ur, (w)or | `ws-u17-farm`: Naftali at the farm | hay bales by the fence (`ws-w-hay`) | Three gates (er, ir, ur): he hears the word and sends it through its gate, then spells it; after w it is or (work) | Word families: her-herd, sir-stir, fur-hurt |
+| 18 | or, ore, oar, ar | `ws-u18-port`: rowing at the harbor | small boats tied at the dock (order) | Build on the boat: the r-team tiles (or, ore, oar, ar) are one tile each; he builds port, store, board, start | Say the word, then find the r team at its end or middle |
+| 19 | eer, ear, ere | `ws-u19-lake`: Avi and Abba watch a deer | hoof prints come closer (`ws-w-hoof`) | Drop the right team (eer, ear, ere) into each word so the deer comes one step closer (d__r, n__r, h__e) | Same sound, three spellings: deer, dear, here, each with its picture |
+| 20 | are, air, ear, ere | `ws-u20-chair`: Zaidy asleep in his chair | chairs around the table (`ws-w-chair`) | Same sound, two meanings: he puts pear and pair, bear and bare, where and wear under the right picture | Spell it by meaning: the fruit is pear |
+| 21 | ou, ow | `ws-u21-cloud`: Dovid with a paper crown | clouds in the sky (`ws-w-cloud`) | Fill each cloud word with ou or ow; ow at the end or before n, l (clown, howl), ou inside (sound) | Hear it: ow says "ow!" like a bump |
+| 22 | oi, oy | `ws-u22-soil`: Avi digs up a coin | coins in the jar (`ws-w-coin`) | Dig up a word: he puts oi or oy into it before it goes in the jar; oy at the end, oi inside | oy at the end of toy, boy; oi inside coin, soil |
+| 23 | oo in moon, oo in book | `ws-u23-glue`: Chaim glues fruit on a card | fruit on the card (`ws-w-peach`, `ws-w-apple`, `ws-w-plum`, `ws-w-lemon`) | Sort by the sound he hears into two baskets: moon and book (glue, new, fruit; crook, could, push) | Two pictures: moon and book; say each word with them |
+| 24 | aw, au, augh, ough, all, alk | `ws-u24-walk`: walking the puppy | paw prints on the sidewalk (order) | Chalk squares on the sidewalk: he writes the word in chalk with team tiles (ch-alk, p-aw, t-augh-t) | all and alk keep their a: ball, walk; aw at the end |
+| 25 | ea (short e), ou (short u), y (short i) | `ws-u25-thread`: Zaidy sews Naftali's button | buttons on the jacket (order) | Fix Naftali's list: hed, tuch, jim; he finds the wrong letters and fixes them | The word looks long but sounds short: bread, touch, gym |
+| 26 | closed and open parts | `ws-u26-magnet`: Avi's magnet | paper clips on the magnet (order) | Split the word: he drags the cut between its parts (mag / net, la / dy) and the parts pull apart; then he spells part by part | A door: closed part (ends with a letter after the vowel), open part (ends with the vowel); with a picture |
+| 27 | long words with a silent e part | `ws-u27-tadpole`: Dovid and the tadpoles | tadpoles in the puddle (order) | Snap two parts into one word: tad + pole, side + walk, out + side | Clap the parts, spell each part, then put them together |
+| 28 | ending in le | `ws-u28-paddle`: Chaim paddles the canoe | bubbles rise (`ws-w-bubble`) | Add the second beat card (tle, ple, dle, ble) to the first beat; a short first part takes the letter twice (pad + dle) | lit to little, set to settle: the word grows one beat |
+| 29 | vowel team parts | `ws-u29-meadow`: the kite and the balloon | balloons float up (order) | Build the kite tail: each bow is one part (ex + plain, dis + play); ay at the end, ai inside | way, away; rain, explain: the team stays in one part |
+| 30 | r parts | `ws-u30-garden`: Zaidy shows the stars | stars in the sky (`ws-cut-star`) | Split and build: gar + den, din + ner, doc + tor; the r team stays in one part | Clap it; find the part with the r team; most end in er, doctor has or |
+
+Notes:
+- Units 26-30 have no Snowline level yet (WS7 makes them); until then they keep their full practice (TEACH-PRACTICE-DEEPEN: a lesson with no game level keeps its full practice).
+- Acts reuse the maker's kinds once WS1 lands them: fill-the-gap and build (`wbuild`), sort to a place in the scene (`sort` / `scene` spots), fix the letter, split, snap parts. Units 6, 15, 25 use fix-it; 26, 30 split; 27, 29 snap. If the maker does not have one of these, ask WS1 to add it once in the maker (never a private copy).
+
+## Plain words (fixed 2026-12-20, before the maker)
+- `ws28` skill line had "consonant + le": now "I can spell words that end in le, like little."
+- `ws12` why line had "After a consonant": rewritten in plain words.
+- `ws29` and `ws30` "builds" lines had "consonant + le" and "r-controlled vowels": now plain.
+- "vowel" stays: Level 2 teaches it in Unit 1 (a, e, i, o, u). When Unit 1 is rebuilt, its teach screen shows the five vowel letters with their pictures and the file gets `PLAIN-WORDS-TAUGHT: vowel, short, long, silent e`.
+
+## The exact next step
+1. `git fetch origin claude/v2-all` and look whether WS1's maker upgrade landed (`git log origin/claude/v2-all -- v2/app/g2-words/ws-unit.js`; WS1 HANDOFF). Not yet: keep doing what does not wait (check arrivals for WS2-1 in the Art Inbox / issue #1489; add each arrival to `art/` with a catalog row).
+2. When it lands: build Unit 1 (`ws1.js`) on it from the table above (scene, grows, act, reteach, short try of 6); `mistakes.js g2-words/ws1` 0; play it at 1366x768 and 390x844 with misses; fresh review (feel, pair 4+); take it off `mistakes-baseline.json`. Then the units in order.
+
+## Decided and why
+- The scene of each unit is its own opening picture (already real art, already matched to its story), not one shared Level 2 scene: every unit gets its own world, no two in a row look the same.
+- Only small growing pieces are ordered (21), one order, the WS-WORDS-1 style: cheaper than new scenes and they fit pictures already in the library.
+
+## Open problems
+- WS2-1 pictures not yet arrived.
+- WS1 maker upgrade not yet landed.
+
+## How to run the checks
+- `node docs/v2-all/program/mistakes.js g2-words/ws<N>`
+- `python3 docs/v2-all/program/audit.py`
+- `G2ONLY=g2-words/ws<N> node v2/tests/g2-math-pv.js`
+- `node v2/tests/snowline.js`; `node v2/tests/half.js`

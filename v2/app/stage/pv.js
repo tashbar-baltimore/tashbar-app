@@ -538,6 +538,9 @@
       draw(); padUp();
       return;
     }
+    /* A LESSON'S OWN ACT (M1 2026-12-20): it.draw(sc, head, finish, quiet) draws its own act (on the scene's #pvspots when there is
+       one) and calls finish(ok, ans, el, why); it.auto(wrong) lets the test robot play it with real taps (it.drawn: 1). */
+    if (typeof it.draw === 'function') { it.draw(sc, head, finish, quiet); return; }
     if (it.kind === 'scene') {   /* he taps the place in the scene (SCENE MODE above); without a scene panel the picture comes into the task */
       var spotH = function () { return it.spots.map(function (p, i) { return '<button class="pv-spot' + (p.src ? ' pic' : '') + '" data-sp="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%;width:' + (p.w || 12) + '%;' + (p.h ? 'height:' + p.h + '%;' : '') + '" aria-label="' + (p.label || ('place ' + (i + 1))) + '">' + (p.src ? '<img src="' + p.src + '" alt="">' : '') + (p.label && !p.src ? '<b>' + p.label + '</b>' : '') + '</button>'; }).join(''); };
       PV.show(sc, head + STAGE.say(it.say));
@@ -1085,24 +1088,34 @@
       it.tiles = tl;
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.sent ? '<p class="spsent">' + it.sent.replace('___', '<span class="spgap">' + (it.boxes ? '_____' : wd.replace(/./g, '_ ')) + '</span>') + '</p>' : '') +
         (it.clue ? '<p class="spsent"><b>Clue:</b> ' + it.clue + '</p>' : '') + '<div id="spw"></div>');
+      /* ON THE SCENE (Word Study 2026-12-20, check S1): it.at = {x, y, w} in % of the scene picture: the boxes sit on that thing in the
+         scene (the sign, the jar's label, the door), so he writes the word onto the place where it belongs; tiles stay beside it. */
+      var onSc = null, boxH = function () { return '<div class="spboxes' + (onSc ? ' pv-onboxes' : '') + '">' + Array.apply(null, Array(nb)).map(function (c, i) { return '<button class="spbox' + (sx[i] != null ? ' on' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + (sx[i] != null ? tl[sx[i]] : '') + '</button>'; }).join('') + '</div>'; };
       var drawSp = function () {
-        $('#spw').innerHTML = '<div class="sphear"><button class="trade" id="sph">🔊 Hear it</button></div><div class="spboxes">' + Array.apply(null, Array(nb)).map(function (c, i) { return '<button class="spbox' + (sx[i] != null ? ' on' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + (sx[i] != null ? tl[sx[i]] : '') + '</button>'; }).join('') + '</div>' +
+        if (onSc) onSc.innerHTML = '<div class="pv-onsc" style="left:' + it.at.x + '%;top:' + it.at.y + '%;width:' + (it.at.w || 40) + '%">' + boxH() + '</div>';
+        $('#spw').innerHTML = '<div class="sphear"><button class="trade" id="sph">🔊 Hear it</button></div>' + (onSc ? '' : boxH()) +
           '<div class="sptiles">' + tl.map(function (t, i) { return '<button class="sptile" data-st="' + i + '"' + (sx.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
           '<div style="text-align:right"><button class="trade" id="spk" style="font-size:22px;padding:12px 26px">Check</button></div>';
         $('#sph').onclick = function () { STAGE.speak(hear); };
         $$('[data-st]', $('#spw')).forEach(function (b) { b.onclick = function () { var e = -1; for (var i = 0; i < nb; i++) if (sx[i] == null) { e = i; break; } if (e < 0) return; sx[e] = +b.dataset.st; STAGE.tone([[560 + 40 * e, .05, .08, 'sine']]); drawSp(); }; });
-        $$('[data-sx]', $('#spw')).forEach(function (b) { b.onclick = function () { var i = +b.dataset.sx; if (sx[i] == null) return; sx[i] = null; drawSp(); }; });
+        $$('[data-sx]', onSc || $('#spw')).forEach(function (b) { b.onclick = function () { var i = +b.dataset.sx; if (sx[i] == null) return; sx[i] = null; drawSp(); }; });
         $('#spk').onclick = function (e) { var got = ''; for (var i = 0; i < nb; i++) { if (sx[i] == null) { if (i < wd.length && !it.boxes) { PV.info('Fill every box.'); return; } continue; } got += tl[sx[i]]; } if (!got) { PV.info('Tap the letters.'); return; }
           finish(got === wd, got, e.currentTarget, it.why); };
       };
+      onSc = it.at ? $('#pvspots') : null; if (onSc && $('#pvsc')) $('#pvsc').classList.add('asking');   /* after PV.show: the scene of THIS screen */
       drawSp(); setTimeout(function () { STAGE.speak(hear); }, 450); return;
     }
     if (it.kind === 'sort') {   /* WORD STUDY: sort word cards into piles. Tap a card, then its pile (tap a card in a pile to take it back); Check when every card is in a pile.
          it.bins = pile names; it.cards = [[word, pile index], ...]. No right or wrong shows until Check. */
       var place = it.cards.map(function () { return -1; }), selS = -1;
+      /* ON THE SCENE (Word Study 2026-12-20, check S1): it.places = [{x, y, w, h}] in %, one per pile: the piles are places in the
+         scene (three shelves, three carts, three doors), and the cards go onto them there. */
+      var soSc = null;
       var drawSo = function () {
+        var binsH = it.bins.map(function (b, j) { var pl = soSc ? it.places[j] : null; return '<div class="sobin' + (pl ? ' pv-onbin' : '') + '" data-sb="' + j + '" role="button" tabindex="0"' + (pl ? ' style="left:' + pl.x + '%;top:' + pl.y + '%;width:' + (pl.w || 28) + '%;min-height:' + (pl.h || 20) + '%"' : '') + '><b>' + b + '</b><span>' + it.cards.map(function (c, i) { return place[i] === j ? '<button class="sochip" data-sr="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</span></div>'; }).join('');
+        if (soSc) soSc.innerHTML = binsH;
         $('#sow').innerHTML = '<div class="socards">' + it.cards.map(function (c, i) { return place[i] < 0 ? '<button class="card socard' + (selS === i ? ' pick' : '') + '" data-so="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</div>' +
-          '<div class="sobins">' + it.bins.map(function (b, j) { return '<div class="sobin" data-sb="' + j + '" role="button" tabindex="0"><b>' + b + '</b><span>' + it.cards.map(function (c, i) { return place[i] === j ? '<button class="sochip" data-sr="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</span></div>'; }).join('') + '</div>' +
+          (soSc ? '' : '<div class="sobins">' + binsH + '</div>') +
           '<div style="text-align:right"><button class="trade" id="sok" style="font-size:22px;padding:12px 26px">Check</button></div>';
         $$('[data-so]').forEach(function (b) { b.onclick = function () { selS = +b.dataset.so; STAGE.tone([[600, .04, .06, 'sine']]); drawSo(); }; });
         $$('[data-sr]').forEach(function (b) { b.onclick = function (e) { if (selS >= 0) return; e.stopPropagation(); place[+b.dataset.sr] = -1; drawSo(); };   /* with a card picked, a tap anywhere on the pile places it */ });
@@ -1111,7 +1124,9 @@
           var ok = it.cards.every(function (c, i) { return place[i] === c[1]; });
           finish(ok, place.slice(), e.currentTarget, it.why); };
       };
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="sortw" id="sow"></div>'); drawSo(); return;
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="sortw" id="sow"></div>');
+      soSc = it.places && it.places.length === it.bins.length ? $('#pvspots') : null; if (soSc && $('#pvsc')) $('#pvsc').classList.add('asking');   /* after PV.show: the scene of THIS screen */
+      drawSo(); return;
     }
     if (it.kind === 'wbuild') {   /* GRAMMAR: build a sentence from word tiles. Tap a tile to add it to the line; tap a word in the line to take it back; Check.
          it.n = the sentence ("Eli ran to the sukkah."); it.extra = decoy tiles (optional); it.alt = other right orders (optional); it.low = show the first word small (optional); it.want (filled in) = its words and marks in order; it.tiles (filled in) = shuffled tiles */
