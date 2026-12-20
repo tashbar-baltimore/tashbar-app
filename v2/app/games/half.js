@@ -23,7 +23,7 @@
     'g3-math/frac3d': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.05', does: 'hand over the bigger share' },
     /* Level K Math (g0-math) -> The Builders' Yard, chapter c00 The Tiny Yard (seat 2G, YARD-K 2026-12-17): K1 count, K2 teens, K3 make ten, K4 put together and take away, K5 tens */
     /* Kindergarten reading K-R1..K-R15 (Word Study K, seat WS1, k-read/mk.js): the K ABC games are the game halves */
-'k-read/r1': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=opener', name: 'K ABC: Ears On!', skill: 'WS.GK.R01', does: "read pictures from left to right" },
+'k-read/r1': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=train', name: 'K ABC: The Picture Train', skill: 'WS.GK.R01', does: "read pictures from left to right" },
     'k-read/r2': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=rhyme', name: 'K ABC: Rhyme Pond', skill: 'WS.GK.R02', does: "hear words that rhyme" },
     'k-read/r3': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=clap', name: 'K ABC: Drum Hill', skill: 'WS.GK.R03', does: "clap the parts of a word" },
     'k-read/r4': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=sort', name: 'K ABC: Sound Garden', skill: 'WS.GK.R04', does: "hear the first sound of a word" },

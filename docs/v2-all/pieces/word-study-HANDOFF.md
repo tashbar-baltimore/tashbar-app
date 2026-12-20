@@ -30,3 +30,11 @@
 - Checks: mistakes k-read 15 lessons 0 found; play test all 15 at 1366 and 390 with misses (30 oks, 0 fails); reteach path (r3, r5, r14) 0 fails; half.js passes.
 - Program: Word Study grade K = 15 built rungs + 16 planned rows (K-R16..K-R46, waiting for their K ABC games, Units 4-14).
 - Open: (1) a fresh review of K-R lessons; (2) the scenes are the Grade 1 storybook scenes (order WS1-1); K-only scenes would keep K and Grade 1 apart; (3) K-R16 on: the lesson maker is ready, each rung needs only its table line once its K ABC game exists (Unit 4 is on branch `v2-k-abc-unit4`).
+
+### K reading: review 1 fixes (2026-12-20)
+- Look-alike pictures (soup, noodles, cap, hat, bun, dish, mitten) are never cards; kitten gone; bun/dish/cap rhyme families gone.
+- The voice says words only, never letter names. two() never shows the key picture as a card.
+- New acts: letter from memory (key picture only), rhyme sort on two piles, clap find, READ (written words; he hears audio cards and puts each on its word), COUNT (audio cards onto 2 or 3 sound boxes). r9 blend and r14 boxes now differ; r15 reads words.
+- r1's game half is now The Picture Train (u1 train).
+- Checks: mistakes k-read 0 found; all 15 played at both sizes, 30 oks, 0 fails.
+- NEXT: second fresh review of K-R1..K-R15 (`docs/v2-all/reviews/kread-rev2.json`); then K-R16..R46 when KR-1 pictures arrive.
