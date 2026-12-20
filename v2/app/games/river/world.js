@@ -175,6 +175,7 @@ export async function createWorld(canvas) {
     /* the rope itself, slack between two posts on the banks */
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-RW - 2, 1.2, 0), new THREE.Vector3(-RA - 0.6, 0.35, 0), new THREE.Vector3(0, 0.28, 0), new THREE.Vector3(RA + 0.6, 0.35, 0), new THREE.Vector3(RW + 2, 1.2, 0)]);
     const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.1, 6, false), ropeMat.clone()); g.add(rope);
+    if (it.twin) { rope.material.color.setHex(0xffc23a); rope.material.emissive && rope.material.emissive.setHex(0x5a3a00); }   /* review 3: the twin rope is gold */
     [-1, 1].forEach(sd => { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 2.6, 8), logMat); post.position.set(sd * (RW + 2), 0.3, 0); g.add(post); });
     /* a cork float at every mark; a plank board with the number at every labelled mark */
     const corks = [], boards = [];
