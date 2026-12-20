@@ -39,6 +39,22 @@ function checkItem(it) {
   const pick = r => one(it, it.opts.map(o => same(P(o), r)), 'point');
   let m;
   if (/What went wrong/.test(say)) return;
+  /* ---- vol9: the shape's label, and the drawn text must agree ---- */
+  const SHP = [...show.matchAll(/aria-label="a (cylinder|cone|sphere): (radius|diameter) (\d+)(?:, height (\d+))?"/g)];
+  if (SHP.length) { for (const s1 of SHP) { const want = (s1[2] === 'radius' ? 'r = ' : 'd = ') + s1[3]; if (!show.includes('>' + want + '<')) fail(it, 'drawn ' + want + ' missing'); }
+    const vol = s1 => { const r = s1[2] === 'radius' ? +s1[3] : s1[3] / 2, h = +s1[4]; return s1[1] === 'cylinder' ? r * r * h : s1[1] === 'cone' ? r * r * h / 3 : 4 * r * r * r / 3; };
+    if (/Which holds more/.test(say)) { const a = vol(SHP[0]), b = vol(SHP[1]); return one(it, it.opts.map(o => o === 'The cylinder' ? (SHP[0][1] === 'cylinder' ? a > b : b > a) : o === 'The cone' ? (SHP[0][1] === 'cone' ? a > b : b > a) : a === b), 'more'); }
+    if (/Which formula/.test(say)) return one(it, it.opts.map(o => o === { cylinder: 'πr²h', cone: '⅓πr²h', sphere: '⁴⁄₃πr³' }[SHP[0][1]]), 'formula');
+    if (/What went wrong/.test(say)) return;
+    const s1 = SHP[0], r = s1[2] === 'radius' ? +s1[3] : s1[3] / 2, h = +s1[4];
+    if (/surface area/.test(say)) { if (!/SA = \?π$/.test(txt)) fail(it, 'no SA = ?π'); return key(2 * r * r + 2 * r * h); }
+    if (/3\.14/.test(say)) return key(Math.round(vol(s1) * 314) / 100);
+    if (/= \?π$/.test(txt)) return key(vol(s1)); }
+  if ((m = txt.match(/The cylinder holds (\d+)π\. The cone has the same radius and height\..*= \?π$/))) return key(+m[1] / 3);
+  if ((m = txt.match(/^(\d+)π ≈ \?$/)) && /3\.14/.test(say)) return key(Math.round(+m[1] * 314) / 100);
+  if ((m = txt.match(/^r = (\d+)\. A = \?π$/))) return key(m[1] * m[1]);
+  if ((m = txt.match(/^(\d+) × (\d+) × (\d+) = \?$/))) return key(m[1] * m[2] * m[3]);
+  if ((m = txt.match(/^\((−?\d+), (−?\d+)\) → \(\?, (−?\d+)\)$/)) && /y-axis/.test(say)) { if (m[3] !== m[2]) fail(it, 'y shown'); return key(-sgn(m[1])); }
   /* ---- ang9: the parallel-line drawing, read from the svg ---- */
   const PAR = show.match(/<svg[^>]*aria-label="two parallel lines cut by a slanted line">([\s\S]*?)<\/svg>/);
   if (PAR) { const sv = PAR[1], rails = [...sv.matchAll(/<line x1="10" y1="(\d+)" x2="280" y2="\1"/g)].map(q => +q[1]), sl = sv.match(/<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)" stroke="#2f6fc0"/);
@@ -97,7 +113,7 @@ function checkItem(it) {
   if ((m = txt.match(/^\((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)$/)) && /slope/.test(say)) return key((sgn(m[4]) - sgn(m[2])) / (sgn(m[3]) - sgn(m[1])));
   hand[say] = (hand[say] || 0) + 1; if (process.env.DBG && say === process.env.DBG) console.log('HAND', JSON.stringify(txt));
 }
-const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/tran9', 'g8-math/ang9'];
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/tran9', 'g8-math/ang9', 'g8-math/vol9'];
 PAGES.forEach(pg => { PG = pg;
   for (let r = 0; r < N; r++) {
     const cap = load();
