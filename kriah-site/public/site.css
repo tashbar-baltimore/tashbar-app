@@ -288,6 +288,36 @@ ul.flags li{margin:6px 0}
 .pchoice .pegpic{display:block;width:100%;height:100%;border:0;padding:0;background:none}.pchoice .pegpic svg{width:100%;height:100%;display:block}
 .pchoice.right{outline:5px solid #e0b000}
 .pchoice.wrongpick{opacity:.35}
+/* the letter train (ONE-COURSE): four cars right to left, the engine at the right end; the Hebrew is the biggest, darkest thing */
+.trainq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
+.train{display:flex;justify-content:center;align-items:flex-end;gap:min(1.6vw,12px);margin:14px auto 6px;padding-bottom:14px;background:linear-gradient(transparent calc(100% - 6px),#6b4a2b calc(100% - 6px))}
+.tengine{width:min(16vw,96px);height:min(16vw,96px);background:url(art/kkriyah-toytrain.webp) center/contain no-repeat;transform:scaleX(-1)}
+.tcar{display:grid;place-items:center;width:min(18vw,120px);height:min(18vw,120px);border-radius:16px 16px 10px 10px;background:#fffdf6;border:4px solid #c0392b;box-shadow:inset 0 -10px 0 #f3d6a2,0 8px 0 -2px #333;font-size:min(12vw,78px);color:#14213d;line-height:1}
+.tcar.gap{border-style:dashed;background:rgba(255,255,255,.55)}
+.tcar.in{animation:tcarin .4s ease}
+@keyframes tcarin{from{transform:translateY(-18px) scale(1.15)}to{transform:none}}
+.tchoice{font-size:min(14vw,92px);color:#14213d;display:grid;place-items:center;line-height:1}
+@media (max-width:600px){.trainq .train{margin-top:64px}}
+/* memory match (ONE-COURSE): 8 cards, 4 across; a turned card shows its letter (biggest, darkest) or its memory picture */
+.memq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
+.mgrid{display:grid;grid-template-columns:repeat(var(--cols,4),min(20vw,140px));gap:min(2.4vw,16px);justify-content:center;margin:12px auto}
+.mcard{position:relative;width:min(20vw,140px);height:min(20vw,140px);min-height:0;padding:0;border:0;background:none;perspective:600px}
+.mcard .mback,.mcard .mface{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;transition:transform .35s}
+.mcard .mback{background:linear-gradient(135deg,#4f8dff,#8a5cff);box-shadow:inset 0 0 0 4px #fff8,0 6px 0 -2px #0003}
+.mcard .mback::after{content:'\2605';color:#ffd34d;font-size:min(8vw,52px)}
+.mcard .mface{background:#fffdf6;transform:rotateY(180deg);font-size:min(13vw,86px);color:#14213d;line-height:1;font-weight:400;border:3px solid #e8dcc0}
+.mcard .mface .pegpic{width:96%;height:96%;display:block;padding:0;border:0;background:none}.mcard .mface .pegpic svg{width:100%;height:100%}
+.mcard.up .mback{transform:rotateY(180deg)}.mcard.up .mface{transform:none}
+.mcard.done .mface{border-color:#e0b000;box-shadow:0 0 0 4px #ffd34d88}
+.mcard.glow .mback{box-shadow:0 0 0 5px #ffd34d,0 0 24px #ffd34d}
+@media (max-width:600px){.memq .mgrid{margin-top:64px}}
+.mistakeq .tcar{cursor:pointer;padding:0;min-height:0;box-sizing:border-box;font-weight:400;font-size:min(12vw,78px)}
+.mistakeq .pchoices[hidden]{display:none}
+.mistakeq .tcar.wrongcar{border-color:#e0b000;color:#9aa3b5;text-decoration:line-through}
+.mistakeq .tcar.shake{animation:tshake .4s}
+@keyframes tshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tbuilder{display:flex;justify-content:center;margin-top:6px}.tbuilder img{height:min(18vh,120px)}
+@media (max-width:600px){.mistakeq .train{margin-top:12px}.trainq .tcar{width:18vw;height:18vw;border-width:3px}.trainq .tengine{width:14vw;height:14vw}.trainq .train{gap:1.4vw}}   /* the phone: below the treasure chest at the top right */
 .pegq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
 .pegq .big{font-size:clamp(70px,14vw,130px)}
 

@@ -322,7 +322,7 @@ A thing that starts with the letter's sound, beside the letter's shield in its l
 | shelf-off | Taken down. |
 
 ### Names of places (said when he points at them, `KKSay.label`)
-Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups · Add a reader · Catch the letter · Build the word · Which picture? · Listening game · One-minute race · Back to the courtyard
+Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups · Add a reader · Catch the letter · Build the word · Which picture? · Listening game · One-minute race · Trace it · The letter train · Find the mistake · Memory match · End partners · Back to the courtyard
 
 ### The showing hand in the games (`Stage.demo`, said with `KKSay.label`)
 | id | Words |
@@ -334,6 +334,17 @@ Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups
 | demo-put | Put it here! |
 | demo-look | Look at this one. |
 | demo-which | Which picture goes with it? |
+| train-start | Fix the train! Which letter goes in the empty car? |
+| demo-car | This car is empty. |
+| demo-carwhich | Which letter goes in it? |
+| mistake-start | Yaakov made a mistake on his train. Find it! |
+| mistake-found | Yes! Now pick the right letter. |
+| demo-carwrong | One car is wrong. |
+| demo-tapwrong | Tap the car that is wrong. |
+| memory-start | Find the pairs! A letter and its picture. |
+| demo-card | Tap a card. |
+| demo-partner | Find its partner. |
+| ends-start | Find the partners! A letter and its end letter. |
 | tour-kingdom | This is your kingdom! |
 | tour-road | Your road starts here. |
 | tour-here | You are here! |

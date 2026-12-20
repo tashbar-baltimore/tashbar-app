@@ -59,8 +59,8 @@ moves** (the check needs its home to exist; the row is written in the same step)
 | 3 | Look-Alike Sorter (two baskets) | inside Catch: a second play fed by `S.sys.mix` | his first mix-up | nothing |
 | 4 | Find the Mistake | Garden game `mistake` | lesson 3 | nothing |
 | 5 | Memory Match | Garden game `memory` (finish its branch first) | lesson 3 | nothing |
-| 6 | Dot Builder | Garden game `dots` | the Shin/Sin lesson | nothing |
-| 7 | Partner Match, End of the Word | Garden game `ends` (one game, two plays) | the first end-letter lesson (ך) | nothing |
+| 6 | Dot Builder | Garden game `dots` | the Shin/Sin lesson | **the recorded sounds**: he must hear "Make it Sin!", and the machine never says Hebrew (found 12-18) |
+| 7 | Partner Match (End of the Word later, with checked words) | Garden game `ends`: **End partners**, the memory cards with each letter and its end form | 3 end letters taught | nothing |
 | 8 | Spot the Difference | inside `ends` or `dots` | the Golden Gate | nothing |
 | 9 | Feel the Shape (3D, three.js, 600 KB) | the Library memory-picture shelf: "Turn it" next to "Trace it" | the letter's lesson | a size check on a school Chromebook |
 | 10 | The 10 storybooks | the Library: a "Stories" shelf, each opened by the land that teaches its letters; read aloud by the guide (English only) | that lesson | their lines on `VOICE-LINES.md` |
@@ -117,7 +117,8 @@ hears its stars by `postMessage`. Kingdom lives on another site with another sig
 - HOS QUESTION 3: In Kriyah, does the money jar pay for a lesson card a grown-up marks right, or only for the Garden games he plays alone?
 
 - HOS QUESTION 4 (picture rule g): the live 2.0 K Kriyah shows Mommy (Unit 3 story) and Bubby, drawn pictures of women
-  (`v2/app/k-kriyah/art/obj/mommy-*.webp`, `bubby-*.webp`). Who made K Kriyah, to ask whether they may stay as a one-time exception?
+  (`v2/app/k-kriyah/art/obj/mommy-*.webp`, `bubby-*.webp`). They are from the HoS's own 44 character pictures (commit 7a85acd54, live since #622). May they stay, as a one-time exception, when
+  the games move into Kingdom?
   Until then they are not moved into Kingdom or `art/`; the live 2.0 copy is left as it is.
 
 ## 7. The 2.0 rules (`docs/LESSON-STAGE.md`) and Kingdom today
@@ -146,6 +147,14 @@ hears its stars by `postMessage`. Kingdom lives on another site with another sig
 6. The lesson engine, one land at a time (section 7).
 
 ## HANDOFF (ONE-COURSE, at most 12 lines)
-- Done: this plan (17:40 UTC 12-18, session_01BjtXCS).
-- Next: step 2, the K Kriyah pictures into `art/` (from `origin/claude/v2-all:v2/app/k-kriyah/art/`), then step 3 starting with the Train.
-- Waits on: the HoS for questions 1-3 (section 6); the rebbe's 25 sounds for Sound Match and Hopscotch.
+- Done: this plan (77f0379); the K Kriyah pictures in `art/` (PR #1521, live 17:24 UTC, no Mommy/Bubby); on branch
+  `claude/kriyah-garden-train`: the letter train (`trainPage()`), Find the mistake (`mistakePage()`, Yaakov's train with one
+  wrong car; nothing Hebrew said) Memory match (`memoryPage()`, a letter with its own memory picture) and End partners (`memoryPage('ends')`), each with its ONE-LADDER row, VOICE-LINES lines, play-garden<game>.js, looked at 1366 and 390.
+- Why a side branch: `claude/kriyah-system` is SHIP's PR #1518 (a push restarts its tests). Merge it in once #1518 is live.
+- FOR PRACTICE (pegsPage): `Stage.demo`'s hand outlives round 1 (its check `!!app.querySelector('.pegq')` stays true) and eats the
+  next tap for up to 1.5 s; the new games clear it on any tap (`handOff()` in app-garden.js). Same fix fits pegsPage.
+- Next: Feel the Shape on the Library shelf (three.js size check first), then the 10 storybooks; Dot Builder waits on the sounds.
+- Checked here: play-garden (EXIT 0) with the 4 new games in the ring; GitHub plays the rest when this branch is in a pull request.
+- New voice lines (batch 2, after the 167): train-start, demo-car, demo-carwhich, mistake-start, mistake-found, demo-carwrong,
+  demo-tapwrong, memory-start, demo-card, demo-partner, ends-start, and the plaques "The letter train", "Find the mistake", "Memory match", "End partners".
+- Waits on: HOS QUESTIONS 1-4 (section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).
