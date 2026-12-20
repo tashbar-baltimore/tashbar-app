@@ -39,6 +39,30 @@ function checkItem(it) {
   const pick = r => one(it, it.opts.map(o => same(P(o), r)), 'point');
   let m;
   if (/What went wrong/.test(say)) return;
+  /* ---- data9: box plots read from the drawn lines; lists from the words ---- */
+  const BP = [...show.matchAll(/(?:<div style="font-weight:700;margin-top:2px">([^<]*)<\/div>)?<svg[^>]*aria-label="a box plot: min (\d+), Q1 (\d+), median (\d+), Q3 (\d+), max (\d+)">([\s\S]*?)<\/svg>/g)].map(q => {
+    const V2 = x => Math.round((x - 20) * 30 / 260 * 1e6) / 1e6, sv = q[7], g = k => { const r = sv.match(new RegExp('<line x1="([\\d.]+)"[^>]*data-f="' + k + '"')); return r ? V2(+r[1]) : NaN; }, rc = sv.match(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/);
+    const drawn = [g(0), V2(+rc[1]), g(2), V2(+rc[1] + +rc[2]), g(4)], lab = q.slice(2, 7).map(Number);
+    if (drawn.some((d, i) => Math.abs(d - lab[i]) > 1e-6)) fail(it, 'plot drawn ' + drawn + ' but labelled ' + lab);
+    return { name: q[1] || '', f: drawn }; });
+  const nums = t => t.split(', ').map(Number);
+  const fiveOf = a => { const s1 = a.slice().sort((x, y) => x - y), n = s1.length, h = (n - 1) / 2, lo = s1.slice(0, h), hi = s1.slice(h + 1); return [s1[0], lo[(lo.length - 1) / 2], s1[h], hi[(hi.length - 1) / 2], s1[n - 1]]; };
+  if (BP.length) {
+    if (/Which plot fits/.test(say)) { const L2 = nums(txt.match(/Heights in cm: ([\d, ]+)\./)[1]), F = fiveOf(L2); return one(it, it.opts.map(o => { const b = BP.find(x => x.name === o); return b && b.f.every((v, i) => v === F[i]); }), 'which plot'); }
+    if (/more spread out|more evenly/.test(say)) { const iq = BP.map(b => (/evenly/.test(say) ? -1 : 1) * (b.f[3] - b.f[1])), w = iq[0] > iq[1] ? 0 : iq[1] > iq[0] ? 1 : 2, nmz = o => o.replace(/^The /, '').replace(/ bed$/, '').toLowerCase();
+      return one(it, it.opts.map(o => w === 2 ? /same/i.test(o) : nmz(o) === nmz(BP[w].name)), 'spread'); }
+    const f = BP[0].f;
+    if (/median/.test(say)) return key(f[2]); if (/What is Q1/.test(say)) return key(f[1]); if (/What is Q3/.test(say)) return key(f[3]);
+    if (/range/.test(say)) return key(f[4] - f[0]); if (/IQR/.test(say)) return key(f[3] - f[1]); }
+  if ((m = txt.match(/^(?:(?:Sorted )?[Hh]eights in cm:|Sun bed, in cm:)? ?([\d]+(?:, \d+){2,})$/)) && /median|Q1|Q3|IQR|mean/.test(say)) { const a = nums(m[1]), F = fiveOf(a);
+    if (/^Sorted/.test(txt) && a.some((v, i) => i && v < a[i - 1])) fail(it, 'sorted list not sorted');
+    if (/mean/.test(say)) return key(a.reduce((x, y) => x + y, 0) / a.length);
+    if (/IQR/.test(say)) return key(F[3] - F[1]); if (/Q1/.test(say)) return key(F[1]); if (/Q3/.test(say)) return key(F[3]); return key(F[2]); }
+  if ((m = txt.match(/^Sorted: ([\d, ]+)\. Q3 − Q1 = \?$/))) { const F = fiveOf(nums(m[1])); return key(F[3] - F[1]); }
+  if (/tallest seedling/.test(say)) { const sun = nums(txt.match(/Sun: ([\d, ]+)\./)[1]), sh = nums(txt.match(/Shade: ([\d, ]+)\./)[1]), a = Math.max(...sun), b = Math.max(...sh);
+    return one(it, it.opts.map(o => o === 'The sun bed' ? a > b : o === 'The shade bed' ? b > a : a === b), 'tallest'); }
+  if ((m = txt.match(/^r = (\d+), h = (\d+)\. V = \?π$/))) return key(m[1] * m[1] * m[2]);
+  if ((m = txt.match(/A bag has (\d+) red and (\d+) blue tiles\. \?\/(\d+)$/))) { if (+m[3] !== +m[1] + +m[2]) fail(it, 'bottom'); return key(+m[1]); }
   /* ---- vol9: the shape's label, and the drawn text must agree ---- */
   const SHP = [...show.matchAll(/aria-label="a (cylinder|cone|sphere): (radius|diameter) (\d+)(?:, height (\d+))?"/g)];
   if (SHP.length) { for (const s1 of SHP) { const want = (s1[2] === 'radius' ? 'r = ' : 'd = ') + s1[3]; if (!show.includes('>' + want + '<')) fail(it, 'drawn ' + want + ' missing'); }
@@ -113,7 +137,7 @@ function checkItem(it) {
   if ((m = txt.match(/^\((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)$/)) && /slope/.test(say)) return key((sgn(m[4]) - sgn(m[2])) / (sgn(m[3]) - sgn(m[1])));
   hand[say] = (hand[say] || 0) + 1; if (process.env.DBG && say === process.env.DBG) console.log('HAND', JSON.stringify(txt));
 }
-const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/tran9', 'g8-math/ang9', 'g8-math/vol9'];
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/tran9', 'g8-math/ang9', 'g8-math/vol9', 'g8-math/data9'];
 PAGES.forEach(pg => { PG = pg;
   for (let r = 0; r < N; r++) {
     const cap = load();
