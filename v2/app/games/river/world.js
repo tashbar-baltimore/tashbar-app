@@ -140,7 +140,7 @@ export async function createWorld(canvas) {
   function xOf(v, line) { return -RA + (v - line.lo) / (line.hi - line.lo) * RA * 2; }
   function spawnGate(it) {
     if (G) killGate();
-    const g = new THREE.Group(), line = it.line, s = Tr + 62;
+    const g = new THREE.Group(), line = it.line, s = Tr + 52;
     /* the rope itself, slack between two posts on the banks */
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-RW - 2, 1.2, 0), new THREE.Vector3(-RA - 0.6, 0.35, 0), new THREE.Vector3(0, 0.28, 0), new THREE.Vector3(RA + 0.6, 0.35, 0), new THREE.Vector3(RW + 2, 1.2, 0)]);
     const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.1, 6, false), ropeMat.clone()); g.add(rope);
@@ -178,7 +178,7 @@ export async function createWorld(canvas) {
   }
 
   /* ---------- the run ---------- */
-  const st = { speed: 0, want: 10, ride: false, paused: false, x: 0, xTo: 0, bump: 0, slow: 0, zoom: 0, frames: 0, clock: 0, calm: false };
+  const st = { speed: 0, want: 10, ride: false, paused: false, x: 0, xTo: 0, bump: 0, slow: 0, zoom: 0, frames: 0, clock: 0, calm: false, rapids: 0, rapidsTo: 0 };
   let onNear = () => {}, onPass = () => {}, onBump = () => {};
   function setMood(ch) { M = MOODS[ch] || MOODS.c1; skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); skyU.glow.value.setHex(M.sun); scene.fog.color.setHex(M.fog);
     sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; waterMat.color.setHex(M.water).lerp(new THREE.Color(0xffffff), 0.45); seedProps(); placeChunks(true); }
@@ -196,7 +196,8 @@ export async function createWorld(canvas) {
     if (!st.paused) {
       st.clock += dt;
       const hold = G && G.stuck && !G.freed ? 0 : G && !G.done && G.chosen < 0 ? Math.max(0.08, Math.min(1, (G.s - Tr - WAIT) / 18)) : 1;   /* he has not steered yet: the boat eases up to the rope and waits */
-      const target = st.ride ? st.want * hold * (st.slow > 0 ? 0.35 : 1) * (st.zoom > 0 ? 1.6 : 1) : 0;
+      st.rapids += (st.rapidsTo - st.rapids) * Math.min(1, dt * 0.8);
+      const target = st.ride ? st.want * (1 + st.rapids * 0.35) * hold * (st.slow > 0 ? 0.35 : 1) * (st.zoom > 0 ? 1.6 : 1) : 0;
       st.speed += (target - st.speed) * Math.min(1, dt * (st.slow > 0 ? 6 : 1.6));
       st.slow -= dt; st.zoom -= dt;
       Tr += st.speed * dt;
@@ -220,7 +221,8 @@ export async function createWorld(canvas) {
       placeChunks(false); placeProps();
       /* water flows toward him and swells */
       T.water.offset.y = -Tr / 340 * 30 * 1;
-      const wp = water.geometry.attributes.position; for (let i = 0; i < wp.count; i++) { const x = wBase[i * 3], y = wBase[i * 3 + 1]; wp.setZ(i, Math.sin(x * 0.6 + st.clock * 1.6 + y * 0.2) * 0.07 + Math.sin(y * 0.35 - st.clock * 2.2) * 0.06); }
+      const wp = water.geometry.attributes.position; for (let i = 0; i < wp.count; i++) { const x = wBase[i * 3], y = wBase[i * 3 + 1]; wp.setZ(i, (Math.sin(x * 0.6 + st.clock * 1.6 + y * 0.2) * 0.07 + Math.sin(y * 0.35 - st.clock * 2.2) * 0.06) * (1 + st.rapids * 3.5)); }
+      if (st.rapids > 0.3 && Math.random() < st.rapids * 0.9) foam((Math.random() - 0.5) * RW * 1.8, -8 - Math.random() * 30, 6, 1.2, 0.8);   /* white water all over the rapids */
       wp.needsUpdate = true;
       /* the wake */
       if (st.speed > 1) foam(st.x + (Math.random() < 0.5 ? -1 : 1) * 1.1, 1.6, st.speed > 9 ? 3 : 1, 0.4, 0);
@@ -263,6 +265,8 @@ export async function createWorld(canvas) {
     logAhead: () => logs.some(l => l.live && l.s - Tr > -1),
     onNear(f) { onNear = f; }, onPass(f) { onPass = f; }, onBump(f) { onBump = f; },
     clock: () => st.clock, zooming: () => st.zoom > 0,
+    /* the rapids (the run's last stretch): faster water, white caps, the sky darker */
+    rapids(on) { st.rapidsTo = on ? 1 : 0; const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x8c9aa6), 0.45); scene.fog.color.copy(c); skyU.hor.value.setHex(M.hor); if (on) skyU.hor.value.lerp(new THREE.Color(0x9aa8b4), 0.4); },
     stats: () => ({ frames: st.frames, speed: st.speed, Tr, x: st.x, lanes: G ? G.lanes.map(l => ({ key: l.key, x: l.x })) : [], chosen: G ? G.chosen : -1, boat: !!boatS, models: [boatS, pineS, rockS, peakS, lanS].map(Boolean) })
   };
   function screenAt(x, z) { const p = new THREE.Vector3(x, 0.5, z).project(camera), r = canvas.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height }; }
