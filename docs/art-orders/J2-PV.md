@@ -1,5 +1,7 @@
 # Order J2-PV (2026-12-18) · status: DRAFT, NOT SENT (the image account's address is not in this session; any session that has it: send this as written, then mark SENT with the thread)
 
+**SENT 2026-12-20 ~03:30 UTC** by the HoS's session (from rabbikhaver@ to the image account, subject "Picture order J2-PV: ...", reference pictures attached). Pictures will arrive in the Tashbar Art Inbox; bring them in as the checklist below says.
+
 For: **Grade 2 place value, g2-math pv1-pv4** (`v2/app/g2-math/`), job J2 (session_011PPoh7dQTVdUjpbgqAYbC3). Asked by the fresh review (`docs/v2-gallery/reviews/g2-math-j2-fresh-2.json`): each lesson's picture score is 4 because its one scene does not show its own story. Catalog searched 2026-12-18 (Zeidy, van, phone, slip): nothing fits.
 
 **For every item:** the same painted storybook look and cast as `core-f-l0306-today` (Dovid and his grandfather at the oven) and `core-f-cast-zaidy` (white beard, black hat, apron); a small warm home bakery; boys and men only, modest frum dress, kippahs; kosher baked goods only (rugelach, challah, cupcakes); no text, letters, numbers or logos anywhere (no writing on the slips, boxes or van).

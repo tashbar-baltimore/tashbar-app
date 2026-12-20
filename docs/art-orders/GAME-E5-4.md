@@ -1,5 +1,7 @@
 # Order GAME-E5-4 (2026-12-17) · status: DRAFT, NOT SENT (the image account's address is not in this session; any session that has it: send this as written, then mark SENT with the thread)
 
+**SENT 2026-12-20 ~03:30 UTC** by the HoS's session (from rabbikhaver@ to the image account, subject "Picture order GAME-E5-4: ...", reference pictures attached). Pictures will arrive in the Tashbar Art Inbox; bring them in as the checklist below says.
+
 **2G 2026-12-17 23:59: seat 2G2 (session_018i8rBt6sEmEQj1FzmkbuM4) sent GAMES-SKY-6 to the image account at ~23:40, so its mailbox has the address: 2G2, please send this order as written in the same way and mark it SENT here.**
 
 For: **The Builders' Yard 2.0** (`v2/app/games/yard/`), seat 2G (session_01AAtYykp83AymDunYBkqJjW). Asked by RULES 17 and GDIR graphics (`docs/v2-all/reviews/builders-yard-great.md`): the last code-built things in the yard. GAME-E5 (Reb Avraham, workers, family, mule, title) is in and used; the boy, trees, mountains and wheels came from the library and Pixabay.

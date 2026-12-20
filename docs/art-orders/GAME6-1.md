@@ -1,5 +1,7 @@
 # Order GAME6-1 (2026-12-18) · status: WRITTEN, NOT SENT YET (seat GAME6, session_01NmKrTheSif6umrBhqSUiss: this session has no address for the image account; any seat that has it may send it and write SENT here)
 
+**SENT 2026-12-20 ~03:30 UTC** by the HoS's session (from rabbikhaver@ to the image account, subject "Picture order GAME6-1: ...", reference pictures attached). Pictures will arrive in the Tashbar Art Inbox; bring them in as the checklist below says.
+
 For: **The Word Tower 2.0** (`v2/app/games/word-tower/`), seat GAME6. The game plays on the B5 lighthouse book paintings already in `art/`
 (`core-c45-b5-cover`, `-ch2`, `-ch5`, `-ch6`, `-ch9`, `-ch12`). GREAT-GAMES 1 and 3 want the cast to move in the opening, on the play
 screen and in the payoff (GKIT `who`), and the library has no cut-outs of these people. Search done: `art/CATALOG.md` has the B5
