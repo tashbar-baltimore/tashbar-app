@@ -33,7 +33,7 @@ The HANDOFF's decided points are final. Read only the lines you need.
    - Today, a boy who finished 56 lessons lands at #29 "First real words": that fails.
    - Fix it in `carry()`: a set:*:words lesson counts as done when he passed the check that follows it in the live course (a mark of 0 = "carried"). Offer those lessons as a short catch-up from his place, never as his place.
    - Run play-fromold, and look at the result at 1366 and 390.
-2. **Even the lands.**
+2. **Even the lands.** PART DONE 12-20 17:20: lands 3 and 4 now 8 each (Chirik moved to land 4). The rest waits on HOS QUESTION B (lands 6-9 hold 58 lessons; 4 lands of at most 14 hold 56, so moving lessons cannot do it).
    - Lands 6 (24 lessons) and 7 (23) are too big; lands 4 (4) and 9 (5) are too small.
    - Move whole steps between lands so that each land has 7 to 14 lessons. Change only `u`/LANDS; never an id. Each land keeps its room.
    - Rerun check-items, spine.test, heart.test, check-onedoor and play-fromold.
@@ -56,6 +56,8 @@ The HANDOFF's decided points are final. Read only the lines you need.
 **Do not:**
 - add more lessons before the lands are even and the go-back test passes;
 - start a new seat or a new prompt file. Edit this one.
+
+HOS QUESTION B (12-20): The Bridge (24 lessons) and the Hall of Secrets (23) are too long for one room; the Siddur Palace (6) and the Chumash Hall (5) are short. Moving lessons around cannot fix it. May we split the Bridge and the Hall of Secrets into two parts each (the second part in the same room, with its own short gate), and put the 3 Chumash lessons that are ready and checked (Bereishis 1:11-19) into the Chumash Hall?
 
 HOS QUESTION A: answered 12-20 (Kriyah goes now; the rebbe checks after it is live).
 

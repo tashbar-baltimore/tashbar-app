@@ -4,7 +4,7 @@ This table, on branch `claude/kriyah-board`, is the ONLY claim for Kriyah Kingdo
 
 | Seat | Job | Taken by | Where it works | Notes (done / exact next step / waits on) |
 |---|---|---|---|---|
-| GATE | FIX-PROMPT seat GATE: no going back (catch-up shown), even the lands, merge the Garden games, pegs demo hand | session_01BjtXCSFZuxpgE7zmeYfGrz (2026-12-20 16:42 UTC) | `claude/kriyah-system` | 16:42: started at step 1's open part (show C.catch as an optional catch-up). |
+| GATE | FIX-PROMPT seat GATE: no going back (catch-up shown), even the lands, merge the Garden games, pegs demo hand | session_01BjtXCSFZuxpgE7zmeYfGrz (2026-12-20 16:42 UTC) | `claude/kriyah-system` | 17:25: step 1 DONE (catch-up for the grown-up, play-catchup). Step 2 part: lands 3, 4 even; rest waits HOS QUESTION B. Next: step 3 Garden merge, step 4 demo hand. |
 | RECORDINGS | FIX-PROMPT seat RECORDINGS (unchanged from PROMPT.md) | open | `art/sounds/`, say.js REC | |
 | ONE-COURSE | FIX-PROMPT seat ONE-COURSE: INTO-2.0.md §8 from its next step | open | `claude/v2-all` | |
 | SHIP | FIX-PROMPT seat SHIP: after GATE, pre-live link, play list, FEEDBACK, the one PR | open (waits on GATE) | `claude/kriyah-system` | |
