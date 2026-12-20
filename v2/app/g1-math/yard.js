@@ -51,7 +51,7 @@
           if (!quiet) $('#rl').textContent = hits.join(', ') + (hits.length < k ? '…' : '');
           if (hits.length === k) finish(true, v, $('[data-stn="' + v + '"]'), it.why); }; }); };
       draw(); };
-    it.auto = function (wrong) { if (wrong) { $('[data-stn="' + a + '"]').click(); return; } var h = 1, one = function () { $('[data-stn="' + (a + d * h) + '"]').click(); if (++h <= k) setTimeout(one, 30); }; one(); };
+    it.auto = function (wrong) { if (wrong) { $('[data-stn="' + a + '"]').click(); return; } for (var h = 1; h <= k; h++) $('[data-stn="' + (a + d * h) + '"]').click(); };
     return it;
   };
   /* ELI'S SLIP: he counted the stone he stood on. His hops show in red; he taps where Eli should have landed. */
