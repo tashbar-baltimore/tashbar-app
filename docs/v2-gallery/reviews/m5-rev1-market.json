@@ -1,0 +1,47 @@
+{
+ "batch": "M5-REV1",
+ "game": "Market Street",
+ "reviewer": "fresh agent, built none of it",
+ "date": "2026-12-20",
+ "kind": "GDIR re-score, all 10",
+ "how": "Read GREAT-GAMES.md, ZOOM-AND-TRICKS.md, the design note and bank.js/game.js (key parts); worked every kind in bank.js by hand; ran node docs/v2-all/program/game-mistakes.js (market: 7 levels, 420 items clean; bakery: 7 levels, 86 items clean); ran v2/tests/market.js with MK_SHOTS (fails: []); looked at 30 screens: 1366x768 title, opening, ring map, k-long len + miss + How to do it, clock tset/tread/miss/rush/payoff/end, coins pay/count/miss, meas units/miss/rush (diff), shapes sides/miss, graph read/most/miss, where put; 390x844 opening, map, len, tset, clock miss + how, pay, count, units, sides, graph, where miss.",
+ "wrong_answers": [],
+ "great_scores": {
+  "1 story": 4,
+  "2 suspense": 3,
+  "3 movement": 3,
+  "4 graphics": 4,
+  "5 feel": 3,
+  "6 mistakes": 4,
+  "7 new": 4,
+  "8 progress": 4,
+  "9 sound": 4,
+  "10 skill": 3
+ },
+ "score_notes": {
+  "1 story": "Shown opening with voice (Friday, Zeidy's errand list, home before the clock strikes Shabbos); every right errand rolls the wagon on; payoff is the lit evening street and Zeidy at his door.",
+  "2 suspense": "The small clock moves on each errand, the last 3 errands switch to boss music and one rush errand gives a golden parcel, but there is no big final level that feels different; every shop is the same 8-errand card.",
+  "3 movement": "Painted stills behind a card; Shmuli is a cut-out that swaps poses; the wagon that rolls and does tricks is a tiny icon on the HUD road, not in the street; nobody walks; a camera swoop only on every 4th quick answer.",
+  "4 graphics": "Painted library backgrounds, cast cut-outs, real coins, fruit and cube pictures; clock hands, sign polygons (wood texture) and ribbon bars are math models. Small minuses: a code SVG clock in the HUD, and the cubes are laid with gaps although the lesson is 'end to end, no gaps'.",
+  "5 feel": "Zoom (4 s), 5 tricks never twice in a row, a super every 4th, streak combo sounds and lamp flares are all there, but the trick plays on the tiny HUD wagon (hard to see) and the 'Rush errand!' banner covers the ask ('Set the clock to 2:30' hidden at 1366).",
+  "6 mistakes": "A miss jolts the wagon back one shop, its lamp goes out, streak lost, the errand comes again, one quiet line and the right place glows; stars count misses. 10 wrong is clearly slower and further from home than 10 right.",
+  "7 new": "Seven shops in ladder order, each a new place and a new hand action (ribbons, shelf, tower clock, coin tray, cubes, signs, graph), errand kinds mixed inside a shop, a rush errand each street.",
+  "8 progress": "Royal Road ring map with each shop's stars, parcels brought to Zeidy, lamps on the road, saved stars, server money jar.",
+  "9 sound": "City music, boss music for the last 3, shop-specific right sounds (bell, coins, crystal), climbing combo sounds, spoken asks and lines, mute in the HUD.",
+  "10 skill": "Setting the clock, paying, laying cubes, placing the pear and the ribbons are real hand actions, but tread, count, diff, sname and every graph errand are tap-one-of-three buttons (the design note itself forbids this), the street stops at Grade 1, and harder errands come by position in the run, not by his answers."
+ },
+ "why_and_one_change": {
+  "2 suspense": "Add a final street (a boss level) 'before the clock strikes': errands from all the shops in one run, the tower clock and sky darkening per errand, the lamps you lit are the stake.",
+  "3 movement": "Put the wagon and Shmuli (mkt-shmuli-pull, mkt-eli-wagon already in art/) in the street itself and roll them shop to shop after each right errand, with the camera gliding along the street.",
+  "5 feel": "Play the tricks on the big wagon in the scene (with a landing kick and dust), and move the Rush banner so it never covers the ask.",
+  "10 skill": "Turn the pick-one-of-three errands into hand actions: tap each coin to count on, set the graph columns, drag the hands for 'what time', cut the difference off the red ribbon; then add the Grade 2-3 shops."
+ },
+ "notes": [
+  "All 11 errand kinds checked by hand: every pick shows 3 different choices and the judge accepts exactly one (beside accepts both side cells, correctly).",
+  "market.js with shots: fails []. game-mistakes: clean.",
+  "Rush banner covers the question text at 1366 (rule: never cover the question).",
+  "Cubes are shown with gaps between them while the lesson says end to end, no gaps.",
+  "End card at 2 misses showed a single grey star while the payoff showed 2 stars; check S.finish(stars)."
+ ],
+ "verdict": "NEEDS WORK"
+}

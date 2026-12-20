@@ -21,7 +21,7 @@
       why: 'Give one at a time until they are gone. Each gets <b>' + q + '</b>. ' + k + ' × ' + q + ' = ' + n + '.' }; },
     /* can it be shared fairly? Yes about half the time */
     can: function () { var k = R(2, 3), q = R(2, 5), ok = R(0, 1), n = k * q + (ok ? 0 : R(1, k - 1)), left = n % k, no = (ok ? [1, 2] : [left, left > 1 && R(0, 1) ? left - 1 : left + 1]).sort(function (x, y) { return x - y; });
-      return { kind: 'pick', say: 'Can ' + k + ' boys share ' + n + ' fairly?', show: PV.toks(n) + big(n + ' cookies, ' + k + ' boys'), opts: ['Yes: none left over'].concat(no.map(function (x) { return 'No: ' + x + ' are left over'; })), right: ok ? 0 : 1 + no.indexOf(left), keep: true, n: ok ? 'yes' : 'no', short: 'can ' + n + '/' + k,
+      return { kind: 'pick', say: 'Can ' + k + ' boys share ' + n + ' fairly?', show: PV.toks(n) + big(n + ' cookies, ' + k + ' boys'), opts: ['Yes: none left over'].concat(no.map(function (x) { return 'No: ' + x + (x === 1 ? ' is' : ' are') + ' left over'; })), right: ok ? 0 : 1 + no.indexOf(left), keep: true, n: ok ? 'yes' : 'no', short: 'can ' + n + '/' + k,
         why: ok ? n + ' makes ' + k + ' groups of ' + q + ': <b>yes</b>.' : k + ' groups of ' + q + ' is ' + k * q + '. <b>' + left + ' is left over</b>.' }; },
     /* back to times: how many were there? */
     total: function () { var k = R(2, 5), q = PV.pick([2, 5, 10]); return { kind: 'pad', n: k * q, say: k + ' boys got ' + q + ' each. How many in all?', show: plates(rep(q, k)), short: k + ' got ' + q,

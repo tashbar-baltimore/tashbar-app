@@ -62,7 +62,7 @@
         why: 'A half turn changes both signs: <b>' + P(r[0], r[1]) + '</b>.' }); },
     /* quarter turn */
     quarter: function () { var p = pt(), cw = kb(2, 'qt'), r = cw ? CW(p) : CCW(p);
-      return G4.shuf({ kind: 'pick', say: 'A quarter turn ' + (cw ? 'clockwise' : 'counterclockwise') + '. Where?', show: grid([[p[0], p[1], 'A']]) + Bs('A' + P(p[0], p[1])), opts: three(r, [cw ? CCW(p) : CW(p), H(p), [p[1], p[0]]]), right: 0, n: P(r[0], r[1]), short: 'quarter ' + (cw ? 'cw' : 'ccw'),
+      return G4.shuf({ kind: 'pick', say: 'Quarter turn about (0, 0), ' + (cw ? 'clockwise' : 'counterclockwise') + '. Where is A?', show: grid([[p[0], p[1], 'A']]) + Bs('A' + P(p[0], p[1])), opts: three(r, [cw ? CCW(p) : CW(p), H(p), [p[1], p[0]]]), right: 0, n: P(r[0], r[1]), short: 'quarter ' + (cw ? 'cw' : 'ccw'),
         why: (cw ? 'Clockwise: (x, y) becomes (y, −x)' : 'Counterclockwise: (x, y) becomes (−y, x)') + ': <b>' + P(r[0], r[1]) + '</b>.' }); },
     /* which move? a scalene right triangle and its image */
     which: function () { var k = kb(3, 'wh'), o = [R(0, 1), R(0, 1)], A = [[1 + o[0], 1 + o[1]], [4 + o[0], 1 + o[1]], [1 + o[0], 3 + o[1]]], Bt, nm = ['A slide', 'A flip', 'A turn'];
@@ -113,7 +113,7 @@
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: quarter turn', run: function (sc) {
     G4.worked(sc, 'A <em>quarter turn</em> swaps x and y.', [grid([[3, 2, 'A'], [2, -3, 'A′']]), Bs('(x, y) → (y, −x)'), Bs('(3, 2) → (2, −3)'), Bs('the other way: (−y, x)')],
-      ['Turn A a quarter, clockwise.', 'Swap x and y. The new y changes sign.', '(3, 2) becomes (2, −3).', 'Counterclockwise: (x, y) becomes (−y, x).'], 'Clockwise: (y, −x).');
+      ['Turn A a quarter about (0, 0), clockwise.', 'Swap x and y. The new y changes sign.', '(3, 2) becomes (2, −3).', 'Counterclockwise: (x, y) becomes (−y, x).'], 'Clockwise: (y, −x).');
   } });
   S.push({ id: 'teach5', sec: 'learn', label: 'Learn: same size', run: function (sc) {
     G4.worked(sc, 'Same <em>size</em>, same shape.', [grid([], [[[[1, 1], [4, 1], [1, 3]], '#2f6fc0', 'blue'], [[[-1, 1], [-4, 1], [-1, 3]], '#d9473b', 'red']]), Bs('sides stay · angles stay')],

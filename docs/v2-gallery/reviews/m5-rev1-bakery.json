@@ -1,0 +1,49 @@
+{
+ "batch": "M5-REV1",
+ "game": "The Bakery",
+ "reviewer": "fresh agent, built none of it",
+ "date": "2026-12-20",
+ "kind": "GDIR re-score, all 10",
+ "how": "Read GREAT-GAMES.md, ZOOM-AND-TRICKS.md, the design note and bank.js/game.js (key parts); worked every kind in bank.js by hand; ran node docs/v2-all/program/game-mistakes.js (market: 7 levels, 420 items clean; bakery: 7 levels, 86 items clean); ran v2/tests/bakery.js with BK_SHOTS (fails: []); looked at 36 screens: 1366x768 title, opening, B1 cut/right/miss/how/big/payoff/end, B2 share/cut, B3 line/jumps/miss, B3E tray/name/miss, B3B equal/same, B3C wholes/miss, B3D cmp/right(trick)/cmp; 390x844 opening, cut, big, right(trick), B2 miss + how, line, line miss, tray, equal, wholes, cmp.",
+ "wrong_answers": [
+  "B1 order 8: 'Eight cousins share it. Cut it in quarters, 2 each.' The story is wrong: 4 quarters cannot give 8 cousins 2 each (the judge, 4 equal pieces, is right; the words are not). Fix: 'Four cousins share it. Cut it in quarters.' or 'Eight cousins share it, 2 on each piece.'"
+ ],
+ "great_scores": {
+  "1 story": 4,
+  "2 suspense": 3,
+  "3 movement": 3,
+  "4 graphics": 2,
+  "5 feel": 3,
+  "6 mistakes": 4,
+  "7 new": 3,
+  "8 progress": 4,
+  "9 sound": 4,
+  "10 skill": 4
+ },
+ "score_notes": {
+  "1 story": "Shown opening with voice (Friday morning on Glen Avenue, run the counter, every family is waiting), named customers per order, Shabbos orders, challah on the Shabbos table as the payoff.",
+  "2 suspense": "The painted clock moves toward candle lighting per order and the last 3 are 'Shabbos orders' with boss music, but those orders are the same kinds and size as the rest, and there is no big kiddush order that feels different.",
+  "3 movement": "Steam, a family walking by, pieces sliding apart on a cut, tricks on the order; but the whole stage is one washed still painting and the people in it never move or react.",
+  "4 graphics": "The things he works on are drawn in code: the pie (gradient circle), plates (white circles), babka, honey cake, kugel pans and trays (CSS bars). By the scorecard a code-drawn prop caps this at 2. The painted bakery behind is busy and washed out under the work; the payoff is a photo of a challah, not the bakery world.",
+  "5 feel": "Instant response, zoom (6 s), 5 tricks plus Big toss every 4th, streak names and climbing combo sounds; but the Flip trick mirrors the button words ('xod eht dneS' at 1366) and the Toss throws the pie over the ask at 390.",
+  "6 mistakes": "Shake, soft sound, one line, the pie to the crumbs tray (counted), streak lost, a new pie and the same order again; stars count first tries; never shows the answer. Slower and duller than a right answer.",
+  "7 new": "Seven levels, each with new hand actions in ladder order, but every level is the same bakery screen, B3C is 8 'whole trays' orders and B3D 8 two-pan compares in a row, and there is no surprise.",
+  "8 progress": "Level list with stars, a shelf of sent orders, crumbs count, a saved total sent, server money jar; the 'map' is a plain list, not a road.",
+  "9 sound": "City and boss music, carve, box, bell, soft miss, drop, crystal, combo and streak sounds, jingle at the end, spoken orders, mute.",
+  "10 skill": "He cuts, lifts, deals, slides the knife to a/d, makes the jumps and sets the label: the skill is the action, in ladder order. Weaker: B3D (two labelled, shaded pans, answerable by looks) and orders are fixed lists, not climbing with his answers."
+ },
+ "why_and_one_change": {
+  "2 suspense": "Make the last order of every level a real kiddush order: a big cake, two steps (cut then box, or cut then share), the bell ringing and the clock at candle lighting.",
+  "3 movement": "Use the counter cut-outs of Tzvi Hirsch and Abba (ordered) that react to every order, and let the customer at the counter walk up, wait, frown on a miss and leave happy.",
+  "4 graphics": "Bring in the painted top-down pie, babka, honey cake and kugel pan (docs/art-orders/GAME7-BAKERY.md) and draw only the cuts and shading over them; a plain counter scene behind the work.",
+  "5 feel": "Keep tricks off the words: no mirror flip on text buttons, and never toss the order over the ask at 390.",
+  "7 new": "Give each level a twist or a surprise (a guest customer, the delivery bike, a night order) and mix 2-3 review orders from the level before into B3C and B3D."
+ },
+ "notes": [
+  "Every order in all 7 levels checked by hand (86 items): every judge accepts only the right answer; equal and wholes always come out whole; cmp never equal; same is right only for Same! when equal.",
+  "bakery.js with shots: fails []. game-mistakes: clean.",
+  "Per level: B1/B2/B3/B3E are strongest (cutting, dealing, number-line knife, set the label). B3C (count whole trays) and B3D (two pans by looks) are weaker on 7 and 10.",
+  "The painted pies/babka order has not arrived; scored what is there."
+ ],
+ "verdict": "NEEDS WORK"
+}

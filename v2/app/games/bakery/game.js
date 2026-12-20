@@ -81,10 +81,15 @@
     setTimeout(next, 1500);
   }
   /* the morning's 8 orders: shuffled, but never the same kind 3 times in a row when the level has more than one kind */
-  function order(l) { var q = shuf(l.items.map(function (d, i) { return i; })).slice(0, RUN);
-    for (var t = 0; t < 20; t++) { var bad = -1; for (var i = 2; i < q.length; i++) if (l.items[q[i]][0] === l.items[q[i - 1]][0] && l.items[q[i]][0] === l.items[q[i - 2]][0]) { bad = i; break; }
+  /* M5-REV1: 9 orders a morning: 2 review orders from the level before (mixed in), and the last order is the shul's kiddush in 2 parts
+     (two orders of this level, back to back: the bell rings, both must go out). Never the same kind 3 times in a row. */
+  function order(l) { var prev = B.levels[l.n - 1], own = shuf(l.items.map(function (d, i) { return { lv: l.id, i: i }; }));
+    var rev = prev ? shuf(prev.items.map(function (d, i) { return { lv: prev.id, i: i, rev: true }; })).slice(0, 2) : [];
+    var kid = own.splice(0, 2), q = shuf(own.slice(0, RUN - 1 - rev.length).concat(rev));
+    var K2 = function (e) { return B.by[e.lv].items[e.i][0]; };
+    for (var t = 0; t < 30; t++) { var bad = -1; for (var i = 2; i < q.length; i++) if (K2(q[i]) === K2(q[i - 1]) && K2(q[i]) === K2(q[i - 2])) { bad = i; break; }
       if (bad < 0) break; var j = Math.floor(Math.random() * q.length), x = q[bad]; q[bad] = q[j]; q[j] = x; }
-    return q; }
+    return q.concat(kid); }
   /* the clock face in the painting, wherever the painting is cropped (background-size: cover) */
   function place() { var b = $('.bk-bg'), c = $('#clock'); if (!b || !c) return; var r = b.getBoundingClientRect(), k = Math.max(r.width / 1100, r.height / 620),
       px = innerWidth < 760 ? 0.3 : 0.5, ox = (r.width - 1100 * k) * px, oy = (r.height - 620 * k) * 0.35;
@@ -104,15 +109,18 @@
       if (!R.queue.length) return end();
       if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#play').classList.add('bk-rush'); if (K) K.music.play('game-music-boss'); snd('sfx-bell-1', 0.6);
         R.news = 'Shabbos orders! 3 to go!'; }   /* said by Tzvi Hirsch in his bubble: a banner here would cover the new order */
-      var i = R.queue.shift(); cur = { i: i, d: R.l.items[i], missed: false, seq: ++R.k }; S.item();
+      var o = R.queue.shift(); cur = { lv: o.lv, i: o.i, d: B.by[o.lv].items[o.i], rev: !!o.rev, kid: R.done === RUN - 1 ? (R.queue.length ? 1 : 2) : 0, missed: false, seq: ++R.k }; S.item();
+      if (cur.kid === 1) { R.news = 'The shul\'s kiddush! Two parts, both right!'; snd('sfx-bell-1', 0.7); }
+      else if (cur.kid === 2) R.news = 'Part 2 of the kiddush!';
+      else if (cur.rev && !R.news) R.news = 'An order from yesterday!';
     } else cur.seq = ++R.k;
     cur.t0 = Date.now(); clock(); var news = R.news; R.news = '';
     var d = cur.d, kind = d[0], c = $('#counter');
-    c.innerHTML = '<div class="bk-ticket' + (R.final ? ' big' : '') + '"><div class="bk-who"><i class="bk-tz" id="tz" style="background-image:url(' + PIC.tzvi + ')"></i><span class="bk-bub" id="bub">' +
+    c.innerHTML = '<div class="bk-ticket' + (R.final ? ' big' : '') + (cur.kid ? ' kid' : '') + '"><div class="bk-who"><i class="bk-tz" id="tz" style="background-image:url(' + PIC.tzvi + ')"></i><span class="bk-bub" id="bub">' +
       (again ? 'Here is a new one.' : news || (R.done ? 'Next order!' : 'Our first order!')) + '</span></div>' +
       '<div class="bk-ask"><h2>' + esc(ask(d)) + '</h2><button class="bk-say" aria-label="Hear it again">🔊</button></div></div>' +
       '<div class="bk-work bk-k-' + kind + '" id="work"></div>';
-    $('#tag').textContent = R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + RUN;
+    $('#tag').textContent = cur.kid ? 'The kiddush order: part ' + cur.kid + ' of 2' : R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + RUN;
     cur.say = ask(d); S.speak(cur.say);
     c.querySelector('.bk-say').onclick = function () { S.speak(cur.say); };
     ({ cut: cutOrder, box: boxOrder, big: bigOrder, share: shareOrder, line: lineOrder, jumps: lineOrder, tray: trayOrder, equal: equalOrder, wholes: wholesOrder, cmp: cmpOrder, same: cmpOrder, name: nameOrder })[kind]();
@@ -170,7 +178,7 @@
       L.setAttribute('x1', a[0] + dx * t1); L.setAttribute('y1', a[1] + dy * t1); L.setAttribute('x2', a[0] + dx * t2); L.setAttribute('y2', a[1] + dy * t2); L.setAttribute('class', 'off');
       svg.querySelector('.bk-cuts').appendChild(L); }
     function judgeCut(off) {
-      busy = true; var v = B.judge(R.lv, cur.i, { cuts: cuts.slice(), off: off });
+      busy = true; var v = B.judge(cur.lv, cur.i, { cuts: cuts.slice(), off: off });
       if (v.ok) {   /* the pieces come apart, each exactly fair */
         var s = cuts.slice().sort(function (p, q) { return p - q; })[0], g = svg.querySelector('.bk-pcs'), wdg = 360 / n, h = '';
         for (var i = 0; i < n; i++) h += '<path class="bk-pc" d="' + sector(s + i * wdg, s + (i + 1) * wdg, PR) + '" fill="url(#bkg)" style="transform:translate(' + pt(s + (i + 0.5) * wdg, 7).join('px,') + 'px)"/>';
@@ -188,7 +196,7 @@
     [].forEach.call(svg.querySelectorAll('.bk-pc'), function (p) { var i = +p.dataset.pc; p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', 'Piece ' + (i + 1));
       p.onclick = function () { if (busy) return; up[i] = !up[i]; lift(p, up[i], -90 + (i + 0.5) * wdg); snd(up[i] ? 'sfx-card-place-1' : 'sfx-drop-1', 0.4);
         $('#inbox').textContent = Object.keys(up).filter(function (k) { return up[k]; }).length; }; });
-    $('#send').onclick = function () { if (busy) return; busy = true; var k = Object.keys(up).filter(function (x) { return up[x]; }).length, v = B.judge(R.lv, cur.i, k);
+    $('#send').onclick = function () { if (busy) return; busy = true; var k = Object.keys(up).filter(function (x) { return up[x]; }).length, v = B.judge(cur.lv, cur.i, k);
       if (v.ok) { snd('sfx-box-open', 0.5); return right(svg, v); }
       wrong(svg, v, k ? 'That is not what the order says.' : 'The box is empty!'); };
   }
@@ -198,7 +206,7 @@
     w.innerHTML = '<div class="bk-two">' + ab.map(function (n, j) { return '<div class="bk-half">' + pieSvg('pie' + j, n) + '</div>'; }).join('') + '</div><p class="bk-hint">Tap a piece to hand it over.</p>';
     ab.forEach(function (n, j) { var svg = $('#pie' + j);
       [].forEach.call(svg.querySelectorAll('.bk-pc'), function (p) { p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', 'A piece of the pie cut in ' + n);
-        p.onclick = function () { if (busy) return; busy = true; lift(p, true, -90 + (+p.dataset.pc + 0.5) * 360 / n); var v = B.judge(R.lv, cur.i, n);
+        p.onclick = function () { if (busy) return; busy = true; lift(p, true, -90 + (+p.dataset.pc + 0.5) * 360 / n); var v = B.judge(cur.lv, cur.i, n);
           if (v.ok) right(p, v); else wrong(svg, v, 'That piece is the smaller one!'); }; }); });
   }
   /* SHARE: rolls on the tray; he taps a plate to put the next roll on it (Start over puts them all back on the tray) */
@@ -212,7 +220,7 @@
       return left; }
     [].forEach.call(document.querySelectorAll('.bk-plate'), function (b) { b.onclick = function (e) { if (busy) return; var j = +b.dataset.p, left = N - on.reduce(function (a, c) { return a + c; }, 0);
       if (!left) return; on[j]++; snd('sfx-card-place-1', 0.4);
-      if (!draw()) { busy = true; var v = B.judge(R.lv, cur.i, on.slice()); setTimeout(function () { if (v.ok) right($('.bk-plates'), v); else wrong($('.bk-plates'), v, 'The plates are not the same!'); }, 350); } }; });
+      if (!draw()) { busy = true; var v = B.judge(cur.lv, cur.i, on.slice()); setTimeout(function () { if (v.ok) right($('.bk-plates'), v); else wrong($('.bk-plates'), v, 'The plates are not the same!'); }, 350); } }; });
     $('#redo').onclick = function () { if (busy) return; for (var j = 0; j < P; j++) on[j] = 0; snd('sfx-drop-1', 0.35); draw(); };   /* every roll back on the tray */
     cur.plates = on; draw();
   }
@@ -237,7 +245,7 @@
     L.addEventListener('pointerup', function () { drag = false; }); L.addEventListener('pointercancel', function () { drag = false; });
     L.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') put(pos - 1 / 48); else if (e.key === 'ArrowRight') put(pos + 1 / 48); });
     put(0.5);
-    $('#cutnow').onclick = function () { if (busy) return; busy = true; snd('game-sfx-carve', 0.55); var v = B.judge(R.lv, cur.i, J ? { parts: parts, pos: pos } : pos);
+    $('#cutnow').onclick = function () { if (busy) return; busy = true; snd('game-sfx-carve', 0.55); var v = B.judge(cur.lv, cur.i, J ? { parts: parts, pos: pos } : pos);
       $('#babka').style.setProperty('--cut', (pos * 100) + '%'); $('#babka').classList.add('cut');
       if (v.ok) return right($('#babka'), v);
       wrong($('#babka'), v, J && parts !== d ? 'Look at the bottom number. How many jumps?' : pos < cur.d[2] / d ? 'Too short! Count the jumps again.' : 'Too long! Count the jumps again.'); };
@@ -261,7 +269,7 @@
     $('#less').onclick = function () { if (busy || parts <= 1) return; parts--; snd('game-sfx-carve', 0.3); draw(); };
     $('#more').onclick = function () { if (busy || parts >= 12) return; parts++; snd('game-sfx-carve', 0.4); draw(); };
     draw();
-    $('#send').onclick = function () { if (busy) return; busy = true; var did = { parts: parts, lifted: count() }, v = B.judge(R.lv, cur.i, did);
+    $('#send').onclick = function () { if (busy) return; busy = true; var did = { parts: parts, lifted: count() }, v = B.judge(cur.lv, cur.i, did);
       if (v.ok) { snd('sfx-box-open', 0.5); return right($('#mybar'), v); }
       wrong($('#mybar'), v, did.parts !== cur.d[1] ? 'Count the pieces. Look at the bottom number.' : 'Count what is in the box. Look at the top number.'); };
   }
@@ -271,7 +279,7 @@
     w.innerHTML = '<p class="bk-lbl">The tray that was sold</p>' + bar('soldbar', d[1], d[2], false) + '<p class="bk-lbl">Your tray: lift the same amount</p>' + bar('mybar', d[3], 0, true) +
       '<div class="bk-boxbar"><div class="bk-crate"><b id="inbox">0</b> in the box</div><button class="bk-gold" id="send">Send the box</button></div>';
     var count = lifter('mybar', function (k) { $('#inbox').textContent = k; });
-    $('#send').onclick = function () { if (busy) return; busy = true; var k = count(), v = B.judge(R.lv, cur.i, k);
+    $('#send').onclick = function () { if (busy) return; busy = true; var k = count(), v = B.judge(cur.lv, cur.i, k);
       if (v.ok) { snd('sfx-box-open', 0.5); return right($('#mybar'), v); }
       wrong($('#mybar'), v, k * d[1] < d[2] * d[3] ? 'Not enough! Compare the two trays.' : 'Too much! Compare the two trays.'); };
   }
@@ -285,7 +293,7 @@
     var n = function () { return Object.keys(sent).filter(function (k) { return sent[k]; }).length; };
     [].forEach.call(document.querySelectorAll('.bk-trayb'), function (b) { b.onclick = function () { if (busy) return; sent[b.dataset.t] = !sent[b.dataset.t]; b.classList.toggle('up', sent[b.dataset.t]);
       snd(sent[b.dataset.t] ? 'sfx-card-place-1' : 'sfx-drop-1', 0.4); $('#inbox').textContent = n(); }; });
-    $('#send').onclick = function () { if (busy) return; busy = true; var k = n(), v = B.judge(R.lv, cur.i, k);
+    $('#send').onclick = function () { if (busy) return; busy = true; var k = n(), v = B.judge(cur.lv, cur.i, k);
       if (v.ok) { snd('sfx-box-open', 0.5); return right($('.bk-trays'), v); }
       wrong($('.bk-trays'), v, k * d[1] < d[2] ? 'Not enough trays! Count the pieces.' : 'Too many trays! Count the pieces.'); };
   }
@@ -296,9 +304,9 @@
     w.innerHTML = '<div class="bk-pans">' + two.map(function (f, j) { return '<button class="bk-pan" data-j="' + j + '" aria-label="' + f[0] + ' of ' + f[1] + ' pieces"><span class="bk-fr">' + f[0] + '/' + f[1] + '</span>' + bar('pan' + j, f[1], f[0], false) + '</button>'; }).join('') +
       '</div>' + (SAME ? '<p class="bk-hint">Tap the bigger share, or ring the bell if they are the same.</p><button class="bk-gold bk-same" id="same">🔔 The same!</button>' : '<p class="bk-hint">Tap the pan with the bigger share.</p>');
     var eq = d[1][0] * d[2][1] === d[2][0] * d[1][1];
-    [].forEach.call(document.querySelectorAll('.bk-pan'), function (b) { b.onclick = function () { if (busy) return; busy = true; b.classList.add('up'); var v = B.judge(R.lv, cur.i, two[+b.dataset.j]);
+    [].forEach.call(document.querySelectorAll('.bk-pan'), function (b) { b.onclick = function () { if (busy) return; busy = true; b.classList.add('up'); var v = B.judge(cur.lv, cur.i, two[+b.dataset.j]);
       if (v.ok) right(b, v); else wrong(b, v, eq ? 'Look again: do they cover the same?' : 'That share is smaller. Look again!'); }; });
-    if (SAME) $('#same').onclick = function () { if (busy) return; busy = true; snd('sfx-bell-1', 0.5); var v = B.judge(R.lv, cur.i, 'same');
+    if (SAME) $('#same').onclick = function () { if (busy) return; busy = true; snd('sfx-bell-1', 0.5); var v = B.judge(cur.lv, cur.i, 'same');
       if (v.ok) right($('.bk-pans'), v); else wrong($('.bk-pans'), v, 'Not the same! One pan has more.'); };
   }
   /* NAME (B3E): the honey cake in equal pieces, the dark ones in the box; he writes the box's label: the top, then the bottom */
@@ -311,7 +319,7 @@
     function show() { $('#tv').textContent = top; $('#bv').textContent = bot; cur.top = top; cur.bot = bot; }
     var step = function (which, by) { return function () { if (busy) return; if (which === 't') top = Math.max(0, Math.min(12, top + by)); else bot = Math.max(1, Math.min(12, bot + by)); snd(by > 0 ? 'sfx-blip-2' : 'sfx-blip-1', 0.35); show(); }; };
     $('#tl').onclick = step('t', -1); $('#tm').onclick = step('t', 1); $('#bl').onclick = step('b', -1); $('#bm').onclick = step('b', 1); show();
-    $('#send').onclick = function () { if (busy) return; busy = true; var v = B.judge(R.lv, cur.i, { top: top, bot: bot });
+    $('#send').onclick = function () { if (busy) return; busy = true; var v = B.judge(cur.lv, cur.i, { top: top, bot: bot });
       if (v.ok) { snd('sfx-box-open', 0.5); return right($('.bk-label'), v); }
       wrong($('.bk-label'), v, bot !== d[1] ? 'Count all the pieces for the bottom.' : 'Count the dark pieces for the top.'); };
   }
@@ -319,11 +327,12 @@
   /* ---------- right and wrong ---------- */
   function right(el, v) {
     S.right(el); snd('game-sfx-crystal', 0.55);
+    var tz = $('#tz'); if (tz) { tz.classList.remove('bk-thop', 'bk-tsag'); void tz.offsetWidth; tz.classList.add('bk-thop'); }   /* M5-REV1: Tzvi Hirsch answers every right order */
     if (!cur.missed) R.firsts++;
-    R.done++; SENT++; try { localStorage.setItem('bk-sent', SENT); } catch (e) {} hud(); shelf(); clock();
+    if (cur.kid !== 1) R.done++; SENT++; try { localStorage.setItem('bk-sent', SENT); } catch (e) {} hud(); shelf(); clock();
     var fast = !cur.missed && Date.now() - cur.t0 < FAST_MS;
     R.zoom = fast ? R.zoom + 1 : 0; $('#play').classList.toggle('bk-zoom', R.zoom > 0);
-    say(cur.missed ? TZVI.again : TZVI.right[R.done % TZVI.right.length], 'happy');
+    say(cur.kid === 1 ? 'Part 1 is out! Now part 2!' : cur.missed ? TZVI.again : TZVI.right[R.done % TZVI.right.length], 'happy');
     var wait = 1700, out = 500;   /* ZOOM: a quick right first try brings the next order sooner (after the trick, never before it ends) */
     if (cur.missed) { S.banner('<b>Yes!</b> ' + v.why); wait = 2400; }
     else if (fast) { trick(); wait = 1250; out = 250; }
@@ -333,7 +342,7 @@
   }
   function wrong(el, v, line) {
     cur.missed = true; R.zoom = 0; $('#play').classList.remove('bk-zoom'); S.wrong(el); hud(); R.crumbs++; shelf();
-    say(TZVI.wrong[R.k % TZVI.wrong.length], 'sad'); snd('game-sfx-soft-miss', 0.5);
+    say(TZVI.wrong[R.k % TZVI.wrong.length], 'sad'); var tz = $('#tz'); if (tz) { tz.classList.remove('bk-thop', 'bk-tsag'); void tz.offsetWidth; tz.classList.add('bk-tsag'); } var wk = $('#walk'); if (wk) { wk.classList.remove('wait', 'go'); void wk.offsetWidth; wk.classList.add('wait'); } snd('game-sfx-soft-miss', 0.5);
     var w = $('#work'); if (w) { w.classList.remove('bk-shake'); void w.offsetWidth; w.classList.add('bk-shake'); }
     setTimeout(function () {
       var go = function () { if (w) w.classList.add('bk-crumbs'); snd('sfx-drop-1', 0.4); setTimeout(function () { next(true); }, 450); };
@@ -349,7 +358,7 @@
     if (p) { p.textContent = n; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); }
     snd(n === BIG ? 'sfx-combo-4' : 'sfx-combo-' + (1 + R.zoom % 3), 0.5); R.tricks = (R.tricks || []).concat(n); }
   /* the family takes the box and walks out of the bakery */
-  function walk() { var k = $('#walk'); if (!k) return; k.classList.remove('go'); void k.offsetWidth; k.classList.add('go'); }
+  function walk() { var k = $('#walk'); if (!k) return; k.classList.remove('go', 'wait'); void k.offsetWidth; k.classList.add('go'); }
   function how(h, v) {
     var st = v.how || [], d = document.createElement('div'); d.className = 'bk-why';
     d.innerHTML = '<div><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="bk-q">' + esc(cur.say) + '</p><button class="bk-gold">Got it</button></div>';
@@ -359,14 +368,14 @@
 
   /* ---------- the end: Shabbos comes in, stars, back to the lesson ---------- */
   function end() {
-    var stars = R.firsts >= RUN ? 3 : R.firsts >= RUN - 2 ? 2 : 1;
+    var stars = R.firsts >= RUN + 1 ? 3 : R.firsts >= RUN - 1 ? 2 : 1;   /* 9 orders: the kiddush has 2 parts */
     if ((STARS[R.lv] || 0) < stars) { STARS[R.lv] = stars; try { localStorage.setItem('bk-stars', JSON.stringify(STARS)); } catch (e) {} }
     if (K) K.music.play(null);
     var card = function () {
       snd('game-jingle-summit', 0.6);
       var l = R.l, nx = B.levels[l.n + 1];
       $('#ui').innerHTML = '<div class="bk-end" style="background-image:url(' + PIC.table + ')"><div class="bk-end-in"><h1>' + (stars === 3 ? 'Every order was fair!' : 'All the orders went out!') + '</h1>' + S.finish(stars) +
-        '<p class="bk-sub">' + R.firsts + ' of ' + RUN + ' orders right the first time.</p>' +
+        '<p class="bk-sub">' + R.firsts + ' of ' + (RUN + 1) + ' orders right the first time.</p>' +
         (FROM ? '<button class="bk-gold" id="back">Back to the lesson</button>' :
           (nx ? '<button class="bk-gold" id="nx">Next: ' + esc(nx.name) + '</button>' : '') + '<button class="bk-plain" id="street">The bakery</button><button class="bk-plain" id="redo">Play this morning again</button>') + '</div></div>';
       if (FROM) $('#back').onclick = function () { hush(); window.parent.postMessage('half-done', location.origin); };

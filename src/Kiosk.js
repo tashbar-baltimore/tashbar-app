@@ -2,7 +2,7 @@
 function msAppUrl() { return ScriptApp.getService().getUrl(); }
 
 /* Code-only sign-in (Head of School 2026-11-08: no name screen, no lockout). Codes must be unique. Staff code opens the teacher dashboard. */
-function msSignInCode(code) {
+function msSignInCode(code, app) {   /* app 'v2': the 2.0 site, which also signs in 2.0 boys (V2Boys.js, role 'kid2') */
   code = String(code || '').replace(/\D/g, '').slice(0, 8);
   if (code.length < 4) return { ok: false };
   TL_SCOPE_ = null; TL_SCOPE_INFO_ = null;   /* sign-in looks at every student, whatever ran before */
@@ -13,6 +13,7 @@ function msSignInCode(code) {
   if (staffName) { role = 'staff'; name = staffName; staffInfo = typeof cnStaffInfo_ === 'function' ? cnStaffInfo_(code) : null; }
   else if (typeof acParentMatch_ === 'function' && (par = acParentMatch_(code))) { role = 'parent'; name = par.title || par.name; }   /* Access.js: a parent's code (codes are unique across students, staff and parents) */
   else { var r = msRoster_().filter(function (x) { return msHash_(x.salt, code) === x.hash; })[0]; if (r) { role = 'kid'; sid = r.id; name = r.name; } }
+  if (!role && app === 'v2' && typeof v2bMatch_ === 'function') { var b2 = v2bMatch_(code); if (b2) { role = 'kid2'; sid = b2.id; name = v2bName_(b2); } }
   if (!role) return { ok: false };
   var token = Utilities.getUuid();
   CacheService.getScriptCache().put('ms_tok_' + token, JSON.stringify({ role: role, sid: sid, pid: par ? par.id : null, staff: staffInfo, who: role === 'staff' && typeof sgStaffRow_ === 'function' ? sgStaffRow_(code) : null }), MS.TOKEN_HOURS * 3600);
