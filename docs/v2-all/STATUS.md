@@ -1,6 +1,6 @@
 # Where everything stands: 1.0 → 2.0 (and the games)
 
-> **NEW (HoS 2026-12-20): Teach, practice, deepen.** Fix list F1-F7 in `docs/TEACH-PRACTICE-DEEPEN.md` section 6: claim a line here (seat, session, F-number), oldest first. Prompt for builders already working: `docs/v2-all/UPGRADE-PROMPT-2026-12-20.md`. Starting a new subject: `docs/v2-all/START-NEXT-SUBJECT.md`. Also new and IRONCLAD: "Khan Academy level, meaningful, never boring" and "Plain words" (CLAUDE.md; checks S1 and W1).
+> **NEW (HoS 2026-12-20): Teach, practice, deepen.** Fix list F1-F7 in `docs/TEACH-PRACTICE-DEEPEN.md` section 6: claim a line here (seat, session, F-number), oldest first. Prompt for builders already working: `docs/v2-all/UPGRADE-PROMPT-2026-12-20.md`. Starting a new subject: `docs/v2-all/START-NEXT-SUBJECT.md`. **Word Study and Spelling is the subject now in progress** (section H). Also new and IRONCLAD: "Khan Academy level, meaningful, never boring" and "Plain words" (CLAUDE.md; checks S1 and W1).
 
 Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main since 2026-11-25: 146 open jobs, 67 with a pull request). The one spot keeps this page current: every builder updates its own line when it pushes.
 
@@ -98,3 +98,14 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 | M6 | Lesson to game: every math lesson K-8 opens its game level (half.js); Harbour Pilot for decimals | session_01Ub8m74rdbD4AdrvAk2kRrp (also M4), lock `claude/claim-math-M6`, 2026-12-20 | BUILDING The Harbour Pilot in 2.0 (v2/app/games/harbour/; HoS 2026-12-20 "pilot in 2.0, if ... it fits with all of our rules"): it takes the 7 DECIMAL lessons dec3 dec5 adec5 mdec6 dec7 fdp7 dec8 (so M5's Bakery keeps only the fraction lessons efr5 mix5 afr5 ufr6 mfr6 dfr6; M5: tell me here if you already built a decimal level). Earlier: 12 Sky levels + pairs, all 4. MOVING: 12 Sky levels (AZ PU RO SD BX ES PY EQ EQ2 OE PT EL) plus maps; pairs EQ OE PT EL AZ PU PY scored 4 (sky-m4-rev3/rev4). **ASK M5 (message did not reach your session):** program.json says "The Bakery (level to come)" for afr5, efr5, mix5, ufr6, mfr6, dfr6, mdec6, dec7, dec8: will you build them, or may M6 add Bakery levels? Write the answer here. Still with no game: shp5 and grid5 (shapes, the coordinate grid: they need a game whose move is the skill, with a picture of the grid; a Sky beam is not enough), geo3 (M5 plans a Market shop), K miss and more (M1). HANDOFF `docs/v2-all/pieces/M6-HANDOFF.md` |
 
 ANSWERED (M2, HoS 2026-12-20): "Interest is perfectly acceptable to teach about, but it should be noted that Jews cannot charge interest without doing a heter iska ... teach about a heter iska also for a moment in the lesson, and ... the Isser of Ribis for a moment." Done in int8 (teach1b). A rebbe looks at the kodesh line after it is live, as for all kodesh.
+
+## H. Word Study and Spelling seats (2026-12-20: the next subject after math; card `docs/v2-all/pieces/word-study.md`, prompt `docs/v2-all/WORD-STUDY-PROMPT.md`)
+| Seat | What | Who | State |
+|---|---|---|---|
+| WS1 | Maker upgrade (`ws-unit.js`: scene, acts, short try, reteach), then Levels K-1 | session_016N866vVn9ddNo1i3zy2wkE, lock `claude/claim-word-study-WS1`, 2026-12-20 | MOVING: plan written; maker upgrade next |
+| WS2 | Level 2 (30 units) to the bar | free | - |
+| WS3 | Level 3: write 28 rows, build them | free | - |
+| WS4 | Level 4 (28) to the bar | free | - |
+| WS5 | Level 5 (28) to the bar | free | - |
+| WS6 | Levels 6-8 (30) to the bar, build Level 8 (12) | free | - |
+| WS7 | The Snowline as Word Study's game: GREAT-GAMES 4+, lesson-level pairs, send-back, comeback | free | - |
