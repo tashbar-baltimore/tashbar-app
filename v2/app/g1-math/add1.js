@@ -12,7 +12,8 @@
   /* two trays of 10 on the grass; the apple box by the sukkah is the pile he takes from */
   var SL = Y.tray(20, 12, 66);
   var BOX = { src: Y.APPLE, x: 89, y: 86, w: 9, label: 'the apple box: put one apple', cue: 'Tap the apple box to put one.' };
-  var put = function (a, b, say, qsay, why) { return Y.fruit({ op: '+', a: a, b: b, n: a + b, slots: SL, pieces: [Y.APPLE], pile: BOX,
+  var UNDER = Y.trayBox(12, 66, 7.4, 12) + Y.trayBox(53, 66, 7.4, 12);
+  var put = function (a, b, say, qsay, why) { return Y.fruit({ op: '+', a: a, b: b, n: a + b, slots: SL, pieces: [Y.APPLE], pile: BOX, underHtml: UNDER,
     say: say || (a + ' + ' + b + '. Put ' + b + ' more apples.'), qsay: qsay || (a + ' + ' + b + '. How many apples in all?'),
     cue: a + b > 10 ? 'Fill the first tray first.' : '', short: a + ' + ' + b,
     why: why || (a + ' apples and ' + b + ' more. Count them all: <b>' + (a + b) + '</b>.') }); };
