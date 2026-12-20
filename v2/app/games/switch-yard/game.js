@@ -424,9 +424,9 @@
     q4b: { text: 'Morning run: golden cars, the siding, and the express at 7 in a row.', streak: 7, done: 'The Morning Express is through!', gold: true, siding: true },
     q5a: { text: 'Golden cars: get them right the first time. The harbor express comes at 8 in a row.', streak: 8, done: 'The harbor express is through!', gold: true },
     q5b: { text: 'The lake run: 8 right in a row turns the signal green. Missed cars wait on the siding.', streak: 8, done: 'Green signal at the lake!', siding: true },
-    q6a: { text: 'Golden cars: get them right the first time. The mountain express comes at 8 in a row.', streak: 8, done: 'The mountain express is over the top!', gold: true },
-    q6b: { text: 'The valley run: 8 right in a row turns the signal green. Missed cars wait on the siding.', streak: 8, done: 'Green signal in the valley!', siding: true },
-    q6c: { text: 'Golden cars: get them right the first time. The night express comes at 8 in a row.', streak: 8, done: 'The night express is home!', gold: true } };
+    q6a: { text: 'Golden cars: right the first time. Express at 8 in a row.', streak: 8, done: 'The mountain express is over the top!', gold: true },
+    q6b: { text: '8 in a row turns the signal green. Missed cars wait on the siding.', streak: 8, done: 'Green signal in the valley!', siding: true },
+    q6c: { text: 'Golden cars: right the first time. Express at 8 in a row.', streak: 8, done: 'The night express is home!', gold: true } };
   /* the story of each chapter (GDIR 1): who is waiting for these trains; Reb Yona says it before every line */
   var STORY = { p1: 'These families packed their Shabbos food. Fill their trains!', p2: 'The market is closing. The shoppers need to get home.',
     p3: 'Crates of fresh challah must get to town before Shabbos.', p4: 'The Levi family changes trains here. Read each car with care!',
