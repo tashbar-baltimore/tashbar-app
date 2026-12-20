@@ -24,9 +24,9 @@
     fronts: '/pics/mkt-shopfronts.webp', ribbon: '/pics/mkt-ribbon.webp', cube: '/pics/mkt-cube.webp', wood: '/pics/game-tex-planks.webp',
     evening: '/pics/mkt-street-evening.webp', door: '/pics/mkt-zeidy-door.webp',
     apple: '/pics/kabc-pic-apple.webp', pear: '/pics/kabc-pic-pear.webp', banana: '/pics/kabc-pic-banana.webp',
-    coin: { p: '/pics/g2m-coin-penny.webp', n: '/pics/g2m-coin-nickel.webp', d: '/pics/g2m-coin-dime.webp' } };
+    coin: { p: '/pics/g2m-coin-penny.webp', n: '/pics/g2m-coin-nickel.webp', d: '/pics/g2m-coin-dime.webp', q: '/pics/g2m-coin-quarter.webp' } };
   var SHOP = { ribbon: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, clock: { bg: PIC.tower, alt: 'A town square with a tall clock tower' },
-    stall: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' }, signs: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, shelf: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' } };
+    stall: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' }, signs: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, final: { bg: PIC.tower, alt: 'The clock tower at dusk: Shabbos is near' }, shelf: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' } };
   var FRONT = { stall: [0, 'The fruit shop'], shelf: [0, 'The fruit shop'], ribbon: [1, 'The ribbon shop'], signs: [2, 'The sign-maker\'s shop'] };
   /* the tower's blank clock face in g1-clock-tower-town-bg (1100x550): centre and radius as parts of the picture */
   var FACE = { x: 0.6425, y: 0.2556, r: 0.043, w: 1100, h: 550 };
@@ -53,9 +53,19 @@
     units: ['Start at the start of the ribbon.', 'Lay the cubes end to end. No gaps.', 'Stop at the end of the ribbon.'],
     sides: ['Tap your finger on each side, and count.', 'Corners: count where two sides meet.', 'Turning a shape does not change it.'],
     sname: ['Count the sides.', '3 is a triangle. 4 the same is a square.', '4 with 2 long and 2 short is a rectangle.', '5 is a pentagon. 6 is a hexagon.'],
+    smake: ['Each corner you add makes one more side.', '3 is a triangle. 4 is a square or a quadrilateral.', '5 is a pentagon. 6 is a hexagon.'],
     graph: ['Count the pictures in each column.', 'Most is the tallest. Fewest is the shortest.', 'How many more: take away the smaller from the bigger.'],
-    diff: ['Count the cubes under red.', 'Count the cubes under blue.', 'Take away: red minus blue.']
+    diff: ['Count the cubes under red.', 'Count the cubes under blue.', 'Take away: red minus blue.'],
+    tset5: ['The long hand shows the minutes. Count by 5s from 12: 5, 10, 15 ...', 'The short hand shows the hour it has passed.', 'Tap Long hand or Short hand, then tap a number.'],
+    tread5: ['Count by 5s to the long hand: 5, 10, 15 ...', 'The short hand shows the hour it has just passed.'],
+    change: ['Start at the price.', 'Add coins and count up to 100¢.', 'The coins you added are his change.'],
+    rread: ['Find where the ribbon starts.', 'Find where it ends.', 'Count the spaces between, not the marks.'],
+    rcut: ['Start at 0.', 'Count the spaces to the number.', 'Tap that mark to cut.'],
+    rdiff: ['Read red. Read blue.', 'Take away: red minus blue.'],
+    bar: ['Go to the top of the bar.', 'Look across to the numbers.', 'How many more: take away the smaller from the bigger.'],
+    barset: ['Find the number up the side.', 'Tap the square across from it.']
   };
+  function howKey(e) { return (e.kind === 'tset' || e.kind === 'tread') && e.m % 30 ? e.kind + '5' : e.kind === 'pay' && e.change ? 'change' : e.kind; }
   function hush() { if (K && K.hush) K.hush(); else S.speak(''); }
 
   /* ---------- the title, the story, the street map ---------- */
@@ -144,9 +154,11 @@
       '<div class="mk-top"><div id="hud"></div><div class="mk-road" id="road" aria-label="The street">' + Array.apply(null, Array(RUN)).map(function (x, i) { return '<i class="mk-lamp" data-i="' + i + '"></i>'; }).join('') +
       '<span class="mk-wagon" id="wagon" role="img" aria-label="Eli rides in Zeidy\'s wagon"><span class="mk-load" id="load"></span><img class="mk-eliw" src="' + PIC.wagon + '" alt=""></span>' + SCLOCK + '</div></div>' +
       '<div class="mk-guide"><img class="mk-shmuli" id="shmuli" src="' + PIC.pose.think + '" alt="Shmuli"><span class="mk-bub" id="bub"></span></div>' +
+      '<img class="mk-walker" id="walker" src="' + PIC.pull + '" alt="">' +
       '<div class="mk-card" id="card"></div></div>';
-    place(); road(); hud(); if (K) K.music.play('game-music-city');
-    S.banner('<b>' + esc(l.name) + '.</b>');
+    place(); road(); hud();
+    if (l.boss) { R.final = true; $('#play').classList.add('mk-final', 'mk-boss'); if (K) K.music.play('game-music-boss'); S.banner('<b>Before the clock strikes!</b> Every shop, one last time.'); }
+    else { if (K) K.music.play('game-music-city'); S.banner('<b>' + esc(l.name) + '.</b>'); }
     setTimeout(next, 1500);
   }
   /* where the tower's clock face is on the screen, whatever the crop (object-fit: cover) */
@@ -183,23 +195,33 @@
     card.innerHTML = '<div class="mk-ask"><h2>' + esc(e.ask) + '</h2><button class="mk-say" aria-label="Hear it again">🔊</button></div>' + body(e);
     wire(e, card);
     card.classList.toggle('mk-rushcard', rush);
-    S.speak(e.ask); say(rush ? 'A rush errand! Get it right for a golden parcel!' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
-    if (rush) { R.rushed = true; if (K) K.sound('sfx-bell-1', 0.5); S.banner('<b>Rush errand!</b>'); }
+    S.speak(e.ask); say(rush ? 'A rush errand! Get it right for a golden parcel!' : e.change ? 'Eli needs his change.' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
+    if (rush) { R.rushed = true; if (K) K.sound('sfx-bell-1', 0.5); }   /* no banner: it covered the question (M5-REV1); Shmuli says it and the card goes gold */
     card.querySelector('.mk-say').onclick = function () { S.speak(e.ask); };
     card.classList.remove('mk-in'); void card.offsetWidth; card.classList.add('mk-in');
-    if (R.l.shop === 'clock' && e.kind === 'tread') tower({ hour: e.h, min: e.m === 0 ? 12 : 6 });
+    if (R.l.shop === 'clock' && e.kind === 'tread') tower({ hour: e.h, min: B.MP(e.m) });
   }
 
   /* ---------- the errands: what he sees and handles ---------- */
   var COL = [140, 0, 255];   /* hue turns of the painted blue ribbon: red, blue, green */
-  function body(e) {
+  /* M5-REV1 (skill is the action): number answers are typed on the keypad, never picked from three; "what time" is typed too */
+  function usesPad(e) { return e.kind === 'count' || e.kind === 'diff' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'tread' ||
+    ((e.kind === 'graph' || e.kind === 'bar') && e.q !== 'most' && e.q !== 'fewest'); }
+  function body(e) { var h = body0(e); if (!usesPad(e)) return h;
+    var i = h.lastIndexOf('<div class="mk-picks">'); if (i >= 0) h = h.slice(0, i);
+    var u = e.kind === 'count' ? '¢' : e.kind === 'rread' || e.kind === 'rdiff' ? ' ' + UN(e) : '';
+    return h + '<div class="mk-pad"><div class="mk-pvrow"><output class="mk-pv" id="pv" data-u="' + esc(u) + '"></output><button class="mk-key mk-back" id="pback" aria-label="Rub out">⌫</button></div>' +
+      '<div class="mk-keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button class="mk-key" data-k="' + k + '">' + k + '</button>'; }).join('') + '</div>' +
+      '<button class="mk-gold" id="padok">Done</button></div>'; }
+  function padShow(t, e) { return e.kind === 'tread' ? (t.length < 3 ? (t || '_') + ':__' : t.length === 3 ? t[0] + ':' + t.slice(1) : t.slice(0, 2) + ':' + t.slice(2)) : (t || '?'); }
+  function body0(e) {
     if (e.kind === 'len') return '<div class="mk-ribbons"><i class="mk-start" aria-hidden="true"></i>' + e.lens.map(function (n, i) {
       return '<button class="mk-rib" data-v="' + i + '" aria-label="Ribbon ' + (i + 1) + '"><span style="--h:' + COL[i] + 'deg;--len:' + n + ';--off:' + e.offs[i] + '"></span></button>'; }).join('') + '</div>';
     if (e.kind === 'tset') return '<div class="mk-clockwrap">' + clock() + '</div><div class="mk-hands"><button class="mk-hand on" data-h="min">Long hand</button><button class="mk-hand" data-h="hour">Short hand</button></div>' +
       '<button class="mk-gold" id="ring">Ring the bell</button>';
     if (e.kind === 'tread') return '<div class="mk-clockwrap">' + clock() + '</div><div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick" data-v="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div>';
     if (e.kind === 'pay') return '<div class="mk-tray" id="tray" aria-label="The tray"><span class="mk-traynote">Tap a coin to put it in.</span></div>' +
-      '<div class="mk-bank">' + ['d', 'n', 'p'].map(function (c) { return '<button class="mk-coin c-' + c + '" data-c="' + c + '" aria-label="' + B.CN[c] + '"><img src="' + PIC.coin[c] + '" alt=""><span>' + B.CV[c] + '¢</span></button>'; }).join('') + '</div>' +
+      '<div class="mk-bank">' + (e.coinset || ['d', 'n', 'p']).map(function (c) { return '<button class="mk-coin c-' + c + '" data-c="' + c + '" aria-label="' + B.CN[c] + '"><img src="' + PIC.coin[c] + '" alt=""><span>' + B.CV[c] + '¢</span></button>'; }).join('') + '</div>' +
       '<button class="mk-gold" id="paybtn">Pay</button>';
     if (e.kind === 'count') return '<div class="mk-hand-coins" id="hc">' + e.coins.map(function (c) { return '<span class="mk-hc c-' + c + '"><img src="' + PIC.coin[c] + '" alt="' + B.CN[c] + '"><em></em></span>'; }).join('') + '</div>' +
       '<div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick" data-v="' + o + '">' + o + '¢</button>'; }).join('') + '</div>';
@@ -212,14 +234,34 @@
         return '<div class="mk-rib one"><span style="--h:' + r[1] + 'deg;--len:' + r[0] + ';--off:0"></span></div><div class="mk-cubes">' + cubes(r[0]) + '</div>'; }).join('') + '</div>' +
       '<div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick" data-v="' + o + '">' + o + '</button>'; }).join('') + '</div>';
     if (e.kind === 'sides') return '<div class="mk-signs">' + e.shapes.map(function (x, i) { return '<button class="mk-sign" data-v="' + i + '" aria-label="Sign ' + (i + 1) + '">' + poly(x) + '</button>'; }).join('') + '</div>';
+    if (e.kind === 'smake') return '<div class="mk-signs one"><span class="mk-sign big" id="mksign"></span></div><div class="mk-hands"><button class="mk-hand" id="cless" aria-label="One corner less">−</button><span class="mk-cn" id="cn"></span><button class="mk-hand mk-add" id="cmore">+ corner</button></div><button class="mk-gold" id="mkok">Make the sign</button>';
     if (e.kind === 'sname') return '<div class="mk-signs one"><span class="mk-sign big">' + poly(e.shape) + '</span></div><div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick mk-word" data-v="' + o + '">' + o + '</button>'; }).join('') + '</div>';
     if (e.kind === 'graph') { var fr = ['apple', 'pear', 'banana'], FRS = ['apples', 'pears', 'bananas'];
       var cols = e.v.map(function (n, i) { var m = ''; for (var j = 0; j < n; j++) m += '<img src="' + PIC[fr[i]] + '" alt="">'; return '<div class="mk-col"><div class="mk-marks">' + m + '</div><b>' + FRS[i] + '</b></div>'; }).join('');
       var picks = (e.q === 'most' || e.q === 'fewest') ? e.opts.map(function (o, i) { return '<button class="mk-pick mk-fruit" data-v="' + o + '"><img src="' + PIC[fr[FRS.indexOf(o)]] + '" alt="">' + o + '</button>'; }).join('')
         : e.opts.map(function (o) { return '<button class="mk-pick" data-v="' + o + '">' + o + '</button>'; }).join('');
       return '<div class="mk-graph" aria-label="A picture graph of what sold">' + cols + '</div><div class="mk-picks">' + picks + '</div>'; }
+    if (e.kind === 'rread') return ruler(e, false, [{ s: e.s, n: e.n, h: 0 }]) + pickRow(e.opts, ' ' + UN(e));
+    if (e.kind === 'rcut') return '<div class="mk-rcut">' + ruler(e, true, [{ s: 0, n: e.max, h: 0, roll: true }]) + '</div><p class="mk-rnote">Tap the mark where you cut.</p>';
+    if (e.kind === 'rdiff') return ruler(e, false, [{ s: 0, n: e.a, h: 140 }, { s: 0, n: e.b, h: 0 }]) + pickRow(e.opts, ' ' + UN(e));
+    if (e.kind === 'bar' || e.kind === 'barset') return bars(e) + (e.kind === 'bar' ? pickRow(e.opts, '') : '');
     return '';
   }
+  /* Level 2 (seat M5): the ruler is a number line (a plain helper: marks and numbers); the ribbon on it is the painted mkt-ribbon */
+  function UN(e) { return e.u === 'in' ? 'in' : 'cm'; }
+  function pickRow(o, u) { return '<div class="mk-picks">' + o.map(function (x) { return '<button class="mk-pick" data-v="' + x + '">' + x + esc(u) + '</button>'; }).join('') + '</div>'; }
+  function ruler(e, tap, ribs) {
+    var t = ''; for (var i = 0; i <= e.max; i++) t += (tap && i > 0 ? '<button class="mk-tk" data-v="' + i + '" aria-label="Cut at ' + i + '"' : '<span class="mk-tk"') + ' style="--i:' + i + '"><em>' + i + '</em></' + (tap && i > 0 ? 'button' : 'span') + '>';
+    return '<div class="mk-rule" style="--max:' + e.max + '">' + ribs.map(function (r) { return '<div class="mk-rrib' + (r.roll ? ' roll' : '') + '"><span style="--h:' + r.h + 'deg;--s:' + r.s + ';--n:' + r.n + '"></span></div>'; }).join('') +
+      '<div class="mk-rbar"><b class="mk-run">' + (e.u === 'in' ? 'inches' : 'centimeters') + '</b>' + t + '</div></div>'; }
+  /* the bar graph (a chart: plain helper bars over the fruit pictures); barset: he taps the square his bar reaches */
+  var BC = ['#d94b3d', '#6aa84f', '#e8b923'];
+  function bars(e) { var fr = ['apple', 'pear', 'banana'], FRS = ['apples', 'pears', 'bananas'], ax = '';
+    for (var y = 10; y >= 1; y--) ax += '<span>' + y + '</span>';
+    return '<div class="mk-bars" aria-label="A bar graph of what sold"><div class="mk-bax">' + ax + '</div>' + e.v.map(function (n, i) {
+      var set = e.kind === 'barset' && i === e.i, cells = '';
+      if (set) for (var y = 10; y >= 1; y--) cells += '<button class="mk-bcell" data-v="' + y + '" aria-label="Up to ' + y + '"></button>';
+      return '<div class="mk-bcol' + (set ? ' set' : '') + '"><div class="mk-bstack">' + (set ? cells : '<i class="mk-bfill" style="--v:' + n + ';--c:' + BC[i] + '"></i>') + '</div><img src="' + PIC[fr[i]] + '" alt=""><b>' + FRS[i] + '</b></div>'; }).join('') + '</div>'; }
   /* a sign of the shape: the wood is light and shading only (a stand-in until the sign pictures come: HANDOFF "Stand-ins") */
   var PID = 0;
   function poly(x) { var id = 'mkw' + (++PID);
@@ -233,7 +275,7 @@
       '<svg viewBox="-50 -50 100 100" class="mk-svg"><g class="mk-ghost" id="ghost"><line id="gh" x1="0" y1="0" x2="0" y2="-20"/><line id="gm" x1="0" y1="0" x2="0" y2="-31"/></g>' +
       '<line class="mk-hh" id="hh" x1="0" y1="4" x2="0" y2="-20"/><line class="mk-mh" id="mh" x1="0" y1="5" x2="0" y2="-31"/><circle r="3.2" class="mk-pin"/></svg></div>';
   }
-  function ang(hour, min) { return { h: ((hour % 12) + (min === 6 ? 0.5 : 0)) * 30, m: (min % 12) * 30 }; }
+  function ang(hour, min) { return { h: ((hour % 12) + (min % 12) / 12) * 30, m: (min % 12) * 30 }; }   /* min: the number the long hand is on (12 = :00) */
   function hands(a, ids) { var g = ang(a.hour, a.min); ids = ids || ['hh', 'mh'];
     var hh = document.getElementById(ids[0]), mh = document.getElementById(ids[1]); if (hh) hh.style.transform = 'rotate(' + g.h + 'deg)'; if (mh) mh.style.transform = 'rotate(' + g.m + 'deg)'; }
   /* the tower clock in the painting shows the same time as his clock */
@@ -243,17 +285,30 @@
     t.innerHTML = '<line x1="0" y1="0" x2="0" y2="-24" style="transform:rotate(' + g.h + 'deg)"/><line x1="0" y1="0" x2="0" y2="-36" style="transform:rotate(' + g.m + 'deg)" class="m"/><circle r="4"/>'; }
 
   function wire(e, card) {
+    if (usesPad(e)) { cur.typed = ''; var pv = card.querySelector('#pv'), sh = function () { pv.textContent = padShow(cur.typed, e) + (cur.typed ? pv.dataset.u : ''); };
+      [].forEach.call(card.querySelectorAll('.mk-key[data-k]'), function (b) { b.onclick = function () { if (busy || cur.typed.length >= (e.kind === 'tread' ? 4 : 3)) return; cur.typed += b.dataset.k; sh(); if (K) K.sound('game-sfx-click', 0.35); }; });
+      card.querySelector('#pback').onclick = function () { if (busy) return; cur.typed = cur.typed.slice(0, -1); sh(); };
+      card.querySelector('#padok').onclick = function () { if (busy) return; if (!cur.typed) { say('Type your answer first.'); return; }
+        answer(e.kind === 'tread' ? padShow(cur.typed, e) : cur.typed, card.querySelector('#pv')); };
+      sh(); }
+    if (e.kind === 'smake') { cur.n = 3; var draw = function () { $('#mksign').innerHTML = poly(B.reg(cur.n)); $('#cn').textContent = cur.n + ' corners'; };
+      $('#cmore').onclick = function () { if (busy || cur.n >= 8) return; cur.n++; draw(); if (K) K.sound('game-sfx-click', 0.4); };
+      $('#cless').onclick = function () { if (busy || cur.n <= 3) return; cur.n--; draw(); };
+      $('#mkok').onclick = function () { answer(cur.n, $('#mksign')); }; draw(); }
     [].forEach.call(card.querySelectorAll('[data-v]'), function (b) { b.onclick = function () { answer(e.kind === 'len' ? +b.dataset.v : b.dataset.v, b); }; });
     if (e.kind === 'tset' || e.kind === 'tread') {
       if (e.kind === 'tset') {   /* both hands start away from the answer, so he moves both */
         var sh = ((e.h + 3 + Math.floor(Math.random() * 6)) % 12) + 1; if (sh === e.h || sh === e.h % 12 + 1) sh = (e.h + 6) % 12 + 1;
-        cur.a = { hour: sh, min: e.m === 0 ? 6 : 12 }; cur.hand = 'min';
+        cur.a = { hour: sh, min: (B.MP(e.m) + 5) % 12 + 1 }; cur.hand = 'min';
         [].forEach.call(card.querySelectorAll('.mk-hand'), function (b) { b.onclick = function () { cur.hand = b.dataset.h; [].forEach.call(card.querySelectorAll('.mk-hand'), function (x) { x.classList.toggle('on', x === b); }); }; });
         [].forEach.call(card.querySelectorAll('.mk-num'), function (b) { b.onclick = function () { if (busy) return; cur.a[cur.hand] = +b.dataset.n; hands(cur.a); if (K) K.sound('game-sfx-click', 0.4); }; });
         $('#ring').onclick = function () { if (busy) return; tower(); answer({ hour: cur.a.hour, min: cur.a.min }, $('#ring')); };
-        hands(cur.a); if (!$('#tower').innerHTML) tower();   /* the tower keeps the last time until he rings the bell (REV3 note): then it swings to his */
-      } else { [].forEach.call(card.querySelectorAll('.mk-num'), function (b) { b.disabled = true; }); hands({ hour: e.h, min: e.m === 0 ? 12 : 6 }); }
+        hands(cur.a); if ($('#tower') && !$('#tower').innerHTML) tower();   /* the tower keeps the last time until he rings the bell (REV3 note): then it swings to his */
+      } else { [].forEach.call(card.querySelectorAll('.mk-num'), function (b) { b.disabled = true; }); hands({ hour: e.h, min: B.MP(e.m) }); }
     }
+    if (e.kind === 'barset') [].forEach.call(card.querySelectorAll('.mk-bcell'), function (b) { b.onclick = function () { if (busy) return; var v = +b.dataset.v;
+      [].forEach.call(card.querySelectorAll('.mk-bcell'), function (c) { c.classList.toggle('on', +c.dataset.v <= v); c.style.setProperty('--c', BC[e.i]); }); answer(v, b); }; });
+    if (e.kind === 'rcut') [].forEach.call(card.querySelectorAll('.mk-tk'), function (b) { b.onclick = function () { if (busy) return; var r = card.querySelector('.mk-rrib span'); if (r) r.style.setProperty('--n', +b.dataset.v); if (K) K.sound('game-sfx-carve', 0.4); answer(+b.dataset.v, b); }; });
     if (e.kind === 'put') [].forEach.call(card.querySelectorAll('.mk-cell.sl'), function (b) { b.onclick = function () { if (busy) return; b.innerHTML = '<img src="' + PIC.pear + '" alt="The pear">'; var pr = $('#pear'); if (pr) pr.style.visibility = 'hidden'; answer(+b.dataset.v, b); }; });
     if (e.kind === 'units') { cur.n = 0; var draw = function () { $('#cubes').innerHTML = cubes(cur.n); };
       $('#more').onclick = function () { if (busy || cur.n >= 12) return; cur.n++; draw(); if (K) K.sound('game-sfx-click', 0.4); };
@@ -283,6 +338,7 @@
       try { localStorage.setItem('mk-parcels', String((+localStorage.getItem('mk-parcels') || 0) + 1)); } catch (x) {}
       if (K && !cur.missed && S.streak > 1) K.sound('sfx-combo-' + Math.min(5, S.streak - 1), 0.4);   /* the streak climbs in sound */
       var lamp = document.querySelector('.mk-lamp[data-i="' + (R.done - 1) + '"]'); if (lamp) { lamp.classList.add('flare'); }
+      var wk = $('#walker'); if (wk) { wk.classList.remove('go'); void wk.offsetWidth; wk.classList.add('go'); }   /* M5-REV1: Shmuli pulls the wagon down the street itself */
       var fr = $('#front'); if (fr) { fr.classList.remove('yes'); void fr.offsetWidth; fr.classList.add('yes'); }   /* the shop in the street answers (3G's note for a 5) */
       say(cur.missed ? AGAIN : RIGHT[R.done % RIGHT.length], 'happy');
       var zoom = !cur.missed && !cur.how && Date.now() - cur.t0 < QUICK;
@@ -316,7 +372,11 @@
       line = e.trap ? 'Line up the ends first!' : (e.most ? 'That one is not the longest.' : 'That one is not the shortest.'); }
     if (e.kind === 'tset') { var g = $('#ghost'); hands(v.right, ['gh', 'gm']); if (g) g.classList.add('on'); line = 'The hands go where they glow.'; }
     if (e.kind === 'tread') { var t = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (t) t.classList.add('mk-glow'); line = 'Look at the long hand first.'; }
-    if (e.kind === 'pay') { line = 'You paid ' + v.have + '¢. The price is ' + e.n + '¢.'; }
+    if (e.kind === 'pay') { line = e.change ? 'You gave ' + v.have + '¢. Count up from ' + e.price + '¢ to 100¢.' : 'You paid ' + v.have + '¢. The price is ' + e.n + '¢.'; }
+    if (e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { var rp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (rp) rp.classList.add('mk-glow');
+      line = e.kind === 'rread' ? (e.s ? 'It starts at ' + e.s + ', not 0. Count the spaces.' : 'Read the mark at the end.') : e.kind === 'rdiff' ? 'Red minus blue.' : e.q === 'more' ? 'Find the gap, not the top.' : 'Look across from the top of the bar.'; }
+    if (e.kind === 'rcut') { var rt = document.querySelector('.mk-tk[data-v="' + v.right + '"]'); if (rt) rt.classList.add('mk-glow'); line = 'Start at 0 and count the spaces.'; }
+    if (e.kind === 'barset') { var bc = document.querySelector('.mk-bcell[data-v="' + v.right + '"]'); if (bc) bc.classList.add('mk-glow'); line = 'Count up the side from 0.'; }
     if (e.kind === 'count') { var run = 0; [].forEach.call(document.querySelectorAll('.mk-hc'), function (s, i) { run += B.CV[e.coins[i]]; var x = run; setTimeout(function () { s.querySelector('em').textContent = x; s.classList.add('on'); }, i * 160); });
       var c = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (c) c.classList.add('mk-glow'); line = 'Count on, biggest first.'; }
     if (e.kind === 'put') { v.right.forEach(function (c) { var b = document.querySelector('.mk-cell[data-v="' + c + '"]'); if (b) b.classList.add('mk-glow'); });
@@ -325,13 +385,15 @@
     if (e.kind === 'sides') { var sg = document.querySelector('.mk-sign[data-v="' + v.right + '"]'); if (sg) sg.classList.add('mk-glow'); line = 'Count the ' + e.what + 's of each sign.'; }
     if (e.kind === 'sname' || e.kind === 'graph') { var gp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (gp) gp.classList.add('mk-glow'); line = e.kind === 'sname' ? 'Count the sides.' : e.q === 'more' ? 'Find the gap, not the top.' : 'Count the pictures again.'; }
     if (e.kind === 'diff') { var dp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (dp) dp.classList.add('mk-glow'); line = 'Red minus blue.'; }
+    if (usesPad(e)) { var pv = $('#pv'); if (pv) { pv.textContent = String(v.right) + (pv.dataset.u || ''); pv.classList.add('mk-glow'); } }
+    if (e.kind === 'smake') line = 'Count the corners: a ' + e.name + ' has ' + e.n + '.';
     var pl = $('#play'); if (pl && innerWidth >= 760) pl.classList.add('mk-missing');   /* the card lifts above the bar, so he sees what glows */
     var go = function () { next(); };
     if (K) K.miss({ line: line, at: innerWidth < 760 ? 'top' : undefined, howTo: function (h) { why(h); }, onGo: go });
     else go();
   }
   function why(h) {
-    cur.how = true; var st = HOW[cur.e.kind] || [], d = document.createElement('div'); d.className = 'mk-why';
+    cur.how = true; var st = HOW[howKey(cur.e)] || [], d = document.createElement('div'); d.className = 'mk-why';
     d.innerHTML = '<div><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><button class="mk-gold">Got it</button></div>';
     document.body.appendChild(d); S.speak(st.join(' '));
     d.querySelector('button').onclick = function () { d.remove(); hush(); if (h) h.close(false); else next(); };

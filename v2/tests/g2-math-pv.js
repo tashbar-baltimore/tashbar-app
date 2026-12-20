@@ -78,6 +78,7 @@ module.exports = async function (browser) {
       const pack = async (a, start) => { start = start || [0, 0, 0]; for (let i = 0; i < 3; i++) for (let k = start[i]; k < a[i]; k++) await pg.click(`[data-add="${i}"]`); await pg.click('#matck'); await pg.waitForTimeout(60); };
       const hto = n => [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10];
       const takeTo = async tgt => { for (let g = 0; g < 60; g++) { const cur = await pg.evaluate(() => [0, 1, 2].map(i => document.querySelectorAll(`[data-rm="${i}"]`).length));
+          if (cur[2] < tgt[2] && cur[1] === 0 && cur[0] > 0 && await pg.$('[data-bk="0"]')) { await pg.click('[data-bk="0"]'); continue; }   /* across a zero (608 − 299): trade a hundred first, then a ten (M1 2026-12-20) */
           if (cur[2] < tgt[2] && cur[1] > 0 && await pg.$('[data-bk="1"]')) { await pg.click('[data-bk="1"]'); continue; }
           if (cur[1] < tgt[1] && cur[0] > 0 && await pg.$('[data-bk="0"]')) { await pg.click('[data-bk="0"]'); continue; }
           const i = [0, 1, 2].find(k => cur[k] > tgt[k]); if (i == null) break;

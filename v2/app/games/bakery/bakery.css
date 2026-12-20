@@ -43,7 +43,7 @@ button{font-family:inherit}
 .bk-trick.on{animation:bk-tpop .9s ease-out}
 @keyframes bk-tpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
 .bk-tspin{animation:bk-tspin .8s ease-in-out}@keyframes bk-tspin{to{transform:rotate(360deg)}}
-.bk-tflip{animation:bk-tflip .8s ease-in-out}@keyframes bk-tflip{50%{transform:rotateY(180deg) scale(1.05)}to{transform:rotateY(360deg)}}
+.bk-tflip{animation:bk-tflip .8s ease-in-out}@keyframes bk-tflip{25%{transform:scale(1.12,.86)}50%{transform:translateY(-26px) scale(.94,1.08)}75%{transform:scale(1.06,.94)}to{transform:none}}   /* M5-REV1: a squash and bounce: never mirrored, so the words stay readable */
 .bk-ttoss{animation:bk-ttoss .8s ease-out}@keyframes bk-ttoss{40%{transform:translateY(-70px) rotate(-12deg)}to{transform:none}}
 .bk-thop{animation:bk-thop .7s ease-out}@keyframes bk-thop{30%{transform:translateY(-22px)}60%{transform:translateY(0)}80%{transform:translateY(-8px)}}
 .bk-ttwirl{animation:bk-ttwirl .9s ease-in-out}@keyframes bk-ttwirl{50%{transform:rotate(-20deg) scale(1.1)}to{transform:rotate(0)}}
@@ -166,3 +166,12 @@ button{font-family:inherit}
 .bk-frset b { min-width: 48px; text-align: center; font-size: 40px; line-height: 1; color: #3a2410; }
 .bk-frline { display: block; width: 70px; height: 4px; border-radius: 2px; background: #3a2410; }
 .bk-same { display: block; margin: 8px auto 0; }
+
+@media (max-width:760px){@keyframes bk-ttoss{40%{transform:translateY(-22px) rotate(-8deg)}to{transform:none}}@keyframes bk-tbig{35%{transform:translateY(-28px) rotate(360deg) scale(1.05)}to{transform:none}}}   /* M5-REV1: on a phone the toss stays below the order */
+/* M5-REV1: the kiddush ticket; Tzvi Hirsch droops on a miss */
+.bk-ticket.kid { border-color: #c9302c; box-shadow: 0 0 0 4px #ffd54a, 0 0 24px 8px rgba(255,190,60,.75); animation: bk-kid 1.4s ease-in-out infinite; }
+@keyframes bk-kid { 50% { box-shadow: 0 0 0 4px #ffd54a, 0 0 34px 14px rgba(255,150,40,.85); } }
+.bk-tsag { animation: bk-tsag .7s ease; } @keyframes bk-tsag { 30% { transform: translateY(6px) rotate(-8deg); } 70% { transform: translateY(3px) rotate(4deg); } }
+/* M5-REV1: on a miss the customer steps in and waits, tapping, then steps back (the order is not lost) */
+.bk-walk.wait{animation:bk-wait 1.8s ease-in-out}
+@keyframes bk-wait{0%{left:2%;opacity:0}15%{left:6%;opacity:1}30%{transform:translateY(-5px)}45%{transform:translateY(0)}60%{transform:translateY(-5px)}75%{transform:translateY(0);opacity:1}100%{left:2%;opacity:0}}
