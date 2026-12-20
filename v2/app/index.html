@@ -513,12 +513,15 @@ const initials = n => String(n || '').split(/\s+/).map(w => w[0] || '').join('')
 const minsLeft = until => Math.max(0, Math.round((until - Date.now()) / 60000));
 const NEED = {stuck: n => `stuck: ${n} wrong in a row`, checkin: n => `missed the check ${n} times`, guess: () => 'guessing too fast', idle: n => `not working for ${n} minutes`};
 
+/* Only 2.0 lessons are given in 2.0 (HoS 2026-12-20: "Give Work assigns 2.0 lessons"): the list is lessons/LESSONS.json, sent as V2.<id>
+   (src/StaffNotes.js SGD_V2_ID). 1.0's catalog (crCatalog) is never offered here. The list is empty until the first lesson is in. */
+const v2Cat = async () => { if (!LESSONS.length) await loadLessons(); return LESSONS.map(l => ['V2.' + l.id, l.title + (l.grade != null ? ' (Grade ' + l.grade + ')' : ''), String(l.subject || '')]); };
 /* Today: Start class (his class is locked to these lessons), what is running, who needs me now */
 TOOLS.today = async () => {
  const t = toolCard('Today', 'Start your class. The boys in it can open only your lessons until you end it.'), body = t.querySelector('.tbody');
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let C, cat, mine, run, now;
- try { [C, cat, mine, run] = await Promise.all([api('crClasses'), api('crCatalog'), api('crLessons'), api('crRunning')]); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
+ try { [C, cat, mine, run] = await Promise.all([api('crClasses'), v2Cat(), api('crLessons'), api('crRunning')]); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const names = {}; (cat || []).forEach(x => { names[x[0]] = x[1]; }); (mine || []).forEach(l => { names['TCH.' + l.id] = l.title; });
  const lessons = [...(mine || []).map(l => ({id:'TCH.' + l.id, name:l.title, own:true})), ...(cat || []).map(x => ({id:x[0], name:x[1]}))];
  const pick = {cls:null, skills:[], min:30};
@@ -534,7 +537,7 @@ TOOLS.today = async () => {
    <h3>2. Which lessons? <small>(up to 12)</small></h3>
    ${pick.skills.length ? `<div class="tchips" style="margin-bottom:10px">${pick.skills.map(id => `<button type="button" aria-pressed="true" data-un="${esc(id)}">${subjIc(id)}${esc((names[id] || id).split(':')[0])} &times;</button>`).join('')}</div>` : ''}
    <input type="search" id="tq" placeholder="Find a lesson" aria-label="Find a lesson" value="${esc(t.querySelector('#tq')?.value || '')}">
-   <div class="tpick tchips">${found.map(l => `<button type="button" data-sk="${esc(l.id)}">${subjIc(l.id)}${l.own ? '&#9733; ' : ''}${esc(l.name.split(':')[0])}</button>`).join('') || '<span class="tnone">No lesson by that name.</span>'}</div>
+   <div class="tpick tchips">${found.map(l => `<button type="button" data-sk="${esc(l.id)}">${subjIc(l.id)}${l.own ? '&#9733; ' : ''}${esc(l.name.split(':')[0])}</button>`).join('') || `<span class="tnone">${lessons.length ? 'No lesson by that name.' : 'No lessons yet. 2.0 lessons come here when each one is ready.'}</span>`}</div>
    <h3>3. How long?</h3><div class="tchips">${[15, 30, 45, 60, 90].map(m => `<button type="button" data-min="${m}" aria-pressed="${pick.min === m}">${m} minutes</button>`).join('')}</div>
    <div class="tgo"><button type="button" class="gold" data-start ${pick.cls && pick.skills.length ? '' : 'disabled'}>Start class</button><span class="tmsg" aria-live="polite"></span></div>
    <h3>Needs me now</h3><div class="tneed">${needHtml()}</div>`;
@@ -563,12 +566,12 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
  const t = toolCard('Give Work', 'Give lessons to a class or to some boys. Make your own lessons and worksheets here too.'), body = t.querySelector('.tbody');
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let C, cat, mine, sheets;
- const load = async () => { [C, cat, mine, sheets] = await Promise.all([api('crClasses'), api('crCatalog'), api('crLessons'), api('ycSheets')]); sheets = (sheets || []).filter(s => s.mine); };
+ const load = async () => { [C, cat, mine, sheets] = await Promise.all([api('crClasses'), v2Cat(), api('crLessons'), api('ycSheets')]); sheets = (sheets || []).filter(s => s.mine); };
  try { await load(); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const boyName = {}; (C.boys || []).forEach(b => { boyName[b.id] = b.name; });
  const pick = {cls:null, out:new Set(), items:[], due:ymd(new Date()), need:{}};
  /* Lane 3 (HoS 2026-12-18): each piece is "Core: he has to do it" (a golden halo in his My Learning) or "Add-on: he can do it"; core by default for writing, math and reading. Sent as `need` (docs/world-home/patch-1.0-core-addon.md). */
- const needOf = id => pick.need[id] || (/^(READ|LANG|WRIT|MATH)\./.test(id) ? 'core' : 'addon'); let done = null, view = 'give', edit = null;
+ const needOf = id => pick.need[id] || (/^(READ|LANG|WRIT|MATH)\./.test(id) || /^(math|reading|writing|grammar|word study)/i.test(((cat || []).find(x => x[0] === id) || [])[2] || '') ? 'core' : 'addon'); let done = null, view = 'give', edit = null;
  const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
  { const cs = C.classes || [], last = LS('tl2-gcls'); if (cs.length === 1) pick.cls = cs[0].id; else if (cs.some(c => c.id === last)) pick.cls = last; }   /* his class is already picked: one class, or the one he used last */
  if (pre && pre.cls) { const c0 = (C.classes || []).find(c => c.id === pre.cls); if (c0) { pick.cls = c0.id; if (pre.only) c0.sids.forEach(x => { if (x !== pre.only) pick.out.add(x); }); } }
@@ -587,7 +590,7 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
    ${pick.items.length ? `<div class="tchips" style="margin-bottom:10px">${pick.items.map(id => `<button type="button" aria-pressed="true" data-un="${esc(id)}">${subjIc(id)}${esc(shortName(nameOf(id)))} &times;</button>`).join('')}</div>` : ''}
    <input type="search" id="gq" placeholder="Find a lesson or worksheet" aria-label="Find a lesson or worksheet" value="${esc(t.querySelector('#gq')?.value || '')}">
    ${recent.length ? `<p class="tlead" style="margin:8px 0 2px">Given lately</p><div class="tchips">${recent.map(id => `<button type="button" data-it="${esc(id)}">${subjIc(id)}${esc(shortName(nameOf(id)))}</button>`).join('')}</div>` : ''}
-   <div class="tpick tchips">${found.map(l => `<button type="button" data-it="${esc(l.id)}">${subjIc(l.id)}${l.mark === '&#9733; ' ? l.mark : ''}${esc(shortName(l.name))}</button>`).join('') || '<span class="tnone">Nothing by that name.</span>'}</div>
+   <div class="tpick tchips">${found.map(l => `<button type="button" data-it="${esc(l.id)}">${subjIc(l.id)}${l.mark === '&#9733; ' ? l.mark : ''}${esc(shortName(l.name))}</button>`).join('') || `<span class="tnone">${all().length ? 'Nothing by that name.' : 'No lessons yet. 2.0 lessons come here when each one is ready.'}</span>`}</div>
    ${pick.items.length ? `<p class="tlead" style="margin:12px 0 4px">Does he have to do it?</p>${pick.items.map(id => `<div class="tchips" style="margin:4px 0"><span class="tnone" style="min-width:150px">${esc(shortName(nameOf(id)))}</span><button type="button" data-needid="${esc(id)}" data-need="core" aria-pressed="${needOf(id) === 'core'}">Core: he has to do it</button><button type="button" data-needid="${esc(id)}" data-need="addon" aria-pressed="${needOf(id) === 'addon'}">Add-on: he can do it</button></div>`).join('')}` : ''}
    <h3>3. When is it due?</h3><div class="tchips">${dayChip('Today', ymd(today))}${dayChip('Tomorrow', ymd(tom))}${dayChip('Friday', ymd(fri))}<input type="date" id="gdate" aria-label="Another day" value="${pick.due}" min="${ymd(today)}" style="border:0;border-radius:999px;padding:8px 14px;font:700 15px var(--sans);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.7)"></div>
    <div class="tgo"><button type="button" class="gold" data-give ${who.length && pick.items.length ? '' : 'disabled'}>Give work</button><span class="tmsg" aria-live="polite">${done ? esc(done.msg) : ''}</span>${done && done.undo ? '<button type="button" class="quiet" data-undo>Take it back</button>' : ''}</div>
@@ -869,7 +872,7 @@ TOOLS.families = async () => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = x => { const m = t.querySelector('.tmsg'); if (m) m.textContent = x; };
   try {
    if (d.tab) { F.tab = d.tab; render();
-    if (d.tab === 'friday' && !F.fam) { const [fam, cat] = await Promise.all([api('sgFamily'), api('crCatalog')]); F.fam = fam; (cat || []).forEach(c => { F.cat[c[0]] = c[1]; }); }
+    if (d.tab === 'friday' && !F.fam) { const [fam, cat] = await Promise.all([api('sgFamily'), v2Cat()]); F.fam = fam; (cat || []).forEach(c => { F.cat[c[0]] = c[1]; }); }
     render(); return; }
    if (d.open !== undefined) { F.open = F.open === d.open ? null : d.open; const m = F.inbox.find(x => x.id === d.open); if (m && !m.read) { m.read = true; api('crMarkRead', m.id).catch(() => {}); } render(); const ta = t.querySelector('#fr'); if (ta) ta.focus(); return; }
    if (d.send) { const tx = (t.querySelector('#fr').value || '').trim(); if (!tx) { msg('Write your answer first.'); return; } b.disabled = true; const r = await api('crReply', d.send, tx); const m = F.inbox.find(x => x.id === d.send); if (m) m.reply = r.reply || {text:tx, at:new Date().toISOString()}; render(); return; }
@@ -951,7 +954,7 @@ TOOLS.classes = async (r, pre) => {   /* pre: {sid} from Find a boy: open straig
  const t = toolCard('My Classes', 'Every boy in your class: his level, what he mastered, where he is stuck.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
  const M = {cls:null, board:null, boy:null, card:null}; let C, CAT = {};
  body.innerHTML = '<p class="tnone">Opening...</p>';
- try { let cat; [C, cat] = await Promise.all([api('crClasses'), api('crCatalog')]); (cat || []).forEach(x => { CAT[x[0]] = x[1]; }); } catch (e) { body.innerHTML = '<p class="tmsg">The school did not answer. Try again in a minute.</p>'; return; }
+ try { let cat; [C, cat] = await Promise.all([api('crClasses'), v2Cat()]); (cat || []).forEach(x => { CAT[x[0]] = x[1]; }); } catch (e) { body.innerHTML = '<p class="tmsg">The school did not answer. Try again in a minute.</p>'; return; }
  const nm = id => (C.boys.find(b => b.id === id) || {name:id}).name;
  const openBoy = async sid => { M.boy = sid; M.card = null; M.desk = null; M.code = null; M.msg = ''; draw(); loadDesk(sid); try { M.card = await api('sgBoy', sid); } catch (er) { M.card = {cells:{}}; } if (M.boy === sid) draw(); };
  const pick = async (cid) => { M.cls = cid; M.boy = null; M.board = null; draw(); const c = C.classes.find(x => x.id === cid); try { M.board = await api('ycStudyBoard', c.sids); } catch (e) { M.board = {err:String(e.message || e)}; } draw(); };
