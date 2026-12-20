@@ -338,3 +338,21 @@ Batch A (5): ufr6, mfr6, dfr6, mdec6, vol6. Batch B (2): cgrid6, conv6. Who's ri
 - **vol6 ("I can find the volume of a box by counting cube layers: length × width × height.")** Builds on g4-math area5 (area = rows × columns). Model: an isometric box of unit cubes drawn layer by layer (svg), the top layer shown as an area grid, then stacked. Items: count the cubes in one layer (pad), how many layers (pad from the picture), volume (pad), which box holds more (pick of 2 boxes + "The same": both must be possible, MISTAKES 47), a missing side (volume 60, 5 × 3 × ?), two boxes joined (add volumes). Trap: adding the three sides. Picture `brown-cardboard-box` (used twice already) or `aquarium-with-plants` (a fish tank: how many cubes of water).
 - **cgrid6 (batch B; "I can plot points from a rule and see the pattern on the grid.")** Builds on g4-math grid5 (reuse the engine `plot` kind and grid5's grid()). Items: a table of x and y from a rule (y = x + 2), plot the next point, which rule made these points (pick), read a point in a story (a map). Picture: `baltimore-map-with-key`.
 - **conv6 (batch B; "I can change big units to small and small to big, and use fractions on a line plot.")** Builds on g4-math unit5 and plot5. Items: 36 in = ? ft (divide now, not only multiply), 2 1/2 ft = ? in, a line plot of 1/8-inch lengths (reuse plot5's plot(), X's at eighths), total of the X's, the difference of longest and shortest. Picture `core-math-meas0501-today` is unit5's; find another.
+
+## MATH SEAT M1: K-2 lessons (session_01WBvMWzA3VnZy6ERdhw9c1x, 2026-12-20)
+**All 76 K-2 math lessons meet every rule. One piece still waits: cap1 has no game half yet (asked of seat M5). So the seat is not marked DONE.**
+- **Rules check** (`audit.py` on a fresh run of all 76 pages, g0-math 25, g1-math 27, g2-math 24): **76 of 76 meet every rule**, including the independent review. `mistakes.js g0-math g1-math g2-math`: **0 found** (78 lessons). The baseline drops 12 lessons: miss, where, coins, eqs, takt, ten, fact1, fact2, len2, num2, pv3, share0.
+- **Played** (`g2-math-pv.js`): every changed or new lesson reaches Done at 1366 (3 stars) and at 390 with misses, **0 FAILS**. A whole-K-2 run turned up one robot fault (sub2, trading across a zero: the robot took away before trading). The robot is fixed and sub2 now passes.
+- **Screens looked at:** frev (hook, teach, we1, big, oops, done), cap1 at 1366 and 390 (hook, teach 1-3, who's right, practice, big, oops, done). Fixed after looking: cap1's jar pictures were too small, and an oops choice was true but beside the point.
+- **Fresh reviews (agents that built none of it):**
+
+| Review | Lessons | Result |
+|---|---|---|
+| `k1m-c-m1.json` | count10, num05, num610, order10, more10, parts5, sort, kreview, miss, where | 8 Pass; count10 and kreview had 1 wrong answer each, both fixed |
+| `k1m-d-m1.json` | frev (new), cap1 (new), count10 + kreview re-looks | cap1 Pass (lowest 3), re-looks Pass; frev had 2 wrong answers, both fixed |
+| `k1m-e-m1.json` | frev re-look | Pass, lowest 3, no wrong answers; its 2 notes done |
+| `m1-relook-g12.json` | coins, eqs, takt, ten, fact1, fact2, len2, num2, share0 (changed so answers vary) | all Pass (changed items), no wrong answers; notes done |
+
+- **New lessons:** `g1-math/frev` (Grade 1 add and take away review, her book 1.4: pick a fast way; game half The Sky Bridges C1, A2, A3, A5, A7, S2). `g2-math/cap1` (Grade 2 cups, pints and quarts, and pounds and kilograms; MATH.MEAS.L03.05; game half: **none yet**, asked of M5 in LANES M1-ASK-M5).
+- **K Numbers as game halves:** parts → Unit 9 Shake and Spill to Ten; which → Unit 12 Story builder; next → Unit 13 Path race to 20; kreview → Unit 15 Graduation; K-M1..K-M8 → Units 1-8 (already in place). Units 10, 11 and 14 play behind the Yard rungs (ten, join, take, tens keep Yard K3-K5). K lessons miss and more to 20 have no K Numbers stop that fits; they are left for M6.
+- **Score-3 notes left (not blocking):** more10 tray gaps, where (dots, not the Hop and jam pictures), parts5 run line, cap1 (pictures, big moment), count10 frame stops at n.

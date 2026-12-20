@@ -30,7 +30,7 @@
     return (k === 'on' ? b + ' is small: <b>count on</b>.' : k === 'dbl' ? 'Same numbers: <b>a double</b>.' : k === 'near' ? b + ' and ' + a + ' are next-door numbers: <b>double + 1</b>.' : a + ' is close to 10: <b>make a ten</b>.'); };
   /* make a ten, the wrong ones: 10 + all of b (the slip) and a + the rest; or one more or one less than the rest (MISTAKES 3e) */
   var wr = function (a, b, r) { var m = R(0, 2), w = m === 1 ? ['10 + ' + b, '10 + ' + (r + 1)] : m === 2 ? [a + ' + ' + r, '10 + ' + (r - 1)] : null;
-    if (!w || (m === 1 && b === r + 1) || (m === 2 && a === 9)) w = ['10 + ' + b, a + ' + ' + r];
+    if (!w || (m === 1 && b === r + 1) || (m === 2 && (a === 9 || r === 1))) w =   /* never '10 + 0' */ ['10 + ' + b, a + ' + ' + r];
     return w; };
   var I = {
     sum: function (k, p) { k = k || any(); p = p || fact(k); return { kind: 'pad', n: p[0] + p[1], max: 2, say: 'Add. Use a fast way.', show: BG(p[0] + ' + ' + p[1] + ' = ?'), short: p[0] + ' + ' + p[1], why: why(p, k) }; },

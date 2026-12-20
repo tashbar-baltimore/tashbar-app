@@ -13,7 +13,7 @@
   var why = function (a, b) { var g = 10 - a; return a + ' needs ' + g + ' to make 10. ' + b + ' is ' + g + ' and ' + (b - g) + '. 10 + ' + (b - g) + ' = <b>' + (a + b) + '</b>.'; };
   var pad = function (a, b, pic, say) { return { kind: 'pad', n: a + b, max: 2, say: say || 'Make a ten. Then add the rest.', show: (pic ? FR(a, b) : '') + BG(a + ' + ' + b + ' = ?'), short: a + ' + ' + b, why: why(a, b) }; };
   var wr = function (a, b, r) { var m = R(0, 2), w = m === 1 ? ['10 + ' + b, '10 + ' + (r + 1)] : m === 2 ? [a + ' + ' + r, '10 + ' + (r - 1)] : null;
-    if (!w || (m === 1 && b === r + 1) || (m === 2 && a === 9)) w = ['10 + ' + b, a + ' + ' + r];   /* same value twice: back to the slip pair */
+    if (!w || (m === 1 && b === r + 1) || (m === 2 && (a === 9 || r === 1))) w =   /* never '10 + 0' */ ['10 + ' + b, a + ' + ' + r];   /* same value twice: back to the slip pair */
     return w; };
   var I = {
     frame: function () { var p = two(); return A(p[0], p[1], 'Put ' + p[1] + ' more. Fill the box first.', why(p[0], p[1])); },

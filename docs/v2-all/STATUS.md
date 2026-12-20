@@ -77,7 +77,7 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 ## F. Math seats (HoS 2026-12-20: "We'll 100% finish math")
 | Seat | What | Who | State |
 |---|---|---|---|
-| M1 | Math K-2 lessons: fix the failing K lessons, build the missing G1 and G2 lesson, K Numbers Units 9-15 as game halves | session_01WBvMWzA3VnZy6ERdhw9c1x, lock `claude/claim-math-M1`, 2026-12-20 | MOVING: miss and where fixed (mistakes.js g0-math 0); fresh review K1M-C next. HANDOFF `docs/v2-all/pieces/math-M1-HANDOFF.md` |
+| M1 | Math K-2 lessons | session_01WBvMWzA3VnZy6ERdhw9c1x, lock `claude/claim-math-M1`, 2026-12-20 | **76 of 76 K-2 lessons meet every rule** (audit.py, mistakes.js 0, fresh reviews k1m-c/d/e, m1-relook-g12; new frev and cap1). WAITS: cap1 game half (M5). Proof on the math card, HANDOFF `docs/v2-all/pieces/math-M1-HANDOFF.md` |
 | M2 | Math 5-8 lessons: build the missing (G5 2, G6 3, G7 1, G8 8), fix the 3 failing G8 | session_01Ub8m78pXi2xXNNvttUtgyX, lock `claude/claim-math-M2`, 2026-12-20 | MOVING: HANDOFF `docs/v2-all/pieces/M2-HANDOFF.md` |
 | M3 | The Builders' Yard: every level to GREAT-GAMES 4+, its picture orders | session_01RHWB46NiU4vYH19YunJa2r, lock `claude/claim-math-M3`, 2026-12-20 | MOVING: G3f 19 -> 0; next a fresh GREAT-GAMES review of all 69 levels. HANDOFF `docs/v2-all/pieces/M3-HANDOFF.md` |
 | M4 | The Sky Bridges: every level to GREAT-GAMES (every score 4+), storm and fuse rules, its pictures | session_01Ub8m74rdbD4AdrvAk2kRrp, lock `claude/claim-math-M4`, 2026-12-20 | MOVING (storm and fuse rule done; chapter story, gear 6-9, moods in; fresh GREAT-GAMES review SKY-M4 running): HANDOFF `docs/v2-all/pieces/M4-HANDOFF.md` |
