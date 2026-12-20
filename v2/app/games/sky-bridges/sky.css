@@ -25,6 +25,7 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh}
 .sk-side .st-go{align-self:flex-start}.sk-side h3{margin:8px 0 0;font-size:18px}
 .sk-gear{list-style:none;margin:0;padding:0;display:grid;gap:6px}.sk-gear li{display:flex;flex-direction:column;background:#eef3f8;border-radius:12px;padding:6px 12px;opacity:.6}
 .sk-gear li.on{opacity:1;background:linear-gradient(#fff6d8,#ffe8a3)}.sk-gear b{font-size:17px}.sk-gear span{font-size:15px;color:#3a4a5a}
+@media (min-width:701px){.sk-gear{grid-template-columns:1fr 1fr}.sk-gear b{font-size:16px}.sk-gear span{font-size:13px}}   /* M4: 9 gear in two columns fit the map panel */
 /* run */
 .sk-run{display:flex;flex-direction:column;height:100%}
 #hud{position:relative}.sk-crysi{width:24px;height:24px;vertical-align:-4px}.sk-crys{position:absolute;right:14px;top:64px;background:rgba(255,255,255,.92);border-radius:16px;padding:4px 12px;font-size:22px;font-weight:900;color:#1f5aa0;box-shadow:0 3px 0 #b9d3ea}
