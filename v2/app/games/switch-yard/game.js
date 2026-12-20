@@ -424,12 +424,13 @@
     q4b: { text: 'Morning run: golden cars, the siding, and the express at 7 in a row.', streak: 7, done: 'The Morning Express is through!', gold: true, siding: true },
     q5a: { text: 'Golden cars: get them right the first time. The harbor express comes at 8 in a row.', streak: 8, done: 'The harbor express is through!', gold: true },
     q5b: { text: 'The lake run: 8 right in a row turns the signal green. Missed cars wait on the siding.', streak: 8, done: 'Green signal at the lake!', siding: true },
-    q6a: { text: 'Golden cars: get them right the first time. The mountain express comes at 8 in a row.', streak: 8, done: 'The mountain express is over the top!', gold: true } };
+    q6a: { text: 'Golden cars: get them right the first time. The mountain express comes at 8 in a row.', streak: 8, done: 'The mountain express is over the top!', gold: true },
+    q6b: { text: 'The valley run: 8 right in a row turns the signal green. Missed cars wait on the siding.', streak: 8, done: 'Green signal in the valley!', siding: true } };
   /* the story of each chapter (GDIR 1): who is waiting for these trains; Reb Yona says it before every line */
   var STORY = { p1: 'These families packed their Shabbos food. Fill their trains!', p2: 'The market is closing. The shoppers need to get home.',
     p3: 'Crates of fresh challah must get to town before Shabbos.', p4: 'The Levi family changes trains here. Read each car with care!',
     p5: 'The clock is moving. These are the last trains of the day.', q1: 'Boys from the yeshiva are going home for Shabbos.',
-    q2: 'A family is moving to a new home. Their things must get there before Shabbos.', q4: 'Shabbos is over. The Night Express takes the families back home.', q6a: "Snow is on the mountain. The winter newsletter must get to every town.", q5b: "The boys are going to camp at the lake. Get them there on time.", q5a: "The ships are in the harbor. Their crews must get home before Shabbos.", q4b: "It is Sunday morning. The Morning Express takes the boys to day camp.", q3b: "The new bridge is open. Get everyone across before Shabbos.", q3a: "The new shul is up the hill. Families are going there for Shabbos." };
+    q2: 'A family is moving to a new home. Their things must get there before Shabbos.', q4: 'Shabbos is over. The Night Express takes the families back home.', q6b: "The valley towns are deep in snow. Bring them coats, cocoa and the newsletter.", q6a: "Snow is on the mountain. The winter newsletter must get to every town.", q5b: "The boys are going to camp at the lake. Get them there on time.", q5a: "The ships are in the harbor. Their crews must get home before Shabbos.", q4b: "It is Sunday morning. The Morning Express takes the boys to day camp.", q3b: "The new bridge is open. Get everyone across before Shabbos.", q3a: "The new shul is up the hill. Families are going there for Shabbos." };
   function goal() { return R ? GOAL[B.level(R.lv).ch] || {} : {}; }
   function sidingOn() { return R && (B.level(R.lv).ch === 'p5' || !!goal().siding); }
   /* ---------- 3. before a line: How to do it (the lesson's steps and one worked car) ---------- */
