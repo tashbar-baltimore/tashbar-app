@@ -77,4 +77,4 @@ For 2.0 Word Study Level 5 (`v2/app/g5-words/ws1`-`ws28`, maker `v2/app/g2-words
 | 56 | ws5-u28-tag.png | U28 grows: a sold item packed | 800 × 800 | One closed cardboard box tied with string, ready to take home, no writing. |
 
 ## Log
-- 2026-12-20: WS5-1 and WS5-2 written by seat WS5 (session_01T5wrcjgr9cy41TZCzVnzJU) and emailed to the HoS's image account the same hour, the five cast cards attached.
+- 2026-12-20: WS5-1 and WS5-2 written by seat WS5 (session_01T5wrcjgr9cy41TZCzVnzJU) and emailed to the HoS's image account as two messages (subjects "Picture order WS5-1: ..." and "Picture order WS5-2: ..."), the five Glen Avenue cast cards attached. Not arrived yet.
