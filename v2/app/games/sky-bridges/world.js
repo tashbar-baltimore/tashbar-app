@@ -666,7 +666,7 @@ export async function createSky(canvas) {
     /* M4 (SKY-M4 rev2, GREAT-GAMES 7): each chapter is its own place: its own painted skies, island tops, light and dressing */
     place(p) { p = p || {}; const sk = p.sky || ['day-1', 'gold-1', 'dusk-1', 'night-1'];
       ['a', 'b', 'c', 'd'].forEach((k, i) => { const f = '/pics/game-sky-' + sk[i] + '.webp'; backU[k].value = skyC[f] || (skyC[f] = skyPic(f)); });
-      const top = p.top || 'meadow'; if (meadowM.userData.top !== top) { meadowM.userData.top = top; meadowM.map = top === 'snow' ? T(top, 1, 1) : T(top, 3, 1); meadowM.needsUpdate = true; }
+      const top = p.top || 'meadow'; if (meadowM.userData.top !== top) { meadowM.userData.top = top; meadowM.map = top === 'snow' ? T(top, 1, 1) : T(top, 3, 1); if (meadowM.emissive) meadowM.emissive.set(top === 'snow' ? 0x5a6478 : 0x000000);   /* SKY-M4 look: snow keeps its own light at dusk, so it reads as snow, not grey gravel */ meadowM.needsUpdate = true; }
       placeTint.set(p.tint || 0xffffff); cutMats.forEach(m => { if (m.userData.base0) m.userData.base.copy(m.userData.base0).multiply(placeTint); m.color.copy(m.userData.base); });
       seaM.color.copy(placeTint); SETTINGS = p.settings || SETTINGS0; placeLit = !!p.lit; },
     sounds(s) { Object.assign(SND, s); },

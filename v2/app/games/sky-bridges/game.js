@@ -71,7 +71,7 @@ const PLACES = {
   c4: { sky: ['day-2', 'gold-2', 'dusk-2', 'night-1'], tint: 0xe2ecff, settings: ['rocks', 'grove', 'shul', 'rocks', 'lamps'] },
   c5: { sky: ['gold-2', 'gold-1', 'dusk-1', 'night-1'], tint: 0xffe4c0, settings: ['rocks', 'rocks', 'house', 'grove'] },
   c6: { sky: ['day-2', 'day-1', 'gold-2', 'night-2'], top: 'snow', tint: 0xf4f8ff, settings: ['rocks', 'grove', 'rocks', 'shul'] },
-  c7: { sky: ['gold-1', 'gold-2', 'dusk-2', 'night-2'], tint: 0xffd4b0, settings: ['house', 'lamps', 'grove', 'rocks'] },
+  c7: { sky: ['dusk-2', 'dusk-1', 'gold-2', 'night-2'], tint: 0xf0dcf0, settings: ['house', 'lamps', 'grove', 'rocks'] },
   c8: { sky: ['gold-2', 'gold-1', 'dusk-2', 'night-2'], top: 'goldstone', tint: 0xfff0d0, settings: ['shul', 'lamps', 'house', 'shul', 'lamps'] },
   c9: { sky: ['day-2', 'gold-2', 'dusk-2', 'night-2'], top: 'snow', tint: 0xe6eeff, settings: ['rocks', 'grove', 'rocks', 'lamps'] },
   c10: { sky: ['night-2', 'night-2', 'night-1', 'night-2'], tint: 0xc0caff, lit: true, night: true, settings: ['lamps', 'shul', 'lamps', 'house', 'lamps'] },
