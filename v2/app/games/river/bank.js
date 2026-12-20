@@ -54,6 +54,7 @@
       if (it.wrong.length >= 2 || c.x.n <= 0 || c.x.d <= 0) return;   /* never a channel at 0 (0/2 is no answer a student gives) */
       var v = val(fr(c.x)); if (v < lo - 1e-9 || v > hi + 1e-9) return;
       if (it.kind === 'spot' && onMark(c.x, it.line) !== rm) return;
+      if (it.kind === 'spot' && (Math.abs(v - hi) < 1e-9 || Math.abs(v - lo) < 1e-9)) return;   /* no wrong channel under the rope's end board */
       for (var j = 0; j < took.length; j++) if (Math.abs(v - val(fr(took[j]))) < gap || key(c.x) === key(took[j])) return;
       took.push(c.x); it.wrong.push(c);
     });
@@ -564,8 +565,8 @@
   /* ================= CHAPTER 4: The River Mouth (g6-math/fdp7, g7-math/dec8) ================= */
   function pct(v) { return Math.round(v * 100000) / 1000; }
   function P(v) { return N(Math.round(v * 100000), 100000, 'p'); }   /* a percent from its value: P(0.4) is 40% */
-  var PROPE = { lo: [0, 1], hi: [1, 1], tick: [1, 20], marks: [0, 1, 2, 3, 4].map(function (k) { return N(k, 4, 'p'); }) };   /* 0% to 100%, a cork every 5% */
-  var DROPE = { lo: [0, 1], hi: [1, 1], tick: [1, 20], marks: [0, 1, 2, 3, 4].map(function (k) { return N(k, 4, 'd', k % 2 ? 2 : 1); }) };   /* 0 to 1, a cork every 0.05 */
+  var PROPE = { lo: [0, 1], hi: [1, 1], tick: [1, 20], marks: [0, 2, 4].map(function (k) { return N(k, 4, 'p'); }) };   /* 0% to 100%, a cork every 5% */
+  var DROPE = { lo: [0, 1], hi: [1, 1], tick: [1, 20], marks: [0, 2, 4].map(function (k) { return N(k, 4, 'd', k === 2 ? 1 : 0); }) };   /* 0 to 1, a cork every 0.05 */
   /* W11 Fractions, decimals and percents (g6-math/fdp7, MATH.ALG.L07.07): one amount, three ways to write it, all out of 100.
      The lesson's mistakes met head-on: 0.4 is 4% (moved 1 place) or 0.4% (did not move); 3/5 read as 35%; 28% as 2.8. */
   var W11 = level({ id: 'W11', ch: 'c4', skill: 'MATH.ALG.L07.07', lesson: 'g6-math/fdp7', name: 'Percents', short: 'Out of 100' });
