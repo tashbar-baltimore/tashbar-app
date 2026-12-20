@@ -37,8 +37,115 @@ function checkItem(it) {
   const say = strip(it.say), show = String(it.show || ''), txt = strip(show);
   const key = v => { if (it.kind === 'pad') { if (!near(+it.n, v)) fail(it, 'key ' + it.n + ' but the screen gives ' + v); } else fail(it, 'pick where a key was looked for'); };
   const pick = r => one(it, it.opts.map(o => same(P(o), r)), 'point');
-  let m;
+  let m, m2;
   if (/What went wrong/.test(say)) return;
+  /* ---- int8: simple interest, from the words ---- */
+  const $ = t => +String(t).replace(/[$,]/g, '');
+  const ACC = [...txt.matchAll(/(?:(Account [ABC]): )?(\$[\d,]+) at (\d+)% a year for (\d+) (years?|months)\./g)].map(q => ({ name: q[1], p: $(q[2]), r: +q[3], t: q[5] === 'months' ? q[4] / 12 : +q[4] }));
+  const II = a => a.p * a.r / 100 * a.t;
+  if (ACC.length === 3 && /earns the most/.test(say)) { const e = ACC.map(II), mx = Math.max(...e); return one(it, it.opts.map(o => { const a = ACC.find(x => x.name === o); return a && II(a) === mx; }), 'best account'); }
+  if (ACC.length === 1 && !/What went wrong/.test(say)) { const a = ACC[0];
+    if ((m = txt.match(/I = (\$[\d,]+) × (\d+)% × (\d+) = \$\?$/)) && ($(m[1]) !== a.p || +m[2] !== a.r || +m[3] !== a.t)) fail(it, 'the sum does not match the story');
+    if ((m = txt.match(/(\d+) months = ([\d.]+) years$/)) && Math.abs(m[1] / 12 - m[2]) > 1e-9) fail(it, 'months shown wrong');
+    if (/in the account|How much after|total = \$\?/.test(say + ' ' + txt)) return key(a.p + II(a));
+    if (/interest|I = \$\?/i.test(say + ' ' + txt)) return key(II(a)); }
+  if ((m = txt.match(/(\$[\d,]+) earns? (\$[\d,]+) in (\d+) years?\. ?r = \?% a year$/)) || (m = txt.match(/(\$[\d,]+) earned (\$[\d,]+) in (\d+) years?\. ?r = \?% a year$/))) return key($(m[2]) * 100 / ($(m[1]) * m[3]));
+  if ((m = txt.match(/(\$[\d,]+) at (\d+)% a year earned (\$[\d,]+)\. ?t = \? years$/))) return key($(m[3]) * 100 / ($(m[1]) * m[2]));
+  if ((m = txt.match(/saves (\$[\d,]+) at (\d+)% a year\. ?([\d,]+) × (\d+)% = \$\?$/))) { if ($(m[1]) !== $(m[3]) || m[2] !== m[4]) fail(it, 'sum'); return key($(m[1]) * m[2] / 100); }
+  if ((m = txt.match(/^(\$[\d,]+) for 1 year\.$/)) || (m = txt.match(/Moshe has (\$[\d,]+) in the bank for 1 year\./))) { const r = +say.match(/(\d+)% a year/)[1]; return one(it, it.opts.map(o => $(o) === $(m[1]) * r / 100), 'one year'); }
+  if ((m = txt.match(/^(\d+)% of (\d+) = \?$/))) return key(m[1] * m[2] / 100);
+  if ((m = txt.match(/^\$(\d+) → \$(\d+): \?% up$/))) return key((m[2] - m[1]) * 100 / m[1]);
+  if ((m = txt.match(/^r = (\d+)\. A = \?π$/))) return key(m[1] * m[1]);
+  if ((m = txt.match(/1 cm stands for (\d+) m\. ?(\d+) cm = \? m$/))) return key(m[1] * m[2]);
+  if (/Solve\. What is x/.test(say)) { const e = txt.replace(/−/g, '-'); let sol = null; for (let x = -50; x <= 50; x++) { const [l, r] = e.split('=').map(q => Function('x', 'return ' + q.replace(/(\d)x/g, '$1*x'))(x)); if (l === r) sol = x; } return key(sol); }
+  /* ---- table9: the two-way table's cells ---- */
+  const TW = show.match(/<table data-table="tw"[\s\S]*?<\/table>/);
+  if (TW) { const C = {}; for (const q of TW[0].matchAll(/<td [^>]*data-c="(\w+)">([\s\S]*?)<\/td>/g)) C[q[1]] = /\?/.test(q[2]) ? '?' : q[2] === '' ? null : +q[2];
+    const rows = [['00', '01', '0t'], ['10', '11', '1t'], ['t0', 't1', 'tt']], cols = [['00', '10', 't0'], ['01', '11', 't1'], ['0t', '1t', 'tt']];
+    for (const k in C) if (typeof C[k] === 'number' && (!Number.isInteger(C[k]) || C[k] < 0)) fail(it, 'cell ' + k + ' is not a whole count: ' + C[k]);
+    /* check every full line adds up, then solve the ? from a line where it is the only unknown */
+    [...rows, ...cols].forEach(L3 => { const v = L3.map(k => C[k]); if (v.every(x => typeof x === 'number') && v[0] + v[1] !== v[2]) fail(it, 'line ' + L3 + ' does not add up'); });
+    const qk = Object.keys(C).filter(k => C[k] === '?');
+    if (qk.length === 1 && it.kind === 'pad' && !/%$/.test(txt)) { let ans = null;
+      for (const L3 of [...rows, ...cols]) { if (!L3.includes(qk[0])) continue; const v = L3.map(k => C[k]); if (v.some(x => x === null)) continue; const i = L3.indexOf(qk[0]); ans = i === 2 ? v[0] + v[1] : v[2] - v[1 - i]; break; }
+      if (ans === null) return fail(it, 'cannot be solved from the table'); return key(ans); }
+    if (qk.length === 0 || /%$/.test(txt)) {
+      if (!qk.length && /%$/.test(txt) === false && !/linked/.test(say)) return fail(it, 'nothing asked');
+      const g = { 'Grade 7': 0, 'Grade 8': 1 }, ch = { zoo: 0, museum: 1 };
+      if ((m = say.match(/What percent of (Grade \d) chose the (zoo|museum)/))) { const r = g[m[1]], j = ch[m[2]]; return key(C['' + r + j] * 100 / C[r + 't']); }
+      if ((m = say.match(/^(Zoo|Museum) boys: what percent are (Grade \d)\?/))) { const j = ch[m[1].toLowerCase()], r = g[m[2]]; return key(C['' + r + j] * 100 / C['t' + j]); }
+      if (/linked/.test(say)) { const p = C['00'] / C['0t'], q2 = C['10'] / C['1t'], w = Math.abs(p - q2) < 0.1 ? 2 : p > q2 ? 0 : 1; if (Math.abs(p - q2) >= 0.1 && Math.abs(p - q2) < 0.25) fail(it, 'percents too close to call'); return one(it, it.opts.map((o, i) => o.startsWith(['Yes: Grade 7', 'Yes: Grade 8', 'No'][w])), 'link'); }
+      if (/What went wrong/.test(say)) return; } }
+  if ((m = txt.match(/Grade 7: (\d+) of (\d+) boys chose the zoo\. Grade 8: (\d+) of (\d+) boys chose the zoo\./))) { const p = m[1] / m[2], q2 = m[3] / m[4]; return one(it, it.opts.map(o => o === (p > q2 ? 'Grade 7' : p < q2 ? 'Grade 8' : 'The same')), 'likes more'); }
+  if ((m = txt.match(/^(\d+) of (\d+) = \?%$/))) return key(m[1] * 100 / m[2]);
+  /* ---- data9: box plots read from the drawn lines; lists from the words ---- */
+  const BP = [...show.matchAll(/(?:<div style="font-weight:700;margin-top:2px">([^<]*)<\/div>)?<svg[^>]*aria-label="a box plot: min (\d+), Q1 (\d+), median (\d+), Q3 (\d+), max (\d+)">([\s\S]*?)<\/svg>/g)].map(q => {
+    const V2 = x => Math.round((x - 20) * 30 / 260 * 1e6) / 1e6, sv = q[7], g = k => { const r = sv.match(new RegExp('<line x1="([\\d.]+)"[^>]*data-f="' + k + '"')); return r ? V2(+r[1]) : NaN; }, rc = sv.match(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/);
+    const drawn = [g(0), V2(+rc[1]), g(2), V2(+rc[1] + +rc[2]), g(4)], lab = q.slice(2, 7).map(Number);
+    if (drawn.some((d, i) => Math.abs(d - lab[i]) > 1e-6)) fail(it, 'plot drawn ' + drawn + ' but labelled ' + lab);
+    return { name: q[1] || '', f: drawn }; });
+  const nums = t => t.split(', ').map(Number);
+  const fiveOf = a => { const s1 = a.slice().sort((x, y) => x - y), n = s1.length, h = (n - 1) / 2, lo = s1.slice(0, h), hi = s1.slice(h + 1); return [s1[0], lo[(lo.length - 1) / 2], s1[h], hi[(hi.length - 1) / 2], s1[n - 1]]; };
+  if (BP.length) {
+    if (/Which plot fits/.test(say)) { const L2 = nums(txt.match(/Heights in cm: ([\d, ]+)\./)[1]), F = fiveOf(L2); return one(it, it.opts.map(o => { const b = BP.find(x => x.name === o); return b && b.f.every((v, i) => v === F[i]); }), 'which plot'); }
+    if (/more spread out|more evenly/.test(say)) { const iq = BP.map(b => (/evenly/.test(say) ? -1 : 1) * (b.f[3] - b.f[1])), w = iq[0] > iq[1] ? 0 : iq[1] > iq[0] ? 1 : 2, nmz = o => o.replace(/^The /, '').replace(/ bed$/, '').toLowerCase();
+      return one(it, it.opts.map(o => w === 2 ? /same/i.test(o) : nmz(o) === nmz(BP[w].name)), 'spread'); }
+    const f = BP[0].f;
+    if (/median/.test(say)) return key(f[2]); if (/What is Q1/.test(say)) return key(f[1]); if (/What is Q3/.test(say)) return key(f[3]);
+    if (/range/.test(say)) return key(f[4] - f[0]); if (/IQR/.test(say)) return key(f[3] - f[1]); }
+  if ((m = txt.match(/^(?:(?:Sorted )?[Hh]eights in cm:|Sun bed, in cm:)? ?([\d]+(?:, \d+){2,})$/)) && /median|Q1|Q3|IQR|mean/.test(say)) { const a = nums(m[1]), F = fiveOf(a);
+    if (/^Sorted/.test(txt) && a.some((v, i) => i && v < a[i - 1])) fail(it, 'sorted list not sorted');
+    if (/mean/.test(say)) return key(a.reduce((x, y) => x + y, 0) / a.length);
+    if (/IQR/.test(say)) return key(F[3] - F[1]); if (/Q1/.test(say)) return key(F[1]); if (/Q3/.test(say)) return key(F[3]); return key(F[2]); }
+  if ((m = txt.match(/^Sorted: ([\d, ]+)\. Q3 − Q1 = \?$/))) { const F = fiveOf(nums(m[1])); return key(F[3] - F[1]); }
+  if (/tallest seedling/.test(say)) { const sun = nums(txt.match(/Sun: ([\d, ]+)\./)[1]), sh = nums(txt.match(/Shade: ([\d, ]+)\./)[1]), a = Math.max(...sun), b = Math.max(...sh);
+    return one(it, it.opts.map(o => o === 'The sun bed' ? a > b : o === 'The shade bed' ? b > a : a === b), 'tallest'); }
+  if ((m = txt.match(/^r = (\d+), h = (\d+)\. V = \?π$/))) return key(m[1] * m[1] * m[2]);
+  if ((m = txt.match(/A bag has (\d+) red and (\d+) blue tiles\. \?\/(\d+)$/))) { if (+m[3] !== +m[1] + +m[2]) fail(it, 'bottom'); return key(+m[1]); }
+  /* ---- vol9: the shape's label, and the drawn text must agree ---- */
+  const SHP = [...show.matchAll(/aria-label="a (cylinder|cone|sphere): (radius|diameter) (\d+)(?:, height (\d+))?"/g)];
+  if (SHP.length) { for (const s1 of SHP) { const want = (s1[2] === 'radius' ? 'r = ' : 'd = ') + s1[3]; if (!show.includes('>' + want + '<')) fail(it, 'drawn ' + want + ' missing'); }
+    const vol = s1 => { const r = s1[2] === 'radius' ? +s1[3] : s1[3] / 2, h = +s1[4]; return s1[1] === 'cylinder' ? r * r * h : s1[1] === 'cone' ? r * r * h / 3 : 4 * r * r * r / 3; };
+    if (/Which holds more/.test(say)) { const a = vol(SHP[0]), b = vol(SHP[1]); return one(it, it.opts.map(o => o === 'The cylinder' ? (SHP[0][1] === 'cylinder' ? a > b : b > a) : o === 'The cone' ? (SHP[0][1] === 'cone' ? a > b : b > a) : a === b), 'more'); }
+    if (/Which formula/.test(say)) return one(it, it.opts.map(o => o === { cylinder: 'πr²h', cone: '⅓πr²h', sphere: '⁴⁄₃πr³' }[SHP[0][1]]), 'formula');
+    if (/What went wrong/.test(say)) return;
+    const s1 = SHP[0], r = s1[2] === 'radius' ? +s1[3] : s1[3] / 2, h = +s1[4];
+    if (/surface area/.test(say)) { if (!/SA = \?π$/.test(txt)) fail(it, 'no SA = ?π'); return key(2 * r * r + 2 * r * h); }
+    if (/3\.14/.test(say)) return key(Math.round(vol(s1) * 314) / 100);
+    if (/= \?π$/.test(txt)) return key(vol(s1)); }
+  if ((m = txt.match(/The cylinder holds (\d+)π\. The cone has the same radius and height\..*= \?π$/))) return key(+m[1] / 3);
+  if ((m = txt.match(/^(\d+)π ≈ \?$/)) && /3\.14/.test(say)) return key(Math.round(+m[1] * 314) / 100);
+  if ((m = txt.match(/^r = (\d+)\. A = \?π$/))) return key(m[1] * m[1]);
+  if ((m = txt.match(/^(\d+) × (\d+) × (\d+) = \?$/))) return key(m[1] * m[2] * m[3]);
+  if ((m = txt.match(/^\((−?\d+), (−?\d+)\) → \(\?, (−?\d+)\)$/)) && /y-axis/.test(say)) { if (m[3] !== m[2]) fail(it, 'y shown'); return key(-sgn(m[1])); }
+  /* ---- ang9: the parallel-line drawing, read from the svg ---- */
+  const PAR = show.match(/<svg[^>]*aria-label="two parallel lines cut by a slanted line">([\s\S]*?)<\/svg>/);
+  if (PAR) { const sv = PAR[1], rails = [...sv.matchAll(/<line x1="10" y1="(\d+)" x2="280" y2="\1"/g)].map(q => +q[1]), sl = sv.match(/<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)" stroke="#2f6fc0"/);
+    if (rails.length !== 2) return fail(it, 'not two rails');
+    const [x1, y1, x2, y2] = sl.slice(1).map(Number), cx = y => x1 + (x2 - x1) * (y - y1) / (y2 - y1), upRight = (x2 - x1) * (y2 - y1) < 0;
+    const L = [...sv.matchAll(/<text x="([\d.]+)" y="([\d.]+)" text-anchor="middle" font-size="17"[^>]*>([^<]*)<\/text>/g)].map(q => { const x = +q[1], y = +q[2] - 6, r = Math.abs(y - rails[0]) < Math.abs(y - rails[1]) ? 0 : 1, iy = rails[r], ix = cx(iy);
+      /* which side of the slant: compare with the slant at this height */
+      const right = x > cx(y), above = y < iy, place = r * 4 + (above ? 0 : 2) + (right ? 1 : 0), sharp = upRight ? (above === right) : (above !== right);
+      return { place, sharp, v: q[3] }; });
+    const known = L.find(l => /^\d+°$/.test(l.v)), qs = L.filter(l => /\?/.test(l.v));
+    if (!known) return fail(it, 'no angle given'); const a = known.sharp ? parseInt(known.v) : 180 - parseInt(known.v);
+    if (a >= 90) fail(it, 'a ' + known.v + ' label sits on the wrong kind of angle');
+    L.filter(l => /^\d+°$/.test(l.v)).forEach(l => { if (parseInt(l.v) !== (l.sharp ? a : 180 - a)) fail(it, 'labels disagree: ' + l.v); });
+    const val = l => l.sharp ? a : 180 - a;
+    if (/Why\?$/.test(say)) { const ls = L.filter(l => /^\d+°$/.test(l.v)); const [p, q] = ls.map(l => l.place);
+      const K = (p < 4) === (q < 4) ? ((p % 4) + (q % 4) === 3 ? 'Vertical' : 'straight') : p % 4 === q % 4 ? 'Corresponding' : (() => { const A = p < 4 ? p : q, B2 = p < 4 ? q : p; return A % 4 >= 2 && B2 % 4 <= 1 ? ((A % 4 === 2) === (B2 % 4 === 1) ? 'Alternate inside' : 'Same-side') : 'other'; })();
+      return one(it, it.opts.map(o => o.startsWith(K)), 'reason'); }
+    if (/Which angle is the same/.test(say)) { const b = L.find(l => l.v === 'B'), qq = qs[0]; const w = [val(qq) === a ? 'The ? angle' : null, val(b) === parseInt(known.v) ? 'Angle B' : null].filter(Boolean); return one(it, it.opts.map(o => w.includes(o) || (o === 'Neither one' && !w.length)), 'same as'); }
+    if (/What went wrong/.test(say)) return;
+    if (qs.length === 1 && it.kind === 'pad') return key(val(qs[0]));
+  }
+  const TRI = show.match(/aria-label="a triangle: angle A (\?|\d+°), angle B (\?|\d+°), (angle C|the outside angle at C) (\?|\d+°)"/);
+  if (TRI) { const A = parseInt(TRI[1]), B2 = parseInt(TRI[2]); if (TRI[4] !== '?') return fail(it, 'no ?'); return key(/outside/.test(TRI[3]) ? A + B2 : 180 - A - B2); }
+  if ((m = txt.match(/Triangle ([A-Z]{3}) ≅ triangle ([A-Z]{3})\..*?([A-Z]{2}) = (\d+) cm/))) { const map = {}; [...m[1]].forEach((c, i) => map[c] = m[2][i]); const want = [...m[3]].map(c => map[c]);
+    return one(it, it.opts.map(o => o.length === 2 && [...o].every(c => want.includes(c))), 'matching side'); }
+  if ((m = txt.match(/^(\d+) − (\d+) = \?$/))) return key(m[1] - m[2]);
+  if ((m = say.match(/Flip \((−?\d+), (−?\d+)\) over the (x|y)-axis/))) { const x = sgn(m[1]), y = sgn(m[2]); return pick(m[3] === 'x' ? [x, -y] : [-x, y]); }
+  if ((m = txt.match(/^\((−?\d+), (−?\d+)\) → \(\?, (−?\d+)\)$/)) && /halfway/.test(say)) { if (sgn(m[3]) !== -sgn(m[2])) fail(it, 'y shown'); return key(-sgn(m[1])); }
   /* ---- tran9 ---- */
   const D = dotsOf(show), SH = shapesOf(show);
   /* the words under a single dot must name it */
@@ -55,7 +162,7 @@ function checkItem(it) {
     return one(it, it.opts.map(o => { const q = o.match(/\(x ([+−]) (\d+), y ([+−]) (\d+)\)/); return q && (q[1] === '+' ? 1 : -1) * q[2] === dx && (q[3] === '+' ? 1 : -1) * q[4] === dy; }), 'rule'); }
   if (D.length === 1 && (m = say.match(/[Ff]lip (?:it )?over the (x|y)-axis/))) { const p = D[0].p; return pick(m[1] === 'x' ? [p[0], -p[1]] : [-p[0], p[1]]); }
   if (D.length === 1 && /half ?(way|turn)/i.test(say)) { const p = D[0].p; return pick([-p[0], -p[1]]); }
-  if (D.length === 1 && (m = say.match(/quarter turn (clockwise|counterclockwise)/))) { const p = D[0].p; return pick(m[1] === 'clockwise' ? [p[1], -p[0]] : [-p[1], p[0]]); }
+  if (D.length === 1 && (m = say.match(/quarter turn about \(0, 0\), (clockwise|counterclockwise)/i))) { const p = D[0].p; return pick(m[1] === 'clockwise' ? [p[1], -p[0]] : [-p[1], p[0]]); }
   if (D.length === 1 && /slides? (\d+) (right|left|up|down)/.test(say)) { const [dx, dy] = dir(say); return pick([D[0].p[0] + dx, D[0].p[1] + dy]); }
   if (D.length === 1 && /Which quadrant/.test(say)) { const p = D[0].p, q = p[0] > 0 ? (p[1] > 0 ? 'I' : 'IV') : (p[1] > 0 ? 'II' : 'III'); return one(it, it.opts.map(o => o === q), 'quadrant'); }
   if ((m = txt.match(/angle A is (\d+)° and angle B is (\d+)°/)) || (m = txt.match(/angles of (\d+)° and (\d+)°/))) return key(180 - m[1] - m[2]);
@@ -69,7 +176,7 @@ function checkItem(it) {
   if ((m = txt.match(/^\((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)$/)) && /slope/.test(say)) return key((sgn(m[4]) - sgn(m[2])) / (sgn(m[3]) - sgn(m[1])));
   hand[say] = (hand[say] || 0) + 1; if (process.env.DBG && say === process.env.DBG) console.log('HAND', JSON.stringify(txt));
 }
-const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/tran9'];
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/tran9', 'g8-math/ang9', 'g8-math/vol9', 'g8-math/data9', 'g8-math/table9'];
 PAGES.forEach(pg => { PG = pg;
   for (let r = 0; r < N; r++) {
     const cap = load();
