@@ -2634,7 +2634,7 @@
       "plan": "/g7-math/int8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 3 (2L2); a rebbe looks first"
+      "status": "built: waits on a rebbe's look (ribbis; HOS QUESTION in docs/v2-all/STATUS.md); checker chkl8e 0 bad; plays at both sizes"
      },
      {
       "skill": "Circles: circumference and area",
@@ -2784,7 +2784,8 @@
       "code": "MATH.GEO.L09.01",
       "plan": "/g8-math/tran9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: review asked (MATH-L8-E, docs/v2-gallery/reviews/math-l8-e-rev.json); checker chkl8e 0 bad; plays at both sizes"
      },
      {
       "skill": "Short proofs: angles, congruent triangles",
@@ -2793,7 +2794,8 @@
       "code": "MATH.GEO.L09.02",
       "plan": "/g8-math/ang9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: review asked (MATH-L8-E, docs/v2-gallery/reviews/math-l8-e-rev.json); checker chkl8e 0 bad; plays at both sizes"
      },
      {
       "skill": "Volume and surface area: cylinders, cones, spheres",
@@ -2802,7 +2804,8 @@
       "code": "MATH.GEO.L09.04",
       "plan": "/g8-math/vol9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: review asked (MATH-L8-E, docs/v2-gallery/reviews/math-l8-e-rev.json); checker chkl8e 0 bad; plays at both sizes"
      },
      {
       "skill": "Data: variation, box plots; probability and counting",
@@ -2811,7 +2814,8 @@
       "code": "MATH.STAT.L09.01",
       "plan": "/g8-math/data9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: review asked (MATH-L8-E, docs/v2-gallery/reviews/math-l8-e-rev.json); checker chkl8e 0 bad; plays at both sizes"
      },
      {
       "skill": "Two-way tables",
@@ -2820,7 +2824,8 @@
       "code": "MATH.STAT.L09.02",
       "plan": "/g8-math/table9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: review asked (MATH-L8-E, docs/v2-gallery/reviews/math-l8-e-rev.json); checker chkl8e 0 bad; plays at both sizes"
      }
     ]
    }

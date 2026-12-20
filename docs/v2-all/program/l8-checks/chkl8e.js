@@ -37,8 +37,27 @@ function checkItem(it) {
   const say = strip(it.say), show = String(it.show || ''), txt = strip(show);
   const key = v => { if (it.kind === 'pad') { if (!near(+it.n, v)) fail(it, 'key ' + it.n + ' but the screen gives ' + v); } else fail(it, 'pick where a key was looked for'); };
   const pick = r => one(it, it.opts.map(o => same(P(o), r)), 'point');
-  let m;
+  let m, m2;
   if (/What went wrong/.test(say)) return;
+  /* ---- int8: simple interest, from the words ---- */
+  const $ = t => +String(t).replace(/[$,]/g, '');
+  const ACC = [...txt.matchAll(/(?:(Account [ABC]): )?(\$[\d,]+) at (\d+)% a year for (\d+) (years?|months)\./g)].map(q => ({ name: q[1], p: $(q[2]), r: +q[3], t: q[5] === 'months' ? q[4] / 12 : +q[4] }));
+  const II = a => a.p * a.r / 100 * a.t;
+  if (ACC.length === 3 && /earns the most/.test(say)) { const e = ACC.map(II), mx = Math.max(...e); return one(it, it.opts.map(o => { const a = ACC.find(x => x.name === o); return a && II(a) === mx; }), 'best account'); }
+  if (ACC.length === 1 && !/What went wrong/.test(say)) { const a = ACC[0];
+    if ((m = txt.match(/I = (\$[\d,]+) × (\d+)% × (\d+) = \$\?$/)) && ($(m[1]) !== a.p || +m[2] !== a.r || +m[3] !== a.t)) fail(it, 'the sum does not match the story');
+    if ((m = txt.match(/(\d+) months = ([\d.]+) years$/)) && Math.abs(m[1] / 12 - m[2]) > 1e-9) fail(it, 'months shown wrong');
+    if (/in the account|How much after|total = \$\?/.test(say + ' ' + txt)) return key(a.p + II(a));
+    if (/interest|I = \$\?/i.test(say + ' ' + txt)) return key(II(a)); }
+  if ((m = txt.match(/(\$[\d,]+) earns? (\$[\d,]+) in (\d+) years?\. ?r = \?% a year$/)) || (m = txt.match(/(\$[\d,]+) earned (\$[\d,]+) in (\d+) years?\. ?r = \?% a year$/))) return key($(m[2]) * 100 / ($(m[1]) * m[3]));
+  if ((m = txt.match(/(\$[\d,]+) at (\d+)% a year earned (\$[\d,]+)\. ?t = \? years$/))) return key($(m[3]) * 100 / ($(m[1]) * m[2]));
+  if ((m = txt.match(/saves (\$[\d,]+) at (\d+)% a year\. ?([\d,]+) × (\d+)% = \$\?$/))) { if ($(m[1]) !== $(m[3]) || m[2] !== m[4]) fail(it, 'sum'); return key($(m[1]) * m[2] / 100); }
+  if ((m = txt.match(/^(\$[\d,]+) for 1 year\.$/)) || (m = txt.match(/Moshe has (\$[\d,]+) in the bank for 1 year\./))) { const r = +say.match(/(\d+)% a year/)[1]; return one(it, it.opts.map(o => $(o) === $(m[1]) * r / 100), 'one year'); }
+  if ((m = txt.match(/^(\d+)% of (\d+) = \?$/))) return key(m[1] * m[2] / 100);
+  if ((m = txt.match(/^\$(\d+) → \$(\d+): \?% up$/))) return key((m[2] - m[1]) * 100 / m[1]);
+  if ((m = txt.match(/^r = (\d+)\. A = \?π$/))) return key(m[1] * m[1]);
+  if ((m = txt.match(/1 cm stands for (\d+) m\. ?(\d+) cm = \? m$/))) return key(m[1] * m[2]);
+  if (/Solve\. What is x/.test(say)) { const e = txt.replace(/−/g, '-'); let sol = null; for (let x = -50; x <= 50; x++) { const [l, r] = e.split('=').map(q => Function('x', 'return ' + q.replace(/(\d)x/g, '$1*x'))(x)); if (l === r) sol = x; } return key(sol); }
   /* ---- table9: the two-way table's cells ---- */
   const TW = show.match(/<table data-table="tw"[\s\S]*?<\/table>/);
   if (TW) { const C = {}; for (const q of TW[0].matchAll(/<td [^>]*data-c="(\w+)">([\s\S]*?)<\/td>/g)) C[q[1]] = /\?/.test(q[2]) ? '?' : q[2] === '' ? null : +q[2];
