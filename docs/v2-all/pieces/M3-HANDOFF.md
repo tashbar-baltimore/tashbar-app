@@ -47,3 +47,8 @@ Older history: `builders-yard-HANDOFF.md` (2G), `J2-HANDOFF.md` (pv levels), car
 - Checks: game-mistakes yard clean; taps Q2, C1, V3, M5, N1, G1 ok; play Q2, V3, M5, N1, G1 ok at 390.
 - Review 2 saved: docs/v2-gallery/reviews/yard-m3-all-2.json.
 - Next: merge v2-all, read docs/v2-all/UPGRADE-PROMPT-2026-12-20.md and follow its order (games first).
+
+## Step: upgrade prompt 2026-12-20 (games first, F1)
+- Merged v2-all; read UPGRADE-PROMPT-2026-12-20.md, TEACH-PRACTICE-DEEPEN.md, GREAT-GAMES ingredient 11.
+- Same miss twice on one level in a run: the level's teaching card opens ("Let us learn it again." + its steps and example) before he goes on. Checked on Q5 at 390, no errors. The send-back to the lesson itself is the shared F4 (open), not built here.
+- Next: a fresh reviewer scores Yard on ingredient 11 and the lesson-to-level pairs (F2); fix each under 4.

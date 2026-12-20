@@ -573,7 +573,9 @@ function miss(it, el) {
     w.innerHTML = '<div class="yd-whyrow"><div class="yd-whytext"><div class="yd-whypic">' + H.why(it, a) + '</div><h3>' + esc(said) + esc(H.missSay(it, a)) + '</h3></div></div>' + go('Got it', 'gotit');
     S.speak(said + H.missSay(it, a));
   }
-  const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; afterMiss = null; next(); };
+  /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20): the same mistake twice in a run sends him back to the teaching. Until the shared send-back to the lesson lands (F4), the level's own teaching card opens before he goes on */
+  R.mk = R.mk || {}; const twice = (R.mk[it.lv] = (R.mk[it.lv] || 0) + 1) === 2;
+  const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; if (twice) { afterMiss = () => { afterMiss = null; next(); }; return howTo(it, true); } afterMiss = null; next(); };
   $('#gotit').onclick = on; afterMiss = on;   /* How to do it over a miss must still move him on (MISTAKES 20) */
   save();
 }
@@ -588,10 +590,10 @@ function boardMiss(it, a) { const pn = $('#panel'), d = it.d, bad = id => { cons
     inp.rows.r.forEach((r, k) => r.forEach((v, i) => { if (String(v) !== (want[k][i] || '0')) bad('nr-' + k + '-' + i); })); }
   if (inp.g1) pn.querySelectorAll('.yd-gn').forEach(b => { if (+b.dataset.v === inp.g1.pick) b.classList.add('yd-cbad'); else if (String(b.dataset.v) === String(a)) b.classList.add('yd-gok'); });
   return true; }
-function howTo(it) {
+function howTo(it, again) {
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
-  w.classList.remove('yd-short'); w.innerHTML = '<h3>How to do it</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="yd-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
-  S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; $('#panel').style.visibility = ''; if (afterMiss) afterMiss(); };
+  w.classList.remove('yd-short'); w.innerHTML = '<h3>' + (again ? 'Let us learn it again.' : 'How to do it') + '</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="yd-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
+  S.speak((again ? 'Let us learn it again. ' : '') + h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; $('#panel').style.visibility = ''; if (afterMiss) afterMiss(); };
 }
 function spot(i) { const d = document.createElement('div'), sp = W.screenOf(Math.max(0, i)) || { x: innerWidth / 2, y: innerHeight / 2 }; d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
 
