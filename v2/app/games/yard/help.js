@@ -142,7 +142,7 @@
       for (var k = 0; k < md.length; k++) { var t = md[k] * mb + c; steps.push(md[k] + N + '×' + N + mb + (c ? N + '+' + N + c : '') + N + '=' + N + t); if (fc < 0 && t >= 10 && k < md.length - 1) fc = k; c = Math.floor(t / 10); }
       var wc = wrongCol(it, a); k = wc >= 0 ? Math.min(wc, md.length - 1) : Math.max(0, fc);
       return PLC[k] + ': ' + steps[k] + '. ' + fmt(a) + '.'; }
-    if (lv === 'Q9' || lv === 'N1') { var o1 = Number(d[1]) % 10, t1 = d[1] - o1; return '×' + N + o1 + ': ' + fmt(d[0] * o1) + '. ×' + N + t1 + ': ' + fmt(d[0] * t1) + '. Add: ' + fmt(a) + '.'; }   /* the two rows with what was multiplied (YARD-CS7 note) */
+    if (lv === 'Q9' || lv === 'N1') { var o1 = Number(d[1]) % 10, t1 = d[1] - o1; return 'Row 1: ' + fmt(d[0] * o1) + '. Row 2: ' + fmt(d[0] * t1) + '. Add: ' + fmt(a) + '.'; }   /* the board's own words (fresh review: '× 1: 3,608' was hard to read) */   /* the two rows with what was multiplied (YARD-CS7 note) */
     if (lv === 'Q6') { var k6 = d[0], x6 = d[1], y6 = d[2], z6 = d[3];
       return k6 === 0 ? E(x6, '×', y6, x6 * y6) + ', then +' + N + z6 + N + '=' + N + a + '.' : k6 === 1 ? E(x6, '×', y6, x6 * y6) + ', then −' + N + z6 + N + '=' + N + a + '.'
         : k6 === 2 ? E(x6, '+', y6, x6 + y6) + ', then ÷' + N + z6 + N + '=' + N + a + '.' : E(y6, '×', z6, y6 * z6) + '. ' + E(x6, '−', y6 * z6, a) + '.'; }

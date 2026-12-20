@@ -72,3 +72,4 @@ Next (from the review's list, in order):
 - Next: item 2 of the list (add4 trades, est2, pv5c, conv6), then 3, then a fresh re-review.
 - DONE: g0 count opens K1 then K2 (to 20). D3 (add4): only 3-digit + 3-digit that need a trade (146 orders). M3 (pv5c): 32 line-ups (12 + 20 made the same way). game-mistakes clean, taps M3, D3 ok.
 - STILL OPEN (labelled, not done): est2 "is the answer about right?" order kind (R3); conv6 line plot of eighths (no level); pv1 "what a digit is worth" Level 1 level (opens A4, A2 for now); pv5c compare orders for 5-6 digit numbers; one-line misses on N1 and V5; grow K1-K5, G1, Z1 banks.
+- DONE: one line on a board miss (the line for his first wrong row; else the last line). N1/Q9 miss line in the board's words: 'Row 1: 3,608. Row 2: 108,240. Add: 111,848.'

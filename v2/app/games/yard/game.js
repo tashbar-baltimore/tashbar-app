@@ -564,7 +564,8 @@ function miss(it, el) {
       if (mine >= 0 && mine < 10000 && want < 10000 && mine === Math.floor(mine) && want === Math.floor(want)) { W.setLoad(0, mine, null, undefined, want); W.shot('miss'); W.relabel(0, fmt(it.sent), 'wrong'); }   /* his load, extras tumble off, ghosts where pieces are missing */
       else W.relabel(0, fmt(it.sent), 'wrong'); } }   /* too big for blocks: his number stays crossed out on the wagon's sign; the right one is on the card */
   if (op === 'stretch') { const g = dig(d[0]), mine = String(it.sent || '').split(' + ').map(Number); W.markPlace(0, [0, 1, 2].filter(p => g[p] * [100, 10, 1][p] && mine.indexOf(g[p] * [100, 10, 1][p]) < 0)); W.rock(0); loadLine = H.missSay(it, a); }
-  const board = boardMiss(it, a); if (board && !loadLine) loadLine = H.missSay(it, a);   /* M3 review 2: a board level keeps its board on screen, his wrong digits lit; the card is one short line */
+  const board = boardMiss(it, a); if (board && !loadLine) loadLine = H.missSay(it, a);
+  if (board && loadLine.indexOf('\n') >= 0) { const ls = loadLine.split('\n'), row = inp.rows ? [0, 1, 2].find(k => document.querySelector('[id^="nr-' + k + '-"].yd-cbad')) : undefined; loadLine = ls[row != null ? row : ls.length - 1]; }   /* one line: the board shows the rest (fresh review c) */   /* M3 review 2: a board level keeps its board on screen, his wrong digits lit; the card is one short line */
   const h = H.howTo(it), w = $('#why'); w.hidden = false; if (!board) $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : (op === 'stretch' || op === 'div') && it.sent ? 'You wrote ' + it.sent + '. ' : op === 'big' && it.sent ? 'You wrote ' + fmt(it.sent) + '. ' : '';
   loadLine = loadLine && commas(loadLine);
