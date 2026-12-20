@@ -162,6 +162,9 @@ function pickRun(lv, race) {
   const L = B.level(lv), lad = ladder().map(l => l.id), ord = B.order || B.levels.map(l => l.id), at = ord.indexOf(lv), before = (at > 0 ? ord.slice(0, at) : []).map(id => B.level(id)), prev = before.filter(l => passed(l.id)).slice(-6).concat(before.filter(l => !passed(l.id)).slice(-3)).filter((l, k, a) => a.indexOf(l) === k), nRev = prev.length ? REVIEW : 0;
   /* earlier skills come back mixed in (TEACH, PRACTICE, DEEPEN), only from EARLIER lessons in lesson order (B.order): the last six he passed and the last three before this one, even if he came straight from a lesson and never played them; never a later lesson or grade */
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
+  { /* a climb inside the level (fresh review 3, ingredient 11 e): smaller numbers first, bigger ones at the end, shuffled within groups of four so it never feels the same */
+    const size = x => { const it = B.item(x.lv, x.i); return Math.max.apply(null, (it.d || []).map(v => Math.abs(Number(v)) || 0)); };
+    q.sort((x, y) => size(x) - size(y)); for (let g = 0; g < q.length; g += 4) { const part = shuffle(q.slice(g, g + 4)); q.splice(g, part.length, ...part); } }
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(3 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
   return q.slice(0, RUN);

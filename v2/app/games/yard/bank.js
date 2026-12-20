@@ -77,7 +77,7 @@ var GC_GAMES = {};
     { id: 'C2', ch: 'c1', op: 'order', skill: CMP, name: 'Line up four loads', items: orderItems },
     { id: 'J1', ch: 'c1', op: 'jump', skill: JMP, name: '1 or 10 more or less', items: function () { var o = []; NUMS.forEach(function (n) { var t = dig(n)[1]; if (t !== 9) o.push([n, 10]); if (t !== 0) o.push([n, -10]); if (n % 9 === 0 && n % 10 !== 9) o.push([n, 1]); if (n % 9 === 4 && n % 10 !== 0) o.push([n, -1]); }); return uniq(o); } },
     { id: 'J2', ch: 'c1', op: 'jump', skill: JMP, name: '100 more, 100 less', items: function () { var o = []; NUMS.forEach(function (n) { if (n <= 899) o.push([n, 100]); if (n >= 200) o.push([n, -100]); }); return o; } },
-    { id: 'J3', ch: 'c1', op: 'jump', skill: JMP, name: 'More or less across a 9 or a 0', items: function () { var o = []; NUMS.forEach(function (n) { var d = dig(n); if (d[1] === 9 && d[0] <= 8) o.push([n, 10]); if (d[1] === 0 && d[0] >= 2) o.push([n, -10]); if (d[2] === 9 && d[1] !== 9) o.push([n, 1]); if (d[2] === 0 && d[1] !== 0) o.push([n, -1]); }); return o; } },   /* also 179 + 1 = 180, 180 - 1 = 179: the lesson's own crossing by 1 */
+    { id: 'J3', ch: 'c1', op: 'jump', skill: JMP, name: '10 more, 10 less: 395 + 10', items: function () { var o = []; NUMS.forEach(function (n) { var d = dig(n); if (d[1] === 9 && d[0] <= 8) o.push([n, 10]); if (d[1] === 0 && d[0] >= 2) o.push([n, -10]); if (d[2] === 9 && d[1] !== 9) o.push([n, 1]); if (d[2] === 0 && d[1] !== 0) o.push([n, -1]); }); return o; } },   /* also 179 + 1 = 180, 180 - 1 = 179: the lesson's own crossing by 1 */
     { id: 'J4', ch: 'c1', op: 'hop', skill: JMP, name: 'How much more or less was it?', items: hopItems }
   ];
   var OP = {}; L.forEach(function (x) { OP[x.id] = x.op; });
@@ -135,7 +135,7 @@ var GC_GAMES = {};
     { id: 'A1', ch: 'c0', op: 'jump', as: 'J1', skill: NUM, name: 'Count On: one more, ten more', items: function () {   /* 1 more up to 120; 10 more on whole tens and on numbers to 100 */
       var o = []; range(1, 119).forEach(function (n) { o.push([n, 1]); }); range(1, 10).forEach(function (t) { o.push([t * 10, 10]); }); range(11, 89).forEach(function (n) { if (n % 10) o.push([n, 10]); }); return o; } },
     { id: 'A2', ch: 'c0', op: 'build', as: 'B1', skill: PV, name: 'Tens and Ones: build the number', items: function () { var o = []; range(10, 99).forEach(function (n) { o.push([n]); if (n % 3 === 0) o.push([n, 1]); }); return o; } },
-    { id: 'A3', ch: 'c0', op: 'place', as: 'B2', skill: PV, name: 'Tens and Ones: load the words', items: function () { var o = []; range(1, 9).forEach(function (t) { range(0, 9).forEach(function (u) { o.push([0, t, u, 1]); }); }); return o; } },
+    { id: 'A3', ch: 'c0', op: 'place', as: 'B2', skill: PV, name: 'Tens and ones: build it from the words', items: function () { var o = []; range(1, 9).forEach(function (t) { range(0, 9).forEach(function (u) { o.push([0, t, u, 1]); }); }); return o; } },
     { id: 'A4', ch: 'c0', op: 'stretch', as: 'E1', skill: PV, name: 'Tens plus ones', items: function () { return range(11, 99).filter(function (n) { return n % 10; }).map(function (n) { return [n]; }); } },
     { id: 'A5', ch: 'c0', op: 'join', as: 'E3', skill: ADD, name: 'Add Tens and Ones', items: function () { var o = []; range(1, 9).forEach(function (t) { range(1, 9).forEach(function (u) { o.push([0, t, u]); }); }); return o; } },
     { id: 'A6', ch: 'c0', op: 'jump', as: 'J1', skill: ADD, name: 'Add On: 34 + 20, 34 + 5', items: function () {   /* a 2-digit load and whole tens or a few ones, no trade, sum below 100 (her Lesson 8) */
@@ -308,7 +308,7 @@ var GC_GAMES = {};
     { id: 'D7', ch: 'c0', op: 'sum', skill: A3N, name: 'Add three numbers to 20: find a ten', items: function () {
       var o = []; range(1, 9).forEach(function (u) { range(1, 9).forEach(function (z) { var x = u, y = 10 - u; if ((x + z) % 10 === 0 || (y + z) % 10 === 0 || x + y + z > 20) return;
         var k = (u + z) % 3; o.push(k === 0 ? [x, z, y] : k === 1 ? [z, x, y] : [x, y, z]); }); }); return o; } },
-    { id: 'W3', ch: 'c0', op: 'sum', skill: WP1, name: 'Story orders to 20: add or take away?', items: function () {
+    { id: 'W3', ch: 'c0', op: 'sum', skill: WP1, name: 'Stories to 20: add or take away?', items: function () {
       var o = [], n = 0; range(4, 18).forEach(function (a) { range(2, 9).forEach(function (b) { var k = n % 4; n++;
         if (k && b >= a) return; if (!k && a + b > 20) return; o.push([k, a, b, n % 6, n % 5]); }); }); return o; } },
     { id: 'D6', ch: 'c1', op: 'sum', skill: A3N, name: 'Add three numbers: find a ten', items: function () {
@@ -316,10 +316,10 @@ var GC_GAMES = {};
         var x = tx * 10 + u, y = ty * 10 + (10 - u); if (z % 10 === 0 || (x + z) % 10 === 0 || (y + z) % 10 === 0 || x + y + z > 99) return;
         var k = (u + tx + ty + z) % 3; o.push(k === 0 ? [x, z, y] : k === 1 ? [z, x, y] : [x, y, z]); }); }); }); });   /* the ten pair is not always side by side */
       return o; } },
-    { id: 'W1', ch: 'c1', op: 'sum', skill: WP1, name: 'Story orders: add or take away?', items: function () {
+    { id: 'W1', ch: 'c1', op: 'sum', skill: WP1, name: 'Stories: add or take away?', items: function () {
       var o = [], n = 0; range(21, 68, 2).forEach(function (a) { range(11, 39, 3).forEach(function (b) { var k = n % 4; n++;
         if (k && b >= a - 9) return; if (!k && a + b > 99) return; o.push([k, a, b, n % 6, n % 5]); }); }); return o; } },
-    { id: 'W2', ch: 'c1', op: 'sum', skill: WP2, name: 'Story orders to 1,000', items: function () {
+    { id: 'W2', ch: 'c1', op: 'sum', skill: WP2, name: 'Stories to 1,000', items: function () {
       var o = [], n = 0; range(128, 899, 37).forEach(function (a) { range(105, 799, 43).forEach(function (b) { var k = n % 4; n++;
         if (a % 10 === 0 || b % 10 === 0) return; if (k ? a - b < 100 : a + b > 999) return; o.push([k, a, b, n % 6, n % 5]); }); }); return o; } }
   ];
@@ -354,7 +354,7 @@ var GC_GAMES = {};
       range(2104, 9876, 197).forEach(function (a) { range(120, a - 100, 211).forEach(function (b) { var t = trades(a, b); if (t >= 1 && t <= 2) o.push([a, -b]); }); }); return o; } },
     { id: 'Q5', ch: 'c2', op: 'sum', skill: MUL, name: 'Multiply by one digit: 124 × 3', items: function () {
       var o = []; range(12, 99, 3).concat(range(103, 499, 17)).forEach(function (a) { if (!(a % 10)) return; range(2, 9).forEach(function (b) { if (mcarry(a, b) >= 1 && !(a === 26 && b === 3)) o.push([a, b]); }); }); return o; } },
-    { id: 'Q6', ch: 'c2', op: 'sum', skill: TWO, name: 'Two-step story orders', items: function () {
+    { id: 'Q6', ch: 'c2', op: 'sum', skill: TWO, name: 'Two-step stories', items: function () {
       var o = [], n = 0;
       range(3, 6).forEach(function (x) { range(4, 9).forEach(function (y) { range(2, 9, 3).forEach(function (z) { n++; o.push([0, x, y, z, n % 6, n % 5]); n++; if (x * y - z >= 5) o.push([1, x, y, z + 1, n % 6, n % 5]); }); }); });
       range(3, 5).forEach(function (k) { range(4, 9).forEach(function (q) { range(2, 6, 2).forEach(function (b) { n++; o.push([2, k * q - b, b, k, n % 6, n % 5]); }); }); });
@@ -580,7 +580,7 @@ var GC_GAMES = {};
   var L = [
     { id: 'U1', ch: 'c2', op: 'sum', skill: VO, name: 'Cubes that fill a crate', items: function () {
       var o = []; [[4, 3, 2], [5, 2, 3], [6, 4, 2], [3, 3, 3], [8, 5, 4], [7, 3, 5], [10, 6, 3], [9, 4, 2], [6, 5, 5], [4, 4, 6]].forEach(function (b) { o.push([0, b[0], b[1], b[2]]); o.push([1, b[0], b[1], b[2]]); o.push([2, b[0], b[1], b[2]]); }); return o; } },
-    { id: 'U2', ch: 'c2', op: 'sum', skill: CG, name: 'A rule makes the points', items: function () {
+    { id: 'U2', ch: 'c2', op: 'sum', skill: CG, name: 'Use the rule. Find the points.', items: function () {
       var o = []; [2, 3, 4, 5, 6].forEach(function (k) { [5, 6, 7, 8, 10].forEach(function (x) { o.push([0, k, x]); o.push([1, k, x]); if (x > k) o.push([2, k, x + 4]); }); }); return o; } },
     { id: 'U3', ch: 'c2', op: 'sum', skill: CV, name: 'Change the units', items: function () {
       var o = []; [0, 1, 2, 3, 4, 5, 6].forEach(function (u) { [2, 3, 4, 5, 7, 9].forEach(function (n) { o.push([0, u, n]); o.push([1, u, n]); }); }); return o; } },
