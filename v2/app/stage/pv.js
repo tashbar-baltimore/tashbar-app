@@ -494,6 +494,9 @@
         STAGE.wrong(el); PV.fb('no', (res ? '<b>' + res + '</b><br>' : '') + why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
     };
     var body = '';
+    /* A LESSON'S OWN ACT (M1 2026-12-20): it.draw(sc, head, finish, quiet) draws its own act (on the scene's #pvspots when there is
+       one) and calls finish(ok, ans, el, why); it.auto(wrong) lets the test robot play it with real taps (it.drawn: 1). */
+    if (typeof it.draw === 'function') { it.draw(sc, head, finish, quiet); return; }
     if (it.kind === 'scene') {   /* he taps the place in the scene (SCENE MODE above); without a scene panel the picture comes into the task */
       var spotH = function () { return it.spots.map(function (p, i) { return '<button class="pv-spot' + (p.src ? ' pic' : '') + '" data-sp="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%;width:' + (p.w || 12) + '%;' + (p.h ? 'height:' + p.h + '%;' : '') + '" aria-label="' + (p.label || ('place ' + (i + 1))) + '">' + (p.src ? '<img src="' + p.src + '" alt="">' : '') + (p.label && !p.src ? '<b>' + p.label + '</b>' : '') + '</button>'; }).join(''); };
       PV.show(sc, head + STAGE.say(it.say));
