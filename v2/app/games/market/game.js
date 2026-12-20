@@ -54,16 +54,16 @@
     put: ['Find the apple.', 'Above is up. Below is down.', 'Beside is next to it, on the same shelf.', 'Between has an apple on each side.'],
     units: ['Start at the start of the ribbon.', 'Lay the cubes end to end. No gaps.', 'Stop at the end of the ribbon.'],
     sides: ['Tap your finger on each side, and count.', 'Corners: count where two sides meet.', 'Turning a shape does not change it.'],
-    sname: ['Count the sides.', '3 is a triangle. 4 the same is a square.', '4 with 2 long and 2 short is a rectangle.', '5 is a pentagon. 6 is a hexagon.'],
+    sname: ['Count the sides.', '3 sides: a triangle. 4 sides, all the same: a square.', '4 sides, 2 long and 2 short: a rectangle.', '5 sides: a pentagon. 6 sides: a hexagon.'],
     smake: ['Each corner you add makes one more side.', '3 is a triangle. 4 is a square or a quadrilateral.', '5 is a pentagon. 6 is a hexagon.'],
     graph: ['Count the pictures in each column.', 'Most is the tallest. Fewest is the shortest.', 'How many more: take away the smaller from the bigger.'],
-    diff: ['Count the cubes under red.', 'Count the cubes under blue.', 'Take away: red minus blue.'],
+    diff: ['Count the cubes under red.', 'Count the cubes under blue.', 'Red is 9. Blue is 4. Take 4 away from 9.'],
     tset5: ['The long hand shows the minutes. Count by 5s from 12: 5, 10, 15 ...', 'The short hand shows the hour it has passed.', 'Tap Long hand or Short hand, then tap a number.'],
     tread5: ['Count by 5s to the long hand: 5, 10, 15 ...', 'The short hand shows the hour it has just passed.'],
     change: ['Start at the price.', 'Add coins and count up to 100¢.', 'The coins you added are his change.'],
     rread: ['Find where the ribbon starts.', 'Find where it ends.', 'Count the jumps between the marks.'],
     rcut: ['Start at 0.', 'Count the jumps to the number.', 'Tap that mark to cut.'],
-    rdiff: ['Read red. Read blue.', 'Take away: red minus blue.'],
+    rdiff: ['Read red. Read blue.', 'Red is 9. Blue is 4. Take 4 away from 9.'],
     bar: ['Go to the top of the bar.', 'Look across to the numbers.', 'How many more: take away the smaller from the bigger.'],
     barset: ['Find the number up the side.', 'Tap the square across from it.'],
     qpay: ['Start with the quarters: 25, 50, 75.', 'Then dimes: 10 more each.', 'Then nickels and pennies.', 'Stop when you reach the price.'],
@@ -277,7 +277,7 @@
       '<button class="mk-pick mk-word" data-v="same">The same</button></div>';
     if (e.kind === 'jugfill') return '<div class="mk-urn"><div class="mk-jugs" id="poured"></div><b class="mk-urnlabel">The urn: ' + e.cups + ' cups. Each ' + (e.w === 'pint' ? 'bottle is 1 pint.' : 'pitcher is 1 quart.') + '</b></div>' +
       '<div class="mk-hands"><button class="mk-hand" id="jless" aria-label="Take one out">−</button><span class="mk-cn" id="jn"></span><button class="mk-hand mk-add" id="jmore">+ ' + (e.w === 'pint' ? 'bottle' : 'pitcher') + '</button></div><button class="mk-gold" id="jok">Done</button>';
-    if (e.kind === 'heavy') return '<div class="mk-picks mk-jm">' + e.items.map(function (x, i) { return '<button class="mk-pick" data-v="' + i + '"><img class="mk-heavy" src="/pics/' + x.pic + '.webp" alt=""><b>' + esc(x.w) + '</b></button>'; }).join('') + '</div>';
+    if (e.kind === 'heavy') return '<div class="mk-picks mk-jm">' + e.items.map(function (x, i) { return '<button class="mk-pick" data-v="' + i + '"><img class="mk-heavy" src="' + x.pic + '" alt=""><b>' + esc(x.w) + '</b></button>'; }).join('') + '</div>';
     if (e.kind === 'bar' || e.kind === 'barset') return bars(e) + (e.kind === 'bar' ? pickRow(e.opts, '') : '');
     return '';
   }
@@ -416,8 +416,8 @@
     if (e.kind === 'tread') { var t = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (t) t.classList.add('mk-glow'); line = 'The long hand tells the minutes. Where is it?'; }
     if (e.kind === 'pay') { line = e.change ? 'You gave ' + v.have + '¢. Count up from ' + e.price + '¢ to 100¢.' : 'You paid ' + v.have + '¢. The price is ' + e.n + '¢.'; }
     if (e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { var rp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (rp) rp.classList.add('mk-glow');
-      line = e.kind === 'rread' ? (e.s ? 'It starts at ' + e.s + ', not 0. Count the jumps.' : 'Read the mark at the end.') : e.kind === 'rdiff' ? 'Red is ' + e.a + '. Blue is ' + e.b + '. Take ' + e.b + ' away from ' + e.a + '.' : e.q === 'more' ? 'Find the gap, not the top.' : 'Look across from the top of the bar.'; }
-    if (e.kind === 'rcut') { var rt = document.querySelector('.mk-tk[data-v="' + v.right + '"]'); if (rt) rt.classList.add('mk-glow'); line = 'Start at 0 and count the spaces.'; }
+      line = e.kind === 'rread' ? (e.s ? 'It starts at ' + e.s + ', not 0. Count the jumps.' : 'Read the mark at the end.') : e.kind === 'rdiff' ? 'Red is ' + e.a + '. Blue is ' + e.b + '. Take ' + e.b + ' away from ' + e.a + '.' : e.q === 'more' ? 'Count from the top of the short one to the top of the tall one.' : 'Look across from the top of the bar.'; }
+    if (e.kind === 'rcut') { var rt = document.querySelector('.mk-tk[data-v="' + v.right + '"]'); if (rt) rt.classList.add('mk-glow'); line = 'Start at 0 and count the jumps.'; }
     if (e.kind === 'jug') line = '1 ' + e.from + ' is ' + (B.JV[e.from] / B.JV[e.to]) + ' ' + B.JS[e.to] + '. Add ' + (B.JV[e.from] / B.JV[e.to]) + ' for each ' + e.from + '.';
     if (e.kind === 'jugfill') { line = v.have < e.n ? 'Not full yet. Count the cups.' : 'Too much: the urn spills over!'; var pp = $('#poured'); if (pp) pp.classList.add('mk-glow'); }
     if (e.kind === 'jugmore' || e.kind === 'heavy') { var jp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (jp) jp.classList.add('mk-glow'); line = e.kind === 'jugmore' ? 'Count each one in cups. Then look which has more.' : (e.h ? 'Heavy things are weighed in pounds or kilograms.' : 'Light things are weighed in ounces or grams.'); }
@@ -429,7 +429,7 @@
     if (e.kind === 'units') { line = v.have < e.n ? 'Not to the end yet.' : 'Past the end of the ribbon.'; var c = $('#cubes'); if (c) c.classList.add('mk-glow'); }
     if (e.kind === 'sides') { var sg = document.querySelector('.mk-sign[data-v="' + v.right + '"]'); if (sg) sg.classList.add('mk-glow'); line = 'Count the ' + e.what + 's of each sign.'; }
     if (e.kind === 'graph' && e.q === 'set') { var gc = document.querySelector('.mk-gcell[data-v="' + v.right + '"]'); if (gc) gc.classList.add('mk-glow'); line = 'Count the pictures from the bottom: 1, 2, 3 ...'; }
-    else if (e.kind === 'sname' || e.kind === 'graph') { var gp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (gp) gp.classList.add('mk-glow'); line = e.kind === 'sname' ? 'Count the sides.' : e.q === 'more' ? 'Find the gap, not the top.' : 'Count the pictures again.'; }
+    else if (e.kind === 'sname' || e.kind === 'graph') { var gp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (gp) gp.classList.add('mk-glow'); line = e.kind === 'sname' ? 'Count the sides.' : e.q === 'more' ? 'Count from the top of the short one to the top of the tall one.' : 'Count the pictures again.'; }
     if (e.kind === 'diff') { var dp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (dp) dp.classList.add('mk-glow'); line = 'Take the short one away from the long one.'; }
     if (usesPad(e)) { var pv = $('#pv'); if (pv) { pv.textContent = String(v.right) + (pv.dataset.u || ''); pv.classList.add('mk-glow'); } }
     if (e.kind === 'smake') line = 'Count the corners: a ' + e.name + ' has ' + e.n + '.';

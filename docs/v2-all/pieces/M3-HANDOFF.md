@@ -67,3 +67,11 @@ Next (from the review's list, in order):
 3. Grow the small banks (K1-K5, M3, G1, Z1); one line on every miss (N1, V5 give 2-3).
 4. Plain words: "Which place decides?" → "Which place shows it?"... see the review's words list (7 lines).
 5. Then a fresh re-review of ingredient 11 and the 10 GREAT-GAMES points.
+- DONE: plain words (place question "Which place shows it is bigger?", A4 "Write 38 as tens plus ones.", "Put it together", C1/C2 names, Q4 "Trade 10 ones for 1 ten." / "Break 1 ten into 10 ones.", story step 1). X2 "the sum of / the product of" stay: that level teaches those words.
+- DONE: K6 "Put together" (to 10, then 10 and some more) and K7 "Take away" (within 10), before the mixed K4; half.js join→K6, take→K7. 71 levels; tests updated; taps K6, K7, K4 and play K6, K7 at 390 ok.
+- Next: item 2 of the list (add4 trades, est2, pv5c, conv6), then 3, then a fresh re-review.
+- DONE: g0 count opens K1 then K2 (to 20). D3 (add4): only 3-digit + 3-digit that need a trade (146 orders). M3 (pv5c): 32 line-ups (12 + 20 made the same way). game-mistakes clean, taps M3, D3 ok.
+- STILL OPEN (labelled, not done): est2 "is the answer about right?" order kind (R3); conv6 line plot of eighths (no level); pv1 "what a digit is worth" Level 1 level (opens A4, A2 for now); pv5c compare orders for 5-6 digit numbers; one-line misses on N1 and V5; grow K1-K5, G1, Z1 banks.
+- DONE: one line on a board miss (the line for his first wrong row; else the last line). N1/Q9 miss line in the board's words: 'Row 1: 3,608. Row 2: 108,240. Add: 111,848.'
+- DONE: R4 'Is it about right?' (est2, half.js lv 'R3,R4'): Dov gives an answer; he builds his own estimate, then taps Close or Far off. Half of Dov's answers are right (within one ten/hundred), half 3-4 tens/hundreds away, so the estimate decides. A wrong call: 'Dov says 143. Your estimate is 110. 143 is far off, so he is wrong.' 72 levels; taps R4, R3 ok; looked at 1366 and 390.
+- DONE: bigger banks: K1, K2 20 each (shown, then spoken only), Z1 52, G1 40. K3 (9) and K5 (9) are every fact there is.

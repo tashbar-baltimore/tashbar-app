@@ -171,9 +171,14 @@ var GC_GAMES = {};
   function range(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
   var CNT = 'MATH.NUM.L01.02', TEEN = 'MATH.NUM.L01.03', TEN = 'MATH.OPS.L01.04', JT = 'MATH.OPS.L01.02', TENS = 'MATH.NUM.L01.05';
   var C00 = [
-    { id: 'K1', ch: 'c00', op: 'build', as: 'B1', skill: CNT, name: 'Count the blocks: 1 to 10', items: function () { return range(1, 10).map(function (n) { return [n]; }); } },
-    { id: 'K2', ch: 'c00', op: 'build', as: 'B1', skill: TEEN, name: 'Ten and some more: 11 to 20', items: function () { return range(11, 20).map(function (n) { return [n]; }); } },
+    { id: 'K1', ch: 'c00', op: 'build', as: 'B1', skill: CNT, name: 'Count the blocks: 1 to 10', items: function () { return range(1, 10).map(function (n) { return [n]; }).concat(range(1, 10).map(function (n) { return [n, 1]; })); } },   /* shown, then spoken only (Listen!), so a run is 20 different orders */
+    { id: 'K2', ch: 'c00', op: 'build', as: 'B1', skill: TEEN, name: 'Ten and some more: 11 to 20', items: function () { return range(11, 20).map(function (n) { return [n]; }).concat(range(11, 20).map(function (n) { return [n, 1]; })); } },
     { id: 'K3', ch: 'c00', op: 'hop', as: 'K3', skill: TEN, name: 'Make a beam: what makes 10?', items: function () { return range(1, 9).map(function (k) { return [k, 10]; }); } },
+    /* TEACH, PRACTICE, DEEPEN (fresh review F2): the put-together lesson (g0 join) and the take-away lesson (g0 take) each get their own level; K4 mixes both after them */
+    { id: 'K6', ch: 'c00', op: 'jump', as: 'J1', skill: JT, name: 'Put together', items: function () {   /* within 10, then 10 and some more (the lesson counts on past 10) */
+      var o = []; range(1, 9).forEach(function (a) { range(1, 10 - a).forEach(function (b) { o.push([a, b]); }); }); range(1, 9).forEach(function (b) { o.push([10, b]); }); return o; } },
+    { id: 'K7', ch: 'c00', op: 'jump', as: 'J1', skill: JT, name: 'Take away', items: function () {   /* within 10: how many are left */
+      var o = []; range(2, 10).forEach(function (a) { range(1, a - 1).forEach(function (b) { o.push([a, -b]); }); }); return o; } },
     { id: 'K4', ch: 'c00', op: 'jump', as: 'J1', skill: JT, name: 'Put together, take away', items: function () {   /* within 10: a + b, and a - b (1.0 writes a take-away jump as a minus number) */
       var o = []; range(1, 9).forEach(function (a) { range(1, 10 - a).forEach(function (b) { o.push([a, b]); }); range(1, a).forEach(function (b) { if (b < a) o.push([a, -b]); }); }); return o; } },
     { id: 'K5', ch: 'c00', op: 'jump', as: 'J1', skill: TENS, name: 'Count by tens', items: function () { return range(1, 9).map(function (t) { return [t * 10, 10]; }); } }
@@ -199,7 +204,7 @@ var GC_GAMES = {};
     { id: 'D2', ch: 'c1', op: 'jump', as: 'J1', skill: S100, name: 'Subtract within 100: 52 − 27', items: function () {   /* most break a beam into ten blocks */
       var o = []; range(21, 100).forEach(function (a) { range(11, a - 1).forEach(function (b) { if (b % 10 && (a * 5 + b * 3) % 13 === 0 && (a % 10 < b % 10 || (a + b) % 6 === 0)) o.push([a, -b]);   /* YARD-3A: 131 of 156 break a beam */ }); }); return o; } },
     { id: 'D3', ch: 'c1', op: 'jump', as: 'J1', skill: A1K, name: 'Add within 1,000: 456 + 278', items: function () {
-      var o = []; range(101, 899, 37).forEach(function (a) { range(19, 899, 41).forEach(function (b) { if (a + b <= 999) o.push([a, b]); }); }); o.push([456, 278], [199, 1], [390, 210]); return o; } },
+      var o = []; range(101, 899, 37).forEach(function (a) { range(101, 899, 41).forEach(function (b) { if (a + b <= 999 && (a % 10 + b % 10 >= 10 || a % 100 + b % 100 >= 100)) o.push([a, b]); }); }); o.push([456, 278], [199, 101], [390, 210]); return o; } },   /* fresh review F2 (add4): 3-digit + 3-digit, every one needs a trade */
     { id: 'D4', ch: 'c1', op: 'jump', as: 'J1', skill: S1K, name: 'Subtract within 1,000: 403 − 157', items: function () {   /* across zeros: a slab breaks into beams, a beam into blocks */
       var o = []; range(200, 1000, 37).forEach(function (a) { range(19, a - 1, 43).forEach(function (b) { o.push([a, -b]); }); }); o.push([403, -157], [300, -1], [500, -123]); return o; } }
   ];
@@ -258,15 +263,22 @@ var GC_GAMES = {};
         if ((a + b) % 2) { if (rd(a, 10) + rd(b, 10) <= 900) o.push([a, b, 10]); } else if (a > b && rd(a, 10) - rd(b, 10) > 0) o.push([a, -b, 10]); }); });
       range(120, 680, 23).forEach(function (a) { range(110, 480, 31).forEach(function (b) { if (a % 100 === 50 || b % 100 === 50) return;
         if ((a + b) % 2) { if (rd(a, 100) + rd(b, 100) <= 900) o.push([a, b, 100]); } else if (a > b && rd(a, 100) - rd(b, 100) > 0) o.push([a, -b, 100]); }); });
-      o.push([312, 489, 100], [538, -207, 100], [48, 31, 10]); return o; } }
+      o.push([312, 489, 100], [538, -207, 100], [48, 31, 10]); return o; } },
+    /* TEACH, PRACTICE, DEEPEN (fresh review F2, est2): "is the answer about right?". Dov gives an answer; he builds his own estimate, then says if Dov's answer is close.
+       Half of Dov's answers are right (always within one ten or hundred of the estimate); half are far off (3 or 4 tens or hundreds away), so the estimate decides, never a guess */
+    { id: 'R4', ch: 'c2', op: 'est', skill: EST, name: 'Is it about right?', items: function () {
+      var o = [], k = 0; BYR.R3.items().forEach(function (d, j) { if (j % 4) return; var u = d[2], t = d[0] + d[1], far = (k % 4 === 1 ? 3 : 4) * u * (k % 3 ? 1 : -1), c = k % 2 ? t + far : t; k++;
+        if (c > 0) o.push([d[0], d[1], u, c]); }); return o; } }
   ];
+  var BYR = {}; R.forEach(function (l) { BYR[l.id] = l; });
   Array.prototype.push.apply(Y.levels, R);
   var ans = Y.answer, shw = Y.show;
   Y.answer = function (lv, d) { if (lv === 'R1' || lv === 'R2') { var v = Number(d[0]), lo = Number(d[1]), hi = Number(d[2]); return isNaN(v + lo + hi) || v < lo || v > hi ? null : String(v - lo < hi - v ? lo : hi); }
-    if (lv === 'R3') { var u = Number(d[2]), a = Number(d[0]), b = Number(d[1]); if (!(u === 10 || u === 100) || isNaN(a + b)) return null; var e = rd(a, u) + (b < 0 ? -rd(-b, u) : rd(b, u)); return e > 0 ? String(e) : null; }
+    if (lv === 'R3' || lv === 'R4') { var u = Number(d[2]), a = Number(d[0]), b = Number(d[1]); if (!(u === 10 || u === 100) || isNaN(a + b)) return null; var e = rd(a, u) + (b < 0 ? -rd(-b, u) : rd(b, u)); return e > 0 ? String(e) : null; }
     return ans(lv, d); };
   Y.show = function (lv, d) { if (lv === 'R1' || lv === 'R2') return 'Round ' + d[0] + ' to the nearest ' + (lv === 'R1' ? 'ten' : 'hundred');
-    if (lv === 'R3') return 'Estimate ' + d[0] + (d[1] < 0 ? ' − ' : ' + ') + Math.abs(d[1]); return shw(lv, d); };
+    if (lv === 'R3') return 'Estimate ' + d[0] + (d[1] < 0 ? ' − ' : ' + ') + Math.abs(d[1]);
+    if (lv === 'R4') return 'Dov got ' + d[3] + ' for ' + d[0] + (d[1] < 0 ? ' − ' : ' + ') + Math.abs(d[1]) + '. Estimate, then check'; return shw(lv, d); };
   Y.masters[RND] = ['R1', 'R2']; Y.masters[EST] = ['R3'];
 })(GC_GAMES.yard);
 /* 2.0 (2026-12-18, seat 2G, COMING-SOON step): four more Stone Yard (c1) levels, one per Level 2 lesson that ended on "Coming soon".
@@ -446,9 +458,14 @@ var GC_GAMES = {};
       [472315, 38160, 905247, 61734, 250, 586203, 74019, 316582].forEach(function (n) { String(n).split('').forEach(function (c, i, a) { if (c !== '0' && a.indexOf(c) === a.lastIndexOf(c)) o.push([2, n, i]); }); });
       return o; } },
     { id: 'M3', ch: 'c2', op: 'order', skill: P5C, name: 'Line up four big loads', items: function () {
+    /* the same kinds of near numbers the hand-made sets use: two digits swapped, a zero moved, the number with one digit more or less */
+    function bigSets() { var o = [], seen = {}; [31425, 52017, 70350, 46802, 93140, 28507, 60431, 84260, 15903, 77015, 40926, 63580, 25140, 98301, 51270, 36048, 82905, 47160, 19830, 65402].forEach(function (n, k) {
+      var s = String(n), sw = s.charAt(0) + s.charAt(2) + s.charAt(1) + s.slice(3), z = s.slice(0, 2) + '0' + s.slice(2, 4), up = s + String(k % 9 + 1);
+      var set = [n, Number(sw), Number(z), k % 2 ? Number(up) : Number(s.slice(0, 4))].filter(function (x, i, a) { return a.indexOf(x) === i; });
+      if (set.length === 4 && !seen[set.join()]) { seen[set.join()] = 1; o.push(set); } }); return o; }
       return [[102300, 98450, 120300, 99999], [45210, 45120, 452100, 41520], [306000, 360000, 36000, 300600], [89999, 102000, 98000, 100200], [75432, 75342, 754320, 74532],
         [210500, 201500, 21050, 250100], [64000, 640000, 60400, 64400], [99100, 100900, 91900, 109900], [123456, 132456, 12345, 123465], [50050, 55000, 500500, 50500],
-        [87600, 86700, 870600, 80760], [400040, 404000, 40400, 440000]]; } },
+        [87600, 86700, 870600, 80760], [400040, 404000, 40400, 440000]].concat(bigSets()); } },   /* fresh review F2 (pv5c): 12 orders were too few; more sets made the same way (swap two digits, move a zero, one digit more) */
     { id: 'M4', ch: 'c2', op: 'big', skill: P5D, name: 'Round big numbers', items: function () {
       var o = []; [38650, 46825, 45500, 92718, 64381, 27049, 85500, 349620, 715280, 503999, 168450, 81962, 455000, 230705, 649999].forEach(function (n) { [3, 4, 5].forEach(function (p) { if (Math.pow(10, p) < n && n % Math.pow(10, p) && Math.round(n / Math.pow(10, p)) * Math.pow(10, p) < 1000000) o.push([n, p]); }); }); return o; } },
     { id: 'M5', ch: 'c2', op: 'big', skill: AD5, name: 'Add in columns past 9,999', items: function () {
@@ -515,15 +532,15 @@ var GC_GAMES = {};
       [[50, 12, 4, 3], [80, 20, 5, 6], [99, 18, 6, 2], [70, 36, 9, 4], [65, 30, 6, 5], [40, 16, 8, 7]].forEach(function (t) { o.push([4, t[0], t[1], t[2], t[3]]); });
       [[6, 4, 3, 5], [8, 7, 6, 2], [9, 9, 4, 8], [12, 5, 7, 3], [11, 6, 5, 9], [7, 8, 3, 6]].forEach(function (t) { o.push([5, t[0], t[1], t[2], t[3]]); }); return o; } },
     { id: 'Z1', ch: 'c2', op: 'big', skill: EQ, name: 'Find the letter', items: function () {
-      var o = []; [[248, 365], [127, 86], [530, 270], [64, 199], [315, 485], [76, 58]].forEach(function (p) { o.push([0, p[0], p[1]]); o.push([1, p[0], p[0] + p[1]]); });
-      [[6, 14], [8, 12], [4, 25], [7, 13], [9, 16], [5, 36], [3, 48], [12, 11]].forEach(function (p) { o.push([2, p[0], p[0] * p[1]]); o.push([3, p[0], p[1]]); }); return o; } },
+      var o = []; [[248, 365], [127, 86], [530, 270], [64, 199], [315, 485], [76, 58], [409, 216], [93, 147], [255, 380], [118, 604], [47, 95], [362, 279]].forEach(function (p) { o.push([0, p[0], p[1]]); o.push([1, p[0], p[0] + p[1]]); });
+      [[6, 14], [8, 12], [4, 25], [7, 13], [9, 16], [5, 36], [3, 48], [12, 11], [6, 17], [8, 15], [4, 32], [7, 19], [9, 14], [11, 13]].forEach(function (p) { o.push([2, p[0], p[0] * p[1]]); o.push([3, p[0], p[1]]); }); return o; } },
     { id: 'M7', ch: 'c2', op: 'big', skill: PB, name: 'To the billions, and powers of ten', items: function () {
       var o = []; [52, 46, 7, 350, 81, 9, 125, 3].forEach(function (a) { [2, 3, 4, 6].forEach(function (p) { o.push([0, a, p]); }); });
       [7, 52, 46, 3, 80, 125].forEach(function (a) { [2, 3, 6].forEach(function (p) { o.push([1, a * Math.pow(10, p), p]); }); });
       [4006000000, 3040000000, 2500300000, 7000050000, 1200000000, 9008000000, 5030200000, 6000400000].forEach(function (n) { o.push([2, n]); }); return o; } },
     { id: 'G1', ch: 'c2', op: 'big', skill: GL, name: 'GCF and LCM', items: function () {
-      var o = []; [[12, 18], [24, 36], [60, 48], [16, 40], [27, 45], [14, 35], [18, 30], [32, 48], [20, 50], [21, 28], [36, 54], [42, 56]].forEach(function (p) { o.push([0, p[0], p[1]]); });
-      [[4, 6], [6, 8], [9, 12], [10, 15], [8, 12], [6, 10], [4, 10], [12, 18], [5, 7], [3, 8], [6, 9], [8, 10]].forEach(function (p) { o.push([1, p[0], p[1]]); }); return o; } }
+      var o = []; [[12, 18], [24, 36], [60, 48], [16, 40], [27, 45], [14, 35], [18, 30], [32, 48], [20, 50], [21, 28], [36, 54], [42, 56], [15, 25], [28, 42], [30, 45], [16, 24], [35, 49], [40, 64], [22, 33], [26, 39]].forEach(function (p) { o.push([0, p[0], p[1]]); });
+      [[4, 6], [6, 8], [9, 12], [10, 15], [8, 12], [6, 10], [4, 10], [12, 18], [5, 7], [3, 8], [6, 9], [8, 10], [3, 5], [4, 9], [6, 15], [10, 12], [5, 6], [9, 6], [12, 16], [7, 4]].forEach(function (p) { o.push([1, p[0], p[1]]); }); return o; } }
   ];
   Array.prototype.push.apply(Y.levels, L);
   function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }

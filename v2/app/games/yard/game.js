@@ -26,8 +26,8 @@ const bossOf = race => race === true ? 'c1' : race;   /* start(null, true) is st
 const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', A6: 'the woodshed', A7: 'the scale house', A8: 'the rope store', A9: 'the tool rack', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
   C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash', D1: 'the market stalls', D2: 'the cobbler’s shop', D3: 'the school house', D4: 'the water tower', Q1: 'the quarry face', Q2: 'the stone scales', Q3: 'the quarry ramp',
   /* M3 seat (fresh review yard-m3-all): every level has a site, so every run ends, the plan opens and the opening names it */
-  K1: 'the sand box', K2: 'the toy shelf', K3: 'the little cart', K4: 'the bird house', K5: 'the garden steps',
-  D5: 'the shul steps', D6: 'the spice shop', W1: 'the post office', W2: 'the inn', R1: 'the milestone', R2: 'the road sign', R3: 'the toll house',
+  K1: 'the sand box', K2: 'the toy shelf', K3: 'the little cart', K6: 'the swing', K7: 'the bench', K4: 'the bird house', K5: 'the garden steps',
+  D5: 'the shul steps', D6: 'the spice shop', W1: 'the post office', W2: 'the inn', R1: 'the milestone', R2: 'the road sign', R3: 'the toll house', R4: 'the weigh bridge',
   Q4: 'the stone sled', Q5: 'the cutting shed', Q6: 'the quarry office', Q7: 'the big pulley', Q8: 'the rock drill', Q9: 'the stone saw', X1: 'the pay table',
   X2: 'the order board', X3: 'the plan room', V1: 'the sharing tables', V2: 'the crate stacks', V3: 'the lime kiln', V4: 'the wagon line', V5: 'the long shed', V6: 'the great store',
   M1: 'the number gate', M2: 'the tall tower', M3: 'the counting house', M4: 'the round yard', M5: 'the adding mill', M6: 'the taking-away mill', M7: 'the lookout',
@@ -490,12 +490,21 @@ function cmpTap(i) {
 function send(val, el) {
   if (!armed || !cur) return; armed = false;
   const it = cur, v = B.judge(it.lv, it.i, val), op = it.op;
+  if (it.lv === 'R4' && v.ok && !it.checked) return checkDov(it, val, el);   /* est2: his estimate is right; now he says if Dov's answer is close to it */
   it.sent = val; it.right = v.right;
   if (R && R.answers2 !== undefined && R.answers2.length < 40) R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ms: Math.round(performance.now() - (it.t0 || performance.now())), h: it.helped ? 1 : 0 });   /* for the server's re-check */
   document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
   if (el && el.classList) el.classList.add(v.ok ? 'ok' : 'no');
   if (v.ok) right(it, el); else miss(it, el);
 }
+/* R4 (est2): Dov's answer close to his estimate (within one ten or hundred) is about right; far off is wrong. The estimate decides, not a guess */
+function checkDov(it, val, el) { const d = it.d, est = Number(val), close = Math.abs(d[3] - est) <= d[2], pn = $('#panel'); it.checked = true;
+  if (el && el.classList) el.classList.add('ok'); SFX.block(true); W.setLoad(0, est); W.relabel(0, fmt(est)); const sl = $('#card .yd-slot, #slot'); if (sl) sl.textContent = fmt(est);
+  pn.innerHTML = '<div class="yd-tapw">Your estimate: <b>' + fmt(est) + '</b>. Dov says <b>' + fmt(d[3]) + '</b>.</div><div class="yd-tiles"><button class="yd-tile" data-y="1"><span>Close: he may be right</span></button><button class="yd-tile" data-y="0"><span>Far off: he is wrong</span></button></div>';
+  S.speak('Your estimate is ' + est + '. Dov says ' + d[3] + '. Is he close?'); armed = true;
+  pn.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => { if (!armed) return; const ok = (b.dataset.y === '1') === close; it.checked2 = true;
+    if (!ok) it.badCheck = 'Dov says ' + fmt(d[3]) + '. Your estimate is ' + fmt(est) + '. ' + fmt(d[3]) + (close ? ' is close, so he may be right.' : ' is far off, so he is wrong.');
+    if (ok) return send(val, b); armed = false; it.sent = val; it.right = String(est); R.answers2 && R.answers2.length < 40 && R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ms: 0, h: 0 }); b.classList.add('no'); miss(it, b); }); }
 function proofLane(it) { const op = it.op, d = it.d;
   if (op === 'has') return [d[2], d[3], d[4]].map(String).indexOf(it.right);
   if (op === 'cmp') return d[0] >= d[1] ? 0 : 1;
@@ -564,7 +573,9 @@ function miss(it, el) {
       if (mine >= 0 && mine < 10000 && want < 10000 && mine === Math.floor(mine) && want === Math.floor(want)) { W.setLoad(0, mine, null, undefined, want); W.shot('miss'); W.relabel(0, fmt(it.sent), 'wrong'); }   /* his load, extras tumble off, ghosts where pieces are missing */
       else W.relabel(0, fmt(it.sent), 'wrong'); } }   /* too big for blocks: his number stays crossed out on the wagon's sign; the right one is on the card */
   if (op === 'stretch') { const g = dig(d[0]), mine = String(it.sent || '').split(' + ').map(Number); W.markPlace(0, [0, 1, 2].filter(p => g[p] * [100, 10, 1][p] && mine.indexOf(g[p] * [100, 10, 1][p]) < 0)); W.rock(0); loadLine = H.missSay(it, a); }
-  const board = boardMiss(it, a); if (board && !loadLine) loadLine = H.missSay(it, a);   /* M3 review 2: a board level keeps its board on screen, his wrong digits lit; the card is one short line */
+  if (it.badCheck) loadLine = it.badCheck;   /* R4: the estimate was right; the close-or-far call was not */
+  const board = boardMiss(it, a); if (board && !loadLine) loadLine = H.missSay(it, a);
+  if (board && loadLine.indexOf('\n') >= 0) { const ls = loadLine.split('\n'), row = inp.rows ? [0, 1, 2].find(k => document.querySelector('[id^="nr-' + k + '-"].yd-cbad')) : undefined; loadLine = ls[row != null ? row : ls.length - 1]; }   /* one line: the board shows the rest (fresh review c) */   /* M3 review 2: a board level keeps its board on screen, his wrong digits lit; the card is one short line */
   const h = H.howTo(it), w = $('#why'); w.hidden = false; if (!board) $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : (op === 'stretch' || op === 'div') && it.sent ? 'You wrote ' + it.sent + '. ' : op === 'big' && it.sent ? 'You wrote ' + fmt(it.sent) + '. ' : '';
   loadLine = loadLine && commas(loadLine);

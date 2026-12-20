@@ -311,7 +311,7 @@
       '</div>' + (SAME ? '<p class="bk-hint">Tap the bigger share, or ring the bell if they are the same.</p><button class="bk-gold bk-same" id="same">🔔 The same!</button>' : '<p class="bk-hint">Tap the pan with the bigger share.</p>');
     var eq = d[1][0] * d[2][1] === d[2][0] * d[1][1];
     [].forEach.call(document.querySelectorAll('.bk-pan'), function (b) { b.onclick = function () { if (busy) return; busy = true; b.classList.add('up'); var v = B.judge(cur.lv, cur.i, two[+b.dataset.j]);
-      if (v.ok) right(b, v); else wrong(b, v, eq ? 'Look again: do they cover the same?' : 'That share is smaller. Look again!'); }; });
+      if (v.ok) right(b, v); else wrong(b, v, eq ? 'Look again: do they cover the same?' : 'That pan has less. ' + String(v.why || '').replace(/<[^>]+>/g, '').split('. ')[0].replace(/\.$/, '') + '.'); }; });
     if (SAME) $('#same').onclick = function () { if (busy) return; busy = true; snd('sfx-bell-1', 0.5); var v = B.judge(cur.lv, cur.i, 'same');
       if (v.ok) right($('.bk-pans'), v); else wrong($('.bk-pans'), v, 'Not the same! One pan has more.'); };
   }

@@ -40,7 +40,21 @@ Seat taken 2026-12-20 by session_01RHWB4AFs5HA836FPH2kbsP (lock `claude/claim-ma
 - Second Tzvi removed: the bakery paintings already show him; the cut-out stands only out front (B3C). Payoff and end card: the painted Shabbos table with two kugel pans (core-math-frac0405-today) instead of the challah photo.
 - Suspense: Market boss streets have their own sunset opening (2 scenes), dusk starts at 0.3 and falls to night, a miss rolls the wagon back TWO shops. Bakery: new last level B4 "The Erev Shabbos rush" (BAKE.FINAL.L4, lesson g3-math/frac3d): the gabbai's list mixes 12 orders of every Grade 2-3 kind, rush from the first order, boss music, its own kiddush (cut fourths, box 3 fourths).
 
+## Step 6 (UPGRADE 2026-12-20: F1 ingredient 11, F2 pairs)
+- Fresh F1/F2 review: docs/v2-gallery/reviews/m5-f1f2.json (pairs, ingredient 11 a-f, words flags).
+- Send-back (both games): the same kind missed twice opens "Let us learn it again" and posts {type:'half-teach'} to the lesson (the full lesson re-teach is shared F4, not ours).
+- Pairs fixed: k-long lays cubes (units 3-8 at errands 3,6,8) and has 3 tricks; between on one shelf only; c-graph: he MAKES the picture graph (graph q:'set', taps the top picture); m2-graph: 4 bars 1-9, totals of two and of all, a picture graph first; m2-cap: cups up to 5 and a "The same" choice, heavy = "Which one do we weigh in pounds?" with the lesson's things (pin, leaf, apple, keys / dog, chair, pony, hay); quart->pint 1-4; m2-change by 5 15-90; rulers: trap start 1-4, difference at most 9, inch shop ends with a difference. Bakery: no share orders in B2 (cut halves, box fourths), B3E/B3/B3B numbers match.
+- Mixed review: Market errands 3 and 7 come from the shop before (Bakery already mixes 2). Bakery cmp has the bell too (3 choices).
+- Words: miss and help lines rewritten plainly (jumps between marks, "Red is 9. Blue is 4. Take 4 away from 9.", "The long hand tells the minutes", no "gabbai", "Not this order. Look again.", B3C miss shows the count).
+- MISTAKES 7c: shape names: the longest word is no longer a give-away. game-mistakes: market and bakery clean. bakery.js 0 fails (b11).
+
+## Step 7 (REV4, 2026-12-20)
+- REV4 (fresh; m5-rev4.json): no wrong answers (5,440 Market errands, 113 Bakery orders). Market 4,4,3,2,4,4,4,4,4,4 feel 4, ing11 4,4,4,3,3,4; Bakery 4,4,3,2,4,4,4,4,4,4 feel 4, ing11 4,3,3,3,4,4. Pairs all 4-5 except g0-math/long 3.
+- Fixed after REV4: k-long asks for the shortest again (k=4); every words flag (cmp whys "Both take 1 piece", HOW.same, sname, diff/rdiff, gap line, rcut jumps); pan miss gives the reason; B1 last "big" -> box 2 quarters; B3B 3/3 -> 1/2 = 3/6; qcount never quarters only. market.js 0 fails (s13, before these small fixes), bakery.js 0 fails (b12, after).
+
 ## Next (exact)
-0. Check market.js/bakery.js (shots s11/b8), look at B4 and the boss opening; commit + push.
-1. Fresh review M5-REV4 of both games. Bakery graphics stays 2 until the GAME7-BAKERY pictures come (HOS QUESTION: image account address).
-2. Then new levels: Bakery dec3, dec5, adec5, fdp7, pct7, ratio7 (BAKE.* codes); Market Grade 3 shops (time3, meas3a, per3, unit3, geo3).
+0. Market e: one story errand per ordinary shop at k=6 (e.g. "Shul starts at 4:30. Set the clock.", "Eli has 35¢. A plum is 20¢. How much is left?").
+1. d (both): key the send-back by the mistake (hour/half swap, quarter counted as a dime, ends not lined up, ruler read from 0, cut off-centre, wrong top/bottom), not the kind. The lesson host listener for half-teach is shared F4 (not ours).
+2. Bakery b: the remaining "big" orders get a third choice (the same) or shade first.
+3. Graphics: Market clock face/signs/ruler and Bakery pies/pans are drawn in code (cap 2): order painted pieces (docs/art-orders/GAME7-BAKERY.md + a Market order). HOS QUESTION: image account address.
+4. Fresh REV5; then new levels (Bakery dec3...; Market Grade 3).

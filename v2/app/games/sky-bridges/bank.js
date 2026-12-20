@@ -847,7 +847,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       [15, 'Zoo : museum = 3 : 5. 40 boys. Zoo = {in}', 'Zoo to museum is 3 to 5. There are 40 boys. How many chose the zoo?', '3 + 5 = 8 parts. 40 \u00f7 8 = 5. 3 \u00d7 5 = 15.', 24],
       [24, 'Grade 7 30 boys, Grade 8 20 boys. 30 + 20 = 50. Zoo 26. Museum = {in}', 'There are 50 boys. 26 chose the zoo. How many chose the museum?', '50 \u2212 26 = 24.', 76],
       [60, 'Grade 8: 12 of 20 chose the museum. Percent = {in}%', 'In Grade 8, 12 of the 20 boys chose the museum. What percent is that?', '12 \u00f7 20 \u00d7 100 = 60%.', 12],
-      [30, 'Minyan: 45 men, 15 at Mincha only. Both = {in}', '45 men come to the minyan. 15 come to Mincha only. The rest come to both. How many come to both?', '45 \u2212 15 = 30.', 60],
+      [30, '45 men at Mincha, 15 leave. Stay for Maariv = {in}', '45 men come to Mincha. 15 leave before Maariv. How many stay for Maariv?', '45 \u2212 15 = 30.', 60],
       [25, 'Of 80 boys, 20 play chess. Percent = {in}%', 'Of 80 boys, 20 play chess. What percent is that?', '20 \u00f7 80 \u00d7 100 = 25%.', 20],
       [44, 'Rows 18 and 26. Table total = {in}', 'One row of the table has 18 boys. The other has 26. How many boys in all?', '18 + 26 = 44.', 8],
       [50, 'Grade 7: 10 of 20 zoo. Grade 8: 15 of 30 zoo. Grade 8 % = {in}%', 'Grade 7: 10 of 20 chose the zoo. Grade 8: 15 of 30 chose the zoo. What percent in Grade 8?', '15 \u00f7 30 \u00d7 100 = 50%. Both grades: 50%. The grade does not change the choice.', 15],

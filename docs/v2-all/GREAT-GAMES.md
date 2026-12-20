@@ -69,6 +69,8 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 ## The scoreboard (seat GDIR; newest first per game; the files have the why and the one change per weak score)
 | Game | 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill | Done? | File |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Market Street RE-SCORE (2026-12-20, seat M5 REV4, UPGRADE F1/F2; ingredient 11 a-f 4,4,4,3,3,4; words 1, fixed after) | 4 | 4 | 3 | 2 | 4 | 4 | 4 | 4 | 4 | 4 | no (graphics: clock, signs, ruler drawn in code; d, e) | `docs/v2-gallery/reviews/m5-rev4.json` |
+| The Bakery RE-SCORE (2026-12-20, seat M5 REV4, UPGRADE F1/F2; ingredient 11 a-f 4,3,3,3,4,4; words 1, fixed after) | 4 | 4 | 3 | 2 | 4 | 4 | 4 | 4 | 4 | 4 | no (graphics: GAME7-BAKERY pictures; b, c, d) | `docs/v2-gallery/reviews/m5-rev4.json` |
 | The Word Tower RE-SCORE (2026-12-18 14:39, GAME6-1-FIX4: zoom, tricks, story, REV3) | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | yes | `docs/v2-gallery/reviews/game6-1-fix4-rev3.json` |
 | The Bakery RE-SCORE (2026-12-18 13:45, GAME7-1-FIX, REV3) | 4 | 4 | 4 | 2 | 4 | 4 | 3 | 4 | 4 | 4 | no | `docs/v2-gallery/reviews/game7-1-fix-rev3.json` |
 | The Builders' Yard RE-SCORE (2026-12-17 13:55, YARD-ART by REV4: story and graphics re-scored, the rest kept from 03:34) | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no | `docs/v2-gallery/reviews/yard-art-rev4.json` |
