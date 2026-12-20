@@ -17,7 +17,7 @@ function load() {
   const PV = { rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), signed: v => v < 0 ? '−' + (-v) : String(v),
     ladder(sc, L) { cap.levels = L; },
     ask(sc, it, mode, done) { cap.asked.push(it); if (!done) return; if (/What went wrong/.test(it.say || '')) return done(true); if (win.__big) { win.__big = null; done(true); } },
-    run(L) { cap.screens = L.screens; }, log: { product: [] } };
+    run(L) { cap.screens = L.screens; }, log: { product: [] }, gridDemo() {}, sceneDemo() {}, sceneGrid: () => '' };
   const G4 = { big: t => '<div class="num">' + t + '</div>', worked() {}, mixed(sc, its) { its.forEach(i => cap.asked.push(i)); }, checkScreen(S, mk) { S.push({ id: 'check', run() { cap.check = mk; } }); }, done(S) { S.push({ id: 'done', run() {} }); },
     shuf: it => it, bigHead: () => ({}), oopsShow: (p, n, t) => '<div class="num">' + t + '</div>' };
   vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {} }, Math, Object, Array, String, JSON, Number, Set, console });
@@ -155,6 +155,15 @@ function checkItem(it) {
     /* a slide test with the matching corner: the corners are in the same order, so d from corner 0 is the only slide */
     return one(it, it.opts.map(o => o === 'A slide' ? isSlide : o === 'A flip' ? isFlip : o === 'A turn' ? isTurn : false), 'which move'); }
   const dir = s => { let dx = 0, dy = 0; for (const q of s.matchAll(/(\d+) (right|left|up|down)/g)) { const n = +q[1]; if (q[2] === 'right') dx += n; if (q[2] === 'left') dx -= n; if (q[2] === 'up') dy += n; if (q[2] === 'down') dy -= n; } return [dx, dy]; };
+  /* tran9 on the hall floor (scene mode): he puts the moved tile; the key is worked again from A and the words */
+  if (it.kind === 'plot') { const A = (it.pts || []).find(q => q[2] === 'A'), p = A && [A[0], A[1]]; let r = null;
+    if (!p) fail(it, 'a tile to move with no A');
+    else if (/[Ss]lide/.test(say)) { const [dx, dy] = dir(say); r = [p[0] + dx, p[1] + dy]; }
+    else if ((m = say.match(/[Ff]lip (?:it |the tile )?over the (x|y)-axis/))) r = m[1] === 'x' ? [p[0], -p[1]] : [-p[0], p[1]];
+    else if (/halfway/.test(say)) r = [-p[0], -p[1]];
+    else if ((m = say.match(/[Qq]uarter turn round \(0, 0\), (clockwise|counterclockwise)/))) r = m[1] === 'clockwise' ? [p[1], -p[0]] : [-p[1], p[0]];
+    if (r && !same(r, it.at)) fail(it, 'tile key ' + it.at + ' but the words give ' + r);
+    if (r) return; }
   if (D.length === 1 && /^Slide it/.test(say)) { const [dx, dy] = dir(say), r = [D[0].p[0] + dx, D[0].p[1] + dy];
     if ((m = say.match(/New (x|y)\?/))) { const wantQ = m[1] === 'x' ? /→ A′\(\?, (−?\d+)\)/ : /→ A′\((−?\d+), \?\)/, mm = txt.match(wantQ); if (!mm || sgn(mm[1]) !== (m[1] === 'x' ? D[0].p[1] : D[0].p[0])) fail(it, 'the kept number shown wrong'); return key(m[1] === 'x' ? r[0] : r[1]); }
     return pick(r); }
