@@ -2,6 +2,8 @@
 
 **Every game builder session runs the master prompt below.** The plan behind it: `docs/games/CORE-PLAN.md` (version 3.0) and `docs/GAME-PLAN.md`. The work board: `docs/games/BOARD.md`. The shared core: `docs/games/CORE-API.md`. Lesson builders run `docs/lesson-redesign/PROMPTS.md`, whose section "THE SECOND HALF IS THE GAME" is the other side of this prompt.
 
+**Focus training (HoS 2026-12-20, binding on every new or rebuilt 2.0 game):** `docs/games/FOCUS-TRAINING.md`. Academics first; the game half trains focus with real answers; its checklist goes on every game card.
+
 **To start a builder, paste the short starter in `docs/games/START.md`** (it points here, so the newest version always wins).
 
 ## Master prompt (Games, version 3.1, 2026-12-14: THE CORE SKILLS, EVERY LESSON'S SECOND HALF, AND WHAT MAKES A GAME GOOD)
