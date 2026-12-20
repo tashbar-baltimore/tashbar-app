@@ -10,7 +10,7 @@
      G3c  a choice set the page shows in a fixed order whose right answer sits in the same place every item, or in 75%+ of 20+ items
           (MISTAKES 3c, 97; Quiz Show: the choices a question says aloud, "The keys, the pad, or the screen?")
    Usage: node docs/v2-all/program/game-mistakes.js [game ...] [-v] [--json] [--md docs/v2-all/GAME-MISTAKE-CHECKS.md]
-   games: case switch-yard sky-bridges yard snowline river market bakery word-tower quiz-show midbar-dash harbour. Exit 1 when anything is found. */
+   games: case switch-yard sky-bridges focus-cart yard snowline river market bakery word-tower quiz-show midbar-dash harbour. Exit 1 when anything is found. */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..'), G = path.join(ROOT, 'v2', 'app', 'games');
 const args = process.argv.slice(2), V = args.includes('-v'), JSON_OUT = args.includes('--json');
@@ -51,6 +51,11 @@ const GAMES = {
         if (ch) for (const o of ch) if (B.judge(l.id, i, o).ok) right = txt(o);
         if (right == null) { const j = B.judge(l.id, i, '\u0000'); right = txt(j && j.right); }
         return { q: it.kind === 'ex' ? txt(it.t) : `${it.a} ${it.op} ${it.b}`, right, choices: ch ? ch.map(txt) : null, fixed: false, math: true }; }).filter(Boolean) }; }); },
+  /* The Fruit Cart (C-FOCUS): the Sky Bridges facts; each row is the right value and 2 real-mistake look-alikes (FOCUS.lures), shuffled */
+  'focus-cart': () => { const B = load('focus-cart', ['../sky-bridges/bank.js', '../../stage/focus.js', 'bank.js'], 'CARTBANK');
+    return B.levels.map(l => ({ id: l.id, name: l.name, items: range(l.count).map(i => { const it = B.item(l.id, i); if (!it) return null;
+      const ch = B.choices(l.id, i, 3); let right = null; for (const o of ch) if (B.judge(l.id, i, o).ok) right = txt(o);
+      return { q: `${it.a} × ${it.b}`, right, choices: ch.map(txt), fixed: false, math: true }; }).filter(Boolean) })); },
   /* The Harbour Pilot: items are drawn fresh each round (he fills the lock or types the number; no choices to tap) */
   'harbour': () => { const B = load('harbour', ['bank.js'], 'HARBANK');
     return B.levels.map(l => ({ id: l.id, name: l.name, drawn: true, items: range(60).map(i => { const it = B.item(l.id, i); if (!it) return null;

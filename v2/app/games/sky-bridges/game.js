@@ -396,7 +396,7 @@ function missNow(it) {
 function miss(it, res) {
   missNow(it);
   const sl = B.slip ? B.slip(it.lv, it.i) : null, dd = Number(it.sent) - Number(it.right), how = sl != null && String(sl) === String(it.sent) ? 'slip' : (dd < 0 ? 'short' : 'long') + Math.abs(dd);   /* rev4: off by exactly the same amount */
-  const mk = it.lv + ':' + H.kind(it) + ':' + how; R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it;   /* rev3: the SAME mistake twice (the lesson's slip again, or off the same way), not just the same kind of card */   /* F1: the same mistake twice: after he builds it right, the teaching comes back */
+  const mk = it.lv + ':' + H.kind(it) + ':' + how; R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) { R.teach = it; it.how = how; }   /* rev3: the SAME mistake twice (the lesson's slip again, or off the same way), not just the same kind of card */   /* F1: the same mistake twice: after he builds it right, the teaching comes back */
   const a = it.right, short = Number(it.sent) < Number(a);
   const d = Math.abs(Number(a) - Number(it.sent)), cnt = isFinite(d) && d > 0 && Number.isInteger(d) ? d + (d === 1 ? ' plank ' : ' planks ') : '';   /* SKY-GDIR-2: say how many planks, so a 2-plank gap on a big fact is not missed */
   const what = cnt ? cnt + (short ? 'short! ' : 'too long! ') : (short ? 'Too short! ' : 'Too long! ');
@@ -423,13 +423,19 @@ function sendFix() {
 }
 /* F1 "It teaches" (HoS 2026-12-20): the same kind of mistake twice in a road sends him back to the teaching: the lesson's steps and
    an example, and from a lesson the way back to it. The road waits (no storm, no clock) until he is ready. */
+/* F4 (seat F-LOOP): from a lesson, the lesson itself teaches the mistake (GKIT.sendBack -> games/half.js -> PV.reteachFor) and the road
+   waits; played on its own, or from a lesson that cannot, his own steps show here (ownSteps). */
 function teachAgain(it, then) {
-  R.teach = null; const run = R, h = H.howTo(it), w = $('#why'); w.hidden = false; armed = false; W.storm(false);
+  R.teach = null; const run = R; armed = false; W.storm(false);
+  GKIT.sendBack({ mistake: it.how || 'same', skill: (B.level(it.lv) || {}).skill || '', line: 'The same mistake two times.',
+    fallback: done => ownSteps(it, done), onBack: () => { if (R === run) { W.storm(true); then(); } } });
+}
+function ownSteps(it, done) {
+  const h = H.howTo(it), w = $('#why'); w.hidden = false;
   w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3>' + (it.op === 'ex' && it.w ? '<p class="sk-whyline">' + esc(it.w) + '</p>' : '') + '<ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="sk-ex">' + esc(h.example) + '</p>' : '') +
-    '<div class="sk-endbtns">' + go('Keep building', 'gotit') + (FROM ? '<button class="sk-plain" id="relearn">Back to the lesson</button>' : '') + '</div>';
+    '<div class="sk-endbtns">' + go('Keep building', 'gotit') + '</div>';
   S.speak('The same mistake again. Let\u2019s look at how. ' + (it.op === 'ex' && it.w ? sayMath(it.w) + ' ' : '') + h.steps.join(' '));
-  $('#gotit').onclick = () => { w.hidden = true; if (R === run) { W.storm(true); then(); } };
-  if (FROM) $('#relearn').onclick = backToLesson;
+  $('#gotit').onclick = () => { w.hidden = true; done(); };
 }
 function howTo(it) {
   it.helped = true; const h = H.howTo(it), w = $('#why'); w.hidden = false;
