@@ -26,6 +26,7 @@ module.exports = async function (browser) {
         if (r < 20) { let yes = 0; for (let h = 1; h <= 12; h++) for (let m = 0; m < 60; m++) if (B.judge(e, { h, m }).ok) yes++; if (yes !== 1) bad.push(t + ': ' + yes + ' watch settings judged right'); }
         if (!B.judge(e, { h: e.h, m: e.m }).ok) bad.push(t + ': the right hands judged wrong');
         if (e.kind === 'set' && e.m % 5 === 0) bad.push(t + ': a time on a 5');
+        if (/last car leaves/.test(e.say) && !/6:45/.test(e.say)) bad.push(t + ': the last car leaves at 6:45, not another time');
         if (e.kind === 'later') { if (e.d < 12 || e.d > 56) bad.push(t + ': ' + e.d + ' minutes'); if ((mn(e.sh, e.sm) + e.d) % 720 !== mn(e.h, e.m)) bad.push(t + ': start + minutes is not the end'); }
         if (e.kind === 'set' && mn(e.sh, e.sm) === mn(e.h, e.m)) bad.push(t + ': the watch starts at the answer');
       } else if (e.kind === 'read') {

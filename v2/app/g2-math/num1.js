@@ -68,12 +68,12 @@
       { put: 8, line: '8 eggs: 4 pairs.' }, { line: 'Every egg has a partner, so 8 is <b>even</b>.' },
       { line: 'The two rows match: 4 and 4. 8 = 4 + 4.' }, { line: 'Count the pairs by 2s: 2, 4, 6, <b>8</b>.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = pairUp(2 * R(5, 9)); PV.nextHint = ['Do the two rows match?', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = pairUp(2 * R(4, 7)); PV.nextHint = ['Do the two rows match?', false]; PV.ask(sc, it, 'learn', PV.go); } });
   /* the ones (The Sky Bridges OE asks about numbers past 20: 37, 52, 41) */
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) {
     PV.sceneDemo(sc, 'Watch me look at <em>16</em>.', tray({ a: 0, end: 'Your turn! I will help' }), [
       { put: 16, line: '16 eggs: 8 pairs. 16 is even.' }, { line: 'Look at the ones in 16: 6. 6 is even.' },
-      { line: 'So 26, 36 and 46 are even too.' }, { line: 'Ones of 0, 2, 4, 6 or 8: <b>even</b>.' }]);
+      { line: 'So 26, 36 and 46 are even too.' }, { line: 'If the ones is 0, 2, 4, 6 or 8, the number is <b>even</b>.' }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look at the ones. Is it 0, 2, 4, 6 or 8?', false]; PV.ask(sc, I.ones(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });

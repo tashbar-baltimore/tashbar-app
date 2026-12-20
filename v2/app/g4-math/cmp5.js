@@ -67,7 +67,7 @@
       var tot = function () { return boxes.reduce(function (a, c) { return a + c; }, 0) + loose; };
       var ready = function () { return o.ask === 'big' ? boxes.length === o.k : o.ask === 'small' ? left === 0 : o.ask === 'times' ? tot() >= o.T : boxes.length + loose > 0; };
       /* build: what he built counts too (review fix 3): more = one box like Tzvi's and k single pans; times = k boxes */
-      var built = function () { return o.ask !== 'build' || (o.more ? boxes.length === 1 && loose === o.k : boxes.length === o.k && loose === 0); };
+      var built = function () { return o.ask !== 'build' || (o.more ? (boxes.length === 1 && loose === o.k) || (boxes.length === 0 && loose === o.v + o.k) : boxes.length === o.k && loose === 0); };
       var draw = function (fresh) {
         tray({ t: o.ask === 'small' ? (left ? '?' : boxes[0]) : o.v, boxes: boxes, loose: loose, tags: !quiet, fresh: fresh, pile: o.ask === 'small' ? left : null });
         $('#rl').innerHTML = quiet ? '' : o.ask === 'small' ? (left < o.T ? 'Each box has ' + boxes[0] + '.' : 'Tap to put 1 pan in each box.') : (boxes.length || loose ? 'Abba has ' + tot() + '.' : '');
@@ -76,7 +76,7 @@
       $$('#kgb button').forEach(function (b) { b.onclick = function () { var k = b.dataset.kg;
         if (k === 'sh') { if (!left) { PV.info('All shared.'); return; } for (var i = 0; i < o.k; i++) boxes[i]++; left -= o.k; }
         else if (k === 'bx') { if (o.ask === 'big' && boxes.length >= o.k) { PV.info('That is ' + o.k + ' boxes already.'); return; } if (o.ask === 'times' && tot() >= o.T) { PV.info('Abba has ' + o.T + ' already.'); return; } if (boxes.length + loose >= 6) { PV.info('That is a lot! Take one back.'); return; } boxes.push(o.v); }
-        else if (k === 'pn') { if (boxes.length + loose >= 9) { PV.info('That is a lot! Take one back.'); return; } loose++; }
+        else if (k === 'pn') { if (boxes.length + loose >= 11) { PV.info('That is a lot! Take one back.'); return; } loose++; }
         else if (k === 'un') { if (loose) loose--; else if (boxes.length) boxes.pop(); }
         STAGE.tone([[480 + tot() * 12, .05, .08, 'triangle']]); draw(k === 'bx' ? boxes.length - 1 : -1); }; });
       PV.pad($('#kgp'), function (val, el) { $$('#kgb button').forEach(function (x) { x.style.pointerEvents = 'none'; }); finish(val === it.n && built(), val, el, (val === it.n && !built() ? 'Your tray does not show it yet. ' : '') + it.why); }, 3);

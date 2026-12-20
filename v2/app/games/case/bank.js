@@ -1106,7 +1106,7 @@
       ["fix", "\"We can start now.\" said Dov.", "\"We can start now,\" said Dov.", "now.\"|now\",", "Said comes after his words. A comma ends his words, inside the marks."],
       ["fix", "\"Can you help?,\" asked Eli.", "\"Can you help?\" asked Eli.", "help?,\"|help,\"", "A question keeps its ? and takes no comma."],
       ["fix", "\"The box is gone\", said Avi.", "\"The box is gone,\" said Avi.", "gone\",|gone.\"", "The comma goes inside the marks."],
-      ["fix", "\"Is it late?\" Asked Shmuli.", "\"Is it late?\" asked Shmuli.", "Asked", "Asked does not start a sentence. It stays small."],
+      ["fix", "\"Is it late?\" Asked Shmuli.", "\"Is it late?\" asked Shmuli.", "Asked|asked,", "Asked does not start a sentence. It stays small."],
       ["fix", "\"It works!,\" shouted Dov.", "\"It works!\" shouted Dov.", "works!,\"|works,\"", "A strong feeling keeps its ! and takes no comma."],
       ["spot", "\"We will look,\" said Eli.", "\"We will look,\" said Eli.", "A comma ends his words, inside the marks. Clean!"]],
     "G348": [

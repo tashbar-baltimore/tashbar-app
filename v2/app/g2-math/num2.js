@@ -11,10 +11,10 @@
 (function () {
   var R = PV.rnd, BG = G1M.big;
   /* r rows of c on the stand's table, row after row (stand-in scene g1-harvest-market-bg until L23-FARM) */
-  var grid = function (r, c) { var g = [], x0 = 50 - (c - 1) * 4.6; for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) g.push([x0 + j * 9.2, 50 + i * 10.5]); return g; };
+  var grid = function (r, c) { var g = [], x0 = 50 - (c - 1) * 4.6; for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) g.push([x0 + j * 9.2, 44 + i * 10.6]); return g; };
   var APPLE = ['/pics/kabc-pic-apple.webp'];
-  var BOX = { src: '/pics/kabc-pic-apple.webp', x: 91, y: 82, w: 10, label: 'the apple barrel: take one apple', cue: 'Tap the apple to put one on the stand.' };
-  var rows = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'apple'; o.slots = grid(o.r, o.c); o.pieces = APPLE; o.size = 7.4; o.pile = BOX; return o; };
+  var BOX = { src: '/pics/kabc-pic-apple.webp', x: 91, y: 82, w: 10, label: 'the apple barrel: put one row', cue: 'Tap the apple to put a row.' };
+  var rows = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'apple'; o.slots = grid(o.r, o.c); o.pieces = APPLE; o.size = 5; o.pile = BOX; o.step = o.c; o.gname = 'row'; return o; };   /* one tap puts a whole row: he adds the rows (fresh review 2026-12-20) */
   var rc = function () { var r, c; do { r = R(2, 5); c = R(2, 5); } while (r === c || (r === 3 && c === 4)); return [r, c]; };   /* never a square (rows and columns would look the same), never the shown 3 rows of 4 */
   var sum = function (k, t) { var a = []; for (var i = 0; i < t; i++) a.push(k); return a.join(' + '); };
   var rowWhy = function (r, c) { return r + ' rows of ' + c + ': ' + sum(c, r) + ' = <b>' + (r * c) + '</b>.'; };
@@ -25,7 +25,7 @@
       return it; },
     /* the add that fits: the rows (c, r times); the wrong ones are the real slips */
     pickAdd: function (p) { p = p || rc(); var r = p[0], c = p[1], it = I.build(p);
-      it.then = { keepScene: { op: '+', a: 0, b: r * c, slots: it.slots, pieces: APPLE, size: it.size, frame: true }, kind: 'pick', say: r + ' rows of ' + c + '. Which add fits?',
+      it.then = { keepScene: { op: '+', a: 0, b: r * c, slots: it.slots, pieces: APPLE, size: it.size, frame: true }, kind: 'pick', say: r + ' rows of ' + c + '. Which adding matches the rows?',
         opts: [sum(c, r), sum(r, r), r + ' + ' + c], right: 0, n: sum(c, r), short: 'add for ' + r + ' rows of ' + c, why: 'Each row has ' + c + '. There are ' + r + ' rows: ' + sum(c, r) + '.' };
       return it; },
     /* columns: the same apples, counted down */
@@ -35,8 +35,8 @@
       return rows({ op: '+', a: 0, b: r * c, n: r * c, r: r, c: c, say: nm + ' sets ' + r + ' rows. Each row has ' + c + '. Put them.', qsay: nm + ' sets ' + r + ' rows of ' + c + '. How many apples?', short: 'story ' + r + ' x ' + c, why: rowWhy(r, c) }); },
     /* the usual mistake (check): rows + the number in a row */
     oops: function () { var p = rc(), r = p[0], c = p[1], nm = ['Eli', 'Chaim', 'Naftali'][R(0, 2)];
-      return { kind: 'pick', say: nm + ' says ' + r + ' rows of ' + c + ' is ' + (r + c) + '. What went wrong?', show: BG(r + ' rows of ' + c + ' = ' + (r + c) + '?'),
-        opts: ['He did ' + r + ' + ' + c + '.', 'He counted one row two times.', 'He forgot the last apple in each row.'], right: 0, n: r + ' + ' + c,
+      return { keepScene: { op: '+', a: 0, b: r * c, slots: grid(r, c), pieces: APPLE, size: 5, frame: true }, kind: 'pick', say: nm + ' says ' + r + ' rows of ' + c + ' is ' + (r + c) + '. What went wrong?',
+        opts: ['He did ' + r + ' + ' + c + '.', 'He counted one row two times.', 'He counted ' + (r + 1) + ' rows, not ' + r + '.'],   /* decoys that can never make r + c (fresh review) */ right: 0, n: r + ' + ' + c,
         short: 'oops ' + r + ' x ' + c, why: 'Add the rows: ' + sum(c, r) + ' = <b>' + (r * c) + '</b>, not ' + r + ' + ' + c + '.' }; }
   };
   var LEVELS = [
@@ -44,7 +44,8 @@
     { name: 'Columns', n: 2, gen: function () { return I.cols(); } },
     { name: 'Stories', n: 2, gen: function () { return I.story(); } }
   ];
-  var checkSet = function () { var a = rc(), b; do { b = rc(); } while (b[0] === a[0] && b[1] === a[1]); return [I.build(a), I.cols(b), I.oops(), I.pickAdd([a[1], a[0]]), I.build([b[1], b[0]]), I.story()]; };   /* ends on a story: the next set never opens with the same question */
+  var uniq = function (mk) { var set, t = 0, k; do { set = mk(); k = set.map(function (x) { return (String(x.short).match(/\d+/g) || []).join(','); }); t++; } while (t < 60 && k.some(function (x, i) { return k.indexOf(x) !== i; })); return set; };
+  var checkSet = function () { return uniq(function () { return [I.build(), I.cols(), I.oops(), I.pickAdd(), I.build(), I.story()]; }); };   /* no array twice in a set (fresh review) */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: apples in <em>rows</em>.') + '<p class="hline">Zeidy wants every row the same. How many apples in all?</p>');
@@ -73,7 +74,7 @@
   var reteach = function (sc, back) {
     PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>.') + '<p class="hline">Make the rows on the grid. Then add the rows.</p>');
     PV.next('Show me', function () { var p = rc(), r = p[0], c = p[1];
-      PV.nextHint = ['Go down ' + r + ' rows. Go across ' + c + '. Tap that square.', false];
+      PV.nextHint = ['Go down ' + r + ' rows. Go across ' + c + '. Tap that circle.', false];
       PV.ask(sc, { kind: 'arr', r: r, c: c, ansText: r + ' rows of ' + c, say: 'Make <em>' + r + ' rows of ' + c + '</em>.', short: 'make ' + r + ' rows of ' + c, why: 'Go down ' + r + ' rows. Go across ' + c + '.',
         then: { kind: 'pad', n: r * c, max: 2, say: 'Add the rows. How many?', show: BG(sum(c, r) + ' = ?'), short: sum(c, r), why: rowWhy(r, c) } }, 'learn', back);
     });

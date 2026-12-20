@@ -1,0 +1,77 @@
+{
+  "reviewer": "fresh agent",
+  "date": "2026-12-20",
+  "unit": "Grade 1 facts (sukkah yard), review 2",
+  "method": "Played cback, addsub, miss, ten to Done at 1366 (all right) and 390 (with misses, reteach screens teach9/we9) with G2FAILB=1: 8 of 8 runs passed. Looked at hook, we1, practice, check and teach9/we9 screens at both sizes. Checked every generator range, key and why line by hand (cback hop 1-3 within 1-20, slip, apples reteach; addsub sums to 9, take-away 4-10, oops; miss to-10, past-10, subtract, story, oops, stones reteach; ten crate splits, sums 11-17, oops, stones reteach). Read the first review and checked each must-fix against the code and the screens.",
+  "lessons": {
+    "g1-math/cback": {
+      "scores": { "feel": 4, "words": 4, "teach": 5, "answers": 5, "pair": 4 },
+      "notes": {
+        "feel": "Stones 1-20 are the number line and he taps each landing stone; clear and alive. Still: 11 sits front-left under 10 at the back-right, and the stones are about 28px at 390 wide.",
+        "words": "Short and plain ('Do not count it', 'Hop on 2'). Check pad item (c - 3) still explains with 'Start at c. Count back 3' which is fine now (no Eli/stone talk).",
+        "teach": "Fixed: teach3/we3 now teach count ON (7 + 2, then 11 + 3) next to count back (12 - 3, 10 - 2 and 9 - 3), one thing at a time, mistake taught head-on and tested by Eli's slip. Reteach with apples is a different picture and method.",
+        "answers": "All keys and why lines right across every range (hop back 1-3 from 4-20, on from 4-14 to at most 17, slip lands 5-17, pad 13-19 minus 3). Reteach apples why is now about apples ('14 apples. Take away 3: 13, 12, 11. 11 are left'), as seen on cback-390-047-we9.png: fixed.",
+        "pair": "Lesson now teaches on and back, matching Sky Bridges C1 (count on 4-12 by 1-3, back 5-15 by 1-3). Small gap: the lesson practises back from 20 and C1 stops at 15."
+      },
+      "mustFix": [],
+      "suggest": [
+        "Bigger stones or a 44px tap area at 390; draw 11 under 10 (snake) or add an arrow so counting back across ten does not jump across the yard.",
+        "Add a back-to-20 level to Sky Bridges (or note C1 to 15 is accepted).",
+        "Done screen: let the hops he made show."
+      ],
+      "pass": true
+    },
+    "g1-math/addsub": {
+      "scores": { "feel": 4, "words": 4, "teach": 4, "answers": 5, "pair": 4 },
+      "notes": {
+        "feel": "Put or take pumpkins by the sign, Check, the picture is the math. At 390 the pumpkins fit the tray (addsub-390-014). The runline 'Tap the pile to put. Tap one to take.' is the same for every question.",
+        "words": "Short and plain. Reteach hint now reads 'Plus: hop on.' / 'Minus: hop back.' in words, fixed. The reteach watch line still ends '+ would hop on. - hops back.' (symbols, but also said in words).",
+        "teach": "Take away first (9 - 4, 8 - 3), then read the sign (6 + 3 watch, 7 - 2 together). The watch for the sign shows only a plus, so he never sees the sign flip the action in a demo; the contrast comes in practice. Reteach on stones is a different picture and method.",
+        "answers": "All keys and why lines right (sums 2-9 so no overflow past 10 places, take away 4-10 minus 1 to a-1, oops 6-9 minus 2-3 with 'Eli added' why, pad p0-p1). Reteach hops on 3-6 by 2-3 and back 6-10 by 2-3 stay on the stones.",
+        "pair": "Now lv 'S1,C1': S1 is take away within 10 and C1 mixes + and - cards with the sign shown, so reading the sign is practised and the game no longer goes past 10 first. Adding 4-9 within 10 is only partly covered (C1 adds 1-3), a small gap."
+      },
+      "mustFix": [],
+      "suggest": [
+        "Second watch: show 6 + 3 then 6 - 3 on the same pumpkins so he sees the sign flip the action.",
+        "A mixed +/- level within 10 in Sky Bridges would close the pair fully."
+      ],
+      "pass": true
+    },
+    "g1-math/miss": {
+      "scores": { "feel": 4, "words": 4, "teach": 4, "answers": 5, "pair": 4 },
+      "notes": {
+        "feel": "Fixed: the running 'a and N more' count no longer shows above the keypad; the runline says 'Tap the basket to put one bunch.' and 'Count only the ones you put' (miss-1366-006-we1.png), so he counts the places himself. The check leaves empty places showing. The stones reteach's pad screen now keeps the stones, the gold start and the blue hop numbers (miss-390-045-we9.png): fixed.",
+        "words": "Plain and short ('Fill every place', 'Count only the new ones').",
+        "teach": "8 + ? = 13 then 12 - 9 by filling up, each watch then together; the idea is right and he has to count now. Reteach on stones is a different method and keeps the picture.",
+        "answers": "All keys and why lines right across every generator (to 10: start 3-8; past 10: total 11-16, start 3-9 and below the total; subtract: start t-7 to 9; story: total 10-15, start up to 13 with up to 15 places; oops: start 7-9, total 12-15; stones reteach hops 2-4 from 6-10). The 'Eli wrote the total' why is right.",
+        "pair": "Opens A7 'Missing piece' (a + ? = total, missing 2-9, total 5-18), the lesson's main form and range. The take-away-by-adding-up form (13 - 8) is taught but not in the game, a small gap."
+      },
+      "mustFix": [],
+      "suggest": [
+        "Colour the grapes he puts differently so 'count only the new ones' is visible; the pile still stops at exactly the right number, which tells him the count.",
+        "Give miss its own lv (A7) in PV.run so the pair does not depend on the half.js default."
+      ],
+      "pass": true
+    },
+    "g1-math/ten": {
+      "scores": { "feel": 4, "words": 4, "teach": 4, "answers": 5, "pair": 4 },
+      "notes": {
+        "feel": "The crate with live 'on the grass' tag is the best act in the unit. At 390 the two tags now sit above the crate and the grass row without covering pumpkins (ten-390-012-practice.png).",
+        "words": "Plain: 'It needs 1 more', 'Only 3 are left. I add only those', 'Fill the crate first.'",
+        "teach": "Make a ten (9 + 4) and together (9 + 6), add only the rest (7 + 6) and together (8 + 5); the mistake (adding the whole second number to 10) is taught and tested. Stones reteach is a different method.",
+        "answers": "All keys and why lines right (first 7-9, second so the sum is 11-17, the crate never overflows, the why 'a needs g to make 10. b is g and b-g. 10 + (b-g) = sum' is right in every case; oops lines '8 + 5 = 15' and 'only 1-... left' are right; reteach a 7-9 with b to 6).",
+        "pair": "Now lv 'A3,A5': A3 'Make 10' then A5 'Add 8 and 9', whose facts (8 + 5, 9 + 4) are exactly the make-a-ten sums. Good climb, small gap: A5 uses only 8 and 9, the lesson also does 7 + 6."
+      },
+      "mustFix": [],
+      "suggest": [
+        "In the check, the pad appears at once so he may type without moving a pumpkin; fine for a check.",
+        "Add 7 to the game facts if a level exists."
+      ],
+      "pass": true
+    }
+  },
+  "unit_notes": [
+    "All four reach Done at 1366 and 390 with misses and open the reteach (teach9/we9): 8 of 8 passed.",
+    "Remaining small items across all four are suggestions only: stones at about 28px on a phone, stone 11 under 10 not 11 beside 10, empty yard on the Done screen."
+  ]
+}
