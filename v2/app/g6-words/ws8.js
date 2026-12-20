@@ -21,7 +21,7 @@ SENT: {
  illegal: 'It is ___, against the law, to drive through a red light.', illogical: 'His idea was ___: it made no sense.', illegible: 'His messy writing was ___.',
  irregular: 'The rock had an ___ shape.', irresponsible: 'It was ___ to leave the gate open.', irrelevant: 'That fact is ___ to our question.'
 },
-CLUE: { illegible: 'too messy to read', irregular: 'not even in shape', impatient: 'not able to wait calmly', illogical: 'not making sense', inactive: 'not moving or working now', immature: 'acting younger than your age' },
+CLUE: { illegible: 'too messy to read', irregular: 'not even in shape', impatient: 'not able to wait calmly', illogical: 'not making sense', inactive: 'not moving or working now', immature: 'not grown up yet' },
 RHY: [ ['eagle', ['illegal', 'legal'], ['leg', 'irregular']], ['night', ['impolite', 'polite'], ['note', 'inactive']] ],
 warm: [ ['reverse', 'Abba put the car in reverse.'], ['depend', 'You can depend on me.'] ],
 review: [ ['dishonest', 'It is wrong to be dishonest.'], ['misjudge', 'Do not misjudge a new friend.'] ],

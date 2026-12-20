@@ -72,7 +72,8 @@ Places: P1 newsroom headline board (blank) · P2 print room: type case and compo
 - **Fixed 2026-12-20 (g7-words/ws14):** the sort pile said "kilo, milli: a thousand"; milli is a thousandth. Pile, hint and point line now say both. The sentence "One drop of water is about one milliliter" was false (a drop is about 0.05 mL); now "The dropper holds one milliliter of water."
 - **Fixed 2026-12-20 (g7-words/ws10):** "quite" sat in a pile called "small linking words"; quite is not a linking word. The pile is now "small words: compare, next, very" (than, then, quite). Snowline label added in `mk-ws.js`; `ws-bank.js` rebuilt (it also picked up other seats' unit edits: WS2, G4U15-25).
 - **Fixed 2026-12-20, sentences that fit two words of the same unit** (the game shows them as gates side by side): g6 ws8 immature / impolite / illegal ("It is ___ to ..." fit several), g6 ws12 present (absent fit too) and brilliant (distant fit too), g6 ws13 competitive (repetitive fit too); g6 ws16 forgotten made natural; g7 ws7 sanity and serenity lines had figures of speech, now plain.
-- **Checked, all right:** every sort pile, every fill-in sentence and every "Who's right?" answer of g6-words ws1-16 and g7-words ws1-14. Not yet checked: clues, rhymes, the proofreading paragraphs.
+- **Checked, all right:** every sort pile, every fill-in sentence and every "Who's right?" answer of g6-words ws1-16 and g7-words ws1-14. Also checked 2026-12-20: every clue, rhyme, two-picture line and proofreading paragraph (each wrong word appears once in its paragraph). Fixed: g7 ws13 rhyme 'pact' had 'packed' as a wrong choice (it rhymes); g7 ws14 said a pizza slice is a polygon (its crust is curved), now the six-sided middle of `color-wheel`; g6 ws8 clue for immature matches both uses ("not grown up yet").
+- **Still to fix with the cast cards (WS6-3):** g7 ws10 uses `g1-tooth-p1` (Level 1 boys, Shmuli and Eli) for loose/lose.
 
 - (to be filled as each unit is read.)
 

@@ -20,7 +20,7 @@ SENT: {
  attach: 'Please ___ the picture to the letter.', attempt: 'He will ___ to climb the rope.', attract: 'Flowers ___ bees.', attend: 'All the boys will ___ the siyum.'
 },
 CLUE: { accurate: 'exactly right', accompany: 'to go along with someone', applause: 'clapping', attract: 'to pull toward', appoint: 'to choose someone for a job', attempt: 'to try' },
-RHY: [ ['count', ['account', 'amount'], ['accent', 'county']], ['peer', ['appear', 'cheer'], ['apple', 'pear']], ['pact', ['attract', 'fact'], ['attach', 'packed']] ],
+RHY: [ ['count', ['account', 'amount'], ['accent', 'county']], ['peer', ['appear', 'cheer'], ['apple', 'pear']], ['pact', ['attract', 'fact'], ['attach', 'pack']] ],
 warm: [ ['advise', 'I advise you to wear a coat.'], ['breathless', 'After the race, he was breathless.'] ],
 review: [ ['musician', 'The musician played the piano.'], ['vision', 'Glasses help his vision.'] ],
 heart: [ ['guarantee', 'The watch has a guarantee.'], ['yacht', 'A yacht sailed by.'] ],
