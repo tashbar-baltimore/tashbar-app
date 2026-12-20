@@ -1,4 +1,6 @@
-# Order GAME-E5-4 (2026-12-17) · status: DRAFT, NOT SENT (the image account's address is not in this session; any session that has it: send this as written, then mark SENT with the thread)
+# Order GAME-E5-4 (2026-12-17) · status: DONE (all 8 in art/; 7 in use in the yard, see below)
+
+**USED 2026-12-20 (seat M3):** crane (tower, its own treadwheel; the boom stays in code), scaffold (both sides of the gate), house-new (the 5 houses of the new quarter), gate-arch (the finished gate when the keystone goes in, the family walks through), goldencity-2b (the far city's right half), quarry (the Quarry opening), little-cart (the Tiny Yard opening and The Little Cart's win card). NOT used: wagon-side; a painted side would cover the bottom of his load (the numbers he works with stay in view, GREAT-GAMES 'never at the cost of the learning'); the 3D wagon stays.
 
 **ARRIVED 2026-12-20 ~04:00 UTC (email reply), lines 1-4 IN THE LIBRARY** (`game-e5-wagon-side`, `game-e5-crane`, `game-e5-scaffold`, `game-far-goldencity-2b`; the city strip came on white, its sky made transparent to match `-1`). Checked by the HoS's session: match their lines, no text, no people, no domes. Lines 5-8 did not come in this reply. Next: seat M3 puts them in `v2/app/games/yard/world.js` in place of the code boxes.
 
