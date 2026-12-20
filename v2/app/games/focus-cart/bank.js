@@ -6,6 +6,8 @@
    second level on, 1 fact in 5 comes from an earlier level (mixed review, GREAT-GAMES 11). Load order: sky bank, focus.js, this file. */
 (function () {
   var SB = window.SKYBANK, F = window.FOCUS;
+  var NONE = { level: function () { return null; }, item: function () { return null; } };   /* read alone (v2/tests/half.js): the levels only */
+  if (!SB) SB = NONE;
   var LV = [
     { id: 'T1', lesson: 'g3-math/times1', skill: 'MATH.OPS.L04.04', name: 'Times 0, 1, 2, 5 and 10', sky: ['M1', 'M2', 'M3'], review: [] },
     { id: 'T2', lesson: 'g3-math/times2', skill: 'MATH.OPS.L04.05', name: 'Times 3, 4 and 6', sky: ['M4', 'M5', 'M6'], review: ['M2', 'M3'], min: 2 },
