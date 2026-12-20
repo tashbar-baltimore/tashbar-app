@@ -340,10 +340,11 @@
     'grammar/g4-25': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.24', does: 'describing words: find the adjective' },
     /* Grade 3 Math, times and divide facts -> The Sky Bridges (v2/app/games/sky-bridges, levels by rung in its bank.js) */
     'g3-math/div1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.07', does: 'share or make groups' },
-    'g3-math/times1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.04', does: 'times 0, 1, 2, 5 and 10' },
-    'g3-math/times2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.05', does: 'times 3, 4 and 6' },
-    'g3-math/times3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.06', does: 'times 7, 8 and 9' },
-    'g3-math/times4': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.01', does: 'every times fact to 10 × 10' },
+    /* the times lessons -> The Fruit Cart (row C-FOCUS, HoS 2026-12-20: the first focus-training game; v2/app/games/focus-cart) */
+    'g3-math/times1': { game: 'focus-cart', name: 'The Fruit Cart', skill: 'MATH.OPS.L04.04', does: 'catch times 0, 1, 2, 5 and 10' },
+    'g3-math/times2': { game: 'focus-cart', name: 'The Fruit Cart', skill: 'MATH.OPS.L04.05', does: 'catch times 3, 4 and 6' },
+    'g3-math/times3': { game: 'focus-cart', name: 'The Fruit Cart', skill: 'MATH.OPS.L04.06', does: 'catch times 7, 8 and 9' },
+    'g3-math/times4': { game: 'focus-cart', name: 'The Fruit Cart', skill: 'MATH.OPS.L04.01', does: 'catch every times fact to 10 × 10' },
     'g3-math/div2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.02', does: 'divide facts' },
     'g3-math/sq1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.11', does: 'square facts' },
     'g3-math/div3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.02', does: 'divide by 2, 5 and 10' },
@@ -502,6 +503,7 @@
     'word-tower': { name: 'The Word Tower', pic: '/pics/core-c45-b5-cover.webp', alt: 'A lighthouse on iron legs in a stormy bay at night' },
     'market': { name: 'Market Street', pic: '/pics/g1-market-square-bg.webp', alt: 'A market square with fruit stalls under striped awnings' },
     'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' },
+    'focus-cart': { name: 'The Fruit Cart', pic: '/pics/g1-harvest-market-bg.webp', alt: 'A farm market with crates of fruit and a wooden cart' },
     'bakery': { name: 'The Bakery', pic: '/pics/core-c45-p-bakery.webp', alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery' }
   };
   /* the family's game when nothing names one (a lesson builder fills `game` in its data; this is only the safety net) */
