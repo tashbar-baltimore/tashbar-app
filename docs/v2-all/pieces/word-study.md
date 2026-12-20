@@ -12,7 +12,7 @@
 | K | none (letters and sounds live in `k-abc/` and K Kriyah) | - | - | - |
 | 1 | 21 | 21 | 21 | 0 (all on the S1 list) |
 | 2 | 30 | 30 | 25 (U26-30 missing) | 0 |
-| 3 | **none** (her Grade 3 book never arrived: file too big, PLAN.md S3) | 0 | 0 | - |
+| 3 | 28 (our own, seat WS3, 2026-12-20: `khaver-core/sources/spelling-g3-ours.md`) | 0 | 0 | - |
 | 4 | 28 | 28 | 28 | 0 |
 | 5 | 28 | 28 | 28 | 0 |
 | 6 | 16 | 16 | 16 | 0 |
@@ -50,3 +50,4 @@ All 137 built lessons are on `mistakes-baseline.json` for S1: they are the old w
 
 ## Log
 - 2026-12-20: plan written, WS1 taken (session_016N866vVn9ddNo1i3zy2wkE). HANDOFF: `pieces/word-study-HANDOFF.md`.
+- 2026-12-20: WS3 taken (session_01MRZDZMAPpXnwDoENcex7qi); 28 Level 3 rows written (program.json, spelling-g3-ours.md); scenes per unit in `pieces/word-study-WS3-HANDOFF.md`.

@@ -104,7 +104,7 @@ ANSWERED (M2, HoS 2026-12-20): "Interest is perfectly acceptable to teach about,
 |---|---|---|---|
 | WS1 | Maker upgrade (`ws-unit.js`: scene, acts, short try, reteach), then Levels K-1 | session_016N866vVn9ddNo1i3zy2wkE, lock `claude/claim-word-study-WS1`, 2026-12-20 | MOVING: plan written; maker upgrade next |
 | WS2 | Level 2 (30 units) to the bar | free | - |
-| WS3 | Level 3: write 28 rows, build them | session_01MRZDZMAPpXnwDoENcex7qi, lock `claude/claim-word-study-WS3`, 2026-12-20 | MOVING: reading; rows next |
+| WS3 | Level 3: write 28 rows, build them | session_01MRZDZMAPpXnwDoENcex7qi, lock `claude/claim-word-study-WS3`, 2026-12-20 | MOVING: 28 rows written; picture order next, lessons wait on WS1 maker |
 | WS4 | Level 4 (28) to the bar | free | - |
 | WS5 | Level 5 (28) to the bar | free | - |
 | WS6 | Levels 6-8 (30) to the bar, build Level 8 (12) | free | - |
