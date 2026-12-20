@@ -8,7 +8,7 @@ id: 'g4-ws18', skill: 'I can spell the oo sounds in moon and book.', builds: 'Un
 say: { suit: 's · ui (says /oo/) · t', tutor: 't · u (says /oo/) · t · or', suits: 's · ui (says /oo/) · t · s', crook: 'c · r · oo (as in book) · k', wood: 'w · oo (as in book) · d', good: 'g · oo (as in book) · d', foot: 'f · oo (as in book) · t' },
 groups: [
  { blank: 'oo', bin: 'oo, like moon', tap: 'oo like moon', tapSay: 'Tap the words with oo, like moon.', reSay: 'Look. This oo sounds like moon.', reTry: 'It sounds like moon, like #.', words: ['mood', 'food', 'cool', 'tooth'] },
- { blank: 'ew|ui|u', bin: 'ew, u, ui', tap: 'ew, u or ui', tapSay: 'Tap the words with ew, u or ui.', reSay: 'Look. The moon sound, spelled another way.', reTry: 'Spell it like #.', words: ['stew', 'grew', 'tutor', 'suits'] },
+ { blank: 'ew|ui|u', bin: 'ew, u, ui', tap: 'ew, u or ui', tapSay: 'Tap the words with ew, u or ui.', reSay: 'Look. The moon sound, spelled another way.', reTry: 'Not oo. It is ew, u or ui.', words: ['stew', 'grew', 'tutor', 'suits'] },
  { blank: 'oo', bin: 'oo, like book', tap: 'oo like book', tapSay: 'Tap the words with oo, like book.', reSay: 'Look. This oo sounds like book.', reTry: 'It sounds like book, like #.', words: ['crook', 'wood', 'good', 'foot'] }
 ],
 SENT: {
@@ -38,7 +38,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'At the end of a word, /oo/ is often <b>ew</b>: <b>stew</b>.', pay: 'It is ew at the end!' },
 teach: [
  { label: 'oo', title: 'Watch me spell <em>mood</em>.', parts: ['m', 'oo', 'd'], notes: ['/m/. Write <b>m</b>.', '/oo/ like moon. Write <b>oo</b>.', '/d/. Write <b>d</b>.'], end: 'Mood: m, oo, d.' },
- { label: 'ew', title: 'Now <em>stew</em>.', parts: ['s', 't', 'ew'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/oo/ at the very end. Here it is <b>ew</b>.'], end: 'The ew is often at the end: stew. (Too, zoo and blue are other ways.)' },
+ { label: 'ew', title: 'Now <em>stew</em>.', parts: ['s', 't', 'ew'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/oo/ at the very end. Here it is <b>ew</b>.'], end: 'The ew is often at the end: stew.' },
  { label: 'book oo', title: 'Now <em>crook</em>.', parts: ['c', 'r', 'oo', 'k'], notes: ['/k/. Write <b>c</b>.', '/r/. Write <b>r</b>.', 'A short /oo/, like book. It is still <b>oo</b>.', '/k/. Write <b>k</b>.'], end: 'Crook, like book: oo.' }
 ],
 who: { kind: 'who', say: 'How do you spell "suits"? Who’s right?', show: '<p class="spsent">Abba wears dark ___ on Shabbos.</p>',

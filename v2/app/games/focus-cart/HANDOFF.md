@@ -18,18 +18,18 @@ Claim: lock branch `claude/claim-game-C-FOCUS`. Work lands on `claude/v2-all` (a
 - Card `docs/v2-all/pieces/focus-cart.md` with the checklist; STATUS.md B11; /all/ button.
 
 ## Reviews so far
-- Review 1 and 2 (docs/v2-all/reviews/focus-cart.md): not ready; no wrong answers; checklist passes. Every review-1 and review-2 fix is in
-  (zoom on a quick steer with tricks, named repeat mistakes in the last 5, picture drawn for the factor the reason line names, phone n/10,
-  phone reason box full width, T2/T3 other factor 3-9, rising stretch line, the town scene: the cart rolls in and his 10 baskets go up
-  onto the stall, a strip of today's towns at each town and at the end, a camera push every 5 in a row).
+- Reviews 1-5 not ready; every fix is in (docs/v2-all/reviews/focus-cart.md). FOCUS-CART-1 art arrived and is in the game.
+- **Review 6: READY** (every GREAT-GAMES ingredient 4, 11 a-f all 4, Words 4, Feel 4, FOCUS-TRAINING checklist 7/7, no wrong answers).
+  Its non-blocking notes done after it: any fact with a 0 uses "Times 0 is always 0." (no "00" for 10 × 0), plainer "again" row line,
+  first road says "Tap a lane to move the cart.". Not done: a second picture for the roadside friend (stand, then jump).
 
 ## Next step (exact)
-1. Fresh review 3 (GREAT-GAMES 1-11 + words + feel), appended to docs/v2-all/reviews/focus-cart.md; fix every score under 4 not capped by art.
-2. When FOCUS-CART-1 arrives (Tashbar Art Inbox, issue #1489; order sent, Gmail thread 1a2948242f739f97): check each against the order,
-   add to art/pics with catalog rows (node tools/art-catalog.js), swap into BOX in game.js (cart boy sheet, fruit baskets, cart load).
-   Until then graphics are "waiting for art".
-3. Look page for the HoS (claude/v2-all-look mirror or an artifact).
-4. The BOARD.md C-FOCUS row on main still says "no money": fix it in the pull request to main when the piece goes live.
+1. Look page for the HoS: claude/v2-all-look mirror refreshed (BUILDER-PROMPT step 7); tell the HoS one line:
+   "The Fruit Cart is in the one spot: /all/ → The Fruit Cart."
+2. What the HoS sends back is fixed in the next pass.
+3. Going live: its own pull request to main (v2/ and art/ only) is opened only by a 2.0 seat allowed to (UPGRADE prompt says this
+   seat never opens one to main); the BOARD.md C-FOCUS row on main still says "no money": fix it in that pull request.
+4. Optional: a second friend picture (stand / jump on a right catch) for movement.
 
 ## Decisions
 - Side view road with 3 lanes; the fact is one row of baskets; what is in his lane when the row reaches the cart is caught.

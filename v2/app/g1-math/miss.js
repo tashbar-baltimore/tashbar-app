@@ -11,7 +11,7 @@
   var R = G1M.rnd, BG = G1M.big, Y = YARD;
   var PIC = { end: '/pics/g1-sukkah-p2.webp', endAlt: 'Shmuli stands on a step stool and hangs the paper chain across the sukkah while Eli holds the other end' };
   var SL = Y.tray(20, 12, 66), UNDER = Y.trayBox(12, 66, 7.4, 12) + Y.trayBox(53, 66, 7.4, 12);
-  var BOX = { src: Y.GRAPES, x: 90, y: 86, w: 9, label: 'the grape basket: put one bunch', cue: 'Tap the basket to put one bunch.' };
+  var BOX = { src: Y.GRAPEBASKET, x: 90, y: 86, w: 9, label: 'the grape basket: put one bunch', cue: 'Tap the basket to put one bunch.' };
   var W = function (a, t) { return a + ' and ' + (t - a) + ' more make ' + t + '. You put <b>' + (t - a) + '</b>.'; };
   /* a bunches there, t places in all (only t places show); he fills them, then writes how many he put */
   var fill = function (a, t, say, qsay, why, sub) { return Y.fruit({ op: '+', a: a, b: t - a, n: t - a, slots: SL.slice(0, t), pieces: [Y.GRAPES], pile: BOX, underHtml: UNDER, qleave: true, hideCount: true,

@@ -9,9 +9,9 @@ say: { funniest: 'funny: y to i, + est', skipping: 'skip + p + ing', saving: 'sa
  replied: 'reply: y to i, + ed', cried: 'cry: y to i, + ed', carried: 'carry: y to i, + ed', tried: 'try: y to i, + ed',
  easily: 'easy: y to i, + ly', prettily: 'pretty: y to i, + ly', happily: 'happy: y to i, + ly', busily: 'busy: y to i, + ly' },
 groups: [
- { blank: 'er$|est$', bin: '+ er, est', tap: 'er or est', tapSay: 'Tap the words that compare.', reSay: 'Look. The y turned to i, then er or est.', reLit: 'i(?=(er|est)$)', reTry: 'Change y to i, then add the ending, like #.', words: ['funnier', 'merrier', 'happier', 'tiniest'] },
- { blank: 'ed$', bin: '+ ed', tap: 'ed', tapSay: 'Tap the words for what was done.', reSay: 'Look. The y turned to i, then ed.', reLit: 'ied$', reTry: 'Change y to i, then add ed, like #.', words: ['replied', 'cried', 'carried', 'tried'] },
- { blank: 'ly$', bin: '+ ly', tap: 'ly', tapSay: 'Tap the words that tell how.', reSay: 'Look. The y turned to i, then ly.', reLit: 'ily$', reTry: 'Change y to i, then add ly, like #.', words: ['easily', 'prettily', 'happily', 'busily'] }
+ { blank: 'i(er|est)$', bin: '+ er, est', tap: 'er or est', tapSay: 'Tap the words that compare.', reSay: 'Look. The y turned to i, then er or est.', reLit: 'i(?=(er|est)$)', reTry: 'Change y to i, then add the ending, like #.', words: ['funnier', 'merrier', 'happier', 'tiniest'] },
+ { blank: 'ied$', bin: '+ ed', tap: 'ed', tapSay: 'Tap the words for what was done.', reSay: 'Look. The y turned to i, then ed.', reLit: 'ied$', reTry: 'Change y to i, then add ed, like #.', words: ['replied', 'cried', 'carried', 'tried'] },
+ { blank: 'ily$', bin: '+ ly', tap: 'ly', tapSay: 'Tap the words that tell how.', reSay: 'Look. The y turned to i, then ly.', reLit: 'ily$', reTry: 'Change y to i, then add ly, like #.', words: ['easily', 'prettily', 'happily', 'busily'] }
 ],
 SENT: {
  crying: 'The baby is ___ again.',
@@ -28,11 +28,11 @@ heart: [ ['friend', 'My friend helped me.'], ['buy', 'We buy challah on Friday.'
    word on the tablecloth; baskets of mishloach manos fill the table. */
 scene: { pic: '/pics/ws4-sc-purim-seudah.webp', alt: 'The Purim seudah: Abba and the boys in costumes at the table, four empty baskets in front',
  places: [ { x: 16, y: 74, w: 22, h: 22 }, { x: 39, y: 74, w: 22, h: 22 }, { x: 61, y: 74, w: 22, h: 22 } ],
- at: { x: 50, y: 93, w: 60 },
+ at: { x: 50, y: 84, w: 60 },
  grows: { pieces: ['/pics/ws-w-basket.webp'], size: 7, n: 6, path: [[76, 66], [96, 66], 0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
-sortSay: 'Hear each word. Put it in its basket.', sortHint: 'Compares? Already happened? Tells how?',
+sortSay: 'Hear each word. Put it in its basket.', sortHint: 'Tap 🔊. Which ending do you hear?',
 hook: { label: 'The Purim seudah', title: 'When y turns to i.', pic: '/pics/ws4-sc-purim-seudah.webp', alt: 'Abba and the boys in costumes at the Purim seudah',
  pair: [ { text: 'We sang <b>happily</b>.' },
          { text: 'It was the <b>funniest</b> joke.' } ],
@@ -42,7 +42,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'er', title: 'Watch me spell <em>funnier</em>.', parts: ['funn', 'i', 'er'], notes: ['The base word is <b>funny</b>. Before the y is n, not a vowel.', 'So change y to <b>i</b>.', 'Add <b>er</b>.'], end: 'Funny → funnier.' },
  { label: 'ed', title: 'Now <em>replied</em>.', parts: ['repl', 'i', 'ed'], notes: ['The base word is <b>reply</b>. Before the y is l, not a vowel.', 'Change y to <b>i</b>.', 'Add <b>ed</b>.'], end: 'Reply → replied.' },
- { label: 'ly', title: 'Now <em>easily</em>.', parts: ['eas', 'i', 'ly'], notes: ['The base word is <b>easy</b>. Before the y is s, not a vowel.', 'Change y to <b>i</b>.', 'Add <b>ly</b>.'], end: 'Easy → easily. But crying keeps its y!' }
+ { label: 'ly', title: 'Now <em>easily</em>.', parts: ['eas', 'i', 'ly'], notes: ['The base word is <b>easy</b>. Before the y is s, not a vowel.', 'Change y to <b>i</b>.', 'Add <b>ly</b>.'], end: 'Easy → easily. Before ing, keep the y: crying.' }
 ],
 who: { kind: 'who', say: 'How do you spell "carried"? Who’s right?', show: '<p class="spsent">Abba ___ the heavy box.</p>',
  opts: [ { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'carried' }, { name: 'Dovid', pic: '/pics/core-c45-cast-dovid.webp', say: 'carryed' } ], right: 0, c: 'caried',

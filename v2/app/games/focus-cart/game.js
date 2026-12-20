@@ -191,10 +191,10 @@
      double, 7 = 5 rows and 2 more rows, 6 = times 3 then double, 4 = double and double again, 3 = double and one more row) */
   function way(it, force) {
     var a = it.a, b = it.b, T = { T1: [10, 5, 2, 1, 0], T2: [6, 4, 3], T3: [9, 8, 7] }[LV.id] || [9, 8, 7, 6, 4, 3, 5, 2, 10, 1, 0];
-    var k = force != null && (force === a || force === b) ? force : T.filter(function (n) { return n === a || n === b; })[0]; if (k == null) k = Math.min(a, b);
+    var k = force != null && (force === a || force === b) ? force : T.filter(function (n) { return n === a || n === b; })[0]; if (k == null) k = Math.min(a, b); if (a === 0 || b === 0) k = 0;   /* any fact with a 0: the lesson's rule */
     var c = k === a ? b : a, r = a * b;
     switch (k) {
-      case 0: return { rows: 0, cols: c, steps: ['0 rows of ' + c + ' is nothing.', a + ' × ' + b + ' = 0.'] };
+      case 0: return { rows: 0, cols: c, steps: ['Times 0 is always 0.', a + ' × ' + b + ' = 0.'] };
       case 1: return { rows: 1, cols: c, steps: ['1 row of ' + c + ' is just ' + c + '.'] };
       case 2: return { rows: 2, cols: c, steps: ['Double ' + c + '.', c + ' + ' + c + ' = ' + r + '.'] };
       case 5: return { rows: 5, cols: c, steps: ['10 × ' + c + ' = ' + 10 * c + '.', 'Half of ' + 10 * c + ' is ' + r + '.'] };
@@ -311,7 +311,7 @@
     panel.querySelector('.st-go').onclick = function () { K.hush(); cover.remove(); G.mode = 'play'; session.go(); if (stuck) P.step = 0; next(200); };
   }
   /* the same fact (or the same kind of mistake) twice: the gold button opens the lesson's way */
-  var KIND = { next: 'You took the wrong number of rows again.', swap: 'You turned the digits around again.', add: 'You added again. This is times.' };
+  var KIND = { next: 'Again one row too many or too few. Count the rows.', swap: 'You turned the digits around again.', add: 'You added again. This is times.' };
   function again(it, kind, o, prev) {   /* one line, 10 words at most, that names this mistake; "again" only when it really is the same */
     var d = Number(o.v) - it.a * it.b, pd = prev ? Number(prev.v) - prev.r : null;
     if (kind === 'swap' || kind === 'add' || kind === 'next') return KIND[kind];
@@ -435,6 +435,7 @@
     { var f = document.createElement('img'); f.className = 'fc-friend'; f.src = pic(KIDS[G.road % KIDS.length]); f.alt = 'A friend cheers by the road';
       road.appendChild(f); G.friend = f; f.addEventListener('animationend', function () { f.classList.remove('fc-cheer'); }); }
     var say = G.lastRoad ? 'The last road! Each right basket lights a lamp.' : { friend: 'A friend waits on this road.', gold: 'Gold baskets! Take one only if it is right.', lamps: 'Each right basket lights a lamp.', plain: '' }[G.twist];
+    if (G.road === 0) say = prefs.steer && prefs.speed ? 'Tap a lane to move the cart.' : 'Tap the right basket.';   /* the first road: how to play */
     if (G.lastRoad) K.music.play('game-music-boss');
     if (say) setTimeout(function () { S.banner('<b>' + say + '</b>'); S.speak(say); }, 300);
   }
