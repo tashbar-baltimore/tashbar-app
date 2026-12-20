@@ -342,7 +342,7 @@
   }
   function wrong(el, v, line) {
     cur.missed = true; R.zoom = 0; $('#play').classList.remove('bk-zoom'); S.wrong(el); hud(); R.crumbs++; shelf();
-    say(TZVI.wrong[R.k % TZVI.wrong.length], 'sad'); var tz = $('#tz'); if (tz) { tz.classList.remove('bk-thop', 'bk-tsag'); void tz.offsetWidth; tz.classList.add('bk-tsag'); } snd('game-sfx-soft-miss', 0.5);
+    say(TZVI.wrong[R.k % TZVI.wrong.length], 'sad'); var tz = $('#tz'); if (tz) { tz.classList.remove('bk-thop', 'bk-tsag'); void tz.offsetWidth; tz.classList.add('bk-tsag'); } var wk = $('#walk'); if (wk) { wk.classList.remove('wait', 'go'); void wk.offsetWidth; wk.classList.add('wait'); } snd('game-sfx-soft-miss', 0.5);
     var w = $('#work'); if (w) { w.classList.remove('bk-shake'); void w.offsetWidth; w.classList.add('bk-shake'); }
     setTimeout(function () {
       var go = function () { if (w) w.classList.add('bk-crumbs'); snd('sfx-drop-1', 0.4); setTimeout(function () { next(true); }, 450); };
@@ -358,7 +358,7 @@
     if (p) { p.textContent = n; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); }
     snd(n === BIG ? 'sfx-combo-4' : 'sfx-combo-' + (1 + R.zoom % 3), 0.5); R.tricks = (R.tricks || []).concat(n); }
   /* the family takes the box and walks out of the bakery */
-  function walk() { var k = $('#walk'); if (!k) return; k.classList.remove('go'); void k.offsetWidth; k.classList.add('go'); }
+  function walk() { var k = $('#walk'); if (!k) return; k.classList.remove('go', 'wait'); void k.offsetWidth; k.classList.add('go'); }
   function how(h, v) {
     var st = v.how || [], d = document.createElement('div'); d.className = 'bk-why';
     d.innerHTML = '<div><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="bk-q">' + esc(cur.say) + '</p><button class="bk-gold">Got it</button></div>';

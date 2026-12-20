@@ -172,3 +172,6 @@ button{font-family:inherit}
 .bk-ticket.kid { border-color: #c9302c; box-shadow: 0 0 0 4px #ffd54a, 0 0 24px 8px rgba(255,190,60,.75); animation: bk-kid 1.4s ease-in-out infinite; }
 @keyframes bk-kid { 50% { box-shadow: 0 0 0 4px #ffd54a, 0 0 34px 14px rgba(255,150,40,.85); } }
 .bk-tsag { animation: bk-tsag .7s ease; } @keyframes bk-tsag { 30% { transform: translateY(6px) rotate(-8deg); } 70% { transform: translateY(3px) rotate(4deg); } }
+/* M5-REV1: on a miss the customer steps in and waits, tapping, then steps back (the order is not lost) */
+.bk-walk.wait{animation:bk-wait 1.8s ease-in-out}
+@keyframes bk-wait{0%{left:2%;opacity:0}15%{left:6%;opacity:1}30%{transform:translateY(-5px)}45%{transform:translateY(0)}60%{transform:translateY(-5px)}75%{transform:translateY(0);opacity:1}100%{left:2%;opacity:0}}
