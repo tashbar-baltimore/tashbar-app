@@ -12,15 +12,19 @@ module.exports = async function v2signup() {
   const probe = createRuntime({ store: { books: {}, props: {} } }), ev = x => vm.runInContext(x, probe.ctx), H = (s, c) => ev('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')');
   const LADDER = JSON.parse(ev('JSON.stringify(V2_LADDER)')), APPROVED = JSON.parse(ev('JSON.stringify(V2_APPROVED)'));
 
-  /* the ladder file: only approved lessons, each with a 2.0 approver, each on LESSONS.json when that file is here; every rung key once */
+  /* the ladder file: the server gives only lessons on LESSONS.json (none while that file is not here), each with a 2.0 approver; every rung key once */
   { const names = JSON.parse(fs.readFileSync(path.join(ROOT, 'v2/APPROVERS.json'), 'utf8')).approvers.map(a => a.name);
-    const lj = path.join(ROOT, 'v2/app/lessons/LESSONS.json'), L = fs.existsSync(lj) ? JSON.parse(fs.readFileSync(lj, 'utf8')).lessons : null;
+    const lj = path.join(ROOT, 'v2/app/lessons/LESSONS.json'), L = fs.existsSync(lj) ? JSON.parse(fs.readFileSync(lj, 'utf8')).lessons : [];
     APPROVED.forEach(a => { if (!names.includes(a.approvedBy)) f('V2Ladder.js lesson ' + a.id + ' has no 2.0 approver (' + a.approvedBy + ')');
-      if (L && !L.some(x => x.id === a.id && x.page === a.page && x.approvedBy === a.approvedBy)) f('V2Ladder.js lesson ' + a.id + ' is not on v2/app/lessons/LESSONS.json');
+      if (!L.some(x => x.id === a.id && x.page === a.page && x.approvedBy === a.approvedBy)) f('V2Ladder.js gives ' + a.id + ', which is not on v2/app/lessons/LESSONS.json (run node tools/v2-ladder.js with this branch\'s LESSONS.json)');
       const S = LADDER.find(s => s.key === a.subject); if (!S || !S.rungs.some(r => r.k === a.rung)) f('V2Ladder.js lesson ' + a.id + ' sits on no rung'); });
     LADDER.forEach(S => { const seen = {}; S.rungs.forEach(r => { if (seen[r.k]) f(S.name + ' ladder has the rung ' + r.k + ' twice'); seen[r.k] = 1; }); });
     if (['MATH', 'WORDS', 'GRAMMAR', 'READING'].join() !== LADDER.map(s => s.key).join()) f('the four ladders are Math, Word study, Grammar, Reading (got ' + LADDER.map(s => s.key) + ')');
-    ok('ladder file: ' + LADDER.map(s => s.name + ' ' + s.rungs.length).join(', ') + '; ' + APPROVED.length + ' approved lessons, each with an approver' + (L ? ' and on LESSONS.json' : '')); }
+    ok('ladder file: ' + LADDER.map(s => s.name + ' ' + s.rungs.length).join(', ') + '; the server gives ' + APPROVED.length + ' approved lessons, each on LESSONS.json with an approver'); }
+  /* this test's own made-up approved list (four lessons on the Grade 2 Math rungs), so the day can be checked whatever is approved today */
+  const MADE = [1, 2, 3, 4].map(n => ({ id: 'made-up-pv' + n, title: 'Made-up Lesson ' + n, subject: 'MATH', page: 'g2-math/pv' + n + '.html', rung: '/g2-math/pv' + n + '.html', game: 'yard', gameRung: 'MADE.UP.' + n, approvedBy: 'Made-up Approver', approvedAt: '2026-12-20' }));
+  props.V2B_TEST_APPROVED = JSON.stringify(MADE);
+  if (!LADDER[0].rungs.some(r => r.k === MADE[0].rung)) f('the Math ladder has no Grade 2 Place Value rung for the made-up lessons');
 
   const per = n => (/Log/i.test(n) ? 400 : 20);
   const seed = async (book, tabs) => { await srv.bookRef(book).set({ tabs: Object.keys(tabs) });
@@ -98,11 +102,11 @@ module.exports = async function v2signup() {
   /* his day */
   const day = async () => res(await run('v2bMyDay', K.token));
   { const d = await day(), m = d && d.subjects.find(s => s.key === 'MATH'), r = d && d.subjects.find(s => s.key === 'READING'), w = d && d.subjects.find(s => s.key === 'WORDS');
-    if (!m || !m.lesson || m.lesson.id !== 'g2-math-pv1' || !m.game || m.game.id !== 'yard') f('his Math day: Place Value 1, then The Builders\' Yard (got ' + JSON.stringify(m) + ')');
+    if (!m || !m.lesson || m.lesson.id !== 'made-up-pv1' || !m.game || m.game.id !== 'yard') f('his Math day: Place Value 1, then The Builders\' Yard (got ' + JSON.stringify(m) + ')');
     else ok('his day: Math gives the next approved lesson at his level (' + m.lesson.title + '), then its game (' + m.game.name + ')');
     if (!w || w.lesson || w.note !== 'No lesson is ready at your level yet.') f('no approved lesson at his level: the subject says so plainly (got ' + JSON.stringify(w) + ')');
     if (!r || r.lesson || !r.off) f('a subject set to "not yet" gives nothing');
-    const ids = APPROVED.map(a => a.id); if (d.subjects.some(s => s.lesson && !ids.includes(s.lesson.id))) f('his day gave a lesson that is not approved');
+    const ids = MADE.map(a => a.id); if (d.subjects.some(s => s.lesson && !ids.includes(s.lesson.id))) f('his day gave a lesson that is not approved');
     if (/balance|money|cents|\$/i.test(JSON.stringify(d))) f('his day carries money'); }
   /* a boy on a rung past the approved ones gets nothing, never a fallback */
   { await run('v2bSetLevel', T.token, aid, 'MATH', '/g2-math/add1.html'); const m = (await day()).subjects.find(s => s.key === 'MATH');
@@ -110,11 +114,11 @@ module.exports = async function v2signup() {
     else ok('past the approved lessons, Math says "' + m.note + '" and never falls back');
     await run('v2bSetLevel', T.token, aid, 'MATH', PV1); }
   /* a finished lesson moves him up */
-  { const wrong = res(await run('v2bFinished', K.token, 'g2-math-pv3')); if (!wrong || wrong.moved) f('finishing a lesson that is not his next must not move him');
-    const bad = await run('v2bFinished', K.token, 'g3-math-times1'); if (!err(bad)) f('finishing a lesson that is not approved must be refused');
-    const fin = res(await run('v2bFinished', K.token, 'g2-math-pv1')), m = (await day()).subjects.find(s => s.key === 'MATH');
+  { const wrong = res(await run('v2bFinished', K.token, 'made-up-pv3')); if (!wrong || wrong.moved) f('finishing a lesson that is not his next must not move him');
+    const bad = await run('v2bFinished', K.token, 'g3-math-times1-not-approved'); if (!err(bad)) f('finishing a lesson that is not approved must be refused');
+    const fin = res(await run('v2bFinished', K.token, 'made-up-pv1')), m = (await day()).subjects.find(s => s.key === 'MATH');
     const card = res(await run('v2bBoy', T.token, aid)), row = card.log.find(x => /^finished/.test(x.why));
-    if (!fin || !fin.moved || !m.lesson || m.lesson.id !== 'g2-math-pv2' || !row) f('after Place Value 1 he moves up to Place Value 2 (got ' + JSON.stringify({ fin, m, row }) + ')');
+    if (!fin || !fin.moved || !m.lesson || m.lesson.id !== 'made-up-pv2' || !row) f('after Place Value 1 he moves up to Place Value 2 (got ' + JSON.stringify({ fin, m, row }) + ')');
     else ok('a finished lesson moves him up: next is ' + m.lesson.title + ' (' + fin.level + '), and the move is recorded'); }
   /* a teacher adds him to a class later */
   { const cls = res(await run('v2bClasses', T.token)); if (!cls || cls.classes.map(c => c.id).join() !== 'C1') f('a teacher sees only his own classes (got ' + JSON.stringify(cls) + ')');

@@ -162,6 +162,11 @@ function v2bAddToClass(token, id, classId) {
   });
 }
 
+/* the approved lessons (src/V2Ladder.js, made from LESSONS.json). The test kit's made-up databases (SELFTEST_...) may set their own made-up list. */
+function v2bApproved_() {
+  if (/^SELFTEST_/.test(String(TL.sheet))) { var t = PropertiesService.getScriptProperties().getProperty('V2B_TEST_APPROVED'); if (t) return JSON.parse(t); }
+  return V2_APPROVED;
+}
 /* ---------- his day: the next approved lesson at his level on each subject, then its game ---------- */
 var V2B_GAMES = { yard: "The Builders' Yard", 'sky-bridges': 'The Sky Bridges', snowline: 'Snowline', 'case-files': 'The Case Files', bakery: 'The Bakery', market: 'Market Street',
   'word-tower': 'The Word Tower', 'switch-yard': 'The Switch Yard', 'midbar-dash': 'Midbar Dash' };
@@ -176,9 +181,9 @@ function v2bNext_(b, S) {
   (b.done || []).forEach(function (d) { done[d] = 1; });
   if (k === V2B.NONE) return { none: true, why: 'Not part of your work yet.' };
   if (i < 0) return { why: 'Your teacher will set your level.' };
-  var g = S.rungs[i].g;
+  var g = S.rungs[i].g, AP = v2bApproved_();
   for (var j = i; j < S.rungs.length && S.rungs[j].g === g; j++) {
-    for (var a = 0; a < V2_APPROVED.length; a++) { var L = V2_APPROVED[a]; if (L.subject === S.key && L.rung === S.rungs[j].k && !done[L.id]) return { lesson: L, rung: j }; }
+    for (var a = 0; a < AP.length; a++) { var L = AP[a]; if (L.subject === S.key && L.rung === S.rungs[j].k && !done[L.id]) return { lesson: L, rung: j }; }
   }
   return { why: 'No lesson is ready at your level yet.' };
 }
@@ -195,7 +200,7 @@ function v2bMyDay(token) {
 function v2bFinished(token, lessonId) {
   var s = msSession_(token); if (s.role !== 'kid2') throw new Error('Please sign in with your code.');
   lessonId = String(lessonId || '');
-  var L = V2_APPROVED.filter(function (x) { return x.id === lessonId; })[0]; if (!L) throw new Error('That lesson is not in 2.0.');
+  var L = v2bApproved_().filter(function (x) { return x.id === lessonId; })[0]; if (!L) throw new Error('That lesson is not in 2.0.');
   return sgLock_(function () {
     var b = v2bKid_(token), S = v2bSubj_(L.subject), n = v2bNext_(b, S);
     if (!n.lesson || n.lesson.id !== L.id) return { ok: true, moved: false };

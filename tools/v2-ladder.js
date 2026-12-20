@@ -3,6 +3,8 @@
    Run it on the one-spot branch (claude/v2-all), where the 2.0 program and LESSONS.json live:
      node tools/v2-ladder.js            (writes src/V2Ladder.js)
      node tools/v2-ladder.js --check    (exit 1 if src/V2Ladder.js is not what this would write)
+     LESSONS=<file> node tools/v2-ladder.js   (the approved list from another LESSONS.json: for a server pull request to main, use main's,
+                                               so the server never gives a lesson that is not on the live 2.0 list; no file = no lessons)
    Sources (never edited here):
    - v2/app/program/data.js        the 2.0 program: each subject's skills, grade by grade (made from docs/v2-all/program/program.json)
    - v2/app/index.html MATH_ROOMS  the teaching order and unit names of Grade 2 and 3 Math (My Learning -> Math)
@@ -48,7 +50,8 @@ function build() {
     }
     subjects.push({ key, name, rungs });
   }
-  const LJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'v2/app/lessons/LESSONS.json'), 'utf8')), lessons = [];
+  const LF = process.env.LESSONS || path.join(ROOT, 'v2/app/lessons/LESSONS.json'), lessons = [];
+  const LJ = fs.existsSync(LF) ? JSON.parse(fs.readFileSync(LF, 'utf8')) : { lessons: [] };
   for (const l of LJ.lessons || []) {
     if (!l || !l.id || !l.page || !l.approvedBy) continue;
     const key = (SUBJ.find(s => s[1].toLowerCase() === String(l.subject).toLowerCase() || s[0] === String(l.subject).toUpperCase() || s[2] === l.subject) || [])[0];
