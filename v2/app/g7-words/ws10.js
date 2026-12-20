@@ -4,6 +4,7 @@
    Quiet is no noise; quite means very. The sort is by meaning (action / describing word / small word: compare, next, very), like Unit 9;
    the real work is choosing the word the sentence needs. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws10', skill: 'I can choose than or then, lose or loose.', builds: 'Unit 9: affect, effect, accept, except', teams: 'th|oo|ie|ui',
 say: { lose: 'lose: one o, says looz', losing: 'losing: lose, drop the e, add ing', loosen: 'loosen: loose, make it less tight', loosened: 'loosened: made less tight',
  loose: 'loose: two o’s, says looss, not tight', looser: 'looser: less tight', quiet: 'qui · et: two parts, no noise', quieter: 'qui · et · er: with less noise',

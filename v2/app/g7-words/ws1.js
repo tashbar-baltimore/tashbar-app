@@ -3,6 +3,7 @@
    New roots: spir means breathe (inspire, spirit); flect and flex mean bend (reflect, flexible); fract and frag mean break (fracture, fragile).
    The sort hides the root: he hears re? and picks the root by its meaning. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws1', skill: 'I can spell words with spir, flect and fract.', builds: 'Level 6 Unit 7: vert, vers and pend', teams: 'spir|flect|flex|fract|frag|tion',
 say: { inspire: 'in + spire', respiration: 're + spir + a + tion', perspire: 'per + spire', spirit: 'spir + it', aspire: 'a + spire',
  reflect: 're + flect', deflect: 'de + flect', flexible: 'flex + i + ble', inflexible: 'in + flex + i + ble',

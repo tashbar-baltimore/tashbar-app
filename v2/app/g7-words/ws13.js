@@ -4,6 +4,7 @@
    ad + count = account, ad + pear = appear, ad + tach = attach. The sort hides the doubled pair; he hears the sound after a
    and writes it twice. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws13', skill: 'I can spell words where ad becomes acc, app, att.', builds: 'Unit 12: tion, sion and cian', teams: 'cc|pp|tt',
 say: { account: 'ac + count: double c', accurate: 'ac + cu + rate: double c', accompany: 'ac + com + pa + ny: double c', accuse: 'ac + cuse: double c',
  appear: 'ap + pear: double p', approve: 'ap + prove: double p', applause: 'ap + plause: double p', appoint: 'ap + point: double p',
@@ -20,7 +21,7 @@ SENT: {
  attach: 'Please ___ the picture to the letter.', attempt: 'He will ___ to climb the rope.', attract: 'Flowers ___ bees.', attend: 'All the boys will ___ the siyum.'
 },
 CLUE: { accurate: 'exactly right', accompany: 'to go along with someone', applause: 'clapping', attract: 'to pull toward', appoint: 'to choose someone for a job', attempt: 'to try' },
-RHY: [ ['count', ['account', 'amount'], ['accent', 'county']], ['peer', ['appear', 'cheer'], ['apple', 'pear']], ['pact', ['attract', 'fact'], ['attach', 'packed']] ],
+RHY: [ ['count', ['account', 'amount'], ['accent', 'county']], ['peer', ['appear', 'cheer'], ['apple', 'pear']], ['pact', ['attract', 'fact'], ['attach', 'pack']] ],
 warm: [ ['advise', 'I advise you to wear a coat.'], ['breathless', 'After the race, he was breathless.'] ],
 review: [ ['musician', 'The musician played the piano.'], ['vision', 'Glasses help his vision.'] ],
 heart: [ ['guarantee', 'The watch has a guarantee.'], ['yacht', 'A yacht sailed by.'] ],

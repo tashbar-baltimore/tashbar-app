@@ -3,6 +3,7 @@
    New roots: mono means one (monorail); poly and multi mean many (polygon, multiply); kilo means a thousand (kilogram) and milli
    means a thousandth part (millimeter). The sort hides the root: he hears it and picks one, many, or a thousand and a thousandth. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws14', skill: 'I can spell words with mono, poly, multi, kilo, milli.', builds: 'Unit 13: ad becomes acc, app, att', teams: 'mono|poly|multi|kilo|milli',
 say: { monorail: 'mono + rail', monotone: 'mono + tone', monologue: 'mono + logue', monogram: 'mono + gram',
  polygon: 'poly + gon', multiply: 'multi + ply', multitude: 'multi + tude', multicolored: 'multi + col + ored',
@@ -26,7 +27,7 @@ heart: [ ['ninety', 'Zeidy is ninety years old.'], ['height', 'Measure his heigh
 sortSay: 'Sort by the number root.', sortHint: 'Tap 🔊. One, many, or a thousand and a thousandth?',
 hook: { label: 'Number roots', title: 'One, many, a thousand.', pic: '/pics/kitchen-scale-with-bowl.webp', alt: 'A digital kitchen scale with a steel bowl on top',
  pair: [ { text: 'The scale shows one <b>kilogram</b> of flour.', pic: '/pics/kitchen-scale-with-bowl.webp', alt: 'A digital kitchen scale with a steel bowl on top' },
-         { text: 'Each slice is a shape with three sides: a <b>polygon</b>.', pic: '/pics/cheese-pizza-basil.webp', alt: 'A round pizza with tomato sauce, cheese and green basil leaves' } ],
+         { text: 'The middle shape has six straight sides: a <b>polygon</b>.', pic: '/pics/color-wheel.webp', alt: 'A color wheel: a ring of colors around a six-sided shape' } ],
  point: 'Mono is one. Poly and multi are many. Kilo is a thousand. Milli is a thousandth.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The rainbow was ___.</p>', opts: ['multicolored', 'multycolored'], right: 0, n: 'i',
  why: 'multi + colored: multi ends in i. <b>multicolored</b>.', pay: 'multicolored!' },

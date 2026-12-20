@@ -7,7 +7,7 @@ Lock `claude/claim-word-study-WS6` (its own commit 5b0851643), taken 2026-12-20.
 - **Lesson for every seat:** push each lock branch from a commit of your own (`git commit --allow-empty -m "claim <seat>"` first). A lock branch pushed from the shared tip looks the same for everyone.
 
 ## The exact next step
-0. Done 2026-12-20: the world, the kit of 14 places and every act (below). Orders WS6-1 (Rabbi Rosen, Mr. Gross, 6 growing pieces) and WS6-2 (the 14 places) are written in `docs/art-orders/WS6.md` and sent; the five-boy cast picture `w48-beacon-cast` was already in the library, so no lineup was needed. When they arrive: check, bring in, catalog.
+0. Done 2026-12-20: the world, the kit of 14 places and every act (below). **The maker upgrade LANDED (WS1, CHANGES.md 2026-12-20):** a unit gets `scene: { pic, alt, grows, at, places }`, `guide`, `cast` (model: `g4-words/ws15.js`). Each g6/g7 unit goes on its place as soon as WS6-2 arrives. Orders WS6-1 (Rabbi Rosen, Mr. Gross, 6 growing pieces) and WS6-2 (the 14 places) are written in `docs/art-orders/WS6.md` and sent; the five-boy cast picture `w48-beacon-cast` was already in the library, so no lineup was needed. When they arrive: check, bring in, catalog.
 - **WS6-3 sent 2026-12-20:** five Beacon cast cards (`ws6-cast-eli/akiva/gavriel/yoni/benny`). When they arrive, swap every Level 2 boy (Avi, Chaim, Dovid, Naftali, Moshe, Shmuli, Mendy, Eli of Level 2, Yehuda, Tzvi; pics `core-f-cast-*`) in `g6-words` and `g7-words` (who, oops, par) for the Beacon boys. Who is who: `docs/art-orders/WS6.md`, WS6-3.
 
 1. List Levels 6-7 (skill, piles, words): `for g in 6 7; do for i in $(seq 1 16); do f=v2/app/g$g-words/ws$i.js; [ -f $f ] && node -e "global.WSU=c=>console.log('G$g U$i | '+c.skill+' | '+c.groups.map(g=>g.bin+': '+g.words.slice(0,4).join(' ')).join(' || '));require('./$f')"; done; done` (run from the repo root).
@@ -71,7 +71,10 @@ Places: P1 newsroom headline board (blank) · P2 print room: type case and compo
 ## Wrong answers and plain-word lines found (fix list)
 - **Fixed 2026-12-20 (g7-words/ws14):** the sort pile said "kilo, milli: a thousand"; milli is a thousandth. Pile, hint and point line now say both. The sentence "One drop of water is about one milliliter" was false (a drop is about 0.05 mL); now "The dropper holds one milliliter of water."
 - **Fixed 2026-12-20 (g7-words/ws10):** "quite" sat in a pile called "small linking words"; quite is not a linking word. The pile is now "small words: compare, next, very" (than, then, quite). Snowline label added in `mk-ws.js`; `ws-bank.js` rebuilt (it also picked up other seats' unit edits: WS2, G4U15-25).
-- **Checked, all right:** every sort pile of g6-words ws1-16 and g7-words ws1-13. Not yet checked: sentences, clues, rhymes and the "Who's right?" answers of each unit.
+- **Fixed 2026-12-20, sentences that fit two words of the same unit** (the game shows them as gates side by side): g6 ws8 immature / impolite / illegal ("It is ___ to ..." fit several), g6 ws12 present (absent fit too) and brilliant (distant fit too), g6 ws13 competitive (repetitive fit too); g6 ws16 forgotten made natural; g7 ws7 sanity and serenity lines had figures of speech, now plain.
+- **Checked, all right:** every sort pile, every fill-in sentence and every "Who's right?" answer of g6-words ws1-16 and g7-words ws1-14. Also checked 2026-12-20: every clue, rhyme, two-picture line and proofreading paragraph (each wrong word appears once in its paragraph). Fixed: g7 ws13 rhyme 'pact' had 'packed' as a wrong choice (it rhymes); g7 ws14 said a pizza slice is a polygon (its crust is curved), now the six-sided middle of `color-wheel`; g6 ws8 clue for immature matches both uses ("not grown up yet").
+- **Done 2026-12-20:** every g6/g7 unit has `guide: '/pics/guide-m68-gavriel-talk.webp'` (the Levels 6-8 guide, no longer Zaidy). Looked at g7-words/ws14 at 1366x768: Gavriel shows, no errors.
+- **Still to fix with the cast cards (WS6-3):** g7 ws10 uses `g1-tooth-p1` (Level 1 boys, Shmuli and Eli) for loose/lose.
 
 - (to be filled as each unit is read.)
 

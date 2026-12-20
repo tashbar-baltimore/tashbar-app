@@ -3,6 +3,7 @@
    New roots: voc and voke mean call (vocal, provoke); cap means take or hold (capture, capacity); cept means take (accept, intercept).
    The sort hides the root: he hears re? (revoke or receptive) and picks the root. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws3', skill: 'I can spell words with voc, cap and cept.', builds: 'Unit 2: cede, ceed and cess', teams: 'voc|voke|cap|cept',
 say: { vocal: 'voc + al', vocabulary: 'voc + ab + u + lar + y', advocate: 'ad + voc + ate', provoke: 'pro + voke', revoke: 're + voke',
  capture: 'cap + ture', capable: 'cap + a + ble', capacity: 'ca + pac + i + ty', captive: 'cap + tive',

@@ -4,6 +4,7 @@
    When the word is a person who does a job, it is cian (musician). The sion pile has only zh-sound words, so each word has one pile.
    The sort hides the ending: he hears shun or zhun and asks "is it a person?". Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws12', skill: 'I can spell words ending in tion, sion and cian.', builds: 'Unit 11: advice, advise, breath, breathe', teams: 'tion|sion|cian',
 say: { action: 'ac + tion: shun', vacation: 'va + ca + tion: shun', fraction: 'frac + tion: shun', attention: 'at + ten + tion: shun', invention: 'in + ven + tion: shun', celebration: 'cel + e + bra + tion: shun',
  vision: 'vi + sion: zhun', decision: 'de + ci + sion: zhun', explosion: 'ex + plo + sion: zhun', confusion: 'con + fu + sion: zhun', revision: 're + vi + sion: zhun', division: 'di + vi + sion: zhun',
