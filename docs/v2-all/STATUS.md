@@ -88,6 +88,21 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 | SIGNUP | **Sign up a new boy for 2.0** (one at a time; HoS 2026-12-20) | MOVING (session_01JPKZXFr3ZXoSNG8nCrq5JK): server done and tested (branch `claude/v2-signup-server`); Royal Road doors next. HANDOFF `docs/v2-all/pieces/signup.md` |
 
 ## F. Math seats (HoS 2026-12-20: "We'll 100% finish math")
+
+> **NEW (HoS 2026-12-20, later): `docs/v2-all/MATH-FINISH-PROMPT.md` takes math to the finish line.** Lessons to "Teach, practice, deepen" (seats L-K1, L-23, L-45, L-68), three action games carry the practice (G-SKI ski race, G-WATER water race, G-MOTO dirt-bike trail), F-LOOP does F4/F5/F7. No new work on The Builders' Yard, The Bakery, Market Street or the lock-filling Harbour Pilot (they keep serving their lessons until the action game has the level). Seats M1-M6 below finish their current step and move to the new seat that holds their work. Claim: lock branch `claude/claim-math-finish-<SEAT>`, then a line here.
+
+| Seat | Who | State |
+|---|---|---|
+| G-SKI | free | - |
+| G-WATER | free | - |
+| G-MOTO | free | - |
+| L-K1 | free | - |
+| L-23 | free | - |
+| L-45 | free | - |
+| L-68 | free | - |
+| F-LOOP | free | - |
+
+Old math seats (before the finish prompt):
 | Seat | What | Who | State |
 |---|---|---|---|
 | M1 | Math K-2 lessons | session_01WBvMWzA3VnZy6ERdhw9c1x, lock `claude/claim-math-M1`, 2026-12-20 | **76 of 76 K-2 lessons meet every rule** (audit.py, mistakes.js 0, fresh reviews k1m-c/d/e, m1-relook-g12; new frev and cap1). WAITS: cap1 game half (M5). Proof on the math card, HANDOFF `docs/v2-all/pieces/math-M1-HANDOFF.md` |

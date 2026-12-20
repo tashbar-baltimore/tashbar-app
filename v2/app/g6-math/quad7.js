@@ -134,11 +134,7 @@
     var steps = [{ line: 'Start in the middle: (0, 0).', path: [[0, 0]] }, { line: 'Across first: 2 left. That is −2.', path: [[0, 0], [-2, 0]] },
       { line: 'Then 3 up. That is 3.', path: [[0, 0], [-2, 0], [-2, 3]], pins: [[-2, 3, BOOTH[0][1]]] }, { line: 'The food booth is at <b>(−2, 3)</b>.', path: [[0, 0], [-2, 0], [-2, 3]], pins: [[-2, 3, BOOTH[0][1]]] },
       { line: 'Left and up is quadrant II. I, II, III, IV go round from the top right.', pins: [[-2, 3, BOOTH[0][1]]], pts: [[3, 3, 'I'], [-3, 3, 'II'], [-3, -3, 'III'], [3, -3, 'IV']] }], k = 0;
-    PV.show(sc, STAGE.say('Watch: across, then <em>up or down</em>.') + '<ol class="demo" id="dmo"></ol>');
-    var yard = function (o) { document.getElementById('pvspots').innerHTML = PV.sceneGrid({ box: BOX, min: -4, max: 4, path: o.path, pins: o.pins, pts: o.pts }); };
-    yard({});
-    var step = function () { if (k >= steps.length) { PV.next('Next'); return; } var o = steps[k++]; yard(o); document.getElementById('dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1500); };
-    PV.next('Show me', function () { document.getElementById('nav').innerHTML = ''; step(); });
+    PV.gridDemo(sc, 'Watch: across, then <em>up or down</em>.', { box: BOX, min: -4, max: 4 }, steps);
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: how far', run: function (sc) {
     G4.worked(sc, 'How far apart on <em>one line</em>?', [grid([[-3, 2, 'A'], [4, 2, 'B']]), grid([[1, -1, 'C'], [1, -5, 'D']])],
