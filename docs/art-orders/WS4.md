@@ -9,6 +9,8 @@
 **When they arrive** (Tashbar Art Inbox, issue #1489): check each against its line, add the 1600px (scenes) or 800px (cut-outs, poses) WebP to `art/pics/` as `ws4-<name>.webp` with a catalog row, then put it in its unit file.
 
 ## WS4-1: scenes, Units 1-14 (14 pictures)
+**Brought in 2026-12-20 (commit cde41d48d):** 27 of 41 are in `art/pics/` (scenes 15-28, all 7 cut-outs, all 6 poses). **Not in the project yet: scenes 1-14** (ws4-sc-shul-library, mail-cubbies, fruit-stand, kites-park, moving-truck, basement-lab, bakery-kitchen, sprinkler, snow-fort, chesed-board, zeidy-garden, sofer-desk, purim-stage, delivery-van): look in the Tashbar Art Inbox; if they are there, bring them in; if not, they have not arrived. Seat WS4 builds Units 15-28 on their scenes first.
+
 **Status: SENT 2026-12-20 ~14:40 UTC** by email to the image account (from the 2.0c school mailbox, session 01T5wrck), cast cards attached. Not arrived yet.
 
 | # | File name | Screen | Size | Exact prompt |
