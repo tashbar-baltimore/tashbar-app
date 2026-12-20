@@ -30,7 +30,7 @@
   var FRONT = { stall: [0, 'The fruit shop'], shelf: [0, 'The fruit shop'], ribbon: [1, 'The ribbon shop'], signs: [2, 'The sign-maker\'s shop'] };
   /* the tower's blank clock face in g1-clock-tower-town-bg (1100x550): centre and radius as parts of the picture */
   var FACE = { x: 0.6425, y: 0.2556, r: 0.043, w: 1100, h: 550 };
-  var RUN = 8, FINAL = 3;
+  var RUN = 8, FINAL = 3, RUSH = 3;
   var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('mk-stars') || '{}'); } catch (e) {}
@@ -108,7 +108,8 @@
   function stars(st) { return '<span class="mk-st">' + [1, 2, 3].map(function (i) { return '<em class="' + (i <= st ? 'on' : '') + '">★</em>'; }).join('') + '</span>'; }
   /* progress he keeps (GREAT-GAMES 8): every shop finished lights its lamp on the street */
   function home() { var n = 0, st = 0; B.levels.forEach(function (l) { if (STARS[l.id]) { n++; st += STARS[l.id]; } });
-    return '<b>' + n + '</b> of ' + B.levels.length + ' shops done · <b>' + st + '</b> ★'; }
+    var pk = 0; try { pk = +localStorage.getItem('mk-parcels') || 0; } catch (e) {}
+    return '<b>' + n + '</b> of ' + B.levels.length + ' shops done · <b>' + st + '</b> ★' + (pk ? ' · <img class="mk-pkic" src="' + PIC.gift + '" alt=""> <b>' + pk + '</b> parcels brought to Zeidy' : ''); }
 
   /* MARKET-1 note 1 (movement): Zeidy's wagon (the painted mkt-eli-wagon, Eli riding) rolls on to the next shop with a bounce,
      and rocks back when a miss rolls it back one shop. */
@@ -124,7 +125,7 @@
   var PK = [0, 150, 220, 300, 90, 40, 260, 180];   /* each parcel's paper a different colour: hue turns of the one painted gift */
   function load(drop) { var l = document.getElementById('load'); if (!l) return;
     l.innerHTML = Array.apply(null, Array(Math.min(R.done, RUN))).map(function (x, k) {
-      return '<img class="mk-pk' + (drop && k === R.done - 1 ? ' drop' : '') + '" src="' + PIC.gift + '" alt="" style="--h:' + PK[k % PK.length] + 'deg;left:' + (4 + (k % 4) * 13) + 'px;bottom:' + (30 + Math.floor(k / 4) * 13) + 'px">'; }).join(''); }
+      return '<img class="mk-pk' + (drop && k === R.done - 1 ? ' drop' : '') + (R.gold.indexOf(k) >= 0 ? ' gold' : '') + '" src="' + PIC.gift + '" alt="" style="--h:' + PK[k % PK.length] + 'deg;left:' + (4 + (k % 4) * 13) + 'px;bottom:' + (30 + Math.floor(k / 4) * 13) + 'px">'; }).join(''); }
   function clockPop() { var c = document.getElementById('sclock'), t = document.getElementById('sctag'), n = RUN - R.done; if (!c || !t || n <= 0) return;
     t.textContent = n + (n === 1 ? ' more errand!' : ' more errands!'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
     clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('pop'); }, 1700); }
@@ -135,7 +136,7 @@
     var l = B.by[lv]; if (!l) return map(); if (ring) { ring.dispose(); ring = null; }
     S.mount({ grower: { label: 'Errands', slots: RUN }, key: 'market' });
     lastDone = 0;
-    R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0 };
+    R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0, gold: [], rushed: false };
     var sh = SHOP[l.shop];
     $('#ui').innerHTML = '<div class="mk-play mk-s-' + l.shop + '" id="play">' +
       '<div class="mk-scene" id="scene"><img class="mk-paint" id="paint" src="' + sh.bg + '" alt="' + esc(sh.alt) + '"><div class="mk-dusk" id="dusk"></div>' + (l.shop === 'clock' ? '<svg class="mk-tower" id="tower" viewBox="-50 -50 100 100" aria-hidden="true"></svg>' : '') +
@@ -174,15 +175,19 @@
     if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#play').classList.add('mk-final'); if (K) K.music.play('game-music-boss');
       S.banner(innerWidth < 600 ? '<b>Three more!</b>' : '<b>Three more errands</b> before the clock strikes!'); }
     var e = B.make(R.lv, R.done);
-    cur = { e: e, missed: false, seq: ++R.k, a: null, t0: Date.now(), how: false };
+    /* SOMETHING NEW (GREAT-GAMES 7): errand 4 is a Rush errand: Eli points, the card goes gold; right the first time, a golden parcel */
+    var rush = R.done === RUSH && !R.rushed;
+    cur = { e: e, missed: false, seq: ++R.k, a: null, t0: Date.now(), how: false, rush: rush };
     S.item();
     var card = $('#card');
     card.innerHTML = '<div class="mk-ask"><h2>' + esc(e.ask) + '</h2><button class="mk-say" aria-label="Hear it again">🔊</button></div>' + body(e);
     wire(e, card);
-    S.speak(e.ask); say(e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
+    card.classList.toggle('mk-rushcard', rush);
+    S.speak(e.ask); say(rush ? 'A rush errand! Get it right for a golden parcel!' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
+    if (rush) { R.rushed = true; if (K) K.sound('sfx-bell-1', 0.5); S.banner('<b>Rush errand!</b>'); }
     card.querySelector('.mk-say').onclick = function () { S.speak(e.ask); };
     card.classList.remove('mk-in'); void card.offsetWidth; card.classList.add('mk-in');
-    if (R.l.shop === 'clock') tower(e.kind === 'tread' ? { hour: e.h, min: e.m === 0 ? 12 : 6 } : null);
+    if (R.l.shop === 'clock' && e.kind === 'tread') tower({ hour: e.h, min: e.m === 0 ? 12 : 6 });
   }
 
   /* ---------- the errands: what he sees and handles ---------- */
@@ -233,6 +238,8 @@
     var hh = document.getElementById(ids[0]), mh = document.getElementById(ids[1]); if (hh) hh.style.transform = 'rotate(' + g.h + 'deg)'; if (mh) mh.style.transform = 'rotate(' + g.m + 'deg)'; }
   /* the tower clock in the painting shows the same time as his clock */
   function tower(a) { var t = $('#tower'); if (!t) return; if (!a) a = cur && cur.a; if (!a) { t.innerHTML = ''; return; } var g = ang(a.hour, a.min);
+    var ln = t.querySelectorAll('line');
+    if (ln.length === 2) { ln[0].style.transform = 'rotate(' + g.h + 'deg)'; ln[1].style.transform = 'rotate(' + g.m + 'deg)'; return; }   /* the hands swing round (the CSS turns them) */
     t.innerHTML = '<line x1="0" y1="0" x2="0" y2="-24" style="transform:rotate(' + g.h + 'deg)"/><line x1="0" y1="0" x2="0" y2="-36" style="transform:rotate(' + g.m + 'deg)" class="m"/><circle r="4"/>'; }
 
   function wire(e, card) {
@@ -242,9 +249,9 @@
         var sh = ((e.h + 3 + Math.floor(Math.random() * 6)) % 12) + 1; if (sh === e.h || sh === e.h % 12 + 1) sh = (e.h + 6) % 12 + 1;
         cur.a = { hour: sh, min: e.m === 0 ? 6 : 12 }; cur.hand = 'min';
         [].forEach.call(card.querySelectorAll('.mk-hand'), function (b) { b.onclick = function () { cur.hand = b.dataset.h; [].forEach.call(card.querySelectorAll('.mk-hand'), function (x) { x.classList.toggle('on', x === b); }); }; });
-        [].forEach.call(card.querySelectorAll('.mk-num'), function (b) { b.onclick = function () { if (busy) return; cur.a[cur.hand] = +b.dataset.n; hands(cur.a); tower(); if (K) K.sound('game-sfx-click', 0.4); }; });
-        $('#ring').onclick = function () { answer({ hour: cur.a.hour, min: cur.a.min }, $('#ring')); };
-        hands(cur.a); tower();
+        [].forEach.call(card.querySelectorAll('.mk-num'), function (b) { b.onclick = function () { if (busy) return; cur.a[cur.hand] = +b.dataset.n; hands(cur.a); if (K) K.sound('game-sfx-click', 0.4); }; });
+        $('#ring').onclick = function () { if (busy) return; tower(); answer({ hour: cur.a.hour, min: cur.a.min }, $('#ring')); };
+        hands(cur.a); if (!$('#tower').innerHTML) tower();   /* the tower keeps the last time until he rings the bell (REV3 note): then it swings to his */
       } else { [].forEach.call(card.querySelectorAll('.mk-num'), function (b) { b.disabled = true; }); hands({ hour: e.h, min: e.m === 0 ? 12 : 6 }); }
     }
     if (e.kind === 'put') [].forEach.call(card.querySelectorAll('.mk-cell.sl'), function (b) { b.onclick = function () { if (busy) return; b.innerHTML = '<img src="' + PIC.pear + '" alt="The pear">'; var pr = $('#pear'); if (pr) pr.style.visibility = 'hidden'; answer(+b.dataset.v, b); }; });
@@ -271,7 +278,10 @@
     if (v.ok) {
       el && el.classList && el.classList.add('mk-ok'); S.right(el); if (!cur.missed) R.firsts++;
       if (K) { K.sound(R.l.shop === 'clock' ? 'sfx-bell-2' : R.l.shop === 'stall' ? 'sfx-coin-3' : 'game-sfx-crystal', 0.6); setTimeout(function () { K.sound('game-sfx-step', 0.4); }, 300); }
+      if (cur.rush && !cur.missed) { R.gold.push(R.done); S.banner('<b>Golden parcel!</b>'); if (K) K.sound('game-sfx-crystal', 0.7); }
       R.done++; road(); hud();
+      try { localStorage.setItem('mk-parcels', String((+localStorage.getItem('mk-parcels') || 0) + 1)); } catch (x) {}
+      if (K && !cur.missed && S.streak > 1) K.sound('sfx-combo-' + Math.min(5, S.streak - 1), 0.4);   /* the streak climbs in sound */
       var lamp = document.querySelector('.mk-lamp[data-i="' + (R.done - 1) + '"]'); if (lamp) { lamp.classList.add('flare'); }
       var fr = $('#front'); if (fr) { fr.classList.remove('yes'); void fr.offsetWidth; fr.classList.add('yes'); }   /* the shop in the street answers (3G's note for a 5) */
       say(cur.missed ? AGAIN : RIGHT[R.done % RIGHT.length], 'happy');
@@ -350,7 +360,7 @@
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   window.addEventListener('resize', place);
-  window.__market = { B: B, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray }, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
+  window.__market = { B: B, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
   /* the handoff: a 2.0 lesson opens its shop by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;
