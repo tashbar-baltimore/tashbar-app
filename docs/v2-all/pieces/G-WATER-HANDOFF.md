@@ -36,10 +36,22 @@ Fixed after it (2026-12-20):
 - Daily session: 5 runs a day, then "That is today's river" and only the map (FOCUS 2.4). Which look-alike caught him: P.slips
   (localStorage `riverrun1`), for F-LOOP F7 to send to the teacher's view.
 
+## Review 2 (docs/v2-gallery/reviews/river-rev2.json): NOT DONE, scores 3,3,4,3,4,4,3,4,3,4,3; pairs 3,4,3,3
+Bank: all items right, every why true. Fixed after it (2026-12-20):
+- each run climbs easy -> hard (bank items carry h 1-3; game.js pickRun takes a third of each, in order);
+- the same mistake twice teaches THAT mistake (help.js TEACH per level:slip) plus "This one: <rule>";
+- W1 compares only efr5's kinds (one bottom a multiple of the other); mirror channels gone; near channels vary sides (G3c clean);
+- W3 thousandths ropes and 0.5 = 0.50; W4 take away with mixed numbers, at most 10 adds + 5 takes per bottom;
+- words: no "times", no ÷ in W2, no "shot the rapids"/"pushed"/"decide", "1 mark", same-bottom compare line;
+- the gorge: rock walls close in, light darker; the harbour shul on the 3D horizon, nearer with progress; lanterns keep clear of boards.
+Still open: "no lesson opens the game" (half.js lines come only after the level passes review: the rule); recorded voices (9);
+painted scenery (4) and the painted map (8) wait on GAME-RIVER-1; one surprise per level (7).
+
 ## Next step (exact)
-1. Fresh review 2 (a NEW reviewer, not review 1's) -> `docs/v2-gallery/reviews/river-rev2.json`; fix every point under 4.
-2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9), Sefer Torah on deck (needs a model or
-   picture: ask in the next kit), painted river map/title/payoffs wait on order GAME-RIVER-1.
+1. Fresh review 3 (a NEW reviewer) -> `docs/v2-gallery/reviews/river-rev3.json`; fix every point under 4.
+2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9); painted river map/title/payoffs wait
+   on order GAME-RIVER-1. DONE since: the Sefer Torah rides on the deck (library picture kkriyah-torah, a sprite at the stern);
+   plain words on the map and end card ("pass", not "mark"; "Calm water (no speed-up, no crates)"); W4 gorge checked at 390 (9 right, 0 errors).
 3. When every point is 4+: `half.js` lines for g4-math/efr5 (W1), mix5 (W2), dec5 (W3), afr5 (W4) and the GAMES entry 'river';
    then chapter 2 (ufr6 mfr6 dfr6), chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8, then g3 frac and g6-8 integers).
 4. Picture kit GAME-RIVER-1 (8 pictures) SENT by email 2026-12-20 (`docs/art-orders/GAME-RIVER-1.md`). When they arrive in the Art
