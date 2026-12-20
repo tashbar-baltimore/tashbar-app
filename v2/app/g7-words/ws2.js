@@ -4,6 +4,11 @@
    The thing word uses cess: succeed, success; proceed, process.
    The sort hides the ending: pro? can be proceed or process, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
+ places: [ { x: 31, y: 81, w: 12, h: 12 }, { x: 44, y: 81, w: 12, h: 12 }, { x: 57, y: 81, w: 12, h: 12 } ],
+ at: { x: 45, y: 25, w: 34 },
+ grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
+cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws2', skill: 'I can spell words with cede, ceed and cess.', builds: 'Unit 1: spir, flect and fract', teams: 'cede|ceed|cess',
 say: { precede: 'pre + cede', recede: 're + cede', concede: 'con + cede', secede: 'se + cede',
@@ -38,13 +43,13 @@ teach: [
  { label: 'cess', title: 'Now <em>success</em>.', parts: ['suc', 'cess'], notes: ['The name of the thing uses <b>cess</b>.', 'Succeed, success.'], end: 'suc + cess: success.' }
 ],
 who: { kind: 'who', say: 'How do you spell "recede"? Who’s right?', show: '<p class="spsent">The water will ___ when the tide goes out.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'recede' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'receed' } ], right: 0, c: 'recead',
+ opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'recede' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'receed' } ], right: 0, c: 'recead',
  why: 'Only exceed, proceed and succeed use ceed. <b>recede</b>.', pay: 'Eli knew the three!', hint: 'Is it one of the three ceed words?' },
 we3: { w: 'proceed', hint: 'It is pro, then ceed.' },
 par: { who: 'Pinny', pic: '/pics/chick-hatching-egg.webp', alt: 'A baby chick coming out of a brown egg',
  text: 'We watched a chick hatch. The proces was slow. First the shell had a crack. Then the chick tried to succede. One crack had to preceed the next. At last it got axess to the air. What a sucess! We waited for resess to tell our friends.',
  fix: [['proces', 'process'], ['succede', 'succeed'], ['preceed', 'precede'], ['axess', 'access'], ['sucess', 'success'], ['resess', 'recess']] },
-oops: { say: 'Avi spelled proceed as procede. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+oops: { say: 'Akiva spelled proceed as procede. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
  wrote: 'Please <b>procede</b> to the next room.', opts: ['Proceed is one of the three ceed words.', 'Proceed starts with b.', 'Proceed ends in ss.'], right: 0, n: 'e',
  why: 'pro + ceed: <b>proceed</b>.', pay: 'One of the three!', w: 'proceed' },
 done: { say: 'I can spell cede, ceed and cess words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Spell the three ceed words: exceed, proceed, succeed.' }

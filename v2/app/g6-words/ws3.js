@@ -3,6 +3,11 @@
    New rule: dict = say; scribe and script = write. A doing word often has scribe (describe); its thing word has script (description).
    The sort hides each root and what follows it: de? can be describe or description, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
+ places: [ { x: 55, y: 15, w: 16, h: 14 }, { x: 73, y: 15, w: 16, h: 14 }, { x: 90, y: 16, w: 17, h: 14 } ],
+ at: { x: 48, y: 85, w: 36 },
+ grows: { pieces: ['/pics/ws6-cut-type.webp'], size: 6, n: 12, path: [[30,60],[70,60],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws3', skill: 'I can spell words with the Latin roots dict, scribe and script.', builds: 'Unit 1: Greek roots (graph: write)', teams: 'dict|scribe|script|tion|ion',
 say: { predict: 'pre + dict', dictionary: 'dict + ion + ary', contradict: 'contra + dict', verdict: 'ver + dict', dictate: 'dict + ate',
@@ -37,13 +42,13 @@ teach: [
  { label: 'script', title: 'Now <em>description</em>.', parts: ['de', 'script', 'ion'], notes: ['First part: <b>de</b>.', 'Root: <b>script</b>. A thing word uses script.', 'Ending: <b>ion</b>. Now it is a thing.'], end: 'de + script + ion: description.' }
 ],
 who: { kind: 'who', say: 'How do you spell "prescription"? Who’s right?', show: '<p class="spsent">Abba took the ___ to the drugstore.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'perscription' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'prescription' } ], right: 1, c: 'prescribtion',
- why: 'Pre comes first, and the thing word has script. <b>Prescription</b>.', pay: 'Dovid used script!', hint: 'The thing word has script.' },
+ opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'perscription' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'prescription' } ], right: 1, c: 'prescribtion',
+ why: 'Pre comes first, and the thing word has script. <b>Prescription</b>.', pay: 'Benny used script!', hint: 'The thing word has script.' },
 we3: { w: 'manuscript', hint: 'It is manu, then script.' },
 par: { who: 'Shimon', pic: '/pics/lang-mech-writing-back.webp', alt: 'A boy with a pen thinks in a shul library at night',
  text: 'Rebbi asked us to discribe our trip. I wrote a long descripsion of the park. I copied the inscripsion on an old stone there. I could not spell one word, so I looked in the dicshonary. Tomorrow Rebbi will dictait new words. Can you predikt what we will write?',
  fix: [['discribe', 'describe'], ['descripsion', 'description'], ['inscripsion', 'inscription'], ['dicshonary', 'dictionary'], ['dictait', 'dictate'], ['predikt', 'predict']] },
-oops: { say: 'Eli spelled subscribe as subscrib. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
+oops: { say: 'Eli spelled subscribe as subscrib. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
  wrote: 'We <b>subscrib</b> to a magazine for kids.', opts: ['The root is scribe: it ends in a silent e.', 'Subscribe starts with sup.', 'Subscribe has a k in it.'], right: 0, n: 'e',
  why: 'sub + scribe: <b>subscribe</b>.', pay: 'Keep the root whole!', w: 'subscribe' },
 done: { say: 'I can spell dict, scribe and script words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Describe your room in 3 sentences. Then spell describe and description.' }

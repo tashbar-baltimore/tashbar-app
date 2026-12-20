@@ -3,6 +3,11 @@
    New roots: therm means heat (thermometer); hydr means water (hydrant); path means feeling (sympathy).
    The sort hides the root: he hears the word and picks heat, water or feeling. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-boiler.webp', alt: 'The boiler room: four blank gauges, a red valve and the custodian',
+ places: [ { x: 52.4, y: 17, w: 13, h: 16 }, { x: 69, y: 17, w: 13, h: 16 }, { x: 92, y: 22, w: 13, h: 16 } ],
+ at: { x: 16, y: 25.5, w: 18 },
+ grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[4,96],[60,96],0] } },
+cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws5', skill: 'I can spell words with therm, hydr and path.', builds: 'Unit 4: chron, auto, micro and photo', teams: 'therm|hydr|path|th|ph',
 say: { thermometer: 'therm + o + me + ter', thermos: 'therm + os', thermostat: 'therm + o + stat', thermal: 'therm + al',
@@ -37,13 +42,13 @@ teach: [
  { label: 'path', title: 'Now <em>sympathy</em>.', parts: ['sym', 'path', 'y'], notes: ['Prefix: <b>sym</b>, with.', 'Root: <b>path</b>, feeling.', 'Then <b>y</b>.'], end: 'sym + path + y: sympathy. Feeling with someone.' }
 ],
 who: { kind: 'who', say: 'How do you spell "empathy"? Who’s right?', show: '<p class="spsent">With ___, you feel what your friend feels.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'empathee' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'empathy' } ], right: 1, c: 'empethy',
- why: 'em + path + y: path means feeling. <b>empathy</b>.', pay: 'Dovid used path!', hint: 'The root is path.' },
+ opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'empathee' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'empathy' } ], right: 1, c: 'empethy',
+ why: 'em + path + y: path means feeling. <b>empathy</b>.', pay: 'Benny used path!', hint: 'The root is path.' },
 we3: { w: 'dehydrated', hint: 'It is de, then hydr, then ated.' },
 par: { who: 'Shloimy', pic: '/pics/cold-glass-drops.webp', alt: 'A cold glass with lemon slices, with little drops on the outside',
  text: 'It was a hot day at camp. The thermomiter showed it was very hot. I felt dehidrated. I needed to hidrate. I drank from my thermus. Then the counselor opened the fire hydrent so we could cool off. He was very simpathetic.',
  fix: [['thermomiter', 'thermometer'], ['dehidrated', 'dehydrated'], ['hidrate', 'hydrate'], ['thermus', 'thermos'], ['hydrent', 'hydrant'], ['simpathetic', 'sympathetic']] },
-oops: { say: 'Avi spelled thermos as thurmos. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+oops: { say: 'Akiva spelled thermos as thurmos. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
  wrote: 'Abba keeps hot tea in a <b>thurmos</b>.', opts: ['The root therm is spelled with er: thermos.', 'Thermos starts with f.', 'Thermos ends in us.'], right: 0, n: 'e',
  why: 'therm + os: <b>thermos</b>.', pay: 'Therm means heat!', w: 'thermos' },
 done: { say: 'I can spell therm, hydr and path words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find a thermometer or a thermos. Spell both words.' }

@@ -3,6 +3,11 @@
    New roots: voc and voke mean call (vocal, provoke); cap means take or hold (capture, capacity); cept means take (accept, intercept).
    The sort hides the root: he hears re? (revoke or receptive) and picks the root. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
+ places: [ { x: 57, y: 11, w: 24, h: 16 }, { x: 84, y: 11, w: 24, h: 16 }, { x: 57, y: 31, w: 24, h: 16 } ],
+ at: { x: 82, y: 50, w: 16 },
+ grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
+cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws3', skill: 'I can spell words with voc, cap and cept.', builds: 'Unit 2: cede, ceed and cess', teams: 'voc|voke|cap|cept',
 say: { vocal: 'voc + al', vocabulary: 'voc + ab + u + lar + y', advocate: 'ad + voc + ate', provoke: 'pro + voke', revoke: 're + voke',
@@ -37,13 +42,13 @@ teach: [
  { label: 'cept', title: 'Now <em>intercept</em>.', parts: ['inter', 'cept'], notes: ['Prefix: <b>inter</b>, between.', 'Root: <b>cept</b>, take.'], end: 'inter + cept: intercept. Take it in between.' }
 ],
 who: { kind: 'who', say: 'How do you spell "concept"? Who’s right?', show: '<p class="spsent">Fractions are a hard ___ to learn.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'consept' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'concept' } ], right: 1, c: 'concipt',
- why: 'con + cept: cept means take. <b>concept</b>.', pay: 'Avi used cept!', hint: 'The root is cept.' },
+ opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'consept' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'concept' } ], right: 1, c: 'concipt',
+ why: 'con + cept: cept means take. <b>concept</b>.', pay: 'Akiva used cept!', hint: 'The root is cept.' },
 we3: { w: 'advocate', hint: 'It is ad, then voc, then ate.' },
 par: { who: 'Beni', pic: '/pics/brown-bear-catching-fish.webp', alt: 'A brown bear standing in a waterfall with a fish in its mouth',
  text: 'We read about bears in science. A bear is capible of catching fish. It can captur one with its mouth. Its belly has a big capasity. We learned new vocabulery words. Now I acsept that bears are smart. Everyone liked it exsept my little brother.',
  fix: [['capible', 'capable'], ['captur', 'capture'], ['capasity', 'capacity'], ['vocabulery', 'vocabulary'], ['acsept', 'accept'], ['exsept', 'except']] },
-oops: { say: 'Dovid spelled vocal as vokal. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
+oops: { say: 'Benny spelled vocal as vokal. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
  wrote: 'You speak with your <b>vokal</b> cords.', opts: ['The root voc is spelled with a c: vocal.', 'Vocal starts with f.', 'Vocal ends in le.'], right: 0, n: 'c',
  why: 'voc + al: <b>vocal</b>.', pay: 'Voc with a c!', w: 'vocal' },
 done: { say: 'I can spell voc, cap and cept words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something with a big capacity. Spell capacity and accept.' }

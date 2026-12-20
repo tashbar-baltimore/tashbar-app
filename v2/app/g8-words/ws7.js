@@ -4,6 +4,10 @@
    Level 6 Unit 1 met ph in phone and photo; here are harder words. Scene: P11, the museum plaques at the historic courthouse
    (WS6-2); at and places are set when ws6-sc-courthouse arrives, then the page ws7.html is added. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
+ places: [ { x: 87.5, y: 12, w: 22, h: 16 }, { x: 87.5, y: 31, w: 22, h: 16 }, { x: 87.5, y: 50, w: 22, h: 16 } ],
+ at: { x: 47, y: 30, w: 18 },
+ grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 id: 'g8-ws7', skill: 'I can spell words from Greek: ph, ch and y.', builds: 'Unit 6: words from French', teams: 'ph|ch|y',

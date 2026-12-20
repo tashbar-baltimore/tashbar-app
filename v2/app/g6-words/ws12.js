@@ -4,6 +4,11 @@
    The shent sound at the end is spelled tient or cient (patient, ancient).
    The sort hides the ending: he hears dist? and picks ant, ent or ient. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard with blank lines, cookies and muffins',
+ places: [ { x: 52, y: 24, w: 12, h: 22 }, { x: 65, y: 24, w: 12, h: 22 }, { x: 50, y: 69, w: 12, h: 10 } ],
+ at: { x: 58.5, y: 24, w: 24 },
+ grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[18,94],[84,94],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws12', skill: 'I can spell words with ant, ent and ient.', builds: 'Unit 11: ous, ious and eous', teams: 'ant|ent|ient|tient|cient',
 say: { important: 'im + port + ant', distant: 'dis + tant', elegant: 'el + e + gant', brilliant: 'bril + li + ant', abundant: 'a + bun + dant', assistant: 'as + sis + tant',
@@ -38,13 +43,13 @@ teach: [
  { label: 'ient', title: 'Now <em>patient</em>.', parts: ['pa', 'tient'], notes: ['Say it: pay-shent.', 'Write shent as <b>tient</b>.'], end: 'pa + tient: patient.' }
 ],
 who: { kind: 'who', say: 'How do you spell "excellent"? Who’s right?', show: '<p class="spsent">You did an ___ job!</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'excellent' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'excellant' } ], right: 0, c: 'exelent',
- why: 'The family word is excellence: <b>excellent</b> ends in ent.', pay: 'Chaim thought of excellence!', hint: 'Think of excellence.' },
+ opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'excellent' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'excellant' } ], right: 0, c: 'exelent',
+ why: 'The family word is excellence: <b>excellent</b> ends in ent.', pay: 'Yoni thought of excellence!', hint: 'Think of excellence.' },
 we3: { w: 'efficient', hint: 'It is ef, then fi, then cient.' },
 par: { who: 'Shimon', pic: '/pics/core-map-explorer-sea-routes.webp', alt: 'A map of the ocean with sailing ships on dotted routes',
  text: 'Long ago, ships sailed to distent lands. The trip was very importent. The sailors had to be pashent for many weeks. Each day at sea was diffrent. The captain was confadent. He did an excelent job.',
  fix: [['distent', 'distant'], ['importent', 'important'], ['pashent', 'patient'], ['diffrent', 'different'], ['confadent', 'confident'], ['excelent', 'excellent']] },
-oops: { say: 'Eli spelled ancient as anshent. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
+oops: { say: 'Eli spelled ancient as anshent. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
  wrote: 'The pyramids are very <b>anshent</b>.', opts: ['The shent sound is spelled cient here: ancient.', 'Ancient starts with e.', 'Ancient ends in ant.'], right: 0, n: 'ci',
  why: 'an + cient: <b>ancient</b>.', pay: 'Cient says shent!', w: 'ancient' },
 done: { say: 'I can spell ant, ent and ient words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something ancient or important at home. Spell both words.' }

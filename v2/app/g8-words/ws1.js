@@ -4,6 +4,10 @@
    The sort hides the root: he hears ten, tain or ver and writes it. Scene: P11, the courthouse plaques (docs/art-orders/WS6.md, WS6-2);
    at and places are set when ws6-sc-courthouse arrives, then the page ws1.html is added. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
+ places: [ { x: 87.5, y: 12, w: 22, h: 16 }, { x: 87.5, y: 31, w: 22, h: 16 }, { x: 87.5, y: 50, w: 22, h: 16 } ],
+ at: { x: 47, y: 30, w: 18 },
+ grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 id: 'g8-ws1', skill: 'I can spell words with the Latin roots ten, tain and ver.', builds: 'Level 7, Unit 14: mono, poly, multi, kilo, milli', teams: 'ten|tain|ver',

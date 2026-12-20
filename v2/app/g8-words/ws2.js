@@ -4,6 +4,10 @@
    (sequence: one follows the next). The hard part: sequ says kw (sequel), secu says ku (consecutive). Scene: P9, the election
    hallway (WS6-2); at and places are set when ws6-sc-election arrives, then the page ws2.html is added. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
+ places: [ { x: 57, y: 11, w: 24, h: 16 }, { x: 84, y: 11, w: 24, h: 16 }, { x: 57, y: 31, w: 24, h: 16 }, { x: 84, y: 31, w: 24, h: 16 } ],
+ at: { x: 82, y: 50, w: 16 },
+ grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 id: 'g8-ws2', skill: 'I can spell words with grad, gress, sequ and secu.', builds: 'Unit 1: ten, tain and ver', teams: 'grad|gress|sequ|secu',

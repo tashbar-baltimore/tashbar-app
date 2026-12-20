@@ -3,6 +3,11 @@
    New rule: in means not, and it changes to match the next letter: im before m, b or p; il before l; ir before r. So illegal, immature and irregular have a double letter.
    The sort hides the prefix: he sees ?legal and must choose il by the rule. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
+ places: [ { x: 64, y: 11, w: 28, h: 8 }, { x: 64, y: 24, w: 28, h: 8 }, { x: 64, y: 37, w: 28, h: 8 }, { x: 64, y: 50, w: 28, h: 8 } ],
+ at: { x: 64, y: 20, w: 28 },
+ grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,93],[55,93],0] } },
+cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws8', skill: 'I can spell words with in, im, il and ir, which mean not.', builds: 'Level 5, Unit 23: pre, dis, mis and in', teams: 'in|im|il|ir|ible|able',
 say: { invisible: 'in + visible', inactive: 'in + active', incomplete: 'in + complete', informal: 'in + formal', incapable: 'in + capable',
@@ -40,13 +45,13 @@ teach: [
  { label: 'ir', title: 'Now <em>irregular</em>.', parts: ['ir', 'regular'], notes: ['The word is <b>regular</b>. It starts with r.', 'Before r, not is <b>ir</b>. Keep both r’s.'], end: 'ir + regular: irregular. Not regular.' }
 ],
 who: { kind: 'who', say: 'How do you spell "immature"? Who’s right?', show: '<p class="spsent">It is ___ to cry when you lose a game.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'immature' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'inmature' } ], right: 0, c: 'imature',
+ opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'immature' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'inmature' } ], right: 0, c: 'imature',
  why: 'Mature starts with m, so not is im: im + mature. <b>Immature</b>, two m’s.', pay: 'Eli used the rule!', hint: 'Look at the first letter of mature.' },
 we3: { w: 'irresponsible', hint: 'It is ir, then responsible.' },
 par: { who: 'Yaakov', pic: '/pics/core-w13-cops-today.webp', alt: 'A boy checks a page with a magnifying glass',
  text: 'I checked my brother’s page. His writing was ilegible. Some lines were incompleet. One answer was imposible. He was very inpashent with me. He said my notes were irelevant. Still, it was not polite to be so inmature!',
  fix: [['ilegible', 'illegible'], ['incompleet', 'incomplete'], ['imposible', 'impossible'], ['inpashent', 'impatient'], ['irelevant', 'irrelevant'], ['inmature', 'immature']] },
-oops: { say: 'Dovid spelled irregular as iregular. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
+oops: { say: 'Benny spelled irregular as iregular. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
  wrote: 'The rock had an <b>iregular</b> shape.', opts: ['Irregular starts with ear.', 'Irregular ends in er.', 'Ir + regular: keep both r’s.'], right: 2, n: 'r',
  why: 'ir + regular: <b>irregular</b>.', pay: 'Both r’s stay!', w: 'irregular' },
 done: { say: 'I can spell in, im, il and ir!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Make the not word: legal, polite, regular. Spell each one.' }

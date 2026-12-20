@@ -4,6 +4,10 @@
    muscle (muscular). He says the family word to find the letter. Scene: P3, the layout table, column heads (WS6-2); at and places are
    set when ws6-sc-layout arrives, then the page ws8.html is added. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
+ places: [ { x: 29, y: 73, w: 16, h: 30 }, { x: 50, y: 73, w: 16, h: 30 }, { x: 71, y: 73, w: 16, h: 30 } ],
+ at: { x: 78, y: 9, w: 28 },
+ grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 id: 'g8-ws8', skill: 'I can spell a silent letter by its family word.', builds: 'Unit 7: words from Greek', teams: 'mn|sc|gn|ten',

@@ -4,6 +4,11 @@
    The action ends in se or adds an e: advise, devise, prophesy, breathe. The sort is by meaning (thing / action / describing word);
    the real work is choosing the spelling the sentence needs. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
+ places: [ { x: 57, y: 11, w: 24, h: 16 }, { x: 84, y: 11, w: 24, h: 16 }, { x: 57, y: 31, w: 24, h: 16 } ],
+ at: { x: 82, y: 50, w: 16 },
+ grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
+cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws11', skill: 'I can choose advice or advise, breath or breathe.', builds: 'Unit 10: than, then, lose, loose', teams: 'ce|se|th|cy|sy',
 say: { advice: 'ad · vice: a thing, says ice', breath: 'breath: a thing, short e', device: 'de · vice: a thing, says ice', prophecy: 'proph · e · cy: a thing, ends see',
@@ -39,13 +44,13 @@ teach: [
  { label: 'device, devise', title: 'Now <em>device</em> and <em>devise</em>.', parts: ['de', 'vi', 'ce'], notes: ['A thing: <b>device</b>, ends ce.', 'The action: <b>devise</b>, ends se.', 'Thing: c. Action: s.'], end: 'We devised a new device.' }
 ],
 who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="spsent">Take a deep ___.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'breathe' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'breath' } ], right: 1, c: 'breth',
- why: 'A thing you take: <b>breath</b>, no e.', pay: 'Chaim read the sentence!', hint: 'Is it a thing or an action?' },
+ opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'breathe' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'breath' } ], right: 1, c: 'breth',
+ why: 'A thing you take: <b>breath</b>, no e.', pay: 'Yoni read the sentence!', hint: 'Is it a thing or an action?' },
 we3: { w: 'breathless', hint: 'Breath, then less.' },
 par: { who: 'Moshe', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A huge snowy mountain in Alaska above a green forest and a lake',
  text: 'We went on a hike up a mountain. Abba gave us good advise. He said to breath slowly. At the top I was out of breathe. The view was breathtakeing. We had to devize a way down. Abba used a small devise to find the trail.',
  fix: [['advise', 'advice'], ['breath', 'breathe'], ['breathe', 'breath'], ['breathtakeing', 'breathtaking'], ['devize', 'devise'], ['devise', 'device']] },
-oops: { say: 'Naftali wrote advice for an action. Why is it wrong?', pic: '/pics/core-f-cast-naftali.webp', alt: 'Naftali',
+oops: { say: 'Gavriel wrote advice for an action. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
  wrote: 'I <b>advice</b> you to wear a coat.', opts: ['The action is advise, with s.', 'Advice has two d’s.', 'Advise ends in ize.'], right: 0, n: 's',
  why: 'An action: <b>advise</b>.', pay: 'advise!', w: 'advise' },
 done: { say: 'I can choose advice or advise!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Say one sentence with breath and one with breathe.' }

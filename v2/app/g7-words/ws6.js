@@ -4,6 +4,11 @@
    autumn, autumnal (n). Think of the family word to spell the silent letter.
    The sort hides the silent letter; the 🔊 cannot help (it is silent), so he must think of the family word. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
+ places: [ { x: 87.5, y: 12, w: 22, h: 16 }, { x: 87.5, y: 31, w: 22, h: 16 }, { x: 87.5, y: 50, w: 22, h: 16 } ],
+ at: { x: 47, y: 30, w: 18 },
+ grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
+cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws6', skill: 'I can spell a silent letter by its family word.', builds: 'Unit 5: therm, hydr and path', teams: 'gn|mb|mn|bt',
 say: { sign: 'sign: silent g (signal)', design: 'design: silent g (designate)', resign: 'resign: silent g (resignation)', assign: 'assign: silent g (sign is inside: signal)',
@@ -38,13 +43,13 @@ teach: [
  { label: 'silent n', title: 'Now <em>solemn</em>.', parts: ['solem', 'n'], notes: ['You do not hear the n.', 'Think of <b>solemnity</b>: you hear the n.'], end: 'solemn, solemnity: the n is there.' }
 ],
 who: { kind: 'who', say: 'How do you spell "condemn"? Who’s right?', show: '<p class="spsent">We all ___ stealing.</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'condemn' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'condem' } ], right: 0, c: 'kondemn',
- why: 'Think of condemnation: you hear the n. <b>condemn</b>.', pay: 'Chaim heard the n!', hint: 'Think of condemnation.' },
+ opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'condemn' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'condem' } ], right: 0, c: 'kondemn',
+ why: 'Think of condemnation: you hear the n. <b>condemn</b>.', pay: 'Yoni heard the n!', hint: 'Think of condemnation.' },
 we3: { w: 'resign', hint: 'It is re, then sign, with a silent g.' },
 par: { who: 'Yosef', pic: '/pics/autumn-forest-path-red-leaves.webp', alt: 'A path through a forest of trees with red and orange leaves',
  text: 'In the autum we took a long walk. A sighn on the path showed the way. Abba brought challah, but only a crum was left. The trail had a pretty desine of red leaves. It was a quiet, solem walk. Nobody had to asine us a job.',
  fix: [['autum', 'autumn'], ['sighn', 'sign'], ['crum', 'crumb'], ['desine', 'design'], ['solem', 'solemn'], ['asine', 'assign']] },
-oops: { say: 'Naftali spelled debt as det. Why is it wrong?', pic: '/pics/core-f-cast-naftali.webp', alt: 'Naftali',
+oops: { say: 'Gavriel spelled debt as det. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
  wrote: 'He paid back his <b>det</b>.', opts: ['Think of debit: debt has a silent b.', 'Debt starts with t.', 'Debt ends in ed.'], right: 0, n: 'b',
  why: 'debt, debit: the b is there. <b>debt</b>.', pay: 'The b is silent!', w: 'debt' },
 done: { say: 'I can spell silent letters in word families!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Spell sign and signal. Which letter is silent?' }

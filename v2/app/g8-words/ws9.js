@@ -4,6 +4,10 @@
    lets you hear the vowel (library, librarian; memory, memorial). Scene: P4, the archive card drawers (WS6-2); at and places are set
    when ws6-sc-archive arrives, then the page ws9.html is added. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards',
+ places: [ { x: 73, y: 18, w: 14, h: 13 }, { x: 90, y: 18, w: 14, h: 13 }, { x: 73, y: 43, w: 14, h: 13 } ],
+ at: { x: 50, y: 90, w: 30 },
+ grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[26,94],[74,94],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp' } ],
 id: 'g8-ws9', skill: 'I can spell words that end in ary, ery and ory.', builds: 'Unit 8: silent letters by their family words', teams: 'ary|ery|ory',

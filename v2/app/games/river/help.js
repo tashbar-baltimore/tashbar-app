@@ -43,8 +43,8 @@
     'W4:plus': ['Look at the sign: − is take away.'],
     'W4:count': ['Add or take away the tops again, slowly.'],
     'W4:regroup': ['When the top is as big as the bottom, that is 1 whole.', 'Add 1 to the wholes. Keep what is left.'],
-    'W4:wholes': ['Take away the parts only.', 'Keep the wholes, unless you broke one.'],
-    'W4:flip': ['Top too small? Break 1 whole into parts.', '1 whole is 4 fourths: 2 1/4 is 1 5/4.', 'Then take away the tops.'],
+    'W4:wholes': ['Take away the parts only. Keep the wholes.', 'Not enough pieces? Change it to a fraction first.'],
+    'W4:flip': ['Not enough pieces? Change it to a fraction first.', '2 1/4 = 9/4.', 'Then take away: 9/4 − 3/4 = 6/4 = 1 2/4.'],
     'W3:swap': ['After the point: tenths, then hundredths, then thousandths.', 'Read each digit in its own place.']
   };
   var TAG = { spot: 'Find the place', pick: 'Pick the right number' };

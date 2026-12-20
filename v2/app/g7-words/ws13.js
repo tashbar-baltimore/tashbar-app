@@ -4,6 +4,11 @@
    ad + count = account, ad + pear = appear, ad + tach = attach. The sort hides the doubled pair; he hears the sound after a
    and writes it twice. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
+ places: [ { x: 55, y: 15, w: 16, h: 14 }, { x: 73, y: 15, w: 16, h: 14 }, { x: 90, y: 16, w: 17, h: 14 } ],
+ at: { x: 48, y: 85, w: 36 },
+ grows: { pieces: ['/pics/ws6-cut-type.webp'], size: 6, n: 12, path: [[30,60],[70,60],0] } },
+cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws13', skill: 'I can spell words where ad becomes acc, app, att.', builds: 'Unit 12: tion, sion and cian', teams: 'cc|pp|tt',
 say: { account: 'ac + count: double c', accurate: 'ac + cu + rate: double c', accompany: 'ac + com + pa + ny: double c', accuse: 'ac + cuse: double c',
@@ -38,13 +43,13 @@ teach: [
  { label: 'att', title: 'Now <em>attach</em>.', parts: ['at', 'tach'], notes: ['Ad + tach.', 'The d turns into t: <b>at</b>.'], end: 'at + tach: attach, double t.' }
 ],
 who: { kind: 'who', say: 'How do you spell "attempt"? Who’s right?', show: '<p class="spsent">He will ___ to climb the rope.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'attempt' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'atempt' } ], right: 0, c: 'atemt',
- why: 'Ad + tempt: double t. <b>attempt</b>.', pay: 'Avi doubled the t!', hint: 'Ad + tempt.' },
+ opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'attempt' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'atempt' } ], right: 0, c: 'atemt',
+ why: 'Ad + tempt: double t. <b>attempt</b>.', pay: 'Akiva doubled the t!', hint: 'Ad + tempt.' },
 we3: { w: 'accompany', hint: 'Ac, then company.' },
 par: { who: 'Aharon', pic: '/pics/grand-piano-on-stage.webp', alt: 'A shiny black grand piano and its bench alone on a lit stage',
  text: 'My brother played the piano at the concert. Many people came to atend. I came to acompany my Zeidy. My brother had to apear on the stage alone. His notes were very acurate. The crowd gave loud aplause. He will atempt a harder song next year.',
  fix: [['atend', 'attend'], ['acompany', 'accompany'], ['apear', 'appear'], ['acurate', 'accurate'], ['aplause', 'applause'], ['atempt', 'attempt']] },
-oops: { say: 'Chaim spelled approve as aprove. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+oops: { say: 'Yoni spelled approve as aprove. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
  wrote: 'Did the rebbe <b>aprove</b> the trip?', opts: ['Ad + prove: the d turns to p, so p doubles.', 'Approve starts with e.', 'Approve ends in uv.'], right: 0, n: 'p',
  why: 'ap + prove: <b>approve</b>.', pay: 'Double p!', w: 'approve' },
 done: { say: 'I can spell acc, app and att words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find two words that start with app. Spell them.' }

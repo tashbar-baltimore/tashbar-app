@@ -3,6 +3,11 @@
    New roots: mono means one (monorail); poly and multi mean many (polygon, multiply); kilo means a thousand (kilogram) and milli
    means a thousandth part (millimeter). The sort hides the root: he hears it and picks one, many, or a thousand and a thousandth. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
+ places: [ { x: 35, y: 22, w: 20, h: 26 }, { x: 63, y: 21, w: 18, h: 14 }, { x: 85, y: 21, w: 18, h: 14 } ],
+ at: { x: 67, y: 84, w: 16 },
+ grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[4,96],[40,96],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws14', skill: 'I can spell words with mono, poly, multi, kilo, milli.', builds: 'Unit 13: ad becomes acc, app, att', teams: 'mono|poly|multi|kilo|milli',
 say: { monorail: 'mono + rail', monotone: 'mono + tone', monologue: 'mono + logue', monogram: 'mono + gram',
@@ -37,13 +42,13 @@ teach: [
  { label: 'kilo, milli', title: 'Now <em>kilometer</em>.', parts: ['kilo', 'meter'], notes: ['Root: <b>kilo</b>, a thousand.', 'Then <b>meter</b>.'], end: 'kilo + meter: a thousand meters.' }
 ],
 who: { kind: 'who', say: 'How do you spell "millimeter"? Who’s right?', show: '<p class="spsent">The ant was one ___ long.</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'milimeter' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'millimeter' } ], right: 1, c: 'millemeter',
- why: 'milli + meter: two l’s. <b>millimeter</b>.', pay: 'Naftali spelled milli!', hint: 'The root is milli.' },
+ opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'milimeter' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'millimeter' } ], right: 1, c: 'millemeter',
+ why: 'milli + meter: two l’s. <b>millimeter</b>.', pay: 'Gavriel spelled milli!', hint: 'The root is milli.' },
 we3: { w: 'multiply', hint: 'Multi, then ply.' },
 par: { who: 'Gedalya', pic: '/pics/kitchen-scale-with-bowl.webp', alt: 'A digital kitchen scale with a steel bowl on top',
  text: 'Today we baked challah. I put one kilagram of flour on the scale. I added water, one millileter at a time. I had to multaply the recipe by two. Then we walked a kilomiter to the bakery. There was a multatude of people there. We cut the dough into a shape with six sides, a polygone.',
  fix: [['kilagram', 'kilogram'], ['millileter', 'milliliter'], ['multaply', 'multiply'], ['kilomiter', 'kilometer'], ['multatude', 'multitude'], ['polygone', 'polygon']] },
-oops: { say: 'Eli spelled monotone as manotone. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
+oops: { say: 'Eli spelled monotone as manotone. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
  wrote: 'He read in a flat <b>manotone</b>.', opts: ['The root mono means one: monotone.', 'Monotone ends in tun.', 'Monotone has two n’s.'], right: 0, n: 'o',
  why: 'mono + tone: <b>monotone</b>.', pay: 'Mono means one!', w: 'monotone' },
 done: { say: 'I can spell number roots!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find a kilogram or a milliliter on a box at home.' }

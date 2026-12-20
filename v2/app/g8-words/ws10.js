@@ -4,6 +4,10 @@
    confident gives confidence (keep the e), urgent gives urgency. Scene: P5, the debate stage score cards (WS6-2); at and places are
    set when ws6-sc-debate arrives, then the page ws10.html is added. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
+ places: [ { x: 31, y: 81, w: 12, h: 12 }, { x: 44, y: 81, w: 12, h: 12 }, { x: 57, y: 81, w: 12, h: 12 } ],
+ at: { x: 45, y: 25, w: 34 },
+ grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 id: 'g8-ws10', skill: 'I can spell ance and ence by the family word.', builds: 'Unit 9: ary, ery and ory', teams: 'ance|ence|ancy|ency',

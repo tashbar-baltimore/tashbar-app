@@ -4,6 +4,10 @@
    and the sh sound can be ch (chef). Scene: P10, the fundraiser cafe menu board (WS6-2); at and places are set when ws6-sc-cafe
    arrives, then the page ws6.html is added. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard with blank lines, cookies and muffins',
+ places: [ { x: 52, y: 24, w: 12, h: 22 }, { x: 65, y: 24, w: 12, h: 22 }, { x: 50, y: 69, w: 12, h: 10 } ],
+ at: { x: 58.5, y: 24, w: 24 },
+ grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[18,94],[84,94],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 id: 'g8-ws6', skill: 'I can spell words from French: que, ette and ch that says sh.', builds: 'Unit 5: compare, contrast, cause, consequence', teams: 'que|ette|ch',
