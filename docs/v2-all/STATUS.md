@@ -8,6 +8,8 @@ Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main
 
 **Kriyah (HoS 2026-12-20):** every 2.0 Kriyah piece (A3, A3b, B9 and anything new) follows `KRIYAH-PLAN.md`: 2.0's own Kriyah ladder, taught the mesorah way (aloud, whisper, think). Nothing is copied from any Kriyah book. Its turn comes after math, word study and spelling, grammar, and reading.
 
+**Money (HoS 2026-12-20, later the same day): "We will be using money big time in 2.0 ... all lessons and games will have money attached to it, and attendance and accomplishments will also have money. It will be a very central part of the experience."** Money is central to 2.0. Keep every money place (the My Money door and its rooms, jars, rewards); remove none of it. Amounts are still set only by the server, and the new money system (store, canteen, staff sign-out sheets) is still to come.
+
 **Status words:** MOVING = a commit in the last 2 days · QUIET = nothing for 3+ days, needs a builder (prompt in `RESTART-PROMPTS.md`) · WAITS = waits on something named · IN = already in the one spot.
 
 ## A. 2.0 lessons and pieces (in the one spot, `claude/v2-all`)
