@@ -95,6 +95,14 @@ body.st{background:#1d2a3d;overflow:hidden}
 .cc-key:active{transform:translateY(2px);box-shadow:0 1px 0 #c9b48e}
 .cc-key.del{grid-column:1}.cc-key[data-k="0"]{grid-column:2}
 .cc-go{min-width:150px}
+/* the units table he fills */
+.cc-fill{text-align:center}
+.cc-fill table{border-collapse:collapse;margin:0 auto;font-size:24px;font-weight:800;color:#3a2510;background:#fffdf5}
+.cc-fill td,.cc-fill th{border:2px solid #c9b48e;padding:4px 10px;min-width:2.2em}
+.cc-fill th{font-size:17px}
+.cc-fill td.me{background:#fde7b0}.cc-fill td.gap{border:0;background:none;color:#8a6a40}
+.cc-cell{color:#e0452b}.cc-cell.ok{color:#2e9e4f}.cc-step{display:block;margin-top:6px;font-size:22px;color:#2e9e4f}.cc-cell.in{color:#3550a0}
+.cc-plus{margin:6px 0 0;font-size:20px;font-weight:800;color:#3550a0}
 /* the picture of the math after a miss */
 .cc-hops{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;font-size:22px;font-weight:800;color:#3a2510;background:#eef7ee;border-radius:14px;padding:8px 12px;animation:cc-in .4s}
 .cc-hops span{background:#fff;border:2px solid #2e9e4f;border-radius:10px;padding:2px 8px}
@@ -139,7 +147,7 @@ body.st{background:#1d2a3d;overflow:hidden}
   .cc-work{gap:8px}
   .cc-watch{width:180px;height:180px}.cc-watch.small{width:126px;height:126px}
   .cc-wfig figcaption{font-size:18px}
-  .cc-amt img{width:110px;height:76px}.cc-amt b,.cc-cmp{font-size:24px}
+  .cc-amt img{width:90px;height:60px}.cc-fill table{font-size:19px}.cc-fill td,.cc-fill th{padding:3px 6px}.cc-amt b,.cc-cmp{font-size:24px}
   .cc-keys{grid-template-columns:repeat(3,56px);gap:6px}.cc-key{height:44px;font-size:22px}
   .cc-typed{font-size:32px}.cc-out{min-height:48px;min-width:140px}
   .cc-sign{width:78px;height:70px;font-size:40px}
