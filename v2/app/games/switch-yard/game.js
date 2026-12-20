@@ -379,16 +379,20 @@
   /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20; GREAT-GAMES 11): the same mistake twice in a run brings the teaching back: the line's
      steps and its example open on the card, and from a lesson a plain button goes back to it. Same mistake = the same wrong track for
      the same right one (a two-word line: the other word again). */
-  function twice(it, pick, right) { R.mist = R.mist || {}; var key = it.lv + ':' + (it.pair ? 'pair' : pick + '>' + right); R.mist[key] = (R.mist[key] || 0) + 1; return R.mist[key] === 2; }
+  function twice(it, pick, right) { R.mist = R.mist || {}; var key = it.lv + ':' + (it.pair ? 'pair>' + right : pick + '>' + right); R.mist[key] = (R.mist[key] || 0) + 1; return R.mist[key] === 2; }
   function missedEx(it) { var l = B.level(it.lv), r0 = B.judge(it.lv, it.i, '').right, c = [];
-    for (var i = 0; i < l.count; i++) if (i !== it.i && (it.pair || B.judge(it.lv, i, '').right === r0)) c.push(i);
+    for (var i = 0; i < l.count; i++) if (i !== it.i && B.judge(it.lv, i, '').right === r0) c.push(i);
+    if (!c.length && it.pair) { var w0 = B.reveal(it.lv, it.i).why; for (i = 0; i < l.count; i++) if (i !== it.i && B.reveal(it.lv, i).why === w0) c.push(i);
+      if (!c.length) for (i = 0; i < l.count; i++) if (i !== it.i) c.push(i); }
     if (!c.length) return null; var x = c[Math.floor(Math.random() * c.length)], rv = B.reveal(it.lv, x), r1 = B.judge(it.lv, x, '').right;
-    return { text: rv.whole || B.plain(B.item(it.lv, x).text), why: rv.why, right: it.pair ? r1 : B.label(r1) }; }
+    var tx = rv.whole || B.plain(B.item(it.lv, x).text); return { text: tx, why: rv.why, right: it.pair ? (tx === r1 ? '' : r1) : B.label(r1) }; }
   function howHtml(it, t) { var h = B.howTo(it.lv), ex = t ? missedEx(it) : null;
-    if (ex) return '<details class="sw-how" open><summary>Same mistake again. Here is how.</summary><ol>' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-      '<p class="sw-ex"><b>Another one:</b> ' + esc(ex.text) + ' ' + esc(ex.why) + ' It goes to <b>' + esc(ex.right) + '</b>.</p></details>';
+    if (ex) return '<details class="sw-how" open><summary>Same mistake again. Here is how.</summary><ol>' + h.steps.map(function (s) { var hit = ex.right.length > 1 && s.toLowerCase().indexOf(ex.right.replace(/[.?!]$/, '').toLowerCase()) >= 0; return '<li>' + (hit ? '<b>' + esc(s) + '</b>' : esc(s)) + '</li>'; }).join('') + '</ol>' +
+      '<p class="sw-ex"><b>Another one:</b> ' + esc(ex.text) + ' ' + esc(ex.why) + (ex.right ? ' It goes to <b>' + esc(ex.right) + '</b>' + (/[.?!]$/.test(ex.right) ? '' : '.') : '') + '</p></details>';
     return '<details class="sw-how"' + (t ? ' open' : '') + '><summary>' + (t ? 'Same mistake again. Here is how.' : 'How to do it') + '</summary><ol>' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       (t && h.exSent ? '<p class="sw-ex"><b>Example:</b> ' + esc(h.exSent) + ' ' + esc(h.exRest || '') + '</p>' : '') + '</details>'; }
+  function goesTo(it, right, rk) { var w = it.pair ? right : B.label(right); if (it.pair && /[.?!]$/.test(w)) return '';   /* the whole sentence is already shown above */
+    return '<p class="sw-right">It goes to <b style="color:' + colorsOf(R.lv)[rk] + '">' + esc(w) + '</b>.</p>'; }
   function backBtn(t) { if (!t || !FROM) return; var w = document.querySelector('.sw-nextwrap'); if (!w) return; w.insertAdjacentHTML('beforeend', plainBtn('Back to the lesson', 'backles')); $('#backles').onclick = backToLesson; }
   function plainBtn(label, id) { return '<button class="sw-plain" id="' + id + '">' + esc(label) + '</button>'; }
   function bubble(lines) { return '<div class="sw-bubble"><b class="sw-who">Reb Yona</b>' + lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>'; }
@@ -679,7 +683,7 @@
       if (!G.wrong) { G.wrong = true; S.wrong(btn); }   /* one miss per cut on the stage: the cut is the question that counts */
       var t2 = twice(it, pick, right);
       $('#card').innerHTML = cutHead(G) + cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
-        '<p class="sw-right">It goes to <b style="color:' + colorsOf(R.lv)[rk] + '">' + esc(it.pair ? right : B.label(right)) + '</b>.</p>' +
+        goesTo(it, right, rk) +
         howHtml(it, t2) + '</div>';
       speak(rv.why);
       R.queue.splice(Math.min(2, R.queue.length), 0, { lv: it.lv, i: it.i, again: true });   /* it comes back in a later cut (no pay) */
@@ -723,7 +727,7 @@
       cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn);
       var t2 = twice(it, pick, right);
       $('#card').innerHTML = cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
-        '<p class="sw-right">It goes to <b style="color:' + colorsOf(R.lv)[rk] + '">' + esc(it.pair ? right : B.label(right)) + '</b>.</p>' +
+        goesTo(it, right, rk) +
         howHtml(it, t2) + '</div>';
       speak(rv.why);
       /* it comes back 2 cars later (no pay), and a fresh car of the same track later still */
