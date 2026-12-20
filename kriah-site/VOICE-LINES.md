@@ -223,6 +223,12 @@ A thing that starts with the letter's sound, beside the letter's shield in its l
 | teach-sound-pei | Perach, a flower! It starts with Pei. |
 | teach-sound-reish | Rimon, a pomegranate! It starts with Reish. |
 | teach-sound-shin | Shofar! It starts with Shin. |
+| teach-sound-daled | Dag, a fish! It starts with Daled. |
+| teach-sound-kaf | Keser, a crown! It starts with Kaf. |
+| teach-sound-ayin | Ugah, a cake! It starts with Ayin. |
+| teach-sound-tzadik | Tzitzis! It starts with Tzadik. |
+| teach-sound-kuf | The Kiddush cup! It starts with Kuf. |
+| teach-sound-tuf | Tapuach, an apple! It starts with Tuf. |
 
 ### Waiting for the rebbe's recordings (Hebrew inside; never a machine)
 - The memory-picture lines ("Name. Thing. sound!", `pegs.js`) with "Say it 3 times!".
