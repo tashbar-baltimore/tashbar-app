@@ -186,7 +186,7 @@ function pickRun(lv) {
   return q.slice(0, RUN);
 }
 function start(id) {
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, practice: passed(id), tw: twistOf(id) };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, mist: {}, teach: null, practice: passed(id), tw: twistOf(id) };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
   S.mount({ grower: { label: 'Right first time', slots: RUN }, key: 'sky' });
   const PL = PLACES[B.level(id).ch] || {}; W.place(PL); W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
   if (PL.night) { W.night(true); W.calm(true); }   /* the Star Bridge: the whole chapter is a calm starry night with the lamps lit */
@@ -376,6 +376,7 @@ function missNow(it) {
 /* after the fall and the climb back (or the teeter): one short line, then he builds it right (HoS 2026-12-16: "not a whole written text") */
 function miss(it, res) {
   missNow(it);
+  const mk = it.lv + ':' + H.kind(it); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it;   /* F1: the same mistake twice: after he builds it right, the teaching comes back */
   const a = it.right, short = Number(it.sent) < Number(a);
   const d = Math.abs(Number(a) - Number(it.sent)), cnt = isFinite(d) && d > 0 && Number.isInteger(d) ? d + (d === 1 ? ' plank ' : ' planks ') : '';   /* SKY-GDIR-2: say how many planks, so a 2-plank gap on a big fact is not missed */
   const what = cnt ? cnt + (short ? 'short! ' : 'too long! ') : (short ? 'Too short! ' : 'Too long! ');
@@ -395,7 +396,17 @@ function sendFix() {
   const it = R.fix, run = R;
   if (inp !== String(it.right)) { inp = ''; const sl = $('#slot'); if (sl) sl.textContent = '?'; $('#send').disabled = true; S.speak('Type ' + it.right + '.'); banner('Type ' + it.right + '.'); return; }
   armed = false; R.fix = null; document.querySelectorAll('#panel button').forEach(b => b.disabled = true); const bn = $('#banner'); if (bn) bn.hidden = true;
-  R.built++; P.bridges++; W.fix(it.right, () => { if (R === run) { W.cheer(); afterLand(); } });
+  R.built++; P.bridges++; W.fix(it.right, () => { if (R === run) { W.cheer(); if (R.teach) teachAgain(R.teach, afterLand); else afterLand(); } });
+}
+/* F1 "It teaches" (HoS 2026-12-20): the same kind of mistake twice in a road sends him back to the teaching: the lesson's steps and
+   an example, and from a lesson the way back to it. The road waits (no storm, no clock) until he is ready. */
+function teachAgain(it, then) {
+  R.teach = null; const run = R, h = H.howTo(it), w = $('#why'); w.hidden = false; armed = false; W.storm(false);
+  w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="sk-ex">' + esc(h.example) + '</p>' : '') +
+    '<div class="sk-endbtns">' + go('Keep building', 'gotit') + (FROM ? '<button class="sk-plain" id="relearn">Back to the lesson</button>' : '') + '</div>';
+  S.speak('The same mistake again. Let\u2019s look at how. ' + h.steps.join(' '));
+  $('#gotit').onclick = () => { w.hidden = true; if (R === run) { W.storm(true); then(); } };
+  if (FROM) $('#relearn').onclick = backToLesson;
 }
 function howTo(it) {
   it.helped = true; const h = H.howTo(it), w = $('#why'); w.hidden = false;

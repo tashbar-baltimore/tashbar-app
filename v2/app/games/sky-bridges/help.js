@@ -252,5 +252,7 @@
     if (!rows.length || !rows[0].length) return '<div class="tly-line">' + esc(fact(it, r)) + '</div>';
     return '<div class="tly-pair">' + dots(rows, fact(it, r)) + '</div><div class="tly-line">' + esc(fact(it, r)) + '</div>';
   }
-  window.SKYHELP = { esc: esc, show: show, howTo: howTo, steps: steps, missSay: missSay, why: why, fact: fact, BLUE: BLUE, GOLD: GOLD };
+  /* F1 "It teaches" (HoS 2026-12-20): which kind of card this is, so the game knows the same mistake came twice */
+  function kind(it) { if (it.op === 'ex') { var ks = EXK[it.lv] || []; for (var k = 0; k < ks.length; k++) if (ks[k][0].test(String(it.t))) return 'k' + k; return 'k'; } return it.kind || it.op || 'f'; }
+  window.SKYHELP = { esc: esc, show: show, howTo: howTo, kind: kind, steps: steps, missSay: missSay, why: why, fact: fact, BLUE: BLUE, GOLD: GOLD };
 })();
