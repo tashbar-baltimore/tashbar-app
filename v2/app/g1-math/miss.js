@@ -1,94 +1,68 @@
-/* v2/app/g1-math/miss.js: Level 1 Math, Lesson 14: find the missing number, 8 + ? = 13 (MATH.OPS.L02.06; the Grade 2 practice-book order puts "missing numbers" and "think addition" right after count back and make a ten).
+/* v2/app/g1-math/miss.js: Level 1 Math, Lesson 14: find the missing number, 8 + ? = 13 (MATH.OPS.L02.06; the Grade 2 practice-book order puts "missing numbers" and taking away by adding up right after count back and make a ten).
    I can find the missing number. Builds on Lesson 13 (make a ten to add) and Lesson 11 (count back).
-   Story: Zeidy's goats; each pen needs so many, how many more must come in? Counters on ten frames (tenf with miss: he puts counters until the total, then writes how many he put).
-   The mistake taught head-on: the answer is the part you put, not the total, and not the two numbers added. Big moment: fill five goat pens. Shared pieces: g4.js, g1m.js. */
+   TEACH, PRACTICE, DEEPEN (seat L-K1, 2026-12-20; docs/TEACH-PRACTICE-DEEPEN.md 1b, the model g1-math/frev): the lesson only teaches
+   and checks; The Sky Bridges does the practice.
+   Story (the unit world, yard.js: the sukkah yard): grapes for the sukkah. The trays show exactly the places that must be filled
+   (13 places for 8 + ? = 13); some bunches are there; he puts bunches until every place is full and writes how many he PUT.
+   The same act does 13 − 8: start with 8, fill up to 13, the bunches he put are the answer.
+   The mistake taught head-on: the answer is the part you put, not the total (Eli writes 13 in the check).
+   Teach it again, another way (L.reteach): the stepping stones. Start on 8, hop to 13, count the hops. */
 (function () {
-  var R = G1M.rnd, FR = G1M.frames, BG = G1M.big;
-  var PIC = { scene: '/pics/g1-barn-p6.webp', alt: 'Shmuli and Eli kneel in the hay with wide eyes as Zeidy holds up a lantern beside a mother goat and her new baby',
-    cover: '/pics/g1-barn-p4.webp', coverAlt: 'Zeidy winks and points into the open barn full of hay while Shmuli and Eli look nervous',
-    end: '/pics/g1-barn-p7.webp', endAlt: 'Shmuli gently pets a soft baby goat while Eli claps his hands',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
-  var two = function () { var a = R(4, 9), b = R(2, Math.min(9, 18 - a)); return [a, b]; };
-  var why = function (a, b) { return a + ' and <b>' + b + '</b> more make ' + (a + b) + '. So ' + a + ' + ' + b + ' = ' + (a + b) + '.'; };
-  var frame = function (a, b, say) { return { kind: 'tenf', op: '+', miss: true, a: a, b: b, n: b, say: say || 'Put more to make ' + (a + b) + '. How many?', qsay: 'How many more make ' + (a + b) + '?', cue: a + ' + ? = ' + (a + b), short: a + ' + ? = ' + (a + b), why: why(a, b) }; };
-  var pad = function (a, b, pic, say) { return { kind: 'pad', n: b, max: 2, say: say || 'What is the missing number?', show: (pic ? FR(a, b) : '') + BG(a + ' + ? = ' + (a + b)), short: a + ' + ? = ' + (a + b), why: why(a, b) }; };
-  var I = {
-    frame: function () { var p = two(); return frame(p[0], p[1]); },
-    padP: function () { var p = two(); return pad(p[0], p[1], true); },
-    padN: function () { var p = two(); return pad(p[0], p[1], false); },
-    /* take away by thinking addition: 13 − 8 = ? is 8 + ? = 13 */
-    think: function () { var p = two(), a = p[0], b = p[1];
-      return { kind: 'pad', n: b, max: 2, say: 'Think: ' + a + ' + ? = ' + (a + b) + '.', show: BG((a + b) + ' − ' + a + ' = ?'), short: (a + b) + ' − ' + a, why: a + ' + ' + b + ' = ' + (a + b) + ', so ' + (a + b) + ' − ' + a + ' = <b>' + b + '</b>.' }; },
-    /* which number fits? the part, the total, the two numbers added */
-    pick: function () { var p = two(), a = p[0], b = p[1], n = a + b;
-      return G4.shuf({ kind: 'pick', say: 'Which number goes in the box?', show: BG(a + ' + ? = ' + n), opts: [String(b), String(n), String(a === b ? (b === 9 ? 8 : b + 1) : a)], right: 0, n: String(b), short: 'which ' + a + ' + ? = ' + n, why: why(a, b) }); }
-  };
+  var R = G1M.rnd, BG = G1M.big, Y = YARD;
+  var PIC = { end: '/pics/g1-sukkah-p2.webp', endAlt: 'Shmuli stands on a step stool and hangs the paper chain across the sukkah while Eli holds the other end' };
+  var SL = Y.tray(20, 12, 66), UNDER = Y.trayBox(12, 66, 7.4, 12) + Y.trayBox(53, 66, 7.4, 12);
+  var BOX = { src: Y.GRAPES, x: 90, y: 86, w: 9, label: 'the grape basket: put one bunch', cue: 'Tap the basket to put one bunch.' };
+  var W = function (a, t) { return a + ' and ' + (t - a) + ' more make ' + t + '. You put <b>' + (t - a) + '</b>.'; };
+  /* a bunches there, t places in all (only t places show); he fills them, then writes how many he put */
+  var fill = function (a, t, say, qsay, why, sub) { return Y.fruit({ op: '+', a: a, b: t - a, n: t - a, slots: SL.slice(0, t), pieces: [Y.GRAPES], pile: BOX, underHtml: UNDER, qleave: true,
+    say: say || (a + ' + ? = ' + t + '. Fill every place.'), qsay: qsay || (a + ' + ? = ' + t + '. How many more?'),
+    cue: 'Count only the ones you put.', short: sub ? t + ' − ' + a : a + ' + ? = ' + t, why: why || W(a, t) }); };
+  var to10 = function () { var a = R(3, 8); return fill(a, 10); };
+  var past = function () { var t = R(11, 16), a = R(t - 8, 9); if (a >= t) a = t - 2; return fill(a, t); };
+  var sub = function () { var t = R(11, 16), a = R(t - 7, 9); return fill(a, t, t + ' − ' + a + '. Start with ' + a + '. Fill up to ' + t + '.', t + ' − ' + a + '. How many more to ' + t + '?',
+    'From ' + a + ' up to ' + t + ' is ' + (t - a) + '. So ' + t + ' − ' + a + ' = <b>' + (t - a) + '</b>.', true); };
+  var story = function () { var t = R(10, 15), a = R(t - 7, t - 2);
+    return fill(a, t, 'Abba needs ' + t + ' bunches. He has ' + a + '. Fill up.', 'Abba needs ' + t + '. He has ' + a + '. How many more?'); };
+  var oops = function () { var t = R(12, 15), a = R(7, 9);
+    return fill(a, t, 'Eli says ' + a + ' + ? = ' + t + ' is ' + t + '. Fill up.', 'Eli wrote ' + t + '. How many more, really?', 'Eli wrote the total. The missing part is what you put: <b>' + (t - a) + '</b>.'); };
   var LEVELS = [
-    { name: 'Level 1: put more', n: 4, gen: function (k) { return [I.frame, I.padP, I.frame, I.pick][k](); } },
-    { name: 'Level 2: the missing number', n: 4, gen: function (k) { return [I.padP, I.pick, I.frame, I.padN][k](); } },
-    { name: 'Level 3: think addition', n: 4, gen: function (k) { return [I.padN, I.think, I.padN, I.think][k](); } }
+    { name: 'Fill up to 10', n: 2, gen: to10 },
+    { name: 'Past 10', n: 2, gen: past },
+    { name: 'Take away and stories', n: 2, gen: function (k) { return k ? story() : sub(); } }
   ];
-  var checkSet = function () { return [I.pick(), I.frame(), I.padN(), I.think(), I.padP(), I.padN()]; };
+  var checkSet = function () { var a = R(3, 7); return [past(), sub(), oops(), story(),
+    { kind: 'pad', n: 10 - a, max: 2, say: 'What number is missing?', show: BG(a + ' + ? = 10'), short: a + ' + ? = 10', why: a + ' + ' + (10 - a) + ' = 10. The missing number is <b>' + (10 - a) + '</b>.' }, to10()]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s goats', run: function (sc) {
-    PV.show(sc, STAGE.say('How many <em>more</em>?') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Zeidy\'s pen holds 10 goats.</p><p>7 goats are in.</p><p>How many more can come in?</p></div></div>' + '<div class="hpoint"><span>The point</span>Count on from the part to the whole. That is the missing number.</div>');
-    PV.next('Let\'s find out');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Zeidy\'s goats', run: function (sc) {
-    var it = frame(7, 3, 'Put more to make 10. How many?'); it.pay = '7 + 3 = 10!'; PV.ask(sc, it, 'learn', PV.go);
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: find the <em>missing number</em>.') + '<p class="hline">8 + ? = 13. How many more grapes?</p>');
+    var it = fill(8, 13); PV.scenePieces(it, { n: 8, gone: {}, tap: '' }); PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 14, max: 2, say: 'Warm-up! Make a ten. Then add the rest.', show: FR(9, 5) + BG('9 + 5 = ?'), short: '9 + 5', why: '9 + 1 = 10, and 4 more: <b>14</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'nline', from: 11, by: -2, say: 'Warm-up! Hop back 2 from 11.', short: '11 − 2', why: 'Do not say 11. Say 10, 9: <b>9</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the missing part', run: function (sc) {
-    G4.worked(sc, 'Find the <em>missing number</em>.', [FR(8, 0) + BG('8 + ? = 13'), FR(8, 5) + BG('8 and 5 more'), BG('8 + 5 = 13')],
-      ['8 goats are in. We need 13.', 'Put more until there are 13. We put 5.', 'The missing number is 5.'], 'The missing number is the part you put.');
+    PV.ask(sc, { kind: 'pad', n: 3, max: 2, say: 'Warm-up. 7 and what make 10?', show: BG('7 + ? = 10'), short: '7 + ? = 10', why: '7 + 3 = 10. <b>3</b>.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me find it', run: function (sc) {
+    PV.sceneDemo(sc, 'Watch me do <em>8 + ? = 13</em>.', fill(8, 13), [
+      { line: '8 bunches. There are 13 places.' }, { put: 5, line: 'I fill every place.' }, { line: 'I count only what I put: 5.' },
+      { line: '8 + <b>5</b> = 13. The missing number is 5.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: count on', run: function (sc) {
-    G4.worked(sc, 'Count on for <em>9 + ? = 12</em>.', [BG('9 + ? = 12'), BG('10, 11, 12'), BG('9 + 3 = 12')],
-      ['Start on 9. Do not say 9.', 'Count on to 12: 10, 11, 12.', 'That is 3 numbers. The missing number is 3.'], 'Count on from the small part to the total.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Fill every place. Count only the new ones.', false]; PV.ask(sc, fill(9, 12), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me take away', run: function (sc) {
+    PV.sceneDemo(sc, 'Watch me do <em>12 − 9</em>.', fill(9, 12, null, null, null, true), [
+      { line: 'Start with 9. Fill up to 12.' }, { put: 3, line: 'I put 3.' }, { line: 'From 9 up to 12 is 3. So 12 − 9 = <b>3</b>.' }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: think addition', run: function (sc) {
-    G4.worked(sc, 'Take away by <em>thinking addition</em>.', [BG('14 − 6 = ?'), BG('6 + ? = 14'), BG('6 + 8 = 14, so 14 − 6 = 8')],
-      ['14 − 6: what is left?', 'Think: 6 and what make 14?', '6 + 8 = 14. So 14 − 6 = 8.'], 'To take away, think: what goes with it to make the total?');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put one at a time. Stop at 11.', false];
-    var it = frame(6, 5); it.pay = '6 + 5 = 11!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count on from 9 to 15.', true];
-    PV.ask(sc, { kind: 'who', say: 'What goes in the box? Who\'s right?', show: BG('9 + ? = 15'),
-      opts: [{ name: 'Dovid', say: 'It is 6.', pic: PIC.dovid }, { name: 'Avi', say: 'It is 5.', pic: PIC.avi }, { name: 'Eli', say: 'It is 24.', pic: PIC.eli }], right: 0,
-      why: '10, 11, 12, 13, 14, 15: 6 more. 9 + 6 = 15, so <b>6</b>. Eli added 9 and 15. Avi missed a hop.', pay: 'Dovid counted on!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count on: 8, 9, 10, 11.', true]; PV.ask(sc, pad(7, 4, true), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Think: 5 + ? = 12.', true];
-    PV.ask(sc, { kind: 'pad', n: 7, max: 2, say: 'Think: 5 + ? = 12.', show: BG('12 − 5 = ?'), short: '12 − 5', why: '5 + 7 = 12, so 12 − 5 = <b>7</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five goat pens: how many more goats come in? */
-  var ORD = [[6, 4, 'Pen 1 has 6 goats. It needs 10.'], [8, 4, 'Pen 2 has 8 goats. It needs 12.'], [9, 6, 'Pen 3 has 9 goats. It needs 15.'], [7, 7, 'Pen 4 has 7 goats. It needs 14.'], [5, 6, 'Pen 5 has 5 goats. It needs 11.']], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'The goat pens', run: function bigRun(sc) {
-    var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Fill five pens. How many more goats?'); window.__big = { ask: true }; STAGE.item();
-    var it = frame(o[0], o[1], o[2]); it.pay = o[1] + ' more! ' + o[0] + ' + ' + o[1] + ' = ' + (o[0] + o[1]) + '.';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Pen ' + (oi + 1), slip: o[0] + ' + ' + o[1] + ' = ' + (o[0] + o[1]) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote this. What went wrong?', show: G4.oopsShow(PIC.dovid, 'Dovid', '6 + ? = 14<br>? = 20'),
-      opts: ['He added 6 and 14.', 'Nothing. It is right.', 'He wrote the total.'], right: 0, n: 'added',
-      why: '6 + 14 is 20, but the box needs the part. 6 + 8 = 14, so it is 8.', pay: 'Find the part!' }, 'learn', function () {
-      PV.ask(sc, pad(6, 8, true, 'Fix it. What goes in the box?'), 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var a = R(6, 9), b = R(11 - a, 9), h = R(1, 12), c = R(11, 20), k = R(1, 3);
-    G4.mixed(sc, [
-      { kind: 'tread', h: h, m: 0, n: PV.tstr(h, 0), mins: [0, 30], say: 'What time is it?', short: 'read ' + PV.tstr(h, 0), why: 'The long hand is on 12. The short hand is on ' + h + ': <b>' + PV.tstr(h, 0) + '</b>.' },
-      { kind: 'pad', n: a + b, max: 2, say: 'Make a ten. Then add the rest.', show: BG(a + ' + ' + b + ' = ?'), short: a + ' + ' + b, why: a + ' needs ' + (10 - a) + ' to make 10. 10 + ' + (b - 10 + a) + ' = <b>' + (a + b) + '</b>.' },
-      { kind: 'nline', from: c, by: -k, max: 20, say: 'Hop back ' + k + ' from ' + c + '.', short: c + ' − ' + k, why: 'Do not say ' + c + '. Count back ' + k + ': <b>' + (c - k) + '</b>.' },
-      I.padN()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start with 8. Fill up to 14.', false];
+    PV.ask(sc, fill(8, 14, '14 − 8. Start with 8. Fill up to 14.', null, 'From 8 up to 14 is 6. So 14 − 8 = <b>6</b>.', true), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can find the <em>missing number</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The goat pens', home: 'Find 7 + ? = 12 and 9 + ? = 16.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-miss', skill: 'I can find the missing number.', builds: 'Level 1, Lesson 13: make a ten to add', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06' }, grower: { label: 'Goats', slots: 40 }, screens: S }); });
+  G4.done(S, { say: 'I can find the <em>missing number</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The grape trays', home: 'Ask at home: 6 and what make 10?' }, box);
+  /* TEACH IT AGAIN, ANOTHER WAY (F3): the stepping stones. Start on the part you have, hop to the total, count the hops. */
+  var reteach = function (sc, back) { var g = Y.again(back);
+    Y.watch(sc, 'Let\'s hop it. <em>9 + ? = 13</em>.', 9, [
+      { line: 'Eli is on 9. He hops to 13.' }, { to: 10, line: '10,' }, { to: 11, line: '11,' }, { to: 12, line: '12,' }, { to: 13, line: '13!' },
+      { line: '4 hops. So 9 + <b>4</b> = 13.' }], function () {
+      g.we(); var a = R(6, 10), b = R(2, 4), it = Y.hop(a, b, 'Eli is on ' + a + '. Hop to ' + (a + b) + '.', null, 'From ' + a + ' to ' + (a + b) + ' is <b>' + b + '</b> hops.');
+      it.then = { kind: 'pad', n: b, max: 2, say: 'How many hops? That is the missing number.', show: BG(a + ' + ? = ' + (a + b)), short: a + ' + ? = ' + (a + b), why: 'You hopped ' + b + ' times. ' + a + ' + <b>' + b + '</b> = ' + (a + b) + '.' };
+      PV.nextHint = ['Do not tap ' + a + '. Tap ' + (a + 1) + ' first.', false]; PV.ask(sc, it, 'learn', g.back);
+    });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-miss', skill: 'I can find the missing number.', builds: 'Level 1, Lesson 13: make a ten to add', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06' }, grower: { label: 'Grapes', slots: 24 }, screens: S }); });
 })();

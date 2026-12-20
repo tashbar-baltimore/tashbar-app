@@ -85,7 +85,8 @@ body.st{background:#cfe0f2;overflow:hidden;height:100vh}
 .sl-pair small{font-size:13px;font-weight:700;color:#5b6a86}.sl-mine{background:#fbe9e7}.sl-mine s{color:#b3261e;text-decoration-thickness:3px}.sl-good{background:#e3f4e6}.sl-good b{color:#1f6a35!important}
 .sl-why .vw{color:#d4561d;text-decoration:underline;text-decoration-thickness:3px}
 .sl-why.miss{top:84px;bottom:auto;background:#fff;animation:sl-drop .25s}
-.sl-why.miss.race{top:150px}   /* review 10: the race strip stays in sight during the stretch */
+.sl-why.miss.race{top:150px}
+.sl-why.teach{max-height:calc(100% - 100px);overflow:auto}.sl-why.teach h3{color:#1b3f7a}.sl-why.teach .sl-missgo{position:sticky;bottom:-14px;background:#fff;padding-bottom:6px}   /* WS7 send-back card: long on a phone, it scrolls; the buttons stay */   /* review 10: the race strip stays in sight during the stretch */
 @keyframes sl-drop{from{transform:translate(-50%,-16px)}}   /* solid from the first frame: the question under it never shows through (SNOW-GDIR-1 review) */
 /* the miss card sits up top, over the old question, so the skier stays in view (review 2) */
 .sl-missgo{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:10px}.sl-why .sl-missgo .st-go{margin:0}.sl-missgo .sl-how{min-height:56px}

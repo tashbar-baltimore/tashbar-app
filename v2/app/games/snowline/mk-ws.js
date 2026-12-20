@@ -9,7 +9,19 @@
 const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, 'ws-bank.js');
 const CH = (n) => 'c' + Math.min(8, Math.ceil(n / 4));   /* 4 units a slope: units 1-4 slope 1 ... units 29-30 slope 8 */
+/* WS7: a fit's longer wrong gate, when the first word of another pile also fits the sentence ('' = leave the fit as it is) */
+const FITLEN = {};
 const BLOCK = {
+  /* WS7 answer-key read (2026-12-20, Levels 6-7 and Level 2 Units 26-30): a decoy also fits, or sounds the same */
+  'G7U3:read:accept': 'except sounds almost the same', 'G7U3:read:except': 'accept sounds almost the same',
+  'WS27:fit:ninety': 'nine also fits', 'WS29:fit:explain': 'display also fits', 'WS26:fit:lady': 'a magnet or letter can sit there too', 'WS28:fit:paddle': 'pad nearly fits',
+  'G6U3:fit:transcribe': 'dictate also fits', 'G6U11:fit:curious': 'nervous also fits', 'G6U11:fit:furious': 'nervous also fits', 'G6U11:fit:nervous': 'curious also fits',
+  'G6U12:fit:distant': 'different also fits', 'G6U12:fit:elegant': 'excellent also fits', 'G6U12:fit:excellent': 'efficient also fits', 'G6U12:fit:efficient': 'excellent also fits',
+  'G6U13:fit:informative': 'attractive also fits', 'G6U13:fit:decorative': 'attractive also fits', 'G6U14:fit:generosity': 'leadership also fits', 'G6U14:fit:friendship': 'generosity also fits',
+  'G6U14:rhyme:chip': 'friendship also rhymes with ship', 'G6U16:fit:hopping': 'jumping also fits', 'G7U3:fit:vocabulary': 'capacity nearly fits',
+  'G7U4:fit:autograph': 'photograph also fits', 'G7U4:fit:photograph': 'autograph also fits', 'G7U7:fit:sanity': 'serenity also fits', 'G7U10:fit:loosen': 'loose is a verb too', 'G7U10:sort:quite': 'quite is not plainly a describing word',
+  /* WS7: words not for our boys' cards (violence); told the lesson owner (WS6) */
+  'G7U6:read:bomb': 'a weapon word', 'G7U6:sort:bomb': 'a weapon word', 'G7U6:fit:bomb': 'a weapon word', 'G7U3:read:sword': 'a weapon word', 'G7U11:read:sword': 'a weapon word', 'G7U6:read:sword': 'a weapon word', 'G7U6:sort:sword': 'a weapon word',
   /* J4 fresh review 3 (2026-12-18): a decoy also fits */
   'WS28:fit:mid': 'The middle part of the day is noon also fits',
   'G4U25:fit:tickle': 'Don\u2019t trouble me! also fits',
@@ -165,7 +177,8 @@ const SORTSAY = { G5U9: 'Which short ending does it have?' };
 const RULEX = { WS22: 'In the middle, it is oi. At the end, it is oy.', G4U21: 'Look in the middle. Two of the same letter side by side is a double.', G5U20: 'Look at the last four letters: ance or ence.', WS24: 'aw is often at the end. au is in the middle. all and alk are whole word parts.', G4U13: 'c before e, i or y says s. After a short vowel, use dge. Else, ge.', G5U5: 'er, ir, ur, or and ear can all say er. After w, it is often or.', G4U27: 'Read the meaning. Is it a person, an object, or something else?', G5U16: 'en, an, on, ain, al, el and le can sound the same at the end. Picture the word you know.', G4U11: 'er, ir and ur all say er. Picture the word. Which one did you see?', WS20: 'air, are and ear can all say air. Picture the word you know.', G5U9: 'n\u2019t is not. \u2019ve is have. \u2019ll is will. \u2019re is are.' };
 const NOSORT = { G5U22: 'meaning piles of sound-alike words: waste, poll, presents and counsel are each a thing and an action',  G5U18: 'first or last part loud: contest, present, desert ... are each said both ways' };
 const SAME = {}; HOMO.forEach((g) => g.forEach((w) => { SAME[w] = (SAME[w] || []).concat(g.filter((x) => x !== w)); }));
-const clean = (w) => { const t = String(w).trim().replace(/'/g, '\u2019');   /* plain words, and contractions with their apostrophe (Level 5 Unit 9: doesn’t, I’ve) */
+const NOWORD = { bomb: 'a weapon word (WS7 answer-key read; the Level 7 Unit 6 lesson owner is told)' };   /* never on a card, not even as a wrong gate */
+const clean = (w) => { const t = String(w).trim().replace(/'/g, '\u2019'); if (NOWORD[t.toLowerCase()]) return '';   /* plain words, and contractions with their apostrophe (Level 5 Unit 9: doesn’t, I’ve) */
   const x = /^[a-z]+$/i.test(t) || /^[a-z]+\u2019[a-z]+$/i.test(t) ? (/^I(\u2019|$)/.test(t) ? 'I' + t.slice(1).toLowerCase() : t.toLowerCase()) : ''; return NOTWORD[x] || (/^[A-Z][a-z]/.test(t) && !/^I(\u2019|$)/.test(t)) ? '' : x; };   /* a name (June, Shabbos) is never a gate: the gates are lower case (1G 2026-12-17) */
 const LABEL = {   /* J4 review 1: a gate label he can read at speed (12 letters or so); the lesson's full words are said and shown as Remember (tapSay) */
   'a and silent e': 'a_e', 'i and silent e': 'i_e', 'o or e with silent e': 'o_e/e_e', 'o and silent e': 'o_e', '/er/ at the end': 'er (end)',
@@ -242,6 +255,17 @@ units.forEach(({ g, n, U, newRule }) => {
   const long = {}; Object.keys(U.SENT || {}).forEach((w0) => { const w = clean(w0), m = /\(([a-z]+ [a-z]+)\)\s*$/i.exec(String(U.SENT[w0])); if (w && w.indexOf('\u2019') > 0 && m) long[w] = m[1]; });
   const LONGX = { 'won\u2019t': 'will not', 'aren\u2019t': 'are not', 'can\u2019t': 'can not', 'I\u2019m': 'I am', 'it\u2019s': 'it is' };   /* review words with no sentence */
   words.concat(extra).forEach((w) => { if (!long[w] && LONGX[w]) long[w] = LONGX[w]; });
+  /* WS7 (game-mistakes G7c): when the right gate is the only longest word in close to half the level's items, length gives it away; on
+     'which gate says it?' items (any close word is a fair wrong gate) the shortest wrong gate gives way to a close word at least as long */
+  const gs = (d) => (d[0] === 'read' ? d.slice(1) : d.slice(2)), longest = (d) => { const g = gs(d); return g.every((x, k) => !k || String(x).length < String(g[0]).length); };
+  const chs = items.filter((d) => d[0] !== 'sort' && new Set(gs(d).map((x) => String(x).length)).size > 1); if (chs.filter(longest).length > 0.45 * chs.length) items.forEach((d) => { if (d[0] !== 'read' || !longest(d)) return;
+    const alt = nearest(d[1], pool, 12).find((x) => x.length >= d[1].length && !d.includes(x)); if (!alt) return;
+    const j = String(d[2]).length <= String(d[3]).length ? 2 : 3; d[j] = alt; if (process.env.WS7_SHOW) console.log('READLEN', id, d.join(' | ')); });
+  /* and on fits, a word of another pile of the unit at least as long (each one read for a second right answer: FITLEN below) */
+  const chs2 = items.filter((d) => d[0] !== 'sort' && new Set(gs(d).map((x) => String(x).length)).size > 1);
+  if (chs2.filter(longest).length > 0.5 * chs2.length) items.forEach((d) => { if (d[0] !== 'fit' || !longest(d)) return; const key = d[2], fx = FITLEN[id + ':' + key];
+    const alt = fx !== undefined ? fx : words.find((x) => x !== key && groupOf[x] !== groupOf[key] && x.length >= key.length && !d.includes(x)); if (!alt) return;
+    const j = String(d[3]).length <= String(d[4]).length ? 3 : 4; d[j] = alt; if (process.env.WS7_SHOW) console.log('FITLEN', id, d.join(' | ')); });
   rows.push({ id, g, n, ch: CH(n), skill: codeOf(g, n), lesson: 'g' + g + '-words/ws' + n, name: String(U.skill).replace(/^I can spell /, '').replace(/^words with /, '').replace(/\.$/, ''),
     rule: RULEX[id] || (g >= 6 && newRule ? newRule : '') || String(U.sortHint || '').replace(/<[^>]+>/g, '').replace(/\/([a-z]+)\//g, '$1'), ...(Object.keys(long).length ? { long } : {}), ...(taps.some((t) => SAYTAP[t]) ? { tapSay: taps.reduce((o, t) => (SAYTAP[t] && (o[t] = SAYTAP[t]), o), {}) } : {}), sortSay: SORTSAY[id] || String(U.sortSay || 'Which sound?').replace(/Tap \u{1F50A}( to hear it)?\.\s*/gu, '').replace(/\s*\u{1F50A}\s*/gu, ' ').replace(/\/([a-z]+)\//g, '$1').trim(),   /* J4 review 2: the game has its own hear button; the voice never reads an emoji */ example: id === 'G4U27' ? 'A rebbe is a person. A desk is an object.' : ex, items });   /* review 6: the root/route example was not about this sort */
 });
@@ -291,14 +315,20 @@ units.forEach(({ g, n, U, newRule }) => {
    the question says 'not'; a pile named by an example word never has that word as its answer (see the filter below) */
 const FINDASK = { 'G4U21:double': 'Which word has a double letter?',  'WS26:closed': 'Which word has a short first vowel?', 'WS26:open': 'Which word has a long first vowel?', 'WS28:le': 'Which word ends with le?',
   'G1U6:blend': 'Which word starts with a blend?', 'G1U6:one sound': 'Which word starts with just one sound?', 'G1U7:s': 'Which word has s, not sh?', 'G1U15:a': 'Which word has a, not ar?', 'G1U16:ow (cow)': 'Which word has the sound in cow?', 'WS19:ear/ere': 'Which word has ear or ere?' };
+/* WS7 (game-mistakes G7c): Unit 26's closed words are all long and its open words short, so length told the answer; these wrong gates (never
+   answers) even it out: two-beat words whose first beat is plainly open (ti-ger) or closed (cab-in) */
+const PILEPLUS = { WS26: { open: ['tiger', 'music', 'robot', 'paper', 'pilot', 'frozen', 'spider', 'silent', 'broken', 'spoken'], closed: ['cabin', 'lemon', 'wagon', 'robin', 'denim'] } };
 const askOf = (id, p) => FINDASK[id + ':' + p] || (/^ends like /.test(p) ? 'Which word ' + p + '?' : 'Which word has ' + p + '?');
 rows.forEach((r) => {
   const two = r.items.filter((it) => it[0] === 'sort' && it.length === 4); if (!two.length) return;
   const pile = {}; r.items.forEach((it) => { if (it[0] === 'sort') (pile[it[2]] = pile[it[2]] || []).push(it[1]); });
+  (PILEPLUS[r.id] ? Object.keys(PILEPLUS[r.id]) : []).forEach((p) => { pile[p] = (pile[p] || []).concat(PILEPLUS[r.id][p].filter((w) => !(pile[p] || []).includes(w))); });
   const turn = {}; r.items = r.items.map((it) => { if (it[0] !== 'sort' || it.length !== 4) return it;
     const own = pile[it[2]] || [], oth = (pile[it[3]] || []).filter((w) => w !== it[1] && !own.includes(w)), k = turn[it[3]] = (turn[it[3]] || 0);
     if (oth.length < 2) return it;
-    turn[it[3]] = k + 2; return ['find', it[2], it[1], oth[k % oth.length], oth[(k + 1) % oth.length]]; });
+    /* WS7 (G7c): wrong gates close to the answer's length first (closed-syllable words are long, open ones short: length gave it away) */
+    const L0 = it[1].length, rk = oth.slice().sort((a, b) => Math.abs(a.length - L0) - Math.abs(b.length - L0) || (b.length >= L0) - (a.length >= L0) || (a < b ? -1 : 1)), top = rk.slice(0, Math.max(3, Math.ceil(rk.length / 2)));
+    turn[it[3]] = k + 2; return ['find', it[2], it[1], top[k % top.length], top[(k + 1) % top.length] === top[k % top.length] ? rk[1] : top[(k + 1) % top.length]]; });
   /* no giveaway: drop a find whose answer is named in its question or in its pile's voice line (ends like duck: duck; ow (cow): cow) */
   const named = (it) => { const t = (askOf(r.id, it[1]) + ' ' + ((r.tapSay || {})[it[1]] || '')).toLowerCase(); return new RegExp('\\b' + it[2].toLowerCase() + '\\b').test(t); };
   r.items = r.items.filter((it) => it[0] !== 'find' || !named(it));
