@@ -239,7 +239,7 @@ function next() {
 /* ---------- the panel: what his hands do for each kind of order ---------- */
 function panel(it) {
   const op = it.op, p = $('#panel');
-  inp = { op, v: '', m: 0, h: 0, t: 0, o: 0, picks: [] };
+  p.classList.remove('yd-pmiss'); inp = { op, v: '', m: 0, h: 0, t: 0, o: 0, picks: [] };
   if (op === 'jump' || op === 'hop') { const g = dig(it.d[0]); inp.m = Math.floor(Number(it.d[0]) / 1000); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
   if (op === 'part') { const g = dig(it.d[0]); g[it.d[1]] = 0; inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = inp.known = g[0] * 100 + g[1] * 10 + g[2]; }
   if (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump' || op === 'hop' || op === 'part') {
@@ -410,7 +410,7 @@ function ldShow() { const L = inp.ld, w = ldWork(L), at = L.s0 + L.q.length, don
   const el = $('#ldw'); if (!el) return;
   el.innerHTML = (st ? '<div class="yd-ldl">' + L.q[L.q.length - 1] + ' × ' + L.b + ' = ' + st.t + ' &nbsp;·&nbsp; ' + st.part + ' − ' + st.t + ' = <b' + (bad ? ' class="yd-ldbad"' : '') + '>' + st.left + '</b></div>' : '') +
     (done ? '<div class="yd-ldl yd-ldr">Left over: <b' + (bad ? ' class="yd-ldbad"' : '') + '>' + w.left + '</b></div>' : '<div class="yd-ldl">' + (st ? 'Bring down ' + st.down + '. ' : '') + 'How many ' + L.b + 's in <b>' + cur + '</b>?</div>');
-  W.relabel(0, L.q.length ? L.q.join('') + (done ? ' R ' + w.left : '') : fmt(L.A.join('')));
+  W.relabel(0, L.q.length ? L.q.join('') + (done ? ' R ' + (w.left < 0 ? '?' : w.left) : '') : fmt(L.A.join('')));   /* never a negative left over on the sign (M3 review 2) */
 }
 /* the place chart: groups of three from the right (ones, thousands, millions, billions), H T O under each digit; at least the ones group shows */
 const PERIOD = ['ones', 'thousands', 'millions', 'billions'];
@@ -462,7 +462,7 @@ function sendNow() {
   if (op === 'hop') { const k = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o - inp.start; inp.made = inp.start + k; return send(k ? (k > 0 ? '+' : '-') + Math.abs(k) : '0', $('#send')); }   /* the jump is read from what he did */
   if (inp.rows) { const Q = inp.rows; if (Q.at < 2) { Q.at++; return rowsShow(); } return send(String(Number(Q.r[2].slice().reverse().join('') || '0')), $('#send')); }
   if (inp.xs) return xsNext();
-  if (op === 'div' && inp.ld) { const w = ldWork(inp.ld); return send(Number(inp.ld.q.join('')) + ' R ' + w.left, $('#send')); }
+  if (op === 'div' && inp.ld) { const w = ldWork(inp.ld); return send(Number(inp.ld.q.join('')) + ' R ' + (w.left < 0 ? '?' : w.left), $('#send')); }
   if (op === 'div') return send(Number(inp.parts[0]) + ' R ' + Number(inp.parts[1]), $('#send'));
   if (op === 'stretch') return send(inp.parts.map(Number).filter(x => x).join(' + ') || '0', $('#send'));
   if (op === 'order') return send(inp.picks.map(i => cur.d[i]).join(', '), $('#send'));
@@ -474,9 +474,10 @@ function cmpTap(i) {
   const d = cur.d, sign = i === 0 ? (d[0] === d[1] ? '<' : '>') : '<', key = d[0] > d[1] ? '>' : d[0] < d[1] ? '<' : '=';
   if (cur.decided) return;   /* a second tap on a wagon never skips the place (YARD-PV-J2-FIX) */
   if (sign !== key) return send(sign, null);
-  const x = dig(d[0]), y = dig(d[1]); let p = 0; while (p < 2 && x[p] === y[p]) p++;
-  const k = 3 - String(Math.max(d[0], d[1])).length, opts = [0, 1, 2].filter(q => q >= k).sort(() => Math.random() - .5);   /* a 2-digit compare offers only beams and blocks */
-  const ico = ['h', 't', 'o'], nm = ['slabs', 'beams', 'blocks'], val = ['100', '10', '1'];
+  /* four places (M3 review 2: Q2 compares to 9,999, so the thousands can decide): cubes, slabs, beams, blocks; a smaller compare offers only its own places */
+  const x = String(d[0]).padStart(4, '0').split('').map(Number), y = String(d[1]).padStart(4, '0').split('').map(Number); let p = 0; while (p < 3 && x[p] === y[p]) p++;
+  const k = 4 - String(Math.max(d[0], d[1])).length, opts = [0, 1, 2, 3].filter(q => q >= k).sort(() => Math.random() - .5);   /* a 2-digit compare offers only beams and blocks */
+  const ico = ['m', 'h', 't', 'o'], nm = ['cubes', 'slabs', 'beams', 'blocks'], val = ['1000', '100', '10', '1'];
   W.rock(i); cur.decided = true;
   const pn = $('#panel');
   pn.innerHTML = '<div class="yd-tapw">Yes! Which place decides?</div><div class="yd-tiles yd-pieces">' + opts.map(q => '<button class="yd-tile" data-q="' + q + '"><i class="yd-ico yd-' + ico[q] + '"></i><span>' + nm[q] + '<small>' + val[q] + '</small></span></button>').join('') + '</div>';
@@ -552,7 +553,7 @@ function miss(it, el) {
   }
   /* RULES 15 for the wagon taps and the read-it kinds: the world shows it, the line stays one sentence */
   const d = it.d, place = (n, a, b) => { const x = dig(a), y = dig(b); for (let p = 0; p < 3; p++) if (x[p] !== y[p]) return p; return -1; };
-  if (op === 'cmp') { const p = place(0, d[0], d[1]); if (p >= 0) { W.markPlace(0, p); W.markPlace(1, p); } W.relabel(d[0] >= d[1] ? 0 : 1, String(d[0] >= d[1] ? d[0] : d[1]), true); if (it.sent !== '=') W.rock((it.sent === '>') !== !!it.badPlace ? 0 : 1);   /* a wrong place rocks the wagon he picked (its sign was sent flipped) */ loadLine = it.badPlace ? 'Look left to right. The ' + it.badPlace + ' decide.' : d[0] + ' ' + a + ' ' + d[1] + ': ' + H.missSay(it, a); }
+  if (op === 'cmp') { const p = Math.floor(d[0] / 1000) !== Math.floor(d[1] / 1000) ? 3 : place(0, d[0] % 1000, d[1] % 1000);   /* the thousands (cubes) are mask 3 */ if (p >= 0) { W.markPlace(0, p); W.markPlace(1, p); } W.relabel(d[0] >= d[1] ? 0 : 1, String(d[0] >= d[1] ? d[0] : d[1]), true); if (it.sent !== '=') W.rock((it.sent === '>') !== !!it.badPlace ? 0 : 1);   /* a wrong place rocks the wagon he picked (its sign was sent flipped) */ loadLine = it.badPlace ? 'Look left to right. The ' + it.badPlace + ' decide.' : d[0] + ' ' + a + ' ' + d[1] + ': ' + H.missSay(it, a); }
   if (op === 'has') { [0, 1, 2].forEach(j => W.markPlace(j, d[0])); const r = [d[2], d[3], d[4]].map(String), k = r.indexOf(String(it.sent)); if (k >= 0) W.rock(k); W.relabel(r.indexOf(String(a)), String(a), true); loadLine = H.missSay(it, a); }
   if (op === 'order') { const ord = d.map((n, j) => j).sort((x, y) => d[x] - d[y]); W.reorder(ord); ord.forEach((j, k) => W.relabel(j, (k + 1) + ': ' + fmt(d[j]), true)); W.shot('wide'); loadLine = H.missSay(it, a); }
   if (op === 'which') { const s0 = String(d[0]); W.markPlace(0, 3 - s0.length + d[1]); loadLine = H.missSay(it, a); }
@@ -561,7 +562,8 @@ function miss(it, el) {
       if (mine >= 0 && mine < 10000 && want < 10000 && mine === Math.floor(mine) && want === Math.floor(want)) { W.setLoad(0, mine, null, undefined, want); W.shot('miss'); W.relabel(0, fmt(it.sent), 'wrong'); }   /* his load, extras tumble off, ghosts where pieces are missing */
       else W.relabel(0, fmt(it.sent), 'wrong'); } }   /* too big for blocks: his number stays crossed out on the wagon's sign; the right one is on the card */
   if (op === 'stretch') { const g = dig(d[0]), mine = String(it.sent || '').split(' + ').map(Number); W.markPlace(0, [0, 1, 2].filter(p => g[p] * [100, 10, 1][p] && mine.indexOf(g[p] * [100, 10, 1][p]) < 0)); W.rock(0); loadLine = H.missSay(it, a); }
-  const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
+  const board = boardMiss(it, a); if (board && !loadLine) loadLine = H.missSay(it, a);   /* M3 review 2: a board level keeps its board on screen, his wrong digits lit; the card is one short line */
+  const h = H.howTo(it), w = $('#why'); w.hidden = false; if (!board) $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : (op === 'stretch' || op === 'div') && it.sent ? 'You wrote ' + it.sent + '. ' : op === 'big' && it.sent ? 'You wrote ' + fmt(it.sent) + '. ' : '';
   if (loadLine) {   /* the wagon shows it: one short line, then on (the steps stay behind How to do it) */
     w.classList.add('yd-short'); w.innerHTML = '<div class="yd-missline"><h3>' + (loadLine.indexOf('\n') >= 0 ? loadLine.split('\n').map(l => '<span class="yd-step">' + esc(l) + '</span>').join('') : esc(loadLine)) + '</h3>' + go('Got it', 'gotit') + '</div>';
@@ -575,6 +577,17 @@ function miss(it, el) {
   $('#gotit').onclick = on; afterMiss = on;   /* How to do it over a miss must still move him on (MISTAKES 20) */
   save();
 }
+/* M3 review 2 (GREAT-GAMES mistakes): on a work board the miss is seen ON the board. The keypad goes, the board stays, and each digit he wrote that is not right is lit red */
+function boardMiss(it, a) { const pn = $('#panel'), d = it.d, bad = id => { const e = $('#' + id); if (e) e.classList.add('yd-cbad'); };
+  if (!(inp.cols || inp.ld || inp.rows || inp.xs || inp.g1 || it.lv === 'Z1')) return false;
+  pn.classList.add('yd-pmiss');
+  if (inp.cols) { const r = String(a).split('').reverse(); inp.cols.typed.forEach((x, i) => { if (String(x) !== (r[i] || '0')) bad('cc-s-' + i); }); }
+  if (inp.ld) { const L = inp.ld, rq = String(Math.floor(d[0] / d[1])).padStart(L.A.length - L.s0, '0'); L.q.forEach((x, k) => { if (String(x) !== rq[k]) bad('ldq-' + (L.s0 + k)); });
+    const r = $('.yd-ldr b'); if (r && ldWork(L).left !== d[0] % d[1]) r.classList.add('yd-ldbad'); }
+  if (inp.rows) { const x = Number(d[0]), y = String(d[1]), want = [x * Number(y.slice(-1)), x * Number(y.slice(0, -1) || 0) * 10, x * Number(y)].map(v => String(v).split('').reverse());
+    inp.rows.r.forEach((r, k) => r.forEach((v, i) => { if (String(v) !== (want[k][i] || '0')) bad('nr-' + k + '-' + i); })); }
+  if (inp.g1) pn.querySelectorAll('.yd-gn').forEach(b => { if (+b.dataset.v === inp.g1.pick) b.classList.add('yd-cbad'); else if (String(b.dataset.v) === String(a)) b.classList.add('yd-gok'); });
+  return true; }
 function howTo(it) {
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
   w.classList.remove('yd-short'); w.innerHTML = '<h3>How to do it</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="yd-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
