@@ -33,7 +33,7 @@ guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
 sortSay: 'Put each word on its board.', sortHint: 'Find the base word. What was added?',
 build: true,   /* he builds each word from its parts on the board (review 3) */
-today: 'Add a part at the front or the end.',
+today: 'Add a part to the front or end.',
 hook: { label: 'The science fair', title: 'At the front, at the end.', pic: '/pics/ws4-sc-science-fair.webp', alt: 'The school science fair: Dovid holds up his project, a judge with a clipboard, three blank boards on a table',
  pair: [ { text: 'We drove on the <b>interstate</b>.' },
          { text: 'We sang <b>happily</b> all the way.' } ],
