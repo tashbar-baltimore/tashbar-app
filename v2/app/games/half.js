@@ -87,7 +87,7 @@
     'g6-math/gcf7': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L07.02', does: 'the GCF and the LCM' },
     'g5-math/vol6': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.MEAS.L06.01', does: 'the cubes that fill a crate' },
     'g5-math/cgrid6': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.GEO.L06.01', does: 'points from a rule' },
-    'g5-math/conv6': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.MEAS.L06.02', does: 'changing the units' },
+    'g5-math/conv6': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.MEAS.L06.02', lv: 'U3,U4', does: 'changing the units' },
     'g1-math/miss': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.06', does: 'missing numbers' },
     'g1-math/ten': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.05', does: 'make a ten' },
     'g1-math/cback': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.03', does: 'count on and back' },

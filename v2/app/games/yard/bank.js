@@ -583,7 +583,12 @@ var GC_GAMES = {};
     { id: 'U2', ch: 'c2', op: 'sum', skill: CG, name: 'A rule makes the points', items: function () {
       var o = []; [2, 3, 4, 5, 6].forEach(function (k) { [5, 6, 7, 8, 10].forEach(function (x) { o.push([0, k, x]); o.push([1, k, x]); if (x > k) o.push([2, k, x + 4]); }); }); return o; } },
     { id: 'U3', ch: 'c2', op: 'sum', skill: CV, name: 'Change the units', items: function () {
-      var o = []; [0, 1, 2, 3, 4, 5, 6].forEach(function (u) { [2, 3, 4, 5, 7, 9].forEach(function (n) { o.push([0, u, n]); o.push([1, u, n]); }); }); return o; } }
+      var o = []; [0, 1, 2, 3, 4, 5, 6].forEach(function (u) { [2, 3, 4, 5, 7, 9].forEach(function (n) { o.push([0, u, n]); o.push([1, u, n]); }); }); return o; } },
+    /* g5 conv6 (fresh review F2): the lesson's line plot of eighths. Screws measured in eighths of an inch, one X per screw at 2/8 to 6/8.
+       d = [kind, X's at 2/8, 3/8, 4/8, 5/8, 6/8, mark]: 0 how many at the mark, 1 all the screws end to end (in eighths), 2 longest take away shortest (in eighths), 3 how many longer than 4/8 */
+    { id: 'U4', ch: 'c2', op: 'sum', skill: CV, name: 'A line plot of eighths', items: function () {
+      var o = [], P = [[1, 3, 2, 0, 1], [2, 1, 4, 2, 0], [0, 2, 3, 1, 2], [3, 0, 1, 4, 1], [1, 2, 0, 3, 2], [2, 4, 1, 0, 3], [0, 1, 4, 3, 1], [4, 2, 1, 2, 0], [1, 1, 3, 2, 4], [2, 0, 2, 4, 1], [3, 2, 2, 1, 0], [0, 3, 1, 2, 3]];
+      P.forEach(function (c, j) { [0, 1, 2, 3].forEach(function (k) { var m = [0, 1, 2, 3, 4].filter(function (i) { return c[i]; })[(j + k) % 3]; o.push([k].concat(c, [m])); }); }); return o; } }
   ];
   Array.prototype.push.apply(Y.levels, L);
   var UNITS = [['foot', 'feet', 'inch', 'inches', 12], ['pound', 'pounds', 'ounce', 'ounces', 16], ['yard', 'yards', 'foot', 'feet', 3], ['gallon', 'gallons', 'quart', 'quarts', 4], ['hour', 'hours', 'minute', 'minutes', 60], ['meter', 'meters', 'centimeter', 'centimeters', 100], ['kilogram', 'kilograms', 'gram', 'grams', 1000]];
@@ -593,8 +598,10 @@ var GC_GAMES = {};
     if (lv === 'U1') return String(k === 2 ? d[3] : d[1] * d[2] * d[3]);
     if (lv === 'U2') return String(k === 0 ? d[2] + d[1] : k === 1 ? d[2] * d[1] : d[2] - d[1]);
     if (lv === 'U3') { var r = UNITS[d[1]][4]; return String(k === 0 ? d[2] * r : d[2]); }
+    if (lv === 'U4') { var c = d.slice(1, 6).map(Number), on = [0, 1, 2, 3, 4].filter(function (i) { return c[i]; });
+      return String(k === 0 ? c[d[6]] : k === 1 ? c.reduce(function (t, x, i) { return t + x * (i + 2); }, 0) : k === 2 ? on[on.length - 1] - on[0] : c[3] + c[4]); }
     return ans(lv, d); };
-  Y.show = function (lv, d) { if (/^U[1-3]$/.test(lv)) return lv + ' ' + d.join(','); return shw(lv, d); };
+  Y.show = function (lv, d) { if (/^U[1-4]$/.test(lv)) return lv + ' ' + d.join(','); return shw(lv, d); };
   Y.masters[VO] = ['U1']; Y.masters[CG] = ['U2']; Y.masters[CV] = ['U3'];
 })(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
@@ -604,7 +611,7 @@ function items(id) { if (ITEMS[id]) return ITEMS[id]; var seen = {}; return (ITE
 function norm(s) { return String(s == null ? '' : s).replace(/−/g, '-').replace(/\s+/g, ' ').trim(); }
 /* The levels in LESSON order (v2/app/lessons/LADDER.json, each lesson's levels from games/half.js; a level no lesson opens sits just before the next one).
    Mixed review comes only from levels before his in this order, never a later lesson or grade (fresh review 2, ingredient 11 f). v2/tests/yard.js remakes it and fails when it is stale. */
-var YORDER = 'K2 K6 K7 K3 K4 K5 K1 A1 A2 A3 A4 A5 A6 AW D7 A7 A8 A9 W3 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D5 W1 D6 D3 D4 W2 R1 R2 R3 R4 Q6 Q1 Q2 Q3 Q4 Q5 V1 M1 M2 M3 M4 M5 M6 X1 Q8 Q7 Q9 V2 V3 V4 V6 M7 N1 V5 X3 X2 Z1 U1 U2 U3 G1';
+var YORDER = 'K2 K6 K7 K3 K4 K5 K1 A1 A2 A3 A4 A5 A6 AW D7 A7 A8 A9 W3 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D5 W1 D6 D3 D4 W2 R1 R2 R3 R4 Q6 Q1 Q2 Q3 Q4 Q5 V1 M1 M2 M3 M4 M5 M6 X1 Q8 Q7 Q9 V2 V3 V4 V6 M7 N1 V5 X3 X2 Z1 U1 U2 U3 U4 G1';
 window.YARDBANK = {
   order: YORDER.split(' '), name: Y.name, levels: Y.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name }; }),
   chapters: Y.chapters, masters: Y.masters, show: Y.show,
