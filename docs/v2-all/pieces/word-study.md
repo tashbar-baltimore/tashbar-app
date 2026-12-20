@@ -49,6 +49,11 @@ All 137 built lessons are on `mistakes-baseline.json` for S1: they are the old w
 - HoS 2026-12-20: "I need the full K through 8th curriculum finished." Every seat works to the end of its levels.
 
 ## Log
+- 2026-12-20 (WS5, fresh review of Level 5 Units 15-28, `reviews/ws5-g5-u15-28.json`): answers right (4 unclear items fixed after: ws17, 18, 19, 22), but **feel under 4 in 12 of 14** and **pair under 4 in ws18, 20, 22, 24**. Fixes that belong to the shared maker or the game, for WS1 and WS7 (WS5 fixed its own data, words and pile places):
+  1. **Sameness (maker, WS1):** every unit runs the same 16 screens with only the picture and words changed; the reviewer calls that repetitive under the feel rule. Each unit's short try needs its own way of acting on the scene (the **split** and **snap** acts above are the start).
+  2. **Rhyme item in the spelling test and in we4 (maker, WS1):** it does not test the unit's rule (shake/break in g5 ws28); use a sort or a sentence-spelling item instead.
+  3. **Even piles (maker, WS1):** a sort draws from all words, so a unit with 16 ance and 4 ence words (g5 ws20) is right 80% of the time by always picking ance; draw the same number from each group.
+  4. **Snowline (WS7):** g5 ws22 never sets the two sound-alike words against each other (waist vs waste); ws20 and ws24 "find" items can be done by looking at the ending, and ws20's rule line should be "distant → distance"; ws18 never practices which part is loud.
 - 2026-12-20 (WS5): Level 5 scenes and acts designed for all 28 units, pictures ordered (WS5-1, WS5-2, 56). Missing in the core for Levels 4-8: a **split** act (cut a word into its parts on the scene) and a **snap** act (put a front or end piece on a word). One seat builds each once in `pv.js` + `ws-unit.js` + `ACT` in mistakes.js; claim it in STATUS H first (WS5 offers). Details: `pieces/word-study-WS5-HANDOFF.md`.
 - 2026-12-20: plan written, WS1 taken (session_016N866vVn9ddNo1i3zy2wkE). HANDOFF: `pieces/word-study-HANDOFF.md`.
 - 2026-12-20: WS2 taken (session_01MRZDZLtJgZ9PoWfU6i9Kno). Scene and act for all 30 Level 2 units written (`pieces/word-study-WS2-HANDOFF.md`); picture order WS2-1 (21 growing pieces) sent (`docs/art-orders/WS2.md`); plain-word lines fixed in ws12, ws28, ws29, ws30 (and the Snowline WS28 level name). Lessons wait on the WS1 maker.
