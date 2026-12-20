@@ -4,6 +4,11 @@
    After s, ion often says /zhun/ (confusion, conclusion). The sort hides the ending: he hears the word and thinks of the base word. Builds on: Unit 24. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws25', skill: 'I can add ion to a base word.', builds: 'Unit 24: less and ness', teams: 'ssion|tion|sion',
+scene: { pic: '/pics/ws5-u25-siyum.webp', alt: 'Rabbi Feldman and the boys carry chairs into a hall with three blank banners on the wall',
+ /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
+ places: [{ x: 32, y: 15, w: 22, h: 22 }, { x: 58, y: 15, w: 22, h: 22 }, { x: 85, y: 15, w: 22, h: 22 }],
+ at: { x: 58, y: 15, w: 70 },
+ grows: { pieces: ['/pics/ws5-u25-garland.webp'], size: 8, n: 8, path: [[22,3], [96,3], 0] } },
 say: { impression: 'impress + ion (keep ss)', election: 'elect + ion', location: 'locate: drop e, + ion', confusion: 'confuse: drop e, + ion', correction: 'correct + ion', discussion: 'discuss + ion (keep ss)',
  concentration: 'concentrate: drop e, + ion', estimation: 'estimate: drop e, + ion', decoration: 'decorate: drop e, + ion', exhaustion: 'exhaust + ion (silent h)', conclusion: 'conclude: drop de, + sion',
  hopeless: 'hope + less', fearless: 'fear + less', forgiveness: 'forgive + ness' },

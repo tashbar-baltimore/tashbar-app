@@ -505,3 +505,8 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 .pv-tp.on{background:#e0452b;color:#fff}
 @media (max-width:600px){.pv-tp{min-width:30px;height:36px;font-size:16px}}
 .pv-onbin>b img{max-height:clamp(14px,2.2vw,26px);width:auto;vertical-align:middle;margin-right:3px}
+/* spell on the scene (2026-12-20): the boxes are up on the picture, so the clue picture and tiles below stay small enough that Check is on the screen */
+.pv-sponsc img{max-height:clamp(70px,14vh,120px);width:auto}
+.pv-sponsc .sptiles{margin:8px 0}
+.pv-sponsc .sphear{margin:2px 0}
+@media (max-width:600px){.pv-sponsc .sptile{width:44px;height:46px;font-size:28px}.pv-sponsc .sptiles{gap:6px}}

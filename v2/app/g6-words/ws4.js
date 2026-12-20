@@ -3,6 +3,7 @@
    New rule: rupt = break, struct = build, mot = move; each keeps its spelling. Inter + rupt keeps both r's.
    The sort hides each root and what follows it, so every card is heard. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws4', skill: 'I can spell words with the Latin roots rupt, struct and mot.', builds: 'Unit 3: Latin roots dict and scribe', teams: 'rupt|struct|mot|tion|ion|ive',
 say: { erupt: 'e + rupt', interrupt: 'inter + rupt (keep both r’s)', disrupt: 'dis + rupt', abrupt: 'ab + rupt', rupture: 'rupt + ure', eruption: 'e + rupt + ion',
  construct: 'con + struct', structure: 'struct + ure', instruct: 'in + struct', instructor: 'in + struct + or', destruction: 'de + struct + ion', obstruct: 'ob + struct',

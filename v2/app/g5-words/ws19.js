@@ -4,6 +4,11 @@
    /zher/ at the end is sure (treasure); pressure is sure too, said /sher/. azure is zure. Builds on: Unit 15. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws19', skill: 'I can spell /cher/ and /zher/ endings.', builds: 'Unit 15: /er/ at the end', teams: 'ture|sure|zure|cher|tch|ea|ar|ur|oi|ss',
+scene: { pic: '/pics/ws5-u19-attic.webp', alt: 'Yehuda shines a flashlight on an old map with blank cards along a path to a treasure chest; Zeidy Benaim smiles from his chair',
+ /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
+ places: [{ x: 27, y: 80, w: 18, h: 14 }, { x: 54, y: 69, w: 18, h: 14 }, { x: 78, y: 57, w: 18, h: 14 }],
+ at: { x: 54, y: 69, w: 56 },
+ grows: { pieces: ['/pics/ws5-u19-step.webp'], size: 3.5, n: 12, path: [[22,92], [86,58], -4] } },
 say: { rancher: 'ranch + er', searcher: 'search + er', butcher: 'butch · er (learn this one)', stretcher: 'stretch + er (tch)',
  future: 'fu · ture', mixture: 'mix · ture', feature: 'fea · ture', pasture: 'pas · ture', creature: 'crea · ture', lecture: 'lec · ture', gesture: 'ges · ture (g says /j/)', nature: 'na · ture', fracture: 'frac · ture', moisture: 'mois · ture', legislature: 'leg · is · la · ture',
  pressure: 'pres · sure (sure says /sher/)', measure: 'mea · sure (ea says short e; sure says /zher/)', pleasure: 'plea · sure (ea says short e)', treasure: 'trea · sure (ea says short e)', azure: 'a · zure (zure says /zher/)',

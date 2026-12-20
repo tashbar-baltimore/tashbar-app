@@ -4,6 +4,11 @@
    un, non, dis = not; re = again; mis = wrongly; under = below; over = too much; sub = under. Builds on: Grade 4 Unit 28. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws17', skill: 'I can add a prefix without changing the word.', builds: 'Level 4 Unit 28: prefixes and suffixes', teams: 'un|under|re|dis|non|mis|over|sub',
+scene: { pic: '/pics/ws5-u17-lab.webp', alt: 'Dovid wires a robot made of cans while Yehuda reads the manual; three blank slots hang above the bench',
+ /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
+ places: [{ x: 39, y: 14, w: 18, h: 18 }, { x: 59, y: 14, w: 18, h: 18 }, { x: 79, y: 14, w: 18, h: 18 }],
+ at: { x: 59, y: 14, w: 58 },
+ grows: { pieces: ['/pics/ws5-u17-bolt.webp'], size: 6, n: 8, path: [[44,90], [96,90], 0] } },
 say: { unusual: 'un + usual', underwater: 'under + water', unaware: 'un + aware', unfriendly: 'un + friendly', unfinished: 'un + finished', unimportant: 'un + important',
  regain: 're + gain', repaired: 'repair + ed (re is part of repair)', refreeze: 're + freeze', replenish: 're + plenish (to fill again)', reunite: 're + unite', rediscover: 're + discover', rewrap: 're + wrap (silent w)',
  disconnect: 'dis + connect', discourage: 'dis + courage', dishonest: 'dis + honest (silent h)', nonspecific: 'non + specific', misguide: 'mis + guide (silent u)', overwhelm: 'over + whelm', submerge: 'sub + merge',

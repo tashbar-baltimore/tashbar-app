@@ -3,6 +3,7 @@
    New rule: dict = say; scribe and script = write. A doing word often has scribe (describe); its thing word has script (description).
    The sort hides each root and what follows it: de? can be describe or description, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws3', skill: 'I can spell words with the Latin roots dict, scribe and script.', builds: 'Unit 1: Greek roots (graph: write)', teams: 'dict|scribe|script|tion|ion',
 say: { predict: 'pre + dict', dictionary: 'dict + ion + ary', contradict: 'contra + dict', verdict: 'ver + dict', dictate: 'dict + ate',
  describe: 'de + scribe', prescribe: 'pre + scribe', subscribe: 'sub + scribe', transcribe: 'tran + scribe', inscribe: 'in + scribe',

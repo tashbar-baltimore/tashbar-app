@@ -3,6 +3,7 @@
    New rule: ject = throw; duct and duce = lead. Each keeps its spelling. The sort hides each root and what follows it:
    pro? can be project, product or produce, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws6', skill: 'I can spell words with the Latin roots ject, duct and duce.', builds: 'Unit 5: Latin roots vis, vid and aud', teams: 'ject|duct|duce|tion|ion',
 say: { project: 'pro + ject', reject: 're + ject', inject: 'in + ject', eject: 'e + ject', object: 'ob + ject', projector: 'pro + ject + or',
  conductor: 'con + duct + or', product: 'pro + duct', deduct: 'de + duct', aqueduct: 'aque + duct', production: 'pro + duct + ion',

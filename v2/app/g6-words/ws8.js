@@ -3,6 +3,7 @@
    New rule: in means not, and it changes to match the next letter: im before m, b or p; il before l; ir before r. So illegal, immature and irregular have a double letter.
    The sort hides the prefix: he sees ?legal and must choose il by the rule. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws8', skill: 'I can spell words with in, im, il and ir, which mean not.', builds: 'Level 5, Unit 23: pre, dis, mis and in', teams: 'in|im|il|ir|ible|able',
 say: { invisible: 'in + visible', inactive: 'in + active', incomplete: 'in + complete', informal: 'in + formal', incapable: 'in + capable',
  impossible: 'im + possible', impatient: 'im + patient', imperfect: 'im + perfect', immature: 'im + mature (two m’s)', impolite: 'im + polite',
@@ -21,7 +22,7 @@ SENT: {
  illegal: 'It is ___, against the law, to drive through a red light.', illogical: 'His idea was ___: it made no sense.', illegible: 'His messy writing was ___.',
  irregular: 'The rock had an ___ shape.', irresponsible: 'It was ___ to leave the gate open.', irrelevant: 'That fact is ___ to our question.'
 },
-CLUE: { illegible: 'too messy to read', irregular: 'not even in shape', impatient: 'not able to wait calmly', illogical: 'not making sense', inactive: 'not moving or working now', immature: 'acting younger than your age' },
+CLUE: { illegible: 'too messy to read', irregular: 'not even in shape', impatient: 'not able to wait calmly', illogical: 'not making sense', inactive: 'not moving or working now', immature: 'not grown up yet' },
 RHY: [ ['eagle', ['illegal', 'legal'], ['leg', 'irregular']], ['night', ['impolite', 'polite'], ['note', 'inactive']] ],
 warm: [ ['reverse', 'Abba put the car in reverse.'], ['depend', 'You can depend on me.'] ],
 review: [ ['dishonest', 'It is wrong to be dishonest.'], ['misjudge', 'Do not misjudge a new friend.'] ],

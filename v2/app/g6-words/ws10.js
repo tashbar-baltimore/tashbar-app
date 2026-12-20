@@ -3,6 +3,7 @@
    New rule: con means with or together, and it changes like in: com before b, m or p; col before l; cor before r; con before the other letters. So collect and correct have a double letter.
    The sort hides the prefix: he reads ?lect and picks col by the rule. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws10', skill: 'I can spell words with con, com, col and cor.', builds: 'Unit 8: in, im, il and ir', teams: 'con|com|col|cor|tion',
 say: { concert: 'con + cert', contain: 'con + tain', confirm: 'con + firm', connect: 'con + nect (two n’s)',
  combine: 'com + bine', compare: 'com + pare', community: 'com + mun + i + ty', companion: 'com + pan + ion', compound: 'com + pound',

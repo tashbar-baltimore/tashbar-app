@@ -4,19 +4,20 @@
    autumn, autumnal (n). Think of the family word to spell the silent letter.
    The sort hides the silent letter; the 🔊 cannot help (it is silent), so he must think of the family word. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws6', skill: 'I can spell a silent letter by its family word.', builds: 'Unit 5: therm, hydr and path', teams: 'gn|mb|mn|bt',
 say: { sign: 'sign: silent g (signal)', design: 'design: silent g (designate)', resign: 'resign: silent g (resignation)', assign: 'assign: silent g (sign is inside: signal)',
- bomb: 'bomb: silent b (bombard)', crumb: 'crumb: silent b (crumble)', debt: 'debt: silent b (debit)',
+ doubt: 'doubt: silent b (dubious)', crumb: 'crumb: silent b (crumble)', debt: 'debt: silent b (debit)',
  autumn: 'autumn: silent n (autumnal)', condemn: 'condemn: silent n (condemnation)', solemn: 'solemn: silent n (solemnity)',
  chronological: 'chron + o + log + i + cal', autograph: 'auto + graph', thermometer: 'therm + o + me + ter', hydrant: 'hydr + ant' },
 groups: [
  { blank: 'g(?=n)', bin: 'silent g', tap: 'silent g', tapSay: 'Tap the words with a silent g.', words: ['sign', 'design', 'resign', 'assign'] },
- { blank: 'b(?=t|$)', bin: 'silent b', tap: 'silent b', tapSay: 'Tap the words with a silent b.', words: ['bomb', 'crumb', 'debt'] },
+ { blank: 'b(?=t|$)', bin: 'silent b', tap: 'silent b', tapSay: 'Tap the words with a silent b.', words: ['doubt', 'crumb', 'debt'] },
  { blank: 'n$', bin: 'silent n', tap: 'silent n', tapSay: 'Tap the words with a silent n.', words: ['autumn', 'condemn', 'solemn'] }
 ],
 SENT: {
  sign: 'Stop at the red ___.', design: 'The ___ of our new sukkah was fancy.', resign: 'The coach will ___ after this year.', assign: 'The rebbe will ___ a page to read.',
- bomb: 'The fireworks boomed like a ___.', crumb: 'A ___ fell off the challah.', debt: 'He paid back his ___.',
+ doubt: 'I have no ___ that he will come.', crumb: 'A ___ fell off the challah.', debt: 'He paid back his ___.',
  autumn: 'Leaves fall in the ___.', condemn: 'We all ___ stealing.', solemn: 'Yom Kippur is a ___ day.'
 },
 CLUE: { assign: 'to give someone a job to do', solemn: 'serious and quiet', condemn: 'to say something is very wrong', crumb: 'a tiny piece of bread', autumn: 'the season when leaves fall', debt: 'money you still owe' },

@@ -4,6 +4,7 @@
    A family word makes the vowel loud: memorial, grammatical, preside. Say that word to know the letter.
    The sort hides the quiet vowel; the 🔊 does not tell it, so he must think of the family word. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws8', skill: 'I can spell a quiet vowel by its family word.', builds: 'Unit 7: vowels that change in a family', teams: 'tion|ar|ent|or',
 say: { composition: 'composition: compose', opposite: 'opposite: oppose', harmony: 'harmony: harmonic', memory: 'memory: memorial',
  grammar: 'grammar: grammatical', similar: 'similar: similarity', popular: 'popular: popularity',

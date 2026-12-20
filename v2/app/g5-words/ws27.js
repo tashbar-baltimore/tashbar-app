@@ -4,6 +4,11 @@
    The sort hides the prefix (bicycle, tricycle, unicycle all show '?cycle'): he hears the word and picks the number. universe and university stay out of the sort (their 'one' is hard to see). Builds on: Unit 23. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws27', skill: 'I can spell words with number prefixes.', builds: 'Unit 23: prefixes', teams: 'uni|bi|tri|cent|cy|ure',
+scene: { pic: '/pics/ws5-u27-bikeshop.webp', alt: 'Binyamin and the shop owner by a rack with a unicycle, a bicycle and a tricycle, three blank tags hanging below',
+ /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
+ places: [{ x: 44, y: 52, w: 15, h: 18 }, { x: 57, y: 52, w: 15, h: 18 }, { x: 72, y: 52, w: 15, h: 18 }, { x: 13, y: 49, w: 15, h: 18 }],
+ at: { x: 60, y: 52, w: 40 },
+ grows: { pieces: ['/pics/ws5-u27-wheel.webp'], size: 5, n: 8, path: [[30,94], [80,94], 0] } },
 say: { unicorn: 'uni + corn', uniform: 'uni + form', unison: 'uni + son', unicycle: 'uni + cycle', unify: 'uni + fy', universe: 'uni + verse', university: 'uni + ver + si + ty',
  biweekly: 'bi + week + ly', bicycle: 'bi + cycle', bisect: 'bi + sect', binoculars: 'bi + noc + u + lars',
  tripod: 'tri + pod', triplet: 'tri + plet', triple: 'tri + ple', tricycle: 'tri + cycle', triangle: 'tri + angle', trio: 'tri + o',

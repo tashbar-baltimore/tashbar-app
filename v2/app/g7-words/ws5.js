@@ -3,6 +3,7 @@
    New roots: therm means heat (thermometer); hydr means water (hydrant); path means feeling (sympathy).
    The sort hides the root: he hears the word and picks heat, water or feeling. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws5', skill: 'I can spell words with therm, hydr and path.', builds: 'Unit 4: chron, auto, micro and photo', teams: 'therm|hydr|path|th|ph',
 say: { thermometer: 'therm + o + me + ter', thermos: 'therm + os', thermostat: 'therm + o + stat', thermal: 'therm + al',
  hydrant: 'hydr + ant', hydrate: 'hy + drate', dehydrated: 'de + hy + drat + ed', hydrogen: 'hy + dro + gen',
