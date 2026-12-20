@@ -12,6 +12,9 @@
   var two = function () { var a = R(6, 9), b = R(11 - a, Math.min(9, 18 - a)); return [a, b]; };
   var why = function (a, b) { var g = 10 - a; return a + ' needs ' + g + ' to make 10. ' + b + ' is ' + g + ' and ' + (b - g) + '. 10 + ' + (b - g) + ' = <b>' + (a + b) + '</b>.'; };
   var pad = function (a, b, pic, say) { return { kind: 'pad', n: a + b, max: 2, say: say || 'Make a ten. Then add the rest.', show: (pic ? FR(a, b) : '') + BG(a + ' + ' + b + ' = ?'), short: a + ' + ' + b, why: why(a, b) }; };
+  var wr = function (a, b, r) { var m = R(0, 2), w = m === 1 ? ['10 + ' + b, '10 + ' + (r + 1)] : m === 2 ? [a + ' + ' + r, '10 + ' + (r - 1)] : null;
+    if (!w || (m === 1 && b === r + 1) || (m === 2 && a === 9)) w = ['10 + ' + b, a + ' + ' + r];   /* same value twice: back to the slip pair */
+    return w; };
   var I = {
     frame: function () { var p = two(); return A(p[0], p[1], 'Put ' + p[1] + ' more. Fill the box first.', why(p[0], p[1])); },
     need: function (pic) { var a = R(4, 9); return { kind: 'pad', n: 10 - a, max: 2, say: 'How many more make 10?', show: (pic ? FR(a, 0, { cells: 10 }) : '') + BG(a + ' + ? = 10'), short: a + ' + ? = 10', why: a + ' and <b>' + (10 - a) + '</b> make 10.' }; },
@@ -19,7 +22,7 @@
     padN: function () { var p = two(); return pad(p[0], p[1], false); },
     /* which one is the same? 10 + the rest, 10 + all of b (the mistake), a + the rest */
     same: function () { var p = two(), a = p[0], b = p[1], r = b - (10 - a);
-      return G4.shuf({ kind: 'pick', say: a + ' + ' + b + ' is the same as:', show: BG(a + ' + ' + b), opts: ['10 + ' + r, '10 + ' + b, a + ' + ' + r], right: 0, n: '10 + ' + r, short: 'same ' + a + ' + ' + b, why: why(a, b) }); }
+      return G4.shuf({ kind: 'pick', say: a + ' + ' + b + ' is the same as:', show: BG(a + ' + ' + b), opts: ['10 + ' + r].concat(wr(a, b, r)), right: 0, n: '10 + ' + r, short: 'same ' + a + ' + ' + b, why: why(a, b) }); }
   };
   var LEVELS = [
     { name: 'Level 1: fill the box', n: 4, gen: function (k) { return [function () { return I.need(true); }, I.frame, I.padP, I.frame][k](); } },

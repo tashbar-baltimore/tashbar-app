@@ -19,7 +19,7 @@
   var sgn = function (q) { q = q || two(); var x = q[0] + q[1], y = q[2] + q[3], g = SG(x, y);
     return { kind: 'sign', a: x, b: y, la: q[0] + ' + ' + q[1], lb: q[2] + ' + ' + q[3], n: g, say: 'Work out each side. Tap the sign.', short: q[0] + ' + ' + q[1] + ' ? ' + q[2] + ' + ' + q[3],
       why: q[0] + ' + ' + q[1] + ' is ' + x + '. ' + q[2] + ' + ' + q[3] + ' is ' + y + '. <b>' + ESC[g] + '</b>.' }; };
-  var TF = ['True. Both sides are the same.', 'Not true. The left side is more.', 'Not true. The right side is more.'];
+  var TF = ['True: both the same.', 'False: left is more.', 'False: right is more.'];   /* even lengths (MISTAKES 7c) */
   var tf = function (q) { q = q || two(); var x = q[0] + q[1], y = q[2] + q[3], k = x === y ? 0 : x > y ? 1 : 2, s = q[0] + ' + ' + q[1] + ' = ' + q[2] + ' + ' + q[3];
     return G4.shuf({ kind: 'pick', say: 'Is it true?', show: BG(s), opts: TF.slice(), right: k, n: TF[k], short: 'true? ' + s,
       why: q[0] + ' + ' + q[1] + ' is ' + x + '. ' + q[2] + ' + ' + q[3] + ' is ' + y + '. <b>' + TF[k] + '</b>' }); };
@@ -33,9 +33,9 @@
       why: 'The left side is ' + a + ' + ' + b + ' = ' + t + '. ' + c + ' and <b>' + (t - c) + '</b> more make ' + t + '.' }; };
   var I = { s: function () { return sgn(); }, t: function () { return tf(); }, tT: function () { return tf(pair(true)); }, tL: function () { var q = pair(false); return tf(q[0] + q[1] > q[2] + q[3] ? q : [q[2], q[3], q[0], q[1]]); }, tR: function () { var q = pair(false); return tf(q[0] + q[1] < q[2] + q[3] ? q : [q[2], q[3], q[0], q[1]]); }, b: function () { return bal(false); }, l: function () { return bal(true); } };
   var LEVELS = [
-    { name: 'Level 1: work out each side', n: 4, gen: function (k) { return [I.s, I.tT, I.s, I.tL][k](); } },
+    { name: 'Level 1: work out each side', n: 4, gen: function (k) { return [I.s, I.t, I.s, I.t][k](); }   /* true, left or right more at random (MISTAKES 3d) */ },
     { name: 'Level 2: make it true', n: 4, gen: function (k) { return [I.b, I.s, I.l, I.b][k](); } },
-    { name: 'Level 3: mixed', n: 4, gen: function (k) { return [I.tR, I.l, I.s, I.b][k](); } }
+    { name: 'Level 3: mixed', n: 4, gen: function (k) { return [I.t, I.l, I.s, I.b][k](); } }
   ];
   var checkSet = function () { var tt = [I.tT, I.tL, I.tR].sort(function () { return Math.random() - .5; }); return [tt[0](), I.s(), I.b(), tt[1](), I.l(), tt[2]()]; };
   var S = [], box = { stars: 1 };
@@ -85,7 +85,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid wrote this. What went wrong?', show: G4.oopsShow(PIC.dovid, 'Dovid', '4 + 5 = 9 + 3'),
-      opts: ['The sides are not the same.', 'Nothing. It is right.', 'He needed 4 + 6.'], right: 0, n: 'not the same',
+      opts: ['The sides are not the same.', 'Nothing. It is right.', 'He should have added 4 and 6.'], right: 0, n: 'not the same',
       why: '4 + 5 is 9. 9 + 3 is 12. 9 and 12 are not the same.', pay: 'Both sides must match!' }, 'learn', function () {
       PV.ask(sc, { kind: 'pad', n: 6, max: 2, say: 'Fix it. What number makes it true?', show: BG('4 + 5 = ? + 3'), short: '4 + 5 = ? + 3', why: '4 + 5 is 9. <b>6</b> and 3 make 9.' }, 'learn', PV.go);
     });
