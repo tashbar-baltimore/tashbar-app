@@ -34,7 +34,7 @@
       case 2: return [c + 2, 'Times 2 is double: ' + c + ' + ' + c + '.'];
       case 10: return [c === 0 ? null : c, 'Put a 0 after ' + c + '.'];
       case 1: return [c + 1, '1 × ' + c + ' is just ' + c + '.'];
-      case 0: return [c, '0 rows make 0.'];
+      case 0: return [c, 'Times 0 is always 0.'];
     }
     return [null, ''];
   }
@@ -53,7 +53,7 @@
       var near = function (v) { return Math.abs(v - r) <= 10 ? 3 : 2; };
       /* the next fact in the table: one group too many or too few */
       /* said as rows, so the picture (k rows of the other number) shows the same thing */
-      if (a > 0 && b > 0) {   /* a 0 fact has its own look-alike below ('0 rows make 0.') */
+      if (a > 0 && b > 0) {   /* a 0 fact has its own look-alike below ('Times 0 is always 0.') */
       if (b > 0) add(a * (b - 1), 'next', 'That is ' + (b - 1) + (b - 1 === 1 ? ' row of ' : ' rows of ') + a + '. One row too few.', near(a * (b - 1)), b);
       if (b < 10) add(a * (b + 1), 'next', 'That is ' + (b + 1) + (b + 1 === 1 ? ' row of ' : ' rows of ') + a + '. One row too many.', near(a * (b + 1)), b);
       if (a > 0 && a !== b) add((a - 1) * b, 'next', 'That is ' + (a - 1) + (a - 1 === 1 ? ' row of ' : ' rows of ') + b + '. One row too few.', near((a - 1) * b), a);
@@ -80,7 +80,7 @@
       add(r + 2, 'off', b + ' × ' + (r + 2) + ' is ' + b * (r + 2) + '. Too many.', 2);
     }
     /* a fact with few real slips (0 × 5, 1 × 1): counting slips fill up to 3 */
-    if (op === '×' && (a === 0 || b === 0)) add(a + b, 'other', '0 rows make 0.', 2);   /* 0 × 5: "5" (times 1 by mistake) */
+    if (op === '×' && (a === 0 || b === 0)) add(a + b, 'other', 'Times 0 is always 0.', 2);   /* 0 × 5: "5" (times 1 by mistake) */
     if (out.filter(function (x) { return x.close > 0; }).length < 3) [1, 2].forEach(function (d) { add(r + d, 'off', 'That is ' + d + ' too many.', 2); });
     out = out.filter(function (x) { return x.close > 0; });
     return out;
