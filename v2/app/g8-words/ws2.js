@@ -1,0 +1,59 @@
+/* v2/app/g8-words/ws2.js: Level 8 Word Study, Unit 2 (Latin roots grad, gress, sequ, secu). Code WS.G8.U02.
+   SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 1.
+   New roots: grad and gress mean step or go (gradual: step by step; progress: go forward); sequ and secu mean follow
+   (sequence: one follows the next). The hard part: sequ says kw (sequel), secu says ku (consecutive). Scene: P9, the election
+   hallway (WS6-2); at and places are set when ws6-sc-election arrives, then the page ws2.html is added. Engine: ../g2-words/ws-unit.js. */
+WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
+cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
+id: 'g8-ws2', skill: 'I can spell words with grad, gress, sequ and secu.', builds: 'Unit 1: ten, tain and ver', teams: 'grad|gress|sequ|secu',
+say: { gradual: 'grad + u + al: step by step', graduate: 'grad + u + ate', graduation: 'grad + u + a + tion', gradient: 'gra + di + ent: a slope',
+ progress: 'pro + gress: go forward', congress: 'con + gress: go together', aggressive: 'ag + gress + ive', regress: 're + gress: go back',
+ sequence: 'se + quence: kw', sequel: 'se + quel: kw', consequence: 'con + se + quence', subsequent: 'sub + se + quent',
+ consecutive: 'con + sec + u + tive: k-yoo', persecute: 'per + se + cute', prosecute: 'pro + se + cute',
+ maintain: 'main + tain', verify: 'ver + i + fy', autograph: 'auto + graph', biology: 'bi + ol + o + gy' },
+groups: [
+ { blank: '^grad', bin: 'grad: step', tap: 'grad', tapSay: 'Tap the words with grad.', words: ['gradual', 'graduate', 'graduation', 'gradient'] },
+ { blank: 'gress', bin: 'gress: go', tap: 'gress', tapSay: 'Tap the words with gress.', words: ['progress', 'congress', 'aggressive', 'regress'] },
+ { blank: 'sequ', bin: 'sequ: follow (kw)', tap: 'sequ', tapSay: 'Tap the words with sequ.', words: ['sequence', 'sequel', 'consequence', 'subsequent'] },
+ { blank: 'secu', bin: 'secu: follow (k-yoo)', tap: 'secu', tapSay: 'Tap the words with secu.', words: ['consecutive', 'persecute', 'prosecute'] }
+],
+SENT: {
+ gradual: 'The path up the hill had a ___ slope, so it was easy.', graduate: 'My brother will ___ from eighth grade in June.', graduation: 'Bubby came to my ___ in June.', gradient: 'A steep road has a big ___.',
+ progress: 'The chart shows our ___ in reading.', congress: 'The members of ___ make the laws of the country.', aggressive: 'The ___ dog barked and pulled at its leash.', regress: 'If you stop practicing, your skills may ___.',
+ sequence: 'Put the pictures in the right ___: first, next, last.', sequel: 'The second book is a ___ to the first.', consequence: 'Getting wet was the ___ of forgetting an umbrella.', subsequent: 'It rained on Sunday and on the ___ days too.',
+ consecutive: 'We won five ___ games in a row.', persecute: 'In Mitzrayim, Paroh chose to ___ the Jews.', prosecute: 'The lawyer will ___ the thief in court.'
+},
+CLUE: { gradual: 'slow, step by step', gradient: 'how steep a slope is', regress: 'to go back to an earlier, weaker point', sequel: 'the next book in a series', subsequent: 'coming after', consecutive: 'one after another, with no break' },
+RHY: [ ['less', ['progress', 'regress'], ['grass', 'loss']], ['mute', ['persecute', 'prosecute'], ['secure', 'consecutive']], ['equal', ['sequel', 'prequel'], ['sequence', 'eagle']] ],
+warm: [ ['maintain', 'The custodian will maintain the boiler.'], ['verify', 'Call to verify the time.'] ],
+review: [ ['autograph', 'The author signed his autograph.'], ['biology', 'In biology we learn about plants.'] ],
+heart: [ ['queue', 'We stood in a long queue.'], ['league', 'Our team plays in a league.'] ],
+sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Grad, gress, sequ or secu?',
+hook: { label: 'Step, go, follow', title: 'One step follows the next.', pic: '/pics/core-c45-b1-ch3-leaves.webp', alt: 'Leaves on the stairs going up',
+ pair: [ { text: 'The stairs go up a step at a time: a <b>gradual</b> climb.', pic: '/pics/core-c45-b1-ch3-leaves.webp', alt: 'Leaves on the stairs going up' },
+         { text: 'The chart shows our <b>progress</b>.', pic: '/pics/core-math-stat0401-today.webp', alt: 'Boys stand proudly by a chart made of rows of small paper scroll stickers' } ],
+ point: 'Grad and gress mean step or go. Sequ and secu mean follow.' },
+hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We won five ___ games in a row.</p>', opts: ['consequtive', 'consecutive'], right: 1, n: 'secu',
+ why: 'You hear k-yoo: secu. <b>consecutive</b>.', pay: 'consecutive!' },
+teach: [
+ { label: 'grad', title: 'Watch me spell <em>gradual</em>.', parts: ['grad', 'u', 'al'], notes: ['The root <b>grad</b> means step.', 'Gradual: step by step.'], end: 'grad + u + al: gradual.' },
+ { label: 'gress', title: 'Now <em>progress</em>.', parts: ['pro', 'gress'], notes: ['The root <b>gress</b> means go.', 'Pro means forward. Progress: go forward.'], end: 'pro + gress: progress, double s.' },
+ { label: 'sequ', title: 'Now <em>sequel</em>.', parts: ['se', 'quel'], notes: ['The root <b>sequ</b> means follow.', 'You hear kw: write qu.'], end: 'se + quel: sequel.' },
+ { label: 'secu', title: 'Now <em>consecutive</em>.', parts: ['con', 'sec', 'u', 'tive'], notes: ['It means follow too.', 'You hear k-yoo: write <b>cu</b>.'], end: 'con + sec + u + tive: consecutive.' }
+],
+reteach: { way: 'Listen for kw or k-yoo', teach: [
+ { title: 'kw: <em>sequence</em>.', parts: ['se', 'quence'], notes: ['Say it slowly: se, kwence.', 'kw is spelled <b>qu</b>.'], end: 'kw: sequ.' },
+ { title: 'k-yoo: <em>prosecute</em>.', parts: ['pro', 'se', 'cute'], notes: ['Say it slowly: pro, se, kyoot.', 'k-yoo is spelled <b>cu</b>.'], end: 'k-yoo: secu.' } ] },
+who: { kind: 'who', say: 'How do you spell "sequence"? Who\u2019s right?', show: '<p class="spsent">Put the pictures in the right ___.</p>',
+ opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'sequence' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'secuence' } ], right: 0, c: 'seqence',
+ why: 'You hear kw: qu. <b>sequence</b>.', pay: 'Akiva heard kw!', hint: 'Say it: se, kwence.' },
+we3: { w: 'aggressive', hint: 'Ag, then gress, then ive.' },
+par: { who: 'Yoni', pic: '/pics/core-math-stat0401-today.webp', alt: 'Boys stand proudly by a chart made of rows of small paper scroll stickers',
+ text: 'The school election is next week. Each boy made a poster. The posters show his progres on the chess team. Benny won three consequtive games. The next step is graduel. First we put the speeches in seqence. The subsecuent vote is on Friday. Mr. Gross said the race is not agressive.',
+ fix: [['progres', 'progress'], ['consequtive', 'consecutive'], ['graduel', 'gradual'], ['seqence', 'sequence'], ['subsecuent', 'subsequent'], ['agressive', 'aggressive']] },
+oops: { say: 'Gavriel spelled sequel as secuel. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
+ wrote: 'The second book is a <b>secuel</b>.', opts: ['You hear kw, so write qu.', 'Sequel ends in al.', 'Sequel starts with c.'], right: 0, n: 'qu',
+ why: 'se + quel: <b>sequel</b>.', pay: 'kw is qu!', w: 'sequel' },
+done: { say: 'I can spell grad, gress, sequ and secu words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Tell the sequence of your morning: first, next, last.' }
+});

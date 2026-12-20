@@ -3,7 +3,7 @@
    chip chin chop chat much rich catch match patch whip when graph. Our own sentences (6 words or fewer).
    Builds on: Unit 7, sh and th. Rule: after a short vowel, ch at the end is spelled tch (a few words, much and rich, use ch). Engine: l1-unit.js (pattern mode). */
 L1U({
-id: 'g1-ws8', skill: 'I can hear, read and spell words with ch, tch, wh and ph.', builds: 'sh and th (ship, thin)',
+id: 'g1-ws8', scene: 'ding', skill: 'I can hear, read and spell words with ch, tch, wh and ph.', builds: 'sh and th (ship, thin)',
 game: { game: 'snowline', skill: 'WS.G1.U08' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['chip', 'chin', 'chop', 'chat', 'much', 'rich', 'catch', 'match', 'patch', 'whip', 'when', 'graph'],

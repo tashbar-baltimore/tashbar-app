@@ -5,7 +5,7 @@
    or a magic e (cake): no rule tells them apart, so each word is learned (review g1-words-f-rev5: 'in the middle most often ai' was false).
    Builds on: Unit 9, long a with magic e. Engine: l1-unit.js (pattern mode, teams ai, ay). Every word he reads: check-read.js. */
 L1U({
-id: 'g1-ws9b', skill: 'I can read and spell long a words with ai and ay.', builds: 'Long a with magic e (cake, gate)',
+id: 'g1-ws9b', scene: 'sukkah', skill: 'I can read and spell long a words with ai and ay.', builds: 'Long a with magic e (cake, gate)',
 game: { game: 'snowline', skill: 'WS.G1.U09B' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'], teams: ['ai', 'ay'],
 words: ['rain', 'train', 'paint', 'nail', 'mail', 'tail', 'wait', 'day', 'play', 'tray', 'hay', 'stay'],

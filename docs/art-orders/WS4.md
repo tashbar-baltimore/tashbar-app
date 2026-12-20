@@ -31,7 +31,7 @@
 | 14 | ws4-sc-delivery-van.png | Unit 14, plurals, every screen | 1600 x 900 PNG | Warm watercolor storybook illustration in the same look and with the same boys as the attached Glen Avenue Crew cast cards: soft brush texture, gentle ink outlines, warm daylight. Wide 16:9 scene. The empty places listed must be large, clearly separate and unblocked, because word cards will be placed on them by the app. A bakery delivery van parked on Glen Avenue before Shabbos, back doors open: three stacks of EMPTY white bakery boxes with BLANK tops, room for more on the sidewalk; Tzvi Hirsch and his father loading. No words, letters or numbers anywhere (signs, labels, boards, banners and books are blank). Boys and men only; boys wear a kippah and tzitzis; men have a beard and a kippah or black hat. Kosher food only. No logos, no other religions' symbols. |
 
 ## WS4-2: scenes, Units 15-28 (14 pictures)
-**Status: SENT 2026-12-20 ~14:40 UTC** by email to the image account (from the 2.0c school mailbox, session 01T5wrck), cast cards attached. Not arrived yet.
+**Status: SENT 2026-12-20 ~14:40 UTC** by email to the image account (from the 2.0c school mailbox, session 01T5wrck), cast cards attached. **ALL ARRIVED 2026-12-20 15:11-15:19 UTC** (email replies from the image account), each checked against its line (blank signs, boards and banners; boys and men only; same cast; Yehuda's navy kippah matches his card), in `art/pics/ws4-*.webp` with catalog rows (brought in by the other WS4 session, cde41d48d; each checked against its line again by session 01T5wrck).
 
 | # | File name | Screen | Size | Exact prompt |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@
 | 28 | ws4-sc-science-fair.png | Unit 28, prefix and suffix, every screen | 1600 x 900 PNG | Warm watercolor storybook illustration in the same look and with the same boys as the attached Glen Avenue Crew cast cards: soft brush texture, gentle ink outlines, warm daylight. Wide 16:9 scene. The empty places listed must be large, clearly separate and unblocked, because word cards will be placed on them by the app. A school science fair in the gym: a long table with three EMPTY flat wooden boards to build block towers on, blue ribbons on a judge's clipboard; Mr. Halpern judging, Dovid proud beside his project. No words, letters or numbers anywhere (signs, labels, boards, banners and books are blank). Boys and men only; boys wear a kippah and tzitzis; men have a beard and a kippah or black hat. Kosher food only. No logos, no other religions' symbols. IN art/ 2026-12-20: ws4-sc-science-fair.webp 143 KB |
 
 ## WS4-3: cut-outs and guide poses (13 pictures)
-**Status: SENT 2026-12-20 ~14:40 UTC** by email to the image account (from the 2.0c school mailbox, session 01T5wrck), cast cards attached. Not arrived yet.
+**Status: SENT 2026-12-20 ~14:40 UTC** by email to the image account (from the 2.0c school mailbox, session 01T5wrck), cast cards attached. **ALL ARRIVED 2026-12-20 15:11-15:19 UTC** (email replies from the image account), each checked against its line (blank signs, boards and banners; boys and men only; same cast; Yehuda's navy kippah matches his card), in `art/pics/ws4-*.webp` with catalog rows (brought in by the other WS4 session, cde41d48d; each checked against its line again by session 01T5wrck).
 
 | # | File name | Screen | Size | Exact prompt |
 |---|---|---|---|---|

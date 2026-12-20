@@ -4,6 +4,7 @@
    consonant (ful, ment, less, ly, ty), keep it: careful. After a soft c or g, keep the e before able so the c or g stays soft: noticeable.
    The sort hides the ending: he hears car? and picks drop, keep or soft c or g. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws15', skill: 'I can drop the silent e or keep it.', builds: 'Unit 14: ment, ity and ship', teams: 'ing|able|ful|ment|less|ly|ty',
 say: { hoping: 'hope, drop the e, + ing', making: 'make, drop the e, + ing', writing: 'write, drop the e, + ing', closing: 'close, drop the e, + ing', sharing: 'share, drop the e, + ing', smiling: 'smile, drop the e, + ing',
  careful: 'care + ful', basement: 'base + ment', useless: 'use + less', lovely: 'love + ly', statement: 'state + ment', safety: 'safe + ty',

@@ -3,6 +3,7 @@
    New rule: a Greek root holds the meaning and keeps its spelling: tele = far, phon = sound, graph = write, scope = look at. In these roots ph says /f/.
    The sort hides the root: he hears the word and finds the root by its sound and meaning. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws1', skill: 'I can spell words with the Greek roots tele, phon, graph and scope.', builds: 'Level 5, Unit 26: Latin roots', teams: 'tele|phon|graph|scope|ph',
 say: { telephone: 'tele + phone (ph says /f/)', microphone: 'micro + phone', saxophone: 'saxo + phone', symphony: 'sym + phon + y', headphones: 'head + phones', phonics: 'phon + ics',
  telegraph: 'tele + graph', autograph: 'auto + graph', paragraph: 'para + graph', graphite: 'graph + ite', biography: 'bio + graph + y',

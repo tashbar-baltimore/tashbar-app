@@ -3,7 +3,7 @@
    Added (same pattern, our own): big dig fig lid him did zip tip. Her heart words here (be, ride) follow the rules, so they are left out (MISTAKES 2).
    Builds on: Unit 1, short a (cat, map). Engine: l1-unit.js. */
 L1U({
-id: 'g1-ws2', skill: 'I can hear, read and spell short i words.', builds: 'Short a words (cat, map)',
+id: 'g1-ws2', scene: 'pita', skill: 'I can hear, read and spell short i words.', builds: 'Short a words (cat, map)',
 game: { game: 'snowline', skill: 'WS.G1.U02' },
 v: 'i', known: ['a'],
 words: ['pin', 'win', 'hit', 'sit', 'big', 'dig', 'fig', 'lid', 'him', 'did', 'zip', 'tip'],

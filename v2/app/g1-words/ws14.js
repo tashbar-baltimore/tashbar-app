@@ -3,7 +3,7 @@
    my fly cry dry sky try high night light right might tight. Our own sentences (6 words or fewer). Left out: hi (high), by (buy, bye).
    Builds on: Unit 13 (more than one spelling of a long vowel) and Unit 10 (i_e). Engine: l1-unit.js (pattern mode; igh is one tile). */
 L1U({
-id: 'g1-ws14', skill: 'I can read and spell long i words with y and igh.', builds: 'Long o (boat, snow)',
+id: 'g1-ws14', scene: 'sukkah', skill: 'I can read and spell long i words with y and igh.', builds: 'Long o (boat, snow)',
 game: { game: 'snowline', skill: 'WS.G1.U14' },
 v: 'i', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['my', 'fly', 'cry', 'dry', 'sky', 'try', 'high', 'night', 'light', 'right', 'might', 'tight'],
