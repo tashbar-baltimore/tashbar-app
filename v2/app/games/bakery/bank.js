@@ -22,12 +22,16 @@
      ['wholes', d, n, ask, why]       trays of challah, each cut in d; the order is n/d: he sends whole trays.  What he did = trays sent
      ['cmp', [k1, d1], [k2, d2], ask, why]  two kugel pans the same size, k of d shaded on each: he hands over the bigger share.
                                       What he did = [k, d] of the pan he chose
+     ['name', d, k, ask, why]         a long honey cake in d equal pieces, k of them in the box (shaded): he writes the box's label with − and +,
+                                      the top and the bottom.  What he did = { top, bot }
+     ['same', [k1, d1], [k2, d2], ask, why]  two kugel pans the same size: he hands over the bigger share, or rings "The same!" when the two
+                                      cover the same (1/2 = 2/4).  What he did = 'same' or [k, d] of the pan he chose
      ['share', rolls, plates, ask, why]  rolls on a tray: he deals them onto the plates until the tray is empty.  What he did = [rolls on each plate]
    Two-right test (PROMPT-V6 section 4), by hand on every order: a cut is right for every way of making n equal pieces (any angle, either
    cut first); a box is right only for k; a big is right only for the pie with fewer pieces (fewer pieces = bigger pieces, the two pies the
    same size); a share is right only when every plate has the same number; a line cut is right only near a/d (every other mark is a whole jump away), and a jumps cut only with d jumps made and near a/d; a tray only for d pieces and k lifted; an equal only for
    the one count that covers the same (k1/d1 of d2 is always a whole number here); wholes only for n/d trays (always whole);
-   cmp only for the bigger pan (never two equal shares: same top or same bottom, never both). Nothing else on the screen is ever judged right. */
+   cmp only for the bigger pan (never two equal shares: same top or same bottom, never both); name only for the top and bottom of the box; same only for Same! when the two shares are equal, else only the bigger pan. Nothing else on the screen is ever judged right. */
 (function () {
   var NM = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['quarter', 'quarters'] };
   var NM2 = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'] };
@@ -40,7 +44,7 @@
       ['big', [2, 4], 'Reuven is very hungry. Give him the bigger piece.', 'A half is bigger than a quarter. <b>Fewer parts</b> means bigger parts.'],
       ['cut', 2, 'The Kahn twins want fair pieces. Cut it in halves.', 'Halves are <b>2 parts, the same size</b>. Cut through the middle.'],
       ['box', 4, 3, 'The Levin family wants 3 quarters. Box them.', '3 quarters is <b>3 of the 4</b> equal parts.'],
-      ['cut', 4, 'The big Shabbos order! Cut it in quarters.', 'Quarters are <b>4 parts, the same size</b>. Two cuts through the middle.'],
+      ['cut', 4, 'Eight cousins share it. Cut it in quarters, 2 each.', 'Quarters are <b>4 parts, the same size</b>. Two cuts through the middle.'],
       ['box', 2, 2, 'The shul wants the whole pie. Box it.', 'The whole pie is <b>2 halves</b>. Box them both.'],
       ['big', [4, 2], 'Avi wants the bigger piece. Give it to him.', 'A half is bigger than a quarter: the pie in <b>2 parts</b> has the big pieces.']
     ] },
@@ -52,7 +56,7 @@
       ['big', [3, 4], 'Which piece is bigger? Give Chaim the bigger one.', 'A third is bigger than a fourth. <b>Fewer parts</b> means bigger parts.'],
       ['share', 8, 2, 'Eight rolls for two boys. Share them fairly.', 'Deal them out one at a time: <b>4 rolls each</b>.'],
       ['box', 4, 3, 'The Gold family wants 3 fourths. Box them.', '3 fourths is <b>3 of the 4</b> equal parts.'],
-      ['cut', 3, 'The big Shabbos order! Cut it in thirds.', 'Thirds: <b>3 equal parts</b>, each cut from the middle to the edge.'],
+      ['cut', 3, 'Three brothers want fair pieces. Cut it in thirds.', 'Thirds: <b>3 equal parts</b>, each cut from the middle to the edge.'],
       ['box', 3, 3, 'The shul wants the whole pie. Box it.', 'The whole pie is <b>3 thirds</b>. Box all 3.'],
       ['share', 12, 4, 'Twelve rolls for four families. Share them fairly.', 'Fair shares: <b>3 rolls on each plate</b>.']
     ] },
@@ -66,7 +70,13 @@
       ['tray', 6, 1, 'Chaim wants 1/6 of the honey cake.', 'The bottom, <b>6</b>: cut 6 equal pieces. The top, <b>1</b>: box 1.'],
       ['tray', 4, 4, 'The shul wants 4/4 of the honey cake.', 'The bottom, <b>4</b>: cut 4 equal pieces. The top, <b>4</b>: box all 4, the whole cake.'],
       ['tray', 8, 5, 'The Golds want 5/8 of the honey cake.', 'The bottom, <b>8</b>: cut 8 equal pieces. The top, <b>5</b>: box 5.'],
-      ['tray', 3, 2, 'Yaakov wants 2/3 of the honey cake.', 'The bottom, <b>3</b>: cut 3 equal pieces. The top, <b>2</b>: box 2.']
+      ['tray', 3, 2, 'Yaakov wants 2/3 of the honey cake.', 'The bottom, <b>3</b>: cut 3 equal pieces. The top, <b>2</b>: box 2.'],
+      ['name', 5, 2, 'The Kahns took 2 pieces. Write their label.', '5 equal pieces, 2 in the box: <b>2/5</b>. Top: in the box. Bottom: all the pieces.'],
+      ['name', 8, 3, 'Avi took the dark pieces. Write his label.', '8 equal pieces, 3 in the box: <b>3/8</b>. Top: in the box. Bottom: all the pieces.'],
+      ['name', 4, 3, 'Zeidy took the dark pieces. Write his label.', '4 equal pieces, 3 in the box: <b>3/4</b>. Top: in the box. Bottom: all the pieces.'],
+      ['name', 6, 1, 'Chaim took one piece. Write his label.', '6 equal pieces, 1 in the box: <b>1/6</b>. Top: in the box. Bottom: all the pieces.'],
+      ['name', 3, 2, 'The Golds took the dark pieces. Write their label.', '3 equal pieces, 2 in the box: <b>2/3</b>. Top: in the box. Bottom: all the pieces.'],
+      ['name', 6, 5, 'Moshe took the dark pieces. Write his label.', '6 equal pieces, 5 in the box: <b>5/6</b>. Top: in the box. Bottom: all the pieces.']
     ] },
     { id: 'B3', skill: 'MATH.FRAC.L04.01', lesson: 'g3-math/frac3a', name: 'The babka line', items: [
       ['line', 4, 3, 'The Kahns want 3/4 of the babka. Cut there.', 'The line has 4 equal jumps. Count <b>3 jumps</b> from 0.'],
@@ -94,7 +104,13 @@
       ['equal', 2, 1, 8, 'Rabbi Stern got 1/2 of a tray. Box the same amount.', '1/2 = 4/8: <b>4 of the 8</b> pieces cover the same.'],
       ['equal', 4, 2, 8, 'The Golds got 2/4 of a tray. Box the same amount.', '2/4 = 4/8: <b>4 of the 8</b> pieces cover the same.'],
       ['equal', 3, 3, 6, 'The shul got 3/3 of a tray. Box the same amount.', '3/3 is the whole tray = 6/6: <b>all 6</b> pieces.'],
-      ['equal', 4, 2, 2, 'Yaakov got 2/4 of a tray. Box the same amount.', '2/4 = 1/2: <b>1 of the 2</b> big pieces covers the same.']
+      ['equal', 4, 2, 2, 'Yaakov got 2/4 of a tray. Box the same amount.', '2/4 = 1/2: <b>1 of the 2</b> big pieces covers the same.'],
+      ['same', [1, 2], [2, 4], 'Two pans of kugel. Give the bigger share, or ring Same!', '1/2 = 2/4: <b>the same</b> amount of kugel.'],
+      ['same', [2, 3], [4, 6], 'Two pans of kugel. Give the bigger share, or ring Same!', '2/3 = 4/6: <b>the same</b> amount of kugel.'],
+      ['same', [2, 4], [3, 8], 'Two pans of kugel. Give the bigger share, or ring Same!', '2/4 = 4/8, more than 3/8: <b>2/4 is bigger</b>.'],
+      ['same', [3, 4], [6, 8], 'Two pans of kugel. Give the bigger share, or ring Same!', '3/4 = 6/8: <b>the same</b> amount of kugel.'],
+      ['same', [1, 3], [3, 6], 'Two pans of kugel. Give the bigger share, or ring Same!', '1/3 = 2/6, less than 3/6: <b>3/6 is bigger</b>.'],
+      ['same', [4, 8], [1, 2], 'Two pans of kugel. Give the bigger share, or ring Same!', '4/8 = 1/2: <b>the same</b> amount of kugel.']
     ] },
     { id: 'B3C', skill: 'MATH.FRAC.L04.04', lesson: 'g3-math/frac3c', name: 'Whole trays', items: [
       ['wholes', 4, 8, 'The shul wants 8/4 of a tray. Send whole trays.', '8/4: 8 fourths, 4 in each tray. <b>2 whole trays</b>.'],
@@ -141,6 +157,8 @@
     equal: ['Look at the tray that was sold.', 'Lift pieces from your tray.', 'Stop when you cover the same amount.'],
     wholes: ['The bottom number: pieces in one tray.', 'The top number: pieces in the order.', 'How many full trays make that many pieces?'],
     cmp: ['Same bottom? More pieces is more.', 'Same top? Fewer pieces means bigger pieces.', 'Give the pan with more kugel.'],
+    name: ['Count all the pieces: that is the bottom number.', 'Count the dark pieces in the box: that is the top number.', 'Set the top and the bottom, then label the box.'],
+    same: ['Look how much of each pan is dark.', 'Cut the big pieces in your head: 1/2 is 2/4.', 'The same amount? Ring Same! If not, give the bigger.'],
     share: ['Give one roll to each plate.', 'Go around again and again.', 'Stop when the tray is empty. Every plate has the same.'] };
   var by = {}; L.forEach(function (l, n) { l.n = n; by[l.id] = l; });
   window.BAKEBANK = {
@@ -159,6 +177,8 @@
       else if (d[0] === 'equal') ok = +did * d[1] === d[2] * d[3];
       else if (d[0] === 'wholes') ok = +did * d[1] === d[2];
       else if (d[0] === 'cmp') { var big = d[1][0] * d[2][1] > d[2][0] * d[1][1] ? d[1] : d[2]; ok = Array.isArray(did) && did[0] === big[0] && did[1] === big[1]; }
+      else if (d[0] === 'name') ok = !!did && did.top === d[2] && did.bot === d[1];
+      else if (d[0] === 'same') { var c = d[1][0] * d[2][1] - d[2][0] * d[1][1], bg = c > 0 ? d[1] : d[2]; ok = c === 0 ? did === 'same' : Array.isArray(did) && did[0] === bg[0] && did[1] === bg[1]; }
       else if (d[0] === 'share') ok = Array.isArray(did) && did.length === d[2] && did.reduce(function (a, b) { return a + b; }, 0) === d[1] && did.every(function (x) { return x === d[1] / d[2]; });
       return { ok: ok, why: d[d.length - 1], how: window.BAKEBANK.how(d) };
     }

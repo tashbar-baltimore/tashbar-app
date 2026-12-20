@@ -115,7 +115,7 @@
     $('#tag').textContent = R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + RUN;
     cur.say = ask(d); S.speak(cur.say);
     c.querySelector('.bk-say').onclick = function () { S.speak(cur.say); };
-    ({ cut: cutOrder, box: boxOrder, big: bigOrder, share: shareOrder, line: lineOrder, jumps: lineOrder, tray: trayOrder, equal: equalOrder, wholes: wholesOrder, cmp: cmpOrder })[kind]();
+    ({ cut: cutOrder, box: boxOrder, big: bigOrder, share: shareOrder, line: lineOrder, jumps: lineOrder, tray: trayOrder, equal: equalOrder, wholes: wholesOrder, cmp: cmpOrder, same: cmpOrder, name: nameOrder })[kind]();
     c.classList.remove('bk-in'); void c.offsetWidth; c.classList.add('bk-in');
   }
   function ask(d) { return d[d.length - 2]; }   /* every order: [kind, ..., ask, why] */
@@ -290,12 +290,30 @@
       wrong($('.bk-trays'), v, k * d[1] < d[2] ? 'Not enough trays! Count the pieces.' : 'Too many trays! Count the pieces.'); };
   }
   /* CMP: two kugel pans the same size, each with its share shaded; he hands over the bigger share */
+  /* SAME (B3B): the same two pans, and a bell: "The same!" when the two shares cover the same (1/2 = 2/4) */
   function cmpOrder() {
-    var d = cur.d, w = $('#work'), two = shuf([d[1], d[2]]);
+    var d = cur.d, w = $('#work'), two = shuf([d[1], d[2]]), SAME = d[0] === 'same';
     w.innerHTML = '<div class="bk-pans">' + two.map(function (f, j) { return '<button class="bk-pan" data-j="' + j + '" aria-label="' + f[0] + ' of ' + f[1] + ' pieces"><span class="bk-fr">' + f[0] + '/' + f[1] + '</span>' + bar('pan' + j, f[1], f[0], false) + '</button>'; }).join('') +
-      '</div><p class="bk-hint">Tap the pan with the bigger share.</p>';
+      '</div>' + (SAME ? '<p class="bk-hint">Tap the bigger share, or ring the bell if they are the same.</p><button class="bk-gold bk-same" id="same">🔔 The same!</button>' : '<p class="bk-hint">Tap the pan with the bigger share.</p>');
+    var eq = d[1][0] * d[2][1] === d[2][0] * d[1][1];
     [].forEach.call(document.querySelectorAll('.bk-pan'), function (b) { b.onclick = function () { if (busy) return; busy = true; b.classList.add('up'); var v = B.judge(R.lv, cur.i, two[+b.dataset.j]);
-      if (v.ok) right(b, v); else wrong(b, v, 'That share is smaller. Look again!'); }; });
+      if (v.ok) right(b, v); else wrong(b, v, eq ? 'Look again: do they cover the same?' : 'That share is smaller. Look again!'); }; });
+    if (SAME) $('#same').onclick = function () { if (busy) return; busy = true; snd('sfx-bell-1', 0.5); var v = B.judge(R.lv, cur.i, 'same');
+      if (v.ok) right($('.bk-pans'), v); else wrong($('.bk-pans'), v, 'Not the same! One pan has more.'); };
+  }
+  /* NAME (B3E): the honey cake in equal pieces, the dark ones in the box; he writes the box's label: the top, then the bottom */
+  function nameOrder() {
+    var d = cur.d, w = $('#work'), top = 1, bot = 1;
+    w.innerHTML = bar('namebar', d[1], d[2], false) +
+      '<div class="bk-label"><div class="bk-frset"><button class="bk-plain bk-pm" id="tl" aria-label="Top smaller">\u2212</button><b id="tv">1</b><button class="bk-plain bk-pm" id="tm" aria-label="Top bigger">+</button></div>' +
+      '<i class="bk-frline"></i><div class="bk-frset"><button class="bk-plain bk-pm" id="bl" aria-label="Bottom smaller">\u2212</button><b id="bv">1</b><button class="bk-plain bk-pm" id="bm" aria-label="Bottom bigger">+</button></div></div>' +
+      '<p class="bk-hint">Top: the pieces in the box. Bottom: all the pieces.</p><button class="bk-gold" id="send">Label the box</button>';
+    function show() { $('#tv').textContent = top; $('#bv').textContent = bot; cur.top = top; cur.bot = bot; }
+    var step = function (which, by) { return function () { if (busy) return; if (which === 't') top = Math.max(0, Math.min(12, top + by)); else bot = Math.max(1, Math.min(12, bot + by)); snd(by > 0 ? 'sfx-blip-2' : 'sfx-blip-1', 0.35); show(); }; };
+    $('#tl').onclick = step('t', -1); $('#tm').onclick = step('t', 1); $('#bl').onclick = step('b', -1); $('#bm').onclick = step('b', 1); show();
+    $('#send').onclick = function () { if (busy) return; busy = true; var v = B.judge(R.lv, cur.i, { top: top, bot: bot });
+      if (v.ok) { snd('sfx-box-open', 0.5); return right($('.bk-label'), v); }
+      wrong($('.bk-label'), v, bot !== d[1] ? 'Count all the pieces for the bottom.' : 'Count the dark pieces for the top.'); };
   }
 
   /* ---------- right and wrong ---------- */

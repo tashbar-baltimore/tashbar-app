@@ -7,8 +7,10 @@
    as a new one; about a second, quieter than a right answer. RULES 15: the world shows what was wrong first (the ribbons slide to line up
    and the right one glows; the right hands glow on the clock; the coins count up one by one).
    PICTURES (RULES 17): library paintings g1-market-square-bg, g1-clock-tower-town-bg, g1-shabbos-street-bg, the clock kabc-pic-clock-nohands,
-   the real coins g2m-coin-*, Shmuli and Eli cut out of their library cards (mkt-cast-shmuli-cut, mkt-cast-eli-cut). Code draws only light, the clock's hands, the numbers he
-   reads, and the ribbons (a stand-in until mkt-ribbon comes: HANDOFF "Stand-ins").
+   the real coins g2m-coin-*, and order GAME8-MARKET (seat M5, 2026-12-20): Eli riding in Zeidy's wagon (mkt-eli-wagon), Shmuli's poses
+   (think, cheer, oops, pull), the shop fronts (mkt-shopfronts: fruit, ribbons, sign-maker), the ribbon (mkt-ribbon), the cube (mkt-cube),
+   the parcels (kabc-pic-gift), the evening street (mkt-street-evening) and Zeidy at his door (mkt-zeidy-door). The signs are the shape
+   itself (the math model) cut from the plank picture game-tex-planks. Code draws only light, the clock's hands and the numbers he reads.
    SOUND: /sounds/game-music-city.mp3, /sounds/game-music-boss.mp3, /sounds/game-sfx-step.mp3, /sounds/sfx-bell-2.mp3, /sounds/sfx-coin-1.mp3,
    /sounds/sfx-coin-3.mp3, /sounds/game-sfx-crystal.mp3, /sounds/sfx-streak-3.mp3, /sounds/game-jingle-summit.mp3.
    Money: the stage shows the server's rates as PREVIEW only. Right or wrong: only MARKETBANK.judge says.
@@ -16,11 +18,16 @@
 (function () {
   var B = window.MARKETBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
   var PIC = { square: '/pics/g1-market-square-bg.webp', tower: '/pics/g1-clock-tower-town-bg.webp', street: '/pics/g1-shabbos-street-bg.webp',
-    clock: '/pics/kabc-pic-clock-nohands.webp', shmuli: '/pics/mkt-cast-shmuli-cut.webp', eli: '/pics/mkt-cast-eli-cut.webp',
+    clock: '/pics/kabc-pic-clock-nohands.webp', shmuli: '/pics/mkt-shmuli-think.webp', eli: '/pics/mkt-eli-clap.webp',
+    pose: { think: '/pics/mkt-shmuli-think.webp', happy: '/pics/mkt-shmuli-cheer.webp', sad: '/pics/mkt-shmuli-oops.webp' },
+    wagon: '/pics/mkt-eli-wagon.webp', pull: '/pics/mkt-shmuli-pull.webp', list: '/pics/mkt-eli-list.webp', gift: '/pics/kabc-pic-gift.webp',
+    fronts: '/pics/mkt-shopfronts.webp', ribbon: '/pics/mkt-ribbon.webp', cube: '/pics/mkt-cube.webp', wood: '/pics/game-tex-planks.webp',
+    evening: '/pics/mkt-street-evening.webp', door: '/pics/mkt-zeidy-door.webp',
     apple: '/pics/kabc-pic-apple.webp', pear: '/pics/kabc-pic-pear.webp', banana: '/pics/kabc-pic-banana.webp',
     coin: { p: '/pics/g2m-coin-penny.webp', n: '/pics/g2m-coin-nickel.webp', d: '/pics/g2m-coin-dime.webp' } };
   var SHOP = { ribbon: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, clock: { bg: PIC.tower, alt: 'A town square with a tall clock tower' },
     stall: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' }, signs: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, shelf: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' } };
+  var FRONT = { stall: [0, 'The fruit shop'], shelf: [0, 'The fruit shop'], ribbon: [1, 'The ribbon shop'], signs: [2, 'The sign-maker\'s shop'] };
   /* the tower's blank clock face in g1-clock-tower-town-bg (1100x550): centre and radius as parts of the picture */
   var FACE = { x: 0.6425, y: 0.2556, r: 0.043, w: 1100, h: 550 };
   var RUN = 8, FINAL = 3;
@@ -62,9 +69,12 @@
     $('#ui').innerHTML = '';
     K.opening({ title: 'Market Street', music: 'game-music-city',
       scenes: [
-        { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings', line: 'It is Friday on Market Street.' },
-        { bg: PIC.tower, focus: { x: 64, y: 26, zoom: 1.6 }, alt: 'A town square with a tall clock tower', line: 'Zeidy gave Shmuli and Eli a list of errands.' },
-        { bg: PIC.street, alt: 'A quiet stone street in golden light', line: 'Do each one right, and the wagon rolls on!' }],
+        { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings', line: 'It is Friday on Market Street.',
+          who: [{ pic: PIC.pull, alt: 'Shmuli pulls Zeidy\'s wagon', side: 'left', h: 46 }] },
+        { bg: PIC.door, alt: 'Zeidy smiles at the door of his house', line: 'Zeidy gave Shmuli and Eli a list of errands.',
+          who: [{ pic: PIC.list, alt: 'Eli holds up Zeidy\'s list', side: 'left', h: 50 }] },
+        { bg: PIC.tower, focus: { x: 64, y: 26, zoom: 1.6 }, alt: 'A town square with a tall clock tower', line: 'Be home before the clock strikes Shabbos!',
+          who: [{ pic: PIC.wagon, alt: 'Eli rides in the wagon', side: 'right', h: 40 }] }],
       onDone: function () { seen = true; try { localStorage.setItem('mk-seen', '1'); } catch (e) {} done(); } });
   }
   /* the street map: the shops float on the Royal Road ring (RULES 19: v2/app/royal/ring.js, never a second ring); the front one's name,
@@ -100,28 +110,21 @@
   function home() { var n = 0, st = 0; B.levels.forEach(function (l) { if (STARS[l.id]) { n++; st += STARS[l.id]; } });
     return '<b>' + n + '</b> of ' + B.levels.length + ' shops done · <b>' + st + '</b> ★'; }
 
-  /* MARKET-1 note 1 (movement): Zeidy's wagon is a real cart: a wooden box on two spoked wheels with a handle; the wheels turn
-     as it rolls on to the next shop, and turn backward when a miss rolls it back one shop. Drawn in code (no picture file). */
-  var WHEEL = function (x) { return '<g class="mk-wh"><circle cx="' + x + '" cy="34" r="9" fill="#5b3a1e" stroke="#2e1d0e" stroke-width="2"/>' +
-    [0, 45, 90, 135].map(function (d) { return '<line x1="' + x + '" y1="25" x2="' + x + '" y2="43" stroke="#c9a26a" stroke-width="2" transform="rotate(' + d + ' ' + x + ' 34)"/>'; }).join('') +
-    '<circle cx="' + x + '" cy="34" r="2.6" fill="#c9a26a"/></g>'; };
-  var CART = '<svg class="mk-cart" viewBox="0 0 72 46" aria-hidden="true"><path d="M2 12 L16 22" stroke="#4a2f17" stroke-width="3" stroke-linecap="round"/>' +
-    '<rect x="14" y="14" width="50" height="18" rx="3" fill="#b5793a" stroke="#5b3a1e" stroke-width="2"/><path d="M16 20 H62 M16 26 H62" stroke="#8d5a28" stroke-width="1.5"/>' +
-    WHEEL(24) + WHEEL(54) + '</svg>';
+  /* MARKET-1 note 1 (movement): Zeidy's wagon (the painted mkt-eli-wagon, Eli riding) rolls on to the next shop with a bounce,
+     and rocks back when a miss rolls it back one shop. */
   var lastDone = 0;
   /* MARKET-1 note 2 (suspense): the Shabbos clock at the end of the street. Its hands move toward candle-lighting with every
      errand done (2 o'clock to 6 o'clock); in the last 3 errands it glows and swings. It never takes money or time from him. */
   var SCLOCK = '<span class="mk-sclock" id="sclock" role="img" aria-label="The clock: Shabbos is coming"><svg viewBox="-20 -20 40 40" aria-hidden="true">' +
-    '<circle r="18" fill="#fff8e6" stroke="#5b3a1e" stroke-width="3"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { var a = i * Math.PI / 6;
-      return '<circle cx="' + (13 * Math.sin(a)).toFixed(1) + '" cy="' + (-13 * Math.cos(a)).toFixed(1) + '" r="' + (i % 3 ? 1 : 1.8) + '" fill="#5b3a1e"/>'; }).join('') +
+    '<image href="' + PIC.clock + '" x="-20" y="-20" width="40" height="40"/>' +
     '<line id="sc-h" x1="0" y1="0" x2="0" y2="-8" stroke="#2e1d0e" stroke-width="3" stroke-linecap="round"/>' +
     '<line id="sc-m" x1="0" y1="0" x2="0" y2="-13" stroke="#2e1d0e" stroke-width="2" stroke-linecap="round"/><circle r="2" fill="#b86b00"/></svg><b class="mk-sc-tag" id="sctag"></b></span>';
   /* MARKET-1-FIX notes (3G): the street answers each errand. A wrapped parcel drops into the wagon, and the clock
      comes forward for a moment: "3 more errands!". */
-  var PK = ['#d9534f', '#3b82c4', '#2f9e57', '#e0a82e', '#8e5ad0', '#d9891f', '#4aa3a2', '#c2410c'];
+  var PK = [0, 150, 220, 300, 90, 40, 260, 180];   /* each parcel's paper a different colour: hue turns of the one painted gift */
   function load(drop) { var l = document.getElementById('load'); if (!l) return;
     l.innerHTML = Array.apply(null, Array(Math.min(R.done, RUN))).map(function (x, k) {
-      return '<i class="mk-pk' + (drop && k === R.done - 1 ? ' drop' : '') + '" style="--c:' + PK[k % PK.length] + ';left:' + (13 + (k % 3) * 12) + 'px;bottom:' + (32 + Math.floor(k / 3) * 11) + 'px"></i>'; }).join(''); }
+      return '<img class="mk-pk' + (drop && k === R.done - 1 ? ' drop' : '') + '" src="' + PIC.gift + '" alt="" style="--h:' + PK[k % PK.length] + 'deg;left:' + (4 + (k % 4) * 13) + 'px;bottom:' + (30 + Math.floor(k / 4) * 13) + 'px">'; }).join(''); }
   function clockPop() { var c = document.getElementById('sclock'), t = document.getElementById('sctag'), n = RUN - R.done; if (!c || !t || n <= 0) return;
     t.textContent = n + (n === 1 ? ' more errand!' : ' more errands!'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
     clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('pop'); }, 1700); }
@@ -135,10 +138,11 @@
     R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0 };
     var sh = SHOP[l.shop];
     $('#ui').innerHTML = '<div class="mk-play mk-s-' + l.shop + '" id="play">' +
-      '<div class="mk-scene" id="scene"><img class="mk-paint" id="paint" src="' + sh.bg + '" alt="' + esc(sh.alt) + '"><div class="mk-dusk" id="dusk"></div>' + (l.shop === 'clock' ? '<svg class="mk-tower" id="tower" viewBox="-50 -50 100 100" aria-hidden="true"></svg>' : '') + '</div>' +
+      '<div class="mk-scene" id="scene"><img class="mk-paint" id="paint" src="' + sh.bg + '" alt="' + esc(sh.alt) + '"><div class="mk-dusk" id="dusk"></div>' + (l.shop === 'clock' ? '<svg class="mk-tower" id="tower" viewBox="-50 -50 100 100" aria-hidden="true"></svg>' : '') +
+      (FRONT[l.shop] ? '<i class="mk-front" id="front" role="img" aria-label="' + FRONT[l.shop][1] + '" style="background-image:url(' + PIC.fronts + ');background-position:' + FRONT[l.shop][0] * 50 + '% 0"><b class="mk-glint"></b></i>' : '') + '</div>' +
       '<div class="mk-top"><div id="hud"></div><div class="mk-road" id="road" aria-label="The street">' + Array.apply(null, Array(RUN)).map(function (x, i) { return '<i class="mk-lamp" data-i="' + i + '"></i>'; }).join('') +
-      '<span class="mk-wagon" id="wagon" role="img" aria-label="Eli rides in Zeidy\'s wagon">' + CART + '<span class="mk-load" id="load"></span><i class="mk-face" style="background-image:url(' + PIC.eli + ')"></i></span>' + SCLOCK + '</div></div>' +
-      '<div class="mk-guide"><i class="mk-shmuli" id="shmuli" style="background-image:url(' + PIC.shmuli + ')" role="img" aria-label="Shmuli"></i><span class="mk-bub" id="bub"></span></div>' +
+      '<span class="mk-wagon" id="wagon" role="img" aria-label="Eli rides in Zeidy\'s wagon"><span class="mk-load" id="load"></span><img class="mk-eliw" src="' + PIC.wagon + '" alt=""></span>' + SCLOCK + '</div></div>' +
+      '<div class="mk-guide"><img class="mk-shmuli" id="shmuli" src="' + PIC.pose.think + '" alt="Shmuli"><span class="mk-bub" id="bub"></span></div>' +
       '<div class="mk-card" id="card"></div></div>';
     place(); road(); hud(); if (K) K.music.play('game-music-city');
     S.banner('<b>' + esc(l.name) + '.</b>');
@@ -162,7 +166,7 @@
   }
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } if (K) K.music.level(S.streak); }
   function say(line, mood) { var b = $('#bub'), f = $('#shmuli'); if (!b) return; b.textContent = line; b.classList.remove('on'); if (line) { void b.offsetWidth; b.classList.add('on'); }
-    if (f) { f.className = 'mk-shmuli ' + (mood || ''); } }
+    if (f) { f.className = 'mk-shmuli ' + (mood || ''); var src = PIC.pose[mood] || PIC.pose.think; if (f.getAttribute('src') !== src) f.setAttribute('src', src); } }
 
   function next() {
     hush(); busy = false; var pl = $('#play'); if (pl) pl.classList.remove('mk-missing');
@@ -182,10 +186,10 @@
   }
 
   /* ---------- the errands: what he sees and handles ---------- */
-  var COL = ['#c0392b', '#2e6fb5', '#2e8b57'];
+  var COL = [140, 0, 255];   /* hue turns of the painted blue ribbon: red, blue, green */
   function body(e) {
     if (e.kind === 'len') return '<div class="mk-ribbons"><i class="mk-start" aria-hidden="true"></i>' + e.lens.map(function (n, i) {
-      return '<button class="mk-rib" data-v="' + i + '" aria-label="Ribbon ' + (i + 1) + '"><span style="--c:' + COL[i] + ';--len:' + n + ';--off:' + e.offs[i] + '"></span></button>'; }).join('') + '</div>';
+      return '<button class="mk-rib" data-v="' + i + '" aria-label="Ribbon ' + (i + 1) + '"><span style="--h:' + COL[i] + 'deg;--len:' + n + ';--off:' + e.offs[i] + '"></span></button>'; }).join('') + '</div>';
     if (e.kind === 'tset') return '<div class="mk-clockwrap">' + clock() + '</div><div class="mk-hands"><button class="mk-hand on" data-h="min">Long hand</button><button class="mk-hand" data-h="hour">Short hand</button></div>' +
       '<button class="mk-gold" id="ring">Ring the bell</button>';
     if (e.kind === 'tread') return '<div class="mk-clockwrap">' + clock() + '</div><div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick" data-v="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div>';
@@ -197,10 +201,10 @@
     if (e.kind === 'put') { var cells = ''; for (var i = 0; i < 9; i++) { var ap = e.apples.indexOf(i) >= 0, sl = e.slots.indexOf(i) >= 0;
         cells += ap ? '<span class="mk-cell ap"><img src="' + PIC.apple + '" alt="An apple"></span>' : sl ? '<button class="mk-cell sl" data-v="' + i + '" aria-label="An empty spot"></button>' : '<span class="mk-cell no"></span>'; }
       return '<div class="mk-shelfrow"><img class="mk-pear" id="pear" src="' + PIC.pear + '" alt="The pear"><div class="mk-shelf">' + cells + '</div></div>'; }
-    if (e.kind === 'units') return '<div class="mk-ruler"><i class="mk-start" aria-hidden="true"></i><div class="mk-rib one"><span style="--c:#2e6fb5;--len:' + e.n + ';--off:0"></span></div>' +
+    if (e.kind === 'units') return '<div class="mk-ruler"><i class="mk-start" aria-hidden="true"></i><div class="mk-rib one"><span style="--h:0deg;--len:' + e.n + ';--off:0"></span></div>' +
       '<div class="mk-cubes" id="cubes"></div></div><div class="mk-hands"><button class="mk-hand" id="less" aria-label="Take a cube off">−</button><button class="mk-hand mk-add" id="more">+ cube</button></div><button class="mk-gold" id="done">Done</button>';
-    if (e.kind === 'diff') return '<div class="mk-ruler"><i class="mk-start" aria-hidden="true"></i>' + [[e.a, '#c0392b'], [e.b, '#2e6fb5']].map(function (r) {
-        return '<div class="mk-rib one"><span style="--c:' + r[1] + ';--len:' + r[0] + ';--off:0"></span></div><div class="mk-cubes">' + cubes(r[0]) + '</div>'; }).join('') + '</div>' +
+    if (e.kind === 'diff') return '<div class="mk-ruler"><i class="mk-start" aria-hidden="true"></i>' + [[e.a, 140], [e.b, 0]].map(function (r) {
+        return '<div class="mk-rib one"><span style="--h:' + r[1] + 'deg;--len:' + r[0] + ';--off:0"></span></div><div class="mk-cubes">' + cubes(r[0]) + '</div>'; }).join('') + '</div>' +
       '<div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick" data-v="' + o + '">' + o + '</button>'; }).join('') + '</div>';
     if (e.kind === 'sides') return '<div class="mk-signs">' + e.shapes.map(function (x, i) { return '<button class="mk-sign" data-v="' + i + '" aria-label="Sign ' + (i + 1) + '">' + poly(x) + '</button>'; }).join('') + '</div>';
     if (e.kind === 'sname') return '<div class="mk-signs one"><span class="mk-sign big">' + poly(e.shape) + '</span></div><div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick mk-word" data-v="' + o + '">' + o + '</button>'; }).join('') + '</div>';
@@ -212,8 +216,11 @@
     return '';
   }
   /* a sign of the shape: the wood is light and shading only (a stand-in until the sign pictures come: HANDOFF "Stand-ins") */
-  function poly(x) { return '<svg viewBox="0 0 100 100"><polygon points="' + x.pts.map(function (p) { return p.join(','); }).join(' ') + '"/></svg>'; }
-  function cubes(n) { var h = ''; for (var i = 0; i < n; i++) h += '<i class="mk-cube"></i>'; return h; }
+  var PID = 0;
+  function poly(x) { var id = 'mkw' + (++PID);
+    return '<svg viewBox="0 0 100 100"><defs><pattern id="' + id + '" patternUnits="userSpaceOnUse" width="100" height="100"><image href="' + PIC.wood + '" width="100" height="100" preserveAspectRatio="xMidYMid slice"/></pattern></defs>' +
+      '<polygon style="fill:url(#' + id + ')" points="' + x.pts.map(function (p) { return p.join(','); }).join(' ') + '"/></svg>'; }
+  function cubes(n) { var h = ''; for (var i = 0; i < n; i++) h += '<img class="mk-cube" src="' + PIC.cube + '" alt="">'; return h; }
   /* the hand clock: the painted clock (no hands), its 12 numbers to tap, and the two hands (light lines, RULES 17) */
   function clock() {
     var nums = ''; for (var i = 1; i <= 12; i++) { var a = i * Math.PI / 6; nums += '<button class="mk-num" data-n="' + i + '" style="left:' + (50 + 29 * Math.sin(a)).toFixed(1) + '%;top:' + (50 - 29 * Math.cos(a)).toFixed(1) + '%">' + i + '</button>'; }
@@ -266,6 +273,7 @@
       if (K) { K.sound(R.l.shop === 'clock' ? 'sfx-bell-2' : R.l.shop === 'stall' ? 'sfx-coin-3' : 'game-sfx-crystal', 0.6); setTimeout(function () { K.sound('game-sfx-step', 0.4); }, 300); }
       R.done++; road(); hud();
       var lamp = document.querySelector('.mk-lamp[data-i="' + (R.done - 1) + '"]'); if (lamp) { lamp.classList.add('flare'); }
+      var fr = $('#front'); if (fr) { fr.classList.remove('yes'); void fr.offsetWidth; fr.classList.add('yes'); }   /* the shop in the street answers (3G's note for a 5) */
       say(cur.missed ? AGAIN : RIGHT[R.done % RIGHT.length], 'happy');
       var zoom = !cur.missed && !cur.how && Date.now() - cur.t0 < QUICK;
       if (zoom) { R.quick++; trick(R.quick % 4 === 0); } else R.quick = 0;
@@ -325,16 +333,17 @@
     if ((STARS[R.lv] || 0) < stars) { STARS[R.lv] = stars; try { localStorage.setItem('mk-stars', JSON.stringify(STARS)); } catch (e) {} }
     if (K) { K.sound('sfx-bell-2', 0.6); K.music.play(null); }
     var card = function () {
+      [].forEach.call(document.querySelectorAll('.st-banner, .mk-trick'), function (x) { x.remove(); });
       var l = R.l, nx = B.levels[l.n + 1];
-      $('#ui').innerHTML = '<div class="mk-end" style="background-image:url(' + PIC.street + ')"><div class="mk-end-in"><h1>' + (stars === 3 ? 'Every errand done!' : 'The wagon is home!') + '</h1>' + S.finish(stars) +
+      $('#ui').innerHTML = '<div class="mk-end" style="background-image:url(' + PIC.door + ')"><div class="mk-end-in"><h1>' + (stars === 3 ? 'Every errand done!' : 'The wagon is home!') + '</h1>' + S.finish(stars) +
         '<p class="mk-sub">' + (R.misses ? R.misses + (R.misses === 1 ? ' miss' : ' misses') + ' on the way.' : 'No misses at all!') + '</p>' +
         (FROM ? '<button class="mk-gold" id="back">Back to the lesson</button>' :
           (nx ? '<button class="mk-gold" id="nx">Next shop: ' + esc(nx.name) + '</button>' : '') + '<button class="mk-plain" id="street">The street</button><button class="mk-plain" id="redo">Play this shop again</button>') + '</div></div>';
       if (FROM) $('#back').onclick = backToLesson;
       else { if (nx) $('#nx').onclick = function () { start(nx.id); }; $('#street').onclick = map; $('#redo').onclick = function () { start(R.lv); }; }
     };
-    if (K) K.payoff({ bg: PIC.street, alt: 'The stone street in golden light before Shabbos',
-      who: [{ pic: PIC.shmuli, alt: 'Shmuli', side: 'left' }, { pic: PIC.eli, alt: 'Eli', side: 'right' }],
+    if (K) K.payoff({ bg: PIC.evening, alt: 'Market Street at sunset, every lamp lit, before Shabbos',
+      who: [{ pic: PIC.pull, alt: 'Shmuli pulls the full wagon home', side: 'left', h: 44 }, { pic: PIC.pose.happy, alt: 'Shmuli cheers', side: 'right', h: 50 }],
       line: stars === 3 ? 'Every errand is done. Good Shabbos!' : 'The wagon made it home. Good Shabbos!', stars: stars, go: 'Next', onDone: card });
     else card();
   }
