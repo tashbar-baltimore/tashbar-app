@@ -13,7 +13,7 @@ say: { transport: 'trans + port', transportation: 'trans + port + a + tion', por
  respect: 're + spect', inspect: 'in + spect', inspector: 'in + spect + or', spectator: 'spect + a + tor', spectacle: 'spect + a + cle', suspect: 'su + spect',
  subtraction: 'sub + tract + ion', tractor: 'tract + or', attraction: 'at + tract + ion', distract: 'dis + tract',
  missile: 'miss + ile', mission: 'miss + ion', dismiss: 'dis + miss', intermission: 'inter + miss + ion', committee: 'com + mitt + ee',
- telescope: 'tele + scope', photograph: 'photo + graph (ph says /f/)', location: 'locate: drop e, + ion', decoration: 'decorate: drop e, + ion' },
+ telescope: 'tele + scope', photograph: 'photo + graph (ph says “f”)', location: 'locate: drop e, + ion', decoration: 'decorate: drop e, + ion' },
 groups: [
  { blank: 'port', bin: 'port: carry', tap: 'port (carry)', tapSay: 'Tap the words with port: carry.', words: ['transportation', 'portable', 'transport', 'export', 'import'] },
  { blank: 'spect', bin: 'spect: look', tap: 'spect (look)', tapSay: 'Tap the words with spect: look.', words: ['respect', 'spectator', 'inspector', 'spectacle', 'inspect', 'suspect'] },
@@ -31,7 +31,7 @@ RHY: [ ['act', ['tract', 'fact'], ['track', 'miss']], ['kiss', ['miss', 'dismiss
 warm: [ ['location', 'We found a good location.'], ['decoration', 'We hung a decoration.'] ],
 review: [ ['telescope', 'Look through the telescope.'], ['photograph', 'Take a photograph of us.'] ],
 heart: [ ['science', 'We learn science in class.'], ['sword', 'The knight had a sword.'] ],
-sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Which root do you hear?',
+sortSay: 'Sort by the main part.', sortHint: 'Tap 🔊. Which main part do you hear?',
 hook: { label: 'The train', title: 'Roots keep their spelling.', pic: '/pics/ws-w-train.webp', alt: 'A red steam train engine',
  pair: [ { text: 'Trains <b>transport</b> people.' },
          { text: 'Workers <b>inspect</b> the engine.' } ],

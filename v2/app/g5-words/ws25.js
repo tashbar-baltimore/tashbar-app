@@ -6,7 +6,7 @@ WSU({
 id: 'g5-ws25', skill: 'I can add ion to a base word.', builds: 'Unit 24: less and ness', teams: 'ssion|tion|sion',
 scene: { pic: '/pics/ws5-u25-siyum.webp', alt: 'Rabbi Feldman and the boys carry chairs into a hall with three blank banners on the wall',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
- places: [{ x: 32, y: 15, w: 22, h: 22 }, { x: 58, y: 15, w: 22, h: 22 }, { x: 85, y: 15, w: 22, h: 22 }],
+ places: [{ x: 32, y: 26, w: 22, h: 20 }, { x: 58, y: 26, w: 22, h: 20 }, { x: 85, y: 26, w: 22, h: 20 }],
  at: { x: 58, y: 15, w: 70 },
  grows: { pieces: ['/pics/ws5-u25-garland.webp'], size: 8, n: 8, path: [[22,3], [96,3], 0] } },
 say: { impression: 'impress + ion (keep ss)', election: 'elect + ion', location: 'locate: drop e, + ion', confusion: 'confuse: drop e, + ion', correction: 'correct + ion', discussion: 'discuss + ion (keep ss)',
@@ -15,7 +15,7 @@ say: { impression: 'impress + ion (keep ss)', election: 'elect + ion', location:
 groups: [
  { blank: 'tion$', bin: 'tion', tap: 'tion at the end', tapSay: 'Tap the words that end in tion.', words: ['election', 'correction', 'location', 'concentration', 'estimation', 'decoration', 'exhaustion'] },
  { blank: 'ssion$', bin: 'ssion (keep ss)', tap: 'ssion at the end', tapSay: 'Tap the words that end in ssion.', words: ['impression', 'discussion'] },
- { blank: 'sion$', bin: 'sion (/zhun/)', tap: 'sion that says /zhun/', tapSay: 'Tap the words where the ending says /zhun/.', words: ['confusion', 'conclusion'] }
+ { blank: 'sion$', bin: 'sion (“zhun”)', tap: 'sion that says “zhun”', tapSay: 'Tap the words where the ending says “zhun”.', words: ['confusion', 'conclusion'] }
 ],
 SENT: {
  election: 'Who won the ___ for class leader?', correction: 'Rebbi made one ___ on my test.', location: 'This is a good ___ for the sukkah.', concentration: 'Learning takes ___.', estimation: 'My ___ was close to the real answer.', decoration: 'We hung a new ___ in the sukkah.', exhaustion: 'After the long hike, we felt ___.',
@@ -36,7 +36,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'just add', title: 'Watch me spell <em>election</em>.', parts: ['elect', 'ion'], notes: ['Base word: <b>elect</b>. It ends in t.', 'Just add <b>ion</b>.'], end: 'elect + ion: election.' },
  { label: 'drop e', title: 'Now <em>location</em>.', parts: ['locat', 'ion'], notes: ['Base word: <b>locate</b>. It ends in e.', 'Drop the e. Add <b>ion</b>.'], end: 'locate + ion: location.' },
- { label: 'sion', title: 'Now <em>confusion</em>.', parts: ['confus', 'ion'], notes: ['Base word: <b>confuse</b>. Drop the e.', 'Add <b>ion</b>. One s + ion says /zhun/. Double ss + ion says /shun/.'], end: 'confuse + ion: confusion.' }
+ { label: 'sion', title: 'Now <em>confusion</em>.', parts: ['confus', 'ion'], notes: ['Base word: <b>confuse</b>. Drop the e.', 'Add <b>ion</b>. One s + ion says “zhun”. Double ss + ion says “shun”.'], end: 'confuse + ion: confusion.' }
 ],
 who: { kind: 'who', say: 'How do you spell "discussion"? Who’s right?', show: '<p class="spsent">We had a long ___ about the trip.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'discution' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'discussion' } ], right: 1, c: 'discusion',

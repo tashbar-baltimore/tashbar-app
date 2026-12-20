@@ -83,6 +83,22 @@ export async function createWorld(canvas) {
       hide(i) { tmp.makeScale(0, 0, 0); parts.forEach(p => p.im.setMatrixAt(i, tmp)); } };
   }
   const NP = 140, NR = 46;
+  /* review 4 (ingredient 7): each stretch its own place: W2 the old lock (gate leaves on both banks), W3 an eagle over the mist, W4 the harbour town's first houses */
+  const [houseS, lockS, eagleS] = await Promise.all(['/models/game-house-2.glb', '/models/game-lockgate-2.glb', '/models/game-eagle.glb'].map(loadGLB));
+  const houses = instanced(houseS, 12, 1), locks = instanced(lockS, 4, 1);
+  const eagle = eagleS ? fit(eagleS, 3.2) : null; if (eagle) { eagle.visible = false; scene.add(eagle); }
+  const land = [];
+  { const r = rnd(555); for (let i = 0; i < 12; i++) { const side = i % 2 ? 1 : -1; land.push({ k: 'house', i, x: side * (RW + 5 + r() * 9), off: i * 24 + r() * 10, sc: 5 + r() * 2, rot: (side > 0 ? -1.2 : 1.2) + r() * 0.5, s: 0 }); }
+    for (let i = 0; i < 4; i++) { const side = i % 2 ? 1 : -1; land.push({ k: 'lock', i, x: side * (RW + 0.6), off: 40 + Math.floor(i / 2) * 140, sc: 6, rot: side > 0 ? Math.PI : 0, s: 0 }); } }
+  function placeLand() {
+    const mood = M === MOODS.c2 ? 'c2' : M === MOODS.c3 ? 'c3' : M === MOODS.c4 ? 'c4' : 'c1';
+    for (const p of land) { const set = p.k === 'house' ? houses : locks, on = (p.k === 'house' && mood === 'c4') || (p.k === 'lock' && mood === 'c2');
+      if (!on) { set.hide(p.i); continue; }
+      if (!p.s || p.s < Tr - 25) p.s = (p.s ? p.s + (p.k === 'house' ? 300 : 280) : Tr + p.off);
+      e.set(0, p.rot, 0); q.setFromEuler(e); v3.set(p.x, bankH(p.x, p.s) - 0.2, -(p.s - Tr)); s3.set(p.sc, p.sc, p.sc); m4.compose(v3, q, s3); set.set(p.i, m4); }
+    houses.done(); locks.done();
+    if (eagle) { eagle.visible = mood === 'c3' || mood === 'c4'; const a = st.clock * 0.35; eagle.position.set(Math.sin(a) * 12, 9.5 + Math.sin(a * 2) * 1.2, -34 + Math.cos(a) * 10); eagle.rotation.set(0, -a + Math.PI / 2, Math.sin(a) * 0.3); }
+  }
   const pines = instanced(pineS, NP, 1), rocks = instanced(rockS, NR, 1), peaks = instanced(peakS, 12, 1, m => { m.fog = false; });
   /* review 2 (ingredient 2): the gorge is a real place: tall rock walls close in at both edges of the river while it lasts */
   const NWALL = 56, walls = instanced(rockS && rockS.clone(), NWALL, 1, m => { if (m.color) m.color.multiplyScalar(0.75); }), wall = [], gorge = { on: false };
@@ -116,7 +132,7 @@ export async function createWorld(canvas) {
       const z = p.far ? p.z : -(p.s - Tr), y = p.far ? -12 : bankH(p.x, p.s) - (p.k === 'rock' ? 0.3 : 0.1);
       e.set(0, p.rot, 0); q.setFromEuler(e); v3.set(p.x, y, z); s3.set(p.sc, p.sc, p.sc); m4.compose(v3, q, s3); set.set(p.i, m4);
     }
-    pines.done(); rocks.done(); peaks.done(); placeWalls(); placeGoal();
+    pines.done(); rocks.done(); peaks.done(); placeWalls(); placeGoal(); placeLand();
   }
 
   /* ---------- the boat, from behind ---------- */
@@ -221,7 +237,7 @@ export async function createWorld(canvas) {
   const st = { speed: 0, want: 10, ride: false, paused: false, x: 0, xTo: 0, bump: 0, slow: 0, zoom: 0, frames: 0, clock: 0, calm: false, rapids: 0, rapidsTo: 0 };
   let onNear = () => {}, onPass = () => {}, onBump = () => {};
   function setMood(ch) { M = MOODS[ch] || MOODS.c1; skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); skyU.glow.value.setHex(M.sun); scene.fog.color.setHex(M.fog);
-    scene.fog.near = M.near || 50; scene.fog.far = M.far || 320; sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; waterMat.color.setHex(M.water).lerp(new THREE.Color(0xffffff), 0.45); seedProps(); placeChunks(true); }
+    land.forEach(p => { p.s = 0; }); scene.fog.near = M.near || 50; scene.fog.far = M.far || 320; sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; waterMat.color.setHex(M.water).lerp(new THREE.Color(0xffffff), 0.45); seedProps(); placeChunks(true); }
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = w / h < 0.8 ? 70 : 56; camera.updateProjectionMatrix();
     /* the whole rope (both banks' boards) in view when the boat waits at it, also on a narrow phone: pull the camera back */
