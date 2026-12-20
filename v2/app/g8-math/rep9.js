@@ -18,7 +18,7 @@
   var Q = '<span style="color:#e0452b">?</span>';
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
   var gcd = function (a, b) { return b ? gcd(b, a % b) : a; };
-  var bar = function (s) { return '<span style="text-decoration:overline">' + s + '</span>'; };
+  var bar = function (s) { return '<span style="border-top:3px solid currentColor;padding-top:2px">' + s + '</span>'; };
   /* 0.ddd... and 0.ababab... written out */
   var rep1 = function (d) { return '0.' + d + d + d + d + '...'; };
   var rep2 = function (ab) { return '0.' + ab + ab + ab + '...'; };
