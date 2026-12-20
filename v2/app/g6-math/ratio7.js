@@ -124,7 +124,7 @@
     { kind: 'pad', n: 4, max: 2, say: 'Step 2: eggs for 48 hamantaschen?', show: card, short: 'eggs for 48', why: '48 is 24 × 2. 2 × 2 = <b>4</b> eggs.', pay: '4 eggs!' },
     { kind: 'pad', n: 9, max: 2, say: 'Step 3: flour for 72 hamantaschen?', show: card, short: 'flour for 72', why: '72 is 24 × 3. 3 × 3 = <b>9</b> cups.', pay: '9 cups!' },
     { kind: 'pad', n: 8, max: 2, say: 'Step 4: hamantaschen from 1 cup?', show: card, short: 'per cup', why: '24 ÷ 3 = <b>8</b> for each cup.', pay: '8 a cup!' },
-    { kind: 'pad', n: 0.75, max: 4, dec: true, say: 'Step 5: what does 1 cost?', show: card + B('A box of 6: $4.50'), short: 'price of 1', why: '$4.50 ÷ 6 = <b>$0.75</b>.', pay: '$0.75!' }
+    { kind: 'pad', n: 0.75, max: 4, dec: true, say: 'Step 5: what does 1 hamantasch cost?', show: card + B('A box of 6 hamantaschen: $4.50'), short: 'price of 1', why: '$4.50 ÷ 6 = <b>$0.75</b>.', pay: '$0.75!' }
   ], mi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Zaidy\'s recipe', run: function bigRun(sc) {
     var hd = G4.bigHead(PIC.scene, PIC.alt, 'Bake for mishloach manos.'); window.__big = { ask: true }; STAGE.item();

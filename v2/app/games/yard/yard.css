@@ -161,3 +161,27 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 .yd-trick.yd-streakpop{bottom:46%;color:#ffe07a;text-shadow:0 3px 0 #6b4320,0 0 18px rgba(255,200,80,.7)}
 @keyframes yd-trick{0%{opacity:0;transform:translateX(-50%) scale(.6)}18%{opacity:1;transform:translateX(-50%) scale(1.12)}70%{opacity:1;transform:translateX(-50%) translateY(-18px) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-36px)}}
 @media (prefers-reduced-motion:reduce){.yd-trick{animation:none;opacity:1}}
+
+/* M3 seat: the column board for M5/M6 (add and take away in columns); digits big, the column he works on lit */
+.yd-cols{display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums;background:#f3e4c0;border-radius:16px;padding:6px 12px;box-shadow:inset 0 2px 6px rgba(80,40,0,.18)}
+.yd-crow{display:flex;gap:2px;justify-content:flex-end}
+.yd-cc{width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#2b1d10;border-radius:8px;position:relative;transition:background .15s}
+.yd-csg{width:26px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#8a4b12}
+.yd-ctr .yd-cc{height:22px;font-size:18px;color:#c0392b}
+.yd-cans{border-top:4px solid #2b1d10;padding-top:4px}
+.yd-cslot{background:#fff;box-shadow:0 2px 0 #d8bf86}
+.yd-cslot.on{background:#ffe08a;box-shadow:0 0 0 3px #e0a000}
+.yd-cc.yd-cnow{background:rgba(255,214,102,.55)}
+.yd-cc s{color:#9b8a70;text-decoration-thickness:3px;text-decoration-color:#c0392b}
+.yd-cc sup{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:15px;line-height:1.1;color:#c0392b;background:#fff7e2;border-radius:6px;padding:0 3px}
+.yd-cfly{animation:ydcfly .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ydcfly{0%{transform:translateY(26px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+.yd-cwide .yd-cc{width:32px}
+@media (max-width:600px){.yd-cc{width:30px;height:32px;font-size:25px}.yd-ctr .yd-cc{height:18px;font-size:15px}.yd-csg{width:20px;font-size:24px}.yd-cwide .yd-cc{width:28px}}
+.yd-crow[hidden]{display:none}
+
+/* the column board sits beside a lower keypad so the wagon stays in sight */
+.yd-panel:has(.yd-cols) .yd-pad{grid-template-columns:repeat(6,54px);gap:6px}
+.yd-panel:has(.yd-cols) .yd-key{height:54px;font-size:26px}
+.yd-panel:has(.yd-cols){gap:10px;padding:8px 12px}
+@media (max-width:600px){.yd-panel:has(.yd-cols) .yd-pad{grid-template-columns:repeat(6,50px);gap:5px}.yd-panel:has(.yd-cols) .yd-key{height:46px;font-size:22px}}

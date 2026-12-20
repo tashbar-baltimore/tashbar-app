@@ -39,7 +39,7 @@
         why: a + 'x + ' + b + ' = ' + y + '. Take ' + b + ': ' + a + 'x = ' + (y - b) + '. Divide by ' + a + ': x = <b>' + x + '</b>.' }; },
     /* which rule fits the whole table? all three fit x = 1 */
     whichRule: function () { var a = R(2, 6), b = R(1, 9), xs = [1, 2, 3, 4], ys = xs.map(function (x) { return a * x + b; });
-      return G4.shuf({ kind: 'pick', say: 'Which rule fits every column?', show: TAB(xs, ys), opts: [RULE(a, b), RULE(a + b, 0).replace(' + 0', ''), RULE(1, a + b - 1).replace('1x', 'x')], right: 0, n: RULE(a, b), short: 'which rule, ' + RULE(a, b),
+      return G4.shuf({ kind: 'pick', say: 'Which rule fits every column?', show: TAB(xs, ys), opts: [RULE(a, b), a === b || b === 1 ? RULE(a + b, 0).replace(' + 0', '') : RULE(b, a).replace(/^y = 1x/, 'y = x'), RULE(1, a + b - 1).replace('1x', 'x')], right: 0,   /* the step and the start swapped: as long as the right one (MISTAKES 7c); fits x = 1 only */ n: RULE(a, b), short: 'which rule, ' + RULE(a, b),
         why: 'y goes up ' + a + ' each step: ' + a + 'x. At x = 1, ' + a + ' + ' + b + ' = ' + (a + b) + ': <b>' + RULE(a, b) + '</b>.' }); },
     /* which list is a function? */
     isFn: function () { var x0 = R(1, 3), xs = [x0, x0 + R(1, 3), x0 + R(4, 6)], ys = xs.map(function () { return R(2, 12); });

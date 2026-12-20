@@ -11,8 +11,10 @@ Older history: `builders-yard-HANDOFF.md` (2G), `J2-HANDOFF.md` (pv levels), car
 ## Done
 - 2026-12-20: game-mistakes G3f 19 -> 0: `bank.js items()` keeps one of two orders with the same words, answer and length (X1 14, Q2 2, Q7 2, R2 1 dropped; spoken-only orders kept). Baseline line for yard removed. yard-screen-check 7,671 keys 0 bad.
 
+- 2026-12-20: M5/M6 (add and take away in columns past 9,999) now play on a COLUMN BOARD (GREAT-GAMES 10, the skill is the action): the two numbers stand in columns, he fills the answer from the ones column left (keypad), the column he works on is lit, a carried 1 flies up above the next column ("Ten tens make one hundred!"), a take-away trade crosses out the top digit and writes its new worth (across zeros each 0 becomes 9) when he reaches that column; the wagon's sign grows with his number. The trades come from the numbers, never from his digits. `yard.js taps` types column levels from the right and fails with no board. Looked at M5 1366, M6 1366 and 390. taps:M5,M6,M1 and play:M5,M6 ok.
+
 ## EXACT NEXT STEP
-1. Fresh GREAT-GAMES review of ALL 69 levels (a reviewer that never built in the Yard), per chapter, scores 1-5 on the 10 ingredients, at 1366 and 390. File `docs/v2-gallery/reviews/yard-m3-all.json`.
+1. (asked 2026-12-20 03:00, running on the build BEFORE the column board) Fresh GREAT-GAMES review of ALL 69 levels (a reviewer that never built in the Yard), per chapter, scores 1-5 on the 10 ingredients, at 1366 and 390. File `docs/v2-gallery/reviews/yard-m3-all.json`.
 2. Fix every score below 4 that code can fix, weakest first; re-review.
 3. Graphics: when GAME-E5-4 arrives, put it in (`world.js` stand-ins listed in the order).
 

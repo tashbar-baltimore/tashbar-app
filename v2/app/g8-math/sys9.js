@@ -76,10 +76,12 @@
       return { kind: 'pad', n: x, max: 2, say: 'After how many hours is it the same?', show: tell('Shop A: $' + b1 + ' to start, $' + m1 + ' an hour. Shop B: $' + b2 + ' to start, $' + m2 + ' an hour.'),
         short: 'shops ' + b1 + ',' + m1 + ',' + b2 + ',' + m2, why: LIN(m1, b1) + ' = ' + LIN(m2, b2) + '. ' + X(m2 - m1) + ' = ' + (b1 - b2) + '. x = <b>' + x + '</b> hours.' }; }
   };
+  /* kinds from a bag: every three draws hold one, none and every once, in a new order (MISTAKES 3d) */
+  var bagK = [], kb = function () { if (!bagK.length) bagK = [0, 1, 2].sort(function () { return Math.random() - .5; }); return bagK.pop(); };
   var LEVELS = [
     { name: 'Level 1: the point on both', n: 6, gen: function (k) { return [I.cross, I.onBoth, I.cross, I.setEq, I.onBoth, I.setEq][k](); } },
     { name: 'Level 2: swap in, add the lines', n: 6, gen: function (k) { return [I.swap, I.add, I.setEq, I.story, I.add, I.swap][k](); } },
-    { name: 'Level 3: one, none or every', n: 6, gen: function (k) { return [I.count, I.story, function () { return I.count(1); }, I.add, function () { return I.count(2); }, I.cross][k](); } }
+    { name: 'Level 3: one, none or every', n: 6, gen: function (k) { return [function () { return I.count(kb()); }, I.story, function () { return I.count(kb()); }, I.add, function () { return I.count(kb()); }, I.cross][k](); } }
   ];
   var checkSet = function () { return [I.cross(), I.onBoth(), I.setEq(), I.swap(), I.add(), I.count()]; };
   var S = [], box = { stars: 1 };

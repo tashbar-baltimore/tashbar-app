@@ -2349,18 +2349,6 @@
       "code": "MATH.MEAS.L06.02",
       "game": "The Builders' Yard, The Quarry: U3 Change the units",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
-     },
-     {
-      "skill": "Coordinate plane: plot points and patterns",
-      "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
-     },
-     {
-      "skill": "Convert measures; line plots with fractions",
-      "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      }
     ],
     "6": [
@@ -2412,7 +2400,7 @@
       "plan": "/g6-math/fdp7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: review asked (MATH-L6-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-c-rev5.json); HoS look on the panel next"
      },
      {
       "skill": "Multiply and divide fractions and mixed numbers",
@@ -2472,7 +2460,7 @@
       "plan": "/g6-math/ratio7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: review asked (MATH-L6-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-c-rev5.json); HoS look on the panel next"
      },
      {
       "skill": "Percent of a number; discount and tax",
@@ -2482,7 +2470,7 @@
       "plan": "/g6-math/pct7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: review asked (MATH-L6-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-c-rev5.json); HoS look on the panel next"
      },
      {
       "skill": "Mean, median, mode, outliers; box-and-whisker",
@@ -2492,7 +2480,7 @@
       "plan": "/g6-math/stat7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: review asked (MATH-L6-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-c-rev5.json); HoS look on the panel next"
      },
      {
       "skill": "Area of parallelograms, trapezoids, circles",
@@ -2502,7 +2490,7 @@
       "plan": "/g6-math/area7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: review asked (MATH-L6-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-c-rev5.json); HoS look on the panel next"
      },
      {
       "skill": "Surface area and volume",
@@ -2735,7 +2723,7 @@
       "plan": "/g8-math/nonlin9.html",
       "game": "The Sky Bridges, level NL",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: Level 8 batch 3 (2L2), review asked (MATH-L8-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l8-c-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Square roots and the real numbers",
@@ -2745,7 +2733,7 @@
       "plan": "/g8-math/root9.html",
       "game": "The Sky Bridges, level RT",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: Level 8 batch 3 (2L2), review asked (MATH-L8-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l8-c-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Rational or irrational: real or not?",
@@ -2755,7 +2743,7 @@
       "plan": "/g8-math/real9.html",
       "game": "The Sky Bridges, level RL",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: Level 8 batch 3 (2L2), review asked (MATH-L8-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l8-c-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Estimate a square root between two whole numbers",

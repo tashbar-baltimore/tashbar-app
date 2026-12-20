@@ -13,7 +13,7 @@
    Who's right? turn: Avrumi (solve9 Yehuda, sys9 Tzvi, exp9 Dovid). Oops: Yehuda. */
 (function () {
   var R = PV.rnd, B = G4.big;
-  var PIC = { scene: '/pics/core-f-flu0301-today.webp', alt: 'Two boys in a backyard garden with corn, a hose and a big pumpkin, a sukkah frame behind them',
+  var PIC = { scene: '/pics/core-math-meas0401-today.webp', alt: 'Boys lay square straw mats edge to edge to cover a sukkah floor',
     avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', tzvi: '/pics/core-c45-cast-tzvi.webp' };
   var Bs = function (t) { var n = t.replace(/<[^>]*>/g, '').length; return B('<span style="font-size:' + (n > 22 ? '.52' : n > 20 ? '.6' : '.68') + 'em;white-space:nowrap">' + t + '</span>'); };
   var Q = '<span style="color:#e0452b">?</span>';
@@ -74,8 +74,10 @@
       return { kind: 'pad', n: f ? 4 * s : s * s, max: 3, say: f ? 'How long is the fence?' : 'How many tiles?', show: tell('The square floor has side ' + s + '. ' + (f ? 'Fence = 4 × side.' : 'Tiles = side × side.')), short: (f ? 'fence ' : 'tiles ') + s,
         why: (f ? '4 × ' + s + ' = <b>' + 4 * s + '</b>. Each side more adds 4: linear.' : s + ' × ' + s + ' = <b>' + s * s + '</b>. The steps grow: not linear.') }; }
   };
+  /* kinds from a bag: every three draws hold each kind once, and the order changes (MISTAKES 3d: no slot always the same answer) */
+  var bagK = [], kb = function () { if (!bagK.length) bagK = [0, 1, 2].sort(function () { return Math.random() - .5; }); return bagK.pop(); };
   var LEVELS = [
-    { name: 'Level 1: the same step?', n: 6, gen: function (k) { return [function () { return I.table(0); }, I.step, function () { return I.table(2); }, I.floor, function () { return I.table(1); }, I.step][k](); } },
+    { name: 'Level 1: the same step?', n: 6, gen: function (k) { return [function () { return I.table(kb()); }, I.step, function () { return I.table(kb()); }, I.floor, function () { return I.table(kb()); }, I.step][k](); } },
     { name: 'Level 2: graphs and rules', n: 6, gen: function (k) { return [I.graph, I.rule, function () { return I.graph(2); }, I.notRule, I.table, I.graph][k](); } },
     { name: 'Level 3: what comes next', n: 6, gen: function (k) { return [I.next, I.floor, function () { return I.next(2); }, I.rule, I.table, function () { return I.next(2); }][k](); } }
   ];

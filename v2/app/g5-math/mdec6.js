@@ -36,7 +36,7 @@
     place: function () { var a = dec(11, 99, 1), b = dec(11, 99, 1), n = fx(a * b), whole = Math.round(n * 100);
       if (whole % 10 === 0) return I.place();
       return { kind: 'pick', say: Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + whole + '. Where does the point go?', show: big(ds(a) + ' × ' + ds(b)),
-        opts: [ds(whole / 100), ds(whole / 10), ds(whole / 1000)], right: 0, n: ds(n), short: 'place ' + ds(a) + ' × ' + ds(b),
+        opts: [ds(whole / 100)].concat(PV.pick([[ds(whole / 10), ds(whole / 1000)], [ds(whole / 10), String(whole)], [ds(whole / 1000), ds(whole / 10000)]])), right: 0,   /* right one at random smallest, middle or biggest (MISTAKES 3e) */ n: ds(n), short: 'place ' + ds(a) + ' × ' + ds(b),
         why: 'One digit after each point: 1 + 1 = 2. <b>' + ds(n) + '</b>. Check: about ' + Math.round(a) + ' × ' + Math.round(b) + ' = ' + Math.round(a) * Math.round(b) + '.' }; },
     /* a decimal divided by a whole number: the point straight up */
     divw: function () { var k, q, w, a; do { k = R(1, 2); q = dec(k === 1 ? 11 : 101, k === 1 ? 99 : 999, k); w = R(2, 9); a = fx(q * w); } while (Math.round(a * Math.pow(10, k)) % 10 === 0);

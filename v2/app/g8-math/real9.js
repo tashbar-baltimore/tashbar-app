@@ -30,7 +30,7 @@
   var I = {
     /* what kind of number? */
     name: function (t) { var k = t === undefined ? R(0, 2) : t, s = mk(k);
-      var w = ['It is ' + (s === '0' ? 'zero' : 'a count') + ': <b>a whole number</b>.', 'It is a fraction of whole numbers, but not whole: <b>rational, not whole</b>.', 'It cannot be a fraction. It never ends or repeats: <b>irrational</b>.'][k];
+      var w = [(s === '0' ? 'It is zero' : /\./.test(s) ? s + ' = ' + (+s) : 'It is a count') + ': <b>a whole number</b>.', 'It is a fraction of whole numbers, but not whole: <b>rational, not whole</b>.', 'It cannot be a fraction. It never ends or repeats: <b>irrational</b>.'][k];
       if (/^√/.test(s) && k === 0) w = s + ' = ' + Math.sqrt(+s.slice(1)) + ': <b>a whole number</b>.';
       if (/\/4$/.test(s) && k === 0) w = s + ' = ' + (+s.split('/')[0] / 4) + ': <b>a whole number</b>.';
       return G4.shuf({ kind: 'pick', say: 'What kind of number is it?', show: Bs(s), opts: KIND.slice(), right: k, n: KIND[k], short: 'kind ' + s, why: w }); },
@@ -51,8 +51,10 @@
       if (c[3]) return { kind: 'pad', n: c[1], max: 2, say: 'Write it as a fraction. What is missing?', show: Bs(c[0] + ' = ' + c[2] + '/' + Q), short: c[0] + ' = 1/?', why: c[0] + ' = ' + c[2] + ' ÷ <b>' + c[1] + '</b>.' };
       return { kind: 'pad', n: c[2], max: 2, say: 'Write it as a fraction. What is missing?', show: Bs(c[0] + ' = ' + Q + '/' + c[1]), short: c[0] + ' = ?/' + c[1], why: c[0] + ' × ' + c[1] + ' = <b>' + c[2] + '</b>.' }; }
   };
+  /* kinds from a bag: every three draws hold each kind once, and the order changes (MISTAKES 3d: no slot always the same answer) */
+  var bagK = [], kb = function () { if (!bagK.length) bagK = [0, 1, 2].sort(function () { return Math.random() - .5; }); return bagK.pop(); };
   var LEVELS = [
-    { name: 'Level 1: fraction or not', n: 6, gen: function (k) { return [function () { return I.name(1); }, I.frac, function () { return I.name(2); }, I.frac, function () { return I.name(0); }, I.name][k](); } },
+    { name: 'Level 1: fraction or not', n: 6, gen: function (k) { return [function () { return I.name(kb()); }, I.frac, function () { return I.name(kb()); }, I.frac, function () { return I.name(kb()); }, I.name][k](); } },
     { name: 'Level 2: roots and π', n: 6, gen: function (k) { return [I.irr, I.rat, I.name, I.irr, I.frac, I.rat][k](); } },
     { name: 'Level 3: sort them all', n: 6, gen: function (k) { return [I.count, I.name, I.count, I.irr, I.rat, I.count][k](); } }
   ];
@@ -83,7 +85,7 @@
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: irrational', run: function (sc) {
     G4.worked(sc, 'Irrational: it <em>can\'t</em> be a fraction.', [Bs('√2 = 1.41421356...'), Bs('π = 3.14159265...'), Bs('no end, no pattern')],
-      ['The slant across the tile.', 'π, round a circle. 3.14 is only close.', 'They never end and never repeat.'], 'No end and no pattern: irrational.');
+      ['The slant across a square tile, 1 by 1.', 'π, round a circle. 3.14 is only close.', 'They never end and never repeat.'], 'No end and no pattern: irrational.');
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: square roots', run: function (sc) {
     G4.worked(sc, '√ of a <em>perfect square</em> is whole.', [Bs('√49 = 7'), Bs('√50 = 7.0710678...'), Bs('√50: irrational')],
@@ -108,7 +110,7 @@
     ['The table', '2.5 m. 2.5 = ?/2', '2.5 × 2', ['2 ÷ 2.5', '2.5 + 2'], 5],
     ['The shelf', '0.6 m. 0.6 = 3/?', '3 ÷ 0.6', ['0.6 × 3', '3 − 0.6'], 5],
     ['The bench', '1.75 m. 1.75 = ?/4', '1.75 × 4', ['4 ÷ 1.75', '1.75 + 4'], 7],
-    ['The slant', 'A 6 by 8 table. The slant is √100 m. How long?', '√100', ['100 ÷ 2', '6 + 8'], 10]
+    ['The slant', 'A 6 m by 8 m table. The slant is √100 m. How long?', '√100', ['100 ÷ 2', '6 + 8'], 10]
   ], bi = 0, bst = 0;
   S.push({ id: 'big', sec: 'build', label: 'Beis medrash lengths', run: function bigRun(sc) {
     var o = BIG[bi], hd = G4.bigHead(PIC.scene, PIC.alt, 'Five lengths to write.'); window.__big = { ask: true }; STAGE.item();

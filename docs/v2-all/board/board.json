@@ -509,6 +509,43 @@
      "/g6-math/area7.html"
     ],
     "games": []
+   },
+   {
+    "name": "Level 7 math: rational numbers, equations, inequalities, proportions, percents, scale, circles, volume",
+    "note": "Math seat M2 (HoS 2026-12-20: \"100% finish math\"). Second half: the game level named on each lesson.",
+    "kind": "M",
+    "lessons": [
+     "/g7-math/rat8a.html",
+     "/g7-math/rat8b.html",
+     "/g7-math/dec8.html",
+     "/g7-math/simp8.html",
+     "/g7-math/eq8.html",
+     "/g7-math/story8.html",
+     "/g7-math/ineq8.html",
+     "/g7-math/prop8.html",
+     "/g7-math/scale8.html",
+     "/g7-math/pct8.html",
+     "/g7-math/circ8.html",
+     "/g7-math/geo8.html"
+    ],
+    "games": []
+   },
+   {
+    "name": "Level 8 math: functions, slope, lines, equations, systems, exponents, roots, real numbers",
+    "note": "Math seat M2 (HoS 2026-12-20: \"100% finish math\"). Second half: the game level named on each lesson.",
+    "kind": "M",
+    "lessons": [
+     "/g8-math/fn9.html",
+     "/g8-math/slope9.html",
+     "/g8-math/solve9.html",
+     "/g8-math/line9.html",
+     "/g8-math/sys9.html",
+     "/g8-math/exp9.html",
+     "/g8-math/nonlin9.html",
+     "/g8-math/root9.html",
+     "/g8-math/real9.html"
+    ],
+    "games": []
    }
   ]
  },
