@@ -12,7 +12,7 @@ For 2.0 Word Study Level 5 (`v2/app/g5-words/ws1`-`ws28`, maker `v2/app/g2-words
 
 **How to bring them in:** check each against its line (blank panels really blank, cast matches), make the app-ready `.webp` into `art/pics/` (scene under 250 KB, cut-out under 80 KB), add the catalog row (`node tools/art-catalog.js`), and put it on the unit's `scene`.
 
-## WS5-1: Units 1-14 (28 pictures). Status: SENT 2026-12-20 (see the log at the bottom)
+## WS5-1: Units 1-14 (28 pictures). Status: NOT ARRIVED YET (checked 2026-12-20 19:30 UTC: no reply to the WS5-1 email, nothing named ws5-u01..u14 in the Art Inbox). Sent 2026-12-20 (see the log at the bottom)
 | # | File name | Unit and what he does there | Size | Exact prompt |
 |---|---|---|---|---|
 | 1 | ws5-u01-woodpile.png | U01 short vowels: he stacks each log onto the pile of its vowel sound | 1600 × 900 | A back yard on Glen Avenue in autumn. Three low wooden racks for firewood stand side by side, each with a blank cream board nailed on its front. A big tree stump with an axe resting against it. Yehuda in a warm jacket carries a log; Zeidy Benaim (white beard, flat cap) watches, smiling. |
@@ -44,7 +44,7 @@ For 2.0 Word Study Level 5 (`v2/app/g5-words/ws1`-`ws28`, maker `v2/app/g2-words
 | 27 | ws5-u14-stable.png | U14 le, al, el: he hangs the right ending on each stall door | 1600 × 900 | A clean red farm stable with four open stalls, each half-door with a blank wooden plate. Hay bales, a saddle on a rail. A farmer (beard, straw hat) and Dovid lead a brown cow in. |
 | 28 | ws5-u14-hay.png | U14 grows: a hay bale | 800 × 800 | One square hay bale tied with string. |
 
-## WS5-2: Units 15-28 (28 pictures). Status: SENT 2026-12-20 (see the log at the bottom)
+## WS5-2: Units 15-28 (28 pictures). Status: ALL 28 RECEIVED 2026-12-20 15:21-15:36 UTC (email replies), checked against their lines (blank panels blank, cast right, no text), brought into art/ by commit cde41d48d, and in use in ws15-ws28. Sent 2026-12-20 (see the log at the bottom)
 | # | File name | Unit and what he does there | Size | Exact prompt |
 |---|---|---|---|---|
 | 29 | ws5-u15-hall.png | U15 er, or, ar at the end: he builds the end of each nameplate and pillar sign | 1600 × 900 | A grand old museum hall with tall stone pillars. Four framed portraits of bearded men on the wall, each with a blank brass nameplate below. Stairs to a cellar door at the side. Avrumi and Yehuda look up at the portraits. IN art/ 2026-12-20: ws5-u15-hall.webp 142 KB |
