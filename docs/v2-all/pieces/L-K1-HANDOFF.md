@@ -4,11 +4,16 @@ Session: session_01XZmJ1f9wT8uuWy1pRr3bZT · lock `claude/claim-math-finish-L-K1
 
 ## Done
 - Seat claimed (2026-12-20).
-- Unit 1 (Grade 1 facts, opens The Sky Bridges; world: the sukkah yard): `g1-math/cback` on the new bar (stepping stones 1-20 are the number line; Eli's slip in the check; its own reteach with apples). mistakes.js 0, audit ok, plays to Done at 1366 and 390, G2FAILB reteach path passes. Baseline line removed. Test rows for frev and cback now minPaid 9, product 0 (the short shape pays 9 first-try answers and has no big moment).
+- **Unit 1, Grade 1 facts (opens The Sky Bridges), all on the new bar:** `g1-math/cback` (stepping stones 1-20 = the number line), `add1` (apples into two trays of 10), `addsub` (pumpkins: he may put OR take, the sign decides), `dbl` (Eli's and Shmuli's pear trays), `miss` (fill the grape places; check leaves the empty places), `ten` (fill the pumpkin crate, add the rest); `frev` was the model. Each: today, warm-up, watch me + together x2, short try of 6, check with Eli's usual mistake, its own `reteach` (another way: the stones or apples). mistakes.js 0 for all; baseline lines removed; audit ok; plays to Done at 1366 and 390 incl. the reteach path (G2FAILB=1).
+- Shared world file `v2/app/g1-math/yard.js` (stones, hop, slip, watch, trays, pieces, `Y.again` for reteach screen names).
+- Engine (small, backward-compatible, `v2/app/stage/pv.js`): `it.underHtml` (html under the scene pieces: the trays) and `it.qleave` (the check keeps the empty places showing, for the missing number).
+- Test rows for frev, cback, add1, addsub, dbl, miss, ten: minPaid 9, product 0 (the short shape). When merging, the long LESSONS line in `v2/tests/g2-math-pv.js` conflicts often: take theirs and re-apply these rows.
+- Picture order G1-YARD (8 pictures) written in `docs/art-orders/G1-YARD.md` and emailed 2026-12-20.
+- Fresh review of unit 1 started: `docs/v2-gallery/reviews/l-k1-unit1-rev1.json` (see Open problems).
 
 ## Next step
-- Unit 1, the rest: `g1-math/add1`, `addsub`, `dbl`, `miss`, `ten` (each its own act in the sukkah yard, never frev's chain); then the world-kit picture order G1-YARD; then a fresh review of unit 1 into `docs/v2-gallery/reviews/`.
-- Then units without a finished game: K (g0-math, 23) and the other Grade 1 strands.
+- Fix every MUST FIX in the unit 1 review, then a second review if any score is under the bar.
+- Then the K lessons (`g0-math`, 23) and the other Grade 1 strands (count20, tens1-4, pv1, addt, takt, tenml, add3n, eqs, cmp, story, coins, clock, meas, shp, half, graph), one unit at a time, each with one world.
 
 ## Decisions
 - One world for unit 1: the sukkah yard (`g1-sukkah-yard-bg`), each lesson a different act in it (frev keeps its chain on the sukkah wall).
@@ -16,7 +21,7 @@ Session: session_01XZmJ1f9wT8uuWy1pRr3bZT · lock `claude/claim-math-finish-L-K1
 - The check shows the one "what to tap" line too (an instruction, not a hint).
 
 ## Open problems
-- none yet
+- Unit 1 review pending (fresh agent). Stand-in art until G1-YARD arrives. Phone 390: stones about 30px to tap (Chromebook is fine).
 
 ## Checks
 - `node docs/v2-all/program/mistakes.js <pages>` · `python3 docs/v2-all/program/audit.py` · `G2FAILB=1 node v2/tests/g2-math-pv.js` · look at 1366x768 and 390x844
