@@ -342,8 +342,8 @@
     'g8-math/sys9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L09.04', does: 'where two lines meet' },
     'g8-math/exp9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L09.02', does: 'powers and big numbers' },
     /* M6 (2026-12-20): lessons that fit a level already built */
-    'g1-math/add3n': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.05', does: 'add three numbers: find a ten' },
-    'g1-math/story': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.06', does: 'story orders: add or take away?' },
+    'g1-math/add3n': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.05', lv: 'D7', does: 'add three numbers: find a ten' },
+    'g1-math/story': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.06', lv: 'W3', does: 'story orders: add or take away?' },
     'g3-math/unit3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.01', lv: 'UN', does: 'big units to small units' },
     'g3-math/per3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AR', does: 'area and perimeter' },
     /* M6 (2026-12-20): Level 6 lessons in Sky chapter c8, Level 8 est9 and pyth9 in c11 */

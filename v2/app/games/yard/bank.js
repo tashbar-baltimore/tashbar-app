@@ -297,6 +297,13 @@ var GC_GAMES = {};
         if (a % 3 === 0) o.push([a, t + 20]); if (a % 3 === 1 && t + 30 <= 90) o.push([a, t + 30]);   /* to a ten: 43 to 70 */
         range(a + 15, 96, 7).forEach(function (b) { if (b % 10 && (a + b) % 5 === 0) o.push([a, b]); }); });   /* any: 36 to 82 */
       o.push([47, 80], [36, 82]); return o; } },
+    /* TEACH, PRACTICE, DEEPEN (fresh review F2): Level 1's add3n and story stay within 20, so each has its own level before the Level 2 ones (same rules as D6 and W1) */
+    { id: 'D7', ch: 'c0', op: 'sum', skill: A3N, name: 'Add three numbers to 20: find a ten', items: function () {
+      var o = []; range(1, 9).forEach(function (u) { range(1, 9).forEach(function (z) { var x = u, y = 10 - u; if ((x + z) % 10 === 0 || (y + z) % 10 === 0 || x + y + z > 20) return;
+        var k = (u + z) % 3; o.push(k === 0 ? [x, z, y] : k === 1 ? [z, x, y] : [x, y, z]); }); }); return o; } },
+    { id: 'W3', ch: 'c0', op: 'sum', skill: WP1, name: 'Story orders to 20: add or take away?', items: function () {
+      var o = [], n = 0; range(4, 18).forEach(function (a) { range(2, 9).forEach(function (b) { var k = n % 4; n++;
+        if (k && b >= a) return; if (!k && a + b > 20) return; o.push([k, a, b, n % 6, n % 5]); }); }); return o; } },
     { id: 'D6', ch: 'c1', op: 'sum', skill: A3N, name: 'Add three numbers: find a ten', items: function () {
       var o = []; range(1, 9).forEach(function (u) { range(1, 3).forEach(function (tx) { range(1, 3).forEach(function (ty) { range(11, 39, 3).forEach(function (z) {
         var x = tx * 10 + u, y = ty * 10 + (10 - u); if (z % 10 === 0 || (x + z) % 10 === 0 || (y + z) % 10 === 0 || x + y + z > 99) return;
@@ -314,10 +321,11 @@ var GC_GAMES = {};
   var ans = Y.answer, shw = Y.show;
   Y.answer = function (lv, d) {
     if (lv === 'D5') { var k = Number(d[1]) - Number(d[0]); return k > 0 ? '+' + k : null; }
-    if (lv === 'D6') return String(Number(d[0]) + Number(d[1]) + Number(d[2]));
-    if (lv === 'W1' || lv === 'W2') { var a = Number(d[1]), b = Number(d[2]), r = d[0] === 0 ? a + b : a - b; return r > 0 ? String(r) : null; }
+    if (lv === 'D6' || lv === 'D7') return String(Number(d[0]) + Number(d[1]) + Number(d[2]));
+    if (lv === 'W1' || lv === 'W2' || lv === 'W3') { var a = Number(d[1]), b = Number(d[2]), r = d[0] === 0 ? a + b : a - b; return r > 0 ? String(r) : null; }
     return ans(lv, d); };
-  Y.show = function (lv, d) { if (lv === 'D5') return d[0] + ' + ? = ' + d[1]; if (lv === 'D6') return d.join(' + '); if (lv === 'W1' || lv === 'W2') return 'Story ' + d.join(','); return shw(lv, d); };
+  Y.show = function (lv, d) { if (lv === 'D5') return d[0] + ' + ? = ' + d[1]; if (lv === 'D6' || lv === 'D7') return d.join(' + '); if (lv === 'W1' || lv === 'W2' || lv === 'W3') return 'Story ' + d.join(','); return shw(lv, d); };
+  ['W3', 'D7'].forEach(function (id) { var lv = Y.levels, i = -1, a = -1; lv.forEach(function (l, k) { if (l.id === id) i = k; }); var l = lv.splice(i, 1)[0]; lv.forEach(function (x, k) { if (x.id === 'A9') a = k; }); lv.splice(a + 1, 0, l); });   /* Level 1: in the Little Yard, after A9 */
   Y.masters[CU] = ['D5']; Y.masters[A3N] = ['D6']; Y.masters[WP1] = ['W1']; Y.masters[WP2] = ['W2'];
 })(GC_GAMES.yard);
 /* 2.0 (2026-12-18, seat 2G, COMING-SOON step 2): three more Quarry (c2) levels for Level 3 lessons that ended on "Coming soon", after R3.
@@ -587,8 +595,11 @@ Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 /* one order once per level (MISTAKES 3f): two makers that give the same order and answer keep the first (an order only spoken, one more number, is not the same) */
 function items(id) { if (ITEMS[id]) return ITEMS[id]; var seen = {}; return (ITEMS[id] = BY[id].items().filter(function (d) { var k = Y.show(id, d) + '=>' + Y.answer(id, d) + '|' + d.length; if (seen[k]) return false; seen[k] = 1; return true; })); }
 function norm(s) { return String(s == null ? '' : s).replace(/−/g, '-').replace(/\s+/g, ' ').trim(); }
+/* The levels in LESSON order (v2/app/lessons/LADDER.json, each lesson's levels from games/half.js; a level no lesson opens sits just before the next one).
+   Mixed review comes only from levels before his in this order, never a later lesson or grade (fresh review 2, ingredient 11 f). v2/tests/yard.js remakes it and fails when it is stale. */
+var YORDER = 'K2 K6 K7 K3 K4 K5 K1 A1 A2 A3 A4 A5 A6 D7 A7 A8 A9 W3 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D5 W1 D6 D3 D4 W2 R1 R2 R3 R4 Q6 Q1 Q2 Q3 Q4 Q5 V1 M1 M2 M3 M4 M5 M6 X1 Q8 Q7 Q9 V2 V3 V4 V6 M7 N1 V5 X3 X2 Z1 U1 U2 U3 G1';
 window.YARDBANK = {
-  name: Y.name, levels: Y.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name }; }),
+  order: YORDER.split(' '), name: Y.name, levels: Y.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name }; }),
   chapters: Y.chapters, masters: Y.masters, show: Y.show,
   level: function (id) { var l = BY[id]; return l ? { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name, count: items(id).length } : null; },
   /* what the screen may have: the item's numbers (what the order says), never the answer */
