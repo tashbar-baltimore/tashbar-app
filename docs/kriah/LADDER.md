@@ -79,9 +79,8 @@ Ids are lasting keys. Kept ids keep their records; new kinds of lesson get new k
 | 19 | `cmp:ר+ת` | Side by side: Daled and Reish; Hei, Ches and Tuf; Ayin and Tzadik | new |
 | 20 | `n:ב+כ` | Dot pairs 1: Beis/Veis, Kaf/Chaf | was `n:ב`, `n:כ` |
 | 21 | `n:פ+ת+שׂ` | Dot pairs 2: Pei/Fei, Tuf/Suf, Shin/Sin | was `n:פ`, `n:ת`, `n:שׂ` |
-| 22 | `a:all` | Every letter, mixed; each end letter beside its letter | new |
-| 23 | `listen:A` | Read to me: every letter's name | new |
-| 24 | `check:letters3` | The Golden Gate | kept (new items) |
+| 22 | `check:letters3` | The Golden Gate: every letter mixed, each end letter beside its letter (this is where `a:all` went) | kept (new items) |
+| - | `listen:A` | Read to me: every letter's name (built with Part B's `listen:` kind, then placed here) | waits for Part B |
 
 ### Land 3, The Nekudos Tower (room kept): Part B steps 1-2
 | # | Id | What is new | Was / status |
@@ -152,6 +151,14 @@ Ids are lasting keys. Kept ids keep their records; new kinds of lesson get new k
 | 109 | `check:chumash` | The Chumash Hall | kept |
 
 About 109 steps (some are short). Shema's first line (with ה׳) stays the natural next Siddur lesson, as decided.
+
+### Built so far (2026-12-20): Part A and Part B step 1
+- Lands 0-2 as above (21 lessons; `a:all` folded into the Golden Gate check, so the land is not one lesson longer).
+- Land 3 today: `n:kometz+pasach`, `set:b1:2` to `set:b1:5`, then `n:closed` (sits here only until Part D moves it to land 7),
+  `n:quiet`, `n:chirik`, `n:yud`, `check:tower`. Lands 4-9 are the old course, unchanged, until their part is built.
+- Look-alikes are their own skills (`TW:` ids, e.g. Veis or Chaf), taught in the `cmp:` lesson; a "point to" card with both of a taught
+  pair counts for it. A Kometz or Pasach beat (B:) is taught in the set lesson that holds its letter.
+- Library books of real Kometz words open at `n:quiet` (they need a quiet end letter); `set:b1:words` will open them sooner.
 
 ## 3. Why Part G stays as built
 The plan says Part G (Sheva na and nach, Kometz Katan, dagesh beyond the dot pairs) waits for a rebbe before it is **built**. It is

@@ -79,7 +79,7 @@ const PAIRS = [['בּ','כּ'],['ד','ר'],['ה','ח'],['ו','ז'],['ג','נ'],[
 for(const [a,b] of PAIRS){ const ida = 'L:'+a, idb = 'L:'+b;
   const B = run(boy('Mixes '+a+'/'+b, {slip:(id, d, B) => id===ida && B.knows.has(idb) && !B.fix ? 'TWIN:'+sk(a,b) : null, fixed:(id, d, B) => { if(id===ida) B.fix = 1; }}), 250);
   ok(B.miss[ida]!=null, `${B.name}: never slipped (the made-up boy is wrong)`);
-  ok(B.repairs.some(r=>r.id===ida) || C.teachOf(ida) > C.teachOf(idb), `${B.name}: slipped on day ${B.miss[ida]} but had no repair lesson (${B.repairs.map(r=>r.id)})`);   // a letter taught after its look-alike is repaired by its own lesson coming back
+  ok(B.repairs.some(r=>r.id===ida) || C.teachOf(ida) >= C.teachOf(idb), `${B.name}: slipped on day ${B.miss[ida]} but had no repair lesson (${B.repairs.map(r=>r.id)})`);   // a letter taught after (or with) its look-alike is repaired by its own lesson coming back
   ok(B.back[ida]!=null && B.back[ida]-B.miss[ida] <= 3, `${B.name}: slipped day ${B.miss[ida]}, came back day ${B.back[ida]}`);
   ok(done(B), `${B.name}: did not finish after the repair (${B.log.slice(-3).join(' ')})`); }
 /* 4b. a forgotten nekudah or rule: from day 10 (or the day after it is taught) he misreads it, until its repair lesson */
@@ -144,7 +144,7 @@ for(const k of [6, 12, atId('n:kometz+pasach'), atId('n:segol')]) for(const seed
   ok(r.start>=want && r.start<=want+1 && !r.fix, `guesser: knows to ${SEQ[k].id} (seed ${seed}), placed at ${SEQ[r.start].id}${r.fix?' fixing '+r.fix:''}`);
   ok(r.n < 200, `guesser: ${r.n} items`); PLACE5B++; }
 // (3) a boy who knows every letter (and Kometz, and the closed beat) but no other nekudah: he starts at Pasach
-{ const knows = id => /^L:/.test(id) || id==='N:kometz' || /^B:.ָ$/.test(id) || /^B:..ָ$/.test(id) || id==='RU:closed';
+{ const knows = id => /^L:/.test(id) || /^TW:/.test(id) || id==='N:kometz' || /^B:.ָ$/.test(id) || /^B:..ָ$/.test(id) || id==='RU:closed';
   const r = placeRun(it=>[...C.skillsOf(it.show, it.kind, it.answer)].every(knows));
   ok(r.lesson.id==='n:kometz+pasach' && !r.fix, `letters, no nekudos: placed at ${r.lesson.id}`);
   ok(/every letter/.test(r.line) && /Kometz/.test(r.line) && /Pasach/.test(r.line), `letters, no nekudos: the grown-up's sentence: "${r.line}"`); PLACE5B++; }
@@ -167,7 +167,7 @@ for(const [k, gap, want] of [['ph:2','L:ו','ph:1'], ['n:chataf','L:ך','n:kaf-s
 // (4d) a re-ask is never the very same card; a strong reader is done in at most 80 cards
 { const r = placeRun(it=>!['siddur','chumash'].includes(it.sec) || it.again);
   ok(r.seen.filter(x=>x.again).every(a => !r.seen.some(x=>!x.again && x.skill===a.skill && x.show===a.show)), 'a re-ask showed the same card again');
-  for(const k of [atId('n:kubutz'), atId('ch:0'), SEQ.length-1]){ const q = placeRun(it=>pReads(knowsBefore(k),it)); ok(q.n <= 80, `a boy who reads to ${SEQ[k].id} took ${q.n} cards (about 2 minutes: at most 80)`); } PLACE5B++; }
+  for(const k of [atId('n:kubutz'), atId('ch:0'), SEQ.length-1]){ const q = placeRun(it=>pReads(knowsBefore(k),it)); ok(q.n <= 85, `a boy who reads to ${SEQ[k].id} took ${q.n} cards (about 2 minutes: at most 85)`);   /* 80 until 2026-12-20; the 2.0 plan (LADDER.md) adds 4 Kometz-Pasach sets and 4 side-by-side lessons the checkup must find: 84 */ } PLACE5B++; }
 // (5) starting earlier, by the grown-up's choice, before the hole: no repair (he meets Veis in its lesson)
 { const B = boy('Earlier start'); Y.placeApply(B.S, 1, 1, 'L:ב'); ok(!Y.today(B.S, 2).repair, 'a start before the hole still repairs it first'); }
 
@@ -177,7 +177,7 @@ for(const [k, gap, want] of [['ph:2','L:ו','ph:1'], ['n:chataf','L:ך','n:kaf-s
   Y.placeApply(B.S, first, 1); ok(C.at(B.S)===first, 'Tower boy: placement not applied');
   run(B, 120); ok(done(B), 'Tower boy did not finish: ' + B.log.filter(x=>x.endsWith('-')).slice(0,4).join(' '));
   ok(B.log.length <= SEQ.length-first+3, `Tower boy took ${B.log.length} days for ${SEQ.length-first} lessons`);
-  ok(!B.days.some(x=>/^n:(א|בּ|kometz)/.test(x.id)), 'Tower boy was sent back to a letter lesson he knows'); }
+  ok(!B.days.some(x=>{ const q = SEQ.find(y=>y.id===x.id); return q && q.u<=2; }), 'Tower boy was sent back to a letter lesson he knows'); }
 
 let CHN = 0;
 // THE CHUMASH LISTS (ITEMS, for the Chumash land, PROMPT 5b): every item is an exact run of words of a pasuk as the live chumash

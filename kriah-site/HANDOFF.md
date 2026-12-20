@@ -49,10 +49,18 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 ## Seats
 ### CURRICULUM (session_01RmCu9r5RXoTh17oU3uDMaM, 2026-12-20): the course to the 2.0 Kriyah plan (docs/kriah/CURRICULUM-PROMPT.md)
-- Done: the new ladder on paper, `docs/kriah/LADDER.md` (Parts A-H on the 10 lands; which lessons stay, move, are new).
-- Next: Part A in course.js (lands 0-2 letters alone, a few a lesson; `cmp:` side by side; dot pairs), its items, carry, placement.
+- Done: the ladder (`docs/kriah/LADDER.md`); Part A (lands 0-2: letters a few a lesson, `cmp:` side by side, dot pairs, end letters
+  beside their letter; Golden Gate check is the old `a:all`) and Part B step 1 (`n:kometz+pasach`, `set:b1:2`-`set:b1:5`). New skills:
+  `TW:` look-alike pairs; set lessons teach their B: beats. carry() v3 (old records by what he knew), placement (set cards, TW cards),
+  blame/repair/warm-up for TW and set beats. heart.js "tricky" line also names a beat or a look-alike pair ("Ches with Kometz").
+  BANK: 78 items dropped that held skills taught later (Pasach closed words), supplements added for thin beats.
+  Tests changed for the new order (ids, not numbers): sim-system, spine, heart, check-items (letters-only lessons), check-reader2 floor
+  1500 -> 1200 (Part A has no reading items), sim card cap 80 -> 85 (4 sets + 4 side-by-side lessons to find: 84).
+- Next (exact): Part B rest: names under the letters (aloud, whisper, think, tap count); `set:b1:words` after `n:quiet`; `listen:` kind
+  (`listen:A` at the Golden Gate); Chirik / Tzeirei-Segol / Cholam / Kubutz-Shuruk sets; then C, D (move `n:closed` to land 7), E, F, H.
 - Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
-- For the rebbe: Part B order, Part D steps, rule examples, Part G as built, new word lists, new recordings (LADDER section 6).
+- Open: `n:closed` sits in land 3 until Part D. Library Kometz books open at `n:quiet`. rules.test needs @firebase/rules-unit-testing (not here).
+- For the rebbe: Part B order, Part D steps, rule examples, Part G as built, new word lists (course-items.js Part A/B1), recordings (LADDER 6).
 
 ### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)
 ### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE

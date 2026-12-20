@@ -288,7 +288,7 @@ const FINALS = [['כּ','ך'],['מ','ם'],['נ','ן'],['פּ','ף'],['צ','ץ']]
 const base = x => x.replace(/[\u05BC\u05C1\u05C2]/g,'');
 const partners = x => FINALS.filter(p=>p.includes(x)).map(p=>p[0]===x?p[1]:p[0]).concat(LETTERS.filter(y=>y!==x && !'ךםןףץ'.includes(y) && base(y)===base(x)));
 const twinsOf = (s, i) => s.cmp ? s.cmp.flatMap(g=>g.flatMap((a,j)=>g.slice(j+1).map(b=>twId(a,b))))   // side by side
-  : s.u<=2 && s.n ? s.n.flatMap(x=>partners(x).filter(y=>knownAfter(i).has(y)).map(y=>twId(x,y))) : [];   // an end letter beside its letter; a dot pair
+  : [];   /* (an end letter beside its letter and a dot pair are told apart in the letter's own lesson: its L: skill) */
 function buildMap(){ SEQ.forEach((s,i)=>{ s.teaches = (s.n||[]).map(sid).filter(Boolean).concat(s.phrase!=null?['PH:'+s.phrase]:[], (s.ps||[]).map(n=>'PS:'+n), [...new Set(twinsOf(s, i))].filter(id=>TEACH[id]==null)); s.teaches.forEach(id=>{ if(TEACH[id]==null) TEACH[id]=i; }); s.beats = []; });
   LETTERS.forEach(c=>VOWELS.concat(['cholamvav']).forEach(v=>{ if('ךםןףץ'.includes(c) && !(c==='ך' && v==='kometz')) return; if(c==='ו' && ['cholam','kubutz','shuruk','cholamvav'].includes(v)) return;   /* PROMPT 5c (ITEMS for SPINE): no beat a printed page never has: an end letter with a nekudah (only ךָ, as in לְפָנֶיךָ), a Vav with Cholam/Kubutz as a letter, ווֹ ווּ */ const b = beatOf(c, v), id='B:'+nfc(b.show), i=teachOf(id); if(SEQ[i] && !SEQ[i].beats.includes(id)) SEQ[i].beats.push(id); }));
   SEQ.forEach(s=>{ if(s.set && !s.n.length) s.teaches = s.beats.slice(); });   /* a set (Part B): its beats are what it teaches */ }

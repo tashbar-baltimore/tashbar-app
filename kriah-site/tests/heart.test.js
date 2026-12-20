@@ -4,7 +4,8 @@
 // the grown-up's praise line, the share-at-home line on a siddur or chumash day, calm mode, and nothing a boy sees is long or harsh.
 const C=require('../public/course.js'),Y=require('../public/system.js'),H=require('../public/heart.js');
 let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
-const D0=20800;   // a day number (whole UTC days), the 3rd of December 2026 (a month with room before and after)
+const D0=20800;
+const atId=id=>C.SEQ.findIndex(x=>x.id===id), K=atId('n:quiet');   // lesson numbers by id (LADDER.md 2026-12-20: Kometz words come after the letters)   // a day number (whole UTC days), the 3rd of December 2026 (a month with room before and after)
 function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d); for(let i=0;i<lessons;i++){ const L=C.lesson(i,S,D0+d); (L.check||[]).forEach(it=>Y.recordItem(S,it.show,true,{day:D0+d,kind:it.kind,answer:it.answer})); } }
   C.at(S); S.course.at=lessons; return S; }
 
@@ -22,12 +23,12 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
   ok(!w2.some(it=>C.skillsOf(it.show,it.kind,it.answer).has('L:ח')), 'a letter he is slipping on is never a win'); }
 
 // 4, 7. the guide's lines
-{ const S=boy(10,2);
+{ const S=boy(K,2);
   ok(H.greet(S,D0+1,'Dovi')===null, 'back from today\'s lesson: the land\'s own line (no greeting twice)');
   ok(H.greet({},D0,'Dovi')===null, 'the first visit ever: the land\'s own line');
   const g=H.greet(S,D0+6,'Dovi'); ok(/^Welcome back, Dovi! Your lights stayed on\.$/.test(g), 'after missed days: welcome back, his lights stayed on ('+g+')');
   H.visit(S,D0+6); Y.recordItem(S,'חָ',false,{day:D0+6}); const t=H.greet(S,D0+7,'Dovi');
-  ok(t==='Ches was tricky. Today you\'ll get it!', 'the day after a slip: the guide remembers it ('+t+')');
+  ok(t==='Ches with Kometz was tricky. Today you\'ll get it!', 'the day after a slip: the guide remembers it ('+t+')');
   const S3=boy(4,1); H.visit(S3,D0); for(let i=4;i<14;i++){ const L=C.lesson(i,S3,D0+8); (L.check||[]).forEach(it=>Y.recordItem(S3,it.show,true,{day:D0+8,kind:it.kind,answer:it.answer})); } H.visit(S3,D0+8);
   const gr=H.growth(S3,D0+9), l3=H.greet(S3,D0+9,'');
   ok(gr.up && gr.now>gr.before, `growth against himself only: ${gr.before} a week ago, ${gr.now} now`);
@@ -59,12 +60,12 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
   { const S0={}, all=[0,1,2].map(()=>H.rankLine(S0,'','Gatekeeper')); ok(all.every(x=>!/You is/.test(x)), 'no name: "You are" in every line ('+all.join(' / ')+')'); } }
 
 // 6. the treasure chest: every 5th lesson passed, a real word he reads now, never twice the same, never on a land's end
-{ const S=boy(20,3), d=D0+3, got=[]; for(let k=1;k<=15;k++) got.push(H.pass(S,d,false));
+{ const S=boy(K+5,3), d=D0+3, got=[]; for(let k=1;k<=15;k++) got.push(H.pass(S,d,false));
   ok(got.filter(Boolean).length===3 && got.every((w,k)=>!!w===((k+1)%5===0)), 'a chest on the 5th, 10th and 15th lesson passed, none between');
   const ws=got.filter(Boolean); ok(new Set(ws.map(w=>w.show)).size===3 && ws.every(w=>w.mean && w.say), 'three different real words, each with its meaning ('+ws.map(w=>w.show).join(' ')+')');
   ok(ws.every(w=>[...C.skillsOf(w.show)].every(id=>['solid','once'].includes(Y.state(S,id)))), 'every chest word is made only of what he has read right');
-  const S2=boy(20,3); for(let k=1;k<5;k++) H.pass(S2,d,false); ok(H.pass(S2,d,true)===null, 'a land\'s last lesson: the castle opens, no chest');
-  const S3=boy(20,3); for(let k=1;k<5;k++) H.pass(S3,d,false); ok(JSON.stringify(H.pass(S3,d,false))===JSON.stringify(got[4]), 'the same record gives the same word (nothing random)'); }
+  const S2=boy(K+5,3); for(let k=1;k<5;k++) H.pass(S2,d,false); ok(H.pass(S2,d,true)===null, 'a land\'s last lesson: the castle opens, no chest');
+  const S3=boy(K+5,3); for(let k=1;k<5;k++) H.pass(S3,d,false); ok(JSON.stringify(H.pass(S3,d,false))===JSON.stringify(got[4]), 'the same record gives the same word (nothing random)'); }
 
 // 6. the secret place: only once a whole land is passed; the guide points it out the first time only
 { const S={}; C.at(S); ok(H.secret(S,1)===null, 'a land not passed: no secret door');
@@ -73,9 +74,9 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
 
 // 10. reading that matters, early: the library opens its first book of real Kometz words in the first land
 { global.self=global; global.KriahCourse=C; const Lib=require('../public/library.js'); delete global.self; const at=i=>{ const S={}; C.at(S); S.course.at=i; return Lib.shelf({S}).filter(x=>x.open).map(x=>x.b.id); };
-  ok(at(10).length===0, 'lesson 10: no book yet ('+at(10).join(' ')+')');
-  ok(at(12).join(' ')==='moves' && at(19).includes('kometz1') && at(19).length===2, 'lesson 12: "A fish moves" opens; lesson 19: "First words" too (real Kometz words) ('+at(19).join(' ')+')');
-  ok(at(33).includes('kometz2') && !at(33).includes('short'), 'lesson 33: "Kometz words" opens; "Short words" waits for Pasach and Tzeirei'); }
+  ok(at(atId('set:b1:5')).length===0, 'after the Kometz-Pasach sets: no book yet ('+at(atId('set:b1:5')).join(' ')+')');
+  ok(at(K).includes('moves') && at(K).includes('kometz1'), 'Kometz words read whole (n:quiet): "A fish moves" and "First words" open ('+at(K).join(' ')+')');
+  ok(at(atId('n:tzeirei')).includes('kometz2') && !at(atId('n:tzeirei')).includes('short'), '"Kometz words" open; "Short words" waits for Pasach and Tzeirei'); }
 
 // words a boy sees: short, warm, never harsh
 { const lines=['Welcome back, Dovi! Your lights stayed on.','Ches was tricky. Today you\'ll get it!','Last week: 4 letters. Today: 9!','You know these. Read them!'];
