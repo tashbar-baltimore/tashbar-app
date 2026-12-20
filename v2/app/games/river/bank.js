@@ -294,6 +294,14 @@
 
   /* ================= CHAPTER 2: The Middle River (Grade 5: g5-math ufr6, mfr6, dfr6) ================= */
   function wl(hi, step) { var m = []; for (var w = 0; w <= hi; w += step) m.push(N(w, 1, 'm')); return { lo: [0, 1], hi: [hi, 1], tick: [1, 1], marks: m }; }   /* a whole-number rope, labels every 'step' */
+  /* review 7: a rope that fits its answer, so small answers are not crowded at 0: 0 to 1/2 when the answer is small */
+  function half(v, D) { return v <= 1 / 3 && D % 2 === 0 ? { lo: [0, 1], hi: [1, 2], tick: [1, D], marks: [N(0, 1, 'm'), N(1, 4, 'm'), N(1, 2, 'm')].filter(function (m) { return D % 4 === 0 || m.d !== 4; }) } : rope(1, D); }
+  /* review 7: the rope shows the model. Boards at the whole numbers and at the given places (the two fractions he adds; the pieces of the
+     second fraction he takes a part of), corks in the shared bottom: he sees 1/2 and 1/3 and finds where the sixths meet */
+  function marked(line, fs) { var lo = val(line.lo), hi = val(line.hi), m = line.marks.filter(function (x) { var v = val(fr(x)); return x.n % x.d === 0 || Math.abs(v - lo) < 1e-9 || Math.abs(v - hi) < 1e-9; }), seen = {};
+    m.forEach(function (x) { seen[val(fr(x)).toFixed(6)] = 1; });
+    fs.forEach(function (x) { var v = val(fr(x)), k = v.toFixed(6); if (v > lo + 1e-9 && v < hi - 1e-9 && !seen[k]) { seen[k] = 1; m.push(N(x.n, x.d, 'f')); } });
+    m.sort(function (p, q) { return val(fr(p)) - val(fr(q)); }); return { lo: line.lo, hi: line.hi, tick: line.tick, marks: m }; }
   function lcm(a, b) { return a * b / gcd(a, b); }
   /* W5 Different bottoms (g5-math/ufr6, MATH.FRAC.L06.01): make the bottoms the same, then add or take away the tops.
      The lesson's mistake met head-on: adding the bottoms too (1/2 + 1/3 = 2/5). Others: renaming only one fraction; adding tops without renaming. */
@@ -303,41 +311,42 @@
               [1, 2, 1, 5], [1, 2, 3, 10], [1, 4, 3, 8], [1, 3, 5, 12], [3, 4, 1, 6], [2, 5, 1, 10], [1, 6, 3, 4], [1, 2, 2, 3], [3, 4, 2, 3], [5, 6, 1, 4]];
     P2.forEach(function (x, xi) {
       var a = x[0], b = x[1], c = x[2], d = x[3], L = lcm(b, d); if (L > 12) return;
-      var A = a * L / b, C = c * L / d, s = A + C, ren = (b === L ? '' : a + '/' + b + ' is ' + A + '/' + L + '. ') + (d === L ? '' : c + '/' + d + ' is ' + C + '/' + L + '.');
+      var A = a * L / b, C = c * L / d, s = A + C;
+      var sum = A + '/' + L + ' + ' + C + '/' + L + ' = ' + s + '/' + L + (s > L ? ' = ' + text(N(s, L, 'm')) : '') + '.';
       var hi = s <= L ? 1 : 2;
       /* (a) add on a rope cut in the shared bottom */
-      push(W5, { kind: 'spot', h: s > L ? 3 : 2, t: 'Steer to ' + a + '/' + b + ' + ' + c + '/' + d + '.', say: 'Steer to ' + sayF(a, b) + ' plus ' + sayF(c, d) + '.', line: rope(hi, L), right: N(s, L, s > L ? 'm' : 'f'), cands: [
+      push(W5, { kind: 'spot', h: s > L ? 3 : 2, t: 'Steer to ' + a + '/' + b + ' + ' + c + '/' + d + '.', say: 'Steer to ' + sayF(a, b) + ' plus ' + sayF(c, d) + '.', line: marked(rope(hi, L), [N(a, b), N(c, d)]), right: N(s, L, s > L ? 'm' : 'f'), cands: [
         { x: N(a + c, b + d), slip: 'bottoms', why: 'Do not add the bottoms. Make them the same.' },
-        { x: N(A + c, L, 'm'), slip: 'one', why: c + '/' + d + ' is ' + C + '/' + L + '. Rename it too.' },
-        { x: N(a + C, L, 'm'), slip: 'one', why: a + '/' + b + ' is ' + A + '/' + L + '. Rename it too.' },
-        { x: N(a + c, L, 'm'), slip: 'tops', why: 'Rename first: ' + A + '/' + L + ' and ' + C + '/' + L + '.' }].concat(
+        { x: N(A + c, L, 'm'), slip: 'one', why: c + '/' + d + ' is ' + C + '/' + L + '. Change it too.' },
+        { x: N(a + C, L, 'm'), slip: 'one', why: a + '/' + b + ' is ' + A + '/' + L + '. Change it too.' },
+        { x: N(a + c, L, 'm'), slip: 'tops', why: 'Make both ' + PARTS[L][1] + ' first: ' + A + '/' + L + ' and ' + C + '/' + L + '.' }].concat(
         (xi % 2 ? [1, -1] : [-1, 1]).map(function (o) { return { x: N(s + o, L, 'm'), slip: 'count', why: 'Count again: ' + A + ' + ' + C + ' = ' + s + '.' }; })),
-        why: (ren + ' ' + A + ' + ' + C + ' = ' + s + '.').trim() });
+        why: sum });
       /* (b) the boards: the head-on mistake (bottoms added) next to the right sum */
       push(W5, { kind: 'pick', h: 1, t: 'Steer to the answer: ' + a + '/' + b + ' + ' + c + '/' + d + '.', say: 'Steer to the answer: ' + sayF(a, b) + ' plus ' + sayF(c, d) + '.', line: rope(hi, L), right: N(s, L, s > L ? 'm' : 'f'), cands: [
         { x: N(a + c, b + d), slip: 'bottoms', why: 'Do not add the bottoms. Make them the same.' },
-        { x: N(A + c, L, 'm'), slip: 'one', why: c + '/' + d + ' is ' + C + '/' + L + '. Rename it too.' },
-        { x: N(a + C, L, 'm'), slip: 'one', why: a + '/' + b + ' is ' + A + '/' + L + '. Rename it too.' },
-        { x: N(a + c, Math.max(b, d)), slip: 'tops', why: 'Rename first: ' + A + '/' + L + ' and ' + C + '/' + L + '.' }],
-        why: (ren + ' ' + A + ' + ' + C + ' = ' + s + '.').trim() });
+        { x: N(A + c, L, 'm'), slip: 'one', why: c + '/' + d + ' is ' + C + '/' + L + '. Change it too.' },
+        { x: N(a + C, L, 'm'), slip: 'one', why: a + '/' + b + ' is ' + A + '/' + L + '. Change it too.' },
+        { x: N(a + c, Math.max(b, d)), slip: 'tops', why: 'Make both ' + PARTS[L][1] + ' first: ' + A + '/' + L + ' and ' + C + '/' + L + '.' }],
+        why: sum });
       /* (c) take away: the bigger one first */
       var big = A >= C ? [a, b, A] : [c, d, C], sm = A >= C ? [c, d, C] : [a, b, A], df = big[2] - sm[2];
       if (df > 0) push(W5, { kind: 'spot', h: 2, t: 'Steer to ' + big[0] + '/' + big[1] + ' − ' + sm[0] + '/' + sm[1] + '.', say: 'Steer to ' + sayF(big[0], big[1]) + ' take away ' + sayF(sm[0], sm[1]) + '.', line: rope(1, L), right: N(df, L), cands: [
-        { x: N(big[2] - sm[0], L), slip: 'one', why: sm[0] + '/' + sm[1] + ' is ' + sm[2] + '/' + L + '. Rename it too.' },
+        { x: N(big[2] - sm[0], L), slip: 'one', why: sm[0] + '/' + sm[1] + ' is ' + sm[2] + '/' + L + '. Change it too.' },
         { x: N(big[0] - sm[0], Math.abs(big[1] - sm[1]) || 1), slip: 'bottoms', why: 'Do not take away the bottoms. Make them the same.' },
-        { x: N(df + 1, L), slip: 'count', why: 'Count again: ' + big[2] + ' − ' + sm[2] + ' = ' + df + '.' },
-        { x: N(df - 1, L), slip: 'count', why: 'Count again: ' + big[2] + ' − ' + sm[2] + ' = ' + df + '.' }],
-        why: (big[1] === L ? '' : big[0] + '/' + big[1] + ' is ' + big[2] + '/' + L + '. ') + (sm[1] === L ? '' : sm[0] + '/' + sm[1] + ' is ' + sm[2] + '/' + L + '. ') + big[2] + ' − ' + sm[2] + ' = ' + df + '.' });
+        { x: N(df + 1, L), slip: df + 1 === big[2] ? 'start' : 'count', why: df + 1 === big[2] ? 'That is ' + big[0] + '/' + big[1] + '. Take ' + sm[0] + '/' + sm[1] + ' away.' : 'Count again: ' + big[2] + ' − ' + sm[2] + ' = ' + df + '.' },
+        { x: N(df - 1, L), slip: 'count', why: 'Take away ' + sm[2] + ', not ' + (sm[2] + 1) + ': ' + big[2] + ' − ' + sm[2] + ' = ' + df + '.' }],
+        why: big[2] + '/' + L + ' − ' + sm[2] + '/' + L + ' = ' + df + '/' + L + '.' });
     });
     /* (d) a mixed number plus a fraction with another bottom */
     [[1, 1, 2, 1, 3], [1, 1, 4, 1, 2], [2, 1, 3, 1, 6], [1, 2, 3, 1, 4], [2, 1, 2, 3, 8], [1, 1, 6, 2, 3], [1, 3, 4, 1, 8], [2, 1, 4, 1, 3]].forEach(function (x, xi) {
       var w = x[0], a = x[1], b = x[2], c = x[3], d = x[4], L = lcm(b, d), A = a * L / b, C = c * L / d, n = w * L + A + C;
       push(W5, { kind: 'spot', h: 3, t: 'Steer to ' + w + ' ' + a + '/' + b + ' + ' + c + '/' + d + '.', say: 'Steer to ' + say(N(w * b + a, b, 'm')) + ' plus ' + sayF(c, d) + '.', line: rope(3, L), right: N(n, L, 'm'), cands: [
-        { x: N(w * L + A + c, L, 'm'), slip: 'one', why: c + '/' + d + ' is ' + C + '/' + L + '. Rename it too.' },
-        { x: N(w * L + a + C, L, 'm'), slip: 'one', why: a + '/' + b + ' is ' + A + '/' + L + '. Rename it too.' },
-        { x: N(n + L, L, 'm'), slip: 'whole', why: 'Keep the ' + w + ' whole' + (w > 1 ? 's' : '') + '. Add the parts.' },
-        { x: N(n - L, L, 'm'), slip: 'whole', why: 'Keep the ' + w + ' whole' + (w > 1 ? 's' : '') + '. Add the parts.' }],
-        why: a + '/' + b + ' + ' + c + '/' + d + ' = ' + A + '/' + L + ' + ' + C + '/' + L + ' = ' + (A + C) + '/' + L + '. Add the ' + w + '.' });
+        { x: N(w * L + A + c, L, 'm'), slip: 'one', why: c + '/' + d + ' is ' + C + '/' + L + '. Change it too.' },
+        { x: N(w * L + a + C, L, 'm'), slip: 'one', why: a + '/' + b + ' is ' + A + '/' + L + '. Change it too.' },
+        { x: N(A + C, L, 'm'), slip: 'whole', why: 'Add the ' + w + ' whole' + (w > 1 ? 's' : '') + ' too.' },
+        { x: N(n + (xi % 2 ? 1 : -1), L, 'm'), slip: 'count', why: A + '/' + L + ' + ' + C + '/' + L + ' = ' + (A + C) + '/' + L + '.' }],
+        why: A + '/' + L + ' + ' + C + '/' + L + ' = ' + (A + C) + '/' + L + '. Wholes with wholes: ' + text(N(n, L, 'm')) + '.' });
     });
   })();
 
@@ -349,7 +358,8 @@
       var a = x[0], b = x[1], c = x[2], d = x[3], T = a * c, D = b * d; if (D > 12) return;
       var rule = a + '/' + b + ' × ' + c + '/' + d + ': ' + a + ' × ' + c + ' = ' + T + ', ' + b + ' × ' + d + ' = ' + D + '.';
       /* (a) on a rope cut in b × d parts */
-      push(W6, { kind: 'spot', h: 2, t: 'Steer to ' + a + '/' + b + ' × ' + c + '/' + d + '.', say: 'Steer to ' + sayF(a, b) + ' times ' + sayF(c, d) + '.', line: rope(1, D), right: N(T, D), cands: [
+      push(W6, { kind: 'spot', h: 2, t: 'Steer to ' + a + '/' + b + ' × ' + c + '/' + d + '.', say: 'Steer to ' + sayF(a, b) + ' times ' + sayF(c, d) + '.', line: marked(half(T / D, D), [1, 2, 3, 4, 5, 6].filter(function (k) { return k < d; }).map(function (k) { return N(k, d); })), right: N(T, D), cands: [
+        { x: N(T, Math.max(b, d)), slip: 'tops', why: 'Bottoms times bottoms too: ' + b + ' × ' + d + ' = ' + D + '.' },
         { x: N(a + c, D), slip: 'add', why: 'Times, not plus: ' + a + ' × ' + c + ' = ' + T + '.' },
         { x: N(a + c, b + d), slip: 'add', why: 'That adds. Multiply: tops times tops.' }].concat(
         (xi % 2 ? [1, -1, 2] : [-1, 1, 2]).map(function (o) { return { x: N(T + o, D), slip: 'count', why: 'Tops times tops: ' + a + ' × ' + c + ' = ' + T + '.' }; })),
@@ -357,9 +367,8 @@
       /* (b) the boards */
       push(W6, { kind: 'pick', h: 1, t: 'Steer to the answer: ' + a + '/' + b + ' × ' + c + '/' + d + '.', say: 'Steer to the answer: ' + sayF(a, b) + ' times ' + sayF(c, d) + '.', line: rope(1, D), right: N(T, D), cands: [
         { x: N(a + c, b + d), slip: 'add', why: 'That adds. Multiply: tops times tops.' },
-        { x: N(a + c, D), slip: 'add', why: 'Times, not plus: ' + a + ' × ' + c + ' = ' + T + '.' },
-        { x: N(T, b + d), slip: 'bottoms', why: 'Bottoms times bottoms too: ' + b + ' × ' + d + ' = ' + D + '.' },
-        { x: N(T, Math.max(b, d)), slip: 'bottoms', why: 'Bottoms times bottoms too: ' + b + ' × ' + d + ' = ' + D + '.' }],
+        { x: N(T, Math.max(b, d)), slip: 'tops', why: 'Bottoms times bottoms too: ' + b + ' × ' + d + ' = ' + D + '.' },
+        { x: N(a + c, D), slip: 'add', why: 'Times, not plus: ' + a + ' × ' + c + ' = ' + T + '.' }].sort(function (p, q) { return D >= 10 ? (q.x.d === D) - (p.x.d === D) : 0; }),
         why: rule });
     });
     /* (c) a fraction times a whole number: the whole is over 1; the answer on a rope 0 to 3 */
@@ -373,12 +382,12 @@
     });
     /* (d) the head-on mistake: times a fraction makes it SMALLER (half of 8 is 4, not 16) */
     [[1, 2, 8], [1, 2, 6], [1, 3, 6], [1, 4, 8], [3, 4, 4], [2, 3, 6], [1, 2, 10], [1, 4, 12]].forEach(function (x) {
-      var a = x[0], b = x[1], w = x[2], T = a * w / b;
+      var a = x[0], b = x[1], w = x[2], T = a * w / b, big = w * b / a;
       push(W6, { kind: 'pick', h: 3, t: 'Steer to ' + a + '/' + b + ' × ' + w + '.', say: 'Steer to ' + sayF(a, b) + ' times ' + w + '.', line: wl(16, 4), right: N(T, 1, 'm'), cands: [
-        { x: N(w * b / a, 1, 'm'), slip: 'bigger', why: 'Times a part makes it smaller: ' + a + '/' + b + ' of ' + w + '.' },
-        { x: N(w + 1, 1, 'm'), slip: 'bigger', why: 'Times a part makes it smaller: ' + a + '/' + b + ' of ' + w + '.' },
+        { x: big === Math.round(big) ? N(big, 1, 'm') : N(0, 1), slip: 'bigger', why: 'Times less than 1 makes it less than ' + w + '.' },
+        { x: N(w * b + a, b, 'm'), slip: 'add', why: 'Times, not plus: ' + a + '/' + b + ' of ' + w + '.' },
         { x: N(w, 1, 'm'), slip: 'same', why: a + '/' + b + ' of ' + w + ' is less than ' + w + '.' }],
-        why: a + '/' + b + ' of ' + w + ' is ' + T + '. It is smaller than ' + w + '.' });
+        why: a + '/' + b + ' × ' + w + ' = ' + (a * w) + '/' + b + ' = ' + T + '. Less than ' + w + '.' });
     });
   })();
 
@@ -389,16 +398,16 @@
     /* (a) a unit fraction shared by a whole number: 1/b ÷ w = 1/(b × w), on a rope cut in b × w parts */
     [[2, 2], [2, 3], [3, 2], [2, 4], [4, 2], [3, 3], [2, 5], [5, 2], [3, 4], [4, 3], [2, 6], [6, 2]].forEach(function (x, xi) {
       var b = x[0], w = x[1], D = b * w;
-      push(W7, { kind: 'spot', h: 1, t: 'Steer to 1/' + b + ' ÷ ' + w + '.', say: 'Steer to ' + sayF(1, b) + ' divided by ' + w + '.', line: rope(2, D), right: N(1, D), cands: [
+      push(W7, { kind: 'spot', h: 1, t: 'Steer to 1/' + b + ' ÷ ' + w + '.', say: 'Steer to ' + sayF(1, b) + ' divided by ' + w + '.', line: rope(w <= b ? 1 : 2, D), right: N(1, D), cands: [
         { x: N(w, b, 'm'), slip: 'times', why: 'That is times ' + w + '. Flip ' + w + ' to 1/' + w + '.' },
-        { x: N(2, D), slip: 'count', why: '1/' + b + ' × 1/' + w + ' = 1/' + D + '.' },
-        { x: N(3, D), slip: 'count', why: '1/' + b + ' × 1/' + w + ' = 1/' + D + '.' }],
+        { x: N(w, D), slip: 'start', why: 'Dividing 1/' + b + ' by ' + w + ' makes it smaller.' },
+        { x: N(w + 1, D), slip: 'count', why: '1/' + b + ' × 1/' + w + ' = 1/' + D + '.' }],
         why: '1/' + b + ' ÷ ' + w + ' = 1/' + b + ' × 1/' + w + ' = 1/' + D + '.' });
       /* (b) the boards for the same */
-      push(W7, { kind: 'pick', h: 2, t: 'Steer to the answer: 1/' + b + ' ÷ ' + w + '.', say: 'Steer to the answer: ' + sayF(1, b) + ' divided by ' + w + '.', line: rope(2, D), right: N(1, D), cands: [
+      push(W7, { kind: 'pick', h: 2, t: 'Steer to the answer: 1/' + b + ' ÷ ' + w + '.', say: 'Steer to the answer: ' + sayF(1, b) + ' divided by ' + w + '.', line: rope(D, D), right: N(1, D), cands: [
         { x: N(w, b, 'm'), slip: 'times', why: 'That is times ' + w + '. Flip ' + w + ' to 1/' + w + '.' },
-        { x: N(1, b + w), slip: 'add', why: 'Multiply the bottoms: ' + b + ' × ' + w + ' = ' + D + '.' },
-        { x: N(b, w, 'm'), slip: 'flipfrac', why: 'Flip the number you divide by: ' + w + ', not 1/' + b + '.' }],
+        { x: N(D, 1, 'm'), slip: 'flipfrac', why: 'Flip the ' + w + ', not the 1/' + b + '.' },
+        { x: N(1, b, 'm'), slip: 'start', why: 'Dividing 1/' + b + ' by ' + w + ' makes it smaller.' }],
         why: '1/' + b + ' ÷ ' + w + ' = 1/' + b + ' × 1/' + w + ' = 1/' + D + '.' });
     });
     /* (c) a whole number divided by a unit fraction: w ÷ 1/b = w × b (how many 1/b in w), on a rope 0 to 16 */
@@ -406,11 +415,11 @@
       var w = x[0], b = x[1], T = w * b;
       push(W7, { kind: 'pick', h: xi % 2 ? 3 : 2, t: 'Steer to the answer: ' + w + ' ÷ 1/' + b + '.', say: 'Steer to the answer: ' + w + ' divided by ' + sayF(1, b) + '.', line: wl(16, 4), right: N(T, 1, 'm'), cands: [
         { x: N(w, b, 'm'), slip: 'times', why: 'That is times 1/' + b + '. Flip it: ' + w + ' × ' + b + '.' },
-        { x: N(w + b, 1, 'm'), slip: 'add', why: 'Flip 1/' + b + ' to ' + b + '. Then multiply: ' + w + ' × ' + b + '.' },
-        { x: N(b, w, 'm'), slip: 'flipfrac', why: 'Flip 1/' + b + ' to ' + b + '. Then ' + w + ' × ' + b + '.' }],
+        { x: N(b, 1, 'm'), slip: 'one', why: 'Each whole has ' + b + ' ' + PARTS[b][1] + '. ' + w + ' wholes: ' + w + ' × ' + b + '.' },
+        { x: N(b, w, 'm'), slip: 'flipfrac', why: 'Flip only 1/' + b + '. Then ' + w + ' × ' + b + '.' }],
         why: w + ' ÷ 1/' + b + ' = ' + w + ' × ' + b + ' = ' + T + '. ' + T + ' ' + PARTS[b][1] + ' fit in ' + w + '.' });
       if (xi % 2 === 0 && T <= 12) push(W7, { kind: 'spot', h: 3, t: 'Steer to ' + w + ' ÷ 1/' + b + '.', say: 'Steer to ' + w + ' divided by ' + sayF(1, b) + '.', line: wl(12, 2), right: N(T, 1, 'm'), cands: [
-        { x: N(w + b, 1, 'm'), slip: 'add', why: 'Flip 1/' + b + ' to ' + b + '. Then multiply: ' + w + ' × ' + b + '.' },
+        { x: N(b, 1, 'm'), slip: 'one', why: 'Each whole has ' + b + ' ' + PARTS[b][1] + '. ' + w + ' wholes: ' + w + ' × ' + b + '.' },
         { x: N(T + w, 1, 'm'), slip: 'count', why: 'How many ' + PARTS[b][1] + ' in ' + w + '? ' + w + ' × ' + b + '.' },
         { x: N(T - w, 1, 'm'), slip: 'count', why: 'How many ' + PARTS[b][1] + ' in ' + w + '? ' + w + ' × ' + b + '.' }],
         why: w + ' ÷ 1/' + b + ' = ' + w + ' × ' + b + ' = ' + T + '.' });
@@ -642,8 +651,8 @@
       function eqs(x) { return x.form === 'f' ? text(x) + ' = ' + dec(x) : text(x); }
       var r = g[0];
       push(W12, { kind: 'pick', h: 3, t: 'Steer to the biggest.', say: 'Steer to the biggest one.', line: 'auto', right: r, cands: g.slice(1).map(function (c) {
-        return { x: c, slip: 'most', why: eqs(c) + '. That is less than ' + dec(r) + '.' };
-      }), why: eqs(r) + '. It is the most.' });
+        return { x: c, slip: 'most', why: (c.form === 'f' ? eqs(c) + '. That is' : text(c) + ' is') + ' less than ' + dec(r) + '.' };
+      }), why: (r.form === 'f' ? eqs(r) + '. It is' : text(r) + ' is') + ' the most.' });
     });
   })();
   /* an empty level never ships: the console tells the builder */
