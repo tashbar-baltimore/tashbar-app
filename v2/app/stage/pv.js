@@ -557,7 +557,7 @@
     var body = '';
     if (it.kind === 'scene' && it.op) {   /* he puts it.b pieces onto it.a (op '+': tap the pile) or takes it.b away (op '-': tap a piece), in the scene
        itself, then writes how many. In the check they are already put or taken, so he only writes (like tenf). */
-      var st = { n: it.a + (quiet && it.op === '+' ? it.b : 0), gone: {}, tap: quiet ? '' : it.op }, padOn = false;
+      var st = { n: it.a + (quiet && it.op === '+' && !it.qleave ? it.b : 0), gone: {}, tap: quiet ? '' : it.op }, padOn = false;   /* it.qleave: the check leaves the empty places showing (the missing number) */
       if (quiet && it.op === '-') for (var q = it.a - it.b; q < it.a; q++) st.gone[q] = 1;
       var ngone = function () { return Object.keys(st.gone).length; }, put = function () { return st.n - it.a; };
       var line = function () { return it.op === '+' ? (put() ? it.a + ' and ' + put() + ' more' : (it.pile && it.pile.cue) || 'Tap the pile to put one.') : (ngone() ? it.a + ' take away ' + ngone() : 'Tap one to take it away.'); };
