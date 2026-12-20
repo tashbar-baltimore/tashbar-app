@@ -9,13 +9,19 @@ Claim: lock branch `claude/claim-game-C-FOCUS`. Work lands on `claude/v2-all` (a
 - `v2/app/games/focus-cart/`: bank.js (CARTBANK: levels T1-T4 = g3-math times1-4, Sky Bridges fact items, SKYBANK.judge), game.js, cart.css.
   Plays at 1366x768 and 390x844 (first look, scratch screenshots only).
 
+## Also done (step 2)
+- half.js: g3-math times1-4 open The Fruit Cart (was Sky Bridges); `focus-cart` in HALF.games. `node v2/tests/half.js`: the times lines pass;
+  2 FAILs belong to other pieces (switch-yard A1 not in HALF.map for grammar/g3-66; g2-math/pv1 missed SHOW ME shows "Learn it again").
+- `v2/tests/focus-cart.js` (bank, lures, pressure, words, page at 1366, 390 and the calm way): all ok.
+- `docs/v2-all/program/game-mistakes.js` adapter: focus-cart 310 items clean.
+- `docs/games/FOCUS-TRAINING.md` (brought into v2-all from main): money line fixed (HoS 2026-12-20), shared-code section.
+- Card `docs/v2-all/pieces/focus-cart.md` with the checklist; STATUS.md B11; /all/ button.
+
 ## Next step (exact)
-1. Hook times1-4 to `focus-cart` in `v2/app/games/half.js` (+ GAMES entry), run `node v2/tests/half.js`.
-2. `v2/tests/focus-cart.js` (bank: one right per row, lures never right, no ADHD words; page: plays a road at both sizes).
-3. Adapter in `docs/v2-all/program/game-mistakes.js` for focus-cart; FOCUS-TRAINING.md money line fix; card `docs/v2-all/pieces/focus-cart.md`
-   with the checklist; STATUS.md section B seat; /all/ button.
-4. Picture order FOCUS-CART-1 (student pulling a fruit cart, side view walk sheet; fruit baskets with a blank tag) by email.
-5. Fresh review (GREAT-GAMES 1-11), fix, look page for the HoS.
+1. Picture order FOCUS-CART-1 by email (student pulling a fruit cart, side-view walk; fruit baskets with a blank tag; docs/art-orders/FOCUS-CART-1.md).
+2. Fresh review (GREAT-GAMES 1-11 + words + feel) in docs/v2-all/reviews/focus-cart.md; fix every score under 4.
+3. Look page for the HoS (claude/v2-all-look mirror or an artifact).
+4. The BOARD.md C-FOCUS row on main still says "no money": fix it in the pull request to main when the piece goes live.
 
 ## Decisions
 - Side view road with 3 lanes; the fact is one row of baskets; what is in his lane when the row reaches the cart is caught.

@@ -25,7 +25,7 @@
 - Mistake keys belong to the game (its bank knows its near misses); a lesson names the ones it can teach in `reteachFor`. Without them it still teaches (its reteach, or learn + together).
 
 ## Open problems
-- `v2/tests/sky-bridges.js` is long (over 10 minutes here); its result for this change: see the commit after this one.
+- None for F4. `v2/tests/sky-bridges.js` passes after the change (8 runs at 1366 and 390, no errors).
 
 ## Checks
 - `node v2/tests/sendback.js`, `node v2/tests/game-kit.js`, `node v2/tests/half.js`, `node v2/tests/sky-bridges.js`.

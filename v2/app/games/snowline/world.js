@@ -280,7 +280,13 @@ export async function createWorld(canvas, opt) {
   const moundGeo = new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), moundMat = new THREE.MeshStandardMaterial({ map: T.snow, color: 0xffffff, roughness: 0.85 });   /* RULES 17: the painted snow */
   const mounds = []; let onBump = null, onJump = null;
   const bank = new THREE.Mesh(moundGeo, new THREE.MeshStandardMaterial({ map: T.snow, color: 0xffffff, emissive: 0xdfe9f7, emissiveIntensity: 0.12, roughness: 0.95 })); bank.visible = false; bank.renderOrder = 4; scene.add(bank);   /* the snowbank he tumbles into (painted snow texture) */
-  function addMound(x, s) { const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(1.25, 0.75, 1.1); scene.add(m); const o = { m, x, s, done: false }; mounds.push(o); return o; }
+  /* WS7 (real obstacles, RULES 17): most obstacles are a painted rock from the library (snow-rock-a/b) half sunk in a drift; the rest a snow mound.
+     A rock is a harder stop than a mound (he hits it, tumbles and pushes off slowly), never money */
+  let rockMats = null; Promise.all(['/pics/snow-rock-a.webp', '/pics/snow-rock-b.webp'].map(u => texL.loadAsync(u))).then(ts => { rockMats = ts.map(t => { t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.1, depthWrite: true }); m.userData = { asp: t.image.width / t.image.height }; return m; }); }).catch(() => {});
+  function addMound(x, s) { const rock = !!rockMats && Math.random() < 0.65;
+    const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(rock ? 1.5 : 1.25, rock ? 0.4 : 0.75, rock ? 1.2 : 1.1);
+    if (rock) { const mt = rockMats[Math.floor(Math.random() * rockMats.length)], sp = new THREE.Sprite(mt), hh = 1.9; sp.center.set(0.5, 0.08); sp.scale.set(hh * mt.userData.asp, hh, 1); sp.position.set(0, 0.05, 0); const g = new THREE.Group(); g.add(m); g.add(sp); scene.add(g); const o = { m: g, x, s, done: false, rock: true }; mounds.push(o); return o; }
+    scene.add(m); const o = { m, x, s, done: false }; mounds.push(o); return o; }
   function clearMounds() { mounds.splice(0).forEach(o => scene.remove(o.m)); }
   /* a jump ramp (earned by clean gates): a snow wedge rising away from him, a striped pole each side; ride over it and he flies */
   const rampGeo = new THREE.BoxGeometry(2.4, 0.55, 3.6, 4, 2, 6); const rampMat = new THREE.MeshStandardMaterial({ map: T.snow, color: 0xeef5ff, emissive: 0x3f7fd0, emissiveIntensity: 0.12, roughness: 0.8 });   /* J4 review 1: a packed-snow kicker, not a plank slab */   /* RULES 17: painted planks; a faint blue glow keeps it seen */   /* a blue kicker he sees from far off (re-review: the ramp was hard to see) */
@@ -384,8 +390,8 @@ export async function createWorld(canvas, opt) {
     for (let k = mounds.length - 1; k >= 0; k--) { const o = mounds[k]; o.m.position.set(o.x, H(o.x, o.s) - 0.1, -(o.s - Tr));
       if (o.ramp) { o.m.position.y = H(o.x, o.s); if (!o.done && Tr >= o.s + 1.2) { o.done = true; const on = Math.abs(st.x - o.x) < 1.5; if (on) { st.air = 1; st.speed = Math.max(st.speed, 12); } if (onJump) onJump(on); } }
       else if (!o.done && Tr >= o.s - 0.9) { o.done = true; const hit = Math.abs(st.x - o.x) < 1.35;
-        if (hit) { st.speed *= 0.35; st.stumble = Math.max(st.stumble, 0.55); puff(o.x, H(o.x, o.s) + 0.5, 0, 36, 1.5, 0); o.m.scale.y = 0.25; }
-        if (onBump) onBump(hit); }
+        if (hit) { st.speed *= o.rock ? 0.2 : 0.35; st.stumble = Math.max(st.stumble, o.rock ? 0.8 : 0.55); puff(o.x, H(o.x, o.s) + 0.5, 0, 36, 1.5, 0); if (!o.rock) o.m.scale.y = 0.25; }
+        if (onBump) onBump(hit, !!o.rock); }
       if (o.s < Tr - 12) { scene.remove(o.m); mounds.splice(k, 1); } }
     /* past a gate with no mound ahead, he glides back to the middle (with a mound, he must steer himself) */
     if ((!G || (G.passed && G.s - Tr < -6)) && !mounds.some(o => !o.done)) st.tx = 0;
