@@ -42,8 +42,8 @@ const PREF = ['בּ','מ','ל','ד','נ','ר','ש','ג'];   // a nekudah land sh
 /* ---- the objects, drawn in code (SVG), each as a nekudah of exactly its shape. viewBox 100 wide: the letter's width above it ---- */
 const wood = (id) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4a"/><stop offset=".55" stop-color="#9a5e2a"/><stop offset="1" stop-color="#6a3a16"/></linearGradient>`;
 const ball = (id, a, b, c) => `<radialGradient id="${id}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
-const egg = (x, y, id) => `<ellipse cx="${x}" cy="${y+3}" rx="11" ry="4" fill="#0005"/><ellipse cx="${x}" cy="${y-8}" rx="10.5" ry="13" fill="url(#${id})"/><ellipse cx="${x-3.5}" cy="${y-14}" rx="3" ry="4.5" fill="#fff9"/>`;
-const stone = (x, y, id) => `<ellipse cx="${x}" cy="${y+2}" rx="12" ry="4" fill="#0005"/><ellipse cx="${x}" cy="${y-4}" rx="12" ry="8.5" fill="url(#${id})"/><ellipse cx="${x-4}" cy="${y-8}" rx="4" ry="2" fill="#fff7"/>`;
+const egg = (x, y, id) => `<ellipse cx="${x}" cy="${y+3}" rx="15" ry="5" fill="#0005"/><ellipse cx="${x}" cy="${y-12}" rx="14" ry="17.5" fill="url(#${id})" stroke="#8a6e48" stroke-width="1"/><ellipse cx="${x-5}" cy="${y-20}" rx="4" ry="6" fill="#fffc"/>`;
+const stone = (x, y, id) => `<ellipse cx="${x}" cy="${y+3}" rx="16" ry="5" fill="#0006"/><ellipse cx="${x}" cy="${y-5}" rx="16" ry="11" fill="url(#${id})" stroke="#3a4048" stroke-width="1"/><ellipse cx="${x-5}" cy="${y-10}" rx="5" ry="2.5" fill="#fff8"/>`;
 const pearl = (x, y, r, id) => `<circle cx="${x}" cy="${y+1}" r="${r}" fill="#0004"/><circle cx="${x}" cy="${y-1}" r="${r}" fill="url(#${id})"/><circle cx="${x-r*.35}" cy="${y-1-r*.4}" r="${r*.28}" fill="#fff"/>`;
 function obj(k, u){   // u: an id prefix (gradients are document-wide)
   const W = `${u}w`, E = `${u}e`, S = `${u}s`, P = `${u}p`, M = `${u}m`;
@@ -52,12 +52,12 @@ function obj(k, u){   // u: an id prefix (gradients are document-wide)
   switch(k){
     case 'kometz': return svg('0 0 100 56', `<ellipse cx="50" cy="52" rx="26" ry="4" fill="#0005"/><rect x="45" y="14" width="10" height="38" rx="2" fill="url(#${W})"/><rect x="20" y="6" width="60" height="11" rx="3" fill="url(#${W})"/><rect x="20" y="6" width="60" height="3" rx="1.5" fill="#f2c48a88"/>`);
     case 'pasach': return svg('0 0 100 30', `<ellipse cx="50" cy="25" rx="40" ry="4" fill="#0005"/><rect x="12" y="8" width="76" height="13" rx="3" fill="url(#${W})"/><rect x="12" y="8" width="76" height="3" rx="1.5" fill="#f2c48a88"/><path d="M22 14h56" stroke="#5a3010" stroke-width="1" opacity=".5"/>`);
-    case 'chirik': return svg('0 0 100 34', pearl(50, 16, 12, P));
-    case 'segol': return svg('0 0 100 66', `<ellipse cx="50" cy="58" rx="40" ry="8" fill="#5a3a1a"/><path d="M12 58q38 14 76 0" stroke="#8a6a3a" stroke-width="3" fill="none"/>` + egg(31, 30, E) + egg(69, 30, E) + egg(50, 58, E));
-    case 'tzeirei': return svg('0 0 100 40', egg(30, 32, E) + egg(70, 32, E));
-    case 'kubutz': return svg('0 0 100 70', stone(22, 22, S) + stone(50, 42, S) + stone(78, 62, S));
-    case 'sheva': return svg('0 0 100 66', stone(50, 26, S) + stone(50, 58, S));
-    case 'chataf': return svg('0 0 100 66', `<rect x="4" y="34" width="56" height="12" rx="3" fill="url(#${W})"/><rect x="4" y="34" width="56" height="3" rx="1.5" fill="#f2c48a88"/>` + stone(80, 26, S) + stone(80, 58, S));
+    case 'chirik': return svg('30 0 40 40', pearl(50, 20, 16, P));
+    case 'segol': return svg('0 0 100 82', `<ellipse cx="50" cy="74" rx="44" ry="9" fill="#5a3a1a"/><path d="M8 72q42 16 84 0" stroke="#8a6a3a" stroke-width="3" fill="none"/>` + egg(29, 38, E) + egg(71, 38, E) + egg(50, 76, E));
+    case 'tzeirei': return svg('0 0 100 46', egg(29, 40, E) + egg(71, 40, E));
+    case 'kubutz': return svg('0 0 100 84', stone(20, 22, S) + stone(50, 48, S) + stone(80, 74, S));
+    case 'sheva': return svg('32 0 36 76', stone(50, 30, S) + stone(50, 66, S));
+    case 'chataf': return svg('0 0 100 76', `<rect x="2" y="38" width="58" height="13" rx="3" fill="url(#${W})"/><rect x="2" y="38" width="58" height="3" rx="1.5" fill="#f2c48a88"/>` + stone(82, 30, S) + stone(82, 66, S));
     case 'cholam': return svg('0 0 40 40', `<circle cx="20" cy="20" r="17" fill="url(#${M})"/><circle cx="14" cy="15" r="4" fill="#ffffffaa"/><circle cx="24" cy="25" r="3" fill="#9fb0cc66"/>`);
   }
   return '';
@@ -106,12 +106,12 @@ function mount(F, o){
     }
     box.appendChild(g); return {g, at: spots[k % spots.length]};
   });
-  // a phone sees only the picture's middle (the card fills it): there the pieces that fall outside stand small at the bottom corners
+  // a phone sees only the picture's middle (the card fills it): there two pieces stand small in the top corners, above the card, clear of the guide and Start
   function place(){ const W = innerWidth, H = innerHeight, sc = Math.max(W/PW, H/PH), ox = (W - PW*sc)/2, oy = (H - PH*sc)/2, sz = SIZE/100*PW*sc;
     let phone = 0;
     els.forEach(({g, at}) => { let x = ox + at[0]/100*PW*sc, y = oy + at[1]/100*PH*sc, s = sz;
       const out = x - s*.6 < 0 || x + s*.6 > W;
-      if(out){ if(phone >= 2){ g.hidden = true; return; } s = Math.min(Math.max(56, sz), W*.17); x = phone ? W - s*.75 : s*.75; y = H - (o.low || 150) - s*1.3; phone++; }
+      if(out){ if(phone >= 2){ g.hidden = true; return; } s = Math.min(Math.max(52, sz), W*.15); x = phone ? W - s*.7 : s*.7; y = (o.top || 92) + s*.5; phone++; }
       g.hidden = false; g.style.left = x + 'px'; g.style.top = y + 'px'; g.style.setProperty('--s', s + 'px'); }); }
   place(); addEventListener('resize', place);
   box._off = () => removeEventListener('resize', place);

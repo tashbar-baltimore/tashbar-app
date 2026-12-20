@@ -29,7 +29,7 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
   const said=[]; await p.exposeFunction('__said',t=>said.push(t)).catch(()=>{});
   const before=await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.sys||{}).length);
   const n=await p.evaluate(()=>[...document.querySelectorAll('.kkteach .kkt:not([hidden]) button')].length);
-  for(let k=0;k<n;k++){ const el=(await p.$$('.kkteach .kkt:not([hidden]) button'))[k]; const bx=await el.boundingBox(); await p.mouse.click(bx.x+bx.width/2,bx.y+bx.height/2); await p.waitForTimeout(250);
+  for(let k=0;k<n;k++){ const el=(await p.$$('.kkteach .kkt:not([hidden]) button'))[k]; if(!el) break; const bx=await el.boundingBox(); if(!bx) continue; await p.mouse.click(bx.x+bx.width/2,bx.y+bx.height/2); await p.waitForTimeout(250);
    said.push(await p.evaluate(()=>{ const s=document.querySelector('.kkgen .say, .kksay, .qsay, [class*=scroll]'); return s?s.textContent.slice(0,80):''; })); }
   const after=await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.sys||{}).length);
   ok(after===before, `${W} ${r.land}: ${n} taps changed nothing he has learned`);

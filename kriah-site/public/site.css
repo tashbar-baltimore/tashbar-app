@@ -790,10 +790,10 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 .kkfront .kkts img{position:absolute;left:-31.4%;top:-32.7%;width:169%;height:165.7%;max-width:none}   /* the picture has a wide clear edge: the button is the disc itself */
 .kkfront .kkts b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 calc(var(--s,90px)*.5)/1 "Noto Serif Hebrew",serif;color:#1d2847;text-shadow:0 1px 0 #fff8,0 -1px 0 #0003;padding-bottom:6%}
 .kkfront .kkt.print .kkts b{padding-bottom:16%}
-.kkfront .kkto{width:62%;margin-top:4%;filter:drop-shadow(0 4px 5px #0009)}
+.kkfront .kkto{width:88%;margin-top:2%;filter:drop-shadow(0 4px 5px #0009) drop-shadow(0 0 1px #000)}
 .kkfront .kkto svg{display:block;width:100%;height:auto}
-.kkfront .kkto.segol,.kkfront .kkto.kubutz{width:66%}.kkfront .kkto.chirik{width:40%}.kkfront .kkto.sheva{width:34%}
-.kkfront .kkto.cholam{position:absolute;width:24%;left:4%;top:-14%;margin:0;filter:drop-shadow(0 0 8px #cfe0ffcc)}
+.kkfront .kkto.chirik{width:38%}.kkfront .kkto.sheva{width:34%}
+.kkfront .kkto.cholam{position:absolute;width:30%;left:-6%;top:-18%;margin:0;filter:drop-shadow(0 0 8px #cfe0ffcc)}
 .kkfront .kkts:focus-visible,.kkfront .kkto:focus-visible{outline:3px solid #ffffffcc;outline-offset:3px;border-radius:12px}
 .kkfront .kkt.hi .kkts,.kkfront .kkto.hi{animation:kkthop .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes kkthop{0%{transform:none}35%{transform:translateY(-10%) scale(1.08)}100%{transform:none}}
