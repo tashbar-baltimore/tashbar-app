@@ -2,7 +2,7 @@
 
 - **Done (2026-12-20):** seat taken (lock `claude/claim-word-study-WS5`, STATUS section H); all 28 units checked: W1 (plain words) clean, only S1 (no scene) fails; a scene and an act designed for every unit (below); picture orders WS5-1 (Units 1-14) and WS5-2 (Units 15-28), 56 pictures, written in `docs/art-orders/WS5.md` and emailed.
 - **Exact next step:** wait-free work is done; when WS1's maker lands (`ws-unit.js` takes `scene`, acts, short try of 6, `reteach`; see `pieces/word-study-HANDOFF.md`), start with `g5-words/ws1`: add `scene` (until WS5-1 arrives, a library picture as stand-in, labelled "waiting for art"), turn its try and check into the acts below, write its `reteach` (another way, line below), run the checks, look at 1366 and 390, fresh review, take it off `mistakes-baseline.json`. Then ws2 ... ws28 in order.
-- **Open:** pictures WS5-1 and WS5-2 not arrived yet (look in the Tashbar Art Inbox and issue #1489). The maker upgrade (WS1) not landed yet.
+- **Open:** pictures WS5-1 and WS5-2 SENT 2026-12-20, not arrived yet (look in the Tashbar Art Inbox and issue #1489). The maker upgrade (WS1) not landed yet.
 
 ## Decided and why
 - **World of Level 5: Glen Avenue, Baltimore,** with the Glen Avenue Crew (cast `docs/core-growth/C45-map.md` section 5; they are 11 in Grade 5), because the library already has their cast cards (`core-c45-cast-*`), so every picture can match them. One place in the neighborhood per unit, never the same place twice, each with a job where the word matters.
