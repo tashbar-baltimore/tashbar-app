@@ -1049,7 +1049,7 @@
     "G341": [
       ["spot", "Where is the tzedakah box.", "Where is the tzedakah box?", "It starts with Where, so it asks. Asking ends with ?"],
       ["spot", "The box was on the shelf.", "The box was on the shelf.", "It tells something. Telling ends with a period. Clean!"],
-      ["spot", "Wow, the street is so bright.", "Wow, the street is so bright!", "Wow shows a strong feeling. It ends with !"],
+      ["spot", "Ouch, I hit my knee.", "Ouch, I hit my knee!", "Ouch shows a strong feeling. It ends with !"],
       ["spot", "did the baker see the cart?", "Did the baker see the cart?", "A sentence starts with a capital letter."],
       ["spot", "Can Reb Tzvi read the note.", "Can Reb Tzvi read the note?", "It starts with Can, so it asks. Asking ends with ?"],
       ["spot", "Hooray, we found a clue!", "Hooray, we found a clue!", "Hooray shows a strong feeling. It ends with ! Clean!"],
@@ -1233,7 +1233,7 @@
       ["fix", "We found a little door, / It opened with a key.", "We found a little door. / It opened with a key.", "door?|Door,", "The sentence ends at the end of the line. A period ends it."],
       ["fix", "What was behind the door. / We could not wait to see.", "What was behind the door? / We could not wait to see.", "door,|door", "The first line asks, so it ends with ?"],
       ["fix", "Zeidy found his old hat / And put it on his head?", "Zeidy found his old hat / And put it on his head.", "head,|head", "It tells. It does not ask. A period ends it."],
-      ["pick", "Zeidy found the map at last___ / He held it up to the light.", ".", "?|,", "The line tells, and He starts a new sentence. A period ends it."],
+      ["pick", "Zeidy found the map at last___ / He held it up to the light.", ".", "?|,", "Zeidy found the map at last is a whole sentence that tells. A period ends it."],
       ["pick", "How far away is the shul___ / We walked it in the snow.", "?", ".|,", "The line asks, so it ends with ?"]],
     "G636": [
       ["spot", "We will sell hats mittens, and scarves.", "We will sell hats, mittens, and scarves.", "A list of three: a comma after hats."],
@@ -1292,10 +1292,10 @@
       ["spot", "Avi read the chapter \"A Night in the Snow\" to us.", "Avi read the chapter \"A Night in the Snow\" to us.", "A chapter's name goes in quotation marks. Clean!"],
       ["fix", "\"It is so cold outside.\" said Dov.", "\"It is so cold outside,\" said Dov.", "outside\".|outside\",", "His words come first. A comma ends them, inside the marks."],
       ["fix", "Yehuda asked, \"Who has the matches\"", "Yehuda asked, \"Who has the matches?\"", "matches.\"|matches\",", "His words ask. The ? goes inside the closing mark."],
-      ["fix", "\"Where are the chairs,\" asked Avi.", "\"Where are the chairs?\" asked Avi.", "chairs.\"|chairs\"", "His words ask. The ? goes inside the closing mark."],
-      ["pick", "A book: Winter on the Farm", "Slanted letters", "Quotation marks|No marks", "A book's name is written in slanted letters (italics)."],
+      ["fix", "Avi asked \"Where are the chairs?\"", "Avi asked, \"Where are the chairs?\"", "asked.|asked;", "Avi asked comes first. A comma goes before his words."],
+      ["pick", "A book: Winter on the Farm", "Slanted letters", "Quotation marks|No marks", "A book's name is written in slanted letters."],
       ["pick", "A song: Light Up the Night", "Quotation marks", "Slanted letters|No marks", "A song's name goes in quotation marks."],
-      ["pick", "A newspaper: The Snowy Town Times", "Slanted letters", "Quotation marks|No marks", "A newspaper's name is written in slanted letters (italics)."],
+      ["pick", "A newspaper: The Snowy Town Times", "Slanted letters", "Quotation marks|No marks", "A newspaper's name is written in slanted letters."],
       ["pick", "A short story: The Boy Who Lost His Mitten", "Quotation marks", "Slanted letters|No marks", "A short story's name goes in quotation marks."],
       ["pick", "A chapter: How to Build a Sled", "Quotation marks", "Slanted letters|No marks", "A chapter's name goes in quotation marks."]],
     "G639": [
@@ -1314,11 +1314,11 @@
       ["fix", "Five boys own coats. The boy's coats are in a pile.", "Five boys own coats. The boys' coats are in a pile.", "boys|boys's", "Five boys own them. Boys ends in s, so add just '."],
       ["fix", "The sled hit it's side on a tree.", "The sled hit its side on a tree.", "its'|it", "The sled owns the side: its, with no apostrophe."],
       ["fix", "We wont be late.", "We won't be late.", "wo'nt|wont'", "Won't means will not. The ' goes where the o of not was."],
-      ["pick", "We have twenty___one sleds. (a number word)", "-", "—|,", "Number words from twenty-one to ninety-nine get a hyphen."],
-      ["pick", "There are ninety___nine steps up the hill. (a number word)", "-", "—|,", "Number words from twenty-one to ninety-nine get a hyphen."],
-      ["pick", "I was about to ride___then the rope broke. (a sudden break)", "—", "-|,", "A sudden break: a dash."],
+      ["pick", "We have twenty___one sleds.", "-", "—|,", "Number words from twenty-one to ninety-nine get a hyphen."],
+      ["pick", "There are ninety___nine steps up the hill.", "-", "—|,", "Number words from twenty-one to ninety-nine get a hyphen."],
+      ["pick", "I was about to ride___then the rope broke.", "—", "-|,", "A sudden break: a dash."],
       ["pick", "Ten boys own them: the boys___ sleds.", "'", "'s|s", "Ten boys own them. Boys ends in s, so add just '."],
-      ["pick", "The race was about to start___then the snow came. (a sudden break)", "—", "-|,", "A sudden break: a dash."]]};
+      ["pick", "The race was about to start___then the snow came.", "—", "-|,", "A sudden break: a dash."]]};
   Object.keys(LDATA).forEach(function (k) { DATA[k] = LDATA[k]; });
   var LLV = [
     ["G213", "c1", "MECH.L02.01", "Commas in a list and a date"],

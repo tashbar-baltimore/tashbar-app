@@ -139,8 +139,10 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 function pickRun(lv, boss) {
   const q = [], used = new Set(), pick = id => { const n = B.level(id).count; let i = 0; for (let t = 0; t < 40; t++) { i = Math.floor(Math.random() * n); if (!used.has(id + ':' + i)) break; } used.add(id + ':' + i); return { lv: id, i }; };   /* never the same document twice in a run */
   if (boss) { const ids = chLevels(boss).map(l => l.id); for (let k = 0; k < BOSS; k++) q.push(pick(ids[k % ids.length])); return shuffle(q); }
-  const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id) && !!l.lesson === !!L.lesson), nRev = prev.length ? REVIEW : 0;
+  const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => !!l.lesson === !!L.lesson && (passed(l.id) || (L.lesson && l.id.charAt(1) === lv.charAt(1)))), nRev = prev.length ? REVIEW : 0;   /* ingredient 11 f: a boy fresh from a lesson still gets his grade's earlier lessons mixed in */
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
+  if (L.lesson) { const rank = { pick: 0, fix: 1, spot: 2, multi: 3 }, rk = c => { const r = rank[B.reveal(c.lv, c.i).kind]; return r === undefined ? 1 : r; };   /* ingredient 11 e: the run climbs: choose, then fix, then find it yourself, then many at once */
+    q.sort((a, b) => rk(a) - rk(b)); }
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(3 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
   return q.slice(0, RUN);
@@ -341,7 +343,7 @@ function miss(it, el) {
     const free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x); R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) });
     if (free.length) R.again.push({ at: R.k + 7, it: B.item(it.lv, free[Math.floor(Math.random() * free.length)]), sister: true }); }   /* REV3: no sister note when none is left (never the same note a third time) */
   const rv = B.reveal(it.lv, it.i), d = $('.cf-doc');
-  { const mk = it.lv + ':' + mistakeOf(rv); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it; }   /* F1: the same mistake twice: the teaching comes back */
+  { const mk = it.lv + ':' + (stepOf(it) >= 0 ? 's' + stepOf(it) : mistakeOf(rv)); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it; }   /* F1: the same mistake twice: the teaching comes back */
   showOnPaper(it, rv);
   $('#how').onclick = () => whyCard(it, rv);
   /* one short line, after he has seen it happen (rule 15: at most one short line of words) */
@@ -389,6 +391,15 @@ const TEACH = {
   word: { steps: ['Read the sentence again, slowly.', 'Which word does not fit what it means?', 'Say it with the right word. Does it sound right now?'], example: '' },
   clean: { steps: ['Read every word slowly.', 'Check the capitals, the marks and the spelling.', 'Nothing wrong? Then stamp Clean.'], example: '' }
 };
+/* the step of this level's How to do it that the document's why line is about (most shared words): a lesson level mixes rules,
+   so the same mistake means the same rule, and that step is the one to show in bold (ingredient 11 d) */
+function stepOf(it) {
+  if (!/^G\d/.test(it.lv)) return -1; const h = H.howTo(it.lv); if (!h || !h.steps || h.steps.length < 2) return -1;
+  const ws = t => String(t).toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(w => w.length > 1 && !/^(an|to|of|is|it|in|on|he|we|so|or|at|by|be|the|and|but|its|his|one|goes|comma|word|words|then|like)$/.test(w));
+  const why = new Set(ws(B.reveal(it.lv, it.i).why)); let best = -1, bn = 0;
+  h.steps.forEach((st, k) => { const n = ws(st).filter(w => why.has(w)).length; if (n > bn) { bn = n; best = k; } });
+  return best;
+}
 function teachFor(it) {
   const own = H.howTo(it.lv), mixed = R && R.boss || /^(C1|E1|Z1)$/.test(it.lv);
   if (!mixed || it.kind === 'type' || /^(M3|X1)$/.test(it.lv)) return own;   /* REV3: a spelling mistake gets its own level's spelling steps */
@@ -398,7 +409,8 @@ function teachFor(it) {
 }
 function teachAgain(it, then) {
   R.teach = null; const run = R, h = teachFor(it), w = $('#why'); w.hidden = false; armed = false;
-  w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="cf-ex">' + esc(h.example) + '</p>' : '') +
+  const sk = stepOf(it), rvw = B.reveal(it.lv, it.i);
+  w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3><ol>' + h.steps.map((s, k) => '<li>' + (k === sk ? '<b>' + esc(s) + '</b>' : esc(s)) + '</li>').join('') + '</ol>' + (sk >= 0 && rvw.why ? '<p class="cf-ex">' + esc(typeof rvw.fixed === 'string' ? rvw.fixed.replace(/ \/ /g, ' ') + ' ' : '') + esc(rvw.why) + '</p>' : '') + (h.example ? '<p class="cf-ex">' + esc(h.example) + '</p>' : '') +
     '<div class="cf-endbtns">' + go('Keep reading', 'keepon') + (FROM ? '<button class="cf-plain" id="relearn">Back to the lesson</button>' : '') + '</div>';
   S.speak('The same mistake again. Let\u2019s look at how. ' + h.steps.join(' '));
   { const n = $('#gotit'); if (n) n.style.display = 'none'; }   /* one gold button on the screen: Keep reading */

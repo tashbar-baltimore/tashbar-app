@@ -379,7 +379,7 @@
   /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20; GREAT-GAMES 11): the same mistake twice in a run brings the teaching back: the line's
      steps and its example open on the card, and from a lesson a plain button goes back to it. Same mistake = the same wrong track for
      the same right one (a two-word line: the other word again). */
-  function twice(it, pick, right) { R.mist = R.mist || {}; var key = it.lv + ':' + (it.pair ? 'pair>' + right : pick + '>' + right); R.mist[key] = (R.mist[key] || 0) + 1; return R.mist[key] === 2; }
+  function twice(it, pick, right) { R.mist = R.mist || {}; var key = it.lv + ':' + (it.pair ? (/[.?!]$/.test(right) ? 'why>' + B.reveal(it.lv, it.i).why : 'pair>' + right) : pick + '>' + right);   /* a whole-sentence answer: the same rule (its why) is the same mistake */ R.mist[key] = (R.mist[key] || 0) + 1; return R.mist[key] === 2; }
   function missedEx(it) { var l = B.level(it.lv), r0 = B.judge(it.lv, it.i, '').right, c = [];
     for (var i = 0; i < l.count; i++) if (i !== it.i && B.judge(it.lv, i, '').right === r0) c.push(i);
     if (!c.length && it.pair) { var w0 = B.reveal(it.lv, it.i).why; for (i = 0; i < l.count; i++) if (i !== it.i && B.reveal(it.lv, i).why === w0) c.push(i);
@@ -392,7 +392,7 @@
     return '<details class="sw-how"' + (t ? ' open' : '') + '><summary>' + (t ? 'Same mistake again. Here is how.' : 'How to do it') + '</summary><ol>' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       (t && h.exSent ? '<p class="sw-ex"><b>Example:</b> ' + esc(h.exSent) + ' ' + esc(h.exRest || '') + '</p>' : '') + '</details>'; }
   function goesTo(it, right, rk) { var w = it.pair ? right : B.label(right); if (it.pair && /[.?!]$/.test(w)) return '';   /* the whole sentence is already shown above */
-    return '<p class="sw-right">It goes to <b style="color:' + colorsOf(R.lv)[rk] + '">' + esc(w) + '</b>.</p>'; }
+    return '<p class="sw-right">It goes to <b style="color:' + colorsOf(it.lv)[rk] + '">' + esc(w) + '</b>.</p>'; }
   function backBtn(t) { if (!t || !FROM) return; var w = document.querySelector('.sw-nextwrap'); if (!w) return; w.insertAdjacentHTML('beforeend', plainBtn('Back to the lesson', 'backles')); $('#backles').onclick = backToLesson; }
   function plainBtn(label, id) { return '<button class="sw-plain" id="' + id + '">' + esc(label) + '</button>'; }
   function bubble(lines) { return '<div class="sw-bubble"><b class="sw-who">Reb Yona</b>' + lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>'; }
@@ -476,7 +476,7 @@
   function runOf(lv) { var l = B.level(lv), cut = !!B.PAIR[l.op] || B.tracks[l.op].length === 2; return cut ? (boss(lv) ? 20 : 15) : (boss(lv) ? 15 : RUN); }
   /* ---------- 4. a line: RUN cars, a little review from lines he passed, a miss comes back ---------- */
   /* the run climbs (GREAT-GAMES 11e): the cars go short to long, in three groups shuffled inside, so the longer sentences come later */
-  function climb(lv, a) { var len = function (i) { return String(B.item(lv, i).text).length; }, b = a.slice().sort(function (x, y) { return len(x) - len(y); }), n = Math.ceil(b.length / 3), o = [];
+  function climb(lv, a) { var len = function (i) { return String(B.item(lv, i).text).length + 1.5 * String(B.reveal(lv, i).why || '').length; }   /* harder cars need a longer why: the run climbs from plain cars to the twists */, b = a.slice().sort(function (x, y) { return len(x) - len(y); }), n = Math.ceil(b.length / 3), o = [];
     for (var g = 0; g < b.length; g += n) o = o.concat(shuffle(b.slice(g, g + n))); return o; }
   function deal(lv) {
     var l = B.level(lv), idx = [], i;
@@ -532,9 +532,10 @@
   }
   function next() {
     if (!R) return;
-    if (!R.queue.length) return finish();
-    if (cutLine()) return nextCut();
+    if (!R.queue.length && !mixIn()) return finish();
+    if (cutLine() && !R.mix) return nextCut();
     var c = R.queue.shift(), it = B.item(c.lv, c.i);
+    if (R.mix) { var tk = colorsOf(c.lv).join(); if (R.trk !== tk) { R.trk = tk; if (W && W.setTracks) W.setTracks(colorsOf(c.lv)); } }
     cur = { lv: c.lv, i: c.i, it: it, again: !!c.again, review: !!c.review, twin: !!c.twin, missed: false, gold: !!goal().gold && !c.again && !c.twin && !c.review && R.fresh % 5 === 3 }; seq++; S.item(); if (cur.again) S.paid = true;
     R.shown++; if (!cur.again) R.fresh++;
     if (cur.gold) R.golds++;
@@ -549,7 +550,7 @@
   }
   function levers(on, mark) {
     if (!cur) { $('#levers').innerHTML = ''; return; }
-    var it = cur.it, cols = colorsOf(R ? R.lv : it.lv);
+    var it = cur.it, cols = colorsOf(R && !R.mix ? R.lv : it.lv);
     $('#levers').innerHTML = it.levers.map(function (t, k) {
       var st = mark ? (mark.right === t ? ' right' : mark.picked === t ? ' off' : ' dim') : '';
       return '<button class="sw-lv' + st + '" data-k="' + k + '" style="--c:' + cols[k] + '" aria-keyshortcuts="' + (k + 1) + '"' + (on ? '' : ' disabled') + '>' + esc(it.pair ? t : B.label(t)) + '</button>';
@@ -745,6 +746,17 @@
 
   /* ---------- 5. the end of a line: the trains leave on time ---------- */
   function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
+  /* MIXED REVIEW (ingredient 11 f): the run ends with 3 cars from earlier lines of his grade (or lines he passed), each on its own tracks */
+  function mixIn() {
+    if (R.mixed) return false; R.mixed = true;
+    var me = B.level(R.lv), at = B.levels.indexOf(me), gr = String(me.ch).slice(0, 2);
+    var pool = B.levels.filter(function (o, k) { return o.id !== R.lv && ((k < at && String(o.ch).slice(0, 2) === gr) || passed(o.id)); });
+    if (!pool.length) return false;
+    var other = shuffle(pool.filter(function (o) { return o.op !== me.op; })), same = shuffle(pool.filter(function (o) { return o.op === me.op; })), take = other.concat(same).slice(0, 3);
+    take.forEach(function (o) { R.queue.push({ lv: o.id, i: Math.floor(Math.random() * o.count), review: true }); });
+    R.mix = true; S.banner('<b>Mixed review!</b> Cars from lines you learned before.');
+    return true;
+  }
   function finish() {
     var r = R; R = null; cur = null; armed = false; $('#levers').innerHTML = '';
     var n = Math.max(1, r.fresh), ok = r.first, frac = ok / n, pass = frac >= PASS, st = ok === n ? 3 : pass ? 2 : 1, l = B.level(r.lv), old = P.lv[r.lv] || {};
