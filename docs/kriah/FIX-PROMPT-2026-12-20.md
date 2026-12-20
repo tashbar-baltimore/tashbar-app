@@ -27,7 +27,7 @@ The HANDOFF's decided points are final. Read only the lines you need.
 **Seats (at most 4 open; claim one on LANES.md, and first rewrite its header to these 4 and mark every older row "closed 12-20, see STATE-2026-12-20"):**
 
 **SEAT GATE (start first; branch `claude/kriyah-system`):**
-1. **No going back.** DONE 12-20 (ec81b002b, `carry-place.js` in run.js). What is left: show `C.catch` as a short, optional catch-up from his place, never as his place.
+1. **No going back.** DONE 12-20 (ec81b002b; the catch-up for the grown-up 8e225e48, play-catchup.js). Was left: show `C.catch` as a short, optional catch-up from his place, never as his place.
    Old detail:
    - Add the test `kriah-site/tests/carry-place.js`. For a live boy at every old place (each of the 67 live lessons, v2 record), compare where `carry()` + `firstOpen` puts him in the new SEQ with the new home of his old lesson. He may not land earlier.
    - Today, a boy who finished 56 lessons lands at #29 "First real words": that fails.
@@ -37,8 +37,8 @@ The HANDOFF's decided points are final. Read only the lines you need.
    - Lands 6 (24 lessons) and 7 (23) are too big; lands 4 (4) and 9 (5) are too small.
    - Move whole steps between lands so that each land has 7 to 14 lessons. Change only `u`/LANDS; never an id. Each land keeps its room.
    - Rerun check-items, spine.test, heart.test, check-onedoor and play-fromold.
-3. Merge `claude/kriyah-garden-train` (the K Kriyah games in the Warm-up Garden). Settle clashes in app.js, gate.js and site.css. Rerun play-gardentrain, play-gardenmistake, play-gardenmemory, play-gardenends, play-garden and play-nolabel.
-4. Fix the pegs demo hand. It outlives round 1 and swallows his next tap. Call `handOff()` at the start of each round, as app-garden.js trainPage does.
+3. DONE 12-20 18:40 (all six tests pass). Merge `claude/kriyah-garden-train` (the K Kriyah games in the Warm-up Garden). Settle clashes in app.js, gate.js and site.css. Rerun play-gardentrain, play-gardenmistake, play-gardenmemory, play-gardenends, play-garden and play-nolabel.
+4. DONE 12-20 18:10. Fix the pegs demo hand. It outlives round 1 and swallows his next tap. Call `handOff()` at the start of each round, as app-garden.js trainPage does.
 
 **SEAT RECORDINGS:** unchanged from PROMPT.md. Look in the Art Inbox and issue #1489 every check-in.
 - Each id in VOICE-LINES.md becomes `art/sounds/kk-say-<id>.mp3`: mono, trimmed, with a catalog row, and the id added to REC.
