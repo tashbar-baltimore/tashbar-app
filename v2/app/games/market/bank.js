@@ -113,7 +113,7 @@
   /* the fruit stall with quarters (g2-math/money1) */
   function qcount() {
     for (;;) { var q = rnd(1, 3), d = rnd(0, 2), n = rnd(0, 1), p = rnd(0, 4), cs = [], i;
-      for (i = 0; i < q; i++) cs.push('q'); for (i = 0; i < d; i++) cs.push('d'); for (i = 0; i < n; i++) cs.push('n'); for (i = 0; i < p; i++) cs.push('p');
+      if (d + n + p === 0) continue; for (i = 0; i < q; i++) cs.push('q'); for (i = 0; i < d; i++) cs.push('d'); for (i = 0; i < n; i++) cs.push('n'); for (i = 0; i < p; i++) cs.push('p');
       var t = sum(cs), o = [t, t - 15 * q, t + (rnd(0, 1) ? 5 : -5)];   /* the trap: a quarter counted as a dime */
       if (o[1] > 0 && o[2] > 0 && o[1] !== o[2] && t <= 99) return { kind: 'count', coins: cs, n: t, opts: shuf(o), ask: 'How much does Eli have?' }; }
   }
@@ -165,7 +165,7 @@
   /* each level: 8 errands; k = 0..7 is the errand's place in the run (the last 3 are "before the clock strikes": the harder ones) */
   var L = [
     { id: 'k-long', icon: '/pics/world-ic-sewing.webp', skill: 'MATH.MEAS.L01.01', lesson: 'g0-math/long', level: 'K', shop: 'ribbon', name: 'The ribbon shop', does: 'find the longest and the shortest',
-      make: function (k) { return [2, 5, 7].indexOf(k) >= 0 ? units(rnd(3, 8)) : [1, 3, 6].indexOf(k) >= 0 ? len(true, true) : len(k % 2 === 0); } },
+      make: function (k) { return [2, 5, 7].indexOf(k) >= 0 ? units(rnd(3, 8)) : [1, 3, 6].indexOf(k) >= 0 ? len(true, true) : len(k !== 4); } },
     { id: 'c-clock', icon: '/pics/kabc-pic-clock.webp', skill: 'MATH.MEAS.L02.02', lesson: 'g1-math/clock', level: '1', shop: 'clock', name: 'The tower clock', does: 'set the clock to the hour and half hour',
       make: function (k) { var h = rnd(1, 12), m = k < 2 ? 0 : (k < 5 ? (rnd(0, 1) ? 30 : 0) : 30); return [1, 4, 6].indexOf(k) >= 0 ? tread(h, m) : tset(h, m); } },
     { id: 'c-coins', icon: '/pics/world-ic-budgeting.webp', skill: 'MATH.MEAS.L02.03', lesson: 'g1-math/coins', level: '1', shop: 'stall', name: 'The fruit stall', does: 'count coins and pay',
