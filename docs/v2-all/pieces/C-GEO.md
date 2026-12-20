@@ -5,7 +5,7 @@
 - **HoS line it must also meet (MATH-FINISH-PROMPT):** "The action games are better. The ones with the story." So this is an action game (a plane in the air, speed, suspense), not a shop or a worksheet.
 - **Code:** `v2/app/games/flight/` (bank.js, help.js, world.js, game.js, flight.css, index.html); the plane model in `tools/game-art/models.js` (`game-plane-2`).
 - **Open it:** `/all/` → The Valley Flight · `/games/flight/index.html`
-- **Status:** building: chapters 1 and 2 playable (8 levels); waiting for art order GAME-FLIGHT-1 (stand-in opening and payoff pictures); fresh review rev1 running.
+- **Status:** building: chapters 1 and 2 playable (8 levels); review rev1 done and its fixes in; NOT done: graphics 2 and story 3 wait on art order GAME-FLIGHT-1 (stand-ins today).
 - **Shared core:** `v2/app/stage/stage.js` + `game-kit.js` (opening, miss bar, music, payoff); three.js from `v2/app/lib` like The River Run.
 - **Own pull request to main:** none yet.
 - **Open questions:** C-GEO line in `docs/v2-all/STATUS.md` section F (who takes geo3, per3, area5, cgrid6, quad7: C-GEO or G-MOTO / M5).

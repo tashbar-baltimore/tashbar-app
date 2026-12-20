@@ -9,11 +9,10 @@ Session: session_01XZmJ1f9wT8uuWy1pRr3bZT · lock `claude/claim-math-finish-L-K1
 - Engine (small, backward-compatible, `v2/app/stage/pv.js`): `it.underHtml` (html under the scene pieces: the trays) and `it.qleave` (the check keeps the empty places showing, for the missing number).
 - Test rows for frev, cback, add1, addsub, dbl, miss, ten: minPaid 9, product 0 (the short shape). When merging, the long LESSONS line in `v2/tests/g2-math-pv.js` conflicts often: take theirs and re-apply these rows.
 - Picture order G1-YARD (8 pictures) written in `docs/art-orders/G1-YARD.md` and emailed 2026-12-20.
-- Fresh review 1 of unit 1 (`docs/v2-gallery/reviews/l-k1-unit1-rev1.json`): add1 and dbl pass; cback, addsub, miss, ten failed on pair / one answer line / feel. Fixed all 6 must-fixes: cback now also teaches count on (its game level C1 is "Count on and back") and the apple reteach line; addsub opens Sky Bridges `lv: 'S1,C1'` (C1 mixes + and −); ten opens `lv: 'A3,A5'`; miss hides the running count (`it.hideCount` in pv.js) and its reteach keeps the stones while he types. Review 2 of those four: `l-k1-unit1-rev2.json`.
+- Fresh review 1 of unit 1 (`docs/v2-gallery/reviews/l-k1-unit1-rev1.json`): add1 and dbl pass; cback, addsub, miss, ten failed on pair / one answer line / feel. Fixed all 6 must-fixes: cback now also teaches count on (its game level C1 is "Count on and back") and the apple reteach line; addsub opens Sky Bridges `lv: 'S1,C1'` (C1 mixes + and −); ten opens `lv: 'A3,A5'`; miss hides the running count (`it.hideCount` in pv.js) and its reteach keeps the stones while he types. Review 2 of those four (`l-k1-unit1-rev2.json`): all pass, no must-fix. **Unit 1 is DONE** (all 7 lessons pass a fresh review; feel and pair 4+). miss now names `lv: 'A7'`.
 
 ## Next step
-- Fix every MUST FIX in the unit 1 review, then a second review if any score is under the bar.
-- Then the K lessons (`g0-math`, 23) and the other Grade 1 strands (count20, tens1-4, pv1, addt, takt, tenml, add3n, eqs, cmp, story, coins, clock, meas, shp, half, graph), one unit at a time, each with one world.
+- Next unit: K counting (13 lessons opening the finished K Numbers games: look5, say10, count10, num05, num610, order10, more10, parts5, parts, which, next, kreview; sort opens K Shapes). World picked: `g1-treehouse-village-bg` (open grass, ladders). K rules: every line spoken, big pictures, at most 8 practice items. Then the rest of K (`g0-math`) and the other Grade 1 strands (count20, tens1-4, pv1, addt, takt, tenml, add3n, eqs, cmp, story, coins, clock, meas, shp, half, graph), one unit at a time, each with one world.
 
 ## Decisions
 - One world for unit 1: the sukkah yard (`g1-sukkah-yard-bg`), each lesson a different act in it (frev keeps its chain on the sukkah wall).
@@ -21,7 +20,7 @@ Session: session_01XZmJ1f9wT8uuWy1pRr3bZT · lock `claude/claim-math-finish-L-K1
 - The check shows the one "what to tap" line too (an instruction, not a hint).
 
 ## Open problems
-- Unit 1 review pending (fresh agent). Stand-in art until G1-YARD arrives. Phone 390: stones about 30px to tap (Chromebook is fine).
+- Unit 1 small suggestions left (review 2): stones 28px at 390 and 10/11 on different rows (a snake layout would help); addsub's sign demo shows only +; the grape basket stops at the right count; C1 stops at 15, A5 has only 8 and 9. Stand-in art until G1-YARD arrives. Phone 390: stones about 30px to tap (Chromebook is fine).
 
 ## Checks
 - `node docs/v2-all/program/mistakes.js <pages>` · `python3 docs/v2-all/program/audit.py` · `G2FAILB=1 node v2/tests/g2-math-pv.js` · look at 1366x768 and 390x844
