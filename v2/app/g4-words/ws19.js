@@ -7,7 +7,7 @@ WSU({
 id: 'g4-ws19', skill: 'I can spell oi, oy, ou and ow.', builds: 'Unit 18: the oo sounds in moon and book', teams: 'oi|oy|ou|ow|es|nd',
 say: { destroy: 'd · e · s · t · r · oy', crowd: 'c · r · ow · d (learn this one: ow before d)', wound: 'w · ou · n · d (wound up, like a clock)', noises: 'n · oi · s · es' },
 groups: [
- { blank: 'oi|oy', bin: 'oi, oy', tap: 'oi or oy', tapSay: 'Tap the words with oi or oy.', reSay: 'Look. oy at the end, oi inside.', reTry: 'Where does the sound sit? Spell it like #.', words: ['noises', 'coin', 'point', 'destroy', 'enjoy'] },
+ { blank: 'oi|oy', bin: 'oi, oy', tap: 'oi or oy', tapSay: 'Tap the words with oi or oy.', reSay: 'Look. oy at the end, oi inside.', reTry: 'oy at the end. oi inside the word.', words: ['noises', 'coin', 'point', 'destroy', 'enjoy'] },
  { blank: 'ou', bin: 'ou', tap: 'ou', tapSay: 'Tap the words with ou.', reSay: 'Look. ou inside the word.', reTry: 'Spell it with ou, like #.', words: ['pound', 'sound', 'loud', 'cloud'] },
  { blank: 'ow', bin: 'ow', tap: 'ow', tapSay: 'Tap the words with ow.', reSay: 'Look. ow at the end, or before n or l.', reTry: 'Spell it with ow, like #.', words: ['frown', 'crowd', 'town', 'growl'] }
 ],

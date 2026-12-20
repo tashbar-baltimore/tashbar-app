@@ -8,7 +8,7 @@ id: 'g4-ws18', skill: 'I can spell the oo sounds in moon and book.', builds: 'Un
 say: { suit: 's · ui (says /oo/) · t', tutor: 't · u (says /oo/) · t · or', suits: 's · ui (says /oo/) · t · s', crook: 'c · r · oo (as in book) · k', wood: 'w · oo (as in book) · d', good: 'g · oo (as in book) · d', foot: 'f · oo (as in book) · t' },
 groups: [
  { blank: 'oo', bin: 'oo, like moon', tap: 'oo like moon', tapSay: 'Tap the words with oo, like moon.', reSay: 'Look. This oo sounds like moon.', reTry: 'It sounds like moon, like #.', words: ['mood', 'food', 'cool', 'tooth'] },
- { blank: 'ew|ui|u', bin: 'ew, u, ui', tap: 'ew, u or ui', tapSay: 'Tap the words with ew, u or ui.', reSay: 'Look. The moon sound, spelled another way.', reTry: 'Spell it like #.', words: ['stew', 'grew', 'tutor', 'suits'] },
+ { blank: 'ew|ui|u', bin: 'ew, u, ui', tap: 'ew, u or ui', tapSay: 'Tap the words with ew, u or ui.', reSay: 'Look. The moon sound, spelled another way.', reTry: 'Not oo. It is ew, u or ui.', words: ['stew', 'grew', 'tutor', 'suits'] },
  { blank: 'oo', bin: 'oo, like book', tap: 'oo like book', tapSay: 'Tap the words with oo, like book.', reSay: 'Look. This oo sounds like book.', reTry: 'It sounds like book, like #.', words: ['crook', 'wood', 'good', 'foot'] }
 ],
 SENT: {

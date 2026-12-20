@@ -41,7 +41,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'Frozen comes from freeze. Made from a word: <b>en</b>.', pay: 'It ends in en, from freeze!' },
 teach: [
  { label: 'en', title: 'Watch me spell <em>widen</em>.', parts: ['wid', 'en'], notes: ['The base word is <b>wide</b>. Drop the e: <b>wid</b>.', 'Add <b>en</b>. It means to make wide.'], end: 'wide + en: widen.' },
- { label: 'in', title: 'Now <em>robin</em>.', parts: ['rob', 'in'], notes: ['First part: <b>rob</b>. Short o.', 'The quiet /un/ here is <b>in</b>. Learn it by look.'], end: 'rob · in: robin.' },
+ { label: 'in', title: 'Now <em>robin</em>.', parts: ['rob', 'in'], notes: ['First part: <b>rob</b>. Short o.', 'Robin is not made from another word. So it is not en: <b>in</b>.'], end: 'rob · in: robin.' },
  { label: 'on', title: 'Now <em>wagon</em>.', parts: ['wag', 'on'], notes: ['First part: <b>wag</b>. Short a.', 'The quiet /un/ here is <b>on</b>.'], end: 'wag · on: wagon.' }
 ],
 who: { kind: 'who', say: 'How do you spell "golden"? Who’s right?', show: '<p class="spsent">The challah came out ___ brown.</p>',

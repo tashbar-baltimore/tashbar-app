@@ -4,7 +4,7 @@
    New rule: a closed syllable ends with a consonant, so its vowel is most often short. With two consonants in the middle, split between them:
    sum · mer, blan · ket. Hear only one sound in the middle? It is often a double letter (summer). Builds on: Unit 16 (doubling). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws21', skill: 'I can spell words with closed syllables.', builds: 'Unit 16: doubling before ed and ing', teams: 'ow|er|ck',
+id: 'g4-ws21', skill: 'I can spell words like rabbit, part by part.', builds: 'Unit 16: doubling before ed and ing', teams: 'ow|er|ck',
 say: { skipping: 'skip · ping', until: 'un · til', button: 'but · ton', rabbit: 'rab · bit', foggy: 'fog · gy', planner: 'plan · ner', summer: 'sum · mer', traffic: 'traf · fic', blossom: 'blos · som', fossil: 'fos · sil', swallow: 'swal · low',
  blanket: 'blan · ket', plastic: 'plas · tic', welcome: 'wel · come', napkin: 'nap · kin', basket: 'bas · ket' },
 groups: [
@@ -36,8 +36,8 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'sum · mer: the first part ends with m. <b>Summer</b>.', pay: 'sum · mer!' },
 teach: [
  { label: 'split', title: 'Watch me spell <em>blanket</em>.', parts: ['blan', 'ket'], notes: ['Clap the first part: <b>blan</b>. It ends with n, so the a is short.', 'Clap the next part: <b>ket</b>.'], end: 'blan · ket: blanket.' },
- { label: 'double', title: 'Now <em>traffic</em>.', parts: ['traf', 'fic'], notes: ['First part: <b>traf</b>. Short a, closed by f.', 'Next part: <b>fic</b>. It starts with f too!'], end: 'traf · fic: two f’s.' },
- { label: 'double', title: 'Now <em>fossil</em>.', parts: ['fos', 'sil'], notes: ['First part: <b>fos</b>. Short o, closed by s.', 'Next part: <b>sil</b>.'], end: 'fos · sil: fossil.' }
+ { label: 'double', title: 'Now <em>traffic</em>.', parts: ['traf', 'fic'], notes: ['First part: <b>traf</b>. Short a. Then f.', 'Next part: <b>fic</b>. It starts with f too!'], end: 'traf · fic: two f’s.' },
+ { label: 'double', title: 'Now <em>fossil</em>.', parts: ['fos', 'sil'], notes: ['First part: <b>fos</b>. Short o. Then s.', 'Next part: <b>sil</b>.'], end: 'fos · sil: fossil.' }
 ],
 who: { kind: 'who', say: 'How do you spell "plastic"? Who’s right?', show: '<p class="spsent">Put the cups in a ___ bag.</p>',
  opts: [ { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'plastic' }, { name: 'Dovid', pic: '/pics/core-c45-cast-dovid.webp', say: 'plasstic' } ], right: 0, c: 'plastik',
@@ -49,5 +49,5 @@ par: { who: 'Dovid', pic: '/pics/blossoming-tree-on-hill.webp', alt: 'A tree wit
 oops: { say: 'Tzvi Hirsch spelled welcome as wellcome. Why is it wrong?', pic: '/pics/core-c45-cast-tzvi.webp', alt: 'Tzvi Hirsch',
  wrote: 'We <b>wellcome</b> guests on Shabbos.', opts: ['wel · come: one l.', 'Welcome has two m’s.', 'Welcome ends with um.'], right: 0, n: 'wel',
  why: 'Clap it: wel · come. Only one l: <b>welcome</b>.', pay: 'One l!', w: 'welcome' },
-done: { say: 'I can spell closed syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell words like rabbit!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

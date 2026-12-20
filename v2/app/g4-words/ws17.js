@@ -9,9 +9,9 @@ say: { funniest: 'funny: y to i, + est', skipping: 'skip + p + ing', saving: 'sa
  replied: 'reply: y to i, + ed', cried: 'cry: y to i, + ed', carried: 'carry: y to i, + ed', tried: 'try: y to i, + ed',
  easily: 'easy: y to i, + ly', prettily: 'pretty: y to i, + ly', happily: 'happy: y to i, + ly', busily: 'busy: y to i, + ly' },
 groups: [
- { blank: 'er$|est$', bin: '+ er, est', tap: 'er or est', tapSay: 'Tap the words that compare.', reSay: 'Look. The y turned to i, then er or est.', reLit: 'i(?=(er|est)$)', reTry: 'Change y to i, then add the ending, like #.', words: ['funnier', 'merrier', 'happier', 'tiniest'] },
- { blank: 'ed$', bin: '+ ed', tap: 'ed', tapSay: 'Tap the words for what was done.', reSay: 'Look. The y turned to i, then ed.', reLit: 'ied$', reTry: 'Change y to i, then add ed, like #.', words: ['replied', 'cried', 'carried', 'tried'] },
- { blank: 'ly$', bin: '+ ly', tap: 'ly', tapSay: 'Tap the words that tell how.', reSay: 'Look. The y turned to i, then ly.', reLit: 'ily$', reTry: 'Change y to i, then add ly, like #.', words: ['easily', 'prettily', 'happily', 'busily'] }
+ { blank: 'i(er|est)$', bin: '+ er, est', tap: 'er or est', tapSay: 'Tap the words that compare.', reSay: 'Look. The y turned to i, then er or est.', reLit: 'i(?=(er|est)$)', reTry: 'Change y to i, then add the ending, like #.', words: ['funnier', 'merrier', 'happier', 'tiniest'] },
+ { blank: 'ied$', bin: '+ ed', tap: 'ed', tapSay: 'Tap the words for what was done.', reSay: 'Look. The y turned to i, then ed.', reLit: 'ied$', reTry: 'Change y to i, then add ed, like #.', words: ['replied', 'cried', 'carried', 'tried'] },
+ { blank: 'ily$', bin: '+ ly', tap: 'ly', tapSay: 'Tap the words that tell how.', reSay: 'Look. The y turned to i, then ly.', reLit: 'ily$', reTry: 'Change y to i, then add ly, like #.', words: ['easily', 'prettily', 'happily', 'busily'] }
 ],
 SENT: {
  crying: 'The baby is ___ again.',
@@ -32,7 +32,7 @@ scene: { pic: '/pics/ws4-sc-purim-seudah.webp', alt: 'The Purim seudah: Abba and
  grows: { pieces: ['/pics/ws-w-basket.webp'], size: 7, n: 6, path: [[76, 66], [96, 66], 0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
-sortSay: 'Hear each word. Put it in its basket.', sortHint: 'Compares? Already happened? Tells how?',
+sortSay: 'Hear each word. Put it in its basket.', sortHint: 'Tap 🔊. Which ending do you hear?',
 hook: { label: 'The Purim seudah', title: 'When y turns to i.', pic: '/pics/ws4-sc-purim-seudah.webp', alt: 'Abba and the boys in costumes at the Purim seudah',
  pair: [ { text: 'We sang <b>happily</b>.' },
          { text: 'It was the <b>funniest</b> joke.' } ],

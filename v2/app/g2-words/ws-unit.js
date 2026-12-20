@@ -182,7 +182,7 @@
       { name: 'Level 2: spell it', n: PER, gen: function (k) { var w = k < G.length ? P(G[k].words) : P(ALL); return [spellHear, gapItem, fixItem][k % 3](w); } },
       { name: 'Level 3: use it', n: PER, gen: function (k) { return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
     ];
-    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), (C.build && buildFrom()) || rhyme(), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
+    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), (C.build && buildFrom()) || (LEAN ? sortItem(4, 'Sort them.') : rhyme()), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
 
     var S = [];
     /* HoS 2026-12-16: "the point that should be highlighted ... sentence number 1, proudly, prominently displayed ...
@@ -278,7 +278,11 @@
     var groupOfTeach = function (t, i) { var w = t.parts.join('');
       for (var j = 0; j < G.length; j++) if (G[j].words.indexOf(w) >= 0 || (G[j].blank && new RegExp(G[j].blank).test(w))) return j; return i % G.length; };
     var watch = function (sc, t) {   /* My turn. Just watch: the boxes fill by themselves, each step said aloud */
-      PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(t.title) + '<div class="spboxes" id="tb">' + t.parts.map(function () { return '<span class="spbox"></span>'; }).join('') + '</div><ol class="demo" id="dmo"></ol>');
+      var bxs = '<div class="spboxes' + (SCN.at ? ' pv-onboxes' : '') + '" id="tb">' + t.parts.map(function () { return '<span class="spbox' + (SCN.at ? ' chunk' : '') + '"></span>'; }).join('') + '</div>';
+      PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(t.title) + (SCN.at ? '' : bxs) + '<ol class="demo" id="dmo"></ol>');
+      var host = SCN.at && document.getElementById('pvspots');   /* on the scene (1b: "the picture is the math"): the parts go onto the sign he will write on */
+      if (host) host.innerHTML = '<div class="pv-onsc" style="left:' + SCN.at.x + '%;top:' + SCN.at.y + '%;width:' + (SCN.at.w || 40) + '%">' + bxs + '</div>';
+      else if (SCN.at) document.getElementById('dmo').insertAdjacentHTML('beforebegin', bxs.replace(' pv-onboxes', ''));
       var k = 0, step = function () { var bx = PV.$$('#tb .spbox'), ol = document.getElementById('dmo'); if (!ol) return;
         if (k >= t.notes.length) { for (var r = k; r < bx.length; r++) { bx[r].textContent = t.parts[r]; bx[r].classList.add('on'); }
           ol.insertAdjacentHTML('beforeend', '<li><b>' + t.end + '</b></li>'); STAGE.speak(t.end); PV.next('Your turn! I will help', PV.go); return; }
@@ -292,8 +296,8 @@
       L = L.concat(S.filter(function (x) { return /^review/.test(x.id); }).slice(0, 2));
       C.teach.forEach(function (t, i) { var g = G[groupOfTeach(t, i)];
         L.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, t); } });
-        L.push({ id: 'we' + (i + 1), sec: 'together', label: 'Together', run: function (sc) { var w = shuffle(g.words.filter(function (x) { return x !== t.parts.join(''); }))[0] || P(g.words);
-          var tl = g.reTry ? g.reTry.replace('#', t.parts.join('')) : t.end; PV.nextHint = [tl, true]; PV.ask(sc, spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });
+        L.push({ id: 'we' + (i + 1), sec: 'together', label: 'Together', run: function (sc) { var ws = shuffle(g.words.filter(function (x) { return x !== t.parts.join(''); })), w = (t.we && t.we.w) || ws[0] || P(g.words), like = ws.filter(function (x) { return x !== w; })[0] || t.parts.join('');
+          var tl = (t.we && t.we.hint) || (g.reTry ? g.reTry.replace('#', like) : t.end);   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });
       });
       L.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, TRY, PV.go); } });
       S = L;
@@ -307,7 +311,7 @@
       PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' + (LEAN ? '' :
         '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>The words you fixed in ' + C.par.who + '\'s note</b></p><div class="product">' +
         PV.log.product.map(function (o) { return '<div class="slip"><s>' + o.from + '</s><b>' + o.to + '</b></div>'; }).join('') + '</div>') +
-        '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
+        (LEAN ? '' : '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>'));
       window.__pv.done = true;
     } });
     /* TEACH IT AGAIN, ANOTHER WAY (F3): the unit's own cfg.reteach(sc, back), else this one: instead of sound boxes, he sees one word of

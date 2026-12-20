@@ -6,8 +6,8 @@
    Builds on: Unit 6 (prefixes: a part added to the start). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g4-ws15', skill: 'I can spell compound words.', builds: 'Unit 6: prefixes (a part added to a word)', teams: 'ow|ir|oa|oo|ou|ea|er|sh|ight|ind',
-say: { fishbowl: 'fish + bowl, keep both whole', campfire: 'camp + fire, keep both whole', railroad: 'rail + road, keep both whole', bedroom: 'bed + room, keep both whole', yourself: 'your + self, keep both whole', lookout: 'look + out, keep both whole', overhead: 'over + head, keep both whole',
- snowstorm: 'snow + storm, keep both whole', blindfold: 'blind + fold, keep both whole', overdo: 'over + do, keep both whole', overnight: 'over + night, keep both whole', overcoat: 'over + coat, keep both whole' , thumbs: 'th · u · m · s (b is silent)', everyone: 'ev · er · y · one' },
+say: { fishbowl: 'fish + bowl', campfire: 'camp + fire', railroad: 'rail + road', bedroom: 'bed + room', yourself: 'your + self', lookout: 'look + out', overhead: 'over + head',
+ snowstorm: 'snow + storm', blindfold: 'blind + fold', overdo: 'over + do', overnight: 'over + night', overcoat: 'over + coat' , thumbs: 'th · u · m · s (b is silent)', everyone: 'ev · er · y · one' },
 groups: [
  { blank: '^over', bin: 'over + a word', tap: 'over', tapSay: 'Tap the words that start with over.', words: ['overcoat', 'overhead', 'overnight'],
    reSay: 'Look. Two words make one: over + a word.', reLit: '^over', reTry: 'Spell over, then the second word, like #.' },
@@ -29,10 +29,11 @@ heart: [ ['something', 'I found something good.'], ['everyone', 'Everyone came t
    onto the other three signboards; the pictures of the words he spelled gather by the fire. */
 scene: { pic: '/pics/ws4-sc-campout.webp', alt: 'A campout at dusk: two boys roast marshmallows at a campfire, tents, a lookout tower and four blank signboards',
  places: [ { x: 15, y: 22, w: 26, h: 20 }, { x: 13, y: 53, w: 24, h: 20 } ],
- at: { x: 85, y: 22, w: 26 },
+ at: { x: 74, y: 22, w: 40 },   /* wide enough for 3 word parts (build) without leaving the picture */
  grows: { pieces: ['/pics/ws-w-campfire.webp', '/pics/ws-w-railroad.webp', '/pics/ws-w-snowstorm.webp', '/pics/ws-w-fishbowl.webp'], size: 7, n: 10, path: [[26, 91], [74, 91], 0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
+build: true,   /* he builds each word from its two small words on the sign (review 15-28: a real act, not only over or not) */
 sortSay: 'Does it start with over? Put it on its sign.', sortHint: 'Tap 🔊. Does it start with over?',
 hook: { label: 'The campfire', title: 'Two words make one.', pic: '/pics/ws4-sc-campout.webp', alt: 'Two boys at a campfire at dusk',
  pair: [ { text: 'We sang at the <b>campfire</b>.', pic: '/pics/ws-w-campfire.webp', alt: 'A crackling campfire with logs' },
@@ -43,7 +44,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'two words', title: 'Watch me spell <em>snowstorm</em>.', parts: ['snow', 'storm'], notes: ['First word: <b>snow</b>.', 'Second word: <b>storm</b>. Join them.'], end: 'snow + storm: snowstorm.' },
  { label: 'over', title: 'Now <em>overdo</em>.', parts: ['over', 'do'], notes: ['First word: <b>over</b>.', 'Second word: <b>do</b>. Just d, o. Add nothing.'], end: 'over + do: overdo.' },
- { label: 'self', title: 'Now <em>yourself</em>.', parts: ['your', 'self'], notes: ['First word: <b>your</b>. Keep the u!', 'Second word: <b>self</b>.'], end: 'your + self: yourself.' }
+ { label: 'self', title: 'Now <em>yourself</em>.', parts: ['your', 'self'], notes: ['First word: <b>your</b>. Keep the u!', 'Second word: <b>self</b>.'], end: 'your + self: yourself.', we: { w: 'blindfold', hint: 'Blind, then fold.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "railroad"? Who’s right?', show: '<p class="spsent">The train runs on the ___.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/ws4-pose-dovid-cheer.webp', say: 'railroad' }, { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp', say: 'railrode' } ], right: 0, c: 'raleroad',

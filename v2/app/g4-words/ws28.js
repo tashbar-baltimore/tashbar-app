@@ -15,11 +15,11 @@ groups: [
  { bin: 'prefix and suffix', tap: 'a prefix and a suffix', tapSay: 'Tap words with a prefix and a suffix.', words: ['unchanged', 'reaction', 'unhappily', 'unkindly'] }
 ],
 SENT: {
- infrequent: 'Snow is ___ here. It rarely snows.', interstate: 'We drove on the ___ to New York.', unkind: 'Teasing is ___.', interview: 'The paper will ___ our principal.',
+ infrequent: 'Snow is ___ here. It rarely snows.', interstate: 'We drove on the ___ to New York.', unkind: 'Teasing is ___.', interview: 'We will ___ the new rebbe for the paper.',
  action: 'Helping a friend is a kind ___.', happily: 'The boys played ___ together.', kindly: 'The rebbi ___ helped me.', sadly: 'He felt sad and waved ___ goodbye.',
- unchanged: 'The plan stayed ___.', reaction: 'What was your ___ to the news?', unhappily: 'He did not sit happily. He sat ___.', unkindly: 'Never speak ___ to others.'
+ unchanged: 'The plan stayed ___.', reaction: 'What was your ___ to the news?', unhappily: 'He lost the game. He sat ___.', unkindly: 'Never speak ___ to others.'
 },
-CLUE: { infrequent: 'not often', interstate: 'a highway between states', unchanged: 'not changed', reaction: 'what you do back when something happens', interview: 'to ask someone questions', action: 'something you do' },
+CLUE: { infrequent: 'not often', interstate: 'a highway between states', unchanged: 'not changed', reaction: 'what you do when something happens', interview: 'to ask someone questions', action: 'something you do' },
 RHY: [ ['blind', ['unkind', 'behind'], ['blend', 'action']], ['badly', ['sadly', 'madly'], ['bodily', 'interview']], ['fraction', ['action', 'traction'], ['fiction', 'kindly']], ['state', ['interstate', 'late'], ['stake', 'sadly']], ['blindly', ['kindly', 'unkindly'], ['blandly', 'happily']] ],
 warm: [ ['route', 'The bus takes a long route.'], ['flour', 'We bake with flour.'] ],
 review: [ ['carefully', 'Carry it carefully.'], ['incorrect', 'That answer is incorrect.'] ],
@@ -43,7 +43,7 @@ teach: [
  { label: 'suffix', title: 'Now <em>action</em>.', parts: ['act', 'ion'], notes: ['Base word: <b>act</b>.', 'Suffix <b>ion</b>: says /shun/ here.'], end: 'act + ion: action.' },
  { label: 'both', title: 'Now <em>unhappily</em>.', parts: ['un', 'happ', 'i', 'ly'], notes: ['Prefix <b>un</b>: not.', 'Base word: <b>happy</b>. Keep happ.', 'Change y to <b>i</b>.', 'Suffix <b>ly</b>.'], end: 'un + happy + ly: unhappily.' }
 ],
-who: { kind: 'who', say: 'How do you spell "interview"? Who’s right?', show: '<p class="spsent">The paper will ___ our principal.</p>',
+who: { kind: 'who', say: 'How do you spell "interview"? Who’s right?', show: '<p class="spsent">We will ___ the new rebbe for the paper.</p>',
  opts: [ { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp', say: 'interview' }, { name: 'Tzvi Hirsch', pic: '/pics/core-c45-cast-tzvi.webp', say: 'intervew' } ], right: 0, c: 'innerview',
  why: 'inter + view. Keep view whole: <b>interview</b>.', pay: 'Binyamin kept view whole!', hint: 'It is inter, plus which word?' },
 we3: { w: 'sadly', hint: 'Spell it: sad, then ly.' },
