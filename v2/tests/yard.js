@@ -41,7 +41,7 @@ module.exports = async function (browser) {
       return r.abort(); });
     const tag = w + 'x' + h + ' ' + lv;
     try {
-      await pg.goto('http://v2.test/games/yard/index.html?lv=' + lv); await pg.waitForFunction(() => window.__yard, null, { timeout: 60000 });
+      await pg.goto('http://v2.test/games/yard/index.html?lv=' + lv); await pg.waitForFunction(() => window.__yard && window.__yard.state().R, null, { timeout: 90000 });   /* past a yard's story opening (M3) */
       let missed = 0, sent = 0, sawWhy = false, seenMiss = false, keyOnPage = false; const seen = {}; let twice = false;
       for (let k = 0; k < orders; k++) {
         await pg.waitForFunction(() => { const s = window.__yard.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
@@ -104,6 +104,11 @@ module.exports = async function (browser) {
           for (let j = 0; j < g; j++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="1"]'); }
         else if (it.op === 'join' || it.op === 'place' || it.op === 'build') { const g = it.op === 'build' ? String(it.d[0]).padStart(3, '0').split('').map(Number) : it.d.slice(0, 3), ks = g.length === 4 ? ['m', 'h', 't', 'o'] : ['h', 't', 'o'];   /* he loads the tens and ones (The Quarry: the cubes first) */
           for (let j = 0; j < g.length; j++) for (let c = 0; c < g[j]; c++) await pg.click('.yd-pm[data-k="' + ks[j] + '"][data-d="1"]'); }
+        else if (it.op === 'div' && /^V[356]$/.test(it.lv)) {   /* M3: the long-division board: he writes each answer digit over its place; the left over comes from his work */
+          const r = String(B.judge(it.lv, it.i, '').right).split(' R '), A = String(it.d[0]), b = Number(it.d[1]); let s0 = 0, part = +A[0]; while (s0 < A.length - 1 && part < b) { s0++; part = part * 10 + +A[s0]; }
+          if (!await pg.$('.yd-ld')) out.fails.push('Yard taps ' + lv + ': no long-division board');
+          for (const c of r[0].padStart(A.length - s0, '0')) await pg.click('.yd-key[data-k="' + c + '"]');
+          const left = await pg.evaluate(() => ((document.querySelector('.yd-ldr b') || {}).textContent || '').trim()); if (left !== r[1]) out.fails.push('Yard taps ' + lv + ': the board left ' + left + ', the answer is R ' + r[1]); }
         else if (it.op === 'div') { const r = String(B.judge(it.lv, it.i, '').right).split(' R ');   /* he writes how many each, then what is left */
           for (let j = 0; j < 2; j++) { await pg.click('.yd-pile[data-i="' + j + '"]'); for (const c of r[j]) await pg.click('.yd-key[data-k="' + c + '"]'); } }
         else if (it.op === 'big') { const cols = await pg.$('.yd-cols'), r = String(B.judge(it.lv, it.i, '').right).replace(/\D/g, '');   /* M5/M6 (seat M3): a column board, filled from the ones column left */
