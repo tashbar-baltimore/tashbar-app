@@ -320,5 +320,17 @@
   };
   /* J4 review 3 MUST 5: what the guide says aloud never reads a symbol: the speaker emoji is 'the speaker', a sound in slashes is just the sound */
   function spoken(t) { return String(t || '').replace(/\u{1F50A}/gu, 'the speaker').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?/gu, '').replace(/\/([a-z]+)\//gi, '$1').replace(/\b([aeiouy])_e\b/gi, '$1 with a silent e').replace(/___/g, 'blank').replace(/\s{2,}/g, ' ').trim(); }
-  window.SNOWHELP = { spoken: spoken, prompt: prompt, why: why, missSay: missSay, remember: remember, howTo: howTo, sounds: sounds, safe: safe, rule: rule, said: said, BEATS: BEATS, esc: esc };
+  /* THE SEND-BACK (WS7, TEACH-PRACTICE-DEEPEN F4): what kind of mistake this miss was, so the same mistake twice can send him back to the
+     teaching. Sort: the pile he took for the right pile. Find: the part he was asked for. Read, spell and the rest: the unit's part (or the
+     word part) the right word has and his pick does not; else the word itself (the same gate missed twice). */
+  function mistake(it, a) { var c = String(it.chosen || '').toLowerCase(), la = String(a || '').toLowerCase(), k = it.kind;
+    if (k === 'sort') return it.lv + ':sort:' + c + '>' + la;
+    if (k === 'find') return it.lv + ':find:' + String(it.word).toLowerCase();
+    var p = /^(read|spell|non)$/.test(k) && /^[a-z]+$/.test(la) && /^[a-z]+$/.test(c) ? missPile(it.lv, la, c) : ''; if (p) return it.lv + ':' + k + ':part ' + p;
+    /* one sound swapped for another (flat read as flit: i for a; rain spelled ran: a for ai) is the same mistake on any word */
+    if (/^(read|spell|non)$/.test(k) && /^[a-z]+$/.test(la) && /^[a-z]+$/.test(c)) { var A = sounds(la), C = sounds(c), dif = [];
+      if (A.length === C.length) A.forEach(function (x, j) { if (x !== C[j]) dif.push(j); });
+      if (dif.length === 1 && !/[()]/.test(A[dif[0]] + C[dif[0]])) return it.lv + ':' + k + ':sound ' + C[dif[0]] + ' for ' + A[dif[0]]; }
+    return it.lv + ':' + k + ':word ' + la; }
+  window.SNOWHELP = { spoken: spoken, prompt: prompt, why: why, missSay: missSay, remember: remember, howTo: howTo, mistake: mistake, sounds: sounds, safe: safe, rule: rule, said: said, BEATS: BEATS, esc: esc };
 })();

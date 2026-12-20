@@ -29,7 +29,7 @@ module.exports = async function (browser) {
   (win.SNOW_WS || []).forEach((r) => r.items.forEach((d, i) => { if (d[0] === 'sort') d.slice(2).forEach((x) => { if (/\/\//.test(x) || x.length > 12) out.fails.push('Snowline ' + r.id + '#' + i + ': gate label "' + x + '" is broken or too long to read (LABEL in mk-ws.js)'); }); }));
   let n = 0, bad = [];
   /* J4 review 2: How to do it for a vowel sort never names one vowel (G1U3 cat got 'Short o, like octopus'); and no spoken prompt reads an emoji */
-  for (const G of [1, 2, 4, 5]) { const wv = {}; ['ws-bank.js', 'bank.js', 'help.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(wv, { search: '?m=' + G }, { getItem() { return null; }, setItem() {} }));
+  for (const G of [1, 2, 4, 5, 6, 7]) { const wv = {}; ['ws-bank.js', 'bank.js', 'help.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(wv, { search: '?m=' + G }, { getItem() { return null; }, setItem() {} }));
     let bv = 0, be = 0, ex = '';
     wv.SNOWBANK.levels.forEach(l => l.items.forEach((d, i) => { const it = wv.SNOWBANK.item(l.id, i), a = wv.SNOWBANK.judge(l.id, i, '').right;
       { const H = wv.SNOWHELP, said = [H.prompt(it).say, H.howTo(it).steps.join(' '), H.missSay(it, a)].map(H.spoken).join(' ');   /* J4 review 3: every spoken line, as game.js says it (SP) */
@@ -42,7 +42,7 @@ module.exports = async function (browser) {
     else out.oks.push('Snowline mountain ' + G + ': no How to do it names a wrong vowel; no spoken emoji'); }
   /* J4 review 4: How to do it from the question card never names the right gate (instruction words like 'word', 'pick' aside), a blanked sort
      never prints its hidden word, and a sound-alike sort is never blanked (weigh / way, pair / pear) */
-  for (const G of [1, 2, 4, 5]) { const wv = {}; ['ws-bank.js', 'bank.js', 'help.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(wv, { search: '?m=' + G }, { getItem() { return null; }, setItem() {} }));
+  for (const G of [1, 2, 4, 5, 6, 7]) { const wv = {}; ['ws-bank.js', 'bank.js', 'help.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(wv, { search: '?m=' + G }, { getItem() { return null; }, setItem() {} }));
     const INSTR = ['word', 'pick', 'ski', 'gate', 'gates', 'that', 'each', 'one', 'say', 'right', 'the', 'find'], esc2 = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     let nk = 0, ex = '';
     wv.SNOWBANK.levels.forEach(l => l.items.forEach((d, i) => { const it = wv.SNOWBANK.item(l.id, i), k = wv.SNOWBANK.judge(l.id, i, '').right; if (!k) return;
@@ -76,7 +76,7 @@ module.exports = async function (browser) {
   /* units the maker gives no sort on purpose (mk-ws.js NOSORT: every card said two ways with no sentence) */
   const NOSORT = new Function('return ' + /const NOSORT = (\{[^}]*\});/.exec(fs.readFileSync(path.join(D, 'mk-ws.js'), 'utf8'))[1])();
   const NOFIT = new Function('return ' + /const NOFIT = (\{[^}]*\});/.exec(fs.readFileSync(path.join(D, 'mk-ws.js'), 'utf8'))[1])();
-  for (const G of [1, 4, 5]) { const w4 = {}; ['ws-bank.js', 'bank.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(w4, { search: '?skill=WS.G' + G + '.U03' }, { getItem() { return null; }, setItem() {} }));
+  for (const G of [1, 4, 5, 6, 7]) { const w4 = {}; ['ws-bank.js', 'bank.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(w4, { search: '?skill=WS.G' + G + '.U03' }, { getItem() { return null; }, setItem() {} }));
     const B4 = w4.SNOWBANK, u4 = Object.keys(WSG).sort((a, b) => a - b).reduce((a, k) => a.concat(WSG[k] || []), []).filter(r => r.lesson && r.lesson.indexOf('/g' + G + '-words/') === 0).map(r => r.lesson.match(/ws(\d+[bc]?)\.html$/)[1].toUpperCase());   /* wherever the map lists them (Unit 16b sits after Level 2, Unit 1; 1G 2026-12-18) */   /* the skill map's order: Level 1 has packet units 5b, 8b, 8c, 9b, 16b between the numbered ones */
     if (B4.mountain !== G || !u4.length || B4.levels.map(l => l.id).join(' ') !== u4.map(n => 'G' + G + 'U' + n).join(' ')) out.fails.push('Snowline Level ' + G + ': levels ' + B4.levels.map(l => l.id).join(' ') + ' do not follow the units');
     let n4 = 0; const bad4 = [];
@@ -87,6 +87,12 @@ module.exports = async function (browser) {
         if (it.gates.indexOf(a) < 0 || new Set(it.gates).size !== it.gates.length || it.gates.length < 2) bad4.push(l.id + '#' + i + ' gates');
         const p = H.prompt(it); if (!p.say || !H.remember(it, a) || !H.missSay(it, a) || !H.howTo(it).steps.length) bad4.push(l.id + '#' + i + ' help'); }); });
     if (bad4.length) out.fails.push('Snowline Level ' + G + ': ' + bad4.length + ' problems, e.g. ' + bad4.slice(0, 5).join('; ')); else out.oks.push('Snowline Level ' + G + ' mountain: ' + B4.levels.length + ' levels in unit order, ' + n4 + ' items, every key on a gate, help for every item'); }
+  /* WS7 send-back (F4): one key for one kind of mistake (sort: the pile he took for the pile it is; read: the sound or part he swapped), and the game posts it and teaches again on the second */
+  { const w6 = {}; ['ws-bank.js', 'bank.js', 'help.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(w6, { search: '?m=4' }, { getItem() { return null; }, setItem() {} }));
+    const B6 = w6.SNOWBANK, H6 = w6.SNOWHELP, src = fs.readFileSync(path.join(D, 'game.js'), 'utf8'); let sorts = 0, same = 0, bad6 = [];
+    B6.levels.forEach(l => { const seen = {}; l.items.forEach((d, i) => { if (d[0] !== 'sort') return; const it = B6.item(l.id, i), a = B6.judge(l.id, i, '').right, c = it.gates.find(g => g !== a); it.chosen = c; const k = H6.mistake(it, a); sorts++; if (!k || k.indexOf(l.id + ':') !== 0) bad6.push(l.id + '#' + i); if (seen[k]) same++; seen[k] = 1; }); });
+    if (bad6.length || !same || !/type: 'half-teach'/.test(src) || !/The same mistake again/.test(src) || !/function comeback/.test(src)) out.fails.push('Snowline send-back: mistake keys ' + bad6.slice(0, 3).join(' ') + ', repeats ' + same + ', half-teach/teach card/comeback in game.js');
+    else out.oks.push('Snowline send-back: ' + sorts + ' Level 4 sorts keyed by the pile mixed up (' + same + ' repeats share a key); game.js posts half-teach, teaches again, brings units back at 2 and 4 weeks'); }
   if (B.level('L3') && !/Keep the y/.test(H.howTo(B.item('L3', 0)).steps.join(' '))) bad.push('L3 How to do it never says to keep the y after a vowel');
   if (n < 400) out.fails.push('Snowline bank: only ' + n + ' items (want 400+)');
   if (bad.length) out.fails.push('Snowline bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Snowline bank: ' + B.levels.length + ' levels in order (' + wsl.length + ' Word Study units first), ' + n + ' items, every key on a gate, help for every item');

@@ -10,7 +10,7 @@
      G3c  a choice set the page shows in a fixed order whose right answer sits in the same place every item, or in 75%+ of 20+ items
           (MISTAKES 3c, 97; Quiz Show: the choices a question says aloud, "The keys, the pad, or the screen?")
    Usage: node docs/v2-all/program/game-mistakes.js [game ...] [-v] [--json] [--md docs/v2-all/GAME-MISTAKE-CHECKS.md]
-   games: case switch-yard sky-bridges yard snowline river flight market bakery word-tower quiz-show midbar-dash harbour. Exit 1 when anything is found. */
+   games: case switch-yard sky-bridges focus-cart yard snowline river flight market bakery word-tower quiz-show midbar-dash harbour. Exit 1 when anything is found. */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..'), G = path.join(ROOT, 'v2', 'app', 'games');
 const args = process.argv.slice(2), V = args.includes('-v'), JSON_OUT = args.includes('--json');
@@ -19,9 +19,10 @@ const want = args.filter((a, i) => !/^-/.test(a) && !(mdAt >= 0 && i === mdAt + 
 
 /* a fixed seed, so the kit never flips on luck (banks that shuffle use Math.random) */
 function seeded(s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
-function load(g, files, name) {
+function load(g, files, name, search) {
   const M = Object.create(Math); M.random = seeded(12345);
   const w = { Math: M, console: { log() {}, warn() {}, error() {} } }; w.window = w; w.self = w;
+  if (search) { w.location = { search }; w.localStorage = { getItem() { return null; }, setItem() {} }; w.URLSearchParams = URLSearchParams; }   /* Snowline: one mountain per ?m= (WS7) */
   const ctx = vm.createContext(w);
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(G, g, f), 'utf8'), ctx, { filename: g + '/' + f });
   if (!w[name]) throw new Error(name + ' not set');
@@ -50,6 +51,11 @@ const GAMES = {
         if (ch) for (const o of ch) if (B.judge(l.id, i, o).ok) right = txt(o);
         if (right == null) { const j = B.judge(l.id, i, '\u0000'); right = txt(j && j.right); }
         return { q: it.kind === 'ex' ? txt(it.t) : `${it.a} ${it.op} ${it.b}`, right, choices: ch ? ch.map(txt) : null, fixed: false, math: true }; }).filter(Boolean) }; }); },
+  /* The Fruit Cart (C-FOCUS): the Sky Bridges facts; each row is the right value and 2 real-mistake look-alikes (FOCUS.lures), shuffled */
+  'focus-cart': () => { const B = load('focus-cart', ['../sky-bridges/bank.js', '../../stage/focus.js', 'bank.js'], 'CARTBANK');
+    return B.levels.map(l => ({ id: l.id, name: l.name, items: range(l.count).map(i => { const it = B.item(l.id, i); if (!it) return null;
+      const ch = B.choices(l.id, i, 3); let right = null; for (const o of ch) if (B.judge(l.id, i, o).ok) right = txt(o);
+      return { q: `${it.a} × ${it.b}`, right, choices: ch.map(txt), fixed: false, math: true }; }).filter(Boolean) })); },
   /* The Harbour Pilot: items are drawn fresh each round (he fills the lock or types the number; no choices to tap) */
   'harbour': () => { const B = load('harbour', ['bank.js'], 'HARBANK');
     return B.levels.map(l => ({ id: l.id, name: l.name, drawn: true, items: range(60).map(i => { const it = B.item(l.id, i); if (!it) return null;
@@ -58,10 +64,11 @@ const GAMES = {
     return B.levels.map(l => { const c = (B.level(l.id) || {}).count || 0;
       return { id: l.id, name: l.name, items: range(c).map(i => { const it = B.item(l.id, i); if (!it) return null;
         return { q: l.op + ' ' + JSON.stringify(it.d), right: txt(B.judge(l.id, i, '\u0000').right), math: true }; }).filter(Boolean) }; }); },
-  'snowline': () => { const B = load('snowline', ['ws-bank.js', 'bank.js'], 'SNOWBANK');
-    return B._all().map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i), b = B.item(l.id, i), c = B.item(l.id, i); if (!a) return null;
+  /* WS7 2026-12-20: every Word Study mountain (Levels 1, 2, 4-7 ...), not only the default one */
+  'snowline': () => [1, 2, 3, 4, 5, 6, 7, 8].reduce((all, m) => { const B = load('snowline', ['ws-bank.js', 'bank.js'], 'SNOWBANK', '?m=' + m); if (B.mountain !== m) return all;
+    return all.concat(B._all().filter(l => !all.some(x => x.id === l.id)).map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i), b = B.item(l.id, i), c = B.item(l.id, i); if (!a) return null;
       const fixed = JSON.stringify(a.gates) === JSON.stringify(b.gates) && JSON.stringify(b.gates) === JSON.stringify(c.gates);
-      return { q: a.kind + ': ' + txt(a.word) + ' ' + a.extra.map(txt).join(' '), right: txt(B.judge(l.id, i, '\u0000').right), choices: a.gates.map(txt), fixed }; }).filter(Boolean) })); },
+      return { q: a.kind + ': ' + txt(a.word) + ' ' + a.extra.map(txt).join(' '), right: txt(B.judge(l.id, i, '\u0000').right), choices: a.gates.map(txt), fixed }; }).filter(Boolean) }))); }, []),
   'river': () => { const B = load('river', ['bank.js'], 'RIVERBANK');   /* The River Run (G-WATER): a 'spot' rope's channels sit at their places on the number line (the place is the answer), a 'pick' rope's boards are shuffled */
     return B.levels.map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i), b = B.item(l.id, i), c = B.item(l.id, i); if (!a) return null;
       const fixed = JSON.stringify(a.keys) === JSON.stringify(b.keys) && JSON.stringify(b.keys) === JSON.stringify(c.keys);
