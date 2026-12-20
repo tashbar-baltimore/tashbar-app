@@ -227,7 +227,7 @@ function passedRope(ok) {
     const j = fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : (it.i + 1) % L.items.length;
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 6, it: B.item(it.lv, j), more: true });
   }
-  const qc = $('#card'); if (qc) qc.style.visibility = 'hidden';
+  const qc = $('#card'); if (qc && innerWidth < 700) qc.style.visibility = 'hidden';   /* review 3: on a wide screen the question stays up while he reads why */
   const run = R, on = () => { if (R === run) { W.free(); const c = $('#card'); if (c) c.style.visibility = ''; setTimeout(() => { if (R === run) whenClear(next); }, 1300); } };
   const line = it.v.why;
   K.miss({ line, go: R.sendBack ? 'Show me how' : 'Row on', onGo: R.sendBack ? () => howTo(it, on, it.v) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on, it.v); } });

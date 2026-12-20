@@ -5,6 +5,11 @@
    The sort hides the ending: he must ask "is the first part a whole word?". Builds on: Unit 24. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws28', skill: 'I can choose able or ible.', builds: 'Unit 24: less and ness', teams: 'able|ible',
+scene: { pic: '/pics/ws5-u28-yardsale.webp', alt: 'Avrumi and Tzvi set out a yeshiva yard sale on the lawn; a lamp, books, a toy truck, glasses and an armchair have blank tags',
+ /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
+ places: [{ x: 43, y: 66, w: 20, h: 14 }, { x: 66, y: 64, w: 20, h: 14 }, { x: 89, y: 56, w: 20, h: 14 }],
+ at: { x: 55, y: 90, w: 58 },
+ grows: { pieces: ['/pics/ws5-u28-tag.webp'], size: 5, n: 6, path: [[6,90], [30,90], 0] } },
 say: { enjoyable: 'enjoy + able', breakable: 'break + able', favorable: 'favor + able', respectable: 'respect + able', affordable: 'afford + able', laughable: 'laugh + able', comfortable: 'comfort + able', honorable: 'honor + able', suitable: 'suit + able', unreasonable: 'un + reason + able',
  likable: 'like: drop e, + able', lovable: 'love: drop e, + able', usable: 'use: drop e, + able', unbelievable: 'un + believe: drop e, + able', bearable: 'bear + able',
  possible: 'poss + ible', invisible: 'in + vis + ible', sensible: 'sense: drop e, + ible (learn it)', convertible: 'convert + ible (learn it)', collapsible: 'collapse: drop e, + ible (learn it)', capable: 'cap + able (learn it)',

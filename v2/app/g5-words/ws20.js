@@ -4,6 +4,11 @@
    Some action words take ance (attend, attendance; appear, appearance), but others take ence (depend, dependence); if you do not know an ant or ent word, learn the ending. balance, substance and ambulance: learn them. Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws20', skill: 'I can choose ance or ence.', builds: 'Unit 17: prefixes (parts added to a word)', teams: 'ance|ence|ear|or|ur|ll|ss',
+scene: { pic: '/pics/ws5-u20-hatzalah.webp', alt: 'A volunteer shows Avrumi and Binyamin a shelf of kit bags with blank tags beside an ambulance',
+ /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
+ places: [{ x: 86, y: 22, w: 22, h: 16 }, { x: 34, y: 32, w: 22, h: 16 }],
+ at: { x: 50, y: 90, w: 60 },
+ grows: { pieces: ['/pics/ws5-u20-bag.webp'], size: 6, n: 6, path: [[22,72], [32,52], 0] } },
 say: { distance: 'distant → distance', importance: 'important → importance', ignorance: 'ignorant → ignorance', brilliance: 'brilliant → brilliance', radiance: 'radiant → radiance', resistance: 'resistant → resistance', reluctance: 'reluctant → reluctance', hesitance: 'hesitant → hesitance', assistance: 'assist + ance (assistant → assistance)',
  attendance: 'attend + ance', performance: 'perform + ance', disturbance: 'disturb + ance', appearance: 'appear + ance', balance: 'bal · ance (learn it)', substance: 'sub · stance (learn it)', ambulance: 'am · bu · lance (learn it)',
  absence: 'absent → absence', dependence: 'dependent → dependence', residence: 'resident → residence', persistence: 'persistent → persistence',

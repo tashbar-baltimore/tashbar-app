@@ -4,6 +4,11 @@
    The spelling never changes, so learn each word once. Sorted by which part is loud for the meaning on the card (review WS-G5-D: not by its letters). Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws18', skill: 'I can spell homographs: one spelling, two meanings.', builds: 'Unit 17: prefixes', teams: 'con|com|pro|per|re|ex|en|in|ar|er|ur|ct|ch',
+scene: { pic: '/pics/ws5-u18-stage.webp', alt: 'Tzvi stands on a school stage before a Chanukah play, a blank banner above him and a spotlight at the side',
+ /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
+ places: [{ x: 44, y: 12, w: 30, h: 16 }, { x: 79, y: 12, w: 30, h: 16 }],
+ at: { x: 62, y: 12, w: 58 },
+ grows: { pieces: ['/pics/ws5-u18-light.webp'], size: 6, n: 8, path: [[30,4], [94,4], 0] } },
 say: { contest: 'con · test', content: 'con · tent', combat: 'com · bat', compact: 'com · pact', conduct: 'con · duct', contract: 'con · tract', conflict: 'con · flict',
  protest: 'pro · test', permits: 'per · mits', present: 'pres · ent (s says /z/)', rebel: 'reb · el', refuse: 're · fuse (One meaning is trash!)', research: 're · search',
  excuse: 'ex · cuse', extract: 'ex · tract', entrance: 'en · trance', insert: 'in · sert',
