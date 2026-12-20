@@ -68,8 +68,21 @@ Fixed after it (2026-12-20):
 - end card "12 ropes right"; plain first hint.
 Still open: recorded voices (9); painted scenery/finale/map (art order GAME-RIVER-1); the teacher's view of the look-alikes (F-LOOP F7).
 
+## Review 5 (docs/v2-gallery/reviews/river-rev5.json): scores 3,4,4,3,4,4,4,4,4,4,4; pairs 4,4,4,4 (fun and feel 4)
+Fixed after it (2026-12-20):
+- each channel is one gold arch;
+- "Show me how" draws this rope (marks, the right place green, his choice red);
+- the gorge walls close in rope by rope;
+- bigger boards in the mist on phones;
+- no sevenths or ninths;
+- take-away ropes 0 to 1;
+- best streak capped at the ropes;
+- hints match the rope kind; item 76 line fixed.
+Under 4 and waiting on art (GAME-RIVER-1): story (its own finale and on-the-way paintings) and graphics (painted backdrop).
+Also waiting: the teacher's view of P.slips waits on F-LOOP F7.
+
 ## Next step (exact)
-1. Fresh review 5 (a NEW reviewer) -> `docs/v2-gallery/reviews/river-rev5.json`; fix every point under 4.
+1. Fresh review 6 (a NEW reviewer) on the rev6 shots (the gorge captured at last); then, while art GAME-RIVER-1 is out, build chapter 2 (ufr6 mfr6 dfr6).
 2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9); painted river map/title/payoffs wait
    on order GAME-RIVER-1. DONE since: the Sefer Torah rides on the deck (library picture kkriyah-torah, a sprite at the stern);
    plain words on the map and end card ("pass", not "mark"; "Calm water (no speed-up, no crates)"); W4 gorge checked at 390 (9 right, 0 errors).

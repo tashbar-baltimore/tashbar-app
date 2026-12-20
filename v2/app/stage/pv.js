@@ -231,7 +231,9 @@
     return PV.whyNum(it.n, ans);
   };
   /* feedback line */
-  PV.fb = function (cls, html, speak) { var f = $('#fb'); if (!f) return; f.className = 'st-fb ' + cls; f.innerHTML = html; if (speak !== false) STAGE.speak(html); };
+  PV.fb = function (cls, html, speak) { var f = $('#fb'); if (!f) return; f.className = 'st-fb ' + cls; f.innerHTML = html; if (speak !== false) STAGE.speak(html);
+    /* the message must be on the screen (audit 2026-12-20: on a 1366x768 Chromebook the red message of a spelling miss sat below the fold) */
+    if (f.getBoundingClientRect && f.scrollIntoView) { var r = f.getBoundingClientRect(), vh = window.innerHeight || 768; if (r.bottom > vh || r.top < 0) f.scrollIntoView({ block: 'nearest' }); } };
   PV.info = function (html) { PV.fb('info', html); };
 
   /* THE RUNNER: screens in order; a screen is {sec, label, run(next)} */
@@ -1130,13 +1132,18 @@
     }
     if (it.kind === 'spell') {   /* WORD STUDY: hear a word (or read a clue) and spell it. Tap a letter tile to put it in the next empty box; tap a box to take its letter back; Check.
          it.n = the word; it.tiles = the letter tiles (default: the word's letters + 3 decoys, shuffled); it.hear = what the guide reads ("sat. Dan sat down. sat."); it.sent = a sentence with ___ (optional); it.clue = a meaning clue (optional) */
-      var wd = String(it.n), tl = it.tiles || PV.tilesFor(wd), sx = [], hear = it.hear || wd, nb = it.chunk ? (it.boxes || 1) : Math.max(wd.length, it.boxes || 0);   /* it.chunk: the tiles are word parts (con, vert), one part per box (Word Study 6-8, WS6) */   /* it.boxes: more boxes than letters, so the boxes do not give away the word's length */
+      var wd = String(it.n), tl = it.tiles || PV.tilesFor(wd), sx = [], hear = it.hear || wd, nb = it.chunk ? (it.boxes || 1) : Math.max(wd.length, it.boxes || 0);
+      /* A GROWING LINE (audit 2026-12-20: "cat" showed 5 boxes right after Watch me taught 3 sounds, 3 boxes): when a maker asks for more
+         boxes than letters so the count does not give the word away, he sees one box per letter he has put, plus one empty box for the next.
+         The sound boxes of Watch me stay the only boxes whose number means something. */
+      var grow = !it.chunk && (it.boxes || 0) > wd.length, nbMax = nb;
+      var nbNow = function () { if (!grow) return nb; var last = -1; for (var i = 0; i < nbMax; i++) if (sx[i] != null) last = i; return Math.min(nbMax, last + 2); };   /* it.chunk: the tiles are word parts (con, vert), one part per box (Word Study 6-8, WS6) */   /* it.boxes: more boxes than letters, so the boxes do not give away the word's length */
       it.tiles = tl;
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.sent ? '<p class="spsent">' + it.sent.replace('___', '<span class="spgap">' + (it.boxes ? '_____' : wd.replace(/./g, '_ ')) + '</span>') + '</p>' : '') +
         (it.clue ? '<p class="spsent"><b>Clue:</b> ' + it.clue + '</p>' : '') + '<div id="spw"></div>');
       /* ON THE SCENE (Word Study 2026-12-20, check S1): it.at = {x, y, w} in % of the scene picture: the boxes sit on that thing in the
          scene (the sign, the jar's label, the door), so he writes the word onto the place where it belongs; tiles stay beside it. */
-      var onSc = null, boxH = function () { return '<div class="spboxes' + (onSc ? ' pv-onboxes' : '') + '">' + Array.apply(null, Array(nb)).map(function (c, i) { return '<button class="spbox' + (it.chunk ? ' chunk' : '') + (sx[i] != null ? ' on' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + (sx[i] != null ? tl[sx[i]] : '') + '</button>'; }).join('') + '</div>'; };
+      var onSc = null, boxH = function () { return '<div class="spboxes' + (onSc ? ' pv-onboxes' : '') + '">' + Array.apply(null, Array(nbNow())).map(function (c, i) { return '<button class="spbox' + (it.chunk ? ' chunk' : '') + (grow ? ' grow' : '') + (sx[i] == null && grow ? ' next' : '') + (sx[i] != null ? ' on' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + (sx[i] != null ? tl[sx[i]] : '') + '</button>'; }).join('') + '</div>'; };
       var drawSp = function () {
         if (onSc) onSc.innerHTML = '<div class="pv-onsc" style="left:' + it.at.x + '%;top:' + it.at.y + '%;width:' + (it.at.w || 40) + '%">' + boxH() + '</div>';
         $('#spw').innerHTML = '<div class="sphear"><button class="trade" id="sph">🔊 Hear it</button></div>' + (onSc ? '' : boxH()) +
@@ -1146,7 +1153,8 @@
         $$('[data-st]', $('#spw')).forEach(function (b) { b.onclick = function () { var e = -1; for (var i = 0; i < nb; i++) if (sx[i] == null) { e = i; break; } if (e < 0) return; sx[e] = +b.dataset.st; STAGE.tone([[560 + 40 * e, .05, .08, 'sine']]); drawSp(); }; });
         $$('[data-sx]', onSc || $('#spw')).forEach(function (b) { b.onclick = function () { var i = +b.dataset.sx; if (sx[i] == null) return; sx[i] = null; drawSp(); }; });
         $('#spk').onclick = function (e) { var got = ''; for (var i = 0; i < nb; i++) { if (sx[i] == null) { if (i < wd.length && !it.boxes) { PV.info('Fill every box.'); return; } continue; } got += tl[sx[i]]; } if (!got) { PV.info('Tap the letters.'); return; }
-          finish(got === wd, got, e.currentTarget, it.why); };
+          var okS = got === wd; $$('.spbox', onSc || $('#spw')).forEach(function (bx) { if (bx.textContent) bx.classList.add(okS ? 'good' : 'bad'); else if (grow) bx.remove(); });   /* the letters he put show right or wrong with the message (audit 2026-12-20: a wrong spelling stayed the 'put' colour under a red message) */
+          finish(okS, got, e.currentTarget, it.why); };
       };
       onSc = it.at ? $('#pvspots') : null; if (onSc && $('#pvsc')) $('#pvsc').classList.add('asking'); if (onSc && $('#spw')) $('#spw').parentNode.classList.add('pv-sponsc');   /* boxes are on the scene: a smaller clue picture and tiles keep Check on the screen (review 2026-12-20) */   /* after PV.show: the scene of THIS screen */
       drawSp(); setTimeout(function () { STAGE.speak(hear); }, 450); return;

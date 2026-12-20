@@ -75,7 +75,7 @@
     base.forEach(function (b, bi) {
       var a = b[0], d = b[1];
       [2, 3, 4].forEach(function (k) {
-        var A = a * k, D = d * k; if (D > 12 || !PARTS[D]) return;
+        var A = a * k, D = d * k; if (D > 12 || D === 9 || !PARTS[D]) return;   /* review 5: no ninths (efr5 never uses them) */
         var same = A + '/' + D + ' is ' + a + '/' + d + '.';
         /* (a) the rope is cut in d big parts; he steers to A/D: the same place as a/d */
         push(W1, { kind: 'spot', h: 2, t: 'Steer to ' + A + '/' + D + '.', say: 'Steer to ' + sayF(A, D) + '.', line: rope(1, d), right: N(a, d), cands: [
@@ -89,9 +89,9 @@
           why: a + '/' + d + ' = ' + A + '/' + D + ': multiply the top and the bottom by ' + k + '.' });
       });
       /* (c) which is equal? boards; the rope shows the truth after */
-      var k2 = bi % 2 ? 3 : 2; if (d * k2 > 12) k2 = 2; if (d * k2 > 12) return;
+      var k2 = bi % 2 ? 3 : 2; if (d * k2 > 12 || d * k2 === 9) k2 = 2; if (d * k2 > 12) return;
       push(W1, { kind: 'pick', h: 2, t: 'Steer to the one equal to ' + a + '/' + d + '.', say: 'Steer to the one equal to ' + sayF(a, d) + '.', line: rope(1, d * k2), right: N(a * k2, d * k2), cands: [
-        { x: N(a + 1, d + 1), slip: 'add', why: 'Adding 1 to top and bottom changes the size.' },
+        { x: N(a + 1, (d + 1) % 7 && (d + 1) !== 9 ? d + 1 : 0), slip: 'add', why: 'Adding 1 to top and bottom changes the size.' },
         { x: N(a, d * k2), slip: 'bottom', why: 'Only the bottom changed. Multiply the top too.' },
         { x: N(a * k2, d), slip: 'topx', why: 'Only the top changed. Multiply the bottom too.' }],
         why: a + '/' + d + ' = ' + (a * k2) + '/' + (d * k2) + ': the same place on the rope.' });
@@ -235,7 +235,7 @@
             why: a + ' + ' + b + ' = ' + s + ' ' + PARTS[d][1] + '. The bottom stays ' + d + '.' });
         }
         if (a > b && (a * 7 + b) % 3 !== 2 && nSub < 5) {
-          nSub++; push(W4, { h: 2, kind: 'spot', t: 'Steer to ' + a + '/' + d + ' − ' + b + '/' + d + '.', say: 'Steer to ' + sayF(a, d) + ' take away ' + sayF(b, d) + '.', line: rp, right: N(a - b, d, 'f'), cands: [
+          nSub++; push(W4, { h: 2, kind: 'spot', t: 'Steer to ' + a + '/' + d + ' − ' + b + '/' + d + '.', say: 'Steer to ' + sayF(a, d) + ' take away ' + sayF(b, d) + '.', line: rope(1, fine ? 2 * d : d), right: N(a - b, d, 'f'), cands: [
             { x: N(a + b, d, a + b > d ? 'm' : 'f'), slip: 'plus', why: 'That is plus. This one takes away.' },
             { x: N(a - b, 2 * d, 'f'), slip: 'bottoms', why: 'The bottom stays ' + d + '. Take away the tops only.' },
             { x: N(a - b + 1, d, 'f'), slip: 'count', why: 'Count again: ' + a + ' − ' + b + ' = ' + (a - b) + '.' }],
@@ -277,7 +277,7 @@
       push(W4, { kind: 'spot', h: 3, t: 'Steer to ' + m + ' − ' + b + '/' + d + '.', say: 'Steer to ' + say(N(w * d + a, d, 'm')) + ' take away ' + sayF(b, d) + '.', line: rope(3, d), right: N(n, d, 'm'), cands: [
         { x: N(w * d + b - a, d, 'm'), slip: 'flip', why: 'You took ' + a + ' from ' + b + '. Change it to ' + (w * d + a) + '/' + d + ' first.' },
         { x: N(n + d, d, 'm'), slip: 'wholes', why: m + ' is ' + (w * d + a) + '/' + d + '. Take ' + b + '/' + d + ' from that.' },
-        { x: N(n - 1, d, 'm'), slip: 'count', why: 'Count again: ' + (a + d) + ' − ' + b + ' = ' + (a + d - b) + '.' }],
+        { x: N(n - 1, d, 'm'), slip: 'count', why: 'Count again: ' + (w * d + a) + ' − ' + b + ' = ' + n + '.' }],
         why: m + ' = ' + (w * d + a) + '/' + d + '. ' + (w * d + a) + '/' + d + ' − ' + b + '/' + d + ' = ' + n + '/' + d + (n > d ? ' = ' + text(N(n, d, 'm')) : '') + '.' });
     });
   })();

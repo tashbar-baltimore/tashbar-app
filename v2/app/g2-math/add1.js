@@ -60,10 +60,10 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: on paper', run: function (sc) {
     var grid = function (rows) { return '<div class="addgrid">' + rows.map(function (r) { return '<span>' + r[0] + '</span><span>' + r[1] + '</span><span>' + r[2] + '</span>'; }).join('') + '</div>'; };
     worked(sc, 'Now on paper: <em>47 + 35</em>.', [[grid([['', '4', '7'], ['+', '3', '5'], ['', '', '']]), '47 + 35'], [grid([['', '4', '7'], ['+', '3', '5'], ['', '', '']]), '47 + 35'], [grid([['', '¹4', '7'], ['+', '3', '5'], ['', '', '2']]), '7 + 5 = 12'], [grid([['', '¹4', '7'], ['+', '3', '5'], ['', '8', '2']]), '1 + 4 + 3 = 8'], [grid([['', '¹4', '7'], ['+', '3', '5'], ['', '8', '2']]), '82']],
-      ['Line up tens over tens, ones over ones.', 'Ones first: 7 + 5 = 12. Write 2, trade the ten.', 'Tens: the traded 1, plus 4, plus 3 = 8.', 'The little 1 is the traded tray: <b>82</b>.'], '47 + 35 = 82');
+      ['Line up tens over tens, ones over ones.', 'Ones first: 7 + 5 = 12 ones. That is 1 ten and 2 ones.', 'Write the 2. Write the new ten as a little 1 over the tens.', 'Tens: the little 1, plus 4, plus 3 = 8 tens. <b>82</b>.'], '47 + 35 = 82');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
-    PV.ask(sc, { kind: 'build', n: 73, start: [0, 4, 6], bins: [0, 1, 1], counts: true, hint: true, say: 'This is 46. Add <em>27</em>. The glow helps.', why: why(46, 27), pay: '13 ones became a tray: 73.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'build', n: 73, start: [0, 4, 6], bins: [0, 1, 1], counts: true, hint: true, say: 'This is 46. Add <em>27</em>. The glow helps.', why: why(46, 27), pay: '13 ones: 10 make a new tray, 3 stay. 7 trays, 3 ones: 73.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['12 ones make 1 ten and 2 ones.', true];
     PV.ask(sc, { kind: 'who', say: '<em>47 + 35</em>. Who\'s right?', show: expr(47, 35),
