@@ -22,7 +22,7 @@ SENT: {
  chef: 'The ___ cooked the food for the wedding.', machine: 'The washing ___ is very loud.', brochure: 'The museum gave us a ___ with a map.', parachute: 'The ___ opened, and he floated down.', mustache: 'Zeidy has a white beard and ___.'
 },
 CLUE: { boutique: 'a small shop', unique: 'one of a kind', technique: 'a way of doing a skill', silhouette: 'a dark outline against light', brochure: 'a thin booklet with facts', palette: 'a board for mixing paint' },
-RHY: [ ['peek', ['unique', 'boutique'], ['unit', 'pick']], ['set', ['baguette', 'palette'], ['bag', 'sat']], ['clean', ['machine', 'green'], ['match', 'chin']] ],
+RHY: [ ['peek', ['unique', 'boutique'], ['unit', 'pick']], ['set', ['baguette', 'silhouette'], ['bag', 'palette']], ['clean', ['machine', 'green'], ['match', 'chin']] ],
 warm: [ ['compare', 'Let us compare the two maps.'], ['consequence', 'Getting wet was the consequence.'] ],
 review: [ ['bicycle', 'He rides his bicycle to school.'], ['evaluate', 'Evaluate the facts.'] ],
 heart: [ ['bouquet', 'He brought Bubby a bouquet of flowers.'], ['ballet', 'Ballet is a kind of dance.'] ],
