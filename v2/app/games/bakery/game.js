@@ -23,6 +23,8 @@
      (a movement of the pictures already here, at most 1 second, never the same twice in a row, a bigger one every 4th quick order in a row).
      No money for speed: the stage pays only for right answers. The painted clock on the bakery wall (core-c45-p-bakery, its face at 364,66 of
      1100x620) gets hands that move from 7 in the morning toward candle lighting as each order goes out: never a timer on him. */
+  var AWAY = { B3C: { bg: '/pics/game-e4-housefront-3.webp', line: 'Out front: the trays go to the shul.' },
+    B3D: { bg: '/pics/core-c45-b5-ch10.webp', line: 'In the back room with Reb Shimon.' } };
   var FAST_MS = 6000, TRICKS = ['Spin!', 'Toss!', 'Flip!', 'Hop!', 'Twirl!'], BIG = 'Big toss!', STREAK = ['3 in a row!', 'On fire!', 'The line is flying!', 'Unstoppable!'];
   var SENT = 0; try { SENT = +localStorage.getItem('bk-sent') || 0; } catch (e) {}
   var RUN = 8, FINAL = 3, PR = 100;   /* 8 orders a morning, the last 3 the big Shabbos orders; the pie has radius 100 in its own drawing */
@@ -70,14 +72,15 @@
     var l = B.by[lv]; if (!l) return map();
     S.mount({ grower: { label: 'Orders', slots: RUN }, key: 'bakery' });
     R = { lv: lv, l: l, queue: order(l), done: 0, firsts: 0, crumbs: 0, final: false, k: 0, zoom: 0, last: '', surp: 2 + Math.floor(Math.random() * 3), gold: [] };   /* REV2: one rush order each morning (order 3, 4 or 5): a golden box for a first-try right */
-    $('#ui').innerHTML = '<div class="bk-play" id="play"><div class="bk-bg" style="background-image:url(' + PIC.shop + ')"></div>' +
+    var away = AWAY[lv];   /* REV2: B3C and B3D play in a second place (out front, the back room) */
+    $('#ui').innerHTML = '<div class="bk-play' + (away ? ' bk-away bk-away-' + lv : '') + '" id="play"><div class="bk-bg" style="background-image:url(' + (away ? away.bg : PIC.shop) + ')"></div>' +
       '<div class="bk-clock" id="clock" aria-hidden="true"><i class="h"></i><i class="m"></i></div><div class="bk-steam"><i></i><i></i><i></i></div>' +
       '<div class="bk-top"><div id="hud"></div><div class="bk-tag" id="tag"></div></div>' +
       '<img class="bk-tzbig" id="tzb" src="' + PIC.tzst + '" alt="Tzvi Hirsch at the counter">' + '<i class="bk-walk" id="walk" style="background-image:url(' + PIC.family + ')"></i><div class="bk-trick" id="trick"></div>' +
       '<div class="bk-counter" id="counter"></div>' +
       '<div class="bk-shelf" id="shelf" aria-label="Orders sent"></div></div>';
     hud(); place(); clock(); if (K) K.music.play('game-music-city');
-    S.banner('<b>' + esc(l.name) + '.</b> ' + (innerWidth < 600 ? '' : 'Make every order fair.'));
+    S.banner('<b>' + esc(l.name) + '.</b> ' + (away ? away.line : innerWidth < 600 ? '' : 'Make every order fair.'));
     setTimeout(next, 1500);
   }
   /* the morning's 8 orders: shuffled, but never the same kind 3 times in a row when the level has more than one kind */
