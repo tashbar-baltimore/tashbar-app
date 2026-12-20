@@ -4,7 +4,7 @@
    Her CVC packet order: the picture, first sound, middle sound, last sound, then the whole word. Our own sentences (6 words or fewer).
    Builds on: Kindergarten ABC (the sound of each letter). Engine: l1-unit.js. */
 L1U({
-id: 'g1-ws1', skill: 'I can hear, read and spell short a words.', builds: 'The ABC sounds (Kindergarten)',
+id: 'g1-ws1', scene: 'hop', skill: 'I can hear, read and spell short a words.', builds: 'The ABC sounds (Kindergarten)',
 game: { game: 'snowline', skill: 'WS.G1.U01' },
 v: 'a', known: [],
 words: ['cat', 'hat', 'mat', 'man', 'ran', 'can', 'map', 'cap', 'pan', 'bag', 'jam', 'sat'],

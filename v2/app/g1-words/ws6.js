@@ -3,7 +3,7 @@
    flag frog drum plum clap swim sled spin nest tent belt jump. Our own sentences (6 words or fewer).
    Builds on: Unit 5, short u. A blend is two sounds side by side; he says both. Engine: l1-unit.js (pattern mode). */
 L1U({
-id: 'g1-ws6', skill: 'I can hear, read and spell words with blends.', builds: 'Double endings (duck, bell)',
+id: 'g1-ws6', scene: 'snack', skill: 'I can hear, read and spell words with blends.', builds: 'Double endings (duck, bell)',
 game: { game: 'snowline', skill: 'WS.G1.U06' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['flag', 'frog', 'drum', 'plum', 'clap', 'swim', 'sled', 'spin', 'nest', 'tent', 'belt', 'jump'],
