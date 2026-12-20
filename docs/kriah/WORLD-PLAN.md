@@ -23,6 +23,19 @@
 - **Layers:** the reading stand's front edge as a separate transparent piece (the card slides in behind its lip, so it looks held); the room's "light" as one transparent sprite in an unlit and a lit version (the code places one per skill on spots the order marks); the room's door, outside, as a pair of separate leaves.
 - **Never:** people in the rooms; letters, words or numbers anywhere (the code writes names); crosses or symbols of other faiths (check crowns, domes, windows, stars: plain six-pointed or round stars only where a star is asked, and no five-pointed ones); statues of people or animals; anything frightening. Seforim show only plain gold spines.
 
+**EVERY PICTURE TEACHES ITS LAND (HoS 2026-12-20, binding on every picture, room, door, icon and landscape).** His words: "Everything
+about each part of the journey should be pegging to the lesson. If they're learning nekudos, there should be nekudos art and eggs, and
+every type of [nekudah] should be embedded in the artwork and in the landscape. Everything that can should be teachable, while keeping
+it magnificent." So: (1) each land's room, door, icons and outdoor landscape are designed from that land's list of letters, nekudos and
+skills (course.js); (2) each nekudah it teaches lives in the scene as a real object of EXACTLY its shape, in its place under/over where a
+letter would be: Segol three eggs in a nest (two on top, one below), Tzeirei two eggs or lanterns side by side, Chirik one pearl/seed/stone,
+Patach a plank/bench/oar lying flat, Kometz a small T (little table or stool), Cholam one star or moon high on the left, Kubutz three stepping
+stones down on a slant, Sh'va two dots one above the other; (3) letters are never painted in: the art has blank plaques, banners, shields,
+niches and the code sets the letter there; the room holds objects whose names start with its letters' sounds (bayis for Beis); nothing from
+a later lesson (PICTURES-TRUE; check-items); (4) a boy may tap any teaching object: the rebbe's recording says the Hebrew, until then a short
+English line ("Three eggs. That's a Segol shape!", on VOICE-LINES.md); taps never count and never interrupt the card; (5) magnificent first:
+3 to 6 strong teaching things per room, one-gold rule kept; (6) what cannot teach well (a hinge, the floor) stays just beautiful. Teaching pieces are ordered in `kriah-site/orders/KRIAH-ROOMS-3.md`.
+
 | Land (course id) | The room (another world) | His light that grows |
 |---|---|---|
 | The Listening Garden (`garden`) | Inside a giant crystal greenhouse at twilight: a still pond with stepping stones, lily pads big enough to stand on, bell-shaped flowers taller than a man hanging over the water. | Bell-flowers that glow (one per listening game won). |

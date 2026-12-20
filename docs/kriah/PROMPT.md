@@ -200,6 +200,19 @@ HEART, ROOMS-WORLD, ROOMS-STAGE: each at the exact next step in its HANDOFF sect
 
 ## 6. Already decided (never re-decide)
 
+**EVERY PICTURE TEACHES ITS LAND (HoS 2026-12-20, binding on every picture, room, door, icon and landscape).** His words: "Everything
+about each part of the journey should be pegging to the lesson. If they're learning nekudos, there should be nekudos art and eggs, and
+every type of [nekudah] should be embedded in the artwork and in the landscape. Everything that can should be teachable, while keeping
+it magnificent." So: (1) each land's room, door, icons and outdoor landscape are designed from that land's list of letters, nekudos and
+skills (course.js); (2) each nekudah it teaches lives in the scene as a real object of EXACTLY its shape, in its place under/over where a
+letter would be: Segol three eggs in a nest (two on top, one below), Tzeirei two eggs or lanterns side by side, Chirik one pearl/seed/stone,
+Patach a plank/bench/oar lying flat, Kometz a small T (little table or stool), Cholam one star or moon high on the left, Kubutz three stepping
+stones down on a slant, Sh'va two dots one above the other; (3) letters are never painted in: the art has blank plaques, banners, shields,
+niches and the code sets the letter there; the room holds objects whose names start with its letters' sounds (bayis for Beis); nothing from
+a later lesson (PICTURES-TRUE; check-items); (4) a boy may tap any teaching object: the rebbe's recording says the Hebrew, until then a short
+English line ("Three eggs. That's a Segol shape!", on VOICE-LINES.md); taps never count and never interrupt the card; (5) magnificent first:
+3 to 6 strong teaching things per room, one-gold rule kept; (6) what cannot teach well (a hinge, the floor) stays just beautiful.
+
 - The course starts with the Alef-Beis in order, reading with Kometz from the first lesson. Listening games live in the Warm-up Garden
   and never count. (HoS 2026-12-17)
 - Lesson ids are lasting keys (`n:<tokens>`, `check:<land>`); old progress carries over (`carry()` in course.js). A boy from the live
