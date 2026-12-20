@@ -1,0 +1,54 @@
+{
+ "note": "half.js has 22 market/bakery pairs (line 418 is a comment), not 23. Reviewer did not edit code.",
+ "pairs": {
+  "g0-math/long": {"score":3,"why":"Lesson: ropes 3-9, cubes under a rope (units), trap. Game k-long: ribbons only, no cube count; trap only 2 of 8.","fix":"Game: add units(3..8) errands at k=2,5,7 and make the trap errand k=1,3,6."},
+  "g0-math/where": {"score":3,"why":"Lesson teaches between on one shelf only (a column would also be above and below). Game 'between' uses apples [1,7] with pear slot 4 (a column).","fix":"Game put(): between uses the row only (apples [3,5], slots [1,4,7]); drop the [1,7] column."},
+  "g1-math/clock": {"score":5,"why":"Same :00 and :30, hours 1-12, same traps (half/hour swap, next hour)."},
+  "g1-math/coins": {"score":5,"why":"Pay 6-19 then 21-49, count with up to 4 dimes: same as lesson."},
+  "g1-math/meas": {"score":4,"why":"Cubes 3-10, how many longer 6-10: same. Game 'diff' is 3 choices, lesson types the number.","fix":"Game diff: use the number pad like the lesson (pad kind) instead of 3 choices."},
+  "g1-math/shp": {"score":4,"why":"Sides, corners, name, make on 3-6 sides: same.","fix":"Game sname: 3 names is a 1-in-3 guess; keep but ask 'how many sides' first in the errand."},
+  "g1-math/graph": {"score":3,"why":"Counts 1-9 same. Lesson Level 2 MAKES the picture graph and Level 3 totals; game g1 only reads (all 3-choice) and never makes one.","fix":"Game c-graph: add a make-the-graph errand (reuse the bar 'set' pattern with pictures) at k=2 and 5; pick answers by number pad."},
+  "g2-math/geo1": {"score":4,"why":"Quadrilateral names, 3-6 sides, make a shape: same.","fix":"Lesson also has 'how many corners from the sides'; optional."},
+  "g2-math/time1": {"score":4,"why":"5-minute times, set and read. Game can show :30 (lesson excludes :00 and :30).","fix":"Game m5(): skip m=30 (or keep, it is review)."},
+  "g2-math/money1": {"score":4,"why":"Quarters, 26-95 pay, hands to 99: same. qcount can have only quarters (one kind).","fix":"Game qcount: require 2 kinds like the lesson hand()."},
+  "g2-math/money2": {"score":4,"why":"Lesson easy prices 15-90 by 5s, any price 21-94. Game easy price m5(5,19) = 25-95.","fix":"Game change(): m5(3,18)."},
+  "g2-math/len1": {"score":3,"why":"Lesson: ruler to 11-12 in, start 1-4, and 'how much longer' (a 6-11, b). Game: start up to 10 and no longer-than errand.","fix":"Game rread trap: s0 = rnd(1,4); add rdiff('in',11) at k=7."},
+  "g2-math/len2": {"score":4,"why":"Game ruler to 15 cm, lesson to 25; game rdiff differences up to 13, lesson 2-9.","fix":"Game rdiff cm: cap a-b at 9; later errands use max 22."},
+  "g2-math/cap1": {"score":3,"why":"Game jugmore never shows Equal and is a 2-choice tap; cups to 7 vs lesson 5. 'heavy' has only 4 items and an absurd third choice (liters/cups) so it is a 50% memory tap. quart->pint up to 5 quarts vs lesson 1-4.","fix":"Game jugmore: allow equal as a third choice, cups 3-5. heavy(): use the lesson's 12 THINGS (with pairs ounces/pounds, grams/kilograms, cups/quarts). jug(quart,pint): k 1-4."},
+  "g2-math/data1": {"score":3,"why":"Lesson: 4 bars, values 1-9, picture graph first, totals of two or of all four, 'which most'. Game: 3 bars to 10, no picture graph, no totals.","fix":"Game bdata(): 4 bars, 1-9. Add 'total of two' and 'in all' errands; picture graph errand first."},
+  "g1-math/half": {"score":4,"why":"Halves and quarters, cut and box k of n: same. 'big' is a 2-choice tap.","fix":"Replace one 'big' with 'box 2,1' or a cut."},
+  "g2-math/frac1": {"score":3,"why":"Lesson: thirds, halves, fourths on shapes. Game has 3 'share' orders (deal 12 rolls to 4 plates) that the lesson never teaches and that are division.","fix":"Game B2: swap the share orders for cut 2, box 2 1, box 4 1."},
+  "g3-math/frac3e": {"score":4,"why":"d 2-8, label top/bottom. Game has 4/4 and 4/4 whole which is taught later (frac3c).","fix":"Game B3E: drop tray 4,4."},
+  "g3-math/frac3a": {"score":4,"why":"d 2,3,4,6,8: same. Game 4/4 whole not taught here.","fix":"Game B3: drop line 4,4."},
+  "g3-math/frac3b": {"score":4,"why":"Lesson only cuts into MORE pieces; game has equal 4,2,2 (2/4 to 1/2).","fix":"Game B3B: remove ['equal',4,2,2]."},
+  "g3-math/frac3c": {"score":4,"why":"Same denominators 2-8 and wholes up to 3: same."},
+  "g3-math/frac3d": {"score":4,"why":"Same tops and bottoms: same. All 10 orders are 2 pans (50% guess).","fix":"Add 'same' option as in B3B or make him shade first."}
+ },
+ "ingredient11": {
+  "market": {"a_same_skill_numbers":3,"b_every_round_needs_skill":3,"c_wrong_shows_why":4,"d_same_mistake_twice":3,"e_climb":3,"f_earlier_skills_mixed":2,
+   "fixes":{
+    "a":"Apply the pair fixes (cap1, data1, len1, graph, long).",
+    "b":"jugmore is a 2-choice tap, heavy has 4 items and an absurd third choice, len/sname/tread/count are 3-choice. Use the number pad where the lesson does, and make heavy and jugmore use the lesson pools.",
+    "d":"teachAgain keys by errand kind and shows 3 generic HOW lines, not the lesson's teaching for that mistake. Key by mistake (trap picked, counted coins not cents, hour/half swap) and post half-teach so the lesson reopens at that card.",
+    "e":"No story or somewhere-new round except the final street. Add story errands (word problems) at k=6,7 of each level.",
+    "f":"Ordinary levels never mix earlier skills. Add 2 review errands from the level before, like the Bakery order()."}},
+  "bakery": {"a_same_skill_numbers":4,"b_every_round_needs_skill":3,"c_wrong_shows_why":4,"d_same_mistake_twice":3,"e_climb":4,"f_earlier_skills_mixed":4,
+   "fixes":{
+    "b":"big (B1,B2) and cmp (B3D, all 10) are 2-choice taps, 50% guess. Make him shade or box the bigger share, or add 'same'.",
+    "d":"R.mk counts by order kind (cut, box...) not the mistake, and teachAgain shows generic HOW lines. Count by the miss line (cut missed middle, wrong bottom number) and reopen the lesson card.",
+    "c":"Miss lines like 'Not the same! One pan has more.' do not say which; show v.why on the first miss, not only after the retry."}}
+ },
+ "words": [
+  "market bank.js heavy: ask 'Weigh a pin. Which unit fits?' - 'unit' is a formal word; say 'Which word fits: ounces or pounds?'",
+  "market game.js show(): 'Red minus blue.' (diff, rdiff) is shorthand; say 'Red is 9. Blue is 4. Take 4 away from 9.'",
+  "market game.js show(): 'Not that one.' default says nothing; give a reason",
+  "market game.js show() tread: 'Look at the long hand first.' - say 'The long hand tells the minutes. Where is it?'",
+  "market bank.js: 'Cubes end to end, no gaps' and 'Count the spaces.' - say 'Count the jumps between the marks.'",
+  "market bank.js jugmore why: 'Change both to cups.' - say 'Count each one in cups, then compare.'",
+  "bakery bank.js HOW.same: 'Cut the big pieces in your head: 1/2 is 2/4.' - say 'Cut the half in 2 smaller pieces. Is it 2/4?'",
+  "bakery bank.js cmp/B3D whys: 'Same top: fewer pieces, bigger pieces.' - say 'Same number of pieces: the pie cut in fewer parts has bigger parts.'",
+  "bakery game.js: 'Oops! Not fair.' shows for every miss, even a wrong box; use 'Not this order. Look again.'",
+  "bakery bank.js: 'The gabbai checks two kiddush pans' - gabbai is not a plain word for a small boy; say 'The shul checks two pans'",
+  "bakery bank.js B3C why: '12/4: 12 fourths, 4 in each tray.' fine for the boy, but 'send whole trays' ask has no why for a boy who sent too few; show the count"
+ ]
+}
