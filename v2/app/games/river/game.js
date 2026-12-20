@@ -223,7 +223,9 @@ function sameAs(k) { let m;
   return null; }
 function crate(it) { const right = it.v.right, eqv = sameAs(right), bad = it.keys.filter(k => k !== right);
   const good = eqv && Math.random() < 0.55, label = good ? eqv : bad[Math.floor(Math.random() * bad.length)]; if (!label) return;
-  if (W.crate(label, good)) { R.crate = { label, right, good }; if (!P.crateTold) { P.crateTold = 1; hint('Catch a crate only if it equals ' + right + '. Steer left or right.'); } } }
+  if (W.crate(label, good)) { R.crate = { label, right, good };
+    card('<div class="rv-q"><div class="rv-qt"><small>Crate coming</small><h2>Catch it only if it is ' + HP.nums(right) + '.</h2></div></div>');   /* the card names the crate job while it floats */
+    SP('Catch the crate only if it equals your answer.'); if (!P.crateTold) { P.crateTold = 1; hint('Steer into it, or steer around it: tap left or right.'); } } }
 function bumped(hit, good, label) { if (!R) return; const c = R.crate || { right: '' };
   if (hit && good) { R.crates = (R.crates || 0) + 1; P.cargo = (P.cargo || 0) + 1; K.sound('game-sfx-sparkle', 0.5); S.banner('<b>Crate caught!</b> ' + HP.nums(label + ' = ' + c.right), true); }
   else if (hit) { R.crateMiss = (R.crateMiss || 0) + 1; K.sound(SOUND.miss, 0.35); hint(label + ' is not ' + c.right + '. Skip that one.'); }
