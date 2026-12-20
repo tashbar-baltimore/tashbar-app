@@ -75,3 +75,12 @@ Next (from the review's list, in order):
 - DONE: one line on a board miss (the line for his first wrong row; else the last line). N1/Q9 miss line in the board's words: 'Row 1: 3,608. Row 2: 108,240. Add: 111,848.'
 - DONE: R4 'Is it about right?' (est2, half.js lv 'R3,R4'): Dov gives an answer; he builds his own estimate, then taps Close or Far off. Half of Dov's answers are right (within one ten/hundred), half 3-4 tens/hundreds away, so the estimate decides. A wrong call: 'Dov says 143. Your estimate is 110. 143 is far off, so he is wrong.' 72 levels; taps R4, R3 ok; looked at 1366 and 390.
 - DONE: bigger banks: K1, K2 20 each (shown, then spoken only), Z1 52, G1 40. K3 (9) and K5 (9) are every fact there is.
+
+## Step: ingredient 11 re-review 2 (yard-m3-teach-2.json: a4 b4 c4 d4 e4 f2, overall 3)
+- f fixed: bank.js YORDER = the levels in LESSON order (LADDER.json + half.js); mixed review comes only from levels before his in it (last six passed + last three before), even with no LESSONS.json ladder. v2/tests/yard.js remakes the order and fails when YORDER is stale (if you add a yard lesson or level, run `YARD_ONLY=taps:K1 node v2/tests/yard.js` and paste the order it prints).
+  Seen: K6→K2, D7→A4/A5, Q8→X1, V1→Q4/Q5, U1→X2/X3, G1→U2.
+- Pairs: g1 add3n → new D7 (three numbers to 20), g1 story → new W3 (stories to 20), both in the Little Yard after A9. 74 levels.
+- Next: the 7 plain-words lines in yard-m3-teach-2.json; then the open pairs (pv1 digit worth, pv5c compare, conv6 line plot); then re-review.
+- DONE: the 7 plain-words lines of re-review 2 ("is bigger", "is more than", level names without 'Jump 100'/'holds the place'/'stretch it' in Level 1, '( ) first' as the lesson says it, R4 'Estimate. Is he close?', stretch card 'write what each pile is worth').
+- DONE: AW 'What is the digit worth?' (g1 pv1, half.js lv 'AW'): 'Which load has a 9 worth 90?' three loads with the same digits, only one has it in that place; miss 'In 95, the 9 is worth 90.'; its own How to do it. 75 levels. Taps test now covers 'has' (AW, B4). Looked at 390.
+- Still open: pv5c compare of 5-6 digit numbers (M3 lines them up; a 'cmp' for big numbers needs signs only, no load); conv6 line plot of eighths (no level).

@@ -11,8 +11,14 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'yard');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.YARDBANK, H = win.YARDHELP;
-  const want = 'K1 K2 K3 K6 K7 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4 D5 D6 W1 W2 Q1 Q2 Q3 R1 R2 R3 R4 Q4 Q5 Q6 Q7 Q8 Q9 X1 V1 V2 V3 V4 M1 M2 M3 M4 M5 M6 N1 V5 V6 X2 X3 Z1 M7 G1 U1 U2 U3';
+  const want = 'K1 K2 K3 K6 K7 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 D7 W3 AW B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4 D5 D6 W1 W2 Q1 Q2 Q3 R1 R2 R3 R4 Q4 Q5 Q6 Q7 Q8 Q9 X1 V1 V2 V3 V4 M1 M2 M3 M4 M5 M6 N1 V5 V6 X2 X3 Z1 M7 G1 U1 U2 U3';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Yard bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
+  { /* the lesson order (bank.js YORDER) is remade from the lessons: LADDER.json and half.js. Mixed review comes only from levels before his in it (ingredient 11 f) */
+    const lad = JSON.parse(fs.readFileSync(path.join(R, 'v2', 'app', 'lessons', 'LADDER.json'), 'utf8')).subjects.find(x => x.key === 'MATH').rungs, src = fs.readFileSync(path.join(R, 'v2', 'app', 'games', 'half.js'), 'utf8');
+    const re = /'([^']+)': \{ game: 'yard'[^}]*?skill: '([^']+)'(?:, lv: '([^']+)')?/g, Hm = {}; let m; while ((m = re.exec(src))) Hm[m[1]] = m[3] ? m[3].split(',') : B.levels.filter(l => l.skill === m[2]).map(l => l.id);
+    const o = []; lad.forEach(r => { const id = r.k.replace(/^\//, '').replace(/\.html$/, ''); (Hm[id] || []).forEach(x => { if (o.indexOf(x) < 0) o.push(x); }); });
+    const ids = B.levels.map(l => l.id); ids.forEach((x, i) => { if (o.indexOf(x) >= 0) return; let j = i + 1; while (j < ids.length && o.indexOf(ids[j]) < 0) j++; o.splice(j >= ids.length ? o.length : o.indexOf(ids[j]), 0, x); });
+    if ((B.order || []).join(' ') !== o.join(' ')) out.fails.push('Yard order: bank.js YORDER is stale; set it to: ' + o.join(' ')); else out.oks.push('Yard order: ' + o.length + ' levels in lesson order, review only from earlier ones'); }
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
     const L = B.level(l.id); if (l.n !== k) bad.push(l.id + ' out of order');
@@ -140,10 +146,11 @@ module.exports = async function (browser) {
         else if (it.op === 'cmp') { if (it.d[0] === it.d[1]) await pg.click('#same'); else { const bk = it.d[0] > it.d[1] ? '1' : '2', seqB = await pg.evaluate(() => window.__yard.state().R.right); await pg.keyboard.press(bk); await pg.keyboard.press(bk); await pg.waitForTimeout(300);   /* the bigger wagon twice: nothing is paid before the place (YARD-PV-J2-FIX) */
           if (await pg.evaluate(q => window.__yard.state().R.right !== q || !document.querySelector('.yd-tile[data-q]'), seqB)) { out.fails.push('Yard taps ' + lv + ': a second tap on the wagon skipped "Which place decides?"'); break; }
           const x = String(it.d[0]).padStart(4, '0'), y = String(it.d[1]).padStart(4, '0'); let q = 0; while (q < 3 && x[q] === y[q]) q++;   /* four places: cubes 0, slabs 1, beams 2, blocks 3 (M3 review 2) */ await pg.click('.yd-tile[data-q="' + q + '"]'); } }
+        else if (it.op === 'has') { const r = String(B.judge(it.lv, it.i, '').right), k = [it.d[2], it.d[3], it.d[4]].map(String).indexOf(r); await pg.keyboard.press(String(k + 1)); }   /* B4, AW: he taps the one load (key 1-3) */
         else if (it.op === 'est' || it.op === 'near' || it.op === 'sum') { const g = String(B.judge(it.lv, it.i, '').right).padStart(3, '0').split('').map(Number), ks = g.length === 4 ? ['m', 'h', 't', 'o'] : ['h', 't', 'o'];   /* he builds the estimate (R3), the rounded number (R1, R2) or the answer (sum; Q5 to 4 digits) */
           for (let j = 0; j < g.length; j++) for (let c = 0; c < g[j]; c++) await pg.click('.yd-pm[data-k="' + ks[j] + '"][data-d="1"]'); }
         if (await pg.evaluate(() => { const t = document.querySelector('#trade'); return !!(t && !t.hidden && /ten|one/i.test(t.textContent)); })) trades++;
-        if (it.op !== 'cmp') await pg.click('#send');
+        if (it.op !== 'cmp' && it.op !== 'has') await pg.click('#send');
         if (it.lv === 'R4') { await pg.waitForSelector('.yd-tile[data-y]', { timeout: 20000 }); const est = Number(B.judge(it.lv, it.i, '').right); await pg.click('.yd-tile[data-y="' + (Math.abs(it.d[3] - est) <= it.d[2] ? 1 : 0) + '"]'); }   /* R4: then he says if Dov is close */
         await pg.waitForFunction(q => !!document.querySelector('#gotit') || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
         if (await pg.$('#gotit')) { out.fails.push('Yard taps ' + lv + ': loading ' + it.d.join(' ') + ' with the buttons was judged wrong'); break; }
