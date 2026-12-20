@@ -14,13 +14,13 @@ Avi `-avi`, Abba `-abba`, Zaidy `-zaidy`). Landscape 1100 x 620, WEBP or PNG. No
 
 | # | File | Used as | Prompt (after the line above) |
 |---|---|---|---|
-| 1 | `rd-l1-red-hat` | Level 1 Lesson 1 hook, Eli's Red Hat | A rainy street in front of a school: Eli (as on his card) takes off his red knit hat and holds it out to a smaller boy, Dov (about 6, yarmulke wet, no hat, shoulders hunched, sad), rain dripping on him. Eli's yarmulke shows under where the hat was. Puddles, gray sky, warm kind feeling. |
-| 2 | `rd-l1-ten-men` | Level 1 Lesson 2 hook, Ten Men | Early morning in a small shul: nine men in talleisim and tefillin sit waiting and look toward the door; in the doorway Avi (as on his card) leads in Zaidy (as on his card, with his tallis bag) by the hand, sunlight behind them. Count the men in the shul: exactly nine, plus Zaidy coming in. No writing on the walls or sefarim. |
-| 3 | `rd-l1-nest` | Level 1 Lesson 3 hook, The Nest | A low branch of a leafy tree in a yard: a mother bird sits on a nest; under the tree Chaim (as on his card) and Abba (as on his card) look up; Abba gently points to send the mother bird away first, his other hand calm at his side. Six small speckled eggs just visible at the edge of the nest. |
-| 4 | `rd-l1-gam-zu` | Level 1 Lesson 4 hook, Gam Zu (Taanis 21a) | Long ago: a calm old man, Nachum Ish Gamzu (white beard, simple robe and head covering, peaceful smile), stands before a king on a throne in an old palace hall; a guard opens a small wooden box between them and it is full of gray dust. The king looks surprised; Nachum looks calm and trusting. Modest, no crowns with crosses or symbols. |
-| 5 | `rd-l1-sick-dovid` | Level 1 Lesson 5 hook, Dovid Is Sick | A boy's bedroom in the afternoon: Dovid (as on his card, pajamas, yarmulke) sits up in bed with a blanket, a little pale; Naftali and Eli (as on their cards) stand by the bed smiling, one holding a board-game box (blank lid), the other a small plate of cookies. Cheerful, cozy. |
-| 6 | `rd-l2-choni-tree` | Level 2 Lesson 3 hook, Choni and the Tree (Taanis 23a) | Long ago, a dirt road between fields: Choni HaMe'agel (middle-aged, dark beard, simple robe and head covering, a walking stick) stops to watch an old man (white beard, head covering) plant a thin young carob sapling in a fresh hole with a small shovel. Warm afternoon light. |
-| 7 | `rd-l2-dov-says-stop` | Level 2 Lesson 5 hook, Dov Says Stop | A boys' school lunchroom: at a table, a boy about 8, Gavi (red hair, yarmulke), leans toward Dov (about 8, dark hair, yarmulke, white shirt) with a sly grin as if to whisper; Dov holds up one hand, palm out, kindly but firmly, as if to say stop. Lunch trays with sandwiches and apples. |
+| 1 | `rd-l1-red-hat` | Level 1 Lesson 1 hook, Eli's Red Hat | IN art/ 2026-12-20: rd-l1-red-hat.webp 1100x620 141 KB |
+| 2 | `rd-l1-ten-men` | Level 1 Lesson 2 hook, Ten Men | IN art/ 2026-12-20: rd-l1-ten-men.webp 1100x620 133 KB |
+| 3 | `rd-l1-nest` | Level 1 Lesson 3 hook, The Nest | IN art/ 2026-12-20: rd-l1-nest.webp 1100x620 148 KB |
+| 4 | `rd-l1-gam-zu` | Level 1 Lesson 4 hook, Gam Zu (Taanis 21a) | IN art/ 2026-12-20: rd-l1-gam-zu.webp 1100x620 143 KB |
+| 5 | `rd-l1-sick-dovid` | Level 1 Lesson 5 hook, Dovid Is Sick | IN art/ 2026-12-20: rd-l1-sick-dovid.webp 1100x620 143 KB |
+| 6 | `rd-l2-choni-tree` | Level 2 Lesson 3 hook, Choni and the Tree (Taanis 23a) | IN art/ 2026-12-20: rd-l2-choni-tree.webp 1100x620 148 KB |
+| 7 | `rd-l2-dov-says-stop` | Level 2 Lesson 5 hook, Dov Says Stop | IN art/ 2026-12-20: rd-l2-dov-says-stop.webp 1100x620 128 KB |
 
 **Rules for every item:** boys and men only; modest frum dress; kosher food; no words, letters, numbers or symbols; no logos or
 watermarks; no other religions' symbols; no Divine Name. Check each arrival against its row before adding it to `art/`.

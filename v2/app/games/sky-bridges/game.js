@@ -456,7 +456,7 @@ addEventListener('keydown', e => {
     const bs = [...document.querySelectorAll('#panel [data-v]')];
     if (bs.length) { const b = bs.find(x => x.dataset.v === String(v)) || bs.find(x => !B.judge(cur.lv, cur.i, x.dataset.v).ok); b.click(); return true; }
     inp = ''; String(v).split('').forEach(key); send(); return true; } };
-  const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
+  const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill') || (l.also || []).indexOf(q.get('skill')) >= 0);   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
   /* ?lv= one level or a list (C1,A2,A4): two map rows can share a skill code (MATH.OPS.L03.03), so a lesson may name its levels (PROMPT-V4 section 4) */
   const named = (q.get('lv') || '').split(',').map(x => B.level(x.trim())).filter(Boolean), pick = named.length ? named : rung;
