@@ -1211,7 +1211,7 @@
       ["fix", "The men put their hats on the mens rack.", "The men put their hats on the men's rack.", "mens'|mens's", "Men has no s at the end, so add 's: men's."],
       ["pick", "Avrumi drew the map all by ___.", "himself", "hisself|myself", "Avrumi is the doer, one boy: himself. Never hisself."],
       ["pick", "The boys made the board by ___.", "themselves", "theirselves|ourselves", "The boys are the doers: themselves. Never theirselves."],
-      ["pick", "I glued the last clue on ___.", "myself", "himself|yourself", "I am the doer, so myself."],
+      ["pick", "I glued the last clue on by ___.", "myself", "himself|yourself", "I am the doer, so myself."],
       ["pick", "We cleaned Room 12 by ___.", "ourselves", "themselves|yourself", "We are the doers, so ourselves."],
       ["pick", "Four boys left their bags. The ___ bags are by the door.", "boys'", "boy's|boys", "Four boys own the bags. Boys ends in s, so add just '."]],
     "G545": [
@@ -1229,7 +1229,7 @@
       ["multi", "a road for the boys", "A Road for the Boys", "The first word, and Road and Boys. For and the stay small."],
       ["multi", "an old path and a river", "An Old Path and a River", "The first word, and Old, Path and River. And and a stay small."],
       ["multi", "lost on the hill", "Lost on the Hill", "The first word, and Hill. On and the stay small."],
-      ["multi", "zeidy's map of his town", "Zeidy's Map of His Town", "The first word, and Map, His and Town. Of stays small."],
+      ["multi", "zeidy's map of the town", "Zeidy's Map of the Town", "The first word, and Map and Town. Of and the stay small."],
       ["fix", "We found a little door, / It opened with a key.", "We found a little door. / It opened with a key.", "door?|Door,", "The sentence ends at the end of the line. A period ends it."],
       ["fix", "What was behind the door. / We could not wait to see.", "What was behind the door? / We could not wait to see.", "door,|door", "The first line asks, so it ends with ?"],
       ["fix", "Zeidy found his old hat / And put it on his head?", "Zeidy found his old hat / And put it on his head.", "head,|head", "It tells. It does not ask. A period ends it."],
@@ -1253,7 +1253,7 @@
       ["fix", "Can you hold the box Shmuel?", "Can you hold the box, Shmuel?", "box.|box;", "He talks to Shmuel by name, at the end. A comma goes before the name."],
       ["fix", "It was cold outside but the hall was warm.", "It was cold outside, but the hall was warm.", "outside.|outside:", "Two whole sentences joined by but: a comma before but."],
       ["pick", "Yes___ we still have boots.", ",", ".|?", "Yes opens the sentence. A comma goes after it."],
-      ["pick", "Moshe___ please carry the tray.", ",", ".|?", "He talks to Moshe by name. A comma sets the name off."],
+      ["pick", "Moshe, can you carry the tray___", "?", ",|.", "He asks Moshe to do something. It asks, so it ends with ?"],
       ["pick", "The cocoa was hot___ and the boys drank it fast.", ",", ".|?", "Two whole sentences joined by and: a comma before and."],
       ["pick", "We sold hats___ mittens, and scarves.", ",", ".|?", "A list of three: a comma after the first one."]],
     "G637": [

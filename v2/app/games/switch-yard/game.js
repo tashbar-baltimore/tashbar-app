@@ -383,12 +383,13 @@
   /* the rule of a car: its why line with this car's own words taken out ("Two things: faster." and "Two things: higher." are one rule) */
   function ruleOf(lv, i) { var it = B.item(lv, i), own = {}, j = B.judge(lv, i, '');
     (String(it.text) + ' ' + (it.levers || []).join(' ') + ' ' + j.right).toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).forEach(function (w) { if (w) own[w] = 1; });
-    return String(B.reveal(lv, i).why || '').toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(function (w) { return w && !own[w]; }).join(' '); }
+    return String(B.reveal(lv, i).why || '').toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(function (w) { return w && !own[w] && !SMALLW[w]; }).join(' '); }
+  var SMALLW = { a: 1, an: 1, the: 1, of: 1, very: 1, use: 1, and: 1, to: 1, it: 1, is: 1, its: 1, then: 1, so: 1, add: 1, one: 1, word: 1 };   /* small words never make two rules */
   function pairKey(it, right) { var r = ruleOf(it.lv, it.i), l = B.level(it.lv), n = 0; for (var i = 0; i < l.count; i++) if (ruleOf(it.lv, i) === r) n++;
-    return n >= 2 ? 'rule>' + r : 'word>' + right; }   /* a why only this car has: the same right word is the same mistake */
+    return n >= 2 && r ? 'rule>' + r : 'word>' + right; }   /* a why only this car has: the same right word is the same mistake */
   function missedEx(it) { var l = B.level(it.lv), r0 = B.judge(it.lv, it.i, '').right, c = [];
     for (var i = 0; i < l.count; i++) if (i !== it.i && B.judge(it.lv, i, '').right === r0) c.push(i);
-    if (it.pair) { c = []; var w0 = ruleOf(it.lv, it.i); for (i = 0; i < l.count; i++) if (i !== it.i && ruleOf(it.lv, i) === w0) c.push(i); }
+    var w0 = ruleOf(it.lv, it.i); if (it.pair && w0) { c = []; for (i = 0; i < l.count; i++) if (i !== it.i && ruleOf(it.lv, i) === w0) c.push(i); }
     if (!c.length && it.pair) { for (i = 0; i < l.count; i++) if (i !== it.i && B.judge(it.lv, i, '').right === r0) c.push(i);
       if (!c.length) for (i = 0; i < l.count; i++) if (i !== it.i) c.push(i); }
     if (!c.length) return null; var x = c[Math.floor(Math.random() * c.length)], rv = B.reveal(it.lv, x), r1 = B.judge(it.lv, x, '').right;
