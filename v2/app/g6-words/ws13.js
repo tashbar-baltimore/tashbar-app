@@ -17,7 +17,7 @@ groups: [
 SENT: {
  active: 'My little brother is very ___ and never sits still.', massive: 'A ___ rock blocked the road.', expensive: 'That watch is too ___ to buy.', attractive: 'The store has an ___ window display.', protective: 'Wear ___ glasses in the woodshop.', effective: 'This soap is ___ on dirty hands.',
  creative: 'He made a ___ card for Bubby.', imaginative: 'He told an ___ story about a dragon.', informative: 'The museum sign was short and ___.', cooperative: 'The team was ___ and worked together.', decorative: 'The ___ lights hung in the sukkah.',
- positive: 'Stay ___ and try again.', competitive: 'The chess game was very ___.', repetitive: 'The long song was very ___.'
+ positive: 'Stay ___ and try again.', competitive: 'The chess game was very ___: both boys wanted to win.', repetitive: 'The long song was very ___.'
 },
 CLUE: { creative: 'good at making up new things', massive: 'huge and heavy', expensive: 'costs a lot of money', repetitive: 'says or does the same thing again and again', protective: 'keeps you safe from harm', informative: 'teaches you facts' },
 RHY: [ ['active', ['attractive', 'inactive'], ['actor', 'massive']], ['five', ['drive', 'alive'], ['active', 'give']], ['protective', ['detective', 'effective'], ['protect', 'active']] ],

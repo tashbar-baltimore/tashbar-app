@@ -16,7 +16,7 @@ groups: [
  { blank: '[^aeiou]+(ing|ed)$', bin: 'like jump, rain: add', tap: 'like jump, rain', tapSay: 'Tap the ones like jump and rain.', words: ['jumping', 'helping', 'rained', 'cleaned', 'painted', 'looking'] }
 ],
 SENT: {
- hopping: 'The bunny is ___ in the yard.', stopped: 'The bus ___ at the corner.', planned: 'We ___ a trip to the zoo.', beginning: 'This is the ___ of the story.', admitted: 'He ___ that he broke the cup.', forgotten: 'I have ___ my lunch at home.',
+ hopping: 'The bunny is ___ in the yard.', stopped: 'The bus ___ at the corner.', planned: 'We ___ a trip to the zoo.', beginning: 'This is the ___ of the story.', admitted: 'He ___ that he broke the cup.', forgotten: 'Oh no, I have ___ my lunch!',
  opening: 'Abba is ___ the door.', visited: 'We ___ Bubby and Zeidy on Sunday.', happened: 'What ___ at school today?', listening: 'He is ___ to the shiur.', limited: 'There is only a ___ amount of cake.', gardening: 'Zeidy loves ___ in the spring.',
  jumping: 'The boys are ___ rope.', helping: 'Thank you for ___ me.', rained: 'It ___ all day.', cleaned: 'We ___ the house for Shabbos.', painted: 'He ___ the fence white.', looking: 'I am ___ for my shoe.'
 },
