@@ -186,7 +186,7 @@
   /* M2 (2026-12-20): the Level 6-8 lesson halves (bank.js, the M2 block). Steps are the lessons' own words; examples use numbers no card has. (vol7, est9, pyth9: M6's BX, ES, PY.) */
   Object.assign(EXS, {
     CH: [['Chance = the ones you want \u00f7 all, as a percent.', 'No rain: 100 \u2212 the chance. Shirts and pants: multiply. About how many: tries \u00f7 4 for a 1 in 4 chance.'], ['Example: 3 red, 17 blue. 3 \u00f7 20 = 15%.', 'Example: 6 shirts, 4 pants. 6 \u00d7 4 = 24.']],
-    QU: [['Quadrant 1 is top right. Go counterclockwise: 2, 3, 4.', 'On one line: same side, take away. Across zero, add.'], ['Example: (\u22122, \u22129) is left and down: quadrant 3.', 'Example: (\u22127, 0) to (6, 0). 7 + 6 = 13.']],
+    QU: [['Quadrant I (type 1) is top right. Then II, III, IV go counterclockwise.', 'On one line: same side, take away. Across zero, add.'], ['Example: (\u22122, \u22129) is left and down: quadrant 3.', 'Example: (\u22127, 0) to (6, 0). 7 + 6 = 13.']],
     SI: [['Interest = money saved \u00d7 rate \u00d7 years.', 'Total: saved + interest. Rate: one year\'s interest \u00f7 the money saved.'], ['Example: $300 at 2%, 4 years. One year: 6. \u00d7 4 = $24.', 'Example: $300 earns $24 in 4 years. 24 \u00f7 4 = 6. 6 of 300 = 2%.']],
     RD: [['One digit repeats: over 9. Two digits repeat: over 99.', 'Or divide: 1 \u00f7 15 = 0.0666...'], ['Example: 0.999... = 9/9.', 'Example: 0.6363... = 63/99.']],
     MV: [['Slide: add or take away. Flip over the x-axis: y changes sign.', 'Half turn: both change sign. Quarter turn clockwise: (x, y) becomes (y, \u2212x).'], ['Example: (10, 1) right 2: x = 12.', 'Example: (\u221210, 11) quarter turn clockwise: (11, 10).']],

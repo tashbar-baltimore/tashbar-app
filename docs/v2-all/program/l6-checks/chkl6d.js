@@ -51,7 +51,7 @@ function checkItem(it) {
   { const sg2 = v => +String(v).replace(/−/g, '-'), say0 = String(it.say || '').replace(/<[^>]+>/g, ''), shw = String(it.show || '').replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/\s+/g, ' ').trim();
     if (it.kind === 'plot') { items++; let m, r = null;
       if ((m = say0.match(/at \((−?\d+), (−?\d+)\)\.$/))) r = [sg2(m[1]), sg2(m[2])];
-      else if ((m = say0.match(/(\d+) steps (right|left)/)) && it.pins && it.pins[0]) { const f = it.pins[0], d = +m[1] * (m[2] === 'right' ? 1 : -1); r = [f[0] + d, f[1]];
+      else if ((m = say0.match(/(\d+) steps? (right|left)/)) && it.pins && it.pins[0]) { const f = it.pins[0], d = +m[1] * (m[2] === 'right' ? 1 : -1); r = [f[0] + d, f[1]];
         const told = shw.match(/food booth at \((−?\d+), (−?\d+)\)/); if (told && (sg2(told[1]) !== f[0] || sg2(told[2]) !== f[1])) fail(it, 'the words name the food booth at ' + told[0] + ' but it stands at ' + f); }
       if (!r) fail(it, 'a booth to put with no place in the words'); else if (r[0] !== it.at[0] || r[1] !== it.at[1]) fail(it, 'booth key ' + it.at + ' but the words give ' + r);
       if (Math.abs(it.at[0]) > it.max || Math.abs(it.at[1]) > it.max) fail(it, 'the booth is off the yard');
