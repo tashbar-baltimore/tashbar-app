@@ -58,11 +58,11 @@
       var rows = o.start || 0, padOn = false, over = false;
       PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + '<div class="runline" id="rl"></div><p class="hline" id="bkq" hidden>' + (o.mode === 'div' ? 'How many rows?' : 'How many rolls?') + '</p><div id="bkp" hidden></div>');
       var line = function () { if (quiet) return '';
-        if (o.mode === 'div') return rows ? rows + (rows === 1 ? ' row: ' : ' rows: ') + F(rows * a) + ' rolls.' : 'Tap the rolls. Stop at ' + F(o.total) + '.';
+        if (o.mode === 'div') return rows ? rows + (rows === 1 ? ' row' : ' rows') + (it.tags ? ': ' + F(rows * a) + ' rolls.' : '. Count by ' + a + '.') : 'Tap the rolls. Stop at ' + F(o.total) + '.';
         return rows ? rows + (rows === 1 ? ' row of ' : ' rows of ') + a + '.' : 'Tap the rolls to put a row.'; };
       var ready = function () { return o.mode === 'div' ? rows * a >= o.total : rows >= goal; };
       var draw = function (fresh) {
-        tray({ per: a, rows: rows, tags: !quiet, tap: true, pile: rows < 12, fresh: fresh });
+        tray({ per: a, rows: rows, tags: !quiet && it.tags, tap: true, pile: rows < 12, fresh: fresh });
         $('#rl').innerHTML = line();
         var pl = $('#bkpile'); if (pl) pl.onclick = function () {
           if (o.mode !== 'div' && rows >= goal) { PV.info('That is ' + goal + ' rows already.'); return; }
@@ -78,6 +78,7 @@
       String(wrong ? it.n + 1 : it.n).split('').forEach(function (d) { $('#bkp [data-k="' + d + '"]').click(); }); $('#bkp [data-k="ck"]').click(); };
     return it;
   };
+  var tg = function (it) { it.tags = true; return it; };   /* running totals on the tray: watch me, together and the first try only (fresh review l45 fix 11) */
   var big = function () { return R(11, 12); };
   var tens = function (a, b) { return a === 11 ? b + ' rows of 10 make ' + 10 * b + '. ' + b + ' more make <b>' + a * b + '</b>.' : b + ' rows of 10 make ' + 10 * b + '. ' + b + ' twos make ' + 2 * b + '. ' + 10 * b + ' + ' + 2 * b + ' = <b>' + a * b + '</b>.'; };
   var I = {
@@ -110,11 +111,11 @@
   };
 
   var LEVELS = [
-    { name: 'Times 11', n: 2, gen: function () { return I.times(11); } },
+    { name: 'Times 11', n: 2, gen: function (k) { return k ? I.times(11) : tg(I.times(11)); } },
     { name: 'Times 12', n: 2, gen: function () { return I.times(12); } },
     { name: 'Divide', n: 2, gen: function (k) { return k ? I.miss() : I.div(); } }
   ];
-  var checkSet = function () { return [I.times(11), I.times(12), I.div(), I.heart(), I.miss(), I.eli()]; };
+  var checkSet = function () { var a = I.times(11), b = I.times(12), h; do { h = I.heart(); } while (h.short.split(' by')[0] === a.short || h.short.split(' by')[0] === b.short); return [a, b, I.div(), h, I.miss(), I.eli()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: <em>times 11</em> and <em>times 12</em>, and dividing.') + '<p class="hline">Tzvi Hirsch puts rolls on the tray in rows.</p>');
@@ -127,19 +128,20 @@
       { line: 'A row has 11 rolls: 10 and 1 more.', rows: 1 }, { line: 'I put 6 rows.', rows: 6 },
       { line: '6 rows of 10 make 60.', split: true, sum: '60 + 6' }, { line: '6 more rolls. 60 + 6 = <b>66</b>.', split: true, sum: '11 × 6 = 66' }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the rolls once for each row.', false]; PV.ask(sc, I.times(11, R(3, 8)), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the rolls once for each row.', false]; PV.ask(sc, tg(I.times(11, PV.pick([3, 4, 5, 7, 8]))), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: times 12', run: function (sc) {
     watch(sc, 'Watch me do <em>12 × 8</em>.', 12, [
       { line: 'A row has 12 rolls.', rows: 1 }, { line: 'I count by 12: 12, 24, 36, 48.', rows: 4 },
-      { line: '60, 72, 84, <b>96</b>.', rows: 8 }, { line: 'So 12 × 8 = <b>96</b>. Say it till you know it.', sum: '12 × 8 = 96' }]);
+      { line: '60, 72, 84, <b>96</b>.', rows: 8 }, { line: '8 rows of 10 make 80. 8 twos make 16.', split: true, sum: '80 + 16' },
+      { line: '80 + 16 = <b>96</b>. So 12 × 8 = 96. Say it till you know it.', split: true, sum: '12 × 8 = 96' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by 12 as you put each row.', false]; PV.ask(sc, I.times(12, R(5, 9)), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by 12 as you put each row.', false]; PV.ask(sc, tg(I.times(12, PV.pick([5, 6, 7, 9]))), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: divide', run: function (sc) {
     watch(sc, 'Watch me do <em>84 ÷ 12</em>.', 12, [
       { line: '84 rolls. 12 in each row.', rows: 0 }, { line: 'I put rows: 12, 24, 36, 48.', rows: 4 },
       { line: '60, 72, 84. Stop at 84.', rows: 7 }, { line: '7 rows. So 84 ÷ 12 = <b>7</b>.', sum: '84 ÷ 12 = 7' }]);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put rows until you reach the number.', false]; PV.ask(sc, I.div(11, R(3, 8)), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put rows until you reach the number.', false]; PV.ask(sc, tg(I.div(11, R(3, 8))), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I know 11 and 12 <em>by heart</em>!', pic: END.pic, alt: END.alt, title: 'Rolls for Shabbos', home: 'A carton holds 12 eggs. How many in 4 cartons?' }, box);

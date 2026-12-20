@@ -4,9 +4,9 @@
    keeper, roped the river with marker ropes marked like a number line. Yossi steers the river boat down, rope by rope: only the
    channel at the right place on the rope is deep. A wrong channel is shallow: the boat scrapes the sand and slows.
    THE MOVE IS THE MATH: the channel he steers through IS his answer (RIVERBANK.judge decides, never the screen). The look-alike
-   channels sit where the lesson's own usual mistake lands. FOCUS-TRAINING: the second job is steering around driftwood between
+   channels sit where the lesson's own usual mistake lands. FOCUS-TRAINING: the second job is catching number crates between
    ropes; the pressure (river speed, how soon the rope comes) moves every 3 ropes toward about 8 of 10 right and starts only after
-   4 of his first 5 are right; the skill never moves inside a run; "Calm water" turns the speed-up and the driftwood off.
+   4 of his first 5 are right; the skill never moves inside a run; "Calm water" turns the speed-up and the crates off.
    Money: only the lesson stage and the server (S.right / S.wrong; GameCore gameRight, gameStreak, gameBest). */
 import { createWorld } from './world.js';
 
@@ -25,7 +25,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e
 const GEAR = [   /* earned by marking a level; each one changes the run */
   { id: 'bell', lv: 'W1', name: 'The brass bell', what: 'It rings when you get 5 in a row.' },
   { id: 'oars', lv: 'W2', name: 'Long oars', what: 'Your boat gets to the rope faster.' },
-  { id: 'flag', lv: 'W4', name: 'The keeper’s flag', what: 'The whole Upper River is marked.' }
+  { id: 'flag', lv: 'W4', name: 'The keeper’s flag', what: 'You passed the whole Upper River.' }
 ];
 const has = (g) => { const x = GEAR.find(x => x.id === g); return !!(x && P.lv[x.lv] && P.lv[x.lv].pass); };
 const passed = (id) => !!(P.lv[id] && P.lv[id].pass);
@@ -44,7 +44,7 @@ const LINE = {   /* Reb Shimon at the start of each level: what this stretch of 
   W4: 'Last stretch! Add the parts, then find the place.'
 };
 const STORY = {   /* the payoff line when a level is marked (12 words at most) */
-  W1: 'The first ropes are marked! The boat is on its way.',
+  W1: 'You passed the first ropes! The boat is on its way.',
   W2: 'Past the wide bend! The harbour bells can be heard.',
   W3: 'Through the tenths! The shul is in sight.',
   W4: 'The Sefer Torah is home! The whole shul is dancing.'
@@ -75,8 +75,8 @@ function map() {
   ui.innerHTML = '<div class="rv-map"><div class="rv-mapcard"><h2>' + esc(ch.name) + '</h2>' + path + (P.cargo ? '<p class="rv-cargo">Crates for the shul: <b>' + P.cargo + '</b></p>' : '') + '<ol class="rv-levels">' +
     ch.lv.map(l => '<li class="' + (passed(l.id) ? 'done' : open(l) ? 'open' : 'shut') + (l.id === nx.id ? ' here' : '') + '"><button class="rv-lv" data-lv="' + l.id + '"' + (open(l) ? '' : ' disabled') + '>' +
       '<b>' + esc(l.name) + '</b><span>' + esc(l.short) + '</span>' + stars((P.lv[l.id] || {}).stars || 0) + '</button></li>').join('') + '</ol>' +
-    '<div class="rv-mapgo">' + go('Ride: ' + nx.name) + '<label class="rv-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm water (no speed-up, no driftwood)</label></div>' +
-    '<ul class="rv-gear">' + GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Mark ' + B.level(g.lv).name + ' to earn it.') + '</span></li>').join('') + '</ul></div></div>';
+    '<div class="rv-mapgo">' + go('Ride: ' + nx.name) + '<label class="rv-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm water (no speed-up, no crates)</label></div>' +
+    '<ul class="rv-gear">' + GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Pass ' + B.level(g.lv).name + ' to earn it.') + '</span></li>').join('') + '</ul></div></div>';
   $('#go').onclick = () => start(nx.id);
   ui.querySelectorAll('.rv-lv').forEach(b => { b.onclick = () => start(b.dataset.lv); });
   $('#calm').onchange = (e) => { P.calm = e.target.checked; save(); };
@@ -98,7 +98,7 @@ function pickRun(id) {
 function start(id) {
   const L = B.level(id); K.hush();
   R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, bumps: 0, dodges: 0 };
-  S.mount({ grower: { label: 'Ropes', slots: RUN }, key: 'river' });
+  S.mount({ grower: { label: 'river', slots: RUN }, key: 'river' });
   W.setMood(MOOD[id] || 'c1'); W.calm(P.calm); W.speed(speedNow()); W.ride(true);
   K.music.play('game-music-play'); K.music.level(0);
   ui.innerHTML = '<div class="rv-run"><div id="hud"></div><div class="rv-card" id="card"></div><div class="rv-why" id="why" hidden></div><div class="rv-hint" id="hint" hidden></div></div>';
@@ -223,7 +223,9 @@ function sameAs(k) { let m;
   return null; }
 function crate(it) { const right = it.v.right, eqv = sameAs(right), bad = it.keys.filter(k => k !== right);
   const good = eqv && Math.random() < 0.55, label = good ? eqv : bad[Math.floor(Math.random() * bad.length)]; if (!label) return;
-  if (W.crate(label, good)) { R.crate = { label, right, good }; if (!P.crateTold) { P.crateTold = 1; hint('Catch a crate only if it equals ' + right + '. Steer left or right.'); } } }
+  if (W.crate(label, good)) { R.crate = { label, right, good };
+    card('<div class="rv-q"><div class="rv-qt"><small>Crate coming</small><h2>Catch it only if it is ' + HP.nums(right) + '.</h2></div></div>');   /* the card names the crate job while it floats */
+    SP('Catch the crate only if it equals your answer.'); if (!P.crateTold) { P.crateTold = 1; hint('Steer into it, or steer around it: tap left or right.'); } } }
 function bumped(hit, good, label) { if (!R) return; const c = R.crate || { right: '' };
   if (hit && good) { R.crates = (R.crates || 0) + 1; P.cargo = (P.cargo || 0) + 1; K.sound('game-sfx-sparkle', 0.5); S.banner('<b>Crate caught!</b> ' + HP.nums(label + ' = ' + c.right), true); }
   else if (hit) { R.crateMiss = (R.crateMiss || 0) + 1; K.sound(SOUND.miss, 0.35); hint(label + ' is not ' + c.right + '. Skip that one.'); }
@@ -240,17 +242,17 @@ function finish() {
   const dayDone = P.day.runs >= DAY_RUNS;
   save();
   const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass);
-  const html = '<h2>' + (pass ? 'River marked!' : 'Good run!') + '</h2>' + S.finish(st) +
+  const html = '<h2>' + (pass ? 'You passed!' : 'Good run!') + '</h2>' + S.finish(st) +
     '<p class="rv-res">' + ok + ' of ' + n + ' ropes right on the first try' + (r.best >= 4 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
-    '<p class="rv-res2">' + (pass ? esc(L.name) + ' is marked. The boat goes on!' : 'Get ' + need + ' of ' + n + ' to mark it. Ride it again!') + '</p>' +
+    '<p class="rv-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boat goes on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
     (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You shot the rapids.' : 'The rapids won this time. Next run!') + '</p>' : '') +
     (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · good skips: ' + r.skips : '') + '</p>' : '') +
     (dayDone && !FROM ? '<p class="rv-chal done">That is today’s river. Well done! Come back tomorrow.</p>' : '') +
     (gear ? '<div class="rv-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass, dayDone);
   if (pass) { ui.innerHTML = ''; K.payoff({ bg: PIC.title, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }],
-    line: STORY[r.lv] || 'River marked!', stars: st, go: 'Next', onDone: end }); }
-  else { K.sound(SOUND.miss, 0.5); end(); SP('Good run! Get ' + need + ' right to mark it. Ride it again!'); }
+    line: STORY[r.lv] || 'You passed!', stars: st, go: 'Next', onDone: end }); }
+  else { K.sound(SOUND.miss, 0.5); end(); SP('Good run! Get ' + need + ' right to pass. Ride it again!'); }
 }
 function endCard(r, html, pass, dayDone) {
   if (dayDone && !FROM) { ui.innerHTML = '<div class="rv-end"><div class="rv-endcard">' + html + '<div class="rv-endbtns">' + go('The river') + '</div></div></div>'; $('#go').onclick = map; return; }

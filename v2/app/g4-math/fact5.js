@@ -69,7 +69,7 @@
       var tried = {}, found = {}, r = 0, rows = 0, maxR = Math.min(o.maxR || 12, n);
       (o.start || []).forEach(function (q) { tried[q] = 1; if (n % q === 0) found[Math.min(q, n / q)] = 1; });
       var btns = o.ask === 'factor' ? [o.k] : o.ask === 'mult' ? [] : (function () { var a = []; for (var i = 1; i <= maxR; i++) a.push(i); return a; })();
-      var yn = o.ask === 'pairs' ? [['all', 'I have them all']] : o.ask === 'prime' ? [['p', 'Prime'], ['c', 'Composite']] : [['y', 'Yes'], ['n', 'No']];
+      var yn = o.ask === 'pairs' ? [['all', 'I have them all']] : o.ask === 'prime' ? [['Prime', 'Prime'], ['Composite', 'Composite']] : [['Yes', 'Yes'], ['No', 'No']];
       PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + (btns.length ? '<p class="hline">' + (o.ask === 'factor' ? 'Put them in rows:' : 'How many rows?') + '</p><div class="b5-rb" id="b5rb"></div>' : '') +
         (o.ask === 'pairs' ? '<div class="b5-found" id="b5f"></div>' : '') + '<div class="runline" id="rl"></div><div class="b5-yn" id="b5yn" hidden></div>');
       var draw = function () {
@@ -82,7 +82,7 @@
           STAGE.tone([[n % r ? 330 : 620, .06, .1, 'triangle']]); draw(); open(); }; });
         var pl = $('#b5pile'); if (pl) pl.onclick = function () { rows++; STAGE.tone([[480 + rows * 30, .05, .08, 'triangle']]); draw(); open(); };
       };
-      var open = function () { var ok = o.ask === 'mult' ? rows * o.k >= o.m : o.ask === 'pairs' ? Object.keys(tried).length >= 2 : Object.keys(tried).length >= 1;
+      var open = function () { var ok = o.ask === 'mult' ? rows * o.k >= o.m : o.ask === 'pairs' || o.ask === 'prime' ? Object.keys(tried).length >= 2 : Object.keys(tried).length >= 1;   /* prime: two tries first (review fix 9) */
         if (!ok || !$('#b5yn').hidden) return; $('#b5yn').hidden = false;
         $('#b5yn').innerHTML = yn.map(function (y) { return '<button data-yn="' + y[0] + '">' + y[1] + '</button>'; }).join('');
         $$('#b5yn button').forEach(function (b) { b.onclick = function () { $$('#b5yn button, #b5rb button, #b5pile').forEach(function (x) { x.style.pointerEvents = 'none'; });
@@ -96,24 +96,24 @@
       else if (o.ask === 'factor') tap(o.k);
       else if (o.ask === 'pairs') { if (wrong) tap(2 + (n % 2)); else pairs(n).forEach(function (p) { tap(p[0]); }); if (!$('[data-yn]')) tap(n % 5 ? 5 : 7); }
       else { tap(2); tap(3); }
-      var pick = o.ask === 'pairs' ? 'all' : wrong ? (o.ans === 'y' ? 'n' : o.ans === 'n' ? 'y' : o.ans === 'p' ? 'c' : 'p') : o.ans;
+      var pick = o.ask === 'pairs' ? 'all' : wrong ? { Yes: 'No', No: 'Yes', Prime: 'Composite', Composite: 'Prime' }[o.ans] : o.ans;
       $('[data-yn="' + pick + '"]').click();
     };
     return it;
   };
   var I = {
-    pairs: function (n) { n = n || PV.pick([12, 16, 18, 20, 24, 30, 36]); return act({ ask: 'pairs', n: n, ans: plist(n), say: 'Put ' + n + ' rolls in equal rows. Find every way.', short: 'factor pairs of ' + n, pay: 'Every way!',
+    pairs: function (n) { n = n || PV.pick([12, 16, 18, 20, 24, 30, 36]); return act({ ask: 'pairs', n: n, ans: plist(n), say: 'Put ' + n + ' rolls in equal rows. Find every way.', short: 'Every factor pair of ' + n, pay: 'Every way!',
       why: 'The factor pairs of ' + n + ': <b>' + plist(n) + '</b>.' }); },
     factor: function () { var n = PV.pick([24, 28, 30, 32, 36, 40, 42, 45, 48]), k = R(3, 9); var yes = n % k === 0;
-      return act({ ask: 'factor', n: n, k: k, ans: yes ? 'y' : 'n', say: 'Is ' + k + ' a factor of ' + n + '?', show: B(n + ' rolls in ' + k + ' rows'), short: k + ' factor of ' + n + '?', pay: yes ? n + ' ÷ ' + k + ' = ' + n / k + '!' : 'Not even rows!',
+      return act({ ask: 'factor', n: n, k: k, ans: yes ? 'Yes' : 'No', say: 'Is ' + k + ' a factor of ' + n + '?', show: B(n + ' rolls in ' + k + ' rows'), short: 'Is ' + k + ' a factor of ' + n + '?', pay: yes ? n + ' ÷ ' + k + ' = ' + n / k + '!' : 'Not even rows!',
         why: yes ? n + ' rolls make ' + k + ' rows of ' + n / k + ', none left over. <b>Yes</b>.' : n + ' rolls in ' + k + ' rows leave ' + n % k + ' over. <b>No</b>.' }); },
     prime: function (p) { var n = p === undefined ? (R(0, 1) ? PV.pick(PR) : PV.pick(CO)) : p, pr = isPrime(n);
-      return act({ ask: 'prime', n: n, ans: pr ? 'p' : 'c', maxR: 9, say: n + ' rolls. Prime or composite?', short: 'prime? ' + n, pay: pr ? 'Only 1 row!' : 'More than 1 way!',
+      return act({ ask: 'prime', n: n, ans: pr ? 'Prime' : 'Composite', maxR: 9, say: n + ' rolls. Prime or composite?', short: 'Is ' + n + ' prime or composite?', pay: pr ? 'Only 1 row!' : 'More than 1 way!',
         why: pr ? 'Only 1 row of ' + n + ' works. <b>' + n + ' is prime</b>.' : n + ' makes ' + plist(n) + '. <b>' + n + ' is composite</b>.' }); },
     mult: function () { var k = R(3, 9), m = k * R(3, 8) + (R(0, 1) ? 0 : R(1, k - 1)), yes = m % k === 0;
-      return act({ ask: 'mult', n: m, m: m, k: k, ans: yes ? 'y' : 'n', say: 'Is ' + m + ' a multiple of ' + k + '?', show: B(m + ' = rows of ' + k + '?'), short: m + ' multiple of ' + k + '?', pay: yes ? 'Yes, ' + m + '!' : 'No, ' + m + ' is not there!',
+      return act({ ask: 'mult', n: m, m: m, k: k, ans: yes ? 'Yes' : 'No', say: 'Is ' + m + ' a multiple of ' + k + '?', show: '<p class="hline">Do rows of ' + k + ' reach exactly ' + m + '?</p>', short: 'Is ' + m + ' a multiple of ' + k + '?', pay: yes ? 'Yes, ' + m + '!' : 'No, ' + m + ' is not there!',
         why: 'Count by ' + k + ': ' + (function () { var a = []; for (var v = k; v <= m + k - 1; v += k) a.push(v); return a.join(', '); })() + '. ' + (yes ? '<b>Yes</b>, ' + m + ' is there.' : '<b>No</b>, it skips ' + m + '.') }); },
-    eli: function () { return act({ ask: 'pairs', n: 24, start: [2, 3, 4], ans: plist(24), say: '24 rolls. Eli found 3 ways. Find the way he missed.', short: 'Eli 24', pay: 'You found it!',
+    eli: function () { return act({ ask: 'pairs', n: 24, start: [2, 3, 4], ans: plist(24), say: '24 rolls. Eli found 3 ways. Find the way he missed.', short: 'The pair Eli missed for 24', pay: 'You found it!',
       why: 'Eli forgot <b>1 × 24</b>: 1 row of 24 always works. All of them: ' + plist(24) + '.' }); }
   };
 
@@ -132,10 +132,10 @@
     { name: 'Prime or composite', n: 2, gen: function () { return I.prime(); } },
     { name: 'Multiples', n: 2, gen: function (k) { return k ? I.pairs(PV.pick([24, 36])) : I.mult(); } }
   ];
-  var checkSet = function () { return [I.pairs(PV.pick([12, 18, 20, 30])), I.factor(), I.prime(), I.mult(), I.prime(), I.eli()]; };
+  var checkSet = function () { var p1 = I.prime(), p2; do { p2 = I.prime(); } while (p2.short === p1.short); return [I.pairs(PV.pick([12, 18, 30])), I.factor(), p1, I.mult(), p2, I.eli()]; };   /* never the reteach's 16 or 20 first; two different primes (review fix 6) */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
-    PV.show(sc, STAGE.say('Today: <em>factor pairs</em>, and <em>prime</em> or <em>composite</em>.') + '<p class="hline">Tzvi Hirsch sets rolls in equal rows.</p>');
+    PV.show(sc, STAGE.say('Today: <em>factor pairs</em>, <em>multiples</em>, <em>prime</em> or <em>composite</em>.') + '<p class="hline">Tzvi Hirsch sets rolls in equal rows.</p>');
     tray({ n: 12, r: 3 }); PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var a = R(3, 6), b = R(4, 8);
@@ -143,14 +143,15 @@
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: factor pairs', run: function (sc) {
     watch(sc, 'Watch me put <em>12 rolls</em> in equal rows.', { n: 12 }, [
       { r: 1, line: '1 row of 12. So 1 × 12.' }, { r: 2, line: '2 rows of 6. So 2 × 6.' }, { r: 3, line: '3 rows of 4. So 3 × 4.' },
-      { r: 5, line: '5 rows? 2 are left over. 5 is not a factor.' },
+      { r: 5, line: '5 rows? 2 are left over. 5 rows do not work.' },
       { r: 4, line: '4 rows of 3. That is 3 × 4 again. I have them all.', sum: '1 × 12, 2 × 6, 3 × 4' },
-      { r: 4, line: 'These are the <b>factor pairs</b> of 12.', sum: '1 × 12, 2 × 6, 3 × 4' }]);
+      { r: 4, line: 'These are the <b>factor pairs</b> of 12.', sum: '1 × 12, 2 × 6, 3 × 4' },
+      { r: 4, line: '1, 2, 3, 4, 6, 12 are its <b>factors</b>.', sum: 'factors: 1, 2, 3, 4, 6, 12' }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Try 1 row, 2 rows, 3 rows, and on.', false]; PV.ask(sc, I.pairs(PV.pick([16, 18, 20])), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: prime', run: function (sc) {
     watch(sc, 'Watch me try <em>7 rolls</em>.', { n: 7 }, [
-      { r: 2, line: '2 rows? 1 left over.' }, { r: 3, line: '3 rows? 1 left over.' }, { r: 1, line: 'Only 1 row of 7 works.' },
+      { r: 2, line: '2 rows? 1 left over.' }, { r: 3, line: '3 rows? 1 left over.' }, { r: 1, line: 'Only 1 way works: 1 × 7.' },
       { r: 1, line: 'Only 1 way: 7 is <b>prime</b>.', sum: '7 is prime' }, { n: 12, r: 3, line: '12 has more ways. 12 is <b>composite</b>.', sum: '12 is composite' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Try 2 rows, then 3 rows.', false]; PV.ask(sc, I.prime(PV.pick([15, 21, 13, 17])), 'learn', PV.go); } });
@@ -173,5 +174,5 @@
       if (k < steps.length) PV.next('Next', one); else PV.next('Try again', function () { PV.ask(sc, I.pairs(PV.pick([16, 20])), 'learn', function () { back(); }); }); };
     one();
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, id: 'g4-fact5', skill: 'I can find the factor pairs of a number and tell prime from composite.', builds: 'Facts to 12, and dividing with a remainder', game: { game: 'sky-bridges', skill: 'MATH.OPS.L05.11', lv: 'FP' }, grower: { label: 'Rolls in rows', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, id: 'g4-fact5', skill: 'I can find factor pairs and multiples, and tell prime from composite.', builds: 'Facts to 12, and dividing with a remainder', game: { game: 'sky-bridges', skill: 'MATH.OPS.L05.11', lv: 'FP' }, grower: { label: 'Rolls in rows', slots: 40 }, screens: S }); });
 })();

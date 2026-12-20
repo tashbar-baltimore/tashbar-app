@@ -122,7 +122,7 @@ function board() {
       return '<button class="cf-lvl' + (passed(l.id) ? ' ok' : '') + (l.id === nx.lv ? ' here' : '') + '" data-lv="' + l.id + '"' + (can ? '' : ' disabled') + '><span>' + esc(l.name) + '</span><i>' + (st.stars ? '★'.repeat(st.stars) : '') + '</i></button>'; }).join('');
     return '<div class="cf-place' + (done ? ' done' : '') + (here ? ' here' : '') + (open ? '' : ' shut') + '"><h3><small>' + (i + 1) + '</small>' + esc(c.name) + '</h3>' +
       (done ? '<p class="cf-clue">' + esc(H.CLUE[c.id]) + '</p>' : '') + (open ? '<div class="cf-lvls">' + pins + '</div>' : '<p class="cf-lock">Crack ' + esc(B.chapters[i - 1].name) + ' first.</p>') +
-      (open && chReady(c.id) && !done ? '<button class="cf-bossbtn" data-boss="' + c.id + '">Crack the clue!</button>' : '') + '</div>';
+      (open && chReady(c.id) && !done && c.id !== nx.boss ? '<button class="cf-bossbtn" data-boss="' + c.id + '">Crack the clue!</button>' : '') + '</div>';
   }).join('');
   const say = nx.done ? 'Case closed! You can play any place again.' : nx.boss ? 'Every note at ' + chName(nx.ch) + ' is read. Now crack the clue!' : 'Next: ' + chName(nx.ch) + '. ' + stop(B.level(nx.lv).name);
   ui.innerHTML = '<div class="cf-boardpage"><div class="cf-boardtop">' + bubble([say]) + go(nx.done ? 'Play again' : nx.boss ? 'Crack the clue!' : 'Go') + '</div><div class="cf-board">' + cards + '</div></div>';
@@ -174,14 +174,14 @@ function next() {
   $('#why').hidden = true;
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
-  if (due >= 0) { it = R.again.splice(due, 1)[0].it; again = true; }
+  if (due >= 0) { const a = R.again.splice(due, 1)[0]; it = a.it; again = a.sister ? 'sister' : true; }
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
-  else if (R.again.length) { it = R.again.shift().it; again = true; }
+  else if (R.again.length) { const a = R.again.shift(); it = a.it; again = a.sister ? 'sister' : true; }
   else return finish();
   /* GDIR change 4, Suspense: the last 3 notes of a run are the big clue: the street darkens, one lantern burns, the music turns tense */
   if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); S.banner('<b>The big clue!</b> Last ' + (R.q.length - R.k + R.again.length + 1) + ' notes.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true; SFX.paper();
-  const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, tag = R.big ? 'The big clue: ' + left + ' left' + (again ? ' · Again' : '') : again ? 'Again' : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
+  const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, agTag = again === 'sister' ? 'One more like it' : 'Again', tag = R.big ? 'The big clue: ' + left + ' left' + (again ? ' · ' + agTag : '') : again ? agTag : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
   inp = { kind: it.kind, picks: [], v: [] };
   $('#desk').innerHTML = '<div class="cf-doc"><div class="cf-dochead"><small' + (R.big ? ' class="cf-big"' : '') + '>' + esc(tag) + '</small><span class="cf-ask">' + esc(ask) + '</span>' +
     '<button class="cf-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path d="M8 18h8l11-9v30l-11-9H8z" fill="#7a2a00"/><path d="M33 16c3 2 5 5 5 8s-2 6-5 8M37 10c5 3 8 8 8 14s-3 11-8 14" stroke="#7a2a00" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button><button class="cf-how" id="how">How to do it</button></div>' +
@@ -198,6 +198,7 @@ function paper(it) {
   const tap = it.kind === 'spot' || it.kind === 'multi';
   let html = words(it.text).map((w, i) => {
     const glow = (it.kind === 'fix' || it.kind === 'type') && i === it.glow;
+    if (w === '/') return '<span class="cf-w cf-br" data-i="' + i + '" hidden></span><br>';   /* a poem's next line (G545) */
     return tap ? '<button class="cf-w" data-i="' + i + '">' + esc(w) + '</button>' : '<span class="cf-w' + (glow ? ' glow' : '') + '" data-i="' + i + '">' + (glow && it.kind === 'type' ? '<em id="built">' + esc(w) + '</em>' : esc(w)) + '</span>';
   }).join(' ');
   return '<p class="cf-text">' + html.replace(/_{2,}/g, '<span class="cf-gap" id="gap">?</span>') + '</p>';
@@ -207,7 +208,7 @@ function tools(it) {
   if (k === 'spot') return '<button class="cf-stamp cf-clean" data-a="ok">Clean ✓</button>';
   if (k === 'pick' || k === 'fix') return it.tiles.map(t => '<button class="cf-stamp" data-a="' + esc(t) + '">' + esc(t) + '</button>').join('');
   if (k === 'type') return '<div class="cf-blocks">' + it.blocks.map((c, i) => '<button class="cf-blk" data-i="' + i + '">' + esc(c) + '</button>').join('') + '<button class="cf-blk cf-back" data-i="-1" aria-label="Take back a letter">⌫</button></div>' + go('Send it', 'send', true);
-  if (k === 'multi') return '<span class="cf-count" id="count">0 of ' + it.need + '</span>' + go('Send it', 'send', true);
+  if (k === 'multi') return '<span class="cf-count" id="count">' + countText(it, 0) + '</span>' + go('Send it', 'send', true);
   if (k === 'order') return '<div class="cf-parts">' + it.parts.map((p, i) => '<button class="cf-part" data-i="' + i + '">' + esc(p) + '</button>').join('') + '</div>' + go('Seal it', 'send', true);
   return '';
 }
@@ -217,11 +218,14 @@ function wire(it) {
   if (k === 'spot') document.querySelectorAll('.cf-w').forEach(b => b.onclick = () => send(b.dataset.i, b));
   document.querySelectorAll('.cf-stamp').forEach(b => b.onclick = () => send(b.dataset.a, b));
   if (k === 'multi') document.querySelectorAll('.cf-w').forEach(b => b.onclick = () => { if (!armed) return; const i = +b.dataset.i, at = inp.picks.indexOf(i); if (at >= 0) inp.picks.splice(at, 1); else inp.picks.push(i);
-    b.classList.toggle('on', at < 0); SFX.tap(); $('#count').textContent = inp.picks.length + ' of ' + it.need; $('#send').disabled = !inp.picks.length; });
+    b.classList.toggle('on', at < 0); SFX.tap(); $('#count').textContent = countText(it, inp.picks.length); $('#send').disabled = !inp.picks.length; });
   if (k === 'type') document.querySelectorAll('.cf-blk').forEach(b => b.onclick = () => block(+b.dataset.i));
   if (k === 'order') document.querySelectorAll('.cf-part').forEach(b => b.onclick = () => part(+b.dataset.i));
   const s = $('#send'); if (s) s.onclick = sendNow;
 }
+/* the counter under a tap-every-word note: "2 of 2" only when the ask itself says how many (his first and last word);
+   for capitals it says only how many he tapped, so it never gives away that every word needs one (REV2) */
+function countText(it, n) { return /first and the last/.test(H.ask(it)) ? n + ' of ' + it.need : n + ' tapped'; }
 function markWords(m) { const ws = m.split(' '), els = [...document.querySelectorAll('.cf-w')];
   for (let i = 0; i + ws.length <= els.length; i++) if (ws.every((w, j) => els[i + j].textContent.replace(/[.,!?]$/, '') === w)) { for (let j = 0; j < ws.length; j++) els[i + j].classList.add('mark'); return; } }
 function block(i) {
@@ -321,7 +325,7 @@ function miss(it, el) {
   R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); SFX.fizzle(); setTimeout(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
     const free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x); const j = free.length ? free[Math.floor(Math.random() * free.length)] : it.i;
-    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
+    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j), sister: true }); }
   const rv = B.reveal(it.lv, it.i), d = $('.cf-doc');
   { const mk = it.lv + ':' + mistakeOf(rv); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it; }   /* F1: the same mistake twice: the teaching comes back */
   showOnPaper(it, rv);
@@ -356,8 +360,30 @@ function mistakeOf(rv) {
 }
 /* The same mistake twice in a run sends him back to the teaching: the lesson's steps and its example, and, from a lesson, the way back to it.
    The street waits: nothing moves on until he taps Keep reading. */
+/* the steps for the mistake he made: a level that mixes rules (C1, E1, Z1, a chapter test) teaches the rule he missed; a one-rule level
+   (and every lesson level) teaches its own steps, the lesson's words (REV2 must fix 3, should fix 2) */
+const TEACH = {
+  capital: { steps: ['Look at the first word of the sentence.', 'Look for names of people, places, days and months.', 'Those start with a big letter. Other words stay small.'], example: 'On Monday, Avi went to Lakewood.' },
+  '.': { steps: ['Read it to the end.', 'Does it tell something?', 'A telling sentence ends with a period.'], example: 'The box is gone.' },
+  '?': { steps: ['Read it to the end.', 'Does it ask something?', 'An asking sentence ends with a question mark.'], example: 'Where is the box?' },
+  '!': { steps: ['Read it to the end.', 'Does it shout or show strong feeling?', 'Then it ends with an exclamation mark.'], example: 'What a mess!' },
+  ',': { steps: ['Look for a list, an opening part, or two sentences joined by and, but or so.', 'Look for an extra part in the middle.', 'A comma goes where you take a small breath.'], example: 'After shul, Avi, Dov, and Eli ran home.' },
+  "'": { steps: ['Two words pushed together? The apostrophe goes where letters are left out.', 'Someone owns it? Add an apostrophe and s.', 'More than one, owning nothing? No apostrophe.'], example: 'don\u2019t · Eli\u2019s hat' },
+  '"': { steps: ['Are these his exact words?', 'Put talking marks before his first word and after his last.', 'The end mark goes inside.'], example: 'Avi said, \u201cThe box is gone.\u201d' },
+  '(': { steps: ['Find the extra part.', 'Take it out: does the sentence still work?', 'Brackets go around the extra part.'], example: 'The key (an old one) was lost.' },
+  '\u2014': { steps: ['Is there a sudden change, or a word cut off?', 'A dash shows it.', 'A pause or words left out get dots.'], example: '\u201cStop the\u2014\u201d' },
+  word: { steps: ['Read the sentence again, slowly.', 'Which word does not fit what it means?', 'Say it with the right word. Does it sound right now?'], example: '' },
+  clean: { steps: ['Read every word slowly.', 'Check the capitals, the marks and the spelling.', 'Nothing wrong? Then stamp Clean.'], example: '' }
+};
+function teachFor(it) {
+  const own = H.howTo(it.lv), mixed = R && R.boss || /^(C1|E1|Z1)$/.test(it.lv);
+  if (!mixed) return own;
+  const k = mistakeOf(B.reveal(it.lv, it.i)), m = k.startsWith('mark:') ? k.slice(5) : k;
+  const key = m.includes('"') ? '"' : m.includes('(') || m.includes(')') ? '(' : m.includes('\u2014') || m.includes('...') ? '\u2014' : TEACH[m] ? m : TEACH[m.charAt(0)] ? m.charAt(0) : null;
+  return key ? TEACH[key] : own;
+}
 function teachAgain(it, then) {
-  R.teach = null; const run = R, h = H.howTo(it.lv), w = $('#why'); w.hidden = false; armed = false;
+  R.teach = null; const run = R, h = teachFor(it), w = $('#why'); w.hidden = false; armed = false;
   w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="cf-ex">' + esc(h.example) + '</p>' : '') +
     '<div class="cf-endbtns">' + go('Keep reading', 'keepon') + (FROM ? '<button class="cf-plain" id="relearn">Back to the lesson</button>' : '') + '</div>';
   S.speak('The same mistake again. Let\u2019s look at how. ' + h.steps.join(' '));
@@ -407,7 +433,7 @@ function finish() {
 function endCard(r, html, say, win, again) {
   if (FROM) {
     ui.innerHTML = '<div class="cf-end"><div class="cf-endcard">' + html + '<div class="cf-endbtns">' + go('Back to the lesson') + '<button class="cf-plain" id="toboard">' + (win ? 'Play on' : 'Try again') + '</button></div></div></div>';
-    S.speak(say); $('#go').onclick = backToLesson; $('#toboard').onclick = () => { if (!win) return again(); const n = nextStep(); n.done ? board() : n.boss ? start(null, n.boss) : start(n.lv); };
+    S.speak(say); $('#go').onclick = backToLesson; $('#toboard').onclick = () => { if (!win) return again(); const L = B.level(r.lv), up = L && L.lesson && B.levels.slice(L.n + 1).find(l => l.lesson && !passed(l.id)); if (up) return start(up.id); const n = nextStep(); n.done ? board() : n.boss ? start(null, n.boss) : start(n.lv); };   /* REV2 11e: from a lesson level, Play on climbs the lesson ladder, never back to Grade 2 */
     return;
   }
   ui.innerHTML = '<div class="cf-end"><div class="cf-endcard">' + html + '<div class="cf-endbtns">' + go(win ? 'Next' : 'Try again') + '<button class="cf-plain" id="toboard">Case board</button></div></div></div>';

@@ -209,16 +209,16 @@ const MODELS = {
   'game-plane-2': () => {
     const L = 5.2, z0 = -L / 2;
     const along = g => rotX(g, Math.PI / 2);   /* a cylinder made along y, laid along +z */
-    const body = tex(merge(move(along(cyl(0.16, 0.52, 3.4, 10, C.red)), 0, 0.95, z0), move(along(cyl(0.52, 0.5, 1.3, 10, C.red)), 0, 0.95, z0 + 3.4)), 'game-tex-lacquer', 1.2);
+    const body = (merge(move(along(cyl(0.16, 0.52, 3.4, 10, C.red)), 0, 0.95, z0), move(along(cyl(0.52, 0.5, 1.3, 10, C.red)), 0, 0.95, z0 + 3.4)));
     const cowl = tex(move(along(cyl(0.5, 0.38, 0.5, 10, C.slate)), 0, 0.95, z0 + 4.7), 'game-tex-slate', 0.6);
     const stripe = move(along(cyl(0.535, 0.535, 0.16, 10, C.plaster, { open: true })), 0, 0.95, z0 + 3.2);
     const glass = col(C.crystal), cab = G();
     [-1, 1].forEach(sd => { const x = sd * 0.5; quad(cab, [x, 1.05, z0 + 3.6], [x, 1.05, z0 + 4.4], [x, 1.38, z0 + 4.35], [x, 1.38, z0 + 3.65], shade(glass, 1)); quad(cab, [x, 1.05, z0 + 3.6], [x, 1.38, z0 + 3.65], [x, 1.38, z0 + 4.35], [x, 1.05, z0 + 4.4], shade(glass, 1)); });
     quad(cab, [-0.42, 1.2, z0 + 4.62], [0.42, 1.2, z0 + 4.62], [0.34, 1.45, z0 + 4.4], [-0.34, 1.45, z0 + 4.4], shade(glass, 1.1)); quad(cab, [-0.42, 1.2, z0 + 4.62], [-0.34, 1.45, z0 + 4.4], [0.34, 1.45, z0 + 4.4], [0.42, 1.2, z0 + 4.62], shade(glass, 1.1));
-    const wing = tex(merge(box(-4.6, 1.48, z0 + 3.45, 4.6, 1.6, z0 + 4.55, C.red, { top: 1.12 }), box(-0.9, 1.6, z0 + 3.45, 0.9, 1.62, z0 + 4.55, C.plaster)), 'game-tex-lacquer', 1.6);
-    const tips = tex(merge(box(-4.9, 1.48, z0 + 3.45, -4.6, 1.6, z0 + 4.55, C.plaster), box(4.6, 1.48, z0 + 3.45, 4.9, 1.6, z0 + 4.55, C.plaster)), 'game-tex-lacquer', 0.6);
+    const wing = (merge(box(-4.6, 1.48, z0 + 3.45, 4.6, 1.6, z0 + 4.55, C.red, { top: 1.12 }), box(-0.9, 1.6, z0 + 3.45, 0.9, 1.62, z0 + 4.55, C.plaster)));
+    const tips = (merge(box(-4.9, 1.48, z0 + 3.45, -4.6, 1.6, z0 + 4.55, C.plaster), box(4.6, 1.48, z0 + 3.45, 4.9, 1.6, z0 + 4.55, C.plaster)));
     const strut = sd => tex(xf(box(-0.04, 0, -0.04, 0.04, 1.9, 0.04, C.slate), v => { const a = Math.atan2(2.2, 1.0); return [sd * (0.45 + v[1] * Math.sin(a)) + v[0], 0.62 + v[1] * Math.cos(a) * 0.47, v[2] + z0 + 3.95]; }), 'game-tex-slate', 0.4);
-    const tailH = tex(box(-1.5, 1.0, z0 - 0.1, 1.5, 1.08, z0 + 0.7, C.plaster), 'game-tex-lacquer', 1);
+    const tailH = box(-1.5, 1.0, z0 - 0.1, 1.5, 1.08, z0 + 0.7, C.red);
     const fin = G(), fc = col(C.red); [[0.04], [-0.04]].forEach(([x]) => { quad(fin, [x, 1.05, z0 - 0.05], [x, 1.05, z0 + 0.9], [x, 1.35, z0 + 0.9], [x, 2.0, z0 + 0.15], fc); quad(fin, [x, 1.05, z0 - 0.05], [x, 2.0, z0 + 0.15], [x, 1.35, z0 + 0.9], [x, 1.05, z0 + 0.9], fc); });
     const wheel = x => move(rotZ(cyl(0.26, 0.26, 0.16, 12, C.funnel), Math.PI / 2), x + 0.08, 0.26, z0 + 4.0);
     const legs = tex(merge(...[-1, 1].map(sd => xf(box(-0.04, 0, -0.04, 0.04, 0.72, 0.04, C.slate), v => [sd * (0.32 + v[1] * 0.6) + v[0], 0.26 + v[1] * 0.75, v[2] + z0 + 4.0]))), 'game-tex-slate', 0.4);
