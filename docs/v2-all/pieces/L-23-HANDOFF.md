@@ -8,10 +8,11 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 - Engine (shared, small): `PV.scenePieces` a slot `[x, y, piece]` may name its piece (two matching rows = a double); `it.pname` names the pieces for screen readers; `pile.half: 'left'|'right'` shows one cell of a two-cell sheet (the plank cart `game-sky-cart`).
 - Picture order **L23-FACTS** (3 pictures: empty two-bridge scene, blue plank, gold plank) written in `docs/art-orders/L23-FACTS.md` and emailed 2026-12-20. Stand-ins now: `game-sky-open-2`, `game-plank-2-flat`, `game-plank-flat`. **fact1 and fact2 are "waiting for art" until it arrives.** When it arrives: put the files in art/ with catalog rows, set SCENE.pic and PLANKS in fact1.js / fact2.js, re-place the slot rows (A/B arrays) on the two ropes, look at 1366 and 390.
 
+- **g2-math/fact2 rebuilt** (I can take away facts to 20) on the same bridges: Watch me 14 − 6 (take the 4 on the bottom bridge, 10 left, 2 more), Together; Watch me 13 − 9 (start with 9, put up to 13, he put 4), Together; short try (take, put up to it, add fact to take-away fact, wind story); check (5 scene + "Dovid says 14 − 6 = 12. What went wrong?"); own reteach (hops back to 10, hops up). Test entry minPaid 9, product 0.
+- Both: `mistakes.js` 0 found; audit.py meets every rule; off `mistakes-baseline.json`; G2FAILB=1 run plays the reteach to Done at 1366 and 390 (0 fails).
+
 ## Next step (exact)
-1. g2-math/fact2 (take away to 20) on the same bridges: wind blows planks off (take through 10: 14 − 6 = take 4 to 10, then 2), count up (13 − 9: start with 9, put up to 13, how many did you put), related facts (8 + 5 = 13, so 13 − 5: take 5, 8 left); own reteach (hops back to 10, hops up). Test entry minPaid ~10, product 0.
-2. Run the rules check on both: `STDAUDIT=/tmp/aud.json STDAUDIT_FAST=1 G2ONLY=fact1,fact2 node <runner> ` then `python3 docs/v2-all/program/audit.py /tmp/aud.json`; lower `mistakes-baseline.json` (remove fact1, fact2).
-3. Fresh review (a helper that did not write them) of fact1 + fact2, with "feel" and "pair" (lesson then Sky Bridges levels); save in `docs/v2-gallery/reviews/`. This is also the "fresh review of g2-math fact1 and fact2" the prompt asks for first: decided to rebuild them first (they still failed S1 and W1, so a review of the old version would be thrown away; save credits).
+3. (running 2026-12-20) Fresh review (a helper that did not write them) of fact1 + fact2, with "feel" and "pair" (lesson then Sky Bridges levels); save in `docs/v2-gallery/reviews/`. This is also the "fresh review of g2-math fact1 and fact2" the prompt asks for first: decided to rebuild them first (they still failed S1 and W1, so a review of the old version would be thrown away; save credits).
 4. Then the other Sky Bridges units of Grades 2-3: g2 times0, share0, num1, num2; g3 times1-5, div1-4, sq1, pat1, unit3, per3, meas3a, time3.
 
 ## Open problems
