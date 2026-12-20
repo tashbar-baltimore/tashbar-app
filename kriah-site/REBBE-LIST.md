@@ -1,9 +1,9 @@
 # The rebbe's recording list (Kriyah Kingdom; made by `kriah-site/tools/rebbe-list.js`, do not edit by hand)
 
-Every line the General says that holds Hebrew: 457 lines (part 1: 251, part 2: 206), from the 103-lesson course.
+Every line the General says that holds Hebrew: 1132 lines (part 1: 251, part 2: 206, part 3: 675), from the 103-lesson course.
 Until a line is recorded, the machine stays silent, the Hebrew glows on the card and the grown-up beside him reads it (the card says so).
 Record each line exactly as written: one warm, slow voice, a short pause before and after. One file per line, named `kk-say-<id>.mp3`.
-Part 1 first (what every boy hears in his first lessons and every look-alike), then part 2 in lesson order (the first lands first).
+Part 1 first (what every boy hears in his first lessons and every look-alike), then part 2 in lesson order (the first lands first); part 3 (the room lamps) last, only if there is time.
 When files come in: put them (mono, trimmed) in `art/sounds/` with catalog rows, run `node kriah-site/tools/rebbe-list.js --rec`, then `node kriah-site/tests/check-voice.js`.
 
 ## Part 1: names, memory pictures, look-alikes, openings, lands
@@ -472,3 +472,683 @@ When files come in: put them (mono, trimmed) in `art/sounds/` with catalog rows,
 | listen-cdb0d17c | 100 ch:1 | Listen: vai-yo-mer e-lo-keem y'hee or vai-hee-or! | I do: read it slowly, beat by beat, then whole. |
 | listen-825c4b38 | 101 ch:2 | Listen: vai-yo-mer e-lo-keem y'hee raw-kee-a b'soch ham-maw-yim vee-hee mav-deel bayn ma-yim law-maw-yim! | I do: read it slowly, beat by beat, then whole. |
 | listen-f103d410 | 102 ch:3 | Listen: vai-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh hai-yab-baw-shaw vai-hee-chayn! | I do: read it slowly, beat by beat, then whole. |
+
+## Part 3: the room lamps (last, only if there is time)
+
+| id | first lesson | words | how |
+|---|---|---|---|
+| lamp-7f52ff8e | 1 n:א+בּ | Alef: yours for good! | A tap on a lamp in the room. |
+| lamp-02f74194 | 1 n:א+בּ | Alef: read it to light it! | A tap on a lamp in the room. |
+| lamp-98999756 | 1 n:א+בּ | Alef: coming soon! | A tap on a lamp in the room. |
+| lamp-01f6e225 | 1 n:א+בּ | Beis: yours for good! | A tap on a lamp in the room. |
+| lamp-4de4b3bf | 1 n:א+בּ | Beis: read it to light it! | A tap on a lamp in the room. |
+| lamp-6c17198c | 1 n:א+בּ | Beis: coming soon! | A tap on a lamp in the room. |
+| lamp-fc914848 | 2 n:ג+ד | Gimmel: yours for good! | A tap on a lamp in the room. |
+| lamp-2c7ff4ab | 2 n:ג+ד | Gimmel: read it to light it! | A tap on a lamp in the room. |
+| lamp-f5aadbcf | 2 n:ג+ד | Gimmel: coming soon! | A tap on a lamp in the room. |
+| lamp-7ab45fbd | 2 n:ג+ד | Daled: yours for good! | A tap on a lamp in the room. |
+| lamp-757e2d14 | 2 n:ג+ד | Daled: read it to light it! | A tap on a lamp in the room. |
+| lamp-9bbc5a6a | 2 n:ג+ד | Daled: coming soon! | A tap on a lamp in the room. |
+| lamp-b703100d | 3 n:ה+ו | Hei: yours for good! | A tap on a lamp in the room. |
+| lamp-854de5ed | 3 n:ה+ו | Hei: read it to light it! | A tap on a lamp in the room. |
+| lamp-026841be | 3 n:ה+ו | Hei: coming soon! | A tap on a lamp in the room. |
+| lamp-e6e25994 | 3 n:ה+ו | Vov: yours for good! | A tap on a lamp in the room. |
+| lamp-cccab07b | 3 n:ה+ו | Vov: read it to light it! | A tap on a lamp in the room. |
+| lamp-95ae9fdb | 3 n:ה+ו | Vov: coming soon! | A tap on a lamp in the room. |
+| lamp-82cd1db9 | 4 n:ז+ח | Zayin: yours for good! | A tap on a lamp in the room. |
+| lamp-7b792d49 | 4 n:ז+ח | Zayin: read it to light it! | A tap on a lamp in the room. |
+| lamp-f2ffbd95 | 4 n:ז+ח | Zayin: coming soon! | A tap on a lamp in the room. |
+| lamp-2ee6129a | 4 n:ז+ח | Ches: yours for good! | A tap on a lamp in the room. |
+| lamp-108f70c1 | 4 n:ז+ח | Ches: read it to light it! | A tap on a lamp in the room. |
+| lamp-ed25e9e8 | 4 n:ז+ח | Ches: coming soon! | A tap on a lamp in the room. |
+| lamp-1e8e05d2 | 5 n:ט | Tes: yours for good! | A tap on a lamp in the room. |
+| lamp-9e63382c | 5 n:ט | Tes: read it to light it! | A tap on a lamp in the room. |
+| lamp-23a8fbe8 | 5 n:ט | Tes: coming soon! | A tap on a lamp in the room. |
+| lamp-6976e933 | 6 cmp:ו+ז | Vov or Zayin: yours for good! | A tap on a lamp in the room. |
+| lamp-3faeb139 | 6 cmp:ו+ז | Vov or Zayin: read it to light it! | A tap on a lamp in the room. |
+| lamp-eae3bcdf | 6 cmp:ו+ז | Vov or Zayin: coming soon! | A tap on a lamp in the room. |
+| lamp-5cbcfdba | 8 n:י+כּ+ך | Yud: yours for good! | A tap on a lamp in the room. |
+| lamp-640a79c8 | 8 n:י+כּ+ך | Yud: read it to light it! | A tap on a lamp in the room. |
+| lamp-488e02a7 | 8 n:י+כּ+ך | Yud: coming soon! | A tap on a lamp in the room. |
+| lamp-4ce47a4e | 8 n:י+כּ+ך | Kaf: yours for good! | A tap on a lamp in the room. |
+| lamp-2e6afb95 | 8 n:י+כּ+ך | Kaf: read it to light it! | A tap on a lamp in the room. |
+| lamp-339ab805 | 8 n:י+כּ+ך | Kaf: coming soon! | A tap on a lamp in the room. |
+| lamp-63d504b8 | 8 n:י+כּ+ך | Chaf at the end: yours for good! | A tap on a lamp in the room. |
+| lamp-7873cd26 | 8 n:י+כּ+ך | Chaf at the end: read it to light it! | A tap on a lamp in the room. |
+| lamp-c9ffc6b3 | 8 n:י+כּ+ך | Chaf at the end: coming soon! | A tap on a lamp in the room. |
+| lamp-1dd635a3 | 9 n:ל+מ+ם | Lamed: yours for good! | A tap on a lamp in the room. |
+| lamp-173402a0 | 9 n:ל+מ+ם | Lamed: read it to light it! | A tap on a lamp in the room. |
+| lamp-723fce94 | 9 n:ל+מ+ם | Lamed: coming soon! | A tap on a lamp in the room. |
+| lamp-c1ca1240 | 9 n:ל+מ+ם | Mem: yours for good! | A tap on a lamp in the room. |
+| lamp-05987188 | 9 n:ל+מ+ם | Mem: read it to light it! | A tap on a lamp in the room. |
+| lamp-6db8e6c8 | 9 n:ל+מ+ם | Mem: coming soon! | A tap on a lamp in the room. |
+| lamp-b044731c | 9 n:ל+מ+ם | Mem at the end: yours for good! | A tap on a lamp in the room. |
+| lamp-04016464 | 9 n:ל+מ+ם | Mem at the end: read it to light it! | A tap on a lamp in the room. |
+| lamp-d0bcc1e3 | 9 n:ל+מ+ם | Mem at the end: coming soon! | A tap on a lamp in the room. |
+| lamp-eb152132 | 10 n:נ+ן | Nun: yours for good! | A tap on a lamp in the room. |
+| lamp-7000fc30 | 10 n:נ+ן | Nun: read it to light it! | A tap on a lamp in the room. |
+| lamp-8d37e387 | 10 n:נ+ן | Nun: coming soon! | A tap on a lamp in the room. |
+| lamp-e0f6778a | 10 n:נ+ן | Nun at the end: yours for good! | A tap on a lamp in the room. |
+| lamp-a30a26ec | 10 n:נ+ן | Nun at the end: read it to light it! | A tap on a lamp in the room. |
+| lamp-daaa3be0 | 10 n:נ+ן | Nun at the end: coming soon! | A tap on a lamp in the room. |
+| lamp-9296cf01 | 11 n:ס | Samech: yours for good! | A tap on a lamp in the room. |
+| lamp-e7031165 | 11 n:ס | Samech: read it to light it! | A tap on a lamp in the room. |
+| lamp-d94c87b7 | 11 n:ס | Samech: coming soon! | A tap on a lamp in the room. |
+| lamp-ac1b4507 | 12 cmp:בּ+כּ | Beis or Kaf: yours for good! | A tap on a lamp in the room. |
+| lamp-3dd2e06f | 12 cmp:בּ+כּ | Beis or Kaf: read it to light it! | A tap on a lamp in the room. |
+| lamp-48c0679a | 12 cmp:בּ+כּ | Beis or Kaf: coming soon! | A tap on a lamp in the room. |
+| lamp-6b3b2d59 | 12 cmp:בּ+כּ | Gimmel or Nun: yours for good! | A tap on a lamp in the room. |
+| lamp-c8c7f281 | 12 cmp:בּ+כּ | Gimmel or Nun: read it to light it! | A tap on a lamp in the room. |
+| lamp-e9f25678 | 12 cmp:בּ+כּ | Gimmel or Nun: coming soon! | A tap on a lamp in the room. |
+| lamp-26642c55 | 12 cmp:בּ+כּ | Tes or Mem: yours for good! | A tap on a lamp in the room. |
+| lamp-f6ce829b | 12 cmp:בּ+כּ | Tes or Mem: read it to light it! | A tap on a lamp in the room. |
+| lamp-3ce3bcc7 | 12 cmp:בּ+כּ | Tes or Mem: coming soon! | A tap on a lamp in the room. |
+| lamp-070a91b4 | 13 cmp:ן+ם | Vov or Nun at the end: yours for good! | A tap on a lamp in the room. |
+| lamp-269f4624 | 13 cmp:ן+ם | Vov or Nun at the end: read it to light it! | A tap on a lamp in the room. |
+| lamp-19e4a94b | 13 cmp:ן+ם | Vov or Nun at the end: coming soon! | A tap on a lamp in the room. |
+| lamp-8418b2ab | 13 cmp:ן+ם | Zayin or Nun at the end: yours for good! | A tap on a lamp in the room. |
+| lamp-8cfab412 | 13 cmp:ן+ם | Zayin or Nun at the end: read it to light it! | A tap on a lamp in the room. |
+| lamp-50d11337 | 13 cmp:ן+ם | Zayin or Nun at the end: coming soon! | A tap on a lamp in the room. |
+| lamp-87c762b3 | 13 cmp:ן+ם | Mem at the end or Samech: yours for good! | A tap on a lamp in the room. |
+| lamp-2b530181 | 13 cmp:ן+ם | Mem at the end or Samech: read it to light it! | A tap on a lamp in the room. |
+| lamp-aa97544b | 13 cmp:ן+ם | Mem at the end or Samech: coming soon! | A tap on a lamp in the room. |
+| lamp-25ed471f | 15 n:ע+פּ+ף | Ayin: yours for good! | A tap on a lamp in the room. |
+| lamp-43512e80 | 15 n:ע+פּ+ף | Ayin: read it to light it! | A tap on a lamp in the room. |
+| lamp-bcbc0da4 | 15 n:ע+פּ+ף | Ayin: coming soon! | A tap on a lamp in the room. |
+| lamp-d6c5df86 | 15 n:ע+פּ+ף | Pei: yours for good! | A tap on a lamp in the room. |
+| lamp-3a31cbe2 | 15 n:ע+פּ+ף | Pei: read it to light it! | A tap on a lamp in the room. |
+| lamp-b75ee4ef | 15 n:ע+פּ+ף | Pei: coming soon! | A tap on a lamp in the room. |
+| lamp-f3aa1375 | 15 n:ע+פּ+ף | Fei at the end: yours for good! | A tap on a lamp in the room. |
+| lamp-f4e82ded | 15 n:ע+פּ+ף | Fei at the end: read it to light it! | A tap on a lamp in the room. |
+| lamp-c99a82fa | 15 n:ע+פּ+ף | Fei at the end: coming soon! | A tap on a lamp in the room. |
+| lamp-fd024d53 | 16 n:צ+ץ+ק | Tzadik: yours for good! | A tap on a lamp in the room. |
+| lamp-d0c9aef6 | 16 n:צ+ץ+ק | Tzadik: read it to light it! | A tap on a lamp in the room. |
+| lamp-50907bdc | 16 n:צ+ץ+ק | Tzadik: coming soon! | A tap on a lamp in the room. |
+| lamp-9639296b | 16 n:צ+ץ+ק | Tzadik at the end: yours for good! | A tap on a lamp in the room. |
+| lamp-ab5ace74 | 16 n:צ+ץ+ק | Tzadik at the end: read it to light it! | A tap on a lamp in the room. |
+| lamp-7a48dba8 | 16 n:צ+ץ+ק | Tzadik at the end: coming soon! | A tap on a lamp in the room. |
+| lamp-d1b7da75 | 16 n:צ+ץ+ק | Kuf: yours for good! | A tap on a lamp in the room. |
+| lamp-9a5e85dd | 16 n:צ+ץ+ק | Kuf: read it to light it! | A tap on a lamp in the room. |
+| lamp-968a074d | 16 n:צ+ץ+ק | Kuf: coming soon! | A tap on a lamp in the room. |
+| lamp-00c4f66c | 17 n:ר+שׁ | Reish: yours for good! | A tap on a lamp in the room. |
+| lamp-0562dae3 | 17 n:ר+שׁ | Reish: read it to light it! | A tap on a lamp in the room. |
+| lamp-c507f822 | 17 n:ר+שׁ | Reish: coming soon! | A tap on a lamp in the room. |
+| lamp-a50d31ca | 17 n:ר+שׁ | Shin: yours for good! | A tap on a lamp in the room. |
+| lamp-62e52c2f | 17 n:ר+שׁ | Shin: read it to light it! | A tap on a lamp in the room. |
+| lamp-76d1e772 | 17 n:ר+שׁ | Shin: coming soon! | A tap on a lamp in the room. |
+| lamp-21f333f7 | 18 n:תּ | Tuf: yours for good! | A tap on a lamp in the room. |
+| lamp-61c9f3af | 18 n:תּ | Tuf: read it to light it! | A tap on a lamp in the room. |
+| lamp-b4f231db | 18 n:תּ | Tuf: coming soon! | A tap on a lamp in the room. |
+| lamp-e7168662 | 19 cmp:ר+ת | Daled or Reish: yours for good! | A tap on a lamp in the room. |
+| lamp-3e3ffe6a | 19 cmp:ר+ת | Daled or Reish: read it to light it! | A tap on a lamp in the room. |
+| lamp-65c4eecd | 19 cmp:ר+ת | Daled or Reish: coming soon! | A tap on a lamp in the room. |
+| lamp-beb161f6 | 19 cmp:ר+ת | Hei or Ches: yours for good! | A tap on a lamp in the room. |
+| lamp-b4f15904 | 19 cmp:ר+ת | Hei or Ches: read it to light it! | A tap on a lamp in the room. |
+| lamp-e77e311b | 19 cmp:ר+ת | Hei or Ches: coming soon! | A tap on a lamp in the room. |
+| lamp-5d773859 | 19 cmp:ר+ת | Hei or Tuf: yours for good! | A tap on a lamp in the room. |
+| lamp-463f90ad | 19 cmp:ר+ת | Hei or Tuf: read it to light it! | A tap on a lamp in the room. |
+| lamp-4c10d352 | 19 cmp:ר+ת | Hei or Tuf: coming soon! | A tap on a lamp in the room. |
+| lamp-6ca3cb5e | 19 cmp:ר+ת | Ches or Tuf: yours for good! | A tap on a lamp in the room. |
+| lamp-afd3d6c3 | 19 cmp:ר+ת | Ches or Tuf: read it to light it! | A tap on a lamp in the room. |
+| lamp-119967a1 | 19 cmp:ר+ת | Ches or Tuf: coming soon! | A tap on a lamp in the room. |
+| lamp-8d60508d | 19 cmp:ר+ת | Ayin or Tzadik: yours for good! | A tap on a lamp in the room. |
+| lamp-5da1ae65 | 19 cmp:ר+ת | Ayin or Tzadik: read it to light it! | A tap on a lamp in the room. |
+| lamp-78eb6ca5 | 19 cmp:ר+ת | Ayin or Tzadik: coming soon! | A tap on a lamp in the room. |
+| lamp-a94b8536 | 20 n:ב+כ | Veis: yours for good! | A tap on a lamp in the room. |
+| lamp-53a7df16 | 20 n:ב+כ | Veis: read it to light it! | A tap on a lamp in the room. |
+| lamp-0c9f7396 | 20 n:ב+כ | Veis: coming soon! | A tap on a lamp in the room. |
+| lamp-3a400fe7 | 20 n:ב+כ | Chaf: yours for good! | A tap on a lamp in the room. |
+| lamp-11acb40c | 20 n:ב+כ | Chaf: read it to light it! | A tap on a lamp in the room. |
+| lamp-77c7423c | 20 n:ב+כ | Chaf: coming soon! | A tap on a lamp in the room. |
+| lamp-534fc3e3 | 21 n:פ+ת+שׂ | Fei: yours for good! | A tap on a lamp in the room. |
+| lamp-b1952b44 | 21 n:פ+ת+שׂ | Fei: read it to light it! | A tap on a lamp in the room. |
+| lamp-fc069646 | 21 n:פ+ת+שׂ | Fei: coming soon! | A tap on a lamp in the room. |
+| lamp-7d9f0a0c | 21 n:פ+ת+שׂ | Suf: yours for good! | A tap on a lamp in the room. |
+| lamp-b750ba3f | 21 n:פ+ת+שׂ | Suf: read it to light it! | A tap on a lamp in the room. |
+| lamp-00801d0b | 21 n:פ+ת+שׂ | Suf: coming soon! | A tap on a lamp in the room. |
+| lamp-d7347768 | 21 n:פ+ת+שׂ | Sin: yours for good! | A tap on a lamp in the room. |
+| lamp-04f27857 | 21 n:פ+ת+שׂ | Sin: read it to light it! | A tap on a lamp in the room. |
+| lamp-1fa8e3a2 | 21 n:פ+ת+שׂ | Sin: coming soon! | A tap on a lamp in the room. |
+| lamp-e779ec08 | 23 n:kometz+pasach | Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-7ae74be9 | 23 n:kometz+pasach | Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-a80f824f | 23 n:kometz+pasach | Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-e181b46e | 23 n:kometz+pasach | Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-755207c6 | 23 n:kometz+pasach | Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-641cbb4b | 23 n:kometz+pasach | Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-ed2ca9db | 24 set:b1:2 | Vov with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-73353c66 | 24 set:b1:2 | Vov with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-c166157e | 24 set:b1:2 | Vov with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-36351871 | 24 set:b1:2 | Vov with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-0806be48 | 24 set:b1:2 | Vov with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-5f8a3efb | 24 set:b1:2 | Vov with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-47693224 | 24 set:b1:2 | Zayin with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-719b5ff2 | 24 set:b1:2 | Zayin with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-e0a5fea4 | 24 set:b1:2 | Zayin with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-97e415a2 | 24 set:b1:2 | Zayin with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-6a1aa568 | 24 set:b1:2 | Zayin with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-1481e0c9 | 24 set:b1:2 | Zayin with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-3ff08d39 | 24 set:b1:2 | Ches with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-768803d3 | 24 set:b1:2 | Ches with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-0b61bee9 | 24 set:b1:2 | Ches with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-ecd57729 | 24 set:b1:2 | Ches with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-a3867daf | 24 set:b1:2 | Ches with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-821f79ee | 24 set:b1:2 | Ches with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-f25dcdcf | 24 set:b1:2 | Tes with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-088b1308 | 24 set:b1:2 | Tes with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-83262218 | 24 set:b1:2 | Tes with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-702af30c | 24 set:b1:2 | Tes with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-5bc1b63d | 24 set:b1:2 | Tes with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-32f5a4e5 | 24 set:b1:2 | Tes with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-cc0f432b | 25 set:b1:3 | Yud with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-11719a9c | 25 set:b1:3 | Yud with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-ef6fd532 | 25 set:b1:3 | Yud with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-3791758e | 25 set:b1:3 | Yud with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-031cb5f8 | 25 set:b1:3 | Yud with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-3e1c59e2 | 25 set:b1:3 | Yud with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-c1428bb1 | 25 set:b1:3 | Kaf with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-7513f7f9 | 25 set:b1:3 | Kaf with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-a6985f93 | 25 set:b1:3 | Kaf with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-28630e91 | 25 set:b1:3 | Kaf with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-3a12eeb6 | 25 set:b1:3 | Kaf with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-ac387aa4 | 25 set:b1:3 | Kaf with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-56a3bc22 | 25 set:b1:3 | Chaf at the end with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-6be30762 | 25 set:b1:3 | Chaf at the end with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-26fe0717 | 25 set:b1:3 | Chaf at the end with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-32fe8e69 | 25 set:b1:3 | Lamed with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-e891c34e | 25 set:b1:3 | Lamed with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-3ae29786 | 25 set:b1:3 | Lamed with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-a69dcb79 | 25 set:b1:3 | Lamed with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-240c97e5 | 25 set:b1:3 | Lamed with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-3538d001 | 25 set:b1:3 | Lamed with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-610a5911 | 25 set:b1:3 | Mem with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-36c0fbe6 | 25 set:b1:3 | Mem with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-1d2539fe | 25 set:b1:3 | Mem with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-c1c35f4a | 25 set:b1:3 | Mem with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-3b2e9c13 | 25 set:b1:3 | Mem with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-1b4903d7 | 25 set:b1:3 | Mem with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-2ea43cc8 | 25 set:b1:3 | Nun with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-7a4b567d | 25 set:b1:3 | Nun with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-a3048bbe | 25 set:b1:3 | Nun with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-36acaf10 | 25 set:b1:3 | Nun with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-a95fc144 | 25 set:b1:3 | Nun with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-c96405a9 | 25 set:b1:3 | Nun with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-4b8fd300 | 25 set:b1:3 | Samech with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-776982bb | 25 set:b1:3 | Samech with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-1c734011 | 25 set:b1:3 | Samech with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-fec9aa58 | 25 set:b1:3 | Samech with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-5da11157 | 25 set:b1:3 | Samech with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-57997da2 | 25 set:b1:3 | Samech with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-bdecaf4a | 26 set:b1:4 | Ayin with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-97a13984 | 26 set:b1:4 | Ayin with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-280b5f8c | 26 set:b1:4 | Ayin with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-ad7a533c | 26 set:b1:4 | Ayin with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-8f6dc702 | 26 set:b1:4 | Ayin with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-5819e7b8 | 26 set:b1:4 | Ayin with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-fef805fc | 26 set:b1:4 | Pei with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-f699e488 | 26 set:b1:4 | Pei with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-14d619b1 | 26 set:b1:4 | Pei with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-811f5814 | 26 set:b1:4 | Pei with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-516d53da | 26 set:b1:4 | Pei with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-9b644c9a | 26 set:b1:4 | Pei with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-31ee1ddd | 26 set:b1:4 | Tzadik with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-1848c742 | 26 set:b1:4 | Tzadik with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-a6e855a6 | 26 set:b1:4 | Tzadik with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-06920b84 | 26 set:b1:4 | Tzadik with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-cf94433c | 26 set:b1:4 | Tzadik with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-d5549e14 | 26 set:b1:4 | Tzadik with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-d527b8f3 | 26 set:b1:4 | Kuf with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-8b7bea6f | 26 set:b1:4 | Kuf with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-67d248ac | 26 set:b1:4 | Kuf with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-8e6e0068 | 26 set:b1:4 | Kuf with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-1e87163b | 26 set:b1:4 | Kuf with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-d3725164 | 26 set:b1:4 | Kuf with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-904ee229 | 26 set:b1:4 | Reish with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-1994e7db | 26 set:b1:4 | Reish with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-a2b4ece8 | 26 set:b1:4 | Reish with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-3b5b51dc | 26 set:b1:4 | Reish with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-fb05c2d1 | 26 set:b1:4 | Reish with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-978c27ed | 26 set:b1:4 | Reish with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-c9d39e75 | 26 set:b1:4 | Shin with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-2a0577f8 | 26 set:b1:4 | Shin with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-eb9d224d | 26 set:b1:4 | Shin with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-56704cea | 26 set:b1:4 | Shin with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-e496637f | 26 set:b1:4 | Shin with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-49e0dcac | 26 set:b1:4 | Shin with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-37ed87b0 | 26 set:b1:4 | Tuf with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-9a4eb072 | 26 set:b1:4 | Tuf with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-16d43fd0 | 26 set:b1:4 | Tuf with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-2799d9a1 | 26 set:b1:4 | Tuf with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-d474c185 | 26 set:b1:4 | Tuf with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-904fa8fd | 26 set:b1:4 | Tuf with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-651bdddd | 27 set:b1:5 | Veis with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-ac0c2f21 | 27 set:b1:5 | Veis with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-4d00676a | 27 set:b1:5 | Veis with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-38079df7 | 27 set:b1:5 | Veis with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-7b1280fc | 27 set:b1:5 | Veis with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-61ba7b9d | 27 set:b1:5 | Veis with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-7af51e1b | 27 set:b1:5 | Chaf with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-41d81724 | 27 set:b1:5 | Chaf with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-09536309 | 27 set:b1:5 | Chaf with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-a2bca87d | 27 set:b1:5 | Chaf with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-c07170ec | 27 set:b1:5 | Chaf with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-20594c78 | 27 set:b1:5 | Chaf with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-4a475801 | 27 set:b1:5 | Fei with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-dd7bf859 | 27 set:b1:5 | Fei with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-6174386e | 27 set:b1:5 | Fei with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-a13b1de2 | 27 set:b1:5 | Fei with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-9741a304 | 27 set:b1:5 | Fei with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-0aecae4c | 27 set:b1:5 | Fei with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-1998ef64 | 27 set:b1:5 | Sin with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-c373b5e2 | 27 set:b1:5 | Sin with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-1c34c072 | 27 set:b1:5 | Sin with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-d403ef63 | 27 set:b1:5 | Sin with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-9d4dc01a | 27 set:b1:5 | Sin with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-59e66203 | 27 set:b1:5 | Sin with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-f6971d56 | 27 set:b1:5 | Suf with Kometz: yours for good! | A tap on a lamp in the room. |
+| lamp-b78e1d18 | 27 set:b1:5 | Suf with Kometz: read it to light it! | A tap on a lamp in the room. |
+| lamp-e705dc5e | 27 set:b1:5 | Suf with Kometz: coming soon! | A tap on a lamp in the room. |
+| lamp-49cf1953 | 27 set:b1:5 | Suf with Pasach: yours for good! | A tap on a lamp in the room. |
+| lamp-ec7b3ec3 | 27 set:b1:5 | Suf with Pasach: read it to light it! | A tap on a lamp in the room. |
+| lamp-8032df8a | 27 set:b1:5 | Suf with Pasach: coming soon! | A tap on a lamp in the room. |
+| lamp-77a82f5c | 30 n:chirik | Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-c403f72c | 30 n:chirik | Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-8df5fcd3 | 30 n:chirik | Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-46592bb2 | 31 set:b2:2 | Veis with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-73169eb4 | 31 set:b2:2 | Veis with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-a95d0177 | 31 set:b2:2 | Veis with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-7b567788 | 31 set:b2:2 | Yud with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-89dc6a33 | 31 set:b2:2 | Yud with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-60549b37 | 31 set:b2:2 | Yud with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-022c5e26 | 31 set:b2:2 | Kaf with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-2f0840a1 | 31 set:b2:2 | Kaf with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-8f44e809 | 31 set:b2:2 | Kaf with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-adbff08b | 31 set:b2:2 | Chaf with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-051b2c5d | 31 set:b2:2 | Chaf with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-b7a3fa84 | 31 set:b2:2 | Chaf with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-6fc4f4ea | 31 set:b2:2 | Lamed with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-0a6c7dbd | 31 set:b2:2 | Lamed with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-8d3ca769 | 31 set:b2:2 | Lamed with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-00735dd5 | 31 set:b2:2 | Mem with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-81772c22 | 31 set:b2:2 | Mem with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-9fe16b46 | 31 set:b2:2 | Mem with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-186f5041 | 31 set:b2:2 | Nun with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-001a84c2 | 31 set:b2:2 | Nun with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-296ee944 | 31 set:b2:2 | Nun with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-efd8ac99 | 31 set:b2:2 | Samech with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-cf27d6a1 | 31 set:b2:2 | Samech with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-d023c853 | 31 set:b2:2 | Samech with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-7e3a9d4f | 31 set:b2:2 | Ayin with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-879e9251 | 31 set:b2:2 | Ayin with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-ff78b83b | 31 set:b2:2 | Ayin with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-ba984bf2 | 31 set:b2:2 | Fei with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-ef2419cd | 31 set:b2:2 | Fei with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-1ca90548 | 31 set:b2:2 | Fei with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-ffcf93e9 | 31 set:b2:2 | Tzadik with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-95b91d4d | 31 set:b2:2 | Tzadik with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-064aec8d | 31 set:b2:2 | Tzadik with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-298c466f | 31 set:b2:2 | Kuf with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-c1eebe47 | 31 set:b2:2 | Kuf with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-72ef1352 | 31 set:b2:2 | Kuf with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-92534e9d | 31 set:b2:2 | Reish with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-d947011f | 31 set:b2:2 | Reish with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-756e708a | 31 set:b2:2 | Reish with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-f8b5f499 | 31 set:b2:2 | Shin with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-fe8bb1df | 31 set:b2:2 | Shin with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-0b8111a2 | 31 set:b2:2 | Shin with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-949bf609 | 31 set:b2:2 | Sin with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-9fcdd28e | 31 set:b2:2 | Sin with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-26d2eae0 | 31 set:b2:2 | Sin with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-838c7508 | 31 set:b2:2 | Tuf with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-9a6abfad | 31 set:b2:2 | Tuf with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-8682c35c | 31 set:b2:2 | Tuf with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-2d2f0eb8 | 31 set:b2:2 | Suf with Chirik: yours for good! | A tap on a lamp in the room. |
+| lamp-b81d0a58 | 31 set:b2:2 | Suf with Chirik: read it to light it! | A tap on a lamp in the room. |
+| lamp-c5340408 | 31 set:b2:2 | Suf with Chirik: coming soon! | A tap on a lamp in the room. |
+| lamp-e57337a2 | 32 n:yud | The helper Yud: yours for good! | A tap on a lamp in the room. |
+| lamp-8650ce2d | 32 n:yud | The helper Yud: read it to light it! | A tap on a lamp in the room. |
+| lamp-0ac76b9e | 32 n:yud | The helper Yud: coming soon! | A tap on a lamp in the room. |
+| lamp-39664bb8 | 35 n:tzeirei+segol | Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-2a650527 | 35 n:tzeirei+segol | Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-18774590 | 35 n:tzeirei+segol | Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-08337638 | 35 n:tzeirei+segol | Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-e92e0432 | 35 n:tzeirei+segol | Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-e60f92f9 | 35 n:tzeirei+segol | Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-a84e76d7 | 36 set:b3:2 | Veis with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-1607e2c2 | 36 set:b3:2 | Veis with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-3b1a8fcf | 36 set:b3:2 | Veis with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-7d336f60 | 36 set:b3:2 | Veis with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-95ea4bd4 | 36 set:b3:2 | Veis with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-5030e01f | 36 set:b3:2 | Veis with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-e8011775 | 36 set:b3:2 | Yud with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-7d9700bd | 36 set:b3:2 | Yud with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-bae8a589 | 36 set:b3:2 | Yud with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-79d43023 | 36 set:b3:2 | Yud with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-6c10f616 | 36 set:b3:2 | Yud with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-81bd0533 | 36 set:b3:2 | Yud with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-1592ae24 | 36 set:b3:2 | Kaf with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-b2a910c4 | 36 set:b3:2 | Kaf with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-06ebc8d2 | 36 set:b3:2 | Kaf with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-cc27201c | 36 set:b3:2 | Kaf with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-bc042e31 | 36 set:b3:2 | Kaf with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-7f809a4d | 36 set:b3:2 | Kaf with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-6d92fc47 | 36 set:b3:2 | Chaf with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-f4c571a2 | 36 set:b3:2 | Chaf with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-15e67ed8 | 36 set:b3:2 | Chaf with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-2fc995d0 | 36 set:b3:2 | Chaf with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-4f3118e2 | 36 set:b3:2 | Chaf with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-cc3110e3 | 36 set:b3:2 | Chaf with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-fb073010 | 36 set:b3:2 | Lamed with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-e08b009f | 36 set:b3:2 | Lamed with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-f2ac72f7 | 36 set:b3:2 | Lamed with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-d768ccdc | 36 set:b3:2 | Lamed with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-1542d8cd | 36 set:b3:2 | Lamed with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-dd3d8bab | 36 set:b3:2 | Lamed with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-6c12da1a | 36 set:b3:2 | Mem with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-c8111b1d | 36 set:b3:2 | Mem with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-73fcf123 | 36 set:b3:2 | Mem with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-0aa74815 | 36 set:b3:2 | Mem with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-ee8b8ef8 | 36 set:b3:2 | Mem with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-2564e703 | 36 set:b3:2 | Mem with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-42ea2aa3 | 36 set:b3:2 | Nun with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-3e87a949 | 36 set:b3:2 | Nun with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-7ecb429c | 36 set:b3:2 | Nun with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-d6b1b1a1 | 36 set:b3:2 | Nun with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-69e6eea1 | 36 set:b3:2 | Nun with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-15800750 | 36 set:b3:2 | Nun with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-e626e4ca | 36 set:b3:2 | Samech with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-e3cb0fb2 | 36 set:b3:2 | Samech with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-805b0c47 | 36 set:b3:2 | Samech with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-fdbb4d68 | 36 set:b3:2 | Samech with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-a65fd941 | 36 set:b3:2 | Samech with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-19ec9d00 | 36 set:b3:2 | Samech with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-8efdb901 | 36 set:b3:2 | Ayin with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-85cbd6da | 36 set:b3:2 | Ayin with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-2beb2250 | 36 set:b3:2 | Ayin with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-df6c3e6e | 36 set:b3:2 | Ayin with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-67812fe7 | 36 set:b3:2 | Ayin with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-9e35bd10 | 36 set:b3:2 | Ayin with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-d2de68a0 | 36 set:b3:2 | Pei with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-09fd70d1 | 36 set:b3:2 | Pei with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-5644fb49 | 36 set:b3:2 | Pei with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-15f3329a | 36 set:b3:2 | Pei with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-c0090a4c | 36 set:b3:2 | Pei with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-f92deb71 | 36 set:b3:2 | Pei with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-b7bf80e4 | 36 set:b3:2 | Fei with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-9ca4a4b0 | 36 set:b3:2 | Fei with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-869c4551 | 36 set:b3:2 | Fei with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-e79481cd | 36 set:b3:2 | Fei with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-01b94129 | 36 set:b3:2 | Fei with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-056007f7 | 36 set:b3:2 | Fei with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-7fb7f032 | 36 set:b3:2 | Tzadik with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-22335b64 | 36 set:b3:2 | Tzadik with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-974a0ef4 | 36 set:b3:2 | Tzadik with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-2a396cc0 | 36 set:b3:2 | Tzadik with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-8fff8a95 | 36 set:b3:2 | Tzadik with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-fc689dd7 | 36 set:b3:2 | Tzadik with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-5c38e9da | 36 set:b3:2 | Kuf with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-c07a26b4 | 36 set:b3:2 | Kuf with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-87f39c23 | 36 set:b3:2 | Kuf with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-00121143 | 36 set:b3:2 | Kuf with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-e46ce5a1 | 36 set:b3:2 | Kuf with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-1b3f4d09 | 36 set:b3:2 | Kuf with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-b2f4bf83 | 36 set:b3:2 | Reish with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-b4379ef7 | 36 set:b3:2 | Reish with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-5b232bdd | 36 set:b3:2 | Reish with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-170120a8 | 36 set:b3:2 | Reish with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-9145cf1a | 36 set:b3:2 | Reish with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-9ba33198 | 36 set:b3:2 | Reish with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-1da48a34 | 36 set:b3:2 | Shin with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-94cfd52f | 36 set:b3:2 | Shin with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-e4e248f5 | 36 set:b3:2 | Shin with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-10e7c9ae | 36 set:b3:2 | Shin with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-d7f3f220 | 36 set:b3:2 | Shin with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-bbefbca3 | 36 set:b3:2 | Shin with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-689ec933 | 36 set:b3:2 | Sin with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-720bda91 | 36 set:b3:2 | Sin with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-56c88569 | 36 set:b3:2 | Sin with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-85813aeb | 36 set:b3:2 | Sin with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-ea1224b7 | 36 set:b3:2 | Sin with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-3921823c | 36 set:b3:2 | Sin with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-dc8bd931 | 36 set:b3:2 | Tuf with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-f344169e | 36 set:b3:2 | Tuf with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-188de4b2 | 36 set:b3:2 | Tuf with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-b78d7141 | 36 set:b3:2 | Tuf with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-ecea1e95 | 36 set:b3:2 | Tuf with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-8381ed88 | 36 set:b3:2 | Tuf with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-17c25079 | 36 set:b3:2 | Suf with Segol: yours for good! | A tap on a lamp in the room. |
+| lamp-4c662a69 | 36 set:b3:2 | Suf with Segol: read it to light it! | A tap on a lamp in the room. |
+| lamp-f0b28605 | 36 set:b3:2 | Suf with Segol: coming soon! | A tap on a lamp in the room. |
+| lamp-e06848f8 | 36 set:b3:2 | Suf with Tzeirei: yours for good! | A tap on a lamp in the room. |
+| lamp-24a57f87 | 36 set:b3:2 | Suf with Tzeirei: read it to light it! | A tap on a lamp in the room. |
+| lamp-52f24e0a | 36 set:b3:2 | Suf with Tzeirei: coming soon! | A tap on a lamp in the room. |
+| lamp-dd2abde9 | 39 n:cholam | Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-2bcadced | 39 n:cholam | Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-b720fc4a | 39 n:cholam | Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-cc6aa6d0 | 40 set:b4:2 | Veis with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-60ca3f76 | 40 set:b4:2 | Veis with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-dc690396 | 40 set:b4:2 | Veis with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-ced40cf8 | 40 set:b4:2 | Yud with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-82260b8d | 40 set:b4:2 | Yud with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-6116a233 | 40 set:b4:2 | Yud with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-da330e7b | 40 set:b4:2 | Kaf with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-47e0a00f | 40 set:b4:2 | Kaf with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-2396516a | 40 set:b4:2 | Kaf with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-04767dfc | 40 set:b4:2 | Chaf with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-b536ba28 | 40 set:b4:2 | Chaf with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-a56118cb | 40 set:b4:2 | Chaf with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-ba48a898 | 40 set:b4:2 | Lamed with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-74a71a7c | 40 set:b4:2 | Lamed with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-ed4380c7 | 40 set:b4:2 | Lamed with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-b6592dc9 | 40 set:b4:2 | Mem with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-1a1dc9ce | 40 set:b4:2 | Mem with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-1c7b8930 | 40 set:b4:2 | Mem with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-8a464e89 | 40 set:b4:2 | Nun with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-e96ad881 | 40 set:b4:2 | Nun with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-692584b1 | 40 set:b4:2 | Nun with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-ffcbfb6b | 40 set:b4:2 | Samech with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-0d814ef4 | 40 set:b4:2 | Samech with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-05d49674 | 40 set:b4:2 | Samech with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-9aa95f32 | 40 set:b4:2 | Ayin with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-93d51fce | 40 set:b4:2 | Ayin with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-40fe8ab5 | 40 set:b4:2 | Ayin with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-857545ec | 40 set:b4:2 | Pei with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-1daf46a7 | 40 set:b4:2 | Pei with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-8b38beb2 | 40 set:b4:2 | Pei with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-b46bb628 | 40 set:b4:2 | Fei with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-875cf8f6 | 40 set:b4:2 | Fei with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-ca896080 | 40 set:b4:2 | Fei with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-80993384 | 40 set:b4:2 | Tzadik with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-a444d9d7 | 40 set:b4:2 | Tzadik with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-433cc54d | 40 set:b4:2 | Tzadik with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-83cdd5c6 | 40 set:b4:2 | Kuf with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-50a4b99b | 40 set:b4:2 | Kuf with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-c20d33dc | 40 set:b4:2 | Kuf with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-fe1e3e32 | 40 set:b4:2 | Reish with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-985e0a1d | 40 set:b4:2 | Reish with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-1c46ccaa | 40 set:b4:2 | Reish with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-ee691651 | 40 set:b4:2 | Shin with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-0f3fa9b0 | 40 set:b4:2 | Shin with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-36a14c52 | 40 set:b4:2 | Shin with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-d89234d4 | 40 set:b4:2 | Sin with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-5b1064db | 40 set:b4:2 | Sin with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-0b0bbda5 | 40 set:b4:2 | Sin with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-d4a29c66 | 40 set:b4:2 | Tuf with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-e2324d60 | 40 set:b4:2 | Tuf with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-08f75f71 | 40 set:b4:2 | Tuf with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-0aa394ff | 40 set:b4:2 | Suf with Cholam: yours for good! | A tap on a lamp in the room. |
+| lamp-25e1bc01 | 40 set:b4:2 | Suf with Cholam: read it to light it! | A tap on a lamp in the room. |
+| lamp-f7549d91 | 40 set:b4:2 | Suf with Cholam: coming soon! | A tap on a lamp in the room. |
+| lamp-79535802 | 41 n:cholamvav | Vov with a dot on top: yours for good! | A tap on a lamp in the room. |
+| lamp-b08e6071 | 41 n:cholamvav | Vov with a dot on top: read it to light it! | A tap on a lamp in the room. |
+| lamp-4b0d215a | 41 n:cholamvav | Vov with a dot on top: coming soon! | A tap on a lamp in the room. |
+| lamp-18ccb4e6 | 42 n:kubutz+shuruk | Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-54bb8e38 | 42 n:kubutz+shuruk | Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-12d78a59 | 42 n:kubutz+shuruk | Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-c6eed0e3 | 42 n:kubutz+shuruk | Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-9ae25200 | 42 n:kubutz+shuruk | Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-cefa0dc7 | 42 n:kubutz+shuruk | Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-5d103ed5 | 43 set:b6:2 | Veis with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-c1308a6b | 43 set:b6:2 | Veis with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-58f13a62 | 43 set:b6:2 | Veis with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-1046dc16 | 43 set:b6:2 | Veis with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-aa5fe7b7 | 43 set:b6:2 | Veis with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-8d653aa9 | 43 set:b6:2 | Veis with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-5c33365b | 43 set:b6:2 | Yud with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-566d0ccf | 43 set:b6:2 | Yud with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-77c1aa1a | 43 set:b6:2 | Yud with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-4fc22c41 | 43 set:b6:2 | Yud with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-ed57f220 | 43 set:b6:2 | Yud with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-08e1ec61 | 43 set:b6:2 | Yud with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-b5b1d7da | 43 set:b6:2 | Kaf with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-dc768e35 | 43 set:b6:2 | Kaf with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-a0ebdd81 | 43 set:b6:2 | Kaf with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-7e1e8f73 | 43 set:b6:2 | Kaf with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-dc9a7252 | 43 set:b6:2 | Kaf with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-4b3fede9 | 43 set:b6:2 | Kaf with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-47f1f27e | 43 set:b6:2 | Chaf with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-2da42983 | 43 set:b6:2 | Chaf with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-4916a71d | 43 set:b6:2 | Chaf with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-9b00f5f6 | 43 set:b6:2 | Chaf with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-be54de39 | 43 set:b6:2 | Chaf with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-fedb542d | 43 set:b6:2 | Chaf with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-9e76cd09 | 43 set:b6:2 | Lamed with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-5b99f35c | 43 set:b6:2 | Lamed with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-57bb4d15 | 43 set:b6:2 | Lamed with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-2cd70e6a | 43 set:b6:2 | Lamed with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-a5166b33 | 43 set:b6:2 | Lamed with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-60fa4e9e | 43 set:b6:2 | Lamed with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-d4dcbe81 | 43 set:b6:2 | Mem with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-b7167c8b | 43 set:b6:2 | Mem with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-c4f13a70 | 43 set:b6:2 | Mem with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-7b7ea234 | 43 set:b6:2 | Mem with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-4abb1409 | 43 set:b6:2 | Mem with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-f8e43de2 | 43 set:b6:2 | Mem with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-731aa977 | 43 set:b6:2 | Nun with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-2f477e87 | 43 set:b6:2 | Nun with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-fb3c5e40 | 43 set:b6:2 | Nun with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-6e4264d4 | 43 set:b6:2 | Nun with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-013aa6ce | 43 set:b6:2 | Nun with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-1de3f59d | 43 set:b6:2 | Nun with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-0178c6fa | 43 set:b6:2 | Samech with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-fdf8582a | 43 set:b6:2 | Samech with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-634ff759 | 43 set:b6:2 | Samech with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-2bee2802 | 43 set:b6:2 | Samech with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-3d6cb296 | 43 set:b6:2 | Samech with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-eaeaa374 | 43 set:b6:2 | Samech with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-9d4923b0 | 43 set:b6:2 | Ayin with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-dec466c0 | 43 set:b6:2 | Ayin with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-f369950b | 43 set:b6:2 | Ayin with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-e5fdce81 | 43 set:b6:2 | Ayin with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-a38513a4 | 43 set:b6:2 | Ayin with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-e9ba9c4a | 43 set:b6:2 | Ayin with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-12e83377 | 43 set:b6:2 | Fei with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-bcfccaf8 | 43 set:b6:2 | Fei with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-a11680e0 | 43 set:b6:2 | Fei with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-c270b5a1 | 43 set:b6:2 | Fei with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-d9922b01 | 43 set:b6:2 | Fei with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-07b98bb1 | 43 set:b6:2 | Fei with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-11a8d36f | 43 set:b6:2 | Tzadik with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-04445339 | 43 set:b6:2 | Tzadik with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-4787c398 | 43 set:b6:2 | Tzadik with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-415661ac | 43 set:b6:2 | Tzadik with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-c5883121 | 43 set:b6:2 | Tzadik with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-66cbb149 | 43 set:b6:2 | Tzadik with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-5cc03fbe | 43 set:b6:2 | Kuf with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-ae536be5 | 43 set:b6:2 | Kuf with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-8f67e171 | 43 set:b6:2 | Kuf with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-c83902aa | 43 set:b6:2 | Kuf with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-e2452ef6 | 43 set:b6:2 | Kuf with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-6dbb36fb | 43 set:b6:2 | Kuf with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-a59a65ac | 43 set:b6:2 | Reish with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-5ce34c11 | 43 set:b6:2 | Reish with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-ed3f68db | 43 set:b6:2 | Reish with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-07910416 | 43 set:b6:2 | Reish with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-fb2daab9 | 43 set:b6:2 | Reish with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-b95d9650 | 43 set:b6:2 | Reish with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-2886aa6f | 43 set:b6:2 | Shin with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-aafb2c58 | 43 set:b6:2 | Shin with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-6e7a30ff | 43 set:b6:2 | Shin with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-d03dcfb8 | 43 set:b6:2 | Shin with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-76c6d1c1 | 43 set:b6:2 | Shin with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-d30ae56d | 43 set:b6:2 | Shin with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-d7293251 | 43 set:b6:2 | Sin with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-3d109df6 | 43 set:b6:2 | Sin with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-eb3da57c | 43 set:b6:2 | Sin with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-619f0bd0 | 43 set:b6:2 | Sin with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-9dca41e3 | 43 set:b6:2 | Sin with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-3869595e | 43 set:b6:2 | Sin with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-7d5d220b | 43 set:b6:2 | Tuf with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-c4be3f81 | 43 set:b6:2 | Tuf with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-1e8570d7 | 43 set:b6:2 | Tuf with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-8898175a | 43 set:b6:2 | Tuf with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-6164168b | 43 set:b6:2 | Tuf with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-7fc5f865 | 43 set:b6:2 | Tuf with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-572dfeef | 43 set:b6:2 | Suf with Kubutz: yours for good! | A tap on a lamp in the room. |
+| lamp-64b709f2 | 43 set:b6:2 | Suf with Kubutz: read it to light it! | A tap on a lamp in the room. |
+| lamp-b53dc55c | 43 set:b6:2 | Suf with Kubutz: coming soon! | A tap on a lamp in the room. |
+| lamp-461652ec | 43 set:b6:2 | Suf with Shuruk: yours for good! | A tap on a lamp in the room. |
+| lamp-ab7ac7b6 | 43 set:b6:2 | Suf with Shuruk: read it to light it! | A tap on a lamp in the room. |
+| lamp-a3b82414 | 43 set:b6:2 | Suf with Shuruk: coming soon! | A tap on a lamp in the room. |
+| lamp-2d4b766b | 46 n:sheva | Sheva at the start: yours for good! | A tap on a lamp in the room. |
+| lamp-db910081 | 46 n:sheva | Sheva at the start: read it to light it! | A tap on a lamp in the room. |
+| lamp-0b277be2 | 46 n:sheva | Sheva at the start: coming soon! | A tap on a lamp in the room. |
+| lamp-352cfb5f | 47 n:chataf | Chataf: yours for good! | A tap on a lamp in the room. |
+| lamp-7e541506 | 47 n:chataf | Chataf: read it to light it! | A tap on a lamp in the room. |
+| lamp-de33a2e8 | 47 n:chataf | Chataf: coming soon! | A tap on a lamp in the room. |
+| lamp-d6bedcb1 | 78 n:kaf-sheva | Chaf at the end with a Sheva: yours for good! | A tap on a lamp in the room. |
+| lamp-d4a5921e | 78 n:kaf-sheva | Chaf at the end with a Sheva: read it to light it! | A tap on a lamp in the room. |
+| lamp-62b028b4 | 78 n:kaf-sheva | Chaf at the end with a Sheva: coming soon! | A tap on a lamp in the room. |
+| lamp-2ebd8a52 | 83 n:sheva2 | The quiet Sheva: yours for good! | A tap on a lamp in the room. |
+| lamp-b987efb4 | 83 n:sheva2 | The quiet Sheva: read it to light it! | A tap on a lamp in the room. |
+| lamp-9da8b732 | 83 n:sheva2 | The quiet Sheva: coming soon! | A tap on a lamp in the room. |
+| lamp-77210d08 | 84 n:endyud | A Yud at the end that is said: yours for good! | A tap on a lamp in the room. |
+| lamp-d6074617 | 84 n:endyud | A Yud at the end that is said: read it to light it! | A tap on a lamp in the room. |
+| lamp-7d3f7b57 | 84 n:endyud | A Yud at the end that is said: coming soon! | A tap on a lamp in the room. |
+| lamp-bdb8e991 | 85 n:mapik | A Hei with a dot at the end: yours for good! | A tap on a lamp in the room. |
+| lamp-67a3211d | 85 n:mapik | A Hei with a dot at the end: read it to light it! | A tap on a lamp in the room. |
+| lamp-0bc6a14c | 85 n:mapik | A Hei with a dot at the end: coming soon! | A tap on a lamp in the room. |
+| lamp-f95c055e | 86 n:yo | Kometz, Yud and Vov at the end: yours for good! | A tap on a lamp in the room. |
+| lamp-8cb9a570 | 86 n:yo | Kometz, Yud and Vov at the end: read it to light it! | A tap on a lamp in the room. |
+| lamp-a0e118cd | 86 n:yo | Kometz, Yud and Vov at the end: coming soon! | A tap on a lamp in the room. |
+| lamp-4c36c83b | 88 n:ui | Shuruk and a Yud at the end: yours for good! | A tap on a lamp in the room. |
+| lamp-6a421df2 | 88 n:ui | Shuruk and a Yud at the end: read it to light it! | A tap on a lamp in the room. |
+| lamp-542b7308 | 88 n:ui | Shuruk and a Yud at the end: coming soon! | A tap on a lamp in the room. |
+| lamp-26ed9737 | 89 n:endpasach | Pasach at the end: yours for good! | A tap on a lamp in the room. |
+| lamp-8a8bd30b | 89 n:endpasach | Pasach at the end: read it to light it! | A tap on a lamp in the room. |
+| lamp-022093ac | 89 n:endpasach | Pasach at the end: coming soon! | A tap on a lamp in the room. |
+| lamp-97d1a0ef | 91 n:katan | Kometz Katan: yours for good! | A tap on a lamp in the room. |
+| lamp-b95d56d7 | 91 n:katan | Kometz Katan: read it to light it! | A tap on a lamp in the room. |
+| lamp-ec5b5433 | 91 n:katan | Kometz Katan: coming soon! | A tap on a lamp in the room. |
+| lamp-9efafda3 | 99 ch:0 | Bereishis 1:1: yours for good! | A tap on a lamp in the room. |
+| lamp-53f27fe0 | 99 ch:0 | Bereishis 1:1: read it to light it! | A tap on a lamp in the room. |
+| lamp-f748315f | 99 ch:0 | Bereishis 1:1: coming soon! | A tap on a lamp in the room. |
+| lamp-49ec2edf | 99 ch:0 | Bereishis 1:2: yours for good! | A tap on a lamp in the room. |
+| lamp-be999531 | 99 ch:0 | Bereishis 1:2: read it to light it! | A tap on a lamp in the room. |
+| lamp-c3654667 | 99 ch:0 | Bereishis 1:2: coming soon! | A tap on a lamp in the room. |
+| lamp-5667a967 | 100 ch:1 | Bereishis 1:3: yours for good! | A tap on a lamp in the room. |
+| lamp-aa6a0004 | 100 ch:1 | Bereishis 1:3: read it to light it! | A tap on a lamp in the room. |
+| lamp-407d99ff | 100 ch:1 | Bereishis 1:3: coming soon! | A tap on a lamp in the room. |
+| lamp-65e4b822 | 100 ch:1 | Bereishis 1:4: yours for good! | A tap on a lamp in the room. |
+| lamp-54717e94 | 100 ch:1 | Bereishis 1:4: read it to light it! | A tap on a lamp in the room. |
+| lamp-317859a1 | 100 ch:1 | Bereishis 1:4: coming soon! | A tap on a lamp in the room. |
+| lamp-8fd4e5ac | 100 ch:1 | Bereishis 1:5: yours for good! | A tap on a lamp in the room. |
+| lamp-a4a32f31 | 100 ch:1 | Bereishis 1:5: read it to light it! | A tap on a lamp in the room. |
+| lamp-793d63c2 | 100 ch:1 | Bereishis 1:5: coming soon! | A tap on a lamp in the room. |
+| lamp-45efe9f9 | 101 ch:2 | Bereishis 1:6: yours for good! | A tap on a lamp in the room. |
+| lamp-9a2db484 | 101 ch:2 | Bereishis 1:6: read it to light it! | A tap on a lamp in the room. |
+| lamp-486544a4 | 101 ch:2 | Bereishis 1:6: coming soon! | A tap on a lamp in the room. |
+| lamp-7cbd3aa7 | 101 ch:2 | Bereishis 1:7: yours for good! | A tap on a lamp in the room. |
+| lamp-f877e56f | 101 ch:2 | Bereishis 1:7: read it to light it! | A tap on a lamp in the room. |
+| lamp-81968fa2 | 101 ch:2 | Bereishis 1:7: coming soon! | A tap on a lamp in the room. |
+| lamp-e1ef3719 | 101 ch:2 | Bereishis 1:8: yours for good! | A tap on a lamp in the room. |
+| lamp-c15b3af7 | 101 ch:2 | Bereishis 1:8: read it to light it! | A tap on a lamp in the room. |
+| lamp-e5412c9f | 101 ch:2 | Bereishis 1:8: coming soon! | A tap on a lamp in the room. |
+| lamp-46d1bdd1 | 102 ch:3 | Bereishis 1:9: yours for good! | A tap on a lamp in the room. |
+| lamp-f3d9a08d | 102 ch:3 | Bereishis 1:9: read it to light it! | A tap on a lamp in the room. |
+| lamp-0d1e91f8 | 102 ch:3 | Bereishis 1:9: coming soon! | A tap on a lamp in the room. |
+| lamp-d6d3cbc5 | 102 ch:3 | Bereishis 1:10: yours for good! | A tap on a lamp in the room. |
+| lamp-6b31518a | 102 ch:3 | Bereishis 1:10: read it to light it! | A tap on a lamp in the room. |
+| lamp-9699c608 | 102 ch:3 | Bereishis 1:10: coming soon! | A tap on a lamp in the room. |
+| lamp-51ebc4d6 | 102 ch:3 | Bereishis 1:13: yours for good! | A tap on a lamp in the room. |
+| lamp-4a21047b | 102 ch:3 | Bereishis 1:13: read it to light it! | A tap on a lamp in the room. |
+| lamp-91990b0a | 102 ch:3 | Bereishis 1:13: coming soon! | A tap on a lamp in the room. |

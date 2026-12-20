@@ -47,15 +47,19 @@ C.SEQ.forEach((s, i) => {
   (L.ido||[]).forEach(it => add(2, 'listen', n, listenLine(it), 'I do: read it slowly, beat by beat, then whole.'));
 });
 
+// Part 3 (last, only if there is time): a tap on a lamp in the room (quest.js line 99) names its skill; the lamp glows meanwhile
+C.SEQ.forEach((s, i) => (s.teaches||[]).forEach(id => { const n0 = C.skillName(id), nm = HEB.test(n0) ? 'This line' : n0, n = `${i+1} ${s.id}`;
+  [`${nm}: yours for good!`, `${nm}: read it to light it!`, `${nm}: coming soon!`].forEach(t => add(3, 'lamp', n, t, 'A tap on a lamp in the room.')); }));
+
 const csvq = v => '"' + String(v).replace(/"/g, '""') + '"';
 const csv = 'id,part,kind,first lesson,words,how\n' + rows.map(r => [r.id, r.part, r.kind, r.lesson, r.words, r.how].map(csvq).join(',')).join('\n') + '\n';
 const md = ['# The rebbe\'s recording list (Kriyah Kingdom; made by `kriah-site/tools/rebbe-list.js`, do not edit by hand)', '',
-  `Every line the General says that holds Hebrew: ${rows.length} lines (part 1: ${rows.filter(r=>r.part===1).length}, part 2: ${rows.filter(r=>r.part===2).length}), from the ${C.SEQ.length}-lesson course.`,
+  `Every line the General says that holds Hebrew: ${rows.length} lines (part 1: ${rows.filter(r=>r.part===1).length}, part 2: ${rows.filter(r=>r.part===2).length}, part 3: ${rows.filter(r=>r.part===3).length}), from the ${C.SEQ.length}-lesson course.`,
   'Until a line is recorded, the machine stays silent, the Hebrew glows on the card and the grown-up beside him reads it (the card says so).',
   'Record each line exactly as written: one warm, slow voice, a short pause before and after. One file per line, named `kk-say-<id>.mp3`.',
-  'Part 1 first (what every boy hears in his first lessons and every look-alike), then part 2 in lesson order (the first lands first).',
+  'Part 1 first (what every boy hears in his first lessons and every look-alike), then part 2 in lesson order (the first lands first); part 3 (the room lamps) last, only if there is time.',
   'When files come in: put them (mono, trimmed) in `art/sounds/` with catalog rows, run `node kriah-site/tools/rebbe-list.js --rec`, then `node kriah-site/tests/check-voice.js`.', '',
-  ...[1, 2].flatMap(pt => [`## Part ${pt}${pt===1 ? ': names, memory pictures, look-alikes, openings, lands' : ': the sounds in "I do", lesson by lesson'}`, '',
+  ...[1, 2, 3].flatMap(pt => [`## Part ${pt}${pt===1 ? ': names, memory pictures, look-alikes, openings, lands' : pt===2 ? ': the sounds in "I do", lesson by lesson' : ': the room lamps (last, only if there is time)'}`, '',
     '| id | first lesson | words | how |', '|---|---|---|---|',
     ...rows.filter(r => r.part===pt).map(r => `| ${r.id} | ${r.lesson} | ${r.words.replace(/\|/g,'\\|')} | ${r.how} |`), ''])].join('\n');
 
