@@ -22,7 +22,14 @@ g0-math miss, more (K: seat M1 brings K Numbers in as the K game halves) · g1-m
 - The Harbour Pilot is NOT in 2.0. It exists only as a 1.0 build on branch `claude/work-game-G-E1X-1` (last 2026-12-14; gate 2 never passed, look 2 in 6 reviews):
   server items `src/GameHarbour.js` (10 levels: D1-D3 tenths/hundredths/cents MATH.FRAC.L06.02, K1-K5 x/÷ powers of ten MATH.PV.L06.01, I1-I2 integers MATH.NUM.L07.01; answers checked in BigInt millionths),
   3D scene `src/GameHarbourUI.html` (canal locks climbing to a shul; fill the lock to the mark = read the gauge), design `docs/games/designs/G-E1X.md`, picture orders `docs/games/designs/G-E1X-picture-orders.md`, harbour pictures already in art/ on that branch.
+## 2026-12-20 (evening): the Harbour Pilot built, then stopped by MATH-FINISH-PROMPT
+- Built in 2.0 (`v2/app/games/harbour/`, design `docs/v2-all/pieces/harbour.md`): 15 levels in 7 chapters, one per decimal lesson (dec3 dec5 adec5 mdec6 dec7 fdp7 dec8); the 7 lessons open it (half.js lines, Math map rows); `v2/tests/harbour.js` FAILS 0 OKS 4; `game-mistakes.js harbour` clean (15 levels, 900 items). Played at 1366x768 and 390x844 (miss, teach again, payoff, end card looked at).
+- Then `docs/v2-all/MATH-FINISH-PROMPT.md` (HoS 2026-12-20, later): "No new work on ... The Harbour Pilot as it was designed (filling locks)"; the decimal lessons go to the G-WATER water race. So the Harbour stays as it is and serves its 7 lessons until G-WATER's levels exist; then half.js points them there. Its fresh review was stopped (not needed). Picture order H1 (canal boat) was sent before I read the prompt: if it arrives, it may go in only if it takes under an hour.
+- **For G-WATER: reuse `v2/app/games/harbour/bank.js` + `help.js`.** They already hold, per decimal lesson, checked items (7,500 checked: every answer judged right, slips judged wrong), the slip each boy really makes, a one-line why per item, a mistake key (`mistake(it, typed)` = slip / over|under + T|H|K) for "the same mistake twice", and teach steps with two examples each that never hold the answer. Numbers are whole thousandths (`toK`, `fmt`).
 ## Next step
+- M6 is replaced by the MATH-FINISH seats. Session takes the first free seat there.
+## (old) Next step
+
 - M6 builds The Harbour Pilot in 2.0 (`v2/app/games/harbour/`) for the decimal lessons dec3 dec5 adec5 mdec6 dec7 dec8 fdp7:
   1. Read G-E1X.md and GameHarbour.js on that branch (git show origin/claude/work-game-G-E1X-1:<path>); keep its item bank and its one big idea (fill the lock to the mark: he reads and sets a decimal on a gauge; the boat climbs a lock per right answer, Erev Shabbos delivery to the shul).
   2. Levels matched to each lesson's skill and numbers (F2): dec3 tenths/hundredths and money; dec5 to thousandths, compare/order on the gauge; adec5 add/subtract (fill then add the next load); mdec6/dec7 x and ÷ by 10/100/1000 and by a whole; dec8 fractions as decimals; fdp7 fraction-decimal-percent.
