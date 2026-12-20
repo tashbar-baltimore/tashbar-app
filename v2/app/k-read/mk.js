@@ -9,8 +9,8 @@ const R = [
   { n: 4, kind: 'first', scene: 'snack', g: [1, 'sort'], skill: 'I can hear the first sound of a word.', today: 'Today: listen to the <em>start</em> of a word.', builds: 'K-R3: claps', warm: 'claps', home: 'Find something at home that starts like sun.', say: 'I can hear the first sound!' },
   { n: 5, kind: 'letter', L: 's', known: [], scene: 'ship', g: [2, 's-meet'], skill: 'I can find the letter for the start of sun.', builds: 'K-R4: the first sound', warm: 'start:s', home: 'Find 3 things that start like sun.' },
   { n: 6, kind: 'letter', L: 'a', known: ['s'], scene: 'cake', g: [2, 'a-meet'], skill: 'I can find the letter for the start of apple.', builds: 'K-R5: the letter for sun', warm: 'letter:s', home: 'Find 2 things that start like apple.' },
-  { n: 7, kind: 'letter', L: 't', known: ['s', 'a'], scene: 'snow', g: [2, 't-meet'], skill: 'I can find the letter for the start of top.', builds: 'K-R6: the letter for apple', warm: 'letter:a', home: 'Find 3 things that start like top.' },
-  { n: 8, kind: 'letter', L: 'p', known: ['s', 'a', 't'], scene: 'pita', g: [2, 'p-meet'], skill: 'I can find the letter for the start of pot.', builds: 'K-R7: the letter for top', warm: 'letter:t', home: 'Find 3 things that start like pot.' },
+  { n: 7, kind: 'letter', L: 't', known: ['s', 'a'], scene: 'snow', g: [2, 't-meet'], skill: 'I can find the letter for the start of tent.', builds: 'K-R6: the letter for apple', warm: 'letter:a', home: 'Find 3 things that start like tent.' },
+  { n: 8, kind: 'letter', L: 'p', known: ['s', 'a', 't'], scene: 'pita', g: [2, 'p-meet'], skill: 'I can find the letter for the start of pot.', builds: 'K-R7: the letter for tent', warm: 'letter:t', home: 'Find 3 things that start like pot.' },
   { n: 9, kind: 'blend', known: ['s', 'a', 't', 'p'], words: ['at', 'sat', 'pat', 'tap', 'sap'], scene: 'sukkah', g: [2, 'slide'], skill: 'I can put sounds together to read a word.', today: 'Today: put the sounds <em>together</em>.', builds: 'K-R5 to K-R8: four letters', warm: 'letter:p', home: 'Say sat slowly, then fast.', say: 'I can put sounds together!' },
   { n: 10, kind: 'letter', L: 'i', known: ['s', 'a', 't', 'p'], words: ['sat', 'pat', 'tap', 'sap'], scene: 'tooth', g: [3, 'i-meet'], skill: 'I can find the letter for the start of igloo.', builds: 'K-R9: putting sounds together', warm: 'build', home: 'Find something that starts like igloo.' },
   { n: 11, kind: 'letter', L: 'n', known: ['s', 'a', 't', 'p', 'i'], scene: 'ding', g: [3, 'n-meet'], skill: 'I can find the letter for the start of nest.', builds: 'K-R10: the letter for igloo', warm: 'letter:i', home: 'Find 2 things that start like nest.' },
@@ -23,7 +23,7 @@ const WARM = { order: '__KR.order()', rhyme: '__KR.rhyme()', claps: '__KR.claps(
 const warmOf = w => !w ? '' : WARM[w] ? WARM[w] : w.startsWith('start:') ? `__KR.start('${w.slice(6)}')` : `__KR.letter('${w.slice(7)}')`;
 const out = path.join(__dirname);
 R.forEach(r => {
-  const id = 'k-r' + r.n, today = r.today || 'Today: a <em>new letter</em>.', todayPic = r.L ? `['${r.L}', '${{ s: 'sun', a: 'apple', t: 'top', p: 'pot', i: 'igloo', n: 'nest', m: 'moon', d: 'dog' }[r.L]}']` : 'null';
+  const id = 'k-r' + r.n, today = r.today || 'Today: a <em>new letter</em>.', todayPic = r.L ? `['${r.L}', '${{ s: 'sun', a: 'apple', t: 'tent', p: 'pot', i: 'igloo', n: 'nest', m: 'moon', d: 'dog' }[r.L]}']` : 'null';
   const js = `/* v2/app/k-read/r${r.n}.js: Kindergarten reading, rung K-R${r.n} (docs/v2-all/K1-MOVE.md 2.3). WRITTEN BY mk.js: edit the table there.
    ${r.skill} Builds on: ${r.builds}. Game half: K ABC ${r.g[0] === 'ra' ? 'Review A' : 'Unit ' + r.g[0]}, ${r.g[1]}. Maker: kr-unit.js. */
 KRU({
