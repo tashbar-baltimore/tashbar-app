@@ -206,11 +206,13 @@ export async function createWorld(canvas) {
   /* after he steers: every channel slides to its true place on the rope and shows its number (the rope teaches) */
   function reveal(rightLane) {
     if (!G) return; const line = G.line;
+    /* review 3: when the first and last boards would still touch (all three close), each board gets its own height */
+    const xs = G.lanes.map(o => xOf(o.v, line)).sort((p, q) => p - q), tight = xs[xs.length - 1] - xs[0] < 1.9 * BS() * 1.05;
     G.lanes.forEach((l, i) => { l.to = xOf(l.v, line);
       const t = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 300, 210, false, i === rightLane ? '#2e9b47' : i === G.chosen ? '#c8452f' : null), transparent: true, opacity: 0, depthTest: false }));
       const rank = G.lanes.map(o => xOf(o.v, line)).sort((p, q) => p - q).indexOf(xOf(l.v, line));   /* review 1: neighbours on the rope sit at different heights, so no board hides another */
       const lx = xOf(l.v, line), nudge = lx < -RA + 1.2 ? 0.9 * BS() : lx > RA - 1.2 ? -0.9 * BS() : 0;   /* a board at the rope's end leans in, so a phone shows all of it */
-      t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(nudge, 2.5 + BS() * (1.4 + (rank % 2) * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
+      t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(nudge, 2.5 + BS() * (1.4 + (tight ? rank : rank % 2) * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
       t.userData.right = i === rightLane; });
     G.reveal = 0;
   }
