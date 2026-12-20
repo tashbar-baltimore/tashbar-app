@@ -93,7 +93,7 @@
     function () { var it = dblPut(); it.say = 'Link 2: ' + it.say; it.pay = 'A new link!'; return it; },
     function () { var it = tenPut(); it.say = 'Link 3: ' + it.say; it.pay = 'A new link!'; return it; },
     function () { var it = hopBack(); it.say = 'Link 4: ' + it.say; it.pay = 'A new link!'; return it; },
-    function () { var it = takeAway(); it.say = 'Link 5: ' + it.say; it.pay = 'The chain is long!'; return it; }], bi = 0;
+    function () { var it = takeAway(); it.say = 'Last one: ' + it.say; it.pay = 'The chain is long!'; return it; }], bi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Five links', run: function bigRun(sc) {
     var hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Make five links!'); window.__big = { ask: true }; STAGE.item();
     var it = BIG[bi]();

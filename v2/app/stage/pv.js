@@ -269,7 +269,7 @@
       var hh = hn ? (hn.open ? '<p class="hintline">' + hn.text + '</p>' : '<p class="hintwrap"><button class="trade hintb" id="hintb">Hint</button><span class="hintline" id="hintt" hidden>' + hn.text + '</span></p>') : '';
       var inner = (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + (idx === 0 && L.builds && !L.scene ? '<p class="builds">Builds on: ' + L.builds + '</p>' : '') + html + hh + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div>';
       var scn = L.scene && L.scene.pic && html.indexOf(L.scene.pic) < 0 && !(L.scene.off && L.scene.off.test(sc.id || ''));
-      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + (scn ? '<main class="st-card pv-sc"><div class="pv-scwrap">' + PV.sceneHtml() + '<div class="pv-task">' + inner + '</div></div></main>' : '<main class="st-card">' + inner + '</main>');
+      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + (scn ? '<main class="st-card pv-sc' + (L.scene.tall ? ' tallsc' : '') + '"><div class="pv-scwrap">' + PV.sceneHtml() + '<div class="pv-task">' + inner + '</div></div></main>' : '<main class="st-card">' + inner + '</main>');
       STAGE.wire(); window.scrollTo(0, 0);
       var hb = $('#hintb'); if (hb) hb.onclick = function () { hb.hidden = true; $('#hintt').hidden = false; STAGE.speak(hn.text); };
       var h = $('.st-cmd h1'); if (h) setTimeout(function () { STAGE.speak(h.innerHTML); }, 200);
@@ -306,7 +306,7 @@
   };
   PV.sceneHtml = function () {
     var c = PV.L.scene;
-    return '<div class="pv-scene" id="pvsc"><img class="pv-scene-bg" src="' + c.pic + '" alt="' + (c.alt || '') + '"><div class="pv-grow" id="pvgrow" aria-hidden="true">' + PV.growHtml() + '</div><div class="pv-spots" id="pvspots"></div></div>';
+    return '<div class="pv-scene' + (c.tall ? ' tall' : '') + '" id="pvsc"><img class="pv-scene-bg" src="' + c.pic + '" alt="' + (c.alt || '') + '"><div class="pv-grow" id="pvgrow" aria-hidden="true">' + PV.growHtml() + '</div><div class="pv-spots" id="pvspots"></div></div>';
   };
   /* pieces of a task drawn in the scene itself (the 'scene' kind with it.op, and PV.sceneDemo): it.slots [[x, y], ...] in %,
      it.pieces [src for the first ten, src for the next ten, ...] (so he sees the ten), it.size in %. st = { n: pieces there, gone: {i: 1}, tap: '+'|'-'|'' } */
@@ -333,6 +333,23 @@
       setTimeout(one, 700);
     };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+  };
+  /* a coordinate grid drawn over the scene picture (seat M2, g6-math quad7: the fair yard from above). o = { box: [x0, y0, x1, y1] in % of the
+     scene (where the lines from min to max sit), min, max, pts: [[x, y, label]], pins: [[x, y, src]] (pictures standing on points),
+     path: [[x, y], ...] (a walk, drawn as a dashed line), tap: true (each crossing can be tapped: data-pl="x,y") } */
+  PV.sceneGrid = function (o) {
+    var lo = o.min, M = o.max, n = M - lo, cs = 30, W = n * cs, P = 16, X = function (v) { return (v - lo) * cs; }, Y = function (v) { return (M - v) * cs; },
+      sg = function (v) { return v < 0 ? '−' + (-v) : String(v); }, b = o.box, fx = P / W * (b[2] - b[0]), fy = P / W * (b[3] - b[1]), h = '';
+    for (var i = lo; i <= M; i++) { var ax = i === 0, st = ax ? 'stroke="#2a1a08" stroke-width="3.2"' : 'stroke="rgba(255,255,255,.8)" stroke-width="1.4"';
+      h += '<line x1="' + X(i) + '" y1="0" x2="' + X(i) + '" y2="' + W + '" ' + st + '/><line x1="0" y1="' + Y(i) + '" x2="' + W + '" y2="' + Y(i) + '" ' + st + '/>'; }
+    var lab = function (x, y, t, a) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + a + '" font-size="12" font-weight="900" fill="#fff" stroke="#2a1a08" stroke-width="3" paint-order="stroke">' + t + '</text>'; };
+    for (var j = lo; j <= M; j++) { if (j) h += lab(X(j), Y(0) + 15, sg(j), 'middle') + lab(X(0) - 5, Y(j) + 4, sg(j), 'end'); }
+    h += lab(X(0) - 5, Y(0) + 15, '0', 'end');
+    if (o.path && o.path.length > 1) h += '<polyline points="' + o.path.map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' ') + '" fill="none" stroke="#ffb000" stroke-width="5" stroke-dasharray="9 6" stroke-linecap="round"/>';
+    (o.pins || []).forEach(function (q) { h += '<image href="' + q[2] + '" x="' + (X(q[0]) - cs * .95) + '" y="' + (Y(q[1]) - cs * .95) + '" width="' + cs * 1.9 + '" height="' + cs * 1.9 + '"/>'; });
+    (o.pts || []).forEach(function (q) { h += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="7" fill="#d9473b" stroke="#fff" stroke-width="2.5"/>' + (q[2] ? lab(X(q[0]) + 10, Y(q[1]) - 9, q[2], 'start') : ''); });
+    if (o.tap) for (var x = lo; x <= M; x++) for (var y = lo; y <= M; y++) h += '<circle data-pl="' + x + ',' + y + '" cx="' + X(x) + '" cy="' + Y(y) + '" r="13" fill="transparent" style="cursor:pointer"/>';
+    return '<div class="pv-ongrid" style="left:' + (b[0] - fx) + '%;top:' + (b[1] - fy) + '%;width:' + (b[2] - b[0] + 2 * fx) + '%;height:' + (b[3] - b[1] + 2 * fy) + '%"><svg viewBox="' + (-P) + ' ' + (-P) + ' ' + (W + 2 * P) + ' ' + (W + 2 * P) + '" preserveAspectRatio="none" role="img" aria-label="a grid on the picture">' + h + '</svg></div>';
   };
   PV.sceneDraw = function () { var g = $('#pvgrow'); if (!g) return; PV._grewNow = true; g.innerHTML = PV.growHtml(); PV._grewNow = false; };
 
@@ -968,8 +985,8 @@
        for the dot, taps the dot to fill it (the number is in) or leave it open, then taps Smaller or Bigger for the arrow. Right when all three match. */
       var qlo = it.lo, qat = null, qfill = false, qdir = 0, qs = function (v) { return v < 0 ? '−' + (-v) : String(v); };
       var qwant = { a: it.a, fill: it.op === '≥' || it.op === '≤', dir: it.op === '>' || it.op === '≥' ? 1 : -1 };
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="partbox" id="iqb"></div><div class="hopbtns"><button class="trade" id="iql">◀ Smaller</button> <button class="trade" id="iqr">Bigger ▶</button> <button class="trade" id="iqk">Check</button></div>');
-      var drawQ = function () { var W = 560, X0 = 30, u = (W - 2 * X0) / 10, X = function (v) { return X0 + (v - qlo) * u; }, Y = 46, h = '<svg viewBox="0 0 ' + W + ' 96" style="width:560px;max-width:92vw;height:auto;touch-action:manipulation" role="img" aria-label="a number line">';
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="iqbox" id="iqb"></div><div class="iqbtns"><button class="trade" id="iql">◀ Smaller</button> <button class="trade" id="iqr">Bigger ▶</button> <button class="trade" id="iqk">Check</button></div>');
+      var drawQ = function () { var W = 560, X0 = 30, u = (W - 2 * X0) / 10, X = function (v) { return X0 + (v - qlo) * u; }, Y = 46, h = '<svg viewBox="0 0 ' + W + ' 96" style="width:100%;max-width:560px;height:auto;touch-action:manipulation" role="img" aria-label="a number line">';
         h += '<line x1="6" y1="' + Y + '" x2="' + (W - 6) + '" y2="' + Y + '" stroke="#7a4a12" stroke-width="3"/>';
         if (qat !== null && qdir) { var end = qdir > 0 ? W - 6 : 6; h += '<line x1="' + X(qat) + '" y1="' + Y + '" x2="' + end + '" y2="' + Y + '" stroke="#2f6fc0" stroke-width="9"/><polygon points="' + (qdir > 0 ? (W - 2) + ',' + Y + ' ' + (W - 20) + ',' + (Y - 12) + ' ' + (W - 20) + ',' + (Y + 12) : '2,' + Y + ' 20,' + (Y - 12) + ' 20,' + (Y + 12)) + '" fill="#2f6fc0"/>'; }
         for (var v = qlo; v <= qlo + 10; v++) h += '<line x1="' + X(v) + '" y1="' + (Y - 9) + '" x2="' + X(v) + '" y2="' + (Y + 9) + '" stroke="#7a4a12" stroke-width="2.5"/><text x="' + X(v) + '" y="' + (Y + 36) + '" font-size="20" font-weight="800" text-anchor="middle" fill="#3a2510">' + qs(v) + '</text>';
@@ -1001,6 +1018,12 @@
         $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
       $('#plk').onclick = function () { if (!at) { PV.info('Tap a crossing on the grid first.'); return; } var ok = at[0] === it.at[0] && at[1] === it.at[1];
         finish(ok, '(' + at.map(sg).join(', ') + ')', $('#plk'), it.why || ('Across ' + it.at[0] + ', then up ' + it.at[1] + '.')); };
+      if (it.box && $('#pvspots')) {   /* on the scene (quad7): the grid lies on the picture; his dot is it.pin, the thing he puts there */
+        $('#plb').style.display = 'none';
+        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin]] : []) });
+          $('#pvsc').classList.add('asking');
+          $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
+      }
       drawP(); return;
     }
     if (it.kind === 'shapes') {   /* tap the shape that fits */
