@@ -117,3 +117,4 @@ button.cf-w.no,button.cf-w.no:hover{background:#ffc9bd;box-shadow:inset 0 -3px 0
 .cf-trick.streak{top:14%;color:#ffe9a8;font-size:clamp(24px,4.6vw,40px)}
 @keyframes cf-trick{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.1)}70%{opacity:1;transform:translate(-50%,-14px) scale(1)}100%{opacity:0;transform:translate(-50%,-34px) scale(.95)}}
 @media (prefers-reduced-motion:reduce){.cf-trick{animation-duration:1.4s}}
+.cf-slips{color:#ffd27a}.cf-slips.last{color:#ff9a8a;animation:cfslip 1s ease-in-out infinite}@keyframes cfslip{50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.cf-slips.last{animation:none}}
