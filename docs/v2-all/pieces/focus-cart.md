@@ -23,7 +23,9 @@ It is Friday; the towns need fruit for Shabbos. The student pulls the farm cart 
 - [x] What it reports: right answers and which look-alikes caught the student (`FOCUS.report`, kept as `focus-cart-report`); reaction time is never a grade.
 
 ## Reviews
-- Review 1 (fresh, 2026-12-20): not ready; every change taken (`docs/v2-all/reviews/focus-cart.md`). Review 2: see the same file.
+- Reviews 1-5 (fresh, 2026-12-20): not ready; every change taken (`docs/v2-all/reviews/focus-cart.md`).
+- **Review 6 (fresh, 2026-12-20): READY.** GREAT-GAMES 1-11 all 4 (11 a-f all 4), Words 4, Feel 4, FOCUS-TRAINING checklist 7/7, no wrong answers.
+- game-mistakes: clean (254 items). Played at 1366x768 and 390x844. Art: FOCUS-CART-1 in.
 
 ## Open questions
 - None for the HoS yet.
