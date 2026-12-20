@@ -50,7 +50,7 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh;margin:0}
 .fc-cover{position:fixed;inset:0;z-index:100;display:flex;background:rgba(13,26,51,.55);pointer-events:auto;overflow:auto}
 .fc-cover .fc-panel{margin:auto}
 /* review 1 fixes: the reason under the fact card with the lesson's picture; the right basket ringed; tricks; the friend; golden tags */
-.fc-why{position:fixed;left:50%;top:186px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:min(560px,92vw);background:#fff;border-radius:18px;padding:8px 16px;font-size:22px;font-weight:800;color:#8a3d12;box-shadow:0 4px 0 #e4c9a8}
+.fc-why{position:fixed;left:50%;top:204px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:min(560px,92vw);background:#fff;border-radius:18px;padding:8px 16px;font-size:22px;font-weight:800;color:#8a3d12;box-shadow:0 4px 0 #e4c9a8}
 .fc-why .fc-dots{margin:0;flex:none}
 .fc-right{outline:4px solid #2e9e4f;border-radius:18px}
 .fc-big{font-size:34px;font-weight:900;margin:6px 0}
@@ -70,7 +70,7 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh;margin:0}
 .fc-friend.fc-cheer{animation:fc-hop .6s}
 @keyframes fc-sway{50%{rotate:2deg}}
 .gk-still .fc-trick,.gk-still .fc-friend,.gk-still #road.fc-kick,.gk-still [class*=fc-t-]{animation:none}
-@media (max-width:700px){.fc-why{top:214px;font-size:18px;width:88vw;justify-content:space-between}.fc-big{font-size:28px}.fc-map span{display:inline}}
+@media (max-width:700px){.fc-why{top:258px;font-size:18px;width:88vw;justify-content:space-between}.fc-big{font-size:28px}.fc-map span{display:inline}}
 /* the town: the cart rolls in, his baskets go up onto the stall; today's towns under it */
 .fc-paycart{position:absolute;left:24%;bottom:30%;z-index:5;pointer-events:none;animation:fc-roll 1s ease-out both}
 .fc-pc{position:relative}
@@ -86,3 +86,6 @@ body.fc-push #world,body.fc-push #road{transform:scale(1.05);transform-origin:20
 .gk-still .fc-paycart,.gk-still .fc-pb{animation:none}
 .gk-still .fc-pb{transform:translate(var(--x1),var(--y1))}
 @media (max-width:600px){.fc-paycart{left:4%;bottom:38%}}
+.fc-first{margin:4px auto 6px;padding:8px 14px;border-radius:14px;background:#fff4d6;color:#7a4a00;font-weight:800;font-size:20px;max-width:30em}
+.fc-opcart{position:absolute;left:8%;bottom:14%;z-index:3;pointer-events:none}
+@media (max-width:600px){.fc-opcart{left:2%;bottom:30%}}

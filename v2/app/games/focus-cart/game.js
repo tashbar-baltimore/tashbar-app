@@ -129,6 +129,7 @@
     if (G.mode !== 'play' || !prefs.steer) return;
     to = Math.max(0, Math.min(2, to)); if (to === G.lane) return;
     G.lane = to; K.sound('sfx-whoosh-2', 0.18);
+    if (G.row && !G.row.done) G.row.moved = performance.now();
   }
 
   /* ---------- a row of baskets: one fact ---------- */
@@ -148,7 +149,6 @@
     var lanes = F.shuffle([0, 1, 2]).slice(0, row.length);
     G.row = { i: i, it: it, t0: performance.now(), x: L.W + 30, done: false, items: row.map(function (o, j) { return { v: o.v, kind: o.kind, why: o.why, k: o.k, lane: lanes[j] }; }) };
     G.rows++; S.item();
-    G.row.items.forEach(function (o) { o.right = B.judge(LV.id, i, o.v).ok; });   /* THE JUDGE marks it once, for the zoom only */
     if (G.twist === 'gold' && Math.random() < 0.34) G.row.items.forEach(function (o) { if (B.judge(LV.id, i, o.v).ok) o.gold = true; });   /* a golden basket: only the right one can be golden */
     G.rowEl = G.row.items.map(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'fc-crate'; b.dataset.v = o.v; b.dataset.lane = o.lane;
@@ -172,6 +172,7 @@
   function tapCrate(o) {
     if (G.mode !== 'play' || !G.row || G.row.done) return;
     if (!prefs.steer || !prefs.speed) { G.lane = o.lane; land(o); return; }   /* steering or speed off: the tap catches it */
+    if (o.lane === G.lane) G.row.moved = performance.now() - 600;   /* a tap on the basket in his lane: he is sure */
     steer(o.lane);
   }
   /* the row reaches the cart: what is in his lane is what he catches */
@@ -231,7 +232,7 @@
     if (ok) {
       G.inRoadRight++; G.roadRight++; G.caught++; G.skipped += r.items.length - 1; G.kinds.push('ok'); if (G.kinds.length > 5) G.kinds.shift();
       if (G.inRoadRight === ROAD - 3) setTimeout(function () { S.banner('<b>3 more to the town!</b>'); K.music.level(10); }, 350);
-      var el = o.el; S.right(el); K.sound('game-sfx-sparkle', 0.5); K.music.level(S.streak);
+      var el = o.el; S.right(el); S.filled = Math.min(ROAD, G.inRoadRight); S.redraw(); K.sound('game-sfx-sparkle', 0.5); K.music.level(S.streak);
       /* the catch: a short freeze, a small kick of the road, the basket flies into the cart */
       G.freeze = 0.12; road.classList.remove('fc-kick'); void road.offsetWidth; road.classList.add('fc-kick');
       var dx = L.cartX + cart.w * 0.4 - parseFloat(el.dataset.x || 0), dy = (L.lane(G.lane) - L.lh * 0.6) - parseFloat(el.dataset.y || 0);
@@ -251,14 +252,14 @@
       var nn = ui.querySelector('.fc-n'); if (nn) nn.textContent = G.inRoadRight;
       if (o) o.el.classList.add('bump');
       if (right) right.el.classList.add('fc-right');
-      why(r.it, o ? o.why : 'You let ' + right.v + ' go by.', o && o.kind === 'way' ? o.k : null);
+      why(r.it, o ? o.why : 'You let ' + right.v + ' go by.', o && o.k != null ? o.k : null);
       G.queue.push({ i: r.i, due: G.rows + 2 });   /* it comes back 2 facts later */
       var k = r.it.a + 'x' + r.it.b; G.missed[k] = (G.missed[k] || 0) + 1;
       /* the same kind of mistake twice in the last 5 answers: name it and teach it */
       G.kinds.push(o ? o.kind : 'pass'); if (G.kinds.length > 5) G.kinds.shift();
       var kind = o && o.kind && G.kinds.filter(function (x) { return x === o.kind; }).length >= 2 ? o.kind : null;
       if (res.stuck) { setTimeout(function () { howTo(r.it, true); }, 2300); return; }
-      if (G.missed[k] === 2 || kind) { G.kinds = []; var byFact = G.missed[k] === 2; setTimeout(function () { twice(r.it, byFact ? null : kind); }, 2300); return; }
+      if (G.missed[k] === 2 || kind) { G.kinds = []; var byFact = G.missed[k] === 2; setTimeout(function () { twice(r.it, byFact ? null : kind, o); }, 2300); return; }
       next(2300, res);
     }
   }
@@ -280,23 +281,34 @@
   }
 
   /* ---------- How to do it: the lesson's own way, with this fact's numbers and its picture ---------- */
-  function howTo(it, stuck) {
+  /* "Learn it" after the same kind of mistake: one line about that mistake first, then the lesson's way */
+  function mistake(it, m, right) {
+    var a = it.a, b = it.b, v = m ? Number(m.v) : 0, R = right;
+    if (!m) return '';
+    if (m.kind === 'swap') return 'The answer is ' + R + ', not ' + v + '. Look at the first digit.';
+    if (m.kind === 'add') return a + ' + ' + b + ' is ' + (a + b) + '. But ' + a + ' × ' + b + ' is ' + R + '.';
+    if (m.kind === 'next') { var w = way(it, m.k); return 'Count the rows: ' + w.rows + ' rows of ' + w.cols + '.'; }
+    if (m.kind === 'mixup') { for (var x = 2; x <= 10; x++) if (v % x === 0 && v / x <= 10 && x !== a && x !== b) return v + ' is ' + x + ' × ' + v / x + '. ' + a + ' × ' + b + ' is ' + R + '.'; }
+    if (m.kind === 'way') return 'Do each step. Check each number.';
+    return '';
+  }
+  function howTo(it, stuck, m) {
     G.mode = 'help'; session.pause(); K.music.level(0);
-    var wy = way(it), right = B.judge(LV.id, it.i, '\u0000').right;
+    var right = B.judge(LV.id, it.i, '\u0000').right, wy = way(it, m && m.kind === 'next' ? m.k : null), first = mistake(it, m, right);
     var panel = document.createElement('div'); panel.className = 'fc-panel fc-how';
-    panel.innerHTML = '<h2>' + (stuck ? 'Let\u2019s learn this one.' : 'How to do it') + '</h2><p class="fc-big">' + it.a + ' × ' + it.b + '</p>' + dots(wy, L.phone ? 16 : 20) +
+    panel.innerHTML = '<h2>' + (stuck ? 'Let\u2019s learn this one.' : 'How to do it') + '</h2>' + (first ? '<p class="fc-first">' + esc(first) + '</p>' : '') + '<p class="fc-big">' + it.a + ' × ' + it.b + '</p>' + dots(wy, L.phone ? 16 : 20) +
       '<ol>' + wy.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       '<p class="fc-big">' + it.a + ' × ' + it.b + ' = ' + esc(right) + '</p><button class="st-go" type="button">Back on the road</button>';
-    var cover = document.createElement('div'); cover.className = 'fc-cover'; cover.appendChild(panel); ui.appendChild(cover); S.speak(wy.steps.join(' '));
+    var cover = document.createElement('div'); cover.className = 'fc-cover'; cover.appendChild(panel); ui.appendChild(cover); S.speak((first ? first + ' ' : '') + wy.steps.join(' '));
     [].forEach.call(document.querySelectorAll('.fc-why'), function (w) { w.remove(); });
     panel.querySelector('.st-go').onclick = function () { K.hush(); cover.remove(); G.mode = 'play'; session.go(); if (stuck) P.step = 0; next(200); };
   }
   /* the same fact (or the same kind of mistake) twice: the gold button opens the lesson's way */
-  var KIND = { next: 'One row too many or too few, twice.', way: 'The quick way went wrong twice.', swap: 'The digits got turned around twice.', add: 'You added twice. This is times.', mixup: 'Two facts got mixed up twice.', other: 'The same mistake twice.' };
-  function twice(it, kind) {
+  var KIND = { next: 'You took the wrong number of rows again.', way: 'You missed a step again. Learn the steps.', swap: 'You turned the digits around again.', add: 'You added again. This is times.', mixup: 'You took the answer to another fact again.', other: 'The same mistake again. Learn it now.' };
+  function twice(it, kind, o) {
     G.mode = 'help'; session.pause();
     K.miss({ host: document.body, at: 'top', line: kind ? KIND[kind] || KIND.other : 'You missed ' + it.a + ' × ' + it.b + ' again. Learn it now.', go: 'Learn it',
-      onGo: function () { howTo(it, false); } });
+      onGo: function () { howTo(it, false, kind ? o : null); } });
   }
 
   /* ---------- a town: the stall fills only with baskets caught right (GKIT.payoff), then the next road ---------- */
@@ -304,7 +316,7 @@
     G.mode = 'town'; session.pause(); clearRow(); K.music.play('game-music-play');
     if (full) { G.towns++; saveTowns(); }
     var stars = G.roadRight >= ROAD + 0 && G.rows - G.roadStart <= ROAD + 1 ? 3 : G.rows - G.roadStart <= ROAD + 4 ? 2 : 1, last = session.done(), pl = PLACES[G.road % PLACES.length];
-    var who = F.shuffle(KIDS.slice()).slice(0, 2).map(function (k, j) { return { pic: k, alt: 'A boy jumps for joy', side: j ? 'right' : 'left' }; });
+    var who = F.shuffle(KIDS.slice()).slice(0, L.phone ? 1 : 2).map(function (k, j) { return { pic: k, alt: 'A boy jumps for joy', side: j || L.phone ? 'right' : 'left' }; });   /* the phone: one friend, so the cart has room */
     var line = full ? (last ? 'The last stall is full. Good Shabbos!' : 'The stall is full. On to the next town!') : 'The sun has set. Good Shabbos!';
     K.payoff({ bg: last ? 'g1-shabbos-street-bg' : pl.town, alt: 'A town street in the sun', who: full ? who : [], stars: full ? stars : 0, line: line,
       go: last ? 'Next' : 'Next road',
@@ -317,9 +329,11 @@
     var box = document.createElement('div'); box.className = 'fc-paycart'; sc.appendChild(box);
     var w = Math.min(sc.clientWidth * 0.34, 300), c = document.createElement('div'); c.className = 'fc-spr fc-pc'; box.appendChild(c); var ch = sprite(c, BOX.cart, w);
     for (var j = 0; j < ROAD; j++) { var m = document.createElement('i'); m.className = 'fc-spr fc-pb'; box.appendChild(m);
-      var mw = w * 0.2; sprite(m, BOX.basket, mw);
+      var mw = w * 0.2, mh = sprite(m, BOX.basket, mw);
+      /* they sit in a stack on the ground by the cart: 4, 3, 2, 1 */
+      var tier = j < 4 ? 0 : j < 7 ? 1 : j < 9 ? 2 : 3, col = j - [0, 4, 7, 9][tier];
       m.style.setProperty('--x0', (w * 0.12 + (j % 5) * w * 0.12) + 'px'); m.style.setProperty('--y0', (-ch * 0.05 - Math.floor(j / 5) * mw * 0.3) + 'px');
-      m.style.setProperty('--x1', (w * 1.15 + (j % 5) * mw * 0.9) + 'px'); m.style.setProperty('--y1', (-ch * 0.55 - Math.floor(j / 5) * mw * 0.55) + 'px');
+      m.style.setProperty('--x1', (w * 1.08 + (col + tier / 2) * mw * 0.92) + 'px'); m.style.setProperty('--y1', (ch - mh - tier * mh * 0.78) + 'px');
       m.style.animationDelay = (0.9 + j * 0.18) + 's'; }
     sc.appendChild(townStrip());
   }
@@ -389,18 +403,25 @@
     K.opening({ title: 'The Fruit Cart', scenes: [
       { bg: 'g1-market-square-bg', alt: 'A market square with empty stalls', line: 'It is Friday. The towns need fruit for Shabbos.', who: [{ pic: 'kabc-ari-happy', alt: 'A boy', side: 'left' }] },
       { bg: 'g1-harvest-market-bg', alt: 'A farm with crates of fruit and a wooden cart', line: 'Each basket on the road has a number.', who: [{ pic: 'kabc-eli-happy', alt: 'A boy', side: 'right' }] },
-      { bg: 'g1-shabbos-street-bg', alt: 'A long street to town', line: 'Pull the cart. Catch the answer. Skip the wrong ones.', who: [{ pic: 'kabc-dovid-happy', alt: 'A boy', side: 'left' }, { pic: 'kabc-tzvi-happy', alt: 'A boy', side: 'right' }] }
+      { bg: 'g1-shabbos-street-bg', alt: 'A long street to town', line: 'You pull the cart. Catch the answer. Skip the wrong ones.', who: [{ pic: 'kabc-tzvi-happy', alt: 'A boy', side: 'right' }] }
     ], onDone: function () { try { localStorage.setItem('focus-cart-opened', new Date().toDateString()); } catch (e) {} play(); } });
+    /* scene 3: the student who pulls the cart is the one on the road */
+    var sc = document.querySelector('.gk-scene[data-i="2"]');
+    if (sc) { var box = document.createElement('div'); box.className = 'fc-opcart'; sc.appendChild(box);
+      var w = Math.min(sc.clientWidth * (L.phone ? 0.55 : 0.34), 320), c = document.createElement('div'); c.className = 'fc-spr'; box.appendChild(c); var ch = sprite(c, BOX.cart, w);
+      var b = document.createElement('div'); b.className = 'fc-spr'; box.appendChild(b); var bh = sprite(b, BOX.walk[0], w * 0.52);
+      b.style.transform = 'translate(' + w * 0.86 + 'px,' + (ch - bh) + 'px)'; box.style.width = w * 1.4 + 'px'; box.style.height = ch + 'px'; }
   }
   /* SOMETHING NEW EVERY ROAD (GREAT-GAMES 7): a friend who cheers, golden baskets, lamps that light, and the last road at sunset */
   var TWISTS = ['plain', 'friend', 'gold', 'lamps'];
   function roadTwist() {
     if (G.friend) { G.friend.remove(); G.friend = null; }
     G.twist = TWISTS[G.road % TWISTS.length];
-    G.lastRoad = G.road > 0 && session.left() < 160000;
-    if (G.twist === 'friend') { var f = document.createElement('img'); f.className = 'fc-friend'; f.src = pic(KIDS[(G.road / 4 | 0) % KIDS.length]); f.alt = 'A friend cheers by the road';
+    G.lastRoad = G.road > 0 && session.left() < 160000; if (G.lastRoad) G.twist = 'lamps';
+    /* a friend by the road on every road (he turns and cheers on a right catch) */
+    { var f = document.createElement('img'); f.className = 'fc-friend'; f.src = pic(KIDS[G.road % KIDS.length]); f.alt = 'A friend cheers by the road';
       road.appendChild(f); G.friend = f; f.addEventListener('animationend', function () { f.classList.remove('fc-cheer'); }); }
-    var say = G.lastRoad ? 'The last road! The sun is going down.' : { friend: 'A friend waits on this road.', gold: 'Look for golden baskets!', lamps: 'Each right basket lights a lamp.', plain: '' }[G.twist];
+    var say = G.lastRoad ? 'The last road! Each right basket lights a lamp.' : { friend: 'A friend waits on this road.', gold: 'Look for golden baskets!', lamps: 'Each right basket lights a lamp.', plain: '' }[G.twist];
     if (G.lastRoad) K.music.play('game-music-boss');
     if (say) setTimeout(function () { S.banner('<b>' + say + '</b>'); S.speak(say); }, 300);
   }
@@ -471,13 +492,13 @@
       G.stall = Math.min(1, G.stall + dt / 1.2);
       if (G.freeze > 0) { G.freeze -= dt; dt = 0; }
       G.zoom = Math.max(0, G.zoom - dt / 1.1);
-      var v = sp * (G.mode === 'play' ? G.stall : 0.35) * (1 + G.zoom * 1.2);
+      var v = sp * (G.mode === 'play' ? G.stall : 0.35) * (1 + G.zoom * 1.2) * (G.inRoadRight >= ROAD - 3 ? 1.12 : 1);   /* the last 3 before a town come a little quicker */
       if (G.mode === 'play' && G.row && !G.row.done) {
         var stopAt = prefs.speed ? -1e9 : L.catchX + 40;   /* speed off: the baskets wait in front of the cart */
-        /* ZOOM: steered into the right lane within 2.5 s of the row showing (and stayed): the row rushes to the cart */
-        var rl = -1; G.row.items.forEach(function (x) { if (x.right) rl = x.lane; });
-        if (prefs.steer && prefs.speed && !G.row.quick && G.lane === rl && performance.now() - G.row.t0 < 2500) G.row.quick = true;
-        if (G.row.quick && G.lane !== rl) G.row.quick = false;
+        /* ZOOM: he chose a lane within 2.5 s of the row showing and kept it for 0.6 s: the row rushes to the cart, right or wrong
+           (the speed never tells him which basket is right; only the catch is judged, and only a right quick catch plays a trick) */
+        var mv = G.row.moved;
+        if (prefs.steer && prefs.speed && !G.row.quick && mv && mv - G.row.t0 < 2500 && performance.now() - mv > 600) G.row.quick = true;
         G.row.x = Math.max(stopAt, G.row.x - v * dt * (G.row.quick ? 3.2 : 1));
         if (G.row.x <= L.catchX) arrive();
       }
@@ -501,7 +522,7 @@
   layout(); makeCart(); addEventListener('resize', layout);
   start(); requestAnimationFrame(tick);
   /* for the tests (v2/tests/focus-cart.js): read-only state and a way to steer */
-  window.__fc = { G: G, L: L, prefs: prefs, steps: STEPS, P: function () { return P; }, session: session, steer: steer,
+  window.__fc = { G: G, L: L, prefs: prefs, steps: STEPS, P: function () { return P; }, session: session, steer: function (l) { if (G.row && l === G.lane) G.row.moved = performance.now() - 600; steer(l); },
     row: function () { return G.row ? G.row.items.map(function (o) { return { v: o.v, lane: o.lane, kind: o.kind || '' }; }) : null; },
     fact: function () { return G.row ? { a: G.row.it.a, b: G.row.it.b } : null; } };
 })();

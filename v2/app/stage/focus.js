@@ -48,14 +48,15 @@
   F.lures = function (f) {
     var a = Number(f.a), b = Number(f.b), op = f.op, r = Number(f.right), out = [], seen = {};
     seen[r] = 1;
-    function add(v, kind, why, close) { if (v == null || !isFinite(v) || v < 0 || Math.floor(v) !== v || seen[v]) return; seen[v] = 1; out.push({ v: v, kind: kind, why: why, close: close }); }
+    function add(v, kind, why, close, k) { if (v == null || !isFinite(v) || v < 0 || Math.floor(v) !== v || seen[v]) return; seen[v] = 1; var o = { v: v, kind: kind, why: why, close: close }; if (k != null) o.k = k; out.push(o); }
     if (op === '×') {
       var near = function (v) { return Math.abs(v - r) <= 10 ? 3 : 2; };
       /* the next fact in the table: one group too many or too few */
-      if (b > 0) add(a * (b - 1), 'next', 'That is ' + a + ' × ' + (b - 1) + '. One row too few.', near(a * (b - 1)));
-      if (b < 10) add(a * (b + 1), 'next', 'That is ' + a + ' × ' + (b + 1) + '. One row too many.', near(a * (b + 1)));
-      if (a > 0 && a !== b) add((a - 1) * b, 'next', 'That is ' + (a - 1) + ' × ' + b + '. One row too few.', near((a - 1) * b));
-      if (a !== b && a < 10) add((a + 1) * b, 'next', 'That is ' + (a + 1) + ' × ' + b + '. One row too many.', near((a + 1) * b));
+      /* said as rows, so the picture (k rows of the other number) shows the same thing */
+      if (b > 0) add(a * (b - 1), 'next', 'That is ' + (b - 1) + ' rows of ' + a + '. One row too few.', near(a * (b - 1)), b);
+      if (b < 10) add(a * (b + 1), 'next', 'That is ' + (b + 1) + ' rows of ' + a + '. One row too many.', near(a * (b + 1)), b);
+      if (a > 0 && a !== b) add((a - 1) * b, 'next', 'That is ' + (a - 1) + ' rows of ' + b + '. One row too few.', near((a - 1) * b), a);
+      if (a !== b && a < 10) add((a + 1) * b, 'next', 'That is ' + (a + 1) + ' rows of ' + b + '. One row too many.', near((a + 1) * b), a);
       (MIXUP[r] || []).forEach(function (v) { add(v, 'mixup', name(v, a, b) || 'That is a different fact.', 3); });
       /* the lesson's quick way, done wrong */
       [[a, b], [b, a]].forEach(function (p) { var s = waySlip(p[0], p[1]); add(s[0], 'way', s[1], Math.abs(s[0] - r) <= 10 ? 3 : 2); if (out.length && out[out.length - 1].v === s[0]) out[out.length - 1].k = p[0]; });
