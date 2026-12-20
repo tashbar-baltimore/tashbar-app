@@ -140,8 +140,8 @@
           why: w + ' × ' + d + ' + ' + a + ' = ' + n + ', so ' + n + '/' + d + '.' });
         /* (d) which mixed number is n/d? boards */
         push(W2, { kind: 'pick', h: 3, t: 'Steer to the one equal to ' + n + '/' + d + '.', say: 'Steer to the one equal to ' + sayF(n, d) + '.', line: rope(3, d), right: N(n, d, 'm'), cands: [
-          { x: N(n - d, d, 'm'), slip: 'whole', why: n + '/' + d + ' makes ' + w + ' whole' + (w > 1 ? 's' : '') + ' and ' + a + '/' + d + ' more.' },
-          { x: N(n + d, d, 'm'), slip: 'whole', why: n + '/' + d + ' makes ' + w + ' whole' + (w > 1 ? 's' : '') + ' and ' + a + '/' + d + ' more.' },
+          { x: N(n - d, d, 'm'), slip: 'whole', why: 'One whole too few. ' + n + '/' + d + ' makes ' + w + ' whole' + (w > 1 ? 's' : '') + '.' },
+          { x: N(n + d, d, 'm'), slip: 'whole', why: 'One whole too many. ' + n + '/' + d + ' makes ' + w + ' whole' + (w > 1 ? 's' : '') + '.' },
           { x: N(w * d + d - a, d, 'm'), slip: 'left', why: 'The part left over is ' + a + '/' + d + '.' }],
           why: 'Every ' + d + ' ' + PARTS[d][1] + ' make 1 whole: ' + mx + '.' });
       }
@@ -170,13 +170,13 @@
       var h = x[0] % 10;
       /* (b) hundredths between the tenths marks (every channel between marks) */
       push(W3, { kind: 'spot', h: 2, t: 'Steer to 0.' + x[0] + '.', say: 'Steer to zero point ' + String(x[0]).split('').join(' ') + '.', line: R01, right: N(x[0] * 10, 1000, 'd', 2), cands: [
-        { x: N(x[2] * 10, 1000, 'd', 2), slip: 'swap', why: '0.' + x[2] + ' has ' + pl(Math.floor(x[2] / 10), 'tenth') + '. You need ' + x[1] + '.' },
+        { x: N(x[2] * 10, 1000, 'd', 2), slip: 'swap', why: '0.' + x[2] + ' has ' + pl(Math.floor(x[2] / 10), 'tenth') + '. You need ' + pl(x[1], 'tenth') + '.' },
         { x: N(x[0], 1000, 'd', 3), slip: 'place', why: '0.0' + x[0] + ' is ' + x[0] + ' thousandths. You need hundredths.' },
 ],
         why: '0.' + x[0] + ' is ' + pl(x[1], 'tenth') + ' and ' + pl(h, 'hundredth') + '.' });
       /* (b2) words to the number (boards) */
       push(W3, { kind: 'pick', h: 2, t: 'Steer to ' + pl(x[1], 'tenth') + ' and ' + pl(h, 'hundredth') + '.', say: 'Steer to ' + pl(x[1], 'tenth') + ' and ' + pl(h, 'hundredth') + '.', line: R01, right: N(x[0] * 10, 1000, 'd', 2), cands: [
-        { x: N(x[2] * 10, 1000, 'd', 2), slip: 'swap', why: '0.' + x[2] + ' has ' + pl(Math.floor(x[2] / 10), 'tenth') + '. You need ' + x[1] + '.' },
+        { x: N(x[2] * 10, 1000, 'd', 2), slip: 'swap', why: '0.' + x[2] + ' has ' + pl(Math.floor(x[2] / 10), 'tenth') + '. You need ' + pl(x[1], 'tenth') + '.' },
         { x: N(x[1] * 100 + h, 1000, 'd', 3), slip: 'place', why: 'In 0.' + x[1] + '0' + h + ', the ' + h + ' is thousandths.' }],
         why: pl(x[1], 'tenth') + ' and ' + pl(h, 'hundredth') + ' is 0.' + x[0] + '.' });
     });
@@ -250,7 +250,7 @@
         { x: N(n - d, d, 'm'), slip: 'regroup', why: (a + b) + '/' + d + (a + b === d ? ' is 1 whole.' : ' is past 1 whole.') + ' Add 1 to the wholes.' },
         { x: N(w * 2 * d + a + b, 2 * d, 'm'), slip: 'bottoms', why: 'Add the tops only. The bottom stays ' + d + '.' },
         { x: N(n + 1, d, 'm'), slip: 'count', why: 'Count again: ' + a + ' + ' + b + ' = ' + (a + b) + '.' }],
-        why: a + '/' + d + ' + ' + b + '/' + d + ' = ' + (a + b) + '/' + d + ' = ' + (a + b === d ? '1' : '1 ' + (a + b - d) + '/' + d) + '.' });
+        why: w + ' ' + a + '/' + d + ' + ' + b + '/' + d + ' = ' + w + ' ' + (a + b) + '/' + d + ' = ' + text(N(n, d, 'm')) + '.' });
     });
     /* (d) which is the sum? boards */
     [[2, 1, 5], [3, 4, 8], [1, 2, 6], [2, 3, 8], [4, 3, 10], [1, 1, 4], [2, 2, 5], [5, 2, 8], [3, 2, 6], [4, 4, 10]].forEach(function (x) {
@@ -271,14 +271,14 @@
         { x: N(n + 1, d, 'm'), slip: 'count', why: 'Count again: ' + a + ' − ' + b + ' = ' + (a - b) + '.' }],
         why: m + ' − ' + b + '/' + d + ': ' + a + ' − ' + b + ' = ' + (a - b) + ', and keep ' + w + '.' });
     });
-    /* (f) review 3: take away when the top is too small (afr5): 2 1/4 − 3/4: break 1 whole into 4 fourths: 1 5/4 − 3/4 = 1 2/4 */
+    /* (f) take away when the top is too small, in afr5's words: change it to a fraction first: 2 1/4 = 9/4; 9/4 − 3/4 = 6/4 = 1 2/4 */
     [[2, 1, 4, 3], [1, 1, 3, 2], [2, 2, 5, 4], [1, 1, 4, 2], [2, 1, 6, 5], [1, 2, 5, 3], [2, 1, 3, 2], [1, 3, 8, 5]].forEach(function (x) {
       var w = x[0], a = x[1], d = x[2], b = x[3], n = w * d + a - b, m = w + ' ' + a + '/' + d;
       push(W4, { kind: 'spot', h: 3, t: 'Steer to ' + m + ' − ' + b + '/' + d + '.', say: 'Steer to ' + say(N(w * d + a, d, 'm')) + ' take away ' + sayF(b, d) + '.', line: rope(3, d), right: N(n, d, 'm'), cands: [
-        { x: N(w * d + b - a, d, 'm'), slip: 'flip', why: 'You took ' + a + ' from ' + b + '. Break 1 whole first.' },
-        { x: N(n + d, d, 'm'), slip: 'wholes', why: 'You broke 1 whole. Now there is 1 whole less.' },
+        { x: N(w * d + b - a, d, 'm'), slip: 'flip', why: 'You took ' + a + ' from ' + b + '. Change it to ' + (w * d + a) + '/' + d + ' first.' },
+        { x: N(n + d, d, 'm'), slip: 'wholes', why: m + ' is ' + (w * d + a) + '/' + d + '. Take ' + b + '/' + d + ' from that.' },
         { x: N(n - 1, d, 'm'), slip: 'count', why: 'Count again: ' + (a + d) + ' − ' + b + ' = ' + (a + d - b) + '.' }],
-        why: 'Break 1 whole: ' + (w - 1) + ' ' + (a + d) + '/' + d + ' − ' + b + '/' + d + ' = ' + (w - 1 ? (w - 1) + ' ' : '') + (a + d - b) + '/' + d + '.' });
+        why: m + ' = ' + (w * d + a) + '/' + d + '. ' + (w * d + a) + '/' + d + ' − ' + b + '/' + d + ' = ' + n + '/' + d + (n > d ? ' = ' + text(N(n, d, 'm')) : '') + '.' });
     });
   })();
   /* an empty level never ships: the console tells the builder */
