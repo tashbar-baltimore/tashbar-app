@@ -28,6 +28,8 @@ Older history: `builders-yard-HANDOFF.md` (2G), `J2-HANDOFF.md` (pv levels), car
 
 - 2026-12-20: N1 TWO ROWS on the column board: Row 1 (× the ones), Row 2 (× the tens, its 0 already there), then the sum, each typed from the right; 'Next row', then 'Send the slip'; a row can be tapped to fix it. Looked at 1366 (3,608 × 87) and 390 (46 × 12). taps:N1, play:N1 ok.
 
+- 2026-12-20: G1 the lesson's way: two rows (factors of each number, or skip-counts a little past the LCM); he taps the number both share that the order asks for. Z1 on a part-whole bar (n is the whole or a part; equal parts for × and ÷), then he writes n. Looked at G1 1366, Z1 390. taps and play G1, Z1 ok. (Built after re-review 2 started: it scores the build of c28df56e5.)
+
 ## EXACT NEXT STEP
 1. Work the review's below-4 list (yard-m3-all.json 'below4'), in this order (DONE: (a) finales, (b) story openings, the V3/V5/V6 board): (b2) the Little Yard building goes up after a pass; (c) keypad levels (DONE: M1/M2/M4/M7 place chart, N1 rows, X3 steps): X1 (Brackets first, a 'sum' level) on the same step board, Z1 scales, G1 piles, V1 shares blocks onto carts, the wrong column lit on a miss; (d) c0 one new move mid-chapter; (e) 390 notes (wagon sign behind panel on A4/V2/V3; flat beige flash after a right answer).
 2. Re-review all 69 levels; repeat until every score is 4+ (graphics waits on GAME-E5-4).

@@ -111,6 +111,8 @@ module.exports = async function (browser) {
           const left = await pg.evaluate(() => ((document.querySelector('.yd-ldr b') || {}).textContent || '').trim()); if (left !== r[1]) out.fails.push('Yard taps ' + lv + ': the board left ' + left + ', the answer is R ' + r[1]); }
         else if (it.op === 'div') { const r = String(B.judge(it.lv, it.i, '').right).split(' R ');   /* he writes how many each, then what is left */
           for (let j = 0; j < 2; j++) { await pg.click('.yd-pile[data-i="' + j + '"]'); for (const c of r[j]) await pg.click('.yd-key[data-k="' + c + '"]'); } }
+        else if (it.lv === 'G1') {   /* M3: tap the number both rows share */
+          const r = String(B.judge(it.lv, it.i, '').right); if (!await pg.$('.yd-g1 .yd-gn[data-v="' + r + '"]')) out.fails.push('Yard taps G1: ' + r + ' is not in the rows'); else await pg.click('.yd-g1 .yd-gn[data-v="' + r + '"]'); }
         else if (it.lv === 'N1') {   /* M3: two rows and the sum, each typed from the right (Row 2's 0 is already there) */
           if (!await pg.$('.yd-n1')) out.fails.push('Yard taps N1: no two-row board');
           const a = Number(it.d[0]), b = Number(it.d[1]), rows = [[a * (b % 10), 0], [a * (b - b % 10), 1], [a * b, 0]];

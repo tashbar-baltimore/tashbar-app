@@ -280,6 +280,19 @@ function panel(it) {
       '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
     colsShow(); if (!inp.cols.add) colTrade(-1, true);   /* a trade the ones column needs shows at once */
+  } else if (op === 'big' && it.lv === 'G1') {   /* M3 seat (GREAT-GAMES 10): GCF and LCM the lesson's way: two rows (each number's factors, or its skip-counts); he taps the number both rows share that the order asks for */
+    const [k, a, b] = it.d.map(Number), lcm = k === 1, fac = n => Array.from({ length: n }, (_, j) => j + 1).filter(j => n % j === 0);
+    const gcd = (x, y) => y ? gcd(y, x % y) : x, L = a * b / gcd(a, b), rowOf = n => lcm ? Array.from({ length: Math.min(16, Math.floor(L / n) + 2) }, (_, j) => n * (j + 1)) : fac(n);   /* the counts go a little past the LCM, so the answer is never the last one shown */
+    const row = n => '<div class="yd-grow"><b>' + n + '</b>' + rowOf(n).map(v => '<button class="yd-gn" data-v="' + v + '">' + v + '</button>').join('') + '</div>';
+    inp.g1 = { pick: null };
+    p.innerHTML = '<div class="yd-g1"><div class="yd-ghead">' + (lcm ? 'Count by ' + a + ' and by ' + b + '. Tap the smallest number in both.' : 'What goes into ' + a + '? Into ' + b + '? Tap the biggest in both.') + '</div>' + row(a) + row(b) + '</div>' + go('Send the slip', 'send', true);
+    p.querySelectorAll('.yd-gn').forEach(x => x.onclick = () => { if (!armed) return; inp.g1.pick = +x.dataset.v; inp.v = x.dataset.v; p.querySelectorAll('.yd-gn').forEach(y => y.classList.toggle('on', +y.dataset.v === inp.g1.pick)); const sl = $('#slot'); if (sl) sl.textContent = inp.v; W.relabel(0, inp.v); SFX.chisel(); $('#send').disabled = false; });
+  } else if (op === 'big' && it.lv === 'Z1') {   /* M3 seat: find n ON a part-whole bar: he sees if n is the whole or a part (whole: add the parts; part: take away), then writes n */
+    const [k, a, b] = it.d.map(Number), seg = (t, w, cls) => '<span class="yd-zs ' + (cls || '') + '" style="flex:' + w + '">' + t + '</span>';
+    const whole = k === 0 ? 'n' : k === 1 ? b : k === 2 ? b : 'n', parts = k === 0 ? [seg(a, a), seg(b, b)] : k === 1 ? [seg(a, a), seg('n', b - a, 'yd-zn')] : k === 2 ? Array.from({ length: a }, () => seg('n', 1, 'yd-zn')) : Array.from({ length: a }, () => seg(b, 1));
+    p.innerHTML = '<div class="yd-zbar"><div class="yd-zw' + (whole === 'n' ? ' yd-zn' : '') + '">' + whole + '</div><div class="yd-zp">' + parts.join('') + '</div></div>' +
+      '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
+    p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
   } else if (op === 'big' && it.lv === 'N1') {   /* M3 seat (GREAT-GAMES 10): multiply in two rows ON the column board: Row 1 (times the ones), Row 2 (times the tens: its 0 is already there), then add; each row from the right */
     const a = String(it.d[0]), b = String(it.d[1]), n = a.length + b.length; inp.rows = { n, r: [[], [0], []], at: 0 };
     const cell = (id, ch) => '<span class="yd-cc" id="' + id + '">' + (ch === ' ' ? '' : ch) + '</span>';
