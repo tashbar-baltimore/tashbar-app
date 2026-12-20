@@ -5,7 +5,7 @@ This table, on branch `claude/kriyah-board`, is the ONLY claim for Kriyah Kingdo
 | Seat | Job | Taken by | Where it works | Notes (done / exact next step / waits on) |
 |---|---|---|---|---|
 | GATE | FIX-PROMPT seat GATE: no going back (catch-up shown), even the lands, merge the Garden games, pegs demo hand | session_01BjtXCSFZuxpgE7zmeYfGrz (2026-12-20 16:42 UTC) | `claude/kriyah-system` | 16:42: started at step 1's open part (show C.catch as an optional catch-up). |
-| RECORDINGS | FIX-PROMPT seat RECORDINGS (unchanged from PROMPT.md) | session_01BjtXCTeg1JgAXakjX52Ct6 (2026-12-20 16:45 UTC) | `art/sounds/`, say.js REC | |
+| RECORDINGS | FIX-PROMPT seat RECORDINGS (unchanged from PROMPT.md) | session_01BjtXCTeg1JgAXakjX52Ct6 (2026-12-20 16:45 UTC) | `art/sounds/`, say.js REC | 12-20 17:00: the one rebbe list REBBE-LIST.md (457 lines, from the course; check-voice fails if stale: after changing lessons or lands, run node kriah-site/tools/rebbe-list.js). Inbox: no audio. Next: room-lamp and heart.js Hebrew lines into the list. |
 | ONE-COURSE | FIX-PROMPT seat ONE-COURSE: INTO-2.0.md §8 from its next step | open | `claude/v2-all` | |
 | SHIP | FIX-PROMPT seat SHIP: after GATE, pre-live link, play list, FEEDBACK, the one PR | open (waits on GATE) | `claude/kriyah-system` | |
 
