@@ -1,0 +1,85 @@
+/* Level 8 math batch e (M2: g8-math tran9, then ang9, vol9, data9, table9): every generated item worked again from what the boy
+   SEES (seat M2, PROMPT-V6 section 4). Stub engine as in chkl8d.js; the big moment is played to its end.
+   Grid dots and shapes are read from their pixels (0 at 135, 24 px a unit) and the moves worked on them; the words under the grid
+   must name the same point as the dot. The which-move pick is worked by testing the red shape against every slide, both flips and
+   the half turn of the blue one: exactly one kind may fit. Two-right test: every pick's choices are worked one by one.
+   Run: node docs/v2-all/program/l8-checks/chkl8e.js g8-math/tran9   (N=300 by default; exit 1 on any bad) */
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const APP = path.join(__dirname, '../../../../v2/app');
+let PG = '';
+const N = +process.env.N || 300;
+let items = 0, bad = [], hand = {};
+const strip = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<span style="border-top:3px solid currentColor;padding-top:2px">(\d+)<\/span>/g, '[$1]').replace(/<sup[^>]*>([^<]*)<\/sup>/g, '^$1').replace(/<\/div>/g, ' ').replace(/<\/?[a-zA-Z!][^>]*>/g, '').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+const fail = (it, msg) => { if (bad.length < 60) bad.push(PG + ': ' + msg + ' | ' + strip(it.say) + ' | ' + strip(it.show || '').slice(0, 140)); };
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+function load() {
+  const cap = { screens: null, levels: null, check: null, asked: [] }, win = { addEventListener(e, f) { f(); } };
+  const PV = { rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), signed: v => v < 0 ? '−' + (-v) : String(v),
+    ladder(sc, L) { cap.levels = L; },
+    ask(sc, it, mode, done) { cap.asked.push(it); if (!done) return; if (/What went wrong/.test(it.say || '')) return done(true); if (win.__big) { win.__big = null; done(true); } },
+    run(L) { cap.screens = L.screens; }, log: { product: [] } };
+  const G4 = { big: t => '<div class="num">' + t + '</div>', worked() {}, mixed(sc, its) { its.forEach(i => cap.asked.push(i)); }, checkScreen(S, mk) { S.push({ id: 'check', run() { cap.check = mk; } }); }, done(S) { S.push({ id: 'done', run() {} }); },
+    shuf: it => it, bigHead: () => ({}), oopsShow: (p, n, t) => '<div class="num">' + t + '</div>' };
+  vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {} }, Math, Object, Array, String, JSON, Number, Set, console });
+  return cap;
+}
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const one = (it, tr, what) => { if (tr.filter(Boolean).length !== 1 || !tr[it.right]) fail(it, what + ': right choices ' + tr.map((t, i) => t ? it.opts[i] : '').filter(Boolean).join(' / ') + ', marked ' + it.opts[it.right]); };
+const sgn = s => +String(s).replace(/−/g, '-');
+const P = s => { const m = String(s).match(/\((−?\d+), (−?\d+)\)/); return m ? [sgn(m[1]), sgn(m[2])] : null; };
+const same = (a, b) => a && b && a[0] === b[0] && a[1] === b[1];
+const dotsOf = h => [...String(h).matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="7"[^>]*data-pt="1"\/>(?:<text [^>]*>([^<]*)<\/text>)?/g)].map(m => ({ p: [(+m[1] - 135) / 24, (135 - +m[2]) / 24], l: m[3] || '' }));
+const shapesOf = h => { const o = {}; for (const m of String(h).matchAll(/<polygon points="([^"]+)"[^>]*data-shape="(\w+)"/g)) o[m[2]] = m[1].split(' ').map(q => { const [x, y] = q.split(',').map(Number); return [(x - 135) / 24, (135 - y) / 24]; }); return o; };
+const setEq = (A, B) => A.length === B.length && A.every(p => B.some(q => same(p, q)));
+function checkItem(it) {
+  if (!it || it.kind === 'who') return;
+  items++;
+  const say = strip(it.say), show = String(it.show || ''), txt = strip(show);
+  const key = v => { if (it.kind === 'pad') { if (!near(+it.n, v)) fail(it, 'key ' + it.n + ' but the screen gives ' + v); } else fail(it, 'pick where a key was looked for'); };
+  const pick = r => one(it, it.opts.map(o => same(P(o), r)), 'point');
+  let m;
+  if (/What went wrong/.test(say)) return;
+  /* ---- tran9 ---- */
+  const D = dotsOf(show), SH = shapesOf(show);
+  /* the words under a single dot must name it */
+  if (D.length === 1 && (m = txt.match(/[A-Z]\((−?\d+), (−?\d+)\)/)) && !same(D[0].p, [sgn(m[1]), sgn(m[2])])) fail(it, 'words name ' + m[0] + ' but the dot is at ' + D[0].p);
+  if (SH.blue && SH.red && /Which move/.test(say)) { const A = SH.blue, Bt = SH.red, d = [Bt[0][0] - A[0][0], Bt[0][1] - A[0][1]];
+    const isSlide = setEq(A.map(p => [p[0] + d[0], p[1] + d[1]]), Bt) && !(d[0] === 0 && d[1] === 0), isFlip = setEq(A.map(p => [p[0], -p[1]]), Bt) || setEq(A.map(p => [-p[0], p[1]]), Bt), isTurn = setEq(A.map(p => [-p[0], -p[1]]), Bt) || setEq(A.map(p => [p[1], -p[0]]), Bt) || setEq(A.map(p => [-p[1], p[0]]), Bt);
+    /* a slide test with the matching corner: the corners are in the same order, so d from corner 0 is the only slide */
+    return one(it, it.opts.map(o => o === 'A slide' ? isSlide : o === 'A flip' ? isFlip : o === 'A turn' ? isTurn : false), 'which move'); }
+  const dir = s => { let dx = 0, dy = 0; for (const q of s.matchAll(/(\d+) (right|left|up|down)/g)) { const n = +q[1]; if (q[2] === 'right') dx += n; if (q[2] === 'left') dx -= n; if (q[2] === 'up') dy += n; if (q[2] === 'down') dy -= n; } return [dx, dy]; };
+  if (D.length === 1 && /^Slide it/.test(say)) { const [dx, dy] = dir(say), r = [D[0].p[0] + dx, D[0].p[1] + dy];
+    if ((m = say.match(/New (x|y)\?/))) { const wantQ = m[1] === 'x' ? /→ A′\(\?, (−?\d+)\)/ : /→ A′\((−?\d+), \?\)/, mm = txt.match(wantQ); if (!mm || sgn(mm[1]) !== (m[1] === 'x' ? D[0].p[1] : D[0].p[0])) fail(it, 'the kept number shown wrong'); return key(m[1] === 'x' ? r[0] : r[1]); }
+    return pick(r); }
+  if (D.length === 2 && /moves A to A′/.test(say)) { const A = D.find(d => d.l === 'A').p, A2 = D.find(d => d.l === 'A′').p, dx = A2[0] - A[0], dy = A2[1] - A[1];
+    return one(it, it.opts.map(o => { const q = o.match(/\(x ([+−]) (\d+), y ([+−]) (\d+)\)/); return q && (q[1] === '+' ? 1 : -1) * q[2] === dx && (q[3] === '+' ? 1 : -1) * q[4] === dy; }), 'rule'); }
+  if (D.length === 1 && (m = say.match(/[Ff]lip (?:it )?over the (x|y)-axis/))) { const p = D[0].p; return pick(m[1] === 'x' ? [p[0], -p[1]] : [-p[0], p[1]]); }
+  if (D.length === 1 && /half ?(way|turn)/i.test(say)) { const p = D[0].p; return pick([-p[0], -p[1]]); }
+  if (D.length === 1 && (m = say.match(/quarter turn (clockwise|counterclockwise)/))) { const p = D[0].p; return pick(m[1] === 'clockwise' ? [p[1], -p[0]] : [-p[1], p[0]]); }
+  if (D.length === 1 && /slides? (\d+) (right|left|up|down)/.test(say)) { const [dx, dy] = dir(say); return pick([D[0].p[0] + dx, D[0].p[1] + dy]); }
+  if (D.length === 1 && /Which quadrant/.test(say)) { const p = D[0].p, q = p[0] > 0 ? (p[1] > 0 ? 'I' : 'IV') : (p[1] > 0 ? 'II' : 'III'); return one(it, it.opts.map(o => o === q), 'quadrant'); }
+  if ((m = txt.match(/angle A is (\d+)° and angle B is (\d+)°/)) || (m = txt.match(/angles of (\d+)° and (\d+)°/))) return key(180 - m[1] - m[2]);
+  if ((m = txt.match(/\((−?\d+), (−?\d+)\) → \((−?\d+), \?\)$/)) && /new y/.test(say)) { const pre = strip(it.say); if (/x-axis|Fix it/.test(pre)) return key(-sgn(m[2])); }
+  if ((m = txt.match(/started at \((−?\d+), (−?\d+)\)\. It ended at \((−?\d+), (−?\d+)\)\. ?(−?\d+) \+ \? = (−?\d+)$/))) { if (sgn(m[5]) !== sgn(m[1]) || sgn(m[6]) !== sgn(m[3]) || m[2] !== m[4]) fail(it, 'sum does not match the story'); return key(sgn(m[3]) - sgn(m[1])); }
+  /* the mixed reviews and warm-ups */
+  if ((m = txt.match(/^(−?\d+) \+ (\d+) = \?$/))) return key(sgn(m[1]) + +m[2]);
+  if ((m = txt.match(/^(\d+)² \+ (\d+)² = c²$/))) return key(Math.hypot(+m[1], +m[2]));
+  if ((m = txt.match(/^\? < √(\d+) < (\d+)$/))) { const k = Math.floor(Math.sqrt(+m[1])); if (+m[2] !== k + 1) fail(it, 'above shown'); return key(k); }
+  if ((m = txt.match(/^0\.(\d)\1\1\.\.\. = \?\/9$/))) return key(+m[1]);
+  if ((m = txt.match(/^\((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)$/)) && /slope/.test(say)) return key((sgn(m[4]) - sgn(m[2])) / (sgn(m[3]) - sgn(m[1])));
+  hand[say] = (hand[say] || 0) + 1; if (process.env.DBG && say === process.env.DBG) console.log('HAND', JSON.stringify(txt));
+}
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/tran9'];
+PAGES.forEach(pg => { PG = pg;
+  for (let r = 0; r < N; r++) {
+    const cap = load();
+    cap.screens.forEach(sc => { if (!/^(practice|check|done)$/.test(sc.id)) sc.run({}); });
+    cap.screens.find(s => s.id === 'practice').run({}); cap.screens.find(s => s.id === 'check').run({});
+    cap.asked.forEach(it => { try { checkItem(it); } catch (e) { fail(it, 'error ' + e.message); } });
+    cap.levels.forEach(L => { for (let k = 0; k < L.n; k++) { const it = L.gen(k); try { checkItem(it); } catch (e) { fail(it, 'error ' + e.message); } } });
+    cap.check().forEach(it => { try { checkItem(it); } catch (e) { fail(it, 'error ' + e.message); } });
+  }
+});
+console.log('pages', PAGES.join(' '), '| items', items, '| bad', bad.length); bad.slice(0, 25).forEach(b => console.log('  BAD', b));
+console.log('not worked by the checker (by hand):', Object.keys(hand).map(k => k + ' ×' + hand[k]).join(' | ').slice(0, 900));
+process.exit(bad.length ? 1 : 0);
