@@ -74,6 +74,11 @@ Nothing from 2.0 goes live for now. This one spot is the board where the HoS see
 
 J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYgfT (part 1, T-0001 to T-0026; part 2: https://claude.ai/artifact/2yiQyJdFkHHVnLdtLgppQZ)
 
+## G. Sign-up (HoS 2026-12-20)
+| Job | What | State |
+|---|---|---|
+| SIGNUP | **Sign up a new boy for 2.0** (one at a time; HoS 2026-12-20) | MOVING (session_01JPKZXFr3ZXoSNG8nCrq5JK): server done and tested (branch `claude/v2-signup-server`); Royal Road doors next. HANDOFF `docs/v2-all/pieces/signup.md` |
+
 ## F. Math seats (HoS 2026-12-20: "We'll 100% finish math")
 | Seat | What | Who | State |
 |---|---|---|---|
