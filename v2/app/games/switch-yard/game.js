@@ -379,10 +379,17 @@
   /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20; GREAT-GAMES 11): the same mistake twice in a run brings the teaching back: the line's
      steps and its example open on the card, and from a lesson a plain button goes back to it. Same mistake = the same wrong track for
      the same right one (a two-word line: the other word again). */
-  function twice(it, pick, right) { R.mist = R.mist || {}; var key = it.lv + ':' + (it.pair ? (/[.?!]$/.test(right) ? 'why>' + B.reveal(it.lv, it.i).why : 'pair>' + right) : pick + '>' + right);   /* a whole-sentence answer: the same rule (its why) is the same mistake */ R.mist[key] = (R.mist[key] || 0) + 1; return R.mist[key] === 2; }
+  function twice(it, pick, right) { R.mist = R.mist || {}; var key = it.lv + ':' + (it.pair ? pairKey(it, right) : pick + '>' + right);   /* a two-word line: the same rule (its why without this car's own words) is the same mistake */ R.mist[key] = (R.mist[key] || 0) + 1; return R.mist[key] === 2; }
+  /* the rule of a car: its why line with this car's own words taken out ("Two things: faster." and "Two things: higher." are one rule) */
+  function ruleOf(lv, i) { var it = B.item(lv, i), own = {}, j = B.judge(lv, i, '');
+    (String(it.text) + ' ' + (it.levers || []).join(' ') + ' ' + j.right).toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).forEach(function (w) { if (w) own[w] = 1; });
+    return String(B.reveal(lv, i).why || '').toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(function (w) { return w && !own[w]; }).join(' '); }
+  function pairKey(it, right) { var r = ruleOf(it.lv, it.i), l = B.level(it.lv), n = 0; for (var i = 0; i < l.count; i++) if (ruleOf(it.lv, i) === r) n++;
+    return n >= 2 ? 'rule>' + r : 'word>' + right; }   /* a why only this car has: the same right word is the same mistake */
   function missedEx(it) { var l = B.level(it.lv), r0 = B.judge(it.lv, it.i, '').right, c = [];
     for (var i = 0; i < l.count; i++) if (i !== it.i && B.judge(it.lv, i, '').right === r0) c.push(i);
-    if (!c.length && it.pair) { var w0 = B.reveal(it.lv, it.i).why; for (i = 0; i < l.count; i++) if (i !== it.i && B.reveal(it.lv, i).why === w0) c.push(i);
+    if (it.pair) { c = []; var w0 = ruleOf(it.lv, it.i); for (i = 0; i < l.count; i++) if (i !== it.i && ruleOf(it.lv, i) === w0) c.push(i); }
+    if (!c.length && it.pair) { for (i = 0; i < l.count; i++) if (i !== it.i && B.judge(it.lv, i, '').right === r0) c.push(i);
       if (!c.length) for (i = 0; i < l.count; i++) if (i !== it.i) c.push(i); }
     if (!c.length) return null; var x = c[Math.floor(Math.random() * c.length)], rv = B.reveal(it.lv, x), r1 = B.judge(it.lv, x, '').right;
     var tx = rv.whole || B.plain(B.item(it.lv, x).text); return { text: tx, why: rv.why, right: it.pair ? (tx === r1 ? '' : r1) : B.label(r1) }; }
@@ -444,7 +451,7 @@
     q5b: { text: 'The lake run: 8 right in a row turns the signal green. Missed cars wait on the siding.', streak: 8, done: 'Green signal at the lake!', siding: true },
     q6a: { text: 'Golden cars: right the first time. Express at 8 in a row.', streak: 8, done: 'The mountain express is over the top!', gold: true },
     q6b: { text: '8 in a row turns the signal green. Missed cars wait on the siding.', streak: 8, done: 'Green signal in the valley!', siding: true },
-    q6c: { text: 'Golden cars: right the first time. Express at 8 in a row.', streak: 8, done: 'The night express is home!', gold: true } };
+    q6c: { text: 'Golden cars: right the first time. Express at 8 in a row.', streak: 8, done: 'The star express is home!', gold: true } };
   /* the story of each chapter (GDIR 1): who is waiting for these trains; Reb Yona says it before every line */
   var STORY = { p1: 'These families packed their Shabbos food. Fill their trains!', p2: 'The market is closing. The shoppers need to get home.',
     p3: 'Crates of fresh challah must get to town before Shabbos.', p4: 'The Levi family changes trains here. Read each car with care!',
@@ -750,7 +757,7 @@
   function mixIn() {
     if (R.mixed) return false; R.mixed = true;
     var me = B.level(R.lv), at = B.levels.indexOf(me), gr = String(me.ch).slice(0, 2);
-    var pool = B.levels.filter(function (o, k) { return o.id !== R.lv && ((k < at && String(o.ch).slice(0, 2) === gr) || passed(o.id)); });
+    var pool = B.levels.filter(function (o, k) { return o.id !== R.lv && !B.PAIR[o.op] && B.tracks[o.op].length >= 3 && ((k < at && String(o.ch).slice(0, 2) === gr) || passed(o.id)); });   /* 3 levers or more: a car alone is never a coin flip */
     if (!pool.length) return false;
     var other = shuffle(pool.filter(function (o) { return o.op !== me.op; })), same = shuffle(pool.filter(function (o) { return o.op === me.op; })), take = other.concat(same).slice(0, 3);
     take.forEach(function (o) { R.queue.push({ lv: o.id, i: Math.floor(Math.random() * o.count), review: true }); });
