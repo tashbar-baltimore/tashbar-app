@@ -1,0 +1,79 @@
+{
+ "reviewer": "fresh independent reviewer (did not build), 2026-12-20, commit 702c3284f; no game file changed",
+ "scale_note": "points[] are GREAT-GAMES ingredients 1-10 in order: story, suspense, movement, graphics, feel/zoom, miss costs, something new, progress, sound, skill is the action",
+ "market": {
+  "points": [4, 4, 3, 2, 4, 4, 4, 4, 4, 4],
+  "feel": 4,
+  "words": 1,
+  "ing11": {"a": 4, "b": 4, "c": 4, "d": 3, "e": 3, "f": 4},
+  "notes": [
+   "Done since m5-f1f2: number answers now on a keypad (count, diff, rread, rdiff, tread, jug, graph/bar read/more/two/all); review errands at 3 and 7 from the shop before; graph 'set' (make the picture graph) and bar 'barset'; 4 bars 1-9 with totals of two and of all; picture graph first in m2-graph; between on one row; units in k-long; rread trap start 1-4 and rdiff in inches; rdiff cm cap 9; change prices m5(3,18); jugmore cups 2-5 with The same; heavy uses 8 lesson things with pictures; quart->pint 1-4.",
+   "NEW REGRESSION (k-long): make(k) uses len(k%2===0) only at k=0 and 4 (both even), so 'Tap the shortest ribbon.' is never asked (0 of 4000 errands). The lesson teaches longest AND shortest.",
+   "Not done (d): R.mk still counts by errand kind (howKey), the teach-again card shows the generic HOW list, and nothing in v2/app listens for the 'half-teach' message, so the lesson never reopens at its teaching card.",
+   "Not done (e): no story/word-problem errands in ordinary levels (only the change ask and the final street).",
+   "Not done (money1): qcount can deal quarters only (62 of 2000 hands); the lesson's hand() needs 2 kinds.",
+   "Graphics: painted street, cast and coin pictures are real; the clock face, signs and ruler are code-drawn props (GREAT-GAMES 4: at most 2).",
+   "Screens looked at: n1 (make the picture graph), n2 (4-column picture graph + keypad), n5 (milk, phone), hh (weigh), s13 k-long len, c-clock miss. Clear, big, one line on the miss bar."
+  ]
+ },
+ "bakery": {
+  "points": [4, 4, 3, 2, 4, 4, 4, 4, 4, 4],
+  "feel": 4,
+  "words": 1,
+  "ing11": {"a": 4, "b": 3, "c": 3, "d": 3, "e": 4, "f": 4},
+  "notes": [
+   "Done since m5-f1f2: B2 share orders gone; tray 4,4 and line 4,4 dropped; equal 4,2,2 gone; the bell 'The same!' is on every pan order (cmp is now 1 in 3); 2 review orders from the level before; kiddush is one order in two parts; 'gabbai' gone from the kiddush line; Tzvi's miss lines are 'Not this order. Look again.'",
+   "Not done (b): 'big' is still a 2-pie tap, 50% guess: B1 has 2 of them (items 4 and 9), B2 one (item 4), and B2's big is also in B4.",
+   "Not done (c): pan misses say 'That share is smaller. Look again!' / 'Not the same! One pan has more.' without the reason; v.why shows only after the right retry.",
+   "Not done (d): R.mk counts by order kind (cur.d[0]); teach-again shows generic HOW lines; no listener for 'half-teach'.",
+   "WORDS (wrong statement): every same-top cmp why says 'Both have the same number of pieces.' (e.g. 1/4 vs 1/2): the pies have 4 and 2 pieces; it is the number TAKEN that is the same. A boy is told something false.",
+   "Graphics: painted bakery scenes and cast are real; the pies, pans and babka bars are code-drawn props (GREAT-GAMES 4: at most 2; the earlier scoreboard row also gave 2).",
+   "Screens looked at: B1-08 big, B3D-05 miss, B3D-11 teach-again."
+  ]
+ },
+ "pairs": {
+  "g0-math/long": {"score": 3, "why": "Trap and cubes now match the lesson, but the game never asks for the shortest ribbon; the lesson's skill is longest and shortest.", "fix": "market/bank.js k-long make(): replace len(k % 2 === 0) with len(k !== 4) so k=0 asks longest and k=4 asks shortest (and optionally make the k=6 trap a shortest trap)."},
+  "g0-math/where": {"score": 4, "why": "Above, below, beside, between on one shelf row, as the lesson.", "fix": ""},
+  "g1-math/clock": {"score": 5, "why": ":00 and :30, hours 1-12, set and read (now typed).", "fix": ""},
+  "g1-math/coins": {"score": 5, "why": "Pay 6-19 then 21-49 with up to 4 dimes; count typed.", "fix": ""},
+  "g1-math/meas": {"score": 5, "why": "Cubes 3-10 end to end; how many longer typed on the pad like the lesson.", "fix": ""},
+  "g1-math/shp": {"score": 4, "why": "Sides, corners, make the shape (3-6); sname is still a 3-name pick.", "fix": ""},
+  "g1-math/graph": {"score": 4, "why": "Make the picture graph, read, most/fewest, more, in all, counts 1-9.", "fix": ""},
+  "g2-math/geo1": {"score": 4, "why": "Quadrilateral and 3-6 sides, make a shape.", "fix": ""},
+  "g2-math/time1": {"score": 4, "why": "5-minute times read and set; :30 shows about 1 in 10 (the lesson's warm-up uses 7:30, so it is review).", "fix": ""},
+  "g2-math/money1": {"score": 4, "why": "Quarters, pay 26-95, hands to 99; a hand can be quarters only (3%).", "fix": "market/bank.js qcount(): add 'if (d + n + p === 0) continue;' so every hand has 2 kinds, as the lesson's hand()."},
+  "g2-math/money2": {"score": 5, "why": "Easy prices 15-90 by 5s, then any 21-94; count up to $1.", "fix": ""},
+  "g2-math/len1": {"score": 4, "why": "Ruler to 12 in, start 1-4 trap, cut, how much longer to 11.", "fix": ""},
+  "g2-math/len2": {"score": 4, "why": "Centimeters, differences up to 9; ruler 15 cm vs the lesson's 25.", "fix": ""},
+  "g2-math/cap1": {"score": 4, "why": "Cups/pints/quarts, The same allowed, cups to 5, the lesson's weigh things.", "fix": ""},
+  "g2-math/data1": {"score": 4, "why": "Picture graph first, 4 bars 1-9, make a bar, more, total of two, in all.", "fix": ""},
+  "g1-math/half": {"score": 4, "why": "Cut and box halves and quarters; 2 of 10 orders are 2-pie 'big' taps (50% guess).", "fix": ""},
+  "g2-math/frac1": {"score": 4, "why": "Share orders removed; halves, thirds, fourths cut and box.", "fix": ""},
+  "g3-math/frac3e": {"score": 5, "why": "d 2-8, set the bottom and box the top, write the label; 4/4 dropped.", "fix": ""},
+  "g3-math/frac3a": {"score": 5, "why": "d 2,3,4,6,8 on the line, with and without marks; 4/4 dropped.", "fix": ""},
+  "g3-math/frac3b": {"score": 4, "why": "Same amount on a tray cut in more pieces; 'equal 3,3,6' (3/3 = the whole) is taught in frac3c.", "fix": ""},
+  "g3-math/frac3c": {"score": 4, "why": "Denominators 2-8, wholes up to 3.", "fix": ""},
+  "g3-math/frac3d": {"score": 4, "why": "Same tops and same bottoms; the bell now makes it 1 in 3.", "fix": ""}
+ },
+ "ing11_fixes": {
+  "market.d": "Key R.mk by the mistake, not the errand kind (e.g. 'tread:hourHalfSwap', 'count:asPennies', 'len:notLinedUp', 'rread:fromStart'), and add a listener in the lesson host (v2/app/games/half.js or the lesson page) for {type:'half-teach'} that reopens the lesson's teaching card for that skill; today nothing listens.",
+  "market.e": "Add one story errand per ordinary level at k=6 (e.g. clock: 'Shul starts at 4:30. Set the clock.'; coins: 'Eli has 35¢. A plum is 20¢. How much is left?'; ruler: 'Red is 9 in, blue is 5 in. How much ribbon to add to blue?').",
+  "bakery.b": "In B1 replace item 9 ['big',[4,2]] with ['box',4,2,...]; in B1 item 4 and B2 item 4 make him shade the bigger piece on both pies first, or add the bell ('The same!') to 'big' as on pans.",
+  "bakery.c": "On a pan miss say why at once: 'Both are 1 piece. Halves are bigger than thirds.' / 'Same bottom: 5 pieces is more than 3.' (use v.why on the first miss).",
+  "bakery.d": "Count R.mk by the miss line (cut off middle, unequal pieces, wrong bottom, wrong top, too few trays) and listen for 'half-teach' in the lesson host as for Market."
+ },
+ "words_flags": [
+  {"game": "bakery", "line": "bank.js B3D cmp whys (1/4 vs 1/2, 2/3 vs 2/6, 3/4 vs 3/8, 1/3 vs 1/8, 2/8 vs 2/4, 1/2 vs 1/3, kiddush 1/4 vs 1/6): 'Both have the same number of pieces.'", "fix": "Say what is true: 'Both have 1 piece. A half is bigger than a fourth.' (top number in place of 1)."},
+  {"game": "bakery", "line": "bank.js HOW.same: 'Cut the half in 2 smaller pieces. Is it 2/4?' (shown for 2/3 vs 4/6 and 1/3 vs 3/6 too)", "fix": "'Cut each piece of the first pan in 2. Do they match the second pan?'"},
+  {"game": "bakery", "line": "game.js pan miss: 'That share is smaller. Look again!'", "fix": "Give the reason: 'Same bottom: 3 pieces is less than 5.' or 'Thirds are smaller than halves.'"},
+  {"game": "market", "line": "game.js HOW.diff and HOW.rdiff: 'Take away: red minus blue.'", "fix": "'Red is 9. Blue is 4. Take 4 away from 9.' (with the numbers)"},
+  {"game": "market", "line": "game.js miss line (graph/bar more): 'Find the gap, not the top.'", "fix": "'How many more? Count from the top of the short one to the top of the tall one.'"},
+  {"game": "market", "line": "game.js HOW.sname: '4 the same is a square.'", "fix": "'4 sides, all the same: a square.'"},
+  {"game": "market", "line": "game.js rcut miss: 'Start at 0 and count the spaces.'", "fix": "'Start at 0. Count the jumps to the number.'"}
+ ],
+ "math_checked": {
+  "count": 5553,
+  "how": "node, window.MARKETBANK and window.BAKEBANK: 17 Market levels x 8 errands x 40 makes = 5440 errands judged against an answer worked out separately (plus a wrong answer one off must fail, extra penny on a pay must fail, the why holds the right number); all 113 Bakery orders judged with the right action (equal and wholes always whole numbers, no cmp with equal shares, the why names the right count).",
+  "wrong": []
+ }
+}
