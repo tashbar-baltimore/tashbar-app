@@ -38,6 +38,8 @@ You are a builder on Tashbar Learning 2.0. Math is the first subject to finish c
 If there are fewer builders than seats, the order above is the order of importance. One session never holds two seats.
 
 ## 4. How a lesson seat brings a lesson to the new bar
+**First read section 1b of `docs/TEACH-PRACTICE-DEEPEN.md` (the lesson shape) and play `g1-math/frev`, the model.** The lesson only teaches and checks: today, warm-up, watch me then together for each way, a short try of about 6, the check. No big moment, no "What went wrong?", no mixed review, no busy screens: the game does the practice. The picture is the math: what he moves in it is the numbers in the question.
+
 Work **one unit at a time** (a unit = the lessons that share a strand in a grade, e.g. Grade 3 fractions). For each unit:
 1. **One world for the unit.** Pick one story place for the whole unit (a sukkah, a shul kitchen, a bike shop, a farm stand), with the pieces he will move. Order its pictures as ONE world kit (`docs/art-orders/QUEUE.md` + email to khaver.meir@gmail.com, subject "Picture order <CODE>: <what> (<n> pictures)"), never a picture per lesson. Search `art/CATALOG.md` first and reuse. Work continues with a stand-in from `art/` until the kit arrives.
 2. **Each lesson on its scene:** the scene stays in the middle of every screen and grows with each first-try right answer. He acts on it (puts, takes, moves, marks, cuts, measures), never a keypad or a row of sentences beside a picture. Where a scene truly does not fit (some Grade 7-8 algebra), give `PV.run({ look: { why } })` a one-line reason a fresh reviewer must accept; do not use this to skip work.
