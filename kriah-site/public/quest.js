@@ -71,6 +71,7 @@ function seat(F){ if(!F.querySelector('.qlip')) F.insertAdjacentHTML('beforeend'
   if(rm.layer && !rm.layer.isConnected){ const cv = Q.W.host.querySelector('canvas.kk3d'); if(cv) cv.after(rm.layer); else Q.W.host.prepend(rm.layer); }
   if(rm.lip && !rm.lip.isConnected){ F.appendChild(rm.lip); F.classList.add('painted'); }
   icons(F);
+  if(rm.layer && root.KriahTeach && Q.L.u != null && Q.L.kind !== 'ear') root.KriahTeach.mount(F, {land: Q.L.land && Q.L.land.id, u: Q.L.u, i: Q.L.i, say, tap: Q.W.tap, snd});   // the room teaches its land: letters on shields, nekudos as real objects (teach.js, seat ROOMS-ART)
   const put = () => { if(!Q || !Q.W.room) return; const r = Q.W.room.stand(); F.style.setProperty('--standTop', Math.round(r.top)+'px'); F.style.setProperty('--standL', Math.round(r.left)+'px'); F.style.setProperty('--standW', Math.round(r.right-r.left)+'px'); F.querySelectorAll('.qcard').forEach(fit); };
   put(); [400, 1000, 1900].forEach(ms => Q.W.after(ms, put)); addEventListener('resize', put); Q.unseat = () => removeEventListener('resize', put); }
 /* floating icons, not buttons (WORLD-PLAN 5): in the room the way out is a little door and his right answers go into a real chest;

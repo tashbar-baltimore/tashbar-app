@@ -174,6 +174,22 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | land-10 | The Chumash Hall | The Torah itself: Bereishis, day by day. | yes |
 | again | | Again today. You can do it! | |
 
+### The room teaches its land (`teach.js`, HoS 2026-12-20): a tap on a nekudah-shaped object in the room
+
+A tap on a letter's shield says that letter's peg line, and a tap on a printed mark says that nekudah's peg line (`pegs.js`, Hebrew: they wait for the rebbe's recording, below). The rebbe may also record the HoS's longer form, for example "Three eggs. That's a Segol shape!", under the same id.
+
+| id | Words |
+|---|---|
+| teach-kometz | A little table under the letter. Like a little T! |
+| teach-pasach | A flat plank under the letter! |
+| teach-chirik | One shiny pearl under the letter! |
+| teach-segol | Three eggs! Two on top, one below. |
+| teach-tzeirei | Two eggs, side by side! |
+| teach-cholam | A moon, up high on the left! |
+| teach-kubutz | Three stones, going down the slide! |
+| teach-sheva | Two stones, one on top of the other! |
+| teach-chataf | A plank, and two stones beside it! |
+
 ### Waiting for the rebbe's recordings (Hebrew inside; never a machine)
 - The memory-picture lines ("Name. Thing. sound!", `pegs.js`) with "Say it 3 times!".
 - "Listen: {sound}!", "Quiet letter! Just: {sound}!", the look-alike lines, and "{letter}: yours for good!" / "read it to light it!" / "coming soon!" in the rooms.
