@@ -14,7 +14,8 @@ import { GLTFLoader } from '../../lib/GLTFLoader.js';
 const MOODS = {   /* sky top, horizon, fog, sun colour and strength, hemi light, water tint, trees, rocks */
   c1: { top: 0x3b78c9, hor: 0xd8e8f2, fog: 0xcfe2ea, sun: 0xfff2d8, sunI: 2.4, hemi: 1.1, water: 0x4f8fa0, trees: 0.9, rocks: 0.4 },
   c2: { top: 0x4a6fb0, hor: 0xffdcb4, fog: 0xf0dccb, sun: 0xffcf98, sunI: 2.0, hemi: 0.95, water: 0x4a7d92, trees: 0.6, rocks: 0.8 },
-  c3: { top: 0x2f5f9e, hor: 0xd6e2ea, fog: 0xc4d3dc, sun: 0xf4f0e6, sunI: 1.6, hemi: 0.9, water: 0x3d6f80, trees: 0.4, rocks: 1.2 }
+  c3: { top: 0x2f5f9e, hor: 0xd6e2ea, fog: 0xc4d3dc, sun: 0xf4f0e6, sunI: 1.6, hemi: 0.9, water: 0x3d6f80, trees: 0.4, rocks: 1.2, near: 22, far: 160 },
+  c4: { top: 0x3a4f8f, hor: 0xffc999, fog: 0xe8c9b0, sun: 0xffbf80, sunI: 1.9, hemi: 0.9, water: 0x4a6f8a, trees: 0.7, rocks: 0.6 }
 };
 const RW = 9, RA = 7, WAIT = 12, AGROUND = 7.5;   /* AGROUND: a wrong channel's sand bar stops the boat here, every channel's number in view */   /* WAIT: how far before the rope the boat stops and waits for his choice (close enough to read every mark) */   /* the river's half width; the rope's half length (where 'lo' and 'hi' sit) */
 function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
@@ -110,9 +111,13 @@ export async function createWorld(canvas) {
   const wake = new THREE.Points(wakeG, new THREE.PointsMaterial({ color: 0xffffff, size: 0.22, transparent: true, opacity: 0.85, depthWrite: false })); scene.add(wake);
   let wakeI = 0; function foam(x, z, n, spread, up) { for (let k = 0; k < n; k++) { const w = wakeV[wakeI++ % NW]; w.x = x + (Math.random() - 0.5) * spread; w.z = z + Math.random() * 0.5; w.y = 0.05; w.vx = (Math.random() - 0.5) * spread * 1.5; w.vz = 2 + Math.random() * 2; w.vy = (up || 0) * (0.5 + Math.random()); w.life = 0.6 + Math.random() * 0.6; } }
 
-  /* ---------- driftwood: logs that float down between ropes; steer around them (the second job) ---------- */
+  /* ---------- crates: the second job (review 1: it must be academic). A crate floats down between ropes with a number on its board;
+     he steers into it only when it equals his last answer, and steers around a look-alike. The game says which is which. ---------- */
   const logMat = new THREE.MeshStandardMaterial({ map: T.bark, roughness: 0.9 });
-  const logs = []; for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 3.2, 12), logMat); m.rotation.z = Math.PI / 2; m.visible = false; scene.add(m); logs.push({ m, s: 0, x: 0, live: false, hit: false }); }
+  const crateMat = new THREE.MeshStandardMaterial({ map: T.planks, color: 0xe8d2a8, roughness: 0.85 });
+  const logs = []; for (let i = 0; i < 2; i++) { const m = new THREE.Group(), box = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, 1.5), crateMat); box.position.y = 0.25; m.add(box);
+    const bd = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ transparent: true })); bd.position.set(0, 1.75, 0); m.add(bd);
+    m.visible = false; scene.add(m); logs.push({ m, bd, s: 0, x: 0, live: false, hit: false }); }
 
   /* ---------- the marker rope: a number line across the river ---------- */
   function boardTex(label, w, h, big, edge) {
@@ -136,9 +141,13 @@ export async function createWorld(canvas) {
   const corkMat = new THREE.MeshStandardMaterial({ map: T.lacquer, color: 0xd8442e, roughness: 0.6, transparent: true });
   const floatMat = new THREE.MeshStandardMaterial({ map: T.planks, color: 0xffffff, roughness: 0.8, transparent: true });
   const lanTpl = lanS ? fit(lanS, 1.9) : null;
+  /* the people of the river (painted cut-outs from art/, RULES 17): one stands on the bank at each rope and cheers a right channel */
+  const PPL = ['/pics/game-harbour-keeper.webp', '/pics/game-harbour-docker.webp', '/pics/game-harbour-boy-rope.webp', '/pics/game-harbour-men-group.webp'].map(u => { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; return t; });
+  function person(k, side) { const t = PPL[k % PPL.length], sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true })), h = k === 3 ? 3.4 : 3.1, asp = t.image && t.image.width ? t.image.width / t.image.height : 0.45;
+    sp.scale.set(h * asp, h, 1); sp.position.set(side * (RW + 2.6 + (k === 3 ? 1.6 : 0)), bankH(side * (RW + 2.6), 0) + h / 2 - 0.1, -0.6); sp.userData = { h, y0: sp.position.y }; return sp; }
   let G = null;   /* the gate (rope) coming: { s, item, group, lanes: [{ x, v, key, label }], chosen, done, mist } */
   function xOf(v, line) { return -RA + (v - line.lo) / (line.hi - line.lo) * RA * 2; }
-  function spawnGate(it) {
+  function spawnGate(it, who) {
     if (G) killGate();
     const g = new THREE.Group(), line = it.line, s = Tr + 52;
     /* the rope itself, slack between two posts on the banks */
@@ -159,9 +168,10 @@ export async function createWorld(canvas) {
         if (lanTpl) { const L = lanTpl.clone(); L.position.set(dx, 0.45, 0.3); lg.add(L); } });
       if (it.kind === 'pick') { const b = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 360, 240, true), transparent: true })); b.position.set(0, 2.9, 0.3); lg.add(b); l.board = b; }
       g.add(lg); return lg; });
+    const side = Math.random() < 0.5 ? -1 : 1, ppl = who == null ? null : person(who, side); if (ppl) g.add(ppl);
     g.position.z = -(s - Tr); scene.add(g);
     sandMat.opacity = 0;
-    G = { s, it, group: g, rope, corks, boards, lanes, lanG, chosen: -1, done: false, near: false, mist: it.kind === 'pick' ? 1 : 0, tags: [], line };
+    G = { s, it, group: g, ppl, cheer: 0, rope, corks, boards, lanes, lanG, chosen: -1, done: false, near: false, mist: it.kind === 'pick' ? 1 : 0, tags: [], line };
     setMist(G.mist);
     return lanes.length;
   }
@@ -172,7 +182,9 @@ export async function createWorld(canvas) {
     if (!G) return; const line = G.line;
     G.lanes.forEach((l, i) => { l.to = xOf(l.v, line);
       const t = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 300, 210, false, i === rightLane ? '#2e9b47' : i === G.chosen ? '#c8452f' : null), transparent: true, opacity: 0, depthTest: false }));
-      t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(0, 1.9 + BS() * (1.4 + (i % 2) * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
+      const rank = G.lanes.map(o => xOf(o.v, line)).sort((p, q) => p - q).indexOf(xOf(l.v, line));   /* review 1: neighbours on the rope sit at different heights, so no board hides another */
+      const lx = xOf(l.v, line), nudge = lx < -RA + 1.2 ? 0.9 * BS() : lx > RA - 1.2 ? -0.9 * BS() : 0;   /* a board at the rope's end leans in, so a phone shows all of it */
+      t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(nudge, 2.5 + BS() * (1.4 + (rank % 2) * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
       t.userData.right = i === rightLane; });
     G.reveal = 0;
   }
@@ -181,7 +193,7 @@ export async function createWorld(canvas) {
   const st = { speed: 0, want: 10, ride: false, paused: false, x: 0, xTo: 0, bump: 0, slow: 0, zoom: 0, frames: 0, clock: 0, calm: false, rapids: 0, rapidsTo: 0 };
   let onNear = () => {}, onPass = () => {}, onBump = () => {};
   function setMood(ch) { M = MOODS[ch] || MOODS.c1; skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); skyU.glow.value.setHex(M.sun); scene.fog.color.setHex(M.fog);
-    sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; waterMat.color.setHex(M.water).lerp(new THREE.Color(0xffffff), 0.45); seedProps(); placeChunks(true); }
+    scene.fog.near = M.near || 50; scene.fog.far = M.far || 320; sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; waterMat.color.setHex(M.water).lerp(new THREE.Color(0xffffff), 0.45); seedProps(); placeChunks(true); }
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = w / h < 0.8 ? 70 : 56; camera.updateProjectionMatrix();
     /* the whole rope (both banks' boards) in view when the boat waits at it, also on a narrow phone: pull the camera back */
@@ -195,7 +207,8 @@ export async function createWorld(canvas) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; st.frames++;
     if (!st.paused) {
       st.clock += dt;
-      const hold = G && G.stuck && !G.freed ? 0 : G && !G.done && G.chosen < 0 ? Math.max(0.08, Math.min(1, (G.s - Tr - WAIT) / 18)) : 1;   /* he has not steered yet: the boat eases up to the rope and waits */
+      const wait = st.rapids > 0.5 ? AGROUND + 1 : WAIT;   /* in the rapids the boat never quite stops: it keeps drifting toward the rope until just before it */
+      const hold = G && G.stuck && !G.freed ? 0 : G && !G.done && G.chosen < 0 ? Math.max(st.rapids > 0.5 ? 0.04 : 0.08, Math.min(1, (G.s - Tr - wait) / 18)) : 1;   /* he has not steered yet: the boat eases up to the rope and waits */
       st.rapids += (st.rapidsTo - st.rapids) * Math.min(1, dt * 0.8);
       const target = st.ride ? st.want * (1 + st.rapids * 0.35) * hold * (st.slow > 0 ? 0.35 : 1) * (st.zoom > 0 ? 1.6 : 1) : 0;
       st.speed += (target - st.speed) * Math.min(1, dt * (st.slow > 0 ? 6 : 1.6));
@@ -208,15 +221,17 @@ export async function createWorld(canvas) {
         if (G.chosen >= 0 && G.ok && d <= 0.5) { G.done = true; onPass(true); }
         if (G.chosen >= 0 && !G.ok && d <= AGROUND) { G.done = true; G.stuck = true; Tr = G.s - AGROUND; st.speed = 0; st.bump = 0.6; foam(st.x, -1.2, 30, 2.2, 1.4); onPass(false); } }
       if (G && G.stuck && !G.freed) { Tr = G.s - AGROUND; st.speed = 0; }
-      if (G && !G.done && G.chosen < 0 && G.s - Tr < WAIT) { Tr = G.s - WAIT; st.speed = 0; }
+      if (G && !G.done && G.chosen < 0 && G.s - Tr < (st.rapids > 0.5 ? AGROUND + 1 : WAIT)) { Tr = G.s - (st.rapids > 0.5 ? AGROUND + 1 : WAIT); st.speed = 0; }
+      if (G && st.rapids > 0.3) G.group.rotation.z = Math.sin(st.clock * 2.6) * 0.03 * st.rapids;   /* the rope swings in the white water */
+      if (G && G.ppl) { if (G.cheer > 0) { G.cheer -= dt; G.ppl.position.y = G.ppl.userData.y0 + Math.abs(Math.sin(G.cheer * 9)) * 0.45; G.ppl.material.rotation = Math.sin(G.cheer * 12) * 0.08; } else { G.ppl.position.y = G.ppl.userData.y0 + Math.sin(st.clock * 1.5) * 0.03; G.ppl.material.rotation = 0; } }
       if (G) { G.group.position.z = -(G.s - Tr);
         if (G.reveal != null && G.reveal < 1) { G.reveal = Math.min(1, G.reveal + dt * 1.4); setMist((G.mist || 0) * (1 - G.reveal));
           G.lanes.forEach((l, i) => { G.lanG[i].position.x += (l.to - G.lanG[i].position.x) * Math.min(1, dt * 4); G.tags[i].material.opacity = Math.min(1, G.reveal * 1.6); }); }
         if (G.s - Tr < -14) killGate(); }
       /* logs */
-      for (const L of logs) { if (!L.live) continue; const d = L.s - Tr; L.m.position.set(L.x + Math.sin(st.clock * 0.7 + L.s) * 0.3, -0.05 + Math.sin(st.clock * 2 + L.s) * 0.05, -d); L.m.rotation.y = Math.sin(L.s) * 0.25;
-        if (!L.hit && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 2.1) { L.hit = true; st.slow = 0.9; st.bump = 0.5; foam(st.x, -1, 30, 2, 1.2); onBump(true); }
-        if (!L.hit && d < -1.2 && !L.told) { L.told = true; onBump(false); }
+      for (const L of logs) { if (!L.live) continue; const d = L.s - Tr; L.m.position.set(L.x + Math.sin(st.clock * 0.7 + L.s) * 0.2, -0.05 + Math.sin(st.clock * 2 + L.s) * 0.06, -d); L.m.rotation.z = Math.sin(st.clock * 1.4 + L.s) * 0.05;
+        if (!L.hit && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 1.9) { L.hit = true; L.m.visible = false; if (!L.good) { st.slow = 0.9; st.bump = 0.5; } foam(L.x, -1, 30, 1.6, 1.6); onBump(true, L.good, L.label); }
+        if (!L.hit && d < -1.2 && !L.told) { L.told = true; onBump(false, L.good, L.label); }
         if (d < -12) { L.live = false; L.m.visible = false; } }
       placeChunks(false); placeProps();
       /* water flows toward him and swells */
@@ -237,7 +252,7 @@ export async function createWorld(canvas) {
     st.bump = Math.max(0, st.bump - dt);
     boatRoot.position.set(st.x, Math.sin(st.clock * 2.4) * 0.06 + (st.bump > 0 ? Math.sin(st.bump * 40) * 0.08 : 0), 0);
     boatRoot.rotation.set(Math.sin(st.clock * 1.7) * 0.02 + (st.zoom > 0 ? -0.04 : 0), 0, -lean + Math.sin(st.clock * 1.3) * 0.02);
-    camera.position.set(st.x * cam.fx, 4.4 * cam.k, 9.5 * cam.k); camera.lookAt(st.x * cam.fx * 0.7, 1.2, -16);
+    st.kick = Math.max(0, (st.kick || 0) - dt); camera.position.set(st.x * cam.fx, 4.4 * cam.k + Math.sin(st.kick * 30) * st.kick * 0.25, 9.5 * cam.k - st.kick * 1.2); camera.lookAt(st.x * cam.fx * 0.7, 1.2, -16);
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
@@ -252,7 +267,7 @@ export async function createWorld(canvas) {
     commit(lane, ok, rightLane, fast) { if (!G || G.chosen >= 0) return; G.chosen = lane; G.ok = ok; st.xTo = G.lanes[lane].x * 0.98;
       if (ok && fast) st.zoom = 1.4;
       if (!ok) { G.sandX = G.lanes[lane].x; sandMat.opacity = 0.75; G.right = rightLane; }
-      else setTimeout(() => foam(st.x, -1, 40, 2.4, 2.2), 600);
+      else { G.cheer = 2.2; const lx = G.lanes[lane].x; setTimeout(() => { foam(lx - 0.75, -11, 26, 0.5, 3.2); foam(lx + 0.75, -11, 26, 0.5, 3.2); }, 250); setTimeout(() => { foam(st.x, -1, 40, 2.4, 2.2); st.kick = 0.35; }, 600); }
       reveal(rightLane); },
     gateDist: () => (G ? G.s - Tr : null),
     clear() { killGate(); sandMat.opacity = 0; },
@@ -262,7 +277,10 @@ export async function createWorld(canvas) {
     screenOf(i) { if (!G || !G.lanG[i]) return null; return screenAt(G.lanG[i].position.x, G.group.position.z); },
     boatScreen() { return screenAt(st.x, -1); },
     steer(dir) { if (G && G.chosen < 0 && G.near) return false; st.xTo = Math.max(-RW + 2, Math.min(RW - 2, st.xTo + dir * 3)); return true; },
-    log() { if (st.calm) return false; const L = logs.find(l => !l.live); if (!L) return false; L.live = true; L.hit = false; L.told = false; L.s = Tr + 46; L.x = Math.max(-RW + 2.5, Math.min(RW - 2.5, st.x + (Math.random() < 0.5 ? -1 : 1) * Math.random() * 1.2)); L.m.visible = true; return true; },
+    /* a crate with a number: good = it equals his last answer (catch it), else a look-alike (steer around it) */
+    crate(label, good) { if (st.calm) return false; const L = logs.find(l => !l.live); if (!L) return false; L.live = true; L.hit = false; L.told = false; L.good = !!good; L.label = label; L.s = Tr + 40;
+      L.x = Math.max(-RW + 2.5, Math.min(RW - 2.5, st.x + (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.5 ? 0 : 3)));
+      if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(label, 300, 210); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(BS()); L.m.visible = true; return true; },
     logAhead: () => logs.some(l => l.live && l.s - Tr > -1),
     onNear(f) { onNear = f; }, onPass(f) { onPass = f; }, onBump(f) { onBump = f; },
     clock: () => st.clock, zooming: () => st.zoom > 0,
