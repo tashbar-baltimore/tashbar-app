@@ -160,6 +160,11 @@ module.exports = async function (browser) {
       if (ai.kind === 'rmeas' && !ai.start) { await pg.click(`[data-rn="${wrong ? ai.n + 1 : ai.n}"]`); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'rmeas') { const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'rcut') { const d = ai.n - (ai.from || 1) + (wrong ? 1 : 0); for (let k = 0; k < d; k++) await pg.click('[data-rc="1"]'); await pg.click('#rck'); await pg.waitForTimeout(60); continue; }
+      if (ai.kind === 'spell' && ai.parts) {   /* fill the gap / fix it (2026-12-20): only the rule part goes in; a fix first takes the wrong part out */
+        const tl = await pg.evaluate(() => window.__ai.tiles), at = ai.fix ? ai.fix.at : ai.gap[0], right = ai.parts[at];
+        if (ai.fix) await pg.click(`[data-sx="${at}"]`);
+        const i = wrong ? tl.findIndex(t => t !== right) : tl.indexOf(right); await pg.click(`[data-st="${i}"]`);
+        await pg.click('#spk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'spell') { const tl = await pg.evaluate(() => window.__ai.tiles), used = []; const want = [];   /* tiles may hold a letter team (sh, tch): take the longest tile that fits */
         for (let q = 0, u0 = []; q < ai.n.length;) { let b = -1; tl.forEach((t, j) => { if (!u0.includes(j) && ai.n.startsWith(t, q) && (b < 0 || t.length > tl[b].length)) b = j; }); if (b < 0) { want.push(ai.n[q]); q++; continue; } u0.push(b); want.push(tl[b]); q += tl[b].length; }
         if (wrong) { const d = tl.findIndex(t => !ai.n.includes(t)); want[Math.min(1, want.length - 1)] = tl[d]; }
