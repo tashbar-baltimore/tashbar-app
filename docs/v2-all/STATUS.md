@@ -106,6 +106,6 @@ ANSWERED (M2, HoS 2026-12-20): "Interest is perfectly acceptable to teach about,
 | WS2 | Level 2 (30 units) to the bar | free | - |
 | WS3 | Level 3: write 28 rows, build them | session_01MRZDZMAPpXnwDoENcex7qi, lock `claude/claim-word-study-WS3`, 2026-12-20 | MOVING: reading; rows next |
 | WS4 | Level 4 (28) to the bar | free | - |
-| WS5 | Level 5 (28) to the bar | free | - |
+| WS5 | Level 5 (28) to the bar | session_01T5wrcjgr9cy41TZCzVnzJU, lock `claude/claim-word-study-WS5`, 2026-12-20 | MOVING: scenes and picture orders while the maker upgrade lands |
 | WS6 | Levels 6-8 (30) to the bar, build Level 8 (12) | free | - |
 | WS7 | The Snowline as Word Study's game: GREAT-GAMES 4+, lesson-level pairs, send-back, comeback | free | - |
