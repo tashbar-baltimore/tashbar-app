@@ -73,6 +73,21 @@ const BOOKS = [
  /* HEART (reading that matters, as soon as he can): the course reads with Kometz from lesson 1, so two books of real Kometz words
     open long before the others (which need Pasach, lesson 35, and Tzeirei, 41). Every word, sound and meaning is from the
     checked lists (course.js WORDS, ITEMS' real items); none written new here. */
+ /* PART D MOVE (LADDER 2026-12-20): every word before Part D ends open, so the closed-word books wait for land 7. These two open the
+    shelf early: only open words, every one from the checked lists (course-items.js). */
+ {id:'open1', name:'He came, he ran', cover:'בָּא', lines:[
+  ['מָה קָרָא','maw kaw-raw','What did he read?'],
+  ['בָּא רָצָה','baw raw-tzaw','He came. He ran.'],
+  ['קָנָה שָׁתָה','kaw-naw shaw-saw','He bought. He drank.'],
+  ['בָּנָה עָשָׂה','baw-naw aw-saw','He built. He made.'],
+  ['שָׁנָה יָפָה','shaw-naw yaw-faw','a nice year']]},
+ {id:'open2', name:'Who came?', cover:'מִי', lines:[
+  ['מִי בָּא','mee baw','Who came?'],
+  ['מִי קָרָא','mee kaw-raw','Who read?'],
+  ['זֶה לִי','zeh lee','This is for me.'],
+  ['בֵּיצָה לִי','bay-tzaw lee','An egg for me.'],
+  ['מִיטָה יָפָה','mee-taw yaw-faw','a nice bed'],
+  ['סִירָה יָפָה','see-raw yaw-faw','a nice boat']]},
  {id:'kometz1', name:'First words', cover:'אָב', lines:[
   ['אָב דָּג יָד','awv dawg yawd','a father, a fish, a hand'],
   ['וָו זָז זָהָב','vawv zawz zaw-hawv','a hook, moves, gold'],

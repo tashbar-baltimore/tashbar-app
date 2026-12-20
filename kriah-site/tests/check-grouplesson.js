@@ -10,7 +10,7 @@ const H = [{type:'TWIN',a:'ב',b:'בּ'},{type:'TWIN',a:'ב',b:'כ'},{type:'TWIN
   .concat(letters.map(x=>({type:'PART',item:'L:'+x})), neks.map(x=>({type:'PART',item:'N:'+x})));
 for (let at = 1; at < C.SEQ.length; at++) { const KN = C.knownBefore(at);
   for (const h of H) for (const i of L.itemsFor(h, KN)) { cards++; if (i.show && !C.can(i.show, KN)) fail(`lesson ${at} (${C.SEQ[at].t}) ${JSON.stringify(h)}: ${i.show} uses something not yet taught`); } }
-const early = L.itemsFor({type:'TWIN',a:'ב',b:'בּ'}, C.knownBefore(12));
-if (early.length < 6) fail('a Veis/Beis group before Meet Kaf gets at least 6 cards (got ' + early.length + ')');
+const early = L.itemsFor({type:'TWIN',a:'ב',b:'בּ'}, C.knownBefore(C.SEQ.findIndex(s=>s.id==='set:b1:words')));   // LADDER 2026-12-20: Beis and Veis are both read with a vowel by the first real words
+if (early.length < 6) fail('a Veis/Beis group at the first real words gets at least 6 cards (got ' + early.length + ')');
 if (bad) { console.log(bad + ' problems'); process.exit(1); }
 console.log('ok   the group lesson shows only what was taught (' + cards + ' cards over ' + (C.SEQ.length-1) + ' lessons)');

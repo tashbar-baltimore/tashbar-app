@@ -33,7 +33,7 @@ const run = (B, days) => { for(let d=1; d<=days && !finished(B); d++) day(B, d);
 function finished(B){ return  !!(B.S.course && B.S.course.done && B.S.course.done[C.SEQ[C.SEQ.length-1].id] != null); }
 
 /* 1. the map: every lesson but a gate teaches something; every skill taught has one lesson; every taught skill is read in its lesson */
-C.SEQ.forEach(s => { if(!s.check && !s.words) ok((s.teaches||[]).length, `${s.id} teaches no skill`); (s.teaches||[]).forEach(id => ok(C.teachOf(id)===s.i, `${id} is taught in two lessons`)); });   /* s.words (LADDER Part B "First real words"): real words only, nothing new */
+C.SEQ.forEach(s => { if(!s.check && !s.words && !s.ear) ok((s.teaches||[]).length, `${s.id} teaches no skill`); (s.teaches||[]).forEach(id => ok(C.teachOf(id)===s.i, `${id} is taught in two lessons`)); });   /* s.words (LADDER Part B "First real words"): real words only, nothing new */
 
 /* 2. a boy who never errs walks all 62 lessons, one a day, with no repair */
 const A = run(boy('Never-errs'), 120);

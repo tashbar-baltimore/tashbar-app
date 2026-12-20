@@ -70,10 +70,12 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   (a Sheva beat alone is not a sound to drill letter by letter; the Sheva lists already read it with many letters).
 - Also done: Part C (21 `c:` lessons, see LADDER). Lists made by a one-time generator (not kept; rules in LADDER), checked by
   check-items; rebbe to look at the made-up words.
-- Next (exact): Part D (closed endings, 9 steps; move `n:closed` from land 3), then
-  (`listen:A` at the Golden Gate); Chirik / Tzeirei-Segol / Cholam / Kubutz-Shuruk sets; then C, D (move `n:closed` to land 7), E, F, H.
+- Also done: Part D step 2: `n:closed` moved to the start of land 7 (then `n:kaf-sheva`, `n:sheva2`); every list before it ends open
+  (LADDER, Built so far); two open library books. Fixer was a one-time script (not kept).
+- Next (exact): Part D step 1 `d:1` (hear open or closed: ears only), then D3 (`d:3:*`, short closed words one vowel at a time),
+  D4, D6-D9 as in LADDER land 7; then E, F, H.
 - Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
-- Open: `n:closed` sits in land 3 until Part D. Library Kometz books open at `n:quiet`. rules.test needs @firebase/rules-unit-testing (not here).
+- Open: Part B/C words lessons have some open real words of other vowels (few open words exist; rebbe may add). rules.test needs @firebase/rules-unit-testing (not here).
 - For the rebbe: Part B order, Part D steps, rule examples, Part G as built, new word lists (course-items.js Part A/B1), recordings (LADDER 6).
 
 ### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)

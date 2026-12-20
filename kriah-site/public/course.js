@@ -14,9 +14,9 @@ const MARK2NEK = {'ָ':'kometz','ַ':'pasach','ֶ':'segol','ֵ':'tzeirei','ִ':'
 const SOF = {'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
 const RULES = {   // the reading rules, in a boy's words (what the General says), with an example
   closed:   {name:'A letter at the end', hint:'Last letter closes it', line:'A letter with no nekudah at the end closes the beat. אָב says "awv".', ex:'אָב'},   // only letters taught by lesson 3 (Alef, Veis, Kometz)
-  quiet:    {name:'Quiet letters at the end', hint:'Quiet at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw". A Hei with a dot inside (הּ) says "h": לָהּ says "lawh".', ex:'מָה'},
+  quiet:    {name:'Quiet letters at the end', hint:'Quiet at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw".', ex:'מָה'},
   yud:      {name:'The helper Yud', hint:'Yud just helps', line:'A Yud with no nekudah after Chirik or Tzeirei is quiet. It only helps: מִי says "mee".', ex:'מִי'},
-  sheva:    {name:'Sheva at the start', hint:'A tiny quick sound', line:'A Sheva at the start is a tiny quick sound: שְׁמַע says "sh\'ma".', ex:'שְׁמַע'},
+  sheva:    {name:'Sheva at the start', hint:'A tiny quick sound', line:'A Sheva at the start is a tiny quick sound: בְּרָכָה says "b\'raw-chaw".', ex:'בְּרָכָה'},
   sheva2:   {name:'The quiet Sheva', hint:'Sheva stops the beat', line:'A Sheva in the middle, after a short sound, closes the beat: מִצְוָה says "mitz-vaw". Not before the same letter: הַלְלוּ says "ha-l\'loo". Not under a letter with a dot that works twice: that comes in the dot lesson.', ex:'מִצְוָה'},
   chataf:   {name:'Chataf', hint:'A quick short sound', line:'Two dots next to a nekudah: say that nekudah, very quick. אֲנִי says "a-nee".', ex:'אֲנִי'},
   endpasach:{name:'Pasach at the end', hint:'Ah before the end', line:'A Pasach under the last Ches or Ayin, after an ee, ay, o or oo sound, is said first: רוּחַ says "roo-ach".', ex:'רוּחַ'},
@@ -118,7 +118,6 @@ const SEQ = [
   SET(3, 'set:b1:3', ['kometz','pasach'], ['י','כּ','ך','ל','מ','נ','ס'], 'Kometz and Pasach: Yud to Samech'),
   SET(3, 'set:b1:4', ['kometz','pasach'], ['ע','פּ','צ','ק','ר','שׁ','תּ'], 'Kometz and Pasach: Ayin to Tuf'),
   SET(3, 'set:b1:5', ['kometz','pasach'], ['ב','כ','פ','ת','שׂ'], 'Kometz and Pasach: no dot'),
-  L(3, 'closed', 'The last letter closes it!'),   // NOW HERE UNTIL PART D IS BUILT (LADDER land 7, D2): the lists of lands 3-9 still use closed endings
   L(3, 'quiet','Quiet letters at the end. Shhh!'),
   {u:3, key:'set:b1:words', n:[], words:true, t:'First real words', hook:'Real words! You can read them!'},   // Part B: the first "I can read!" (nothing new: real words, each with its meaning)
   Object.assign(L(3, 'chirik', 'Chirik: one little dot. ee!'), {set:{v:['chirik'], c:['א','בּ','ג','ד','ה','ו','ז','ח','ט']}}),   // Part B step 2: Chirik with Alef to Tes
@@ -165,10 +164,12 @@ const SEQ = [
   {u:6, key:'c:ר', n:[], words:true, part:'C', t:'Every nekudah: Reish', hook:'Reish with every nekudah!'},
   {u:6, key:'c:ש', n:[], words:true, part:'C', t:'Every nekudah: Shin', hook:'Shin with every nekudah!'},
   {u:6, key:'c:ת', n:[], words:true, part:'C', t:'Every nekudah: Tuf', hook:'Tuf with every nekudah!'},
-  L(6, 'sheva2', 'Sheva stops the beat!'),
-  L(6, 'kaf-sheva','Chaf at the end: ch!'),
   {u:6, check:true, t:'Across the bridge', hook:'Long words! Cross the bridge!'},
-  // 7 The Hall of Secrets: the rules
+  // 7 The Hall of Secrets: Part D (closed endings), then the rules
+  {u:7, key:'d:1', ear:'closed', t:'Open or closed?', hook:'Listen! Does the word stay open?'},   // D1: ears only, no page (LADDER land 7)
+  L(7, 'closed', 'The last letter closes it!'),
+  L(7, 'kaf-sheva','Chaf at the end: ch!'),
+  L(7, 'sheva2', 'Sheva stops the beat!'),
   L(7, 'endpasach', 'Pasach at the end comes first: roo-ach!'),
   L(7, 'dagesh',    'A dot that works twice!'),
   L(7, 'katan',     'A secret: sometimes Kometz says o.'),
@@ -265,6 +266,8 @@ const CHUMASH_MEET = [
 const EAR = {   // the Listening Garden: the grown-up says it, he answers (no page)
   clap: [['Shabbos','2'],['Moshe','2'],['Yerushalayim','5'],['Tatty','2'],['challah','2'],['Moshiach','3'],['sefer','2'],['tefillin','3'],['dag','1'],['Chanukah','3']].map(([w,n])=>({ear:`Say "${w}". He claps each beat.`, say:n+' claps', kid:'👏'})),
   first:[['matzah','m'],['Shabbos','sh'],['lulav','l'],['bracha','b'],['dag','d'],['rain','r'],['nose','n'],['tent','t'],['gate','g'],['king','k']].map(([w,s])=>({ear:`Say "${w}". Ask: what is the first sound?`, say:s, kid:'👂'})),
+  closed:[['baw','open'],['bawn','closed'],['law','open'],['lawm','closed'],['dee','open'],['deen','closed'],['mo','open'],['mor','closed'],['koo','open'],['kool','closed'],['shay','open'],['shaym','closed']]
+    .map(([w,s])=>({ear:`Say "${w}". Ask: does it end open, or does a letter close it?`, say:s, kid:'👂'})),   // Part D step 1: a closed word ends with a sound after the vowel
   blend:[['m … aw','maw'],['sh … aw','shaw'],['l … aw','law'],['b … aw','baw'],['sh … aw … m','shawm'],['m … aw … n','mawn'],['d … aw … g','dawg'],['h … aw … r','hawr'],['t … aw … l','tawl'],['r … aw … m','rawm']].map(([a,b])=>({ear:`Say slowly: "${a}". Ask: what does it make?`, say:b, kid:'🧩'}))
 };
 
@@ -364,7 +367,7 @@ const SY = () => root.KriahSystem || (typeof require==='function' ? require('./s
 function lesson(i, S, day){
   if(typeof i==='string' && i.startsWith('rep:')) return repairLesson(i.slice(4), S, day);
   const s = typeof i==='string' ? EARS.find(e=>e.id===i) : SEQ[i]; if(!s) return null; if(typeof i==='string') i = 0; const C = S && S.course || {}, seed = s.id+'|'+day+'|'+((C.tries||{})[s.id]||0), R = rng(seed);
-  const K0 = knownBefore(i), K = knownAfter(i), out = {i, id:s.id, t:s.t, hook:s.hook, land:s.ear?EARLAND:LANDS[s.u], u:s.u, again:!!((C.tries||{})[s.id])};
+  const K0 = knownBefore(i), K = knownAfter(i), out = {i, id:s.id, t:s.t, hook:s.hook, land:s.u>=0?LANDS[s.u]:EARLAND, u:s.u, again:!!((C.tries||{})[s.id])};
   out.review = s.ear||i===0 ? [] : S && SY() ? SY().warmup(S, day, i) : review(S, K0, R, 5);   // THE ONE SYSTEM: his slipping skills, then those not yet solid
   // a letter or nekudah he keeps mixing up comes back with its look-alike card first (the memory pictures, as the old practice did)
   out.teach = []; if(S && S.sys && out.review.length){ const mix = S.sys.mix||{}, ids = out.review.map(x=>x.why).filter(id=>/^[LN]:/.test(id||'') && SY().state(S, id)==='slipping');
