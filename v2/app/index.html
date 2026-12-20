@@ -516,7 +516,7 @@ const NEED = {stuck: n => `stuck: ${n} wrong in a row`, checkin: n => `missed th
 const v2Cat = async () => { if (!LESSONS.length) await loadLessons(); return LESSONS.map(l => ['V2.' + l.id, l.title + (l.grade != null ? ' (Grade ' + l.grade + ')' : ''), String(l.subject || '')]); };
 /* Today: Start class (his class is locked to these lessons), what is running, who needs me now */
 TOOLS.today = async () => {
- const t = toolCard('Today', 'Start your class. The boys in it can open only your lessons until you end it.'), body = t.querySelector('.tbody');
+ const t = toolCard('Today', 'Start your class. The students in it can open only your lessons until you end it.'), body = t.querySelector('.tbody');
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let C, cat, mine, run, now;
  try { [C, cat, mine, run] = await Promise.all([api('crClasses'), v2Cat(), api('crLessons'), api('crRunning')]); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
@@ -561,14 +561,14 @@ TOOLS.today = async () => {
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const shortName = n => String(n || '').split(':')[0];
 TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that class, only that boy */
- const t = toolCard('Give Work', 'Give lessons to a class or to some boys. Make your own lessons and worksheets here too.'), body = t.querySelector('.tbody');
+ const t = toolCard('Give Work', 'Give lessons to a class or to some students. Make your own lessons and worksheets here too.'), body = t.querySelector('.tbody');
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let C, cat, mine, sheets;
  const load = async () => { [C, cat, mine, sheets] = await Promise.all([api('crClasses'), v2Cat(), api('crLessons'), api('ycSheets')]); sheets = (sheets || []).filter(s => s.mine); };
  try { await load(); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const boyName = {}; (C.boys || []).forEach(b => { boyName[b.id] = b.name; });
  const pick = {cls:null, out:new Set(), items:[], due:ymd(new Date()), need:{}};
- /* Lane 3 (HoS 2026-12-18): each piece is "Core: he has to do it" (a golden halo in his My Learning) or "Add-on: he can do it"; core by default for writing, math and reading. Sent as `need` (docs/world-home/patch-1.0-core-addon.md). */
+ /* Lane 3 (HoS 2026-12-18): each piece is "Core: they have to do it" (a golden halo in his My Learning) or "Add-on: they can do it"; core by default for writing, math and reading. Sent as `need` (docs/world-home/patch-1.0-core-addon.md). */
  const needOf = id => pick.need[id] || (/^(READ|LANG|WRIT|MATH)\./.test(id) || /^(math|reading|writing|grammar|word study)/i.test(((cat || []).find(x => x[0] === id) || [])[2] || '') ? 'core' : 'addon'); let done = null, view = 'give', edit = null;
  const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
  { const cs = C.classes || [], last = LS('tl2-gcls'); if (cs.length === 1) pick.cls = cs[0].id; else if (cs.some(c => c.id === last)) pick.cls = last; }   /* his class is already picked: one class, or the one he used last */
@@ -583,13 +583,13 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
   const today = new Date(), tom = new Date(Date.now() + 864e5), fri = new Date(); fri.setDate(fri.getDate() + ((5 - fri.getDay() + 7) % 7 || 7));
   const who = cls ? cls.sids.filter(s => !pick.out.has(s)) : [];
   return `<h3>1. Who?</h3><div class="tchips">${(C.classes || []).map(c => `<button type="button" data-cls="${esc(c.id)}" aria-pressed="${pick.cls === c.id}">${esc(c.name)}</button>`).join('') || '<span class="tnone">You have no classes yet. Office will set them up.</span>'}</div>
-   ${cls ? `<p class="tlead" style="margin:10px 0 6px">Tap a boy to leave him out.</p><div class="tchips">${cls.sids.map(s => `<button type="button" data-boy="${esc(s)}" aria-pressed="${!pick.out.has(s)}"><span class="tmed">${esc(initials(boyName[s]))}</span>${esc(boyName[s] || 'Boy')}</button>`).join('')}</div>` : ''}
+   ${cls ? `<p class="tlead" style="margin:10px 0 6px">Tap a student to leave them out.</p><div class="tchips">${cls.sids.map(s => `<button type="button" data-boy="${esc(s)}" aria-pressed="${!pick.out.has(s)}"><span class="tmed">${esc(initials(boyName[s]))}</span>${esc(boyName[s] || 'Student')}</button>`).join('')}</div>` : ''}
    <h3>2. What?</h3>
    ${pick.items.length ? `<div class="tchips" style="margin-bottom:10px">${pick.items.map(id => `<button type="button" aria-pressed="true" data-un="${esc(id)}">${subjIc(id)}${esc(shortName(nameOf(id)))} &times;</button>`).join('')}</div>` : ''}
    <input type="search" id="gq" placeholder="Find a lesson or worksheet" aria-label="Find a lesson or worksheet" value="${esc(t.querySelector('#gq')?.value || '')}">
    ${recent.length ? `<p class="tlead" style="margin:8px 0 2px">Given lately</p><div class="tchips">${recent.map(id => `<button type="button" data-it="${esc(id)}">${subjIc(id)}${esc(shortName(nameOf(id)))}</button>`).join('')}</div>` : ''}
    <div class="tpick tchips">${found.map(l => `<button type="button" data-it="${esc(l.id)}">${subjIc(l.id)}${l.mark === '&#9733; ' ? l.mark : ''}${esc(shortName(l.name))}</button>`).join('') || `<span class="tnone">${all().length ? 'Nothing by that name.' : 'No lessons yet. 2.0 lessons come here when each one is ready.'}</span>`}</div>
-   ${pick.items.length ? `<p class="tlead" style="margin:12px 0 4px">Does he have to do it?</p>${pick.items.map(id => `<div class="tchips" style="margin:4px 0"><span class="tnone" style="min-width:150px">${esc(shortName(nameOf(id)))}</span><button type="button" data-needid="${esc(id)}" data-need="core" aria-pressed="${needOf(id) === 'core'}">Core: he has to do it</button><button type="button" data-needid="${esc(id)}" data-need="addon" aria-pressed="${needOf(id) === 'addon'}">Add-on: he can do it</button></div>`).join('')}` : ''}
+   ${pick.items.length ? `<p class="tlead" style="margin:12px 0 4px">Does the student have to do it?</p>${pick.items.map(id => `<div class="tchips" style="margin:4px 0"><span class="tnone" style="min-width:150px">${esc(shortName(nameOf(id)))}</span><button type="button" data-needid="${esc(id)}" data-need="core" aria-pressed="${needOf(id) === 'core'}">Core: they have to do it</button><button type="button" data-needid="${esc(id)}" data-need="addon" aria-pressed="${needOf(id) === 'addon'}">Add-on: they can do it</button></div>`).join('')}` : ''}
    <h3>3. When is it due?</h3><div class="tchips">${dayChip('Today', ymd(today))}${dayChip('Tomorrow', ymd(tom))}${dayChip('Friday', ymd(fri))}<input type="date" id="gdate" aria-label="Another day" value="${pick.due}" min="${ymd(today)}" style="border:0;border-radius:999px;padding:8px 14px;font:700 15px var(--sans);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.7)"></div>
    <div class="tgo"><button type="button" class="gold" data-give ${who.length && pick.items.length ? '' : 'disabled'}>Give work</button><span class="tmsg" aria-live="polite">${done ? esc(done.msg) : ''}</span>${done && done.undo ? '<button type="button" class="quiet" data-undo>Take it back</button>' : ''}</div>
    <h3>My own lessons and worksheets</h3>
@@ -601,7 +601,7 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
   const L = edit; while (L.qs.length < 1) L.qs.push({q:'', right:'', wrong:['', '', ''], how:''});
   return `<p class="tlead">Each question needs the right answer and at least one wrong answer. Up to 25 questions.</p>
    <h3>Title</h3><input class="tin" data-f="title" maxlength="80" value="${esc(L.title)}" placeholder="For example: Review of factors">
-   <h3>What to tell him first <small>(one or two lines)</small></h3><textarea class="tin" data-f="intro" maxlength="400" rows="2">${esc(L.intro)}</textarea>
+   <h3>What to tell them first <small>(one or two lines)</small></h3><textarea class="tin" data-f="intro" maxlength="400" rows="2">${esc(L.intro)}</textarea>
    ${L.qs.map((q, i) => `<div class="trow" style="display:block"><b>Question ${i + 1}</b>${L.qs.length > 1 ? ` <button type="button" class="quiet" data-delq="${i}" style="float:right">Remove</button>` : ''}
      <input class="tin" data-q="${i}" data-k="q" maxlength="240" value="${esc(q.q)}" placeholder="The question">
      <input class="tin" data-q="${i}" data-k="right" maxlength="120" value="${esc(q.right)}" placeholder="The right answer">
@@ -694,7 +694,7 @@ const cnSlip = (o, items, btns) => `<div class="cslip"><div class="csl-num">#${e
 /* the counter: crew mode (Canteen Crew boys sell and hand out orders) or office mode (staff: the day's sales and the menu) */
 TOOLS.counter = async (mode = 'crew', cashier = '') => {
  const crew = mode === 'crew';
- const t = toolCard(crew ? 'The Counter' : 'Canteen Office', crew ? 'Sell at the counter. The money comes off his Canteen Cash.' : 'The day\'s sales and the menu.', crew ? {pic:'/pics/cn-room-register-2.webp',   /* picture order 11: behind the counter */
+ const t = toolCard(crew ? 'The Counter' : 'Canteen Office', crew ? 'Sell at the counter. The money comes off their Canteen Cash.' : 'The day\'s sales and the menu.', crew ? {pic:'/pics/cn-room-register-2.webp',   /* picture order 11: behind the counter */
   scene:'url(/pics/cn-room-register-1.webp) left top/50.1% 100% no-repeat, url(/pics/cn-room-register-2.webp) right top/50% 100% no-repeat, #E8B878'} : {pic:'/pics/ycw-c-canteen-2.webp'}), body = t.querySelector('.tbody');
  t.querySelector('.tcard').classList.add('wide');
  const K = {tok: sessionStorage.getItem('tl2-cn') || '', boot:null, tab: crew ? 'sell' : 'today', boy:null, ticket:'', cart:{}, q:'', done:null, orders:null, last:null, rep:null, menu:null, edit:null};
@@ -710,19 +710,19 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
    <div class="tgo" style="justify-content:center"><button type="button" class="gold" data-next>Next customer</button></div>
    ${cnReceipt({title:'Sale to ' + K.done.name, lines:K.done.lines, total:K.done.total, cash:K.done.total + K.done.after, print:true, foot:'<span class="cstamp">PAID</span><br>Thank you!'})}`;
   if (!K.boy) { const q = K.q.toLowerCase(), list = (K.boot.boys || []).filter(b => b.name.toLowerCase().includes(q)).slice(0, 30);
-   return `<div class="cpos"><div class="cpos-disp"><span>${K.handed ? esc(K.handed) : 'Next customer, please'}</span></div><div class="cpos-in"><h3 style="margin-top:0">Who is buying?</h3><input type="search" id="cq" placeholder="Type his name" aria-label="Type his name" value="${esc(K.q)}">
-    <div class="tpick tchips">${list.map(b => `<button type="button" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}${waiting(b.id).length ? '<span class="cwait">order waiting</span>' : ''}</button>`).join('') || '<span class="tnone">No boy by that name.</span>'}</div></div></div>`; }
+   return `<div class="cpos"><div class="cpos-disp"><span>${K.handed ? esc(K.handed) : 'Next customer, please'}</span></div><div class="cpos-in"><h3 style="margin-top:0">Who is buying?</h3><input type="search" id="cq" placeholder="Type their name" aria-label="Type their name" value="${esc(K.q)}">
+    <div class="tpick tchips">${list.map(b => `<button type="button" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}${waiting(b.id).length ? '<span class="cwait">order waiting</span>' : ''}</button>`).join('') || '<span class="tnone">No student by that name.</span>'}</div></div></div>`; }
   if (!K.ticket) return `<div class="cpos"><div class="cpos-disp"><span>${esc(K.boy.name)}</span><span class="cdim">enter your code</span></div><div class="cpos-in" style="text-align:center">
-   ${waiting(K.boy.id).map(o => `<div class="cpick"><b>His order is waiting</b><span>${esc(slipText(o))}</span><button type="button" class="gold" data-give="${esc(o.id)}" data-here>Hand it over</button></div>`).join('')}
-   <p class="tlead" style="margin:0 0 10px">${waiting(K.boy.id).length ? 'Buying more? ' : ''}${esc(K.boy.name)} types his own code on the pad. Look away!</p>
-   <input class="cpinbox" id="ccode" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="His code">
+   ${waiting(K.boy.id).map(o => `<div class="cpick"><b>Their order is waiting</b><span>${esc(slipText(o))}</span><button type="button" class="gold" data-give="${esc(o.id)}" data-here>Hand it over</button></div>`).join('')}
+   <p class="tlead" style="margin:0 0 10px">${waiting(K.boy.id).length ? 'Buying more? ' : ''}${esc(K.boy.name)} types their own code on the pad. Look away!</p>
+   <input class="cpinbox" id="ccode" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Their code">
    <div class="cpad">${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-pin="${n}">${n}</button>`).join('')}<button type="button" class="cclr" data-pin="clr">Clear</button><button type="button" data-pin="0">0</button><button type="button" class="cok" data-check aria-label="OK">OK</button></div>
    <div class="tgo" style="justify-content:center;margin-top:8px"><button type="button" class="quiet" data-cancel>Back</button><span class="tmsg" aria-live="polite"></span></div></div></div>`;
   const tot = total(), left = K.boy.balance - tot, lines = cartList().map(c => ({id:c.id, qty:c.qty, name:itemOf(c.id).name, price:itemOf(c.id).price}));
   return `<div class="cpos"><div class="cpos-disp"><span>${esc(K.boy.name)}</span><span class="cdim">has ${usd(K.boy.balance)}</span><b>Total ${usd(tot)}</b></div>
    <div class="cpos-body"><div class="cpos-keys">${(K.boot.menu || []).map(m => `<button type="button" class="ckey" data-add="${esc(m.id)}" ${m.stock === 0 ? 'disabled' : ''}><img src="${esc(foodPic(m))}" alt="">${esc(m.name)}<small>${usd(m.price)}</small>${K.cart[m.id] ? `<i>${K.cart[m.id]}</i>` : ''}</button>`).join('')}</div>
    <div class="cpos-tape">${cnReceipt({title:'Sale to ' + K.boy.name, lines, total:tot, cash:K.boy.balance, less:true})}</div></div>
-   <div class="tgo"><button type="button" class="gold" data-buy ${lines.length && left >= 0 ? '' : 'disabled'}>Charge ${usd(tot)}</button><button type="button" class="quiet" data-cancel>Another customer</button><span class="tmsg" aria-live="polite">${left < 0 ? 'Not enough money. Take something off.' : lines.length ? '' : 'Tap what he buys.'}</span></div></div>`;
+   <div class="tgo"><button type="button" class="gold" data-buy ${lines.length && left >= 0 ? '' : 'disabled'}>Charge ${usd(tot)}</button><button type="button" class="quiet" data-cancel>Another customer</button><span class="tmsg" aria-live="polite">${left < 0 ? 'Not enough money. Take something off.' : lines.length ? '' : 'Tap what they buy.'}</span></div></div>`;
  }
  function ordersView() {
   if (!K.orders) return '<p class="tnone">Loading...</p>';
@@ -779,7 +779,7 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
    else if (d.add) K.cart[d.add] = (K.cart[d.add] || 0) + 1;
    else if (d.less) K.cart[d.less] = Math.max(0, (K.cart[d.less] || 0) - 1);
    else if ('buy' in d) { b.disabled = true; msg('Selling...'); const r = await kapi('cnKioskBuy', K.tok, K.ticket, cartList(), cashier, 'v2' + Date.now() + Math.random().toString(36).slice(2, 8));
-    if (!r.ok) { render(); msg(r.short ? 'Not enough money: he has ' + usd(r.before) + '.' : 'That did not work. Try again.'); return; }
+    if (!r.ok) { render(); msg(r.short ? 'Not enough money: they have ' + usd(r.before) + '.' : 'That did not work. Try again.'); return; }
     K.done = {name:K.boy.name, total:r.total, after:r.after, items:r.items, lines:cartList().map(c => ({id:c.id, qty:c.qty, name:itemOf(c.id).name, price:itemOf(c.id).price}))}; K.boot = await kapi('cnKioskBoot', K.tok); }
    else if ('next' in d) { K.handed = ''; K.done = null; K.boy = null; K.ticket = ''; K.cart = {}; K.q = ''; }
    else if (d.give) { const r = await kapi('cnKioskOrderSet', K.tok, d.give, 'done', '', cashier); K.orders = r.orders || await kapi('cnKioskOrders', K.tok);
@@ -805,7 +805,7 @@ const printHtml = (title, html) => { const f = document.createElement('iframe');
  h1{font:700 22px/1.2 Georgia,serif;letter-spacing:.12em;text-align:center;margin:0 0 4px}.sub{text-align:center;color:#7A6A50;margin:0 0 18px}ul{margin:6px 0 12px}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border-bottom:1px solid #DDD;padding:6px;text-align:left}</style></head><body>${html}</body></html>`); d.close();
  setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} setTimeout(() => f.remove(), 2000); }, 300); };
 TOOLS.families = async () => {
- const t = toolCard('Families', 'Messages from parents and boys, the Friday letter home, report cards.'), body = t.querySelector('.tbody');
+ const t = toolCard('Families', 'Messages from parents and students, the Friday letter home, report cards.'), body = t.querySelector('.tbody');
  t.querySelector('.tcard').classList.add('wide');
  const F = {tab:'msgs', inbox:null, open:null, fam:null, cls:null, cat:{}, note:'', who:'', boy:null, from:'', to:ymd(new Date()), card:null, pick:''};
  { const n = new Date(), y = n.getMonth() >= 7 ? n.getFullYear() : n.getFullYear() - 1; F.from = y + '-09-01'; }
@@ -817,9 +817,9 @@ TOOLS.families = async () => {
  const about = m => { const x = /\(parent of ([^)]*)\)/.exec(m.from); return x ? x[1] : ''; };
  function msgsView() {
   if (!F.inbox) return '<p class="tnone">Opening the mail...</p>';
-  if (!F.inbox.length) return '<p class="tnone">No messages yet. When a parent or a boy writes to you, it comes here.</p>';
+  if (!F.inbox.length) return '<p class="tnone">No messages yet. When a parent or a student writes to you, it comes here.</p>';
   return `<div class="fmail">${F.inbox.map(m => `<div class="fenv${m.read ? '' : ' new'}${F.open === m.id ? ' open' : ''}">
-   <button type="button" class="fhead" data-open="${esc(m.id)}" aria-expanded="${F.open === m.id}"><span class="tmed">${esc(initials(who(m)))}</span><span class="fwho"><b>${esc(who(m))}</b><small>${m.parent ? `<span class="ftag par">Parent</span> of ${esc(about(m))}` : '<span class="ftag boy">Boy</span>'} &middot; ${esc(when(m.at))}</small></span>${m.read ? '' : '<span class="fdot" aria-label="New"></span>'}${m.reply ? '<span class="ftag done">Answered</span>' : ''}</button>
+   <button type="button" class="fhead" data-open="${esc(m.id)}" aria-expanded="${F.open === m.id}"><span class="tmed">${esc(initials(who(m)))}</span><span class="fwho"><b>${esc(who(m))}</b><small>${m.parent ? `<span class="ftag par">Parent</span> of ${esc(about(m))}` : '<span class="ftag boy">Student</span>'} &middot; ${esc(when(m.at))}</small></span>${m.read ? '' : '<span class="fdot" aria-label="New"></span>'}${m.reply ? '<span class="ftag done">Answered</span>' : ''}</button>
    ${F.open === m.id ? `<div class="fbody"><p class="ftext">${esc(m.text)}</p>
     ${m.reply ? `<div class="freply"><b>You answered</b> <small>${esc(when(m.reply.at))}</small><p>${esc(m.reply.text)}</p></div>`
      : `<label class="flab" for="fr">Your answer${m.parent ? ' (goes back to the parent)' : ' (he sees it on his screen)'}</label><textarea id="fr" class="tin" maxlength="300" rows="3" placeholder="Write a short, warm answer"></textarea>
@@ -837,18 +837,18 @@ TOOLS.families = async () => {
  function fridayView() {
   if (!F.fam) return '<p class="tnone">Writing the letters...</p>';
   const ids = F.who ? (F.cls.classes.find(c => c.id === F.who) || {sids:[]}).sids : null, list = F.fam.boys.filter(b => !ids || ids.includes(b.id));
-  return `<h3>Which boys</h3><div class="tchips"><button type="button" data-who="" aria-pressed="${!F.who}">All my boys</button>${(F.cls.classes || []).map(c => `<button type="button" data-who="${esc(c.id)}" aria-pressed="${F.who === c.id}">${esc(c.name)}</button>`).join('')}</div>
-   <h3>A line from you (in every letter)</h3><textarea class="tin" id="fnote" maxlength="300" rows="2" placeholder="For example: We learned about fractions this week. Ask him to show you!">${esc(F.note)}</textarea>
+  return `<h3>Which students</h3><div class="tchips"><button type="button" data-who="" aria-pressed="${!F.who}">All my students</button>${(F.cls.classes || []).map(c => `<button type="button" data-who="${esc(c.id)}" aria-pressed="${F.who === c.id}">${esc(c.name)}</button>`).join('')}</div>
+   <h3>A line from you (in every letter)</h3><textarea class="tin" id="fnote" maxlength="300" rows="2" placeholder="For example: We learned about fractions this week. Ask them to show you!">${esc(F.note)}</textarea>
    <div class="tgo"><button type="button" class="gold" data-printall ${list.length ? '' : 'disabled'}>Print ${list.length === 1 ? 'the letter' : 'all ' + list.length + ' letters'}</button><span class="tmsg" aria-live="polite"></span></div>
-   <div class="fletters">${list.map(b => `<div class="fpaper"><div class="fseal" aria-hidden="true">T</div>${letter(b)}<div class="tgo" style="margin-top:8px"><button type="button" class="quiet" data-print1="${esc(b.id)}">Print</button>${b.email ? `<a class="quiet fmailto" href="mailto:${esc(b.email)}?subject=${encodeURIComponent('Good Shabbos from Tashbar: ' + b.name)}&body=${encodeURIComponent(letterText(b))}">Email</a>` : '<small class="tnone">No email on file</small>'}</div></div>`).join('') || '<p class="tnone">No boys in this class.</p>'}</div>`;
+   <div class="fletters">${list.map(b => `<div class="fpaper"><div class="fseal" aria-hidden="true">T</div>${letter(b)}<div class="tgo" style="margin-top:8px"><button type="button" class="quiet" data-print1="${esc(b.id)}">Print</button>${b.email ? `<a class="quiet fmailto" href="mailto:${esc(b.email)}?subject=${encodeURIComponent('Good Shabbos from Tashbar: ' + b.name)}&body=${encodeURIComponent(letterText(b))}">Email</a>` : '<small class="tnone">No email on file</small>'}</div></div>`).join('') || '<p class="tnone">No students in this class.</p>'}</div>`;
  }
  const letterText = b => { const d = document.createElement('div'); d.innerHTML = letter(b).replace(/<li>/g, '<li>- ').replace(/<\/(p|li|h1)>/g, '\n'); return d.textContent.replace(/\n{3,}/g, '\n\n').trim(); };
  function cardsView() {
   const boys = (F.cls && F.cls.boys) || [], q = F.pick.toLowerCase();
-  const pick = `<h3>Which boy</h3><input type="search" id="fq" class="tin" placeholder="Type his name" value="${esc(F.pick)}"><div class="tpick tchips">${boys.filter(b => b.name.toLowerCase().includes(q)).slice(0, 24).map(b => `<button type="button" data-boy="${esc(b.id)}" aria-pressed="${F.boy === b.id}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('')}</div>
+  const pick = `<h3>Which student</h3><input type="search" id="fq" class="tin" placeholder="Type their name" value="${esc(F.pick)}"><div class="tpick tchips">${boys.filter(b => b.name.toLowerCase().includes(q)).slice(0, 24).map(b => `<button type="button" data-boy="${esc(b.id)}" aria-pressed="${F.boy === b.id}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('')}</div>
    <h3>From when to when</h3><div class="tchips"><input type="date" class="tin fdate" id="ffrom" value="${esc(F.from)}" aria-label="From"><span>to</span><input type="date" class="tin fdate" id="fto" value="${esc(F.to)}" aria-label="To"></div>`;
-  if (!F.boy) return pick + '<p class="tnone">Pick a boy to see his report card.</p>';
-  if (!F.card) return pick + '<p class="tnone">Building his report card from his work...</p>';
+  if (!F.boy) return pick + '<p class="tnone">Pick a student to see their report card.</p>';
+  if (!F.card) return pick + '<p class="tnone">Building their report card from their work...</p>';
   return pick + `<div class="fpaper fcard"><div class="fseal" aria-hidden="true">T</div>${cardHtml(F.card)}<div class="tgo"><button type="button" class="gold" data-printcard>Print report card</button></div></div>`;
  }
  const longDay = x => { const d = new Date(x + 'T12:00:00'); return isNaN(d) ? x : d.toLocaleDateString([], {month:'long', day:'numeric', year:'numeric'}); };
@@ -856,8 +856,8 @@ TOOLS.families = async () => {
   return `<h1>TASHBAR</h1><p class="sub">Report card &middot; ${esc(c.name)}${c.grade ? ' &middot; ' + esc(c.grade) : ''}<br>${esc(longDay(c.from))} to ${esc(longDay(c.to))}</p>
    <table><tr><th>Subject</th><th>Level</th><th>Steps mastered</th><th>Score</th><th>Mark</th></tr>${(c.subjects || []).map(x => `<tr><td>${esc(x.name)}</td><td>${x.level || ''}</td><td>${x.mastered}</td><td>${x.pct != null ? x.pct + '%' : ''}</td><td>${x.mark ? esc(x.mark) : '<i>Not enough work yet</i>'}</td></tr>`).join('')}</table>
    ${a ? `<p><b>Attendance:</b> present ${a.present}, late ${a.late}, absent ${a.absent} (${a.attendPct}%).</p>` : ''}
-   <p><b>How he works:</b> ${p.activeDays || 0} days worked of ${p.schoolDays || 0} school days${p.minutesPerDay ? ', about ' + p.minutesPerDay + ' minutes a day' : ''}${p.firstTryPct != null ? ', right on the first try ' + p.firstTryPct + '%' : ''}${p.trend != null ? (p.trend >= 0 ? ', getting better (+' + p.trend + '%)' : ', a little lower lately (' + p.trend + '%)') : ''}.</p>
-   ${(c.notes || []).length ? `<p><b>From his rebbe and teachers:</b></p><ul>${c.notes.map(n => `<li>${esc(n.text)} <i>(${esc(n.by)})</i></li>`).join('')}</ul>` : ''}
+   <p><b>How they work:</b> ${p.activeDays || 0} days worked of ${p.schoolDays || 0} school days${p.minutesPerDay ? ', about ' + p.minutesPerDay + ' minutes a day' : ''}${p.firstTryPct != null ? ', right on the first try ' + p.firstTryPct + '%' : ''}${p.trend != null ? (p.trend >= 0 ? ', getting better (+' + p.trend + '%)' : ', a little lower lately (' + p.trend + '%)') : ''}.</p>
+   ${(c.notes || []).length ? `<p><b>From their rebbe and teachers:</b></p><ul>${c.notes.map(n => `<li>${esc(n.text)} <i>(${esc(n.by)})</i></li>`).join('')}</ul>` : ''}
    ${c.basis ? `<p class="sub" style="font-size:13px;text-align:left">${esc(c.basis.rule || '')}</p>` : ''}`; }
  async function render() {
   body.innerHTML = tabs() + (F.tab === 'msgs' ? msgsView() : F.tab === 'friday' ? fridayView() : cardsView());
@@ -903,17 +903,17 @@ async function parentTool(title, lead, draw, onClick) {
   render(); });
  render(); return {t, st, render};
 }
-TOOLS.sons = () => parentTool('My Sons', 'His week at school: what he mastered, how he is doing in each subject.', (P, st) => { const k = P.kids[st.kid], pr = k.practice7 || {};
+TOOLS.sons = () => parentTool('My Sons', 'Their week at school: what they mastered, how they are doing in each subject.', (P, st) => { const k = P.kids[st.kid], pr = k.practice7 || {};
  const subj = (k.subjects || []).filter(x => !/^(HEB|LK)/.test(x.key) && !/Limudei Kodesh/i.test(x.name));
  return sonPick(P, st.kid, 'data-son') + `<div class="pson"><div class="pson-top"><span class="tmed pbig">${esc(initials(k.name))}</span><div><h3 style="margin:0">${esc(k.name)}</h3><small class="tnone">${k.streak > 1 ? k.streak + ' days in a row &#128293;' : 'Every day counts'}</small></div></div>
   <div class="pstats"><div><b>${(k.week || []).length}</b><span>mastered this week</span></div><div><b>${k.month || 0}</b><span>this month</span></div><div><b>${pr.skills || 0}</b><span>skills practiced, last 7 days</span></div><div><b>${pr.tries ? Math.round(100 * pr.right / pr.tries) + '%' : '&ndash;'}</b><span>right, last 7 days</span></div></div>
   <h3>Mastered this week</h3>${(k.week || []).length ? `<div class="tchips">${k.week.map(w => `<span class="tpill">&#11088; ${esc(w)}</span>`).join('')}</div>` : '<p class="tnone">Nothing new yet this week. A kind word at home helps a lot.</p>'}
-  <h3>Subjects</h3>${subj.length ? `<div class="psubj">${subj.map(x => { const c = SUBJ_DOT[x.status] || SUBJ_DOT.gray; return `<div class="trow"><span class="pdot" style="background:${c[1]}"></span><b>${esc(x.name)}</b><small>${x.level ? 'Level ' + x.level + ' &middot; ' : ''}${c[0]}${x.now ? ' &middot; now: ' + esc(x.now) : ''}</small></div>`; }).join('')}</div>` : '<p class="tnone">Subjects will show here after his first lessons.</p>'}</div>`;
+  <h3>Subjects</h3>${subj.length ? `<div class="psubj">${subj.map(x => { const c = SUBJ_DOT[x.status] || SUBJ_DOT.gray; return `<div class="trow"><span class="pdot" style="background:${c[1]}"></span><b>${esc(x.name)}</b><small>${x.level ? 'Level ' + x.level + ' &middot; ' : ''}${c[0]}${x.now ? ' &middot; now: ' + esc(x.now) : ''}</small></div>`; }).join('')}</div>` : '<p class="tnone">Subjects will show here after their first lessons.</p>'}</div>`;
 }, () => false);
-TOOLS.pmsgs = () => parentTool('Messages', 'Write to his teachers. Their answers come back here.', (P, st) => { const k = P.kids[st.kid], ms = (P.msgs || []).filter(m => m.sid === k.id);
+TOOLS.pmsgs = () => parentTool('Messages', 'Write to their teachers. Their answers come back here.', (P, st) => { const k = P.kids[st.kid], ms = (P.msgs || []).filter(m => m.sid === k.id);
  return sonPick(P, st.kid, 'data-son') + (k.teachers.length ? `<h3>Write to</h3><div class="tchips">${k.teachers.map((x, i) => `<button type="button" data-to="${esc(x.id)}" aria-pressed="${(st.to || k.teachers[0].id) === x.id}"><span class="tmed">${esc(initials(x.name))}</span>${esc(x.name)}</button>`).join('')}</div>
   <textarea class="tin" id="pmx" maxlength="600" rows="4" placeholder="Write your message about ${esc(k.first || k.name)}">${esc(st.draft || '')}</textarea>
-  <div class="tgo"><button type="button" class="gold" data-psend>Send</button><span class="tmsg" aria-live="polite">${st.sent ? 'Sent. Thank you!' : ''}</span></div>` : '<p class="tnone">No teachers are set up for his school yet.</p>')
+  <div class="tgo"><button type="button" class="gold" data-psend>Send</button><span class="tmsg" aria-live="polite">${st.sent ? 'Sent. Thank you!' : ''}</span></div>` : '<p class="tnone">No teachers are set up for their school yet.</p>')
   + (ms.length ? `<h3>Your messages</h3><div class="fmail">${ms.map(m => `<div class="fenv open"><div class="fhead" style="cursor:default"><span class="tmed">${esc(initials(m.to))}</span><span class="fwho"><b>To ${esc(m.to)}</b><small>${esc(new Date(m.at).toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'}))}</small></span>${m.reply ? '<span class="ftag done">Answered</span>' : `<span class="ftag">${m.read ? 'Read' : 'Sent'}</span>`}</div>
    <div class="fbody"><p class="ftext">${esc(m.text)}</p>${m.reply ? `<div class="freply"><b>${esc(m.reply.by)} answered</b><p>${esc(m.reply.text)}</p></div>` : ''}</div></div>`).join('')}</div>` : '');
 }, async (b, d, st, t, msg) => { const k = st.P.kids[st.kid];
@@ -921,16 +921,16 @@ TOOLS.pmsgs = () => parentTool('Messages', 'Write to his teachers. Their answers
  if ('psend' in d) { const tx = t.querySelector('#pmx').value; st.draft = tx; b.disabled = true; await papi('ppMessageTeacher', k.id, st.to || k.teachers[0].id, tx); st.draft = ''; st.sent = true; st.P = await parLoad(true); return; }
  return false; });
 const PRESETS = ['Time to take your medicine', 'Drink some water', 'Eat your lunch', 'Get ready, you are being picked up early today', 'Remember your homework', 'We are proud of you!'];
-const REPW = {daily:'Every day (not on Shabbos)', weekdays:'Monday to Friday', once:'Once, on a day', next:'Next time he signs in'};
+const REPW = {daily:'Every day (not on Shabbos)', weekdays:'Monday to Friday', once:'Once, on a day', next:'Next time they sign in'};
 const t12 = hm => { const [h, m] = String(hm || '').split(':').map(Number); return isNaN(h) ? '' : (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
-TOOLS.athome = () => parentTool('At Home', 'A reminder pops up on his screen at the time you pick, until he taps "Got it".', (P, st) => { const k = P.kids[st.kid], f = st.f || (st.f = {text:'', repeat:'daily', time:'13:00', date:P.today});
+TOOLS.athome = () => parentTool('At Home', 'A reminder pops up on their screen at the time you pick, until they tap "Got it".', (P, st) => { const k = P.kids[st.kid], f = st.f || (st.f = {text:'', repeat:'daily', time:'13:00', date:P.today});
  const mine = (k.notes || []).slice().sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
  return sonPick(P, st.kid, 'data-son') + `<h3>On ${esc(k.first || k.name)}'s screen</h3>${mine.length ? mine.map(n => `<div class="trow"><span class="pbell" aria-hidden="true">&#128276;</span><b>${esc(n.text)}</b><small>${n.repeat === 'next' || n.kind === 'note' ? REPW.next : (REPW[n.repeat] || '') + (n.repeat === 'once' && n.date ? ' on ' + esc(n.date) : '') + (n.time ? ' at ' + t12(n.time) : '')}${n.ack ? ' &middot; &#10003; seen' : ''}</small><button type="button" class="quiet" data-pdel="${esc(n.id)}">Remove</button></div>`).join('') : '<p class="tnone">No reminders yet.</p>'}
   <h3>New reminder</h3><input class="tin" id="prt" maxlength="240" placeholder="For example: Time to take your medicine" value="${esc(f.text)}">
   <div class="tchips" style="margin-top:8px">${PRESETS.map(x => `<button type="button" data-preset="${esc(x)}">${esc(x)}</button>`).join('')}</div>
   <h3>When</h3><div class="tchips">${Object.keys(REPW).map(r => `<button type="button" data-rep="${r}" aria-pressed="${f.repeat === r}">${REPW[r]}</button>`).join('')}</div>
   <div class="tchips" style="margin-top:8px">${f.repeat === 'next' ? '' : `<input type="time" class="tin fdate" id="prtm" value="${esc(f.time)}" aria-label="Time">`}${f.repeat === 'once' ? `<input type="date" class="tin fdate" id="prd" value="${esc(f.date)}" aria-label="Day">` : ''}</div>
-  <div class="tgo"><button type="button" class="gold" data-padd>Add reminder</button><span class="tmsg" aria-live="polite">${st.added ? 'Added. It will pop up on his screen.' : ''}</span></div>`;
+  <div class="tgo"><button type="button" class="gold" data-padd>Add reminder</button><span class="tmsg" aria-live="polite">${st.added ? 'Added. It will pop up on their screen.' : ''}</span></div>`;
 }, async (b, d, st, t, msg) => { const k = st.P.kids[st.kid], f = st.f, keep = () => { f.text = t.querySelector('#prt').value; const tm = t.querySelector('#prtm'), dt = t.querySelector('#prd'); if (tm) f.time = tm.value; if (dt) f.date = dt.value; };
  st.added = false;
  if (d.preset) { keep(); f.text = d.preset; return; }
@@ -949,7 +949,7 @@ const YC_AUTO = {core:[{t:'subj', k:'MATH', name:'Math'}, {t:'game', k:'sky', na
 const ADDON_K = ['SCI', 'SOC', 'COMP', 'ELEC', 'VOC', 'LIFE'], CORE_K = ['MATH', 'READ', 'LANG', 'SCI', 'SOC'];
 const SGN = {MATH:'Math', READ:'Reading', LANG:'Writing', SCI:'Science', SOC:'Social Studies', COMP:'Computing', ELEC:'Electives', VOC:'Trades', LIFE:'Life & Money'};   /* 1.0 SG_SUBJ, without Limudei Kodesh */
 TOOLS.classes = async (r, pre) => {   /* pre: {sid} from Find a boy: open straight on his card */
- const t = toolCard('My Classes', 'Every boy in your class: his level, what he mastered, where he is stuck.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
+ const t = toolCard('My Classes', 'Every student in your class: their level, what they mastered, where they are stuck.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
  const M = {cls:null, board:null, boy:null, card:null}; let C, CAT = {};
  body.innerHTML = '<p class="tnone">Opening...</p>';
  try { let cat; [C, cat] = await Promise.all([api('crClasses'), v2Cat()]); (cat || []).forEach(x => { CAT[x[0]] = x[1]; }); } catch (e) { body.innerHTML = '<p class="tmsg">The school did not answer. Try again in a minute.</p>'; return; }
@@ -961,7 +961,7 @@ TOOLS.classes = async (r, pre) => {   /* pre: {sid} from Find a boy: open straig
   let h = `<div class="tchips">${C.classes.map(c => `<button type="button" data-cls="${esc(c.id)}" aria-pressed="${M.cls === c.id}">${esc(c.name)} <small>&middot; ${c.sids.length}</small></button>`).join('')}</div>`;
   if (M.boy) { const k = M.card, b = (M.board.boys || []).find(x => x.id === M.boy) || {id:M.boy, name:nm(M.boy)};
    h += `<div class="tgo" style="margin:10px 0"><button type="button" class="quiet" data-back>&larr; Back to the class</button></div><div class="pson-top"><span class="tmed pbig">${esc(initials(b.name))}</span><div><h3 style="margin:0">${esc(b.name)}</h3><small class="tnone">${b.grade != null ? 'Grade ' + (b.grade || 'K') : ''}</small></div></div>`;
-   if (!k) h += '<p class="tnone">Opening his card...</p>';
+   if (!k) h += '<p class="tnone">Opening their card...</p>';
    else h += `<div class="pstats"><div><b>${k.mm || 0}</b><span>mastered this month</span></div><div><b>${k.mt || 0}</b><span>mastered in all</span></div><div><b>${b.yday || 0}</b><span>mastered yesterday</span></div></div>
     <h3>Subjects</h3><div class="psubj">${Object.keys(k.cells || {}).filter(x => SGN[x] && (k.cells[x].level || k.cells[x].status !== 'gray')).map(x => { const c = k.cells[x], d = SUBJ_DOT[c.status] || SUBJ_DOT.gray, nw = c.now && (CAT[c.now] || c.now); return `<div class="trow"><span class="pdot" style="background:${d[1]}"></span><b>${SGN[x]}</b><small>${c.level ? 'Level ' + c.level + ' &middot; ' : ''}${d[0]}${nw ? ' &middot; now: ' + esc(nw) : ''}</small></div>`; }).join('') || '<p class="tnone">No lessons yet.</p>'}</div>
     ${(b.stuck || []).length ? `<h3>Stuck on</h3>${b.stuck.map(s => `<div class="trow"><span class="ftag">${esc((BSUBJ.find(y => y[0] === s.k) || [0, s.k])[1])}</span><b>${esc(s.name)}</b><small>missed twice, not mastered yet</small></div>`).join('')}` : ''}`;
@@ -971,10 +971,10 @@ TOOLS.classes = async (r, pre) => {   /* pre: {sid} from Find a boy: open straig
   if (!M.board) { body.innerHTML = h + '<p class="tnone">Opening the class...</p>'; return; }
   if (M.board.err) { body.innerHTML = h + `<p class="tmsg">${esc(M.board.err)}</p>`; return; }
   const B = M.board.boys || [], stuckN = B.filter(b => b.stuck.length).length, readyN = B.filter(b => b.ready.length).length;
-  h += `<div class="pstats" style="margin-top:12px"><div><b>${B.length}</b><span>boys</span></div><div><b>${B.reduce((a, b) => a + (b.yday || 0), 0)}</b><span>lessons mastered yesterday</span></div><div><b>${stuckN}</b><span>stuck on a lesson</span></div><div><b>${readyN}</b><span>ready to move up</span></div></div>
-   <div class="mtable" role="table"><div class="mrow mh" role="row"><span>Boy</span>${BSUBJ.map(y => `<span>${y[1]}</span>`).join('')}<span>Yesterday</span><span>Needs you</span></div>
+  h += `<div class="pstats" style="margin-top:12px"><div><b>${B.length}</b><span>students</span></div><div><b>${B.reduce((a, b) => a + (b.yday || 0), 0)}</b><span>lessons mastered yesterday</span></div><div><b>${stuckN}</b><span>stuck on a lesson</span></div><div><b>${readyN}</b><span>ready to move up</span></div></div>
+   <div class="mtable" role="table"><div class="mrow mh" role="row"><span>Student</span>${BSUBJ.map(y => `<span>${y[1]}</span>`).join('')}<span>Yesterday</span><span>Needs you</span></div>
    ${B.map(b => `<button type="button" class="mrow" role="row" data-boy="${esc(b.id)}"><span class="mname"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</span>${BSUBJ.map(y => { const l = b.levels[y[0]]; return `<span class="mlv${b.ready.includes(y[0]) ? ' up' : ''}" data-l="${y[1]}">${l ? 'Level ' + l.lv : '&ndash;'}${b.ready.includes(y[0]) ? ' &#11014;' : ''}</span>`; }).join('')}<span data-l="Yesterday">${b.yday ? '&#11088; ' + b.yday : '&ndash;'}</span><span data-l="Needs you">${b.stuck.length ? b.stuck.map(s => `<span class="ftag">Stuck: ${esc(s.name.split(':')[0])}</span>`).join(' ') : b.ready.length ? '<span class="ftag done">Ready to move up</span>' : '<small class="tnone">Doing fine</small>'}</span></button>`).join('')}</div>
-   <p class="tnone" style="margin-top:8px">&#11014; ready to move up: his level is finished, or he got his last 3 lessons right the first time. Tap a boy for his card.</p>`;
+   <p class="tnone" style="margin-top:8px">&#11014; ready to move up: their level is finished, or they got their last 3 lessons right the first time. Tap a student for their card.</p>`;
   body.innerHTML = h;
  };
  body.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
@@ -986,13 +986,13 @@ TOOLS.classes = async (r, pre) => {   /* pre: {sid} from Find a boy: open straig
   if ('givework' in d) { const c = C.classes.find(x => x.sids.includes(sid)); TOOLS.give(null, {cls: c && c.id, only: sid}); return; }
   if (d.add && D) { const has = D.addons.some(x => x.k === d.add), core = D.core, adds = D.addAll.filter(x => !(x.t === 'subj' && x.k === d.add)); if (!has) adds.push({t:'subj', k:d.add});
    D.addAll = adds; D.addons = adds.filter(x => x.t === 'subj'); D.own = true; D.core = core; M.msg = ''; draw();
-   try { await api('ycSaveBucket', [sid], core, adds); M.msg = (has ? SGN[d.add] + ' taken off' : SGN[d.add] + ' added') + '. It opens after his list.'; } catch (er) { M.msg = String(er.message || er); loadDesk(sid); } draw(); return; }
+   try { await api('ycSaveBucket', [sid], core, adds); M.msg = (has ? SGN[d.add] + ' taken off' : SGN[d.add] + ' added') + '. It opens after their list.'; } catch (er) { M.msg = String(er.message || er); loadDesk(sid); } draw(); return; }
   if (d.core && D) { const has = D.core.some(x => x.t === 'subj' && x.k === d.core), core = has ? D.core.filter(x => !(x.t === 'subj' && x.k === d.core)) : [...D.core, {t:'subj', k:d.core}];
-   if (!core.length) { M.msg = 'He needs at least one thing on his list.'; draw(); return; }
+   if (!core.length) { M.msg = 'They need at least one thing on their list.'; draw(); return; }
    const adds = D.addAll.filter(x => !(x.t === 'subj' && x.k === d.core)); D.core = core; D.addAll = adds; D.addons = adds.filter(x => x.t === 'subj'); D.own = true; M.msg = ''; draw();
-   try { await api('ycSaveBucket', [sid], core, adds); M.msg = SGN[d.core] + (has ? ' taken off his list.' : ' added to his list.'); } catch (er) { M.msg = String(er.message || er); loadDesk(sid); } draw(); return; }
+   try { await api('ycSaveBucket', [sid], core, adds); M.msg = SGN[d.core] + (has ? ' taken off their list.' : ' added to their list.'); } catch (er) { M.msg = String(er.message || er); loadDesk(sid); } draw(); return; }
   if (d.away && D) { const tk = D.taken.find(x => x.doors.includes(d.away));
-   try { if (tk) { if (tk.sids.length > 1) { M.msg = 'That was taken from a few boys together. The teacher who took it can give it back.'; draw(); return; } D.acc = await api('ycGiveBack', tk.id); M.msg = 'Given back.'; }
+   try { if (tk) { if (tk.sids.length > 1) { M.msg = 'That was taken from a few students together. The teacher who took it can give it back.'; draw(); return; } D.acc = await api('ycGiveBack', tk.id); M.msg = 'Given back.'; }
     else { const u = new Date(); u.setDate(u.getDate() + 1); u.setHours(8, 0, 0, 0); D.acc = await api('ycTakeAway', {sids:[sid], doors:[d.away], until:u.getTime()}); M.msg = 'Taken away until tomorrow at 8:00.'; }
    } catch (er) { M.msg = String(er.message || er); } deskTaken(); draw(); return; }
   if ('newcode' in d) { try { M.code = {ask: (await api('sgFreeCode')).code}; } catch (er) { M.msg = String(er.message || er); } draw(); return; }
@@ -1003,12 +1003,12 @@ TOOLS.classes = async (r, pre) => {   /* pre: {sid} from Find a boy: open straig
    const all = mine ? mine.addons : YC_AUTO.addons; M.desk = {own: !!mine, core: mine ? mine.core : YC_AUTO.core, addAll: all, addons: all.filter(x => x.t === 'subj'), by: mine && mine.by, acc}; deskTaken(); } catch (er) { M.desk = {err: String(er.message || er)}; } if (M.boy === sid) draw(); }
  function boyDesk(b) { const D = M.desk, first = String(b.name || '').split(/\s+/)[0];
   let h = `<div class="bdesk"><div class="bdo"><button type="button" class="gold" data-givework>Give ${esc(first)} work</button><button type="button" class="quiet" data-newcode>New code</button></div>`;
-  if (M.code && M.code.ask) h += `<div class="bcode"><p>Give ${esc(first)} the new code <b>${esc(M.code.ask)}</b>? His old code stops working.</p><button type="button" class="quiet" data-codeyes>Yes, give it</button><button type="button" class="quiet" data-codeno>No</button></div>`;
-  if (M.code && M.code.done) h += `<div class="bcode done"><p>${esc(first)}'s new code</p><b class="bbig">${esc(M.code.done)}</b><small>Tell him. It works now.</small></div>`;
-  if (!D) return h + '<p class="tnone">Opening his list...</p></div>';
+  if (M.code && M.code.ask) h += `<div class="bcode"><p>Give ${esc(first)} the new code <b>${esc(M.code.ask)}</b>? Their old code stops working.</p><button type="button" class="quiet" data-codeyes>Yes, give it</button><button type="button" class="quiet" data-codeno>No</button></div>`;
+  if (M.code && M.code.done) h += `<div class="bcode done"><p>${esc(first)}'s new code</p><b class="bbig">${esc(M.code.done)}</b><small>Tell them. It works now.</small></div>`;
+  if (!D) return h + '<p class="tnone">Opening their list...</p></div>';
   if (D.err) return h + `<p class="tmsg">${esc(D.err)}</p></div>`;
   const other = D.core.filter(x => x.t !== 'subj');
-  h += `<h3>His list every day <small>(he does these first, at his level)</small></h3><div class="tchips">${CORE_K.map(k => `<button type="button" data-core="${k}" aria-pressed="${D.core.some(x => x.t === 'subj' && x.k === k)}">${SGN[k]}</button>`).join('')}${other.map(x => `<span class="ftag">${esc(x.name || '')}</span>`).join('')}</div><small class="tnone">${D.own ? 'His own list' + (D.by ? ', from ' + esc(D.by) : '') : 'The standard list for every boy'}.</small>
+  h += `<h3>Their list every day <small>(he does these first, at his level)</small></h3><div class="tchips">${CORE_K.map(k => `<button type="button" data-core="${k}" aria-pressed="${D.core.some(x => x.t === 'subj' && x.k === k)}">${SGN[k]}</button>`).join('')}${other.map(x => `<span class="ftag">${esc(x.name || '')}</span>`).join('')}</div><small class="tnone">${D.own ? 'Their own list' + (D.by ? ', from ' + esc(D.by) : '') : 'The standard list for every student'}.</small>
    <h3>Add-ons and electives <small>(open after his list is done)</small></h3><div class="tchips">${ADDON_K.filter(k => !D.core.some(x => x.t === 'subj' && x.k === k)).map(k => `<button type="button" data-add="${k}" aria-pressed="${D.addons.some(x => x.k === k)}">${SGN[k]}</button>`).join('')}</div>
    <h3>Taken away <small>(tap to take away until tomorrow; tap again to give back)</small></h3><div class="tchips">${(D.acc && D.acc.doors || []).filter(x => x.id !== 'all').map(x => { const off = D.taken.some(t => t.doors.includes(x.id)); return `<button type="button" data-away="${esc(x.id)}" aria-pressed="${off}" class="${off ? 'off' : ''}">${x.icon || ''} ${esc(x.name)}${off ? ' &middot; taken' : ''}</button>`; }).join('')}</div>
    <p class="tmsg" aria-live="polite">${esc(M.msg || '')}</p></div>`;
@@ -1043,7 +1043,7 @@ async function sheetPages(box, a) {   /* each page, with his pen strokes and typ
 }
 const WSTAT = {done:['Handed in', 'done'], started:['Still working', ''], 'new':['Not opened', '']};
 TOOLS.check = async () => {
- const t = toolCard('Check Work', 'The worksheets your boys handed in. Open one to see his page.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
+ const t = toolCard('Check Work', 'The worksheets your students handed in. Open one to see their page.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
  const K = {list:null, sheet:null, work:null, boy:null, ans:null, all:false};
  const load = async () => { body.innerHTML = '<p class="tnone">Opening...</p>'; try { K.list = (await api('ycSheets')) || []; } catch (e) { body.innerHTML = '<p class="tmsg">The school did not answer. Try again in a minute.</p>'; return; } draw(); };
  const draw = async () => {
@@ -1051,12 +1051,12 @@ TOOLS.check = async () => {
    body.innerHTML = `<div class="tgo" style="margin:0 0 10px"><button type="button" class="quiet" data-back="sheet">&larr; ${esc(K.work.sheet.title)}</button></div>
     <div class="pson-top"><span class="tmed pbig">${esc(initials(b.name))}</span><div><h3 style="margin:0">${esc(b.name)}</h3><small class="tnone">${a ? esc((WSTAT[a.status] || WSTAT.new)[0]) + (a.at ? ' &middot; ' + new Date(a.at).toLocaleString([], {weekday:'short', hour:'numeric', minute:'2-digit'}) : '') : 'Opening...'}</small></div>
     ${a && a.status === 'done' ? '<button type="button" class="quiet" data-reopen style="margin-left:auto">Give it back to fix</button>' : ''}</div><span class="tmsg" aria-live="polite"></span><div class="kpages" id="kpg"></div>`;
-   if (a) { if (!a.work) body.querySelector('#kpg').innerHTML = '<p class="tnone">He has not written anything yet.</p>'; else sheetPages(body.querySelector('#kpg'), a); }
+   if (a) { if (!a.work) body.querySelector('#kpg').innerHTML = '<p class="tnone">They have not written anything yet.</p>'; else sheetPages(body.querySelector('#kpg'), a); }
    return; }
   if (K.sheet) { const W = K.work;
    body.innerHTML = `<div class="tgo" style="margin:0 0 10px"><button type="button" class="quiet" data-back="list">&larr; All worksheets</button></div><h3 style="margin-top:0">${esc(K.sheet.title)}</h3>` + (!W ? '<p class="tnone">Opening...</p>' : (() => { const bs = W.boys || [], done = bs.filter(b => b.status === 'done');
     return `<div class="pstats"><div><b>${done.length}</b><span>handed in</span></div><div><b>${bs.length - done.length}</b><span>still working</span></div></div>
-     ${bs.length ? `<div class="fmail" style="margin-top:12px">${bs.map(b => `<button type="button" class="trow kboy" data-kboy="${esc(b.sid)}"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${b.at ? new Date(b.at).toLocaleString([], {weekday:'short', hour:'numeric', minute:'2-digit'}) : ''}</small><span class="ftag ${(WSTAT[b.status] || WSTAT.new)[1]}">${(WSTAT[b.status] || WSTAT.new)[0]}</span></button>`).join('')}</div>` : '<p class="tnone">No boy has opened it yet. Give it to a class in the Give Work room.</p>'}`; })());
+     ${bs.length ? `<div class="fmail" style="margin-top:12px">${bs.map(b => `<button type="button" class="trow kboy" data-kboy="${esc(b.sid)}"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${b.at ? new Date(b.at).toLocaleString([], {weekday:'short', hour:'numeric', minute:'2-digit'}) : ''}</small><span class="ftag ${(WSTAT[b.status] || WSTAT.new)[1]}">${(WSTAT[b.status] || WSTAT.new)[0]}</span></button>`).join('')}</div>` : '<p class="tnone">No student has opened it yet. Give it to a class in the Give Work room.</p>'}`; })());
    return; }
   const L = K.list.filter(s => K.all || s.mine);
   body.innerHTML = `<div class="tchips"><button type="button" data-all="0" aria-pressed="${!K.all}">My worksheets</button><button type="button" data-all="1" aria-pressed="${K.all}">Every teacher's</button></div>
@@ -1068,7 +1068,7 @@ TOOLS.check = async () => {
   if (d.back === 'list') { K.sheet = null; draw(); return; }
   if (d.back === 'sheet') { K.boy = null; draw(); return; }
   if (d.kboy) { K.boy = d.kboy; K.ans = null; draw(); try { K.ans = await api('ycSheetAnswer', K.sheet.id, d.kboy); } catch (er) { K.ans = {sheet:K.sheet, work:null, status:'new'}; } draw(); return; }
-  if ('reopen' in d) { if (!confirm('Give this worksheet back so he can fix it?')) return; b.disabled = true; try { K.work = await api('ycSheetReopen', K.sheet.id, K.boy); K.ans.status = 'started'; draw(); body.querySelector('.tmsg').textContent = 'Given back. He can fix it and hand it in again.'; } catch (er) { b.disabled = false; body.querySelector('.tmsg').textContent = String(er.message || er); } } });
+  if ('reopen' in d) { if (!confirm('Give this worksheet back so they can fix it?')) return; b.disabled = true; try { K.work = await api('ycSheetReopen', K.sheet.id, K.boy); K.ans.status = 'started'; draw(); body.querySelector('.tmsg').textContent = 'Given back. They can fix it and hand it in again.'; } catch (er) { b.disabled = false; body.querySelector('.tmsg').textContent = String(er.message || er); } } });
  load();
 };
 
@@ -1262,7 +1262,7 @@ TOOLS.prizes = () => kidRoom('Locked prizes', 'Real prizes you are saving for. E
    return `<div class="plock"><span class="semo" aria-hidden="true">${x.emoji}</span><div class="pmid"><b>${esc(x.name)}</b><div class="pbar"><i style="width:${p}%"></i></div><small>${w$(bal)} of ${w$(x.cents)} &middot; ${w$(x.cents - bal)} more${days ? ` &middot; about ${days} school day${days === 1 ? '' : 's'} at your pace` : ''}</small></div><span class="plk" aria-hidden="true">&#128274;</span></div>`; }).join('') : '<p class="tnone">You unlocked every prize. Amazing!</p>'}`;
 }, async (b, d) => { if (d.go) { TOOLS[d.go](); } return false; }, {pic:'/pics/world-r-room-money.webp'});
 const SHOUTK = {star:'&#11088;', reply:'&#128140;', shabbos:'&#128367;', torah:'&#128220;', goal:'&#127919;'};
-TOOLS.talk = () => kidRoom('Talk to my Rebbe', 'Write a note to your rebbe or teacher. His answer comes back here.', (D, st) => {
+TOOLS.talk = () => kidRoom('Talk to my Rebbe', 'Write a note to your rebbe or teacher. Their answer comes back here.', (D, st) => {
  const to = st.to || (D.staff[0] || {}).id;
  return `<h3>Write to</h3><select class="tin" id="tto">${D.staff.map(x => `<option value="${esc(x.id)}"${x.id === to ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
   <textarea class="tin" id="ttx" rows="4" maxlength="500" style="margin-top:8px" placeholder="Write your note here">${esc(st.draft || '')}</textarea>
@@ -1392,7 +1392,7 @@ function openPage(id) {
 function wireFind(p) { const box = p.querySelector('.rfind'); if (!box) return; const inp = box.querySelector('input'), res = box.querySelector('.rfres'); let boys = null;
  const show = () => { const q = inp.value.trim().toLowerCase(); if (!q || !boys) { res.innerHTML = ''; return; }
   const hit = boys.filter(b => b.name.toLowerCase().split(/\s+/).some(w => w.startsWith(q)) || b.name.toLowerCase().startsWith(q)).slice(0, 6);
-  res.innerHTML = hit.map(b => `<button type="button" data-fboy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('') || '<span class="tnone">No boy by that name in your classes.</span>'; };
+  res.innerHTML = hit.map(b => `<button type="button" data-fboy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('') || '<span class="tnone">No student by that name in your classes.</span>'; };
  inp.addEventListener('focus', async () => { if (!boys) { try { const C = await api('crClasses'); boys = (C.boys || []).slice().sort((a, b) => a.name.localeCompare(b.name)); } catch (e) { boys = []; } show(); } });
  inp.addEventListener('input', show);
  inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); const f = res.querySelector('[data-fboy]'); if (f) f.click(); } if (e.key === 'Escape') { inp.value = ''; show(); } });
@@ -1401,7 +1401,7 @@ function wireFind(p) { const box = p.querySelector('.rfind'); if (!box) return; 
 async function openRoom(h, p) {
  p.classList.add('room3d'); p.style.backgroundImage = `url(${h.head})`;   /* his room's picture is there from the first moment, never a black screen */
  p.innerHTML = `<canvas class="rcv" aria-hidden="true"></canvas><button type="button" class="quiet home">Home</button><button type="button" class="quiet rback" hidden>&#8249; Back</button>
-  <div class="rhead"><small class="rcrumb"></small><h1 class="rtitle"></h1></div>${h.id === '@hq' ? '<div class="rfind"><input type="search" placeholder="Find a boy" aria-label="Find a boy" autocomplete="off"><div class="rfres"></div></div>' : ''}
+  <div class="rhead"><small class="rcrumb"></small><h1 class="rtitle"></h1></div>${h.id === '@hq' ? '<div class="rfind"><input type="search" placeholder="Find a student" aria-label="Find a student" autocomplete="off"><div class="rfres"></div></div>' : ''}
   <button type="button" class="rarrow l" aria-label="Turn left">&#8249;</button><button type="button" class="rarrow r" aria-label="Turn right">&#8250;</button>
   <div class="rname" aria-live="polite"><b></b><span></span></div><div class="rlist"></div>`;
  document.body.appendChild(p); if (road) road.stop();
