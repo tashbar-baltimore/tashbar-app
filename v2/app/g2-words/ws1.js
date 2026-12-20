@@ -5,6 +5,15 @@ WSU({
 "id": "g2-ws1",
 "skill": "I can spell words with short a and short i.",
 "builds": "Grade 1 Word Study: short a (cat, hat) and short i (pin, sit)",
+"scene": { "pic": "/pics/ws-u01-fishtank.webp", "alt": "Dovid and Avi kneel by the class fish tank; Dovid puts in a plant, Avi holds a net",
+ "places": [ { "x": 17, "y": 30, "w": 26, "h": 30 }, { "x": 17, "y": 72, "w": 26, "h": 30 } ],
+ "at": { "x": 66, "y": 83, "w": 30 },
+ "grows": { "pieces": ["/pics/ws2-g-fish.webp"], "size": 4, "n": 10, "path": [[56, 50], [79, 60], 0],
+  "at": [[56, 53, 0], [70, 58, 0], [77, 51, 0], [61, 61, 0], [74, 63, 0], [65, 52, 0], [55, 59, 0], [68, 63, 0], [79, 57, 0], [60, 56, 0]] } },
+"reteach": { "way": "hear the middle sound with a picture: apple for short a, igloo for short i",
+ "teach": [
+  { "label": "apple", "title": "Say <em>apple</em>. Hear /a/? Now say <em>had</em>.", "parts": ["h", "a", "d"], "notes": ["/h/: <b>h</b>.", "The middle: /a/, like apple. <b>a</b>.", "/d/: <b>d</b>."], "end": "h-a-d: <b>had</b>. The middle is a." },
+  { "label": "igloo", "title": "Say <em>igloo</em>. Hear /i/? Now say <em>fix</em>.", "parts": ["f", "i", "x"], "notes": ["/f/: <b>f</b>.", "The middle: /i/, like igloo. <b>i</b>.", "/ks/: <b>x</b>."], "end": "f-i-x: <b>fix</b>. The middle is i." } ] },
 "groups": [
 {
 "bin": "short a (as in apple)",
@@ -131,7 +140,7 @@ WSU({
 "Why is it dark?"
 ]
 ],
-"sortSay": "Sort by the vowel sound.",
+"sortSay": "Sort by the middle sound.",
 "sortHint": "Say each word. Listen to the middle.",
 "hook": {
 "label": "The fish tank",
@@ -207,9 +216,9 @@ WSU({
 "notes": [
 "First sound: /w/. Write <b>w</b>.",
 "Middle sound: short i. Write <b>i</b>.",
-"Short vowel, then /l/ at the end? Write <b>ll</b>."
+"Short a or i, then /l/ at the end? Write <b>ll</b>."
 ],
-"end": "Short vowel, then l at the end: ll. will."
+"end": "Short i, then l at the end: ll. will."
 }
 ],
 "who": {
@@ -232,7 +241,7 @@ WSU({
 "right": 0,
 "why": "Short i, then l at the end: write <b>ll</b>. <b>will</b>.",
 "pay": "Avi used the ll rule!",
-"hint": "Short vowel, then l at the end: ll."
+"hint": "Short a or i, then l at the end: ll."
 },
 "we3": {
 "w": "fix",
