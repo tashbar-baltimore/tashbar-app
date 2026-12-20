@@ -21,8 +21,30 @@ const GEAR = [   /* things he keeps: a chapter finished upgrades his road, and t
   { id: 'lamps', ch: 'c2', name: 'Bridge lamps', what: 'A lamp lights at the end of every bridge.' },
   { id: 'fast', ch: 'c3', name: 'A faster cart', what: 'Your planks roll out faster.' },
   { id: 'eagle', ch: 'c4', name: 'An eagle friend', what: 'An eagle flies with you over the gaps.' },
-  { id: 'gold', ch: 'c5', name: 'Golden beams', what: 'Your beams shine like gold.' }
+  { id: 'gold', ch: 'c5', name: 'Golden beams', what: 'Your beams shine like gold.' },
+  /* M4 (GREAT-GAMES 7, 8): the later chapters give gear too; light and effects only (RULES 17) */
+  { id: 'stars', ch: 'c6', name: 'A star trail', what: 'Blue stars follow your cart over every bridge.' },
+  { id: 'beacon', ch: 'c7', name: 'Beacons', what: 'A beam of light shines up from every bridge you finish.' },
+  { id: 'fireworks', ch: 'c8', name: 'Fireworks', what: 'Fireworks fly over the market when you arrive.' },
+  { id: 'comet', ch: 'c9', name: 'A shooting star', what: 'Five right in a row sends a shooting star across the sky.' }
 ];
+/* M4 (GREAT-GAMES 1): every chapter moves the story on: who waits across this chapter's gaps, and the payoff when its last road opens.
+   Lines of 12 words or fewer; spoken by Reb Ezra at the start of each road of the chapter. */
+const CHSTORY = {
+  c1: ['The Meadow Valley boys cannot get to cheder.', 'The boys are in cheder!'],
+  c2: ['The baker’s flour is stuck across the gorge. No challah for Shabbos!', 'The flour is here. Challah for Shabbos!'],
+  c3: ['The woodcutters must get home before Shabbos.', 'The woodcutters are home for Shabbos!'],
+  c4: ['The water carriers at the falls need a road to the village.', 'Fresh water reaches every house!'],
+  c5: ['A chasan’s family must reach the wedding on the peaks.', 'Mazel tov! The family made it to the wedding!'],
+  c6: ['The whole sky is coming to the siyum at the summit.', 'Everyone reached the siyum at the summit!'],
+  c7: ['The shepherds on the Far Ridge lost their road home.', 'The shepherds and their sheep are home!'],
+  c8: ['The Cloud Citadel’s sefarim must reach the new shul.', 'The sefarim are in the new shul!'],
+  c9: ['The esrog seller is stuck on the peaks before Sukkos.', 'Every family has an esrog for Sukkos!'],
+  c10: ['The stars are out. The villages meet for Kiddush Levanah.', 'The villages bless the new moon together!'],
+  c11: ['The orchard island is the last one cut off.', 'Every island is joined. The sky is one again!']
+};
+/* M4 (GREAT-GAMES 7): each later chapter is a new place in the sky: its own light (day, gold, evening, a calm starry night) */
+const MOOD = { c7: 0.25, c8: 0.1, c9: 0.45, c10: 0.7, c11: 0.3 };
 
 let P = load();
 function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.lv) return p; } catch (e) {} return { lv: {}, miss: {}, crystals: 0, bridges: 0, seen: false }; }
@@ -93,7 +115,7 @@ function beamPic(a, b) { let o = '', x = 4; for (let i = 0; i < a + b; i++) { o 
 function map() {
   W.reset(); W.upgrades(gear()); W.shot('title'); S.speak('');
   const nx = nextLevel();
-  const gearL = GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Finish ' + CH[g.ch]) + '</span></li>').join('');
+  const nextG = GEAR.find(g => !has(g.id)), gearL = GEAR.filter(g => has(g.id) || g === nextG).map(g =>   /* M4: the gear he has, then only the next one to win */ '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Finish ' + CH[g.ch]) + '</span></li>').join('');
   ui.innerHTML = '<div class="sk-mappage"><div class="sk-mapcol"></div><div class="sk-side">' + bubble(['Next road: ' + nx.name + '.']) +
     '<div class="sk-next"><small>' + esc(CH[nx.ch]) + '</small><b>' + esc(nx.name) + '</b><span>' + P.bridges + ' bridges built · ' + P.crystals + ' crystals</span></div>' +
     go('Build the road') + '<h3>Your gear</h3><ul class="sk-gear">' + gearL + '</ul></div></div>';
@@ -148,9 +170,9 @@ function start(id) {
   W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
   ui.innerHTML = '<div class="sk-run"><div id="hud"></div><div class="sk-card" id="card"></div><div class="sk-banner" id="banner" hidden></div><div class="sk-panel" id="panel"></div><div class="sk-why" id="why" hidden></div></div>';
   hud();
-  const L = B.level(id), lines = ['Today’s road: ' + L.name + '.', 'Build ' + RUN + ' bridges to reach the market!'];
+  const L = B.level(id), cs = CHSTORY[L.ch], lines = [cs ? cs[0] : 'Build ' + RUN + ' bridges to reach the market!', 'Today’s road: ' + L.name + '.'];
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now build with it!'); }   /* the bridge from the lesson, once */
-  $('#card').innerHTML = '<div class="sk-intro">' + bubble(lines) + '</div>';
+  $('#card').innerHTML = '<div class="sk-intro">' + bubble(lines) + '</div>'; requestAnimationFrame(crysPlace);   /* M4: the chip sits under the intro card on a phone */
   S.speak(lines.join(' ')); W.talk(); W.shot('wide'); MUSIC.play('game-music-play');
   const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
 }
@@ -162,7 +184,8 @@ function banner(text, stay) { const b = $('#banner'); if (!b || (R && R.fix && !
 
 /* the chapter's last level is its boss road (GREAT-GAMES 2: a big final level that feels different): THE STORM GATE, its last bridges at night
    in lightning and wind. No timer comes with it: the fuse stays only on roads he has passed. */
-function bossRoad() { const L = B.level(R.lv), ch = B.levels.filter(l => l.ch === L.ch); return ch.length > 1 && ch[ch.length - 1].id === L.id; }
+function bossRoad() { const L = B.level(R.lv), ch = B.levels.filter(l => l.ch === L.ch), i = ch.findIndex(l => l.id === L.id);
+  return ch.length > 1 && (i === ch.length - 1 || (ch.length >= 9 && i === Math.floor(ch.length / 2) - 1)); }   /* M4: a long chapter (9+ roads) also gets a Storm Gate half way */
 function next() {
   if (!R || !$('#why') || R.fix) return;   /* SKY-R15 review: nothing re-deals the card while he builds it right */
   $('#why').hidden = true;
@@ -178,7 +201,8 @@ function next() {
   const crystal = (n % 3 === 2 || kind === 'market') && !again;
   W.crystalNext(crystal); W.newGap(it, kind);
   if (W.gustStep && W.gustStep() > 0) {}
-  W.dusk(n <= 11 ? 0 : (n - 11) / 8);
+  const m0 = MOOD[B.level(R.lv).ch] || 0; W.dusk(Math.max(m0, n <= 11 ? 0 : (n - 11) / 8));
+  if (B.level(R.lv).ch === 'c10' && n === 15 && !R.gate && !R.starry) { R.starry = true; W.night(true); W.calm(true); banner('The stars come out over the bridges!'); }   /* the Star Bridge: a calm night, no lightning */
   /* the turns are not all the same: "Who's right?" (two friends call a length, he taps the one who is right), "Pick the beam" (three
      beams on the cart), and THE STORM RUN after the surge (three gaps against a burning fuse); the Great Gap is typed, the boss */
   /* "Check the beam" (review 2: a new move): from chapter 2 on, a friend says how long he built it; he taps It fits, or Fix it and types the length */
@@ -188,7 +212,7 @@ function next() {
   if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner(R.practice ? 'The storm is coming! Build fast!' : 'The storm is coming! Keep building!'); }
   else if (n === 11 && R.rush) { banner('STORM RUN! Beat the fuse three times!'); SFX.page(); MUSIC.play('game-music-boss'); }
   else if (n === 11 && R.gale) { banner('The storm is close! Keep building!'); SFX.wind(); W.gust(3); MUSIC.play('game-music-boss'); }
-  else if (rest === 4 && bossRoad() && !R.gate) { R.gate = true; W.night(true); banner('THE STORM GATE! Night falls on the last bridges of the chapter!'); W.flash(); SFX.wind(); W.gust(4); MUSIC.play('game-music-boss'); }
+  else if (rest === 4 && bossRoad() && !R.gate) { R.gate = true; W.calm(false); W.night(true); banner('THE STORM GATE! Night falls on the last bridges of the chapter!'); W.flash(); SFX.wind(); W.gust(4); MUSIC.play('game-music-boss'); }
   else if (rest === 2) { banner(R.gate ? 'Through the storm: three beams to the market!' : 'The Great Gap! Three beams to the market!'); SFX.page(); MUSIC.play('game-music-boss'); }
   else if (R.move === 'who') { banner('Who’s right? Tap the friend with the right beam.'); }
   else if (R.move === 'pick') { banner('Pick the beam that fits!'); }
@@ -301,7 +325,7 @@ function right(it) {
   if ((it.secs <= FAST || !R.practice) && !it.again && W.grab()) { R.crystals++; P.crystals++; SFX.sparkle(); banner('You caught the crystal!'); } else W.lose();
   const d = W.storm(true); W.storm(true, d + 2.4);
   if (it.beatFuse) { W.storm(true, d + 5); banner('You beat the fuse! The storm falls back!'); }
-  else if (R.streak === 5 || R.streak === 10) banner(R.streak + ' in a row! The storm falls back!');
+  else if (R.streak === 5 || R.streak === 10) { banner(R.streak + ' in a row! The storm falls back!'); W.comet && W.comet(); }
   else if (R.streak === 3 || R.streak === 7 || R.streak === 13) { const w = STREAK[(streakW++) % STREAK.length]; banner(w + ' ' + R.streak + ' in a row!'); }   /* streak names change every time (ZOOM AND TRICKS) */
   save(); afterLand();
 }
@@ -370,10 +394,10 @@ function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.
 function finish() {
   const r = R; R = null; cur = null; armed = false;
   const n = RUN, ok = r.right, stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {}, L = B.level(r.lv);
-  const before = GEAR.filter(g => has(g.id)).map(g => g.id);
+  const before = GEAR.filter(g => has(g.id)).map(g => g.id), chWas = chDone(B.level(r.lv).ch);
   P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
-  const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0), win = pass;
+  const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0), win = pass, chNow = !chWas && chDone(L.ch) && CHSTORY[L.ch] ? CHSTORY[L.ch][1] : '';   /* M4: the chapter's payoff line when its last road opens */
   const html = '<h2>' + (pass ? 'The road is open!' : 'Good building!') + '</h2>' + S.finish(stars) +
     '<p class="sk-res">' + ok + ' of ' + n + ' beams right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + ' · <img src="/pics/game-crystal-flat.webp" alt="crystals" class="sk-crysi"> ' + r.crystals + '</p>' +
     '<p class="sk-res2">' + (pass ? esc(L.name) + ': done.' : 'Get ' + PASS + ' of ' + n + ' to open the road. Try again!') + '</p>' +
@@ -381,7 +405,7 @@ function finish() {
   const say = pass ? 'The road is open! ' + got.map(g => 'New gear: ' + g.name + '.').join(' ') : 'Good building! Get ' + PASS + ' right to open the road. Try again!';
   save(); W.upgrades(gear());
   /* GSHARED (GKIT.payoff): the road shown open with its villagers, the stars, one voice line; then the end card */
-  const pl = pass ? 'The road is open! The villagers can cross.' : 'Good building! Try again to open the road.';
+  const pl = chNow || (pass ? 'The road is open! The villagers can cross.' : 'Good building! Try again to open the road.');
   GKIT.payoff({ bg: pass ? '/pics/game-sky-open-2.webp' : '/pics/game-sky-dusk-1.webp', alt: pass ? 'Villagers wave across to the bridge builder' : 'Floating islands in the dusk sky', line: pl, stars: stars, go: 'Next', onDone: endCard });
   function endCard() {
   if (FROM) {   /* from a lesson: the gold button takes him back to it; he may play on first */
