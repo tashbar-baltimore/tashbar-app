@@ -25,8 +25,9 @@ Session: session_01XZmJ1bEH2v8bRuYzH2NKJY. Working branch `claude/brave-carson-l
    channels are lantern floats, no painted river pictures yet).
 3. When every point is 4+: add `half.js` lines for g4-math/efr5 (W1), mix5 (W2), dec5 (W3, also g3-math/dec3), afr5 (W4), and the
    `half.js` GAMES entry for 'river'; then chapter 2 (ufr6 mfr6 dfr6), chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8).
-4. Order ONE river world kit by email if the review asks for painted river art (river paintings for opening/payoff, a raft or river
-   boat with Yossi from behind, painted buoys).
+4. Picture kit GAME-RIVER-1 (8 pictures: title, 3 opening scenes, c1 payoff, horizon strip, river map, buoy texture) SENT by email
+   2026-12-20 (`docs/art-orders/GAME-RIVER-1.md`). When they arrive in the Art Inbox: check each against the order, add to art/ with
+   catalog rows, swap the stand-ins in game.js (PIC) and world.js (pano, buoy texture), map screen on game-river-map.
 
 ## Chapter 1 plan (decided 2026-12-20)
 **Name: The River Run.** Folder `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html), built like Snowline
