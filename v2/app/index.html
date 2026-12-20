@@ -1291,7 +1291,7 @@ function setToday() { if (!boy || boy.cls || boy.kind === 'staff') return;
  const d = boy.day, given = d ? [...d.core, ...d.addons].find(p => !p.done && p.L && !doneToday[p.L.id] && LESSONS.some(l => l.id === p.L.id)) : null;
  const L = given ? LESSONS.find(l => l.id === given.L.id) : myLessons().find(l => !doneToday[l.id]);
  boy.today = L ? {name: L.title, sub: L.subject + ' · ' + (L.skill || ''), L} : null;
- $('#t-name').textContent = boy.today ? boy.today.name : 'Coming to 2.0'; $('#t-sub').textContent = boy.today ? boy.today.sub : 'Your lessons move in as they are approved.'; }
+ $('#t-name').textContent = boy.today ? boy.today.name : ''; $('#t-sub').textContent = boy.today ? boy.today.sub : ''; }
 TOOLS.lesson = r => playLesson(r[6]);
 function playLesson(L) {
  if (!L) return; document.querySelector('.lplay')?.remove();
@@ -1339,7 +1339,7 @@ function enter(b) {
  boy = b; document.body.classList.toggle('locked', !!b.cls); $('#signin-ui').hidden = true; $('#home').hidden = false;
  $('#hi').textContent = hello(); $('#who').textContent = String(b.name || '').trim().split(/\s+/)[0] || 'Welcome';
  const m = $('#money'); if (!NO_MONEY && typeof b.money === 'number') { m.hidden = false; m.querySelector('span').textContent = usd(b.money); } else m.hidden = true;
- $('#t-name').textContent = b.today ? b.today.name : 'Coming to 2.0';
+ $('#t-name').textContent = b.today ? b.today.name : '';
  $('#t-sub').textContent = b.today ? b.today.sub : 'Your lessons move in as they are approved.';
  loadLessons().then(() => { if (boy === b) setToday(); });
  $('#mstep').hidden = true; if (b.kind === 'kid' && !b.cls) loadToday(b);   /* Lane 3: his work for today (royal/today.js) */
@@ -1403,13 +1403,13 @@ async function openRoom(h, p) {
  p.innerHTML = `<canvas class="rcv" aria-hidden="true"></canvas><button type="button" class="quiet home">Home</button><button type="button" class="quiet rback" hidden>&#8249; Back</button>
   <div class="rhead"><small class="rcrumb"></small><h1 class="rtitle"></h1></div>${h.id === '@hq' ? '<div class="rfind"><input type="search" placeholder="Find a boy" aria-label="Find a boy" autocomplete="off"><div class="rfres"></div></div>' : ''}
   <button type="button" class="rarrow l" aria-label="Turn left">&#8249;</button><button type="button" class="rarrow r" aria-label="Turn right">&#8250;</button>
-  <div class="rname" aria-live="polite"><b></b><span>Coming to 2.0</span></div><div class="rlist"></div>`;
+  <div class="rname" aria-live="polite"><b></b><span></span></div><div class="rlist"></div>`;
  document.body.appendChild(p); if (road) road.stop();
  const name = p.querySelector('.rname b'), note = p.querySelector('.rname span'), back = p.querySelector('.rback');
  /* layers: each place may hold more places (r[2]); tapping it opens the next layer, Back goes up one (HoS 2026-12-13: "layers and layers to click on") */
  const stack = [{name: h.name, rooms: h.id === '@today' && boy && !boy.cls ? withLessons(h.rooms) : h.rooms}], cur = () => stack[stack.length - 1];
  const today = h.id === '@today' && boy && boy.today ? boy.today : null, tIx = today ? Math.max(0, stack[0].rooms.findIndex(r => String(today.sub || '').toLowerCase().startsWith(r[0].toLowerCase()))) : 0;
- const status = i => { const r = cur().rooms[i]; if (!r) return ''; if (stack.length === 1 && today && i === tIx) return 'Today: ' + today.name; if (r[6]) return r[5]; if (r[4] && TOOLS[r[4]]) return 'Tap to open'; if (r[5]) return r[5]; if (r[2]) return r[2].length + ' to choose from'; return r[3] ? 'Coming to 2.0 · picture coming' : 'Coming to 2.0'; };
+ const status = i => { const r = cur().rooms[i]; if (!r) return ''; if (stack.length === 1 && today && i === tIx) return 'Today: ' + today.name; if (r[6]) return r[5]; if (r[4] && TOOLS[r[4]]) return 'Tap to open'; if (r[5]) return r[5]; if (r[2]) return r[2].length + ' to choose from'; return '\u{1F512}'; };   /* nothing in it yet: a small lock, no words about the app (fresh review 2026-12-20) */
  const pop = t => { note.textContent = t; note.classList.remove('pop'); void note.offsetWidth; note.classList.add('pop'); };
  const items = () => cur().rooms.map(r => ({name: r[0], pic: r[1]}));
  function show() { const L = cur(); p.querySelector('.rtitle').textContent = L.name; p.querySelector('.rcrumb').textContent = stack.length > 1 ? stack.slice(0, -1).map(x => x.name).join(' › ') : '';
@@ -1419,7 +1419,7 @@ async function openRoom(h, p) {
  function open(i) { const r = cur().rooms[i]; if (!r) return;
   if (r[2] && r[2].length) { stack.push({name: r[0], rooms: r[2], from: i}); show(); if (ring3) ring3.setItems(items(), 0); return; }
   if (r[4] && TOOLS[r[4]]) { if (ring3 && ring3.front !== i) ring3.goTo(i); TOOLS[r[4]](r); return; }
-  if (ring3 && ring3.front !== i) ring3.goTo(i); name.textContent = r[0]; setTimeout(() => { if (name.textContent === r[0]) pop(r[0] + ' is coming to 2.0'); }, ring3 ? 650 : 0); }
+  if (ring3 && ring3.front !== i) ring3.goTo(i); name.textContent = r[0]; }   /* a room with nothing in it yet stays shut (its lock shows); no "coming to 2.0" words */
  function up() { if (stack.length < 2) return; const L = stack.pop(); show(); if (ring3) ring3.setItems(items(), L.from || 0); }
  back.addEventListener('click', up);
  p.querySelector('.home').addEventListener('click', () => { closePage(); if (k1) { if (road) road.stop(); return; } if (road) (road.back || road.arrive)(); });   /* Lane 4: from My Jar back to his castle */ p.querySelector('.home').focus({preventScroll:true}); wireFind(p);
