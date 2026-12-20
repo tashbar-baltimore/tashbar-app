@@ -19,7 +19,7 @@ say: { necessary: 'ne + ces + sar + y: one c, two s', accommodate: 'ac + com + m
 groups: [
  { blank: '(.)\\1', bin: 'a double letter', tap: 'a double letter', tapSay: 'Tap the words with a hard double letter.', words: ['necessary', 'accommodate', 'embarrass', 'occasion', 'committee', 'recommend'] },
  { blank: '[ie][ie]', bin: 'ie or ei', tap: 'ie or ei', tapSay: 'Tap the words with ie or ei.', words: ['receive', 'believe', 'weird', 'seize', 'achieve', 'ceiling'] },
- { blank: 'a(?=rate$)|ite(?=ly$)|n(?=ment$)|i(?=lege$)', bin: 'a letter you hardly hear', tap: 'a quiet letter', tapSay: 'Tap the words with a letter you hardly hear.', words: ['separate', 'definitely', 'environment', 'government', 'privilege'] }
+ { blank: 'a(?=rate$)|ite(?=ly$)|n(?=ment$)|i(?=lege$)', bin: 'a letter you hardly hear', tap: 'a quiet letter', tapSay: 'Tap the words with a quiet letter.', words: ['separate', 'definitely', 'environment', 'government', 'privilege'] }
 ],
 SENT: {
  necessary: 'A warm coat is ___ in the snow.', accommodate: 'The hall can ___ two hundred guests.', embarrass: 'Please do not ___ him in front of the class.', occasion: 'A bar mitzvah is a happy ___.', committee: 'The ___ planned the school dinner.', recommend: 'I ___ this book; it is great.',

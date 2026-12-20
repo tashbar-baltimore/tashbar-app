@@ -9,7 +9,7 @@ scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums an
  grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
-id: 'g8-ws10', skill: 'I can spell ance and ence by the family word.', builds: 'Unit 9: ary, ery and ory', teams: 'ance|ence|ancy|ency',
+id: 'g8-ws10', skill: 'I can spell ance and ence words.', builds: 'Unit 9: ary, ery and ory', teams: 'ance|ence|ancy|ency',
 say: { importance: 'im + por + tance: from important', distance: 'dis + tance: from distant', tolerance: 'tol + er + ance: from tolerant', elegance: 'el + e + gance: from elegant', abundance: 'a + bun + dance: from abundant',
  confidence: 'con + fi + dence: from confident', excellence: 'ex + cel + lence: from excellent', patience: 'pa + tience: from patient', absence: 'ab + sence: from absent', silence: 'si + lence: from silent',
  vacancy: 'va + can + cy: from vacant', urgency: 'ur + gen + cy: from urgent', frequency: 'fre + quen + cy: from frequent', emergency: 'e + mer + gen + cy: from emergent',
@@ -17,7 +17,7 @@ say: { importance: 'im + por + tance: from important', distance: 'dis + tance: f
 groups: [
  { blank: 'ance$', bin: 'ance (from ant)', tap: 'ance', tapSay: 'Tap the words that end in ance.', words: ['importance', 'distance', 'tolerance', 'elegance', 'abundance'] },
  { blank: 'ence$', bin: 'ence (from ent)', tap: 'ence', tapSay: 'Tap the words that end in ence.', words: ['confidence', 'excellence', 'patience', 'absence', 'silence'] },
- { blank: '[ae]ncy$', bin: 'ancy or ency', tap: 'ancy or ency', tapSay: 'Tap the words that end in ancy or ency.', words: ['vacancy', 'urgency', 'frequency', 'emergency'] }
+ { blank: '[ae]ncy$', bin: 'ancy or ency', tap: 'ancy or ency', tapSay: 'Tap the words ending in ancy or ency.', words: ['vacancy', 'urgency', 'frequency', 'emergency'] }
 ],
 SENT: {
  importance: 'Rebbi spoke about the ___ of telling the truth.', distance: 'We could see the lighthouse far in the ___.', tolerance: 'A cactus has a high ___ for heat.', elegance: 'Zeidy dressed with ___ for the wedding.', abundance: 'The garden gave us an ___ of tomatoes.',
@@ -53,5 +53,5 @@ par: { who: 'Eli', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two 
 oops: { say: 'Akiva spelled distance as distence. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
  wrote: 'We saw the lighthouse in the <b>distence</b>.', opts: ['From distant: ant gives ance.', 'Distance ends in ency.', 'Distance has a double s.'], right: 0, n: 'ance',
  why: 'distant, <b>distance</b>.', pay: 'Keep the a!', w: 'distance' },
-done: { say: 'I can spell ance and ence by the family word!', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards', home: 'Say silent, then silence. Spell both.' }
+done: { say: 'I can spell ance and ence words!', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards', home: 'Say silent, then silence. Spell both.' }
 });

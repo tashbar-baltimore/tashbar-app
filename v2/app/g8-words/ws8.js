@@ -17,7 +17,7 @@ say: { column: 'col + umn: you hear the n in columnist', autumn: 'au + tumn: you
 groups: [
  { blank: 'n$', bin: 'silent n', tap: 'silent n', tapSay: 'Tap the words with a silent n.', words: ['column', 'autumn', 'solemn'] },
  { blank: 't(?=en$)', bin: 'silent t', tap: 'silent t', tapSay: 'Tap the words with a silent t.', words: ['soften', 'fasten', 'moisten'] },
- { blank: 'c(?=le$)|g(?=n$)', bin: 'silent c or g', tap: 'silent c or g', tapSay: 'Tap the words with a silent c or g.', words: ['muscle', 'malign', 'resign'] }
+ { blank: 'c(?=le$)|g(?=n$)', bin: 'silent c or g', tap: 'silent c or g', tapSay: 'Tap words with a silent c or g.', words: ['muscle', 'malign', 'resign'] }
 ],
 SENT: {
  column: 'Yoni writes a sports ___ in every issue of the paper.', autumn: 'Red leaves fall in the ___.', solemn: 'Yom Kippur is a ___ day.',
@@ -53,5 +53,5 @@ par: { who: 'Akiva', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a 
 oops: { say: 'Benny spelled malign as maline. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
  wrote: 'Do not <b>maline</b> a person with lies.', opts: ['Say malignant: you hear the g.', 'Malign ends in e.', 'Malign starts with n.'], right: 0, n: 'g',
  why: 'ma + lign: <b>malign</b>.', pay: 'The silent g!', w: 'malign' },
-done: { say: 'I can spell silent letters by their family words!', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns', home: 'Say soft, then soften. Which letter goes quiet?' }
+done: { say: 'I can spell words with silent letters!', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns', home: 'Say soft, then soften. Which letter goes quiet?' }
 });
