@@ -123,3 +123,7 @@ Fixed after it:
 - U1: a miss shows only the crate (no beams and blocks on the wagon); U1/U4 typed digits show in the card's slot (no '??').
 - Q2 '=' miss line: 'They are the same: 2,700.'; a finale card never counts more right than orders (stars too).
 Open: U1 crate is a code frame (a measuring model); c2 movement (yard still while boards are up); K6 shows the beam row because K6 has 10 + b orders.
+
+## Step: fresh review 5 (yard-m3-all-5.json, build cb5bb9630): c00 all 4, c0 4 3 4 4 4 4 4 4 4 4, c1 all 4, c2 4 3 3 3 4 4 4 4 4 4; teaches 4; no wrong answers
+Fixed after it: the mule is turned to face left and comes in from the right, in open ground (the treadwheel hid it); the great stone hangs between the piers just under the order card and lands on the footing in the gateway; in a finale each order sets Level K's big pieces and close camera (K8 at 1366); K8 never puts 10 on a wagon (a 10 shows as a beam marked 10); a U4 miss keeps the line plot up.
+Waits on art: order GAME-E5-5 (docs/art-orders/GAME-E5-5.md, SENT): the painted cornerstone (finMake('stone')) and the crate front (U1's crate, sliced like the wagon side). Then a fresh review 6.

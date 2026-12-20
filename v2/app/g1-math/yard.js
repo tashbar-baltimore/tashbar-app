@@ -77,7 +77,11 @@
   /* ---- pieces he puts or takes in the yard (the scene kind with op) ---- */
   Y.tray = function (n, x0, y0, dx, dy) { var s = []; dx = dx || 7.4; dy = dy || 12; for (var i = 0; i < n; i++) { var r = Math.floor(i / 5), c = i % 5; s.push([x0 + c * dx + (r >= 2 ? 5 * dx + 4 : 0), y0 + (r % 2) * dy]); } return s; };
   Y.row = function (n, x0, y, dx) { var s = []; for (var i = 0; i < n; i++) s.push([x0 + i * (dx || 7.6), y]); return s; };
-  Y.fruit = function (o) { o.kind = 'scene'; if (o.frame == null) o.frame = true; o.size = o.size || 6.4; return o; };
+  /* a wooden tray drawn under 10 places made by Y.tray(10, x0, y0, dx, dy), with a name tag above it (it.underHtml) */
+  Y.trayBox = function (x0, y0, dx, dy, label, size) { var sz = (size || 6.4) * 2, top = y0 - sz / 2 - 3, h = dy + sz + 6;
+    return '<div style="position:absolute;left:' + (x0 - dx / 2 - .6) + '%;top:' + top + '%;width:' + (5 * dx + 1.2) + '%;height:' + h + '%;background:rgba(150,92,40,.38);border:3px solid rgba(96,56,20,.75);border-radius:10px;box-sizing:border-box;pointer-events:none"></div>' +
+      (label ? '<span class="yd-tag" style="left:' + (x0 + 2 * dx) + '%;top:' + (top - 4) + '%">' + label + '</span>' : ''); };
+  Y.fruit = function (o) { css(); o.kind = 'scene'; if (o.frame == null) o.frame = true; o.size = o.size || 6.4; return o; };
   /* a "teach it again" helper: names the screens as PV.reteach does (the test robot reads them), then hands back */
   Y.again = function (back) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
     return { we: function () { window.__pv = { idx: -1, id: 'we9' }; }, back: function () { window.__pv = keep; back(); } }; };

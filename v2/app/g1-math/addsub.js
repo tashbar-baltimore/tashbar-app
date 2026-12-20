@@ -11,9 +11,10 @@
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var PIC = { end: '/pics/g1-sukkah-p7.webp', endAlt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah with challah, chicken and salads on the table' };
   var SL = Y.tray(10, 22, 66, 9.4, 15), PILE = { src: Y.PUMPKIN, x: 88, y: 86, w: 10, label: 'the pumpkin pile: put one pumpkin' };
+  var UNDER = Y.trayBox(22, 66, 9.4, 15, '', 8);
   var W = function (a, b, add) { return add ? a + ' and ' + b + ' more make <b>' + (a + b) + '</b>.' : a + ' take away ' + b + ' leaves <b>' + (a - b) + '</b>.'; };
   /* the engine's put or take (one way only), for the watch-me and together screens */
-  var one = function (a, b, add, say) { return Y.fruit({ op: add ? '+' : '-', a: a, b: b, n: add ? a + b : a - b, slots: SL, pieces: [Y.PUMPKIN], size: 8, pile: PILE,
+  var one = function (a, b, add, say) { return Y.fruit({ op: add ? '+' : '-', a: a, b: b, n: add ? a + b : a - b, slots: SL, pieces: [Y.PUMPKIN], size: 8, pile: PILE, underHtml: UNDER,
     say: say || (a + (add ? ' + ' : ' − ') + b + '. ' + (add ? 'Put ' : 'Take away ') + b + '.'), qsay: a + (add ? ' + ' : ' − ') + b + '. How many now?', short: a + (add ? ' + ' : ' − ') + b, why: W(a, b, add) }); };
   /* THE SIGN ACT: a pumpkins there; he may put (tap the pile) or take away (tap a pumpkin); Check when the pumpkins show the answer */
   var sign = function (a, b, add, say, why) { var ans = add ? a + b : a - b;
@@ -21,10 +22,10 @@
     it.draw = function (sc, head, finish, quiet) { var n = a;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="pmk">Check</button></div>');
       if ($('#pvsc')) $('#pvsc').classList.add('asking');
-      var draw = function () { var h = '';
+      var draw = function () { var h = UNDER;
         for (var i = 0; i < SL.length; i++) { var p = SL[i]; h += i < n ? '<button class="pv-pc tap" data-pm="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%;width:8%" aria-label="pumpkin ' + (i + 1) + '"><img src="' + Y.PUMPKIN + '" alt=""></button>' : '<span class="pv-slot" style="left:' + p[0] + '%;top:' + p[1] + '%;width:8%"></span>'; }
         h += '<button class="pv-pile" id="pmpile" style="left:' + PILE.x + '%;top:' + PILE.y + '%;width:' + PILE.w + '%;cursor:pointer" aria-label="' + PILE.label + '"><img src="' + PILE.src + '" alt=""></button>';
-        $('#pvspots').innerHTML = h; $('#rl').textContent = (quiet ? '' : n + ' pumpkins. ') + 'Tap the pile to put. Tap one to take.';
+        $('#pvspots').innerHTML = h; $('#rl').textContent = 'Tap the pile to put. Tap one to take.';
         $('#pmpile').onclick = function () { if (n >= 10) { PV.info('All 10 places are full.'); return; } n++; STAGE.tone([[520 + n * 25, .05, .08, 'triangle']]); draw(); };
         $$('[data-pm]').forEach(function (b) { b.onclick = function () { n--; STAGE.tone([[700 - n * 30, .05, .08, 'triangle']]); draw(); }; }); };
       $('#pmk').onclick = function () { if (n === a) { PV.info('Read the sign. Then put or take.'); return; } finish(n === ans, n, $('#pmk'), it.why); };

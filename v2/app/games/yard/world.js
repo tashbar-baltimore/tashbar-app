@@ -285,7 +285,7 @@ export async function createYard(canvas) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); s.scale.set(1.5, 0.66, 1); s.renderOrder = 9; return s; }
 
   let pay = null, fin = null;   /* the finale's prize (finaleStep) and its payoff (payoff()) */
-  function finMake(kind) { if (kind !== 'stone') return kind === 'cart' ? paint('game-e5-little-cart', 2.4, 1) : paint('game-e5-mule', 2.6, 997 / 921);
+  function finMake(kind) { if (kind !== 'stone') return kind === 'cart' ? paint('game-e5-little-cart', 2.4, 1) : paint('game-e5-mule', 2.6, 997 / 921, true);   /* the mule turned to face left: it comes in from the right, in open ground (the treadwheel stands on the left) */
     const g = new THREE.Group(), st = box(2.2, 1.0, 1.9, stoneM); st.position.y = 0.5; g.add(st);   /* the great stone: the gate's own dressed stone, bigger, on a rope from the crane */
     [-0.6, 0.6].forEach(x => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 6), ropeM); r.position.set(x * 0.7, 1.6, 0); r.rotation.z = -x * 0.5; g.add(r); });
     const up = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 20, 6), ropeM); up.position.y = 2.3 + 10; g.add(up); return g; }
@@ -414,7 +414,7 @@ export async function createYard(canvas) {
     /* M3 review 3 (story): a finale's payoff in the world: the little cart or the mule crosses the yard before the gate; the cornerstone comes down onto the gate's corner */
     if (fin) { const o = fin.o; if (fin.ty != null) o.position.y += (fin.ty - o.position.y) * Math.min(1, raw * 2); if (fin.tx != null) { const dx = fin.tx - o.position.x; o.position.x += dx * Math.min(1, raw * 2); o.position.y = Math.abs(dx) > 0.05 ? Math.abs(Math.sin(t * 9)) * 0.06 : 0; } }
     if (pay) { pay.t += raw; const e = Math.min(1, pay.t / pay.dur), k = e * e * (3 - 2 * e);
-      if (pay.stone) { pay.o.position.y = pay.y0 + (pay.y1 - pay.y0) * k; if (e >= 1 && !pay.hit) { pay.hit = true; pay.o.children.slice(1).forEach(c => { c.visible = false; }); dust(-2.25, 0.5, -9, 30); kick = 0.6; } }   /* landed: the ropes let go */
+      if (pay.stone) { pay.o.position.y = pay.y0 + (pay.y1 - pay.y0) * k; if (e >= 1 && !pay.hit) { pay.hit = true; pay.o.children.slice(1).forEach(c => { c.visible = false; }); dust(0, 0.5, -8.2, 30); kick = 0.6; } }   /* landed: the ropes let go */
       else { pay.o.position.x = pay.x0 + (pay.x1 - pay.x0) * k; pay.o.position.y = Math.abs(Math.sin(pay.t * 9)) * 0.06; }
       if (e >= 1 && (!pay.stone || pay.t > pay.dur + 8)) { scene.remove(pay.o); pay = null; } }
     wagons.forEach(w => { const dx = w.tx - w.x; w.x += dx * Math.min(1, raw * 2.4); w.g.position.x = w.x; if (w.tz != null) { w.z += (w.tz - w.z) * Math.min(1, raw * 2.4); w.g.position.z = w.z; } (w.g.userData.wheels || []).forEach(wh => { wh.rotation.y += 0; wh.rotation.z = -w.x / 0.5; }); });
@@ -514,12 +514,12 @@ export async function createYard(canvas) {
     keyIn() { return slots === LINTEL ? false : laid.length >= slots.length; },
     /* M3 review 4 (suspense): during a finale the prize comes closer with each right order: the little cart rolls in from the right, the mule from the left,
        the cornerstone comes down on its rope over the gate's corner; payoff() then finishes it */
-    finaleStep(kind, k) { k = Math.max(0, Math.min(1, k)); if (!fin || fin.kind !== kind) { this.finaleClear(); fin = { kind, o: finMake(kind) }; scene.add(fin.o); if (kind === 'stone') { fin.o.position.set(-2.25, 12, -9); } else { fin.o.position.set(kind === 'cart' ? 14 : -14, 0, -6); } }
-      const far = tallNow() ? 6 : 9.5, near = tallNow() ? 2.6 : 4.6; if (kind === 'stone') fin.ty = 4.2 - 2.9 * k; else fin.tx = (kind === 'cart' ? 1 : -1) * (far - (far - near) * k); },   /* in view on a Chromebook and a phone: the stone hangs over the gate's corner, lower with each right order */
+    finaleStep(kind, k) { k = Math.max(0, Math.min(1, k)); if (!fin || fin.kind !== kind) { this.finaleClear(); fin = { kind, o: finMake(kind) }; scene.add(fin.o); if (kind === 'stone') { fin.o.position.set(0, 12, -8.2); } else { fin.o.position.set(14, 0, -6); } }
+      const far = tallNow() ? 6 : 9.5, near = tallNow() ? 2.6 : 4.6; if (kind === 'stone') fin.ty = tallNow() ? 2.6 - 1.9 * k : 2.2 - 1.3 * k; else fin.tx = far - (far - near) * k; },   /* the stone hangs between the piers, under the order card */   /* in view on a Chromebook and a phone: the stone hangs over the gate's corner, lower with each right order */
     finaleClear() { if (fin) scene.remove(fin.o); fin = null; if (pay) scene.remove(pay.o); pay = null; },
     payoff(kind) { if (!fin || fin.kind !== kind) this.finaleStep(kind, 1); const o = fin.o; fin = null; if (pay) scene.remove(pay.o); pay = null;
       if (kind === 'stone') { pay = { o, stone: true, t: 0, dur: 2.6, y0: o.position.y, y1: 0.4 }; return; }
-      const cart = kind === 'cart'; pay = { o, t: 0, dur: 6, x0: o.position.x, x1: cart ? -8 : 8 }; },   /* the cart's shaft leads it left; the mule faces right */
+      pay = { o, t: 0, dur: 6, x0: o.position.x, x1: -8 }; },   /* both cross to the left */   /* the cart's shaft leads it left; the mule faces right */
     walkIn() { archPic.visible = true; laid.forEach(l => { l.m.visible = false; }); family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
     zoom(on) { zoomK = on ? 1.9 : 1; if (!on) combo = 0; }, trick() { startTrick(); }, onTrick(f) { onTrick = f; }, zooming() { return zoomK > 1; },
     lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
