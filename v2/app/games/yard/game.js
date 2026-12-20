@@ -26,7 +26,7 @@ const bossOf = race => race === true ? 'c1' : race;   /* start(null, true) is st
 const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', A6: 'the woodshed', A7: 'the scale house', A8: 'the rope store', A9: 'the tool rack', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
   C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash', D1: 'the market stalls', D2: 'the cobbler’s shop', D3: 'the school house', D4: 'the water tower', Q1: 'the quarry face', Q2: 'the stone scales', Q3: 'the quarry ramp',
   /* M3 seat (fresh review yard-m3-all): every level has a site, so every run ends, the plan opens and the opening names it */
-  K1: 'the sand box', K2: 'the toy shelf', K3: 'the little cart', K4: 'the bird house', K5: 'the garden steps',
+  K1: 'the sand box', K2: 'the toy shelf', K3: 'the little cart', K6: 'the swing', K7: 'the bench', K4: 'the bird house', K5: 'the garden steps',
   D5: 'the shul steps', D6: 'the spice shop', W1: 'the post office', W2: 'the inn', R1: 'the milestone', R2: 'the road sign', R3: 'the toll house',
   Q4: 'the stone sled', Q5: 'the cutting shed', Q6: 'the quarry office', Q7: 'the big pulley', Q8: 'the rock drill', Q9: 'the stone saw', X1: 'the pay table',
   X2: 'the order board', X3: 'the plan room', V1: 'the sharing tables', V2: 'the crate stacks', V3: 'the lime kiln', V4: 'the wagon line', V5: 'the long shed', V6: 'the great store',
@@ -564,7 +564,8 @@ function miss(it, el) {
       if (mine >= 0 && mine < 10000 && want < 10000 && mine === Math.floor(mine) && want === Math.floor(want)) { W.setLoad(0, mine, null, undefined, want); W.shot('miss'); W.relabel(0, fmt(it.sent), 'wrong'); }   /* his load, extras tumble off, ghosts where pieces are missing */
       else W.relabel(0, fmt(it.sent), 'wrong'); } }   /* too big for blocks: his number stays crossed out on the wagon's sign; the right one is on the card */
   if (op === 'stretch') { const g = dig(d[0]), mine = String(it.sent || '').split(' + ').map(Number); W.markPlace(0, [0, 1, 2].filter(p => g[p] * [100, 10, 1][p] && mine.indexOf(g[p] * [100, 10, 1][p]) < 0)); W.rock(0); loadLine = H.missSay(it, a); }
-  const board = boardMiss(it, a); if (board && !loadLine) loadLine = H.missSay(it, a);   /* M3 review 2: a board level keeps its board on screen, his wrong digits lit; the card is one short line */
+  const board = boardMiss(it, a); if (board && !loadLine) loadLine = H.missSay(it, a);
+  if (board && loadLine.indexOf('\n') >= 0) { const ls = loadLine.split('\n'), row = inp.rows ? [0, 1, 2].find(k => document.querySelector('[id^="nr-' + k + '-"].yd-cbad')) : undefined; loadLine = ls[row != null ? row : ls.length - 1]; }   /* one line: the board shows the rest (fresh review c) */   /* M3 review 2: a board level keeps its board on screen, his wrong digits lit; the card is one short line */
   const h = H.howTo(it), w = $('#why'); w.hidden = false; if (!board) $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : (op === 'stretch' || op === 'div') && it.sent ? 'You wrote ' + it.sent + '. ' : op === 'big' && it.sent ? 'You wrote ' + fmt(it.sent) + '. ' : '';
   loadLine = loadLine && commas(loadLine);
