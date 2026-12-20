@@ -24,7 +24,8 @@ Claim: lock branch `claude/claim-game-C-FOCUS`. Work lands on `claude/v2-all` (a
   first road says "Tap a lane to move the cart.". Not done: a second picture for the roadside friend (stand, then jump).
 
 ## Next step (exact)
-1. Look page for the HoS: claude/v2-all-look mirror refreshed (BUILDER-PROMPT step 7); tell the HoS one line:
+1. Look page for the HoS: a private artifact copy of the game (https://claude.ai/artifact/WMhKPJ7sr2UdPDmUf3bUXK, owner shares it), because the
+   claude/v2-all-look mirror (refreshed, step 7) times out in its test kit (the last 4 runs were cancelled at about 90 minutes), so #1479 posts no link. Tell the HoS:
    "The Fruit Cart is in the one spot: /all/ → The Fruit Cart."
 2. What the HoS sends back is fixed in the next pass.
 3. Going live: its own pull request to main (v2/ and art/ only) is opened only by a 2.0 seat allowed to (UPGRADE prompt says this
