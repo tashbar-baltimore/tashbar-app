@@ -1,10 +1,15 @@
-# Kriyah Kingdom seats (prompt: `docs/kriah/PROMPT.md`)
+# Kriyah Kingdom seats (prompt: `docs/kriah/FIX-PROMPT-2026-12-20.md`, newest; state: `docs/kriah/STATE-2026-12-20.md`)
 
-This table, on branch `claude/kriyah-board`, is the ONLY claim for Kriyah Kingdom work. Take the first OPEN seat, top to bottom (a seat quiet 2 hours may be taken over from its notes; if none, REVIEW). Prompt: `docs/kriah/PROMPT.md` (THE MAJOR UPGRADE, SHARPEN EVERYTHING, 2026-12-18; state: `docs/kriah/STATE-2026-12-18.md`). Write your session name and the date, commit and push to `claude/kriyah-board` before you start. Each seat writes only in its own files where it can; shared files (`app.js`, `site.css`, `brain.js`) get small, separate changes and an early merge of `origin/main`.
+This table, on branch `claude/kriyah-board`, is the ONLY claim for Kriyah Kingdom work. At most 4 seats are open. Take the first open one (GATE first); a seat quiet 2 hours may be taken over from its HANDOFF notes. Write your session and the UTC time, commit and push here before you start.
 
-**OPEN TONIGHT (HoS 2026-12-18: "line editing, going through everything again, proofreading, creating new curriculum").** After section 0
-of the prompt, take the first of these with no session in "Taken by", in this order: **LINE-EDIT, HEBREW-PROOF, MORE-READING, PRACTICE**
-(quiet since 2026-12-17 19:36: take it over from its HANDOFF notes), **LISTENER**. More sessions than seats: REVIEW (always open).
+| Seat | Job | Taken by | Where it works | Notes (done / exact next step / waits on) |
+|---|---|---|---|---|
+| GATE | FIX-PROMPT seat GATE: no going back (catch-up shown), even the lands, merge the Garden games, pegs demo hand | session_01BjtXCSFZuxpgE7zmeYfGrz (2026-12-20 16:42 UTC) | `claude/kriyah-system` | 16:42: started at step 1's open part (show C.catch as an optional catch-up). |
+| RECORDINGS | FIX-PROMPT seat RECORDINGS (unchanged from PROMPT.md) | open | `art/sounds/`, say.js REC | |
+| ONE-COURSE | FIX-PROMPT seat ONE-COURSE: INTO-2.0.md §8 from its next step | open | `claude/v2-all` | |
+| SHIP | FIX-PROMPT seat SHIP: after GATE, pre-live link, play list, FEEDBACK, the one PR | open (waits on GATE) | `claude/kriyah-system` | |
+
+## Older seats: every row below is closed 12-20, see STATE-2026-12-20
 
 | Seat | Job | Taken by | Where it works | Notes (done / exact next step / waits on) |
 |---|---|---|---|---|
