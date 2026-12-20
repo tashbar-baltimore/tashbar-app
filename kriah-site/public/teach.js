@@ -23,19 +23,41 @@ const SHAPE = {
   tzeirei: 'Two eggs, side by side!',
   cholam: 'A moon, up high on the left!',
   kubutz: 'Three stones, going down the slide!',
-  sheva: 'Two stones, one on top of the other!',
+  sheva: 'Two lanterns, one above the other!',
   chataf: 'A plank, and two stones beside it!'};
 const OBJ = Object.keys(SHAPE);
 // where the pieces stand in each room: [x, y] of a shield's middle, % of the 2048x1152 picture (clear of the lights, rooms.json, and of the card)
 const AT = {
-  fortress:  [[30, 44], [70, 44], [19, 44], [81, 44]],
+  fortress:  [[27, 60], [73, 60], [19, 44], [90, 44]],
   fortress2: [[8, 40], [92, 40], [21, 44], [79, 44]],
-  letters3:  [[6, 50], [94, 50], [17, 52], [83, 52]],
+  letters3:  [[27, 61], [73, 61], [84, 61], [16, 61]],
   tower:     [[11, 42], [89, 40], [24, 47], [76, 47]],
   tower2:    [[8, 48], [92, 50], [21, 52], [80, 58]],
   tower3:    [[8, 44], [92, 44], [21, 48], [79, 48]],
   bridge:    [[7, 46], [93, 46], [20, 46], [80, 46]],
-  secrets:   [[16, 46], [28, 40], [68, 52], [96, 56]]};
+  secrets:   [[16, 46], [28, 40], [68, 52], [96, 56]],
+  siddur:    [[19, 45], [88, 62], [7, 48], [78, 62]],
+  chumash:   [[7, 46], [93, 46], [19, 52], [81, 52]]};
+// the painted pieces (KRIAH-ROOMS-3, art/pics): each nekudah object, each land's own shield, and an object for a letter's sound
+const PAINT = {kometz:'kometz-table', pasach:'pasach-plank', chirik:'chirik-pearl', segol:'segol-nest', tzeirei:'tzeirei-eggs', cholam:'cholam-moon', kubutz:'kubutz-stones', sheva:'sheva-lanterns', chataf:'chataf-plank'};
+const SHIELDS = ['fortress','fortress2','letters3','tower2','tower3','bridge','secrets'];   // kk-teach-shield-<land>; the rest wear kk-icon-shield (kk-teach-shield-tower did not come)
+const DARK = ['secrets'];   // a dark shield face: the letter is written light
+// a thing whose name starts with the letter's sound (no Ayin, Tzadik, Fei or Suf yet: their pictures did not come or do not start with it)
+const SOUND = {'א':['avatiach','Avatiach, a watermelon'], 'בּ':['balonim','Balonim, balloons'], 'ג':['gevinah','Gevinah, cheese'], 'ה':['havdalah','Havdalah'],
+  'ו':['vered','Vered, a rose'], 'ז':['zayis','Zayis, an olive'], 'ח':['challah','Challah'], 'ט':['tallis','Tallis'], 'י':['yad','Yad, the Torah pointer'],
+  'ל':['lulav','Lulav'], 'מ':['matzah','Matzah'], 'נ':['ner','Ner, a candle'], 'ס':['sufganiyah','Sufganiyah, a doughnut'], 'פּ':['perach','Perach, a flower'],
+  'ר':['rimon','Rimon, a pomegranate'], 'שׁ':['shofar','Shofar']};
+// the Siddur Palace and the Chumash Hall (HoS 2026-12-20: "the basic davening that a young boy davens. Very simple, very clear ... and Chumash
+// should teach Bereshis ... First parak"): the first word of each tefillah and pasuk he has read, on a shield; tap: what it is
+const WORDS = {
+  siddur: [[57, 'מוֹדֶה', 'Modeh Ani! The first words a boy says when he wakes up.'],
+           [58, 'מֶלֶךְ', 'Melech chai v\'kayam: the King who lives forever!'],
+           [59, 'מַה טֹּבוּ', 'Mah Tovu! We say it walking into shul.'],
+           [60, 'תּוֹרָה', 'Torah Tziva! The first pasuk a little boy learns.']],
+  chumash: [[62, 'בְּרֵאשִׁית', 'Bereishis! The very first word of the Torah.'],
+            [63, 'אוֹר', 'Ohr means light. On day one, Hashem made light!'],
+            [64, 'רָקִיעַ', 'Rakia means the sky. That was day two!'],
+            [65, 'יַבָּשָׁה', 'Yabasha means dry land. That was day three!']]};
 const SIZE = 6.4;   // a shield's width, % of the picture's width
 const PREF = ['בּ','מ','ל','ד','נ','ר','ש','ג'];   // a nekudah land shows it under a letter he knows well
 
@@ -65,8 +87,9 @@ function obj(k, u){   // u: an id prefix (gradients are document-wide)
 
 /* ---- what this room teaches today: only what he has met ---- */
 const hebL = t => /[\u05D0-\u05EA]/.test(t);
-function pieces(u, i){
+function pieces(u, i, land){
   const Co = C(); if(!Co || u == null) return [];
+  if(WORDS[land]) return WORDS[land].filter(w => w[0] <= i).slice(-4).reverse().map(w => ({word: w[1], line: w[2]}));
   const K = Co.knownAfter(i), mine = Co.SEQ.filter(s => s.u === u).flatMap(s => s.n || []).filter(t => K.has(t));
   const letters = mine.filter(hebL), neks = mine.filter(t => OBJ.includes(t));
   const known = PREF.filter(l => K.has(l)), base = k => (known.length ? known[k % known.length] : 'בּ');   // a different letter he knows under each piece
@@ -74,7 +97,7 @@ function pieces(u, i){
   const out = [];
   if(letters.length){   // a letter land: his newest letters, each with the Kometz table under it, and one printed with its real mark
     const nk = K.has('kometz') ? 'kometz' : null, ls = letters.slice(-2).reverse();
-    ls.forEach(l => out.push({letter: l, nek: nk}));
+    ls.forEach(l => out.push({letter: l, nek: nk, sound: 1}));
     if(nk) out.push({print: ls[0] + MARK.kometz, letter: ls[0], nek: nk});
   } else {   // a nekudah land: each nekudah he has met under a letter he knows, then the newest one printed
     const ns = neks.slice(-3).reverse();
@@ -89,38 +112,53 @@ function pieces(u, i){
 let n = 0;
 function mount(F, o){
   unmount(F);
-  const key = o && o.land, list = pieces(o && o.u, o && o.i), spots = AT[key];
+  const key = o && o.land, list = pieces(o && o.u, o && o.i, key), spots = AT[key], art = o.art || 'art/';
   if(!spots || !list.length || !F) return null;
   const P = PG(), say = o.say || (() => {}), tap = o.tap || ((el, fn) => el.addEventListener('click', fn)), snd = o.snd || (() => {});
   const box = document.createElement('div'); box.className = 'kkteach'; F.appendChild(box);
   const els = list.map((p, k) => {
-    const g = document.createElement('div'); g.className = 'kkt' + (p.print ? ' print' : ''); n++;
-    const sh = document.createElement('button'); sh.className = 'kkts'; sh.setAttribute('aria-label', 'A letter on a shield');
-    sh.innerHTML = `<img src="${o.art || 'art/'}kk-icon-shield.webp" alt=""><b lang="he" dir="rtl">${p.print || p.letter}</b>`;
+    const g = document.createElement('div'); g.className = 'kkt' + (p.print ? ' print' : '') + (p.word ? ' word' : '') + (DARK.includes(key) ? ' dark' : ''); n++;
+    const painted = SHIELDS.includes(key), sh = document.createElement('button'); sh.className = 'kkts' + (painted ? ' painted' : ''); sh.setAttribute('aria-label', p.word ? 'A word on a shield' : 'A letter on a shield');
+    const txt = p.print || p.letter || p.word, len = [...txt.normalize('NFD')].filter(ch => /[\u05D0-\u05EA]/.test(ch)).length;
+    sh.innerHTML = `<img src="${art}${painted ? 'kk-teach-shield-' + key : 'kk-icon-shield'}.webp" alt=""><b lang="he" dir="rtl"${p.word ? ` style="font-size:calc(var(--s,90px)*${Math.min(.5, 1.5/len).toFixed(2)})"` : ''}>${txt}</b>`;
     g.appendChild(sh);
+    if(p.word){ tap(sh, () => { snd('tap'); g.classList.remove('hi'); void g.offsetWidth; g.classList.add('hi'); say(p.line, true); }); box.appendChild(g); return {g, at: spots[k % spots.length], word: 1}; }
     const nekLine = p.nek && P.neks[p.nek] && P.neks[p.nek].line, letLine = P.letters[p.letter] && P.letters[p.letter].line;
     tap(sh, () => { snd('tap'); g.classList.remove('hi'); void g.offsetWidth; g.classList.add('hi'); say(p.print ? (nekLine || letLine) : letLine, true); });
     if(!p.print && p.nek && OBJ.includes(p.nek)){
-      const ob = document.createElement('button'); ob.className = 'kkto ' + p.nek; ob.setAttribute('aria-label', SHAPE[p.nek]); ob.innerHTML = obj(p.nek, 'kt' + n);
+      const ob = document.createElement('button'); ob.className = 'kkto ' + p.nek + (PAINT[p.nek] ? ' painted' : ''); ob.setAttribute('aria-label', SHAPE[p.nek]);
+      ob.innerHTML = PAINT[p.nek] ? `<img src="${art}kk-teach-${PAINT[p.nek]}.webp" alt="">` : obj(p.nek, 'kt' + n);
       g.appendChild(ob); tap(ob, () => { snd('tap'); ob.classList.remove('hi'); void ob.offsetWidth; ob.classList.add('hi'); say(SHAPE[p.nek]); });
+    }
+    const so = p.sound && SOUND[p.letter];
+    if(so){   // beside the letter: a thing that starts with its sound
+      const w = document.createElement('button'); w.className = 'kktw'; w.setAttribute('aria-label', so[1]); w.innerHTML = `<img src="${art}kk-teach-${so[0]}.webp" alt="">`;
+      g.appendChild(w); const line = so[1] + '! It starts with ' + ((C() && C().NAME[p.letter]) || '') + '.';
+      tap(w, () => { snd('tap'); w.classList.remove('hi'); void w.offsetWidth; w.classList.add('hi'); say(line, true); });
     }
     box.appendChild(g); return {g, at: spots[k % spots.length]};
   });
   // a phone sees only the picture's middle (the card fills it): there two pieces stand small in the top corners, above the card, clear of the guide and Start
   function place(){ const W = innerWidth, H = innerHeight, sc = Math.max(W/PW, H/PH), ox = (W - PW*sc)/2, oy = (H - PH*sc)/2, sz = SIZE/100*PW*sc;
     let phone = 0;
-    els.forEach(({g, at}) => { let x = ox + at[0]/100*PW*sc, y = oy + at[1]/100*PH*sc, s = sz;
+    els.forEach(({g, at, word}) => { let x = ox + at[0]/100*PW*sc, y = oy + at[1]/100*PH*sc, s = sz;
       const out = x - s*.6 < 0 || x + s*.6 > W;
-      if(out){ if(phone >= 2){ g.hidden = true; return; } s = Math.min(Math.max(52, sz), W*.15); x = phone ? W - s*.7 : s*.7; y = (o.top || 128) + s*.5; phone++; }
-      g.hidden = false; g.style.left = x + 'px'; g.style.top = y + 'px'; g.style.setProperty('--s', s + 'px'); }); }
+      if(out){ if(phone >= 2){ g.hidden = true; return; } s = Math.min(Math.max(52, sz), W*.15); x = phone ? W - s*.7 : s*.7; y = (o.top || 128) + s*.5; phone++; g._dn = s*.9; } else g._dn = 0;
+      if(word) s *= 1.35;
+      g.hidden = false; g.classList.toggle('flip', x > W/2); g.style.left = x + 'px'; g.style.top = y + 'px'; g.style.setProperty('--s', s + 'px'); }); }
   // never under a button (the way out, the chest, the sound): a piece that touches one is hidden
   const clear = () => { const bs = [...F.querySelectorAll('.kkicon, .qx, .qchest, .qgo, .qmute, button')].filter(b => !box.contains(b)).map(b => b.getBoundingClientRect()).filter(r => r.width);
-    els.forEach(({g}) => { if(g.hidden) return; const q = g.getBoundingClientRect(); if(bs.some(r => q.left < r.right && r.left < q.right && q.top < r.bottom && r.top < q.bottom)) g.hidden = true; }); };
+    els.forEach(({g}) => { if(g.hidden) return; const hit = q => bs.some(r => q.left < r.right && r.left < q.right && q.top < r.bottom && r.top < q.bottom);
+      const cd = F.querySelector('.qcard'), cr = cd && cd.getBoundingClientRect(), bad = q => hit(q) || (cr && cr.width && q.left < cr.right + 12 && cr.left - 12 < q.right && q.top < cr.bottom + 12 && cr.top - 12 < q.bottom);   // a little air around the card
+      for(let k = 0; bad(g.getBoundingClientRect()); k++){   // a corner piece (phone) under a lamp: a little lower, while it stays above the card
+        if(!g._dn || k >= 3){ g.hidden = true; return; }
+        g.style.top = (parseFloat(g.style.top) + g._dn) + 'px'; }
+      g.querySelectorAll('.kktw').forEach(w => { const q = w.getBoundingClientRect(); w.hidden = q.left < 0 || q.right > innerWidth || hit(q); }); }); };
   const place2 = () => { place(); clear(); };
-  place(); setTimeout(clear, 50); addEventListener('resize', place2);
+  place(); setTimeout(clear, 50); setTimeout(place2, 1200); addEventListener('resize', place2);   // again once the card has slid in
   box._off = () => removeEventListener('resize', place2);
   return box;
 }
 function unmount(F){ const b = F && F.querySelector('.kkteach'); if(b){ if(b._off) b._off(); b.remove(); } }
-root.KriahTeach = {mount, unmount, pieces, obj, SHAPE, AT};
+root.KriahTeach = {mount, unmount, pieces, obj, SHAPE, AT, WORDS, SOUND, PAINT};
 })(typeof self !== 'undefined' ? self : this);

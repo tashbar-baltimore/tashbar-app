@@ -1,5 +1,5 @@
 Picture order KRIAH-ROOMS-3: Kriyah Kingdom, the teaching pieces (57 pictures)
-Status: SENT 2026-12-20 from the 08 account (Gmail thread 1a291a1c12a400e4) to the HoS image account (same address as KRIAH-GATE-1, not written here), with kk-room-tower2-wait-1/-2 and kk-icon-shield attached for the look. Written by ROOMS-ART (session 01RmCu9p). Pictures arrive in the Art Inbox.
+Status: ARRIVED 54 of 57 (2026-12-20 04:38-04:46 UTC, in the thread and the Art Inbox; all checked against the order and brought in by ROOMS-ART, tools/teach-intake.py). Not made yet (the image limit was reached): 23 kk-teach-ugah, 26 kk-teach-tzitzis, 33 kk-teach-shield-tower: asked again 2026-12-20 in the same thread, with four new objects 58-61 below. Two of my own lines were wrong (25 sefer does not start with Fei, 29 Shabbos candles do not start with Suf: no Hebrew word starts with those sounds): both kept in the library, not used. Before: SENT 2026-12-20 from the 08 account (Gmail thread 1a291a1c12a400e4) to the HoS image account (same address as KRIAH-GATE-1, not written here), with kk-room-tower2-wait-1/-2 and kk-icon-shield attached for the look. Written by ROOMS-ART (session 01RmCu9p). Pictures arrive in the Art Inbox.
 Plan: docs/kriah/WORLD-PLAN.md section 3 and docs/kriah/PROMPT.md section 6 (on branch claude/kriyah-board).
 
 Why (HoS 2026-12-20, his words): "Everything about each part of the journey should be pegging to the lesson. If they're learning nekudos, there should be nekudos art and eggs, and every type of [nekudah] should be embedded in the artwork and in the landscape. Everything that can should be teachable, while keeping it magnificent."
@@ -74,3 +74,9 @@ Every landscape has three to five blank banners or blank round signs on poles (p
 54. kk-land-siddur.png and 55. kk-land-siddur-spots.png, 56. kk-land-chumash.png and 57. kk-land-chumash-spots.png: the Siddur Hall and the Chumash Hall seen from outside, each with three blank round plaques (no nekudah shapes yet: the rebbe decides what these lands teach).
 
 Where they go: A and C replace the drawings in teach.js (the same shapes); B stands in the land's room beside the letter's shield (a tap says the letter's memory line); D is for the walk to each land (seat WORLD) and the kingdom map. Each piece is checked against its line, by eye, before it goes into art/pics.
+
+ADDED 2026-12-20 (asked in the same thread with the three re-asks): objects for letters that had none (each 512 x 512, transparent, alone, seen from the front, no writing).
+58. kk-teach-dag.png (Daled): one shiny silver-blue fish, swimming to the side.
+59. kk-teach-keser.png (Kaf): a gold crown with round jewels on its points (no crosses and no stars).
+60. kk-teach-kiddush-cup.png (Kuf): a silver Kiddush cup on a small round base, filled with red grape juice.
+61. kk-teach-tapuach.png (Tuf): one shiny red apple with a green leaf.

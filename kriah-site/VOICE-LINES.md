@@ -187,8 +187,42 @@ A tap on a letter's shield says that letter's peg line, and a tap on a printed m
 | teach-tzeirei | Two eggs, side by side! |
 | teach-cholam | A moon, up high on the left! |
 | teach-kubutz | Three stones, going down the slide! |
-| teach-sheva | Two stones, one on top of the other! |
+| teach-sheva | Two lanterns, one above the other! |
 | teach-chataf | A plank, and two stones beside it! |
+
+The Siddur Palace and the Chumash Hall (HoS 2026-12-20: "the basic davening that a young boy davens. Very simple, very clear ... Chumash should teach Bereshis ... First parak"): a shield with the first word of each tefillah or pasuk he has read. These name Hebrew words, so only the rebbe says them (the scroll shows "Grown-up: read it to him" until he records them).
+
+| id | Line |
+|---|---|
+| teach-word-modeh | Modeh Ani! The first words a boy says when he wakes up. |
+| teach-word-melech | Melech chai v'kayam: the King who lives forever! |
+| teach-word-mahtovu | Mah Tovu! We say it walking into shul. |
+| teach-word-torah | Torah Tziva! The first pasuk a little boy learns. |
+| teach-word-bereishis | Bereishis! The very first word of the Torah. |
+| teach-word-ohr | Ohr means light. On day one, Hashem made light! |
+| teach-word-rakia | Rakia means the sky. That was day two! |
+| teach-word-yabasha | Yabasha means dry land. That was day three! |
+
+A thing that starts with the letter's sound, beside the letter's shield in its land (KRIAH-ROOMS-3; tap: "<name>! It starts with <letter>."). Rebbe only (Hebrew names).
+
+| id | Line |
+|---|---|
+| teach-sound-alef | Avatiach, a watermelon! It starts with Alef. |
+| teach-sound-beis | Balonim, balloons! It starts with Beis. |
+| teach-sound-gimmel | Gevinah, cheese! It starts with Gimmel. |
+| teach-sound-hei | Havdalah! It starts with Hei. |
+| teach-sound-vov | Vered, a rose! It starts with Vov. |
+| teach-sound-zayin | Zayis, an olive! It starts with Zayin. |
+| teach-sound-ches | Challah! It starts with Ches. |
+| teach-sound-tes | Tallis! It starts with Tes. |
+| teach-sound-yud | Yad, the Torah pointer! It starts with Yud. |
+| teach-sound-lamed | Lulav! It starts with Lamed. |
+| teach-sound-mem | Matzah! It starts with Mem. |
+| teach-sound-nun | Ner, a candle! It starts with Nun. |
+| teach-sound-samech | Sufganiyah, a doughnut! It starts with Samech. |
+| teach-sound-pei | Perach, a flower! It starts with Pei. |
+| teach-sound-reish | Rimon, a pomegranate! It starts with Reish. |
+| teach-sound-shin | Shofar! It starts with Shin. |
 
 ### Waiting for the rebbe's recordings (Hebrew inside; never a machine)
 - The memory-picture lines ("Name. Thing. sound!", `pegs.js`) with "Say it 3 times!".
