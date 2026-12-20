@@ -38,5 +38,17 @@ Seat M4, session_01Ub8m74rdbD4AdrvAk2kRrp, lock `claude/claim-math-M4`, taken 20
 - Story (3 -> waits on pictures): the stand-in payoff paintings in another style (c2, c6, c9, c10) are out; c11 keeps the game's own title painting. Order GAMES-SKY-7 (11 payoff scenes) EMAILED to the image account 2026-12-20 11:20 UTC (11 and 10 first). WAITS: the pictures in the Art Inbox.
 - Small: ES card reads "Square number just below".
 
+## 2026-12-20 12:30 UTC: the HoS upgrade (UPGRADE-PROMPT-2026-12-20, F1 "It teaches")
+- Ingredient 11 self-score 4: 15 of 20 turns are typed beams (no passing by taps; Who's right / Pick are 3 of 5 tap turns, check is 1); a miss shows the beam short or long by N planks with the fact and the lesson's step; the levels climb by chapter with 4 of 20 beams from passed levels (most missed first).
+- Added: the same kind of mistake twice in one road (same level and card kind, `SKYHELP.kind`) brings the teaching back after he builds it right: "The same mistake again. Let's look at how." + the steps + an example, "Keep building", and from a lesson "Back to the lesson" (`teachAgain` in game.js). Looked at PU 1366 and A3 390, 0 page errors.
+- F2 (lesson-game pairs) for my M6 levels: each level was written from its lesson's own method and oops; still to play each lesson then its level side by side.
+
+## 2026-12-20 13:00 UTC: M2's ingredient-11 review of the shared game (sky-m2-levels-rev.json rev2): 3 gaps, all fixed
+- A miss now shows the level's own why line under the card (`.sk-whyline`, it.w for worked cards, the first step for facts), by the fallen beam, and says it aloud.
+- Send-back: done above (teachAgain).
+- A short level never repeats a card in one road: it deals its own cards once, then earlier skills (the 4 levels before) are mixed in.
+- game-mistakes G7c on D1 (random): `choices` never leaves the right beam as the only long one; game-mistakes sky clean 3 of 3 runs. Sky test run 10: FAILS 0, OKS 15.
+
 ## Next step
+- Sky test run 9 (send-back): FAILS 0, OKS 15 (2 roads show the teaching coming back). Next: fresh review of ingredient 11 + story/new + feel/pair. F2: play lesson then level for EQ OE PT EL AZ PU RO SD BX ES PY.
 - Sky test run 7 on this code: FAILS 0, OKS 15. Then a fresh re-score of "something new" (and the rest). When GAMES-SKY-7 arrives: check each, add to art/ with catalog rows, point CHPIC c1-c11 at game-sky-pay-<ch>, look at 1366 and 390, ask a re-score of story.

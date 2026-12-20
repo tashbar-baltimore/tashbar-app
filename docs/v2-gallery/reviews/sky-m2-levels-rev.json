@@ -759,5 +759,395 @@
       "TW"
     ],
     "answers_wrong": 0
+  },
+  "rev2": {
+    "date": "2026-12-20, after the M2 fixes (1ad2d7a10) and the second rungs (ce5727968)",
+    "method": "Pulled claude/v2-all. Worked every rung-2 item by hand: 115 items in CH2 QU2 SI2 RD2 MV2 PA2 CS2 BP2 TW2 (answer, why, SKYHELP.howTo example, friend's beam). Re-ran all 9 rung-1 levels (199 items) to check the fixes. Read game.js for the climb (end card 'Play on' → the next unpassed level with the same skill; from a lesson, ?skill= opens the first unpassed rung), the mixed review (pickRun: passed earlier levels, weighted by misses) and the miss path. game-mistakes.js sky-bridges: only G7c on D1, nothing in M2.",
+    "answers_wrong_total": 0,
+    "rung1_fixes": {
+      "confirmed": [
+        "CH: lesson words ('Chance of red', 'Chance of gold 1 in 4. About {in} golds'), help step, the bag example (3 red, 17 blue)",
+        "QU: the distance example (−7 to 6 = 13), quadrant examples from another quadrant, the clockwise friend's beam (2↔4), points shuffled",
+        "SI: the years beam (interest ÷ rate), 'in the bank' spoken",
+        "RD: the step (1 ÷ 15), no repeated facts, first-digit beam on /99, '7/{in}' cards with the 10 beam",
+        "MV: 'the coordinate that stays' cards, a y-axis example, 'the point zero, zero'",
+        "PA: 45/55, outside angles no longer 120 three times, the 105° example",
+        "CS: r 7 h 2 (beam 28)",
+        "BP: lists out of order, three 'more spread out' cards, IQR no longer 9 three times",
+        "TW: 15/17 and the column % answers (75 now twice)"
+      ],
+      "still_open": [
+        "CH rung 1, items 8-13 ('Chance of rain 30%. No rain = {in}%'): help.js EXK.CH has /no rain/, lower case, so it never matches 'No rain'. These cards fall back to the shirts example '6 shirts, 4 pants'. Fix: /[Nn]o rain/."
+      ]
+    },
+    "ingredient_11_parts": [
+      "same skill and numbers as its lesson",
+      "every round needs the skill",
+      "a wrong answer shows why (level: the why line; game: shows it with the picture)",
+      "the same mistake twice sends him back (game)",
+      "it climbs",
+      "earlier skills come back"
+    ],
+    "shared_game_parts": {
+      "why_shown_by_game": {
+        "score": 2,
+        "why": "SHARED (M4, game.js miss()/fixMode()): after a miss the banner shows only the card with the answer filled in ('3 planks short! 0.333... = 1/3.') and speaks steps[0]. The level's own why line (item[4], e.g. 'One year: 4% of 500 = 20. × 3 = $60.') is never shown in play, and SKYHELP.why() (the picture) is not called. The levels hold a right, plain why for every item; the game must show it with a picture."
+      },
+      "send_back_by_game": {
+        "score": 1,
+        "why": "SHARED (M4): nothing sends him back. P.miss only weights which passed levels come back in review. 'The same mistake twice opens the lesson's teaching for that mistake' is not built. The levels can feed it: each item's d[5] is its likely mistake, but no item is tagged with the lesson part that teaches that mistake."
+      }
+    },
+    "note_on_scoring": "level_part = the lowest of the parts the levels own. with_game = ingredient 11 as a boy meets it now: it cannot be above 2 while the game does not show the why and has no send-back (M4's job).",
+    "skills": {
+      "CH": {
+        "rungs": "CH (26) → CH2 (15)",
+        "parts": {
+          "same_skill": {
+            "score": 5,
+            "why": "Chance as a percent, 'not', outcomes of two events (two dreidels, coin and dreidel, the lesson's own), about how many."
+          },
+          "every_round": {
+            "score": 4,
+            "why": "Typed answers, no guessing. CH2 has 15 items for a 20-bridge run, so some come twice in one run."
+          },
+          "why_level": {
+            "score": 4,
+            "why": "All right and short."
+          },
+          "climbs": {
+            "score": 4,
+            "why": "Stories (pens, glasses, dreidel, snow days), outcomes of two events, 200 picks from a bag."
+          },
+          "earlier_skills": {
+            "score": 4,
+            "why": "Percent of a number, fraction to percent, ratio (5 of 15)."
+          }
+        },
+        "level_part": 4,
+        "with_game": 2,
+        "plain_words": {
+          "score": 1,
+          "why": "CH2 step 2: 'About how many: tries ÷ the 1 in.' This is the same unclear line already fixed on rung 1. Also the CH2 card '25 boys, 5 wear glasses. Chance = {in}%' does not say chance of what."
+        },
+        "beams": "Real, except CH2 items 9-10 ('25% of 80', '30% of 60'), where the friend types the percent (25, 30): weak.",
+        "help": "No give-aways. Wrong kind: CH2 items 0-1 (pens, glasses) get the hats-and-scarves example; item 2 (dreidel gimmel) gets the ratio example.",
+        "fixes": [
+          "help.js EXS.CH2 step: 'About how many: tries ÷ the 1 in.' → 'About how many: tries ÷ 4 for a 1 in 4 chance.'",
+          "bank.js CH2 item 1 card: '25 boys, 5 wear glasses. Chance of glasses = {in}%'",
+          "help.js EXK.CH2: add [/Chance of/, 'Example: 7 of 28 pens are red. 7 ÷ 28 = 1/4 = 25%.'] (or numbers no card has, e.g. 6 of 30 = 20%) ahead of the outfits match",
+          "help.js EXK.CH (rung 1): /no rain/ → /[Nn]o rain/"
+        ],
+        "verdict": "Fix first (plain words)"
+      },
+      "QU": {
+        "rungs": "QU (22) → QU2 (14)",
+        "parts": {
+          "same_skill": {
+            "score": 4,
+            "why": "Across zero, same side, inequality most/fewest, quadrant by moves."
+          },
+          "every_round": {
+            "score": 4,
+            "why": "Typed. QU2 has 14 items for a 20-bridge run."
+          },
+          "why_level": {
+            "score": 4,
+            "why": "Right and plain."
+          },
+          "climbs": {
+            "score": 4,
+            "why": "Shul and home on a map, temperature, diver, rectangle sides, seats."
+          },
+          "earlier_skills": {
+            "score": 4,
+            "why": "Adding integers, minus a minus, one-step equations."
+          }
+        },
+        "level_part": 4,
+        "with_game": 2,
+        "plain_words": {
+          "score": 4,
+          "why": "Clear. The spoken '8 minus minus 4' could be '8 take away minus 4' to match the lesson; optional."
+        },
+        "beams": "Real, except QU2 item 2 (diver at −12 m, answer 12): the beam 13 is no real mistake. Use 24 (counts both ways) or 0.",
+        "help": "Right kind, no give-aways.",
+        "fixes": [
+          "Optional: bank.js QU2 diver beam 13 → 24."
+        ],
+        "verdict": "Pass (levels); game parts open"
+      },
+      "SI": {
+        "rungs": "SI (21) → SI2 (13)",
+        "parts": {
+          "same_skill": {
+            "score": 5,
+            "why": "I = P·r·t, total, rate (from a total that grew), years, months (the lesson's 'Months to years first')."
+          },
+          "every_round": {
+            "score": 4,
+            "why": "Typed. 13 items for a 20-bridge run."
+          },
+          "why_level": {
+            "score": 4,
+            "why": "Right and short."
+          },
+          "climbs": {
+            "score": 5,
+            "why": "Named boys, $1,500 and $2,000, 6 and 18 months, rate from a grown total."
+          },
+          "earlier_skills": {
+            "score": 4,
+            "why": "Percent of, percent off, percent up, unit price, maaser. These are 6 of 13: nearly half the rung is not interest. Keep at most 4."
+          }
+        },
+        "level_part": 4,
+        "with_game": 2,
+        "plain_words": {
+          "score": 4,
+          "why": "Clear. SI2 step 'One year: the rate of the money saved.' reads better as 'One year: the rate (%) of the money saved'; optional."
+        },
+        "ribbis_frame": "Holds on rung 2. Every interest line is the bank paying a boy on his savings ('Moshe saves 250 dollars in the bank', 'His 800 dollars in the bank grew'). No lending, borrowing, loan or owing. Maaser is giving. Whether the topic is taught stays a rebbe's call.",
+        "beams": "Real (one year only, interest only, forgot ÷ years, 100 ÷ 5, 5 × 6, +10 for up 10%).",
+        "help": "Right kind, no give-aways.",
+        "fixes": [
+          "Optional: swap two of SI2's six plain-percent items for interest stories (e.g. 'Dovid: $750 at 4%, 3 years. Interest = ${in}', 90)."
+        ],
+        "verdict": "Pass (levels); game parts open"
+      },
+      "RD": {
+        "rungs": "RD (20) → RD2 (12)",
+        "parts": {
+          "same_skill": {
+            "score": 5,
+            "why": "The lesson's own harder numbers: 0.0555..., 0.3888..., 0.2777..., 45/99 simplified."
+          },
+          "every_round": {
+            "score": 4,
+            "why": "Typed. 12 items for a 20-bridge run."
+          },
+          "why_level": {
+            "score": 3,
+            "why": "RD2 items 1, 2 and 4 ('0.2777... = 5/{in}', '0.0555... = 1/{in}', '0.3888... = 7/{in}') say only '5 ÷ 18 = 0.2777...'. They do not show how to find 18. The lesson teaches times 10 and times 100, take away, simplify, and the why should show that."
+          },
+          "climbs": {
+            "score": 4,
+            "why": "Simplify after over 99, one-digit-then-repeat decimals, decimals that end."
+          },
+          "earlier_skills": {
+            "score": 4,
+            "why": "Fractions that end, 0.6 = 3/5, √49, a pie story. √49 is not linked to this skill; keep it only if this unit has roots."
+          }
+        },
+        "level_part": 3,
+        "with_game": 2,
+        "plain_words": {
+          "score": 1,
+          "why": "RD2 step 2: 'Then make the fraction smaller.' Simplifying does not make the fraction smaller; it stays the same size. This line does not mean what it says."
+        },
+        "beams": "Real (45 not simplified, 99 not simplified, 1/20 for 0.05, 34 for 3/4), except RD2 item 8 ('7/20 = 0.{in}', answer 35): the beam 72 is no real mistake. Use 7 (types 0.7).",
+        "help": "No give-aways. The /9 example on rung 1 ('0.4444... = 4/9') shows the 9 on the '7/{in}' cards, which is the rule itself: acceptable.",
+        "fixes": [
+          "help.js EXS.RD2 step: 'Then make the fraction smaller.' → 'Then divide the top and the bottom by the same number.'",
+          "bank.js RD2 why lines for items 1, 2, 4, e.g. item 1: '×100: 27.77...  ×10: 2.77...  Take away: 25/90. ÷ 5: 5/18.'; item 2: '×100: 5.55...  ×10: 0.55...  Take away: 5/90 = 1/18.'; item 4: '×100: 38.88...  ×10: 3.88...  Take away: 35/90 = 7/18.'",
+          "bank.js RD2 item 8 beam 72 → 7."
+        ],
+        "verdict": "Fix first (plain words, why)"
+      },
+      "MV": {
+        "rungs": "MV (25) → MV2 (12)",
+        "parts": {
+          "same_skill": {
+            "score": 4,
+            "why": "Slides across zero, two flips, quarter turns in degrees, size and angle kept."
+          },
+          "every_round": {
+            "score": 4,
+            "why": "Typed. 12 items for a 20-bridge run."
+          },
+          "why_level": {
+            "score": 4,
+            "why": "Right and plain."
+          },
+          "climbs": {
+            "score": 4,
+            "why": "Two moves in a row, turns as degrees, a row of tiles."
+          },
+          "earlier_skills": {
+            "score": 4,
+            "why": "Quadrant, distance on a line, a number pattern."
+          }
+        },
+        "level_part": 4,
+        "with_game": 2,
+        "plain_words": {
+          "score": 4,
+          "why": "Clear."
+        },
+        "beams": "Real (sign ignored, 140 for a kept angle, 9 for a kept side, off by one tile).",
+        "help": "No give-aways. Wrong kind: MV2 items 0-1 (slides) get the two-flip example.",
+        "fixes": [
+          "Optional: help.js EXK.MV2: add [/^Slide/, 'Example: (−6, 1) right 9: −6 + 9 = 3.']."
+        ],
+        "verdict": "Pass (levels); game parts open"
+      },
+      "PA": {
+        "rungs": "PA (23) → PA2 (12)",
+        "parts": {
+          "same_skill": {
+            "score": 4,
+            "why": "Alternate, same side inside, triangle, outside angle (backwards too)."
+          },
+          "every_round": {
+            "score": 4,
+            "why": "Typed. 12 items for a 20-bridge run."
+          },
+          "why_level": {
+            "score": 4,
+            "why": "Right and plain."
+          },
+          "climbs": {
+            "score": 5,
+            "why": "Roof, ramp, train tracks, shelves, x, 2x, 3x in a triangle, a clock."
+          },
+          "earlier_skills": {
+            "score": 4,
+            "why": "Straight line 180, square corner, two-step equation."
+          }
+        },
+        "level_part": 4,
+        "with_game": 2,
+        "plain_words": {
+          "score": 4,
+          "why": "Clear."
+        },
+        "beams": "Real (70 for the roof, 65 = 90 − 25 for the ramp, 50 = 180 − 130). Item 5 (three equal angles) beam 90 is weak.",
+        "help": "No give-aways. The ramp, square-corner and outside-angle cards get the triangle example (the steps cover them).",
+        "fixes": [
+          "Optional: help.js EXK.PA2: [/line|ramp|corner/, 'Example: a line, one part 48°: 180 − 48 = 132°.'] and [/Outside/, 'Example: outside 140°, one far inside 90°: 50°.']."
+        ],
+        "verdict": "Pass (levels); game parts open"
+      },
+      "CS": {
+        "rungs": "CS (18) → CS2 (12)",
+        "parts": {
+          "same_skill": {
+            "score": 5,
+            "why": "Cylinder, cone, ball, diameter, cone = a third, height from volume, half a ball."
+          },
+          "every_round": {
+            "score": 4,
+            "why": "Typed. 12 items for a 20-bridge run."
+          },
+          "why_level": {
+            "score": 4,
+            "why": "Right and plain."
+          },
+          "climbs": {
+            "score": 5,
+            "why": "Soup can, ice cream cone, dome, water tower, radius doubled = 8 times."
+          },
+          "earlier_skills": {
+            "score": 4,
+            "why": "Box volume, √81, a base given as a number."
+          }
+        },
+        "level_part": 4,
+        "with_game": 2,
+        "plain_words": {
+          "score": 1,
+          "why": "CS2 item 9: 'Cylinder r = 5 (base 78.5), h = 2. V ≈ {in}' and 'A cylinder has a base of 78.5'. 'Base' here means the base's area, which the line does not say. '≈' is not taught here."
+        },
+        "beams": "Real (no ÷ 3, used the diameter, a whole ball for a dome, d for r), except item 9 (beam 314) and item 8 (box, beam 30): weak.",
+        "help": "No give-aways. Wrong kind: the cone, ball, dome, water tower (diameter) and item 9 cards all get the cylinder example 'r 2, h 7 = 28π'. The cone card then shows no ÷ 3.",
+        "fixes": [
+          "bank.js CS2 item 9: use a whole base and plain words: card 'The circle at the bottom has area 50. h = 3. V = {in}', spoken 'The circle at the bottom of a cylinder has an area of 50. The cylinder is 3 tall. What is its volume?' (answer 150, friend's beam 53 = 50 + 3).",
+          "help.js EXK.CS2: add /cone/i → 'Example: cone r 2, h 6. 4 × 6 = 24. ÷ 3 = 8π.', /ball|Dome/i → 'Example: ball r 1: 4/3π; half: 2/3π.', /d = /→ 'Example: d 4, h 7. r = 2. 28π.'"
+        ],
+        "verdict": "Fix first (plain words)"
+      },
+      "BP": {
+        "rungs": "BP (23) → BP2 (12)",
+        "parts": {
+          "same_skill": {
+            "score": 5,
+            "why": "Median, quartiles, IQR, range, which is more spread out, now both halves of the lesson's skill."
+          },
+          "every_round": {
+            "score": 4,
+            "why": "Typed. 12 items for a 20-bridge run."
+          },
+          "why_level": {
+            "score": 4,
+            "why": "Right; sorts first when the list is out of order."
+          },
+          "climbs": {
+            "score": 4,
+            "why": "Test scores, heights out of order, reading a box plot ('half are at most', 'a quarter below')."
+          },
+          "earlier_skills": {
+            "score": 4,
+            "why": "Mean, mode, range of an unsorted list."
+          }
+        },
+        "level_part": 4,
+        "with_game": 2,
+        "plain_words": {
+          "score": 4,
+          "why": "Clear."
+        },
+        "beams": "Real (unsorted middle, IQR ↔ range, last − first unsorted), except BP2 item 8 (mean 8, beam 9): weak.",
+        "help": "Right kind, no give-aways.",
+        "fixes": [],
+        "verdict": "Pass (levels); game parts open"
+      },
+      "TW": {
+        "rungs": "TW (24) → TW2 (11)",
+        "parts": {
+          "same_skill": {
+            "score": 4,
+            "why": "Row and column totals, row percent, and comparing two rows by percent (the lesson's 'compare its rows')."
+          },
+          "every_round": {
+            "score": 4,
+            "why": "Typed. Only 11 items for a 20-bridge run: almost every item comes twice."
+          },
+          "why_level": {
+            "score": 4,
+            "why": "Right."
+          },
+          "climbs": {
+            "score": 4,
+            "why": "Bikes, pizza, kiddush herring, comparing grades."
+          },
+          "earlier_skills": {
+            "score": 4,
+            "why": "Percent of, part-to-part ratio."
+          }
+        },
+        "level_part": 4,
+        "with_game": 2,
+        "plain_words": {
+          "score": 1,
+          "why": "TW2 item 6 why: '16 ÷ 20 × 100 = 80%. The same: no link.' 'No link' is a grown-up idea (association) and is never taught. TW2 item 3: 'Gap = {in} points' / 'How many points apart?' ('points' for percentage points) is also unclear."
+        },
+        "beams": "Real (adds instead of subtracts, types the count, 75 + 40 = 115, 40 × 3/5 = 24).",
+        "help": "No give-aways. Item 3 (gap) gets the percent example.",
+        "fixes": [
+          "bank.js TW2 item 6 why → '16 ÷ 20 × 100 = 80%. Both grades: 80%. The grade does not change the choice.'",
+          "bank.js TW2 item 3: card 'Bikes: Grade 7 75%, Grade 8 40%. 75 − 40 = {in}', spoken 'Grade 7: 75 percent ride bikes. Grade 8: 40 percent. How much bigger is the Grade 7 percent?'",
+          "bank.js TW2: add 5-7 items (e.g. more row/column percents and comparisons) so a 20-bridge run does not repeat almost every item."
+        ],
+        "verdict": "Fix first (plain words)"
+      }
+    },
+    "table": "skill | same skill | every round | why (level) | climbs | earlier | level part | with game | plain words | verdict\nCH | 5 | 4 | 4 | 4 | 4 | 4 | 2 | 1 | Fix first\nQU | 4 | 4 | 4 | 4 | 4 | 4 | 2 | 4 | Pass (levels)\nSI | 5 | 4 | 4 | 5 | 4 | 4 | 2 | 4 | Pass (levels)\nRD | 5 | 4 | 3 | 4 | 4 | 3 | 2 | 1 | Fix first\nMV | 4 | 4 | 4 | 4 | 4 | 4 | 2 | 4 | Pass (levels)\nPA | 4 | 4 | 4 | 5 | 4 | 4 | 2 | 4 | Pass (levels)\nCS | 5 | 4 | 4 | 5 | 4 | 4 | 2 | 1 | Fix first\nBP | 5 | 4 | 4 | 4 | 4 | 4 | 2 | 4 | Pass (levels)\nTW | 4 | 4 | 4 | 4 | 4 | 4 | 2 | 1 | Fix first",
+    "for_M4": [
+      "game.js miss(): show the item's own why line (item[4] / SKYHELP.missSay) with SKYHELP.why() as the picture, not only the card with the answer filled in.",
+      "Build the send-back: the same kind of miss twice in a level opens that lesson's teaching part (half.js back to the lesson step), then returns to the game.",
+      "Rung-2 levels have 11-15 items for a 20-bridge run, so items repeat in a run; either RUN follows the level's count, or the levels grow to 18+.",
+      "From a lesson, the gold button on the end card goes back to the lesson and 'Play on' goes to rung 2. Check that half.js counts the skill as learned only after rung 1 is passed (TEACH-PRACTICE-DEEPEN 2: 'learned means he passed the game level')."
+    ],
+    "verdict": "Levels: QU, SI, MV, PA, BP pass ingredient 11 at the level part (4). CH, RD, CS, TW are 'Fix first' (one unclear line each, and RD's why). Ingredient 11 for the game as a boy meets it is 2 until M4 shows the why with a picture and builds the send-back."
   }
 }

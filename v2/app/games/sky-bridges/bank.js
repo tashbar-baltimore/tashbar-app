@@ -726,7 +726,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     var Q = function (list) { return function () { return list.map(function (x) { return [x[0], 0, x[1], x[2], x[3], x[4]]; }); }; };
     X.CH2 = Q([
       [25, 'Box of 40 pens, 10 red. Chance of red = {in}%', 'A box has 40 pens. 10 are red. What is the chance he picks red, as a percent?', '10 \u00f7 40 = 1/4 = 25%.', 10],
-      [20, '25 boys, 5 wear glasses. Chance = {in}%', 'A class has 25 boys. 5 wear glasses. The rebbe picks one boy. What is the chance he wears glasses?', '5 \u00f7 25 = 1/5 = 20%.', 5],
+      [20, '25 boys, 5 wear glasses. Chance of glasses = {in}%', 'A class has 25 boys. 5 wear glasses. The rebbe picks one boy. What is the chance he wears glasses?', '5 \u00f7 25 = 1/5 = 20%.', 5],
       [25, 'Dreidel: 4 sides. Chance of gimmel = {in}%', 'A dreidel has 4 sides. What is the chance it lands on gimmel, as a percent?', '1 side of 4: 1 \u00f7 4 = 25%.', 4],
       [15, 'Dreidel spun 60 times. About {in} gimmels', 'He spins a dreidel 60 times. About how many times does it land on gimmel?', 'Gimmel is 1 in 4. 60 \u00f7 4 = 15.', 45],
       [12, '3 breads, 4 spreads. Sandwiches = {in}', 'There are 3 kinds of bread and 4 spreads. How many different sandwiches can he make?', 'Each bread goes with 4 spreads: 3 \u00d7 4 = 12.', 7],
@@ -743,7 +743,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     X.QU2 = Q([
       [9, 'Shul (\u22124, 3), home (5, 3). Blocks = {in}', 'On the map the shul is at minus 4, 3. Home is at 5, 3. How many blocks apart?', 'Across zero: 4 + 5 = 9.', 1],
       [15, '\u22126\u00b0 at night, 9\u00b0 at noon. Rise = {in}\u00b0', 'It was minus 6 degrees at night and 9 degrees at noon. How many degrees did it rise?', 'Across zero: 6 + 9 = 15.', 3],
-      [12, 'Diver at \u221212 m, boat at 0. {in} m apart', 'A diver is at minus 12 meters. The boat is at 0. How far apart are they?', 'From \u221212 to 0 is 12.', 13],
+      [12, 'Diver at \u221212 m, boat at 0. {in} m apart', 'A diver is at minus 12 meters. The boat is at 0. How far apart are they?', 'From \u221212 to 0 is 12.', 24],
       [8, 'Corners (\u22123, 2) and (5, 2). Width = {in}', 'A rectangle has corners at minus 3, 2 and 5, 2. How wide is it?', 'Across zero: 3 + 5 = 8.', 2],
       [6, 'Corners (5, 2) and (5, \u22124). Height = {in}', 'A rectangle has corners at 5, 2 and 5, minus 4. How tall is it?', 'Across zero: 2 + 4 = 6.', 2],
       [11, 'Fewer than 12 boys: x < 12. Most = {in}', 'Fewer than 12 boys may come. What is the most boys that may come?', '12 is not in. The most is 11.', 12],
@@ -764,21 +764,21 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       [9, '$600 at 3%, 6 months. Interest = ${in}', 'He saves 600 dollars in the bank at 3 percent a year. How much interest in 6 months?', 'One year: 18. Half a year: $9.', 18],
       [120, '$2,000 at 4%, 18 months. Interest = ${in}', 'He saves 2,000 dollars in the bank at 4 percent a year. How much interest in 18 months?', 'One year: 80. 18 months is 1.5 years: $120.', 80],
       [45, '15% of 300 = {in}', 'What is 15 percent of 300?', '10% is 30, 5% is 15. 30 + 15 = 45.', 15],
-      [25, '12 is {in}% of 48', '12 is what percent of 48?', '12 \u00f7 48 = 1/4 = 25%.', 12],
+      [45, 'Dovid: $500 at 3%, 3 years. Interest = ${in}', 'Dovid saves 500 dollars in the bank at 3 percent a year. How much interest in 3 years?', 'One year: 15. \u00d7 3 = $45.', 15],
       [48, '$60 shirt, 20% off. Pay ${in}', 'A shirt costs 60 dollars. It is 20 percent off. How much does he pay?', '20% of 60 = 12. 60 \u2212 12 = $48.', 12],
-      [15, '$5 for 2 lb. 6 lb = ${in}', '2 pounds of apples cost 5 dollars. How much do 6 pounds cost?', '6 lb is 3 times 2 lb. 3 \u00d7 5 = $15.', 30],
+      [8, 'Bank A 2%, bank B 3%. $400, 2 years. B pays ${in} more', 'He saves 400 dollars for 2 years. Bank A pays 2 percent a year, bank B pays 3 percent. How many dollars more does bank B pay?', 'A: 8 \u00d7 2 = 16. B: 12 \u00d7 2 = 24. 24 \u2212 16 = $8.', 24],
       [88, '$80, up 10%. New price ${in}', 'A price of 80 dollars goes up 10 percent. What is the new price?', '10% of 80 = 8. 80 + 8 = $88.', 90],
       [35, 'Maaser: 10% of $350 = ${in}', 'He gives maaser, 10 percent, of 350 dollars. How much is that?', '10% of 350 = $35.', 10]]);
     X.RD2 = Q([
       [5, '0.4545... = {in}/11', 'The decimal 0.454545, repeating, equals what over 11?', '45/99. Divide top and bottom by 9: 5/11.', 45],
-      [18, '0.2777... = 5/{in}', 'The decimal 0.2777, repeating, equals 5 over what?', '5 \u00f7 18 = 0.2777...', 20],
-      [18, '0.0555... = 1/{in}', 'The decimal 0.0555, repeating, equals 1 over what?', '1 \u00f7 18 = 0.0555...', 20],
+      [18, '0.2777... = 5/{in}', 'The decimal 0.2777, repeating, equals 5 over what?', '\u00d7 100: 27.77..., \u00d7 10: 2.77... Take away: 25/90 = 5/18.', 20],
+      [18, '0.0555... = 1/{in}', 'The decimal 0.0555, repeating, equals 1 over what?', '\u00d7 100: 5.55..., \u00d7 10: 0.55... Take away: 5/90 = 1/18.', 20],
       [33, '0.151515... = 5/{in}', 'The decimal 0.151515, repeating, equals 5 over what?', '15/99. Divide by 3: 5/33.', 99],
-      [18, '0.3888... = 7/{in}', 'The decimal 0.3888, repeating, equals 7 over what?', '7 \u00f7 18 = 0.3888...', 20],
+      [18, '0.3888... = 7/{in}', 'The decimal 0.3888, repeating, equals 7 over what?', '\u00d7 100: 38.88..., \u00d7 10: 3.88... Take away: 35/90 = 7/18.', 20],
       [33, '0.030303... = 1/{in}', 'The decimal 0.030303, repeating, equals 1 over what?', '3/99. Divide by 3: 1/33.', 30],
       [125, '1/8 = 0.{in} (it ends)', 'Write 1 eighth as a decimal. It ends.', '1 \u00f7 8 = 0.125.', 8],
       [75, '3/4 = 0.{in}', 'Write 3 quarters as a decimal.', '3 \u00f7 4 = 0.75.', 34],
-      [35, '7/20 = 0.{in}', 'Write 7 twentieths as a decimal.', '7 \u00f7 20 = 0.35.', 72],
+      [35, '7/20 = 0.{in}', 'Write 7 twentieths as a decimal.', '7 \u00f7 20 = 0.35.', 7],
       [3, '0.6 = {in}/5', '0.6 equals what over 5?', '0.6 = 6/10 = 3/5.', 6],
       [7, '\u221a49 = {in}', 'What is the square root of 49?', '7 \u00d7 7 = 49.', 24],
       [4, 'Pie cut in 9. He eats 0.444... Pieces = {in}', 'A pie is cut into 9 pieces. He eats 0.444, repeating, of it. How many pieces?', '0.444... = 4/9. 4 of the 9 pieces.', 9]]);
@@ -818,7 +818,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       [144, 'Dome: half a ball, r = 6. V = {in}\u03c0', 'A dome is half a ball with radius 6. Its volume is how many pi?', 'Ball: 216 \u00d7 4 \u00f7 3 = 288. Half: 144\u03c0.', 288],
       [200, 'Water tower: d = 10, h = 8. V = {in}\u03c0', 'A water tower is a cylinder 10 across and 8 tall. Its volume is how many pi?', 'r = 5. 5 \u00d7 5 \u00d7 8 = 200\u03c0.', 800],
       [120, 'Box 6 by 5 by 4. V = {in}', 'A box is 6 by 5 by 4. What is its volume?', '6 \u00d7 5 \u00d7 4 = 120.', 30],
-      [157, 'Cylinder r = 5 (base 78.5), h = 2. V \u2248 {in}', 'A cylinder has a base of 78.5 and a height of 2. About what is its volume?', '78.5 \u00d7 2 = 157.', 314],
+      [150, 'Circle at the bottom: area 50. h = 3. V = {in}', 'A cylinder has a circle at the bottom with an area of 50. It is 3 tall. What is its volume?', 'The bottom times the height: 50 \u00d7 3 = 150.', 53],
       [9, '\u221a81 = {in}', 'What is the square root of 81?', '9 \u00d7 9 = 81.', 40],
       [8, 'Ball r 3 = 36\u03c0. Ball r 6 is {in} times bigger', 'A ball with radius 3 holds 36 pi. A ball with radius 6 holds how many times as much?', 'r is 2 times. 2 \u00d7 2 \u00d7 2 = 8 times.', 2]]);
     X.BP2 = Q([
@@ -838,13 +838,19 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       [16, '36 like soccer, 20 in Grade 7. Grade 8 = {in}', '36 boys like soccer. 20 of them are in Grade 7. How many are in Grade 8?', 'The column adds to its total: 36 \u2212 20 = 16.', 56],
       [75, 'Grade 7: 30 of 40 ride bikes. Percent = {in}%', 'In Grade 7, 30 of the 40 boys ride bikes. What percent is that?', '30 \u00f7 40 \u00d7 100 = 75%.', 30],
       [40, 'Grade 8: 20 of 50 ride bikes. Percent = {in}%', 'In Grade 8, 20 of the 50 boys ride bikes. What percent is that?', '20 \u00f7 50 \u00d7 100 = 40%.', 20],
-      [35, 'Bikes: Grade 7 75%, Grade 8 40%. Gap = {in} points', 'Grade 7: 75 percent ride bikes. Grade 8: 40 percent. How many points apart?', '75 \u2212 40 = 35.', 115],
+      [35, 'Bikes: Grade 7 75%, Grade 8 40%. 75 \u2212 40 = {in}', 'Grade 7: 75 percent ride bikes. Grade 8: 40 percent. How much bigger is the Grade 7 percent?', '75 \u2212 40 = 35.', 115],
       [55, 'Table total 90. Rows 35 and {in}', 'A table has 90 boys in all. One row has 35. How many in the other row?', '90 \u2212 35 = 55.', 125],
       [36, '48 chose the zoo, 12 in Grade 8. Grade 7 = {in}', '48 boys chose the zoo. 12 are in Grade 8. How many are in Grade 7?', '48 \u2212 12 = 36.', 60],
-      [80, 'Pizza: Grade 7 24 of 30. Grade 8 16 of 20. Grade 8 % = {in}%', 'Grade 7: 24 of 30 chose pizza, 80 percent. Grade 8: 16 of 20 chose pizza. What percent in Grade 8?', '16 \u00f7 20 \u00d7 100 = 80%. The same: no link.', 16],
+      [80, 'Pizza: Grade 7 24 of 30. Grade 8 16 of 20. Grade 8 % = {in}%', 'Grade 7: 24 of 30 chose pizza, 80 percent. Grade 8: 16 of 20 chose pizza. What percent in Grade 8?', '16 \u00f7 20 \u00d7 100 = 80%. Both grades: 80%. The grade does not change the choice.', 16],
       [75, '18 of 24 = {in}%', '18 out of 24 is what percent?', '18 \u00f7 24 = 3/4 = 75%.', 18],
       [36, '45% of 80 = {in}', 'What is 45 percent of 80?', '10% is 8. 40% is 32, 5% is 4. 32 + 4 = 36.', 45],
       [15, 'Zoo : museum = 3 : 5. 40 boys. Zoo = {in}', 'Zoo to museum is 3 to 5. There are 40 boys. How many chose the zoo?', '3 + 5 = 8 parts. 40 \u00f7 8 = 5. 3 \u00d7 5 = 15.', 24],
+      [24, 'Grade 7 30 boys, Grade 8 20 boys. 30 + 20 = 50. Zoo 26. Museum = {in}', 'There are 50 boys. 26 chose the zoo. How many chose the museum?', '50 \u2212 26 = 24.', 76],
+      [60, 'Grade 8: 12 of 20 chose the museum. Percent = {in}%', 'In Grade 8, 12 of the 20 boys chose the museum. What percent is that?', '12 \u00f7 20 \u00d7 100 = 60%.', 12],
+      [30, 'Minyan: 45 men, 15 at Mincha only. Both = {in}', '45 men come to the minyan. 15 come to Mincha only. The rest come to both. How many come to both?', '45 \u2212 15 = 30.', 60],
+      [25, 'Of 80 boys, 20 play chess. Percent = {in}%', 'Of 80 boys, 20 play chess. What percent is that?', '20 \u00f7 80 \u00d7 100 = 25%.', 20],
+      [44, 'Rows 18 and 26. Table total = {in}', 'One row of the table has 18 boys. The other has 26. How many boys in all?', '18 + 26 = 44.', 8],
+      [50, 'Grade 7: 10 of 20 zoo. Grade 8: 15 of 30 zoo. Grade 8 % = {in}%', 'Grade 7: 10 of 20 chose the zoo. Grade 8: 15 of 30 chose the zoo. What percent in Grade 8?', '15 \u00f7 30 \u00d7 100 = 50%. Both grades: 50%. The grade does not change the choice.', 15],
       [65, 'Kiddush: 13 of 20 men want herring. Percent = {in}%', 'At the kiddush, 13 of the 20 men want herring. What percent is that?', '13 \u00f7 20 \u00d7 100 = 65%.', 13]]);
     function S(n) { return n < 0 ? '\u2212' + (-n) : String(n); }
     Object.keys(X).forEach(function (k) { EX7[k] = X[k]; });
@@ -932,6 +938,9 @@ window.SKYBANK = {
      gives nothing away; THE JUDGE still decides the one he taps */
   choices: function (lv, i, k) { var d = BY[lv] && items(lv)[i], x = d ? G.duel(lv, d) : null, a = d ? G.answer(lv, d) : null; if (!x || a == null) return null;
     var o = x.o.slice(0, Math.max(1, (k || 3) - 1)).concat([String(a)]);
+    var A = String(a), longest = o.every(function (v) { return v === A || v.length < A.length; });   /* G7c: the right beam is never the only long one */
+    if (longest && o.length > 2) { var n = Number(A), c = [n + 1, n - 1, n + 2, n - 2, n + 10, n - 10].map(String).filter(function (v) { return v.length === A.length && Number(v) > 0 && o.indexOf(v) < 0; });
+      if (c.length) o[o.length - 2] = c[Math.floor(Math.random() * c.length)]; }
     for (var j = o.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = o[j]; o[j] = o[r]; o[r] = t; } return o; },
   judge: function (lv, i, sent) { var d = BY[lv] && items(lv)[i], a = d ? G.answer(lv, d) : null; if (a == null) return { ok: false, right: '' };
     return { ok: norm(sent) !== '' && norm(sent) === String(a), right: String(a) }; }

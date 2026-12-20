@@ -1,8 +1,8 @@
 /* v2/app/g7-math/int8.js: Level 7 Math, simple interest (MATH.ALG.L08.06 on the map; 7.RP.A.3, Pre-Algebra ch. 6).
    I can find simple interest. Builds on g7-math pct8 (percent of change).
    Story: Moshe keeps his bar mitzvah money in a savings account; the bank pays interest each year.
-   RIBBIS (khaver-core: "a rebbe looks at every interest lesson"): framed only as a bank paying interest on savings, never one Jew
-   lending to another. A rebbe looks at it (HOS QUESTION in docs/v2-all/STATUS.md).
+   RIBBIS: framed as a bank paying interest on savings. HoS 2026-12-20 answered the HOS QUESTION: interest may be taught; teach2
+   says for a moment that a Jew may not charge a Jew interest (the issur of ribbis) without a heter iska, which a rav sets up.
    Model (traditional, RULES 18): I = P × r × t. P is the money put in, r the rate each year (5% = 0.05), t the time in years
    (6 months = ½ year). The total is P + I. Work backwards: r = I ÷ (P × t), t = I ÷ (P × r).
    Kinds: pad (interest, total, rate, years), pick (which account earns the most), who.
@@ -77,19 +77,26 @@
     G4.worked(sc, 'Interest: the bank <em>pays you</em>.', [Bs('P: money put in'), Bs('r: percent a year'), Bs('t: time in years')],
       ['P is the money you put in: $400.', 'r is the rate each year: 5%.', 't is how many years: 3.'], 'P, r and t.');
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: one year', run: function (sc) {
+  /* HoS 2026-12-20: "Interest is perfectly acceptable to teach about, but it should be noted that Jews cannot charge interest without doing a heter
+     iska ... teach about a heter iska also for a moment in the lesson, and ... the Isser of Ribis for a moment." */
+  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the Torah\'s rule', run: function (sc) {
+    G4.worked(sc, 'The Torah\'s rule: <em>ribbis</em>.', [Bs('No ribbis'), Bs('Heter iska')],
+      ['A Jew may not charge a Jew interest. This is the issur of ribbis. Paying it is forbidden too.',
+       'A heter iska makes the loan a partnership. A rav sets it up. Then a profit is allowed. Ask a rav each time.'], 'No ribbis without a heter iska.');
+  } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: one year', run: function (sc) {
     G4.worked(sc, 'One year: a <em>percent</em> of P.', [Bs('5% of $400'), Bs('400 × 0.05 = 20')],
       ['The bank pays 5% each year.', '5% = 0.05. 400 × 0.05 = $20 a year.'], 'One year: P × r.');
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: many years', run: function (sc) {
+  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: many years', run: function (sc) {
     G4.worked(sc, '<em>I = P × r × t</em>.', [Bs('I = 400 × 0.05 × 3'), Bs('= 20 × 3 = 60')],
       ['Three years: $20 each year.', '20 × 3 = $60 of interest.'], 'Interest = P × r × t.');
   } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: the total', run: function (sc) {
+  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: the total', run: function (sc) {
     G4.worked(sc, 'The total: P <em>plus</em> interest.', [Bs('$400 + $60 = $460')],
       ['After 3 years, Moshe has his $400 and $60 more: $460.'], 'Total = P + I.');
   } });
-  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: months', run: function (sc) {
+  S.push({ id: 'teach6', sec: 'learn', label: 'Learn: months', run: function (sc) {
     G4.worked(sc, 'Months? Change to <em>years</em>.', [Bs('6 months = ½ year'), Bs('20 × ½ = 10'), Bs('18 months = 1½ years')],
       ['A year has 12 months. 6 months is half a year.', 'Half of $20 is $10.', '18 months is 1.5 years: 20 × 1.5 = 30.'], 'Months ÷ 12 = years.');
   } });

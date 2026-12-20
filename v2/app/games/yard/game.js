@@ -159,7 +159,8 @@ function pickRun(lv, race) {
     if (!deck[id] || !deck[id].length) { deck[id] = shuffle(Array.from({ length: n }, (x, j) => j)); if (n > 1 && deck[id][deck[id].length - 1] === last[id]) deck[id].unshift(deck[id].pop()); }
     const i = deck[id].pop(); last[id] = i; return { lv: id, i }; };
   if (race) { const ch = bossOf(race), own = ladder().filter(l => l.ch === ch), ids = (ch === 'c1' || !own.length ? ladder() : own).map(l => l.id), nB = BOSS[ch].n, step = Math.max(1, Math.floor(ids.length / nB)), off = Math.floor(Math.random() * ids.length); for (let k = 0; k < nB; k++) q.push(pick(ids[(off + k * step) % ids.length])); return shuffle(q); }   /* spread over the yard's sites: every site before any comes twice */
-  const L = B.level(lv), lad = ladder().map(l => l.id), prev = B.levels.slice(0, L.n).filter(l => passed(l.id) && lad.indexOf(l.id) >= 0), nRev = prev.length ? REVIEW : 0;
+  const L = B.level(lv), lad = ladder().map(l => l.id), before = B.levels.slice(0, L.n).filter(l => lad.indexOf(l.id) >= 0 && l.ch === L.ch || passed(l.id) && lad.indexOf(l.id) >= 0), prev = before.filter(l => passed(l.id)).concat(before.filter(l => !passed(l.id)).slice(-3)), nRev = prev.length ? REVIEW : 0;
+  /* earlier skills come back mixed in (TEACH, PRACTICE, DEEPEN): the levels he passed, and the last three earlier steps of this yard even if he came straight from a lesson and never played them */
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(3 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
@@ -208,6 +209,7 @@ function next() {
   it.rush = !again && R.k > 0 && R.k % 5 === 0 && (R.race || R.practice || it.review);   /* GREAT-GAMES 2: never a timer on a skill he is still learning: only review orders, a level he passed, the Gate Raising */ it.t0 = performance.now();
   const sh = H.show(it), op = it.op, d = it.d; if (sh.ear && (S.mute || !('speechSynthesis' in window) || !speechSynthesis.getVoices().length)) {   /* no voice to hear it: show 'Build 624' (YARD-PV-J2) */
   sh.html = sh.quiet; sh.tag = 'Order'; }
+  sh.html = commas(sh.html);   /* M3 review 2: 5443 reads 5,443 on every card */
   const tag = again ? 'Again: ' + (sh.tag || '') : it.review ? 'Review: ' + (sh.tag || '') : sh.tag || '';
   $('#card').innerHTML = (it.rush ? '<div class="yd-rush"><b>Rush order!</b><span><i style="animation-duration:' + RUSH_MS + 'ms"></i></span></div>' : '') + '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', it.lv === 'K3' || it.lv === 'D5' ? '<span class="yd-slot">?</span>' : op === 'part' || op === 'big' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' || op === 'est' || op === 'near' || op === 'sum' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
     '<button class="yd-hear" id="hear" aria-label="Hear it again">🔊</button><button class="yd-how" id="how">How to do it</button></div>';
@@ -480,8 +482,8 @@ function cmpTap(i) {
   const ico = ['m', 'h', 't', 'o'], nm = ['cubes', 'slabs', 'beams', 'blocks'], val = ['1000', '100', '10', '1'];
   W.rock(i); cur.decided = true;
   const pn = $('#panel');
-  pn.innerHTML = '<div class="yd-tapw">Yes! Which place decides?</div><div class="yd-tiles yd-pieces">' + opts.map(q => '<button class="yd-tile" data-q="' + q + '"><i class="yd-ico yd-' + ico[q] + '"></i><span>' + nm[q] + '<small>' + val[q] + '</small></span></button>').join('') + '</div>';
-  S.speak('Which place decides?');
+  pn.innerHTML = '<div class="yd-tapw">Yes! Which place shows it is bigger?</div><div class="yd-tiles yd-pieces">' + opts.map(q => '<button class="yd-tile" data-q="' + q + '"><i class="yd-ico yd-' + ico[q] + '"></i><span>' + nm[q] + '<small>' + val[q] + '</small></span></button>').join('') + '</div>';
+  S.speak('Which place shows it is bigger?');
   pn.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => { const ok = +b.dataset.q === p; if (!ok) cur.badPlace = nm[p]; send(ok ? sign : (key === '>' ? '<' : '>'), b); });
 }
 /* he sent it: THE JUDGE decides */
@@ -565,21 +567,26 @@ function miss(it, el) {
   const board = boardMiss(it, a); if (board && !loadLine) loadLine = H.missSay(it, a);   /* M3 review 2: a board level keeps its board on screen, his wrong digits lit; the card is one short line */
   const h = H.howTo(it), w = $('#why'); w.hidden = false; if (!board) $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : (op === 'stretch' || op === 'div') && it.sent ? 'You wrote ' + it.sent + '. ' : op === 'big' && it.sent ? 'You wrote ' + fmt(it.sent) + '. ' : '';
+  loadLine = loadLine && commas(loadLine);
   if (loadLine) {   /* the wagon shows it: one short line, then on (the steps stay behind How to do it) */
     w.classList.add('yd-short'); w.innerHTML = '<div class="yd-missline"><h3>' + (loadLine.indexOf('\n') >= 0 ? loadLine.split('\n').map(l => '<span class="yd-step">' + esc(l) + '</span>').join('') : esc(loadLine)) + '</h3>' + go('Got it', 'gotit') + '</div>';
     S.speak(loadLine);
   } else {
     w.classList.remove('yd-short');
-    w.innerHTML = '<div class="yd-whyrow"><div class="yd-whytext"><div class="yd-whypic">' + H.why(it, a) + '</div><h3>' + esc(said) + esc(H.missSay(it, a)) + '</h3></div></div>' + go('Got it', 'gotit');
+    w.innerHTML = '<div class="yd-whyrow"><div class="yd-whytext"><div class="yd-whypic">' + H.why(it, a) + '</div><h3>' + commas(esc(said) + esc(H.missSay(it, a))) + '</h3></div></div>' + go('Got it', 'gotit');
     S.speak(said + H.missSay(it, a));
   }
   /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20): the same mistake twice in a run sends him back to the teaching. Until the shared send-back to the lesson lands (F4), the level's own teaching card opens before he goes on */
-  R.mk = R.mk || {}; const twice = (R.mk[it.lv] = (R.mk[it.lv] || 0) + 1) === 2;
+  /* the same KIND of mistake (his miss line with its numbers taken out, e.g. '# beams missing'), every time it comes again (fresh review: not any two misses, not only once) */
+  const kind = it.lv + '|' + (it.badPlace || '') + '|' + String(loadLine || H.missSay(it, a)).replace(/\d[\d,]*/g, '#');
+  R.mk = R.mk || {}; const twice = (R.mk[kind] = (R.mk[kind] || 0) + 1) >= 2;
   const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; if (twice) { afterMiss = () => { afterMiss = null; next(); }; return howTo(it, true); } afterMiss = null; next(); };
   $('#gotit').onclick = on; afterMiss = on;   /* How to do it over a miss must still move him on (MISTAKES 20) */
   save();
 }
 /* M3 review 2 (GREAT-GAMES mistakes): on a work board the miss is seen ON the board. The keypad goes, the board stays, and each digit he wrote that is not right is lit red */
+/* every number of 4 or more digits in the text (never inside a tag) gets its commas */
+function commas(h) { return String(h).replace(/(^|>)([^<]*)/g, (m, a, t) => a + t.replace(/(^|[^\d.,])(\d{4,})(?![\d.])/g, (x, p, n) => p + fmt(n))); }
 function boardMiss(it, a) { const pn = $('#panel'), d = it.d, bad = id => { const e = $('#' + id); if (e) e.classList.add('yd-cbad'); };
   if (!(inp.cols || inp.ld || inp.rows || inp.xs || inp.g1 || it.lv === 'Z1')) return false;
   pn.classList.add('yd-pmiss');
@@ -592,7 +599,7 @@ function boardMiss(it, a) { const pn = $('#panel'), d = it.d, bad = id => { cons
   return true; }
 function howTo(it, again) {
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
-  w.classList.remove('yd-short'); w.innerHTML = '<h3>' + (again ? 'Let us learn it again.' : 'How to do it') + '</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="yd-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
+  w.classList.remove('yd-short'); w.innerHTML = '<h3>' + (again ? 'Let us learn it again.' : 'How to do it') + '</h3>' + (again ? '<div class="yd-whypic">' + H.why(it, it.right) + '</div>' : '') + '<ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (again ? '<p class="yd-ex">' + commas(esc(H.missSay(it, it.right))) + '</p>' : h.example ? '<p class="yd-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
   S.speak((again ? 'Let us learn it again. ' : '') + h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; $('#panel').style.visibility = ''; if (afterMiss) afterMiss(); };
 }
 function spot(i) { const d = document.createElement('div'), sp = W.screenOf(Math.max(0, i)) || { x: innerWidth / 2, y: innerHeight / 2 }; d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
@@ -675,7 +682,8 @@ addEventListener('keydown', e => {
   window.__yard = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, d: cur.d }, armed, P, stage: S.state() }), send, start, plan, title, sendNow, key, orderTap, cmpTap, inp: () => inp };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
-  let want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];
+  const own = (q.get('lv') || '').split(',').map(x => B.level(x.trim())).filter(Boolean);   /* a lesson names its own levels (half.js lv: 'A3' or 'A4,A2'): the first not yet passed */
+  let want = own.find(l => !(P.lv[l.id] || {}).pass) || own[0] || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];
   if (want && ONLY && !ONLY.has(want.skill)) ONLY.add(want.skill);   /* a link that names a level opens it (the review copy's other lessons); the plan, Next and the Gate Raising offer only the authorized rungs */   /* the first level of his rung he has not built yet */
   if (want) { P.seen = true; if (want.ch === 'c0') P.small = true; if (want.ch === 'c00') P.tiny = true; save(); start(want.id); } else title();
 })();

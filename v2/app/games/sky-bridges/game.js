@@ -180,13 +180,15 @@ function pickRun(lv) {
   /* each level deals from its own shuffled deck: no fact twice in a run while a fact of that level is still unused (Doubles has 11) */
   const q = [], deck = {}, pick = id => { const d = deck[id] = deck[id] && deck[id].length ? deck[id] : shuffle([...Array(B.level(id).count).keys()]); return { lv: id, i: d.pop() }; };
   const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
-  for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
+  const own = Math.min(RUN - nRev, L.count), mix = B.levels.slice(Math.max(0, L.n - 4), L.n);   /* F1 (M2 review rev2): a short level never repeats a card in one road: */
+  for (let k = 0; k < RUN - nRev; k++) q.push(k < own || !mix.length ? pick(lv) : Object.assign(pick(mix[k % mix.length].id), { review: true }));   /* the rest are earlier skills, mixed in */
+  if (own < RUN - nRev) { const tail = q.splice(own); tail.forEach((x, j) => q.splice(Math.min(q.length, 3 + j * 3), 0, x)); }
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(2 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
   return q.slice(0, RUN);
 }
 function start(id) {
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, practice: passed(id), tw: twistOf(id) };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, mist: {}, teach: null, practice: passed(id), tw: twistOf(id) };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
   S.mount({ grower: { label: 'Right first time', slots: RUN }, key: 'sky' });
   const PL = PLACES[B.level(id).ch] || {}; W.place(PL); W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
   if (PL.night) { W.night(true); W.calm(true); }   /* the Star Bridge: the whole chapter is a calm starry night with the lamps lit */
@@ -376,17 +378,19 @@ function missNow(it) {
 /* after the fall and the climb back (or the teeter): one short line, then he builds it right (HoS 2026-12-16: "not a whole written text") */
 function miss(it, res) {
   missNow(it);
+  const mk = it.lv + ':' + H.kind(it); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it;   /* F1: the same mistake twice: after he builds it right, the teaching comes back */
   const a = it.right, short = Number(it.sent) < Number(a);
   const d = Math.abs(Number(a) - Number(it.sent)), cnt = isFinite(d) && d > 0 && Number.isInteger(d) ? d + (d === 1 ? ' plank ' : ' planks ') : '';   /* SKY-GDIR-2: say how many planks, so a 2-plank gap on a big fact is not missed */
   const what = cnt ? cnt + (short ? 'short! ' : 'too long! ') : (short ? 'Too short! ' : 'Too long! ');
   const line = (it.by ? it.by + '\u2019s beam: ' + (cnt ? what : what.toLowerCase()) : what) + H.fact(it, a) + '.';   /* at most 10 words (GKIT's miss rule) */
-  const steps = H.steps(it);
-  fixMode(it, line);
-  S.speak(line.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' take away ') + ' ' + (steps[0] || '') + ' Now you. Type ' + a + '.');
+  const steps = H.steps(it), whyl = it.op === 'ex' && it.w ? it.w : (steps[0] || '');   /* F1 (M2 review rev2): the level's own why line shows under the card, by the fallen beam */
+  fixMode(it, line, whyl);
+  S.speak(line.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' take away ') + ' ' + whyl.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' minus ') + ' Now you. Type ' + a + '.');
 }
 /* after a miss HE builds it right: the fact stays on the card, he types the answer the WHY card showed, and only then the beam goes in */
-function fixMode(it, line) {
+function fixMode(it, line, whyl) {
   R.fix = it; inp = '';
+  const qt = $('#card .sk-qt'); if (qt && whyl) { const p = document.createElement('p'); p.className = 'sk-whyline'; p.textContent = whyl; qt.appendChild(p); } requestAnimationFrame(crysPlace);
   const sl = $('#slot'); if (sl) { sl.textContent = '?'; sl.classList.add('sk-fixing'); }
   $('#card small').textContent = 'Build it right';
   panel(); armed = true; banner(line, true);
@@ -395,7 +399,17 @@ function sendFix() {
   const it = R.fix, run = R;
   if (inp !== String(it.right)) { inp = ''; const sl = $('#slot'); if (sl) sl.textContent = '?'; $('#send').disabled = true; S.speak('Type ' + it.right + '.'); banner('Type ' + it.right + '.'); return; }
   armed = false; R.fix = null; document.querySelectorAll('#panel button').forEach(b => b.disabled = true); const bn = $('#banner'); if (bn) bn.hidden = true;
-  R.built++; P.bridges++; W.fix(it.right, () => { if (R === run) { W.cheer(); afterLand(); } });
+  R.built++; P.bridges++; W.fix(it.right, () => { if (R === run) { W.cheer(); if (R.teach) teachAgain(R.teach, afterLand); else afterLand(); } });
+}
+/* F1 "It teaches" (HoS 2026-12-20): the same kind of mistake twice in a road sends him back to the teaching: the lesson's steps and
+   an example, and from a lesson the way back to it. The road waits (no storm, no clock) until he is ready. */
+function teachAgain(it, then) {
+  R.teach = null; const run = R, h = H.howTo(it), w = $('#why'); w.hidden = false; armed = false; W.storm(false);
+  w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="sk-ex">' + esc(h.example) + '</p>' : '') +
+    '<div class="sk-endbtns">' + go('Keep building', 'gotit') + (FROM ? '<button class="sk-plain" id="relearn">Back to the lesson</button>' : '') + '</div>';
+  S.speak('The same mistake again. Let\u2019s look at how. ' + h.steps.join(' '));
+  $('#gotit').onclick = () => { w.hidden = true; if (R === run) { W.storm(true); then(); } };
+  if (FROM) $('#relearn').onclick = backToLesson;
 }
 function howTo(it) {
   it.helped = true; const h = H.howTo(it), w = $('#why'); w.hidden = false;
