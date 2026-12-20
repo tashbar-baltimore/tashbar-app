@@ -4,6 +4,11 @@
    After a soft g, keep the e: courage + ous = courageous.
    The sort hides the ending: he hears fam? and picks ous, ious or eous. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
+ places: [ { x: 87.5, y: 12, w: 22, h: 16 }, { x: 87.5, y: 31, w: 22, h: 16 }, { x: 87.5, y: 50, w: 22, h: 16 } ],
+ at: { x: 47, y: 30, w: 18 },
+ grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
+cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws11', skill: 'I can spell words with ous, ious and eous.', builds: 'Unit 10: con, com, col and cor', teams: 'ous|ious|eous|cious',
 say: { famous: 'fam + ous (fame drops its e)', nervous: 'nerv + ous', dangerous: 'dan + ger + ous', enormous: 'e + nor + mous', generous: 'gen + er + ous', joyous: 'joy + ous',
@@ -38,13 +43,13 @@ teach: [
  { label: 'eous', title: 'Now <em>courageous</em>.', parts: ['courage', 'ous'], notes: ['Courage ends in ge: a soft g.', 'Keep the e. Then add <b>ous</b>.'], end: 'courage + ous: courageous.' }
 ],
 who: { kind: 'who', say: 'How do you spell "curious"? Who’s right?', show: '<p class="spsent">The ___ boy asked many questions.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'curius' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'curious' } ], right: 1, c: 'cureous',
- why: 'cur + i + ous: hear the ee? Write ious. <b>curious</b>.', pay: 'Dovid heard the ee!', hint: 'Hear ee before us? Write ious.' },
+ opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'curius' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'curious' } ], right: 1, c: 'cureous',
+ why: 'cur + i + ous: hear the ee? Write ious. <b>curious</b>.', pay: 'Benny heard the ee!', hint: 'Hear ee before us? Write ious.' },
 we3: { w: 'outrageous', hint: 'It is out, then rage, then ous.' },
 par: { who: 'Mendy', pic: '/pics/braided-challah-sesame.webp', alt: 'A braided challah with sesame seeds',
  text: 'Bubby baked a challah for Shabbos. It was enormus! My curius brother asked how she did it. She was generus and showed us every step. It was a serius job, but a joyus one. Next week we will bake a gorgous cake.',
  fix: [['enormus', 'enormous'], ['curius', 'curious'], ['generus', 'generous'], ['serius', 'serious'], ['joyus', 'joyous'], ['gorgous', 'gorgeous']] },
-oops: { say: 'Avi spelled various as varyous. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+oops: { say: 'Akiva spelled various as varyous. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
  wrote: 'The store sells <b>varyous</b> kinds of fruit.', opts: ['Vary changes its y to i: various.', 'Various starts with w.', 'Various ends in ess.'], right: 0, n: 'i',
  why: 'var + i + ous: <b>various</b>.', pay: 'The y turns to i!', w: 'various' },
 done: { say: 'I can spell ous, ious and eous words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something enormous at home. Spell enormous and curious.' }

@@ -3,6 +3,11 @@
    New rule: ject = throw; duct and duce = lead. Each keeps its spelling. The sort hides each root and what follows it:
    pro? can be project, product or produce, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
+ places: [ { x: 31, y: 81, w: 12, h: 12 }, { x: 44, y: 81, w: 12, h: 12 }, { x: 57, y: 81, w: 12, h: 12 } ],
+ at: { x: 45, y: 25, w: 34 },
+ grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws6', skill: 'I can spell words with the Latin roots ject, duct and duce.', builds: 'Unit 5: Latin roots vis, vid and aud', teams: 'ject|duct|duce|tion|ion',
 say: { project: 'pro + ject', reject: 're + ject', inject: 'in + ject', eject: 'e + ject', object: 'ob + ject', projector: 'pro + ject + or',
@@ -37,13 +42,13 @@ teach: [
  { label: 'duce', title: 'Now <em>produce</em>.', parts: ['pro', 'duce'], notes: ['First part: <b>pro</b>, forward.', 'Root: <b>duce</b>, lead. It ends in ce.'], end: 'pro + duce: produce. To bring it forward.' }
 ],
 who: { kind: 'who', say: 'How do you spell "introduce"? Who’s right?', show: '<p class="spsent">Let me ___ my cousin to you.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'introduce' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'introduse' } ], right: 0, c: 'intraduce',
- why: 'intro + duce: the root ends in ce. <b>Introduce</b>.', pay: 'Dovid kept the root!', hint: 'The root duce ends in ce.' },
+ opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'introduce' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'introduse' } ], right: 0, c: 'intraduce',
+ why: 'intro + duce: the root ends in ce. <b>Introduce</b>.', pay: 'Benny kept the root!', hint: 'The root duce ends in ce.' },
 we3: { w: 'aqueduct', hint: 'It is aque, then duct.' },
 par: { who: 'Mendy', pic: '/pics/classic-microscope.webp', alt: 'A microscope on a table',
  text: 'My science projeck is about plants. I will introduse it to the class. Rebbi will turn on the projecter for my pictures. I will show how a seed can produse food. The last part is the prodect we made. I hope nobody will rejekt my idea!',
  fix: [['projeck', 'project'], ['introduse', 'introduce'], ['projecter', 'projector'], ['produse', 'produce'], ['prodect', 'product'], ['rejekt', 'reject']] },
-oops: { say: 'Chaim spelled reduce as reduse. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+oops: { say: 'Yoni spelled reduce as reduse. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
  wrote: 'Turn off the lights to <b>reduse</b> the bill.', opts: ['Reduce starts with ree.', 'The root is duce: it ends in ce.', 'Reduce ends in a k.'], right: 1, n: 'c',
  why: 're + duce: <b>reduce</b>.', pay: 'Keep the root whole!', w: 'reduce' },
 done: { say: 'I can spell ject, duct and duce words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find 3 products in your kitchen. Spell product and produce.' }

@@ -4,6 +4,11 @@
    consonant (ful, ment, less, ly, ty), keep it: careful. After a soft c or g, keep the e before able so the c or g stays soft: noticeable.
    The sort hides the ending: he hears car? and picks drop, keep or soft c or g. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
+ places: [ { x: 55, y: 15, w: 16, h: 14 }, { x: 73, y: 15, w: 16, h: 14 }, { x: 90, y: 16, w: 17, h: 14 } ],
+ at: { x: 48, y: 85, w: 36 },
+ grows: { pieces: ['/pics/ws6-cut-type.webp'], size: 6, n: 12, path: [[30,60],[70,60],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws15', skill: 'I can drop the silent e or keep it.', builds: 'Unit 14: ment, ity and ship', teams: 'ing|able|ful|ment|less|ly|ty',
 say: { hoping: 'hope, drop the e, + ing', making: 'make, drop the e, + ing', writing: 'write, drop the e, + ing', closing: 'close, drop the e, + ing', sharing: 'share, drop the e, + ing', smiling: 'smile, drop the e, + ing',
@@ -38,13 +43,13 @@ teach: [
  { label: 'soft', title: 'Now <em>changeable</em>.', parts: ['change', 'able'], notes: ['Change has a soft g.', 'Keep the e, so the g stays soft.'], end: 'change + able: changeable.' }
 ],
 who: { kind: 'who', say: 'How do you spell "useless"? Who’s right?', show: '<p class="spsent">A broken pen is ___.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'usless' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'useless' } ], right: 1, c: 'useles',
- why: 'Less starts with a consonant, so keep the e. <b>useless</b>.', pay: 'Naftali kept the e!', hint: 'Less starts with a consonant.' },
+ opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'usless' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'useless' } ], right: 1, c: 'useles',
+ why: 'Less starts with a consonant, so keep the e. <b>useless</b>.', pay: 'Gavriel kept the e!', hint: 'Less starts with a consonant.' },
 we3: { w: 'manageable', hint: 'It is manage, then able.' },
 par: { who: 'Moishy', pic: '/pics/core-f-l0306-today.webp', alt: 'A boy and his grandfather take a tray of cupcakes from the oven',
  text: 'Zeidy and I were bakeing cupcakes. I was carful with the hot tray. Zeidy was smileing the whole time. The kitchen was a lovly mess. I am hopeing to bake again. The smell was very noticable.',
  fix: [['bakeing', 'baking'], ['carful', 'careful'], ['smileing', 'smiling'], ['lovly', 'lovely'], ['hopeing', 'hoping'], ['noticable', 'noticeable']] },
-oops: { say: 'Chaim spelled writing as writeing. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+oops: { say: 'Yoni spelled writing as writeing. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
  wrote: 'He is <b>writeing</b> a letter to Zeidy.', opts: ['Ing starts with a vowel, so drop the e.', 'Writing starts with r.', 'Writing ends in ink.'], right: 0, n: 'e',
  why: 'write, drop the e, + ing: <b>writing</b>.', pay: 'The e drops!', w: 'writing' },
 done: { say: 'I can drop the e or keep it!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something breakable at home. Spell careful and noticeable.' }

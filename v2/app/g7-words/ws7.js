@@ -4,6 +4,11 @@
    define, definition. Say the short word to know the letter.
    The sort hides the vowel that changes; he thinks of the short family word and picks a, e or i. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards',
+ places: [ { x: 73, y: 18, w: 14, h: 13 }, { x: 90, y: 18, w: 14, h: 13 }, { x: 73, y: 43, w: 14, h: 13 } ],
+ at: { x: 50, y: 90, w: 30 },
+ grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[26,94],[74,94],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws7', skill: 'I can spell a vowel that changes in a family.', builds: 'Unit 6: silent letters in word families', teams: 'tion|sion|al|ity',
 say: { national: 'national: nation', sanity: 'sanity: sane', natural: 'natural: nature', gratitude: 'gratitude: grateful',
@@ -38,13 +43,13 @@ teach: [
  { label: 'i', title: 'Now <em>definition</em>.', parts: ['def', 'i', 'nition'], notes: ['Say <b>define</b>: a long i.', 'Definition keeps the <b>i</b>.', 'Then <b>nition</b>.'], end: 'define, definition: the i stays.' }
 ],
 who: { kind: 'who', say: 'How do you spell "decision"? Who’s right?', show: '<p class="spsent">It was hard to make that ___.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'decision' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'desision' } ], right: 0, c: 'decishun',
+ opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'decision' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'desision' } ], right: 0, c: 'decishun',
  why: 'Think of decide: d, e, c, i. <b>decision</b>.', pay: 'Eli thought of decide!', hint: 'Think of decide.' },
 we3: { w: 'athletic', hint: 'Think of athlete. Then add ic.' },
 par: { who: 'Yaakov', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field, with white chalk lines on the dirt',
- text: 'Our team was in a big compitition. Every boy was athlatic and fast. Dovid has a natral swing. The coach gave a clear defenition of each rule. His desision was fair. We felt real gratatude to him.',
+ text: 'Our team was in a big compitition. Every boy was athlatic and fast. Benny has a natral swing. The coach gave a clear defenition of each rule. His desision was fair. We felt real gratatude to him.',
  fix: [['compitition', 'competition'], ['athlatic', 'athletic'], ['natral', 'natural'], ['defenition', 'definition'], ['desision', 'decision'], ['gratatude', 'gratitude']] },
-oops: { say: 'Chaim spelled criminal as cruminal. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+oops: { say: 'Yoni spelled criminal as cruminal. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
  wrote: 'The police caught the <b>cruminal</b>.', opts: ['Think of crime: it has an i. criminal.', 'Criminal starts with k.', 'Criminal ends in ul.'], right: 0, n: 'i',
  why: 'crime, criminal: the i stays. <b>criminal</b>.', pay: 'The i stays!', w: 'criminal' },
 done: { say: 'I can spell vowels that change!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Say wise and wisdom. Spell both. Which letter stays?' }

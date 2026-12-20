@@ -4,6 +4,11 @@
    curious drops its u: curiosity.
    The sort hides the ending: he hears equip? and picks ment, ity or ship. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
+ places: [ { x: 31, y: 81, w: 12, h: 12 }, { x: 44, y: 81, w: 12, h: 12 }, { x: 57, y: 81, w: 12, h: 12 } ],
+ at: { x: 45, y: 25, w: 34 },
+ grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
+cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws14', skill: 'I can spell words with ment, ity and ship.', builds: 'Unit 13: ive, ative and itive', teams: 'ment|ity|ship',
 say: { equipment: 'e + quip + ment', agreement: 'a + gree + ment', excitement: 'ex + cite + ment', payment: 'pay + ment', movement: 'move + ment', amusement: 'a + muse + ment',
@@ -38,13 +43,13 @@ teach: [
  { label: 'ship', title: 'Now <em>leadership</em>.', parts: ['leader', 'ship'], notes: ['Leader is a whole word.', 'Add <b>ship</b>.'], end: 'leader + ship: leadership.' }
 ],
 who: { kind: 'who', say: 'How do you spell "ability"? Who’s right?', show: '<p class="spsent">He has the ___ to swim far.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'ability' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'ablity' } ], right: 0, c: 'abillity',
- why: 'Able changes to abil: abil + ity. <b>ability</b>.', pay: 'Avi changed able to abil!', hint: 'Able changes to abil.' },
+ opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'ability' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'ablity' } ], right: 0, c: 'abillity',
+ why: 'Able changes to abil: abil + ity. <b>ability</b>.', pay: 'Akiva changed able to abil!', hint: 'Able changes to abil.' },
 we3: { w: 'citizenship', hint: 'It is citizen, then ship.' },
 par: { who: 'Ari', pic: '/pics/core-math-ops0409-today.webp', alt: 'Friends share juice boxes on a bench',
  text: 'Our class went on a trip. The excitment was huge! We packed our equipmint. The rides gave us lots of amusment. Our Rebbi showed great leadershipp. It was the best activety of the year. Our frendship grew too.',
  fix: [['excitment', 'excitement'], ['equipmint', 'equipment'], ['amusment', 'amusement'], ['leadershipp', 'leadership'], ['activety', 'activity'], ['frendship', 'friendship']] },
-oops: { say: 'Dovid spelled generosity as generousity. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
+oops: { say: 'Benny spelled generosity as generousity. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
  wrote: 'We thanked Zeidy for his <b>generousity</b>.', opts: ['Generous drops its u: generosity.', 'Generosity starts with j.', 'Generosity ends in ment.'], right: 0, n: 'o',
  why: 'generos + ity: <b>generosity</b>.', pay: 'The u drops!', w: 'generosity' },
 done: { say: 'I can spell ment, ity and ship words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find some equipment at home. Spell equipment and friendship.' }

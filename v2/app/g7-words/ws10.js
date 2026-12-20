@@ -4,6 +4,11 @@
    Quiet is no noise; quite means very. The sort is by meaning (action / describing word / small word: compare, next, very), like Unit 9;
    the real work is choosing the word the sentence needs. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
+ places: [ { x: 29, y: 73, w: 16, h: 30 }, { x: 50, y: 73, w: 16, h: 30 }, { x: 71, y: 73, w: 16, h: 30 } ],
+ at: { x: 78, y: 9, w: 28 },
+ grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
+cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws10', skill: 'I can choose than or then, lose or loose.', builds: 'Unit 9: affect, effect, accept, except', teams: 'th|oo|ie|ui',
 say: { lose: 'lose: one o, says looz', losing: 'losing: lose, drop the e, add ing', loosen: 'loosen: loose, make it less tight', loosened: 'loosened: made less tight',
@@ -27,11 +32,11 @@ review: [ ['effect', 'The medicine had a good effect.'], ['accept', 'Please acce
 heart: [ ['separate', 'Keep the meat and milk dishes separate.'], ['definitely', 'I will definitely come.'] ],
 cue: { lose: 'not win, or drop it', loose: 'not tight', than: 'to compare', then: 'next', quiet: 'no noise', quite: 'very' },
 sortSay: 'Sort by what each word does.', sortHint: 'Action, describing word or small word?',
-hook: { label: 'Look-alike words', title: 'Lose or loose?', pic: '/pics/g1-tooth-p1.webp', alt: 'Close-up of Shmuli, eyes crossed, wiggling a loose front tooth with his finger while Eli watches; Hop peeks over the top of the bread box',
- pair: [ { text: 'His tooth is <b>loose</b>. He may <b>lose</b> it.', pic: '/pics/g1-tooth-p1.webp', alt: 'Close-up of Shmuli, eyes crossed, wiggling a loose front tooth with his finger while Eli watches; Hop peeks over the top of the bread box' },
+hook: { label: 'Look-alike words', title: 'Lose or loose?', pic: '/pics/ws6-sc-layout.webp', alt: 'The Beacon boys at the layout table',
+ pair: [ { text: 'The board is <b>loose</b>. Do not <b>lose</b> it.', pic: '/pics/wood-board-loose.webp', alt: 'A loose board on a bench with no clamp' },
          { text: 'It is <b>quiet</b> here. It is <b>quite</b> big.', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above' } ],
  point: 'Loose is not tight. Lose is not keep. Quiet is no noise. Quite is very.' },
-hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">My front tooth is ___.</p>', opts: ['lose', 'loose'], right: 1, n: 'oo',
+hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The board on the bench is ___.</p>', opts: ['lose', 'loose'], right: 1, n: 'oo',
  why: 'Not tight: <b>loose</b>, two o’s.', pay: 'loose!' },
 teach: [
  { label: 'than, then', title: 'Watch me use <em>than</em>.', parts: ['th', 'a', 'n'], notes: ['<b>Than</b> compares: taller than.', '<b>Then</b> with e tells when: next.', 'Compare? Use a.'], end: 'Dovid is taller than Eli. Then we ate.' },
@@ -39,14 +44,14 @@ teach: [
  { label: 'quiet, quite', title: 'Now <em>quiet</em> and <em>quite</em>.', parts: ['qui', 'et'], notes: ['<b>Quiet</b> has two parts: qui, et.', '<b>Quite</b> has one part. It means very.'], end: 'The room was quite quiet.' }
 ],
 who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="spsent">First we daven, ___ we eat.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'then' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'than' } ], right: 0, c: 'thenn',
- why: 'It tells when, next: <b>then</b>.', pay: 'Dovid read the sentence!', hint: 'Does it compare, or tell when?' },
+ opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'then' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'than' } ], right: 0, c: 'thenn',
+ why: 'It tells when, next: <b>then</b>.', pay: 'Benny read the sentence!', hint: 'Does it compare, or tell when?' },
 we3: { w: 'quieter', hint: 'Quiet, then er. With less noise.' },
 par: { who: 'Ezra', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above',
  text: 'We went to the library. It was very quite. First I found a book, than I sat down. The book was bigger then my bag. My shoe lace was lose, so I tied it. I did not want to loose my place. The room got quietter at noon.',
  fix: [['quite', 'quiet'], ['than', 'then'], ['then', 'than'], ['lose', 'loose'], ['loose', 'lose'], ['quietter', 'quieter']] },
-oops: { say: 'Avi wrote then to compare. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Dovid is taller <b>then</b> Eli.', opts: ['To compare, use than with a.', 'Than has two n’s.', 'Then starts with d.'], right: 0, n: 'a',
+oops: { say: 'Akiva wrote then to compare. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
+ wrote: 'Benny is taller <b>then</b> Eli.', opts: ['To compare, use than with a.', 'Than has two n’s.', 'Then starts with d.'], right: 0, n: 'a',
  why: 'To compare: <b>than</b>.', pay: 'than!', w: 'than' },
 done: { say: 'I can choose than or then!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Say one sentence with than and one with then.' }
 });

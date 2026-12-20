@@ -5,6 +5,11 @@
    or when the word ends in two consonants or two vowels and a consonant (jump: jumping; rain: rained).
    The sort hides the last consonant and the ending: he hears sto? and picks a pile by the rule. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board',
+ places: [ { x: 64, y: 15.5, w: 12, h: 20 }, { x: 77.2, y: 15.5, w: 12, h: 20 }, { x: 90, y: 15.5, w: 12, h: 20 } ],
+ at: { x: 53, y: 62, w: 18 },
+ grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[4,97],[40,97],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws16', skill: 'I can double the last letter or not.', builds: 'Unit 15: drop the silent e or keep it', teams: 'ing|ed|en',
 say: { hopping: 'hop + p + ing', stopped: 'stop + p + ed', planned: 'plan + n + ed', beginning: 'be + gin + n + ing', admitted: 'ad + mit + t + ed', forgotten: 'for + got + t + en',
@@ -39,13 +44,13 @@ teach: [
  { label: 'loud first', title: 'Now <em>visited</em>.', parts: ['visit', 'ed'], notes: ['Say it: VIS-it. The first part is loud.', 'Do not double. Add <b>ed</b>.'], end: 'visit + ed: visited.' }
 ],
 who: { kind: 'who', say: 'How do you spell "forgotten"? Who’s right?', show: '<p class="spsent">I have ___ my lunch at home.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'forgotten' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'forgoten' } ], right: 0, c: 'fergotten',
- why: 'for-GOT-ten: the loud part is got. Double the t. <b>forgotten</b>.', pay: 'Dovid doubled the t!', hint: 'Say it: for-GOT-ten.' },
+ opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'forgotten' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'forgoten' } ], right: 0, c: 'fergotten',
+ why: 'for-GOT-ten: the loud part is got. Double the t. <b>forgotten</b>.', pay: 'Benny doubled the t!', hint: 'Say it: for-GOT-ten.' },
 we3: { w: 'admitted', hint: 'It is ad, then mit, then t, then ed.' },
 par: { who: 'Levi', pic: '/pics/core-f-flu0301-today.webp', alt: 'Two boys in a garden with corn and a big pumpkin',
  text: 'Last week we visitted Zeidy. He was busy gardenning. We were jumpping in the leaves. Then it rainned! We stoped and ran inside. It was a fun begining to the week.',
  fix: [['visitted', 'visited'], ['gardenning', 'gardening'], ['jumpping', 'jumping'], ['rainned', 'rained'], ['stoped', 'stopped'], ['begining', 'beginning']] },
-oops: { say: 'Eli spelled opening as openning. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
+oops: { say: 'Eli spelled opening as openning. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
  wrote: 'Abba is <b>openning</b> the door.', opts: ['O-pen is loud first, so do not double.', 'Opening starts with u.', 'Opening ends in ink.'], right: 0, n: 'n',
  why: 'open + ing: <b>opening</b>.', pay: 'No double!', w: 'opening' },
 done: { say: 'I can double the last letter or not!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Spell two words you did today, like stopped or visited.' }

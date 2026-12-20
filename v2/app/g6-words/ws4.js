@@ -3,6 +3,11 @@
    New rule: rupt = break, struct = build, mot = move; each keeps its spelling. Inter + rupt keeps both r's.
    The sort hides each root and what follows it, so every card is heard. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
+ places: [ { x: 35, y: 22, w: 20, h: 26 }, { x: 63, y: 21, w: 18, h: 14 }, { x: 85, y: 21, w: 18, h: 14 } ],
+ at: { x: 67, y: 84, w: 16 },
+ grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[4,96],[40,96],0] } },
+cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws4', skill: 'I can spell words with the Latin roots rupt, struct and mot.', builds: 'Unit 3: Latin roots dict and scribe', teams: 'rupt|struct|mot|tion|ion|ive',
 say: { erupt: 'e + rupt', interrupt: 'inter + rupt (keep both r’s)', disrupt: 'dis + rupt', abrupt: 'ab + rupt', rupture: 'rupt + ure', eruption: 'e + rupt + ion',
@@ -37,13 +42,13 @@ teach: [
  { label: 'mot', title: 'Now <em>locomotive</em>.', parts: ['loco', 'mot', 'ive'], notes: ['First part: <b>loco</b>, place.', 'Root: <b>mot</b>, move.', 'Ending: <b>ive</b>, with a silent e.'], end: 'loco + mot + ive: locomotive. It moves from place to place.' }
 ],
 who: { kind: 'who', say: 'How do you spell "destruction"? Who’s right?', show: '<p class="spsent">The storm caused a lot of ___.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'destruction' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'distruction' } ], right: 0, c: 'destrucsion',
- why: 'de + struct + ion. <b>Destruction</b>.', pay: 'Naftali found the root!', hint: 'Find the root struct.' },
+ opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'destruction' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'distruction' } ], right: 0, c: 'destrucsion',
+ why: 'de + struct + ion. <b>Destruction</b>.', pay: 'Gavriel found the root!', hint: 'Find the root struct.' },
 we3: { w: 'abrupt', hint: 'It is ab, then rupt.' },
 par: { who: 'Yisroel', pic: '/pics/freight-train-cars.webp', alt: 'A long freight train on the track',
  text: 'We went to see where they will construckt a new train station. A big locomotiv pulled in. The moter was so loud! A man came to instrukt us where to stand. I did not want to interupt him. The train left with a sudden, abrubt jerk.',
  fix: [['construckt', 'construct'], ['locomotiv', 'locomotive'], ['moter', 'motor'], ['instrukt', 'instruct'], ['interupt', 'interrupt'], ['abrubt', 'abrupt']] },
-oops: { say: 'Shmuli spelled motion as moshun. Why is it wrong?', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli',
+oops: { say: 'Yoni spelled motion as moshun. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
  wrote: 'The <b>moshun</b> of the waves made me sleepy.', opts: ['Motion ends in sion.', 'The root is mot: then the ending ion.', 'Motion starts with mo-sh.'], right: 1, n: 't',
  why: 'mot + ion: <b>motion</b>.', pay: 'Keep the root whole!', w: 'motion' },
 done: { say: 'I can spell rupt, struct and mot words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Spell 5 words from this unit for someone at home.' }

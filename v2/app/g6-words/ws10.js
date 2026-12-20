@@ -3,6 +3,11 @@
    New rule: con means with or together, and it changes like in: com before b, m or p; col before l; cor before r; con before the other letters. So collect and correct have a double letter.
    The sort hides the prefix: he reads ?lect and picks col by the rule. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
+ places: [ { x: 33, y: 64, w: 26, h: 18 }, { x: 67, y: 64, w: 26, h: 18 }, { x: 33, y: 88, w: 26, h: 18 }, { x: 67, y: 88, w: 26, h: 18 } ],
+ at: { x: 78, y: 9, w: 28 },
+ grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws10', skill: 'I can spell words with con, com, col and cor.', builds: 'Unit 8: in, im, il and ir', teams: 'con|com|col|cor|tion',
 say: { concert: 'con + cert', contain: 'con + tain', confirm: 'con + firm', connect: 'con + nect (two n’s)',
@@ -40,13 +45,13 @@ teach: [
  { label: 'cor', title: 'Now <em>correct</em>.', parts: ['cor', 'rect'], notes: ['The next letter is <b>r</b>.', 'Before r, write <b>cor</b>. Keep both r’s.'], end: 'cor + rect: correct.' }
 ],
 who: { kind: 'who', say: 'How do you spell "community"? Who’s right?', show: '<p class="spsent">Our ___ helps every family in need.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'community' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'comunity' } ], right: 0, c: 'conmunity',
- why: 'The next letter is m, so com: com + mun + i + ty. <b>Community</b>, two m’s.', pay: 'Naftali used the rule!', hint: 'Before m, write com.' },
+ opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'community' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'comunity' } ], right: 0, c: 'conmunity',
+ why: 'The next letter is m, so com: com + mun + i + ty. <b>Community</b>, two m’s.', pay: 'Gavriel used the rule!', hint: 'Before m, write com.' },
 we3: { w: 'correspond', hint: 'It is cor, then respond.' },
 par: { who: 'Tzvi', pic: '/pics/core-f-flu0301-today.webp', alt: 'Two boys in a garden with corn and a big pumpkin',
  text: 'Our comunity has a garden. We colect seeds each fall. My brother is a great companyon for the work. We conbine the dirt and the seeds. Then we compair the tall plants. Zeidy says everything we did was corect.',
  fix: [['comunity', 'community'], ['colect', 'collect'], ['companyon', 'companion'], ['conbine', 'combine'], ['compair', 'compare'], ['corect', 'correct']] },
-oops: { say: 'Eli spelled collapse as colapse. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
+oops: { say: 'Eli spelled collapse as colapse. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
  wrote: 'The old shed may <b>colapse</b> in the storm.', opts: ['Collapse is col + lapse: keep both l’s.', 'Collapse starts with k.', 'Collapse ends in a z.'], right: 0, n: 'l',
  why: 'col + lapse: <b>collapse</b>.', pay: 'Both l’s stay!', w: 'collapse' },
 done: { say: 'I can spell con, com, col and cor!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something to collect at home. Spell collect and correct.' }
