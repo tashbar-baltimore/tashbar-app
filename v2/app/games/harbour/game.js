@@ -10,7 +10,7 @@
    PICTURES (all from art/): /pics/game-harbour-title.webp /pics/game-harbour-title-winter.webp /pics/game-harbour-title-storm.webp
    /pics/game-harbour-pilot-front.webp /pics/game-harbour-pilot-back.webp /pics/game-harbour-keeper.webp /pics/game-harbour-men-group.webp
    /pics/game-harbour-boy-rope.webp /pics/game-harbour-docker.webp /pics/game-harbour-shul-front.webp /pics/game-wt-workboat.webp
-   /pics/game-harbour-tex-limestone.webp /pics/game-tex-planks.webp /pics/game-tex-water.webp /pics/game-tex-granite.webp
+   /pics/game-harbour-tex-limestone.webp /pics/game-tex-planks.webp /pics/game-tex-water.webp /pics/game-harbour-tex-paving.webp
    /pics/game-harbour-gull-up.webp /pics/game-harbour-gull-down.webp. Code draws only the water's movement and light, and the gauge (the math model).
    SOUND: /sounds/game-sfx-water.mp3 /sounds/game-sfx-gate.mp3 /sounds/game-sfx-horn.mp3 /sounds/sfx-bump-1.mp3 /sounds/game-sfx-soft-miss.mp3
    /sounds/sfx-splash-1.mp3 /sounds/sfx-bell-2.mp3 /sounds/game-jingle-chapter.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3.
@@ -22,7 +22,7 @@
     front: '/pics/game-harbour-pilot-front.webp', back: '/pics/game-harbour-pilot-back.webp', keeper: '/pics/game-harbour-keeper.webp',
     men: '/pics/game-harbour-men-group.webp', rope: '/pics/game-harbour-boy-rope.webp', docker: '/pics/game-harbour-docker.webp', shul: '/pics/game-harbour-shul-front.webp',
     boat: '/pics/game-wt-workboat.webp', stone: '/pics/game-harbour-tex-limestone.webp', planks: '/pics/game-tex-planks.webp', water: '/pics/game-tex-water.webp',
-    granite: '/pics/game-tex-granite.webp', gullU: '/pics/game-harbour-gull-up.webp', gullD: '/pics/game-harbour-gull-down.webp' };
+    granite: '/pics/game-harbour-tex-paving.webp', gullU: '/pics/game-harbour-gull-up.webp', gullD: '/pics/game-harbour-gull-down.webp' };
   /* each chapter's own painting of the harbour (the same town: day, snow, storm) and who works its quay */
   var PLACE = { c1: { bg: PIC.title, quay: PIC.keeper }, c2: { bg: PIC.title, quay: PIC.keeper }, c3: { bg: PIC.title, quay: PIC.docker }, c4: { bg: PIC.title, quay: PIC.docker },
     c5: { bg: PIC.title, quay: PIC.rope }, c6: { bg: PIC.winter, quay: PIC.keeper }, c7: { bg: PIC.storm, quay: PIC.rope } };
@@ -62,7 +62,7 @@
   }
   function firstLevel() {
     var sk = Q.get('skill'), lv = Q.get('lv');
-    if (lv && B.level(lv)) return B.level(lv);
+    if (lv) { var ls = lv.split(',').map(B.level).filter(Boolean); if (ls.length) return ls.find(function (l) { return !passed(l.id); }) || ls[0]; }
     if (sk) { var own = B.levels.filter(function (l) { return l.skill === sk; }); if (own.length) return own.find(function (l) { return !passed(l.id); }) || own[0]; }
     return B.levels.find(function (l) { return !passed(l.id); }) || B.levels[0];
   }

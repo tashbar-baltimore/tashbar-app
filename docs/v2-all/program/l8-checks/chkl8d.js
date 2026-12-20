@@ -45,6 +45,12 @@ function checkItem(it) {
   let m, f;
   if (/What went wrong/.test(say)) return;   /* oops reasons: by hand */
   /* ---- pyth9: the drawn triangle's labels ---- */
+  /* the ladder act: the story's numbers are the two known sides; the key is worked from them alone */
+  if (it.kind === 'ladder') { const ns = (txt.match(/\d+ ft/g) || []).map(x => parseInt(x)), t = it.t, sq = x => x * x;
+    if (sq(t[0]) + sq(t[1]) !== sq(t[2])) return fail(it, 'not a right triangle ' + t);
+    let k; if (it.mode === 'long') { if (ns.join() !== [t[0], t[1]].join()) fail(it, 'story ' + ns); k = Math.sqrt(sq(ns[0]) + sq(ns[1])); }
+    else { if (ns.join() !== [t[2], it.mode === 'top' ? t[0] : t[1]].join()) fail(it, 'story ' + ns); k = Math.sqrt(sq(ns[0]) - sq(ns[1])); }
+    if (!Number.isInteger(k) || k !== it.ans) fail(it, 'ladder key ' + it.ans + ' vs ' + k); if (/^(\d+)/.test(it.n) && +it.n.match(/^(\d+)/)[1] !== k) fail(it, 'n'); return; }
   const tr = show.match(/aria-label="a right triangle: legs (\?|\d+) and (\?|\d+), long side (\?|\d+)"/);
   if (tr) { const L = [tr[1], tr[2], tr[3]], q = L.indexOf('?'), v = L.map(Number), sq = x => x * x;
     if (L.filter(x => x === '?').length !== 1) return fail(it, 'triangle does not have one ?');
