@@ -38,8 +38,9 @@ Fixed after it (2026-12-20):
 
 ## Next step (exact)
 1. Fresh review 2 (a NEW reviewer, not review 1's) -> `docs/v2-gallery/reviews/river-rev2.json`; fix every point under 4.
-2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9), Sefer Torah on deck (needs a model or
-   picture: ask in the next kit), painted river map/title/payoffs wait on order GAME-RIVER-1.
+2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9); painted river map/title/payoffs wait
+   on order GAME-RIVER-1. DONE since: the Sefer Torah rides on the deck (library picture kkriyah-torah, a sprite at the stern);
+   plain words on the map and end card ("pass", not "mark"; "Calm water (no speed-up, no crates)"); W4 gorge checked at 390 (9 right, 0 errors).
 3. When every point is 4+: `half.js` lines for g4-math/efr5 (W1), mix5 (W2), dec5 (W3), afr5 (W4) and the GAMES entry 'river';
    then chapter 2 (ufr6 mfr6 dfr6), chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8, then g3 frac and g6-8 integers).
 4. Picture kit GAME-RIVER-1 (8 pictures) SENT by email 2026-12-20 (`docs/art-orders/GAME-RIVER-1.md`). When they arrive in the Art

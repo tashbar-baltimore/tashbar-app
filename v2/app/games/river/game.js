@@ -98,7 +98,7 @@ function pickRun(id) {
 function start(id) {
   const L = B.level(id); K.hush();
   R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, bumps: 0, dodges: 0 };
-  S.mount({ grower: { label: 'river', slots: RUN }, key: 'river' });
+  S.mount({ grower: { label: 'River', slots: RUN }, key: 'river' });
   W.setMood(MOOD[id] || 'c1'); W.calm(P.calm); W.speed(speedNow()); W.ride(true);
   K.music.play('game-music-play'); K.music.level(0);
   ui.innerHTML = '<div class="rv-run"><div id="hud"></div><div class="rv-card" id="card"></div><div class="rv-why" id="why" hidden></div><div class="rv-hint" id="hint" hidden></div></div>';
