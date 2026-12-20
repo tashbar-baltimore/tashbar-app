@@ -1391,69 +1391,72 @@ N('MATH.OPS.L03.06',{ today:'Solve two-step stories: scene 1, then use it',
     {type:'listen', q:'Chaim\'s stickers: 47', hear:'Chaim had 47 stickers. He gave 19 to Ari, then got 8 more. How many now?', o:['36','28','74'], a:'36', say:'Listen. Two scenes! Tap the answer.', how:'Scene 1: 47 − 19 = *28*. Scene 2: 28 + 8 = *36*.'} ],
   done:'Two-step stories: finish *scene one*, then use it in *scene two*.' });
 
-N('MATH.PV.L03.01',{ today:'Know each digit\'s place, then compare',
-  hook:{ kind:'compare', pic:'🥫', t:'Rebbe Katz\'s class collected *482* cans. Rebbe Stern\'s collected *428*.', q:'Which class collected more?', o:['Rebbe Katz\'s','Rebbe Stern\'s','the same'],
-    pay:'Rebbe Katz\'s class! *8 tens* beats 2 tens. 482 > 428.' },
+/* ROUND 2 SAMPLE UNIT (HoS 2026-11-29): Grade 2 place value, plan docs/lesson-redesign/plans/G2-MATH.PV.md (reviewed, fixes applied).
+   The boy's order is L03.02 (build), L03.03 (mission), L03.01 (case), L03.04 (discover). Blocks to 999 come from kit decision K1. */
+N('MATH.PV.L03.02',{ style:'build', today:'Build any number to 999 with hundreds, tens and ones',
+  hook:{ kind:'notice', pic:'🔎', t:'Look! *10 tens* beside *1 hundred*.', m:{type:'blocks', hundreds:1, tens:10, ones:0, join:true}, q:'What do you notice?', o:['Same size','The flat is bigger','The rods are bigger'],
+    pay:'*10 tens* are as big as *1 hundred*. You traded them to build every number today.' },
   learn:[
-    { t:'Each digit has a *place*: hundreds, tens, ones.', act:{type:'match', pairs:[['4 in 482','hundreds'],['8 in 482','tens'],['2 in 482','ones']], say:'482. Which *place* is each digit in?', how:'From the left: *hundreds*, *tens*, *ones*.'} },
-    { t:'A *0* holds a place. No tens? Write *0*.', act:{type:'cloze', t:'4 hundreds, 0 tens and 6 ones is ___.', o:['46','406','460'], a:'406', say:'Build the number. Watch the *0*.', how:'4 in the hundreds, *0* in the tens, 6 in the ones.'} },
-    { t:'To compare, start at the *biggest place*. > means *greater*.', act:{type:'match', pairs:[['756 ☐ 754','>'],['319 ☐ 391','<'],['507 ☐ 507','=']], say:'Which *sign* goes in each box? Match.', how:'*Hundreds* first, then tens, then ones. The open side faces the *bigger* number.'} },
-    { t:'Sing it! *Hundreds first*, then tens, then ones.', m:{type:'chant', lines:['Hundreds first,','then the tens,','then the ones!']} },
-    { who:{ q:'199 ☐ 201', o:[['Yehuda','199 > 201'],['Mendel','199 < 201']], a:1, why:'Yehuda looked at the *9s*. Mendel checked *hundreds* first.' } } ],
+    { t:'Warm up! Build *34* with tens and ones.', act:{type:'blocks', n:34, say:'Tap + 10 for each ten, + 1 for each one.', how:'*3 tens* is 30. Then add *4 ones*.'} },
+    { t:'Look: *9 tens*. One more ten makes a *hundred*.', act:{type:'blocks', n:100, start:[0,9,0], say:'Add one ten. Then trade *10 tens* for 1 hundred.', how:'Tap + 10 once. Now you have *10 tens*. Tap Trade 10 tens.'} },
+    { t:'*3 hundreds*, no tens, 5 ones. No tens? Write a *0*: 305.', m:{type:'blocks', hundreds:3, tens:0, ones:5} },
+    { t:'A place chart has one box per *place*.', act:{type:'storymap', slots:['Hundreds','Tens','Ones'], cards:['3','0','5'], say:'Put each digit of *305* in its place.', how:'Read 305 from the left. The first digit is the *hundreds*. The *0* holds the tens.'} },
+    { t:'Point left to right: *hundreds*, *tens*, *ones*!', m:{type:'move', t:'Point left to right and say: hundreds, tens, ones!'} } ],
   play:[
-    {type:'findall', grid:['442','424','244','402','847','412'], find:['442','244','847'], findSay:'number with 4 tens', say:'Tap every number with *4 tens*.', how:'The *tens* digit is the middle one. Is it 4?'},
-    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['299 < 301',0],['299 > 301',1],['408 < 480',0],['408 > 480',1]], q:'Right sign, or a mistake?', say:'Right, or a *mistake*? Sort them.', how:'*Hundreds* first! 3 hundreds beats 2 hundreds, even with two 9s. 408 < 480: *0 tens* is less than 8 tens.'},
-    {type:'tiles', w:['298','389','398','893'], q:'Tzedakah dollars raised by four classes', say:'Challenge! Line them up, *smallest* first.', how:'*Hundreds* first. 389 and 398 tie: 8 tens is less than 9 tens.'},
-    {type:'sort', bins:['>','<'], cards:[['673 ☐ 637',0],['481 ☐ 418',0],['299 ☐ 302',1],['550 ☐ 505',0],['714 ☐ 741',1]], q:'Which sign goes in the box?', say:'Bigger or smaller? Sort by the *sign*.', how:'*Hundreds* first. A tie? Then the *tens*. 673 beats 637: 7 tens beats 3.'} ],
-  done:'Compare big numbers: *hundreds first*, then tens, then ones.' });
+    {type:'blocks', n:407, start:[0,4,7], mis:true, q:'Dovi: 4 hundreds and 7 ones', say:'Oops! Dovi used rods, not flats. Fix his blocks.', how:'A hundred is a *flat*, not a rod. Take the rods away. Add the flats. Keep the 7 ones.'},
+    {type:'storymap', slots:['Hundreds','Tens','Ones'], cards:['6','0','8'], extra:['80'], q:'6 hundreds and 8 ones', say:'Fill the place chart. Every place gets a card.', how:'Start at the left: how many *hundreds*? Any tens? If not, a *0* holds the place.'},
+    {type:'findall', grid:['325','253','532','352','235','523'], find:['253','352'], findSay:'number with 5 tens', say:'Tap every number with *5 tens*.', how:'The tens are the *middle digit*. Is it a 5?'},
+    {type:'hop', start:702, add:40, unit:10, from:700, to:800, land:true, q:'Tzvi\'s shelf has 702 seforim', say:'4 boxes of *10 seforim* come. Where does the frog land?', how:'Each hop is *10*. Only the tens move: 712, 722 ... four hops.'} ],
+  done:'You build numbers to 999. A *0* holds an empty place.' });
 
-N('MATH.PV.L03.02',{ today:'Build numbers: 10 tens make a hundred',
-  hook:{ kind:'secret', pic:'🔐', t:'Crack the lock! *4* hundreds, *13* tens, *2* ones.', q:'What is the secret number?', o:['4132','532','442'],
-    pay:'The code is *532*! *13 tens* is 1 hundred and 3 tens.' },
+N('MATH.PV.L03.03',{ style:'mission', today:'Stretch a number into parts, and squeeze it back',
+  hook:{ kind:'wouldyou', pic:'🥐', t:'Zeidy\'s bakery needs *463* rugelach for a Kiddush.', q:'How would you pack them?', o:['One by one','In boxes of 100 and trays of 10'],
+    pay:'Boxes and trays! *4 boxes*, *6 trays* and 3 more: 400 + 60 + 3. That was your stretch.' },
   learn:[
-    { t:'*6 hundreds* is 600. Hop by *100s*.', act:{type:'hop', start:0, add:600, unit:100, from:0, to:1000, say:'627 has *6 hundreds*. Hop by 100s.', how:'Each hop is *100*. 6 hops land on 600.'} },
-    { t:'Then *2 tens* and *7 ones*. That makes 627.', act:{type:'blocks', n:27, q:'627: you hopped 600. Now build 27.', say:'Build the *2 tens* and *7 ones* of 627.', how:'2 tall *tens*, then 7 small *ones*.'} },
-    { t:'Point left to right: *hundreds*, *tens*, *ones*! No tens? Write *0*.', m:{type:'move', t:'Point left to right and say: hundreds, tens, ones!'} },
-    { t:'*10 tens* make *1 hundred*.', act:{type:'hop', start:0, add:100, unit:10, from:0, to:100, say:'Hop *10 tens* from 0. Where do you land?', how:'Each hop is 10. Count them: 10, 20, 30 ... How many *hundreds* is that?'} },
-    { who:{ q:'3 hundreds and 12 tens = ?', o:[['Levi','3120'],['Akiva','420']], a:1, why:'*12 tens* is 1 hundred and 2 tens. 300 + 120 = *420*.' } } ],
+    { t:'Pack the order. A flat is a *box of 100*.', act:{type:'blocks', n:463, say:'Pack *463* rugelach: boxes, trays and singles.', how:'4 boxes of 100 are *4 flats*. 6 trays of 10 are 6 rods. Then 3 cubes.'} },
+    { t:'Zeidy\'s slip shows each digit\'s *worth*. *463 = 400 + 60 + 3*.', m:{type:'table', head:['','Digit','Worth'], rows:[['Boxes','4','400'],['Trays','6','60'],['Singles','3','3']], hi:[[0,2],[1,2],[2,2]]} },
+    { t:'Order 2 is 347. Find the *missing part*.', act:{type:'cloze', t:'347 = 300 + ___ + 7', o:['4','40','400'], a:'40', say:'Which part is missing? Tap it into the gap.', how:'Think of the slip. What is the *tens* digit *worth*?'} },
+    { t:'Chant it: *stretch* it out, *squeeze* it back!', m:{type:'chant', lines:['Boxes, trays and singles:','stretch it out!','Put the parts together:','squeeze it back!']} } ],
   play:[
-    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['508',0],['58',1],['580',1]], q:'5 hundreds and 8 ones', say:'5 hundreds and 8 ones. Find the *mistakes*.', how:'58 lost the *0* in the tens. 580 put the 8 in the tens. *508* is right.'},
-    {type:'match', pairs:[['7 ones, 2 tens, 4 hundreds','427'],['4 tens, 7 hundreds, 2 ones','742'],['2 hundreds, 7 ones, 4 tens','247']], say:'The places are mixed up! *Build* each number.', how:'Find the *hundreds* first, then *tens*, then *ones*.'},
-    {type:'listen', q:'Hear the number', hear:'six hundred nine', o:['609','690','6009'], a:'609', say:'Listen to the *number words*. Tap the number.', how:'Six hundred is *6 hundreds*. Nine is 9 ones. No tens? Write *0*.'},
-    {type:'match', pairs:[['3 hundreds, 12 tens','420'],['2 hundreds, 15 tens','350'],['14 tens, 6 ones','146'],['5 hundreds, 10 tens','600']], say:'Too many *tens*? Make a *hundred*. Match.', how:'*10 tens* make 1 hundred. 12 tens is 100 + 20.'} ],
-  done:'*10 tens* make *1 hundred*. You can build any number.' });
+    {type:'tiles', w:['500','80','2'], extra:['5','8'], q:'582 = ? + ? + ?', say:'Order 3: *582* rugelach. Write the slip, biggest part first.', how:'The 5 is in the *hundreds*: 500. The 8 is in the tens. What is it *worth*?'},
+    {type:'blocks', n:70, q:'874 = 800 + ? + 4', say:'Build just the *missing part* of 874.', how:'Find the *tens* digit of 874. Each ten is one rod.'},
+    {type:'storymap', slots:['Mrs. Levi: 700 + 20 + 8','Rabbi Weiss: 600 + 50 + 3','Rabbi Toledano: 900 + 40 + 5'], cards:['728','653','945'], extra:['7208','782'], say:'*Squeeze* each slip into one number. Tap a card, then its slip.', how:'One digit for each place: *hundreds*, tens, ones. *7208* has too many digits. 782 mixes up the places.'},
+    {type:'findall', grid:['500','50','5','60','600','3'], find:['500','60','3'], findSay:'part of 563', say:'Tap every part of *563*.', how:'Stretch it: *5 hundreds*, *6 tens*, 3 ones. What is each worth?'} ],
+  done:'You *stretch* a number into parts and *squeeze* it back.' });
 
-N('MATH.PV.L03.03',{ today:'Stretch a number into parts, and squeeze it back',
-  hook:{ kind:'riddle', pic:'🤸', t:'Riddle: I am *200 + 50 + 6*. Squeeze me tight!', q:'What number am I?', o:['256','2506','13'],
-    pay:'*256*! Stretch it out, then *squeeze* it back.' },
+N('MATH.PV.L03.01',{ style:'case', today:'Compare 3-digit numbers place by place',
+  hook:{ kind:'mystery', pic:'🥫', t:'Two classes collect cans for *Tomchei Shabbos*.', m:{type:'table', head:['','Class 2A','Class 2B'], rows:[['Cans','563','536']]}, q:'Who won the pizza party?', o:['563','536','A tie'],
+    pay:'*563* won the pizza party! The hundreds tied, so the *tens* broke the tie.' },
   learn:[
-    { t:'Hands together: *256*. Arms out: *200 + 50 + 6*!', m:{type:'move', t:'Hands together: 256! Arms out wide: 200 + 50 + 6!'} },
-    { t:'Each digit has a *worth*. 2 hundreds is *200*.', act:{type:'match', pairs:[['2 hundreds','200'],['5 tens','50'],['6 ones','6']], say:'*Stretch* 256. Match each digit to its worth.', how:'2 hundreds is *200*. 5 tens is *50*. 6 ones is 6.'} },
-    { t:'A part is missing? Look at its *place*.', act:{type:'cloze', t:'264 = 200 + ___ + 4', o:['6','60','600'], a:'60', say:'Find the *missing part*.', how:'The 6 is in the *tens*. How much are *6 tens*?'} },
-    { t:'Now you stretch *445*. *Biggest part* first.', act:{type:'cloze', t:'445 = ___ + 40 + 5', o:['4','40','400'], a:'400', say:'Stretch 445. Find the *biggest part*.', how:'The 4 on the left is *4 hundreds*.'} },
-    { who:{ q:'Stretch 312', o:[['Shloimy','3 + 1 + 2'],['Gavriel','300 + 10 + 2']], a:1, why:'The 3 is in the hundreds. It is worth *300*.' } } ],
+    { t:'Clue 1: *stretch* 536.', act:{type:'tiles', w:['500','30','6'], extra:['50','3'], q:'536 = ? + ? + ?', say:'Stretch *536* into its parts. Biggest part first.', how:'5 hundreds is 500. The 3 is in the *tens*. What is it worth?'} },
+    { t:'Clue 2: line them up. Hundreds: 5 and 5. A *tie*!', m:{type:'table', head:['','Class 2A','Class 2B'], rows:[['Hundreds','5','5'],['Tens','6','3'],['Ones','3','6']], hi:[[0,1],[0,2]]} },
+    { t:'Clue 3: more *tens* go farther right.', act:{type:'hop', start:503, add:60, unit:10, from:500, to:600, land:true, say:'Class 2A has 6 tens. Hop *6 tens* from 503.', how:'Each hop is *10*: 513, 523 ... Count six hops. Tap where the frog lands.'} },
+    { t:'Check from the top down: *hundreds*, tens, ones!', m:{type:'move', t:'Touch your head: hundreds. Shoulders: tens. Knees: ones. Check from the top down!'} },
+    { t:'563 has more tens. It is *greater than* 536.', act:{type:'cloze', t:'563 ___ 536', o:['>','<','='], a:'>', say:'Which sign goes in the gap?', how:'*Greater than* is >. The open side faces the *bigger* number.'} } ],
   play:[
-    {type:'match', pairs:[['600 + 40 + 7','647'],['300 + 90 + 8','398'],['100 + 60 + 5','165']], say:'*Squeeze* each one back together. Match.', how:'6 hundreds, 4 tens, 7 ones: *647*.'},
-    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['500 + 7',0],['500 + 0 + 7',0],['5 + 0 + 7',1],['500 + 70',1]], q:'Stretch 507', say:'Which ones stretch 507 right? Find the *mistakes*.', how:'5 hundreds is *500*. 0 tens adds *nothing*, so 0 may stay or go. 7 *ones* is 7.'},
-    {type:'listen', q:'Napkins for the sukkah', hear:'Tatty buys 7 boxes of 100 napkins for the sukkah, 2 packs of 10, and 8 more. How many?', o:['728','7208','782'], a:'728', say:'Listen. *Squeeze* the parts into one number.', how:'700 + 20 + 8 = *728*.'},
-    {type:'findall', grid:['500','50','5','60','600','3'], find:['500','60','3'], findSay:'part of 563', say:'Challenge! Tap every *part* of 563.', how:'5 hundreds is *500*. 6 tens is *60*. 3 ones is 3.'} ],
-  done:'*Stretch* a number into parts, and *squeeze* it back.' });
+    {type:'order', steps:['347','374','437','473'], q:'Cans: fewest first', say:'Rank the four classes. *Fewest* cans first.', how:'Look at the *hundreds* first. A tie? Then look at the tens.'},
+    {type:'match', pairs:[['756 ☐ 754','>'],['319 ☐ 391','<'],['507 ☐ 507','=']], say:'Which sign goes in each box? Match.', how:'Hundreds first, then tens, then ones. *The same number?* Use =.'},
+    {type:'blocks', n:609, q:'6 hundreds, 0 tens, 9 ones', say:'Build the total for Rabbi Dayan\'s class.', how:'Hundreds are flats. *0 tens* means no rods at all. Then the ones.'},
+    {type:'tiles', w:['7 hundreds','3 tens','8 ones'], extra:['3 hundreds','7 tens','8 tens'], q:'A new class: 738 cans', say:'Build *738* from its places, biggest first.', how:'Read 738 from the left: the first digit is *hundreds*, then *tens*, then ones.'} ],
+  done:'You compare numbers: *hundreds first*, then tens, then ones.' });
 
-N('MATH.PV.L03.04',{ today:'Jump 10 or 100 in your head',
-  hook:{ kind:'predict', pic:'🔢', t:'Look at *456*. We add *100*.', q:'Which digit will change?', o:['the 4','the 5','the 6'],
-    pay:'The *4* became 5: *556*. Only the hundreds moved!' },
+N('MATH.PV.L03.04',{ style:'discover', today:'Jump 10 or 100 in your head',
+  hook:{ kind:'predict', pic:'🔢', t:'The page counter says *456*. We add *100*.', m:{type:'tiles', w:['4','5','6']}, q:'Which digit will change?', o:['The 4','The 5','The 6'],
+    pay:'The 4 turned: *456 + 100 = 556*. Plus 100 moves the *hundreds*.' },
   learn:[
-    { t:'Add or take 100s? Only the *hundreds* move.', act:{type:'hop', start:456, add:300, unit:100, from:356, to:856, say:'Hop *3 hundreds* from 456. Watch the 4.', how:'556, 656, *756*. Only the *hundreds* digit moves.'} },
-    { t:'Take 10s away? Only the *tens* go *down*.', act:{type:'hop', start:258, add:-30, unit:10, from:188, to:268, say:'Hop back *3 tens* from 258. Watch the 5.', how:'248, 238, *228*. Only the *tens* digit moves.'}, m:{type:'chant', lines:['Plus 10? The tens go up.','Minus 10? The tens go down!']} },
-    { t:'Plus 10 at *9 tens*? You get *a new hundred*.', act:{type:'cloze', t:'295 + 10 = ___', o:['2105','305','395'], a:'305', say:'Careful at *9 tens*! Fill the gap.', how:'9 tens + 1 ten = *10 tens*. That makes *a new hundred*.'} },
-    { t:'Minus 10 at *0 tens*? *Borrow* a hundred.', act:{type:'cloze', t:'301 − 10 = ___', o:['201','291','300'], a:'291', say:'*0 tens*! Fill the gap.', how:'301 is *30 tens* and 1. Take 1 ten: *29 tens* and 1.'} },
-    { who:{ q:'10 less than 602 = ?', o:[['Nachum','502'],['Binyomin','592']], a:1, why:'Nachum took 100. 602 is 60 tens and 2. One ten less: *592*.' } } ],
+    { t:'34, then *one ten* more: 44. Only the *tens digit* turns.', m:{type:'tiles', w:['3','4','→','4','4'], hi:[3]} },
+    { t:'Hop by *tens*. Which digit moves?', act:{type:'hop', start:426, add:30, unit:10, from:400, to:500, land:true, say:'Hop *3 tens* from 426. Where do you land?', how:'Each hop is 10: 436 ... Watch which digit moves.'} },
+    { t:'Now hop by *hundreds*. Which digit moves?', act:{type:'hop', start:156, add:300, unit:100, from:0, to:1000, land:true, say:'Hop *3 hundreds* from 156. Where do you land?', how:'Each hop is 100: 256 ... Only the *hundreds* digit moves.'} },
+    { who:{ q:'295 + 10 = ?', o:[['Shua','205'],['Refoel','305']], a:1, why:'Shua lost the *new hundred*. *10 tens* make 1 hundred.' } },
+    { t:'Plus 10? The *tens* go up. Plus 100? The *hundreds*!', m:{type:'chant', lines:['Plus 10? The tens go up!','Plus 100? The hundreds go up!','Minus? They go down!']} } ],
   play:[
-    {type:'match', pairs:[['10 more than 179','189'],['100 more than 179','279'],['10 less than 179','169'],['100 less than 165','65']], say:'Which digit moves? Match each answer.', how:'± 10: the *tens* move. ± 100: the *hundreds* move.'},
-    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['206',0],['1106',1],['296',1]], q:'196 + 10 = ?', say:'196 + 10. Find the right one and the *mistakes*.', how:'9 tens + 1 ten = *a new hundred*: 206. 1106 wrote 10 tens as 10. 296 added 100.'},
-    {type:'listen', q:'Stickers for the first grade', hear:'The class has 590 stickers. They give 10 to the first grade. How many are left?', o:['580','490','589'], a:'580', say:'Listen. Which digit goes down? Tap the answer.', how:'10 less: the *tens* go down. 9 tens become 8: *580*.'},
-    {type:'sort', bins:['+ 10','− 10','− 100'], cards:[['179 → 189',0],['403 → 393',1],['613 → 513',2],['738 → 638',2],['569 → 559',1]], say:'Which jump was it? Sort them.', how:'Is it *10* or *100* apart? 403 → 393 is 10 less: *40 tens* became 39 tens.'} ],
-  done:'Plus or minus 10 moves the *tens*. 100 moves the *hundreds*.' });
+    {type:'hop', start:163, add:-100, unit:100, from:0, to:1000, land:true, q:'Nissim saved 163 cents', say:'He puts *100* in the shul pushka. Hop back. Where?', how:'One hop back is *100*. Only the hundreds digit changes. What is 1 − 1?'},
+    {type:'blocks', n:592, start:[6,0,2], q:'602 − 10', say:'No tens to take! *Break* a hundred, then take one ten.', how:'Tap Break a hundred: now you have *10 tens*. Tap one ten to take it away.'},
+    {type:'order', steps:['186','196','206','216'], extra:['1106','296'], q:'Avi learns 10 pages a day', say:'Put Avi\'s page numbers in order, 10 more each day.', how:'Plus 10: the *tens* go up. 9 tens and 1 more ten make a *new hundred*.'},
+    {type:'timeline', q:'Refoel\'s week of learning', start:'The week begins', end:'Shabbos: he tells Abba his page', cards:['Sunday','Monday: 10 more pages','Tuesday: 100 more pages','Wednesday: back 10 to review'], show:[['page 695',0]],
+      events:[['page 705',1,'Monday: 695 + 10. 9 tens and 1 more ten make a new hundred.'],['page 805',2,'Tuesday: 100 more than Monday. Only the hundreds digit goes up.'],['page 795',3,'Wednesday: 10 less than Tuesday. 805 has 0 tens, so break a hundred.']],
+      say:'Put each page on its day. Start from the day before.', how:'Which digit moves? 10 moves the *tens*. 100 moves the *hundreds*. Watch for a *new hundred*.'} ],
+  done:'You jump 10 or 100 in your head: find the *digit that moves*.' });
 /* Row M1: a lesson in the new shape plays THINK, LEARN, TRY IT, SHOW ME, DONE, so its old Watch Me steps and Mistake screen are dropped too (nothing reads them). */
 ['MATH.OPS.L03.02','MATH.OPS.L03.03','MATH.OPS.L03.04','MATH.OPS.L03.05','MATH.OPS.L03.06','MATH.PV.L03.01','MATH.PV.L03.02','MATH.PV.L03.03','MATH.PV.L03.04'].forEach(function(id){ var b=B[id]; if(b&&b.hook){ delete b.watch; delete b.oops; } });
 })(window.ONE_BITE);

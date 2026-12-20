@@ -72,7 +72,7 @@
     '.cka-oslot.full{border-style:solid;background:#fff}.cka-ord.lit .cka-oslot{border-color:#3FA36B;background:#F1FBF5}' +
     '.cka-shake{animation:ckaShake .3s}@keyframes ckaShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}' +
     '.cka-snap{animation:ckaSnap .28s cubic-bezier(.2,1.6,.4,1)}@keyframes ckaSnap{from{transform:scale(.85)}to{transform:none}}' +
-    '@media (max-width:480px){.cka-s,.cka-strip,.cka-out{font-size:17px}.cka-pslot{min-width:76px;font-size:22px}.cka-map{grid-template-columns:1fr 1fr}}' +
+    '@media (max-width:480px){.cka-s,.cka-strip,.cka-out{font-size:17px}.cka-pslot{min-width:76px;font-size:22px}.cka-map{grid-template-columns:1fr 1fr}.cka-map.n3{grid-template-columns:1fr 1fr 1fr;gap:6px}.cka-map.n3 .cka-box{padding:8px 6px}}' +
     '@media (prefers-reduced-motion:reduce){.cka-shake,.cka-snap{animation:none}}';
   function css() { if (document.getElementById('cka-css')) return; var s = document.createElement('style'); s.id = 'cka-css'; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
 
@@ -126,7 +126,7 @@
     how: function () { return 'Read each card. Is it who, where, the problem or how it ends? Tap the card, then the box.'; },
     label: function (d) { return 'Story map: ' + d.slots.join(' / '); },
     view: function (d, s, c) {
-      var h = '<div class="cka-map' + (s.ok ? ' lit' : '') + '">' + d.slots.map(function (b, i) { var j = s.at[i];
+      var h = '<div class="cka-map' + (d.slots.length === 3 ? ' n3' : '') + (s.ok ? ' lit' : '') + '">' + d.slots.map(function (b, i) { var j = s.at[i];
         return '<button class="cka-box' + (j < 0 ? ' empty' : '') + (s.ok ? ' lit' : '') + (s.wrong[i] ? ' cka-shake' : '') + '" data-obk="box" data-k="' + i + '"><b>' + E(b) + '</b><span>' + (j >= 0 ? E(s.pool[j]) : (c.guided ? 'Tap a card, then here' : '…')) + '</span></button>'; }).join('') + '</div>';
       return h + '<div class="cka-cards">' + s.pool.map(function (t, j) { return '<button class="cka-card' + (s.used[j] ? ' gone' : '') + (s.sel === j ? ' sel' : '') + '" data-obk="card" data-k="' + j + '"' + (s.used[j] ? ' disabled aria-hidden="true"' : '') + '>' + E(t) + '</button>'; }).join('') + '</div>'; },
     tap: function (d, s, act, k) { s.wrong = {};
