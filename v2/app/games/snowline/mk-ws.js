@@ -174,6 +174,9 @@ const ALSO_RHYME = { see: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', '
 /* SPELLGATE (WS4 2026-12-20, review 2 of Level 4 15-28): a level whose skill is spelling the join (compound words) reads each word with
    two misspellings as the other gates, made at the join from the lesson's own parts (say 'camp + fire'): the first word's last letter dropped
    (camfire) and one sound spelled another way in the second word (campfier). Its rhyme words get no read gates. */
+/* TWIN (WS4 2026-12-20, review 3 of Level 4): a sound-alike unit's gates put each word next to its twin (root and route), so he picks by meaning */
+const TWIN = { G4U27: { root: 'route', route: 'root', prince: 'prints', prints: 'prince', patience: 'patients', patients: 'patience', flour: 'flower', flower: 'flour', knight: 'night', night: 'knight', guest: 'guessed', guessed: 'guest' } };
+const twinIn = (id, w, dd) => { const t = (TWIN[id] || {})[w]; return t ? [t].concat(dd.filter((x) => x !== t)).slice(0, 2) : dd.slice(0, 2); };
 const SPELLGATE = { G4U15: true };
 const SOUNDALIKE = [['ight', 'ite'], ['ire', 'ier'], ['ow', 'o'], ['oa', 'o'], ['ea', 'e'], ['ead', 'ed'], ['oo', 'u'], ['ou', 'ow'], ['ai', 'a'], ['air', 'are'], ['ir', 'er'], ['or', 'er'], ['oad', 'ode'], ['old', 'ould'], ['elf', 'elph']];
 const missAt = (w, say) => { const m = /^([a-z]+) \+ ([a-z]+)$/.exec(String(say || '').trim()); if (!m || m[1] + m[2] !== w) return null; const a = m[1], b = m[2], out = [];
@@ -246,7 +249,7 @@ units.forEach(({ g, n, U, newRule }) => {
   extra.forEach((w) => seen.push(w)); words.forEach((w) => seen.push(w));
   const pool = Array.from(new Set(seen)), items = [], skip = (k, w) => BLOCK[id + ':' + k + ':' + w];
   /* read: every word of the unit (and its review and heart words) */
-  words.concat(extra).forEach((w) => { if (skip('read', w)) return; const ms = SPELLGATE[id] && missAt(w, (U.say || {})[w]); if (ms) { items.push(['read', w].concat(ms)); return; } const dd = nearest(w, pool, 2); if (dd.length === 2) items.push(['read', w].concat(dd)); });
+  words.concat(extra).forEach((w) => { if (skip('read', w)) return; const ms = SPELLGATE[id] && missAt(w, (U.say || {})[w]); if (ms) { items.push(['read', w].concat(ms)); return; } const dd = nearest(w, pool, 2).filter((x) => x !== (TWIN[id] || {})[w]); if (dd.length < 2 && (TWIN[id] || {})[w]) dd.push(nearest(w, pool, 4).filter((x) => x !== (TWIN[id] || {})[w] && dd.indexOf(x) < 0)[0]); if (dd.length === 2) items.push(['read', w].concat(dd)); });
   /* sort: which sound or team? (the lesson's own group names) */
   let taps = U.groups.map((g) => gate(g.tap));
   /* WS7: a level whose root labels do not all fit a gate (graph (write), scope (look at)) shows every root alone: graph, scope (the meaning is in Remember) */
@@ -255,7 +258,7 @@ units.forEach(({ g, n, U, newRule }) => {
   /* fit: her sentences; the other gates are words of the unit from the other groups */
   Object.keys(U.SENT || {}).forEach((w0) => { const w = clean(w0), s = String(U.SENT[w0]); if (!w || NOFIT[id] || skip('fit', w) || s.indexOf('___') < 0) return;
     const other = words.filter((x) => x !== w && groupOf[x] !== groupOf[w]), dd = nearest(w, other.length >= 2 ? other : words, 2);
-    if (dd.length === 2) items.push(['fit', s.replace('___', '_'), w].concat(dd)); });
+    const d2 = twinIn(id, w, dd); if (d2.length === 2) items.push(['fit', s.replace('___', '_'), w].concat(d2)); });
   /* rhyme: her rhymes (a word, the rhymes, the words that do not) */
   (U.RHY || []).forEach((r) => { const rt = clean(r[1][0]), wr = (r[2] || []).map(clean).filter(Boolean).slice(0, 2); if (!rt || !clean(r[0]) || wr.length < 2 || skip('rhyme', rt)) return; items.push(['rhyme', clean(r[0]), rt].concat(nearMiss(clean(r[0]), rt, wr, pool, (r[1] || []).map(clean)))); });
   const EX = g !== 2 ? {} : { 1: 'Short a: cat. Short i: sit.', 3: 'gr is an r-blend: grab. st is an s-blend: stop. fl is an l-blend: flag.' };   /* review 2: the lesson's first example did not help him sort */

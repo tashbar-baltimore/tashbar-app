@@ -38,7 +38,7 @@ hook: { label: 'After the rain', title: 'Words that end in le.', pic: '/pics/ws4
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Don’t step in the ___.</p>', opts: ['pudle', 'puddle'], right: 1, n: 'puddle',
  why: 'Short u, then one /d/ sound: double it. <b>Puddle</b>.', pay: 'Short u: double the d!' },
 teach: [
- { label: 'double', title: 'Watch me spell <em>pebble</em>.', parts: ['peb', 'ble'], notes: ['First part: <b>peb</b>. Short e, closed by b.', 'Last part: <b>ble</b>. It takes its own b.'], end: 'peb · ble: two b’s.', we: { w: 'bubble', hint: 'bub, then ble. Two b’s.' } },
+ { label: 'double', title: 'Watch me spell <em>pebble</em>.', parts: ['peb', 'ble'], notes: ['First part: <b>peb</b>. Short e, then b.', 'Last part: <b>ble</b>. It takes its own b.'], end: 'peb · ble: two b’s.', we: { w: 'bubble', hint: 'bub, then ble. Two b’s.' } },
  { label: 'ckle', title: 'Now <em>freckle</em>.', parts: ['freck', 'le'], notes: ['First part: <b>freck</b>. Short e, then /k/ is <b>ck</b>.', 'Then <b>le</b>.'], end: 'freck · le: freckle.', we: { w: 'tickle', hint: 'tick, then le.' } },
  { label: 'no double', title: 'Now <em>table</em>.', parts: ['ta', 'ble'], notes: ['First part: <b>ta</b>. It ends with a, so a says its name.', 'Last part: <b>ble</b>. No double!'], end: 'ta · ble: one b.', we: { w: 'candle', hint: 'can, then dle. No double.' } },
  { label: 'two vowels', title: 'Now <em>trouble</em>.', parts: ['trou', 'ble'], notes: ['First part: <b>trou</b>. Two vowels, o and u, make the sound.', 'Two vowels before? No double: <b>ble</b>.'], end: 'trou · ble: one b.', we: { w: 'marble', hint: 'mar, then ble. No double.' } }

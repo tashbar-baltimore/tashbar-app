@@ -40,9 +40,9 @@ hook: { label: 'The bakery counter', title: 'Two words. One sound.', pic: '/pics
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">Ima uses ___ to bake challah.</p>', opts: ['flower', 'flour'], right: 1, n: 'flour',
  why: 'You bake with <b>flour</b>. A flower grows.', pay: 'Flour, for baking!' },
 teach: [
- { label: 'root', title: 'Watch me spell <em>root</em>.', parts: ['r', 'oo', 't'], notes: ['/r/. Write <b>r</b>.', '/oo/. Here it is <b>oo</b>.', '/t/. Write <b>t</b>.'], end: 'Root: part of a plant. Route: a way to go.' },
- { label: 'prince', title: 'Now <em>prince</em>.', parts: ['p', 'r', 'i', 'n', 'ce'], notes: ['/p/. Write <b>p</b>.', '/r/. Write <b>r</b>.', 'Short i. Write <b>i</b>.', '/n/. Write <b>n</b>.', '/s/ at the end. Write <b>ce</b>.'], end: 'Prince: a king’s son. Prints: marks.' },
- { label: 'patience', title: 'Now <em>patience</em>.', parts: ['pa', 'tience'], notes: ['First part: <b>pa</b>. The a says its name.', '/shuns/. Here it is <b>tience</b>.'], end: 'Patience: waiting calmly. Patients: sick people.' }
+ { label: 'root', title: 'Watch me spell <em>root</em>.', parts: ['r', 'oo', 't'], notes: ['/r/. Write <b>r</b>.', '/oo/. Here it is <b>oo</b>.', '/t/. Write <b>t</b>.'], end: 'Root: part of a plant. Route: a way to go.', we: { w: 'route', hint: 'A way to go: ou, then silent e.' } },
+ { label: 'prince', title: 'Now <em>prince</em>.', parts: ['p', 'r', 'i', 'n', 'ce'], notes: ['/p/. Write <b>p</b>.', '/r/. Write <b>r</b>.', 'Short i. Write <b>i</b>.', '/n/. Write <b>n</b>.', '/s/ at the end. Write <b>ce</b>.'], end: 'Prince: a king’s son. Prints: marks.', we: { w: 'prints', hint: 'Marks left: t, s at the end.' } },
+ { label: 'patience', title: 'Now <em>patience</em>.', parts: ['pa', 'tience'], notes: ['First part: <b>pa</b>. The a says its name.', '/shuns/. Here it is <b>tience</b>.'], end: 'Patience: waiting calmly. Patients: sick people.', we: { w: 'patients', hint: 'People a doctor helps: tients.' } }
 ],
 who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="spsent">The doctor helped many ___.</p>',
  opts: [ { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'patience' }, { name: 'Dovid', pic: '/pics/core-c45-cast-dovid.webp', say: 'patients' } ], right: 1, c: 'pacience',
