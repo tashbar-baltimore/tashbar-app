@@ -48,6 +48,12 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   sign-up agreement; please play the pre-live link (`docs/kriah/PRELIVE-TEST.md`).
 
 ## Seats
+### CURRICULUM (session_01RmCu9r5RXoTh17oU3uDMaM, 2026-12-20): the course to the 2.0 Kriyah plan (docs/kriah/CURRICULUM-PROMPT.md)
+- Done: the new ladder on paper, `docs/kriah/LADDER.md` (Parts A-H on the 10 lands; which lessons stay, move, are new).
+- Next: Part A in course.js (lands 0-2 letters alone, a few a lesson; `cmp:` side by side; dot pairs), its items, carry, placement.
+- Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
+- For the rebbe: Part B order, Part D steps, rule examples, Part G as built, new word lists, new recordings (LADDER section 6).
+
 ### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)
 ### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
 - system.js: a miss is re-asked later with another item (`againItem`); hole = 2 misses; 2 holes end it; nothing right in 3 cards ends
