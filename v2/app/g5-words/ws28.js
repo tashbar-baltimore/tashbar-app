@@ -14,6 +14,7 @@ say: { enjoyable: 'enjoy + able', breakable: 'break + able', favorable: 'favor +
  likable: 'like: drop e, + able', lovable: 'love: drop e, + able', usable: 'use: drop e, + able', unbelievable: 'un + believe: drop e, + able', bearable: 'bear + able',
  possible: 'poss + ible', invisible: 'in + vis + ible', sensible: 'sense: drop e, + ible (learn it)', convertible: 'convert + ible (learn it)', collapsible: 'collapse: drop e, + ible (learn it)', capable: 'cap + able (learn it)',
  tripod: 'tri + pod', century: 'cent + ur + y', manageable: 'manage + able (keep the e: soft g)', uniform: 'uni + form' },
+cue: { enjoyable: 'fun to enjoy', breakable: 'it can break', respectable: 'worth respect', affordable: 'you can afford it', laughable: 'so silly you laugh', comfortable: 'it gives comfort', suitable: 'it suits you', honorable: 'worth honor', likable: 'easy to like', lovable: 'easy to love', unbelievable: 'hard to believe', possible: 'it can happen', invisible: 'it can’t be seen' },
 groups: [
  { blank: 'able$', bin: 'whole word + able', tap: 'a whole word + able', tapSay: 'Tap: a whole word + able.', words: ['enjoyable', 'breakable', 'respectable', 'affordable', 'laughable', 'comfortable', 'suitable', 'honorable'] },
  { blank: 'able$', bin: 'drop the e + able', tap: 'drop the e, add able', tapSay: 'Tap the words that drop an e.', words: ['likable', 'lovable', 'unbelievable'] },

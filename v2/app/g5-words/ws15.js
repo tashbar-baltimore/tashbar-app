@@ -3,15 +3,15 @@
    New rule: a vowel + r stays together in one syllable (per · form, mar · gin). At the end, /er/ can be er, or or ar: listen and learn which. Many "who does it" words end in or (director, governor).
    Sorted by the ending. perform is spelled in the "We do" step, scissors in the "Oops" step and margin (ar in the first part) as a heart word, not sorted. Builds on: Unit 13. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws15', skill: 'I can spell /er/ at the end: er, or, ar.', builds: 'Unit 13: vowel teams in one syllable; Unit 5: every /er/ spelling', teams: 'er|or|ar|au|ou|ss',
+id: 'g5-ws15', skill: 'I can spell the end sound er three ways: er, or, ar.', builds: 'Unit 13: vowel teams in one syllable; Unit 5: every “er” spelling', teams: 'er|or|ar|au|ou|ss',
 scene: { pic: '/pics/ws5-u15-hall.webp', alt: 'Avrumi and Yehuda look up at old portraits in a museum hall, each with a blank brass nameplate',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
- places: [{ x: 41, y: 37, w: 16, h: 12 }, { x: 58, y: 37, w: 16, h: 12 }, { x: 74, y: 37, w: 16, h: 12 }],
+ places: [{ x: 58, y: 52, w: 16, h: 12 }, { x: 76, y: 52, w: 16, h: 12 }, { x: 92, y: 52, w: 14, h: 12 }],
  at: { x: 66, y: 37, w: 50 },
  grows: { pieces: ['/pics/ws5-u15-lamp.webp'], size: 7, n: 4, path: [[41,6], [90,6], 0] } },
-say: { gentler: 'gen · tler (ends with er)', founder: 'foun · der (ends with er)', danger: 'dan · ger (long a; ends with er)', saucer: 'sau · cer (au; c says /s/; ends with er)', crater: 'cra · ter (ends with er)', peddler: 'ped · dler (ends with er)', shatter: 'shat · ter (ends with er)', fonder: 'fon · der (ends with er)',
+say: { gentler: 'gen · tler (ends with er)', founder: 'foun · der (ends with er)', danger: 'dan · ger (long a; ends with er)', saucer: 'sau · cer (au; c says “s”; ends with er)', crater: 'cra · ter (ends with er)', peddler: 'ped · dler (ends with er)', shatter: 'shat · ter (ends with er)', fonder: 'fon · der (ends with er)',
  director: 'di · rec · tor (ends with or)', labor: 'la · bor (ends with or)', error: 'er · ror (ends with or)', splendor: 'splen · dor (ends with or)', professor: 'pro · fes · sor (ends with or)', governor: 'gov · er · nor (ends with or)', vapor: 'va · por (ends with or)', equator: 'e · qua · tor (ends with or)',
- pillar: 'pil · lar (ends with ar)', margin: 'mar · gin (ar)', perform: 'per · form (er, then or)', scissors: 'scis · sors (sc says /s/, ss says /z/, or says /er/)',
+ pillar: 'pil · lar (ends with ar)', margin: 'mar · gin (ar)', perform: 'per · form (er, then or)', scissors: 'scis · sors (sc says “s”, ss says “z”, or says “er”)',
  terrible: 'ter · ri · ble', legal: 'le · gal', journal: 'jour · nal', refrigerator: 're · frig · er · a · tor (ends with or)', remainder: 're · main · der (ends with er)', calendar: 'cal · en · dar (ends with ar)' },
 groups: [
  { blank: 'er$', bin: 'ends with er', tap: 'er at the end', tapSay: 'Tap words that end in er.', words: ['gentler', 'founder', 'danger', 'saucer', 'crater', 'peddler', 'shatter', 'fonder'] },
@@ -29,17 +29,17 @@ RHY: [ ['danger', ['ranger', 'stranger'], ['dinner', 'pillar']], ['shatter', ['m
 warm: [ ['journal', 'I write in my journal.'], ['legal', 'Is it legal to fish here?'] ],
 review: [ ['terrible', 'The storm was terrible.'], ['remainder', 'Eat the remainder tomorrow.'] ],
 heart: [ ['island', 'We sailed to an island.'], ['ocean', 'The ocean is deep.'] ],
-sortSay: 'Sort by how /er/ is spelled.', sortHint: 'Tap 🔊 to hear it. Which ending: er, or, ar?',
+sortSay: 'Sort by how “er” is spelled.', sortHint: 'They sound the same. Look at the word. People who do a job often end in or.',
 hook: { label: 'The moon', title: 'Same sound at the end.', pic: '/pics/full-moon.jpg', alt: 'The full moon, with its dark and light patches',
  pair: [ { text: 'Look at the <b>crater</b>.', pic: '/pics/ws-w-crater.webp', alt: 'A deep crater on the moon' },
          { text: 'The roof stands on a <b>pillar</b>.', pic: '/pics/ws-w-pillar.webp', alt: 'A tall stone pillar holding up a roof' } ],
- point: 'Crater ends with er. Pillar ends with ar. Both end with /er/, so learn each one.' },
+ point: 'Crater ends with er. Pillar ends with ar. Both end with “er”, so learn each one.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The moon has a deep ___.</p>', opts: ['crator', 'crater'], right: 1, n: 'er',
  why: 'cra · ter: this one ends with <b>er</b>.', pay: 'crater!' },
 teach: [
  { label: 'or', title: 'Watch me spell <em>governor</em>.', parts: ['gov', 'er', 'nor'], notes: ['First part: <b>gov</b>. Short u sound.', 'Next: <b>er</b>.', 'Last: <b>nor</b>. Most job words like this end in or.'], end: 'gov · er · nor: governor.' },
  { label: 'ar', title: 'Now <em>pillar</em>.', parts: ['pil', 'lar'], notes: ['First part: <b>pil</b>. Short i.', 'Last part: <b>lar</b>. This one ends with ar.'], end: 'pil · lar: pillar.' },
- { label: 'er', title: 'Now <em>shatter</em>.', parts: ['shat', 'ter'], notes: ['First part: <b>shat</b>. Short a.', 'Last part: <b>ter</b>. Most /er/ endings are er.'], end: 'shat · ter: shatter.' }
+ { label: 'er', title: 'Now <em>shatter</em>.', parts: ['shat', 'ter'], notes: ['First part: <b>shat</b>. Short a.', 'Last part: <b>ter</b>. Most “er” endings are er.'], end: 'shat · ter: shatter.' }
 ],
 who: { kind: 'who', say: 'How do you spell "director"? Who’s right?', show: '<p class="spsent">The camp ___ blew the whistle.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'director' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'directer' } ], right: 0, c: 'directar',
@@ -50,6 +50,6 @@ par: { who: 'Yehuda', pic: '/pics/full-moon.jpg', alt: 'The full moon',
  fix: [['crator', 'crater'], ['profesor', 'professor'], ['equater', 'equator'], ['eror', 'error'], ['margen', 'margin'], ['vaper', 'vapor']] },
 oops: { say: 'Avi spelled scissors as sissors. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
  wrote: 'Cut the paper with <b>sissors</b>.', opts: ['Scissors starts with sc. Learn it!', 'Scissors ends with ers.', 'Scissors has one s.'], right: 0, n: 'sc',
- why: 'Here sc says /s/: <b>scissors</b>.', pay: 'sc!', w: 'scissors' },
+ why: 'Here sc says “s”: <b>scissors</b>.', pay: 'sc!', w: 'scissors' },
 done: { say: 'I can spell er, or and ar endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

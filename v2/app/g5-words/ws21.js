@@ -10,10 +10,10 @@ scene: { pic: '/pics/ws5-u21-volcano.webp', alt: 'Dovid and Tzvi build a clay vo
  at: { x: 62, y: 80, w: 64 },
  grows: { pieces: ['/pics/ws5-u21-rock.webp'], size: 4, n: 10, path: [[52,58], [68,58], -14] } },
 say: { usually: 'usual + ly (so two l’s)', finally: 'final + ly (so two l’s)', apparently: 'apparent + ly', completely: 'complete + ly (keep the e)', eventually: 'eventual + ly (so two l’s)', carefully: 'care + ful + ly (two l’s)',
- serious: 'se · ri · ous (ous says /us/)', furious: 'fu · ri · ous (fury: y to i, + ous)', eruption: 'erupt + ion', direction: 'direct + ion', position: 'po · si · tion', destruction: 'de · struc · tion',
+ serious: 'se · ri · ous (ous says “us”)', furious: 'fu · ri · ous (fury: y to i, + ous)', eruption: 'erupt + ion', direction: 'direct + ion', position: 'po · si · tion', destruction: 'de · struc · tion',
  microscopic: 'microscope: drop e, + ic', allergic: 'allergy: the y goes, + ic', scientific: 'science changes: scientific',
  forgetful: 'forget + ful', comfortable: 'comfort + able', safety: 'safe + ty (keep the e)', activity: 'active: drop e, + ity', sickness: 'sick + ness',
- distance: 'distant → distance', ambulance: 'am · bu · lance', substance: 'sub · stance', aquatic: 'a · quat · ic (qu says /kw/)', mathematics: 'math · e · mat · ics' },
+ distance: 'distant → distance', ambulance: 'am · bu · lance', substance: 'sub · stance', aquatic: 'a · quat · ic (qu says “kw”)', mathematics: 'math · e · mat · ics' },
 groups: [
  { blank: 'ly$', bin: 'ly', tap: 'ly at the end', tapSay: 'Tap words that end in ly.', words: ['usually', 'finally', 'apparently', 'completely', 'eventually', 'carefully'] },
  { blank: 'ion$|ous$', bin: 'ion or ous', tap: 'ion or ous at the end', tapSay: 'Tap words that end in ion or ous.', words: ['serious', 'furious', 'eruption', 'direction', 'position', 'destruction'] },

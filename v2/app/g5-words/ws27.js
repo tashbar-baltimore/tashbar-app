@@ -6,7 +6,7 @@ WSU({
 id: 'g5-ws27', skill: 'I can spell words with number prefixes.', builds: 'Unit 23: prefixes', teams: 'uni|bi|tri|cent|cy|ure',
 scene: { pic: '/pics/ws5-u27-bikeshop.webp', alt: 'Binyamin and the shop owner by a rack with a unicycle, a bicycle and a tricycle, three blank tags hanging below',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
- places: [{ x: 44, y: 52, w: 15, h: 18 }, { x: 57, y: 52, w: 15, h: 18 }, { x: 72, y: 52, w: 15, h: 18 }, { x: 13, y: 49, w: 15, h: 18 }],
+ places: [{ x: 44, y: 62, w: 15, h: 16 }, { x: 58, y: 62, w: 15, h: 16 }, { x: 72, y: 62, w: 15, h: 16 }, { x: 13, y: 52, w: 15, h: 16 }],
  at: { x: 60, y: 52, w: 40 },
  grows: { pieces: ['/pics/ws5-u27-wheel.webp'], size: 5, n: 8, path: [[30,94], [80,94], 0] } },
 say: { unicorn: 'uni + corn', uniform: 'uni + form', unison: 'uni + son', unicycle: 'uni + cycle', unify: 'uni + fy', universe: 'uni + verse', university: 'uni + ver + si + ty',
@@ -15,9 +15,9 @@ say: { unicorn: 'uni + corn', uniform: 'uni + form', unison: 'uni + son', unicyc
  centipede: 'cent + i + pede', centimeter: 'cent + i + meter (a hundred make a meter)', century: 'cent + ur + y',
  transport: 'trans + port', inspect: 'in + spect', cereal: 'cer + e + al', bilingual: 'bi + lin + gual' },
 groups: [
- { blank: '^uni', bin: 'uni: one', tap: 'uni (one)', tapSay: 'Tap the words that mean one.', words: ['unicorn', 'uniform', 'unison', 'unicycle', 'unify'] },
- { blank: '^bi', bin: 'bi: two', tap: 'bi (two)', tapSay: 'Tap the words that mean two.', words: ['biweekly', 'bicycle', 'bisect', 'binoculars'] },
- { blank: '^tri', bin: 'tri: three', tap: 'tri (three)', tapSay: 'Tap the words that mean three.', words: ['tripod', 'triplet', 'triple', 'tricycle', 'triangle', 'trio'] },
+ { blank: '^uni', bin: 'uni: one', tap: 'uni (one)', tapSay: 'Tap words whose first part means one.', words: ['unicorn', 'uniform', 'unison', 'unicycle', 'unify'] },
+ { blank: '^bi', bin: 'bi: two', tap: 'bi (two)', tapSay: 'Tap words whose first part means two.', words: ['biweekly', 'bicycle', 'bisect', 'binoculars'] },
+ { blank: '^tri', bin: 'tri: three', tap: 'tri (three)', tapSay: 'Tap words whose first part means three.', words: ['tripod', 'triplet', 'triple', 'tricycle', 'triangle', 'trio'] },
  { blank: '^cent', bin: 'cent: a hundred', tap: 'cent (a hundred)', tapSay: 'Tap the words with cent: a hundred.', words: ['centipede', 'centimeter', 'century'] }
 ],
 SENT: {
@@ -31,7 +31,7 @@ CLUE: { bisect: 'to cut into two equal parts', unison: 'all together, as one', t
 RHY: [ ['horn', ['unicorn', 'popcorn'], ['uniform', 'tripod']], ['storm', ['uniform', 'form'], ['unicorn', 'trio']], ['nurse', ['universe', 'verse'], ['unison', 'bisect']] ],
 warm: [ ['transport', 'Trucks transport food.'], ['inspect', 'Abba will inspect the sukkah.'] ],
 review: [ ['cereal', 'I eat cereal with milk.'], ['bilingual', 'My cousin is bilingual.'] ],
-heart: [ ['one', 'I have one brother.'], ['two', 'We have two cats.'] ],
+heart: [ ['hundred', 'A hundred boys came to the siyum.'], ['thousand', 'The plane flew a thousand miles.'] ],
 sortSay: 'Sort by the number.', sortHint: 'Tap 🔊. One, two, three, or a hundred?',
 hook: { label: 'The bicycle', title: 'How many?', pic: '/pics/bicycle-at-rack.webp', alt: 'A bicycle with orange wheels parked at a bike rack',
  pair: [ { text: 'A <b>bicycle</b> has two wheels.' },
