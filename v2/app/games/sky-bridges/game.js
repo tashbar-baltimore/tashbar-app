@@ -47,12 +47,20 @@ const CHSTORY = {
 /* SKY-M4 review (GREAT-GAMES 1): the chapter's payoff shows its own people. Library paintings for now; the painted set in the game's
    own style is ordered as GAMES-SKY-7 (docs/art-orders/GAMES-SKY-7.md): when it arrives, each line takes game-sky-pay-<chapter>. */
 const CHPIC = {
-  c2: ['/pics/core-c45-p-bakery.webp', 'Friday morning in a kosher bakery, the challah coming out'],
-  c6: ['/pics/core-math-pv0502-today.webp', 'A huge crowd fills a hall for the siyum'],
-  c9: ['/pics/core-c45-b1-ch1-silverbox.webp', 'The rebbe shows the boys an esrog in a silver box'],
-  c10: ['/pics/dash-w4b-sky-1.webp', 'A thin new moon and the first stars over the evening clouds'],
   c11: ['/pics/game-sky-title.webp', 'The bridge builder and Reb Ezra over the joined sky villages']
 };
+/* M4 (SKY-M4 rev2, GREAT-GAMES 7): every chapter a new place from bridge 1: its own painted skies (art library), island tops, light and dressing */
+const PLACES = {
+  c2: { sky: ['day-2', 'gold-1', 'dusk-1', 'night-1'], tint: 0xf2f8ff, settings: ['house', 'grove', 'shul', 'rocks', 'lamps'] },
+  c3: { tint: 0xeef6e4, settings: ['grove', 'rocks', 'grove', 'house', 'rocks'] },
+  c4: { sky: ['day-2', 'gold-2', 'dusk-2', 'night-1'], tint: 0xe2ecff, settings: ['rocks', 'grove', 'shul', 'rocks', 'lamps'] },
+  c5: { sky: ['gold-2', 'gold-1', 'dusk-1', 'night-1'], tint: 0xffe4c0, settings: ['rocks', 'rocks', 'house', 'grove'] },
+  c6: { sky: ['day-2', 'day-1', 'gold-2', 'night-2'], top: 'snow', tint: 0xf4f8ff, settings: ['rocks', 'grove', 'rocks', 'shul'] },
+  c7: { sky: ['gold-1', 'gold-2', 'dusk-2', 'night-2'], tint: 0xffd4b0, settings: ['house', 'lamps', 'grove', 'rocks'] },
+  c8: { sky: ['gold-2', 'gold-1', 'dusk-2', 'night-2'], top: 'goldstone', tint: 0xfff0d0, settings: ['shul', 'lamps', 'house', 'shul', 'lamps'] },
+  c9: { sky: ['day-2', 'gold-2', 'dusk-2', 'night-2'], top: 'snow', tint: 0xe6eeff, settings: ['rocks', 'grove', 'rocks', 'lamps'] },
+  c10: { sky: ['night-2', 'night-2', 'night-1', 'night-2'], tint: 0xc0caff, lit: true, night: true, settings: ['lamps', 'shul', 'lamps', 'house', 'lamps'] },
+  c11: { sky: ['dusk-2', 'gold-2', 'gold-1', 'night-2'], tint: 0xffdcb8, settings: ['grove', 'house', 'shul', 'grove', 'lamps'] } };
 const MOOD = { c7: 0.5, c8: 0.3, c9: 0.9, c10: 0.7, c11: 0.6 };   /* SKY-M4 review: clearly different (gold, warm, dusk, night, sunrise gold) */
 /* SKY-M4 review (GREAT-GAMES 7): a twist every 3 roads of a chapter: 0 the usual road, 1 a road of rock spires, 2 a crystal road; each deals its turns in its own order */
 const TWIST = [null, ['A road of rock spires ahead! Land on each one.', 'Rock spires all the way!'], ['A crystal road! A crystal over every gap.', 'Crystals over every gap!']];
@@ -111,7 +119,7 @@ function story(then) {   /* GSHARED (GKIT.opening): the 3 paintings play by them
   GKIT.opening({ title: 'The Sky Bridges', music: 'game-music-play', scenes: STORY.map(s => ({ bg: s[0], alt: s[2], line: s[1] })), onDone: () => then() });
 }
 function title() {
-  W.reset(); W.upgrades(gear()); W.shot('title');
+  W.place({}); W.reset(); W.upgrades(gear()); W.shot('title');
   const first = !P.seen;
   const lines = first ? ['The sky villages are cut off!', 'You are the bridge builder. The number you answer is how long your beam is.'] : ['Welcome back, bridge builder!', 'The villages are waiting for their road.'];
   /* the title painting (order GAMES-SKY-2: /pics/game-sky-title.webp) behind the title card */
@@ -126,7 +134,7 @@ function beamPic(a, b) { let o = '', x = 4; for (let i = 0; i < a + b; i++) { o 
 
 /* ---------- 2. the map of the sky road: seven chapters, a level per island ---------- */
 function map() {
-  W.reset(); W.upgrades(gear()); W.shot('title'); S.speak('');
+  W.place({}); W.reset(); W.upgrades(gear()); W.shot('title'); S.speak('');
   const nx = nextLevel();
   const nextG = GEAR.find(g => !has(g.id)), gearL = GEAR.filter(g => has(g.id) || g === nextG).map(g =>   /* M4: the gear he has, then only the next one to win */ '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Finish ' + CH[g.ch]) + '</span></li>').join('');
   ui.innerHTML = '<div class="sk-mappage"><div class="sk-mapcol"></div><div class="sk-side">' + bubble(['Next road: ' + nx.name + '.']) +
@@ -180,10 +188,11 @@ function pickRun(lv) {
 function start(id) {
   R = { lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, practice: passed(id), tw: twistOf(id) };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
   S.mount({ grower: { label: 'Right first time', slots: RUN }, key: 'sky' });
-  W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
+  const PL = PLACES[B.level(id).ch] || {}; W.place(PL); W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
+  if (PL.night) { W.night(true); W.calm(true); }   /* the Star Bridge: the whole chapter is a calm starry night with the lamps lit */
   ui.innerHTML = '<div class="sk-run"><div id="hud"></div><div class="sk-card" id="card"></div><div class="sk-banner" id="banner" hidden></div><div class="sk-panel" id="panel"></div><div class="sk-why" id="why" hidden></div></div>';
   hud();
-  const L = B.level(id), cs = CHSTORY[L.ch], lines = [cs ? cs[0] : 'Build ' + RUN + ' bridges to reach the market!', 'Today’s road: ' + L.name + '.'].concat(TWIST[twistOf(id)] ? [TWIST[twistOf(id)][1]] : []);
+  const L = B.level(id), cs = CHSTORY[L.ch], lines = [cs ? cs[0] : 'Build ' + RUN + ' bridges to reach the market!', 'Today’s road: ' + L.name + '.'].concat(PL.night ? ['A night road under the stars.'] : []).concat(TWIST[twistOf(id)] ? [TWIST[twistOf(id)][1]] : []);
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now build with it!'); }   /* the bridge from the lesson, once */
   $('#card').innerHTML = '<div class="sk-intro">' + bubble(lines) + '</div>'; requestAnimationFrame(crysPlace);   /* M4: the chip sits under the intro card on a phone */
   S.speak(lines.join(' ')); W.talk(); W.shot('wide'); MUSIC.play('game-music-play');
@@ -216,7 +225,6 @@ function next() {
   W.crystalNext(crystal); W.newGap(it, kind);
   if (W.gustStep && W.gustStep() > 0) {}
   const m0 = MOOD[B.level(R.lv).ch] || 0; W.dusk(Math.max(m0, n <= 11 ? 0 : (n - 11) / 8));
-  if (B.level(R.lv).ch === 'c10' && n === 8 && !R.gate && !R.starry) { R.starry = true; W.night(true); W.calm(true); banner('The stars come out over the bridges!'); }   /* the Star Bridge: a calm night, no lightning */
   /* the turns are not all the same: "Who's right?" (two friends call a length, he taps the one who is right), "Pick the beam" (three
      beams on the cart), and THE STORM RUN after the surge (three gaps against a burning fuse); the Great Gap is typed, the boss */
   /* "Check the beam" (review 2: a new move): from chapter 2 on, a friend says how long he built it; he taps It fits, or Fix it and types the length */
