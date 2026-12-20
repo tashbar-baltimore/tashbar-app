@@ -22,8 +22,19 @@ Seat taken 2026-12-20 by session_01RHWB4AFs5HA836FPH2kbsP (lock `claude/claim-ma
 ## Step 2 done (Market 7, 8, 9)
 - The tower clock keeps the old time (his clock's start) and swings to his time when he rings the bell (REV3 note). Errand 4 of every street is a Rush errand: gold card, Shmuli's line, a bell; right the first time = a golden parcel in the wagon. Parcels he brings are kept between visits and shown on the street map with the gift picture. The streak climbs in sound (sfx-combo-1..5). Test checks a rush in every full run and shoots it. market.js 0 fails.
 
+## Step 3 (REV1 fixes, 2026-12-20)
+- REV1 scores (m5-rev1-*.json): Market 4,3,3,4,3,4,4,4,4,3; Bakery 4,3,3,2,3,4,3,4,4,4. One wrong answer (B1 order 8 text), fixed.
+- Bakery: 9 orders a morning: own orders, 2 review orders from the level before (B1 none), and the last order is the shul's kiddush in 2 parts (red ticket, "part k of 2"; the order counts once). Tzvi hops on right, droops on wrong. Stars: 3 at 9 first-try. Flip trick never mirrors; phone toss sits below the order. bakery.js 0 fails (updated for 9).
+- Market (committed after its test run): walker crosses the street on each right errand; big wagon picture; keypad answers (count, diff, ruler, time read, graph); build-the-sign; Level 2 shops m2-shapes, m2-clock, m2-coins, m2-change, m2-inch, m2-cm, m2-graph (half.js, program.json, mk.py); boss streets k1-final, m2-final; cubes end to end; no rush banner over the question.
+- Bakery graphics stays 2 until GAME7-BAKERY.md pictures arrive (HOS QUESTION: image account address; not found in this mailbox).
+
+## Step 4 (REV2, 2026-12-20)
+- REV2 (fresh agent; docs/v2-gallery/reviews/m5-rev2-*.json): Market 4,3,3,4,3,4,4,4,4,4; Bakery 4,3,3,2,4,4,3,4,4,4. All math right; word slips listed.
+- Fixed from REV2: "1 bananas"; quarter How-to sets (qpay, qcount); Level 2 sign names How (sname2); "in all" How (graphall); change counted UP from the price (countUp); Bakery kiddush = one shul order in 2 parts (KD items at the end of each level's items, l.kid; never ordinary/review orders); "Order N of 9"; end-card stars were only shot mid-animation (tests wait 1.3 s); customer walks behind the buttons; lighter haze.
+- Added: Bakery full-size Tzvi Hirsch at the counter (new art bk-tzvi-stand, cut from core-c45-cast-tzvi, catalog row) hops/droops with every order; one rush order each morning (order 3-5) with a golden box on the Sent shelf. Market: the street pans with each errand (not clock shop/boss); tricks also play on the big Shmuli-and-wagon; boss streets: own line from Shmuli, night falls, the tower's hands creep toward four.
+- New Market shop m2-cap (g2-math/cap1, M1's ask, LANES M5-ANS-M1): MKT.CAP.L03, kinds jug (keypad), jugfill (pour bottles/pitchers), jugmore, heavy. half.js + program.json + mk.py.
+
 ## Next (exact)
-0. Fresh review (agent that built none of it) of Market (all 7 shops) and Bakery (all 7 levels): docs/v2-gallery/reviews/m5-rev1-market.json and m5-rev1-bakery.json.
-1. (was) Market 9 sound: a voice line per shop arrival, streak sounds climbing; 8 progress: the street map shows the wagon's loot and lit windows kept; 7 new: a twist every 2-3 shops (a guest shopper, a rush errand).
-2. Fresh re-score (REV) of Market and Bakery B3E/B3B.
-3. Then new levels: Bakery dec3, dec5, adec5, fdp7, pct7, ratio7; Market Level 2 shops (time1, money1, money2, len1, len2, geo1, data1).
+0. Check the test run (market, half, bakery) and the shots s9/b5; commit + push.
+1. Fresh review M5-REV3 of both games. Open to 4: Market suspense/movement/feel (just changed); Bakery suspense/movement (just changed), new (B3C/B3D second place), graphics (waits on GAME7-BAKERY pictures: HOS QUESTION image account address).
+2. Then new levels: Bakery dec3, dec5, adec5, fdp7, pct7, ratio7 (BAKE.* codes); Market Grade 3 shops (time3, meas3a, per3, unit3, geo3).

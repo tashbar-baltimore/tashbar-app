@@ -1484,7 +1484,7 @@
      {
       "skill": "Graphs · picture and bar graphs",
       "lesson": "/g2-math/data1.html",
-      "game": "none yet: no game practices graphs (waits on a game for it)",
+      "game": "Market Street, The bar graph (Level 2)",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
@@ -1498,35 +1498,35 @@
      {
       "skill": "Shapes · sides and corners",
       "lesson": "/g2-math/geo1.html",
-      "game": "none yet: no game practices shapes (waits on a game for it)",
+      "game": "Market Street, The sign-maker: quadrilaterals (Level 2)",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Length · Gift ribbons",
       "lesson": "/g2-math/len1.html",
-      "game": "none yet: no game practices measuring length (waits on a game for it)",
+      "game": "Market Street, The ruler: inches (Level 2)",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Centimeters · bookmarks",
       "lesson": "/g2-math/len2.html",
-      "game": "none yet: no game practices measuring in centimeters (waits on a game for it)",
+      "game": "Market Street, The ruler: centimeters (Level 2)",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Money · The pushka",
       "lesson": "/g2-math/money1.html",
-      "game": "none yet: no game practices counting money (waits on a game for it)",
+      "game": "Market Street, The fruit stall: quarters (Level 2)",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Money · The class store",
       "lesson": "/g2-math/money2.html",
-      "game": "none yet: no game practices paying and change (waits on a game for it)",
+      "game": "Market Street, Change from a dollar (Level 2)",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
@@ -1597,7 +1597,7 @@
      {
       "skill": "Time · Zeidy&#x27;s clocks",
       "lesson": "/g2-math/time1.html",
-      "game": "none yet: no game practices telling time (waits on a game for it)",
+      "game": "Market Street, The tower clock: 5 minutes (Level 2)",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
@@ -1652,7 +1652,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.MEAS.L03.05",
-      "game": "none yet: no game practices cups, pints, quarts and weight (asked seat M5: a Market Street level, the milk and flour shop)"
+      "game": "Market Street, The milk stall: cups, pints, quarts (Level 2)"
      },
      {
       "skill": "Times: equal groups, x2, x5, x10 (her Book 4 starts here)",

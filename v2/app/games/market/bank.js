@@ -26,7 +26,8 @@
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var T = function (h, m) { return h + ':' + ('0' + m).slice(-2); };
   var nx = function (h) { return h % 12 + 1; };
-  var CV = { p: 1, n: 5, d: 10 }, CN = { p: 'penny', n: 'nickel', d: 'dime' };
+  var CV = { p: 1, n: 5, d: 10, q: 25 }, CN = { p: 'penny', n: 'nickel', d: 'dime', q: 'quarter' };
+  var MP = function (m) { return m === 0 ? 12 : m / 5; };   /* the number the long hand points at */
   var sum = function (cs) { return cs.reduce(function (t, c) { return t + (CV[c] || 0); }, 0); };
 
   /* ---------- ribbons (Level K, g0-math/long: "Line up the ends at the start, then look at the other end") ---------- */
@@ -51,7 +52,12 @@
   }
   var FRUIT = ['an apple', 'a pear', 'a peach', 'a bag of grapes', 'an orange', 'a plum', 'a banana', 'two apples'];
   function pay(lo, hi) { var n = rnd(lo, hi); return { kind: 'pay', n: n, what: FRUIT[rnd(0, FRUIT.length - 1)], ask: 'Pay ' + n + '¢.' }; }
-  function fewest(n) { var cs = []; ['d', 'n', 'p'].forEach(function (c) { while (n >= CV[c]) { cs.push(c); n -= CV[c]; } }); return cs; }
+  /* REV2: change is counted UP from the price: pennies to a 5, a nickel to a 10, dimes to 50, then quarters to 100 */
+  function countUp(pr) { var c = pr, st = [];
+    while (c % 5) { c++; st.push(c); } if (c % 10 && c < 100) { c += 5; st.push(c); }
+    while (c < 100 && (100 - c) % 25) { c += 10; st.push(c); } while (c < 100) { c += 25; st.push(c); }
+    return 'Count up from ' + pr + '¢: ' + st.join(', ') + '. That is ' + (100 - pr) + '¢.'; }
+  function fewest(n, q) { var cs = []; (q ? ['q', 'd', 'n', 'p'] : ['d', 'n', 'p']).forEach(function (c) { while (n >= CV[c]) { cs.push(c); n -= CV[c]; } }); return cs; }
 
   /* ---------- the fruit shelf (Level K, g0-math/where: above, below, beside, between) ---------- */
   var PUT = { above: [1], below: [7], beside: [3, 5], between: [4] };
@@ -66,19 +72,24 @@
 
   /* ---------- the sign-maker (Level 1, g1-math/shp: name a shape by its sides and corners; turning and size do not change it) ---------- */
   var SH = { 3: 'triangle', 4: 'square', 5: 'pentagon', 6: 'hexagon' };
-  function shape(k) {   /* k: 'tri', 'sq', 'rect', 'pent', 'hex'; points in a 100x100 box, turned and (triangles) stretched */
-    var n = { tri: 3, sq: 4, rect: 4, pent: 5, hex: 6 }[k], rot = rnd(0, 359), pts = [], i;
-    if (k === 'rect') { var w = 44, h = 22; rot = rnd(0, 1) * 90 + rnd(-12, 12); pts = [[-w, -h], [w, -h], [w, h], [-w, h]]; }
+  function shape(k) {   /* k: 'tri', 'sq', 'rect', 'quad' (no two sides the same), 'pent', 'hex'; points in a 100x100 box, turned and (triangles) stretched */
+    var n = { tri: 3, sq: 4, rect: 4, quad: 4, pent: 5, hex: 6 }[k], rot = rnd(0, 359), pts = [], i;
+    if (k === 'quad') pts = [[-42, -26], [30, -40], [44, 28], [-26, 38]];
+    else if (k === 'rect') { var w = 44, h = 22; rot = rnd(0, 1) * 90 + rnd(-12, 12); pts = [[-w, -h], [w, -h], [w, h], [-w, h]]; }
     else if (k === 'sq') { rot = rnd(0, 1) * 45; for (i = 0; i < 4; i++) { var a0 = Math.PI / 4 + i * Math.PI / 2; pts.push([40 * Math.cos(a0), 40 * Math.sin(a0)]); } }
     else { var sx = k === 'tri' && rnd(0, 1) ? 0.55 : 1; for (i = 0; i < n; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; pts.push([46 * Math.cos(a) * sx, 46 * Math.sin(a)]); } }
     var c = Math.cos(rot * Math.PI / 180), si = Math.sin(rot * Math.PI / 180);
-    return { k: k, n: n, name: k === 'rect' ? 'rectangle' : SH[n], pts: pts.map(function (p) { return [Math.round(50 + p[0] * c - p[1] * si), Math.round(50 + p[0] * si + p[1] * c)]; }) };
+    return { k: k, n: n, name: k === 'rect' ? 'rectangle' : k === 'quad' ? 'quadrilateral' : SH[n], pts: pts.map(function (p) { return [Math.round(50 + p[0] * c - p[1] * si), Math.round(50 + p[0] * si + p[1] * c)]; }) };
   }
   function sides(what) { var ks = shuf(['tri', 'sq', 'pent', 'hex']).slice(0, 3), sh = ks.map(shape), t = sh[rnd(0, 2)];
     return { kind: 'sides', what: what, n: t.n, shapes: sh, ask: 'Find the sign with ' + t.n + ' ' + what + 's.' }; }
   function sname() { var k = ['tri', 'sq', 'rect', 'pent', 'hex'][rnd(0, 4)], t = shape(k);
     var all = shuf(['triangle', 'square', 'rectangle', 'pentagon', 'hexagon'].filter(function (x) { return x !== t.name && !(t.name === 'square' && x === 'rectangle'); }));
     return { kind: 'sname', shape: t, opts: shuf([t.name, all[0], all[1]]), ask: 'What shape is this sign?' }; }
+  /* build the sign (M5-REV1: he makes the shape, never names it from three): a regular shape with n corners */
+  var MK1 = { 3: 'triangle', 4: 'square', 5: 'pentagon', 6: 'hexagon' };
+  function reg(n) { var pts = [], i; for (i = 0; i < n; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / n + (n === 4 ? Math.PI / 4 : 0); pts.push([Math.round(50 + 44 * Math.cos(a)), Math.round(50 + 44 * Math.sin(a))]); } return { n: n, pts: pts }; }
+  function smake(names) { var n = rnd(3, 6); return { kind: 'smake', n: n, name: names[n], ask: 'Make a ' + names[n] + ' sign.' }; }
   /* ---------- the stall's picture graph (Level 1, g1-math/graph) ---------- */
   var FR = ['apples', 'pears', 'bananas'];
   function gdata() { var v = []; while (v.length < 3) { var x = rnd(1, 9); if (v.indexOf(x) < 0) v.push(x); } return v; }
@@ -90,6 +101,55 @@
       return { kind: 'graph', q: q, v: v, i: big, j: j, n: d, opts: three3(d, v[big], d + 1), ask: 'How many more ' + FR[big] + ' than ' + FR[j] + '?' }; }
     var t = v[0] + v[1] + v[2]; return { kind: 'graph', q: 'all', v: v, n: t, opts: three3(t, t + 1, v[big]), ask: 'How many were sold in all?' };
   }
+
+  /* ---------- Level 2 (seat M5, 2026-12-20): the same shops, Grade 2 numbers ---------- */
+  /* the tower clock to 5 minutes (g2-math/time1: count by 5s): the long hand on 4 is 20 minutes */
+  function m5(lo, hi) { return 5 * rnd(lo, hi); }
+  function tread5(h, m) { var o = [T(h, m), T(h, m / 5), T(nx(h), m)];   /* the traps: the number the long hand is on, and the next hour */
+    return { kind: 'tread', h: h, m: m, opts: shuf(o), ask: 'What time is it?' }; }
+  /* the fruit stall with quarters (g2-math/money1) */
+  function qcount() {
+    for (;;) { var q = rnd(1, 3), d = rnd(0, 2), n = rnd(0, 1), p = rnd(0, 4), cs = [], i;
+      for (i = 0; i < q; i++) cs.push('q'); for (i = 0; i < d; i++) cs.push('d'); for (i = 0; i < n; i++) cs.push('n'); for (i = 0; i < p; i++) cs.push('p');
+      var t = sum(cs), o = [t, t - 15 * q, t + (rnd(0, 1) ? 5 : -5)];   /* the trap: a quarter counted as a dime */
+      if (o[1] > 0 && o[2] > 0 && o[1] !== o[2] && t <= 99) return { kind: 'count', coins: cs, n: t, opts: shuf(o), ask: 'How much does Eli have?' }; }
+  }
+  function qpay(lo, hi) { var n = rnd(lo, hi); return { kind: 'pay', n: n, coinset: ['q', 'd', 'n', 'p'], what: FRUIT[rnd(0, FRUIT.length - 1)], ask: 'Pay ' + n + '¢.' }; }
+  /* cups, pints, quarts (g2-math/cap1, seat M1 asked): the lesson's own glass (1 cup), bottle (1 pint) and pitcher (1 quart) */
+  var JV = { cup: 1, pint: 2, quart: 4 }, JS = { cup: 'cups', pint: 'pints', quart: 'quarts' }, J1 = { cup: 'cup', pint: 'pint', quart: 'quart' };
+  function jug(from, to) { var k = rnd(2, from === 'quart' && to === 'cup' ? 3 : 5), n = k * JV[from] / JV[to];
+    return { kind: 'jug', from: from, to: to, k: k, n: n, opts: shuf([n, k, n + 1]), ask: 'Zeidy needs ' + k + ' ' + JS[from] + '. How many ' + JS[to] + '?' }; }
+  function jugfill(w) { var n = w === 'pint' ? rnd(2, 5) : rnd(2, 3), c = n * JV[w];
+    return { kind: 'jugfill', w: w, n: n, cups: c, ask: 'Fill the kiddush urn with ' + c + ' cups.' }; }
+  function jugmore() { for (;;) { var a = { u: 'cup', k: rnd(3, 7) }, b = rnd(0, 1) ? { u: 'pint', k: rnd(1, 3) } : { u: 'quart', k: rnd(1, 2) }, ta = a.k * JV[a.u], tb = b.k * JV[b.u];
+      if (ta === tb || Math.abs(ta - tb) > 3) continue; var o = rnd(0, 1) ? [a, b] : [b, a];
+      return { kind: 'jugmore', o: o, ask: 'Which holds more milk?' }; } }
+  var HEAVY = [{ w: 'a pin', pic: 'pin', h: 0 }, { w: 'a feather', pic: 'feather', h: 0 }, { w: 'a watermelon', pic: 'melon', h: 1 }, { w: 'a pumpkin', pic: 'pumpkin', h: 1 }];
+  function heavy() { var it = HEAVY[rnd(0, 3)], met = rnd(0, 1), o = met ? ['grams', 'kilograms'] : ['ounces', 'pounds'];
+    return { kind: 'heavy', it: it.pic, what: it.w, h: it.h, unit: o[it.h], opts: rnd(0, 1) ? o : [o[1], o[0]], ask: 'Weigh ' + it.w + '. Which unit fits?' }; }
+  /* change from a dollar (g2-math/money2): count up from the price to 100 */
+  function change(by5) { var pr = by5 ? m5(5, 19) : rnd(21, 94); if (pr % 5 === 0 && !by5) pr++;
+    return { kind: 'pay', n: 100 - pr, price: pr, coinset: ['q', 'd', 'n', 'p'], change: true, what: 'his change', ask: 'Eli paid $1 for ' + pr + '¢. Give his change.' }; }
+  /* the ruler counter (g2-math/len1 inches, len2 centimeters): a ruler is a number line */
+  function rread(u, max, trap) { for (;;) { var n = rnd(2, max - 3), s0 = trap ? rnd(1, max - n) : 0, o = [n];
+      [s0 + n, n + 1, n - 1, n + 2].forEach(function (x) { if (o.length < 3 && x > 0 && x <= max && o.indexOf(x) < 0) o.push(x); });
+      if (o.length === 3) return { kind: 'rread', u: u, max: max, s: s0, n: n, opts: shuf(o), ask: 'How long is the ribbon?' }; } }
+  function rcut(u, max) { var n = rnd(2, max - 1); return { kind: 'rcut', u: u, max: max, n: n, ask: 'Cut the ribbon at ' + n + ' ' + (u === 'in' ? 'inches' : 'cm') + '.' }; }
+  function rdiff(u, max) { for (;;) { var a = rnd(5, max), b = rnd(2, a - 2), d = a - b, o = [d, a, d + (rnd(0, 1) && d > 1 ? -1 : 1)];
+      if (new Set(o).size === 3) return { kind: 'rdiff', u: u, max: max, a: a, b: b, n: d, opts: shuf(o), ask: 'How much longer is red?' }; } }
+  /* the sign-maker, Grade 2 names (g2-math/geo1): every 4-sided shape is a quadrilateral */
+  var SH2 = { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon' };
+  function sides2(what) { var ks = shuf(['tri', ['quad', 'sq', 'rect'][rnd(0, 2)], 'pent', 'hex']).slice(0, 3), sh = ks.map(shape), t = sh[rnd(0, 2)];
+    return { kind: 'sides', what: what, n: t.n, shapes: sh, ask: 'Find the sign with ' + t.n + ' ' + what + 's.' }; }
+  function sname2() { var k = ['tri', 'quad', 'sq', 'rect', 'pent', 'hex'][rnd(0, 5)], t = shape(k); t.name = SH2[t.n];
+    var all = shuf(['triangle', 'quadrilateral', 'pentagon', 'hexagon'].filter(function (x) { return x !== t.name; }));
+    return { kind: 'sname', shape: t, opts: shuf([t.name, all[0], all[1]]), ask: 'What shape is this sign?' }; }
+  /* the bar graph of what sold (g2-math/data1): read a bar on the scale, make a bar, compare */
+  function bdata() { var v = []; while (v.length < 3) { var x = rnd(1, 10); if (v.indexOf(x) < 0) v.push(x); } return v; }
+  function bar(q) { var v = bdata(), big = v.indexOf(Math.max.apply(null, v)), sm = v.indexOf(Math.min.apply(null, v)), i = rnd(0, 2);
+    if (q === 'set') { var n = v[i]; return { kind: 'barset', v: v, i: i, n: n, ask: n === 1 ? '1 ' + FR[i].slice(0, -1) + ' was sold. Make that bar.' : n + ' ' + FR[i] + ' were sold. Make that bar.' }; }
+    if (q === 'read') return { kind: 'bar', q: q, v: v, i: i, n: v[i], opts: three3(v[i], v[i] + 1, v[(i + 1) % 3]), ask: 'How many ' + FR[i] + ' were sold?' };
+    var d = v[big] - v[sm]; return { kind: 'bar', q: 'more', v: v, i: big, j: sm, n: d, opts: three3(d, v[big], d + 1), ask: 'How many more ' + FR[big] + ' than ' + FR[sm] + '?' }; }
 
   /* each level: 8 errands; k = 0..7 is the errand's place in the run (the last 3 are "before the clock strikes": the harder ones) */
   var L = [
@@ -104,20 +164,43 @@
     { id: 'c-meas', icon: '/pics/kabc-pic-inchworm.webp', skill: 'MATH.MEAS.L02.01', lesson: 'g1-math/meas', level: '1', shop: 'ribbon', name: 'The ribbon counter', does: 'measure with cubes',
       make: function (k) { return k === 3 || k === 6 || k === 7 ? diff() : units(); } },
     { id: 'c-shapes', icon: '/pics/world-ic-woodshop.webp', skill: 'MATH.GEO.L02.01', lesson: 'g1-math/shp', level: '1', shop: 'signs', name: 'The sign-maker', does: 'name a shape by its sides and corners',
-      make: function (k) { return [0, 2, 5].indexOf(k) >= 0 ? sides('side') : [1, 4].indexOf(k) >= 0 ? sides('corner') : sname(); } },
+      make: function (k) { return [0, 2, 5].indexOf(k) >= 0 ? sides('side') : [1, 4].indexOf(k) >= 0 ? sides('corner') : k === 3 || k === 7 ? smake(MK1) : sname(); } },
     { id: 'c-graph', icon: '/pics/ycb-ic-store.webp', skill: 'MATH.STAT.L02.01', lesson: 'g1-math/graph', level: '1', shop: 'stall', name: 'What we sold', does: 'read a picture graph',
-      make: function (k) { return graph(['read', 'most', 'read', 'fewest', 'more', 'most', 'more', 'all'][k] || 'read'); } }
+      make: function (k) { return graph(['read', 'most', 'read', 'fewest', 'more', 'most', 'more', 'all'][k] || 'read'); } },
+    /* Level 2 (seat M5): the Grade 2 lessons have no skill code of their own, so each shop has the game's own (as the Bakery's B2) */
+    { id: 'm2-clock', icon: '/pics/kabc-pic-clock.webp', skill: 'MKT.TIME.L03', lesson: 'g2-math/time1', level: '2', shop: 'clock', name: 'The tower clock: 5 minutes', does: 'tell and set the time to 5 minutes',
+      make: function (k) { var h = rnd(1, 12), m = k < 2 ? m5(1, 5) : m5(1, 11); return [0, 2, 5, 7].indexOf(k) >= 0 ? tread5(h, m) : tset(h, m); } },
+    { id: 'm2-coins', icon: '/pics/g2m-coin-quarter.webp', skill: 'MKT.MONEY.L03', lesson: 'g2-math/money1', level: '2', shop: 'stall', name: 'The fruit stall: quarters', does: 'count coins with quarters and pay',
+      make: function (k) { return [0, 2, 5, 7].indexOf(k) >= 0 ? qcount() : qpay(k < 4 ? 26 : 41, k < 4 ? 45 : 95); } },
+    { id: 'm2-change', icon: '/pics/world-ic-budgeting.webp', skill: 'MKT.CHANGE.L03', lesson: 'g2-math/money2', level: '2', shop: 'stall', name: 'Change from a dollar', does: 'count up from the price to $1',
+      make: function (k) { return change(k < 4); } },
+    { id: 'm2-cap', icon: '/pics/px-pitcher.webp', skill: 'MKT.CAP.L03', lesson: 'g2-math/cap1', level: '2', shop: 'stall', name: 'The milk stall: cups, pints, quarts', does: 'measure in cups, pints and quarts, and pick pounds or kilograms',
+      make: function (k) { return [jug('pint', 'cup'), jugmore(), jugfill('pint'), jug('quart', 'pint'), heavy(), jugfill('quart'), jug('quart', 'cup'), jugmore()][k] || jug('pint', 'cup'); } },
+    { id: 'm2-inch', icon: '/pics/school-rulers.webp', skill: 'MKT.LEN.L03', lesson: 'g2-math/len1', level: '2', shop: 'ribbon', name: 'The ruler: inches', does: 'measure and cut in inches',
+      make: function (k) { return [1, 4, 6].indexOf(k) >= 0 ? rcut('in', 12) : rread('in', 12, k >= 3); } },
+    { id: 'm2-cm', icon: '/pics/tape-measure-hook.webp', skill: 'MKT.CM.L03', lesson: 'g2-math/len2', level: '2', shop: 'ribbon', name: 'The ruler: centimeters', does: 'measure in centimeters and find how much longer',
+      make: function (k) { return [2, 5, 7].indexOf(k) >= 0 ? rdiff('cm', 15) : k === 1 ? rcut('cm', 15) : rread('cm', 15, k >= 3); } },
+    { id: 'm2-shapes', icon: '/pics/world-ic-woodshop.webp', skill: 'MKT.GEO.L03', lesson: 'g2-math/geo1', level: '2', shop: 'signs', name: 'The sign-maker: quadrilaterals', does: 'name shapes by sides and corners',
+      make: function (k) { return [0, 3].indexOf(k) >= 0 ? sides2('side') : [1, 5].indexOf(k) >= 0 ? sides2('corner') : k === 2 || k === 7 ? smake(SH2) : sname2(); } },
+    { id: 'm2-graph', icon: '/pics/ycb-ic-store.webp', skill: 'MKT.STAT.L03', lesson: 'g2-math/data1', level: '2', shop: 'stall', name: 'The bar graph', does: 'read, make and compare bar graphs',
+      make: function (k) { return bar(['read', 'set', 'read', 'more', 'set', 'read', 'more', 'set'][k] || 'read'); } },
+    /* the final streets (M5-REV1, GREAT-GAMES 2): "Before the clock strikes": every shop of the level, mixed, the clock already running late */
+    { id: 'k1-final', icon: '/pics/kabc-pic-clock.webp', skill: 'MKT.FINAL.L1', lesson: 'g1-math/graph', level: '1', shop: 'final', boss: true, name: 'Before the clock strikes', does: 'every errand of Levels K and 1, mixed',
+      make: function (k) { return BY[['k-long', 'c-clock', 'c-coins', 'k-where', 'c-meas', 'c-shapes', 'c-graph', 'c-clock'][k] || 'c-clock'].make(rnd(3, 7)); } },
+    { id: 'm2-final', icon: '/pics/kabc-pic-clock.webp', skill: 'MKT.FINAL.L2', lesson: 'g2-math/data1', level: '2', shop: 'final', boss: true, name: 'Before the clock strikes, Level 2', does: 'every errand of Level 2, mixed',
+      make: function (k) { return BY[['m2-shapes', 'm2-clock', 'm2-coins', 'm2-inch', 'm2-change', 'm2-cm', 'm2-graph', 'm2-cap'][k] || 'm2-clock'].make(rnd(3, 7)); } }
   ];
   /* Level K first, then Level 1, each in the lessons' order (the street map and "Next shop" follow this list) */
-  var ORDER = ['k-long', 'k-where', 'c-clock', 'c-coins', 'c-meas', 'c-shapes', 'c-graph'];
+  var ORDER = ['k-long', 'k-where', 'c-clock', 'c-coins', 'c-meas', 'c-shapes', 'c-graph', 'k1-final', 'm2-shapes', 'm2-clock', 'm2-coins', 'm2-change', 'm2-inch', 'm2-cm', 'm2-cap', 'm2-graph', 'm2-final'];
   L.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
   var BY = {}; L.forEach(function (l, n) { l.n = n; BY[l.id] = l; });
 
   /* the minute hand points at 12 for :00 and at 6 for :30; the short hand points at the hour (at :30 it sits just past it) */
-  function whyClock(h, m) { return m === 0 ? 'The long hand is on 12. The short hand is on ' + h + '.' : 'The long hand is on 6. The short hand is just past ' + h + '.'; }
+  function whyClock(h, m) { return m === 0 ? 'The long hand is on 12. The short hand is on ' + h + '.' : m === 30 ? 'The long hand is on 6. The short hand is just past ' + h + '.'
+    : 'The long hand is on ' + (m / 5) + ': count by 5s, ' + m + ' minutes. The short hand is past ' + h + '.'; }
 
   window.MARKETBANK = {
-    levels: L, by: BY, T: T, CV: CV, CN: CN, sum: sum, fewest: fewest,
+    levels: L, by: BY, reg: reg, JV: JV, JS: JS, T: T, CV: CV, CN: CN, MP: MP, sum: sum, fewest: fewest,
     make: function (lv, k) { var l = BY[lv]; return l ? l.make(k) : null; },
     /* THE JUDGE: the errand as it was made, and what he did:
        len -> the index he tapped; tset -> { hour: number the short hand points at, min: number the long hand points at };
@@ -126,7 +209,7 @@
       if (!e) return { ok: false };
       if (e.kind === 'len') { var t = e.most ? Math.max.apply(null, e.lens) : Math.min.apply(null, e.lens), ri = e.lens.indexOf(t);
         return { ok: +a === ri, right: ri, why: (e.trap ? 'Line up the ends first. ' : '') + 'The ' + (e.most ? 'longest' : 'shortest') + ' ribbon is ' + t + ' long.' }; }
-      if (e.kind === 'tset') { var mp = e.m === 0 ? 12 : 6, ok = a && +a.hour === e.h && +a.min === mp;
+      if (e.kind === 'tset') { var mp = MP(e.m), ok = a && +a.hour === e.h && +a.min === mp;
         return { ok: !!ok, right: { hour: e.h, min: mp }, why: whyClock(e.h, e.m) }; }
       if (e.kind === 'tread') return { ok: a === T(e.h, e.m), right: T(e.h, e.m), why: whyClock(e.h, e.m) };
       if (e.kind === 'count') { var run = 0, steps = e.coins.map(function (c) { run += CV[c]; return run; });
@@ -138,7 +221,20 @@
         return { ok: +a === ri2, right: ri2, why: 'Count the ' + e.what + 's: ' + e.n + ' ' + e.what + 's.' }; }
       if (e.kind === 'sname') return { ok: a === e.shape.name, right: e.shape.name, why: e.shape.n + ' sides and ' + e.shape.n + ' corners: a ' + e.shape.name + '.' };
       if (e.kind === 'graph') return { ok: String(a) === String(e.n), right: e.n, why: e.q === 'more' ? e.v[e.i] + ' − ' + e.v[e.j] + ' = ' + e.n + '.' : e.q === 'all' ? e.v.join(' + ') + ' = ' + e.n + '.' : 'Count the pictures in each column.' };
-      if (e.kind === 'pay') { var s = sum(a || []); return { ok: s === e.n, right: e.n, have: s, why: 'One way: ' + fewest(e.n).map(function (c) { return CV[c] + '¢'; }).join(' + ') + ' = ' + e.n + '¢.' }; }
+      if (e.kind === 'smake') return { ok: +a === e.n, right: e.n, why: 'A ' + e.name + ' has ' + e.n + ' corners and ' + e.n + ' sides.' };
+      if (e.kind === 'rread') return { ok: +a === e.n, right: e.n, why: e.s ? 'It starts at ' + e.s + ' and ends at ' + (e.s + e.n) + ': ' + (e.s + e.n) + ' − ' + e.s + ' = ' + e.n + '.' : 'It starts at 0 and ends at ' + e.n + '.' };
+      if (e.kind === 'rcut') return { ok: +a === e.n, right: e.n, why: 'Start at 0 and count ' + e.n + '.' };
+      if (e.kind === 'jug') { var per = JV[e.from] / JV[e.to], add = []; for (var j = 0; j < e.k; j++) add.push(per);
+        return { ok: +a === e.n, right: e.n, why: '1 ' + J1[e.from] + ' is ' + per + ' ' + JS[e.to] + '. ' + add.join(' + ') + ' = ' + e.n + ' ' + JS[e.to] + '.' }; }
+      if (e.kind === 'jugfill') { var cnt = []; for (var j2 = 1; j2 <= e.n; j2++) cnt.push(j2 * JV[e.w]);
+        return { ok: +a === e.n, right: e.n, have: +a, why: '1 ' + J1[e.w] + ' is ' + JV[e.w] + ' cups. Count: ' + cnt.join(', ') + '. That is ' + e.n + ' ' + (e.w === 'pint' ? 'bottles' : 'pitchers') + '.' }; }
+      if (e.kind === 'jugmore') { var tt = e.o.map(function (x) { return x.k * JV[x.u]; }), ri2 = tt[0] > tt[1] ? 0 : 1;
+        return { ok: +a === ri2, right: ri2, why: e.o.map(function (x, i) { return x.k + ' ' + (x.k === 1 ? J1[x.u] : JS[x.u]) + ' is ' + tt[i] + (tt[i] === 1 ? ' cup' : ' cups'); }).join('. ') + '. ' + Math.max(tt[0], tt[1]) + ' cups is more.' }; }
+      if (e.kind === 'heavy') return { ok: a === e.unit, right: e.unit, why: e.h ? 'A heavy thing: use ' + e.unit + '.' : 'A light thing: use ' + e.unit + '.' };
+      if (e.kind === 'rdiff') return { ok: +a === e.n, right: e.n, why: 'Red is ' + e.a + '. Blue is ' + e.b + '. ' + e.a + ' − ' + e.b + ' = ' + e.n + '.' };
+      if (e.kind === 'bar') return { ok: String(a) === String(e.n), right: e.n, why: e.q === 'more' ? e.v[e.i] + ' − ' + e.v[e.j] + ' = ' + e.n + '.' : 'Look across from the top of the bar to the number.' };
+      if (e.kind === 'barset') return { ok: +a === e.n, right: e.n, why: 'The top of the bar goes across from ' + e.n + '.' };
+      if (e.kind === 'pay') { var s = sum(a || []); return { ok: s === e.n, right: e.n, have: s, why: (e.change ? countUp(e.price) : 'One way: ' + fewest(e.n, !!e.coinset).map(function (c) { return CV[c] + '¢'; }).join(' + ') + ' = ' + e.n + '¢.') }; }
       return { ok: false };
     }
   };

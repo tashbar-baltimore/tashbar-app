@@ -149,12 +149,12 @@ module.exports = async function (browser) {
       }
       if (all) {
         await pg.waitForSelector('.gk-pay', { timeout: 15000 }); await pg.waitForTimeout(600); await shot('payoff'); await pg.click('.gk-payok');
-        await pg.waitForSelector('.bk-end #back', { timeout: 8000 }); await shot('end');
+        await pg.waitForSelector('.bk-end #back', { timeout: 8000 }); await pg.waitForTimeout(1300); await shot('end');
         const s = await pg.evaluate(() => window.__bake.state());
         if (s.stage.firstTry !== s.firsts) out.fails.push('Bakery ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
         const tr = s.tricks || []; if (tr.some((x, i) => i && x === tr[i - 1])) out.fails.push('Bakery ' + tag + ': the same trick twice in a row (' + tr.join(', ') + ')');
         if (!tr.length) out.fails.push('Bakery ' + tag + ': quick right answers played no trick (zoom off?)');
-        if (s.firsts !== 8 - missed) out.fails.push('Bakery ' + tag + ': ' + s.firsts + ' first-try, want ' + (8 - missed));
+        if (s.firsts !== 9 - missed) out.fails.push('Bakery ' + tag + ': ' + s.firsts + ' first-try, want ' + (9 - missed) + ' (9 orders: the kiddush has 2 parts)');
         await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
         if (posted.indexOf('half-done') < 0) out.fails.push('Bakery ' + tag + ': Back to the lesson did not post half-done');
         else out.oks.push('Bakery ' + tag + ': opened at ' + lv.id + ' from the lesson, played the morning (' + Object.keys(kinds).join(', ') + ') with ' + missed + ' misses (each cost crumbs and came back), payoff and end card, ' + s.firsts + ' paid, tricks: ' + (s.tricks || []).join(' ') + ', Back to the lesson');

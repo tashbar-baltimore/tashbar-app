@@ -45,3 +45,13 @@ Takes over the Level K Math part of K1M (`docs/v2-all/K1-MOVE.md`, quiet since 2
 ## How to run the checks
 - `node docs/v2-all/program/mistakes.js g0-math`
 - `STDAUDIT=/tmp/a.json STDAUDIT_FAST=1 G2ONLY=g0-math/<id>,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` then `python3 docs/v2-all/program/audit.py /tmp/a.json`
+
+## 2026-12-20 (later): HoS rules and the next steps
+- New rules, in CLAUDE.md, LESSON-STAGE.md, both builder prompts, STANDARD.md: **Plain words, every word** (check W1) and **Khan Academy level, meaningful, never boring, IRONCLAD, with judgment** (check S1: a scene that grows and 2 acts in 3, or `look: { why }`; reviewer "feel" score under 4 fails). All 572 engine lessons are on the S1 list in mistakes-baseline.json (may only shrink).
+- g1-math/frev rebuilt in plain words (ten frame, hops, take away; no "fast way"). Private play page for the HoS: https://claude.ai/artifact/X144h7hT3Ztwt7brLyVJRo. HoS verdict: still plain and boring.
+- pv.js: nline items now carry it.n (Done summaries no longer show "undefined").
+- NEXT, in order:
+  1. Art order for frev's scene (docs/art-orders/QUEUE.md): an empty sukkah wide scene; paper chain links (red, green) as cut-outs on transparent backgrounds; the chain hanging, short and long. Reuse g1-sukkah-p2 meanwhile.
+  2. Scene mode in the stage (pv.js): `PV.run({ scene: { pic, grows } })` keeps the scene as the middle of every screen; a `scene` item kind where he drags pieces onto it; the grower is drawn inside the scene. Build frev on it as the sample; HoS plays it before any other lesson changes.
+  3. W1 plain-words fixes still open: g0 teen; g1 dbl, half, miss; g2 fact1, fact2; g3 div3, div4; g6 prop7 (bring each up to the new bar in the same pass).
+  4. Fresh review of frev after 2.
