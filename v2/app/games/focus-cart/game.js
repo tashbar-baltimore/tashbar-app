@@ -26,8 +26,8 @@
   /* THE PRESSURE STEPS (lowest first). speed: how fast the baskets come; lures: look-alikes in a row (1 or 2 of 3 lanes); close: how
      close they look (1 far .. 3 the nearest real mistakes); fade: the fact card fades after 2.5 s (keep it in mind) */
   var STEPS = [
-    { name: 'easy', speed: 1.0, lures: 1, close: 1, fade: false },
-    { name: 'steady', speed: 1.12, lures: 2, close: 1, fade: false },
+    { name: 'easy', speed: 1.0, lures: 1, close: 2, fade: false },
+    { name: 'steady', speed: 1.12, lures: 2, close: 2, fade: false },
     { name: 'brisk', speed: 1.25, lures: 2, close: 2, fade: false },
     { name: 'quick', speed: 1.4, lures: 2, close: 3, fade: false },
     { name: 'fast', speed: 1.55, lures: 2, close: 3, fade: false },
@@ -218,21 +218,24 @@
   }
 
   /* ---------- How to do it: the lesson's own way (SKYHELP: the same steps as g3-math times1-4) ---------- */
+  /* the lesson's picture: rows of the table number (7 × 6: 7 rows of 6), the first part blue and the rest gold, as the lesson splits it */
   function dots(a, b) {
     if (a > 10 || b > 10 || !a || !b) return '';
-    var split = { 3: 2, 4: 2, 6: 3, 7: 5, 8: 4, 9: 5 }[a] || 0, h = '';
+    var split = { 3: 2, 4: 2, 6: 3, 7: 5, 8: 4 }[a] || 0, h = '';
     for (var r = 0; r < a; r++) for (var c = 0; c < b; c++) h += '<i class="' + (split && r >= split ? 'g' : '') + '"></i>';
     return '<div class="fc-dots" style="grid-template-columns:repeat(' + b + ',14px)" role="img" aria-label="' + a + ' rows of ' + b + '">' + h + '</div>';
   }
   function howTo(it, stuck) {
     G.mode = 'help'; session.pause(); K.music.level(0);
-    var si = SB.item(it.sky, it.si), steps = H.steps(si), big = Math.max(it.a, it.b), sm = Math.min(it.a, it.b);
+    var si = SB.item(it.sky, it.si), steps = H.steps(si), T = { T1: [10, 5, 2, 1, 0], T2: [6, 4, 3], T3: [9, 8, 7] }[LV.id] || [9, 8, 7, 6, 5, 4, 3, 2],
+      k = T.filter(function (n) { return n === it.a || n === it.b; })[0], rows = k == null ? Math.min(it.a, it.b) : k, cols = rows === it.a ? it.b : it.a;
     var panel = document.createElement('div'); panel.className = 'fc-panel fc-how';
     panel.innerHTML = '<h2>' + (stuck ? 'Slow down. Here is how.' : 'How to do it') + '</h2><p><b>' + it.a + ' × ' + it.b + '</b></p>' +
-      '<ol>' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' + dots(big > 10 ? sm : big, big > 10 ? big : sm) +
+      '<ol>' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' + dots(rows, cols) +
       '<p><b>' + it.a + ' × ' + it.b + ' = ' + esc(B.judge(LV.id, it.i, '\u0000').right) + '</b></p><button class="st-go" type="button">Back on the road</button>';
-    ui.appendChild(panel); S.speak(steps.join(' '));
-    panel.querySelector('.st-go').onclick = function () { K.hush(); panel.remove(); G.mode = 'play'; session.go(); if (stuck) P.step = 0; next(200); };
+    var cover = document.createElement('div'); cover.className = 'fc-cover'; cover.appendChild(panel); ui.appendChild(cover); S.speak(steps.join(' '));
+    [].forEach.call(document.querySelectorAll('.fc-why'), function (w) { w.remove(); });
+    panel.querySelector('.st-go').onclick = function () { K.hush(); cover.remove(); G.mode = 'play'; session.go(); if (stuck) P.step = 0; next(200); };
   }
   function twice(it) {
     G.mode = 'help'; session.pause();
@@ -273,9 +276,9 @@
         '<div class="fc-switch"><span>Speed</span><button class="fc-small" data-k="speed" aria-pressed="' + prefs.speed + '">' + (prefs.speed ? 'On' : 'Off') + '</button></div>' +
         '<p>Off: tap the basket with the answer.</p><button class="st-go" type="button">Back</button>';
       [].forEach.call(p.querySelectorAll('[data-k]'), function (b) { b.onclick = function () { prefs[b.dataset.k] = !prefs[b.dataset.k]; prefs.save(); draw(); }; });
-      p.querySelector('.st-go').onclick = function () { p.remove(); if (was === 'play') { G.mode = 'play'; session.go(); } };
+      p.querySelector('.st-go').onclick = function () { cover.remove(); if (was === 'play') { G.mode = 'play'; session.go(); } };
     }
-    draw(); ui.appendChild(p);
+    var cover = document.createElement('div'); cover.className = 'fc-cover'; cover.appendChild(p); draw(); ui.appendChild(cover);
   }
   function start() {
     if (!LV) return chooser();

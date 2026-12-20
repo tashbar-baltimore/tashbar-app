@@ -9,7 +9,7 @@ Session: session_01XZmJ1f9wT8uuWy1pRr3bZT · lock `claude/claim-math-finish-L-K1
 - Engine (small, backward-compatible, `v2/app/stage/pv.js`): `it.underHtml` (html under the scene pieces: the trays) and `it.qleave` (the check keeps the empty places showing, for the missing number).
 - Test rows for frev, cback, add1, addsub, dbl, miss, ten: minPaid 9, product 0 (the short shape). When merging, the long LESSONS line in `v2/tests/g2-math-pv.js` conflicts often: take theirs and re-apply these rows.
 - Picture order G1-YARD (8 pictures) written in `docs/art-orders/G1-YARD.md` and emailed 2026-12-20.
-- Fresh review of unit 1 started: `docs/v2-gallery/reviews/l-k1-unit1-rev1.json` (see Open problems).
+- Fresh review 1 of unit 1 (`docs/v2-gallery/reviews/l-k1-unit1-rev1.json`): add1 and dbl pass; cback, addsub, miss, ten failed on pair / one answer line / feel. Fixed all 6 must-fixes: cback now also teaches count on (its game level C1 is "Count on and back") and the apple reteach line; addsub opens Sky Bridges `lv: 'S1,C1'` (C1 mixes + and −); ten opens `lv: 'A3,A5'`; miss hides the running count (`it.hideCount` in pv.js) and its reteach keeps the stones while he types. Review 2 of those four: `l-k1-unit1-rev2.json`.
 
 ## Next step
 - Fix every MUST FIX in the unit 1 review, then a second review if any score is under the bar.

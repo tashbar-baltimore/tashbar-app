@@ -10,7 +10,7 @@
      G3c  a choice set the page shows in a fixed order whose right answer sits in the same place every item, or in 75%+ of 20+ items
           (MISTAKES 3c, 97; Quiz Show: the choices a question says aloud, "The keys, the pad, or the screen?")
    Usage: node docs/v2-all/program/game-mistakes.js [game ...] [-v] [--json] [--md docs/v2-all/GAME-MISTAKE-CHECKS.md]
-   games: case switch-yard sky-bridges focus-cart yard snowline river market bakery word-tower quiz-show midbar-dash harbour. Exit 1 when anything is found. */
+   games: case switch-yard sky-bridges focus-cart yard snowline river flight market bakery word-tower quiz-show midbar-dash harbour cable-car. Exit 1 when anything is found. */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..'), G = path.join(ROOT, 'v2', 'app', 'games');
 const args = process.argv.slice(2), V = args.includes('-v'), JSON_OUT = args.includes('--json');
@@ -19,9 +19,10 @@ const want = args.filter((a, i) => !/^-/.test(a) && !(mdAt >= 0 && i === mdAt + 
 
 /* a fixed seed, so the kit never flips on luck (banks that shuffle use Math.random) */
 function seeded(s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
-function load(g, files, name) {
+function load(g, files, name, search) {
   const M = Object.create(Math); M.random = seeded(12345);
   const w = { Math: M, console: { log() {}, warn() {}, error() {} } }; w.window = w; w.self = w;
+  if (search) { w.location = { search }; w.localStorage = { getItem() { return null; }, setItem() {} }; w.URLSearchParams = URLSearchParams; }   /* Snowline: one mountain per ?m= (WS7) */
   const ctx = vm.createContext(w);
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(G, g, f), 'utf8'), ctx, { filename: g + '/' + f });
   if (!w[name]) throw new Error(name + ' not set');
@@ -63,14 +64,19 @@ const GAMES = {
     return B.levels.map(l => { const c = (B.level(l.id) || {}).count || 0;
       return { id: l.id, name: l.name, items: range(c).map(i => { const it = B.item(l.id, i); if (!it) return null;
         return { q: l.op + ' ' + JSON.stringify(it.d), right: txt(B.judge(l.id, i, '\u0000').right), math: true }; }).filter(Boolean) }; }); },
-  'snowline': () => { const B = load('snowline', ['ws-bank.js', 'bank.js'], 'SNOWBANK');
-    return B._all().map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i), b = B.item(l.id, i), c = B.item(l.id, i); if (!a) return null;
+  /* WS7 2026-12-20: every Word Study mountain (Levels 1, 2, 4-7 ...), not only the default one */
+  'snowline': () => [1, 2, 3, 4, 5, 6, 7, 8].reduce((all, m) => { const B = load('snowline', ['ws-bank.js', 'bank.js'], 'SNOWBANK', '?m=' + m); if (B.mountain !== m) return all;
+    return all.concat(B._all().filter(l => !all.some(x => x.id === l.id)).map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i), b = B.item(l.id, i), c = B.item(l.id, i); if (!a) return null;
       const fixed = JSON.stringify(a.gates) === JSON.stringify(b.gates) && JSON.stringify(b.gates) === JSON.stringify(c.gates);
-      return { q: a.kind + ': ' + txt(a.word) + ' ' + a.extra.map(txt).join(' '), right: txt(B.judge(l.id, i, '\u0000').right), choices: a.gates.map(txt), fixed }; }).filter(Boolean) })); },
+      return { q: a.kind + ': ' + txt(a.word) + ' ' + a.extra.map(txt).join(' '), right: txt(B.judge(l.id, i, '\u0000').right), choices: a.gates.map(txt), fixed }; }).filter(Boolean) }))); }, []),
   'river': () => { const B = load('river', ['bank.js'], 'RIVERBANK');   /* The River Run (G-WATER): a 'spot' rope's channels sit at their places on the number line (the place is the answer), a 'pick' rope's boards are shuffled */
     return B.levels.map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i), b = B.item(l.id, i), c = B.item(l.id, i); if (!a) return null;
       const fixed = JSON.stringify(a.keys) === JSON.stringify(b.keys) && JSON.stringify(b.keys) === JSON.stringify(c.keys);
       return { q: a.kind + ': ' + txt(a.t), right: txt(B.judge(l.id, i, '\u0000').right), choices: a.keys.map(txt), fixed }; }).filter(Boolean) })); },
+  'flight': () => { const B = load('flight', ['bank.js'], 'FLIGHTBANK');   /* The Valley Flight (C-GEO): a gate, field or number pick is a choice set (shuffled); a drop is any crossing of 121 (no choices) */
+    return B.levels.map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i), b = B.item(l.id, i), c = B.item(l.id, i); if (!a) return null;
+      const fixed = !!a.keys && JSON.stringify(a.keys) === JSON.stringify(b.keys) && JSON.stringify(b.keys) === JSON.stringify(c.keys);
+      return { q: a.kind + ': ' + txt(a.t) + ' ' + JSON.stringify(l.items[i].d), right: txt(B.judge(l.id, i, '\u0000').right), choices: a.keys ? a.keys.map(txt) : null, fixed }; }).filter(Boolean) })); },
   'market': () => { const B = load('market', ['bank.js'], 'MARKETBANK');
     /* errands are made fresh each time, errand k of a run of 8 (game.js B.make(R.lv, R.done)): draw 60 per shop, and judge each choice */
     return B.levels.map(l => ({ id: l.id, name: l.name, drawn: true, items: range(60).map(k => { const e = B.make(l.id, k % 8); if (!e) return null;
@@ -79,6 +85,11 @@ const GAMES = {
       else { const j = B.judge(e, null); right = j && j.right != null ? txt(typeof j.right === 'object' ? JSON.stringify(j.right) : j.right) : ''; }
       return { q: txt(e.ask) + ' ' + JSON.stringify(e.lens || e.v || e.shape && e.shape.name || [e.a, e.b, e.n, e.h, e.m, e.w]), right: right == null ? '' : right,
         choices: e.kind === 'len' ? null : ch, fixed: false, lenAns: e.kind === 'len' }; }).filter(Boolean) })); },
+  /* The Last Cable Car (C-MEAS): jobs are made fresh (B.make(level, job k)); he turns the watch or types the number; only 'which is more?'
+     has things to tap, the three signs < = > in a fixed order */
+  'cable-car': () => { const B = load('cable-car', ['bank.js'], 'CABLEBANK');
+    return B.levels.map(l => ({ id: l.id, name: l.name, drawn: true, items: range(60).map(i => { const e = B.make(l.id, i % l.jobs); if (!e) return null;
+      return { q: e.kind + ': ' + txt(e.say), right: txt(e.ans), choices: e.kind === 'cmp' ? e.opts.slice() : null, fixed: e.kind === 'cmp', math: true }; }).filter(Boolean) })); },
   'bakery': () => { const B = load('bakery', ['bank.js'], 'BAKEBANK');
     return B.levels.map(l => ({ id: l.id, name: l.name, items: l.items.map(d => ({ q: d[0] + ': ' + txt(d.find(x => typeof x === 'string' && x.length > 8) || '') + ' ' + JSON.stringify(d.filter(x => typeof x !== 'string')),
       right: d[0] === 'box' ? String(d[2]) : d[0] === 'big' ? String(Math.min(d[1][0], d[1][1])) : JSON.stringify(d.slice(1).filter(x => typeof x !== 'string')), math: true })) })); },

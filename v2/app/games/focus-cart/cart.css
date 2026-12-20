@@ -47,3 +47,5 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh;margin:0}
 /* phone */
 @media (max-width:700px){.fc-panel h1{font-size:40px}.fc-fact{font-size:44px;top:150px;padding:4px 22px}.fc-map{margin-left:auto}.fc-map i{width:60px}.fc-map span{display:none}.fc-crate .fc-tag{font-size:26px}.fc-top{padding:6px 6px 0;flex-wrap:wrap}}
 .gk-still .fc-crate.bump{animation:none}
+.fc-cover{position:fixed;inset:0;z-index:100;display:flex;background:rgba(13,26,51,.55);pointer-events:auto;overflow:auto}
+.fc-cover .fc-panel{margin:auto}

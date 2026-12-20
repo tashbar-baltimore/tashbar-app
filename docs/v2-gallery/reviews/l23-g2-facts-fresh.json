@@ -1,87 +1,365 @@
 {
-  "reviewer": "fresh (did not write these lessons)",
-  "date": "2026-12-20",
+ "reviewer": "fresh (did not write these lessons)",
+ "date": "2026-12-20",
+ "build": "d9d1e8903",
+ "method": "Round 2: read fact1.js, fact2.js, num1.js at d9d1e8903 and the changed engine parts (pv.js fromEnd, upTo, it.keep, it.then, number-line start); checked every claimed fix in the code; worked every item kind by hand and simulated 200,000 check sets per lesson for repeats; looked at 18 new screenshots (fact1/fact2 together, What went wrong, count-up, reteach keypad; num1 at 1366 and 390: Watch me, Together keypad and odd/even, Rows that match, check, What went wrong, reteach pairs, done); looked up Sky Bridges OE in bank.js. fact2 shots predate the bridge-row move, judged from the code.",
+ "round1": {
   "build": "4c6875fae",
-  "method": "Read fact1.js, fact2.js and the scene/nline/check/ladder code in v2/app/stage/pv.js and g4.js; worked every item kind by hand over its random range incl. edge values; looked at 27 screenshots (1366 and 390: hook, watch me, together, practice, check, the What went wrong item, the reteach hops, done); looked up Sky Bridges C1,A1-A7,S1,S2,FX in bank.js.",
+  "date": "2026-12-20",
   "lessons": {
-    "g2-math/fact1": {
-      "scores": { "1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 3,
-                  "6 How to do it": 4, "7 right answers": 1, "8 pictures": 3, "9 frum, warm, kosher": 5, "feel": 4, "pair": 4, "words": 1 },
-      "wrongAnswers": 1,
-      "proofCheck": [
-        { "q": "review1: 8 and what make 10? (why: 8 + 2 = 10)", "yes": true },
-        { "q": "ten (we1, practice 1-2, check 1 and 6): 8 + 5 (why: 8 needs 2 to make 10. 5 is 2 and 3. 10 + 3 = 13)", "yes": true },
-        { "q": "dbl (we2, practice 3-4, check 2): 6 + 7 (why: 6 + 6 = 12. 1 more is 13)", "yes": true },
-        { "q": "on (we3, practice 5, check 3): 3 + 9 (why: Start at 9. Put 3: 10, 11, 12. 12)", "yes": true },
-        { "q": "story (practice 6, check 5): 8 planks are on, he brings 5 more (why: ten or dbl line)", "yes": true },
-        { "q": "oops (check 4): Eli says 8 + 6 = 16. What went wrong? (why: 2 of the 6 fill the top bridge ... 10 + 4 = 14)", "yes": false },
-        { "q": "reteach hop 1: 9 + 6 on the number line (why: ten line)", "yes": true },
-        { "q": "reteach hop 2: 6 + 7 on the number line (why: dbl line)", "yes": true }
-      ],
-      "why": {
-        "2 builds on": "Builds on make a ten, doubles and count on, but the warm-up reviews only make 10; doubles and count on get no warm-up.",
-        "4 every tap thinks": "The cart taps are counted out for him ('Put 5 more planks') and the engine stops him at 5 and fills the top bridge by itself, so he never chooses to fill to 10. The 'on' kind (a 5-9 + b 1-3) gives Level 1 facts with no thinking, e.g. 1 + 5, 7 + 1 (seen in we3: '1 + 5. Start with 5. Put 1.').",
-        "5 words a weak reader gets": "Mostly short and clear, but 'The boy brings 5 more' / 'He brings 5 more' names no boy (none is in the scene with the cart); the right choice 'He used 2 to make 10. Then he put all 6.' is the hardest line in the lesson.",
-        "6 How to do it": "Every why proves its answer except the What went wrong item, where the why does not rule out the second true choice (see 7).",
-        "7 right answers": "oops can have TWO right choices: a = 8, b = 6 (1 time in 8) gives 'Eli says 8 + 6 = 16'; 'He put 8 two times' (8 + 8 = 16) is also a true explanation, and the boy who picks it is marked wrong. The robot's own 1366 run drew exactly this item (fact1-1366-031-check). Also the right choice is always the longest of the three (REVIEW-HOW rule 3: at most a third).",
-        "8 pictures": "Stand-ins (known, order L23-FACTS): the bottom bridge's first 3 places sit on the lantern post and the rope bundle, so planks 11-13 clash with or hide behind them (we1, check 1); the top bridge's last places run onto the grass under the waving men; the bridges float in the clouds, touching neither ledge; the broken planks already in the art look like his planks; at 390 the planks are very small. What the stand-ins cost: the two bridges read as two rows of 10 only from the dashed outlines, not as a real bridge he is fixing.",
-        "feel": "The bridge filling, streak and jar work and the screens are calm. Lowered by the mechanical cart taps and the '10 in a row! +$1.00' toast that covers the question 'What went wrong?' (fact1-1366-031) and the scene.",
-        "pair": "A2, A4, A3, A1, A5, A6 practise exactly what was taught (doubles, near doubles, make 10, add 0-2, add 8 and 9, all facts). C1 'Count on and back' is half take-away (5-15 take 1-3), which this lesson did not teach (it is Level 1 count back, so not a fail). A2 goes to 10 + 10, past the lesson's 8 + 9.",
-        "words": "One unclear line is enough for a 1: done 'At home: Ask: what is 8 + 5? Show it with 13 spoons.' (8 + 5 is shown with 8 spoons and 5 spoons; '13 spoons' gives the answer and shows nothing). Also hint we3 'Count on from 5.' names a method (the lesson's own rule: never name a method), the cue 'Fill the top bridge first.' asks for something he cannot choose (the planks go there by themselves), and the practice header 'Stories' sits over '3 + 9. Start with 9. Put 3.', which is not a story."
-      },
-      "mustFix": [
-        "check item oops: never draw a = 8 with b = 6 (8 + 6 = 16 is also 8 + 8). E.g. b = R(4,7) and if (a === 8 && b === 6) b = 7; or change the third choice so it can never give 10 + b.",
-        "check item oops: the right choice is always the longest; shorten it (e.g. 'He put all 6, not 4.') or lengthen a wrong one, so the right one is the longest in at most a third of the picks.",
-        "checkSet: I.ten() is asked as check 1 and check 6 and can be the same fact (about 1 in 7 sets, e.g. 9 + 5 twice). Draw check 6 until its a,b differ from check 1 (and from the story item).",
-        "I.on (we3, practice 5, check 3): a = R(5,9), b = R(1,3) gives facts under 10 such as 1 + 5 and 7 + 1. Use only facts that cross 10 (e.g. a = R(8,9), b = R(2,3), sum 11 or 12), as the Watch me 3 + 9 does.",
-        "done 'home': replace 'Show it with 13 spoons.' with e.g. 'Put out 8 spoons and 5 spoons. Fill a row of 10 first.'",
-        "we3 hint 'Count on from 5.': say what to do, not the method: 'Start at 5. Put 1 more.'",
-        "story items: 'The boy brings 5 more.' / 'He brings 5 more.': name the boy or drop him: '8 planks are on. Put 5 more. How many now?'",
-        "ten cue 'Fill the top bridge first.': the engine fills it by itself; say what he sees instead: 'Watch the top bridge fill to 10.' (or let him tap the empty places so he does fill it first).",
-        "practice level 3 header 'Stories' is over a non-story (k = 0 is I.on): rename it (e.g. 'Start with the big one') or make both items stories.",
-        "practice/check: the Watch me facts (8 + 5, 6 + 7, 3 + 9) come back as practice items (fact1-1366-024: '3 + 9'); skip those exact facts after the Watch me.",
-        "scene slots: move the bottom bridge places right of the lantern post (x from about 20%) or wait for the L23-FACTS scene; today planks 11-13 sit on the post and rope bundle."
-      ]
+   "g2-math/fact1": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 4,
+     "3 proven order": 5,
+     "4 every tap thinks": 3,
+     "5 words a weak reader gets": 3,
+     "6 How to do it": 4,
+     "7 right answers": 1,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 4,
+     "words": 1
     },
-    "g2-math/fact2": {
-      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 3, "4 every tap thinks": 2, "5 words a weak reader gets": 3,
-                  "6 How to do it": 4, "7 right answers": 4, "8 pictures": 3, "9 frum, warm, kosher": 5, "feel": 3, "pair": 4, "words": 1 },
-      "wrongAnswers": 0,
-      "proofCheck": [
-        { "q": "review1: 8 + 5 on the bridges (why: 2 fill the top bridge. 10 + 3 = 13)", "yes": true },
-        { "q": "take (we1, practice 1-2, check 1 and 6): 14 − 6 (why: 14 is 10 and 4. Take 4: 10. Take 2 more: 8)", "yes": true },
-        { "q": "up (we2, practice 3-4): 13 − 9, put planks from 9 to 13 (why: Start at 9. Put 1 to make 10. Put 3 more to make 13. You put 4)", "yes": true },
-        { "q": "upChk (check 2): 13 − 9, how many planks are left (why: the same put-up line; proves 4 but tells of putting while the picture shows taking)", "yes": true },
-        { "q": "rel (practice 5, check 3): 7 + 9 = 16. So 16 − 9 = ? (why: 7 + 9 = 16. So 16 − 9 = 7)", "yes": true },
-        { "q": "story (practice 6, check 5): 14 planks are on, the wind blows 6 off (why: cross line)", "yes": true },
-        { "q": "oops (check 4): Naftali says 15 − 8 = 13 (why: 15 is 10 and 5. Take 5: 10. Take 3 more: 7)", "yes": true },
-        { "q": "reteach hop 1: 17 − 8 hop back (why: cross line)", "yes": true },
-        { "q": "reteach hop 2: 12 − 7 hop up from 7 to 12 (why: put-up line, 'You put 5')", "yes": true }
-      ],
-      "why": {
-        "3 proven order": "Three ways are in the lesson (take to 10 then the rest; put up from the small number; the add fact gives the take-away fact) but only two get a Watch me and Together. 'Add to take away' (I.rel) first appears in practice 5 and the check with no teaching.",
-        "4 every tap thinks": "up kind (we2, practice 3-4): the run line under the question shows '9 and 6 more' while he puts planks, and the cart stops at 6 ('That is 6 more already'), so the answer is written on the screen right above the keypad (fact2-1366-010-we2). rel kind: the answer is in the question ('7 + 9 = 16. So 16 − 9 = ?'), he copies 7. take kind: any plank can be taken, so 'Take the bottom ones first' is not needed and the take-to-10 step is skipped (the robot took the top ones, fact2-1366-006). In the check the taken planks vanish, so 'how many left' is counting what is there, not doing the fact.",
-        "5 words a weak reader gets": "Lines are short; 'He did 8 − 5. He had to take 8 from 15.' is hard; at 390 the fact breaks across lines ('Watch me do 13 −' / '9', and 'So 13 −' / '9 = 4').",
-        "6 How to do it": "upChk's why tells of putting planks up while the check picture shows planks taken away; oops's why proves 15 − 8 = 7 but does not say what Naftali did.",
-        "7 right answers": "Every answer worked is right and the What went wrong choices have one right answer (the other two can never give 10 + b − u). Lowered for: the right choice is always the longest; check 1 and 6 are both I.take() and can be the same fact (about 1 in 30 sets); reteach hop 1 with b = 9 (about 1 in 4) draws a strip without the start: 17 − 9 shows 6 to 16, so 'Start at 17' has no 17 to see.",
-        "8 pictures": "Same stand-ins as fact1 (planks on the lantern post, bridges floating, at 390 tiny). The wind story is told in words only; nothing in the picture shows wind or planks blowing off; taken planks just vanish.",
-        "feel": "Calm and clear, but two of its three ways are hollow (the answer shows in the run line or in the question), so the boy is not really doing the math: a fail on 'never a tapping game'.",
-        "pair": "A7 (missing piece, count up), S2 (take away within 20) and FX (fact flash, + and − from memory) practise what was taught. S1 is take away within 10, which this lesson did not teach (Level 1 review, easier). S2 also has facts that do not cross 10 (15 − 5, 19 − 9, 20 − 10) and a to 20, past the lesson's 17.",
-        "words": "One unclear line is enough for a 1: reteach hint 'Count the hops from 7 to 12.' tells him to count, but there is nowhere to give the count; he only taps where each hop lands, and the question '12 − 7' is never answered (fact2-390-043/044). Also the story 'The wind blows 6 off. Take them away.' (the wind took them, not him)."
-      },
-      "mustFix": [
-        "up kind (we2, practice 'Put up to it'): the run line '9 and 6 more' and the cart's stop at 6 give the answer away. Let him put planks up to the big number with no count shown (stop when the total reaches a, show 'That makes 13' not '9 and 4 more'), then ask 'How many did you put?' (needs an engine option for op '+' to hide the count, or a lesson draw).",
-        "Add a Watch me + Together for 'add to take away' (I.rel), e.g. 'Watch me do 13 − 5. I know 8 + 5 = 13. The 8 and the 5 make 13. Take the 5: 8 are left.' before practice, as TEACH-PRACTICE-DEEPEN 1b asks (Watch me for each way).",
-        "rel kind: the answer is in the question. Show the add fact on the bridges (8 planks top, 5 more) and ask '13 − 5 = ?' without printing '8 +', or ask him to pick which add fact helps.",
-        "take kind: 'Take the bottom ones first.' is not enforced. Let only the bottom planks be tapped until they are gone (or nudge 'Take the bottom ones first' on a top tap), so the take-to-10 step is done.",
-        "reteach hop 2 (count up): after he lands on 12, ask '12 − 7 = ?' on the keypad (the hops 1-5 are above the strip); today the question is never answered and the hint 'Count the hops' has no place to put the count.",
-        "reteach hop 1: b = 9 draws the strip without the start (17 − 9 shows 6-16). Cap b at 8 in the reteach (or fix the strip in pv.js so the start is always on it).",
-        "check item oops: the right choice is always the longest; balance the lengths (REVIEW-HOW rule 3).",
-        "checkSet: I.take() is check 1 and check 6; draw check 6 until it differs from check 1 and the story item.",
-        "390: keep each fact on one line ('13 − 9' breaks into '13 −' / '9' in the Watch me title and line 4); use non-breaking spaces around − in the lesson strings or nowrap in the title.",
-        "story: 'The wind blows 6 off. Take them away.' -> 'The wind blows 6 off. Tap the 6 that blow off.'",
-        "upChk why: match the picture: '9 are gone. 13 is 9 and 4. 4 are left.' (or keep the put-up why only where he puts up)."
-      ]
-    }
+    "wrongAnswers": 1,
+    "proofCheck": [
+     {
+      "q": "review1: 8 and what make 10? (why: 8 + 2 = 10)",
+      "yes": true
+     },
+     {
+      "q": "ten (we1, practice 1-2, check 1 and 6): 8 + 5 (why: 8 needs 2 to make 10. 5 is 2 and 3. 10 + 3 = 13)",
+      "yes": true
+     },
+     {
+      "q": "dbl (we2, practice 3-4, check 2): 6 + 7 (why: 6 + 6 = 12. 1 more is 13)",
+      "yes": true
+     },
+     {
+      "q": "on (we3, practice 5, check 3): 3 + 9 (why: Start at 9. Put 3: 10, 11, 12. 12)",
+      "yes": true
+     },
+     {
+      "q": "story (practice 6, check 5): 8 planks are on, he brings 5 more (why: ten or dbl line)",
+      "yes": true
+     },
+     {
+      "q": "oops (check 4): Eli says 8 + 6 = 16. What went wrong? (why: 2 of the 6 fill the top bridge ... 10 + 4 = 14)",
+      "yes": false
+     },
+     {
+      "q": "reteach hop 1: 9 + 6 on the number line (why: ten line)",
+      "yes": true
+     },
+     {
+      "q": "reteach hop 2: 6 + 7 on the number line (why: dbl line)",
+      "yes": true
+     }
+    ],
+    "why": {
+     "2 builds on": "Builds on make a ten, doubles and count on, but the warm-up reviews only make 10; doubles and count on get no warm-up.",
+     "4 every tap thinks": "The cart taps are counted out for him ('Put 5 more planks') and the engine stops him at 5 and fills the top bridge by itself, so he never chooses to fill to 10. The 'on' kind (a 5-9 + b 1-3) gives Level 1 facts with no thinking, e.g. 1 + 5, 7 + 1 (seen in we3: '1 + 5. Start with 5. Put 1.').",
+     "5 words a weak reader gets": "Mostly short and clear, but 'The boy brings 5 more' / 'He brings 5 more' names no boy (none is in the scene with the cart); the right choice 'He used 2 to make 10. Then he put all 6.' is the hardest line in the lesson.",
+     "6 How to do it": "Every why proves its answer except the What went wrong item, where the why does not rule out the second true choice (see 7).",
+     "7 right answers": "oops can have TWO right choices: a = 8, b = 6 (1 time in 8) gives 'Eli says 8 + 6 = 16'; 'He put 8 two times' (8 + 8 = 16) is also a true explanation, and the boy who picks it is marked wrong. The robot's own 1366 run drew exactly this item (fact1-1366-031-check). Also the right choice is always the longest of the three (REVIEW-HOW rule 3: at most a third).",
+     "8 pictures": "Stand-ins (known, order L23-FACTS): the bottom bridge's first 3 places sit on the lantern post and the rope bundle, so planks 11-13 clash with or hide behind them (we1, check 1); the top bridge's last places run onto the grass under the waving men; the bridges float in the clouds, touching neither ledge; the broken planks already in the art look like his planks; at 390 the planks are very small. What the stand-ins cost: the two bridges read as two rows of 10 only from the dashed outlines, not as a real bridge he is fixing.",
+     "feel": "The bridge filling, streak and jar work and the screens are calm. Lowered by the mechanical cart taps and the '10 in a row! +$1.00' toast that covers the question 'What went wrong?' (fact1-1366-031) and the scene.",
+     "pair": "A2, A4, A3, A1, A5, A6 practise exactly what was taught (doubles, near doubles, make 10, add 0-2, add 8 and 9, all facts). C1 'Count on and back' is half take-away (5-15 take 1-3), which this lesson did not teach (it is Level 1 count back, so not a fail). A2 goes to 10 + 10, past the lesson's 8 + 9.",
+     "words": "One unclear line is enough for a 1: done 'At home: Ask: what is 8 + 5? Show it with 13 spoons.' (8 + 5 is shown with 8 spoons and 5 spoons; '13 spoons' gives the answer and shows nothing). Also hint we3 'Count on from 5.' names a method (the lesson's own rule: never name a method), the cue 'Fill the top bridge first.' asks for something he cannot choose (the planks go there by themselves), and the practice header 'Stories' sits over '3 + 9. Start with 9. Put 3.', which is not a story."
+    },
+    "mustFix": [
+     "check item oops: never draw a = 8 with b = 6 (8 + 6 = 16 is also 8 + 8). E.g. b = R(4,7) and if (a === 8 && b === 6) b = 7; or change the third choice so it can never give 10 + b.",
+     "check item oops: the right choice is always the longest; shorten it (e.g. 'He put all 6, not 4.') or lengthen a wrong one, so the right one is the longest in at most a third of the picks.",
+     "checkSet: I.ten() is asked as check 1 and check 6 and can be the same fact (about 1 in 7 sets, e.g. 9 + 5 twice). Draw check 6 until its a,b differ from check 1 (and from the story item).",
+     "I.on (we3, practice 5, check 3): a = R(5,9), b = R(1,3) gives facts under 10 such as 1 + 5 and 7 + 1. Use only facts that cross 10 (e.g. a = R(8,9), b = R(2,3), sum 11 or 12), as the Watch me 3 + 9 does.",
+     "done 'home': replace 'Show it with 13 spoons.' with e.g. 'Put out 8 spoons and 5 spoons. Fill a row of 10 first.'",
+     "we3 hint 'Count on from 5.': say what to do, not the method: 'Start at 5. Put 1 more.'",
+     "story items: 'The boy brings 5 more.' / 'He brings 5 more.': name the boy or drop him: '8 planks are on. Put 5 more. How many now?'",
+     "ten cue 'Fill the top bridge first.': the engine fills it by itself; say what he sees instead: 'Watch the top bridge fill to 10.' (or let him tap the empty places so he does fill it first).",
+     "practice level 3 header 'Stories' is over a non-story (k = 0 is I.on): rename it (e.g. 'Start with the big one') or make both items stories.",
+     "practice/check: the Watch me facts (8 + 5, 6 + 7, 3 + 9) come back as practice items (fact1-1366-024: '3 + 9'); skip those exact facts after the Watch me.",
+     "scene slots: move the bottom bridge places right of the lantern post (x from about 20%) or wait for the L23-FACTS scene; today planks 11-13 sit on the post and rope bundle."
+    ]
+   },
+   "g2-math/fact2": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 3,
+     "4 every tap thinks": 2,
+     "5 words a weak reader gets": 3,
+     "6 How to do it": 4,
+     "7 right answers": 4,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 3,
+     "pair": 4,
+     "words": 1
+    },
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "review1: 8 + 5 on the bridges (why: 2 fill the top bridge. 10 + 3 = 13)",
+      "yes": true
+     },
+     {
+      "q": "take (we1, practice 1-2, check 1 and 6): 14 − 6 (why: 14 is 10 and 4. Take 4: 10. Take 2 more: 8)",
+      "yes": true
+     },
+     {
+      "q": "up (we2, practice 3-4): 13 − 9, put planks from 9 to 13 (why: Start at 9. Put 1 to make 10. Put 3 more to make 13. You put 4)",
+      "yes": true
+     },
+     {
+      "q": "upChk (check 2): 13 − 9, how many planks are left (why: the same put-up line; proves 4 but tells of putting while the picture shows taking)",
+      "yes": true
+     },
+     {
+      "q": "rel (practice 5, check 3): 7 + 9 = 16. So 16 − 9 = ? (why: 7 + 9 = 16. So 16 − 9 = 7)",
+      "yes": true
+     },
+     {
+      "q": "story (practice 6, check 5): 14 planks are on, the wind blows 6 off (why: cross line)",
+      "yes": true
+     },
+     {
+      "q": "oops (check 4): Naftali says 15 − 8 = 13 (why: 15 is 10 and 5. Take 5: 10. Take 3 more: 7)",
+      "yes": true
+     },
+     {
+      "q": "reteach hop 1: 17 − 8 hop back (why: cross line)",
+      "yes": true
+     },
+     {
+      "q": "reteach hop 2: 12 − 7 hop up from 7 to 12 (why: put-up line, 'You put 5')",
+      "yes": true
+     }
+    ],
+    "why": {
+     "3 proven order": "Three ways are in the lesson (take to 10 then the rest; put up from the small number; the add fact gives the take-away fact) but only two get a Watch me and Together. 'Add to take away' (I.rel) first appears in practice 5 and the check with no teaching.",
+     "4 every tap thinks": "up kind (we2, practice 3-4): the run line under the question shows '9 and 6 more' while he puts planks, and the cart stops at 6 ('That is 6 more already'), so the answer is written on the screen right above the keypad (fact2-1366-010-we2). rel kind: the answer is in the question ('7 + 9 = 16. So 16 − 9 = ?'), he copies 7. take kind: any plank can be taken, so 'Take the bottom ones first' is not needed and the take-to-10 step is skipped (the robot took the top ones, fact2-1366-006). In the check the taken planks vanish, so 'how many left' is counting what is there, not doing the fact.",
+     "5 words a weak reader gets": "Lines are short; 'He did 8 − 5. He had to take 8 from 15.' is hard; at 390 the fact breaks across lines ('Watch me do 13 −' / '9', and 'So 13 −' / '9 = 4').",
+     "6 How to do it": "upChk's why tells of putting planks up while the check picture shows planks taken away; oops's why proves 15 − 8 = 7 but does not say what Naftali did.",
+     "7 right answers": "Every answer worked is right and the What went wrong choices have one right answer (the other two can never give 10 + b − u). Lowered for: the right choice is always the longest; check 1 and 6 are both I.take() and can be the same fact (about 1 in 30 sets); reteach hop 1 with b = 9 (about 1 in 4) draws a strip without the start: 17 − 9 shows 6 to 16, so 'Start at 17' has no 17 to see.",
+     "8 pictures": "Same stand-ins as fact1 (planks on the lantern post, bridges floating, at 390 tiny). The wind story is told in words only; nothing in the picture shows wind or planks blowing off; taken planks just vanish.",
+     "feel": "Calm and clear, but two of its three ways are hollow (the answer shows in the run line or in the question), so the boy is not really doing the math: a fail on 'never a tapping game'.",
+     "pair": "A7 (missing piece, count up), S2 (take away within 20) and FX (fact flash, + and − from memory) practise what was taught. S1 is take away within 10, which this lesson did not teach (Level 1 review, easier). S2 also has facts that do not cross 10 (15 − 5, 19 − 9, 20 − 10) and a to 20, past the lesson's 17.",
+     "words": "One unclear line is enough for a 1: reteach hint 'Count the hops from 7 to 12.' tells him to count, but there is nowhere to give the count; he only taps where each hop lands, and the question '12 − 7' is never answered (fact2-390-043/044). Also the story 'The wind blows 6 off. Take them away.' (the wind took them, not him)."
+    },
+    "mustFix": [
+     "up kind (we2, practice 'Put up to it'): the run line '9 and 6 more' and the cart's stop at 6 give the answer away. Let him put planks up to the big number with no count shown (stop when the total reaches a, show 'That makes 13' not '9 and 4 more'), then ask 'How many did you put?' (needs an engine option for op '+' to hide the count, or a lesson draw).",
+     "Add a Watch me + Together for 'add to take away' (I.rel), e.g. 'Watch me do 13 − 5. I know 8 + 5 = 13. The 8 and the 5 make 13. Take the 5: 8 are left.' before practice, as TEACH-PRACTICE-DEEPEN 1b asks (Watch me for each way).",
+     "rel kind: the answer is in the question. Show the add fact on the bridges (8 planks top, 5 more) and ask '13 − 5 = ?' without printing '8 +', or ask him to pick which add fact helps.",
+     "take kind: 'Take the bottom ones first.' is not enforced. Let only the bottom planks be tapped until they are gone (or nudge 'Take the bottom ones first' on a top tap), so the take-to-10 step is done.",
+     "reteach hop 2 (count up): after he lands on 12, ask '12 − 7 = ?' on the keypad (the hops 1-5 are above the strip); today the question is never answered and the hint 'Count the hops' has no place to put the count.",
+     "reteach hop 1: b = 9 draws the strip without the start (17 − 9 shows 6-16). Cap b at 8 in the reteach (or fix the strip in pv.js so the start is always on it).",
+     "check item oops: the right choice is always the longest; balance the lengths (REVIEW-HOW rule 3).",
+     "checkSet: I.take() is check 1 and check 6; draw check 6 until it differs from check 1 and the story item.",
+     "390: keep each fact on one line ('13 − 9' breaks into '13 −' / '9' in the Watch me title and line 4); use non-breaking spaces around − in the lesson strings or nowrap in the title.",
+     "story: 'The wind blows 6 off. Take them away.' -> 'The wind blows 6 off. Tap the 6 that blow off.'",
+     "upChk why: match the picture: '9 are gone. 13 is 9 and 4. 4 are left.' (or keep the put-up why only where he puts up)."
+    ]
+   }
   }
+ },
+ "lessons": {
+  "g2-math/fact1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 4,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "review1: 9 and what make 10?",
+     "yes": true
+    },
+    {
+     "q": "ten: 8 + 4, 9 + 4..9 + 7 (why: 8 needs 2 to make 10. 4 is 2 and 2. 10 + 2 = 12)",
+     "yes": true
+    },
+    {
+     "q": "dbl same: 6 + 6..9 + 9 (why: 7 and 7 make 14)",
+     "yes": true
+    },
+    {
+     "q": "dbl near: 5 + 6, 7 + 8, 8 + 9 (why: 7 + 7 = 14. 1 more is 15)",
+     "yes": true
+    },
+    {
+     "q": "on: 2 + 9, 4 + 9, 3 + 8, 4 + 8, 4 + 7 (why: Start at 9. Put 2: 10, 11. 11)",
+     "yes": true
+    },
+    {
+     "q": "story (ten or near) with a named boy",
+     "yes": true
+    },
+    {
+     "q": "oops: 8 + 4/5/7 or 9 + 4..7 = 10 + b (why: 2 of the 7 fill the top bridge. Only 5 are left. 10 + 5 = 15); one right choice in every case",
+     "yes": true
+    },
+    {
+     "q": "reteach hops: 9 + 6, then 7 + 8",
+     "yes": true
+    }
+   ],
+   "verified": "All claims hold: 8 + 6 is gone (a = 8 draws b from 4, 5, 7; 'counted the 8 two times' = 16 or 18 never equals the claim); the right choice is never the longest; check = ten, same, on, oops, story, near; every fact crosses 10 and 8 + 5, 6 + 7, 9 + 3 are never drawn; on = 9 + 2 .. 7 + 4; lines rewritten; rows start at 18%, off the lantern post.",
+   "why": {
+    "2 builds on": "The warm-up still reviews only make 10; doubles (the second way) get no warm-up.",
+    "4 every tap thinks": "Every fact now crosses 10 and he acts on the bridges. The cart taps are still counted out for him ('Put 4 more planks', the cart stops at 4).",
+    "5 words a weak reader gets": "Clear and short. 'He put all 7 after the 10.' is the hardest line: no 10 is on that screen.",
+    "7 right answers": "Every answer is right. But the same fact comes twice in about 1 check set in 3 (simulated 33%): the story draws ten or near, and check 1 is ten and check 6 is near (e.g. '8 + 6' and 'Avi brings 6 more' to 8 planks). The kinds differ, the numbers do not.",
+    "8 pictures": "Off the lantern post now, but the bottom bridge's first 2 places (18% and 26%) still sit on the rope bundle and stump (fact1-1366-006: planks 11 and 12 on the stump); the top bridge's last places cover the men's feet on the island; the bridges float in the clouds. Stand-ins until L23-FACTS.",
+    "feel": "Real and calm. Lowered only by the engine's '10 in a row! +$1.00' toast, which still covers 'What went wrong?' and the scene (fact1-1366-031).",
+    "pair": "A1-A6 match. C1 is half count back (take-away 1-3), which this lesson did not teach (Level 1 skill).",
+    "words": "No unclear line left. In practice the keypad comes under '8 planks are on. Avi brings 6 more. Put them.' with no question; the question 'How many now?' shows only in the check. The answer is plain here, but the ask should be on the screen."
+   },
+   "mustFix": [
+    "checkSet: the same fact twice in about a third of check sets (story vs check 1 'ten' or check 6 'near'). Draw the story (and check 6) again until its a,b differ from every other item in the set.",
+    "scene slots: the bottom bridge's places 1-2 (x 18%, 26%) still sit on the rope bundle and stump; start the rows nearer 30% or wait for the L23-FACTS scene.",
+    "oops right choice 'He put all 7 after the 10.': say where the 10 came from, e.g. 'He made 10. Then he put all 7.' (still shorter than 'He counted the 8 planks two times.').",
+    "(engine, all scene lessons) when the keypad opens in practice, show the question (it.qsay, e.g. 'How many now?') under the task, as the check does.",
+    "(engine, not this lesson) the '10 in a row' toast covers the question text; move it off the question."
+   ]
+  },
+  "g2-math/fact2": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 3,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 3
+   },
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "review1: 8 + 5 on the bridges",
+     "yes": true
+    },
+    {
+     "q": "take lo/hi/any: 16 − 7 (why: 16 is 10 and 6. Take 6: 10. Take 1 more: 9)",
+     "yes": true
+    },
+    {
+     "q": "up: 12 − 9, put up to 12 (why: Start at 9. Put 1 to make 10. Put 2 more to make 12. You put 3)",
+     "yes": true
+    },
+    {
+     "q": "upChk: 15 − 8, how many left (why: Take away 8. 7 are left. 8 + 7 = 15)",
+     "yes": true
+    },
+    {
+     "q": "story: 16 planks, 7 fall off in the wind",
+     "yes": true
+    },
+    {
+     "q": "oops: 14 − 6 = 12 (choices: He took 4 from 6 / He took away 5, not 6 / He added 6 and did not take away); one right choice for every u, b",
+     "yes": true
+    },
+    {
+     "q": "reteach: hop back 17 − 9 (start now on the strip), then hop up 8 to 12 and 'How many hops? 12 − 8 = ?'",
+     "yes": true
+    }
+   ],
+   "verified": "Holds: count-up shows the running total ('12 planks'), not '9 and 3 more'; 'add to take away' removed; fromEnd lets him tap only the last plank, so the bottom bridge goes first; the reteach count-up ends with the keypad 'How many hops?'; pv.js keeps the start on the strip for a hop of 9 (lo = top − 10); non-breaking spaces around −; story and check why lines rewritten. NOT true: 'check has no fact twice' (see 7).",
+   "why": {
+    "4 every tap thinks": "Count-up and take-away now make him do the 10 step. In the check the taken planks vanish, so 'how many are left' is counting what is there.",
+    "5 words a weak reader gets": "Short and clear; 'He took 4 from 6.' is terse but fits the mistake.",
+    "7 right answers": "Every answer is right and the What went wrong item has one right choice. But in about 1 check set in 4 (simulated 23%) a fact comes twice, and in about 1 in 9 (11%) the SAME question comes twice word for word: take('lo') (a 11-14) and upChk(7 or 8) can both be e.g. '12 − 8. How many planks are left?'; take('hi') and upChk(9) can both be '15 − 9'; the story can match either take.",
+    "8 pictures": "Same stand-ins as fact1 (rows now start at 18%, so the first bottom places still sit on the stump; bridges float; the wind is only in words).",
+    "feel": "Now real work on the bridges; lowered by the engine toast and the vanishing planks in the check.",
+    "pair": "A7, S2 and FX practise what was taught. S1 (take away within 10) is not taught here (Level 1 review); S2 has facts to 20 that do not cross 10.",
+    "words": "In practice 'Put up to it' the keypad opens under '12 − 9. Start with 9. Put planks to make 12.' with the run line '12 planks' right above it and no 'How many did you put?' (it shows only as qsay, which the practice never shows). A weak reader types 12. The hint 'Count what you put.' helps only if he opens it."
+   },
+   "mustFix": [
+    "checkSet: draw again until no two items share a,b (today 23% of sets repeat a fact; 11% repeat the exact question: take('lo') vs upChk(7/8), take('hi') vs upChk(9), story vs take).",
+    "up kind (we2, practice 3-4): when the keypad opens, show 'How many did you put?' (the qsay) so '12 planks' is not read as the ask (engine: show it.qsay with the pad, or put the ask in it.say).",
+    "scene slots: as fact1, the first bottom places (18%, 26%) sit on the stump; start nearer 30% or wait for L23-FACTS.",
+    "nit: the reteach 'How many hops?' keypad hides the number line he just hopped; keep it on screen (like it.keep) so he can count the hops."
+   ]
+  },
+  "g2-math/num1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 2,
+    "5 words a weak reader gets": 2,
+    "6 How to do it": 5,
+    "7 right answers": 2,
+    "8 pictures": 2,
+    "9 frum, warm, kosher": 5,
+    "feel": 3,
+    "pair": 3,
+    "words": 1
+   },
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "review1: 7 + 7 = ? (why: 7 and 7 make 14)",
+     "yes": true
+    },
+    {
+     "q": "pair (we1, we2, practice 1-3, check 1, 4, 6): 13 eggs, how many pairs, then odd or even (why: 6 pairs and 1 egg alone. 13 is odd)",
+     "yes": true
+    },
+    {
+     "q": "dbl: 14 = ? + ?, how many in each row (why: The two rows match: 7 and 7. 14 = 7 + 7. 14 is even)",
+     "yes": true
+    },
+    {
+     "q": "story: Avi brings 15 eggs, pairs then odd or even",
+     "yes": true
+    },
+    {
+     "q": "oops: Eli says 15 is even. He made 7 pairs (why: 7 pairs make 14. 1 more egg is alone. 15 is odd)",
+     "yes": true
+    },
+    {
+     "q": "reteach pairs: 11 counters, then 12 counters, he pairs them and says odd or even",
+     "yes": true
+    }
+   ],
+   "why": {
+    "4 every tap thinks": "He taps the egg n times (up to 19) and the engine stops him at n; the tray pairs the eggs for him, column by column, so he never makes a pair until the reteach. Up to 19 taps per item, 6 items: a tapping game.",
+    "5 words a weak reader gets": "The teach lines are good ('The 7th egg is alone. It has no partner.'). But the keypad asks nothing (see words), and the cue 'Each egg goes next to a partner.' is shown right before an egg that has no partner.",
+    "7 right answers": "The keys are right, but in we1, we2 and all practice the keypad opens under 'Put 13 eggs in the tray.' and '13 eggs', with no question; the key is 6 (pairs) or, in 'Rows that match', 7 (each row). 'How many pairs?' / '14 = ? + ?' show only in the check (num1-1366-006, num1-390-012). A boy who types 13 or 14 is marked wrong. The What went wrong decoy '7 is odd, so 15 is odd.' is made of two true sentences when the pairs are 5, 7 or 9 (3 of 5 draws), so a careful boy can pick it (num1-1366-039). The same egg count comes twice in about 1 check set in 3 (simulated 35%: three 'pair' items and the story draw 5-19 freely). The right choice is the longest in about 3 of every 5 picks ('Even: every egg has a partner.' is longer than 'Odd: one egg is alone.', and the oops right choice is always longest), past REVIEW-HOW rule 3.",
+    "8 pictures": "The stand-in is a photo of apple barrels in an orchard: no farm stand, no tray, no Zeidy. The eggs float on the barrel and the apples, the empty outlines are lost among the apples, the 'basket' is one big egg, and at 390 the eggs are tiny. The What went wrong item shows no eggs at all ('15 eggs: 7 pairs' in words), so the picture is not the math there. The hen on the done screen is fine.",
+    "feel": "The pairs in two rows are the right idea and the odd/even screen keeps the eggs (it.keep), but the rote taps, the missing question and the apple photo make it feel like tapping, not thinking.",
+    "pair": "Sky Bridges OE: 'Which is odd?' among numbers to 20 and the socks pairs match the lesson; but 'Which is even? 37, 52, 41' (the ones digit, 2-digit numbers to 90) and 'Count by 2s' are a third to half the level and are not taught in num1 (the bank's own comment says the lesson teaches three ways: pairs, counting by 2s, the ones digit; num1 teaches only pairs and matching rows).",
+    "words": "One unclear line is enough: the practice and Together keypads show 'Put 14 eggs in the tray.' / '14 eggs' and expect 7; nothing says what to write. Also the cue 'Each egg goes next to a partner.' (the odd egg has none) and the reteach word 'counters'."
+   },
+   "mustFix": [
+    "we1, we2, practice (pair, dbl, story): when the keypad opens, show the question: 'How many pairs?' (pair, story) and 'How many eggs in each row?' (dbl). Today it shows only in the check (engine: show it.qsay with the pad, or make it.say end with the question).",
+    "oops: replace the decoy '<p> is odd, so <n> is odd.' (both sentences true when p is 5, 7 or 9) with a plainly wrong one, e.g. 'He did not count all the eggs.' Balance lengths so the right one is not always the longest.",
+    "PICK: 'Even: every egg has a partner.' is longer than 'Odd: one egg is alone.'; make them the same length (e.g. 'Even: no egg alone.' / 'Odd: 1 egg alone.').",
+    "oops: show the eggs (2p + 1 in the tray, 1 alone) in the scene, not only '15 eggs: 7 pairs' in words.",
+    "checkSet: three 'pair' items and the story draw 5-19 freely; draw until every egg count in the set is different (and mix odd and even on purpose).",
+    "taps: let him make the pairs (tap two eggs to pair them, as the reteach does) or put the eggs two at a time, so a tap is a thought, not 19 counted taps; at least cap n for the put-the-eggs items (e.g. 9-15).",
+    "cue 'Each egg goes next to a partner.' -> 'The eggs go in pairs, top and bottom.'",
+    "pair: cut OE's 'Which is even? 37, 52, 41' and 'Count by 2s' items from the level this lesson opens (or teach the ones digit and counting by 2s in num1/num2 first); keep 'Which is odd?' to 20 and the socks.",
+    "we1: 2 * R(3, 6) + 1 can be 7, the Watch me number; start at 9.",
+    "scene: the apple-orchard stand-in (eggs on apples) costs the most of any lesson in this unit; the L23-FARM tray and stand are needed before a preview.",
+    "(engine) reteach 'pairs': the counter left alone has the same orange as the 4th pair (num1-390-060); give the leftover a plain colour."
+   ]
+  }
+ }
 }
