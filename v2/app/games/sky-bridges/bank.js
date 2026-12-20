@@ -720,15 +720,141 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       [[18, 24], [12, 30], [21, 35], [9, 36], [16, 20], [33, 60]].forEach(function (x) { var p = x[0] * 100 / x[1];
         add(o, p, 'Zoo: ' + x[1] + ' boys, ' + x[0] + ' in Grade 7. Column % = {in}%', x[1] + ' boys chose the zoo. ' + x[0] + ' of them are in Grade 7. What percent of the column is that?', x[0] + ' \u00f7 ' + x[1] + ' \u00d7 100 = ' + p + '%.', 100 - p); });
       return o; };
+    /* ---- the second rung of each M2 skill (HoS 2026-12-20, TEACH-PRACTICE-DEEPEN: "the levels climb ... harder numbers, stories, mixed with
+       earlier skills, the skill used somewhere new"). The game takes him from rung 1 to rung 2 of the same skill (game.js: the next level with
+       the same skill). Each item: [answer, 0, card, spoken, why, the likely mistake]. ---- */
+    var Q = function (list) { return function () { return list.map(function (x) { return [x[0], 0, x[1], x[2], x[3], x[4]]; }); }; };
+    X.CH2 = Q([
+      [25, 'Box of 40 pens, 10 red. Chance of red = {in}%', 'A box has 40 pens. 10 are red. What is the chance he picks red, as a percent?', '10 \u00f7 40 = 1/4 = 25%.', 10],
+      [20, '25 boys, 5 wear glasses. Chance = {in}%', 'A class has 25 boys. 5 wear glasses. The rebbe picks one boy. What is the chance he wears glasses?', '5 \u00f7 25 = 1/5 = 20%.', 5],
+      [25, 'Dreidel: 4 sides. Chance of gimmel = {in}%', 'A dreidel has 4 sides. What is the chance it lands on gimmel, as a percent?', '1 side of 4: 1 \u00f7 4 = 25%.', 4],
+      [15, 'Dreidel spun 60 times. About {in} gimmels', 'He spins a dreidel 60 times. About how many times does it land on gimmel?', 'Gimmel is 1 in 4. 60 \u00f7 4 = 15.', 45],
+      [12, '3 breads, 4 spreads. Sandwiches = {in}', 'There are 3 kinds of bread and 4 spreads. How many different sandwiches can he make?', 'Each bread goes with 4 spreads: 3 \u00d7 4 = 12.', 7],
+      [65, 'Chance of a win 35%. No win = {in}%', 'The chance of a win is 35 percent. What is the chance of no win?', '100 \u2212 35 = 65%.', 35],
+      [8, 'A coin and a dreidel. Outcomes = {in}', 'He flips a coin and spins a dreidel. How many outcomes are there?', 'Coin 2 \u00d7 dreidel 4 = 8.', 6],
+      [16, 'Two dreidels. Outcomes = {in}', 'He spins two dreidels. How many outcomes are there?', '4 \u00d7 4 = 16.', 8],
+      [50, '6 green of 24. 200 picks: about {in} green', 'A bag has 24 marbles. 6 are green. He picks 200 times, putting it back each time. About how many greens?', '6 of 24 is 1 in 4. 200 \u00f7 4 = 50.', 150],
+      [20, '25% of 80 = {in}', 'What is 25 percent of 80?', '25% is 1/4. 80 \u00f7 4 = 20.', 25],
+      [18, '30% of 60 = {in}', 'What is 30 percent of 60?', '10% of 60 = 6. \u00d7 3 = 18.', 30],
+      [60, '3/5 = {in}%', 'Write 3 fifths as a percent.', '1/5 = 20%. \u00d7 3 = 60%.', 35],
+      [35, '7/20 = {in}%', 'Write 7 twentieths as a percent.', '1/20 = 5%. \u00d7 7 = 35%.', 7],
+      [15, 'Red : blue = 2 : 3. 10 red, {in} blue', 'Red to blue is 2 to 3. There are 10 red. How many blue?', '2 \u00d7 5 = 10, so 3 \u00d7 5 = 15.', 11],
+      [5, '1 in 6 chance a day. 30 days: about {in}', 'Each day there is a 1 in 6 chance of snow. About how many snow days in 30 days?', '30 \u00f7 6 = 5.', 6]]);
+    X.QU2 = Q([
+      [9, 'Shul (\u22124, 3), home (5, 3). Blocks = {in}', 'On the map the shul is at minus 4, 3. Home is at 5, 3. How many blocks apart?', 'Across zero: 4 + 5 = 9.', 1],
+      [15, '\u22126\u00b0 at night, 9\u00b0 at noon. Rise = {in}\u00b0', 'It was minus 6 degrees at night and 9 degrees at noon. How many degrees did it rise?', 'Across zero: 6 + 9 = 15.', 3],
+      [12, 'Diver at \u221212 m, boat at 0. {in} m apart', 'A diver is at minus 12 meters. The boat is at 0. How far apart are they?', 'From \u221212 to 0 is 12.', 13],
+      [8, 'Corners (\u22123, 2) and (5, 2). Width = {in}', 'A rectangle has corners at minus 3, 2 and 5, 2. How wide is it?', 'Across zero: 3 + 5 = 8.', 2],
+      [6, 'Corners (5, 2) and (5, \u22124). Height = {in}', 'A rectangle has corners at 5, 2 and 5, minus 4. How tall is it?', 'Across zero: 2 + 4 = 6.', 2],
+      [11, 'Fewer than 12 boys: x < 12. Most = {in}', 'Fewer than 12 boys may come. What is the most boys that may come?', '12 is not in. The most is 11.', 12],
+      [5, 'At least 5 seats: x \u2265 5. Fewest = {in}', 'There must be at least 5 seats. What is the fewest seats?', '5 is in. The fewest is 5.', 6],
+      [4, 'Right 3, down 8 from (0, 0). Quadrant {in}', 'Start at 0, 0. Go right 3 and down 8. Which quadrant are you in?', 'Right and down: quadrant 4.', 2],
+      [2, 'Left 5, up 2 from (0, 0). Quadrant {in}', 'Start at 0, 0. Go left 5 and up 2. Which quadrant are you in?', 'Left and up: quadrant 2.', 4],
+      [5, '\u22127 + 12 = {in}', 'What is minus 7 plus 12?', '12 \u2212 7 = 5.', 19],
+      [12, '8 \u2212 (\u22124) = {in}', 'What is 8 minus minus 4?', 'Take away a minus: add. 8 + 4 = 12.', 4],
+      [9, '3x = 27. x = {in}', '3 x equals 27. What is x?', '27 \u00f7 3 = 9.', 24],
+      [25, 'x + 15 = 40. x = {in}', 'x plus 15 equals 40. What is x?', '40 \u2212 15 = 25.', 55],
+      [5, 'Floor \u22122, up 7. Floor {in}', 'The elevator is on floor minus 2. It goes up 7 floors. Which floor now?', '\u22122 + 7 = 5.', 9]]);
+    X.SI2 = Q([
+      [20, 'Moshe: $250 at 4%, 2 years. Interest = ${in}', 'Moshe saves 250 dollars in the bank at 4 percent a year. How much interest in 2 years?', 'One year: 4% of 250 = 10. \u00d7 2 = $20.', 10],
+      [1590, 'Yaakov: $1,500 at 2%, 3 years. Total = ${in}', 'Yaakov saves 1,500 dollars in the bank at 2 percent a year. How much is there after 3 years?', 'Interest: 30 \u00d7 3 = 90. 1,500 + 90 = $1,590.', 90],
+      [60, 'Bank: $1,000 at 3%, 2 years. Interest = ${in}', 'He saves 1,000 dollars in the bank at 3 percent a year. How much interest in 2 years?', 'One year: 30. \u00d7 2 = $60.', 30],
+      [5, '$800 grows to $880 in 2 years. Rate = {in}%', 'His 800 dollars in the bank grew to 880 dollars in 2 years. What rate did the bank pay?', 'Interest 80. One year: 40. 40 of 800 = 5%.', 10],
+      [5, '$400 at 5%. Years to earn $100 = {in}', 'He saves 400 dollars in the bank at 5 percent a year. How many years to earn 100 dollars?', 'One year: 20. 100 \u00f7 20 = 5 years.', 20],
+      [9, '$600 at 3%, 6 months. Interest = ${in}', 'He saves 600 dollars in the bank at 3 percent a year. How much interest in 6 months?', 'One year: 18. Half a year: $9.', 18],
+      [120, '$2,000 at 4%, 18 months. Interest = ${in}', 'He saves 2,000 dollars in the bank at 4 percent a year. How much interest in 18 months?', 'One year: 80. 18 months is 1.5 years: $120.', 80],
+      [45, '15% of 300 = {in}', 'What is 15 percent of 300?', '10% is 30, 5% is 15. 30 + 15 = 45.', 15],
+      [25, '12 is {in}% of 48', '12 is what percent of 48?', '12 \u00f7 48 = 1/4 = 25%.', 12],
+      [48, '$60 shirt, 20% off. Pay ${in}', 'A shirt costs 60 dollars. It is 20 percent off. How much does he pay?', '20% of 60 = 12. 60 \u2212 12 = $48.', 12],
+      [15, '$5 for 2 lb. 6 lb = ${in}', '2 pounds of apples cost 5 dollars. How much do 6 pounds cost?', '6 lb is 3 times 2 lb. 3 \u00d7 5 = $15.', 30],
+      [88, '$80, up 10%. New price ${in}', 'A price of 80 dollars goes up 10 percent. What is the new price?', '10% of 80 = 8. 80 + 8 = $88.', 90],
+      [35, 'Maaser: 10% of $350 = ${in}', 'He gives maaser, 10 percent, of 350 dollars. How much is that?', '10% of 350 = $35.', 10]]);
+    X.RD2 = Q([
+      [5, '0.4545... = {in}/11', 'The decimal 0.454545, repeating, equals what over 11?', '45/99. Divide top and bottom by 9: 5/11.', 45],
+      [18, '0.2777... = 5/{in}', 'The decimal 0.2777, repeating, equals 5 over what?', '5 \u00f7 18 = 0.2777...', 20],
+      [18, '0.0555... = 1/{in}', 'The decimal 0.0555, repeating, equals 1 over what?', '1 \u00f7 18 = 0.0555...', 20],
+      [33, '0.151515... = 5/{in}', 'The decimal 0.151515, repeating, equals 5 over what?', '15/99. Divide by 3: 5/33.', 99],
+      [18, '0.3888... = 7/{in}', 'The decimal 0.3888, repeating, equals 7 over what?', '7 \u00f7 18 = 0.3888...', 20],
+      [33, '0.030303... = 1/{in}', 'The decimal 0.030303, repeating, equals 1 over what?', '3/99. Divide by 3: 1/33.', 30],
+      [125, '1/8 = 0.{in} (it ends)', 'Write 1 eighth as a decimal. It ends.', '1 \u00f7 8 = 0.125.', 8],
+      [75, '3/4 = 0.{in}', 'Write 3 quarters as a decimal.', '3 \u00f7 4 = 0.75.', 34],
+      [35, '7/20 = 0.{in}', 'Write 7 twentieths as a decimal.', '7 \u00f7 20 = 0.35.', 72],
+      [3, '0.6 = {in}/5', '0.6 equals what over 5?', '0.6 = 6/10 = 3/5.', 6],
+      [7, '\u221a49 = {in}', 'What is the square root of 49?', '7 \u00d7 7 = 49.', 24],
+      [4, 'Pie cut in 9. He eats 0.444... Pieces = {in}', 'A pie is cut into 9 pieces. He eats 0.444, repeating, of it. How many pieces?', '0.444... = 4/9. 4 of the 9 pieces.', 9]]);
+    X.MV2 = Q([
+      [2, 'Slide (\u22123, 4) right 5. New x = {in}', 'Slide the point minus 3, 4 right 5. What is the new x?', '\u22123 + 5 = 2.', 8],
+      [2, 'Slide (\u22123, 8) down 6. New y = {in}', 'Slide the point minus 3, 8 down 6. What is the new y?', '8 \u2212 6 = 2.', 14],
+      [2, 'Flip (6, \u22122) over the x-axis, then the y-axis. New y = {in}', 'Flip 6, minus 2 over the x-axis, then over the y-axis. What is the new y?', 'x-axis: (6, 2). y-axis: (\u22126, 2). y = 2.', 6],
+      [5, 'Flip (\u22125, \u22127) over both axes. New x = {in}', 'Flip minus 5, minus 7 over the x-axis and then the y-axis. What is the new x?', 'Two flips make a half turn: (5, 7). x = 5.', 7],
+      [180, 'Two quarter turns = {in}\u00b0', 'Two quarter turns make how many degrees?', '90 + 90 = 180\u00b0.', 90],
+      [270, 'Three quarter turns = {in}\u00b0', 'Three quarter turns make how many degrees?', '90 \u00d7 3 = 270\u00b0.', 360],
+      [5, 'A square of side 5 slides 4 right. Side = {in}', 'A square has sides of 5. It slides 4 to the right. How long is a side now?', 'A slide moves it. It does not change its size: 5.', 9],
+      [40, 'A triangle with a 40\u00b0 angle is flipped. Angle = {in}\u00b0', 'A triangle has a 40 degree angle. It is flipped. What is that angle now?', 'A flip does not change angles: 40\u00b0.', 140],
+      [6, '(\u22122, 6) quarter turn clockwise. New x = {in}', 'Turn the point minus 2, 6 a quarter turn clockwise about the point zero, zero. What is the new x?', '(x, y) becomes (y, \u2212x): (6, 2).', 2],
+      [3, '(\u22124, \u22129) is in quadrant {in}', 'Which quadrant holds minus 4, minus 9?', 'Left and down: quadrant 3.', 4],
+      [9, '(\u22123, 5) to (6, 5): {in} units', 'How far is it from minus 3, 5 to 6, 5?', 'Across zero: 3 + 6 = 9.', 3],
+      [11, 'Tiles slide 3 right each time from x = 2. 4th tile x = {in}', 'A row of tiles starts at x = 2. Each tile slides 3 more to the right. Where is the 4th tile?', '2, 5, 8, 11.', 14]]);
+    X.PA2 = Q([
+      [110, 'Roof: 35\u00b0 and 35\u00b0 at the bottom. Top = {in}\u00b0', 'A roof is a triangle. Its two bottom angles are 35 degrees each. What is the top angle?', '180 \u2212 35 \u2212 35 = 110\u00b0.', 70],
+      [155, 'A ramp makes 25\u00b0 with the floor. The other side = {in}\u00b0', 'A ramp meets the floor at 25 degrees. What is the angle on the other side, on the floor line?', 'A straight line is 180. 180 \u2212 25 = 155\u00b0.', 65],
+      [65, 'Parallel tracks, a road at 65\u00b0. Alternate = {in}\u00b0', 'Two train tracks are parallel. A road crosses at 65 degrees. What is the alternate angle?', 'Alternate angles are equal: 65\u00b0.', 115],
+      [60, 'Parallel shelves, a brace 120\u00b0. Same side, inside = {in}\u00b0', 'Two shelves are parallel. A brace makes 120 degrees with the top shelf. What is the inside angle on the same side, at the bottom shelf?', 'Same side, inside: 180 \u2212 120 = 60\u00b0.', 120],
+      [52, 'Triangle: 90\u00b0 and 38\u00b0. Third = {in}\u00b0', 'A triangle has a 90 degree angle and a 38 degree angle. What is the third angle?', '180 \u2212 90 \u2212 38 = 52\u00b0.', 128],
+      [60, '3 equal angles in a triangle. Each = {in}\u00b0', 'A triangle has 3 equal angles. How big is each?', '180 \u00f7 3 = 60\u00b0.', 90],
+      [60, 'Outside 130\u00b0, one far inside 70\u00b0. Other = {in}\u00b0', 'The outside angle is 130 degrees. One far inside angle is 70. What is the other far inside angle?', '130 \u2212 70 = 60\u00b0.', 50],
+      [30, 'Triangle angles x, 2x, 3x. x = {in}', 'A triangle has angles x, 2x and 3x. What is x?', '6x = 180. x = 30.', 60],
+      [70, 'On a line: x and x + 40. x = {in}', 'Two angles on a straight line are x and x plus 40. What is x?', '2x + 40 = 180. 2x = 140. x = 70.', 110],
+      [53, 'Square corner 90\u00b0, one part 37\u00b0. Other = {in}\u00b0', 'A square corner is 90 degrees. One part is 37. What is the other part?', '90 \u2212 37 = 53\u00b0.', 127],
+      [30, '2x + 10 = 70. x = {in}', '2 x plus 10 equals 70. What is x?', '70 \u2212 10 = 60. 60 \u00f7 2 = 30.', 40],
+      [90, 'Clock at 3:00. Angle = {in}\u00b0', 'At 3 o\'clock, what angle do the hands make?', '3 of 12 hours is a quarter turn: 90\u00b0.', 180]]);
+    X.CS2 = Q([
+      [160, 'Soup can: r = 4, h = 10. V = {in}\u03c0', 'A soup can has a radius of 4 and a height of 10. Its volume is how many pi?', '4 \u00d7 4 \u00d7 10 = 160\u03c0.', 80],
+      [27, 'Ice cream cone: r = 3, h = 9. V = {in}\u03c0', 'An ice cream cone has a radius of 3 and a height of 9. Its volume is how many pi?', '3 \u00d7 3 \u00d7 9 = 81. \u00f7 3 = 27\u03c0.', 81],
+      [36, 'A ball: d = 6. V = {in}\u03c0', 'A ball is 6 across. Its volume is how many pi?', 'r = 3. 27 \u00d7 4 \u00f7 3 = 36\u03c0.', 288],
+      [18, 'Cone r 3, h 6, beside a cylinder (54\u03c0). Cone = {in}\u03c0', 'A cylinder with radius 3 and height 6 holds 54 pi. A cone with the same radius and height holds how many pi?', 'A cone is a third: 54 \u00f7 3 = 18\u03c0.', 54],
+      [3, 'Cones fill a same-size cylinder. Cones = {in}', 'A cone and a cylinder have the same radius and height. How many cones of water fill the cylinder?', 'A cone is a third of the cylinder: 3 cones.', 1],
+      [10, 'Cylinder V = 90\u03c0, r = 3. h = {in}', 'A cylinder holds 90 pi. Its radius is 3. How tall is it?', '3 \u00d7 3 = 9. 90 \u00f7 9 = 10.', 30],
+      [144, 'Dome: half a ball, r = 6. V = {in}\u03c0', 'A dome is half a ball with radius 6. Its volume is how many pi?', 'Ball: 216 \u00d7 4 \u00f7 3 = 288. Half: 144\u03c0.', 288],
+      [200, 'Water tower: d = 10, h = 8. V = {in}\u03c0', 'A water tower is a cylinder 10 across and 8 tall. Its volume is how many pi?', 'r = 5. 5 \u00d7 5 \u00d7 8 = 200\u03c0.', 800],
+      [120, 'Box 6 by 5 by 4. V = {in}', 'A box is 6 by 5 by 4. What is its volume?', '6 \u00d7 5 \u00d7 4 = 120.', 30],
+      [157, 'Cylinder r = 5 (base 78.5), h = 2. V \u2248 {in}', 'A cylinder has a base of 78.5 and a height of 2. About what is its volume?', '78.5 \u00d7 2 = 157.', 314],
+      [9, '\u221a81 = {in}', 'What is the square root of 81?', '9 \u00d7 9 = 81.', 40],
+      [8, 'Ball r 3 = 36\u03c0. Ball r 6 is {in} times bigger', 'A ball with radius 3 holds 36 pi. A ball with radius 6 holds how many times as much?', 'r is 2 times. 2 \u00d7 2 \u00d7 2 = 8 times.', 2]]);
+    X.BP2 = Q([
+      [81, 'Scores 62, 70, 75, 81, 85, 90, 98. Median = {in}', 'Test scores: 62, 70, 75, 81, 85, 90, 98. What is the median?', 'The 4th of 7: 81.', 75],
+      [20, 'Scores 62, 70, 75, 81, 85, 90, 98. IQR = {in}', 'Test scores: 62, 70, 75, 81, 85, 90, 98. What is the interquartile range?', 'Q1 70, Q3 90. 90 \u2212 70 = 20.', 36],
+      [49, 'Heights 52, 48, 55, 60, 50, 58, 49. Q1 = {in}', 'Heights in inches: 52, 48, 55, 60, 50, 58, 49. What is Q1?', 'In order: 48, 49, 50, 52, 55, 58, 60. Lower 3: 48, 49, 50. Q1 = 49.', 48],
+      [22, 'Box A 60 to 82. Box B 70 to 85. More spread out: IQR = {in}', 'Class A has its box from 60 to 82. Class B has its box from 70 to 85. Which is more spread out? Type its IQR.', 'A: 82 \u2212 60 = 22. B: 85 \u2212 70 = 15. The wider box: 22.', 15],
+      [60, 'Box plot 20, 35, 40, 55, 80. Range = {in}', 'A box plot shows 20, 35, 40, 55, 80. What is the range?', '80 \u2212 20 = 60.', 20],
+      [40, 'Box plot 20, 35, 40, 55, 80. Half are at most {in}', 'A box plot shows 20, 35, 40, 55, 80. Half the data is at most what number?', 'The median: 40.', 55],
+      [35, 'Box plot 20, 35, 40, 55, 80. A quarter are below {in}', 'A box plot shows 20, 35, 40, 55, 80. A quarter of the data is below what number?', 'Q1: 35.', 20],
+      [7, 'Box plot 2, 6, 10, 13, 20. IQR = {in}', 'A box plot shows 2, 6, 10, 13, 20. What is the interquartile range?', '13 \u2212 6 = 7.', 18],
+      [8, 'Mean of 4, 8, 9, 11 = {in}', 'What is the mean of 4, 8, 9 and 11?', '4 + 8 + 9 + 11 = 32. \u00f7 4 = 8.', 9],
+      [5, 'Mode of 3, 5, 5, 7, 9 = {in}', 'What is the mode of 3, 5, 5, 7, 9?', 'Two are 5: the mode is 5.', 7],
+      [18, 'Range of 12, 30, 18, 25 = {in}', 'What is the range of 12, 30, 18, 25?', '30 \u2212 12 = 18.', 13],
+      [6, 'Rain days: 4, 9, 2, 7, 5, 11, 6. Median = {in}', 'Rain days each month: 4, 9, 2, 7, 5, 11, 6. What is the median?', 'In order: 2, 4, 5, 6, 7, 9, 11. The 4th: 6.', 7]]);
+    X.TW2 = Q([
+      [16, '36 like soccer, 20 in Grade 7. Grade 8 = {in}', '36 boys like soccer. 20 of them are in Grade 7. How many are in Grade 8?', 'The column adds to its total: 36 \u2212 20 = 16.', 56],
+      [75, 'Grade 7: 30 of 40 ride bikes. Percent = {in}%', 'In Grade 7, 30 of the 40 boys ride bikes. What percent is that?', '30 \u00f7 40 \u00d7 100 = 75%.', 30],
+      [40, 'Grade 8: 20 of 50 ride bikes. Percent = {in}%', 'In Grade 8, 20 of the 50 boys ride bikes. What percent is that?', '20 \u00f7 50 \u00d7 100 = 40%.', 20],
+      [35, 'Bikes: Grade 7 75%, Grade 8 40%. Gap = {in} points', 'Grade 7: 75 percent ride bikes. Grade 8: 40 percent. How many points apart?', '75 \u2212 40 = 35.', 115],
+      [55, 'Table total 90. Rows 35 and {in}', 'A table has 90 boys in all. One row has 35. How many in the other row?', '90 \u2212 35 = 55.', 125],
+      [36, '48 chose the zoo, 12 in Grade 8. Grade 7 = {in}', '48 boys chose the zoo. 12 are in Grade 8. How many are in Grade 7?', '48 \u2212 12 = 36.', 60],
+      [80, 'Pizza: Grade 7 24 of 30. Grade 8 16 of 20. Grade 8 % = {in}%', 'Grade 7: 24 of 30 chose pizza, 80 percent. Grade 8: 16 of 20 chose pizza. What percent in Grade 8?', '16 \u00f7 20 \u00d7 100 = 80%. The same: no link.', 16],
+      [75, '18 of 24 = {in}%', '18 out of 24 is what percent?', '18 \u00f7 24 = 3/4 = 75%.', 18],
+      [36, '45% of 80 = {in}', 'What is 45 percent of 80?', '10% is 8. 40% is 32, 5% is 4. 32 + 4 = 36.', 45],
+      [15, 'Zoo : museum = 3 : 5. 40 boys. Zoo = {in}', 'Zoo to museum is 3 to 5. There are 40 boys. How many chose the zoo?', '3 + 5 = 8 parts. 40 \u00f7 8 = 5. 3 \u00d7 5 = 15.', 24],
+      [65, 'Kiddush: 13 of 20 men want herring. Percent = {in}%', 'At the kiddush, 13 of the 20 men want herring. What percent is that?', '13 \u00f7 20 \u00d7 100 = 65%.', 13]]);
     function S(n) { return n < 0 ? '\u2212' + (-n) : String(n); }
     Object.keys(X).forEach(function (k) { EX7[k] = X[k]; });
     var at = function (id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return i + 1; throw new Error('Sky: no level ' + id); },
       lv = function (id, ch, skill, name) { return { id: id, ch: ch, op: 'ex', skill: skill, name: name, items: X[id] }; };
-    L.splice(at('BX'), 0, lv('CH', 'c8', 'MATH.STAT.L08.02', 'Chance'), lv('QU', 'c8', 'MATH.NUM.L07.05', 'Four quadrants'));
-    L.splice(at('PC'), 0, lv('SI', 'c9', 'MATH.ALG.L08.06', 'Savings interest'));
-    L.splice(at('PY'), 0, lv('RD', 'c11', 'MATH.NUM.L09.04', 'Repeating decimals'),
-      lv('MV', 'c11', 'MATH.GEO.L09.01', 'Slide, flip, turn'), lv('PA', 'c11', 'MATH.GEO.L09.02', 'Parallel lines and triangles'), lv('CS', 'c11', 'MATH.GEO.L09.04', 'Cones and balls'),
-      lv('BP', 'c11', 'MATH.STAT.L09.01', 'Box plots'), lv('TW', 'c11', 'MATH.STAT.L09.02', 'Two-way tables')); })();
+    L.splice(at('BX'), 0, lv('CH', 'c8', 'MATH.STAT.L08.02', 'Chance'), lv('CH2', 'c8', 'MATH.STAT.L08.02', 'Chance: stories'), lv('QU', 'c8', 'MATH.NUM.L07.05', 'Four quadrants'), lv('QU2', 'c8', 'MATH.NUM.L07.05', 'Four quadrants: stories'));
+    L.splice(at('PC'), 0, lv('SI', 'c9', 'MATH.ALG.L08.06', 'Savings interest'), lv('SI2', 'c9', 'MATH.ALG.L08.06', 'Savings: stories'));
+    L.splice(at('PY'), 0, lv('RD', 'c11', 'MATH.NUM.L09.04', 'Repeating decimals'), lv('RD2', 'c11', 'MATH.NUM.L09.04', 'Repeating decimals: harder'),
+      lv('MV', 'c11', 'MATH.GEO.L09.01', 'Slide, flip, turn'), lv('MV2', 'c11', 'MATH.GEO.L09.01', 'Moves: two steps'), lv('PA', 'c11', 'MATH.GEO.L09.02', 'Parallel lines and triangles'), lv('PA2', 'c11', 'MATH.GEO.L09.02', 'Angles: stories'), lv('CS', 'c11', 'MATH.GEO.L09.04', 'Cones and balls'), lv('CS2', 'c11', 'MATH.GEO.L09.04', 'Volume: stories'),
+      lv('BP', 'c11', 'MATH.STAT.L09.01', 'Box plots'), lv('BP2', 'c11', 'MATH.STAT.L09.01', 'Box plots: real data'), lv('TW', 'c11', 'MATH.STAT.L09.02', 'Two-way tables'), lv('TW2', 'c11', 'MATH.STAT.L09.02', 'Tables: stories')); })();
   /* M6 part 2 (2026-12-20, session_01Ub8m74rdbD4AdrvAk2kRrp): four more lessons open their game here. EQ (g1 eqs) in c1, OE (g2 num1) in c2,
      PT (g3 pat1) in c5, EL (g3 time3) in c7 (seat M2 builds the levels for its own new Grade 6-8 lessons). Each slip is the lesson's own mistake (its oops line). Whole-number answers only. */
   (function () {
