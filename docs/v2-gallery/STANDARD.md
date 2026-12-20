@@ -20,7 +20,9 @@ A full lesson keeps a boy learning 15-20 minutes and sends him away able to do s
 | check | Check (alone) | No hints; passing means he has it | 6+ items, pass 5 of 6; a miss gives a new set |
 | walkaway | Walk away with | Something he made or can now do | A product on screen + one thing to do at home |
 | pictures | Pictures | Real pictures that teach, every screen | No screen only words |
-| words | Words | Short, warm, clear | Line-edited as the weakest reader in the grade |
+| words | Words | Plain, literal, clear: every line says exactly what to do, in the simplest words of the grade (HoS 2026-12-20) | Read as the youngest boy in the grade: one line where he would not know exactly what to do, or a grown-up name for a method, scores 1 |
+| feel | Feel (IRONCLAD, HoS 2026-12-20) | At least Khan Academy level: big drawn screens he acts on in a way that teaches the skill, almost no words, never repetitive, never a tapping game | Judged from the screenshots: a worksheet with a picture beside it, the same screen over and over, or taps that skip the thinking score 1; under 4 is a fail |
+| pair | Lesson and game (HoS 2026-12-20) | The reviewer plays the lesson, then its game level: same skill and numbers, the game climbs, a wrong answer shows why | Under 4 is a fail; `docs/TEACH-PRACTICE-DEEPEN.md` |
 
 Games (K-1 and the games sprint): 3+ levels, 15+ rounds in all, rounds that change, a teaching moment before level 1, a reason to play again. For a game piece, score rows skill, teach, practice (= rounds/levels), mistakes, check (= a mastery round), pictures, words, plus "replay" (reason to play again); mark the rest "n/a".
 

@@ -1,8 +1,12 @@
 # Where everything stands: 1.0 → 2.0 (and the games)
 
+> **NEW (HoS 2026-12-20): Teach, practice, deepen.** Fix list F1-F7 in `docs/TEACH-PRACTICE-DEEPEN.md` section 6: claim a line here (seat, session, F-number), oldest first. Also new and IRONCLAD: "Khan Academy level, meaningful, never boring" and "Plain words" (CLAUDE.md; checks S1 and W1).
+
 Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main since 2026-11-25: 146 open jobs, 67 with a pull request). The one spot keeps this page current: every builder updates its own line when it pushes.
 
 **The plan (HoS):** what needs to be learned is learned in a lesson; everything else is played in a game. Every rung of the skill ladder = a lesson (first half) + its game level (second half). Review it all at once: `/all/` in the one spot, and the picture page (every screen, no playing).
+
+**Kriyah (HoS 2026-12-20):** every 2.0 Kriyah piece (A3, A3b, B9 and anything new) follows `KRIYAH-PLAN.md`: 2.0's own Kriyah ladder, taught the mesorah way (aloud, whisper, think). Nothing is copied from any Kriyah book. Its turn comes after math, word study and spelling, grammar, and reading.
 
 **Status words:** MOVING = a commit in the last 2 days · QUIET = nothing for 3+ days, needs a builder (prompt in `RESTART-PROMPTS.md`) · WAITS = waits on something named · IN = already in the one spot.
 

@@ -1,5 +1,7 @@
 # Order GAME6-1 (2026-12-18) · status: WRITTEN, NOT SENT YET (seat GAME6, session_01NmKrTheSif6umrBhqSUiss: this session has no address for the image account; any seat that has it may send it and write SENT here)
 
+**ARRIVED 2026-12-20 ~04:00 UTC** as an email reply to rabbikhaver@ (and in the Tashbar Art Inbox). Not brought in yet: the seat that owns this order checks each picture against its line and brings it in as the checklist says.
+
 **SENT 2026-12-20 ~03:30 UTC** by the HoS's session (from rabbikhaver@ to the image account, subject "Picture order GAME6-1: ...", reference pictures attached). Pictures will arrive in the Tashbar Art Inbox; bring them in as the checklist below says.
 
 For: **The Word Tower 2.0** (`v2/app/games/word-tower/`), seat GAME6. The game plays on the B5 lighthouse book paintings already in `art/`
@@ -14,9 +16,9 @@ nothing crossing into the next cell. No text, letters, numbers or symbols.
 
 | # | File | Used as | Size | Prompt (after the line above) |
 |---|---|---|---|---|
-| 1 | `game-wt-reb-shimon` | the guide: the opening (scene 3), the play screen beside the lamp, the payoff | 1024 x 512, 2 cells of 512 x 512 | Reb Shimon Gold, the lighthouse keeper, about seventy: full white beard, navy captain's cap with no badge, navy wool jacket, dark trousers, black boots. Cell 1: holding up a lit brass lantern in his right hand, looking out to sea, kind and calm. Cell 2: smiling, both hands raised in a cheer. |
-| 2 | `game-wt-crew` | the boys who read the messages: the play screen (they react to a right or a miss) and the payoff | 1536 x 512, 3 cells of 512 x 512 | Two boys of the Glen Avenue Crew, about 11, side by side in each cell: Tzvi Hirsch Gold (dark hair, green knit vest with an orange stripe over a white long-sleeved shirt, kippah) and Avrumi Katz (red hair, round glasses, navy jacket, kippah, tzitzis showing), dark trousers. Cell 1: both pointing out to sea, excited. Cell 2: both cheering, arms up. Cell 3: both ducking from a splash of spray, laughing (not hurt). |
-| 3 | `game-wt-workboat` | the boat that comes closer with every right answer (now only a green light) | 1024 x 512, 2 cells of 512 x 512 | The workboat Shoshana from `core-c45-b5-ch1` seen from the side, small: a white wheelhouse with lit windows, a dark green hull with an orange stripe, riding a wave. Cell 1: at night, its green running light glowing, rain on it. Cell 2: the same boat tied at a dock at sunset. No people visible, no name or letters on the hull. |
+| 1 | `game-wt-reb-shimon` | the guide: the opening (scene 3), the play screen beside the lamp, the payoff | 1024 x 512, 2 cells of 512 x 512 | IN art/ 2026-12-20: game-wt-reb-shimon.webp 1024x512 53 KB |
+| 2 | `game-wt-crew` | the boys who read the messages: the play screen (they react to a right or a miss) and the payoff | 1536 x 512, 3 cells of 512 x 512 | IN art/ 2026-12-20: game-wt-crew-1.webp 512x512 38 KB, game-wt-crew-2.webp 512x512 42 KB, game-wt-crew-3.webp 512x512 40 KB |
+| 3 | `game-wt-workboat` | the boat that comes closer with every right answer (now only a green light) | 1024 x 512, 2 cells of 512 x 512 | IN art/ 2026-12-20: game-wt-workboat.webp 1024x512 73 KB |
 
 **Rules for every item:** boys and men only; modest; no words, letters, numbers or symbols; no logos or watermarks; no crosses, X shapes or
 other religions' symbols.

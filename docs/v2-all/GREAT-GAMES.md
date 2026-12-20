@@ -6,7 +6,7 @@
 
 The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2 once. The skill is always the action itself, never a quiz between bits of game (GOOD-GAMES section 1).
 
-## The 10 ingredients (score each 1-5; a game is done only at 4 or more on every one)
+## The 11 ingredients (score each 1-5; a game is done only at 4 or more on every one)
 1. **A story with a goal he cares about.** He has a job, someone needs him, and something is at stake: the families need their new homes, the train must reach the station before Shabbos. A 2-3 line opening that is shown, not read (a short animated scene with a voice line). Each chapter moves the story on, and the finale pays it off.
 2. **Suspense.** Something builds while he plays:
    - a storm rolling in;
@@ -52,6 +52,8 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
     - Every move a boy makes uses the lesson's skill (that is how he builds, fixes or moves).
     - The levels follow the skill ladder, open at the lesson's skill code (the blend), and mix in review.
     - The work gets harder only as he gets it right.
+
+11. **It teaches (HoS 2026-12-20, `docs/TEACH-PRACTICE-DEEPEN.md`).** The level a lesson opens practices exactly that lesson's skill and numbers; every round needs the skill (no passing by fast taps or guesses); a wrong answer shows why in one plain line with the picture; the same mistake twice sends him back to the lesson's teaching for that mistake; the levels climb (harder numbers, stories, mixed with earlier skills, somewhere new); earlier skills come back in mixed rounds. A game under 4 here is not done, however good it looks.
 
 ## How it is used
 - **Every game builder** scores its own game on all 10 before asking for review, writes the scores and the 3 weakest points in its HANDOFF, and works on the weakest one first.
