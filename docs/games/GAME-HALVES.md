@@ -4,7 +4,7 @@ Made by `node v2/tests/half.js --doc` from `v2/app/games/half.js` (HALF.map) and
 
 A lesson opens its game only after a passed SHOW ME. Set A missed: set B. Set B missed: "Learn it again" (the teaching again), then set C. Set C missed: Finish, 1 star, never the game.
 
-## Ready now (472 lessons)
+## Ready now (477 lessons)
 
 | Game | Lessons | First lessons |
 |---|---|---|
@@ -22,7 +22,7 @@ A lesson opens its game only after a passed SHOW ME. Set A missed: set B. Set B 
 | K Numbers: Story builder (/k-numbers/story12.html) | 1 | g0-math/which |
 | K Shapes: Clean-up boxes (/k-shapes/sort-colors.html) | 1 | g0-math/sort |
 | The Bakery (bakery) | 7 | g1-math/half, g2-math/frac1, g3-math/frac3e, g3-math/frac3a, g3-math/frac3b, ... |
-| The Case Files (case) | 24 | grammar/g2-13, grammar/g2-32, grammar/g2-33, grammar/g3-3, grammar/g3-6, ... |
+| The Case Files (case) | 29 | grammar/g2-13, grammar/g2-32, grammar/g2-33, grammar/g3-3, grammar/g3-6, ... |
 | The Fruit Cart (focus-cart) | 4 | g3-math/times1, g3-math/times2, g3-math/times3, g3-math/times4 |
 | The Harbour Pilot (harbour) | 7 | g3-math/dec3, g4-math/dec5, g4-math/adec5, g5-math/mdec6, g6-math/dec7, ... |
 | Market Street (market) | 15 | g0-math/long, g0-math/where, g1-math/clock, g1-math/coins, g1-math/meas, ... |
@@ -35,7 +35,7 @@ A lesson opens its game only after a passed SHOW ME. Set A missed: set B. Set B 
 ## Built lessons that show "Coming soon" (the game has no line for the skill yet)
 
 - **bakery** (6): g4-math/afr5, g4-math/efr5, g4-math/mix5, g5-math/dfr6, g5-math/mfr6, g5-math/ufr6
-- **case** (13): grammar/g3-41, grammar/g3-43, grammar/g3-45, grammar/g3-48, grammar/g3-72, grammar/g5-36, grammar/g5-40, grammar/g5-42, grammar/g5-45, grammar/g6-36, grammar/g6-37, grammar/g6-38, grammar/g6-39
+- **case** (8): grammar/g5-36, grammar/g5-40, grammar/g5-42, grammar/g5-45, grammar/g6-36, grammar/g6-37, grammar/g6-38, grammar/g6-39
 - **switch-yard** (69): grammar/g4-12, grammar/g4-20, grammar/g4-23, grammar/g4-24, grammar/g4-26, grammar/g4-27, grammar/g4-28, grammar/g4-29, grammar/g4-31, grammar/g4-32, grammar/g4-33, grammar/g4-34, grammar/g4-35, grammar/g5-1, grammar/g5-10, grammar/g5-11, grammar/g5-12, grammar/g5-2, grammar/g5-3, grammar/g5-35, grammar/g5-37, grammar/g5-38, grammar/g5-39, grammar/g5-4, grammar/g5-41, grammar/g5-43, grammar/g5-44, grammar/g5-46, grammar/g5-47, grammar/g5-48, grammar/g5-49, grammar/g5-6, grammar/g5-7, grammar/g5-9, grammar/g6-1, grammar/g6-10, grammar/g6-11, grammar/g6-12, grammar/g6-13, grammar/g6-14, grammar/g6-15, grammar/g6-16, grammar/g6-17, grammar/g6-18, grammar/g6-19, grammar/g6-2, grammar/g6-20, grammar/g6-21, grammar/g6-22, grammar/g6-23, grammar/g6-24, grammar/g6-25, grammar/g6-26, grammar/g6-27, grammar/g6-28, grammar/g6-29, grammar/g6-3, grammar/g6-30, grammar/g6-31, grammar/g6-32, grammar/g6-33, grammar/g6-34, grammar/g6-4, grammar/g6-40, grammar/g6-5, grammar/g6-6, grammar/g6-7, grammar/g6-8, grammar/g6-9
 - **word-tower** (3): reading/r1-1, reading/r1-2, reading/r1-3
 
