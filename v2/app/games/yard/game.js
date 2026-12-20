@@ -482,8 +482,8 @@ function cmpTap(i) {
   const ico = ['m', 'h', 't', 'o'], nm = ['cubes', 'slabs', 'beams', 'blocks'], val = ['1000', '100', '10', '1'];
   W.rock(i); cur.decided = true;
   const pn = $('#panel');
-  pn.innerHTML = '<div class="yd-tapw">Yes! Which place decides?</div><div class="yd-tiles yd-pieces">' + opts.map(q => '<button class="yd-tile" data-q="' + q + '"><i class="yd-ico yd-' + ico[q] + '"></i><span>' + nm[q] + '<small>' + val[q] + '</small></span></button>').join('') + '</div>';
-  S.speak('Which place decides?');
+  pn.innerHTML = '<div class="yd-tapw">Yes! Which place shows it is bigger?</div><div class="yd-tiles yd-pieces">' + opts.map(q => '<button class="yd-tile" data-q="' + q + '"><i class="yd-ico yd-' + ico[q] + '"></i><span>' + nm[q] + '<small>' + val[q] + '</small></span></button>').join('') + '</div>';
+  S.speak('Which place shows it is bigger?');
   pn.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => { const ok = +b.dataset.q === p; if (!ok) cur.badPlace = nm[p]; send(ok ? sign : (key === '>' ? '<' : '>'), b); });
 }
 /* he sent it: THE JUDGE decides */

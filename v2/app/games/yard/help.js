@@ -62,10 +62,11 @@
     if (op === 'place') return { html: placeWords(d, !!d[3]) + ' = {in}', say: 'Load ' + placeWords(d, !!d[3]) + '.', tag: 'Load the wagon', long: true };
     if (op === 'which') return { html: 'In <b>' + lit(n, d[1]) + '</b>, the bright ' + String(n).charAt(d[1]) + ' is in which place?{in}', say: 'In ' + words(n) + ', which place is the ' + String(n).charAt(d[1]) + ' in?', tag: 'Which place?', long: true };
     if (op === 'has') return { html: 'Which load has <b>' + d[1] + '</b> in the <b>' + PLACE[d[0]] + '</b>?{in}', say: 'Which load has ' + d[1] + ' in the ' + PLACE[d[0]] + ' place?', tag: 'Find the place', long: true };
+    if (op === 'stretch' && it.lv === 'A4') return { html: 'Write <b>' + n + '</b> as tens plus ones.{in}', say: 'Write ' + words(n) + ' as tens plus ones.', tag: 'Tens plus ones', long: true };   /* Level 1 (tens4): his lesson's own words; "stretch" is taught in Level 2 */
     if (op === 'stretch') return { html: 'Stretch <b>' + n + '</b>. What is each pile worth?{in}', say: 'Stretch ' + words(n) + '. What is each pile worth?', tag: 'Stretch it', long: true };
     if (op === 'part') { var ps = String(n).split('').map(function (c, i) { return i === d[1] ? '{in}' : String(Number(c) * WORTH[i]); }).filter(function (x) { return x !== '0'; });
       return { html: '<span class="yd-eq"><b>' + n + '</b> = ' + ps.join(' + ') + '</span>', say: words(n) + ' is ' + ps.map(function (x) { return x === '{in}' ? 'what' : words(x); }).join(' plus ') + '?', tag: 'The missing part', long: true }; }
-    if (op === 'join') { var js = [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }); return { html: '<span class="yd-eq">' + js.join(' + ') + ' = {in}</span>', say: 'Load ' + js.map(words).join(' plus ') + '.', tag: 'Squeeze it back: load it' }; }
+    if (op === 'join') { var js = [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }); return { html: '<span class="yd-eq">' + js.join(' + ') + ' = {in}</span>', say: 'Load ' + js.map(words).join(' plus ') + '.', tag: 'Put it together' }; }
     if (op === 'cmp') return { html: 'Which is bigger: <b>' + fmt(d[0]) + '</b> or <b>' + fmt(d[1]) + '</b>?{in}', say: 'Which load is bigger, ' + words(d[0]) + ' or ' + words(d[1]) + '? Or are they the same?', tag: 'Compare the loads' };
     if (op === 'near') { var un = Number(d[2]) - Number(d[1]) === 100 ? 'hundred' : 'ten', rp = un === 'ten' ? 'ones' : 'tens';   /* YARD-R: he builds the rounded number; the rule is on the card, so a halfway number has one answer */
       return { html: 'Round <b>' + d[0] + '</b> to the nearest ' + un + '. <span class="yd-eq"><b>' + d[0] + '</b> → {in}</span><small class="yd-rule">' + (un === 'ten' ? 'Ones' : 'Tens') + ' digit 5 or more? Round up.</small>', say: 'Round ' + words(d[0]) + ' to the nearest ' + un + '. Look at the ' + rp + ' digit. 5 or more? Round up. Then load it.', tag: 'Round it', long: true }; }
@@ -200,7 +201,8 @@
       for (var qi = 0; qi < 3; qi++) { var xa = Math.floor(qa / Math.pow(10, qi)) % 10, xb = Math.floor(qb / Math.pow(10, qi)) % 10, cin = 0;
         if (Number(d[1]) > 0) { var lo = qa % Math.pow(10, qi), lb = qb % Math.pow(10, qi); cin = lo + lb >= Math.pow(10, qi) && qi ? 1 : 0; if (xa + xb + cin > 9) hit.push(pl[qi]); }
         else { var la = qa % Math.pow(10, qi), lbb = qb % Math.pow(10, qi); cin = la < lbb && qi ? 1 : 0; if (xa - cin < xb) hit.push(pl[qi]); } }
-      return (hit.length ? (Number(d[1]) > 0 ? 'Carry in the ' : 'Trade in the ') + hit.join(' and ') + '. ' : '') + qa + (Number(d[1]) > 0 ? '\u00a0+\u00a0' : '\u00a0−\u00a0') + qb + '\u00a0=\u00a0' + a + '.'; }
+      var up = { ones: 'ten', tens: 'hundred', hundreds: 'thousand' };   /* the lesson's own words: trade 10 for 1 up, break 1 into 10 down (fresh review: one word, not carry and trade) */
+      return (hit.length ? hit.map(function (p) { return Number(d[1]) > 0 ? 'Trade 10 ' + p + ' for 1 ' + up[p] + '.' : 'Break 1 ' + up[p] + ' into 10 ' + p + '.'; }).join(' ') + ' ' : '') + qa + (Number(d[1]) > 0 ? '\u00a0+\u00a0' : '\u00a0−\u00a0') + qb + '\u00a0=\u00a0' + a + '.'; }
     if (op === 'build' || op === 'place' || op === 'join') { var th = Math.floor(Number(a) / 1000), rest = Number(a) % 1000;   /* The Quarry: the thousands first */
       return a + ' is ' + (th ? th + ' thousand' + (th > 1 ? 's' : '') + (rest ? ', ' : '') : '') + (rest || !th ? placeWords(dig(a), true) : '') + '.'; }
     if (op === 'which') return 'The ' + String(d[0]).charAt(d[1]) + ' is in the ' + a + ' place.';
@@ -367,7 +369,7 @@
     m10: [['Take the zeros off.', 'Multiply the fact.', 'Put the zeros back on.'], '50 × 80: 5 × 8 = 40. 4000.'],
     m2: [['Row 1: times the ones digit.', 'Row 2: write a 0, times the tens.', 'Add the two rows.'], '23 × 14: 92 + 230 = 322.'],
     expr: [['Do the ( ) first.', 'No ( )? Times first, then + and −.', 'Then left to right.'], '(9 + 6) × 2: 15 × 2 = 30.'],
-    two: [['Step 1: find the hidden number.', 'Step 2: use it to answer.', 'Load the answer.'], '3 boxes of 5 nails. He uses 4 nails. 15 − 4 = 11.'],
+    two: [['Step 1: find the number the story does not tell.', 'Step 2: use it to answer.', 'Load the answer.'], '3 boxes of 5 nails. He uses 4 nails. 15 − 4 = 11.'],
     story: [['More came, or in all? Add.', 'Left, or how many more? Take away.', 'Load the answer.'], 'Avi has 30 nails. He uses 12. 30 − 12 = 18.']
   };
   var HOWD = {   /* The Stone Yard, adding and subtracting (D1-D4): the pieces trade as real ones do */
