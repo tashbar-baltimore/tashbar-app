@@ -65,7 +65,7 @@
     PV.ask(sc, G1M.count(R(4, 8), 'Warm-up! How many? Write it.'), 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     var v = shuf([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3).sort(function (x, y) { return y - x; });
-    PV.ask(sc, { kind: 'compare', say: 'Warm-up! Which number is the most?', opts: v, right: 0, n: String(v[0]), short: 'most of ' + v.join(', '), why: 'Count up: ' + v[2] + ', ' + v[1] + ', then <b>' + v[0] + '</b>. ' + v[0] + ' is the most.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'compare', say: 'Warm-up! Which number is the biggest?', opts: v, right: 0, n: String(v[0]), short: 'most of ' + v.join(', '), why: 'Count up: ' + v[2] + ', ' + v[1] + ', then <b>' + v[0] + '</b>. ' + v[0] + ' is the most.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: one rule', run: function (sc) {
     G4.worked(sc, 'Sort by <em>one rule</em>.', [BLK('red', 'circle') + BLK('blue', 'circle') + BLK('red', 'square'), BOXC('red') + ': ' + BLK('red', 'circle') + BLK('red', 'square'), BOXC('blue') + ': ' + BLK('blue', 'circle')],
       ['Sort by color.', 'Red ones go in red.', 'Blue ones go in blue.'], 'Look at the color only.');
@@ -111,7 +111,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var a = R(2, 4);
     G4.mixed(sc, [
-      (function () { var it = G1M.add(a, 5 - a, '5 in all. ' + a + ' are in. Put the rest.'); it.n = 5 - a; it.cue = ''; it.qsay = 'How many did you put?'; it.miss = false; it.short = 'rest 5 ' + a; return it; })(),
+      (function () { var it = G1M.add(a, 5 - a, '5 in all. ' + a + ' are in. Put the rest.'); it.n = 5 - a; it.cue = ''; it.qsay = 'How many more make 5?'; it.miss = false; it.short = 'rest 5 ' + a; return it; })(),
       { kind: 'pad', n: a + 4, max: 2, say: 'What comes just after ' + (a + 3) + '?', show: BG((a + 3) + ', ?'), short: 'after ' + (a + 3), why: 'Count on one: <b>' + (a + 4) + '</b>.' },
       { kind: 'compare', say: 'Tap the number eight.', opts: [8].concat(shuf([1, 2, 3, 4, 5, 6, 7, 9, 10]).slice(0, 2)), right: 0, n: '8', short: 'tap 8', why: 'Eight looks like this: <b>8</b>.' },
       I.s()   /* today's skill in the mixed review (MISTAKES 7) */

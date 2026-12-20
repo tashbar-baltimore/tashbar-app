@@ -490,7 +490,7 @@
         gone = {}, seen = 0, padOn = false;
       if (quiet && op === '-') for (var g = ta - tb; g < ta; g++) gone[g] = 1;
       var ngone = function () { return Object.keys(gone).length; };
-      var line = function () { return op === '+' ? (put || !tb ? ta + ' and ' + put + ' more' + (it.miss ? ' make ' + (ta + put) : '') : 'Tap a box to put one.') : op === '-' ? (ngone() ? ta + ' take away ' + ngone() : 'Tap one to take it away.') : (seen ? 'You counted ' + seen : 'Tap each one as you count.'); };
+      var line = function () { return op === '+' ? (put || !tb ? (ta ? ta + ' and ' + put + ' more' : String(put)) + (it.miss ? ' make ' + (ta + put) : '') : 'Tap a box to put one.') : op === '-' ? (ngone() ? ta + ' take away ' + ngone() : 'Tap one to take it away.') : (seen ? 'You counted ' + seen : 'Tap each one as you count.'); };
       var drawF = function () {
         var fr = '';
         for (var f = 0; f < cells / 10; f++) {

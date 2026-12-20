@@ -1442,8 +1442,10 @@
      },
      {
       "skill": "Add and take away review (book 1.4)",
-      "lesson": "",
-      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
+      "lesson": "/g1-math/frev.html",
+      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
+      "code": "MATH.OPS.L02.06",
+      "game": "The Sky Bridges, levels C1, A2, A3, A5, A7, S2 (every Level 1 fact bridge)"
      }
     ],
     "2": [
