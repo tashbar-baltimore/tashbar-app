@@ -8,6 +8,8 @@ Lock `claude/claim-word-study-WS6` (its own commit 5b0851643), taken 2026-12-20.
 
 ## The exact next step
 0. Done 2026-12-20: the world, the kit of 14 places and every act (below). Orders WS6-1 (Rabbi Rosen, Mr. Gross, 6 growing pieces) and WS6-2 (the 14 places) are written in `docs/art-orders/WS6.md` and sent; the five-boy cast picture `w48-beacon-cast` was already in the library, so no lineup was needed. When they arrive: check, bring in, catalog.
+- **WS6-3 sent 2026-12-20:** five Beacon cast cards (`ws6-cast-eli/akiva/gavriel/yoni/benny`). When they arrive, swap every Level 2 boy (Avi, Chaim, Dovid, Naftali, Moshe, Shmuli, Mendy, Eli of Level 2, Yehuda, Tzvi; pics `core-f-cast-*`) in `g6-words` and `g7-words` (who, oops, par) for the Beacon boys. Who is who: `docs/art-orders/WS6.md`, WS6-3.
+
 1. List Levels 6-7 (skill, piles, words): `for g in 6 7; do for i in $(seq 1 16); do f=v2/app/g$g-words/ws$i.js; [ -f $f ] && node -e "global.WSU=c=>console.log('G$g U$i | '+c.skill+' | '+c.groups.map(g=>g.bin+': '+g.words.slice(0,4).join(' ')).join(' || '));require('./$f')"; done; done` (run from the repo root).
 2. Pick the Grades 6-8 world and cast (search `docs/CORE-GROWTH-LANES.md` for the 6-8 band cast; Levels 6-7 now use the Level 2 cast in "Who's right?", which breaks "the same cast in every picture of a level").
 3. Write one line per unit (scene, act on the word, reteach another way) for the 30 built units and the 12 Level 8 units (skill list: `pieces/words-678.md`, Level 8 line) in this file; for Grades 6-8 the act is on word parts: split at the root, snap on the prefix that matches the next letter (in/im/il/ir), build the family word that shows the silent letter (sign → signal).
