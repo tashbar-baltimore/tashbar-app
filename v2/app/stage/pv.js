@@ -253,7 +253,7 @@
       var gd = L.guide === undefined ? '/pics/core-f-cast-zaidy.webp' : L.guide;
       /* a real-object photo from the lesson's story beside the instruction on mid-lesson screens that show no picture of their own */
       var ph = L.photos || [];
-      if (ph.length && /^(warm|learn|together|practice|build|mixed)$/.test(sc.sec) && html.indexOf('<img') < 0 && html.indexOf('st-cmd') >= 0) {
+      if (ph.length && !L.scene && /^(warm|learn|together|practice|build|mixed)$/.test(sc.sec) && html.indexOf('<img') < 0 && html.indexOf('st-cmd') >= 0) {
         /* photos with a key word show only on a screen whose words name it (no challah beside "kugel"); the others take turns */
         var words = (html.match(/<h1>([\s\S]*?)<\/h1>/) || ['', ''])[1] + ' ' + html.replace(/<[^>]+>/g, ' ');
         var keyed = ph.filter(function (x) { return x[2]; }), p = null;
@@ -267,7 +267,9 @@
       /* a hint from PV.ask: open, or behind a Hint button (hints shrink across Together) */
       var hn = PV._hint; PV._hint = null;
       var hh = hn ? (hn.open ? '<p class="hintline">' + hn.text + '</p>' : '<p class="hintwrap"><button class="trade hintb" id="hintb">Hint</button><span class="hintline" id="hintt" hidden>' + hn.text + '</span></p>') : '';
-      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + (idx === 0 && L.builds ? '<p class="builds">Builds on: ' + L.builds + '</p>' : '') + html + hh + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
+      var inner = (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + (idx === 0 && L.builds ? '<p class="builds">Builds on: ' + L.builds + '</p>' : '') + html + hh + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div>';
+      var scn = L.scene && L.scene.pic && html.indexOf(L.scene.pic) < 0 && !(L.scene.off && L.scene.off.test(sc.id || ''));
+      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + (scn ? '<main class="st-card pv-sc"><div class="pv-scwrap">' + PV.sceneHtml() + '<div class="pv-task">' + inner + '</div></div></main>' : '<main class="st-card">' + inner + '</main>');
       STAGE.wire(); window.scrollTo(0, 0);
       var hb = $('#hintb'); if (hb) hb.onclick = function () { hb.hidden = true; $('#hintt').hidden = false; STAGE.speak(hn.text); };
       var h = $('.st-cmd h1'); if (h) setTimeout(function () { STAGE.speak(h.innerHTML); }, 200);
@@ -279,8 +281,34 @@
     PV.tok = function (src) { document.body.style.setProperty('--tok', 'url(' + (src || L.token) + ')'); };
     if (L.token) { document.body.classList.add('tok-pic'); PV.tok(); }
     STAGE.mount({ grower: L.grower, key: L.id });
+    if (L.scene && !STAGE._sceneHook) { STAGE._sceneHook = true; var r0 = STAGE.right; STAGE.right = function () { r0.apply(STAGE, arguments); PV.sceneDraw(); }; }
     start();
   };
+
+  /* SCENE MODE (HoS 2026-12-20, the scene is the lesson: LESSON-STAGE.md section 0, check S1). A lesson that passes
+     PV.run({ scene: { pic, alt, grows, off } }) keeps one big story picture on every screen: beside the task on a wide screen,
+     above it on a phone. Something in it grows with each first-try right answer (the grower, drawn inside the scene):
+       grows: { pieces: [src, ...] (taken in turn), size: width in % of the scene, n: how many fit (default grower.slots),
+                path: [[x0, y0], [x1, y1], sag] in % (pieces spread along it, sagging by `sag` in the middle) or at: [[x, y, turn], ...],
+                side: true (every second piece seen from the side, as links of a chain) }
+     off: a RegExp of screen ids that show no scene (a screen whose html already shows the scene picture never repeats it).
+     The 'scene' item kind: he taps a place in the scene (it.spots [{x, y, w, h, src, label}] in %, it.ans the right index). */
+  PV.growHtml = function () {
+    var c = PV.L && PV.L.scene, g = c && c.grows; if (!g || !g.pieces) return '';
+    var st = STAGE.state ? STAGE.state() : { filled: 0 }, n = g.n || (PV.L.grower && PV.L.grower.slots) || 20, k = Math.min(st.filled, n), h = '';
+    for (var i = 0; i < k; i++) {
+      var p = g.at && g.at[i] ? g.at[i] : (function () { var a = g.path[0], b = g.path[1], t = n > 1 ? i / (n - 1) : 0;
+        return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + (g.path[2] || 0) * 4 * t * (1 - t), 0]; })();
+      var tf = 'translate(-50%,-50%) rotate(' + (p[2] || 0) + 'deg)' + (g.side && i % 2 ? ' scaleX(.42)' : '');
+      h += '<img class="pv-piece' + (i === k - 1 && PV._grewNow ? ' new' : '') + '" src="' + g.pieces[i % g.pieces.length] + '" alt="" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + (g.size || 6) + '%;transform:' + tf + '">';
+    }
+    return h;
+  };
+  PV.sceneHtml = function () {
+    var c = PV.L.scene;
+    return '<div class="pv-scene" id="pvsc"><img class="pv-scene-bg" src="' + c.pic + '" alt="' + (c.alt || '') + '"><div class="pv-grow" id="pvgrow" aria-hidden="true">' + PV.growHtml() + '</div><div class="pv-spots" id="pvspots"></div></div>';
+  };
+  PV.sceneDraw = function () { var g = $('#pvgrow'); if (!g) return; PV._grewNow = true; g.innerHTML = PV.growHtml(); PV._grewNow = false; };
 
   /* what a boy's answer made, in words, for a wrong move in a big moment ('' when the kind has nothing to show) */
   PV.resultOf = function (it, ans) {
@@ -466,6 +494,15 @@
         STAGE.wrong(el); PV.fb('no', (res ? '<b>' + res + '</b><br>' : '') + why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
     };
     var body = '';
+    if (it.kind === 'scene') {   /* he taps the place in the scene (SCENE MODE above); without a scene panel the picture comes into the task */
+      var spotH = function () { return it.spots.map(function (p, i) { return '<button class="pv-spot' + (p.src ? ' pic' : '') + '" data-sp="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%;width:' + (p.w || 12) + '%;' + (p.h ? 'height:' + p.h + '%;' : '') + '" aria-label="' + (p.label || ('place ' + (i + 1))) + '">' + (p.src ? '<img src="' + p.src + '" alt="">' : '') + (p.label && !p.src ? '<b>' + p.label + '</b>' : '') + '</button>'; }).join(''); };
+      PV.show(sc, head + STAGE.say(it.say));
+      var host = $('#pvspots');
+      if (!host) { $('.st-nav').insertAdjacentHTML('beforebegin', '<div class="pv-scene solo"><img class="pv-scene-bg" src="' + (it.pic || (PV.L.scene || {}).pic) + '" alt=""><div class="pv-spots" id="pvspots"></div></div>'); host = $('#pvspots'); }
+      host.innerHTML = spotH(); $('#pvsc') && $('#pvsc').classList.add('asking');
+      $$('.pv-spot').forEach(function (b) { b.onclick = function () { var i = +b.dataset.sp; b.classList.add('picked'); finish(i === it.ans, i, b, it.why); }; });
+      return;
+    }
     if (it.kind === 'build') {
       PV.show(sc, head + STAGE.say(it.say || ('Build <em>' + it.n + '</em>.')) + '<div id="w"></div>');
       PV.mat($('#w'), { counts: it.counts, hint: it.hint ? PV.hto(it.n) : null, bins: it.bins, trade: it.trade !== false, brk: it.brk, start: it.start }, function (v, el) {
@@ -1417,7 +1454,7 @@
       finish(ok, val, el, it.why || PV.whyNum(it.n, val));
     });
   };
-  PV.lock = function () { $$('#w .dmat button, #w .colwrap button, #spw button, .sortw button, .fainl button, #w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
+  PV.lock = function () { $$('.pv-spot, #w .dmat button, #w .colwrap button, #spw button, .sortw button, .fainl button, #w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
 
   /* PRACTICE LADDER: levels [{name, n, gen()}]; a miss explains, then a fresh item at the same level (at most 2 fresh items a slot) */
   PV.ladder = function (sc, levels, done) {
