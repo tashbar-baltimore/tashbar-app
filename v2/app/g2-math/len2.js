@@ -13,8 +13,9 @@
     cut: function () { var n = R(8, 16); return { kind: 'rcut', cm: true, from: n - R(3, 6), n: n, color: '#3c9a5f', ansText: n + ' cm', say: 'Make a bookmark <em>' + n + ' cm</em> long.', short: 'cut ' + n + ' cm', why: 'Stretch it until it ends at ' + n + '.' }; },
     longer: function () { var b = R(4, 14), a = b + R(2, 9); return { kind: 'pad', n: a - b, say: 'How much longer is red than blue?', show: two(a, b), short: a + ' cm and ' + b + ' cm',
       why: 'Red ' + a + ', blue ' + b + '. ' + a + ' − ' + b + ' = <b>' + (a - b) + ' cm</b>.' }; },
-    more: function () { var n = R(3, 8); return { kind: 'pick', say: 'This is ' + n + ' inches. In cm, the number is?', show: PV.ruler(0, n, {}), opts: ['bigger', 'smaller', 'the same'], right: 0, n: 'bigger', short: n + ' inches in cm',
-      why: 'Centimeters are small. You need <b>more</b> of them.' }; },
+    more: function () { var n = R(3, 8), cm = R(0, 1) === 1, r = cm ? 'smaller' : 'bigger', o = ['bigger', 'smaller', 'the same'].sort(function () { return Math.random() - .5; });   /* both ways, choices shuffled (MISTAKES 3c, 3d) */
+      return { kind: 'pick', say: cm ? 'This is ' + n + ' cm. In inches, the number is?' : 'This is ' + n + ' inches. In cm, the number is?', show: PV.ruler(0, n, cm ? { cm: true } : {}), opts: o, right: o.indexOf(r), n: r, short: n + (cm ? ' cm in inches' : ' inches in cm'),
+      why: cm ? 'Inches are big. You need <b>fewer</b> of them: the number is smaller.' : 'Centimeters are small. You need <b>more</b> of them.' }; },
     est: function () { var e = PV.pick(EST), o = e[2].slice().sort(function () { return Math.random() - .5; }); return { kind: 'pick', say: 'About how long is ' + e[0] + '?', opts: o, right: o.indexOf(e[2][0]), n: e[2][0], short: e[0],
       why: e[0].charAt(0).toUpperCase() + e[0].slice(1) + ' is about <b>' + e[2][0] + '</b>.' }; }
   };

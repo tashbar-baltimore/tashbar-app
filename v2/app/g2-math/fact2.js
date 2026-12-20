@@ -41,10 +41,10 @@
       return { kind: 'findall', say: 'Tap every fact in the family.', show: BG(a + ', ' + b + ', ' + c), cards: f.concat([bad]).sort(function () { return Math.random() - .5; }), find: f, n: f.join('; '), short: 'family ' + a + ', ' + b + ', ' + c,
         why: 'Two adds and two take-aways, all with ' + a + ', ' + b + ' and ' + c + '. ' + bad + ' is not true.' }; }
   };
-  var LEVELS = [
-    { name: 'Level 1: count back a little', n: 6, gen: function (k) { return [I.back, function () { return I.sub(small()); }, function () { return I.way(0); }, I.back, I.miss, function () { return I.sub(small()); }][k](); } },
-    { name: 'Level 2: think addition', n: 6, gen: function (k) { return [I.think, I.miss, function () { return I.sub(big()); }, I.fam, function () { return I.way(1); }, function () { return I.sub(big()); }][k](); } },
-    { name: 'Level 3: fact families', n: 6, gen: function (k) { return [I.fam, I.sub, I.miss, function () { return I.way(2); }, I.sub, I.sub][k](); } }
+  var LEVELS = [   /* the way questions pick count back, think addition or a double at random (MISTAKES 3d) */
+    { name: 'Level 1: count back a little', n: 6, gen: function (k) { return [I.back, function () { return I.sub(small()); }, function () { return I.way(R(0, 2)); }, I.back, I.miss, function () { return I.sub(small()); }][k](); } },
+    { name: 'Level 2: think addition', n: 6, gen: function (k) { return [I.think, I.miss, function () { return I.sub(big()); }, I.fam, function () { return I.way(R(0, 2)); }, function () { return I.sub(big()); }][k](); } },
+    { name: 'Level 3: fact families', n: 6, gen: function (k) { return [I.fam, I.sub, I.miss, function () { return I.way(R(0, 2)); }, I.sub, I.sub][k](); } }
   ];
   var checkSet = function () { var w = R(0, 2); return [I.sub(small()), I.way(w), I.fam(), I.way((w + R(1, 2)) % 3), I.sub(dbl()), I.sub(big())]; };   /* each way is the answer once in practice and two in the check (MISTAKES 47) */
   var S = [], box = { stars: 1 };
