@@ -533,6 +533,90 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       { id: 'AN', ch: 'c7', op: 'ex', skill: 'MATH.GEO.L05.01', name: 'Angles', items: EX7.AN });
     L.splice(at('PC'), 0, { id: 'CI', ch: 'c9', op: 'ex', skill: 'MATH.GEO.L08.02', name: 'Around a circle', items: EX7.CI },
       { id: 'GV', ch: 'c9', op: 'ex', skill: 'MATH.GEO.L08.03', name: 'Volume', items: EX7.GV }); })();
+  /* M6 (2026-12-20, session_01Ub8m74rdbD4AdrvAk2kRrp): every math lesson opens its game. Level 6 lessons area7, pct7, ratio7, stat7, vol7 in
+     chapter c8 (after Q7); Level 8 est9 and pyth9 in chapter c11 (after RL). Each card is worked by the lesson's own method (its header and
+     why lines); answers are whole numbers 1 to 999; the slip (the friend's wrong beam) is the lesson's own mistake. */
+  (function () {   /* M6: its own scope, so X, D, M, SQ, RT never touch the names X7 and V7 use (review SKY-M4) */
+  var X = '\u00d7', D = '\u00f7', M = '\u2212', SQ = '\u00b2', RT = '\u221a';
+  EX7.AZ = function () { var o = [];
+    [[9, 4, 5], [8, 3, 4], [12, 5, 7], [10, 6, 8], [11, 4, 6], [7, 6, 9]].forEach(function (x) { var b = x[0], h = x[1], s = x[2];
+      o.push([b * h, 0, 'Parallelogram: base ' + b + ', height ' + h + ', slant ' + s + '. Area = {in}', 'A parallelogram has base ' + b + ', height ' + h + ' and a slant side of ' + s + '. What is its area?', 'Move the corner over: a rectangle. Base ' + X + ' height: ' + b + ' ' + X + ' ' + h + ' = ' + b * h + '. Not the slant side.', b * s]); });
+    [[10, 6], [8, 7], [12, 5], [9, 4], [14, 3], [6, 11]].forEach(function (x) { var b = x[0], h = x[1];
+      o.push([b * h / 2, 0, 'Triangle: base ' + b + ', height ' + h + '. Area = {in}', 'A triangle has base ' + b + ' and height ' + h + '. What is its area?', 'A triangle is half of a rectangle: ' + b + ' ' + X + ' ' + h + ' = ' + b * h + '. ' + D + ' 2 = ' + b * h / 2 + '.', b * h]); });
+    [[6, 10, 4], [5, 9, 3], [8, 12, 5], [7, 11, 6], [4, 10, 2], [9, 13, 4]].forEach(function (x) { var a = x[0], c = x[1], h = x[2], m = (a + c) / 2;
+      o.push([m * h, 0, 'Trapezoid: bases ' + a + ' and ' + c + ', height ' + h + '. Area = {in}', 'A trapezoid has bases ' + a + ' and ' + c + ' and height ' + h + '. What is its area?', 'Average the bases: (' + a + ' + ' + c + ') ' + D + ' 2 = ' + m + '. ' + m + ' ' + X + ' ' + h + ' = ' + m * h + '.', (a + c) * h]); });
+    [[48, 8], [54, 9], [36, 4], [70, 10], [63, 7], [44, 11]].forEach(function (x) { var A = x[0], b = x[1];
+      o.push([A / b, 0, 'Parallelogram: area ' + A + ', base ' + b + '. Height = {in}', 'A parallelogram has area ' + A + ' and base ' + b + '. How tall is it?', 'Base ' + X + ' height = area: ' + b + ' ' + X + ' ? = ' + A + '. ' + A + ' ' + D + ' ' + b + ' = ' + A / b + '.', A - b]); });
+    return o; };
+  EX7.PU = function () { var o = [];
+    [[30, 80], [20, 45], [70, 90], [40, 60], [90, 50], [60, 120]].forEach(function (x) { var p = x[0], n = x[1], v = p * n / 100;
+      o.push([v, 0, p + '% of ' + n + ' = {in}', 'What is ' + p + ' percent of ' + n + '?', p + '% = 0.' + p / 10 + '0. 0.' + p / 10 + '0 ' + X + ' ' + n + ' = ' + v + '.', n - p]); });
+    [[75, 48, 12], [25, 60, 35], [50, 84, 34], [75, 36, 9], [25, 96, 71], [50, 70, 20]].forEach(function (x) { var p = x[0], n = x[1], v = p * n / 100, f = p === 50 ? '1/2' : p === 25 ? '1/4' : '3/4';
+      o.push([v, 0, p + '% of ' + n + ' = {in}', 'What is ' + p + ' percent of ' + n + '?', p + '% = ' + f + '. ' + (p === 50 ? n + ' ' + D + ' 2 = ' + v : n + ' ' + D + ' 4 = ' + n / 4 + (p === 75 ? '. ' + X + ' 3 = ' + v : '')) + '.', x[2]]); });
+    [[60, 25], [80, 10], [40, 20], [120, 25], [90, 30], [50, 40]].forEach(function (x) { var n = x[0], p = x[1], off = n * p / 100;
+      o.push([n - off, 0, 'Lulav set $' + n + ', ' + p + '% off. Price = ${in}', 'A lulav set costs ' + n + ' dollars. It is ' + p + ' percent off. What does it cost now?', p + '% of ' + n + ' = ' + off + '. $' + n + ' ' + M + ' $' + off + ' = $' + (n - off) + '. Not $' + n + ' ' + M + ' ' + p + '.', n - p]); });
+    [120, 80, 150, 60, 200, 90].forEach(function (n) {
+      o.push([n - n / 10, 0, 'Earned $' + n + '. Kept after maaser = ${in}', 'He earned ' + n + ' dollars and gives maaser, 10 percent. How much does he keep?', 'Maaser is 10%: ' + n + ' ' + D + ' 10 = ' + n / 10 + '. $' + n + ' ' + M + ' $' + n / 10 + ' = $' + (n - n / 10) + '.', n - 10]); });
+    return o; };
+  EX7.RO = function () { var o = [];
+    [[2, 12, 36], [3, 8, 40], [4, 10, 30], [5, 6, 24], [3, 7, 42], [2, 9, 45]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], k = c / b;
+      o.push([a * k, 0, a + ' cups make ' + b + ' cookies. For ' + c + ': {in} cups', a + ' cups of flour make ' + b + ' cookies. How many cups for ' + c + ' cookies?', b + ' ' + X + ' ' + k + ' = ' + c + ', so ' + a + ' ' + X + ' ' + k + ' = ' + a * k + ' cups. Times, not add.', a + (c - b)]); });
+    [[6, 48], [4, 36], [5, 65], [8, 96], [3, 57], [7, 84]].forEach(function (x) { var n = x[0], c = x[1];
+      o.push([c / n, 0, n + ' trays cost $' + c + '. 1 tray = ${in}', n + ' trays cost ' + c + ' dollars. What does 1 tray cost?', 'The amount for 1: ' + c + ' ' + D + ' ' + n + ' = ' + c / n + '.', c - n]); });
+    [[5, 7], [3, 9], [10, 6], [4, 12], [8, 8], [6, 11]].forEach(function (x) { var s = x[0], d = x[1];
+      o.push([s * d, 0, 'Map: 1 cm = ' + s + ' km. ' + d + ' cm = {in} km', 'On the map 1 centimeter stands for ' + s + ' kilometers. How far is ' + d + ' centimeters?', 'Every cm is ' + s + ' km: ' + d + ' ' + X + ' ' + s + ' = ' + s * d + ' km.', s + d]); });
+    [[3, 2, 15], [4, 5, 20], [2, 7, 10], [5, 3, 30], [6, 4, 18], [3, 8, 12]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], k = c / a;
+      o.push([b * k, 0, a + ' hamantaschen : ' + b + ' cookies. ' + c + ' : {in}', 'The tray has ' + a + ' hamantaschen for every ' + b + ' cookies. With ' + c + ' hamantaschen, how many cookies?', a + ' ' + X + ' ' + k + ' = ' + c + ', so ' + b + ' ' + X + ' ' + k + ' = ' + b * k + '.', b + (c - a)]); });
+    return o; };
+  EX7.SD = function () { var o = [], sum = function (a) { return a.reduce(function (s, v) { return s + v; }, 0); };
+    [[4, 8, 6, 10, 7], [12, 9, 15, 6, 8], [3, 5, 9, 11, 7], [20, 14, 16, 10, 15], [6, 6, 9, 12, 12], [30, 25, 35, 20, 40]].forEach(function (a) { var t = sum(a);
+      o.push([t / a.length, 0, 'Mean of ' + a.join(', ') + ' = {in}', 'Mishnayos learned: ' + a.join(', ') + '. What is the mean?', 'Add them: ' + t + '. Share by ' + a.length + ': ' + t + ' ' + D + ' ' + a.length + ' = ' + t / a.length + '.', t]); });
+    [[7, 2, 9, 4, 5], [12, 3, 15, 8, 6], [21, 14, 30, 9, 17], [5, 11, 2, 8, 13], [40, 25, 10, 35, 30], [6, 19, 3, 14, 9, 11, 1]].forEach(function (a) { var s = a.slice().sort(function (p, q) { return p - q; }), m = s[(s.length - 1) / 2];
+      o.push([m, 0, 'Median of ' + a.join(', ') + ' = {in}', 'What is the median of ' + a.join(', ') + '?', 'Put them in order first: ' + s.join(', ') + '. The middle one: ' + m + '.', a[(a.length - 1) / 2]]); });
+    [[14, 9, 22, 6, 17], [30, 12, 25, 41, 18], [8, 15, 3, 11, 20], [55, 40, 62, 48, 35], [7, 19, 13, 4, 10], [26, 33, 21, 38, 29]].forEach(function (a) { var hi = Math.max.apply(null, a), lo = Math.min.apply(null, a);
+      o.push([hi - lo, 0, 'Range of ' + a.join(', ') + ' = {in}', 'What is the range of ' + a.join(', ') + '?', 'Biggest ' + M + ' smallest: ' + hi + ' ' + M + ' ' + lo + ' = ' + (hi - lo) + '.', hi]); });
+    [[8, [6, 9, 10]], [10, [12, 7, 9]], [5, [3, 8, 6]], [9, [11, 4, 10]], [12, [15, 10, 9]], [7, [5, 9, 6]]].forEach(function (x) { var m = x[0], a = x[1], t = m * 4, v = t - sum(a);
+      o.push([v, 0, 'Mean of 4 numbers is ' + m + '. Three are ' + a.join(', ') + '. Fourth = {in}', 'The mean of 4 numbers is ' + m + '. Three of them are ' + a.join(', ') + '. What is the fourth?', 'All 4 add to ' + m + ' ' + X + ' 4 = ' + t + '. ' + t + ' ' + M + ' ' + sum(a) + ' = ' + v + '.', m]); });
+    return o; };
+  EX7.BX = function () { var o = [], B3 = [[5, 4, 3], [6, 2, 7], [8, 3, 5], [9, 4, 2], [10, 6, 3], [7, 5, 4]];
+    B3.forEach(function (x) { var l = x[0], w = x[1], h = x[2];
+      o.push([l * w * h, 0, 'Box ' + l + ' by ' + w + ' by ' + h + '. Volume = {in}', 'A mishloach manos box is ' + l + ' by ' + w + ' by ' + h + '. How much fits inside?', 'Inside is volume: ' + l + ' ' + X + ' ' + w + ' ' + X + ' ' + h + ' = ' + l * w * h + '.', l * w]); });
+    B3.forEach(function (x) { var l = x[0], w = x[1], h = x[2], S = 2 * (l * w + l * h + w * h);
+      o.push([S, 0, 'Paper to wrap a box ' + l + ' by ' + w + ' by ' + h + ' = {in}', 'How much paper covers a box ' + l + ' by ' + w + ' by ' + h + '?', 'Outside is surface area: 2 ' + X + ' (' + l * w + ' + ' + l * h + ' + ' + w * h + ') = ' + S + '. Not ' + l + ' ' + X + ' ' + w + ' ' + X + ' ' + h + '.', l * w * h]); });
+    [[120, 6, 5], [96, 4, 3], [210, 7, 5], [144, 9, 2], [180, 6, 3], [300, 10, 5]].forEach(function (x) { var V = x[0], l = x[1], w = x[2];
+      o.push([V / (l * w), 0, 'Volume ' + V + '. Base ' + l + ' by ' + w + '. Height = {in}', 'A box holds ' + V + '. Its base is ' + l + ' by ' + w + '. How tall is it?', 'The base: ' + l + ' ' + X + ' ' + w + ' = ' + l * w + '. ' + V + ' ' + D + ' ' + l * w + ' = ' + V / (l * w) + '.', V - l * w]); });
+    [[4, 'v'], [3, 's'], [5, 'v'], [5, 's'], [9, 'v'], [7, 's']].forEach(function (x) { var s = x[0], v = x[1] === 'v';
+      o.push([v ? s * s * s : 6 * s * s, 0, 'Cube, side ' + s + '. ' + (v ? 'Volume' : 'Surface area') + ' = {in}', 'A cube has sides of ' + s + '. What is its ' + (v ? 'volume' : 'surface area') + '?', v ? s + ' ' + X + ' ' + s + ' ' + X + ' ' + s + ' = ' + s * s * s + '.' : '6 faces of ' + s + ' ' + X + ' ' + s + ' = ' + s * s + '. 6 ' + X + ' ' + s * s + ' = ' + 6 * s * s + '.', v ? 3 * s : s * s * s]); });
+    return o; };
+  EX7.ES = function () { var o = [];
+    [50, 30, 90, 20, 70, 110].forEach(function (n) { var k = Math.floor(Math.sqrt(n));
+      o.push([k, 0, RT + n + ' is between {in} and ' + (k + 1), 'The square root of ' + n + ' is between which whole number and ' + (k + 1) + '?', k * k + ' < ' + n + ' < ' + (k + 1) * (k + 1) + ', so ' + RT + n + ' is between ' + k + ' and ' + (k + 1) + '.', Math.round(n / 2)]); });
+    [30, 60, 85, 12, 40, 130].forEach(function (n) { var k = Math.floor(Math.sqrt(n));
+      o.push([k + 1, 0, RT + n + ' is between ' + k + ' and {in}', 'The square root of ' + n + ' is between ' + k + ' and which whole number?', k * k + ' < ' + n + ' < ' + (k + 1) * (k + 1) + ', so ' + RT + n + ' is between ' + k + ' and ' + (k + 1) + '.', Math.round(n / 2)]); });
+    [50, 62, 27, 83, 18, 99].forEach(function (n) { var k = Math.floor(Math.sqrt(n)), lo = n - k * k, hi = (k + 1) * (k + 1) - n, near = lo < hi ? k : k + 1;
+      o.push([near, 0, RT + n + ' is nearest to {in}', 'Which whole number is the square root of ' + n + ' nearest to?', n + ' is ' + lo + ' from ' + k * k + ' and ' + hi + ' from ' + (k + 1) * (k + 1) + '. Nearer ' + (near === k ? k * k : (k + 1) * (k + 1)) + ', so ' + near + '.', near === k ? k + 1 : k]); });
+    [70, 45, 90, 30, 115, 20].forEach(function (n) { var k = Math.floor(Math.sqrt(n));
+      o.push([k * k, 0, 'Rug ' + n + ' sq ft. The square just below ' + n + ' = {in}', 'A square rug covers ' + n + ' square feet. Which perfect square is just below ' + n + '?', k + ' ' + X + ' ' + k + ' = ' + k * k + ' and ' + (k + 1) + ' ' + X + ' ' + (k + 1) + ' = ' + (k + 1) * (k + 1) + '. Just below: ' + k * k + '.', Math.round(n / 2)]); });
+    return o; };
+  EX7.PY = function () { var o = [];
+    [[6, 8], [5, 12], [9, 12], [8, 15], [12, 16], [7, 24]].forEach(function (x) { var a = x[0], b = x[1], c = Math.sqrt(a * a + b * b);
+      o.push([c, 0, 'Legs ' + a + ' and ' + b + '. Long side = {in}', 'A right triangle has legs ' + a + ' and ' + b + '. How long is the long side?', a + SQ + ' + ' + b + SQ + ' = ' + a * a + ' + ' + b * b + ' = ' + c * c + '. ' + RT + c * c + ' = ' + c + '.', a + b]); });
+    [[13, 5], [10, 6], [17, 8], [25, 7], [15, 9], [20, 12]].forEach(function (x) { var c = x[0], a = x[1], b = Math.sqrt(c * c - a * a);
+      o.push([b, 0, 'Long side ' + c + ', one leg ' + a + '. Other leg = {in}', 'The long side is ' + c + ' and one leg is ' + a + '. How long is the other leg?', c + SQ + ' ' + M + ' ' + a + SQ + ' = ' + c * c + ' ' + M + ' ' + a * a + ' = ' + b * b + '. ' + RT + b * b + ' = ' + b + '.', c - a]); });
+    [[3, 4], [5, 7], [6, 9], [2, 8], [10, 4], [7, 8]].forEach(function (x) { var a = x[0], b = x[1];
+      o.push([a * a + b * b, 0, a + SQ + ' + ' + b + SQ + ' = {in}', 'What is ' + a + ' squared plus ' + b + ' squared?', a + ' ' + X + ' ' + a + ' = ' + a * a + '. ' + b + ' ' + X + ' ' + b + ' = ' + b * b + '. ' + a * a + ' + ' + b * b + ' = ' + (a * a + b * b) + '.', (a + b) * (a + b)]); });
+    [[1, 2, 4, 6], [0, 0, 6, 8], [2, 1, 7, 13], [3, 3, 11, 9], [1, 5, 9, 20], [0, 2, 12, 7]].forEach(function (x) { var r = x[2] - x[0], u = x[3] - x[1], d = Math.sqrt(r * r + u * u);
+      o.push([d, 0, '(' + x[0] + ', ' + x[1] + ') to (' + x[2] + ', ' + x[3] + '). Distance = {in}', 'How far is it from (' + x[0] + ', ' + x[1] + ') to (' + x[2] + ', ' + x[3] + ')?', 'Across ' + r + ', up ' + u + ': the legs. ' + r + SQ + ' + ' + u + SQ + ' = ' + d * d + '. ' + RT + d * d + ' = ' + d + '.', r + u]); });
+    return o; };
+  (function () { var at = function (id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return i + 1; throw new Error('Sky: no level ' + id); };
+    L.splice(at('Q7'), 0, { id: 'AZ', ch: 'c8', op: 'ex', skill: 'MATH.GEO.L07.01', name: 'Area of shapes', items: EX7.AZ },
+      { id: 'PU', ch: 'c8', op: 'ex', skill: 'MATH.ALG.L07.03', name: 'Percent of a number', items: EX7.PU },
+      { id: 'RO', ch: 'c8', op: 'ex', skill: 'MATH.ALG.L07.02', name: 'Ratios and rates', items: EX7.RO },
+      { id: 'SD', ch: 'c8', op: 'ex', skill: 'MATH.STAT.L07.01', name: 'Mean, median, range', items: EX7.SD },
+      { id: 'BX', ch: 'c8', op: 'ex', skill: 'MATH.GEO.L07.02', name: 'Boxes: wrap and fill', items: EX7.BX });
+    L.splice(at('RL'), 0, { id: 'ES', ch: 'c11', op: 'ex', skill: 'MATH.NUM.L09.03', name: 'Estimate a root', items: EX7.ES },
+      { id: 'PY', ch: 'c11', op: 'ex', skill: 'MATH.GEO.L09.03', name: 'Right triangles', items: EX7.PY }); })();
+  })();
   var ans3 = sky.answer, duel3 = sky.duel;
   sky.answer = function (lv, d) { return EX7[lv] ? (d && isFinite(d[0]) ? Number(d[0]) : null) : ans3(lv, d); };
   sky.duel = function (lv, d) { if (!EX7[lv]) return duel3(lv, d);
