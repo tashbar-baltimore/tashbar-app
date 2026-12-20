@@ -1549,8 +1549,8 @@ const ITEMS = {
  "n:cholam": {
   ido: [
     {"show":"אֹ","say":"o","parts":["א","ֹ"],"partsSay":["(quiet)","o"],"kind":"beat"},
-    {"show":"אֹהֶלָ","say":"o-he-law","kind":"made","parts":["o","he","law"]},
-    {"show":"בֹּקֶרָ","say":"bo-ke-raw","kind":"made","parts":["bo","ke","raw"]}
+    {"show":"אֹגָ","say":"o-gaw","kind":"made","parts":["o","gaw"]},
+    {"show":"בֹּדָ","say":"bo-daw","kind":"made","parts":["bo","daw"]}
   ],
   wedo: [
     {"show":"בֹּ","say":"bo","kind":"beat"},
@@ -1561,16 +1561,16 @@ const ITEMS = {
     {"show":"דֹּ  הֹ  זֹ","say":"do ho zo","kind":"row"},
     {"show":"חֹ  טֹ  אֹ","say":"cho to o","kind":"row"},
     {"show":"אֹ   אָ","say":"o","kind":"pick","ask":"Which one says \"o\"?","answer":"אֹ"},
-    {"show":"חֹדֶשָׁ","say":"cho-de-shaw","kind":"made"},
-    {"show":"אֹכֶלָ","say":"o-che-law","kind":"made"},
+    {"show":"חֹטָ","say":"cho-taw","kind":"made"},
+    {"show":"אֹדָ","say":"o-daw","kind":"made"},
     {"show":"דֹּזָ","say":"do-zaw","kind":"made"},
     {"show":"חֹגָ","say":"cho-gaw","kind":"made"},
-    {"show":"גֹּדֶלָ","say":"go-de-law","kind":"made"}
+    {"show":"גֹּלָ","say":"go-law","kind":"made"}
   ],
   check: [
     {"show":"זֹ","say":"zo","kind":"beat"},
     {"show":"טֹ","say":"to","kind":"beat"},
-    {"show":"חֹמֶשָׁ","say":"cho-me-shaw","kind":"made"},
+    {"show":"טֹבָ","say":"to-vaw","kind":"made"},
     {"show":"בֹּ   בִּ","say":"bo","kind":"pick","ask":"Which one says \"bo\"?","answer":"בֹּ"},
     {"show":"הֹדָ","say":"ho-daw","kind":"made"},
     {"show":"אֹטֶ","say":"o-teh","kind":"made"}
@@ -3172,6 +3172,196 @@ const ITEMS = {
     {"show":"חֲטֵ","say":"cha-tay","kind":"made"}
   ],
  },
+ "n:endyud": {
+  ido: [
+    {"show":"חַי","say":"chai","kind":"real","mean":"alive","parts":["chai"],"real":true},
+    {"show":"דַּי","say":"dai","kind":"real","mean":"enough","parts":["dai"],"real":true},
+    {"show":"גּוֹי","say":"goy","kind":"real","mean":"a nation","parts":["goy"],"real":true}
+  ],
+  wedo: [
+    {"show":"עָלַי","say":"aw-lai","kind":"real","mean":"on me"},
+    {"show":"אוֹי","say":"oy","kind":"real","mean":"oy"},
+    {"show":"לַי","say":"lai","kind":"made"}
+  ],
+  youdo: [
+    {"show":"שַׁי","say":"shai","kind":"real","mean":"a gift"},
+    {"show":"סִינַי","say":"see-nai","kind":"real","mean":"Sinai"},
+    {"show":"יָדַי","say":"yaw-dai","kind":"real","mean":"my hands"},
+    {"show":"לִי","say":"lee","kind":"real","mean":"to me"},
+    {"show":"עֵינַי","say":"ay-nai","kind":"real","mean":"my eyes"},
+    {"show":"מוֹי","say":"moy","kind":"made"},
+    {"show":"אַחֲרַי","say":"a-cha-rai","kind":"real","mean":"after me"},
+    {"show":"מִי","say":"mee","kind":"real","mean":"who"}
+  ],
+  check: [
+    {"show":"בָּנַי","say":"baw-nai","kind":"real","mean":"my sons"},
+    {"show":"לְפָנַי","say":"l'faw-nai","kind":"real","mean":"in front of me"},
+    {"show":"בִּי","say":"bee","kind":"real","mean":"in me"},
+    {"show":"תַּי","say":"tai","kind":"made"},
+    {"show":"אֵלַי","say":"ay-lai","kind":"real","mean":"to me"},
+    {"show":"רוֹי","say":"roy","kind":"made"}
+  ],
+  check2: [
+    {"show":"רַגְלַי","say":"rag-lai","kind":"real","mean":"my feet"},
+    {"show":"בַּי","say":"bai","kind":"made"},
+    {"show":"כִּי","say":"kee","kind":"real","mean":"because"},
+    {"show":"נוֹי","say":"noy","kind":"made"},
+    {"show":"פַּי","say":"pai","kind":"made"},
+    {"show":"חַי","say":"chai","kind":"real","mean":"alive"}
+  ]
+ },
+ "n:mapik": {
+  ido: [
+    {"show":"לָהּ","say":"lawh","kind":"real","mean":"to her","parts":["lawh"],"real":true},
+    {"show":"בָּהּ","say":"bawh","kind":"real","mean":"in her","parts":["bawh"],"real":true},
+    {"show":"שְׁמָהּ","say":"sh'mawh","kind":"real","mean":"her name","parts":["sh'mawh"],"real":true}
+  ],
+  wedo: [
+    {"show":"יָדָהּ","say":"yaw-dawh","kind":"real","mean":"her hand"},
+    {"show":"מָה","say":"maw","kind":"real","mean":"what"},
+    {"show":"סָהּ","say":"sawh","kind":"made"}
+  ],
+  youdo: [
+    {"show":"בֵּיתָהּ","say":"bay-sawh","kind":"real","mean":"her house"},
+    {"show":"שָׁנָה","say":"shaw-naw","kind":"real","mean":"a year"},
+    {"show":"אַרְצָהּ","say":"ar-tzawh","kind":"real","mean":"her land"},
+    {"show":"רָהּ","say":"rawh","kind":"made"},
+    {"show":"בְּנָהּ","say":"b'nawh","kind":"real","mean":"her son"},
+    {"show":"יָפָה","say":"yaw-faw","kind":"real","mean":"nice"},
+    {"show":"נָהּ","say":"nawh","kind":"made"},
+    {"show":"תּוֹרָה","say":"to-raw","kind":"real","mean":"the Torah"}
+  ],
+  check: [
+    {"show":"לָהּ","say":"lawh","kind":"real","mean":"to her"},
+    {"show":"עוּגָה","say":"oo-gaw","kind":"real","mean":"a cake"},
+    {"show":"דָּהּ","say":"dawh","kind":"made"},
+    {"show":"שְׁמָהּ","say":"sh'mawh","kind":"real","mean":"her name"},
+    {"show":"טָהּ","say":"tawh","kind":"made"},
+    {"show":"שֵׁנָה","say":"shay-naw","kind":"real","mean":"sleep"}
+  ],
+  check2: [
+    {"show":"בָּהּ","say":"bawh","kind":"real","mean":"in her"},
+    {"show":"גָּהּ","say":"gawh","kind":"made"},
+    {"show":"יָדָהּ","say":"yaw-dawh","kind":"real","mean":"her hand"},
+    {"show":"טוֹבָה","say":"to-vaw","kind":"real","mean":"good"},
+    {"show":"זָהּ","say":"zawh","kind":"made"},
+    {"show":"בְּרָכָה","say":"b'raw-chaw","kind":"real","mean":"a bracha"}
+  ]
+ },
+ "n:yo": {
+  ido: [
+    {"show":"עָלָיו","say":"aw-lawv","kind":"real","mean":"on him","parts":["aw","lawv"],"real":true},
+    {"show":"אֵלָיו","say":"ay-lawv","kind":"real","mean":"to him","parts":["ay","lawv"],"real":true},
+    {"show":"יָדָיו","say":"yaw-dawv","kind":"real","mean":"his hands","parts":["yaw","dawv"],"real":true}
+  ],
+  wedo: [
+    {"show":"בָּנָיו","say":"baw-nawv","kind":"real","mean":"his sons"},
+    {"show":"אָבִיו","say":"aw-veev","kind":"real","mean":"his father"},
+    {"show":"סָיו","say":"sawv","kind":"made"}
+  ],
+  youdo: [
+    {"show":"עֵינָיו","say":"ay-nawv","kind":"real","mean":"his eyes"},
+    {"show":"אֶחָיו","say":"e-chawv","kind":"real","mean":"his brothers"},
+    {"show":"לְפָנָיו","say":"l'faw-nawv","kind":"real","mean":"in front of him"},
+    {"show":"תָּיו","say":"tawv","kind":"made"},
+    {"show":"דְּבָרָיו","say":"d'vaw-rawv","kind":"real","mean":"his words"},
+    {"show":"אָבִיו","say":"aw-veev","kind":"real","mean":"his father"},
+    {"show":"מָיו","say":"mawv","kind":"made"},
+    {"show":"רַגְלָיו","say":"rag-lawv","kind":"real","mean":"his feet"}
+  ],
+  check: [
+    {"show":"עֲבָדָיו","say":"a-vaw-dawv","kind":"real","mean":"his servants"},
+    {"show":"עָלָיו","say":"aw-lawv","kind":"real","mean":"on him"},
+    {"show":"לָיו","say":"lawv","kind":"made"},
+    {"show":"אַחֲרָיו","say":"a-cha-rawv","kind":"real","mean":"after him"},
+    {"show":"נָיו","say":"nawv","kind":"made"},
+    {"show":"יָדָיו","say":"yaw-dawv","kind":"real","mean":"his hands"}
+  ],
+  check2: [
+    {"show":"אֵלָיו","say":"ay-lawv","kind":"real","mean":"to him"},
+    {"show":"דָּיו","say":"dawv","kind":"made"},
+    {"show":"בָּנָיו","say":"baw-nawv","kind":"real","mean":"his sons"},
+    {"show":"רָיו","say":"rawv","kind":"made"},
+    {"show":"עֵינָיו","say":"ay-nawv","kind":"real","mean":"his eyes"},
+    {"show":"זָיו","say":"zawv","kind":"made"}
+  ]
+ },
+ "e:mid": {
+  ido: [
+    {"show":"רֹאשׁ","say":"rosh","kind":"real","mean":"a head","parts":["rosh"],"real":true},
+    {"show":"צֹאן","say":"tzon","kind":"real","mean":"sheep","parts":["tzon"],"real":true},
+    {"show":"מְאֹד","say":"m'od","kind":"real","mean":"very","parts":["m'od"],"real":true}
+  ],
+  wedo: [
+    {"show":"יִשְׂרָאֵל","say":"yis-raw-ayl","kind":"real","mean":"Yisrael"},
+    {"show":"בָּאִים","say":"baw-eem","kind":"real","mean":"coming"},
+    {"show":"לֵאמֹר","say":"lay-mor","kind":"real","mean":"saying"}
+  ],
+  youdo: [
+    {"show":"רִאשׁוֹן","say":"ree-shon","kind":"real","mean":"first"},
+    {"show":"שׁוֹאֵל","say":"sho-ayl","kind":"real","mean":"asks"},
+    {"show":"קוֹרֵא","say":"ko-ray","kind":"real","mean":"reads"},
+    {"show":"בְּרֵאשִׁית","say":"b'ray-shees","kind":"real","mean":"Bereishis"},
+    {"show":"מְלָאכָה","say":"m'law-chaw","kind":"real","mean":"work"},
+    {"show":"יֹאמַר","say":"yo-mar","kind":"real","mean":"he will say"},
+    {"show":"רָאשֵׁי","say":"raw-shay","kind":"real","mean":"the heads of"},
+    {"show":"תֹּאמַר","say":"to-mar","kind":"real","mean":"you will say"}
+  ],
+  check: [
+    {"show":"רֹאשׁ","say":"rosh","kind":"real","mean":"a head"},
+    {"show":"מְאֹד","say":"m'od","kind":"real","mean":"very"},
+    {"show":"יִשְׂרָאֵל","say":"yis-raw-ayl","kind":"real","mean":"Yisrael"},
+    {"show":"זֹאת","say":"zos","kind":"real","mean":"this"},
+    {"show":"נֹאמַר","say":"no-mar","kind":"real","mean":"we will say"},
+    {"show":"צֹאן","say":"tzon","kind":"real","mean":"sheep"}
+  ],
+  check2: [
+    {"show":"לֵאמֹר","say":"lay-mor","kind":"real","mean":"saying"},
+    {"show":"בָּאִים","say":"baw-eem","kind":"real","mean":"coming"},
+    {"show":"קוֹרֵא","say":"ko-ray","kind":"real","mean":"reads"},
+    {"show":"רִאשׁוֹן","say":"ree-shon","kind":"real","mean":"first"},
+    {"show":"מְלָאכָה","say":"m'law-chaw","kind":"real","mean":"work"},
+    {"show":"בְּרֵאשִׁית","say":"b'ray-shees","kind":"real","mean":"Bereishis"}
+  ]
+ },
+ "n:ui": {
+  ido: [
+    {"show":"קָנוּי","say":"kaw-nooy","kind":"real","mean":"bought","parts":["kaw","nooy"],"real":true},
+    {"show":"בָּנוּי","say":"baw-nooy","kind":"real","mean":"built","parts":["baw","nooy"],"real":true},
+    {"show":"רָאוּי","say":"raw-ooy","kind":"real","mean":"right for it","parts":["raw","ooy"],"real":true}
+  ],
+  wedo: [
+    {"show":"קָנוּ","say":"kaw-noo","kind":"real","mean":"they bought"},
+    {"show":"גָּלוּי","say":"gaw-looy","kind":"real","mean":"open"},
+    {"show":"לָמוּי","say":"law-mooy","kind":"made"}
+  ],
+  youdo: [
+    {"show":"עָשׂוּי","say":"aw-sooy","kind":"real","mean":"made"},
+    {"show":"בָּנוּ","say":"baw-noo","kind":"real","mean":"they built"},
+    {"show":"פָּנוּי","say":"paw-nooy","kind":"real","mean":"free"},
+    {"show":"רָאוּ","say":"raw-oo","kind":"real","mean":"they saw"},
+    {"show":"אָפוּי","say":"aw-fooy","kind":"real","mean":"baked"},
+    {"show":"סָדוּי","say":"saw-dooy","kind":"made"},
+    {"show":"שָׁרוּ","say":"shaw-roo","kind":"real","mean":"they sang"},
+    {"show":"צָפוּי","say":"tzaw-fooy","kind":"real","mean":"expected"}
+  ],
+  check: [
+    {"show":"קָנוּי","say":"kaw-nooy","kind":"real","mean":"bought"},
+    {"show":"עָשׂוּ","say":"aw-soo","kind":"real","mean":"they did"},
+    {"show":"בָּנוּי","say":"baw-nooy","kind":"real","mean":"built"},
+    {"show":"תָּמוּי","say":"taw-mooy","kind":"made"},
+    {"show":"קָנוּ","say":"kaw-noo","kind":"real","mean":"they bought"},
+    {"show":"רָצוּי","say":"raw-tzooy","kind":"real","mean":"wanted"}
+  ],
+  check2: [
+    {"show":"גָּלוּי","say":"gaw-looy","kind":"real","mean":"open"},
+    {"show":"רָאוּ","say":"raw-oo","kind":"real","mean":"they saw"},
+    {"show":"חָבוּי","say":"chaw-vooy","kind":"real","mean":"hidden"},
+    {"show":"פָּנוּי","say":"paw-nooy","kind":"real","mean":"free"},
+    {"show":"בָּנוּ","say":"baw-noo","kind":"real","mean":"they built"},
+    {"show":"אָפוּי","say":"aw-fooy","kind":"real","mean":"baked"}
+  ]
+ },
  "n:endpasach": {
   ido: [
     {"show":"שָׂמֵחַ","say":"saw-may-ach","parts":["saw","may","ach"],"mean":"happy","real":true,"kind":"real"},
@@ -3802,6 +3992,11 @@ const BANK = {
   {"show":"בִּז","say":"biz","kind":"made"}
  ],
  "B:בִ": [
+  {"show":"נָבִ","say":"naw-vee","kind":"made"},
+  {"show":"רָבִ","say":"raw-vee","kind":"made"},
+  {"show":"לָבִ","say":"law-vee","kind":"made"},
+  {"show":"מָבִ","say":"maw-vee","kind":"made"},
+  {"show":"סָבִ","say":"saw-vee","kind":"made"},
   {"show":"אִבִ","say":"ee-vee","kind":"made"},
   {"show":"אִבִב","say":"ee-viv","kind":"made"},
   {"show":"אִבִג","say":"ee-vig","kind":"made"},
@@ -3852,6 +4047,9 @@ const BANK = {
   {"show":"כִּז","say":"kiz","kind":"made"}
  ],
  "B:כִ": [
+  {"show":"לָכִלָ","say":"law-chee-law","kind":"made"},
+  {"show":"מָכִלָ","say":"maw-chee-law","kind":"made"},
+  {"show":"סָכִלָ","say":"saw-chee-law","kind":"made"},
   {"show":"אִכִב","say":"ee-chiv","kind":"made"},
   {"show":"אִכִג","say":"ee-chig","kind":"made"},
   {"show":"אִכִד","say":"ee-chid","kind":"made"}
@@ -3885,6 +4083,9 @@ const BANK = {
   {"show":"פִּל","say":"pil","kind":"made"}
  ],
  "B:פִ": [
+  {"show":"לָפִלָ","say":"law-fee-law","kind":"made"},
+  {"show":"מָפִלָ","say":"maw-fee-law","kind":"made"},
+  {"show":"סָפִלָ","say":"saw-fee-law","kind":"made"},
   {"show":"אִפִב","say":"ee-fiv","kind":"made"},
   {"show":"אִפִג","say":"ee-fig","kind":"made"},
   {"show":"אִפִד","say":"ee-fid","kind":"made"},
@@ -3922,6 +4123,10 @@ const BANK = {
   {"show":"תִּז","say":"tiz","kind":"made"}
  ],
  "B:תִ": [
+  {"show":"רָתִ","say":"raw-see","kind":"made"},
+  {"show":"לָתִ","say":"law-see","kind":"made"},
+  {"show":"סָתִ","say":"saw-see","kind":"made"},
+  {"show":"נָתִ","say":"naw-see","kind":"made"},
   {"show":"אִתִ","say":"ee-see","kind":"made"},
   {"show":"אִתִב","say":"ee-siv","kind":"made"},
   {"show":"אִתִג","say":"ee-sig","kind":"made"},
@@ -3938,6 +4143,11 @@ const BANK = {
   {"show":"בֶּד","say":"bed","kind":"made"}
  ],
  "B:בֶ": [
+  {"show":"נָבֶ","say":"naw-veh","kind":"made"},
+  {"show":"רָבֶ","say":"raw-veh","kind":"made"},
+  {"show":"לָבֶ","say":"law-veh","kind":"made"},
+  {"show":"מָבֶ","say":"maw-veh","kind":"made"},
+  {"show":"סָבֶ","say":"saw-veh","kind":"made"},
   {"show":"אִבֶב","say":"ee-vev","kind":"made"},
   {"show":"אִבֶג","say":"ee-veg","kind":"made"},
   {"show":"אִבֶד","say":"ee-ved","kind":"made"},
@@ -3986,6 +4196,9 @@ const BANK = {
   {"show":"כֶּד","say":"ked","kind":"made"}
  ],
  "B:כֶ": [
+  {"show":"לָכֶלָ","say":"law-che-law","kind":"made"},
+  {"show":"מָכֶלָ","say":"maw-che-law","kind":"made"},
+  {"show":"סָכֶלָ","say":"saw-che-law","kind":"made"},
   {"show":"אִכֶב","say":"ee-chev","kind":"made"},
   {"show":"אִכֶג","say":"ee-cheg","kind":"made"},
   {"show":"אִכֶד","say":"ee-ched","kind":"made"}
@@ -4014,6 +4227,9 @@ const BANK = {
   {"show":"פֶּג","say":"peg","kind":"made"}
  ],
  "B:פֶ": [
+  {"show":"לָפֶלָ","say":"law-fe-law","kind":"made"},
+  {"show":"מָפֶלָ","say":"maw-fe-law","kind":"made"},
+  {"show":"סָפֶלָ","say":"saw-fe-law","kind":"made"},
   {"show":"אִפֶב","say":"ee-fev","kind":"made"},
   {"show":"אִפֶד","say":"ee-fed","kind":"made"},
   {"show":"אִפֶז","say":"ee-fez","kind":"made"},
@@ -4047,6 +4263,10 @@ const BANK = {
   {"show":"תֶּד","say":"ted","kind":"made"}
  ],
  "B:תֶ": [
+  {"show":"רָתֶ","say":"raw-seh","kind":"made"},
+  {"show":"לָתֶ","say":"law-seh","kind":"made"},
+  {"show":"סָתֶ","say":"saw-seh","kind":"made"},
+  {"show":"נָתֶ","say":"naw-seh","kind":"made"},
   {"show":"אִתֶב","say":"ee-sev","kind":"made"},
   {"show":"אִתֶג","say":"ee-seg","kind":"made"},
   {"show":"אִתֶד","say":"ee-sed","kind":"made"},
@@ -4062,6 +4282,11 @@ const BANK = {
   {"show":"בֵּג","say":"bayg","kind":"made"}
  ],
  "B:בֵ": [
+  {"show":"נָבֵ","say":"naw-vay","kind":"made"},
+  {"show":"רָבֵ","say":"raw-vay","kind":"made"},
+  {"show":"לָבֵ","say":"law-vay","kind":"made"},
+  {"show":"מָבֵ","say":"maw-vay","kind":"made"},
+  {"show":"סָבֵ","say":"saw-vay","kind":"made"},
   {"show":"אִבֵ","say":"ee-vay","kind":"made"},
   {"show":"אִבֵב","say":"ee-vayv","kind":"made"},
   {"show":"אִבֵג","say":"ee-vayg","kind":"made"},
@@ -4117,6 +4342,9 @@ const BANK = {
   {"show":"כֵּז","say":"kayz","kind":"made"}
  ],
  "B:כֵ": [
+  {"show":"לָכֵלָ","say":"law-chay-law","kind":"made"},
+  {"show":"מָכֵלָ","say":"maw-chay-law","kind":"made"},
+  {"show":"סָכֵלָ","say":"saw-chay-law","kind":"made"},
   {"show":"אִכֵב","say":"ee-chayv","kind":"made"},
   {"show":"אִכֵג","say":"ee-chayg","kind":"made"}
  ],
@@ -4144,6 +4372,9 @@ const BANK = {
   {"show":"פֵּז","say":"payz","kind":"made"}
  ],
  "B:פֵ": [
+  {"show":"לָפֵלָ","say":"law-fay-law","kind":"made"},
+  {"show":"מָפֵלָ","say":"maw-fay-law","kind":"made"},
+  {"show":"סָפֵלָ","say":"saw-fay-law","kind":"made"},
   {"show":"אִפֵב","say":"ee-fayv","kind":"made"},
   {"show":"אִפֵג","say":"ee-fayg","kind":"made"},
   {"show":"אִפֵד","say":"ee-fayd","kind":"made"},
@@ -4177,6 +4408,10 @@ const BANK = {
   {"show":"תֵּד","say":"tayd","kind":"made"}
  ],
  "B:תֵ": [
+  {"show":"רָתֵ","say":"raw-say","kind":"made"},
+  {"show":"לָתֵ","say":"law-say","kind":"made"},
+  {"show":"סָתֵ","say":"saw-say","kind":"made"},
+  {"show":"נָתֵ","say":"naw-say","kind":"made"},
   {"show":"אִתֵ","say":"ee-say","kind":"made"},
   {"show":"אִתֵב","say":"ee-sayv","kind":"made"},
   {"show":"אִתֵג","say":"ee-sayg","kind":"made"},
@@ -4189,6 +4424,11 @@ const BANK = {
   {"show":"בֹּד","say":"bod","kind":"made"}
  ],
  "B:בֹ": [
+  {"show":"נָבֹ","say":"naw-vo","kind":"made"},
+  {"show":"רָבֹ","say":"raw-vo","kind":"made"},
+  {"show":"לָבֹ","say":"law-vo","kind":"made"},
+  {"show":"מָבֹ","say":"maw-vo","kind":"made"},
+  {"show":"סָבֹ","say":"saw-vo","kind":"made"},
   {"show":"אִבֹ","say":"ee-vo","kind":"made"},
   {"show":"אִבֹב","say":"ee-vov","kind":"made"},
   {"show":"אִבֹג","say":"ee-vog","kind":"made"},
@@ -4240,6 +4480,9 @@ const BANK = {
   {"show":"כֹּד","say":"kod","kind":"made"}
  ],
  "B:כֹ": [
+  {"show":"לָכֹלָ","say":"law-cho-law","kind":"made"},
+  {"show":"מָכֹלָ","say":"maw-cho-law","kind":"made"},
+  {"show":"סָכֹלָ","say":"saw-cho-law","kind":"made"},
   {"show":"אִכֹב","say":"ee-chov","kind":"made"},
   {"show":"אִכֹג","say":"ee-chog","kind":"made"},
   {"show":"אִכֹד","say":"ee-chod","kind":"made"},
@@ -4276,6 +4519,9 @@ const BANK = {
   {"show":"פֹּז","say":"poz","kind":"made"}
  ],
  "B:פֹ": [
+  {"show":"לָפֹלָ","say":"law-fo-law","kind":"made"},
+  {"show":"מָפֹלָ","say":"maw-fo-law","kind":"made"},
+  {"show":"סָפֹלָ","say":"saw-fo-law","kind":"made"},
   {"show":"אִפֹב","say":"ee-fov","kind":"made"},
   {"show":"אִפֹג","say":"ee-fog","kind":"made"},
   {"show":"אִפֹד","say":"ee-fod","kind":"made"},
@@ -4311,6 +4557,10 @@ const BANK = {
   {"show":"תֹּז","say":"toz","kind":"made"}
  ],
  "B:תֹ": [
+  {"show":"רָתֹ","say":"raw-so","kind":"made"},
+  {"show":"לָתֹ","say":"law-so","kind":"made"},
+  {"show":"סָתֹ","say":"saw-so","kind":"made"},
+  {"show":"נָתֹ","say":"naw-so","kind":"made"},
   {"show":"אִתֹ","say":"ee-so","kind":"made"},
   {"show":"אִתֹב","say":"ee-sov","kind":"made"},
   {"show":"אִתֹג","say":"ee-sog","kind":"made"},
@@ -4327,6 +4577,11 @@ const BANK = {
   {"show":"בּוֹד","say":"bod","kind":"made"}
  ],
  "B:בוֹ": [
+  {"show":"נָבוֹ","say":"naw-vo","kind":"made"},
+  {"show":"רָבוֹ","say":"raw-vo","kind":"made"},
+  {"show":"לָבוֹ","say":"law-vo","kind":"made"},
+  {"show":"מָבוֹ","say":"maw-vo","kind":"made"},
+  {"show":"סָבוֹ","say":"saw-vo","kind":"made"},
   {"show":"אִבוֹ","say":"ee-vo","kind":"made"},
   {"show":"אִבוֹב","say":"ee-vov","kind":"made"},
   {"show":"אִבוֹג","say":"ee-vog","kind":"made"},
@@ -4370,6 +4625,12 @@ const BANK = {
   {"show":"כּוֹז","say":"koz","kind":"made"}
  ],
  "B:כוֹ": [
+  {"show":"לָכוֹלָ","say":"law-cho-law","kind":"made"},
+  {"show":"מָכוֹלָ","say":"maw-cho-law","kind":"made"},
+  {"show":"סָכוֹלָ","say":"saw-cho-law","kind":"made"},
+  {"show":"לָכוֹ","say":"law-cho","kind":"made"},
+  {"show":"מָכוֹ","say":"maw-cho","kind":"made"},
+  {"show":"סָכוֹ","say":"saw-cho","kind":"made"},
   {"show":"אִכוֹ","say":"ee-cho","kind":"made"},
   {"show":"אִכוֹב","say":"ee-chov","kind":"made"},
   {"show":"אִכוֹג","say":"ee-chog","kind":"made"},
@@ -4405,6 +4666,12 @@ const BANK = {
   {"show":"פּוֹז","say":"poz","kind":"made"}
  ],
  "B:פוֹ": [
+  {"show":"לָפוֹלָ","say":"law-fo-law","kind":"made"},
+  {"show":"מָפוֹלָ","say":"maw-fo-law","kind":"made"},
+  {"show":"סָפוֹלָ","say":"saw-fo-law","kind":"made"},
+  {"show":"לָפוֹ","say":"law-fo","kind":"made"},
+  {"show":"מָפוֹ","say":"maw-fo","kind":"made"},
+  {"show":"סָפוֹ","say":"saw-fo","kind":"made"},
   {"show":"אִפוֹ","say":"ee-fo","kind":"made"},
   {"show":"אִפוֹב","say":"ee-fov","kind":"made"},
   {"show":"אִפוֹג","say":"ee-fog","kind":"made"},
@@ -4443,6 +4710,11 @@ const BANK = {
   {"show":"תּוֹד","say":"tod","kind":"made"}
  ],
  "B:תוֹ": [
+  {"show":"נָתוֹ","say":"naw-so","kind":"made"},
+  {"show":"רָתוֹ","say":"raw-so","kind":"made"},
+  {"show":"לָתוֹ","say":"law-so","kind":"made"},
+  {"show":"מָתוֹ","say":"maw-so","kind":"made"},
+  {"show":"סָתוֹ","say":"saw-so","kind":"made"},
   {"show":"אִתוֹ","say":"ee-so","kind":"made"},
   {"show":"אִתוֹב","say":"ee-sov","kind":"made"},
   {"show":"אִתוֹג","say":"ee-sog","kind":"made"},
@@ -4462,6 +4734,11 @@ const BANK = {
   {"show":"בֻּט","say":"boot","kind":"made"}
  ],
  "B:בֻ": [
+  {"show":"נָבֻ","say":"naw-voo","kind":"made"},
+  {"show":"רָבֻ","say":"raw-voo","kind":"made"},
+  {"show":"לָבֻ","say":"law-voo","kind":"made"},
+  {"show":"מָבֻ","say":"maw-voo","kind":"made"},
+  {"show":"סָבֻ","say":"saw-voo","kind":"made"},
   {"show":"אִבֻב","say":"ee-voov","kind":"made"},
   {"show":"אִבֻג","say":"ee-voog","kind":"made"},
   {"show":"אִבֻד","say":"ee-vood","kind":"made"},
@@ -4513,6 +4790,9 @@ const BANK = {
   {"show":"כֻּז","say":"kooz","kind":"made"}
  ],
  "B:כֻ": [
+  {"show":"לָכֻלָ","say":"law-choo-law","kind":"made"},
+  {"show":"מָכֻלָ","say":"maw-choo-law","kind":"made"},
+  {"show":"סָכֻלָ","say":"saw-choo-law","kind":"made"},
   {"show":"אִכֻב","say":"ee-choov","kind":"made"},
   {"show":"אִכֻג","say":"ee-choog","kind":"made"},
   {"show":"אִכֻד","say":"ee-chood","kind":"made"},
@@ -4549,6 +4829,9 @@ const BANK = {
   {"show":"פֻּם","say":"poom","kind":"made"}
  ],
  "B:פֻ": [
+  {"show":"לָפֻלָ","say":"law-foo-law","kind":"made"},
+  {"show":"מָפֻלָ","say":"maw-foo-law","kind":"made"},
+  {"show":"סָפֻלָ","say":"saw-foo-law","kind":"made"},
   {"show":"אִפֻב","say":"ee-foov","kind":"made"},
   {"show":"אִפֻג","say":"ee-foog","kind":"made"},
   {"show":"אִפֻד","say":"ee-food","kind":"made"},
@@ -4589,6 +4872,10 @@ const BANK = {
   {"show":"תֻּז","say":"tooz","kind":"made"}
  ],
  "B:תֻ": [
+  {"show":"רָתֻ","say":"raw-soo","kind":"made"},
+  {"show":"לָתֻ","say":"law-soo","kind":"made"},
+  {"show":"סָתֻ","say":"saw-soo","kind":"made"},
+  {"show":"נָתֻ","say":"naw-soo","kind":"made"},
   {"show":"אִתֻב","say":"ee-soov","kind":"made"},
   {"show":"אִתֻג","say":"ee-soog","kind":"made"},
   {"show":"אִתֻד","say":"ee-sood","kind":"made"}
@@ -4600,6 +4887,11 @@ const BANK = {
   {"show":"בּוּט","say":"boot","kind":"made"}
  ],
  "B:בוּ": [
+  {"show":"נָבוּ","say":"naw-voo","kind":"made"},
+  {"show":"רָבוּ","say":"raw-voo","kind":"made"},
+  {"show":"לָבוּ","say":"law-voo","kind":"made"},
+  {"show":"מָבוּ","say":"maw-voo","kind":"made"},
+  {"show":"סָבוּ","say":"saw-voo","kind":"made"},
   {"show":"אִבוּ","say":"ee-voo","kind":"made"},
   {"show":"אִבוּב","say":"ee-voov","kind":"made"},
   {"show":"אִבוּג","say":"ee-voog","kind":"made"}
@@ -4648,6 +4940,12 @@ const BANK = {
   {"show":"כּוּז","say":"kooz","kind":"made"}
  ],
  "B:כוּ": [
+  {"show":"לָכוּלָ","say":"law-choo-law","kind":"made"},
+  {"show":"מָכוּלָ","say":"maw-choo-law","kind":"made"},
+  {"show":"סָכוּלָ","say":"saw-choo-law","kind":"made"},
+  {"show":"לָכוּ","say":"law-choo","kind":"made"},
+  {"show":"מָכוּ","say":"maw-choo","kind":"made"},
+  {"show":"סָכוּ","say":"saw-choo","kind":"made"},
   {"show":"אִכוּ","say":"ee-choo","kind":"made"},
   {"show":"אִכוּב","say":"ee-choov","kind":"made"},
   {"show":"אִכוּג","say":"ee-choog","kind":"made"},
@@ -4688,6 +4986,12 @@ const BANK = {
   {"show":"פּוּל","say":"pool","kind":"made"}
  ],
  "B:פוּ": [
+  {"show":"לָפוּלָ","say":"law-foo-law","kind":"made"},
+  {"show":"מָפוּלָ","say":"maw-foo-law","kind":"made"},
+  {"show":"סָפוּלָ","say":"saw-foo-law","kind":"made"},
+  {"show":"לָפוּ","say":"law-foo","kind":"made"},
+  {"show":"מָפוּ","say":"maw-foo","kind":"made"},
+  {"show":"סָפוּ","say":"saw-foo","kind":"made"},
   {"show":"אִפוּ","say":"ee-foo","kind":"made"},
   {"show":"אִפוּב","say":"ee-foov","kind":"made"},
   {"show":"אִפוּג","say":"ee-foog","kind":"made"},
@@ -4724,6 +5028,11 @@ const BANK = {
   {"show":"תּוּד","say":"tood","kind":"made"}
  ],
  "B:תוּ": [
+  {"show":"נָתוּ","say":"naw-soo","kind":"made"},
+  {"show":"רָתוּ","say":"raw-soo","kind":"made"},
+  {"show":"לָתוּ","say":"law-soo","kind":"made"},
+  {"show":"מָתוּ","say":"maw-soo","kind":"made"},
+  {"show":"סָתוּ","say":"saw-soo","kind":"made"},
   {"show":"אִתוּ","say":"ee-soo","kind":"made"},
   {"show":"אִתוּב","say":"ee-soov","kind":"made"},
   {"show":"אִתוּג","say":"ee-soog","kind":"made"},
@@ -4823,16 +5132,27 @@ const BANK = {
   {"show":"לָשַׁלָ","say":"law-sha-law","kind":"made"}
  ],
  "B:בַ": [
+  {"show":"נָבַ","say":"naw-vah","kind":"made"},
+  {"show":"רָבַ","say":"raw-vah","kind":"made"},
+  {"show":"לָבַ","say":"law-vah","kind":"made"},
+  {"show":"מָבַ","say":"maw-vah","kind":"made"},
+  {"show":"סָבַ","say":"saw-vah","kind":"made"},
   {"show":"לָבַלָ","say":"law-va-law","kind":"made"},
   {"show":"לָבַרָ","say":"law-va-raw","kind":"made"},
   {"show":"לָבַדָ","say":"law-va-daw","kind":"made"}
  ],
  "B:כַ": [
+  {"show":"מָכַלָ","say":"maw-cha-law","kind":"made"},
+  {"show":"סָכַלָ","say":"saw-cha-law","kind":"made"},
+  {"show":"נָכַלָ","say":"naw-cha-law","kind":"made"},
   {"show":"לָכַלָ","say":"law-cha-law","kind":"made"},
   {"show":"לָכַרָ","say":"law-cha-raw","kind":"made"},
   {"show":"לָכַדָ","say":"law-cha-daw","kind":"made"}
  ],
  "B:פַ": [
+  {"show":"מָפַלָ","say":"maw-fa-law","kind":"made"},
+  {"show":"סָפַלָ","say":"saw-fa-law","kind":"made"},
+  {"show":"נָפַלָ","say":"naw-fa-law","kind":"made"},
   {"show":"לָפַלָ","say":"law-fa-law","kind":"made"},
   {"show":"לָפַרָ","say":"law-fa-raw","kind":"made"},
   {"show":"לָפַדָ","say":"law-fa-daw","kind":"made"}
@@ -4843,10 +5163,17 @@ const BANK = {
   {"show":"לָשַׂרָ","say":"law-sa-raw","kind":"made"}
  ],
  "B:תָ": [
+  {"show":"לָתָ","say":"law-saw","kind":"made"},
+  {"show":"נָתָ","say":"naw-saw","kind":"made"},
+  {"show":"רָתָ","say":"raw-saw","kind":"made"},
   {"show":"לָתָלָ","say":"law-saw-law","kind":"made"},
   {"show":"לַתָ","say":"la-saw","kind":"made"}
  ],
  "B:תַ": [
+  {"show":"רָתַ","say":"raw-sah","kind":"made"},
+  {"show":"לָתַ","say":"law-sah","kind":"made"},
+  {"show":"סָתַ","say":"saw-sah","kind":"made"},
+  {"show":"נָתַ","say":"naw-sah","kind":"made"},
   {"show":"לָתַלָ","say":"law-sa-law","kind":"made"},
   {"show":"לָתַרָ","say":"law-sa-raw","kind":"made"},
   {"show":"לָתַדָ","say":"law-sa-daw","kind":"made"}

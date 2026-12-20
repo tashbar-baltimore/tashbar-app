@@ -73,8 +73,9 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Also done: Part D step 2: `n:closed` moved to the start of land 7 (then `n:kaf-sheva`, `n:sheva2`); every list before it ends open
   (LADDER, Built so far); two open library books. Fixer was a one-time script (not kept).
 - Also done: Part D (d:1, d:3:*, d:4, d:6-d:9; see LADDER Built so far). Lists from one-time generators (not kept).
-- Next (exact): Part E (`e:yud` said final Yud חַי; `e:mapik` לָהּ; `e:yo` יו; `e:mid` quiet א/ה inside; `e:ui` וּ vs וּי), each a
-  words lesson after `d:9`; then move `n:endpasach` (Part F) after them; then Part H (`h:mix`, timed rereading in ph:/ch:).
+- Also done: Part E (n:endyud, n:mapik, n:yo, e:mid, n:ui; LADDER). Soft-letter beats got open bank items (sim sweep).
+- Next (exact): Part H: `h:mix` (everything mixed) before `ph:0`, and timed rereading in the ph:/ch: lessons; then the rebbe list
+  (HANDOFF "For the rebbe") and the LANES row.
 - Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
 - Open: Part B/C words lessons have some open real words of other vowels (few open words exist; rebbe may add). rules.test needs @firebase/rules-unit-testing (not here).
 - For the rebbe: Part B order, Part D steps, rule examples, Part G as built, new word lists (course-items.js Part A/B1), recordings (LADDER 6).

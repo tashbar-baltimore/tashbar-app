@@ -165,7 +165,7 @@ About 109 steps (some are short). Shema's first line (with ה׳) stays the natur
   Alef sits in the Beis lesson, since no word is made of Alef alone; each: the letter with every nekudah in mixed order, then open words
   of it and the letters before it, real where one exists, made-up otherwise; a Vov never has Cholam, Kubutz or Shuruk as a letter),
   then `check:bridge`. Part C teaches nothing new, so the checkup asks no card for it.
-- The checkup asks one card a set (a strong reader to the Chumash: 86 cards; the sim cap is now 90, see sim-system.js).
+- The checkup asks one card a set (a strong reader to the Chumash: about 92 cards; the sim cap is now 95, see sim-system.js).
 - A Part's end check is its "Read to me" (plan section 7): every card is already marked Right / Not yet by a grown-up and no path
   marks a reading by itself, so no separate `listen:` lessons were added (they would make each Part a lesson longer for the same thing). Lands 4-9 are the old course, unchanged, until their part is built.
 - Look-alikes are their own skills (`TW:` ids, e.g. Veis or Chaf), taught in the `cmp:` lesson; a "point to" card with both of a taught
@@ -182,6 +182,13 @@ About 109 steps (some are short). Shema's first line (with ה׳) stays the natur
   here until Part E is built). Words come from the checked lists (the closed words taken out of lands 3-6 came back here) plus a
   few new real words (שָׁמַיִם, כּוֹכָבִים, יְרוּשָׁלַיִם ...) for the long words; made-up items only fill. `flu:D` is not a lesson:
   d:9's lines are the fluency round (reread a line), and the grown-up's buttons are the "Read to me".
+- **Part E built (2026-12-20):** after `n:sheva2`: `n:endyud` (a Yud at the end that is said: חַי, גּוֹי; mixed with לִי, מִי),
+  `n:mapik` (לָהּ, mixed with the quiet ה), `n:yo` (עָלָיו says aw-lawv; אָבִיו beside it), `e:mid` (quiet א and ה inside:
+  רֹאשׁ, יִשְׂרָאֵל; a words lesson, since "quiet" is already taught), `n:ui` (קָנוּי beside קָנוּ). The four rules are new skills
+  (RU:endyud, RU:mapik, RU:yo, RU:ui; course.js need()), so ids are `n:` like the other rule lessons, not `e:`. tools/item-check.js
+  and tests/check-reader2.js now read ָיו as "awv". Then `n:endpasach` (Part F) as before.
+- Soft-letter beats (כִ, פֶ, תוּ ...) never start a word, so before Part D their only bank items were closed; the bank now also has
+  open ones (לָכִלָ, מָתוּ ...) so a boy who forgets one gets it back before land 7.
 - Library: two books of open words, "He came, he ran" (opens with `n:quiet`) and "Who came?" (with Tzeirei and Segol); the
   closed-word books open with `n:closed`.
 - Aloud, whisper, think: built for the Kometz-Pasach sets and their first words (section 1); the multi-beat I-do model shows no names yet.

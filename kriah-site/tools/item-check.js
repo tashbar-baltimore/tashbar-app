@@ -34,6 +34,7 @@ function soundWord(w, katan){
     // the helper Yud and quiet letters
     if(c.b==='י' && !vm && !dot && prev && ['\u05B4','\u05B5','\u05B6'].includes(prev.v)){ prev.yud=true; continue; }
     if(c.b==='י' && !vm && !dot && last && prev && prev.v==='\u05B7'){ prev.ai=true; continue; }
+    if(c.b==='י' && !vm && !dot && !last && prev && prev.v==='\u05B8' && i+1===cs.length-1 && cs[i+1].b==='ו' && !cs[i+1].m) continue;   // ָיו at the end says awv (אֵלָיו: ay-lawv)
     if((c.b==='א' || (c.b==='ה' && !dot)) && !vm && i>0){ if(last || prev.v) { prev.quiet=(prev.quiet||'')+c.b; continue; } }
     // Pasach at the end under Ches, Ayin (or Hei with a dot)
     if(last && vm==='\u05B7' && (c.b==='ח' || c.b==='ע' || (c.b==='ה' && dot)) && i>0){ U.push({c:'', v:'\u05B7', vk:'endpasach', end:cons}); continue; }

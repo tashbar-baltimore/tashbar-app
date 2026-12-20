@@ -68,7 +68,7 @@ const done = B => !!(B.S.course && B.S.course.done && B.S.course.done[C.SEQ[C.SE
 const run = (B, max, opts) => { for(let d=1; d<=max && !done(B); d++) day(B, d, opts); return B; };
 
 /* 1-3, 7: a boy who never errs, twice */
-const A = run(boy('Never-errs'), 100), A2 = run(boy('Never-errs-again'), 100);
+const A = run(boy('Never-errs'), 110), A2 = run(boy('Never-errs-again'), 110);   // the course is 102 lessons (LADDER 2026-12-20, Parts D and E)
 ok(done(A), 'Never-errs did not finish: ' + A.log.filter(x=>x.endsWith('-')).slice(0,4).join(' '));
 ok(A.log.length===SEQ.length, `Never-errs took ${A.log.length} days for ${SEQ.length} lessons`);
 ok(!A.repairs.length, 'Never-errs got a repair lesson');
@@ -96,12 +96,13 @@ for(const [id, code] of [['N:kometz','NTWIN:kometz|pasach'],['N:pasach','NTWIN:k
 /* 4c. EVERY skill, forgotten: three days after its lesson he starts misreading it (the grown-up taps "Something else"), until it is repaired.
    Run with SIM_SWEEP=1 (tests/run.js does): every skill forgotten must be found within 3 days and repaired. */
 const SWEPT = {n:0, never:[]};
-if(process.env.SIM_SWEEP){ const skills = [...new Set(SEQ.flatMap(s=>s.teaches||[]))].filter(id=>!/^PH:/.test(id)), slow = [];
+if(process.env.SIM_SWEEP){ const skills = [...new Set(SEQ.flatMap(s=>s.teaches||[]))].filter(id=>!/^PH:/.test(id) && (!process.env.SIM_ONLY || process.env.SIM_ONLY.split(',').includes(id))), slow = [];   // SIM_ONLY=B:קוּ: sweep only those
   for(const id of skills){ const from = C.teachOf(id)+4;
     const B = run(boy('Forgets '+id, {slip:(x, d, B) => x===id && d>=from && !B.fix ? '?' : null, fixed:(x, d, B) => { if(x===id || (/^B:/.test(x) && C.skillsOf(x.slice(2)).has(id))) B.fix = 1; }}), 200, {quiet:true});   // a repair of a beat (מֵ) also re-teaches its letter and nekudah
     if(B.miss[id]==null){ const d0 = B.log.length; for(let d=d0+1; d<=d0+14 && B.miss[id]==null; d++) day(B, d, {quiet:true}); }   // forgotten after the course ended: he keeps coming; his warm-ups must find it
     if(B.miss[id]==null){ SWEPT.never.push(id); continue; } SWEPT.n++;   // never read again after its lesson: nothing to find (the check below catches a skill that is never read)
     const days0 = B.log.length; for(let d=days0+1; d<=days0+4 && B.back[id]==null; d++) day(B, d, {quiet:true});   // a slip in the very last lesson: the warm-ups after the course still find it (REVIEW)
+    if(process.env.SIM_ONLY) console.log(id, 'miss', B.miss[id], 'back', B.back[id], B.log.slice(B.miss[id]-1, (B.back[id]||B.miss[id])+1).join(' '), '| repairs', B.repairs.map(r=>r.id+'@'+r.day).join(','));
     ok(B.back[id]!=null && B.back[id]-B.miss[id] <= 3, `forgets ${id}: slipped day ${B.miss[id]}, came back day ${B.back[id]}`, 'sweepback'+id);
     ok(done(B), `forgets ${id}: never finished (${B.log.slice(-2).join(' ')}; repairs ${B.repairs.map(r=>r.id).join(',')})`, 'sweepdone'+id);
     if(days0 > SEQ.length+12) slow.push(id+' '+days0); }
@@ -168,7 +169,7 @@ for(const [k, gap, want] of [['ph:2','L:ו','ph:1'], ['n:endpasach','L:ך','n:ka
 // (4d) a re-ask is never the very same card; a strong reader is done in at most 80 cards
 { const r = placeRun(it=>!['siddur','chumash'].includes(it.sec) || it.again);
   ok(r.seen.filter(x=>x.again).every(a => !r.seen.some(x=>!x.again && x.skill===a.skill && x.show===a.show)), 'a re-ask showed the same card again');
-  for(const k of [atId('n:kubutz+shuruk'), atId('ch:0'), SEQ.length-1]){ const q = placeRun(it=>pReads(knowsBefore(k),it)); ok(q.n <= 90, `a boy who reads to ${SEQ[k].id} took ${q.n} cards (about 2 minutes: at most 90)`);   /* 80 until 2026-12-20; the 2.0 plan (LADDER.md) adds Part B sets and side-by-side lessons the checkup must each find (one card a set: skipping a set misplaced a boy weak in it, tried and reverted): 86 with steps 1-3 */ } PLACE5B++; }
+  for(const k of [atId('n:kubutz+shuruk'), atId('ch:0'), SEQ.length-1]){ const q = placeRun(it=>pReads(knowsBefore(k),it)); ok(q.n <= 95, `a boy who reads to ${SEQ[k].id} took ${q.n} cards (about 2 minutes: at most 95)`);   /* 90 until Part E (2026-12-20: four new ending rules, a card each); 80 until 2026-12-20; the 2.0 plan (LADDER.md) adds Part B sets and side-by-side lessons the checkup must each find (one card a set: skipping a set misplaced a boy weak in it, tried and reverted): 86 with steps 1-3 */ } PLACE5B++; }
 // (5) starting earlier, by the grown-up's choice, before the hole: no repair (he meets Veis in its lesson)
 { const B = boy('Earlier start'); Y.placeApply(B.S, 1, 1, 'L:ב'); ok(!Y.today(B.S, 2).repair, 'a start before the hole still repairs it first'); }
 

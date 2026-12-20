@@ -19,6 +19,10 @@ const RULES = {   // the reading rules, in a boy's words (what the General says)
   sheva:    {name:'Sheva at the start', hint:'A tiny quick sound', line:'A Sheva at the start is a tiny quick sound: בְּרָכָה says "b\'raw-chaw".', ex:'בְּרָכָה'},
   sheva2:   {name:'The quiet Sheva', hint:'Sheva stops the beat', line:'A Sheva in the middle, after a short sound, closes the beat: מִצְוָה says "mitz-vaw". Not before the same letter: הַלְלוּ says "ha-l\'loo". Not under a letter with a dot that works twice: that comes in the dot lesson.', ex:'מִצְוָה'},
   chataf:   {name:'Chataf', hint:'A quick short sound', line:'Two dots next to a nekudah: say that nekudah, very quick. אֲנִי says "a-nee".', ex:'אֲנִי'},
+  endyud:   {name:'A Yud at the end that is said', hint:'The Yud says y', line:'A Yud at the end after Pasach, Kometz or Cholam is said: חַי says "chai".', ex:'חַי'},
+  mapik:    {name:'A Hei with a dot at the end', hint:'Say the h', line:'A Hei with a dot inside, at the end, is said: לָהּ says "lawh". With no dot it stays quiet.', ex:'לָהּ'},
+  yo:       {name:'Kometz, Yud and Vov at the end', hint:'It says awv', line:'Kometz, then Yud and Vov at the end, says "awv": עָלָיו says "aw-lawv".', ex:'עָלָיו'},
+  ui:       {name:'Shuruk and a Yud at the end', hint:'It says ooy', line:'A Shuruk with a Yud after it says "ooy": קָנוּי says "kaw-nooy".', ex:'קָנוּי'},
   endpasach:{name:'Pasach at the end', hint:'Ah before the end', line:'A Pasach under the last Ches or Ayin, after an ee, ay, o or oo sound, is said first: רוּחַ says "roo-ach".', ex:'רוּחַ'},
   dagesh:   {name:'The dot that works twice', hint:'The dot works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw". After a Sheva it does not: מִדְבָּר says "mid-bawr". A Sheva under that dotted letter is said: דִּבְּרוּ says "dib-b\'roo". A dot in a Vav with no nekudah is a Shuruk (וּ); צִוָּה says "tziv-vaw".', ex:'אִמָּא'},
   katan:    {name:'Kometz Katan', hint:'Short Kometz says o', line:'In some words the Kometz is short and says "o": כָּל says "kol".', ex:'כָּל'}
@@ -44,6 +48,11 @@ function need(word){
       if(b==='ו' && m.includes('ֹ') && !/[ְ-ָֻ]/.test(m)){ N.add('cholamvav'); N.add('cholam'); return; }
       if(b==='ו' && dot && !/[ְ-ֹֻ]/.test(m)){ N.add('shuruk'); return; }               // וּ
       if(b==='י' && !v && !dot && pv && ['chirik','tzeirei','segol'].includes(pv)){ N.add('yud'); return; }   // the helper Yud
+      if(b==='י' && !v && !dot && last && prev && prev.b==='ו' && prev.m.includes('\u05BC') && !/[\u05B0-\u05BB]/.test(prev.m)){ N.add('ui'); return; }   // וּי says ooy (Part E)
+      if(b==='י' && !v && !dot && last && pv && ['pasach','kometz','cholam'].includes(pv)){ N.add('endyud'); return; }   // a Yud at the end that is said: חַי, גּוֹי (Part E)
+      if(b==='י' && !v && !dot && i+1===cs.length-1 && cs[i+1].b==='ו' && !cs[i+1].m && pv==='kometz'){ N.add('yo'); return; }   // ָיו says awv (Part E)
+      if(b==='ו' && last && !m && prev && prev.b==='י' && !prev.m && i>=2 && vowelOf(cs[i-2].m)==='kometz') return;
+      if(b==='ה' && dot && last){ N.add('mapik'); return; }   // a Hei with a dot at the end is said: לָהּ (Part E)
       if((b==='א'||b==='ה') && !v && !dot && i>0){ N.add('quiet'); return; }                          // quiet at the end (or in the middle)
       let id = b;
       if(b==='ש') id = m.includes('ׂ') ? 'שׂ' : 'שׁ';
@@ -180,6 +189,12 @@ const SEQ = [
   {u:7, key:'d:8', n:[], words:true, part:'D', t:'Longer words', hook:'Long words! Open or closed at the end?'},   // D8: three beats and more, open ones mixed in
   {u:7, key:'d:9', n:[], words:true, part:'D', t:'Closed words together', hook:'Read them together, like a sentence!'},   // D9: short lines of real words
   L(7, 'sheva2', 'Sheva stops the beat!'),
+  // Part E: special endings (LADDER land 7)
+  L(7, 'endyud', 'A Yud at the end can talk: chai!'),
+  L(7, 'mapik',  'A Hei with a dot says h!'),
+  L(7, 'yo',     'Aw, Yud, Vov: it says awv!'),
+  {u:7, key:'e:mid', n:[], words:true, part:'E', t:'Quiet in the middle', hook:'Shhh! Alef and Hei can hide in the middle too.'},   // e:mid: quiet א and ה inside a word (already a skill: quiet), its own words
+  L(7, 'ui',     'Oo, or ooy? Look for the Yud!'),
   L(7, 'endpasach', 'Pasach at the end comes first: roo-ach!'),
   L(7, 'dagesh',    'A dot that works twice!'),
   L(7, 'katan',     'A secret: sometimes Kometz says o.'),
@@ -224,7 +239,10 @@ const WORDS = [
  ['שְׁמַע','sh\'ma','hear'],['בְּרָכָה','b\'raw-chaw','a bracha'],['מֶלֶךְ','me-lech','a king'],['בָּרוּךְ','baw-rooch','blessed'],['מִצְוָה','mitz-vaw','a mitzvah'],['יִשְׂרָאֵל','Yis-raw-ayl','Yisrael'],
  ['תְּפִלָּה','t\'fil-law','tefillah'],['מִדְבָּר','mid-bawr','the midbar'],['שֻׁלְחָן','shool-chawn','a table'],['זְמַן','z\'man','time'],['שִׂמְחָה','sim-chaw','joy'],['חֹשֶׁךְ','cho-shech','darkness'],['דֶּרֶךְ','de-rech','a road'],['לְךָ','l\'chaw','to you'],
  ['אֲנִי','a-nee','I'],['אֲשֶׁר','a-sher','that'],['אֱמֶת','e-mes','truth'],['חֲנֻכָּה','Cha-nook-kaw','Chanukah'],['אַהֲרֹן','A-ha-ron','Aharon'],['רוּחַ','roo-ach','the wind'],['תַּפּוּחַ','tap-poo-ach','an apple'],
- ['שָׂמֵחַ','saw-may-ach','happy'],['כָּל','kol','all'],['חָכְמָה','choch-maw','wisdom']
+ ['שָׂמֵחַ','saw-may-ach','happy'],['כָּל','kol','all'],['חָכְמָה','choch-maw','wisdom'],
+ // Part E rule words (the checkup asks 4 real words a rule)
+ ['חַי','chai','alive'],['דַּי','dai','enough'],['גּוֹי','goy','a nation'],['שַׁי','shai','a gift'],['לָהּ','lawh','to her'],['בָּהּ','bawh','in her'],['שְׁמָהּ',"sh'mawh",'her name'],['יָדָהּ','yaw-dawh','her hand'],
+ ['עָלָיו','aw-lawv','on him'],['אֵלָיו','ay-lawv','to him'],['יָדָיו','yaw-dawv','his hands'],['בָּנָיו','baw-nawv','his sons'],['קָנוּי','kaw-nooy','bought'],['בָּנוּי','baw-nooy','built'],['רָאוּי','raw-ooy','right for it'],['גָּלוּי','gaw-looy','open'],
 ].map(([w,say,mean])=>({show:w, say, mean, real:true}));
 /* a picture for a real word (order KRIAH-WORDS-1, art kk-word-*): shown after he reads it, so the word means something to him */
 const WPIC = {'the mon in the midbar':'mon','a mountain':'mountain','hail':'hail','a river':'river','a fish':'fish','dew':'dew','a basket':'basket','a gate':'gate','a boy':'boy','a garden':'garden','the sea':'sea','a hand':'hand','challah':'challah','matzah':'matzah','Abba':'abba','Zaidy':'zaidy','a hook':'hook','a song':'song','a man':'man','milk':'milk','gold':'gold','a spoon':'spoon','an elephant':'elephant','a nose':'nose','it flies':'flies','the bimah':'bimah','bread':'bread','a child':'child','a dog':'dog','rain':'rain','a tree':'tree','a sefer':'sefer','a house':'house','Shabbos':'shabbos','meat':'meat','a field':'field','Pesach':'pesach','a chair':'chair','a door':'door','fire':'fire','a foot':'foot','clothes':'clothes','Torah':'torah','a tent':'tent','a shofar':'shofar','a sukkah':'sukkah','Purim':'purim','a strawberry':'strawberry','a market':'market','a king':'king','a table':'table','the midbar':'midbar','a road':'road','Chanukah':'chanukah','the wind':'wind','an apple':'apple','happy':'happy','light':'light','darkness':'darkness','hot':'hot','cold':'cold','tefillah':'tefillah'};
@@ -303,7 +321,7 @@ const uses = (it, t) => t==='dagesh' ? DOUBLE(it.show) : need(it.show).has(t);
    checkup's own ids in brain.js, so a brain.js item and a course item that read the same thing are the same skill.
    SEQ[i].teaches: the skills lesson i teaches (its gate needs each one read right in it); SEQ[i].beats: the beats that
    become readable in lesson i (tracked whenever he reads them, warmed up when they slip). */
-const RULE_T = new Set(['closed','quiet','yud','sheva','sheva2','kaf-sheva','chataf','endpasach','dagesh','katan']);
+const RULE_T = new Set(['closed','quiet','yud','sheva','sheva2','kaf-sheva','chataf','endyud','mapik','yo','ui','endpasach','dagesh','katan']);
 const nfc = x => String(x).normalize('NFC');
 function sid(t){ if(RULE_T.has(t)) return 'RU:'+t; if(NEK[t] || t==='cholamvav') return 'N:'+t; if(V[t]!==undefined) return 'L:'+nfc(t); return null; }
 const lid = c => { const {b,m}=c; if(b==='ש') return m.includes('\u05C2') ? 'שׂ' : 'שׁ'; if('בכפת'.includes(b) && m.includes('\u05BC')) return b+'\u05BC'; return b; };

@@ -2061,8 +2061,8 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
 | אֹ | o | Alef Cholam | beat |
-| אֹהֶלָ | o-he-law | Alef Cholam, Hei Segol, Lamed Kometz | made-up |
-| בֹּקֶרָ | bo-ke-raw | Beis Cholam, Kuf Segol, Reish Kometz | made-up |
+| אֹגָ | o-gaw | Alef Cholam, Gimmel Kometz | made-up |
+| בֹּדָ | bo-daw | Beis Cholam, Daled Kometz | made-up |
 
 **We do**
 
@@ -2079,11 +2079,11 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | דֹּ · הֹ · זֹ | do ho zo | Daled with a dot Cholam / Hei Cholam / Zayin Cholam | row |
 | חֹ · טֹ · אֹ | cho to o | Ches Cholam / Tes Cholam / Alef Cholam | row |
 | אֹ · אָ | o | answer: Alef Cholam (Which one says "o"?) | point to |
-| חֹדֶשָׁ | cho-de-shaw | Ches Cholam, Daled Segol, Shin Kometz | made-up |
-| אֹכֶלָ | o-che-law | Alef Cholam, Chaf Segol, Lamed Kometz | made-up |
+| חֹטָ | cho-taw | Ches Cholam, Tes Kometz | made-up |
+| אֹדָ | o-daw | Alef Cholam, Daled Kometz | made-up |
 | דֹּזָ | do-zaw | Daled with a dot Cholam, Zayin Kometz | made-up |
 | חֹגָ | cho-gaw | Ches Cholam, Gimmel Kometz | made-up |
-| גֹּדֶלָ | go-de-law | Gimmel with a dot Cholam, Daled Segol, Lamed Kometz | made-up |
+| גֹּלָ | go-law | Gimmel with a dot Cholam, Lamed Kometz | made-up |
 
 **Check**
 
@@ -2091,7 +2091,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 |---|---|---|---|
 | זֹ | zo | Zayin Cholam | beat |
 | טֹ | to | Tes Cholam | beat |
-| חֹמֶשָׁ | cho-me-shaw | Ches Cholam, Mem Segol, Shin Kometz | made-up |
+| טֹבָ | to-vaw | Tes Cholam, Veis Kometz | made-up |
 | בֹּ · בִּ | bo | answer: Beis Cholam (Which one says "bo"?) | point to |
 | הֹדָ | ho-daw | Hei Cholam, Daled Kometz | made-up |
 | אֹטֶ | o-teh | Alef Cholam, Tes Segol | made-up |
@@ -4362,7 +4362,272 @@ Ears only: the grown-up says the words (course.js EAR).
 | שִׂמְחָה | sim-chaw (joy) | Sin Chirik, Mem Sheva, Ches Kometz, Hei | real word |
 | תַּלְמִיד | tal-meed (a talmid) | Tov Pasach, Lamed Sheva, Mem Chirik, Yud, Daled | real word |
 
-## 84. Pasach at the end (`n:endpasach`)
+## 84. A Yud at the end that is said (`n:endyud`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| חַי | chai (alive) | Ches Pasach, Yud | real word |
+| דַּי | dai (enough) | Daled with a dot Pasach, Yud | real word |
+| גּוֹי | goy (a nation) | Gimmel with a dot, Cholam (Vov with a dot on top), Yud | real word |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| עָלַי | aw-lai (on me) | Ayin Kometz, Lamed Pasach, Yud | real word |
+| אוֹי | oy (oy) | Alef, Cholam (Vov with a dot on top), Yud | real word |
+| לַי | lai | Lamed Pasach, Yud | made-up |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| שַׁי | shai (a gift) | Shin Pasach, Yud | real word |
+| סִינַי | see-nai (Sinai) | Samech Chirik, Yud, Nun Pasach, Yud | real word |
+| יָדַי | yaw-dai (my hands) | Yud Kometz, Daled Pasach, Yud | real word |
+| לִי | lee (to me) | Lamed Chirik, Yud | real word |
+| עֵינַי | ay-nai (my eyes) | Ayin Tzeirei, Yud, Nun Pasach, Yud | real word |
+| מוֹי | moy | Mem, Cholam (Vov with a dot on top), Yud | made-up |
+| אַחֲרַי | a-cha-rai (after me) | Alef Pasach, Ches Chataf Pasach, Reish Pasach, Yud | real word |
+| מִי | mee (who) | Mem Chirik, Yud | real word |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בָּנַי | baw-nai (my sons) | Beis Kometz, Nun Pasach, Yud | real word |
+| לְפָנַי | l'faw-nai (in front of me) | Lamed Sheva, Fei Kometz, Nun Pasach, Yud | real word |
+| בִּי | bee (in me) | Beis Chirik, Yud | real word |
+| תַּי | tai | Tov Pasach, Yud | made-up |
+| אֵלַי | ay-lai (to me) | Alef Tzeirei, Lamed Pasach, Yud | real word |
+| רוֹי | roy | Reish, Cholam (Vov with a dot on top), Yud | made-up |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| רַגְלַי | rag-lai (my feet) | Reish Pasach, Gimmel Sheva, Lamed Pasach, Yud | real word |
+| בַּי | bai | Beis Pasach, Yud | made-up |
+| כִּי | kee (because) | Kaf Chirik, Yud | real word |
+| נוֹי | noy | Nun, Cholam (Vov with a dot on top), Yud | made-up |
+| פַּי | pai | Pei Pasach, Yud | made-up |
+| חַי | chai (alive) | Ches Pasach, Yud | real word |
+
+## 85. A Hei with a dot at the end (`n:mapik`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| לָהּ | lawh (to her) | Lamed Kometz, Hei with a dot | real word |
+| בָּהּ | bawh (in her) | Beis Kometz, Hei with a dot | real word |
+| שְׁמָהּ | sh'mawh (her name) | Shin Sheva, Mem Kometz, Hei with a dot | real word |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| יָדָהּ | yaw-dawh (her hand) | Yud Kometz, Daled Kometz, Hei with a dot | real word |
+| מָה | maw (what) | Mem Kometz, Hei | real word |
+| סָהּ | sawh | Samech Kometz, Hei with a dot | made-up |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בֵּיתָהּ | bay-sawh (her house) | Beis Tzeirei, Yud, Sov Kometz, Hei with a dot | real word |
+| שָׁנָה | shaw-naw (a year) | Shin Kometz, Nun Kometz, Hei | real word |
+| אַרְצָהּ | ar-tzawh (her land) | Alef Pasach, Reish Sheva, Tzadik Kometz, Hei with a dot | real word |
+| רָהּ | rawh | Reish Kometz, Hei with a dot | made-up |
+| בְּנָהּ | b'nawh (her son) | Beis Sheva, Nun Kometz, Hei with a dot | real word |
+| יָפָה | yaw-faw (nice) | Yud Kometz, Fei Kometz, Hei | real word |
+| נָהּ | nawh | Nun Kometz, Hei with a dot | made-up |
+| תּוֹרָה | to-raw (the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei | real word |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| לָהּ | lawh (to her) | Lamed Kometz, Hei with a dot | real word |
+| עוּגָה | oo-gaw (a cake) | Ayin, Shuruk (Vov with a dot inside), Gimmel Kometz, Hei | real word |
+| דָּהּ | dawh | Daled with a dot Kometz, Hei with a dot | made-up |
+| שְׁמָהּ | sh'mawh (her name) | Shin Sheva, Mem Kometz, Hei with a dot | real word |
+| טָהּ | tawh | Tes Kometz, Hei with a dot | made-up |
+| שֵׁנָה | shay-naw (sleep) | Shin Tzeirei, Nun Kometz, Hei | real word |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בָּהּ | bawh (in her) | Beis Kometz, Hei with a dot | real word |
+| גָּהּ | gawh | Gimmel with a dot Kometz, Hei with a dot | made-up |
+| יָדָהּ | yaw-dawh (her hand) | Yud Kometz, Daled Kometz, Hei with a dot | real word |
+| טוֹבָה | to-vaw (good) | Tes, Cholam (Vov with a dot on top), Veis Kometz, Hei | real word |
+| זָהּ | zawh | Zayin Kometz, Hei with a dot | made-up |
+| בְּרָכָה | b'raw-chaw (a bracha) | Beis Sheva, Reish Kometz, Chaf Kometz, Hei | real word |
+
+## 86. Kometz, Yud and Vov at the end (`n:yo`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| עָלָיו | aw-lawv (on him) | Ayin Kometz, Lamed Kometz, Yud, Vov | real word |
+| אֵלָיו | ay-lawv (to him) | Alef Tzeirei, Lamed Kometz, Yud, Vov | real word |
+| יָדָיו | yaw-dawv (his hands) | Yud Kometz, Daled Kometz, Yud, Vov | real word |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בָּנָיו | baw-nawv (his sons) | Beis Kometz, Nun Kometz, Yud, Vov | real word |
+| אָבִיו | aw-veev (his father) | Alef Kometz, Veis Chirik, Yud, Vov | real word |
+| סָיו | sawv | Samech Kometz, Yud, Vov | made-up |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| עֵינָיו | ay-nawv (his eyes) | Ayin Tzeirei, Yud, Nun Kometz, Yud, Vov | real word |
+| אֶחָיו | e-chawv (his brothers) | Alef Segol, Ches Kometz, Yud, Vov | real word |
+| לְפָנָיו | l'faw-nawv (in front of him) | Lamed Sheva, Fei Kometz, Nun Kometz, Yud, Vov | real word |
+| תָּיו | tawv | Tov Kometz, Yud, Vov | made-up |
+| דְּבָרָיו | d'vaw-rawv (his words) | Daled with a dot Sheva, Veis Kometz, Reish Kometz, Yud, Vov | real word |
+| אָבִיו | aw-veev (his father) | Alef Kometz, Veis Chirik, Yud, Vov | real word |
+| מָיו | mawv | Mem Kometz, Yud, Vov | made-up |
+| רַגְלָיו | rag-lawv (his feet) | Reish Pasach, Gimmel Sheva, Lamed Kometz, Yud, Vov | real word |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| עֲבָדָיו | a-vaw-dawv (his servants) | Ayin Chataf Pasach, Veis Kometz, Daled Kometz, Yud, Vov | real word |
+| עָלָיו | aw-lawv (on him) | Ayin Kometz, Lamed Kometz, Yud, Vov | real word |
+| לָיו | lawv | Lamed Kometz, Yud, Vov | made-up |
+| אַחֲרָיו | a-cha-rawv (after him) | Alef Pasach, Ches Chataf Pasach, Reish Kometz, Yud, Vov | real word |
+| נָיו | nawv | Nun Kometz, Yud, Vov | made-up |
+| יָדָיו | yaw-dawv (his hands) | Yud Kometz, Daled Kometz, Yud, Vov | real word |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אֵלָיו | ay-lawv (to him) | Alef Tzeirei, Lamed Kometz, Yud, Vov | real word |
+| דָּיו | dawv | Daled with a dot Kometz, Yud, Vov | made-up |
+| בָּנָיו | baw-nawv (his sons) | Beis Kometz, Nun Kometz, Yud, Vov | real word |
+| רָיו | rawv | Reish Kometz, Yud, Vov | made-up |
+| עֵינָיו | ay-nawv (his eyes) | Ayin Tzeirei, Yud, Nun Kometz, Yud, Vov | real word |
+| זָיו | zawv | Zayin Kometz, Yud, Vov | made-up |
+
+## 87. Quiet in the middle (`e:mid`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| רֹאשׁ | rosh (a head) | Reish Cholam, Alef, Shin | real word |
+| צֹאן | tzon (sheep) | Tzadik Cholam, Alef, Nun sofis | real word |
+| מְאֹד | m'od (very) | Mem Sheva, Alef Cholam, Daled | real word |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| יִשְׂרָאֵל | yis-raw-ayl (Yisrael) | Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | real word |
+| בָּאִים | baw-eem (coming) | Beis Kometz, Alef Chirik, Yud, Mem sofis | real word |
+| לֵאמֹר | lay-mor (saying) | Lamed Tzeirei, Alef, Mem Cholam, Reish | real word |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| רִאשׁוֹן | ree-shon (first) | Reish Chirik, Alef, Shin, Cholam (Vov with a dot on top), Nun sofis | real word |
+| שׁוֹאֵל | sho-ayl (asks) | Shin, Cholam (Vov with a dot on top), Alef Tzeirei, Lamed | real word |
+| קוֹרֵא | ko-ray (reads) | Kuf, Cholam (Vov with a dot on top), Reish Tzeirei, Alef | real word |
+| בְּרֵאשִׁית | b'ray-shees (Bereishis) | Beis Sheva, Reish Tzeirei, Alef, Shin Chirik, Yud, Sov | real word |
+| מְלָאכָה | m'law-chaw (work) | Mem Sheva, Lamed Kometz, Alef, Chaf Kometz, Hei | real word |
+| יֹאמַר | yo-mar (he will say) | Yud Cholam, Alef, Mem Pasach, Reish | real word |
+| רָאשֵׁי | raw-shay (the heads of) | Reish Kometz, Alef, Shin Tzeirei, Yud | real word |
+| תֹּאמַר | to-mar (you will say) | Tov Cholam, Alef, Mem Pasach, Reish | real word |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| רֹאשׁ | rosh (a head) | Reish Cholam, Alef, Shin | real word |
+| מְאֹד | m'od (very) | Mem Sheva, Alef Cholam, Daled | real word |
+| יִשְׂרָאֵל | yis-raw-ayl (Yisrael) | Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | real word |
+| זֹאת | zos (this) | Zayin Cholam, Alef, Sov | real word |
+| נֹאמַר | no-mar (we will say) | Nun Cholam, Alef, Mem Pasach, Reish | real word |
+| צֹאן | tzon (sheep) | Tzadik Cholam, Alef, Nun sofis | real word |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| לֵאמֹר | lay-mor (saying) | Lamed Tzeirei, Alef, Mem Cholam, Reish | real word |
+| בָּאִים | baw-eem (coming) | Beis Kometz, Alef Chirik, Yud, Mem sofis | real word |
+| קוֹרֵא | ko-ray (reads) | Kuf, Cholam (Vov with a dot on top), Reish Tzeirei, Alef | real word |
+| רִאשׁוֹן | ree-shon (first) | Reish Chirik, Alef, Shin, Cholam (Vov with a dot on top), Nun sofis | real word |
+| מְלָאכָה | m'law-chaw (work) | Mem Sheva, Lamed Kometz, Alef, Chaf Kometz, Hei | real word |
+| בְּרֵאשִׁית | b'ray-shees (Bereishis) | Beis Sheva, Reish Tzeirei, Alef, Shin Chirik, Yud, Sov | real word |
+
+## 88. Shuruk and a Yud at the end (`n:ui`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| קָנוּי | kaw-nooy (bought) | Kuf Kometz, Nun, Shuruk (Vov with a dot inside), Yud | real word |
+| בָּנוּי | baw-nooy (built) | Beis Kometz, Nun, Shuruk (Vov with a dot inside), Yud | real word |
+| רָאוּי | raw-ooy (right for it) | Reish Kometz, Alef, Shuruk (Vov with a dot inside), Yud | real word |
+
+**We do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| קָנוּ | kaw-noo (they bought) | Kuf Kometz, Nun, Shuruk (Vov with a dot inside) | real word |
+| גָּלוּי | gaw-looy (open) | Gimmel with a dot Kometz, Lamed, Shuruk (Vov with a dot inside), Yud | real word |
+| לָמוּי | law-mooy | Lamed Kometz, Mem, Shuruk (Vov with a dot inside), Yud | made-up |
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| עָשׂוּי | aw-sooy (made) | Ayin Kometz, Sin, Shuruk (Vov with a dot inside), Yud | real word |
+| בָּנוּ | baw-noo (they built) | Beis Kometz, Nun, Shuruk (Vov with a dot inside) | real word |
+| פָּנוּי | paw-nooy (free) | Pei Kometz, Nun, Shuruk (Vov with a dot inside), Yud | real word |
+| רָאוּ | raw-oo (they saw) | Reish Kometz, Alef, Shuruk (Vov with a dot inside) | real word |
+| אָפוּי | aw-fooy (baked) | Alef Kometz, Fei, Shuruk (Vov with a dot inside), Yud | real word |
+| סָדוּי | saw-dooy | Samech Kometz, Daled, Shuruk (Vov with a dot inside), Yud | made-up |
+| שָׁרוּ | shaw-roo (they sang) | Shin Kometz, Reish, Shuruk (Vov with a dot inside) | real word |
+| צָפוּי | tzaw-fooy (expected) | Tzadik Kometz, Fei, Shuruk (Vov with a dot inside), Yud | real word |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| קָנוּי | kaw-nooy (bought) | Kuf Kometz, Nun, Shuruk (Vov with a dot inside), Yud | real word |
+| עָשׂוּ | aw-soo (they did) | Ayin Kometz, Sin, Shuruk (Vov with a dot inside) | real word |
+| בָּנוּי | baw-nooy (built) | Beis Kometz, Nun, Shuruk (Vov with a dot inside), Yud | real word |
+| תָּמוּי | taw-mooy | Tov Kometz, Mem, Shuruk (Vov with a dot inside), Yud | made-up |
+| קָנוּ | kaw-noo (they bought) | Kuf Kometz, Nun, Shuruk (Vov with a dot inside) | real word |
+| רָצוּי | raw-tzooy (wanted) | Reish Kometz, Tzadik, Shuruk (Vov with a dot inside), Yud | real word |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| גָּלוּי | gaw-looy (open) | Gimmel with a dot Kometz, Lamed, Shuruk (Vov with a dot inside), Yud | real word |
+| רָאוּ | raw-oo (they saw) | Reish Kometz, Alef, Shuruk (Vov with a dot inside) | real word |
+| חָבוּי | chaw-vooy (hidden) | Ches Kometz, Veis, Shuruk (Vov with a dot inside), Yud | real word |
+| פָּנוּי | paw-nooy (free) | Pei Kometz, Nun, Shuruk (Vov with a dot inside), Yud | real word |
+| בָּנוּ | baw-noo (they built) | Beis Kometz, Nun, Shuruk (Vov with a dot inside) | real word |
+| אָפוּי | aw-fooy (baked) | Alef Kometz, Fei, Shuruk (Vov with a dot inside), Yud | real word |
+
+## 89. Pasach at the end (`n:endpasach`)
 
 **I do (the guide shows)**
 
@@ -4414,7 +4679,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | לֵחַ | lay-ach | Lamed Tzeirei, Ches Pasach | made-up |
 | נוּחַ | noo-ach | Nun, Shuruk (Vov with a dot inside), Ches Pasach | made-up |
 
-## 85. The dot that works twice (`n:dagesh`)
+## 90. The dot that works twice (`n:dagesh`)
 
 **I do (the guide shows)**
 
@@ -4465,7 +4730,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | צַדִּיק | tzad-deek (a tzaddik) | Tzadik Pasach, Daled with a dot Chirik, Yud, Kuf | real word |
 | שַׁבָּת | shab-baws (Shabbos) | Shin Pasach, Beis Kometz, Sov | real word |
 
-## 86. Kometz Katan (`n:katan`)
+## 91. Kometz Katan (`n:katan`)
 
 **I do (the guide shows)**
 
@@ -4517,7 +4782,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | אָזְנַיִם · גְּדוֹלוֹת | oz-na-yim g'do-los | Alef Kometz, Zayin Sheva, Nun Pasach, Yud Chirik, Mem sofis / Gimmel with a dot Sheva, Daled, Cholam (Vov with a dot on top), Lamed, Cholam (Vov with a dot on top), Sov | row |
 | חָדְשִׁי · וְשָׁנָה | chod-shee v'shaw-naw | Ches Kometz, Daled Sheva, Shin Chirik, Yud / Vov Sheva, Shin Kometz, Nun Kometz, Hei | row |
 
-## 87. The Hall of Secrets (`check:secrets`)
+## 92. The Hall of Secrets (`check:secrets`)
 
 **You do**
 
@@ -4556,7 +4821,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | עֲבוֹדָה | a-vo-daw (work) | Ayin Chataf Pasach, Veis, Cholam (Vov with a dot on top), Daled Kometz, Hei | real word |
 | חָכְמָה | choch-maw (wisdom) | Ches Kometz, Chaf Sheva, Mem Kometz, Hei | real word |
 
-## 88. Modeh Ani (`ph:0`)
+## 93. Modeh Ani (`ph:0`)
 
 **We do**
 
@@ -4600,7 +4865,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | בִּי | bee | Beis Chirik, Yud | siddur |
 | נִשְׁמָתִי | nish-maw-see | Nun Chirik, Shin Sheva, Mem Kometz, Sov Chirik, Yud | siddur |
 
-## 89. Modeh Ani, part 2 (`ph:1`)
+## 94. Modeh Ani, part 2 (`ph:1`)
 
 **We do**
 
@@ -4644,7 +4909,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | רַבָּה | rab-baw | Reish Pasach, Beis Kometz, Hei | siddur |
 | אֱמוּנָתֶךָ | e-moo-naw-se-chaw | Alef Chataf Segol, Mem, Shuruk (Vov with a dot inside), Nun Kometz, Sov Segol, Chaf sofis Kometz | siddur |
 
-## 90. Mah Tovu (`ph:2`)
+## 95. Mah Tovu (`ph:2`)
 
 **We do**
 
@@ -4689,7 +4954,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | מִשְׁכְּנֹתֶיךָ | mish-k'no-se-chaw | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz | siddur |
 | יִשְׂרָאֵל | yis-raw-ayl | Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur |
 
-## 91. Torah Tziva (`ph:3`)
+## 96. Torah Tziva (`ph:3`)
 
 **We do**
 
@@ -4734,7 +4999,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | קְהִלַּת | k'hil-las | Kuf Sheva, Hei Chirik, Lamed with a dot Pasach, Sov | siddur |
 | יַעֲקֹב | ya-a-kov | Yud Pasach, Ayin Chataf Pasach, Kuf Cholam, Veis | siddur |
 
-## 92. The Siddur Palace (`check:siddur`)
+## 97. The Siddur Palace (`check:siddur`)
 
 **You do**
 
@@ -4767,7 +5032,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | מִשְׁכְּנֹתֶיךָ · יִשְׂרָאֵל | mish-k'no-se-chaw yis-raw-ayl (your homes, Yisrael) | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz / Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur line |
 | תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov with a dot Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
 
-## 93. Bereishis (`ch:0`)
+## 98. Bereishis (`ch:0`)
 
 **We do**
 
@@ -4818,7 +5083,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | וְרוּחַ · אֱלֹקִים | v'roo-ach e-lo-keem | Vov Sheva, Reish, Shuruk (Vov with a dot inside), Ches Pasach / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis | siddur |
 | הָיְתָה · תֹהוּ | haw-y'saw so-hoo | Hei Kometz, Yud Sheva, Sov Kometz, Hei / Sov Cholam, Hei, Shuruk (Vov with a dot inside) | siddur |
 
-## 94. Day one: light (`ch:1`)
+## 99. Day one: light (`ch:1`)
 
 **We do**
 
@@ -4872,7 +5137,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | כִּי־טוֹב | kee-tov | Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis | siddur |
 | קָרָא · לָיְלָה | kaw-raw law-y'law | Kuf Kometz, Reish Kometz, Alef / Lamed Kometz, Yud Sheva, Lamed Kometz, Hei | siddur |
 
-## 95. Day two: the sky (`ch:2`)
+## 100. Day two: the sky (`ch:2`)
 
 **We do**
 
@@ -4925,7 +5190,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | מֵעַל | may-al | Mem Tzeirei, Ayin Pasach, Lamed | siddur |
 | לָרָקִיעַ | law-raw-kee-a | Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach | siddur |
 
-## 96. Day three: dry land (`ch:3`)
+## 101. Day three: dry land (`ch:3`)
 
 **We do**
 
@@ -4974,7 +5239,7 @@ Ears only: the grown-up says the words (course.js EAR).
 | יַמִּים | yam-meem | Yud Pasach, Mem with a dot Chirik, Yud, Mem sofis | siddur |
 | יוֹם · שְׁלִישִׁי | yom sh'lee-shee | Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Sheva, Lamed Chirik, Yud, Shin Chirik, Yud | siddur |
 
-## 97. The Chumash Hall (`check:chumash`)
+## 102. The Chumash Hall (`check:chumash`)
 
 **You do**
 
@@ -5285,6 +5550,11 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:בִּ | בִּג | big | Beis Chirik, Gimmel | made-up |
 | B:בִּ | בִּד | bid | Beis Chirik, Daled | made-up |
 | B:בִּ | בִּז | biz | Beis Chirik, Zayin | made-up |
+| B:בִ | נָבִ | naw-vee | Nun Kometz, Veis Chirik | made-up |
+| B:בִ | רָבִ | raw-vee | Reish Kometz, Veis Chirik | made-up |
+| B:בִ | לָבִ | law-vee | Lamed Kometz, Veis Chirik | made-up |
+| B:בִ | מָבִ | maw-vee | Mem Kometz, Veis Chirik | made-up |
+| B:בִ | סָבִ | saw-vee | Samech Kometz, Veis Chirik | made-up |
 | B:בִ | אִבִ | ee-vee | Alef Chirik, Veis Chirik | made-up |
 | B:בִ | אִבִב | ee-viv | Alef Chirik, Veis Chirik, Veis | made-up |
 | B:בִ | אִבִג | ee-vig | Alef Chirik, Veis Chirik, Gimmel | made-up |
@@ -5317,6 +5587,9 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:כִּ | כִּג | kig | Kaf Chirik, Gimmel | made-up |
 | B:כִּ | כִּד | kid | Kaf Chirik, Daled | made-up |
 | B:כִּ | כִּז | kiz | Kaf Chirik, Zayin | made-up |
+| B:כִ | לָכִלָ | law-chee-law | Lamed Kometz, Chaf Chirik, Lamed Kometz | made-up |
+| B:כִ | מָכִלָ | maw-chee-law | Mem Kometz, Chaf Chirik, Lamed Kometz | made-up |
+| B:כִ | סָכִלָ | saw-chee-law | Samech Kometz, Chaf Chirik, Lamed Kometz | made-up |
 | B:כִ | אִכִב | ee-chiv | Alef Chirik, Chaf Chirik, Veis | made-up |
 | B:כִ | אִכִג | ee-chig | Alef Chirik, Chaf Chirik, Gimmel | made-up |
 | B:כִ | אִכִד | ee-chid | Alef Chirik, Chaf Chirik, Daled | made-up |
@@ -5336,6 +5609,9 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:פִּ | פִּב | piv | Pei Chirik, Veis | made-up |
 | B:פִּ | פִּד | pid | Pei Chirik, Daled | made-up |
 | B:פִּ | פִּל | pil | Pei Chirik, Lamed | made-up |
+| B:פִ | לָפִלָ | law-fee-law | Lamed Kometz, Fei Chirik, Lamed Kometz | made-up |
+| B:פִ | מָפִלָ | maw-fee-law | Mem Kometz, Fei Chirik, Lamed Kometz | made-up |
+| B:פִ | סָפִלָ | saw-fee-law | Samech Kometz, Fei Chirik, Lamed Kometz | made-up |
 | B:פִ | אִפִב | ee-fiv | Alef Chirik, Fei Chirik, Veis | made-up |
 | B:פִ | אִפִג | ee-fig | Alef Chirik, Fei Chirik, Gimmel | made-up |
 | B:פִ | אִפִד | ee-fid | Alef Chirik, Fei Chirik, Daled | made-up |
@@ -5359,6 +5635,10 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:תִּ | תִּג | tig | Tov Chirik, Gimmel | made-up |
 | B:תִּ | תִּד | tid | Tov Chirik, Daled | made-up |
 | B:תִּ | תִּז | tiz | Tov Chirik, Zayin | made-up |
+| B:תִ | רָתִ | raw-see | Reish Kometz, Sov Chirik | made-up |
+| B:תִ | לָתִ | law-see | Lamed Kometz, Sov Chirik | made-up |
+| B:תִ | סָתִ | saw-see | Samech Kometz, Sov Chirik | made-up |
+| B:תִ | נָתִ | naw-see | Nun Kometz, Sov Chirik | made-up |
 | B:תִ | אִתִ | ee-see | Alef Chirik, Sov Chirik | made-up |
 | B:תִ | אִתִב | ee-siv | Alef Chirik, Sov Chirik, Veis | made-up |
 | B:תִ | אִתִג | ee-sig | Alef Chirik, Sov Chirik, Gimmel | made-up |
@@ -5369,6 +5649,11 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:בֶּ | בֶּב | bev | Beis Segol, Veis | made-up |
 | B:בֶּ | בֶּג | beg | Beis Segol, Gimmel | made-up |
 | B:בֶּ | בֶּד | bed | Beis Segol, Daled | made-up |
+| B:בֶ | נָבֶ | naw-veh | Nun Kometz, Veis Segol | made-up |
+| B:בֶ | רָבֶ | raw-veh | Reish Kometz, Veis Segol | made-up |
+| B:בֶ | לָבֶ | law-veh | Lamed Kometz, Veis Segol | made-up |
+| B:בֶ | מָבֶ | maw-veh | Mem Kometz, Veis Segol | made-up |
+| B:בֶ | סָבֶ | saw-veh | Samech Kometz, Veis Segol | made-up |
 | B:בֶ | אִבֶב | ee-vev | Alef Chirik, Veis Segol, Veis | made-up |
 | B:בֶ | אִבֶג | ee-veg | Alef Chirik, Veis Segol, Gimmel | made-up |
 | B:בֶ | אִבֶד | ee-ved | Alef Chirik, Veis Segol, Daled | made-up |
@@ -5399,6 +5684,9 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:כֶּ | כֶּב | kev | Kaf Segol, Veis | made-up |
 | B:כֶּ | כֶּג | keg | Kaf Segol, Gimmel | made-up |
 | B:כֶּ | כֶּד | ked | Kaf Segol, Daled | made-up |
+| B:כֶ | לָכֶלָ | law-che-law | Lamed Kometz, Chaf Segol, Lamed Kometz | made-up |
+| B:כֶ | מָכֶלָ | maw-che-law | Mem Kometz, Chaf Segol, Lamed Kometz | made-up |
+| B:כֶ | סָכֶלָ | saw-che-law | Samech Kometz, Chaf Segol, Lamed Kometz | made-up |
 | B:כֶ | אִכֶב | ee-chev | Alef Chirik, Chaf Segol, Veis | made-up |
 | B:כֶ | אִכֶג | ee-cheg | Alef Chirik, Chaf Segol, Gimmel | made-up |
 | B:כֶ | אִכֶד | ee-ched | Alef Chirik, Chaf Segol, Daled | made-up |
@@ -5415,6 +5703,9 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:עֶ | עֶד | ed | Ayin Segol, Daled | made-up |
 | B:פֶּ | פֶּב | pev | Pei Segol, Veis | made-up |
 | B:פֶּ | פֶּג | peg | Pei Segol, Gimmel | made-up |
+| B:פֶ | לָפֶלָ | law-fe-law | Lamed Kometz, Fei Segol, Lamed Kometz | made-up |
+| B:פֶ | מָפֶלָ | maw-fe-law | Mem Kometz, Fei Segol, Lamed Kometz | made-up |
+| B:פֶ | סָפֶלָ | saw-fe-law | Samech Kometz, Fei Segol, Lamed Kometz | made-up |
 | B:פֶ | אִפֶב | ee-fev | Alef Chirik, Fei Segol, Veis | made-up |
 | B:פֶ | אִפֶד | ee-fed | Alef Chirik, Fei Segol, Daled | made-up |
 | B:פֶ | אִפֶז | ee-fez | Alef Chirik, Fei Segol, Zayin | made-up |
@@ -5436,6 +5727,10 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:תֶּ | תֶּב | tev | Tov Segol, Veis | made-up |
 | B:תֶּ | תֶּג | teg | Tov Segol, Gimmel | made-up |
 | B:תֶּ | תֶּד | ted | Tov Segol, Daled | made-up |
+| B:תֶ | רָתֶ | raw-seh | Reish Kometz, Sov Segol | made-up |
+| B:תֶ | לָתֶ | law-seh | Lamed Kometz, Sov Segol | made-up |
+| B:תֶ | סָתֶ | saw-seh | Samech Kometz, Sov Segol | made-up |
+| B:תֶ | נָתֶ | naw-seh | Nun Kometz, Sov Segol | made-up |
 | B:תֶ | אִתֶב | ee-sev | Alef Chirik, Sov Segol, Veis | made-up |
 | B:תֶ | אִתֶג | ee-seg | Alef Chirik, Sov Segol, Gimmel | made-up |
 | B:תֶ | אִתֶד | ee-sed | Alef Chirik, Sov Segol, Daled | made-up |
@@ -5445,6 +5740,11 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:אֵ | אֵג | ayg | Alef Tzeirei, Gimmel | made-up |
 | B:בֵּ | בֵּב | bayv | Beis Tzeirei, Veis | made-up |
 | B:בֵּ | בֵּג | bayg | Beis Tzeirei, Gimmel | made-up |
+| B:בֵ | נָבֵ | naw-vay | Nun Kometz, Veis Tzeirei | made-up |
+| B:בֵ | רָבֵ | raw-vay | Reish Kometz, Veis Tzeirei | made-up |
+| B:בֵ | לָבֵ | law-vay | Lamed Kometz, Veis Tzeirei | made-up |
+| B:בֵ | מָבֵ | maw-vay | Mem Kometz, Veis Tzeirei | made-up |
+| B:בֵ | סָבֵ | saw-vay | Samech Kometz, Veis Tzeirei | made-up |
 | B:בֵ | אִבֵ | ee-vay | Alef Chirik, Veis Tzeirei | made-up |
 | B:בֵ | אִבֵב | ee-vayv | Alef Chirik, Veis Tzeirei, Veis | made-up |
 | B:בֵ | אִבֵג | ee-vayg | Alef Chirik, Veis Tzeirei, Gimmel | made-up |
@@ -5480,6 +5780,9 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:כֵּ | כֵּג | kayg | Kaf Tzeirei, Gimmel | made-up |
 | B:כֵּ | כֵּד | kayd | Kaf Tzeirei, Daled | made-up |
 | B:כֵּ | כֵּז | kayz | Kaf Tzeirei, Zayin | made-up |
+| B:כֵ | לָכֵלָ | law-chay-law | Lamed Kometz, Chaf Tzeirei, Lamed Kometz | made-up |
+| B:כֵ | מָכֵלָ | maw-chay-law | Mem Kometz, Chaf Tzeirei, Lamed Kometz | made-up |
+| B:כֵ | סָכֵלָ | saw-chay-law | Samech Kometz, Chaf Tzeirei, Lamed Kometz | made-up |
 | B:כֵ | אִכֵב | ee-chayv | Alef Chirik, Chaf Tzeirei, Veis | made-up |
 | B:כֵ | אִכֵג | ee-chayg | Alef Chirik, Chaf Tzeirei, Gimmel | made-up |
 | B:לֵ | בִּלֵ | bee-lay | Beis Chirik, Lamed Tzeirei | made-up |
@@ -5495,6 +5798,9 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:פֵּ | פֵּג | payg | Pei Tzeirei, Gimmel | made-up |
 | B:פֵּ | פֵּד | payd | Pei Tzeirei, Daled | made-up |
 | B:פֵּ | פֵּז | payz | Pei Tzeirei, Zayin | made-up |
+| B:פֵ | לָפֵלָ | law-fay-law | Lamed Kometz, Fei Tzeirei, Lamed Kometz | made-up |
+| B:פֵ | מָפֵלָ | maw-fay-law | Mem Kometz, Fei Tzeirei, Lamed Kometz | made-up |
+| B:פֵ | סָפֵלָ | saw-fay-law | Samech Kometz, Fei Tzeirei, Lamed Kometz | made-up |
 | B:פֵ | אִפֵב | ee-fayv | Alef Chirik, Fei Tzeirei, Veis | made-up |
 | B:פֵ | אִפֵג | ee-fayg | Alef Chirik, Fei Tzeirei, Gimmel | made-up |
 | B:פֵ | אִפֵד | ee-fayd | Alef Chirik, Fei Tzeirei, Daled | made-up |
@@ -5516,6 +5822,10 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:תֵּ | תֵּב | tayv | Tov Tzeirei, Veis | made-up |
 | B:תֵּ | תֵּג | tayg | Tov Tzeirei, Gimmel | made-up |
 | B:תֵּ | תֵּד | tayd | Tov Tzeirei, Daled | made-up |
+| B:תֵ | רָתֵ | raw-say | Reish Kometz, Sov Tzeirei | made-up |
+| B:תֵ | לָתֵ | law-say | Lamed Kometz, Sov Tzeirei | made-up |
+| B:תֵ | סָתֵ | saw-say | Samech Kometz, Sov Tzeirei | made-up |
+| B:תֵ | נָתֵ | naw-say | Nun Kometz, Sov Tzeirei | made-up |
 | B:תֵ | אִתֵ | ee-say | Alef Chirik, Sov Tzeirei | made-up |
 | B:תֵ | אִתֵב | ee-sayv | Alef Chirik, Sov Tzeirei, Veis | made-up |
 | B:תֵ | אִתֵג | ee-sayg | Alef Chirik, Sov Tzeirei, Gimmel | made-up |
@@ -5524,6 +5834,11 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:בֹּ | בֹּב | bov | Beis Cholam, Veis | made-up |
 | B:בֹּ | בֹּג | bog | Beis Cholam, Gimmel | made-up |
 | B:בֹּ | בֹּד | bod | Beis Cholam, Daled | made-up |
+| B:בֹ | נָבֹ | naw-vo | Nun Kometz, Veis Cholam | made-up |
+| B:בֹ | רָבֹ | raw-vo | Reish Kometz, Veis Cholam | made-up |
+| B:בֹ | לָבֹ | law-vo | Lamed Kometz, Veis Cholam | made-up |
+| B:בֹ | מָבֹ | maw-vo | Mem Kometz, Veis Cholam | made-up |
+| B:בֹ | סָבֹ | saw-vo | Samech Kometz, Veis Cholam | made-up |
 | B:בֹ | אִבֹ | ee-vo | Alef Chirik, Veis Cholam | made-up |
 | B:בֹ | אִבֹב | ee-vov | Alef Chirik, Veis Cholam, Veis | made-up |
 | B:בֹ | אִבֹג | ee-vog | Alef Chirik, Veis Cholam, Gimmel | made-up |
@@ -5557,6 +5872,9 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:כֹּ | כֹּב | kov | Kaf Cholam, Veis | made-up |
 | B:כֹּ | כֹּג | kog | Kaf Cholam, Gimmel | made-up |
 | B:כֹּ | כֹּד | kod | Kaf Cholam, Daled | made-up |
+| B:כֹ | לָכֹלָ | law-cho-law | Lamed Kometz, Chaf Cholam, Lamed Kometz | made-up |
+| B:כֹ | מָכֹלָ | maw-cho-law | Mem Kometz, Chaf Cholam, Lamed Kometz | made-up |
+| B:כֹ | סָכֹלָ | saw-cho-law | Samech Kometz, Chaf Cholam, Lamed Kometz | made-up |
 | B:כֹ | אִכֹב | ee-chov | Alef Chirik, Chaf Cholam, Veis | made-up |
 | B:כֹ | אִכֹג | ee-chog | Alef Chirik, Chaf Cholam, Gimmel | made-up |
 | B:כֹ | אִכֹד | ee-chod | Alef Chirik, Chaf Cholam, Daled | made-up |
@@ -5579,6 +5897,9 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:פֹּ | פֹּג | pog | Pei Cholam, Gimmel | made-up |
 | B:פֹּ | פֹּד | pod | Pei Cholam, Daled | made-up |
 | B:פֹּ | פֹּז | poz | Pei Cholam, Zayin | made-up |
+| B:פֹ | לָפֹלָ | law-fo-law | Lamed Kometz, Fei Cholam, Lamed Kometz | made-up |
+| B:פֹ | מָפֹלָ | maw-fo-law | Mem Kometz, Fei Cholam, Lamed Kometz | made-up |
+| B:פֹ | סָפֹלָ | saw-fo-law | Samech Kometz, Fei Cholam, Lamed Kometz | made-up |
 | B:פֹ | אִפֹב | ee-fov | Alef Chirik, Fei Cholam, Veis | made-up |
 | B:פֹ | אִפֹג | ee-fog | Alef Chirik, Fei Cholam, Gimmel | made-up |
 | B:פֹ | אִפֹד | ee-fod | Alef Chirik, Fei Cholam, Daled | made-up |
@@ -5600,6 +5921,10 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:תֹּ | תֹּג | tog | Tov Cholam, Gimmel | made-up |
 | B:תֹּ | תֹּד | tod | Tov Cholam, Daled | made-up |
 | B:תֹּ | תֹּז | toz | Tov Cholam, Zayin | made-up |
+| B:תֹ | רָתֹ | raw-so | Reish Kometz, Sov Cholam | made-up |
+| B:תֹ | לָתֹ | law-so | Lamed Kometz, Sov Cholam | made-up |
+| B:תֹ | סָתֹ | saw-so | Samech Kometz, Sov Cholam | made-up |
+| B:תֹ | נָתֹ | naw-so | Nun Kometz, Sov Cholam | made-up |
 | B:תֹ | אִתֹ | ee-so | Alef Chirik, Sov Cholam | made-up |
 | B:תֹ | אִתֹב | ee-sov | Alef Chirik, Sov Cholam, Veis | made-up |
 | B:תֹ | אִתֹג | ee-sog | Alef Chirik, Sov Cholam, Gimmel | made-up |
@@ -5610,6 +5935,11 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:בּוֹ | בּוֹב | bov | Beis, Cholam (Vov with a dot on top), Veis | made-up |
 | B:בּוֹ | בּוֹג | bog | Beis, Cholam (Vov with a dot on top), Gimmel | made-up |
 | B:בּוֹ | בּוֹד | bod | Beis, Cholam (Vov with a dot on top), Daled | made-up |
+| B:בוֹ | נָבוֹ | naw-vo | Nun Kometz, Veis, Cholam (Vov with a dot on top) | made-up |
+| B:בוֹ | רָבוֹ | raw-vo | Reish Kometz, Veis, Cholam (Vov with a dot on top) | made-up |
+| B:בוֹ | לָבוֹ | law-vo | Lamed Kometz, Veis, Cholam (Vov with a dot on top) | made-up |
+| B:בוֹ | מָבוֹ | maw-vo | Mem Kometz, Veis, Cholam (Vov with a dot on top) | made-up |
+| B:בוֹ | סָבוֹ | saw-vo | Samech Kometz, Veis, Cholam (Vov with a dot on top) | made-up |
 | B:בוֹ | אִבוֹ | ee-vo | Alef Chirik, Veis, Cholam (Vov with a dot on top) | made-up |
 | B:בוֹ | אִבוֹב | ee-vov | Alef Chirik, Veis, Cholam (Vov with a dot on top), Veis | made-up |
 | B:בוֹ | אִבוֹג | ee-vog | Alef Chirik, Veis, Cholam (Vov with a dot on top), Gimmel | made-up |
@@ -5637,6 +5967,12 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:כּוֹ | כּוֹג | kog | Kaf, Cholam (Vov with a dot on top), Gimmel | made-up |
 | B:כּוֹ | כּוֹד | kod | Kaf, Cholam (Vov with a dot on top), Daled | made-up |
 | B:כּוֹ | כּוֹז | koz | Kaf, Cholam (Vov with a dot on top), Zayin | made-up |
+| B:כוֹ | לָכוֹלָ | law-cho-law | Lamed Kometz, Chaf, Cholam (Vov with a dot on top), Lamed Kometz | made-up |
+| B:כוֹ | מָכוֹלָ | maw-cho-law | Mem Kometz, Chaf, Cholam (Vov with a dot on top), Lamed Kometz | made-up |
+| B:כוֹ | סָכוֹלָ | saw-cho-law | Samech Kometz, Chaf, Cholam (Vov with a dot on top), Lamed Kometz | made-up |
+| B:כוֹ | לָכוֹ | law-cho | Lamed Kometz, Chaf, Cholam (Vov with a dot on top) | made-up |
+| B:כוֹ | מָכוֹ | maw-cho | Mem Kometz, Chaf, Cholam (Vov with a dot on top) | made-up |
+| B:כוֹ | סָכוֹ | saw-cho | Samech Kometz, Chaf, Cholam (Vov with a dot on top) | made-up |
 | B:כוֹ | אִכוֹ | ee-cho | Alef Chirik, Chaf, Cholam (Vov with a dot on top) | made-up |
 | B:כוֹ | אִכוֹב | ee-chov | Alef Chirik, Chaf, Cholam (Vov with a dot on top), Veis | made-up |
 | B:כוֹ | אִכוֹג | ee-chog | Alef Chirik, Chaf, Cholam (Vov with a dot on top), Gimmel | made-up |
@@ -5660,6 +5996,12 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:פּוֹ | פּוֹג | pog | Pei, Cholam (Vov with a dot on top), Gimmel | made-up |
 | B:פּוֹ | פּוֹד | pod | Pei, Cholam (Vov with a dot on top), Daled | made-up |
 | B:פּוֹ | פּוֹז | poz | Pei, Cholam (Vov with a dot on top), Zayin | made-up |
+| B:פוֹ | לָפוֹלָ | law-fo-law | Lamed Kometz, Fei, Cholam (Vov with a dot on top), Lamed Kometz | made-up |
+| B:פוֹ | מָפוֹלָ | maw-fo-law | Mem Kometz, Fei, Cholam (Vov with a dot on top), Lamed Kometz | made-up |
+| B:פוֹ | סָפוֹלָ | saw-fo-law | Samech Kometz, Fei, Cholam (Vov with a dot on top), Lamed Kometz | made-up |
+| B:פוֹ | לָפוֹ | law-fo | Lamed Kometz, Fei, Cholam (Vov with a dot on top) | made-up |
+| B:פוֹ | מָפוֹ | maw-fo | Mem Kometz, Fei, Cholam (Vov with a dot on top) | made-up |
+| B:פוֹ | סָפוֹ | saw-fo | Samech Kometz, Fei, Cholam (Vov with a dot on top) | made-up |
 | B:פוֹ | אִפוֹ | ee-fo | Alef Chirik, Fei, Cholam (Vov with a dot on top) | made-up |
 | B:פוֹ | אִפוֹב | ee-fov | Alef Chirik, Fei, Cholam (Vov with a dot on top), Veis | made-up |
 | B:פוֹ | אִפוֹג | ee-fog | Alef Chirik, Fei, Cholam (Vov with a dot on top), Gimmel | made-up |
@@ -5684,6 +6026,11 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:תּוֹ | תּוֹב | tov | Tov, Cholam (Vov with a dot on top), Veis | made-up |
 | B:תּוֹ | תּוֹג | tog | Tov, Cholam (Vov with a dot on top), Gimmel | made-up |
 | B:תּוֹ | תּוֹד | tod | Tov, Cholam (Vov with a dot on top), Daled | made-up |
+| B:תוֹ | נָתוֹ | naw-so | Nun Kometz, Sov, Cholam (Vov with a dot on top) | made-up |
+| B:תוֹ | רָתוֹ | raw-so | Reish Kometz, Sov, Cholam (Vov with a dot on top) | made-up |
+| B:תוֹ | לָתוֹ | law-so | Lamed Kometz, Sov, Cholam (Vov with a dot on top) | made-up |
+| B:תוֹ | מָתוֹ | maw-so | Mem Kometz, Sov, Cholam (Vov with a dot on top) | made-up |
+| B:תוֹ | סָתוֹ | saw-so | Samech Kometz, Sov, Cholam (Vov with a dot on top) | made-up |
 | B:תוֹ | אִתוֹ | ee-so | Alef Chirik, Sov, Cholam (Vov with a dot on top) | made-up |
 | B:תוֹ | אִתוֹב | ee-sov | Alef Chirik, Sov, Cholam (Vov with a dot on top), Veis | made-up |
 | B:תוֹ | אִתוֹג | ee-sog | Alef Chirik, Sov, Cholam (Vov with a dot on top), Gimmel | made-up |
@@ -5697,6 +6044,11 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:בֻּ | בֻּד | bood | Beis Kubutz, Daled | made-up |
 | B:בֻּ | בֻּל | bool | Beis Kubutz, Lamed | made-up |
 | B:בֻּ | בֻּט | boot | Beis Kubutz, Tes | made-up |
+| B:בֻ | נָבֻ | naw-voo | Nun Kometz, Veis Kubutz | made-up |
+| B:בֻ | רָבֻ | raw-voo | Reish Kometz, Veis Kubutz | made-up |
+| B:בֻ | לָבֻ | law-voo | Lamed Kometz, Veis Kubutz | made-up |
+| B:בֻ | מָבֻ | maw-voo | Mem Kometz, Veis Kubutz | made-up |
+| B:בֻ | סָבֻ | saw-voo | Samech Kometz, Veis Kubutz | made-up |
 | B:בֻ | אִבֻב | ee-voov | Alef Chirik, Veis Kubutz, Veis | made-up |
 | B:בֻ | אִבֻג | ee-voog | Alef Chirik, Veis Kubutz, Gimmel | made-up |
 | B:בֻ | אִבֻד | ee-vood | Alef Chirik, Veis Kubutz, Daled | made-up |
@@ -5730,6 +6082,9 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:כֻּ | כֻּג | koog | Kaf Kubutz, Gimmel | made-up |
 | B:כֻּ | כֻּד | kood | Kaf Kubutz, Daled | made-up |
 | B:כֻּ | כֻּז | kooz | Kaf Kubutz, Zayin | made-up |
+| B:כֻ | לָכֻלָ | law-choo-law | Lamed Kometz, Chaf Kubutz, Lamed Kometz | made-up |
+| B:כֻ | מָכֻלָ | maw-choo-law | Mem Kometz, Chaf Kubutz, Lamed Kometz | made-up |
+| B:כֻ | סָכֻלָ | saw-choo-law | Samech Kometz, Chaf Kubutz, Lamed Kometz | made-up |
 | B:כֻ | אִכֻב | ee-choov | Alef Chirik, Chaf Kubutz, Veis | made-up |
 | B:כֻ | אִכֻג | ee-choog | Alef Chirik, Chaf Kubutz, Gimmel | made-up |
 | B:כֻ | אִכֻד | ee-chood | Alef Chirik, Chaf Kubutz, Daled | made-up |
@@ -5754,6 +6109,9 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:פֻּ | פֻּר | poor | Pei Kubutz, Reish | made-up |
 | B:פֻּ | פֻּל | pool | Pei Kubutz, Lamed | made-up |
 | B:פֻּ | פֻּם | poom | Pei Kubutz, Mem sofis | made-up |
+| B:פֻ | לָפֻלָ | law-foo-law | Lamed Kometz, Fei Kubutz, Lamed Kometz | made-up |
+| B:פֻ | מָפֻלָ | maw-foo-law | Mem Kometz, Fei Kubutz, Lamed Kometz | made-up |
+| B:פֻ | סָפֻלָ | saw-foo-law | Samech Kometz, Fei Kubutz, Lamed Kometz | made-up |
 | B:פֻ | אִפֻב | ee-foov | Alef Chirik, Fei Kubutz, Veis | made-up |
 | B:פֻ | אִפֻג | ee-foog | Alef Chirik, Fei Kubutz, Gimmel | made-up |
 | B:פֻ | אִפֻד | ee-food | Alef Chirik, Fei Kubutz, Daled | made-up |
@@ -5780,6 +6138,10 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:תֻּ | תֻּג | toog | Tov Kubutz, Gimmel | made-up |
 | B:תֻּ | תֻּד | tood | Tov Kubutz, Daled | made-up |
 | B:תֻּ | תֻּז | tooz | Tov Kubutz, Zayin | made-up |
+| B:תֻ | רָתֻ | raw-soo | Reish Kometz, Sov Kubutz | made-up |
+| B:תֻ | לָתֻ | law-soo | Lamed Kometz, Sov Kubutz | made-up |
+| B:תֻ | סָתֻ | saw-soo | Samech Kometz, Sov Kubutz | made-up |
+| B:תֻ | נָתֻ | naw-soo | Nun Kometz, Sov Kubutz | made-up |
 | B:תֻ | אִתֻב | ee-soov | Alef Chirik, Sov Kubutz, Veis | made-up |
 | B:תֻ | אִתֻג | ee-soog | Alef Chirik, Sov Kubutz, Gimmel | made-up |
 | B:תֻ | אִתֻד | ee-sood | Alef Chirik, Sov Kubutz, Daled | made-up |
@@ -5787,6 +6149,11 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:בּוּ | בּוּד | bood | Beis, Shuruk (Vov with a dot inside), Daled | made-up |
 | B:בּוּ | בּוּל | bool | Beis, Shuruk (Vov with a dot inside), Lamed | made-up |
 | B:בּוּ | בּוּט | boot | Beis, Shuruk (Vov with a dot inside), Tes | made-up |
+| B:בוּ | נָבוּ | naw-voo | Nun Kometz, Veis, Shuruk (Vov with a dot inside) | made-up |
+| B:בוּ | רָבוּ | raw-voo | Reish Kometz, Veis, Shuruk (Vov with a dot inside) | made-up |
+| B:בוּ | לָבוּ | law-voo | Lamed Kometz, Veis, Shuruk (Vov with a dot inside) | made-up |
+| B:בוּ | מָבוּ | maw-voo | Mem Kometz, Veis, Shuruk (Vov with a dot inside) | made-up |
+| B:בוּ | סָבוּ | saw-voo | Samech Kometz, Veis, Shuruk (Vov with a dot inside) | made-up |
 | B:בוּ | אִבוּ | ee-voo | Alef Chirik, Veis, Shuruk (Vov with a dot inside) | made-up |
 | B:בוּ | אִבוּב | ee-voov | Alef Chirik, Veis, Shuruk (Vov with a dot inside), Veis | made-up |
 | B:בוּ | אִבוּג | ee-voog | Alef Chirik, Veis, Shuruk (Vov with a dot inside), Gimmel | made-up |
@@ -5817,6 +6184,12 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:כּוּ | כּוּג | koog | Kaf, Shuruk (Vov with a dot inside), Gimmel | made-up |
 | B:כּוּ | כּוּד | kood | Kaf, Shuruk (Vov with a dot inside), Daled | made-up |
 | B:כּוּ | כּוּז | kooz | Kaf, Shuruk (Vov with a dot inside), Zayin | made-up |
+| B:כוּ | לָכוּלָ | law-choo-law | Lamed Kometz, Chaf, Shuruk (Vov with a dot inside), Lamed Kometz | made-up |
+| B:כוּ | מָכוּלָ | maw-choo-law | Mem Kometz, Chaf, Shuruk (Vov with a dot inside), Lamed Kometz | made-up |
+| B:כוּ | סָכוּלָ | saw-choo-law | Samech Kometz, Chaf, Shuruk (Vov with a dot inside), Lamed Kometz | made-up |
+| B:כוּ | לָכוּ | law-choo | Lamed Kometz, Chaf, Shuruk (Vov with a dot inside) | made-up |
+| B:כוּ | מָכוּ | maw-choo | Mem Kometz, Chaf, Shuruk (Vov with a dot inside) | made-up |
+| B:כוּ | סָכוּ | saw-choo | Samech Kometz, Chaf, Shuruk (Vov with a dot inside) | made-up |
 | B:כוּ | אִכוּ | ee-choo | Alef Chirik, Chaf, Shuruk (Vov with a dot inside) | made-up |
 | B:כוּ | אִכוּב | ee-choov | Alef Chirik, Chaf, Shuruk (Vov with a dot inside), Veis | made-up |
 | B:כוּ | אִכוּג | ee-choog | Alef Chirik, Chaf, Shuruk (Vov with a dot inside), Gimmel | made-up |
@@ -5843,6 +6216,12 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:פּוּ | פּוּב | poov | Pei, Shuruk (Vov with a dot inside), Veis | made-up |
 | B:פּוּ | פּוּם | poom | Pei, Shuruk (Vov with a dot inside), Mem sofis | made-up |
 | B:פּוּ | פּוּל | pool | Pei, Shuruk (Vov with a dot inside), Lamed | made-up |
+| B:פוּ | לָפוּלָ | law-foo-law | Lamed Kometz, Fei, Shuruk (Vov with a dot inside), Lamed Kometz | made-up |
+| B:פוּ | מָפוּלָ | maw-foo-law | Mem Kometz, Fei, Shuruk (Vov with a dot inside), Lamed Kometz | made-up |
+| B:פוּ | סָפוּלָ | saw-foo-law | Samech Kometz, Fei, Shuruk (Vov with a dot inside), Lamed Kometz | made-up |
+| B:פוּ | לָפוּ | law-foo | Lamed Kometz, Fei, Shuruk (Vov with a dot inside) | made-up |
+| B:פוּ | מָפוּ | maw-foo | Mem Kometz, Fei, Shuruk (Vov with a dot inside) | made-up |
+| B:פוּ | סָפוּ | saw-foo | Samech Kometz, Fei, Shuruk (Vov with a dot inside) | made-up |
 | B:פוּ | אִפוּ | ee-foo | Alef Chirik, Fei, Shuruk (Vov with a dot inside) | made-up |
 | B:פוּ | אִפוּב | ee-foov | Alef Chirik, Fei, Shuruk (Vov with a dot inside), Veis | made-up |
 | B:פוּ | אִפוּג | ee-foog | Alef Chirik, Fei, Shuruk (Vov with a dot inside), Gimmel | made-up |
@@ -5865,6 +6244,11 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:תּוּ | תּוּב | toov | Tov, Shuruk (Vov with a dot inside), Veis | made-up |
 | B:תּוּ | תּוּג | toog | Tov, Shuruk (Vov with a dot inside), Gimmel | made-up |
 | B:תּוּ | תּוּד | tood | Tov, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:תוּ | נָתוּ | naw-soo | Nun Kometz, Sov, Shuruk (Vov with a dot inside) | made-up |
+| B:תוּ | רָתוּ | raw-soo | Reish Kometz, Sov, Shuruk (Vov with a dot inside) | made-up |
+| B:תוּ | לָתוּ | law-soo | Lamed Kometz, Sov, Shuruk (Vov with a dot inside) | made-up |
+| B:תוּ | מָתוּ | maw-soo | Mem Kometz, Sov, Shuruk (Vov with a dot inside) | made-up |
+| B:תוּ | סָתוּ | saw-soo | Samech Kometz, Sov, Shuruk (Vov with a dot inside) | made-up |
 | B:תוּ | אִתוּ | ee-soo | Alef Chirik, Sov, Shuruk (Vov with a dot inside) | made-up |
 | B:תוּ | אִתוּב | ee-soov | Alef Chirik, Sov, Shuruk (Vov with a dot inside), Veis | made-up |
 | B:תוּ | אִתוּג | ee-soog | Alef Chirik, Sov, Shuruk (Vov with a dot inside), Gimmel | made-up |
@@ -5916,20 +6300,38 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:שָׁ | לָשָׁלָ | law-shaw-law | Lamed Kometz, Shin Kometz, Lamed Kometz | made-up |
 | B:שַׁ | שַׁלָ | sha-law | Shin Pasach, Lamed Kometz | made-up |
 | B:שַׁ | לָשַׁלָ | law-sha-law | Lamed Kometz, Shin Pasach, Lamed Kometz | made-up |
+| B:בַ | נָבַ | naw-vah | Nun Kometz, Veis Pasach | made-up |
+| B:בַ | רָבַ | raw-vah | Reish Kometz, Veis Pasach | made-up |
+| B:בַ | לָבַ | law-vah | Lamed Kometz, Veis Pasach | made-up |
+| B:בַ | מָבַ | maw-vah | Mem Kometz, Veis Pasach | made-up |
+| B:בַ | סָבַ | saw-vah | Samech Kometz, Veis Pasach | made-up |
 | B:בַ | לָבַלָ | law-va-law | Lamed Kometz, Veis Pasach, Lamed Kometz | made-up |
 | B:בַ | לָבַרָ | law-va-raw | Lamed Kometz, Veis Pasach, Reish Kometz | made-up |
 | B:בַ | לָבַדָ | law-va-daw | Lamed Kometz, Veis Pasach, Daled Kometz | made-up |
+| B:כַ | מָכַלָ | maw-cha-law | Mem Kometz, Chaf Pasach, Lamed Kometz | made-up |
+| B:כַ | סָכַלָ | saw-cha-law | Samech Kometz, Chaf Pasach, Lamed Kometz | made-up |
+| B:כַ | נָכַלָ | naw-cha-law | Nun Kometz, Chaf Pasach, Lamed Kometz | made-up |
 | B:כַ | לָכַלָ | law-cha-law | Lamed Kometz, Chaf Pasach, Lamed Kometz | made-up |
 | B:כַ | לָכַרָ | law-cha-raw | Lamed Kometz, Chaf Pasach, Reish Kometz | made-up |
 | B:כַ | לָכַדָ | law-cha-daw | Lamed Kometz, Chaf Pasach, Daled Kometz | made-up |
+| B:פַ | מָפַלָ | maw-fa-law | Mem Kometz, Fei Pasach, Lamed Kometz | made-up |
+| B:פַ | סָפַלָ | saw-fa-law | Samech Kometz, Fei Pasach, Lamed Kometz | made-up |
+| B:פַ | נָפַלָ | naw-fa-law | Nun Kometz, Fei Pasach, Lamed Kometz | made-up |
 | B:פַ | לָפַלָ | law-fa-law | Lamed Kometz, Fei Pasach, Lamed Kometz | made-up |
 | B:פַ | לָפַרָ | law-fa-raw | Lamed Kometz, Fei Pasach, Reish Kometz | made-up |
 | B:פַ | לָפַדָ | law-fa-daw | Lamed Kometz, Fei Pasach, Daled Kometz | made-up |
 | B:שַׂ | שַׂלָ | sa-law | Sin Pasach, Lamed Kometz | made-up |
 | B:שַׂ | לָשַׂלָ | law-sa-law | Lamed Kometz, Sin Pasach, Lamed Kometz | made-up |
 | B:שַׂ | לָשַׂרָ | law-sa-raw | Lamed Kometz, Sin Pasach, Reish Kometz | made-up |
+| B:תָ | לָתָ | law-saw | Lamed Kometz, Sov Kometz | made-up |
+| B:תָ | נָתָ | naw-saw | Nun Kometz, Sov Kometz | made-up |
+| B:תָ | רָתָ | raw-saw | Reish Kometz, Sov Kometz | made-up |
 | B:תָ | לָתָלָ | law-saw-law | Lamed Kometz, Sov Kometz, Lamed Kometz | made-up |
 | B:תָ | לַתָ | la-saw | Lamed Pasach, Sov Kometz | made-up |
+| B:תַ | רָתַ | raw-sah | Reish Kometz, Sov Pasach | made-up |
+| B:תַ | לָתַ | law-sah | Lamed Kometz, Sov Pasach | made-up |
+| B:תַ | סָתַ | saw-sah | Samech Kometz, Sov Pasach | made-up |
+| B:תַ | נָתַ | naw-sah | Nun Kometz, Sov Pasach | made-up |
 | B:תַ | לָתַלָ | law-sa-law | Lamed Kometz, Sov Pasach, Lamed Kometz | made-up |
 | B:תַ | לָתַרָ | law-sa-raw | Lamed Kometz, Sov Pasach, Reish Kometz | made-up |
 | B:תַ | לָתַדָ | law-sa-daw | Lamed Kometz, Sov Pasach, Daled Kometz | made-up |

@@ -21,6 +21,7 @@ function readWord(w,katan){
     if(x.b==='ו'&&dot&&!v){ if(i>0 && prevV && prevV!=='S' && c[i-1].b!=='ו' && i<n-1 && vm(c[i+1].m)){ out+='vv'; prevV=null; continue; } out+='u'; prevV='u'; continue; }
     if(x.b==='ו'&&x.m.includes('\u05B9')&&(v==='\u05B9')&& i>0 && !vm(c[i-1].m.replace('\u05B9',''))){ out+='o'; prevV='o'; continue; }
     if(x.b==='י'&&!v&&!dot&&i>0&&['i','Y','e'].includes(prevV)&&!nextVav){ continue; }
+    if(x.b==='י'&&!v&&!dot&&i===n-2&&prevV==='A'&&c[n-1].b==='ו'&&!c[n-1].m){ continue; }   // ָיו at the end says awv (Part E: עָלָיו)
     if((x.b==='א'||(x.b==='ה'&&!dot))&&!v&&i>0&&!nextVav){ continue; }
     if(x.b==='ה'&&dot&&last&&!v){ continue; } // mappiq: drop (also dropped from say)
     let k = x.b==='ש' ? (x.m.includes('\u05C2')?'s':'sh') : (dot&&H[x.b])?H[x.b]:C[x.b];

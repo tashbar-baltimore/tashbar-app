@@ -174,6 +174,11 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | hook d:8 | Longer words | Long words! Open or closed at the end? | yes |
 | hook d:9 | Closed words together | Read them together, like a sentence! | yes |
 | hook n:sheva2 | The quiet Sheva | Sheva stops the beat! | yes |
+| hook n:endyud | A Yud at the end that is said | A Yud at the end can talk: chai! | yes |
+| hook n:mapik | A Hei with a dot at the end | A Hei with a dot says h! | yes |
+| hook n:yo | Kometz, Yud and Vov at the end | Aw, Yud, Vov: it says awv! | yes |
+| hook e:mid | Quiet in the middle | Shhh! Alef and Hei can hide in the middle too. | yes |
+| hook n:ui | Shuruk and a Yud at the end | Oo, or ooy? Look for the Yud! | yes |
 | hook n:endpasach | Pasach at the end | Pasach at the end comes first: roo-ach! | yes |
 | hook n:dagesh | The dot that works twice | A dot that works twice! | yes |
 | hook n:katan | Kometz Katan | A secret: sometimes Kometz says o. | yes |
