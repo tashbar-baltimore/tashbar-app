@@ -624,17 +624,17 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     /* prob7: chance = the ones you want \u00f7 all, as a percent; not = 100 \u2212 the chance; two events: multiply the choices; expect = tries \u00d7 the chance */
     X.CH = function () { var o = [];
       [[3, 7], [1, 4], [9, 1], [6, 14], [5, 15], [7, 13], [3, 1], [2, 3]].forEach(function (x) { var r = x[0], b = x[1], p = r * 100 / (r + b);
-        add(o, p, 'Bag: ' + r + ' red, ' + b + ' blue. P(red) = {in}%', 'A bag has ' + r + ' red and ' + b + ' blue marbles. What is the chance of red, as a percent?', 'All: ' + r + ' + ' + b + ' = ' + (r + b) + '. ' + r + ' \u00f7 ' + (r + b) + ' = ' + p + '%.', r); });
-      [30, 15, 45, 62, 8, 24].forEach(function (p) { add(o, 100 - p, 'P(rain) = ' + p + '%. P(no rain) = {in}%', 'The chance of rain is ' + p + ' percent. What is the chance of no rain?', 'Rain or no rain makes 100%. 100 \u2212 ' + p + ' = ' + (100 - p) + '%.', p); });
+        add(o, p, 'Bag: ' + r + ' red, ' + b + ' blue. Chance of red = {in}%', 'A bag has ' + r + ' red and ' + b + ' blue marbles. What is the chance of red, as a percent?', 'All: ' + r + ' + ' + b + ' = ' + (r + b) + '. ' + r + ' \u00f7 ' + (r + b) + ' = ' + p + '%.', r); });
+      [30, 15, 45, 62, 8, 24].forEach(function (p) { add(o, 100 - p, 'Chance of rain ' + p + '%. No rain = {in}%', 'The chance of rain is ' + p + ' percent. What is the chance of no rain?', 'Rain or no rain makes 100%. 100 \u2212 ' + p + ' = ' + (100 - p) + '%.', p); });
       [[3, 4], [2, 5], [4, 6], [3, 7], [5, 5], [2, 9]].forEach(function (x) { var a = x[0], b = x[1];
         add(o, a * b, a + ' shirts, ' + b + ' pants. Outfits = {in}', 'He has ' + a + ' shirts and ' + b + ' pants. How many outfits?', 'Each shirt goes with ' + b + ' pants: ' + a + ' \u00d7 ' + b + ' = ' + a * b + '.', a + b); });
       [[40, 4], [60, 3], [50, 5], [80, 4], [90, 6], [100, 4]].forEach(function (x) { var n = x[0], k = x[1];
-        add(o, n / k, 'Spin ' + n + ' times. P = 1/' + k + '. Expect {in}', 'A spinner has a 1 in ' + k + ' chance of gold. He spins ' + n + ' times. About how many golds?', n + ' \u00f7 ' + k + ' = ' + n / k + ' times.', n - n / k); });
+        add(o, n / k, 'Chance of gold 1 in ' + k + '. ' + n + ' spins. About {in} golds', 'A spinner has a 1 in ' + k + ' chance of gold. He spins ' + n + ' times. About how many golds?', n + ' \u00f7 ' + k + ' = ' + n / k + ' times.', n - n / k); });
       return o; };
     /* quad7: quadrants I-IV (I top right, counterclockwise); points on one line: count across zero; smallest or biggest whole x */
     X.QU = function () { var o = [];
-      [[3, 5, 1], [-3, 5, 2], [-4, -2, 3], [6, -1, 4], [2, 7, 1], [-6, 1, 2], [-1, -8, 3], [5, -5, 4]].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')';
-        add(o, x[2], P + ' is in quadrant {in}', 'Which quadrant holds the point ' + P + '? Type 1, 2, 3 or 4.', 'x is ' + (x[0] > 0 ? 'right' : 'left') + ', y is ' + (x[1] > 0 ? 'up' : 'down') + ': quadrant ' + x[2] + '.', x[2] === 1 ? 2 : x[2] - 1); });
+      [[-4, -2, 3], [3, 5, 1], [5, -5, 4], [-3, 5, 2], [2, 7, 1], [-1, -8, 3], [-6, 1, 2], [6, -1, 4]].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')';
+        add(o, x[2], P + ' is in quadrant {in}', 'Which quadrant holds the point ' + P + '? Type 1, 2, 3 or 4.', 'x is ' + (x[0] > 0 ? 'right' : 'left') + ', y is ' + (x[1] > 0 ? 'up' : 'down') + ': quadrant ' + x[2] + '.', { 1: 2, 2: 4, 3: 4, 4: 2 }[x[2]]); });   /* counting the quadrants clockwise */
       [[-3, 2, 5, 2], [-4, -1, 6, -1], [2, -5, 2, 4], [-6, 3, -6, -4], [-2, 7, 9, 7], [1, -8, 1, -1]].forEach(function (x) { var d = Math.abs(x[2] - x[0]) + Math.abs(x[3] - x[1]),
         a = x[0] === x[2] ? x[1] : x[0], b = x[0] === x[2] ? x[3] : x[2], bad = Math.abs(Math.abs(a) - Math.abs(b)); if (!bad || bad === d) bad = Math.abs(a) + Math.abs(b);
         var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', Q = '(' + S(x[2]) + ', ' + S(x[3]) + ')';
@@ -648,20 +648,21 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       [[500, 4, 3], [800, 5, 2], [1200, 3, 4], [2000, 2, 5], [600, 6, 2], [900, 4, 5], [1500, 3, 2], [400, 5, 6]].forEach(function (x) { var P = x[0], r = x[1], t = x[2], i = P * r * t / 100;
         add(o, i, '$' + P + ' saved, ' + r + '% a year, ' + t + ' years. Interest = ${in}', 'He saves ' + P + ' dollars in the bank. The bank pays ' + r + ' percent a year. How much interest in ' + t + ' years?', 'One year: ' + r + '% of ' + P + ' = ' + P * r / 100 + '. \u00d7 ' + t + ' = $' + i + '.', P * r / 100); });
       [[700, 5, 2], [1000, 3, 3], [300, 4, 5], [2500, 2, 2]].forEach(function (x) { var P = x[0], r = x[1], t = x[2], i = P * r * t / 100;
-        add(o, P + i, '$' + P + ' saved, ' + r + '% a year, ' + t + ' years. Total = ${in}', 'He saves ' + P + ' dollars at ' + r + ' percent a year. How much is in the bank after ' + t + ' years?', 'Interest: ' + P + ' \u00d7 ' + r + '% \u00d7 ' + t + ' = ' + i + '. ' + P + ' + ' + i + ' = $' + (P + i) + '.', i); });
+        add(o, P + i, '$' + P + ' saved, ' + r + '% a year, ' + t + ' years. Total = ${in}', 'He saves ' + P + ' dollars in the bank at ' + r + ' percent a year. How much is in the bank after ' + t + ' years?', 'Interest: ' + P + ' \u00d7 ' + r + '% \u00d7 ' + t + ' = ' + i + '. ' + P + ' + ' + i + ' = $' + (P + i) + '.', i); });
       [[400, 3, 60], [500, 2, 40], [800, 5, 240], [1000, 4, 120], [600, 2, 24]].forEach(function (x) { var P = x[0], t = x[1], i = x[2], r = i * 100 / (P * t);
         add(o, r, '$' + P + ' saved, ' + t + ' years, $' + i + ' interest. Rate = {in}%', 'He saved ' + P + ' dollars for ' + t + ' years and earned ' + i + ' dollars. What rate did the bank pay?', 'One year: ' + i + ' \u00f7 ' + t + ' = ' + i / t + '. ' + i / t + ' of ' + P + ' is ' + r + '%.', i * 100 / P); });
       [[600, 5, 90], [200, 4, 40], [1000, 2, 80], [300, 6, 108]].forEach(function (x) { var P = x[0], r = x[1], i = x[2], t = i * 100 / (P * r);
-        add(o, t, '$' + P + ' at ' + r + '% earns $' + i + '. Years = {in}', 'He saves ' + P + ' dollars at ' + r + ' percent a year. How many years to earn ' + i + ' dollars?', 'One year: ' + r + '% of ' + P + ' = ' + P * r / 100 + '. ' + i + ' \u00f7 ' + P * r / 100 + ' = ' + t + ' years.', t + 1); });
+        add(o, t, '$' + P + ' at ' + r + '% earns $' + i + '. Years = {in}', 'He saves ' + P + ' dollars in the bank at ' + r + ' percent a year. How many years to earn ' + i + ' dollars?', 'One year: ' + r + '% of ' + P + ' = ' + P * r / 100 + '. ' + i + ' \u00f7 ' + P * r / 100 + ' = ' + t + ' years.', i / r); });
       return o; };
     /* rep9: 0.333... = 3/9 = 1/3; two digits repeat: over 99; the common mistake is over 10 or 100 */
     X.RD = function () { var o = [];
       [['0.333...', 3, 9], ['0.111...', 9, 10], ['0.0909...', 11, 10], ['0.1666...', 6, 10], ['0.0833...', 12, 10], ['0.142857...', 7, 10]].forEach(function (x) {
-        add(o, x[1], x[0] + ' = 1/{in}', 'The decimal ' + x[0] + ' equals 1 over what number?', '1 \u00f7 ' + x[1] + ' = ' + x[0] + '. So 1/' + x[1] + '.', x[2]); });
-      [7, 4, 5, 8, 2].forEach(function (d) { add(o, d, '0.' + d + d + d + '... = {in}/9', 'The decimal 0.' + d + d + d + ' repeating equals what over 9?', 'One digit repeats: put it over 9. ' + d + '/9.', d + 1); });
-      [27, 45, 12, 81, 36].forEach(function (d) { add(o, d, '0.' + d + d + d + '... = {in}/99', 'The decimal 0.' + d + d + d + ', repeating, equals what over 99?', 'Two digits repeat: put them over 99. ' + d + '/99.', Math.round(d / 10) || 1); });
-      [['0.666...', 2, 3], ['0.363636...', 4, 11], ['0.8333...', 5, 6], ['0.2222...', 2, 9]].forEach(function (x) {
-        add(o, x[2], x[0] + ' = ' + x[1] + '/{in}', 'The decimal ' + x[0] + ' equals ' + x[1] + ' over what number?', x[1] + ' \u00f7 ' + x[2] + ' = ' + x[0] + '. So ' + x[1] + '/' + x[2] + '.', 10); });
+        add(o, x[1], x[0] + ' = 1/{in}', 'The decimal ' + x[0] + ' equals 1 over what number?', '1 \u00f7 ' + x[1] + ' = ' + x[0] + ' So 1/' + x[1] + '.', x[2]); });
+      [4, 5, 2].forEach(function (d) { add(o, d, '0.' + d + d + d + '... = {in}/9', 'The decimal 0.' + d + d + d + ' repeating equals what over 9?', 'One digit repeats: put it over 9. ' + d + '/9.', d * 11); });
+      [7, 8].forEach(function (d) { add(o, 9, '0.' + d + d + d + '... = ' + d + '/{in}', 'The decimal 0.' + d + d + d + ' repeating equals ' + d + ' over what?', 'One digit repeats: over 9, not 10. ' + d + '/9.', 10); });
+      [27, 45, 12, 81, 36].forEach(function (d) { add(o, d, '0.' + d + d + d + '... = {in}/99', 'The decimal 0.' + d + d + d + ', repeating, equals what over 99?', 'Two digits repeat: put them over 99. ' + d + '/99.', Math.floor(d / 10)); });   /* only the first digit */
+      [['0.666...', 2, 3], ['0.545454...', 6, 11], ['0.8333...', 5, 6], ['0.181818...', 2, 11]].forEach(function (x) {
+        add(o, x[2], x[0] + ' = ' + x[1] + '/{in}', 'The decimal ' + x[0] + ' equals ' + x[1] + ' over what number?', x[1] + ' \u00f7 ' + x[2] + ' = ' + x[0] + ' So ' + x[1] + '/' + x[2] + '.', 10); });
       return o; };
     /* tran9: slide: add to x and y; flip over the x-axis: y changes sign; over the y-axis: x changes sign; half turn: both; quarter turn clockwise: (x, y) \u2192 (y, \u2212x) */
     X.MV = function () { var o = [];
@@ -669,23 +670,25 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
         add(o, x[5], 'Slide ' + P + ' ' + x[3] + ' ' + x[2] + '. New ' + x[4] + ' = {in}', 'Slide the point ' + P + ' ' + x[2] + ' ' + x[3] + '. What is the new ' + x[4] + '?', (x[4] === 'x' ? S(x[0]) : S(x[1])) + (x[3] === 'right' || x[3] === 'up' ? ' + ' : ' \u2212 ') + x[2] + ' = ' + x[5] + '.', x[4] === 'x' ? Math.abs(x[1]) + x[2] : Math.abs(x[0]) + x[2]); });
       [[4, -3, 'x'], [-5, -2, 'x'], [7, -6, 'x'], [-5, 2, 'y'], [-8, 3, 'y'], [-2, -9, 'y']].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', y = x[2] === 'x', n = y ? -x[1] : -x[0];
         add(o, n, 'Flip ' + P + ' over the ' + x[2] + '-axis. New ' + (y ? 'y' : 'x') + ' = {in}', 'Flip the point ' + P + ' over the ' + x[2] + '-axis. What is the new ' + (y ? 'y' : 'x') + '?', 'Over the ' + x[2] + '-axis, ' + (y ? 'y' : 'x') + ' changes sign: ' + S(y ? x[1] : x[0]) + ' becomes ' + n + '.', y ? Math.abs(x[0]) : Math.abs(x[1])); });
+      [[4, -3, 'x'], [-6, 5, 'y'], [9, -2, 'x']].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', y = x[2] === 'x', n = y ? x[0] : x[1];   /* the one that stays */
+        add(o, n, 'Flip ' + P + ' over the ' + x[2] + '-axis. New ' + (y ? 'x' : 'y') + ' = {in}', 'Flip the point ' + P + ' over the ' + x[2] + '-axis. What is the new ' + (y ? 'x' : 'y') + '?', 'Over the ' + x[2] + '-axis, ' + (y ? 'x' : 'y') + ' stays the same: ' + n + '.', Math.abs(y ? x[1] : x[0])); });
       [[-3, -6, 'y'], [-7, -2, 'x'], [-4, -9, 'y'], [-5, -1, 'x']].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', n = x[2] === 'x' ? -x[0] : -x[1];
-        add(o, n, P + ', half turn about (0, 0). New ' + x[2] + ' = {in}', 'Give the point ' + P + ' a half turn about zero zero. What is the new ' + x[2] + '?', 'A half turn changes both signs: ' + P + ' becomes (' + S(-x[0]) + ', ' + S(-x[1]) + ').', x[2] === 'x' ? -x[1] : -x[0]); });
+        add(o, n, P + ', half turn about (0, 0). New ' + x[2] + ' = {in}', 'Give the point ' + P + ' a half turn about the point zero, zero. What is the new ' + x[2] + '?', 'A half turn changes both signs: ' + P + ' becomes (' + S(-x[0]) + ', ' + S(-x[1]) + ').', x[2] === 'x' ? -x[1] : -x[0]); });
       [[-4, 3, 'x'], [-4, 3, 'y'], [-2, 7, 'x'], [-6, 5, 'y'], [-9, 2, 'y'], [-1, 8, 'x']].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', n = x[2] === 'x' ? x[1] : -x[0];
-        add(o, n, P + ', quarter turn clockwise about (0, 0). New ' + x[2] + ' = {in}', 'Turn the point ' + P + ' a quarter turn clockwise about zero zero. What is the new ' + x[2] + '?', 'Clockwise, (x, y) becomes (y, \u2212x): (' + S(x[1]) + ', ' + S(-x[0]) + ').', x[2] === 'x' ? -x[0] : x[1]); });
+        add(o, n, P + ', quarter turn clockwise about (0, 0). New ' + x[2] + ' = {in}', 'Turn the point ' + P + ' a quarter turn clockwise about the point zero, zero. What is the new ' + x[2] + '?', 'Clockwise, (x, y) becomes (y, \u2212x): (' + S(x[1]) + ', ' + S(-x[0]) + ').', x[2] === 'x' ? -x[0] : x[1]); });
       return o; };
     /* ang9: parallel lines cut by a slant: alternate and corresponding angles are equal; side by side on a line make 180; a triangle makes 180; the outside angle = the two far inside angles */
     X.PA = function () { var o = [];
       [70, 55, 115, 40, 125, 65].forEach(function (a) { add(o, a, 'Parallel lines. One angle ' + a + '\u00b0. Its alternate angle = {in}\u00b0', 'Two parallel lines are cut by a slant. One angle is ' + a + ' degrees. What is its alternate angle?', 'Alternate angles are equal: ' + a + '\u00b0.', 180 - a); });
       [70, 35, 120, 80, 145, 50].forEach(function (a) { add(o, 180 - a, 'Parallel lines. One angle ' + a + '\u00b0. Same side, inside = {in}\u00b0', 'Two parallel lines are cut by a slant. One inside angle is ' + a + ' degrees. What is the inside angle on the same side?', 'Same side, inside: they make 180. 180 \u2212 ' + a + ' = ' + (180 - a) + '\u00b0.', a); });
-      [[50, 60], [35, 85], [90, 25], [72, 48], [45, 45], [110, 30]].forEach(function (x) { var c = 180 - x[0] - x[1];
+      [[50, 60], [35, 85], [90, 25], [72, 48], [45, 55], [110, 30]].forEach(function (x) { var c = 180 - x[0] - x[1];
         add(o, c, 'Triangle: ' + x[0] + '\u00b0 and ' + x[1] + '\u00b0. Third = {in}\u00b0', 'A triangle has angles of ' + x[0] + ' and ' + x[1] + ' degrees. What is the third angle?', 'A triangle makes 180. 180 \u2212 ' + x[0] + ' \u2212 ' + x[1] + ' = ' + c + '\u00b0.', x[0] + x[1]); });
-      [[40, 75], [55, 65], [30, 90], [62, 58], [25, 100]].forEach(function (x) { var e = x[0] + x[1];
+      [[40, 75], [55, 80], [30, 90], [62, 46], [25, 100]].forEach(function (x) { var e = x[0] + x[1];
         add(o, e, 'Inside ' + x[0] + '\u00b0 and ' + x[1] + '\u00b0. Outside at C = {in}\u00b0', 'A triangle has inside angles A ' + x[0] + ' and B ' + x[1] + ' degrees. What is the outside angle at C?', 'The outside angle = the two far inside angles: ' + x[0] + ' + ' + x[1] + ' = ' + e + '\u00b0.', 180 - e); });
       return o; };
     /* vol9: in \u03c0. Cylinder r\u00b2h; cone r\u00b2h \u00f7 3; sphere 4/3 r\u00b3. Given the diameter, halve it first */
     X.CS = function () { var o = [];
-      [[3, 5, 'r'], [2, 7, 'r'], [4, 3, 'r'], [5, 2, 'r'], [6, 5, 'd'], [10, 3, 'd'], [8, 4, 'd']].forEach(function (x) { var r = x[2] === 'd' ? x[0] / 2 : x[0], h = x[1], v = r * r * h;
+      [[3, 5, 'r'], [7, 2, 'r'], [4, 3, 'r'], [5, 2, 'r'], [6, 5, 'd'], [10, 3, 'd'], [8, 4, 'd']].forEach(function (x) { var r = x[2] === 'd' ? x[0] / 2 : x[0], h = x[1], v = r * r * h;
         add(o, v, 'Cylinder ' + x[2] + ' = ' + x[0] + ', h = ' + h + '. V = {in}\u03c0', 'A cylinder has ' + (x[2] === 'd' ? 'a diameter' : 'a radius') + ' of ' + x[0] + ' and a height of ' + h + '. Its volume is how many pi?', (x[2] === 'd' ? 'r = ' + x[0] + ' \u00f7 2 = ' + r + '. ' : '') + r + ' \u00d7 ' + r + ' \u00d7 ' + h + ' = ' + v + '\u03c0.', x[2] === 'd' ? x[0] * x[0] * h : 2 * r * h); });
       [[3, 4], [6, 2], [3, 10], [6, 5], [9, 1], [4, 6]].forEach(function (x) { var r = x[0], h = x[1], v = r * r * h / 3;
         add(o, v, 'Cone r = ' + r + ', h = ' + h + '. V = {in}\u03c0', 'A cone has a radius of ' + r + ' and a height of ' + h + '. Its volume is how many pi?', r + ' \u00d7 ' + r + ' \u00d7 ' + h + ' = ' + r * r * h + '. \u00f7 3 = ' + v + '\u03c0.', r * r * h); });
@@ -694,24 +697,27 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       return o; };
     /* data9: 7 values in order; the median is the 4th; Q1 the middle of the lower 3; Q3 of the upper 3; IQR = Q3 \u2212 Q1; range = max \u2212 min */
     X.BP = function () { var o = [];
-      [[2, 4, 5, 8, 10, 12, 15], [1, 3, 6, 7, 9, 14, 20], [5, 6, 9, 11, 12, 16, 18], [10, 12, 13, 15, 18, 21, 25]].forEach(function (s, k) { var L = s.join(', '), sp = 'The data: ' + s.join(', ') + '. ';
+      [[2, 4, 5, 8, 10, 12, 15], [9, 1, 20, 6, 14, 3, 7], [5, 6, 9, 11, 12, 16, 18], [21, 13, 25, 10, 18, 12, 15]].forEach(function (u, k) { var s = u.slice().sort(function (a, b) { return a - b; }), L = u.join(', '), sp = 'The data: ' + u.join(', ') + '. ', ord = u.join() === s.join() ? '' : 'In order: ' + s.join(', ') + '. ';
         [['Median', s[3], 'The middle of 7: the 4th, ' + s[3] + '.', s[2]], ['Q1', s[1], 'The lower half: ' + s.slice(0, 3).join(', ') + '. Its middle: ' + s[1] + '.', s[2]], ['Q3', s[5], 'The upper half: ' + s.slice(4).join(', ') + '. Its middle: ' + s[5] + '.', s[4]],
           ['IQR', s[5] - s[1], 'Q3 \u2212 Q1: ' + s[5] + ' \u2212 ' + s[1] + ' = ' + (s[5] - s[1]) + '.', s[6] - s[0]], ['Range', s[6] - s[0], 'Biggest \u2212 smallest: ' + s[6] + ' \u2212 ' + s[0] + ' = ' + (s[6] - s[0]) + '.', s[5] - s[1]]].forEach(function (q, j) {
           if ((j + k) % 5 === 4) return;   /* four of the five per list, so the lists do not all ask the same five */
-          add(o, q[1], L + '. ' + q[0] + ' = {in}', sp + 'What is the ' + { Median: 'median', Q1: 'lower quartile, Q1', Q3: 'upper quartile, Q3', IQR: 'interquartile range', Range: 'range' }[q[0]] + '?', q[2], q[3]); }); });
-      [[4, 9, 13, 18, 27], [10, 14, 20, 23, 30], [1, 6, 8, 15, 19], [3, 5, 12, 14, 26]].forEach(function (b, k) { var L = b.join(', '), iq = k % 2 === 0;
+          add(o, q[1], L + '. ' + q[0] + ' = {in}', sp + 'What is the ' + { Median: 'median', Q1: 'lower quartile, Q1', Q3: 'upper quartile, Q3', IQR: 'interquartile range', Range: 'range' }[q[0]] + '?', ord + q[2], q[3]); }); });
+      [[4, 9, 13, 18, 27], [10, 14, 20, 23, 30], [1, 6, 8, 17, 19], [3, 5, 12, 14, 26]].forEach(function (b, k) { var L = b.join(', '), iq = k % 2 === 0;
         add(o, iq ? b[3] - b[1] : b[4] - b[0], 'Box plot: ' + L + '. ' + (iq ? 'IQR' : 'Range') + ' = {in}', 'A box plot shows min, Q1, median, Q3 and max: ' + L + '. What is the ' + (iq ? 'interquartile range' : 'range') + '?',
           iq ? 'The box: Q3 \u2212 Q1 = ' + b[3] + ' \u2212 ' + b[1] + ' = ' + (b[3] - b[1]) + '.' : 'The whiskers: max \u2212 min = ' + b[4] + ' \u2212 ' + b[0] + ' = ' + (b[4] - b[0]) + '.', iq ? b[4] - b[0] : b[3] - b[1]); });
+      [[[4, 12], [6, 20]], [[3, 15], [5, 11]], [[10, 17], [2, 13]]].forEach(function (x) { var A = x[0][1] - x[0][0], B = x[1][1] - x[1][0], w = Math.max(A, B);   /* which is more spread out: the wider box */
+        add(o, w, 'A: Q1 ' + x[0][0] + ', Q3 ' + x[0][1] + '. B: Q1 ' + x[1][0] + ', Q3 ' + x[1][1] + '. More spread out: IQR = {in}', 'Plot A has Q1 ' + x[0][0] + ' and Q3 ' + x[0][1] + '. Plot B has Q1 ' + x[1][0] + ' and Q3 ' + x[1][1] + '. Which is more spread out? Type its IQR.',
+          'A: ' + x[0][1] + ' \u2212 ' + x[0][0] + ' = ' + A + '. B: ' + x[1][1] + ' \u2212 ' + x[1][0] + ' = ' + B + '. The wider box: ' + w + '.', Math.min(A, B)); });
       return o; };
     /* table9: a row adds to its total; a column adds to its total; row percent = part \u00f7 the row total; column percent = part \u00f7 the column total */
     X.TW = function () { var o = [];
       [[30, 18], [25, 10], [40, 27], [20, 6], [35, 21], [45, 16]].forEach(function (x) {
         add(o, x[0] - x[1], 'Grade 7: ' + x[0] + ' boys, ' + x[1] + ' chose the zoo. Museum = {in}', 'Grade 7 has ' + x[0] + ' boys. ' + x[1] + ' chose the zoo. How many chose the museum?', 'The row adds to its total: ' + x[0] + ' \u2212 ' + x[1] + ' = ' + (x[0] - x[1]) + '.', x[0] + x[1]); });
-      [[18, 6], [9, 14], [23, 12], [7, 19], [15, 15], [26, 8]].forEach(function (x) {
+      [[18, 6], [9, 14], [23, 12], [7, 19], [15, 17], [26, 8]].forEach(function (x) {
         add(o, x[0] + x[1], 'Zoo: Grade 7 ' + x[0] + ', Grade 8 ' + x[1] + '. Zoo total = {in}', 'In the zoo column, Grade 7 has ' + x[0] + ' and Grade 8 has ' + x[1] + '. What is the zoo total?', 'The column adds to its total: ' + x[0] + ' + ' + x[1] + ' = ' + (x[0] + x[1]) + '.', Math.abs(x[0] - x[1]) || x[0] + x[1] + 10); });
       [[6, 20], [9, 25], [12, 40], [14, 20], [45, 50], [8, 10]].forEach(function (x) { var p = x[0] * 100 / x[1];
         add(o, p, 'Grade 8: ' + x[0] + ' of ' + x[1] + ' chose the zoo. Row % = {in}%', 'In Grade 8, ' + x[0] + ' of the ' + x[1] + ' boys chose the zoo. What percent of the row is that?', x[0] + ' \u00f7 ' + x[1] + ' \u00d7 100 = ' + p + '%.', x[0]); });
-      [[18, 24], [12, 30], [21, 28], [9, 36], [16, 20], [30, 40]].forEach(function (x) { var p = x[0] * 100 / x[1];
+      [[18, 24], [12, 30], [21, 35], [9, 36], [16, 20], [33, 60]].forEach(function (x) { var p = x[0] * 100 / x[1];
         add(o, p, 'Zoo: ' + x[1] + ' boys, ' + x[0] + ' in Grade 7. Column % = {in}%', x[1] + ' boys chose the zoo. ' + x[0] + ' of them are in Grade 7. What percent of the column is that?', x[0] + ' \u00f7 ' + x[1] + ' \u00d7 100 = ' + p + '%.', 100 - p); });
       return o; };
     function S(n) { return n < 0 ? '\u2212' + (-n) : String(n); }
