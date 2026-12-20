@@ -596,7 +596,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     [50, 62, 27, 83, 18, 99].forEach(function (n) { var k = Math.floor(Math.sqrt(n)), lo = n - k * k, hi = (k + 1) * (k + 1) - n, near = lo < hi ? k : k + 1;
       o.push([near, 0, RT + n + ' is nearest to {in}', 'Which whole number is the square root of ' + n + ' nearest to?', n + ' is ' + lo + ' from ' + k * k + ' and ' + hi + ' from ' + (k + 1) * (k + 1) + '. Nearer ' + (near === k ? k * k : (k + 1) * (k + 1)) + ', so ' + near + '.', near === k ? k + 1 : k]); });
     [70, 45, 90, 30, 115, 20].forEach(function (n) { var k = Math.floor(Math.sqrt(n));
-      o.push([k * k, 0, 'Rug ' + n + ' sq ft. The square just below ' + n + ' = {in}', 'A square rug covers ' + n + ' square feet. Which perfect square is just below ' + n + '?', k + ' ' + X + ' ' + k + ' = ' + k * k + ' and ' + (k + 1) + ' ' + X + ' ' + (k + 1) + ' = ' + (k + 1) * (k + 1) + '. Just below: ' + k * k + '.', Math.round(n / 2)]); });
+      o.push([k * k, 0, 'Rug ' + n + ' sq ft. Square number just below ' + n + ' = {in}', 'A square rug covers ' + n + ' square feet. Which perfect square is just below ' + n + '?', k + ' ' + X + ' ' + k + ' = ' + k * k + ' and ' + (k + 1) + ' ' + X + ' ' + (k + 1) + ' = ' + (k + 1) * (k + 1) + '. Just below: ' + k * k + '.', Math.round(n / 2)]); });
     return o; };
   EX7.PY = function () { var o = [];
     [[6, 8], [5, 12], [9, 12], [8, 15], [12, 16], [7, 24]].forEach(function (x) { var a = x[0], b = x[1], c = Math.sqrt(a * a + b * b);
