@@ -194,7 +194,7 @@ export async function createSky(canvas) {
     while (road.children.length) road.remove(road.children[0]);
     bridges.length = 0; spans.length = 0; islands = []; edge = 0; far = null; gap = null; islN = 0;
     const home = island(11, 4.4, 1); home.position.set(-5.5, 0, 0); road.add(home); islands.push(home); landmark(home, SETTINGS[0], rnd(2));
-    edge = 0; boyX = -1.6; guideX = -4.2; cartX = -0.9; road.add(cart);
+    edge = 0; boyX = -1.6; guideX = boyX - gOff(); cartX = -0.9; road.add(cart);
   }
 
   /* the builder's cart: a low wooden cart stacked with blue and gold planks, rolled to each new edge */
@@ -224,7 +224,9 @@ export async function createSky(canvas) {
   function pose(F, mood, t, dt, ph) { return poseCut(F, F.userData.rig, mood, t, dt, ph); }
   const boy = boyFig(), guide = guideFig();   /* painted (GAMES-SKY-4) */
   scene.add(boy); scene.add(guide);
-  let boyX = -1.6, guideX = -4.2, cartX = -0.9, walk = null, cheer = 0, talk = 0, shiver = 0, oops = 0, shrug = 0, waiting = false, hop = 0;
+  /* SKY-M4 look: on a phone Reb Ezra stands closer behind the boy, so he stays on the screen */
+  const gOff = () => camera.aspect < 0.8 ? 1.25 : 2.6;
+  let boyX = -1.6, guideX = -1.6 - gOff(), cartX = -0.9, walk = null, cheer = 0, talk = 0, shiver = 0, oops = 0, shrug = 0, waiting = false, hop = 0;
 
   /* ---------- a new gap. Its width comes from a range, never from the answer; for a whole the card shows (7 + ? = 10, 11 − 8, 24 ÷ 6)
      the plank size is the whole's, so the part he knows already lies there as a stub ---------- */
@@ -538,7 +540,7 @@ export async function createSky(canvas) {
     if (drop) stepDrop(raw); if (tip) stepTip(raw); stepNet(dt);
     if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { const o = c.userData.o; if (c.isSprite) c.material.opacity = (o || 0.75) * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = o ? o * (0.8 + 0.2 * pulse) : 0.2 + 0.18 * pulse; }); }
     /* the walk across */
-    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / 7.5)) * (walk.z ? 1.8 : 1);   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - 2.6 - walk.g0) * ease(walk.k - 0.15);
+    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / 7.5)) * (walk.z ? 1.8 : 1);   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - gOff() - walk.g0) * ease(walk.k - 0.15);
       cartX = boyX + 0.75; shot('cross'); if ((walk.z || starsOn) && (trailT -= raw) <= 0) { trailT = 0.06; emit(walk.z ? GL : CR, boyX - 0.3, 0.5, 0.2, 2, 0.4, 1); }   /* zoom: a gold trail behind him */
       if (walk.early && walk.k >= 0.55 && !walk.came) { const f = walk.onDone; walk.onDone = null; walk.came = true; arrive(); f && f(); }   /* GDIR feel: the next fact comes up while he is still crossing */
       if (walk && walk.k >= 1.02) { const W = walk; walk = null; if (!W.came) arrive(); W.onDone && W.onDone(); W.then && W.then(); } }   /* arrive once: a second arrive would swallow the new gap */
@@ -575,7 +577,7 @@ export async function createSky(canvas) {
     const near = stormOn ? Math.max(0, Math.min(1, (6 - stormD) / 4)) * 0.45 + (darkT > 0 ? 0.3 : 0) : 0;
     skyU.top.value.copy(DAY.top).lerp(EVE.top, duskT).lerp(STORM.top, near); skyU.hor.value.copy(DAY.hor).lerp(EVE.hor, duskT).lerp(STORM.hor, near * 0.7); skyU.glow.value.copy(DAY.glow).lerp(EVE.glow, duskT);
     scene.fog.color.copy(DAY.fog).lerp(EVE.fog, duskT); sun.color.copy(DAY.sun).lerp(EVE.sun, duskT); hemi.color.copy(DAY.hemi).lerp(EVE.hemi, duskT); sun.color.multiply(placeTint); hemi.color.multiply(placeTint); scene.fog.color.lerp(placeTint, 0.25).multiply(placeTint);
-    nightT += ((nightOn ? 1 : 0) - nightT) * Math.min(1, dt * 0.7);   /* THE STORM GATE: night falls, lightning now and then */
+    nightT += ((nightOn ? 1 : 0) - nightT) * Math.min(1, dt * 1.6);   /* THE STORM GATE: night falls, lightning now and then */
     if (nightT > 0.002) { const bl = Math.max(0, flashT) * 2.4 * nightT;   /* night tints the sky, fog and cloud sea; a bolt lights them for a blink */
       skyU.top.value.lerp(NIGHT.top, nightT); skyU.hor.value.lerp(NIGHT.hor, nightT); scene.fog.color.lerp(NIGHT.fog, nightT * 0.85).lerp(NIGHT.bolt, bl); hemi.color.lerp(NIGHT.hemi, nightT);
       seaM.color.copy(placeTint).lerp(NIGHT.sea, nightT * 0.8).lerp(NIGHT.bolt, bl); seaFill.material.color.set(0xf4efe6).lerp(NIGHT.sea, nightT * 0.85).lerp(NIGHT.bolt, bl);
@@ -664,7 +666,7 @@ export async function createSky(canvas) {
     /* M4 (SKY-M4 rev2, GREAT-GAMES 7): each chapter is its own place: its own painted skies, island tops, light and dressing */
     place(p) { p = p || {}; const sk = p.sky || ['day-1', 'gold-1', 'dusk-1', 'night-1'];
       ['a', 'b', 'c', 'd'].forEach((k, i) => { const f = '/pics/game-sky-' + sk[i] + '.webp'; backU[k].value = skyC[f] || (skyC[f] = skyPic(f)); });
-      const top = p.top || 'meadow'; if (meadowM.userData.top !== top) { meadowM.userData.top = top; meadowM.map = top === 'snow' ? T(top, 1, 1) : T(top, 3, 1); meadowM.needsUpdate = true; }
+      const top = p.top || 'meadow'; if (meadowM.userData.top !== top) { meadowM.userData.top = top; meadowM.map = top === 'snow' ? T(top, 1, 1) : T(top, 3, 1); if (meadowM.emissive) meadowM.emissive.set(top === 'snow' ? 0x5a6478 : 0x000000);   /* SKY-M4 look: snow keeps its own light at dusk, so it reads as snow, not grey gravel */ meadowM.needsUpdate = true; }
       placeTint.set(p.tint || 0xffffff); cutMats.forEach(m => { if (m.userData.base0) m.userData.base.copy(m.userData.base0).multiply(placeTint); m.color.copy(m.userData.base); });
       seaM.color.copy(placeTint); SETTINGS = p.settings || SETTINGS0; placeLit = !!p.lit; },
     sounds(s) { Object.assign(SND, s); },

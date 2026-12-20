@@ -49,10 +49,20 @@ const CHMID = { c1: 'One road closer to the cheder!', c2: 'The flour cart is one
   c7: 'The sheep are one road closer to home!', c8: 'The sefarim are one road closer to the shul!', c9: 'The esrog seller is one road closer!',
   c10: 'One more village can come out under the stars!', c11: 'The orchard island is one road closer!' };
 /* M4 (GREAT-GAMES 7): each later chapter is a new place in the sky: its own light (day, gold, evening, a calm starry night) */
-/* SKY-M4 review (GREAT-GAMES 1): the chapter's payoff shows its own people. Library paintings for now; the painted set in the game's
-   own style is ordered as GAMES-SKY-7 (docs/art-orders/GAMES-SKY-7.md): when it arrives, each line takes game-sky-pay-<chapter>. */
+/* SKY-M4 review (GREAT-GAMES 1): the chapter's payoff shows its own people: the painted set GAMES-SKY-7
+   (docs/art-orders/GAMES-SKY-7.md, arrived 2026-12-20), one painting per chapter, in the game's own style */
 const CHPIC = {
-  c11: ['/pics/game-sky-title.webp', 'The bridge builder and Reb Ezra over the joined sky villages']
+  c1: ['/pics/game-sky-pay-c1.webp', 'Young boys run over the new bridge to their cheder; the bridge builder and Reb Ezra watch'],
+  c2: ['/pics/game-sky-pay-c2.webp', 'The baker and the bridge builder roll a cart of flour over the bridge to the bakery'],
+  c3: ['/pics/game-sky-pay-c3.webp', 'Woodcutters carry firewood over the bridge to the cottages'],
+  c4: ['/pics/game-sky-pay-c4.webp', 'Men carry water buckets from the falls over the bridge to the village well'],
+  c5: ['/pics/game-sky-pay-c5.webp', 'The chasan and his family cross the bridge to the chuppah'],
+  c6: ['/pics/game-sky-pay-c6.webp', 'Men and boys from every island cross the bridges to the siyum'],
+  c7: ['/pics/game-sky-pay-c7.webp', 'Shepherds and a sheepdog lead the sheep over the bridge to their fold'],
+  c8: ['/pics/game-sky-pay-c8.webp', 'Men carry sefarim over the bridge from the citadel to the new shul'],
+  c9: ['/pics/game-sky-pay-c9.webp', 'The esrog seller brings esrogim and lulavim over the bridge to the village'],
+  c10: ['/pics/game-sky-pay-c10.webp', 'Men and boys stand on the lantern bridge under the new moon for Kiddush Levanah'],
+  c11: ['/pics/game-sky-pay-c11.webp', 'Every island is joined; the villagers cross and cheer with the bridge builder and Reb Ezra']
 };
 /* M4 (SKY-M4 rev2, GREAT-GAMES 7): every chapter a new place from bridge 1: its own painted skies (art library), island tops, light and dressing */
 const PLACES = {
@@ -61,7 +71,7 @@ const PLACES = {
   c4: { sky: ['day-2', 'gold-2', 'dusk-2', 'night-1'], tint: 0xe2ecff, settings: ['rocks', 'grove', 'shul', 'rocks', 'lamps'] },
   c5: { sky: ['gold-2', 'gold-1', 'dusk-1', 'night-1'], tint: 0xffe4c0, settings: ['rocks', 'rocks', 'house', 'grove'] },
   c6: { sky: ['day-2', 'day-1', 'gold-2', 'night-2'], top: 'snow', tint: 0xf4f8ff, settings: ['rocks', 'grove', 'rocks', 'shul'] },
-  c7: { sky: ['gold-1', 'gold-2', 'dusk-2', 'night-2'], tint: 0xffd4b0, settings: ['house', 'lamps', 'grove', 'rocks'] },
+  c7: { sky: ['dusk-2', 'dusk-1', 'gold-2', 'night-2'], tint: 0xf0dcf0, settings: ['house', 'lamps', 'grove', 'rocks'] },
   c8: { sky: ['gold-2', 'gold-1', 'dusk-2', 'night-2'], top: 'goldstone', tint: 0xfff0d0, settings: ['shul', 'lamps', 'house', 'shul', 'lamps'] },
   c9: { sky: ['day-2', 'gold-2', 'dusk-2', 'night-2'], top: 'snow', tint: 0xe6eeff, settings: ['rocks', 'grove', 'rocks', 'lamps'] },
   c10: { sky: ['night-2', 'night-2', 'night-1', 'night-2'], tint: 0xc0caff, lit: true, night: true, settings: ['lamps', 'shul', 'lamps', 'house', 'lamps'] },
