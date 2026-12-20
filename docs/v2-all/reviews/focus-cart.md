@@ -368,3 +368,115 @@ slip sets `k` on the last look-alike even when its own `add` was a duplicate and
 words 1; feel 3; and the FOCUS-TRAINING rule-1 item fails while a golden tag marks the right basket.
 Capped only by art on order: **nothing.** FOCUS-CART-1 has arrived and is in `art/`, unused; 4 (and most of 1, 3 and feel) now waits
 on a code swap, not on art.
+
+## Review 5 (fresh, 2026-12-20)
+
+Reviewer: a fifth fresh Claude session that did not write the game or reviews 1-4. Judged the game at 4ac1d7588 (after 5700f1f98).
+Read: GREAT-GAMES.md, ZOOM-AND-TRICKS.md, FOCUS-TRAINING.md, CLAUDE.md "Khan Academy level ... IRONCLAD" and "Plain words";
+`focus-cart/game.js`, `bank.js`, `cart.css`, `stage/focus.js`, the card, the FOCUS-CART-1 order and catalog rows. Looked at all 26
+screenshots (d-01..12 with d-02c, p-01..12 with p-02c). Ran `node v2/tests/focus-cart.js` (7 ok, 762 rows) and
+`game-mistakes.js focus-cart -v` (clean, 254 items). My own probe (scratch, not in the project): the three bank files in a node vm,
+`way`, `mistake`, `KIND` and `again` lifted from game.js; every fact of T1-T4, 1 and 2 look-alikes at closeness 1-3, 8 times each
+(12,192 rows, 337 different reason lines); every right basket against a × b; every "That is a × b", "a + b", "n too many",
+turned-digits and "n rows of m" line against its basket; every "n rows of m" line against the picture `way(it, k)` draws (same
+"of m", one row more or less, "too few"/"too many" the right way round); every way step ("Double 12 is 24", "Half of 40 is 20");
+every `again()` and `mistake()` line.
+
+**Review 4's "To reach 4", item by item:**
+- Gold tag must not mark the answer: **done.** `spawn()` gilds a random basket on 40% of gold-road rows, right or wrong (d-12: the
+  gold tag is on 60 for 5 × 6); the road line is now "Gold baskets! Take one only if it is right." A golden look-alike is a real trap.
+- FOCUS-CART-1 swapped in: **done.** The cart boy (walk 1-2, cheer, oops) pulls the real cart on the road and in opening 3; the road
+  baskets are the apple, pear and orange baskets with the number on the tag; caught baskets sit in the cart; the town shows the heaped
+  cart (`game-cart-load-2`) and a 4-3-2-1 stack (d-06, p-06). Order file says ARRIVED, catalog rows say "used in". (`load-1` unused.)
+- k/picture match: **done for every fact a picture can show.** The `k` overwrite is gone (`add()` sets `k` only when it adds). All
+  "n rows of m" lines agree with the picture. Left: the 20 T1 lines for 0 facts ("That is 1 rows of 5. One row too many.") have
+  `k = 0`, so `way()` draws 0 rows and **no picture shows**.
+- "1 row": **done for b - 1 and a - 1, missed for b + 1 and a + 1.** The two "too many" lines never check for 1, so every 0 fact in T1
+  still says "That is 1 rows of N." (20 lines; T2-T4 clean).
+- Named repeat mistakes: **mostly done.** Learn it now opens with the mistake in this fact's numbers ("You took 40. That is 10 × 4.
+  Half is 20.", p-08; "The answer is 63, not 36. Look at the first digit.", d-08). The mixed-up line names the fact. But the bar for
+  two step slips still says only "The same step went wrong again." (p-07), and three bar lines can be untrue (below).
+- Friend position: **done.** He is at the far edge of the road, feet on the dirt (d-03, p-03), and cheers on a right catch. He is
+  always in the jump-for-joy picture, so he reads as hopping in place.
+- Screenshots: **done** (bar and Learn-it after a kind: p-07, p-08, d-07, d-08; gold road: d-12).
+
+### Scores
+
+| # | Ingredient | Score | Why |
+|---|---|---|---|
+| 1 | Story with a goal | 4 | Friday, the towns need fruit for Shabbos; the cart boy is the one in opening 3 and on the road; caught fruit baskets ride in the cart; each town shows his heaped cart and the stall stack; a strip of today's towns; dusk last road; "Good Shabbos!". Thin: the end is a panel, not a scene. |
+| 2 | Suspense | 4 | Rising stretch before each town (banner "3 more to the town!", music up, last 3 quicker), sky to dusk, boss music on the last road with lamps lighting. The finale reuses the lamps twist. |
+| 3 | Movement | 4 | His own 4-pose sheet (walk, walk, cheer, oops), parallax, scrolling road, hit-stop and road kick, basket flies into the cart, camera push on streaks, friend at the road's edge who cheers. Thin: the friend is one jump picture all the time; no wind or water moves (waterfall and sea are still). |
+| 4 | Painted graphics | 4 | All library art, nothing drawn in code; the pieces he catches are now real fruit baskets with a number tag, the boy and cart are his own, the payoff cart is heaped with fruit. Small: the "Your cart" counter icon is a plain tan oval. |
+| 5 | Feel | 4 | Answer at once, hit-stop, kick, coin, sparkle, climbing music, streak names, 5 tricks never twice in a row; the zoom rushes the row for any settled lane, so speed gives nothing away. |
+| 6 | A miss costs | 4 | Cart stops, oops pose, stone sound, one basket out, streak ends, the fact returns 2 rows later; quieter than a right. |
+| 7 | Something new | 4 | A new place and twist each road (friend, gold trap, lamps), dusk last road with boss music, tricks, the card fades at the top steps. |
+| 8 | Progress he keeps | 4 | "Town n · x/10" and "Your cart x of 10" agree, stars per town, towns strip, towns kept per day and in total, money jar (PREVIEW). |
+| 9 | Sound and music | 4 | Climbing and boss music, clear right/wrong/whoosh/golden sounds, every line spoken, mute always there. |
+| 10 | Skill is the action | 4 | Every catch is a times fact at the lesson's numbers; 1 in 5 review in T2/T3; only pressure climbs. |
+| 11 | It teaches | 4 | Sub-scores below; c and d are at 4 with the weak spots named. |
+
+| 11 | Point | Score | Why |
+|---|---|---|---|
+| a | Lesson level = that lesson's skill and numbers | 4 | T1 0, 1, 2, 5, 10 (85 facts); T2 3, 4, 6 times 3-9 plus T1 review (40); T3 7, 8, 9 times 3-9 plus T2 review (48); T4 2-10 (81). Way lines only for tables already taught. |
+| b | No passing by fast taps or guesses | 4 | Speed tell gone (Review 3), colour tell gone: gold falls on any basket, and the road says take it only if it is right. |
+| c | Wrong shows why, one plain line with the picture | 4 | One spoken line plus the rows picture, right basket ringed, fact card stays seen. Every "n rows of m" line now matches its picture. Left: 20 T1 lines (0 facts) say "1 rows" and show no picture. |
+| d | Same mistake twice -> the lesson's teaching | 4 | Same fact twice: bar then Learn it with this fact's way and rows (d-10, d-11). Same kind twice in the last 5: the bar names the kind and Learn it opens with that mistake in this fact's numbers, then the way (d-07/d-08, p-07/p-08). Weak: the step-slip bar is vague; three bar lines can be untrue; for 0 and 1 facts Learn it says "Count the rows: 0 rows of 5." / "1 rows of 5." (0 rows: no picture). |
+| e | Levels climb | 4 | Pressure climbs (speed, 2 look-alikes, closer, card fades), a new place each road, T1-T4 as lessons finish. |
+| f | Earlier skills mixed | 4 | T2, T3 mix 1 in 5 earlier facts; T4 every fact. |
+
+- **Feel (Khan Academy level): 4.** Big painted road, his own boy and cart, real fruit baskets with the number on the tag, few
+  words, every catch is the fact, the cart fills and the town stack is worth seeing. Not higher: the friend never changes picture and
+  the Learn-it panel is a plain dots card.
+- **Words: 1** (any unclear or untrue line = 1):
+  - "That is 1 rows of 5. One row too many." (20 T1 lines, every 0 × n and n × 0): say "1 row of 5", and it shows no picture.
+  - "Count the rows: 0 rows of 5." and "Count the rows: 1 rows of 5." (Learn it after two row slips on 0 and 1 facts): there are no
+    rows to count in 0 rows; "1 rows". Say e.g. "0 rows of 5 is 0." / "1 row of 5 is 5."
+  - "The same step went wrong again." (bar after two step slips, p-07): the youngest reader does not know which step; and the two slips
+    can be different steps (a 9 slip, then a 5 slip), so "the same" is not true. Say the step: "You took 10 × 4 again. Take half."
+  - "You took 56 again. That is 7 × 8." (bar after two mixed-up facts): the kind is counted, not the number, so after 54 for 7 × 8 and
+    then 56 for 6 × 9 it says "You took 56 again" when he never took 56 before. Untrue.
+  - "You took 2 too many again." / "You took 1 too many again." (bar after two counting slips): the first slip may have been 1 too
+    many and the second 2 too many; "2 too many again" is then untrue. Same for the 0-fact slip ("0 rows make 0."), where "You took 5
+    too many again" follows a different number.
+  - Phone (p-08): "That is 10 × / 4." breaks the fact over two lines; keep "10 × 4" on one line.
+  - (d-02c shows "You pull tne cart" in the caption; the source says "the", so it is a frame of the caption drawing in. Look once.)
+
+### FOCUS-TRAINING checklist
+
+| Item | Result |
+|---|---|
+| Only in the game half, on a skill the lesson taught | Pass |
+| Every catch and skip a real answer; look-alikes the real mistakes | Pass (the gold tag no longer marks the answer) |
+| Pressure every few answers; skill never moves; repeated misses -> How to do it | Pass |
+| About 15-20 minutes, ends on its own | Pass |
+| Steering and speed can be turned off | Pass (d-09, p-09) |
+| No ADHD or health words | Pass (test) |
+| Money set by the server, right answers only | Pass (PREVIEW jar) |
+
+### Wrong answers
+
+No wrong math. 12,192 rows, exactly one right basket each, always a × b; no look-alike equals the answer or another basket; every
+"That is a × b", "a + b", "n too many", "n rows of m", turned-digits and way-step line is true; every "n rows of m" line matches its
+picture. **Untrue lines (blocking):** the three "again" bar lines above ("You took 56 again", "You took 2 too many again", "The same
+step went wrong again") can state a repeat that did not happen, because `again()` is called when the *kind* repeats, not the number
+or the step.
+
+### To reach 4
+
+- **Words, 11c (focus.js `F.lures`):** the two "too many" `next` lines need the same 1 check as the "too few" ones ("1 row of");
+  for 0 facts give the `next` lure a `k` that draws a picture (or no `next` lure at all on 0 facts; use the "0 rows make 0" line).
+- **Words, 11d (game.js `again()`, `twice()`):** say only what is true: keep the last wrong value and step of each kind, and say
+  "again" only when the number (mixup, off) or the step (way) is the same; otherwise name this one ("You took 56. That is 7 × 8.").
+  Replace "The same step went wrong again." with this fact's step ("You took 40. That is 10 × 4. Take half.").
+- **Words, 11d (game.js `mistake()`):** for 0 and 1 facts do not say "Count the rows: 0 rows of 5." / "1 rows of 5."; say
+  "0 rows of 5 is 0." / "1 row of 5 is 5." (and draw 1 row).
+- **Phone:** keep "10 × 4" together in the Learn-it line (a no-break space around ×).
+- Not blocking, for 3 and feel: give the friend a second picture (stand, then jump on a right catch).
+
+### Verdict
+
+**Not ready.** Every ingredient 1-11 is now at 4 (1, 3, 4 and 11b lifted by the art swap and the gold fix), feel 4, the
+FOCUS-TRAINING checklist passes, tests clean, no wrong math. It fails only on **words (1)**: "1 rows" and missing pictures on the
+T1 0 facts, the vague step bar, and three "again" lines that can be untrue. These are small code fixes in `focus.js` and `game.js`;
+after them, a quick re-check of the words is enough.
