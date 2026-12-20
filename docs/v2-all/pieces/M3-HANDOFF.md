@@ -91,3 +91,4 @@ Next (from the review's list, in order):
 ## Step: ingredient 11 re-review 3 (yard-m3-teach-3.json: a4 b4 c4 d4 e4 f4, overall 4)
 - Its two half.js fixes done: g2 add3 → D6, g2 word1 → W1 (YORDER remade). Its 8 plain-words lines done (G1 counts both rows, D7 '1 + 9 = 10. 10 + 3 = 13.', estimate 'is about', 'Stories', J3/U2/A3/Q6 names, M1 'Write 0 when a place has none').
 - Its open notes, next: >, <, = orders for 5-6 digit numbers (pv5c); a climb inside a level (easier orders first); miss lines that say why HIS answer is wrong, not only the worked answer.
+- DONE: a climb inside each level: the run's orders go from smaller numbers to bigger, shuffled within groups of four (seen: A6 31+10 … 73+4; D3 175+183 … 619+347).
