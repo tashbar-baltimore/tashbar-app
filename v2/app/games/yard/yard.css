@@ -258,3 +258,5 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 .yd-cc.yd-cneed{box-shadow:0 0 0 3px #f2b705,0 0 14px #f2b705;background:#fff3c4;cursor:pointer;animation:yd-pulse 1s infinite alternate}
 @keyframes yd-pulse{to{box-shadow:0 0 0 4px #f2b705,0 0 22px #f2b705}}
 .yd-chint.yd-cshake{animation:yd-shake .35s}@keyframes yd-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* M3: the finale picture on the win card */
+.yd-endpic{display:block;margin:0 auto 6px;max-height:min(160px,22vh);max-width:80%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(80,40,0,.3))}
