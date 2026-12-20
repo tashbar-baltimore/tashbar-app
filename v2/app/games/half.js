@@ -406,6 +406,7 @@
     'g2-math/money2': { game: 'market', name: 'Market Street', skill: 'MKT.CHANGE.L03', does: 'give change from a dollar' },
     'g2-math/len1': { game: 'market', name: 'Market Street', skill: 'MKT.LEN.L03', does: 'measure and cut ribbon in inches' },
     'g2-math/len2': { game: 'market', name: 'Market Street', skill: 'MKT.CM.L03', does: 'measure in centimeters, how much longer' },
+    'g2-math/cap1': { game: 'market', name: 'Market Street', skill: 'MKT.CAP.L03', does: 'measure in cups, pints and quarts' },
     'g2-math/data1': { game: 'market', name: 'Market Street', skill: 'MKT.STAT.L03', does: 'read and make the bar graph' },
     'reading/r3-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.01', does: 'guide the boat: who, what, where and when' },
     'reading/r3-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.02', does: 'guide the boat: why it happened' },

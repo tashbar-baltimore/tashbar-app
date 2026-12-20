@@ -17,6 +17,8 @@
    THE HANDOFF (games/half.js): ?skill=<code>&from=lesson opens that lesson's shop; the end card's gold button is "Back to the lesson". */
 (function () {
   var B = window.MARKETBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
+  var JP = { cup: '/pics/kabc-pic-milk.webp', pint: '/pics/px-milk.webp', quart: '/pics/px-pitcher.webp' }, JA = { cup: 'a glass of milk', pint: 'a bottle of milk', quart: 'a pitcher' };   /* the lesson cap1's glass, bottle and pitcher */
+  var HP = { pin: '/pics/px-pin.webp', feather: '/pics/soft-white-feather.webp', melon: '/pics/watermelon-cut-open.webp', pumpkin: '/pics/kabc-pic-pumpkin.webp' };
   var PIC = { square: '/pics/g1-market-square-bg.webp', tower: '/pics/g1-clock-tower-town-bg.webp', street: '/pics/g1-shabbos-street-bg.webp',
     clock: '/pics/kabc-pic-clock-nohands.webp', shmuli: '/pics/mkt-shmuli-think.webp', eli: '/pics/mkt-eli-clap.webp',
     pose: { think: '/pics/mkt-shmuli-think.webp', happy: '/pics/mkt-shmuli-cheer.webp', sad: '/pics/mkt-shmuli-oops.webp' },
@@ -63,9 +65,19 @@
     rcut: ['Start at 0.', 'Count the spaces to the number.', 'Tap that mark to cut.'],
     rdiff: ['Read red. Read blue.', 'Take away: red minus blue.'],
     bar: ['Go to the top of the bar.', 'Look across to the numbers.', 'How many more: take away the smaller from the bigger.'],
-    barset: ['Find the number up the side.', 'Tap the square across from it.']
+    barset: ['Find the number up the side.', 'Tap the square across from it.'],
+    qpay: ['Start with the quarters: 25, 50, 75.', 'Then dimes: 10 more each.', 'Then nickels and pennies.', 'Stop when you reach the price.'],
+    qcount: ['Start with the quarters: 25, 50, 75.', 'Count on the dimes: 10 more each.', 'Then nickels: 5 more. Then pennies: 1 more.'],
+    sname2: ['Count the sides.', '3 sides: a triangle. 4 sides: a quadrilateral.', '5 sides: a pentagon. 6 sides: a hexagon.'],
+    graphall: ['Count the pictures in each column.', 'Add all the columns together: 3 + 4 + 2.'],
+    jug: ['1 pint is 2 cups. 1 quart is 2 pints.', '1 quart is 4 cups.', 'Add the same number for each one: 2 + 2 + 2.'],
+    jugfill: ['1 pint is 2 cups. 1 quart is 4 cups.', 'Count up as you pour: by 2s for bottles, by 4s for pitchers.', 'Stop at the cups the urn needs.'],
+    jugmore: ['Change both to cups.', '1 pint is 2 cups. 1 quart is 4 cups.', 'More cups holds more.'],
+    heavy: ['Light things: ounces or grams.', 'Heavy things: pounds or kilograms.']
   };
-  function howKey(e) { return (e.kind === 'tset' || e.kind === 'tread') && e.m % 30 ? e.kind + '5' : e.kind === 'pay' && e.change ? 'change' : e.kind; }
+  function howKey(e) { return (e.kind === 'tset' || e.kind === 'tread') && e.m % 30 ? e.kind + '5' : e.kind === 'pay' && e.change ? 'change' :
+    e.kind === 'pay' && e.coinset && e.coinset.indexOf('q') >= 0 ? 'qpay' : e.kind === 'count' && e.coins.indexOf('q') >= 0 ? 'qcount' :
+    e.kind === 'sname' && e.opts.indexOf('quadrilateral') >= 0 ? 'sname2' : e.kind === 'graph' && e.q === 'all' ? 'graphall' : e.kind; }
   function hush() { if (K && K.hush) K.hush(); else S.speak(''); }
 
   /* ---------- the title, the story, the street map ---------- */
@@ -149,7 +161,7 @@
     R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0, gold: [], rushed: false };
     var sh = SHOP[l.shop];
     $('#ui').innerHTML = '<div class="mk-play mk-s-' + l.shop + '" id="play">' +
-      '<div class="mk-scene" id="scene"><img class="mk-paint" id="paint" src="' + sh.bg + '" alt="' + esc(sh.alt) + '"><div class="mk-dusk" id="dusk"></div>' + (l.shop === 'clock' ? '<svg class="mk-tower" id="tower" viewBox="-50 -50 100 100" aria-hidden="true"></svg>' : '') +
+      '<div class="mk-scene" id="scene"><img class="mk-paint" id="paint" src="' + sh.bg + '" alt="' + esc(sh.alt) + '"><div class="mk-dusk" id="dusk"></div>' + (l.shop === 'clock' || l.boss ? '<svg class="mk-tower" id="tower" viewBox="-50 -50 100 100" aria-hidden="true"></svg>' : '') +
       (FRONT[l.shop] ? '<i class="mk-front" id="front" role="img" aria-label="' + FRONT[l.shop][1] + '" style="background-image:url(' + PIC.fronts + ');background-position:' + FRONT[l.shop][0] * 50 + '% 0"><b class="mk-glint"></b></i>' : '') + '</div>' +
       '<div class="mk-top"><div id="hud"></div><div class="mk-road" id="road" aria-label="The street">' + Array.apply(null, Array(RUN)).map(function (x, i) { return '<i class="mk-lamp" data-i="' + i + '"></i>'; }).join('') +
       '<span class="mk-wagon" id="wagon" role="img" aria-label="Eli rides in Zeidy\'s wagon"><span class="mk-load" id="load"></span><img class="mk-eliw" src="' + PIC.wagon + '" alt=""></span>' + SCLOCK + '</div></div>' +
@@ -157,7 +169,7 @@
       '<img class="mk-walker" id="walker" src="' + PIC.pull + '" alt="">' +
       '<div class="mk-card" id="card"></div></div>';
     place(); road(); hud();
-    if (l.boss) { R.final = true; $('#play').classList.add('mk-final', 'mk-boss'); if (K) K.music.play('game-music-boss'); S.banner('<b>Before the clock strikes!</b> Every shop, one last time.'); }
+    if (l.boss) { R.final = true; $('#play').classList.add('mk-final', 'mk-boss'); if (K) K.music.play('game-music-boss'); S.banner('<b>Before the clock strikes!</b> Every shop, one last time.'); say('Zeidy is waiting! Every shop once more, before the tower strikes four.', 'think'); }
     else { if (K) K.music.play('game-music-city'); S.banner('<b>' + esc(l.name) + '.</b>'); }
     setTimeout(next, 1500);
   }
@@ -175,7 +187,9 @@
       load(R.done > lastDone); if (R.done > lastDone) clockPop();
       lastDone = R.done; }
     sclock();
-    var d = $('#dusk'); if (d) d.style.opacity = Math.min(0.45, R.done / RUN * 0.45);   /* the day goes toward Shabbos */
+    var d = $('#dusk'); if (d) d.style.opacity = R.l.boss ? 0.1 + R.done / RUN * 0.5 : Math.min(0.45, R.done / RUN * 0.45);   /* the day goes toward Shabbos; on the last street night falls */
+    if (R.l.boss) tower(R.done >= RUN ? { hour: 4, min: 12 } : { hour: 3, min: 4 + R.done });   /* REV2: the tower's hands creep toward four as he works */
+    else if (R.l.shop !== 'clock') { var pt = $('#paint'); if (pt) pt.style.transform = 'scale(1.08) translateX(' + ((0.5 - R.done / RUN) * 5).toFixed(2) + '%)'; }   /* REV2: the street pans as the wagon moves on */
   }
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } if (K) K.music.level(S.streak); }
   function say(line, mood) { var b = $('#bub'), f = $('#shmuli'); if (!b) return; b.textContent = line; b.classList.remove('on'); if (line) { void b.offsetWidth; b.classList.add('on'); }
@@ -205,11 +219,11 @@
   /* ---------- the errands: what he sees and handles ---------- */
   var COL = [140, 0, 255];   /* hue turns of the painted blue ribbon: red, blue, green */
   /* M5-REV1 (skill is the action): number answers are typed on the keypad, never picked from three; "what time" is typed too */
-  function usesPad(e) { return e.kind === 'count' || e.kind === 'diff' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'tread' ||
+  function usesPad(e) { return e.kind === 'count' || e.kind === 'diff' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'tread' || e.kind === 'jug' ||
     ((e.kind === 'graph' || e.kind === 'bar') && e.q !== 'most' && e.q !== 'fewest'); }
   function body(e) { var h = body0(e); if (!usesPad(e)) return h;
     var i = h.lastIndexOf('<div class="mk-picks">'); if (i >= 0) h = h.slice(0, i);
-    var u = e.kind === 'count' ? '¢' : e.kind === 'rread' || e.kind === 'rdiff' ? ' ' + UN(e) : '';
+    var u = e.kind === 'count' ? '¢' : e.kind === 'rread' || e.kind === 'rdiff' ? ' ' + UN(e) : e.kind === 'jug' ? ' ' + B.JS[e.to] : '';
     return h + '<div class="mk-pad"><div class="mk-pvrow"><output class="mk-pv" id="pv" data-u="' + esc(u) + '"></output><button class="mk-key mk-back" id="pback" aria-label="Rub out">⌫</button></div>' +
       '<div class="mk-keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button class="mk-key" data-k="' + k + '">' + k + '</button>'; }).join('') + '</div>' +
       '<button class="mk-gold" id="padok">Done</button></div>'; }
@@ -244,10 +258,16 @@
     if (e.kind === 'rread') return ruler(e, false, [{ s: e.s, n: e.n, h: 0 }]) + pickRow(e.opts, ' ' + UN(e));
     if (e.kind === 'rcut') return '<div class="mk-rcut">' + ruler(e, true, [{ s: 0, n: e.max, h: 0, roll: true }]) + '</div><p class="mk-rnote">Tap the mark where you cut.</p>';
     if (e.kind === 'rdiff') return ruler(e, false, [{ s: 0, n: e.a, h: 140 }, { s: 0, n: e.b, h: 0 }]) + pickRow(e.opts, ' ' + UN(e));
+    if (e.kind === 'jug') return '<div class="mk-jugs">' + jugs(e.from, e.k) + '</div>' + pickRow(e.opts, ' ' + B.JS[e.to]);
+    if (e.kind === 'jugmore') return '<div class="mk-picks mk-jm">' + e.o.map(function (x, i) { return '<button class="mk-pick" data-v="' + i + '"><span class="mk-jugs">' + jugs(x.u, x.k) + '</span><b>' + x.k + ' ' + (x.k === 1 ? x.u : B.JS[x.u]) + '</b></button>'; }).join('') + '</div>';
+    if (e.kind === 'jugfill') return '<div class="mk-urn"><div class="mk-jugs" id="poured"></div><b class="mk-urnlabel">The urn: ' + e.cups + ' cups. Each ' + (e.w === 'pint' ? 'bottle is 1 pint.' : 'pitcher is 1 quart.') + '</b></div>' +
+      '<div class="mk-hands"><button class="mk-hand" id="jless" aria-label="Take one out">−</button><span class="mk-cn" id="jn"></span><button class="mk-hand mk-add" id="jmore">+ ' + (e.w === 'pint' ? 'bottle' : 'pitcher') + '</button></div><button class="mk-gold" id="jok">Done</button>';
+    if (e.kind === 'heavy') return '<div class="mk-jugs one"><img class="mk-heavy" src="' + HP[e.it] + '" alt="' + esc(e.what) + '"></div><div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick mk-word" data-v="' + o + '">' + o + '</button>'; }).join('') + '</div>';
     if (e.kind === 'bar' || e.kind === 'barset') return bars(e) + (e.kind === 'bar' ? pickRow(e.opts, '') : '');
     return '';
   }
   /* Level 2 (seat M5): the ruler is a number line (a plain helper: marks and numbers); the ribbon on it is the painted mkt-ribbon */
+  function jugs(u, k) { var h = ''; for (var i = 0; i < k; i++) h += '<img src="' + JP[u] + '" alt="' + JA[u] + '">'; return h; }
   function UN(e) { return e.u === 'in' ? 'in' : 'cm'; }
   function pickRow(o, u) { return '<div class="mk-picks">' + o.map(function (x) { return '<button class="mk-pick" data-v="' + x + '">' + x + esc(u) + '</button>'; }).join('') + '</div>'; }
   function ruler(e, tap, ribs) {
@@ -302,13 +322,17 @@
         cur.a = { hour: sh, min: (B.MP(e.m) + 5) % 12 + 1 }; cur.hand = 'min';
         [].forEach.call(card.querySelectorAll('.mk-hand'), function (b) { b.onclick = function () { cur.hand = b.dataset.h; [].forEach.call(card.querySelectorAll('.mk-hand'), function (x) { x.classList.toggle('on', x === b); }); }; });
         [].forEach.call(card.querySelectorAll('.mk-num'), function (b) { b.onclick = function () { if (busy) return; cur.a[cur.hand] = +b.dataset.n; hands(cur.a); if (K) K.sound('game-sfx-click', 0.4); }; });
-        $('#ring').onclick = function () { if (busy) return; tower(); answer({ hour: cur.a.hour, min: cur.a.min }, $('#ring')); };
+        $('#ring').onclick = function () { if (busy) return; if (!R.l.boss) tower(); answer({ hour: cur.a.hour, min: cur.a.min }, $('#ring')); };
         hands(cur.a); if ($('#tower') && !$('#tower').innerHTML) tower();   /* the tower keeps the last time until he rings the bell (REV3 note): then it swings to his */
       } else { [].forEach.call(card.querySelectorAll('.mk-num'), function (b) { b.disabled = true; }); hands({ hour: e.h, min: B.MP(e.m) }); }
     }
     if (e.kind === 'barset') [].forEach.call(card.querySelectorAll('.mk-bcell'), function (b) { b.onclick = function () { if (busy) return; var v = +b.dataset.v;
       [].forEach.call(card.querySelectorAll('.mk-bcell'), function (c) { c.classList.toggle('on', +c.dataset.v <= v); c.style.setProperty('--c', BC[e.i]); }); answer(v, b); }; });
     if (e.kind === 'rcut') [].forEach.call(card.querySelectorAll('.mk-tk'), function (b) { b.onclick = function () { if (busy) return; var r = card.querySelector('.mk-rrib span'); if (r) r.style.setProperty('--n', +b.dataset.v); if (K) K.sound('game-sfx-carve', 0.4); answer(+b.dataset.v, b); }; });
+    if (e.kind === 'jugfill') { cur.n = 0; var jd = function () { $('#poured').innerHTML = cur.n ? jugs(e.w, cur.n) : '<span class="mk-traynote">Tap + to pour.</span>'; $('#jn').textContent = cur.n + (e.w === 'pint' ? (cur.n === 1 ? ' bottle' : ' bottles') : (cur.n === 1 ? ' pitcher' : ' pitchers')); };
+      $('#jmore').onclick = function () { if (busy || cur.n >= 8) return; cur.n++; jd(); if (K) K.sound('game-sfx-click', 0.4); };
+      $('#jless').onclick = function () { if (busy || !cur.n) return; cur.n--; jd(); };
+      $('#jok').onclick = function () { if (busy) return; if (!cur.n) { say('Pour some in first.'); return; } answer(cur.n, $('#poured')); }; jd(); }
     if (e.kind === 'put') [].forEach.call(card.querySelectorAll('.mk-cell.sl'), function (b) { b.onclick = function () { if (busy) return; b.innerHTML = '<img src="' + PIC.pear + '" alt="The pear">'; var pr = $('#pear'); if (pr) pr.style.visibility = 'hidden'; answer(+b.dataset.v, b); }; });
     if (e.kind === 'units') { cur.n = 0; var draw = function () { $('#cubes').innerHTML = cubes(cur.n); };
       $('#more').onclick = function () { if (busy || cur.n >= 12) return; cur.n++; draw(); if (K) K.sound('game-sfx-click', 0.4); };
@@ -338,7 +362,7 @@
       try { localStorage.setItem('mk-parcels', String((+localStorage.getItem('mk-parcels') || 0) + 1)); } catch (x) {}
       if (K && !cur.missed && S.streak > 1) K.sound('sfx-combo-' + Math.min(5, S.streak - 1), 0.4);   /* the streak climbs in sound */
       var lamp = document.querySelector('.mk-lamp[data-i="' + (R.done - 1) + '"]'); if (lamp) { lamp.classList.add('flare'); }
-      var wk = $('#walker'); if (wk) { wk.classList.remove('go'); void wk.offsetWidth; wk.classList.add('go'); }   /* M5-REV1: Shmuli pulls the wagon down the street itself */
+      var wk = $('#walker'); if (wk) { wk.classList.remove('go', 'hop'); void wk.offsetWidth; wk.classList.add('go'); }   /* M5-REV1: Shmuli pulls the wagon down the street itself */
       var fr = $('#front'); if (fr) { fr.classList.remove('yes'); void fr.offsetWidth; fr.classList.add('yes'); }   /* the shop in the street answers (3G's note for a 5) */
       say(cur.missed ? AGAIN : RIGHT[R.done % RIGHT.length], 'happy');
       var zoom = !cur.missed && !cur.how && Date.now() - cur.t0 < QUICK;
@@ -362,6 +386,7 @@
     var r = w.getBoundingClientRect(); n.style.left = Math.min(innerWidth - 150, r.right + 8) + 'px'; n.style.top = (r.top + 4) + 'px'; document.body.appendChild(n);
     setTimeout(function () { n.remove(); }, 1000);
     if (K) K.sound('game-sfx-sparkle', 0.5);
+    var wk = $('#walker'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('go', 'hop'); }   /* REV2: the trick is on the big Shmuli-and-wagon in the street too */
     if (big) { var p = $('#play'); p.classList.remove('mk-swoop'); void p.offsetWidth; p.classList.add('mk-swoop'); }
   }
   /* RULES 15: the world shows what was wrong, then one short line; Got it brings a new errand of the same kind */
@@ -376,6 +401,9 @@
     if (e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { var rp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (rp) rp.classList.add('mk-glow');
       line = e.kind === 'rread' ? (e.s ? 'It starts at ' + e.s + ', not 0. Count the spaces.' : 'Read the mark at the end.') : e.kind === 'rdiff' ? 'Red minus blue.' : e.q === 'more' ? 'Find the gap, not the top.' : 'Look across from the top of the bar.'; }
     if (e.kind === 'rcut') { var rt = document.querySelector('.mk-tk[data-v="' + v.right + '"]'); if (rt) rt.classList.add('mk-glow'); line = 'Start at 0 and count the spaces.'; }
+    if (e.kind === 'jug') line = '1 ' + e.from + ' is ' + (B.JV[e.from] / B.JV[e.to]) + ' ' + B.JS[e.to] + '. Add one for each.';
+    if (e.kind === 'jugfill') { line = v.have < e.n ? 'Not full yet. Count the cups.' : 'Too much: the urn spills over!'; var pp = $('#poured'); if (pp) pp.classList.add('mk-glow'); }
+    if (e.kind === 'jugmore' || e.kind === 'heavy') { var jp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (jp) jp.classList.add('mk-glow'); line = e.kind === 'jugmore' ? 'Change both to cups.' : (e.h ? 'Heavy things: pounds or kilograms.' : 'Light things: ounces or grams.'); }
     if (e.kind === 'barset') { var bc = document.querySelector('.mk-bcell[data-v="' + v.right + '"]'); if (bc) bc.classList.add('mk-glow'); line = 'Count up the side from 0.'; }
     if (e.kind === 'count') { var run = 0; [].forEach.call(document.querySelectorAll('.mk-hc'), function (s, i) { run += B.CV[e.coins[i]]; var x = run; setTimeout(function () { s.querySelector('em').textContent = x; s.classList.add('on'); }, i * 160); });
       var c = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (c) c.classList.add('mk-glow'); line = 'Count on, biggest first.'; }

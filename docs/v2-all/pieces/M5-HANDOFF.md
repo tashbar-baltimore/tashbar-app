@@ -28,7 +28,13 @@ Seat taken 2026-12-20 by session_01RHWB4AFs5HA836FPH2kbsP (lock `claude/claim-ma
 - Market (committed after its test run): walker crosses the street on each right errand; big wagon picture; keypad answers (count, diff, ruler, time read, graph); build-the-sign; Level 2 shops m2-shapes, m2-clock, m2-coins, m2-change, m2-inch, m2-cm, m2-graph (half.js, program.json, mk.py); boss streets k1-final, m2-final; cubes end to end; no rush banner over the question.
 - Bakery graphics stays 2 until GAME7-BAKERY.md pictures arrive (HOS QUESTION: image account address; not found in this mailbox).
 
+## Step 4 (REV2, 2026-12-20)
+- REV2 (fresh agent; docs/v2-gallery/reviews/m5-rev2-*.json): Market 4,3,3,4,3,4,4,4,4,4; Bakery 4,3,3,2,4,4,3,4,4,4. All math right; word slips listed.
+- Fixed from REV2: "1 bananas"; quarter How-to sets (qpay, qcount); Level 2 sign names How (sname2); "in all" How (graphall); change counted UP from the price (countUp); Bakery kiddush = one shul order in 2 parts (KD items at the end of each level's items, l.kid; never ordinary/review orders); "Order N of 9"; end-card stars were only shot mid-animation (tests wait 1.3 s); customer walks behind the buttons; lighter haze.
+- Added: Bakery full-size Tzvi Hirsch at the counter (new art bk-tzvi-stand, cut from core-c45-cast-tzvi, catalog row) hops/droops with every order; one rush order each morning (order 3-5) with a golden box on the Sent shelf. Market: the street pans with each errand (not clock shop/boss); tricks also play on the big Shmuli-and-wagon; boss streets: own line from Shmuli, night falls, the tower's hands creep toward four.
+- New Market shop m2-cap (g2-math/cap1, M1's ask, LANES M5-ANS-M1): MKT.CAP.L03, kinds jug (keypad), jugfill (pour bottles/pitchers), jugmore, heavy. half.js + program.json + mk.py.
+
 ## Next (exact)
-0. market.js + half.js run green, look at walker/boss/Level 2 shots at both sizes; commit Market; rerun game-mistakes.js.
-1. Fresh review M5-REV2 of both games, all levels (docs/v2-gallery/reviews/m5-rev2-*.json); fix every point under 4 (Bakery customers reacting is not done yet).
-2. Then new levels: Bakery dec3, dec5, adec5, fdp7, pct7, ratio7 (game codes BAKE.*); Market Grade 3 shops (time3, meas3a, per3, unit3, geo3).
+0. Check the test run (market, half, bakery) and the shots s9/b5; commit + push.
+1. Fresh review M5-REV3 of both games. Open to 4: Market suspense/movement/feel (just changed); Bakery suspense/movement (just changed), new (B3C/B3D second place), graphics (waits on GAME7-BAKERY pictures: HOS QUESTION image account address).
+2. Then new levels: Bakery dec3, dec5, adec5, fdp7, pct7, ratio7 (BAKE.* codes); Market Grade 3 shops (time3, meas3a, per3, unit3, geo3).

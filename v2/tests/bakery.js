@@ -149,7 +149,7 @@ module.exports = async function (browser) {
       }
       if (all) {
         await pg.waitForSelector('.gk-pay', { timeout: 15000 }); await pg.waitForTimeout(600); await shot('payoff'); await pg.click('.gk-payok');
-        await pg.waitForSelector('.bk-end #back', { timeout: 8000 }); await shot('end');
+        await pg.waitForSelector('.bk-end #back', { timeout: 8000 }); await pg.waitForTimeout(1300); await shot('end');
         const s = await pg.evaluate(() => window.__bake.state());
         if (s.stage.firstTry !== s.firsts) out.fails.push('Bakery ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
         const tr = s.tricks || []; if (tr.some((x, i) => i && x === tr[i - 1])) out.fails.push('Bakery ' + tag + ': the same trick twice in a row (' + tr.join(', ') + ')');
