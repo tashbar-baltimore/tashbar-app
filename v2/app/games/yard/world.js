@@ -7,6 +7,7 @@
    Pictures named here (so v2/build.js copies them): /pics/game-tex-cobble.webp /pics/game-tex-goldstone.webp /pics/game-tex-sandstone.webp
    /pics/game-tex-planks.webp /pics/game-tex-meadow.webp /pics/game-tex-rope.webp /pics/game-tex-gravel.webp /pics/game-tex-granite.webp
    /pics/game-tex-bark.webp /pics/game-tex-brass.webp
+   /pics/game-e5-crane.webp /pics/game-e5-scaffold.webp /pics/game-e5-house-new.webp /pics/game-e5-gate-arch.webp /pics/game-far-goldencity-2b.webp /pics/game-e5-wagon-side.webp
    /pics/game-tex-dressed-stone.webp /pics/game-e5-reb-avraham.webp /pics/game-e5-workers.webp /pics/game-e5-family.webp /pics/game-e5-mule.webp /pics/game-far-goldencity-1.webp /pics/game-e5-title.webp
    /pics/dash-w1-far-1.webp /pics/dash-w1-far-2.webp /models/game-pine-2.glb /models/game-peak-2.glb /pics/game-wheel-wagon.webp /pics/game-tree-cypress-1.webp /pics/game-tree-cypress-2.webp /pics/game-tree-olive.webp /pics/dash-act-yehuda-1.webp /pics/dash-act-yehuda-3.webp /pics/dash-act-yehuda-4.webp /models/game-boy.glb /models/game-guide.glb /models/game-lantern-2.glb */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');   /* rule 13 (FIX2): the words on the boards use Andika, the round a and g; load its bold face before the first board */
@@ -66,7 +67,7 @@ export async function createYard(canvas) {
   /* RULES 17: the painted Golden City (GAME-E5, far layer) in place of the boxes; the right half (-2) waits on a HoS answer, so -1 is shown twice, the second turned left-right */
   { city.children.forEach(c => { c.visible = false; });
     const ct = TL.load('/pics/game-far-goldencity-1.webp'); ct.colorSpace = THREE.SRGBColorSpace;
-    const ct2 = ct.clone(); ct2.wrapS = THREE.RepeatWrapping; ct2.repeat.x = -1; ct2.offset.x = 1; ct2.needsUpdate = true;
+    const ct2 = TL.load('/pics/game-far-goldencity-2b.webp'); ct2.colorSpace = THREE.SRGBColorSpace;   /* M3: its own right half (GAME-E5-4 line 4, no dome) */
     [[ct, -57], [ct2, 57]].forEach(([t, x]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(116, 116 * 208 / 1024), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.05, depthWrite: false, fog: false }));
       m.position.set(x, 116 * 208 / 1024 / 2 - 4, 0); city.add(m); }); }
 
@@ -108,9 +109,7 @@ export async function createYard(canvas) {
   const quarter = [];
   { const wallQ = mat('goldstone', 2, 2), roofQ = mat('plaster', 1, 1), doorQ = mat('planks', 1, 1);
     [[-6.5, -12.5, 3.0, 3.0], [6.8, -13, 2.8, 3.4], [-10, -15.5, 3.6, 2.8], [10.5, -16, 3.2, 3.2], [3.6, -17.5, 3.8, 3.6]].forEach(([x, z, w, h]) => {
-      const g = new THREE.Group(), b = box(w, h, w * 0.9, wallQ); b.position.y = h / 2; g.add(b);
-      const roof = box(w + 0.35, 0.35, w * 0.9 + 0.35, roofQ); roof.position.y = h + 0.17; g.add(roof);
-      const door = box(0.9, 1.6, 0.06, doorQ); door.position.set(0, 0.8, w * 0.45 + 0.04); g.add(door);
+      const g = new THREE.Group(), pic = paint('game-e5-house-new', h * 1.25, 1, (x * 7 + z) % 2 > 0); g.add(pic);   /* M3: the painted new house (GAME-E5-4 line 6), some turned left-right */
       g.position.set(x, 0, z); g.scale.y = 0.001; g.visible = false; scene.add(g); quarter.push({ g, on: false, s: 0, x, z }); }); }
   function quarterTo(n) { quarter.forEach((q, i) => { const was = q.on; q.on = i < n; if (q.on) { q.g.visible = true; if (!was) dust(q.x, 0.3, q.z, 40); } }); }
   const gateG = new THREE.Group(); gateG.position.set(0, 0, -9); scene.add(gateG);
@@ -127,19 +126,19 @@ export async function createYard(canvas) {
     order.forEach(k => { const a = Math.PI - (k + 0.5) * Math.PI / N, key = k === 4;
       ARCH.push({ x: Math.cos(a) * R, y: top + Math.sin(a) * R, w: key ? 1.05 : 0.88, h: key ? 0.95 : 0.72, d: 1.6, r: a - Math.PI / 2 }); }); }
   const laid = []; let ARCHON = false;
+  /* M3: the finished gate, painted (GAME-E5-4 line 5): when the keystone goes in, the painted gate stands where his stones were, and the family walks through it */
+  const archPic = paint('game-e5-gate-arch', 9.6, 1536 / 1024); archPic.position.set(0, 0.3, 0.9); archPic.visible = false; gateG.add(archPic);
   /* wooden scaffold beside the gate */
   const plank = mat('planks', 1, 3);
-  [[-4.2, -1], [-4.2, 1], [4.2, -1], [4.2, 1]].forEach(p => { const pole = box(0.16, 7.2, 0.16, plank); pole.position.set(p[0], 3.6, p[1]); gateG.add(pole); });
-  [1.8, 3.6, 5.4].forEach(y => { [-4.2, 4.2].forEach(x => { const b = box(0.2, 0.12, 2.3, plank); b.position.set(x, y, 0); gateG.add(b); }); });
+  [-4.4, 4.4].forEach(x => { const sc = paint('game-e5-scaffold', 7.6, 1024 / 1536, x > 0); sc.position.set(x, 0, 0.2); gateG.add(sc); });   /* M3: the painted scaffold (GAME-E5-4 line 3) */
 
   /* ---------- the crane: a timber mast, a boom that slews, the rope and the hook ---------- */
   const crane = new THREE.Group(); crane.position.set(-6.2, 0, -4.6); scene.add(crane);
-  const mast = box(0.45, 9, 0.45, plank); mast.position.y = 4.5; crane.add(mast);
-  [-1, 1].forEach(s => { const st = box(0.22, 5, 0.22, plank); st.position.set(s * 0.9, 2.2, 0); st.rotation.z = s * 0.35; crane.add(st); });
+  const tower = paint('game-e5-crane', 9.6, 1024 / 1536); tower.position.set(0, 0, 0.3); crane.add(tower);   /* M3: the painted treadwheel crane (GAME-E5-4 line 2); its own wheel, so the code wheel is hidden; the boom stays in code */
   /* the treadwheel: the painted spoked wheel (game-wheel-wagon) on both faces of a wide drum; it turns while the crane hoists */
   const twPic = TL.load('/pics/game-wheel-wagon.webp'); twPic.colorSpace = THREE.SRGBColorSpace;
   const twFace = new THREE.MeshStandardMaterial({ map: twPic, emissiveMap: twPic, emissive: 0x806040, transparent: true, alphaTest: 0.4, roughness: 0.85, side: THREE.DoubleSide });
-  const wheel = new THREE.Group(); wheel.position.set(0, 1.5, 0.9); crane.add(wheel);
+  const wheel = new THREE.Group(); wheel.position.set(0, 1.5, 0.9); crane.add(wheel); wheel.visible = false;
   const drum = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.8, 28, 1, true), plank); drum.rotation.x = Math.PI / 2; drum.castShadow = true; wheel.add(drum);
   [-0.4, 0.4].forEach(z => { const f = new THREE.Mesh(new THREE.CircleGeometry(1.4, 32), twFace); f.position.z = z; wheel.add(f); });
   const slew = new THREE.Group(); slew.position.y = 8.8; crane.add(slew);
@@ -490,9 +489,9 @@ export async function createYard(canvas) {
     shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     /* the Gate Raising: piers up, the arch stones next (on), or the everyday gate with its lintel (off); never while stones are laid */
-    archMode(on) { gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
+    archMode(on) { archPic.visible = false; gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
     keyIn() { return slots === LINTEL ? false : laid.length >= slots.length; },
-    walkIn() { family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
+    walkIn() { archPic.visible = true; laid.forEach(l => { l.m.visible = false; }); family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
     zoom(on) { zoomK = on ? 1.9 : 1; if (!on) combo = 0; }, trick() { startTrick(); }, onTrick(f) { onTrick = f; }, zooming() { return zoomK > 1; },
     lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
     unlay() { const l = laid.pop(); if (!l) return; const m = l.m, y0 = m.position.y, r0 = m.rotation.z, t0 = performance.now();   /* RULES 20: a miss takes his last stone away: it slips off and drops, about half a second, no bounce */
