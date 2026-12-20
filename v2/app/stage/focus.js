@@ -58,7 +58,7 @@
       if (a !== b && a < 10) add((a + 1) * b, 'next', 'That is ' + (a + 1) + ' × ' + b + '. One row too many.', near((a + 1) * b));
       (MIXUP[r] || []).forEach(function (v) { add(v, 'mixup', name(v, a, b) || 'That is a different fact.', 3); });
       /* the lesson's quick way, done wrong */
-      [[a, b], [b, a]].forEach(function (p) { var s = waySlip(p[0], p[1]); add(s[0], 'way', s[1], Math.abs(s[0] - r) <= 10 ? 3 : 2); });
+      [[a, b], [b, a]].forEach(function (p) { var s = waySlip(p[0], p[1]); add(s[0], 'way', s[1], Math.abs(s[0] - r) <= 10 ? 3 : 2); if (out.length && out[out.length - 1].v === s[0]) out[out.length - 1].k = p[0]; });
       add(a + b, 'add', 'That is ' + a + ' + ' + b + '. This is times.', a + b === r ? 0 : 1);
       add(swap(r), 'swap', 'The digits are turned around.', 2);
     } else if (op === '+') {

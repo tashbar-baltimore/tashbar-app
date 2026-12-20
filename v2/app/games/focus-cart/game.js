@@ -78,7 +78,7 @@
   var session = F.session({ key: 'focus-cart', minutes: 15, ms: Q.get('ms') ? Number(Q.get('ms')) : null });
   var P = null;   /* the pressure dial */
   var G = { mode: 'start', road: 0, inRoad: 0, roadRight: 0, rows: 0, scroll: 0, lane: 1, laneY: 1, stall: 1, rowEl: [], row: null,
-    queue: [], last: [], missed: {}, done: 0, skipped: 0, caught: 0, gold: 0, towns: 0, roadStart: 0, freeze: 0, zoom: 0, twist: 'plain', lastRoad: false, friend: null };
+    queue: [], last: [], missed: {}, kinds: [], done: 0, skipped: 0, caught: 0, gold: 0, towns: 0, roadStart: 0, freeze: 0, zoom: 0, twist: 'plain', lastRoad: false, friend: null };
   /* the towns he filled: today and every day (things he keeps, GREAT-GAMES 8) */
   var TK = 'focus-cart-towns';
   function loadTowns() { try { return JSON.parse(localStorage.getItem(TK) || '{}') || {}; } catch (e) { return {}; } }
@@ -146,8 +146,9 @@
     G.last.push(i); if (G.last.length > 4) G.last.shift();
     /* the lanes: with one look-alike, one lane stays empty (a random one) */
     var lanes = F.shuffle([0, 1, 2]).slice(0, row.length);
-    G.row = { i: i, it: it, t0: performance.now(), x: L.W + 30, done: false, items: row.map(function (o, j) { return { v: o.v, kind: o.kind, why: o.why, lane: lanes[j] }; }) };
+    G.row = { i: i, it: it, t0: performance.now(), x: L.W + 30, done: false, items: row.map(function (o, j) { return { v: o.v, kind: o.kind, why: o.why, k: o.k, lane: lanes[j] }; }) };
     G.rows++; S.item();
+    G.row.items.forEach(function (o) { o.right = B.judge(LV.id, i, o.v).ok; });   /* THE JUDGE marks it once, for the zoom only */
     if (G.twist === 'gold' && Math.random() < 0.34) G.row.items.forEach(function (o) { if (B.judge(LV.id, i, o.v).ok) o.gold = true; });   /* a golden basket: only the right one can be golden */
     G.rowEl = G.row.items.map(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'fc-crate'; b.dataset.v = o.v; b.dataset.lane = o.lane;
@@ -182,9 +183,9 @@
   }
   /* THE LESSON'S WAY, in plain words with this fact's own numbers (g3-math times1-4: 9 = ten rows take away one row, 8 = times 4 then
      double, 7 = 5 rows and 2 more rows, 6 = times 3 then double, 4 = double and double again, 3 = double and one more row) */
-  function way(it) {
+  function way(it, force) {
     var a = it.a, b = it.b, T = { T1: [10, 5, 2, 1, 0], T2: [6, 4, 3], T3: [9, 8, 7] }[LV.id] || [9, 8, 7, 6, 4, 3, 5, 2, 10, 1, 0];
-    var k = T.filter(function (n) { return n === a || n === b; })[0]; if (k == null) k = Math.min(a, b);
+    var k = force != null && (force === a || force === b) ? force : T.filter(function (n) { return n === a || n === b; })[0]; if (k == null) k = Math.min(a, b);
     var c = k === a ? b : a, r = a * b;
     switch (k) {
       case 0: return { rows: 0, cols: c, steps: ['0 rows of ' + c + ' is nothing.', a + ' × ' + b + ' = 0.'] };
@@ -226,14 +227,16 @@
     var ok = !!o && B.judge(LV.id, r.i, o.v).ok, f = $('.fc-fact');
     if (f) { f.classList.remove('dim'); f.classList.add(ok ? 'ok' : 'no'); f.innerHTML = r.it.a + ' × ' + r.it.b + ' = ' + esc(right ? right.v : '') + '<small>' + (ok ? 'Right!' : 'This is the answer.') + '</small>'; }
     F.note(r.it, ok, ok ? null : o);
-    var res = P.answer(ok), quick = ok && !r.helped && performance.now() - r.t0 < (BASE_T * 1000) * 0.55;
+    var res = P.answer(ok), quick = ok && (r.quick || (!prefs.steer || !prefs.speed) && performance.now() - r.t0 < 3000);
     if (ok) {
-      G.inRoadRight++; G.roadRight++; G.caught++; G.skipped += r.items.length - 1; G.kind = null;
+      G.inRoadRight++; G.roadRight++; G.caught++; G.skipped += r.items.length - 1; G.kinds.push('ok'); if (G.kinds.length > 5) G.kinds.shift();
+      if (G.inRoadRight === ROAD - 3) setTimeout(function () { S.banner('<b>3 more to the town!</b>'); K.music.level(10); }, 350);
       var el = o.el; S.right(el); K.sound('game-sfx-sparkle', 0.5); K.music.level(S.streak);
       /* the catch: a short freeze, a small kick of the road, the basket flies into the cart */
       G.freeze = 0.12; road.classList.remove('fc-kick'); void road.offsetWidth; road.classList.add('fc-kick');
       var dx = L.cartX + cart.w * 0.4 - parseFloat(el.dataset.x || 0), dy = (L.lane(G.lane) - L.lh * 0.6) - parseFloat(el.dataset.y || 0);
       el.classList.add('hit'); el.style.transform = 'translate(' + (parseFloat(el.dataset.x) + dx) + 'px,' + (parseFloat(el.dataset.y) + dy) + 'px) scale(.3)'; el.style.opacity = 0;
+      var n2 = ui.querySelector('.fc-n'); if (n2) n2.textContent = G.inRoadRight;
       if (o.gold) { G.gold++; S.banner('<b>A golden basket!</b>'); K.sound('game-sfx-crystal', 0.6); }
       if (quick) trick(S.streak > 0 && S.streak % 4 === 0); else { G.pose = BOX.cheer; setTimeout(function () { G.pose = null; }, 500); }
       if (S.streak >= 3 && S.streak % 3 === 0) setTimeout(function () { S.banner('<b>' + STREAK[(S.streak / 3 - 1) % STREAK.length] + '</b>'); }, 300);
@@ -244,20 +247,23 @@
       /* a miss costs: the cart stops, one basket falls out of it, the streak ends */
       S.wrong(o ? o.el : f); K.sound('game-sfx-stone-2', 0.4); G.stall = 0.05; G.pose = BOX.oops; setTimeout(function () { G.pose = null; }, 900);
       if (G.inRoadRight > 0) { G.inRoadRight--; S.filled = Math.max(0, S.filled - 1); S.redraw(); }
+      var nn = ui.querySelector('.fc-n'); if (nn) nn.textContent = G.inRoadRight;
       if (o) o.el.classList.add('bump');
       if (right) right.el.classList.add('fc-right');
-      why(r.it, o ? o.why : 'You let ' + right.v + ' go by.');
+      why(r.it, o ? o.why : 'You let ' + right.v + ' go by.', o && o.kind === 'way' ? o.k : null);
       G.queue.push({ i: r.i, due: G.rows + 2 });   /* it comes back 2 facts later */
       var k = r.it.a + 'x' + r.it.b; G.missed[k] = (G.missed[k] || 0) + 1;
-      var sameKind = o && o.kind && G.kind === o.kind; G.kind = o ? o.kind : null;
+      /* the same kind of mistake twice in the last 5 answers: name it and teach it */
+      G.kinds.push(o ? o.kind : 'pass'); if (G.kinds.length > 5) G.kinds.shift();
+      var kind = o && o.kind && G.kinds.filter(function (x) { return x === o.kind; }).length >= 2 ? o.kind : null;
       if (res.stuck) { setTimeout(function () { howTo(r.it, true); }, 2300); return; }
-      if (G.missed[k] === 2 || sameKind) { G.kind = null; setTimeout(function () { twice(r.it); }, 2300); return; }
+      if (G.missed[k] === 2 || kind) { G.kinds = []; var byFact = G.missed[k] === 2; setTimeout(function () { twice(r.it, byFact ? null : kind); }, 2300); return; }
       next(2300, res);
     }
   }
   /* the reason for a miss: one plain line and the lesson's picture of the fact, under the fact card (the right basket stays in view) */
-  function why(it, line) {
-    var w = document.createElement('div'); w.className = 'fc-why'; var wy = way(it);
+  function why(it, line, k) {
+    var w = document.createElement('div'); w.className = 'fc-why'; var wy = way(it, k);
     w.innerHTML = '<b>' + esc(line) + '</b>' + dots(wy, L.phone ? 8 : 10);
     w.style.zIndex = 60; ui.appendChild(w);
     S.speak(line); setTimeout(function () { w.remove(); }, 2200);
@@ -285,9 +291,10 @@
     panel.querySelector('.st-go').onclick = function () { K.hush(); cover.remove(); G.mode = 'play'; session.go(); if (stuck) P.step = 0; next(200); };
   }
   /* the same fact (or the same kind of mistake) twice: the gold button opens the lesson's way */
-  function twice(it) {
+  var KIND = { next: 'One row too many or too few, twice.', way: 'The quick way went wrong twice.', swap: 'The digits got turned around twice.', add: 'You added twice. This is times.', mixup: 'Two facts got mixed up twice.', other: 'The same mistake twice.' };
+  function twice(it, kind) {
     G.mode = 'help'; session.pause();
-    K.miss({ host: document.body, at: 'top', line: 'You missed ' + it.a + ' × ' + it.b + ' again. Learn it now.', go: 'Learn it',
+    K.miss({ host: document.body, at: 'top', line: kind ? KIND[kind] || KIND.other : 'You missed ' + it.a + ' × ' + it.b + ' again. Learn it now.', go: 'Learn it',
       onGo: function () { howTo(it, false); } });
   }
 
@@ -314,7 +321,7 @@
 
   /* ---------- the screens ---------- */
   function top() {
-    ui.innerHTML = '<div class="fc-top">' + S.hud() + '<div class="fc-map" aria-label="The road to Shabbos"><span>Town ' + (G.road + 1) + '</span><i><b style="width:' + Math.round(session.part() * 100) + '%"></b></i>' +
+    ui.innerHTML = '<div class="fc-top">' + S.hud() + '<div class="fc-map" aria-label="The road to Shabbos"><span>Town ' + (G.road + 1) + ' · <b class="fc-n">' + G.inRoadRight + '</b>/' + ROAD + '</span><i><b style="width:' + Math.round(session.part() * 100) + '%"></b></i>' +
       '<button class="fc-small fc-set" type="button">Settings</button></div></div><div class="fc-fact" aria-live="polite"></div>';
     S.wire(); ui.querySelector('.fc-set').onclick = settings;
   }
@@ -373,7 +380,7 @@
     G.lastRoad = G.road > 0 && session.left() < 160000;
     if (G.twist === 'friend') { var f = document.createElement('img'); f.className = 'fc-friend'; f.src = pic(KIDS[(G.road / 4 | 0) % KIDS.length]); f.alt = 'A friend cheers by the road';
       road.appendChild(f); G.friend = f; f.addEventListener('animationend', function () { f.classList.remove('fc-cheer'); }); }
-    var say = G.lastRoad ? 'The last road! The sun is going down.' : { friend: 'A friend waits on this road.', gold: 'Look for golden baskets!', lamps: 'Light the lamps on this road.', plain: '' }[G.twist];
+    var say = G.lastRoad ? 'The last road! The sun is going down.' : { friend: 'A friend waits on this road.', gold: 'Look for golden baskets!', lamps: 'Each right basket lights a lamp.', plain: '' }[G.twist];
     if (G.lastRoad) K.music.play('game-music-boss');
     if (say) setTimeout(function () { S.banner('<b>' + say + '</b>'); S.speak(say); }, 300);
   }
@@ -447,7 +454,11 @@
       var v = sp * (G.mode === 'play' ? G.stall : 0.35) * (1 + G.zoom * 1.2);
       if (G.mode === 'play' && G.row && !G.row.done) {
         var stopAt = prefs.speed ? -1e9 : L.catchX + 40;   /* speed off: the baskets wait in front of the cart */
-        G.row.x = Math.max(stopAt, G.row.x - v * dt);
+        /* ZOOM: steered into the right lane within 2.5 s of the row showing (and stayed): the row rushes to the cart */
+        var rl = -1; G.row.items.forEach(function (x) { if (x.right) rl = x.lane; });
+        if (prefs.steer && prefs.speed && !G.row.quick && G.lane === rl && performance.now() - G.row.t0 < 2500) G.row.quick = true;
+        if (G.row.quick && G.lane !== rl) G.row.quick = false;
+        G.row.x = Math.max(stopAt, G.row.x - v * dt * (G.row.quick ? 3.2 : 1));
         if (G.row.x <= L.catchX) arrive();
       }
       G.scroll += (G.mode === 'play' && G.row && !G.row.done && !prefs.speed && G.row.x <= L.catchX + 41 ? 0 : v) * dt;
@@ -459,7 +470,7 @@
       o.el.dataset.x = x; o.el.dataset.y = y; o.el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     });
     if (G.mode === 'play') { var b = ui.querySelector('.fc-map b'); if (b) b.style.width = Math.round(session.part() * 100) + '%'; }
-    if (G.friend) { var fh = L.lh * 1.5; G.friend.style.height = fh + 'px'; G.friend.style.left = (L.W * (L.phone ? 0.62 : 0.5)) + 'px'; G.friend.style.top = (L.top - fh + 6) + 'px'; }
+    if (G.friend) { var fh = (parseFloat(cart.boy.style.height) || L.lh * 1.5) * 0.95; G.friend.style.height = fh + 'px'; G.friend.style.left = (L.W * (L.phone ? 0.62 : 0.5)) + 'px'; G.friend.style.top = (L.top - fh + 6) + 'px'; }
     draw(); if (cart.el) placeCart(false);
     requestAnimationFrame(tick);
   }
