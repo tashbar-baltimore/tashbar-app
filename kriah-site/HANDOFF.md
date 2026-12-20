@@ -164,6 +164,16 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### ROOMS-WORLD (world.js, gate.js, kksound.js)
 - Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain; people fade behind plates. HOS-1218-14: `ring.js` (floating icons) in the Garden, the palace and the phone courtyard dock; a tap ends a rank cheer. Library shelf left as it is (dozens of books; LIB's file).
 - Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FIXED (011PPoh3): play-local's garden door click came during the fly-in after openDoors (kk.js waits 2.6 s now). DONE (018i8rBt): the ring tag sits clear above the gold sign (play-nolabel checks it).
+### RECORDINGS (FIX-PROMPT 12-20; session_01BjtXCTeg1JgAXakjX52Ct6, 2026-12-20)
+- Done: the ONE rebbe list, `kriah-site/REBBE-LIST.md`/.csv (1132 lines: part 1 (251) names, memory pictures, look-alikes, Hebrew openings,
+  titles, lands, meanings; part 2 (206) every I-do "Listen" line by lesson; part 3 (675) room lamps, last), made from the course by `tools/rebbe-list.js`, word for word as
+  quest.js says them. check-voice fails if it is stale (rerun the tool after a course change). site-art now copies `kk-say-*.mp3`
+  (it did not before: a recording would never have reached the site).
+- When a file comes in: `art/sounds/kk-say-<id>.mp3` (mono, trimmed) + catalog row, `node kriah-site/tools/rebbe-list.js --rec`
+  (fills REC in say.js), `node kriah-site/tests/check-voice.js`. The English General lines (VOICE-LINES ids) go into REC by hand.
+- 12-20 ~17:15 UTC: the list (HTML + CSV) was emailed to Rabbi Khaver (Gmail thread 1a2945b9b3dac0fa).
+- 12-20 16:50 UTC check: Art Inbox has no audio; #1489 no recordings. Next: every check-in, look again. Not in the list: heart.js lines
+  made from his record (fixed parts are on VOICE-LINES; the names in them vary). Waits on: the rebbe recording (nothing else waits on it).
 ### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
 - Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says
   "Grown-up: read it to him" (`KKSay.why`). Waits on: the 167 recordings (+9 tour-* lines added after they were sent): mp3, `art/sounds/` + rows, ids in `REC`; play-noread, check-voice.
