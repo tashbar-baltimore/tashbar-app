@@ -6,14 +6,14 @@ WSU({
 "skill": "I can spell words with short a and short i.",
 "builds": "Grade 1 Word Study: short a (cat, hat) and short i (pin, sit)",
 "scene": { "pic": "/pics/ws-u01-fishtank.webp", "alt": "Dovid and Avi kneel by the class fish tank; Dovid puts in a plant, Avi holds a net",
- "places": [ { "x": 17, "y": 30, "w": 26, "h": 30 }, { "x": 17, "y": 72, "w": 26, "h": 30 } ],
- "at": { "x": 66, "y": 83, "w": 30 },
+ "places": [ { "x": 22, "y": 82, "w": 36, "h": 24 }, { "x": 62, "y": 82, "w": 36, "h": 24 } ],
+ "at": { "x": 66, "y": 83, "w": 38 },
  "grows": { "pieces": ["/pics/ws2-g-fish.webp"], "size": 4, "n": 10, "path": [[56, 50], [79, 60], 0],
   "at": [[56, 53, 0], [70, 58, 0], [77, 51, 0], [61, 61, 0], [74, 63, 0], [65, 52, 0], [55, 59, 0], [68, 63, 0], [79, 57, 0], [60, 56, 0]] } },
 "reteach": { "way": "hear the middle sound with a picture: apple for short a, igloo for short i",
  "teach": [
-  { "label": "apple", "title": "Say <em>apple</em>. Hear /a/? Now say <em>had</em>.", "parts": ["h", "a", "d"], "notes": ["/h/: <b>h</b>.", "The middle: /a/, like apple. <b>a</b>.", "/d/: <b>d</b>."], "end": "h-a-d: <b>had</b>. The middle is a." },
-  { "label": "igloo", "title": "Say <em>igloo</em>. Hear /i/? Now say <em>fix</em>.", "parts": ["f", "i", "x"], "notes": ["/f/: <b>f</b>.", "The middle: /i/, like igloo. <b>i</b>.", "/ks/: <b>x</b>."], "end": "f-i-x: <b>fix</b>. The middle is i." } ] },
+  { "label": "apple", "title": "Say <em>apple</em>. Hear a? Now say <em>had</em>.", "parts": ["h", "a", "d"], "notes": ["h: <b>h</b>.", "The middle: a, like apple. <b>a</b>.", "d: <b>d</b>."], "end": "h-a-d: <b>had</b>. The middle is a." },
+  { "label": "igloo", "title": "Say <em>igloo</em>. Hear i? Now say <em>fix</em>.", "parts": ["f", "i", "x"], "notes": ["f: <b>f</b>.", "The middle: i, like igloo. <b>i</b>.", "The end: k and s together. <b>x</b>."], "end": "f-i-x: <b>fix</b>. The middle is i." } ] },
 "groups": [
 {
 "bin": "short a (as in apple)",
@@ -44,7 +44,7 @@ WSU({
 "if": "Max must rest ___ he is sick.",
 "will": "I hope Max ___ get well.",
 "him": "I gave ___ a pen.",
-"wag": "The dog can ___.",
+"wag": "The dog can ___ its tail.",
 "has": "Now Dan ___ a red pen.",
 "six": "I have ___ sefarim.",
 "fix": "Can you ___ the fish tank?",
@@ -55,7 +55,7 @@ WSU({
 "has": "owns it now",
 "six": "five and one",
 "wag": "to move back and forth",
-"bad": "not fine"
+"bad": "not good"
 },
 "RHY": [
 [
@@ -164,14 +164,14 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word has the sound in apple?",
-"show": "<p class=\"spsent\">/a/ as in <b>apple</b></p>",
+"show": "<p class=\"spsent\">a as in <b>apple</b></p>",
 "opts": [
 "fix",
 "sat"
 ],
 "right": 1,
 "n": "sat",
-"why": "s · <b>a</b> · t. The middle sound is /a/, like apple. <b>sat</b>.",
+"why": "s · <b>a</b> · t. The middle sound is a, like apple. <b>sat</b>.",
 "pay": "Sat has short a!"
 },
 "teach": [
@@ -184,9 +184,9 @@ WSU({
 "t"
 ],
 "notes": [
-"First sound: /s/. Write <b>s</b>.",
-"Middle sound: /a/, like apple. Write <b>a</b>.",
-"Last sound: /t/. Write <b>t</b>."
+"First sound: s. Write <b>s</b>.",
+"Middle sound: a, like apple. Write <b>a</b>.",
+"Last sound: t. Write <b>t</b>."
 ],
 "end": "Three sounds, three boxes: sat."
 },
@@ -199,11 +199,11 @@ WSU({
 "x"
 ],
 "notes": [
-"First sound: /s/. Write <b>s</b>.",
-"Middle sound: /i/, like igloo. Write <b>i</b>.",
-"Now /ks/. One letter makes it: <b>x</b>."
+"First sound: s. Write <b>s</b>.",
+"Middle sound: i, like igloo. Write <b>i</b>.",
+"Now the end: k and s together. One letter makes it: <b>x</b>."
 ],
-"end": "The x says /ks/. Six has 3 letters."
+"end": "The x says k and s together. Six has 3 letters."
 },
 {
 "label": "will",
@@ -214,9 +214,9 @@ WSU({
 "ll"
 ],
 "notes": [
-"First sound: /w/. Write <b>w</b>.",
+"First sound: w. Write <b>w</b>.",
 "Middle sound: short i. Write <b>i</b>.",
-"Short a or i, then /l/ at the end? Write <b>ll</b>."
+"Short a or i, then l at the end? Write <b>ll</b>."
 ],
 "end": "Short i, then l at the end: ll. will."
 }
@@ -245,12 +245,12 @@ WSU({
 },
 "we3": {
 "w": "fix",
-"hint": "Remember: x says /ks/."
+"hint": "Remember: x says k and s together."
 },
 "par": {
 "who": "Dovid",
-"pic": "/pics/ws-bg-workshop.webp",
-"alt": "A worktable with a blank sheet under a lamp",
+"pic": "/pics/ws-u01-fishtank.webp",
+"alt": "Dovid and Avi by the class fish tank",
 "text": "I hadd a lot of fun in class. I got to help fixe the fish tank. Then Avi and I saat on the rug. I gave hime my best pen. I wil get him a cap. He can have it iff he likes.",
 "fix": [
 [
@@ -280,7 +280,7 @@ WSU({
 ]
 },
 "oops": {
-"say": "Dovid spelled six as sax. Why?",
+"say": "Dovid wrote sax. What is wrong?",
 "pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
 "wrote": "I have <b>sax</b> sefarim.",
@@ -291,14 +291,14 @@ WSU({
 ],
 "right": 0,
 "n": "short i",
-"why": "Six says /i/, like igloo. Not /a/.",
+"why": "Six says i, like igloo. Not a.",
 "pay": "Six has short i!",
 "w": "six"
 },
 "done": {
 "say": "I can spell short a and short i!",
-"pic": "/pics/ws-bg-park.webp",
-"alt": "A sunny park bench with balloons",
+"pic": "/pics/ws-u01-fishtank.webp",
+"alt": "The class fish tank, full of fish",
 "home": "Ask someone to read you the 10 words. Spell each one."
 }
 });

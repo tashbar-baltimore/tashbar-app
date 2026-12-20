@@ -5,6 +5,16 @@ WSU({
 "id": "g2-ws2",
 "skill": "I can spell words with short e, short o and short u.",
 "builds": "Unit 1: short a and short i",
+"scene": { "pic": "/pics/ws-u02-lamb.webp", "alt": "Chaim washes a happy lamb in a metal tub in the backyard",
+ "places": [ { "x": 17, "y": 80, "w": 29, "h": 22 }, { "x": 50, "y": 80, "w": 29, "h": 22 }, { "x": 83, "y": 80, "w": 29, "h": 22 } ],
+ "at": { "x": 60, "y": 80, "w": 26 },
+ "grows": { "pieces": ["/pics/ws2-g-towel.webp"], "size": 6, "n": 10, "path": [[33, 23], [96, 23], 0],
+  "at": [[34, 23, 0], [44, 22, 0], [52, 22, 0], [72, 22, 0], [81, 23, 0], [90, 23, 0], [39, 23, 0], [48, 22, 0], [86, 23, 0], [95, 23, 0]] } },
+"reteach": { "way": "hear the middle sound with a picture: egg for e, ox for o, up for u",
+ "teach": [
+  { "label": "egg", "title": "Say <em>egg</em>. Hear e? Now say <em>pet</em>.", "parts": ["p", "e", "t"], "notes": ["p: <b>p</b>.", "The middle: e, like egg. <b>e</b>.", "t: <b>t</b>."], "end": "p-e-t: <b>pet</b>." },
+  { "label": "ox", "title": "Say <em>ox</em>. Hear o? Now say <em>pot</em>.", "parts": ["p", "o", "t"], "notes": ["p: <b>p</b>.", "The middle: o, like ox. <b>o</b>.", "t: <b>t</b>."], "end": "p-o-t: <b>pot</b>. Only the middle changed." },
+  { "label": "up", "title": "Say <em>up</em>. Hear u? Now say <em>hut</em>.", "parts": ["h", "u", "t"], "notes": ["h: <b>h</b>.", "The middle: u, like up. <b>u</b>.", "t: <b>t</b>."], "end": "h-u-t: <b>hut</b>." } ] },
 "groups": [
 {
 "bin": "short e (as in red)",
@@ -137,8 +147,8 @@ WSU({
 "I have one hat."
 ]
 ],
-"sortSay": "Sort by the vowel sound.",
-"sortHint": "Say each word. What vowel do you hear?",
+"sortSay": "Sort by the middle sound.",
+"sortHint": "Say each word. Listen to the middle.",
 "hook": {
 "label": "The pet sheep",
 "title": "Short e and short u.",
@@ -161,14 +171,14 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word has the sound in egg?",
-"show": "<p class=\"spsent\">/e/ as in <b>egg</b></p>",
+"show": "<p class=\"spsent\">e as in <b>egg</b></p>",
 "opts": [
 "pet",
 "job"
 ],
 "right": 0,
 "n": "pet",
-"why": "p · <b>e</b> · t. The middle sound is /e/, like egg. <b>pet</b>.",
+"why": "p · <b>e</b> · t. The middle sound is e, like egg. <b>pet</b>.",
 "pay": "Pet has short e!"
 },
 "teach": [
@@ -181,9 +191,9 @@ WSU({
 "t"
 ],
 "notes": [
-"First sound: /p/. Write <b>p</b>.",
-"Middle sound: /e/, like egg. Write <b>e</b>.",
-"Last sound: /t/. Write <b>t</b>."
+"First sound: p. Write <b>p</b>.",
+"Middle sound: e, like egg. Write <b>e</b>.",
+"Last sound: t. Write <b>t</b>."
 ],
 "end": "Short e: pet."
 },
@@ -196,9 +206,9 @@ WSU({
 "b"
 ],
 "notes": [
-"First sound: /j/. Write <b>j</b>.",
-"Middle sound: /o/, like mop. Write <b>o</b>.",
-"Last sound: /b/. Write <b>b</b>."
+"First sound: j. Write <b>j</b>.",
+"Middle sound: o, like mop. Write <b>o</b>.",
+"Last sound: b. Write <b>b</b>."
 ],
 "end": "Short o: job."
 },
@@ -211,9 +221,9 @@ WSU({
 "g"
 ],
 "notes": [
-"First sound: /t/. Write <b>t</b>.",
-"Middle sound: /u/, like nut. Write <b>u</b>.",
-"Last sound: /g/. Write <b>g</b>."
+"First sound: t. Write <b>t</b>.",
+"Middle sound: u, like nut. Write <b>u</b>.",
+"Last sound: g. Write <b>g</b>."
 ],
 "end": "Short u: tug."
 }
@@ -238,11 +248,11 @@ WSU({
 "right": 0,
 "why": "Short e, then l at the end: write <b>ll</b>. <b>tell</b>.",
 "pay": "Dovid used the ll rule!",
-"hint": "Short vowel, then l at the end: ll."
+"hint": "Short e, then l at the end: ll."
 },
 "we3": {
 "w": "tell",
-"hint": "Short vowel, then l at the end: ll."
+"hint": "Short e, then l at the end: ll."
 },
 "par": {
 "who": "Chaim",
@@ -288,7 +298,7 @@ WSU({
 ],
 "right": 0,
 "n": "short o",
-"why": "Job says /o/, like mop. Not /u/.",
+"why": "Job says o, like mop. Not u.",
 "pay": "Job has short o!",
 "w": "job"
 },
