@@ -25,7 +25,7 @@
         why: 'Flip 1/' + b + ' to ' + b + '. ' + w + ' × ' + b + ' = <b>' + (w * b) + '</b>. There are ' + b + ' in each whole.' }; },
     /* which times question is the same */
     same: function () { var b = PV.pick([2, 3, 4, 5, 6]), w = R(2, 6); if (w === b) w = b + 1;
-      if (R(0, 1)) return { kind: 'pick', say: 'Which one is the same?', show: big('1/' + b + ' ÷ ' + w), opts: ['1/' + b + ' × 1/' + w, '1/' + b + ' × ' + w, b + ' × ' + w], right: 0, n: '1/' + b + ' × 1/' + w, short: 'same 1/' + b + ' ÷ ' + w,
+      if (R(0, 1)) return { kind: 'pick', say: 'Which one is the same?', show: big('1/' + b + ' ÷ ' + w), opts: ['1/' + b + ' × 1/' + w, '1/' + b + ' × ' + w + '/1', b + '/1 × ' + w], right: 0,   /* slips: no flip, the first one flipped; the right one is not the longest (MISTAKES 7c) */ n: '1/' + b + ' × 1/' + w, short: 'same 1/' + b + ' ÷ ' + w,
         why: 'Flip the ' + w + ' to 1/' + w + '. <b>1/' + b + ' × 1/' + w + '</b>.' };
       return { kind: 'pick', say: 'Which one is the same?', show: big(w + ' ÷ 1/' + b), opts: [w + ' × ' + b, w + ' × 1/' + b, '1/' + w + ' × ' + b], right: 0, n: w + ' × ' + b, short: 'same ' + w + ' ÷ 1/' + b,
         why: 'Flip 1/' + b + ' to ' + b + '. <b>' + w + ' × ' + b + '</b>.' }; },
@@ -105,7 +105,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says 4 ÷ 1/3 = 4/3. What went wrong?', show: G4.oopsShow(PIC.dovid, 'Dovid', '4 ÷ 1/3 = 4/3 ?'),
-      opts: ['He did 4 × 1/3. Flip it: 4 × 3.', 'He should add 4 + 1/3.', 'Nothing. It is right.'], right: 0, n: 'did not flip',
+      opts: ['He did 4 × 1/3. Flip it: 4 × 3.', 'He flipped the 4. Flip the 1/3.', 'Nothing. 4/3 is right.'], right: 0, n: 'did not flip',
       why: 'There are 3 thirds in each whole. 4 × 3 = 12 thirds. 4/3 is not even 2!', pay: 'Flip, then multiply!' }, 'learn', function () {
       var it = { kind: 'pad', n: 12, max: 2, say: 'Fix it. What is 4 ÷ 1/3?', show: big('4 ÷ 1/3 = ?'), short: '4 ÷ 1/3', why: '4 × 3 = <b>12</b>.' }; PV.ask(sc, it, 'learn', PV.go);
     });

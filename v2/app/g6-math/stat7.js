@@ -11,7 +11,7 @@
    Mistake met head-on: the median of 7, 2, 9, 4, 5 taken as 9 (the middle of the list before it is in order). Big moment: the chart, five steps. */
 (function () {
   var R = PV.rnd, B = G4.big;
-  var PIC = { scene: '/pics/core-c45-b5-ch10.webp', alt: 'The crew charts four accounts in the bakery back room',
+  var PIC = { scene: '/pics/core-math-stat0401-today.webp', alt: 'Boys stand proudly by a chart made of rows of small paper scroll stickers',
     avrumi: '/pics/core-c45-cast-avrumi.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', tzvi: '/pics/core-c45-cast-tzvi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp' };
   var Q = '<span style="color:#e0452b">?</span>';
   var mix = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = R(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };

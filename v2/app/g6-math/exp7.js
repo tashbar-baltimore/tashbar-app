@@ -16,7 +16,7 @@
   var I = {
     /* a power is repeated multiplying: which one is 3⁴? (the other two are 3 × 4 and 4³, each right for its own power) */
     rep: function () { var b = R(2, 6), e = R(3, 5); while (e === b || (b === 2 && e === 4)) e = R(3, 5);   /* 2⁴ = 4² = 16: never offer both (MISTAKES 3) */
-      return G4.shuf({ kind: 'pick', say: 'Which one is ' + sup(b, e) + '?', show: B(sup(b, e)), opts: [times(b, e), b + ' × ' + e, b > e ? times(e, b) : times(b, e + 1)], right: 0,   /* a wrong choice as long as the right one */ n: times(b, e), short: sup(b, e),
+      return G4.shuf({ kind: 'pick', say: 'Which one is ' + sup(b, e) + '?', show: B(sup(b, e)), opts: [times(b, e)].concat(PV.pick([[b + ' × ' + e, b > e ? times(e, b) : times(b, e + 1)], [b + ' × ' + e, times(b, e - 1)], [b > e ? times(e, b) : times(b, e + 1), times(b, e + 1) === (b > e ? times(e, b) : times(b, e + 1)) ? times(b + 1, e) : times(b, e + 1)]].filter(function (w) { return w[0] !== w[1] && (w[1] !== times(b, e - 1) || b * e !== Math.pow(b, e - 1)); }))), right: 0,   /* slips: b × e, the powers swapped, one factor too few or too many; the right one at random smallest, middle or biggest (MISTAKES 3e) */ n: times(b, e), short: sup(b, e),
         why: 'The small ' + e + ' says how many ' + b + 's to multiply: <b>' + times(b, e) + '</b>. Not ' + b + ' × ' + e + '.' }); },
     /* the value of a power, one factor at a time */
     val: function () { var e = R(2, 4), b = e === 4 ? R(2, 5) : e === 3 ? R(2, 9) : R(3, 12), n = Math.pow(b, e), run = [b], k;

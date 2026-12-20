@@ -567,7 +567,8 @@ var GC_GAMES = {};
 })(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
-function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }
+/* one order once per level (MISTAKES 3f): two makers that give the same order and answer keep the first (an order only spoken, one more number, is not the same) */
+function items(id) { if (ITEMS[id]) return ITEMS[id]; var seen = {}; return (ITEMS[id] = BY[id].items().filter(function (d) { var k = Y.show(id, d) + '=>' + Y.answer(id, d) + '|' + d.length; if (seen[k]) return false; seen[k] = 1; return true; })); }
 function norm(s) { return String(s == null ? '' : s).replace(/−/g, '-').replace(/\s+/g, ' ').trim(); }
 window.YARDBANK = {
   name: Y.name, levels: Y.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name }; }),
