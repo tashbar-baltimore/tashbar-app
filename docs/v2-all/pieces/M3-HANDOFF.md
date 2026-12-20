@@ -21,8 +21,11 @@ Older history: `builders-yard-HANDOFF.md` (2G), `J2-HANDOFF.md` (pv levels), car
 - LONG-DIVISION BOARD for V3, V5, V6: he writes each answer digit over its place; the board does that digit's work from HIS digit ('2 × 18 = 36 · 41 − 36 = 5. Bring down 4. How many 18s in 54?'); an impossible left over shows red; the left over at the end comes from his work; the wagon sign shows his answer. Looked at V3 1366 (a wrong digit and right) and V6 390. taps:V1,V3,V5,V6 and play:K1,A2,Q5,V3 ok (play now waits past a story opening).
 - Art: GAME-E5-4 now also asks for the gate arch, a new house, the quarry scene and the little cart (lines 5-8, DRAFT).
 
+- 2026-12-20: PLACE CHART for M1, M2, M4, M7: each digit he types slides in from the right, the others move up a place; groups of three with H T O under each digit and the period under each group (ones, thousands, millions, billions); the wagon sign shows his number. Looked at M7 1366 (4,006,000,000) and M1 390. taps:M1,M2,M4,M7 and play:M2,M7 ok.
+- Flat beige screen at 390 (review issue): the frame-rate scaler resized the canvas after drawing, which clears it; world.js now draws again at once after that resize. Looked at M1 390 after the scaler stepped down twice: the yard shows.
+
 ## EXACT NEXT STEP
-1. Work the review's below-4 list (yard-m3-all.json 'below4'), in this order (DONE: (a) finales, (b) story openings, the V3/V5/V6 board): (b2) the Little Yard building goes up after a pass; (c) keypad levels: N1 rows on the column board, V1 shares blocks onto carts, a move per 'big' family (M1/M2/M7 place-value rack, M4 ramp, G1 piles, Z1 scales), the wrong column lit on a miss; (d) c0 one new move mid-chapter; (e) 390 notes (wagon sign behind panel on A4/V2/V3; flat beige flash after a right answer).
+1. Work the review's below-4 list (yard-m3-all.json 'below4'), in this order (DONE: (a) finales, (b) story openings, the V3/V5/V6 board): (b2) the Little Yard building goes up after a pass; (c) keypad levels (DONE: M1/M2/M4/M7 place chart): N1 rows on the column board, X2/X3 a step board (tap the part to do first, write its worth, the expression shrinks), Z1 scales, G1 piles, V1 shares blocks onto carts, the wrong column lit on a miss; (d) c0 one new move mid-chapter; (e) 390 notes (wagon sign behind panel on A4/V2/V3; flat beige flash after a right answer).
 2. Re-review all 69 levels; repeat until every score is 4+ (graphics waits on GAME-E5-4).
 3. Graphics: when GAME-E5-4 arrives, put it in (`world.js` stand-ins listed in the order).
 

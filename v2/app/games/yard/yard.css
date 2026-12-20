@@ -202,3 +202,13 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 .yd-panel:has(.yd-ld) .yd-key{height:54px;font-size:26px}
 @media (max-width:600px){.yd-panel:has(.yd-ld) .yd-pad{grid-template-columns:repeat(6,50px);gap:5px}.yd-panel:has(.yd-ld) .yd-key{height:46px;font-size:22px}}
 .yd-ld{width:300px;box-sizing:border-box}@media (max-width:600px){.yd-ld{width:auto;max-width:360px}}
+/* M3 seat: the place chart for big numbers (M1, M2, M4, M7) */
+.yd-rack{display:flex;gap:8px;background:#f3e4c0;border-radius:16px;padding:6px 10px;box-shadow:inset 0 2px 6px rgba(80,40,0,.18);font-variant-numeric:tabular-nums;max-width:100%;overflow:hidden}
+.yd-rg{display:flex;flex-direction:column;align-items:center;border-right:3px dashed #c9a96a;padding-right:8px}.yd-rg:last-child{border-right:0;padding-right:0}
+.yd-rd{display:flex;gap:2px}.yd-rd .yd-cc{background:#fff;box-shadow:0 2px 0 #d8bf86}.yd-rd .yd-rempty{background:rgba(255,255,255,.45);box-shadow:none}
+.yd-rl{display:flex;gap:2px}.yd-rl i{width:38px;text-align:center;font-style:normal;font-size:13px;font-weight:800;color:#9b7a46}
+.yd-rp{font-size:14px;font-weight:900;color:#8a4b12;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:600px){.yd-rack{gap:4px;padding:4px 6px}.yd-rg{padding-right:4px}.yd-rd .yd-cc{width:26px;height:32px;font-size:22px}.yd-rl i{width:26px;font-size:11px}.yd-rp{font-size:10px}}
+.yd-panel:has(.yd-rack) .yd-pad{grid-template-columns:repeat(6,54px);gap:6px}
+.yd-panel:has(.yd-rack) .yd-key{height:54px;font-size:26px}
+@media (max-width:600px){.yd-panel:has(.yd-rack) .yd-pad{grid-template-columns:repeat(6,50px);gap:5px}.yd-panel:has(.yd-rack) .yd-key{height:46px;font-size:22px}}

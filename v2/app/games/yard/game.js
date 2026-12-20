@@ -280,6 +280,11 @@ function panel(it) {
       '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
     colsShow(); if (!inp.cols.add) colTrade(-1, true);   /* a trade the ones column needs shows at once */
+  } else if (op === 'big' && /^M[1247]$/.test(it.lv)) {   /* M3 seat (GREAT-GAMES 10, 5): big numbers ON a place chart: each digit he types slides in from the right, the others move up a place; under every digit H T O and under every group its period, so he sees where each digit lands */
+    inp.rack = true;
+    p.innerHTML = '<div class="yd-rack" id="rack"></div>' + '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
+    p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
+    rackShow();
   } else if (op === 'big') {   /* M1-M6: one slip and the keypad, up to 7 digits; the card's slot shows it with its commas */
     p.innerHTML = '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
@@ -344,7 +349,7 @@ function key(k) {
     const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel();
     const s = $('#send'); if (s) s.disabled = !c.typed.length; return; }
   if (k === '⌫') inp.v = inp.v.slice(0, -1); else if (inp.v.length < (inp.op === 'big' ? (cur && cur.lv === 'M7' ? 10 : 7) : 4)) inp.v = (inp.v === '0' ? '' : inp.v) + k;
-  const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel();
+  const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel(); if (inp.rack) { rackShow(k !== '⌫'); W.relabel(0, inp.v ? fmt(inp.v) : '?'); }
   const s = $('#send'); if (s) s.disabled = !inp.v;
 }
 /* the column board's trades, from the numbers on the board (never from his digits): add carries a 1 when a column makes 10 or more;
@@ -376,6 +381,13 @@ function ldShow() { const L = inp.ld, w = ldWork(L), at = L.s0 + L.q.length, don
     (done ? '<div class="yd-ldl yd-ldr">Left over: <b' + (bad ? ' class="yd-ldbad"' : '') + '>' + w.left + '</b></div>' : '<div class="yd-ldl">' + (st ? 'Bring down ' + st.down + '. ' : '') + 'How many ' + L.b + 's in <b>' + cur + '</b>?</div>');
   W.relabel(0, L.q.length ? L.q.join('') + (done ? ' R ' + w.left : '') : fmt(L.A.join('')));
 }
+/* the place chart: groups of three from the right (ones, thousands, millions, billions), H T O under each digit; at least the ones group shows */
+const PERIOD = ['ones', 'thousands', 'millions', 'billions'];
+function rackShow(added) { const el = $('#rack'); if (!el) return; const v = inp.v || '', n = Math.max(3, Math.ceil(v.length / 3) * 3), d = v.padStart(n, ' ').split('');
+  let h = ''; for (let g = n / 3 - 1; g >= 0; g--) { const at = n - (g + 1) * 3;
+    h += '<div class="yd-rg"><div class="yd-rd">' + [0, 1, 2].map(k => { const c = d[at + k], last = added && at + k === n - 1; return '<span class="yd-cc' + (c === ' ' ? ' yd-rempty' : '') + (last ? ' yd-cfly' : '') + '">' + (c === ' ' ? '' : c) + '</span>'; }).join('') + '</div>' +
+      '<div class="yd-rl">' + ['H', 'T', 'O'].map(x => '<i>' + x + '</i>').join('') + '</div><div class="yd-rp">' + PERIOD[g] + '</div></div>'; }
+  el.innerHTML = h; }
 function orderTap(i) {
   if (!armed) return; const at = inp.picks.indexOf(i);
   if (at >= 0) inp.picks.splice(at); else inp.picks.push(i);
