@@ -101,13 +101,13 @@ export async function createWorld(canvas) {
   }
   const pines = instanced(pineS, NP, 1), rocks = instanced(rockS, NR, 1), peaks = instanced(peakS, 12, 1, m => { m.fog = false; });
   /* review 2 (ingredient 2): the gorge is a real place: tall rock walls close in at both edges of the river while it lasts */
-  const NWALL = 56, walls = instanced(rockS && rockS.clone(), NWALL, 1, m => { if (m.color) m.color.multiplyScalar(0.75); }), wall = [], gorge = { on: false };
+  const NWALL = 56, walls = instanced(rockS && rockS.clone(), NWALL, 1, m => { if (m.color) m.color.multiplyScalar(0.75); }), wall = [], gorge = { on: false, k: 0, kTo: 0 };
   { const r = rnd(97); for (let i = 0; i < NWALL; i++) { const side = i % 2 ? 1 : -1; wall.push({ i, side, x: side * (RW + 1.2 + r() * 2.2), off: Math.floor(i / 2) * 5.2 + r() * 2, w: 3.5 + r() * 2.5, h: 7 + r() * 9, rot: r() * 6.28, s: 0 }); } }
-  function placeWalls() {
+  function placeWalls() { gorge.k += (gorge.kTo - gorge.k) * 0.02;
     for (const p of wall) {
       if (!gorge.on) { walls.hide(p.i); continue; }
       if (p.s < Tr - 20) p.s += NWALL / 2 * 5.2 + 4;
-      e.set(0, p.rot, 0); q.setFromEuler(e); v3.set(p.x, bankH(p.x, p.s) - 1.2, -(p.s - Tr)); s3.set(p.w, p.h, p.w); m4.compose(v3, q, s3); walls.set(p.i, m4);
+      e.set(0, p.rot, 0); q.setFromEuler(e); v3.set(p.x - p.side * 2.2 * gorge.k, bankH(p.x, p.s) - 1.2, -(p.s - Tr)); s3.set(p.w, p.h, p.w); m4.compose(v3, q, s3); walls.set(p.i, m4);
     }
     walls.done();
   }
@@ -176,6 +176,7 @@ export async function createWorld(canvas) {
     g.fillText(m[2], x, cy - fs * 0.52); g.fillText(m[3], x, cy + fs * 0.6); g.fillRect(x - fw / 2 - 4, cy - size * 0.04, fw + 8, Math.max(4, size * 0.07));
   }
   const ropeMat = new THREE.MeshStandardMaterial({ map: T.rope, color: 0xd9b98a, roughness: 0.9, transparent: true });
+  const archMat = new THREE.MeshStandardMaterial({ color: 0xffc23a, emissive: 0x6a4200, roughness: 0.4 });
   const corkMat = new THREE.MeshStandardMaterial({ map: T.lacquer, color: 0xd8442e, roughness: 0.6, transparent: true });
   const floatMat = new THREE.MeshStandardMaterial({ map: T.planks, color: 0xffffff, roughness: 0.8, transparent: true });
   const lanTpl = lanS ? fit(lanS, 1.9) : null;
@@ -206,9 +207,12 @@ export async function createWorld(canvas) {
     const near = it.kind === 'pick' ? [] : lanes.map(o => o.x).concat(line.marks.map(m => xOf(m.v, line)));
     const room = (x, sd) => { let r = 0.75; near.forEach(o => { const d = (o - x) * sd; if (d > 0.05) r = Math.min(r, d * 0.36); }); return Math.max(0.26, r); };
     const lanG = lanes.map(l => { const lg = new THREE.Group(); lg.position.x = l.x;
-      [-room(l.x, -1), room(l.x, 1)].forEach(dx => { const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.46, 0.6, 14), floatMat); fl.position.set(dx, 0.15, 0.3); lg.add(fl);
+      const dl = room(l.x, -1), dr = room(l.x, 1);
+      /* review 5: each channel is ONE gate: a gold arch from lantern to lantern, so two channels never read as a row of posts */
+      { const rad = (dl + dr) / 2, arch = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.07, 6, 18, Math.PI), archMat); arch.position.set((dr - dl) / 2, 2.05, 0.3); lg.add(arch); }
+      [-dl, dr].forEach(dx => { const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.46, 0.6, 14), floatMat); fl.position.set(dx, 0.15, 0.3); lg.add(fl);
         if (lanTpl) { const L = lanTpl.clone(); L.position.set(dx, 0.45, 0.3); lg.add(L); } });
-      if (it.kind === 'pick') { const b = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 360, 240, true), transparent: true })); b.position.set(0, 2.9, 0.3); lg.add(b); l.board = b; }
+      if (it.kind === 'pick') { const b = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 360, 240, true), transparent: true })); b.scale.setScalar(Math.max(1, BS() * 1.25)); b.position.set(0, 2.9 + 0.8 * (Math.max(1, BS() * 1.25) - 1), 0.3); lg.add(b); l.board = b; }
       g.add(lg); return lg; });
     const side = Math.random() < 0.5 ? -1 : 1, ppl = who == null ? null : person(who, side); if (ppl) g.add(ppl);
     g.position.z = -(s - Tr); scene.add(g);
@@ -330,9 +334,11 @@ export async function createWorld(canvas) {
     clock: () => st.clock, zooming: () => st.zoom > 0,
     /* the rapids (the run's last stretch): faster water, white caps, the sky darker */
     /* the shul's place: 0 at the top of the river, 1 at the harbour */
+    /* review 5: each rope passed in the gorge, its walls close in a little more */
+    gorgeStep() { gorge.kTo = Math.min(1, gorge.kTo + 0.2); },
     goal(p) { goalSt.p = Math.max(0, Math.min(1, p)); },
     rapids(on, boss) { st.rapidsTo = on ? 1 : 0;
-      const was = gorge.on; gorge.on = !!(on && boss); if (gorge.on && !was) wall.forEach(p => { p.s = Tr + 70 + p.off; });
+      const was = gorge.on; gorge.on = !!(on && boss); if (gorge.on && !was) { gorge.k = gorge.kTo = 0; wall.forEach(p => { p.s = Tr + 70 + p.off; }); }
       sun.intensity = M.sunI * (gorge.on ? 0.55 : 1); hemi.intensity = M.hemi * (gorge.on ? 0.7 : 1); const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x8c9aa6), 0.45); scene.fog.color.copy(c); skyU.hor.value.setHex(M.hor); if (on) skyU.hor.value.lerp(new THREE.Color(0x9aa8b4), 0.4); },
     stats: () => ({ frames: st.frames, speed: st.speed, Tr, x: st.x, lanes: G ? G.lanes.map(l => ({ key: l.key, x: l.x })) : [], chosen: G ? G.chosen : -1, boat: !!boatS, models: [boatS, pineS, rockS, peakS, lanS].map(Boolean) })
   };
