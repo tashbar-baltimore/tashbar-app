@@ -2496,33 +2496,33 @@
      },
      {
       "skill": "Surface area and volume",
-      "lesson": "",
+      "lesson": "/g6-math/vol7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.GEO.L07.02",
       "plan": "/g6-math/vol7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Probability: simple and compound events",
-      "lesson": "",
+      "lesson": "/g6-math/prob7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.STAT.L08.02",
       "plan": "/g6-math/prob7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Inequalities; graph on the coordinate plane",
-      "lesson": "",
+      "lesson": "/g6-math/quad7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.NUM.L07.05",
       "plan": "/g6-math/quad7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      }
     ],
     "7": [
@@ -2749,33 +2749,33 @@
      },
      {
       "skill": "Estimate a square root between two whole numbers",
-      "lesson": "",
+      "lesson": "/g8-math/est9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L09.03",
       "plan": "/g8-math/est9.html",
       "game": "(game to find)",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Repeating decimals to fractions",
-      "lesson": "",
+      "lesson": "/g8-math/rep9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L09.04",
       "plan": "/g8-math/rep9.html",
       "game": "(game to find)",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      },
      {
       "skill": "The Pythagorean theorem and the distance formula",
-      "lesson": "",
+      "lesson": "/g8-math/pyth9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.GEO.L09.03",
       "plan": "/g8-math/pyth9.html",
       "game": "(game to find)",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: review asked (MATH-L6-D + L8-D, docs/v2-gallery/reviews/math-l6-d-rev.json); checkers chkl6d/chkl8d 0 bad; plays at both sizes"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-d-rev.json); HoS look on the panel next"
      },
      {
       "skill": "Angles, congruent triangles, transformations",
