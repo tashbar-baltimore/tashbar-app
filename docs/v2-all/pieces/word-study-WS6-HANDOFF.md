@@ -69,6 +69,10 @@ Places: P1 newsroom headline board (blank) · P2 print room: type case and compo
 | L8 U12 | suffix rules review | P2 | **The last edition:** set each word with its ending (drop, keep, double, y to i) | The four rule cards, one picture each |
 
 ## Wrong answers and plain-word lines found (fix list)
+- **Fixed 2026-12-20 (g7-words/ws14):** the sort pile said "kilo, milli: a thousand"; milli is a thousandth. Pile, hint and point line now say both. The sentence "One drop of water is about one milliliter" was false (a drop is about 0.05 mL); now "The dropper holds one milliliter of water."
+- **Fixed 2026-12-20 (g7-words/ws10):** "quite" sat in a pile called "small linking words"; quite is not a linking word. The pile is now "small words: compare, next, very" (than, then, quite). Snowline label added in `mk-ws.js`; `ws-bank.js` rebuilt (it also picked up other seats' unit edits: WS2, G4U15-25).
+- **Checked, all right:** every sort pile of g6-words ws1-16 and g7-words ws1-13. Not yet checked: sentences, clues, rhymes and the "Who's right?" answers of each unit.
+
 - (to be filled as each unit is read.)
 
 ## Open problems
