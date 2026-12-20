@@ -280,3 +280,10 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Step 4 DONE 18:10: Which picture? calls handOff() each round and on his tap; the hand lives only in its round's screen. play-pegnek checks no hand after round 1 (1366+390).
 - GATE left: only the rest of step 2 (HOS QUESTION B in FIX-PROMPT). SHIP may start (pre-live link, play list, FEEDBACK, the one PR). Prompt: docs/kriah/FIX-PROMPT-2026-12-20.md (kriyah-board).
 - Known: tests/rules.test.js and storage.test.js fail to load a module before and after this change (not in run.js).
+
+### CLEAR-5, ONE LOOK (the art) (session_016N866tUedXmMEZ8GkJAmkU, 12-18 from 14:22 UTC)
+- Done: walked lessons 1-10 (every screen kind), the courtyard and the Warm-up Garden at 1366 and 390; the list is in `docs/kriah/LESSONS-LOOK.md` "CLEAR-5" (A1-A9). The stretch emoji -> painted Yanky landed (CLEAR-4's commit, same fix; mine dropped). Courtyard, lamps and the Meet card are CLEAR-1/2/3's (listed, not touched).
+- Ordered: `kriah-site/orders/KRIAH-MOVES-1.md` (SENT 12-18, Gmail 1a294cf214185ede): Yanky toes / reach / march; 6 painted Garden game stands (kk-game-catch, -build, -picture, -trace, -listen, -race) to replace the flat ycw-ic-* icons (gate.js GAMES).
+- Next: Art Inbox (Drive parentId '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W', createdTime > '2026-12-18T14:40:00Z') for those 9 names; check each against the order and rules; art/pics webp + catalog row; then quest.js stretch() moves (toes, reach, March back) and gate.js GAMES icons; look at both sizes; issue #1489 comment.
+- Recheck A4: is the Garden's centre a locked "Which picture? Not yet" on day 1? (gate.js `firstOpen` says no; my look may have caught it mid-move.)
+- Waits on: the image account's pictures.
