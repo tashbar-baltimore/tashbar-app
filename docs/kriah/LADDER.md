@@ -155,10 +155,11 @@ About 109 steps (some are short). Shema's first line (with ה׳) stays the natur
 ### Built so far (2026-12-20): Part A and Part B step 1
 - Lands 0-2 as above (21 lessons; `a:all` folded into the Golden Gate check, so the land is not one lesson longer).
 - Land 3 today: `n:kometz+pasach`, `set:b1:2` to `set:b1:5`, then `n:closed` (sits here only until Part D moves it to land 7),
-  `n:quiet`, `n:chirik`, `n:yud`, `check:tower`. Lands 4-9 are the old course, unchanged, until their part is built.
+  `n:quiet`, `set:b1:words` (built: first real words, each with its meaning; nothing new to meet), `n:chirik`, `n:yud`, `check:tower`. Lands 4-9 are the old course, unchanged, until their part is built.
 - Look-alikes are their own skills (`TW:` ids, e.g. Veis or Chaf), taught in the `cmp:` lesson; a "point to" card with both of a taught
   pair counts for it. A Kometz or Pasach beat (B:) is taught in the set lesson that holds its letter.
-- Library books of real Kometz words open at `n:quiet` (they need a quiet end letter); `set:b1:words` will open them sooner.
+- Library books of real Kometz words open at `n:quiet` (they need a quiet end letter), the lesson before `set:b1:words`.
+- A side-by-side lesson meets each new look-alike pair together; a set lesson meets its two nekudos side by side under its first letter.
 
 ## 3. Why Part G stays as built
 The plan says Part G (Sheva na and nach, Kometz Katan, dagesh beyond the dot pairs) waits for a rebbe before it is **built**. It is

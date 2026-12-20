@@ -46,7 +46,7 @@ for(const W of SIZES){ const vp=W>1000?{width:1366,height:768}:{width:390,height
    if(++stuck>60){ probs.add('waits with no way on ('+kind+')'); await p.screenshot({path:`${out}/L${String(i).padStart(2,'0')}-${W}-STUCK.png`}); break; }
    await p.waitForTimeout(150); }
   ok(done, tag+': plays to the end ('+n+' steps)'); probs.forEach(x=>ok(false, tag+': '+x));
-  if(!s.check && s.phrase==null && (s.chumash==null || s.chumash===0)) ok(seen.meet, tag+': he meets the new thing');   /* the Chumash Hall: only its first lesson meets something new (its two page rules) */
+  if(!s.check && !s.words && s.phrase==null && (s.chumash==null || s.chumash===0)) ok(seen.meet, tag+': he meets the new thing');   /* the Chumash Hall: only its first lesson meets something new (its two page rules) */
   ok(seen.fixit, tag+': a slip turns into fix it');
   const stars=(await p.$$('.qstars i.on')).length, endTxt=done?await p.textContent('.qcard.end'):'';
   ok(done && /You have it|is yours/.test(endTxt), tag+': he passes ('+endTxt.replace(/\s+/g,' ').trim()+')');

@@ -56,7 +56,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   BANK: 78 items dropped that held skills taught later (Pasach closed words), supplements added for thin beats.
   Tests changed for the new order (ids, not numbers): sim-system, spine, heart, check-items (letters-only lessons), check-reader2 floor
   1500 -> 1200 (Part A has no reading items), sim card cap 80 -> 85 (4 sets + 4 side-by-side lessons to find: 84).
-- Next (exact): Part B rest: names under the letters (aloud, whisper, think, tap count); `set:b1:words` after `n:quiet`; `listen:` kind
+- Also done: `set:b1:words` (first real words, after `n:quiet`); side-by-side and set lessons have a meet card (the pair together).
+- Next (exact): Part B rest: names under the letters (aloud, whisper, think, tap count); `listen:` kind
   (`listen:A` at the Golden Gate); Chirik / Tzeirei-Segol / Cholam / Kubutz-Shuruk sets; then C, D (move `n:closed` to land 7), E, F, H.
 - Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
 - Open: `n:closed` sits in land 3 until Part D. Library Kometz books open at `n:quiet`. rules.test needs @firebase/rules-unit-testing (not here).

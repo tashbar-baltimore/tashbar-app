@@ -1134,6 +1134,44 @@ const ITEMS = {
     {"show":"בָּגָג","say":"baw-gawg","kind":"made"}
   ],
  },
+ "set:b1:words": {
+  ido: [
+    {"show":"יָפָה","say":"yaw-faw","parts":["yaw","faw"],"mean":"pretty","real":true,"kind":"real"},
+    {"show":"קָנָה","say":"kaw-naw","parts":["kaw","naw"],"mean":"he bought","real":true,"kind":"real"},
+    {"show":"שָׁתָה","say":"shaw-saw","parts":["shaw","saw"],"mean":"he drank","real":true,"kind":"real"}
+  ],
+  wedo: [
+    {"show":"רָאָה","say":"raw-aw","kind":"real","mean":"he saw"},
+    {"show":"עָנָה","say":"aw-naw","kind":"real","mean":"he answered"},
+    {"show":"בָּנָה","say":"baw-naw","kind":"real","mean":"he built"}
+  ],
+  youdo: [
+    {"show":"מַה","say":"mah","kind":"real","mean":"what"},
+    {"show":"נָא","say":"naw","kind":"real","mean":"please"},
+    {"show":"קָרָא","say":"kaw-raw","kind":"real","mean":"he read"},
+    {"show":"מָצָא","say":"maw-tzaw","kind":"real","mean":"he found"},
+    {"show":"עָשָׂה","say":"aw-saw","kind":"real","mean":"he did"},
+    {"show":"רָצָה","say":"raw-tzaw","kind":"real","mean":"he wanted"},
+    {"show":"חָיָה","say":"chaw-yaw","kind":"real","mean":"he lived"},
+    {"show":"זָכָה","say":"zaw-chaw","kind":"real","mean":"he won"}
+  ],
+  check: [
+    {"show":"יָצָא","say":"yaw-tzaw","kind":"real","mean":"he went out"},
+    {"show":"בָּכָה","say":"baw-chaw","kind":"real","mean":"he cried"},
+    {"show":"הָיָה","say":"haw-yaw","kind":"real","mean":"it was"},
+    {"show":"פָּנָה","say":"paw-naw","kind":"real","mean":"he turned"},
+    {"show":"נָשָׂא","say":"naw-saw","kind":"real","mean":"he carried"},
+    {"show":"שָׁנָה","say":"shaw-naw","kind":"real","mean":"a year"}
+  ],
+  check2: [
+    {"show":"מָלָא","say":"maw-law","kind":"real","mean":"full"},
+    {"show":"צָמָא","say":"tzaw-maw","kind":"real","mean":"thirsty"},
+    {"show":"תָּלָה","say":"taw-law","kind":"real","mean":"he hung it up"},
+    {"show":"כָּלָה","say":"kaw-law","kind":"real","mean":"it was used up"},
+    {"show":"נָטָה","say":"naw-taw","kind":"real","mean":"he stretched out"},
+    {"show":"מָה","say":"maw","kind":"real","mean":"what"}
+  ]
+ },
  "n:quiet": {
   ido: [
     {"show":"שָׁנָה","say":"shaw-naw","parts":["shaw","naw"],"mean":"a year","real":true,"kind":"real"},

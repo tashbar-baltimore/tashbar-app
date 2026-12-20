@@ -120,6 +120,7 @@ const SEQ = [
   SET(3, 'set:b1:5', ['kometz','pasach'], ['ב','כ','פ','ת','שׂ'], 'Kometz and Pasach: no dot'),
   L(3, 'closed', 'The last letter closes it!'),   // NOW HERE UNTIL PART D IS BUILT (LADDER land 7, D2): the lists of lands 3-9 still use closed endings
   L(3, 'quiet','Quiet letters at the end. Shhh!'),
+  {u:3, key:'set:b1:words', n:[], words:true, t:'First real words', hook:'Real words! You can read them!'},   // Part B: the first "I can read!" (nothing new: real words, each with its meaning)
   L(3, 'chirik', 'Chirik: one little dot. ee!'),
   L(3, 'yud',  'A Yud that just helps!'),
   {u:3, check:true, t:'The Tower door', hook:'Read these. The Tower opens!'},
@@ -360,8 +361,10 @@ function lesson(i, S, day){
     out.words=unitWords.slice(0,4); out.check=uniq(unitWords.slice(6,9).concat(pool.slice(8,12))).slice(0,6); if(s.u===8){ out.youdo=PHRASES.concat(MORE); out.check=shuffle(PHRASES.concat(MORE),R).slice(0,4); } const FXc = fixed(s.id); if(FXc) useFixed(out, FXc, s, C, R); return out; }
   const FX = fixed(s.id);
   const strip = x => x.replace(/\u05BC/g,''), howTell = (a,b) => { const k = (x,y) => [x,y].sort().join(), t = TWINS.find(x=>k(x[0],x[1])===k(a,b)) || TWINS.find(x=>k(x[0],x[1])===k(strip(a),strip(b))); return t ? t[2] : 'Look close. They are not the same.'; };
-  const cmpMeet = s.cmp ? s.cmp.flatMap(g=>g.flatMap((a,j)=>g.slice(j+1).map(b=>({kind:'tw', t:a, glyph:a+' '+b, name:NAME[a]+' or '+NAME[b], twins:[[a,b,howTell(a,b)]], twinOnly:true})))) : [];   /* side by side: each look-alike pair together (LADDER Part A) */
-  out.kind='lesson'; out.meet = s.n.filter(t=>!NEK[t]).concat(s.n.filter(t=>NEK[t])).map(t=>meet(t, K0)).concat(cmpMeet);   // LESSON-POLISH: letters first, then the nekudah that sits under them (lesson ids keep s.n's order)
+  const cmpMeet = s.cmp ? s.cmp.flatMap(g=>g.flatMap((a,j)=>g.slice(j+1).filter(b=>teachOf(twId(a,b))===SEQ.indexOf(s)).map(b=>({kind:'tw', t:a, glyph:a+' '+b, name:NAME[a]+' or '+NAME[b], twins:[[a,b,howTell(a,b)]], twinOnly:true})))) : [];   /* side by side: each look-alike pair together (LADDER Part A) */
+  const setMeet = s.set && !s.n.length ? (()=>{ const c0 = s.set.c[0], v = s.set.v, k = (x,y) => [x,y].sort().join(), tw = TWINS.find(x=>k(x[0],x[1])===k(v[0],v[1]||v[0]));
+    return v.length===2 && tw ? [{kind:'tw', t:v[0], base:c0, glyph:c0+NEK[v[0]][0]+' '+c0+NEK[v[1]][0], name:NEK[v[0]][1]+' and '+NEK[v[1]][1], twins:[[v[0],v[1],tw[2]]], twinOnly:true}] : []; })() : [];   /* a set: its two nekudos side by side, under its first letter */
+  out.kind='lesson'; out.meet = s.n.filter(t=>!NEK[t]).concat(s.n.filter(t=>NEK[t])).map(t=>meet(t, K0)).concat(cmpMeet, setMeet);   // LESSON-POLISH: letters first, then the nekudah that sits under them (lesson ids keep s.n's order)
   const real = WORDS.filter(w=>can(w.show,K)), realNew = shuffle(real.filter(w=>s.n.some(x=>uses(w,x))), R), pool = [];
   const newPool = pool.filter(it=>s.n.some(x=>uses(it,x))), oldPool = pool.filter(it=>!s.n.some(x=>uses(it,x)));
   const easy = newPool.filter(x=>x.kind==='beat'), hard = newPool.filter(x=>x.kind!=='beat');
