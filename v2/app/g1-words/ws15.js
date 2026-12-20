@@ -13,9 +13,9 @@ SENT: {
  fork: 'Eat with a ___.', horn: 'The car has a ___.', born: 'A pup was ___ at Zeidy’s.', sport: 'Tag is a fun ___.'
 },
 pat: { test: /^[^aeiou]*(ar|or)[^aeiou]*$/,
- sort: [['ar, like car', ['car', 'star', 'scarf']], ['a, like cat', ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam', 'bat']]],
+ sort: [['ar, like car', ['car', 'star', 'scarf']], ['a, like cat', ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam']]],
  findSay: 'Tap the pictures with ar.', sortSay: 'Sort: ar or a?',
- sorts: [[['or, like fork', ['torch', 'fort', 'horse']], ['o, like fox', ['fox', 'mop', 'box', 'pot', 'top', 'sock', 'lock', 'clock']], 'Sort: or or o?', 'Tap the pictures with or.']],
+ sorts: [[['or, like fork', ['torch', 'fort', 'popcorn']], ['o, like fox', ['fox', 'mop', 'box', 'pot', 'top', 'sock', 'lock', 'clock']], 'Sort: or or o?', 'Tap the pictures with or.']],
  near: ['ar', 'or', 'a', 'o', 'er'],
  at: function (u) { for (var k = 0; k < u.length; k++) if (u[k] === 'ar' || u[k] === 'or') return k; return -1; },
  other: ['barn', 'yard', 'harm', 'torn', 'short', 'storm', 'cord', 'dark'],

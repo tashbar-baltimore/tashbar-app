@@ -14,7 +14,7 @@ SENT: {
  pan: 'Ima has jam in a ___.', bag: 'The cat sat in a ___.', jam: 'Abba had ___ at Zeidy’s.', sat: 'Hop ___ on a hat!'
 },
 hook: { label: 'Hop!', title: 'Hop ran!', pic: '/pics/g1-hop-p3.webp', alt: 'Shmuli looks at an empty round mat while Abba watches',
- lines: ['Hop sat on the <b>mat</b>.', 'Can Shmuli nab Hop?'],
+ lines: ['Hop sat on the <b>mat</b>.', 'Can Shmuli tag Hop?'],
  point: ['Say <b>mat</b> slowly: m, a, t.', 'The middle sound is <b>a</b>, like apple.'], key: { parts: ['m', 'a', 't'], at: [1] } },
 warm: [{ w: 'sun', pos: 0 }, { w: 'dog', pos: 2 }],
 teach: [{ w: 'cat', label: 'short a', note: 'Short a, like the start of apple.' }, { w: 'map', label: 'map' }, { w: 'bag', label: 'bag' }],

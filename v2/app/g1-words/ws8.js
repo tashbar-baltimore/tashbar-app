@@ -13,7 +13,7 @@ SENT: {
  patch: 'The ___ is on his pants.', whip: 'Ima can ___ it fast.', when: 'Abba, ___ is lunch?', graph: 'Avi has a ___ in math.'
 },
 pat: { test: /^(?=.*(?:ch|wh|ph))[^aeiou]*[aeiou][^aeiou]*$/,
- sort: [['ch, like chips', ['chips', 'match', 'chess', 'chicks']], ['sh, like fish', ['shell', 'fish', 'shoe', 'sheep']]],
+ sort: [['ch, like chips', ['chips', 'chair', 'peach']], ['sh, like fish', ['shell', 'fish', 'shoe', 'shelf']]],
  findSay: 'Tap the pictures with ch.', sortSay: 'Sort: ch or sh?',
  near: ['ch', 'sh', 'th', 'tch', 'wh', 'ph', 'w', 'f', 'c', 'h', 't'],
  at: function (u) { for (var k = 0; k < u.length; k++) if (/^(ch|tch|wh|ph)$/.test(u[k])) return k; return 0; },

@@ -27,7 +27,7 @@
     net: '/pics/kabc-pic-net.webp', well: '/pics/round-stone-well.webp', train: '/pics/ws-w-train.webp', nail: '/pics/px-nail.webp', snail: '/pics/garden-snail-twig.webp', hay: '/pics/ws-w-hay.webp', tray: '/pics/ws-w-tray.webp', clay: '/pics/ws-w-clay.webp', moon: '/pics/kabc-pic-moon.webp', spoon: '/pics/kabc-pic-spoon.webp', tooth: '/pics/ws-w-tooth.webp', broom: '/pics/broom-sweeping-leaves.webp', book: '/pics/ws-u14-book.webp', ring: '/pics/ycw-ui-ring.webp', swing: '/pics/wooden-swing-on-grass.webp', sink: '/pics/sink-tap-and-soap.webp', skunk: '/pics/ws-u10-skunk.webp', bunk: '/pics/wooden-bunk-beds-dorm-room.webp', tank: '/pics/water-tank-trailer.webp', bell: '/pics/kabc-pic-bell.webp', tent: '/pics/kabc-pic-tent.webp', nest: '/pics/kabc-pic-nest.webp', egg: '/pics/kabc-pic-egg.webp', belt: '/pics/ws-w-belt.webp', shell: '/pics/kabc-pic-shell.webp',
     sun: '/pics/kabc-pic-sun.webp', bug: '/pics/kabc-pic-bug.webp', bun: '/pics/kabc-pic-bun.webp', cup: '/pics/kabc-pic-cup.webp', nut: '/pics/kabc-pic-nut.webp', drum: '/pics/kabc-pic-drum.webp', duck: '/pics/kabc-pic-duck.webp',
     flag: '/pics/flag-in-wind.webp', frog: '/pics/blue-poison-dart-frog.webp', mask: '/pics/ws-w-mask.webp', trash: '/pics/ws-w-trash.webp', moth: '/pics/gray-moth-on-tree-bark.webp',
-    chips: '/pics/cn-food-chips.webp', whale: '/pics/humpback-whale-breaching.webp', phone: '/pics/ws-w-phone.webp', match: '/pics/t2c-hand-lit-match.webp',
+    chips: '/pics/px-chips-bowl.webp', chair: '/pics/px-chair.webp', shelf: '/pics/px-shelf.webp', popcorn: '/pics/px-popcorn-bowl.webp', whale: '/pics/humpback-whale-breaching.webp', phone: '/pics/ws-w-phone.webp', match: '/pics/t2c-hand-lit-match.webp',
     cake: '/pics/kabc-pic-cake.webp', gate: '/pics/kabc-pic-gate.webp', rake: '/pics/ws-w-rake.webp', cape: '/pics/ws-w-cape.webp', snake: '/pics/kabc-pic-snake.webp', cage: '/pics/ws-w-cage.webp',
     kite: '/pics/kabc-pic-kite.webp', pipe: '/pics/ws-w-pipe.webp', mice: '/pics/ws-w-mice.webp', ice: '/pics/ws-w-ice.webp', bike: '/pics/bicycle-at-rack.webp', slide: '/pics/empty-playground-slides.webp', dime: '/pics/g2m-coin-dime.webp',
     cone: '/pics/ws-w-cone.webp', rope: '/pics/ws-w-rope.webp', cube: '/pics/px-cube.webp', bee: '/pics/kabc-pic-bee.webp', tree: '/pics/kabc-pic-tree.webp', leaf: '/pics/px-leaf.webp', peach: '/pics/px-peach.webp',
@@ -147,7 +147,7 @@
       BINS.forEach(function (v, b) { shuffle(binWords(v)).slice(0, per).forEach(function (w) { cs.push([w, b]); }); });
       cs = shuffle(cs).slice(0, n);
       if (cs.every(function (c) { return c[1] === cs[0][1]; })) return picSort(n, say);   /* never all in one pile */
-      return { kind: 'sort', say: say || (P ? P.sortSay : 'Sort by the vowel sound.'), show: '', bins: BINS.map(binName), cards: cs.map(function (c) { return [card(c[0]), c[1]]; }),
+      return { kind: 'sort', say: say || (P ? P.sortSay : 'Sort by the sound in the middle.'), show: '', bins: BINS.map(binName), cards: cs.map(function (c) { return [card(c[0]), c[1]]; }),
         why: BINS.map(function (v, b) { var f = cs.filter(function (c) { return c[1] === b; }).map(function (c) { return c[0]; }); return f.length ? binText(v) + ': <b>' + f.join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.',
         short: 'Sort ' + cs.map(function (c) { return c[0]; }).join(', '), ansText: cs.map(function (c) { return c[0] + ' → ' + binText(BINS[c[1]]); }).join(', ') };
     };
@@ -169,7 +169,9 @@
     var RHY = RIME.filter(function (f) { return famPics(f).length >= 1 && (P ? famPics(f).some(function (w) { return P.sort[0][1].indexOf(w) >= 0; }) : f[0].indexOf(V) >= 0); }),
       RHO = RIME.filter(function (f) { return famPics(f).length >= 2 && RHY.indexOf(f) < 0 && KNOWN.some(function (v) { return f[0].indexOf(v) >= 0; }); }), lastFam = null;
     var rhyme = function () {
-      var pool = RHY.concat(RHY.length < 3 ? RHO : []).filter(function (f) { return f !== lastFam; }), fam = lastFam = pick(pool.length ? pool : RHY), target = fam[0], yes = shuffle(famPics(fam)).slice(0, 2), tv = target.replace(/[^aeiou]/g, '');
+      /* pattern units (6 on): only families with today's pattern; none, then he finds today's pattern instead (review 2026-12-20: gum, sat, dock were off the skill) */
+      if (P && !RHY.length) return findSound();
+      var pool = RHY.concat(RHY.length < 3 && !P ? RHO : []).filter(function (f) { return f !== lastFam; }), fam = lastFam = pick(pool.length ? pool : RHY), target = fam[0], yes = shuffle(famPics(fam)).slice(0, 2), tv = target.replace(/[^aeiou]/g, '');
       /* not rhymes, from the safe pictures: first those with the same first sound or vowel, then any; never the same ending; 6 cards in all */
       var ok = function (w) { return KEYS.indexOf(w) < 0 && fam.indexOf(w) < 0 && w.slice(-2) !== target.slice(-2) && w.slice(-1) !== target.slice(-1); };
       var near = shuffle(SAFEU.filter(function (w) { return ok(w) && (w[0] === target[0] || vowOf(w) === tv); })), far = shuffle(SAFEU.filter(function (w) { return ok(w) && near.indexOf(w) < 0; }));
@@ -222,12 +224,12 @@
       ship:   { pic: '/pics/ws1-scene-ship.webp', piece: '/pics/ws1-piece-ship.webp', alt: 'Two boys on a dock with three toy sailboats and a blank flag', at: { x: 53, y: 27, w: 24 }, places: [[28, 72, 22, 20], [50, 76, 22, 20], [73, 72, 22, 20]], path: [[6, 94], [94, 94], 0] },
       reads:  { pic: '/pics/ws1-scene-reads.webp', piece: '/pics/ws1-piece-reads.webp', alt: 'Abba reads to two boys in a big armchair; an empty chalkboard and empty shelves', at: { x: 42, y: 22, w: 40 }, places: [[82, 4, 34, 12, 1], [82, 31, 34, 12, 1], [82, 58, 34, 12, 1]], path: [[70, 76], [96, 76], 0] },
       snack:  { pic: '/pics/ws1-scene-snack.webp', piece: '/pics/ws1-piece-snack.webp', alt: 'Abba brings a snack plate to two boys at the table; three empty plates; a blank note on the fridge', at: { x: 87, y: 18, w: 22 }, places: [[21, 82, 26, 16], [50, 82, 26, 16], [79, 82, 26, 16]], path: [[60, 33], [70, 33], 0] },
-      tooth:  { pic: '/pics/ws1-scene-tooth.webp', piece: '/pics/ws1-piece-tooth.webp', alt: 'Shmuli brushes his teeth by a big mirror; three cups on a shelf', at: { x: 66, y: 27, w: 40 }, places: [[53, 58, 16, 16], [67, 58, 16, 16], [80, 58, 16, 16]], path: [[40, 90], [96, 90], 0] },
-      ding:   { pic: '/pics/ws1-scene-ding.webp', piece: '/pics/ws1-piece-ding.webp', alt: 'Abba and two boys on a street of three houses with blank door plates and a blank sign', at: { x: 73, y: 70, w: 36 }, places: [[25, 35, 18, 28], [57, 35, 18, 28], [89, 35, 18, 28]], path: [[10, 11], [96, 11], 0] },
+      tooth:  { pic: '/pics/ws1-scene-tooth.webp', piece: '/pics/ws1-piece-tooth.webp', alt: 'Shmuli brushes his teeth by a big mirror; three cups on a shelf', at: { x: 66, y: 27, w: 40 }, places: [[52, 8, 14, 34, 1], [67, 8, 14, 34, 1], [82, 8, 14, 34, 1]], path: [[40, 90], [96, 90], 0] },
+      ding:   { pic: '/pics/ws1-scene-ding.webp', piece: '/pics/ws1-piece-ding.webp', alt: 'Abba and two boys on a street of three houses with blank door plates and a blank sign', at: { x: 73, y: 70, w: 36 }, places: [[26, 33, 19, 32], [57, 33, 19, 32], [88, 33, 19, 32]], path: [[10, 11], [96, 11], 0] },
       cake:   { pic: '/pics/ws1-scene-cake.webp', piece: '/pics/ws1-piece-cake.webp', alt: 'Abba shows two boys three empty cake stands in the bakery; a blank round board on the wall', at: { x: 51, y: 25, w: 22 }, places: [[22, 63, 26, 16], [50, 63, 26, 16], [79, 63, 26, 16]], path: [[30, 88], [90, 88], 0] },
       sukkah: { pic: '/pics/ws1-scene-sukkah.webp', piece: '/pics/ws1-piece-sukkah.webp', alt: 'Abba and two boys in the sukkah; a blank board at the front and three blank hanging boards', at: { x: 50, y: 19, w: 50 }, places: [[34, 43, 17, 14], [52, 43, 17, 14], [71, 43, 17, 14]], path: [[22, 6], [78, 6], 0] },
       snow:   { pic: '/pics/ws1-scene-snow.webp', piece: '/pics/ws1-piece-snow.webp', alt: 'Two boys in a snowy yard with a blank sign and three empty sleds', at: { x: 73, y: 24, w: 40 }, places: [[19, 78, 28, 16], [52, 78, 28, 16], [83, 78, 28, 16]], path: [[4, 62], [44, 62], 0] },
-      barn:   { pic: '/pics/ws1-scene-barn.webp', piece: '/pics/ws1-piece-barn.webp', alt: 'A farmer and two boys at a red barn with a blank board and three empty stalls', at: { x: 62, y: 29, w: 40 }, places: [[43, 55, 18, 22], [62, 55, 18, 22], [81, 55, 18, 22]], path: [[44, 80], [96, 80], 0] }
+      barn:   { pic: '/pics/ws1-scene-barn.webp', piece: '/pics/ws1-piece-barn.webp', alt: 'A farmer and two boys at a red barn with a blank board and three empty stalls', at: { x: 62, y: 29, w: 40 }, places: [[43, 56, 19, 26], [62, 56, 19, 26], [81, 56, 19, 26]], path: [[44, 80], [96, 80], 0] }
     };
     var SCN = null, W = WORLDS[C.scene];
     if (C.scene && !W) throw new Error('L1U ' + C.id + ': no world ' + C.scene);

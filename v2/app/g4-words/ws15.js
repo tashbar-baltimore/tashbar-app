@@ -9,9 +9,10 @@ id: 'g4-ws15', skill: 'I can spell compound words.', builds: 'Unit 6: prefixes (
 say: { fishbowl: 'fish + bowl, keep both whole', campfire: 'camp + fire, keep both whole', railroad: 'rail + road, keep both whole', bedroom: 'bed + room, keep both whole', yourself: 'your + self, keep both whole', lookout: 'look + out, keep both whole', overhead: 'over + head, keep both whole',
  snowstorm: 'snow + storm, keep both whole', blindfold: 'blind + fold, keep both whole', overdo: 'over + do, keep both whole', overnight: 'over + night, keep both whole', overcoat: 'over + coat, keep both whole' , thumbs: 'th · u · m · s (b is silent)', everyone: 'ev · er · y · one' },
 groups: [
- { bin: 'a thing', tap: 'a thing', tapSay: 'Tap the words that name a thing.', words: ['campfire', 'fishbowl', 'overcoat', 'blindfold', 'snowstorm'] },
- { bin: 'a place', tap: 'a place', tapSay: 'Tap the words that name a place.', words: ['bedroom', 'railroad', 'lookout'] },
- { bin: 'when, where, how', tap: 'when, where or how', tapSay: 'Tap words that tell when, where, how.', words: ['overhead', 'overnight', 'upstairs'] }
+ { blank: '^over', bin: 'over + a word', tap: 'over', tapSay: 'Tap the words that start with over.', words: ['overcoat', 'overhead', 'overnight'],
+   reSay: 'Look. Two words make one: over + a word.', reLit: '^over', reTry: 'Spell over, then the second word, like #.' },
+ { blank: '^(camp|fish|blind|snow|bed|rail|look|up)', bin: 'another word first', tap: 'another first word', tapSay: 'Tap the words without over.', words: ['campfire', 'fishbowl', 'blindfold', 'snowstorm', 'bedroom', 'railroad', 'lookout', 'upstairs'],
+   reSay: 'Look. Two words make one.', reLit: '^(camp|fish|blind|snow|bed|rail|look|up)', reTry: 'Spell both small words, like #.' }
 ],
 SENT: {
  upstairs: 'He ran ___ to bed.',
@@ -27,12 +28,12 @@ heart: [ ['something', 'I found something good.'], ['everyone', 'Everyone came t
 /* THE SCENE (WS4): the Lag BaOmer campout (order WS4-1 #15). He writes each word on the big signboard at top right and sorts words
    onto the other three signboards; the pictures of the words he spelled gather by the fire. */
 scene: { pic: '/pics/ws4-sc-campout.webp', alt: 'A campout at dusk: two boys roast marshmallows at a campfire, tents, a lookout tower and four blank signboards',
- places: [ { x: 15, y: 22, w: 26, h: 20 }, { x: 13, y: 53, w: 24, h: 20 }, { x: 87, y: 56, w: 24, h: 20 } ],
+ places: [ { x: 15, y: 22, w: 26, h: 20 }, { x: 13, y: 53, w: 24, h: 20 } ],
  at: { x: 85, y: 22, w: 26 },
  grows: { pieces: ['/pics/ws-w-campfire.webp', '/pics/ws-w-railroad.webp', '/pics/ws-w-snowstorm.webp', '/pics/ws-w-fishbowl.webp'], size: 7, n: 10, path: [[26, 91], [74, 91], 0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
-sortSay: 'Put each word on its sign.', sortHint: 'A thing? A place? Or when, where, how?',
+sortSay: 'Does it start with over? Put it on its sign.', sortHint: 'Tap 🔊. Does it start with over?',
 hook: { label: 'The campfire', title: 'Two words make one.', pic: '/pics/ws4-sc-campout.webp', alt: 'Two boys at a campfire at dusk',
  pair: [ { text: 'We sang at the <b>campfire</b>.', pic: '/pics/ws-w-campfire.webp', alt: 'A crackling campfire with logs' },
          { text: 'I left a <b>footprint</b> on the floor.', pic: '/pics/ws-w-footprint.webp', alt: 'A muddy boot print on a floor' } ],
