@@ -141,3 +141,6 @@
 - Every GAME-E4-3 picture is now in use.
 - REV2 asked: LANES row CASE-J5-REV2 (a fresh reviewer, not J5, not this session, not REV1's).
 - EXACT NEXT STEP: when CASE-J5-REV2 comes back, fix its MUST FIX first, then SHOULD FIX weakest first; repeat until every score is 4+ (J5's loop). Never wait on it: between, other seats' work.
+
+### 2026-12-20 (session_019CjfB3cAXMTY6jyfrZL9ir took the Case Files over; quiet since 12-18 19:19; branch `claude/gallant-franklin-55k7bn`)
+- Order (UPGRADE-PROMPT-2026-12-20 + HoS task): (1) ingredient 11 a-f scored, every score under 4 fixed; (2) GAME-MISTAKE-CHECKS G7c F1 and W2; (3) any written-not-sent picture order sent; (4) fresh review to all 4+.
