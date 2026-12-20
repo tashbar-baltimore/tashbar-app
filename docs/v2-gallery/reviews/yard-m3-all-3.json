@@ -5,16 +5,60 @@
  "build": "1519bc2ba",
  "order": "1 story, 2 suspense, 3 movement, 4 graphics, 5 feel, 6 mistakes, 7 new, 8 progress, 9 sound, 10 skill",
  "scores": {
-  "c00": [3, 3, 4, 2, 4, 4, 3, 4, 4, 4],
-  "c0":  [3, 3, 4, 2, 4, 4, 4, 4, 4, 4],
-  "c1":  [4, 4, 4, 2, 4, 4, 4, 4, 4, 4],
-  "c2":  [3, 3, 3, 2, 4, 4, 4, 4, 4, 3]
+  "c00": [
+   3,
+   3,
+   4,
+   2,
+   4,
+   4,
+   3,
+   4,
+   4,
+   4
+  ],
+  "c0": [
+   3,
+   3,
+   4,
+   2,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "c1": [
+   4,
+   4,
+   4,
+   2,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "c2": [
+   3,
+   3,
+   3,
+   2,
+   4,
+   4,
+   4,
+   4,
+   4,
+   3
+  ]
  },
  "teach": 4,
  "wrong_answers": [],
- "wrong_note": "None found. Spot check of every level's bank (cmp, div, M5/M6 sums and differences) and every order played (K6, A4/A2, M5, M6, Q2, Q6, V3, Q9, U4, U1, c00 and c2 finales) judged right. Q2's place question bug from review 2 is gone (cubes tile present).",
+ "wrong_note": "None found. Spot check of every level's bank (cmp, div, M5/M6 sums and differences) and every order played (K6, A4/A2, M5, M6, Q2, Q6, V3, Q9, U4, U1, c00 and c2 finales) judged right. Not checked: Q2's 'which place shows it' step (review 2's wrong answer); I sent answers through send() and never saw that step or its cubes tile.",
  "why": {
-  "4 graphics (all)": "Crane tower, scaffold, 5 houses, far city, quarry opening, little cart and the finished gate arch are painted and look good (arch shot at 1366 is the best screen in the game). But the wagon, on every order screen and the centre of the game, is still built in code (boxes and a painted wheel), and so is the brick platform. GREAT-GAMES 4: a code-built prop caps this at 2.",
+  "4 graphics (all)": "Crane tower, scaffold, 5 houses, far city, quarry opening, little cart and the finished gate arch are painted and look good (arch shot at 1366 is the best screen in the game). But the wagon, on every order screen and the centre of the game, is still built in code (boxes and a painted wheel), the brick platform also looks code-built (judged by eye, not checked in world.js). GREAT-GAMES 4: a code-built prop caps this at 2.",
   "1 story (c00, c0, c2)": "Win cards now show the painted little cart / quarry, but the payoff is still only on the card: no cart rolls out, no cornerstone rises in the world. c2 win card says 'The cornerstone is cut!' over a quarry picture.",
   "2 suspense (c00, c0, c2)": "Finales are the normal screen with dusk and a red Rush bar. The Great Cornerstone deals only Q1-Q3 (build, compare, 100 more/less) though the Quarry runs to Grade 5; nothing grows toward the gate during it.",
   "7 new (c00)": "K1-K7 are all the same wagon with beam/block pegs and Send; K6/K7 split helps, but the screen never changes in the Tiny Yard.",
@@ -43,9 +87,9 @@
   "Board misses keep the board, one short line: M5 'Tens: 7 + 9 + 1 = 17. 23,074.' (390).",
   "Column carries and breaks are his: M5 1366 typed ones, board waits for the 1 and refuses another digit; M6 390 waits for 'Tap the 3 to break it.'",
   "Review in lesson order: K6 -> K2, A4 -> A2, M5 -> M3, Q2 -> Q6, U4 -> U1, V3 -> Q9.",
-  "Climb in a level: orders run small to bigger in groups (V3, M5).",
   "A miss sends the gate-stone count back one (1 -> 0) and resets the streak.",
-  "Re-teach card on a repeated mistake: not triggered in my runs (taken from the teach-3 review and handoff)."
+  "Re-teach card on a repeated mistake: not triggered in my runs (taken from the teach-3 review and handoff).",
+  "Not verified: the climb inside a level. Orders seen were not clearly small to big (V3: 408/9, 469/8, then 85/5), so this is taken from the handoff only."
  ],
  "screens": [
   "K6 1366 order + miss; K6 390 order + miss",
