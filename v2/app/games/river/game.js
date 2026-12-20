@@ -155,7 +155,7 @@ function next() {
 function rapidsStart() { R.rapids = { got: 0, miss: 0, done: false }; W.rapids(!P.calm, R.lv === 'W4'); K.music.play('game-music-boss'); const boss = R.lv === 'W4';
   S.banner(boss ? '<b>The gorge!</b> ' + rapidsN() + ' ropes in fast water' : '<b>Fast water!</b> ' + rapidsN() + ' ropes, no stopping'); SP(boss ? 'The gorge! Six ropes in fast water.' : 'Fast water! Four ropes, no stopping.'); }
 function rapidsN() { return R && R.lv === 'W4' ? 6 : RAPIDS; }   /* the chapter's last level is the boss: the gorge, longer and wilder */
-function rapidsStep(ok) { const r = R && R.rapids; if (!r || r.done) return; if (ok) r.got++; else r.miss++;
+function rapidsStep(ok) { const r = R && R.rapids; if (!r || r.done) return; if (ok) r.got++; else r.miss++; W.gorgeStep();
   if (r.got + r.miss >= rapidsN() || r.miss > 1) { r.done = true; r.won = r.miss <= 1; W.rapids(false); K.music.play('game-music-play');
     if (r.won) { K.sound(SOUND.bell, 0.6); S.banner('<b>You got through the fast water!</b>'); } } }
 /* zoom and tricks (HoS 2026-12-18): a right rope he knew quickly zooms him through, and a trick name pops by the boat; never the same twice in a row */
@@ -165,12 +165,24 @@ function trick() { if (!R) return; let k; do { k = Math.floor(Math.random() * TR
   const p = W.boatScreen() || { x: innerWidth / 2, y: innerHeight * 0.7 }, d = document.createElement('div'); d.className = 'rv-trick'; d.textContent = TRICKS[k];
   d.style.left = p.x + 'px'; d.style.top = (p.y - 90) + 'px'; document.body.appendChild(d); K.sound('sfx-whoosh-2', 0.4); setTimeout(() => d.remove(), 1200); }
 function hint(t) { const h = $('#hint'); if (!h) return; h.hidden = false; h.textContent = t; setTimeout(() => { if (h.textContent === t) h.hidden = true; }, 4500); }
+/* review 5: "Show me how" shows the rope itself: 0 to 1 (or 3), its marks, the right place in green, his choice in red */
+function ropePic(it, v) {
+  if (!it || !it.line) return '';
+  const L = it.line, W = 520, x = (val) => 20 + (val - L.lo) / (L.hi - L.lo) * (W - 40), n = Math.round((L.hi - L.lo) / L.tick);
+  let g = '<line x1="20" y1="60" x2="' + (W - 20) + '" y2="60" stroke="#6b4a2b" stroke-width="5" stroke-linecap="round"/>';
+  if (n <= 40) for (let k = 0; k <= n; k++) { const xx = x(L.lo + k * L.tick); g += '<line x1="' + xx + '" y1="50" x2="' + xx + '" y2="70" stroke="#6b4a2b" stroke-width="3"/>'; }
+  L.marks.forEach(m => { g += '<text x="' + x(m.v) + '" y="98" font-size="22" text-anchor="middle" fill="#1d3550" font-weight="700">' + esc(m.label) + '</text>'; });
+  const r = it.gates.find(q => v && q.key === v.right), c = v && !v.ok ? it.gates.find(q => q.key === it.chosen) : null;
+  if (c) g += '<circle cx="' + x(c.v) + '" cy="60" r="11" fill="#c8452f"/><text x="' + x(c.v) + '" y="30" font-size="20" text-anchor="middle" fill="#c8452f" font-weight="700">' + esc(c.label) + '</text>';
+  if (r) g += '<circle cx="' + x(r.v) + '" cy="60" r="12" fill="#2e9b47"/><text x="' + x(r.v) + '" y="' + (c && Math.abs(x(c.v) - x(r.v)) < 70 ? 12 : 30) + '" font-size="20" text-anchor="middle" fill="#2e9b47" font-weight="700">' + esc(r.label) + '</text>';
+  return '<svg class="rv-ropepic" viewBox="0 0 ' + W + ' 108" role="img" aria-label="The rope: the right place is green">' + g + '</svg>';
+}
 function howTo(it, after, v) {
   W.pause(true);
   const w = $('#why'); w.hidden = false; w.className = 'rv-why';
   /* the same mistake twice: teach that mistake, then this rope worked out (its own rule line) */
   const tk = v && v.slip ? HP.teach(it.lv, v.slip) : null, lines = tk ? tk.concat(['This one: ' + v.rule]) : HP.steps(it.lv);
-  w.innerHTML = '<h3>How to do it</h3><ol>' + lines.map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol>' +
+  w.innerHTML = '<h3>How to do it</h3>' + ropePic(it, v) + '<ol>' + lines.map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol>' +
     (FROM && after && R && R.sendBack ? '<div class="rv-whygo"><button class="rv-plain" id="tolesson">Back to the lesson</button>' + go('Row on', 'gotit') + '</div>' : '<div class="rv-whygo">' + go('Got it', 'gotit') + '</div>');
   SP(lines.join(' '));
   $('#gotit').onclick = () => { K.hush(); w.hidden = true; W.pause(false); if (after) after(); };
@@ -271,7 +283,7 @@ function finish() {
   save();
   const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass);
   const html = '<h2>' + (pass ? 'You passed!' : 'Good run!') + '</h2>' + S.finish(st).replace('</b> on the River', '</b> ropes right') +
-    '<p class="rv-res">' + ok + ' of ' + n + ' ropes right on the first try' + (r.best >= 4 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
+    '<p class="rv-res">' + ok + ' of ' + n + ' ropes right on the first try' + (r.best >= 4 ? ' · best: ' + Math.min(r.best, n) + ' in a row' : '') + '.</p>' +
     '<p class="rv-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boat goes on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
     (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You got through the fast water.' : 'The fast water was too hard this time. Try again next run!') + '</p>' : '') +
     (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · good skips: ' + r.skips : '') + '</p>' : '') +
@@ -310,8 +322,8 @@ $('#world').addEventListener('pointerdown', e => {
 (async function () {
   W = await createWorld($('#world'));
   W.onPass(ok => passedRope(ok)); W.onBump(bumped);
-  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.taught) hint('Tap the right place on the rope. The boat goes there.');
-    const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint('Tap the right place on the rope.'); } setTimeout(nudge, 12000); };
+  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.taught) hint(cur.kind === 'pick' ? 'Tap the right number. The boat goes there.' : 'Tap the right place on the rope. The boat goes there.');
+    const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint(it.kind === 'pick' ? 'Tap the right number.' : 'Tap the right place on the rope.'); } setTimeout(nudge, 12000); };
     setTimeout(nudge, 12000); });
   window.__river = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('rv-ready');
