@@ -18,7 +18,7 @@ const taughtBy = i => { const K=C.knownAfter(i); return w => String(w).split(/\s
   return C.can(x,K) && !(T.DOUBLE(x)&&!K.has('dagesh')); }); };
 const land = s => { const L=C.LANDS[s.u]; return L && (L.name||L.t||String(L)); };
 const PH = C.SEQ.findIndex(s=>/^ph:/.test(s.id));   // a siddur word or book (ה׳, ָיו, phrase/line books) waits until a Siddur Palace lesson is behind him (REVIEW 2026-12-17)
-const BOYS = [[0,'at his first lesson'], [C.SEQ.findIndex(s=>s.id==='n:כּ'),'placed at Kaf'], [C.SEQ.findIndex(s=>s.id==='n:שׂ'),'placed at Sin, mixing Shin and Sin','TWIN:שׁ|שׂ'], [C.SEQ.findIndex(s=>/Tower/i.test(land(s)||'')),'placed at the Nekudos Tower'], [55,'placed at lesson 56'], [PH+1,'placed after Modeh Ani']];
+const BOYS = [[0,'at his first lesson'], [C.SEQ.findIndex(s=>s.id==='n:כּ'||(s.n||[]).includes('כּ')),'placed at Kaf'], [C.SEQ.findIndex(s=>s.id==='n:שׂ'||(s.n||[]).includes('שׂ')),'placed at Sin, mixing Shin and Sin','TWIN:שׁ|שׂ'], [C.SEQ.findIndex(s=>/Tower/i.test(land(s)||'')),'placed at the Nekudos Tower'], [55,'placed at lesson 56'], [PH+1,'placed after Modeh Ani']];
 // THE LIBRARY BY LESSON (LIB, PROMPT seat 9): a book opens when enough of its lines read with only what the course taught before today
 // (the shelf's own rule: at least 6 lines, or all of a short book, and 2 lines of every 3), never by the old record
 const readsAt = i => { const K=C.knownAfter(i); return w => (w==='ה׳' ? i>=PH : C.can(w,K)) && !(T.DOUBLE(w)&&!K.has('dagesh')) && !((T.KAT.has(w)||LIB.analyze(w).needs.includes('katan'))&&!K.has('katan')); };

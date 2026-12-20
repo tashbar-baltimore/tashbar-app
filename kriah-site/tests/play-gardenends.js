@@ -12,8 +12,8 @@ const TYPES={'.js':'text/javascript','.css':'text/css','.html':'text/html','.png
 const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]);const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);
  fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':TYPES[path.extname(f)]||'application/octet-stream'});r.end(d);});});
 const ORDER=['א','בּ','ג','ד','ה','ו','ז','ח','ט','י','כּ','ל','מ','נ','ס','ע','פּ','צ','ק','ר','שׁ','תּ'];
-const at=id=>C.SEQ.findIndex(s=>s.id===id);
-const BOYS=[[0,'at his first lesson'],[at('n:כּ'),'placed at Kaf'],[at('n:ע'),'placed at Ayin (3 end letters)'],[at('n:שׂ'),'placed at Sin']];
+const at=id=>C.SEQ.findIndex(s=>s.id===id || (s.n||[]).includes(id.slice(2)));   // the lesson that meets the letter (the 103-lesson course meets some letters together)
+const BOYS=[[0,'at his first lesson'],[at('n:כּ'),'placed at Kaf'],[at('n:ר'),'placed at Reish (3 end letters: Mem, Nun, Tzadik; soft Kaf comes later in the 103-lesson course)'],[at('n:שׂ'),'placed at Sin']];
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
 for(const vp of (process.env.VP==='390'?[{width:390,height:844}]:[{width:1366,height:768},{width:390,height:844}])) for(const [i,who] of BOYS){
  if(i<0){ ok(false,'no lesson for '+who); continue; }
