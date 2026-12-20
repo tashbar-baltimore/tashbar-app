@@ -28,7 +28,7 @@ heart: [ ['friend', 'My friend helped me.'], ['buy', 'We buy challah on Friday.'
    word on the tablecloth; baskets of mishloach manos fill the table. */
 scene: { pic: '/pics/ws4-sc-purim-seudah.webp', alt: 'The Purim seudah: Abba and the boys in costumes at the table, four empty baskets in front',
  places: [ { x: 16, y: 74, w: 22, h: 22 }, { x: 39, y: 74, w: 22, h: 22 }, { x: 61, y: 74, w: 22, h: 22 } ],
- at: { x: 50, y: 93, w: 60 },
+ at: { x: 50, y: 84, w: 60 },
  grows: { pieces: ['/pics/ws-w-basket.webp'], size: 7, n: 6, path: [[76, 66], [96, 66], 0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
@@ -42,7 +42,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'er', title: 'Watch me spell <em>funnier</em>.', parts: ['funn', 'i', 'er'], notes: ['The base word is <b>funny</b>. Before the y is n, not a vowel.', 'So change y to <b>i</b>.', 'Add <b>er</b>.'], end: 'Funny → funnier.' },
  { label: 'ed', title: 'Now <em>replied</em>.', parts: ['repl', 'i', 'ed'], notes: ['The base word is <b>reply</b>. Before the y is l, not a vowel.', 'Change y to <b>i</b>.', 'Add <b>ed</b>.'], end: 'Reply → replied.' },
- { label: 'ly', title: 'Now <em>easily</em>.', parts: ['eas', 'i', 'ly'], notes: ['The base word is <b>easy</b>. Before the y is s, not a vowel.', 'Change y to <b>i</b>.', 'Add <b>ly</b>.'], end: 'Easy → easily. But crying keeps its y!' }
+ { label: 'ly', title: 'Now <em>easily</em>.', parts: ['eas', 'i', 'ly'], notes: ['The base word is <b>easy</b>. Before the y is s, not a vowel.', 'Change y to <b>i</b>.', 'Add <b>ly</b>.'], end: 'Easy → easily. Before ing, keep the y: crying.' }
 ],
 who: { kind: 'who', say: 'How do you spell "carried"? Who’s right?', show: '<p class="spsent">Abba ___ the heavy box.</p>',
  opts: [ { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'carried' }, { name: 'Dovid', pic: '/pics/core-c45-cast-dovid.webp', say: 'carryed' } ], right: 0, c: 'caried',

@@ -26,7 +26,7 @@ heart: [ ['young', 'My brother is young.'], ['country', 'We love our country.'],
    writes each word on the last banner; flags and coins for tzedakah gather on the street. */
 scene: { pic: '/pics/ws4-sc-parade.webp', alt: 'The Lag BaOmer parade on Glen Avenue: boys carry four blank banners, a crowd watches, a float behind',
  places: [ { x: 20, y: 22, w: 21, h: 22 }, { x: 41, y: 22, w: 21, h: 22 }, { x: 64, y: 22, w: 21, h: 22 } ],
- at: { x: 84, y: 24, w: 26 },
+ at: { x: 70, y: 24, w: 50 },
  grows: { pieces: ['/pics/ws4-cut-flag.webp', '/pics/ws-w-coin.webp', '/pics/ws-w-cloud.webp'], size: 6, n: 9, path: [[30, 93], [80, 93], 0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],

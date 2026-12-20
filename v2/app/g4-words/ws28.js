@@ -39,9 +39,9 @@ hook: { label: 'The science fair', title: 'At the front, at the end.', pic: '/pi
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The plan stayed ___.</p>', opts: ['unchanged', 'unchangeed'], right: 0, n: 'unchanged',
  why: 'Change ends in e, so add just d: <b>unchanged</b>.', pay: 'un + change + d!' },
 teach: [
- { label: 'prefix', title: 'Watch me spell <em>infrequent</em>.', parts: ['in', 'frequent'], notes: ['Prefix <b>in</b>: not.', 'Base word: <b>frequent</b>, often.'], end: 'in + frequent: not often.' },
- { label: 'suffix', title: 'Now <em>action</em>.', parts: ['act', 'ion'], notes: ['Base word: <b>act</b>.', 'Suffix <b>ion</b>: says /shun/ here.'], end: 'act + ion: action.' },
- { label: 'both', title: 'Now <em>unhappily</em>.', parts: ['un', 'happ', 'i', 'ly'], notes: ['Prefix <b>un</b>: not.', 'Base word: <b>happy</b>. Keep happ.', 'Change y to <b>i</b>.', 'Suffix <b>ly</b>.'], end: 'un + happy + ly: unhappily.' }
+ { label: 'prefix', title: 'Watch me spell <em>infrequent</em>.', parts: ['in', 'frequent'], notes: ['Prefix <b>in</b>: not.', 'Base word: <b>frequent</b>, often.'], end: 'in + frequent: not often.', we: { w: 'unkind', hint: 'un, then kind.' } },
+ { label: 'suffix', title: 'Now <em>action</em>.', parts: ['act', 'ion'], notes: ['Base word: <b>act</b>.', 'Suffix <b>ion</b>: says /shun/ here.'], end: 'act + ion: action.', we: { w: 'kindly', hint: 'kind, then ly.' } },
+ { label: 'both', title: 'Now <em>unhappily</em>.', parts: ['un', 'happ', 'i', 'ly'], notes: ['Prefix <b>un</b>: not.', 'Base word: <b>happy</b>. Keep happ.', 'Change y to <b>i</b>.', 'Suffix <b>ly</b>.'], end: 'un + happy + ly: unhappily.', we: { w: 'unkindly', hint: 'un, then kind, then ly.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "interview"? Who’s right?', show: '<p class="spsent">We will ___ the new rebbe for the paper.</p>',
  opts: [ { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp', say: 'interview' }, { name: 'Tzvi Hirsch', pic: '/pics/core-c45-cast-tzvi.webp', say: 'intervew' } ], right: 0, c: 'innerview',

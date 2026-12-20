@@ -39,9 +39,9 @@ hook: { label: 'The zoo', title: 'Ti · ger. The i says its name.', pic: '/pics/
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">A ___ has orange and black stripes.</p>', opts: ['tig · er', 'ti · ger'], right: 1, n: 'ti',
  why: '<b>Ti · ger</b>: the i says its name, so it is long.', pay: 'Open: ti!' },
 teach: [
- { label: 'open', title: 'Watch me spell <em>famous</em>.', parts: ['fa', 'mous'], notes: ['First part: <b>fa</b>. It ends with a, so a says its name.', 'Next part: <b>mous</b>. Here /us/ at the end is <b>ous</b>. (Bus and cactus use us.)'], end: 'fa · mous: famous.' },
- { label: 'closed', title: 'Now <em>cabin</em>.', parts: ['cab', 'in'], notes: ['Try ca · bin. Not a word! Close it: <b>cab</b>. Short a.', 'Next part: <b>in</b>.'], end: 'cab · in: cabin.' },
- { label: 'be-', title: 'Now <em>beside</em>.', parts: ['be', 'side'], notes: ['First part: <b>be</b>. It ends with e, so e says its name.', 'Next part: <b>side</b>, with a silent e.'], end: 'be · side: beside.' }
+ { label: 'open', title: 'Watch me spell <em>famous</em>.', parts: ['fa', 'mous'], notes: ['First part: <b>fa</b>. It ends with a, so a says its name.', 'Next part: <b>mous</b>. Here /us/ at the end is <b>ous</b>.'], end: 'fa · mous: famous.', we: { w: 'tiger', hint: 'ti, then ger. The i says its name.' } },
+ { label: 'closed', title: 'Now <em>cabin</em>.', parts: ['cab', 'in'], notes: ['Try ca · bin. Not a word! Take the b: <b>cab</b>. Short a.', 'Next part: <b>in</b>.'], end: 'cab · in: cabin.', we: { w: 'planet', hint: 'plan, then et. Short a.' } },
+ { label: 'be-', title: 'Now <em>beside</em>.', parts: ['be', 'side'], notes: ['First part: <b>be</b>. It ends with e, so e says its name.', 'Next part: <b>side</b>, with a silent e.'], end: 'be · side: beside.', we: { w: 'begin', hint: 'be, then gin. The e says its name.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "robot"? Who’s right?', show: '<p class="spsent">We built a little ___ in class.</p>',
  opts: [ { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp', say: 'robbot' }, { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'robot' } ], right: 1, c: 'robut',

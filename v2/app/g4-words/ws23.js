@@ -36,9 +36,9 @@ hook: { label: 'The lake', title: 'A team stays together.', pic: '/pics/ws4-sc-l
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Practice will ___ your skill.</p>', opts: ['increase', 'increse'], right: 0, n: 'increase',
  why: 'in · crease: long e is the team <b>ea</b>.', pay: 'It is ea, a team!' },
 teach: [
- { label: 'ai', title: 'Watch me spell <em>trainer</em>.', parts: ['tr', 'ai', 'n', 'er'], notes: ['/tr/. Write <b>tr</b>.', 'Long a. The team <b>ai</b>.', '/n/. Write <b>n</b>. That ends train.', '/er/. Write <b>er</b>.'], end: 'train · er: trainer.' },
- { label: 'ea', title: 'Now <em>reveal</em>.', parts: ['r', 'e', 'v', 'ea', 'l'], notes: ['/r/. Write <b>r</b>.', 'Open part, long e. Write <b>e</b>.', '/v/. Write <b>v</b>.', 'Long e again. The team <b>ea</b>.', '/l/. Write <b>l</b>.'], end: 're · veal: reveal.' },
- { label: 'oa', title: 'Now <em>oatmeal</em>.', parts: ['oa', 't', 'm', 'ea', 'l'], notes: ['Long o. The team <b>oa</b>.', '/t/. Write <b>t</b>.', '/m/. Write <b>m</b>.', 'Long e. The team <b>ea</b>.', '/l/. Write <b>l</b>.'], end: 'oat · meal: two teams!' }
+ { label: 'ai', title: 'Watch me spell <em>trainer</em>.', parts: ['tr', 'ai', 'n', 'er'], notes: ['/tr/. Write <b>tr</b>.', 'Long a. The team <b>ai</b>.', '/n/. Write <b>n</b>. That ends train.', '/er/. Write <b>er</b>.'], end: 'train · er: trainer.', we: { w: 'paint', hint: 'Long a: ai.' } },
+ { label: 'ea', title: 'Now <em>reveal</em>.', parts: ['r', 'e', 'v', 'ea', 'l'], notes: ['/r/. Write <b>r</b>.', 'It ends with e, so e says its name. Write <b>e</b>.', '/v/. Write <b>v</b>.', 'Long e again. The team <b>ea</b>.', '/l/. Write <b>l</b>.'], end: 're · veal: reveal.', we: { w: 'increase', hint: 'in, then crease. Long e: ea.' } },
+ { label: 'oa', title: 'Now <em>oatmeal</em>.', parts: ['oa', 't', 'm', 'ea', 'l'], notes: ['Long o. The team <b>oa</b>.', '/t/. Write <b>t</b>.', '/m/. Write <b>m</b>.', 'Long e. The team <b>ea</b>.', '/l/. Write <b>l</b>.'], end: 'oat · meal: two teams!', we: { w: 'toast', hint: 'Long o: oa.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "sleeve"? Who’s right?', show: '<p class="spsent">I rolled up my ___.</p>',
  opts: [ { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'sleeve' }, { name: 'Tzvi Hirsch', pic: '/pics/core-c45-cast-tzvi.webp', say: 'sleve' } ], right: 0, c: 'sleave',

@@ -37,10 +37,10 @@ hook: { label: 'The chalkboard', title: 'Four ways to spell /aw/.', pic: '/pics/
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Drink your juice with a ___.</p>', opts: ['strau', 'straw'], right: 1, n: 'straw',
  why: 'At the end of a word, /aw/ is <b>aw</b>: <b>straw</b>.', pay: 'It is aw at the end!' },
 teach: [
- { label: 'aw', title: 'Watch me spell <em>straw</em>.', parts: ['s', 't', 'r', 'aw'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/r/. Write <b>r</b>.', '/aw/ at the end. Write <b>aw</b>.'], end: 'At the end: aw. Straw.' },
+ { label: 'aw', title: 'Watch me spell <em>straw</em>.', parts: ['s', 't', 'r', 'aw'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/r/. Write <b>r</b>.', '/aw/ at the end. Write <b>aw</b>.'], end: 'At the end: aw. Straw.', we: { w: 'draw', hint: 'At the end: aw.' } },
  { label: 'augh', title: 'Now <em>caught</em>.', parts: ['c', 'augh', 't'], notes: ['/k/. Write <b>c</b>.', '/aw/. Here it is <b>augh</b>. The gh is silent.', '/t/. Write <b>t</b>.'], end: 'c · augh · t: caught, like taught.', we: { w: 'taught', hint: 'augh, like caught.' } },
  { label: 'ough', title: 'Now <em>fought</em>.', parts: ['f', 'ough', 't'], notes: ['/f/. Write <b>f</b>.', '/aw/. Here it is <b>ough</b>. The gh is silent.', '/t/. Write <b>t</b>.'], end: 'f · ough · t: fought, like bought.', we: { w: 'cough', hint: 'ough, like fought.' } },
- { label: 'al', title: 'Now <em>talking</em>.', parts: ['t', 'al', 'k', 'ing'], notes: ['/t/. Write <b>t</b>.', '/aw/. Write <b>al</b>. The l is silent!', '/k/. Write <b>k</b>.', 'Add <b>ing</b>.'], end: 'talk + ing: talking.' }
+ { label: 'al', title: 'Now <em>talking</em>.', parts: ['t', 'al', 'k', 'ing'], notes: ['/t/. Write <b>t</b>.', '/aw/. Write <b>al</b>. The l is silent!', '/k/. Write <b>k</b>.', 'Add <b>ing</b>.'], end: 'talk + ing: talking.', we: { w: 'small', hint: 'a, then ll.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "fought"? Who’s right?', show: '<p class="spsent">The two kings ___ a long war.</p>',
  opts: [ { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'fawt' }, { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'fought' } ], right: 1, c: 'fougt',

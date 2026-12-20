@@ -35,9 +35,9 @@ hook: { label: 'The model railroad', title: 'Split between the two middle letter
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We go to camp in the ___.</p>', opts: ['sumer', 'summer'], right: 1, n: 'summer',
  why: 'sum · mer: the first part ends with m. <b>Summer</b>.', pay: 'sum · mer!' },
 teach: [
- { label: 'split', title: 'Watch me spell <em>blanket</em>.', parts: ['blan', 'ket'], notes: ['Clap the first part: <b>blan</b>. It ends with n, so the a is short.', 'Clap the next part: <b>ket</b>.'], end: 'blan · ket: blanket.' },
- { label: 'double', title: 'Now <em>traffic</em>.', parts: ['traf', 'fic'], notes: ['First part: <b>traf</b>. Short a. Then f.', 'Next part: <b>fic</b>. It starts with f too!'], end: 'traf · fic: two f’s.' },
- { label: 'double', title: 'Now <em>fossil</em>.', parts: ['fos', 'sil'], notes: ['First part: <b>fos</b>. Short o. Then s.', 'Next part: <b>sil</b>.'], end: 'fos · sil: fossil.' }
+ { label: 'split', title: 'Watch me spell <em>blanket</em>.', parts: ['blan', 'ket'], notes: ['Clap the first part: <b>blan</b>. It ends with n, so the a is short.', 'Clap the next part: <b>ket</b>.'], end: 'blan · ket: blanket.', we: { w: 'napkin', hint: 'nap, then kin.' } },
+ { label: 'double', title: 'Now <em>traffic</em>.', parts: ['traf', 'fic'], notes: ['First part: <b>traf</b>. Short a. Then f.', 'Next part: <b>fic</b>. It starts with f too!'], end: 'traf · fic: two f’s.', we: { w: 'summer', hint: 'sum, then mer. Two m’s.' } },
+ { label: 'double', title: 'Now <em>fossil</em>.', parts: ['fos', 'sil'], notes: ['First part: <b>fos</b>. Short o. Then s.', 'Next part: <b>sil</b>.'], end: 'fos · sil: fossil.', we: { w: 'blossom', hint: 'blos, then som. Two s’s.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "plastic"? Who’s right?', show: '<p class="spsent">Put the cups in a ___ bag.</p>',
  opts: [ { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'plastic' }, { name: 'Dovid', pic: '/pics/core-c45-cast-dovid.webp', say: 'plasstic' } ], right: 0, c: 'plastik',
