@@ -19,10 +19,10 @@
   /* one fact of each kind; the numbers are chosen so only one fast way fits */
   var fact = function (w) {
     if (w === 'on') { var a = R(4, 7), b = R(1, 3); if (b >= a - 1) b = 1; return { op: '+', a: a, b: b, n: a + b }; }
-    if (w === 'dbl') { var d = R(3, 7), nb = d === 7 ? 0 : R(0, 1);   /* never 7 + 8: an 8 means make a ten */ return { op: '+', a: d, b: d + nb, n: d + d + nb }; }
+    if (w === 'dbl') { var d = R(4, 7), nb = d === 7 ? 0 : R(0, 1);   /* never 3 + 3 or 3 + 4: adding 3 is count on too (review K1M-D) */   /* never 7 + 8: an 8 means make a ten */ return { op: '+', a: d, b: d + nb, n: d + d + nb }; }
     if (w === 'ten') { var t = R(0, 1) ? 9 : 8, c = t === 9 ? R(4, 7) : R(4, 6);   /* + 3 would be count on; 8 + 7 a near double */ return { op: '+', a: t, b: c, n: t + c }; }
     if (w === 'back') { var e = R(8, 15), k = R(1, 3); return { op: '−', a: e, b: k, n: e - k }; }
-    var g = R(6, 9), h = R(2, 8); if (g + h > 18) h = 18 - g; return { op: '−', a: g + h, b: g, n: h };   /* think addition: take away 6 to 9 */
+    var g = R(6, 9), h = R(2, 8); if (g + h > 18) h = 18 - g; if (h === g) h = g - 1;   /* never 12 − 6 = 6: in the oops Eli would be right (review K1M-D) */ return { op: '−', a: g + h, b: g, n: h };   /* think addition: take away 6 to 9 */
   };
   var txt = function (f) { return f.a + ' ' + f.op + ' ' + f.b; };
   var WHY = {
@@ -35,8 +35,10 @@
   /* which fast way? the wrong ways never fit these numbers: one from the other sign, one that does not fit */
   var way = function (w) { w = w || [].concat(PLUS, MINUS)[R(0, 4)]; var f = fact(w), plus = PLUS.indexOf(w) >= 0;
     var same = (plus ? PLUS : MINUS).filter(function (x) { return x !== w; }), other = plus ? MINUS : PLUS;
-    var wrong = plus ? [same[R(0, same.length - 1)], other[R(0, other.length - 1)]] : [other[R(0, 2)], other[R(0, 2)]];
-    if (!plus) { while (wrong[1] === wrong[0]) wrong[1] = other[R(0, 2)]; }
+    /* adding: the other two adding ways (neither fits these numbers), so the sign alone gives nothing away;
+       count back: think addition fits too, so the wrong ways are adding ways; think addition: count back (more than 3) and one adding way */
+    var wrong = plus ? same.slice() : w === 'think' ? ['back', other[R(0, 2)]] : [other[R(0, 2)], other[R(0, 2)]];
+    if (w === 'back') { while (wrong[1] === wrong[0]) wrong[1] = other[R(0, 2)]; }
     return { kind: 'pick', say: 'Look at the numbers. Which fast way?', show: BG(txt(f)), opts: [WAYS[w], WAYS[wrong[0]], WAYS[wrong[1]]], right: 0, n: WAYS[w],
       short: 'way ' + txt(f), why: WAYS[w] + '. ' + WHY[w](f) }; };
   var solve = function (w, say) { w = w || [].concat(PLUS, MINUS)[R(0, 4)]; var f = fact(w);
