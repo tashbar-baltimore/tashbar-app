@@ -252,7 +252,7 @@ function next() {
   $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
   SP(p.say);
-  const rise = () => { if (cur !== it) return; if (W.moundAhead() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
+  const rise = () => { if (cur !== it) return; if (W.moundAhead() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /ahead!/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
   setTimeout(rise, R && R.twist && !R.twist.done && R.twist.kind === 'rush' ? 150 : 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
@@ -268,6 +268,7 @@ function howTo(it, after) {   /* after: what Got it does next (from the miss car
   w.innerHTML = '<h3>How to do it</h3>' + (lm ? HP.why(lm.it, lm.it.right) + '<p class="sl-rem"><b>Remember:</b> ' + esc(lm.rem) + '</p>' : '') + '<ol>' + h.steps.filter(s => !lm || (lm.rem.indexOf(s.replace(/\.$/, '')) < 0 && !(lm.it.kind === 'read' && / has /.test(s) && / (has|is) /.test(lm.rem))))   /* review 13: his miss line once (Remember), not again as a step */.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (lm && lm.it.kind === 'fit' && HP.safe(lm.it.right, lm.it.lv) ? '<p class="sl-ex">' + esc(lm.it.right) + ': ' + esc(HP.sounds(lm.it.right).join(' · ')) + '.</p>' : '') + (h.example && !lm ? '<p class="sl-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
   SP(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; W.pause(false); if (after) after(); };
 }
+let ob = null;   /* WS7: the obstacle just placed (a painted rock or a snow mound) */
 function choose(lane) {
   if (!armed || !cur || !W.gatesUp()) return;
   const words = W.stats().gates, it = cur, chosen = words[lane]; if (chosen == null) return;
@@ -278,7 +279,7 @@ function choose(lane) {
   W.commit(lane, v.ok, rightLane, fast); SFX.carve();
   /* a snow mound behind the gate (not in the first gates, not after a miss): steering around it is the move; a bump costs speed, never money */
   if (v.ok && !it.again && (R.streak + 1) % 3 === 0) W.ramp();   /* every 3rd clean gate in a row earns a jump ramp behind the gate (review 2: a jump that needs a right gate first) */
-  else if (v.ok && R.asked >= 2 && Math.random() < (R.ch === 'c7' ? 0.7 : 0.35) && W.mound()) moundHint();
+  else if (v.ok && R.asked >= 2 && Math.random() < (R.ch === 'c7' ? 0.7 : 0.35) && (ob = W.mound())) moundHint(ob);
   it.ok = v.ok; it.right = v.right; it.chosen = chosen;
 }
 /* one challenge per slope (seat 1G, excitement): shown when the run starts, cheered when he does it, named on the end card; no money (the server sets money) */
@@ -302,9 +303,9 @@ function challenge() {   /* checked after every gate and mound; cheers once */
   S.banner('<b>Slope challenge done!</b> ' + esc(c[0])); SFX.pole();
 }
 let moundTold = false;
-function moundHint() {
-  if (moundTold) return; moundTold = true;
-  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = 'Snow ahead! Tap left or right to steer around it.';
+function moundHint(o) {
+  const rock = !!(o && o.rock); if (moundTold === true || moundTold === (rock ? 'rock' : 'snow')) return; moundTold = moundTold ? true : rock ? 'rock' : 'snow';   /* once for snow, once for a rock */
+  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = (rock ? 'A rock ahead!' : 'Snow ahead!') + ' Tap left or right to steer around it.';
   setTimeout(() => { if (h) h.hidden = true; }, 4500);
 }
 function jumped(on) {
