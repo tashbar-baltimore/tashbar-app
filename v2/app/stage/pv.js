@@ -527,6 +527,7 @@
       PV.pad($('#scp'), function (val, el) { finish(val === it.n, val, el, it.why); }, 2);
       return;
     }
+    if (it.kind === 'nline' && it.n == null) it.n = it.from + it.by;   /* the landing number, for the lesson's summary slip */
     if (it.kind === 'nline') {   /* Level 1 (seat 2L0): count on or back on a number line of 11 numbers. it.from is gold; he taps each number
        he lands on, one hop at a time (it.by hops; minus counts back). Tapping the start again, or skipping a number, is a miss. */
       var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(it.neg ? -99 : 0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];   /* it.neg (Level 6 integers): the strip goes below 0 */
