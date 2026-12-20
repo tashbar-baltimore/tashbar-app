@@ -40,6 +40,11 @@ module.exports = async function (browser) {
       else if (d[0] === 'wholes') { if (d[2] % d[1]) bad.push(t + ': ' + d[2] + '/' + d[1] + ' is not whole trays'); for (let x = 0; x <= 5; x++) if (J(x) !== (x * d[1] === d[2])) bad.push(t + ': ' + x + ' trays judged ' + J(x)); }
       else if (d[0] === 'cmp') { const [p, q] = [d[1], d[2]]; if (p[0] * q[1] === q[0] * p[1]) bad.push(t + ': the two shares are equal'); if (p[0] !== q[0] && p[1] !== q[1]) bad.push(t + ': not the same top or the same bottom');
         const big = p[0] / p[1] > q[0] / q[1] ? p : q, small = big === p ? q : p; if (!J(big) || J(small)) bad.push(t + ': the judge does not pick ' + big.join('/')); }
+      else if (d[0] === 'name') { if (d[2] < 1 || d[2] > d[1]) bad.push(t + ': the box holds ' + d[2] + ' of ' + d[1]);
+        for (let b = 1; b <= 12; b++) for (let q = 0; q <= 12; q++) if (J({ top: q, bot: b }) !== (q === d[2] && b === d[1])) bad.push(t + ': ' + q + '/' + b + ' judged ' + J({ top: q, bot: b })); }
+      else if (d[0] === 'same') { const [p, q] = [d[1], d[2]], c = p[0] * q[1] - q[0] * p[1];
+        if (c === 0) { if (!J('same') || J(p) || J(q)) bad.push(t + ': equal shares: only Same! is right'); }
+        else { const big = c > 0 ? p : q, small = big === p ? q : p; if (!J(big) || J(small) || J('same')) bad.push(t + ': the judge does not pick ' + big.join('/')); } }
       else if (d[0] === 'share') { const N = d[1], P = d[2], fair = Array(P).fill(N / P);
         if (N % P) bad.push(t + ': ' + N + ' rolls cannot be shared fairly on ' + P);
         if (!J(fair)) bad.push(t + ': a fair share judged wrong');
@@ -95,6 +100,13 @@ module.exports = async function (browser) {
       if (d[0] === 'cmp') { const pans = await pg.$$eval('.bk-pan', ps => ps.map(p => { const t = p.querySelectorAll('.bk-tp'); return [[].filter.call(t, e => e.classList.contains('sold')).length, t.length]; }));
         const more = pans[0][0] * pans[1][1] > pans[1][0] * pans[0][1] ? 0 : 1;   /* worked out from the shaded pieces on the screen */
         return pg.click('.bk-pan[data-j="' + (miss ? 1 - more : more) + '"]'); }
+      if (d[0] === 'name') { const n = await pg.$$eval('#namebar .bk-tp', x => [x.length, x.filter(e => e.classList.contains('sold')).length]);   /* read off the cake on the screen */
+        const top = miss ? n[0] : n[1], bot = miss ? n[1] : n[0];   /* the miss: top and bottom swapped */
+        for (let i = 1; i < bot; i++) await pg.click('#bm'); if (top === 0) await pg.click('#tl'); for (let i = 1; i < top; i++) await pg.click('#tm'); return pg.click('#send'); }
+      if (d[0] === 'same') { const pans = await pg.$$eval('.bk-pan', ps => ps.map(p => { const t = p.querySelectorAll('.bk-tp'); return [[].filter.call(t, e => e.classList.contains('sold')).length, t.length]; }));
+        const c = pans[0][0] * pans[1][1] - pans[1][0] * pans[0][1];   /* worked out from the shaded pieces on the screen */
+        if (c === 0) return miss ? pg.click('.bk-pan[data-j="0"]') : pg.click('#same');
+        return miss ? pg.click('#same') : pg.click('.bk-pan[data-j="' + (c > 0 ? 0 : 1) + '"]'); }
       if (d[0] === 'share') { const plates = await pg.$$('.bk-plate'), N = await pg.$$eval('#tray .bk-roll', x => x.length);
         for (let i = 0; i < N; i++) await plates[miss ? 0 : i % plates.length].click(); }
     }
