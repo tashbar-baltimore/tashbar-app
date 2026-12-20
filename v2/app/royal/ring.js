@@ -40,7 +40,7 @@ export function createRing(THREE, canvas, o) {
   /* a layer of places on the ring; a new layer (setItems) flies in while the old one rises and fades away */
   let R = 2.1, STEP = TAU / 6, wrap = false, Rv = 0;
   const ring = new THREE.Group(); scene.add(ring); let nodes = []; const leaving = [];
-  function build(list) { items = list || []; n = items.length; R = Math.min(4.6, Math.max(2.1, n * .62)); STEP = n >= 3 ? TAU / n : TAU / 4; wrap = n >= 3;   /* three or more go round (three: one each side, never two in one spot); two: a quarter apart so neither hides */
+  function build(list) { items = list || []; n = items.length; R = Math.min(canvas.clientWidth && canvas.clientWidth < canvas.clientHeight ? 2.6 : 4.6, Math.max(2.1, n * .62));   /* a phone: a narrower ring, so the icons stay big and none is cut off at the edges */ STEP = n >= 3 ? TAU / n : TAU / 4; wrap = n >= 3;   /* three or more go round (three: one each side, never two in one spot); two: a quarter apart so neither hides */
     nodes = items.map((it, i) => { const g = new THREE.Group(); ring.add(g); const th = i * STEP; g.position.set(Math.sin(th) * R, 0, Math.cos(th) * R);
       const icM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, toneMapped: false, side: THREE.DoubleSide, opacity: 0, color: 0xffffff });
       const ic = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), icM); ic.position.y = 1.1; g.add(ic);
@@ -88,7 +88,7 @@ export function createRing(THREE, canvas, o) {
     for (let j = leaving.length - 1; j >= 0; j--) { const L = leaving[j]; L.k += dt * 3; const e = Math.min(1, L.k); L.nodes.forEach(nd => { nd.g.scale.setScalar(Math.max(.001, nd.s0 * (1 - e))); nd.ic.position.y = nd.y0 + e * 1.6; });
       if (L.k >= 1) { scene.remove(L.wrapG); L.nodes.forEach(nd => { nd.ic.material.map && nd.ic.material.map.dispose(); nd.ic.material.dispose(); }); leaving.splice(j, 1); } }
     Rv = Rv ? Rv + (R - Rv) * Math.min(1, dt * 4) : R;
-    const cz = Rv + (tall ? 8.2 : 6.4), cy = tall ? 2.5 : 1.9;
+    const cz = tall ? Math.max(Rv + 8.2, Rv * 1.12 / (Math.tan(cam.fov * Math.PI / 360) * cam.aspect)) : Rv + 6.4, cy = tall ? 2.5 : 1.9;   /* a phone: the camera steps back until the whole ring fits the width, so no icon is cut off at the edges (fresh review 2026-12-20); the room picture rides with the camera and does not change */
     cam.position.set(px * (reduce ? 0 : .5), cy - py * (reduce ? 0 : .25), cz); cam.lookAt(0, tall ? 1.0 : .95, Rv * .2);
     R3.render(scene, cam); }
   raf = requestAnimationFrame(frame);
