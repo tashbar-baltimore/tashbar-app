@@ -107,7 +107,11 @@
        No letters in any picture, and the img has no alt text, so the picture never gives the spelling away. */
     var PICS = {}; Object.keys(PIC).forEach(function (w) { PICS[w] = PIC[w]; }); Object.keys(C.pics || {}).forEach(function (w) { PICS[w] = C.pics[w]; });
     var picOf = function (w) { return PICS[w] ? '<div class="wspic"><img src="' + PICS[w] + '" alt=""></div>' : ''; };
-    var BOX = function (o) { o.tiles = tilesOf(o.n); o.boxes = o.n.length + 2; var pc = picOf(o.n); if (pc) o.show = pc + (o.show || ''); return o; };
+    /* THE SCENE (HoS 2026-12-20, check S1; docs/v2-all/pieces/word-study.md): cfg.scene = { pic, alt, grows, at: {x, y, w}, places: [{x, y, w, h}, ...] }.
+       at: the thing in the picture he writes each word onto (the sign, the label, the door); places: one place in the picture per group,
+       where the sorted words go. A unit without a scene plays as before (and stays on the S1 list until it has one). */
+    var SCN = C.scene || null;
+    var BOX = function (o) { o.tiles = tilesOf(o.n); o.boxes = o.n.length + 2; var pc = picOf(o.n); if (pc) o.show = pc + (o.show || ''); if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
     var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
     var spellSent = function (w) { return BOX({ kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: w + '. ' + SENT[w].replace('___', 'blank'), why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }); };   /* every unit says the word first, like a spelling test (a blank alone can fit two words) */
     var spellClue = function (w) { return BOX({ kind: 'spell', n: w, say: 'Read the clue. Spell the word.', clue: CLUE[w], hear: CLUE[w], why: CLUE[w] + ': <b>' + w + '</b>.', short: 'Clue: ' + CLUE[w], pay: w + '!' }); };
@@ -129,7 +133,7 @@
       var per = Math.ceil(n / G.length), ws = [];
       G.forEach(function (g) { ws = ws.concat(shuffle(g.words).slice(0, per)); });
       ws = shuffle(ws).slice(0, n);
-      return { kind: 'sort', say: say || C.sortSay || 'Sort the words.', show: tapHear || undefined, bins: G.map(function (g) { return g.bin; }), cards: ws.map(function (w) { return [cardOf(w), gOf(w)]; }),
+      return { kind: 'sort', say: say || C.sortSay || 'Sort the words.', show: tapHear || undefined, bins: G.map(function (g) { return g.bin; }), places: SCN && SCN.places && SCN.places.length === G.length ? SCN.places : undefined, cards: ws.map(function (w) { return [cardOf(w), gOf(w)]; }),
         why: G.map(function (g) { var f = ws.filter(function (w) { return g.words.indexOf(w) >= 0; }); return f.length ? g.tap + ': <b>' + f.join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.',
         short: 'Sort ' + ws.join(', '), ansText: G.map(function (g) { return g.tap; }).join(' | ') }; };
     /* her "compare vowel sounds" / "find the pattern": tap every word of one group */
@@ -199,7 +203,12 @@
     S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = [C.who.hint, true]; PV.ask(sc, whoAsk(), 'learn', PV.go); } });
     S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [C.we3.hint, true]; PV.ask(sc, spellHear(C.we3.w), 'learn', PV.go); } });
     S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rhymes end the same.', true]; PV.ask(sc, rhyme(1), 'learn', PV.go); } });
-    S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+    /* A SHORT TRY (HoS 2026-12-20, TEACH-PRACTICE-DEEPEN.md 1): a unit with a scene and a game level gets about 6 acts on the scene
+       instead of the 18-step ladder; the Snowline level practices the rest. A unit with no game level keeps the full ladder. */
+    var TRY = [{ name: 'Try it', n: 6, gen: function (k) { var w = shuffle(ALL);
+      return [sortItem(4), spellHear(P(G[0].words)), spellSent(P(Object.keys(SENT))), spellHear(P(G[1 % G.length].words)), sortItem(Math.min(6, ALL.length)), (CLUE && Object.keys(CLUE).length ? spellClue(P(Object.keys(CLUE))) : spellHear(w[0]))][k]; } }];
+    var SHORT = function () { var h = PV.half && PV.half(); return !!(SCN && h && h.ready); };   /* its Snowline level is there (games/half.js) */
+    S.push({ id: 'practice', sec: 'practice', label: SCN ? 'Try it' : 'Practice', run: function (sc) { PV.ladder(sc, SHORT() ? TRY : LEVELS, PV.go); } });
     var PAR = C.par.fix, n = PAR.length;
     S.push({ id: 'big', sec: 'build', label: 'Fix the note', run: function (sc) {
       var toks = C.par.text.split(/\s+/), cards = [], tail = [];
@@ -237,7 +246,25 @@
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S,
+    /* TEACH IT AGAIN, ANOTHER WAY (F3): the unit's own cfg.reteach(sc, back), else this one: instead of sound boxes, he sees one word of
+       each group whole, big, with the letters that make the rule lit up, hears it, and then writes a new word of that group on the scene
+       with a hint. */
+    var reteach = C.reteach || function (sc, back) {
+      var gs = G.slice(0, 3), k = 0;
+      var lit = function (w, g) { if (g.blank) { var m = new RegExp(g.blank).exec(w); if (m) return w.slice(0, m.index) + '<mark class="wslit">' + m[0] + '</mark>' + w.slice(m.index + m[0].length); }
+        var t = String(g.tap).replace(/^(short|long)\s+/, '').split(/[\s,]+/).filter(function (x) { return /^[a-z]+$/.test(x) && w.indexOf(x) >= 0; })[0];   /* "short e" lights the e in pet */
+        if (t) { var at = w.indexOf(t); return w.slice(0, at) + '<mark class="wslit">' + t + '</mark>' + w.slice(at + t.length); } return w; };
+      var one = function () {
+        if (k >= gs.length) { back(); return; }
+        var g = gs[k], ws = shuffle(g.words), a = ws[0], b = ws[1] || ws[0];
+        PV.show(sc, STAGE.say('Look. <em>' + g.tap + '</em>.') + '<div class="wsre">' + picOf(a) + '<p class="wsbig">' + lit(a, g) + '</p></div>');
+        setTimeout(function () { STAGE.speak(a + '. ' + sounds(a) + '. ' + a + '.'); }, 300);
+        PV.next('Now you', function () { PV.nextHint = ['It has ' + g.tap + ', like ' + a + '.', true]; PV.ask(sc, spellHear(b, 'Write it. It has ' + g.tap + ', like ' + a + '.'), 'learn', function () { k++; one(); }); });
+      };
+      PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one);
+    };
+    if (!document.getElementById('wsre-css')) { var rs = document.createElement('style'); rs.id = 'wsre-css'; rs.textContent = '.wsre{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.wsre .wspic img{max-height:180px}.wsbig{font-size:72px;font-weight:900;letter-spacing:4px;margin:10px 0;color:#2c3e66}.wslit{background:#ffe27a;color:#b5321b;border-radius:10px;padding:0 6px}'; document.head.appendChild(rs); }
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
       /* the unit's story pictures beside every screen that shows none of its own (STANDARD.md: no screen only words) */
       photos: C.photos || [[C.hook.pic, C.hook.alt], [C.par.pic, C.par.alt]] }); });
   };

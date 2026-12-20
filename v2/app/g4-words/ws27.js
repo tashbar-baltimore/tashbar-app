@@ -13,7 +13,7 @@ cue: { route: 'a way to go', prints: 'marks left' },
 groups: [
  { bin: 'names a person', tap: 'person', tapSay: 'Tap every word that names a person.', words: ['prince', 'patients', 'knight', 'guest'] },
  { bin: 'an object', tap: 'object', tapSay: 'Tap every word for something you can touch.', words: ['root', 'prints', 'flour', 'flower'] },
- { bin: 'an idea, action or time', tap: 'other', tapSay: 'Tap words that are not people or objects.', words: ['patience', 'weave', 'guessed', 'night', 'route'] }
+ { bin: 'not a person, not a thing to touch', tap: 'other', tapSay: 'Tap words that are not people or objects.', words: ['patience', 'weave', 'guessed', 'night', 'route'] }
 ],
 SENT: {
  prince: 'The king’s son is a ___.', patients: 'The doctor helped many ___.', knight: 'The ___ rode a horse.', guest: 'We had a ___ for Shabbos.',
