@@ -93,3 +93,10 @@ Next (from the review's list, in order):
 - Its open notes, next: >, <, = orders for 5-6 digit numbers (pv5c); a climb inside a level (easier orders first); miss lines that say why HIS answer is wrong, not only the worked answer.
 - DONE: a climb inside each level: the run's orders go from smaller numbers to bigger, shuffled within groups of four (seen: A6 31+10 … 73+4; D3 175+183 … 619+347).
 - DONE: M5/M6 trades are HIS: add, a column of 10 or more lights the box up top and waits for his 1 (another digit is refused: 'Ten or more! Write the 1 up top.'); take away, a top digit too small waits for his tap on the digit to break ('Too few on top. Tap the 5 to break it.'), then the break shows across the zeros. Test makes the trades; looked at 390 (M6) and 1366 (M5).
+
+## NEXT (exact order, 2026-12-20)
+1. pv5c: a few >, <, = orders for 5-6 digit numbers (fresh review 3). Signs only (no loads past 9,999); the place question over 6 places.
+2. Miss lines that say why HIS answer is wrong, not only the worked answer (fresh review 3), starting with sum/div/big levels.
+3. From fresh review 2: finales shown in the world (the cart rolls out, the cornerstone rises); X2 step board; boards for Q5-Q9 and V1/V2; at 390 the trick word must not cover board digits and the V1 sign must show whole; the plan as a floating ring (rule 19).
+4. Then a fresh re-review of all 10 GREAT-GAMES points + ingredient 11 at both sizes. Graphics stays under 4 until art order GAME-E5-4 arrives (HOS QUESTION open).
+Checks: `node docs/v2-all/program/game-mistakes.js yard`; `node docs/v2-all/program/yard-screen-check.js`; `YARD_ONLY=taps:<ids> node v2/tests/yard.js` and `YARD_ONLY=play:<ids> YARD_SHOT=<prefix> ...` (one prefix per list, e.g. taps:M5,M6).
