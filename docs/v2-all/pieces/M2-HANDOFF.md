@@ -19,7 +19,7 @@ Next:
 2. F2: play each lesson, then its level, and check that skill and numbers match.
 3. Lessons: plain words (W1) and the Khan Academy bar (S1) in mistakes.js. Use M1's shared scene, gate and short try in pv.js once they land; never build a new 18-question practice where a game follows.
 Waits on Sky Bridges game code (M4, not M2): "a wrong answer shows why with the picture" and "the same mistake twice sends him back" (F4) are shared parts.
-int8 / SI wait on a rebbe's look (HOS QUESTION).
+int8: HoS answered 2026-12-20 (interest may be taught); teach2 now gives a moment to the issur of ribbis and a heter iska.
 How to check: node docs/v2-all/program/game-mistakes.js sky-bridges; node docs/v2-all/program/run-test.js $PWD/v2/tests/sky-bridges.js; node docs/v2-all/program/mistakes.js <pages>; the checkers in l6-checks/l8-checks.
 
 ## Log
@@ -33,3 +33,5 @@ How to check: node docs/v2-all/program/game-mistakes.js sky-bridges; node docs/v
 - 2026-12-20: merge: M6 had built BX, ES, PY for vol7, est9, pyth9 at the same time. Kept theirs and dropped mine; M2 keeps 9 levels. game-mistakes sky-bridges: 84 levels, 2804 items, clean.
 - 2026-12-20: fresh GREAT-GAMES review of M2's 9 Sky levels (docs/v2-gallery/reviews/sky-m2-levels-rev.json): every answer right; SI and CS pass. Every fix below 4 is done: CH plain words + new example; QU clockwise-count beam, shuffled points, examples not the card's; RD duplicates gone, real beams (over 10, first digit), 7/{in} cards; MV cards for the coordinate that stays + y-axis example + 'the point zero, zero'; PA no repeated 120, real beams; CS 7, 2; BP lists out of order + 'more spread out' cards; TW no repeated 75%. sky test FAILS 0. Next: a re-review of those 7 levels, then (HoS 2026-12-20) docs/v2-all/UPGRADE-PROMPT-2026-12-20.md.
 - 2026-12-20: lessons: W1 (plain words) 0 on all 12; S1 (scene) found on all 12, all already on mistakes-baseline. The shared scene part is not in pv.js yet (M1). Wrote the scene plan per lesson (docs/v2-all/pieces/M2-SCENES.md) and two world kits (docs/art-orders/M2-MATH-KITS.md: Chanukah fair, new shul hall). The order is NOT SENT: the image-account address is not in the repo.
+- 2026-12-20: ingredient-11 re-review (sky-m2-levels-rev.json rev2): every answer right on both rungs. The level fixes are done (CH words and examples, RD method whys, CS area card and examples, TW wording + 6 more items, SI2 interest stories). As a boy plays it, ingredient 11 still scores 2 because of 3 shared-game gaps (miss shows no why or picture; no send-back; 20-bridge run repeats short levels). Sent to M4.
+- 2026-12-20: HoS: "Interest is perfectly acceptable to teach about ... Jews cannot charge interest without doing a heter iska." int8 teach2 'The Torah's rule: ribbis' added (teach ids renumbered so the play test reads them); play FAILS 0 at both sizes; W1 0.
