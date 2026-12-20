@@ -56,7 +56,13 @@ Notes:
 - `ws29` and `ws30` "builds" lines had "consonant + le" and "r-controlled vowels": now plain.
 - "vowel" stays: Level 2 teaches it in Unit 1 (a, e, i, o, u). When Unit 1 is rebuilt, its teach screen shows the five vowel letters with their pictures and the file gets `PLAIN-WORDS-TAUGHT: vowel, short, long, silent e`.
 
-## The exact next step
+## Progress (later 2026-12-20)
+- WS1's maker upgrade landed (`cfg.scene` with `at` and `places`, short try of 6, `cfg.reteach` as data); all 21 WS2-1 pictures arrived and are in `art/`.
+- **Unit 1 on its scene:** fish tank picture on every screen; sort piles on the calm left side; letter boxes on the tank's cabinet; fish swim into the tank (spread with `grows.at`); its own reteach (apple / igloo, hear the middle sound); every "vowel" line said plainly. `mistakes.js g2-words/ws1`: 0. Plays to Done at 1366 (3 stars) and 390 with misses (2 stars), 0 fails; the short try of 6 shows when the game is on (the test robot turns games off, so it plays the long practice). Off `mistakes-baseline.json`. Fresh review `docs/v2-all/reviews/ws2-g2-ws1-fresh.json`: **needs work** (every answer right; feel 3, words 1, pictures 3, pair 4). Fixed the same day in the unit: sounds no longer written between slashes (ws1, ws2), the oops line ("Dovid wrote sax. What is wrong?"), clue "not good", "The dog can ___ its tail." (lesson and Snowline WS1), the note and Done screens show the fish tank, the sort piles sit side by side on the floor (no overlap on the phone), bigger letter boxes on the cabinet. **Still open for Unit 1** (so it is NOT at the bar yet): feel 3, because the acts are the same two (spell on the cabinet, sort) on about 25 screens and the teach screens do not use the scene; the piles have no apple / igloo picture; letter boxes on the phone still small (about 24 px); for the maker (WS1): the "The point" box on the hook, light grey spellings in "Who's right?", bigger on-scene boxes on the phone; for the game (WS7): Snowline WS1 never asks him to spell, and its items are not easy-to-hard.
+- **Unit 2 on its scene:** lamb tub picture; sort piles in a row on the grass; letters on the tub; towels hang on the fence as he grows; own reteach (egg, ox, up); plain words. `mistakes.js`: 0; plays to Done at 1366 and 390 with misses, 0 fails; looked at both sizes. Off the baseline. Not yet reviewed; it shares Unit 1's open "feel" problem.
+- What the maker can do today: spell on a thing in the scene (`at`) and sort onto places (`places`). The other acts in the table (fill the gap, fix the letter, split, snap parts) are not in the maker yet: each unit uses the nearest of the two until WS1 (or this seat, once, in the maker) adds them.
+
+## The exact next step (old, kept for the record)
 1. `git fetch origin claude/v2-all` and look whether WS1's maker upgrade landed (`git log origin/claude/v2-all -- v2/app/g2-words/ws-unit.js`; WS1 HANDOFF). Not yet: keep doing what does not wait (check arrivals for WS2-1 in the Art Inbox / issue #1489; add each arrival to `art/` with a catalog row).
 2. When it lands: build Unit 1 (`ws1.js`) on it from the table above (scene, grows, act, reteach, short try of 6); `mistakes.js g2-words/ws1` 0; play it at 1366x768 and 390x844 with misses; fresh review (feel, pair 4+); take it off `mistakes-baseline.json`. Then the units in order.
 
@@ -65,8 +71,12 @@ Notes:
 - Only small growing pieces are ordered (21), one order, the WS-WORDS-1 style: cheaper than new scenes and they fit pictures already in the library.
 
 ## Open problems
-- WS2-1 pictures not yet arrived.
-- WS1 maker upgrade not yet landed.
+- Unit 1 fresh review (feel, pair) not yet on record.
+- For WS4/WS7: re-running `mk-ws.js` would copy Level 4 Units 15-19 scene lines ("Put each word on its sign", "in its bowl") into Snowline, which has no signs or bowls. WS2 did not re-run it; it changed only the WS1 line by hand.
+- The richer acts need the maker (see Progress).
+
+## The exact next step (now)
+"Feel" needs more than spell-and-sort on a picture. Before more units: add, once, in the shared maker (`ws-unit.js`, tell WS1 in its HANDOFF), the acts from the table that make each unit its own: (1) fill the gap (drop the missing letters into the word on the scene, e.g. h_d), (2) fix the letter (tap the wrong letter on the word in the scene, then put the right one), (3) split / snap parts (Units 26-30). Use them in the try of 6 and the together screens, so no two screens in a row are the same act. Then bring Unit 1 to feel 4 (fresh review again), then Unit 2, then Units 3 onward from the table.
 
 ## How to run the checks
 - `node docs/v2-all/program/mistakes.js g2-words/ws<N>`
