@@ -158,7 +158,7 @@ function pickRun(lv, race) {
   const q = [], deck = {}, last = {}, pick = id => { const n = B.level(id).count;   /* a shuffled deck per level: every order once before any comes again, never the same one twice in a row (M3 review: K1 dealt 'Build 6' four times) */
     if (!deck[id] || !deck[id].length) { deck[id] = shuffle(Array.from({ length: n }, (x, j) => j)); if (n > 1 && deck[id][deck[id].length - 1] === last[id]) deck[id].unshift(deck[id].pop()); }
     const i = deck[id].pop(); last[id] = i; return { lv: id, i }; };
-  if (race) { const ch = bossOf(race), own = ladder().filter(l => l.ch === ch), ids = (ch === 'c1' || !own.length ? ladder() : own).map(l => l.id), nB = BOSS[ch].n, step = Math.max(1, Math.floor(ids.length / nB)), off = Math.floor(Math.random() * ids.length); for (let k = 0; k < nB; k++) q.push(pick(ids[(off + k * step) % ids.length])); return shuffle(q); }   /* spread over the yard's sites: every site before any comes twice */
+  if (race) { const ch = bossOf(race), done = B.levels.filter(l => (ch === 'c1' || l.ch === ch) && passed(l.id)), own = ladder().filter(l => l.ch === ch), ids = (done.length >= 3 ? done : ch === 'c1' || !own.length ? ladder() : own).map(l => l.id),   /* M3 review 3: the finale deals from every level he has passed in that yard (the Quarry's columns, division, eighths too), not only the ones his lesson opened */ nB = BOSS[ch].n, step = Math.max(1, Math.floor(ids.length / nB)), off = Math.floor(Math.random() * ids.length); for (let k = 0; k < nB; k++) q.push(pick(ids[(off + k * step) % ids.length])); return shuffle(q); }   /* spread over the yard's sites: every site before any comes twice */
   const L = B.level(lv), lad = ladder().map(l => l.id), ord = B.order || B.levels.map(l => l.id), at = ord.indexOf(lv), before = (at > 0 ? ord.slice(0, at) : []).map(id => B.level(id)), prev = before.filter(l => passed(l.id)).slice(-6).concat(before.filter(l => !passed(l.id)).slice(-3)).filter((l, k, a) => a.indexOf(l) === k), nRev = prev.length ? REVIEW : 0;
   /* earlier skills come back mixed in (TEACH, PRACTICE, DEEPEN), only from EARLIER lessons in lesson order (B.order): the last six he passed and the last three before this one, even if he came straight from a lesson and never played them; never a later lesson or grade */
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
@@ -221,7 +221,8 @@ function next() {
   S.speak((it.rush ? 'Rush order! ' : '') + sh.say); W.talk(); if (it.rush) SFX.creak();
   /* the wagons for this order */
   W.crate(it.lv === 'U1' ? d[1] : null, d[2], d[3], d[0] === 2);   /* U1: the empty crate by the wagon (YARD-CS9 note 2) */
-  if (op === 'build' || op === 'est' || op === 'near' || op === 'sum') W.wagonsIn([0]);   /* YARD-R: R1/R2 are a build too (he loads the rounded number), never a two-wagon tap */
+  if (KEYPAD(it.lv)) W.wagonsIn([0], it.lv === 'U4' ? ['?'] : null);   /* M3 review 3 (skill): U1 and U4 are answered on the keypad from the crate or the plot, never with base-ten pieces */
+  else if (op === 'build' || op === 'est' || op === 'near' || op === 'sum') W.wagonsIn([0]);   /* YARD-R: R1/R2 are a build too (he loads the rounded number), never a two-wagon tap */
   else if (op === 'place' || op === 'join') W.wagonsIn([0]);
   else if (op === 'jump') W.wagonsIn([d[0]], [d[0]]);
   else if (op === 'part') W.wagonsIn([d[0]], [d[0]]);
@@ -242,12 +243,16 @@ function next() {
 }
 
 /* ---------- the panel: what his hands do for each kind of order ---------- */
+const KEYPAD = lv => lv === 'U1' || lv === 'U4';
 function panel(it) {
   const op = it.op, p = $('#panel');
   p.classList.remove('yd-pmiss'); inp = { op, v: '', m: 0, h: 0, t: 0, o: 0, picks: [] };
   if (op === 'jump' || op === 'hop') { const g = dig(it.d[0]); inp.m = Math.floor(Number(it.d[0]) / 1000); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
   if (op === 'part') { const g = dig(it.d[0]); g[it.d[1]] = 0; inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = inp.known = g[0] * 100 + g[1] * 10 + g[2]; }
-  if (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump' || op === 'hop' || op === 'part') {
+  if (KEYPAD(it.lv)) { inp.kp = true;
+    p.innerHTML = '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
+    p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
+  } else if (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump' || op === 'hop' || op === 'part') {
     p.innerHTML = '<div class="yd-pegs' + (QUARRY(it.lv) ? ' yd-four' : '') + '">' + (QUARRY(it.lv) ? [['Cubes', 'thousands', 'm']] : []).concat([['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']]).filter(r => !(SMALL(it.lv) && r[2] === 'h') && !(it.lv === 'K3' && r[2] === 't'))   /* K3 (YARD-K review): no beam row: the beam comes only from ten blocks */.map(r =>
       '<div class="yd-peg yd-k' + r[2] + '" data-k="' + r[2] + '"><button class="yd-pname" data-k="' + r[2] + '" aria-label="' + r[0] + ': ' + VALSAY[r[2]] + ' each"><i class="yd-ico yd-' + r[2] + '"></i><small>' + r[0].toLowerCase().slice(0, -1) + '</small><b>' + VALN[r[2]] + '</b></button><button class="yd-pm" data-k="' + r[2] + '" data-d="-1" aria-label="One less ' + r[0] + '">−</button><span class="yd-tally" id="tal-' + r[2] + '"></span><button class="yd-pm" data-k="' + r[2] + '" data-d="1" aria-label="One more ' + r[0] + '">+</button></div>').join('') + '</div>' + go('Send the load', 'send', true);
     p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { if (armed) change(b.dataset.k, +b.dataset.d); });
@@ -341,7 +346,8 @@ function panel(it) {
     p.innerHTML = '<div class="yd-tiles' + (op === 'cmp' ? ' yd-signs' : '') + '">' + ch.map(c => '<button class="yd-tile" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
     p.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => send(b.dataset.c, b));
   }
-  if (it.lv === 'U4') p.insertAdjacentHTML('afterbegin', H.plot(it.d));   /* g5 conv6: the line plot sits over his builder */
+  if (it.lv === 'U4') { p.insertAdjacentHTML('afterbegin', H.plot(it.d));   /* g5 conv6: the line plot sits over his keypad; he taps a column to mark it as he counts */
+    p.querySelectorAll('.yd-lpc').forEach(c => c.onclick = () => { c.classList.toggle('yd-lpon'); SFX.chisel(); }); }   /* g5 conv6: the line plot sits over his builder */
   const s = $('#send'); if (s) s.onclick = () => sendNow();
 }
 /* one piece on or off the wagon. Past 9 or below 0 the pieces trade, in front of him: that trade is the skill */
@@ -388,7 +394,7 @@ function key(k) {
     const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel();
     const s = $('#send'); if (s) s.disabled = !c.typed.length || !!c.need; return; }
   if (k === '⌫') inp.v = inp.v.slice(0, -1); else if (inp.v.length < (inp.op === 'big' ? (cur && cur.lv === 'M7' ? 10 : 7) : 4)) inp.v = (inp.v === '0' ? '' : inp.v) + k;
-  const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel(); if (inp.rack) { rackShow(k !== '⌫'); W.relabel(0, inp.v ? fmt(inp.v) : '?'); }
+  const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel(); if (inp.kp && cur) { if (cur.lv === 'U1') W.setLoad(0, Number(inp.v) || 0); else W.relabel(0, inp.v || '?'); } if (inp.rack) { rackShow(k !== '⌫'); W.relabel(0, inp.v ? fmt(inp.v) : '?'); }
   const s = $('#send'); if (s) s.disabled = !inp.v;
 }
 /* the column board's trades, from the numbers on the board (never from his digits): add carries a 1 when a column makes 10 or more;
@@ -477,6 +483,7 @@ function orderTap(i) {
 }
 function sendNow() {
   if (!inp) return; const op = inp.op;
+  if (inp.kp) return send(String(Number(inp.v)), $('#send'));
   if (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') return send(String(inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
   if (op === 'part') return send(String(inp.h * 100 + inp.t * 10 + inp.o - inp.known), $('#send'));
   if (op === 'hop') { const k = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o - inp.start; inp.made = inp.start + k; return send(k ? (k > 0 ? '+' : '-') + Math.abs(k) : '0', $('#send')); }   /* the jump is read from what he did */
@@ -568,6 +575,7 @@ function miss(it, el) {
     /* RULES 15 (HoS 2026-12-16: "the mistake somehow should be visible"): his load stays; extra pieces tumble off the wagon, missing ones glow where they belong */
     if (it.lv === 'K3' && mine < want) { md[2] = mine; md[1] = 0; rd[1] = 0; rd[2] = want; }   /* make ten (YARD-K): short of the beam is blocks missing, never "1 beam missing, 7 blocks too many" */
     if (it.lv === 'U1') { W.setLoad(0, mine); W.crateFill(mine * (it.d[0] === 2 ? it.d[1] * it.d[2] : 1), 380); W.shot('crate'); }   /* U1: his number fills the crate; short leaves glowing places, too many spill off the top */
+    else if (it.lv === 'U4') { W.relabel(0, String(mine), 'wrong'); W.shot('miss'); }   /* U4: his number crossed out on the wagon's sign; the line says how to read the plot */
     else if (mine < 10000 && want < 10000) { W.setLoad(0, mine, null, undefined, it.lv === 'K3' && mine < want ? rd : want); W.shot('miss');
       md[3] = Math.floor(mine / 1000); rd[3] = Math.floor(want / 1000);   /* The Quarry: the cubes first */
       const nm = ['slab', 'beam', 'block', 'cube'], bits = [3, 0, 1, 2].filter(p => md[p] !== rd[p]).map(p => { const k = Math.abs(md[p] - rd[p]); return k + ' ' + nm[p] + (k > 1 ? 's' : '') + (md[p] > rd[p] ? ' too many' : ' missing'); });
@@ -652,7 +660,7 @@ function finish() {
       say = win ? 'The gate is raised! The family is home for Pesach.' : 'Almost! Try the gate raising again.';
     } else {
       const FP = { c00: ['game-e5-little-cart', 'The little red cart full of toy blocks'], c0: ['game-e5-mule', 'The mule ready to pull the cart'], c2: ['game-e5-quarry', 'The quarry with its great stones'] }[r.race];   /* M3: the finale's own picture (GAME-E5-4) */
-      html = (win && FP ? '<img class="yd-endpic" src="/pics/' + FP[0] + '.webp" alt="' + FP[1] + '">' : '') + '<h2>' + (win ? BS.win : BS.lose) + '</h2>' + S.finish(win ? (ok === n ? 3 : 2) : 1) + '<p class="yd-res">' + ok + ' of ' + n + ' right' + (win ? '.' : '. You need ' + BS.pass + '. Try again.') + '</p>';
+      html = (win && FP ? '<img class="yd-endpic" src="/pics/' + FP[0] + '.webp" alt="' + FP[1] + '">' : '') + '<h2>' + (win ? BS.win : BS.lose) + '</h2>' + S.finish(win ? (ok === n ? 3 : 2) : 1) + '<p class="yd-res">' + Math.min(ok, n) + ' of ' + n + ' right' + (win ? '.' : '. You need ' + BS.pass + '. Try again.') + '</p>';
       say = win ? BS.winSay : BS.lose + ' Try again.'; }
   } else {
     const stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {};
@@ -672,6 +680,10 @@ function finish() {
   if (r.race === 'c1' && win) { let shown = false; const show = () => { if (shown) return; shown = true; endCard(r, html, say, win); };
     ui.innerHTML = '<div class="yd-walk"><button class="yd-plain" id="skip">Skip</button></div>'; $('#skip').onclick = show;
     W.clearWagons(); W.shot('arch'); W.walkIn(); W.cheer(); S.speak('The keystone is in! Here comes the family.'); setTimeout(show, 6500); return; }
+  if (r.race && r.race !== 'c1' && win) { let shown = false; const show = () => { if (shown) return; shown = true; endCard(r, html, say, win); };   /* M3 review 3 (story): the payoff happens in the yard before the card */
+    ui.innerHTML = '<div class="yd-walk"><button class="yd-plain" id="skip">Skip</button></div>'; $('#skip').onclick = show;
+    W.clearWagons(); W.shot('gate'); W.payoff(r.race === 'c00' ? 'cart' : r.race === 'c0' ? 'mule' : 'stone'); W.cheer();
+    S.speak(r.race === 'c00' ? 'The little cart is full! Off it goes.' : r.race === 'c0' ? 'The mule is ready! Off to work.' : 'The cornerstone is set!'); setTimeout(show, 5200); return; }
   endCard(r, html, say, win);
 }
 function endCard(r, html, say, win) {
