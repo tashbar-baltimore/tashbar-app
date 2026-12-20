@@ -1,0 +1,273 @@
+/* v2/app/games/river/world.js: THE RIVER of The River Run (2.0, seat G-WATER), in 3D (three.js, 2.0's own copy in v2/app/lib).
+   He rides the river boat from behind, down a valley river between pines and rocks, far peaks in the haze. Across the river float
+   the keeper's marker ropes: each rope IS a number line (a real rope, cork floats at every mark, plank boards with the numbers at the
+   labelled marks). The channels are lantern floats at their TRUE places on the rope; he steers through one.
+   The world never judges: the game tells it what happened (commit(lane, ok, rightLane, fast)).
+   Pictures and models named here (so v2/build.js copies them): /pics/game-tex-water.webp /pics/game-tex-meadow.webp
+   /pics/game-tex-gravel.webp /pics/game-tex-rope.webp /pics/game-tex-planks.webp /pics/game-tex-bark.webp /pics/game-tex-sand.webp
+   /pics/game-tex-lacquer.webp /models/game-boat-3.glb /models/game-pine-2.glb /models/game-rock-2.glb /models/game-peak-2.glb
+   /models/game-lantern-2.glb */
+if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');
+import * as THREE from '../../lib/three.module.min.js';
+import { GLTFLoader } from '../../lib/GLTFLoader.js';
+
+const MOODS = {   /* sky top, horizon, fog, sun colour and strength, hemi light, water tint, trees, rocks */
+  c1: { top: 0x3b78c9, hor: 0xd8e8f2, fog: 0xcfe2ea, sun: 0xfff2d8, sunI: 2.4, hemi: 1.1, water: 0x4f8fa0, trees: 0.9, rocks: 0.4 },
+  c2: { top: 0x4a6fb0, hor: 0xffdcb4, fog: 0xf0dccb, sun: 0xffcf98, sunI: 2.0, hemi: 0.95, water: 0x4a7d92, trees: 0.6, rocks: 0.8 },
+  c3: { top: 0x2f5f9e, hor: 0xd6e2ea, fog: 0xc4d3dc, sun: 0xf4f0e6, sunI: 1.6, hemi: 0.9, water: 0x3d6f80, trees: 0.4, rocks: 1.2 }
+};
+const RW = 9, RA = 7, WAIT = 12, AGROUND = 7.5;   /* AGROUND: a wrong channel's sand bar stops the boat here, every channel's number in view */   /* WAIT: how far before the rope the boat stops and waits for his choice (close enough to read every mark) */   /* the river's half width; the rope's half length (where 'lo' and 'hi' sit) */
+function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+
+export async function createWorld(canvas) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const pr = Math.min(window.devicePixelRatio || 1, 1.5); renderer.setPixelRatio(pr);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(56, 1, 0.1, 1400);
+  const texL = new THREE.TextureLoader();
+  function tex(u, rx, ry) { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); if (rx) t.repeat.set(rx, ry || rx); return t; }
+  const T = { water: tex('/pics/game-tex-water.webp', 4, 30), meadow: tex('/pics/game-tex-meadow.webp'), gravel: tex('/pics/game-tex-gravel.webp'), rope: tex('/pics/game-tex-rope.webp', 30, 1),
+    planks: tex('/pics/game-tex-planks.webp'), bark: tex('/pics/game-tex-bark.webp', 1, 3), sand: tex('/pics/game-tex-sand.webp', 2, 2), lacquer: tex('/pics/game-tex-lacquer.webp') };
+
+  /* ---------- sky and light ---------- */
+  const skyU = { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, glow: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3(0.35, 0.3, -1).normalize() } };
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1200, 32, 16), new THREE.ShaderMaterial({ uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false,
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 hor; uniform vec3 glow; uniform vec3 sunDir; varying vec3 vP; void main(){ float h = max(vP.y, 0.0); vec3 c = mix(hor, top, pow(h, 0.55)); float s = max(dot(vP, sunDir), 0.0); c += glow * (pow(s, 60.0) * 0.9 + pow(s, 6.0) * 0.18); if (vP.y < 0.0) c = hor; gl_FragColor = vec4(c, 1.0); }' }));
+  sky.renderOrder = -10; scene.add(sky);
+  const hemi = new THREE.HemisphereLight(0xe4efff, 0x8a9a6a, 1); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(30, 50, -40); scene.add(sun);
+  scene.fog = new THREE.Fog(0xcfe2ea, 50, 320);
+
+  /* ---------- the valley: banks rise from the water's edge, in chunks that stream past ---------- */
+  let M = MOODS.c1, Tr = 0;
+  function bankH(x, s) { const a = Math.abs(x); if (a < RW) return -1.2; const k = Math.min((a - RW) / 26, 1.5); return -1.2 + Math.pow(k, 1.4) * 18 + Math.sin(s * 0.05 + x * 0.3) * 0.8 * Math.min(1, (a - RW) / 4); }
+  const CL = 40, CN = 8, CW = 150;
+  const groundMat = new THREE.MeshStandardMaterial({ map: T.meadow, roughness: 0.95, vertexColors: true });
+  const chunks = [];
+  for (let c = 0; c < CN; c++) { const g = new THREE.PlaneGeometry(CW, CL, 60, 16); g.rotateX(-Math.PI / 2); g.translate(0, 0, -CL / 2);
+    g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+    const m = new THREE.Mesh(g, groundMat); m.userData.s0 = -1e9; scene.add(m); chunks.push(m); }
+  function buildChunk(m, s0) {
+    const g = m.geometry, p = g.attributes.position, uv = g.attributes.uv, col = g.attributes.color, base = m.userData.base || (m.userData.base = p.array.slice());
+    for (let i = 0; i < p.count; i++) { const x = base[i * 3], lz = base[i * 3 + 2], s = s0 - lz, y = bankH(x, s), a = Math.abs(x);
+      p.setY(i, y); uv.setXY(i, s / 9, x / 9);
+      const wet = a < RW + 2.2 ? 0.62 : a < RW + 4 ? 0.82 : 1;   /* the wet gravel edge, darker */
+      col.setXYZ(i, wet, wet * (a < RW + 3 ? 0.92 : 1), wet * (a < RW + 3 ? 0.8 : 0.9)); }
+    p.needsUpdate = true; uv.needsUpdate = true; col.needsUpdate = true; g.computeVertexNormals(); m.userData.s0 = s0; }
+  function placeChunks(force) { const first = Math.floor((Tr - 20) / CL) * CL, want = []; for (let c = 0; c < CN; c++) want.push(first + c * CL);
+    const free = chunks.filter(m => force || want.indexOf(m.userData.s0) < 0);
+    want.forEach(s0 => { if (!force && chunks.some(m => m.userData.s0 === s0)) return; const m = free.shift(); if (m) buildChunk(m, s0); });
+    chunks.forEach(m => { m.position.z = -(m.userData.s0 - Tr); }); }
+
+  /* ---------- the water: the painted water texture flowing toward him, with a gentle swell ---------- */
+  const waterMat = new THREE.MeshStandardMaterial({ map: T.water, color: 0x9fd0dc, roughness: 0.25, metalness: 0.15, transparent: true, opacity: 0.94 });
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(RW * 2 + 6, 340, 24, 60), waterMat); water.rotation.x = -Math.PI / 2; water.position.set(0, -0.05, -150); scene.add(water);
+  const wBase = water.geometry.attributes.position.array.slice();
+  const sandMat = new THREE.MeshStandardMaterial({ map: T.sand, color: 0xe9d6a8, roughness: 1, transparent: true, opacity: 0 });   /* a shallow sand bar, shown under a wrong channel */
+  const sandBar = new THREE.Mesh(new THREE.CircleGeometry(1.35, 24), sandMat); sandBar.rotation.x = -Math.PI / 2; scene.add(sandBar);
+
+  /* ---------- the shared painted models ---------- */
+  const gl = new GLTFLoader();
+  const loadGLB = u => new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null)));
+  const [boatS, pineS, rockS, peakS, lanS] = await Promise.all(['/models/game-boat-3.glb', '/models/game-pine-2.glb', '/models/game-rock-2.glb', '/models/game-peak-2.glb', '/models/game-lantern-2.glb'].map(loadGLB));
+  function fit(o, size) { if (!o) return null; const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()), k = size / Math.max(sz.x, sz.y, sz.z, 1e-3); o.scale.multiplyScalar(k); o.updateMatrixWorld(true);
+    const b2 = new THREE.Box3().setFromObject(o); o.position.y -= b2.min.y; o.position.x -= (b2.min.x + b2.max.x) / 2; o.position.z -= (b2.min.z + b2.max.z) / 2; const g = new THREE.Group(); g.add(o); return g; }
+  function instanced(root, n, size, tweak) {
+    const parts = []; if (!root) return { set() {}, hide() {}, done() {}, parts };
+    const g = fit(root, size); g.updateMatrixWorld(true);
+    g.traverse(o => { if (o.isMesh) { const mat = o.material.clone(); if (tweak) tweak(mat); const im = new THREE.InstancedMesh(o.geometry, mat, n); im.frustumCulled = false; scene.add(im); parts.push({ im, local: o.matrixWorld.clone() }); } });
+    const tmp = new THREE.Matrix4();
+    return { parts, set(i, m4) { parts.forEach(p => { tmp.multiplyMatrices(m4, p.local); p.im.setMatrixAt(i, tmp); }); }, done() { parts.forEach(p => { p.im.instanceMatrix.needsUpdate = true; }); },
+      hide(i) { tmp.makeScale(0, 0, 0); parts.forEach(p => p.im.setMatrixAt(i, tmp)); } };
+  }
+  const NP = 140, NR = 46;
+  const pines = instanced(pineS, NP, 1), rocks = instanced(rockS, NR, 1), peaks = instanced(peakS, 12, 1, m => { m.fog = false; });
+  const props = [];
+  function seedProps() { props.length = 0; const r = rnd(4321 + (M === MOODS.c2 ? 7 : M === MOODS.c3 ? 13 : 0));
+    for (let i = 0; i < NP; i++) { const side = r() < 0.5 ? -1 : 1, x = side * (RW + 4 + Math.pow(r(), 0.8) * 44); props.push({ k: 'pine', i, x, s: Tr - 15 + r() * 300, sc: 5 + r() * 6, rot: r() * 6.28, on: r() < M.trees }); }
+    for (let i = 0; i < NR; i++) { const side = r() < 0.5 ? -1 : 1, edge = r() < 0.5, x = side * (edge ? RW + 0.4 + r() * 1.6 : RW + 3 + r() * 30); props.push({ k: 'rock', i, x, s: Tr - 15 + r() * 300, sc: edge ? 1.2 + r() * 1.6 : 1.5 + r() * 4, rot: r() * 6.28, on: r() < M.rocks + 0.1 }); }
+    for (let i = 0; i < 12; i++) { const a = -1.25 + i * 0.23 + r() * 0.1; props.push({ k: 'peak', i, far: true, x: Math.sin(a) * 520, z: -Math.cos(a) * 520, sc: 120 + r() * 120, rot: r() * 6.28, on: true }); } }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+  function placeProps() {
+    for (const p of props) {
+      if (!p.far && p.s < Tr - 20) p.s += 300;   /* passed: it moves far ahead again */
+      const set = p.k === 'pine' ? pines : p.k === 'rock' ? rocks : peaks;
+      if (!p.on) { set.hide(p.i); continue; }
+      const z = p.far ? p.z : -(p.s - Tr), y = p.far ? -12 : bankH(p.x, p.s) - (p.k === 'rock' ? 0.3 : 0.1);
+      e.set(0, p.rot, 0); q.setFromEuler(e); v3.set(p.x, y, z); s3.set(p.sc, p.sc, p.sc); m4.compose(v3, q, s3); set.set(p.i, m4);
+    }
+    pines.done(); rocks.done(); peaks.done();
+  }
+
+  /* ---------- the boat, from behind ---------- */
+  const boat = fit(boatS, 4.2) || new THREE.Group(); scene.add(boat);
+  boat.rotation.y = Math.PI;   /* the model's bow is toward +z: turn it to face down the river (-z) */
+  const boatRoot = new THREE.Group(); boatRoot.add(boat); scene.add(boatRoot);
+  /* the wake: foam drops behind and beside the boat */
+  const NW = 160, wakeG = new THREE.BufferGeometry(), wakeP = new Float32Array(NW * 3), wakeV = []; for (let i = 0; i < NW; i++) wakeV.push({ x: 0, y: -5, z: 0, vx: 0, vz: 0, life: 0 });
+  wakeG.setAttribute('position', new THREE.BufferAttribute(wakeP, 3));
+  const wake = new THREE.Points(wakeG, new THREE.PointsMaterial({ color: 0xffffff, size: 0.22, transparent: true, opacity: 0.85, depthWrite: false })); scene.add(wake);
+  let wakeI = 0; function foam(x, z, n, spread, up) { for (let k = 0; k < n; k++) { const w = wakeV[wakeI++ % NW]; w.x = x + (Math.random() - 0.5) * spread; w.z = z + Math.random() * 0.5; w.y = 0.05; w.vx = (Math.random() - 0.5) * spread * 1.5; w.vz = 2 + Math.random() * 2; w.vy = (up || 0) * (0.5 + Math.random()); w.life = 0.6 + Math.random() * 0.6; } }
+
+  /* ---------- driftwood: logs that float down between ropes; steer around them (the second job) ---------- */
+  const logMat = new THREE.MeshStandardMaterial({ map: T.bark, roughness: 0.9 });
+  const logs = []; for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 3.2, 12), logMat); m.rotation.z = Math.PI / 2; m.visible = false; scene.add(m); logs.push({ m, s: 0, x: 0, live: false, hit: false }); }
+
+  /* ---------- the marker rope: a number line across the river ---------- */
+  function boardTex(label, w, h, big, edge) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+    g.fillStyle = '#f6ecd2'; g.fillRect(0, 0, w, h); g.strokeStyle = edge || '#6b4a22'; g.lineWidth = edge ? h * 0.12 : Math.max(6, h * 0.06); g.strokeRect(g.lineWidth / 2, g.lineWidth / 2, w - g.lineWidth, h - g.lineWidth);
+    drawNum(g, label, w / 2, h / 2, h * (big ? 0.62 : 0.6), '#2b1a08', w * 0.84);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+  /* a number as written: 3/4 stacked, 2 1/4 with a stacked part, 0.45 plain */
+  function drawNum(g, s, cx, cy, size, col, maxW) {
+    g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const m = /^(-?\d+ )?(-?\d+)\/(\d+)$/.exec(String(s));
+    if (!m) { g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; const tw = g.measureText(s).width; if (maxW && tw > maxW) { size *= maxW / tw; g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; } g.fillText(s, cx, cy + size * 0.04); return; }
+    const fs = size * 0.56, whole = m[1] ? m[1].trim() : '';
+    g.font = '900 ' + fs + 'px Andika, system-ui, sans-serif';
+    const fw = Math.max(g.measureText(m[2]).width, g.measureText(m[3]).width);
+    let x = cx;
+    if (whole) { g.font = '900 ' + size * 0.8 + 'px Andika, system-ui, sans-serif'; const ww = g.measureText(whole).width; x = cx + (ww + 8) / 2; g.fillText(whole, cx - (fw + 8) / 2, cy + size * 0.03); g.font = '900 ' + fs + 'px Andika, system-ui, sans-serif'; }
+    g.fillText(m[2], x, cy - fs * 0.52); g.fillText(m[3], x, cy + fs * 0.6); g.fillRect(x - fw / 2 - 4, cy - size * 0.04, fw + 8, Math.max(4, size * 0.07));
+  }
+  const ropeMat = new THREE.MeshStandardMaterial({ map: T.rope, color: 0xd9b98a, roughness: 0.9, transparent: true });
+  const corkMat = new THREE.MeshStandardMaterial({ map: T.lacquer, color: 0xd8442e, roughness: 0.6, transparent: true });
+  const floatMat = new THREE.MeshStandardMaterial({ map: T.planks, color: 0xffffff, roughness: 0.8, transparent: true });
+  const lanTpl = lanS ? fit(lanS, 1.9) : null;
+  let G = null;   /* the gate (rope) coming: { s, item, group, lanes: [{ x, v, key, label }], chosen, done, mist } */
+  function xOf(v, line) { return -RA + (v - line.lo) / (line.hi - line.lo) * RA * 2; }
+  function spawnGate(it) {
+    if (G) killGate();
+    const g = new THREE.Group(), line = it.line, s = Tr + 52;
+    /* the rope itself, slack between two posts on the banks */
+    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-RW - 2, 1.2, 0), new THREE.Vector3(-RA - 0.6, 0.35, 0), new THREE.Vector3(0, 0.28, 0), new THREE.Vector3(RA + 0.6, 0.35, 0), new THREE.Vector3(RW + 2, 1.2, 0)]);
+    const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.1, 6, false), ropeMat.clone()); g.add(rope);
+    [-1, 1].forEach(sd => { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 2.6, 8), logMat); post.position.set(sd * (RW + 2), 0.3, 0); g.add(post); });
+    /* a cork float at every mark; a plank board with the number at every labelled mark */
+    const corks = [], boards = [];
+    const n = Math.round((line.hi - line.lo) / line.tick);
+    for (let k = 0; k <= n && n <= 40; k++) { const v = line.lo + k * line.tick, lab = line.marks.find(m => Math.abs(m.v - v) < 1e-9);
+      const ck = new THREE.Mesh(new THREE.CylinderGeometry(lab ? 0.3 : 0.2, lab ? 0.3 : 0.2, lab ? 0.7 : 0.5, 12), corkMat.clone()); ck.rotation.x = Math.PI / 2; ck.position.set(xOf(v, line), 0.3, 0); g.add(ck); corks.push(ck);
+      if (lab) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(lab.label, 300, 210), transparent: true })); b.scale.setScalar(BS()); b.position.set(xOf(v, line), 1.2 + 0.7 * BS(), 0.05); g.add(b); boards.push(b);
+        const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 6), logMat); stick.position.set(xOf(v, line), 0.9, 0); g.add(stick); } }
+    /* the channels: a lantern float on each side of the channel; 'pick' channels carry a board with the number */
+    const lanes = it.gates.map((c, i) => ({ key: c.key, label: c.label, v: c.v, x: it.kind === 'pick' ? [-4.6, 0, 4.6][i] : xOf(c.v, line) }));
+    const lanG = lanes.map(l => { const lg = new THREE.Group(); lg.position.x = l.x;
+      [-0.75, 0.75].forEach(dx => { const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.46, 0.6, 14), floatMat); fl.position.set(dx, 0.15, 0.3); lg.add(fl);
+        if (lanTpl) { const L = lanTpl.clone(); L.position.set(dx, 0.45, 0.3); lg.add(L); } });
+      if (it.kind === 'pick') { const b = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 360, 240, true), transparent: true })); b.position.set(0, 2.9, 0.3); lg.add(b); l.board = b; }
+      g.add(lg); return lg; });
+    g.position.z = -(s - Tr); scene.add(g);
+    sandMat.opacity = 0;
+    G = { s, it, group: g, rope, corks, boards, lanes, lanG, chosen: -1, done: false, near: false, mist: it.kind === 'pick' ? 1 : 0, tags: [], line };
+    setMist(G.mist);
+    return lanes.length;
+  }
+  function setMist(k) { if (!G) return; const o = 1 - k * 0.85; G.rope.material.opacity = o; G.corks.forEach(c => { c.material.opacity = o; }); G.boards.forEach(b => { b.material.opacity = o; }); }
+  function killGate() { if (!G) return; scene.remove(G.group); G.group.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map && o.material.map.isCanvasTexture) o.material.map.dispose(); }); G = null; }
+  /* after he steers: every channel slides to its true place on the rope and shows its number (the rope teaches) */
+  function reveal(rightLane) {
+    if (!G) return; const line = G.line;
+    G.lanes.forEach((l, i) => { l.to = xOf(l.v, line);
+      const t = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 300, 210, false, i === rightLane ? '#2e9b47' : i === G.chosen ? '#c8452f' : null), transparent: true, opacity: 0, depthTest: false }));
+      t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(0, 1.9 + BS() * (1.4 + (i % 2) * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
+      t.userData.right = i === rightLane; });
+    G.reveal = 0;
+  }
+
+  /* ---------- the run ---------- */
+  const st = { speed: 0, want: 10, ride: false, paused: false, x: 0, xTo: 0, bump: 0, slow: 0, zoom: 0, frames: 0, clock: 0, calm: false, rapids: 0, rapidsTo: 0 };
+  let onNear = () => {}, onPass = () => {}, onBump = () => {};
+  function setMood(ch) { M = MOODS[ch] || MOODS.c1; skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); skyU.glow.value.setHex(M.sun); scene.fog.color.setHex(M.fog);
+    sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; waterMat.color.setHex(M.water).lerp(new THREE.Color(0xffffff), 0.45); seedProps(); placeChunks(true); }
+  function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = w / h < 0.8 ? 70 : 56; camera.updateProjectionMatrix();
+    /* the whole rope (both banks' boards) in view when the boat waits at it, also on a narrow phone: pull the camera back */
+    const half = Math.tan(camera.fov * Math.PI / 360) * camera.aspect, need = (RA + 1.6) / half;
+    cam.k = Math.max(1, (need - AGROUND) / 9.5); cam.fx = camera.aspect < 0.8 ? 0.15 : 0.7; }
+  const cam = { k: 1, fx: 0.7 };
+  const BS = () => Math.min(1.7, Math.pow(cam.k, 0.9));   /* boards grow when the camera pulls back (a phone), so the numbers stay readable */
+  addEventListener('resize', resize);
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; st.frames++;
+    if (!st.paused) {
+      st.clock += dt;
+      const hold = G && G.stuck && !G.freed ? 0 : G && !G.done && G.chosen < 0 ? Math.max(0.08, Math.min(1, (G.s - Tr - WAIT) / 18)) : 1;   /* he has not steered yet: the boat eases up to the rope and waits */
+      st.rapids += (st.rapidsTo - st.rapids) * Math.min(1, dt * 0.8);
+      const target = st.ride ? st.want * (1 + st.rapids * 0.35) * hold * (st.slow > 0 ? 0.35 : 1) * (st.zoom > 0 ? 1.6 : 1) : 0;
+      st.speed += (target - st.speed) * Math.min(1, dt * (st.slow > 0 ? 6 : 1.6));
+      st.slow -= dt; st.zoom -= dt;
+      Tr += st.speed * dt;
+      st.x += (st.xTo - st.x) * Math.min(1, dt * 3.2);
+      /* the gate: armed when near enough to read; passed when the boat reaches the rope */
+      if (G && !G.done) { const d = G.s - Tr;
+        if (!G.near && d < 30) { G.near = true; onNear(); }
+        if (G.chosen >= 0 && G.ok && d <= 0.5) { G.done = true; onPass(true); }
+        if (G.chosen >= 0 && !G.ok && d <= AGROUND) { G.done = true; G.stuck = true; Tr = G.s - AGROUND; st.speed = 0; st.bump = 0.6; foam(st.x, -1.2, 30, 2.2, 1.4); onPass(false); } }
+      if (G && G.stuck && !G.freed) { Tr = G.s - AGROUND; st.speed = 0; }
+      if (G && !G.done && G.chosen < 0 && G.s - Tr < WAIT) { Tr = G.s - WAIT; st.speed = 0; }
+      if (G) { G.group.position.z = -(G.s - Tr);
+        if (G.reveal != null && G.reveal < 1) { G.reveal = Math.min(1, G.reveal + dt * 1.4); setMist((G.mist || 0) * (1 - G.reveal));
+          G.lanes.forEach((l, i) => { G.lanG[i].position.x += (l.to - G.lanG[i].position.x) * Math.min(1, dt * 4); G.tags[i].material.opacity = Math.min(1, G.reveal * 1.6); }); }
+        if (G.s - Tr < -14) killGate(); }
+      /* logs */
+      for (const L of logs) { if (!L.live) continue; const d = L.s - Tr; L.m.position.set(L.x + Math.sin(st.clock * 0.7 + L.s) * 0.3, -0.05 + Math.sin(st.clock * 2 + L.s) * 0.05, -d); L.m.rotation.y = Math.sin(L.s) * 0.25;
+        if (!L.hit && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 2.1) { L.hit = true; st.slow = 0.9; st.bump = 0.5; foam(st.x, -1, 30, 2, 1.2); onBump(true); }
+        if (!L.hit && d < -1.2 && !L.told) { L.told = true; onBump(false); }
+        if (d < -12) { L.live = false; L.m.visible = false; } }
+      placeChunks(false); placeProps();
+      /* water flows toward him and swells */
+      T.water.offset.y = -Tr / 340 * 30 * 1;
+      const wp = water.geometry.attributes.position; for (let i = 0; i < wp.count; i++) { const x = wBase[i * 3], y = wBase[i * 3 + 1]; wp.setZ(i, (Math.sin(x * 0.6 + st.clock * 1.6 + y * 0.2) * 0.07 + Math.sin(y * 0.35 - st.clock * 2.2) * 0.06) * (1 + st.rapids * 3.5)); }
+      if (st.rapids > 0.3 && Math.random() < st.rapids * 0.9) foam((Math.random() - 0.5) * RW * 1.8, -8 - Math.random() * 30, 6, 1.2, 0.8);   /* white water all over the rapids */
+      wp.needsUpdate = true;
+      /* the wake */
+      if (st.speed > 1) foam(st.x + (Math.random() < 0.5 ? -1 : 1) * 1.1, 1.6, st.speed > 9 ? 3 : 1, 0.4, 0);
+      for (let i = 0; i < NW; i++) { const w = wakeV[i]; if (w.life > 0) { w.life -= dt; w.x += w.vx * dt; w.z += (w.vz + st.speed * 0.2) * dt; w.y += (w.vy || 0) * dt; w.vy = (w.vy || 0) - 4 * dt; if (w.y < 0.02) { w.y = 0.02; w.vy = 0; } } else w.y = -5;
+        wakeP[i * 3] = w.x; wakeP[i * 3 + 1] = w.y; wakeP[i * 3 + 2] = w.z; }
+      wakeG.attributes.position.needsUpdate = true;
+      if (sandMat.opacity > 0 && G == null) sandMat.opacity = Math.max(0, sandMat.opacity - dt);
+      if (G && G.sandX != null) sandBar.position.set(G.sandX * 0.9, 0.02, G.group.position.z + AGROUND - 1.2);
+    }
+    /* the boat bobs and leans into its turn */
+    const lean = (st.xTo - st.x) * 0.08;
+    st.bump = Math.max(0, st.bump - dt);
+    boatRoot.position.set(st.x, Math.sin(st.clock * 2.4) * 0.06 + (st.bump > 0 ? Math.sin(st.bump * 40) * 0.08 : 0), 0);
+    boatRoot.rotation.set(Math.sin(st.clock * 1.7) * 0.02 + (st.zoom > 0 ? -0.04 : 0), 0, -lean + Math.sin(st.clock * 1.3) * 0.02);
+    camera.position.set(st.x * cam.fx, 4.4 * cam.k, 9.5 * cam.k); camera.lookAt(st.x * cam.fx * 0.7, 1.2, -16);
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  resize(); setMood('c1'); requestAnimationFrame(frame);
+
+  return {
+    setMood, resize,
+    speed(v) { st.want = v; }, ride(on) { st.ride = !!on; if (!on) st.speed = 0; }, calm(on) { st.calm = !!on; },
+    pause(on) { st.paused = !!on; last = performance.now(); }, isPaused: () => st.paused,
+    spawnGate, gatesUp: () => !!(G && !G.done && G.near), lanes: () => (G && !G.done ? G.lanes.length : 0), keys: () => (G ? G.lanes.map(l => l.key) : []),
+    /* he chose a lane: the boat steers there; on a wrong one the water is shallow (a sand bar shows) and the boat scrapes and slows */
+    commit(lane, ok, rightLane, fast) { if (!G || G.chosen >= 0) return; G.chosen = lane; G.ok = ok; st.xTo = G.lanes[lane].x * 0.98;
+      if (ok && fast) st.zoom = 1.4;
+      if (!ok) { G.sandX = G.lanes[lane].x; sandMat.opacity = 0.75; G.right = rightLane; }
+      else setTimeout(() => foam(st.x, -1, 40, 2.4, 2.2), 600);
+      reveal(rightLane); },
+    gateDist: () => (G ? G.s - Tr : null),
+    /* after a miss: he rows off the sand and through the right channel (no new answer: the game already counted the miss) */
+    free() { if (!G || !G.stuck || G.freed) return; G.freed = true; st.xTo = G.lanes[G.right].x * 0.98; st.slow = 0.8; },
+    laneAt(cx) { if (!G || G.done) return -1; let best = -1, bd = 1e9; G.lanes.forEach((l, i) => { const p = screenAt(G.lanG[i].position.x, G.group.position.z); const d = Math.abs(p.x - cx); if (d < bd) { bd = d; best = i; } }); return best; },
+    screenOf(i) { if (!G || !G.lanG[i]) return null; return screenAt(G.lanG[i].position.x, G.group.position.z); },
+    boatScreen() { return screenAt(st.x, -1); },
+    steer(dir) { if (G && G.chosen < 0 && G.near) return false; st.xTo = Math.max(-RW + 2, Math.min(RW - 2, st.xTo + dir * 3)); return true; },
+    log() { if (st.calm) return false; const L = logs.find(l => !l.live); if (!L) return false; L.live = true; L.hit = false; L.told = false; L.s = Tr + 46; L.x = Math.max(-RW + 2.5, Math.min(RW - 2.5, st.x + (Math.random() < 0.5 ? -1 : 1) * Math.random() * 1.2)); L.m.visible = true; return true; },
+    logAhead: () => logs.some(l => l.live && l.s - Tr > -1),
+    onNear(f) { onNear = f; }, onPass(f) { onPass = f; }, onBump(f) { onBump = f; },
+    clock: () => st.clock, zooming: () => st.zoom > 0,
+    /* the rapids (the run's last stretch): faster water, white caps, the sky darker */
+    rapids(on) { st.rapidsTo = on ? 1 : 0; const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x8c9aa6), 0.45); scene.fog.color.copy(c); skyU.hor.value.setHex(M.hor); if (on) skyU.hor.value.lerp(new THREE.Color(0x9aa8b4), 0.4); },
+    stats: () => ({ frames: st.frames, speed: st.speed, Tr, x: st.x, lanes: G ? G.lanes.map(l => ({ key: l.key, x: l.x })) : [], chosen: G ? G.chosen : -1, boat: !!boatS, models: [boatS, pineS, rockS, peakS, lanS].map(Boolean) })
+  };
+  function screenAt(x, z) { const p = new THREE.Vector3(x, 0.5, z).project(camera), r = canvas.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height }; }
+}
