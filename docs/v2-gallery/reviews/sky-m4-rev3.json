@@ -1,0 +1,66 @@
+{
+ "batch": "SKY-M4 re-review (rev3): places per chapter, Star Bridge night, stand-in payoffs out, the same mistake twice brings the teaching back; F2 pairs; ingredient 11",
+ "reviewer": "fresh agent (built none of the Sky Bridges)",
+ "date": "2026-12-20",
+ "kind": "great-games review",
+ "how": "Played the built site (localhost:8765, branch claude/v2-all, 97 levels) with Playwright at device scale 1 and looked at every screenshot (scratchpad rev3/). Roads, all from bridge 1 to the end card, with wrong answers on purpose: EQ c1 1366 (2 wrong, teach card shown); D0 c6 390 (2 wrong on the same share fact, teach card shown); AZ c8 1366 (1 wrong); PU c8 390 (2 wrong); F7 c9 1366 (2 wrong, one a 'Fix it' on a beam that fitted); FN c10 390 (2 wrong of different kinds); SL c10 1366 (2 wrong); PY c11 1366 (2 wrong, teach card) and 390 (2 wrong, teach card on Distance); TW2 c11 1366 (the finale road, all right); OE, PT 1366 and EL 390 for the pairs; PY opened inside an iframe with from=lesson (teach card shows 'Back to the lesson'). Pairs: read each lesson's source (g1-math/eqs, g2-math/num1, g3-math/pat1, g3-math/time3, g6-math/area7, g6-math/pct7, g8-math/pyth9: its skill line, level names, number ranges, worked examples and the mistake it meets) and the level's items in bank.js, then played the level. Correctness: worked 29 cards by hand across EQ, D0, AZ, PU, F7, FN, SL, PY, EL, TW2, PT and review cards (12 − 3 = 4 + 5; ? − 9 = 6 + 6 is 21; trapezoid 9 and 13, height 4 is 44; 2 ÷ 1/8 = 16; 2⅖ × 5 = 12; jar 1 has 5, 3 more each, jar 20 = 62; (1, 5) to (9, 20) = 17; tank 15 L at 2 min, 29 L at 4 min = 7 a minute; 5:55 + 21 min = 6:16; zoo : museum 3 : 5 of 40 = 15; diver −18 up 7 = −11; $1,000 at 3% for 2 years = $60; ...): all keys right.",
+ "scores": {
+  "story": 3,
+  "suspense": 4,
+  "movement": 4,
+  "graphics": 4,
+  "feel": 4,
+  "mistakes": 4,
+  "new": 4,
+  "progress": 4,
+  "sound": 4,
+  "skill": 4,
+  "teaches": 3
+ },
+ "pairs": {
+  "EQ": { "lesson": "g1-math/eqs", "score": 3, "why": "Same idea (both sides must be the same; the lesson's Level 2 'a + b = c + ?' is the game's first card group), but not the same numbers or the same skill: the lesson stays at sums to 10, addition only, and its main job is checking true or false; the game goes to 18 and 21, adds subtraction (12 − 3 = 4 + ?) and the unknown first (? − 9 = 6 + 6), which the lesson never teaches, and never asks true or false. A boy who just passed the lesson meets three new things on the first road.", "change": "Make EQ the lesson's range and skill: sums to 10, + on both sides, the ? on either side, and a 'True or not?' check move; put subtraction, teens and the start unknown in an EQ2 rung that opens after EQ." },
+  "OE": { "lesson": "g2-math/num1", "score": 3, "why": "The lesson teaches telling odd or even (make pairs, doubles, look at the ones digit, numbers to 99). The game's cards are next even number, socks to pairs, the even number between two odds, and 'Double 7': related, but no card asks him to decide if a number is odd or even, and 'Double n' is an addition fact. The lesson's mistake (Naftali says 7 is even; 'look at the ones') never comes up.", "change": "Make the cards need the decision: pick moves 'Which is odd? 34, 47, 52', '58 socks: left over = ?' (0 or 1), 'The ones digit of 73 says odd: 73 + 1 is ?', and use the lesson's slip (calling an odd number even) as the friend's beam." },
+  "PT": { "lesson": "g3-math/pat1", "score": 4, "why": "Same skill (find the rule and use it), same small numbers, the missing-in-the-middle card and add-k rules match the lesson's Level 2; the 'Rule × 2' cards go a little past the lesson but say the rule out loud. The lesson's 9s and number-chart stripes are not in the game (fine for a number road)." },
+  "EL": { "lesson": "g3-math/time3", "score": 4, "why": "The lesson's Level 3 (how long, hop to the hour) and its mistake met head-on (3:50 to 4:10 is not 60; an hour is 60, not 100) are the game's cards and slips; ends of the form 'Ends 4:?' keep answers whole. Reading a clock to the minute (Levels 1-2) is not in the game." },
+  "AZ": { "lesson": "g6-math/area7", "score": 4, "why": "Parallelogram (with the slant side as the trap), triangle, trapezoid and 'area 54, base 9, height?' are the lesson's levels and its 'What went wrong' (using the slant, forgetting ÷ 2). Circles (3.14) are left out to keep whole numbers; fine." },
+  "PU": { "lesson": "g6-math/pct7", "score": 4, "why": "Percent of a number, a sale price and maaser match the lesson's Level 1-2 and its mistake ($40 − 20); tax and best price are not in the game." },
+  "PY": { "lesson": "g8-math/pyth9", "score": 4, "why": "Long side, missing leg and distance on a grid are exactly the lesson's three levels with the same triples; the slip is the lesson's '6 + 8 = 14'. The teach card for a Distance miss gives only the legs steps and an example without saying 'across and up are the legs'." }
+ },
+ "verdict": "Needs work",
+ "wrong_answers": [],
+ "page_errors": [],
+ "below4": [
+  {
+   "ingredient": "1 story",
+   "why": "The chapter places are now real (see 7), and the off-style stand-ins are gone, but nothing replaced them: every road ends on the same daytime picture of four villagers cheering on a cliff (seen at the end of EQ c1 under 'The boys are in cheder!' with no cheder and no boys going in; of D0, FN, PY at 390 under 'The road is open! The villagers can cross.', including on the Star Bridge night chapter). The finale of the whole game (TW2, 'Every island is joined. The sky is one again!') is the title landscape with nobody in it. Most roads end on the generic line rather than a chapter step. The story is told, not shown.",
+   "one_change": "Get GAMES-SKY-7 in, finale first: c11 with every island joined and the villagers of every chapter with the boy and Reb Ezra, then c10 at night with the moon; until each arrives, end mid-chapter roads on a line about that chapter's goal instead of the generic 'The villagers can cross.'"
+  },
+  {
+   "ingredient": "11 it teaches",
+   "why": "Strong parts: every level is the lesson's skill typed as a beam length on 15 of 20 cards; REVIEW cards of earlier skills every 4 bridges; levels climb (second rungs for M2 skills); the same kind of miss twice does bring a teach card ('The same mistake again. Let's look at how.' with steps and an example, Keep building, and Back to the lesson when opened from a lesson: checked in an iframe with from=lesson). Weak parts: (a) a miss shows what, not why: the banner is 'N planks too long! <the card with the answer>' (e.g. '1 plank too long! Trapezoid: bases 6 and 10, height 4. Area = 32.'); the bank's own reason line for each card (it.w: 'Average the bases ...', 'Across 5, up 12: the legs ...', 'An hour is 60 minutes, not 100') is never put on screen. (b) 'The same mistake' is really 'the same kind of card missed twice': in EQ he picked a beam 10 planks too long on '3 + 1', then typed one short, and was told 'The same mistake again' with 'Adding 1? Start at 3. Count on 1 more.' and an unrelated near-doubles example ('6 + 7. Double 6 is 12 ...'). (c) Two of the seven pairs score 3 (EQ, OE), and TEACH-PRACTICE-DEEPEN counts a pair under 4 as a fail.",
+   "one_change": "On every miss put the card's own reason (it.w for written cards, missSay for facts) under the planks-short line, one plain line, and fire the teach card only when the same slip repeats (the same direction or the bank's known slip), with an example of that kind; then fix the EQ and OE levels as in pairs."
+  }
+ ],
+ "best20s": "FN on a phone in chapter 10: the Star Bridge is a real night from bridge 1, stars over the islands, lamps lit and dark grass, a friend says 'I built 28!' for 4 × 8 and he taps Fix it; then 'Jar 1 has 5 coins. Each jar has 3 more. Jar 20 has ?', three beams, 10 in a row and the storm falls back.",
+ "dullest20s": "The end of any road: the same four villagers on the same sunny cliff, the same 'The road is open! The villagers can cross.', whether it was the snow island, the gold stone citadel or the night of the Star Bridge.",
+ "notes": [
+  "Chapter places are now visible from bridge 1: c1 green day; c6 snow on the island tops; c8 gold stone tops and warm light; c9 pale tops (they read more as grey gravel than snow at 1366) under a violet sky; c10 a true starry night with lit lamps and dark islands (FN 390, SL 1366); c11 a warm sunset. The light reaches the islands and clouds, not just the sky. c7 (EL) and c11 (PY) look alike (orange sunset, green tops), and the island dressing is still the same cottages, pines, lamps and rocks in every chapter.",
+  "The Storm Gate banner says 'Night falls on the last bridges' but at that moment (EQ b16, 1366) the screen is still daylight; the '10 in a row! +$1.00' pop sits over the boy.",
+  "Cards marked AGAIN are sometimes a fact he never saw (missNow queues a second, new fact of the same level and it also shows AGAIN: PY390 '(0, 0) to (6, 8)', PU '8 ÷ 1', F7 '3 ÷ 1/4'). Say 'ONE MORE LIKE IT' or nothing for the new fact.",
+  "On the 'Who's right?' move, a wrong tap of a far-off beam can read oddly: SL 'A path: up 400 m, across 100 m' gave '296 planks too long!'.",
+  "At 390 Reb Ezra is cut off at the left edge on most bridges; the ? slot drops to its own line on long cards (readable).",
+  "Tapping Fix it on a beam that fitted ('It did fit!') counts as a miss but never counts toward the teach card; fine.",
+  "No page errors and no console errors on any road at either size. Sound not heard (headless); scored from the code and earlier reviews. 60 fps not measurable here.",
+  "Wrong-on-purpose test not re-run in full this time (rev2 passed it; the miss path has not changed except the teach card, which waits with the storm stopped)."
+ ],
+ "screens": [
+  "rev3/EQ-1366-intro,b1,b4,b12,b18,miss1,miss2,teach1,end",
+  "rev3/D0-390-intro,b1,b9,b17,miss1,miss2,teach1,end",
+  "rev3/AZ-1366-intro,b1,b10,b18,miss1,end",
+  "rev3/PU-390-intro,b1,b12,miss1,miss2,end",
+  "rev3/F7-1366-intro,b1,b8,b17,miss1,end",
+  "rev3/FN-390-*, SL-1366-*",
+  "rev3/PY-1366-*, PY-390-* (teach1), from-intro, from-teach (Back to the lesson)",
+  "rev3/TW2-1366-end (finale), OE-1366-*, PT-1366-*, EL-390-*"
+ ]
+}

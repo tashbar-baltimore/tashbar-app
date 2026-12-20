@@ -865,25 +865,36 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
      PT (g3 pat1) in c5, EL (g3 time3) in c7 (seat M2 builds the levels for its own new Grade 6-8 lessons). Each slip is the lesson's own mistake (its oops line). Whole-number answers only. */
   (function () {
   var X = '\u00d7', D = '\u00f7', M = '\u2212';
+  /* rev3 pair: EQ is the lesson's own range (sums to 10, + on both sides, check it, fix it); EQ2 climbs (teens, take away, the blank first) */
   EX7.EQ = function () { var o = [];
-    [[4, 5, 3], [6, 7, 8], [5, 8, 9], [9, 3, 7], [7, 7, 6], [8, 6, 5]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a + b;
-      o.push([s - c, 0, a + ' + ' + b + ' = ' + c + ' + {in}', a + ' plus ' + b + ' equals ' + c + ' plus what?', 'Both sides must be the same. ' + a + ' + ' + b + ' = ' + s + '. ' + c + ' + ' + (s - c) + ' = ' + s + ' too.', s]); });
-    [[3, 9, 5], [8, 4, 7], [6, 9, 4], [7, 5, 9], [9, 9, 10], [5, 6, 2]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a + b;
-      o.push([s - c, 0, a + ' + ' + b + ' = {in} + ' + c, a + ' plus ' + b + ' equals what plus ' + c + '?', 'Both sides must be the same. ' + a + ' + ' + b + ' = ' + s + '. ' + (s - c) + ' + ' + c + ' = ' + s + ' too.', s]); });
-    [[12, 3, 4], [15, 6, 2], [14, 5, 6], [13, 4, 3], [17, 8, 5], [16, 7, 4]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a - b;
-      o.push([s - c, 0, a + ' ' + M + ' ' + b + ' = ' + c + ' + {in}', a + ' take away ' + b + ' equals ' + c + ' plus what?', 'Both sides must be the same. ' + a + ' ' + M + ' ' + b + ' = ' + s + '. ' + c + ' + ' + (s - c) + ' = ' + s + ' too.', s]); });
-    [[2, 9, 5], [3, 8, 6], [4, 7, 2], [6, 6, 9], [5, 9, 8], [1, 9, 4]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a + b;
-      o.push([s + c, 0, '{in} ' + M + ' ' + c + ' = ' + a + ' + ' + b, 'What take away ' + c + ' equals ' + a + ' plus ' + b + '?', 'Both sides must be the same. ' + a + ' + ' + b + ' = ' + s + '. ' + (s + c) + ' ' + M + ' ' + c + ' = ' + s + ' too.', s]); });
+    [[4, 3, 5], [6, 2, 3], [5, 4, 7], [3, 3, 2], [7, 1, 4], [2, 6, 5]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a + b;
+      o.push([s - c, 0, a + ' + ' + b + ' = ' + c + ' + {in}', a + ' plus ' + b + ' is the same as ' + c + ' plus what?', 'Both sides must be the same. ' + a + ' + ' + b + ' = ' + s + '. ' + c + ' + ' + (s - c) + ' = ' + s + ' too.', s]); });
+    [[5, 3, 2], [6, 4, 7], [2, 7, 3], [4, 4, 6], [8, 1, 5], [3, 6, 1]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a + b;
+      o.push([s - c, 0, a + ' + ' + b + ' = {in} + ' + c, a + ' plus ' + b + ' is the same as what plus ' + c + '?', 'Both sides must be the same. ' + a + ' + ' + b + ' = ' + s + '. ' + (s - c) + ' + ' + c + ' = ' + s + ' too.', s]); });
+    [[7, 3, 6, 4], [5, 4, 2, 7], [6, 2, 3, 5], [8, 2, 5, 5], [4, 5, 6, 3], [3, 4, 1, 6]].forEach(function (x) { var s = x[0] + x[1];
+      o.push([s, 0, 'Check: ' + x[0] + ' + ' + x[1] + ' = ' + x[2] + ' + ' + x[3] + '. Each side = {in}', 'Is ' + x[0] + ' plus ' + x[1] + ' the same as ' + x[2] + ' plus ' + x[3] + '? How much is each side?', x[0] + ' + ' + x[1] + ' = ' + s + '. ' + x[2] + ' + ' + x[3] + ' = ' + s + '. The same: it is true.', s + x[2] + x[3]]); });
+    [[8, 1, 4, 4], [6, 3, 5, 3], [7, 2, 4, 3], [5, 5, 6, 3], [4, 4, 3, 4], [6, 1, 2, 4]].forEach(function (x) { var s = x[0] + x[1], f = s - x[2];
+      o.push([f, 0, x[0] + ' + ' + x[1] + ' = ' + x[2] + ' + ' + x[3] + ' is not true. Fix it: ' + x[0] + ' + ' + x[1] + ' = ' + x[2] + ' + {in}', 'This is not true. Change the last number so both sides are the same.', x[0] + ' + ' + x[1] + ' = ' + s + ', but ' + x[2] + ' + ' + x[3] + ' = ' + (x[2] + x[3]) + '. ' + x[2] + ' + ' + f + ' = ' + s + '.', x[3]]); });
     return o; };
+  var M2 = '\u2212';
+  EX7.EQ2 = function () { var o = [];
+    [[6, 7, 8], [5, 8, 9], [9, 3, 7], [7, 7, 6], [8, 6, 5], [9, 9, 10]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a + b;
+      o.push([s - c, 0, a + ' + ' + b + ' = ' + c + ' + {in}', a + ' plus ' + b + ' is the same as ' + c + ' plus what?', 'Both sides must be the same. ' + a + ' + ' + b + ' = ' + s + '. ' + c + ' + ' + (s - c) + ' = ' + s + ' too.', s]); });
+    [[12, 3, 4], [15, 6, 2], [14, 5, 6], [13, 4, 3], [17, 8, 5], [16, 7, 4]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a - b;
+      o.push([s - c, 0, a + ' ' + M2 + ' ' + b + ' = ' + c + ' + {in}', a + ' take away ' + b + ' is the same as ' + c + ' plus what?', 'Both sides must be the same. ' + a + ' ' + M2 + ' ' + b + ' = ' + s + '. ' + c + ' + ' + (s - c) + ' = ' + s + ' too.', s]); });
+    [[2, 9, 5], [3, 8, 6], [4, 7, 2], [6, 6, 9], [5, 9, 8], [1, 9, 4]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a + b;
+      o.push([s + c, 0, '{in} ' + M2 + ' ' + c + ' = ' + a + ' + ' + b, 'What take away ' + c + ' is the same as ' + a + ' plus ' + b + '?', 'Both sides must be the same. ' + a + ' + ' + b + ' = ' + s + '. ' + (s + c) + ' ' + M2 + ' ' + c + ' = ' + s + ' too.', s]); });
+    return o; };
+  /* rev3 pair: OE asks him to DECIDE odd or even, the lesson's three ways: pairs, counting by 2s, the ones digit. The slip: calling odd even. */
   EX7.OE = function () { var o = [];
-    [17, 9, 23, 31, 45, 13].forEach(function (n) {
-      o.push([n + 1, 0, n + ' is odd. The next even number = {in}', n + ' is odd. What is the next even number?', 'Odd and even take turns: ' + n + ' odd, ' + (n + 1) + ' even.', n + 2]); });
-    [14, 18, 10, 16, 20, 12].forEach(function (n) {
-      o.push([n / 2, 0, n + ' socks. Pairs = {in}', 'He has ' + n + ' socks. How many pairs can he make?', 'A pair is 2. ' + n + ' ' + D + ' 2 = ' + n / 2 + ' pairs, none left over: ' + n + ' is even.', n]); });
-    [[15, 17], [21, 23], [37, 39], [11, 13], [27, 29], [43, 45]].forEach(function (x) {
-      o.push([x[0] + 1, 0, 'The even number between ' + x[0] + ' and ' + x[1] + ' = {in}', 'Which even number is between ' + x[0] + ' and ' + x[1] + '?', 'Odd, even, odd: ' + x[0] + ', ' + (x[0] + 1) + ', ' + x[1] + '.', x[1] + 1]); });
-    [6, 8, 7, 9, 5, 12].forEach(function (n) {
-      o.push([2 * n, 0, 'Double ' + n + ' = {in}', 'What is double ' + n + '?', n + ' + ' + n + ' = ' + 2 * n + '. A double is always even.', 2 * n + 1]); });
+    [[14, 17, 12], [9, 16, 10], [18, 20, 13], [6, 11, 8], [15, 4, 2], [12, 10, 19]].forEach(function (x) { var odd = x.filter(function (n) { return n % 2; })[0], ev = x.filter(function (n) { return !(n % 2); })[0];
+      o.push([odd, 0, 'Which is odd? ' + x.join(', ') + '. Odd = {in}', 'Which number is odd: ' + x.join(', ') + '?', odd + ' makes ' + (odd - 1) / 2 + ' pairs and 1 left over: odd.', ev]); });
+    [[15, 7], [11, 5], [17, 8], [13, 6], [19, 9], [9, 4]].forEach(function (x) {
+      o.push([x[1], 0, x[0] + ' socks. Pairs = {in}', 'He has ' + x[0] + ' socks. How many pairs can he make?', x[0] + ' makes ' + x[1] + ' pairs and 1 left over. So ' + x[0] + ' is odd.', x[1] + 1]); });
+    [[37, 52, 41], [63, 25, 48], [74, 39, 15], [21, 33, 86], [59, 90, 77], [45, 13, 68]].forEach(function (x) { var ev = x.filter(function (n) { return !(n % 2); })[0], odd = x.filter(function (n) { return n % 2; })[0];
+      o.push([ev, 0, 'Which is even? ' + x.join(', ') + '. Even = {in}', 'Which number is even: ' + x.join(', ') + '?', 'Look at the ones: ' + ev % 10 + ' is even, so ' + ev + ' is even.', odd]); });
+    [[6, 8, 10], [11, 13, 15], [14, 16, 18], [3, 5, 7], [12, 14, 16], [9, 11, 13]].forEach(function (x) {
+      o.push([x[2] + 2, 0, 'Count by 2s: ' + x.join(', ') + ', {in}', 'Count by twos: ' + x.join(', ') + '. What comes next?', 'Add 2 each time: ' + x[2] + ' + 2 = ' + (x[2] + 2) + '. ' + (x[0] % 2 ? 'Odd' : 'Even') + ' numbers stay ' + (x[0] % 2 ? 'odd' : 'even') + '.', x[2] + 1]); });
     return o; };
   EX7.PT = function () { var o = [];
     [9, 6, 7, 8, 4, 12].forEach(function (k) {
@@ -906,7 +917,8 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       o.push([t, 0, hm(x[0], x[1]) + ' to ' + (x[0] + 1) + ':00. Minutes = {in}', 'From ' + hm(x[0], x[1]) + ' to ' + (x[0] + 1) + ' o\u2019clock. How many minutes?', 'An hour is 60 minutes: 60 ' + M + ' ' + x[1] + ' = ' + t + '.', 100 - x[1]]); });
     return o; };
   (function () { var at = function (id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return i + 1; throw new Error('Sky: no level ' + id); };
-    L.splice(at('A7'), 0, { id: 'EQ', ch: 'c1', op: 'ex', skill: 'MATH.OPS.L02.08', name: 'Make it true', items: EX7.EQ });
+    L.splice(at('A7'), 0, { id: 'EQ', ch: 'c1', op: 'ex', skill: 'MATH.OPS.L02.08', name: 'Make it true', items: EX7.EQ },
+      { id: 'EQ2', ch: 'c1', op: 'ex', skill: 'MATH.OPS.L02.08', name: 'Make it true: bigger', items: EX7.EQ2 });
     L.splice(at('FX'), 0, { id: 'OE', ch: 'c2', op: 'ex', skill: 'MATH.OPS.L03.11', name: 'Odd and even', items: EX7.OE });
     L.splice(at('MX'), 0, { id: 'PT', ch: 'c5', op: 'ex', skill: 'MATH.OPS.L04.10', name: 'Find the rule', items: EX7.PT });
     L.splice(at('UN'), 0, { id: 'EL', ch: 'c7', op: 'ex', skill: 'MATH.MEAS.L04.07', name: 'How long it takes', items: EX7.EL });
@@ -915,7 +927,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   var ans3 = sky.answer, duel3 = sky.duel;
   sky.answer = function (lv, d) { return EX7[lv] ? (d && isFinite(d[0]) ? Number(d[0]) : null) : ans3(lv, d); };
   sky.duel = function (lv, d) { if (!EX7[lv]) return duel3(lv, d);
-    var r = Number(d[0]), c = [d[5], r + 1, r - 1, r + 2, r - 2, r + 10], seen = {}, pool = []; seen[r] = 1;
+    var r = Number(d[0]), opts = /^Which is/.test(String(d[2])) ? String(d[2]).split('.')[0].match(/\d+/g).map(Number) : [], c = opts.filter(function (x) { return x !== r; }).concat([d[5], r + 1, r - 1, r + 2, r - 2, r + 10]), seen = {}, pool = []; seen[r] = 1;   /* rev3: a 'Which is odd?' card offers its own three numbers */
     c.forEach(function (x) { if (x != null && x > 0 && Math.floor(x) === x && !seen[x]) { seen[x] = 1; pool.push(x); } });
     return { q: String(d[2]).replace('{in}', '?'), o: pool.slice(0, 3).map(String) }; };   /* the likely mistake first: it is the friend's wrong beam in Who's right? */
 })();
@@ -939,9 +951,10 @@ window.SKYBANK = {
   choices: function (lv, i, k) { var d = BY[lv] && items(lv)[i], x = d ? G.duel(lv, d) : null, a = d ? G.answer(lv, d) : null; if (!x || a == null) return null;
     var o = x.o.slice(0, Math.max(1, (k || 3) - 1)).concat([String(a)]);
     var A = String(a), longest = o.every(function (v) { return v === A || v.length < A.length; });   /* G7c: the right beam is never the only long one */
-    if (longest && o.length > 2) { var n = Number(A), c = [n + 1, n - 1, n + 2, n - 2, n + 10, n - 10].map(String).filter(function (v) { return v.length === A.length && Number(v) > 0 && o.indexOf(v) < 0; });
+    if (longest && o.length > 2 && !/^Which is/.test(String(d[2]))) { var n = Number(A), c = [n + 1, n - 1, n + 2, n - 2, n + 10, n - 10].map(String).filter(function (v) { return v.length === A.length && Number(v) > 0 && o.indexOf(v) < 0; });
       if (c.length) o[o.length - 2] = c[Math.floor(Math.random() * c.length)]; }
     for (var j = o.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = o[j]; o[j] = o[r]; o[r] = t; } return o; },
+  slip: function (lv, i) { var d = BY[lv] && items(lv)[i]; return d && BY[lv].op === 'ex' && d[5] != null ? String(d[5]) : null; },   /* the lesson's own mistake on this card (rev3: the send-back fires when it comes twice) */
   judge: function (lv, i, sent) { var d = BY[lv] && items(lv)[i], a = d ? G.answer(lv, d) : null; if (a == null) return { ok: false, right: '' };
     return { ok: norm(sent) !== '' && norm(sent) === String(a), right: String(a) }; }
 };

@@ -43,6 +43,11 @@ const CHSTORY = {
   c10: ['The stars are out. The villages meet for Kiddush Levanah.', 'The villages bless the new moon together!'],
   c11: ['The orchard island is the last one cut off.', 'Every island is joined. The sky is one again!']
 };
+/* rev3 (story): a road that opens but does not end its chapter says how its own chapter's people are closer */
+const CHMID = { c1: 'One road closer to the cheder!', c2: 'The flour cart is one road closer!', c3: 'The woodcutters are one road closer to home!',
+  c4: 'The water is one road closer to the village!', c5: 'The chasan\u2019s family is one road closer!', c6: 'More people can reach the siyum!',
+  c7: 'The sheep are one road closer to home!', c8: 'The sefarim are one road closer to the shul!', c9: 'The esrog seller is one road closer!',
+  c10: 'One more village can come out under the stars!', c11: 'The orchard island is one road closer!' };
 /* M4 (GREAT-GAMES 7): each later chapter is a new place in the sky: its own light (day, gold, evening, a calm starry night) */
 /* SKY-M4 review (GREAT-GAMES 1): the chapter's payoff shows its own people. Library paintings for now; the painted set in the game's
    own style is ordered as GAMES-SKY-7 (docs/art-orders/GAMES-SKY-7.md): when it arrives, each line takes game-sky-pay-<chapter>. */
@@ -180,9 +185,9 @@ function pickRun(lv) {
   /* each level deals from its own shuffled deck: no fact twice in a run while a fact of that level is still unused (Doubles has 11) */
   const q = [], deck = {}, pick = id => { const d = deck[id] = deck[id] && deck[id].length ? deck[id] : shuffle([...Array(B.level(id).count).keys()]); return { lv: id, i: d.pop() }; };
   const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
-  const own = Math.min(RUN - nRev, L.count), mix = B.levels.slice(Math.max(0, L.n - 4), L.n);   /* F1 (M2 review rev2): a short level never repeats a card in one road: */
+  const own = Math.min(RUN - nRev, L.count), mix = B.levels.slice(0, L.n).filter(l => passed(l.id) || l.skill === L.skill).slice(-4);   /* M2 rev3: only skills he has passed, or rung 1 of this skill */   /* F1 (M2 review rev2): a short level never repeats a card in one road: */
   for (let k = 0; k < RUN - nRev; k++) q.push(k < own || !mix.length ? pick(lv) : Object.assign(pick(mix[k % mix.length].id), { review: true }));   /* the rest are earlier skills, mixed in */
-  if (own < RUN - nRev) { const tail = q.splice(own); tail.forEach((x, j) => q.splice(Math.min(q.length, 3 + j * 3), 0, x)); }
+  if (own < RUN - nRev && mix.length) { const tail = q.splice(own); tail.forEach((x, j) => q.splice(Math.min(q.length, 3 + j * 3), 0, x)); }
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(2 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
   return q.slice(0, RUN);
@@ -247,7 +252,7 @@ function next() {
   else if (crystal) { banner(R.practice ? 'A crystal! Answer fast to catch it.' : 'A crystal! Build it right to catch it.'); }
   if (n === 14) MUSIC.play('game-music-play');
   W.storm(true); W.shot('gap');
-  const sh = H.show(it), tag = again ? 'Again' : it.review ? 'Review' : B.level(it.lv).name;
+  const sh = H.show(it), tag = again ? (it.fresh ? 'One more like it' : 'Again') : it.review ? 'Review' : B.level(it.lv).name;
   /* the card counts the road's bridges (20), not the turns: a fact asked again is 'Again', not a new bridge (review 2); a phone shows the level name only */
   $('#card').innerHTML = '<div class="sk-q"><div class="sk-qt"><small>' + esc(tag) + (again ? '' : '<span class="sk-bn"> · Bridge ' + Math.min(R.k, R.q.length) + ' of ' + R.q.length + '</span>') + '</small><h2' + (String(it.t || '').length > 14 ? ' class="sk-long"' : '') + '>' + sh.html.replace('{in}', '<span class="sk-slot" id="slot">?</span>') + '</h2></div>' +
     '<button class="sk-hear" id="hear" aria-label="Hear it again">🔊</button><button class="sk-how" id="how">How to do it</button></div>'; requestAnimationFrame(crysPlace);
@@ -371,23 +376,26 @@ function missNow(it) {
   R.streak = 0; GKIT.sound('game-sfx-soft-miss', 0.55); GKIT.music.level(0); S.wrong($('#panel') || $('#card')); setTimeout(hud, 160); W.lose();
   const d = W.storm(true); W.storm(true, d - 1);
   if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* the same fact soon, then a new fact of the same level */
-    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
+    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: Object.assign(B.item(it.lv, j), { fresh: true }) }); }
   $('#panel').innerHTML = '';   /* the keypad steps aside so the whole fall shows, on a phone too */
   save();
 }
 /* after the fall and the climb back (or the teeter): one short line, then he builds it right (HoS 2026-12-16: "not a whole written text") */
 function miss(it, res) {
   missNow(it);
-  const mk = it.lv + ':' + H.kind(it); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it;   /* F1: the same mistake twice: after he builds it right, the teaching comes back */
+  const sl = B.slip ? B.slip(it.lv, it.i) : null, dd = Number(it.sent) - Number(it.right), how = sl != null && String(sl) === String(it.sent) ? 'slip' : (dd < 0 ? 'short' : 'long') + (Math.abs(dd) <= 2 ? Math.abs(dd) : Math.abs(dd) % 10 === 0 ? 'ten' : 'far');
+  const mk = it.lv + ':' + H.kind(it) + ':' + how; R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it;   /* rev3: the SAME mistake twice (the lesson's slip again, or off the same way), not just the same kind of card */   /* F1: the same mistake twice: after he builds it right, the teaching comes back */
   const a = it.right, short = Number(it.sent) < Number(a);
   const d = Math.abs(Number(a) - Number(it.sent)), cnt = isFinite(d) && d > 0 && Number.isInteger(d) ? d + (d === 1 ? ' plank ' : ' planks ') : '';   /* SKY-GDIR-2: say how many planks, so a 2-plank gap on a big fact is not missed */
   const what = cnt ? cnt + (short ? 'short! ' : 'too long! ') : (short ? 'Too short! ' : 'Too long! ');
   const line = (it.by ? it.by + '\u2019s beam: ' + (cnt ? what : what.toLowerCase()) : what) + H.fact(it, a) + '.';   /* at most 10 words (GKIT's miss rule) */
   const steps = H.steps(it), whyl = it.op === 'ex' && it.w ? it.w : (steps[0] || '');   /* F1 (M2 review rev2): the level's own why line shows under the card, by the fallen beam */
   fixMode(it, line, whyl);
-  S.speak(line.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' take away ') + ' ' + whyl.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' minus ') + ' Now you. Type ' + a + '.');
+  S.speak(sayMath(line) + ' ' + sayMath(whyl) + ' Now you. Type ' + a + '.');
 }
 /* after a miss HE builds it right: the fact stays on the card, he types the answer the WHY card showed, and only then the beam goes in */
+/* M2 rev3: a minus sign on a number is "minus"; " − " between two numbers is "take away" */
+function sayMath(t) { return String(t).replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/ − /g, ' take away ').replace(/−(?=\d)/g, ' minus ').replace(/−/g, ' minus '); }
 function fixMode(it, line, whyl) {
   R.fix = it; inp = '';
   const qt = $('#card .sk-qt'); if (qt && whyl) { const p = document.createElement('p'); p.className = 'sk-whyline'; p.textContent = whyl; qt.appendChild(p); } requestAnimationFrame(crysPlace);
@@ -444,7 +452,7 @@ function finish() {
   const say = pass ? 'The road is open! ' + got.map(g => 'New gear: ' + g.name + '.').join(' ') : 'Good building! Get ' + PASS + ' right to open the road. Try again!';
   save(); W.upgrades(gear());
   /* GSHARED (GKIT.payoff): the road shown open with its villagers, the stars, one voice line; then the end card */
-  const pl = chNow || (pass ? 'The road is open! The villagers can cross.' : 'Good building! Try again to open the road.');
+  const pl = chNow || (pass ? (CHMID[L.ch] || 'The road is open! The villagers can cross.') : 'Good building! Try again to open the road.');
   const cp = chNow && CHPIC[L.ch];
   GKIT.payoff({ bg: cp ? cp[0] : pass ? '/pics/game-sky-open-2.webp' : '/pics/game-sky-dusk-1.webp', alt: cp ? cp[1] : pass ? 'Villagers wave across to the bridge builder' : 'Floating islands in the dusk sky', line: pl, stars: stars, go: 'Next', onDone: endCard });
   function endCard() {
