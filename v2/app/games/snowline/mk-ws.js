@@ -189,7 +189,7 @@ const LABEL = {   /* J4 review 1: a gate label he can read at speed (12 letters 
   'oo like moon': 'oo (moon)', 'ew, u or ui': 'ew/u/ui', 'oo like book': 'oo (book)', 'oo as in book': 'oo (book)',
   'er at the end': '-er', 'or at the end': '-or', 'ar at the end': '-ar', 'en at the end': '-en', 'in at the end': '-in', 'on at the end': '-on',
   'a double letter': 'double', 'ck before le': 'ck', 'no double and no ck': 'neither',
-  /* WS7 (Levels 6-7): */ 'dropped the e': 'drop the e', 'loud first part': 'loud start', 'like jump/rain': 'jump, rain', 'like jump or rain': 'jump, rain', 'like jump, rain': 'jump, rain', 'mono (one)': 'mono', 'poly or multi (many)': 'poly/multi', 'a describing word': 'describing', 'a small linking word': 'linking',
+  /* WS7 (Levels 6-7): */ 'dropped the e': 'drop the e', 'loud first part': 'loud start', 'like jump/rain': 'jump, rain', 'like jump or rain': 'jump, rain', 'like jump, rain': 'jump, rain', 'mono (one)': 'mono', 'poly or multi (many)': 'poly/multi', 'a describing word': 'describing', 'a small linking word': 'linking', 'a small word': 'small word',
   'a prefix only': 'prefix', 'a suffix only': 'suffix', 'a prefix and a suffix': 'both',
   'a long a sound': 'long a', 'a long e sound': 'long e', 'a long i sound': 'long i', 'a long o sound': 'long o',
   '/yoo/, as in you': 'yoo (you)', '/oo/, as in moon': 'oo (moon)', '/ar/, as in car': 'ar (car)', '/air/, as in care': 'air (care)', '/or/, as in for': 'or (for)',

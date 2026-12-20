@@ -7,7 +7,9 @@ Lock `claude/claim-word-study-WS6` (its own commit 5b0851643), taken 2026-12-20.
 - **Lesson for every seat:** push each lock branch from a commit of your own (`git commit --allow-empty -m "claim <seat>"` first). A lock branch pushed from the shared tip looks the same for everyone.
 
 ## The exact next step
-0. Done 2026-12-20: the world, the kit of 14 places and every act (below). Order WS6-1 (the Beacon cast lineup, grower cut-outs) now; order the 14 places as WS6-2 when the lineup arrives, with it attached.
+0. Done 2026-12-20: the world, the kit of 14 places and every act (below). **The maker upgrade LANDED (WS1, CHANGES.md 2026-12-20):** a unit gets `scene: { pic, alt, grows, at, places }`, `guide`, `cast` (model: `g4-words/ws15.js`). Each g6/g7 unit goes on its place as soon as WS6-2 arrives. Orders WS6-1 (Rabbi Rosen, Mr. Gross, 6 growing pieces) and WS6-2 (the 14 places) are written in `docs/art-orders/WS6.md` and sent; the five-boy cast picture `w48-beacon-cast` was already in the library, so no lineup was needed. When they arrive: check, bring in, catalog.
+- **WS6-3 sent 2026-12-20:** five Beacon cast cards (`ws6-cast-eli/akiva/gavriel/yoni/benny`). When they arrive, swap every Level 2 boy (Avi, Chaim, Dovid, Naftali, Moshe, Shmuli, Mendy, Eli of Level 2, Yehuda, Tzvi; pics `core-f-cast-*`) in `g6-words` and `g7-words` (who, oops, par) for the Beacon boys. Who is who: `docs/art-orders/WS6.md`, WS6-3.
+
 1. List Levels 6-7 (skill, piles, words): `for g in 6 7; do for i in $(seq 1 16); do f=v2/app/g$g-words/ws$i.js; [ -f $f ] && node -e "global.WSU=c=>console.log('G$g U$i | '+c.skill+' | '+c.groups.map(g=>g.bin+': '+g.words.slice(0,4).join(' ')).join(' || '));require('./$f')"; done; done` (run from the repo root).
 2. Pick the Grades 6-8 world and cast (search `docs/CORE-GROWTH-LANES.md` for the 6-8 band cast; Levels 6-7 now use the Level 2 cast in "Who's right?", which breaks "the same cast in every picture of a level").
 3. Write one line per unit (scene, act on the word, reteach another way) for the 30 built units and the 12 Level 8 units (skill list: `pieces/words-678.md`, Level 8 line) in this file; for Grades 6-8 the act is on word parts: split at the root, snap on the prefix that matches the next letter (in/im/il/ir), build the family word that shows the silent letter (sign → signal).
@@ -67,6 +69,13 @@ Places: P1 newsroom headline board (blank) · P2 print room: type case and compo
 | L8 U12 | suffix rules review | P2 | **The last edition:** set each word with its ending (drop, keep, double, y to i) | The four rule cards, one picture each |
 
 ## Wrong answers and plain-word lines found (fix list)
+- **Fixed 2026-12-20 (g7-words/ws14):** the sort pile said "kilo, milli: a thousand"; milli is a thousandth. Pile, hint and point line now say both. The sentence "One drop of water is about one milliliter" was false (a drop is about 0.05 mL); now "The dropper holds one milliliter of water."
+- **Fixed 2026-12-20 (g7-words/ws10):** "quite" sat in a pile called "small linking words"; quite is not a linking word. The pile is now "small words: compare, next, very" (than, then, quite). Snowline label added in `mk-ws.js`; `ws-bank.js` rebuilt (it also picked up other seats' unit edits: WS2, G4U15-25).
+- **Fixed 2026-12-20, sentences that fit two words of the same unit** (the game shows them as gates side by side): g6 ws8 immature / impolite / illegal ("It is ___ to ..." fit several), g6 ws12 present (absent fit too) and brilliant (distant fit too), g6 ws13 competitive (repetitive fit too); g6 ws16 forgotten made natural; g7 ws7 sanity and serenity lines had figures of speech, now plain.
+- **Checked, all right:** every sort pile, every fill-in sentence and every "Who's right?" answer of g6-words ws1-16 and g7-words ws1-14. Also checked 2026-12-20: every clue, rhyme, two-picture line and proofreading paragraph (each wrong word appears once in its paragraph). Fixed: g7 ws13 rhyme 'pact' had 'packed' as a wrong choice (it rhymes); g7 ws14 said a pizza slice is a polygon (its crust is curved), now the six-sided middle of `color-wheel`; g6 ws8 clue for immature matches both uses ("not grown up yet").
+- **Done 2026-12-20:** every g6/g7 unit has `guide: '/pics/guide-m68-gavriel-talk.webp'` (the Levels 6-8 guide, no longer Zaidy). Looked at g7-words/ws14 at 1366x768: Gavriel shows, no errors.
+- **Still to fix with the cast cards (WS6-3):** g7 ws10 uses `g1-tooth-p1` (Level 1 boys, Shmuli and Eli) for loose/lose.
+
 - (to be filled as each unit is read.)
 
 ## Open problems
@@ -76,3 +85,20 @@ Places: P1 newsroom headline board (blank) · P2 print room: type case and compo
 ## How to run the checks
 - `node docs/v2-all/program/mistakes.js g6-words/ws1`; `python3 docs/v2-all/program/audit.py`
 - `G2ONLY=g6-words/ws1 node v2/tests/g2-math-pv.js`; `node v2/tests/snowline.js`; `node v2/tests/half.js`
+
+## Level 8 word lists (WS6, 2026-12-20; each word checked against its rule and for a second right pile)
+Files: `v2/app/g8-words/wsN.js` (data) are written first. **The page `wsN.html`, the `lesson` in `program.json` (then `python3 docs/v2-all/program/mk.py`), the `half.js` row and the Snowline level are added when the unit's Beacon place (WS6-2) arrives**, because a page with no scene fails S1 and nothing may be added to `mistakes-baseline.json`.
+| Unit | Piles (bin: words) | Heart words |
+|---|---|---|
+| U1 ten, tain, ver | ten (hold): tenant, tenacious, retention, detention · tain (hold): contain, maintain, obtain, retain, sustain, entertain · ver (true): verify, verdict, veracity, verifiable | guarantee, rhythm |
+| U2 grad, gress, sequ, secu | grad (step): gradual, graduate, graduation, gradient · gress (step, go): progress, congress, aggressive, regress · sequ (follow, says kw): sequence, sequel, consequence, subsequent · secu (follow, says ku): consecutive, persecute, prosecute | queue, league |
+| U3 phys, astr, cycl | phys (nature, the body): physical, physics, physicist, physique · astr, aster (star): astronaut, astronomy, asteroid, disaster · cycl (circle): bicycle, recycle, cyclone, encyclopedia | island, colonel |
+| U4 words in directions | ize: summarize, organize, emphasize, categorize · ate: evaluate, demonstrate, illustrate, indicate · ify: identify, justify, clarify, classify | analyze (yze), evidence |
+| U5 compare, contrast, cause, consequence | the same: compare, comparison, similar, similarity · different: contrast, difference, differ, unlike · why: cause, because, reason, motive · what came after: consequence, result, outcome, effect | although, therefore |
+| U6 from French | que (k): boutique, antique, unique, technique, plaque · ette (et): baguette, palette, silhouette, kitchenette · ch says sh: chef, machine, brochure, parachute, mustache | bouquet, ballet |
+| U7 from Greek | ph (f): phrase, sphere, pharmacy, alphabet · ch (k): chorus, character, chemistry, orchestra, scheme · y (short i): rhythm, myth, gym, system, symbol, crystal | psychology, pneumonia |
+| U8 silent letters in families | silent n: column (columnist), hymn (hymnal), autumn (autumnal) · silent t: soften (soft), fasten (fast), moisten (moist) · silent c or g: muscle (muscular), malign (malignant), resign (resignation) | knowledge, wrestle |
+| U9 ary, ery, ory | ary: library, dictionary, secretary, ordinary, vocabulary · ery: bakery, bravery, scenery, machinery, stationery · ory: history, laboratory, factory, memory, territory | cemetery, stationary |
+| U10 ant/ance, ent/ence | ance: importance, distance, tolerance, elegance, abundance · ence: confidence, difference, patience, absence, silence · ancy or ency: vacancy, urgency, frequency, emergency | independence, maintenance |
+| U11 words people often misspell | a double letter: necessary, accommodate, embarrass, occasion, committee, recommend · ie or ei: receive, believe, weird, seize, achieve, ceiling · a letter you hardly hear: separate, definitely, environment, government, privilege | conscience, rhythm |
+| U12 the suffix rules | drop the e: hoping, writing, arrival, using · keep the e: hopeful, statement, noticeable, lonely · double: committed, preferred, beginning, regretted · y to i: happiness, carried, easily, studied | argument, truly |

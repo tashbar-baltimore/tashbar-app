@@ -4,6 +4,7 @@
    After a soft g, keep the e: courage + ous = courageous.
    The sort hides the ending: he hears fam? and picks ous, ious or eous. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws11', skill: 'I can spell words with ous, ious and eous.', builds: 'Unit 10: con, com, col and cor', teams: 'ous|ious|eous|cious',
 say: { famous: 'fam + ous (fame drops its e)', nervous: 'nerv + ous', dangerous: 'dan + ger + ous', enormous: 'e + nor + mous', generous: 'gen + er + ous', joyous: 'joy + ous',
  curious: 'cur + i + ous', furious: 'fur + i + ous', obvious: 'ob + vi + ous', various: 'var + i + ous', serious: 'ser + i + ous', previous: 'pre + vi + ous',

@@ -1158,7 +1158,7 @@
          scene (three shelves, three carts, three doors), and the cards go onto them there. */
       var soSc = null;
       var drawSo = function () {
-        var binsH = it.bins.map(function (b, j) { var pl = soSc ? it.places[j] : null; return '<div class="sobin' + (pl ? ' pv-onbin' : '') + '" data-sb="' + j + '" role="button" tabindex="0"' + (pl ? ' style="left:' + pl.x + '%;top:' + pl.y + '%;width:' + (pl.w || 28) + '%;min-height:' + (pl.h || 20) + '%"' : '') + '><b>' + b + '</b><span>' + it.cards.map(function (c, i) { return place[i] === j ? '<button class="sochip" data-sr="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</span></div>'; }).join('');
+        var binsH = it.bins.map(function (b, j) { var pl = soSc ? it.places[j] : null; return '<div class="sobin' + (pl ? ' pv-onbin' : '') + '" data-sb="' + j + '" role="button" tabindex="0"' + (pl ? ' style="left:' + pl.x + '%;top:' + pl.y + '%;width:' + (pl.w || 28) + '%;min-height:' + (pl.h || 20) + '%' + (pl.top ? ';transform:translate(-50%,0)' : '') + '"' : '')   /* pl.top: y is the top edge, it grows down (stacked shelves) */ + '><b>' + b + '</b><span>' + it.cards.map(function (c, i) { return place[i] === j ? '<button class="sochip" data-sr="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</span></div>'; }).join('');
         if (soSc) soSc.innerHTML = binsH;
         $('#sow').innerHTML = '<div class="socards">' + it.cards.map(function (c, i) { return place[i] < 0 ? '<button class="card socard' + (selS === i ? ' pick' : '') + '" data-so="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</div>' +
           (soSc ? '' : '<div class="sobins">' + binsH + '</div>') +

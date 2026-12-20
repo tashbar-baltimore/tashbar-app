@@ -3,6 +3,7 @@
    New roots: chron means time (ch says k); auto means self; micro means small; photo means light (ph says f).
    The sort hides the root: ?graph can be autograph or photograph, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws4', skill: 'I can spell words with chron, auto, micro and photo.', builds: 'Unit 3: voc, cap and cept', teams: 'chron|auto|micro|photo|ph|ch',
 say: { chronicle: 'chron + i + cle', chronic: 'chron + ic', synchronize: 'syn + chron + ize', chronological: 'chron + o + log + i + cal',
  automatic: 'auto + mat + ic', autograph: 'auto + graph', automobile: 'auto + mo + bile', autobiography: 'auto + bi + og + ra + phy',

@@ -1,9 +1,10 @@
 /* v2/app/g7-words/ws10.js: Level 7 Word Study, Unit 10 (often mixed up: than, then, lose, loose, quiet, quite). Code WS.G7.U10.
    SOURCE: seat 1L3, in her Words Book 5 unit shape (docs/v2-all/pieces/words-678.md); builds on Unit 9 (affect, effect, accept, except).
    New rule: than compares (taller than); then tells when (first, then). Lose is an action (lose a game); loose is not tight.
-   Quiet is no noise; quite means very. The sort is by meaning (action / describing word / small linking word), like Unit 9;
+   Quiet is no noise; quite means very. The sort is by meaning (action / describing word / small word: compare, next, very), like Unit 9;
    the real work is choosing the word the sentence needs. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws10', skill: 'I can choose than or then, lose or loose.', builds: 'Unit 9: affect, effect, accept, except', teams: 'th|oo|ie|ui',
 say: { lose: 'lose: one o, says looz', losing: 'losing: lose, drop the e, add ing', loosen: 'loosen: loose, make it less tight', loosened: 'loosened: made less tight',
  loose: 'loose: two o’s, says looss, not tight', looser: 'looser: less tight', quiet: 'qui · et: two parts, no noise', quieter: 'qui · et · er: with less noise',
@@ -12,7 +13,7 @@ say: { lose: 'lose: one o, says looz', losing: 'losing: lose, drop the e, add in
 groups: [
  { bin: 'actions', tap: 'an action', tapSay: 'Tap the action words.', words: ['lose', 'losing', 'loosen', 'loosened'] },
  { bin: 'describing words', tap: 'a describing word', tapSay: 'Tap the describing words.', words: ['loose', 'looser', 'quiet', 'quieter'] },
- { bin: 'small linking words', tap: 'a small linking word', tapSay: 'Tap the small linking words.', words: ['than', 'then', 'quite'] }
+ { bin: 'small words: compare, next, very', tap: 'a small word', tapSay: 'Tap the small words that mean compare, next or very.', words: ['than', 'then', 'quite'] }
 ],
 SENT: {
  lose: 'Hold the map so you do not ___ it.', losing: 'Our team is ___ by one point.', loosen: 'Please ___ the tight knot.', loosened: 'He ___ his tie after the wedding.',
@@ -25,7 +26,7 @@ warm: [ ['memory', 'I have a good memory of that trip.'], ['popular', 'Soccer is
 review: [ ['effect', 'The medicine had a good effect.'], ['accept', 'Please accept this gift.'] ],
 heart: [ ['separate', 'Keep the meat and milk dishes separate.'], ['definitely', 'I will definitely come.'] ],
 cue: { lose: 'not win, or drop it', loose: 'not tight', than: 'to compare', then: 'next', quiet: 'no noise', quite: 'very' },
-sortSay: 'Sort by what each word does.', sortHint: 'Action, describing word or small linking word?',
+sortSay: 'Sort by what each word does.', sortHint: 'Action, describing word or small word?',
 hook: { label: 'Look-alike words', title: 'Lose or loose?', pic: '/pics/g1-tooth-p1.webp', alt: 'Close-up of Shmuli, eyes crossed, wiggling a loose front tooth with his finger while Eli watches; Hop peeks over the top of the bread box',
  pair: [ { text: 'His tooth is <b>loose</b>. He may <b>lose</b> it.', pic: '/pics/g1-tooth-p1.webp', alt: 'Close-up of Shmuli, eyes crossed, wiggling a loose front tooth with his finger while Eli watches; Hop peeks over the top of the bread box' },
          { text: 'It is <b>quiet</b> here. It is <b>quite</b> big.', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above' } ],

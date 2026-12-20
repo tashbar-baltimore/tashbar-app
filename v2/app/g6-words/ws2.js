@@ -3,6 +3,7 @@
    New rule: bio = life, geo = earth, logy = the study of, meter = measure; each keeps its spelling.
    The sort hides each root and what follows it, so every card is heard, not seen. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws2', skill: 'I can spell words with the Greek roots bio, geo, logy and meter.', builds: 'Unit 1: Greek roots', teams: 'bio|geo|logy|meter|ph',
 say: { biology: 'bio + logy', biologist: 'bio + log + ist', antibiotic: 'anti + bi + ot + ic', biome: 'bio + me', biodegradable: 'bio + de + grad + able',
  geology: 'geo + logy', geologist: 'geo + log + ist', geography: 'geo + graph + y', geode: 'ge + ode',

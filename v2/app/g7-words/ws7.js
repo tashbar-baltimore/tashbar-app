@@ -4,6 +4,7 @@
    define, definition. Say the short word to know the letter.
    The sort hides the vowel that changes; he thinks of the short family word and picks a, e or i. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws7', skill: 'I can spell a vowel that changes in a family.', builds: 'Unit 6: silent letters in word families', teams: 'tion|sion|al|ity',
 say: { national: 'national: nation', sanity: 'sanity: sane', natural: 'natural: nature', gratitude: 'gratitude: grateful',
  competition: 'competition: compete', athletic: 'athletic: athlete', serenity: 'serenity: serene',
@@ -15,8 +16,8 @@ groups: [
  { blank: '(?<=^(def|dec|w|cr))i', bin: 'i, like define', tap: 'i (define, wise)', tapSay: 'Tap the words from a long i word.', words: ['definition', 'decision', 'wisdom', 'criminal'] }
 ],
 SENT: {
- national: 'We sang the ___ anthem.', sanity: 'The noise tested his ___.', natural: 'Honey is a ___ food.', gratitude: 'He showed his ___ by saying thank you.',
- competition: 'Our team won the ___.', athletic: 'Moshe is fast and ___.', serenity: 'The calm lake was full of ___.',
+ national: 'We sang the ___ anthem.', sanity: 'The doctor said his ___ was fine: his mind was clear and healthy.', natural: 'Honey is a ___ food.', gratitude: 'He showed his ___ by saying thank you.',
+ competition: 'Our team won the ___.', athletic: 'Moshe is fast and ___.', serenity: 'There was ___ by the still lake: all calm and quiet.',
  definition: 'Look up the ___ of the word.', decision: 'It was hard to make that ___.', wisdom: 'Shlomo HaMelech was famous for his ___.', criminal: 'The police caught the ___.'
 },
 CLUE: { sanity: 'a clear, healthy mind', gratitude: 'being thankful', serenity: 'a calm, quiet feeling', definition: 'what a word means', wisdom: 'being very wise', criminal: 'a person who did a crime' },

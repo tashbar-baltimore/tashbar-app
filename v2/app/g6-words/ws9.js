@@ -3,6 +3,7 @@
    New rule: anti = against, inter = between, super = above or more, semi = half. The prefix keeps its spelling, and the word after it does not change.
    The sort hides the prefix: he reads ?circle and picks the prefix by its meaning. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws9', skill: 'I can spell words with anti, inter, super and semi.', builds: 'Unit 8: in, im, il and ir', teams: 'anti|inter|super|semi|tion',
 say: { antifreeze: 'anti + freeze', antiseptic: 'anti + septic', antidote: 'anti + dote', antibody: 'anti + body',
  interstate: 'inter + state', international: 'inter + national', interview: 'inter + view', intersection: 'inter + section', interact: 'inter + act',
