@@ -6,6 +6,20 @@
    API: STAGE.mount({grower:{label,slots}, key}) · STAGE.frame(sectionName, step, steps) -> HUD + progress HTML · STAGE.say(text)
         STAGE.item() (a new question: one pay per item, first try only) · STAGE.right(el) · STAGE.wrong(el) · STAGE.quiet(on) (checks: no live feedback)
         STAGE.finish(stars) -> summary HTML · STAGE.state() for tests. */
+/* PICTURE SPACE (2026-12-20): build.js writes window.V2PICS (name -> [width, height]) for the pictures this page names. Each picture
+   gets its shape before it arrives, so a late picture never pushes the buttons down. Only the shape is set: the page's own CSS still
+   sets the size, so nothing is stretched. */
+(function () {
+  var P = window.V2PICS; if (!P || !window.MutationObserver) return;
+  var fix = function (im) { var m = /\/pics\/([a-z0-9][a-z0-9-]*\.[a-z0-9]+)/.exec(im.getAttribute('src') || ''), s = m && P[m[1]];
+    if (!s || im.style.aspectRatio || im.hasAttribute('width') || im.hasAttribute('height')) return;
+    im.style.aspectRatio = s[0] + ' / ' + s[1]; };
+  var scan = function (n) { if (n.nodeType !== 1) return; if (n.tagName === 'IMG') fix(n); else if (n.firstElementChild) { var a = n.getElementsByTagName('img'); for (var i = 0; i < a.length; i++) fix(a[i]); } };
+  new MutationObserver(function (rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i];
+    if (r.type === 'attributes') fix(r.target); else for (var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]); } })
+    .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  if (document.body) scan(document.body);
+})();
 (function () {
   var S = window.STAGE = {
     rates: { right: 10, streak: 100, best: 300, preview: true },   /* the server's published rates (GameCore: gameRight, gameStreak, gameBest) */

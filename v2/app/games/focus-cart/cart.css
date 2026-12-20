@@ -34,7 +34,7 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh;margin:0}
 .fc-spr{position:absolute;left:0;top:0;background-repeat:no-repeat;pointer-events:none;will-change:transform}
 .fc-crate{position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;will-change:transform;touch-action:none}
 .fc-crate .fc-bk{position:absolute;inset:0;background-repeat:no-repeat}
-.fc-crate .fc-tag{position:absolute;left:50%;top:-6%;transform:translateX(-50%);min-width:74%;padding:2px 10px 4px;background:url(/pics/dash-card.webp) center/100% 100% no-repeat;font:900 34px/1.1 Andika,system-ui,sans-serif;color:#3a2400;text-align:center;filter:drop-shadow(0 3px 2px rgba(60,40,10,.35))}
+.fc-crate .fc-tag{position:absolute;left:21%;top:60%;width:54%;height:31%;display:flex;align-items:center;justify-content:center;font:900 34px/1 Andika,system-ui,sans-serif;color:#3a2400;text-align:center;border-radius:8px}   /* the number sits on the basket's own blank tag */
 .fc-crate.hit{transition:transform .45s cubic-bezier(.5,-0.4,.6,1),opacity .45s}
 .fc-crate.bump{animation:fc-bump .6s}
 @keyframes fc-bump{30%{margin-left:30px;rotate:12deg}100%{margin-left:0;rotate:0deg}}
@@ -45,12 +45,12 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh;margin:0}
 .fc-dots{display:inline-grid;gap:4px;margin:8px auto;padding:8px;background:#f4efe3;border-radius:12px}
 .fc-dots i{width:14px;height:14px;border-radius:50%;background:#4aa3ff}.fc-dots i.g{background:#f5b800}
 /* phone */
-@media (max-width:700px){.fc-panel h1{font-size:40px}.fc-fact{font-size:44px;top:150px;padding:4px 22px}.fc-map{margin-left:auto}.fc-map i{width:60px}.fc-map span{display:none}.fc-crate .fc-tag{font-size:26px}.fc-top{padding:6px 6px 0;flex-wrap:wrap}}
+@media (max-width:700px){.fc-panel h1{font-size:40px}.fc-crate .fc-tag{font-size:24px}.fc-fact{font-size:44px;top:150px;padding:4px 22px}.fc-map{margin-left:auto}.fc-map i{width:60px}.fc-map span{display:none}.fc-crate .fc-tag{font-size:26px}.fc-top{padding:6px 6px 0;flex-wrap:wrap}}
 .gk-still .fc-crate.bump{animation:none}
 .fc-cover{position:fixed;inset:0;z-index:100;display:flex;background:rgba(13,26,51,.55);pointer-events:auto;overflow:auto}
 .fc-cover .fc-panel{margin:auto}
 /* review 1 fixes: the reason under the fact card with the lesson's picture; the right basket ringed; tricks; the friend; golden tags */
-.fc-why{position:fixed;left:50%;top:186px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:min(560px,92vw);background:#fff;border-radius:18px;padding:8px 16px;font-size:22px;font-weight:800;color:#8a3d12;box-shadow:0 4px 0 #e4c9a8}
+.fc-why{position:fixed;left:50%;top:204px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:min(560px,92vw);background:#fff;border-radius:18px;padding:8px 16px;font-size:22px;font-weight:800;color:#8a3d12;box-shadow:0 4px 0 #e4c9a8}
 .fc-why .fc-dots{margin:0;flex:none}
 .fc-right{outline:4px solid #2e9e4f;border-radius:18px}
 .fc-big{font-size:34px;font-weight:900;margin:6px 0}
@@ -70,4 +70,22 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh;margin:0}
 .fc-friend.fc-cheer{animation:fc-hop .6s}
 @keyframes fc-sway{50%{rotate:2deg}}
 .gk-still .fc-trick,.gk-still .fc-friend,.gk-still #road.fc-kick,.gk-still [class*=fc-t-]{animation:none}
-@media (max-width:700px){.fc-why{top:214px;font-size:18px;width:88vw;justify-content:space-between}.fc-big{font-size:28px}.fc-map span{display:inline}}
+@media (max-width:700px){.fc-why{top:258px;font-size:18px;width:88vw;justify-content:space-between}.fc-big{font-size:28px}.fc-map span{display:inline}}
+/* the town: the cart rolls in, his baskets go up onto the stall; today's towns under it */
+.fc-paycart{position:absolute;left:24%;bottom:30%;z-index:5;pointer-events:none;animation:fc-roll 1s ease-out both}
+.fc-pc{position:relative}
+.fc-pb{position:absolute;left:0;top:0;transform:translate(var(--x0),var(--y0));animation:fc-up .5s ease-out both}
+@keyframes fc-roll{from{transform:translateX(-120%)}to{transform:none}}
+@keyframes fc-up{0%{transform:translate(var(--x0),var(--y0))}50%{transform:translate(calc((var(--x0) + var(--x1))/2),calc(var(--y1) - 60px))}100%{transform:translate(var(--x1),var(--y1))}}
+.fc-towns{display:flex;gap:8px;justify-content:center;margin:6px auto;padding:6px 12px;background:rgba(255,255,255,.85);border-radius:18px;width:max-content}
+.gk-payscene .fc-towns{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:4;margin:0}
+.fc-towns i{position:static;flex:none;opacity:.28;filter:grayscale(1)}
+.fc-towns i.on{opacity:1;filter:none}
+body.fc-push #world,body.fc-push #road{transform:scale(1.05);transform-origin:20% 70%;transition:transform .35s ease-out}
+#world,#road{transition:transform .5s ease-in}
+.gk-still .fc-paycart,.gk-still .fc-pb{animation:none}
+.gk-still .fc-pb{transform:translate(var(--x1),var(--y1))}
+@media (max-width:600px){.fc-paycart{left:4%;bottom:38%}}
+.fc-first{margin:4px auto 6px;padding:8px 14px;border-radius:14px;background:#fff4d6;color:#7a4a00;font-weight:800;font-size:20px;max-width:30em}
+.fc-opcart{position:absolute;left:8%;bottom:14%;z-index:3;pointer-events:none}
+@media (max-width:600px){.fc-opcart{left:2%;bottom:30%}}

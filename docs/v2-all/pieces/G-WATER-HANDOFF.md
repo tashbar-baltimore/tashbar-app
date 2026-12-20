@@ -47,16 +47,63 @@ Bank: all items right, every why true. Fixed after it (2026-12-20):
 Still open: "no lesson opens the game" (half.js lines come only after the level passes review: the rule); recorded voices (9);
 painted scenery (4) and the painted map (8) wait on GAME-RIVER-1; one surprise per level (7).
 
+## Review 3 (docs/v2-gallery/reviews/river-rev3.json): NOT DONE, scores 3,4,4,3,4,4,3,4,3,4,3; pairs 3,4,3,3
+Fixed after it (2026-12-20):
+- W4: take away that breaks a whole (2 1/4 − 3/4), sums within 1 on a 0-1 rope;
+- W3: no mirror channels; thousandths on a 0.x-0.x+1 hundredths rope with swapped-digit look-alikes;
+- W1: multiply lines only; compare ropes cut in the biggest bottom;
+- the map ends the day after 5 rides (not when sent from a lesson);
+- the twin rope is gold;
+- revealed boards get their own heights when close;
+- words: flood/keeper opening lines, level and payoff lines, plain trick names, "Pick the right number", map stop names.
+Still open: W4 finale scene and painted backdrop (art: GAME-RIVER-1); recorded voices; lesson picture on the same slip twice.
+
+## Review 4 (docs/v2-gallery/reviews/river-rev4.json): NOT DONE, scores 3,4,4,3,4,4,3,4,3,4,3; pairs 4,4,4,3
+Fixed after it (2026-12-20):
+- W4 take-away from a mixed number in afr5's words ("change it to a fraction first"), right lines whole;
+- W2 boards: each wrong board has its own line; "You need 3 tenths";
+- the question stays up during a miss;
+- each stretch its own place (W2 the old lock gates, W3 an eagle, W4 the town's houses: library models);
+- each level's payoff its own scene (focus on the harbour painting: the boat, the water steps, the shul, the whole harbour);
+- end card "12 ropes right"; plain first hint.
+Still open: recorded voices (9); painted scenery/finale/map (art order GAME-RIVER-1); the teacher's view of the look-alikes (F-LOOP F7).
+
+## Review 5 (docs/v2-gallery/reviews/river-rev5.json): scores 3,4,4,3,4,4,4,4,4,4,4; pairs 4,4,4,4 (fun and feel 4)
+Fixed after it (2026-12-20):
+- each channel is one gold arch;
+- "Show me how" draws this rope (marks, the right place green, his choice red);
+- the gorge walls close in rope by rope;
+- bigger boards in the mist on phones;
+- no sevenths or ninths;
+- take-away ropes 0 to 1;
+- best streak capped at the ropes;
+- hints match the rope kind; item 76 line fixed.
+Under 4 and waiting on art (GAME-RIVER-1): story (its own finale and on-the-way paintings) and graphics (painted backdrop).
+Also waiting: the teacher's view of P.slips waits on F-LOOP F7.
+
+## Review 6 (docs/v2-gallery/reviews/river-rev6.json): 3,4,4,3,4,4,4,4,4,4,4; pairs 4,4,4,4
+Story (1) and graphics (4) are the two points under 4: story waits on art; graphics' code part (boards on the phone) fixed after it.
+Done since: half.js lines g4-math/efr5 mix5 dec5 afr5 -> river W1-W4 (dec5 moved from the Harbour Pilot); GAMES 'river'.
+Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37; all answers checked; game-mistakes clean; moods c5-c7;
+cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
+
 ## Next step (exact)
-1. Fresh review 3 (a NEW reviewer) -> `docs/v2-gallery/reviews/river-rev3.json`; fix every point under 4.
-2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9); painted river map/title/payoffs wait
-   on order GAME-RIVER-1. DONE since: the Sefer Torah rides on the deck (library picture kkriyah-torah, a sprite at the stern);
-   plain words on the map and end card ("pass", not "mark"; "Calm water (no speed-up, no crates)"); W4 gorge checked at 390 (9 right, 0 errors).
-3. When every point is 4+: `half.js` lines for g4-math/efr5 (W1), mix5 (W2), dec5 (W3), afr5 (W4) and the GAMES entry 'river';
-   then chapter 2 (ufr6 mfr6 dfr6), chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8, then g3 frac and g6-8 integers).
-4. Picture kit GAME-RIVER-1 (8 pictures) SENT by email 2026-12-20 (`docs/art-orders/GAME-RIVER-1.md`). When they arrive in the Art
-   Inbox: check each against the order, add to art/ with catalog rows, swap the stand-ins in game.js (PIC), world.js (pano, buoy
-   texture), map screen on game-river-map.
+1. Review 7 (chapter 2, `docs/v2-gallery/reviews/river-rev7.json`): 3,4,4,3,4,4,3,4,4,3,3; pairs ufr6-W5 3, mfr6-W6 2, dfr6-W7 3.
+   FIXED after it (commit "review 7 fixes"): the broken W6 board (16/3 shown as a decimal over 1); W5 in ufr6's words ("Change it too",
+   "Make both sixths first", "Wholes with wholes", "Count by each bottom" in steps), right lines end with the answer, the made-up
+   extra-whole channel is now "forgot the whole", 1/2 - 1/6 = 3/6 has its own line; W6 tops-only board (Eli's mistake), "Times less
+   than 1 makes it less" (mfr6's words), no w+1 board; W7 dfr6's own decoys (flipped the wrong one, did not divide, one whole only);
+   ropes show the model: W5 boards at the two fractions he adds, W6 boards at the second fraction's pieces, small W6 answers on a 0 to 1/2
+   rope, W7 1/b / w on 0-1 when it fits. NOT done: a new kind of rope for chapter 2 (ingredient 7, e.g. pieces dropping onto a 0-4 rope
+   for 4 / 1/3), the phone board placement under the question card (ingredient 4).
+2. Chapters 3 and 4 are BUILT (W8 adec5, W9 mdec6, W10 dec7; W11 fdp7, W12 dec8; 12 levels, 566 items, game-mistakes clean, chk PROBS []).
+   W12 writes repeating decimals with the bar (0.3 with a combining overline, as dec8 does). Cargo stand-ins: oil barrels (c3), sefarim
+   boxes (c4). Next: screens of chapter 2 again + chapters 3-4, then ONE fresh review of chapters 2-4 -> river-rev8.json; fix under 4;
+   then half.js: ufr6 mfr6 dfr6 -> W5 W6 W7, adec5 mdec6 dec7 -> W8 W9 W10, fdp7 dec8 -> W11 W12 (move them off the Harbour Pilot,
+   as dec5 was), and `node v2/tests/half.js`.
+3. Then g3-math/dec3 (own level) and the Grade 6-8 integer and number-line rows (needs negative channels: push() now refuses n <= 0).
+4. Art: GAME-RIVER-1 and GAME-RIVER-2 (both SENT 2026-12-20, docs/art-orders/) not arrived; swap them in when they land in the Art Inbox.
+5. Still waiting: recorded voices; the teacher's view of P.slips (F-LOOP F7).
 
 ## Chapter 1 plan (decided 2026-12-20)
 **Name: The River Run.** Folder `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html), built like Snowline

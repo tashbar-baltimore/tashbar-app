@@ -3,7 +3,7 @@
    ship shop shut fish wish dish cash thin then bath math moth. Our own sentences (6 words or fewer).
    Builds on: Unit 6, blends. A digraph is two letters that say ONE sound (a blend says two). Engine: l1-unit.js (pattern mode). */
 L1U({
-id: 'g1-ws7', skill: 'I can hear, read and spell words with sh and th.', builds: 'Blends (flag, drum)',
+id: 'g1-ws7', scene: 'tooth', skill: 'I can hear, read and spell words with sh and th.', builds: 'Blends (flag, drum)',
 game: { game: 'snowline', skill: 'WS.G1.U07' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['ship', 'shop', 'shut', 'fish', 'wish', 'dish', 'cash', 'thin', 'then', 'bath', 'math', 'moth'],
@@ -13,7 +13,7 @@ SENT: {
  then: 'Hop hops, ___ he swims.', bath: 'Hop is in the ___!', math: 'We did ___ in class.', moth: 'A ___ is on the lamp.'
 },
 pat: { test: /^(?=.*(?:sh|th))[^aeiou]*[aeiou][^aeiou]*$/,
- sort: [['sh, like fish', ['shell', 'fish', 'shoe', 'sheep']], ['s, like sun', ['sun', 'sock', 'nest', 'mask', 'snake']]],
+ sort: [['sh, like fish', ['shell', 'fish', 'shoe', 'shelf']], ['s, like sun', ['sun', 'sock', 'nest', 'mask', 'snake']]],
  findSay: 'Tap the pictures with sh.', sortSay: 'Sort: sh or s?',
  near: ['sh', 'th', 's', 't', 'h', 'f'],
  at: function (u) { for (var k = 0; k < u.length; k++) if (u[k] === 'sh' || u[k] === 'th') return k; return 0; },

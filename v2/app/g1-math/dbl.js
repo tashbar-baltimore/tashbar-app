@@ -9,7 +9,7 @@
 (function () {
   var R = G1M.rnd, BG = G1M.big, Y = YARD;
   var PIC = { end: '/pics/g1-sukkah-p8.webp', endAlt: 'Eli laughs as a drop of rain splashes on his kippah in the sukkah while Abba, Shmuli and Zeidy laugh' };
-  var LT = Y.tray(10, 12, 66, 7.2, 13), RT = Y.tray(10, 52, 66, 7.2, 13), PILE = { src: Y.PEAR, x: 91, y: 86, w: 8, label: 'the pear box: put one pear', cue: 'Tap the pear box to put one.' };
+  var LT = Y.tray(10, 12, 66, 7.2, 13), RT = Y.tray(10, 52, 66, 7.2, 13), PILE = { src: Y.PEARBASKET, x: 91, y: 86, w: 8, label: 'the pear box: put one pear', cue: 'Tap the pear box to put one.' };
   var UNDER = Y.trayBox(12, 66, 7.2, 13, 'Eli', 6.2) + Y.trayBox(52, 66, 7.2, 13, 'Shmuli', 6.2);
   var W = function (a, b) { return a === b ? a + ' and ' + a + ' make <b>' + (a + b) + '</b>. The trays match.' : a + ' + ' + a + ' = ' + (2 * a) + '. One more: <b>' + (a + b) + '</b>.'; };
   /* Eli's tray has a; he puts b in Shmuli's tray (b = a, or a + 1) */

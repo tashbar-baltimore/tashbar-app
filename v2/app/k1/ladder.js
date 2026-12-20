@@ -41,14 +41,14 @@
         r('K-S12', 'Patterns: what comes next', null, 'K Shapes: Pattern train'), r('K-S13', 'Fix the pattern', null, 'K Shapes: Fix the pattern')
       ],
       English: [
-        r('K-R1', 'Books go left to right', null, 'K ABC Unit 1'), r('K-R2', 'Hear rhymes', null, 'K ABC Unit 1'),
-        r('K-R3', 'Clap word parts', null, 'K ABC Unit 1'), r('K-R4', 'Hear the first sound', null, 'K ABC Unit 1'),
-        r('K-R5', 'The sound s', null, 'K ABC Unit 2: s'), r('K-R6', 'The sound a', null, 'K ABC Unit 2: a'),
-        r('K-R7', 'The sound t', null, 'K ABC Unit 2: t'), r('K-R8', 'The sound p', null, 'K ABC Unit 2: p'),
-        r('K-R9', 'Blend s a t p', null, 'K ABC Unit 2'), r('K-R10', 'The sound i', null, 'K ABC Unit 3: i'),
-        r('K-R11', 'The sound n', null, 'K ABC Unit 3: n'), r('K-R12', 'The sound m', null, 'K ABC Unit 3: m'),
-        r('K-R13', 'The sound d', null, 'K ABC Unit 3: d'), r('K-R14', 'Sound boxes', null, 'K ABC Unit 3'),
-        r('K-R15', 'Review A', null, 'K ABC Review A')
+        r('K-R1', 'Books go left to right', 'k-read/r1', 'K ABC Unit 1'), r('K-R2', 'Hear rhymes', 'k-read/r2', 'K ABC Unit 1'),
+        r('K-R3', 'Clap word parts', 'k-read/r3', 'K ABC Unit 1'), r('K-R4', 'Hear the first sound', 'k-read/r4', 'K ABC Unit 1'),
+        r('K-R5', 'The sound s', 'k-read/r5', 'K ABC Unit 2: s'), r('K-R6', 'The sound a', 'k-read/r6', 'K ABC Unit 2: a'),
+        r('K-R7', 'The sound t', 'k-read/r7', 'K ABC Unit 2: t'), r('K-R8', 'The sound p', 'k-read/r8', 'K ABC Unit 2: p'),
+        r('K-R9', 'Blend s a t p', 'k-read/r9', 'K ABC Unit 2'), r('K-R10', 'The sound i', 'k-read/r10', 'K ABC Unit 3: i'),
+        r('K-R11', 'The sound n', 'k-read/r11', 'K ABC Unit 3: n'), r('K-R12', 'The sound m', 'k-read/r12', 'K ABC Unit 3: m'),
+        r('K-R13', 'The sound d', 'k-read/r13', 'K ABC Unit 3: d'), r('K-R14', 'Sound boxes', 'k-read/r14', 'K ABC Unit 3'),
+        r('K-R15', 'Review A', 'k-read/r15', 'K ABC Review A')
       ],
       Kriyah: 'kingdom'
     },

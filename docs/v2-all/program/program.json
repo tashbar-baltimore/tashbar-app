@@ -5,6 +5,285 @@
    "method": "Code and rules: say the rule, build the word sound by sound, dictation (Orton-Gillingham, Lexia order, her books)",
    "game": "Snowline (phonics); The Word Tower (key words)",
    "grades": {
+    "K": [
+     {
+      "skill": "Read pictures from left to right",
+      "lesson": "/k-read/r1.html",
+      "ican": "I can read pictures from left to right.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R01",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Hear rhymes",
+      "lesson": "/k-read/r2.html",
+      "ican": "I can hear words that rhyme.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R02",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R01"
+     },
+     {
+      "skill": "Clap word parts",
+      "lesson": "/k-read/r3.html",
+      "ican": "I can clap the parts of a word.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R03",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R02"
+     },
+     {
+      "skill": "Hear the first sound",
+      "lesson": "/k-read/r4.html",
+      "ican": "I can hear the first sound of a word.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R04",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R03"
+     },
+     {
+      "skill": "The letter for sun (s)",
+      "lesson": "/k-read/r5.html",
+      "ican": "I can find the letter for the start of sun.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R05",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R04"
+     },
+     {
+      "skill": "The letter for apple (a)",
+      "lesson": "/k-read/r6.html",
+      "ican": "I can find the letter for the start of apple.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R06",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R05"
+     },
+     {
+      "skill": "The letter for top (t)",
+      "lesson": "/k-read/r7.html",
+      "ican": "I can find the letter for the start of top.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R07",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R06"
+     },
+     {
+      "skill": "The letter for pot (p)",
+      "lesson": "/k-read/r8.html",
+      "ican": "I can find the letter for the start of pot.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R08",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R07"
+     },
+     {
+      "skill": "Blend sounds into a word",
+      "lesson": "/k-read/r9.html",
+      "ican": "I can put sounds together to read a word.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R09",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R08"
+     },
+     {
+      "skill": "The letter for igloo (i)",
+      "lesson": "/k-read/r10.html",
+      "ican": "I can find the letter for the start of igloo.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R10",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R09"
+     },
+     {
+      "skill": "The letter for nest (n)",
+      "lesson": "/k-read/r11.html",
+      "ican": "I can find the letter for the start of nest.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R11",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R10"
+     },
+     {
+      "skill": "The letter for moon (m)",
+      "lesson": "/k-read/r12.html",
+      "ican": "I can find the letter for the start of moon.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R12",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R11"
+     },
+     {
+      "skill": "The letter for dog (d)",
+      "lesson": "/k-read/r13.html",
+      "ican": "I can find the letter for the start of dog.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R13",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R12"
+     },
+     {
+      "skill": "Every sound in a word (sound boxes)",
+      "lesson": "/k-read/r14.html",
+      "ican": "I can hear each sound in a word.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R14",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R13"
+     },
+     {
+      "skill": "Review A: 8 letters",
+      "lesson": "/k-read/r15.html",
+      "ican": "I can read and build words with 8 letters.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R15",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R14"
+     },
+     {
+      "skill": "g, o, c and k (ck), e",
+      "lesson": "",
+      "status": "planned (K-R16..R20; lesson maker k-read/kr-unit.js, game half K ABC Unit 4 (branch v2-k-abc-unit4))",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R16-R20",
+      "game": "K ABC"
+     },
+     {
+      "skill": "u, r, h, b, f, l (ff ll ss)",
+      "lesson": "",
+      "status": "planned (K-R21..R26; lesson maker k-read/kr-unit.js, game half K ABC Unit 5)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R21-R26",
+      "game": "K ABC"
+     },
+     {
+      "skill": "j, v, w, x, y, z, zz, qu",
+      "lesson": "",
+      "status": "planned (K-R27..R31; lesson maker k-read/kr-unit.js, game half K ABC Unit 6)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R27-R31",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Review B",
+      "lesson": "",
+      "status": "planned (K-R32; lesson maker k-read/kr-unit.js, game half Review B)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R32",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Letter names, the ABC song",
+      "lesson": "",
+      "status": "planned (K-R33; lesson maker k-read/kr-unit.js, game half K ABC Unit 7)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R33",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Capital and small letters; write my name",
+      "lesson": "",
+      "status": "planned (K-R34; lesson maker k-read/kr-unit.js, game half K ABC Unit 7)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R34",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Short vowel sounds",
+      "lesson": "",
+      "status": "planned (K-R35; lesson maker k-read/kr-unit.js, game half K ABC Unit 8)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R35",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Read a short word",
+      "lesson": "",
+      "status": "planned (K-R36; lesson maker k-read/kr-unit.js, game half K ABC Unit 8)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R36",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Every sound in a word",
+      "lesson": "",
+      "status": "planned (K-R37; lesson maker k-read/kr-unit.js, game half K ABC Unit 9)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R37",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Heart words",
+      "lesson": "",
+      "status": "planned (K-R38..R39; lesson maker k-read/kr-unit.js, game half K ABC Unit 10)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R38-R39",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Review C",
+      "lesson": "",
+      "status": "planned (K-R40; lesson maker k-read/kr-unit.js, game half Review C)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R40",
+      "game": "K ABC"
+     },
+     {
+      "skill": "My first sentence",
+      "lesson": "",
+      "status": "planned (K-R41; lesson maker k-read/kr-unit.js, game half K ABC Unit 11)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R41",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Naming words and action words",
+      "lesson": "",
+      "status": "planned (K-R42; lesson maker k-read/kr-unit.js, game half K ABC Unit 11)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R42",
+      "game": "K ABC"
+     },
+     {
+      "skill": "sh, ch, th; -s for more than one",
+      "lesson": "",
+      "status": "planned (K-R43; lesson maker k-read/kr-unit.js, game half K ABC Unit 12)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R43",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Little stories: listen, then read",
+      "lesson": "",
+      "status": "planned (K-R44..R45; lesson maker k-read/kr-unit.js, game half K ABC Unit 13)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R44-R45",
+      "game": "K ABC"
+     },
+     {
+      "skill": "Graduation",
+      "lesson": "",
+      "status": "planned (K-R46; lesson maker k-read/kr-unit.js, game half K ABC Unit 14)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R46",
+      "game": "K ABC"
+     }
+    ],
     "1": [
      {
       "skill": "Short a",
@@ -1375,84 +1654,84 @@
     "8": [
      {
       "skill": "Latin roots ten, tain and ver",
-      "lesson": "",
+      "lesson": "/g8-words/ws1.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U01",
       "game": "Snowline"
      },
      {
       "skill": "Latin roots grad, gress, sequ and secu",
-      "lesson": "",
+      "lesson": "/g8-words/ws2.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U02",
       "game": "Snowline"
      },
      {
       "skill": "Greek roots phys, astr, cycl",
-      "lesson": "",
+      "lesson": "/g8-words/ws3.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U03",
       "game": "Snowline"
      },
      {
       "skill": "Words in directions: analyze, evaluate, evidence, summarize",
-      "lesson": "",
+      "lesson": "/g8-words/ws4.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U04",
       "game": "Snowline"
      },
      {
       "skill": "Words in directions: compare, contrast, cause, consequence",
-      "lesson": "",
+      "lesson": "/g8-words/ws5.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U05",
       "game": "Snowline"
      },
      {
       "skill": "Words from French: que, ette, ch says sh",
-      "lesson": "",
+      "lesson": "/g8-words/ws6.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U06",
       "game": "Snowline"
      },
      {
       "skill": "Words from Greek: ph, ch says k, y says i",
-      "lesson": "",
+      "lesson": "/g8-words/ws7.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U07",
       "game": "Snowline"
      },
      {
       "skill": "Silent letters in word families (column, columnist)",
-      "lesson": "",
+      "lesson": "/g8-words/ws8.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U08",
       "game": "Snowline"
      },
      {
       "skill": "Endings ary, ery, ory",
-      "lesson": "",
+      "lesson": "/g8-words/ws9.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U09",
       "game": "Snowline"
      },
      {
       "skill": "Families with ant, ance, ent, ence",
-      "lesson": "",
+      "lesson": "/g8-words/ws10.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U10",
       "game": "Snowline"
      },
      {
       "skill": "Words people often misspell",
-      "lesson": "",
+      "lesson": "/g8-words/ws11.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U11",
       "game": "Snowline"
      },
      {
       "skill": "Review: the spelling rules for suffixes",
-      "lesson": "",
+      "lesson": "/g8-words/ws12.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G8.U12",
       "game": "Snowline"
