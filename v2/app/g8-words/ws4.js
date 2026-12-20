@@ -5,6 +5,10 @@
    Scene: P1, the newsroom assignment board (WS6-2); at and places are set when ws6-sc-headline arrives, then the page ws4.html is added.
    Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
+ places: [ { x: 64, y: 11, w: 28, h: 8 }, { x: 64, y: 29, w: 28, h: 8 }, { x: 64, y: 48, w: 28, h: 8 } ],
+ at: { x: 64, y: 20, w: 28 },
+ grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,93],[55,93],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 id: 'g8-ws4', skill: 'I can spell the words in test directions.', builds: 'Unit 3: phys, astr and cycl', teams: 'ize|ate|ify',

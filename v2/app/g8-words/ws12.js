@@ -5,6 +5,10 @@
    change y to i (happy, happiness). Argument and truly break the rule: heart words. Scene: P2, the print room, the last edition
    (WS6-2); at and places are set when ws6-sc-print arrives, then the page ws12.html is added. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
+ places: [ { x: 55, y: 15, w: 16, h: 14 }, { x: 73, y: 15, w: 16, h: 14 }, { x: 90, y: 16, w: 17, h: 14 }, { x: 18, y: 88, w: 20, h: 14 } ],
+ at: { x: 48, y: 85, w: 36 },
+ grows: { pieces: ['/pics/ws6-cut-type.webp'], size: 6, n: 12, path: [[30,60],[70,60],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 id: 'g8-ws12', skill: 'I can add an ending: drop, keep, double or change y to i.', builds: 'Unit 11: words people often misspell', teams: 'ing|ful|ment|able|ness|ed|ly|al',

@@ -5,6 +5,10 @@
    letters-to-the-editor wall (WS6-2); at and places are set when ws6-sc-letters arrives, then the page ws11.html is added.
    Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
+ places: [ { x: 28.6, y: 23, w: 13, h: 24 }, { x: 55.3, y: 23, w: 13, h: 24 }, { x: 82.5, y: 23, w: 13, h: 24 } ],
+ at: { x: 55.3, y: 23, w: 14 },
+ grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[24,94],[76,94],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 id: 'g8-ws11', skill: 'I can spell words people often misspell.', builds: 'Unit 10: ance and ence', teams: 'ie|ei|cc|mm|ss|rr|tt',

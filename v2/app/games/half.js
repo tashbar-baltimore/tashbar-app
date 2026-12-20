@@ -248,6 +248,18 @@
     'g7-words/ws12': { game: 'snowline', name: 'Snowline', skill: 'WS.G7.U12', does: 'ski the gates for Level 7 Word Study Unit 12' },
     'g7-words/ws13': { game: 'snowline', name: 'Snowline', skill: 'WS.G7.U13', does: 'ski the gates for Level 7 Word Study Unit 13' },
     'g7-words/ws14': { game: 'snowline', name: 'Snowline', skill: 'WS.G7.U14', does: 'ski the gates for Level 7 Word Study Unit 14' },
+    'g8-words/ws1': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U01', does: 'ski the gates for Level 8 Word Study Unit 1' },
+    'g8-words/ws2': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U02', does: 'ski the gates for Level 8 Word Study Unit 2' },
+    'g8-words/ws3': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U03', does: 'ski the gates for Level 8 Word Study Unit 3' },
+    'g8-words/ws4': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U04', does: 'ski the gates for Level 8 Word Study Unit 4' },
+    'g8-words/ws5': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U05', does: 'ski the gates for Level 8 Word Study Unit 5' },
+    'g8-words/ws6': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U06', does: 'ski the gates for Level 8 Word Study Unit 6' },
+    'g8-words/ws7': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U07', does: 'ski the gates for Level 8 Word Study Unit 7' },
+    'g8-words/ws8': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U08', does: 'ski the gates for Level 8 Word Study Unit 8' },
+    'g8-words/ws9': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U09', does: 'ski the gates for Level 8 Word Study Unit 9' },
+    'g8-words/ws10': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U10', does: 'ski the gates for Level 8 Word Study Unit 10' },
+    'g8-words/ws11': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U11', does: 'ski the gates for Level 8 Word Study Unit 11' },
+    'g8-words/ws12': { game: 'snowline', name: 'Snowline', skill: 'WS.G8.U12', does: 'ski the gates for Level 8 Word Study Unit 12' },
     /* Grade 2 Grammar (seat 3L) -> The Switch Yard (v2/app/games/switch-yard, seat 3G: one line per lesson, SWBANK.rung(code)); g2-7 opens
        1.0's Noun or Action word lines, g2-11 its group-word line; a lesson code in a line's `also` opens that line (SWBANK.rung). */
     'grammar/g2-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.01', does: 'sort word groups: sentence or fragment' },

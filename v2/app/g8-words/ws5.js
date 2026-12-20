@@ -5,6 +5,10 @@
    Scene: P3, the layout table, a two-column article (WS6-2); at and places are set when ws6-sc-layout arrives, then the page ws5.html
    is added. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
+ places: [ { x: 33, y: 64, w: 26, h: 18 }, { x: 67, y: 64, w: 26, h: 18 }, { x: 33, y: 88, w: 26, h: 18 }, { x: 67, y: 88, w: 26, h: 18 } ],
+ at: { x: 78, y: 9, w: 28 },
+ grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp' } ],
 id: 'g8-ws5', skill: 'I can spell compare, contrast, cause and consequence words.', builds: 'Unit 4: the words in test directions', teams: 'are|ar|ast|ence|ause',

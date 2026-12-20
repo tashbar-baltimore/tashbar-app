@@ -4,6 +4,10 @@
    or wheel (bicycle). Greek spellings: ph says f, y says short i or long i. Scene: P8, the rooftop telescope (WS6-2); at and places are
    set when ws6-sc-rooftop arrives, then the page ws3.html is added. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
+ places: [ { x: 28, y: 12, w: 18, h: 14 }, { x: 50, y: 12, w: 18, h: 14 }, { x: 86, y: 14, w: 18, h: 14 } ],
+ at: { x: 87, y: 55, w: 20 },
+ grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[6,93],[70,93],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 id: 'g8-ws3', skill: 'I can spell words with the Greek roots phys, astr and cycl.', builds: 'Unit 2: grad, gress, sequ and secu', teams: 'phys|astr|aster|cycl',
