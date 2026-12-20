@@ -73,6 +73,12 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* ?fps=1 on the page: a small meter in the corner for reading the real speed on a school Chromebook (frames a second, the time to draw one, the slowest in the last second) */
  const meter=opts.fps?(()=>{ const el=document.createElement('div'); el.style.cssText='position:fixed;left:6px;top:6px;z-index:99;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.66);color:#9F9;font:600 12px/1.3 monospace;pointer-events:none;white-space:pre'; document.body.appendChild(el);
   let n=0, drawSum=0, worst=0, prev=0, t0=0; return (now,draw)=>{ if(prev) worst=Math.max(worst,now-prev); prev=now; n++; drawSum+=draw; if(!t0) t0=now; if(now-t0>=1000){ el.textContent=`${Math.round(n*1000/(now-t0))} fps  draw ${(drawSum/n).toFixed(1)} ms  slowest ${Math.round(worst)} ms`+(lite?'  (lite)':''); n=0; drawSum=0; worst=0; t0=now; } }; })():null;
+ /* HoS 2026-12-20: walking through the doorway the screen melts into the room page's own picture, framed as the page frames it (cover),
+    so he walks into that room, never into a brown box and never a jump to "another room". The page then opens over the same picture. */
+ let fadeEl=null, fadeOp=0; function walkFade(o,op){ if(op===fadeOp&&(!o||!fadeEl||fadeEl._pic===o.pic)) return; fadeOp=op;
+  if(!fadeEl){ if(!op) return; fadeEl=document.createElement('div'); fadeEl.className='walkfade'; fadeEl.style.cssText='position:fixed;inset:0;pointer-events:none;background:#000 center/cover no-repeat;opacity:0;z-index:4'; document.body.appendChild(fadeEl); }
+  if(o&&o.pic&&fadeEl._pic!==o.pic){ fadeEl._pic=o.pic; fadeEl.style.backgroundImage=`url(/pics/${o.pic}.webp)`; }
+  fadeEl.style.opacity=op; if(!op&&fadeEl.style.backgroundImage) fadeEl.style.transition='opacity .5s'; else fadeEl.style.transition=''; }
  function frame(now){ raf=0; if(!running) return; raf=requestAnimationFrame(frame);
   if(B.mode!==lastMode){ lastMode=B.mode; hooks.mode&&hooks.mode(B.mode); if(B.mode==='ready') self.RoyalSound?.ambience('garden'); else if(B.mode==='gate') self.RoyalSound?.ambience(null); }
   if(lite&&B.mode==='ready'&&now-last<32) return; const dt=Math.min(.12,(now-(last||now))/1000); last=now;
@@ -122,8 +128,9 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;
   if(B.mode==='gate'||B.mode==='enter'){ const far=FAR; cz=REST+far+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* where the walk-up begins: the palace he sees through the painted door */
   if(B.mode==='arrive'){ const far=B.z-REST; cz=B.z+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* first far back, the whole palace towering over the avenue, then up to the doors */
+  if(B.mode!=='run'&&B.mode!=='gone') walkFade(null,0);
   if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,Math.max(0,(REST-B.z)/(REST-(GZ-2.8))))), tn=Math.tan(cam.fov*Math.PI/360), rz=GZ-(o.rd||4.95), d=Math.max(.6,Math.min(o.rw/(2*tn*cam.aspect),o.rh/(2*tn)));   /* exactly as the room page frames its picture (ring.js: cover), so the page takes over with no jump */
-   cz=REST+restDist+(rz+d-(REST+restDist))*k; cy=restH+(o.rcy-restH)*k; cx=o.x*k; lz=GZ+(rz-GZ)*k; ly=lookY+(o.rcy-lookY)*k; lx=o.x*k; }   /* into the room's own picture: no flash */
+   walkFade(o,Math.min(1,Math.max(0,(rz+d+1.9-cam.position.z)/1.6))); cz=REST+restDist+(rz+d-(REST+restDist))*k; cy=restH+(o.rcy-restH)*k; cx=o.x*k; lz=GZ+(rz-GZ)*k; ly=lookY+(o.rcy-lookY)*k; lx=o.x*k; }   /* into the room's own picture: no flash */
   if(B.mode==='wing'||B.mode==='wingin'||(B.mode==='enter'&&B.role&&!B.long)){ const fb=tall?8.5:7, fh=tall?3.4:3.1, hx=B.mode==='wing'&&B.ph==='walk'?B.hx:WING[B.role].side, hz=B.mode==='wing'&&B.ph==='walk'?B.hz:0;   /* walking: the camera follows just behind, looking down the walkway */
    cx=B.x-hx*fb; cy=fh; cz=B.z-hz*fb; lx=B.x+hx*12; ly=3.4; lz=B.z+hz*12; }
   if(B.mode==='wingin'||(B.mode==='wing'&&B.ph==='stand')){ const w=WING[B.role], tn=Math.tan(cam.fov*Math.PI/360), fs=tall?10:9, ds=3.2+fs, din=w.dh*.62/tn, ly0=w.P.y+(tall?1.7:.5), cy0=tall?3.2:2.6;   /* one steady shot from behind him: he walks up, the doors open, he goes in (never pulls back) */

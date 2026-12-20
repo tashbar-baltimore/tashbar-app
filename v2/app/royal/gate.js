@@ -150,9 +150,10 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
   const D=0;
   /* the room behind: a short tunnel and the hall's painting at its end, lit */
   const RH=archTop(id)+.2, RW=RH*1.5;   /* the whole room picture, wider than the doorway: walking in, it fills the screen as the page will */
-  /* HoS 2026-12-20: walking in must end IN the room, framed as the room page shows it (no zoom into the desk, then a jump to "another room").
-     The camera stops where the picture just fills the screen (road.js: about RW*0.95 away on a 4:3 screen), so the picture sits deeper than that. */
-  const RD=Math.max(5,RW*1.1);
+  /* HoS 2026-12-20: walking in must end IN the room, as the room page shows it (no zoom into the desk, then a jump to "another room").
+     The tunnel stays short; as he walks through the doorway the screen melts into the room page's own picture (road.js walkFade), so no
+     plain brown box is ever seen (fresh review 2026-12-20). */
+  const RD=5;
   const tun=new THREE.Mesh(new THREE.BoxGeometry(RW,RH,RD,1,1,1),new THREE.MeshBasicMaterial({color:0x5A3418,side:THREE.BackSide})); tun.position.set(0,(archTop(id)+.2)/2,-D-RD/2); g.add(tun);
   const room=new THREE.Mesh(new THREE.PlaneGeometry(RW,RH),new THREE.MeshBasicMaterial({map:roomTex(ROOM[id],1.5),fog:false,toneMapped:false})); room.position.set(0,(archTop(id)+.2)/2,-D-RD+.05); g.add(room);
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2+.6,D+RD+.2),MARBLE); fl.rotation.x=-Math.PI/2; fl.position.set(0,.03,-(D+RD+.2)/2+.05); g.add(fl);
@@ -181,7 +182,7 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
   nameGlow.position.set((seg[0]+seg[1])/2*GS-GH/2*GS-x,(GH-(FZ[0]+FZ[1])/2)*GS,.12); nameGlow.renderOrder=3; g.add(nameGlow);
   const gapLight=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*.9,s.lh*.96),new THREE.MeshBasicMaterial({map:GAPGLOW,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false}));
   gapLight.position.set(0,s.lh*.48,-s.lw*.3-.2); gapLight.renderOrder=-1; g.add(gapLight);   /* drawn before the leaves, so it shows only between them */
-  g.userData.id=id; const o={id,g,L,R:Rr,glow,rev,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH,rd:RD-.05,nameGlow,gapLight,aim:0,part:0}; doors[id]=o; return o; }
+  g.userData.id=id; const o={id,g,L,R:Rr,glow,rev,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH,rd:RD-.05,pic:ROOM[id],nameGlow,gapLight,aim:0,part:0}; doors[id]=o; return o; }
  /* the light textures for the name and the gap, drawn once */
  const NAMEGLOW=canvasTex(512,160,(x)=>{   /* a lit gold frame round the plate and a warm light over the stone, as if lamps inside it came on */
   const R=(i,c,b)=>{ x.save(); x.shadowColor='rgba(255,170,40,1)'; x.shadowBlur=b; x.strokeStyle=c; x.lineWidth=i; x.strokeRect(36,30,440,100); x.restore(); };

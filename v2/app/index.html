@@ -114,7 +114,6 @@ body:not(.atdoors):not(.flat) #home .mstep{visibility:hidden!important}
 @media (max-aspect-ratio:1/1){ body:not(.flat) #home .mstep{position:fixed;left:50%;top:auto;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%)!important} }
 body.flat #home .mstep{position:fixed;left:50%;bottom:24px;top:auto;transform:translateX(-50%)!important}
 @media (prefers-reduced-motion:reduce){#home .mstep .gold{animation:none}}
-.page.room3d .today-back{position:absolute;z-index:7;left:18px;top:62px}
 .page.room3d .home{z-index:8}
 /* ---- a hall (and today's lesson) ---- */
 .page{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#FBF6EC}
@@ -1364,20 +1363,6 @@ function showDoor() { const d = boy && boy.day, st = TODAY && d ? TODAY.doorStat
 $('#mstep').hidden = true;   /* HoS 2026-12-20: "I don't like the start button. We don't need a start button. We can just have the doors." The Morning Door still glows when work waits. */ if (st.glow && !document.body.classList.contains('haswork')) self.RoyalSound?.play('royal-morning-light'); document.body.classList.toggle('haswork', !!st.start); if (road && road.morning && TODAY) road.morning(TODAY.morningDoor, st.glow); }
 /* the preview school: 6666 is a boy with work today (math, reading, writing core; science, an elective, a trade as add-ons); others have none */
 const demoDay = b => b && b.code === '6666' ? TODAY.DEMO_DAY : null;
-function openToday(p, rooms) {
- const back = document.createElement('button'); back.type = 'button'; back.className = 'quiet today-back'; back.innerHTML = '&#8249; Today'; back.hidden = true; p.appendChild(back);
- const g = TODAY.openGarden(p, {day: boy.day, rooms,
-  room: i => { g.el.hidden = true; back.hidden = false; if (ring3) ring3.goTo(i); },
-  open: piece => {
-   const L = LESSONS.find(l => l.id === piece.id || 'V2.' + l.id === piece.id);
-   if (L) { const onDone = e => { const d = e.data || {}; if (d.tl2 === 'done') { window.removeEventListener('message', onDone); done(piece.id); } }; window.addEventListener('message', onDone); playLesson(L); return; }
-   if (DEMO) { g.note('Preview: ' + piece.name + ' opens here.'); setTimeout(() => done(piece.id), 1400); return; }   /* the preview has no real lessons: it shows the gold mark */
-   g.note(piece.name + ' is coming to 2.0');
-  }});
- const done = id => { if (!boy || !boy.day) return; boy.day = TODAY.markDone(boy.day, id); self.RoyalSound?.play(boy.day.complete ? 'royal-garden-glow' : 'royal-done-mark'); g.update(boy.day); showDoor(); setToday(); };
- back.addEventListener('click', () => { g.el.hidden = false; back.hidden = true; g.focusFirst(); });
- g.focusFirst();
-}
 
 /* ---------- running through a door ---------- */
 const flash = v => { const f = $('#flash'); f.style.opacity = String(Math.max(0, Math.min(1, v))); f.style.display = v > .01 ? 'block' : 'none'; };
@@ -1401,7 +1386,7 @@ function openPage(id) {
  const mine = !h && boy && Array.isArray(boy.subjects) && boy.subjects.length ? {...TODAY_ROOM, rooms: TODAY_ROOM.rooms.filter(r => boy.subjects.includes(r[0]))} : TODAY_ROOM;
  const hh = h && h.id === 'bank' && boy && boy.crew && !NO_MONEY ? {...h, rooms: [h.rooms[0], CREW_ROOM, ...h.rooms.slice(1)]} : h;
  openRoom(boy && boy.cls ? classRoom(boy.cls) : (hh || mine), p);
- if (!h && boy && !boy.cls && boy.day && boy.day.has) openToday(p, mine.rooms);   /* Lane 3: My Learning opens on today's garden */   /* every door opens its room: the old list pages are deleted (HoS 2026-12-14: "we don't want to build on top of other stuff") */
+ /* HoS 2026-12-20: My Learning is his study with its floating icons, like the other rooms ("why am I in a different room if I'm in my office?"); the separate garden screen is gone. The ring opens on today's subject. */   /* every door opens its room: the old list pages are deleted (HoS 2026-12-14: "we don't want to build on top of other stuff") */
 }
 /* Headquarters: "Find a boy" at the top. Type a few letters, tap his name, and his card opens (give work, his list, electives, take away, a new code) */
 function wireFind(p) { const box = p.querySelector('.rfind'); if (!box) return; const inp = box.querySelector('input'), res = box.querySelector('.rfres'); let boys = null;
