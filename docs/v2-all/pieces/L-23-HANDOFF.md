@@ -15,13 +15,18 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 - **g2-math/num1** (odd and even: eggs in a two-row tray) and **g2-math/num2** (arrays: apples in rows, then columns) rebuilt on Zeidy's farm stand; stand-in scene `g1-harvest-market-bg` (painted) until order **L23-FARM** (sent 2026-12-20) arrives; eggs and apples are `kabc-pic-egg`, `kabc-pic-apple`.
 - Engine additions (pv.js): slot piece index, `pname`, `pile.half`, `upTo` (count up shows the total), `fromEnd` (take the last one), `keepScene` (a follow-up keeps the pieces; NOT `keep`, which means "do not shuffle"), qsay on the keypad, the number line keeps its start for a hop of 9. Test robot: takes `.pv-pc.tap:not(.gone)`.
 
+- **Round 3 of the fresh review: fact1 and fact2 PASS** (no score below 3, no wrong answer). num1's two must-fix items and num2's wrong answer, answer leak and repeats are all fixed.
+- **g2-math/times0** (equal groups of 2, 5 and 10: apples into baskets, one tap puts a basket) and **g2-math/share0** (fair shares: deal apples into bags, or fill bags of q) are rebuilt on the farm stand. Engine: `it.step`/`it.gname` put a whole group per tap; `it.quietLine`; `.pv-slot.pv-ring` outlines. Merged with another seat's `hideCount` in the same lines.
+- num1, num2, times0, share0: `mistakes.js` finds 0; all are off the baseline; G2FAILB=1 reaches Done at 1366 and 390 (0 fails); audit is ok except the review score for num2, which waits for round 4.
+
 ## Next step (exact)
-3. Round 3 of the fresh review (fact1, fact2, num1, num2; same reviewer may continue, it did not write them). Earlier text: Fresh review (a helper that did not write them) of fact1 + fact2, with "feel" and "pair" (lesson then Sky Bridges levels); save in `docs/v2-gallery/reviews/`. This is also the "fresh review of g2-math fact1 and fact2" the prompt asks for first: decided to rebuild them first (they still failed S1 and W1, so a review of the old version would be thrown away; save credits).
-4. Then the other Sky Bridges units of Grades 2-3: g2 times0, share0, num1, num2; g3 times1-5, div1-4, sq1, pat1, unit3, per3, meas3a, time3.
+1. Read round 4 of the fresh review (num1, num2, times0, share0), the "round4" key in `docs/v2-gallery/reviews/l23-g2-facts-fresh.json`, which the same reviewer agent is writing. Fix every must-fix item, re-run, and get any lesson with a score under 4 on feel or pair re-scored.
+2. Optional (round 3, num1): show the number in the picture on the "which is even" screens.
+3. Then Grade 3, Sky Bridges units first: times1-5, div1-4, sq1, pat1, unit3, per3, meas3a, time3. Then the yard, bakery and market units.
 
 ## Open problems
 - Engine (not mine to change alone): the "10 in a row! +$1.00" toast covers the What went wrong? question; in reteach `pairs` the counter left alone is the same colour as a pair; the "How many hops?" keypad hides the number line just hopped.
-- Pictures: fact1/fact2 and num1/num2 are "waiting for art" (L23-FACTS, L23-FARM).
+- Pictures: fact1/fact2 and num1/num2/times0/share0 are "waiting for art" (L23-FACTS, L23-FARM).
 - `g1-math/frev` (L-K1's) fails its own g2-math-pv entry (minPaid 21, product 5; it now pays 9, shows 0): the entry was not updated when frev was reshaped. Told in STATUS, for L-K1.
 
 ## How to run the checks
