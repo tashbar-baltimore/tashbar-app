@@ -3,13 +3,13 @@
    case board. ASK: the one line he hears for each kind of document. Nothing here knows an answer. */
 (function () {
   var HOW = {
-    M1: ['Read it to the end.', 'Does it tell, ask or shout?', 'Tell: a dot. Ask: ?. Shout: !'],
+    M1: ['Read it to the end.', 'Does it tell, ask or shout?', 'Tell: a period. Ask: a question mark. Shout: an exclamation mark.'],
     M2: ['Look at the first word of each sentence.', 'Look for names, days and months.', 'Those start with a big letter.'],
     M3: ['Say each word slowly.', 'Does every word look right?', 'Silent e, ai, oa and sh are good clues.'],
     S1: ['Who is it about?', 'What did he do?', 'Both: a whole thought. One missing: not whole yet. Two thoughts with no mark: run-on.'],
     A1: ['Find two words pushed together, like do not.', 'The apostrophe goes where letters are left out.', 'do not = don\'t.'],
     A2: ['Who owns it?', 'One owner: add \'s.', 'Many owners that end in s: add only \'.', 'No apostrophe: more than one, and nobody owns anything.'],
-    C1: ['Is there a list of 3 or more?', 'Put a comma after each one but the last.', 'The last comma goes right before and.'],
+    C1: ['The first word and every name get a big letter.', 'Tell, ask or shout? Pick the end mark.', 'A list of 3 or more: a comma after each, the last one before and.'],
     Q1: ['Are these his exact words?', 'Exact words go inside talking marks: one before his first word, one after his last.', '"Said that" tells about it: no talking marks.'],
     U1: ['to: toward a place.', 'too: also, or more than enough.', 'two: the number 2.'],
     U2: ['their: belongs to them.', 'there: a place, or there is.', 'they\'re: they are. its = belongs to it; it\'s = it is.'],
@@ -18,7 +18,7 @@
     T1: ['A title gets a capital on its first word,', 'its last word, and every important word.', 'Small words like and, the, of stay small.'],
     T2: ['Yes, No and Well at the start get a comma after them.', 'So does a name you talk to: Eli, come here.'],
     X1: ['Does the word end in a silent e? Drop it: hope, hoping.', 'Short vowel and one last consonant? Double it: hop, hopping.', 'A y after a consonant turns into i: happy, happier.'],
-    E1: ['Find the extra part.', 'Take it out: does the sentence still work?', 'Put a comma before AND after the extra part.'],
+    E1: ['Find the extra part. Take it out: does the sentence still work?', 'Put commas or brackets on both sides of it.', 'A sudden change gets a dash.'],
     F1: ['A letter to a rabbi or a council is formal.', 'Formal: Dear, full words, polite.', 'Friendly: Hey, kids, guys, super.', 'Seal it: Dear, the message, Sincerely, the name.'],
     W1: ['Read the sentence.', 'Which words say something it already says?', 'Those words can go.'],
     W2: ['Read the marked words.', 'Find ONE strong word that means all of them.'],
@@ -49,8 +49,8 @@
     c1: 'The baker saw a cart with a brown box leave at dawn.',
     c2: 'The cart\'s letter went to the back door of Town Hall.',
     c3: 'Two men saw Reb Ephraim the gabbai near the cart.',
-    c4: 'The box left Town Hall on purpose, to keep it safe.',
-    c5: 'Nobody took it, but where is the box now?',
+    c4: 'The cart\'s box went in by the back door of Town Hall.',
+    c5: 'Someone has a key to the storeroom.',
     c6: 'The Rav and the council say: open the gabbai\'s storeroom.',
     c7: 'The box is found, safe and full. Case closed!'
   };
