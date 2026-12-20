@@ -173,14 +173,14 @@ export async function createWorld(canvas) {
     const ring = []; xy.forEach((q, i) => { const r = xy[(i + 1) % xy.length], dx = r[0] - q[0], dz = r[1] - q[1], L = Math.hypot(dx, dz);
       const h = new THREE.Mesh(new THREE.BoxGeometry(L, 0.9, 0.5), hedgeMat); h.position.set((q[0] + r[0]) / 2, 0.45, (q[1] + r[1]) / 2); h.rotation.y = -Math.atan2(dz, dx); g.add(h); ring.push(h);
       if (o.labels && S.L) { const nx = -(dz / L), nz = dx / L, cxm = (q[0] + r[0]) / 2, czm = (q[1] + r[1]) / 2, side = ((cxm - cx) * nx + (czm - cz) * nz) > 0 ? 1 : -1;
-        /* one big field: boards just outside its hedges; three small fields: boards inside, in the field's own colour, so a board never sits nearer another field */
-        const inner = size < 20, dd = inner ? -1.9 : 2.2, b = sprite(S.L[i] + (inner ? '' : ' m'), inner ? 2.4 : 3.6, inner ? 1.5 : 1.7, { size: 0.62, bg: inner ? '#' + new THREE.Color(o.col || 0xf2d78a).getHexString() : undefined });
+        /* boards just outside the hedges; small fields get small boards close in, so a board is always nearer its own field */
+        const inner = size < 20, dd = inner ? 1.25 : 2.2, b = sprite(S.L[i] + (inner ? '' : ' m'), inner ? 2.0 : 3.6, inner ? 1.25 : 1.7, { size: 0.66 });
         b.position.set(cxm + nx * side * dd, 1.6, czm + nz * side * dd); g.add(b); } });
     if (o.corners !== false) (S.RA || []).forEach(i => { const p0 = xy[i], p1 = xy[(i + 1) % xy.length], p2 = xy[(i + xy.length - 1) % xy.length], u = [p1[0] - p0[0], p1[1] - p0[1]], v = [p2[0] - p0[0], p2[1] - p0[1]], lu = Math.hypot(u[0], u[1]), lv = Math.hypot(v[0], v[1]), s = 1.3;
       const c = [p0[0] + (u[0] / lu + v[0] / lv) * s, p0[1] + (u[1] / lu + v[1] / lv) * s];
       const mk = new THREE.Mesh(new THREE.BoxGeometry(s * 1.05, 0.25, s * 1.05), new THREE.MeshStandardMaterial({ map: T.planks, color: 0xffffff })); mk.position.set((p0[0] + c[0]) / 2, 0.3, (p0[1] + c[1]) / 2); mk.rotation.y = -Math.atan2(u[1], u[0]); g.add(mk); });
     turn.add(g); return { g, m, ring, xy, cx, cz }; }
-  function fields(list, o) { const n = list.length, size = n === 1 ? 30 : 13, xs = n === 1 ? [0] : [-14.5, 0, 14.5];
+  function fields(list, o) { const n = list.length, size = n === 1 ? 30 : 11.5, xs = n === 1 ? [0] : [-15.5, 0, 15.5];
     list.forEach((f, i) => { const r = fieldAt(f, xs[i], n === 1 ? 2 : 4, size, Object.assign({ col: [0xf2d78a, 0xd8e8a0, 0xf6c99a][i % 3] }, o)); r.key = i; F.push(r); }); }
   function roads(d) { const g = new THREE.Group(), a = d.turn * Math.PI / 180, mk = (ang, off) => { const r = new THREE.Mesh(new THREE.PlaneGeometry(44, 2.6), new THREE.MeshStandardMaterial({ map: T.gravel, color: 0xeadfc4, polygonOffset: true, polygonOffsetFactor: -2 }));
       r.rotation.x = -Math.PI / 2; r.rotation.z = ang; r.position.set(-Math.sin(ang) * off, 0.14, -Math.cos(ang) * off); g.add(r); };
