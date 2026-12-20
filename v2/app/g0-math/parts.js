@@ -50,7 +50,7 @@
     K.watch(sc, 'Let\'s use the rocks. 8 in all. 5 are here.', [
       { f: p(5, []), line: 'The duck starts on 5, the part we see.' }, { f: p(6, [6]), line: 'Hop: 6. That is 1.' }, { f: p(7, [6, 7]), line: 'Hop: 7. That is 2.' },
       { f: p(8, [6, 7, 8]), line: 'Hop: 8. That is 3.' }, { f: p(8, [6, 7, 8]), line: '3 hops. <b>3</b> were hidden. 5 and 3 make 8.' }], function () {
-      g.we(); var a = R(4, 6), n = a + R(2, 3); PV.nextHint = ['Start on ' + a + '. Count the hops to ' + n + '.', false];
+      g.we(); var a = R(4, 6), n = a + R(2, 3); PV.nextHint = ['Say ' + a + '. Count on to ' + n + '. Count how many more.', false];
       PV.ask(sc, K.part(n, a, { src: K.DUCK }), 'learn', g.back);
     });
   };

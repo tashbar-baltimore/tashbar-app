@@ -1,87 +1,63 @@
-/* v2/app/g0-math/take.js: Level K Math, Lesson 6: take away within 10 (MATH.OPS.L01.02 "Put together, take away"; after her 10-20 book order, the Level K skill map in order).
+/* v2/app/g0-math/take.js: Level K Math, K-M12 (docs/v2-all/K1-MOVE.md): take away within 10 and find how many are left (MATH.OPS.L01.02).
    I can take away and find how many are left. Builds on Level K, Lesson 5 (put together).
-   Story: the snowman's plum nose; Hop eats plums. Take away = cross some out, count the ones left. − means take away.
-   Kinds: tenf '-' (he taps the ones to take away, then writes how many left), pad (8 − 3), pick, who. The mistake taught head-on: the answer is how many are LEFT, not how many were taken.
-   Big moment: Hop eats plums five times. Shared pieces: g4.js, g1m.js. */
+   TEACH, PRACTICE, DEEPEN (seat L-K1, 2026-12-20; docs/TEACH-PRACTICE-DEEPEN.md 1b, the model g1-math/frev): the lesson only teaches
+   and checks; the game (The Builders' Yard: put together and take away) does the practice.
+   World (kworld.js): the picnic in the treehouse village. Things on the blanket; he taps the ones to take away, then Done, and what
+   stays on the blanket is the answer. Then the same with the sign: 8 − 3 means 8, take away 3.
+   Two ways: a story (some get eaten, some fly away); the minus sign.
+   The mistake taught head-on: the answer is how many are LEFT, not how many were taken (Eli says 3 for 8 − 3, in the check).
+   Teach it again, another way (L.reteach): the rock path: the duck starts on the first number and hops back; where it lands is how many are left.
+   Every line he must follow is spoken (L.hear; a K boy cannot read yet). */
 (function () {
-  var R = G1M.rnd, BG = G1M.big, F = G1M.frames;
-  var PIC = { scene: '/pics/g1-snow-p7.webp', alt: 'Shmuli and Eli in coats stare in shock at the snowman, whose nose is gone; paw prints are all around',
-    cover: '/pics/g1-snow-p5.webp', coverAlt: 'Shmuli on tiptoe presses a round purple plum onto the snowman\'s face as a nose while Eli laughs',
-    end: '/pics/g1-snow-p8.webp', endAlt: 'Hop the bunny perches on the snowman\'s face like a nose while Shmuli and Eli laugh and point',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
-  var why = function (a, b) { return a + ' take away ' + b + ' leaves <b>' + (a - b) + '</b>.'; };
-  var take = function (a, b, say) { if (!a) { a = R(4, 10); b = R(1, a - 1); } return G1M.take(a, b, say || 'Take away ' + b + '. How many are left?', why(a, b)); };
-  var minus = function (a, b) { if (!a) { a = R(3, 10); b = R(1, a - 1); } return { kind: 'pad', n: a - b, max: 2, say: 'How many are left?', show: F(a, 0, { x: b }) + BG(a + ' − ' + b), short: a + ' − ' + b, why: why(a, b) }; };
-  /* which number sentence? the right one, the + one, and the one with the taken part as the answer */
-  var sent = function (a, b) { if (!a) { a = R(5, 9); b = R(2, a - 2); } var opts = [a + ' − ' + b + ' = ' + (a - b), a + ' + ' + b + ' = ' + (a + b), a + ' − ' + b + ' = ' + b];   /* the slip: what was taken as the answer */
-    if (a - b === b) opts[2] = a + ' − ' + b + ' = ' + (a - b + 1);
-    return G4.shuf({ kind: 'pick', say: 'Which one matches the plums?', show: F(a, 0, { x: b }), opts: opts, right: 0, n: opts[0], short: 'sentence ' + a + ' ' + b, why: a + ' plums, ' + b + ' taken away: <b>' + opts[0] + '</b>.' }); };
-  var I = { t: function () { return take(); }, m: function () { return minus(); }, s: function () { return sent(); } };
+  var R = G1M.rnd, K = KW;
+  var PIC = { end: '/pics/g1-snow-p8.webp', endAlt: 'Hop the bunny perches on the snowman\'s face like a nose while Shmuli and Eli laugh and point' };
+  var BIG = function (t) { return '<span style="font-size:1.4em">' + t + '</span>'; };
+  var ST = [[K.APPLE, 'apples', function (b) { return 'Eli eats ' + b + '.'; }], [K.DUCK, 'ducks', function (b) { return b + ' fly away.'; }], [K.CUPCAKE, 'cupcakes', function (b) { return 'Shmuli eats ' + b + '.'; }]];
+  var story = function () { var t = ST[R(0, 2)], a = R(4, 9), b = R(1, Math.min(4, a - 1));
+    return K.give(a - b, { start: a, max: 10, src: t[0], say: a + ' ' + t[1] + '. ' + t[2](b) + ' Tap ' + b + ' to take them. Then tap Done.', short: a + ' − ' + b,
+      why: 'Take away ' + b + '. ' + (a - b) + ' are left: ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' }); };
+  var sign = function () { var a = R(5, 10), b = R(1, Math.min(5, a - 1));
+    return K.give(a - b, { start: a, max: 10, src: K.PEAR, say: BIG(a + ' − ' + b) + '. Take away ' + b + '. Then tap Done.', short: a + ' − ' + b,
+      why: a + ' − ' + b + ' means ' + a + ', take away ' + b + '. <b>' + (a - b) + '</b> are left.' }); };
+  var oops = function () { var a = 8, b = 3; return K.give(5, { start: 8, max: 10, src: K.APPLE, say: BIG('8 − 3') + '. Eli says 3. Take away 3. Show how many are left.', short: 'Eli 8 − 3',
+    why: '3 is how many we took. The answer is how many are LEFT: <b>5</b>.' }); };
   var LEVELS = [
-    { name: 'Level 1: take them away', n: 3, gen: function (k) { return [I.t, I.t, I.m][k](); } },
-    { name: 'Level 2: the − sign', n: 3, gen: function (k) { return [I.m, I.s, I.t][k](); } },
-    { name: 'Level 3: use the − sign', n: 3, gen: function (k) { return [I.s, I.m, I.m][k](); } }
+    { name: 'Stories', n: 2, gen: story },
+    { name: 'The sign', n: 2, gen: sign },
+    { name: 'Both ways', n: 2, gen: function () { return R(0, 1) ? story() : sign(); } }
   ];
-  var checkSet = function () { return [I.s(), I.t(), I.m(), I.t(), I.s(), I.m()]; };
-  var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The snowman\'s nose', run: function (sc) {
-    PV.show(sc, STAGE.say('Where did the <em>plum</em> go?') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Look! Paw prints!</p><p>Hop ate the plum.</p><p>Hop takes plums away.</p></div></div>' + '<div class="hpoint"><span>The point</span>' + F(5, 0, { x: 2 }) + BG('5 take away 2 is 3') + '</div>');
-    PV.next('Let\'s see');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The snowman\'s nose', run: function (sc) {
-    var it = take(6, 1, 'Hop ate 1. Tap it. How many left?'); it.pay = '5 left! 6 take away 1.'; PV.ask(sc, it, 'learn', PV.go);
+  var checkSet = function () { return [story(), sign(), oops(), sign(), story(), sign()]; };
+  var S = [], box = { stars: 1 }, FR = K.place('frame', 10, K.ONE);
+  var bl = function (k, s) { return { boxes: [K.ONE], pieces: K.pieces(FR.slice(0, k), s) }; };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: <em>take away</em>. How many are left?')); K.draw(bl(6, K.APPLE)); PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, G1M.add(4, 3, 'Warm-up! Put 3 more. How many?', '4 and 3 make <b>7</b>.'), 'learn', PV.go); } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up! What comes right before 9?', show: BG('?, 9'), short: 'before 9', why: 'Before 9 comes <b>8</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: take away', run: function (sc) {
-    G4.worked(sc, 'Hop takes <em>away</em> 3 plums.', [F(7) + BG('7'), F(7, 0, { x: 3 }) + BG('7 take away 3'), F(7, 0, { x: 3 }) + BG('4 left')],
-      ['Shmuli has 7 plums.', 'Hop eats 3. Cross them out.', 'Count the ones left: 4.'], 'Take away: cross out. Count what is left.');
+    var a = R(3, 6); PV.ask(sc, K.give(a + 2, { start: a, max: 10, src: K.DUCK, say: 'Warm-up. ' + a + ' ducks. Put 2 more. Then tap Done.' }), 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me take away', run: function (sc) {
+    K.watch(sc, '7 apples. <em>Eli eats 2</em>.', [
+      { o: bl(7, K.APPLE), line: '7 apples.' }, { o: bl(6, K.APPLE), line: 'Eli eats one.', wait: 1000 }, { o: bl(5, K.APPLE), line: 'And one more.' },
+      { o: bl(5, K.APPLE), line: 'I count what is left: <b>5</b>.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the − sign', run: function (sc) {
-    G4.worked(sc, 'We write <em>−</em> for take away.', [F(9, 0, { x: 4 }) + BG('9 take away 4'), BG('9 − 4'), BG('9 − 4 = 5')],
-      ['9 take away 4.', '− means take away.', '5 are left: 9 − 4 = 5.'], '− means take away.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap 3 ducks to take them away.', false]; PV.ask(sc, K.give(3, { start: 6, max: 10, src: K.DUCK, say: '6 ducks. 3 fly away. Tap 3 to take them. Then tap Done.' }), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: the minus sign', run: function (sc) {
+    K.watch(sc, 'Watch me. ' + BIG('8 − 3') + '.', [
+      { o: bl(8, K.PEAR), line: '8 − 3. Start with 8.' }, { o: bl(8, K.PEAR), line: 'The sign − means take away.' },
+      { o: bl(7, K.PEAR), line: 'Take away 1.', wait: 900 }, { o: bl(6, K.PEAR), line: '2.', wait: 900 }, { o: bl(5, K.PEAR), line: '3.' },
+      { o: bl(5, K.PEAR), line: '8 − 3 = <b>5</b>. 5 are left.' }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: how many left?', run: function (sc) {
-    G4.worked(sc, 'The answer is how many are <em>left</em>.', [F(8, 0, { x: 3 }), BG('<s style="color:#e0452b">3</s>'), BG('8 − 3 = 5')],
-      ['8 plums. Hop ate 3.', 'Not 3! 3 is what he ate.', 'Count the ones left: 5.'], 'Count the ones that are still there.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap 2 to take them away.', false];
-    var it = take(5, 2); it.pay = '3 left!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Take away makes it less.', true];
-    PV.ask(sc, { kind: 'who', say: '7 − 2. How many left? Who\'s right?', show: F(7, 0, { x: 2 }),
-      opts: [{ name: 'Avi', say: '4 are left.', pic: PIC.avi }, { name: 'Dovid', say: '5 are left.', pic: PIC.dovid }, { name: 'Eli', say: '9 are left.', pic: PIC.eli }], right: 1,
-      why: 'Take away makes it less: 7 − 2 = <b>5</b>. 9 is 7 and 2 more. Avi took away one too many.', pay: 'Dovid took them away!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the ones not crossed out.', true]; PV.ask(sc, minus(10, 4), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for the − sign.', true]; PV.ask(sc, sent(8, 3), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* Hop eats plums five times */
-  var ORD = [[9, 2], [7, 4], [10, 5], [6, 3], [8, 7]], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Hop eats plums', run: function bigRun(sc) {
-    var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Five times Hop eats plums.'); window.__big = { ask: true }; STAGE.item();
-    var it = take(o[0], o[1], 'Hop eats ' + o[1] + '. How many left?'); it.pay = o[0] + ' − ' + o[1] + ' = ' + (o[0] - o[1]) + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Time ' + (oi + 1), slip: o[0] + ' − ' + o[1] + ' = ' + (o[0] - o[1]) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Eli wrote this. What went wrong?', show: F(9, 0, { x: 2 }) + G4.oopsShow(PIC.eli, 'Eli', '9 − 2 = 2'),
-      opts: ['He wrote how many Hop ate.', 'Nothing. It is right.', 'He added.'], right: 0, n: 'wrote taken',
-      why: '2 is what Hop ate. 7 are left: 9 − 2 = <b>7</b>.', pay: 'Count what is left!' }, 'learn', function () {
-      PV.ask(sc, minus(9, 2), 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var n = R(11, 19), a = R(2, 5), b = R(1, 4), m = R(11, 18);
-    G4.mixed(sc, [
-      (function () { var it = G1M.count(n, 'How many?', '10 and ' + (n - 10) + ' more make <b>' + n + '</b>.'); it.cells = 20; return it; })(),
-      G1M.add(a, b, 'Put ' + b + ' more. How many in all?'),
-      { kind: 'pad', n: m + 1, max: 2, say: 'What number is missing?', show: BG(m + ', ?, ' + (m + 2)), short: 'gap ' + m, why: m + ', <b>' + (m + 1) + '</b>, ' + (m + 2) + '.' },
-      I.t()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start with 9. Take away 4.', false]; PV.ask(sc, K.give(5, { start: 9, max: 10, src: K.PEAR, say: BIG('9 − 4') + '. Take away 4. Then tap Done.' }), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The snowman\'s nose', home: 'Hold up 6 fingers. Put 2 down. How many?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-take', skill: 'I can take away.', builds: 'Level K, Lesson 5: put together', grower: { label: 'Plums', slots: 40 }, hear: true, screens: S }); });
+  G4.done(S, { say: 'I can <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The picnic', home: 'Put out 7 spoons. Take away 2. How many are left?' }, box);
+  /* TEACH IT AGAIN, ANOTHER WAY (F3): the rock path: start on the first number and hop back; where the duck lands is how many are left */
+  var reteach = function (sc, back) { var g = K.again(back), p = function (d, h) { return function () { K.path({ duck: d, hits: h }); }; };
+    K.watch(sc, 'Let\'s use the rocks. 7 − 3.', [
+      { f: p(7, []), line: 'The duck starts on 7.' }, { f: p(6, [6]), line: 'Hop back: 6.' }, { f: p(5, [6, 5]), line: 'Hop back: 5.' }, { f: p(4, [6, 5, 4]), line: 'Hop back: 4.' },
+      { f: p(4, [6, 5, 4]), line: '3 hops back. It lands on <b>4</b>. 4 are left.' }], function () {
+      g.we(); var a = R(6, 9), b = R(2, 3); PV.nextHint = ['Start on ' + a + '. Hop back ' + b + '.', false];
+      PV.ask(sc, K.hop(a, a - b, { say: a + ' − ' + b + '. The duck is on ' + a + '. Hop back ' + b + '.' }), 'learn', g.back);
+    });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: K.SCENE, reteach: reteach, id: 'g0-take', game: { game: 'yard', skill: 'MATH.OPS.L01.02', lv: 'K7' }, skill: 'I can take away and find how many are left.', builds: 'Level K, Lesson 5: put together', grower: { label: 'Apples', slots: 24 }, hear: true, screens: S }); });
 })();
