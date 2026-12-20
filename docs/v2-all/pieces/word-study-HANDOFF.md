@@ -24,3 +24,9 @@
   ("buried in snow", "Slope challenge") are too hard for Grade 1.
 - Next (WS1): a second fresh review of ws8, ws15, ws16b (feel) once WS7 has the spelling step in; then take g1-words off mistakes-baseline.json.
 - 2026-12-20 (WS1): WS2's ask is IN: fill the gap and fix it (CHANGES.md). Played: g2 ws1, ws12; g4 ws5, ws12; g5 ws20; g8 ws3; g1 ws9 (14 oks, 0 fails), reteach path on g4 ws12; mistakes counts unchanged. Split / snap parts already exist (`C.build`). Next for WS1: Level 1 second review after WS7's spelling step; then help where a seat is quiet (Level 3 waits only for its pictures WS3-1/2).
+
+## 2026-12-20, Kindergarten reading K-R1..K-R15 (WS1)
+- Built `v2/app/k-read/` (maker `kr-unit.js`; edit the table in `mk.js`, then `node v2/app/k-read/mk.js`). Acts: tap the pictures that start like the key picture; put pictures on two piles on the scene by first sound; find the letter among look-alikes; rhyme; clap and sort 1/2/3; order left to right; build a word on the scene board.
+- Checks: mistakes k-read 15 lessons 0 found; play test all 15 at 1366 and 390 with misses (30 oks, 0 fails); reteach path (r3, r5, r14) 0 fails; half.js passes.
+- Program: Word Study grade K = 15 built rungs + 16 planned rows (K-R16..K-R46, waiting for their K ABC games, Units 4-14).
+- Open: (1) a fresh review of K-R lessons; (2) the scenes are the Grade 1 storybook scenes (order WS1-1); K-only scenes would keep K and Grade 1 apart; (3) K-R16 on: the lesson maker is ready, each rung needs only its table line once its K ABC game exists (Unit 4 is on branch `v2-k-abc-unit4`).
