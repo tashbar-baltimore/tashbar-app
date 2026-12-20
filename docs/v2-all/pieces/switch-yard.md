@@ -92,3 +92,8 @@ Five new lines so grammar/g4-1..g4-5 open the real game, not "Coming soon": K4 (
 
 
 **Rules 12 and 13 (3G, 2026-12-16):** every 2-lever line plays as cuts of 5 cars ("Tap every car for <track>", 2-3 right, counted only when all are right; the cars then roll to the trains he chose); two-word lines show one word per car ("Tap every car where the yellow word is ..."). Lines with 3-4 levers stay one car at a time. Andika on the page and plates. In SW-4.
+
+## Takeover 2026-12-20 (session_018i8rBsgYzYB868t66bN2SU): a line for every grammar lesson that had no game (GAME-HALVES.md)
+Quiet since 12-18, taken over. Every new line keeps its lesson's own rules (the header of `v2/app/grammar/<lesson>.js`: its words, its traps, what it leaves out), 20 cars, each with its why.
+- **Level 3 (done):** two new chapters. The Hill Line (q3a: golden cars, express at 6): SB3 subject (g3-7), WS3 whole subject (g3-8, levers Whole subject / Only a part / Too many words), SU3 subject pronouns (g3-54), OB3 object pronouns (g3-55), PV3 he climbs (g3-56), OWN3 his, its, their (g3-57), MS3 mine, myself (g3-58), CT3 we're, I'll (g3-59), IT3 its, it's (g3-60). The Bridge Line (q3b: green signal at 7, the siding): AR3 a, an, the (g3-62), ER3 -er, -est (g3-64), SC3 spelling changes (g3-65), WW3 where or when (g3-67), CA3 ran faster (g3-68), MM3 more, most (g3-69), PRP3 the preposition (g3-70), PH3 the whole phrase (g3-71, levers Whole phrase / Stops too soon). g3-66 opens 1.0's A1 (fixes the half.js fail).
+- **Next:** Level 4 (g4-12 ... g4-35), then Level 5, then Level 6. Then a fresh GREAT-GAMES review on ingredient 11, and play at 1366 and 390.

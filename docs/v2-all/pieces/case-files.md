@@ -111,3 +111,6 @@ File `docs/v2-gallery/reviews/case-files-2l.json`. One chip, one row on a phone;
 
 ## 3G2 takeover (session_01BjE2DdVDf7Ezn57MGSHEJY, 2026-12-16 22:30 UTC)
 - No emoji left in the game: the clue pin on the case board and the "Pinned to the case board" result is a small red pin head drawn in CSS; the "Hear it again" button is the speaker icon the other 2.0 games use. `node v2/tests/case.js`: 0 FAIL; looked at the board (390) and a K1 document (1366), 0 page errors.
+
+## Takeover 2026-12-20 (session_018i8rBsgYzYB868t66bN2SU): a level for every grammar lesson that had no game
+Quiet since 12-18, taken over. Lesson levels as seat 3G2 built them (20 documents, the lesson's rules from its file header). **Level 3 (done):** G341 whole sentences and end marks (g3-41; three "What is missing?" picks), G343 apostrophe two jobs (g3-43), G345 talking marks with said after (g3-45), G348 the comma after a leaning part first (g3-48), G372 commas after Yes, Well, First (g3-72). **Next:** g5-36, g5-40, g5-42, g5-45, g6-36 ... g6-39.

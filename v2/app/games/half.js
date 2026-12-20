@@ -470,6 +470,11 @@
     'grammar/g5-8': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.02', does: 'commas in compound sentences' },
     'grammar/g5-14': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.03', does: 'capitals in names of two words' },
     'grammar/g6-35': { game: 'case', name: 'The Case Files', skill: 'MECH.L06.01', does: 'capitals: titles, months, seasons' },
+    'grammar/g3-41': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.11', does: "whole sentences and their end marks" },
+    'grammar/g3-43': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.12', does: "the apostrophe: doesn't, Shmuli's, no mark on two books" },
+    'grammar/g3-45': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.13', does: "talking marks with said after" },
+    'grammar/g3-48': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.14', does: "the comma after a leaning part that comes first" },
+    'grammar/g3-72': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.16', does: "a comma after Yes, Well, First" },
     /* Reading (seats RD, RD2) -> The Word Tower, one floor per lesson (seat GAME6, 2026-12-18) */
     /* Market Street (seat GAME8, 2026-12-18): time, money, measurement, geometry and data, one shop per lesson, lowest level first */
     'g0-math/long': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L01.01', does: 'find the longest and the shortest ribbon' },
