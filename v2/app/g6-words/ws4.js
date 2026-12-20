@@ -4,10 +4,11 @@
    The sort hides each root and what follows it, so every card is heard. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
- places: [ { x: 35, y: 22, w: 20, h: 26 }, { x: 63, y: 21, w: 18, h: 14 }, { x: 85, y: 21, w: 18, h: 14 } ],
+ places: [ { x: 35, y: 5, w: 18, h: 12, top: true }, { x: 61, y: 5, w: 18, h: 12, top: true }, { x: 84, y: 5, w: 18, h: 12, top: true } ],
  at: { x: 67, y: 84, w: 16 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[4,96],[40,96],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws4', skill: 'I can spell words with the Latin roots rupt, struct and mot.', builds: 'Unit 3: Latin roots dict and scribe', teams: 'rupt|struct|mot|tion|ion|ive',
 say: { erupt: 'e + rupt', interrupt: 'inter + rupt (keep both r’s)', disrupt: 'dis + rupt', abrupt: 'ab + rupt', rupture: 'rupt + ure', eruption: 'e + rupt + ion',
@@ -30,9 +31,9 @@ warm: [ ['predict', 'Can you predict who will win?'], ['description', 'Write a d
 review: [ ['tractor', 'The farmer drove his tractor.'], ['mission', 'Our mission is to help Bubby move.'] ],
 heart: [ ['honest', 'Always be honest.'], ['muscle', 'Lifting makes a strong muscle.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear rupt, struct or mot?',
-hook: { label: 'Break, build, move', title: 'Three Latin roots.', pic: '/pics/model-volcano-pink-foam.webp', alt: 'A model volcano covered in bubbly foam',
+hook: { label: 'Break, build, move', title: 'Three Latin roots.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  pair: [ { text: 'A volcano can <b>erupt</b>.', pic: '/pics/model-volcano-pink-foam.webp', alt: 'A model volcano covered in bubbly foam' },
-         { text: 'Workers <b>construct</b> a new shul.', pic: '/pics/core-math-pv0501-today.webp', alt: 'Two boys watch workers build a new shul' } ],
+         { text: 'We <b>construct</b> the page, one column at a time.', pic: '/pics/ws6-sc-layout.webp', alt: 'Boys lay out a big page with four columns' } ],
  point: 'Rupt means break. Struct means build. Mot means move. The root keeps its spelling in every word.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ sent smoke high into the sky.</p>', opts: ['erupshun', 'eruption'], right: 1, n: 'eruption',
  why: 'e + rupt + ion: <b>eruption</b>.', pay: 'eruption!' },
@@ -45,11 +46,11 @@ who: { kind: 'who', say: 'How do you spell "destruction"? Who’s right?', show:
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'destruction' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'distruction' } ], right: 0, c: 'destrucsion',
  why: 'de + struct + ion. <b>Destruction</b>.', pay: 'Gavriel found the root!', hint: 'Find the root struct.' },
 we3: { w: 'abrupt', hint: 'It is ab, then rupt.' },
-par: { who: 'Yisroel', pic: '/pics/freight-train-cars.webp', alt: 'A long freight train on the track',
+par: { who: 'Yisroel', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  text: 'We went to see where they will construckt a new train station. A big locomotiv pulled in. The moter was so loud! A man came to instrukt us where to stand. I did not want to interupt him. The train left with a sudden, abrubt jerk.',
  fix: [['construckt', 'construct'], ['locomotiv', 'locomotive'], ['moter', 'motor'], ['instrukt', 'instruct'], ['interupt', 'interrupt'], ['abrubt', 'abrupt']] },
 oops: { say: 'Yoni spelled motion as moshun. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
  wrote: 'The <b>moshun</b> of the waves made me sleepy.', opts: ['Motion ends in sion.', 'The root is mot: then the ending ion.', 'Motion starts with mo-sh.'], right: 1, n: 't',
  why: 'mot + ion: <b>motion</b>.', pay: 'Keep the root whole!', w: 'motion' },
-done: { say: 'I can spell rupt, struct and mot words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Spell 5 words from this unit for someone at home.' }
+done: { say: 'I can spell rupt, struct and mot words!', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard', home: 'Spell 5 words from this unit for someone at home.' }
 });

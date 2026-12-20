@@ -5,7 +5,7 @@
    The sort hides the ending: he hears shun or zhun and asks "is it a person?". Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
- places: [ { x: 31, y: 81, w: 12, h: 12 }, { x: 44, y: 81, w: 12, h: 12 }, { x: 57, y: 81, w: 12, h: 12 } ],
+ places: [ { x: 36, y: 5, w: 12, h: 12, top: true }, { x: 48, y: 5, w: 12, h: 12, top: true }, { x: 60, y: 5, w: 12, h: 12, top: true } ],
  at: { x: 45, y: 25, w: 34 },
  grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
@@ -31,7 +31,7 @@ warm: [ ['than', 'Dovid is taller than Eli.'], ['loosen', 'Please loosen the tig
 review: [ ['advice', 'Zeidy gave me good advice.'], ['breathe', 'Fish breathe through their gills.'] ],
 heart: [ ['ocean', 'The ocean is deep.'], ['cushion', 'Sit on the soft cushion.'] ],
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Shun, zhun, or a person?',
-hook: { label: 'The shun ending', title: 'Three ways to say shun.', pic: '/pics/electrician-pliers-and-bulbs.webp', alt: 'Pliers and screwdrivers lying with two light bulbs on a wooden table',
+hook: { label: 'The shun ending', title: 'Three ways to say shun.', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  pair: [ { text: 'The light bulb was a great <b>invention</b>.', pic: '/pics/glowing-light-bulb.webp', alt: 'A glowing light bulb' },
          { text: 'An <b>electrician</b> uses these tools.', pic: '/pics/electrician-pliers-and-bulbs.webp', alt: 'Pliers and screwdrivers lying with two light bulbs on a wooden table' } ],
  point: 'Most shun words end in tion. A person who does a job: cian.' },
@@ -46,11 +46,11 @@ who: { kind: 'who', say: 'How do you spell "electrician"? Who’s right?', show:
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'electrition' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'electrician' } ], right: 1, c: 'electrishun',
  why: 'Electric, then a person: <b>electrician</b>.', pay: 'Eli thought of electric!', hint: 'Is it a person?' },
 we3: { w: 'explosion', hint: 'Ex, plo, then zhun: sion.' },
-par: { who: 'Shimon', pic: '/pics/glowing-light-bulb.webp', alt: 'A glowing light bulb',
+par: { who: 'Shimon', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  text: 'The lights in our house went out. There was a lot of confution. Abba made a quick desision. He called an electrition. The man fixed the wires with great attension. Then the lights came on. We had a little celebrasion. Abba said electricity was a great invension.',
  fix: [['confution', 'confusion'], ['desision', 'decision'], ['electrition', 'electrician'], ['attension', 'attention'], ['celebrasion', 'celebration'], ['invension', 'invention']] },
 oops: { say: 'Benny spelled vision as vition. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
  wrote: 'Glasses help his <b>vition</b>.', opts: ['It says zhun, so it ends in sion.', 'Vision starts with f.', 'Vision has two s’s.'], right: 0, n: 's',
  why: 'Zhun: sion. <b>vision</b>.', pay: 'vision!', w: 'vision' },
-done: { say: 'I can spell tion, sion and cian!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Spell three jobs that end in cian.' }
+done: { say: 'I can spell tion, sion and cian!', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards', home: 'Spell three jobs that end in cian.' }
 });

@@ -2,13 +2,14 @@
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 3.
    The words he meets in every test direction, sorted by their ending: ize (summarize), ate (evaluate), ify (identify). Each one says
    what to do; every sentence tells what you do, so only one word fits. Analyze (yze) and evidence are the heart words.
-   Scene: P1, the newsroom assignment board (WS6-2); at and places are set when ws6-sc-headline arrives, then the page ws4.html is added.
+   Scene: P1, the newsroom assignment board (WS6-2); the scene, its places and the page are in.
    Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
- places: [ { x: 64, y: 11, w: 28, h: 8 }, { x: 64, y: 29, w: 28, h: 8 }, { x: 64, y: 48, w: 28, h: 8 } ],
+ places: [ { x: 52, y: 5, w: 14, h: 12, top: true }, { x: 67, y: 5, w: 14, h: 12, top: true }, { x: 82, y: 5, w: 14, h: 12, top: true } ],
  at: { x: 64, y: 20, w: 28 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,93],[55,93],0] } },
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 id: 'g8-ws4', skill: 'I can spell the words in test directions.', builds: 'Unit 3: phys, astr and cycl', teams: 'ize|ate|ify',
@@ -32,7 +33,7 @@ warm: [ ['astronaut', 'The astronaut walked on the moon.'], ['recycle', 'We recy
 review: [ ['consecutive', 'We won five consecutive games.'], ['graduate', 'My brother will graduate in June.'] ],
 heart: [ ['analyze', 'Analyze the chart: look at each part.'], ['evidence', 'Use evidence from the story.'] ],
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Does it end in ize, ate or ify?',
-hook: { label: 'Test directions', title: 'Read it. Do it.', pic: '/pics/notebook-and-pen.webp', alt: 'A spiral notebook with lined paper and a fountain pen on a wooden desk',
+hook: { label: 'Test directions', title: 'Read it. Do it.', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
  pair: [ { text: '<b>Summarize</b> the story in two lines.', pic: '/pics/notebook-and-pen.webp', alt: 'A spiral notebook with lined paper and a fountain pen on a wooden desk' },
          { text: '<b>Identify</b> the parts of the microscope.', pic: '/pics/microscope-parts-wide.webp', alt: 'A school microscope with two eyepieces, lenses and a flat black stage' } ],
  point: 'Each word tells you what to do. Spell its ending: ize, ate or ify.' },
@@ -50,11 +51,11 @@ who: { kind: 'who', say: 'How do you spell "demonstrate"? Who\u2019s right?', sh
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'demonstrait' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'demonstrate' } ], right: 1, c: 'demenstrate',
  why: 'It ends in ate. <b>demonstrate</b>.', pay: 'Gavriel wrote ate!', hint: 'It ends in ate.' },
 we3: { w: 'categorize', hint: 'Cat, e, go, then rize.' },
-par: { who: 'Eli', pic: '/pics/notebook-and-pen.webp', alt: 'A spiral notebook with lined paper and a fountain pen on a wooden desk',
+par: { who: 'Eli', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
  text: 'Mr. Gross gave us a long assignment. First, sumarize the article. Next, identafy the main idea. Then evaluat the facts. Last, justafy your answer. He said to organise our notes. He will demonstrait how to do it on Monday.',
  fix: [['sumarize', 'summarize'], ['identafy', 'identify'], ['evaluat', 'evaluate'], ['justafy', 'justify'], ['organise', 'organize'], ['demonstrait', 'demonstrate']] },
 oops: { say: 'Yoni spelled clarify as clarafy. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
  wrote: 'Please <b>clarafy</b> the question.', opts: ['Inside is clear: clar, then ify.', 'Clarify ends in ate.', 'Clarify starts with k.'], right: 0, n: 'ify',
  why: 'clar + i + fy: <b>clarify</b>.', pay: 'Clear: clar + ify!', w: 'clarify' },
-done: { say: 'I can spell the words in test directions!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Read the directions on a page of homework. Find one of these words.' }
+done: { say: 'I can spell the words in test directions!', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board', home: 'Read the directions on a page of homework. Find one of these words.' }
 });

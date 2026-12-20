@@ -1,11 +1,10 @@
 /* v2/app/g8-words/ws10.js: Level 8 Word Study, Unit 10 (families: ant gives ance, ent gives ence, and ancy, ency). Code WS.G8.U10.
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 9
    and Level 6 Unit 12 (ant, ent). The ending sounds the same; the family word tells which: important gives importance (keep the a),
-   confident gives confidence (keep the e), urgent gives urgency. Scene: P5, the debate stage score cards (WS6-2); at and places are
-   set when ws6-sc-debate arrives, then the page ws10.html is added. Engine: ../g2-words/ws-unit.js. */
+   confident gives confidence (keep the e), urgent gives urgency. Scene: P5, the debate stage score cards (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
- places: [ { x: 31, y: 81, w: 12, h: 12 }, { x: 44, y: 81, w: 12, h: 12 }, { x: 57, y: 81, w: 12, h: 12 } ],
+ places: [ { x: 36, y: 5, w: 12, h: 12, top: true }, { x: 48, y: 5, w: 12, h: 12, top: true }, { x: 60, y: 5, w: 12, h: 12, top: true } ],
  at: { x: 45, y: 25, w: 34 },
  grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
@@ -31,9 +30,9 @@ warm: [ ['library', 'We borrow books from the library.'], ['bravery', 'He got a 
 review: [ ['muscle', 'Lifting boxes makes a muscle strong.'], ['symbol', 'A plus sign is a symbol for add.'] ],
 heart: [ ['independence', 'The country won its independence.'], ['maintenance', 'The boiler needs maintenance every year.'] ],
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Say the family word: ant or ent?',
-hook: { label: 'ance and ence', title: 'The family word tells.', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage',
- pair: [ { text: 'He is <b>confident</b>. He spells with <b>confidence</b>.', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage' },
-         { text: 'His friend is <b>patient</b>. He waits with <b>patience</b>.', pic: '/pics/core-math-ops0403-today.webp', alt: 'A boy looks at a jar of marbles while his friend waits with a notebook' } ],
+hook: { label: 'ance and ence', title: 'The family word tells.', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
+ pair: [ { text: 'Eli is <b>confident</b>. He speaks with <b>confidence</b>.', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli talks with a smile' },
+         { text: 'Benny is <b>patient</b>. He waits with <b>patience</b>.', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny waits calmly with his book' } ],
  point: 'Ant gives ance. Ent gives ence. Keep the letter of the family word.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">There was total ___ in the library.</p>', opts: ['silance', 'silence'], right: 1, n: 'ence',
  why: 'From silent: ent gives ence. <b>silence</b>.', pay: 'silence!' },
@@ -49,11 +48,11 @@ who: { kind: 'who', say: 'How do you spell "abundance"? Who\u2019s right?', show
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'abundence' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'abundance' } ], right: 1, c: 'abondance',
  why: 'From abundant: ant gives ance. <b>abundance</b>.', pay: 'Yoni kept the a!', hint: 'Say abundant.' },
 we3: { w: 'frequency', hint: 'Say frequent: fre, quen, cy.' },
-par: { who: 'Eli', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage',
+par: { who: 'Eli', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  text: 'Our debate team won the tournament. Benny spoke with confidance. The judges praised his excellance. Eli waited with great patiance for his turn. The importence of facts was clear. Nobody missed a round; there was not one absense. At the end there was a moment of silance, and then the cheering began.',
  fix: [['confidance', 'confidence'], ['excellance', 'excellence'], ['patiance', 'patience'], ['importence', 'importance'], ['absense', 'absence'], ['silance', 'silence']] },
 oops: { say: 'Akiva spelled distance as distence. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
  wrote: 'We saw the lighthouse in the <b>distence</b>.', opts: ['From distant: ant gives ance.', 'Distance ends in ency.', 'Distance has a double s.'], right: 0, n: 'ance',
  why: 'distant, <b>distance</b>.', pay: 'Keep the a!', w: 'distance' },
-done: { say: 'I can spell ance and ence by the family word!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Say silent, then silence. Spell both.' }
+done: { say: 'I can spell ance and ence by the family word!', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards', home: 'Say silent, then silence. Spell both.' }
 });

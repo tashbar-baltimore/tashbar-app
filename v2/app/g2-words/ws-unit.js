@@ -113,6 +113,15 @@
     var SCN = C.scene || null;
     var BOX = function (o) { o.tiles = tilesOf(o.n); o.boxes = o.n.length + 2; var pc = picOf(o.n); if (pc) o.show = pc + (o.show || ''); if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
     var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
+    /* BUILD IT FROM ITS PARTS (WS6 2026-12-20; opt-in cfg.build, for root and affix units, Levels 6-8): the parts of the word (cfg.say
+       'con + vert') are the tiles, with 2 parts of other words; he puts the parts in order on the scene. Used in the short try and we4. */
+    var PARTS = function (w) { return SAY[w] && / \+ /.test(SAY[w]) ? SAY[w].split(' + ').map(function (p) { return p.trim(); }) : null; };
+    var partOK = function (w) { var p = PARTS(w); return !!(p && p.join('') === w); };
+    var buildParts = function (w, say) { var p = PARTS(w), others = [];
+      shuffle(ALL.filter(partOK)).forEach(function (x) { PARTS(x).forEach(function (q) { if (q.length > 1 && p.indexOf(q) < 0 && others.indexOf(q) < 0 && others.length < 2) others.push(q); }); });
+      var o = BOX({ kind: 'spell', n: w, say: say || 'Build the word from its parts.', hear: hearOf(w), why: '<b>' + p.join(' + ') + '</b> = <b>' + w + '</b>.', short: 'Build "' + w + '"', pay: p.join(' + ') + ' = ' + w + '!' });
+      o.tiles = shuffle(p.concat(others)); o.boxes = p.length + 1; o.chunk = true; return o; };
+    var buildFrom = function (ws) { var ok = (ws || ALL).filter(partOK); return ok.length ? buildParts(P(ok)) : null; };
     var spellSent = function (w) { return BOX({ kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: w + '. ' + SENT[w].replace('___', 'blank'), why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }); };   /* every unit says the word first, like a spelling test (a blank alone can fit two words) */
     var spellClue = function (w) { return BOX({ kind: 'spell', n: w, say: 'Read the clue. Spell the word.', clue: CLUE[w], hear: CLUE[w], why: CLUE[w] + ': <b>' + w + '</b>.', short: 'Clue: ' + CLUE[w], pay: w + '!' }); };
     var spellList = function (pair, say) { return BOX({ kind: 'spell', n: pair[0], say: say || 'Spell it.', hear: pair[0] + '. ' + pair[1] + ' ' + pair[0] + '.', why: spellWhy(pair[0]), short: 'Spell "' + pair[0] + '"' }); };
@@ -204,11 +213,11 @@
     S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [C.sortHint, false]; PV.ask(sc, sortItem(4), 'learn', PV.go); } });
     S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = [C.who.hint, true]; PV.ask(sc, whoAsk(), 'learn', PV.go); } });
     S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [C.we3.hint, true]; PV.ask(sc, spellHear(C.we3.w), 'learn', PV.go); } });
-    S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rhymes end the same.', true]; PV.ask(sc, rhyme(1), 'learn', PV.go); } });
+    S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var bp = C.build && buildFrom(); PV.nextHint = [bp ? 'Put the parts in order.' : 'Rhymes end the same.', true]; PV.ask(sc, bp || rhyme(1), 'learn', PV.go); } });   /* cfg.build: we4 builds a word from its parts (the rhyme does not test a root unit's rule) */
     /* A SHORT TRY (HoS 2026-12-20, TEACH-PRACTICE-DEEPEN.md 1): a unit with a scene and a game level gets about 6 acts on the scene
        instead of the 18-step ladder; the Snowline level practices the rest. A unit with no game level keeps the full ladder. */
     var TRY = [{ name: 'Try it', n: 6, gen: function (k) { var w = shuffle(ALL);
-      return [sortItem(4), spellHear(P(G[0].words)), spellSent(P(Object.keys(SENT))), spellHear(P(G[1 % G.length].words)), sortItem(Math.min(6, ALL.length)), (CLUE && Object.keys(CLUE).length ? spellClue(P(Object.keys(CLUE))) : spellHear(w[0]))][k]; } }];
+      return [sortItem(4), (C.build && buildFrom(G[0].words)) || spellHear(P(G[0].words)), spellSent(P(Object.keys(SENT))), (C.build && buildFrom(G[1 % G.length].words)) || spellHear(P(G[1 % G.length].words)), sortItem(Math.min(6, ALL.length)), (CLUE && Object.keys(CLUE).length ? spellClue(P(Object.keys(CLUE))) : spellHear(w[0]))][k]; } }];
     var SHORT = function () { var h = PV.half && PV.half(); return !!(SCN && h && h.ready); };   /* its Snowline level is there (games/half.js) */
     S.push({ id: 'practice', sec: 'practice', label: SCN ? 'Try it' : 'Practice', run: function (sc) { PV.ladder(sc, SHORT() ? TRY : LEVELS, PV.go); } });
     var PAR = C.par.fix, n = PAR.length;

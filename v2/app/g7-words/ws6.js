@@ -5,7 +5,7 @@
    The sort hides the silent letter; the 🔊 cannot help (it is silent), so he must think of the family word. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
- places: [ { x: 87.5, y: 12, w: 22, h: 16 }, { x: 87.5, y: 31, w: 22, h: 16 }, { x: 87.5, y: 50, w: 22, h: 16 } ],
+ places: [ { x: 60, y: 5, w: 15, h: 12, top: true }, { x: 76, y: 5, w: 15, h: 12, top: true }, { x: 91, y: 5, w: 15, h: 12, top: true } ],
  at: { x: 47, y: 30, w: 18 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
@@ -31,7 +31,7 @@ warm: [ ['chronological', 'Put the events in chronological order.'], ['autograph
 review: [ ['thermometer', 'The thermometer shows that it is cold.'], ['hydrant', 'The firefighters used the fire hydrant.'] ],
 heart: [ ['listen', 'Listen to the story.'], ['wrist', 'He hurt his wrist.'] ],
 sortSay: 'Sort by the silent letter.', sortHint: 'Think of the family word: signal, crumble, autumnal.',
-hook: { label: 'Silent letters', title: 'Hear the silent letter.', pic: '/pics/bike-lane-symbol-road.webp', alt: 'A white bicycle sign painted on a dark road',
+hook: { label: 'Silent letters', title: 'Hear the silent letter.', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
  pair: [ { text: 'A <b>sign</b> is painted on the road.', pic: '/pics/bike-lane-symbol-road.webp', alt: 'A white bicycle sign painted on a dark road' },
          { text: 'Red leaves fall in <b>autumn</b>.', pic: '/pics/autumn-forest-path-red-leaves.webp', alt: 'A path through a forest of trees with red and orange leaves' } ],
  point: 'Some letters are silent. A family word lets you hear them: sign, signal.' },
@@ -46,11 +46,11 @@ who: { kind: 'who', say: 'How do you spell "condemn"? Who’s right?', show: '<p
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'condemn' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'condem' } ], right: 0, c: 'kondemn',
  why: 'Think of condemnation: you hear the n. <b>condemn</b>.', pay: 'Yoni heard the n!', hint: 'Think of condemnation.' },
 we3: { w: 'resign', hint: 'It is re, then sign, with a silent g.' },
-par: { who: 'Yosef', pic: '/pics/autumn-forest-path-red-leaves.webp', alt: 'A path through a forest of trees with red and orange leaves',
+par: { who: 'Yosef', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
  text: 'In the autum we took a long walk. A sighn on the path showed the way. Abba brought challah, but only a crum was left. The trail had a pretty desine of red leaves. It was a quiet, solem walk. Nobody had to asine us a job.',
  fix: [['autum', 'autumn'], ['sighn', 'sign'], ['crum', 'crumb'], ['desine', 'design'], ['solem', 'solemn'], ['asine', 'assign']] },
 oops: { say: 'Gavriel spelled debt as det. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
  wrote: 'He paid back his <b>det</b>.', opts: ['Think of debit: debt has a silent b.', 'Debt starts with t.', 'Debt ends in ed.'], right: 0, n: 'b',
  why: 'debt, debit: the b is there. <b>debt</b>.', pay: 'The b is silent!', w: 'debt' },
-done: { say: 'I can spell silent letters in word families!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Spell sign and signal. Which letter is silent?' }
+done: { say: 'I can spell silent letters in word families!', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques', home: 'Spell sign and signal. Which letter is silent?' }
 });

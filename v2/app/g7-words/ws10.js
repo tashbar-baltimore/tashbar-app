@@ -5,7 +5,7 @@
    the real work is choosing the word the sentence needs. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
- places: [ { x: 29, y: 73, w: 16, h: 30 }, { x: 50, y: 73, w: 16, h: 30 }, { x: 71, y: 73, w: 16, h: 30 } ],
+ places: [ { x: 22, y: 34, w: 24, h: 12, top: true }, { x: 50, y: 34, w: 24, h: 12, top: true }, { x: 78, y: 34, w: 24, h: 12, top: true } ],
  at: { x: 78, y: 9, w: 28 },
  grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
@@ -32,7 +32,7 @@ review: [ ['effect', 'The medicine had a good effect.'], ['accept', 'Please acce
 heart: [ ['separate', 'Keep the meat and milk dishes separate.'], ['definitely', 'I will definitely come.'] ],
 cue: { lose: 'not win, or drop it', loose: 'not tight', than: 'to compare', then: 'next', quiet: 'no noise', quite: 'very' },
 sortSay: 'Sort by what each word does.', sortHint: 'Action, describing word or small word?',
-hook: { label: 'Look-alike words', title: 'Lose or loose?', pic: '/pics/ws6-sc-layout.webp', alt: 'The Beacon boys at the layout table',
+hook: { label: 'Look-alike words', title: 'Lose or loose?', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  pair: [ { text: 'The board is <b>loose</b>. Do not <b>lose</b> it.', pic: '/pics/wood-board-loose.webp', alt: 'A loose board on a bench with no clamp' },
          { text: 'It is <b>quiet</b> here. It is <b>quite</b> big.', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above' } ],
  point: 'Loose is not tight. Lose is not keep. Quiet is no noise. Quite is very.' },
@@ -47,11 +47,11 @@ who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="sps
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'then' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'than' } ], right: 0, c: 'thenn',
  why: 'It tells when, next: <b>then</b>.', pay: 'Benny read the sentence!', hint: 'Does it compare, or tell when?' },
 we3: { w: 'quieter', hint: 'Quiet, then er. With less noise.' },
-par: { who: 'Ezra', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above',
+par: { who: 'Ezra', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  text: 'We went to the library. It was very quite. First I found a book, than I sat down. The book was bigger then my bag. My shoe lace was lose, so I tied it. I did not want to loose my place. The room got quietter at noon.',
  fix: [['quite', 'quiet'], ['than', 'then'], ['then', 'than'], ['lose', 'loose'], ['loose', 'lose'], ['quietter', 'quieter']] },
 oops: { say: 'Akiva wrote then to compare. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
  wrote: 'Benny is taller <b>then</b> Eli.', opts: ['To compare, use than with a.', 'Than has two n’s.', 'Then starts with d.'], right: 0, n: 'a',
  why: 'To compare: <b>than</b>.', pay: 'than!', w: 'than' },
-done: { say: 'I can choose than or then!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Say one sentence with than and one with then.' }
+done: { say: 'I can choose than or then!', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns', home: 'Say one sentence with than and one with then.' }
 });

@@ -1,13 +1,13 @@
 /* v2/app/g8-words/ws1.js: Level 8 Word Study, Unit 1 (Latin roots ten, tain, ver). Code WS.G8.U01.
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Level 7 Unit 14.
    New roots: ten and tain both mean hold (tenant holds a home; contain holds things in); ver means true (verify: show it is true).
-   The sort hides the root: he hears ten, tain or ver and writes it. Scene: P11, the courthouse plaques (docs/art-orders/WS6.md, WS6-2);
-   at and places are set when ws6-sc-courthouse arrives, then the page ws1.html is added. Engine: ../g2-words/ws-unit.js. */
+   The sort hides the root: he hears ten, tain or ver and writes it. Scene: P11, the courthouse plaques (docs/art-orders/WS6.md, WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
- places: [ { x: 87.5, y: 12, w: 22, h: 16 }, { x: 87.5, y: 31, w: 22, h: 16 }, { x: 87.5, y: 50, w: 22, h: 16 } ],
+ places: [ { x: 60, y: 5, w: 15, h: 12, top: true }, { x: 76, y: 5, w: 15, h: 12, top: true }, { x: 91, y: 5, w: 15, h: 12, top: true } ],
  at: { x: 47, y: 30, w: 18 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 id: 'g8-ws1', skill: 'I can spell words with the Latin roots ten, tain and ver.', builds: 'Level 7, Unit 14: mono, poly, multi, kilo, milli', teams: 'ten|tain|ver',
@@ -31,7 +31,7 @@ warm: [ ['monorail', 'We rode a monorail at the zoo.'], ['kilometer', 'We ran on
 review: [ ['paragraph', 'Read the first paragraph of the story.'], ['describe', 'Can you describe the new shul?'] ],
 heart: [ ['guarantee', 'The new watch has a guarantee.'], ['rhythm', 'Clap to the rhythm of the song.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear ten, tain or ver?',
-hook: { label: 'Roots ten, tain, ver', title: 'Hold it. Is it true?', pic: '/pics/courtroom-judge-bench-wood.webp', alt: 'An empty courtroom with the judge\u2019s tall wooden bench',
+hook: { label: 'Roots ten, tain, ver', title: 'Hold it. Is it true?', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
  pair: [ { text: 'The judge reads the <b>verdict</b>.', pic: '/pics/courtroom-judge-bench-wood.webp', alt: 'An empty courtroom with the judge\u2019s tall wooden bench' },
          { text: 'Oil the chain to <b>maintain</b> the bike.', pic: '/pics/bicycle-chain-back-wheel.webp', alt: 'The back wheel of a bicycle, with the chain and a pedal' } ],
  point: 'Ten and tain mean hold. Ver means true.' },
@@ -49,11 +49,11 @@ who: { kind: 'who', say: 'How do you spell "obtain"? Who\u2019s right?', show: '
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'obtane' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'obtain' } ], right: 1, c: 'obtian',
  why: 'Ob + tain: the root tain. <b>obtain</b>.', pay: 'Benny wrote tain!', hint: 'The root is tain.' },
 we3: { w: 'entertain', hint: 'En, ter, then the root tain.' },
-par: { who: 'Akiva', pic: '/pics/courtroom-jury-box.webp', alt: 'An empty courtroom with a jury box: two rows of black chairs behind a low wooden wall',
+par: { who: 'Akiva', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
  text: 'Our class visited the old courthouse. A guide came to entertane us with stories. One plaque told of a tennant who went to court. The judge gave his verdick fast. Our editor wanted to verafy every fact. He asked us to retane our notes. Each page must contane the date.',
  fix: [['entertane', 'entertain'], ['tennant', 'tenant'], ['verdick', 'verdict'], ['verafy', 'verify'], ['retane', 'retain'], ['contane', 'contain']] },
 oops: { say: 'Eli spelled sustain as sustane. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
  wrote: 'Food and water <b>sustane</b> the hikers.', opts: ['The root is tain: it holds up.', 'Sustain ends in an.', 'Sustain starts with ss.'], right: 0, n: 'tain',
  why: 'sus + tain: <b>sustain</b>.', pay: 'The root tain!', w: 'sustain' },
-done: { say: 'I can spell ten, tain and ver words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find a word with tain in a newspaper. What does it hold?' }
+done: { say: 'I can spell ten, tain and ver words!', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques', home: 'Find a word with tain in a newspaper. What does it hold?' }
 });

@@ -4,10 +4,11 @@
    The sort hides the prefix: he sees ?legal and must choose il by the rule. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
- places: [ { x: 64, y: 11, w: 28, h: 8 }, { x: 64, y: 24, w: 28, h: 8 }, { x: 64, y: 37, w: 28, h: 8 }, { x: 64, y: 50, w: 28, h: 8 } ],
+ places: [ { x: 50, y: 5, w: 12, h: 12, top: true }, { x: 63, y: 5, w: 12, h: 12, top: true }, { x: 76, y: 5, w: 12, h: 12, top: true }, { x: 89, y: 5, w: 12, h: 12, top: true } ],
  at: { x: 64, y: 20, w: 28 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,93],[55,93],0] } },
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws8', skill: 'I can spell words with in, im, il and ir, which mean not.', builds: 'Level 5, Unit 23: pre, dis, mis and in', teams: 'in|im|il|ir|ible|able',
 say: { invisible: 'in + visible', inactive: 'in + active', incomplete: 'in + complete', informal: 'in + formal', incapable: 'in + capable',
@@ -33,7 +34,7 @@ warm: [ ['reverse', 'Abba put the car in reverse.'], ['depend', 'You can depend 
 review: [ ['dishonest', 'It is wrong to be dishonest.'], ['misjudge', 'Do not misjudge a new friend.'] ],
 heart: [ ['although', 'I came, although it was raining.'], ['ache', 'My tooth has an ache.'] ],
 sortSay: 'Sort by the first part.', sortHint: 'Look at the next letter. Then pick in, im, il or ir.',
-hook: { label: 'Not', title: 'One prefix, four spellings.', pic: '/pics/g5-writ-res-note-card.webp', alt: 'A note card with messy lines of writing',
+hook: { label: 'Not', title: 'One prefix, four spellings.', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
  pair: [ { text: 'This writing is <b>illegible</b>.', pic: '/pics/g5-writ-res-note-card.webp', alt: 'A note card with messy lines of writing' },
          { text: 'It is <b>illegal</b> to drive on red.', pic: '/pics/traffic-light-three-lamps.webp', alt: 'A traffic light with red, yellow and green lamps' } ],
  point: 'In means not. Before l, write il. Before r, write ir. Before m, b or p, write im.' },
@@ -48,11 +49,11 @@ who: { kind: 'who', say: 'How do you spell "immature"? Who’s right?', show: '<
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'immature' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'inmature' } ], right: 0, c: 'imature',
  why: 'Mature starts with m, so not is im: im + mature. <b>Immature</b>, two m’s.', pay: 'Eli used the rule!', hint: 'Look at the first letter of mature.' },
 we3: { w: 'irresponsible', hint: 'It is ir, then responsible.' },
-par: { who: 'Yaakov', pic: '/pics/core-w13-cops-today.webp', alt: 'A boy checks a page with a magnifying glass',
+par: { who: 'Yaakov', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
  text: 'I checked my brother’s page. His writing was ilegible. Some lines were incompleet. One answer was imposible. He was very inpashent with me. He said my notes were irelevant. Still, it was not polite to be so inmature!',
  fix: [['ilegible', 'illegible'], ['incompleet', 'incomplete'], ['imposible', 'impossible'], ['inpashent', 'impatient'], ['irelevant', 'irrelevant'], ['inmature', 'immature']] },
 oops: { say: 'Benny spelled irregular as iregular. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
  wrote: 'The rock had an <b>iregular</b> shape.', opts: ['Irregular starts with ear.', 'Irregular ends in er.', 'Ir + regular: keep both r’s.'], right: 2, n: 'r',
  why: 'ir + regular: <b>irregular</b>.', pay: 'Both r’s stay!', w: 'irregular' },
-done: { say: 'I can spell in, im, il and ir!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Make the not word: legal, polite, regular. Spell each one.' }
+done: { say: 'I can spell in, im, il and ir!', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board', home: 'Make the not word: legal, polite, regular. Spell each one.' }
 });

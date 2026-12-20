@@ -2,24 +2,24 @@
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 4.
    The words that tell how two things go together, sorted by what they tell: the same (compare, similar), different (contrast,
    differ), why it happened (cause, because) and what came after (consequence, consequently). Each sentence lets only one word fit.
-   Scene: P3, the layout table, a two-column article (WS6-2); at and places are set when ws6-sc-layout arrives, then the page ws5.html
-   is added. Engine: ../g2-words/ws-unit.js. */
+   Scene: P3, the layout table, a two-column article (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
- places: [ { x: 33, y: 64, w: 26, h: 18 }, { x: 67, y: 64, w: 26, h: 18 }, { x: 33, y: 88, w: 26, h: 18 }, { x: 67, y: 88, w: 26, h: 18 } ],
+ places: [ { x: 19, y: 34, w: 19, h: 12, top: true }, { x: 39.5, y: 34, w: 19, h: 12, top: true }, { x: 60.5, y: 34, w: 19, h: 12, top: true }, { x: 81, y: 34, w: 19, h: 12, top: true } ],
  at: { x: 78, y: 9, w: 28 },
  grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp' } ],
-id: 'g8-ws5', skill: 'I can spell compare, contrast, cause and consequence words.', builds: 'Unit 4: the words in test directions', teams: 'are|ar|ast|ence|ause',
+id: 'g8-ws5', skill: 'I can spell compare, contrast and cause words.', builds: 'Unit 4: the words in test directions', teams: 'are|ar|ast|ence|ause',
 say: { compare: 'com + pare: tell how they are the same', comparison: 'com + par + i + son: no e', similar: 'sim + i + lar', similarity: 'sim + i + lar + i + ty',
  contrast: 'con + trast: tell how they are different', difference: 'dif + fer + ence', differ: 'dif + fer: double f', unlike: 'un + like',
  cause: 'cause: why it happened', because: 'be + cause', reason: 'rea + son', motive: 'mo + tive: the reason a person acts',
  consequence: 'con + se + quence: what came after', consequently: 'con + se + quent + ly', afterward: 'af + ter + ward', result: 're + sult',
  summarize: 'sum + ma + rize', identify: 'i + den + ti + fy', physical: 'phys + i + cal', disaster: 'dis + as + ter' },
 groups: [
- { bin: 'the same', tap: 'tells the same', tapSay: 'Tap the words that tell how things are the same.', words: ['compare', 'comparison', 'similar', 'similarity'] },
- { bin: 'different', tap: 'tells different', tapSay: 'Tap the words that tell how things are different.', words: ['contrast', 'difference', 'differ', 'unlike'] },
+ { bin: 'the same', tap: 'tells the same', tapSay: 'Tap the words that mean alike.', words: ['compare', 'comparison', 'similar', 'similarity'] },
+ { bin: 'different', tap: 'tells different', tapSay: 'Tap the words that mean different.', words: ['contrast', 'difference', 'differ', 'unlike'] },
  { bin: 'why it happened', tap: 'tells why', tapSay: 'Tap the words that tell why it happened.', words: ['cause', 'because', 'reason', 'motive'] },
  { bin: 'what came after', tap: 'tells what came after', tapSay: 'Tap the words that tell what came after.', words: ['consequence', 'consequently', 'afterward', 'result'] }
 ],
@@ -35,8 +35,8 @@ warm: [ ['summarize', 'Summarize the story in two lines.'], ['identify', 'Identi
 review: [ ['physical', 'Running is good physical exercise.'], ['disaster', 'The flood was a disaster for the town.'] ],
 heart: [ ['although', 'Although it rained, we played.'], ['therefore', 'It rained; therefore, we stayed in.'] ],
 sortSay: 'Sort by what the word tells.', sortHint: 'Tap 🔊. The same, different, why, or what came after?',
-hook: { label: 'Essay words', title: 'Same? Different? Why? What next?', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys crouch on their packs in the rain, lightning far off',
- pair: [ { text: 'The storm was the <b>cause</b>. Wet packs were the <b>consequence</b>.', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys crouch on their packs in the rain, lightning far off' },
+hook: { label: 'Essay words', title: 'Same? Different? Why? What next?', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
+ pair: [ { text: 'The storm was the <b>cause</b>. A flooded camp was the <b>consequence</b>.', pic: '/pics/lightning.webp', alt: 'Lightning flashes from a dark cloud' },
          { text: '<b>Contrast</b>: at night the sky is dark; in the day it is bright.', pic: '/pics/milky-way-night-sky.webp', alt: 'A dark night sky full of stars above tall trees' } ],
  point: 'Compare tells the same. Contrast tells different. Cause tells why. Consequence tells what came after.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The chart makes a ___ of the two teams.</p>', opts: ['comparison', 'compareson'], right: 0, n: 'i',
@@ -54,11 +54,11 @@ who: { kind: 'who', say: 'How do you spell "similar"? Who\u2019s right?', show: 
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'similar' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'similer' } ], right: 0, c: 'simular',
  why: 'sim + i + lar: it ends in ar. <b>similar</b>.', pay: 'Eli wrote ar!', hint: 'Think of similarity: you hear the a.' },
 we3: { w: 'consequently', hint: 'Con, se, quent, then ly.' },
-par: { who: 'Gavriel', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys crouch on their packs in the rain, lightning far off',
- text: 'Our article has two columns. The first column will compair the two camps. Both have a lake, so that is one similerity. The second column shows the diffrence: one camp is in the woods. The big storm was the cuase of the flood at one camp. The consequense was a week of rain. Consequantly, the boys went home early.',
- fix: [['compair', 'compare'], ['similerity', 'similarity'], ['diffrence', 'difference'], ['cuase', 'cause'], ['consequense', 'consequence'], ['Consequantly', 'Consequently']] },
+par: { who: 'Gavriel', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
+ text: 'Our article has two columns. The first column will compair the two camps. Both have a lake, so that is one similerity. The second column shows the diffrence: one camp is in the woods. A big storm was the cuase of a flood at one camp. As a consequense, that camp closed. The boys there consequantly went home early.',
+ fix: [['compair', 'compare'], ['similerity', 'similarity'], ['diffrence', 'difference'], ['cuase', 'cause'], ['consequense', 'consequence'], ['consequantly', 'consequently']] },
 oops: { say: 'Benny spelled differ as difer. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
  wrote: 'The two stories <b>difer</b> in their endings.', opts: ['Dif + fer: differ has a double f.', 'Differ ends in or.', 'Differ starts with th.'], right: 0, n: 'ff',
  why: 'dif + fer: <b>differ</b>.', pay: 'Double f!', w: 'differ' },
-done: { say: 'I can spell the words that compare and explain!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Compare two cups at home. Tell one way they are the same and one difference.' }
+done: { say: 'I can spell compare and cause words!', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns', home: 'Compare two cups at home. Tell one way they are the same and one difference.' }
 });

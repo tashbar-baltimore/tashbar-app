@@ -250,6 +250,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .spbox.on{background:#fff2c4}
 .sptiles{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:14px 0}
 .sptile{width:66px;height:66px;border:0;border-radius:14px;background:#f0b429;box-shadow:0 5px 0 #a8770c;font-size:40px;font-weight:900;color:#3a2400;cursor:pointer;font-family:inherit}
+.sptile.chunk{width:auto;min-width:66px;padding:0 14px;font-size:34px}
 .sptile:disabled{opacity:.25;box-shadow:none;cursor:default}
 .socards{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0 14px}
 .socard b,.socard{font-size:30px;font-weight:900}
@@ -506,6 +507,9 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 @media (max-width:600px){.pv-tp{min-width:30px;height:36px;font-size:16px}}
 .pv-onbin>b img{max-height:clamp(14px,2.2vw,26px);width:auto;vertical-align:middle;margin-right:3px}
 /* spell on the scene (2026-12-20): the boxes are up on the picture, so the clue picture and tiles below stay small enough that Check is on the screen */
+.pv-onsc .spbox.chunk{max-width:none;flex:1 1 auto;aspect-ratio:auto;min-width:clamp(40px,6vw,80px);height:clamp(36px,6vw,70px);padding:0 6px;font-size:clamp(16px,2.4vw,32px)}
+.pv-onsc .spboxes:has(.chunk){width:auto;min-width:100%}
+@media (max-width:600px){.sptile.chunk{width:auto;min-width:54px;padding:0 10px;font-size:26px}.pv-sponsc .sptile.chunk{width:auto;min-width:44px;padding:0 9px;font-size:22px}.spbox.chunk{padding:0 8px}}
 .pv-sponsc img{max-height:clamp(70px,14vh,120px);width:auto}
 .pv-sponsc .sptiles{margin:8px 0}
 .pv-sponsc .sphear{margin:2px 0}

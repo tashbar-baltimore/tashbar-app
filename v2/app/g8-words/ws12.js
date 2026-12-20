@@ -3,10 +3,10 @@
    and Level 6 Units 15-16. When an ending joins a word: drop the e before a vowel (hope, hoping), keep the e before a consonant
    (hope, hopeful), double the last letter when the last part is loud and ends in one vowel and one consonant (begin, beginning),
    change y to i (happy, happiness). Argument and truly break the rule: heart words. Scene: P2, the print room, the last edition
-   (WS6-2); at and places are set when ws6-sc-print arrives, then the page ws12.html is added. Engine: ../g2-words/ws-unit.js. */
+   (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
- places: [ { x: 55, y: 15, w: 16, h: 14 }, { x: 73, y: 15, w: 16, h: 14 }, { x: 90, y: 16, w: 17, h: 14 }, { x: 18, y: 88, w: 20, h: 14 } ],
+ places: [ { x: 37, y: 5, w: 16, h: 12, top: true }, { x: 55, y: 5, w: 16, h: 12, top: true }, { x: 73, y: 5, w: 16, h: 12, top: true }, { x: 90, y: 5, w: 16, h: 12, top: true } ],
  at: { x: 48, y: 85, w: 36 },
  grows: { pieces: ['/pics/ws6-cut-type.webp'], size: 6, n: 12, path: [[30,60],[70,60],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
@@ -35,9 +35,9 @@ warm: [ ['necessary', 'A warm coat is necessary in the snow.'], ['receive', 'Did
 review: [ ['confidence', 'He spoke with confidence.'], ['laboratory', 'The scientist works in a laboratory.'] ],
 heart: [ ['argument', 'Argue drops the e: argument.'], ['truly', 'True drops the e: truly.'] ],
 sortSay: 'Sort by the rule.', sortHint: 'Tap 🔊. Drop the e, keep the e, double, or y to i?',
-hook: { label: 'The ending rules', title: 'Four rules for adding an ending.', pic: '/pics/lang-mech7-red-pen-proof.webp', alt: 'A boy marks a page with a red pen',
- pair: [ { text: 'He is <b>writing</b>: write drops the e.', pic: '/pics/lang-mech-writing-back.webp', alt: 'A boy with a pen thinks in a shul library at night' },
-         { text: 'He <b>studied</b> the page: study changes y to i.', pic: '/pics/lang-mech7-red-pen-proof.webp', alt: 'A boy marks a page with a red pen' } ],
+hook: { label: 'The ending rules', title: 'Four rules for adding an ending.', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
+ pair: [ { text: 'Yoni is <b>writing</b>: write drops the e.', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni writes on his notepad' },
+         { text: 'Gavriel <b>studied</b> the page: study changes y to i.', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel holds his clipboard' } ],
  point: 'Drop the e before a vowel. Keep it before a consonant. Double after a loud short end. Change y to i.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">This is the ___ of the story.</p>', opts: ['begining', 'beginning'], right: 1, n: 'nn',
  why: 'Be-GIN: the end is loud and short, so double the n. <b>beginning</b>.', pay: 'beginning!' },
@@ -54,11 +54,11 @@ who: { kind: 'who', say: 'How do you spell "noticeable"? Who\u2019s right?', sho
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'noticable' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'noticeable' } ], right: 1, c: 'noticeble',
  why: 'Keep the e so the c says s. <b>noticeable</b>.', pay: 'Akiva kept the e!', hint: 'The c must say s.' },
 we3: { w: 'regretted', hint: 'Re, gret: loud and short. Double the t.' },
-par: { who: 'Benny', pic: '/pics/lang-mech7-red-pen-proof.webp', alt: 'A boy marks a page with a red pen',
+par: { who: 'Benny', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
  text: 'This is the last edition of the year. We are hopeing it is our best. Everyone studyed hard for it. Akiva prefered the big headline. Yoni carryed the pages to the print room. The begining of the paper has a happy story. One mistake was very noticable, so we fixed it.',
  fix: [['hopeing', 'hoping'], ['studyed', 'studied'], ['prefered', 'preferred'], ['carryed', 'carried'], ['begining', 'beginning'], ['noticable', 'noticeable']] },
 oops: { say: 'Yoni spelled arrival as arriveal. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
  wrote: 'We waited for the <b>arriveal</b> of the train.', opts: ['Al starts with a vowel: drop the e.', 'Arrival keeps the e.', 'Arrival doubles the v.'], right: 0, n: 'al',
  why: 'arrive + al: <b>arrival</b>.', pay: 'Drop the e!', w: 'arrival' },
-done: { say: 'I can add an ending by the rules!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Add ing to hope, hop and carry. Spell each one.' }
+done: { say: 'I can add an ending by the rules!', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall', home: 'Add ing to hope, hop and carry. Spell each one.' }
 });

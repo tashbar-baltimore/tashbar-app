@@ -6,7 +6,7 @@
    choosing the word for the sentence. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
- places: [ { x: 28.6, y: 23, w: 13, h: 24 }, { x: 55.3, y: 23, w: 13, h: 24 }, { x: 82.5, y: 23, w: 13, h: 24 } ],
+ places: [ { x: 28.6, y: 5, w: 13, h: 12, top: true }, { x: 55.3, y: 5, w: 13, h: 12, top: true }, { x: 82.5, y: 5, w: 13, h: 12, top: true } ],
  at: { x: 55.3, y: 23, w: 14 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[24,94],[76,94],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
@@ -34,9 +34,9 @@ review: [ ['memory', 'I have a good memory of that trip.'], ['popular', 'Soccer 
 heart: [ ['except', 'Everyone came except Moshe.'] ],
 cue: { affect: 'to change something', effect: 'the result', accept: 'to take it', except: 'but not', acceptable: 'good enough', unaffected: 'not changed' },
 sortSay: 'Sort by what each word does.', sortHint: 'Action, thing or describing word?',
-hook: { label: 'After the rain', title: 'Affect or effect?', pic: '/pics/core-f-l0305b-today.webp', alt: 'A boy in a yellow raincoat holds a bag of peanuts and looks up at a rainbow after the rain',
- pair: [ { text: 'Rain can <b>affect</b> our day.', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys crouch on their packs in the rain, lightning far off' },
-         { text: 'A rainbow is an <b>effect</b> of rain.', pic: '/pics/core-f-l0305b-today.webp', alt: 'A boy in a yellow raincoat holds a bag of peanuts and looks up at a rainbow after the rain' } ],
+hook: { label: 'After the rain', title: 'Affect or effect?', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
+ pair: [ { text: 'A storm can <b>affect</b> our day.', pic: '/pics/lightning.webp', alt: 'Lightning flashes from a dark cloud' },
+         { text: 'A rainbow is an <b>effect</b> of rain.', pic: '/pics/rainbow-over-field.webp', alt: 'A rainbow over a green field' } ],
  point: 'Affect is an action. Effect is a thing, the result.' },
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The medicine had a good ___.</p>', opts: ['affect', 'effect'], right: 1, n: 'e',
  why: 'A good thing, a result: <b>effect</b>.', pay: 'effect!' },
@@ -49,11 +49,11 @@ who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="sps
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'accept' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'except' } ], right: 1, c: 'exsept',
  why: 'All but Moshe came: <b>except</b>.', pay: 'Gavriel read the sentence!', hint: 'Does it mean "take" or "but not"?' },
 we3: { w: 'effective', hint: 'Effect, then ive. It works well.' },
-par: { who: 'Ari', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys crouch on their packs in the rain, lightning far off',
+par: { who: 'Ari', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
  text: 'The storm did not effect our street. The only affect was a few wet leaves. Everyone was fine accept the dog. He was scared. We had to except a few puddles. Our coats were very affective. The day was exceptionel.',
  fix: [['effect', 'affect'], ['affect', 'effect'], ['accept', 'except'], ['except', 'accept'], ['affective', 'effective'], ['exceptionel', 'exceptional']] },
 oops: { say: 'Akiva wrote except for take. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
  wrote: 'Please <b>except</b> this gift.', opts: ['Except means but not. To take is accept.', 'Accept has a silent e.', 'Accept ends in ed.'], right: 0, n: 'acc',
  why: 'To take: <b>accept</b>.', pay: 'accept!', w: 'accept' },
-done: { say: 'I can choose affect or effect!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Say a sentence with affect. Then one with effect.' }
+done: { say: 'I can choose affect or effect!', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box', home: 'Say a sentence with affect. Then one with effect.' }
 });

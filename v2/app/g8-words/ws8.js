@@ -1,11 +1,10 @@
 /* v2/app/g8-words/ws8.js: Level 8 Word Study, Unit 8 (silent letters shown by a family word). Code WS.G8.U08.
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 7
    and on Level 7 Unit 6 (sign, signal). A letter you cannot hear is heard in a word of its family: column (columnist), soften (soft),
-   muscle (muscular). He says the family word to find the letter. Scene: P3, the layout table, column heads (WS6-2); at and places are
-   set when ws6-sc-layout arrives, then the page ws8.html is added. Engine: ../g2-words/ws-unit.js. */
+   muscle (muscular). He says the family word to find the letter. Scene: P3, the layout table, column heads (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
- places: [ { x: 29, y: 73, w: 16, h: 30 }, { x: 50, y: 73, w: 16, h: 30 }, { x: 71, y: 73, w: 16, h: 30 } ],
+ places: [ { x: 22, y: 34, w: 24, h: 12, top: true }, { x: 50, y: 34, w: 24, h: 12, top: true }, { x: 78, y: 34, w: 24, h: 12, top: true } ],
  at: { x: 78, y: 9, w: 28 },
  grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
@@ -31,7 +30,7 @@ warm: [ ['rhythm', 'Clap to the rhythm of the song.'], ['chorus', 'The chorus sa
 review: [ ['antique', 'Zeidy\u2019s clock is an antique.'], ['sequence', 'Put the pictures in sequence.'] ],
 heart: [ ['knowledge', 'Reading gives you knowledge.'], ['wrestle', 'The boys like to wrestle on the grass.'] ],
 sortSay: 'Sort by the silent letter.', sortHint: 'Tap 🔊. Say the family word. Which letter is silent: n, t, or c or g?',
-hook: { label: 'Silent letters', title: 'Say the family word. Hear the letter.', pic: '/pics/basalt-columns.webp', alt: 'Rock standing in tall columns with six-sided tops',
+hook: { label: 'Silent letters', title: 'Say the family word. Hear the letter.', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  pair: [ { text: 'The rock stands in tall <b>columns</b>. Say <b>columnist</b>: you hear the n.', pic: '/pics/basalt-columns.webp', alt: 'Rock standing in tall columns with six-sided tops' },
          { text: 'Leaves fall in <b>autumn</b>. Say <b>autumnal</b>: you hear the n.', pic: '/pics/autumn-forest-path-red-leaves.webp', alt: 'A path through a forest of trees with red and orange leaves' } ],
  point: 'A silent letter is heard in a family word: column, columnist.' },
@@ -49,11 +48,11 @@ who: { kind: 'who', say: 'How do you spell "solemn"? Who\u2019s right?', show: '
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'solem' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'solemn' } ], right: 1, c: 'sollemn',
  why: 'Say solemnity: you hear the n. <b>solemn</b>.', pay: 'Yoni kept the n!', hint: 'Say solemnity.' },
 we3: { w: 'muscle', hint: 'Say muscular: mus, then cle.' },
-par: { who: 'Akiva', pic: '/pics/basalt-columns.webp', alt: 'Rock standing in tall columns with six-sided tops',
+par: { who: 'Akiva', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  text: 'This autum I started a new colum in our paper. It is about health. First, a strong musle needs rest. Second, do not let your shoes sofen in the rain. Third, always fassen your helmet. Last week the coach said he will resine, so this week is about him.',
  fix: [['autum', 'autumn'], ['colum', 'column'], ['musle', 'muscle'], ['sofen', 'soften'], ['fassen', 'fasten'], ['resine', 'resign']] },
 oops: { say: 'Benny spelled malign as maline. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
  wrote: 'Do not <b>maline</b> a person with lies.', opts: ['Say malignant: you hear the g.', 'Malign ends in e.', 'Malign starts with n.'], right: 0, n: 'g',
  why: 'ma + lign: <b>malign</b>.', pay: 'The silent g!', w: 'malign' },
-done: { say: 'I can spell silent letters by their family words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Say soft, then soften. Which letter goes quiet?' }
+done: { say: 'I can spell silent letters by their family words!', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns', home: 'Say soft, then soften. Which letter goes quiet?' }
 });

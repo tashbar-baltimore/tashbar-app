@@ -5,7 +5,7 @@
    The sort hides the quiet vowel; the 🔊 does not tell it, so he must think of the family word. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
- places: [ { x: 64, y: 11, w: 28, h: 8 }, { x: 64, y: 29, w: 28, h: 8 }, { x: 64, y: 48, w: 28, h: 8 } ],
+ places: [ { x: 52, y: 5, w: 14, h: 12, top: true }, { x: 67, y: 5, w: 14, h: 12, top: true }, { x: 82, y: 5, w: 14, h: 12, top: true } ],
  at: { x: 64, y: 20, w: 28 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,93],[55,93],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
@@ -31,7 +31,7 @@ warm: [ ['thermos', 'Abba keeps hot tea in a thermos.'], ['crumb', 'A crumb fell
 review: [ ['competition', 'Our team won the competition.'], ['wisdom', 'Shlomo HaMelech had great wisdom.'] ],
 heart: [ ['business', 'Abba runs a small business.'], ['aisle', 'Walk down the aisle.'] ],
 sortSay: 'Sort by the quiet vowel.', sortHint: 'Say the family word: compose, grammatical, preside.',
-hook: { label: 'The quiet vowel', title: 'Make the quiet vowel loud.', pic: '/pics/classical-guitar.webp', alt: 'A wooden guitar lying on its side',
+hook: { label: 'The quiet vowel', title: 'Make the quiet vowel loud.', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
  pair: [ { text: 'Two guitars play in <b>harmony</b>.', pic: '/pics/classical-guitar.webp', alt: 'A wooden guitar lying on its side' },
          { text: 'He tells about a <b>memory</b> from long ago.', pic: '/pics/boy-on-bicycle.webp', alt: 'An old black and white photo of a smiling boy in a cap sitting on a bicycle' } ],
  point: 'You hear uh in memory. Say memorial: now you hear the o.' },
@@ -46,11 +46,11 @@ who: { kind: 'who', say: 'How do you spell "popular"? Who’s right?', show: '<p
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'populer' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'popular' } ], right: 1, c: 'popuyler',
  why: 'Say popularity: you hear the a. <b>popular</b>.', pay: 'Akiva said popularity!', hint: 'Say popularity.' },
 we3: { w: 'opposite', hint: 'Say oppose. Then spell opposite.' },
-par: { who: 'Mendel', pic: '/pics/classical-guitar.webp', alt: 'A wooden guitar lying on its side',
+par: { who: 'Mendel', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
  text: 'Our class wrote a song. It was a happy compasition. We sang in harmeny. One part was the oppasite of the other. The song was very populer. Our rebbe said it was an insperation. It is my best memery of the year.',
  fix: [['compasition', 'composition'], ['harmeny', 'harmony'], ['oppasite', 'opposite'], ['populer', 'popular'], ['insperation', 'inspiration'], ['memery', 'memory']] },
 oops: { say: 'Gavriel spelled resident as resadent. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
  wrote: 'Every <b>resadent</b> of the street came out.', opts: ['Say reside: you hear an i. resident.', 'Resident starts with z.', 'Resident ends in int.'], right: 0, n: 'i',
  why: 'reside, resident: the i. <b>resident</b>.', pay: 'Reside has an i!', w: 'resident' },
-done: { say: 'I can find the quiet vowel!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Say memory and memorial. Spell both.' }
+done: { say: 'I can find the quiet vowel!', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board', home: 'Say memory and memorial. Spell both.' }
 });

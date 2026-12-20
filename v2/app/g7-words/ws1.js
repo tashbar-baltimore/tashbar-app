@@ -4,10 +4,11 @@
    The sort hides the root: he hears re? and picks the root by its meaning. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
- places: [ { x: 35, y: 22, w: 20, h: 26 }, { x: 63, y: 21, w: 18, h: 14 }, { x: 85, y: 21, w: 18, h: 14 } ],
+ places: [ { x: 35, y: 5, w: 18, h: 12, top: true }, { x: 61, y: 5, w: 18, h: 12, top: true }, { x: 84, y: 5, w: 18, h: 12, top: true } ],
  at: { x: 67, y: 84, w: 16 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[4,96],[40,96],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws1', skill: 'I can spell words with spir, flect and fract.', builds: 'Level 6 Unit 7: vert, vers and pend', teams: 'spir|flect|flex|fract|frag|tion',
 say: { inspire: 'in + spire', respiration: 're + spir + a + tion', perspire: 'per + spire', spirit: 'spir + it', aspire: 'a + spire',
@@ -30,7 +31,7 @@ warm: [ ['manageable', 'The homework was long but manageable.'], ['safety', 'Wea
 review: [ ['beginning', 'This is the beginning of the story.'], ['visited', 'We visited Bubby and Zeidy.'] ],
 heart: [ ['bruise', 'I got a bruise on my knee.'], ['receipt', 'Keep the receipt from the store.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Breathe, bend or break?',
-hook: { label: 'Roots', title: 'Breathe, bend, break.', pic: '/pics/baltimore-skyline.webp', alt: 'Tall city buildings lit up in the evening, reflected in harbor water',
+hook: { label: 'Roots', title: 'Breathe, bend, break.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  pair: [ { text: 'The buildings <b>reflect</b> in the water.', pic: '/pics/baltimore-skyline.webp', alt: 'Tall city buildings lit up in the evening, reflected in harbor water' },
          { text: 'An egg is <b>fragile</b>.', pic: '/pics/boiled-egg-cut-in-half-shell.webp', alt: 'Two whole eggs and one boiled egg cut in half' } ],
  point: 'Spir means breathe. Flect and flex mean bend. Fract and frag mean break.' },
@@ -45,11 +46,11 @@ who: { kind: 'who', say: 'How do you spell "fragment"? Who’s right?', show: '<
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'fragmint' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'fragment' } ], right: 1, c: 'fragmant',
  why: 'frag + ment: frag means break. <b>fragment</b>.', pay: 'Yoni used frag!', hint: 'A broken piece: frag + ment.' },
 we3: { w: 'respiration', hint: 'It is re, then spir, then a, then tion.' },
-par: { who: 'Yaakov', pic: '/pics/boiled-egg-cut-in-half-shell.webp', alt: 'Two whole eggs and one boiled egg cut in half',
+par: { who: 'Yaakov', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  text: 'I dropped the eggs on the way home. They were so fragil! One shell broke into a fragmint. I did not get a frakture, but my hand hurt. I sat down to reflekt. Next time I will carry them in a flexable bag. Abba said I kept a good spirrit.',
  fix: [['fragil', 'fragile'], ['fragmint', 'fragment'], ['frakture', 'fracture'], ['reflekt', 'reflect'], ['flexable', 'flexible'], ['spirrit', 'spirit']] },
 oops: { say: 'Eli spelled fraction as frakshun. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
  wrote: 'One half is a <b>frakshun</b>.', opts: ['The root is fract: fraction.', 'Fraction starts with v.', 'Fraction ends in ice.'], right: 0, n: 'c',
  why: 'fract + ion: <b>fraction</b>.', pay: 'Fract means break!', w: 'fraction' },
-done: { say: 'I can spell spir, flect and fract words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something fragile at home. Spell fragile and flexible.' }
+done: { say: 'I can spell spir, flect and fract words!', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard', home: 'Find something fragile at home. Spell fragile and flexible.' }
 });

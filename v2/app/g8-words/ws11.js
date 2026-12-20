@@ -2,11 +2,11 @@
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 10.
    Words even grown-ups get wrong, sorted by their hard part: a double letter (accommodate), ie or ei (receive: i before e, except
    after c), or a letter you hardly hear (separate: there is a rat in it). He finds the hard part, then writes it. Scene: P14, the
-   letters-to-the-editor wall (WS6-2); at and places are set when ws6-sc-letters arrives, then the page ws11.html is added.
+   letters-to-the-editor wall (WS6-2); the scene, its places and the page are in.
    Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
- places: [ { x: 28.6, y: 23, w: 13, h: 24 }, { x: 55.3, y: 23, w: 13, h: 24 }, { x: 82.5, y: 23, w: 13, h: 24 } ],
+ places: [ { x: 28.6, y: 5, w: 13, h: 12, top: true }, { x: 55.3, y: 5, w: 13, h: 12, top: true }, { x: 82.5, y: 5, w: 13, h: 12, top: true } ],
  at: { x: 55.3, y: 23, w: 14 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[24,94],[76,94],0] } },
 guide: '/pics/guide-m68-gavriel-talk.webp',
@@ -32,7 +32,7 @@ warm: [ ['importance', 'Rebbi spoke about the importance of the truth.'], ['pati
 review: [ ['history', 'In history class we learn about long ago.'], ['machine', 'The washing machine is loud.'] ],
 heart: [ ['conscience', 'His conscience told him to return the money.'], ['February', 'Purim is sometimes in February.'] ],
 sortSay: 'Sort by the hard part.', sortHint: 'Tap 🔊. A double letter, ie or ei, or a letter you hardly hear?',
-hook: { label: 'Often misspelled', title: 'Find the hard part.', pic: '/pics/lang-gram-thank-you-letter.webp', alt: 'Gavriel at a wooden desk by a window rereads his letter',
+hook: { label: 'Often misspelled', title: 'Find the hard part.', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
  pair: [ { text: 'Gavriel checks his letter for words like <b>necessary</b>.', pic: '/pics/lang-gram-thank-you-letter.webp', alt: 'Gavriel at a wooden desk by a window rereads his letter' },
          { text: 'Did you <b>receive</b> my letter? E before i after c.', pic: '/pics/fanned-white-envelopes.webp', alt: 'A row of plain white envelopes spread out on a table' } ],
  point: 'Find the hard part of the word. Then write the whole word.' },
@@ -50,11 +50,11 @@ who: { kind: 'who', say: 'How do you spell "believe"? Who\u2019s right?', show: 
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'believe' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'beleive' } ], right: 0, c: 'beleve',
  why: 'No c before it: i before e. <b>believe</b>.', pay: 'Benny wrote ie!', hint: 'I before e, except after c.' },
 we3: { w: 'accommodate', hint: 'Two c, two m: ac, com, mo, date.' },
-par: { who: 'Yoni', pic: '/pics/fanned-white-envelopes.webp', alt: 'A row of plain white envelopes spread out on a table',
+par: { who: 'Yoni', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
  text: 'Dear Editor, I recieved your paper today. I beleive it is the best one yet. The new sports page is definately good. The comittee did great work. Please print a seperate page for jokes. It is not neccessary, but it would be fun. From a happy reader.',
  fix: [['recieved', 'received'], ['beleive', 'believe'], ['definately', 'definitely'], ['comittee', 'committee'], ['seperate', 'separate'], ['neccessary', 'necessary']] },
 oops: { say: 'Gavriel spelled embarrass as embarass. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
  wrote: 'Please do not <b>embarass</b> him.', opts: ['The hard part: two r and two s.', 'Embarrass ends in ess.', 'Embarrass starts with im.'], right: 0, n: 'rr',
  why: 'em + bar + rass: <b>embarrass</b>.', pay: 'Two r, two s!', w: 'embarrass' },
-done: { say: 'I can spell words people often misspell!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Write a short letter. Use necessary and receive.' }
+done: { say: 'I can spell words people often misspell!', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box', home: 'Write a short letter. Use necessary and receive.' }
 });

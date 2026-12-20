@@ -2,12 +2,13 @@
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 1.
    New roots: grad and gress mean step or go (gradual: step by step; progress: go forward); sequ and secu mean follow
    (sequence: one follows the next). The hard part: sequ says kw (sequel), secu says ku (consecutive). Scene: P9, the election
-   hallway (WS6-2); at and places are set when ws6-sc-election arrives, then the page ws2.html is added. Engine: ../g2-words/ws-unit.js. */
+   hallway (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
- places: [ { x: 57, y: 11, w: 24, h: 16 }, { x: 84, y: 11, w: 24, h: 16 }, { x: 57, y: 31, w: 24, h: 16 }, { x: 84, y: 31, w: 24, h: 16 } ],
+ places: [ { x: 51, y: 5, w: 12.5, h: 12, top: true }, { x: 64, y: 5, w: 12.5, h: 12, top: true }, { x: 77, y: 5, w: 12.5, h: 12, top: true }, { x: 91, y: 5, w: 12.5, h: 12, top: true } ],
  at: { x: 82, y: 50, w: 16 },
  grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 id: 'g8-ws2', skill: 'I can spell words with grad, gress, sequ and secu.', builds: 'Unit 1: ten, tain and ver', teams: 'grad|gress|sequ|secu',
@@ -34,9 +35,9 @@ warm: [ ['maintain', 'The custodian will maintain the boiler.'], ['verify', 'Cal
 review: [ ['autograph', 'The author signed his autograph.'], ['biology', 'In biology we learn about plants.'] ],
 heart: [ ['queue', 'We stood in a long queue.'], ['league', 'Our team plays in a league.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Grad, gress, sequ or secu?',
-hook: { label: 'Step, go, follow', title: 'One step follows the next.', pic: '/pics/core-c45-b1-ch3-leaves.webp', alt: 'Leaves on the stairs going up',
+hook: { label: 'Step, go, follow', title: 'One step follows the next.', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
  pair: [ { text: 'The stairs go up a step at a time: a <b>gradual</b> climb.', pic: '/pics/core-c45-b1-ch3-leaves.webp', alt: 'Leaves on the stairs going up' },
-         { text: 'The chart shows our <b>progress</b>.', pic: '/pics/core-math-stat0401-today.webp', alt: 'Boys stand proudly by a chart made of rows of small paper scroll stickers' } ],
+         { text: 'Bundle by bundle, we make <b>progress</b>.', pic: '/pics/ws6-sc-bindery.webp', alt: 'Boys carry bundles of newspapers' } ],
  point: 'Grad and gress mean step or go. Sequ and secu mean follow.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We won five ___ games in a row.</p>', opts: ['consequtive', 'consecutive'], right: 1, n: 'secu',
  why: 'You hear k-yoo: secu. <b>consecutive</b>.', pay: 'consecutive!' },
@@ -53,11 +54,11 @@ who: { kind: 'who', say: 'How do you spell "sequence"? Who\u2019s right?', show:
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'sequence' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'secuence' } ], right: 0, c: 'seqence',
  why: 'You hear kw: qu. <b>sequence</b>.', pay: 'Akiva heard kw!', hint: 'Say it: se, kwence.' },
 we3: { w: 'aggressive', hint: 'Ag, then gress, then ive.' },
-par: { who: 'Yoni', pic: '/pics/core-math-stat0401-today.webp', alt: 'Boys stand proudly by a chart made of rows of small paper scroll stickers',
+par: { who: 'Yoni', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
  text: 'The school election is next week. Each boy made a poster. The posters show his progres on the chess team. Benny won three consequtive games. The next step is graduel. First we put the speeches in seqence. The subsecuent vote is on Friday. Mr. Gross said the race is not agressive.',
  fix: [['progres', 'progress'], ['consequtive', 'consecutive'], ['graduel', 'gradual'], ['seqence', 'sequence'], ['subsecuent', 'subsequent'], ['agressive', 'aggressive']] },
 oops: { say: 'Gavriel spelled sequel as secuel. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
  wrote: 'The second book is a <b>secuel</b>.', opts: ['You hear kw, so write qu.', 'Sequel ends in al.', 'Sequel starts with c.'], right: 0, n: 'qu',
  why: 'se + quel: <b>sequel</b>.', pay: 'kw is qu!', w: 'sequel' },
-done: { say: 'I can spell grad, gress, sequ and secu words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Tell the sequence of your morning: first, next, last.' }
+done: { say: 'I can spell grad, gress, sequ and secu words!', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box', home: 'Tell the sequence of your morning: first, next, last.' }
 });

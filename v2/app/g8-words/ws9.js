@@ -5,9 +5,10 @@
    when ws6-sc-archive arrives, then the page ws9.html is added. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards',
- places: [ { x: 73, y: 18, w: 14, h: 13 }, { x: 90, y: 18, w: 14, h: 13 }, { x: 73, y: 43, w: 14, h: 13 } ],
+ places: [ { x: 65, y: 5, w: 13, h: 12, top: true }, { x: 79, y: 5, w: 13, h: 12, top: true }, { x: 93, y: 5, w: 13, h: 12, top: true } ],
  at: { x: 50, y: 90, w: 30 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[26,94],[74,94],0] } },
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp' } ],
 id: 'g8-ws9', skill: 'I can spell words that end in ary, ery and ory.', builds: 'Unit 8: silent letters by their family words', teams: 'ary|ery|ory',
@@ -31,7 +32,7 @@ warm: [ ['column', 'Yoni writes a sports column.'], ['soften', 'Butter will soft
 review: [ ['chemistry', 'In chemistry class we mixed two liquids.'], ['baguette', 'A baguette is a long loaf of bread.'] ],
 heart: [ ['cemetery', 'Zeidy visits the cemetery before Rosh Hashanah.'], ['stationary', 'A parked car is stationary: it does not move.'] ],
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Ary, ery or ory? Say the family word.',
-hook: { label: 'ary, ery, ory', title: 'Three endings. One trick.', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above',
+hook: { label: 'ary, ery, ory', title: 'Three endings. One trick.', pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards',
  pair: [ { text: 'A <b>library</b>. Say librarian: you hear ar.', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above' },
          { text: 'A <b>bakery</b>. Bake + ery.', pic: '/pics/bakery-bread-shelves.webp', alt: 'Wooden bakery shelves full of fresh loaves and rolls' } ],
  point: 'Ery: a whole word + ery. Ary and ory: say a family word to hear the vowel.' },
@@ -49,11 +50,11 @@ who: { kind: 'who', say: 'How do you spell "factory"? Who\u2019s right?', show: 
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'factory' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'factery' } ], right: 0, c: 'factary',
  why: 'Say factor: you hear or. <b>factory</b>.', pay: 'Akiva heard or!', hint: 'Say factor.' },
 we3: { w: 'vocabulary', hint: 'Vo, cab, u, then lary.' },
-par: { who: 'Gavriel', pic: '/pics/library-balconies-of-books.webp', alt: 'A tall library hall with balconies full of books',
+par: { who: 'Gavriel', pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards',
  text: 'We found an old box in the school archive. Inside was a card about the histery of our school. It was first a bakary. Then it was a factery. One card told of the bravary of a fireman. Another card was a memery of the first class. We will put the cards in the librery.',
  fix: [['histery', 'history'], ['bakary', 'bakery'], ['factery', 'factory'], ['bravary', 'bravery'], ['memery', 'memory'], ['librery', 'library']] },
 oops: { say: 'Yoni spelled dictionary as dictionery. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
  wrote: 'Look up the word in the <b>dictionery</b>.', opts: ['There is no whole word + ery. Like library, it ends in ary.', 'Dictionary ends in ory.', 'Dictionary starts with k.'], right: 0, n: 'ary',
  why: 'dic + tion + ar + y: <b>dictionary</b>.', pay: 'ary!', w: 'dictionary' },
-done: { say: 'I can spell ary, ery and ory words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Name a bakery, a library and a factory near you. Spell each one.' }
+done: { say: 'I can spell ary, ery and ory words!', pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards', home: 'Name a bakery, a library and a factory near you. Spell each one.' }
 });

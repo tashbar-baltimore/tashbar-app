@@ -1,13 +1,13 @@
 /* v2/app/g8-words/ws3.js: Level 8 Word Study, Unit 3 (Greek roots phys, astr, cycl). Code WS.G8.U03.
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 2.
    New roots: phys means nature or the body (physics, physical), astr and aster mean star (astronaut, asteroid), cycl means circle
-   or wheel (bicycle). Greek spellings: ph says f, y says short i or long i. Scene: P8, the rooftop telescope (WS6-2); at and places are
-   set when ws6-sc-rooftop arrives, then the page ws3.html is added. Engine: ../g2-words/ws-unit.js. */
+   or wheel (bicycle). Greek spellings: ph says f, y says short i or long i. Scene: P8, the rooftop telescope (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
- places: [ { x: 28, y: 12, w: 18, h: 14 }, { x: 50, y: 12, w: 18, h: 14 }, { x: 86, y: 14, w: 18, h: 14 } ],
+ places: [ { x: 28, y: 5, w: 18, h: 12, top: true }, { x: 50, y: 5, w: 18, h: 12, top: true }, { x: 86, y: 5, w: 18, h: 12, top: true } ],
  at: { x: 87, y: 55, w: 20 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[6,93],[70,93],0] } },
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 id: 'g8-ws3', skill: 'I can spell words with the Greek roots phys, astr and cycl.', builds: 'Unit 2: grad, gress, sequ and secu', teams: 'phys|astr|aster|cycl',
@@ -31,7 +31,7 @@ warm: [ ['progress', 'The chart shows our progress.'], ['sequence', 'Put the pic
 review: [ ['microscope', 'We saw cells under the microscope.'], ['thermometer', 'The thermometer showed it was hot.'] ],
 heart: [ ['island', 'We sailed to a small island.'], ['colonel', 'The colonel led the soldiers.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Phys, astr or aster, or cycl?',
-hook: { label: 'Roots phys, astr, cycl', title: 'Nature, stars, circles.', pic: '/pics/astronaut-on-the-moon.webp', alt: 'An astronaut in a white space suit standing on the gray surface of the Moon',
+hook: { label: 'Roots phys, astr, cycl', title: 'Nature, stars, circles.', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
  pair: [ { text: 'An <b>astronaut</b> stands on the moon.', pic: '/pics/astronaut-on-the-moon.webp', alt: 'An astronaut in a white space suit standing on the gray surface of the Moon' },
          { text: 'A <b>bicycle</b> has two wheels, two circles.', pic: '/pics/bicycle-at-rack.webp', alt: 'A bicycle with orange wheels parked at a metal bike rack' } ],
  point: 'Phys means nature or the body. Astr means star. Cycl means circle.' },
@@ -49,11 +49,11 @@ who: { kind: 'who', say: 'How do you spell "recycle"? Who\u2019s right?', show: 
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'recycle' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'resycle' } ], right: 0, c: 'recicle',
  why: 'The root cycl: c, y, c, l. <b>recycle</b>.', pay: 'Gavriel kept cycl!', hint: 'The root is cycl.' },
 we3: { w: 'astronomy', hint: 'Astr, o, then nomy.' },
-par: { who: 'Benny', pic: '/pics/milky-way-night-sky.webp', alt: 'A dark night sky full of stars, with a cloudy band of stars across it, above tall trees',
+par: { who: 'Benny', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
  text: 'Last night we went up to the roof with Mr. Gross. We looked through the telescope. He told us about astronimy. We saw where an asteriod once flew. He showed us a picture of an astronot. Gavriel looked it up in the encyclapedia. Mr. Gross is a fisics teacher. Next we will recicle the old star charts.',
  fix: [['astronimy', 'astronomy'], ['asteriod', 'asteroid'], ['astronot', 'astronaut'], ['encyclapedia', 'encyclopedia'], ['fisics', 'physics'], ['recicle', 'recycle']] },
 oops: { say: 'Akiva spelled physical as fisical. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
  wrote: 'Running is good <b>fisical</b> exercise.', opts: ['The Greek root phys: f is ph, and i is y.', 'Physical ends in le.', 'Physical starts with v.'], right: 0, n: 'phys',
  why: 'phys + i + cal: <b>physical</b>.', pay: 'The root phys!', w: 'physical' },
-done: { say: 'I can spell phys, astr and cycl words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something at home you can recycle. Spell recycle.' }
+done: { say: 'I can spell phys, astr and cycl words!', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles', home: 'Find something at home you can recycle. Spell recycle.' }
 });

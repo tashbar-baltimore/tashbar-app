@@ -1,13 +1,13 @@
 /* v2/app/g8-words/ws6.js: Level 8 Word Study, Unit 6 (words from French: que, ette, ch says sh). Code WS.G8.U06.
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 5.
    Words that came from French keep French spellings: the k sound at the end is que (unique), a small thing ends in ette (kitchenette),
-   and the sh sound can be ch (chef). Scene: P10, the fundraiser cafe menu board (WS6-2); at and places are set when ws6-sc-cafe
-   arrives, then the page ws6.html is added. Engine: ../g2-words/ws-unit.js. */
+   and the sh sound can be ch (chef). Scene: P10, the fundraiser cafe menu board (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard with blank lines, cookies and muffins',
- places: [ { x: 52, y: 24, w: 12, h: 22 }, { x: 65, y: 24, w: 12, h: 22 }, { x: 50, y: 69, w: 12, h: 10 } ],
+ places: [ { x: 45, y: 5, w: 12, h: 12, top: true }, { x: 58.5, y: 5, w: 12, h: 12, top: true }, { x: 72, y: 5, w: 12, h: 12, top: true } ],
  at: { x: 58.5, y: 24, w: 24 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[18,94],[84,94],0] } },
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 id: 'g8-ws6', skill: 'I can spell words from French: que, ette and ch that says sh.', builds: 'Unit 5: compare, contrast, cause, consequence', teams: 'que|ette|ch',
@@ -31,8 +31,8 @@ warm: [ ['compare', 'Let us compare the two maps.'], ['consequence', 'Getting we
 review: [ ['bicycle', 'He rides his bicycle to school.'], ['evaluate', 'Evaluate the facts.'] ],
 heart: [ ['bouquet', 'He brought Bubby a bouquet of flowers.'], ['ballet', 'Ballet is a kind of dance.'] ],
 sortSay: 'Sort by the French spelling.', sortHint: 'Tap 🔊. Que, ette, or ch that says sh?',
-hook: { label: 'Words from French', title: 'Some words came from France.', pic: '/pics/bake-abba-poses-1.webp', alt: 'A baker in a green apron slides a tray of challahs out of the oven',
- pair: [ { text: 'The <b>chef</b> slides the tray out. Ch says sh.', pic: '/pics/bake-abba-poses-1.webp', alt: 'A baker in a green apron slides a tray of challahs out of the oven' },
+hook: { label: 'Words from French', title: 'Some words came from France.', pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard with blank lines, cookies and muffins',
+ pair: [ { text: 'The <b>chef</b> baked the muffins.', pic: '/pics/ws6-sc-cafe.webp', alt: 'Boys serve muffins and cookies at a bake sale' },
          { text: 'An old <b>antique</b> telescope. Que says k.', pic: '/pics/brass-telescope-on-stand.webp', alt: 'An old brass telescope on a three-legged stand' } ],
  point: 'French words: k at the end is que, et at the end is ette, and ch can say sh.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Every snowflake is ___.</p>', opts: ['unique', 'uneek'], right: 0, n: 'que',
@@ -49,11 +49,11 @@ who: { kind: 'who', say: 'How do you spell "brochure"? Who\u2019s right?', show:
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'broshure' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'brochure' } ], right: 1, c: 'brochur',
  why: 'A French word: sh is ch. <b>brochure</b>.', pay: 'Akiva wrote ch!', hint: 'The sh sound is ch.' },
 we3: { w: 'silhouette', hint: 'Sil, hou, then ette.' },
-par: { who: 'Benny', pic: '/pics/bake-abba-poses-1.webp', alt: 'A baker in a green apron slides a tray of challahs out of the oven',
+par: { who: 'Benny', pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard with blank lines, cookies and muffins',
  text: 'Our fundraiser cafe opens on Sunday. A real shef will bake for us. He will make a long bagett for each table. We made a brosure with the menu. The coffee masheen is new. Our cafe will be uneek. We will hang a plak with the names of everyone who helps.',
  fix: [['shef', 'chef'], ['bagett', 'baguette'], ['brosure', 'brochure'], ['masheen', 'machine'], ['uneek', 'unique'], ['plak', 'plaque']] },
 oops: { say: 'Gavriel spelled technique as tecneek. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
  wrote: 'The coach showed us a new <b>tecneek</b>.', opts: ['Tech, then nique: k at the end is que.', 'Technique ends in ette.', 'Technique starts with s.'], right: 0, n: 'que',
  why: 'tech + nique: <b>technique</b>.', pay: 'que at the end!', w: 'technique' },
-done: { say: 'I can spell words from French!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find a machine at home. Spell machine.' }
+done: { say: 'I can spell words from French!', pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard with blank lines, cookies and muffins', home: 'Find a machine at home. Spell machine.' }
 });

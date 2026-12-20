@@ -2,12 +2,13 @@
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 6.
    Words that came from Greek keep Greek spellings: f is ph (phrase), k is ch (chorus), short i in the middle is y (myth).
    Level 6 Unit 1 met ph in phone and photo; here are harder words. Scene: P11, the museum plaques at the historic courthouse
-   (WS6-2); at and places are set when ws6-sc-courthouse arrives, then the page ws7.html is added. Engine: ../g2-words/ws-unit.js. */
+   (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
- places: [ { x: 87.5, y: 12, w: 22, h: 16 }, { x: 87.5, y: 31, w: 22, h: 16 }, { x: 87.5, y: 50, w: 22, h: 16 } ],
+ places: [ { x: 60, y: 5, w: 15, h: 12, top: true }, { x: 76, y: 5, w: 15, h: 12, top: true }, { x: 91, y: 5, w: 15, h: 12, top: true } ],
  at: { x: 47, y: 30, w: 18 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 id: 'g8-ws7', skill: 'I can spell words from Greek: ph, ch and y.', builds: 'Unit 6: words from French', teams: 'ph|ch|y',
@@ -31,7 +32,7 @@ warm: [ ['unique', 'Every snowflake is unique.'], ['chef', 'The chef cooked the 
 review: [ ['astronomy', 'In astronomy we learn the names of the stars.'], ['physics', 'In physics class we learned why a ball falls.'] ],
 heart: [ ['psychology', 'Psychology is the study of the mind.'], ['pneumonia', 'He was sick with pneumonia.'] ],
 sortSay: 'Sort by the Greek spelling.', sortHint: 'Tap 🔊. Ph for f, ch for k, or y for short i?',
-hook: { label: 'Words from Greek', title: 'Some words came from Greece.', pic: '/pics/drum-set-drawing.webp', alt: 'A drawing of a set of drums with a big round drum in front and two metal cymbals',
+hook: { label: 'Words from Greek', title: 'Some words came from Greece.', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
  pair: [ { text: 'The drum keeps the <b>rhythm</b>. Y says short i.', pic: '/pics/drum-set-drawing.webp', alt: 'A drawing of a set of drums with a big round drum in front and two metal cymbals' },
          { text: 'A blue <b>crystal</b>. Y says short i.', pic: '/pics/game-crystal-flat.webp', alt: 'A blue crystal' } ],
  point: 'Greek words: f is ph, k is ch, and short i can be y.' },
@@ -49,11 +50,11 @@ who: { kind: 'who', say: 'How do you spell "symbol"? Who\u2019s right?', show: '
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'simbol' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'symbol' } ], right: 1, c: 'symbel',
  why: 'A Greek word: short i is y. <b>symbol</b>.', pay: 'Benny wrote y!', hint: 'Short i in a Greek word is y.' },
 we3: { w: 'orchestra', hint: 'Or, ches, then tra: k is ch.' },
-par: { who: 'Eli', pic: '/pics/drum-set-drawing.webp', alt: 'A drawing of a set of drums with a big round drum in front and two metal cymbals',
+par: { who: 'Eli', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
  text: 'At the old courthouse there is a museum. One room tells about the town band. The orkestra played every Sunday. A plaque shows the town simbol. Another plaque tells a famous mith about the river. The guide said one frase twice. We also saw a glass sfere. Then we heard a koras sing.',
  fix: [['orkestra', 'orchestra'], ['simbol', 'symbol'], ['mith', 'myth'], ['frase', 'phrase'], ['sfere', 'sphere'], ['koras', 'chorus']] },
 oops: { say: 'Akiva spelled chemistry as kemistry. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
  wrote: 'In <b>kemistry</b> class we mixed two liquids.', opts: ['A Greek word: k is ch.', 'Chemistry ends in ee.', 'Chemistry has ph.'], right: 0, n: 'ch',
  why: 'chem + is + try: <b>chemistry</b>.', pay: 'k is ch!', w: 'chemistry' },
-done: { say: 'I can spell words from Greek!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find a symbol at home, like a plus sign. Spell symbol.' }
+done: { say: 'I can spell words from Greek!', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques', home: 'Find a symbol at home, like a plus sign. Spell symbol.' }
 });
