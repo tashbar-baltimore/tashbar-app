@@ -90,7 +90,14 @@ cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet revi
 ## Next step (exact)
 1. Screens of chapter 2 (W5-W7 at 1366 and 390, W7 the boss) and a fresh review of chapter 2 -> river-rev7.json; fix under 4;
    then half.js lines g5-math/ufr6 mfr6 dfr6 -> W5 W6 W7.
-2. Chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8), then g3-math/dec3 (own level) and the Grade 6-8 integer and number-line rows.
+2. Chapter 3 "The Lower River" is BUILT in the bank (W8 adec5 34 items, W9 mdec6 40, W10 dec7 38; cargo: oil barrels for the shul lamps,
+   code stand-in; moods c8 dawn mist, c9 green afternoon, c10 purple dusk). Each meets its lesson's mistake head-on: W8 lining up the
+   ends (2.5 + 1.25 = 1.50) and 2.5 read as 2.05; W9 the point in the wrong place (pick ropes 'auto' fit the boards, so 0.48 and 48 land
+   far apart) and counting one number's places; W10 0.3 x 0.2 = 0.6, and moving only one point when dividing. Checked: chk.js PROBS [],
+   no miss line over 10 words, game-mistakes clean (10 levels, 493 items). Next: screens + monkey of W8-W10, a fresh review (rev8),
+   then half.js lines adec5 -> W8, mdec6 -> W9, dec7 -> W10 (they now point to the Harbour Pilot Q1/Q2: move them, as dec5 was moved).
+   Then chapter 4 (fdp7 dec8), g3-math/dec3 (own level) and the Grade 6-8 integer and number-line rows.
+   Art for chapter 3 still to order (GAME-RIVER-2): oil barrels on the deck, the shul lamps lit for the W10 payoff.
 3. GAME-RIVER-1 art (sent 2026-12-20): when it arrives, check, add to art/ with catalog rows, swap the stand-ins (title, payoffs,
    finale, pano, map); then a review for story and graphics -> the HoS look link (gate 6).
 4. Still waiting: recorded voices (no game has them); the teacher's view of P.slips (F-LOOP F7).
