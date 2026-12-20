@@ -39,6 +39,34 @@ function checkItem(it) {
   const pick = r => one(it, it.opts.map(o => same(P(o), r)), 'point');
   let m;
   if (/What went wrong/.test(say)) return;
+  /* ---- ang9: the parallel-line drawing, read from the svg ---- */
+  const PAR = show.match(/<svg[^>]*aria-label="two parallel lines cut by a slanted line">([\s\S]*?)<\/svg>/);
+  if (PAR) { const sv = PAR[1], rails = [...sv.matchAll(/<line x1="10" y1="(\d+)" x2="280" y2="\1"/g)].map(q => +q[1]), sl = sv.match(/<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)" stroke="#2f6fc0"/);
+    if (rails.length !== 2) return fail(it, 'not two rails');
+    const [x1, y1, x2, y2] = sl.slice(1).map(Number), cx = y => x1 + (x2 - x1) * (y - y1) / (y2 - y1), upRight = (x2 - x1) * (y2 - y1) < 0;
+    const L = [...sv.matchAll(/<text x="([\d.]+)" y="([\d.]+)" text-anchor="middle" font-size="17"[^>]*>([^<]*)<\/text>/g)].map(q => { const x = +q[1], y = +q[2] - 6, r = Math.abs(y - rails[0]) < Math.abs(y - rails[1]) ? 0 : 1, iy = rails[r], ix = cx(iy);
+      /* which side of the slant: compare with the slant at this height */
+      const right = x > cx(y), above = y < iy, place = r * 4 + (above ? 0 : 2) + (right ? 1 : 0), sharp = upRight ? (above === right) : (above !== right);
+      return { place, sharp, v: q[3] }; });
+    const known = L.find(l => /^\d+°$/.test(l.v)), qs = L.filter(l => /\?/.test(l.v));
+    if (!known) return fail(it, 'no angle given'); const a = known.sharp ? parseInt(known.v) : 180 - parseInt(known.v);
+    if (a >= 90) fail(it, 'a ' + known.v + ' label sits on the wrong kind of angle');
+    L.filter(l => /^\d+°$/.test(l.v)).forEach(l => { if (parseInt(l.v) !== (l.sharp ? a : 180 - a)) fail(it, 'labels disagree: ' + l.v); });
+    const val = l => l.sharp ? a : 180 - a;
+    if (/Why\?$/.test(say)) { const ls = L.filter(l => /^\d+°$/.test(l.v)); const [p, q] = ls.map(l => l.place);
+      const K = (p < 4) === (q < 4) ? ((p % 4) + (q % 4) === 3 ? 'Vertical' : 'straight') : p % 4 === q % 4 ? 'Corresponding' : (() => { const A = p < 4 ? p : q, B2 = p < 4 ? q : p; return A % 4 >= 2 && B2 % 4 <= 1 ? ((A % 4 === 2) === (B2 % 4 === 1) ? 'Alternate inside' : 'Same-side') : 'other'; })();
+      return one(it, it.opts.map(o => o.startsWith(K)), 'reason'); }
+    if (/Which angle is the same/.test(say)) { const b = L.find(l => l.v === 'B'), qq = qs[0]; const w = [val(qq) === a ? 'The ? angle' : null, val(b) === parseInt(known.v) ? 'Angle B' : null].filter(Boolean); return one(it, it.opts.map(o => w.includes(o) || (o === 'Neither one' && !w.length)), 'same as'); }
+    if (/What went wrong/.test(say)) return;
+    if (qs.length === 1 && it.kind === 'pad') return key(val(qs[0]));
+  }
+  const TRI = show.match(/aria-label="a triangle: angle A (\?|\d+°), angle B (\?|\d+°), (angle C|the outside angle at C) (\?|\d+°)"/);
+  if (TRI) { const A = parseInt(TRI[1]), B2 = parseInt(TRI[2]); if (TRI[4] !== '?') return fail(it, 'no ?'); return key(/outside/.test(TRI[3]) ? A + B2 : 180 - A - B2); }
+  if ((m = txt.match(/Triangle ([A-Z]{3}) ≅ triangle ([A-Z]{3})\..*?([A-Z]{2}) = (\d+) cm/))) { const map = {}; [...m[1]].forEach((c, i) => map[c] = m[2][i]); const want = [...m[3]].map(c => map[c]);
+    return one(it, it.opts.map(o => o.length === 2 && [...o].every(c => want.includes(c))), 'matching side'); }
+  if ((m = txt.match(/^(\d+) − (\d+) = \?$/))) return key(m[1] - m[2]);
+  if ((m = say.match(/Flip \((−?\d+), (−?\d+)\) over the (x|y)-axis/))) { const x = sgn(m[1]), y = sgn(m[2]); return pick(m[3] === 'x' ? [x, -y] : [-x, y]); }
+  if ((m = txt.match(/^\((−?\d+), (−?\d+)\) → \(\?, (−?\d+)\)$/)) && /halfway/.test(say)) { if (sgn(m[3]) !== -sgn(m[2])) fail(it, 'y shown'); return key(-sgn(m[1])); }
   /* ---- tran9 ---- */
   const D = dotsOf(show), SH = shapesOf(show);
   /* the words under a single dot must name it */
@@ -69,7 +97,7 @@ function checkItem(it) {
   if ((m = txt.match(/^\((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)$/)) && /slope/.test(say)) return key((sgn(m[4]) - sgn(m[2])) / (sgn(m[3]) - sgn(m[1])));
   hand[say] = (hand[say] || 0) + 1; if (process.env.DBG && say === process.env.DBG) console.log('HAND', JSON.stringify(txt));
 }
-const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/tran9'];
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/tran9', 'g8-math/ang9'];
 PAGES.forEach(pg => { PG = pg;
   for (let r = 0; r < N; r++) {
     const cap = load();
