@@ -1,5 +1,22 @@
 export function garden($r){ const $s=$r.s, {THREE,lite,scene,dirty,loadImg,picTex,slices,canvasTex,glowTex,blobTex,GOLD}=$r; $r.topiary=topiary; $r.prop=prop; $r.strip=strip; $r.glint=glint; $r.lamp=lamp;
  /* ---------- sky and the painted valley (ycw-k-sky, ycw-k-far, ycw-k-mid) ---------- */
+ /* HoS 2026-12-20: "the marble floor ... much duller than the first one ... Can the whole marble floor be glossy like the other one?"
+    The avenue, the plaza and the wing walks are polished marble: they mirror the palace, the trees and the sky, more strongly toward the far floor, as real marble does. */
+ const MIR={on:true,n:0,meshes:[],rt:null,cam:new THREE.PerspectiveCamera(),tm:{value:new THREE.Matrix4()},tex:{value:null},sz:new THREE.Vector2(),p:new THREE.Vector3(),q:new THREE.Vector3(),u:new THREE.Vector3(),m:new THREE.Matrix4()};
+ if(MIR.on){ MIR.rt=new THREE.WebGLRenderTarget(512,512); MIR.rt.texture.colorSpace=THREE.LinearSRGBColorSpace; MIR.tex.value=MIR.rt.texture; }
+ const POLISH=map=>{ const m=new THREE.MeshStandardMaterial({map,color:0xE6DED2,roughness:.2,envMapIntensity:.55});
+  if(MIR.on) m.onBeforeCompile=sh=>{ sh.uniforms.rTM=MIR.tm; sh.uniforms.tR=MIR.tex;
+   sh.vertexShader='uniform mat4 rTM;\nvarying vec4 vRUv;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvRUv=rTM*modelMatrix*vec4(transformed,1.0);');
+   sh.fragmentShader='uniform sampler2D tR;\nvarying vec4 vRUv;\n'+sh.fragmentShader.replace('#include <tonemapping_fragment>','{ float fr=pow(1.0-clamp(dot(normalize(-vViewPosition),normal),0.0,1.0),2.0); gl_FragColor.rgb=mix(gl_FragColor.rgb,texture2DProj(tR,vRUv).rgb,.42+.4*fr); }\n#include <tonemapping_fragment>'); };
+  return m; }; $r.POLISH=POLISH; $r.mirrorAdd=m=>{ if(MIR.on) MIR.meshes.push(m); };
+ /* each frame, before the picture is drawn: the scene seen from under the floor (a camera mirrored in it), at half size, which the marble then shows */
+ $r.mirror=cam=>{ if(!MIR.on||!MIR.meshes.length) return; if(lite&&(MIR.n++%3)) return;   /* lite Chromebooks and phones: a smaller mirror, redrawn every third frame */ const R3=$r.R3, Y=.015, dv=lite?3:2;
+  R3.getDrawingBufferSize(MIR.sz); const w=Math.max(64,MIR.sz.x/dv|0), h=Math.max(64,MIR.sz.y/dv|0); if(MIR.rt.width!==w||MIR.rt.height!==h) MIR.rt.setSize(w,h);
+  cam.updateMatrixWorld(); MIR.m.extractRotation(cam.matrixWorld); const c=MIR.p.setFromMatrixPosition(cam.matrixWorld), mc=MIR.cam;
+  mc.position.set(c.x,2*Y-c.y,c.z); MIR.q.set(0,0,-1).applyMatrix4(MIR.m).add(c); MIR.q.y=2*Y-MIR.q.y; MIR.u.set(0,1,0).applyMatrix4(MIR.m); MIR.u.y=-MIR.u.y;
+  mc.up.copy(MIR.u); mc.lookAt(MIR.q); mc.near=cam.near; mc.far=cam.far; mc.updateMatrixWorld(); mc.projectionMatrix.copy(cam.projectionMatrix); mc.projectionMatrixInverse.copy(cam.projectionMatrixInverse);
+  MIR.tm.value.set(.5,0,0,.5, 0,.5,0,.5, 0,0,.5,.5, 0,0,0,1).multiply(mc.projectionMatrix).multiply(mc.matrixWorldInverse);
+  MIR.meshes.forEach(m=>m.visible=false); const was=R3.getRenderTarget(), sa=R3.shadowMap.autoUpdate; R3.shadowMap.autoUpdate=false; R3.setRenderTarget(MIR.rt); R3.render(scene,mc); R3.setRenderTarget(was); R3.shadowMap.autoUpdate=sa; MIR.meshes.forEach(m=>m.visible=true); };
  const GZ=-18; $r.GZ=GZ;                                   /* the gate's front */
  { const t=picTex(slices('world-r2-skyline',4),{max:4096,fill:'#63B5F8'}); t.wrapS=THREE.RepeatWrapping; t.repeat.set(2,1);   /* the royal city on its hills under snowy mountains, all round */
    const m=new THREE.Mesh(new THREE.CylinderGeometry(300,300,236,64,1,true),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false})); m.position.y=62; m.renderOrder=-2; scene.add(m);
@@ -11,16 +28,16 @@ export function garden($r){ const $s=$r.s, {THREE,lite,scene,dirty,loadImg,picTe
  /* the avenue: cream marble tiles with gold inlay, then the plaza before the gate */
  const ROAD_W=7, ROAD_L=84; $r.ROAD_W=ROAD_W;
  const pathT=picTex(['world-r-avenue'],{max:1024,fill:'#F2EADB'}); pathT.wrapT=THREE.RepeatWrapping; pathT.repeat.set(1,ROAD_L/ROAD_W);
- const road=new THREE.Mesh(new THREE.PlaneGeometry(ROAD_W,ROAD_L),new THREE.MeshStandardMaterial({map:pathT,roughness:.35,envMapIntensity:.6}));
- road.rotation.x=-Math.PI/2; road.position.set(0,.01,GZ+12+ROAD_L/2); road.receiveShadow=true; scene.add(road);
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(ROAD_W,ROAD_L),POLISH(pathT));
+ road.rotation.x=-Math.PI/2; road.position.set(0,.01,GZ+12+ROAD_L/2); road.receiveShadow=true; scene.add(road); $r.mirrorAdd(road);
  const PLZ_W=34, PLZ_D=12;
  const plazaPic=(()=>{ const c=document.createElement('canvas'); c.width=4; c.height=4; const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; c.getContext('2d').fillStyle='#F4EEE4'; c.getContext('2d').fillRect(0,0,4,4);
   Promise.all(slices('world-r-plaza',2).map(loadImg)).then(ims=>{ if(ims.some(i=>!i)) return; const h=ims[0].naturalHeight, w=ims[0].naturalWidth*2, W=Math.round(h*PLZ_W/PLZ_D), side=(W-w)/2;
    c.width=W; c.height=h; const x=c.getContext('2d'); x.drawImage(ims[0],side,0); x.drawImage(ims[1],side+ims[0].naturalWidth,0);
    x.save(); x.translate(side,0); x.scale(-1,1); x.drawImage(c,side,0,side,h,0,0,side,h); x.restore();
    x.save(); x.translate(W-side,0); x.scale(-1,1); x.drawImage(c,W-2*side,0,side,h,-side,0,side,h); x.restore(); t.dispose(); t.needsUpdate=true; dirty(); }); return t; })();
- const plaza=new THREE.Mesh(new THREE.PlaneGeometry(PLZ_W,PLZ_D),new THREE.MeshStandardMaterial({map:plazaPic,roughness:.25,envMapIntensity:.7}));
- plaza.rotation.x=-Math.PI/2; plaza.position.set(0,.02,GZ+PLZ_D/2); plaza.receiveShadow=true; scene.add(plaza);
+ const plaza=new THREE.Mesh(new THREE.PlaneGeometry(PLZ_W,PLZ_D),POLISH(plazaPic));
+ plaza.rotation.x=-Math.PI/2; plaza.position.set(0,.02,GZ+PLZ_D/2); plaza.receiveShadow=true; scene.add(plaza); $r.mirrorAdd(plaza);
  /* low gold-trimmed curbs along the avenue */
  [-1,1].forEach(s=>{ const c=new THREE.Mesh(new THREE.BoxGeometry(.28,.22,ROAD_L-0.2),GOLD); c.position.set(s*(ROAD_W/2+.14),.11,GZ+12+ROAD_L/2); scene.add(c); });
  /* ---------- the avenue's furniture: balustrades, cypresses, columns, flowers ---------- */

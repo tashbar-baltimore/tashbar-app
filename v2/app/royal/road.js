@@ -159,6 +159,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   { const sv=0; sunS.visible=false; if(sunS.visible){ ENTD.plate.getWorldPosition(sunS.position); const b=(1.2+$s.unlockFx*2.6)*(1+$s.zoomK*4); sunS.scale.set(b*1.6,b,1); sunS.material.opacity=sv; } }
   $r.life.step(dt,t,cam,B);   /* Lane 2: the living palace */
   if($r.morning&&$r.morning.tick(dt,doors['@today']?doors['@today'].open:0)) dirty();   /* Lane 3: the Morning Door's light (today.js) */
+  if($r.mirror&&$s.coverA<1) $r.mirror(cam);   /* the polished marble's mirror (garden.js) */
   if(meter){ const r0=performance.now(); R3.render(scene,cam); meter(now,performance.now()-r0); } else R3.render(scene,cam);
   hooks.flash&&hooks.flash(flash);
   /* the names on their doors */

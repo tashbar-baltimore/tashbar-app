@@ -42,7 +42,7 @@ export function wings($r){ const $s=$r.s, {THREE,scene,picTex,slices,canvasTex,g
   w.sgTex=sg; const sm=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),new THREE.MeshBasicMaterial({map:sg,toneMapped:false})); sm.position.set(u,sv,.18); g.add(sm);
   /* the walkway: cream marble with gold curbs, lamps and clipped cones along it */
   const x0=17, x1=WX-.6, L=x1-x0, PW=4.6, pt=picTex(['world-r-avenue'],{max:1024,fill:'#F2EADB'}); pt.wrapT=THREE.RepeatWrapping; pt.repeat.set(1,L/PW);
-  const pm=new THREE.Mesh(new THREE.PlaneGeometry(PW,L),new THREE.MeshStandardMaterial({map:pt,roughness:.35,envMapIntensity:.6})); pm.rotation.set(-Math.PI/2,0,Math.PI/2); pm.position.set(w.side*(x0+L/2),.012,WZ); pm.receiveShadow=true; scene.add(pm);
+  const pm=new THREE.Mesh(new THREE.PlaneGeometry(PW,L),$r.POLISH(pt)); pm.rotation.set(-Math.PI/2,0,Math.PI/2); pm.position.set(w.side*(x0+L/2),.012,WZ); pm.receiveShadow=true; scene.add(pm); $r.mirrorAdd(pm);
   [-1,1].forEach(s=>{ const c=new THREE.Mesh(new THREE.BoxGeometry(L,.22,.24),GOLD); c.position.set(w.side*(x0+L/2),.11,WZ+s*(PW/2+.12)); scene.add(c);
    [20.5,27.5].forEach(px=>lamp(w.side*px,WZ+s*3.3,5)); [24,31].forEach(px=>topiary(w.side*px,WZ+s*3.1)); }); });
 }
