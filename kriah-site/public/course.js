@@ -549,7 +549,9 @@ const at = S => S ? Math.min(cs(S).at, SEQ.length-1) : 0;
 const progress = S => { const a = S ? cs(S).at : 0; return {at:a, of:SEQ.length, land:LANDS[(SEQ[Math.min(a,SEQ.length-1)]||{}).u||0], pct:Math.round(100*a/SEQ.length)}; };
 
 buildMap();
+/* the catch-up (FIX-PROMPT GATE 1): lessons the new order put before his place, carried (0) and not yet played; offered by the grown-up, never his place */
+const catchUp = S => { if(!S) return []; const C = cs(S); return (C.catch||[]).filter(id=>C.done[id]===0).map(id=>SEQ.findIndex(s=>s.id===id)).filter(i=>i>=0); };
 const placeFrom = ids => placeOf(V2_ORDER, Object.fromEntries(ids.map(i=>[i,1])));
-const API = {placeFrom, next, begin, skillsOf, teachOf, sid, skillName, stepOf, nfc, SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, PESUKIM, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, meet, sayOf, clusters, drill, TWINS};
+const API = {catchUp, placeFrom, next, begin, skillsOf, teachOf, sid, skillName, stepOf, nfc, SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, PESUKIM, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, meet, sayOf, clusters, drill, TWINS};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahCourse = API;
 })(typeof self !== 'undefined' ? self : this);
