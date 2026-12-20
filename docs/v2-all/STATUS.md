@@ -1,5 +1,7 @@
 # Where everything stands: 1.0 → 2.0 (and the games)
 
+> **NEW (HoS 2026-12-20): Teach, practice, deepen.** Fix list F1-F7 in `docs/TEACH-PRACTICE-DEEPEN.md` section 6: claim a line here (seat, session, F-number), oldest first. Also new and IRONCLAD: "Khan Academy level, meaningful, never boring" and "Plain words" (CLAUDE.md; checks S1 and W1).
+
 Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main since 2026-11-25: 146 open jobs, 67 with a pull request). The one spot keeps this page current: every builder updates its own line when it pushes.
 
 **The plan (HoS):** what needs to be learned is learned in a lesson; everything else is played in a game. Every rung of the skill ladder = a lesson (first half) + its game level (second half). Review it all at once: `/all/` in the one spot, and the picture page (every screen, no playing).
