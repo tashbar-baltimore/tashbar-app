@@ -7,17 +7,17 @@ WSU({
 id: 'g4-ws19', skill: 'I can spell oi, oy, ou and ow.', builds: 'Unit 18: the oo sounds in moon and book', teams: 'oi|oy|ou|ow|es|nd',
 say: { destroy: 'd · e · s · t · r · oy', crowd: 'c · r · ow · d (learn this one: ow before d)', wound: 'w · ou · n · d (wound up, like a clock)', noises: 'n · oi · s · es' },
 groups: [
- { blank: 'oi|oy', bin: 'oi, oy', tap: 'oi or oy', words: ['noises', 'coin', 'point', 'destroy', 'enjoy'] },
- { blank: 'ou', bin: 'ou', tap: 'ou', words: ['pound', 'sound', 'loud', 'cloud'] },
- { blank: 'ow', bin: 'ow', tap: 'ow', words: ['frown', 'crowd', 'town', 'growl'] }
+ { blank: 'oi|oy', bin: 'oi, oy', tap: 'oi or oy', tapSay: 'Tap the words with oi or oy.', reSay: 'Look. oy at the end, oi inside.', reTry: 'Where does the sound sit? Spell it like #.', words: ['noises', 'coin', 'point', 'destroy', 'enjoy'] },
+ { blank: 'ou', bin: 'ou', tap: 'ou', tapSay: 'Tap the words with ou.', reSay: 'Look. ou inside the word.', reTry: 'Spell it with ou, like #.', words: ['pound', 'sound', 'loud', 'cloud'] },
+ { blank: 'ow', bin: 'ow', tap: 'ow', tapSay: 'Tap the words with ow.', reSay: 'Look. ow at the end, or before n or l.', reTry: 'Spell it with ow, like #.', words: ['frown', 'crowd', 'town', 'growl'] }
 ],
 SENT: {
  sound: 'I heard a loud ___.',
  noises: 'We heard strange ___ in the attic.', coin: 'I put a ___ in the tzedakah box.', point: 'Don’t ___ at people.', destroy: 'A big wave can ___ a sand castle.', enjoy: 'I ___ learning with my chavrusa.',
  pound: 'Buy a ___ of apples.', wound: 'Zeidy ___ up the old clock.', loud: 'The music is too ___.', cloud: 'A dark ___ hid the sun.',
- frown: 'Turn that ___ upside down!', crowd: 'A big ___ came to the parade.', town: 'We live in a small ___.', growl: 'I heard the dog ___.'
+ frown: 'Why the ___? Are you sad?', crowd: 'A big ___ came to the parade.', town: 'We live in a small ___.', growl: 'I heard the dog ___.'
 },
-CLUE: { destroy: 'to wreck or ruin', wound: 'turned around and around (past of wind)', pound: 'a weight, 16 ounces', frown: 'a sad or angry face', crowd: 'lots of people together', noises: 'sounds' },
+CLUE: { destroy: 'to wreck or ruin', wound: 'turned around and around', pound: 'a weight, 16 ounces', frown: 'a sad or angry face', crowd: 'lots of people together', noises: 'sounds' },
 RHY: [ ['boy', ['enjoy', 'toy'], ['bay', 'coin']], ['boil', ['soil', 'coil'], ['bowl', 'point']], ['round', ['pound', 'found'], ['rind', 'cloud']], ['down', ['frown', 'town'], ['dawn', 'loud']], ['proud', ['loud', 'cloud'], ['prod', 'growl']] ],
 warm: [ ['mood', 'I am in a good mood.'], ['stew', 'The stew is hot.'] ],
 review: [ ['easily', 'He won easily.'], ['wrist', 'My wrist hurts.'] ],
@@ -26,12 +26,12 @@ heart: [ ['young', 'My brother is young.'], ['country', 'We love our country.'],
    writes each word on the last banner; flags and coins for tzedakah gather on the street. */
 scene: { pic: '/pics/ws4-sc-parade.webp', alt: 'The Lag BaOmer parade on Glen Avenue: boys carry four blank banners, a crowd watches, a float behind',
  places: [ { x: 20, y: 22, w: 21, h: 22 }, { x: 41, y: 22, w: 21, h: 22 }, { x: 64, y: 22, w: 21, h: 22 } ],
- at: { x: 52, y: 22, w: 46 },
+ at: { x: 84, y: 24, w: 26 },
  grows: { pieces: ['/pics/ws4-cut-flag.webp', '/pics/ws-w-coin.webp', '/pics/ws-w-cloud.webp'], size: 6, n: 9, path: [[30, 93], [80, 93], 0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
 sortSay: 'Put each word on its banner.', sortHint: 'Tap 🔊. Is it oi, oy, ou or ow?',
-hook: { label: 'Tzedakah', title: 'Two teams, two sounds.', pic: '/pics/ws4-sc-parade.webp', alt: 'The Lag BaOmer parade',
+hook: { label: 'The parade', title: 'Two teams, two sounds.', pic: '/pics/ws4-sc-parade.webp', alt: 'The Lag BaOmer parade',
  pair: [ { text: 'Moshe found a <b>coin</b>.', pic: '/pics/ws-w-coin.webp', alt: 'A plain gold coin with no writing' },
          { text: 'The <b>cow</b> eats grass.', pic: '/pics/brown-white-cow-field.webp', alt: 'A brown and white cow standing in a green field' } ],
  point: 'Coin has oi, the sound in boy. Cow has ow, the sound in out.' },
