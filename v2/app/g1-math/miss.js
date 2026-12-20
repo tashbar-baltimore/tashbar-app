@@ -71,5 +71,5 @@
       PV.nextHint = ['Do not tap ' + a + '. Tap ' + (a + 1) + ' first.', false]; PV.ask(sc, it, 'learn', g.back);
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-miss', skill: 'I can find the missing number.', builds: 'Level 1, Lesson 13: make a ten to add', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06' }, grower: { label: 'Grapes', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-miss', skill: 'I can find the missing number.', builds: 'Level 1, Lesson 13: make a ten to add', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06', lv: 'A7' }, grower: { label: 'Grapes', slots: 24 }, screens: S }); });
 })();
