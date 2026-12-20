@@ -1,0 +1,134 @@
+/* Tashbar Learning 2.0: the preview's made-up school (?demo=1). Made-up names only; nothing is saved.
+   Moved out of index.html (Royal Road Lane 1, 2026-12-18) so a real boy never downloads it: index.html imports it only in a preview.
+   Codes: 7777 staff, 5555 parent, 2222 a Canteen Crew boy, 1111 a boy in class (locked to its lessons), 6666 a boy with work today, 3333 a Kindergarten boy, 4444 a Grade 1 boy (both: the K-1 castle), any other 4 digits a boy.
+   app gives the two things the made-up school reads from the page: the signed-in boy (app.boy) and the money format (app.d$). */
+export function makeDemo(app) {
+ /* Lane 4 (the K-1 castle): 3333 a Kindergarten boy with K Numbers assigned today (two done, the next glowing), 4444 a Grade 1 boy (no Grade 1 games in 2.0 yet: his path stands closed) */
+ const K1 = {
+  '3333': {kind:'kid', name:'Preview K Student', money:3, grade:0, today:null, k1:{assigned:['u1-opener', 'meet123', 'meet45', 'match', 'fingers'].map(id => ({pack:'K Numbers', id})), done:['u1-opener', 'meet123']}},
+  '4444': {kind:'kid', name:'Preview Grade 1 Student', money:4, grade:1, today:null, k1:{assigned:[], done:[]}}};
+ const signIn = c => K1[c] ? JSON.parse(JSON.stringify(K1[c])) : c === '6666' ? {kind:'kid', name:'Preview Student', money:12.5, grade:5, today:null, code:'6666'} :   /* Lane 3: a boy with work today (royal/today.js DEMO_DAY) */ c === '7777' ? {kind:'staff', name:'Preview Rebbe'} : c === '5555' ? {kind:'parent', name:'Preview Parent'} : c === '2222' ? {kind:'kid', name:'Preview Crew', money:12.5, grade:5, today:null, crew:true} : c === '1111' ? {kind:'kid', name:'Preview Student', money:12.5, grade:5, today:null, cls:{id:'r1', clsName:'5th grade Math', name:'Factor Hunt', skill:'MATH.L05.03', skills:['MATH.L05.03'], by:'Preview Rebbe', until:Date.now() + 25 * 60000}} : {kind:'kid', name:'Preview Student', money:12.5, grade:5, today:null};   /* preview: 7777 staff, 5555 a parent, 1111 a boy in a locked class, 2222 a Canteen Crew boy, any other code a boy */;
+ const DEMO_API = (() => {   /* the preview's made-up school; nothing is saved */
+  const boys = ['Dovid S.', 'Moshe L.', 'Yosef R.', 'Ari B.', 'Shmuel K.', 'Eli T.', 'Chaim G.', 'Yehuda M.'].map((n, i) => ({id:'P' + i, name:n}));
+  const classes = [{id:'c1', name:'5th grade Math', sids:['P0', 'P1', 'P2', 'P3']}, {id:'c2', name:'5th grade Reading', sids:['P4', 'P5', 'P6', 'P7']}];
+  const cat = [['MATH.L05.03', 'Factor Hunt: find all the factors of a number'], ['MATH.L05.04', 'Prime or not: sort numbers by their factors'], ['MATH.L05.07', 'Adding fractions with unlike denominators'],
+   ['READ.L05.02', 'Main idea: what is the passage mostly about'], ['READ.L05.05', 'Cause and effect in a story'], ['WRIT.L05.01', 'A strong opening sentence']];
+  let run = [];
+  return {
+   crClasses: () => ({classes, boys}), crCatalog: () => cat, crLessons: () => DEMO_API._mine, _mine: [{id:'m1', title:'My review: factors and multiples', intro:'', qs:[{q:'Which is a factor of 12?', right:'4', wrong:['5', '7'], how:'A factor divides 12 with nothing left over.'}]}], _sheets: [{id:'s2', skill:'SHEET.s2', title:'Adding fractions', kind:'text', pages:1, mine:true, by:'Preview Rebbe', lines:['What is a fraction with the same bottom number called? Write it.', 'Add: 3/8 + 2/8', 'How do you add 1/2 + 1/4? Show your steps.', 'Draw a picture of 3/4 of a pizza.']}, {id:'s1', skill:'SHEET.s1', title:'Fractions page 12', kind:'pages', pages:2, mine:true}], crRunning: () => run.filter(r => r.until > Date.now()),
+   crStartClass: (t, cid, skills, min) => { const c = classes.find(x => x.id === cid); run = run.filter(r => r.cls !== cid); run.push({id:'r' + Date.now(), cls:cid, clsName:c.name, skills, name: skills.length === 1 ? (cat.find(x => x[0] === skills[0]) || [0, 'My own lesson'])[1].split(':')[0] : c.name, sids:c.sids, until:Date.now() + min * 60000}); return run; },
+   tmExtend: (t, id, m) => { run.forEach(r => { if (r.id === id) r.until += m * 60000; }); return run; }, crEndClass: (t, id) => { run = run.filter(r => r.id !== id); return run; },
+   libApply: (t, req) => ({ok:true, msg: (req.action === 'unassign' ? 'Took back ' : 'Gave ') + (req.cards.length === 1 ? 'one lesson' : req.cards.length + ' lessons') + (req.action === 'unassign' ? ' from ' : ' to ') + req.boys.length + ' boys' + (req.due && req.action !== 'unassign' ? ', due ' + new Date(req.due + 'T12:00').toLocaleDateString([], {weekday:'long', month:'short', day:'numeric'}) : '') + '.', undo: req.action === 'assign' ? {action:'unassign', boys:req.boys, cards:req.cards} : null}),
+   crSaveLesson: (t, l) => { const L = DEMO_API._mine; const i = L.findIndex(x => x.id === l.id); const x = {...l, id: l.id || 'm' + Date.now()}; if (i >= 0) L[i] = x; else L.push(x); return L; },
+   crDeleteLesson: (t, id) => { DEMO_API._mine.splice(DEMO_API._mine.findIndex(x => x.id === id), 1); return DEMO_API._mine; },
+   ycStudyBoard: (t, sids) => ({boys: sids.map((sid, i) => ({id:sid, name:boys.find(b => b.id === sid).name, grade:5, levels:{MATH:{lv:5}, READ:{lv: i % 2 ? 4 : 5}, LANG:{lv:4}}, yday:[2, 0, 1, 3][i % 4],
+    stuck: i === 1 ? [{k:'MATH', id:'MATH.L05.07', name:'Adding fractions with unlike denominators'}] : [], ready: i === 3 ? ['READ'] : []}))}),
+   sgBoy: (t, sid) => ({id:sid, name:boys.find(b => b.id === sid).name, mm:7, mt:41, cells:{MATH:{level:5, status: sid === 'P1' ? 'red' : 'green', now:'MATH.L05.07'}, READ:{level:5, status:'yellow', now:'READ.L05.05'}, LANG:{level:4, status:'green', now:'WRIT.L05.01'}, SCI:{level:0, status:'gray', now:''}, HEB:{level:3, status:'green', now:''}}}),
+   ycSheetWork: (t, id) => ({sheet:DEMO_API._sheets.find(s => s.id === id), boys: id === 's2' ? [{sid:'P0', name:'Dovid S.', status:'done', at:Date.now() - 36e5}, {sid:'P1', name:'Moshe L.', status:'started', at:Date.now() - 6e5}, {sid:'P2', name:'Yosef R.', status:'done', at:Date.now() - 72e5}] : []}),
+   ycSheetAnswer: (t, id, sid) => ({sheet:DEMO_API._sheets.find(s => s.id === id), status: sid === 'P1' ? 'started' : 'done', at:Date.now() - 36e5,
+    work:{pages:[{t:[{x:900, y:2350, v:'Fractions with the same bottom number'}, {x:900, y:3800, v:'3/8 + 2/8 = 5/8'}, {x:900, y:5250, v:'Make the bottoms the same: 1/2 = 2/4'}],
+     s:[{c:'#C0392B', w:30, p:[8200, 3700, 8500, 4050, 9100, 3300]}, {c:'#1E3A8A', w:22, p:[900, 6800, 1400, 6950, 2000, 6800, 2600, 6950, 3200, 6800]}]}]}}),
+   ycSheetReopen: (t, id, sid) => DEMO_API.ycSheetWork(t, id),
+   ycSheets: () => DEMO_API._sheets, ycSheetNew: (t, x) => { const id = 's' + Date.now(); DEMO_API._sheets.unshift({id, skill:'SHEET.' + id, title:x.title, kind:x.kind, lines:x.lines, pages: x.kind === 'text' ? 1 : 0, mine:true}); return {id}; },
+   ycSheetPage: () => ({ok:true}), ycSheetReady: (t, id, n) => { const s = DEMO_API._sheets.find(x => x.id === id); if (s) s.pages = n; return DEMO_API._sheets; },
+   ycSheetDelete: (t, id) => { DEMO_API._sheets.splice(DEMO_API._sheets.findIndex(x => x.id === id), 1); return DEMO_API._sheets; },
+   crInbox: () => DEMO_API._inbox, _inbox: [
+    {id:'m1', at:new Date(Date.now() - 36e5).toISOString(), from:'Mrs. Stern (parent of Dovid S.)', sid:'P0', parent:true, read:false, text:'Dovid said fractions are hard for him this week. Is there something we can practice at home?', reply:null},
+    {id:'m2', at:new Date(Date.now() - 5e6).toISOString(), from:'Moshe L.', sid:'P1', parent:false, read:false, text:'Can I do the next math lesson? I finished the factors one.', reply:null},
+    {id:'m3', at:new Date(Date.now() - 9e7).toISOString(), from:'Mr. Rosen (parent of Yosef R.)', sid:'P2', parent:true, read:true, text:'Yosef will be picked up early on Thursday for a simcha.', reply:{text:'Thank you for letting me know. Mazel tov!', at:new Date(Date.now() - 8e7).toISOString()}}],
+   crMarkRead: () => true, crReply: (t, id, text) => ({ok:true, reply:{text, at:new Date().toISOString()}}),
+   sgFamily: () => ({week:Date.now() - new Date().getDay() * 864e5, head:false, boys:boys.map((b, i) => ({id:b.id, name:b.name, week: i % 3 === 2 ? [] : cat.slice(i % 3, i % 3 + 1 + (i % 2)).map(c => c[0]), streak:[4, 2, 0, 6, 1, 3, 5, 2][i], parents:['Mr. and Mrs. Stern', 'Mr. and Mrs. Levi', 'Mr. and Mrs. Rosen', '', 'Mr. and Mrs. Katz', '', 'Mr. and Mrs. Gold', ''][i], email: i % 2 ? '' : 'family' + i + '@example.org'}))}),
+   rcCard: (t, sid, from, to) => ({sid, name:boys.find(b => b.id === sid).name, grade:'Grade 5', from, to, subjects:[{name:'Math', level:5, mastered:14, pct:86, mark:'Very good'}, {name:'Reading', level:5, mastered:9, pct:78, mark:'Good'}, {name:'Writing', level:4, mastered:3, pct:null, mark:''}],
+    attendance:{present:62, late:3, absent:2, attendPct:97}, patterns:{activeDays:58, schoolDays:67, minutesPerDay:24, firstTryPct:74, trend:6}, notes:[{text:'Great focus on fractions this week!', by:'Rabbi Katz'}], basis:{rule:'Each subject’s score is the average of his weekly scores, so a few strong or weak days cannot change it much.'}}),
+   sgNow: () => ({at:Date.now(), list:[{sid:'P1', name:'Moshe L.', kind:'stuck', skill:'MATH.L05.03', n:5}, {sid:'P3', name:'Ari B.', kind:'idle', skill:'MATH.L05.04', n:14}, {sid:'P6', name:'Chaim G.', kind:'checkin', skill:'READ.L05.02', n:4}]})
+  };
+ })();
+ const DEMO_CN = (() => {   /* the preview's made-up canteen; nothing is saved */
+  const boys = ['Dovid S.', 'Moshe L.', 'Yosef R.', 'Ari B.', 'Shmuel K.', 'Eli T.', 'Chaim G.', 'Yehuda M.'].map((n, i) => ({id:'P' + i, name:n}));
+  const bal = {P0:12.5, P1:4.25, P2:8, P3:1.5, P4:20, P5:6.75, P6:3, P7:9.5};
+  const menu = [{id:'M001', name:'Pizza slice', price:2.5, emoji:'\u{1F355}', stock:14, on:true}, {id:'M002', name:'Pretzel', price:1.25, emoji:'\u{1F968}', stock:'', on:true}, {id:'M003', name:'Apple', price:.75, emoji:'\u{1F34E}', stock:20, on:true},
+   {id:'M004', name:'Water', price:1, emoji:'\u{1F4A7}', stock:'', on:true}, {id:'M005', name:'Ice pop', price:1.5, emoji:'\u{1F367}', stock:3, on:true}, {id:'M006', name:'Granola bar', price:1, emoji:'\u{1F36A}', stock:0, on:true}, {id:'M007', name:'Bagel with cream cheese', price:2, emoji:'', stock:8, on:true},
+   {id:'M008', name:'Chocolate chip cookie', price:.75, emoji:'', stock:'', on:true}, {id:'M009', name:'Orange juice', price:1.25, emoji:'', stock:'', on:true}, {id:'M010', name:'Chocolate milk', price:1, emoji:'', stock:12, on:true}];
+  let orders = [{id:'o1', sid:'P5', name:'Eli T.', items:[{id:'M001', qty:1}, {id:'M004', qty:1}], est:3.5, paid:true}], done = [], last = null, sales = [];
+  return {
+   cnKioskSignIn: code => (String(code).length >= 4 ? {ok:true, token:'demo-cn', name:'Preview canteen'} : {ok:false}),
+   cnKioskFromStaff: () => ({ok:true, token:'demo-cn', name:'Preview Rebbe', role:'head'}),
+   cnKioskBoot: () => ({menu: menu.filter(m => m.on), boys}), cnMenuList: () => menu,
+   cnKioskCheckBoy: (tk, sid, code) => (String(code).length >= 4 ? {ok:true, ticket:'t-' + sid, id:sid, name:boys.find(b => b.id === sid).name, balance:bal[sid]} : {ok:false}),
+   cnKioskBuy: (tk, ticket, cart) => { const sid = ticket.slice(2), tot = cart.reduce((s, c) => s + menu.find(m => m.id === c.id).price * c.qty, 0);
+    if (tot > bal[sid]) return {ok:false, short:true, before:bal[sid]}; bal[sid] = Math.round((bal[sid] - tot) * 100) / 100; cart.forEach(c => { const m = menu.find(x => x.id === c.id); if (m.stock !== '') m.stock -= c.qty; });
+    const items = cart.map(c => menu.find(m => m.id === c.id).name + (c.qty > 1 ? ' x' + c.qty : '')).join(', '); last = {saleId:'s' + Date.now(), name:boys.find(b => b.id === sid).name, sid, items, total:tot}; sales.push(last); return {ok:true, total:tot, after:bal[sid], items}; },
+   cnKioskOrders: () => ({open:orders, done}), cnKioskOrderSet: (tk, id) => { const o = orders.find(x => x.id === id); orders = orders.filter(x => x.id !== id); if (o) done.unshift(o); return {ok:true, orders:{open:orders, done}}; },
+   cnKioskLastSale: () => last, cnKioskVoid: () => { if (last) { bal[last.sid] += last.total; sales.pop(); } last = null; return {ok:true}; },
+   cnKioskReport: () => ({sales:sales.length, voids:0, net:sales.reduce((s, x) => s + x.total, 0), voided:0, items:[], low:menu.filter(m => m.on && m.stock !== '' && m.stock <= 5).map(m => ({name:m.name, stock:m.stock}))}),
+   cnMenuSave: (tk, it) => { const i = menu.findIndex(m => m.id === it.id), x = {...it, price:Number(it.price) || 0, stock: it.stock === '' ? '' : Number(it.stock)}; if (i >= 0) menu[i] = x; else menu.push({...x, id:'M' + (menu.length + 1)}); return {ok:true}; }
+  };
+ })();
+ const DEMO_PAR = (() => {   /* the preview's made-up family; nothing is saved */
+  const kids = [{id:'P0', name:'Dovid Stern', first:'Dovid', streak:4, week:['Factor Hunt: find all the factors of a number', 'Main idea: what is the passage mostly about'], month:9, practice7:{skills:6, tries:84, right:71}, balance:12.5,
+    subjects:[{key:'MATH', name:'Math', level:5, status:'green', now:'Adding fractions with unlike denominators'}, {key:'READ', name:'Reading', level:5, status:'yellow', now:'Cause and effect in a story'}, {key:'LANG', name:'Writing', level:4, status:'red', now:'A strong opening sentence'}, {key:'HEB', name:'Limudei Kodesh · Lashon Hakodesh', level:3, status:'green', now:''}],
+    notes:[{id:'n1', text:'Time to take your medicine', kind:'reminder', repeat:'daily', time:'12:30', ack:Date.now() - 864e5}], teachers:[{id:'T1', name:'Rabbi Katz'}, {id:'T2', name:'Mr. Levine'}]},
+   {id:'P8', name:'Avi Stern', first:'Avi', streak:1, week:[], month:3, practice7:{skills:2, tries:20, right:15}, balance:4, subjects:[{key:'MATH', name:'Math', level:2, status:'yellow', now:'Counting by 5s'}], notes:[], teachers:[{id:'T3', name:'Rabbi Adler'}]}];
+  let msgs = [{id:'q1', at:Date.now() - 2 * 864e5, sid:'P0', to:'Rabbi Katz', text:'Dovid said fractions are hard for him this week. Is there something we can practice at home?', read:true, reply:{text:'Thank you for writing. Practice the fraction cards with him for 10 minutes.', by:'Rabbi Katz'}}];
+  return {
+   ppLoad: () => ({parent:{id:'PAR-D', name:'Mr. Stern', title:'Mr. Stern'}, kids, today:new Date().toISOString().slice(0, 10), msgs}),
+   ppMessageTeacher: (sid, to, text) => { if (String(text || '').trim().length < 2) throw new Error('Type your message.'); const k = kids.find(x => x.id === sid); msgs = [{id:'q' + Date.now(), at:Date.now(), sid, to:k.teachers.find(x => x.id === to).name, text, read:false, reply:null}, ...msgs]; return {ok:true}; },
+   ppSaveNote: (sid, n) => { if (String(n.text || '').trim().length < 2) throw new Error('Type the reminder.'); kids.find(x => x.id === sid).notes.push({id:'n' + Date.now(), ...n}); return {ok:true}; },
+   ppDeleteNote: (id) => { kids.forEach(k => { k.notes = k.notes.filter(n => n.id !== id); }); return {ok:true}; }
+  };
+ })();
+ Object.assign(DEMO_API, (() => {
+  const B = {P0:{core:[{t:'subj', k:'MATH', name:'Math at his level'}, {t:'subj', k:'READ', name:'Reading at his level'}, {t:'subj', k:'LANG', name:'Writing at his level'}], addons:[{t:'subj', k:'SCI', name:'Science at his level'}, {t:'subj', k:'VOC', name:'Trades at his level'}], by:'Rabbi Katz'}};
+  const doors = [['canteen', 'Canteen', '🥪'], ['store', 'Store', '🛍️'], ['arena', 'Chavrusa duels', '⚔️'], ['games', 'Mistake Detective & Kodesh Quest', '🕵️'], ['library', 'My Library (books)', '📚'], ['music', 'Music', '🎵'], ['profile', 'My profile', '🎒']];
+  let nox = [{id:'n1', sids:['P1'], doors:['store'], until:Date.now() + 864e5, why:'', by:'Rabbi Katz', mine:true}];
+  const acc = () => ({doors: doors.map(d => ({id:d[0], name:d[1], icon:d[2], rule:true})), takeaways: nox.filter(x => x.until > Date.now()).map(x => ({...x, names:[]}))});
+  return {
+   ycBuckets: () => ({boys:[], buckets:B, subjects:[]}),
+   ycSaveBucket: (t, sids, core, addons) => { sids.forEach(sid => { B[sid] = core.length ? {core, addons, by:'You'} : undefined; }); return {buckets:B}; },
+   ycAccess: acc,
+   ycTakeAway: (t, x) => { nox.push({id:'n' + Date.now(), sids:x.sids, doors:x.doors, until:x.until, why:x.why || '', by:'You', mine:true}); return acc(); },
+   ycGiveBack: (t, id) => { nox = nox.filter(x => x.id !== id); return acc(); },
+   sgFreeCode: () => ({code: String(2000 + Math.floor(Math.random() * 7000))}),
+   sgSetCode: (t, sid, code) => ({ok:true, name:sid})
+  };
+ })());
+ const DEMO_KID = (() => {   /* the preview's made-up canteen for a boy; 2222 is a Canteen Crew boy */
+  let cash = 12.5, open = [];
+  const menu = () => DEMO_CN.cnKioskBoot().menu.map(m => ({...m, out: m.stock !== '' && m.stock <= 0, left: m.stock === '' ? null : m.stock}));
+  let crewOrders = [{id:'o2', sid:'P2', name:'Yosef R.', items:'Pizza slice, Water', status:'pending'}, {id:'o3', sid:'P6', name:'Chaim G.', items:'Pretzel x2', status:'ready'}], crewDone = [];
+  return {
+   cnKidInfo: () => ({ok:true, cash, openNow:true, hours:'Sun–Fri 10:00–10:15 · 11:00–11:15 · 12:00–12:15', crew:{assigned: !!(app.boy && app.boy.crew), isCrew: !!(app.boy && app.boy.crew), done:[], all:[]}}),
+   cnOrderMenu: () => ({ok:true, cash, menu:menu(), open, recent:[{id:'o0', items:[{id:'M001', qty:1}, {id:'M009', qty:1}], status:'done'}]}),
+   cnOrderPlace: (c) => { const items = c.map(x => { const m = menu().find(y => y.id === x.id); return {id:x.id, qty:x.qty, name:m.name, price:m.price}; }), est = items.reduce((n, i) => n + i.price * i.qty, 0);
+    if (est > cash) return {ok:false, short:true, cash}; cash = Math.round((cash - est) * 100) / 100; open = [{id:'o' + Date.now(), items, est, status:'pending'}]; return {ok:true, cash}; },
+   cnOrderCancel: () => { if (open[0]) cash += open[0].est; open = []; return {ok:true}; },
+   cnCrewOrders: () => ({ok:true, open:true, text:'Sun–Fri 10:00–10:15', me:'P9', orders:crewOrders, done:crewDone}),
+   cnCrewOrderSet: (id, st) => { const o = crewOrders.find(x => x.id === id); if (st === 'ready' && o) o.status = 'ready'; if (st === 'done' && o) { crewOrders = crewOrders.filter(x => x !== o); crewDone.unshift(o); } return {ok:true, open:true, text:'', me:'P9', orders:crewOrders, done:crewDone}; }
+  };
+ })();
+ Object.assign(DEMO_KID, (() => {   /* the preview's made-up bank, store and notes for a boy */
+  let cents = 1250 * 100, orders = [{id:'o1', at:Date.now() - 3 * 864e5, item:'p-song', label:'Pick the class niggun', emoji:'&#127926;', cents:30000, status:'waiting'}, {id:'o0', at:Date.now() - 9 * 864e5, item:'give-25', label:'Give $25 to Tashbar', emoji:'&#128157;', cents:2500, status:'done'}];
+  const owned = ['crown'], thanked = {};
+  const items = [['real', 'p-cert', '&#128195;', 'Certificate of Excellence to take home', 25000, 'prize', 'A real certificate with your name, signed by the Head of School.'], ['real', 'p-song', '&#127926;', 'Pick the class niggun', 30000, 'prize', 'You choose the niggun the class sings today.'],
+   ['real', 'p-call', '&#128222;', 'A proud phone call home', 40000, 'prize', 'Your rebbe calls home to tell your parents how proud he is.'], ['real', 'p-helper', '&#128587;', "Rebbe's helper for a day", 50000, 'prize', 'Hand out papers, run errands and help your rebbe all day.'],
+   ['real', 'p-dvar', '&#127908;', 'Say the dvar Torah on the loudspeaker', 100000, 'prize', 'The whole school hears your dvar Torah.'], ['real', 'p-hw', '&#128221;', 'Homework pass (one assignment)', 150000, 'prize', 'Skip one homework assignment, with your rebbe&rsquo;s OK.'],
+   ['real', 'p-lunch', '&#127869;', 'Lunch with your Rebbe', 250000, 'prize', 'Eat your lunch with your rebbe. Just the two of you.'], ['real', 'p-sefer', '&#128218;', 'A sefer or book of your choice', 750000, 'prize', 'Pick a sefer or a book (staff approve it). It is yours to keep.'],
+   ['fun', 'frame-gold', '&#128444;', 'Gold name frame', 15000, 'wear', 'Your name shines in a gold frame on your home page.'], ['fun', 'crown', '&#128081;', 'Royal crown', 30000, 'wear', 'A crown next to your name. Fit for a king of learning.'], ['fun', 'title-wiz', '&#129497;', 'Title: Math Wizard', 40000, 'wear', 'This title shows under your name.'],
+   ['canteen', 'card-1', '&#128179;', 'Canteen Card $1', 20000, 'card', '$1.00 goes into your Canteen Cash. Buy food at the canteen.'], ['canteen', 'card-5', '&#128179;', 'Canteen Card $5', 100000, 'card', '$5.00 goes into your Canteen Cash.'],
+   ['give', 'give-10', '&#128157;', 'Give $10 to Tashbar', 1000, 'donate', 'Tzedakah! Your money goes back to Tashbar.'], ['give', 'brick', '&#129521;', "A brick on the Builders' Wall", 25000, 'donate', 'Give $250 to Tashbar and your name goes on a brick of the Builders&rsquo; Wall.'], ['give', 'gift', '&#127873;', 'Send money to a friend', 0, 'gift', 'Pick a friend and how much to send. Up to $100 a day.']]
+   .map(x => ({cat:x[0], id:x[1], emoji:x[2], name:x[3].replace(/&rsquo;/g, '’'), cents:x[4], kind:x[5], desc:x[6].replace(/&rsquo;/g, '’'), open:true}));
+  items.forEach(x => { x.emoji = x.emoji.replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)); }); orders.forEach(o => { o.emoji = o.emoji.replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)); });
+  const wk = [3120, 4480, 2250, 5110, 0, 0];
+  const shouts = [{id:'n1', by:'Rabbi Katz', kind:'reply', text:'I got your note. Yes, bring your Chumash on Thursday and we will learn it together.', at:Date.now() - 864e5}, {id:'n2', by:'Mr. Levine', kind:'star', text:'Great work on fractions today. You did not give up!', at:Date.now() - 2 * 864e5}];
+  return {
+   stInfo: () => ({balance:cents / 100, items, owned, orders, canteen:{cash:12.5, rate:200, weekMax:500, weekUsed:100}, friends:[{id:'P1', name:'Moshe L.'}, {id:'P2', name:'Yosef R.'}], given:{mine:2500},
+    week:{days:wk.map((c, i) => ({d:'', cents:c})), earned:wk.reduce((a, b) => a + b, 0), interest:620, spent:30000}}),
+   stBuy: (id, opt) => { const x = items.find(i => i.id === id), c = x.kind === 'gift' ? opt.amount * 100 : x.cents; if (c > cents) throw new Error('You need ' + app.d$(c - cents) + ' more.'); if (owned.includes(id)) throw new Error('You already have it!');
+    cents -= c; if (x.kind === 'wear' || x.kind === 'keep') owned.push(id); const o = {id:'o' + Date.now(), at:Date.now(), item:id, label: x.kind === 'gift' ? 'Gift to a friend' : x.name, emoji:x.emoji, cents:c, status: x.kind === 'prize' ? 'waiting' : 'done'}; orders.unshift(o); return {ok:true, order:o}; },
+   talkLoad: () => ({staff:[{id:'T1', name:'Rabbi Katz'}, {id:'T2', name:'Mr. Levine'}, {id:'T3', name:'Rabbi Adler'}], shouts: shouts.map(n => ({...n, thanked:!!thanked[n.id]})), balance:cents / 100}),
+   crSend: (to, text) => { if (String(text || '').trim().length < 1) throw new Error('Write your note first.'); return {ok:true, to:{T1:'Rabbi Katz', T2:'Mr. Levine', T3:'Rabbi Adler'}[to]}; },
+   sgShoutSeen: (ids, thx) => { ids.forEach(i => { thanked[i] = thx; }); return {ok:true}; }
+  };
+ })());
+ return {signIn, DEMO_API, DEMO_CN, DEMO_PAR, DEMO_KID};
+}
