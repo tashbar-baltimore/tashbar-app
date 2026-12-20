@@ -225,6 +225,7 @@ function sgCodeTaken_(code) {
   if (n > 1 && sh.getRange(2, 1, n - 1, 4).getValues().some(function (r) { return r[0] && msHash_(String(r[2]), code) === String(r[3]); })) return true;
   if (msStaffMatch_(code)) return true;
   if (typeof acParentRows_ === 'function' && acParentRows_().some(function (p) { return p.salt && msHash_(p.salt, code) === p.hash; })) return true;   /* Access.js: parent codes too */
+  if (typeof v2bMatch_ === 'function' && v2bMatch_(code)) return true;   /* V2Boys.js: a 2.0 boy's code is taken too */
   return msRows_('roster').some(function (r) { return r[0] && r[5] && msHash_(r[5], code) === r[6]; });
 }
 function sgAddStudent(token, name, grade, code, onRoster) {
