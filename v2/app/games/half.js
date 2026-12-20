@@ -438,7 +438,6 @@
     /* M6 (2026-12-20): lessons that fit a level already built */
     'g1-math/add3n': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.05', lv: 'D7', does: 'add three numbers: find a ten' },
     'g1-math/story': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.06', lv: 'W3', does: 'story orders: add or take away?' },
-    'g3-math/unit3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.01', lv: 'UN', does: 'big units to small units' },
     'g3-math/per3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AR', does: 'area and perimeter' },
     /* M6 (2026-12-20): Level 6 lessons in Sky chapter c8, Level 8 est9 and pyth9 in c11 */
     'g6-math/area7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L07.01', lv: 'AZ', does: 'areas of shapes' },
@@ -452,7 +451,6 @@
     'g1-math/eqs': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.08', lv: 'EQ', does: 'make both sides the same' },
     'g2-math/num1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.11', lv: 'OE', does: 'odd and even' },
     'g3-math/pat1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.10', lv: 'PT', does: 'find the rule' },
-    'g3-math/time3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L04.07', lv: 'EL', does: 'how long it takes' },
     'g3-math/meas3a': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AR', does: 'area: rows times columns' },
     'g8-math/nonlin9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'g8-math/nonlin9', lv: 'NL', does: 'linear or not' },
     'g8-math/root9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L09.02', does: 'square and cube roots' },
@@ -469,7 +467,6 @@
     'g8-math/table9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L09.02', does: 'two-way tables' },
     /* passed lessons that had no game (seat 2G2, 2026-12-18): Level 4 in chapter c7, Level 7 in chapter c9 */
     'g4-math/area5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', does: 'area and perimeter' },
-    'g4-math/unit5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.01', does: 'change big units to small' },
     'g4-math/plot5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L05.01', does: 'mode, median and range' },
     'g4-math/neg5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'g4-math/neg5', lv: 'NG', does: 'temperatures below zero' },
     'g4-math/ang5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L05.01', does: 'angles in degrees' },
@@ -513,6 +510,11 @@
     'grammar/g3-48': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.14', does: "the comma after a leaning part that comes first" },
     'grammar/g3-72': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.16', does: "a comma after Yes, Well, First" },
     /* Reading (seats RD, RD2) -> The Word Tower, one floor per lesson (seat GAME6, 2026-12-18) */
+    /* The Last Cable Car (board row C-MEAS, 2026-12-20): time and units, taken over from The Sky Bridges (its EL and UN levels stay in its bank).
+       Each lesson plays its own stops in a row, 6 jobs each (v2/app/games/cable-car/bank.js). */
+    'g3-math/time3': { game: 'cable-car', name: 'The Last Cable Car', skill: 'MATH.MEAS.L04.07', lv: 'T1,T2,T3', does: 'set and read the watch to the minute, minutes later, how long' },
+    'g3-math/unit3': { game: 'cable-car', name: 'The Last Cable Car', skill: 'MATH.MEAS.L05.01', lv: 'U1,U2', does: 'feet, yards, gallons, quarts, pounds: big to small and small to big' },
+    'g4-math/unit5': { game: 'cable-car', name: 'The Last Cable Car', skill: 'MATH.MEAS.L05.01', lv: 'U3,U4,U5', does: 'meters, grams, liters, hours: change units, two parts, compare' },
     /* Market Street (seat GAME8, 2026-12-18): time, money, measurement, geometry and data, one shop per lesson, lowest level first */
     'g0-math/long': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L01.01', does: 'find the longest and the shortest ribbon' },
     'g0-math/where': { game: 'market', name: 'Market Street', skill: 'MATH.GEO.L01.02', does: 'put the pear above, below, beside or between' },
@@ -565,6 +567,7 @@
     'word-tower': { name: 'The Word Tower', pic: '/pics/core-c45-b5-cover.webp', alt: 'A lighthouse on iron legs in a stormy bay at night' },
     'market': { name: 'Market Street', pic: '/pics/g1-market-square-bg.webp', alt: 'A market square with fruit stalls under striped awnings' },
     'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' },
+    'cable-car': { name: 'The Last Cable Car', pic: '/pics/g1-cable-car-mountain-bg.webp', alt: 'A snowy mountain slope with red cable cars on a cable' },
     'flight': { name: 'The Valley Flight', pic: '/pics/emek-haelah-valley-view.webp', alt: 'A wide green valley of fields between hills' },
     'focus-cart': { name: 'The Fruit Cart', pic: '/pics/g1-harvest-market-bg.webp', alt: 'A farm market with crates of fruit and a wooden cart' },
     'bakery': { name: 'The Bakery', pic: '/pics/core-c45-p-bakery.webp', alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery' }

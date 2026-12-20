@@ -218,7 +218,7 @@ export async function createWorld(canvas) {
       /* the gate: armed when near enough to read; passed when the boat reaches the rope */
       if (G && !G.done) { const d = G.s - Tr;
         if (!G.near && d < 30) { G.near = true; onNear(); }
-        if (G.chosen >= 0 && G.ok && d <= 0.5) { G.done = true; onPass(true); }
+        if (G.chosen >= 0 && G.ok && d <= 0.5) { G.done = true; G.boards.concat(G.tags).forEach(o => { o.visible = false; }); G.lanes.forEach(l => { if (l.board) l.board.visible = false; }); if (G.ppl) G.ppl.visible = true; onPass(true); }   /* through: the number boards drop away so they never fill the camera */
         if (G.chosen >= 0 && !G.ok && d <= AGROUND) { G.done = true; G.stuck = true; Tr = G.s - AGROUND; st.speed = 0; st.bump = 0.6; foam(st.x, -1.2, 30, 2.2, 1.4); onPass(false); } }
       if (G && G.stuck && !G.freed) { Tr = G.s - AGROUND; st.speed = 0; }
       if (G && !G.done && G.chosen < 0 && G.s - Tr < (st.rapids > 0.5 ? AGROUND + 1 : WAIT)) { Tr = G.s - (st.rapids > 0.5 ? AGROUND + 1 : WAIT); st.speed = 0; }
@@ -227,7 +227,7 @@ export async function createWorld(canvas) {
       if (G) { G.group.position.z = -(G.s - Tr);
         if (G.reveal != null && G.reveal < 1) { G.reveal = Math.min(1, G.reveal + dt * 1.4); setMist((G.mist || 0) * (1 - G.reveal));
           G.lanes.forEach((l, i) => { G.lanG[i].position.x += (l.to - G.lanG[i].position.x) * Math.min(1, dt * 4); G.tags[i].material.opacity = Math.min(1, G.reveal * 1.6); }); }
-        if (G.s - Tr < -14) killGate(); }
+        if (G.s - Tr < (G.ok ? -5 : -14)) killGate(); }
       /* logs */
       for (const L of logs) { if (!L.live) continue; const d = L.s - Tr; L.m.position.set(L.x + Math.sin(st.clock * 0.7 + L.s) * 0.2, -0.05 + Math.sin(st.clock * 2 + L.s) * 0.06, -d); L.m.rotation.z = Math.sin(st.clock * 1.4 + L.s) * 0.05;
         if (!L.hit && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 1.9) { L.hit = true; L.m.visible = false; if (!L.good) { st.slow = 0.9; st.bump = 0.5; } foam(L.x, -1, 30, 1.6, 1.6); onBump(true, L.good, L.label); }
@@ -280,7 +280,7 @@ export async function createWorld(canvas) {
     /* a crate with a number: good = it equals his last answer (catch it), else a look-alike (steer around it) */
     crate(label, good) { if (st.calm) return false; const L = logs.find(l => !l.live); if (!L) return false; L.live = true; L.hit = false; L.told = false; L.good = !!good; L.label = label; L.s = Tr + 40;
       L.x = Math.max(-RW + 2.5, Math.min(RW - 2.5, st.x + (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.5 ? 0 : 3)));
-      if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(label, 300, 210); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(BS()); L.m.visible = true; return true; },
+      if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(label, 300, 210); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(1.5 * BS()); L.bd.position.y = 1.4 + 0.7 * BS(); L.m.visible = true; return true; },
     logAhead: () => logs.some(l => l.live && l.s - Tr > -1),
     onNear(f) { onNear = f; }, onPass(f) { onPass = f; }, onBump(f) { onBump = f; },
     clock: () => st.clock, zooming: () => st.zoom > 0,

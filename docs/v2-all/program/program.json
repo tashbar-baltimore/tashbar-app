@@ -2226,7 +2226,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/time3.html",
-      "game": "The Sky Bridges, level EL",
+      "game": "The Last Cable Car, stops T1-T3 (to the minute, minutes later, how long)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L3-G)"
      },
      {
@@ -2273,7 +2273,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/unit3.html",
-      "game": "The Sky Bridges, level UN",
+      "game": "The Last Cable Car, stops U1-U2 (big to small, small to big, compare)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L3-G)"
      },
      {
@@ -2533,7 +2533,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.MEAS.L05.01",
       "plan": "/g4-math/unit5.html",
-      "game": "The Sky Bridges, level UN",
+      "game": "The Last Cable Car, stops U3-U5 (metric and time units, two parts, compare)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-b-3g2.json); HoS look on the panel next (MATH-L4-B)"
      },
      {

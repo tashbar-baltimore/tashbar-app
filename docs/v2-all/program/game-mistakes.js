@@ -10,7 +10,7 @@
      G3c  a choice set the page shows in a fixed order whose right answer sits in the same place every item, or in 75%+ of 20+ items
           (MISTAKES 3c, 97; Quiz Show: the choices a question says aloud, "The keys, the pad, or the screen?")
    Usage: node docs/v2-all/program/game-mistakes.js [game ...] [-v] [--json] [--md docs/v2-all/GAME-MISTAKE-CHECKS.md]
-   games: case switch-yard sky-bridges focus-cart yard snowline river flight market bakery word-tower quiz-show midbar-dash harbour. Exit 1 when anything is found. */
+   games: case switch-yard sky-bridges focus-cart yard snowline river flight market bakery word-tower quiz-show midbar-dash harbour cable-car. Exit 1 when anything is found. */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..'), G = path.join(ROOT, 'v2', 'app', 'games');
 const args = process.argv.slice(2), V = args.includes('-v'), JSON_OUT = args.includes('--json');
@@ -85,6 +85,11 @@ const GAMES = {
       else { const j = B.judge(e, null); right = j && j.right != null ? txt(typeof j.right === 'object' ? JSON.stringify(j.right) : j.right) : ''; }
       return { q: txt(e.ask) + ' ' + JSON.stringify(e.lens || e.v || e.shape && e.shape.name || [e.a, e.b, e.n, e.h, e.m, e.w]), right: right == null ? '' : right,
         choices: e.kind === 'len' ? null : ch, fixed: false, lenAns: e.kind === 'len' }; }).filter(Boolean) })); },
+  /* The Last Cable Car (C-MEAS): jobs are made fresh (B.make(level, job k)); he turns the watch or types the number; only 'which is more?'
+     has things to tap, the three signs < = > in a fixed order */
+  'cable-car': () => { const B = load('cable-car', ['bank.js'], 'CABLEBANK');
+    return B.levels.map(l => ({ id: l.id, name: l.name, drawn: true, items: range(60).map(i => { const e = B.make(l.id, i % l.jobs); if (!e) return null;
+      return { q: e.kind + ': ' + txt(e.say), right: txt(e.ans), choices: e.kind === 'cmp' ? e.opts.slice() : null, fixed: e.kind === 'cmp', math: true }; }).filter(Boolean) })); },
   'bakery': () => { const B = load('bakery', ['bank.js'], 'BAKEBANK');
     return B.levels.map(l => ({ id: l.id, name: l.name, items: l.items.map(d => ({ q: d[0] + ': ' + txt(d.find(x => typeof x === 'string' && x.length > 8) || '') + ' ' + JSON.stringify(d.filter(x => typeof x !== 'string')),
       right: d[0] === 'box' ? String(d[2]) : d[0] === 'big' ? String(Math.min(d[1][0], d[1][1])) : JSON.stringify(d.slice(1).filter(x => typeof x !== 'string')), math: true })) })); },
