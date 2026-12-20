@@ -133,7 +133,7 @@ function next() {
   if (!again && !more && R.k === RUN - rapidsN() + 1 && !R.rapids) rapidsStart();
   it.again = again; it.more = more; cur = it; armed = false; S.item(); if (again) S.paid = true;   /* a rope that comes back does not pay twice */
   const p = HP.prompt(it), lvl = B.level(it.lv);
-  card('<div class="rv-q"><div class="rv-qt"><small>' + esc(again ? 'Again: ' + p.tag : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
+  card('<div class="rv-q"><div class="rv-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.twin ? 'Twin rope: the same place' : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
     '<button class="rv-hear" id="hear" aria-label="Hear it again">🔊</button><button class="rv-how" id="how">How to do it</button></div>');
   $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
@@ -187,6 +187,16 @@ function pressure() {   /* every 3 ropes: toward about 8 of 10 right; only after
   W.speed(speedNow());
   if (last === 3 && !P.calm) S.banner('<b>Faster water!</b>', true);
 }
+/* review 2 (ingredient 7): one surprise each run: the twin rope. Right after the 5th rope, a second rope asks for the SAME place
+   by another name (3/4 then 6/8; 9/4 then 2 1/4; 0.5 then 0.50 or 5 tenths; 2/8 + 4/8 then 5/8 + 1/8). An extra rope: it never counts against him. */
+function rightV(lv, i) { const x = B.item(lv, i), r = B.judge(lv, i, '').right, g = x.gates.find(g => g.key === r); return g ? g.v : NaN; }
+function twin(it) {
+  const v = rightV(it.lv, it.i), L = B.level(it.lv), c = L.items.map((_, j) => j).filter(j => j !== it.i && L.items[j].t !== it.t && Math.abs(rightV(it.lv, j) - v) < 1e-9);
+  if (!c.length) return;
+  R.twin = true; const t = B.item(it.lv, c[Math.floor(Math.random() * c.length)]); t.twin = true;
+  R.again.push({ at: R.k, it: t, more: true });
+  setTimeout(() => { S.banner('<b>Twin rope!</b> The same place, another name.', true); SP('Twin rope! The same place, another name.'); }, 700);
+}
 function passedRope(ok) {
   const it = cur; if (!it || !R) return;
   const counts = !it.again && !it.more;
@@ -197,7 +207,8 @@ function passedRope(ok) {
     S.right(spot()); K.sound(SOUND.right, 0.6); K.music.level(R.streak); setTimeout(hud, 460);
     if (R.streak === 5 && has('bell')) { K.sound(SOUND.bell, 0.5); S.banner('<b>Ding!</b> 5 in a row', true); }
     if (counts) { pressure(); rapidsStep(true); }
-    if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && Math.random() < 0.6) crate(it);
+    if (counts && R.asked === 5 && !R.twin) twin(it);
+    else if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && Math.random() < 0.6) crate(it);
     const run = R; save(); tag(); setTimeout(() => { if (R === run) whenClear(next); }, W.zooming() ? 500 : 900);
     return;
   }
