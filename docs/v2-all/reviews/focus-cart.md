@@ -82,3 +82,84 @@ look-alike, town, after 3 misses, How to do it, Settings). Ran `node v2/tests/fo
 ## 6. Verdict
 
 **Not ready.** No wrong answers, the focus-training checklist passes, and the tests are clean, but ingredients 1, 2, 3, 4, 5, 6, 7, 8 and 11 are under 4, and words score 1.
+
+## Review 2 (fresh, 2026-12-20)
+
+Reviewer: a second fresh Claude session that did not write the game or review 1. Judged the game as it is now. Read: FOCUS-TRAINING.md,
+GREAT-GAMES.md, ZOOM-AND-TRICKS.md 1-3, BUILDER-PROMPT "Khan Academy level" and "Plain words"; `focus-cart/game.js`, `bank.js`,
+`cart.css`, `stage/focus.js`, the `GKIT.miss` bar, the card, `half.js` rows 400-404, times2/times3 number ranges, order FOCUS-CART-1.
+Looked at all 18 screenshots (d-01..09 at 1366x768, p-01..09 at 390x844). Ran `node v2/tests/focus-cart.js` (7 ok, 807 rows) and
+`game-mistakes.js focus-cart -v` (clean, 269 items). Ran my own probe (scratch, not in the project): 8 instant right steers per run.
+
+**Probe result (the main finding):** in the normal mode (steering and speed on) the zoom and the tricks never happen. A catch is
+judged only when the row reaches the cart, so "quick" (`performance.now() - r.t0 < BASE_T * 0.55` = 3.41 s) depends on the pressure
+step, not on how fast he knew it. Measured land times: step 0, 6.40 s; top step, 3.46-3.55 s at 1366 and 3.76-3.83 s at 390. Tricks
+counted: **0 of 24** instant right answers, even at the top step. Only the calm way (a tap) can zoom.
+
+### Scores
+
+| # | Ingredient | Score | Why |
+|---|---|---|---|
+| 1 | Story with a goal | 3 | Clear 3-scene opening, and now there is a stake: only right baskets fill a stall, the end counts the towns he filled. But every town payoff is the same market-square panel with no sign of his fruit on the stall, the finale is a text panel, and the cart boy (green shirt) is not one of the opening boys. |
+| 2 | Suspense | 3 | The sky goes gold then dusk, the Shabbos bar fills, the last road gets the boss music and a banner. The last road plays exactly like the others (same rows, same pace), and no road has a rising stretch toward its town. |
+| 3 | Movement | 3 | Parallax hills, houses, lamps, scrolling road, 2-frame walk, cheer/oops poses, basket flies to the cart, road kick. No people at the roadside or in towns, no wind or water, no camera move; the friend is a still picture swaying. |
+| 4 | Painted graphics | 3 | All library art, no code-drawn things. The baskets are empty (camp-prop basket), the cart stays empty, the friend (kabc cast, larger scale, jumping pose) hangs over the horizon (d-07, p-07). **Capped by art on order: FOCUS-CART-1** (fruit baskets, cart load, cart boy sheet). |
+| 5 | Feel | 3 | Answer shows at once, hit-stop 0.12 s, road kick, coin, sparkle, cheer, music climbs with the streak, streak names rotate. But zoom and tricks never fire in the normal mode (probe above): capped at 3 by ZOOM-AND-TRICKS. |
+| 6 | A miss costs | 4 | Cart stops, oops pose, stone sound, one basket falls out, streak ends, fact back 2 rows later, about 2 s pause. Wrong-on-purpose passes: 10 wrong leaves the cart empty and no town is reached. |
+| 7 | Something new | 3 | A new place and twist each road (friend, golden baskets, lamps, last road at sunset), fade card at the top steps. Capped at 3: the tricks that should change every time never play. |
+| 8 | Progress he keeps | 3 | Cart count, Town n bar, stars per town, towns kept per day and in total, money jar (PREVIEW). On the phone the "0 of 10" count is hidden (p-03..p-07: only a basket icon); no map of today's towns ahead. |
+| 9 | Sound and music | 4 | Music that climbs, boss music on the last road, distinct right/wrong/whoosh/golden/jingle sounds, fact and reasons spoken, mute always there. |
+| 10 | Skill is the action | 4 | Every catch is a times fact; opens at the lesson's skill from `half.js`; 1 in 5 review; only pressure climbs. |
+| 11 | It teaches | 3 | Sub-scores below (c and d at 3). |
+
+| 11 | Point | Score | Why |
+|---|---|---|---|
+| a | Lesson level = that lesson's skill and numbers | 4 | T3: 7, 8, 9 with the other factor 3-9 (times3 uses R(3, 9)), plus times2 review. (T2 still allows 2 × 3, 2 × 4, 2 × 6; times2 uses 3/4-9. Not the pair under review.) |
+| b | No passing by fast taps or guesses | 4 | Stalls fill only with right catches; a random lane is right 1 time in 3; warm-up needs 8 of 10; 3 of 5 wrong stops for "How to do it". |
+| c | Wrong shows why, one plain line with the picture | 3 | One spoken line plus a rows picture, the right basket ringed and in view. But the picture can contradict the line: 6 × 7, caught 28, says "3 × 7 is 21. Double it." (6 rows of 7, split 3 + 3) while the picture is 7 rows of 6 split 5 + 2 (p-05). On the phone the line wraps one word per line ("3 × 7 is / 21. / Double / it.") and the box covers the fact card's "This is the answer." at both sizes. |
+| d | Same mistake twice -> the lesson's teaching | 3 | Same fact twice: "Learn it" is the only button, opens the lesson's way with this fact's numbers and rows (d-07, d-08). But the same-kind trigger works only on two misses in a row, and then says "You missed 7 × 4 again" for a fact he missed once (untrue); and it shows the fact's way, not the mistake (twice "digits turned around" gets the 9 × 3 way). |
+| e | Levels climb | 4 | By FOCUS rule 2.3 the skill stays; the climb is pressure (speed, 2 look-alikes, closer ones, the card fades so he must hold the fact in mind), a new place each road, and up the ladder T1-T4 as he finishes lessons. |
+| f | Earlier skills mixed | 4 | T2 and T3 mix 1 in 5 from earlier tables; T4 every fact. |
+
+- **Feel (Khan Academy level): 3.** Big, painted, almost no words, every tap is the fact. But for 15 minutes it is the same row after row with empty baskets and no zoom or trick, so it gets repetitive.
+- **Words: 1** (any unclear line = 1):
+  - "Light the lamps on this road." (he is not told how; the lamps glow by themselves as right baskets come in). Say "Each right basket lights a lamp."
+  - "You missed 7 × 4 again. Learn it now." when the trigger was the same kind of mistake on a different fact (he did not miss 7 × 4 before).
+  - "3 × 7 is 21. Double it." for 6 × 7 with a picture of 7 rows (the words and the picture disagree).
+- **Pair (times3 -> T3): 4.** Exactly 7, 8, 9 times 3-9, the lesson's quick ways as the look-alikes (take away 10 not one row; plus 4; plus 2), and its own way in "How to do it".
+
+### FOCUS-TRAINING checklist
+
+| Item | Result |
+|---|---|
+| Only in the game half, on a skill the lesson taught | Pass (`half.js` 401-404) |
+| Every catch and skip a real answer; look-alikes the real mistakes | Pass (filler "2 too many" only where a fact has few real slips) |
+| Pressure every few answers; skill never moves; repeated misses -> How to do it | Pass |
+| About 15-20 minutes, ends on its own | Pass (15 min, per day, "Come back tomorrow") |
+| Steering and speed can be turned off | Pass (Settings, `?steer=0&speed=0`) |
+| No ADHD or health words | Pass |
+| Money set by the server, right answers only | Pass (PREVIEW jar at server rates; FOCUS-TRAINING "Money, like every game" line in) |
+
+### Wrong answers
+
+None. 807 rows, one right basket each; every reason line I checked is true (7 × 8, 6 × 7, 9 × 6, 4 × 9, 0 × 5, 1 × 7, 3 × 3, 9 × 3).
+The only false line is the "again" line in 11d above.
+
+### One change per score under 4
+
+- **5 Feel and 7 New (one fix lifts both):** make zoom real in the normal mode: time from the row appearing to when he steers into the right lane; if quick, the row rushes to the cart (zoom) and the trick plays. Today it is 0 tricks in 24 instant answers.
+- **1 Story:** the town payoff shows his baskets going onto the stall, and the finale shows every town he filled (needs FOCUS-CART-1 load art); the opening shows the boy who pulls the cart.
+- **2 Suspense:** a rising stretch at the end of each road (the town gate grows on the horizon, the last 3 rows come quicker), and a last road that plays differently (each right basket lights a lamp against the dark).
+- **3 Movement:** people at the roadside and in town who turn and cheer as the cart passes; a small camera push on a streak; the 4-frame walk from FOCUS-CART-1.
+- **4 Graphics (art on order):** FOCUS-CART-1 in (fruit in the baskets, fruit piling in the cart, the cart boy); the friend in the same scale, standing by the road.
+- **8 Progress:** show "n of 10" on the phone; a strip of today's towns with the filled stalls.
+- **11c:** draw the rows picture for the factor the reason line talks about; give the phone reason box a full-width line; keep it off the fact card.
+- **11d:** for the same kind of mistake, say what the mistake is ("Again the digits got turned around.") and teach that; count it within the last 5 answers, not only back to back.
+- **Words:** rewrite the three lines above.
+- **Feel (Khan):** the zoom fix plus the stall/load art.
+
+### Verdict
+
+**Not ready.** No wrong answers, the FOCUS-TRAINING checklist passes, tests clean, the miss now costs (6 at 4). Under 4: 1, 2, 3, 4, 5, 7, 8, 11 (c, d); feel 3; words 1.
+Capped only by art on order (FOCUS-CART-1): 4 graphics; partly 1 story (the stall and cart filling) and 3 movement (walk frames).
+Not capped by art: 5 and 7 (zoom never fires: a code fix), 2, 8, 11c, 11d, words.
