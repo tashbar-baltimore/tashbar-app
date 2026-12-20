@@ -23,6 +23,8 @@
     W8: ['Line up the points.', 'Write a 0 at the end if you need: 2.5 = 2.50.', 'Add or take away like whole numbers. Carry or trade 1.', 'Example: 2.50 + 1.25 = 3.75.', 'A whole number has its point at the end: 5 = 5.0.'],
     W9: ['Times 10: move the point 1 place right.', 'Multiply as if there were no points.', 'Count the places after the point in both numbers.', 'Put that many places in the answer.', 'Example: 1.5 × 0.3: 15 × 3 = 45. 2 places: 0.45.'],
     W10: ['Tenths times tenths are hundredths.', 'Example: 0.3 × 0.2 = 0.06.', 'To divide by a decimal, move both points the same.', 'Example: 1.2 ÷ 0.3 = 12 ÷ 3 = 4.', 'Divide by less than 1: the answer gets bigger.'],
+    W11: ['Percent means out of 100.', 'A fraction: make the bottom 100. 3/5 = 60/100 = 60%.', 'A decimal: move the point 2 places right. 0.4 = 40%.', 'A percent: move the point 2 places left. 28% = 0.28.', 'To compare, make each a percent.'],
+    W12: ['A fraction is top ÷ bottom.', 'Example: 3/5 = 3 ÷ 5 = 0.6.', 'Some stop: 3/8 = 0.375.', 'Some never stop: 1/3 = 0.333… We write 0.3\u0305.', '0.3 is a little less than 1/3.'],
     W4: ['The bottom says the size of the parts.', 'Add or take away the tops only.', 'Example: the bottom stays the same: 2/5 + 1/5 = 3/5.', 'More than the bottom? That is 1 whole and some more.']
   };
   /* review 2 (ingredient 11): the same mistake twice: the teaching for THAT mistake, in the lesson's own words, then this rope worked out */
@@ -65,6 +67,17 @@
     'W10:add': ['Times is not plus.', 'Multiply as if there were no points.'],
     'W10:point': ['Move both points the same.', '1.2 ÷ 0.3 = 12 ÷ 3 = 4.'],
     'W10:times': ['Divide means how many fit.', '6 ÷ 0.5: twelve 0.5s fit in 6.'],
+    'W11:glue': ['3/5 is not 35%.', 'Make it out of 100: 3/5 = 60/100 = 60%.'],
+    'W11:one': ['Percent is out of 100: 2 places.', '0.4 = 0.40 = 40%.'],
+    'W11:none': ['Move the point 2 places right.', '0.4 = 40%.'],
+    'W11:three': ['Move the point 2 places left, not 3.', '28% = 0.28.'],
+    'W11:flip': ['40% is 40 out of 100: 40/100.', 'Then make it smaller: 2/5.'],
+    'W11:most': ['Make each one a percent.', 'Then the biggest percent is the most.'],
+    'W12:glue': ['3/5 is not 0.35.', 'Divide the top by the bottom: 3 ÷ 5 = 0.6.'],
+    'W12:top': ['3/5 is not 3 tenths.', 'Divide the top by the bottom.'],
+    'W12:stop': ['1 ÷ 3 never stops: 0.333… = 0.3\u0305', '0.3 is a little less.'],
+    'W12:count': ['Divide the top by the bottom, slowly.'],
+    'W12:most': ['Make each one a decimal.', 'Then compare the tenths, then the hundredths.'],
     'W5:bottoms': ['Never add the bottoms.', 'Find a bottom both can have. Rename both. Add the tops.'],
     'W5:one': ['Rename BOTH fractions to the same bottom.', 'Then add or take away the tops.'],
     'W5:tops': ['First make the bottoms the same.', 'Then add the new tops.'],

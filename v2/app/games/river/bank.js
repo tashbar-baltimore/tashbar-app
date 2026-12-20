@@ -18,8 +18,12 @@
   function add(a, b) { return F(a[0] * b[1] + b[0] * a[1], a[1] * b[1]); }
   /* how a number is written. form: 'f' a fraction as given (not reduced), 'm' a mixed number, 'd' a decimal with p places */
   function N(n, d, form, p) { return { n: n, d: d, form: form || 'f', p: p || 0 }; }
+  /* long division of a/b (a < b): the digits before the repeat, and the digits that repeat */
+  function rep(a, b) { var seen = {}, ds = '', r = a % b; while (r && seen[r] == null) { seen[r] = ds.length; r *= 10; ds += Math.floor(r / b); r %= b; } return r ? [ds.slice(0, seen[r]), ds.slice(seen[r])] : [ds, '']; }
   function text(x) {
     if (x.form === 'd') { var v = x.n / x.d, s = v.toFixed(x.p); return s; }
+    if (x.form === 'p') return String(Math.round(x.n / x.d * 100000) / 1000) + '%';   /* a percent */
+    if (x.form === 'r') { var q = rep(x.n, x.d); return '0.' + q[0] + q[1].split('').join('\u0305') + '\u0305'; }   /* digits that never stop, with the bar as dec8 writes it: 0.3̅ */
     if (x.form === 'm') { var w = Math.floor(x.n / x.d), r = x.n - w * x.d; return r ? (w ? w + ' ' : '') + r + '/' + x.d : String(w); }
     return x.n + '/' + x.d;
   }
@@ -30,7 +34,8 @@
   var CH = [
     { id: 'c1', name: 'The Upper River', levels: ['W1', 'W2', 'W3', 'W4'] },
     { id: 'c2', name: 'The Middle River', levels: ['W5', 'W6', 'W7'] },
-    { id: 'c3', name: 'The Lower River', levels: ['W8', 'W9', 'W10'] }
+    { id: 'c3', name: 'The Lower River', levels: ['W8', 'W9', 'W10'] },
+    { id: 'c4', name: 'The River Mouth', levels: ['W11', 'W12'] }
   ];
   var LV = [];
   function level(o) { o.n = LV.length; o.items = []; LV.push(o); return o; }
@@ -58,9 +63,11 @@
     L.items.push(it); return true;
   }
   var NAMES = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve' };
-  var PARTS = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'], 5: ['fifth', 'fifths'], 6: ['sixth', 'sixths'], 8: ['eighth', 'eighths'], 10: ['tenth', 'tenths'], 12: ['twelfth', 'twelfths'] };
+  var PARTS = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'], 5: ['fifth', 'fifths'], 6: ['sixth', 'sixths'], 8: ['eighth', 'eighths'], 10: ['tenth', 'tenths'], 12: ['twelfth', 'twelfths'], 20: ['twentieth', 'twentieths'], 9: ['ninth', 'ninths'] };
   function sayF(n, d) { return (NAMES[n] || n) + ' ' + PARTS[d][n === 1 ? 0 : 1]; }
   function say(x) {
+    if (x.form === 'p') return Math.round(x.n / x.d * 100000) / 1000 + ' percent';
+    if (x.form === 'r') { var q = rep(x.n, x.d); return 'zero point ' + (q[0] + q[1]).split('').join(' ') + ', the ' + q[1] + ' goes on and on'; }
     if (x.form === 'd') return text(x).replace(/^0\./, 'zero point ').replace(/\./, ' point ').replace(/(\d)(?=\d)/g, '$1 ');
     if (x.form === 'm') { var w = Math.floor(x.n / x.d), r = x.n - w * x.d; return r ? (w ? (NAMES[w] || w) + ' and ' : '') + sayF(r, x.d) : (NAMES[w] || w); }
     return sayF(x.n, x.d);
@@ -542,6 +549,101 @@
         { x: Dn(Math.round((a + w / 10) * 10) / 10, 1), slip: 'add', why: 'Times, not plus: ' + Math.round(a * 10) + ' × ' + w + ' = ' + Math.round(a * 10 * w) + ' tenths.' }].concat(
         (xi % 2 ? [0.1, -0.1, 0.2] : [-0.1, 0.1, 0.2]).map(function (o) { return { x: Dn(Math.round((r + o) * 10) / 10, 1), slip: 'count', why: Math.round(a * 10) + ' tenths × ' + w + ' = ' + Math.round(a * 10 * w) + ' tenths.' }; })),
         why: a + ' × ' + w + ' = ' + Math.round(a * 10 * w) + ' tenths = ' + r + '.' });
+    });
+  })();
+
+  /* ================= CHAPTER 4: The River Mouth (g6-math/fdp7, g7-math/dec8) ================= */
+  function pct(v) { return Math.round(v * 100000) / 1000; }
+  function P(v) { return N(Math.round(v * 100000), 100000, 'p'); }   /* a percent from its value: P(0.4) is 40% */
+  var PROPE = { lo: [0, 1], hi: [1, 1], tick: [1, 20], marks: [0, 1, 2, 3, 4].map(function (k) { return N(k, 4, 'p'); }) };   /* 0% to 100%, a cork every 5% */
+  var DROPE = { lo: [0, 1], hi: [1, 1], tick: [1, 20], marks: [0, 1, 2, 3, 4].map(function (k) { return N(k, 4, 'd', k % 2 ? 2 : 1); }) };   /* 0 to 1, a cork every 0.05 */
+  /* W11 Fractions, decimals and percents (g6-math/fdp7, MATH.ALG.L07.07): one amount, three ways to write it, all out of 100.
+     The lesson's mistakes met head-on: 0.4 is 4% (moved 1 place) or 0.4% (did not move); 3/5 read as 35%; 28% as 2.8. */
+  var W11 = level({ id: 'W11', ch: 'c4', skill: 'MATH.ALG.L07.07', lesson: 'g6-math/fdp7', name: 'Percents', short: 'Out of 100' });
+  (function () {
+    /* (a) a fraction on the percent rope */
+    [[1, 2], [3, 5], [1, 4], [2, 5], [3, 4], [4, 5], [1, 5], [7, 10], [3, 10], [9, 10], [3, 20], [9, 20]].forEach(function (f, i) {
+      var a = f[0], b = f[1], v = a / b, glue = Number(a + '' + b) / 100, o = i % 2 ? 0.1 : -0.1, k = 100 / b;
+      push(W11, { kind: 'spot', h: 1, t: 'Steer to ' + a + '/' + b + '.', say: 'Steer to ' + say(N(a, b)) + ' on the percent rope.', line: PROPE, right: P(v), cands: [
+        { x: P(glue), slip: 'glue', why: a + '/' + b + ' is not ' + pct(glue) + '%. Make it out of 100.' },
+        { x: P(v + o), slip: 'count', why: a + '/' + b + ' = ' + (a * k) + '/100 = ' + pct(v) + '%.' },
+        { x: P(v - o), slip: 'count', why: a + '/' + b + ' = ' + (a * k) + '/100 = ' + pct(v) + '%.' }],
+        why: a + '/' + b + ' = ' + (a * k) + '/100 = ' + pct(v) + '%.' });
+    });
+    /* (b) a decimal as a percent: move the point 2 places right */
+    [0.4, 0.35, 0.07, 0.6, 0.25, 0.9, 0.05, 0.72, 0.3, 0.08].forEach(function (x) {
+      push(W11, { kind: 'pick', h: 2, t: 'Steer to ' + x + ' as a percent.', say: 'Steer to ' + say(Dn(x)) + ' as a percent.', line: 'auto', right: P(x), cands: [
+        { x: P(x / 10), slip: 'one', why: 'Move the point 2 places, not 1.' },
+        { x: P(x / 100), slip: 'none', why: 'Move the point 2 places right: ' + pct(x) + '%.' }],
+        why: x + ' = ' + Math.round(x * 100) + ' hundredths = ' + pct(x) + '%.' });
+    });
+    /* (c) a percent as a decimal: 2 places left */
+    [28, 45, 7, 60, 15, 3, 82, 50].forEach(function (p) {
+      var x = p / 100;
+      push(W11, { kind: 'pick', h: 2, t: 'Steer to ' + p + '% as a decimal.', say: 'Steer to ' + p + ' percent as a decimal.', line: 'auto', right: Dn(x), cands: [
+        { x: Dn(p / 10), slip: 'one', why: 'Percent means out of 100. Move 2 places left.' },
+        { x: Dn(p / 1000), slip: 'three', why: 'Move the point 2 places left, not 3.' }],
+        why: p + '% = ' + p + '/100 = ' + x + '.' });
+    });
+    /* (d) a percent as a fraction, in its smallest numbers */
+    [[40, 2, 5], [25, 1, 4], [75, 3, 4], [20, 1, 5], [60, 3, 5], [50, 1, 2], [80, 4, 5], [30, 3, 10]].forEach(function (q) {
+      var p = q[0], a = q[1], b = q[2];
+      push(W11, { kind: 'pick', h: 3, t: 'Steer to ' + p + '% as a fraction.', say: 'Steer to ' + p + ' percent as a fraction.', line: 'auto', right: N(a, b), cands: [
+        { x: N(1, p), slip: 'flip', why: p + '% is ' + p + ' out of 100: ' + p + '/100.' },
+        { x: N(p / 10, 100), slip: 'one', why: p + '% is ' + p + '/100, not ' + (p / 10) + '/100.' }],
+        why: p + '% = ' + p + '/100 = ' + a + '/' + b + '.' });
+    });
+    /* (e) which is the most? make each a percent */
+    [[[3, 10, 'd'], [1, 4, 'f'], [28, 100, 'p']], [[2, 5, 'f'], [35, 100, 'p'], [38, 100, 'd']], [[65, 100, 'p'], [3, 5, 'f'], [62, 100, 'd']],
+     [[4, 5, 'f'], [75, 100, 'p'], [78, 100, 'd']], [[45, 100, 'd'], [2, 5, 'f'], [42, 100, 'p']], [[3, 4, 'f'], [7, 10, 'd'], [72, 100, 'p']]].forEach(function (t) {
+      var g = t.map(function (z) { return z[2] === 'p' ? P(z[0] / z[1]) : z[2] === 'd' ? Dn(z[0] / z[1]) : N(z[0], z[1]); });
+      var r = g[0];
+      push(W11, { kind: 'pick', h: 3, t: 'Steer to the biggest.', say: 'Steer to the biggest one.', line: 'auto', right: r, cands: g.slice(1).map(function (c) {
+        return { x: c, slip: 'most', why: text(c) + ' = ' + pct(c.n / c.d) + '%. ' + text(r) + ' = ' + pct(r.n / r.d) + '%.' }; }),
+        why: 'As percents, ' + text(r) + ' = ' + pct(r.n / r.d) + '% is the most.' });
+    });
+  })();
+
+  /* W12 Decimals that end or repeat (g7-math/dec8, MATH.NUM.L08.04): top ÷ bottom; some decimals never stop.
+     The lesson's mistakes met head-on: 1/3 written as 0.3 (or 0.13, a 1 and a 3); 3/5 read as 0.35. */
+  var W12 = level({ id: 'W12', ch: 'c4', skill: 'MATH.NUM.L08.04', lesson: 'g7-math/dec8', name: 'Decimals that repeat', short: 'Top divided by bottom' });
+  (function () {
+    /* (a) top ÷ bottom on the 0-1 rope */
+    [[1, 5], [2, 5], [3, 5], [4, 5], [1, 4], [3, 4], [1, 2], [3, 20], [7, 20], [9, 20]].forEach(function (f, i) {
+      var a = f[0], b = f[1], v = a / b, glue = Number(a + '' + b) / 100, o = i % 2 ? 0.1 : -0.1;
+      push(W12, { kind: 'spot', h: 1, t: 'Steer to ' + a + '/' + b + '.', say: 'Steer to ' + say(N(a, b)) + '.', line: DROPE, right: Dn(v), cands: [
+        { x: Dn(glue), slip: 'glue', why: a + '/' + b + ' is not ' + glue + '. Divide: ' + a + ' ÷ ' + b + '.' },
+        { x: Dn(v + o), slip: 'count', why: a + ' ÷ ' + b + ' = ' + v + '.' },
+        { x: Dn(v - o), slip: 'count', why: a + ' ÷ ' + b + ' = ' + v + '.' }],
+        why: a + ' ÷ ' + b + ' = ' + v + '.' });
+    });
+    /* (b) eighths: the digits go on to the thousandths, then stop */
+    [[1, 8], [3, 8], [5, 8], [7, 8]].forEach(function (f) {
+      var a = f[0], b = f[1], v = a / b;
+      push(W12, { kind: 'pick', h: 2, t: 'Steer to ' + a + '/' + b + ' as a decimal.', say: 'Steer to ' + say(N(a, b)) + ' as a decimal.', line: 'auto', right: Dn(v), cands: [
+        { x: Dn(Number(a + '' + b) / 100), slip: 'glue', why: 'Divide: ' + a + ' ÷ ' + b + ' = ' + v + '.' },
+        { x: Dn(a / 10), slip: 'top', why: a + '/' + b + ' is not ' + a + ' tenths. Divide: ' + a + ' ÷ ' + b + '.' }],
+        why: a + ' ÷ ' + b + ' = ' + v + '. It stops.' });
+    });
+    /* (c) the digits never stop: 1 ÷ 3 = 0.333… */
+    [[1, 3], [2, 3], [1, 9], [2, 9], [4, 9], [1, 6], [5, 6], [7, 9]].forEach(function (f) {
+      var a = f[0], b = f[1], R = N(a, b, 'r'), cut = Math.floor(a / b * 10) / 10, q = rep(a, b), long = '0.' + q[0] + q[1] + q[1] + q[1] + '…';
+      push(W12, { kind: 'pick', h: 2, t: 'Steer to ' + a + '/' + b + ' as a decimal.', say: 'Steer to ' + say(N(a, b)) + ' as a decimal.', line: 'auto', right: R, cands: [
+        { x: Dn(cut), slip: 'stop', why: cut + ' is a little less. The digits never stop.' },
+        { x: Dn(Number(a + '' + b) / 100), slip: 'glue', why: a + ' ÷ ' + b + ' = ' + long + ' = ' + text(R) + '.' },
+        { x: Dn(a / 10), slip: 'top', why: a + '/' + b + ' is not ' + a + ' tenths. Divide.' }],
+        why: a + ' ÷ ' + b + ' = ' + long + ' = ' + text(R) + '. It never stops.' });
+    });
+    /* (d) which is the most? a repeating decimal against ones that stop */
+    [[[2, 3, 'f'], [6, 10, 'd'], [65, 100, 'd']], [[35, 100, 'd'], [1, 3, 'f'], [3, 10, 'd']], [[5, 6, 'f'], [8, 10, 'd'], [82, 100, 'd']],
+     [[7, 10, 'd'], [2, 3, 'f'], [6, 10, 'd']], [[4, 9, 'f'], [4, 10, 'd'], [43, 100, 'd']], [[2, 10, 'd'], [1, 6, 'f'], [15, 100, 'd']]].forEach(function (t) {
+      var g = t.map(function (z) { return z[2] === 'd' ? Dn(z[0] / z[1]) : N(z[0], z[1]); });
+      function dec(x) { return x.form === 'f' ? text(N(x.n, x.d, 'r')) : text(x); }
+      function eqs(x) { return x.form === 'f' ? text(x) + ' = ' + dec(x) : text(x); }
+      var r = g[0];
+      push(W12, { kind: 'pick', h: 3, t: 'Steer to the biggest.', say: 'Steer to the biggest one.', line: 'auto', right: r, cands: g.slice(1).map(function (c) {
+        return { x: c, slip: 'most', why: eqs(c) + '. That is less than ' + dec(r) + '.' };
+      }), why: eqs(r) + '. It is the most.' });
     });
   })();
   /* an empty level never ships: the console tells the builder */
