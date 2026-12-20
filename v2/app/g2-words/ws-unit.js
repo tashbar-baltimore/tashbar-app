@@ -174,8 +174,10 @@
     /* Who's right? with a third speller (RULES 12, MISTAKES 56): who.c is a second, different misspelling; a cast boy not already on the screen says it, in a random place; a boy with a thinking pose first, so the three cards match (WS-G2-A-WHO, REV5) */
     var whoAsk = function () {
       var w = C.who; if (!w || !w.c || w.opts.length > 2) return w;
-      var used = w.opts.map(function (o) { return o.name; }), name = ['Chaim', 'Avi', 'Dovid', 'Naftali', 'Eli', 'Shmuli'].filter(function (x) { return used.indexOf(x) < 0; })[0];
-      var opts = w.opts.slice(), at = Math.floor(Math.random() * 3), right = w.right;
+      var used = w.opts.map(function (o) { return o.name; }), opts = w.opts.slice(), at = Math.floor(Math.random() * 3), right = w.right;
+      var own = (C.cast || []).filter(function (x) { return used.indexOf(x.name) < 0; })[0];   /* a level's own cast (cfg.cast [{ name, pic }]), e.g. Level 4's Glen Avenue Crew */
+      if (own) { opts.splice(at, 0, { name: own.name, pic: own.pic, say: w.c }); if (at <= right) right++; var o2 = {}; for (var k2 in w) o2[k2] = w[k2]; o2.opts = opts; o2.right = right; return o2; }
+      var name = ['Chaim', 'Avi', 'Dovid', 'Naftali', 'Eli', 'Shmuli'].filter(function (x) { return used.indexOf(x) < 0; })[0];
       opts.splice(at, 0, { name: name, pic: ({ Chaim: '/pics/ws-pose-chaim-think.webp', Avi: '/pics/ws-pose-avi-think.webp', Dovid: '/pics/ws-pose-dovid-think.webp' })[name] || '/pics/core-f-cast-' + name.toLowerCase() + '.webp', say: w.c }); if (at <= right) right++;
       var o = {}; for (var k in w) o[k] = w[k]; o.opts = opts; o.right = right; return o;
     };
