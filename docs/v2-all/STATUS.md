@@ -97,7 +97,7 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 | G-WATER | session_01XZmJ1bEH2v8bRuYzH2NKJY, lock `claude/claim-math-finish-G-WATER`, 2026-12-20 | CLAIMED: reading Snowline, GREAT-GAMES, FOCUS-TRAINING, the Harbour item bank; next: chapter 1 plan (river, boat, buoys on a number line) and the Bakery/decimal lessons it takes. HANDOFF `docs/v2-all/pieces/G-WATER-HANDOFF.md` |
 | G-MOTO | session_01Ub8m74rdbD4AdrvAk2kRrp, lock `claude/claim-math-finish-G-MOTO`, 2026-12-20 | CLAIMED: next: read Snowline, GREAT-GAMES, FOCUS-TRAINING; chapter 1 plan (trail, bike, jumps from his answer) and the lessons it takes. HANDOFF `docs/v2-all/pieces/G-MOTO-HANDOFF.md` |
 | L-K1 | session_01XZmJ1f9wT8uuWy1pRr3bZT, lock `claude/claim-math-finish-L-K1`, 2026-12-20 | CLAIMED: reading the lesson shape and `g1-math/frev`; next: pick the first K-1 unit (Sky Bridges units first). HANDOFF `docs/v2-all/pieces/L-K1-HANDOFF.md` |
-| L-23 | free | - |
+| L-23 | session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`, 2026-12-20 | CLAIMED: first the fresh review of g2-math fact1 and fact2; then Grade 2-3 units (Sky Bridges units first). HANDOFF `docs/v2-all/pieces/L-23-HANDOFF.md` |
 | L-45 | free | - |
 | L-68 | free | - |
 | F-LOOP | free | - |
