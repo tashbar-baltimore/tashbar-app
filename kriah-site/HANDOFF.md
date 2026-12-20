@@ -66,7 +66,9 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Also done: Part B steps 4-6 (land 5, see LADDER). system.js repairDone: a failed repair whose slips all share an older letter or
   nekudah repairs that one next (וֹ slips were blamed on Vov-Cholam twice before Cholam). sim: a beat's repair counts as its
   nekudah coming back (as its o.fixed already did).
-- Next (exact): Part B steps 7-8 in land 6 (`n:sheva` + `set:b7:2`; `n:chataf` moves to land 6), then
+- Also done: steps 7-8: `n:sheva` and `n:chataf` (moved to land 6) show names under the letters (s.names); no `set:b7:2`
+  (a Sheva beat alone is not a sound to drill letter by letter; the Sheva lists already read it with many letters).
+- Next (exact): Part C (`c:` lessons, land 6, after `n:chataf`: one letter a lesson, Alef in the Beis step), then
   (`listen:A` at the Golden Gate); Chirik / Tzeirei-Segol / Cholam / Kubutz-Shuruk sets; then C, D (move `n:closed` to land 7), E, F, H.
 - Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
 - Open: `n:closed` sits in land 3 until Part D. Library Kometz books open at `n:quiet`. rules.test needs @firebase/rules-unit-testing (not here).
