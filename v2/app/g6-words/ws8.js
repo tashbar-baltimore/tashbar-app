@@ -17,8 +17,8 @@ groups: [
 ],
 SENT: {
  invisible: 'The thin glass was almost ___.', inactive: 'The old volcano is ___ now.', incomplete: 'My homework is ___: I have one page left.', informal: 'Our family picnic was ___, so we wore play clothes.', incapable: 'A baby is ___ of walking.',
- impossible: 'It is ___ to see in the dark.', impatient: 'The ___ boy kept asking, “Are we there yet?”', imperfect: 'The vase was ___: it had a small crack.', immature: 'It is ___ to cry when you lose a game.', impolite: 'It is ___ to talk with your mouth full.',
- illegal: 'It is ___ to drive through a red light.', illogical: 'His idea was ___: it made no sense.', illegible: 'His messy writing was ___.',
+ impossible: 'It is ___ to see in the dark.', impatient: 'The ___ boy kept asking, “Are we there yet?”', imperfect: 'The vase was ___: it had a small crack.', immature: 'The baby bird was still ___ and could not fly yet.', impolite: 'It is ___, or rude, to talk with your mouth full.',
+ illegal: 'It is ___, against the law, to drive through a red light.', illogical: 'His idea was ___: it made no sense.', illegible: 'His messy writing was ___.',
  irregular: 'The rock had an ___ shape.', irresponsible: 'It was ___ to leave the gate open.', irrelevant: 'That fact is ___ to our question.'
 },
 CLUE: { illegible: 'too messy to read', irregular: 'not even in shape', impatient: 'not able to wait calmly', illogical: 'not making sense', inactive: 'not moving or working now', immature: 'acting younger than your age' },

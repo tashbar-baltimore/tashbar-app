@@ -15,8 +15,8 @@ groups: [
  { blank: 'ient$', bin: 'ient', tap: 'ient', tapSay: 'Tap the words spelled with ient.', words: ['patient', 'ancient', 'efficient', 'quotient'] }
 ],
 SENT: {
- important: 'It is ___ to wash before we eat bread.', distant: 'We saw a ___ ship far out at sea.', elegant: 'Zeidy wore an ___ new suit to the wedding.', brilliant: 'The stars were ___ last night.', abundant: 'We had an ___ crop of apples.', assistant: 'The doctor’s ___ took my temperature.',
- different: 'Each snowflake is ___.', absent: 'Two boys were ___ from school today.', excellent: 'You did an ___ job!', confident: 'He felt ___ before the race.', innocent: 'He was ___: he did not break it.', present: 'Every boy was ___ for davening.',
+ important: 'It is ___ to wash before we eat bread.', distant: 'We saw a ___ ship far out at sea.', elegant: 'Zeidy wore an ___ new suit to the wedding.', brilliant: 'The diamond was so ___ that it sparkled.', abundant: 'We had an ___ crop of apples.', assistant: 'The doctor’s ___ took my temperature.',
+ different: 'Each snowflake is ___.', absent: 'Two boys were ___ from school today.', excellent: 'You did an ___ job!', confident: 'He felt ___ before the race.', innocent: 'He was ___: he did not break it.', present: 'Every boy was ___ for davening; no one stayed home.',
  patient: 'Be ___ and wait your turn.', ancient: 'The pyramids are very ___.', efficient: 'A dishwasher is fast and ___.', quotient: 'In 12 ÷ 3 = 4, the ___ is 4.'
 },
 CLUE: { brilliant: 'very bright or very smart', ancient: 'very, very old', absent: 'not in class today', innocent: 'did nothing wrong', quotient: 'the answer to a division problem', distant: 'far away' },

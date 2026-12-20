@@ -15,8 +15,8 @@ groups: [
  { blank: '(?<=^(def|dec|w|cr))i', bin: 'i, like define', tap: 'i (define, wise)', tapSay: 'Tap the words from a long i word.', words: ['definition', 'decision', 'wisdom', 'criminal'] }
 ],
 SENT: {
- national: 'We sang the ___ anthem.', sanity: 'The noise tested his ___.', natural: 'Honey is a ___ food.', gratitude: 'He showed his ___ by saying thank you.',
- competition: 'Our team won the ___.', athletic: 'Moshe is fast and ___.', serenity: 'The calm lake was full of ___.',
+ national: 'We sang the ___ anthem.', sanity: 'The doctor said his ___ was fine: his mind was clear and healthy.', natural: 'Honey is a ___ food.', gratitude: 'He showed his ___ by saying thank you.',
+ competition: 'Our team won the ___.', athletic: 'Moshe is fast and ___.', serenity: 'There was ___ by the still lake: all calm and quiet.',
  definition: 'Look up the ___ of the word.', decision: 'It was hard to make that ___.', wisdom: 'Shlomo HaMelech was famous for his ___.', criminal: 'The police caught the ___.'
 },
 CLUE: { sanity: 'a clear, healthy mind', gratitude: 'being thankful', serenity: 'a calm, quiet feeling', definition: 'what a word means', wisdom: 'being very wise', criminal: 'a person who did a crime' },
