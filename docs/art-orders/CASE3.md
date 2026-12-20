@@ -1,5 +1,7 @@
 # Order CASE3 (2026-12-17) · status: DRAFT, NOT SENT. Written by REV3 (session_01RmCu9rTXJiqNb2AiF6bhbF) for seat 3G2, which was taken at 04:46 before it was sent: 3G2 sends it (one email to the image account), changes it, or drops it
 
+**ARRIVED 2026-12-20 ~04:00 UTC** as an email reply to rabbikhaver@ (and in the Tashbar Art Inbox). Not brought in yet: the seat that owns this order checks each picture against its line and brings it in as the checklist says.
+
 **SENT 2026-12-20 ~03:30 UTC** by the HoS's session (from rabbikhaver@ to the image account, subject "Picture order CASE3: ...", reference pictures attached). Pictures will arrive in the Tashbar Art Inbox; bring them in as the checklist below says.
 
 For: **The Case Files 2.0** (`v2/app/games/case/`), seat 3G2. RULES 17 (HoS 2026-12-17): every person and thing in a game is a real picture;

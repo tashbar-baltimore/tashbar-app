@@ -1,5 +1,7 @@
 # Order RD-1 (2026-12-18) · status: WRITTEN, NOT SENT YET (seat RD, session_01T4M7XmK4XtwSBwhjW8TZ35: this session has no address for the image account; any seat that has it may send it and write SENT here)
 
+**ARRIVED 2026-12-20 ~04:00 UTC** as an email reply to rabbikhaver@ (and in the Tashbar Art Inbox). Not brought in yet: the seat that owns this order checks each picture against its line and brings it in as the checklist says.
+
 **SENT 2026-12-20 ~03:30 UTC** by the HoS's session (from rabbikhaver@ to the image account, subject "Picture order RD-1: ...", reference pictures attached). Pictures will arrive in the Tashbar Art Inbox; bring them in as the checklist below says.
 
 For: **reading comprehension Levels 1-2** (`v2/app/reading/r1-*.js`, `r2-*.js`, not built yet; stories in

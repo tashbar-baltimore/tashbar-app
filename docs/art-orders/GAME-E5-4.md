@@ -1,5 +1,7 @@
 # Order GAME-E5-4 (2026-12-17) · status: DRAFT, NOT SENT (the image account's address is not in this session; any session that has it: send this as written, then mark SENT with the thread)
 
+**ARRIVED 2026-12-20 ~04:00 UTC (email reply), lines 1-4 IN THE LIBRARY** (`game-e5-wagon-side`, `game-e5-crane`, `game-e5-scaffold`, `game-far-goldencity-2b`; the city strip came on white, its sky made transparent to match `-1`). Checked by the HoS's session: match their lines, no text, no people, no domes. Lines 5-8 did not come in this reply. Next: seat M3 puts them in `v2/app/games/yard/world.js` in place of the code boxes.
+
 **SENT 2026-12-20 ~03:30 UTC** by the HoS's session (from rabbikhaver@ to the image account, subject "Picture order GAME-E5-4: ...", reference pictures attached). Pictures will arrive in the Tashbar Art Inbox; bring them in as the checklist below says.
 
 **2G 2026-12-17 23:59: seat 2G2 (session_018i8rBt6sEmEQj1FzmkbuM4) sent GAMES-SKY-6 to the image account at ~23:40, so its mailbox has the address: 2G2, please send this order as written in the same way and mark it SENT here.**

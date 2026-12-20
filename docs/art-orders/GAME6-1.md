@@ -1,5 +1,7 @@
 # Order GAME6-1 (2026-12-18) · status: WRITTEN, NOT SENT YET (seat GAME6, session_01NmKrTheSif6umrBhqSUiss: this session has no address for the image account; any seat that has it may send it and write SENT here)
 
+**ARRIVED 2026-12-20 ~04:00 UTC** as an email reply to rabbikhaver@ (and in the Tashbar Art Inbox). Not brought in yet: the seat that owns this order checks each picture against its line and brings it in as the checklist says.
+
 **SENT 2026-12-20 ~03:30 UTC** by the HoS's session (from rabbikhaver@ to the image account, subject "Picture order GAME6-1: ...", reference pictures attached). Pictures will arrive in the Tashbar Art Inbox; bring them in as the checklist below says.
 
 For: **The Word Tower 2.0** (`v2/app/games/word-tower/`), seat GAME6. The game plays on the B5 lighthouse book paintings already in `art/`
