@@ -239,6 +239,7 @@
       var n2 = ui.querySelector('.fc-n'); if (n2) n2.textContent = G.inRoadRight;
       if (o.gold) { G.gold++; S.banner('<b>A golden basket!</b>'); K.sound('game-sfx-crystal', 0.6); }
       if (quick) trick(S.streak > 0 && S.streak % 4 === 0); else { G.pose = BOX.cheer; setTimeout(function () { G.pose = null; }, 500); }
+      if (S.streak >= 5 && S.streak % 5 === 0 && !K.still()) { document.body.classList.add('fc-push'); setTimeout(function () { document.body.classList.remove('fc-push'); }, 900); }
       if (S.streak >= 3 && S.streak % 3 === 0) setTimeout(function () { S.banner('<b>' + STREAK[(S.streak / 3 - 1) % STREAK.length] + '</b>'); }, 300);
       if (G.friend) G.friend.classList.add('fc-cheer');
       r.items.forEach(function (x) { if (x !== o) { x.el.style.opacity = 0.35; } });
@@ -308,6 +309,24 @@
     K.payoff({ bg: last ? 'g1-shabbos-street-bg' : pl.town, alt: 'A town street in the sun', who: full ? who : [], stars: full ? stars : 0, line: line,
       go: last ? 'Next' : 'Next road',
       onDone: function () { if (last) return end(); G.road++; G.roadRight = 0; G.inRoadRight = 0; G.roadStart = G.rows; S.filled = 0; S.redraw(); top(); G.mode = 'play'; session.go(); roadTwist(); spawn(); } });
+    if (full) payCart();
+  }
+  /* the cart rolls into the town and his baskets go up onto the stall, one by one; under it, today's towns */
+  function payCart() {
+    var sc = document.querySelector('.gk-payscene'); if (!sc) return;
+    var box = document.createElement('div'); box.className = 'fc-paycart'; sc.appendChild(box);
+    var w = Math.min(sc.clientWidth * 0.34, 300), c = document.createElement('div'); c.className = 'fc-spr fc-pc'; box.appendChild(c); var ch = sprite(c, BOX.cart, w);
+    for (var j = 0; j < ROAD; j++) { var m = document.createElement('i'); m.className = 'fc-spr fc-pb'; box.appendChild(m);
+      var mw = w * 0.2; sprite(m, BOX.basket, mw);
+      m.style.setProperty('--x0', (w * 0.12 + (j % 5) * w * 0.12) + 'px'); m.style.setProperty('--y0', (-ch * 0.05 - Math.floor(j / 5) * mw * 0.3) + 'px');
+      m.style.setProperty('--x1', (w * 1.15 + (j % 5) * mw * 0.9) + 'px'); m.style.setProperty('--y1', (-ch * 0.55 - Math.floor(j / 5) * mw * 0.55) + 'px');
+      m.style.animationDelay = (0.9 + j * 0.18) + 's'; }
+    sc.appendChild(townStrip());
+  }
+  function townStrip() {
+    var n = G.dayTowns(), all = Math.max(4, n + (session.done() ? 0 : 1)), d = document.createElement('div'); d.className = 'fc-towns'; d.setAttribute('aria-label', n + ' towns filled today');
+    for (var j = 0; j < all; j++) { var b = document.createElement('i'); b.className = 'fc-spr' + (j < n ? ' on' : ''); sprite(b, BOX.basket, 46); d.appendChild(b); }
+    return d;
   }
   function end() {
     G.mode = 'end'; K.music.stop(); var rep = F.report();
@@ -315,6 +334,7 @@
       '<p>' + rep.right + ' right baskets. ' + G.skipped + ' wrong ones you did not take.' + (G.gold ? ' ' + G.gold + ' golden.' : '') + '</p>' +
       S.finish(G.dayTowns() >= 4 ? 3 : G.dayTowns() >= 2 ? 2 : G.dayTowns() >= 1 ? 1 : 0) + '<button class="st-go" type="button">' + (FROM_LESSON ? 'Back to the lesson' : 'Done') + '</button></div></div>';
     try { localStorage.setItem('focus-cart-report', JSON.stringify({ day: new Date().toDateString(), level: LV.id, report: rep })); } catch (e) {}
+    ui.querySelector('.fc-big').after(townStrip());
     ui.querySelector('.fc-panel > .st-go').onclick = back;
   }
   function back() { K.hush(); if (FROM_LESSON) window.parent.postMessage('half-done', location.origin); else location.href = '/all/'; }

@@ -71,3 +71,18 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh;margin:0}
 @keyframes fc-sway{50%{rotate:2deg}}
 .gk-still .fc-trick,.gk-still .fc-friend,.gk-still #road.fc-kick,.gk-still [class*=fc-t-]{animation:none}
 @media (max-width:700px){.fc-why{top:214px;font-size:18px;width:88vw;justify-content:space-between}.fc-big{font-size:28px}.fc-map span{display:inline}}
+/* the town: the cart rolls in, his baskets go up onto the stall; today's towns under it */
+.fc-paycart{position:absolute;left:24%;bottom:30%;z-index:5;pointer-events:none;animation:fc-roll 1s ease-out both}
+.fc-pc{position:relative}
+.fc-pb{position:absolute;left:0;top:0;transform:translate(var(--x0),var(--y0));animation:fc-up .5s ease-out both}
+@keyframes fc-roll{from{transform:translateX(-120%)}to{transform:none}}
+@keyframes fc-up{0%{transform:translate(var(--x0),var(--y0))}50%{transform:translate(calc((var(--x0) + var(--x1))/2),calc(var(--y1) - 60px))}100%{transform:translate(var(--x1),var(--y1))}}
+.fc-towns{display:flex;gap:8px;justify-content:center;margin:6px auto;padding:6px 12px;background:rgba(255,255,255,.85);border-radius:18px;width:max-content}
+.gk-payscene .fc-towns{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:4;margin:0}
+.fc-towns i{position:static;flex:none;opacity:.28;filter:grayscale(1)}
+.fc-towns i.on{opacity:1;filter:none}
+body.fc-push #world,body.fc-push #road{transform:scale(1.05);transform-origin:20% 70%;transition:transform .35s ease-out}
+#world,#road{transition:transform .5s ease-in}
+.gk-still .fc-paycart,.gk-still .fc-pb{animation:none}
+.gk-still .fc-pb{transform:translate(var(--x1),var(--y1))}
+@media (max-width:600px){.fc-paycart{left:4%;bottom:38%}}
