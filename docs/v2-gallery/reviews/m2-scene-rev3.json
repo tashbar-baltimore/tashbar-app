@@ -1,0 +1,48 @@
+{
+ "reviewer": "fresh agent",
+ "date": "2026-12-20",
+ "lessons": {
+  "g8-math/rep9": {
+   "scores": { "feel": 3, "words": 3, "teach": 4, "answers": 5, "pair": 4 },
+   "pass": false,
+   "notes": [
+    "Answers: loaded with stubs, 40 items each of one, two, simp, cut, cutPre, line; every bar block checked against long division (start and length of the repeat found by brute force), every key right, no second right option. Big moment (5/9, 9/11, 2/3, 5/11, 1/11), oops, mixed and the Sky Bridges RD (20) and RD2 (12) cards all worked by hand: right.",
+    "MUST FIX, feel, big (Five boards, 10 screens): the yard and the board are gone; each screen is only the x/10x rows or a keypad with a thumbnail. 'Five boards' shows no board. Keep the yard with the board on it (cut to the tape, piece lifted) on every big screen, and let each finished board go on the pile.",
+    "MUST FIX, feel, the lumber pile: the grower puts the pieces at x 10-29 %, y 72-93 %, right on top of the wood stack already drawn in m2-site-bg, so the pile he builds cannot be seen (hookb with 0 and check with 24 look the same). Move the pile to an empty spot of the yard.",
+    "MUST FIX, words, times10 (we3, practice, big): the button '− 10' means minus 10, but it undoes a × 10. Write '÷ 10' (or 'Back').",
+    "Words, barput pay line: '0.83 with a bar!', '0.416 with a bar!' read as a bar over all the digits. Show it with the bar over the repeat only (bar() on ans), or write 'The 3 repeats!'.",
+    "Words, mixed: 'Fill in the whole number above.' (the line est9 and tran9 were told to change) -> 'Which whole number goes in the box?'. 'Fill in the top.' / 'Board 5: fill in the bottom.' -> 'What number goes on top?' / 'What number goes on the bottom?'.",
+    "Words, we2 Who's right?: 'Yehuda' (the boy, core-c45-cast-yehuda) is the wrong answer in a lesson whose guide is 'Reb Yehuda'. Use another boy (Tzvi or Binyamin) so a weak reader does not think the builder is wrong.",
+    "Words, Done line: 'One digit repeats: over 9. Two: over 99.' -> 'One digit repeats: over 9. Two digits repeat: over 99.'",
+    "Teach, simp (we4, practice, check): the two wrong choices are t/10 and t/90, and in 18 of 40 items the right one is the only fraction in simplest form, so he can pick it by looks. Make the decoys simplest fractions too (for example 3/5 and 1/15 for 0.666...).",
+    "Teach, times10: on a one-digit repeat 100x also lines up the digits, but only 10x is accepted and the why line does not say why. Add 'The first time they line up: 10x.' to the why. Same for barput on 2/11: a bar over 81 is marked wrong; the why should say 'Start the bar at the first digit that repeats.'",
+    "Teach, teach1: the board does not change over the 4 steps (3 pieces, one lifted). Show the 0.1 m left over being cut into 3 so the remainder he hears about is on the board.",
+    "Pair, Sky Bridges RD card 5: '0.142857... = 1/{in}' cannot be read (nothing shows what repeats and 1/7 is not taught). Write '0.142857142857...' or swap it for 1/3, 1/9 or 1/11. Tidy: the why for 1/11 reads '100x = 09.0909...' (leading 0)."
+   ]
+  },
+  "g8-math/tran9": {
+   "scores": { "feel": 4, "words": 4, "teach": 4, "answers": 5, "pair": 4 },
+   "pass": true,
+   "notes": [
+    "Fixed since rev2: big step 5 now names angle A = 90° and angle B = 35° and asks 'What is angle C now?'; mixed says 'Which whole number goes in the box?' and 'What number goes on top?'; oops says 'Dovid flipped (3, 2) over the x-axis. What went wrong?'; Done line is plain; file header fixed.",
+    "Answers: 40 items each of slideP, flipP, halfP, quarterP, slidePad, slide, rule, flip, half, quarter, which, ang worked again from the screen text: 0 wrong, every L cell stays on the −5..5 floor. Big moment, oops and MV (25) / MV2 (12) cards worked by hand: right.",
+    "Words, ang (check): 'Then it gets a slide.' -> 'Then Reb Yehuda slides it.' (flips it / turns it); 'angle C′' uses the prime mark, which no screen explains. Say 'angle C' or teach 'A′ is where A lands' once in teach1.",
+    "Words, we2 Who's right?: the boy 'Yehuda' is wrong while the guide is 'Reb Yehuda'. Use another boy.",
+    "Teach, we4 hint: 'Is it a mirror? Upside down? Just moved?' A flip over the x-axis is also upside down. -> 'A mirror over an axis? Turned all the way round? Just moved?'",
+    "Feel (still open from rev2): big steps 4 and 5 and every 'which' item show a bare floor; put the L before move 2 and after move 3 on the floor for step 4, and the blue and red L on the floor for 'Which move takes blue to red?'."
+   ]
+  },
+  "g6-math/quad7": {
+   "scores": { "feel": 4, "words": 4, "teach": 4, "answers": 5, "pair": 4 },
+   "pass": true,
+   "notes": [
+    "Pair fixed: X.QU now has 28 cards; every typed answer (1-14) and every slip (1-19) is a positive whole number the 0-9 keypad can type; the move cards all land above zero ('(−4, 2), right 7 → ({in}, 2)' = 3). QU2's 14 cards also all positive. All worked by hand: right.",
+    "Fixed since rev2: ring toss reads 'A boy stands at least 3 meters from the ring toss pegs.'; words item reads 'Which one matches the words? ... Call the number x.'; the 'Booths up' bar has 24 slots and still grows during the big moment.",
+    "Answers: 40 items each of draw, rule, put, far, read, graph, sol, words, name, quad, dist, each key worked again from the words or the drawn SVG: 0 wrong, all choices different, all points on the −4..4 yard.",
+    "Words, rule (practice, check): 'Draw the rule. x is the number.' -> name the thing: 'x is the number of sufganiyot' / 'x is his age' / 'x is the meters' / 'x is the dollars' (the big step already says 'x is his age').",
+    "Pair, QU2 cards 7 and 8 ('Right 3, down 8 from (0, 0). Quadrant {in}'): add 'Type 1 for I, 2 for II, 3 for III, 4 for IV.' as on QU, and write the why as 'quadrant IV, so type 4'.",
+    "Feel (still open from rev2): on big step 5 (cash-box rule) and every draw/rule item the yard is bare and the booths he placed disappear; keep the placed booths on the yard and put the rule on a sign at the gate, or write a look.why."
+   ]
+  }
+ }
+}
