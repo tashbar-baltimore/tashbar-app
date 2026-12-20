@@ -2277,7 +2277,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/dec3.html",
-      "game": "none yet: no game practices tenths and money (waits on a game for it)",
+      "game": "The Harbour Pilot, level T1",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L3-G)"
      }
     ],
@@ -2509,7 +2509,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.04",
       "plan": "/g4-math/dec5.html",
-      "game": "(game to find)",
+      "game": "The Harbour Pilot, level K1",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-b-3g2.json); HoS look on the panel next (MATH-L4-B)"
      },
      {
@@ -2518,7 +2518,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g4-math/adec5.html",
-      "game": "(game to find)",
+      "game": "The Harbour Pilot, level Q1",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-b-3g2.json); HoS look on the panel next (MATH-L4-B)"
      },
      {
@@ -2678,7 +2678,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/mdec6.html",
       "code": "MATH.FRAC.L06.04",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The Harbour Pilot, level C1",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2739,7 +2739,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L07.02",
       "plan": "/g6-math/dec7.html",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The Harbour Pilot, level M1",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-B)"
      },
@@ -2759,7 +2759,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.ALG.L07.07",
       "plan": "/g6-math/fdp7.html",
-      "game": "(game to find)",
+      "game": "The Harbour Pilot, level P1",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l6-c-rev5.json); HoS look on the panel next"
      },
@@ -2911,7 +2911,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.04",
       "plan": "/g7-math/dec8.html",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The Harbour Pilot, level N1",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
