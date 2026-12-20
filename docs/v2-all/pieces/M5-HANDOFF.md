@@ -34,7 +34,13 @@ Seat taken 2026-12-20 by session_01RHWB4AFs5HA836FPH2kbsP (lock `claude/claim-ma
 - Added: Bakery full-size Tzvi Hirsch at the counter (new art bk-tzvi-stand, cut from core-c45-cast-tzvi, catalog row) hops/droops with every order; one rush order each morning (order 3-5) with a golden box on the Sent shelf. Market: the street pans with each errand (not clock shop/boss); tricks also play on the big Shmuli-and-wagon; boss streets: own line from Shmuli, night falls, the tower's hands creep toward four.
 - New Market shop m2-cap (g2-math/cap1, M1's ask, LANES M5-ANS-M1): MKT.CAP.L03, kinds jug (keypad), jugfill (pour bottles/pitchers), jugmore, heavy. half.js + program.json + mk.py.
 
+## Step 5 (REV3, 2026-12-20)
+- REV3 (fresh agent; m5-rev3-*.json): Market 4,3,4,4,4,4,4,4,4,4; Bakery 4,3,4,2,4,4,4,4,4,4. Bakery math all right (100 items by hand).
+- Fixed: heavy errand now 3 choices (+cups/liters; G0b); Level 2 sign help picked by a g2 tag; jug miss "Add 2 for each pint"; milk stall words; "3 cups" line; Bakery "yeshiva lunch" (no early kiddush); B1 kiddush is a pie; top bar 9 slots; payoff/end star shots wait for the pop-in animation (not a game bug).
+- Second Tzvi removed: the bakery paintings already show him; the cut-out stands only out front (B3C). Payoff and end card: the painted Shabbos table with two kugel pans (core-math-frac0405-today) instead of the challah photo.
+- Suspense: Market boss streets have their own sunset opening (2 scenes), dusk starts at 0.3 and falls to night, a miss rolls the wagon back TWO shops. Bakery: new last level B4 "The Erev Shabbos rush" (BAKE.FINAL.L4, lesson g3-math/frac3d): the gabbai's list mixes 12 orders of every Grade 2-3 kind, rush from the first order, boss music, its own kiddush (cut fourths, box 3 fourths).
+
 ## Next (exact)
-0. Check the test run (market, half, bakery) and the shots s9/b5; commit + push.
-1. Fresh review M5-REV3 of both games. Open to 4: Market suspense/movement/feel (just changed); Bakery suspense/movement (just changed), new (B3C/B3D second place), graphics (waits on GAME7-BAKERY pictures: HOS QUESTION image account address).
+0. Check market.js/bakery.js (shots s11/b8), look at B4 and the boss opening; commit + push.
+1. Fresh review M5-REV4 of both games. Bakery graphics stays 2 until the GAME7-BAKERY pictures come (HOS QUESTION: image account address).
 2. Then new levels: Bakery dec3, dec5, adec5, fdp7, pct7, ratio7 (BAKE.* codes); Market Grade 3 shops (time3, meas3a, per3, unit3, geo3).

@@ -188,3 +188,5 @@ button{font-family:inherit}
 /* REV2: a second place (out front, the back room): the wall clock and oven steam belong to the bakery painting only */
 .bk-away .bk-clock,.bk-away .bk-steam{display:none}
 .bk-away-B3D .bk-tzbig{display:none}   /* the back-room painting already shows Tzvi Hirsch */
+/* REV3: labels over the painting sit on a cream pill so a boy can read them */
+.bk-lbl{display:inline-block;background:rgba(255,246,228,.9);border-radius:10px;padding:1px 10px;color:#5a2e0c}

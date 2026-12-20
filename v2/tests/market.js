@@ -114,7 +114,7 @@ module.exports = async function (browser) {
         if (miss) {
           missed++; await pg.waitForSelector('.gk-miss', { timeout: 5000 }); await pg.waitForTimeout(500); await shot('miss');
           const after = await pg.evaluate(() => window.__market.state());
-          if (after.done !== Math.max(0, st.done - 1)) out.fails.push('Market Street ' + tag + ': a miss did not roll the wagon back one shop (' + st.done + ' -> ' + after.done + ')');
+          if (after.done !== Math.max(0, st.done - (lv.boss ? 2 : 1))) out.fails.push('Market Street ' + tag + ': a miss did not roll the wagon back one shop (' + st.done + ' -> ' + after.done + ')');
           const how = await pg.$('.gk-miss .gk-how'); if (how && missed === 1) { await how.click(); await pg.waitForSelector('.mk-why'); await shot('how'); await pg.click('.mk-why button'); }
           else await pg.click('.gk-miss .gk-gotit');
           await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q, st.cur.seq, { timeout: 8000 });

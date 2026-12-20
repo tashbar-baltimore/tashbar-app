@@ -18,7 +18,7 @@
 (function () {
   var B = window.BAKEBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
   var PIC = { shop: '/pics/core-c45-p-bakery.webp', front: '/pics/game-e4-housefront-3.webp', tzvi: '/pics/core-c45-cast-tzvi.webp', tzst: '/pics/bk-tzvi-stand.webp',
-    bun: '/pics/ws-w-bun.webp', table: '/pics/challah-on-shabbos-tray.webp', family: '/pics/game-e5-family.webp', cake: '/pics/kabc-pic-cake.webp', top: null };
+    bun: '/pics/ws-w-bun.webp', table: '/pics/core-math-frac0405-today.webp', family: '/pics/game-e5-family.webp', cake: '/pics/kabc-pic-cake.webp', top: null };
   /* ZOOM AND TRICKS (docs/v2-all/ZOOM-AND-TRICKS.md): a right first try within FAST_MS makes the next order come sooner and plays a trick
      (a movement of the pictures already here, at most 1 second, never the same twice in a row, a bigger one every 4th quick order in a row).
      No money for speed: the stage pays only for right answers. The painted clock on the bakery wall (core-c45-p-bakery, its face at 364,66 of
@@ -48,7 +48,7 @@
       scenes: [
         { bg: PIC.front, alt: 'A red wooden bakery shop with a striped awning and loaves in the window', line: 'It is Friday morning on Glen Avenue.' },
         { bg: PIC.shop, focus: { x: 50, y: 45, zoom: 1 }, alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery', line: 'Abba bakes. You run the counter today.' },
-        { bg: PIC.table, alt: 'A braided challah on a silver tray on the Shabbos table', line: 'Every piece must be fair. Every family is waiting!' }],
+        { bg: PIC.table, alt: 'Two boys at the Shabbos table, candles lit, each tasting kugel from a different pan', line: 'Every piece must be fair. Every family is waiting!' }],
       onDone: function () { seen = true; try { localStorage.setItem('bk-seen', '1'); } catch (e) {} done(); } });
   }
   function map() {
@@ -70,17 +70,18 @@
   var TZVI = { right: ['Out the door!', 'Fair and square!', 'They love it!', 'Next order!', 'Perfect!'], wrong: ['Oops! Not fair.', 'Try a new one!', 'Hmm, look again.'], again: 'There it is!' };
   function start(lv) {
     var l = B.by[lv]; if (!l) return map();
-    S.mount({ grower: { label: 'Orders', slots: RUN }, key: 'bakery' });
+    S.mount({ grower: { label: 'Orders', slots: RUN + 1 }, key: 'bakery' });
     R = { lv: lv, l: l, queue: order(l), done: 0, firsts: 0, crumbs: 0, final: false, k: 0, zoom: 0, last: '', surp: 2 + Math.floor(Math.random() * 3), gold: [] };   /* REV2: one rush order each morning (order 3, 4 or 5): a golden box for a first-try right */
     var away = AWAY[lv];   /* REV2: B3C and B3D play in a second place (out front, the back room) */
     $('#ui').innerHTML = '<div class="bk-play' + (away ? ' bk-away bk-away-' + lv : '') + '" id="play"><div class="bk-bg" style="background-image:url(' + (away ? away.bg : PIC.shop) + ')"></div>' +
       '<div class="bk-clock" id="clock" aria-hidden="true"><i class="h"></i><i class="m"></i></div><div class="bk-steam"><i></i><i></i><i></i></div>' +
       '<div class="bk-top"><div id="hud"></div><div class="bk-tag" id="tag"></div></div>' +
-      '<img class="bk-tzbig" id="tzb" src="' + PIC.tzst + '" alt="Tzvi Hirsch at the counter">' + '<i class="bk-walk" id="walk" style="background-image:url(' + PIC.family + ')"></i><div class="bk-trick" id="trick"></div>' +
+      (lv === 'B3C' ? '<img class="bk-tzbig" id="tzb" src="' + PIC.tzst + '" alt="Tzvi Hirsch out front">' : '') + '<i class="bk-walk" id="walk" style="background-image:url(' + PIC.family + ')"></i><div class="bk-trick" id="trick"></div>' +
       '<div class="bk-counter" id="counter"></div>' +
       '<div class="bk-shelf" id="shelf" aria-label="Orders sent"></div></div>';
-    hud(); place(); clock(); if (K) K.music.play('game-music-city');
-    S.banner('<b>' + esc(l.name) + '.</b> ' + (away ? away.line : innerWidth < 600 ? '' : 'Make every order fair.'));
+    if (l.boss) { R.final = true; R.news = 'The gabbai\'s list! Every kind of order, before Shabbos!'; }   /* REV3: the Erev Shabbos rush is a rush from the first order */
+    hud(); place(); clock(); if (K) K.music.play(l.boss ? 'game-music-boss' : 'game-music-city'); if (l.boss) $('#play').classList.add('bk-rush');
+    S.banner('<b>' + esc(l.name) + '.</b> ' + (l.boss ? 'The clock is late. Every order before Shabbos!' : away ? away.line : innerWidth < 600 ? '' : 'Make every order fair.'));
     setTimeout(next, 1500);
   }
   /* the morning's 8 orders: shuffled, but never the same kind 3 times in a row when the level has more than one kind */
@@ -389,7 +390,7 @@
       if (FROM) $('#back').onclick = function () { hush(); window.parent.postMessage('half-done', location.origin); };
       else { if (nx) $('#nx').onclick = function () { start(nx.id); }; $('#street').onclick = map; $('#redo').onclick = function () { start(R.lv); }; }
     };
-    if (K) K.payoff({ bg: PIC.table, alt: 'A braided challah on a silver tray on the Shabbos table', line: stars === 3 ? 'Every family has fair pieces. Good Shabbos!' : 'The orders are out. Good Shabbos!', stars: stars, go: 'Next', onDone: card });
+    if (K) K.payoff({ bg: PIC.table, alt: 'Two boys at the Shabbos table, candles lit, each tasting kugel from a different pan', line: stars === 3 ? 'Every family has fair pieces. Good Shabbos!' : 'The orders are out. Good Shabbos!', stars: stars, go: 'Next', onDone: card });
     else card();
   }
 

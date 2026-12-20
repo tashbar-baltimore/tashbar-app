@@ -120,7 +120,7 @@
       ['wholes', 6, 6, 'Moshe wants 6/6 of a tray. Send whole trays.', '6/6: all 6 sixths of one tray. <b>1 whole tray</b>.'],
       ['wholes', 3, 9, 'The yeshiva wants 9/3 of a tray. Send whole trays.', '9/3: 9 thirds, 3 in each tray. <b>3 whole trays</b>.'],
       ['wholes', 2, 4, 'Avi wants 4/2 of a tray. Send whole trays.', '4/2: 4 halves, 2 in each tray. <b>2 whole trays</b>.'],
-      ['wholes', 4, 12, 'The big kiddush wants 12/4 of a tray. Send whole trays.', '12/4: 12 fourths, 4 in each tray. <b>3 whole trays</b>.'],
+      ['wholes', 4, 12, 'The yeshiva lunch wants 12/4 of a tray. Send whole trays.', '12/4: 12 fourths, 4 in each tray. <b>3 whole trays</b>.'],
       ['wholes', 8, 8, 'Chaim wants 8/8 of a tray. Send whole trays.', '8/8: all 8 eighths of one tray. <b>1 whole tray</b>.'],
       ['wholes', 6, 12, 'Rabbi Stern wants 12/6 of a tray. Send whole trays.', '12/6: 12 sixths, 6 in each tray. <b>2 whole trays</b>.']
     ] },
@@ -160,11 +160,16 @@
     name: ['Count all the pieces: that is the bottom number.', 'Count the dark pieces in the box: that is the top number.', 'Set the top and the bottom, then label the box.'],
     same: ['Look how much of each pan is dark.', 'Cut the big pieces in your head: 1/2 is 2/4.', 'The same amount? Ring Same! If not, give the bigger.'],
     share: ['Give one roll to each plate.', 'Go around again and again.', 'Stop when the tray is empty. Every plate has the same.'] };
+  /* REV3 (suspense): the last level, the Erev Shabbos rush. The gabbai's list mixes every kind of order from Grade 2 and 3; it plays
+     as a rush from the first order (the clock is late, boss music) and ends with its own two-part kiddush. */
+  var take = function (id, ix) { var l = L.filter(function (x) { return x.id === id; })[0]; return ix.map(function (i) { return l.items[i].slice(); }); };
+  L.push({ id: 'B4', skill: 'BAKE.FINAL.L4', lesson: 'g3-math/frac3d', name: 'The Erev Shabbos rush', boss: true, words: NM2,
+    items: [].concat(take('B2', [1, 4]), take('B3E', [0, 5]), take('B3', [2, 6]), take('B3B', [3, 11]), take('B3C', [2, 6]), take('B3D', [4, 8])) });
   /* M5-REV2: the kiddush, the last order of every morning, is ONE order for the shul in two parts (never another customer's name).
      Its two items sit at the end of items (l.kid holds their places); they are never used as an ordinary or review order. */
   var KD = {
-    B1: [['cut', 4, "The shul's kiddush cake! Cut it in quarters for the tables.", 'Quarters are <b>4 equal parts</b>: one cut down the middle, one across.'],
-      ['box', 4, 1, "Now box 1 quarter of the kiddush cake for the Rav's table.", 'The cake is in 4 equal parts. <b>One part</b> is one quarter.']],
+    B1: [['cut', 4, "The shul's kiddush pie! Cut it in quarters for the tables.", 'Quarters are <b>4 equal parts</b>: one cut down the middle, one across.'],
+      ['box', 4, 1, "Now box 1 quarter of the kiddush pie for the Rav's table.", 'The pie is in 4 equal parts. <b>One part</b> is one quarter.']],
     B2: [['cut', 3, "The shul's kiddush pie! Cut it in thirds.", 'Thirds are <b>3 equal parts</b>. Cut from the middle out, 3 times, evenly.'],
       ['share', 12, 4, 'Now 12 rolls for the 4 kiddush tables. Share them fairly.', 'Fair shares are <b>the same</b>: 3 rolls on each plate.']],
     B3E: [['tray', 6, 5, "The shul's kiddush honey cake: box 5/6 of it.", 'The bottom, <b>6</b>: cut 6 equal pieces. The top, <b>5</b>: box 5 of them.'],
@@ -175,6 +180,8 @@
       ['same', [4, 6], [2, 3], 'The gabbai checks two kiddush pans. Give the bigger share, or ring Same!', '4/6 = 2/3: <b>the same</b> amount of kugel.']],
     B3C: [['wholes', 6, 18, "The shul's kiddush wants 18/6 of a tray. Send whole trays.", '18/6: 18 sixths, 6 in each tray. <b>3 whole trays</b>.'],
       ['wholes', 3, 3, "And 3/3 of a tray for the Rav's table. Send whole trays.", '3/3: all 3 thirds of one tray. <b>1 whole tray</b>.']],
+    B4: [['cut', 4, "The big Shabbos kiddush! Cut the pie in fourths.", 'Fourths are <b>4 equal parts</b>: one cut down the middle, one across.'],
+      ['box', 4, 3, 'Now box 3 fourths of the kiddush pie for the tables.', '3 fourths is <b>3 of the 4</b> equal parts.']],
     B3D: [['cmp', [5, 8], [7, 8], 'Kiddush table 1 needs the bigger share. Give it.', '7/8 is more than 5/8. Same bottom: <b>7 pieces beat 5</b>.'],
       ['cmp', [1, 4], [1, 6], 'Kiddush table 2 needs the bigger share too. Give it.', '1/4 is more than 1/6. Same top: <b>fourths are bigger than sixths</b>.']] };
   L.forEach(function (l) { var k = KD[l.id]; if (k) { l.kid = [l.items.length, l.items.length + 1]; l.items = l.items.concat(k); } });
