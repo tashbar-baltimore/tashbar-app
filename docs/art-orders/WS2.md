@@ -1,6 +1,6 @@
 # Picture order WS2-1: Level 2 Word Study, the pieces that grow in each unit's scene (21 pictures)
 
-**Status: SENT 2026-12-20 by seat WS2 (session_01MRZDZLtJgZ9PoWfU6i9Kno) to the HoS's image account, subject "Picture order WS2-1: Level 2 Word Study scene pieces (21 pictures)". Waiting for arrival in the Tashbar Art Inbox (issue #1489).**
+**Status: SENT 2026-12-20 by seat WS2 (session_01MRZDZLtJgZ9PoWfU6i9Kno) to the HoS's image account, subject "Picture order WS2-1: Level 2 Word Study scene pieces (21 pictures)". All 21 RECEIVED and in `art/pics/ws2-g-*.webp` (commit 909771796).**
 
 **What they are for:** in 2.0 Word Study Level 2 (`v2/app/g2-words/ws1.js` ... `ws30.js`), each unit keeps its own opening picture (`ws-u01-fishtank` ... `ws-u30-garden`, already in `art/`) as the big scene on every screen. With each first-try right answer one of these pieces is added to that scene (a fish swims into the tank, a suitcase is put on the cart). The plan for every unit: `docs/v2-all/pieces/word-study-WS2-HANDOFF.md`. Units whose piece is already in the library (leaf, footprint, hay, hoof, chair, cloud, coin, fruit, bubble, star) are not ordered again.
 

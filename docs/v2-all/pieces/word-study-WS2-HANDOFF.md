@@ -56,7 +56,12 @@ Notes:
 - `ws29` and `ws30` "builds" lines had "consonant + le" and "r-controlled vowels": now plain.
 - "vowel" stays: Level 2 teaches it in Unit 1 (a, e, i, o, u). When Unit 1 is rebuilt, its teach screen shows the five vowel letters with their pictures and the file gets `PLAIN-WORDS-TAUGHT: vowel, short, long, silent e`.
 
-## The exact next step
+## Progress (later 2026-12-20)
+- WS1's maker upgrade landed (`cfg.scene` with `at` and `places`, short try of 6, `cfg.reteach` as data); all 21 WS2-1 pictures arrived and are in `art/`.
+- **Unit 1 on its scene:** fish tank picture on every screen; sort piles on the calm left side; letter boxes on the tank's cabinet; fish swim into the tank (spread with `grows.at`); its own reteach (apple / igloo, hear the middle sound); every "vowel" line said plainly. `mistakes.js g2-words/ws1`: 0. Plays to Done at 1366 (3 stars) and 390 with misses (2 stars), 0 fails; the short try of 6 shows when the game is on (the test robot turns games off, so it plays the long practice). Off `mistakes-baseline.json`. Fresh review: see `docs/v2-all/reviews/` (pending).
+- What the maker can do today: spell on a thing in the scene (`at`) and sort onto places (`places`). The other acts in the table (fill the gap, fix the letter, split, snap parts) are not in the maker yet: each unit uses the nearest of the two until WS1 (or this seat, once, in the maker) adds them.
+
+## The exact next step (old, kept for the record)
 1. `git fetch origin claude/v2-all` and look whether WS1's maker upgrade landed (`git log origin/claude/v2-all -- v2/app/g2-words/ws-unit.js`; WS1 HANDOFF). Not yet: keep doing what does not wait (check arrivals for WS2-1 in the Art Inbox / issue #1489; add each arrival to `art/` with a catalog row).
 2. When it lands: build Unit 1 (`ws1.js`) on it from the table above (scene, grows, act, reteach, short try of 6); `mistakes.js g2-words/ws1` 0; play it at 1366x768 and 390x844 with misses; fresh review (feel, pair 4+); take it off `mistakes-baseline.json`. Then the units in order.
 
@@ -65,8 +70,11 @@ Notes:
 - Only small growing pieces are ordered (21), one order, the WS-WORDS-1 style: cheaper than new scenes and they fit pictures already in the library.
 
 ## Open problems
-- WS2-1 pictures not yet arrived.
-- WS1 maker upgrade not yet landed.
+- Unit 1 fresh review (feel, pair) not yet on record.
+- The richer acts need the maker (see Progress).
+
+## The exact next step (now)
+Unit 2 (`ws2.js`): look at `ws-u02-lamb.webp`, set `scene` (places for e / o / u, `at` on the tub, towels on the fence), its reteach (egg, ox, up), check, play, look, baseline; then Units 3, 4 ... in order, the same way.
 
 ## How to run the checks
 - `node docs/v2-all/program/mistakes.js g2-words/ws<N>`
