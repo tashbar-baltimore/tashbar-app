@@ -301,6 +301,24 @@
     'grammar/g3-51': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.37', does: 'find the pronoun' },
     'grammar/g3-52': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.38', does: 'the pronoun that matches its noun, and capital I' },
     'grammar/g3-53': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.39', does: 'one or more than one pronoun' },
+    'grammar/g3-7': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.05', does: "pull the lever of the subject" },
+    'grammar/g3-8': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.06', does: "is the yellow part the whole subject?" },
+    'grammar/g3-54': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.40', does: "the doer: he, I, we, they, it" },
+    'grammar/g3-55': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.41', does: "after the action: me, him, us, them" },
+    'grammar/g3-56': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.42', does: "he climbs, they climb" },
+    'grammar/g3-57': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.43', does: "whose: my, his, its, our, their" },
+    'grammar/g3-58': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.44', does: "mine, ours, himself, themselves" },
+    'grammar/g3-59': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.45', does: "we're, I'll, he's, they've" },
+    'grammar/g3-60': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.46', does: "its or it's, their or they're, your or you're" },
+    'grammar/g3-62': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.48', does: "a, an or the" },
+    'grammar/g3-64': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.49', does: "taller than, the tallest of all" },
+    'grammar/g3-65': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.50', does: "bigger, nicer, funniest: spell it right" },
+    'grammar/g3-66': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.51', does: "what kind, or how: quick or quickly" },
+    'grammar/g3-67': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.52', does: "does it tell where, or when?" },
+    'grammar/g3-68': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.53', does: "ran faster, ran the fastest" },
+    'grammar/g3-69': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.54', does: "more careful, the most careful" },
+    'grammar/g3-70': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.55', does: "pull the lever of the preposition" },
+    'grammar/g3-71': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.56', does: "is the yellow part the whole phrase?" },
     'grammar/g3-34': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.26', does: 'how each verb adds -ed: just -ed, only -d, double it, or y to i' },
     'grammar/g3-4': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.03', does: 'command, fragment or statement: who and when' },
     'grammar/g3-5': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.04', does: 'question or exclamation: the word order decides the end mark' },
@@ -342,10 +360,11 @@
     'grammar/g4-25': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.24', does: 'describing words: find the adjective' },
     /* Grade 3 Math, times and divide facts -> The Sky Bridges (v2/app/games/sky-bridges, levels by rung in its bank.js) */
     'g3-math/div1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.07', does: 'share or make groups' },
-    'g3-math/times1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.04', does: 'times 0, 1, 2, 5 and 10' },
-    'g3-math/times2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.05', does: 'times 3, 4 and 6' },
-    'g3-math/times3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.06', does: 'times 7, 8 and 9' },
-    'g3-math/times4': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.01', does: 'every times fact to 10 × 10' },
+    /* the times lessons -> The Fruit Cart (row C-FOCUS, HoS 2026-12-20: the first focus-training game; v2/app/games/focus-cart) */
+    'g3-math/times1': { game: 'focus-cart', name: 'The Fruit Cart', skill: 'MATH.OPS.L04.04', does: 'catch times 0, 1, 2, 5 and 10' },
+    'g3-math/times2': { game: 'focus-cart', name: 'The Fruit Cart', skill: 'MATH.OPS.L04.05', does: 'catch times 3, 4 and 6' },
+    'g3-math/times3': { game: 'focus-cart', name: 'The Fruit Cart', skill: 'MATH.OPS.L04.06', does: 'catch times 7, 8 and 9' },
+    'g3-math/times4': { game: 'focus-cart', name: 'The Fruit Cart', skill: 'MATH.OPS.L04.01', does: 'catch every times fact to 10 × 10' },
     'g3-math/div2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.02', does: 'divide facts' },
     'g3-math/sq1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.11', does: 'square facts' },
     'g3-math/div3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.02', does: 'divide by 2, 5 and 10' },
@@ -504,6 +523,7 @@
     'word-tower': { name: 'The Word Tower', pic: '/pics/core-c45-b5-cover.webp', alt: 'A lighthouse on iron legs in a stormy bay at night' },
     'market': { name: 'Market Street', pic: '/pics/g1-market-square-bg.webp', alt: 'A market square with fruit stalls under striped awnings' },
     'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' },
+    'focus-cart': { name: 'The Fruit Cart', pic: '/pics/g1-harvest-market-bg.webp', alt: 'A farm market with crates of fruit and a wooden cart' },
     'bakery': { name: 'The Bakery', pic: '/pics/core-c45-p-bakery.webp', alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery' }
   };
   /* the family's game when nothing names one (a lesson builder fills `game` in its data; this is only the safety net) */
@@ -568,19 +588,42 @@
       f.addEventListener('load', function () { clearTimeout(timer); timer = setTimeout(showX, 360000); });
       /* the day's round (BLEND, PROMPT-V6 3.4): from the day, the game ends after one fixed round and hands back, whatever level he is on */
       var inDay = !!(DAY.back() || window.HALF_DAY), rt = null;
-      if (inDay) rt = setTimeout(function () {
+      var roundEnd = function () {
         var c = document.createElement('div'); c.className = 'half-round';
         c.style.cssText = 'position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(13,26,51,.72);font-family:Andika,system-ui,sans-serif';
         c.innerHTML = '<div style="background:#fffdf6;border-radius:22px;padding:26px 30px;text-align:center;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,.35)"><p style="font-size:28px;font-weight:800;margin:0 0 6px;color:#3550a0">Great playing!</p><p style="font-size:20px;margin:0 0 18px">That is today\u2019s round.</p><button type="button" class="half-roundgo" style="font:800 24px Andika,system-ui,sans-serif;border:0;border-radius:18px;padding:14px 34px;background:linear-gradient(#ffd34d,#f4b400);color:#3a2400;box-shadow:0 5px 0 #a67400;cursor:pointer">Day done</button></div>';
-        d.appendChild(c); c.querySelector('button').onclick = close; }, (window.HALF_ROUND_MS || ROUND));
+        d.appendChild(c); c.querySelector('button').onclick = close; };
+      if (inDay) rt = setTimeout(roundEnd, (window.HALF_ROUND_MS || ROUND));
       var close = function () {
         clearTimeout(timer); clearTimeout(rt); window.removeEventListener('message', open); open = null; d.remove();
         try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (y) {}
         if (onClose) onClose();
       };
       x.onclick = close;
+      /* THE SEND-BACK (F4, seat F-LOOP): the game says {half:'reteach', mistake, skill, line} when he made the same mistake twice.
+         The game steps aside (hidden, waiting where he was), the lesson teaches that mistake (HALF.reteach, by default PV.reteachFor),
+         then the game shows again and hears {half:'resume'}. A page with no teaching answers {half:'resume', none:true} (the game's own steps). */
+      var tell = function (m) { try { f.contentWindow.postMessage(m, location.origin); } catch (y) {} };
+      var roundLeft = inDay ? (window.HALF_ROUND_MS || ROUND) : 0, roundAt = Date.now();
       open = function (e) {
-        if (e.source !== f.contentWindow || e.data !== 'half-done') return;
+        if (e.source !== f.contentWindow) return;
+        var m = e.data;
+        if (m && typeof m === 'object' && m.half === 'reteach') {
+          var teach = window.HALF.reteach || (window.PV && window.PV.reteachFor);
+          if (typeof teach !== 'function') { tell({ half: 'resume', none: true }); return; }
+          tell({ half: 'reteach-ok' });
+          if (rt) { clearTimeout(rt); roundLeft = Math.max(60000, roundLeft - (Date.now() - roundAt)); rt = null; }   /* the day's round waits while he learns */
+          clearTimeout(timer); d.style.visibility = 'hidden';
+          try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (y) {}
+          teach({ mistake: String(m.mistake || ''), skill: String(m.skill || ''), line: String(m.line || '') }, function () {
+            if (!d.parentNode) return;
+            d.style.visibility = ''; timer = setTimeout(showX, 360000);
+            if (inDay && !rt) { roundAt = Date.now(); rt = setTimeout(roundEnd, roundLeft); }
+            tell({ half: 'resume' });
+          });
+          return;
+        }
+        if (m !== 'half-done') return;
         close();
       };
       window.addEventListener('message', open);

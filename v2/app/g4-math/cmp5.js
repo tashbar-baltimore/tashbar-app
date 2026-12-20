@@ -1,107 +1,161 @@
 /* v2/app/g4-math/cmp5.js: Grade 4 Math, times as many: compare with the bar model (MATH.OPS.L05.04; 4.OA.A.1-2, the 1.0 ladder).
-   I can use a bar model to solve "times as many". Builds on g4-math expr5 (expressions) and fact12 (facts to 12).
-   Story: kugel for a sheva brachos. Kind `barq` with rows: each box is the same size, so "3 times as many" is 3 boxes.
-   Big moment: five kugel orders, each a bar model he reads, picks the sign for and works out. Part two: The Sky Bridges, level TA. Shared pieces: g4.js. */
+   I can solve "times as many" with same-size boxes. Builds on g4-math fact12 (facts to 12) and expr5 (expressions).
+   TEACH, PRACTICE, DEEPEN (seat L-45, 2026-12-20; docs/TEACH-PRACTICE-DEEPEN.md 1b): the lesson only teaches and checks; The Sky
+   Bridges (level TA) does the practice.
+   The Grade 4 times unit world: Tzvi Hirsch's bakery (fact12 rows of rolls, fact5 equal rows). Here: kugel pans for a simcha.
+   Two lanes on the tray, Tzvi's and Abba's. Tzvi's pans sit in one box. "Abba has 3 times as many" = Abba's lane gets 3 boxes the
+   same size as Tzvi's (he puts them). "Abba has 12, 3 times as many as Tzvi" = he shares 12 pans into 3 boxes, one round at a time.
+   "3 more than" = 3 single pans, not boxes. The boxes ARE the bar model, made of real pans.
+   PLAIN-WORDS-TAUGHT: times as many (taught first with the boxes).
+   The mistake taught head-on (in the check): Eli read "4 more than 6" as 4 times as many and said 24; he builds what Abba really has.
+   Teach it again, another way (L.reteach): the same boxes with numbers in them, no pans: 5 | 5 | 5 = 15, and 15 ÷ 3 = 5 back.
+   Art: bake-counter-wide (scene), bake-kugel-pan (each pan). The tray and the boxes are plain helpers until order L45-BAKE. */
 (function () {
   var R = PV.rnd, B = G4.big;
-  var PIC = { scene: '/pics/core-math-ops0504-today.webp', alt: 'Boys compare one kugel pan on one side with a row of kugel pans on the other', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var PAN = '/pics/bake-kugel-pan.webp';
+  var SCENE = { pic: '/pics/bake-counter-wide.webp', alt: 'A warm bakery counter with shelves of challah, a glass case of rugelach and a big tray in front', work: true };
+  var END = { pic: '/pics/bake-shabbos-street.webp', alt: 'Men and boys walk home on Friday with white bakery boxes and challah while the bakery window glows' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
-  var NM = [['Eli', 'Avi'], ['Shloimy', 'Mendy'], ['Yossi', 'Baruch'], ['Dovi', 'Akiva'], ['Zevi', 'Hillel']];
-  var rep = function (v, k) { var a = []; for (var i = 0; i < k; i++) a.push(v); return a; };
-  var I = {
-    /* find the bigger amount: k boxes of v */
-    big: function (k, v, nm) { k = k || R(2, 6); v = v || R(3, 12); nm = nm || PV.pick(NM);
-      return { kind: 'barq', rows: [[nm[0], [v], ''], [nm[1], rep(v, k), 'n']], op: '×', a: k, b: v, n: k * v, say: nm[1] + ' has ' + k + ' times as many as ' + nm[0] + '. Find n.', short: k + ' times as many as ' + v,
-        why: k + ' same boxes of ' + v + ': n = ' + k + ' × ' + v + ' = <b>' + k * v + '</b>.' }; },
-    /* find the smaller amount: the big one is k boxes, all n */
-    small: function (k, v, nm) { k = k || R(2, 6); v = v || R(3, 12); nm = nm || PV.pick(NM);
-      return { kind: 'barq', rows: [[nm[0], ['n'], ''], [nm[1], rep('n', k), k * v]], op: '÷', a: k * v, b: k, n: v, say: nm[1] + ' has ' + k * v + '. That is ' + k + ' times as many as ' + nm[0] + '. Find n.', short: k * v + ' is ' + k + ' times n',
-        why: k * v + ' is ' + k + ' same boxes. One box: ' + k * v + ' ÷ ' + k + ' = <b>' + v + '</b>.' }; },
-    /* how many times as many? */
-    times: function () { var k = R(2, 9), v = R(3, 9), nm = PV.pick(NM);
-      return { kind: 'pad', n: k, say: nm[1] + ' has ' + k * v + '. ' + nm[0] + ' has ' + v + '. How many times as many?', show: Q(k * v + ' = ? × ' + v), short: k * v + ' is ? times ' + v,
-        why: 'How many ' + v + 's make ' + k * v + '? ' + k * v + ' ÷ ' + v + ' = <b>' + k + '</b>. So ' + k + ' times as many.' }; },
-    /* times as many, or more than? Every choice uses the same two numbers */
-    which: function () { var k = R(3, 6), v = R(7, 12), nm = PV.pick(NM), more = R(0, 1), right = more ? v + ' + ' + k + ' = ' + (v + k) : k + ' × ' + v + ' = ' + k * v;
-      return G4.shuf({ kind: 'pick', say: 'Which finds what ' + nm[1] + ' has?', show: '<div class="tstory">' + nm[0] + ' has ' + v + '. ' + nm[1] + ' has ' + (more ? k + ' more than ' + nm[0] : k + ' times as many as ' + nm[0]) + '.</div>',
-        opts: [right, more ? k + ' × ' + v + ' = ' + k * v : v + ' + ' + k + ' = ' + (v + k), v + ' − ' + k + ' = ' + (v - k)], right: 0, n: right, short: more ? k + ' more than ' + v : k + ' times as many as ' + v,
-        why: (more ? k + ' more: add ' + k + '. ' : k + ' times as many: ' + k + ' same boxes of ' + v + '. ') + '<b>' + right + '</b>.' }); },
-    /* say it as an equation */
-    eq: function () { var k = R(3, 9), v = R(3, 9), right = k * v + ' = ' + k + ' × ' + v;
-      return G4.shuf({ kind: 'pick', say: 'Which says it?', show: '<div class="tstory">' + k * v + ' is ' + k + ' times as many as ' + v + '.</div>', opts: [right, k * v + ' = ' + k + ' + ' + v, v + ' = ' + k + ' × ' + k * v], right: 0, n: right, short: 'equation ' + right,
-        why: k + ' times as many as ' + v + ' is ' + k + ' × ' + v + ': <b>' + right + '</b>.' }); }
+
+  /* THE TRAY: two lanes. o = { t: Tzvi's box (count, or '?'), boxes: [counts] in Abba's lane, loose: single pans in Abba's lane,
+     nums: true (numbers in the boxes, no pans: the reteach), tags: show the totals, sum } */
+  var css = function () { if ($('#kgcss')) return; var s = document.createElement('style'); s.id = 'kgcss'; s.textContent =
+    '.kg-tray{position:absolute;left:3%;right:3%;top:27%;bottom:2.5%;background:rgba(255,248,232,.93);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.25)}' +
+    '.kg-lane{position:absolute;left:4.5%;font:900 clamp(10px,1.4vw,18px)/1 system-ui,sans-serif;color:#5a3000;transform:translateY(-50%)}' +
+    '.kg-box{position:absolute;border:2.5px dashed #2d6cdf;border-radius:10px;background:rgba(220,235,255,.55);transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,1fr);place-items:center;padding:1.5% .5%;box-sizing:border-box}' +
+    '.kg-box.q{border-color:#e0452b;background:rgba(255,225,215,.6)}.kg-box.new{animation:kgin .35s ease-out}.kg-box img{width:92%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}' +
+    '.kg-box b{grid-column:1/-1;font:900 clamp(14px,2.4vw,30px)/1 system-ui,sans-serif;color:#1b4fa8}.kg-box.q b{color:#e0452b}' +
+    '.kg-one{position:absolute;transform:translateY(-50%);filter:drop-shadow(0 0 3px #ff8a00)}' +
+    '.kg-t{position:absolute;transform:translateY(-50%);font:900 clamp(11px,1.5vw,20px)/1 system-ui,sans-serif;color:#7a3e00;background:#ffe6a8;border-radius:8px;padding:3px 6px}' +
+    '.kg-sum{position:absolute;left:4%;top:13%;font:900 clamp(13px,2vw,26px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.82);border-radius:10px;padding:5px 10px}' +
+    '.kg-pile{position:absolute;right:4%;top:8%;font:900 clamp(12px,1.6vw,20px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.82);border-radius:10px;padding:5px 9px;display:flex;align-items:center;gap:6px}.kg-pile img{width:clamp(22px,4vw,48px)}' +
+    '.kg-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.kg-btns button{font:800 19px system-ui,sans-serif;padding:10px 14px;border-radius:14px;border:2px solid #c9a46a;background:#fff8e8;cursor:pointer}' +
+    '@keyframes kgin{from{transform:translateY(-50%) scale(.6);opacity:0}to{transform:translateY(-50%);opacity:1}}';
+    document.head.appendChild(s); };
+  var BW = 13.2, PW = 5.6;   /* a box's width and a single pan's width, in % of the scene */
+  var boxH = function (o) { var w = '<div class="kg-box' + (o.q ? ' q' : '') + (o.fresh ? ' new' : '') + '" style="left:' + o.x + '%;top:' + o.y + '%;width:' + BW + '%;height:' + o.h + '%">';
+    if (o.nums || o.q) return w + '<b>' + (o.q ? '?' : o.c) + '</b></div>';
+    for (var i = 0; i < o.c; i++) w += '<img src="' + PAN + '" alt="">'; return w + '</div>'; };
+  var tray = function (o) {
+    var host = $('#pvspots'); if (!host) return; css();
+    var TY = 42, AY = 76, H = 26, X = 15, h = '<div class="kg-tray"></div><span class="kg-lane" style="top:' + TY + '%">Tzvi</span><span class="kg-lane" style="top:' + AY + '%">Abba</span>';
+    if (o.t != null) h += boxH({ x: X, y: TY, h: H, c: o.t, q: o.t === '?', nums: o.nums });
+    var boxes = o.boxes || [], x = X;
+    boxes.forEach(function (c, i) { h += boxH({ x: x, y: AY, h: H, c: c, q: c === '?', nums: o.nums, fresh: i === o.fresh }); x += BW + 1; });
+    for (var l = 0; l < (o.loose || 0); l++) { h += '<img class="kg-one" src="' + PAN + '" alt="" style="left:' + x + '%;top:' + AY + '%;width:' + PW + '%">'; x += PW + .6; }
+    if (o.tags && (boxes.length || o.loose)) { var tot = boxes.reduce(function (a, c) { return a + (+c || 0); }, 0) + (o.loose || 0); h += '<span class="kg-t" style="left:' + (x + .5) + '%;top:' + AY + '%">' + tot + '</span>'; }
+    if (o.tags && typeof o.t === 'number') h += '<span class="kg-t" style="left:' + (X + BW + 1.5) + '%;top:' + TY + '%">' + o.t + '</span>';
+    if (o.pile != null) h += '<div class="kg-pile"><img src="' + PAN + '" alt="">' + o.pile + ' to share</div>';
+    if (o.sum) h += '<div class="kg-sum">' + o.sum + '</div>';
+    host.innerHTML = h; if ($('#pvsc')) $('#pvsc').classList.add('asking');
   };
+
+  /* THE ACT on the tray, then he writes the number.
+     ask 'big': Tzvi has v, Abba k times as many: he puts boxes of v (k). Answer k × v.
+     ask 'small': Abba has T, k times as many as Tzvi: he shares T into k boxes, one round at a time. Answer v.
+     ask 'times': Abba has T, Tzvi v: he puts boxes of v until T. Answer k.
+     ask 'build': "k more than" or "k times as many": he chooses: + 1 box of v, or + 1 pan. Answer what Abba has. */
+  var act = function (o) {
+    var it = { kind: 'scene', act: true, drawn: 1, say: o.say, show: o.show, short: o.short, why: o.why, pay: o.pay, n: o.n };
+    it.draw = function (sc, head, finish, quiet) {
+      var boxes = [], loose = 0, left = o.T, padOn = false;
+      if (o.ask === 'small') for (var i = 0; i < o.k; i++) boxes.push(0);
+      var btns = o.ask === 'small' ? [['sh', 'Share one round']] : o.ask === 'build' ? [['bx', 'Put a box of ' + o.v], ['pn', 'Put 1 pan'], ['un', 'Take back']] : [['bx', 'Put a box of ' + o.v]];
+      PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + '<div class="kg-btns" id="kgb">' + btns.map(function (b) { return '<button data-kg="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div>' +
+        '<div class="runline" id="rl"></div><p class="hline" id="kgq" hidden>' + o.q + '</p><div id="kgp" hidden></div>');
+      var tot = function () { return boxes.reduce(function (a, c) { return a + c; }, 0) + loose; };
+      var ready = function () { return o.ask === 'big' ? boxes.length === o.k : o.ask === 'small' ? left === 0 : o.ask === 'times' ? tot() >= o.T : boxes.length + loose > 0; };
+      var draw = function (fresh) {
+        tray({ t: o.ask === 'small' ? (left ? '?' : boxes[0]) : o.v, boxes: boxes, loose: loose, tags: !quiet, fresh: fresh, pile: o.ask === 'small' ? left : null });
+        $('#rl').innerHTML = quiet ? '' : o.ask === 'small' ? (left < o.T ? 'Each box has ' + boxes[0] + '.' : 'Tap to put 1 pan in each box.') : (boxes.length || loose ? 'Abba has ' + tot() + '.' : '');
+        if (ready() && !padOn) { padOn = true; $('#kgq').hidden = false; $('#kgp').hidden = false; }
+      };
+      $$('#kgb button').forEach(function (b) { b.onclick = function () { var k = b.dataset.kg;
+        if (k === 'sh') { if (!left) { PV.info('All shared.'); return; } for (var i = 0; i < o.k; i++) boxes[i]++; left -= o.k; }
+        else if (k === 'bx') { if (o.ask === 'big' && boxes.length >= o.k) { PV.info('That is ' + o.k + ' boxes already.'); return; } if (o.ask === 'times' && tot() >= o.T) { PV.info('Abba has ' + o.T + ' already.'); return; } if (boxes.length + loose >= 6) { PV.info('That is a lot! Take one back.'); return; } boxes.push(o.v); }
+        else if (k === 'pn') { if (boxes.length + loose >= 9) { PV.info('That is a lot! Take one back.'); return; } loose++; }
+        else if (k === 'un') { if (loose) loose--; else if (boxes.length) boxes.pop(); }
+        STAGE.tone([[480 + tot() * 12, .05, .08, 'triangle']]); draw(k === 'bx' ? boxes.length - 1 : -1); }; });
+      PV.pad($('#kgp'), function (val, el) { $$('#kgb button').forEach(function (x) { x.style.pointerEvents = 'none'; }); finish(val === it.n, val, el, it.why); }, 3);
+      draw();
+    };
+    it.auto = function (wrong) {
+      var tap = function (k, n) { for (var i = 0; i < n; i++) $('[data-kg="' + k + '"]').click(); };
+      if (o.ask === 'big') tap('bx', o.k); else if (o.ask === 'small') tap('sh', o.T / o.k); else if (o.ask === 'times') tap('bx', o.T / o.v);
+      else if (o.more) tap('pn', o.k); else tap('bx', o.k);
+      String(wrong ? it.n + 1 : it.n).split('').forEach(function (d) { $('#kgp [data-k="' + d + '"]').click(); }); $('#kgp [data-k="ck"]').click();
+    };
+    return it;
+  };
+  var I = {
+    big: function (k, v) { k = k || R(2, 5); v = v || R(2, 6); return act({ ask: 'big', k: k, v: v, n: k * v, say: 'Tzvi has ' + v + ' pans. Abba has ' + k + ' times as many.', show: Q(k + ' × ' + v + ' = ?'), q: 'How many pans does Abba have?',
+      short: k + ' times as many as ' + v, pay: k * v + ' pans!', why: k + ' boxes of ' + v + ': ' + k + ' × ' + v + ' = <b>' + k * v + '</b>.' }); },
+    small: function (k, v) { k = k || R(2, 4); v = v || R(2, 6); var T = k * v; return act({ ask: 'small', k: k, v: v, T: T, n: v, say: 'Abba has ' + T + ' pans. That is ' + k + ' times as many as Tzvi.', show: Q(T + ' ÷ ' + k + ' = ?'), q: 'How many pans does Tzvi have?',
+      short: T + ' is ' + k + ' times n', pay: 'Tzvi has ' + v + '!', why: T + ' in ' + k + ' same boxes: ' + T + ' ÷ ' + k + ' = <b>' + v + '</b> in each. Tzvi has one box.' }); },
+    times: function () { var k = R(2, 5), v = R(2, 6), T = k * v; return act({ ask: 'times', k: k, v: v, T: T, n: k, say: 'Abba has ' + T + ' pans. Tzvi has ' + v + '.', show: Q(T + ' = ? × ' + v), q: 'How many times as many?',
+      short: T + ' is ? times ' + v, pay: k + ' times!', why: 'Boxes of ' + v + ' until ' + T + ': ' + k + ' boxes. ' + T + ' ÷ ' + v + ' = <b>' + k + '</b>.' }); },
+    build: function (more, k, v, say) { k = k || R(2, 4); v = v || R(3, 6); var n = more ? v + k : k * v;
+      return act({ ask: 'build', more: more, k: k, v: v, n: n, say: say || 'Tzvi has ' + v + '. Abba has ' + (more ? k + ' more' : k + ' times as many') + '.', q: 'How many pans does Abba have?',
+        short: more ? k + ' more than ' + v : k + ' times as many as ' + v + ' (build)', pay: n + ' pans!',
+        why: more ? k + ' more: ' + k + ' single pans. ' + v + ' + ' + k + ' = <b>' + n + '</b>.' : k + ' times as many: ' + k + ' boxes of ' + v + '. ' + k + ' × ' + v + ' = <b>' + n + '</b>.' }); },
+    eli: function () { var v = R(5, 6), k = 4; return I.build(true, k, v, 'Tzvi has ' + v + '. Abba has 4 more. Eli says ' + k * v + '. Build it.'); }
+  };
+
+  /* "Watch me" on the tray: each step sets the tray and says one short line */
+  var watch = function (sc, title, steps) {
+    PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
+    var k = 0, step = function () {
+      if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; }
+      var s = steps[k++]; $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line); STAGE.tone([[560, .05, .08, 'triangle']]);
+      s.tags = s.tags !== false; tray(s); setTimeout(step, 1500); };
+    $('#nav').innerHTML = ''; setTimeout(step, 400);
+  };
+
   var LEVELS = [
-    { name: 'Level 1: find the bigger one', n: 4, gen: function (k) { return [function () { return I.big(); }, I.eq, function () { return I.big(); }, I.which][k](); } },
-    { name: 'Level 2: find the smaller one', n: 4, gen: function (k) { return [function () { return I.small(); }, function () { return I.big(); }, function () { return I.small(); }, I.which][k](); } },
-    { name: 'Level 3: how many times?', n: 4, gen: function (k) { return [I.times, function () { return I.small(); }, I.times, I.eq][k](); } }
+    { name: 'Times as many', n: 2, gen: function (k) { return k ? I.small() : I.big(); } },
+    { name: 'How many times?', n: 2, gen: function (k) { return k ? I.build(R(0, 1) === 1) : I.times(); } },
+    { name: 'More, or times?', n: 2, gen: function (k) { return k ? I.big(R(3, 5), R(4, 6)) : I.build(R(0, 1) === 1); } }
   ];
-  var checkSet = function () { return [I.big(), I.small(), I.which(), I.times(), I.eq(), I.small()]; };
+  var checkSet = function () { return [I.big(), I.small(), I.times(), I.build(false), I.build(true), I.eli()]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Kugel for the simcha', run: function (sc) {
-    PV.show(sc, STAGE.say('Kugel for the <em>sheva brachos</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>The Cohens bake 2 kugels.</p><p>The caterer bakes 4 times as many.</p><p>How many is that?</p></div></div>');
-    PV.next('Let\'s see');
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: <em>times as many</em>.') + '<p class="hline">Kugel for the simcha! Tzvi and Abba bake.</p>');
+    tray({ t: 3, boxes: [3, 3], tags: true }); PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Kugel for the simcha', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: '4 times as many as 2. Which is it?', show: '<div class="tstory">The Cohens bake 2 kugels. The caterer bakes 4 times as many.</div>', opts: ['2 and 4 more: 6 kugels', '4 groups of 2: 8 kugels', '4 less 2: 2 kugels'], right: 1, n: '8 kugels',
-      why: '4 times as many as 2 is 4 groups of 2: 4 × 2 = <b>8 kugels</b>.', pay: '8 kugels!' }, 'learn', PV.go);
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var a = R(3, 5), b = R(4, 8);
+    PV.ask(sc, { kind: 'pad', n: a * b, say: 'Warm-up. What is ' + a + ' × ' + b + '?', show: Q(a + ' × ' + b + ' = ?'), short: a + ' × ' + b, why: a + ' × ' + b + ' = <b>' + a * b + '</b>.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: times as many', run: function (sc) {
+    watch(sc, 'Tzvi has 5. Abba has <em>3 times as many</em>.', [
+      { t: 5, line: 'Tzvi has 5 pans. One box of 5.' }, { t: 5, boxes: [5], fresh: 0, line: '3 times as many: 3 boxes the same size.' },
+      { t: 5, boxes: [5, 5, 5], fresh: 2, line: '5, 10, 15.' }, { t: 5, boxes: [5, 5, 5], line: '3 × 5 = <b>15</b>. Abba has 15.', sum: '3 × 5 = 15' }]);
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    var it = { kind: 'expr', t: PV.X('−', 30, PV.X('×', 3, 6, 1)), n: 12, say: 'Warm-up! Work it out.', short: '30 − (3 × 6)', why: 'First 3 × 6 = 18. Then 30 − 18 = <b>12</b>.' }; it.pay = '12!'; PV.ask(sc, it, 'learn', PV.go);
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put one box for each time.', false]; PV.ask(sc, I.big(), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: share', run: function (sc) {
+    watch(sc, 'Abba has 12. That is <em>3 times as many</em> as Tzvi.', [
+      { t: '?', boxes: [0, 0, 0], pile: 12, line: '3 times as many: 3 same boxes.' }, { t: '?', boxes: [1, 1, 1], pile: 9, line: 'I share: 1 in each box.' },
+      { t: '?', boxes: [4, 4, 4], pile: 0, line: 'Again and again. 4 in each box.' }, { t: 4, boxes: [4, 4, 4], line: 'Tzvi has one box: <b>4</b>. 12 ÷ 3 = 4.', sum: '12 ÷ 3 = 4' }]);
   } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 9, say: 'Warm-up! What is 72 ÷ 8?', show: Q('72 ÷ 8 = ?'), why: '8 × 9 = 72: <b>9</b>.', pay: '9!' }, 'learn', PV.go);
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Share until no pans are left.', false]; PV.ask(sc, I.small(), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: more, or times?', run: function (sc) {
+    watch(sc, 'Tzvi has 5. <em>3 more</em>, or <em>3 times as many</em>?', [
+      { t: 5, loose: 3, line: '3 more: 3 single pans. 5 + 3 = <b>8</b>.', sum: '3 more: 8' },
+      { t: 5, boxes: [5, 5, 5], line: '3 times as many: 3 boxes. 3 × 5 = <b>15</b>.', sum: '3 times: 15' }]);
   } });
-  var bars = function (rows) { return '<div class="barq bqcmp">' + rows.map(function (r) { return '<div class="bqrow"><span class="bqn">' + r[0] + '</span><div class="bqbx">' + r[1].map(function (v) { var h = String(v).charAt(0) === '+'; return '<div class="bqp' + (h ? ' half' : '') + '">' + (v === 'n' ? '<b class="blet">n</b>' : h ? String(v).slice(1) : v) + '</div>'; }).join('') + '</div><span class="bqt">' + (r[2] !== '' ? '= ' + (r[2] === 'n' ? '<b class="blet">n</b>' : r[2]) : '') + '</span></div>'; }).join('') + '</div>'; };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: times as many', run: function (sc) {
-    G4.worked(sc, '<em>Times as many</em> means same-size boxes.', bars([['Eli', [6], ''], ['Avi', [6, 6, 6], 'n']]),
-      ['Eli has 6. That is one box.', 'Avi has 3 times as many: 3 boxes of 6.', 'The letter n stands for what we need: Avi\'s number.', 'n = 3 × 6 = 18. Avi has 18.'], 'n = 3 × 6 = 18.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: find one box', run: function (sc) {
-    G4.worked(sc, 'Know the big bar? <em>Divide</em> to find one box.', bars([['Yossi', ['n'], ''], ['Baruch', ['n', 'n', 'n', 'n'], 20]]),
-      ['Baruch has 20. That is 4 same boxes.', 'Each box is n.', 'n = 20 ÷ 4 = 5.', 'Yossi has 5. Check: 4 × 5 = 20.'], 'n = 20 ÷ 4 = 5.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: times or more?', run: function (sc) {
-    G4.worked(sc, '<em>3 times as many</em> is not <em>3 more</em>.', bars([['Eli', [6], ''], ['3 more', [6, '+3'], 9], ['3 times', [6, 6, 6], 18]]),
-      ['Eli has 6.', '3 more than 6: add. 6 + 3 = 9.', '3 times as many as 6: 3 boxes. 3 × 6 = 18.', 'Read the words. Then pick the sign.'], 'Times as many: ×. More than: +.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 same boxes of 7. Which sign?', false]; var it = I.big(5, 7, ['Shloimy', 'Mendy']); it.pay = '35!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Times as many: how many boxes?', true];
-    PV.ask(sc, { kind: 'who', say: 'Zevi has 5. Hillel has 4 times as many. Who\'s right?', show: B('4 times as many as 5'),
-      opts: [{ name: 'Dovid', say: '4 × 5 = 20: four 5s', pic: PIC.dovid }, { name: 'Chaim', say: '5 + 4 = 9', pic: PIC.chaim }, { name: 'Eli', say: '4 + 4 + 4 + 4 = 16', pic: PIC.eli }], right: 0,
-      why: '4 times as many is 4 boxes of 5: 4 × 5 = <b>20</b>. 5 + 4 is "4 more". Eli made groups of 4, not of 5.', pay: 'Dovid made 4 boxes!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['24 in 3 same boxes. One box is?', true]; PV.ask(sc, I.small(3, 8, ['Zevi', 'Hillel']), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['How many 6s make 42?', true];
-    PV.ask(sc, { kind: 'pad', n: 7, say: 'Akiva has 42. Dovi has 6. How many times as many?', show: Q('42 = ? × 6'), why: '42 ÷ 6 = <b>7</b>. 7 times as many.' }, 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five kugel orders: [who bakes less, who bakes more, k, one box, find the big (1) or the small (0)] */
-  var ORD = [['The Cohens', 'The caterer', 4, 3, 1], ['Bubby', 'The shul', 6, 4, 1], ['Mrs. Katz', 'The caterer', 3, 8, 0], ['The Levys', 'The hall', 5, 6, 0], ['Zeidy', 'The yeshiva', 9, 4, 1]], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Kugel orders', run: function bigRun(sc) {
-    var o = ORD[oi], nm = [o[0], o[1]]; window.__big = { ask: true }; STAGE.item();
-    var it = o[4] ? I.big(o[2], o[3], nm) : I.small(o[2], o[3], nm);
-    it.say = 'Order ' + (oi + 1) + ': find n.'; it.show = '<div class="tstory">' + (o[4] ? o[0] + (/^The .*s$/.test(o[0]) ? ' bake ' : ' bakes ') + o[3] + ' kugels. ' + o[1] + ' bakes ' + o[2] + ' times as many.' : o[1] + ' bakes ' + o[2] * o[3] + ' kugels. That is ' + o[2] + ' times as many as ' + o[0].replace(/^The /, 'the ') + '.') + '</div>'; it.pay = (o[4] ? o[2] * o[3] : o[3]) + ' kugels!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0] + ' and ' + o[1], slip: o[2] * o[3] + ' = ' + o[2] + ' × ' + o[3] }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
-      G4.bigHead(PIC.scene, PIC.alt, 'Five kugel orders. Read each bar.'));
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '8 times as many as 4 = 12 ?'),
-      opts: ['He did 8 × 4.', 'Nothing. It is right.', 'He added 8 more.'], right: 2, n: 'added',
-      why: '8 + 4 = 12 is "8 more". 8 times as many is 8 boxes of 4: 8 × 4 = 32.', pay: '8 boxes of 4!' }, 'learn', function () {
-      var it = I.big(8, 4, ['Eli', 'Avi']); it.say = 'Fix it. Avi has 8 times as many as Eli. Find n.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'expr', t: PV.X('×', PV.X('+', 4, 5, 1), 6), n: 54, say: 'Work it out. Tap the sign to do first.', short: '(4 + 5) × 6', why: 'First 4 + 5 = 9. Then 9 × 6 = <b>54</b>.' },
-      { kind: 'pad', n: 144, say: 'What is 12 × 12?', show: Q('12 × 12 = ?'), why: '12 × 10 = 120. 12 × 2 = 24. <b>120 + 24 = 144</b>.' },
-      { kind: 'col', op: '+', a: 48275, b: 36518, n: 84793, max: 6, say: 'Add in columns.', why: '48,275 + 36,518 = <b>84,793</b>.' },
-      { kind: 'pad', n: 600000, max: 6, say: 'Round 563,909 to the nearest hundred thousand.', show: B('563,909'), why: '563,909 is past 550,000, halfway: <b>600,000</b>.' },
-      I.big()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['More: single pans. Times: whole boxes.', false]; PV.ask(sc, I.build(true), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Times as many: <em>same-size boxes</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your kugel orders', home: 'Find something at home that is 2 times as long as your hand.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/core-math-ops0502-today.webp', 'A grandfather puts rugelach from a tray into small boxes for his grandsons']], id: 'g4-cmp5', skill: 'I can use a bar model to solve "times as many".', builds: 'Expressions with ( ), and facts to 12', grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
+  G4.done(S, { say: 'I can solve <em>times as many</em>!', pic: END.pic, alt: END.alt, title: 'Kugel for the simcha', home: 'Find something at home that is 2 times as long as your hand.' }, box);
+
+  /* TEACH IT AGAIN, ANOTHER WAY: the boxes with numbers in them, no pans */
+  var reteach = function (sc, back) {
+    PV.show(sc, STAGE.say('Now <em>another way</em>: numbers in boxes.') + '<ol class="demo" id="dmo"></ol>');
+    var steps = [{ line: 'Tzvi has 6. Write 6 in his box.', t: 6, nums: true }, { line: 'Abba has 3 times as many: 3 boxes of 6.', t: 6, boxes: [6, 6, 6], nums: true },
+      { line: '6 + 6 + 6 = 18. That is 3 × 6 = <b>18</b>.', t: 6, boxes: [6, 6, 6], nums: true, sum: '3 × 6 = 18' },
+      { line: 'Back the other way: 18 in 3 boxes. 18 ÷ 3 = <b>6</b>.', t: '?', boxes: [6, 6, 6], nums: true, sum: '18 ÷ 3 = 6' }], k = 0;
+    var one = function () { var s = steps[k++]; $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line); tray(s);
+      if (k < steps.length) PV.next('Next', one); else PV.next('Try again', function () { PV.ask(sc, I.big(), 'learn', function () { back(); }); }); };
+    one();
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, id: 'g4-cmp5', skill: 'I can solve "times as many" with same-size boxes.', builds: 'Facts to 12, and expressions', game: { game: 'sky-bridges', skill: 'MATH.OPS.L05.04', lv: 'TA' }, grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
 })();
