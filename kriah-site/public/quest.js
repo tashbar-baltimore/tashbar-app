@@ -16,7 +16,7 @@ let Q = null;   // the quest that is running
 
 /* o: {S (his state), day, name, save(now), start(it), clip(it, mark), onDone(result), onStop()} */
 async function play(o){
-  const Co = C(), i = o.ear ? 'ear:'+o.ear : Co.next ? Co.next(o.S) : Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!o.ear && Co.begin) Co.begin(o.S, L.id);   // THE ONE SYSTEM: a repair lesson first when one is due   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
+  const Co = C(), i = o.at!=null ? o.at : o.ear ? 'ear:'+o.ear : Co.next ? Co.next(o.S) : Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!o.ear && Co.begin) Co.begin(o.S, L.id);   // THE ONE SYSTEM: a repair lesson first when one is due   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
   const HT = root.KriahHeart; if(HT && !o.ear){   // HEART (heart.js): 3 he already has first, so he starts with "I can"; calm: fewer, bigger
     const rp = /^rep:/.test(String(i)) && o.S.sys && o.S.sys.repair, at = typeof i==='number' ? i : rp ? rp.lesson : Co.at(o.S); L.wins = HT.wins(o.S, o.day, at, L.review||[]); HT.visit(o.S, o.day);
     if(HT.calm(o.S)){ L.review = (L.review||[]).slice(0, 4); L.youdo = (L.youdo||[]).slice(0, 4); } }
