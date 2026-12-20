@@ -8,7 +8,6 @@ scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the fi
  places: [ { x: 60, y: 5, w: 15, h: 12, top: true }, { x: 76, y: 5, w: 15, h: 12, top: true }, { x: 91, y: 5, w: 15, h: 12, top: true } ],
  at: { x: 47, y: 30, w: 18 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
-build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 id: 'g8-ws7', skill: 'I can spell words from Greek: ph, ch and y.', builds: 'Unit 6: words from French', teams: 'ph|ch|y',
@@ -34,8 +33,7 @@ heart: [ ['psychology', 'Psychology is the study of the mind.'], ['pneumonia', '
 sortSay: 'Sort by the Greek spelling.', sortHint: 'Tap 🔊. Ph for f, ch for k, or y for short i?',
 hook: { label: 'Words from Greek', title: 'Some words came from Greece.', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
  pair: [ { text: 'The drum keeps the <b>rhythm</b>. Y says short i.', pic: '/pics/drum-set-drawing.webp', alt: 'A drawing of a set of drums with a big round drum in front and two metal cymbals' },
-         { text: 'A blue <b>crystal</b>. Y says short i.', pic: '/pics/game-crystal-flat.webp', alt: 'A blue crystal' } ],
- point: 'Greek words: f is ph, k is ch, and short i can be y.' },
+         { text: 'A blue <b>crystal</b>. Y says short i.', pic: '/pics/game-crystal-flat.webp', alt: 'A blue crystal' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The whole ___ sang together.</p>', opts: ['korus', 'chorus'], right: 1, n: 'ch',
  why: 'A Greek word: k is ch. <b>chorus</b>.', pay: 'chorus!' },
 teach: [
@@ -46,7 +44,7 @@ teach: [
 reteach: { way: 'Hear it, write the Greek letters', teach: [
  { title: 'f: <em>alphabet</em>.', parts: ['al', 'pha', 'bet'], notes: ['Alpha and beta: the first two Greek letters.', 'The f sound is <b>ph</b>.'], end: 'f in a Greek word: ph.' },
  { title: 'short i: <em>gym</em>.', parts: ['g', 'y', 'm'], notes: ['Say it: jim.', 'The short i is <b>y</b>.'], end: 'short i in a Greek word: y.' } ] },
-who: { kind: 'who', say: 'How do you spell "symbol"? Who\u2019s right?', show: '<p class="spsent">A plus sign is a ___ for add.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">A plus sign is a ___ for add.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'simbol' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'symbol' } ], right: 1, c: 'symbel',
  why: 'A Greek word: short i is y. <b>symbol</b>.', pay: 'Benny wrote y!', hint: 'Short i in a Greek word is y.' },
 we3: { w: 'orchestra', hint: 'Or, ches, then tra: k is ch.' },

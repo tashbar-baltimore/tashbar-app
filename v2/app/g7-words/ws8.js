@@ -33,8 +33,7 @@ heart: [ ['business', 'Abba runs a small business.'], ['aisle', 'Walk down the a
 sortSay: 'Sort by the quiet vowel.', sortHint: 'Say the family word: compose, grammatical, preside.',
 hook: { label: 'The quiet vowel', title: 'Make the quiet vowel loud.', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
  pair: [ { text: 'Two guitars play in <b>harmony</b>.', pic: '/pics/classical-guitar.webp', alt: 'A wooden guitar lying on its side' },
-         { text: 'He tells about a <b>memory</b> from long ago.', pic: '/pics/boy-on-bicycle.webp', alt: 'An old black and white photo of a smiling boy in a cap sitting on a bicycle' } ],
- point: 'You hear uh in memory. Say memorial: now you hear the o.' },
+         { text: 'He tells about a <b>memory</b> from long ago.', pic: '/pics/boy-on-bicycle.webp', alt: 'An old black and white photo of a smiling boy in a cap sitting on a bicycle' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Nouns and verbs are part of ___.</p>', opts: ['grammer', 'grammar'], right: 1, n: 'a',
  why: 'Say grammatical: you hear the a. <b>grammar</b>.', pay: 'grammar!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'a', title: 'Now <em>similar</em>.', parts: ['simil', 'a', 'r'], notes: ['The end says ur.', 'Say <b>similarity</b>: you hear an <b>a</b>.', 'Then <b>r</b>.'], end: 'similarity, similar: the a.' },
  { label: 'i', title: 'Now <em>president</em>.', parts: ['pres', 'i', 'dent'], notes: ['The middle says uh.', 'Say <b>preside</b>: you hear an <b>i</b>.', 'Then <b>dent</b>.'], end: 'preside, president: the i.' }
 ],
-who: { kind: 'who', say: 'How do you spell "popular"? Who’s right?', show: '<p class="spsent">Soccer is a ___ game.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Soccer is a ___ game.</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'populer' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'popular' } ], right: 1, c: 'popuyler',
  why: 'Say popularity: you hear the a. <b>popular</b>.', pay: 'Akiva said popularity!', hint: 'Say popularity.' },
 we3: { w: 'opposite', hint: 'Say oppose. Then spell opposite.' },

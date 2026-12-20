@@ -33,8 +33,7 @@ heart: [ ['guard', 'A guard stood at the gate.'], ['foreign', 'He speaks a forei
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear dict, scribe or script?',
 hook: { label: 'Say it, write it', title: 'One root, two spellings.', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
  pair: [ { text: 'Yoni will <b>describe</b> the game.', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni writes on his notepad' },
-         { text: 'Gavriel read his <b>description</b> of the game.', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel holds his clipboard' } ],
- point: 'Scribe and script both mean write. A doing word often has scribe: describe. Its thing word has script: description.' },
+         { text: 'Gavriel read his <b>description</b> of the game.', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel holds his clipboard' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Look up the word in the ___.</p>', opts: ['dicshonary', 'dictionary'], right: 1, n: 'dictionary',
  why: 'dict + ion + ary: <b>dictionary</b>.', pay: 'dictionary!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'scribe', title: 'Now <em>describe</em>.', parts: ['de', 'scribe'], notes: ['First part: <b>de</b>.', 'Root: <b>scribe</b>, to write. It ends in a silent e.'], end: 'de + scribe: describe. Write or tell what it is like.' },
  { label: 'script', title: 'Now <em>description</em>.', parts: ['de', 'script', 'ion'], notes: ['First part: <b>de</b>.', 'Root: <b>script</b>. A thing word uses script.', 'Ending: <b>ion</b>. Now it is a thing.'], end: 'de + script + ion: description.' }
 ],
-who: { kind: 'who', say: 'How do you spell "prescription"? Who’s right?', show: '<p class="spsent">Abba took the ___ to the drugstore.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Abba took the ___ to the drugstore.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'perscription' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'prescription' } ], right: 1, c: 'prescribtion',
  why: 'Pre comes first, and the thing word has script. <b>Prescription</b>.', pay: 'Benny used script!', hint: 'The thing word has script.' },
 we3: { w: 'manuscript', hint: 'It is manu, then script.' },

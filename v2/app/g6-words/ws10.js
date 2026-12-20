@@ -36,8 +36,7 @@ heart: [ ['tongue', 'Do not stick out your tongue.'], ['debt', 'He paid back his
 sortSay: 'Sort by the first part.', sortHint: 'Look at the next letter. Then pick con, com, col or cor.',
 hook: { label: 'Together', title: 'Con changes too.', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  pair: [ { text: 'A red string will <b>connect</b> the cards.', pic: '/pics/ws6-sc-archive.webp', alt: 'A red string links blank cards on a cork board' },
-         { text: 'The boys <b>compare</b> the photos.', pic: '/pics/ws6-sc-photowall.webp', alt: 'Boys look at a wall of school photos' } ],
- point: 'Con means with. Before b, m or p, write com. Before l, write col. Before r, write cor.' },
+         { text: 'The boys <b>compare</b> the photos.', pic: '/pics/ws6-sc-photowall.webp', alt: 'Boys look at a wall of school photos' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">I ___ stamps from many lands.</p>', opts: ['colect', 'collect'], right: 1, n: 'collect',
  why: 'col + lect: two l’s. <b>collect</b>.', pay: 'collect!' },
 teach: [
@@ -45,7 +44,7 @@ teach: [
  { label: 'col', title: 'Now <em>collide</em>.', parts: ['col', 'lide'], notes: ['The next letter is <b>l</b>.', 'Before l, write <b>col</b>. Keep both l’s.'], end: 'col + lide: collide.' },
  { label: 'cor', title: 'Now <em>correct</em>.', parts: ['cor', 'rect'], notes: ['The next letter is <b>r</b>.', 'Before r, write <b>cor</b>. Keep both r’s.'], end: 'cor + rect: correct.' }
 ],
-who: { kind: 'who', say: 'How do you spell "community"? Who’s right?', show: '<p class="spsent">Our ___ helps every family in need.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Our ___ helps every family in need.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'community' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'comunity' } ], right: 0, c: 'conmunity',
  why: 'The next letter is m, so com: com + mun + i + ty. <b>Community</b>, two m’s.', pay: 'Gavriel used the rule!', hint: 'Before m, write com.' },
 we3: { w: 'correspond', hint: 'It is cor, then respond.' },

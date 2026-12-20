@@ -33,8 +33,7 @@ heart: [ ['ocean', 'The ocean is deep.'], ['laugh', 'The joke made us laugh.'] ]
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Which root do you hear?',
 hook: { label: 'Earth and heat', title: 'More Greek roots.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  pair: [ { text: '<b>Geology</b> is the study of the earth.', pic: '/pics/earth-layers-cutaway.webp', alt: 'A drawing of the earth cut open to show the inside' },
-         { text: 'A <b>thermometer</b> measures heat.', pic: '/pics/core-math-num0701-today.webp', alt: 'Boys and their rebbe look at a thermometer outside' } ],
- point: 'Geo means earth. Logy means the study of. Bio means life. Meter means measure.' },
+         { text: 'A <b>thermometer</b> measures heat.', pic: '/pics/core-math-num0701-today.webp', alt: 'Boys and their rebbe look at a thermometer outside' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ says it is hot outside.</p>', opts: ['thermometor', 'thermometer'], right: 1, n: 'thermometer',
  why: 'thermo + meter: <b>thermometer</b>.', pay: 'thermometer!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'geo', title: 'Now <em>geography</em>.', parts: ['geo', 'graphy'], notes: ['Root: <b>geo</b>, earth. It starts with g.', 'Then <b>graph</b>, write, from Unit 1, and a y.'], end: 'geo + graph + y: geography. Writing about the earth.' },
  { label: 'meter', title: 'Now <em>speedometer</em>.', parts: ['speedo', 'meter'], notes: ['First: <b>speed</b> and a joining <b>o</b>.', 'Root: <b>meter</b>, measure. It ends in er.'], end: 'speed + o + meter: speedometer. It measures speed.' }
 ],
-who: { kind: 'who', say: 'How do you spell "geologist"? Who’s right?', show: '<p class="spsent">The ___ cracked open a rock to see inside.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ___ cracked open a rock to see inside.</p>',
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'geologist' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'jeologist' } ], right: 0, c: 'geologest',
  why: 'Geo starts with g, and a person who does it ends in ist. <b>Geologist</b>.', pay: 'Akiva kept the root!', hint: 'Geo means earth. It starts with g.' },
 we3: { w: 'barometer', hint: 'It is baro, then meter.' },

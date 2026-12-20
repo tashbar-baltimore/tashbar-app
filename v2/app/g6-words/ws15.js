@@ -9,7 +9,6 @@ scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a pr
  at: { x: 48, y: 85, w: 36 },
  grows: { pieces: ['/pics/ws6-cut-type.webp'], size: 6, n: 12, path: [[30,60],[70,60],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
-build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws15', skill: 'I can drop the silent e or keep it.', builds: 'Unit 14: ment, ity and ship', teams: 'ing|able|ful|ment|less|ly|ty',
 say: { hoping: 'hope, drop the e, + ing', making: 'make, drop the e, + ing', writing: 'write, drop the e, + ing', closing: 'close, drop the e, + ing', sharing: 'share, drop the e, + ing', smiling: 'smile, drop the e, + ing',
@@ -34,8 +33,7 @@ heart: [ ['necessary', 'A coat is necessary in the snow.'], ['library', 'We borr
 sortSay: 'Sort by what the e did.', sortHint: 'Tap 🔊. Does the ending start with a vowel? Is the c or g soft?',
 hook: { label: 'Silent e', title: 'Drop the e or keep it?', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
  pair: [ { text: 'We are <b>making</b> challah.', pic: '/pics/braided-challah-sesame.webp', alt: 'A braided challah with sesame seeds' },
-         { text: 'Be <b>careful</b>: pour it slowly.', pic: '/pics/ws6-sc-lab.webp', alt: 'A boy pours blue liquid into a flask' } ],
- point: 'Before a vowel, drop the e. Before a consonant, keep it.' },
+         { text: 'Be <b>careful</b>: pour it slowly.', pic: '/pics/ws6-sc-lab.webp', alt: 'A boy pours blue liquid into a flask' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The stain on his shirt was very ___.</p>', opts: ['noticable', 'noticeable'], right: 1, n: 'noticeable',
  why: 'notice + able: the soft c keeps its e. <b>noticeable</b>.', pay: 'noticeable!' },
 teach: [
@@ -43,7 +41,7 @@ teach: [
  { label: 'keep', title: 'Now <em>careful</em>.', parts: ['care', 'ful'], notes: ['Ful starts with a consonant.', 'Keep the e. Add <b>ful</b>.'], end: 'care + ful: careful.' },
  { label: 'soft', title: 'Now <em>changeable</em>.', parts: ['change', 'able'], notes: ['Change has a soft g.', 'Keep the e, so the g stays soft.'], end: 'change + able: changeable.' }
 ],
-who: { kind: 'who', say: 'How do you spell "useless"? Who’s right?', show: '<p class="spsent">A broken pen is ___.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">A broken pen is ___.</p>',
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'usless' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'useless' } ], right: 1, c: 'useles',
  why: 'Less starts with a consonant, so keep the e. <b>useless</b>.', pay: 'Gavriel kept the e!', hint: 'Less starts with a consonant.' },
 we3: { w: 'manageable', hint: 'It is manage, then able.' },

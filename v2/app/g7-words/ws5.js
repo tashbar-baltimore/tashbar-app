@@ -33,8 +33,7 @@ heart: [ ['thorough', 'He did a thorough job.'], ['villain', 'The villain in the
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Heat, water or feeling?',
 hook: { label: 'Greek roots', title: 'Heat, water, feeling.', pic: '/pics/ws6-sc-boiler.webp', alt: 'The boiler room: four blank gauges, a red valve and the custodian',
  pair: [ { text: 'A cold drink keeps you <b>hydrated</b>.', pic: '/pics/cold-glass-drops.webp', alt: 'A cold glass with lemon slices, with little drops on the outside' },
-         { text: 'His friend is sick. Benny feels <b>sympathy</b>.', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny looks thoughtful' } ],
- point: 'Therm means heat. Hydr means water. Path means feeling.' },
+         { text: 'His friend is sick. Benny feels <b>sympathy</b>.', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny looks thoughtful' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Turn up the ___ to warm the house.</p>', opts: ['thurmostat', 'thermostat'], right: 1, n: 'thermostat',
  why: 'therm + o + stat: therm means heat. <b>thermostat</b>.', pay: 'thermostat!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'hydr', title: 'Now <em>hydrant</em>.', parts: ['hydr', 'ant'], notes: ['Root: <b>hydr</b>, water.', 'Then <b>ant</b>.'], end: 'hydr + ant: hydrant. It gives water.' },
  { label: 'path', title: 'Now <em>sympathy</em>.', parts: ['sym', 'path', 'y'], notes: ['Prefix: <b>sym</b>, with.', 'Root: <b>path</b>, feeling.', 'Then <b>y</b>.'], end: 'sym + path + y: sympathy. Feeling with someone.' }
 ],
-who: { kind: 'who', say: 'How do you spell "empathy"? Who’s right?', show: '<p class="spsent">With ___, you feel what your friend feels.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">With ___, you feel what your friend feels.</p>',
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'empathee' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'empathy' } ], right: 1, c: 'empethy',
  why: 'em + path + y: path means feeling. <b>empathy</b>.', pay: 'Benny used path!', hint: 'The root is path.' },
 we3: { w: 'dehydrated', hint: 'It is de, then hydr, then ated.' },

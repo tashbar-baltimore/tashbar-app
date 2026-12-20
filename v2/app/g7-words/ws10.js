@@ -34,8 +34,7 @@ cue: { lose: 'not win, or drop it', loose: 'not tight', than: 'to compare', then
 sortSay: 'Sort by what each word does.', sortHint: 'Action, describing word or small word?',
 hook: { label: 'Look-alike words', title: 'Lose or loose?', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  pair: [ { text: 'The board is <b>loose</b>. Do not <b>lose</b> it.', pic: '/pics/wood-board-loose.webp', alt: 'A loose board on a bench with no clamp' },
-         { text: 'It is <b>quiet</b> here. It is <b>quite</b> big.', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above' } ],
- point: 'Loose is not tight. Lose is not keep. Quiet is no noise. Quite is very.' },
+         { text: 'It is <b>quiet</b> here. It is <b>quite</b> big.', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above' } ] },
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The board on the bench is ___.</p>', opts: ['lose', 'loose'], right: 1, n: 'oo',
  why: 'Not tight: <b>loose</b>, two o’s.', pay: 'loose!' },
 teach: [

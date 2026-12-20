@@ -34,8 +34,7 @@ heart: [ ['calendar', 'Mark the date on the calendar.'], ['knowledge', 'Learning
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Think of the family word. Then pick ant, ent or ient.',
 hook: { label: 'Endings', title: 'Ant, ent or ient?', pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard with blank lines, cookies and muffins',
  pair: [ { text: 'Ships sailed to <b>distant</b> lands.', pic: '/pics/core-map-explorer-sea-routes.webp', alt: 'A map of the ocean with sailing ships on dotted routes' },
-         { text: 'Benny waits his turn. He is <b>patient</b>.', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny, holding a book, waits calmly' } ],
- point: 'Ant and ent sound the same. Think of the family word: distance, difference.' },
+         { text: 'Benny waits his turn. He is <b>patient</b>.', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny, holding a book, waits calmly' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Each snowflake is ___.</p>', opts: ['differant', 'different'], right: 1, n: 'different',
  why: 'The family word is difference: <b>different</b>.', pay: 'different!' },
 teach: [
@@ -43,7 +42,7 @@ teach: [
  { label: 'ent', title: 'Now <em>different</em>.', parts: ['differ', 'ent'], notes: ['The family word is differ<b>ence</b>.', 'Ence goes with <b>ent</b>.'], end: 'differ + ent: different.' },
  { label: 'ient', title: 'Now <em>patient</em>.', parts: ['pa', 'tient'], notes: ['Say it: pay-shent.', 'Write shent as <b>tient</b>.'], end: 'pa + tient: patient.' }
 ],
-who: { kind: 'who', say: 'How do you spell "excellent"? Who’s right?', show: '<p class="spsent">You did an ___ job!</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">You did an ___ job!</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'excellent' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'excellant' } ], right: 0, c: 'exelent',
  why: 'The family word is excellence: <b>excellent</b> ends in ent.', pay: 'Yoni thought of excellence!', hint: 'Think of excellence.' },
 we3: { w: 'efficient', hint: 'It is ef, then fi, then cient.' },

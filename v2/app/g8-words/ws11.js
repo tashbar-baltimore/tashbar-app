@@ -34,8 +34,7 @@ heart: [ ['conscience', 'His conscience told him to return the money.'], ['Febru
 sortSay: 'Sort by the hard part.', sortHint: 'Tap 🔊. A double letter, ie or ei, or a letter you hardly hear?',
 hook: { label: 'Often misspelled', title: 'Find the hard part.', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
  pair: [ { text: 'Gavriel checks his letter for words like <b>necessary</b>.', pic: '/pics/lang-gram-thank-you-letter.webp', alt: 'Gavriel at a wooden desk by a window rereads his letter' },
-         { text: 'Did you <b>receive</b> my letter? E before i after c.', pic: '/pics/fanned-white-envelopes.webp', alt: 'A row of plain white envelopes spread out on a table' } ],
- point: 'Find the hard part of the word. Then write the whole word.' },
+         { text: 'Did you <b>receive</b> my letter? E before i after c.', pic: '/pics/fanned-white-envelopes.webp', alt: 'A row of plain white envelopes spread out on a table' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Please ___ the white socks from the dark ones.</p>', opts: ['seperate', 'separate'], right: 1, n: 'a',
  why: 'There is a rat in separate: sep + a + rate. <b>separate</b>.', pay: 'separate!' },
 teach: [
@@ -46,7 +45,7 @@ teach: [
 reteach: { way: 'Find the hard part, then write it twice', teach: [
  { title: 'The hard part of <em>occasion</em>.', parts: ['oc', 'ca', 'sion'], notes: ['Two c, one s.', 'Say it: oc, ca, sion. Write it twice.'], end: 'oc + ca + sion.' },
  { title: 'The hard part of <em>definitely</em>.', parts: ['def', 'i', 'nite', 'ly'], notes: ['Inside is <b>finite</b>: it ends in ite.', 'Def + i + nite + ly. Write it twice.'], end: 'definite + ly.' } ] },
-who: { kind: 'who', say: 'How do you spell "believe"? Who\u2019s right?', show: '<p class="spsent">I ___ you; you always tell the truth.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">I ___ you; you always tell the truth.</p>',
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'believe' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'beleive' } ], right: 0, c: 'beleve',
  why: 'No c before it: i before e. <b>believe</b>.', pay: 'Benny wrote ie!', hint: 'I before e, except after c.' },
 we3: { w: 'accommodate', hint: 'Two c, two m: ac, com, mo, date.' },

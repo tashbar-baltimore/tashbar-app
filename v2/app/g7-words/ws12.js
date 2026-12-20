@@ -33,8 +33,7 @@ heart: [ ['ocean', 'The ocean is deep.'], ['cushion', 'Sit on the soft cushion.'
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Shun, zhun, or a person?',
 hook: { label: 'The shun ending', title: 'Three ways to say shun.', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  pair: [ { text: 'The light bulb was a great <b>invention</b>.', pic: '/pics/glowing-light-bulb.webp', alt: 'A glowing light bulb' },
-         { text: 'An <b>electrician</b> uses these tools.', pic: '/pics/electrician-pliers-and-bulbs.webp', alt: 'Pliers and screwdrivers lying with two light bulbs on a wooden table' } ],
- point: 'Most shun words end in tion. A person who does a job: cian.' },
+         { text: 'An <b>electrician</b> uses these tools.', pic: '/pics/electrician-pliers-and-bulbs.webp', alt: 'Pliers and screwdrivers lying with two light bulbs on a wooden table' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ played the piano.</p>', opts: ['musition', 'musician'], right: 1, n: 'cian',
  why: 'A person who makes music: <b>musician</b>.', pay: 'musician!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'sion', title: 'Now <em>vision</em>.', parts: ['vi', 'sion'], notes: ['First <b>vi</b>.', 'It ends with zhun: <b>sion</b>.'], end: 'vi + sion: vision.' },
  { label: 'cian', title: 'Now <em>musician</em>.', parts: ['musi', 'cian'], notes: ['It comes from <b>music</b>.', 'A person who does it: <b>cian</b>.'], end: 'music, musician: the c stays.' }
 ],
-who: { kind: 'who', say: 'How do you spell "electrician"? Who’s right?', show: '<p class="spsent">The ___ fixed the wires.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ___ fixed the wires.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'electrition' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'electrician' } ], right: 1, c: 'electrishun',
  why: 'Electric, then a person: <b>electrician</b>.', pay: 'Eli thought of electric!', hint: 'Is it a person?' },
 we3: { w: 'explosion', hint: 'Ex, plo, then zhun: sion.' },

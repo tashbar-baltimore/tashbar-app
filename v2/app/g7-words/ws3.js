@@ -33,8 +33,7 @@ heart: [ ['sword', 'The old sword hung on the wall.'], ['doubt', 'I have no doub
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Is it voc, cap or cept?',
 hook: { label: 'Call and take', title: 'Voc, cap or cept?', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
  pair: [ { text: 'The bear can <b>capture</b> a fish.', pic: '/pics/brown-bear-catching-fish.webp', alt: 'A brown bear standing in a waterfall with a fish in its mouth' },
-         { text: 'Benny learns new <b>vocabulary</b> from his book.', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny holds his book and thinks' } ],
- point: 'Voc and voke mean call. Cap and cept mean take.' },
+         { text: 'Benny learns new <b>vocabulary</b> from his book.', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny holds his book and thinks' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Please ___ this gift.</p>', opts: ['acsept', 'accept'], right: 1, n: 'accept',
  why: 'ac + cept: cept means take. <b>accept</b>.', pay: 'accept!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'cap', title: 'Now <em>capable</em>.', parts: ['cap', 'able'], notes: ['Root: <b>cap</b>, take or hold.', 'Then <b>able</b>.'], end: 'cap + able: capable.' },
  { label: 'cept', title: 'Now <em>intercept</em>.', parts: ['inter', 'cept'], notes: ['Prefix: <b>inter</b>, between.', 'Root: <b>cept</b>, take.'], end: 'inter + cept: intercept. Take it in between.' }
 ],
-who: { kind: 'who', say: 'How do you spell "concept"? Who’s right?', show: '<p class="spsent">Fractions are a hard ___ to learn.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Fractions are a hard ___ to learn.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'consept' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'concept' } ], right: 1, c: 'concipt',
  why: 'con + cept: cept means take. <b>concept</b>.', pay: 'Akiva used cept!', hint: 'The root is cept.' },
 we3: { w: 'advocate', hint: 'It is ad, then voc, then ate.' },

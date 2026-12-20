@@ -8,7 +8,6 @@ scene: { pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flas
  places: [ { x: 65, y: 5, w: 13, h: 12, top: true }, { x: 79, y: 5, w: 13, h: 12, top: true }, { x: 93, y: 5, w: 13, h: 12, top: true } ],
  at: { x: 50, y: 90, w: 30 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[26,94],[74,94],0] } },
-build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp' } ],
 id: 'g8-ws9', skill: 'I can spell words that end in ary, ery and ory.', builds: 'Unit 8: silent letters by their family words', teams: 'ary|ery|ory',
@@ -34,8 +33,7 @@ heart: [ ['cemetery', 'Zeidy visits the cemetery before Rosh Hashanah.'], ['stat
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Ary, ery or ory? Say the family word.',
 hook: { label: 'ary, ery, ory', title: 'Three endings. One trick.', pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards',
  pair: [ { text: 'A <b>library</b>. Say librarian: you hear ar.', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above' },
-         { text: 'A <b>bakery</b>. Bake + ery.', pic: '/pics/bakery-bread-shelves.webp', alt: 'Wooden bakery shelves full of fresh loaves and rolls' } ],
- point: 'Ery: a whole word + ery. Ary and ory: say a family word to hear the vowel.' },
+         { text: 'A <b>bakery</b>. Bake + ery.', pic: '/pics/bakery-bread-shelves.webp', alt: 'Wooden bakery shelves full of fresh loaves and rolls' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The scientist works in a ___.</p>', opts: ['laboratory', 'laboratary'], right: 0, n: 'ory',
  why: 'Say labor: you hear or. <b>laboratory</b>.', pay: 'laboratory!' },
 teach: [
@@ -46,7 +44,7 @@ teach: [
 reteach: { way: 'Family word first', teach: [
  { title: 'Is there a whole word?', parts: ['scene', 'ry'], notes: ['Scenery: inside is scene.', 'A whole word + <b>ery</b>.'], end: 'A whole word inside: ery.' },
  { title: 'No whole word? Say the family word.', parts: ['his', 'to', 'ry'], notes: ['History: say historian.', 'You hear or: <b>ory</b>.'], end: 'Hear or: ory. Hear ar: ary.' } ] },
-who: { kind: 'who', say: 'How do you spell "factory"? Who\u2019s right?', show: '<p class="spsent">Cars are made in a ___.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Cars are made in a ___.</p>',
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'factory' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'factery' } ], right: 0, c: 'factary',
  why: 'Say factor: you hear or. <b>factory</b>.', pay: 'Akiva heard or!', hint: 'Say factor.' },
 we3: { w: 'vocabulary', hint: 'Vo, cab, u, then lary.' },

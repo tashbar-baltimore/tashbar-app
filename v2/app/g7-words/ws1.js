@@ -33,8 +33,7 @@ heart: [ ['bruise', 'I got a bruise on my knee.'], ['receipt', 'Keep the receipt
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Breathe, bend or break?',
 hook: { label: 'Roots', title: 'Breathe, bend, break.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  pair: [ { text: 'The buildings <b>reflect</b> in the water.', pic: '/pics/baltimore-skyline.webp', alt: 'Tall city buildings lit up in the evening, reflected in harbor water' },
-         { text: 'An egg is <b>fragile</b>.', pic: '/pics/boiled-egg-cut-in-half-shell.webp', alt: 'Two whole eggs and one boiled egg cut in half' } ],
- point: 'Spir means breathe. Flect and flex mean bend. Fract and frag mean break.' },
+         { text: 'An egg is <b>fragile</b>.', pic: '/pics/boiled-egg-cut-in-half-shell.webp', alt: 'Two whole eggs and one boiled egg cut in half' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The goalie tried to ___ the ball.</p>', opts: ['deflekt', 'deflect'], right: 1, n: 'deflect',
  why: 'de + flect: flect means bend. <b>deflect</b>.', pay: 'deflect!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'flex', title: 'Now <em>flexible</em>.', parts: ['flex', 'ible'], notes: ['Root: <b>flex</b>, bend.', 'Then <b>ible</b>: able to.'], end: 'flex + ible: flexible. Able to bend.' },
  { label: 'fract', title: 'Now <em>fracture</em>.', parts: ['fract', 'ure'], notes: ['Root: <b>fract</b>, break.', 'Then <b>ure</b>.'], end: 'fract + ure: fracture. A break.' }
 ],
-who: { kind: 'who', say: 'How do you spell "fragment"? Who’s right?', show: '<p class="spsent">We found a ___ of the broken plate.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">We found a ___ of the broken plate.</p>',
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'fragmint' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'fragment' } ], right: 1, c: 'fragmant',
  why: 'frag + ment: frag means break. <b>fragment</b>.', pay: 'Yoni used frag!', hint: 'A broken piece: frag + ment.' },
 we3: { w: 'respiration', hint: 'It is re, then spir, then a, then tion.' },

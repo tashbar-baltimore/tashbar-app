@@ -34,8 +34,7 @@ heart: [ ['island', 'We sailed to a small island.'], ['busy', 'The kitchen is bu
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Which root do you hear?',
 hook: { label: 'Look far, look close', title: 'Greek roots carry meaning.', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
  pair: [ { text: 'A <b>telescope</b> looks far.', pic: '/pics/brass-telescope-on-stand.webp', alt: 'An old brass telescope on a stand' },
-         { text: 'A <b>microscope</b> looks close.', pic: '/pics/classic-microscope.webp', alt: 'A microscope on a table' } ],
- point: 'Scope means look at. Tele means far. Micro means small. Each root keeps its spelling in every word.' },
+         { text: 'A <b>microscope</b> looks close.', pic: '/pics/classic-microscope.webp', alt: 'A microscope on a table' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We saw the moon through a ___.</p>', opts: ['teleskope', 'telescope'], right: 1, n: 'telescope',
  why: 'tele + scope: <b>telescope</b>.', pay: 'telescope!' },
 teach: [
@@ -43,7 +42,7 @@ teach: [
  { label: 'graph', title: 'Now <em>autograph</em>.', parts: ['auto', 'graph'], notes: ['First part: <b>auto</b>, self.', 'Root: <b>graph</b>, write. Spell it with ph.'], end: 'auto + graph: autograph. Your name, written by you.' },
  { label: 'scope', title: 'Now <em>microscope</em>.', parts: ['micro', 'scope'], notes: ['First part: <b>micro</b>, small.', 'Root: <b>scope</b>, look at. Spell it with a c.'], end: 'micro + scope: microscope. It looks at small things.' }
 ],
-who: { kind: 'who', say: 'How do you spell "paragraph"? Who’s right?', show: '<p class="spsent">Read the first ___ of the story.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Read the first ___ of the story.</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'paragraph' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'paragraf' } ], right: 0, c: 'parragraph',
  why: 'The root is graph: it ends in ph, and para has one r. <b>Paragraph</b>.', pay: 'Yoni kept the root!', hint: 'Spell the root graph with ph.' },
 we3: { w: 'periscope', hint: 'It is peri, then scope.' },

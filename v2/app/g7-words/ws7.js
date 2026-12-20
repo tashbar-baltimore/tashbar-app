@@ -33,8 +33,7 @@ heart: [ ['league', 'Our team is in a league.'], ['vehicle', 'A bus is a big veh
 sortSay: 'Sort by the vowel.', sortHint: 'Say the short family word: nation, compete, define.',
 hook: { label: 'Word families', title: 'The sound changes. The letter stays.', pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards',
  pair: [ { text: 'The boys <b>compete</b> on this field.', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field, with white chalk lines on the dirt' },
-         { text: 'Today is the debate <b>competition</b>.', pic: '/pics/ws6-sc-debate.webp', alt: 'Two podiums on a stage, with judges in front' } ],
- point: 'In competition the e sounds different. The letter stays e.' },
+         { text: 'Today is the debate <b>competition</b>.', pic: '/pics/ws6-sc-debate.webp', alt: 'Two podiums on a stage, with judges in front' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Look up the ___ of the word.</p>', opts: ['defenition', 'definition'], right: 1, n: 'i',
  why: 'Think of define: it has an i. <b>definition</b>.', pay: 'definition!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'e', title: 'Now <em>competition</em>.', parts: ['comp', 'e', 'tition'], notes: ['Say <b>compete</b>: a long e.', 'Competition keeps the <b>e</b>.', 'Then <b>tition</b>.'], end: 'compete, competition: the e stays.' },
  { label: 'i', title: 'Now <em>definition</em>.', parts: ['def', 'i', 'nition'], notes: ['Say <b>define</b>: a long i.', 'Definition keeps the <b>i</b>.', 'Then <b>nition</b>.'], end: 'define, definition: the i stays.' }
 ],
-who: { kind: 'who', say: 'How do you spell "decision"? Who’s right?', show: '<p class="spsent">It was hard to make that ___.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">It was hard to make that ___.</p>',
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'decision' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'desision' } ], right: 0, c: 'decishun',
  why: 'Think of decide: d, e, c, i. <b>decision</b>.', pay: 'Eli thought of decide!', hint: 'Think of decide.' },
 we3: { w: 'athletic', hint: 'Think of athlete. Then add ic.' },

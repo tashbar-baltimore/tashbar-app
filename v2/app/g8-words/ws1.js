@@ -7,7 +7,6 @@ scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the fi
  places: [ { x: 60, y: 5, w: 15, h: 12, top: true }, { x: 76, y: 5, w: 15, h: 12, top: true }, { x: 91, y: 5, w: 15, h: 12, top: true } ],
  at: { x: 47, y: 30, w: 18 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
-build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 id: 'g8-ws1', skill: 'I can spell words with the Latin roots ten, tain and ver.', builds: 'Level 7, Unit 14: mono, poly, multi, kilo, milli', teams: 'ten|tain|ver',
@@ -33,8 +32,7 @@ heart: [ ['guarantee', 'The new watch has a guarantee.'], ['rhythm', 'Clap to th
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear ten, tain or ver?',
 hook: { label: 'Roots ten, tain, ver', title: 'Hold it. Is it true?', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
  pair: [ { text: 'The judge reads the <b>verdict</b>.', pic: '/pics/courtroom-judge-bench-wood.webp', alt: 'An empty courtroom with the judge\u2019s tall wooden bench' },
-         { text: 'Oil the chain to <b>maintain</b> the bike.', pic: '/pics/bicycle-chain-back-wheel.webp', alt: 'The back wheel of a bicycle, with the chain and a pedal' } ],
- point: 'Ten and tain mean hold. Ver means true.' },
+         { text: 'Oil the chain to <b>maintain</b> the bike.', pic: '/pics/bicycle-chain-back-wheel.webp', alt: 'The back wheel of a bicycle, with the chain and a pedal' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The custodian will ___ the boiler.</p>', opts: ['maintane', 'maintain'], right: 1, n: 'tain',
  why: 'Main + tain: hold it up. <b>maintain</b>.', pay: 'maintain!' },
 teach: [
@@ -45,7 +43,7 @@ teach: [
 reteach: { way: 'Hold it, then check it', teach: [
  { title: 'Hold: <em>retain</em>.', parts: ['re', 'tain'], notes: ['A sponge holds water.', 'Hold back: <b>re + tain</b>.'], end: 'Hold: ten or tain.' },
  { title: 'True: <em>verdict</em>.', parts: ['ver', 'dict'], notes: ['The judge says what is true.', 'True + say: <b>ver + dict</b>.'], end: 'True: ver.' } ] },
-who: { kind: 'who', say: 'How do you spell "obtain"? Who\u2019s right?', show: '<p class="spsent">You must ___ a pass to visit the archive.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">You must ___ a pass to visit the archive.</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'obtane' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'obtain' } ], right: 1, c: 'obtian',
  why: 'Ob + tain: the root tain. <b>obtain</b>.', pay: 'Benny wrote tain!', hint: 'The root is tain.' },
 we3: { w: 'entertain', hint: 'En, ter, then the root tain.' },

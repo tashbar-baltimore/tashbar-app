@@ -36,8 +36,7 @@ cue: { affect: 'to change something', effect: 'the result', accept: 'to take it'
 sortSay: 'Sort by what each word does.', sortHint: 'Action, thing or describing word?',
 hook: { label: 'After the rain', title: 'Affect or effect?', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
  pair: [ { text: 'A storm can <b>affect</b> our day.', pic: '/pics/lightning.webp', alt: 'Lightning flashes from a dark cloud' },
-         { text: 'A rainbow is an <b>effect</b> of rain.', pic: '/pics/rainbow-over-field.webp', alt: 'A rainbow over a green field' } ],
- point: 'Affect is an action. Effect is a thing, the result.' },
+         { text: 'A rainbow is an <b>effect</b> of rain.', pic: '/pics/rainbow-over-field.webp', alt: 'A rainbow over a green field' } ] },
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The medicine had a good ___.</p>', opts: ['affect', 'effect'], right: 1, n: 'e',
  why: 'A good thing, a result: <b>effect</b>.', pay: 'effect!' },
 teach: [

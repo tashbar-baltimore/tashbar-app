@@ -32,8 +32,7 @@ heart: [ ['independence', 'The country won its independence.'], ['maintenance', 
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Say the family word: ant or ent?',
 hook: { label: 'ance and ence', title: 'The family word tells.', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  pair: [ { text: 'Eli is <b>confident</b>. He speaks with <b>confidence</b>.', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli talks with a smile' },
-         { text: 'Benny is <b>patient</b>. He waits with <b>patience</b>.', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny waits calmly with his book' } ],
- point: 'Ant gives ance. Ent gives ence. Keep the letter of the family word.' },
+         { text: 'Benny is <b>patient</b>. He waits with <b>patience</b>.', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny waits calmly with his book' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">There was total ___ in the library.</p>', opts: ['silance', 'silence'], right: 1, n: 'ence',
  why: 'From silent: ent gives ence. <b>silence</b>.', pay: 'silence!' },
 teach: [
@@ -44,7 +43,7 @@ teach: [
 reteach: { way: 'The pair side by side', teach: [
  { title: '<em>distant</em>, <em>distance</em>.', parts: ['dis', 'tance'], notes: ['Distant has a.', 'So distance has a: <b>ance</b>.'], end: 'Keep the a.' },
  { title: '<em>absent</em>, <em>absence</em>.', parts: ['ab', 'sence'], notes: ['Absent has e.', 'So absence has e: <b>ence</b>.'], end: 'Keep the e.' } ] },
-who: { kind: 'who', say: 'How do you spell "abundance"? Who\u2019s right?', show: '<p class="spsent">The garden gave us an ___ of tomatoes.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The garden gave us an ___ of tomatoes.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'abundence' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'abundance' } ], right: 1, c: 'abondance',
  why: 'From abundant: ant gives ance. <b>abundance</b>.', pay: 'Yoni kept the a!', hint: 'Say abundant.' },
 we3: { w: 'frequency', hint: 'Say frequent: fre, quen, cy.' },

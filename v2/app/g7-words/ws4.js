@@ -36,16 +36,15 @@ heart: [ ['schedule', 'Check the class schedule.'], ['soldier', 'The soldier sto
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Time, self, small or light?',
 hook: { label: 'Greek roots', title: 'Four Greek roots.', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates',
  pair: [ { text: 'Under a <b>microscope</b>, we see tiny cells.', pic: '/pics/blood-cells-in-vessel.webp', alt: 'A drawing of the inside of a blood vessel with many tiny cells floating in it' },
-         { text: 'An old <b>photograph</b> of a boy on a bike.', pic: '/pics/boy-on-bicycle.webp', alt: 'An old black and white photo of a smiling boy in a cap sitting on a bicycle' } ],
- point: 'Chron means time. Auto means self. Micro means small. Photo means light.' },
+         { text: 'An old <b>photograph</b> of a boy on a bike.', pic: '/pics/boy-on-bicycle.webp', alt: 'An old black and white photo of a smiling boy in a cap sitting on a bicycle' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The author signed his ___ in my book.</p>', opts: ['ottograph', 'autograph'], right: 1, n: 'autograph',
  why: 'auto + graph: auto means self. <b>autograph</b>.', pay: 'autograph!' },
 teach: [
  { label: 'chron', title: 'Watch me spell <em>chronological</em>.', parts: ['chron', 'o', 'logical'], notes: ['Root: <b>chron</b>, time. Ch says k.', 'Then the letter <b>o</b>.', 'Then <b>logical</b>.'], end: 'chron + o + logical: chronological. In time order.' },
  { label: 'auto', title: 'Now <em>automatic</em>.', parts: ['auto', 'matic'], notes: ['Root: <b>auto</b>, self.', 'Then <b>matic</b>.'], end: 'auto + matic: automatic. It works by itself.' },
- { label: 'micro', title: 'Now <em>microbe</em>.', parts: ['micro', 'be'], notes: ['Root: <b>micro</b>, small.', 'Then <b>be</b>. It comes from bio: life.'], end: 'micro + be: microbe. A small living thing.' }
+ { label: 'micro', title: 'Now <em>microscope</em>.', parts: ['micro', 'scope'], notes: ['Root: <b>micro</b>, small.', 'Then <b>scope</b>: look.'], end: 'micro + scope: microscope. It lets you look at small things.' }
 ],
-who: { kind: 'who', say: 'How do you spell "photocopy"? Who’s right?', show: '<p class="spsent">Make a ___ of the page.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Make a ___ of the page.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'photocopy' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'fotocopy' } ], right: 0, c: 'photocoppy',
  why: 'Photo starts with ph: <b>photocopy</b>.', pay: 'Gavriel wrote ph!', hint: 'Photo is spelled with ph.' },
 we3: { w: 'synchronize', hint: 'It is syn, then chron, then ize.' },

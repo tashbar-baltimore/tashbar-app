@@ -37,8 +37,7 @@ heart: [ ['argument', 'Argue drops the e: argument.'], ['truly', 'True drops the
 sortSay: 'Sort by the rule.', sortHint: 'Tap 🔊. Drop the e, keep the e, double, or y to i?',
 hook: { label: 'The ending rules', title: 'Four rules for adding an ending.', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
  pair: [ { text: 'Yoni is <b>writing</b>: write drops the e.', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni writes on his notepad' },
-         { text: 'Gavriel <b>studied</b> the page: study changes y to i.', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel holds his clipboard' } ],
- point: 'Drop the e before a vowel. Keep it before a consonant. Double after a loud short end. Change y to i.' },
+         { text: 'Gavriel <b>studied</b> the page: study changes y to i.', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel holds his clipboard' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">This is the ___ of the story.</p>', opts: ['begining', 'beginning'], right: 1, n: 'nn',
  why: 'Be-GIN: the end is loud and short, so double the n. <b>beginning</b>.', pay: 'beginning!' },
 teach: [
@@ -50,7 +49,7 @@ teach: [
 reteach: { way: 'The four rule cards', teach: [
  { title: 'Drop it or keep it?', parts: ['use', 'ing'], notes: ['Ending starts with a vowel: drop the e. <b>using</b>.', 'Ending starts with a consonant: keep the e. <b>useful</b>.'], end: 'Vowel: drop. Consonant: keep.' },
  { title: 'Double it or change y?', parts: ['regret', 'ed'], notes: ['Re-GRET: loud, short end. Double the t: <b>regretted</b>.', 'Carry: a consonant before y. Change y to i: <b>carried</b>.'], end: 'Loud short end: double. Consonant + y: change to i.' } ] },
-who: { kind: 'who', say: 'How do you spell "noticeable"? Who\u2019s right?', show: '<p class="spsent">The stain on his shirt was very ___.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The stain on his shirt was very ___.</p>',
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'noticable' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'noticeable' } ], right: 1, c: 'noticeble',
  why: 'Keep the e so the c says s. <b>noticeable</b>.', pay: 'Akiva kept the e!', hint: 'The c must say s.' },
 we3: { w: 'regretted', hint: 'Re, gret: loud and short. Double the t.' },

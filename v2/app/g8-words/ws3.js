@@ -7,7 +7,6 @@ scene: { pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telesco
  places: [ { x: 28, y: 5, w: 18, h: 12, top: true }, { x: 50, y: 5, w: 18, h: 12, top: true }, { x: 86, y: 5, w: 18, h: 12, top: true } ],
  at: { x: 87, y: 55, w: 20 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[6,93],[70,93],0] } },
-build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 id: 'g8-ws3', skill: 'I can spell words with the Greek roots phys, astr and cycl.', builds: 'Unit 2: grad, gress, sequ and secu', teams: 'phys|astr|aster|cycl',
@@ -33,8 +32,7 @@ heart: [ ['island', 'We sailed to a small island.'], ['colonel', 'The colonel le
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Phys, astr or aster, or cycl?',
 hook: { label: 'Roots phys, astr, cycl', title: 'Nature, stars, circles.', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
  pair: [ { text: 'An <b>astronaut</b> stands on the moon.', pic: '/pics/astronaut-on-the-moon.webp', alt: 'An astronaut in a white space suit standing on the gray surface of the Moon' },
-         { text: 'A <b>bicycle</b> has two wheels, two circles.', pic: '/pics/bicycle-at-rack.webp', alt: 'A bicycle with orange wheels parked at a metal bike rack' } ],
- point: 'Phys means nature or the body. Astr means star. Cycl means circle.' },
+         { text: 'A <b>bicycle</b> has two wheels, two circles.', pic: '/pics/bicycle-at-rack.webp', alt: 'A bicycle with orange wheels parked at a metal bike rack' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">In ___ class we learned why a ball falls.</p>', opts: ['fysics', 'physics'], right: 1, n: 'ph',
  why: 'A Greek root: f is spelled ph. <b>physics</b>.', pay: 'physics!' },
 teach: [
@@ -45,7 +43,7 @@ teach: [
 reteach: { way: 'One picture for each root', teach: [
  { title: 'Star: <em>asteroid</em>.', parts: ['as', 'ter', 'oid'], notes: ['A rock that shines like a star.', 'Star is <b>aster</b>.'], end: 'Star: astr, aster.' },
  { title: 'Circle: <em>recycle</em>.', parts: ['re', 'cy', 'cle'], notes: ['The paper goes around again.', 'Circle is <b>cycl</b>, with y.'], end: 'Circle: cycl.' } ] },
-who: { kind: 'who', say: 'How do you spell "recycle"? Who\u2019s right?', show: '<p class="spsent">We ___ old newspapers.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">We ___ old newspapers.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'recycle' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'resycle' } ], right: 0, c: 'recicle',
  why: 'The root cycl: c, y, c, l. <b>recycle</b>.', pay: 'Gavriel kept cycl!', hint: 'The root is cycl.' },
 we3: { w: 'astronomy', hint: 'Astr, o, then nomy.' },

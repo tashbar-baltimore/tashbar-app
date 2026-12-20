@@ -32,8 +32,7 @@ heart: [ ['knowledge', 'Reading gives you knowledge.'], ['wrestle', 'The boys li
 sortSay: 'Sort by the silent letter.', sortHint: 'Tap 🔊. Say the family word. Which letter is silent: n, t, or c or g?',
 hook: { label: 'Silent letters', title: 'Say the family word. Hear the letter.', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  pair: [ { text: 'The rock stands in tall <b>columns</b>. Say <b>columnist</b>: you hear the n.', pic: '/pics/basalt-columns.webp', alt: 'Rock standing in tall columns with six-sided tops' },
-         { text: 'Leaves fall in <b>autumn</b>. Say <b>autumnal</b>: you hear the n.', pic: '/pics/autumn-forest-path-red-leaves.webp', alt: 'A path through a forest of trees with red and orange leaves' } ],
- point: 'A silent letter is heard in a family word: column, columnist.' },
+         { text: 'Leaves fall in <b>autumn</b>. Say <b>autumnal</b>: you hear the n.', pic: '/pics/autumn-forest-path-red-leaves.webp', alt: 'A path through a forest of trees with red and orange leaves' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Please ___ your seat belt.</p>', opts: ['fasen', 'fasten'], right: 1, n: 't',
  why: 'Fast + en: the t of fast stays. <b>fasten</b>.', pay: 'fasten!' },
 teach: [
@@ -44,7 +43,7 @@ teach: [
 reteach: { way: 'Family word first, every time', teach: [
  { title: '<em>moist</em>, then <em>moisten</em>.', parts: ['moist', 'en'], notes: ['Say moist: you hear the t.', 'Moisten keeps it: <b>moist + en</b>.'], end: 'Family word first.' },
  { title: '<em>resignation</em>, then <em>resign</em>.', parts: ['re', 'sign'], notes: ['Say resignation: you hear the g.', 'Resign keeps it: <b>re + sign</b>.'], end: 'Family word first.' } ] },
-who: { kind: 'who', say: 'How do you spell "solemn"? Who\u2019s right?', show: '<p class="spsent">Yom Kippur is a ___ day.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Yom Kippur is a ___ day.</p>',
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'solem' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'solemn' } ], right: 1, c: 'sollemn',
  why: 'Say solemnity: you hear the n. <b>solemn</b>.', pay: 'Yoni kept the n!', hint: 'Say solemnity.' },
 we3: { w: 'muscle', hint: 'Say muscular: mus, then cle.' },

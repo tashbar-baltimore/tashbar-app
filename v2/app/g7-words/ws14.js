@@ -33,8 +33,7 @@ heart: [ ['ninety', 'Zeidy is ninety years old.'], ['height', 'Measure his heigh
 sortSay: 'Sort by the number root.', sortHint: 'Tap 🔊. One, many, or a thousand and a thousandth?',
 hook: { label: 'Number roots', title: 'One, many, a thousand.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  pair: [ { text: 'The scale shows one <b>kilogram</b> of flour.', pic: '/pics/kitchen-scale-with-bowl.webp', alt: 'A digital kitchen scale with a steel bowl on top' },
-         { text: 'The middle shape has six straight sides: a <b>polygon</b>.', pic: '/pics/color-wheel.webp', alt: 'A color wheel: a ring of colors around a six-sided shape' } ],
- point: 'Mono is one. Poly and multi are many. Kilo is a thousand. Milli is a thousandth.' },
+         { text: 'The middle shape has six straight sides: a <b>polygon</b>.', pic: '/pics/color-wheel.webp', alt: 'A color wheel: a ring of colors around a six-sided shape' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The rainbow was ___.</p>', opts: ['multicolored', 'multycolored'], right: 0, n: 'i',
  why: 'multi + colored: multi ends in i. <b>multicolored</b>.', pay: 'multicolored!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'poly, multi', title: 'Now <em>polygon</em>.', parts: ['poly', 'gon'], notes: ['Root: <b>poly</b>, many.', 'Then <b>gon</b>, angles.'], end: 'poly + gon: many angles.' },
  { label: 'kilo, milli', title: 'Now <em>kilometer</em>.', parts: ['kilo', 'meter'], notes: ['Root: <b>kilo</b>, a thousand.', 'Then <b>meter</b>.'], end: 'kilo + meter: a thousand meters.' }
 ],
-who: { kind: 'who', say: 'How do you spell "millimeter"? Who’s right?', show: '<p class="spsent">The ant was one ___ long.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ant was one ___ long.</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'milimeter' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'millimeter' } ], right: 1, c: 'millemeter',
  why: 'milli + meter: two l’s. <b>millimeter</b>.', pay: 'Gavriel spelled milli!', hint: 'The root is milli.' },
 we3: { w: 'multiply', hint: 'Multi, then ply.' },

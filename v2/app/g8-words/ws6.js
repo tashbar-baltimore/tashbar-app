@@ -7,7 +7,6 @@ scene: { pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard w
  places: [ { x: 45, y: 5, w: 12, h: 12, top: true }, { x: 58.5, y: 5, w: 12, h: 12, top: true }, { x: 72, y: 5, w: 12, h: 12, top: true } ],
  at: { x: 58.5, y: 24, w: 24 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[18,94],[84,94],0] } },
-build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 id: 'g8-ws6', skill: 'I can spell words from French: que, ette and ch that says sh.', builds: 'Unit 5: compare, contrast, cause, consequence', teams: 'que|ette|ch',
@@ -33,8 +32,7 @@ heart: [ ['bouquet', 'He brought Bubby a bouquet of flowers.'], ['ballet', 'Ball
 sortSay: 'Sort by the French spelling.', sortHint: 'Tap 🔊. Que, ette, or ch that says sh?',
 hook: { label: 'Words from French', title: 'Some words came from France.', pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard with blank lines, cookies and muffins',
  pair: [ { text: 'The <b>chef</b> baked the muffins.', pic: '/pics/ws6-sc-cafe.webp', alt: 'Boys serve muffins and cookies at a bake sale' },
-         { text: 'An old <b>antique</b> telescope. Que says k.', pic: '/pics/brass-telescope-on-stand.webp', alt: 'An old brass telescope on a three-legged stand' } ],
- point: 'French words: k at the end is que, et at the end is ette, and ch can say sh.' },
+         { text: 'An old <b>antique</b> telescope. Que says k.', pic: '/pics/brass-telescope-on-stand.webp', alt: 'An old brass telescope on a three-legged stand' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Every snowflake is ___.</p>', opts: ['unique', 'uneek'], right: 0, n: 'que',
  why: 'A French word: k at the end is que. <b>unique</b>.', pay: 'unique!' },
 teach: [
@@ -45,7 +43,7 @@ teach: [
 reteach: { way: 'Hear the French ending', teach: [
  { title: 'k at the end: <em>plaque</em>.', parts: ['pla', 'que'], notes: ['Say it: plak.', 'The k sound at the end is <b>que</b>.'], end: 'k at the end: que.' },
  { title: 'sh: <em>machine</em>.', parts: ['ma', 'chine'], notes: ['Say it: ma-sheen.', 'The sh sound is <b>ch</b>.'], end: 'sh in a French word: ch.' } ] },
-who: { kind: 'who', say: 'How do you spell "brochure"? Who\u2019s right?', show: '<p class="spsent">The museum gave us a ___ with a map.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The museum gave us a ___ with a map.</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'broshure' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'brochure' } ], right: 1, c: 'brochur',
  why: 'A French word: sh is ch. <b>brochure</b>.', pay: 'Akiva wrote ch!', hint: 'The sh sound is ch.' },
 we3: { w: 'silhouette', hint: 'Sil, hou, then ette.' },

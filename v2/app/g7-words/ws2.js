@@ -34,8 +34,7 @@ heart: [ ['guarantee', 'The toaster has a guarantee.'], ['raspberry', 'I picked 
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Is it one of the three ceed words?',
 hook: { label: 'Go', title: 'Cede, ceed or cess?', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  pair: [ { text: 'The camels <b>proceed</b> across the sand.', pic: '/pics/camel-caravan-desert.webp', alt: 'A long line of camels with riders and loads walking across the desert sand' },
-         { text: 'The chick hatched. What a <b>success</b>!', pic: '/pics/chick-hatching-egg.webp', alt: 'A baby chick coming out of a brown egg' } ],
- point: 'Cede, ceed and cess mean go. Only three words end in ceed.' },
+         { text: 'The chick hatched. What a <b>success</b>!', pic: '/pics/chick-hatching-egg.webp', alt: 'A baby chick coming out of a brown egg' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Do not ___ the speed limit.</p>', opts: ['excede', 'exceed'], right: 1, n: 'exceed',
  why: 'Exceed is one of the three ceed words. <b>exceed</b>.', pay: 'exceed!' },
 teach: [
@@ -43,7 +42,7 @@ teach: [
  { label: 'ceed', title: 'Now <em>succeed</em>.', parts: ['suc', 'ceed'], notes: ['Only three words end in <b>ceed</b>.', 'Exceed, proceed, succeed.'], end: 'suc + ceed: succeed.' },
  { label: 'cess', title: 'Now <em>success</em>.', parts: ['suc', 'cess'], notes: ['The name of the thing uses <b>cess</b>.', 'Succeed, success.'], end: 'suc + cess: success.' }
 ],
-who: { kind: 'who', say: 'How do you spell "recede"? Who’s right?', show: '<p class="spsent">The water will ___ when the tide goes out.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The water will ___ when the tide goes out.</p>',
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'recede' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'receed' } ], right: 0, c: 'recead',
  why: 'Only exceed, proceed and succeed use ceed. <b>recede</b>.', pay: 'Eli knew the three!', hint: 'Is it one of the three ceed words?' },
 we3: { w: 'proceed', hint: 'It is pro, then ceed.' },

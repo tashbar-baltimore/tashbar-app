@@ -36,8 +36,7 @@ heart: [ ['height', 'We measured the height of the tree.'], ['chocolate', 'We at
 sortSay: 'Sort by the first part.', sortHint: 'What does the word mean? Against, between, above or half?',
 hook: { label: 'Four prefixes', title: 'Four prefixes, four meanings.', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
  pair: [ { text: 'Cones block the <b>intersection</b>.', pic: '/pics/orange-traffic-cone.webp', alt: 'An orange traffic cone on the road' },
-         { text: 'We shop at the <b>supermarket</b>.', pic: '/pics/core-math-alg0702-today.webp', alt: 'Two boys in a grocery aisle look at cereal boxes' } ],
- point: 'Anti means against. Inter means between. Super means above. Semi means half. Each prefix keeps its spelling.' },
+         { text: 'We shop at the <b>supermarket</b>.', pic: '/pics/core-math-alg0702-today.webp', alt: 'Two boys in a grocery aisle look at cereal boxes' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We sat in a ___ around Rebbi.</p>', opts: ['semmicircle', 'semicircle'], right: 1, n: 'semicircle',
  why: 'semi + circle: <b>semicircle</b>.', pay: 'semicircle!' },
 teach: [
@@ -45,7 +44,7 @@ teach: [
  { label: 'anti', title: 'Now <em>antifreeze</em>.', parts: ['anti', 'freeze'], notes: ['Prefix: <b>anti</b>, against. It ends in i.', 'Then the word <b>freeze</b>.'], end: 'anti + freeze: antifreeze. It works against freezing.' },
  { label: 'semi', title: 'Now <em>semifinal</em>.', parts: ['semi', 'final'], notes: ['Prefix: <b>semi</b>, half. It ends in i too.', 'Then the word <b>final</b>.'], end: 'semi + final: semifinal. The game before the final.' }
 ],
-who: { kind: 'who', say: 'How do you spell "supervisor"? Who’s right?', show: '<p class="spsent">The ___ checks the workers’ jobs.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ___ checks the workers’ jobs.</p>',
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'supervisser' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'supervisor' } ], right: 1, c: 'suppervisor',
  why: 'super + vis + or: one p, the root vis, and or. <b>Supervisor</b>.', pay: 'Akiva kept every part!', hint: 'Super has one p.' },
 we3: { w: 'international', hint: 'It is inter, then national.' },

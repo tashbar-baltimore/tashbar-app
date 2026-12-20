@@ -34,8 +34,7 @@ heart: [ ['rhythm', 'Clap to the rhythm of the song.'], ['separate', 'Keep the e
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Is it ous, ious or eous?',
 hook: { label: 'Full of', title: 'Ous means full of.', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
  pair: [ { text: 'The mountain is <b>enormous</b>.', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A huge snowy mountain above a green forest and a lake' },
-         { text: 'The challah looks <b>gorgeous</b>.', pic: '/pics/challah-on-shabbos-tray.webp', alt: 'A big braided challah on a silver challah tray' } ],
- point: 'Ous means full of. Hear ee before us? Write ious. After a soft g, keep the e.' },
+         { text: 'The challah looks <b>gorgeous</b>.', pic: '/pics/challah-on-shabbos-tray.webp', alt: 'A big braided challah on a silver challah tray' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ firefighter ran into the house.</p>', opts: ['couragous', 'courageous'], right: 1, n: 'courageous',
  why: 'courage + ous: keep the e. <b>courageous</b>.', pay: 'courageous!' },
 teach: [
@@ -43,7 +42,7 @@ teach: [
  { label: 'ious', title: 'Now <em>serious</em>.', parts: ['ser', 'i', 'ous'], notes: ['Say it: seer-ee-us.', 'Hear ee? Write <b>i</b>.', 'Then add <b>ous</b>.'], end: 'ser + i + ous: serious.' },
  { label: 'eous', title: 'Now <em>courageous</em>.', parts: ['courage', 'ous'], notes: ['Courage ends in ge: a soft g.', 'Keep the e. Then add <b>ous</b>.'], end: 'courage + ous: courageous.' }
 ],
-who: { kind: 'who', say: 'How do you spell "curious"? Who’s right?', show: '<p class="spsent">The ___ boy asked many questions.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ___ boy asked many questions.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'curius' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'curious' } ], right: 1, c: 'cureous',
  why: 'cur + i + ous: hear the ee? Write ious. <b>curious</b>.', pay: 'Benny heard the ee!', hint: 'Hear ee before us? Write ious.' },
 we3: { w: 'outrageous', hint: 'It is out, then rage, then ous.' },

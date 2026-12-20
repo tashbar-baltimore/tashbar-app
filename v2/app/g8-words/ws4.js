@@ -9,7 +9,6 @@ scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headl
  places: [ { x: 52, y: 5, w: 14, h: 12, top: true }, { x: 67, y: 5, w: 14, h: 12, top: true }, { x: 82, y: 5, w: 14, h: 12, top: true } ],
  at: { x: 64, y: 20, w: 28 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,93],[55,93],0] } },
-build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 id: 'g8-ws4', skill: 'I can spell the words in test directions.', builds: 'Unit 3: phys, astr and cycl', teams: 'ize|ate|ify',
@@ -35,8 +34,7 @@ heart: [ ['analyze', 'Analyze the chart: look at each part.'], ['evidence', 'Use
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Does it end in ize, ate or ify?',
 hook: { label: 'Test directions', title: 'Read it. Do it.', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
  pair: [ { text: '<b>Summarize</b> the story in two lines.', pic: '/pics/notebook-and-pen.webp', alt: 'A spiral notebook with lined paper and a fountain pen on a wooden desk' },
-         { text: '<b>Identify</b> the parts of the microscope.', pic: '/pics/microscope-parts-wide.webp', alt: 'A school microscope with two eyepieces, lenses and a flat black stage' } ],
- point: 'Each word tells you what to do. Spell its ending: ize, ate or ify.' },
+         { text: '<b>Identify</b> the parts of the microscope.', pic: '/pics/microscope-parts-wide.webp', alt: 'A school microscope with two eyepieces, lenses and a flat black stage' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">To ___ is to find and name it.</p>', opts: ['identafy', 'identify'], right: 1, n: 'ify',
  why: 'It ends in ify. <b>identify</b>.', pay: 'identify!' },
 teach: [
@@ -47,7 +45,7 @@ teach: [
 reteach: { way: 'Do it once, then spell it', teach: [
  { title: 'Do it: <em>summarize</em>.', parts: ['sum', 'ma', 'rize'], notes: ['Three lines: "It rained. The game stopped. We went home."', 'In one line: "Rain stopped the game." You summarized.'], end: 'summarize: ize.' },
  { title: 'Do it: <em>classify</em>.', parts: ['clas', 'si', 'fy'], notes: ['Dog, robin, cat, eagle.', 'Birds: robin, eagle. Animals with fur: dog, cat. You classified.'], end: 'classify: ify.' } ] },
-who: { kind: 'who', say: 'How do you spell "demonstrate"? Who\u2019s right?', show: '<p class="spsent">To ___ is to show how it works.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">To ___ is to show how it works.</p>',
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'demonstrait' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'demonstrate' } ], right: 1, c: 'demenstrate',
  why: 'It ends in ate. <b>demonstrate</b>.', pay: 'Gavriel wrote ate!', hint: 'It ends in ate.' },
 we3: { w: 'categorize', hint: 'Cat, e, go, then rize.' },

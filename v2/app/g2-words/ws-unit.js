@@ -116,7 +116,9 @@
     /* BUILD IT FROM ITS PARTS (WS6 2026-12-20; opt-in cfg.build, for root and affix units, Levels 6-8): the parts of the word (cfg.say
        'con + vert') are the tiles, with 2 parts of other words; he puts the parts in order on the scene. Used in the short try and we4. */
     var PARTS = function (w) { return SAY[w] && / \+ /.test(SAY[w]) ? SAY[w].split(' + ').map(function (p) { return p.trim(); }) : null; };
-    var partOK = function (w) { var p = PARTS(w); return !!(p && p.join('') === w); };
+    var partOK = function (w) { var p = PARTS(w); if (!p || p.join('') !== w) return false;   /* one part must be the pile's own root or ending (its blank): never a syllable puzzle */
+      var g = G.filter(function (x) { return x.words.indexOf(w) >= 0; })[0]; if (!g || !g.blank) return false;
+      var re = new RegExp('^(?:' + g.blank.replace(/^\^/, '').replace(/\$$/, '') + ')$'); return p.some(function (q) { return re.test(q); }); };
     var buildParts = function (w, say) { var p = PARTS(w), others = [];
       shuffle(ALL.filter(partOK)).forEach(function (x) { PARTS(x).forEach(function (q) { if (q.length > 1 && p.indexOf(q) < 0 && others.indexOf(q) < 0 && others.length < 2) others.push(q); }); });
       var o = BOX({ kind: 'spell', n: w, say: say || 'Build the word from its parts.', hear: hearOf(w), why: '<b>' + p.join(' + ') + '</b> = <b>' + w + '</b>.', short: 'Build "' + w + '"', pay: p.join(' + ') + ' = ' + w + '!' });
@@ -160,7 +162,7 @@
       { name: 'Level 2: spell it', n: PER, gen: function (k) { return spellHear(k < G.length ? P(G[k].words) : P(ALL)); } },
       { name: 'Level 3: use it', n: PER, gen: function (k) { return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
     ];
-    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), rhyme(), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
+    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), (C.build && buildFrom()) || rhyme(), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
 
     var S = [];
     /* HoS 2026-12-16: "the point that should be highlighted ... sentence number 1, proudly, prominently displayed ...
@@ -205,6 +207,7 @@
       var k = 0;
       PV.show(sc, STAGE.say(t.title) + '<div class="spboxes" id="tb">' + t.parts.map(function () { return '<span class="spbox"></span>'; }).join('') + '</div><ul class="steps">' + t.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>');
       var more = function () { var bx = PV.$$('#tb .spbox'); if (bx[k]) { bx[k].textContent = t.parts[k]; bx[k].classList.add('on'); } k++;
+          if (k >= t.notes.length) for (var r = k; r < bx.length; r++) { bx[r].textContent = t.parts[r]; bx[r].classList.add('on'); }   /* more parts than notes: the last Show me fills every box left (WS6 review 2026-12-20) */
         var li = PV.$$('.steps li')[k - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
         if (k < t.notes.length) PV.next('Show me', more); else { PV.fb('ok', t.end, false); PV.next(null, done); } };
       PV.next('Show me', more);
@@ -223,7 +226,7 @@
     var PAR = C.par.fix, n = PAR.length;
     S.push({ id: 'big', sec: 'build', label: 'Fix the note', run: function (sc) {
       var toks = C.par.text.split(/\s+/), cards = [], tail = [];
-      toks.forEach(function (t) { var m = t.match(/^(["“]?)([A-Za-z'’]+)([.,!?"”]*)$/); if (!m) { tail[tail.length - 1] += t + ' '; return; }
+      toks.forEach(function (t) { var m = t.match(/^(["“]?)([A-Za-z'’]+)([.,!?:;"”]*)$/); if (!m) { tail[tail.length - 1] += t + ' '; return; }
         if (m[1] && tail.length) tail[tail.length - 1] += m[1]; cards.push(m[2]); tail.push((m[3] || '') + ' '); });
       PV.ask(sc, { kind: 'findall', inline: true, mark: 'fix', tail: tail, say: C.par.who + '\'s note has ' + n + ' mistakes. Tap them.', show: '<div class="story"><img src="' + C.par.pic + '" alt="' + C.par.alt + '"><div><p>Read ' + C.par.who + '\'s note. Tap each word he spelled wrong.</p></div></div>',
         cards: cards, find: PAR.map(function (p) { return p[0]; }), why: 'The ' + n + ' mistakes: <b>' + PAR.map(function (p) { return p[0]; }).join(', ') + '</b>.', pay: 'You found all ' + n + '!' }, 'learn', PV.go);
@@ -270,7 +273,7 @@
       };
       one();
     } : function (sc, back) {
-      var gs = G.slice(0, 3), k = 0;
+      var gs = G.slice(0, 4), k = 0;   /* every pile, up to 4 (a 4-pile unit re-teaches its 4th too: WS6 review 2026-12-20) */
       var lit = function (w, g) { if (g.reLit) { var r = new RegExp(g.reLit).exec(w); if (r) return w.slice(0, r.index) + '<mark class="wslit">' + r[0] + '</mark>' + w.slice(r.index + r[0].length); }   /* group.reLit: what to light up (WS4) */
         if (g.blank) { var m = new RegExp(g.blank).exec(w); if (m) return w.slice(0, m.index) + '<mark class="wslit">' + m[0] + '</mark>' + w.slice(m.index + m[0].length); }
         var t = String(g.tap).replace(/^(short|long)\s+/, '').split(/[\s,]+/).filter(function (x) { return /^[a-z]+$/.test(x) && w.indexOf(x) >= 0; })[0];   /* "short e" lights the e in pet */

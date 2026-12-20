@@ -33,8 +33,7 @@ heart: [ ['guarantee', 'The watch has a guarantee.'], ['yacht', 'A yacht sailed 
 sortSay: 'Sort by the doubled letter.', sortHint: 'Tap 🔊. After a, which sound do you hear?',
 hook: { label: 'The prefix ad', title: 'The d changes. A letter doubles.', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
  pair: [ { text: 'A boy will <b>appear</b> on the stage.', pic: '/pics/grand-piano-on-stage.webp', alt: 'A shiny black grand piano and its bench alone on a lit stage' },
-         { text: 'Flowers <b>attract</b> bees.', pic: '/pics/bees-on-flower-pollen.webp', alt: 'Two honey bees on a white flower with a yellow middle' } ],
- point: 'Ad means to. Ad + pear: appear. Ad + tract: attract.' },
+         { text: 'Flowers <b>attract</b> bees.', pic: '/pics/bees-on-flower-pollen.webp', alt: 'Two honey bees on a white flower with a yellow middle' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The crowd gave loud ___.</p>', opts: ['aplause', 'applause'], right: 1, n: 'pp',
  why: 'Ad + plause: the d turns to p. <b>applause</b>.', pay: 'applause!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'app', title: 'Now <em>appear</em>.', parts: ['ap', 'pear'], notes: ['Ad + pear.', 'The d turns into p: <b>ap</b>.'], end: 'ap + pear: appear, double p.' },
  { label: 'att', title: 'Now <em>attach</em>.', parts: ['at', 'tach'], notes: ['Ad + tach.', 'The d turns into t: <b>at</b>.'], end: 'at + tach: attach, double t.' }
 ],
-who: { kind: 'who', say: 'How do you spell "attempt"? Who’s right?', show: '<p class="spsent">He will ___ to climb the rope.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">He will ___ to climb the rope.</p>',
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'attempt' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'atempt' } ], right: 0, c: 'atemt',
  why: 'Ad + tempt: double t. <b>attempt</b>.', pay: 'Akiva doubled the t!', hint: 'Ad + tempt.' },
 we3: { w: 'accompany', hint: 'Ac, then company.' },

@@ -33,8 +33,7 @@ heart: [ ['beautiful', 'The sky is beautiful tonight.'], ['enough', 'We have eno
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear vert, vers or pend?',
 hook: { label: 'Turn and hang', title: 'Roots that move.', pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board',
  pair: [ { text: 'The lamp is <b>suspended</b> from the ceiling.', pic: '/pics/ws6-sc-print.webp', alt: 'A lamp hangs over the boys in the print room' },
-         { text: 'The stars turn in the <b>universe</b>.', pic: '/pics/milky-way-night-sky.webp', alt: 'A night sky full of stars' } ],
- point: 'Vert and vers mean turn. Pend means hang. At the end of a word, vers is spelled verse.' },
+         { text: 'The stars turn in the <b>universe</b>.', pic: '/pics/milky-way-night-sky.webp', alt: 'A night sky full of stars' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Abba put the car in ___ to back out.</p>', opts: ['reverce', 'reverse'], right: 1, n: 'reverse',
  why: 're + verse: <b>reverse</b>.', pay: 'reverse!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'vers', title: 'Now <em>reverse</em>.', parts: ['re', 'verse'], notes: ['First part: <b>re</b>, back.', 'Root: <b>vers</b>, turn, then a silent e.'], end: 're + verse: reverse. Turn back.' },
  { label: 'pend', title: 'Now <em>suspend</em>.', parts: ['sus', 'pend'], notes: ['First part: <b>sus</b>, under.', 'Root: <b>pend</b>, hang. It ends in d.'], end: 'sus + pend: suspend. Hang it up.' }
 ],
-who: { kind: 'who', say: 'How do you spell "anniversary"? Who’s right?', show: '<p class="spsent">Bubby and Zeidy had their 50th ___.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Bubby and Zeidy had their 50th ___.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'aniversary' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'anniversary' } ], right: 1, c: 'anniversery',
  why: 'anni + vers + ary: two n’s, then the root vers. <b>Anniversary</b>.', pay: 'Yoni found the root!', hint: 'Anni has two n’s.' },
 we3: { w: 'pendulum', hint: 'It is pend, then u, then lum.' },

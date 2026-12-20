@@ -34,8 +34,7 @@ heart: [ ['vacuum', 'We vacuum the rug before Shabbos.'], ['cupboard', 'The cups
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Think of the tion word. Then pick ive, ative or itive.',
 hook: { label: 'Endings', title: 'Ive, ative or itive?', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
  pair: [ { text: 'Eli gives the book a <b>positive</b> review.', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli talks with a smile' },
-         { text: '<b>Active</b> boys carry the bundles.', pic: '/pics/ws6-sc-bindery.webp', alt: 'Boys carry tied bundles of newspapers' } ],
- point: 'Listen to the family word. Ation gives ative. Ition gives itive.' },
+         { text: '<b>Active</b> boys carry the bundles.', pic: '/pics/ws6-sc-bindery.webp', alt: 'Boys carry tied bundles of newspapers' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">He told an ___ story about a dragon.</p>', opts: ['imaginitive', 'imaginative'], right: 1, n: 'imaginative',
  why: 'The family word is imagination: <b>imaginative</b>.', pay: 'imaginative!' },
 teach: [
@@ -43,7 +42,7 @@ teach: [
  { label: 'ative', title: 'Now <em>informative</em>.', parts: ['inform', 'ative'], notes: ['The family word is inform<b>ation</b>.', 'Ation goes with <b>ative</b>.'], end: 'inform + ative: informative.' },
  { label: 'itive', title: 'Now <em>competitive</em>.', parts: ['compet', 'itive'], notes: ['The family word is compet<b>ition</b>.', 'Ition goes with <b>itive</b>.'], end: 'compet + itive: competitive.' }
 ],
-who: { kind: 'who', say: 'How do you spell "repetitive"? Who’s right?', show: '<p class="spsent">The long song was very ___.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The long song was very ___.</p>',
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'repetative' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'repetitive' } ], right: 1, c: 'repititive',
  why: 'The family word is repetition: <b>repetitive</b>.', pay: 'Eli thought of repetition!', hint: 'Think of repetition.' },
 we3: { w: 'cooperative', hint: 'It is co, then oper, then ative.' },

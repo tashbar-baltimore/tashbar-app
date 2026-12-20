@@ -34,8 +34,7 @@ heart: [ ['science', 'We did an experiment in science.'], ['cough', 'Cover your 
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Is it ment, ity or ship?',
 hook: { label: 'Thing words', title: 'Ment, ity or ship?', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  pair: [ { text: 'Five boys work as one. That is <b>friendship</b>.', pic: '/pics/ws6-sc-headline.webp', alt: 'Five boys work together at a headline board' },
-         { text: 'The <b>excitement</b> fills the hall.', pic: '/pics/ws6-sc-election.webp', alt: 'Boys walk down a busy hallway on election day' } ],
- point: 'These endings make a thing word. Ment and ship add on. Ity can change the word.' },
+         { text: 'The <b>excitement</b> fills the hall.', pic: '/pics/ws6-sc-election.webp', alt: 'Boys walk down a busy hallway on election day' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The lamp needs ___ to work.</p>', opts: ['electricety', 'electricity'], right: 1, n: 'electricity',
  why: 'electric + ity: <b>electricity</b>.', pay: 'electricity!' },
 teach: [
@@ -43,7 +42,7 @@ teach: [
  { label: 'ity', title: 'Now <em>curiosity</em>.', parts: ['curios', 'ity'], notes: ['Curious drops its u.', 'Then add <b>ity</b>.'], end: 'curios + ity: curiosity.' },
  { label: 'ship', title: 'Now <em>leadership</em>.', parts: ['leader', 'ship'], notes: ['Leader is a whole word.', 'Add <b>ship</b>.'], end: 'leader + ship: leadership.' }
 ],
-who: { kind: 'who', say: 'How do you spell "ability"? Who’s right?', show: '<p class="spsent">He has the ___ to swim far.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">He has the ___ to swim far.</p>',
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'ability' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'ablity' } ], right: 0, c: 'abillity',
  why: 'Able changes to abil: abil + ity. <b>ability</b>.', pay: 'Akiva changed able to abil!', hint: 'Able changes to abil.' },
 we3: { w: 'citizenship', hint: 'It is citizen, then ship.' },

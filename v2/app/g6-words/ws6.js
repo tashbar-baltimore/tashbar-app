@@ -33,8 +33,7 @@ heart: [ ['answer', 'Write the answer here.'], ['scissors', 'Cut the paper with 
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear ject, duct or duce?',
 hook: { label: 'Throw and lead', title: 'Roots that do things.', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  pair: [ { text: 'A <b>projector</b> throws a picture on the wall.', pic: '/pics/black-video-projector.webp', alt: 'A black video projector' },
-         { text: 'The <b>conductor</b> leads the train.', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train engine' } ],
- point: 'Ject means throw. Duct and duce mean lead. Each root keeps its spelling.' },
+         { text: 'The <b>conductor</b> leads the train.', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train engine' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Our science ___ is about magnets.</p>', opts: ['projeck', 'project'], right: 1, n: 'project',
  why: 'pro + ject: <b>project</b>.', pay: 'project!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'duct', title: 'Now <em>conductor</em>.', parts: ['con', 'duct', 'or'], notes: ['First part: <b>con</b>, with.', 'Root: <b>duct</b>, lead. It ends in ct.', 'Ending: <b>or</b>, a person who does it.'], end: 'con + duct + or: conductor. The one who leads.' },
  { label: 'duce', title: 'Now <em>produce</em>.', parts: ['pro', 'duce'], notes: ['First part: <b>pro</b>, forward.', 'Root: <b>duce</b>, lead. It ends in ce.'], end: 'pro + duce: produce. To bring it forward.' }
 ],
-who: { kind: 'who', say: 'How do you spell "introduce"? Who’s right?', show: '<p class="spsent">Let me ___ my cousin to you.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Let me ___ my cousin to you.</p>',
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'introduce' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'introduse' } ], right: 0, c: 'intraduce',
  why: 'intro + duce: the root ends in ce. <b>Introduce</b>.', pay: 'Benny kept the root!', hint: 'The root duce ends in ce.' },
 we3: { w: 'aqueduct', hint: 'It is aque, then duct.' },

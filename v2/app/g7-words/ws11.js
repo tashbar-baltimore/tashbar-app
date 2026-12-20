@@ -9,7 +9,6 @@ scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election d
  at: { x: 82, y: 50, w: 16 },
  grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
-build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws11', skill: 'I can choose advice or advise, breath or breathe.', builds: 'Unit 10: than, then, lose, loose', teams: 'ce|se|th|cy|sy',
 say: { advice: 'ad · vice: a thing, says ice', breath: 'breath: a thing, short e', device: 'de · vice: a thing, says ice', prophecy: 'proph · e · cy: a thing, ends see',
@@ -35,8 +34,7 @@ cue: { advice: 'a thing: help', advise: 'to help decide', breath: 'a thing: air'
 sortSay: 'Sort by what each word does.', sortHint: 'Thing, action or describing word?',
 hook: { label: 'Thing or action?', title: 'Advice or advise?', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
  pair: [ { text: 'The rabbi gives <b>advice</b>. He <b>advises</b> the boys.', pic: '/pics/ws6-sc-courthouse.webp', alt: 'A rabbi talks with the boys on the courthouse steps' },
-         { text: 'Up high, <b>breathe</b> slowly. Take a deep <b>breath</b>.', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A huge snowy mountain in Alaska above a green forest and a lake' } ],
- point: 'Advice and breath are things. Advise and breathe are actions.' },
+         { text: 'Up high, <b>breathe</b> slowly. Take a deep <b>breath</b>.', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A huge snowy mountain in Alaska above a green forest and a lake' } ] },
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">Zeidy gave me good ___.</p>', opts: ['advise', 'advice'], right: 1, n: 'c',
  why: 'A thing he gave: <b>advice</b>, with c.', pay: 'advice!' },
 teach: [

@@ -33,8 +33,7 @@ heart: [ ['whistle', 'The coach blew his whistle.'], ['sugar', 'Put sugar in the
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear vis, vid or aud?',
 hook: { label: 'See and hear', title: 'Roots for eyes and ears.', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates',
  pair: [ { text: 'Glasses help my <b>vision</b>.', pic: '/pics/eyeglasses-wooden-frame.webp', alt: 'A pair of eyeglasses on a wooden table' },
-         { text: 'Eli\'s voice is <b>audible</b> across the room.', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli talks with his hand out' } ],
- point: 'Vis and vid mean see. Aud means hear. Each root keeps its spelling.' },
+         { text: 'Eli\'s voice is <b>audible</b> across the room.', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli talks with his hand out' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ clapped at the end of the play.</p>', opts: ['awdience', 'audience'], right: 1, n: 'audience',
  why: 'aud + i + ence: <b>audience</b>.', pay: 'audience!' },
 teach: [
@@ -42,7 +41,7 @@ teach: [
  { label: 'vid', title: 'Now <em>evidence</em>.', parts: ['e', 'vid', 'ence'], notes: ['First part: <b>e</b>, out.', 'Root: <b>vid</b>, see.', 'Ending: <b>ence</b>.'], end: 'e + vid + ence: evidence. It lets you see what is true.' },
  { label: 'aud', title: 'Now <em>auditorium</em>.', parts: ['aud', 'itorium'], notes: ['Root: <b>aud</b>, hear. Au says /aw/.', 'Ending: <b>itorium</b>, a place.'], end: 'aud + itorium: auditorium. A place to hear a show.' }
 ],
-who: { kind: 'who', say: 'How do you spell "visitor"? Who’s right?', show: '<p class="spsent">We had a ___ for Shabbos.</p>',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">We had a ___ for Shabbos.</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'visiter' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'visitor' } ], right: 1, c: 'vizitor',
  why: 'The root is vis, and visitor ends in or. <b>Visitor</b>.', pay: 'Eli kept the root!', hint: 'Spell the root vis.' },
 we3: { w: 'provide', hint: 'It is pro, then vide.' },
