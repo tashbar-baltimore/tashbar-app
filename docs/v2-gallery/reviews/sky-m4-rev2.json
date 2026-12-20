@@ -1,0 +1,61 @@
+{
+ "batch": "SKY-M4 re-review (rev2)",
+ "reviewer": "fresh agent (built none of the Sky Bridges)",
+ "date": "2026-12-20",
+ "kind": "great-games review",
+ "how": "Played the built site (localhost:8765; served bank.js/game.js/world.js identical to the working tree; bank at HEAD bc479f57e, 79 levels) with Playwright at device scale 1, every screenshot looked at (scratchpad rev2/). Roads: A4 Near doubles first road 1366 (c1 crystal road, 2 wrong on purpose); BX Boxes first road 390 (c8 boss: rock-spire road, Storm Gate, chapter payoff, 1 wrong); PU Percent practice road 1366 (c8 rock spires, storm run with fuse, storm blew a crystal away); XP Powers first road 1366 (c10 boss: crystal road, stars at bridge 8, Storm Gate, Kiddush Levanah payoff); FN Function rules first road 390 (c10, 2 wrong, 'The stars come out'); PY Right triangles first road 390 (c11, last road of the game, finale payoff); ES Estimate a root first road 1366 (2 wrong); SD Mean/median/range first road 1366 with 14 wrong on purpose; opening screens of M12 (c7, 1366), NS (c9, 390), SL (c10, 1366); the map at 1366 and 390. Correctness: worked by hand 7 cards each of AZ, PU, RO, SD, BX, ES, PY, X7, V7, FN, SL, RT, EQ, OE, PT, EL and 6 of D9 (118 cards), all keys right; every item of all 79 levels (2704) has a key, no NaN/undefined, and every choice set has exactly one right length and no repeats.",
+ "scores": {
+  "story": 3,
+  "suspense": 4,
+  "movement": 4,
+  "graphics": 4,
+  "feel": 4,
+  "mistakes": 4,
+  "new": 3,
+  "progress": 4,
+  "sound": 4,
+  "skill": 4
+ },
+ "verdict": "Needs work",
+ "wrong_answers": [],
+ "page_errors": [],
+ "below4": [
+  {
+   "ingredient": "1 story",
+   "why": "The spoken chapter lines are in and good, but the payoff is still mostly told, not shown. Only 5 of 11 chapters have their own payoff picture and all 5 are stand-ins: c2 bakery and c9 esrog are 1.0 lesson paintings with the Glen Avenue cast (not the boy and Reb Ezra, not floating islands); c6 'siyum at the summit' is a stadium crowd; c10 'The villages bless the new moon together!' is an empty purple sunset sky with no people and, at 1366, no moon in view; c11, the finale of the whole game ('Every island is joined. The sky is one again!'), is the title landscape with nobody in it. c1, c3, c4, c5, c7, c8 still use the same four villagers (game-sky-open-2): seen at 390 under 'The sefarim are in the new shul!' with no sefarim and no shul. The order GAMES-SKY-7 (11 payoff paintings) is written but not arrived.",
+   "one_change": "Get GAMES-SKY-7 painted and in (game-sky-pay-c1..c11 in CHPIC), first the c11 finale (every island joined, villagers of every chapter, the boy and Reb Ezra) and c10 (Kiddush Levanah at night with a visible moon); meanwhile drop the off-style 1.0 lesson pictures and the stadium rather than show another cast."
+  },
+  {
+   "ingredient": "7 something new",
+   "why": "Twists now come every road in a chapter (usual / rock-spire road / crystal road, each with its own turn order), gear arrives in c6-c9 (beacons and star trail seen), a mid-chapter Storm Gate in long chapters says 'of this road'. But the place never changes: the opening screen of c7 (M12), c9 (NS) and c10 (SL, 'The Star Bridge') is the same two cottages, the same pine, the same Reb Ezra pose and the same daylight clouds as c1 (A4). The chapter light (MOOD) only tints the top band of sky, faintly; it does not reach the islands. On the Star Bridge, the 'calm starry night' from bridge 8 left the islands and clouds in daylight (XP bridge 9 screenshot), and on a crystal road its banner is overwritten by the crystal banner, so he is not told. The previous review asked for this light change; it is still not visible.",
+   "one_change": "Make each chapter a visibly new place from bridge 1: a different far backdrop and island dressing per chapter from art/ (snow peaks for c9, sheep and fold on the Far Ridge for c7, the stone citadel for c8, a real night sky and lit lanterns for the whole of c10), and let the chapter light tint the islands and clouds, not just the top of the sky."
+  }
+ ],
+ "best20s": "Boxes at 390, last road of chapter 8: a rock-spire road, the boy lands a beam on a tall spire with the beacon shining up behind him, picks 64 from three beams for 'Cube, side 4. Volume', 5 in a row pushes the storm back, then THE STORM GATE and the three beams to the market, fireworks as new gear.",
+ "dullest20s": "Fourteen deliberate misses on Mean, median, range (1366): each time the beam sticks out with a red end, a soft thud, '2 planks too long! Mean of 4 numbers is 12 ... = 14.', he types it and the plank is fixed. Correct for ingredient 6. Among right answers, the first bridges of any c7-c10 road: the same daylight cottages as chapter 1.",
+ "notes": [
+  "Wrong-on-purpose test PASSES: SD with 14 wrong took 156 s, 12 of 20 right first time, road NOT opened ('Get 17 of 20 to open the road. Try again!'), 4 crystals, no tricks on misses; all-right roads took 58-67 s with 16-19 tricks and 5-18 crystals.",
+  "No timer on a road he has not passed: no fuse element appeared on any first road (A4, BX, XP, FN, PY, ES, SD); on the practice road PU the storm run and the 7 s fuse appear and the creeping storm blew a crystal away.",
+  "Tricks never repeat back to back (0 repeats in 116 tricks over 7 roads).",
+  "Every image request was under /pics (art library); nothing of a person, building or prop is drawn in code (world.js loads cast, houses, pines, cart, shul, villagers from /pics; planks and spires are textured shapes).",
+  "Mid-chapter Storm Gate now says 'of this road'; the c11 finale now falls on PY (the new last level), and the line is right.",
+  "New levels: EQ (balance equations), OE (odd/even), PT (patterns), EL (elapsed time) all correct; EL 'Ends 7:{in}' answers are all 10 or more, so no '05' problem.",
+  "Small: ES 'Rug 20 sq ft. The square just below 20 = ?' is unclear for a boy ('square' means a square number); say 'The square number just below 20'.",
+  "Small: at 390 the ? slot still drops onto its own line on long cards (BX, PY, NS); readable.",
+  "Small: the c10 'The stars come out over the bridges!' banner is replaced the same moment by the crystal banner on a crystal road (XP).",
+  "Sound not heard (headless); scored from the code and the earlier review (music loops, boss music, climbing streak tone, soft miss, mute button seen on every screen). 60 fps not measurable here (no GPU).",
+  "No page errors and no console errors on any road, the map or the openings at either size."
+ ],
+ "screens": [
+  "rev2/c1a4-intro,b9,b16,wrong5,wrong12,payoff,end (1366)",
+  "rev2/c8bx390-b3,b12,b17,b18,wrong6,payoff,end",
+  "rev2/c8pu1366-*",
+  "rev2/c10xp1366-b9,b17,b19,payoff,end",
+  "rev2/c10fn390-*",
+  "rev2/c11py390-b2,b17,payoff,end",
+  "rev2/c11es1366-*",
+  "rev2/sdwrong-*",
+  "rev2/intro-M121366, intro-NS390, intro-SL1366",
+  "rev2/map1366, map390"
+ ]
+}

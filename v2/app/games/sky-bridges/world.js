@@ -10,6 +10,7 @@
    /pics/game-tex-plaster.webp /pics/game-tex-rooftile.webp /pics/game-tex-water.webp /pics/game-tex-goldstone.webp
    /pics/ycb-cloud-1.webp /pics/ycb-cloud-2.webp /pics/ycb-cloud-3.webp /pics/ycb-cloud-4.webp /pics/game-cloudsea-1.webp /pics/game-cloudsea-2.webp
    /pics/game-falls-2.webp /pics/game-tex-brick.webp
+   M4 places (SKY-M4 rev2): /pics/game-sky-day-2.webp /pics/game-sky-gold-2.webp /pics/game-sky-dusk-2.webp /pics/game-sky-night-2.webp /pics/game-tex-snow.webp
    /pics/game-sky-shul.webp (GAMES-SKY-6, 2026-12-18: the painted shul replaced the library model game-shul-2.glb; GAMES-SKY-5 replaced the library peaks, lanterns, houses, crystal and eagle with painted cut-outs) */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
@@ -39,9 +40,10 @@ export async function createSky(canvas) {
     const t = TL.load(file); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, maxA); t.repeat.set(1 / n, 1); t.offset.set(i / n, 0); return (TX[key] = t); }
   /* one cell of a sheet as a panel: cw x ch pixels at s world units a pixel, its bottom at y = 0 less the cell's empty foot rows */
   const cutMats = [];   /* the painted cut-outs are unlit: night tints them by hand */
+  const placeTint = new THREE.Color(1, 1, 1);   /* M4: each chapter's own light reaches the painted islands, people and clouds */
   function cellPanel(file, n, i, s, cw, ch, foot, tint) {
     const g = new THREE.PlaneGeometry(cw * s, ch * s); g.translate(0, ch * s / 2 - foot * s, 0);
-    const m = new THREE.MeshBasicMaterial({ map: cellTex(file, n, i), transparent: true, alphaTest: 0.1, side: THREE.DoubleSide, color: tint || 0xffffff }); m.userData.base = new THREE.Color(tint || 0xffffff); cutMats.push(m);
+    const m = new THREE.MeshBasicMaterial({ map: cellTex(file, n, i), transparent: true, alphaTest: 0.1, side: THREE.DoubleSide, color: tint || 0xffffff }); m.userData.base0 = new THREE.Color(tint || 0xffffff); m.userData.base = m.userData.base0.clone().multiply(placeTint); m.color.copy(m.userData.base); cutMats.push(m);
     const x = new THREE.Mesh(g, m); x.castShadow = false; x.receiveShadow = false; return x; }
   const blobG = new THREE.CircleGeometry(0.5, 20), blobM = new THREE.MeshBasicMaterial({ color: 0x1a2410, transparent: true, opacity: 0.22, depthWrite: false });
   function blob(w) { const b = new THREE.Mesh(blobG, blobM); b.rotation.x = -Math.PI / 2; b.scale.set(w, w * 0.45, 1); b.position.y = 0.02; return b; }
@@ -94,6 +96,7 @@ export async function createSky(canvas) {
      it moves from day to gold to dusk as the road nears the market (k 0..1), and the storm darkens it */
   const skyPic = f => { const t = TL.load(f); t.colorSpace = THREE.SRGBColorSpace; return t; };
   const backU = { a: { value: skyPic('/pics/game-sky-day-1.webp') }, b: { value: skyPic('/pics/game-sky-gold-1.webp') }, c: { value: skyPic('/pics/game-sky-dusk-1.webp') }, d: { value: skyPic('/pics/game-sky-night-1.webp') }, e: { value: skyPic('/pics/lightning.webp') }, bolt: { value: 0 }, k: { value: 0 }, storm: { value: 0 }, night: { value: 0 } };
+  const skyC = {}; ['a', 'b', 'c', 'd'].forEach((k, i) => { skyC['/pics/game-sky-' + ['day-1', 'gold-1', 'dusk-1', 'night-1'][i] + '.webp'] = backU[k].value; });
   const skyBack = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShaderMaterial({ uniforms: backU, depthWrite: false, depthTest: false, fog: false,
     vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: 'uniform sampler2D a; uniform sampler2D b; uniform sampler2D c; uniform sampler2D d; uniform sampler2D e; uniform float bolt; uniform float k; uniform float storm; uniform float night; varying vec2 vU; void main(){ vec3 x = texture2D(a, vU).rgb, y = texture2D(b, vU).rgb, z = texture2D(c, vU).rgb; vec3 col = k < 0.5 ? mix(x, y, k * 2.0) : mix(y, z, k * 2.0 - 1.0); col = mix(col, texture2D(d, vU).rgb, night); col = mix(col, texture2D(e, vU).rgb * 1.3, bolt); col = mix(col, col * vec3(0.55, 0.58, 0.68), storm); gl_FragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0); }' }));
@@ -109,10 +112,10 @@ export async function createSky(canvas) {
   seaM.map.wrapS = THREE.MirroredRepeatWrapping;   /* the cloud sea's tiles meet mirrored: no seam line drifting across the sky (REV4 review 2, 'a light band at 1366') */
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(3000, 900), seaM); sea.rotation.x = -Math.PI / 2; sea.position.set(0, -60, -300); seaG.add(sea);
   const seaFill = new THREE.Mesh(new THREE.PlaneGeometry(3000, 1400), new THREE.MeshBasicMaterial({ color: 0xf4efe6, fog: true })); seaFill.rotation.x = -Math.PI / 2; seaFill.position.set(0, -62, -200); seaG.add(seaFill);
-  const clouds = [], rc = rnd(7);
+  const clouds = [], rc = rnd(7), nearMats = [];   /* M4: the cloud sea follows the chapter's light and the night too */
   for (let i = 0; i < 26; i++) { const k = 1 + (i % 4), far = i < 12, s = far ? 60 + rc() * 70 : 14 + rc() * 16;
     const c = sprite('/pics/ycb-cloud-' + k + '.webp', s, s * 0.6, { fog: true, opacity: far ? 0.95 : 0.85 });
-    c.position.set(-120 + rc() * 420, far ? -30 + rc() * 40 : -14 - rc() * 16, far ? -260 - rc() * 200 : -6 - rc() * 50); c.userData.v = 0.4 + rc() * 0.8; seaG.add(c); clouds.push(c); }
+    c.position.set(-120 + rc() * 420, far ? -30 + rc() * 40 : -14 - rc() * 16, far ? -260 - rc() * 200 : -6 - rc() * 50); c.userData.v = 0.4 + rc() * 0.8; seaG.add(c); clouds.push(c); nearMats.push(c.material); }
   /* SKY-GDIR-4 (graphics 3 -> 4): under the road the pale cloud sea read as ~40% plain white haze at 1366. A middle layer of the shaded painted
      cumulus (ycb-cloud) now billows up under the gap, out of the fog, so the drop below the road is painted clouds with light and shadow. */
   const rm = rnd(11), midMats = [], midC = new THREE.Color();
@@ -134,7 +137,7 @@ export async function createSky(canvas) {
   /* a painted band (game-sky-peaks), two rows of it, in the haze; it keeps pace with the camera like the far islands, so the range never runs out */
   const peaks = new THREE.Group(); scene.add(peaks);
   [[0, -470, 1, 0xdfe9f6], [520, -500, 0.8, 0xe8eef8], [-520, -500, 0.85, 0xe8eef8], [1040, -470, 1, 0xdfe9f6], [-1040, -470, 1, 0xdfe9f6]].forEach(([x, z, k, tint]) => {
-    const m = new THREE.MeshBasicMaterial({ map: TL.load(PEAKS), transparent: true, alphaTest: 0.05, depthWrite: false, fog: false, color: tint }); m.map.colorSpace = THREE.SRGBColorSpace; m.userData.base = new THREE.Color(tint); cutMats.push(m);
+    const m = new THREE.MeshBasicMaterial({ map: TL.load(PEAKS), transparent: true, alphaTest: 0.05, depthWrite: false, fog: false, color: tint }); m.map.colorSpace = THREE.SRGBColorSpace; m.userData.base0 = new THREE.Color(tint); m.userData.base = new THREE.Color(tint); cutMats.push(m);
     const p = new THREE.Mesh(new THREE.PlaneGeometry(1100 * 0.6 * k, 275 * 0.6 * k), m); p.position.set(x * 0.6, -100 + 40 * k, z); p.renderOrder = -8; peaks.add(p); });
 
   /* ---------- islands ---------- */
@@ -167,10 +170,10 @@ export async function createSky(canvas) {
   function landmark(isl, kind, r) {
     const sh = -(isl.userData.len || 9) * 0.2, add = (o, x, z, ry) => { o.position.set(x + sh, 0, z); o.rotation.y = ry || 0; isl.add(o); grow(o); return o; };
     if (kind === 'house') { add(housePanel(2.9), 0.6, -1.0); add(pine(3.6), -1.9, -1.3); }
-    else if (kind === 'shul') { add(shulPanel(3.0), 0.4, -1.2); add(pine(3.4), -2.1, -1.3); }   /* SKY-GDIR-2 (RULES 17): the code-built mill and well are gone; library model and painted cut-outs only */
+    else if (kind === 'shul') { const sp = add(shulPanel(3.0), 0.4, -1.2); if (placeLit) sp.userData.lit(true); add(pine(3.4), -2.1, -1.3); }   /* SKY-GDIR-2 (RULES 17): the code-built mill and well are gone; library model and painted cut-outs only */
     else if (kind === 'rocks') { add(rockPanel(1.3, 1), -0.9, -0.9); add(rockPanel(0.9, 0), 0.7, -0.6); add(pine(3.8), 1.7, -1.5); add(pine(3.0), -2.1, -1.4); }
     else if (kind === 'grove') { add(pine(3.4), -1.6, -1.3); add(pine(4.4), 0.2, -1.7); add(pine(3.0), 1.9, -1.2); add(rockPanel(1.1, 0), -0.6, -0.5); add(rockPanel(0.8, 2), 1.1, -0.4); }   /* the code-drawn stone gate looked out of place (HoS 2026-12-17): a grove of painted pines and rocks */
-    else if (kind === 'lamps') { add(lampPanel(1.9, false), -1.2, -0.8); add(lampPanel(1.9, false), 1.2, -0.8); add(pine(3.8), 0, -1.6); }
+    else if (kind === 'lamps') { add(lampPanel(1.9, placeLit), -1.2, -0.8); add(lampPanel(1.9, placeLit), 1.2, -0.8); add(pine(3.8), 0, -1.6); }
     else { add(pine(3.6), -1, -1.2); add(pine(2.8), 1.4, -0.9); }
   }
   /* nothing pops in: a new piece grows in over a quarter second */
@@ -185,11 +188,12 @@ export async function createSky(canvas) {
   /* ---------- the road: near island, the gap, the far landing ---------- */
   const road = new THREE.Group(); scene.add(road);
   let islands = [], edge = 0, far = null, farX = 0, gap = null, islN = 0;
-  const SETTINGS = ['house', 'shul', 'rocks', 'grove', 'lamps', 'house', 'rocks', 'shul', 'grove', 'lamps'];
+  const SETTINGS0 = ['house', 'shul', 'rocks', 'grove', 'lamps', 'house', 'rocks', 'shul', 'grove', 'lamps'];
+  let SETTINGS = SETTINGS0, placeLit = false;
   function startRoad() {
     while (road.children.length) road.remove(road.children[0]);
     bridges.length = 0; spans.length = 0; islands = []; edge = 0; far = null; gap = null; islN = 0;
-    const home = island(11, 4.4, 1); home.position.set(-5.5, 0, 0); road.add(home); islands.push(home); landmark(home, 'house', rnd(2));
+    const home = island(11, 4.4, 1); home.position.set(-5.5, 0, 0); road.add(home); islands.push(home); landmark(home, SETTINGS[0], rnd(2));
     edge = 0; boyX = -1.6; guideX = -4.2; cartX = -0.9; road.add(cart);
   }
 
@@ -265,7 +269,7 @@ export async function createSky(canvas) {
   const glowMat = new THREE.SpriteMaterial({ map: glowTex, color: 0xffc860, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
   /* mist in the gorge, below the beam's line */
   const mist = new THREE.Group(); scene.add(mist);
-  for (let i = 0; i < 5; i++) { const m = sprite('/pics/ycb-cloud-' + (1 + i % 4) + '.webp', 6 + i, 3.6 + i * 0.5, { opacity: 0.7, fog: true }); m.position.set((i - 2) * 2.4, -i * 0.6, -1 - i * 0.4); mist.add(m); }
+  for (let i = 0; i < 5; i++) { const m = sprite('/pics/ycb-cloud-' + (1 + i % 4) + '.webp', 6 + i, 3.6 + i * 0.5, { opacity: 0.7, fog: true }); m.position.set((i - 2) * 2.4, -i * 0.6, -1 - i * 0.4); mist.add(m); nearMats.push(m.material); }
 
   /* ---------- the beam: planks of one size, in groups and colours ---------- */
   const plankG = new THREE.BoxGeometry(1, 0.32, 1.5), edgeG = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 0.32, 1.5));
@@ -570,17 +574,17 @@ export async function createSky(canvas) {
     duskT += (dusk - duskT) * Math.min(1, dt * 0.8);
     const near = stormOn ? Math.max(0, Math.min(1, (6 - stormD) / 4)) * 0.45 + (darkT > 0 ? 0.3 : 0) : 0;
     skyU.top.value.copy(DAY.top).lerp(EVE.top, duskT).lerp(STORM.top, near); skyU.hor.value.copy(DAY.hor).lerp(EVE.hor, duskT).lerp(STORM.hor, near * 0.7); skyU.glow.value.copy(DAY.glow).lerp(EVE.glow, duskT);
-    scene.fog.color.copy(DAY.fog).lerp(EVE.fog, duskT); sun.color.copy(DAY.sun).lerp(EVE.sun, duskT); hemi.color.copy(DAY.hemi).lerp(EVE.hemi, duskT);
+    scene.fog.color.copy(DAY.fog).lerp(EVE.fog, duskT); sun.color.copy(DAY.sun).lerp(EVE.sun, duskT); hemi.color.copy(DAY.hemi).lerp(EVE.hemi, duskT); sun.color.multiply(placeTint); hemi.color.multiply(placeTint); scene.fog.color.lerp(placeTint, 0.25).multiply(placeTint);
     nightT += ((nightOn ? 1 : 0) - nightT) * Math.min(1, dt * 0.7);   /* THE STORM GATE: night falls, lightning now and then */
     if (nightT > 0.002) { const bl = Math.max(0, flashT) * 2.4 * nightT;   /* night tints the sky, fog and cloud sea; a bolt lights them for a blink */
       skyU.top.value.lerp(NIGHT.top, nightT); skyU.hor.value.lerp(NIGHT.hor, nightT); scene.fog.color.lerp(NIGHT.fog, nightT * 0.85).lerp(NIGHT.bolt, bl); hemi.color.lerp(NIGHT.hemi, nightT);
-      seaM.color.setRGB(1, 1, 1).lerp(NIGHT.sea, nightT * 0.8).lerp(NIGHT.bolt, bl); seaFill.material.color.set(0xf4efe6).lerp(NIGHT.sea, nightT * 0.85).lerp(NIGHT.bolt, bl);
-      cutMats.forEach(m => m.color.copy(m.userData.base).lerp(NIGHT.cut, nightT * 0.55).lerp(NIGHT.bolt, bl * 0.5)); }
-    else if (nightT > 0) { nightT = 0; seaM.color.setRGB(1, 1, 1); seaFill.material.color.set(0xf4efe6); cutMats.forEach(m => m.color.copy(m.userData.base)); }
-    midC.setRGB(1, 1, 1).lerp(EVE.fog, duskT * 0.5); if (nightT > 0.002) midC.lerp(NIGHT.sea, nightT * 0.8).lerp(NIGHT.bolt, Math.max(0, flashT) * 2.4 * nightT); midMats.forEach(m => m.color.copy(midC));   /* the middle cumulus follow dusk and night (they are out of the fog) */
+      seaM.color.copy(placeTint).lerp(NIGHT.sea, nightT * 0.8).lerp(NIGHT.bolt, bl); seaFill.material.color.set(0xf4efe6).lerp(NIGHT.sea, nightT * 0.85).lerp(NIGHT.bolt, bl);
+      cutMats.forEach(m => m.color.copy(m.userData.base).lerp(NIGHT.cut, nightT * (calmNight ? 0.78 : 0.55)).lerp(NIGHT.bolt, bl * 0.5)); }
+    else if (nightT > 0) { nightT = 0; seaM.color.copy(placeTint); seaFill.material.color.set(0xf4efe6).multiply(placeTint); cutMats.forEach(m => m.color.copy(m.userData.base)); }
+    midC.copy(placeTint).lerp(EVE.fog, duskT * 0.5); if (nightT > 0.002) midC.lerp(NIGHT.sea, nightT * 0.8).lerp(NIGHT.bolt, Math.max(0, flashT) * 2.4 * nightT); midMats.forEach(m => m.color.copy(midC)); nearMats.forEach(m => m.color.copy(midC));   /* the middle cumulus follow dusk and night (they are out of the fog) */
     if (comet) { comet.k += dt; comet.x += dt * 34; comet.y -= dt * 6; emit(CR, comet.x, comet.y, -10, 3, 0.3, 0.2); if (comet.k > 1.2) comet = null; }
     if (nightOn && !calmNight) { boltT -= dt; if (boltT <= 0) { boltT = 3.5 + Math.random() * 3; flashT = 0.25; SND.thunder(); } }
-    sun.intensity = (2.7 - near * 1.2) * (1 - nightT * 0.8); hemi.intensity = 1.2 * (1 - nightT * 0.68);   /* SKY-M4 review: the Storm Gate's islands go dark too */ skyU.sunDir.value.set(0.45, 0.25 - duskT * 0.17, -0.86).normalize();
+    sun.intensity = (2.7 - near * 1.2) * (1 - nightT * (calmNight ? 0.92 : 0.8)); hemi.intensity = 1.2 * (1 - nightT * (calmNight ? 0.8 : 0.68));   /* the Star Bridge is a real night (SKY-M4 rev2) */   /* SKY-M4 review: the Storm Gate's islands go dark too */ skyU.sunDir.value.set(0.45, 0.25 - duskT * 0.17, -0.86).normalize();
     sun.position.set(boyX + 14, 22 - duskT * 12, 12); sun.target.position.set(boyX + 4, 0, 0);
     /* lamps, sails, clouds, falls, growing pieces, the eagle, the rainbow, the walkers */
     sails.forEach(s => s.rotation.z -= dt * 1.7);
@@ -657,6 +661,12 @@ export async function createSky(canvas) {
     },
     comet() { if (cometOn && !comet) comet = { x: boyX - 18, y: 12, k: 0 }; },   /* gear: a shooting star crosses the sky on a run of 5 */
     calm(on) { calmNight = !!on; },
+    /* M4 (SKY-M4 rev2, GREAT-GAMES 7): each chapter is its own place: its own painted skies, island tops, light and dressing */
+    place(p) { p = p || {}; const sk = p.sky || ['day-1', 'gold-1', 'dusk-1', 'night-1'];
+      ['a', 'b', 'c', 'd'].forEach((k, i) => { const f = '/pics/game-sky-' + sk[i] + '.webp'; backU[k].value = skyC[f] || (skyC[f] = skyPic(f)); });
+      const top = p.top || 'meadow'; if (meadowM.userData.top !== top) { meadowM.userData.top = top; meadowM.map = top === 'snow' ? T(top, 1, 1) : T(top, 3, 1); meadowM.needsUpdate = true; }
+      placeTint.set(p.tint || 0xffffff); cutMats.forEach(m => { if (m.userData.base0) m.userData.base.copy(m.userData.base0).multiply(placeTint); m.color.copy(m.userData.base); });
+      seaM.color.copy(placeTint); SETTINGS = p.settings || SETTINGS0; placeLit = !!p.lit; },
     sounds(s) { Object.assign(SND, s); },
     screenOf(what) { let p; if (what === 'boy') p = new THREE.Vector3(boyX, 1.8, 0); else if (gap) p = new THREE.Vector3(gap.x0 + gap.w, 0.3, 0); else p = new THREE.Vector3(boyX + 2, 1, 0);
       proj.copy(p).project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },

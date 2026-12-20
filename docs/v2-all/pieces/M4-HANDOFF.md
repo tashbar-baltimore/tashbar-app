@@ -32,5 +32,11 @@ Seat M4, session_01Ub8m74rdbD4AdrvAk2kRrp, lock `claude/claim-math-M4`, taken 20
 - New 3 -> fixed: a twist every 3 roads of a chapter (`TWIST`, `TURNS`): the usual road, a road of rock spires (a spire every third gap), a crystal road (a crystal over every gap); each deals who / pick / check turns at its own bridges. Chapter light much clearer (`MOOD` c7 gold 0.5, c8 0.3, c9 dusk 0.9, c10 0.7, c11 0.6). Looked: spire road A2 at 1366, crystal road FX at 390, the c2 bakery payoff at 390.
 - Small notes fixed: the half-way gate says "of this road"; the Storm Gate darkens the islands too (sun and sky light lower at night); the c10 starry night starts at bridge 8; a right "It fits" never repeats a streak banner.
 
+## 2026-12-20 11:40 UTC: re-score SKY-M4 rev2 (fresh agent): story 3, new 3, the other 8 at 4
+- File: `docs/v2-gallery/reviews/sky-m4-rev2.json`. 0 wrong answers (118 cards by hand from 17 levels, 2704 by script), 0 page errors, every picture from /pics, no clock on a first road.
+- Something new (3 -> fixed): every chapter is now its own place from bridge 1 (`PLACES` in game.js, `W.place` in world.js): its own painted skies (game-sky-day-2, gold-2, dusk-2, night-2 from the library), island tops (snow on the Summit Road and the High Peaks, gold stone in the Cloud Citadel), its own light reaching islands, people and every cloud (`placeTint`), and its own island dressing. The Star Bridge (c10) is a calm starry night from bridge 1 with the lamps and shul windows lit; its night is now dark enough to read as night (islands, people, clouds); the old bridge-8 banner is gone (the intro says "A night road under the stars."). Looked at 1366: c4 M4, c6 D0, c8 X7, c9 F7, c10 FN; 390: c10 FN, c6 D0. 0 page errors.
+- Story (3 -> waits on pictures): the stand-in payoff paintings in another style (c2, c6, c9, c10) are out; c11 keeps the game's own title painting. Order GAMES-SKY-7 (11 payoff scenes) EMAILED to the image account 2026-12-20 11:20 UTC (11 and 10 first). WAITS: the pictures in the Art Inbox.
+- Small: ES card reads "Square number just below".
+
 ## Next step
-- Sky test (`node docs/v2-all/program/run-test.js $PWD/v2/tests/sky-bridges.js`) on the final code, push, then a fresh RE-SCORE (story and new, and a look over the rest) by an agent that built none of it.
+- Sky test run 7 on this code: FAILS 0, OKS 15. Then a fresh re-score of "something new" (and the rest). When GAMES-SKY-7 arrives: check each, add to art/ with catalog rows, point CHPIC c1-c11 at game-sky-pay-<ch>, look at 1366 and 390, ask a re-score of story.
