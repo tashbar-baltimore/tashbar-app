@@ -634,7 +634,11 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     /* quad7: quadrants I-IV (I top right, counterclockwise); points on one line: count across zero; smallest or biggest whole x */
     X.QU = function () { var o = [];
       [[-4, -2, 3], [3, 5, 1], [5, -5, 4], [-3, 5, 2], [2, 7, 1], [-1, -8, 3], [-6, 1, 2], [6, -1, 4]].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')';
-        add(o, x[2], P + ' is in quadrant {in}', 'Which quadrant holds the point ' + P + '? Type 1, 2, 3 or 4.', 'x is ' + (x[0] > 0 ? 'right' : 'left') + ', y is ' + (x[1] > 0 ? 'up' : 'down') + ': quadrant ' + x[2] + '.', { 1: 2, 2: 4, 3: 4, 4: 2 }[x[2]]); });   /* counting the quadrants clockwise */
+        add(o, x[2], P + ' is in quadrant {in}', 'Which quadrant holds the point ' + P + '? Type 1 for I, 2 for II, 3 for III, 4 for IV.', 'x is ' + (x[0] > 0 ? 'right' : 'left') + ', y is ' + (x[1] > 0 ? 'up' : 'down') + ': quadrant ' + ['', 'I', 'II', 'III', 'IV'][x[2]] + ', so type ' + x[2] + '.', { 1: 2, 2: 4, 3: 4, 4: 2 }[x[2]]); });   /* counting the quadrants clockwise */
+      /* name the point he lands on: start, move, then the new x (or y); the slip goes the wrong way */
+      [[-4, 2, 7, 0], [3, -1, -7, 0], [-2, -3, 0, 6], [1, 4, 0, -7], [-5, -2, 8, 0], [2, 4, 0, -7]].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', ax = x[2] ? 'x' : 'y', mv = x[2] || x[3],
+        go = x[2] ? (mv > 0 ? 'right ' : 'left ') + Math.abs(mv) : (mv > 0 ? 'up ' : 'down ') + Math.abs(mv), r = x[2] ? [x[0] + mv, x[1]] : [x[0], x[1] + mv], R2 = '(' + S(r[0]) + ', ' + S(r[1]) + ')', v = x[2] ? r[0] : r[1];
+        add(o, v, P + ', ' + go + ' \u2192 ' + (x[2] ? '({in}, ' + S(r[1]) + ')' : '(' + S(r[0]) + ', {in})'), 'Start at ' + P + '. Go ' + go + '. What is the new ' + ax + '?', (x[2] ? S(x[0]) : S(x[1])) + (mv > 0 ? ' + ' : ' \u2212 ') + Math.abs(mv) + ' = ' + S(v) + '. You land on ' + R2 + '.', (x[2] ? x[0] : x[1]) - mv); });   /* the slip: went the wrong way */
       [[-3, 2, 5, 2], [-4, -1, 6, -1], [2, -5, 2, 4], [-6, 3, -6, -4], [-2, 7, 9, 7], [1, -8, 1, -1]].forEach(function (x) { var d = Math.abs(x[2] - x[0]) + Math.abs(x[3] - x[1]),
         a = x[0] === x[2] ? x[1] : x[0], b = x[0] === x[2] ? x[3] : x[2], bad = Math.abs(Math.abs(a) - Math.abs(b)); if (!bad || bad === d) bad = Math.abs(a) + Math.abs(b);
         var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', Q = '(' + S(x[2]) + ', ' + S(x[3]) + ')';

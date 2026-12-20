@@ -20,7 +20,7 @@ function load() {
     run(L) { cap.screens = L.screens; }, log: { product: [] } };
   const G4 = { big: t => '<div class="num">' + t + '</div>', worked() {}, mixed(sc, its) { its.forEach(i => cap.asked.push(i)); }, checkScreen(S, mk) { S.push({ id: 'check', run() { cap.check = mk; } }); }, done(S) { S.push({ id: 'done', run() {} }); },
     shuf: it => it, bigHead: () => ({}), oopsShow: (p, n, t) => '<div class="num">' + t + '</div>' };
-  vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {} }, Math, Object, Array, String, JSON, Number, Set, console });
+  vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {}, speak() {} }, document: { querySelector: () => ({ insertAdjacentHTML() {}, classList: { add() {} } }), querySelectorAll: () => [] }, setTimeout() {}, Math, Object, Array, String, JSON, Number, Set, console });
   return cap;
 }
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
@@ -61,6 +61,16 @@ function checkItem(it) {
   if ((m = txt.match(/Mark (\d+) ft on one wall and (\d+) ft on the other/))) return key(Math.hypot(+m[1], +m[2]));
   if ((m = txt.match(/^\((\d+), (\d+)\) and \((\d+), (\d+)\)$/)) && /How far apart/.test(say)) return key(Math.hypot(m[3] - m[1], m[4] - m[2]));
   /* ---- est9 ---- */
+  /* the floor acts: n tiles; the biggest square, the nearer square, the tenth (worked again from the tile count he is told) */
+  if (/^(sqfit|sqnear|tenth)$/.test(it.kind)) { const n = it.tiles, k = Math.floor(Math.sqrt(n)), shown = +((txt.match(/(\d+) tiles/) || [])[1]);
+    if (it.kind !== 'tenth' && shown !== n) return fail(it, 'tiles shown ' + shown + ' vs ' + n);
+    if (k * k === n) return fail(it, 'a perfect square'); if (it.k !== k) return fail(it, 'k ' + it.k + ' vs ' + k);
+    if (it.kind === 'sqfit') { if (it.ans !== k) fail(it, 'square key ' + it.ans); if (strip(it.why).indexOf('between ' + k + ' and ' + (k + 1)) < 0) fail(it, 'why pair'); return; }
+    if (it.kind === 'sqnear') { const nr = n - k * k < (k + 1) * (k + 1) - n ? k : k + 1; if (n - k * k === (k + 1) * (k + 1) - n) fail(it, 'a tie'); if (it.ans !== nr) fail(it, 'nearer key ' + it.ans + ' vs ' + nr); return; }
+    /* tenth: of all the tenths on the line, his key's square is nearest n, and clearly (the next best is 0.05 further away at least) */
+    if ((m = say.match(/√(\d+)/)) && +m[1] !== n) fail(it, 'say names √' + m[1]);
+    const d = []; for (let i = 0; i <= 10; i++) { const t = Math.round((k + i / 10) * 10) / 10; d.push([Math.abs(t * t - n), t]); } d.sort((x, y) => x[0] - y[0]);
+    if (!near(d[0][1], it.ans)) fail(it, 'tenth key ' + it.ans + ' but nearest square is ' + d[0][1]); if (d[1][0] - d[0][0] < 0.05) fail(it, 'tenth nearly a tie'); return; }
   if ((m = txt.match(/^(\?|\d+) < √(\d+) < (\?|\d+)$/))) { const n = +m[2], k = Math.floor(Math.sqrt(n)); if (k * k === n) return fail(it, 'a perfect square');
     if (m[1] === '?') { if (+m[3] !== k + 1) fail(it, 'above shown ' + m[3]); return key(k); } if (+m[1] !== k) fail(it, 'below shown ' + m[1]); return key(k + 1); }
   if ((m = txt.match(/√(\d+) ≈ \?$/))) return key(Math.round(Math.sqrt(+m[1])));
