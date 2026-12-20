@@ -457,7 +457,11 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 /* Word Study on the scene (2026-12-20): spelling boxes and sort piles placed on things in the scene picture */
 .pv-onsc{position:absolute;transform:translate(-50%,-50%);display:flex;justify-content:center}
 .pv-onsc .spboxes{margin:0;gap:4px;flex-wrap:nowrap;width:100%}
-.pv-onsc .spbox{min-width:0;flex:1 1 0;height:auto;aspect-ratio:.86;padding:0;font-size:clamp(18px,3vw,40px);border-width:3px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.pv-onsc .spbox{min-width:0;flex:1 1 0;max-width:clamp(34px,7vw,72px);height:auto;aspect-ratio:.86;padding:0;font-size:clamp(18px,3vw,40px);border-width:3px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .pv-onbin{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.82);border-width:3px;padding:4px;min-height:0;box-shadow:0 3px 12px rgba(0,0,0,.3)}
 .pv-onbin>b{font-size:clamp(14px,2vw,22px);margin-bottom:2px}
 .pv-onbin .sochip{font-size:clamp(12px,1.6vw,18px)}
+.pv-onbin>span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.pv-onbin .sochip{padding:1px 4px;margin:0;line-height:1.1}
+.pv-onbin .sochip img{max-height:clamp(18px,3.4vw,38px);width:auto;display:block}
+.pv-onbin .sochip [data-wssay],.pv-onbin .sochip .l1spk{display:none}

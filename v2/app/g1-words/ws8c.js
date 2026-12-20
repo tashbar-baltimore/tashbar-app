@@ -5,7 +5,7 @@
    q always comes with u, and qu says k and w (quit, quiz); after one short vowel at the end, z is most often doubled (buzz, fizz; not quiz).
    Builds on: Unit 8b, ng and nk. Engine: l1-unit.js (pattern mode, team qu). Every word he reads: check-read.js. */
 L1U({
-id: 'g1-ws8c', skill: 'I can read and spell words with x, qu and zz.', builds: 'ng and nk (ring, sink)',
+id: 'g1-ws8c', scene: 'ship', skill: 'I can read and spell words with x, qu and zz.', builds: 'ng and nk (ring, sink)',
 game: { game: 'snowline', skill: 'WS.G1.U08C' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'], teams: ['qu'],
 words: ['box', 'fox', 'six', 'mix', 'fix', 'wax', 'quit', 'quiz', 'quick', 'quack', 'buzz', 'fizz'],

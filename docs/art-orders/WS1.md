@@ -1,4 +1,4 @@
-# Picture order WS1-1: Level 1 Word Study scenes (22 pictures) — sent 2026-12-20 to the HoS's image account
+# Picture order WS1-1: Level 1 Word Study scenes (22 pictures) — sent 2026-12-20 to the HoS's image account — **ARRIVED 2026-12-20 by email (all 22), checked against the order and the picture rules, in `art/pics/ws1-*`**
 
 Seat WS1 (session_016N866vVn9ddNo1i3zy2wkE). Why: every Word Study lesson needs one big scene he acts on (check S1, `docs/v2-all/pieces/word-study.md`): he writes each word onto a blank board in the picture and sorts words onto three blank places in it, and something in it grows with each right answer. Level 1 keeps its storybook worlds, so each scene is a new picture of the world its unit's story already uses (reference: that story's cover).
 

@@ -3,7 +3,7 @@
    kite bike like hike time lime pine line nine ride hide five. Our own sentences (6 words or fewer).
    Builds on: Unit 9, long a with magic e. Engine: l1-unit.js (pattern mode). */
 L1U({
-id: 'g1-ws10', skill: 'I can read and spell long i words with magic e.', builds: 'Long a with magic e (cake, gate)',
+id: 'g1-ws10', scene: 'snow', skill: 'I can read and spell long i words with magic e.', builds: 'Long a with magic e (cake, gate)',
 game: { game: 'snowline', skill: 'WS.G1.U10' },
 v: 'i', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['kite', 'bike', 'like', 'hike', 'time', 'lime', 'pine', 'line', 'nine', 'ride', 'hide', 'five'],
