@@ -4,6 +4,11 @@
    Memory helps: stationEry has e for envelope; stationAry has a for stAy. The sort is by meaning (person or animal / thing or place / action, idea or describing word; current is left out: it can be a thing or a flow); the real work is choosing the spelling from the sentence, the clue and the paragraph. Builds on: Grade 4 Unit 27. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws22', skill: 'I can choose the right homophone.', builds: 'Level 4 Unit 27: homophones', teams: 'ee|ui|ay|ey|ai|ie|ou|er|or|ar|ll',
+scene: { pic: '/pics/ws5-u22-seaside.webp', alt: 'Yehuda and Avrumi walk through a seaside town with a pier, a manor, a train and a sweet shop, each with a blank tag',
+ /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
+ places: [{ x: 19, y: 60, w: 18, h: 14 }, { x: 33, y: 40, w: 18, h: 14 }, { x: 86, y: 74, w: 18, h: 14 }],
+ at: { x: 58, y: 12, w: 52 },
+ grows: { pieces: ['/pics/ws5-u22-gull.webp'], size: 5, n: 8, path: [[8,30], [45,22], -4] } },
 say: { sweet: 'sweet: a taste, like sugar', suite: 'suite: a set of rooms (ui says /wee/)', pray: 'pray: talk to Hashem', prey: 'prey: an animal that is hunted', poll: 'poll: a vote (two l’s)', pole: 'pole: a long stick (o, silent e)', waste: 'waste: to use up for nothing', waist: 'waist: the middle of your body (ai)',
  manor: 'man · or: a big house', manner: 'man · ner: a way of acting', pier: 'pier: a walkway over water (ie)', peer: 'peer: someone your age (ee)', currant: 'cur · rant: a small dried fruit', current: 'cur · rent: water or air that flows',
  presence: 'pres · ence: being there', presents: 'pres · ents: gifts', council: 'coun · cil: a group that decides', counsel: 'coun · sel: advice', stationery: 'sta · tion · er · y: paper (e for envelope)', stationary: 'sta · tion · ar · y: not moving (a for stay)',
