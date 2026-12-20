@@ -24,7 +24,7 @@
       right: 0, n: String(n), short: 'basket of ' + n, why: 'Count the red, then the yellow. ' + why(n, a) }; };
   /* some are in, he puts the rest (2L0's hide pattern, to 5) */
   var rest = function (n, a) { n = n || R(3, 5); a = a || R(1, n - 1); var it = G1M.add(a, n - a, n + ' in all. ' + a + (a === 1 ? ' is' : ' are') + ' in. Put the rest.', why(n, a));
-    it.n = n - a; it.cue = ''; it.qsay = 'How many did you put?'; it.miss = false; it.short = 'rest ' + n + ' ' + a; return it; };
+    it.n = n - a; it.cue = ''; it.qsay = 'How many more make ' + n + '?'; it.miss = false; it.short = 'rest ' + n + ' ' + a; return it; };
   /* the other part is under the cup */
   var part = function (n, a) { n = n || R(3, 5); a = a || R(1, n - 1); var s = ''; for (var i = 0; i < a; i++) s += dot('#d8433a');
     return { kind: 'pad', n: n - a, max: 1, say: n + ' in all. How many are under the cup?', show: '<div style="text-align:center">' + s + CUP + '</div>' + BG(n + ' is ' + a + ' and ?'), short: n + ' is ' + a + ' and', why: why(n, a) }; };

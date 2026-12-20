@@ -49,7 +49,7 @@
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: in order', run: function (sc) {
     G4.worked(sc, 'Put stones <em>in order</em>.', [BG('7 &nbsp; 2 &nbsp; 4'), BG('2'), BG('2, 4, 7')],
-      ['Three stones: 7, 2, 4.', 'Which do you say first? 2.', 'Then 4. Then 7.'], 'Say the numbers you count first, first.');
+      ['Three stones: 7, 2, 4.', 'Which do you say first? 2.', 'Then 4. Then 7.'], 'Smallest first.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: zero first', run: function (sc) {
     G4.worked(sc, 'Zero comes <em>first</em>.', [BG('0'), BG('0, 1'), BG('0, 1, 2, 3')],
