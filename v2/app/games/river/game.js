@@ -182,7 +182,7 @@ function passedRope(ok) {
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 6, it: B.item(it.lv, j), more: true });
   }
   const qc = $('#card'); if (qc) qc.style.visibility = 'hidden';
-  const run = R, on = () => { if (R === run) { const c = $('#card'); if (c) c.style.visibility = ''; whenClear(next); } };
+  const run = R, on = () => { if (R === run) { W.free(); const c = $('#card'); if (c) c.style.visibility = ''; setTimeout(() => { if (R === run) whenClear(next); }, 1300); } };
   const line = it.v.why;
   K.miss({ line, go: R.sendBack ? 'Show me how' : 'Row on', onGo: R.sendBack ? () => howTo(it, on) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on); } });
   save(); tag();

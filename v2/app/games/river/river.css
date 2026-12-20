@@ -31,11 +31,12 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 /* the run */
 .rv-run{display:flex;flex-direction:column;height:100%}
 .rv-run .st-hud{width:100%}
+#hud{display:flex;flex-direction:column;align-items:center}
 .rv-tag{align-self:center;margin-top:4px;background:rgba(255,255,255,.8);border-radius:999px;padding:3px 14px;font-size:16px;font-weight:800;color:#1b3f5a}
-.rv-card{align-self:center;margin-top:8px;width:min(620px,calc(100% - 16px))}
+.rv-card{align-self:center;margin-top:6px;width:min(780px,calc(100% - 16px))}
 .rv-q{display:flex;align-items:center;gap:10px;background:rgba(255,253,246,.95);border-radius:22px;padding:10px 14px;box-shadow:0 6px 18px rgba(20,40,80,.25)}
 .rv-qt{flex:1;min-width:0}.rv-qt small{font-size:15px;font-weight:800;color:#3c6a86;text-transform:uppercase;letter-spacing:.04em}
-.rv-qt h2{margin:2px 0 0;font-size:40px;line-height:1.15;color:#1b2b4b}
+.rv-qt h2{margin:2px 0 0;font-size:36px;line-height:1.15;color:#1b2b4b}
 .rv-hear{font-size:26px;border:0;background:#eef5f8;border-radius:14px;width:52px;height:52px;cursor:pointer}
 .rv-how,.rv-plain{font:inherit;font-size:17px;font-weight:800;border:0;border-radius:14px;padding:10px 14px;background:#e8eef6;color:#2a4466;cursor:pointer}
 .rv-intro{display:flex;gap:12px;align-items:flex-end;background:rgba(255,253,246,.95);border-radius:22px;padding:8px 16px;box-shadow:0 6px 18px rgba(20,40,80,.25)}
