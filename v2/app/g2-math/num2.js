@@ -12,7 +12,7 @@
     each: function () { var p = rc(2, 5); return { kind: 'pad', act: 'onerow', n: p[1], say: 'How many in <em>each row</em>?', show: A(p[0], p[1]), short: 'in each row', why: 'Count one row: <b>' + p[1] + '</b>.' }; },
     total: function (lo, hi) { var p = rc(lo || 2, hi || 4), n = p[0] * p[1]; return { kind: 'pad', act: 'addrows', n: n, say: 'Add the rows. How many in all?', show: A(p[0], p[1]), short: p[0] + ' rows of ' + p[1],
       why: rep(p[1], p[0]) + ' = <b>' + n + '</b>.' }; },
-    match: function () { var p = rc(2, 5), r = p[0], c = p[1], right = rep(c, r), opts = [right, rep(c, r + 1), r > 2 ? rep(c, r - 1) : r + ' + ' + c];
+    match: function () { var p = rc(2, 5), r = p[0], c = p[1], right = rep(c, r), M = [[r + 1, r - 1], [r + 1, r + 2], [r - 1, r - 2]].filter(function (m) { return m[0] >= 2 && m[1] >= 2; }), m = M[R(0, M.length - 1)], opts = [right, rep(c, m[0]), rep(c, m[1])];   /* one row too many or too few, both ways, so the right one is not always the middle (MISTAKES 3e) */
       opts = opts.sort(function () { return Math.random() - .5; }); return { kind: 'pick', say: 'Which adding matches the rows?', show: A(r, c), opts: opts, right: opts.indexOf(right), n: right, short: r + ' rows of ' + c,
       why: r + ' rows of ' + c + ': <b>' + right + '</b>.' }; },
     build: function (lo) { var p = rc(lo || 2, 5); return { kind: 'arr', r: p[0], c: p[1], ansText: p[0] + ' rows of ' + p[1], say: 'Make <em>' + p[0] + ' rows of ' + p[1] + '</em>.', short: 'make ' + p[0] + ' rows of ' + p[1],
