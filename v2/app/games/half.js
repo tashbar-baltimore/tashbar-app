@@ -32,7 +32,7 @@
     'g0-math/which': { game: 'k-numbers', page: '/k-numbers/story12.html', name: 'K Numbers: Story builder', skill: 'MATH.OPS.L01.01', does: 'act out each Shabbos table story, then build it' },
     'g0-math/next': { game: 'k-numbers', page: '/k-numbers/race13.html', name: 'K Numbers: Path race to 20', skill: 'MATH.NUM.L01.06', does: 'race along the path to 20' },
     'g0-math/look5': { game: 'k-numbers', page: '/k-numbers/peek.html', name: 'K Numbers: Peek', skill: 'MATH.NUM.L01.01', does: 'peek and say how many' },
-    'g0-math/count': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.02', does: 'count blocks to 10' },
+    'g0-math/count': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.02', lv: 'K1,K2', does: 'count blocks to 10' },
     'g0-math/teen': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.03', does: 'build 11 to 20' },
     'g0-math/ten': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L01.04', does: 'make ten' },
     'g0-math/join': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L01.02', lv: 'K6', does: 'put together and take away' },
