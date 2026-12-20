@@ -5,17 +5,18 @@
 - **HoS line it must also meet (MATH-FINISH-PROMPT):** "The action games are better. The ones with the story." So this is an action game (a plane in the air, speed, suspense), not a shop or a worksheet.
 - **Code:** `v2/app/games/flight/` (bank.js, help.js, world.js, game.js, flight.css, index.html); the plane model in `tools/game-art/models.js` (`game-plane-2`).
 - **Open it:** `/all/` → The Valley Flight · `/games/flight/index.html`
-- **Status:** building (chapter 1 and 2 first, then scored).
+- **Status:** building: chapters 1 and 2 playable (8 levels); review rev1 done and its fixes in; NOT done: graphics 2 and story 3 wait on art order GAME-FLIGHT-1 (stand-ins today).
 - **Shared core:** `v2/app/stage/stage.js` + `game-kit.js` (opening, miss bar, music, payoff); three.js from `v2/app/lib` like The River Run.
 - **Own pull request to main:** none yet.
 - **Open questions:** C-GEO line in `docs/v2-all/STATUS.md` section F (who takes geo3, per3, area5, cgrid6, quad7: C-GEO or G-MOTO / M5).
 
 ## The story (shown, not read: 3 painted scenes, one voice line each)
-1. The river took the bridge into Ein Tal, the village in the valley. The chasuna is tomorrow.
-2. Dovi, 11, and Zeidy's old red mail plane. "We fly it all in."
-3. From the sky, the valley is a grid: Zeidy's fields are squares, and the two roads have number posts, 0 to 10.
+Cast from the library's Grade 1 barn pictures: Zeidy, Shmuli and Eli.
+1. The river took the bridge to Zeidy's farm.
+2. The simcha is tonight. No truck can get in!
+3. Fly Zeidy's plane. The roads have numbers. Drop it all!
 
-Each chapter brings something the chasuna needs (chapter 1: the crates of food and chairs; chapter 2: the fields to land on and the lanterns; chapter 3: the fence and the seed for the new field). The finale: the night landing on the lantern field, and the chasuna under the lights.
+Chapter 1 brings the crates (food, chairs) and lights the landing field before the storm (boss G4); chapter 2 lands on the right fields to set up the tables, ending with the night landing (boss F4) and the simcha at the barn.
 
 ## The place and the look
 A green valley seen from a small plane, in 3D (three.js), painted textures from `art/pics/game-tex-*` and the library models (pines, rocks, peaks, houses, the shul). The valley floor IS a real coordinate plane: the across road (x) and the up road (y) are real roads with numbered posts 0-10; the hedges between Zeidy's fields are the grid lines, one field = one square. Every crossing is a real point he can drop on. Weather and light change by chapter: morning, a golden afternoon with wind, a storm at the end of chapter 1, night with lanterns for the finale.

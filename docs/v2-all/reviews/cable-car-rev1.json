@@ -1,0 +1,61 @@
+{
+  "reviewer": "fresh agent",
+  "date": "2026-12-20",
+  "commit": "bea9a1aaf",
+  "how": "Built v2 to a scratch dist; played T1-T3, U1-U2, U3-U5 from the lesson at 1366x768 and 390x844 (2 misses each), the map with no params, the opening, the same-slip-twice teaching card, tap-to-place on the later watch, and the FN boss (unlocked by localStorage). Ran 3000 x every level of bank.js in node: every made answer is judged right and re-worked another way (0 errors).",
+  "scores": {
+    "1": { "score": 2, "why": "No cast on screen anywhere: the bunk, Rebbe and the boy with the watch are never seen; every screen is an empty painted background with a card on the right. The opening (3 still scenes) only plays from the no-params map path, so a boy coming from a lesson gets no story at all. The finale contradicts the story: the map says the last car leaves at 6:45, but boss jobs say 'The last car leaves at 6:20. Set the watch' (random 6:xx). Payoffs are a still background with one line; the boss payoff is a bright midday mountain, not dusk, and nobody rides the car." },
+    "2": { "score": 2, "why": "Lesson stops have no rising tension at all. Only the boss (map only) dims the light and pulses it in the last 3 jobs. Nothing counts down toward 6:45, no car is seen leaving, no gap closes." },
+    "3": { "score": 2, "why": "Only light moves: falling snow dots/glints/seeds, a slow pan, a zoom on quick rights. No person walks or reacts, the painted cable cars never move, the trail is a row of dots. The left half of the 1366 screen is still scenery every job." },
+    "4": { "score": 3, "why": "Real painted library backgrounds and a painted watch face (hands, ticks and numbers code-drawn, fine for the skill). But the places are borrowed g1 lesson backgrounds reused twice (lake = dock, island = beach = lighthouse, mountain = peak = finale), no cast, and the unit jobs show a small flat board / single apple / pitcher thumbnail. Ordered GAME-MEAS-1 art not in." },
+    "5": { "score": 3, "why": "Taps answer at once, hands tick as they turn, streak counter, zoom + 4 light tricks on quick rights. But no hit-stop, no camera kick, no character reaction, tricks are only light overlays. On the 'later' watch a tap on the end minute moves the long hand the short way, i.e. backward (start 11:10 + 51, tap at :01 gives 11:01, not 12:01), which feels broken." },
+    "6": { "score": 4, "why": "A miss sends the trail marker back one flag, kills the streak, plays a soft sound, shows the right hands in green / the right time / the units table, and the job is replaced by a new one. 10 wrong = no progress. At 0 flags a miss costs only the streak." },
+    "7": { "score": 3, "why": "A new place each stop and a new job kind (read, set, later, long; down, up, cmp, two) but the same right-hand card every job; no surprise, guest, secret or bonus; nothing in the world changes as he works except the light tint." },
+    "8": { "score": 3, "why": "Map with 9 stops, stars per stop saved in localStorage, trail dots, the Trip grower bar and the money jar (stage preview, no amounts set in the page). Nothing he unlocks or builds up in the world." },
+    "9": { "score": 3, "why": "Library music (boss track for the finale), right/miss/chapter/summit sounds, mute always there, lines spoken by the stage voice. No character voices (no characters); music only follows streak, not a tension build." },
+    "10": { "score": 3, "why": "Time stops: the move is the skill (turn the hands to the minute, wind on, read, find how long): 4+. Unit stops: a number pad beside a small thumbnail, i.e. a worksheet on a background; the lesson's own model (the units table) only appears after a miss. Levels climb and later stops mix earlier kinds." },
+    "11": { "score": 3, "why": "Same slip twice opens 'Let's look at it again' with the picture, steps one at a time and 'Back to the lesson' (seen working). Miss shows the right answer at once. But two 'why' lines are wrong: the 'number' slip always says 'The long hand on 7 means 35, not 7.' whatever the hand is on (seen: hand on 1, answer 9:06, boy typed 9:01); the 'past' slip says 'Past the 12, it is the next hour.' on later jobs that never cross the hour. unit5's level opens on one-unit changes, not its skill (multiply, then add), and has none of the lesson's stories." }
+  },
+  "words": {
+    "score": 1,
+    "lines_to_fix": [
+      "bank.js why() 'number': 'The long hand on 7 means 35, not 7.' is hardcoded and false on most jobs; use the real numbers: 'The long hand on 1 means 5, not 1.'",
+      "bank.js why() 'past' on a later job that does not cross 12: false; use 'Look at the short hand. It shows the hour.'",
+      "bank.js later say: 'Wind the watch to the end.' (wind = the spring, not the hands) -> 'Turn the hands to the end time.' Same in level name 'Minutes later: wind the watch on'.",
+      "bank.js FN: 'The last car leaves at 6:20. It takes 33 minutes. Wind the watch to the end.' contradicts 'leaves at 6:45' and makes no sense (the car leaving takes 33 minutes?)",
+      "bank.js cmp say: 'Which is more? 3 quarts, or 6 pints?' when the answer can be = and the buttons are <, =, >; -> 'Tap <, = or >.' (the lesson's own line is 'Compare. Tap <, = or >.')",
+      "Level 'does' lines: 'Big units to small: times', 'Two parts: times, then add', 'Meters, grams, liters, minutes: times' -> 'Big to small: multiply.' / 'Multiply, then add.'",
+      "Level 'does' T3: 'How long? Hop to the hour, then to the end' (method name) -> 'How many minutes from start to end?'",
+      "why() 'plus': 'Big to small: times, not plus.' -> 'Multiply, do not add.'",
+      "End card: '$2.90 earned (preview) · 18 on the Trip' -> '18 jobs done' (stage line)",
+      "why() other: 'Look again.' says nothing; give the fact."
+    ]
+  },
+  "feel": { "score": 3, "why": "Responsive and clean, the watch drag ticks nicely, but right answers only flash light on an empty scene; no one cheers, no car moves, no hit-stop; tap-to-place on the later watch moves backward." },
+  "pairs": {
+    "time3": { "score": 4, "why": "T1-T3 match the lesson: to the minute never on a 5, set to the minute, minutes later 12-55 often crossing the hour, how long with two watches, hop-to-the-hour steps, the 60-not-100 slip. Typed and turned, not picked: harder than the lesson, good. 'long' can give 56 minutes (lesson max 55, harmless)." },
+    "unit3": { "score": 4, "why": "U1 big to small for all five customary facts with the lesson's ranges; U2 small to big, compare and review. Facts and slips (12 not 10) match. Missing the lesson's units-table fill as an action." },
+    "unit5": { "score": 3, "why": "The lesson's skill is 'multiply, then add'; the stop it opens (U3 The Beach) is six one-unit changes only. Two-part amounts are only in U4. None of the lesson's Level 3 stories (saw off / tie on inches). Minutes in two-part jobs are always multiples of 5 (lesson 1-59)." }
+  },
+  "wrong_answers": [
+    "No made answer is judged wrong (3000 runs of every level, all answers checked another way).",
+    "WRONG FEEDBACK: bank.js why() slip 'number' always shows 'The long hand on 7 means 35, not 7.' (seen at 390: answer 9:06, typed 9:01, hand on the 1).",
+    "WRONG FEEDBACK: bank.js judge() gives slip 'past' ('Past the 12, it is the next hour.') for any later job with right minutes and wrong hour, also when the job does not cross the hour (e.g. 9:05 + 20 = 9:25).",
+    "STORY CONTRADICTION: FN jobs 'The last car leaves at 6:xx' vs the map/opening '6:45'."
+  ],
+  "weakest3": ["1 story (no cast, no opening from a lesson, finale contradicts 6:45)", "3 movement (nothing alive but light)", "2 suspense (nothing builds in any lesson stop)"],
+  "one_change_per_weak_score": {
+    "1": "Put the bunk and Rebbe (GAME-MEAS-1 art) in every place on the left, play a 2-line opening from the lesson Start too, and make the finale the car leaving at 6:45 at dusk with the boys inside.",
+    "2": "Show the real time of the trip on a corner watch that moves toward 6:45 as stops pass; in each stop's last 2 jobs the next cable car is seen coming in on the cable.",
+    "3": "A cable car rides the cable one span per right answer (the trail made real); the boys wave on a right, look at the watch on a miss.",
+    "4": "Use the ordered place and cast pictures; stop reusing one background for two stops; show the real thing being measured big (the rope coiled, the jugs lined up).",
+    "5": "On a right: a short hit-stop, the car lurches on, a boy cheers; tricks move the real car/boys, not only light. Make 'later' winding forward-only.",
+    "7": "A surprise every 2 stops: a guest (the farmer asks for 3 gallons), a broken watch to fix, a race to the car.",
+    "8": "Something builds: the trip photo album fills, a souvenir per stop on the map.",
+    "9": "Voice lines for Rebbe/boys; music that speeds up near 6:45.",
+    "10": "Make the units table the action on unit stops (fill the row, then read the answer off it; pour quarts into the gallon jug), not a bare pad.",
+    "11": "Fix the two false why lines; open unit5 on multiply-then-add (U4 first or U3 two-part) and add the lesson's saw-off/tie-on stories."
+  },
+  "best_20s": "The Treehouses: 'We start the bridges at 10:15. It takes 46 minutes.' He drags the long hand around past the 12, the green band grows on the rim, the clicks tick, the short hand creeps to 11; he taps Set, the dot fills gold, the scene zooms with a ring of light. That is real time-telling as the move.",
+  "dullest_20s": "The Beach / The Farm unit stops: the same white card, a small wooden-board thumbnail, '4 kilograms = ? grams', type 4000, Go, a flash of light on an empty sunny beach, next number. Six times. Nobody is there, nothing moves, it is a worksheet on a postcard."
+}

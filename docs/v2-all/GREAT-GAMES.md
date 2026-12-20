@@ -69,6 +69,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 ## The scoreboard (seat GDIR; newest first per game; the files have the why and the one change per weak score)
 | Game | 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill | Done? | File |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| The Valley Flight (2026-12-20, C-GEO rev1 at 947121292; 11 teaches 4; pair grid5 4, shp5 4; words 3, fixed after: fold line, flare ask, shape boards; tricks now move the plane, storm boss starts in rain) | 3 | 3 | 3 | 2 | 3 | 4 | 3 | 3 | 4 | 4 | no (graphics and story wait on art order GAME-FLIGHT-1; re-score after) | `docs/v2-gallery/reviews/c-geo-rev1.json` |
 | Market Street RE-SCORE (2026-12-20, seat M5 REV4, UPGRADE F1/F2; ingredient 11 a-f 4,4,4,3,3,4; words 1, fixed after) | 4 | 4 | 3 | 2 | 4 | 4 | 4 | 4 | 4 | 4 | no (graphics: clock, signs, ruler drawn in code; d, e) | `docs/v2-gallery/reviews/m5-rev4.json` |
 | The Bakery RE-SCORE (2026-12-20, seat M5 REV4, UPGRADE F1/F2; ingredient 11 a-f 4,3,3,3,4,4; words 1, fixed after) | 4 | 4 | 3 | 2 | 4 | 4 | 4 | 4 | 4 | 4 | no (graphics: GAME7-BAKERY pictures; b, c, d) | `docs/v2-gallery/reviews/m5-rev4.json` |
 | The Word Tower RE-SCORE (2026-12-18 14:39, GAME6-1-FIX4: zoom, tricks, story, REV3) | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | yes | `docs/v2-gallery/reviews/game6-1-fix4-rev3.json` |
@@ -92,6 +93,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 | The Switch Yard RE-SCORE 2 (2026-12-17 14:40, e1ba83b9, SW-GDIR-4, REV3) | 3 | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | no | `reviews/switch-yard-great.md` |
 | The Switch Yard RE-SCORE (2026-12-17 04:55, 905c6224) | 3 | 2 | 3 | 3 | 3 | 2 | 3 | 4 | 4 | 3 | no | `reviews/switch-yard-great.md` |
 | The Switch Yard (2026-12-17, d83cb80b) | 2 | 2 | 2 | 2 | 3 | 2 | 3 | 4 | 2 | 3 | no | `reviews/switch-yard-great.md` |
+| The Case Files RE-SCORE (2026-12-20, REV2 fresh review at 6a784557f, UPGRADE F1) + ingredient 11 a-f 4,4,4,3,3,4; words 3 (then fixed: teaching for the rule he missed, Play on climbs the lesson ladder, long lines cut, M1 two-right decoys, one gold button; painted stall and press in) | 3 | 3 | 3 | 2 | 4 | 4 | 3 | 4 | 4 | 4 | no (graphics waits on GAME-E4-4, emailed 2026-12-20) | `docs/v2-all/reviews/case-files-rev2.md` |
 | The Case Files RE-SCORE (2026-12-17 16:05, 5ec74831d, library sound in) | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | no | `reviews/case-files-great.md` |
 | The Case Files (2026-12-17, 0b3d78a9) | 3 | 3 | 3 | 3 | 4 | 2 | 4 | 4 | 2 | 4 | no | `reviews/case-files-great.md` |
 | Snowline RE-SCORE (2026-12-18 05:28, SNOW-GDIR-2: tricks, movement, sound, story, REV3) | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | yes | `reviews/snow-gdir-2-rev3.json` |

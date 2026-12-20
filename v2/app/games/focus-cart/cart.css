@@ -49,3 +49,25 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh;margin:0}
 .gk-still .fc-crate.bump{animation:none}
 .fc-cover{position:fixed;inset:0;z-index:100;display:flex;background:rgba(13,26,51,.55);pointer-events:auto;overflow:auto}
 .fc-cover .fc-panel{margin:auto}
+/* review 1 fixes: the reason under the fact card with the lesson's picture; the right basket ringed; tricks; the friend; golden tags */
+.fc-why{position:fixed;left:50%;top:186px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:min(560px,92vw);background:#fff;border-radius:18px;padding:8px 16px;font-size:22px;font-weight:800;color:#8a3d12;box-shadow:0 4px 0 #e4c9a8}
+.fc-why .fc-dots{margin:0;flex:none}
+.fc-right{outline:4px solid #2e9e4f;border-radius:18px}
+.fc-big{font-size:34px;font-weight:900;margin:6px 0}
+.fc-tag.gold{background:linear-gradient(#ffe680,#f5b800);border-radius:10px;box-shadow:0 0 18px 6px rgba(255,214,90,.8)}
+.fc-trick{position:absolute;z-index:70;font:900 34px Andika,system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 #e07a1f,0 6px 14px rgba(0,0,0,.35);animation:fc-pop 1s ease-out forwards;pointer-events:none}
+.fc-trick.big{font-size:44px}
+@keyframes fc-pop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1.15);opacity:1}100%{transform:translateY(-40px) scale(1);opacity:0}}
+.fc-t-hop{animation:fc-hop .7s}.fc-t-spin{animation:fc-spin .8s}.fc-t-flip{animation:fc-flip .8s}.fc-t-wiggle{animation:fc-wig .7s}.fc-t-jump{animation:fc-jump .9s}
+@keyframes fc-hop{50%{margin-top:-40px}}
+@keyframes fc-spin{50%{margin-top:-30px}100%{rotate:360deg}}
+@keyframes fc-flip{50%{margin-top:-50px;scale:-1 1}}
+@keyframes fc-wig{25%{rotate:-12deg}75%{rotate:12deg}}
+@keyframes fc-jump{40%{margin-top:-80px}}
+#road.fc-kick{animation:fc-kick .18s}
+@keyframes fc-kick{40%{transform:translate(3px,-3px)}}
+.fc-friend{position:absolute;z-index:5;pointer-events:none;animation:fc-sway 3s ease-in-out infinite}
+.fc-friend.fc-cheer{animation:fc-hop .6s}
+@keyframes fc-sway{50%{rotate:2deg}}
+.gk-still .fc-trick,.gk-still .fc-friend,.gk-still #road.fc-kick,.gk-still [class*=fc-t-]{animation:none}
+@media (max-width:700px){.fc-why{top:214px;font-size:18px;min-width:280px}.fc-big{font-size:28px}.fc-map span{display:inline}}
