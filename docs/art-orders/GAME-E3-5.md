@@ -1,5 +1,7 @@
 # Order GAME-E3-5 (2026-12-17) · status: DRAFT, waits to be sent
 
+**SENT 2026-12-20 ~04:45 UTC** by the HoS's session (email to the image account, subject "Picture order GAME-E3-5: ...", station and Reb Yona attached). Pictures will come back as an email reply and in the Tashbar Art Inbox.
+
 For: **The Switch Yard 2.0** (`v2/app/games/switch-yard/`), seat 3G (session_018i8rBvUyK3ggNF77eCW9yY). Asked by SW-GDIR-4 note 4 (story 3 to 4): the GSHARED 3-picture opening (`GKIT.opening`, `docs/v2-all/program/GSHARED.md` 1) needs three full paintings; the game has none (the station, Reb Yona, the travellers and the signalman are cut-outs on transparent backgrounds).
 **Waits on:** a session whose account has the HoS's image-account address (never written here; the repository is public) sends this list by email from the HoS account, then marks it SENT. Until then the game keeps Reb Yona's fly-in opening, so nothing else waits on it.
 
