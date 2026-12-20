@@ -228,7 +228,7 @@ module.exports = async function (browser) {
       if (st.next) { await next(); continue; }
       bad(`no way forward at ${id} (${w}px)`); break;
     }
-    const end = await pg.evaluate(() => ({ aud: window.__aud, grower: !!document.querySelector('.st-grow,[class*=grow]'), home: !!document.querySelector('.home'), done: !!(window.__pv && window.__pv.done), s: STAGE.state(), log: PV.log, game: !!(PV.L && PV.L.game), stars: document.querySelectorAll('.st-stars .on').length }));
+    const end = await pg.evaluate(() => ({ aud: window.__aud, grower: !!document.querySelector('.st-grow,[class*=grow]'), home: !!document.querySelector('.home'), done: !!(window.__pv && window.__pv.done), s: STAGE.state(), log: PV.log, game: !!(PV.L && PV.L.game), lean: !!(PV.L && PV.L.lean), stars: document.querySelectorAll('.st-stars .on').length }));
     await ctx.close();
     return { errs, end, long, wide };
   }
@@ -243,12 +243,14 @@ module.exports = async function (browser) {
         all[L.page] = Object.assign({ stars: r.end.stars, product: r.end.log.product.length, grower: r.end.grower, home: r.end.home, paid: r.end.s.firstTry, game: r.end.game }, r.end.aud); fs.writeFileSync(f, JSON.stringify(all)); }
       if (r.long.size) bad('instruction sentences over 8 words: ' + [...r.long].slice(0, 3).join(' | '));
       if (r.wide) bad(`wider than the screen at ${r.wide} (${tag})`);
-      if (r.end.log.product.length !== L.product) bad(`the Done screen should show ${L.product} things he made, shows ${r.end.log.product.length}`);
+      /* a word unit whose game follows only teaches and checks (TEACH-PRACTICE-DEEPEN 1b): no note to fix, about 10 paid answers */
+      const LP = r.end.lean ? 0 : L.product, LMIN = r.end.lean ? 9 : L.minPaid;
+      if (r.end.log.product.length !== LP) bad(`the Done screen should show ${LP} things he made, shows ${r.end.log.product.length}`);
       const s = r.end.s, expect = s.firstTry * 10 + s.bonuses * 100;
       if (!miss && s.misses.length) bad('a wrong tap in the all-right run at ' + s.misses.join(', '));
       if (!miss && s.cents !== expect) bad(`money ${s.cents} cents, expected ${expect} from ${s.firstTry} first-try answers`);
       if (!miss && r.end.log.checkA !== 6) bad('all-right run should pass the check 6 of 6');
-      if (!miss && s.firstTry < L.minPaid) bad(`only ${s.firstTry} first-try answers paid; expected ${L.minPaid}`);
+      if (!miss && s.firstTry < LMIN) bad(`only ${s.firstTry} first-try answers paid; expected ${LMIN}`);
       if (miss && (r.end.log.checkA !== 4 || r.end.log.checkB == null)) bad('a failed check (4 of 6) should give set B');
       if (miss && r.end.log.practiceMiss < 1) bad('the practice miss was not counted');
     }

@@ -248,15 +248,45 @@
       var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of ' + items.length + '</p>' }); };
       one();
     } });
+    /* TEACH, PRACTICE, DEEPEN 1b (HoS 2026-12-20: "just simply teaching ... no busy work and empty slides"; docs/TEACH-PRACTICE-DEEPEN.md 1b,
+       model g1-math/frev.js): a unit with a scene whose Snowline level is ready (games/half.js MAP) only teaches and checks:
+       Today, Warm-up, Watch me + Together for each way, the try of 6 on the scene, the check. No pair box, no "The point", no Fix the note,
+       no What went wrong, no mixed review: the game practices and deepens. Read from the map itself, so the lesson tests play this shape too.
+       cfg.lean: false keeps the long shape; cfg.today: the one Today line (else hook.title). */
+    var LEAN = (function () { if (!SCN || C.lean === false || !window.HALF || !HALF.map) return false;
+      var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/), h = m && HALF.map[m[1]]; return !!(h && HALF.games && HALF.games[h.game] && HALF.games[h.game].back !== false); })();
+    var groupOfTeach = function (t, i) { var w = t.parts.join('');
+      for (var j = 0; j < G.length; j++) if (G[j].words.indexOf(w) >= 0 || (G[j].blank && new RegExp(G[j].blank).test(w))) return j; return i % G.length; };
+    var watch = function (sc, t) {   /* My turn. Just watch: the boxes fill by themselves, each step said aloud */
+      PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(t.title) + '<div class="spboxes" id="tb">' + t.parts.map(function () { return '<span class="spbox"></span>'; }).join('') + '</div><ol class="demo" id="dmo"></ol>');
+      var k = 0, step = function () { var bx = PV.$$('#tb .spbox'), ol = document.getElementById('dmo'); if (!ol) return;
+        if (k >= t.notes.length) { for (var r = k; r < bx.length; r++) { bx[r].textContent = t.parts[r]; bx[r].classList.add('on'); }
+          ol.insertAdjacentHTML('beforeend', '<li><b>' + t.end + '</b></li>'); STAGE.speak(t.end); PV.next('Your turn! I will help', PV.go); return; }
+        if (bx[k]) { bx[k].textContent = t.parts[k]; bx[k].classList.add('on'); }
+        ol.insertAdjacentHTML('beforeend', '<li>' + t.notes[k] + '</li>'); STAGE.speak(t.notes[k]); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; setTimeout(step, 1500); };
+      setTimeout(step, 700);
+    };
+    if (LEAN) {
+      var L = [];
+      L.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title)); PV.next('Let\'s start'); } });
+      L = L.concat(S.filter(function (x) { return /^review/.test(x.id); }).slice(0, 2));
+      C.teach.forEach(function (t, i) { var g = G[groupOfTeach(t, i)];
+        L.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, t); } });
+        L.push({ id: 'we' + (i + 1), sec: 'together', label: 'Together', run: function (sc) { var w = shuffle(g.words.filter(function (x) { return x !== t.parts.join(''); }))[0] || P(g.words);
+          var tl = g.reTry ? g.reTry.replace('#', t.parts.join('')) : t.end; PV.nextHint = [tl, true]; PV.ask(sc, spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });
+      });
+      L.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, TRY, PV.go); } });
+      S = L;
+    }
     var stars = 1;
     S.push({ id: 'check', sec: 'check', label: 'Spelling test', run: function (sc) {
       PV.show(sc, STAGE.say('Now your <em>spelling test</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass. Tap 🔊 to hear again.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
     } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
+      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' + (LEAN ? '' :
         '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>The words you fixed in ' + C.par.who + '\'s note</b></p><div class="product">' +
-        PV.log.product.map(function (o) { return '<div class="slip"><s>' + o.from + '</s><b>' + o.to + '</b></div>'; }).join('') + '</div>' +
+        PV.log.product.map(function (o) { return '<div class="slip"><s>' + o.from + '</s><b>' + o.to + '</b></div>'; }).join('') + '</div>') +
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
@@ -288,7 +318,7 @@
       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one);
     };
     if (!document.getElementById('wsre-css')) { var rs = document.createElement('style'); rs.id = 'wsre-css'; rs.textContent = '.wsre{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.wsre .wspic img{max-height:180px}.wsbig{font-size:72px;font-weight:900;letter-spacing:4px;margin:10px 0;color:#2c3e66}.wslit{background:#ffe27a;color:#b5321b;border-radius:10px;padding:0 6px}'; document.head.appendChild(rs); }
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, guide: C.guide, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game || (LEAN ? 'snowline' : undefined), lean: LEAN, guide: C.guide, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
       /* the unit's story pictures beside every screen that shows none of its own (STANDARD.md: no screen only words) */
       photos: C.photos || [[C.hook.pic, C.hook.alt], [C.par.pic, C.par.alt]] }); });
   };
