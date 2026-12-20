@@ -93,6 +93,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 | The Switch Yard RE-SCORE 2 (2026-12-17 14:40, e1ba83b9, SW-GDIR-4, REV3) | 3 | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | no | `reviews/switch-yard-great.md` |
 | The Switch Yard RE-SCORE (2026-12-17 04:55, 905c6224) | 3 | 2 | 3 | 3 | 3 | 2 | 3 | 4 | 4 | 3 | no | `reviews/switch-yard-great.md` |
 | The Switch Yard (2026-12-17, d83cb80b) | 2 | 2 | 2 | 2 | 3 | 2 | 3 | 4 | 2 | 3 | no | `reviews/switch-yard-great.md` |
+| The Case Files RE-SCORE (2026-12-20, REV2 fresh review at 6a784557f, UPGRADE F1) + ingredient 11 a-f 4,4,4,3,3,4; words 3 (then fixed: teaching for the rule he missed, Play on climbs the lesson ladder, long lines cut, M1 two-right decoys, one gold button; painted stall and press in) | 3 | 3 | 3 | 2 | 4 | 4 | 3 | 4 | 4 | 4 | no (graphics waits on GAME-E4-4, emailed 2026-12-20) | `docs/v2-all/reviews/case-files-rev2.md` |
 | The Case Files RE-SCORE (2026-12-17 16:05, 5ec74831d, library sound in) | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | no | `reviews/case-files-great.md` |
 | The Case Files (2026-12-17, 0b3d78a9) | 3 | 3 | 3 | 3 | 4 | 2 | 4 | 4 | 2 | 4 | no | `reviews/case-files-great.md` |
 | Snowline RE-SCORE (2026-12-18 05:28, SNOW-GDIR-2: tricks, movement, sound, story, REV3) | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | yes | `reviews/snow-gdir-2-rev3.json` |
