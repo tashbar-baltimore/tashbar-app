@@ -175,6 +175,13 @@ About 109 steps (some are short). Shema's first line (with ה׳) stays the natur
   (סִיף became סִי), closed real words were swapped for open real ones (שִׁיר became שִׁירָה, מִיטָה, סִירָה ...), and in a set
   lesson a closed real word became a made-up open item that keeps its beats. The bank (extra items per skill) may hold closed
   items: the system gives an item only once all its skills are taught, so they wait for land 7 (check-items says so).
+- **Part D built (2026-12-20):** land 7 opens with `d:1` (ears only: the grown-up says "baw", "bawn" ... and asks open or closed),
+  `n:closed`, `d:3:kp`, `d:3:i`, `d:3:ey`, `d:3:o`, `d:3:u` (short closed words, one vowel group at a time), `d:4` (mixed),
+  `n:kaf-sheva` (D5), `d:6` (the open beat, then its closed word: "יָ  יָד"), `d:7` (two beats, closed at the end), `d:8` (three
+  beats and more, open ones mixed in), `d:9` (short lines of real words from the little books), then `n:sheva2` (Part G, still
+  here until Part E is built). Words come from the checked lists (the closed words taken out of lands 3-6 came back here) plus a
+  few new real words (שָׁמַיִם, כּוֹכָבִים, יְרוּשָׁלַיִם ...) for the long words; made-up items only fill. `flu:D` is not a lesson:
+  d:9's lines are the fluency round (reread a line), and the grown-up's buttons are the "Read to me".
 - Library: two books of open words, "He came, he ran" (opens with `n:quiet`) and "Who came?" (with Tzeirei and Segol); the
   closed-word books open with `n:closed`.
 - Aloud, whisper, think: built for the Kometz-Pasach sets and their first words (section 1); the multi-beat I-do model shows no names yet.

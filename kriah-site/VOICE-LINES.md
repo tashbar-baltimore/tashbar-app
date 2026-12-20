@@ -102,30 +102,29 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | hook n:ל+מ+ם | Meet Lamed, Mem and Mem at the end | Lamed is tall. Mem has two forms. | yes |
 | hook n:נ+ן | Meet Nun and Nun at the end | Nun bows. At the end it stands tall. | yes |
 | hook n:ס | Meet Samech | Samech is round all around. | yes |
-| hook cmp:בּ+כּ | Side by side: Beis and Kaf | Look close. Which one is it? |  |
-| hook cmp:ן+ם | Side by side: Nun and Mem at the end | Look close. Which one is it? |  |
+| hook cmp:בּ+כּ | Side by side: Beis and Kaf | Look close. Which one is it? | yes |
+| hook cmp:ן+ם | Side by side: Nun and Mem at the end | Look close. Which one is it? | yes |
 | hook check:fortress2 | The Bridge gate | Show me them all. Cross the bridge! | yes |
 | hook n:ע+פּ+ף | Meet Ayin, Pei and Fei at the end | Ayin, Pei, and Fei at the end. | yes |
 | hook n:צ+ץ+ק | Meet Tzadik, Tzadik at the end and Kuf | Tzadik has a straight back. | yes |
 | hook n:ר+שׁ | Meet Reish and Shin | Reish is round. Shin has three heads. | yes |
 | hook n:תּ | Meet Tuf | Tuf has two legs and a dot. | yes |
-| hook cmp:ר+ת | Side by side: Daled and Reish | Look close. Which one is it? |  |
+| hook cmp:ר+ת | Side by side: Daled and Reish | Look close. Which one is it? | yes |
 | hook n:ב+כ | Dot or no dot: Veis and Chaf | No dot! Veis and Chaf. | yes |
 | hook n:פ+ת+שׂ | Dot or no dot: Fei, Suf and Sin | No dot: Fei, Suf. Dot on the left: Sin. | yes |
-| hook check:letters3 | The Golden Gate | Show me every letter. The gate opens! |  |
+| hook check:letters3 | The Golden Gate | Show me every letter. The gate opens! | yes |
 | hook n:kometz+pasach | Meet Kometz and Pasach | Kometz and Pasach. Now you read! | yes |
 | hook set:b1:2 | Kometz and Pasach: Vov to Tes | Kometz and Pasach: Vov to Tes! | yes |
 | hook set:b1:3 | Kometz and Pasach: Yud to Samech | Kometz and Pasach: Yud to Samech! | yes |
 | hook set:b1:4 | Kometz and Pasach: Ayin to Tuf | Kometz and Pasach: Ayin to Tuf! | yes |
 | hook set:b1:5 | Kometz and Pasach: no dot | Kometz and Pasach: no dot! | yes |
-| hook n:closed | A letter at the end | The last letter closes it! | yes |
 | hook n:quiet | Quiet letters at the end | Quiet letters at the end. Shhh! | yes |
-| hook set:b1:words | First real words | Real words! You can read them! |  |
+| hook set:b1:words | First real words | Real words! You can read them! | yes |
 | hook n:chirik | Meet Chirik | Chirik: one little dot. ee! | yes |
 | hook set:b2:2 | Chirik: Yud to Tuf | Chirik: Yud to Tuf! | yes |
 | hook n:yud | The helper Yud | A Yud that just helps! | yes |
-| hook set:b2:words | Words with Chirik | More real words! You can read them! |  |
-| hook check:tower | The Tower door | Read these. The Tower opens! |  |
+| hook set:b2:words | Words with Chirik | More real words! You can read them! | yes |
+| hook check:tower | The Tower door | Read these. The Tower opens! | yes |
 | hook n:tzeirei+segol | Meet Tzeirei and Segol | Tzeirei says ay. Segol says eh! | yes |
 | hook set:b3:2 | Tzeirei and Segol: Yud to Tuf | Tzeirei and Segol: Yud to Tuf! | yes |
 | hook set:b3:words | Words with Tzeirei and Segol | Real words! The helper Yud after Tzeirei too! | yes |
@@ -160,22 +159,34 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | hook c:ר | Every nekudah: Reish | Reish with every nekudah! | yes |
 | hook c:ש | Every nekudah: Shin | Shin with every nekudah! | yes |
 | hook c:ת | Every nekudah: Tuf | Tuf with every nekudah! | yes |
-| hook n:sheva2 | The quiet Sheva | Sheva stops the beat! | yes |
-| hook n:kaf-sheva | Chaf at the end with a Sheva | Chaf at the end: ch! | yes |
 | hook check:bridge | Across the bridge | Long words! Cross the bridge! | yes |
+| hook d:1 | Open or closed? | Listen! Does the word stay open? | yes |
+| hook n:closed | A letter at the end | The last letter closes it! | yes |
+| hook d:3:kp | Closed words: Kometz and Pasach | Short words. A letter closes each one! | yes |
+| hook d:3:i | Closed words: Chirik | Closed words with Chirik! | yes |
+| hook d:3:ey | Closed words: Tzeirei and Segol | Closed words with ay and eh! | yes |
+| hook d:3:o | Closed words: Cholam | Closed words with o! | yes |
+| hook d:3:u | Closed words: Kubutz and Shuruk | Closed words with oo! | yes |
+| hook d:4 | Closed words: all mixed | Every nekudah, every word closed! | yes |
+| hook n:kaf-sheva | Chaf at the end with a Sheva | Chaf at the end: ch! | yes |
+| hook d:6 | Open or closed? | Open, then closed. Hear the difference! | yes |
+| hook d:7 | Two beats, closed at the end | Two beats. The last one closes! | yes |
+| hook d:8 | Longer words | Long words! Open or closed at the end? | yes |
+| hook d:9 | Closed words together | Read them together, like a sentence! | yes |
+| hook n:sheva2 | The quiet Sheva | Sheva stops the beat! | yes |
 | hook n:endpasach | Pasach at the end | Pasach at the end comes first: roo-ach! | yes |
-| hook n:dagesh | The dot that works twice | A dot that works twice! |  |
+| hook n:dagesh | The dot that works twice | A dot that works twice! | yes |
 | hook n:katan | Kometz Katan | A secret: sometimes Kometz says o. | yes |
 | hook check:secrets | The Hall of Secrets | You know every secret. Prove it! | yes |
-| hook ph:0 | Modeh Ani | The first words every morning. |  |
+| hook ph:0 | Modeh Ani | The first words every morning. | yes |
 | hook ph:1 | Modeh Ani, part 2 | Now the end of Modeh Ani. | yes |
-| hook ph:2 | Mah Tovu | What we say walking into shul. |  |
-| hook ph:3 | Torah Tziva | The first pasuk a child learns. |  |
-| hook check:siddur | The Siddur Palace | Read like a real Yid in shul! |  |
+| hook ph:2 | Mah Tovu | What we say walking into shul. | yes |
+| hook ph:3 | Torah Tziva | The first pasuk a child learns. | yes |
+| hook check:siddur | The Siddur Palace | Read like a real Yid in shul! | yes |
 | hook ch:0 | Bereishis | The first words of the Torah! | yes |
-| hook ch:1 | Day one: light | Let there be light! |  |
-| hook ch:2 | Day two: the sky | Water above, water below. |  |
-| hook ch:3 | Day three: dry land | The water gathers. Dry land! |  |
+| hook ch:1 | Day one: light | Let there be light! | yes |
+| hook ch:2 | Day two: the sky | Water above, water below. | yes |
+| hook ch:3 | Day three: dry land | The water gathers. Dry land! | yes |
 | hook check:chumash | The Chumash Hall | Read Bereishis like a talmid! | yes |
 
 ### Look-alikes (`quest.js` twins; `course.js` TWINS): the General says "Look-alikes!" and the line, on the side-by-side card

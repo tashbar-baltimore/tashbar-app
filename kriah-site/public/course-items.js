@@ -2645,6 +2645,158 @@ const ITEMS = {
     {"show":"דִּתֹ","say":"dee-so","kind":"made"}
   ]
  },
+ "d:6": {
+  ido: [
+    {"show":"אָ  אָב","say":"aw awv","kind":"row","parts":["aw","awv"]},
+    {"show":"זָ  זָז","say":"zaw zawz","kind":"row","parts":["zaw","zawz"]},
+    {"show":"לֵ  לֵב","say":"lay layv","kind":"row","parts":["lay","layv"]}
+  ],
+  wedo: [
+    {"show":"יֵ  יֵשׁ","say":"yay yaysh","kind":"row"},
+    {"show":"אַ  אַף","say":"ah af","kind":"row"},
+    {"show":"עִ  עִם","say":"ee im","kind":"row"}
+  ],
+  youdo: [
+    {"show":"גַּ  גַּם","say":"gah gam","kind":"row"},
+    {"show":"דָּ  דָּג","say":"daw dawg","kind":"row"},
+    {"show":"קַ  קַל","say":"kah kal","kind":"row"},
+    {"show":"קָ  קָם","say":"kaw kawm","kind":"row"},
+    {"show":"סִ  סִיר","say":"see seer","kind":"row"},
+    {"show":"שֵׁ  שֵׁם","say":"shay shaym","kind":"row"},
+    {"show":"לֹא","say":"lo","kind":"real","mean":"no"},
+    {"show":"עָף","say":"awf","kind":"real","mean":"it flies"}
+  ],
+  check: [
+    {"show":"קַ  קַר","say":"kah kar","kind":"row"},
+    {"show":"בַּ  בַּר","say":"bah bar","kind":"row"},
+    {"show":"אֵ  אֵיךְ","say":"ay aych","kind":"row"},
+    {"show":"מַה","say":"mah","kind":"real","mean":"what"},
+    {"show":"אוֹר","say":"or","kind":"real","mean":"light"},
+    {"show":"דּוֹד","say":"dod","kind":"real","mean":"an uncle"}
+  ],
+  check2: [
+    {"show":"עִ  עִיר","say":"ee eer","kind":"row"},
+    {"show":"חֵ  חֵן","say":"chay chayn","kind":"row"},
+    {"show":"אִ  אִם","say":"ee im","kind":"row"},
+    {"show":"מָה","say":"maw","kind":"real","mean":"what"},
+    {"show":"מִן","say":"min","kind":"real","mean":"from"},
+    {"show":"לֵב","say":"layv","kind":"real","mean":"a heart"}
+  ]
+ },
+ "d:7": {
+  ido: [
+    {"show":"קַיִץ","say":"ka-yitz","kind":"real","mean":"summer","parts":["ka","yitz"],"real":true},
+    {"show":"זַיִת","say":"za-yis","kind":"real","mean":"an olive","parts":["za","yis"],"real":true},
+    {"show":"גָּדוֹל","say":"gaw-dol","kind":"real","mean":"big","parts":["gaw","dol"],"real":true}
+  ],
+  wedo: [
+    {"show":"אֶרֶץ","say":"e-retz","kind":"real","mean":"a land"},
+    {"show":"אֲרוֹן","say":"a-ron","kind":"real","mean":"an aron"},
+    {"show":"סֶבִל","say":"se-vil","kind":"made"}
+  ],
+  youdo: [
+    {"show":"לֶחֶם","say":"le-chem","kind":"real","mean":"bread"},
+    {"show":"מֶלֶךְ","say":"me-lech","kind":"real","mean":"a king"},
+    {"show":"חֹמֶשׁ","say":"cho-mesh","kind":"real","mean":"a Chumash"},
+    {"show":"אוּלָם","say":"oo-lawm","kind":"real","mean":"a hall"},
+    {"show":"אָמַר","say":"aw-mar","kind":"real","mean":"he said"},
+    {"show":"חֹדֶשׁ","say":"cho-desh","kind":"real","mean":"a month"},
+    {"show":"אָבָב","say":"aw-vawv","kind":"made"},
+    {"show":"אִכֻד","say":"ee-chood","kind":"made"}
+  ],
+  check: [
+    {"show":"גֶּשֶׁם","say":"ge-shem","kind":"real","mean":"rain"},
+    {"show":"אֱמֶת","say":"e-mes","kind":"real","mean":"truth"},
+    {"show":"שְׁמַע","say":"sh'ma","kind":"real","mean":"hear"},
+    {"show":"נַעַר","say":"na-ar","kind":"real","mean":"a boy"},
+    {"show":"גָּבָג","say":"gaw-vawg","kind":"made"},
+    {"show":"אִתֻג","say":"ee-soog","kind":"made"}
+  ],
+  check2: [
+    {"show":"זֵיתִים","say":"zay-seem","kind":"real","mean":"olives"},
+    {"show":"קֹדֶשׁ","say":"ko-desh","kind":"real","mean":"holy"},
+    {"show":"הָלַךְ","say":"haw-lach","kind":"real","mean":"he went"},
+    {"show":"אֹזֶן","say":"o-zen","kind":"real","mean":"an ear"},
+    {"show":"אִתֹב","say":"ee-sov","kind":"made"},
+    {"show":"אִבֻט","say":"ee-voot","kind":"made"}
+  ]
+ },
+ "d:8": {
+  ido: [
+    {"show":"עֵינַיִם","say":"ay-na-yim","kind":"real","mean":"eyes","parts":["ay","na","yim"],"real":true},
+    {"show":"מְנוֹרוֹת","say":"m'no-ros","kind":"real","mean":"menorahs","parts":["m'no","ros"],"real":true},
+    {"show":"מוּזִיקָה","say":"moo-zee-kaw","kind":"real","mean":"music","parts":["moo","zee","kaw"],"real":true}
+  ],
+  wedo: [
+    {"show":"עֲנָבִים","say":"a-naw-veem","kind":"real","mean":"grapes"},
+    {"show":"שׁוֹפָרוֹת","say":"sho-faw-ros","kind":"real","mean":"shofars"},
+    {"show":"לְבָנָה","say":"l'vaw-naw","kind":"real","mean":"the moon"}
+  ],
+  youdo: [
+    {"show":"שָׁמַיִם","say":"shaw-ma-yim","kind":"real","mean":"the sky"},
+    {"show":"מְלָכִים","say":"m'law-cheem","kind":"real","mean":"kings"},
+    {"show":"כּוֹכָבִים","say":"ko-chaw-veem","kind":"real","mean":"stars"},
+    {"show":"סְפָרִים","say":"s'faw-reem","kind":"real","mean":"sefarim"},
+    {"show":"יְרוּשָׁלַיִם","say":"Y'roo-shaw-la-yim","kind":"real","mean":"Yerushalayim"},
+    {"show":"שְׁאֵלָה","say":"sh'ay-law","kind":"real","mean":"a question"},
+    {"show":"שְׁלֹמֹה","say":"Sh'lo-mo","kind":"real","mean":"Shlomo"},
+    {"show":"יְלָדִים","say":"y'law-deem","kind":"real","mean":"children"}
+  ],
+  check: [
+    {"show":"אֲנָשִׁים","say":"a-naw-sheem","kind":"real","mean":"people"},
+    {"show":"אַהֲרֹן","say":"A-ha-ron","kind":"real","mean":"Aharon"},
+    {"show":"אֲבָנִים","say":"a-vaw-neem","kind":"real","mean":"stones"},
+    {"show":"שְׁנַיִם","say":"sh'na-yim","kind":"real","mean":"two"},
+    {"show":"בְּרָכָה","say":"b'raw-chaw","kind":"real","mean":"a bracha"},
+    {"show":"בְּרָכוֹת","say":"b'raw-chos","kind":"real","mean":"brachos"}
+  ],
+  check2: [
+    {"show":"עֲנָנִים","say":"a-naw-neem","kind":"real","mean":"clouds"},
+    {"show":"חֲבֵרִים","say":"cha-vay-reem","kind":"real","mean":"friends"},
+    {"show":"סְעוּדָה","say":"s'oo-daw","kind":"real","mean":"a meal"},
+    {"show":"תְּשׁוּבָה","say":"t'shoo-vaw","kind":"real","mean":"an answer"},
+    {"show":"אֱמוּנָה","say":"e-moo-naw","kind":"real","mean":"emunah"},
+    {"show":"מְנוֹרָה","say":"m'no-raw","kind":"real","mean":"a menorah"}
+  ]
+ },
+ "d:9": {
+  ido: [
+    {"show":"כֶּלֶב שָׁמַר בַּיִת","say":"ke-lev shaw-mar ba-yis","mean":"A dog guarded a house.","kind":"row","parts":["ke-lev","shaw-mar","ba-yis"]},
+    {"show":"גַּן דָּג יָד","say":"gan dawg yawd","mean":"garden, fish, hand","kind":"row","parts":["gan","dawg","yawd"]},
+    {"show":"אָח זָז","say":"awch zawz","mean":"A brother moves.","kind":"row","parts":["awch","zawz"]}
+  ],
+  wedo: [
+    {"show":"אֲנִי שָׁר","say":"a-nee shawr","mean":"I sing.","kind":"row"},
+    {"show":"שֶׁלֶג לָבָן","say":"she-leg law-vawn","mean":"White snow.","kind":"row"},
+    {"show":"גַּל רַב חֵן","say":"gal rav chayn","mean":"wave, rabbi, grace","kind":"row"}
+  ],
+  youdo: [
+    {"show":"נַעַר רָעָב","say":"na-ar raw-awv","mean":"A hungry boy.","kind":"row"},
+    {"show":"תִּיק כָּבֵד","say":"teek kaw-vayd","mean":"A heavy bag.","kind":"row"},
+    {"show":"יֶלֶד קָטָן","say":"ye-led kaw-tawn","mean":"A small boy.","kind":"row"},
+    {"show":"דַּף פַּח חַד","say":"daf pach chad","mean":"page, can, sharp","kind":"row"},
+    {"show":"עָנָן זָז","say":"aw-nawn zawz","mean":"A cloud moves.","kind":"row"},
+    {"show":"לֵב בֵּן שֵׁם","say":"layv bayn shaym","mean":"heart, son, name","kind":"row"},
+    {"show":"גָּמָל זָז","say":"gaw-mawl zawz","mean":"A camel moves.","kind":"row"},
+    {"show":"קִיר לָבָן","say":"keer law-vawn","mean":"A white wall.","kind":"row"}
+  ],
+  check: [
+    {"show":"עֶרֶב טוֹב","say":"e-rev tov","mean":"Good evening.","kind":"row"},
+    {"show":"סְפָרִים יָפִים","say":"s'faw-reem yaw-feem","mean":"Beautiful books.","kind":"row"},
+    {"show":"בֵּית סֵפֶר","say":"bays say-fer","mean":"A school (a house of books).","kind":"row"},
+    {"show":"אֲבָנִים עַל הָאֲדָמָה","say":"a-vaw-neem al haw-a-daw-maw","mean":"Stones on the ground.","kind":"row"},
+    {"show":"פֶּרַח לָבָן","say":"pe-rach law-vawn","mean":"A white flower.","kind":"row"},
+    {"show":"פִּיל חָזָק","say":"peel chaw-zawk","mean":"A strong elephant.","kind":"row"}
+  ],
+  check2: [
+    {"show":"אוֹר גָּדוֹל","say":"or gaw-dol","mean":"A great light.","kind":"row"},
+    {"show":"יֶלֶד לָקַח סֵפֶר","say":"ye-led law-kach say-fer","mean":"A boy took a book.","kind":"row"},
+    {"show":"דָּג זָז","say":"dawg zawz","mean":"A fish moves.","kind":"row"},
+    {"show":"בָּשָׂר מָשָׁל דָּר","say":"baw-sawr maw-shawl dawr","mean":"meat, a mashal, lives","kind":"row"},
+    {"show":"זָהָב וְכֶסֶף","say":"zaw-hawv v'che-sef","mean":"Gold and silver.","kind":"row"},
+    {"show":"מְלָכִים בָּאִים","say":"m'law-cheem baw-eem","mean":"Kings are coming.","kind":"row"}
+  ]
+ },
  "n:sheva2": {
   ido: [
     {"show":"שֻׁלְחָן","say":"shool-chawn","parts":["shool","chawn"],"mean":"a table","real":true,"kind":"real"},
@@ -2682,6 +2834,234 @@ const ITEMS = {
     {"show":"שִׂמְחָה","say":"sim-chaw","kind":"real","mean":"joy"},
     {"show":"תַּלְמִיד","say":"tal-meed","kind":"real","mean":"a talmid"}
   ],
+ },
+ "d:3:kp": {
+  ido: [
+    {"show":"אָב","say":"awv","parts":["awv"],"mean":"a father","real":true,"kind":"real"},
+    {"show":"תָּם","say":"tawm","parts":["tawm"],"mean":"whole and simple","real":true,"kind":"real"},
+    {"show":"כַּף","say":"kaf","parts":["kaf"],"mean":"a spoon","real":true,"kind":"real"}
+  ],
+  wedo: [
+    {"show":"יָד","say":"yawd","kind":"real","mean":"a hand"},
+    {"show":"עַם","say":"am","kind":"real","mean":"a nation"},
+    {"show":"אָג","say":"awg","kind":"made"}
+  ],
+  youdo: [
+    {"show":"זְמַן","say":"z'man","kind":"real","mean":"time"},
+    {"show":"דַּף","say":"daf","kind":"real","mean":"a page"},
+    {"show":"זָז","say":"zawz","kind":"real","mean":"moves"},
+    {"show":"שָׁפָן","say":"shaw-fawn","kind":"real","mean":"a rock badger (in the Torah)"},
+    {"show":"בָּשָׂר","say":"baw-sawr","kind":"real","mean":"meat"},
+    {"show":"שַׁעַר","say":"sha-ar","kind":"real","mean":"a gate"},
+    {"show":"אָגָג","say":"aw-gawg","kind":"made"},
+    {"show":"שְׂגָץ","say":"s'gawtz","kind":"made"}
+  ],
+  check: [
+    {"show":"חַג","say":"chag","kind":"real","mean":"a Yom Tov"},
+    {"show":"צַד","say":"tzad","kind":"real","mean":"a side"},
+    {"show":"חָכָם","say":"chaw-chawm","kind":"real","mean":"wise"},
+    {"show":"מָשָׁל","say":"maw-shawl","kind":"real","mean":"a mashal"},
+    {"show":"בָּגָב","say":"baw-gawv","kind":"made"},
+    {"show":"אָבָב","say":"aw-vawv","kind":"made"}
+  ],
+  check2: [
+    {"show":"יָם","say":"yawm","kind":"real","mean":"the sea"},
+    {"show":"חַם","say":"cham","kind":"real","mean":"hot"},
+    {"show":"אָמַר","say":"aw-mar","kind":"real","mean":"he said"},
+    {"show":"חָלָב","say":"chaw-lawv","kind":"real","mean":"milk"},
+    {"show":"אָגָב","say":"aw-gawv","kind":"made"},
+    {"show":"בָּבָב","say":"baw-vawv","kind":"made"}
+  ]
+ },
+ "d:3:i": {
+  ido: [
+    {"show":"כִּיס","say":"kees","parts":["kees"],"mean":"a pocket","real":true,"kind":"real"},
+    {"show":"קִיר","say":"keer","parts":["keer"],"mean":"a wall","real":true,"kind":"real"},
+    {"show":"גִּיל","say":"geel","parts":["geel"],"mean":"joy","real":true,"kind":"real"}
+  ],
+  wedo: [
+    {"show":"אִישׁ","say":"eesh","kind":"real","mean":"a man"},
+    {"show":"דִּין","say":"deen","kind":"real","mean":"a law"},
+    {"show":"אִבִג","say":"ee-vig","kind":"made"}
+  ],
+  youdo: [
+    {"show":"מִן","say":"min","kind":"real","mean":"from"},
+    {"show":"עִם","say":"im","kind":"real","mean":"with"},
+    {"show":"שִׁיר","say":"sheer","kind":"real","mean":"a song"},
+    {"show":"קַיִץ","say":"ka-yitz","kind":"real","mean":"summer"},
+    {"show":"צִיצִית","say":"tzee-tzees","kind":"real","mean":"tzitzis"},
+    {"show":"סְפָרִים","say":"s'faw-reem","kind":"real","mean":"sefarim"},
+    {"show":"זִג","say":"zig","kind":"made"},
+    {"show":"בִּד","say":"bid","kind":"made"}
+  ],
+  check: [
+    {"show":"אִם","say":"im","kind":"real","mean":"if"},
+    {"show":"עִיר","say":"eer","kind":"real","mean":"a city"},
+    {"show":"חַיִל","say":"cha-yil","kind":"real","mean":"strength"},
+    {"show":"עַיִן","say":"a-yin","kind":"real","mean":"an eye"},
+    {"show":"טִב","say":"tiv","kind":"made"},
+    {"show":"סִב","say":"siv","kind":"made"}
+  ],
+  check2: [
+    {"show":"סִיר","say":"seer","kind":"real","mean":"a pot"},
+    {"show":"פִּיל","say":"peel","kind":"real","mean":"an elephant"},
+    {"show":"נִיסָן","say":"nee-sawn","kind":"real","mean":"Nisan"},
+    {"show":"שְׁנַיִם","say":"sh'na-yim","kind":"real","mean":"two"},
+    {"show":"פִּב","say":"piv","kind":"made"},
+    {"show":"לִב","say":"liv","kind":"made"}
+  ]
+ },
+ "d:3:ey": {
+  ido: [
+    {"show":"אֵשׁ","say":"aysh","parts":["aysh"],"mean":"fire","real":true,"kind":"real"},
+    {"show":"יֵשׁ","say":"yaysh","parts":["yaysh"],"mean":"there is","real":true,"kind":"real"},
+    {"show":"גֵּר","say":"gayr","parts":["gayr"],"mean":"a ger","real":true,"kind":"real"}
+  ],
+  wedo: [
+    {"show":"בֵּית","say":"bays","kind":"real","mean":"the house of"},
+    {"show":"עֵץ","say":"aytz","kind":"real","mean":"a tree"},
+    {"show":"אִכֵג","say":"ee-chayg","kind":"made"}
+  ],
+  youdo: [
+    {"show":"לֵב","say":"layv","kind":"real","mean":"a heart"},
+    {"show":"אֵין","say":"ayn","kind":"real","mean":"there is no"},
+    {"show":"שֵׁם","say":"shaym","kind":"real","mean":"a name"},
+    {"show":"הֵיכָל","say":"hay-chawl","kind":"real","mean":"a palace"},
+    {"show":"פֶּסַח","say":"pe-sach","kind":"real","mean":"Pesach"},
+    {"show":"כֶּלֶב","say":"ke-lev","kind":"real","mean":"a dog"},
+    {"show":"סֶג","say":"seg","kind":"made"},
+    {"show":"סֶד","say":"sed","kind":"made"}
+  ],
+  check: [
+    {"show":"חֵן","say":"chayn","kind":"real","mean":"charm"},
+    {"show":"אֵם","say":"aym","kind":"real","mean":"a mother"},
+    {"show":"שֶׁמֶשׁ","say":"she-mesh","kind":"real","mean":"the sun"},
+    {"show":"אֶרֶץ","say":"e-retz","kind":"real","mean":"a land"},
+    {"show":"אִבֶט","say":"ee-vet","kind":"made"},
+    {"show":"אִפֵג","say":"ee-fayg","kind":"made"}
+  ],
+  check2: [
+    {"show":"בֵּן","say":"bayn","kind":"real","mean":"a son"},
+    {"show":"הֵם","say":"haym","kind":"real","mean":"they"},
+    {"show":"מֶלַח","say":"me-lach","kind":"real","mean":"salt"},
+    {"show":"זֵיתִים","say":"zay-seem","kind":"real","mean":"olives"},
+    {"show":"מֵב","say":"mayv","kind":"made"},
+    {"show":"קְזֵשׂ","say":"k'zays","kind":"made"}
+  ]
+ },
+ "d:3:o": {
+  ido: [
+    {"show":"דּוֹד","say":"dod","parts":["dod"],"mean":"an uncle","real":true,"kind":"real"},
+    {"show":"חוֹל","say":"chol","parts":["chol"],"mean":"sand","real":true,"kind":"real"},
+    {"show":"קוֹל","say":"kol","parts":["kol"],"mean":"a voice","real":true,"kind":"real"}
+  ],
+  wedo: [
+    {"show":"יוֹם","say":"yom","kind":"real","mean":"a day"},
+    {"show":"צֹאן","say":"tzon","kind":"real","mean":"sheep"},
+    {"show":"אִפֹב","say":"ee-fov","kind":"made"}
+  ],
+  youdo: [
+    {"show":"אוֹר","say":"or","kind":"real","mean":"light"},
+    {"show":"סוֹף","say":"sof","kind":"real","mean":"the end"},
+    {"show":"טוֹב","say":"tov","kind":"real","mean":"good"},
+    {"show":"חֹמֶשׁ","say":"cho-mesh","kind":"real","mean":"a Chumash"},
+    {"show":"אֹכֶל","say":"o-chel","kind":"real","mean":"food"},
+    {"show":"קֹדֶשׁ","say":"ko-desh","kind":"real","mean":"holy"},
+    {"show":"שֹׁב","say":"shov","kind":"made"},
+    {"show":"אִכוֹז","say":"ee-choz","kind":"made"}
+  ],
+  check: [
+    {"show":"בֹּקֶר","say":"bo-ker","kind":"real","mean":"morning"},
+    {"show":"אֹזֶן","say":"o-zen","kind":"real","mean":"an ear"},
+    {"show":"גֹּז","say":"goz","kind":"made"},
+    {"show":"תֹּג","say":"tog","kind":"made"},
+    {"show":"אִכוֹב","say":"ee-chov","kind":"made"},
+    {"show":"זֹד","say":"zod","kind":"made"}
+  ],
+  check2: [
+    {"show":"שֹׁמֵר","say":"sho-mayr","kind":"real","mean":"a guard"},
+    {"show":"עֹמֶר","say":"o-mer","kind":"real","mean":"the Omer"},
+    {"show":"אִפֹז","say":"ee-foz","kind":"made"},
+    {"show":"פֹּז","say":"poz","kind":"made"},
+    {"show":"זֹג","say":"zog","kind":"made"},
+    {"show":"בֹּב","say":"bov","kind":"made"}
+  ]
+ },
+ "d:3:u": {
+  ido: [
+    {"show":"סוּס","say":"soos","parts":["soos"],"mean":"a horse","real":true,"kind":"real"},
+    {"show":"תּוּת","say":"toos","parts":["toos"],"mean":"a strawberry","real":true,"kind":"real"},
+    {"show":"בּוּל","say":"bool","parts":["bool"],"mean":"a stamp","real":true,"kind":"real"}
+  ],
+  wedo: [
+    {"show":"חוּט","say":"choot","kind":"real","mean":"a thread"},
+    {"show":"צוּר","say":"tzoor","kind":"real","mean":"a rock"},
+    {"show":"לוּב","say":"loov","kind":"made"}
+  ],
+  youdo: [
+    {"show":"גּוּף","say":"goof","kind":"real","mean":"a body"},
+    {"show":"שׁוּם","say":"shoom","kind":"real","mean":"garlic"},
+    {"show":"שׁוּק","say":"shook","kind":"real","mean":"a market"},
+    {"show":"אוּלָם","say":"oo-lawm","kind":"real","mean":"a hall"},
+    {"show":"חוּב","say":"choov","kind":"made"},
+    {"show":"סֻז","say":"sooz","kind":"made"},
+    {"show":"בּוּט","say":"boot","kind":"made"},
+    {"show":"כֻּז","say":"kooz","kind":"made"}
+  ],
+  check: [
+    {"show":"רוּת","say":"roos","kind":"real","mean":"Rus"},
+    {"show":"זֻז","say":"zooz","kind":"made"},
+    {"show":"כּוּב","say":"koov","kind":"made"},
+    {"show":"לֻב","say":"loov","kind":"made"},
+    {"show":"אִפֻט","say":"ee-foot","kind":"made"},
+    {"show":"בּוּד","say":"bood","kind":"made"}
+  ],
+  check2: [
+    {"show":"יוּב","say":"yoov","kind":"made"},
+    {"show":"רֻד","say":"rood","kind":"made"},
+    {"show":"צֻז","say":"tzooz","kind":"made"},
+    {"show":"מוּג","say":"moog","kind":"made"},
+    {"show":"אֻג","say":"oog","kind":"made"},
+    {"show":"שׁוּב","say":"shoov","kind":"made"}
+  ]
+ },
+ "d:4": {
+  ido: [
+    {"show":"דַּל","say":"dal","parts":["dal"],"mean":"poor","real":true,"kind":"real"},
+    {"show":"תִּיק","say":"teek","parts":["teek"],"mean":"a bag","real":true,"kind":"real"},
+    {"show":"חֵן","say":"chayn","parts":["chayn"],"mean":"charm","real":true,"kind":"real"}
+  ],
+  wedo: [
+    {"show":"חַם","say":"cham","kind":"real","mean":"hot"},
+    {"show":"חוּט","say":"choot","kind":"real","mean":"a thread"},
+    {"show":"צֵב","say":"tzayv","kind":"made"}
+  ],
+  youdo: [
+    {"show":"גּוּף","say":"goof","kind":"real","mean":"a body"},
+    {"show":"אֵם","say":"aym","kind":"real","mean":"a mother"},
+    {"show":"גֵּר","say":"gayr","kind":"real","mean":"a ger"},
+    {"show":"יוֹסֵף","say":"Yo-sayf","kind":"real","mean":"Yosef"},
+    {"show":"רֶגֶל","say":"re-gel","kind":"real","mean":"a foot"},
+    {"show":"זָהָב","say":"zaw-hawv","kind":"real","mean":"gold"},
+    {"show":"דֵּז","say":"dayz","kind":"made"},
+    {"show":"לוּג","say":"loog","kind":"made"}
+  ],
+  check: [
+    {"show":"יָם","say":"yawm","kind":"real","mean":"the sea"},
+    {"show":"בּוּל","say":"bool","kind":"real","mean":"a stamp"},
+    {"show":"שׁוֹפָר","say":"sho-fawr","kind":"real","mean":"a shofar"},
+    {"show":"כֶּלֶב","say":"ke-lev","kind":"real","mean":"a dog"},
+    {"show":"תֻּב","say":"toov","kind":"made"},
+    {"show":"דְּטָת","say":"d'taws","kind":"made"}
+  ],
+  check2: [
+    {"show":"רוּת","say":"roos","kind":"real","mean":"Rus"},
+    {"show":"יוֹם","say":"yom","kind":"real","mean":"a day"},
+    {"show":"שֶׁמֶשׁ","say":"she-mesh","kind":"real","mean":"the sun"},
+    {"show":"נִיסָן","say":"nee-sawn","kind":"real","mean":"Nisan"},
+    {"show":"לַכֵת","say":"la-chays","kind":"made"},
+    {"show":"חוֹד","say":"chod","kind":"made"}
+  ]
  },
  "n:kaf-sheva": {
   ido: [

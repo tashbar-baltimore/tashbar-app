@@ -168,7 +168,17 @@ const SEQ = [
   // 7 The Hall of Secrets: Part D (closed endings), then the rules
   {u:7, key:'d:1', ear:'closed', t:'Open or closed?', hook:'Listen! Does the word stay open?'},   // D1: ears only, no page (LADDER land 7)
   L(7, 'closed', 'The last letter closes it!'),
+  {u:7, key:'d:3:kp', n:[], words:true, part:'D', t:'Closed words: Kometz and Pasach', hook:'Short words. A letter closes each one!'},   // D3: one vowel group at a time
+  {u:7, key:'d:3:i', n:[], words:true, part:'D', t:'Closed words: Chirik', hook:'Closed words with Chirik!'},
+  {u:7, key:'d:3:ey', n:[], words:true, part:'D', t:'Closed words: Tzeirei and Segol', hook:'Closed words with ay and eh!'},
+  {u:7, key:'d:3:o', n:[], words:true, part:'D', t:'Closed words: Cholam', hook:'Closed words with o!'},
+  {u:7, key:'d:3:u', n:[], words:true, part:'D', t:'Closed words: Kubutz and Shuruk', hook:'Closed words with oo!'},
+  {u:7, key:'d:4', n:[], words:true, part:'D', t:'Closed words: all mixed', hook:'Every nekudah, every word closed!'},   // D4
   L(7, 'kaf-sheva','Chaf at the end: ch!'),
+  {u:7, key:'d:6', n:[], words:true, part:'D', t:'Open or closed?', hook:'Open, then closed. Hear the difference!'},   // D6: the open beat, then its closed word, side by side
+  {u:7, key:'d:7', n:[], words:true, part:'D', t:'Two beats, closed at the end', hook:'Two beats. The last one closes!'},   // D7
+  {u:7, key:'d:8', n:[], words:true, part:'D', t:'Longer words', hook:'Long words! Open or closed at the end?'},   // D8: three beats and more, open ones mixed in
+  {u:7, key:'d:9', n:[], words:true, part:'D', t:'Closed words together', hook:'Read them together, like a sentence!'},   // D9: short lines of real words
   L(7, 'sheva2', 'Sheva stops the beat!'),
   L(7, 'endpasach', 'Pasach at the end comes first: roo-ach!'),
   L(7, 'dagesh',    'A dot that works twice!'),
