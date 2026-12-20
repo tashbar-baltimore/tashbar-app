@@ -11,7 +11,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'yard');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.YARDBANK, H = win.YARDHELP;
-  const want = 'K1 K2 K3 K6 K7 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 D7 W3 AW B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4 D5 D6 W1 W2 Q1 Q2 Q3 R1 R2 R3 R4 Q4 Q5 Q6 Q7 Q8 Q9 X1 V1 V2 V3 V4 M1 M2 M3 M4 M5 M6 N1 V5 V6 X2 X3 Z1 M7 G1 U1 U2 U3 U4';
+  const want = 'K1 K8 K2 K3 K6 K7 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 D7 W3 AW B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4 D5 D6 W1 W2 Q1 Q2 Q3 R1 R2 R3 R4 Q4 Q5 Q6 Q7 Q8 Q9 X1 V1 V2 V3 V4 M1 M2 M3 M4 M5 M6 N1 V5 V6 X2 X3 Z1 M7 G1 U1 U2 U3 U4';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Yard bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   { /* the lesson order (bank.js YORDER) is remade from the lessons: LADDER.json and half.js. Mixed review comes only from levels before his in it (ingredient 11 f) */
     const lad = JSON.parse(fs.readFileSync(path.join(R, 'v2', 'app', 'lessons', 'LADDER.json'), 'utf8')).subjects.find(x => x.key === 'MATH').rungs, src = fs.readFileSync(path.join(R, 'v2', 'app', 'games', 'half.js'), 'utf8');
@@ -61,8 +61,8 @@ module.exports = async function (browser) {
         const seq0 = await pg.evaluate(() => window.__yard.state().seq);
         await pg.evaluate(v => window.__yard.send(v), v);
         if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 });
-          const load = /build|est|near|sum|place|join|jump|part|hop/.test(s.cur.op), txt = (await pg.textContent('#why')).replace('Got it', '').trim();
-          if (s.cur.op === 'big') { await pg.waitForTimeout(800); const fx = await pg.evaluate(() => window.__yard.W.missFx()); if (!(fx.ghosts + fx.extras + fx.signs)) out.fails.push('Yard ' + tag + ': a wrong answer (' + s.cur.lv + ') shows nothing in the world (RULES 15, YARD-CS3-FIX2)'); }
+          const load = /build|est|near|sum|place|join|jump|part|hop/.test(s.cur.op) && s.cur.lv !== 'U4',   /* U4 is a keypad: his number crossed out on the sign */ txt = (await pg.textContent('#why')).replace('Got it', '').trim();
+          if (s.cur.op === 'big' || s.cur.lv === 'U4') { await pg.waitForTimeout(800); const fx = await pg.evaluate(() => window.__yard.W.missFx()); if (!(fx.ghosts + fx.extras + fx.signs)) out.fails.push('Yard ' + tag + ': a wrong answer (' + s.cur.lv + ') shows nothing in the world (RULES 15, YARD-CS3-FIX2)'); }
           if (load) { await pg.waitForTimeout(3500); const fx = await pg.evaluate(() => window.__yard.W.missFx());
             if (fx.ghosts && !fx.marks) out.fails.push('Yard ' + tag + ': missing pieces (' + s.cur.lv + ') have no bright +n marker over them (YARD-R15)');
             if (!(fx.ghosts + fx.extras)) out.fails.push('Yard ' + tag + ': a wrong load (' + s.cur.lv + ') shows no ghost and no extra piece');
@@ -152,6 +152,7 @@ module.exports = async function (browser) {
           if (await pg.evaluate(q => window.__yard.state().R.right !== q || !document.querySelector('.yd-tile[data-q]'), seqB)) { out.fails.push('Yard taps ' + lv + ': a second tap on the wagon skipped "Which place decides?"'); break; }
           const x = String(it.d[0]).padStart(4, '0'), y = String(it.d[1]).padStart(4, '0'); let q = 0; while (q < 3 && x[q] === y[q]) q++;   /* four places: cubes 0, slabs 1, beams 2, blocks 3 (M3 review 2) */ await pg.click('.yd-tile[data-q="' + q + '"]'); } }
         else if (it.op === 'has') { const r = String(B.judge(it.lv, it.i, '').right), k = [it.d[2], it.d[3], it.d[4]].map(String).indexOf(r); await pg.keyboard.press(String(k + 1)); }   /* B4, AW: he taps the one load (key 1-3) */
+        else if (it.lv === 'U1' || it.lv === 'U4') { for (const c of String(B.judge(it.lv, it.i, '').right)) await pg.click('.yd-key[data-k="' + c + '"]'); }   /* the keypad, from the crate or the plot (M3 review 3) */
         else if (it.op === 'est' || it.op === 'near' || it.op === 'sum') { const g = String(B.judge(it.lv, it.i, '').right).padStart(3, '0').split('').map(Number), ks = g.length === 4 ? ['m', 'h', 't', 'o'] : ['h', 't', 'o'];   /* he builds the estimate (R3), the rounded number (R1, R2) or the answer (sum; Q5 to 4 digits) */
           for (let j = 0; j < g.length; j++) for (let c = 0; c < g[j]; c++) await pg.click('.yd-pm[data-k="' + ks[j] + '"][data-d="1"]'); }
         if (await pg.evaluate(() => { const t = document.querySelector('#trade'); return !!(t && !t.hidden && /ten|one/i.test(t.textContent)); })) trades++;

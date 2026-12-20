@@ -48,7 +48,7 @@ print('data.js:', sum(len(v) for s in d['subjects'] for v in s['grades'].values(
 # THE GAME HALF (seat BLEND, PROMPT-V4 section 4): each built lesson's game, from the map above, for the stage (v2/app/stage/plan.js).
 # A lesson's own `game` in its data wins; then games/half.js (the levels that are ready); then this plan; then the family's game.
 import re
-GID = [('snowline', 'snowline'), ('sky bridges', 'sky-bridges'), ('builders', 'yard'), ('switch yard', 'switch-yard'), ('case files', 'case'), ('word tower', 'word-tower'), ('harbour pilot', 'harbour'), ('market street', 'market'), ('the bakery', 'bakery')]
+GID = [('last cable car', 'cable-car'), ('snowline', 'snowline'), ('sky bridges', 'sky-bridges'), ('builders', 'yard'), ('switch yard', 'switch-yard'), ('case files', 'case'), ('word tower', 'word-tower'), ('harbour pilot', 'harbour'), ('market street', 'market'), ('the bakery', 'bakery')]
 plan = {}
 for s in d['subjects']:
     for rows in (s['grades'].values() if isinstance(s['grades'], dict) else []):

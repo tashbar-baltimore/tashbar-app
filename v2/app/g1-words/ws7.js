@@ -3,7 +3,7 @@
    ship shop shut fish wish dish cash thin then bath math moth. Our own sentences (6 words or fewer).
    Builds on: Unit 6, blends. A digraph is two letters that say ONE sound (a blend says two). Engine: l1-unit.js (pattern mode). */
 L1U({
-id: 'g1-ws7', skill: 'I can hear, read and spell words with sh and th.', builds: 'Blends (flag, drum)',
+id: 'g1-ws7', scene: 'tooth', skill: 'I can hear, read and spell words with sh and th.', builds: 'Blends (flag, drum)',
 game: { game: 'snowline', skill: 'WS.G1.U07' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['ship', 'shop', 'shut', 'fish', 'wish', 'dish', 'cash', 'thin', 'then', 'bath', 'math', 'moth'],

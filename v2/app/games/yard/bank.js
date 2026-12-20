@@ -94,7 +94,7 @@ var GC_GAMES = {};
       if (op === 'build') return isNaN(a) ? null : String(a);
       if (op === 'place' || op === 'join') return isNaN(a + b + c) ? null : String(a * 100 + b * 10 + c);
       if (op === 'which') return isNaN(b) || !PLACE[b] ? null : PLACE[b];
-      if (op === 'has') { var hit = [d[2], d[3], d[4]].filter(function (x) { return dig(int3(x))[a] === b; }); return hit.length === 1 ? String(hit[0]) : null; }
+      if (op === 'has') { var hit = [d[2], d[3], d[4]].filter(function (x) { return d[0] === 3 ? Number(x) === Number(d[1]) : dig(int3(x))[a] === b; });   /* K8: d[0] 3 = count the blocks, find the wagon with d[1] */ return hit.length === 1 ? String(hit[0]) : null; }
       if (op === 'stretch') { if (isNaN(a)) return null; return dig(a).map(function (x, i) { return x * [100, 10, 1][i]; }).filter(function (x) { return x; }).join(' + '); }
       if (op === 'hop') { if (isNaN(a + b)) return null; var k = b - a; return [1, -1, 10, -10, 100, -100].indexOf(k) < 0 ? null : (k > 0 ? '+' : '-') + Math.abs(k); }
       if (op === 'part') { if (isNaN(a) || !(b >= 0 && b <= 2)) return null; return String(dig(a)[b] * [100, 10, 1][b]); }
@@ -110,6 +110,7 @@ var GC_GAMES = {};
       if (op === 'place') { var w = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); }, ps = [w(d[0], 'hundred', 'hundreds'), w(d[1], 'ten', 'tens'), w(d[2], 'one', 'ones')];
         return d[3] ? ps.filter(function (x, i) { return d[i]; }).join(' and ') : ps.join(', '); }
       if (op === 'which') return 'The ' + String(d[0]).charAt(d[1]) + ' in ' + d[0] + ': which place?';
+      if (op === 'has' && d[0] === 3) return 'Which wagon has ' + d[1] + '? ' + d.slice(2).join(', ');
       if (op === 'has') return 'Which has ' + d[1] + ' in the ' + PLACE[d[0]] + '? ' + d.slice(2).join(', ');
       if (op === 'stretch') return 'Stretch ' + d[0];
       if (op === 'hop') return d[0] + ' to ' + d[1] + ': which jump?';
@@ -179,6 +180,8 @@ var GC_GAMES = {};
   var CNT = 'MATH.NUM.L01.02', TEEN = 'MATH.NUM.L01.03', TEN = 'MATH.OPS.L01.04', JT = 'MATH.OPS.L01.02', TENS = 'MATH.NUM.L01.05';
   var C00 = [
     { id: 'K1', ch: 'c00', op: 'build', as: 'B1', skill: CNT, name: 'Count the blocks: 1 to 10', items: function () { return range(1, 10).map(function (n) { return [n]; }).concat(range(1, 10).map(function (n) { return [n, 1]; })); } },   /* shown, then spoken only (Listen!), so a run is 20 different orders */
+    { id: 'K8', ch: 'c00', op: 'has', as: 'B4', skill: CNT, name: 'Find the wagon with 7', items: function () {   /* M3 review 3 (new, c00): three wagons with no signs; he counts each and taps the one with the number. Close numbers, so he must count */
+      var o = []; range(3, 9).forEach(function (n) { var t = [n - 1, n, n + 1 > 9 ? n - 2 : n + 1], u = n > 4 && n < 8 ? [n - 2, n, n + 2] : null;   /* never 10 on a wagon: ten blocks show as a beam marked 10 */ [t, u].forEach(function (s, j) { if (!s) return; var r = (n + j) % 3; s = s.slice(r).concat(s.slice(0, r)); o.push([3, n].concat(s)); }); }); return o; } },
     { id: 'K2', ch: 'c00', op: 'build', as: 'B1', skill: TEEN, name: 'Ten and some more: 11 to 20', items: function () { return range(11, 20).map(function (n) { return [n]; }).concat(range(11, 20).map(function (n) { return [n, 1]; })); } },
     { id: 'K3', ch: 'c00', op: 'hop', as: 'K3', skill: TEN, name: 'Make a beam: what makes 10?', items: function () { return range(1, 9).map(function (k) { return [k, 10]; }); } },
     /* TEACH, PRACTICE, DEEPEN (fresh review F2): the put-together lesson (g0 join) and the take-away lesson (g0 take) each get their own level; K4 mixes both after them */
@@ -611,7 +614,7 @@ function items(id) { if (ITEMS[id]) return ITEMS[id]; var seen = {}; return (ITE
 function norm(s) { return String(s == null ? '' : s).replace(/−/g, '-').replace(/\s+/g, ' ').trim(); }
 /* The levels in LESSON order (v2/app/lessons/LADDER.json, each lesson's levels from games/half.js; a level no lesson opens sits just before the next one).
    Mixed review comes only from levels before his in this order, never a later lesson or grade (fresh review 2, ingredient 11 f). v2/tests/yard.js remakes it and fails when it is stale. */
-var YORDER = 'K2 K6 K7 K3 K4 K5 K1 A1 A2 A3 A4 A5 A6 AW D7 A7 A8 A9 W3 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D5 W1 D6 D3 D4 W2 R1 R2 R3 R4 Q6 Q1 Q2 Q3 Q4 Q5 V1 M1 M2 M3 M4 M5 M6 X1 Q8 Q7 Q9 V2 V3 V4 V6 M7 N1 V5 X3 X2 Z1 U1 U2 U3 U4 G1';
+var YORDER = 'K2 K6 K7 K3 K4 K5 K1 K8 A1 A2 A3 A4 A5 A6 AW D7 A7 A8 A9 W3 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D5 W1 D6 D3 D4 W2 R1 R2 R3 R4 Q6 Q1 Q2 Q3 Q4 Q5 V1 M1 M2 M3 M4 M5 M6 X1 Q8 Q7 Q9 V2 V3 V4 V6 M7 N1 V5 X3 X2 Z1 U1 U2 U3 U4 G1';
 window.YARDBANK = {
   order: YORDER.split(' '), name: Y.name, levels: Y.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name }; }),
   chapters: Y.chapters, masters: Y.masters, show: Y.show,

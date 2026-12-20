@@ -17,7 +17,7 @@ function load() {
   const PV = { rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), signed: v => v < 0 ? '−' + (-v) : String(v),
     ladder(sc, L) { cap.levels = L; },
     ask(sc, it, mode, done) { cap.asked.push(it); if (!done) return; if (/What went wrong/.test(it.say || '')) return done(true); if (win.__big) { win.__big = null; done(true); } },
-    run(L) { cap.screens = L.screens; }, log: { product: [] } };
+    run(L) { cap.screens = L.screens; }, log: { product: [] }, gridDemo() {}, sceneDemo() {}, sceneGrid: () => '' };
   const G4 = { big: t => '<div class="num">' + t + '</div>', worked() {}, mixed(sc, its) { its.forEach(i => cap.asked.push(i)); }, checkScreen(S, mk) { S.push({ id: 'check', run() { cap.check = mk; } }); }, done(S) { S.push({ id: 'done', run() {} }); },
     shuf: it => it, bigHead: () => ({}), oopsShow: (p, n, t) => '<div class="num">' + t + '</div>' };
   vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {} }, Math, Object, Array, String, JSON, Number, Set, console });
@@ -47,6 +47,21 @@ const P = s => { const m = String(s).match(/^\((−?\d+), (−?\d+)\)$/); return
 const holds = (op, v, a) => op === '>' ? v > a : op === '≥' ? v >= a : op === '<' ? v < a : v <= a;
 function checkItem(it) {
   if (!it || it.kind === 'who') return;
+  /* quad7 on the fair yard (scene mode): the booth he puts, worked again from the words; the line he draws, from the words */
+  { const sg2 = v => +String(v).replace(/−/g, '-'), say0 = String(it.say || '').replace(/<[^>]+>/g, ''), shw = String(it.show || '').replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/\s+/g, ' ').trim();
+    if (it.kind === 'plot') { items++; let m, r = null;
+      if ((m = say0.match(/at \((−?\d+), (−?\d+)\)\.$/))) r = [sg2(m[1]), sg2(m[2])];
+      else if ((m = say0.match(/(\d+) steps? (right|left)/)) && it.pins && it.pins[0]) { const f = it.pins[0], d = +m[1] * (m[2] === 'right' ? 1 : -1); r = [f[0] + d, f[1]];
+        const told = shw.match(/food booth at \((−?\d+), (−?\d+)\)/); if (told && (sg2(told[1]) !== f[0] || sg2(told[2]) !== f[1])) fail(it, 'the words name the food booth at ' + told[0] + ' but it stands at ' + f); }
+      if (!r) fail(it, 'a booth to put with no place in the words'); else if (r[0] !== it.at[0] || r[1] !== it.at[1]) fail(it, 'booth key ' + it.at + ' but the words give ' + r);
+      if (Math.abs(it.at[0]) > it.max || Math.abs(it.at[1]) > it.max) fail(it, 'the booth is off the yard');
+      return; }
+    if (it.kind === 'ineq') { items++; const W = { 'more than': '>', 'at least': '≥', 'less than': '<', 'at most': '≤' }; let m, op = null, a = null;
+      if ((m = shw.match(/x ([><≥≤]) (−?\d+)/))) { op = m[1]; a = sg2(m[2]); }
+      else if ((m = shw.match(/(more than|at least|less than|at most) (\d+)/))) { op = W[m[1]]; a = +m[2]; }
+      if (op !== it.op || a !== it.a) fail(it, 'line key x ' + it.op + ' ' + it.a + ' but the words say x ' + op + ' ' + a);
+      if (it.a < it.lo || it.a > it.lo + 10) fail(it, 'the number ' + it.a + ' is not on the line ' + it.lo + '..' + (it.lo + 10));
+      return; } }
   items++;
   const say = strip(it.say), show = String(it.show || ''), txt = strip(show);
   const key = v => { if (it.kind === 'pad') { if (!near(+it.n, v)) fail(it, 'key ' + it.n + ' but the screen gives ' + v); } else one(it, it.opts.map(o => near(num(o), v)), 'value pick'); };
@@ -99,7 +114,7 @@ function checkItem(it) {
   if (/Which one does the line show/.test(say) && NL.length === 1) return one(it, it.opts.map(o => o === 'x ' + NL[0].op + ' ' + (NL[0].a < 0 ? '−' + -NL[0].a : NL[0].a)), 'read line');
   if ((m = say.match(/^Which graph shows x (\S) (−?\d+)\?$/))) { const op = m[1], a = sgn(m[2]); return one(it, it.opts.map((o, i) => NL[i] && NL[i].op === op && NL[i].a === a && o === 'Graph ' + 'ABC'[i]), 'graph'); }
   if (/Which number makes it true/.test(say) && (m = txt.match(/^x (\S) (−?\d+)$/))) return one(it, it.opts.map(o => holds(m[1], sgn(o), sgn(m[2]))), 'solution');
-  if (/Which one says it|Which one\?$/.test(say)) { const W = [['more than', '>'], ['at least', '≥'], ['less than', '<'], ['at most', '≤']].find(w => txt.includes(w[0]) || say.includes(w[0]));
+  if (/Which one says it|Which one matches the words|Which one\?$/.test(say)) { const W = [['more than', '>'], ['at least', '≥'], ['less than', '<'], ['at most', '≤']].find(w => txt.includes(w[0]) || say.includes(w[0]));
     const n = (txt.match(/(\d+) (?:years|boys|feet|hours|mile)/) || [])[1]; return one(it, it.opts.map(o => o === 'x ' + W[1] + ' ' + n), 'words'); }
   const PT = ptsOf(show);
   if (/^Where is/.test(say) && PT.length === 1) return one(it, it.opts.map(o => { const p = P(o); return p && p[0] === PT[0][0] && p[1] === PT[0][1]; }), 'name point');

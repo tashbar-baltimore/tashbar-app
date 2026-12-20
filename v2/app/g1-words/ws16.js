@@ -3,7 +3,7 @@
    out loud shout cloud cow now down owl coin oil boy toy. Our own sentences (6 words or fewer).
    Builds on: Unit 13 (ow can say long o, like snow) and Unit 15. Engine: l1-unit.js (pattern mode; ou, ow, oi, oy are one tile; cfg.teams adds ou, oi, oy for this unit). */
 L1U({
-id: 'g1-ws16', skill: 'I can read and spell words with ou, ow, oi and oy.', builds: 'ar and or (car, fork)',
+id: 'g1-ws16', scene: 'ship', skill: 'I can read and spell words with ou, ow, oi and oy.', builds: 'ar and or (car, fork)',
 game: { game: 'snowline', skill: 'WS.G1.U16' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'], teams: ['ou', 'oi', 'oy'],
 words: ['out', 'loud', 'shout', 'cloud', 'cow', 'now', 'down', 'owl', 'coin', 'oil', 'boy', 'toy'],

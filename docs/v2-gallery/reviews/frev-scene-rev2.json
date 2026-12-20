@@ -1,0 +1,21 @@
+{
+  "lesson": "g1-math/frev",
+  "reviewer": "fresh agent",
+  "scores": { "feel": 4, "words": 4, "teach": 4, "answers": 5, "pair": 4 },
+  "notes": {
+    "feel": "Now the picture is where he works. He taps the strip pile to hang links on the sukkah wall in a red row of ten, then green. 9 + 5 shows 10 and 4 right there, and in 'links rip' he takes links off the wall. The practice changes (wall links, hops, stories, big five links). Still weak: hops stay on a plain number strip outside the scene, a take-away answer still adds a link to the top chain ('Link 5: 17 - 9. Take away 9 links'), the lower-left half of the 1366 card is empty, and at 390 the links and strip pile are very small to tap.",
+    "words": "The old unclear lines are gone and 'Builds on' is no longer shown. The lines are short and say what to do ('9 + 5. Put 5 more links.', 'Tap the strips to make a link.', 'We put 5. So 13 - 8 = 5.'). Small points: 'Count on: 8, 9.' names a way of doing it, though it is the usual Grade 1 word. 'Link 5' sits on a take-away, which does not make a link. 'He wrote the number he took away.' is still a long choice for a weak reader.",
+    "teach": "teach1-3 are now moves he watches on the wall: 9 + 4 fills the top row to 10, then 3 more; 7 + 2 counts on, then takes 2 away; 13 - 8 counts up from 8 to 13. The we do then lets him do the same, with hints, then Who's right and the missing number. Counting on with hops (the number strip) is not shown again; that teaching comes from the earlier lessons and the warm-up.",
+    "answers": "Re-read the item makers. chain() only changes the kind and the slots; the facts and keys are unchanged and right. Stories run to at most 18 (adding) and 17 - 6 (taking away), and fit the 20 slots. The oops, Who's right (14), missing number and mixed keys are right. No wrong answer is accepted.",
+    "pair": "Unchanged and still a match: Sky Bridges C1, A2, A3, A5, A7, S2 cover counting on and back, doubles, make 10, adding 8 and 9, the missing number and taking away within 20. Gaps: near doubles (A4) and story problems have no level, and A3 is only to 10."
+  },
+  "fixes": [
+    "Phone size: make the wall links and the strip pile bigger to tap at 390 (the pile is about 35px, each link about 20px; aim for 44px or more), or zoom the wall during a scene item.",
+    "A take-away answer should not add a link to the top chain. Give those a different reward, or change 'Link 5' on the take-away to a line that fits ('Fix the chain: 17 - 9.').",
+    "Fill the empty lower-left of the 1366 layout and keep the answer pad screens within 768 tall (several now run to about 860).",
+    "Add A4 (near doubles) to the game levels, since dblPut asks near doubles like 6 + 7.",
+    "Done screen: show the fact on each link card ('9 + 6 = 15'), not just the answer.",
+    "Option: draw the hops on the wall too (a hop along the row of links) so the number strip is not the only screen off the scene."
+  ],
+  "verdict": "pass"
+}
