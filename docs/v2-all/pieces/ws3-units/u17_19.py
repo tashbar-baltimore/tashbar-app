@@ -45,8 +45,8 @@ U[17] = dict(
  teams='ing|ed|ck|sw|st|pl|cl',
  say={'hopping': 'hop · ping', 'running': 'run · ning', 'swimming': 'swim · ming', 'camping': 'camp · ing', 'dusted': 'dust · ed', 'hunting': 'hunt · ing'},
  reteach={'way': 'the 1-1-1 check', 'teach': [
-  {'label': '111', 'title': 'Check <em>stop</em>.', 'parts': ['one beat', 'one vowel', 'one last letter'], 'notes': ['stop: one beat.', 'One vowel: o.', 'One letter after it: p.'], 'end': 'Yes, yes, yes: double it. stopped.'},
-  {'label': '111b', 'title': 'Check <em>dust</em>.', 'parts': ['one beat', 'one vowel', 'two last letters'], 'notes': ['dust: one beat.', 'One vowel: u.', 'Two letters after it: s, t.'], 'end': 'No: do not double. dusted.'}]})
+  {'label': '111', 'title': 'Check <em>stop</em>.', 'parts': ['st', 'o', 'p'], 'notes': ['stop: one beat.', 'One vowel: o.', 'One letter after it: p.'], 'end': 'Yes, yes, yes: double it. stopped.'},
+  {'label': '111b', 'title': 'Check <em>dust</em>.', 'parts': ['d', 'u', 'st'], 'notes': ['dust: one beat.', 'One vowel: u.', 'Two letters after it: s, t.'], 'end': 'No: do not double. dusted.'}]})
 
 U[18] = dict(
  skill="I can drop the e before -ing and -ed.",

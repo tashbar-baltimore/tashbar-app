@@ -17,6 +17,7 @@ let s = ''; process.stdin.on('data', c => s += c).on('end', () => {
     const hb = u.hookb; if (hb.opts[hb.right] !== hb.n) err(n, 'hookb right answer is not n');
     if (!u.scene || !u.scene.pic || !u.scene.grows.pieces.length) err(n, 'no scene');
     if (!u.reteach || !u.reteach.teach.length) err(n, 'no reteach');
+    u.teach.concat(u.reteach.teach).forEach(t => t.parts.forEach(p => { if (p.length > 6) err(n, 'box part too long: ' + p); }));
     if (!/^I can /.test(u.skill)) err(n, 'skill does not start I can');
     const lines = [u.sortSay, u.sortHint, hb.say, wo.say, u.oops.say].concat(u.groups.map(g => g.tapSay));
     lines.forEach(l => { if (GROWN.test(l)) err(n, 'grown-up word in a line: ' + l); });

@@ -127,7 +127,7 @@ U[3] = dict(
  teams='ee|ea|ey',
  say={'sixty': 'six · ty', 'puppy': 'pup · py', 'monkey': 'mon · key', 'chimney': 'chim · ney', 'teacher': 'teach · er'},
  reteach={'way': 'word families: words that rhyme often share the team', 'teach': [
-  {'label': 'family', 'title': 'Cream, team, <em>dream</em>.', 'parts': ['cr-ea-m', 't-ea-m', 'dr-ea-m'], 'notes': ['cream: ea.', 'team: ea.', 'dream: ea too.'], 'end': 'Rhyming words often share the team.'},
+  {'label': 'family', 'title': 'Cream, team, <em>dream</em>.', 'parts': ['cream', 'team', 'dream'], 'notes': ['cream: ea.', 'team: ea.', 'dream: ea too.'], 'end': 'Rhyming words often share the team.'},
   {'label': 'end', 'title': 'The end of a long word.', 'parts': ['pup', 'py'], 'notes': ['pup.', 'py: the last sound is long e, spelled y.'], 'end': 'Two beats, long e last: y.'}]})
 
 U[4] = dict(

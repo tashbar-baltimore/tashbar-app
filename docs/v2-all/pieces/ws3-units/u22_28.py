@@ -155,7 +155,7 @@ U[26] = dict(
   'why': 'ro | bot: the o is at the end of the part, so it says its name.', 'pay': 'ro | bot!'},
  teach=[
   {'label': 'open', 'title': 'Watch me cut <em>tiger</em>.', 'parts': ['ti', 'ger'], 'notes': ['ti: the i is at the end. It says its name.', 'ger.'], 'end': 'One letter between vowels: try cutting after the vowel.'},
-  {'label': 'vs', 'title': '<em>tiger</em> or <em>kitten</em>?', 'parts': ['ti | ger', 'kit | ten'], 'notes': ['ti: open, long i.', 'kit: closed, short i.'], 'end': 'One letter: long. Two letters: short.'},
+  {'label': 'vs', 'title': '<em>tiger</em> or <em>kitten</em>?', 'parts': ['ti', 'ger', 'kit', 'ten'], 'notes': ['ti: the i is last. Long i.', 'ger.', 'kit: t closes it. Short i.', 'ten.'], 'end': 'One letter: long. Two letters: short.'},
   {'label': 'spell', 'title': 'Now spell <em>pilot</em>.', 'parts': ['pi', 'lot'], 'notes': ['pi: long i.', 'lot.'], 'end': 'pilot: one l.'}],
  who={'kind': 'who', 'say': 'How do you spell "paper"? Who\'s right?', 'show': '<p class="spsent">Write on the ___.</p>',
   'opts': [dict(pose('avi', 'think'), say='papper'), dict(pose('chaim', 'think'), say='paper')], 'c': 'paiper', 'right': 1,
@@ -169,8 +169,8 @@ U[26] = dict(
  done={'say': 'I can split after a long vowel!', 'pic': P + 'ws3-u26-zoo.webp', 'alt': 'Every zoo yard full', 'home': HOME},
  say={'baby': 'ba · by', 'tiger': 'ti · ger', 'robot': 'ro · bot', 'paper': 'pa · per', 'pilot': 'pi · lot', 'even': 'e · ven', 'tulip': 'tu · lip', 'bacon': 'ba · con', 'zebra': 'ze · bra', 'hero': 'he · ro'},
  reteach={'way': 'try it both ways and listen', 'teach': [
-  {'label': 'both', 'title': 'Try <em>zebra</em> two ways.', 'parts': ['zeb | ra', 'ze | bra'], 'notes': ['zeb-ra: not a word.', 'ze-bra: yes!'], 'end': 'Say it both ways. Pick the real word.'},
-  {'label': 'both2', 'title': 'Now <em>bacon</em>.', 'parts': ['bac | on', 'ba | con'], 'notes': ['bac-on: no.', 'ba-con: yes.'], 'end': 'ba | con: long a, one c.'}]})
+  {'label': 'both', 'title': 'Try <em>zebra</em> two ways.', 'parts': ['zeb', 'ra', 'ze', 'bra'], 'notes': ['zeb.', 'zeb-ra? Not a word.', 'ze.', 'ze-bra? Yes!'], 'end': 'Say it both ways. Pick the real word.'},
+  {'label': 'both2', 'title': 'Now <em>bacon</em>.', 'parts': ['bac', 'on', 'ba', 'con'], 'notes': ['bac.', 'bac-on? No.', 'ba.', 'ba-con? Yes.'], 'end': 'ba | con: long a, one c.'}]})
 
 U[27] = dict(
  skill="I can keep a vowel team or an r team in one part.",
