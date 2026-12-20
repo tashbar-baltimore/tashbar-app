@@ -20,7 +20,7 @@
 - Played at 1366x768 and 390x844 as staff, parent and new boy; every screen looked at; no page errors. Fixed from the look: plainer ladder words, "signed up by <name>", "Boys' Levels" is a button on the done screen, long tool title wraps on the phone.
 
 **Next step**
-- Open the 2.0 pull request (branch `claude/v2-signup-royal`, stacked on #1524 `claude/adoring-ramanujan-royal-launch`, only `v2/`), with its look link; it waits for an approver. Watch server PR #1525.
+- 2.0 pull request #1526 is open (branch `claude/v2-signup-royal`, stacked on #1524, 4 files in `v2/`); it waits for an approver's yes after the HoS looks. Server PR #1525: tests running; fix any failure on `claude/v2-signup-server`. Any change to the Royal Road part: make it here on `claude/v2-all` and the same on `claude/v2-signup-royal`.
 
 **Decided, and why**
 - The approved list in `src/V2Ladder.js` follows the LESSONS.json of its own branch: on `claude/v2-all` 4 lessons (Grade 2 Place Value); on main none (the Royal Road launch, #1524, starts LESSONS.json empty). For a server pull request to main run `LESSONS=<main's LESSONS.json> node tools/v2-ladder.js`. The test uses its own made-up approved lessons (only inside its SELFTEST database).
