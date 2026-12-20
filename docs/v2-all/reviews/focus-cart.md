@@ -259,3 +259,112 @@ FOCUS-TRAINING rule-1 item fails while the row's speed shows the right lane. Cap
 (apart from the stall/overlap layout). Not capped by art: 5 and 11b (zoom tell, a code fix), 11c, 11d, 2, 3, words, and most of 1.
 From review 2's list, done: zoom fires, named repeat mistakes in the last 5, way pictures match, phone count, lamps line, town scene.
 Not done: reason box off the fact card, the "next"-line pictures, teaching the mistake itself, rising stretch, people by the road.
+
+## Review 4 (fresh, 2026-12-20)
+
+Reviewer: a fourth fresh Claude session that did not write the game or reviews 1-3. Judged the game at 6c21613dc (merged as 54a264851).
+Read: GREAT-GAMES.md, ZOOM-AND-TRICKS.md, FOCUS-TRAINING.md, CLAUDE.md "Khan Academy level ... IRONCLAD" and "Plain words";
+`focus-cart/game.js`, `bank.js`, `cart.css`, `stage/focus.js`, the card, order FOCUS-CART-1, the art catalog rows. Looked at all 20
+screenshots (d-01..09 with d-02c, p-01..09 with p-02c) and stuck-d (stuck-d is from before the stacked-basket fix). Ran
+`node v2/tests/focus-cart.js` (7 ok, 762 rows) and `game-mistakes.js focus-cart -v` (clean, 254 items). My own probe (scratch, not in the
+project): the three bank files in a node vm, every fact of T1-T4, 1 and 2 look-alikes at closeness 1-3, 8 times each (12,192 rows,
+1,501 different reason lines), every right basket checked against a × b, every "That is a × b" / "a + b" / "n too many" / turned-digits
+line against its basket, every "n rows of m" line against the picture `way(it, k)` draws (k rows of the other number).
+
+**Review 3's "To reach 4", item by item:**
+- Zoom never shows the right basket before the catch: **done for the speed.** The row now rushes when he settles on any lane within
+  2.5 s and holds it 0.6 s, right or wrong (`tick()` 497-502); only a right quick catch gets a trick. **But a new tell was missed: the
+  golden basket.** On the "gold" road (road 3 of every session, `TWISTS[G.road % 4]`), about 1 row in 3 has its right basket's tag
+  painted glowing gold before the catch (`spawn()` line 152: "only the right one can be golden"; `.fc-tag.gold` glow), and the road
+  opens with the spoken line "Look for golden baskets!". On those rows he finds the answer by colour alone.
+- "Next" lines said as rows to match the picture: **done** (853 of 870 "next" lines pass). Left: 10 T1 lines for 0 and 1 facts where
+  the "way" look-alike has the same value and `F.lures` overwrites its `k` (focus.js line 63), so the picture shows another fact
+  (1 × 5, caught 10: "That is 2 rows of 5. One row too many." shown with 5 rows of 1; 0 × 4, caught 4: "1 rows of 4" with no picture).
+- Reason box below the fact card: **done** ("This is the answer." stays seen, d-05, p-05).
+- "Learn it" teaches the mistake first: **mostly done** (`mistake()`: turned digits, added, mixed-up fact, rows). A missed step gets
+  only "Do each step. Check each number."; a counting slip ("2 too many") gets nothing. The Learn-it-after-a-kind screen is not in the
+  screenshots (d-07 = d-08 = the stuck "Let's learn this one."; p-07 is the same-fact bar).
+- Words, the five lines: **done** (no "quick way", no vague "twice" lines, no un-taught way in T1).
+- Story: **done** in part: the cart boy is in opening 3 (d-02c), the baskets stack on the ground by the cart in town (d-06, p-06).
+- Suspense: **done** (last 3 rows 1.12x, "3 more to the town!", last road at dusk with boss music lighting lamps).
+- Movement: a friend on every road who cheers; on the phone the boy stays on screen (p-04).
+- Counters: **done** ("Your cart 1 of 10" and "Town 1 · 1/10" agree, d-04).
+- **Graphics: FOCUS-CART-1 is no longer on order. It arrived and is in `art/` (commit cde41d48d, before the last C-FOCUS commit):
+  `game-cart-boy-sheet-1..4`, `game-cart-baskets-1..3`, `game-cart-load-1..2`, catalog rows "not used yet". The game still draws
+  the Sky Bridges boy and cart and the Midbar Dash dates basket (`BOX`, game.js 45-54).** So ingredient 4 is not capped by art on
+  order; it waits on a code swap. (The order file's status line still says SENT.)
+
+### Scores
+
+| # | Ingredient | Score | Why |
+|---|---|---|---|
+| 1 | Story with a goal | 3 | Clear stake and ending (Friday, fill each town's stall, sunset "Good Shabbos!"), the cart boy now in the opening, baskets stack by the cart in town, a strip of today's towns. But it is still a "fruit" cart with no fruit: borrowed dates baskets, an empty Sky Bridges cart, and the town pile is dates. The fruit art is in `art/` and unused, so this is a code step, not art on order. |
+| 2 | Suspense | 4 | Rising stretch before each town (banner, music up, last 3 a little quicker), sky to dusk over the session, last road with boss music and lamps lighting per right basket. Thin: the last road reuses the road-4 "lamps" twist, so the finale plays only a little differently. |
+| 3 | Movement | 3 | Parallax, scrolling road, 2-frame walk, cheer/oops poses, basket flies to the cart, road kick, camera push, a friend on every road. But the friend stands on the horizon line and reads as floating in the sky (d-03, d-04, p-03); no wind, water or other people move; the walk is 2 frames of a borrowed sheet. The 4-cell cart-boy sheet (walk, walk, cheer, stumble) is in `art/` and unused. |
+| 4 | Painted graphics | 3 | All library art, nothing drawn in code, painted towns and roads. The pieces he acts on are borrowed (dates basket that looks empty under its tag, Sky Bridges cart and boy). **Not capped by art on order:** FOCUS-CART-1 has arrived (9 files in `art/`); swapping them in is code work. |
+| 5 | Feel | 4 | Answer at once, hit-stop, road kick, coin, sparkle, climbing music, streak names, 5 tricks never twice in a row, and the zoom now rushes the row for any settled lane, so the speed no longer gives the answer. |
+| 6 | A miss costs | 4 | Cart stops, oops pose, stone sound, one basket out, streak ends, the fact comes back 2 rows later; a miss is quieter than a right. |
+| 7 | Something new | 4 | Each road a new place and twist (friend, golden baskets, lamps), dusk last road with boss music, tricks, the card fades at the top steps. |
+| 8 | Progress he keeps | 4 | "Town n · x/10" at both sizes, counters agree, stars per town, towns strip, towns kept per day and in total, money jar (PREVIEW). |
+| 9 | Sound and music | 4 | Climbing and boss music, distinct right/wrong/whoosh/golden sounds, every line spoken, mute always there. |
+| 10 | Skill is the action | 4 | Every catch is a times fact at the lesson's numbers, 1 in 5 review in T2/T3, only pressure climbs. (The golden tell is scored under 11b.) |
+| 11 | It teaches | 3 | Sub-scores below (b 3). |
+
+| 11 | Point | Score | Why |
+|---|---|---|---|
+| a | Lesson level = that lesson's skill and numbers | 4 | T1 0, 1, 2, 5, 10; T2 3, 4, 6 times 3-9 plus T1 review; T3 7, 8, 9 times 3-9 plus T2 review; T4 all 2-10. Way lines only for tables already taught. |
+| b | No passing by fast taps or guesses | 3 | The speed tell is gone. But on the gold road about 1 row in 3 marks the right basket with a glowing gold tag before the catch, and the game says "Look for golden baskets!": he can catch by colour, not by the fact. |
+| c | Wrong shows why, one plain line with the picture | 4 | One spoken line plus the rows picture, right basket ringed, the fact card stays seen; "next" lines now name the rows the picture shows. Left: 10 T1 lines (0 and 1 facts) whose picture shows another fact, and "1 rows" in 56 lines. |
+| d | Same mistake twice -> the lesson's teaching | 4 | Same fact twice: "Learn it" -> the lesson's way with this fact's rows (p-07, p-08). Same kind twice in the last 5: the bar names it and "Learn it" opens with a line on that mistake (digits, added, mixed-up fact, rows), then the way. Weak spots: a missed step gets only "Do each step. Check each number."; a counting slip gets "The same mistake again." with no line. |
+| e | Levels climb | 4 | Pressure climbs (speed, 2 look-alikes, closer, card fades), a new place each road, T1-T4 as lessons finish. |
+| f | Earlier skills mixed | 4 | T2, T3 mix 1 in 5 earlier facts; T4 every fact. |
+
+- **Feel (Khan Academy level): 3.** Big, painted, very few words, every catch is the fact, tricks and road twists help. But the
+  pieces he catches still look like empty borrowed baskets on a fruit-cart game (the real fruit baskets sit unused in `art/`), the
+  friend floats on the horizon, and on the gold road the colour does the thinking for him.
+- **Words: 1** (any unclear line = 1):
+  - "That is 1 rows of 2. One row too few." (and 55 more "1 rows of ..." lines in T1 and T4): say "1 row of 2".
+  - "That is 2 rows of 5. One row too many." for 1 × 5 shown with a picture of 5 rows of 1 (and 9 more T1 0/1 lines): words and picture disagree.
+  - "Do each step. Check each number." (Learn it after two missed steps): he is not told which step; say the step, e.g. "Take away one 6, not 10."
+  - "The same mistake again. Learn it now." (two counting slips): name it, e.g. "You took 2 too many again."
+  - "You took the answer to another fact again." (hard for the youngest reader): name the fact, e.g. "54 is 6 × 9 again. We want 7 × 8."
+  - "Look for golden baskets!" is clear, but it tells him to catch by colour (11b).
+
+### FOCUS-TRAINING checklist
+
+| Item | Result |
+|---|---|
+| Only in the game half, on a skill the lesson taught | Pass |
+| Every catch and skip a real answer; look-alikes the real mistakes | Pass for the look-alikes; **Fail** on rule 1 ("if a boy could do well without knowing the math ... not allowed") while the golden tag marks the right basket before the catch |
+| Pressure every few answers; skill never moves; repeated misses -> How to do it | Pass |
+| About 15-20 minutes, ends on its own | Pass |
+| Steering and speed can be turned off | Pass (d-09, p-09) |
+| No ADHD or health words | Pass (test) |
+| Money set by the server, right answers only | Pass (PREVIEW jar) |
+
+### Wrong answers
+
+None. 12,192 rows, exactly one right basket each, always a × b; no look-alike equals the answer; every "That is a × b", "a + b",
+"n too many", "n rows of m" and turned-digits line equals its basket; every "a × b is c" inside a line is true. Not false but wrong
+with the picture: the 10 T1 lines above (picture of another fact), from the `k` overwrite in `F.lures` (focus.js line 63: the way
+slip sets `k` on the last look-alike even when its own `add` was a duplicate and did nothing).
+
+### To reach 4
+
+- **11b, FOCUS rule 1 (code, first):** a golden basket must never mark the answer before the catch: let any basket be golden
+  (golden wrong ones are a trap), or turn the right one gold only after he catches it; change "Look for golden baskets!" to match.
+- **4 Graphics, 1 Story, 3 Movement, Feel (code, art is in):** swap FOCUS-CART-1 into `BOX`: `game-cart-boy-sheet-1..4` for walk,
+  cheer and oops, `game-cart-baskets-1..3` for the road baskets (numbers on the blank tags), `game-cart-load-1..2` for the cart filling
+  and the town pile; set the order file's status to ARRIVED and the catalog rows' "used in". Then look again at both sizes.
+- **3 Movement:** stand the friend on the road's edge (feet on the dirt, not on the horizon), and let him turn and cheer.
+- **11c and words:** in `F.lures` set `k` only when the way slip was really added (fixes the 10 T1 pictures); write "1 row", not "1 rows".
+- **11d and words:** after two missed steps, say the step he missed with this fact's numbers; after two counting slips, name it
+  ("You took 2 too many again."); name the other fact in the mixed-up line.
+- **Screenshots:** add the Learn-it bar and panel after a named mistake kind (not only the stuck panel), and a gold-road row.
+
+### Verdict
+
+**Not ready.** No wrong answers; tests clean; 2, 5, 6, 7, 8, 9, 10 at 4 (5 lifted by the zoom fix). Under 4: 1, 3, 4, 11 (b 3);
+words 1; feel 3; and the FOCUS-TRAINING rule-1 item fails while a golden tag marks the right basket.
+Capped only by art on order: **nothing.** FOCUS-CART-1 has arrived and is in `art/`, unused; 4 (and most of 1, 3 and feel) now waits
+on a code swap, not on art.

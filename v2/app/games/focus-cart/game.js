@@ -12,8 +12,9 @@
    Pictures (from art/): /pics/game-sky-day-1.webp /pics/game-sky-gold-1.webp /pics/game-sky-dusk-1.webp /pics/dash-w3-far-1.webp
    /pics/dash-w3-far-2.webp /pics/game-harbour-backdrop-1.webp /pics/game-harbour-backdrop-2.webp /pics/dash-w5b-far-1.webp
    /pics/dash-w5b-far-2.webp /pics/game-far-goldencity-1.webp /pics/game-far-goldencity-2b.webp /pics/game-tex-trail.webp
-   /pics/game-sky-houses.webp /pics/game-sky-lamps.webp /pics/game-sky-cart.webp /pics/game-sky-boy-sheet-1.webp
-   /pics/game-sky-boy-sheet-2.webp /pics/dash-props-camp-1.webp /pics/dash-card.webp /pics/g1-market-square-bg.webp
+   /pics/game-sky-houses.webp /pics/game-sky-lamps.webp /pics/game-cart-boy-sheet-1.webp /pics/game-cart-boy-sheet-2.webp
+   /pics/game-cart-boy-sheet-3.webp /pics/game-cart-boy-sheet-4.webp /pics/game-cart-baskets-1.webp /pics/game-cart-baskets-2.webp
+   /pics/game-cart-baskets-3.webp /pics/game-cart-load-2.webp /pics/g1-market-square-bg.webp
    /pics/g1-harvest-market-bg.webp /pics/g1-shabbos-street-bg.webp /pics/g1-clock-tower-town-bg.webp /pics/g1-treehouse-village-bg.webp
    /pics/kabc-ari-happy.webp /pics/kabc-eli-happy.webp /pics/kabc-dovid-happy.webp /pics/kabc-tzvi-happy.webp
    Sounds: /sounds/game-music-play.mp3 /sounds/game-sfx-sparkle.mp3 /sounds/game-sfx-stone-2.mp3 /sounds/sfx-whoosh-2.mp3
@@ -43,15 +44,17 @@
   ];
   var KIDS = ['kabc-ari-happy', 'kabc-eli-happy', 'kabc-dovid-happy', 'kabc-tzvi-happy'];
   var BOX = {   /* where each thing sits on its sheet (x0, y0, x1, y1), from the art/ files */
-    sheet: { 'dash-props-camp-1': [1100, 440], 'game-sky-cart': [1024, 512], 'game-sky-boy-sheet-1': [1024, 512], 'game-sky-boy-sheet-2': [1024, 512], 'game-sky-houses': [1098, 366], 'game-sky-lamps': [1024, 512] },
-    basket: ['dash-props-camp-1', 376, 161, 733, 329],
-    cart: ['game-sky-cart', 542, 248, 993, 477],
-    load: ['game-sky-cart', 30, 201, 482, 477],
-    walk: [['game-sky-boy-sheet-1', 256, 94, 512, 488], ['game-sky-boy-sheet-1', 512, 94, 768, 488]],
-    cheer: ['game-sky-boy-sheet-2', 0, 94, 256, 488], oops: ['game-sky-boy-sheet-2', 256, 94, 512, 488],
+    sheet: { 'game-cart-boy-sheet-1': [512, 512], 'game-cart-boy-sheet-2': [512, 512], 'game-cart-boy-sheet-3': [512, 512], 'game-cart-boy-sheet-4': [512, 512],
+      'game-cart-baskets-1': [512, 512], 'game-cart-baskets-2': [512, 512], 'game-cart-baskets-3': [512, 512], 'game-cart-load-2': [512, 512], 'game-sky-houses': [1098, 366], 'game-sky-lamps': [1024, 512] },
+    /* FOCUS-CART-1: fruit baskets with a blank tag (apples, pears, oranges); the boy pulling the cart, one frame per file, all on one box */
+    baskets: [['game-cart-baskets-1', 12, 82, 500, 490], ['game-cart-baskets-2', 12, 82, 500, 490], ['game-cart-baskets-3', 12, 82, 500, 490]],
+    full: ['game-cart-load-2', 12, 100, 500, 490],
+    walk: [['game-cart-boy-sheet-1', 10, 105, 502, 492], ['game-cart-boy-sheet-2', 10, 105, 502, 492]],
+    cheer: ['game-cart-boy-sheet-3', 10, 105, 502, 492], oops: ['game-cart-boy-sheet-4', 10, 105, 502, 492],
     houses: [['game-sky-houses', 19, 47, 347, 349], ['game-sky-houses', 384, 44, 715, 349], ['game-sky-houses', 752, 45, 1078, 349]],
     lamp: ['game-sky-lamps', 193, 21, 320, 489]
   };
+  BOX.basket = BOX.baskets[0]; BOX.cart = BOX.walk[0];
   function pic(n) { return '/pics/' + n + '.webp'; }
   var IMG = {};
   function img(n) { if (!IMG[n]) { IMG[n] = new Image(); IMG[n].src = pic(n); } return IMG[n]; }
@@ -96,9 +99,9 @@
     L.lane = function (i) { return top + (i + 0.5) * lh; };
     L.k = function (i) { return 0.84 + 0.08 * i; };   /* farther lanes a little smaller */
     L.cw = Math.min(W * (L.phone ? 0.3 : 0.2), lh * 2.3);   /* cart width */
-    L.bw = Math.min(W * (L.phone ? 0.27 : 0.15), lh * 1.75);   /* basket width */
+    L.bw = Math.min(W * (L.phone ? 0.24 : 0.13), lh * 1.05);   /* basket width: a round basket stays inside its lane, so every number shows */
     L.cartX = W * (L.phone ? 0.02 : 0.05);
-    L.catchX = L.cartX + L.cw * 1.25;
+    L.catchX = L.cartX + L.cw * 1.45;   /* just in front of the boy, who pulls the cart */
     if (cart.el) placeCart(true);
   }
 
@@ -111,18 +114,19 @@
     placeCart(true);
   }
   function placeCart(size) {
-    var k = L.k(G.laneY), w = L.cw * k;
-    if (size || cart.w !== w) { cart.h = sprite(cart.el, BOX.cart, w); cart.w = w; }
-    var y = L.top + (G.laneY + 0.5) * L.lh + L.lh * 0.38 - cart.h, x = L.cartX + (G.stall < 1 ? -6 * (1 - G.stall) : 0);
+    /* one picture of the boy pulling the cart (FOCUS-CART-1); cart.el is a clear box on top of it that holds the baskets he caught */
+    var k = L.k(G.laneY), w = L.cw * k * 1.5, bx = BOX.walk[0], h = w * (bx[4] - bx[2]) / (bx[3] - bx[1]);
+    if (size || cart.w !== w) { cart.w = w; cart.h = h; cart.el.style.width = w + 'px'; cart.el.style.height = h + 'px'; cart.n = -1; }
+    var y = L.top + (G.laneY + 0.5) * L.lh + L.lh * 0.42 - h, x = L.cartX + (G.stall < 1 ? -6 * (1 - G.stall) : 0);
     cart.el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-    cart.el.style.zIndex = 15 + Math.round(G.laneY * 10);
+    cart.el.style.zIndex = 17 + Math.round(G.laneY * 10);
     /* the load: every basket caught on this road sits in the cart (something that grows) */
-    if (cart.n !== G.inRoadRight || size) { cart.n = G.inRoadRight; cart.load.innerHTML = '';
+    if (cart.n !== G.inRoadRight) { cart.n = G.inRoadRight; cart.load.innerHTML = '';
       for (var j = 0; j < Math.min(ROAD, G.inRoadRight); j++) { var m = document.createElement('i'); m.className = 'fc-spr'; cart.load.appendChild(m);
-        var mw = w * 0.24, mh = sprite(m, BOX.basket, mw); m.style.transform = 'translate(' + (w * 0.1 + (j % 5) * w * 0.12) + 'px,' + (cart.h * 0.18 - mh * 0.6 - Math.floor(j / 5) * mh * 0.45) + 'px)'; } }
+        var mw = w * 0.13, mh = sprite(m, BOX.baskets[j % 3], mw); m.style.transform = 'translate(' + (w * (0.03 + (j % 5) * 0.075) + Math.floor(j / 5) * mw * 0.3) + 'px,' + (h * 0.52 - mh * 0.8 - Math.floor(j / 5) * mh * 0.5) + 'px)'; } }
     var pose = G.pose || BOX.walk[Math.abs(Math.floor(G.scroll / 70)) % 2];
-    var bh = sprite(cart.boy, pose, w * 0.52);
-    cart.boy.style.transform = 'translate(' + (x + w * 0.86) + 'px,' + (y + cart.h - bh + L.lh * 0.04) + 'px)';
+    sprite(cart.boy, pose, w);
+    cart.boy.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     cart.boy.style.zIndex = 16 + Math.round(G.laneY * 10);
   }
   function steer(to) {
@@ -149,12 +153,12 @@
     var lanes = F.shuffle([0, 1, 2]).slice(0, row.length);
     G.row = { i: i, it: it, t0: performance.now(), x: L.W + 30, done: false, items: row.map(function (o, j) { return { v: o.v, kind: o.kind, why: o.why, k: o.k, lane: lanes[j] }; }) };
     G.rows++; S.item();
-    if (G.twist === 'gold' && Math.random() < 0.34) G.row.items.forEach(function (o) { if (B.judge(LV.id, i, o.v).ok) o.gold = true; });   /* a golden basket: only the right one can be golden */
+    if (G.twist === 'gold' && Math.random() < 0.4) G.row.items[Math.floor(Math.random() * G.row.items.length)].gold = true;   /* a gold tag on any basket, right or wrong: the colour never tells him the answer */
     G.rowEl = G.row.items.map(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'fc-crate'; b.dataset.v = o.v; b.dataset.lane = o.lane;
       b.setAttribute('aria-label', 'Basket ' + o.v);
       var k = L.k(o.lane), w = L.bw * k, bk = document.createElement('i'); bk.className = 'fc-bk'; b.appendChild(bk);
-      var h = sprite(bk, BOX.basket, w); b.style.width = w + 'px'; b.style.height = h + 'px';
+      var h = sprite(bk, BOX.baskets[(G.rows + o.lane) % 3], w); b.style.width = w + 'px'; b.style.height = h + 'px';
       b.innerHTML += '<span class="fc-tag' + (o.gold ? ' gold' : '') + '">' + esc(o.v) + '</span>';
       b.style.zIndex = 12 + o.lane * 10; o.el = b; o.w = w; o.h = h;
       b.addEventListener('pointerdown', function (e) { e.stopPropagation(); tapCrate(o); });
@@ -289,12 +293,13 @@
     if (m.kind === 'add') return a + ' + ' + b + ' is ' + (a + b) + '. But ' + a + ' × ' + b + ' is ' + R + '.';
     if (m.kind === 'next') { var w = way(it, m.k); return 'Count the rows: ' + w.rows + ' rows of ' + w.cols + '.'; }
     if (m.kind === 'mixup') { for (var x = 2; x <= 10; x++) if (v % x === 0 && v / x <= 10 && x !== a && x !== b) return v + ' is ' + x + ' × ' + v / x + '. ' + a + ' × ' + b + ' is ' + R + '.'; }
-    if (m.kind === 'way') return 'Do each step. Check each number.';
+    if (m.kind === 'way') return 'You took ' + v + '. ' + m.why;
+    var d = v - Number(R); if (d) return 'You took ' + v + '. That is ' + Math.abs(d) + (d > 0 ? ' too many.' : ' too few.');
     return '';
   }
   function howTo(it, stuck, m) {
     G.mode = 'help'; session.pause(); K.music.level(0);
-    var right = B.judge(LV.id, it.i, '\u0000').right, wy = way(it, m && m.kind === 'next' ? m.k : null), first = mistake(it, m, right);
+    var right = B.judge(LV.id, it.i, '\u0000').right, wy = way(it, m && m.k != null ? m.k : null), first = mistake(it, m, right);
     var panel = document.createElement('div'); panel.className = 'fc-panel fc-how';
     panel.innerHTML = '<h2>' + (stuck ? 'Let\u2019s learn this one.' : 'How to do it') + '</h2>' + (first ? '<p class="fc-first">' + esc(first) + '</p>' : '') + '<p class="fc-big">' + it.a + ' × ' + it.b + '</p>' + dots(wy, L.phone ? 16 : 20) +
       '<ol>' + wy.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
@@ -304,10 +309,15 @@
     panel.querySelector('.st-go').onclick = function () { K.hush(); cover.remove(); G.mode = 'play'; session.go(); if (stuck) P.step = 0; next(200); };
   }
   /* the same fact (or the same kind of mistake) twice: the gold button opens the lesson's way */
-  var KIND = { next: 'You took the wrong number of rows again.', way: 'You missed a step again. Learn the steps.', swap: 'You turned the digits around again.', add: 'You added again. This is times.', mixup: 'You took the answer to another fact again.', other: 'The same mistake again. Learn it now.' };
+  var KIND = { next: 'You took the wrong number of rows again.', way: 'The same step went wrong again.', swap: 'You turned the digits around again.', add: 'You added again. This is times.' };
+  function again(it, kind, o) {   /* one line, 10 words at most, that names this mistake */
+    if (KIND[kind]) return KIND[kind];
+    if (kind === 'mixup' && /^That is \d+ × \d+\.$/.test(o.why)) return 'You took ' + o.v + ' again. ' + o.why;
+    var d = Number(o.v) - it.a * it.b; return 'You took ' + Math.abs(d) + (d > 0 ? ' too many' : ' too few') + ' again.';
+  }
   function twice(it, kind, o) {
     G.mode = 'help'; session.pause();
-    K.miss({ host: document.body, at: 'top', line: kind ? KIND[kind] || KIND.other : 'You missed ' + it.a + ' × ' + it.b + ' again. Learn it now.', go: 'Learn it',
+    K.miss({ host: document.body, at: 'top', line: kind ? again(it, kind, o) : 'You missed ' + it.a + ' × ' + it.b + ' again. Learn it now.', go: 'Learn it',
       onGo: function () { howTo(it, false, kind ? o : null); } });
   }
 
@@ -327,9 +337,9 @@
   function payCart() {
     var sc = document.querySelector('.gk-payscene'); if (!sc) return;
     var box = document.createElement('div'); box.className = 'fc-paycart'; sc.appendChild(box);
-    var w = Math.min(sc.clientWidth * 0.34, 300), c = document.createElement('div'); c.className = 'fc-spr fc-pc'; box.appendChild(c); var ch = sprite(c, BOX.cart, w);
+    var w = Math.min(sc.clientWidth * 0.34, 300), c = document.createElement('div'); c.className = 'fc-spr fc-pc'; box.appendChild(c); var ch = sprite(c, BOX.full, w);   /* the cart heaped with fruit */
     for (var j = 0; j < ROAD; j++) { var m = document.createElement('i'); m.className = 'fc-spr fc-pb'; box.appendChild(m);
-      var mw = w * 0.2, mh = sprite(m, BOX.basket, mw);
+      var mw = w * 0.2, mh = sprite(m, BOX.baskets[j % 3], mw);
       /* they sit in a stack on the ground by the cart: 4, 3, 2, 1 */
       var tier = j < 4 ? 0 : j < 7 ? 1 : j < 9 ? 2 : 3, col = j - [0, 4, 7, 9][tier];
       m.style.setProperty('--x0', (w * 0.12 + (j % 5) * w * 0.12) + 'px'); m.style.setProperty('--y0', (-ch * 0.05 - Math.floor(j / 5) * mw * 0.3) + 'px');
@@ -339,7 +349,7 @@
   }
   function townStrip() {
     var n = G.dayTowns(), all = Math.max(4, n + (session.done() ? 0 : 1)), d = document.createElement('div'); d.className = 'fc-towns'; d.setAttribute('aria-label', n + ' towns filled today');
-    for (var j = 0; j < all; j++) { var b = document.createElement('i'); b.className = 'fc-spr' + (j < n ? ' on' : ''); sprite(b, BOX.basket, 46); d.appendChild(b); }
+    for (var j = 0; j < all; j++) { var b = document.createElement('i'); b.className = 'fc-spr' + (j < n ? ' on' : ''); sprite(b, BOX.baskets[j % 3], 46); d.appendChild(b); }
     return d;
   }
   function end() {
@@ -386,7 +396,7 @@
   }
   /* Start waits for the road's pictures (at most 4 s), so the first road is never empty */
   function ready(cb) {
-    ['game-sky-cart', 'game-sky-boy-sheet-1', 'game-sky-boy-sheet-2', 'dash-props-camp-1', 'dash-card'].forEach(img);
+    ['game-cart-boy-sheet-1', 'game-cart-boy-sheet-2', 'game-cart-boy-sheet-3', 'game-cart-boy-sheet-4', 'game-cart-baskets-1', 'game-cart-baskets-2', 'game-cart-baskets-3', 'game-cart-load-2'].forEach(img);
     var t0 = Date.now(), iv = setInterval(function () {
       var all = Object.keys(IMG).every(function (k) { return IMG[k].complete; });
       if (all || Date.now() - t0 > 4000) { clearInterval(iv); cb(); } }, 80);
@@ -408,9 +418,8 @@
     /* scene 3: the student who pulls the cart is the one on the road */
     var sc = document.querySelector('.gk-scene[data-i="2"]');
     if (sc) { var box = document.createElement('div'); box.className = 'fc-opcart'; sc.appendChild(box);
-      var w = Math.min(sc.clientWidth * (L.phone ? 0.55 : 0.34), 320), c = document.createElement('div'); c.className = 'fc-spr'; box.appendChild(c); var ch = sprite(c, BOX.cart, w);
-      var b = document.createElement('div'); b.className = 'fc-spr'; box.appendChild(b); var bh = sprite(b, BOX.walk[0], w * 0.52);
-      b.style.transform = 'translate(' + w * 0.86 + 'px,' + (ch - bh) + 'px)'; box.style.width = w * 1.4 + 'px'; box.style.height = ch + 'px'; }
+      var w = Math.min(sc.clientWidth * (L.phone ? 0.7 : 0.4), 420), c = document.createElement('div'); c.className = 'fc-spr'; box.appendChild(c); var ch = sprite(c, BOX.walk[0], w);
+      box.style.width = w + 'px'; box.style.height = ch + 'px'; }
   }
   /* SOMETHING NEW EVERY ROAD (GREAT-GAMES 7): a friend who cheers, golden baskets, lamps that light, and the last road at sunset */
   var TWISTS = ['plain', 'friend', 'gold', 'lamps'];
@@ -421,7 +430,7 @@
     /* a friend by the road on every road (he turns and cheers on a right catch) */
     { var f = document.createElement('img'); f.className = 'fc-friend'; f.src = pic(KIDS[G.road % KIDS.length]); f.alt = 'A friend cheers by the road';
       road.appendChild(f); G.friend = f; f.addEventListener('animationend', function () { f.classList.remove('fc-cheer'); }); }
-    var say = G.lastRoad ? 'The last road! Each right basket lights a lamp.' : { friend: 'A friend waits on this road.', gold: 'Look for golden baskets!', lamps: 'Each right basket lights a lamp.', plain: '' }[G.twist];
+    var say = G.lastRoad ? 'The last road! Each right basket lights a lamp.' : { friend: 'A friend waits on this road.', gold: 'Gold baskets! Take one only if it is right.', lamps: 'Each right basket lights a lamp.', plain: '' }[G.twist];
     if (G.lastRoad) K.music.play('game-music-boss');
     if (say) setTimeout(function () { S.banner('<b>' + say + '</b>'); S.speak(say); }, 300);
   }
@@ -511,7 +520,7 @@
       o.el.dataset.x = x; o.el.dataset.y = y; o.el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     });
     if (G.mode === 'play') { var b = ui.querySelector('.fc-map b'); if (b) b.style.width = Math.round(session.part() * 100) + '%'; }
-    if (G.friend) { var fh = (parseFloat(cart.boy.style.height) || L.lh * 1.5) * 0.95; G.friend.style.height = fh + 'px'; G.friend.style.left = (L.W * (L.phone ? 0.62 : 0.5)) + 'px'; G.friend.style.top = (L.top - fh + 6) + 'px'; }
+    if (G.friend) { var fh = (parseFloat(cart.boy.style.height) || L.lh * 1.5) * 0.9; G.friend.style.height = fh + 'px'; G.friend.style.left = (L.W * (L.phone ? 0.62 : 0.5)) + 'px'; G.friend.style.top = (L.top - fh + L.lh * 0.4) + 'px';   /* he stands at the edge of the road */ }
     draw(); if (cart.el) placeCart(false);
     requestAnimationFrame(tick);
   }

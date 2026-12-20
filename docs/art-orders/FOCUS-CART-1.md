@@ -1,4 +1,4 @@
-# Order FOCUS-CART-1 (2026-12-20) · status: SENT 2026-12-20 (seat C-FOCUS, session_01RHWB46e2iEGSeWXz5Xef8t), Gmail thread 1a2948242f739f97
+# Order FOCUS-CART-1 (2026-12-20) · status: ARRIVED and in the game 2026-12-20 (load-1 not used yet; was SENT 2026-12-20 (seat C-FOCUS, session_01RHWB46e2iEGSeWXz5Xef8t), Gmail thread 1a2948242f739f97)
 
 For: **The Fruit Cart** (`v2/app/games/focus-cart/`, row C-FOCUS). Today it borrows the Sky Bridges boy and his plank cart (no fruit in it)
 and the dates basket from Midbar Dash. RULES 17: the student, the cart and the baskets he catches must be paintings made for this game.
