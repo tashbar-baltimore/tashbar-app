@@ -39,6 +39,25 @@ function checkItem(it) {
   const pick = r => one(it, it.opts.map(o => same(P(o), r)), 'point');
   let m;
   if (/What went wrong/.test(say)) return;
+  /* ---- table9: the two-way table's cells ---- */
+  const TW = show.match(/<table data-table="tw"[\s\S]*?<\/table>/);
+  if (TW) { const C = {}; for (const q of TW[0].matchAll(/<td [^>]*data-c="(\w+)">([\s\S]*?)<\/td>/g)) C[q[1]] = /\?/.test(q[2]) ? '?' : q[2] === '' ? null : +q[2];
+    const rows = [['00', '01', '0t'], ['10', '11', '1t'], ['t0', 't1', 'tt']], cols = [['00', '10', 't0'], ['01', '11', 't1'], ['0t', '1t', 'tt']];
+    /* check every full line adds up, then solve the ? from a line where it is the only unknown */
+    [...rows, ...cols].forEach(L3 => { const v = L3.map(k => C[k]); if (v.every(x => typeof x === 'number') && v[0] + v[1] !== v[2]) fail(it, 'line ' + L3 + ' does not add up'); });
+    const qk = Object.keys(C).filter(k => C[k] === '?');
+    if (qk.length === 1 && it.kind === 'pad' && !/%$/.test(txt)) { let ans = null;
+      for (const L3 of [...rows, ...cols]) { if (!L3.includes(qk[0])) continue; const v = L3.map(k => C[k]); if (v.some(x => x === null)) continue; const i = L3.indexOf(qk[0]); ans = i === 2 ? v[0] + v[1] : v[2] - v[1 - i]; break; }
+      if (ans === null) return fail(it, 'cannot be solved from the table'); return key(ans); }
+    if (qk.length === 0 || /%$/.test(txt)) {
+      if (!qk.length && /%$/.test(txt) === false && !/linked/.test(say)) return fail(it, 'nothing asked');
+      const g = { 'Grade 7': 0, 'Grade 8': 1 }, ch = { zoo: 0, museum: 1 };
+      if ((m = say.match(/What percent of (Grade \d) chose the (zoo|museum)/))) { const r = g[m[1]], j = ch[m[2]]; return key(C['' + r + j] * 100 / C[r + 't']); }
+      if ((m = say.match(/^(Zoo|Museum) boys: what percent are (Grade \d)\?/))) { const j = ch[m[1].toLowerCase()], r = g[m[2]]; return key(C['' + r + j] * 100 / C['t' + j]); }
+      if (/linked/.test(say)) { const p = C['00'] / C['0t'], q2 = C['10'] / C['1t'], w = Math.abs(p - q2) < 0.1 ? 2 : p > q2 ? 0 : 1; if (Math.abs(p - q2) >= 0.1 && Math.abs(p - q2) < 0.25) fail(it, 'percents too close to call'); return one(it, it.opts.map((o, i) => o.startsWith(['Yes: Grade 7', 'Yes: Grade 8', 'No'][w])), 'link'); }
+      if (/What went wrong/.test(say)) return; } }
+  if ((m = txt.match(/Grade 7: (\d+) of (\d+) boys chose the zoo\. Grade 8: (\d+) of (\d+) boys chose the zoo\./))) { const p = m[1] / m[2], q2 = m[3] / m[4]; return one(it, it.opts.map(o => o === (p > q2 ? 'Grade 7' : p < q2 ? 'Grade 8' : 'The same')), 'likes more'); }
+  if ((m = txt.match(/^(\d+) of (\d+) = \?%$/))) return key(m[1] * 100 / m[2]);
   /* ---- data9: box plots read from the drawn lines; lists from the words ---- */
   const BP = [...show.matchAll(/(?:<div style="font-weight:700;margin-top:2px">([^<]*)<\/div>)?<svg[^>]*aria-label="a box plot: min (\d+), Q1 (\d+), median (\d+), Q3 (\d+), max (\d+)">([\s\S]*?)<\/svg>/g)].map(q => {
     const V2 = x => Math.round((x - 20) * 30 / 260 * 1e6) / 1e6, sv = q[7], g = k => { const r = sv.match(new RegExp('<line x1="([\\d.]+)"[^>]*data-f="' + k + '"')); return r ? V2(+r[1]) : NaN; }, rc = sv.match(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/);
@@ -137,7 +156,7 @@ function checkItem(it) {
   if ((m = txt.match(/^\((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)$/)) && /slope/.test(say)) return key((sgn(m[4]) - sgn(m[2])) / (sgn(m[3]) - sgn(m[1])));
   hand[say] = (hand[say] || 0) + 1; if (process.env.DBG && say === process.env.DBG) console.log('HAND', JSON.stringify(txt));
 }
-const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/tran9', 'g8-math/ang9', 'g8-math/vol9', 'g8-math/data9'];
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g8-math/tran9', 'g8-math/ang9', 'g8-math/vol9', 'g8-math/data9', 'g8-math/table9'];
 PAGES.forEach(pg => { PG = pg;
   for (let r = 0; r < N; r++) {
     const cap = load();
