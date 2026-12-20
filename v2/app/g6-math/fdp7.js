@@ -131,7 +131,7 @@
       { kind: 'pad', n: 7, max: 2, say: 'Solve. What is n?', show: B('6n = 42'), short: '6n = 42', why: '42 ÷ 6 = <b>7</b>.' },
       { kind: 'pad', n: 0.12, max: 3, dec: true, say: 'Multiply. Count the places.', show: B('0.3 × 0.4 = ' + Q), short: '0.3 × 0.4', why: '3 × 4 = 12. Two places: <b>0.12</b>.' },
       { kind: 'pad', n: 4, max: 2, say: 'How many 1/2s fit in 2?', show: B('2 ÷ 1/2 = ' + Q), short: '2 ÷ 1/2', why: 'Each whole holds 2. 2 × 2 = <b>4</b>.' },
-      I.f2p()   /* today's skill in the mixed review (MISTAKES 7) */
+      I.d2p()   /* today's skill in the mixed review (MISTAKES 7); not f2p, the check's first (MISTAKES 3f) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);

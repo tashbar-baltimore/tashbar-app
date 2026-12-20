@@ -58,10 +58,12 @@
       return { kind: 'pad', n: x, max: 2, say: 'How many challos in a box?', show: tell('Shmuli has ' + m + ' boxes and ' + e + ' more challos. Eli has ' + k + (k === 1 ? ' box' : ' boxes') + ' and ' + f + ' more. They have the same. Each box holds the same.'),
         short: 'boxes ' + m + ',' + e + ',' + k + ',' + f, why: LIN(m, e) + ' = ' + LIN(k, f) + '. ' + X(m - k) + ' = ' + (f - e) + '. x = <b>' + x + '</b>.' }; }
   };
+  /* kinds from a bag: every three draws hold one, none and every once, in a new order (MISTAKES 3d) */
+  var bagK = [], kb = function () { if (!bagK.length) bagK = [0, 1, 2].sort(function () { return Math.random() - .5; }); return bagK.pop(); };
   var LEVELS = [
     { name: 'Level 1: tidy, then solve', n: 6, gen: function (k) { return [I.expand, I.like, I.brk, I.like, I.expand, I.brk][k](); } },
     { name: 'Level 2: x on both sides', n: 6, gen: function (k) { return [I.both, I.brk2, function () { return I.both(1); }, I.story, I.brk2, I.both][k](); } },
-    { name: 'Level 3: one, none or every', n: 6, gen: function (k) { return [I.count, I.brk2, function () { return I.count(1); }, I.story, function () { return I.count(2); }, function () { return I.both(1); }][k](); } }
+    { name: 'Level 3: one, none or every', n: 6, gen: function (k) { return [function () { return I.count(kb()); }, I.brk2, function () { return I.count(kb()); }, I.story, function () { return I.count(kb()); }, function () { return I.both(1); }][k](); } }
   ];
   var checkSet = function () { return [I.like(), I.brk(), I.both(), I.brk2(), I.count(), I.story()]; };
   var S = [], box = { stars: 1 };

@@ -19,7 +19,7 @@
     first: function () { for (;;) { var b = b2(), a = R(1000, 9999), s = String(a), two = +s.slice(0, 2), up = two >= b, big = String(Math.floor(a / b)).length;
       var Hn = 'Over the hundreds: ' + b + ' fits in ' + two, Tn = 'Over the tens: ' + b + ' fits in ' + s.slice(0, 3);
       if (!up && +s.slice(0, 3) < b) continue;
-      return G4.shuf({ kind: 'pick', say: 'Where does the first digit go?', show: B(F(a) + ' ÷ ' + b), opts: [up ? Hn : Tn, up ? Tn : Hn, 'Over the ones'], right: 0, n: up ? 'hundreds' : 'tens', short: 'start of ' + F(a) + ' ÷ ' + b,
+      return G4.shuf({ kind: 'pick', say: 'Where does the first digit go?', show: B(F(a) + ' ÷ ' + b), opts: [up ? Hn : Tn, up ? Tn : Hn, 'Over the ones: ' + b + ' fits in ' + s], right: 0, n: up ? 'hundreds' : 'tens', short: 'start of ' + F(a) + ' ÷ ' + b,
         why: up ? b + ' fits in ' + two + ', so the answer starts over the hundreds: ' + big + ' digits.' : two + ' is less than ' + b + '. Use ' + s.slice(0, 3) + ': the answer starts over the tens, <b>' + big + ' digits</b>.' }); } },
     /* is it right? check with times: Yes, too big or too small (rule 12: 3 choices) */
     chk: function () { var b = b2(), q = R(21, 98), a = b * q, ok = R(0, 2) === 0, say = ok ? q : q + PV.pick([1, -1, 10, -10]);
@@ -91,7 +91,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '1,000 ÷ 25 = 4 ?'),
-      opts: ['He stopped before the last digit.', 'He should round 25 to 30.', 'Nothing. It is right.'], right: 0, n: 'stopped early',
+      opts: ['He stopped before the last digit.', 'He should round 25 up to 30 first.', 'Nothing. It is right.'], right: 0, n: 'stopped early',
       why: '100 ÷ 25 = 4, with the 0 still to bring down. 0 ÷ 25 = 0. 1,000 ÷ 25 = 40. Check: 25 × 40 = 1,000.', pay: 'Every digit gets a place!' }, 'learn', function () {
       PV.ask(sc, ld(1000, 25, 'Fix it. Divide 1,000 ÷ 25.'), 'learn', PV.go);
     });
