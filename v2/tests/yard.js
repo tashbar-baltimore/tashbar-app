@@ -134,7 +134,12 @@ module.exports = async function (browser) {
           if (await pg.evaluate(() => document.querySelector('#xse').textContent.trim()) !== String(B.judge(it.lv, it.i, '').right)) out.fails.push('Yard taps X3: the steps did not end at the answer'); }
         else if (it.op === 'big') { const cols = await pg.$('.yd-cols'), r = String(B.judge(it.lv, it.i, '').right).replace(/\D/g, '');   /* M5/M6 (seat M3): a column board, filled from the ones column left */
           if ((it.lv === 'M5' || it.lv === 'M6') && !cols) out.fails.push('Yard taps ' + lv + ': no column board');
-          for (const c of (cols ? r.split('').reverse() : r.split(''))) await pg.click('.yd-key[data-k="' + c + '"]');
+          const need = () => pg.evaluate(() => { const c = window.__yard.inp().cols; return c && c.need ? c.need.kind : ''; });
+          let needs = 0; for (const c of (cols ? r.split('').reverse() : r.split(''))) {
+            if (await need() === 'break') { needs++; await pg.click('.yd-cneed'); }   /* M6: he taps the digit to break first */
+            await pg.click('.yd-key[data-k="' + c + '"]');
+            if (await need() === 'carry') { needs++; await pg.click('.yd-key[data-k="2"]'); if (await need() !== 'carry') out.fails.push('Yard taps ' + lv + ': a wrong carry was taken'); await pg.click('.yd-key[data-k="1"]'); } }   /* M5: he writes the 1 up top (a 2 is refused) */
+          if (cols && it.lv === 'M5' && String(it.d[0]).slice(-1) * 1 + String(it.d[1]).slice(-1) * 1 >= 10 && !needs) out.fails.push('Yard taps ' + lv + ': the ones made 10 or more, but no carry was asked');
           if (cols && await pg.evaluate(() => (document.querySelector('#slot') || {}).textContent.replace(/\D/g, '')) !== r) out.fails.push('Yard taps ' + lv + ': the column board did not make ' + r); }   /* The Big Numbers: he writes it on the slip */
         else if (it.op === 'order') { for (const v of String(B.judge(it.lv, it.i, '').right).split(', ')) await pg.keyboard.press(String(it.d.map(String).indexOf(v) + 1)); }   /* the wagons, smallest first */
         else if (it.lv === 'D5') { const k = it.d[1] - it.d[0];   /* count up: blocks and beams on until the wagon holds the second number */
