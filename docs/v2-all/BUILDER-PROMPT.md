@@ -1,5 +1,13 @@
 # Prompt for every builder working on 2.0 (paste it whole)
 
+- **Plain words, every word (HoS 2026-12-20: "instructions and all words on the page should be said in the easiest way, the simplest way, in the clearest way. For children, it's not sophisticated, nothing nuanced, nothing silly ... every word has to mean what it means ... not like referencing something, unless that's the lesson itself").** Binding on every lesson and game, every subject, every grade, already built or new.
+  - Every line says exactly what to do or what is true, in the plainest words a child in that grade knows. "8 + 6. Put 6 more." Never "Which fast way?"
+  - Every word means just what it says: no figures of speech, no jokes or silly lines, no hints at something else, no grown-up names for methods or ideas ("strategy", "fast way", "fact family", "think addition"), unless that word is what the lesson teaches; then it is taught first, with a picture.
+  - Ask him to do the thing ("Hop 2.", "Put 6 more.", "Tap the word that rhymes with cat."), never to name how he does it or to talk about the task.
+  - It covers everything on the page: instructions, choices, hints, "why" lines, praise lines, titles, level names, the Done line, the at-home line.
+  - Test: read each screen as the youngest boy in the grade, who does not read well yet. If he would not know exactly what to do, rewrite it. A reviewer who finds one such line scores "words" 1, and it is fixed before it goes live.
+
+
 ```
 ALL OF 2.0 IN ONE SPOT — Head of School, 15 December 2026. This rule wins over any older 2.0 prompt where they differ.
 
