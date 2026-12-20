@@ -67,7 +67,7 @@
       Array.apply(null, Array(Math.min(SENT, 24))).map(function (x, i) { return '<i class="bk-sent" style="background-image:url(' + (i % 2 ? PIC.bun : PIC.cake) + ')"></i>'; }).join(''); }
 
   /* ---------- a morning: 8 orders ---------- */
-  var TZVI = { right: ['Out the door!', 'Fair and square!', 'They love it!', 'Next order!', 'Perfect!'], wrong: ['Oops! Not fair.', 'Try a new one!', 'Hmm, look again.'], again: 'There it is!' };
+  var TZVI = { right: ['Out the door!', 'Fair and square!', 'They love it!', 'Next order!', 'Perfect!'], wrong: ['Not this order. Look again.', 'Look again.', 'Let us look again.'], again: 'There it is!' };
   function start(lv) {
     var l = B.by[lv]; if (!l) return map();
     S.mount({ grower: { label: 'Orders', slots: RUN + 1 }, key: 'bakery' });
@@ -79,7 +79,7 @@
       (lv === 'B3C' ? '<img class="bk-tzbig" id="tzb" src="' + PIC.tzst + '" alt="Tzvi Hirsch out front">' : '') + '<i class="bk-walk" id="walk" style="background-image:url(' + PIC.family + ')"></i><div class="bk-trick" id="trick"></div>' +
       '<div class="bk-counter" id="counter"></div>' +
       '<div class="bk-shelf" id="shelf" aria-label="Orders sent"></div></div>';
-    if (l.boss) { R.final = true; R.news = 'The gabbai\'s list! Every kind of order, before Shabbos!'; }   /* REV3: the Erev Shabbos rush is a rush from the first order */
+    if (l.boss) { R.final = true; R.news = 'The shul\'s list! Every kind of order, before Shabbos!'; }   /* REV3: the Erev Shabbos rush is a rush from the first order */
     hud(); place(); clock(); if (K) K.music.play(l.boss ? 'game-music-boss' : 'game-music-city'); if (l.boss) $('#play').classList.add('bk-rush');
     S.banner('<b>' + esc(l.name) + '.</b> ' + (l.boss ? 'The clock is late. Every order before Shabbos!' : away ? away.line : innerWidth < 600 ? '' : 'Make every order fair.'));
     setTimeout(next, 1500);
@@ -301,12 +301,12 @@
       snd(sent[b.dataset.t] ? 'sfx-card-place-1' : 'sfx-drop-1', 0.4); $('#inbox').textContent = n(); }; });
     $('#send').onclick = function () { if (busy) return; busy = true; var k = n(), v = B.judge(cur.lv, cur.i, k);
       if (v.ok) { snd('sfx-box-open', 0.5); return right($('.bk-trays'), v); }
-      wrong($('.bk-trays'), v, k * d[1] < d[2] ? 'Not enough trays! Count the pieces.' : 'Too many trays! Count the pieces.'); };
+      wrong($('.bk-trays'), v, k + (k === 1 ? ' tray holds ' : ' trays hold ') + (k * d[1]) + ' pieces. We need ' + d[2] + '.'); };
   }
   /* CMP: two kugel pans the same size, each with its share shaded; he hands over the bigger share */
   /* SAME (B3B): the same two pans, and a bell: "The same!" when the two shares cover the same (1/2 = 2/4) */
   function cmpOrder() {
-    var d = cur.d, w = $('#work'), two = shuf([d[1], d[2]]), SAME = d[0] === 'same';
+    var d = cur.d, w = $('#work'), two = shuf([d[1], d[2]]), SAME = d[0] === 'same' || d[0] === 'cmp';   /* F1: the bell is on every pan order, so a guess is 1 in 3 */
     w.innerHTML = '<div class="bk-pans">' + two.map(function (f, j) { return '<button class="bk-pan" data-j="' + j + '" aria-label="' + f[0] + ' of ' + f[1] + ' pieces"><span class="bk-fr">' + f[0] + '/' + f[1] + '</span>' + bar('pan' + j, f[1], f[0], false) + '</button>'; }).join('') +
       '</div>' + (SAME ? '<p class="bk-hint">Tap the bigger share, or ring the bell if they are the same.</p><button class="bk-gold bk-same" id="same">🔔 The same!</button>' : '<p class="bk-hint">Tap the pan with the bigger share.</p>');
     var eq = d[1][0] * d[2][1] === d[2][0] * d[1][1];
@@ -352,7 +352,10 @@
     say(TZVI.wrong[R.k % TZVI.wrong.length], 'sad'); react('bk-tsag'); var wk = $('#walk'); if (wk) { wk.classList.remove('wait', 'go'); void wk.offsetWidth; wk.classList.add('wait'); } snd('game-sfx-soft-miss', 0.5);
     var w = $('#work'); if (w) { w.classList.remove('bk-shake'); void w.offsetWidth; w.classList.add('bk-shake'); }
     setTimeout(function () {
-      var go = function () { if (w) w.classList.add('bk-crumbs'); snd('sfx-drop-1', 0.4); setTimeout(function () { next(true); }, 450); };
+      var go0 = function () { if (w) w.classList.add('bk-crumbs'); snd('sfx-drop-1', 0.4); setTimeout(function () { next(true); }, 450); };
+      /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20): the same mistake twice in a morning sends him back to the teaching for it first */
+      var key = cur.d[0]; R.mk = R.mk || {}; R.mk[key] = (R.mk[key] || 0) + 1;
+      var go = R.mk[key] >= 2 ? function () { R.mk[key] = 0; teachAgain(key, v, go0); } : go0;
       if (K) K.miss({ line: line, howTo: function (h) { how(h, v); }, onGo: go });
       else go();
     }, 700);
@@ -368,6 +371,14 @@
   function react(c) { ['#tz', '#tzb'].forEach(function (q) { var t = $(q); if (!t) return; t.classList.remove('bk-thop', 'bk-tsag'); void t.offsetWidth; t.classList.add(c); }); }
   /* the family takes the box and walks out of the bakery */
   function walk() { var k = $('#walk'); if (!k) return; k.classList.remove('go', 'wait'); void k.offsetWidth; k.classList.add('go'); }
+  function teachAgain(key, v, then) {
+    var st = v.how || [], d = document.createElement('div'); d.className = 'bk-why bk-again';
+    d.innerHTML = '<div><h3>Let us learn it again</h3><p class="bk-q">You missed this kind two times. Here is how.</p><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><button class="bk-gold">Got it</button></div>';
+    document.body.appendChild(d); S.speak('Let us learn it again. ' + st.join(' '));
+    if (FROM) try { window.parent.postMessage({ type: 'half-teach', game: 'bakery', skill: R.l.skill, kind: key }, location.origin); } catch (x) {}   /* for the shared send-back (F4) */
+    R.taught = (R.taught || 0) + 1;
+    d.querySelector('button').onclick = function () { d.remove(); hush(); then(); };
+  }
   function how(h, v) {
     var st = v.how || [], d = document.createElement('div'); d.className = 'bk-why';
     d.innerHTML = '<div><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="bk-q">' + esc(cur.say) + '</p><button class="bk-gold">Got it</button></div>';
@@ -395,7 +406,7 @@
   }
 
   window.addEventListener('resize', place);
-  window.__bake = { B: B, PIC: PIC, map: function () { map(); }, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, gold: R && R.gold, surp: R && R.surp, crumbs: R && R.crumbs, zoom: R && R.zoom, tricks: R && R.tricks, sent: SENT,
+  window.__bake = { B: B, PIC: PIC, map: function () { map(); }, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, taught: R && R.taught || 0, gold: R && R.gold, surp: R && R.surp, crumbs: R && R.crumbs, zoom: R && R.zoom, tricks: R && R.tricks, sent: SENT,
     cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, pos: cur.pos, parts: cur.parts, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
   /* the handoff: a 2.0 lesson opens its level by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
