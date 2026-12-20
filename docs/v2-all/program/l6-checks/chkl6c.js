@@ -80,7 +80,7 @@ function checkItem(it) {
     if ((q = say.match(/eggs for (\d+) hamantaschen/))) return key(e * q[1] / h);
     if ((q = say.match(/flour for (\d+) hamantaschen/))) return key(f * q[1] / h);
     if (/hamantaschen from 1 cup/.test(say)) return key(h / f);
-    if ((q = show.match(/A box of (\d+): \$([\d.]+)/)) && /what does 1 cost/.test(say)) return key(q[2] / q[1]);
+    if ((q = show.match(/A box of (\d+)(?: \w+)?: \$([\d.]+)/)) && /what does 1 (?:\w+ )?cost/.test(say)) return key(q[2] / q[1]);
     return fail(it, 'recipe step not read');
   }
   /* fdp7 ------------------------------------------------------------------------------------ */
