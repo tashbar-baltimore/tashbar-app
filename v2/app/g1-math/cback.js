@@ -1,97 +1,126 @@
 /* v2/app/g1-math/cback.js: Level 1 Math, Lesson 11: count back 1, 2 or 3 (MATH.OPS.L02.03; her book 1.2: counting back 1, 2 or 3).
    I can count back 1, 2 or 3. Builds on Lesson 2 (adding and taking away within 10).
-   Story: the bakery floor has numbered tiles and Hop hops back on them. Number line (nline): he taps each tile Hop lands on.
-   The mistake taught head-on: do not say the number you start on. Big moment: five hops on Hop's path. Shared pieces: g4.js, g1m.js. */
+   TEACH, PRACTICE, DEEPEN (seat L-K1, 2026-12-20; docs/TEACH-PRACTICE-DEEPEN.md 1b, the model g1-math/frev): the lesson only teaches
+   and checks; The Sky Bridges does the practice.
+   Story (the Grade 1 facts unit world: the sukkah yard): Eli hops on the stepping stones across the yard to the sukkah. The stones
+   are numbered 1 to 20, two rows of ten. The stones ARE the number line: he taps each stone Eli lands on, one hop at a time.
+   The mistake taught head-on: do not count the stone he stands on (12 − 3: 11, 10, 9, never 12, 11, 10).
+   Teach it again, another way (L.reteach): apples on the grass. He takes them away one at a time and counts back as each goes.
+   Stand-in art until the yard kit (order G1-YARD) comes: the rock picture for the stones, Eli's cast picture for Eli. */
 (function () {
   var R = G1M.rnd, BG = G1M.big;
-  var PIC = { scene: '/pics/g1-cake-p4.webp', alt: 'Hop leaps through the air toward the cake as Shmuli and Abba look on, startled',
-    cover: '/pics/g1-cake-p2.webp', coverAlt: 'Shmuli stirs the batter while Abba slides a cake pan into the oven and Hop sniffs the air from a stool',
-    end: '/pics/g1-cake-p8.webp', endAlt: 'Zeidy holds up a piece of the flat cake while he, Shmuli and Abba laugh, with Hop in a flour sack',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
-  /* a number line to look at (not to tap): from is gold, hits are the tiles Hop landed on */
-  var NL = function (from, by, hits) { var top = Math.max(from, from + by), bot = Math.min(from, from + by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), h = ''; if (lo + 10 > 20) lo = 10;
-    for (var v = lo; v < lo + 11; v++) { var i = hits.indexOf(v); h += '<span class="nlb' + (v === from ? ' st' : '') + (i >= 0 ? ' hit' : '') + '"' + (i >= 0 ? ' data-h="' + (i + 1) + '"' : '') + ' style="display:grid;place-items:center">' + v + '</span>'; }
-    return '<div class="nl">' + h + '</div>'; };
+  var PIC = { end: '/pics/g1-cake-p8.webp', endAlt: 'Zeidy holds up a piece of the flat cake while he, Shmuli and Abba laugh, with Hop in a flour sack' };
+  var STONE = '/pics/kabc-pic-rock.webp', ELI = '/pics/core-f-cast-eli.webp', APPLE = '/pics/kabc-pic-apple.webp';
+  var SCENE = { pic: '/pics/g1-sukkah-yard-bg.webp', alt: 'A sunny autumn backyard with a wooden sukkah frame on the right and green grass in front', work: true };
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var seq = function (a, k) { var s = []; for (var i = 1; i <= k; i++) s.push(a - i); return s; };
-  var why = function (a, k) { return 'Start at ' + a + '. Do not say ' + a + '. Say ' + seq(a, k).join(', ') + '. You land on <b>' + (a - k) + '</b>.'; };
-  var line = function (a, k, say) { return { kind: 'nline', from: a, by: -k, max: 20, say: say || 'Hop is on ' + a + '. Hop back ' + k + '.', short: a + ' − ' + k, why: why(a, k) }; };
-  var pad = function (a, k, pic, say) { return { kind: 'pad', n: a - k, max: 2, say: say || 'Count back. Write the answer.', show: (pic ? NL(a, -k, []) : '') + BG(a + ' − ' + k + ' = ?'), short: a + ' − ' + k, why: why(a, k) }; };
-  var I = {
-    l10: function () { var a = R(4, 10); return line(a, R(1, 3)); },
-    l20: function () { var a = R(11, 20); return line(a, R(1, 3)); },
-    p10: function (pic) { var a = R(4, 10); return pad(a, R(1, 3), pic); },
-    p20: function (pic) { var a = R(11, 20); return pad(a, R(1, 3), pic); },
-    /* what do you say? the right count, the count that says the start, and one short */
-    say: function () { var a = R(6, 19), k = R(2, 3);
-      return G4.shuf({ kind: 'pick', say: 'Count back ' + k + ' from ' + a + '. You say:', show: BG(a + ' − ' + k), opts: [seq(a, k).join(', '), [a].concat(seq(a, k - 1)).join(', '), seq(a, k - 1).join(', ')], right: 0, n: seq(a, k).join(', '), short: 'say ' + a + ' − ' + k,
-        why: 'Do not say ' + a + '. Hop back ' + k + ' times: <b>' + seq(a, k).join(', ') + '</b>.' }); },
-    story: function () { var a = R(8, 15), k = R(2, 3);
-      return { kind: 'pad', n: a - k, max: 2, say: 'Abba had ' + a + ' rolls. Hop ate ' + k + '. How many now?', show: BG(a + ' − ' + k + ' = ?'), short: 'rolls ' + a + ' − ' + k, why: why(a, k) }; }
+  var why = function (a, k) { return 'Eli is on ' + a + '. Do not count it. Hop ' + seq(a, k).join(', ') + '. He lands on <b>' + (a - k) + '</b>.'; };
+
+  /* ---- the stones on the grass: 1 to 10 in the back row, 11 to 20 in the front row ---- */
+  var at = function (v) { var r = v <= 10 ? 0 : 1, c = (v - 1) % 10; return [9 + c * 8.6, r ? 88 : 63]; };
+  /* o = { from (Eli's start, gold), eli (where Eli stands now), hits [stones landed on, in order], wrong {v: 1} (a slip, red), tap } */
+  var yard = function (o) {
+    var h = '';
+    for (var v = 1; v <= 20; v++) { var p = at(v), hi = (o.hits || []).indexOf(v), cls = v === o.from ? ' st' : hi >= 0 ? ' hit' : (o.wrong || {})[v] ? ' bad' : '';
+      h += '<button class="cb-stone' + cls + '" data-stn="' + v + '"' + (o.tap ? '' : ' tabindex="-1"') + ' aria-label="stone ' + v + '" style="left:' + p[0] + '%;top:' + p[1] + '%">' +
+        '<img src="' + STONE + '" alt=""><b>' + v + '</b>' + (hi >= 0 ? '<i>' + (hi + 1) + '</i>' : '') + '</button>'; }
+    if (o.eli) { var q = at(o.eli); h += '<img class="cb-eli" src="' + ELI + '" alt="Eli" style="left:' + q[0] + '%;top:' + (q[1] - 9) + '%">'; }
+    var host = $('#pvspots'); if (host) host.innerHTML = h;
+    if (!o.tap) $$('.cb-stone').forEach(function (b) { b.style.pointerEvents = 'none'; });
   };
+  var css = function () { if ($('#cbcss')) return; var s = document.createElement('style'); s.id = 'cbcss'; s.textContent =
+    '.cb-stone{position:absolute;width:8.4%;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer}' +
+    '.cb-stone img{width:88%;margin:0 auto;display:block;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}' +
+    '.cb-stone b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:900 clamp(12px,2.1vw,24px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 0 3px #222,0 0 2px #222}' +
+    '.cb-stone i{position:absolute;right:-8%;top:-18%;font:900 clamp(9px,1.3vw,14px)/1.5 system-ui,sans-serif;font-style:normal;background:#2d6cdf;color:#fff;border-radius:50%;width:1.5em;text-align:center}' +
+    '.cb-stone.st img{filter:drop-shadow(0 0 6px #ffd23f) drop-shadow(0 0 3px #ffd23f)}.cb-stone.hit img{filter:drop-shadow(0 0 6px #4fc3ff) drop-shadow(0 0 3px #4fc3ff)}' +
+    '.cb-stone.bad img{filter:drop-shadow(0 0 6px #e5484d) drop-shadow(0 0 3px #e5484d)}' +
+    '.cb-eli{position:absolute;width:5%;z-index:2;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:50%;border:3px solid #ffd23f;transform:translate(-50%,-50%);transition:left .3s,top .3s;pointer-events:none;box-shadow:0 2px 4px rgba(0,0,0,.4)}';
+    document.head.appendChild(s); };
+
+  /* HOP BACK on the stones: Eli is on `a`; he taps the stone of each hop (k hops). Tapping the stone Eli is on, or skipping one, is a miss. */
+  var hop = function (a, k, say, qsay) {
+    var it = { kind: 'stones', act: true, drawn: 1, from: a, by: -k, n: a - k, say: say || (a + ' − ' + k + '. Eli is on ' + a + '. Hop back ' + k + '.'), qsay: qsay, short: a + ' − ' + k, why: why(a, k) };
+    it.draw = function (sc, head, finish, quiet) { var hits = []; css();
+      PV.show(sc, head + STAGE.say((quiet && it.qsay) || it.say) + '<div class="runline" id="rl">Tap each stone he lands on.</div>');
+      if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var draw = function () { yard({ from: a, eli: hits.length ? hits[hits.length - 1] : a, hits: hits, tap: true });
+        $$('.cb-stone').forEach(function (b) { b.onclick = function () { var v = +b.dataset.stn, want = a - hits.length - 1;
+          if (v !== want) { finish(false, v, b, (v === a ? 'Eli is on ' + a + ' already. Do not count it. ' : '') + it.why); return; }
+          hits.push(v); STAGE.tone([[600 + hits.length * 80, .04, .06, 'triangle']]); draw();
+          if (!quiet) $('#rl').textContent = hits.join(', ') + (hits.length < k ? '…' : '');
+          if (hits.length === k) finish(true, v, $('[data-stn="' + v + '"]'), it.why); }; }); };
+      draw(); };
+    it.auto = function (wrong) { if (wrong) { $('[data-stn="' + a + '"]').click(); return; } var h = 1, one = function () { $('[data-stn="' + (a - h) + '"]').click(); if (++h <= k) setTimeout(one, 30); }; one(); };
+    return it;
+  };
+  /* ELI'S SLIP on the stones: he counted the stone he stood on. His hops show in red; he taps where Eli should have landed. */
+  var slip = function () { var a = R(8, 19), k = R(2, 3), wrongHits = [a].concat(seq(a, k - 1)), land = a - k;
+    var it = { kind: 'stones', act: true, drawn: 1, n: land, say: a + ' − ' + k + '. Eli said ' + wrongHits.join(', ') + '. Oops!', short: 'Eli ' + a + ' − ' + k, why: 'Eli counted ' + a + ', the stone he was on. Hop ' + seq(a, k).join(', ') + '. Land on <b>' + land + '</b>.' };
+    it.draw = function (sc, head, finish, quiet) { css(); var w = {}; wrongHits.forEach(function (v) { w[v] = 1; });
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">Tap where Eli should land.</div>');
+      if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      yard({ from: a, eli: wrongHits[k - 1], wrong: w, tap: true });
+      $$('.cb-stone').forEach(function (b) { b.onclick = function () { var v = +b.dataset.stn; finish(v === land, v, b, it.why); }; }); };
+    it.auto = function (wrong) { $('[data-stn="' + (wrong ? land + 1 : land) + '"]').click(); };
+    return it;
+  };
+  /* a story: stones Eli hops back on */
+  var story = function () { var a = R(9, 17), k = R(2, 3);
+    return hop(a, k, 'Eli is on ' + a + '. He hops back ' + k + '. Where is he?', 'Eli is on ' + a + '. He hops back ' + k + '.'); };
+  /* "Watch me" on the stones: plays by itself, one line at a time */
+  var watch = function (sc, title, a, steps) { css();
+    PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
+    var hits = [], k = 0; yard({ from: a, eli: a, hits: hits }); $('#nav').innerHTML = '';
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; }
+      var s = steps[k++]; if (s.to) { hits.push(s.to); STAGE.tone([[600 + hits.length * 80, .04, .06, 'triangle']]); }
+      yard({ from: a, eli: hits.length ? hits[hits.length - 1] : a, hits: hits });
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line); setTimeout(step, 1500); };
+    setTimeout(step, 600); };
+
+  /* ---- the lesson ---- */
   var LEVELS = [
-    { name: 'Level 1: hop back to 10', n: 4, gen: function (k) { return [I.l10, function () { return I.p10(true); }, I.l10, I.say][k](); } },
-    { name: 'Level 2: hop back to 20', n: 4, gen: function (k) { return [I.l20, function () { return I.p20(true); }, I.say, I.l20][k](); } },
-    { name: 'Level 3: just numbers', n: 4, gen: function (k) { return [function () { return I.p10(false); }, function () { return I.p20(false); }, I.story, function () { return I.p20(false); }][k](); } }
+    { name: 'Hop back to 10', n: 2, gen: function () { var a = R(4, 10); return hop(a, R(1, 3)); } },
+    { name: 'Hop back to 20', n: 2, gen: function () { var a = R(11, 20); return hop(a, R(2, 3)); } },
+    { name: 'Stories', n: 2, gen: function () { return story(); } }
   ];
-  var checkSet = function () { return [I.say(), I.l10(), I.p20(true), I.l20(), I.p10(false), I.story()]; };
+  var checkSet = function () { var a = R(5, 10), b = R(12, 20), c = R(13, 19);
+    return [hop(a, R(1, 3)), hop(b, R(2, 3)), slip(), story(),
+      { kind: 'pad', n: c - 3, max: 2, say: 'Count back. Write the answer.', show: BG(c + ' − 3 = ?'), short: c + ' − 3', why: why(c, 3) },
+      hop(R(11, 14), 3)]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Hop hops back', run: function (sc) {
-    PV.show(sc, STAGE.say('Hop can <em>hop back</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Hop loves to hop!</p><p>The bakery floor has number tiles.</p><p>Hop is on 9. He hops back 2.</p></div></div>');
-    PV.next('Let\'s hop');
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { css();
+    PV.show(sc, STAGE.say('Today: <em>count back</em> 1, 2 or 3.') + '<p class="hline">Eli hops back on the stones to the sukkah.</p>');
+    yard({ eli: 12 }); PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Hop hops back', run: function (sc) {
-    var it = line(9, 2, 'Hop is on 9. Hop back 2.'); it.pay = 'He lands on 7!'; PV.ask(sc, it, 'learn', PV.go);
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
+    PV.ask(sc, { kind: 'pad', n: 7, max: 2, say: 'Warm-up. What is 1 less than 8?', show: BG('8 − 1 = ?'), short: '8 − 1', why: '1 less than 8 is <b>7</b>.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me count back', run: function (sc) {
+    watch(sc, 'Watch me do <em>12 − 3</em>.', 12, [
+      { line: 'Eli is on 12. I do not count 12.' }, { to: 11, line: 'Hop: 11.' }, { to: 10, line: 'Hop: 10.' }, { to: 9, line: 'Hop: 9. That is 3 hops.' },
+      { line: 'He lands on 9. So 12 − 3 = <b>9</b>.' }]);
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { PV.ask(sc, G1M.take(7, 2, 'Warm-up! Take away 2. How many left?'), 'learn', PV.go); } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 7, max: 2, say: 'Warm-up! What is 1 less than 8?', show: BG('8 − 1 = ?'), short: '8 − 1', why: '1 less than 8 is <b>7</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: hop back 1', run: function (sc) {
-    G4.worked(sc, 'Hop back <em>1</em>: 1 less.', [NL(8, -1, []) + BG('8'), NL(8, -1, [7]) + BG('7'), NL(8, -1, [7]) + BG('8 − 1 = 7')],
-      ['Hop starts on 8.', 'One hop back. He lands on 7.', '8 take away 1 is 7.'], 'Hop back 1 is 1 less.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Do not tap 14. Tap 13 first.', false]; PV.ask(sc, hop(14, 3), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me take away', run: function (sc) {
+    watch(sc, 'Watch me do <em>10 − 2</em>.', 10, [
+      { line: 'Take away 2? Hop back 2.' }, { line: 'Eli is on 10.' }, { to: 9, line: 'Hop: 9.' }, { to: 8, line: 'Hop: 8.' },
+      { line: 'So 10 − 2 = <b>8</b>.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: do not say the start', run: function (sc) {
-    G4.worked(sc, 'Hop back <em>3</em> from 12.', [NL(12, -3, []) + BG('12'), NL(12, -3, [11, 10]) + BG('11, 10'), NL(12, -3, [11, 10, 9]) + BG('12 − 3 = 9')],
-      ['Start on 12. Do not say 12!', 'Hop and say: 11, 10.', 'One more hop: 9. Three hops.'], 'Do not say the start. Then say one number for each hop.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: take away by counting back', run: function (sc) {
-    G4.worked(sc, 'Count back for <em>10 − 2</em>.', [BG('10 − 2'), NL(10, -2, [9, 8]) + BG('9, 8'), BG('10 − 2 = 8')],
-      ['Take away 2? Count back 2.', 'Start on 10. Say 9, 8.', 'So 10 − 2 = 8.'], 'Take away 1, 2 or 3: count back.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One hop back.', false];
-    var it = line(7, 1); it.pay = 'One less: 6!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Do not say 9.', true];
-    PV.ask(sc, { kind: 'who', say: 'What is 9 − 3? Who\'s right?', show: NL(9, -3, []) + BG('9 − 3'),
-      opts: [{ name: 'Dovid', say: '8, 7, 6. It is 6.', pic: PIC.dovid }, { name: 'Eli', say: '9, 8, 7. It is 7.', pic: PIC.eli }, { name: 'Avi', say: '9, 10, 11, 12. It is 12.', pic: PIC.avi }], right: 0,
-      why: 'Start on 9 and do not say it. 8, 7, 6: <b>6</b>. Eli said the start. Avi hopped up, not back.', pay: 'Dovid hopped right!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say 13, 12, 11.', true]; PV.ask(sc, line(14, 3), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say 10, 9.', true]; PV.ask(sc, pad(11, 2, true), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* Hop's path: five hops back */
-  var ORD = [[15, 3], [9, 2], [18, 1], [12, 3], [20, 2]], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Hop\'s path', run: function bigRun(sc) {
-    var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Five hops. Tap where Hop lands.'); window.__big = { ask: true }; STAGE.item();
-    var it = line(o[0], o[1], 'Hop ' + (oi + 1) + ': from ' + o[0] + ', back ' + o[1] + '.'); it.pay = o[0] + ' − ' + o[1] + ' = ' + (o[0] - o[1]) + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Hop ' + (oi + 1), slip: o[0] + ' − ' + o[1] + ' = ' + (o[0] - o[1]) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote this. What went wrong?', show: G4.oopsShow(PIC.dovid, 'Dovid', '16 − 2 = 15 ?<br>I said 16, 15.'),
-      opts: ['He said the start.', 'Nothing. It is right.', 'He hopped 3.'], right: 0, n: 'start',
-      why: 'Do not say 16. Say 15, 14. So 16 − 2 = 14.', pay: 'Do not say the start!' }, 'learn', function () {
-      PV.ask(sc, pad(16, 2, true, 'Fix it. What is 16 − 2?'), 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var ta = R(1, 7), oa = R(1, 9), tb = R(1, 8 - ta), d = R(2, 8), t = R(1, 9), o = R(0, 9);
-    G4.mixed(sc, [
-      { kind: 'pad', n: ta * 10 + oa + tb * 10, max: 2, say: 'Add. Tens with tens, ones with ones.', show: BG((ta * 10 + oa) + ' + ' + tb * 10 + ' = ?'), short: (ta * 10 + oa) + ' + ' + tb * 10, why: 'Add the tens. The ones stay: <b>' + (ta * 10 + oa + tb * 10) + '</b>.' },
-      { kind: 'pad', n: 2 * d + 1, max: 2, say: 'Use the double. Then add 1.', show: BG(d + ' + ' + (d + 1) + ' = ?'), short: d + ' + ' + (d + 1), why: d + ' + ' + d + ' = ' + 2 * d + '. One more is <b>' + (2 * d + 1) + '</b>.' },
-      { kind: 'tno', t: t, o: o, n: t * 10 + o, say: 'Fill in the tens and ones.', show: BG(String(t * 10 + o)), short: 'tens ones ' + (t * 10 + o), why: (t * 10 + o) + ' is <b>' + t + ' tens ' + o + ' ones</b>.' },
-      I.l20()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Eli is on 9. Hop 8, 7, 6.', false]; PV.ask(sc, hop(9, 3), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can <em>count back</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Hop\'s path', home: 'Count back 3 from 10, from 15 and from 20.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-cback', skill: 'I can count back 1, 2 or 3.', builds: 'Level 1, Lesson 2: adding and taking away within 10', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.03' }, grower: { label: 'Hops', slots: 40 }, screens: S }); });
+  G4.done(S, { say: 'I can <em>count back</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Eli\'s stones', home: 'Count back 3 from 10, from 15 and from 20.' }, box);
+
+  /* TEACH IT AGAIN, ANOTHER WAY (F3): apples on the grass. Take them away one at a time and count back as each one goes. */
+  var ASLOTS = []; for (var i = 0; i < 10; i++) ASLOTS.push([12 + i * 7.6, 78]); for (var j = 0; j < 10; j++) ASLOTS.push([12 + j * 7.6, 92]);
+  var apples = function (o) { o.kind = 'scene'; o.frame = false; o.slots = ASLOTS; o.pieces = [APPLE]; o.size = 6.4; return o; };
+  var reteach = function (sc, back) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };   /* screen names, as PV.reteach gives them */
+    PV.sceneDemo(sc, 'Let\'s try it with apples. <em>9 − 3</em>.', apples({ a: 9, end: 'Your turn! I will help' }), [
+      { line: '9 apples on the grass.' }, { take: 1, line: 'Take one away. Say 8.' }, { take: 1, line: 'Take one more. Say 7.' },
+      { take: 1, line: 'Take one more. Say 6.' }, { line: '6 are left. So 9 − 3 = <b>6</b>.' }], function () {
+      window.__pv = { idx: -1, id: 'we9' }; var a = R(10, 15), k = R(2, 3); PV.nextHint = ['Tap an apple. Say the number that is left.', false];
+      PV.ask(sc, apples({ op: '-', a: a, b: k, n: a - k, say: a + ' − ' + k + '. Take away ' + k + ' apples.', qsay: 'How many apples are left?', short: a + ' − ' + k, why: why(a, k) }), 'learn', function () { window.__pv = keep; back(); });
+    });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, id: 'g1-cback', skill: 'I can count back 1, 2 or 3.', builds: 'Level 1, Lesson 2: adding and taking away within 10', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.03' }, grower: { label: 'Hops', slots: 24 }, screens: S }); });
 })();
