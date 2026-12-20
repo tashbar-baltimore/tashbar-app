@@ -379,23 +379,42 @@
   /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20; GREAT-GAMES 11): the same mistake twice in a run brings the teaching back: the line's
      steps and its example open on the card, and from a lesson a plain button goes back to it. Same mistake = the same wrong track for
      the same right one (a two-word line: the other word again). */
-  function twice(it, pick, right) { R.mist = R.mist || {}; var key = it.lv + ':' + (it.pair ? pairKey(it, right) : pick + '>' + right);   /* a two-word line: the same rule (its why without this car's own words) is the same mistake */ R.mist[key] = (R.mist[key] || 0) + 1; return R.mist[key] === 2; }
+  function twice(it, pick, right) { R.mist = R.mist || {}; var key = it.lv + ':' + (it.pair ? pairKey(it) : pick + '>' + right);   /* a two-word line: the same rule (its why without this car's own words) is the same mistake */ R.mist[key] = (R.mist[key] || 0) + 1; return R.mist[key] === 2; }
   /* the rule of a car: its why line with this car's own words taken out ("Two things: faster." and "Two things: higher." are one rule) */
   function ruleOf(lv, i) { var it = B.item(lv, i), own = {}, j = B.judge(lv, i, '');
     (String(it.text) + ' ' + (it.levers || []).join(' ') + ' ' + j.right).toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).forEach(function (w) { if (w) own[w] = 1; });
-    return String(B.reveal(lv, i).why || '').toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(function (w) { return w && !own[w] && !SMALLW[w]; }).join(' '); }
+    return String(B.reveal(lv, i).why || '').toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 1 && !own[w] && !SMALLW[w]; }).join(' '); }
   var SMALLW = { a: 1, an: 1, the: 1, of: 1, very: 1, use: 1, and: 1, to: 1, it: 1, is: 1, its: 1, then: 1, so: 1, add: 1, one: 1, word: 1 };   /* small words never make two rules */
-  function pairKey(it, right) { var r = ruleOf(it.lv, it.i), l = B.level(it.lv), n = 0; for (var i = 0; i < l.count; i++) if (ruleOf(it.lv, i) === r) n++;
-    return n >= 2 && r ? 'rule>' + r : 'word>' + right; }   /* a why only this car has: the same right word is the same mistake */
+  /* one rule per car (ingredient 11 d), first that fits: a right word the line uses 3 times or more (is, have, its); a why line two cars share
+     once their own words are out; a word ending two cars share (-iest, -ly); else the right word itself. Lower case: If and if are one. */
+  function endOf(w) { var m = /(iest|ier|est|er|ily|ly|ing|ied|ed|es|s)$/.exec(String(w).toLowerCase()); return m && !/\s/.test(w) ? m[1] : ''; }
+  /* the spelling change between the right word and the wrong one: hottest/hotest is "double", happiest/happyest is "i>y" */
+  function diffOf(lv, i) { var it = B.item(lv, i), r = String(B.judge(lv, i, '').right), o = (it.levers || []).filter(function (v) { return v !== r; })[0];
+    if (!o || /\s/.test(r) || /\s/.test(o)) return ''; var a = r.toLowerCase(), b = String(o).toLowerCase(), p = 0, q = 0;
+    while (p < a.length && p < b.length && a[p] === b[p]) p++; while (q < a.length - p && q < b.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
+    var x = a.slice(p, a.length - q), y = b.slice(p, b.length - q); if (x.length > 2 || y.length > 2) return '';
+    if (x.length === 1 && !y && a[p - 1] === x) return 'double'; if (y.length === 1 && !x && b[p - 1] === y) return 'not double'; return x + '>' + y; }
+  function carKey(lv, i) { var l = B.level(lv), rt = function (x) { return String(B.judge(lv, x, '').right).toLowerCase(); }, r = rt(i), n = 0, x;
+    for (x = 0; x < l.count; x++) if (rt(x) === r) n++; if (n >= 3) return 'w:' + r;
+    var d = diffOf(lv, i); if (d) { n = 0; for (x = 0; x < l.count; x++) if (diffOf(lv, x) === d) n++; if (n >= 2) return 'd:' + d; }
+    var ru = ruleOf(lv, i); n = 0; for (x = 0; x < l.count; x++) if (ruleOf(lv, x) === ru) n++; if (ru && n >= 2) return 'r:' + ru;
+    var e = endOf(r); if (e) { n = 0; for (x = 0; x < l.count; x++) if (endOf(rt(x)) === e) n++; if (n >= 2) return 'e:' + e; }
+    return 'w:' + r; }
+  function pairKey(it) { return carKey(it.lv, it.i); }
   function missedEx(it) { var l = B.level(it.lv), r0 = B.judge(it.lv, it.i, '').right, c = [];
     for (var i = 0; i < l.count; i++) if (i !== it.i && B.judge(it.lv, i, '').right === r0) c.push(i);
-    var w0 = ruleOf(it.lv, it.i); if (it.pair && w0) { c = []; for (i = 0; i < l.count; i++) if (i !== it.i && ruleOf(it.lv, i) === w0) c.push(i); }
+    if (it.pair) { var k0 = carKey(it.lv, it.i); c = []; for (i = 0; i < l.count; i++) if (i !== it.i && carKey(it.lv, i) === k0) c.push(i); }
     if (!c.length && it.pair) { for (i = 0; i < l.count; i++) if (i !== it.i && B.judge(it.lv, i, '').right === r0) c.push(i);
       if (!c.length) for (i = 0; i < l.count; i++) if (i !== it.i) c.push(i); }
     if (!c.length) return null; var x = c[Math.floor(Math.random() * c.length)], rv = B.reveal(it.lv, x), r1 = B.judge(it.lv, x, '').right;
     var tx = rv.whole || B.plain(B.item(it.lv, x).text); return { text: tx, why: rv.why, right: it.pair ? (tx === r1 ? '' : r1) : B.label(r1) }; }
+  /* the How step the missed car's why line shares the most words with (no tie): that step is shown in bold */
+  function stepHit(it, steps) { var ws = function (t) { return String(t).toLowerCase().replace(/[^a-z' -]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 1 && !SMALLW[w]; }); },
+      why = {}, best = -1, bn = 0, tie = false; ws(B.reveal(it.lv, it.i).why + ' ' + B.judge(it.lv, it.i, '').right).forEach(function (w) { why[w] = 1; });
+    steps.forEach(function (s, k) { var seen = {}, n = 0; ws(s).forEach(function (w) { if (why[w] && !seen[w]) { seen[w] = 1; n++; } }); if (n > bn) { bn = n; best = k; tie = false; } else if (n && n === bn) tie = true; });
+    return tie ? -1 : best; }
   function howHtml(it, t) { var h = B.howTo(it.lv), ex = t ? missedEx(it) : null;
-    if (ex) return '<details class="sw-how" open><summary>Same mistake again. Here is how.</summary><ol>' + h.steps.map(function (s) { var hit = ex.right.length > 1 && s.toLowerCase().indexOf(ex.right.replace(/[.?!]$/, '').toLowerCase()) >= 0; return '<li>' + (hit ? '<b>' + esc(s) + '</b>' : esc(s)) + '</li>'; }).join('') + '</ol>' +
+    if (ex) return '<details class="sw-how" open><summary>Same mistake again. Here is how.</summary><ol>' + h.steps.map(function (s, k) { return '<li>' + (k === stepHit(it, h.steps) ? '<b>' + esc(s) + '</b>' : esc(s)) + '</li>'; }).join('') + '</ol>' +
       '<p class="sw-ex"><b>Another one:</b> ' + esc(ex.text) + ' ' + esc(ex.why) + (ex.right ? ' It goes to <b>' + esc(ex.right) + '</b>' + (/[.?!]$/.test(ex.right) ? '' : '.') : '') + '</p></details>';
     return '<details class="sw-how"' + (t ? ' open' : '') + '><summary>' + (t ? 'Same mistake again. Here is how.' : 'How to do it') + '</summary><ol>' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       (t && h.exSent ? '<p class="sw-ex"><b>Example:</b> ' + esc(h.exSent) + ' ' + esc(h.exRest || '') + '</p>' : '') + '</details>'; }

@@ -394,7 +394,17 @@ const TEACH = {
 };
 /* the rule of a document: its why line with the document's own words taken out ("A list of three: a comma after hats." and
    "... after cups." are one rule). Two documents of one rule are the same mistake, and one is the example when it comes back (ingredient 11 d) */
-function ruleOf(lv, i) { const r = B.reveal(lv, i), own = new Set(), named = H.rule && H.rule(lv, r.why); if (named) return 'rule ' + named.id; const ws = t => String(t).toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+/* a level with no rule table: the How step the why line shares the most words with (one step, no tie), so the same rule is the same mistake */
+function guessStep(lv, i) {
+  if (!/^G\d/.test(lv)) return -1; const h = H.howTo(lv); if (!h || !h.steps || h.steps.length < 2) return -1;
+  const ws = t => String(t).toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(w => w.length > 1 && !/^(an|to|of|is|it|in|on|he|we|so|or|at|by|be|the|and|but|its|his|one|goes|comma|word|words|then|like|no|mistake)$/.test(w));
+  const why = new Set(ws(B.reveal(lv, i).why)); let best = -1, bn = 0, tie = false;
+  h.steps.forEach((st, k) => { const n = new Set(ws(st).filter(w => why.has(w))).size; if (n > bn) { bn = n; best = k; tie = false; } else if (n && n === bn) tie = true; });
+  return tie ? -1 : best;
+}
+function stepFor(lv, i) { const nm = H.rule && H.rule(lv, B.reveal(lv, i).why); return nm ? nm.step : guessStep(lv, i); }
+function ruleOf(lv, i) { const r = B.reveal(lv, i), own = new Set(), named = H.rule && H.rule(lv, r.why); if (named) return 'rule ' + named.id;
+  { const g = guessStep(lv, i); if (g >= 0) return 'step ' + g; } const ws = t => String(t).toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
   ws(r.shown + ' ' + (typeof r.fixed === 'string' ? r.fixed : '') + ' ' + (r.right || '')).forEach(w => own.add(w));
   return ws(r.why).filter(w => !own.has(w)).join(' '); }
 function sameRule(it) { if (!/^G\d/.test(it.lv)) return []; const k = ruleOf(it.lv, it.i), n = B.level(it.lv).count, o = []; for (let x = 0; x < n; x++) if (x !== it.i && ruleOf(it.lv, x) === k) o.push(x); return o; }
@@ -408,7 +418,7 @@ function teachFor(it) {
 function teachAgain(it, then) {
   R.teach = null; const run = R, h = teachFor(it), w = $('#why'); w.hidden = false; armed = false;
   const sr = sameRule(it), rvw = sr.length ? B.reveal(it.lv, sr[Math.floor(Math.random() * sr.length)]) : null;
-  const nm = H.rule && H.rule(it.lv, B.reveal(it.lv, it.i).why), sk = nm && h.steps === H.howTo(it.lv).steps ? nm.step : -1;
+  const sk = h.steps === H.howTo(it.lv).steps ? stepFor(it.lv, it.i) : -1;
   w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3><ol>' + h.steps.map((s, k) => '<li>' + (k === sk ? '<b>' + esc(s) + '</b>' : esc(s)) + '</li>').join('') + '</ol>' + (rvw ? '<p class="cf-ex"><b>Another one:</b> ' + esc(typeof rvw.fixed === 'string' ? rvw.fixed.replace(/ \/ /g, ' ') + ' ' : '') + esc(rvw.why) + '</p>' : (h.example ? '<p class="cf-ex">' + esc(h.example) + '</p>' : '')) +
     '<div class="cf-endbtns">' + go('Keep reading', 'keepon') + (FROM ? '<button class="cf-plain" id="relearn">Back to the lesson</button>' : '') + '</div>';
   S.speak('The same mistake again. Let\u2019s look at how. ' + h.steps.join(' '));
