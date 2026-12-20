@@ -93,7 +93,7 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 
 | Seat | Who | State |
 |---|---|---|
-| G-SKI | free | - |
+| G-SKI | session_01Ub8m75wP8Bo44KhBCJA47o, lock `claude/claim-math-finish-G-SKI`, 2026-12-20 | CLAIMED: reading Snowline, GREAT-GAMES, FOCUS-TRAINING; next: chapter 1 plan and the Builders' Yard lessons it takes. HANDOFF `docs/v2-all/pieces/G-SKI-HANDOFF.md` |
 | G-WATER | free | - |
 | G-MOTO | free | - |
 | L-K1 | free | - |
