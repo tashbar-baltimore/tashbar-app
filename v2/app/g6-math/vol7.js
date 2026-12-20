@@ -127,18 +127,18 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five mishloach manos boxes */
   var MY = [
-    { kind: 'pad', n: 94, max: 3, say: 'Box 1: paper to wrap it?', show: box(5, 3, 4), short: 'box 1 paper', why: '2 × (15 + 20 + 12) = <b>94</b> square inches.', pay: '94!' },
-    { kind: 'pad', n: 60, max: 3, say: 'Box 1: treats to fill it?', show: box(5, 3, 4), short: 'box 1 treats', why: '5 × 3 × 4 = <b>60</b> cubic inches.', pay: '60!' },
-    { kind: 'pad', n: 150, max: 3, say: 'Box 2, a cube: paper to wrap it?', show: box(5, 5, 5), short: 'box 2 paper', why: 'Six faces of 25: <b>150</b> square inches.', pay: '150!' },
-    { kind: 'pad', n: 45, max: 3, dec: false, say: 'Box 3: treats to fill it?', show: box(4.5, 2, 5), short: 'box 3 treats', why: '4.5 × 2 = 9. 9 × 5 = <b>45</b> cubic inches.', pay: '45!' },
-    { kind: 'pad', n: 3, max: 2, say: 'Box 4 holds 72 cubic inches. How high?', show: tell('Box 4 is 6 in long and 4 in wide.'), short: 'box 4 height', why: '6 × 4 = 24. 72 ÷ 24 = <b>3</b> in.', pay: '3 inches!' }
+    { kind: 'pad', n: 94, max: 3, say: 'Box 1: paper to wrap it?', show: box(5, 3, 4), short: 'box 1 paper', who: 'Box 1 paper', why: '2 × (15 + 20 + 12) = <b>94</b> square inches.', pay: '94!' },
+    { kind: 'pad', n: 60, max: 3, say: 'Box 1: treats to fill it?', show: box(5, 3, 4), short: 'box 1 treats', who: 'Box 1 treats', why: '5 × 3 × 4 = <b>60</b> cubic inches.', pay: '60!' },
+    { kind: 'pad', n: 150, max: 3, say: 'Box 2, a cube: paper to wrap it?', show: box(5, 5, 5), short: 'box 2 paper', who: 'Box 2 paper', why: 'Six faces of 25: <b>150</b> square inches.', pay: '150!' },
+    { kind: 'pad', n: 45, max: 3, dec: false, say: 'Box 3: treats to fill it?', show: box(4.5, 2, 5), short: 'box 3 treats', who: 'Box 3 treats', why: '4.5 × 2 = 9. 9 × 5 = <b>45</b> cubic inches.', pay: '45!' },
+    { kind: 'pad', n: 3, max: 2, say: 'Box 4 holds 72 cubic inches. How high?', show: tell('Box 4 is 6 in long and 4 in wide.'), short: 'box 4 height', who: 'Box 4 height', why: '6 × 4 = 24. 72 ÷ 24 = <b>3</b> in.', pay: '3 inches!' }
   ], mi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Five boxes', run: function bigRun(sc) {
     var hd = G4.bigHead(PIC.gift, 'A wrapped box tied with a ribbon', 'Pack and wrap the boxes.'); window.__big = { ask: true }; STAGE.item();
-    PV.ask(sc, Object.assign({}, MY[mi]), 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: MY[mi].say.split(':')[0], slip: String(MY[mi].n) }); mi++; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
+    PV.ask(sc, Object.assign({}, MY[mi]), 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: MY[mi].who, slip: String(MY[mi].n) }); mi++; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: box(2, 3, 4) + G4.oopsShow(PIC.tzvi, 'Tzvi', 'Paper: 2 × 3 × 4 = 24 ?'),
+    PV.ask(sc, { kind: 'pick', say: 'Paper to wrap it. What went wrong?', show: box(2, 3, 4) + G4.oopsShow(PIC.tzvi, 'Tzvi', '2 × 3 × 4 = 24 ?'),
       opts: ['He found the volume. Add the six faces.', 'He must add the sides: 2 + 3 + 4 = 9.', 'Nothing. 24 square inches is the right answer.'], right: 0, n: 'volume, not surface area',
       why: '2 × 3 × 4 is what fills it. Paper covers six faces.', pay: 'Cover means faces!' }, 'learn', function () {
       PV.ask(sc, { kind: 'pad', n: 52, max: 2, say: 'Fix it. Surface area?', show: box(2, 3, 4), short: 'fix', why: '6 + 8 + 12 = 26. 2 × 26 = <b>52</b>.' }, 'learn', PV.go);

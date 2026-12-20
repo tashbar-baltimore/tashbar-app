@@ -104,7 +104,7 @@
     PV.ask(sc, { kind: 'pad', n: 75, max: 2, say: 'Warm-up! Change it to a percent.', show: B('3/4 = ' + Q + '%'), short: '3/4 to %', why: '3/4 = 75/100 = <b>75%</b>.' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the chance', run: function (sc) {
-    G4.worked(sc, 'Chance = <em>ways it can happen</em> ÷ all the ways.', [bag({ red: 2, blue: 3 }), B('2 red'), B('5 tiles in all'), B('2/5')],
+    G4.worked(sc, 'Chance: <em>ways it happens</em> ÷ all ways.', [bag({ red: 2, blue: 3 }), B('2 red'), B('5 tiles in all'), B('2/5')],
       ['A bag: 2 red and 3 blue tiles.', 'Ways to get red: 2.', 'All the ways: 5.', 'The chance of red is 2/5.'], 'Chance = the ways it can happen ÷ all the ways.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: 0 to 1', run: function (sc) {
@@ -133,7 +133,7 @@
     { kind: 'pad', n: 3, max: 1, say: 'Step 1: chance of not shin? Fill in the top.', show: B('<span style="font-size:.8em">' + Q + '/4</span>'), short: 'not shin', why: 'Nun, gimmel, hei: 3 of 4. <b>3/4</b>.', pay: '3/4!' },
     { kind: 'pad', n: 16, max: 2, say: 'Step 2: two dreidels. How many outcomes?', show: tell('Zeidy and Yehuda each spin a dreidel.'), short: 'outcomes', why: '4 × 4 = <b>16</b>.', pay: '16!' },
     { kind: 'pad', n: 16, max: 2, say: 'Step 3: chance both are nun? Fill in the bottom.', show: B('<span style="font-size:.8em">1/' + Q + '</span>'), short: 'both nun', why: 'ננ is 1 of 16: <b>1/16</b>.', pay: '1/16!' },
-    { kind: 'pad', n: 7, max: 1, say: 'Step 4: how many have at least one hei?', show: table(), short: 'one hei', why: '4 in its row, 4 in its column, הה counted once: <b>7</b>.', pay: '7!' },
+    { kind: 'pad', n: 7, max: 1, say: 'Step 4: how many show a hei?', show: table(), short: 'one hei', why: '4 in its row, 4 in its column, הה counted once: <b>7</b>.', pay: '7!' },
     { kind: 'pad', n: 20, max: 2, say: 'Step 5: 80 spins. About how many gimmels?', show: tell('Zeidy spins one dreidel 80 times.'), short: '80 spins', why: '80 ÷ 4 = <b>20</b>.', pay: '20!' }
   ], mi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Chanukah night', run: function bigRun(sc) {
@@ -157,6 +157,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Chance = <em>ways it can happen</em> ÷ all the ways.', pic: PIC.scene, alt: PIC.alt, title: 'Your Chanukah night', home: 'Toss a coin 20 times. Count the heads. Is it about 10?' }, bx);
+  G4.done(S, { say: 'Chance: <em>ways it happens</em> ÷ all ways.', pic: PIC.scene, alt: PIC.alt, title: 'Your Chanukah night', home: 'Toss a coin 20 times. Count the heads. Is it about 10?' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-prob7', skill: 'I can find the chance of an event, and count the outcomes of two events.', builds: 'Level 6: fractions, decimals and percents', grower: { label: 'Spins', slots: 40 }, screens: S }); });
 })();

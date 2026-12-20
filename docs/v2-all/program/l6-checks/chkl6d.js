@@ -82,10 +82,10 @@ function checkItem(it) {
   if (/How many outcomes in all/.test(say) && (m = txt.match(/^Spin or toss (.*) and (.*)\.$/))) { const A = SIZE(m[1]), B2 = /another one/.test(m[2]) ? A : SIZE(m[2]); return key(A * B2); }
   if ((m = txt.match(/Spin or toss a (\w+(?: cube)?) and a (\w+(?: cube)?)\. You want/))) return key(SIZE(m[1]) * SIZE(m[2]));
   const tb = tableOf(show);
-  if (tb && (m = say.match(/How many: (.*)\?$|How many outcomes|at least one (\w+)/))) { if (tb.length !== 16 || new Set(tb).size !== 16) return fail(it, 'table not 16 different');
+  if (tb && (m = say.match(/How many: (.*)\?$|How many outcomes|at least one (\w+)|show a (\w+)/))) { if (tb.length !== 16 || new Set(tb).size !== 16) return fail(it, 'table not 16 different');
     const e = say; let f;
     if (/both land the same/.test(e)) f = s => s[0] === s[1];
-    else if ((m = e.match(/at least one (?:is )?(\w+)/))) { const L = LET[m[1]]; f = s => s.includes(L); }
+    else if ((m = e.match(/at least one (?:is )?(\w+)|show a (\w+)/))) { const L = LET[m[1] || m[2]]; f = s => s.includes(L); } else if (0) { const L = LET[m[1]]; f = s => s.includes(L); }
     else if ((m = e.match(/neither is (\w+)/))) { const L = LET[m[1]]; f = s => !s.includes(L); }
     else if ((m = e.match(/the first is (\w+)/))) { const L = LET[m[1]]; f = s => s[0] === L; }
     else if (/outcomes/.test(e)) f = () => true;
@@ -100,7 +100,7 @@ function checkItem(it) {
   if ((m = say.match(/^Which graph shows x (\S) (−?\d+)\?$/))) { const op = m[1], a = sgn(m[2]); return one(it, it.opts.map((o, i) => NL[i] && NL[i].op === op && NL[i].a === a && o === 'Graph ' + 'ABC'[i]), 'graph'); }
   if (/Which number makes it true/.test(say) && (m = txt.match(/^x (\S) (−?\d+)$/))) return one(it, it.opts.map(o => holds(m[1], sgn(o), sgn(m[2]))), 'solution');
   if (/Which one says it|Which one\?$/.test(say)) { const W = [['more than', '>'], ['at least', '≥'], ['less than', '<'], ['at most', '≤']].find(w => txt.includes(w[0]) || say.includes(w[0]));
-    const n = (txt.match(/(\d+) (?:years|boys|feet|hours)/) || say.match(/at least (\d+) mile/) || [])[1]; return one(it, it.opts.map(o => o === 'x ' + W[1] + ' ' + n), 'words'); }
+    const n = (txt.match(/(\d+) (?:years|boys|feet|hours|mile)/) || [])[1]; return one(it, it.opts.map(o => o === 'x ' + W[1] + ' ' + n), 'words'); }
   const PT = ptsOf(show);
   if (/^Where is/.test(say) && PT.length === 1) return one(it, it.opts.map(o => { const p = P(o); return p && p[0] === PT[0][0] && p[1] === PT[0][1]; }), 'name point');
   if (/Which quadrant/.test(say)) { const p = P(strip((show.match(/<div class="num"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || '')) || (/\(−2, 3\)/.test(say) ? [-2, 3] : null); if (!p) return fail(it, 'no point');
