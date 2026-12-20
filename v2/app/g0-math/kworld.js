@@ -53,7 +53,7 @@
   /* LOOK: n pieces in a shape on the blanket; he taps how many (no counting one by one needed) */
   K.look = function (n, o) { o = o || {}; var src = o.src || K.APPLE, shape = o.shape || 'die', hi = o.hi || 5;
     var it = { kind: 'kwlook', q: ++Q, act: true, drawn: 1, n: n, say: o.say || 'How many? Look!', short: o.short || 'look ' + n, why: o.why || 'There are <b>' + n + '</b>. ' + (n > 3 && shape === 'die' ? 'It looks like ' + (n === 4 ? '2 and 2' : n === 5 ? '4 and 1 in the middle' : 'two rows of 3') + '.' : '') };
-    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + nums(o.lo || 1, hi));
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + nums(o.lo == null ? 1 : o.lo, hi));
       K.draw({ boxes: [K.ONE], pieces: pieces(K.place(shape, n, K.ONE), src) });
       $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === n, +b.dataset.kn, b, it.why); }; }); };
     it.auto = function (wrong) { pressNum(wrong ? (n === hi ? n - 1 : n + 1) : n); };
@@ -62,7 +62,7 @@
   K.count = function (n, o) { o = o || {}; var src = o.src || K.APPLE, shape = o.shape || 'scatter', hi = o.hi || 10;
     var it = { kind: 'kwcount', q: ++Q, act: true, drawn: 1, n: n, say: o.say || 'Touch each one. How many?', short: o.short || 'count ' + n, why: o.why || 'Touch each one once: 1 to ' + n + '. There are <b>' + n + '</b>.' };
     it.draw = function (sc, head, finish, quiet) { var tags = {}, k = 0, sp = K.place(shape, n, K.ONE);
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">' + (quiet ? '' : 'Touch each one. Then tap the number.') + '</div>' + nums(o.lo || 1, hi));
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">' + (quiet ? '' : 'Touch each one. Then tap the number.') + '</div>' + nums(o.lo == null ? 1 : o.lo, hi));
       var draw = function () { K.draw({ boxes: [K.ONE], pieces: pieces(sp, src, { tap: true }).map(function (p, i) { if (tags[i]) p.tag = tags[i]; return p; }) });
         $$('[data-kp]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.kp; if (tags[i]) { PV.info('You counted that one.'); return; } tags[i] = ++k; STAGE.tone([[500 + k * 40, .05, .08, 'triangle']]); STAGE.speak(String(k)); draw(); }; }); };
       draw(); $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === n, +b.dataset.kn, b, it.why); }; }); };
@@ -74,7 +74,7 @@
     it.draw = function (sc, head, finish, quiet) { var c = 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="kwok">Done</button></div>');
       var sp = K.place(max > 5 ? 'frame' : 'row', max, K.ONE);
-      var draw = function () { K.draw({ boxes: [K.ONE], pieces: pieces(sp.slice(0, c), src, { tap: true }), pile: { src: src, x: 90, y: 72, w: 11 } });
+      var draw = function () { K.draw({ boxes: [K.ONE], pieces: pieces(sp.slice(0, c), src, { tap: true }), pile: { src: src, x: 90, y: 74, w: 13 } });
         $('#rl').textContent = quiet ? '' : (c ? String(c) : 'Tap the big one to put one.');
         $('#kwpile').onclick = function () { if (c >= max) { PV.info('The blanket is full.'); return; } c++; STAGE.tone([[500 + c * 40, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String(c)); draw(); };
         $$('[data-kp]').forEach(function (b) { b.onclick = function () { c--; draw(); }; }); };
@@ -104,7 +104,7 @@
     it.auto = function (wrong) { if (wrong) { var w = s + d * 2; if (w < 1 || w > 10) w = s; $('[data-kp="' + (w - 1) + '"]').click(); return; } list.forEach(function (v) { $('[data-kp="' + (v - 1) + '"]').click(); }); };
     return it; };
   /* MORE: two blankets; he taps the one with more (o.fewer: the one with fewer) */
-  K.more = function (a, b, o) { o = o || {}; var src = o.src || K.DUCK, fewer = !!o.fewer, ans = fewer ? (a < b ? 0 : 1) : (a > b ? 0 : 1);
+  K.more = function (a, b, o) { o = o || {}; var src = o.src || K.DUCK, fewer = !!o.fewer, ans = o.find != null ? (a === o.find ? 0 : 1) : fewer ? (a < b ? 0 : 1) : (a > b ? 0 : 1);
     var it = { kind: 'kwmore', q: ++Q, act: true, drawn: 1, n: ans, a: a, b: b, say: o.say || (fewer ? 'Which blanket has fewer?' : 'Which blanket has more?'), short: o.short || a + ' or ' + b,
       why: o.why || (a + ' and ' + b + '. ' + Math.max(a, b) + ' is more. ' + Math.min(a, b) + ' is fewer. Tap the one with <b>' + (fewer ? Math.min(a, b) : Math.max(a, b)) + '</b>.') };
     it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + '<div class="runline">Tap a blanket.</div>');
