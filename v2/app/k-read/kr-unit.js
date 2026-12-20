@@ -98,7 +98,7 @@
     /* the other sounds of a sort or a find: the letters taught before, then any (never the same sound) */
     var ok2 = function (x) { return KEY[x] && FIRST[x] && FIRST[x].length >= 2; };   /* a pile needs its key picture and two pictures */
     var others = function (s) { var o = KN.filter(function (x) { return x !== s && ok2(x); }); return o.length ? o : ['m', 't', 'b', 'd', 'p', 'n'].filter(function (x) { return x !== s; }); };
-    var BAN = ['soup', 'noodles', 'cap', 'bun', 'dish', 'mitten', 'cup', 'top', 'faucet', 'cupcake'];   /* pictures a boy may name another way (reviews kread-rev1, rev2: cup is a mug, top a dreidel, faucet a tap): never a card */
+    var BAN = ['soup', 'noodles', 'cap', 'bun', 'dish', 'mitten', 'cup', 'top', 'faucet', 'cupcake', 'alligator'];   /* pictures a boy may name another way (reviews kread-rev1, rev2: cup is a mug, top a dreidel, faucet a tap): never a card */
     Object.keys(FIRST).forEach(function (x) { FIRST[x] = FIRST[x].filter(function (w) { return BAN.indexOf(w) < 0; }); }); Object.keys(CLAP).forEach(function (x) { CLAP[x] = CLAP[x].filter(function (w) { return BAN.indexOf(w) < 0; }); });
     var notStart = function (s, n) { var pool = []; Object.keys(FIRST).forEach(function (x) { if (x !== s) pool = pool.concat(FIRST[x].filter(function (w) { return BAN.indexOf(w) < 0; })); }); return shuffle(pool).slice(0, n); };
 
