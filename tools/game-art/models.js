@@ -226,6 +226,18 @@ const MODELS = {
     const blades = merge(box(-0.07, -1.05, -0.03, 0.07, 1.05, 0.03, C.woodDark), move(along(cyl(0.14, 0.02, 0.3, 8, C.gold)), 0, 0, 0));
     return { parts: [P('plane', merge(body, cowl, stripe, cab, wing, tips, strut(-1), strut(1), tailH, fin, wheel(-0.9), wheel(0.9), legs, tailWheel)), P('prop', tex(blades, 'game-tex-planks', 0.5), [0, 0.95, z0 + 5.25])] };
   },
+  /* The Valley Flight: a supply crate on a parachute. Parts: crate (stands on y = 0) and chute (the canopy and its cords, so a game
+     can fold it away when the crate lands). */
+  'game-crate-chute-2': () => {
+    const crate = tex(merge(box(-0.9, 0, -0.9, 0.9, 1.4, 0.9, C.wood), ...[0.15, 1.15].map(y => box(-0.93, y, -0.93, 0.93, y + 0.12, 0.93, C.woodDark)), box(-0.93, 0, -0.93, -0.8, 1.4, -0.8, C.woodDark), box(0.8, 0, -0.93, 0.93, 1.4, -0.8, C.woodDark), box(-0.93, 0, 0.8, -0.8, 1.4, 0.93, C.woodDark), box(0.8, 0, 0.8, 0.93, 1.4, 0.93, C.woodDark)), 'game-tex-planks', 0.8);
+    const dome = G(), n = 12, R = 2.6, H = 1.3, y0 = 5.2, wc = col(C.shirt), rc = col(C.red);
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = (i + 1) / n * Math.PI * 2, cc = i % 2 ? wc : rc;
+      const p0 = [Math.cos(a) * R, y0, Math.sin(a) * R], p1 = [Math.cos(b) * R, y0, Math.sin(b) * R], m0 = [Math.cos(a) * R * 0.7, y0 + H * 0.75, Math.sin(a) * R * 0.7], m1 = [Math.cos(b) * R * 0.7, y0 + H * 0.75, Math.sin(b) * R * 0.7], top = [0, y0 + H, 0];
+      quad(dome, p0, m0, m1, p1, shade(cc, 0.95)); quad(dome, p0, p1, m1, m0, shade(cc, 0.8)); tri(dome, m0, top, m1, shade(cc, 1.05)); tri(dome, m0, m1, top, shade(cc, 0.85)); }
+    const cords = merge(...[0, 1, 2, 3].map(k => { const a = k * Math.PI / 2 + Math.PI / 4, x = Math.cos(a), z = Math.sin(a);
+      return xf(box(-0.02, 0, -0.02, 0.02, 1, 0.02, C.slate), v => [x * 0.85 + (x * R * 0.95 - x * 0.85) * v[1] + v[0], 1.4 + (y0 - 1.4) * v[1], z * 0.85 + (z * R * 0.95 - z * 0.85) * v[1] + v[2]]); }));
+    return { parts: [P('crate', crate), P('chute', tex(merge(dome), 'game-tex-cloth-white', 1.2), [0, 0, 0], [P('cords', cords)])] };
+  },
   /* the boy (him, the player): 1.4 m, a kippah, a white long-sleeved shirt, tzitzis strings, dark trousers. Parts: head, armL, armR, legL, legR */
   'game-boy': () => person({ h: 1.0, shirt: C.shirt, pants: C.pants, kippah: true }),
   /* the guide (a rebbe): 1.8 m, a black hat, a beard, a dark suit, white shirt */
