@@ -120,22 +120,49 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | hook set:b1:5 | Kometz and Pasach: no dot | Kometz and Pasach: no dot! | yes |
 | hook n:closed | A letter at the end | The last letter closes it! | yes |
 | hook n:quiet | Quiet letters at the end | Quiet letters at the end. Shhh! | yes |
+| hook set:b1:words | First real words | Real words! You can read them! |  |
 | hook n:chirik | Meet Chirik | Chirik: one little dot. ee! | yes |
+| hook set:b2:2 | Chirik: Yud to Tuf | Chirik: Yud to Tuf! | yes |
 | hook n:yud | The helper Yud | A Yud that just helps! | yes |
+| hook set:b2:words | Words with Chirik | More real words! You can read them! |  |
 | hook check:tower | The Tower door | Read these. The Tower opens! |  |
-| hook n:segol | Meet Segol | Segol is three eggs: eh! | yes |
-| hook n:tzeirei | Meet Tzeirei | Tzeirei: two eggs. ay! | yes |
+| hook n:tzeirei+segol | Meet Tzeirei and Segol | Tzeirei says ay. Segol says eh! | yes |
+| hook set:b3:2 | Tzeirei and Segol: Yud to Tuf | Tzeirei and Segol: Yud to Tuf! | yes |
+| hook set:b3:words | Words with Tzeirei and Segol | Real words! The helper Yud after Tzeirei too! | yes |
 | hook check:tower2 | The Tower Garden gate | Show me eh and ay! | yes |
 | hook n:cholam | Meet Cholam | Cholam: a dot up high. o! | yes |
+| hook set:b4:2 | Cholam: Yud to Tuf | Cholam: Yud to Tuf! | yes |
 | hook n:cholamvav | Vov with a dot on top | A Vov with a dot on top: o! | yes |
-| hook n:kubutz | Meet Kubutz | Kubutz slides down. oo! | yes |
-| hook n:shuruk | Meet Shuruk | A dot in the Vov: oo! | yes |
+| hook n:kubutz+shuruk | Meet Kubutz and Shuruk | Kubutz and Shuruk both say oo! | yes |
+| hook set:b6:2 | Kubutz and Shuruk: Yud to Tuf | Kubutz and Shuruk: Yud to Tuf! | yes |
+| hook set:b6:words | Words with every nekudah | Real words with every nekudah! | yes |
 | hook check:tower3 | The Tower top | Read from the tower top! | yes |
 | hook n:sheva | Meet Sheva | Sheva: a tiny, quick sound. | yes |
+| hook n:chataf | Chataf | Chataf: a quick nekudah! | yes |
+| hook c:א+ב | Every nekudah: Alef and Beis | Alef and Beis with every nekudah! | yes |
+| hook c:ג | Every nekudah: Gimmel | Gimmel with every nekudah! | yes |
+| hook c:ד | Every nekudah: Daled | Daled with every nekudah! | yes |
+| hook c:ה | Every nekudah: Hei | Hei with every nekudah! | yes |
+| hook c:ו | Every nekudah: Vov | Vov with every nekudah! | yes |
+| hook c:ז | Every nekudah: Zayin | Zayin with every nekudah! | yes |
+| hook c:ח | Every nekudah: Ches | Ches with every nekudah! | yes |
+| hook c:ט | Every nekudah: Tes | Tes with every nekudah! | yes |
+| hook c:י | Every nekudah: Yud | Yud with every nekudah! | yes |
+| hook c:כ | Every nekudah: Kaf | Kaf with every nekudah! | yes |
+| hook c:ל | Every nekudah: Lamed | Lamed with every nekudah! | yes |
+| hook c:מ | Every nekudah: Mem | Mem with every nekudah! | yes |
+| hook c:נ | Every nekudah: Nun | Nun with every nekudah! | yes |
+| hook c:ס | Every nekudah: Samech | Samech with every nekudah! | yes |
+| hook c:ע | Every nekudah: Ayin | Ayin with every nekudah! | yes |
+| hook c:פ | Every nekudah: Pei | Pei with every nekudah! | yes |
+| hook c:צ | Every nekudah: Tzadik | Tzadik with every nekudah! | yes |
+| hook c:ק | Every nekudah: Kuf | Kuf with every nekudah! | yes |
+| hook c:ר | Every nekudah: Reish | Reish with every nekudah! | yes |
+| hook c:ש | Every nekudah: Shin | Shin with every nekudah! | yes |
+| hook c:ת | Every nekudah: Tuf | Tuf with every nekudah! | yes |
 | hook n:sheva2 | The quiet Sheva | Sheva stops the beat! | yes |
 | hook n:kaf-sheva | Chaf at the end with a Sheva | Chaf at the end: ch! | yes |
 | hook check:bridge | Across the bridge | Long words! Cross the bridge! | yes |
-| hook n:chataf | Chataf | Chataf: a quick nekudah! | yes |
 | hook n:endpasach | Pasach at the end | Pasach at the end comes first: roo-ach! | yes |
 | hook n:dagesh | The dot that works twice | A dot that works twice! |  |
 | hook n:katan | Kometz Katan | A secret: sometimes Kometz says o. | yes |

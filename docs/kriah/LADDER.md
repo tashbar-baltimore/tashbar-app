@@ -161,6 +161,10 @@ About 109 steps (some are short). Shema's first line (with ה׳) stays the natur
 - Land 5 today: `n:cholam` (a set: Alef to Tes, no Vov: וֹ is the Vov-vowel), `set:b4:2`, `n:cholamvav`, `n:kubutz+shuruk` (a set,
   Alef to Tes), `set:b6:2` (no Pei with a dot: "poo" alone is never a card), `set:b6:words`, `check:tower3`. `cmp:וֹ+וּ` is not built:
   the pick cards "Which one says oo?" (וּ beside וֹ) in the Kubutz-Shuruk lists do that job.
+- Land 6 today: `n:sheva`, `n:chataf` (both with names under the letters), then **Part C**: `c:א+ב`, `c:ג` ... `c:ת` (21 lessons:
+  Alef sits in the Beis lesson, since no word is made of Alef alone; each: the letter with every nekudah in mixed order, then open words
+  of it and the letters before it, real where one exists, made-up otherwise; a Vov never has Cholam, Kubutz or Shuruk as a letter),
+  then `n:sheva2`, `n:kaf-sheva`, `check:bridge` (Part D/E/G moves come next). Part C teaches nothing new, so the checkup asks no card for it.
 - The checkup asks one card a set (a strong reader to the Chumash: 86 cards; the sim cap is now 90, see sim-system.js).
 - A Part's end check is its "Read to me" (plan section 7): every card is already marked Right / Not yet by a grown-up and no path
   marks a reading by itself, so no separate `listen:` lessons were added (they would make each Part a lesson longer for the same thing). Lands 4-9 are the old course, unchanged, until their part is built.

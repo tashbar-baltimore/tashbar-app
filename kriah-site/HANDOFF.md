@@ -68,7 +68,9 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   nekudah coming back (as its o.fixed already did).
 - Also done: steps 7-8: `n:sheva` and `n:chataf` (moved to land 6) show names under the letters (s.names); no `set:b7:2`
   (a Sheva beat alone is not a sound to drill letter by letter; the Sheva lists already read it with many letters).
-- Next (exact): Part C (`c:` lessons, land 6, after `n:chataf`: one letter a lesson, Alef in the Beis step), then
+- Also done: Part C (21 `c:` lessons, see LADDER). Lists made by a one-time generator (not kept; rules in LADDER), checked by
+  check-items; rebbe to look at the made-up words.
+- Next (exact): Part D (closed endings, 9 steps; move `n:closed` from land 3), then
   (`listen:A` at the Golden Gate); Chirik / Tzeirei-Segol / Cholam / Kubutz-Shuruk sets; then C, D (move `n:closed` to land 7), E, F, H.
 - Decided: the plan (HoS 12-20) replaces "reading with Kometz from lesson 1" (12-17); Part G stays as built (siddur needs it), rebbe confirms.
 - Open: `n:closed` sits in land 3 until Part D. Library Kometz books open at `n:quiet`. rules.test needs @firebase/rules-unit-testing (not here).

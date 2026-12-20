@@ -1847,6 +1847,804 @@ const ITEMS = {
     {"show":"דְּטָת","say":"d'taws","kind":"made"}
   ],
  },
+ "c:א+ב": {
+  ido: [
+    {"parts":["בּ","ַ"],"partsSay":["b","ah"],"show":"בַּ","say":"bah","kind":"beat"},
+    {"parts":["baw"],"show":"בָּא","say":"baw","kind":"real","mean":"came","real":true},
+    {"parts":["ee","veh"],"show":"אִבֶ","say":"ee-veh","kind":"made"}
+  ],
+  wedo: [
+    {"show":"בֹּ  בַּ  בֻּ  בֵּ","say":"bo bah boo bay","kind":"row"},
+    {"show":"בֻּאוּ","say":"boo-oo","kind":"made"},
+    {"show":"בּוֹאוֹ","say":"bo-o","kind":"made"}
+  ],
+  youdo: [
+    {"show":"אוּ  אִ  אֶ  אָ","say":"oo ee eh aw","kind":"row"},
+    {"show":"בּוֹ  בֵּ  בַּ  בֹּ","say":"bo bay bah bo","kind":"row"},
+    {"show":"אוֹבוֹ","say":"o-vo","kind":"made"},
+    {"show":"אִבַ","say":"ee-vah","kind":"made"},
+    {"show":"אוֹבָ","say":"o-vaw","kind":"made"},
+    {"show":"אֵבִ","say":"ay-vee","kind":"made"},
+    {"show":"אוֹבֻ","say":"o-voo","kind":"made"},
+    {"show":"אֵבֻ","say":"ay-voo","kind":"made"}
+  ],
+  check: [
+    {"show":"בֶּ  בֻּ  בִּ  בּוּ","say":"beh boo bee boo","kind":"row"},
+    {"show":"אוּבִ","say":"oo-vee","kind":"made"},
+    {"show":"אֶבֵ","say":"e-vay","kind":"made"},
+    {"show":"אוּבֶ","say":"oo-veh","kind":"made"},
+    {"show":"אֶבֶ","say":"e-veh","kind":"made"},
+    {"show":"אוּבֹ","say":"oo-vo","kind":"made"}
+  ],
+  check2: [
+    {"show":"אָ  אֹ  אֵ  אֶ","say":"aw o ay eh","kind":"row"},
+    {"show":"אֶבָ","say":"e-vaw","kind":"made"},
+    {"show":"אִבוֹ","say":"ee-vo","kind":"made"},
+    {"show":"אַבֹ","say":"a-vo","kind":"made"},
+    {"show":"אֵבוּ","say":"ay-voo","kind":"made"},
+    {"show":"אָבִ","say":"aw-vee","kind":"made"}
+  ]
+ },
+ "c:ג": {
+  ido: [
+    {"parts":["גּ","ֶ"],"partsSay":["(quiet)","eh"],"show":"גֶּ","say":"geh","kind":"beat"},
+    {"parts":["ee","gaw"],"show":"אִגָ","say":"ee-gaw","kind":"made"},
+    {"parts":["go","vaw"],"show":"גּוֹבָ","say":"go-vaw","kind":"made"}
+  ],
+  wedo: [
+    {"show":"גֻּ  גֶּ  גּוּ  גִּ","say":"goo geh goo gee","kind":"row"},
+    {"show":"גִּבֶ","say":"gee-veh","kind":"made"},
+    {"show":"בּוֹגוֹ","say":"bo-go","kind":"made"}
+  ],
+  youdo: [
+    {"show":"גּוֹ  גַּ  גֹּ","say":"go gah go","kind":"row"},
+    {"show":"גָּ  גִּ  גֶּ  גֻּ","say":"gaw gee geh goo","kind":"row"},
+    {"show":"אוֹגוּ","say":"o-goo","kind":"made"},
+    {"show":"גַּבוֹ","say":"ga-vo","kind":"made"},
+    {"show":"גּוֹאוּ","say":"go-oo","kind":"made"},
+    {"show":"גּוֹבוֹ","say":"go-vo","kind":"made"},
+    {"show":"גֻּאוֹ","say":"goo-o","kind":"made"},
+    {"show":"אֵגֹ","say":"ay-go","kind":"made"}
+  ],
+  check: [
+    {"show":"גַּ  גֻּ  גִּ","say":"gah goo gee","kind":"row"},
+    {"show":"גּוּבִ","say":"goo-vee","kind":"made"},
+    {"show":"גִּבַ","say":"gee-vah","kind":"made"},
+    {"show":"גַּבוּ","say":"ga-voo","kind":"made"},
+    {"show":"אֻגוֹ","say":"oo-go","kind":"made"},
+    {"show":"אֶגַ","say":"e-gah","kind":"made"}
+  ],
+  check2: [
+    {"show":"גּוֹ  גַּ  גֹּ","say":"go gah go","kind":"row"},
+    {"show":"גּוּבֹ","say":"goo-vo","kind":"made"},
+    {"show":"גֶּבֵ","say":"ge-vay","kind":"made"},
+    {"show":"בּוֹגָ","say":"bo-gaw","kind":"made"},
+    {"show":"אַגֻ","say":"a-goo","kind":"made"},
+    {"show":"גֶּבֶ","say":"ge-veh","kind":"made"}
+  ]
+ },
+ "c:ד": {
+  ido: [
+    {"parts":["דּ","ֵ"],"partsSay":["(quiet)","ay"],"show":"דֵּ","say":"day","kind":"beat"},
+    {"parts":["daw","gaw"],"show":"דָּגָה","say":"daw-gaw","kind":"real","mean":"a fish","real":true},
+    {"parts":["do","vah"],"show":"דּוֹבַ","say":"do-vah","kind":"made"}
+  ],
+  wedo: [
+    {"show":"דּוּ  דֵּ  דּוֹ","say":"doo day do","kind":"row"},
+    {"show":"דּוֹגֶ","say":"do-geh","kind":"made"},
+    {"show":"אִדַ","say":"ee-dah","kind":"made"}
+  ],
+  youdo: [
+    {"show":"דָּ  דֻּ  דִּ  דֶּ","say":"daw doo dee deh","kind":"row"},
+    {"show":"דַּ  דֹּ  דֵּ  דּוּ","say":"dah do day doo","kind":"row"},
+    {"show":"דִּבֵ","say":"dee-vay","kind":"made"},
+    {"show":"דִּגִ","say":"dee-gee","kind":"made"},
+    {"show":"בֹּדוּ","say":"bo-doo","kind":"made"},
+    {"show":"דּוֹאוֹ","say":"do-o","kind":"made"},
+    {"show":"דַּאוּ","say":"da-oo","kind":"made"},
+    {"show":"דּוּגוּ","say":"doo-goo","kind":"made"}
+  ],
+  check: [
+    {"show":"דִּ  דּוֹ  דֻּ  דָּ","say":"dee do doo daw","kind":"row"},
+    {"show":"דֹּגוֹ","say":"do-go","kind":"made"},
+    {"show":"אוֹדוֹ","say":"o-do","kind":"made"},
+    {"show":"גּוּדוּ","say":"goo-doo","kind":"made"},
+    {"show":"דּוֹבָ","say":"do-vaw","kind":"made"},
+    {"show":"אֵדֻ","say":"ay-doo","kind":"made"}
+  ],
+  check2: [
+    {"show":"דֶּ  דּוּ  דֹּ  דִּ","say":"deh doo do dee","kind":"row"},
+    {"show":"גּוֹדֶ","say":"go-deh","kind":"made"},
+    {"show":"אוּדִ","say":"oo-dee","kind":"made"},
+    {"show":"דִּבֶ","say":"dee-veh","kind":"made"},
+    {"show":"דֵּגָ","say":"day-gaw","kind":"made"},
+    {"show":"דֵּבוֹ","say":"day-vo","kind":"made"}
+  ]
+ },
+ "c:ה": {
+  ido: [
+    {"parts":["ה","ִ"],"partsSay":["h","ee"],"show":"הִ","say":"hee","kind":"beat"},
+    {"parts":["haw","yaw"],"show":"הָיָה","say":"haw-yaw","kind":"real","mean":"it was","real":true},
+    {"parts":["ho","veh"],"show":"הוֹבֶ","say":"ho-veh","kind":"made"}
+  ],
+  wedo: [
+    {"show":"הוֹ  הִ  הָ  הֻ","say":"ho hee haw hoo","kind":"row"},
+    {"show":"הוֹדִ","say":"ho-dee","kind":"made"},
+    {"show":"הִבִ","say":"hee-vee","kind":"made"}
+  ],
+  youdo: [
+    {"show":"הַ  הוּ  הֹ  הֵ","say":"hah hoo ho hay","kind":"row"},
+    {"show":"הֶ  הֻ  הִ  הוֹ","say":"heh hoo hee ho","kind":"row"},
+    {"show":"הִגֹ","say":"hee-go","kind":"made"},
+    {"show":"הִדֻ","say":"hee-doo","kind":"made"},
+    {"show":"בֹּהוֹ","say":"bo-ho","kind":"made"},
+    {"show":"הוּבוּ","say":"hoo-voo","kind":"made"},
+    {"show":"הוּגוֹ","say":"hoo-go","kind":"made"},
+    {"show":"דֶּהוּ","say":"de-hoo","kind":"made"}
+  ],
+  check: [
+    {"show":"הֹ  הָ  הוּ  הַ","say":"ho haw hoo hah","kind":"row"},
+    {"show":"בּוּהוּ","say":"boo-hoo","kind":"made"},
+    {"show":"הֵאוּ","say":"hay-oo","kind":"made"},
+    {"show":"הָגוּ","say":"haw-goo","kind":"made"},
+    {"show":"גּוּהוֹ","say":"goo-ho","kind":"made"},
+    {"show":"הוֹבַ","say":"ho-vah","kind":"made"}
+  ],
+  check2: [
+    {"show":"הֵ  הוֹ  הֻ  הֹ","say":"hay ho hoo ho","kind":"row"},
+    {"show":"הוּדָ","say":"hoo-daw","kind":"made"},
+    {"show":"הִבֵ","say":"hee-vay","kind":"made"},
+    {"show":"הֵגַ","say":"hay-gah","kind":"made"},
+    {"show":"הֵדֶ","say":"hay-deh","kind":"made"},
+    {"show":"בֹּהוּ","say":"bo-hoo","kind":"made"}
+  ]
+ },
+ "c:ו": {
+  ido: [
+    {"parts":["ו","ָ"],"partsSay":["v","aw"],"show":"וָ","say":"vaw","kind":"beat"},
+    {"parts":["hoo"],"show":"הוּא","say":"hoo","kind":"real","mean":"he","real":true},
+    {"parts":["bee","vee"],"show":"בִּוִ","say":"bee-vee","kind":"made"}
+  ],
+  wedo: [
+    {"show":"וָ  וַ  וֵ","say":"vaw vah vay","kind":"row"},
+    {"show":"וִדוּ","say":"vee-doo","kind":"made"},
+    {"show":"וִהוֹ","say":"vee-ho","kind":"made"}
+  ],
+  youdo: [
+    {"show":"וֶ  וֵ  וִ","say":"veh vay vee","kind":"row"},
+    {"show":"וֵ  וִ  וָ","say":"vay vee vaw","kind":"row"},
+    {"show":"וֵאוֹ","say":"vay-o","kind":"made"},
+    {"show":"וֶגוּ","say":"ve-goo","kind":"made"},
+    {"show":"אִוֵ","say":"ee-vay","kind":"made"},
+    {"show":"הֵוִ","say":"hay-vee","kind":"made"},
+    {"show":"בֵּוַ","say":"bay-vah","kind":"made"},
+    {"show":"וֶדוֹ","say":"ve-do","kind":"made"}
+  ],
+  check: [
+    {"show":"וֵ  וַ  וָ  וֶ","say":"vay vah vaw veh","kind":"row"},
+    {"show":"וָגוֹ","say":"vaw-go","kind":"made"},
+    {"show":"אֶוִ","say":"e-vee","kind":"made"},
+    {"show":"הֶוָ","say":"he-vaw","kind":"made"},
+    {"show":"וִגֻ","say":"vee-goo","kind":"made"},
+    {"show":"וֵדֵ","say":"vay-day","kind":"made"}
+  ],
+  check2: [
+    {"show":"וִ  וָ  וַ  וֶ","say":"vee vaw vah veh","kind":"row"},
+    {"show":"בֵּוָ","say":"bay-vaw","kind":"made"},
+    {"show":"אַוָ","say":"a-vaw","kind":"made"},
+    {"show":"הָוַ","say":"haw-vah","kind":"made"},
+    {"show":"וֵגֶ","say":"vay-geh","kind":"made"},
+    {"show":"וַדִ","say":"va-dee","kind":"made"}
+  ]
+ },
+ "c:ז": {
+  ido: [
+    {"parts":["ז","ֻ"],"partsSay":["z","oo"],"show":"זֻ","say":"zoo","kind":"beat"},
+    {"parts":["zeh"],"show":"זֶה","say":"zeh","kind":"real","mean":"this","real":true},
+    {"parts":["zo","vee"],"show":"זוֹבִ","say":"zo-vee","kind":"made"}
+  ],
+  wedo: [
+    {"show":"זַ  זֻ  זֶ  זוֹ","say":"zah zoo zeh zo","kind":"row"},
+    {"show":"זוֹגֹ","say":"zo-go","kind":"made"},
+    {"show":"זוֹדֻ","say":"zo-doo","kind":"made"}
+  ],
+  youdo: [
+    {"show":"זֵ  זָ  זוּ  זֹ","say":"zay zaw zoo zo","kind":"row"},
+    {"show":"זִ  זוֹ  זֻ  זַ","say":"zee zo zoo zah","kind":"row"},
+    {"show":"דּוֹזֻ","say":"do-zoo","kind":"made"},
+    {"show":"הוּזֵ","say":"hoo-zay","kind":"made"},
+    {"show":"אִזִ","say":"ee-zee","kind":"made"},
+    {"show":"הִזָ","say":"hee-zaw","kind":"made"},
+    {"show":"וִזַ","say":"vee-zah","kind":"made"},
+    {"show":"זֵדִ","say":"zay-dee","kind":"made"}
+  ],
+  check: [
+    {"show":"זוּ  זֶ  זָ  זֵ","say":"zoo zeh zaw zay","kind":"row"},
+    {"show":"זַגִ","say":"za-gee","kind":"made"},
+    {"show":"בִּזֹ","say":"bee-zo","kind":"made"},
+    {"show":"בָּזוֹ","say":"baw-zo","kind":"made"},
+    {"show":"הוֹזוּ","say":"ho-zoo","kind":"made"},
+    {"show":"זִגוּ","say":"zee-goo","kind":"made"}
+  ],
+  check2: [
+    {"show":"זֹ  זַ  זוֹ  זוּ","say":"zo zah zo zoo","kind":"row"},
+    {"show":"בּוּזוֹ","say":"boo-zo","kind":"made"},
+    {"show":"זֹאוֹ","say":"zo-o","kind":"made"},
+    {"show":"זוֹהוּ","say":"zo-hoo","kind":"made"},
+    {"show":"וַזוּ","say":"va-zoo","kind":"made"},
+    {"show":"זוּאוּ","say":"zoo-oo","kind":"made"}
+  ]
+ },
+ "c:ח": {
+  ido: [
+    {"parts":["ח","וּ"],"partsSay":["ch","oo"],"show":"חוּ","say":"choo","kind":"beat"},
+    {"parts":["chaw","yaw"],"show":"חָיָה","say":"chaw-yaw","kind":"real","mean":"he lived","real":true},
+    {"parts":["doo","chay"],"show":"דּוּחֵ","say":"doo-chay","kind":"made"}
+  ],
+  wedo: [
+    {"show":"חֶ  חוּ  חֵ  חָ","say":"cheh choo chay chaw","kind":"row"},
+    {"show":"אִחֹ","say":"ee-cho","kind":"made"},
+    {"show":"הֵחֻ","say":"hay-choo","kind":"made"}
+  ],
+  youdo: [
+    {"show":"חִ  חַ  חוֹ  חֻ","say":"chee chah cho choo","kind":"row"},
+    {"show":"חֹ  חָ  חוּ  חֶ","say":"cho chaw choo cheh","kind":"row"},
+    {"show":"וִחֶ","say":"vee-cheh","kind":"made"},
+    {"show":"זִחֵ","say":"zee-chay","kind":"made"},
+    {"show":"חִבֻ","say":"chee-voo","kind":"made"},
+    {"show":"חִדָ","say":"chee-daw","kind":"made"},
+    {"show":"חֵגִ","say":"chay-gee","kind":"made"},
+    {"show":"חוֹבִ","say":"cho-vee","kind":"made"}
+  ],
+  check: [
+    {"show":"חוֹ  חֵ  חַ  חִ","say":"cho chay chah chee","kind":"row"},
+    {"show":"חוֹגֻ","say":"cho-goo","kind":"made"},
+    {"show":"חוֹזַ","say":"cho-zah","kind":"made"},
+    {"show":"חוּדֵ","say":"choo-day","kind":"made"},
+    {"show":"בָּחוֹ","say":"baw-cho","kind":"made"},
+    {"show":"הוֹחוֹ","say":"ho-cho","kind":"made"}
+  ],
+  check2: [
+    {"show":"חֻ  חֶ  חָ  חוֹ","say":"choo cheh chaw cho","kind":"row"},
+    {"show":"חִגוֹ","say":"chee-go","kind":"made"},
+    {"show":"חֵזוֹ","say":"chay-zo","kind":"made"},
+    {"show":"חַהוּ","say":"cha-hoo","kind":"made"},
+    {"show":"דּוֹחוּ","say":"do-choo","kind":"made"},
+    {"show":"חָאוּ","say":"chaw-oo","kind":"made"}
+  ]
+ },
+ "c:ט": {
+  ido: [
+    {"parts":["ט","וֹ"],"partsSay":["t","o"],"show":"טוֹ","say":"to","kind":"beat"},
+    {"parts":["to","vaw"],"show":"טוֹבָה","say":"to-vaw","kind":"real","mean":"a good thing","real":true},
+    {"parts":["zo","teh"],"show":"זוֹטֶ","say":"zo-teh","kind":"made"}
+  ],
+  wedo: [
+    {"show":"טֵ  טוֹ  טִ  טַ","say":"tay to tee tah","kind":"row"},
+    {"show":"אִטֻ","say":"ee-too","kind":"made"},
+    {"show":"הִטֶ","say":"hee-teh","kind":"made"}
+  ],
+  youdo: [
+    {"show":"טֹ  טֶ  טָ  טוּ","say":"to teh taw too","kind":"row"},
+    {"show":"טֻ  טַ  טוֹ  טֵ","say":"too tah to tay","kind":"row"},
+    {"show":"וִטֵ","say":"vee-tay","kind":"made"},
+    {"show":"זִטִ","say":"zee-tee","kind":"made"},
+    {"show":"חִטֹ","say":"chee-to","kind":"made"},
+    {"show":"טִגָ","say":"tee-gaw","kind":"made"},
+    {"show":"טִדַ","say":"tee-dah","kind":"made"},
+    {"show":"טֵבִ","say":"tay-vee","kind":"made"}
+  ],
+  check: [
+    {"show":"טָ  טִ  טֶ  טֹ","say":"taw tee teh to","kind":"row"},
+    {"show":"טוֹבֹ","say":"to-vo","kind":"made"},
+    {"show":"טוֹזֶ","say":"to-zeh","kind":"made"},
+    {"show":"טוֹחֵ","say":"to-chay","kind":"made"},
+    {"show":"טוּדִ","say":"too-dee","kind":"made"},
+    {"show":"טֶאוּ","say":"te-oo","kind":"made"}
+  ],
+  check2: [
+    {"show":"טוּ  טֵ  טַ  טָ","say":"too tay tah taw","kind":"row"},
+    {"show":"טֶבוֹ","say":"te-vo","kind":"made"},
+    {"show":"טַדוּ","say":"ta-doo","kind":"made"},
+    {"show":"טַהוֹ","say":"ta-ho","kind":"made"},
+    {"show":"טָחוּ","say":"taw-choo","kind":"made"},
+    {"show":"דּוֹטוֹ","say":"do-to","kind":"made"}
+  ]
+ },
+ "c:י": {
+  ido: [
+    {"parts":["י","ָ"],"partsSay":["y","aw"],"show":"יָ","say":"yaw","kind":"beat"},
+    {"parts":["do","yaw"],"show":"דּוֹיָ","say":"do-yaw","kind":"made"},
+    {"parts":["ho","yah"],"show":"הוֹיַ","say":"ho-yah","kind":"made"}
+  ],
+  wedo: [
+    {"show":"יִ  יָ  יֹ  יֶ","say":"yee yaw yo yeh","kind":"row"},
+    {"show":"אֵיֵ","say":"ay-yay","kind":"made"},
+    {"show":"הִיֵ","say":"hee-yay","kind":"made"}
+  ],
+  youdo: [
+    {"show":"יֻ  יֵ  יַ  יוֹ","say":"yoo yay yah yo","kind":"row"},
+    {"show":"יוּ  יֶ  יָ  יִ","say":"yoo yeh yaw yee","kind":"row"},
+    {"show":"וִיִ","say":"vee-yee","kind":"made"},
+    {"show":"זִיֹ","say":"zee-yo","kind":"made"},
+    {"show":"חִיֻ","say":"chee-yoo","kind":"made"},
+    {"show":"גּוּיִ","say":"goo-yee","kind":"made"},
+    {"show":"טֵיֵ","say":"tay-yay","kind":"made"},
+    {"show":"יִבָ","say":"yee-vaw","kind":"made"}
+  ],
+  check: [
+    {"show":"יַ  יֹ  יֵ  יֻ","say":"yah yo yay yoo","kind":"row"},
+    {"show":"יִגַ","say":"yee-gah","kind":"made"},
+    {"show":"יִדֶ","say":"yee-deh","kind":"made"},
+    {"show":"אוֹיֹ","say":"o-yo","kind":"made"},
+    {"show":"יוֹבֻ","say":"yo-voo","kind":"made"},
+    {"show":"יוֹדָ","say":"yo-daw","kind":"made"}
+  ],
+  check2: [
+    {"show":"יוֹ  יִ  יֶ  יַ","say":"yo yee yeh yah","kind":"row"},
+    {"show":"יוֹזֵ","say":"yo-zay","kind":"made"},
+    {"show":"יוֹחִ","say":"yo-chee","kind":"made"},
+    {"show":"יוֹטֹ","say":"yo-to","kind":"made"},
+    {"show":"יוּגִ","say":"yoo-gee","kind":"made"},
+    {"show":"יָזוּ","say":"yaw-zoo","kind":"made"}
+  ]
+ },
+ "c:כ": {
+  ido: [
+    {"parts":["כּ","ַ"],"partsSay":["k","ah"],"show":"כַּ","say":"kah","kind":"beat"},
+    {"parts":["ko"],"show":"כֹּה","say":"ko","kind":"real","mean":"so","real":true},
+    {"parts":["ko","vaw"],"show":"כּוֹבָ","say":"ko-vaw","kind":"made"}
+  ],
+  wedo: [
+    {"show":"כֹּ  כַּ  כֻּ  כֵּ","say":"ko kah koo kay","kind":"row"},
+    {"show":"כּוֹגַ","say":"ko-gah","kind":"made"},
+    {"show":"כּוֹדֶ","say":"ko-deh","kind":"made"}
+  ],
+  youdo: [
+    {"show":"כּוּ  כִּ  כֶּ  כָּ","say":"koo kee keh kaw","kind":"row"},
+    {"show":"כּוֹ  כֵּ  כַּ  כֹּ","say":"ko kay kah ko","kind":"row"},
+    {"show":"כּוֹזִ","say":"ko-zee","kind":"made"},
+    {"show":"כּוֹחֹ","say":"ko-cho","kind":"made"},
+    {"show":"כּוֹטֻ","say":"ko-too","kind":"made"},
+    {"show":"כּוּיִ","say":"koo-yee","kind":"made"},
+    {"show":"כִּבֶ","say":"kee-veh","kind":"made"},
+    {"show":"כִּגֶ","say":"kee-geh","kind":"made"}
+  ],
+  check: [
+    {"show":"כֶּ  כֻּ  כִּ  כּוּ","say":"keh koo kee koo","kind":"row"},
+    {"show":"כִּדִ","say":"kee-dee","kind":"made"},
+    {"show":"כִּזֻ","say":"kee-zoo","kind":"made"},
+    {"show":"כִּטָ","say":"kee-taw","kind":"made"},
+    {"show":"כִּיַ","say":"kee-yah","kind":"made"},
+    {"show":"כֵּוֶ","say":"kay-veh","kind":"made"}
+  ],
+  check2: [
+    {"show":"כָּ  כֹּ  כֵּ  כֶּ","say":"kaw ko kay keh","kind":"row"},
+    {"show":"כֵּחִ","say":"kay-chee","kind":"made"},
+    {"show":"בֻּכוֹ","say":"boo-cho","kind":"made"},
+    {"show":"יֻכוֹ","say":"yoo-cho","kind":"made"},
+    {"show":"הוּכוֹ","say":"hoo-cho","kind":"made"},
+    {"show":"זִכוּ","say":"zee-choo","kind":"made"}
+  ]
+ },
+ "c:ל": {
+  ido: [
+    {"parts":["ל","ֶ"],"partsSay":["l","eh"],"show":"לֶ","say":"leh","kind":"beat"},
+    {"parts":["lo"],"show":"לֹא","say":"lo","kind":"real","mean":"no","real":true},
+    {"parts":["zo","lo"],"show":"זוֹלֹ","say":"zo-lo","kind":"made"}
+  ],
+  wedo: [
+    {"show":"לֻ  לֶ  לוּ  לִ","say":"loo leh loo lee","kind":"row"},
+    {"show":"דּוֹלֶ","say":"do-leh","kind":"made"},
+    {"show":"כּוֹלַ","say":"ko-lah","kind":"made"}
+  ],
+  youdo: [
+    {"show":"לוֹ  לֵ  לֹ  לַ","say":"lo lay lo lah","kind":"row"},
+    {"show":"לָ  לִ  לֶ  לֻ","say":"law lee leh loo","kind":"row"},
+    {"show":"הוֹלֵ","say":"ho-lay","kind":"made"},
+    {"show":"הִלֹ","say":"hee-lo","kind":"made"},
+    {"show":"וִלֻ","say":"vee-loo","kind":"made"},
+    {"show":"זֵלֵ","say":"zay-lay","kind":"made"},
+    {"show":"חֵלִ","say":"chay-lee","kind":"made"},
+    {"show":"גּוֹלַ","say":"go-lah","kind":"made"}
+  ],
+  check: [
+    {"show":"לֵ  לוּ  לֹ","say":"lay loo lo","kind":"row"},
+    {"show":"טִלָ","say":"tee-law","kind":"made"},
+    {"show":"יִלַ","say":"yee-lah","kind":"made"},
+    {"show":"אוּלֵ","say":"oo-lay","kind":"made"},
+    {"show":"דִּלִ","say":"dee-lee","kind":"made"},
+    {"show":"לִבֶ","say":"lee-veh","kind":"made"}
+  ],
+  check2: [
+    {"show":"לַ  לֻ  לִ  לֵ","say":"lah loo lee lay","kind":"row"},
+    {"show":"לֶגִ","say":"le-gee","kind":"made"},
+    {"show":"לוֹבָ","say":"lo-vaw","kind":"made"},
+    {"show":"לוֹגַ","say":"lo-gah","kind":"made"},
+    {"show":"לוֹדֶ","say":"lo-deh","kind":"made"},
+    {"show":"לוֹזֹ","say":"lo-zo","kind":"made"}
+  ]
+ },
+ "c:מ": {
+  ido: [
+    {"parts":["מ","ֵ"],"partsSay":["m","ay"],"show":"מֵ","say":"may","kind":"beat"},
+    {"parts":["maw"],"show":"מָה","say":"maw","kind":"real","mean":"what","real":true},
+    {"parts":["bee","maw"],"show":"בִּימָה","say":"bee-maw","kind":"real","mean":"the bimah","real":true}
+  ],
+  wedo: [
+    {"show":"מוּ  מֵ  מוֹ","say":"moo may mo","kind":"row"},
+    {"show":"מוֹבַ","say":"mo-vah","kind":"made"},
+    {"show":"מוֹגֶ","say":"mo-geh","kind":"made"}
+  ],
+  youdo: [
+    {"show":"מָ  מֻ  מִ  מֶ","say":"maw moo mee meh","kind":"row"},
+    {"show":"מַ  מֹ  מֵ  מוּ","say":"mah mo may moo","kind":"row"},
+    {"show":"מוֹדֵ","say":"mo-day","kind":"made"},
+    {"show":"מוֹזֻ","say":"mo-zoo","kind":"made"},
+    {"show":"מוֹיָ","say":"mo-yaw","kind":"made"},
+    {"show":"מוֹלֵ","say":"mo-lay","kind":"made"},
+    {"show":"מוּחֵ","say":"moo-chay","kind":"made"},
+    {"show":"מוּטִ","say":"moo-tee","kind":"made"}
+  ],
+  check: [
+    {"show":"מִ  מוֹ  מֻ  מָ","say":"mee mo moo maw","kind":"row"},
+    {"show":"מִבֵ","say":"mee-vay","kind":"made"},
+    {"show":"מִגִ","say":"mee-gee","kind":"made"},
+    {"show":"מִדֹ","say":"mee-do","kind":"made"},
+    {"show":"מִחָ","say":"mee-chaw","kind":"made"},
+    {"show":"מִטַ","say":"mee-tah","kind":"made"}
+  ],
+  check2: [
+    {"show":"מֶ  מוּ  מֹ  מִ","say":"meh moo mo mee","kind":"row"},
+    {"show":"מִיֶ","say":"mee-yeh","kind":"made"},
+    {"show":"מִלֹ","say":"mee-lo","kind":"made"},
+    {"show":"מֵוֵ","say":"may-vay","kind":"made"},
+    {"show":"מֵזִ","say":"may-zee","kind":"made"},
+    {"show":"בֹּמוּ","say":"bo-moo","kind":"made"}
+  ]
+ },
+ "c:נ": {
+  ido: [
+    {"parts":["נ","ִ"],"partsSay":["n","ee"],"show":"נִ","say":"nee","kind":"beat"},
+    {"parts":["baw","naw"],"show":"בָּנָה","say":"baw-naw","kind":"real","mean":"he built","real":true},
+    {"parts":["naw"],"show":"נָא","say":"naw","kind":"real","mean":"please","real":true}
+  ],
+  wedo: [
+    {"show":"נוֹ  נִ  נָ  נֻ","say":"no nee naw noo","kind":"row"},
+    {"show":"נוֹבֶ","say":"no-veh","kind":"made"},
+    {"show":"נוֹדִ","say":"no-dee","kind":"made"}
+  ],
+  youdo: [
+    {"show":"נַ  נוּ  נֹ  נֵ","say":"nah noo no nay","kind":"row"},
+    {"show":"נֶ  נֻ  נִ  נוֹ","say":"neh noo nee no","kind":"row"},
+    {"show":"נוֹטָ","say":"no-taw","kind":"made"},
+    {"show":"נוֹיַ","say":"no-yah","kind":"made"},
+    {"show":"נוֹלִ","say":"no-lee","kind":"made"},
+    {"show":"נוּזֵ","say":"noo-zay","kind":"made"},
+    {"show":"נוּחִ","say":"noo-chee","kind":"made"},
+    {"show":"נִבִ","say":"nee-vee","kind":"made"}
+  ],
+  check: [
+    {"show":"נֹ  נָ  נוּ  נַ","say":"no naw noo nah","kind":"row"},
+    {"show":"נִגֹ","say":"nee-go","kind":"made"},
+    {"show":"נִזָ","say":"nee-zaw","kind":"made"},
+    {"show":"נִטֶ","say":"nee-teh","kind":"made"},
+    {"show":"נִיֵ","say":"nee-yay","kind":"made"},
+    {"show":"נִלֻ","say":"nee-loo","kind":"made"}
+  ],
+  check2: [
+    {"show":"נֵ  נוֹ  נֻ  נֹ","say":"nay no noo no","kind":"row"},
+    {"show":"נֵוִ","say":"nay-vee","kind":"made"},
+    {"show":"נֵחֻ","say":"nay-choo","kind":"made"},
+    {"show":"טֵנוּ","say":"tay-noo","kind":"made"},
+    {"show":"בֹּנוֹ","say":"bo-no","kind":"made"},
+    {"show":"יֹנוּ","say":"yo-noo","kind":"made"}
+  ]
+ },
+ "c:ס": {
+  ido: [
+    {"parts":["ס","ֹ"],"partsSay":["s","o"],"show":"סֹ","say":"so","kind":"beat"},
+    {"parts":["soo","saw"],"show":"סוּסָה","say":"soo-saw","kind":"real","mean":"a mare","real":true},
+    {"parts":["zoo","see"],"show":"זוּסִ","say":"zoo-see","kind":"made"}
+  ],
+  wedo: [
+    {"show":"סָ  סֹ  סַ  סוּ","say":"saw so sah soo","kind":"row"},
+    {"show":"דּוֹסֹ","say":"do-so","kind":"made"},
+    {"show":"הוֹסֻ","say":"ho-soo","kind":"made"}
+  ],
+  youdo: [
+    {"show":"סֶ  סוֹ  סֻ  סִ","say":"seh so soo see","kind":"row"},
+    {"show":"סֵ  סוּ  סֹ  סָ","say":"say soo so saw","kind":"row"},
+    {"show":"סוֹבֵ","say":"so-vay","kind":"made"},
+    {"show":"סוֹגִ","say":"so-gee","kind":"made"},
+    {"show":"סוֹדֹ","say":"so-do","kind":"made"},
+    {"show":"סוֹחָ","say":"so-chaw","kind":"made"},
+    {"show":"סוֹטַ","say":"so-tah","kind":"made"},
+    {"show":"סוֹיֶ","say":"so-yeh","kind":"made"}
+  ],
+  check: [
+    {"show":"סֻ  סַ  סוֹ  סֶ","say":"soo sah so seh","kind":"row"},
+    {"show":"סוֹלֹ","say":"so-lo","kind":"made"},
+    {"show":"סוּזִ","say":"soo-zee","kind":"made"},
+    {"show":"אִסֵ","say":"ee-say","kind":"made"},
+    {"show":"נוּסֵ","say":"noo-say","kind":"made"},
+    {"show":"הֵסִ","say":"hay-see","kind":"made"}
+  ],
+  check2: [
+    {"show":"סִ  סָ  סוּ","say":"see saw soo","kind":"row"},
+    {"show":"וִסָ","say":"vee-saw","kind":"made"},
+    {"show":"זִסַ","say":"zee-sah","kind":"made"},
+    {"show":"חִסֶ","say":"chee-seh","kind":"made"},
+    {"show":"טִסֵ","say":"tee-say","kind":"made"},
+    {"show":"יִסִ","say":"yee-see","kind":"made"}
+  ]
+ },
+ "c:ע": {
+  ido: [
+    {"parts":["ע","ֻ"],"partsSay":["(quiet)","oo"],"show":"עֻ","say":"oo","kind":"beat"},
+    {"parts":["aw","law"],"show":"עָלָה","say":"aw-law","kind":"real","mean":"he went up","real":true},
+    {"parts":["aw","naw"],"show":"עָנָה","say":"aw-naw","kind":"real","mean":"he answered","real":true}
+  ],
+  wedo: [
+    {"show":"עַ  עֻ  עֶ  עוֹ","say":"ah oo eh o","kind":"row"},
+    {"show":"זוֹעָ","say":"zo-aw","kind":"made"},
+    {"show":"דּוֹעֻ","say":"do-oo","kind":"made"}
+  ],
+  youdo: [
+    {"show":"עֵ  עָ  עוּ  עֹ","say":"ay aw oo o","kind":"row"},
+    {"show":"עִ  עוֹ  עֻ  עַ","say":"ee o oo ah","kind":"row"},
+    {"show":"כּוֹעִ","say":"ko-ee","kind":"made"},
+    {"show":"עוֹבִ","say":"o-vee","kind":"made"},
+    {"show":"עוֹגֹ","say":"o-go","kind":"made"},
+    {"show":"עוֹדֻ","say":"o-doo","kind":"made"},
+    {"show":"עוֹזָ","say":"o-zaw","kind":"made"},
+    {"show":"עוֹטֶ","say":"o-teh","kind":"made"}
+  ],
+  check: [
+    {"show":"עוּ  עֶ  עָ  עֵ","say":"oo eh aw ay","kind":"row"},
+    {"show":"עוֹיֵ","say":"o-yay","kind":"made"},
+    {"show":"עוֹלֻ","say":"o-loo","kind":"made"},
+    {"show":"עוֹסָ","say":"o-saw","kind":"made"},
+    {"show":"עוּחֻ","say":"oo-choo","kind":"made"},
+    {"show":"הוּעֵ","say":"hoo-ay","kind":"made"}
+  ],
+  check2: [
+    {"show":"עֹ  עַ  עוֹ  עוּ","say":"o ah o oo","kind":"row"},
+    {"show":"סוֹעָ","say":"so-aw","kind":"made"},
+    {"show":"אֶעֹ","say":"e-o","kind":"made"},
+    {"show":"הִעָ","say":"hee-aw","kind":"made"},
+    {"show":"וֵעֻ","say":"vay-oo","kind":"made"},
+    {"show":"זִעֶ","say":"zee-eh","kind":"made"}
+  ]
+ },
+ "c:פ": {
+  ido: [
+    {"parts":["פּ","וֹ"],"partsSay":["p","o"],"show":"פּוֹ","say":"po","kind":"beat"},
+    {"parts":["peh"],"show":"פֶּה","say":"peh","kind":"real","mean":"a mouth","real":true},
+    {"parts":["po"],"show":"פֹּה","say":"po","kind":"real","mean":"here","real":true}
+  ],
+  wedo: [
+    {"show":"פֶּ  פֵּ  פָּ","say":"peh pay paw","kind":"row"},
+    {"show":"פֵּבִ","say":"pay-vee","kind":"made"},
+    {"show":"פֵּגִ","say":"pay-gee","kind":"made"}
+  ],
+  youdo: [
+    {"show":"פֹּ  פָּ  פֶּ","say":"po paw peh","kind":"row"},
+    {"show":"פּוֹ  פֵּ  פַּ","say":"po pay pah","kind":"row"},
+    {"show":"פֵּדֹ","say":"pay-do","kind":"made"},
+    {"show":"פֵּזָ","say":"pay-zaw","kind":"made"},
+    {"show":"פֵּחָ","say":"pay-chaw","kind":"made"},
+    {"show":"פֵּטֶ","say":"pay-teh","kind":"made"},
+    {"show":"פֵּיֵ","say":"pay-yay","kind":"made"},
+    {"show":"פֵּלֹ","say":"pay-lo","kind":"made"}
+  ],
+  check: [
+    {"show":"פֶּ  פָּ  פּוֹ","say":"peh paw po","kind":"row"},
+    {"show":"פֵּסָ","say":"pay-saw","kind":"made"},
+    {"show":"פֵּעָ","say":"pay-aw","kind":"made"},
+    {"show":"פֶּוִ","say":"pe-vee","kind":"made"},
+    {"show":"פּוֹבִ","say":"po-vee","kind":"made"},
+    {"show":"פּוֹגֻ","say":"po-goo","kind":"made"}
+  ],
+  check2: [
+    {"show":"פֹּ  פָּ  פֶּ","say":"po paw peh","kind":"row"},
+    {"show":"פּוֹזֶ","say":"po-zeh","kind":"made"},
+    {"show":"פּוֹחֵ","say":"po-chay","kind":"made"},
+    {"show":"פּוֹטִ","say":"po-tee","kind":"made"},
+    {"show":"פּוֹיִ","say":"po-yee","kind":"made"},
+    {"show":"פּוֹסֶ","say":"po-seh","kind":"made"}
+  ]
+ },
+ "c:צ": {
+  ido: [
+    {"parts":["צ","וֹ"],"partsSay":["tz","o"],"show":"צוֹ","say":"tzo","kind":"beat"},
+    {"parts":["maw","tzaw"],"show":"מָצָא","say":"maw-tzaw","kind":"real","mean":"he found","real":true},
+    {"parts":["yaw","tzaw"],"show":"יָצָא","say":"yaw-tzaw","kind":"real","mean":"he went out","real":true}
+  ],
+  wedo: [
+    {"show":"צֵ  צוֹ  צִ  צַ","say":"tzay tzo tzee tzah","kind":"row"},
+    {"show":"צוֹבֹ","say":"tzo-vo","kind":"made"},
+    {"show":"צוֹזֶ","say":"tzo-zeh","kind":"made"}
+  ],
+  youdo: [
+    {"show":"צֹ  צֶ  צָ  צוּ","say":"tzo tzeh tzaw tzoo","kind":"row"},
+    {"show":"צֻ  צַ  צוֹ  צֵ","say":"tzoo tzah tzo tzay","kind":"row"},
+    {"show":"צוֹחֵ","say":"tzo-chay","kind":"made"},
+    {"show":"צוֹיֹ","say":"tzo-yo","kind":"made"},
+    {"show":"צוֹסֶ","say":"tzo-seh","kind":"made"},
+    {"show":"צוֹעֵ","say":"tzo-ay","kind":"made"},
+    {"show":"צוּדִ","say":"tzoo-dee","kind":"made"},
+    {"show":"צוּלִ","say":"tzoo-lee","kind":"made"}
+  ],
+  check: [
+    {"show":"צָ  צִ  צֶ  צֹ","say":"tzaw tzee tzeh tzo","kind":"row"},
+    {"show":"צִגָ","say":"tzee-gaw","kind":"made"},
+    {"show":"צִדַ","say":"tzee-dah","kind":"made"},
+    {"show":"צִוֵ","say":"tzee-vay","kind":"made"},
+    {"show":"צִזִ","say":"tzee-zee","kind":"made"},
+    {"show":"צִחֹ","say":"tzee-cho","kind":"made"}
+  ],
+  check2: [
+    {"show":"צוּ  צֵ  צַ  צָ","say":"tzoo tzay tzah tzaw","kind":"row"},
+    {"show":"צִלַ","say":"tzee-lah","kind":"made"},
+    {"show":"צִסִ","say":"tzee-see","kind":"made"},
+    {"show":"צִעֹ","say":"tzee-o","kind":"made"},
+    {"show":"צֵבִ","say":"tzay-vee","kind":"made"},
+    {"show":"צֵיֵ","say":"tzay-yay","kind":"made"}
+  ]
+ },
+ "c:ק": {
+  ido: [
+    {"parts":["ק","ָ"],"partsSay":["k","aw"],"show":"קָ","say":"kaw","kind":"beat"},
+    {"parts":["kaw","naw"],"show":"קָנָה","say":"kaw-naw","kind":"real","mean":"he bought","real":true},
+    {"parts":["choo","kaw"],"show":"חוּקָ","say":"choo-kaw","kind":"made"}
+  ],
+  wedo: [
+    {"show":"קִ  קָ  קֹ  קֶ","say":"kee kaw ko keh","kind":"row"},
+    {"show":"זוֹקֵ","say":"zo-kay","kind":"made"},
+    {"show":"דּוֹקָ","say":"do-kaw","kind":"made"}
+  ],
+  youdo: [
+    {"show":"קֻ  קֵ  קַ  קוֹ","say":"koo kay kah ko","kind":"row"},
+    {"show":"קוּ  קֶ  קָ  קִ","say":"koo keh kaw kee","kind":"row"},
+    {"show":"עוֹקִ","say":"o-kee","kind":"made"},
+    {"show":"הוֹקַ","say":"ho-kah","kind":"made"},
+    {"show":"סוֹקֵ","say":"so-kay","kind":"made"},
+    {"show":"אֵקֵ","say":"ay-kay","kind":"made"},
+    {"show":"פֵּקִ","say":"pay-kee","kind":"made"},
+    {"show":"נוֹקֶ","say":"no-keh","kind":"made"}
+  ],
+  check: [
+    {"show":"קַ  קֹ  קֵ  קֻ","say":"kah ko kay koo","kind":"row"},
+    {"show":"הִקֵ","say":"hee-kay","kind":"made"},
+    {"show":"וִקִ","say":"vee-kee","kind":"made"},
+    {"show":"זִקֹ","say":"zee-ko","kind":"made"},
+    {"show":"חִקֻ","say":"chee-koo","kind":"made"},
+    {"show":"מוֹקַ","say":"mo-kah","kind":"made"}
+  ],
+  check2: [
+    {"show":"קוֹ  קִ  קֶ  קַ","say":"ko kee keh kah","kind":"row"},
+    {"show":"גּוּקִ","say":"goo-kee","kind":"made"},
+    {"show":"טֵקֵ","say":"tay-kay","kind":"made"},
+    {"show":"יֵקִ","say":"yay-kee","kind":"made"},
+    {"show":"אוֹקֹ","say":"o-ko","kind":"made"},
+    {"show":"דִּקֶ","say":"dee-keh","kind":"made"}
+  ]
+ },
+ "c:ר": {
+  ido: [
+    {"parts":["ר","ַ"],"partsSay":["r","ah"],"show":"רַ","say":"rah","kind":"beat"},
+    {"parts":["mo","raw"],"show":"מוֹרָה","say":"mo-raw","kind":"real","mean":"a teacher","real":true},
+    {"parts":["raw","aw"],"show":"רָאָה","say":"raw-aw","kind":"real","mean":"he saw","real":true}
+  ],
+  wedo: [
+    {"show":"רֹ  רַ  רֻ  רֵ","say":"ro rah roo ray","kind":"row"},
+    {"show":"בְּרָכָה","say":"b'raw-chaw","kind":"real","mean":"a bracha"},
+    {"show":"חוּרַ","say":"choo-rah","kind":"made"}
+  ],
+  youdo: [
+    {"show":"רוּ  רִ  רֶ  רָ","say":"roo ree reh raw","kind":"row"},
+    {"show":"רוֹ  רֵ  רַ  רֹ","say":"ro ray rah ro","kind":"row"},
+    {"show":"זוֹרִ","say":"zo-ree","kind":"made"},
+    {"show":"דּוֹרַ","say":"do-rah","kind":"made"},
+    {"show":"כּוֹרָ","say":"ko-raw","kind":"made"},
+    {"show":"עוֹרֹ","say":"o-ro","kind":"made"},
+    {"show":"הוֹרֶ","say":"ho-reh","kind":"made"},
+    {"show":"סוֹרִ","say":"so-ree","kind":"made"}
+  ],
+  check: [
+    {"show":"רֶ  רֻ  רִ  רוּ","say":"reh roo ree roo","kind":"row"},
+    {"show":"אֵרִ","say":"ay-ree","kind":"made"},
+    {"show":"פֵּרִ","say":"pay-ree","kind":"made"},
+    {"show":"נוֹרֵ","say":"no-ray","kind":"made"},
+    {"show":"הִרִ","say":"hee-ree","kind":"made"},
+    {"show":"וִרֹ","say":"vee-ro","kind":"made"}
+  ],
+  check2: [
+    {"show":"רָ  רֹ  רֵ  רֶ","say":"raw ro ray reh","kind":"row"},
+    {"show":"זִרֻ","say":"zee-roo","kind":"made"},
+    {"show":"חֵרֵ","say":"chay-ray","kind":"made"},
+    {"show":"מוֹרֶ","say":"mo-reh","kind":"made"},
+    {"show":"גּוֹרָ","say":"go-raw","kind":"made"},
+    {"show":"טֵרִ","say":"tay-ree","kind":"made"}
+  ]
+ },
+ "c:ש": {
+  ido: [
+    {"parts":["שׁ","ֶ"],"partsSay":["sh","eh"],"show":"שֶׁ","say":"sheh","kind":"beat"},
+    {"parts":["aw","saw"],"show":"עָשָׂה","say":"aw-saw","kind":"real","mean":"he did","real":true},
+    {"parts":["shaw","naw"],"show":"שָׁנָה","say":"shaw-naw","kind":"real","mean":"a year","real":true}
+  ],
+  wedo: [
+    {"show":"שֻׁ  שֶׁ  שׁוּ  שִׁ","say":"shoo sheh shoo shee","kind":"row"},
+    {"show":"צַשָׂ","say":"tza-saw","kind":"made"},
+    {"show":"חוּשֶׁ","say":"choo-sheh","kind":"made"}
+  ],
+  youdo: [
+    {"show":"שׂוֹ  שֵׂ  שֹׂ  שַׂ","say":"so say so sah","kind":"row"},
+    {"show":"שָׁ  שִׁ  שֶׁ  שֻׁ","say":"shaw shee sheh shoo","kind":"row"},
+    {"show":"פֹּשִׁ","say":"po-shee","kind":"made"},
+    {"show":"טֵשֹׁ","say":"tay-sho","kind":"made"},
+    {"show":"שִׁבֶ","say":"shee-veh","kind":"made"},
+    {"show":"שִׁיַ","say":"shee-yah","kind":"made"},
+    {"show":"שִׁלִ","say":"shee-lee","kind":"made"},
+    {"show":"שִׁקֵ","say":"shee-kay","kind":"made"}
+  ],
+  check: [
+    {"show":"שֵׂ  שׂוּ  שֹׂ","say":"say soo so","kind":"row"},
+    {"show":"שִׁרִ","say":"shee-ree","kind":"made"},
+    {"show":"שֵׁוֶ","say":"shay-veh","kind":"made"},
+    {"show":"שֵׁזֵ","say":"shay-zay","kind":"made"},
+    {"show":"שֵׁחִ","say":"shay-chee","kind":"made"},
+    {"show":"שֵׁעִ","say":"shay-ee","kind":"made"}
+  ],
+  check2: [
+    {"show":"שַׁ  שֻׁ  שִׁ  שֵׁ","say":"shah shoo shee shay","kind":"row"},
+    {"show":"שֶׁגִ","say":"she-gee","kind":"made"},
+    {"show":"הוֹשֵׁ","say":"ho-shay","kind":"made"},
+    {"show":"לוֹשֶׁ","say":"lo-sheh","kind":"made"},
+    {"show":"קוּשֻׁ","say":"koo-shoo","kind":"made"},
+    {"show":"דִּשִׁ","say":"dee-shee","kind":"made"}
+  ]
+ },
+ "c:ת": {
+  ido: [
+    {"parts":["תּ","ֵ"],"partsSay":["t","ay"],"show":"תֵּ","say":"tay","kind":"beat"},
+    {"parts":["shaw","saw"],"show":"שָׁתָה","say":"shaw-saw","kind":"real","mean":"he drank","real":true},
+    {"parts":["to","raw"],"show":"תּוֹרָה","say":"to-raw","kind":"real","mean":"Torah","real":true}
+  ],
+  wedo: [
+    {"show":"תּוּ  תֵּ  תּוֹ","say":"too tay to","kind":"row"},
+    {"show":"חוּתִ","say":"choo-see","kind":"made"},
+    {"show":"זוֹתֻ","say":"zo-soo","kind":"made"}
+  ],
+  youdo: [
+    {"show":"תָּ  תֻּ  תִּ  תֶּ","say":"taw too tee teh","kind":"row"},
+    {"show":"תַּ  תֹּ  תֵּ  תּוּ","say":"tah to tay too","kind":"row"},
+    {"show":"דּוֹתִ","say":"do-see","kind":"made"},
+    {"show":"כּוֹתֵ","say":"ko-say","kind":"made"},
+    {"show":"עוּתִ","say":"oo-see","kind":"made"},
+    {"show":"הוֹתִ","say":"ho-see","kind":"made"},
+    {"show":"אִתֶ","say":"ee-seh","kind":"made"},
+    {"show":"פֵּתֻ","say":"pay-soo","kind":"made"}
+  ],
+  check: [
+    {"show":"תִּ  תּוֹ  תֻּ  תָּ","say":"tee to too taw","kind":"row"},
+    {"show":"נוֹתֹ","say":"no-so","kind":"made"},
+    {"show":"הִתֻ","say":"hee-soo","kind":"made"},
+    {"show":"וֵתִ","say":"vay-see","kind":"made"},
+    {"show":"זִתָ","say":"zee-saw","kind":"made"},
+    {"show":"חִתַ","say":"chee-sah","kind":"made"}
+  ],
+  check2: [
+    {"show":"תֶּ  תּוּ  תֹּ  תִּ","say":"teh too to tee","kind":"row"},
+    {"show":"גּוֹתֵ","say":"go-say","kind":"made"},
+    {"show":"טִתֶ","say":"tee-seh","kind":"made"},
+    {"show":"יִתֵ","say":"yee-say","kind":"made"},
+    {"show":"אוֹתָ","say":"o-saw","kind":"made"},
+    {"show":"דִּתֹ","say":"dee-so","kind":"made"}
+  ]
+ },
  "n:sheva2": {
   ido: [
     {"show":"שֻׁלְחָן","say":"shool-chawn","parts":["shool","chawn"],"mean":"a table","real":true,"kind":"real"},

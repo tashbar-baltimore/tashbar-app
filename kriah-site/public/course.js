@@ -142,6 +142,29 @@ const SEQ = [
   // 6 The Bridge of Beats: Sheva
   Object.assign(L(6, 'sheva',  'Sheva: a tiny, quick sound.'), {names:true}),   // Part B step 7 (names under the letters)
   Object.assign(L(6, 'chataf', 'Chataf: a quick nekudah!'), {names:true}),        // step 8 (LADDER: moved here from land 7)
+  /* Part C (KRIYAH-PLAN, LADDER land 6): one letter a lesson with every nekudah in mixed order, then open words of it and the letters before it;
+     the dot pair sits in its letter's lesson, Alef in the Beis lesson (no word is made of Alef alone). Nothing new: names under the letters. */
+  {u:6, key:'c:א+ב', n:[], words:true, part:'C', t:'Every nekudah: Alef and Beis', hook:'Alef and Beis with every nekudah!'},
+  {u:6, key:'c:ג', n:[], words:true, part:'C', t:'Every nekudah: Gimmel', hook:'Gimmel with every nekudah!'},
+  {u:6, key:'c:ד', n:[], words:true, part:'C', t:'Every nekudah: Daled', hook:'Daled with every nekudah!'},
+  {u:6, key:'c:ה', n:[], words:true, part:'C', t:'Every nekudah: Hei', hook:'Hei with every nekudah!'},
+  {u:6, key:'c:ו', n:[], words:true, part:'C', t:'Every nekudah: Vov', hook:'Vov with every nekudah!'},
+  {u:6, key:'c:ז', n:[], words:true, part:'C', t:'Every nekudah: Zayin', hook:'Zayin with every nekudah!'},
+  {u:6, key:'c:ח', n:[], words:true, part:'C', t:'Every nekudah: Ches', hook:'Ches with every nekudah!'},
+  {u:6, key:'c:ט', n:[], words:true, part:'C', t:'Every nekudah: Tes', hook:'Tes with every nekudah!'},
+  {u:6, key:'c:י', n:[], words:true, part:'C', t:'Every nekudah: Yud', hook:'Yud with every nekudah!'},
+  {u:6, key:'c:כ', n:[], words:true, part:'C', t:'Every nekudah: Kaf', hook:'Kaf with every nekudah!'},
+  {u:6, key:'c:ל', n:[], words:true, part:'C', t:'Every nekudah: Lamed', hook:'Lamed with every nekudah!'},
+  {u:6, key:'c:מ', n:[], words:true, part:'C', t:'Every nekudah: Mem', hook:'Mem with every nekudah!'},
+  {u:6, key:'c:נ', n:[], words:true, part:'C', t:'Every nekudah: Nun', hook:'Nun with every nekudah!'},
+  {u:6, key:'c:ס', n:[], words:true, part:'C', t:'Every nekudah: Samech', hook:'Samech with every nekudah!'},
+  {u:6, key:'c:ע', n:[], words:true, part:'C', t:'Every nekudah: Ayin', hook:'Ayin with every nekudah!'},
+  {u:6, key:'c:פ', n:[], words:true, part:'C', t:'Every nekudah: Pei', hook:'Pei with every nekudah!'},
+  {u:6, key:'c:צ', n:[], words:true, part:'C', t:'Every nekudah: Tzadik', hook:'Tzadik with every nekudah!'},
+  {u:6, key:'c:ק', n:[], words:true, part:'C', t:'Every nekudah: Kuf', hook:'Kuf with every nekudah!'},
+  {u:6, key:'c:ר', n:[], words:true, part:'C', t:'Every nekudah: Reish', hook:'Reish with every nekudah!'},
+  {u:6, key:'c:ש', n:[], words:true, part:'C', t:'Every nekudah: Shin', hook:'Shin with every nekudah!'},
+  {u:6, key:'c:ת', n:[], words:true, part:'C', t:'Every nekudah: Tuf', hook:'Tuf with every nekudah!'},
   L(6, 'sheva2', 'Sheva stops the beat!'),
   L(6, 'kaf-sheva','Chaf at the end: ch!'),
   {u:6, check:true, t:'Across the bridge', hook:'Long words! Cross the bridge!'},
