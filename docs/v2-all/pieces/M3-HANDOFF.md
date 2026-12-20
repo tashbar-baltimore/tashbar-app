@@ -81,3 +81,4 @@ Next (from the review's list, in order):
   Seen: K6→K2, D7→A4/A5, Q8→X1, V1→Q4/Q5, U1→X2/X3, G1→U2.
 - Pairs: g1 add3n → new D7 (three numbers to 20), g1 story → new W3 (stories to 20), both in the Little Yard after A9. 74 levels.
 - Next: the 7 plain-words lines in yard-m3-teach-2.json; then the open pairs (pv1 digit worth, pv5c compare, conv6 line plot); then re-review.
+- DONE: the 7 plain-words lines of re-review 2 ("is bigger", "is more than", level names without 'Jump 100'/'holds the place'/'stretch it' in Level 1, '( ) first' as the lesson says it, R4 'Estimate. Is he close?', stretch card 'write what each pile is worth').
