@@ -84,3 +84,6 @@ Next (from the review's list, in order):
 - DONE: the 7 plain-words lines of re-review 2 ("is bigger", "is more than", level names without 'Jump 100'/'holds the place'/'stretch it' in Level 1, '( ) first' as the lesson says it, R4 'Estimate. Is he close?', stretch card 'write what each pile is worth').
 - DONE: AW 'What is the digit worth?' (g1 pv1, half.js lv 'AW'): 'Which load has a 9 worth 90?' three loads with the same digits, only one has it in that place; miss 'In 95, the 9 is worth 90.'; its own How to do it. 75 levels. Taps test now covers 'has' (AW, B4). Looked at 390.
 - Still open: pv5c compare of 5-6 digit numbers (M3 lines them up; a 'cmp' for big numbers needs signs only, no load); conv6 line plot of eighths (no level).
+- DONE: U4 'A line plot of eighths' (g5 conv6, half.js lv 'U3,U4'): screws, one ✕ each at 2/8-6/8 (a plain chart in the work panel); how many at a mark, all end to end in eighths, longest take away shortest, how many longer than 4/8. 76 levels. Looked at 1366 and 390.
+- pv5c: kept on M3 (line up four big loads). The lesson's big moment is ordering the jars, and every line-up needs its compare rules (more digits is bigger; same digits, from the left). Reason for the reviewer.
+- Next: fresh re-review 3 of ingredient 11.

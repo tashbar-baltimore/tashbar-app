@@ -31,7 +31,7 @@ const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water troug
   Q4: 'the stone sled', Q5: 'the cutting shed', Q6: 'the quarry office', Q7: 'the big pulley', Q8: 'the rock drill', Q9: 'the stone saw', X1: 'the pay table',
   X2: 'the order board', X3: 'the plan room', V1: 'the sharing tables', V2: 'the crate stacks', V3: 'the lime kiln', V4: 'the wagon line', V5: 'the long shed', V6: 'the great store',
   M1: 'the number gate', M2: 'the tall tower', M3: 'the counting house', M4: 'the round yard', M5: 'the adding mill', M6: 'the taking-away mill', M7: 'the lookout',
-  N1: 'the two-row wall', Z1: 'the riddle stone', G1: 'the meeting hall', U1: 'the cube store', U2: 'the map wall', U3: 'the measuring post' };
+  N1: 'the two-row wall', Z1: 'the riddle stone', G1: 'the meeting hall', U1: 'the cube store', U2: 'the map wall', U3: 'the measuring post', U4: 'the screw bins' };
 /* a level added later without a site still gets one (never 'undefined') */
 const siteOf = id => SITES[id] || 'the new site';
 const GEAR = [   /* things he keeps: a rung mastered upgrades his yard, and they change the game */
@@ -338,6 +338,7 @@ function panel(it) {
     p.innerHTML = '<div class="yd-tiles' + (op === 'cmp' ? ' yd-signs' : '') + '">' + ch.map(c => '<button class="yd-tile" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
     p.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => send(b.dataset.c, b));
   }
+  if (it.lv === 'U4') p.insertAdjacentHTML('afterbegin', H.plot(it.d));   /* g5 conv6: the line plot sits over his builder */
   const s = $('#send'); if (s) s.onclick = () => sendNow();
 }
 /* one piece on or off the wagon. Past 9 or below 0 the pieces trade, in front of him: that trade is the skill */
