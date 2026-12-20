@@ -100,7 +100,7 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 | L-23 | session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`, 2026-12-20 | WORKING: g2-math fact1 + fact2 rebuilt on the two-bridge Sky Bridges scene (teach, short try, check, own reteach; S1/W1 0; off the baseline), fresh review running; art kit L23-FACTS ordered (stand-ins now). Next: g2 times0, share0, num1, num2, then the Grade 3 Sky Bridges units. Note for L-K1: g1-math/frev fails its g2-math-pv entry (minPaid 21, product 5; it now pays 9, shows 0). HANDOFF `docs/v2-all/pieces/L-23-HANDOFF.md` |
 | L-45 | session_019CjfB45MeJ14C7N8wWySCq, lock `claude/claim-math-finish-L-45`, 2026-12-20 | CLAIMED: reading the lesson shape and `g1-math/frev`; next: list the Grade 4-5 units (Sky Bridges units first). HANDOFF `docs/v2-all/pieces/L-45-HANDOFF.md` |
 | L-68 | free | - |
-| F-LOOP | free | - |
+| F-LOOP | session_01RHWB49YomLnnViMuGoqBnM, lock `claude/claim-math-finish-F-LOOP`, 2026-12-20 | CLAIMED: reading TEACH-PRACTICE-DEEPEN F4/F5/F7, game-kit.js, half.js, PV.reteach; next: F4 send-back as one shared piece. HANDOFF `docs/v2-all/pieces/F-LOOP-HANDOFF.md` |
 
 Old math seats (before the finish prompt):
 | Seat | What | Who | State |
