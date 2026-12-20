@@ -11755,6 +11755,23 @@
  },
  "num1": {
   "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
+  ],
+  "ok": true
+ },
+ "num2": {
+  "exceptions": [],
   "fails": [
    "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l23-g2-facts-fresh.json: lowest score 1"
   ],
@@ -11770,27 +11787,6 @@
    "a picture on every screen"
   ],
   "ok": false
- },
- "num2": {
-  "exceptions": [],
-  "fails": [],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "teach (I do)",
-   "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
-   "check, no hints, new set on a fail",
-   "walk away with",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
-  ],
-  "ok": true
  },
  "pv1": {
   "exceptions": [],
@@ -12415,11 +12411,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -12499,11 +12491,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
