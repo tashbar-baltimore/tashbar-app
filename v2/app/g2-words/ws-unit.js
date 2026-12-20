@@ -262,15 +262,16 @@
       one();
     } : function (sc, back) {
       var gs = G.slice(0, 3), k = 0;
-      var lit = function (w, g) { if (g.blank) { var m = new RegExp(g.blank).exec(w); if (m) return w.slice(0, m.index) + '<mark class="wslit">' + m[0] + '</mark>' + w.slice(m.index + m[0].length); }
+      var lit = function (w, g) { if (g.reLit) { var r = new RegExp(g.reLit).exec(w); if (r) return w.slice(0, r.index) + '<mark class="wslit">' + r[0] + '</mark>' + w.slice(r.index + r[0].length); }   /* group.reLit: what to light up (WS4) */
+        if (g.blank) { var m = new RegExp(g.blank).exec(w); if (m) return w.slice(0, m.index) + '<mark class="wslit">' + m[0] + '</mark>' + w.slice(m.index + m[0].length); }
         var t = String(g.tap).replace(/^(short|long)\s+/, '').split(/[\s,]+/).filter(function (x) { return /^[a-z]+$/.test(x) && w.indexOf(x) >= 0; })[0];   /* "short e" lights the e in pet */
         if (t) { var at = w.indexOf(t); return w.slice(0, at) + '<mark class="wslit">' + t + '</mark>' + w.slice(at + t.length); } return w; };
       var one = function () {
         if (k >= gs.length) { back(); return; }
         var g = gs[k], ws = shuffle(g.words), a = ws[0], b = ws[1] || ws[0];
-        PV.show(sc, STAGE.say('Look. <em>' + g.tap + '</em>.') + '<div class="wsre">' + picOf(a) + '<p class="wsbig">' + lit(a, g) + '</p></div>');
+        PV.show(sc, STAGE.say(g.reSay || ('Look. <em>' + g.tap + '</em>.')) + '<div class="wsre">' + picOf(a) + '<p class="wsbig">' + lit(a, g) + '</p></div>');
         setTimeout(function () { STAGE.speak(a + '. ' + sounds(a) + '. ' + a + '.'); }, 300);
-        PV.next('Now you', function () { PV.nextHint = ['It has ' + g.tap + ', like ' + a + '.', true]; PV.ask(sc, spellHear(b, 'Write it. It has ' + g.tap + ', like ' + a + '.'), 'learn', function () { k++; one(); }); });
+        PV.next('Now you', function () { var tl = g.reTry ? g.reTry.replace('#', a) : 'It has ' + g.tap + ', like ' + a + '.'; PV.nextHint = [tl, true]; PV.ask(sc, spellHear(b, 'Write it. ' + tl), 'learn', function () { k++; one(); }); });
       };
       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one);
     };

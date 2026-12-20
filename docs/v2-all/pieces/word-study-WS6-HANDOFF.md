@@ -86,6 +86,10 @@ Places: P1 newsroom headline board (blank) · P2 print room: type case and compo
 - `node docs/v2-all/program/mistakes.js g6-words/ws1`; `python3 docs/v2-all/program/audit.py`
 - `G2ONLY=g6-words/ws1 node v2/tests/g2-math-pv.js`; `node v2/tests/snowline.js`; `node v2/tests/half.js`
 
+## Level 8 status (2026-12-20)
+- **All 12 data files written** (`v2/app/g8-words/ws1.js`-`ws12.js`), each with guide Gavriel, a third speller from the Beacon cast, a reteach of its own (data form) and the Beacon cast in Who's right? and oops (`ws6-cast-*`, order WS6-3). Played on a temporary page (not committed): every screen runs, the only finding is S1 (no scene yet), no page errors, every proofreading paragraph holds each wrong word once. `whocheck.js` now reads `g8-words`; Level 8's right speller never passes 2 in 5 (its failures are in the grammar lessons, there before).
+- **To put a unit live when its place arrives:** add `scene: { pic: '/pics/ws6-sc-<place>.webp', alt, grows: { pieces: [...], size, n, path }, at: {x,y,w}, places: [{x,y,w,h} per pile] }` (model `g4-words/ws15.js`), copy `g7-words/ws13.html` to `g8-words/wsN.html` (title), set the `lesson` of `WS.G8.U0N` in `program.json`, run `python3 docs/v2-all/program/mk.py`, add the `half.js` row, run `node v2/app/games/snowline/mk-ws.js`, then `node docs/v2-all/program/mistakes.js g8-words/wsN` must show nothing.
+
 ## Level 8 word lists (WS6, 2026-12-20; each word checked against its rule and for a second right pile)
 Files: `v2/app/g8-words/wsN.js` (data) are written first. **The page `wsN.html`, the `lesson` in `program.json` (then `python3 docs/v2-all/program/mk.py`), the `half.js` row and the Snowline level are added when the unit's Beacon place (WS6-2) arrives**, because a page with no scene fails S1 and nothing may be added to `mistakes-baseline.json`.
 | Unit | Piles (bin: words) | Heart words |
