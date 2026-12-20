@@ -9,8 +9,10 @@
     if (!m) return '<span class="rv-n">' + esc(s) + '</span>';
     return '<span class="rv-n">' + (m[1] ? '<span class="rv-w">' + esc(m[1].trim()) + '</span>' : '') + '<span class="rv-f"><span>' + esc(m[2]) + '</span><span>' + esc(m[3]) + '</span></span></span>';
   }
-  /* every number in a line of text, shown as a number */
-  function nums(t) { return esc(t).replace(/(\d+ )?\d+\/\d+|\d*\.\d+/g, function (x) { return num(x); }); }
+  var NUM = '(?:\\d+ )?\\d+\\/\\d+|\\d*\\.\\d+|\\d+';
+  /* every number in a line of text, shown as a number; a sum like 5/6 + 4/6 stays on one line */
+  function nums(t) { return esc(t).replace(new RegExp('(' + NUM + ')(?: [+\u2212×÷] (?:' + NUM + '))*', 'g'), function (x) {
+    return '<span class="rv-x">' + x.split(/ ([+\u2212×÷]) /).map(function (p, i) { return i % 2 ? ' ' + p + ' ' : /[\/.]/.test(p) ? num(p) : p; }).join('') + '</span>'; }); }
   var STEPS = {
     W1: ['Find 0 and 1 on the rope.', 'Count the parts from 0 to 1. That is the bottom.', 'Times the top and the bottom by the same number.', 'Two names, one place: 1/2 = 2/4 = 3/6.', 'Never add the same number to top and bottom.'],
     W2: ['Each whole is a jump from one big board to the next.', '2 1/4 is 2 whole jumps, then 1 more fourth.', 'Every 4 fourths make 1 whole: 9/4 = 2 1/4.', 'A whole is never 1 piece: 2 wholes are 8 fourths.'],

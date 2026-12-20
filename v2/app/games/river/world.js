@@ -65,7 +65,7 @@ export async function createWorld(canvas) {
   const water = new THREE.Mesh(new THREE.PlaneGeometry(RW * 2 + 6, 340, 24, 60), waterMat); water.rotation.x = -Math.PI / 2; water.position.set(0, -0.05, -150); scene.add(water);
   const wBase = water.geometry.attributes.position.array.slice();
   const sandMat = new THREE.MeshStandardMaterial({ map: T.sand, color: 0xe9d6a8, roughness: 1, transparent: true, opacity: 0 });   /* a shallow sand bar, shown under a wrong channel */
-  const sandBar = new THREE.Mesh(new THREE.CircleGeometry(1.7, 24), sandMat); sandBar.rotation.x = -Math.PI / 2; scene.add(sandBar);
+  const sandBar = new THREE.Mesh(new THREE.CircleGeometry(1.35, 24), sandMat); sandBar.rotation.x = -Math.PI / 2; scene.add(sandBar);
 
   /* ---------- the shared painted models ---------- */
   const gl = new GLTFLoader();
@@ -150,7 +150,7 @@ export async function createWorld(canvas) {
     const n = Math.round((line.hi - line.lo) / line.tick);
     for (let k = 0; k <= n && n <= 40; k++) { const v = line.lo + k * line.tick, lab = line.marks.find(m => Math.abs(m.v - v) < 1e-9);
       const ck = new THREE.Mesh(new THREE.CylinderGeometry(lab ? 0.3 : 0.2, lab ? 0.3 : 0.2, lab ? 0.7 : 0.5, 12), corkMat.clone()); ck.rotation.x = Math.PI / 2; ck.position.set(xOf(v, line), 0.3, 0); g.add(ck); corks.push(ck);
-      if (lab) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(lab.label, 300, 210), transparent: true })); b.position.set(xOf(v, line), 1.9, 0.05); g.add(b); boards.push(b);
+      if (lab) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(lab.label, 300, 210), transparent: true })); b.scale.setScalar(BS()); b.position.set(xOf(v, line), 1.2 + 0.7 * BS(), 0.05); g.add(b); boards.push(b);
         const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 6), logMat); stick.position.set(xOf(v, line), 0.9, 0); g.add(stick); } }
     /* the channels: a lantern float on each side of the channel; 'pick' channels carry a board with the number */
     const lanes = it.gates.map((c, i) => ({ key: c.key, label: c.label, v: c.v, x: it.kind === 'pick' ? [-4.6, 0, 4.6][i] : xOf(c.v, line) }));
@@ -160,6 +160,7 @@ export async function createWorld(canvas) {
       if (it.kind === 'pick') { const b = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 360, 240, true), transparent: true })); b.position.set(0, 2.9, 0.3); lg.add(b); l.board = b; }
       g.add(lg); return lg; });
     g.position.z = -(s - Tr); scene.add(g);
+    sandMat.opacity = 0;
     G = { s, it, group: g, rope, corks, boards, lanes, lanG, chosen: -1, done: false, near: false, mist: it.kind === 'pick' ? 1 : 0, tags: [], line };
     setMist(G.mist);
     return lanes.length;
@@ -171,7 +172,7 @@ export async function createWorld(canvas) {
     if (!G) return; const line = G.line;
     G.lanes.forEach((l, i) => { l.to = xOf(l.v, line);
       const t = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 300, 210, false, i === rightLane ? '#2e9b47' : i === G.chosen ? '#c8452f' : null), transparent: true, opacity: 0, depthTest: false }));
-      t.renderOrder = 5; t.position.set(0, 3.3 + (i % 2) * 1.45, 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
+      t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(0, 1.9 + BS() * (1.4 + (i % 2) * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
       t.userData.right = i === rightLane; });
     G.reveal = 0;
   }
@@ -182,8 +183,13 @@ export async function createWorld(canvas) {
   function setMood(ch) { M = MOODS[ch] || MOODS.c1; skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); skyU.glow.value.setHex(M.sun); scene.fog.color.setHex(M.fog);
     sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; waterMat.color.setHex(M.water).lerp(new THREE.Color(0xffffff), 0.45); seedProps(); placeChunks(true); }
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
-    camera.fov = w / h < 0.8 ? 74 : 56; camera.updateProjectionMatrix(); }
-  addEventListener('resize', resize); resize();
+    camera.fov = w / h < 0.8 ? 70 : 56; camera.updateProjectionMatrix();
+    /* the whole rope (both banks' boards) in view when the boat waits at it, also on a narrow phone: pull the camera back */
+    const half = Math.tan(camera.fov * Math.PI / 360) * camera.aspect, need = (RA + 1.6) / half;
+    cam.k = Math.max(1, (need - AGROUND) / 9.5); cam.fx = camera.aspect < 0.8 ? 0.15 : 0.7; }
+  const cam = { k: 1, fx: 0.7 };
+  const BS = () => Math.min(1.7, Math.pow(cam.k, 0.9));   /* boards grow when the camera pulls back (a phone), so the numbers stay readable */
+  addEventListener('resize', resize);
   let last = performance.now();
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; st.frames++;
@@ -229,11 +235,11 @@ export async function createWorld(canvas) {
     st.bump = Math.max(0, st.bump - dt);
     boatRoot.position.set(st.x, Math.sin(st.clock * 2.4) * 0.06 + (st.bump > 0 ? Math.sin(st.bump * 40) * 0.08 : 0), 0);
     boatRoot.rotation.set(Math.sin(st.clock * 1.7) * 0.02 + (st.zoom > 0 ? -0.04 : 0), 0, -lean + Math.sin(st.clock * 1.3) * 0.02);
-    camera.position.set(st.x * 0.7, 4.4, 9.5); camera.lookAt(st.x * 0.5, 1.2, -16);
+    camera.position.set(st.x * cam.fx, 4.4 * cam.k, 9.5 * cam.k); camera.lookAt(st.x * cam.fx * 0.7, 1.2, -16);
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
-  setMood('c1'); requestAnimationFrame(frame);
+  resize(); setMood('c1'); requestAnimationFrame(frame);
 
   return {
     setMood, resize,
@@ -243,7 +249,7 @@ export async function createWorld(canvas) {
     /* he chose a lane: the boat steers there; on a wrong one the water is shallow (a sand bar shows) and the boat scrapes and slows */
     commit(lane, ok, rightLane, fast) { if (!G || G.chosen >= 0) return; G.chosen = lane; G.ok = ok; st.xTo = G.lanes[lane].x * 0.98;
       if (ok && fast) st.zoom = 1.4;
-      if (!ok) { G.sandX = G.lanes[lane].x; sandMat.opacity = 0.9; G.right = rightLane; }
+      if (!ok) { G.sandX = G.lanes[lane].x; sandMat.opacity = 0.75; G.right = rightLane; }
       else setTimeout(() => foam(st.x, -1, 40, 2.4, 2.2), 600);
       reveal(rightLane); },
     gateDist: () => (G ? G.s - Tr : null),

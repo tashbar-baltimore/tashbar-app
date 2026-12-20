@@ -6,6 +6,7 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 #ui button,#ui label,#ui .rv-card,#ui .rv-why,#ui .rv-title,#ui .rv-mapcard,#ui .rv-endcard{pointer-events:auto}
 .rv-loading{margin:auto;font-size:54px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(20,40,80,.5)}
 /* numbers: a fraction stacked, as in the lessons */
+.rv-x{white-space:nowrap}
 .rv-n{display:inline-flex;align-items:center;gap:.12em;vertical-align:middle}
 .rv-f{display:inline-flex;flex-direction:column;align-items:center;font-size:.72em;line-height:1.02}
 .rv-f>span:first-child{border-bottom:.09em solid currentColor;padding:0 .12em}

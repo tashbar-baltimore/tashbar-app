@@ -66,7 +66,7 @@
         /* (a) the rope is cut in d parts; he steers to a*k/(d*k): the same place as a/d */
         push(W1, { kind: 'spot', t: 'Steer to ' + (a * k) + '/' + (d * k) + '.', say: 'Steer to ' + sayF(a * k, d * k) + '.',
           line: rope(1, d), right: N(a, d), wrong: [
-            { x: N(a + k, d + k), slip: 'add', why: 'You added ' + k + ' to the top and the bottom. Times both by ' + k + ' instead.' },
+            { x: N(a + k, d + k), slip: 'add', why: 'You added ' + k + ' to top and bottom. Times both instead.' },
             { x: N(d - a, d), slip: 'end', why: 'Count from 0, on the left.' }].filter(function (w, i, all) { return w.x.n !== a || w.x.d !== d; }),
           why: (a * k) + '/' + (d * k) + ' is ' + a + '/' + d + ': top and bottom both ÷ ' + k + '.' });
         /* (b) the rope is cut in d*k small parts; he steers to a/d */
@@ -80,7 +80,7 @@
       var k2 = bi % 2 ? 3 : 2; if (d * k2 > 12) k2 = 2; if (d * k2 > 12) return;
       push(W1, { kind: 'pick', t: 'Steer to the one equal to ' + a + '/' + d + '.', say: 'Steer to the one equal to ' + sayF(a, d) + '.',
         line: rope(1, d * k2), right: N(a * k2, d * k2), wrong: [
-          { x: N(a + 1, d + 1), slip: 'add', why: 'Adding 1 to top and bottom is not the same size.' },
+          { x: N(a + 1, d + 1), slip: 'add', why: 'Adding 1 to top and bottom changes the size.' },
           { x: N(a, d * k2), slip: 'bottom', why: 'Only the bottom changed. Times the top too.' }],
         why: a + '/' + d + ' = ' + (a * k2) + '/' + (d * k2) + ': the same place on the rope.' });
     });
@@ -116,7 +116,7 @@
         /* (c) the same as? boards */
         if (n - d > 0) push(W2, { kind: 'pick', t: 'Steer to the one equal to ' + w + ' ' + a + '/' + d + '.', say: 'Steer to the one equal to ' + say(N(n, d, 'm')) + '.',
           line: rope(3, d), right: N(n, d, 'f'), wrong: [
-            { x: N(w + a, d, 'f'), slip: 'pieces', why: 'Each whole is ' + d + '/' + d + '. ' + w + ' × ' + d + ' + ' + a + ' = ' + n + '.' },
+            { x: N(w + a, d, 'f'), slip: 'pieces', why: 'Each whole is ' + d + '/' + d + ', so it is ' + n + '/' + d + '.' },
             { x: N(n + d, d, 'f'), slip: 'whole', why: 'That is one whole too many.' }].filter(function (x) { return x.x.n <= 3 * d; }),
           why: w + ' × ' + d + ' + ' + a + ' = ' + n + ', so ' + n + '/' + d + '.' });
       }
@@ -188,8 +188,8 @@
       push(W4, { kind: 'spot', t: 'Steer to ' + w + ' ' + a + '/' + d + ' + ' + b + '/' + d + '.', say: 'Steer to ' + say(N(w * d + a, d, 'm')) + ' plus ' + sayF(b, d) + '.',
         line: rope(3, d), right: N(n, d, 'm'), wrong: [
           { x: N(w * 2 * d + a + b, 2 * d, 'm'), slip: 'bottoms', why: 'Add the tops only. The bottom stays ' + d + '.' },
-          { x: N(n - d, d, 'm'), slip: 'regroup', why: (a + b) + '/' + d + ' is more than 1 whole. Add 1 to the wholes.' }],
-        why: a + '/' + d + ' + ' + b + '/' + d + ' = ' + (a + b) + '/' + d + ' = 1 ' + (a + b - d) + '/' + d + '.' });
+          { x: N(n - d, d, 'm'), slip: 'regroup', why: (a + b) + '/' + d + (a + b === d ? ' is 1 whole.' : ' is past 1 whole.') + ' Add 1 to the wholes.' }],
+        why: a + '/' + d + ' + ' + b + '/' + d + ' = ' + (a + b) + '/' + d + ' = ' + (a + b === d ? '1' : '1 ' + (a + b - d) + '/' + d) + '.' });
     });
     /* (d) which is the sum? boards */
     [[2, 1, 5], [3, 4, 8], [1, 2, 6], [2, 3, 8], [4, 3, 10], [1, 1, 4]].forEach(function (x) {
