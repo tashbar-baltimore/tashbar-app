@@ -67,7 +67,7 @@ function story(then) {
 }
 function stars(n) { return '<span class="rv-stars">' + [1, 2, 3].map(i => '<b class="' + (i <= n ? 'on' : '') + '">★</b>').join('') + '</span>'; }
 function map() {
-  W.ride(false); K.music.play('game-music-play');
+  W.ride(false); K.music.play('game-music-play'); W.goal(B.levels.filter(l => passed(l.id)).length / B.levels.length);
   const nx = nextLevel(), ch = B.chapters[0];
   /* the way down the river: a stop per level, the boat at his place, the harbour shul at the end (the painted map, order GAME-RIVER-1 item 7, replaces this) */
   const here = ch.lv.indexOf(nx), path = '<div class="rv-path" aria-label="Your way down the river">' + ch.lv.map((l, i) => '<span class="rv-stop' + (passed(l.id) ? ' done' : '') + (l === nx ? ' here' : '') + '"><i></i><small>' + esc(l.short) + '</small></span>').join('<b class="rv-water"></b>') +
@@ -115,6 +115,7 @@ function speedNow() { return (P.calm ? 8 : 9 + (R ? R.pressure : 0) * 1.6) + (ha
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="rv-tag" id="tag"></div>'; S.wire(); tag(); home(); }
 /* review 1 (ingredients 1 and 8): the harbour shul at the end of the bar grows nearer with every rope and every marked level */
 function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !R) return; const done = B.levels.filter(l => passed(l.id)).length, f = Math.min(1, (done + R.asked / RUN) / B.levels.length);
+  W.goal(f);   /* the same shul on the 3D horizon */
   const im = document.createElement('img'); im.className = 'rv-home'; im.src = '/pics/game-harbour-shul-front.webp'; im.alt = 'The harbour shul, ' + Math.round(f * 100) + '% of the way';
   im.style.height = Math.round((innerWidth < 600 ? 30 : 26) + 22 * f) + 'px'; im.style.filter = 'brightness(' + (0.75 + 0.4 * f).toFixed(2) + ')'; g.appendChild(im); }
 function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Rope ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : '') + (R.crates ? ' · crates: ' + R.crates : ''); }
@@ -141,7 +142,7 @@ function next() {
   setTimeout(() => { if (cur === it && R) W.spawnGate(it, R.asked === 0 && !again && !more ? 0 : 1 + (R.k % 3)); }, 500);   /* Reb Shimon waits at the first rope; the river's people at the others */
 }
 /* the rapids: the last ropes of every run. Win them with at most one miss: the harbour hears the boat's horn */
-function rapidsStart() { R.rapids = { got: 0, miss: 0, done: false }; W.rapids(!P.calm); K.music.play('game-music-boss'); const boss = R.lv === 'W4';
+function rapidsStart() { R.rapids = { got: 0, miss: 0, done: false }; W.rapids(!P.calm, R.lv === 'W4'); K.music.play('game-music-boss'); const boss = R.lv === 'W4';
   S.banner(boss ? '<b>The gorge!</b> ' + rapidsN() + ' ropes in fast water' : '<b>Fast water!</b> ' + rapidsN() + ' ropes, no stopping'); SP(boss ? 'The gorge! Six ropes in fast water.' : 'Fast water! Four ropes, no stopping.'); }
 function rapidsN() { return R && R.lv === 'W4' ? 6 : RAPIDS; }   /* the chapter's last level is the boss: the gorge, longer and wilder */
 function rapidsStep(ok) { const r = R && R.rapids; if (!r || r.done) return; if (ok) r.got++; else r.miss++;
