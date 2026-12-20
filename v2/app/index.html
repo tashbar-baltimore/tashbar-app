@@ -76,7 +76,7 @@ body:not(.flat) .brand{display:none}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,253,246,.94);font:800 16px/1 var(--sans);box-shadow:0 4px 14px rgba(20,30,80,.22),inset 0 0 0 1.5px rgba(201,160,74,.6)}
 .chip i{width:22px;height:22px;border-radius:50%;background:#1E9E5A;color:#fff;font:800 14px/22px var(--sans);text-align:center;font-style:normal}
 .tag{position:absolute;left:0;top:0;will-change:transform}
-.sign-today{display:grid;grid-template-columns:auto auto;column-gap:18px;align-items:center;padding:10px 14px 10px 20px;border-radius:20px;max-width:440px}
+.sign-today{display:grid;grid-template-columns:auto;font:inherit;color:inherit;text-align:left;cursor:pointer;column-gap:18px;align-items:center;padding:10px 14px 10px 20px;border-radius:20px;max-width:440px}
 .sign-today small{font:700 12px/1 var(--caps);letter-spacing:.12em;color:#9A6B12}
 .sign-today h2{margin:3px 0 0;font:700 25px/1.04 var(--serif);white-space:nowrap}
 .sign-today p{margin:0;font:italic 600 15px/1.2 var(--serif);color:#5B4A86}
@@ -422,7 +422,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
   <div class="me"><span class="chip" id="money" hidden><i>$</i><span></span></span><button type="button" class="quiet" id="out">Sign out</button></div>
  </div>
  <nav class="doors" aria-label="My doors">
-  <div class="tag" data-door="@today"><section class="card sign-today" aria-label="My Learning"><small>My Learning · today</small><h2 id="t-name"></h2><p id="t-sub"></p><button type="button" class="gold" data-go="@today">Start</button></section></div>
+  <div class="tag" data-door="@today"><button type="button" class="card sign-today" data-go="@today" aria-label="My Learning"><small>My Learning · today</small><h2 id="t-name"></h2><p id="t-sub"></p></button></div>
   <div class="halls"></div>
  </nav>
  <div class="tag mstep" id="mstep" hidden><button type="button" class="gold" data-go="@today" aria-label="Start: my work for today">Start</button></div>   <!-- Lane 3: the one gold Start, on the Morning Door's step, only while core work waits -->
