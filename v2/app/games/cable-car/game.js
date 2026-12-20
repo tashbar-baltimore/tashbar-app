@@ -73,11 +73,11 @@
   }
   var tot = function (h, m) { return (h % 12) * 60 + m; };
   /* turning the hands: drag the long hand (the short hand follows, like a real watch), or the short hand alone */
-  function wire(svg, start, onMove) {
-    var W = { total: start, start: start, svg: svg }, drag = null, lastTick = 0;
+  function wire(svg, start, onMove, fwd) {   /* fwd (minutes later): the hands only go on from the start, never back past it */
+    var W = { total: start, start: start, svg: svg, u: 0 }, drag = null, lastTick = 0;
     var ang = function (ev) { var r = svg.getBoundingClientRect(), x = ev.clientX - (r.left + r.width * (CX - 40) / 422), y = ev.clientY - (r.top + r.height * (CY - 78) / 422);
       return { a: (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360, d: Math.sqrt(x * x + y * y) / (r.width / 422) }; };
-    var set = function (t) { t = ((t % 720) + 720) % 720; if (t === W.total) return; W.total = t; hands(svg, t); if (Date.now() - lastTick > 45) { lastTick = Date.now(); K.sound('game-sfx-click', 0.25); } if (onMove) onMove(t); };
+    var set = function (t) { t = ((t % 720) + 720) % 720; var du = ((t - W.total + 360 + 720) % 720) - 360; if (fwd) { if (W.u + du < 0) { du = -W.u; t = W.start; } W.u += du; } if (t === W.total) return; W.total = t; hands(svg, t); if (Date.now() - lastTick > 45) { lastTick = Date.now(); K.sound('game-sfx-click', 0.25); } if (onMove) onMove(t); };
     svg.addEventListener('pointerdown', function (ev) { if (!armed) return; ev.preventDefault(); var p = ang(ev), hA = ((W.total % 720) / 60) * 30, d = Math.abs(((p.a - hA + 540) % 360) - 180);
       drag = p.d < 78 && d < 25 ? 'h' : 'm'; try { svg.setPointerCapture(ev.pointerId); } catch (e) {} move(ev); });
     var move = function (ev) { if (!drag || !armed) return; var p = ang(ev);
@@ -104,6 +104,17 @@
     var th = THING[e.u] || ['', ''];
     return '<div class="cc-amt">' + (th[0] ? '<img src="' + th[0] + '" alt="' + esc(th[1]) + '">' : '') + '<b>' + esc(e.ask.replace(/\.$/, '')) + '</b></div>';
   }
+  /* the units table he fills (the lesson's model): big units over the small ones they hold; the cell with ? is his answer, typed into it.
+     The first job of a stop shows every column; after that only 1 and his column, so he multiplies (or divides) instead of adding on. */
+  function fill(e) {
+    var x = B.U[e.u], k = e.k, all = R && R.done === 0 && k <= 6, cols = all ? Array.from({ length: k }, function (_, i) { return i + 1; }) : k > 2 ? [1, '…', k] : k === 2 ? [1, 2] : [1];
+    var top = '', bot = '';
+    cols.forEach(function (c) { var me = c === k, gap = c === '…';
+      top += '<td class="' + (gap ? 'gap' : me ? 'me' : '') + '">' + (gap ? '…' : me && e.kind === 'up' ? '<span class="cc-cell">?</span>' : c) + '</td>';
+      bot += '<td class="' + (gap ? 'gap' : me ? 'me' : '') + '">' + (gap ? '…' : me ? (e.kind === 'up' ? B.fmt(e.small) : '<span class="cc-cell">?</span>') : B.fmt(c * x[4])) + '</td>'; });
+    var plus = e.kind === 'two' ? '<p class="cc-plus">then add ' + B.fmt(e.r) + ' ' + x[3] + '</p>' : '';
+    return '<div class="cc-fill"><table><tr><th>' + x[1] + '</th>' + top + '</tr><tr><th>' + x[3] + '</th>' + bot + '</tr></table>' + plus + '</div>';
+  }
   function padHtml(e) {
     var k = ''; ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0'].forEach(function (d) { k += '<button type="button" class="cc-key' + (d === 'del' ? ' del' : '') + '" data-k="' + d + '" aria-label="' + (d === 'del' ? 'Take back' : d) + '">' + (d === 'del' ? '⌫' : d) + '</button>'; });
     return '<div class="cc-pad"><div class="cc-out" aria-live="polite"><span class="cc-typed"></span><small>' + esc(e.kind === 'read' ? '' : e.unit || '') + '</small></div><div class="cc-keys">' + k + '</div></div>';
@@ -114,7 +125,7 @@
       '<div class="cc-nudge"><button type="button" class="cc-n" data-n="-1" aria-label="Back one minute">−1</button><span>minute</span><button type="button" class="cc-n" data-n="1" aria-label="On one minute">+1</button></div></div>';
     else if (e.kind === 'read') tool = '<div class="cc-tool"><figure class="cc-wfig">' + face({ label: 'Rebbe\'s watch' }) + '</figure></div>';
     else if (e.kind === 'long') tool = '<div class="cc-tool cc-twotool">' + [['Start', e.sh, e.sm], ['End', e.h, e.m]].map(function (x) { return '<figure class="cc-wfig sm"><figcaption><b>' + x[0] + '</b> ' + B.T(x[1], x[2]) + '</figcaption>' + face({ small: true, label: x[0] + ' ' + B.T(x[1], x[2]) }) + '</figure>'; }).join('') + '</div>';
-    else tool = '<div class="cc-tool">' + amountHtml(e) + '</div>';
+    else tool = '<div class="cc-tool">' + amountHtml(e) + (e.kind === 'cmp' ? '' : fill(e)) + '</div>';
     var act = e.kind === 'set' || e.kind === 'later' ? '<button type="button" class="st-go cc-go" id="cc-go">Set</button>' :
       e.kind === 'cmp' ? '<div class="cc-signs">' + e.opts.map(function (o) { return '<button type="button" class="cc-sign" data-s="' + o + '" aria-label="' + ({ '<': 'less than', '=': 'the same as', '>': 'more than' })[o] + '">' + o + '</button>'; }).join('') + '</div>' :
       padHtml(e) + '<button type="button" class="st-go cc-go" id="cc-go">Go</button>';
@@ -130,7 +141,7 @@
   function startRun(path, i) {
     var total = 0; path.forEach(function (l) { total += l.jobs; });
     R = { path: path, pi: i || 0, lv: path[i || 0], done: 0, misses: 0, slips: {}, taught: 0, t0: Date.now() };
-    S.mount({ grower: { label: 'Trip', slots: total }, key: 'cable-car' });
+    S.mount({ grower: { label: 'trail', slots: total }, key: 'cable-car' });
     screen(); K.music.play(R.lv.boss ? 'game-music-boss' : 'game-music-play'); K.sound('game-jingle-start', 0.5);
     S.banner('<b>' + esc(R.lv.name) + '</b>'); setTimeout(next, 900);
   }
@@ -141,7 +152,7 @@
     if (l.boss) { var dk = R.done / l.jobs; $('.cc-light').style.opacity = String(0.55 + dk * 0.4); if (l.jobs - R.done <= 3) document.querySelector('.cc-root').classList.add('rush'); }
     var svg = $('.cc-card .cc-watch');
     if (cur.kind === 'set' || cur.kind === 'later') {
-      var st = tot(cur.sh, cur.sm); watch = wire(svg, st, cur.kind === 'later' ? function (t) { arc(svg, st, t >= st ? t : t + 720); } : null);
+      var st = tot(cur.sh, cur.sm); watch = wire(svg, st, cur.kind === 'later' ? function () { arc(svg, st, st + watch.u); } : null, cur.kind === 'later');
       document.querySelectorAll('.cc-n').forEach(function (b) { b.onclick = function () { watch.nudge(+b.dataset.n); }; });
     } else if (cur.kind === 'read') { hands(svg, tot(cur.h, cur.m)); watch = null; }
     else if (cur.kind === 'long') { var ws = document.querySelectorAll('.cc-twotool .cc-watch'); hands(ws[0], tot(cur.sh, cur.sm)); hands(ws[1], tot(cur.h, cur.m)); watch = null; }
@@ -156,7 +167,7 @@
     var o = $('.cc-typed'); if (!o) return; var t = typed;
     if (cur.kind === 'read') t = typed.length >= 3 ? typed.slice(0, -2) + ':' + typed.slice(-2) : typed;
     else if (+typed >= 1000) t = B.fmt(+typed);
-    o.textContent = t || ' '; o.parentNode.classList.toggle('empty', !typed); var g = $('#cc-go'); if (g && cur.kind !== 'set' && cur.kind !== 'later') g.disabled = !typed;
+    o.textContent = t || ' '; o.parentNode.classList.toggle('empty', !typed); var c = $('.cc-cell'); if (c && cur.kind !== 'two') { c.textContent = t || '?'; c.classList.toggle('in', !!typed); } var g = $('#cc-go'); if (g && cur.kind !== 'set' && cur.kind !== 'later') g.disabled = !typed;
   }
   addEventListener('keydown', function (ev) { if (!armed || !cur || cur.kind === 'set' || cur.kind === 'later' || cur.kind === 'cmp') return;
     if (/^[0-9]$/.test(ev.key)) key(ev.key); else if (ev.key === 'Backspace') key('del'); else if (ev.key === 'Enter') { var g = $('#cc-go'); if (g && !g.disabled) g.click(); } });
@@ -186,6 +197,8 @@
     var svg = $('.cc-card .cc-watch'), c = $('.cc-card'); c.classList.add('miss');
     if (cur.kind === 'set' || cur.kind === 'later') { var g = $('.cc-ghost', svg); g.setAttribute('opacity', '1'); hands(svg, tot(cur.h, cur.m), 'ghost'); svg.classList.add('show'); }
     else if (cur.kind === 'read') { var o = $('.cc-out'); if (o) o.insertAdjacentHTML('beforeend', '<em class="cc-was">' + esc(cur.ans) + '</em>'); }
+    else if ($('.cc-fill')) { var cl = $('.cc-cell'), f = $('.cc-fill'); if (cl) { cl.textContent = cur.kind === 'two' ? B.fmt(cur.k * B.U[cur.u][4]) : cur.ans; cl.className = 'cc-cell ok'; }   /* the table shows the right number */
+      f.insertAdjacentHTML('beforeend', '<b class="cc-step">' + esc(B.steps(cur).slice(-1)[0]) + '</b>'); }
     else { var w = $('.cc-tool'); if (w) w.insertAdjacentHTML('beforeend', model(cur)); }
   }
   /* the picture of the math: the hop to the hour (time), or the units table (1, 2, 3 big over the small they hold) */
