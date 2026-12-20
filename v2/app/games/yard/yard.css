@@ -254,3 +254,7 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 .yd-lpc{display:flex;flex-direction:column;align-items:center;width:20%;position:relative}
 .yd-lpx{position:absolute;bottom:100%;display:flex;flex-direction:column-reverse;margin-bottom:2px}.yd-lpx i{font-style:normal;font-size:18px;line-height:18px;color:#2b1d10;font-weight:700}
 .yd-lpc b{font-size:16px;color:#2b1d10;margin-top:2px}
+/* M5/M6: the trade the board waits for from him (the carry box, or the digit to break) */
+.yd-cc.yd-cneed{box-shadow:0 0 0 3px #f2b705,0 0 14px #f2b705;background:#fff3c4;cursor:pointer;animation:yd-pulse 1s infinite alternate}
+@keyframes yd-pulse{to{box-shadow:0 0 0 4px #f2b705,0 0 22px #f2b705}}
+.yd-chint.yd-cshake{animation:yd-shake .35s}@keyframes yd-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}

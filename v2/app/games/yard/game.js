@@ -284,7 +284,7 @@ function panel(it) {
       '<div class="yd-crow yd-cans"><span class="yd-csg"></span>' + Array.from({ length: n }, (_, j) => '<span class="yd-cc yd-cslot" id="cc-s-' + (n - 1 - j) + '"></span>').join('') + '</div><div class="yd-chint" id="chint">Start with the ones ↑</div></div>' +
       '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
-    colsShow(); if (!inp.cols.add) colTrade(-1, true);   /* a trade the ones column needs shows at once */
+    colsShow(); colNeed(); colsShow();   /* a break the ones column needs waits for his tap at once */
   } else if (op === 'big' && it.lv === 'G1') {   /* M3 seat (GREAT-GAMES 10): GCF and LCM the lesson's way: two rows (each number's factors, or its skip-counts); he taps the number both rows share that the order asks for */
     const [k, a, b] = it.d.map(Number), lcm = k === 1, fac = n => Array.from({ length: n }, (_, j) => j + 1).filter(j => n % j === 0);
     const gcd = (x, y) => y ? gcd(y, x % y) : x, L = a * b / gcd(a, b), rowOf = n => lcm ? Array.from({ length: Math.min(16, Math.floor(L / n) + 2) }, (_, j) => n * (j + 1)) : fac(n);   /* the counts go a little past the LCM, so the answer is never the last one shown */
@@ -381,10 +381,12 @@ function key(k) {
     $('#pile-' + i).textContent = inp.parts[i] || '?'; SFX.chisel();
     const s = $('#send'); if (s) s.disabled = inp.parts.some(x => x === ''); return; }
   if (inp.cols) { const c = inp.cols;   /* column board: digits go in from the ones column left */
-    if (k === '⌫') c.typed.pop(); else if (c.typed.length < c.n) { const was = c.typed.length; c.typed.push(Number(k)); colTrade(was); }
+    /* M3 review 2 (skill): HE makes each trade. Add: a column of 10 or more lights the box up top and waits for his 1. Take away: a top digit too small waits for him to tap the next digit to break it */
+    if (c.need && k !== '⌫') { if (c.need.kind === 'carry' && k === '1') { colTrade(c.need.col - 1); c.need = null; colNeed(); } else { const h = $('#chint'); if (h) { h.hidden = false; h.textContent = c.need.kind === 'carry' ? 'Ten or more! Write the 1 up top.' : 'Too few on top. Tap the ' + c.need.lend + ' to break it.'; h.classList.remove('yd-cshake'); void h.offsetWidth; h.classList.add('yd-cshake'); } SFX.block(false); } return; }
+    if (k === '⌫') { if (c.need) { c.need = null; colNeed(); } c.typed.pop(); colNeed(true); } else if (c.typed.length < c.n) { const was = c.typed.length; c.typed.push(Number(k)); colNeed(); }
     inp.v = c.typed.slice().reverse().join('').replace(/^0+(?=\d)/, ''); colsShow(); W.relabel(0, inp.v ? fmt(inp.v) : '?');   /* the wagon's sign grows with his number */
     const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel();
-    const s = $('#send'); if (s) s.disabled = !c.typed.length; return; }
+    const s = $('#send'); if (s) s.disabled = !c.typed.length || !!c.need; return; }
   if (k === '⌫') inp.v = inp.v.slice(0, -1); else if (inp.v.length < (inp.op === 'big' ? (cur && cur.lv === 'M7' ? 10 : 7) : 4)) inp.v = (inp.v === '0' ? '' : inp.v) + k;
   const sl = $('#slot'); if (sl) sl.textContent = inp.v ? fmt(inp.v) : '?'; SFX.chisel(); if (inp.rack) { rackShow(k !== '⌫'); W.relabel(0, inp.v ? fmt(inp.v) : '?'); }
   const s = $('#send'); if (s) s.disabled = !inp.v;
@@ -396,9 +398,21 @@ function colPlan(c) { const carry = [], top = c.a.slice(), brk = []; let ci = 0;
     else if ((top[i] || 0) < (c.b[i] || 0)) { let j = i + 1; while (j < c.n && !top[j]) j++; if (j < c.n) { brk[i] = []; top[j]--; brk[i].push([j, top[j]]); for (let k = j - 1; k > i; k--) { top[k] = 9; brk[i].push([k, 9]); } top[i] += 10; brk[i].push([i, top[i]]); } } }
   return { carry, brk }; }
 function colsShow() { const c = inp.cols; if (!c) return; const at = c.typed.length;
-  const hi = $('#chint'); if (hi) hi.hidden = at > 0;
+  const hi = $('#chint'); if (hi) hi.hidden = at > 0 && !c.need;
   for (let i = 0; i < c.n; i++) { const s = $('#cc-s-' + i); if (s) { s.textContent = i < at ? c.typed[i] : ''; s.classList.toggle('on', i === at); }
     ['a', 'b', 'c'].forEach(r => { const e = $('#cc-' + r + '-' + i); if (e) e.classList.toggle('yd-cnow', i === at); }); } }
+/* what the board waits for from him next: the 1 he carries (add) or the digit he breaks (take away); back: after ⌫, only clear what no longer applies */
+function colNeed(back) { const c = inp.cols; if (!c) return; const pl = colPlan(c), at = c.typed.length;
+  document.querySelectorAll('.yd-cneed').forEach(e => { e.classList.remove('yd-cneed'); e.onclick = null; });
+  if (back) { if (c.add) { for (let j = at + 1; j <= c.n; j++) { const e = $('#cc-c-' + j); if (e) { e.textContent = ''; e.classList.remove('yd-cfly'); } } } return; }
+  if (c.add && at > 0 && pl.carry[at] && !($('#cc-c-' + at) || {}).textContent) c.need = { kind: 'carry', col: at };
+  else if (!c.add && at < c.n && pl.brk[at] && !($('#cc-a-' + pl.brk[at][0][0]) || { dataset: {} }).dataset.was) c.need = { kind: 'break', col: at, lend: c.a[pl.brk[at][0][0]] };
+  if (!c.need) { const h = $('#chint'); if (h) { h.textContent = 'Start with the ones ↑'; h.hidden = at > 0; } return; }
+  const e = c.need.kind === 'carry' ? $('#cc-c-' + c.need.col) : $('#cc-a-' + pl.brk[c.need.col][0][0]); if (!e) return;
+  e.classList.add('yd-cneed'); if (c.need.kind === 'carry') e.textContent = '';
+  else e.onclick = () => { if (!armed || !c.need) return; colTrade(c.need.col - 1); c.need = null; colNeed(); colsShow(); const s = $('#send'); if (s) s.disabled = !c.typed.length; };
+  const h = $('#chint'); if (h) { h.hidden = false; h.textContent = c.need.kind === 'carry' ? 'Ten or more! Write the 1 up top.' : 'Too few on top. Tap the ' + c.need.lend + ' to break it.'; }
+  S.speak(h ? h.textContent : ''); if (c.need.kind === 'carry') { const ct = $('.yd-ctr'); if (ct) ct.hidden = false; } }
 function colTrade(i, quiet) { const c = inp.cols, pl = colPlan(c);
   if (c.add && pl.carry[i + 1]) { const e = $('#cc-c-' + (i + 1)); if (e && !e.textContent) { e.textContent = '1'; e.classList.add('yd-cfly'); tradeSay('Ten ' + PLACE[i] + ' make one ' + PLACE1[i + 1] + '!'); SFX.block(true); } }
   if (!c.add && pl.brk[i + 1]) pl.brk[i + 1].forEach(([j, v]) => { const e = $('#cc-a-' + j); if (e && !e.dataset.was) { e.dataset.was = e.textContent; e.innerHTML = '<s>' + e.textContent + '</s><sup>' + v + '</sup>'; e.classList.add('yd-cfly'); } });
