@@ -33,15 +33,15 @@
         why: a + ' ÷ ' + b + ' = ' + (b % 11 === 0 ? rep2(rd) : rep1(rd)) + '. The same remainder keeps coming back: <b>' + rd + '</b> repeats.' }; },
     /* one digit repeats: over 9 */
     one: function () { var d = R(1, 8);
-      return { kind: 'pad', n: d, max: 1, say: 'Fill in the top.', show: Bs(rep1(d) + ' = ' + Q + '/9'), short: rep1(d), why: 'One digit repeats: ' + d + ' over 9. <b>' + d + '/9</b>.' }; },
+      return { kind: 'pad', n: d, max: 1, say: 'What number goes on top?', show: Bs(rep1(d) + ' = ' + Q + '/9'), short: rep1(d), why: 'One digit repeats: ' + d + ' over 9. <b>' + d + '/9</b>.' }; },
     /* two digits repeat: over 99 */
     two: function () { var ab = two();
-      return { kind: 'pad', n: ab, max: 2, say: 'Fill in the top.', show: Bs(rep2(ab) + ' = ' + Q + '/99'), short: rep2(ab), why: 'Two digits repeat: ' + ab + ' over 99. <b>' + ab + '/99</b>.' }; },
+      return { kind: 'pad', n: ab, max: 2, say: 'What number goes on top?', show: Bs(rep2(ab) + ' = ' + Q + '/99'), short: rep2(ab), why: 'Two digits repeat: ' + ab + ' over 99. <b>' + ab + '/99</b>.' }; },
     /* the simplest fraction */
     simp: function () { var w = kb(2, 'sp'), t, b, s, x;
       if (w) { do { t = R(1, 8); } while (gcd(t, 9) === 1); b = 9; x = rep1(t); } else { do { t = two(); } while (gcd(t, 99) === 1); b = 99; x = rep2(t); }
       s = simple(t, b);
-      return G4.shuf({ kind: 'pick', say: 'Which fraction is it, in simplest form?', show: Bs(x), opts: [s, t + '/' + (w ? 10 : 100), t + '/90'], right: 0, n: s, short: 'simplest ' + x,
+      return G4.shuf({ kind: 'pick', say: 'Which fraction is it, in simplest form?', show: Bs(x), opts: [s, simple(t, w ? 10 : 100), simple(t, 90)], right: 0, n: s, short: 'simplest ' + x,
         why: t + '/' + b + '. Divide top and bottom by ' + gcd(t, b) + ': <b>' + s + '</b>.' }); },
     /* what the bar means */
     bar: function () { var ab = two(), a = String(ab)[0], b2 = String(ab)[1];
@@ -49,7 +49,7 @@
         why: 'The bar sits over ' + ab + ': both digits repeat. <b>' + rep2(ab) + '</b>.' }); },
     /* a digit before the repeat: 1/? */
     mixed: function () { var o = ONE[R(0, ONE.length - 1)], top = o[0] !== 1;
-      return { kind: 'pad', n: top ? o[0] : o[1], max: 2, say: top ? 'Fill in the top.' : 'Fill in the bottom.', show: Bs(o[2] + ' = ' + (top ? Q + '/' + o[1] : '1/' + Q)), short: o[2],
+      return { kind: 'pad', n: top ? o[0] : o[1], max: 2, say: top ? 'What number goes on top?' : 'What number goes on the bottom?', show: Bs(o[2] + ' = ' + (top ? Q + '/' + o[1] : '1/' + Q)), short: o[2],
         why: 'x = ' + o[2] + '. Times ' + (o[2].length > 9 ? '100 and times 1,000' : '10 and times 100') + ', take away, then simplify: <b>' + o[0] + '/' + o[1] + '</b>. Check: ' + o[0] + ' ÷ ' + o[1] + ' = ' + o[2] + '.' }; },
     /* check by dividing back */
     back: function () { var d = R(1, 8), g = gcd(d, 9);
@@ -77,7 +77,7 @@
   var barAct = function (o) { var q = divd(o.a, o.b, 9), ans = q.d.substr(q.pre, q.per);
     var it = { kind: 'barput', act: true, drawn: 1, a: o.a, b: o.b, digits: q.d, pre: q.pre, per: q.per, ans: ans, say: o.say || 'Put the bar over the digits that repeat.',
       show: tell(o.story || ('Cut 1 m into ' + o.b + '. Take ' + o.a + (o.a === 1 ? ' piece.' : ' pieces.'))) + Bs(o.a + ' ÷ ' + o.b),
-      short: 'bar ' + o.a + '/' + o.b, n: ans, pay: o.pay || ('0.' + q.d.slice(0, q.pre) + ans + ' with a bar!'), who: o.who,
+      short: 'bar ' + o.a + '/' + o.b, n: ans, pay: o.pay || (ans + ' repeats!'), who: o.who,
       why: o.a + ' ÷ ' + o.b + ' = 0.' + q.d + '... ' + (q.pre ? 'After ' + q.d.slice(0, q.pre) + ', ' : '') + '<b>' + ans + '</b> repeats.' };
     it.draw = function (sc, head, finish, quiet) { var s0 = -1, s1 = -1;
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="pv-digs" id="dg"></div><div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="bpk">Check</button></div>');
@@ -89,7 +89,8 @@
         $('#rl').textContent = s0 < 0 ? 'Tap the first digit that repeats.' : quiet ? '' : 'Bar over ' + q.d.slice(lo(), hi() + 1) + '. Tap again to change.';
         $$('[data-dg]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.dg; if (s0 < 0 || s1 !== s0) { s0 = i; s1 = i; } else s1 = i; STAGE.tone([[500 + i * 30, .04, .06, 'sine']]); draw(); }; }); };
       $('#bpk').onclick = function () { if (s0 < 0) { PV.info('Tap a digit first.'); return; } var a = lo(), len = hi() - a + 1;
-        finish(len === q.per && a >= q.pre && (a - q.pre) % q.per === 0, q.d.slice(a, a + len), $('#bpk'), it.why); };
+        var ok = len === q.per && a >= q.pre && (a - q.pre) % q.per === 0;
+        finish(ok, q.d.slice(a, a + len), $('#bpk'), (ok ? '' : len !== q.per ? 'The repeat is ' + q.per + (q.per === 1 ? ' digit' : ' digits') + ' long. ' : 'Start where the repeat starts. ') + it.why); };
       draw(); };
     it.auto = function (wrong) { var a = q.pre, z = q.pre + q.per - 1 + (wrong ? 1 : 0); $('[data-dg="' + a + '"]').click(); setTimeout(function () { if (z !== a) $('[data-dg="' + z + '"]').click(); setTimeout(function () { $('#bpk').click(); }, 30); }, 30); };
     return it; };
@@ -100,7 +101,7 @@
       pay: o.pay || (per === 1 ? '10x − x: over 9!' : '100x − x: over 99!'),
       why: (per === 1 ? '10x' : '100x') + ' = ' + q.d.slice(0, per) + '.' + q.d.slice(per, per + 4) + '... and x = 0.' + q.d.slice(0, 4) + '... Take away: ' + (per === 1 ? '9x' : '99x') + ' = ' + (+q.d.slice(0, per)) + '. <b>x = ' + (+q.d.slice(0, per)) + '/' + (per === 1 ? 9 : 99) + '</b>.' };
     it.draw = function (sc, head, finish, quiet) { var s = 0, P = ['x', '10x', '100x', '1,000x'];
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="pv-rows" id="rw"></div><div class="hopbtns"><button class="trade" id="tlo" aria-label="less">− 10</button> <button class="trade" id="thi" aria-label="times 10">× 10</button></div><div class="hopbtns"><button class="trade" id="tck">Check</button></div>');
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="pv-rows" id="rw"></div><div class="hopbtns"><button class="trade" id="tlo" aria-label="divide by 10">÷ 10</button> <button class="trade" id="thi" aria-label="times 10">× 10</button></div><div class="hopbtns"><button class="trade" id="tck">Check</button></div>');
       board(1, 0, 'tape: ' + dotted(o.a, o.b) + ' m');
       var row = function (sh, name) { var ip = sh ? String(+q.d.slice(0, sh)) : '0', fr = q.d.slice(sh, sh + 7), h = '<div class="pv-row"><b>' + name + ' =</b>';
         for (var c = 4; c >= 1; c--) h += '<span>' + (ip.length >= c ? ip[ip.length - c] : '') + '</span>';
@@ -109,7 +110,7 @@
       var draw = function () { $('#rw').innerHTML = row(s, P[s]) + row(0, 'x'); $('#tlo').disabled = s === 0; $('#thi').disabled = s === 3; };
       $('#thi').onclick = function () { if (s < 3) s++; STAGE.tone([[440 + s * 110, .05, .08, 'triangle']]); draw(); };
       $('#tlo').onclick = function () { if (s > 0) s--; draw(); };
-      $('#tck').onclick = function () { if (!s) { PV.info('Tap × 10 first.'); return; } finish(s === per, P[s], $('#tck'), it.why); };
+      $('#tck').onclick = function () { if (!s) { PV.info('Tap × 10 first.'); return; } finish(s === per, P[s], $('#tck'), (s === per ? '' : s < per ? 'Not lined up yet. ' : 'Too far. ' + P[per] + ' already lines up. ') + it.why); };
       draw(); };
     it.auto = function (wrong) { var k = per + (wrong ? 1 : 0), go = function () { if (k-- > 0) { $('#thi').click(); setTimeout(go, 30); } else $('#tck').click(); }; go(); };
     return it; };
@@ -143,7 +144,7 @@
     PV.ask(sc, barAct({ a: 1, b: 3, story: 'Cut 1 m into 3. Take 1 piece.', pay: 'The 3 repeats!' }), 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 4, max: 1, say: 'Warm-up! Fill in the bottom.', show: Bs('0.75 = 3/' + Q), short: '0.75', why: '0.75 = 75/100 = <b>3/4</b>.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pad', n: 4, max: 1, say: 'Warm-up! What number goes on the bottom?', show: Bs('0.75 = 3/' + Q), short: '0.75', why: '0.75 = 75/100 = <b>3/4</b>.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Warm-up! What kind of number is it?', show: Bs('0.121212...'), opts: ['Rational, not whole', 'Irrational', 'A whole number'], right: 0, n: 'rational', short: '0.1212 kind', why: 'It repeats, so it is a fraction: <b>rational</b>.' }), 'learn', PV.go);
@@ -172,8 +173,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which digits come back again?', false]; PV.ask(sc, I.cut(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Does it end, or repeat?', true];
     PV.ask(sc, { kind: 'who', say: '0.444... as a fraction? Who\'s right?', show: Bs('0.444...'),
-      opts: [{ name: 'Avrumi', say: '4/10. One digit after the point.', pic: PIC.avrumi }, { name: 'Dovid', say: '4/9. One digit repeats: over 9.', pic: PIC.dovid }, { name: 'Yehuda', say: '1/4. The digit is 4.', pic: PIC.yehuda }], right: 1,
-      why: 'It repeats, so over 9: <b>4/9</b>. Check: 4 ÷ 9 = 0.444... Avrumi wrote 0.4, which ends. Yehuda\'s 1/4 is 0.25.', pay: 'Dovid is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Avrumi', say: '4/10. One digit after the point.', pic: PIC.avrumi }, { name: 'Dovid', say: '4/9. One digit repeats: over 9.', pic: PIC.dovid }, { name: 'Tzvi', say: '1/4. The digit is 4.', pic: PIC.tzvi }], right: 1,
+      why: 'It repeats, so over 9: <b>4/9</b>. Check: 4 ÷ 9 = 0.444... Avrumi wrote 0.4, which ends. Tzvi\'s 1/4 is 0.25.', pay: 'Dovid is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look after the point. Do they match?', true]; PV.ask(sc, I.line(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Over 9 or 99, then simplify.', true]; PV.ask(sc, I.simp(), 'learn', PV.go); } });
@@ -181,33 +182,34 @@
   /* five boards: line up the repeats, then write the fraction */
   var MY = [[5, 9, 5, 'top'], [9, 11, 9, 'top'], [2, 3, 2, 'top'], [5, 11, 11, 'bottom'], [1, 11, 11, 'bottom']], mi = 0, mst = 0;
   S.push({ id: 'big', sec: 'build', label: 'Five boards', run: function bigRun(sc) {
-    var m = MY[mi], hd = G4.bigHead(PIC.scene, PIC.alt, 'Five boards. Turn each tape into a fraction.'); window.__big = { ask: true }; STAGE.item();
+    var m = MY[mi], hd = G4.bigHead(BOARD, 'A long wooden board', 'Five boards. Turn each tape into a fraction.'); window.__big = { ask: true }; STAGE.item();
     if (!mst) { PV.ask(sc, slideAct({ a: m[0], b: m[1], say: 'Board ' + (mi + 1) + ': times 10 until they line up.', who: 'Board ' + (mi + 1) }), 'learn', function (ok) { if (ok) mst = 1; bigRun(sc); }, hd); return; }
     var d = dotted(m[0], m[1]), top = m[3] === 'top';
-    PV.ask(sc, { kind: 'pad', n: m[2], max: 2, say: 'Board ' + (mi + 1) + ': fill in the ' + m[3] + '.', show: Bs(d + ' = ' + (top ? Q + '/' + m[1] : m[0] + '/' + Q)), short: 'board ' + (mi + 1), pay: m[0] + '/' + m[1] + ' m!',
+    PV.ask(sc, { kind: 'pad', n: m[2], max: 2, say: 'Board ' + (mi + 1) + ': what number goes ' + (top ? 'on top?' : 'on the bottom?'), show: Bs(d + ' = ' + (top ? Q + '/' + m[1] : m[0] + '/' + Q)), short: 'board ' + (mi + 1), pay: m[0] + '/' + m[1] + ' m!',
       why: d + ' = ' + m[0] + '/' + m[1] + '. Check: ' + m[0] + ' ÷ ' + m[1] + ' = ' + d + ' <b>' + m[2] + '</b>.' },
       'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Board ' + (mi + 1), slip: m[0] + '/' + m[1] + ' m' }); mi++; mst = 0; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
+    board(1, 0, 'tape: ' + d + ' m');   /* the board stays on the yard while he writes the fraction */
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, G4.shuf({ kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.tzvi, 'Tzvi', '0.272727... = 27/100 ?'),
       opts: ['It repeats. Two digits repeat: put 27 over 99.', 'He should put 27 over 1,000 for three places.', 'Nothing. 27/100 is the same as 0.272727... here.'], right: 0, n: 'over 99',
       why: '27/100 is 0.27, and it stops. A repeat goes over 99.', pay: 'Repeats go over 9s!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 3, max: 1, say: 'Fix it. Fill in the top.', show: Bs('0.272727... = ' + Q + '/11'), short: 'fix', why: '27/99. Divide by 9: <b>3/11</b>.' }, 'learn', PV.go);
+      PV.ask(sc, { kind: 'pad', n: 3, max: 1, say: 'Fix it. What number goes on top?', show: Bs('0.272727... = ' + Q + '/11'), short: 'fix', why: '27/99. Divide by 9: <b>3/11</b>.' }, 'learn', PV.go);
     });
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
       I.one(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 8, max: 2, say: 'Fill in the whole number above.', show: Bs('7 < √55 < ' + Q), short: '√55 above', why: '49 < 55 < 64: <b>8</b>.' },
+      { kind: 'pad', n: 8, max: 2, say: 'Which whole number goes in the box?', show: Bs('7 < √55 < ' + Q), short: '√55 above', why: '49 < 55 < 64: <b>8</b>.' },
       { kind: 'pad', n: 9, max: 2, neg: true, say: 'What is the square root?', show: Bs('√81 = ' + Q), short: '√81', why: '9 × 9 = 81: <b>9</b>.' },
       { kind: 'pad', n: 5, max: 2, neg: true, say: 'What is the missing power?', show: Bs('2³ × 2² = 2<sup style="color:#e0452b">?</sup>'), short: '2³ × 2²', why: '×: add the powers. 3 + 2 = <b>5</b>.' },
       { kind: 'pad', n: 2, max: 2, neg: true, say: 'Solve. What is x?', show: Bs('5x − 3 = 2x + 3'), short: '5x − 3 = 2x + 3', why: '3x − 3 = 3. 3x = 6. x = <b>2</b>.' }
     ]);
   } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'One digit repeats: over 9. Two: <em>over 99</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'Your boards', home: 'Divide 1 by 7 by hand. When does it repeat?' }, bx);
+  G4.done(S, { say: 'One digit repeats: over 9. Two digits repeat: <em>over 99</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'Your boards', home: 'Divide 1 by 7 by hand. When does it repeat?' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every piece he gets right goes on the lumber pile */
-    grows: { pieces: [BOARD], size: 9, n: 24, at: (function () { var a = []; for (var i = 0; i < 24; i++) a.push([10 + (i % 3) * 9.5, 93 - Math.floor(i / 3) * 2.6]); return a; })() } },
+    grows: { pieces: [BOARD], size: 12, n: 24, at: (function () { var a = []; for (var i = 0; i < 24; i++) a.push([62 + (i % 3) * 12.5, 95 - Math.floor(i / 3) * 3.2]); return a; })() } },
     game: { game: 'sky-bridges', skill: 'MATH.NUM.L09.04' }, shufPicks: true, id: 'g8-rep9', skill: 'I can turn a repeating decimal into a fraction.', builds: 'Level 8: rational or irrational', grower: { label: 'Pieces cut', slots: 24 }, screens: S }); });
 })();
