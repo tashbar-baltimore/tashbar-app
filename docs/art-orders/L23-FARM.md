@@ -1,6 +1,6 @@
 # Picture order L23-FARM (seat L-23, 2026-12-20): Zeidy's farm stand, the world kit for Grade 2 pairs, arrays, equal groups and sharing (g2-math num1, num2, times0, share0)
 
-One world for the unit (MATH-FINISH-PROMPT section 4): Zeidy's farm stand. He pairs eggs in a two-row tray (odd and even), sets apples and eggs in rows on the table (arrays), fills baskets with the same number (equal groups), and shares apples into bags for friends (sharing). The eggs and apples he moves reuse `kabc-pic-egg` and `kabc-pic-apple`. Rules: `docs/HANDOFF-PICS.md` (boys and men only, no text in pictures). Stand-in until it arrives: `apple-barrels-orchard`.
+One world for the unit (MATH-FINISH-PROMPT section 4): Zeidy's farm stand. He pairs eggs in a two-row tray (odd and even), sets apples and eggs in rows on the table (arrays), fills baskets with the same number (equal groups), and shares apples into bags for friends (sharing). The eggs and apples he moves reuse `kabc-pic-egg` and `kabc-pic-apple`. Rules: `docs/HANDOFF-PICS.md` (boys and men only, no text in pictures). Stand-in until it arrives: `g1-harvest-market-bg`.
 
 | # | File name (art/pics/...) | Screen and size | Exact prompt | Lessons waiting | Ordered by (row) | Status |
 |---|---|---|---|---|---|---|
