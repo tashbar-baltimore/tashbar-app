@@ -11,7 +11,7 @@ Rules for the lists: 10 words a unit, none from her Grade 2, 4 or 5 lists (check
 | 3 | Long e: ee, ea, y, ey | I can spell long e with ee, ea, y and ey. | WS.G2.U14 | beach sneeze cheese dream peach sixty puppy monkey chimney teacher | READ.LV.L03.01 |
 | 4 | Long i: i_e, igh, y, ie | I can spell long i with i_e, igh, y and ie. | WS.G2.U12 | bright flight slide prize shy spy tied pie sigh behind | READ.LV.L03.02 |
 | 5 | Long o: o_e, oa, ow, oe | I can spell long o with o_e, oa, ow and oe. | WS.G2.U13 | stone globe coast roast soap snow grown tiptoe elbow rowboat | READ.LV.L03.01 |
-| 6 | The oo in moon: u_e, ew, ue, oo | I can spell the oo in moon four ways. | WS.G2.U23 | flute prune tune chew crew true clue spoon broom scoop | READ.LV.L03.04 |
+| 6 | The oo in moon: u_e, ew, ue, oo | I can spell oo four ways. | WS.G2.U23 | flute prune tune chew crew true clue spoon broom scoop | READ.LV.L03.04 |
 | 7 | Soft c and g; tch and dge | I can tell when c says s and g says j, and spell dge. | WS.G2.U08 | cell cider fence price gem giant page bridge fudge judge | READ.PHON.L03.09 |
 | 8 | Three-letter blends: shr, thr, scr, spl, squ, str | I can spell words that start with three consonants. | WS.G2.U10 | shrank shrink thrill throw scrub scrap splat squint squash stream | READ.PHON.L02.02 |
 | 9 | Silent letters: kn, wr, gn, mb | I can spell words with a quiet letter. | WS.G2.U16 | knot knock knit knob wrap wreck wrong gnaw lamb limb | READ.PHON.L03.11 |
@@ -22,14 +22,14 @@ Rules for the lists: 10 words a unit, none from her Grade 2, 4 or 5 lists (check
 | 14 | Plurals: -s and -es | I can add -s or -es to make more than one. | WS.G3.U01 | cups hats boxes foxes dishes wishes benches lunches glasses classes | READ.PHON.L03.18 |
 | 15 | Plurals: y to ies, or just s | I can make more than one for a word that ends in y. | WS.G3.U14 | cities pennies stories ponies puppies berries toys days donkeys trays | READ.PHON.L03.15 |
 | 16 | Endings -ed and -ing (no change) | I can add -ed and -ing. | WS.G3.U14 | jumped jumping played helped fishing rested melted pulled asking ended | READ.PHON.L03.18 |
-| 17 | Double the last letter: -ing, -ed | I can double the last letter before -ing and -ed. | WS.G3.U16 | hopping hopped stopped running sitting swimming planned dripped shopping clapped | READ.PHON.L03.14 |
-| 18 | Drop the e: -ing, -ed | I can drop the e before -ing and -ed. | WS.G3.U17 | baking baked hoping hoped riding smiled skating traded shining waved | READ.PHON.L03.13 |
-| 19 | y to i before -ed, -es, -er, -est | I can change y to i before an ending. | WS.G3.U15 | cried tried dried carried hurried studied fried happier busiest sillier | READ.PHON.L03.15 |
+| 17 | Double the last letter: -ing, -ed | I can double the last letter before -ing and -ed. | WS.G3.U16 | hopping stopped running swimming planned clapped camping dusted hunting kicked | READ.PHON.L03.14 |
+| 18 | Drop the e: -ing, -ed | I can drop the e before -ing and -ed. | WS.G3.U17 | baking hoping riding smiled skating shining napping tapping grinned wagged | READ.PHON.L03.13 |
+| 19 | y to i before -ed, -es, -er, -est | I can change y to i before an ending. | WS.G3.U15 | cried tried dried carried hurried happier busiest crying carrying studying | READ.PHON.L03.15 |
 | 20 | Compound words | I can join two words into one word. | WS.G3.U12 | sunlight cupcake backpack snowman homework airplane bedtime goldfish birthday doorbell | READ.PHON.L03.01 |
 | 21 | Contractions | I can put two words together with an apostrophe. | WS.G3.U20 | can't don't isn't didn't I'm it's we'll you're they're let's | READ.PHON.L03.03 |
 | 22 | Prefixes un-, re-, pre-, dis- | I can add un-, re-, pre- and dis- to the front of a word. | WS.G3.U16 | undo unpack unsafe redo reread refill preheat pretest dislike disagree | READ.PHON.L03.17 |
 | 23 | Suffixes -ful, -less, -ly | I can add -ful, -less and -ly to the end of a word. | WS.G3.U22 | helpful thankful joyful painless endless spotless slowly softly quickly kindly | READ.PHON.L03.16 |
-| 24 | Homophones | I can pick the right spelling for words that sound the same. | WS.G3.U21 | blue blew sail sale son sun road rode meet meat | READ.PHON.L03.03 |
+| 24 | Homophones | I can pick the right spelling for words that sound the same. | WS.G3.U21 | blue blew son sun road rode meet meat wait weight | READ.PHON.L03.03 |
 | 25 | Closed syllables: split between two consonants | I can split a word between two consonants. | WS.G2.U26 | rabbit napkin picnic tennis muffin insect kitten basket problem sudden | READ.PHON.L03.05 |
 | 26 | Open syllables: a long vowel at the end of the first part | I can split a word after a long vowel. | WS.G3.U25 | baby tiger robot paper pilot even tulip bacon zebra hero | READ.PHON.L03.04 |
 | 27 | Vowel team and r-controlled syllables | I can keep a vowel team or an r team in one part. | WS.G3.U26 | peanut seaweed sailboat toaster mushroom corner perfect cartoon farmer harbor | READ.PHON.L03.01 |

@@ -465,7 +465,7 @@
       "source": "Our own Level 3 list (HoS 2026-12-20: \"create it yourself based on what she sent till now\"), between her Grade 2 and Grade 4 books; her Grade 3 book replaces it if it comes",
       "code": "WS.G3.U06",
       "builds_on": "WS.G2.U23",
-      "ican": "I can spell the oo in moon four ways.",
+      "ican": "I can spell oo four ways.",
       "words": "flute prune tune chew crew true clue spoon broom scoop",
       "ladder": "READ.LV.L03.04",
       "game": "Snowline"
@@ -609,7 +609,7 @@
       "code": "WS.G3.U17",
       "builds_on": "WS.G3.U16",
       "ican": "I can double the last letter before -ing and -ed.",
-      "words": "hopping hopped stopped running sitting swimming planned dripped shopping clapped",
+      "words": "hopping stopped running swimming planned clapped camping dusted hunting kicked",
       "ladder": "READ.PHON.L03.14",
       "game": "Snowline"
      },
@@ -622,7 +622,7 @@
       "code": "WS.G3.U18",
       "builds_on": "WS.G3.U17",
       "ican": "I can drop the e before -ing and -ed.",
-      "words": "baking baked hoping hoped riding smiled skating traded shining waved",
+      "words": "baking hoping riding smiled skating shining napping tapping grinned wagged",
       "ladder": "READ.PHON.L03.13",
       "game": "Snowline"
      },
@@ -635,7 +635,7 @@
       "code": "WS.G3.U19",
       "builds_on": "WS.G3.U15",
       "ican": "I can change y to i before an ending.",
-      "words": "cried tried dried carried hurried studied fried happier busiest sillier",
+      "words": "cried tried dried carried hurried happier busiest crying carrying studying",
       "ladder": "READ.PHON.L03.15",
       "game": "Snowline"
      },
@@ -700,7 +700,7 @@
       "code": "WS.G3.U24",
       "builds_on": "WS.G3.U21",
       "ican": "I can pick the right spelling for words that sound the same.",
-      "words": "blue blew sail sale son sun road rode meet meat",
+      "words": "blue blew son sun road rode meet meat wait weight",
       "ladder": "READ.PHON.L03.03",
       "game": "Snowline"
      },

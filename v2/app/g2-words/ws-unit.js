@@ -190,12 +190,12 @@
     S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, hookAsk(), 'learn', PV.go); } });
     C.warm.forEach(function (p, i) { S.push({ id: 'review' + (i + 1), sec: 'warm', label: 'Warm-up', run: function (sc) {
       PV.ask(sc, BOX({ kind: 'spell', n: p[0], say: 'Warm-up from last week! Spell it.', hear: p[0] + '. ' + p[1] + ' ' + p[0] + '.', why: spellWhy(p[0]), short: 'Spell "' + p[0] + '"', pay: 'You remember ' + p[0] + '!' }), 'learn', PV.go); } }); });
-    var boxes = function (sc, t) {
+    var boxes = function (sc, t, done) {
       var k = 0;
       PV.show(sc, STAGE.say(t.title) + '<div class="spboxes" id="tb">' + t.parts.map(function () { return '<span class="spbox"></span>'; }).join('') + '</div><ul class="steps">' + t.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>');
       var more = function () { var bx = PV.$$('#tb .spbox'); if (bx[k]) { bx[k].textContent = t.parts[k]; bx[k].classList.add('on'); } k++;
         var li = PV.$$('.steps li')[k - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-        if (k < t.notes.length) PV.next('Show me', more); else { PV.fb('ok', t.end, false); PV.next(); } };
+        if (k < t.notes.length) PV.next('Show me', more); else { PV.fb('ok', t.end, false); PV.next(null, done); } };
       PV.next('Show me', more);
     };
     C.teach.forEach(function (t, i) { S.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Learn: ' + t.label, run: function (sc) { boxes(sc, t); } }); });
@@ -249,7 +249,16 @@
     /* TEACH IT AGAIN, ANOTHER WAY (F3): the unit's own cfg.reteach(sc, back), else this one: instead of sound boxes, he sees one word of
        each group whole, big, with the letters that make the rule lit up, hears it, and then writes a new word of that group on the scene
        with a hint. */
-    var reteach = C.reteach || function (sc, back) {
+    /* cfg.reteach may also be data (seat WS3, 2026-12-20): { way: 'how this way differs', teach: [{title, parts, notes, end}, ...] }:
+       its steps play on the same sound-box screens as "watch me", then he writes a word of the unit he has not just seen. */
+    var RT = C.reteach && typeof C.reteach === 'object' && C.reteach.teach ? C.reteach : null;
+    var reteach = typeof C.reteach === 'function' ? C.reteach : RT ? function (sc, back) {
+      var k = 0, one = function () {
+        if (k < RT.teach.length) { boxes(sc, RT.teach[k++], one); return; }
+        PV.nextHint = ['Say it slowly.', true]; PV.ask(sc, spellHear(P(ALL), 'Now you. Write it.'), 'learn', back);
+      };
+      one();
+    } : function (sc, back) {
       var gs = G.slice(0, 3), k = 0;
       var lit = function (w, g) { if (g.blank) { var m = new RegExp(g.blank).exec(w); if (m) return w.slice(0, m.index) + '<mark class="wslit">' + m[0] + '</mark>' + w.slice(m.index + m[0].length); }
         var t = String(g.tap).replace(/^(short|long)\s+/, '').split(/[\s,]+/).filter(function (x) { return /^[a-z]+$/.test(x) && w.indexOf(x) >= 0; })[0];   /* "short e" lights the e in pet */

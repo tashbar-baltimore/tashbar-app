@@ -13,7 +13,7 @@ U[1] = dict(
  groups=[
   {'bin': 'short i', 'tap': 'i', 'tapSay': 'Tap the words with short i.', 'blank': '(?<=^[^aeiou]+)[aeiou]', 'words': ['crisp', 'cliff', 'drift']},
   {'bin': 'short u', 'tap': 'u', 'tapSay': 'Tap the words with short u.', 'blank': '(?<=^[^aeiou]+)[aeiou]', 'words': ['chunk', 'plump', 'trunk']},
-  {'bin': 'short a, e, o', 'tap': 'aeo', 'tapSay': 'Tap the words with short a, e or o.', 'blank': '(?<=^[^aeiou]+)[aeiou]', 'words': ['stamp', 'blend', 'swept', 'frost']}],
+  {'bin': 'short a, e, o', 'tap': 'aeo', 'tapSay': 'Tap the short a, e and o words.', 'blank': '(?<=^[^aeiou]+)[aeiou]', 'words': ['stamp', 'blend', 'swept', 'frost']}],
  SENT={'stamp': 'Put a ___ on the letter.', 'blend': 'Mix and ___ the paint.', 'crisp': 'The apple is ___.', 'chunk': 'He ate a ___ of cheese.',
   'plump': 'The ___ hen sat still.', 'frost': 'There is ___ on the grass.', 'swept': 'Dovid ___ the floor.', 'cliff': 'Do not go near the ___.',
   'trunk': 'The tree has a thick ___.', 'drift': 'The boat will ___ away.'},
@@ -96,7 +96,7 @@ U[3] = dict(
  groups=[
   {'bin': 'ee', 'tap': 'ee', 'tapSay': 'Tap the words with ee.', 'blank': 'ee', 'words': ['sneeze', 'cheese']},
   {'bin': 'ea', 'tap': 'ea', 'tapSay': 'Tap the words with ea.', 'blank': 'ea', 'words': ['beach', 'dream', 'peach', 'teacher']},
-  {'bin': 'y or ey at the end', 'tap': 'y', 'tapSay': 'Tap the words that end with y or ey.', 'blank': 'e?y$', 'words': ['sixty', 'puppy', 'monkey', 'chimney']}],
+  {'bin': 'y or ey at the end', 'tap': 'y', 'tapSay': 'Tap the y and ey words.', 'blank': 'e?y$', 'words': ['sixty', 'puppy', 'monkey', 'chimney']}],
  SENT={'beach': 'We dug in the sand at the ___.', 'sneeze': 'Dust makes me ___.', 'cheese': 'I like ___ on my bread.', 'dream': 'I had a good ___.',
   'peach': 'The ___ is soft and sweet.', 'sixty': 'Zaidy is ___ years old.', 'puppy': 'The ___ is small.', 'monkey': 'The ___ ate a banana.',
   'chimney': 'Smoke came out of the ___.', 'teacher': 'My ___ reads to us.'},
@@ -105,7 +105,7 @@ U[3] = dict(
  warm=[['paint', 'I paint the wall.'], ['tray', 'Hold the tray.']],
  review=[['leaf', 'A leaf fell down.'], ['bee', 'A bee is on the flower.']],
  heart=[['people', 'Many people came.'], ['friend', 'He is my friend.'], ['laugh', 'We laugh a lot.']],
- sortSay="Tap 🔊 to hear it. Which long e?", sortHint="Is the long e at the end of a long word?",
+ sortSay="Tap 🔊 to hear it. Which long e?", sortHint="Is long e last in a long word?",
  hook={'label': 'Snacks', 'title': 'The snack baskets are mixed up!', 'pic': P + 'ws3-u03-snack.webp', 'alt': 'A snack stand on a boardwalk with empty baskets',
   'pair': [{'text': 'A sweet <b>peach</b>.'}, {'text': 'Fresh <b>cheese</b>.'}], 'point': 'Long e can be <b>ee</b>, <b>ea</b>, or <b>y</b> at the end.'},
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">The ___ is small.</p>', 'opts': ['puppy', 'puppee'], 'right': 0, 'n': 'puppy',
@@ -138,8 +138,8 @@ U[4] = dict(
  groups=[
   {'bin': 'igh', 'tap': 'igh', 'tapSay': 'Tap the words with igh.', 'blank': 'igh', 'words': ['bright', 'flight', 'sigh']},
   {'bin': 'i_e', 'tap': 'i_e', 'tapSay': 'Tap the words with i, then silent e.', 'blank': 'i(?=[^aeiou]e$)|e$', 'words': ['slide', 'prize']},
-  {'bin': 'y or ie', 'tap': 'y', 'tapSay': 'Tap the words that end with y or ie.', 'blank': 'ie|y$', 'words': ['shy', 'spy', 'tied', 'pie']},
-  {'bin': 'i', 'tap': 'i', 'tapSay': 'Tap the word where i says its name alone.', 'blank': '(?<=^beh)i', 'words': ['behind']}],
+  {'bin': 'y or ie', 'tap': 'y', 'tapSay': 'Tap the words with y or ie.', 'blank': 'ie|y$', 'words': ['shy', 'spy', 'tied', 'pie']},
+  {'bin': 'i', 'tap': 'i', 'tapSay': 'Tap the word with i alone.', 'blank': '(?<=^beh)i', 'words': ['behind']}],
  SENT={'bright': 'The sun is ___.', 'flight': 'The bird took ___.', 'slide': 'He went down the ___.', 'prize': 'He won a ___.',
   'shy': 'The new boy is ___.', 'spy': 'I ___ a bird in the tree.', 'tied': 'He ___ his shoes.', 'pie': 'Ima made a ___.',
   'sigh': 'He let out a big ___.', 'behind': 'The cat hid ___ the box.'},
@@ -217,7 +217,7 @@ U[5] = dict(
   {'label': 'inside2', 'title': 'Find <em>row</em> and <em>boat</em>.', 'parts': ['row', 'boat'], 'notes': ['row: ow at the end.', 'boat: oa in the middle.'], 'end': 'Rowboat: both ways in one word.'}]})
 
 U[6] = dict(
- skill="I can spell the oo in moon four ways.",
+ skill="I can spell oo four ways.",
  builds="Level 2, Unit 23: oo, ew, ue, ui",
  scene=S(6, 'music', ['ws3-g-violin', 'ws-w-piano', 'ws-w-radio', 'ws-w-bell', 'ws3-g-violin', 'ws-w-piano', 'ws-w-bell', 'ws-w-radio']),
  act="He sorts each word to one of four jars (u_e, ew, ue, oo), then spells two from the jar; an instrument comes out with each right word.",
@@ -252,7 +252,7 @@ U[6] = dict(
   'fix': [['crue', 'crew'], ['flewt', 'flute'], ['toon', 'tune'], ['brume', 'broom'], ['tru', 'true'], ['clew', 'clue']]},
  oops={'say': 'Dovid wrote chue. Why is it wrong?', 'pic': P + 'ws-pose-dovid-write.webp', 'alt': 'Dovid', 'wrote': '<b>Chue</b> your food well.',
   'opts': ['Chew is spelled with ew, like new.', 'It needs oo.', 'He left out the h.'], 'right': 0, 'n': 'ew', 'why': 'Chew, new, few: <b>ew</b>.', 'pay': 'Chew has ew!', 'w': 'chew'},
- done={'say': 'I can spell the oo in moon four ways!', 'pic': P + 'ws3-u06-music.webp', 'alt': 'The music room, full of instruments', 'home': 'Ask Ima or Abba to say the 10 words. Spell each one.'},
+ done={'say': 'I can spell oo four ways!', 'pic': P + 'ws3-u06-music.webp', 'alt': 'The music room, full of instruments', 'home': 'Ask Ima or Abba to say the 10 words. Spell each one.'},
  teams='oo|ew|ue',
  reteach={'way': 'rhyme families: one word you know for each jar', 'teach': [
   {'label': 'jars', 'title': 'One word for each jar.', 'parts': ['moon', 'new', 'blue', 'June'], 'notes': ['moon: oo.', 'new: ew.', 'blue: ue.', 'June: u_e.'], 'end': 'Find the rhyme, then you know the jar.'},
@@ -275,7 +275,7 @@ U[7] = dict(
  warm=[['tune', 'Hum the tune.'], ['crew', 'The crew is here.']],
  review=[['ice', 'The ice is cold.'], ['badge', 'He has a badge.']],
  heart=[['once', 'I went once.'], ['minute', 'Wait a minute.'], ['enough', 'I have enough.']],
- sortSay="Tap 🔊 to hear it. Does c say s, does g say j, or is it dge?", sortHint="Look at the letter after c or g: e, i or y?",
+ sortSay="Tap 🔊 to hear it. c says s? g says j? Or dge?", sortHint="Look after c or g. Is it e, i or y?",
  hook={'label': 'Bridge', 'title': 'The bridge is missing planks!', 'pic': P + 'ws3-u07-bridge.webp', 'alt': 'A creek with a wooden footbridge missing its planks',
   'pair': [{'text': 'Cross the <b>bridge</b>.'}, {'text': 'Past the <b>fence</b>.'}], 'point': 'Before <b>e</b>, <b>i</b> or <b>y</b>: c says s, g says j.'},
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">We walked over the ___.</p>', 'opts': ['brige', 'bridge'], 'right': 1, 'n': 'bridge',
@@ -293,7 +293,7 @@ U[7] = dict(
   'fix': [['brige', 'bridge'], ['jiant', 'giant'], ['fense', 'fence'], ['jem', 'gem'], ['paje', 'page'], ['fuj', 'fudge']]},
  oops={'say': 'Naftali wrote sider. Why is it wrong?', 'pic': P + 'ws-pose-naftali-write.webp', 'alt': 'Naftali', 'wrote': 'We drank apple <b>sider</b>.',
   'opts': ['Cider starts with c; c before i says s.', 'It needs two d\'s.', 'It ends with re.'], 'right': 0, 'n': 'c', 'why': '<b>ci</b>der: c before i says s.', 'pay': 'Cider starts with c!', 'w': 'cider'},
- done={'say': 'I can spell soft c, soft g and dge!', 'pic': P + 'ws3-u07-bridge.webp', 'alt': 'The bridge, whole again', 'home': 'Ask Ima or Abba to say the 10 words. Spell each one.'},
+ done={'say': 'I can spell soft c, g and dge!', 'pic': P + 'ws3-u07-bridge.webp', 'alt': 'The bridge, whole again', 'home': 'Ask Ima or Abba to say the 10 words. Spell each one.'},
  teams='dge|ce',
  say={'cider': 'ci · der', 'giant': 'gi · ant'},
  reteach={'way': 'look at the next letter', 'teach': [

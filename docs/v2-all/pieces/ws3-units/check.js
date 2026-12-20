@@ -20,6 +20,7 @@ let s = ''; process.stdin.on('data', c => s += c).on('end', () => {
     if (!/^I can /.test(u.skill)) err(n, 'skill does not start I can');
     const lines = [u.sortSay, u.sortHint, hb.say, wo.say, u.oops.say].concat(u.groups.map(g => g.tapSay));
     lines.forEach(l => { if (GROWN.test(l)) err(n, 'grown-up word in a line: ' + l); });
+    lines.concat([u.done.say]).forEach(l => l.split(/[.?!]/).forEach(x => { if (x.trim().split(/\s+/).length > 8) err(n, 'line over 8 words: ' + x.trim()); }));
     Object.values(u.SENT).forEach(l => { if (l.split(/\s+/).length > 8) err(n, 'sentence over 8 words: ' + l); });
   }
   console.log(Object.keys(U).length + ' units, ' + bad + ' problems'); process.exit(bad ? 1 : 0);
