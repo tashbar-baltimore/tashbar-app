@@ -1219,7 +1219,7 @@
       ["spot", "Zeidy kept it in a box / For sixty years or more.", "Zeidy kept it in a box / For sixty years or more.", "Each line starts with a capital. The sentence ends with a period. Clean!"],
       ["spot", "The map was old and torn / But we could read it well", "The map was old and torn / But we could read it well.", "The sentence ends at the end of the line. It needs its period."],
       ["spot", "Where did the old path go? / it ran along the creek.", "Where did the old path go? / It ran along the creek.", "A new line starts with a capital: It."],
-      ["spot", "Who drew this map for us? / We asked our Zeidy then.", "Who drew this map for us? / We asked our Zeidy then.", "The first line asks, so it ends with ?. Each line starts with a capital. Clean!"],
+      ["spot", "Who drew this map for us? / We asked Zeidy then.", "Who drew this map for us? / We asked Zeidy then.", "The first line asks, so it ends with ?. Each line starts with a capital. Clean!"],
       ["spot", "We followed every line / Across the hills and fields.", "We followed every line / Across the hills and fields.", "Each line starts with a capital. The period comes where the sentence ends. Clean!"],
       ["spot", "zeidy smiled at us / And told us of his town.", "Zeidy smiled at us / And told us of his town.", "Each line starts with a capital. Zeidy is a name, too."],
       ["spot", "Did Zeidy walk that road. / He said he did, long ago.", "Did Zeidy walk that road? / He said he did, long ago.", "The first line asks, so it ends with ?"],
@@ -1233,7 +1233,7 @@
       ["fix", "We found a little door, / It opened with a key.", "We found a little door. / It opened with a key.", "door?|Door,", "The sentence ends at the end of the line. A period ends it."],
       ["fix", "What was behind the door. / We could not wait to see.", "What was behind the door? / We could not wait to see.", "door,|door", "The first line asks, so it ends with ?"],
       ["fix", "Zeidy found his old hat / And put it on his head?", "Zeidy found his old hat / And put it on his head.", "head,|head", "It tells. It does not ask. A period ends it."],
-      ["pick", "The map is old and brown. / ___ shows the way to shul.", "It", "it|IT", "A new line starts with a capital: It."],
+      ["pick", "The map is old and brown. / ___ shows the way to shul.", "It", "it|it,", "A new line starts with a capital: It."],
       ["pick", "How far away is the shul___ / We walked it in the snow.", "?", ".|,", "The line asks, so it ends with ?"]],
     "G636": [
       ["spot", "We will sell hats mittens, and scarves.", "We will sell hats, mittens, and scarves.", "A list of three: a comma after hats."],
@@ -1257,7 +1257,7 @@
       ["pick", "The cocoa was hot___ and the boys drank it fast.", ",", ".|?", "Two whole sentences joined by and: a comma before and."],
       ["pick", "We sold hats___ mittens, and scarves.", ",", ".|?", "A list of three: a comma after the first one."]],
     "G637": [
-      ["spot", "The coats were warm, the boys were glad.", "The coats were warm; the boys were glad.", "Two whole sentences and no and: a semicolon joins them, not a comma."],
+      ["spot", "The coats were warm, the hats were soft.", "The coats were warm; the hats were soft.", "Two whole sentences and no and: a semicolon joins them, not a comma."],
       ["spot", "The snow fell; we stayed inside.", "The snow fell; we stayed inside.", "Two whole sentences side by side, no and: a semicolon. Clean!"],
       ["spot", "We thanked Mr. Stein; for the coats.", "We thanked Mr. Stein for the coats.", "For the coats is not a whole sentence. No semicolon."],
       ["spot", "We need: boots, hats, and gloves.", "We need boots, hats, and gloves.", "No colon right after a verb like need."],
@@ -1267,7 +1267,7 @@
       ["spot", "We sorted the coats by size: small, medium, and large.", "We sorted the coats by size: small, medium, and large.", "A whole sentence, then a list: a colon. Clean!"],
       ["spot", "Mr. Stein gave us: coats, hats, and boots.", "Mr. Stein gave us coats, hats, and boots.", "The sentence is not finished before the list. No colon."],
       ["spot", "The bell rang at 3:30 that day.", "The bell rang at 3:30 that day.", "Time: a colon between the hour and the minutes. Clean!"],
-      ["spot", "We packed the coats; we sent them out.", "We packed the coats; we sent them out.", "Two whole sentences side by side: a semicolon. Clean!"],
+      ["spot", "We packed the coats; Avi packed the hats.", "We packed the coats; Avi packed the hats.", "Two whole sentences side by side: a semicolon. Clean!"],
       ["spot", "The coats arrived on Sunday; in a big truck.", "The coats arrived on Sunday in a big truck.", "In a big truck is not a whole sentence. No semicolon."],
       ["fix", "The hall was cold, the cocoa was hot.", "The hall was cold; the cocoa was hot.", "cold,|cold", "Two whole sentences and no and: a semicolon joins them."],
       ["fix", "We need three things for the drive boots, hats, and gloves.", "We need three things for the drive: boots, hats, and gloves.", "drive;|drive,", "A whole sentence, then a list: a colon."],
@@ -1275,7 +1275,7 @@
       ["fix", "The letter must go out today; before the mail.", "The letter must go out today before the mail.", "today;|today:", "Before the mail is not a whole sentence. No mark."],
       ["pick", "Dear Mr. Stein___", ":", ";|.", "A letter to someone you do not know: a colon after his name."],
       ["pick", "Dear Zeidy___", ",", ";|.", "A letter to Zeidy: a comma after his name."],
-      ["pick", "The snow was deep___ the buses were late.", ";", ",|?", "Two whole sentences and no and: a semicolon joins them."],
+      ["pick", "The snow was deep___ the sky was gray.", ";", ",|?", "Two whole sentences and no and: a semicolon joins them."],
       ["pick", "The drive got three things___ coats, hats, and boots.", ":", ";|.", "A whole sentence, then a list: a colon."]],
     "G638": [
       ["spot", "Dov said, \"the concert was great.\"", "Dov said, \"The concert was great.\"", "The first word he says gets a capital: The."],
@@ -1292,7 +1292,7 @@
       ["spot", "Avi read the chapter \"A Night in the Snow\" to us.", "Avi read the chapter \"A Night in the Snow\" to us.", "A chapter's name goes in quotation marks. Clean!"],
       ["fix", "\"It is so cold outside.\" said Dov.", "\"It is so cold outside,\" said Dov.", "outside\".|outside\",", "His words come first. A comma ends them, inside the marks."],
       ["fix", "Yehuda asked, \"Who has the matches\"", "Yehuda asked, \"Who has the matches?\"", "matches.\"|matches\",", "His words ask. The ? goes inside the closing mark."],
-      ["fix", "Shmuel said, \"We will start at eight\".", "Shmuel said, \"We will start at eight.\"", "eight\"|eight\",", "Said comes first, so his words end with a period, inside the marks."],
+      ["fix", "Avi asked, \"Where are the chairs\"", "Avi asked, \"Where are the chairs?\"", "chairs.\"|chairs\",", "His words ask. The ? goes inside the closing mark."],
       ["pick", "A book: Winter on the Farm", "Slanted letters", "Quotation marks|No marks", "A book's name is written in slanted letters (italics)."],
       ["pick", "A song: Light Up the Night", "Quotation marks", "Slanted letters|No marks", "A song's name goes in quotation marks."],
       ["pick", "A newspaper: The Snowy Town Times", "Slanted letters", "Quotation marks|No marks", "A newspaper's name is written in slanted letters (italics)."],
@@ -1314,11 +1314,11 @@
       ["fix", "Five boys own coats. The boy's coats are in a pile.", "Five boys own coats. The boys' coats are in a pile.", "boys|boys's", "Five boys own them. Boys ends in s, so add just '."],
       ["fix", "The sled hit it's side on a tree.", "The sled hit its side on a tree.", "its'|it", "The sled owns the side: its, with no apostrophe."],
       ["fix", "We wont be late.", "We won't be late.", "wo'nt|wont'", "Won't means will not. The ' goes where the o of not was."],
-      ["pick", "We have twenty___one sleds.", "-", ",|'", "Number words from twenty-one to ninety-nine get a hyphen."],
-      ["pick", "There are ninety___nine steps up the hill.", "-", ",|'", "Number words from twenty-one to ninety-nine get a hyphen."],
-      ["pick", "I was about to ride___ then the rope broke.", "—", "'|?", "A sudden break: a dash."],
+      ["pick", "We have twenty___one sleds. (a number word)", "-", "—|,", "Number words from twenty-one to ninety-nine get a hyphen."],
+      ["pick", "There are ninety___nine steps up the hill. (a number word)", "-", "—|,", "Number words from twenty-one to ninety-nine get a hyphen."],
+      ["pick", "I was about to ride___then the rope broke. (a sudden break)", "—", "-|,", "A sudden break: a dash."],
       ["pick", "Ten boys own them: the boys___ sleds.", "'", "'s|s", "Ten boys own them. Boys ends in s, so add just '."],
-      ["pick", "The race was about to start___ then the snow came.", "—", "'|?", "A sudden break: a dash."]]};
+      ["pick", "The race was about to start___then the snow came. (a sudden break)", "—", "-|,", "A sudden break: a dash."]]};
   Object.keys(LDATA).forEach(function (k) { DATA[k] = LDATA[k]; });
   var LLV = [
     ["G213", "c1", "MECH.L02.01", "Commas in a list and a date"],

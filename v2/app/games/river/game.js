@@ -67,7 +67,7 @@ function story(then) {
 }
 function stars(n) { return '<span class="rv-stars">' + [1, 2, 3].map(i => '<b class="' + (i <= n ? 'on' : '') + '">★</b>').join('') + '</span>'; }
 function map() {
-  W.ride(false); K.music.play('game-music-play');
+  W.ride(false); K.music.play('game-music-play'); W.goal(B.levels.filter(l => passed(l.id)).length / B.levels.length);
   const nx = nextLevel(), ch = B.chapters[0];
   /* the way down the river: a stop per level, the boat at his place, the harbour shul at the end (the painted map, order GAME-RIVER-1 item 7, replaces this) */
   const here = ch.lv.indexOf(nx), path = '<div class="rv-path" aria-label="Your way down the river">' + ch.lv.map((l, i) => '<span class="rv-stop' + (passed(l.id) ? ' done' : '') + (l === nx ? ' here' : '') + '"><i></i><small>' + esc(l.short) + '</small></span>').join('<b class="rv-water"></b>') +
@@ -87,7 +87,11 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 function pickRun(id) {
   const L = B.level(id), ord = shuffle(L.items.map((_, i) => i)), prev = B.levels.slice(0, L.n), q = [];
   const nRev = prev.length ? REVIEW : 0;
-  for (let k = 0; k < RUN - nRev; k++) q.push({ lv: id, i: ord[k % ord.length] });
+  /* review 2: every run climbs: easy ropes first, the hardest last (a third of each, shuffled inside its step) */
+  const tier = [1, 2, 3].map(h => ord.filter(i => (L.items[i].h || 1) === h)), pick = [];
+  for (let k = 0; pick.length < RUN - nRev && k < ord.length * 3; k++) { const t = tier[k % 3]; if (t.length) pick.push(t.shift()); }
+  for (let k = 0; pick.length < RUN - nRev; k++) pick.push(ord[k % ord.length]);
+  pick.sort((x, y) => (L.items[x].h || 1) - (L.items[y].h || 1)).forEach(i => q.push({ lv: id, i }));
   for (let k = 0; k < nRev; k++) {   /* earlier levels come back, his misses weigh most */
     const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pick = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pick = x.l; break; } }
@@ -111,6 +115,7 @@ function speedNow() { return (P.calm ? 8 : 9 + (R ? R.pressure : 0) * 1.6) + (ha
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="rv-tag" id="tag"></div>'; S.wire(); tag(); home(); }
 /* review 1 (ingredients 1 and 8): the harbour shul at the end of the bar grows nearer with every rope and every marked level */
 function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !R) return; const done = B.levels.filter(l => passed(l.id)).length, f = Math.min(1, (done + R.asked / RUN) / B.levels.length);
+  W.goal(f);   /* the same shul on the 3D horizon */
   const im = document.createElement('img'); im.className = 'rv-home'; im.src = '/pics/game-harbour-shul-front.webp'; im.alt = 'The harbour shul, ' + Math.round(f * 100) + '% of the way';
   im.style.height = Math.round((innerWidth < 600 ? 30 : 26) + 22 * f) + 'px'; im.style.filter = 'brightness(' + (0.75 + 0.4 * f).toFixed(2) + ')'; g.appendChild(im); }
 function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Rope ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : '') + (R.crates ? ' · crates: ' + R.crates : ''); }
@@ -137,12 +142,12 @@ function next() {
   setTimeout(() => { if (cur === it && R) W.spawnGate(it, R.asked === 0 && !again && !more ? 0 : 1 + (R.k % 3)); }, 500);   /* Reb Shimon waits at the first rope; the river's people at the others */
 }
 /* the rapids: the last ropes of every run. Win them with at most one miss: the harbour hears the boat's horn */
-function rapidsStart() { R.rapids = { got: 0, miss: 0, done: false }; W.rapids(!P.calm); K.music.play('game-music-boss'); const boss = R.lv === 'W4';
-  S.banner(boss ? '<b>The gorge!</b> ' + rapidsN() + ' ropes in white water' : '<b>The rapids!</b> ' + rapidsN() + ' ropes to the harbour'); SP(boss ? 'The gorge! Six ropes in white water.' : 'The rapids! Four ropes to the harbour.'); }
+function rapidsStart() { R.rapids = { got: 0, miss: 0, done: false }; W.rapids(!P.calm, R.lv === 'W4'); K.music.play('game-music-boss'); const boss = R.lv === 'W4';
+  S.banner(boss ? '<b>The gorge!</b> ' + rapidsN() + ' ropes in fast water' : '<b>Fast water!</b> ' + rapidsN() + ' ropes, no stopping'); SP(boss ? 'The gorge! Six ropes in fast water.' : 'Fast water! Four ropes, no stopping.'); }
 function rapidsN() { return R && R.lv === 'W4' ? 6 : RAPIDS; }   /* the chapter's last level is the boss: the gorge, longer and wilder */
 function rapidsStep(ok) { const r = R && R.rapids; if (!r || r.done) return; if (ok) r.got++; else r.miss++;
   if (r.got + r.miss >= rapidsN() || r.miss > 1) { r.done = true; r.won = r.miss <= 1; W.rapids(false); K.music.play('game-music-play');
-    if (r.won) { K.sound(SOUND.bell, 0.6); S.banner('<b>You shot the rapids!</b>'); } } }
+    if (r.won) { K.sound(SOUND.bell, 0.6); S.banner('<b>You got through the fast water!</b>'); } } }
 /* zoom and tricks (HoS 2026-12-18): a right rope he knew quickly zooms him through, and a trick name pops by the boat; never the same twice in a row */
 const TRICKS = ['Spray turn!', 'Wave hop!', 'Full steam!', 'Clean line!', 'Bow wave!', 'Swift water!'];
 let lastTrick = -1;
@@ -150,12 +155,14 @@ function trick() { if (!R) return; let k; do { k = Math.floor(Math.random() * TR
   const p = W.boatScreen() || { x: innerWidth / 2, y: innerHeight * 0.7 }, d = document.createElement('div'); d.className = 'rv-trick'; d.textContent = TRICKS[k];
   d.style.left = p.x + 'px'; d.style.top = (p.y - 90) + 'px'; document.body.appendChild(d); K.sound('sfx-whoosh-2', 0.4); setTimeout(() => d.remove(), 1200); }
 function hint(t) { const h = $('#hint'); if (!h) return; h.hidden = false; h.textContent = t; setTimeout(() => { if (h.textContent === t) h.hidden = true; }, 4500); }
-function howTo(it, after) {
+function howTo(it, after, v) {
   W.pause(true);
   const w = $('#why'); w.hidden = false; w.className = 'rv-why';
-  w.innerHTML = '<h3>How to do it</h3><ol>' + HP.steps(it.lv).map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol>' +
+  /* the same mistake twice: teach that mistake, then this rope worked out (its own rule line) */
+  const tk = v && v.slip ? HP.teach(it.lv, v.slip) : null, lines = tk ? tk.concat(['This one: ' + v.rule]) : HP.steps(it.lv);
+  w.innerHTML = '<h3>How to do it</h3><ol>' + lines.map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol>' +
     (FROM && after && R && R.sendBack ? '<div class="rv-whygo"><button class="rv-plain" id="tolesson">Back to the lesson</button>' + go('Row on', 'gotit') + '</div>' : '<div class="rv-whygo">' + go('Got it', 'gotit') + '</div>');
-  SP(HP.steps(it.lv).join(' '));
+  SP(lines.join(' '));
   $('#gotit').onclick = () => { K.hush(); w.hidden = true; W.pause(false); if (after) after(); };
   const tl = $('#tolesson'); if (tl) tl.onclick = backToLesson;
 }
@@ -209,7 +216,7 @@ function passedRope(ok) {
   const qc = $('#card'); if (qc) qc.style.visibility = 'hidden';
   const run = R, on = () => { if (R === run) { W.free(); const c = $('#card'); if (c) c.style.visibility = ''; setTimeout(() => { if (R === run) whenClear(next); }, 1300); } };
   const line = it.v.why;
-  K.miss({ line, go: R.sendBack ? 'Show me how' : 'Row on', onGo: R.sendBack ? () => howTo(it, on) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on); } });
+  K.miss({ line, go: R.sendBack ? 'Show me how' : 'Row on', onGo: R.sendBack ? () => howTo(it, on, it.v) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on, it.v); } });
   save(); tag();
 }
 function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if ((W.logAhead() && Date.now() - t0 < 9000) || document.querySelector('.st-banner')) return setTimeout(wait, 150); fn(); })(); }
@@ -245,7 +252,7 @@ function finish() {
   const html = '<h2>' + (pass ? 'You passed!' : 'Good run!') + '</h2>' + S.finish(st) +
     '<p class="rv-res">' + ok + ' of ' + n + ' ropes right on the first try' + (r.best >= 4 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
     '<p class="rv-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boat goes on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
-    (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You shot the rapids.' : 'The rapids won this time. Next run!') + '</p>' : '') +
+    (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You got through the fast water.' : 'The fast water was too hard this time. Try again next run!') + '</p>' : '') +
     (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · good skips: ' + r.skips : '') + '</p>' : '') +
     (dayDone && !FROM ? '<p class="rv-chal done">That is today’s river. Well done! Come back tomorrow.</p>' : '') +
     (gear ? '<div class="rv-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
