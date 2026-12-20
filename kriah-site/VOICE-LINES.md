@@ -128,7 +128,7 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | hook n:tzeirei+segol | Meet Tzeirei and Segol | Tzeirei says ay. Segol says eh! | yes |
 | hook set:b3:2 | Tzeirei and Segol: Yud to Tuf | Tzeirei and Segol: Yud to Tuf! | yes |
 | hook set:b3:words | Words with Tzeirei and Segol | Real words! The helper Yud after Tzeirei too! | yes |
-| hook check:tower2 | The Tower Garden gate | Show me eh and ay! | yes |
+| hook check:tower2 | The Tower Garden gate | Show me ee, ay and eh! | yes |
 | hook n:cholam | Meet Cholam | Cholam: a dot up high. o! | yes |
 | hook set:b4:2 | Cholam: Yud to Tuf | Cholam: Yud to Tuf! | yes |
 | hook n:cholamvav | Vov with a dot on top | A Vov with a dot on top: o! | yes |
@@ -233,7 +233,7 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | land-2 | The Fortress Bridge | Yud to Samech: the middle of the Alef-Beis. | yes |
 | land-3 | The Golden Gate | Ayin to Suf: the end of the Alef-Beis! | yes |
 | land-4 | The Nekudos Tower | Every floor of the tower is a new nekudah. | yes |
-| land-5 | The Tower Garden | Segol and Tzeirei: eh and ay. | yes |
+| land-5 | The Tower Garden | Chirik, Tzeirei and Segol: ee, ay and eh. | yes |
 | land-6 | The Tower Top | Cholam and the two Oo sounds. | yes |
 | land-7 | The Bridge of Beats | Sheva: the beats join into long words. | yes |
 | land-8 | The Hall of Secrets | Every door here hides a reading secret. |  |

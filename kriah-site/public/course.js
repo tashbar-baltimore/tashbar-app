@@ -75,7 +75,7 @@ const LANDS = [   // HoS 2026-12-17: "Why doesn't it start with Aleph Beis the f
   {id:'fortress2',name:'The Fortress Bridge',  pic:'kk-bridge',   line:'Yud to Samech: the middle of the Alef-Beis.'},
   {id:'letters3', name:'The Golden Gate',      pic:'kk-gate',     line:'Ayin to Suf: the end of the Alef-Beis!'},
   {id:'tower',   name:'The Nekudos Tower',     pic:'kk-tower',    line:'Every floor of the tower is a new nekudah.'},
-  {id:'tower2',  name:'The Tower Garden',      pic:'kk-tower',    line:'Segol and Tzeirei: eh and ay.'},
+  {id:'tower2',  name:'The Tower Garden',      pic:'kk-tower',    line:'Chirik, Tzeirei and Segol: ee, ay and eh.'},
   {id:'tower3',  name:'The Tower Top',         pic:'kk-tower',    line:'Cholam and the two Oo sounds.'},
   {id:'bridge',  name:'The Bridge of Beats',   pic:'kk-bridge',   line:'Sheva: the beats join into long words.'},
   {id:'secrets', name:'The Hall of Secrets',   pic:'kk-secrets',  line:'Every door here hides a reading secret.'},
@@ -121,7 +121,7 @@ const SEQ = [
   L(2, ['פ','ת','שׂ'], 'No dot: Fei, Suf. Dot on the left: Sin.', 'Dot or no dot: Fei, Suf and Sin'),
   {u:2, check:true, t:'The Golden Gate', hook:'Show me every letter. The gate opens!'},
   // Part B (docs/kriah/LADDER.md): each step goes through the whole Alef-Beis in short sets (S(): the vowels and the letters of the set).
-  // 3 The Nekudos Tower: Kometz and Pasach together, then the first real words, then Chirik
+  // 3 The Nekudos Tower: Kometz and Pasach together, then the first real words
   Object.assign(L(3, ['kometz','pasach'], 'Kometz and Pasach. Now you read!', 'Meet Kometz and Pasach'), {set:{v:['kometz','pasach'], c:['א','בּ','ג','ד','ה']}}),
   SET(3, 'set:b1:2', ['kometz','pasach'], ['ו','ז','ח','ט'], 'Kometz and Pasach: Vov to Tes'),
   SET(3, 'set:b1:3', ['kometz','pasach'], ['י','כּ','ך','ל','מ','נ','ס'], 'Kometz and Pasach: Yud to Samech'),
@@ -129,16 +129,16 @@ const SEQ = [
   SET(3, 'set:b1:5', ['kometz','pasach'], ['ב','כ','פ','ת','שׂ'], 'Kometz and Pasach: no dot'),
   L(3, 'quiet','Quiet letters at the end. Shhh!'),
   {u:3, key:'set:b1:words', n:[], words:true, t:'First real words', hook:'Real words! You can read them!'},   // Part B: the first "I can read!" (nothing new: real words, each with its meaning)
-  Object.assign(L(3, 'chirik', 'Chirik: one little dot. ee!'), {set:{v:['chirik'], c:['א','בּ','ג','ד','ה','ו','ז','ח','ט']}}),   // Part B step 2: Chirik with Alef to Tes
-  SET(3, 'set:b2:2', ['chirik'], ['י','כּ','ל','מ','נ','ס','ע','צ','ק','ר','שׁ','תּ','ב','כ','פ','ת','שׂ'], 'Chirik: Yud to Tuf'),   // no Pei: pee alone is not a card (tools/item-check.js RUDE); פִּ is read in פִּיל (set:b2:words)
-  L(3, 'yud',  'A Yud that just helps!'),
-  {u:3, key:'set:b2:words', n:[], words:true, t:'Words with Chirik', hook:'More real words! You can read them!'},
   {u:3, check:true, t:'The Tower door', hook:'Read these. The Tower opens!'},
-  // 4 The Tower Garden: Segol and Tzeirei
+  // 4 The Tower Garden: Chirik, then Tzeirei and Segol (FIX-PROMPT GATE 2, 12-20: Chirik moved here from land 3 so lands 3 and 4 have 8 lessons each; ids unchanged)
+  Object.assign(L(4, 'chirik', 'Chirik: one little dot. ee!'), {set:{v:['chirik'], c:['א','בּ','ג','ד','ה','ו','ז','ח','ט']}}),   // Part B step 2: Chirik with Alef to Tes
+  SET(4, 'set:b2:2', ['chirik'], ['י','כּ','ל','מ','נ','ס','ע','צ','ק','ר','שׁ','תּ','ב','כ','פ','ת','שׂ'], 'Chirik: Yud to Tuf'),   // no Pei: pee alone is not a card (tools/item-check.js RUDE); פִּ is read in פִּיל (set:b2:words)
+  L(4, 'yud',  'A Yud that just helps!'),
+  {u:4, key:'set:b2:words', n:[], words:true, t:'Words with Chirik', hook:'More real words! You can read them!'},
   Object.assign(L(4, ['tzeirei','segol'], 'Tzeirei says ay. Segol says eh!', 'Meet Tzeirei and Segol'), {set:{v:['tzeirei','segol'], c:['א','בּ','ג','ד','ה','ו','ז','ח','ט']}}),   // Part B step 3
   SET(4, 'set:b3:2', ['tzeirei','segol'], ['י','כּ','ל','מ','נ','ס','ע','פּ','צ','ק','ר','שׁ','תּ','ב','כ','פ','ת','שׂ'], 'Tzeirei and Segol: Yud to Tuf'),
   {u:4, key:'set:b3:words', n:[], words:true, t:'Words with Tzeirei and Segol', hook:'Real words! The helper Yud after Tzeirei too!'},
-  {u:4, check:true, t:'The Tower Garden gate', hook:'Show me eh and ay!'},
+  {u:4, check:true, t:'The Tower Garden gate', hook:'Show me ee, ay and eh!'},
   // 5 The Tower Top: Cholam, and the Oo sounds
   Object.assign(L(5, 'cholam', 'Cholam: a dot up high. o!'), {set:{v:['cholam'], c:['א','בּ','ג','ד','ה','ז','ח','ט']}}),   // Part B step 4 (no Vov: וֹ is the Vov-vowel, next lesson)
   SET(5, 'set:b4:2', ['cholam'], ['י','כּ','ל','מ','נ','ס','ע','פּ','צ','ק','ר','שׁ','תּ','ב','כ','פ','ת','שׂ'], 'Cholam: Yud to Tuf'),

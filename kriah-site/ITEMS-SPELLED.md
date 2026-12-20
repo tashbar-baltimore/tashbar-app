@@ -1601,7 +1601,46 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | נָטָה | naw-taw (he stretched out) | Nun Kometz, Tes Kometz, Hei | real word |
 | מָה | maw (what) | Mem Kometz, Hei | real word |
 
-## 30. Meet Chirik (`n:chirik`)
+## 30. The Tower door (`check:tower`)
+
+**You do**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| קָנָה | kaw-naw (he bought) | Kuf Kometz, Nun Kometz, Hei | real word |
+| שָׁתָה | shaw-saw (he drank) | Shin Kometz, Sov Kometz, Hei | real word |
+| רָאָה | raw-aw (he saw) | Reish Kometz, Alef Kometz, Hei | real word |
+| עָנָה | aw-naw (he answered) | Ayin Kometz, Nun Kometz, Hei | real word |
+| מַה | mah (what) | Mem Pasach, Hei | real word |
+| רָצָה | raw-tzaw (he wanted) | Reish Kometz, Tzadik Kometz, Hei | real word |
+| הָיָה | haw-yaw (it was) | Hei Kometz, Yud Kometz, Hei | real word |
+| שָׁנָה | shaw-naw (a year) | Shin Kometz, Nun Kometz, Hei | real word |
+| מָלָא | maw-law (full) | Mem Kometz, Lamed Kometz, Alef | real word |
+| יָצָא | yaw-tzaw (went out) | Yud Kometz, Tzadik Kometz, Alef | real word |
+
+**Check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| זָכָה | zaw-chaw (he won) | Zayin Kometz, Chaf Kometz, Hei | real word |
+| יָפָה | yaw-faw (pretty) | Yud Kometz, Fei Kometz, Hei | real word |
+| בָּנָה | baw-naw (he built) | Beis Kometz, Nun Kometz, Hei | real word |
+| עָשָׂה | aw-saw (he did) | Ayin Kometz, Sin Kometz, Hei | real word |
+| בָּא | baw (came) | Beis Kometz, Alef | real word |
+| קָרָא | kaw-raw (he read) | Kuf Kometz, Reish Kometz, Alef | real word |
+
+**Second check**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| נָשָׂא | naw-saw (he carried) | Nun Kometz, Sin Kometz, Alef | real word |
+| פָּנָה | paw-naw (he turned) | Pei Kometz, Nun Kometz, Hei | real word |
+| מָצָא | maw-tzaw (found) | Mem Kometz, Tzadik Kometz, Alef | real word |
+| צָמָא | tzaw-maw (thirsty) | Tzadik Kometz, Mem Kometz, Alef | real word |
+| תָּלָה | taw-law (he hung it up) | Tov Kometz, Lamed Kometz, Hei | real word |
+| שָׂפָה | saw-faw (a language) | Sin Kometz, Fei Kometz, Hei | real word |
+
+## 31. Meet Chirik (`n:chirik`)
 
 **I do (the guide shows)**
 
@@ -1655,7 +1694,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | לָטִ | law-tee | Lamed Kometz, Tes Chirik | made-up |
 | זִ · חִ · טִ | zee chee tee | Zayin Chirik / Ches Chirik / Tes Chirik | row |
 
-## 31. Chirik: Yud to Tuf (`set:b2:2`)
+## 32. Chirik: Yud to Tuf (`set:b2:2`)
 
 **I do (the guide shows)**
 
@@ -1709,7 +1748,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | חַיִלִ | cha-yee-lee | Ches Pasach, Yud Chirik, Lamed Chirik | made-up |
 | פִּ · פַּ | pee | answer: Pei Chirik (Which one says "pee"?) | point to |
 
-## 32. The helper Yud (`n:yud`)
+## 33. The helper Yud (`n:yud`)
 
 **I do (the guide shows)**
 
@@ -1762,7 +1801,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שִׁירָה | shee-raw (singing) | Shin Chirik, Yud, Reish Kometz, Hei | real word |
 | נִיטָ | nee-taw | Nun Chirik, Yud, Tes Kometz | made-up |
 
-## 33. Words with Chirik (`set:b2:words`)
+## 34. Words with Chirik (`set:b2:words`)
 
 **I do (the guide shows)**
 
@@ -1814,45 +1853,6 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מָה | maw (what) | Mem Kometz, Hei | real word |
 | לִי | lee (to me) | Lamed Chirik, Yud | real word |
 | מָלָא | maw-law (full) | Mem Kometz, Lamed Kometz, Alef | real word |
-
-## 34. The Tower door (`check:tower`)
-
-**You do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| בִּימָה | bee-maw (the bimah) | Beis Chirik, Yud, Mem Kometz, Hei | real word |
-| דִּירָה | dee-raw (an apartment) | Daled with a dot Chirik, Yud, Reish Kometz, Hei | real word |
-| כִּי | kee (because) | Kaf Chirik, Yud | real word |
-| מִי | mee (who) | Mem Chirik, Yud | real word |
-| שִׁירָה | shee-raw (singing) | Shin Chirik, Yud, Reish Kometz, Hei | real word |
-| לִי | lee (to me) | Lamed Chirik, Yud | real word |
-| מִילָה | mee-law (a word) | Mem Chirik, Yud, Lamed Kometz, Hei | real word |
-| סִיבָה | see-vaw (a reason) | Samech Chirik, Yud, Veis Kometz, Hei | real word |
-| סִירָה | see-raw (a boat) | Samech Chirik, Yud, Reish Kometz, Hei | real word |
-| יָצָא | yaw-tzaw (went out) | Yud Kometz, Tzadik Kometz, Alef | real word |
-
-**Check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| רִיבָה | ree-vaw (jam) | Reish Chirik, Yud, Veis Kometz, Hei | real word |
-| יָפָה | yaw-faw (pretty) | Yud Kometz, Fei Kometz, Hei | real word |
-| בָּנָה | baw-naw (he built) | Beis Kometz, Nun Kometz, Hei | real word |
-| עָשָׂה | aw-saw (he did) | Ayin Kometz, Sin Kometz, Hei | real word |
-| בָּא | baw (came) | Beis Kometz, Alef | real word |
-| קָרָא | kaw-raw (he read) | Kuf Kometz, Reish Kometz, Alef | real word |
-
-**Second check**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-| רִינָה | ree-naw (a song of joy) | Reish Chirik, Yud, Nun Kometz, Hei | real word |
-| בִּי | bee (in me) | Beis Chirik, Yud | real word |
-| מָצָא | maw-tzaw (found) | Mem Kometz, Tzadik Kometz, Alef | real word |
-| בִּינָה | bee-naw (understanding) | Beis Chirik, Yud, Nun Kometz, Hei | real word |
-| חִידָה | chee-daw (a riddle) | Ches Chirik, Yud, Daled Kometz, Hei | real word |
-| חִיטָה | chee-taw (wheat) | Ches Chirik, Yud, Tes Kometz, Hei | real word |
 
 ## 35. Meet Tzeirei and Segol (`n:tzeirei+segol`)
 
@@ -2021,6 +2021,9 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
+| כִּי | kee (because) | Kaf Chirik, Yud | real word |
+| שִׁירָה | shee-raw (singing) | Shin Chirik, Yud, Reish Kometz, Hei | real word |
+| מִילָה | mee-law (a word) | Mem Chirik, Yud, Lamed Kometz, Hei | real word |
 | שָׂדֶה | saw-deh (a field) | Sin Kometz, Daled Segol, Hei | real word |
 | תֵּבָה | tay-vaw (an ark) | Tov Tzeirei, Veis Kometz, Hei | real word |
 | בֵּיצָה | bay-tzaw (an egg) | Beis Tzeirei, Yud, Tzadik Kometz, Hei | real word |
@@ -2036,6 +2039,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
+| רִיבָה | ree-vaw (jam) | Reish Chirik, Yud, Veis Kometz, Hei | real word |
 | פֶּה | peh (a mouth) | Pei Segol, Hei | real word |
 | צֵידָה | tzay-daw (food for a trip) | Tzadik Tzeirei, Yud, Daled Kometz, Hei | real word |
 | קָנֶה | kaw-ne (a reed) | Kuf Kometz, Nun Segol, Hei | real word |
@@ -2047,6 +2051,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
+| בִּינָה | bee-naw (understanding) | Beis Chirik, Yud, Nun Kometz, Hei | real word |
 | בֵּיתָה | bay-saw (to the house) | Beis Tzeirei, Yud, Sov Kometz, Hei | real word |
 | דֵּעָה | day-aw (an idea) | Daled with a dot Tzeirei, Ayin Kometz, Hei | real word |
 | דֶּשֶׁא | de-she (grass) | Daled with a dot Segol, Shin Segol, Alef | real word |

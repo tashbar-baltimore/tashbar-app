@@ -1369,19 +1369,19 @@ const ITEMS = {
 
   ],
   youdo: [
-    {"show":"בִּימָה","say":"bee-maw","kind":"real","mean":"the bimah"},
-    {"show":"דִּירָה","say":"dee-raw","kind":"real","mean":"an apartment"},
-    {"show":"כִּי","say":"kee","kind":"real","mean":"because"},
-    {"show":"מִי","say":"mee","kind":"real","mean":"who"},
-    {"show":"שִׁירָה","say":"shee-raw","kind":"real","mean":"singing"},
-    {"show":"לִי","say":"lee","kind":"real","mean":"to me"},
-    {"show":"מִילָה","say":"mee-law","kind":"real","mean":"a word"},
-    {"show":"סִיבָה","say":"see-vaw","kind":"real","mean":"a reason"},
-    {"show":"סִירָה","say":"see-raw","kind":"real","mean":"a boat"},
+    {"show":"קָנָה","say":"kaw-naw","kind":"real","mean":"he bought"},
+    {"show":"שָׁתָה","say":"shaw-saw","kind":"real","mean":"he drank"},
+    {"show":"רָאָה","say":"raw-aw","kind":"real","mean":"he saw"},
+    {"show":"עָנָה","say":"aw-naw","kind":"real","mean":"he answered"},
+    {"show":"מַה","say":"mah","kind":"real","mean":"what"},
+    {"show":"רָצָה","say":"raw-tzaw","kind":"real","mean":"he wanted"},
+    {"show":"הָיָה","say":"haw-yaw","kind":"real","mean":"it was"},
+    {"show":"שָׁנָה","say":"shaw-naw","kind":"real","mean":"a year"},
+    {"show":"מָלָא","say":"maw-law","kind":"real","mean":"full"},
     {"show":"יָצָא","say":"yaw-tzaw","kind":"real","mean":"went out"}
   ],
   check: [
-    {"show":"רִיבָה","say":"ree-vaw","kind":"real","mean":"jam"},
+    {"show":"זָכָה","say":"zaw-chaw","kind":"real","mean":"he won"},
     {"show":"יָפָה","say":"yaw-faw","kind":"real","mean":"pretty"},
     {"show":"בָּנָה","say":"baw-naw","kind":"real","mean":"he built"},
     {"show":"עָשָׂה","say":"aw-saw","kind":"real","mean":"he did"},
@@ -1389,12 +1389,12 @@ const ITEMS = {
     {"show":"קָרָא","say":"kaw-raw","kind":"real","mean":"he read"}
   ],
   check2: [
-    {"show":"רִינָה","say":"ree-naw","kind":"real","mean":"a song of joy"},
-    {"show":"בִּי","say":"bee","kind":"real","mean":"in me"},
+    {"show":"נָשָׂא","say":"naw-saw","kind":"real","mean":"he carried"},
+    {"show":"פָּנָה","say":"paw-naw","kind":"real","mean":"he turned"},
     {"show":"מָצָא","say":"maw-tzaw","kind":"real","mean":"found"},
-    {"show":"בִּינָה","say":"bee-naw","kind":"real","mean":"understanding"},
-    {"show":"חִידָה","say":"chee-daw","kind":"real","mean":"a riddle"},
-    {"show":"חִיטָה","say":"chee-taw","kind":"real","mean":"wheat"}
+    {"show":"צָמָא","say":"tzaw-maw","kind":"real","mean":"thirsty"},
+    {"show":"תָּלָה","say":"taw-law","kind":"real","mean":"he hung it up"},
+    {"show":"שָׂפָה","say":"saw-faw","kind":"real","mean":"a language"}
   ],
  },
  "n:tzeirei+segol": {
@@ -1518,6 +1518,9 @@ const ITEMS = {
 
   ],
   youdo: [
+    {"show":"כִּי","say":"kee","kind":"real","mean":"because"},
+    {"show":"שִׁירָה","say":"shee-raw","kind":"real","mean":"singing"},
+    {"show":"מִילָה","say":"mee-law","kind":"real","mean":"a word"},
     {"show":"שָׂדֶה","say":"saw-deh","kind":"real","mean":"a field"},
     {"show":"תֵּבָה","say":"tay-vaw","kind":"real","mean":"an ark"},
     {"show":"בֵּיצָה","say":"bay-tzaw","kind":"real","mean":"an egg"},
@@ -1530,6 +1533,7 @@ const ITEMS = {
     {"show":"פֵּאָה","say":"pay-aw","kind":"real","mean":"a peyah"}
   ],
   check: [
+    {"show":"רִיבָה","say":"ree-vaw","kind":"real","mean":"jam"},
     {"show":"פֶּה","say":"peh","kind":"real","mean":"a mouth"},
     {"show":"צֵידָה","say":"tzay-daw","kind":"real","mean":"food for a trip"},
     {"show":"קָנֶה","say":"kaw-ne","kind":"real","mean":"a reed"},
@@ -1538,6 +1542,7 @@ const ITEMS = {
     {"show":"תֵּצֵא","say":"tay-tzay","kind":"real","mean":"you will go out"}
   ],
   check2: [
+    {"show":"בִּינָה","say":"bee-naw","kind":"real","mean":"understanding"},
     {"show":"בֵּיתָה","say":"bay-saw","kind":"real","mean":"to the house"},
     {"show":"דֵּעָה","say":"day-aw","kind":"real","mean":"an idea"},
     {"show":"דֶּשֶׁא","say":"de-she","kind":"real","mean":"grass"},
