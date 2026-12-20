@@ -114,7 +114,7 @@ function checkItem(it) {
   if (/Which one does the line show/.test(say) && NL.length === 1) return one(it, it.opts.map(o => o === 'x ' + NL[0].op + ' ' + (NL[0].a < 0 ? '−' + -NL[0].a : NL[0].a)), 'read line');
   if ((m = say.match(/^Which graph shows x (\S) (−?\d+)\?$/))) { const op = m[1], a = sgn(m[2]); return one(it, it.opts.map((o, i) => NL[i] && NL[i].op === op && NL[i].a === a && o === 'Graph ' + 'ABC'[i]), 'graph'); }
   if (/Which number makes it true/.test(say) && (m = txt.match(/^x (\S) (−?\d+)$/))) return one(it, it.opts.map(o => holds(m[1], sgn(o), sgn(m[2]))), 'solution');
-  if (/Which one says it|Which one\?$/.test(say)) { const W = [['more than', '>'], ['at least', '≥'], ['less than', '<'], ['at most', '≤']].find(w => txt.includes(w[0]) || say.includes(w[0]));
+  if (/Which one says it|Which one matches the words|Which one\?$/.test(say)) { const W = [['more than', '>'], ['at least', '≥'], ['less than', '<'], ['at most', '≤']].find(w => txt.includes(w[0]) || say.includes(w[0]));
     const n = (txt.match(/(\d+) (?:years|boys|feet|hours|mile)/) || [])[1]; return one(it, it.opts.map(o => o === 'x ' + W[1] + ' ' + n), 'words'); }
   const PT = ptsOf(show);
   if (/^Where is/.test(say) && PT.length === 1) return one(it, it.opts.map(o => { const p = P(o); return p && p[0] === PT[0][0] && p[1] === PT[0][1]; }), 'name point');

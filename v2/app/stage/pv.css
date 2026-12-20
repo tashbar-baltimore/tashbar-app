@@ -479,3 +479,13 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 .iqbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 @media (max-width:700px){.pv-scene.tall .pv-scene-bg{max-height:46vh}.iqbtns .trade{font-size:18px;padding:9px 14px}}
 @media (max-width:999px),(orientation:portrait){.pv-sc.tallsc .pv-scwrap{grid-template-columns:1fr}}
+/* digits he puts a bar over, and rows of x times 10 lined up at the point (seat M2, g8-math rep9) */
+.pv-digs{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:4px;margin:18px 0 6px;font-size:34px;font-weight:900}
+.pv-dig0{padding:0 2px}
+.pv-dig{min-width:40px;height:58px;border:2px solid #e3cf9e;border-top:7px solid #f3ead6;border-radius:10px;background:#fff;font:inherit;cursor:pointer;color:#2a1a08}
+.pv-dig.on{border-top-color:#e0452b;background:#fff4d6}
+.pv-rows{margin:14px auto 8px;font-size:28px;font-weight:800;display:table}
+.pv-row{display:flex;align-items:center;gap:2px;margin:6px 0}.pv-row b{min-width:104px;text-align:right;margin-right:8px;font-size:22px}
+.pv-row span{display:inline-block;width:24px;text-align:center}.pv-row span.af{background:#fff4d6;border-radius:4px}.pv-row i{font-style:normal;width:10px;text-align:center}
+@media (max-width:600px){.pv-digs{font-size:24px;gap:2px}.pv-dig{min-width:30px;height:48px}.pv-rows{font-size:20px}.pv-row span{width:17px}.pv-row b{min-width:64px;font-size:17px}}
+.pv-sc:not(.tallsc) .pv-task .ask2{grid-template-columns:1fr;gap:10px;justify-items:center}   /* a wide scene leaves a narrow task column: the keypad goes under the sum (M2 rep9) */

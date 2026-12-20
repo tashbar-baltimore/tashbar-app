@@ -11,7 +11,7 @@
    Two-right test (PROMPT-V6 section 4): coordinate picks are three different points; the which-move pick uses a scalene right
    triangle, so a slide, a flip and a turn never give the same picture; every key is worked from the drawn grid (dots and
    shapes read from their pixels) or the words on the screen by docs/v2-all/program/l8-checks/chkl8e.js.
-   Mistake met head-on: flipping over the wrong axis. Big moment: Zeidy's five-move puzzle.
+   Mistake met head-on: flipping over the wrong axis. Big moment: Reb Yehuda's doorway tile, five moves.
    Who's right? turn: Binyamin (pyth9 Avrumi). Oops: Dovid. */
 (function () {
   var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
@@ -175,7 +175,7 @@
     function () { return onFloor({ who: 'Move 3: half turn', at: [-1, 2], pinT: 'flipx half', pts: [[1, -2, 'A']], say: 'Move 3: turn it halfway round (0, 0).', short: 'move 3', why: 'Both signs change: <b>(−1, 2)</b>.', pay: '(−1, 2)!' }, [1, -2], 'flipx'); },
     function () { return G4.shuf({ kind: 'pick', who: 'Moves 2 and 3', say: 'Moves 2 and 3 make one flip. Over which axis?', show: tell('Before move 2, A was at (1, 2). After move 3, A is at (−1, 2).') + Bs('(1, 2) → (−1, 2)'), opts: ['The y-axis', 'The x-axis', 'No axis. It is a slide.'], right: 0, n: 'y-axis', short: 'move 4',
       why: 'Only x changed sign. That is a flip over the <b>y-axis</b>. Look: the L faces the other way.', pay: 'A flip over the y-axis!' }); },
-    function () { return { kind: 'pad', n: 55, max: 3, who: 'Angle kept', say: 'What is angle C′ now?', show: tell('A triangle tile has angles of 90° and 35°. Reb Yehuda turns it.') + Bs('∠C′ = ' + Q + '°'), short: 'move 5', why: 'A turn keeps the angles. 180 − 90 − 35 = <b>55°</b>.', pay: '55°!' }; }
+    function () { return { kind: 'pad', n: 55, max: 3, who: 'Angle kept', say: 'What is angle C now?', show: tell('A triangle tile has angle A = 90° and angle B = 35°. Reb Yehuda turns it.') + Bs('∠C = ' + Q + '°'), short: 'move 5', why: 'A turn keeps the angles. 180 − 90 − 35 = <b>55°</b>.', pay: '55°!' }; }
   ], mi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The doorway tile', run: function bigRun(sc) {
     var hd = G4.bigHead(PIC.site, PIC.siteAlt, 'The doorway tile: five steps.'); window.__big = { ask: true }; STAGE.item();
@@ -183,7 +183,7 @@
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: it.who, slip: it.pay.replace('!', '') }); mi++; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Over the x-axis. What went wrong?', show: grid([[3, 2, 'A'], [-3, 2, '?']]) + G4.oopsShow(PIC.dovid, 'Dovid', '(3, 2) → (−3, 2) ?'),
+    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Dovid flipped (3, 2) over the x-axis. What went wrong?', show: grid([[3, 2, 'A'], [-3, 2, '?']]) + G4.oopsShow(PIC.dovid, 'Dovid', '(3, 2) → (−3, 2) ?'),
       opts: ['Wrong mirror. Over x, y changes: (3, −2).', 'He should change both signs, so it is (−3, −2).', 'Nothing. A flip always changes the x.'], right: 0, n: 'wrong axis',
       why: 'The x-axis is the mirror, so the point goes below it: y changes.', pay: 'The right mirror!' }), 'learn', function () {
       PV.ask(sc, { kind: 'pad', n: -2, max: 2, neg: true, say: 'Fix it. What is the new y?', show: Bs('(3, 2) → (3, ' + Q + ')'), short: 'fix', why: 'y changes sign: <b>−2</b>.' }, 'learn', PV.go);
@@ -193,13 +193,13 @@
     G4.mixed(sc, [
       I.flip(),   /* today's skill in the mixed review (MISTAKES 7) */
       { kind: 'pad', n: 10, max: 2, say: 'How long is the long side?', show: Bs('6² + 8² = c²'), short: 'c', why: '36 + 64 = 100. √100 = <b>10</b>.' },
-      { kind: 'pad', n: 4, max: 2, say: 'Fill in the whole number below.', show: Bs(Q + ' < √20 < 5'), short: '√20 below', why: '16 < 20 < 25: <b>4</b>.' },
-      { kind: 'pad', n: 7, max: 1, say: 'Fill in the top.', show: Bs('0.777... = ' + Q + '/9'), short: '0.777...', why: 'One digit repeats: over 9. <b>7/9</b>.' },
+      { kind: 'pad', n: 4, max: 2, say: 'Which whole number goes in the box?', show: Bs(Q + ' < √20 < 5'), short: '√20 below', why: '16 < 20 < 25: <b>4</b>.' },
+      { kind: 'pad', n: 7, max: 1, say: 'What number goes on top?', show: Bs('0.777... = ' + Q + '/9'), short: '0.777...', why: 'One digit repeats: over 9. <b>7/9</b>.' },
       { kind: 'pad', n: 3, max: 2, neg: true, say: 'What is the slope?', show: Bs('(0, 1) and (2, 7)'), short: 'slope', why: '(7 − 1) ÷ (2 − 0) = <b>3</b>.' }
     ]);
   } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Slide: add. Flip: one sign. Half turn: <em>both signs</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'The entrance, tiled', home: 'Slide, flip and turn a coin on graph paper.' }, bx);
+  G4.done(S, { say: 'Slide: add or take away. Flip: change one sign. Half turn: change <em>both signs</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'The entrance, tiled', home: 'Slide, flip and turn a coin on graph paper.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, tall: true,
     /* the tiles he lays right line the floor's edge */
     grows: { pieces: [TILE], size: 6.5, n: 24, at: (function () { var a = []; for (var i = 0; i < 12; i++) a.push([5 + i * 8.2, 4.5]); for (var j = 0; j < 12; j++) a.push([5 + j * 8.2, 95.5]); return a; })() } },
