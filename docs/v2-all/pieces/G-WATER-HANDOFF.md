@@ -102,7 +102,7 @@ cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet revi
    then half.js: ufr6 mfr6 dfr6 -> W5 W6 W7, adec5 mdec6 dec7 -> W8 W9 W10, fdp7 dec8 -> W11 W12 (move them off the Harbour Pilot,
    as dec5 was), and `node v2/tests/half.js`.
 3. Then g3-math/dec3 (own level) and the Grade 6-8 integer and number-line rows (needs negative channels: push() now refuses n <= 0).
-4. Art: GAME-RIVER-1 (sent 2026-12-20) not arrived; order GAME-RIVER-2 (oil barrels, boxes of sefarim, shul lamps lit, a timber yard).
+4. Art: GAME-RIVER-1 and GAME-RIVER-2 (both SENT 2026-12-20, docs/art-orders/) not arrived; swap them in when they land in the Art Inbox.
 5. Still waiting: recorded voices; the teacher's view of P.slips (F-LOOP F7).
 
 ## Chapter 1 plan (decided 2026-12-20)

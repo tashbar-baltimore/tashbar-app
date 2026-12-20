@@ -3,7 +3,7 @@
    No spoken line names a letter on its own (the voice would say its name): letters are shown, sounds are said by a key picture. */
 const fs = require('fs'), path = require('path');
 const R = [
-  { n: 1, kind: 'order', scene: 'snow', g: [1, 'opener'], skill: 'I can read pictures from left to right.', today: 'Today: we read from <em>left to right</em>.', builds: 'Listening to a story', home: 'Point to the words in a book as Abba reads: left to right.', say: 'I read from left to right!' },
+  { n: 1, kind: 'order', scene: 'snow', g: [1, 'train'], skill: 'I can read pictures from left to right.', today: 'Today: we read from <em>left to right</em>.', builds: 'Listening to a story', home: 'Point to the words in a book as Abba reads: left to right.', say: 'I read from left to right!' },
   { n: 2, kind: 'rhyme', scene: 'hop', g: [1, 'rhyme'], skill: 'I can hear words that rhyme.', today: 'Today: words that <em>rhyme</em>.', builds: 'K-R1: left to right', warm: 'order', home: 'Say a word that rhymes with cat.', say: 'I can hear rhymes!' },
   { n: 3, kind: 'claps', scene: 'barn', g: [1, 'clap'], skill: 'I can clap the parts of a word.', today: 'Today: <em>clap</em> the parts of a word.', builds: 'K-R2: rhymes', warm: 'rhyme', home: 'Clap your name. How many claps?', say: 'I can clap the parts!' },
   { n: 4, kind: 'first', scene: 'snack', g: [1, 'sort'], skill: 'I can hear the first sound of a word.', today: 'Today: listen to the <em>start</em> of a word.', builds: 'K-R3: claps', warm: 'claps', home: 'Find something at home that starts like sun.', say: 'I can hear the first sound!' },
@@ -45,7 +45,7 @@ ${r.warm ? `warm: function () { return ${warmOf(r.warm)}; },\n` : ''}done: { say
 `;
   fs.writeFileSync(path.join(out, 'r' + r.n + '.js'), js); fs.writeFileSync(path.join(out, 'r' + r.n + '.html'), html);
 });
-const gname = r => r.g[0] === 'ra' ? 'Review Day' : /-meet$/.test(r.g[1]) ? 'Meet the letter' : ({ opener: 'Ears On!', rhyme: 'Rhyme Pond', clap: 'Drum Hill', sort: 'Sound Garden', slide: 'The Word Slide', boxes: 'Sound Boxes' })[r.g[1]];
+const gname = r => r.g[0] === 'ra' ? 'Review Day' : /-meet$/.test(r.g[1]) ? 'Meet the letter' : ({ opener: 'Ears On!', train: 'The Picture Train', rhyme: 'Rhyme Pond', clap: 'Drum Hill', sort: 'Sound Garden', slide: 'The Word Slide', boxes: 'Sound Boxes' })[r.g[1]];
 /* the game halves, for games/half.js (printed, pasted there by hand once) */
 if (process.argv[2] === 'map') R.forEach(r => console.log(`    'k-read/r${r.n}': { game: 'k-abc', page: '/k-abc/play.html?u=${r.g[0]}&g=${r.g[1]}', name: 'K ABC: ${gname(r)}', skill: 'WS.GK.R${String(r.n).padStart(2, '0')}', does: ${JSON.stringify(r.skill.replace(/^I can /, '').replace(/\.$/, ''))} },`));
 console.log('wrote', R.length, 'rungs');
