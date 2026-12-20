@@ -200,6 +200,8 @@ HEART, ROOMS-WORLD, ROOMS-STAGE: each at the exact next step in its HANDOFF sect
 
 ## 6. Already decided (never re-decide)
 
+**A MOMENT TO LOOK AT THE ROOM (HoS 2026-12-20).** He saw that the card covers the middle of each room, often its nicest part: "It's weird that the middle of the picture sometimes is the nicest part of the picture, and then it gets covered with the letters." His decision: "Do a moment to look first. I like that. Maybe in between stuff also they should open up and they should see again ... Maybe just in between sets or during a break, in between lessons, when they're stretching." Built (quest.js `look`, ROOMS-ART 01RmCu9p): the whole room shows for 3 seconds before the first card, 1.8 seconds between sets, and during the stretch the card steps aside; a tap brings the card back at once.
+
 **EVERY PICTURE TEACHES ITS LAND (HoS 2026-12-20, binding on every picture, room, door, icon and landscape).** His words: "Everything
 about each part of the journey should be pegging to the lesson. If they're learning nekudos, there should be nekudos art and eggs, and
 every type of [nekudah] should be embedded in the artwork and in the landscape. Everything that can should be teachable, while keeping
