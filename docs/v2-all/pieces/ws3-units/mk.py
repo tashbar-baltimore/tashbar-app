@@ -23,7 +23,7 @@ for n, u in sorted(U.items()):
     d = dict(id='g3-ws%d' % n, code=r['code']); d.update(u)
     # every Level 3 scene keeps its middle clear for the tiles (order WS3-1): he writes on the middle, sorts onto the lower band
     G = len(u['groups']); w = 84 / G
-    d['scene'] = dict(u['scene'], at={'x': 28, 'y': 46, 'w': 44}, places=[{'x': round(8 + (i + 0.5) * w, 1), 'y': 64, 'w': round(w - 2, 1), 'h': 30} for i in range(G)])
+    d['scene'] = dict(u['scene'], at={'x': 50, 'y': 46, 'w': 44}, places=[{'x': round(8 + (i + 0.5) * w, 1), 'y': 64, 'w': round(w - 2, 1), 'h': 30} for i in range(G)])
     d['scene']['grows'] = dict(u['scene']['grows'], size=9, path=[[6, 12], [94, 12], 0])
     words = [w for g in u['groups'] for w in g['words']]
     assert sorted(words) == sorted(r['words'].split()), (n, words)

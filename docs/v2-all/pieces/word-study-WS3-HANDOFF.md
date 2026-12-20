@@ -57,6 +57,8 @@
 ## Open problems
 - Pages wait only on the art (WS3-1, WS3-2) and on WS7's Snowline levels for the short try and the pair review.
 - Pictures: WS3-1 and WS3-2 sent 2026-12-20; lessons are "waiting for art" until they arrive.
+- For WS1 (engine): at 390 wide, letter boxes placed on the scene (`spell.at`) are about 20 px, small for a boy's finger to read; the tiles below are fine. Seen on g3-words/ws1 with a stand-in picture.
+- Decided 2026-12-20: units 17, 18, 19, 24 got a few contrast words (camping, dusted, hunting, kicked; napping, tapping, grinned, wagged; crying, carrying, studying; wait, weight) so the sort is the unit's real choice (double or not; drop e or double; change y or keep it; which spelling means what) with the deciding letters hidden. A sort he can do by looks is the easy way.
 
 ## Checks
 - `python3 docs/v2-all/program/mk.py` (rows into data.js).
