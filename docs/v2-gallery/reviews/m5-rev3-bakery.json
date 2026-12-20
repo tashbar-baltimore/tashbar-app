@@ -1,0 +1,50 @@
+{
+ "batch": "M5-REV3",
+ "game": "The Bakery",
+ "reviewer": "fresh agent, built none of it and wrote no earlier review",
+ "date": "2026-12-20",
+ "kind": "GDIR re-score, all 10",
+ "how": "Read GREAT-GAMES.md, m5-rev2-bakery.json and its to_reach_4; read all of bank.js (86 orders plus 14 kiddush parts, HOW per kind) and order(), next(), the tag, right/wrong, trick and end of game.js. Worked all 100 items by hand. Ran node docs/v2-all/program/game-mistakes.js: bakery 7 levels, 100 items clean. Did not rerun the browser tests; looked at 36 screens of the b7 play-through: 1366x768 B1 title, opening, cut, miss, how, right (Hop), kiddush part 1 (cut in quarters) and part 2 (box 1 quarter of the same cut cake), another cut; B2 rush order (share, golden box) and kiddush part 2 (12 rolls); B3 kiddush part 2 (jumps); B3E kiddush part 2 (name); B3B kiddush part 2 (same, with the gabbai); B3C opening, wholes out front, miss, kiddush part 2; B3D opening, cmp in the back room, review order, kiddush part 2, payoff, end. 390x844 B1 cut, right (Flip); B2 miss, how; B3C wholes, right (Toss); B3D cmp, miss, how; B3E name; B3 jumps; B3B equal.",
+ "wrong_answers": [
+  "WORDS (bank.js B3C item 8, also a review order in B3D): 'The big kiddush wants 12/4 of a tray.' is an ordinary order that names a kiddush before the real kiddush order (seen in B3D as 'An order from yesterday!'). Fix: 'The yeshiva's Shabbos table wants 12/4 of a tray. Send whole trays.'",
+  "WORDS (bank.js KD.B1): 'The shul's kiddush cake! Cut it in quarters' and 'box 1 quarter of the kiddush cake' over a round pie; every other B1 order calls it a pie. Fix: 'kiddush pie' in both lines (until the painted pie art is in).",
+  "COUNT (game.js mount grower): the top bar has 8 slots and reads '5 of 8' while the ticket reads 'Order 6 of 9' and the end card '7 of 9'. Fix: grower slots RUN + 1, and count the kiddush part 1 on it.",
+  "PROGRESS (still open from REV1 and REV2): at 7 of 9 the payoff shows one gold and one grey star (two slots) while the end card shows 2 gold of 3 (B3D at 1366). Fix: the payoff uses the same 3-slot S.finish(stars) as the end card.",
+  "READING (390x844, B3B equal and B3 jumps): 'The tray that was sold', 'Your tray: lift the same amount' and the 0 and 1 at the ends of the babka are thin text straight on the painting and hard to read. Fix: put them on the same cream label as 'Tap the pan with the bigger share.'"
+ ],
+ "great_scores": {
+  "1 story": 4,
+  "2 suspense": 3,
+  "3 movement": 4,
+  "4 graphics": 2,
+  "5 feel": 4,
+  "6 mistakes": 4,
+  "7 new": 4,
+  "8 progress": 4,
+  "9 sound": 4,
+  "10 skill": 4
+ },
+ "score_notes": {
+  "1 story": "Shown, voiced opening (Friday morning on Glen Avenue, Abba bakes, you run the counter); named families; the shul's kiddush in two parts now names the shul, the Rav's table and the gabbai; challah on the Shabbos table as the payoff.",
+  "2 suspense": "Better: a rush order with a golden box, 3 Shabbos orders with boss music and the clock moving to candle lighting, a gold kiddush ticket with a bell, and in B1 part 2 is the same cake he just cut. Still short of 4: in the other levels the two parts are two separate things (a pie, then rolls), a miss on part 2 does not cost part 1, and no level of the game is a big final level that feels different (GREAT-GAMES 2).",
+  "3 movement": "REV2 change taken: a full-size Tzvi Hirsch stands at the counter and hops or droops, the family walks in at the side (no longer over the gold button), tricks (Hop, Flip, Toss, Spin), steam, a slow pan. Minus: in the main bakery the painting's own Tzvi (folding a box) and the cut-out Tzvi are on screen together, the same boy twice.",
+  "4 graphics": "Scored as it is now: the pie, plates, honey cake, babka, challah trays and kugel pans he works on are drawn in code (gradient circle, CSS bars), so the scorecard caps this at 2. Good: two new painted places (the shop window out front for B3C, the back room for B3D), the painted bakery, cut-out Tzvi. The payoff is still a challah photo, not the painted world.",
+  "5 feel": "Instant response, zoom, tricks never twice in a row, a big toss every 4th, streak names and climbing combo sounds, Tzvi hops.",
+  "6 mistakes": "Shake, soft sound, one line ('That cut missed the middle. Not fair!'), the order goes to the crumbs tray (counted), streak lost, Tzvi droops, the customer waits, the same order again; stars count first tries; never shows the answer first.",
+  "7 new": "REV2 change taken: a rush order each morning (golden box), 2 review orders from the level before, the kiddush, and the screen changes after B3B (B3C out front, B3D in the back room with Reb Shimon).",
+  "8 progress": "Level list with stars, the shelf of sent orders, crumbs, saved total sent, server money jar. The 8-slot grower and the payoff/end star mismatch are small bugs (wrong_answers).",
+  "9 sound": "City and boss music, carve, box, bell for kiddush, rush and Shabbos orders, soft miss, drop, crystal, combo and streak sounds, end jingle, spoken orders, mute.",
+  "10 skill": "He cuts, lifts, deals, makes the jumps, slides the knife to a/d, sets the pieces, writes the label and sends whole trays: the skill is the action, in ladder order, with review mixed in. Orders are fixed lists, not climbing with his answers."
+ },
+ "to_reach_4": {
+  "2 suspense": "Add a final level (the Erev Shabbos rush) that feels different: the gabbai waiting at the counter, every kind of order from the levels he has done mixed, the clock running to candle lighting, and one big kiddush cake carried through both parts (part 1: cut it in d equal pieces; part 2: box k of those same pieces for the shul); a miss in part 2 sends the cake back to part 1.",
+  "4 graphics": "Bring in the painted top-down pie, babka, honey cake, challah tray and kugel pan ordered in docs/art-orders/GAME7-BAKERY.md and draw only the cuts, shading and labels over them; hide the cut-out Tzvi wherever the painting already shows him (as now in B3D) or use a bakery painting without him; make the payoff the painted Shabbos table, not a photo."
+ },
+ "notes": [
+  "All 100 items checked by hand: cut 2/3/4; box k of n; big (fewer pieces = bigger); share (6/3, 8/2, 12/4); line and jumps a/d; tray d and k; name top and bottom; equal (did*d1 = k1*d2 always a whole number: 2, 2, 6, 3, 4, 2, 4, 4, 6, 1, kiddush 4); wholes (2, 1, 3, 2, 1, 3, 2, 3, 1, 2, kiddush 3 and 1); cmp never equal and always same top or same bottom (kiddush 7/8 and 1/4); same right only for Same! when equal (1/2=2/4, 2/3=4/6, 3/4=6/8, 4/8=1/2, kiddush 4/6=2/3), else the bigger pan (2/4, 3/6). No wrong answer.",
+  "HOW steps match each kind (cut, cut3, box, big, line, jumps, tray, equal, wholes, cmp, name, same, share), the kiddush parts included.",
+  "REV2 wrong answers fixed: the kiddush tickets name the shul; the tag counts to 9 (the grower does not).",
+  "After b7 the cut-out Tzvi was hidden in B3D (the back-room painting shows him); the same duplicate is still on screen in B1, B2, B3E, B3 and B3B."
+ ],
+ "verdict": "NEEDS WORK (suspense 3; graphics 2 until the painted bakes are in)"
+}

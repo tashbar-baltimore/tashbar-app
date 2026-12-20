@@ -1,8 +1,8 @@
-# Order GAMES-SKY-7 (2026-12-20) · status: NEW lines in docs/art-orders/QUEUE.md (the picture autopilot emails them; the image account address is not in this repository) (seat M4, session_01Ub8m74rdbD4AdrvAk2kRrp)
+# Order GAMES-SKY-7 (2026-12-20) · status: SENT by email to the image account 2026-12-20 11:20 UTC (all 11; 11 and 10 first) (seat M4, session_01Ub8m74rdbD4AdrvAk2kRrp)
 
 For: **The Sky Bridges 2.0** (`v2/app/games/sky-bridges/`), seat M4. The fresh review SKY-M4 (`docs/v2-gallery/reviews/sky-m4-rev.json`)
 scored story 3: every chapter's payoff shows the same picture of the same four villagers, and the people each chapter talks about never
-appear. Until these arrive, `CHPIC` in `game.js` uses library paintings for chapters 2, 6, 9, 10 and 11, and the old picture for the rest.
+appear. Until these arrive, `CHPIC` in `game.js` keeps only c11 (the game's own title painting); the stand-ins in another style were taken out (review SKY-M4 rev2).
 
 **Every item:** "a warm stylized 3D animated-film painting, soft golden light, the same look as `art/pics/game-sky-open-1.webp`,
 `game-sky-open-2.webp` and `game-sky-title.webp`: floating meadow islands above a sea of cloud, joined by wooden rope-plank bridges".

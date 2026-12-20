@@ -148,7 +148,7 @@ module.exports = async function (browser) {
         seen++;
       }
       if (all) {
-        await pg.waitForSelector('.gk-pay', { timeout: 15000 }); await pg.waitForTimeout(600); await shot('payoff'); await pg.click('.gk-payok');
+        await pg.waitForSelector('.gk-pay', { timeout: 15000 }); await pg.waitForTimeout(1500); await shot('payoff'); await pg.click('.gk-payok');
         await pg.waitForSelector('.bk-end #back', { timeout: 8000 }); await pg.waitForTimeout(1300); await shot('end');
         const s = await pg.evaluate(() => window.__bake.state());
         if (s.stage.firstTry !== s.firsts) out.fails.push('Bakery ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
@@ -168,7 +168,7 @@ module.exports = async function (browser) {
   await play(1366, 768, true, 1, B.levels[1]);
   await play(390, 844, false, 1, B.levels[1]);
   await play(390, 844, false, 0, B.levels[0]);
-  for (const id of ['B3E', 'B3', 'B3B', 'B3C', 'B3D']) { await play(1366, 768, true, 2, B.by[id]); await play(390, 844, false, 1, B.by[id]); }
+  for (const id of ['B3E', 'B3', 'B3B', 'B3C', 'B3D', 'B4']) { await play(1366, 768, true, 2, B.by[id]); await play(390, 844, false, 1, B.by[id]); }
   return out;
 };
 if (require.main === module) {

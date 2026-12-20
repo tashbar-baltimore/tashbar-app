@@ -596,7 +596,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     [50, 62, 27, 83, 18, 99].forEach(function (n) { var k = Math.floor(Math.sqrt(n)), lo = n - k * k, hi = (k + 1) * (k + 1) - n, near = lo < hi ? k : k + 1;
       o.push([near, 0, RT + n + ' is nearest to {in}', 'Which whole number is the square root of ' + n + ' nearest to?', n + ' is ' + lo + ' from ' + k * k + ' and ' + hi + ' from ' + (k + 1) * (k + 1) + '. Nearer ' + (near === k ? k * k : (k + 1) * (k + 1)) + ', so ' + near + '.', near === k ? k + 1 : k]); });
     [70, 45, 90, 30, 115, 20].forEach(function (n) { var k = Math.floor(Math.sqrt(n));
-      o.push([k * k, 0, 'Rug ' + n + ' sq ft. The square just below ' + n + ' = {in}', 'A square rug covers ' + n + ' square feet. Which perfect square is just below ' + n + '?', k + ' ' + X + ' ' + k + ' = ' + k * k + ' and ' + (k + 1) + ' ' + X + ' ' + (k + 1) + ' = ' + (k + 1) * (k + 1) + '. Just below: ' + k * k + '.', Math.round(n / 2)]); });
+      o.push([k * k, 0, 'Rug ' + n + ' sq ft. Square number just below ' + n + ' = {in}', 'A square rug covers ' + n + ' square feet. Which perfect square is just below ' + n + '?', k + ' ' + X + ' ' + k + ' = ' + k * k + ' and ' + (k + 1) + ' ' + X + ' ' + (k + 1) + ' = ' + (k + 1) * (k + 1) + '. Just below: ' + k * k + '.', Math.round(n / 2)]); });
     return o; };
   EX7.PY = function () { var o = [];
     [[6, 8], [5, 12], [9, 12], [8, 15], [12, 16], [7, 24]].forEach(function (x) { var a = x[0], b = x[1], c = Math.sqrt(a * a + b * b);
@@ -617,6 +617,295 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     L.splice(at('RL'), 0, { id: 'ES', ch: 'c11', op: 'ex', skill: 'MATH.NUM.L09.03', name: 'Estimate a root', items: EX7.ES },
       { id: 'PY', ch: 'c11', op: 'ex', skill: 'MATH.GEO.L09.03', name: 'Right triangles', items: EX7.PY }); })();
   })();
+  /* ---- M2 (math seat M2, 2026-12-20): the game halves of the Level 6-8 lessons built by M2 (vol7, est9 and pyth9 are M6's BX, ES, PY above). One level per lesson, keyed by the lesson's
+     program.json code (half.js opens it with ?skill=). Every answer is a whole number; d[5] is the likely mistake (the friend's wrong beam).
+     int8 (SI) is savings only: the bank pays interest on money a boy saves (ribbis; a rebbe looks first, HOS QUESTION in STATUS.md). ---- */
+  (function () { var X = {}, add = function (o, n, t, s, w, bad) { o.push([n, 0, t, s, w, bad]); };
+    /* prob7: chance = the ones you want \u00f7 all, as a percent; not = 100 \u2212 the chance; two events: multiply the choices; expect = tries \u00d7 the chance */
+    X.CH = function () { var o = [];
+      [[3, 7], [1, 4], [9, 1], [6, 14], [5, 15], [7, 13], [3, 1], [2, 3]].forEach(function (x) { var r = x[0], b = x[1], p = r * 100 / (r + b);
+        add(o, p, 'Bag: ' + r + ' red, ' + b + ' blue. Chance of red = {in}%', 'A bag has ' + r + ' red and ' + b + ' blue marbles. What is the chance of red, as a percent?', 'All: ' + r + ' + ' + b + ' = ' + (r + b) + '. ' + r + ' \u00f7 ' + (r + b) + ' = ' + p + '%.', r); });
+      [30, 15, 45, 62, 8, 24].forEach(function (p) { add(o, 100 - p, 'Chance of rain ' + p + '%. No rain = {in}%', 'The chance of rain is ' + p + ' percent. What is the chance of no rain?', 'Rain or no rain makes 100%. 100 \u2212 ' + p + ' = ' + (100 - p) + '%.', p); });
+      [[3, 4], [2, 5], [4, 6], [3, 7], [5, 5], [2, 9]].forEach(function (x) { var a = x[0], b = x[1];
+        add(o, a * b, a + ' shirts, ' + b + ' pants. Outfits = {in}', 'He has ' + a + ' shirts and ' + b + ' pants. How many outfits?', 'Each shirt goes with ' + b + ' pants: ' + a + ' \u00d7 ' + b + ' = ' + a * b + '.', a + b); });
+      [[40, 4], [60, 3], [50, 5], [80, 4], [90, 6], [100, 4]].forEach(function (x) { var n = x[0], k = x[1];
+        add(o, n / k, 'Chance of gold 1 in ' + k + '. ' + n + ' spins. About {in} golds', 'A spinner has a 1 in ' + k + ' chance of gold. He spins ' + n + ' times. About how many golds?', n + ' \u00f7 ' + k + ' = ' + n / k + ' times.', n - n / k); });
+      return o; };
+    /* quad7: quadrants I-IV (I top right, counterclockwise); points on one line: count across zero; smallest or biggest whole x */
+    X.QU = function () { var o = [];
+      [[-4, -2, 3], [3, 5, 1], [5, -5, 4], [-3, 5, 2], [2, 7, 1], [-1, -8, 3], [-6, 1, 2], [6, -1, 4]].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')';
+        add(o, x[2], P + ' is in quadrant {in}', 'Which quadrant holds the point ' + P + '? Type 1, 2, 3 or 4.', 'x is ' + (x[0] > 0 ? 'right' : 'left') + ', y is ' + (x[1] > 0 ? 'up' : 'down') + ': quadrant ' + x[2] + '.', { 1: 2, 2: 4, 3: 4, 4: 2 }[x[2]]); });   /* counting the quadrants clockwise */
+      [[-3, 2, 5, 2], [-4, -1, 6, -1], [2, -5, 2, 4], [-6, 3, -6, -4], [-2, 7, 9, 7], [1, -8, 1, -1]].forEach(function (x) { var d = Math.abs(x[2] - x[0]) + Math.abs(x[3] - x[1]),
+        a = x[0] === x[2] ? x[1] : x[0], b = x[0] === x[2] ? x[3] : x[2], bad = Math.abs(Math.abs(a) - Math.abs(b)); if (!bad || bad === d) bad = Math.abs(a) + Math.abs(b);
+        var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', Q = '(' + S(x[2]) + ', ' + S(x[3]) + ')';
+        add(o, d, P + ' to ' + Q + ': {in} units', 'How far is it from ' + P + ' to ' + Q + '?', (a < 0) === (b < 0) ? 'Same side of zero: ' + Math.max(Math.abs(a), Math.abs(b)) + ' \u2212 ' + Math.min(Math.abs(a), Math.abs(b)) + ' = ' + d + '.' : 'Across zero: ' + Math.abs(a) + ' + ' + Math.abs(b) + ' = ' + d + '.', bad); });
+      [['>', 4, 5], ['\u2265', 4, 4], ['<', 9, 8], ['\u2264', 9, 9], ['>', 12, 13], ['\u2265', 7, 7], ['<', 15, 14], ['\u2264', 6, 6]].forEach(function (x) { var big = x[0] === '<' || x[0] === '\u2264';
+        add(o, x[2], 'x ' + x[0] + ' ' + x[1] + '. ' + (big ? 'Biggest' : 'Smallest') + ' whole x = {in}', 'x is ' + { '>': 'more than', '\u2265': 'at least', '<': 'less than', '\u2264': 'at most' }[x[0]] + ' ' + x[1] + '. What is the ' + (big ? 'biggest' : 'smallest') + ' whole number x can be?',
+          (x[0] === '>' || x[0] === '<' ? 'An open dot: ' + x[1] + ' is not in. ' : 'A closed dot: ' + x[1] + ' is in. ') + 'So x = ' + x[2] + '.', x[2] === x[1] ? x[1] + (big ? -1 : 1) : x[1]); });
+      return o; };
+    /* int8: savings in the bank. Interest = money saved \u00d7 rate \u00d7 years; total = saved + interest; back: rate = interest \u00f7 (saved \u00d7 years) */
+    X.SI = function () { var o = [];
+      [[500, 4, 3], [800, 5, 2], [1200, 3, 4], [2000, 2, 5], [600, 6, 2], [900, 4, 5], [1500, 3, 2], [400, 5, 6]].forEach(function (x) { var P = x[0], r = x[1], t = x[2], i = P * r * t / 100;
+        add(o, i, '$' + P + ' saved, ' + r + '% a year, ' + t + ' years. Interest = ${in}', 'He saves ' + P + ' dollars in the bank. The bank pays ' + r + ' percent a year. How much interest in ' + t + ' years?', 'One year: ' + r + '% of ' + P + ' = ' + P * r / 100 + '. \u00d7 ' + t + ' = $' + i + '.', P * r / 100); });
+      [[700, 5, 2], [1000, 3, 3], [300, 4, 5], [2500, 2, 2]].forEach(function (x) { var P = x[0], r = x[1], t = x[2], i = P * r * t / 100;
+        add(o, P + i, '$' + P + ' saved, ' + r + '% a year, ' + t + ' years. Total = ${in}', 'He saves ' + P + ' dollars in the bank at ' + r + ' percent a year. How much is in the bank after ' + t + ' years?', 'Interest: ' + P + ' \u00d7 ' + r + '% \u00d7 ' + t + ' = ' + i + '. ' + P + ' + ' + i + ' = $' + (P + i) + '.', i); });
+      [[400, 3, 60], [500, 2, 40], [800, 5, 240], [1000, 4, 120], [600, 2, 24]].forEach(function (x) { var P = x[0], t = x[1], i = x[2], r = i * 100 / (P * t);
+        add(o, r, '$' + P + ' saved, ' + t + ' years, $' + i + ' interest. Rate = {in}%', 'He saved ' + P + ' dollars for ' + t + ' years and earned ' + i + ' dollars. What rate did the bank pay?', 'One year: ' + i + ' \u00f7 ' + t + ' = ' + i / t + '. ' + i / t + ' of ' + P + ' is ' + r + '%.', i * 100 / P); });
+      [[600, 5, 90], [200, 4, 40], [1000, 2, 80], [300, 6, 108]].forEach(function (x) { var P = x[0], r = x[1], i = x[2], t = i * 100 / (P * r);
+        add(o, t, '$' + P + ' at ' + r + '% earns $' + i + '. Years = {in}', 'He saves ' + P + ' dollars in the bank at ' + r + ' percent a year. How many years to earn ' + i + ' dollars?', 'One year: ' + r + '% of ' + P + ' = ' + P * r / 100 + '. ' + i + ' \u00f7 ' + P * r / 100 + ' = ' + t + ' years.', i / r); });
+      return o; };
+    /* rep9: 0.333... = 3/9 = 1/3; two digits repeat: over 99; the common mistake is over 10 or 100 */
+    X.RD = function () { var o = [];
+      [['0.333...', 3, 9], ['0.111...', 9, 10], ['0.0909...', 11, 10], ['0.1666...', 6, 10], ['0.0833...', 12, 10], ['0.142857...', 7, 10]].forEach(function (x) {
+        add(o, x[1], x[0] + ' = 1/{in}', 'The decimal ' + x[0] + ' equals 1 over what number?', '1 \u00f7 ' + x[1] + ' = ' + x[0] + ' So 1/' + x[1] + '.', x[2]); });
+      [4, 5, 2].forEach(function (d) { add(o, d, '0.' + d + d + d + '... = {in}/9', 'The decimal 0.' + d + d + d + ' repeating equals what over 9?', 'One digit repeats: put it over 9. ' + d + '/9.', d * 11); });
+      [7, 8].forEach(function (d) { add(o, 9, '0.' + d + d + d + '... = ' + d + '/{in}', 'The decimal 0.' + d + d + d + ' repeating equals ' + d + ' over what?', 'One digit repeats: over 9, not 10. ' + d + '/9.', 10); });
+      [27, 45, 12, 81, 36].forEach(function (d) { add(o, d, '0.' + d + d + d + '... = {in}/99', 'The decimal 0.' + d + d + d + ', repeating, equals what over 99?', 'Two digits repeat: put them over 99. ' + d + '/99.', Math.floor(d / 10)); });   /* only the first digit */
+      [['0.666...', 2, 3], ['0.545454...', 6, 11], ['0.8333...', 5, 6], ['0.181818...', 2, 11]].forEach(function (x) {
+        add(o, x[2], x[0] + ' = ' + x[1] + '/{in}', 'The decimal ' + x[0] + ' equals ' + x[1] + ' over what number?', x[1] + ' \u00f7 ' + x[2] + ' = ' + x[0] + ' So ' + x[1] + '/' + x[2] + '.', 10); });
+      return o; };
+    /* tran9: slide: add to x and y; flip over the x-axis: y changes sign; over the y-axis: x changes sign; half turn: both; quarter turn clockwise: (x, y) \u2192 (y, \u2212x) */
+    X.MV = function () { var o = [];
+      [[2, 5, 4, 'right', 'x', 6], [-3, 1, 7, 'right', 'x', 4], [6, 2, 5, 'up', 'y', 7], [1, -4, 9, 'up', 'y', 5], [8, -2, 3, 'left', 'x', 5], [-1, 9, 6, 'down', 'y', 3]].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')';
+        add(o, x[5], 'Slide ' + P + ' ' + x[3] + ' ' + x[2] + '. New ' + x[4] + ' = {in}', 'Slide the point ' + P + ' ' + x[2] + ' ' + x[3] + '. What is the new ' + x[4] + '?', (x[4] === 'x' ? S(x[0]) : S(x[1])) + (x[3] === 'right' || x[3] === 'up' ? ' + ' : ' \u2212 ') + x[2] + ' = ' + x[5] + '.', x[4] === 'x' ? Math.abs(x[1]) + x[2] : Math.abs(x[0]) + x[2]); });
+      [[4, -3, 'x'], [-5, -2, 'x'], [7, -6, 'x'], [-5, 2, 'y'], [-8, 3, 'y'], [-2, -9, 'y']].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', y = x[2] === 'x', n = y ? -x[1] : -x[0];
+        add(o, n, 'Flip ' + P + ' over the ' + x[2] + '-axis. New ' + (y ? 'y' : 'x') + ' = {in}', 'Flip the point ' + P + ' over the ' + x[2] + '-axis. What is the new ' + (y ? 'y' : 'x') + '?', 'Over the ' + x[2] + '-axis, ' + (y ? 'y' : 'x') + ' changes sign: ' + S(y ? x[1] : x[0]) + ' becomes ' + n + '.', y ? Math.abs(x[0]) : Math.abs(x[1])); });
+      [[4, -3, 'x'], [-6, 5, 'y'], [9, -2, 'x']].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', y = x[2] === 'x', n = y ? x[0] : x[1];   /* the one that stays */
+        add(o, n, 'Flip ' + P + ' over the ' + x[2] + '-axis. New ' + (y ? 'x' : 'y') + ' = {in}', 'Flip the point ' + P + ' over the ' + x[2] + '-axis. What is the new ' + (y ? 'x' : 'y') + '?', 'Over the ' + x[2] + '-axis, ' + (y ? 'x' : 'y') + ' stays the same: ' + n + '.', Math.abs(y ? x[1] : x[0])); });
+      [[-3, -6, 'y'], [-7, -2, 'x'], [-4, -9, 'y'], [-5, -1, 'x']].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', n = x[2] === 'x' ? -x[0] : -x[1];
+        add(o, n, P + ', half turn about (0, 0). New ' + x[2] + ' = {in}', 'Give the point ' + P + ' a half turn about the point zero, zero. What is the new ' + x[2] + '?', 'A half turn changes both signs: ' + P + ' becomes (' + S(-x[0]) + ', ' + S(-x[1]) + ').', x[2] === 'x' ? -x[1] : -x[0]); });
+      [[-4, 3, 'x'], [-4, 3, 'y'], [-2, 7, 'x'], [-6, 5, 'y'], [-9, 2, 'y'], [-1, 8, 'x']].forEach(function (x) { var P = '(' + S(x[0]) + ', ' + S(x[1]) + ')', n = x[2] === 'x' ? x[1] : -x[0];
+        add(o, n, P + ', quarter turn clockwise about (0, 0). New ' + x[2] + ' = {in}', 'Turn the point ' + P + ' a quarter turn clockwise about the point zero, zero. What is the new ' + x[2] + '?', 'Clockwise, (x, y) becomes (y, \u2212x): (' + S(x[1]) + ', ' + S(-x[0]) + ').', x[2] === 'x' ? -x[0] : x[1]); });
+      return o; };
+    /* ang9: parallel lines cut by a slant: alternate and corresponding angles are equal; side by side on a line make 180; a triangle makes 180; the outside angle = the two far inside angles */
+    X.PA = function () { var o = [];
+      [70, 55, 115, 40, 125, 65].forEach(function (a) { add(o, a, 'Parallel lines. One angle ' + a + '\u00b0. Its alternate angle = {in}\u00b0', 'Two parallel lines are cut by a slant. One angle is ' + a + ' degrees. What is its alternate angle?', 'Alternate angles are equal: ' + a + '\u00b0.', 180 - a); });
+      [70, 35, 120, 80, 145, 50].forEach(function (a) { add(o, 180 - a, 'Parallel lines. One angle ' + a + '\u00b0. Same side, inside = {in}\u00b0', 'Two parallel lines are cut by a slant. One inside angle is ' + a + ' degrees. What is the inside angle on the same side?', 'Same side, inside: they make 180. 180 \u2212 ' + a + ' = ' + (180 - a) + '\u00b0.', a); });
+      [[50, 60], [35, 85], [90, 25], [72, 48], [45, 55], [110, 30]].forEach(function (x) { var c = 180 - x[0] - x[1];
+        add(o, c, 'Triangle: ' + x[0] + '\u00b0 and ' + x[1] + '\u00b0. Third = {in}\u00b0', 'A triangle has angles of ' + x[0] + ' and ' + x[1] + ' degrees. What is the third angle?', 'A triangle makes 180. 180 \u2212 ' + x[0] + ' \u2212 ' + x[1] + ' = ' + c + '\u00b0.', x[0] + x[1]); });
+      [[40, 75], [55, 80], [30, 90], [62, 46], [25, 100]].forEach(function (x) { var e = x[0] + x[1];
+        add(o, e, 'Inside ' + x[0] + '\u00b0 and ' + x[1] + '\u00b0. Outside at C = {in}\u00b0', 'A triangle has inside angles A ' + x[0] + ' and B ' + x[1] + ' degrees. What is the outside angle at C?', 'The outside angle = the two far inside angles: ' + x[0] + ' + ' + x[1] + ' = ' + e + '\u00b0.', 180 - e); });
+      return o; };
+    /* vol9: in \u03c0. Cylinder r\u00b2h; cone r\u00b2h \u00f7 3; sphere 4/3 r\u00b3. Given the diameter, halve it first */
+    X.CS = function () { var o = [];
+      [[3, 5, 'r'], [7, 2, 'r'], [4, 3, 'r'], [5, 2, 'r'], [6, 5, 'd'], [10, 3, 'd'], [8, 4, 'd']].forEach(function (x) { var r = x[2] === 'd' ? x[0] / 2 : x[0], h = x[1], v = r * r * h;
+        add(o, v, 'Cylinder ' + x[2] + ' = ' + x[0] + ', h = ' + h + '. V = {in}\u03c0', 'A cylinder has ' + (x[2] === 'd' ? 'a diameter' : 'a radius') + ' of ' + x[0] + ' and a height of ' + h + '. Its volume is how many pi?', (x[2] === 'd' ? 'r = ' + x[0] + ' \u00f7 2 = ' + r + '. ' : '') + r + ' \u00d7 ' + r + ' \u00d7 ' + h + ' = ' + v + '\u03c0.', x[2] === 'd' ? x[0] * x[0] * h : 2 * r * h); });
+      [[3, 4], [6, 2], [3, 10], [6, 5], [9, 1], [4, 6]].forEach(function (x) { var r = x[0], h = x[1], v = r * r * h / 3;
+        add(o, v, 'Cone r = ' + r + ', h = ' + h + '. V = {in}\u03c0', 'A cone has a radius of ' + r + ' and a height of ' + h + '. Its volume is how many pi?', r + ' \u00d7 ' + r + ' \u00d7 ' + h + ' = ' + r * r * h + '. \u00f7 3 = ' + v + '\u03c0.', r * r * h); });
+      [[3, 'r'], [6, 'r'], [9, 'r'], [12, 'd'], [6, 'd']].forEach(function (x) { var r = x[1] === 'd' ? x[0] / 2 : x[0], v = 4 * r * r * r / 3;
+        add(o, v, 'Ball ' + x[1] + ' = ' + x[0] + '. V = {in}\u03c0', 'A ball has ' + (x[1] === 'd' ? 'a diameter' : 'a radius') + ' of ' + x[0] + '. Its volume is how many pi?', (x[1] === 'd' ? 'r = ' + r + '. ' : '') + r + ' \u00d7 ' + r + ' \u00d7 ' + r + ' = ' + r * r * r + '. \u00d7 4 \u00f7 3 = ' + v + '\u03c0.', r * r * r); });
+      return o; };
+    /* data9: 7 values in order; the median is the 4th; Q1 the middle of the lower 3; Q3 of the upper 3; IQR = Q3 \u2212 Q1; range = max \u2212 min */
+    X.BP = function () { var o = [];
+      [[2, 4, 5, 8, 10, 12, 15], [9, 1, 20, 6, 14, 3, 7], [5, 6, 9, 11, 12, 16, 18], [21, 13, 25, 10, 18, 12, 15]].forEach(function (u, k) { var s = u.slice().sort(function (a, b) { return a - b; }), L = u.join(', '), sp = 'The data: ' + u.join(', ') + '. ', ord = u.join() === s.join() ? '' : 'In order: ' + s.join(', ') + '. ';
+        [['Median', s[3], 'The middle of 7: the 4th, ' + s[3] + '.', s[2]], ['Q1', s[1], 'The lower half: ' + s.slice(0, 3).join(', ') + '. Its middle: ' + s[1] + '.', s[2]], ['Q3', s[5], 'The upper half: ' + s.slice(4).join(', ') + '. Its middle: ' + s[5] + '.', s[4]],
+          ['IQR', s[5] - s[1], 'Q3 \u2212 Q1: ' + s[5] + ' \u2212 ' + s[1] + ' = ' + (s[5] - s[1]) + '.', s[6] - s[0]], ['Range', s[6] - s[0], 'Biggest \u2212 smallest: ' + s[6] + ' \u2212 ' + s[0] + ' = ' + (s[6] - s[0]) + '.', s[5] - s[1]]].forEach(function (q, j) {
+          if ((j + k) % 5 === 4) return;   /* four of the five per list, so the lists do not all ask the same five */
+          add(o, q[1], L + '. ' + q[0] + ' = {in}', sp + 'What is the ' + { Median: 'median', Q1: 'lower quartile, Q1', Q3: 'upper quartile, Q3', IQR: 'interquartile range', Range: 'range' }[q[0]] + '?', ord + q[2], q[3]); }); });
+      [[4, 9, 13, 18, 27], [10, 14, 20, 23, 30], [1, 6, 8, 17, 19], [3, 5, 12, 14, 26]].forEach(function (b, k) { var L = b.join(', '), iq = k % 2 === 0;
+        add(o, iq ? b[3] - b[1] : b[4] - b[0], 'Box plot: ' + L + '. ' + (iq ? 'IQR' : 'Range') + ' = {in}', 'A box plot shows min, Q1, median, Q3 and max: ' + L + '. What is the ' + (iq ? 'interquartile range' : 'range') + '?',
+          iq ? 'The box: Q3 \u2212 Q1 = ' + b[3] + ' \u2212 ' + b[1] + ' = ' + (b[3] - b[1]) + '.' : 'The whiskers: max \u2212 min = ' + b[4] + ' \u2212 ' + b[0] + ' = ' + (b[4] - b[0]) + '.', iq ? b[4] - b[0] : b[3] - b[1]); });
+      [[[4, 12], [6, 20]], [[3, 15], [5, 11]], [[10, 17], [2, 13]]].forEach(function (x) { var A = x[0][1] - x[0][0], B = x[1][1] - x[1][0], w = Math.max(A, B);   /* which is more spread out: the wider box */
+        add(o, w, 'A: Q1 ' + x[0][0] + ', Q3 ' + x[0][1] + '. B: Q1 ' + x[1][0] + ', Q3 ' + x[1][1] + '. More spread out: IQR = {in}', 'Plot A has Q1 ' + x[0][0] + ' and Q3 ' + x[0][1] + '. Plot B has Q1 ' + x[1][0] + ' and Q3 ' + x[1][1] + '. Which is more spread out? Type its IQR.',
+          'A: ' + x[0][1] + ' \u2212 ' + x[0][0] + ' = ' + A + '. B: ' + x[1][1] + ' \u2212 ' + x[1][0] + ' = ' + B + '. The wider box: ' + w + '.', Math.min(A, B)); });
+      return o; };
+    /* table9: a row adds to its total; a column adds to its total; row percent = part \u00f7 the row total; column percent = part \u00f7 the column total */
+    X.TW = function () { var o = [];
+      [[30, 18], [25, 10], [40, 27], [20, 6], [35, 21], [45, 16]].forEach(function (x) {
+        add(o, x[0] - x[1], 'Grade 7: ' + x[0] + ' boys, ' + x[1] + ' chose the zoo. Museum = {in}', 'Grade 7 has ' + x[0] + ' boys. ' + x[1] + ' chose the zoo. How many chose the museum?', 'The row adds to its total: ' + x[0] + ' \u2212 ' + x[1] + ' = ' + (x[0] - x[1]) + '.', x[0] + x[1]); });
+      [[18, 6], [9, 14], [23, 12], [7, 19], [15, 17], [26, 8]].forEach(function (x) {
+        add(o, x[0] + x[1], 'Zoo: Grade 7 ' + x[0] + ', Grade 8 ' + x[1] + '. Zoo total = {in}', 'In the zoo column, Grade 7 has ' + x[0] + ' and Grade 8 has ' + x[1] + '. What is the zoo total?', 'The column adds to its total: ' + x[0] + ' + ' + x[1] + ' = ' + (x[0] + x[1]) + '.', Math.abs(x[0] - x[1]) || x[0] + x[1] + 10); });
+      [[6, 20], [9, 25], [12, 40], [14, 20], [45, 50], [8, 10]].forEach(function (x) { var p = x[0] * 100 / x[1];
+        add(o, p, 'Grade 8: ' + x[0] + ' of ' + x[1] + ' chose the zoo. Row % = {in}%', 'In Grade 8, ' + x[0] + ' of the ' + x[1] + ' boys chose the zoo. What percent of the row is that?', x[0] + ' \u00f7 ' + x[1] + ' \u00d7 100 = ' + p + '%.', x[0]); });
+      [[18, 24], [12, 30], [21, 35], [9, 36], [16, 20], [33, 60]].forEach(function (x) { var p = x[0] * 100 / x[1];
+        add(o, p, 'Zoo: ' + x[1] + ' boys, ' + x[0] + ' in Grade 7. Column % = {in}%', x[1] + ' boys chose the zoo. ' + x[0] + ' of them are in Grade 7. What percent of the column is that?', x[0] + ' \u00f7 ' + x[1] + ' \u00d7 100 = ' + p + '%.', 100 - p); });
+      return o; };
+    /* ---- the second rung of each M2 skill (HoS 2026-12-20, TEACH-PRACTICE-DEEPEN: "the levels climb ... harder numbers, stories, mixed with
+       earlier skills, the skill used somewhere new"). The game takes him from rung 1 to rung 2 of the same skill (game.js: the next level with
+       the same skill). Each item: [answer, 0, card, spoken, why, the likely mistake]. ---- */
+    var Q = function (list) { return function () { return list.map(function (x) { return [x[0], 0, x[1], x[2], x[3], x[4]]; }); }; };
+    X.CH2 = Q([
+      [25, 'Box of 40 pens, 10 red. Chance of red = {in}%', 'A box has 40 pens. 10 are red. What is the chance he picks red, as a percent?', '10 \u00f7 40 = 1/4 = 25%.', 10],
+      [20, '25 boys, 5 wear glasses. Chance = {in}%', 'A class has 25 boys. 5 wear glasses. The rebbe picks one boy. What is the chance he wears glasses?', '5 \u00f7 25 = 1/5 = 20%.', 5],
+      [25, 'Dreidel: 4 sides. Chance of gimmel = {in}%', 'A dreidel has 4 sides. What is the chance it lands on gimmel, as a percent?', '1 side of 4: 1 \u00f7 4 = 25%.', 4],
+      [15, 'Dreidel spun 60 times. About {in} gimmels', 'He spins a dreidel 60 times. About how many times does it land on gimmel?', 'Gimmel is 1 in 4. 60 \u00f7 4 = 15.', 45],
+      [12, '3 breads, 4 spreads. Sandwiches = {in}', 'There are 3 kinds of bread and 4 spreads. How many different sandwiches can he make?', 'Each bread goes with 4 spreads: 3 \u00d7 4 = 12.', 7],
+      [65, 'Chance of a win 35%. No win = {in}%', 'The chance of a win is 35 percent. What is the chance of no win?', '100 \u2212 35 = 65%.', 35],
+      [8, 'A coin and a dreidel. Outcomes = {in}', 'He flips a coin and spins a dreidel. How many outcomes are there?', 'Coin 2 \u00d7 dreidel 4 = 8.', 6],
+      [16, 'Two dreidels. Outcomes = {in}', 'He spins two dreidels. How many outcomes are there?', '4 \u00d7 4 = 16.', 8],
+      [50, '6 green of 24. 200 picks: about {in} green', 'A bag has 24 marbles. 6 are green. He picks 200 times, putting it back each time. About how many greens?', '6 of 24 is 1 in 4. 200 \u00f7 4 = 50.', 150],
+      [20, '25% of 80 = {in}', 'What is 25 percent of 80?', '25% is 1/4. 80 \u00f7 4 = 20.', 25],
+      [18, '30% of 60 = {in}', 'What is 30 percent of 60?', '10% of 60 = 6. \u00d7 3 = 18.', 30],
+      [60, '3/5 = {in}%', 'Write 3 fifths as a percent.', '1/5 = 20%. \u00d7 3 = 60%.', 35],
+      [35, '7/20 = {in}%', 'Write 7 twentieths as a percent.', '1/20 = 5%. \u00d7 7 = 35%.', 7],
+      [15, 'Red : blue = 2 : 3. 10 red, {in} blue', 'Red to blue is 2 to 3. There are 10 red. How many blue?', '2 \u00d7 5 = 10, so 3 \u00d7 5 = 15.', 11],
+      [5, '1 in 6 chance a day. 30 days: about {in}', 'Each day there is a 1 in 6 chance of snow. About how many snow days in 30 days?', '30 \u00f7 6 = 5.', 6]]);
+    X.QU2 = Q([
+      [9, 'Shul (\u22124, 3), home (5, 3). Blocks = {in}', 'On the map the shul is at minus 4, 3. Home is at 5, 3. How many blocks apart?', 'Across zero: 4 + 5 = 9.', 1],
+      [15, '\u22126\u00b0 at night, 9\u00b0 at noon. Rise = {in}\u00b0', 'It was minus 6 degrees at night and 9 degrees at noon. How many degrees did it rise?', 'Across zero: 6 + 9 = 15.', 3],
+      [12, 'Diver at \u221212 m, boat at 0. {in} m apart', 'A diver is at minus 12 meters. The boat is at 0. How far apart are they?', 'From \u221212 to 0 is 12.', 13],
+      [8, 'Corners (\u22123, 2) and (5, 2). Width = {in}', 'A rectangle has corners at minus 3, 2 and 5, 2. How wide is it?', 'Across zero: 3 + 5 = 8.', 2],
+      [6, 'Corners (5, 2) and (5, \u22124). Height = {in}', 'A rectangle has corners at 5, 2 and 5, minus 4. How tall is it?', 'Across zero: 2 + 4 = 6.', 2],
+      [11, 'Fewer than 12 boys: x < 12. Most = {in}', 'Fewer than 12 boys may come. What is the most boys that may come?', '12 is not in. The most is 11.', 12],
+      [5, 'At least 5 seats: x \u2265 5. Fewest = {in}', 'There must be at least 5 seats. What is the fewest seats?', '5 is in. The fewest is 5.', 6],
+      [4, 'Right 3, down 8 from (0, 0). Quadrant {in}', 'Start at 0, 0. Go right 3 and down 8. Which quadrant are you in?', 'Right and down: quadrant 4.', 2],
+      [2, 'Left 5, up 2 from (0, 0). Quadrant {in}', 'Start at 0, 0. Go left 5 and up 2. Which quadrant are you in?', 'Left and up: quadrant 2.', 4],
+      [5, '\u22127 + 12 = {in}', 'What is minus 7 plus 12?', '12 \u2212 7 = 5.', 19],
+      [12, '8 \u2212 (\u22124) = {in}', 'What is 8 minus minus 4?', 'Take away a minus: add. 8 + 4 = 12.', 4],
+      [9, '3x = 27. x = {in}', '3 x equals 27. What is x?', '27 \u00f7 3 = 9.', 24],
+      [25, 'x + 15 = 40. x = {in}', 'x plus 15 equals 40. What is x?', '40 \u2212 15 = 25.', 55],
+      [5, 'Floor \u22122, up 7. Floor {in}', 'The elevator is on floor minus 2. It goes up 7 floors. Which floor now?', '\u22122 + 7 = 5.', 9]]);
+    X.SI2 = Q([
+      [20, 'Moshe: $250 at 4%, 2 years. Interest = ${in}', 'Moshe saves 250 dollars in the bank at 4 percent a year. How much interest in 2 years?', 'One year: 4% of 250 = 10. \u00d7 2 = $20.', 10],
+      [1590, 'Yaakov: $1,500 at 2%, 3 years. Total = ${in}', 'Yaakov saves 1,500 dollars in the bank at 2 percent a year. How much is there after 3 years?', 'Interest: 30 \u00d7 3 = 90. 1,500 + 90 = $1,590.', 90],
+      [60, 'Bank: $1,000 at 3%, 2 years. Interest = ${in}', 'He saves 1,000 dollars in the bank at 3 percent a year. How much interest in 2 years?', 'One year: 30. \u00d7 2 = $60.', 30],
+      [5, '$800 grows to $880 in 2 years. Rate = {in}%', 'His 800 dollars in the bank grew to 880 dollars in 2 years. What rate did the bank pay?', 'Interest 80. One year: 40. 40 of 800 = 5%.', 10],
+      [5, '$400 at 5%. Years to earn $100 = {in}', 'He saves 400 dollars in the bank at 5 percent a year. How many years to earn 100 dollars?', 'One year: 20. 100 \u00f7 20 = 5 years.', 20],
+      [9, '$600 at 3%, 6 months. Interest = ${in}', 'He saves 600 dollars in the bank at 3 percent a year. How much interest in 6 months?', 'One year: 18. Half a year: $9.', 18],
+      [120, '$2,000 at 4%, 18 months. Interest = ${in}', 'He saves 2,000 dollars in the bank at 4 percent a year. How much interest in 18 months?', 'One year: 80. 18 months is 1.5 years: $120.', 80],
+      [45, '15% of 300 = {in}', 'What is 15 percent of 300?', '10% is 30, 5% is 15. 30 + 15 = 45.', 15],
+      [25, '12 is {in}% of 48', '12 is what percent of 48?', '12 \u00f7 48 = 1/4 = 25%.', 12],
+      [48, '$60 shirt, 20% off. Pay ${in}', 'A shirt costs 60 dollars. It is 20 percent off. How much does he pay?', '20% of 60 = 12. 60 \u2212 12 = $48.', 12],
+      [15, '$5 for 2 lb. 6 lb = ${in}', '2 pounds of apples cost 5 dollars. How much do 6 pounds cost?', '6 lb is 3 times 2 lb. 3 \u00d7 5 = $15.', 30],
+      [88, '$80, up 10%. New price ${in}', 'A price of 80 dollars goes up 10 percent. What is the new price?', '10% of 80 = 8. 80 + 8 = $88.', 90],
+      [35, 'Maaser: 10% of $350 = ${in}', 'He gives maaser, 10 percent, of 350 dollars. How much is that?', '10% of 350 = $35.', 10]]);
+    X.RD2 = Q([
+      [5, '0.4545... = {in}/11', 'The decimal 0.454545, repeating, equals what over 11?', '45/99. Divide top and bottom by 9: 5/11.', 45],
+      [18, '0.2777... = 5/{in}', 'The decimal 0.2777, repeating, equals 5 over what?', '5 \u00f7 18 = 0.2777...', 20],
+      [18, '0.0555... = 1/{in}', 'The decimal 0.0555, repeating, equals 1 over what?', '1 \u00f7 18 = 0.0555...', 20],
+      [33, '0.151515... = 5/{in}', 'The decimal 0.151515, repeating, equals 5 over what?', '15/99. Divide by 3: 5/33.', 99],
+      [18, '0.3888... = 7/{in}', 'The decimal 0.3888, repeating, equals 7 over what?', '7 \u00f7 18 = 0.3888...', 20],
+      [33, '0.030303... = 1/{in}', 'The decimal 0.030303, repeating, equals 1 over what?', '3/99. Divide by 3: 1/33.', 30],
+      [125, '1/8 = 0.{in} (it ends)', 'Write 1 eighth as a decimal. It ends.', '1 \u00f7 8 = 0.125.', 8],
+      [75, '3/4 = 0.{in}', 'Write 3 quarters as a decimal.', '3 \u00f7 4 = 0.75.', 34],
+      [35, '7/20 = 0.{in}', 'Write 7 twentieths as a decimal.', '7 \u00f7 20 = 0.35.', 72],
+      [3, '0.6 = {in}/5', '0.6 equals what over 5?', '0.6 = 6/10 = 3/5.', 6],
+      [7, '\u221a49 = {in}', 'What is the square root of 49?', '7 \u00d7 7 = 49.', 24],
+      [4, 'Pie cut in 9. He eats 0.444... Pieces = {in}', 'A pie is cut into 9 pieces. He eats 0.444, repeating, of it. How many pieces?', '0.444... = 4/9. 4 of the 9 pieces.', 9]]);
+    X.MV2 = Q([
+      [2, 'Slide (\u22123, 4) right 5. New x = {in}', 'Slide the point minus 3, 4 right 5. What is the new x?', '\u22123 + 5 = 2.', 8],
+      [2, 'Slide (\u22123, 8) down 6. New y = {in}', 'Slide the point minus 3, 8 down 6. What is the new y?', '8 \u2212 6 = 2.', 14],
+      [2, 'Flip (6, \u22122) over the x-axis, then the y-axis. New y = {in}', 'Flip 6, minus 2 over the x-axis, then over the y-axis. What is the new y?', 'x-axis: (6, 2). y-axis: (\u22126, 2). y = 2.', 6],
+      [5, 'Flip (\u22125, \u22127) over both axes. New x = {in}', 'Flip minus 5, minus 7 over the x-axis and then the y-axis. What is the new x?', 'Two flips make a half turn: (5, 7). x = 5.', 7],
+      [180, 'Two quarter turns = {in}\u00b0', 'Two quarter turns make how many degrees?', '90 + 90 = 180\u00b0.', 90],
+      [270, 'Three quarter turns = {in}\u00b0', 'Three quarter turns make how many degrees?', '90 \u00d7 3 = 270\u00b0.', 360],
+      [5, 'A square of side 5 slides 4 right. Side = {in}', 'A square has sides of 5. It slides 4 to the right. How long is a side now?', 'A slide moves it. It does not change its size: 5.', 9],
+      [40, 'A triangle with a 40\u00b0 angle is flipped. Angle = {in}\u00b0', 'A triangle has a 40 degree angle. It is flipped. What is that angle now?', 'A flip does not change angles: 40\u00b0.', 140],
+      [6, '(\u22122, 6) quarter turn clockwise. New x = {in}', 'Turn the point minus 2, 6 a quarter turn clockwise about the point zero, zero. What is the new x?', '(x, y) becomes (y, \u2212x): (6, 2).', 2],
+      [3, '(\u22124, \u22129) is in quadrant {in}', 'Which quadrant holds minus 4, minus 9?', 'Left and down: quadrant 3.', 4],
+      [9, '(\u22123, 5) to (6, 5): {in} units', 'How far is it from minus 3, 5 to 6, 5?', 'Across zero: 3 + 6 = 9.', 3],
+      [11, 'Tiles slide 3 right each time from x = 2. 4th tile x = {in}', 'A row of tiles starts at x = 2. Each tile slides 3 more to the right. Where is the 4th tile?', '2, 5, 8, 11.', 14]]);
+    X.PA2 = Q([
+      [110, 'Roof: 35\u00b0 and 35\u00b0 at the bottom. Top = {in}\u00b0', 'A roof is a triangle. Its two bottom angles are 35 degrees each. What is the top angle?', '180 \u2212 35 \u2212 35 = 110\u00b0.', 70],
+      [155, 'A ramp makes 25\u00b0 with the floor. The other side = {in}\u00b0', 'A ramp meets the floor at 25 degrees. What is the angle on the other side, on the floor line?', 'A straight line is 180. 180 \u2212 25 = 155\u00b0.', 65],
+      [65, 'Parallel tracks, a road at 65\u00b0. Alternate = {in}\u00b0', 'Two train tracks are parallel. A road crosses at 65 degrees. What is the alternate angle?', 'Alternate angles are equal: 65\u00b0.', 115],
+      [60, 'Parallel shelves, a brace 120\u00b0. Same side, inside = {in}\u00b0', 'Two shelves are parallel. A brace makes 120 degrees with the top shelf. What is the inside angle on the same side, at the bottom shelf?', 'Same side, inside: 180 \u2212 120 = 60\u00b0.', 120],
+      [52, 'Triangle: 90\u00b0 and 38\u00b0. Third = {in}\u00b0', 'A triangle has a 90 degree angle and a 38 degree angle. What is the third angle?', '180 \u2212 90 \u2212 38 = 52\u00b0.', 128],
+      [60, '3 equal angles in a triangle. Each = {in}\u00b0', 'A triangle has 3 equal angles. How big is each?', '180 \u00f7 3 = 60\u00b0.', 90],
+      [60, 'Outside 130\u00b0, one far inside 70\u00b0. Other = {in}\u00b0', 'The outside angle is 130 degrees. One far inside angle is 70. What is the other far inside angle?', '130 \u2212 70 = 60\u00b0.', 50],
+      [30, 'Triangle angles x, 2x, 3x. x = {in}', 'A triangle has angles x, 2x and 3x. What is x?', '6x = 180. x = 30.', 60],
+      [70, 'On a line: x and x + 40. x = {in}', 'Two angles on a straight line are x and x plus 40. What is x?', '2x + 40 = 180. 2x = 140. x = 70.', 110],
+      [53, 'Square corner 90\u00b0, one part 37\u00b0. Other = {in}\u00b0', 'A square corner is 90 degrees. One part is 37. What is the other part?', '90 \u2212 37 = 53\u00b0.', 127],
+      [30, '2x + 10 = 70. x = {in}', '2 x plus 10 equals 70. What is x?', '70 \u2212 10 = 60. 60 \u00f7 2 = 30.', 40],
+      [90, 'Clock at 3:00. Angle = {in}\u00b0', 'At 3 o\'clock, what angle do the hands make?', '3 of 12 hours is a quarter turn: 90\u00b0.', 180]]);
+    X.CS2 = Q([
+      [160, 'Soup can: r = 4, h = 10. V = {in}\u03c0', 'A soup can has a radius of 4 and a height of 10. Its volume is how many pi?', '4 \u00d7 4 \u00d7 10 = 160\u03c0.', 80],
+      [27, 'Ice cream cone: r = 3, h = 9. V = {in}\u03c0', 'An ice cream cone has a radius of 3 and a height of 9. Its volume is how many pi?', '3 \u00d7 3 \u00d7 9 = 81. \u00f7 3 = 27\u03c0.', 81],
+      [36, 'A ball: d = 6. V = {in}\u03c0', 'A ball is 6 across. Its volume is how many pi?', 'r = 3. 27 \u00d7 4 \u00f7 3 = 36\u03c0.', 288],
+      [18, 'Cone r 3, h 6, beside a cylinder (54\u03c0). Cone = {in}\u03c0', 'A cylinder with radius 3 and height 6 holds 54 pi. A cone with the same radius and height holds how many pi?', 'A cone is a third: 54 \u00f7 3 = 18\u03c0.', 54],
+      [3, 'Cones fill a same-size cylinder. Cones = {in}', 'A cone and a cylinder have the same radius and height. How many cones of water fill the cylinder?', 'A cone is a third of the cylinder: 3 cones.', 1],
+      [10, 'Cylinder V = 90\u03c0, r = 3. h = {in}', 'A cylinder holds 90 pi. Its radius is 3. How tall is it?', '3 \u00d7 3 = 9. 90 \u00f7 9 = 10.', 30],
+      [144, 'Dome: half a ball, r = 6. V = {in}\u03c0', 'A dome is half a ball with radius 6. Its volume is how many pi?', 'Ball: 216 \u00d7 4 \u00f7 3 = 288. Half: 144\u03c0.', 288],
+      [200, 'Water tower: d = 10, h = 8. V = {in}\u03c0', 'A water tower is a cylinder 10 across and 8 tall. Its volume is how many pi?', 'r = 5. 5 \u00d7 5 \u00d7 8 = 200\u03c0.', 800],
+      [120, 'Box 6 by 5 by 4. V = {in}', 'A box is 6 by 5 by 4. What is its volume?', '6 \u00d7 5 \u00d7 4 = 120.', 30],
+      [157, 'Cylinder r = 5 (base 78.5), h = 2. V \u2248 {in}', 'A cylinder has a base of 78.5 and a height of 2. About what is its volume?', '78.5 \u00d7 2 = 157.', 314],
+      [9, '\u221a81 = {in}', 'What is the square root of 81?', '9 \u00d7 9 = 81.', 40],
+      [8, 'Ball r 3 = 36\u03c0. Ball r 6 is {in} times bigger', 'A ball with radius 3 holds 36 pi. A ball with radius 6 holds how many times as much?', 'r is 2 times. 2 \u00d7 2 \u00d7 2 = 8 times.', 2]]);
+    X.BP2 = Q([
+      [81, 'Scores 62, 70, 75, 81, 85, 90, 98. Median = {in}', 'Test scores: 62, 70, 75, 81, 85, 90, 98. What is the median?', 'The 4th of 7: 81.', 75],
+      [20, 'Scores 62, 70, 75, 81, 85, 90, 98. IQR = {in}', 'Test scores: 62, 70, 75, 81, 85, 90, 98. What is the interquartile range?', 'Q1 70, Q3 90. 90 \u2212 70 = 20.', 36],
+      [49, 'Heights 52, 48, 55, 60, 50, 58, 49. Q1 = {in}', 'Heights in inches: 52, 48, 55, 60, 50, 58, 49. What is Q1?', 'In order: 48, 49, 50, 52, 55, 58, 60. Lower 3: 48, 49, 50. Q1 = 49.', 48],
+      [22, 'Box A 60 to 82. Box B 70 to 85. More spread out: IQR = {in}', 'Class A has its box from 60 to 82. Class B has its box from 70 to 85. Which is more spread out? Type its IQR.', 'A: 82 \u2212 60 = 22. B: 85 \u2212 70 = 15. The wider box: 22.', 15],
+      [60, 'Box plot 20, 35, 40, 55, 80. Range = {in}', 'A box plot shows 20, 35, 40, 55, 80. What is the range?', '80 \u2212 20 = 60.', 20],
+      [40, 'Box plot 20, 35, 40, 55, 80. Half are at most {in}', 'A box plot shows 20, 35, 40, 55, 80. Half the data is at most what number?', 'The median: 40.', 55],
+      [35, 'Box plot 20, 35, 40, 55, 80. A quarter are below {in}', 'A box plot shows 20, 35, 40, 55, 80. A quarter of the data is below what number?', 'Q1: 35.', 20],
+      [7, 'Box plot 2, 6, 10, 13, 20. IQR = {in}', 'A box plot shows 2, 6, 10, 13, 20. What is the interquartile range?', '13 \u2212 6 = 7.', 18],
+      [8, 'Mean of 4, 8, 9, 11 = {in}', 'What is the mean of 4, 8, 9 and 11?', '4 + 8 + 9 + 11 = 32. \u00f7 4 = 8.', 9],
+      [5, 'Mode of 3, 5, 5, 7, 9 = {in}', 'What is the mode of 3, 5, 5, 7, 9?', 'Two are 5: the mode is 5.', 7],
+      [18, 'Range of 12, 30, 18, 25 = {in}', 'What is the range of 12, 30, 18, 25?', '30 \u2212 12 = 18.', 13],
+      [6, 'Rain days: 4, 9, 2, 7, 5, 11, 6. Median = {in}', 'Rain days each month: 4, 9, 2, 7, 5, 11, 6. What is the median?', 'In order: 2, 4, 5, 6, 7, 9, 11. The 4th: 6.', 7]]);
+    X.TW2 = Q([
+      [16, '36 like soccer, 20 in Grade 7. Grade 8 = {in}', '36 boys like soccer. 20 of them are in Grade 7. How many are in Grade 8?', 'The column adds to its total: 36 \u2212 20 = 16.', 56],
+      [75, 'Grade 7: 30 of 40 ride bikes. Percent = {in}%', 'In Grade 7, 30 of the 40 boys ride bikes. What percent is that?', '30 \u00f7 40 \u00d7 100 = 75%.', 30],
+      [40, 'Grade 8: 20 of 50 ride bikes. Percent = {in}%', 'In Grade 8, 20 of the 50 boys ride bikes. What percent is that?', '20 \u00f7 50 \u00d7 100 = 40%.', 20],
+      [35, 'Bikes: Grade 7 75%, Grade 8 40%. Gap = {in} points', 'Grade 7: 75 percent ride bikes. Grade 8: 40 percent. How many points apart?', '75 \u2212 40 = 35.', 115],
+      [55, 'Table total 90. Rows 35 and {in}', 'A table has 90 boys in all. One row has 35. How many in the other row?', '90 \u2212 35 = 55.', 125],
+      [36, '48 chose the zoo, 12 in Grade 8. Grade 7 = {in}', '48 boys chose the zoo. 12 are in Grade 8. How many are in Grade 7?', '48 \u2212 12 = 36.', 60],
+      [80, 'Pizza: Grade 7 24 of 30. Grade 8 16 of 20. Grade 8 % = {in}%', 'Grade 7: 24 of 30 chose pizza, 80 percent. Grade 8: 16 of 20 chose pizza. What percent in Grade 8?', '16 \u00f7 20 \u00d7 100 = 80%. The same: no link.', 16],
+      [75, '18 of 24 = {in}%', '18 out of 24 is what percent?', '18 \u00f7 24 = 3/4 = 75%.', 18],
+      [36, '45% of 80 = {in}', 'What is 45 percent of 80?', '10% is 8. 40% is 32, 5% is 4. 32 + 4 = 36.', 45],
+      [15, 'Zoo : museum = 3 : 5. 40 boys. Zoo = {in}', 'Zoo to museum is 3 to 5. There are 40 boys. How many chose the zoo?', '3 + 5 = 8 parts. 40 \u00f7 8 = 5. 3 \u00d7 5 = 15.', 24],
+      [65, 'Kiddush: 13 of 20 men want herring. Percent = {in}%', 'At the kiddush, 13 of the 20 men want herring. What percent is that?', '13 \u00f7 20 \u00d7 100 = 65%.', 13]]);
+    function S(n) { return n < 0 ? '\u2212' + (-n) : String(n); }
+    Object.keys(X).forEach(function (k) { EX7[k] = X[k]; });
+    var at = function (id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return i + 1; throw new Error('Sky: no level ' + id); },
+      lv = function (id, ch, skill, name) { return { id: id, ch: ch, op: 'ex', skill: skill, name: name, items: X[id] }; };
+    L.splice(at('BX'), 0, lv('CH', 'c8', 'MATH.STAT.L08.02', 'Chance'), lv('CH2', 'c8', 'MATH.STAT.L08.02', 'Chance: stories'), lv('QU', 'c8', 'MATH.NUM.L07.05', 'Four quadrants'), lv('QU2', 'c8', 'MATH.NUM.L07.05', 'Four quadrants: stories'));
+    L.splice(at('PC'), 0, lv('SI', 'c9', 'MATH.ALG.L08.06', 'Savings interest'), lv('SI2', 'c9', 'MATH.ALG.L08.06', 'Savings: stories'));
+    L.splice(at('PY'), 0, lv('RD', 'c11', 'MATH.NUM.L09.04', 'Repeating decimals'), lv('RD2', 'c11', 'MATH.NUM.L09.04', 'Repeating decimals: harder'),
+      lv('MV', 'c11', 'MATH.GEO.L09.01', 'Slide, flip, turn'), lv('MV2', 'c11', 'MATH.GEO.L09.01', 'Moves: two steps'), lv('PA', 'c11', 'MATH.GEO.L09.02', 'Parallel lines and triangles'), lv('PA2', 'c11', 'MATH.GEO.L09.02', 'Angles: stories'), lv('CS', 'c11', 'MATH.GEO.L09.04', 'Cones and balls'), lv('CS2', 'c11', 'MATH.GEO.L09.04', 'Volume: stories'),
+      lv('BP', 'c11', 'MATH.STAT.L09.01', 'Box plots'), lv('BP2', 'c11', 'MATH.STAT.L09.01', 'Box plots: real data'), lv('TW', 'c11', 'MATH.STAT.L09.02', 'Two-way tables'), lv('TW2', 'c11', 'MATH.STAT.L09.02', 'Tables: stories')); })();
+  /* M6 part 2 (2026-12-20, session_01Ub8m74rdbD4AdrvAk2kRrp): four more lessons open their game here. EQ (g1 eqs) in c1, OE (g2 num1) in c2,
+     PT (g3 pat1) in c5, EL (g3 time3) in c7 (seat M2 builds the levels for its own new Grade 6-8 lessons). Each slip is the lesson's own mistake (its oops line). Whole-number answers only. */
+  (function () {
+  var X = '\u00d7', D = '\u00f7', M = '\u2212';
+  EX7.EQ = function () { var o = [];
+    [[4, 5, 3], [6, 7, 8], [5, 8, 9], [9, 3, 7], [7, 7, 6], [8, 6, 5]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a + b;
+      o.push([s - c, 0, a + ' + ' + b + ' = ' + c + ' + {in}', a + ' plus ' + b + ' equals ' + c + ' plus what?', 'Both sides must be the same. ' + a + ' + ' + b + ' = ' + s + '. ' + c + ' + ' + (s - c) + ' = ' + s + ' too.', s]); });
+    [[3, 9, 5], [8, 4, 7], [6, 9, 4], [7, 5, 9], [9, 9, 10], [5, 6, 2]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a + b;
+      o.push([s - c, 0, a + ' + ' + b + ' = {in} + ' + c, a + ' plus ' + b + ' equals what plus ' + c + '?', 'Both sides must be the same. ' + a + ' + ' + b + ' = ' + s + '. ' + (s - c) + ' + ' + c + ' = ' + s + ' too.', s]); });
+    [[12, 3, 4], [15, 6, 2], [14, 5, 6], [13, 4, 3], [17, 8, 5], [16, 7, 4]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a - b;
+      o.push([s - c, 0, a + ' ' + M + ' ' + b + ' = ' + c + ' + {in}', a + ' take away ' + b + ' equals ' + c + ' plus what?', 'Both sides must be the same. ' + a + ' ' + M + ' ' + b + ' = ' + s + '. ' + c + ' + ' + (s - c) + ' = ' + s + ' too.', s]); });
+    [[2, 9, 5], [3, 8, 6], [4, 7, 2], [6, 6, 9], [5, 9, 8], [1, 9, 4]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], s = a + b;
+      o.push([s + c, 0, '{in} ' + M + ' ' + c + ' = ' + a + ' + ' + b, 'What take away ' + c + ' equals ' + a + ' plus ' + b + '?', 'Both sides must be the same. ' + a + ' + ' + b + ' = ' + s + '. ' + (s + c) + ' ' + M + ' ' + c + ' = ' + s + ' too.', s]); });
+    return o; };
+  EX7.OE = function () { var o = [];
+    [17, 9, 23, 31, 45, 13].forEach(function (n) {
+      o.push([n + 1, 0, n + ' is odd. The next even number = {in}', n + ' is odd. What is the next even number?', 'Odd and even take turns: ' + n + ' odd, ' + (n + 1) + ' even.', n + 2]); });
+    [14, 18, 10, 16, 20, 12].forEach(function (n) {
+      o.push([n / 2, 0, n + ' socks. Pairs = {in}', 'He has ' + n + ' socks. How many pairs can he make?', 'A pair is 2. ' + n + ' ' + D + ' 2 = ' + n / 2 + ' pairs, none left over: ' + n + ' is even.', n]); });
+    [[15, 17], [21, 23], [37, 39], [11, 13], [27, 29], [43, 45]].forEach(function (x) {
+      o.push([x[0] + 1, 0, 'The even number between ' + x[0] + ' and ' + x[1] + ' = {in}', 'Which even number is between ' + x[0] + ' and ' + x[1] + '?', 'Odd, even, odd: ' + x[0] + ', ' + (x[0] + 1) + ', ' + x[1] + '.', x[1] + 1]); });
+    [6, 8, 7, 9, 5, 12].forEach(function (n) {
+      o.push([2 * n, 0, 'Double ' + n + ' = {in}', 'What is double ' + n + '?', n + ' + ' + n + ' = ' + 2 * n + '. A double is always even.', 2 * n + 1]); });
+    return o; };
+  EX7.PT = function () { var o = [];
+    [9, 6, 7, 8, 4, 12].forEach(function (k) {
+      o.push([4 * k, 0, k + ', ' + 2 * k + ', ' + 3 * k + ', {in}', 'What comes next? ' + k + ', ' + 2 * k + ', ' + 3 * k + '.', 'The rule is add ' + k + ' each time: ' + 3 * k + ' + ' + k + ' = ' + 4 * k + '.', 4 * k + 1]); });
+    [[5, 4], [3, 5], [7, 6], [2, 9], [10, 8], [4, 7]].forEach(function (x) { var a = x[0], d = x[1];
+      o.push([a + 4 * d, 0, a + ', ' + (a + d) + ', ' + (a + 2 * d) + ', ' + (a + 3 * d) + ', {in}', 'What comes next? ' + a + ', ' + (a + d) + ', ' + (a + 2 * d) + ', ' + (a + 3 * d) + '.', 'The rule is add ' + d + ': ' + (a + 3 * d) + ' + ' + d + ' = ' + (a + 4 * d) + '.', a + 3 * d + 1]); });
+    [[3, 2], [5, 2], [2, 3], [4, 2], [1, 3], [6, 2]].forEach(function (x) { var a = x[0], r = x[1];
+      o.push([a * r * r * r, 0, 'Rule ' + X + ' ' + r + ': ' + a + ', ' + a * r + ', ' + a * r * r + ', {in}', 'The rule is times ' + r + '. What comes after ' + a + ', ' + a * r + ', ' + a * r * r + '?', a * r * r + ' ' + X + ' ' + r + ' = ' + a * r * r * r + '. Not plus ' + r + '.', a * r * r + r]); });
+    [[4, 4], [6, 5], [3, 7], [8, 6], [5, 9], [2, 8]].forEach(function (x) { var a = x[0], d = x[1];
+      o.push([a + d, 0, a + ', {in}, ' + (a + 2 * d) + ', ' + (a + 3 * d), 'What number is missing? ' + a + ', blank, ' + (a + 2 * d) + ', ' + (a + 3 * d) + '.', (a + 2 * d) + ' to ' + (a + 3 * d) + ' is add ' + d + '. ' + a + ' + ' + d + ' = ' + (a + d) + '.', a + d + 1]); });
+    return o; };
+  EX7.EL = function () { var o = [], hm = function (h, m) { return h + ':' + (m < 10 ? '0' : '') + m; };
+    [[3, 10, 4, 25], [2, 15, 3, 40], [9, 30, 10, 42], [1, 5, 2, 38], [4, 20, 5, 26], [11, 10, 12, 50]].forEach(function (x) { var t = (x[2] - x[0]) * 60 + x[3] - x[1];
+      o.push([t, 0, hm(x[0], x[1]) + ' to ' + hm(x[2], x[3]) + '. Minutes = {in}', 'From ' + hm(x[0], x[1]) + ' to ' + hm(x[2], x[3]) + '. How many minutes?', 'To ' + hm(x[2], x[1]) + ' is 60 minutes. Then ' + (x[3] - x[1]) + ' more: 60 + ' + (x[3] - x[1]) + ' = ' + t + '.', (x[2] * 100 + x[3]) - (x[0] * 100 + x[1])]); });
+    [[2, 40, 35], [6, 45, 32], [10, 50, 28], [3, 35, 50], [5, 55, 21], [8, 30, 42]].forEach(function (x) { var e = x[1] + x[2] - 60;
+      o.push([e, 0, 'Starts ' + hm(x[0], x[1]) + ', lasts ' + x[2] + ' min. Ends ' + (x[0] + 1) + ':{in}', 'It starts at ' + hm(x[0], x[1]) + ' and lasts ' + x[2] + ' minutes. When does it end?', hm(x[0], x[1]) + ' + ' + (60 - x[1]) + ' min = ' + (x[0] + 1) + ':00. ' + x[2] + ' ' + M + ' ' + (60 - x[1]) + ' = ' + e + ' more.', x[1] + x[2]]); });
+    [[1, 20], [1, 45], [2, 10], [1, 30], [2, 5], [1, 15]].forEach(function (x) { var t = x[0] * 60 + x[1];
+      o.push([t, 0, x[0] + ' hr ' + x[1] + ' min = {in} min', x[0] + ' hour' + (x[0] > 1 ? 's' : '') + ' and ' + x[1] + ' minutes. How many minutes?', 'An hour is 60 minutes, not 100. ' + x[0] + ' ' + X + ' 60 = ' + x[0] * 60 + '. + ' + x[1] + ' = ' + t + '.', x[0] * 100 + x[1]]); });
+    [[9, 45], [3, 50], [7, 35], [11, 40], [5, 25], [1, 55]].forEach(function (x) { var t = 60 - x[1];
+      o.push([t, 0, hm(x[0], x[1]) + ' to ' + (x[0] + 1) + ':00. Minutes = {in}', 'From ' + hm(x[0], x[1]) + ' to ' + (x[0] + 1) + ' o\u2019clock. How many minutes?', 'An hour is 60 minutes: 60 ' + M + ' ' + x[1] + ' = ' + t + '.', 100 - x[1]]); });
+    return o; };
+  (function () { var at = function (id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return i + 1; throw new Error('Sky: no level ' + id); };
+    L.splice(at('A7'), 0, { id: 'EQ', ch: 'c1', op: 'ex', skill: 'MATH.OPS.L02.08', name: 'Make it true', items: EX7.EQ });
+    L.splice(at('FX'), 0, { id: 'OE', ch: 'c2', op: 'ex', skill: 'MATH.OPS.L03.11', name: 'Odd and even', items: EX7.OE });
+    L.splice(at('MX'), 0, { id: 'PT', ch: 'c5', op: 'ex', skill: 'MATH.OPS.L04.10', name: 'Find the rule', items: EX7.PT });
+    L.splice(at('UN'), 0, { id: 'EL', ch: 'c7', op: 'ex', skill: 'MATH.MEAS.L04.07', name: 'How long it takes', items: EX7.EL });
+  })();
+  })();
   var ans3 = sky.answer, duel3 = sky.duel;
   sky.answer = function (lv, d) { return EX7[lv] ? (d && isFinite(d[0]) ? Number(d[0]) : null) : ans3(lv, d); };
   sky.duel = function (lv, d) { if (!EX7[lv]) return duel3(lv, d);
@@ -631,7 +920,7 @@ function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, '').trim();
 function opOf(lv, d) { return d && (d[2] === '+' || d[2] === '-') ? d[2] : BY[lv].op; }
 window.SKYBANK = {
   name: G.name, chapters: G.chapters, masters: G.masters, practices: G.practices,
-  levels: G.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name, unit: l.unit || 1 }; }),
+  levels: G.levels.map(function (l) { var o = { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name, unit: l.unit || 1 }; if (l.also) o.also = l.also; return o; }),
   level: function (id) { var l = BY[id]; return l ? { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name, unit: l.unit || 1, count: items(id).length } : null; },
   /* what the screen may have: the fact's two numbers and its sign, never the answer (for +? the second number is the whole, which the
      question shows: "7 + ? = 10") */

@@ -1,0 +1,763 @@
+{
+  "reviewer": "independent reviewer (did not build these levels), 2026-12-20",
+  "scope": "Sky Bridges M2 block: CH, QU, SI, RD, MV, PA, CS, BP, TW (bank.js 'M2 (math seat M2, 2026-12-20)', help.js 'M2 (2026-12-20)').",
+  "method": "Loaded bank.js and help.js in node. Worked every item by hand: answer, why line, SKYHELP.howTo(item).example, spoken line and the friend's beam (SKYBANK.choices). Ran node docs/v2-all/program/game-mistakes.js sky-bridges: the only finding is G7c on D1, which is not in this block; these 9 levels are clean. half.js sends each lesson to the matching skill code, and each code names only its own level.",
+  "pass_rule": "Pass only if all 10 GREAT-GAMES points and all six focus checks score 4 or more and every answer is right.",
+  "answers_wrong_total": 0,
+  "levels": {
+    "CH": {
+      "name": "Chance",
+      "lesson": "v2/app/g6-math/prob7.js",
+      "items_checked": 26,
+      "points": {
+        "1 story": [
+          4,
+          "Shared world (sky-gdir-5-rev3: 4). These levels add no story line of their own; each is the game half of its lesson and slots into the bridge chapters."
+        ],
+        "2 suspense": [
+          4,
+          "Shared engine, scored 4 by GDIR; these levels add no timer on a skill he is still learning."
+        ],
+        "3 movement": [
+          4,
+          "Shared engine; these levels change only the card words."
+        ],
+        "4 graphics": [
+          4,
+          "Shared painted world (GAMES-SKY-6). The cards are words only, which suits these Grade 6-8 skills."
+        ],
+        "5 feel": [
+          4,
+          "Shared zoom and tricks; the levels use them unchanged."
+        ],
+        "6 mistakes": [
+          4,
+          "Shared rule-15 miss. Every item has a why line that shows the working at once."
+        ],
+        "7 something new": [
+          4,
+          "Each level has 3-4 kinds of card in blocks. Note: chapter c11 now runs 6 new levels in a row (RD to TW) on the same screen; GDIR should check the chapter as a whole."
+        ],
+        "8 progress": [
+          4,
+          "Shared map, stars, saved place and jar (server amounts)."
+        ],
+        "9 sound": [
+          4,
+          "Shared; every card has a spoken line."
+        ],
+        "10 skill is the action": [
+          4,
+          "Chance as a percent, 'not' (100 minus), outcomes of two events (multiply) and 'about how many': all from the lesson, easiest first."
+        ]
+      },
+      "focus_checks": {
+        "maths": [
+          5,
+          "26/26 right."
+        ],
+        "lesson_words": [
+          3,
+          "The cards use P(red) and 'P = 1/4', but the lesson never writes P( ). It says 'chance' and 'outcomes', and the level says 'Outfits'. The help line 'Expect: tries ÷ the 1 in.' is unclear."
+        ],
+        "variety": [
+          4,
+          "4 kinds, 6-8 each."
+        ],
+        "help_no_giveaway": [
+          3,
+          "The bag example '4 red, 16 blue → 20%' has the same ratio as item 1 'Bag: 1 red, 4 blue' (answer 20). The outfit example's 24 equals item 16's answer."
+        ],
+        "wrong_answers_real": [
+          4,
+          "'No rain' (types the rain), outfits (adds a+b) and expect (counts the misses) are real mistakes. For the bag cards the friend types the red count (3 instead of 30); the stronger real mistake is red ÷ blue (part to part)."
+        ],
+        "words_simple": [
+          4,
+          "Spoken lines are clear."
+        ]
+      },
+      "wrong_answers": [],
+      "notes": [
+        "Spinner cards: the card does not say 'gold'; only the spoken line does."
+      ],
+      "fixes": [
+        "help.js EXK.CH /Bag/ and EXS.CH: use an example with a ratio no card has, e.g. 'Example: 3 red, 17 blue. 3 ÷ 20 = 15%.'",
+        "bank.js X.CH card text: 'Bag: 3 red, 7 blue. Chance of red = {in}%' and 'Spin 40 times. Chance of gold 1 in 4. About {in} golds', in the lesson's words; 'Rain 30%. No rain = {in}%'.",
+        "help.js EXS.CH step: 'Expect: tries ÷ the 1 in' → 'About how many: tries ÷ 4 for a 1 in 4 chance.'",
+        "Optional: on a bag card where red ÷ blue makes a whole percent (1 red, 4 blue: 25 instead of 20), make that the friend's wrong beam."
+      ],
+      "verdict": "Fix first"
+    },
+    "QU": {
+      "name": "Four quadrants",
+      "lesson": "v2/app/g6-math/quad7.js",
+      "items_checked": 22,
+      "points": {
+        "1 story": [
+          4,
+          "Shared world (sky-gdir-5-rev3: 4). These levels add no story line of their own; each is the game half of its lesson and slots into the bridge chapters."
+        ],
+        "2 suspense": [
+          4,
+          "Shared engine, scored 4 by GDIR; these levels add no timer on a skill he is still learning."
+        ],
+        "3 movement": [
+          4,
+          "Shared engine; these levels change only the card words."
+        ],
+        "4 graphics": [
+          4,
+          "Shared painted world (GAMES-SKY-6). The cards are words only, which suits these Grade 6-8 skills."
+        ],
+        "5 feel": [
+          4,
+          "Shared zoom and tricks; the levels use them unchanged."
+        ],
+        "6 mistakes": [
+          4,
+          "Shared rule-15 miss. Every item has a why line that shows the working at once."
+        ],
+        "7 something new": [
+          4,
+          "Each level has 3-4 kinds of card in blocks. Note: chapter c11 now runs 6 new levels in a row (RD to TW) on the same screen; GDIR should check the chapter as a whole."
+        ],
+        "8 progress": [
+          4,
+          "Shared map, stars, saved place and jar (server amounts)."
+        ],
+        "9 sound": [
+          4,
+          "Shared; every card has a spoken line."
+        ],
+        "10 skill is the action": [
+          4,
+          "Quadrants, how far apart on one line (across zero / same side) and the smallest or biggest whole x from an inequality: the lesson's skill ('graph an inequality ... name points in all four quadrants')."
+        ]
+      },
+      "focus_checks": {
+        "maths": [
+          5,
+          "22/22 right."
+        ],
+        "lesson_words": [
+          4,
+          "The lesson names quadrants I to IV; the level types 1-4 and the spoken line says so. Acceptable."
+        ],
+        "variety": [
+          4,
+          "3 kinds; quadrant answers cycle 1,2,3,4 twice in a fixed order (a pattern he can spot)."
+        ],
+        "help_no_giveaway": [
+          2,
+          "The distance example '(−5, 0) to (3, 0). Across zero: 5 + 3 = 8' is item 8, '(−3, 2) to (5, 2)': same numbers, same answer 8. The quadrant example '(−2, −9): left and down. Quadrant 3' is the exact working and answer of items 2 and 6 (both left and down)."
+        ],
+        "wrong_answers_real": [
+          3,
+          "The quadrant friend's beam is 'one less' (Q2→1, Q3→2, Q4→3, Q1→2). The real mistake is counting clockwise (2 and 4 swapped) or mixing up x and y. Distance and inequality friend's beams are real."
+        ],
+        "words_simple": [
+          4,
+          "Clear."
+        ]
+      },
+      "wrong_answers": [],
+      "notes": [
+        "The quadrant cards come in the order 1,2,3,4,1,2,3,4."
+      ],
+      "fixes": [
+        "help.js EXK.QU /units/ (and EXS.QU): use '(−7, 0) to (6, 0). Across zero: 7 + 6 = 13.' (no card has 13).",
+        "help.js EXK.QU /quadrant/: choose the example for the card's quadrant, not the same one (e.g. for a Q3 card show '(4, −9): right and down. Quadrant 4'); or use a point on an axis to show what not to do.",
+        "bank.js X.QU quadrant bad: the counting-clockwise mistake: Q2 cards → 4, Q4 cards → 2 (keep Q1 → 2, Q3 → 4). Also shuffle the 8 points so the quadrants do not come 1,2,3,4,1,2,3,4."
+      ],
+      "verdict": "Fix first"
+    },
+    "SI": {
+      "name": "Savings interest",
+      "lesson": "v2/app/g7-math/int8.js",
+      "items_checked": 21,
+      "points": {
+        "1 story": [
+          4,
+          "Shared world (sky-gdir-5-rev3: 4). These levels add no story line of their own; each is the game half of its lesson and slots into the bridge chapters."
+        ],
+        "2 suspense": [
+          4,
+          "Shared engine, scored 4 by GDIR; these levels add no timer on a skill he is still learning."
+        ],
+        "3 movement": [
+          4,
+          "Shared engine; these levels change only the card words."
+        ],
+        "4 graphics": [
+          4,
+          "Shared painted world (GAMES-SKY-6). The cards are words only, which suits these Grade 6-8 skills."
+        ],
+        "5 feel": [
+          4,
+          "Shared zoom and tricks; the levels use them unchanged."
+        ],
+        "6 mistakes": [
+          4,
+          "Shared rule-15 miss. Every item has a why line that shows the working at once."
+        ],
+        "7 something new": [
+          4,
+          "Each level has 3-4 kinds of card in blocks. Note: chapter c11 now runs 6 new levels in a row (RD to TW) on the same screen; GDIR should check the chapter as a whole."
+        ],
+        "8 progress": [
+          4,
+          "Shared map, stars, saved place and jar (server amounts)."
+        ],
+        "9 sound": [
+          4,
+          "Shared; every card has a spoken line."
+        ],
+        "10 skill is the action": [
+          5,
+          "I = P × r × t, total, rate and years: the lesson's four question kinds in its words ('What rate did the bank pay?')."
+        ]
+      },
+      "focus_checks": {
+        "maths": [
+          5,
+          "21/21 right."
+        ],
+        "lesson_words": [
+          5,
+          "Matches the lesson (bank, rate, years, total)."
+        ],
+        "variety": [
+          4,
+          "4 kinds, 4-8 each."
+        ],
+        "help_no_giveaway": [
+          4,
+          "Examples use $300 at 2% for 4 years; no card has that fact. (Item 10 also has $300, but at 4% for 5 years.)"
+        ],
+        "wrong_answers_real": [
+          4,
+          "Interest: one year only; total: the interest only; rate: forgot ÷ years. All real. Years: t+1 is not a real mistake."
+        ],
+        "words_simple": [
+          4,
+          "Clear; '$1200' could be '$1,200'."
+        ]
+      },
+      "wrong_answers": [],
+      "notes": [
+        "RIBBIS FRAME: every line I read keeps the frame. Cards say '$P saved'. Spoken lines say 'He saves ... in the bank. The bank pays ...', 'What rate did the bank pay?' and 'earned'. The steps say 'money saved × rate × years'. No line shows one person lending to another, borrowing, a loan or owing. Four spoken lines and the 'Years' cards ('$600 at 5% earns $90') leave out the word 'bank'. They stay inside the frame; adding 'in the bank' would make it explicit. Whether the topic may be taught is a rebbe's call (HOS QUESTION in STATUS.md), not this review's."
+      ],
+      "fixes": [
+        "Optional: bank.js X.SI years bad: t+1 → i ÷ r (interest divided by the rate, e.g. 90 ÷ 5 = 18), a real mistake.",
+        "Optional: spoken 'He saves 700 dollars at 5 percent a year' → '... in the bank at 5 percent a year' (total and years kinds)."
+      ],
+      "verdict": "Pass"
+    },
+    "RD": {
+      "name": "Repeating decimals",
+      "lesson": "v2/app/g8-math/rep9.js",
+      "items_checked": 20,
+      "points": {
+        "1 story": [
+          4,
+          "Shared world (sky-gdir-5-rev3: 4). These levels add no story line of their own; each is the game half of its lesson and slots into the bridge chapters."
+        ],
+        "2 suspense": [
+          4,
+          "Shared engine, scored 4 by GDIR; these levels add no timer on a skill he is still learning."
+        ],
+        "3 movement": [
+          4,
+          "Shared engine; these levels change only the card words."
+        ],
+        "4 graphics": [
+          4,
+          "Shared painted world (GAMES-SKY-6). The cards are words only, which suits these Grade 6-8 skills."
+        ],
+        "5 feel": [
+          4,
+          "Shared zoom and tricks; the levels use them unchanged."
+        ],
+        "6 mistakes": [
+          4,
+          "Shared rule-15 miss. Every item has a why line that shows the working at once."
+        ],
+        "7 something new": [
+          4,
+          "Each level has 3-4 kinds of card in blocks. Note: chapter c11 now runs 6 new levels in a row (RD to TW) on the same screen; GDIR should check the chapter as a whole."
+        ],
+        "8 progress": [
+          4,
+          "Shared map, stars, saved place and jar (server amounts)."
+        ],
+        "9 sound": [
+          4,
+          "Shared; every card has a spoken line."
+        ],
+        "10 skill is the action": [
+          4,
+          "Turning a repeating decimal into a fraction (over 9, over 99, or divide): the lesson's skill."
+        ]
+      },
+      "focus_checks": {
+        "maths": [
+          5,
+          "20/20 right (0.0909...=1/11, 0.1666...=1/6, 0.0833...=1/12, 0.142857...=1/7, 0.3636...=4/11, 0.8333...=5/6 all checked)."
+        ],
+        "lesson_words": [
+          4,
+          "Over 9 / over 99 as in the lesson."
+        ],
+        "variety": [
+          3,
+          "Item 10 '0.222... = {in}/9' and item 19 '0.2222... = 2/{in}' are the same fact (2/9). Items 15 and 17 are both 0.363636... The 5 one-digit cards are only 'copy the digit'. Digit count is uneven (0.222... vs 0.2222...)."
+        ],
+        "help_no_giveaway": [
+          3,
+          "The step line on every card, 'Or divide: 1 ÷ 3 = 0.333...', is item 0's answer ('0.333... = 1/{in}', answer 3) and nearly item 16 (2/3). The example '0.4444... = 4/9' is shown on the 2/{in} cards next to item 19 (2/9)."
+        ],
+        "wrong_answers_real": [
+          2,
+          "Two-digit cards: the friend's beam is round(d/10) (27→3, 45→5, 81→8): not a mistake anyone makes. One-digit cards: d+1 (0.777...→8): not a real mistake (the real one is 7/10, which the card cannot hold). Cards 16-18 ('2/{in}', '4/{in}', '5/{in}'): 10 is weak."
+        ],
+        "words_simple": [
+          4,
+          "Clear."
+        ]
+      },
+      "wrong_answers": [],
+      "notes": [],
+      "fixes": [
+        "help.js EXS.RD step: 'Or divide: 1 ÷ 3 = 0.333...' → 'Or divide: 1 ÷ 15 = 0.0666...' (no card has it).",
+        "bank.js X.RD: item 19 ['0.2222...', 2, 9] → ['0.1818...', 2, 11] (2 ÷ 11 = 0.1818..., answer 11); item 17 ['0.363636...', 4, 11] → ['0.5454...', 6, 11] (answer 11). Write every decimal with the same number of digits (0.222... or 0.2222..., not both).",
+        "bank.js X.RD likely mistakes: on the {in}/99 cards, the friend types only the first digit, as if one digit repeats (27→2, 45→4, 81→8). On two or three of the {in}/9 cards, ask the denominator instead ('0.777... = 7/{in}', answer 9): the friend's beam is then 10, the real 7/10 mistake. Keep the cards that type the top number for the others."
+      ],
+      "verdict": "Fix first"
+    },
+    "MV": {
+      "name": "Slide, flip, turn",
+      "lesson": "v2/app/g8-math/tran9.js",
+      "items_checked": 22,
+      "points": {
+        "1 story": [
+          4,
+          "Shared world (sky-gdir-5-rev3: 4). These levels add no story line of their own; each is the game half of its lesson and slots into the bridge chapters."
+        ],
+        "2 suspense": [
+          4,
+          "Shared engine, scored 4 by GDIR; these levels add no timer on a skill he is still learning."
+        ],
+        "3 movement": [
+          4,
+          "Shared engine; these levels change only the card words."
+        ],
+        "4 graphics": [
+          4,
+          "Shared painted world (GAMES-SKY-6). The cards are words only, which suits these Grade 6-8 skills."
+        ],
+        "5 feel": [
+          4,
+          "Shared zoom and tricks; the levels use them unchanged."
+        ],
+        "6 mistakes": [
+          4,
+          "Shared rule-15 miss. Every item has a why line that shows the working at once."
+        ],
+        "7 something new": [
+          4,
+          "Each level has 3-4 kinds of card in blocks. Note: chapter c11 now runs 6 new levels in a row (RD to TW) on the same screen; GDIR should check the chapter as a whole."
+        ],
+        "8 progress": [
+          4,
+          "Shared map, stars, saved place and jar (server amounts)."
+        ],
+        "9 sound": [
+          4,
+          "Shared; every card has a spoken line."
+        ],
+        "10 skill is the action": [
+          3,
+          "Slides are real. But every flip and half-turn card starts from a negative and asks for the coordinate that changes, so the answer is always 'drop the minus sign'. The boy never shows that a flip makes a positive negative or leaves the other coordinate alone, which is half of 'changes sign'."
+        ]
+      },
+      "focus_checks": {
+        "maths": [
+          5,
+          "22/22 right; quarter turn clockwise (x, y) → (y, −x) checked on all 6 and the example."
+        ],
+        "lesson_words": [
+          5,
+          "Same words as the lesson ('half turn about (0, 0) changes both signs', '(x, y) becomes (y, −x)')."
+        ],
+        "variety": [
+          3,
+          "Flip/half-turn: 10 cards, one move (remove the minus)."
+        ],
+        "help_no_giveaway": [
+          3,
+          "Flip over the y-axis cards (items 9-11) get the x-axis example '(10, −11) over the x-axis: y = 11' (regex /^Flip/), the wrong rule for them."
+        ],
+        "wrong_answers_real": [
+          4,
+          "Wrong coordinate or wrong order: real."
+        ],
+        "words_simple": [
+          4,
+          "'about zero zero' spoken reads oddly; 'about the middle point (0, 0)' or 'about zero, zero' is clearer."
+        ]
+      },
+      "wrong_answers": [],
+      "notes": [
+        "All answers are positive (the beam cannot be negative); keep that, but ask for the coordinate that stays too."
+      ],
+      "fixes": [
+        "bank.js X.MV flips: add cards that ask for the unchanged coordinate, e.g. 'Flip (4, −3) over the x-axis. New x = {in}' (answer 4, friend's beam 3); and flips of a positive point asking the coordinate that stays, so 'drop the minus' is not always right.",
+        "help.js EXK.MV: split /^Flip.*x-axis/ and /^Flip.*y-axis/, with 'Example: (−10, 11) over the y-axis: x = 10.' for the y-axis cards.",
+        "bank.js X.MV spoken: 'about zero zero' → 'about the point zero, zero'."
+      ],
+      "verdict": "Fix first"
+    },
+    "PA": {
+      "name": "Parallel lines and triangles",
+      "lesson": "v2/app/g8-math/ang9.js",
+      "items_checked": 23,
+      "points": {
+        "1 story": [
+          4,
+          "Shared world (sky-gdir-5-rev3: 4). These levels add no story line of their own; each is the game half of its lesson and slots into the bridge chapters."
+        ],
+        "2 suspense": [
+          4,
+          "Shared engine, scored 4 by GDIR; these levels add no timer on a skill he is still learning."
+        ],
+        "3 movement": [
+          4,
+          "Shared engine; these levels change only the card words."
+        ],
+        "4 graphics": [
+          4,
+          "Shared painted world (GAMES-SKY-6). The cards are words only, which suits these Grade 6-8 skills."
+        ],
+        "5 feel": [
+          4,
+          "Shared zoom and tricks; the levels use them unchanged."
+        ],
+        "6 mistakes": [
+          4,
+          "Shared rule-15 miss. Every item has a why line that shows the working at once."
+        ],
+        "7 something new": [
+          4,
+          "Each level has 3-4 kinds of card in blocks. Note: chapter c11 now runs 6 new levels in a row (RD to TW) on the same screen; GDIR should check the chapter as a whole."
+        ],
+        "8 progress": [
+          4,
+          "Shared map, stars, saved place and jar (server amounts)."
+        ],
+        "9 sound": [
+          4,
+          "Shared; every card has a spoken line."
+        ],
+        "10 skill is the action": [
+          4,
+          "Alternate, same side inside, triangle 180 and outside angle: the lesson's skill and words ('slant', 'same side', 'outside')."
+        ]
+      },
+      "focus_checks": {
+        "maths": [
+          5,
+          "23/23 right."
+        ],
+        "lesson_words": [
+          5,
+          "Lesson words throughout."
+        ],
+        "variety": [
+          3,
+          "Items 19, 20, 21 (three of five outside-angle cards) all answer 120; items 13 and 15 both 60; items 0 and 6 both start from 70."
+        ],
+        "help_no_giveaway": [
+          3,
+          "Same-side example '100° → 80°' is item 9 turned round ('One angle 80°. Same side, inside', answer 100)."
+        ],
+        "wrong_answers_real": [
+          4,
+          "Alternate → 180−a, same side → equal, third → the sum, outside → 180−sum: all real. Except item 16: '45° and 45°. Third', where the sum 90 is the answer, so the friend's beam falls back to 91."
+        ],
+        "words_simple": [
+          4,
+          "Clear."
+        ]
+      },
+      "wrong_answers": [],
+      "notes": [],
+      "fixes": [
+        "bank.js X.PA triangle [45, 45] → [45, 55] (answer 80, friend's beam 100).",
+        "bank.js X.PA outside: [55, 65] → [55, 80] (135); [62, 58] → [62, 46] (108), so 120 is no longer three answers in a row. Triangle [72, 48] → [72, 53] (55).",
+        "help.js EXK.PA /Same side/ and EXS.PA: '100° → 80°' → 'Example: 105°. 180 − 105 = 75°.'"
+      ],
+      "verdict": "Fix first"
+    },
+    "CS": {
+      "name": "Cones and balls",
+      "lesson": "v2/app/g8-math/vol9.js",
+      "items_checked": 18,
+      "points": {
+        "1 story": [
+          4,
+          "Shared world (sky-gdir-5-rev3: 4). These levels add no story line of their own; each is the game half of its lesson and slots into the bridge chapters."
+        ],
+        "2 suspense": [
+          4,
+          "Shared engine, scored 4 by GDIR; these levels add no timer on a skill he is still learning."
+        ],
+        "3 movement": [
+          4,
+          "Shared engine; these levels change only the card words."
+        ],
+        "4 graphics": [
+          4,
+          "Shared painted world (GAMES-SKY-6). The cards are words only, which suits these Grade 6-8 skills."
+        ],
+        "5 feel": [
+          4,
+          "Shared zoom and tricks; the levels use them unchanged."
+        ],
+        "6 mistakes": [
+          4,
+          "Shared rule-15 miss. Every item has a why line that shows the working at once."
+        ],
+        "7 something new": [
+          4,
+          "Each level has 3-4 kinds of card in blocks. Note: chapter c11 now runs 6 new levels in a row (RD to TW) on the same screen; GDIR should check the chapter as a whole."
+        ],
+        "8 progress": [
+          4,
+          "Shared map, stars, saved place and jar (server amounts)."
+        ],
+        "9 sound": [
+          4,
+          "Shared; every card has a spoken line."
+        ],
+        "10 skill is the action": [
+          4,
+          "Cylinder, cone, sphere ('ball', as the lesson also says) in π, with 'halve the diameter' as in the lesson; climbs to r = 9."
+        ]
+      },
+      "focus_checks": {
+        "maths": [
+          5,
+          "18/18 right."
+        ],
+        "lesson_words": [
+          4,
+          "The lesson uses both 'sphere' and 'ball'; the level uses 'ball' only. Fine."
+        ],
+        "variety": [
+          4,
+          "Item 4 (d 6, h 5) has the same answer as item 0 (r 3, h 5), item 16 the same as 14 and item 17 the same as 13. A boy can match answers, but the diameter step still has to be done."
+        ],
+        "help_no_giveaway": [
+          4,
+          "Examples r 7 / d 14 / r 1: no card shares them."
+        ],
+        "wrong_answers_real": [
+          4,
+          "Cylinder 2×r×h, d²h, cone without ÷ 3, ball r³ only: real. Except item 1 'Cylinder r = 2, h = 7': 2×r×h = r×r×h = 28, so the friend's beam falls back to 29."
+        ],
+        "words_simple": [
+          4,
+          "'Its volume is how many pi?' clear."
+        ]
+      },
+      "wrong_answers": [],
+      "notes": [
+        "The ball example ends in 4/3π, which cannot be typed. It shows the method, so it is acceptable."
+      ],
+      "fixes": [
+        "bank.js X.CS cylinder [2, 7, 'r'] → [7, 2, 'r'] (answer 98, friend's beam 28).",
+        "Optional: cylinder d [6, 5] → [6, 7] (answer 63) so its answer is not item 0's 45."
+      ],
+      "verdict": "Pass"
+    },
+    "BP": {
+      "name": "Box plots",
+      "lesson": "v2/app/g8-math/data9.js",
+      "items_checked": 20,
+      "points": {
+        "1 story": [
+          4,
+          "Shared world (sky-gdir-5-rev3: 4). These levels add no story line of their own; each is the game half of its lesson and slots into the bridge chapters."
+        ],
+        "2 suspense": [
+          4,
+          "Shared engine, scored 4 by GDIR; these levels add no timer on a skill he is still learning."
+        ],
+        "3 movement": [
+          4,
+          "Shared engine; these levels change only the card words."
+        ],
+        "4 graphics": [
+          4,
+          "Shared painted world (GAMES-SKY-6). The cards are words only, which suits these Grade 6-8 skills."
+        ],
+        "5 feel": [
+          4,
+          "Shared zoom and tricks; the levels use them unchanged."
+        ],
+        "6 mistakes": [
+          4,
+          "Shared rule-15 miss. Every item has a why line that shows the working at once."
+        ],
+        "7 something new": [
+          4,
+          "Each level has 3-4 kinds of card in blocks. Note: chapter c11 now runs 6 new levels in a row (RD to TW) on the same screen; GDIR should check the chapter as a whole."
+        ],
+        "8 progress": [
+          4,
+          "Shared map, stars, saved place and jar (server amounts)."
+        ],
+        "9 sound": [
+          4,
+          "Shared; every card has a spoken line."
+        ],
+        "10 skill is the action": [
+          3,
+          "Median, Q1, Q3, IQR and range of 7 values, and IQR/range from a five-number summary. That is the 'make a box plot' half of the lesson's skill. The other half, 'tell which data is more spread out', is never practised."
+        ]
+      },
+      "focus_checks": {
+        "maths": [
+          5,
+          "20/20 right (lists already in order; Q1/Q3 = middle of the lower/upper 3)."
+        ],
+        "lesson_words": [
+          4,
+          "Lesson words (IQR, lower half, the middle number left out)."
+        ],
+        "variety": [
+          3,
+          "IQR = 9 in items 14, 16 and 18 (and the IQR example is 9 too). Four lists of 7, all already in order, so 'put the 7 in order' is never needed."
+        ],
+        "help_no_giveaway": [
+          4,
+          "Examples use a list no card has; the IQR example's 9 matches three answers by chance (no shared numbers)."
+        ],
+        "wrong_answers_real": [
+          4,
+          "Median → 3rd, Q3 → 5th (off by one), IQR↔range: real. Q1 → 3rd value is weak."
+        ],
+        "words_simple": [
+          4,
+          "Spoken lines read the data list; clear."
+        ]
+      },
+      "wrong_answers": [],
+      "notes": [],
+      "fixes": [
+        "bank.js X.BP: add a 'more spread out' kind, e.g. 'Box A IQR 6, Box B: 3, 7, 10, 18, 22. More spread: IQR = {in}' (answer 11), or 'Plot A: 2, 5, 8, 12, 15. Plot B: 1, 9, 10, 11, 20. Bigger IQR = {in}' (7).",
+        "bank.js X.BP: give one or two lists out of order (e.g. 12, 4, 15, 2, 10, 8, 5) so 'put the 7 in order' is used.",
+        "bank.js X.BP box plots: [1, 6, 8, 15, 19] → [1, 6, 8, 17, 19] (IQR 11) so IQR is not 9 three times."
+      ],
+      "verdict": "Fix first"
+    },
+    "TW": {
+      "name": "Two-way tables",
+      "lesson": "v2/app/g8-math/table9.js",
+      "items_checked": 24,
+      "points": {
+        "1 story": [
+          4,
+          "Shared world (sky-gdir-5-rev3: 4). These levels add no story line of their own; each is the game half of its lesson and slots into the bridge chapters."
+        ],
+        "2 suspense": [
+          4,
+          "Shared engine, scored 4 by GDIR; these levels add no timer on a skill he is still learning."
+        ],
+        "3 movement": [
+          4,
+          "Shared engine; these levels change only the card words."
+        ],
+        "4 graphics": [
+          4,
+          "Shared painted world (GAMES-SKY-6). The cards are words only, which suits these Grade 6-8 skills."
+        ],
+        "5 feel": [
+          4,
+          "Shared zoom and tricks; the levels use them unchanged."
+        ],
+        "6 mistakes": [
+          4,
+          "Shared rule-15 miss. Every item has a why line that shows the working at once."
+        ],
+        "7 something new": [
+          4,
+          "Each level has 3-4 kinds of card in blocks. Note: chapter c11 now runs 6 new levels in a row (RD to TW) on the same screen; GDIR should check the chapter as a whole."
+        ],
+        "8 progress": [
+          4,
+          "Shared map, stars, saved place and jar (server amounts)."
+        ],
+        "9 sound": [
+          4,
+          "Shared; every card has a spoken line."
+        ],
+        "10 skill is the action": [
+          4,
+          "Fill a row, fill a column, row percent, column percent, in the lesson's zoo/museum table. Row percent is the tool for 'compare its rows', though no card asks him to compare."
+        ]
+      },
+      "focus_checks": {
+        "maths": [
+          5,
+          "24/24 right."
+        ],
+        "lesson_words": [
+          5,
+          "Zoo/museum table and row/column words as in the lesson."
+        ],
+        "variety": [
+          3,
+          "Column % answers: 75 in items 18, 20, 23 (3 of 6) and 25 in item 21; row % 30 in items 12 and 14. A boy can guess 75."
+        ],
+        "help_no_giveaway": [
+          4,
+          "Example 13 of 50 = 26%: no card shares it."
+        ],
+        "wrong_answers_real": [
+          4,
+          "Museum = total + zoo, zoo total = difference, row % = the count, column % = the other grade's share: real. Except item 10 'Zoo: Grade 7 15, Grade 8 15': the difference is 0, so the friend's beam becomes 40 (sum + 10), not a real mistake."
+        ],
+        "words_simple": [
+          4,
+          "Clear. The museum card assumes only two choices, which is the lesson's table."
+        ]
+      },
+      "wrong_answers": [],
+      "notes": [],
+      "fixes": [
+        "bank.js X.TW column %: [21, 28] → [21, 35] (60); [30, 40] → [33, 60] (55), so 75 is the answer once.",
+        "bank.js X.TW zoo total [15, 15] → [15, 17] (32, friend's beam 2).",
+        "Optional: one compare card, e.g. 'Grade 7: 9 of 30 zoo. Grade 8: 12 of 30. Bigger row % = {in}%' (40)."
+      ],
+      "verdict": "Fix first"
+    }
+  },
+  "summary": {
+    "Pass": [
+      "SI",
+      "CS"
+    ],
+    "Fix first": [
+      "CH",
+      "QU",
+      "RD",
+      "MV",
+      "PA",
+      "BP",
+      "TW"
+    ],
+    "answers_wrong": 0
+  }
+}

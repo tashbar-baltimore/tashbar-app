@@ -73,11 +73,11 @@
     jug: ['1 pint is 2 cups. 1 quart is 2 pints.', '1 quart is 4 cups.', 'Add the same number for each one: 2 + 2 + 2.'],
     jugfill: ['1 pint is 2 cups. 1 quart is 4 cups.', 'Count up as you pour: by 2s for bottles, by 4s for pitchers.', 'Stop at the cups the urn needs.'],
     jugmore: ['Change both to cups.', '1 pint is 2 cups. 1 quart is 4 cups.', 'More cups holds more.'],
-    heavy: ['Light things: ounces or grams.', 'Heavy things: pounds or kilograms.']
+    heavy: ['Light things: ounces or grams.', 'Heavy things: pounds or kilograms.', 'Cups and liters measure milk, not weight.']
   };
   function howKey(e) { return (e.kind === 'tset' || e.kind === 'tread') && e.m % 30 ? e.kind + '5' : e.kind === 'pay' && e.change ? 'change' :
     e.kind === 'pay' && e.coinset && e.coinset.indexOf('q') >= 0 ? 'qpay' : e.kind === 'count' && e.coins.indexOf('q') >= 0 ? 'qcount' :
-    e.kind === 'sname' && e.opts.indexOf('quadrilateral') >= 0 ? 'sname2' : e.kind === 'graph' && e.q === 'all' ? 'graphall' : e.kind; }
+    e.kind === 'sname' && (e.g2 || e.opts.indexOf('quadrilateral') >= 0) ? 'sname2' : e.kind === 'graph' && e.q === 'all' ? 'graphall' : e.kind; }
   function hush() { if (K && K.hush) K.hush(); else S.speak(''); }
 
   /* ---------- the title, the story, the street map ---------- */
@@ -85,10 +85,16 @@
     var l = lv && B.by[lv];
     $('#ui').innerHTML = '<div class="mk-title" style="background-image:url(' + PIC.square + ')"><div class="mk-title-in"><h1>Market Street</h1>' +
       '<p>' + (l ? esc(l.name) : 'Do Zeidy\'s errands before Shabbos.') + '</p><button class="mk-gold" id="go">Start</button></div></div>';
-    $('#go').onclick = function () { var then = l ? function () { start(lv); } : map; if (!seen && K) story(then); else then(); };
+    $('#go').onclick = function () { var then = l ? function () { start(lv); } : map; if (K && (!seen || (l && l.boss))) story(then, l && l.boss); else then(); };
   }
-  function story(done) {
+  function story(done, boss) {
     $('#ui').innerHTML = '';
+    if (boss) return K.opening({ title: 'The last street', music: 'game-music-boss',   /* REV3: the boss street has its own sunset opening */
+      scenes: [{ bg: PIC.tower, focus: { x: 64, y: 26, zoom: 1.6 }, alt: 'The clock tower: its hands are near four', line: 'The tower clock is near four. Shabbos is coming!',
+          who: [{ pic: PIC.wagon, alt: 'Eli rides in the wagon', side: 'right', h: 40 }] },
+        { bg: PIC.evening, alt: 'Market Street at sunset, the lamps coming on', line: 'Every shop one last time. A miss rolls the wagon back two!',
+          who: [{ pic: PIC.pull, alt: 'Shmuli pulls the wagon fast', side: 'left', h: 46 }] }],
+      onDone: function () { done(); } });
     K.opening({ title: 'Market Street', music: 'game-music-city',
       scenes: [
         { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings', line: 'It is Friday on Market Street.',
@@ -187,7 +193,7 @@
       load(R.done > lastDone); if (R.done > lastDone) clockPop();
       lastDone = R.done; }
     sclock();
-    var d = $('#dusk'); if (d) d.style.opacity = R.l.boss ? 0.1 + R.done / RUN * 0.5 : Math.min(0.45, R.done / RUN * 0.45);   /* the day goes toward Shabbos; on the last street night falls */
+    var d = $('#dusk'); if (d) d.style.opacity = R.l.boss ? 0.3 + R.done / RUN * 0.4 : Math.min(0.45, R.done / RUN * 0.45);   /* the day goes toward Shabbos; on the last street night falls */
     if (R.l.boss) tower(R.done >= RUN ? { hour: 4, min: 12 } : { hour: 3, min: 4 + R.done });   /* REV2: the tower's hands creep toward four as he works */
     else if (R.l.shop !== 'clock') { var pt = $('#paint'); if (pt) pt.style.transform = 'scale(1.08) translateX(' + ((0.5 - R.done / RUN) * 5).toFixed(2) + '%)'; }   /* REV2: the street pans as the wagon moves on */
   }
@@ -372,7 +378,7 @@
       setTimeout(next, cur.missed ? 1400 : zoom ? 600 : 1100);
     } else {
       cur.missed = true; R.misses++; S.wrong(el); hud();
-      R.done = Math.max(0, R.done - 1); road();   /* the wagon jolts back one shop; its lamp goes out */
+      R.done = Math.max(0, R.done - (R.l.boss ? 2 : 1)); road();   /* the wagon jolts back one shop (two on the last street, REV2/REV3: the clock is against him); its lamps go out */
       var w = $('#play'); w.classList.remove('mk-jolt'); void w.offsetWidth; w.classList.add('mk-jolt');
       say('', 'sad');   /* one line of words on a miss (RULES 15): the bar's */
       setTimeout(function () { show(v, a); }, 250);
@@ -401,7 +407,7 @@
     if (e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { var rp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (rp) rp.classList.add('mk-glow');
       line = e.kind === 'rread' ? (e.s ? 'It starts at ' + e.s + ', not 0. Count the spaces.' : 'Read the mark at the end.') : e.kind === 'rdiff' ? 'Red minus blue.' : e.q === 'more' ? 'Find the gap, not the top.' : 'Look across from the top of the bar.'; }
     if (e.kind === 'rcut') { var rt = document.querySelector('.mk-tk[data-v="' + v.right + '"]'); if (rt) rt.classList.add('mk-glow'); line = 'Start at 0 and count the spaces.'; }
-    if (e.kind === 'jug') line = '1 ' + e.from + ' is ' + (B.JV[e.from] / B.JV[e.to]) + ' ' + B.JS[e.to] + '. Add one for each.';
+    if (e.kind === 'jug') line = '1 ' + e.from + ' is ' + (B.JV[e.from] / B.JV[e.to]) + ' ' + B.JS[e.to] + '. Add ' + (B.JV[e.from] / B.JV[e.to]) + ' for each ' + e.from + '.';
     if (e.kind === 'jugfill') { line = v.have < e.n ? 'Not full yet. Count the cups.' : 'Too much: the urn spills over!'; var pp = $('#poured'); if (pp) pp.classList.add('mk-glow'); }
     if (e.kind === 'jugmore' || e.kind === 'heavy') { var jp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (jp) jp.classList.add('mk-glow'); line = e.kind === 'jugmore' ? 'Change both to cups.' : (e.h ? 'Heavy things: pounds or kilograms.' : 'Light things: ounces or grams.'); }
     if (e.kind === 'barset') { var bc = document.querySelector('.mk-bcell[data-v="' + v.right + '"]'); if (bc) bc.classList.add('mk-glow'); line = 'Count up the side from 0.'; }
