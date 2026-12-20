@@ -11,7 +11,7 @@
   var LV = [
     { id: 'T1', lesson: 'g3-math/times1', skill: 'MATH.OPS.L04.04', name: 'Times 0, 1, 2, 5 and 10', sky: ['M1', 'M2', 'M3'], review: [] },
     { id: 'T2', lesson: 'g3-math/times2', skill: 'MATH.OPS.L04.05', name: 'Times 3, 4 and 6', sky: ['M4', 'M5', 'M6'], review: ['M2', 'M3'], min: 2 },
-    { id: 'T3', lesson: 'g3-math/times3', skill: 'MATH.OPS.L04.06', name: 'Times 7, 8 and 9', sky: ['M7', 'M8', 'M9'], review: ['M4', 'M5', 'M6'], min: 2 },
+    { id: 'T3', lesson: 'g3-math/times3', skill: 'MATH.OPS.L04.06', name: 'Times 7, 8 and 9', sky: ['M7', 'M8', 'M9'], review: ['M4', 'M5', 'M6'], min: 3 },
     { id: 'T4', lesson: 'g3-math/times4', skill: 'MATH.OPS.L04.01', name: 'Every times fact to 10 × 10', sky: ['MX'], review: [] }
   ];
   /* every fact of a level, once: [sky level, item number, review?]; a fact and its turnaround both stay (7 × 8 and 8 × 7) */
@@ -21,7 +21,7 @@
     var L = null; LV.forEach(function (x) { if (x.id === id) L = x; }); if (!L) return [];
     var seen = {}, out = [];
     function take(list, rev) { list.forEach(function (s) { var c = (SB.level(s) || {}).count || 0;
-      for (var i = 0; i < c; i++) { var it = SB.item(s, i); if (!it || it.op !== '×' || Math.min(it.a, it.b) < (L.min || 0)) continue;   /* the lesson's numbers: times3 asks 7, 8 and 9 times 2 to 10, never 1 × 8 */ var k = it.a + 'x' + it.b; if (seen[k]) continue; seen[k] = 1; out.push([s, i, rev ? 1 : 0]); } }); }
+      for (var i = 0; i < c; i++) { var it = SB.item(s, i); if (!it || it.op !== '×' || Math.min(it.a, it.b) < (L.min || 0)) continue;   /* the lesson's numbers: times3 asks 7, 8 and 9 times 3 to 10 (its R(3, 9)), never 1 × 8 */ var k = it.a + 'x' + it.b; if (seen[k]) continue; seen[k] = 1; out.push([s, i, rev ? 1 : 0]); } }); }
     take(L.sky, false); take(L.review, true);
     return (CACHE[id] = out);
   }
