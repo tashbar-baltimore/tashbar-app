@@ -33,7 +33,7 @@ hook: { label: 'The long shelf', title: 'Short i, a new way.', pic: '/pics/core-
 hookb: { kind: 'pick', say: 'Which word has a short i sound?', show: '<p class="spsent">Listen for the i in <b>pin</b>.</p>', opts: ['gym', 'game'], right: 0, n: 'gym',
  why: '<b>Gym</b>: g · y · m. The y says short i, like pin.', pay: 'The letter y can say short i!' },
 teach: [
- { label: 'short a', title: 'Watch me spell <em>flat</em>.', parts: ['f', 'l', 'a', 't'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Short a, like apple. Write <b>a</b>.', '/t/. Write <b>t</b>.'], end: 'One vowel between consonants is often short: flat.' },
+ { label: 'short a', title: 'Watch me spell <em>flat</em>.', parts: ['f', 'l', 'a', 't'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Short a, like apple. Write <b>a</b>.', '/t/. Write <b>t</b>.'], end: 'One vowel with a letter on each side is often short: flat.' },
  { label: 'y = short i', title: 'Now <em>gym</em>.', parts: ['g', 'y', 'm'], notes: ['/j/. Here g says /j/. Write <b>g</b>.', 'Short i. In this word it is spelled <b>y</b>.', '/m/. Write <b>m</b>.'], end: 'The letter y can say short i: gym.' },
  { label: 'ea = short e', title: 'Now <em>wealth</em>.', parts: ['w', 'ea', 'l', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short e. In this word it is spelled <b>ea</b>.', '/l/. Write <b>l</b>.', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'The team ea can say short e: wealth, like head and bread.' }
 ],
