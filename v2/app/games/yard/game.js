@@ -26,7 +26,7 @@ const bossOf = race => race === true ? 'c1' : race;   /* start(null, true) is st
 const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', A6: 'the woodshed', A7: 'the scale house', A8: 'the rope store', AW: 'the book shelf', A9: 'the tool rack', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
   C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash', D1: 'the market stalls', D2: 'the cobbler’s shop', D3: 'the school house', D4: 'the water tower', Q1: 'the quarry face', Q2: 'the stone scales', Q3: 'the quarry ramp',
   /* M3 seat (fresh review yard-m3-all): every level has a site, so every run ends, the plan opens and the opening names it */
-  K1: 'the sand box', K2: 'the toy shelf', K3: 'the little cart', K6: 'the swing', K7: 'the bench', K4: 'the bird house', K5: 'the garden steps',
+  K8: 'the sand pile', K1: 'the sand box', K2: 'the toy shelf', K3: 'the little cart', K6: 'the swing', K7: 'the bench', K4: 'the bird house', K5: 'the garden steps',
   D5: 'the shul steps', D6: 'the spice shop', D7: 'the fruit stand', W3: 'the mail box', W1: 'the post office', W2: 'the inn', R1: 'the milestone', R2: 'the road sign', R3: 'the toll house', R4: 'the weigh bridge',
   Q4: 'the stone sled', Q5: 'the cutting shed', Q6: 'the quarry office', Q7: 'the big pulley', Q8: 'the rock drill', Q9: 'the stone saw', X1: 'the pay table',
   X2: 'the order board', X3: 'the plan room', V1: 'the sharing tables', V2: 'the crate stacks', V3: 'the lime kiln', V4: 'the wagon line', V5: 'the long shed', V6: 'the great store',
@@ -227,7 +227,7 @@ function next() {
   else if (op === 'jump') W.wagonsIn([d[0]], [d[0]]);
   else if (op === 'part') W.wagonsIn([d[0]], [d[0]]);
   else if (op === 'which' || op === 'stretch') W.wagonsIn([d[0]], [op === 'which' ? null : d[0]]);
-  else if (op === 'has') W.wagonsIn([d[2], d[3], d[4]], [d[2], d[3], d[4]]);
+  else if (op === 'has') W.wagonsIn([d[2], d[3], d[4]], d[0] === 3 ? null : [d[2], d[3], d[4]]);   /* K8: no signs, he counts */
   else if (op === 'cmp') W.wagonsIn([d[0], d[1]], [d[0], d[1]]);
   else if (op === 'hop') W.wagonsIn([d[0], d[1]], [d[0], d[1]]);
   else if (op === 'div') W.wagonsIn([d[0] < 1000 ? d[0] : 0], [fmt(d[0])]);   /* the load to share; from 1,000 only its sign (a tower of cubes would stand behind the order card) */
@@ -591,7 +591,7 @@ function miss(it, el) {
   /* RULES 15 for the wagon taps and the read-it kinds: the world shows it, the line stays one sentence */
   const d = it.d, place = (n, a, b) => { const x = dig(a), y = dig(b); for (let p = 0; p < 3; p++) if (x[p] !== y[p]) return p; return -1; };
   if (op === 'cmp') { const p = Math.floor(d[0] / 1000) !== Math.floor(d[1] / 1000) ? 3 : place(0, d[0] % 1000, d[1] % 1000);   /* the thousands (cubes) are mask 3 */ if (p >= 0) { W.markPlace(0, p); W.markPlace(1, p); } W.relabel(d[0] >= d[1] ? 0 : 1, String(d[0] >= d[1] ? d[0] : d[1]), true); if (it.sent !== '=') W.rock((it.sent === '>') !== !!it.badPlace ? 0 : 1);   /* a wrong place rocks the wagon he picked (its sign was sent flipped) */ loadLine = it.badPlace ? 'Look left to right. The ' + it.badPlace + ' decide.' : d[0] + ' ' + a + ' ' + d[1] + ': ' + H.missSay(it, a); }
-  if (op === 'has') { [0, 1, 2].forEach(j => W.markPlace(j, d[0])); const r = [d[2], d[3], d[4]].map(String), k = r.indexOf(String(it.sent)); if (k >= 0) W.rock(k); W.relabel(r.indexOf(String(a)), String(a), true); loadLine = H.missSay(it, a); }
+  if (op === 'has') { [0, 1, 2].forEach(j => W.markPlace(j, d[0] === 3 ? 2 : d[0])); const r = [d[2], d[3], d[4]].map(String), k = r.indexOf(String(it.sent)); if (k >= 0) W.rock(k); W.relabel(r.indexOf(String(a)), String(a), true); loadLine = H.missSay(it, a); }
   if (op === 'order') { const ord = d.map((n, j) => j).sort((x, y) => d[x] - d[y]); W.reorder(ord); ord.forEach((j, k) => W.relabel(j, (k + 1) + ': ' + fmt(d[j]), true)); W.shot('wide'); loadLine = H.missSay(it, a); }
   if (op === 'which') { const s0 = String(d[0]); W.markPlace(0, 3 - s0.length + d[1]); loadLine = H.missSay(it, a); }
   if (op === 'div' || op === 'big') { W.rock(0); loadLine = H.missSay(it, a);

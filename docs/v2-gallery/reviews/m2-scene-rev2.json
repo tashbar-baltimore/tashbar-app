@@ -1,0 +1,70 @@
+{
+ "reviewer": "fresh agent",
+ "date": "2026-12-20",
+ "method": "Read est9.js, tran9.js, quad7.js, pv.js (plot, ineq), half.js and sky-bridges bank.js (ES, MV, MV2, QU, QU2) and game.js (keypad). Loaded each lesson in node with stubs and ran every item maker 40 times (est9: fit, near, tenth, low, pair, nearPad; tran9: slideP, flipP, halfP, quarterP, slidePad, slide, rule, flip, half, quarter, which, ang, plus every L cell on the grid; quad7: draw, rule, put, far, read, graph, sol, words, name, quad, dist), each key worked independently from the screen text or the drawn SVG: 0 wrong keys, all picks distinct. Big moments, hooks, oops, mixed worked by hand: all right. The tenth line: all 69 possible n checked, the key is always the tenth whose square is nearest n. Game levels: loaded bank.js and judged every ES, MV, QU item. Screenshots: shE/g8-math est9 and tran9 (1366 and 390), q7c/g6-math quad7 1366 (older words).",
+ "lessons": {
+  "g8-math/est9": {
+   "pass": true,
+   "notes": [
+    "Words, teach1 title and the Done line: 'Find the squares on each side.' In this lesson 'side' means the side of the floor ('How long is a side?', 'side about 5'), so this line reads wrong. Write: 'Find the square just below and the square just above.'",
+    "Words, low (check) and the oops fix: 'Fill in the whole number above.' / 'Fix it. The whole number below?' -> 'Which whole number goes in the box?'",
+    "Words, oops: the card reads '√50 is between 24 and 26 ?' (a space before the ?). Remove the space.",
+    "Words, near (we3, practice, big): 'Which square is 83 nearer?' -> 'Is 83 nearer 81 or 100? Tap that square.'",
+    "Words, teach2: the label '√50 ≈ 7' uses ≈ before it is taught. Add 'means about' the first time ('√50 ≈ 7: about 7').",
+    "Feel, near: the floor shows the k × k square and the empty ring, but the tiles left over are only in words ('2 tiles left over'). Lay the leftover tiles in the ring so he sees 2 laid against 17 still empty.",
+    "Feel, big: the five rooms are the practice again (lay, then nearer, 10 screens of the same two acts). Give one room a turn (for example room 5 to a tenth, or 'he has 70 tiles: will an 8 × 8 floor fit?').",
+    "Feel, tenth (we4, practice, check): the floor stays still while he taps tenths. Optional: show v × v on the floor label or edge as he taps."
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 3,
+    "teach": 4,
+    "answers": 5,
+    "pair": 4
+   }
+  },
+  "g8-math/tran9": {
+   "pass": false,
+   "notes": [
+    "Fixed since rev1: the piece is an L, so a flip, a half turn and a quarter turn now look different on the floor; big step 4 ('Moves 2 and 3 make one flip. Over which axis?') is true and its key (the y-axis) is right.",
+    "MUST FIX, words, big step 5: 'What is angle C′ now?' with 'A triangle tile has angles of 90° and 35°. Reb Yehuda turns it.' Angle C is never named, and the floor tiles are squares. Write: 'A triangle tile has angle A = 90° and angle B = 35°. Reb Yehuda turns it. What is angle C now?'",
+    "MUST FIX, words, mixed: 'Fill in the whole number below.' (asked in rev1, still there) -> 'Which whole number goes in the box?'; 'Fill in the top.' -> 'What number goes on top?'",
+    "MUST FIX, words, oops: 'Over the x-axis. What went wrong?' (asked in rev1, still there) -> 'Dovid flipped (3, 2) over the x-axis. What went wrong?'",
+    "Words, Done line: 'Slide: add. Flip: one sign. Half turn: both signs.' -> 'Slide: add or take away. Flip: change one sign. Half turn: change both signs.'",
+    "Feel, big steps 4 and 5: the floor is bare. On step 4 show the L before move 2 and after move 3 (the why line says 'Look: the L faces the other way', but there is nothing to look at). On step 5 the triangle tile does not appear anywhere.",
+    "Feel, we4 and the check's which item: still a code-drawn triangle on a small grid beside a bare floor. Use the L on the floor (blue L and red L) for 'Which move takes blue to red?'.",
+    "Tidy: the file header still says 'Big moment: Zeidy's five-move puzzle'."
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 2,
+    "teach": 4,
+    "answers": 5,
+    "pair": 4
+   }
+  },
+  "g6-math/quad7": {
+   "pass": false,
+   "notes": [
+    "Fixed since rev1: far says '1 step', dist keeps c in -4..4 (dots stay on the grid), the Done line is plain, QU now names the point after a move and says 'Type 1 for I, 2 for II ...'.",
+    "MUST FIX, pair (bank.js X.QU, the move cards): 3 of the 6 move cards have a negative answer: '(3, −1), left 7 → ({in}, −1)' = −4, '(1, 4), down 7 → (1, {in})' = −3, '(2, 4), down 7 → (2, {in})' = −3. The Sky Bridges keypad has only 0-9 (game.js panel()), so on a typed turn he can never build these beams, and a beam of −4 means nothing. Their slips are negative too (−11, −9, −13 on the other three cards), so Who's right? / Pick the beam / Check the beam can show a negative beam. Fix: put the minus in the card as NS does ('(3, −1), left 7 → (−{in}, −1)', answer 4), or choose moves that land on a positive number, and make every slip a positive whole number.",
+    "Words, STORY (rule, words): 'The ring toss line is at most 3 meters away.' (asked in rev1, still there): it is not clear what x is. -> 'A boy stands at least 3 meters from the ring toss.'",
+    "Words, words item: 'Which one says it? x is the number.' -> 'Which one matches the rule?'",
+    "Feel: the inequality half (draw, rule, the big step 5 cash-box rule) is still on a number line under a bare yard, and on big step 5 the booths he placed vanish from the yard. Put the rule on the scene (a sign at the gate with the number line) or write a look.why for why the line stays off the yard.",
+    "Feel: the 'Booths up' bar (12 slots) is full by big step 2, so the scene stops growing for the big moment. Give it more slots or grow it more slowly."
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 3,
+    "teach": 4,
+    "answers": 5,
+    "pair": 2
+   }
+  }
+ },
+ "verdict": {
+  "g8-math/est9": "pass",
+  "g8-math/tran9": "fail (words 2: big step 5 angle C is never named, and two rev1 word fixes were not made)",
+  "g6-math/quad7": "fail (pair 2: three QU cards need a negative typed answer, which the keypad cannot make)"
+ }
+}

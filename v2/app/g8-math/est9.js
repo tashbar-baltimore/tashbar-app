@@ -33,8 +33,9 @@
     var G = o.G, c = 80 / G, h = '', at = function (i, j, w) { return 'left:' + (10 + j * c) + '%;top:' + (10 + i * c) + '%;width:' + (w || c) + '%;height:' + (w || c) + '%'; };
     h += '<div style="position:absolute;' + at(0, 0, 80) + ';border:2px dashed rgba(255,255,255,.55);border-radius:4px;pointer-events:none"></div>';
     for (var i = 0; i < o.r; i++) for (var j = 0; j < o.r; j++) h += '<img src="' + TILE + '" alt="" style="position:absolute;' + at(i, j) + ';pointer-events:none">';
-    if (o.ring) for (var q = 0; q <= o.r; q++) { [[o.r, q], [q, o.r]].forEach(function (p, z) { if (z && q === o.r) return;
-      h += '<div style="position:absolute;' + at(p[0], p[1]) + ';box-sizing:border-box;border:3px dashed #ffd23f;background:rgba(255,210,63,.18);pointer-events:none"></div>'; }); }
+    if (o.ring) { var put = 0; for (var q = 0; q <= o.r; q++) { [[o.r, q], [q, o.r]].forEach(function (p, z) { if (z && q === o.r) return;
+      h += put++ < (o.extra || 0) ? '<img src="' + TILE + '" alt="" style="position:absolute;' + at(p[0], p[1]) + ';pointer-events:none;outline:3px solid #ffd23f;outline-offset:-3px">'   /* a left-over tile, laid toward the next square */
+        : '<div style="position:absolute;' + at(p[0], p[1]) + ';box-sizing:border-box;border:3px dashed #ffd23f;background:rgba(255,210,63,.18);pointer-events:none"></div>'; }); } }
     if (o.lab) h += '<div style="position:absolute;left:10%;top:' + (10 + Math.max(o.r + (o.ring ? 1 : 0), 1) * c + 1) + '%;font-weight:900;font-size:clamp(14px,2.2vw,22px);line-height:1.1;color:#fff;text-shadow:0 0 4px #2a1a08,0 0 2px #2a1a08">' + o.lab + '</div>';
     if (o.tap) for (var a = 0; a < G; a++) for (var b = 0; b < G; b++) h += '<button data-sq="' + a + ',' + b + '" aria-label="corner ' + (Math.max(a, b) + 1) + '" style="position:absolute;' + at(a, b) + ';background:transparent;border:0;padding:0;cursor:pointer"></button>';
     if (o.pick) { h += '<button data-pk="small" aria-label="the ' + o.r + ' by ' + o.r + ' square" style="position:absolute;' + at(0, 0, o.r * c) + ';background:transparent;border:0;cursor:pointer;border-radius:6px"></button>';
@@ -66,7 +67,7 @@
       why: o.n + ' is ' + a + ' more than ' + o.k * o.k + ', and ' + b + ' less than ' + (o.k + 1) * (o.k + 1) + '. Nearer ' + (a < b ? o.k * o.k : (o.k + 1) * (o.k + 1)) + ', so √' + o.n + ' is nearer <b>' + o.near + '</b>.' };
     it.draw = function (sc, head, finish, quiet) {
       PV.show(sc, head + STAGE.say(it.say) + it.show + (quiet ? '' : Bs(o.k * o.k + ' < ' + o.n + ' < ' + (o.k + 1) * (o.k + 1))) + '<div class="runline" id="rl">' + (quiet ? '' : a + (a === 1 ? ' tile' : ' tiles') + ' left over. ' + b + (b === 1 ? ' place' : ' places') + ' still empty.') + '</div>');
-      floor({ G: sizeG(o.k), r: o.k, ring: true, pick: true, lab: o.k + ' × ' + o.k + ' = ' + o.k * o.k + ' · ' + (o.k + 1) + ' × ' + (o.k + 1) + ' = ' + (o.k + 1) * (o.k + 1) }); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      floor({ G: sizeG(o.k), r: o.k, ring: true, extra: a, pick: true, lab: o.k + ' × ' + o.k + ' = ' + o.k * o.k + ' · ' + (o.k + 1) + ' × ' + (o.k + 1) + ' = ' + (o.k + 1) * (o.k + 1) }); if ($('#pvsc')) $('#pvsc').classList.add('asking');
       $$('[data-pk]').forEach(function (b2) { b2.onclick = function () { var v = b2.dataset.pk === 'small' ? o.k : o.k + 1; finish(v === o.near, v, b2, it.why); }; }); };
     it.auto = function (wrong) { var small = (o.near === o.k) !== !!wrong; $('[data-pk="' + (small ? 'small' : 'big') + '"]').click(); };
     return it;
@@ -101,7 +102,7 @@
     tenth: function () { return tenth(tenthN()); },
     /* the whole number below (or above), written */
     low: function () { var o = nsq(2, 13), up = kb(2, 'lo');
-      return { kind: 'pad', n: up ? o.k + 1 : o.k, max: 2, say: up ? 'Fill in the whole number above.' : 'Fill in the whole number below.', show: Bs(up ? o.k + ' < √' + o.n + ' < ' + Q : Q + ' < √' + o.n + ' < ' + (o.k + 1)), short: '√' + o.n + (up ? ' above' : ' below'),
+      return { kind: 'pad', n: up ? o.k + 1 : o.k, max: 2, say: 'Which whole number goes in the box?', show: Bs(up ? o.k + ' < √' + o.n + ' < ' + Q : Q + ' < √' + o.n + ' < ' + (o.k + 1)), short: '√' + o.n + (up ? ' above' : ' below'),
         why: o.k * o.k + ' < ' + o.n + ' < ' + (o.k + 1) * (o.k + 1) + '. So ' + o.k + ' < √' + o.n + ' < ' + (o.k + 1) + ': <b>' + (up ? o.k + 1 : o.k) + '</b>.' }; },
     /* which two? the right pair, the pair below or above, or the halving slip */
     pair: function () { var o = nsq(3, 13), h = Math.floor(o.n / 2), slips = [pr(o.k - 1), pr(o.k + 1), (h - 1) + ' and ' + (h + 1)].filter(function (s) { return s !== pr(o.k); }).sort(function () { return Math.random() - .5; }).slice(0, 2);
@@ -122,7 +123,7 @@
   /* "I do" on the floor: each step { line, r, ring, lab } shows, one after another */
   var demo = function (sc, title, G, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; floor({ G: G, r: 0 });
-    var step = function () { if (k >= steps.length) { PV.next('Next', function () { PV.go(); }); return; } var o = steps[k++]; floor({ G: G, r: o.r, ring: o.ring, lab: o.lab });
+    var step = function () { if (k >= steps.length) { PV.next('Next', function () { PV.go(); }); return; } var o = steps[k++]; floor({ G: G, r: o.r, ring: o.ring, extra: o.extra, lab: o.lab });
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1700); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
@@ -141,7 +142,7 @@
     PV.ask(sc, { kind: 'pad', n: 81, max: 2, say: 'Warm-up! What is it?', show: Bs('9² = ' + Q), short: '9²', why: '9 × 9 = <b>81</b>.' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: between two', run: function (sc) {
-    demo(sc, 'Find the <em>squares</em> on each side.', 9, [
+    demo(sc, 'Find the <em>square numbers</em> below and above.', 9, [
       { line: '50 tiles. Lay the biggest square.', r: 0 },
       { line: '7 × 7 = 49 tiles. It fits!', r: 7, lab: '7 × 7 = 49' },
       { line: '8 × 8 needs 64. Too many.', r: 7, ring: true, lab: '8 × 8 = 64' },
@@ -149,9 +150,9 @@
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: which is nearer?', run: function (sc) {
     demo(sc, 'Which square is <em>nearer</em>?', 9, [
-      { line: '50 is 1 more than 49.', r: 7, lab: '50 − 49 = 1' },
-      { line: '50 is 14 less than 64.', r: 7, ring: true, lab: '64 − 50 = 14' },
-      { line: '49 is nearer. So √50 is nearer 7.', r: 7, ring: true, lab: '√50 ≈ 7' }]);
+      { line: '50 is 1 more than 49.', r: 7, ring: true, extra: 1, lab: '50 − 49 = 1' },
+      { line: '50 is 14 less than 64.', r: 7, ring: true, extra: 1, lab: '64 − 50 = 14' },
+      { line: '49 is nearer. So √50 is nearer 7.', r: 7, ring: true, extra: 1, lab: '√50 is nearer 7' }]);
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: to a tenth', run: function (sc) {
     G4.worked(sc, 'Get closer: try a <em>tenth</em>.', [Bs('√20: between 4 and 5'), Bs('4.5 × 4.5 = 20.25'), Bs('4.4 × 4.4 = 19.36'), Bs('√20 ≈ 4.5')],
@@ -178,7 +179,7 @@
     PV.ask(sc, G4.shuf({ kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.avrumi, 'Avrumi', '√50 is between 24 and 26 ?'),
       opts: ['He halved 50. Find the squares: 49 and 64.', 'He should double 50 to 100 and use 10.', 'Nothing. 25 is half of 50, so it is right.'], right: 0, n: 'halved',
       why: '25 × 25 = 625, far past 50. A root times itself makes the number.', pay: 'Squares, not halves!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 7, max: 2, say: 'Fix it. The whole number below?', show: Bs(Q + ' < √50 < 8'), short: 'fix', why: '49 < 50: <b>7</b>.' }, 'learn', PV.go);
+      PV.ask(sc, { kind: 'pad', n: 7, max: 2, say: 'Fix it. Which number goes in the box?', show: Bs(Q + ' < √50 < 8'), short: 'fix', why: '49 < 50: <b>7</b>.' }, 'learn', PV.go);
     });
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
@@ -191,7 +192,7 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Find the <em>squares</em> on each side.', pic: PIC.done, alt: PIC.doneAlt, title: 'Your square floors', home: 'Find √40 without a calculator. Check it with one.' }, bx);
+  G4.done(S, { say: 'Find the <em>square numbers</em> below and above.', pic: PIC.done, alt: PIC.doneAlt, title: 'Your square floors', home: 'Find √40 without a calculator. Check it with one.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, tall: true,
     /* every tile he lays right stacks up along the floor's two sides */
     grows: { pieces: [TILE], size: 6, n: 24, at: (function () { var a = []; for (var i = 0; i < 12; i++) a.push([4.5, 5 + i * 8.2]); for (var j = 0; j < 12; j++) a.push([95.5, 5 + j * 8.2]); return a; })() } },
