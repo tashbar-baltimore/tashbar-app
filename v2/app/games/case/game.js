@@ -198,6 +198,7 @@ function paper(it) {
   const tap = it.kind === 'spot' || it.kind === 'multi';
   let html = words(it.text).map((w, i) => {
     const glow = (it.kind === 'fix' || it.kind === 'type') && i === it.glow;
+    if (w === '/') return '<span class="cf-w cf-br" data-i="' + i + '" hidden></span><br>';   /* a poem's next line (G545) */
     return tap ? '<button class="cf-w" data-i="' + i + '">' + esc(w) + '</button>' : '<span class="cf-w' + (glow ? ' glow' : '') + '" data-i="' + i + '">' + (glow && it.kind === 'type' ? '<em id="built">' + esc(w) + '</em>' : esc(w)) + '</span>';
   }).join(' ');
   return '<p class="cf-text">' + html.replace(/_{2,}/g, '<span class="cf-gap" id="gap">?</span>') + '</p>';
