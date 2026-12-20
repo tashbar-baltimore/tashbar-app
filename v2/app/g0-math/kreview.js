@@ -17,16 +17,16 @@
   /* the booths: each a job he learned this year */
   var count = function () { return G1M.count(R(4, 10), 'How many? Count them.'); };
   var rest = function () { var a = R(1, 4); var it = G1M.add(a, 5 - a, '5 in all. ' + a + (a === 1 ? ' is' : ' are') + ' in. Put the rest.', a + ' and <b>' + (5 - a) + '</b> make 5.');
-    it.n = 5 - a; it.cue = ''; it.qsay = 'How many did you put?'; it.miss = false; it.short = 'rest 5 ' + a; return it; };
+    it.n = 5 - a; it.cue = ''; it.qsay = 'How many more make 5?'; it.miss = false; it.short = 'rest 5 ' + a; return it; };
   var hop = function () { var a = R(2, 7), k = R(1, 3); return { kind: 'nline', from: a, by: k, max: 10, say: 'Hop is on ' + a + '. Hop ' + k + '. Where does he land?', n: a + k, short: a + ' hop ' + k, why: 'Count on: <b>' + (a + k) + '</b>.' }; };
   var after = function () { var a = R(2, 9), back = R(0, 1) === 1;
     return back ? { kind: 'pad', n: a - 1, max: 2, say: 'What comes just before ' + a + '?', show: BG('?, ' + a), short: 'before ' + a, why: 'Count back one: <b>' + (a - 1) + '</b>.' }
       : { kind: 'pad', n: a + 1, max: 2, say: 'What comes just after ' + a + '?', show: BG(a + ', ?'), short: 'after ' + a, why: 'Count on one: <b>' + (a + 1) + '</b>.' }; };
   var most = function () { var v = shuf([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3).sort(function (x, y) { return y - x; });
-    return { kind: 'compare', say: 'Which number is the most?', opts: v, right: 0, n: String(v[0]), short: 'most of ' + v.join(', '), why: 'Count up. <b>' + v[0] + '</b> comes last, so it is the most.' }; };
+    return { kind: 'compare', say: 'Which number is the biggest?', opts: v, right: 0, n: String(v[0]), short: 'most of ' + v.join(', '), why: 'Count up. <b>' + v[0] + '</b> comes last, so it is the biggest.' }; };
   var teen = function () { var k = R(1, 9); return { kind: 'pad', n: 10 + k, max: 2, say: '10 and ' + k + ' more. How many?', show: '<div style="text-align:center">' + dots(10, '#1f6feb') + '<br>' + dots(k) + '</div>', short: '10 and ' + k, why: '10 and ' + k + ' is <b>' + (10 + k) + '</b>.' }; };
   /* which job is it? he names the kind of question before he does it */
-  var JOBS = [['How many apples?', 'Count them.'], ['Which number is the most?', 'Compare them.'], ['What comes just after 6?', 'Count on one.']];
+  var JOBS = [['How many apples?', 'Count them.'], ['Which number is the biggest?', 'Compare them.'], ['What comes just after 6?', 'Count on one.']];
   var kind = function (j) { j = j == null ? R(0, 2) : j; var o = [JOBS[j][1]].concat(JOBS.filter(function (x, i) { return i !== j; }).map(function (x) { return x[1]; }));
     return { kind: 'pick', say: 'Listen. ' + JOBS[j][0] + ' What is the job?', show: BG(JOBS[j][0]), opts: o, right: 0, n: JOBS[j][1], short: 'job ' + j, why: '"' + JOBS[j][0] + '" Job: <b>' + JOBS[j][1] + '</b>' }; };
   var I = { c: count, r: rest, h: hop, a: after, m: most, t: teen, k: function () { return kind(); } };
@@ -50,8 +50,8 @@
     PV.ask(sc, { kind: 'pad', n: 3, max: 1, say: 'Warm-up! How many in the red box?', show: '<div style="text-align:center;background:#f6e6c8;border:3px solid #e03a33;border-radius:12px;padding:8px;display:inline-block">' + dots(3) + '</div>', short: 'red box 3', why: 'Count the red box: <b>3</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) { PV.ask(sc, rest(), 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: what is the job?', run: function (sc) {
-    G4.worked(sc, 'First ask: <em>what is the job?</em>', [BG('How many?'), BG('Which is the most?'), BG('What comes after?')],
-      ['How many? Count them.', 'Which is the most? Compare them.', 'What comes after? Count on one.'], 'The words tell the job.');
+    G4.worked(sc, 'First ask: <em>what is the job?</em>', [BG('How many?'), BG('Which is the biggest?'), BG('What comes after?')],
+      ['How many? Count them.', 'Which is the biggest? Compare them.', 'What comes after? Count on one.'], 'The words tell the job.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: teen numbers', run: function (sc) {
     G4.worked(sc, 'A teen is <em>10 and some more</em>.', [dots(10, '#1f6feb'), dots(3), BG('10 and 3 is 13')],
@@ -72,7 +72,7 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var BIG = [function () { var it = count(); it.say = 'Booth 1: count them.'; it.pay = 'Counted!'; return it; },
     function () { var it = after(); it.say = 'Booth 2: ' + it.say; it.pay = 'In order!'; return it; },
-    function () { var it = most(); it.say = 'Booth 3: which is the most?'; it.pay = 'The most!'; return it; },
+    function () { var it = most(); it.say = 'Booth 3: which is the biggest?'; it.pay = 'The biggest!'; return it; },
     function () { var it = rest(); it.say = 'Booth 4: put the rest to 5.'; it.pay = '5!'; return it; },
     function () { var it = teen(); it.say = 'Booth 5: ' + it.say; it.pay = 'A teen number!'; return it; }], bi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Five booths', run: function bigRun(sc) {
@@ -85,7 +85,7 @@
     var tn = R(0, 1) === 1, k = R(2, 8), a = R(1, 3);
     PV.ask(sc, { kind: 'pick', say: tn ? 'Eli says ' + k + '. What went wrong?' : 'Eli says ' + a + ' in all. What went wrong?',
       show: (tn ? '<div style="text-align:center">' + dots(10, '#1f6feb') + '<br>' + dots(k) + '</div>' : '<div style="text-align:center">' + dots(a) + dots(5 - a, '#ffc814') + '</div>') + G4.oopsShow(PIC.eli, 'Eli', (tn ? k : a) + '!'),
-      opts: ['He left out the ten.', 'He counted only red.', 'Nothing. It is right.'], right: tn ? 0 : 1, n: tn ? 'left out 10' : 'one part',
+      opts: [tn ? 'He left out the ten.' : 'He counted only red.', 'He counted one dot two times.', 'Nothing. It is right.'], right: 0,   /* one right choice in each case (review K1M-C: in the teen case 'only red' was right too) */ n: tn ? 'left out 10' : 'one part',
       why: tn ? '10 and ' + k + ' is <b>' + (10 + k) + '</b>.' : a + ' and ' + (5 - a) + ' make <b>5</b>.', pay: tn ? 'Do not forget the 10!' : 'Count both parts!' }, 'learn', function () {
       PV.ask(sc, teen(), 'learn', PV.go);
     });

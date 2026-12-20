@@ -106,7 +106,10 @@ module.exports = async function (browser) {
           for (let j = 0; j < g.length; j++) for (let c = 0; c < g[j]; c++) await pg.click('.yd-pm[data-k="' + ks[j] + '"][data-d="1"]'); }
         else if (it.op === 'div') { const r = String(B.judge(it.lv, it.i, '').right).split(' R ');   /* he writes how many each, then what is left */
           for (let j = 0; j < 2; j++) { await pg.click('.yd-pile[data-i="' + j + '"]'); for (const c of r[j]) await pg.click('.yd-key[data-k="' + c + '"]'); } }
-        else if (it.op === 'big') { for (const c of String(B.judge(it.lv, it.i, '').right)) await pg.click('.yd-key[data-k="' + c + '"]'); }   /* The Big Numbers: he writes it on the slip */
+        else if (it.op === 'big') { const cols = await pg.$('.yd-cols'), r = String(B.judge(it.lv, it.i, '').right).replace(/\D/g, '');   /* M5/M6 (seat M3): a column board, filled from the ones column left */
+          if ((it.lv === 'M5' || it.lv === 'M6') && !cols) out.fails.push('Yard taps ' + lv + ': no column board');
+          for (const c of (cols ? r.split('').reverse() : r.split(''))) await pg.click('.yd-key[data-k="' + c + '"]');
+          if (cols && await pg.evaluate(() => (document.querySelector('#slot') || {}).textContent.replace(/\D/g, '')) !== r) out.fails.push('Yard taps ' + lv + ': the column board did not make ' + r); }   /* The Big Numbers: he writes it on the slip */
         else if (it.op === 'order') { for (const v of String(B.judge(it.lv, it.i, '').right).split(', ')) await pg.keyboard.press(String(it.d.map(String).indexOf(v) + 1)); }   /* the wagons, smallest first */
         else if (it.lv === 'D5') { const k = it.d[1] - it.d[0];   /* count up: blocks and beams on until the wagon holds the second number */
           for (let c = 0; c < k % 10; c++) await pg.click('.yd-pm[data-k="o"][data-d="1"]'); for (let c = 0; c < Math.floor(k / 10); c++) await pg.click('.yd-pm[data-k="t"][data-d="1"]'); }

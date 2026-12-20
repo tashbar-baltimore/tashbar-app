@@ -1,0 +1,238 @@
+{
+ "batch": "K1M-C",
+ "reviewer": "fresh agent for seat M1, built none of it",
+ "date": "2026-12-20",
+ "how": "Read docs/v2-math/REVIEW-HOW.md and all of v2/app/g0-math/{count10,num05,num610,order10,more10,parts5,sort,kreview,miss,where}.js with the helpers (g1m.js, g4.js) and the pv.js kinds they use (tenf, scat, nline, pick/who/compare shuffling, rank, findall, sort). Worked every item maker by hand for range, one right choice and a why that matches. Checked the nline strip math in pv.js (lo, max) for every hop item, and simulated more10's tray widths 20,000 times. Played: STDAUDIT ... G2ONLY=<all 10> run-test.js v2/tests/g2-math-pv.js -> FAILS 0, OKS 10, each reaches Done at 1366 with 3 stars (FAST mode; the 390 misses run was not part of this run). mistakes.js g0-math: 23 lessons, 0 found. audit.py on the run: all 10 meet every rule except the independent review (miss and where already pass).",
+ "lessons": {
+  "g0-math/count10": {
+   "verdict": "Fail",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 1,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [
+    "Mixed review, the nline item: a = R(3, 8) and k = R(2, 3), so a = 8, k = 3 (about 1 run in 12) asks 'Hop is on 8. Hop 3.' The answer 11 is past Kindergarten's 10 and is not on the strip: with max: 10 pv.js draws 0-10, so the right answer cannot be tapped."
+   ],
+   "notes": [
+    "Mixed 1 (wrong answer): make the hop fit: k = R(2, Math.min(3, 10 - a)), or a = R(3, 7).",
+    "Words 3: put() is G1M.add(0, n), so while he places counters the run line reads '0 and 3 more ... 0 and 8 more'. A K boy who has not met adding hears 'zero and eight more'. Give put() its own line (e.g. it.miss or a count line 'You put 3') or set the run line to the count only.",
+    "Practice 3: in put() the keypad only opens when exactly n are placed and a 4th-too-many tap says 'That is n more already', so the frame does the counting for him. Let him over- or under-fill and check, or open the keypad on any tap."
+   ]
+  },
+  "g0-math/num05": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Words 3: the same put() run line as count10: '0 and 2 more' while he places plums (G1M.add(0, n)). Show the count only ('You put 2') in a lesson where adding is not taught."
+   ]
+  },
+  "g0-math/num610": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "g0-math/order10": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Words 3: teach2 end line 'Say the numbers you count first, first.' is hard to follow. Say 'The number you say first when you count goes first.' or 'Smallest first.'",
+    "Small: the oops follow-up is before(a + 2) for both slips; for 'left out' ask for the missing stone itself (it is a + 2, shown as the gap)."
+   ]
+  },
+  "g0-math/more10": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Practice 3 / Mistakes 3: the lesson teaches 'long is not more', but ROW caps the gap at (280/n - 20)/2, so 8 rolls are always spread wide. Played 20,000 times: the longest tray is the most in 70% of most() items and the shortest is the fewest in 80% of fewest() items, so 'pick the longest' mostly works. Deal the gaps so the right tray is the shortest (most) or longest (fewest) at least half the time, or cap n at 7.",
+    "Practice 3: oneMore(n) is G1M.add(0, n + 1): he taps until the frame stops him at n + 1 ('That is 7 more already') and the run line reads '0 and 7 more'. Start with n counters and ask him to put 1 more (G1M.add(n, 1, ...)), which is the real 'one more' move."
+   ]
+  },
+  "g0-math/parts5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Words 3 / Check 3: rest() has qsay 'How many did you put?'. In the check (quiet) the counters are already in, the say line is only that, and '5 in all' is never said, so 'did you put' is wrong for him. Use qsay like '5 in all. How many yellow?' or 'How many more make 5?'.",
+    "Small: in learn mode the run line 'a and b more' shows the answer before the keypad opens; the keypad opens with no ask. Add 'How many did you put?' as the line when the pad shows."
+   ]
+  },
+  "g0-math/sort": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Words 3: review2 'Which number is the most?' - a number is not 'the most'. Say 'Which number is the biggest?' (the why line can stay 'comes last when you count')."
+   ]
+  },
+  "g0-math/kreview": {
+   "verdict": "Fail",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [
+    "What went wrong? (teen case, tn = true): the picture is 10 blue dots and k red dots, Eli says k, right = 'He left out the ten.' But 'He counted only red.' is also true (he counted only the red dots), and we2 in this lesson explains the same slip as 'Eli counted only the red.' Two choices are right."
+   ],
+   "notes": [
+    "Mistakes 1 (wrong answer): in the teen case make the second slip false, e.g. options 'He left out the ten.', 'He counted one dot two times.', 'Nothing. It is right.' and in the parts case Eli says 6 for the twice slip; or draw the teen's ones in blue too so 'only red' cannot fit.",
+    "Words 3 / Check 3: rest() in the check set has qsay 'How many did you put?' with the counters already in and '5 in all' not said (same as parts5). most() 'Which number is the most?' should be 'the biggest'."
+   ]
+  },
+  "g0-math/miss": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Checked the new gapPick slips: [+1,-1], [+1,+2], [-1,-2] around v (v >= 9 on every row, so v - 2 >= 0 always); the three cards are always different, exactly one fits, and the right card is the smallest, middle or biggest at random. Rows stay 11-20 (up: 8-16 start, gap 1-3; down: 15-20 start, gap 1-3). Big row GAPS 12, 14, 15, 17, 19 each has a filled neighbour before it."
+   ]
+  },
+  "g0-math/where": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Checked the new labels '↑ above ↑', '↓ below ↓', '↔ beside', '→between←': close in length, the arrow shows the word, and 'beside' is never offered with 'between' (blue between two reds is beside them too). Every where() and show() item has exactly one right answer.",
+    "Pictures 3: all play is a shelf grid of a red and a blue dot that stand for the jam jar and Hop; the boy must remember that from the hook. Put a small Hop and jam-jar picture from art/ (g1-cast-hop.webp is in the catalog) in the cells, or at least show the key 'red = jam, blue = Hop' on each ask."
+   ]
+  }
+ },
+ "verdict": "8 PASS (num05, num610, order10, more10, parts5, sort, miss, where: 0 wrong answers, no score below 3); 2 FAIL with one wrong answer each: count10 (mixed hop item can land on 11, off the 0-10 strip) and kreview (What went wrong? teen case has two right choices). Fix those two items and they pass; the 3s are listed with the line to change."
+}
