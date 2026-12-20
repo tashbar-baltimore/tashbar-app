@@ -15,6 +15,7 @@ Session: session_01XZmJ1f9wT8uuWy1pRr3bZT · lock `claude/claim-math-finish-L-K1
 - Next unit: K counting (13 lessons opening the finished K Numbers games: look5, say10, count10, num05, num610, order10, more10, parts5, parts, which, next, kreview; sort opens K Shapes). World picked: `g1-treehouse-village-bg` (open grass, ladders). K rules: every line spoken, big pictures, at most 8 practice items. Then the rest of K (`g0-math`) and the other Grade 1 strands (count20, tens1-4, pv1, addt, takt, tenml, add3n, eqs, cmp, story, coins, clock, meas, shp, half, graph), one unit at a time, each with one world.
 
 ## Decisions
+- HoS 2026-12-20 (in chat): examples need not be Jewish or themed; regular, everyday things (apples, ducks, stars) are fine when easier or better. The K counting world (kworld.js) is a picnic on blankets in the treehouse village.
 - One world for unit 1: the sukkah yard (`g1-sukkah-yard-bg`), each lesson a different act in it (frev keeps its chain on the sukkah wall).
 - A lesson's own act is `it.draw` + `it.auto` (drawn: 1) on `#pvspots`; its "watch me" is a small local demo; `L.reteach` names its screens `teach9` / `we9` (the test robot reads the screen name).
 - The check shows the one "what to tap" line too (an instruction, not a hint).
