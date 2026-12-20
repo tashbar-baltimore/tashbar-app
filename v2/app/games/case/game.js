@@ -311,7 +311,7 @@ function showOnPaper(it, rv) {
   document.querySelectorAll('.cf-stamp').forEach(b => { if (same(b.dataset.a, rv.right)) b.classList.add('right'); });
   /* HIS stamp goes on the note first, struck in red, then the right one in gold (CASE-GDIR-1 review: what he did and the fix, in one place) */
   const his = hisStamp(it, rv);
-  if (rv.kind === 'pick') { const g = $('#gap'); if (g) { g.classList.add('bad'); if (his) g.innerHTML = strike(gapText(his), gapText(rv.right)); setTimeout(() => { g.classList.remove('bad'); g.textContent = gapText(rv.right); g.classList.add('fixed', 'pop'); }, 1100); } return; }
+  if (rv.kind === 'pick') { const g = $('#gap'); if (g) { g.classList.add('bad'); if (his) g.innerHTML = his === 'No mark' ? '<s>No mark</s> ' + esc(rv.right) : strike(gapText(his), gapText(rv.right)); setTimeout(() => { g.classList.remove('bad'); g.textContent = gapText(rv.right); g.classList.add('fixed', 'pop'); }, 1100); } return; }
   const a = words(rv.shown), b = words(rv.fixed);
   if (rv.shown === rv.fixed) { const p = $('#paper'); if (p) p.classList.add('clean'); return; }   /* it was clean: the paper glows clean, the Clean stamp glows */
   const els = [...document.querySelectorAll('#paper .cf-w')];
