@@ -1,0 +1,50 @@
+{
+ "batch": "M5-REV3",
+ "game": "Market Street",
+ "reviewer": "fresh agent, built none of it and wrote no earlier review",
+ "date": "2026-12-20",
+ "kind": "GDIR re-score, all 10",
+ "how": "Read GREAT-GAMES.md, m5-rev2-market.json and its to_reach_4; read all of bank.js and the HOW table, howKey, usesPad, run/road (dusk, tower), right/miss, trick and end of game.js. Worked every errand kind by hand, including jug, jugfill, jugmore, heavy, qpay, qcount, sname2, graphall and change (countUp traced for 26, 37, 43, 55, 62, 85 and 25). Ran node docs/v2-all/program/game-mistakes.js: market 17 levels, 1020 items, G0b 2 (m2-cap 7 of 60, m2-final 2 of 60: the heavy errand has 2 choices). Did not rerun the browser tests; looked at 36 screens of the s10 play-through: 1366x768 m2-cap opening, jug, jugmore, miss, how, rush (jug quart to pint), payoff, end; m2-final opening, smake, tset miss, rush (rcut); m2-final payoff; k1-final opening, rush (put); m2-coins qpay how; m2-shapes how; m2-graph barset (1 apple); m2-change how; m2-clock tset 5:25 and tset5 how; k-long title; c-graph how; ring map. 390x844 m2-cap jug, jugmore, miss, how; m2-final opening, tset, miss; m2-coins qpay how; m2-shapes how; m2-change pay; k1-final tread (pad); m2-graph barset.",
+ "wrong_answers": [
+  "RULE (game-mistakes G0b, RULES 12): the milk stall's heavy errand ('Weigh a pumpkin. Which unit fits?') has only 2 choices (grams / kilograms or ounces / pounds): 7 of 60 m2-cap items and 2 of 60 m2-final items. Fix in bank.js heavy(): three choices with one right, e.g. shuf([unit, other unit of the same system, 'cups']) with the why 'Cups measure milk, not weight.' for cups; or make it an action (set the pumpkin on the kilogram scale or the gram scale, with the cup measure as the third).",
+  "HOW TO DO IT (game.js howKey): sname2 is keyed on 'quadrilateral' being one of the 3 choices, but for a triangle, pentagon or hexagon the two wrong names are drawn from 3, so 1 sname2 errand in 6 has no 'quadrilateral' and gets the Grade 1 How ('4 the same is a square', '2 long and 2 short is a rectangle'). Fix: set l2: true in bank.js sname2() and key howKey on e.l2 (e.kind === 'sname' && e.l2 ? 'sname2').",
+  "WORDS (game.js line 404, jug miss line): '1 pint is 2 cups. Add one for each.' tells him to add 1, the opposite of the How ('2 + 2 + 2'). Fix: line = '1 ' + e.from + ' is ' + per + ' ' + JS[e.to] + '. Add ' + per + ' for each ' + e.from + '.'",
+  "WORDS (bank.js m2-cap does): 'pick pounds or kilograms' pairs two heavy units from two systems; the errand is ounces or pounds, grams or kilograms. Fix: 'measure in cups, pints and quarts, and pick the weight unit that fits'.",
+  "WORDS (minor, bank.js jugmore why): '3 cups is 3 cups.' Fix: skip the cup side's restatement ('3 cups. 2 pints is 4 cups. 4 cups is more.').",
+  "PROGRESS (still open from REV1 and REV2): with 2 misses the payoff shows one gold and one grey star (two slots) while the end card shows 2 gold of 3 (seen m2-cap and m2-final at 1366). Fix: the payoff calls S.finish(stars) with the same 3-slot stars as the end card."
+ ],
+ "great_scores": {
+  "1 story": 4,
+  "2 suspense": 3,
+  "3 movement": 4,
+  "4 graphics": 4,
+  "5 feel": 4,
+  "6 mistakes": 4,
+  "7 new": 4,
+  "8 progress": 4,
+  "9 sound": 4,
+  "10 skill": 4
+ },
+ "score_notes": {
+  "1 story": "Shown, voiced opening (Friday, Zeidy's errands, home before Shabbos); each right errand loads a parcel and lights a lamp; the boss streets say 'Zeidy is waiting! ... before the tower strikes four'; the payoff is the lit evening street and Zeidy at his door.",
+  "2 suspense": "Better: the boss streets have their own line, boss music, a banner, and the tower's painted face now has hands that creep toward four. Still short of 4: the boss streets open with the same 'It is Friday on Market Street' scene, the sky at errand 5 of 8 is still bright daylight (dusk starts at 0.1 and is hard to see), and a boss miss costs the same one shop as any street.",
+  "3 movement": "REV2 change taken: the big painted Shmuli pulling the wagon walks the street on every right errand and does the trick, the street pans a step per errand, Shmuli on the left switches think/cheer/oops poses, lamps flare, the clock pops. The people in the paintings never move, but the screen is no longer still.",
+  "4 graphics": "Painted library streets, tower, evening street and Zeidy's door; cast cut-outs; real coin pictures; pint bottles and quart pitchers. Math models (clock, ruler, bars, signs) drawn in code, which is fair. Minus: the new milk stall plays in front of the fruit stall painting and fruit shop front; nothing on screen is a milk stall.",
+  "5 feel": "Instant response, zoom, 5 tricks never twice in a row, a super every 4th, now on the big walker in the street as well as the HUD wagon; climbing combo sounds and streak banners.",
+  "6 mistakes": "A miss jolts the wagon back one shop, its lamp goes out, Shmuli slumps, one quiet line, the right place glows, the errand comes again; stars count misses. 10 wrong is slower and further from home than 10 right.",
+  "7 new": "17 levels: 7 Level K-1 shops, 8 Grade 2 shops (now with the milk stall: cups, pints, quarts), 2 boss streets; a rush errand with a golden parcel each street; the tower street for the clock shops.",
+  "8 progress": "Ring map with stars per shop, parcels brought to Zeidy, lamps on the road, saved stars, server money jar. The payoff/end star mismatch is still there (see wrong_answers).",
+  "9 sound": "City and boss music, bell, coins, crystal, climbing combo, spoken asks, mute in the HUD.",
+  "10 skill": "Hands-on: set the clock to 5 minutes, pay with quarters, give change counting up, cut on the ruler, pour pints into the urn, make the bar, build the sign; reads are typed on a pad. Ladder K, 1, 2 with mixed boss review. Weak spots that do not drop it below 4: heavy and sname are still picks (heavy with 2 choices, a rule fix above), jugmore is a pick of 2 containers, and errands climb by their place in the run, not by his answers."
+ },
+ "to_reach_4": {
+  "2 suspense": "Make the boss street feel like the end of the day: give it its own opening scene and line (the tower at sunset: 'The sun is going down! Every shop, one last run.'), start the dusk layer at 0.3 and take it to night by errand 8 so the sky visibly darkens, and on a boss-street miss roll the wagon back 2 shops (its 2 lamps go out) instead of 1."
+ },
+ "notes": [
+  "Every errand kind checked by hand: len (trap: the shorter ribbon's end at L+1 or L+2, the longest L), tset/tread (hour and half), tread5 (traps h:m/5 and next hour), tset at 5 minutes (short hand on the hour passed, as the How says), count, qcount (trap: a quarter counted as a dime, t-15q), pay, qpay, change (judge: tray = 100 - price; countUp stops always end at 100 and add to the change), put, units, diff, sides, sides2 (3 different side counts), sname, sname2, smake, graph (read, most, fewest, more, all), bar, barset ('1 apple was sold' now right), rread (trap start), rcut, rdiff, jug (pint to cup 2k, quart to pint 2k, quart to cup 4k; choices n, k, n+1 always different), jugfill (bottles of 1 pint or pitchers of 1 quart; right only at exactly the cups), jugmore (never equal, at most 3 cups apart), heavy (pin and feather light, watermelon and pumpkin heavy). Every pad answer has one value; every pick has one right.",
+  "How-to-do-it per kind: jug, jugfill, jugmore, heavy, qpay, qcount, graphall, change, tset5, tread5 all match their errands; sname2 is right when it is used (see the howKey bug).",
+  "REV2 fixes seen: '1 apple was sold'; quarters How for qpay/qcount; sname2 How; change why counts up from the price; graphall How; tower hands on the boss street; trick on the big walker; Shmuli cheer/oops poses.",
+  "Screens checked for words covered by effects: none at 1366 or 390."
+ ],
+ "verdict": "NEEDS WORK (one score below 4: suspense; one rule failure: G0b on the heavy errand)"
+}

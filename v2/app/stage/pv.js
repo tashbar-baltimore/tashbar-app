@@ -272,7 +272,7 @@
       var hb = $('#hintb'); if (hb) hb.onclick = function () { hb.hidden = true; $('#hintt').hidden = false; STAGE.speak(hn.text); };
       var h = $('.st-cmd h1'); if (h) setTimeout(function () { STAGE.speak(h.innerHTML); }, 200);
     };
-    PV.next = function (label, cb) { var n = $('#nav'); n.innerHTML = '<button class="st-go" id="next">' + (label || 'Next') + '</button>'; $('#next').onclick = cb || go; };
+    PV.next = function (label, cb) { var n = $('#nav'); n.innerHTML = '<button class="st-go" id="next">' + (label || 'Next') + '</button>'; $('#next').onclick = cb || function () { PV.go(); }; };   /* PV.go, so PV.reteach can step its own screens */
     var go = PV.go = function () { idx++; if (idx < total) start(); };
     var start = function () { var sc = L.screens[idx]; window.__pv = { idx: idx, id: sc.id }; sc.run(sc); };
     /* a lesson's own counter picture (num1: a real sock) in place of the round counters */
@@ -1449,7 +1449,22 @@
     PV.next('Finish', fin);
   };
 
-  /* CHECK: 6 items, no hints, no live feedback; pass at 5 of 6; a fail shows what slipped and gives set B. */
+  /* TEACH IT AGAIN (HoS 2026-12-20, docs/TEACH-PRACTICE-DEEPEN.md F3): he did not pass set A or B, so the game stays closed and the
+     guide teaches it again before set C. A lesson's own L.reteach(sc, back) teaches it another way; without one, the lesson's
+     learn and together screens play again. */
+  PV.reteach = function (sc, back) {
+    var L = PV.L || {};
+    if (typeof L.reteach === 'function') { L.reteach(sc, back); return; }
+    var ls = (L.screens || []).filter(function (x) { return x.sec === 'learn' || x.sec === 'together'; }), k = 0, realGo = PV.go, keep = window.__pv;
+    if (!ls.length) { back(); return; }
+    PV.go = function () { k++; if (k < ls.length) { window.__pv = { idx: -1, id: ls[k].id }; ls[k].run(ls[k]); } else { PV.go = realGo; window.__pv = keep; back(); } };
+    var ph = (L.photos || [])[0];
+    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>. You can do it!') + (ph ? '<div class="scene"><img src="' + ph[0] + '" alt="' + ph[1] + '"></div>' : ''));
+    PV.next('Show me', function () { window.__pv = { idx: -1, id: ls[0].id }; ls[0].run(ls[0]); });
+  };
+
+  /* CHECK: 6 items, no hints, no live feedback; pass at 5 of 6; a fail shows what slipped and gives set B; a second fail teaches
+     it again (PV.reteach) and gives set C. The game opens only after a pass. */
   PV.check = function (sc, makeSet, done) {
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
       do { set = mk0(); t++; } while (t < 12 && set.some(function (x, i) { return i && J(x) === J(set[i - 1]); })); return set; };
@@ -1475,7 +1490,8 @@
         else if (half) PV.next('On to ' + half.name, function () { PV.log.half = half.game + ':soon'; PV.soon(sc, half, fin); });
         else PV.next('Finish', fin); }
       else if (which === 'A') PV.next('Try a new set', function () { run(makeSet(), 'B'); });
-      else PV.next('Finish', function () { done(1); });
+      else if (which === 'B') PV.next('Learn it again', function () { PV.reteach(sc, function () { run(makeSet(), 'C'); }); });
+      else { PV.log.stuck = true; PV.next('Finish', function () { done(1); }); }   /* still not yet: his teacher sees it (TEACH-PRACTICE-DEEPEN F7) */
     };
     run(makeSet(), 'A');
   };

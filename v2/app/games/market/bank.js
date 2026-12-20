@@ -125,8 +125,8 @@
       if (ta === tb || Math.abs(ta - tb) > 3) continue; var o = rnd(0, 1) ? [a, b] : [b, a];
       return { kind: 'jugmore', o: o, ask: 'Which holds more milk?' }; } }
   var HEAVY = [{ w: 'a pin', pic: 'pin', h: 0 }, { w: 'a feather', pic: 'feather', h: 0 }, { w: 'a watermelon', pic: 'melon', h: 1 }, { w: 'a pumpkin', pic: 'pumpkin', h: 1 }];
-  function heavy() { var it = HEAVY[rnd(0, 3)], met = rnd(0, 1), o = met ? ['grams', 'kilograms'] : ['ounces', 'pounds'];
-    return { kind: 'heavy', it: it.pic, what: it.w, h: it.h, unit: o[it.h], opts: rnd(0, 1) ? o : [o[1], o[0]], ask: 'Weigh ' + it.w + '. Which unit fits?' }; }
+  function heavy() { var it = HEAVY[rnd(0, 3)], met = rnd(0, 1), o = met ? ['grams', 'kilograms'] : ['ounces', 'pounds'], o3 = met ? 'liters' : 'cups';
+    return { kind: 'heavy', it: it.pic, what: it.w, h: it.h, unit: o[it.h], opts: shuf([o[0], o[1], o3]), ask: 'Weigh ' + it.w + '. Which unit fits?' }; }
   /* change from a dollar (g2-math/money2): count up from the price to 100 */
   function change(by5) { var pr = by5 ? m5(5, 19) : rnd(21, 94); if (pr % 5 === 0 && !by5) pr++;
     return { kind: 'pay', n: 100 - pr, price: pr, coinset: ['q', 'd', 'n', 'p'], change: true, what: 'his change', ask: 'Eli paid $1 for ' + pr + '¢. Give his change.' }; }
@@ -143,7 +143,7 @@
     return { kind: 'sides', what: what, n: t.n, shapes: sh, ask: 'Find the sign with ' + t.n + ' ' + what + 's.' }; }
   function sname2() { var k = ['tri', 'quad', 'sq', 'rect', 'pent', 'hex'][rnd(0, 5)], t = shape(k); t.name = SH2[t.n];
     var all = shuf(['triangle', 'quadrilateral', 'pentagon', 'hexagon'].filter(function (x) { return x !== t.name; }));
-    return { kind: 'sname', shape: t, opts: shuf([t.name, all[0], all[1]]), ask: 'What shape is this sign?' }; }
+    return { kind: 'sname', g2: true, shape: t, opts: shuf([t.name, all[0], all[1]]), ask: 'What shape is this sign?' }; }
   /* the bar graph of what sold (g2-math/data1): read a bar on the scale, make a bar, compare */
   function bdata() { var v = []; while (v.length < 3) { var x = rnd(1, 10); if (v.indexOf(x) < 0) v.push(x); } return v; }
   function bar(q) { var v = bdata(), big = v.indexOf(Math.max.apply(null, v)), sm = v.indexOf(Math.min.apply(null, v)), i = rnd(0, 2);
@@ -174,7 +174,7 @@
       make: function (k) { return [0, 2, 5, 7].indexOf(k) >= 0 ? qcount() : qpay(k < 4 ? 26 : 41, k < 4 ? 45 : 95); } },
     { id: 'm2-change', icon: '/pics/world-ic-budgeting.webp', skill: 'MKT.CHANGE.L03', lesson: 'g2-math/money2', level: '2', shop: 'stall', name: 'Change from a dollar', does: 'count up from the price to $1',
       make: function (k) { return change(k < 4); } },
-    { id: 'm2-cap', icon: '/pics/px-pitcher.webp', skill: 'MKT.CAP.L03', lesson: 'g2-math/cap1', level: '2', shop: 'stall', name: 'The milk stall: cups, pints, quarts', does: 'measure in cups, pints and quarts, and pick pounds or kilograms',
+    { id: 'm2-cap', icon: '/pics/px-pitcher.webp', skill: 'MKT.CAP.L03', lesson: 'g2-math/cap1', level: '2', shop: 'stall', name: 'The milk stall: cups, pints, quarts', does: 'measure in cups, pints and quarts, and pick a unit for weight',
       make: function (k) { return [jug('pint', 'cup'), jugmore(), jugfill('pint'), jug('quart', 'pint'), heavy(), jugfill('quart'), jug('quart', 'cup'), jugmore()][k] || jug('pint', 'cup'); } },
     { id: 'm2-inch', icon: '/pics/school-rulers.webp', skill: 'MKT.LEN.L03', lesson: 'g2-math/len1', level: '2', shop: 'ribbon', name: 'The ruler: inches', does: 'measure and cut in inches',
       make: function (k) { return [1, 4, 6].indexOf(k) >= 0 ? rcut('in', 12) : rread('in', 12, k >= 3); } },
@@ -229,7 +229,7 @@
       if (e.kind === 'jugfill') { var cnt = []; for (var j2 = 1; j2 <= e.n; j2++) cnt.push(j2 * JV[e.w]);
         return { ok: +a === e.n, right: e.n, have: +a, why: '1 ' + J1[e.w] + ' is ' + JV[e.w] + ' cups. Count: ' + cnt.join(', ') + '. That is ' + e.n + ' ' + (e.w === 'pint' ? 'bottles' : 'pitchers') + '.' }; }
       if (e.kind === 'jugmore') { var tt = e.o.map(function (x) { return x.k * JV[x.u]; }), ri2 = tt[0] > tt[1] ? 0 : 1;
-        return { ok: +a === ri2, right: ri2, why: e.o.map(function (x, i) { return x.k + ' ' + (x.k === 1 ? J1[x.u] : JS[x.u]) + ' is ' + tt[i] + (tt[i] === 1 ? ' cup' : ' cups'); }).join('. ') + '. ' + Math.max(tt[0], tt[1]) + ' cups is more.' }; }
+        return { ok: +a === ri2, right: ri2, why: e.o.map(function (x, i) { return x.u === 'cup' ? x.k + ' cups' : x.k + ' ' + (x.k === 1 ? J1[x.u] : JS[x.u]) + ' is ' + tt[i] + ' cups'; }).join('. ') + '. ' + Math.max(tt[0], tt[1]) + ' cups is more.' }; }
       if (e.kind === 'heavy') return { ok: a === e.unit, right: e.unit, why: e.h ? 'A heavy thing: use ' + e.unit + '.' : 'A light thing: use ' + e.unit + '.' };
       if (e.kind === 'rdiff') return { ok: +a === e.n, right: e.n, why: 'Red is ' + e.a + '. Blue is ' + e.b + '. ' + e.a + ' − ' + e.b + ' = ' + e.n + '.' };
       if (e.kind === 'bar') return { ok: String(a) === String(e.n), right: e.n, why: e.q === 'more' ? e.v[e.i] + ' − ' + e.v[e.j] + ' = ' + e.n + '.' : 'Look across from the top of the bar to the number.' };
