@@ -279,7 +279,7 @@ function right(it, el) {
   W.zoom(fast); if (fast) trickPop(W.trick()); if (STREAK[R.streak]) popT = setTimeout(() => trickPop(STREAK[R.streak], true), fast ? 520 : 0);
   const rv = B.reveal(it.lv, it.i);
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
-  if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = rv.right; g.classList.add('fixed'); } }
+  if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = gapText(rv.right); g.classList.add('fixed'); } }
   S.right(el || $('#paper')); SFX.lamp(W.lit()); SND.play('sfx-whoosh-2', 0.22, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
   const run = R; setTimeout(() => { if (R === run) next(); }, W.zooming() ? 600 : 1100);
   save();
@@ -311,7 +311,7 @@ function showOnPaper(it, rv) {
   document.querySelectorAll('.cf-stamp').forEach(b => { if (same(b.dataset.a, rv.right)) b.classList.add('right'); });
   /* HIS stamp goes on the note first, struck in red, then the right one in gold (CASE-GDIR-1 review: what he did and the fix, in one place) */
   const his = hisStamp(it, rv);
-  if (rv.kind === 'pick') { const g = $('#gap'); if (g) { g.classList.add('bad'); if (his) g.innerHTML = strike(his, rv.right); setTimeout(() => { g.classList.remove('bad'); g.textContent = rv.right; g.classList.add('fixed', 'pop'); }, 1100); } return; }
+  if (rv.kind === 'pick') { const g = $('#gap'); if (g) { g.classList.add('bad'); if (his) g.innerHTML = strike(gapText(his), gapText(rv.right)); setTimeout(() => { g.classList.remove('bad'); g.textContent = gapText(rv.right); g.classList.add('fixed', 'pop'); }, 1100); } return; }
   const a = words(rv.shown), b = words(rv.fixed);
   if (rv.shown === rv.fixed) { const p = $('#paper'); if (p) p.classList.add('clean'); return; }   /* it was clean: the paper glows clean, the Clean stamp glows */
   const els = [...document.querySelectorAll('#paper .cf-w')];
@@ -324,7 +324,7 @@ function whyCard(it, rv) {   /* the full card, behind "How to do it" after a mis
   const h = H.howTo(it.lv), w = $('#why'); w.hidden = false;
   let pic = '';
   if (rv.kind === 'order') pic = '<ol class="cf-sealed">' + rv.fixed.map(p => '<li>' + esc(p) + '</li>').join('') + '</ol>';
-  else if (rv.kind === 'pick') pic = '<p class="cf-line">' + esc(rv.shown).replace(/_{2,}/, '<b class="lit">' + esc(rv.right) + '</b>') + (/_{2,}/.test(rv.shown) ? '' : ' → <b class="lit">' + esc(rv.right) + '</b>') + '</p>';
+  else if (rv.kind === 'pick') pic = '<p class="cf-line">' + esc(rv.shown).replace(/_{2,}/, rv.right === 'No mark' ? '' : '<b class="lit">' + esc(rv.right) + '</b>') + (/_{2,}/.test(rv.shown) ? '' : ' → <b class="lit">' + esc(rv.right) + '</b>') + '</p>';
   else if (rv.shown === rv.fixed) pic = '<p class="cf-line"><small>The note: no mistake</small>' + esc(rv.shown) + '</p>';
   else { const a = words(rv.shown), b = words(rv.fixed); pic = '<p class="cf-line"><small>The note</small>' + a.map((x, i) => x !== b[i] ? strike(x, b[i]) : esc(x)).join(' ') + '</p>' +
     '<p class="cf-line"><small>Fixed</small>' + b.map((x, i) => x !== a[i] ? '<b class="lit">' + esc(x) + '</b>' : esc(x)).join(' ') + '</p>'; }
@@ -403,6 +403,8 @@ function guessStep(lv, i) {
   return tie ? -1 : best;
 }
 function stepFor(lv, i) { const nm = H.rule && H.rule(lv, B.reveal(lv, i).why); return nm ? nm.step : guessStep(lv, i); }
+/* a pick whose answer is no mark at all: the gap closes up */
+function gapText(x) { return x === 'No mark' ? '\u2009' : x; }
 function ruleOf(lv, i) { const r = B.reveal(lv, i), own = new Set(), named = H.rule && H.rule(lv, r.why); if (named) return 'rule ' + named.id;
   { const g = guessStep(lv, i); if (g >= 0) return 'step ' + g; } const ws = t => String(t).toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
   ws(r.shown + ' ' + (typeof r.fixed === 'string' ? r.fixed : '') + ' ' + (r.right || '')).forEach(w => own.add(w));
