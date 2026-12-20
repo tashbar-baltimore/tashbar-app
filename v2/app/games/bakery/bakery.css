@@ -57,7 +57,7 @@ button{font-family:inherit}
 .bk-tag{text-align:center;font-weight:800;color:#ffe3a8;margin:4px 0 0;font-size:18px;text-shadow:0 1px 3px #000}
 .bk-counter{position:absolute;left:50%;transform:translateX(-50%);bottom:54px;top:96px;width:min(760px,96vw);display:flex;flex-direction:column;gap:10px;color:#2a1a08;z-index:2}
 /* the work sits over the bakery on a warm pool of light (the counter), not on a card */
-.bk-work{position:relative;padding:10px 8px;border-radius:28px;background:radial-gradient(ellipse at 50% 60%,rgba(255,240,210,.82),rgba(255,236,200,.55) 60%,rgba(255,230,190,0) 78%)}
+.bk-work{position:relative;padding:10px 8px;border-radius:28px;background:radial-gradient(ellipse at 50% 60%,rgba(255,240,210,.6),rgba(255,236,200,.28) 50%,rgba(255,230,190,0) 68%)}
 .bk-hint{background:rgba(255,246,228,.85);border-radius:10px;padding:2px 10px}
 .bk-counter.bk-in{animation:bk-up .45s ease-out}
 @keyframes bk-up{from{opacity:0;transform:translate(-50%,40px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -175,3 +175,16 @@ button{font-family:inherit}
 /* M5-REV1: on a miss the customer steps in and waits, tapping, then steps back (the order is not lost) */
 .bk-walk.wait{animation:bk-wait 1.8s ease-in-out}
 @keyframes bk-wait{0%{left:2%;opacity:0}15%{left:6%;opacity:1}30%{transform:translateY(-5px)}45%{transform:translateY(0)}60%{transform:translateY(-5px)}75%{transform:translateY(0);opacity:1}100%{left:2%;opacity:0}}
+/* REV2: the walking customer passes BEHIND the order's buttons, never over them */
+.bk-walk{z-index:1}.bk-gold,.bk-plain{position:relative;z-index:4}
+/* REV2: Tzvi Hirsch full size at the counter (bk-tzvi-stand, cut from his cast card): behind the order, he hops on a right order and droops on a miss */
+.bk-tzbig{position:absolute;right:1.5%;bottom:34px;height:min(60vh,470px);width:auto;z-index:1;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+@media (max-width:760px){.bk-tzbig{height:26vh;right:-8px;bottom:40px}}
+/* REV2: the rush order (one each morning) and its golden box on the Sent shelf */
+.bk-ticket.surp{border-color:#e7a90c;box-shadow:0 0 0 4px rgba(249,207,71,.7),0 0 26px rgba(249,207,71,.8);animation:bk-surp .9s ease 2}
+@keyframes bk-surp{50%{transform:scale(1.03)}}
+.bk-sent.gold{filter:sepia(1) saturate(4) hue-rotate(-12deg) brightness(1.15) drop-shadow(0 0 6px #ffd34d)}
+@media (prefers-reduced-motion:reduce){.bk-ticket.surp{animation:none}}
+/* REV2: a second place (out front, the back room): the wall clock and oven steam belong to the bakery painting only */
+.bk-away .bk-clock,.bk-away .bk-steam{display:none}
+.bk-away-B3D .bk-tzbig{display:none}   /* the back-room painting already shows Tzvi Hirsch */

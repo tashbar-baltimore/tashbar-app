@@ -12,8 +12,8 @@ Build the missing Grade 5-8 math lessons in ladder order (program.json Math grad
 - Missing: Grade 6 vol7, prob7, quad7; Grade 7 int8 (interest: ribbis, a rebbe checks); Grade 8 est9, rep9, pyth9 (designed in `v2/app/g7-math/HANDOFF.md` "Batch 4 design"), tran9, ang9, vol9, data9, table9.
 
 ## Next step
-All 12 lessons of the seat are built and PASSED fresh review. Their game halves are 12 new Sky Bridges levels (bank.js M2 block, help.js M2 block, half.js lines, program rows "The Sky Bridges, level XX").
-Next: a fresh GREAT-GAMES review of the 12 levels (BX CH QU SI ER RD PY MV PA CS BP TW). Fix anything below 4. Play each lesson to its "On to The Sky Bridges" at both sizes. Then write MATH SEAT M2 DONE in STATUS.md and on the math card, and take over a math seat that is not done.
+All 12 lessons of the seat are built and PASSED fresh review. Their game halves are Sky Bridges levels: M6 built BX (vol7), ES (est9), PY (pyth9); M2 built the other 9 (bank.js M2 block, help.js M2 block, half.js lines, program rows "The Sky Bridges, level XX").
+Next: a fresh GREAT-GAMES review of M2's 9 levels (CH QU SI RD MV PA CS BP TW). Fix anything below 4. Play each lesson to its "On to The Sky Bridges" at both sizes. Then write MATH SEAT M2 DONE in STATUS.md and on the math card, and take over a math seat that is not done.
 Waits: int8 and its level SI wait on a rebbe's look for ribbis (HOS QUESTION in STATUS.md). The work goes on.
 How to check: N=300 node docs/v2-all/program/l6-checks/chkl6d.js; N=300 node docs/v2-all/program/l8-checks/chkl8d.js; N=300 node docs/v2-all/program/l8-checks/chkl8e.js; node docs/v2-all/program/mistakes.js <pages>; node docs/v2-all/program/game-mistakes.js sky-bridges; node docs/v2-all/program/run-test.js $PWD/v2/tests/sky-bridges.js; G2ONLY=<pages> G2SHOTS=<dir> STDAUDIT=<json> node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js
 
@@ -25,4 +25,4 @@ How to check: N=300 node docs/v2-all/program/l6-checks/chkl6d.js; N=300 node doc
 - 2026-12-20: MATH-L8-E review: tran9, ang9, vol9, data9 Pass. table9 had a wrong item: link tables could show half boys (25 x 10%). Fixed: whole cells only, and chkl8e now fails any count that is not whole. Column percent added to teach3. Re-review: table9 Pass, int8 Pass (5 4 5 5 5 5 5 5 5 5 5 4 5). No line breaks the savings-only frame.
 - 2026-12-20: rows set reviewed; board Level 7 = 13, Level 8 = 17; /all/ rebuilt; audit 0 fails on all six.
 - 2026-12-20: game halves: 12 Sky Bridges levels, 20-26 written facts each, whole answers, the likely mistake as the friend's beam. game-mistakes sky-bridges: 80 levels, 2702 items, clean. Told M4/M6 (same session) so they do not build them twice.
-
+- 2026-12-20: merge: M6 had built BX, ES, PY for vol7, est9, pyth9 at the same time. Kept theirs and dropped mine; M2 keeps 9 levels. game-mistakes sky-bridges: 84 levels, 2804 items, clean.

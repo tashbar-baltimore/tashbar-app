@@ -36,7 +36,7 @@ function v2bName_(b) { return b.first + ' ' + b.li + '.'; }
 function v2bSubj_(key) { for (var i = 0; i < V2_LADDER.length; i++) if (V2_LADDER[i].key === key) return V2_LADDER[i]; return null; }
 function v2bGradeWord_(g) { return g === 0 ? 'Kindergarten' : 'Grade ' + g; }
 function v2bRungIdx_(S, k) { for (var i = 0; i < S.rungs.length; i++) if (S.rungs[i].k === k) return i; return -1; }
-function v2bLabel_(S, r) { return v2bGradeWord_(r.g) + ' ' + S.name + ': ' + (r.u ? r.u + ' \u00b7 ' : '') + r.s; }
+function v2bLabel_(S, r) { return v2bGradeWord_(r.g) + ' ' + S.name + ': ' + (r.u && r.s.toLowerCase().indexOf(r.u.toLowerCase()) !== 0 ? r.u + ' \u00b7 ' : '') + r.s; }
 function v2bLevelWords_(key, k) {
   var S = v2bSubj_(key); if (!S) return '';
   if (k === V2B.NONE) return S.name + ': not this subject yet';
@@ -110,7 +110,7 @@ function v2bSignUp(token, f) {
 
 /* ---------- the boys a person may see: staff all 2.0 boys, a parent only his own sons ---------- */
 function v2bCard_(b, withLog) {
-  var o = { id: b.id, name: v2bName_(b), grade: b.grade, gradeName: v2bGradeWord_(b.grade), classes: b.classes, by: b.by && b.by.name ? b.by.kind + ': ' + b.by.name : '',
+  var o = { id: b.id, name: v2bName_(b), grade: b.grade, gradeName: v2bGradeWord_(b.grade), classes: b.classes, by: b.by && b.by.name ? b.by.name + (b.by.kind === 'parent' ? ' (parent)' : '') : '',
     levels: V2_LADDER.map(function (S) { var k = b.levels[S.key] || ''; return { key: S.key, subject: S.name, k: k, words: k ? v2bLevelWords_(S.key, k) : S.name + ': not set' }; }) };
   if (withLog) o.log = v2bRows_(V2B.LOG).filter(function (r) { return String(r[1]) === b.id; }).map(function (r) {
     return { at: new Date(r[0]).getTime(), subject: String(r[2]), from: r[3] ? v2bLevelWords_(String(r[2]), String(r[3])) : '', to: v2bLevelWords_(String(r[2]), String(r[4])), why: String(r[5]), by: String(r[8]), byKind: String(r[6]) };

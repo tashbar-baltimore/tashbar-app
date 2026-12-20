@@ -465,7 +465,7 @@ export async function createYard(canvas) {
     camera.position.copy(cam.pos); if (kick > 0) { kick = Math.max(0, kick - raw); const a = kick * 0.5; camera.position.x += Math.sin(t * 70) * a * 0.12; camera.position.y += Math.cos(t * 55) * a * 0.1; } camera.lookAt(cam.look); sky.position.copy(camera.position);
     renderer.render(scene, camera);
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
-    if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
+    if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); renderer.render(scene, camera); slowT = 0; }   /* draw again at once: a resize clears the canvas, and on a slow machine the next frame is long (M3 review: a flat beige screen at 390) */
   }
   let cheerK = 0, walk = null, oops = 0, gearLan = false, duskK = 0, wind = 1, find = null, DAY = DAYS.B, cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
   requestAnimationFrame(loop);

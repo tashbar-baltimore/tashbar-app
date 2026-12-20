@@ -1396,7 +1396,7 @@
       "lesson": "/g1-math/eqs.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: number sentences), with Level 1 skill MATH.OPS.L02.08 balance scale",
       "code": "MATH.OPS.L02.08",
-      "game": "none yet: no game practices the equal sign (waits on 2G)"
+      "game": "The Sky Bridges, level EQ"
      },
      {
       "skill": "Story problems within 20 (in all, left, how many more, how many put in)",
@@ -1535,7 +1535,7 @@
       "lesson": "/g2-math/num1.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L03.11",
-      "game": "none: odd and even is not a length (the lesson is the whole job)",
+      "game": "The Sky Bridges, level OE",
       "family": "2. Place value and facts"
      },
      {
@@ -1652,7 +1652,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.MEAS.L03.05",
-      "game": "none yet: no game practices cups, pints, quarts and weight (asked seat M5: a Market Street level, the milk and flour shop)"
+      "game": "Market Street, The milk stall: cups, pints, quarts (Level 2)"
      },
      {
       "skill": "Times: equal groups, x2, x5, x10 (her Book 4 starts here)",
@@ -1748,7 +1748,7 @@
       "lesson": "/g3-math/pat1.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L04.10",
-      "game": "none: a pattern rule is not a length (the lesson is the whole job)",
+      "game": "The Sky Bridges, level PT",
       "family": "2. Place value and facts"
      },
      {
@@ -1802,7 +1802,7 @@
      {
       "skill": "Area: count the squares",
       "lesson": "/g3-math/meas3a.html",
-      "game": "none yet: no game practices area (waits on a game for it)",
+      "game": "The Sky Bridges, level AR",
       "source": "2.0 math ladder (her research paper decisions)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
      },
@@ -1862,7 +1862,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/time3.html",
-      "game": "none yet: no game practices telling time (waits on a game for it)",
+      "game": "The Sky Bridges, level EL",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L3-G)"
      },
      {

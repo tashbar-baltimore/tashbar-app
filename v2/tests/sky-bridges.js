@@ -12,7 +12,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'sky-bridges');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.SKYBANK, H = win.SKYHELP;
-  const want = 'C1 A2 A4 A3 A1 A5 A6 A7 S1 S2 FX R1 E1 H1 M1 M2 M3 MQ M4 M5 M6 M7 M8 M9 MX D0 D1 D9 D2 MT M11 M12 MZ DZ TA FP AR UN PL NG AN X7 P7 I7 I8 V7 Q7 AZ PU RO SD BX CH QU F7 RA RB S8 E8 NS IQ PR SC PC SI CI GV FN SL LN MS SY XP NL RT RL ES PY RD MV PA CS BP TW';
+  const want = 'C1 A2 A4 A3 A1 A5 A6 A7 EQ S1 S2 FX OE R1 E1 H1 M1 M2 M3 MQ M4 M5 M6 M7 M8 M9 MX PT D0 D1 D9 D2 MT M11 M12 MZ DZ TA FP AR UN EL PL NG AN X7 P7 I7 I8 V7 Q7 AZ PU RO SD BX CH QU F7 RA RB S8 E8 NS IQ PR SC PC SI CI GV FN SL LN MS SY XP NL RT RL ES PY RD MV PA CS BP TW';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Sky bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
@@ -36,7 +36,7 @@ module.exports = async function (browser) {
     if (/Sky Bridges/.test(String(o.game || '')) && o.code) rows.push(o); Object.values(o).forEach(walk); } })(JSON.parse(fs.readFileSync(path.join(R, 'docs', 'v2-all', 'program', 'program.json'), 'utf8')));
   const ids = new Set(B.levels.map(l => l.id)), mbad = [], toCome = [];
   /* a row the BLEND seat marks "The Sky Bridges (level to come)" is a promised level, not a broken link: counted and named, built by the Sky seat (HANDOFF) */
-  rows.forEach(r => { if (/level to come/.test(String(r.game))) { if (B.levels.some(l => l.skill === r.code)) mbad.push(r.code + ' has a level now: take "(level to come)" off its row'); else toCome.push(r.code); return; } if (!B.levels.some(l => l.skill === r.code)) mbad.push(r.code + ' opens no level');
+  rows.forEach(r => { if (/level to come/.test(String(r.game))) { if (B.levels.some(l => l.skill === r.code)) mbad.push(r.code + ' has a level now: take "(level to come)" off its row'); else toCome.push(r.code); return; } if (!B.levels.some(l => l.skill === r.code || (l.also || []).indexOf(r.code) >= 0)) mbad.push(r.code + ' opens no level');
     const named = String(r.game).replace(/^[^,]*,\s*levels?\s*/, '').match(/\b[A-Z][A-Z0-9]{1,2}\b/g) || [];
     if (!named.length) mbad.push(r.code + ' names no level');
     const rng = String(r.game).match(/\b([A-Z])(\d)-\1?(\d)\b/); if (rng) for (let k = +rng[2]; k <= +rng[3]; k++) named.push(rng[1] + k);

@@ -1,5 +1,9 @@
 # Picture order WS-KIT-2: Word Study opening scenes, Level 2 Units 16-30 (to the HoS's image account; status: WRITTEN 2026-12-17, NOT SENT YET)
 
+**ARRIVED 2026-12-20 ~04:00 UTC** as an email reply to rabbikhaver@ (and in the Tashbar Art Inbox). Not brought in yet: the seat that owns this order checks each picture against its line and brings it in as the checklist says.
+
+**SENT 2026-12-20 ~03:30 UTC** by the HoS's session (from rabbikhaver@ to the image account, subject "Picture order WS-KIT-2: ...", reference pictures attached). Pictures will arrive in the Tashbar Art Inbox; bring them in as the checklist below says.
+
 For 2.0 Word Study Level 2 (`v2/app/g2-words/ws16`-`ws30`, maker `ws-unit.js`). Units 1-15 have their own opening scene from WS-KIT-1; Units 16-30 use the kit's plain backgrounds (`ws-bg-*`) until these arrive. Each scene matches the unit's opening and its "Fix the note" story (the stories are written to these scenes). Ordered by seat 1L (session_019CjfB6DGCuJjAeUUC4VjGr).
 
 **Not sent yet:** this session's mailbox has no thread with the HoS's image account and its address is not in this public repository. The next session that has the address (the ART line of its pasted prompt) sends this list as a reply in the WS-KIT-1 thread and changes the status line above to SENT.
@@ -12,20 +16,20 @@ For 2.0 Word Study Level 2 (`v2/app/g2-words/ws16`-`ws30`, maker `ws-unit.js`). 
 
 | # | File name | Screen | Size | Exact prompt |
 |---|---|---|---|---|
-| 16 | ws-u16-snack.png | Unit 16 opening (silent letters: knife, crumb, comb, sign) | 1600 × 900 | A home kitchen table at snack time: Chaim carefully cuts a block of yellow cheese with a butter knife on a wooden board; a few crumbs of cake on a plate; a comb lies beside his school bag. Window light, calm wall on the left. |
-| 17 | ws-u17-farm.png | Unit 17 opening and note (er, ir, ur: herd, shirt, stir) | 1600 × 900 | A green farm on a sunny day: Naftali, his shirt muddy at the front and laughing, stands by a wooden fence; a small herd of brown and white cows behind it; two milk pails on the grass. Open sky on the left. |
-| 18 | ws-u18-port.png | Unit 18 opening and note (or, ore, oar: port, oar, roar, board) | 1600 × 900 | A small harbor dock: Shmuli sits in a rowboat holding one wooden oar, Abba on the dock beside a big friendly dog that barks with its mouth wide open; sailing ships behind; a little shop with an awning at the edge (no signs). Calm water on the left. |
-| 19 | ws-u19-lake.png | Unit 19 opening and note (eer, ear: deer, near, clear, spear) | 1600 × 900 | A clear blue lake in the morning: Avi and Abba sit very still on a wooden dock; at the water's edge a deer with antlers drinks; a man in a small boat holds a long fishing spear. Clear sky on the left. |
-| 20 | ws-u20-chair.png | Unit 20 opening and note (air, ear, ere: chair, pear, hair, bear) | 1600 × 900 | A cozy living room in the evening: Zeidy (white hair and beard) has fallen asleep smiling in a big armchair by the fireplace, a half-eaten green pear on a small plate beside him; Naftali sits on the rug holding a picture book open to a drawing of a brown bear (no letters). Warm wall on the left. |
-| 21 | ws-u21-cloud.png | Unit 21 opening (ou, ow: cloud, mound, howl, crown, brown) | 1600 × 900 | A grassy mound in a park under one big puffy cloud: a brown dog sits on top and howls up at the sky; Dovid wears a paper crown from a party and laughs. Open sky on the left. |
-| 22 | ws-u22-soil.png | Unit 22 opening (oi, oy: soil, coin, toy, oil, joy) | 1600 × 900 | A back-yard garden bed: Avi kneels in dark soil with a small trowel and holds up a shiny old coin he just dug up, full of joy; a toy truck lies on the path; a small oil can by the tools. Calm fence on the left. |
-| 23 | ws-u23-glue.png | Unit 23 opening (oo, ew, ue, ui: room, glue, fruit, new, push) | 1600 × 900 | A boy's bedroom: Chaim glues paper fruit shapes (apple, pear, grapes, no letters) onto a big card for a new project; a bowl of real fruit on the desk; his door is pushed open. Plain wall on the left. |
-| 24 | ws-u24-walk.png | Unit 24 opening (a, aw, au, al: walk, ball, chalk, paw, small) | 1600 × 900 | A sunny sidewalk: Shmuli and Dovid walk a small puppy that lifts one paw; colorful chalk shapes (circles, stars, a hopscotch grid of plain squares with no numbers) on the ground; a red ball rolls ahead. Open sky on the left. |
-| 25 | ws-u25-thread.png | Unit 25 opening (ea, ou, y: thread, bread, breath, touch, gym) | 1600 × 900 | Zeidy at his watchmaker bench threads a needle to sew a button back on Naftali's jacket; Naftali, out of breath in gym clothes, holds a slice of bread with jam. Calm wall on the left. |
-| 26 | ws-u26-magnet.png | Unit 26 opening (open and closed syllables: magnet, pencil, open, solo) | 1600 × 900 | A school desk: Avi holds a big red horseshoe magnet that pulls a row of paper clips and a pencil toward it; an open notebook with blank lines; a friend watches, amazed. Plain classroom wall on the left. |
-| 27 | ws-u27-tadpole.png | Unit 27 opening (silent e syllables: tadpole, sidewalk, outside, face) | 1600 × 900 | Outside by a sidewalk after rain: Dovid crouches by a big clear puddle at the edge of a pond and smiles at nine little tadpoles swimming; his face shows in the water. Open sky on the left. |
-| 28 | ws-u28-paddle.png | Unit 28 opening (consonant + le: paddle, ripple, bubble, little, middle) | 1600 × 900 | A canoe in the middle of a calm pond: Chaim paddles and makes ripples; little bubbles rise where a fish swims under the boat; Abba sits at the back. Calm water on the left. |
-| 29 | ws-u29-meadow.png | Unit 29 opening (vowel team syllables: balloon, meadow, play, reach) | 1600 × 900 | A wide green meadow with flowers: Naftali reaches up for a blue balloon that floats away; Avi and Dovid play with a kite. Open sky on the left. |
-| 30 | ws-u30-garden.png | Unit 30 opening (r-controlled syllables: starry, garden, higher, dinner) | 1600 × 900 | A family garden on a starry night after dinner: Zeidy points higher and higher at the stars while Avi and Chaim look up; a lantern on the garden table. Dark starry sky on the left. |
+| 16 | ws-u16-snack.png | Unit 16 opening (silent letters: knife, crumb, comb, sign) | 1600 × 900 | IN art/ 2026-12-20: ws-u16-snack.webp 1100x619 126 KB |
+| 17 | ws-u17-farm.png | Unit 17 opening and note (er, ir, ur: herd, shirt, stir) | 1600 × 900 | IN art/ 2026-12-20: ws-u17-farm.webp 1100x619 146 KB |
+| 18 | ws-u18-port.png | Unit 18 opening and note (or, ore, oar: port, oar, roar, board) | 1600 × 900 | IN art/ 2026-12-20: ws-u18-port.webp 1100x619 128 KB |
+| 19 | ws-u19-lake.png | Unit 19 opening and note (eer, ear: deer, near, clear, spear) | 1600 × 900 | IN art/ 2026-12-20: ws-u19-lake.webp 1100x619 146 KB |
+| 20 | ws-u20-chair.png | Unit 20 opening and note (air, ear, ere: chair, pear, hair, bear) | 1600 × 900 | IN art/ 2026-12-20: ws-u20-chair.webp 1100x619 141 KB |
+| 21 | ws-u21-cloud.png | Unit 21 opening (ou, ow: cloud, mound, howl, crown, brown) | 1600 × 900 | IN art/ 2026-12-20: ws-u21-cloud.webp 1100x619 115 KB |
+| 22 | ws-u22-soil.png | Unit 22 opening (oi, oy: soil, coin, toy, oil, joy) | 1600 × 900 | IN art/ 2026-12-20: ws-u22-soil.webp 1100x619 148 KB |
+| 23 | ws-u23-glue.png | Unit 23 opening (oo, ew, ue, ui: room, glue, fruit, new, push) | 1600 × 900 | IN art/ 2026-12-20: ws-u23-glue.webp 1100x619 122 KB |
+| 24 | ws-u24-walk.png | Unit 24 opening (a, aw, au, al: walk, ball, chalk, paw, small) | 1600 × 900 | IN art/ 2026-12-20: ws-u24-walk.webp 1100x619 139 KB |
+| 25 | ws-u25-thread.png | Unit 25 opening (ea, ou, y: thread, bread, breath, touch, gym) | 1600 × 900 | IN art/ 2026-12-20: ws-u25-thread.webp 1100x619 133 KB |
+| 26 | ws-u26-magnet.png | Unit 26 opening (open and closed syllables: magnet, pencil, open, solo) | 1600 × 900 | IN art/ 2026-12-20: ws-u26-magnet.webp 1100x619 121 KB |
+| 27 | ws-u27-tadpole.png | Unit 27 opening (silent e syllables: tadpole, sidewalk, outside, face) | 1600 × 900 | IN art/ 2026-12-20: ws-u27-tadpole.webp 1100x619 137 KB |
+| 28 | ws-u28-paddle.png | Unit 28 opening (consonant + le: paddle, ripple, bubble, little, middle) | 1600 × 900 | IN art/ 2026-12-20: ws-u28-paddle.webp 1100x619 141 KB |
+| 29 | ws-u29-meadow.png | Unit 29 opening (vowel team syllables: balloon, meadow, play, reach) | 1600 × 900 | IN art/ 2026-12-20: ws-u29-meadow.webp 1100x619 146 KB |
+| 30 | ws-u30-garden.png | Unit 30 opening (r-controlled syllables: starry, garden, higher, dinner) | 1600 × 900 | IN art/ 2026-12-20: ws-u30-garden.webp 1100x619 146 KB |
 
 When they arrive: check each against its line and the picture rules, then `art/originals/`, the 1600px WebP in `art/pics/`, a catalog row, and the unit's `hook.pic` (and `par.pic` where the note is in the same place).

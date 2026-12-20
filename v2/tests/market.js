@@ -47,6 +47,12 @@ module.exports = async function (browser) {
       else if (e.kind === 'smake') { for (let c = 3; c <= 8; c++) if (B.judge(e, c).ok !== (c === e.n)) bad.push(t + ': ' + c + ' corners judged wrongly'); if (!e.name) bad.push(t + ': no shape name'); }
       else if (e.kind === 'rcut') { for (let c = 0; c <= e.max; c++) if (B.judge(e, c).ok !== (c === e.n)) bad.push(t + ': the mark ' + c + ' judged wrongly'); }
       else if (e.kind === 'barset') { for (let y = 1; y <= 10; y++) if (B.judge(e, y).ok !== (y === e.n)) bad.push(t + ': the square ' + y + ' judged wrongly'); }
+      else if (e.kind === 'jug') { if (new Set(e.opts.map(String)).size !== 3) bad.push(t + ': not 3 different choices'); if (e.n !== e.k * B.JV[e.from] / B.JV[e.to]) bad.push(t + ': wrong number of ' + e.to + 's');
+        if (!B.judge(e, String(e.n)).ok || B.judge(e, String(e.k)).ok) bad.push(t + ': judged wrongly'); }
+      else if (e.kind === 'jugfill') { for (let c = 1; c <= 8; c++) if (B.judge(e, c).ok !== (c * B.JV[e.w] === e.cups)) bad.push(t + ': ' + c + ' poured judged wrongly'); }
+      else if (e.kind === 'jugmore') { const tt = e.o.map(x => x.k * B.JV[x.u]); if (tt[0] === tt[1]) bad.push(t + ': both hold the same');
+        if ([0, 1].filter(i => B.judge(e, i).ok).length !== 1 || !B.judge(e, tt[0] > tt[1] ? 0 : 1).ok) bad.push(t + ': not exactly the bigger one right'); }
+      else if (e.kind === 'heavy') { if (e.opts.filter(o => B.judge(e, o).ok).length !== 1) bad.push(t + ': not exactly one unit right'); if ((/pound|kilogram/.test(e.unit) ? 1 : 0) !== e.h) bad.push(t + ': unit does not fit the weight'); }
       else bad.push(t + ': unknown kind'); } });
   /* every built lesson the plan gives Market Street has its shop */
   const pw = {}; new Function('window', fs.readFileSync(path.join(R, 'v2', 'app', 'stage', 'plan.js'), 'utf8'))(pw);
@@ -63,10 +69,13 @@ module.exports = async function (browser) {
   /* what a boy who knows the answer does, for each kind; wrong = a wrong one on purpose */
   async function act(pg, e, wrong) {
     /* the keypad (M5-REV1): he types the number, or the time as digits */
-    const pad = e.kind === 'count' || e.kind === 'diff' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'tread' || ((e.kind === 'graph' || e.kind === 'bar') && e.q !== 'most' && e.q !== 'fewest');
+    const pad = e.kind === 'count' || e.kind === 'diff' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'tread' || e.kind === 'jug' || ((e.kind === 'graph' || e.kind === 'bar') && e.q !== 'most' && e.q !== 'fewest');
     if (pad) { const v = e.kind === 'tread' ? T(wrong ? e.h % 12 + 1 : e.h, e.m).replace(':', '') : String(wrong ? e.n + 1 : e.n);
       for (const d of v) await pg.click('.mk-key[data-k="' + d + '"]'); return pg.click('#padok'); }
     if (e.kind === 'smake') { const n = wrong ? (e.n < 8 ? e.n + 1 : e.n - 1) : e.n; for (let i = 3; i < n; i++) await pg.click('#cmore'); return pg.click('#mkok'); }
+    if (e.kind === 'jugfill') { const n = wrong ? e.n + 1 : e.n; for (let i = 0; i < n; i++) await pg.click('#jmore'); return pg.click('#jok'); }
+    if (e.kind === 'jugmore') { const ri = [0, 1].find(i => B.judge(e, i).ok); return pg.click('.mk-pick[data-v="' + (wrong ? 1 - ri : ri) + '"]'); }
+    if (e.kind === 'heavy') { const o = e.opts.find(x => wrong ? x !== e.unit : x === e.unit); return pg.click('.mk-pick[data-v="' + o + '"]'); }
     if (e.kind === 'len') { const t = e.most ? Math.max(...e.lens) : Math.min(...e.lens), ri = e.lens.indexOf(t); await pg.click('.mk-rib[data-v="' + (wrong ? (ri + 1) % 3 : ri) + '"]'); }
     else if (e.kind === 'put') { const ok = e.slots.filter(c => B.judge(e, c).ok), no = e.slots.filter(c => !B.judge(e, c).ok); await pg.click('.mk-cell[data-v="' + (wrong ? no[0] : ok[0]) + '"]'); }
     else if (e.kind === 'units') { const n = wrong ? e.n - 1 : e.n; for (let i = 0; i < n; i++) await pg.click('#more'); await pg.click('#done'); }
@@ -115,7 +124,7 @@ module.exports = async function (browser) {
       }
       if (all) {
         await pg.waitForSelector('.gk-pay', { timeout: 15000 }); await pg.waitForTimeout(600); await shot('payoff'); await pg.click('.gk-payok');
-        await pg.waitForSelector('.mk-end #back', { timeout: 8000 }); await shot('end');
+        await pg.waitForSelector('.mk-end #back', { timeout: 8000 }); await pg.waitForTimeout(1300); await shot('end');
         const s = await pg.evaluate(() => window.__market.state());
         if (!s.rushed) out.fails.push('Market Street ' + tag + ': no rush errand in the run (GREAT-GAMES 7)');
         if (!s.tricks) out.fails.push('Market Street ' + tag + ': quick right answers played no trick (ZOOM-AND-TRICKS)');

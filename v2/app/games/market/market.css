@@ -306,6 +306,21 @@ button.mk-tk { cursor: pointer; border-radius: 6px; } button.mk-tk:hover { backg
   .mk-bank { gap: 8px; } .mk-coin { padding: 4px 6px 2px; } .mk-coin img, .mk-coin.c-q img { width: 52px; } .mk-coin.c-d img { width: 44px; } .mk-coin.c-p img { width: 48px; } }
 /* the final streets: dusk from the start, the clock always in view and swinging */
 .mk-s-final .mk-sclock { display: block; }
-.mk-boss .mk-dusk { opacity: .35 !important; background: linear-gradient(rgba(60,30,90,.55), rgba(255,120,40,.25)); }
-.mk-boss .mk-paint { animation: mk-bosszoom 14s ease-in-out infinite alternate; }
+.mk-boss .mk-dusk { background: linear-gradient(rgba(60,30,90,.55), rgba(255,120,40,.25)); }
+.mk-boss .mk-paint { animation: none; }   /* REV2: no zoom on the last street, so the tower hands stay on the painted face; night falls instead */
 @keyframes mk-bosszoom { to { transform: scale(1.08) translateY(-1%); } }
+
+/* M5: the milk stall (cups, pints, quarts) - the lesson's glass, bottle and pitcher pictures */
+.mk-jugs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-end;margin:6px 0 10px;min-height:70px}
+.mk-jugs img{height:78px;width:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.mk-jm .mk-pick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 14px}
+.mk-jm .mk-jugs{margin:0;min-height:0;gap:4px}.mk-jm .mk-jugs img{height:46px}
+.mk-urn{border:3px dashed #c9a86a;border-radius:18px;padding:6px 10px 8px;margin:4px auto 8px;max-width:440px;background:rgba(255,250,235,.7)}
+.mk-urnlabel{display:block;text-align:center;font-size:18px;color:#6b4a1f}
+.mk-heavy{height:130px;width:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+@media (max-width:600px){.mk-jugs img{height:56px}.mk-jm .mk-jugs img{height:34px}.mk-heavy{height:96px}}
+/* REV2: a trick on the big Shmuli-and-wagon: big hops and a twirl as he crosses the street */
+.mk-walker.go.hop { animation: mk-walkhop 1.7s cubic-bezier(.4,.1,.6,.9); }
+@keyframes mk-walkhop { 0% { opacity: 1; transform: translateX(-110%); } 20% { transform: translateX(12vw) translateY(-40px) rotate(-6deg); } 40% { transform: translateX(32vw) translateY(0); } 55% { transform: translateX(46vw) translateY(-60px) rotate(8deg) scale(1.1); } 70% { transform: translateX(60vw) translateY(0); } 99% { opacity: 1; transform: translateX(100vw); } 100% { opacity: 0; transform: translateX(100vw); } }
+@media (prefers-reduced-motion: reduce) { .mk-walker.go.hop { animation: none; } }
+.mk-boss .mk-dusk { transition: opacity 1.2s ease; background: linear-gradient(#0b1440, #3a2a5a); }
