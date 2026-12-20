@@ -44,7 +44,7 @@
     'g1-math/tens2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.01', lv: 'A2', does: 'build tens and ones' },
     'g1-math/tens3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.01', lv: 'A3', does: 'build tens and ones' },
     'g1-math/tens4': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.01', lv: 'A4', does: 'build tens and ones' },
-    'g1-math/pv1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.01', lv: 'A4,A2', does: 'build tens and ones' },
+    'g1-math/pv1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.01', lv: 'AW', does: 'build tens and ones' },
     'g1-math/addt': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L02.10', does: 'add tens and ones' },
     'g1-math/cmp': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.02', does: 'compare two numbers' },
     'g1-math/tenml': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.03', does: 'ten more and ten less' },

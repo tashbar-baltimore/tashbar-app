@@ -82,3 +82,5 @@ Next (from the review's list, in order):
 - Pairs: g1 add3n → new D7 (three numbers to 20), g1 story → new W3 (stories to 20), both in the Little Yard after A9. 74 levels.
 - Next: the 7 plain-words lines in yard-m3-teach-2.json; then the open pairs (pv1 digit worth, pv5c compare, conv6 line plot); then re-review.
 - DONE: the 7 plain-words lines of re-review 2 ("is bigger", "is more than", level names without 'Jump 100'/'holds the place'/'stretch it' in Level 1, '( ) first' as the lesson says it, R4 'Estimate. Is he close?', stretch card 'write what each pile is worth').
+- DONE: AW 'What is the digit worth?' (g1 pv1, half.js lv 'AW'): 'Which load has a 9 worth 90?' three loads with the same digits, only one has it in that place; miss 'In 95, the 9 is worth 90.'; its own How to do it. 75 levels. Taps test now covers 'has' (AW, B4). Looked at 390.
+- Still open: pv5c compare of 5-6 digit numbers (M3 lines them up; a 'cmp' for big numbers needs signs only, no load); conv6 line plot of eighths (no level).

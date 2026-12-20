@@ -154,6 +154,13 @@ var GC_GAMES = {};
       var o = []; range(10, 99).forEach(function (n) { if (n <= 89) o.push([n, 10]); if (n >= 20) o.push([n, -10]); }); return o; } },
     { id: 'A9', ch: 'c0', op: 'jump', as: 'J1', skill: TKT, name: 'Take away tens: 70 − 30, 56 − 20', items: function () {   /* take off beams; the blocks stay (her Lesson 18, g1-math/takt) */
       var o = []; range(20, 99).forEach(function (n) { range(1, Math.floor(n / 10) - (n % 10 ? 0 : 1)).forEach(function (k) { if ((n + k) % 3 === 0 || n % 10 === 0) o.push([n, -10 * k]); }); }); return o; } }
+    /* g1 pv1 "what a digit is worth" (fresh review F2): the lesson's page hunt as a load hunt. "Which load has a 4 worth 40?": three loads, the same digits, only one has
+       that digit in that place (47, not 74 or 14). Judged by B4's rule (op 'has', place 1 tens, 2 ones) */
+    , { id: 'AW', ch: 'c0', op: 'has', as: 'B4', skill: PV, name: 'What is the digit worth?', items: function () {
+      var o = []; range(12, 98).forEach(function (n) { var t = Math.floor(n / 10), u = n % 10; if (!u || t === u) return;
+        var p = n % 2 ? 1 : 2, x = p === 1 ? t : u, sw = u * 10 + t, other = p === 1 ? (((t + 2) % 9) + 1) * 10 + t : u * 10 + ((u + 2) % 9) + 1;
+        if (other === n || other === sw || Math.floor(other / 10) === 0 || (p === 1 ? Math.floor(other / 10) === t : other % 10 === u)) return;
+        var s = [n, sw, other], r = n % 3; o.push([p, x, s[r], s[(r + 1) % 3], s[(r + 2) % 3]]); }); return o; } }
   ];
   var AS = {}; C0.forEach(function (l) { AS[l.id] = l.as; });
   Array.prototype.unshift.apply(Y.levels, C0);
@@ -597,7 +604,7 @@ function items(id) { if (ITEMS[id]) return ITEMS[id]; var seen = {}; return (ITE
 function norm(s) { return String(s == null ? '' : s).replace(/−/g, '-').replace(/\s+/g, ' ').trim(); }
 /* The levels in LESSON order (v2/app/lessons/LADDER.json, each lesson's levels from games/half.js; a level no lesson opens sits just before the next one).
    Mixed review comes only from levels before his in this order, never a later lesson or grade (fresh review 2, ingredient 11 f). v2/tests/yard.js remakes it and fails when it is stale. */
-var YORDER = 'K2 K6 K7 K3 K4 K5 K1 A1 A2 A3 A4 A5 A6 D7 A7 A8 A9 W3 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D5 W1 D6 D3 D4 W2 R1 R2 R3 R4 Q6 Q1 Q2 Q3 Q4 Q5 V1 M1 M2 M3 M4 M5 M6 X1 Q8 Q7 Q9 V2 V3 V4 V6 M7 N1 V5 X3 X2 Z1 U1 U2 U3 G1';
+var YORDER = 'K2 K6 K7 K3 K4 K5 K1 A1 A2 A3 A4 A5 A6 AW D7 A7 A8 A9 W3 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D5 W1 D6 D3 D4 W2 R1 R2 R3 R4 Q6 Q1 Q2 Q3 Q4 Q5 V1 M1 M2 M3 M4 M5 M6 X1 Q8 Q7 Q9 V2 V3 V4 V6 M7 N1 V5 X3 X2 Z1 U1 U2 U3 G1';
 window.YARDBANK = {
   order: YORDER.split(' '), name: Y.name, levels: Y.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name }; }),
   chapters: Y.chapters, masters: Y.masters, show: Y.show,
