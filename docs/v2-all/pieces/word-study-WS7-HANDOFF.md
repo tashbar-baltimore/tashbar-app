@@ -1,0 +1,31 @@
+# HANDOFF: seat WS7, The Snowline as Word Study's game
+
+Owner: session_01BjtXCRejRF6GSzUycpfPpn · lock `claude/claim-word-study-WS7` · works on `claude/v2-all`. Card: `docs/v2-all/pieces/word-study.md` (seat WS7), game card `pieces/snowline.md`, the game's long history `pieces/snowline-HANDOFF.md` (J4 stopped at review 17, 2026-12-19 05:15; WS7 takes it on from there).
+
+**What was asked (in one line):** Snowline is the game half of every Word Study lesson: one level per lesson matched in half.js, the same mistake twice sends him back to the teaching, earlier units come back in mixed runs, a challenge per slope, real obstacles; finish J4's G6 random-tapping test and a second fresh review. Done = GREAT-GAMES all 4+ (11 included), game-mistakes clean, played at 1366 and 390.
+
+## Done
+1. (2026-12-20) **Every built Word Study lesson opens its own level.** mk-ws.js reads Levels 2-8 (a unit joins when program.json lists its lesson): new mountains Level 6 (16 levels, 954 items) and Level 7 (14 levels, 702 items); Level 2 Units 26-30 (levels already made) now listed. half.js: g2 ws26-30, g6 ws1-16, g7 ws1-14. program.json: G2 U26-30 game Snowline; mk.py re-run. Levels 6-7 take the lesson's own "New rule" line as their rule (the sort hint there is only a question; builder notes are dropped). Long gate labels shortened (root alone when the root's meaning does not fit: graph, scope; the meaning is in Remember). `v2/tests/snowline.js` checks mountains 6 and 7 too: bank 18 ok, 0 fail.
+
+2. (2026-12-20) **Answer key, Levels 6-7 and Level 2 Units 26-30** (helper read 1,889 items): 26 items with a second right gate or a sound-alike (accept/except) BLOCKed with reasons in mk-ws.js; 'bomb' never on a card (NOWORD), 'sword' kept only in Mrs. Khaver's Level 5 lists. HOS-free note to WS6: Level 7 Unit 6 uses 'bomb' (a weapon word): swap it in the lesson.
+3. (2026-12-20) **Send-back (F4)** in game.js + help.js `mistake()`: one key per kind of mistake (sort: the pile he took for the pile it is; find: the part asked; read/spell: the unit part he missed, else the one sound he swapped (i for a), else the same word). The second time in a run: the slope stops on "The same mistake again. Let's look at how." (his gate crossed out beside the right one, the miss line, the lesson's rule when the mistake is about the unit's part, the steps, the lesson's example), Keep skiing, and from a lesson Back to the lesson. Posts `{type:'half-teach', game, skill, kind, lv}` at once and `{..., go:true}` on the button (falls back to 'half-done' after 0.6 s if no lesson takes it). Played at 1366 (G6U8, 4 cards in 14 gates of wrong picks, no errors) and 390 (G7U12: the card fits, buttons in reach).
+4. (2026-12-20) **Comeback (F5)**: P.lv[id].at = the day he first marked a unit; a unit 14+ or 28+ days old comes back first in the run's review gates (2 gates each, at most 3 units), tagged "From 2 weeks ago" / "From 4 weeks ago"; each window is done once seen. Played at 390 (G6U1 15 days, G6U2 30 days: both came back).
+5. (2026-12-20) **game-mistakes.js checks every Snowline mountain** (was only Level 2): 137 levels, 7,275 items, clean. G7c (the right gate the only longest) fixed in WS26, WS27, G6U7: read gates as long as the answer, WS26 extra open/closed words as wrong gates (PILEPLUS), WS27 fits with a longer wrong gate (each read: none fits).
+
+## Next (exact next step first)
+1. Level 3 (WS3) and Level 8 (WS6) when their lessons are listed: re-run mk-ws.js, check, add half.js lines.
+2. (send-back and comeback done, see Done 3-4) F-LOOP: half.js should take `{type:'half-teach', go:true}` from the open game: close it, run the lesson's teaching (PV.reteach), reopen the game.
+3. Real obstacles and a challenge per slope (check every mountain's slopes c1-c8 have one).
+4. G6 random tapping (5 minutes, CPU 4x), then fresh review (GREAT-GAMES 11 ingredients + feel + pair), `node docs/v2-all/program/game-mistakes.js` (or the current name), play 1366 and 390.
+
+## Decided (and why)
+- Level 6-7 labels: the root alone when "root (meaning)" does not fit 12 letters, the same for every gate of that level (a mix of glossed and bare gates would be a clue).
+- Coordination with F-LOOP: the game follows the message convention already in four games; F-LOOP owns half.js's listener.
+
+## Open problems
+- Level 7 Unit 6 lesson (WS6) still has the word bomb; the game leaves it out.
+
+## How to run the checks
+- `node v2/app/games/snowline/mk-ws.js` (writes ws-bank.js), `python3 docs/v2-all/program/mk.py` after program.json changes.
+- Bank only (no browser): `node -e "require('./v2/tests/snowline.js')(null).then(r=>{r.fails.forEach(x=>console.log('FAIL',x));console.log(r.oks.length,'ok')})"`
+- Full: `node v2/tests/snowline.js`, `node v2/tests/half.js`.

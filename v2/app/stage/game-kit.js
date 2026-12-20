@@ -140,4 +140,45 @@
     root.querySelector('.gk-payok').onclick = close;
     return { close: close, el: root };
   };
+
+  /* ---------- 4. THE SEND-BACK (F4, TEACH-PRACTICE-DEEPEN section 2: "The same mistake twice sends him back"; seat F-LOOP 2026-12-20).
+     The game names each mistake by its kind (a short key the game chooses: 'carry', 'slip', 'short1', 'times-for-plus'). The SAME
+     kind twice in one run opens the lesson's teaching for that mistake, then he comes back to the game where he was.
+       GKIT.sameTwice(key, o)  counts the kind; on the second time it calls GKIT.sendBack(o) and returns true (the count starts again).
+       GKIT.sendBack(o)        o = { mistake: key, skill, line (at most 10 words, plain: "You forgot to carry the 1."), onBack(how), fallback(done) }
+     From a lesson (games/half.js opened the game with ?from=lesson): the lesson hides the game, plays its teaching (PV.reteachFor), shows
+     the game again and onBack('lesson') runs: resume the run there (pause your clock and world until then). Opened on its own, or a
+     lesson page that cannot teach it: fallback(done) shows your own steps (your "How to do it"), then onBack('game'). With neither,
+     onBack('none') at once. Every send-back is kept on this device (localStorage 'tl2-sendback', last 200) for the comeback (F5) and
+     the teacher view (F7); never money. Model and test: v2/tests/game-kit.js ("send-back"). */
+  K.fromLesson = window.parent !== window && /[?&]from=lesson\b/.test(location.search);
+  var counts = {}, SBKEY = 'tl2-sendback';
+  K.mistakes = { count: function (k) { return counts[k] || 0; }, reset: function () { counts = {}; } };
+  K.sameTwice = function (key, o) {
+    key = String(key || ''); if (!key) return false;
+    counts[key] = (counts[key] || 0) + 1;
+    if (counts[key] < 2) return false;
+    counts[key] = 0; o = o || {}; if (o.mistake == null) o.mistake = key; K.sendBack(o); return true;
+  };
+  function keep(o, how) {
+    try { var a = JSON.parse(localStorage.getItem(SBKEY) || '[]') || []; a.push({ at: Date.now(), game: (location.pathname.match(/games\/([^/]+)/) || [])[1] || '', skill: o.skill || '', mistake: o.mistake || '', how: how });
+      localStorage.setItem(SBKEY, JSON.stringify(a.slice(-200))); } catch (e) {}
+  }
+  K.sendBack = function (o) {
+    o = o || {}; if (o.line) check('miss', o.line);
+    var st = K.state.sendBack = { mistake: o.mistake || '', skill: o.skill || '', line: o.line || '', how: null, open: true }, ended = false;
+    function back(how) { if (ended) return; ended = true; st.how = how; st.open = false; window.removeEventListener('message', hear); clearTimeout(t); keep(o, how); if (o.onBack) o.onBack(how); }
+    function local() { if (typeof o.fallback === 'function') o.fallback(function () { back('game'); }); else back('none'); }
+    if (!K.fromLesson) { local(); return st; }
+    hush(); K.music.stop();
+    var acked = false, t = setTimeout(function () { if (!acked) { window.removeEventListener('message', hear); local(); } }, 3000);   /* an older lesson page does not answer: his own steps */
+    function hear(e) {
+      if (e.source !== window.parent || e.origin !== location.origin) return;
+      var d = e.data || {}; if (d.half === 'reteach-ok') { acked = true; clearTimeout(t); }
+      else if (d.half === 'resume') { if (d.none) { window.removeEventListener('message', hear); local(); } else back('lesson'); }
+    }
+    window.addEventListener('message', hear);
+    try { window.parent.postMessage({ half: 'reteach', mistake: o.mistake || '', skill: o.skill || '', line: o.line || '' }, location.origin); } catch (e) { clearTimeout(t); local(); }
+    return st;
+  };
 })();

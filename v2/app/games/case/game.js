@@ -145,7 +145,7 @@ function pickRun(lv, boss) {
 }
 function start(id, boss) {
   const ch = boss || B.level(id).ch, n = boss ? BOSS : RUN; armed = false; cur = null; inp = null;
-  R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now() };
+  R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now(), mist: {}, teach: null };
   S.mount({ grower: { label: boss ? 'Clue board' : 'Lantern row', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
   SND.preload(); W.dark(0); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
@@ -323,6 +323,7 @@ function miss(it, el) {
     const free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x); const j = free.length ? free[Math.floor(Math.random() * free.length)] : it.i;
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
   const rv = B.reveal(it.lv, it.i), d = $('.cf-doc');
+  { const mk = it.lv + ':' + mistakeOf(rv); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it; }   /* F1: the same mistake twice: the teaching comes back */
   showOnPaper(it, rv);
   $('#how').onclick = () => whyCard(it, rv);
   /* one short line, after he has seen it happen (rule 15: at most one short line of words) */
@@ -335,8 +336,34 @@ function miss(it, el) {
     if (t) t.replaceWith(a); else d.appendChild(a);
     { const wc = $('#why'); if (wc && !wc.hidden) $('#gotit').style.display = 'none'; }
     S.speak(rv.why.replace(/[“”"]/g, ''));
-    let gone = false; $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; next(); }; }, 1600);
+    let gone = false; $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; if (R.teach) teachAgain(R.teach, next); else next(); }; }, 1600);
   save();
+}
+/* F1 "It teaches" (HoS 2026-12-20, GREAT-GAMES 11): which mistake this was, so the game knows when the SAME one comes twice in a run:
+   a big letter, a missing or wrong mark (which mark), a wrong word, a letter's order, or seeing a mistake on a clean note. */
+function mistakeOf(rv) {
+  if (rv.kind === 'order') return 'order';
+  if (rv.kind === 'pick') return 'pick:' + String(rv.right).toLowerCase();
+  if (rv.shown === rv.fixed) return 'clean';
+  const a = words(rv.shown), b = words(rv.fixed);
+  if (a.length !== b.length) return 'words';
+  for (let k = 0; k < a.length; k++) { if (a[k] === b[k]) continue;
+    if (a[k].toLowerCase() === b[k].toLowerCase()) return 'capital';
+    const m = x => x.replace(/[A-Za-z0-9]/g, '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+    if (a[k].replace(/[^A-Za-z0-9]/g, '').toLowerCase() === b[k].replace(/[^A-Za-z0-9]/g, '').toLowerCase()) return 'mark:' + m(b[k]);
+    return 'word'; }
+  return 'other';
+}
+/* The same mistake twice in a run sends him back to the teaching: the lesson's steps and its example, and, from a lesson, the way back to it.
+   The street waits: nothing moves on until he taps Keep reading. */
+function teachAgain(it, then) {
+  R.teach = null; const run = R, h = H.howTo(it.lv), w = $('#why'); w.hidden = false; armed = false;
+  w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="cf-ex">' + esc(h.example) + '</p>' : '') +
+    '<div class="cf-endbtns">' + go('Keep reading', 'keepon') + (FROM ? '<button class="cf-plain" id="relearn">Back to the lesson</button>' : '') + '</div>';
+  S.speak('The same mistake again. Let\u2019s look at how. ' + h.steps.join(' '));
+  { const n = $('#gotit'); if (n) n.style.display = 'none'; }   /* one gold button on the screen: Keep reading */
+  $('#keepon').onclick = () => { w.hidden = true; if (R === run) then(); };
+  if (FROM) $('#relearn').onclick = backToLesson;
 }
 function howTo(it) {
   it.how = true;   /* opening How to do it turns zoom off for this note */

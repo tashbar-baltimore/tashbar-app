@@ -224,7 +224,7 @@ function next() {
   S.speak((it.rush ? 'Rush order! ' : '') + sh.say); W.talk(); if (it.rush) SFX.creak();
   /* the wagons for this order */
   W.crate(it.lv === 'U1' ? d[1] : null, d[2], d[3], d[0] === 2);   /* U1: the empty crate by the wagon (YARD-CS9 note 2) */
-  W.noTags(it.lv === 'K8');
+  W.noTags(it.lv === 'K8'); if (R && R.race) W.big(it.lv === 'K5' ? 1.5 : /^K/.test(it.lv) ? 2.4 : 0);   /* a finale mixes levels: Level K pieces and its close camera per order (review 5) */
   if (KEYPAD(it.lv)) W.wagonsIn([0], it.lv === 'U4' ? ['?'] : null);   /* M3 review 3 (skill): U1 and U4 are answered on the keypad from the crate or the plot, never with base-ten pieces */
   else if (op === 'build' || op === 'est' || op === 'near' || op === 'sum') W.wagonsIn([0]);   /* YARD-R: R1/R2 are a build too (he loads the rounded number), never a two-wagon tap */
   else if (op === 'place' || op === 'join') W.wagonsIn([0]);
@@ -631,7 +631,7 @@ function miss(it, el) {
 /* every number of 4 or more digits in the text (never inside a tag) gets its commas */
 function commas(h) { return String(h).replace(/(^|>)([^<]*)/g, (m, a, t) => a + t.replace(/(^|[^\d.,])(\d{4,})(?![\d.])/g, (x, p, n) => p + fmt(n))); }
 function boardMiss(it, a) { const pn = $('#panel'), d = it.d, bad = id => { const e = $('#' + id); if (e) e.classList.add('yd-cbad'); };
-  if (!(inp.cols || inp.ld || inp.rows || inp.xs || inp.g1 || it.lv === 'Z1')) return false;
+  if (!(inp.cols || inp.ld || inp.rows || inp.xs || inp.g1 || it.lv === 'Z1' || it.lv === 'U4')) return false;   /* U4: the line plot stays up on a miss (review 5) */
   pn.classList.add('yd-pmiss');
   if (inp.cols) { const r = String(a).split('').reverse(); inp.cols.typed.forEach((x, i) => { if (String(x) !== (r[i] || '0')) bad('cc-s-' + i); }); }
   if (inp.ld) { const L = inp.ld, rq = String(Math.floor(d[0] / d[1])).padStart(L.A.length - L.s0, '0'); L.q.forEach((x, k) => { if (String(x) !== rq[k]) bad('ldq-' + (L.s0 + k)); });
