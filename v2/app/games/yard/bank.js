@@ -263,15 +263,22 @@ var GC_GAMES = {};
         if ((a + b) % 2) { if (rd(a, 10) + rd(b, 10) <= 900) o.push([a, b, 10]); } else if (a > b && rd(a, 10) - rd(b, 10) > 0) o.push([a, -b, 10]); }); });
       range(120, 680, 23).forEach(function (a) { range(110, 480, 31).forEach(function (b) { if (a % 100 === 50 || b % 100 === 50) return;
         if ((a + b) % 2) { if (rd(a, 100) + rd(b, 100) <= 900) o.push([a, b, 100]); } else if (a > b && rd(a, 100) - rd(b, 100) > 0) o.push([a, -b, 100]); }); });
-      o.push([312, 489, 100], [538, -207, 100], [48, 31, 10]); return o; } }
+      o.push([312, 489, 100], [538, -207, 100], [48, 31, 10]); return o; } },
+    /* TEACH, PRACTICE, DEEPEN (fresh review F2, est2): "is the answer about right?". Dov gives an answer; he builds his own estimate, then says if Dov's answer is close.
+       Half of Dov's answers are right (always within one ten or hundred of the estimate); half are far off (3 or 4 tens or hundreds away), so the estimate decides, never a guess */
+    { id: 'R4', ch: 'c2', op: 'est', skill: EST, name: 'Is it about right?', items: function () {
+      var o = [], k = 0; BYR.R3.items().forEach(function (d, j) { if (j % 4) return; var u = d[2], t = d[0] + d[1], far = (k % 4 === 1 ? 3 : 4) * u * (k % 3 ? 1 : -1), c = k % 2 ? t + far : t; k++;
+        if (c > 0) o.push([d[0], d[1], u, c]); }); return o; } }
   ];
+  var BYR = {}; R.forEach(function (l) { BYR[l.id] = l; });
   Array.prototype.push.apply(Y.levels, R);
   var ans = Y.answer, shw = Y.show;
   Y.answer = function (lv, d) { if (lv === 'R1' || lv === 'R2') { var v = Number(d[0]), lo = Number(d[1]), hi = Number(d[2]); return isNaN(v + lo + hi) || v < lo || v > hi ? null : String(v - lo < hi - v ? lo : hi); }
-    if (lv === 'R3') { var u = Number(d[2]), a = Number(d[0]), b = Number(d[1]); if (!(u === 10 || u === 100) || isNaN(a + b)) return null; var e = rd(a, u) + (b < 0 ? -rd(-b, u) : rd(b, u)); return e > 0 ? String(e) : null; }
+    if (lv === 'R3' || lv === 'R4') { var u = Number(d[2]), a = Number(d[0]), b = Number(d[1]); if (!(u === 10 || u === 100) || isNaN(a + b)) return null; var e = rd(a, u) + (b < 0 ? -rd(-b, u) : rd(b, u)); return e > 0 ? String(e) : null; }
     return ans(lv, d); };
   Y.show = function (lv, d) { if (lv === 'R1' || lv === 'R2') return 'Round ' + d[0] + ' to the nearest ' + (lv === 'R1' ? 'ten' : 'hundred');
-    if (lv === 'R3') return 'Estimate ' + d[0] + (d[1] < 0 ? ' − ' : ' + ') + Math.abs(d[1]); return shw(lv, d); };
+    if (lv === 'R3') return 'Estimate ' + d[0] + (d[1] < 0 ? ' − ' : ' + ') + Math.abs(d[1]);
+    if (lv === 'R4') return 'Dov got ' + d[3] + ' for ' + d[0] + (d[1] < 0 ? ' − ' : ' + ') + Math.abs(d[1]) + '. Estimate, then check'; return shw(lv, d); };
   Y.masters[RND] = ['R1', 'R2']; Y.masters[EST] = ['R3'];
 })(GC_GAMES.yard);
 /* 2.0 (2026-12-18, seat 2G, COMING-SOON step): four more Stone Yard (c1) levels, one per Level 2 lesson that ended on "Coming soon".

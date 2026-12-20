@@ -59,7 +59,7 @@
     'g2-math/word2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.10', does: 'story orders to 1,000' },
     'g3-math/pv10k': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L04.02', does: 'place value to 10,000' },
     'g3-math/est1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L04.01', does: 'round to the nearest ten and hundred' },
-    'g3-math/est2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.03', does: 'estimate a sum or difference' },
+    'g3-math/est2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.03', lv: 'R3,R4', does: 'estimate a sum or difference' },
     'g3-math/col3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.14', does: 'add and take away to 10,000' },
     'g3-math/mul3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.15', does: 'multiply a big number by one digit' },
     'g3-math/word3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.09', does: 'two-step story orders' },
