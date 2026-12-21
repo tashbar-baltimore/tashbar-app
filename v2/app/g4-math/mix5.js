@@ -20,14 +20,14 @@
   var I = {
     /* a mixed number to a fraction: tap it, then write the top */
     toImp: function (m, help) { m = m ? RO.fresh(function () { return m; }) && m : one(); var w = m[0], a = m[1], d = m[2], n = w * d + a;
-      return RO.act({ W: 3, d: d, help: help, ans: n, say: w + ' and ' + a + '/' + d + ' = ?/' + d + '. Find it first.', show: B(mn(w, a, d) + ' = ' + red + '/' + d),
+      return RO.act({ W: 3, d: d, help: help, ans: n, say: w + ' and ' + a + '/' + d + ' = ?/' + d + '. Tap it on the rope first.', show: B(mn(w, a, d) + ' = ' + red + '/' + d),
         line: 'Tap the float at ' + w + ' and ' + a + '/' + d + '.', qline: 'Tap it. Then write the top.', text: function (k) { return RO.smix(k, d); }, short: w + ' ' + a + '/' + d + ' = ?/' + d, pay: n + '/' + d + '!',
         then: { kind: 'pad', q: 'How many ' + (d === 2 ? 'halves' : d === 3 ? 'thirds' : 'fourths') + '? ' + red + '/' + d, n: n },
         why: w + (w > 1 ? ' wholes' : ' whole') + ' = ' + w * d + '/' + d + '. ' + w * d + ' + ' + a + ' = ' + n + '. So ' + w + ' and ' + a + '/' + d + ' = <b>' + n + '/' + d + '</b>.' }); },
     /* a fraction to a mixed number: tap it, then write the wholes */
     toMix: function (m, help) { m = m || one(); var w = m[0], a = m[1], d = m[2], n = w * d + a;
-      return RO.act({ W: 3, d: d, help: help, ans: n, say: n + '/' + d + ' = ? and ' + a + '/' + d + '. Find it first.', show: B(n + '/' + d + ' = ' + mn(red, a, d)),
-        line: 'Count ' + n + ' parts from 0.', qline: 'Tap it. Then write the wholes.', short: n + '/' + d + ' = ? ' + a + '/' + d, pay: 'Right!',
+      return RO.act({ W: 3, d: d, help: help, ans: n, say: n + '/' + d + ' = ? and ' + a + '/' + d + '. Tap it on the rope first.', show: B(n + '/' + d + ' = ' + mn(red, a, d)),
+        line: 'Count ' + n + ' parts from 0.', qline: 'Tap it. Then write the wholes.', short: n + '/' + d + ' = ? ' + a + '/' + d, pay: n + '/' + d + ' = ' + w + ' and ' + a + '/' + d,
         then: { kind: 'pad', q: 'How many wholes?', n: w },
         why: d + '/' + d + ' is 1 whole. ' + n + ' = ' + w * d + ' + ' + a + ', so ' + n + '/' + d + ' is ' + w + (w > 1 ? ' wholes' : ' whole') + ' and ' + a + ' more: <b>' + w + ' and ' + a + '/' + d + '</b>.' }); },
     /* just the place: steer to a mixed number */
