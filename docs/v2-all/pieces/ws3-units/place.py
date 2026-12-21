@@ -36,4 +36,7 @@ WRITE = {
  8: {'x': 50, 'y': 76, 'w': 44},    # under the track: the cars couple on at y 46
  15: {'x': 50, 'y': 78, 'w': 44},   # on the ground: the fruit boxes are at y 40
  22: {'x': 50, 'y': 62, 'w': 44},   # on the cabinet: the pots go on the counter at y 38
+ 17: {'x': 44, 'y': 84, 'w': 44},   # on the deck: the goggles are at y 33-46 (review r1)
+ 18: {'x': 46, 'y': 84, 'w': 40},   # on the floor: the case and the rack are at y 25-50 (review r1)
+ 21: {'x': 46, 'y': 84, 'w': 36},   # in the aisle: the caps are on the seats at y 38-70 (review r1)
 }
