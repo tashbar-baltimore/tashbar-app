@@ -78,6 +78,12 @@ function checkItem(it) {
       if (/What went wrong/.test(say)) return; } }
   if ((m = txt.match(/Grade 7: (\d+) of (\d+) boys chose the zoo\. Grade 8: (\d+) of (\d+) boys chose the zoo\./))) { const p = m[1] / m[2], q2 = m[3] / m[4]; return one(it, it.opts.map(o => o === (p > q2 ? 'Grade 7' : p < q2 ? 'Grade 8' : 'The same')), 'likes more'); }
   if ((m = txt.match(/^(\d+) of (\d+) = \?%$/))) return key(m[1] * 100 / m[2]);
+  /* ---- table9 on the board (scene mode, 2026-12-21): sort: each slip's card is its grade's row and its choice's column, so the key
+     is the four counts; row %: the part is the asked grade and place, the whole that grade's total, and the percent is whole. ---- */
+  if (it.kind === 'tsort') { const c = [[0, 0], [0, 0]]; it.slips.forEach(q => c[q[0]][q[1]]++); if (String(it.ans) !== [c[0][0], c[0][1], c[1][0], c[1][1]].join(',')) fail(it, 'key ' + it.ans); if (it.slips.length < 4) fail(it, 'few slips'); return; }
+  if (it.kind === 'trow') { const m2 = say.match(/What percent of Grade (7|8) chose the (zoo|museum)\?/); if (!m2) return fail(it, 'words not read');
+    const r = m2[1] === '7' ? 0 : 1, j = m2[2] === 'zoo' ? 0 : 1, part = it.c[r][j], tot = it.c[r][0] + it.c[r][1];
+    if (String(it.ans) !== r + '' + j + ',' + r + 't') fail(it, 'key ' + it.ans); if ((part * 100) % tot) fail(it, 'percent not whole'); if (it.n !== part * 100 / tot + '%') fail(it, 'percent ' + it.n); return; }
   /* ---- data9 on the yard (scene mode, 2026-12-21): the stacks he sorts and taps. The key worked again from the numbers in the words
      (sort mode) or the stacks drawn (box mode): the median is the middle of the sorted seven; Q1 and Q3 the middles of the three
      below and above it. ---- */
