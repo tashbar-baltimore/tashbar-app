@@ -8,6 +8,7 @@ WSU({
 "scene": {"pic": "/pics/ws-u14-book.webp", "alt": "Chaim reads a nature book in a cozy library chair", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 20, "y": 30, "w": 34}, "grows": {"pieces": ["/pics/ws2-g-book.webp"], "size": 7, "n": 8, "at": [[6, 92, 0], [12, 95, 0], [18, 92, 0], [24, 95, 0], [30, 92, 0], [9, 87, 0], [21, 87, 0], [33, 96, 0]]}},
 "today": "Long e: ee, ea and more.",
 "reteach": {"way": "the same sound, two spellings, with pictures", "teach": [{"label": "bee", "title": "Say <em>bee</em>.", "parts": ["b", "ee"], "notes": ["b.", "ee: long e."], "end": "<b>bee</b>."}, {"label": "leaf", "title": "Say <em>leaf</em>. The same long e.", "parts": ["l", "ea", "f"], "notes": ["l.", "ea: long e too.", "f."], "end": "<b>leaf</b>. Learn which one each word uses."}]},
+"tryActs": ["hear", "gap:0", "gap:1", "sent", "sortBig", "fix:2"],
 "groups": [
 {
 "blank": "ee",

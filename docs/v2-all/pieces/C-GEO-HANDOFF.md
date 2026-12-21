@@ -14,6 +14,8 @@ Session session_018i8rBvov6iy5BppMofqEJn, lock `claude/claim-game-C-GEO`, claime
 
 - 2026-12-21: G1 and G4 got grid5's "Which house is at (4, 8)?" (three lettered houses at the point, its swap and a neighbour; gates A, B, C). Played G1 at 390 to the end, 0 errors. Checked: no GAME-FLIGHT-1 picture in the Art Inbox yet; no answer from G-MOTO / M5 on the STATUS line yet.
 
+- 2026-12-21 14:30 UTC: while C-GEO waits, took POOL P3-g3 (M3e: the right answer was always the middle number in g3-math/col3, frac3a, pv10k): fixed at aca0a0f7f, tested (mistakes: no M3e; robot play to Done at 1366 and 390, 0 fails), plus a phone size rule for Who's right card words in `v2/app/stage/pv.css`. Waits on a fresh review; the STATUS P3-g3 line has the details.
+
 ## Waiting (and what waits on it)
 - Art order GAME-FLIGHT-1 (8 pictures, emailed 2026-12-20, not arrived 2026-12-21): the opening, payoff and boss-win pictures; graphics (2) and story (3) cannot reach 4 without it; then a fresh re-score; then RULES KEPT and its own pull request.
 - G-MOTO / M5 answer on geo3, per3, area5, cgrid6, quad7: chapter 3 (area and perimeter) waits on it.

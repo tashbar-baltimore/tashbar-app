@@ -10,6 +10,7 @@ WSU({
 "scene": {"pic": "/pics/ws-u17-farm.webp", "alt": "Naftali, muddy and laughing, by a wooden fence with cows behind", "places": [{"x": 13, "y": 86, "w": 23, "h": 18}, {"x": 38, "y": 86, "w": 23, "h": 18}, {"x": 63, "y": 86, "w": 23, "h": 18}, {"x": 87, "y": 86, "w": 23, "h": 18}], "at": {"x": 20, "y": 12, "w": 34}, "grows": {"pieces": ["/pics/ws-w-hay.webp"], "size": 7, "n": 10, "at": [[8, 72, 0], [18, 74, 0], [8, 82, 0], [18, 85, 0], [28, 80, 0], [4, 92, 0], [14, 94, 0], [24, 92, 0], [34, 90, 0], [28, 70, 0]]}},
 "today": "er, ir, ur, or: the sound in her.",
 "reteach": {"way": "word families you know", "teach": [{"label": "herd", "title": "<em>her</em>, then <em>herd</em>.", "parts": ["h", "er", "d"], "notes": ["h.", "er, as in her.", "d."], "end": "<b>herd</b>."}, {"label": "stir", "title": "<em>sir</em>, then <em>stir</em>.", "parts": ["s", "t", "ir"], "notes": ["s.", "t.", "ir, as in sir."], "end": "<b>stir</b>."}]},
+"tryActs": ["sort", "gap:1", "gap:2", "sent", "fix:0", "clue"],
 "groups": [
 {
 "bin": "er",

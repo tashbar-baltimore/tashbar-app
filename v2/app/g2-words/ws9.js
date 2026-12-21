@@ -8,6 +8,7 @@ WSU({
 "scene": {"pic": "/pics/ws-u09-sandwich.webp", "alt": "Dovid chops a tomato while Abba lays cheese on bread", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 30, "y": 84, "w": 30}, "grows": {"pieces": ["/pics/ws2-g-bread.webp", "/pics/ws2-g-cheese.webp", "/pics/ws2-g-tomato.webp"], "size": 10, "n": 9, "at": [[72, 84, 0], [72, 82, 0], [72, 80, 0], [72, 78, 0], [72, 76, 0], [72, 74, 0], [72, 72, 0], [72, 70, 0], [72, 68, 0]]}},
 "today": "Two letters, one sound: sh, ch, th.",
 "reteach": {"way": "two letters, one sound, in one box", "teach": [{"label": "shape", "title": "Say <em>shape</em>. Three sounds, four boxes.", "parts": ["sh", "a", "p", "e"], "notes": ["sh: two letters, one sound.", "a says its name.", "p.", "e: no sound."], "end": "<b>shape</b>."}, {"label": "catch", "title": "Say <em>catch</em>.", "parts": ["c", "a", "tch"], "notes": ["c.", "a, like apple.", "ch after a short a: tch."], "end": "<b>catch</b>."}]},
+"tryActs": ["hear", "gap:0", "sortBig", "gap:1", "sent", "fix:2"],
 "groups": [
 {
 "blank": "tch|sh|ch",

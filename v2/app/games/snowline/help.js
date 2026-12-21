@@ -99,7 +99,7 @@
     if (k === 'cloze') { var s = d[1].split('_'); return { html: esc(s[0]) + '<span class="sl-blank">?</span>' + esc(s[1] || ''), tag: 'Which ending fits?', say: d[1].replace('_', 'blank') }; }
     if (k === 'ed') return { html: '<b>' + esc(d[1]) + '</b>: what does the -ed say?', tag: 'What does -ed say?', say: d[1] + '. Does the ending say tuh, duh, or id?' };
     if (k === 'oo') return { html: '<b>' + esc(d[1]) + '</b>: oo as in moon, or oo as in book?', tag: 'Which oo?', say: d[1] + '. Like moon, or like book?' };
-    if (k === 'loud') return { html: '<b>' + esc(d[1]) + '</b>', tag: 'What does it mean?', say: d[1].replace('-', '') + '. What does it mean?' };   /* WS5: the loud part tells the meaning (Level 5 Unit 18) */
+    if (k === 'loud') return { html: '<b>' + esc(d[1]) + '</b>', tag: 'What does it mean?', say: loudSay(d[1]) + ' What does it mean?' };   /* WS5: the loud part tells the meaning (Level 5 Unit 18) */
     if (k === 'oc') return { html: '<b>' + esc(d[1]) + '</b>: open or closed?', tag: 'Open or closed', say: d[1] + '. Open or closed?' };
     if (k === 'split' && String(d[1]).charAt(0) === '#') { var n = d[1].slice(1); return { html: 'Which word has <b>' + esc(n) + '</b> ' + (n === '1' ? 'beat' : 'beats') + '?', tag: 'Count the beats', say: 'Which word has ' + n + (n === '1' ? ' beat?' : ' beats?') }; }
     if (k === 'split') return { html: 'Where does <b>' + esc(d[1]) + '</b> split?', tag: 'Split it', say: 'Where does ' + d[1] + ' split?' };
@@ -162,7 +162,7 @@
     if (k === 'cloze') return d[1].replace('_', a);
     if (k === 'ed') return 'The ending of ' + d[1] + ' says ' + said(a) + '.';
     if (k === 'oo') return d[1] + ', like ' + a + '.';
-    if (k === 'loud') return d[1].replace('-', '') + ' means ' + a + '.';
+    if (k === 'loud') return loudSay(d[1]).replace(/\.$/, ',') + ' means ' + a + '.';
     if (k === 'oc') return d[1] + ' is ' + a + '.';
     if (k === 'split' && String(d[1]).charAt(0) === '#') return a + ' has ' + d[1].slice(1) + (d[1] === '#1' ? ' beat.' : ' beats.');
     if (k === 'split') return d[1] + ' splits ' + a.replace('-', ', ') + '.';
@@ -348,10 +348,12 @@
     L3: ['cry + es: the y turns to i. cries.', 'play + ed: a vowel before y. Keep the y. played.'], L6: ['night: igh says i. Picture the word you know.', 'cloud: ou says ow. Picture the word you know.']
   };
   /* J4 review 3 MUST 5: what the guide says aloud never reads a symbol: the speaker emoji is 'the speaker', a sound in slashes is just the sound */
-  function spoken(t) { return String(t || '').replace(/\u{1F50A}/gu, 'the speaker').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?/gu, '').replace(/\/([a-z]+)\//gi, '$1').replace(/\b([aeiouy])_e\b/gi, '$1 with a silent e').replace(/___/g, 'blank').replace(/\s{2,}/g, ' ').trim(); }
+  function spoken(t) { return String(t || '').replace(/\b([A-Z]{2,})-([a-z]+)\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', first part loud,'; }).replace(/\b([a-z]+)-([A-Z]{2,})\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', last part loud,'; }).replace(/,(\s*[:.?!,])/g, '$1').replace(/\bmynute\b/g, 'minute').replace(/\u{1F50A}/gu, 'the speaker').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?/gu, '').replace(/\/([a-z]+)\//gi, '$1').replace(/\b([aeiouy])_e\b/gi, '$1 with a silent e').replace(/___/g, 'blank').replace(/\s{2,}/g, ' ').trim(); }
   /* THE SEND-BACK (WS7, TEACH-PRACTICE-DEEPEN F4): what kind of mistake this miss was, so the same mistake twice can send him back to the
      teaching. Sort: the pile he took for the right pile. Find: the part he was asked for. Read, spell and the rest: the unit's part (or the
      word part) the right word has and his pick does not; else the word itself (the same gate missed twice). */
+  /* WS5 review 7 MUST 1: a voice cannot be trusted with stress: DES-ert is said "desert, first part loud," */
+  function loudSay(w) { var m = /^([A-Za-z]+)-([A-Za-z]+)$/.exec(String(w)); if (!m) return String(w).replace('-', '') + '.'; return (m[1] + m[2]).toLowerCase().replace(/^mynute$/, 'minute') + (/^[A-Z]{2,}$/.test(m[1]) ? ', first part loud.' : ', last part loud.'); }
   function mistake(it, a) { var c = String(it.chosen || '').toLowerCase(), la = String(a || '').toLowerCase(), k = it.kind;
     if (k === 'sort') return it.lv + ':sort:' + c + '>' + la;
     if (k === 'find') return it.lv + ':find:' + String(it.word).toLowerCase();

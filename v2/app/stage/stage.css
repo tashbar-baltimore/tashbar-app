@@ -30,7 +30,7 @@ body[data-sec="check"] main.st-card{background:#f1f5ff}body[data-sec="done"] mai
 main.st-ok{animation:st-glow .7s}@keyframes st-glow{0%{box-shadow:0 0 0 0 rgba(46,158,79,.9),0 10px 40px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 26px rgba(46,158,79,0),0 10px 40px rgba(0,0,0,.45)}}
 .st-cmd{display:flex;gap:12px;align-items:flex-start;margin:4px 0 12px}
 .st-cmd h1{flex:1;margin:0;font-size:34px;line-height:1.2;font-weight:800}
-.st-cmd h1 em{font-style:normal;color:#b5541c;background:#ffe7b8;border-radius:8px;padding:0 6px}
+.st-cmd h1 em{font-style:normal;color:#b5541c;background:linear-gradient(transparent .2em,#ffe7b8 .2em);border-radius:8px;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .st-say{flex:none;border:0;background:#f5e3b5;border-radius:50%;width:46px;height:46px;font-size:22px;cursor:pointer;box-shadow:0 3px 0 #d8bf86}
 .st-fb{min-height:46px;margin:12px 0 0;font-size:24px;font-weight:700;line-height:1.3;border-radius:14px;padding:0}
 .st-fb.ok{color:#1f7a3a;background:#e4f6e8;padding:8px 14px}.st-fb.no{color:#9b2c1a;background:#fde9e4;padding:8px 14px}.st-fb.info{color:#5a4310;background:#fff1c9;padding:8px 14px}

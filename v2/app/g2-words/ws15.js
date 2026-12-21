@@ -8,6 +8,7 @@ WSU({
 "scene": {"pic": "/pics/ws-u15-canteen.webp", "alt": "Naftali points at a picture menu at the school canteen counter", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 68, "y": 84, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-juice.webp"], "size": 5, "n": 8, "at": [[48, 60, 0], [55, 60, 0], [62, 60, 0], [69, 60, 0], [76, 60, 0], [83, 60, 0], [90, 60, 0], [97, 60, 0]]}},
 "today": "Long u: cute, music, few, blue.",
 "reteach": {"way": "where the sound is", "teach": [{"label": "cute", "title": "Say <em>cute</em>.", "parts": ["c", "u", "t", "e"], "notes": ["c.", "u says its name.", "t.", "e at the end."], "end": "<b>cute</b>."}, {"label": "few", "title": "Say <em>few</em>. Long u at the end.", "parts": ["f", "ew"], "notes": ["f.", "ew: long u at the end."], "end": "<b>few</b>."}]},
+"tryActs": ["fix:0", "sort", "hear", "sent", "clue", "sortBig"],
 "groups": [
 {
 "blank": "u(?<k>[^aeiou])e",

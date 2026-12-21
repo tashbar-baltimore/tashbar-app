@@ -1,0 +1,63 @@
+{
+ "reviewer": "fresh reviewer 10",
+ "date": "2026-12-21",
+ "looked": "Every step of r4, r12, r19, r30, r41, r45 (53 screens each: hook, warm-up, watch-me, together, all 36 practice, check/show-me, done) from the 1366x768 play in scratchpad k10/k-read, via contact sheets plus full-size r30 and r41 spot checks. Phone size not looked at. Wrong-answer screens not present in the play.",
+ "scores": {
+  "r4": {
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Keys right (sun/moon/fish/horse/nest/bee; sock, snake, mouse, mailbox all fit). Hook now says 'first sound' like every item (r4-1366-000), so rev9's word mismatch is fixed. Practice is still two acts, sort-to-plates and 'Tap every picture that starts like sun/bee', repeated 18 times (r4-1366-011, -013, -020, -031); Level 3 'No pictures now. Listen.' with ear icons (r4-1366-036 to -046) is the only change. Scene growth is only the small apple row; plates stay empty to the end (r4-1366-054). 'Todav' glyph clipping in the hook still there (r4-1366-000). '10/20 in a row! +$1.00' toast covers the end of the question text (r4-1366-031, -040)."
+  },
+  "r12": {
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Keys right; the iguana, inchworm and broom-like mop from rev9 are gone (snake, mouse, mailbox, map, milk clear). 'Each letter starts one picture' is replaced by 'Find the picture that starts with each letter' (r12-1366-017), fixed. Four acts (sort, tap-every, letter-with-picture, look-closely letter match) cycle three times with little new; 'Look closely. Put each letter on the one like it.' (r12-1366-023, -037) is shape-matching, looks only. Plates empty at done; only the apple row grows. Toast covers the prompt and tiles (r12-1366-025, -043 to -046)."
+  },
+  "r19": {
+   "correct": 4,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Rev9's gap is fixed: car, carrot, cake, cat now appear as 'starts like kite' (r19-1366-013, -032, -043, -052), so the c = k idea is used. But the lesson teaches the letter k and these are spelled with c, so a boy can read cake as a k-word; no screen says why. The white fence/cage picture is unclear (r19-1366-033, -042). Words are plain ('Find the picture that starts with each letter'). Trays stay empty; only a few rolls appear on the counter. Same four acts three times. Toast covers tiles (r19-1366-021 to -023)."
+  },
+  "r30": {
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "fit": 3,
+   "notes": "Best variety: sort, listen-and-put-on-word (ear cards), look closely, build the word from scrambled letters (r30-1366-016, -017, -046), tap every word that starts with y. Buns on the counter visibly grow (r30-1366-046 full size), better than rev9. But yak/yam/yum/yet/yes are reused about a dozen times and yet/yes/yum are not picturable, so he learns five words. 'Tap a card to hear it. Put it on that word.' is plain. The '20 in a row! +$1.00' toast covers the tiles and question (r30-1366-044 'at' hidden, -047, -049) and the 50c coin sits on the Check button ('C!', r30-1366-011, -042), a fit fault."
+  },
+  "r41": {
+   "correct": 3,
+   "words": 4,
+   "feel": 3,
+   "pair": 3,
+   "fit": 3,
+   "notes": "Real correctness fault: the cat picture fits two sentences. 'Put each picture on its sentence' pairs 'We like cats.' and 'I see cats.' with two identical cat pictures, so any answer is right (r41-1366-009). 'Read. Tap the sentence for this picture' offers 'We like cats.' AND 'I see cats.' for the cats picture (r41-1366-017, -025, -037); both are true. Acts vary (build on numbered boards, pick sentence, picture on sentence, listen-to-word), the hook sentence 'I see cats' is now used, and the apple garland grows. Only about six sentences cycle through all 18. Toast covers tiles (r41-1366-020, -047). Sentence text on the sukkah boards is tiny (r41-1366-009)."
+  },
+  "r45": {
+   "correct": 3,
+   "words": 3,
+   "feel": 2,
+   "pair": 2,
+   "fit": 3,
+   "notes": "Still not one story: bug, jar, hen and Eli dig are unconnected, yet the hook says 'another story' (r45-1366-000) and done says 'I read two stories!' and 'Tell Abba about Eli and the bug' (r45-1366-055). The same four sentences cycle through all 18 steps and 'He sees a bug.' is built from he/sees/a/bug five times (r45-1366-009, -014, -022, -028, -040). Two answers fit one picture: the hen picture matches 'The hen has eggs.' and 'A hen sees the jar.' (r45-1366-054); the lone ladybug fits 'He sees a bug.' and 'The bug is on a web.' Sentence text on the barn boards is about 10 px (r45-1366-007, -012). Tiles are lowercase 'he' while the sentence starts 'He'. Toast covers tiles and picture (r45-1366-020, -047). 'Todav' clip in hook."
+  }
+ },
+ "fix": [
+  "r41, r45: no picture may fit two answers. Cats picture: drop 'We like cats' or 'I see cats' from the same set; hen picture: 'The hen has eggs' vs 'A hen sees the jar'; ladybug: 'He sees a bug' vs 'The bug is on a web'. Make the two identical-picture sentences in 'Put each picture on its sentence' differ (r41-1366-009).",
+  "r45: make one real story with new sentences each level; stop building 'He sees a bug' five times; fix 'another story', 'I read two stories!' and the at-home line; enlarge the barn-board and sukkah-board sentence text.",
+  "All six: the '10/20 in a row! +$1.00' toast covers question text and answer tiles (r30-1366-044, r41-1366-020, r45-1366-020); move it off the work area. The 50c coin also covers the Check button.",
+  "r19: say why cake and carrot start like kite (c can say k), or keep letter-k lessons to k words; replace the unclear fence picture.",
+  "All six: practice is still three levels of the same four acts with a small pool; add a new act or story turn per level. r4, r12, r19: make plates/trays visibly fill, not only a small row.",
+  "'Todav' glyph clip in hook of r4, r12, r19, r30, r45."
+ ]
+}

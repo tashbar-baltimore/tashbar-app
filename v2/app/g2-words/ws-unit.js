@@ -112,7 +112,7 @@
        where the sorted words go. A unit without a scene plays as before (and stays on the S1 list until it has one). */
     var SCN = C.scene || null;
     var BOX = function (o) { o.tiles = tilesOf(o.n); o.boxes = o.n.length + 2; var pc = picOf(o.n); if (pc) o.show = pc + (o.show || ''); if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
-    var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
+    var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', sent: C.twins && SENT[w] ? SENT[w] : undefined,   /* a sound-alike unit always shows the sentence: the sound alone fits two spellings (WS5 review 5) */ hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
     /* BUILD IT FROM ITS PARTS (WS6 2026-12-20; opt-in cfg.build, for root and affix units, Levels 6-8): the parts of the word (cfg.say
        'con + vert') are the tiles, with 2 parts of other words; he puts the parts in order on the scene. Used in the short try and we4. */
     var PARTS = function (w) { return SAY[w] && / \+ /.test(SAY[w]) ? SAY[w].split(':')[0].split(' + ').map(function (p) { return p.trim(); }) : null; };
@@ -146,9 +146,22 @@
     var tapHear = BLANKED ? '<p class="spsent">Tap 🔊 to hear a word.</p>' : '';
     /* cfg.twins { word: [its sound-alike, a misspelling] } (WS5 review 4, Level 5 Unit 22): a sound-alike unit sorts by nothing he can see;
        each sort becomes the real choice: the sentence, the gap on the scene, three tiles (the word, its twin, a misspelling) */
-    var TW = C.twins || null, twinItem = function () { var w = P(Object.keys(TW).filter(function (x) { return SENT[x]; })), o = TW[w];
+    var TW = C.twins || null, twLast = [], twinItem = function (w0) { var pool = Object.keys(TW).filter(function (x) { return SENT[x] && twLast.indexOf(x) < 0; }); if (!pool.length) { twLast = []; pool = Object.keys(TW).filter(function (x) { return SENT[x]; }); }
+      var w = w0 && TW[w0] && SENT[w0] ? w0 : P(pool), o = TW[w]; twLast.push(w);   /* no word twice close together (review 6) */
       var it = ({ kind: 'spell', n: w, chunk: true, parts: [w], gap: [0], tiles: shuffle([w].concat(o)), say: 'Which spelling fits? Put it in.', show: '<p class="spsent">' + SENT[w] + '</p>', hear: hearOf(w),
-        why: SENT[w].replace('___', '<b>' + w + '</b>') + (CUE[w] ? ' (' + CUE[w] + ')' : ''), short: 'Fill in "' + w + '"', pay: w + ' fits!' }); if (SCN && SCN.at) { it.at = SCN.at; it.act = true; } return it; };   /* the sentence stays (no word picture: it would show the meaning) */
+        why: SENT[w].replace('___', '<b>' + w + '</b>') + (CUE[w] ? ' (' + CUE[w] + ')' : ''), short: 'Fill in "' + w + '"', pay: w + ' fits!' }); it.keepShow = true; if (SCN && SCN.at) { it.at = SCN.at; it.act = true; } return it; };   /* the sentence stays (no word picture: it would show the meaning) */
+    /* cfg.loud [[said, meaning, other meaning, a meaning of another word], ...] (WS5 review 6, Level 5 Unit 18): the word as it is said, the
+       loud part in capitals; he puts its meaning on the scene's sign (three tiles). The same rows make Snowline's loud rounds. */
+    /* WS5 review 7 MUST 1 (stress units, cfg.loud): a computer voice cannot be trusted to put the stress where the capitals are, so a
+       stress-marked word is said with the loud part in words: DES-ert -> "desert, first part loud"; de-SERT -> "desert, last part loud" */
+    if (C.loud && window.STAGE && !STAGE.__loud) { var sp0 = STAGE.speak; STAGE.__loud = true;
+      STAGE.speak = function (t) { t = String(t || '').replace(/\b([A-Z]{2,})-([a-z]+)\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', first part loud,'; })
+        .replace(/\b([a-z]+)-([A-Z]{2,})\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', last part loud,'; }).replace(/,(\s*[:.?!,])/g, '$1'); return sp0.call(STAGE, t.replace(/\bmynute\b/g, 'minute')); }; }
+    var LD = C.loud || null, ldLast = [], loudItem = function (w0) { var rows = LD.filter(function (r) { return (!w0 || r[0].replace('-', '').toLowerCase() === w0) && ldLast.indexOf(r[0]) < 0; });
+      if (!rows.length) { ldLast = []; rows = LD.filter(function (r) { return !w0 || r[0].replace('-', '').toLowerCase() === w0; }); } var r = P(rows); ldLast.push(r[0]);
+      var it = { kind: 'spell', n: r[1], chunk: true, parts: [r[1]], gap: [0], tiles: shuffle([r[1], r[2], r[3]]), say: 'Say it. What does it mean? Put it in.', show: '<p class="spsent" style="font-size:30px"><b>' + r[0] + '</b></p>',
+        hear: r[0] + '.',   /* said with its loud part in words (STAGE.speak above) */ why: '<b>' + r[0] + '</b> means <b>' + r[1] + '</b>. The loud part tells you which.', short: r[0], pay: r[0] + ': ' + r[1] + '!', keepShow: true };
+      if (SCN && SCN.at) { it.at = SCN.at; it.act = true; } return it; };
     var sortItem = function (n, say) { if (TW) return twinItem();
       var per = Math.ceil(n / G.length), ws = [];
       var seen = {};   /* never two cards that look the same (?judge for prejudge and misjudge: WS5 review 3) */
@@ -181,20 +194,39 @@
       G.forEach(function (h, j) { if (j === gOf(w)) return; h.words.forEach(function (x) { var q = keyOf(h, x); if (q && ok(q[0])) alt.push(q[0]); }); });
       /* too few look-alikes: the same part with another vowel (a: e, i, o, u; ance: ence, ince) */
       shuffle(['a', 'e', 'i', 'o', 'u']).forEach(function (v) { if (alt.length >= 3) return; var k = m[0].search(/[aeiou]/); if (k < 0 || !/^([aeiou]|[aeiou]n[ct]e?)$/.test(m[0])) return;   /* only a short vowel (a: i, o) or an ending like ance (ence): never nonsense like agh */ var a = m[0].slice(0, k) + v + m[0].slice(k + 1); if (ok(a)) alt.push(a); });
-      ({ able: ['ible', 'abel'], ible: ['able', 'ibel'] }[m[0]] || []).forEach(function (a) { if (alt.length < 3 && ok(a)) alt.push(a); });   /* able or ible: the other ending and the usual slip (WS5 review 4) */
+      ({ able: ['ible', 'abel'], ible: ['able', 'ibel'] }[m[0]] || []).forEach(function (a) { if (alt.length < 3 && ok(a)) alt.push(a); });
+      ({ ou: ['ow', 'oo'], ow: ['ou', 'oa'], oi: ['oy', 'io'], oy: ['oi', 'ay'], ai: ['ay', 'ia'], ay: ['ai', 'ey'], eer: ['ear', 'ere', 'ier'], ear: ['eer', 'ere', 'eir'], ere: ['eer', 'ear', 'eir'] }[m[0]] || []).forEach(function (a) { if (alt.length < 3 && ok(a)) alt.push(a); });   /* two-pile team units (ou or ow): a likely slip as the third tile, so the gap is not a coin toss (2026-12-21) */   /* able or ible: the other ending and the usual slip (WS5 review 4) */
       return alt.length >= 2 ? { parts: parts, at: at, part: m[0], alt: shuffle(alt).slice(0, 3) } : null; };
     var PART = function (o, w) { var pc = picOf(w); if (pc) o.show = pc; if ((o.tiles || []).some(function (x) { return String(x).length > 2; })) o.chunk = true;   /* tiles of 3+ letters (able, ance) get word-part width (WS5: abel showed as abe) */ if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
-    var gapItem = function (w) { var r = ruleOf(w); if (!r) return C.trySort ? sortItem(3) : spellHear(w);   /* cfg.trySort: no part to fill (a stress or meaning unit): he sorts (WS5 review 4) */
+    var gapItem = function (w) { var r = ruleOf(w); if (!r) return LD ? loudItem() : C.trySort ? sortItem(3) : spellHear(w);   /* cfg.trySort: no part to fill (a stress or meaning unit): he sorts (WS5 review 4) */
       return PART({ kind: 'spell', n: w, parts: r.parts, gap: [r.at], tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. Put in the missing part.', hear: hearOf(w), why: spellWhy(w), short: 'Fill in "' + w + '"', pay: w + ' is on the word wall!' }, w); };
-    var fixItem = function (w) { var r = ruleOf(w); if (!r) return C.trySort ? sortItem(3) : spellHear(w);
+    var fixItem = function (w) { var r = ruleOf(w); if (!r) return C.trySort && SENT[w] ? spellSent(w) : spellHear(w);   /* trySort: one sort in place of the gap, the fix spells the word in its sentence (WS5 review 5: not 9 sorts) */
       return PART({ kind: 'spell', n: w, parts: r.parts, fix: { at: r.at, put: r.alt[0] }, tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. One part is wrong. Tap it, then fix it.', hear: hearOf(w), why: spellWhy(w), short: 'Fix "' + w + '"', pay: 'Fixed: ' + w + '!' }, w); };
     window.__WSU = { gapItem: gapItem, fixItem: fixItem, ruleOf: ruleOf, ALL: ALL };   /* for checks and looks */
+    /* cfg.tryActs (WS2 ask, built 2026-12-21 by the WS3 session for WS1): a unit names its own Try it acts, in order, so units do not all
+       play alike. Names: sort (4 cards), sortBig (up to 6), gap (fill the missing part), fix (one part is wrong), sent (spell in a sentence),
+       clue (read the clue, spell it), hear (listen, spell it), find (tap every word of one pile), rhyme, build (put the parts in order).
+       cfg.ladderActs: the same for the 18-item ladder, three lists (one per level).
+       A name may end in :N to use pile N for gap, fix, find and build (e.g. 'gap:1'). An act that cannot be made here falls back to hear. */
+    /* 'parts' act (2026-12-21): build the word from its spoken parts (say: "mag · net"), two parts of other words as decoys: the split / snap act of syllable units */
+    var SYL = function (w) { var p = SAY[w] && SAY[w].indexOf(' · ') > 0 ? SAY[w].split(' · ').map(function (x) { return x.trim(); }) : null; return p && p.join('') === w ? p : null; };
+    var sylBuild = function (ws) { var ok = ws.filter(SYL); if (!ok.length) return null; var w = P(ok), p = SYL(w), others = [];
+      shuffle(ALL.filter(function (x) { return x !== w && SYL(x); })).forEach(function (x) { SYL(x).forEach(function (q) { var real = p.some(function (r) { return ALL.indexOf(r + q) >= 0 || ALL.indexOf(q + r) >= 0 || SAY[r + q] || SAY[q + r]; });   /* review 3: no decoy that makes a real word with a right part (set + tle) */
+        if (!real && others.length < 2 && p.indexOf(q) < 0 && others.indexOf(q) < 0) others.push(q); }); });
+      var o = BOX({ kind: 'spell', n: w, say: 'Listen. Build the word from its parts.', hear: hearOf(w), why: '<b>' + p.join(' + ') + '</b> = <b>' + w + '</b>.', short: 'Build "' + w + '"', pay: p.join(' + ') + ' = ' + w + '!' });
+      o.tiles = shuffle(p.concat(others)); o.boxes = p.length; o.chunk = true; return o; };
+    var ACT = function (a, k) { var nm = String(a).split(':')[0], gn = +String(a).split(':')[1] || 0, g = G[gn % G.length], w = shuffle(ALL)[0], ks = Object.keys(SENT || {}), kc = Object.keys(CLUE || {});
+      var it = { sort: function () { return sortItem(4); }, sortBig: function () { return sortItem(Math.min(6, ALL.length)); }, gap: function () { return gapItem(P(g.words)); }, fix: function () { return fixItem(P(g.words)); },
+        sent: function () { return ks.length ? spellSent(P(ks)) : null; }, clue: function () { return kc.length ? spellClue(P(kc)) : null; }, hear: function () { return spellHear(w); },
+        find: function () { return sameGroup(gn % G.length); }, parts: function () { return sylBuild(g.words) || sylBuild(ALL); }, rhyme: function () { return C.RHY && C.RHY.length ? rhyme() : null; }, build: function () { return C.build ? buildFrom(g.words) : null; } }[nm];
+      return (it && it()) || spellHear(w); };
+    var LACT = function (lv, k) { var L = C.ladderActs[lv] || C.ladderActs[0]; return ACT(L[k % L.length], k); };
     var LEVELS = [
-      { name: 'Level 1: hear it', n: PER, gen: function (k) { return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0)), sameGroup(gi(2))][k]; } },
-      { name: 'Level 2: spell it', n: PER, gen: function (k) { var w = k < G.length ? P(G[k].words) : P(ALL); return [spellHear, gapItem, fixItem][k % 3](w); } },
-      { name: 'Level 3: use it', n: PER, gen: function (k) { return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
+      { name: 'Level 1: hear it', n: PER, gen: function (k) { if (C.ladderActs) return LACT(0, k); return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0)), sameGroup(gi(2))][k]; } },
+      { name: 'Level 2: spell it', n: PER, gen: function (k) { if (C.ladderActs) return LACT(1, k); var w = k < G.length ? P(G[k].words) : P(ALL); return [spellHear, gapItem, fixItem][k % 3](w); } },
+      { name: 'Level 3: use it', n: PER, gen: function (k) { if (C.ladderActs) return LACT(2, k); return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
     ];
-    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), (C.build && buildFrom()) || (LEAN ? sortItem(4, 'Sort them.') : rhyme()), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
+    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), (C.build && buildFrom()) || (LEAN ? (LD ? loudItem() : sortItem(4, 'Sort them.')) : rhyme()), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell' && !it.keepShow) delete it.show; return it; }); };   /* the test shows no word pictures (a sentence pick keeps its sentence: review 6) */
 
     var S = [];
     /* HoS 2026-12-16: "the point that should be highlighted ... sentence number 1, proudly, prominently displayed ...
@@ -251,7 +283,7 @@
     S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var bp = C.build && buildFrom(); PV.nextHint = [bp ? 'Put the parts in order.' : 'Rhymes end the same.', true]; PV.ask(sc, bp || rhyme(1), 'learn', PV.go); } });   /* cfg.build: we4 builds a word from its parts (the rhyme does not test a root unit's rule) */
     /* A SHORT TRY (HoS 2026-12-20, TEACH-PRACTICE-DEEPEN.md 1): a unit with a scene and a game level gets about 6 acts on the scene
        instead of the 18-step ladder; the Snowline level practices the rest. A unit with no game level keeps the full ladder. */
-    var TRY = [{ name: 'Try it', n: 6, gen: function (k) { var w = shuffle(ALL);
+    var TRY = [{ name: 'Try it', n: 6, gen: function (k) { if (C.tryActs) return ACT(C.tryActs[k % C.tryActs.length], k); var w = shuffle(ALL);
       return [sortItem(4), (C.build && buildFrom(G[0].words)) || gapItem(P(G[0].words)), spellSent(P(Object.keys(SENT))), (C.build && buildFrom(G[1 % G.length].words)) || fixItem(P(G[1 % G.length].words)), sortItem(Math.min(6, ALL.length)), (CLUE && Object.keys(CLUE).length ? spellClue(P(Object.keys(CLUE))) : spellHear(w[0]))][k]; } }];
     var SHORT = function () { var h = PV.half && PV.half(); return !!(SCN && h && h.ready); };   /* its Snowline level is there (games/half.js) */
     S.push({ id: 'practice', sec: 'practice', label: SCN ? 'Try it' : 'Practice', run: function (sc) { PV.ladder(sc, SHORT() ? TRY : LEVELS, PV.go); } });
@@ -312,7 +344,7 @@
         L.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, t); } });
         L.push({ id: 'we' + (i + 1), sec: 'together', label: 'Together', run: function (sc) { var ws = shuffle(g.words.filter(function (x) { return x !== t.parts.join(''); })), w = (t.we && t.we.w) || ws[0] || P(g.words), like = ws.filter(function (x) { return x !== w; })[0] || t.parts.join('');
           var own = /^g[678]-/.test(C.id) && SAY[w] && SAY[w].indexOf(':') > 0 ? SAY[w].split(':').slice(1).join(':').trim().replace(/\.$/, '') : '';   /* review 4 (WS6): Levels 6-8 hint at THIS word's hard part (its say line), not at another word's */
-          var tl = (t.we && t.we.hint) || (g.reTry ? g.reTry.replace('#', like) : own ? 'Hint: ' + own + '.' : 'Like ' + like + ': ' + g.tap + '.');   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, (t.we && t.we.sort && sortItem(2, t.we.say)) || (C.build && partOK(w) && buildParts(w, 'Your turn. Build it.')) || spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });   /* we.sort: his turn is a small sort (a stress unit, WS5 review 4) */   /* review 4 (WS6): in a build unit, Together builds the word from its parts, so he chooses the part Watch me taught; parts he was never shown come as tiles */
+          var tl = (t.we && t.we.hint) || (TW ? 'Think what it means here.' : null) || (g.reTry ? g.reTry.replace('#', like) : own ? 'Hint: ' + own + '.' : 'Like ' + like + ': ' + g.tap + '.');   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, (TW && TW[t.parts.join('')] && twinItem(t.parts.join(''))) || (LD && t.we && t.we.loud && loudItem(t.parts.join(''))) || (t.we && t.we.sort && sortItem(2, t.we.say)) || (C.build && partOK(w) && buildParts(w, 'Your turn. Build it.')) || spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });   /* we.sort: his turn is a small sort (a stress unit, WS5 review 4) */   /* review 4 (WS6): in a build unit, Together builds the word from its parts, so he chooses the part Watch me taught; parts he was never shown come as tiles */
       });
       L.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, TRY, PV.go); } });
       S = L;

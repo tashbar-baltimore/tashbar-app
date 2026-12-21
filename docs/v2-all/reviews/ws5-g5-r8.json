@@ -1,0 +1,30 @@
+{
+ "reviewer": "fresh agent (eighth review, Unit 18 voice fix)",
+ "date": "2026-12-21",
+ "read": "v2/app/g5-words/ws18.js; v2/app/g2-words/ws-unit.js lines 153-163 (STAGE.speak wrapper, loudItem) and 324-335 (watch); v2/app/games/snowline/help.js prompt/why/missSay loud lines, loudSay, spoken, howTo loud; Snowline G5U18 from ws-bank.js; reviews/ws5-g5-r7.json; WS5 HANDOFF Review 7 line. Spoken lines generated in node: the wrapper regex on all 26 cfg.loud hear texts (r[0]+'.') and pays, every Watch me note and end line, hook point, hookb why, pile bins; Snowline prompt/why/missSay through SNOWHELP.spoken for all 26 G5U18 loud items, howTo example, rule. No audio heard (no speaker here).",
+ "r7_points": [
+  "Fixed (MUST 1): every stress-marked word now reaches the voice with its loud part in words. Lesson hear: 'desert, first part loud.' / 'desert, last part loud.' ... 'refuse, first part loud.' (all 26 rows, right side each time). Watch me: 'desert, first part loud: a sandy place.', 'desert, last part loud, means to leave. Same spelling, one s.', 'conduct, last part loud, means to lead a band.' Snowline prompt: 'desert, first part loud. What does it mean?'; why: 'desert, first part loud, means a sandy place. The loud part tells you which.' No capitals-only word is sent to a voice any more.",
+  "No give-away: the question lines (lesson hear and Snowline prompt) say only the word and which part is loud, never the meaning. The meaning is said only after the answer (pay, why, miss line) and in Watch me, where it is the teaching.",
+  "Nothing broken: the wrapper runs only when cfg.loud is set and only once (STAGE.__loud). No other unit has a top-level loud config: the 'loud:' hits in g1-words/ws16.js and g4-words/ws19.js are SENT sentences for the word loud (cfg.loud is false/undefined when loaded), g7-words/ws8.js only mentions it in a comment, g1-words/l1-unit.js is a picture path. The regex needs 2+ capitals joined by a hyphen to lowercase, so ordinary lines are untouched. Snowline spoken() applies the same rule to every line, but only G5U18 has such words.",
+  "Still not listened to: the HANDOFF checked the text sent to the voice, not the sound. The voice still says the whole word with its own default stress, so on about half the rows it can say re-FUSE and then 'first part loud'. The words now carry the stress, so the boy is told the truth, but the sound may disagree with the words (see small 1)."
+ ],
+ "units": {
+  "ws18": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "why": "Answers 4 (up from 3): every key still right, and every spoken stress word now says the loud part in words on the correct side for all 26 rows in the lesson and in Snowline G5U18; the question never says the meaning. Not 5 because no one has listened: the voice still says the whole word (e.g. 'refuse') with its default stress just before 'first part loud', which can disagree on half the rows. Words 4: plain for Grade 5 ('desert, first part loud. What does it mean?'), with three small rough spots: my-NUTE is said 'mynute' (not a word the voice knows; say 'minute'); the Snowline miss line reads 'desert, first part loud. means a sandy place.' (a stop in the middle of the sentence, from loudSay's period); the hook says 'Say present, last part loud, for to show.' Feel, pair, pics kept from review 7 (4/4/4): nothing in this change touches them."
+  }
+ },
+ "must": [],
+ "small": [
+  "Listen once to a few loud rounds (REF-use, re-FUSE, DES-ert, de-SERT, my-NUTE) on the teacher voice and the Chromebook voice. If the whole word is said with the other stress, say the parts apart instead of the whole word ('ref, use: first part loud'), so the sound cannot disagree with the words. Note the result in the HANDOFF.",
+  "my-NUTE is spoken 'mynute' (wrapper and Snowline spoken join the letters as written). Say 'minute' (map the said form to the real word, e.g. from cfg.loud's spelling).",
+  "Snowline missSay: loudSay(d[1]) + ' means ' gives 'desert, first part loud. means a sandy place.'; drop loudSay's period there (or use ', means').",
+  "ws18 hook point read aloud: 'Say present, last part loud, for to show.' Plainer: 'present, last part loud, means to show.'",
+  "Carried from review 7: Watch me is still a numbered text list; What slipped 'Spell \"manor\" -> manor' line; G5U22 off-skill reads; ws22 blank tags; '10 in a row' toast over the check sentence."
+ ],
+ "overall": "ws18 now passes: answers 4, words 4, feel 4, pair 4, pics 4; no MUST. Review 7's MUST 1 is fixed in the lesson and in Snowline G5U18 and breaks no other unit. A one-time listen on real voices is still owed (small 1)."
+}

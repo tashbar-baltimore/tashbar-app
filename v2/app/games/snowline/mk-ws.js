@@ -195,18 +195,19 @@ const ALSO_RHYME = { see: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', '
 /* TWIN (WS4 2026-12-20, review 3 of Level 4): a sound-alike unit's gates put each word next to its twin (root and route), so he picks by meaning */
 const TWIN = { G8U7: { scheme: 'symbol' }, G4U27: { root: 'route', route: 'root', prince: 'prints', prints: 'prince', patience: 'patients', patients: 'patience', flour: 'flower', flower: 'flour', knight: 'night', night: 'knight', guest: 'guessed', guessed: 'guest' },
   /* WS5 review 2 of Level 5 (2026-12-21): Unit 22 never set a word against its sound-alike partner */
-  G5U22: { sweet: 'suite', suite: 'sweet', pray: 'prey', prey: 'pray', waste: 'waist', waist: 'waste', manor: 'manner', manner: 'manor', presents: 'presence', presence: 'presents', council: 'counsel', counsel: 'council', pole: 'poll', poll: 'pole', pier: 'peer', peer: 'pier', stationery: 'stationary', stationary: 'stationery' } };
+  G5U22: { sweet: 'suite', suite: 'sweet', pray: 'prey', prey: 'pray', waste: 'waist', waist: 'waste', manor: 'manner', manner: 'manor', presents: 'presence', presence: 'presents', council: 'counsel', counsel: 'council', pole: 'poll', poll: 'pole', pier: 'peer', peer: 'pier', stationery: 'stationary', stationary: 'stationery', currant: 'current', current: 'currant' } };
 const twinIn = (id, w, dd) => { const t = (TWIN[id] || {})[w]; return t ? [t].concat(dd.filter((x) => x !== t)).slice(0, 2) : dd.slice(0, 2); };
 const SPELLGATE = { G4U15: true };
 /* SORTBLANK (WS5 review 3 of Level 5, 2026-12-21): pile names the game cannot read as letters ('other end', 'word + able'); the sort hides the
    part the lesson's own piles hide (the unit's group blanks), so he hears the word and sorts by the rule, not by looks */
 const SORTBLANK = { G5U21: true, G5U28: true };
+const LOUDU = {};   /* a unit's own loud rows (cfg.loud), read at the build below */
 const SOUNDALIKE = [['ight', 'ite'], ['ire', 'ier'], ['ow', 'o'], ['oa', 'o'], ['ea', 'e'], ['ead', 'ed'], ['oo', 'u'], ['ou', 'ow'], ['ai', 'a'], ['air', 'are'], ['ir', 'er'], ['or', 'er'], ['oad', 'ode'], ['old', 'ould'], ['elf', 'elph']];
 const missAt = (w, say) => { const m = /^([a-z]+) \+ ([a-z]+)$/.exec(String(say || '').trim()); if (!m || m[1] + m[2] !== w) return null; const a = m[1], b = m[2], out = [];
   out.push(a.slice(0, -1) + b);
   const sw = SOUNDALIKE.find((x) => b.indexOf(x[0]) >= 0); out.push(a + (sw ? b.replace(sw[0], sw[1]) : b[0] + b));
   return out.filter((x, k) => x !== w && out.indexOf(x) === k).length === 2 ? out : null; };
-const NOFIT = { G5U28: 'every word of the unit describes, so the other gates fit the sentence too' };
+const NOFIT = { G5U28: 'every word of the unit describes, so the other gates fit the sentence too', G5U18: 'its fits ask word meanings only; its loud rounds ask the skill (WS5 review 6)' };
 /* J4 review 1: a sort ask that must match its gates */
 const SORTSAY = { G5U9: 'Which short ending does it have?' };
 const RULEX = { WS21: 'ou and ow can say the same sound. Picture the word you know.', WS22: 'In the middle, it is oi. At the end, it is oy.', G4U21: 'Look in the middle. Two of the same letter side by side is a double.', G5U20: 'ance and ence sound the same. Know a word with ant? Use ance (distant, distance). With ent? Use ence (absent, absence).', WS24: 'aw is often at the end. au is in the middle. all and alk are whole word parts.', G4U13: 'c before e, i or y says s. After a short vowel, use dge. After a long vowel, use ge.', G5U5: 'er, ir, ur, or and ear can all say er. After w, it is often or.', G4U27: 'Read the meaning. Is it a person, an object, or something else?', G5U16: 'en, an, on, ain, al, el and le can sound the same at the end. Picture the word you know.', G4U11: 'er, ir and ur all say er. Picture the word. Which one did you see?', WS20: 'air, are and ear can all say air. Picture the word you know.', G5U9: 'n\u2019t is not. \u2019ve is have. \u2019ll is will. \u2019re is are.' };
@@ -224,7 +225,7 @@ const LABEL = {   /* J4 review 1: a gate label he can read at speed (12 letters 
   'oo like moon': 'oo (moon)', 'ew, u or ui': 'ew/u/ui', 'oo like book': 'oo (book)', 'oo as in book': 'oo (book)',
   'er at the end': '-er', 'or at the end': '-or', 'ar at the end': '-ar', 'en at the end': '-en', 'in at the end': '-in', 'on at the end': '-on',
   'a double letter': 'double', 'ck before le': 'ck', 'no double and no ck': 'neither',
-  /* WS7 (Levels 6-7): */ 'dropped the e': 'drop the e', 'loud first part': 'loud start', 'like jump/rain': 'jump, rain', 'like jump or rain': 'jump, rain', 'like jump, rain': 'jump, rain', 'mono (one)': 'mono', 'a quiet letter': 'quiet letter', 'y for short i': 'y (short i)', 'sion that says “zhun”': 'sion (zhun)', 'tells the same': 'same', 'tells different': 'different', 'tells why': 'why', 'tells what came after': 'after', 'ch for sh': 'ch (sh)', 'poly or multi (many)': 'poly/multi', 'a describing word': 'describing', 'a small linking word': 'linking', 'a small word': 'small word',
+  /* WS7 (Levels 6-7): */ 'dropped the e': 'drop the e', 'loud first part': 'loud start', 'like jump/rain': 'jump, rain', 'like jump or rain': 'jump, rain', 'like jump, rain': 'jump, rain', 'mono (one)': 'mono', 'consonant ending': 'keep e: -ful', 'a quiet letter': 'quiet letter', 'y for short i': 'y (short i)', 'sion that says “zhun”': 'sion (zhun)', 'tells the same': 'same', 'tells different': 'different', 'tells why': 'why', 'tells what came after': 'after', 'ch for sh': 'ch (sh)', 'poly or multi (many)': 'poly/multi', 'a describing word': 'describing', 'a small linking word': 'linking', 'a small word': 'small word',
   'a prefix only': 'prefix', 'a suffix only': 'suffix', 'a prefix and a suffix': 'both',
   'a long a sound': 'long a', 'a long e sound': 'long e', 'a long i sound': 'long i', 'a long o sound': 'long o',
   '/yoo/, as in you': 'yoo (you)', '/oo/, as in moon': 'oo (moon)', '/ar/, as in car': 'ar (car)', '/air/, as in care': 'air (care)', '/or/, as in for': 'or (for)',
@@ -310,6 +311,7 @@ units.forEach(({ g, n, U, newRule }) => {
   if (chs2.filter(longest).length > 0.5 * chs2.length) items.forEach((d) => { if (d[0] !== 'fit' || !longest(d)) return; const key = d[2], fx = FITLEN[id + ':' + key];
     const alt = fx !== undefined ? fx : words.find((x) => x !== key && groupOf[x] !== groupOf[key] && x.length >= key.length && !d.includes(x)); if (!alt) return;
     const j = String(d[3]).length <= String(d[4]).length ? 3 : 4; d[j] = alt; if (process.env.WS7_SHOW) console.log('FITLEN', id, d.join(' | ')); });
+  if (U.loud) LOUDU[id] = U.loud;
   rows.push({ id, g, n, ch: CH(n), skill: codeOf(g, n), lesson: 'g' + g + '-words/ws' + n, name: String(U.skill).replace(/^I can spell /, '').replace(/^I can /, '').replace(/^words with /, '').replace(/\.$/, ''),
     ...(SORTBLANK[id] ? { sortBlank: U.groups.map((q) => q.blank).filter(Boolean).join('|') } : {}),
     rule: RULEX[id] || (g >= 6 && newRule ? newRule : '') || String(U.sortHint || '').replace(/<[^>]+>/g, '').replace(/\/([a-z]+)\//g, '$1'), ...(Object.keys(long).length ? { long } : {}), ...(taps.some((t) => SAYTAP[t]) ? { tapSay: taps.reduce((o, t) => (SAYTAP[t] && (o[t] = SAYTAP[t]), o), {}) } : {}), sortSay: SORTSAY[id] || String(U.sortSay || 'Which sound?').replace(/Tap \u{1F50A}( to hear it)?\.\s*/gu, '').replace(/\s*\u{1F50A}\s*/gu, ' ').replace(/\/([a-z]+)\//g, '$1').trim(),   /* J4 review 2: the game has its own hear button; the voice never reads an emoji */ example: id === 'G4U27' ? 'A rebbe is a person. A desk is an object.' : ex, items });   /* review 6: the root/route example was not about this sort */
@@ -426,20 +428,11 @@ rows.filter((r) => r.id === 'WS28').forEach((r) => { const le = [...new Set(r.it
 /* LOUD (WS5 review 3 of Level 5, 2026-12-21): Unit 18 is one spelling with two meanings, and which part is loud tells them apart; no word gate
    can ask that. These rounds show the word as it is said (the loud part in capitals) and ask what it means: the gates are its meaning, the
    meaning it has with the other part loud, and a meaning of another word of the unit (three choices). Read by hand. */
-const LOUD = { G5U18: [
-  ['DES-ert', 'a sandy place', 'to leave', 'a gift'], ['de-SERT', 'to leave', 'a sandy place', 'a deal'],
-  ['MIN-ute', '60 seconds', 'very tiny', 'a door'], ['my-NUTE', 'very tiny', '60 seconds', 'to say no'],
-  ['PRES-ent', 'a gift', 'to show', 'a topic'], ['pre-SENT', 'to show', 'a gift', 'to pull out'],
-  ['CON-duct', 'how you act', 'to lead a band', 'a march'], ['con-DUCT', 'to lead a band', 'how you act', 'a sandy place'],
-  ['CON-tract', 'a deal', 'to get smaller', 'how you act'], ['con-TRACT', 'to get smaller', 'a deal', 'to leave'],
-  ['re-FUSE', 'to say no', 'trash', '60 seconds'], ['REF-use', 'trash', 'to say no', 'very tiny'],
-  ['PRO-test', 'a march', 'to complain', 'a gift'], ['pro-TEST', 'to complain', 'a march', 'to lead a band'],
-  ['REB-el', 'a fighter', 'to fight back', 'a door'], ['re-BEL', 'to fight back', 'a fighter', 'to show'],
-  ['CON-tent', 'what is inside', 'happy', 'a deal'], ['con-TENT', 'happy', 'what is inside', 'trash'] ] };
+const LOUD = LOUDU;   /* rows live in the unit file (ws18.js loud), one source for the lesson and the game */
 rows.forEach((r) => { const L = LOUD[r.id]; if (!L) return; L.forEach((x) => r.items.push(['loud'].concat(x)));
   /* a read of a word he meets in a loud round is not the skill (review 4): left out while at least 5 reads stay */
-  const lw = new Set(L.map((x) => x[0].replace('-', '').toLowerCase())); let left = r.items.filter((it) => it && it[0] === 'read').length;
-  r.items = r.items.filter((it) => { if (!(it && it[0] === 'read' && lw.has(it[1])) || left <= 5) return true; left--; return false; }); });
+  let left = r.items.filter((it) => it && it[0] === 'read').length;   /* review 5: reads ('which gate says it') are not the skill here: at most 5 stay */
+  r.items = r.items.filter((it) => { if (!(it && it[0] === 'read') || left <= 5) return true; left--; return false; }); });
 /* TWINFOCUS (WS5 review 3 of Level 5, 2026-12-21): in a sound-alike level, reading a word he will meet in a fit (against its partner) is not
    the skill, so that read is left out; reads of earlier units' words stay */
 const TWINFOCUS = { G5U22: true };

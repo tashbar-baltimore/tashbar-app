@@ -11,6 +11,7 @@ WSU({
 "scene": {"pic": "/pics/ws-u19-lake.webp", "alt": "Avi and Abba on a wooden dock by a lake; a deer drinks", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 24, "w": 34}, "grows": {"pieces": ["/pics/ws2-g-duck.webp"], "size": 5, "n": 10, "at": [[8, 45, 0], [18, 50, 0], [28, 44, 0], [38, 50, 0], [10, 62, 0], [22, 68, 0], [34, 64, 0], [8, 80, 0], [20, 86, 0], [32, 82, 0]]}},
 "today": "The sound in ear: eer, ear, ere.",
 "reteach": {"way": "the same sound, three spellings, each with its word", "teach": [{"label": "deer", "title": "Say <em>deer</em>, the animal.", "parts": ["d", "eer"], "notes": ["d.", "eer."], "end": "The animal: <b>deer</b>."}, {"label": "dear", "title": "Say <em>dear</em>, as in my dear friend.", "parts": ["d", "ear"], "notes": ["d.", "ear."], "end": "A dear friend: <b>dear</b>."}]},
+"tryActs": ["gap:0", "sort", "gap:1", "sent", "fix:1", "clue"],
 "groups": [
 {
 "bin": "eer",

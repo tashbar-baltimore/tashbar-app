@@ -12,6 +12,9 @@
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..', '..', '..');
 const PLAY = path.join(__dirname, 'play.json');
+/* lessons the MISTAKES test (mistakes.js: S1 the easy way, W1 plain words, M3* answers found by looks) still excuses: they do NOT
+   meet the rules, whatever audit.py says (coordinator QA 2026-12-21: 111 of 193 math lessons were shown "meets" while failing S1) */
+const MBASE = (function () { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'mistakes-baseline.json'), 'utf8')); } catch (e) { return {}; } })();
 const OUT = path.join(R, 'docs', 'v2-all', 'LEDGER.md');
 
 function load(file, name) { const w = {}; new Function('window', 'location', 'document', fs.readFileSync(path.join(R, file), 'utf8'))(w, {}, {}); return w[name]; }
@@ -58,7 +61,8 @@ function row(s, g, r) {
   else if (r.plan) built = 'planned';
   const a = r.audit;
   const has = (list, re) => (list || []).some(x => re.test(x));
-  const rules = !a ? '—' : a.ok ? 'meets' : 'FAILS ' + a.fails.length + ': ' + a.fails.slice(0, 3).join('; ');
+  const mb = MBASE[key] ? Object.keys(MBASE[key]) : [];
+  const rules = !a ? '—' : !a.ok ? 'FAILS ' + a.fails.length + ': ' + a.fails.slice(0, 3).join('; ') : mb.length ? 'FAILS MISTAKES ' + mb.join(', ') + ' (mistakes-baseline.json)' : 'meets';
   const review = !a ? '—' : has(a.meets, /independent review/) ? 'yes, none below 3' : has(a.fails, /independent review/) ? 'missing or below 3' : '—';
   const pics = !a ? '—' : has(a.fails, /picture/) ? 'no' : has(a.meets, /picture on every screen/) ? 'yes' : '—';
   const h = HALF[key];
@@ -69,7 +73,7 @@ function row(s, g, r) {
   if (!built.startsWith('yes')) next = built === 'planned' ? 'build the lesson' : 'write and build the lesson';
   else if (!a && rr) next = 'move onto the shared stage (a reading/ page), then the rules check';
   else if (!a) next = 'run the rules check (audit.py)';
-  else if (a && !a.ok) next = 'fix the rules it fails';
+  else if (a && (!a.ok || mb.length)) next = 'fix the rules it fails';
   else if (!h && /^(Math|Word Study)/.test(s.name)) next = 'wire its game half (half.js)';
   else if (pl && !pl.both) next = 'fix the play test';
   else if (!pl && L && L !== '/board/') next = 'play it at both sizes';
@@ -88,7 +92,7 @@ const tot = i => sum.reduce((n, x) => n + x[i], 0);
 const md = [];
 md.push('# 2.0 coverage ledger', '',
   'Written by `node docs/v2-all/program/ledger.js` from the code itself (CONTINUE-PROMPT section 5). **Do not edit by hand:** fix the source and run it again. Work comes from its gaps.', '',
-  'Where each column comes from: **Built** = the lesson page is in `v2/app` (or its Review Room file); **Rules** = LESSON-STAGE section 0 as counted by `program/audit.py` (— = never counted); **Review** = a fresh review on record with no score below 3 (from the same count); **Game half** = a line in `v2/app/games/half.js` (\"named, not wired\" = the ladder names a game but the lesson does not open it); **Pictures** = a picture on every screen, all from the art library; **Played** = the robot play test (`v2/tests/g2-math-pv.js`) reached Done at 1366x768 (all right) and 390x844 (with misses). A robot play is **not** a person looking: every row still needs a person to look at both sizes, and no column here records that yet.', '',
+  'Where each column comes from: **Built** = the lesson page is in `v2/app` (or its Review Room file); **Rules** = LESSON-STAGE section 0 as counted by `program/audit.py` (— = never counted), and not excused in `program/mistakes-baseline.json` (an excused MISTAKES finding such as S1 is a fail); **Review** = a fresh review on record with no score below 3 (from the same count); **Game half** = a line in `v2/app/games/half.js` (\"named, not wired\" = the ladder names a game but the lesson does not open it); **Pictures** = a picture on every screen, all from the art library; **Played** = the robot play test (`v2/tests/g2-math-pv.js`) reached Done at 1366x768 (all right) and 390x844 (with misses). A robot play is **not** a person looking: every row still needs a person to look at both sizes, and no column here records that yet.', '',
   'Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and Financial literacy have no seat yet: Grammar is next after Word Study (STATUS, top).', '',
   '## Totals', '', '| Subject | Grade | Rungs | Built | Rules met | Review ok | Game half | Pictures | Played both sizes | Seat |', '|---|---|---|---|---|---|---|---|---|---|');
 for (const x of sum) md.push('| ' + x.join(' | ') + ' |');

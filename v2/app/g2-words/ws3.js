@@ -10,6 +10,7 @@ WSU({
 "scene": {"pic": "/pics/ws-u03-purim.webp", "alt": "Naftali tries on his Purim costume at a mirror; mishloach manos bags on the table", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 38, "y": 52, "w": 26}, "grows": {"pieces": ["/pics/ws2-g-mishloach.webp"], "size": 7, "n": 10, "at": [[22, 80, 0], [30, 84, 0], [38, 80, 0], [46, 84, 0], [54, 80, 0], [26, 90, 0], [34, 93, 0], [42, 90, 0], [50, 93, 0], [18, 92, 0]]}},
 "today": "Two sounds side by side: gr, st, cl.",
 "reteach": {"way": "take away the first sound, then put it back", "teach": [{"label": "grass", "title": "Say <em>grass</em> without the g.", "parts": ["g", "r", "a", "ss"], "notes": ["Without g it says rass.", "Put g back: g, r. Two sounds.", "a.", "ss."], "end": "You hear g and r: <b>grass</b>."}, {"label": "mask", "title": "Say <em>mask</em>. Hear the end.", "parts": ["m", "a", "s", "k"], "notes": ["m.", "a.", "s.", "k. s and k, side by side."], "end": "Two sounds at the end: <b>mask</b>."}]},
+"tryActs": ["gap:0", "sort", "gap:1", "sent", "gap:2", "fix:1"],
 "groups": [
 {
 "blank": "gr|cr|tr",

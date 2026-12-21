@@ -9,7 +9,7 @@ WSU({
 "id": "g2-ws29",
 "skill": "I can spell words like away and balloon.",
 "builds": "Unit 28: words that end in le; Unit 11: ai and ay",
-"scene": {"pic": "/pics/ws-u29-meadow.webp", "alt": "Naftali reaches for a floating blue balloon while friends fly a kite", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 52, "y": 11, "w": 28}, "grows": {"pieces": ["/pics/ws2-g-blossom.webp"], "size": 3, "n": 10, "at": [[6, 80, 0], [12, 86, 0], [18, 80, 0], [24, 88, 0], [30, 82, 0], [8, 92, 0], [16, 95, 0], [26, 94, 0], [36, 90, 0], [4, 72, 0]]}},
+"scene": {"pic": "/pics/ws-u29-meadow.webp", "alt": "Naftali reaches for a floating blue balloon while friends fly a kite", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 30, "y": 42, "w": 28}, "grows": {"pieces": ["/pics/ws2-g-blossom.webp"], "size": 3, "n": 10, "at": [[6, 80, 0], [12, 86, 0], [18, 80, 0], [24, 88, 0], [30, 82, 0], [8, 92, 0], [16, 95, 0], [26, 94, 0], [36, 90, 0], [4, 72, 0]]}},
 "today": "Long words like away, explain and balloon.",
 "reteach": {"way": "clap the parts; the team stays in one part", "teach": [{"label": "away", "title": "Clap <em>a-way</em>.", "parts": ["a", "way"], "notes": ["a.", "way: ay at the end."], "end": "<b>away</b>."}, {"label": "explain", "title": "Clap <em>ex-plain</em>.", "parts": ["ex", "plain"], "notes": ["ex.", "plain: ai inside."], "end": "<b>explain</b>."}]},
 "say": {
@@ -20,6 +20,7 @@ WSU({
 "explain": "ex · plain",
 "meadow": "mea · dow"
 },
+"tryActs": ["gap:1", "sort", "gap:0", "sent", "fix:0", "clue"],
 "groups": [
 {
 "bin": "ay at the end",

@@ -5,5 +5,6 @@ id: 'k-r41', rung: 'K-R41', kind: 'sent', scene: 'sukkah', skill: "I can read an
 game: { game: 'k-abc', skill: 'WS.GK.R41' },
 known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f","l","j","v","w","y","z"], words: ["I","see","cats","we","like","fish"],
 today: "Today: a <em>sentence</em>.", todayPic: ["I see cats.","cats"],
+warm: function () { return __KR.build(); },
 done: { say: "I can read a sentence!", home: "Read I see cats. Then say your own sentence." }
 });

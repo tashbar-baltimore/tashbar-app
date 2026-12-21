@@ -19,6 +19,7 @@ WSU({
 "outside": "out · side",
 "tadpole": "tad · pole"
 },
+"tryActs": ["parts", "sort", "sent", "clue", "parts", "sortBig"],
 "groups": [
 {
 "bin": "a + silent e (long a)",

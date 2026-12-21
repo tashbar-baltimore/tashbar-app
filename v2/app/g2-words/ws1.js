@@ -15,6 +15,7 @@ WSU({
  "teach": [
   { "label": "apple", "title": "Say <em>apple</em>. Hear a? Now say <em>had</em>.", "parts": ["h", "a", "d"], "notes": ["Write <b>h</b>.", "The middle: a, like apple. <b>a</b>.", "Write <b>d</b>."], "end": "h-a-d: <b>had</b>. The middle is a." },
   { "label": "igloo", "title": "Say <em>igloo</em>. Hear i? Now say <em>fix</em>.", "parts": ["f", "i", "x"], "notes": ["Write <b>f</b>.", "The middle: i, like igloo. <b>i</b>.", "The end: k and s together. <b>x</b>."], "end": "f-i-x: <b>fix</b>. The middle is i." } ] },
+"tryActs": ["gap:0", "gap:1", "sort", "sent", "fix:0", "gap:1"],
 "groups": [
 {
 "bin": "short a (as in apple)",

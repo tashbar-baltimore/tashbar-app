@@ -8,6 +8,7 @@ WSU({
 "scene": {"pic": "/pics/ws-u06-dog.webp", "alt": "Dovid runs after his brown dog on a rope leash toward a brick house", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 26, "y": 86, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-pawprint.webp"], "size": 4, "n": 10, "at": [[48, 94, 0], [53, 90, 0], [58, 94, 0], [63, 90, 0], [68, 94, 0], [73, 90, 0], [78, 94, 0], [83, 90, 0], [88, 94, 0], [93, 90, 0]]}},
 "today": "Short o, or long o with silent e.",
 "reteach": {"way": "two words that differ only by the e", "teach": [{"label": "not", "title": "Say <em>not</em>.", "parts": ["n", "o", "t"], "notes": ["n.", "o, like on.", "t."], "end": "<b>not</b>: short o."}, {"label": "note", "title": "Now <em>note</em>.", "parts": ["n", "o", "t", "e"], "notes": ["n.", "o says its name.", "t.", "e at the end."], "end": "The e makes o say its name: <b>note</b>."}]},
+"tryActs": ["sort", "sent", "hear", "sortBig", "sent", "hear"],
 "groups": [
 {
 "blank": "o[^aeiou]+$",
