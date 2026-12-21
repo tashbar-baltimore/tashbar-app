@@ -62,7 +62,7 @@
   var deg = function () { var d; do { d = 10 * R(2, 16); } while (d === 90); return d; };
 
   var act = function (o) {
-    var it = { kind: 'scene', act: true, drawn: 1, say: o.say, short: o.short, why: o.why, pay: o.pay, n: o.ans };
+    var it = { kind: 'scene', act: true, drawn: 1, tag: Math.random().toString(36).slice(2, 8), say: o.say, short: o.short, why: o.why, pay: o.pay, n: o.ans + '°' };   /* shown on the missed-check screen as 110° (re-review) */
     it.draw = function (sc, head, finish, quiet) {
       var done = false, end = function (ok, ans, el) { if (done) return; done = true; $$('.a5-read button, .a5-ok button').forEach(function (x) { x.style.pointerEvents = 'none'; }); var p = $('#a5pr'); if (p) p.onclick = null; finish(ok, ans, el, it.why); };
       var fl = o.floor;

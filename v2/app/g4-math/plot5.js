@@ -64,7 +64,7 @@
 
   /* THE ACT on the board (kind 'scene' with its own draw: a move in the picture) */
   var act = function (o) {
-    var d = o.d, it = { kind: 'scene', act: true, drawn: 1, say: o.say, short: o.short, why: o.why, pay: o.pay, n: o.ans };
+    var d = o.d, it = { kind: 'scene', act: true, drawn: 1, tag: Math.random().toString(36).slice(2, 8), say: o.say, short: o.short, why: o.why, pay: o.pay, n: o.ans };
     it.draw = function (sc, head, finish, quiet) {
       var ask = o.ask, done = false;
       var end = function (ok, ans, el) { if (done) return; done = true; $$('.p5-rb button, .p5-col').forEach(function (x) { x.style.pointerEvents = 'none'; }); finish(ok, ans, el, it.why); };
@@ -84,7 +84,7 @@
         board(d); cols(function (i) { board(d, { lit: (function () { var l = {}; l[i] = 1; return l; })() }); end(d.lo + i === o.ans, d.lo + i, $('#pvspots')); }); return;
       }
       if (ask === 'median') {
-        var gone = it._gone = {}, n0 = sum(d.c);
+        var gone = it._gone = {}, n0 = sum(d.c), ends = { lo: 0, hi: 0 };
         PV.show(sc, head + (o.show || '') + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div id="p5mq" hidden><p class="hline">The median is:</p><div class="p5-rb" id="p5rb">' +
           heights(d).map(function (v) { return '<button data-md="' + v + '">' + v + ' cm</button>'; }).join('') + '</div></div>');
         var drawD = function () { var l = left(d, gone), one = l.length === 1 ? l[0] : l.length === 2 && l[0] === l[1] ? l[0] : -1;
@@ -92,6 +92,10 @@
           $('#rl').innerHTML = quiet ? (n0 - l.length ? 'Crossed off: ' + (n0 - l.length) + '. ' : '') + 'Tap a stack to cross off. Then tap the median.' : l.length === 1 ? 'One is left: the middle seedling.' : (n0 - l.length ? 'Crossed off: ' + (n0 - l.length) + '. ' : '') + 'Cross off one from each end: tap the lowest stack, then the highest.';
           cols(function (i) { var l2 = left(d, gone); if (l2.length <= 1) return;
             if (i !== l2[0] && i !== l2[l2.length - 1]) { STAGE.tone([[300, .06, .1, 'triangle']]); if (!quiet) PV.info('Cross off from the ends: the lowest or the highest stack.'); return; }
+            /* one from each end in turn (re-review: only from the low end left a glowing X that is not the median) */
+            var lowOk = i === l2[0] && ends.lo <= ends.hi, hiOk = i === l2[l2.length - 1] && ends.hi <= ends.lo;
+            if (!lowOk && !hiOk) { STAGE.tone([[300, .06, .1, 'triangle']]); if (!quiet) PV.info('Now cross off one from the other end.'); return; }
+            if (lowOk) ends.lo++; else ends.hi++;
             gone[i] = (gone[i] || 0) + 1; STAGE.tone([[640 - (n0 - l2.length) * 20, .05, .08, 'triangle']]); drawD(); }); void one; };
         drawD();
         $$('[data-md]').forEach(function (b) { b.onclick = function () { end(+b.dataset.md === o.ans, +b.dataset.md, b); }; });
