@@ -943,7 +943,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     [[18, 3], [24, 4], [20, 5], [14, 2], [27, 3], [32, 4], [30, 5], [16, 2]].forEach(function (x) { var T = x[0], k = x[1], r = T / k;
       o.push([r, 0, 'Abba: ' + T + ' pans, ' + k + ' times as many as Tzvi. Tzvi: {in}', 'Abba has ' + T + ' pans. That is ' + k + ' times as many as Tzvi. How many pans does Tzvi have?', T + ' in ' + k + ' same boxes: ' + T + ' ' + D + ' ' + k + ' = ' + r + '. Tzvi has one box.', T * k]); });
     [[24, 6], [15, 5], [28, 7], [12, 3], [36, 9], [40, 8], [21, 7], [35, 5]].forEach(function (x) { var T = x[0], v = x[1], r = T / v;
-      o.push([r, 0, 'Abba: ' + T + ' pans. Tzvi: ' + v + '. Abba has {in} times as many', 'Abba has ' + T + ' pans. Tzvi has ' + v + '. How many times as many does Abba have?', 'Boxes of ' + v + ' until ' + T + ': ' + T + ' ' + D + ' ' + v + ' = ' + r + ' boxes.', T - v]); });
+      o.push([r, 0, 'Abba: ' + T + ' pans. Tzvi: ' + v + '. Times as many: {in}', 'Abba has ' + T + ' pans. Tzvi has ' + v + '. How many times as many does Abba have?', 'Boxes of ' + v + ' until ' + T + ': ' + T + ' ' + D + ' ' + v + ' = ' + r + ' boxes.', T - v]); });
     [[5, 3], [6, 4], [7, 2], [4, 5], [8, 3], [9, 2]].forEach(function (x) { var v = x[0], k = x[1], r = v + k;
       o.push([r, 0, 'Tzvi: ' + v + ' pans. Abba: ' + k + ' more. Abba: {in}', 'Tzvi has ' + v + ' pans. Abba has ' + k + ' more than Tzvi. How many pans does Abba have?', 'More means add: ' + v + ' + ' + k + ' = ' + r + '. Not times.', k * v]); });
     return o; };
