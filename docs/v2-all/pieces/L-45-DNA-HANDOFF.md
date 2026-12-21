@@ -24,6 +24,9 @@ In Together, a wrong move is refused with a one-line help (plot5 wrong height, a
 `docs/v2-gallery/reviews/l45-dna-fresh.json`: 0 wrong answers; feel 4 on all three; lowest 3 (plot5 How to do it, neg5 pictures, ang5 every tap thinks). Both MUSTs fixed (plot5 make answer was 'undefined' on the missed-check screen; ang5 showed the live degrees while making, so the row was never chosen). Also fixed: median buttons only after crossing off to one; taller judged by the X's; neg5 −4° on the missed screen, no live number for Show, colder labels 3+ apart. Robot 0 fails (normal and G2FAILB). Re-review: `l45-dna-fresh2.json`.
 **BLOCKER (pair 3, plot5 and ang5):** Sky Bridges PL gives 5 sorted heights as text; AN states both row numbers in words. Neither practices the move the lesson teaches (make a plot, cross off; choose the row on a protractor). The Sky Bridges is closed to new work, so a game seat or the HoS decides who adds those levels. Not open: the reteach is one move per lesson, whatever he missed (should-fix); phone sizes of the board/thermometer/protractor.
 
+## Re-review (2026-12-21 18:20)
+`l45-dna-fresh2.json`: 0 wrong, no MUST, no score under 3; pair still 3 for plot5 and ang5 (blocker above). Its should-fixes done: crossing off for the median must alternate ends; ang5 shows 110° on the missed screen; every act item carries a random tag so two look-alike questions in a row never stall the robot. audit.py: all three meet every rule.
+
 ## Next step
 1. Fresh review on record: `docs/v2-gallery/reviews/l45-dna-fresh.json` (running at the time of writing); fix every MUST, then a short re-review.
 2. `STDAUDIT` + `audit.py` for the three once the review is in (audit.py reads the review).

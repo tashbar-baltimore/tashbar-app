@@ -5,7 +5,7 @@
    The River Run level W4 (add and take away fractions, then steer to the answer) does the practice. One model in both: the rope.
    The boat starts at the first number (a faded boat stays there) and hops one part at a time: forward to add, back to take away.
    He taps the float where it lands. The bottom names the size of each part, so it never changes: 2/5 + 1/5 = 3/5.
-   Way 3, mixed numbers: the wholes hop from post to post, the parts from float to float (1 1/4 + 1 2/4 = 2 3/4).
+   Way 3, a mixed number and a fraction (The River Run W4's kinds): past a post going on (1 3/4 + 2/4 = 2 1/4), back past a post (2 1/4 - 3/4 = 1 2/4).
    The mistake taught head-on (in the check): Eli adds the bottoms too (2/5 + 1/5 = 3/10); he finds the real answer on the rope.
    Teach it again, another way (L.reteach): say the parts as words, "2 fifths and 1 fifth make 3 fifths", like 2 boats and 1 boat.
    Art: game-river-open-3 (the scene, from the River Run), the River Run cargo cut-outs (the grower). The rope is drawn as interface. */
@@ -27,13 +27,18 @@
       return RO.act({ W: 1, d: d, help: help, start: a, ans: n, say: a + '/' + d + ' − ' + b + '/' + d + '. Where does it land?', show: B(a + '/' + d + ' − ' + b + '/' + d + ' = ' + red + '/' + d),
         line: 'Hop ' + b + ' back. Tap where it lands.', qline: 'Tap where the boat lands.', short: a + '/' + d + ' − ' + b + '/' + d, pay: n + '/' + d + '!',
         why: a + ' ' + NM[d] + ' take away ' + b + ' leaves ' + n + '. The bottom stays ' + d + ': <b>' + n + '/' + d + '</b>.' }); },
-    /* mixed numbers: wholes with wholes, parts with parts (no trade; the game's W4 has the trade) */
-    mix: function (help, m) { var d = m ? m[0] : PV.pick([3, 4]), w1, a1, w2, a2;
-      if (m) { w1 = m[1]; a1 = m[2]; w2 = m[3]; a2 = m[4]; } else do { w1 = R(1, 2); a1 = R(1, d - 1); w2 = 1; a2 = R(1, d - 1); } while (a1 + a2 >= d || w1 + w2 > 2);
-      var s = w1 * d + a1, n = s + w2 * d + a2;
-      return RO.act({ W: 3, d: d, help: help, start: s, ans: n, say: w1 + ' and ' + a1 + '/' + d + ' + ' + w2 + ' and ' + a2 + '/' + d + '. Where does it land?', show: B(mn(w1, a1, d) + ' + ' + mn(w2, a2, d) + ' = ' + red),
-        line: 'Hop ' + w2 + ' whole, then ' + a2 + ' ' + (a2 > 1 ? 'parts' : 'part') + '.', qline: 'Tap where the boat lands.', text: function (k) { return sx(k, d); }, short: w1 + ' ' + a1 + '/' + d + ' + ' + w2 + ' ' + a2 + '/' + d, pay: 'Landed!',
-        why: 'Wholes: ' + w1 + ' + ' + w2 + ' = ' + (w1 + w2) + '. Parts: ' + a1 + '/' + d + ' + ' + a2 + '/' + d + ' = ' + (a1 + a2) + '/' + d + '. <b>' + (w1 + w2) + ' and ' + (a1 + a2) + '/' + d + '</b>.' }); },
+    /* a mixed number and a fraction, as The River Run W4 asks: kind 'cross' (plus, past the next post), 'keep' (take away, the wholes stay),
+       'borrow' (take away more parts than there are: back past the post). The boat hops part by part; posts show the wholes. */
+    mix: function (help, kind, fix) { kind = kind || PV.pick(['cross', 'keep', 'borrow']);
+      var v = fix || RO.fresh(function () { var d = PV.pick(kind === 'cross' ? [2, 3, 4, 5] : [3, 4, 5]), w = kind === 'cross' ? 1 : R(1, 2), a, b;
+          do { a = R(1, d - 1); b = R(1, d - 1); } while (kind === 'cross' ? a + b < d : kind === 'keep' ? a <= b : a >= b);
+          return [d, w, a, b]; }), d = v[0], w = v[1], a = v[2], b = v[3], plus = kind === 'cross', s0 = w * d + a, n = plus ? s0 + b : s0 - b, op = plus ? ' + ' : ' − ';
+      var why = plus ? w + ' and ' + a + '/' + d + ' + ' + b + '/' + d + ' = ' + w + ' and ' + (a + b) + '/' + d + '. ' + d + '/' + d + ' make a whole: <b>' + RO.mixSay(n, d) + '</b>.'
+        : kind === 'keep' ? 'Take ' + b + '/' + d + ' from ' + a + '/' + d + '. Keep the ' + w + (w > 1 ? ' wholes' : ' whole') + ': <b>' + RO.mixSay(n, d) + '</b>.'
+        : 'Only ' + a + ' ' + (a > 1 ? 'parts' : 'part') + ', so hop back past post ' + w + '. ' + s0 + '/' + d + ' − ' + b + '/' + d + ' = ' + n + '/' + d + ': <b>' + RO.mixSay(n, d) + '</b>.';
+      return RO.act({ W: 3, d: d, help: help, lab: function (k) { return RO.smix(k, d); }, start: s0, ans: n, say: w + ' and ' + a + '/' + d + (plus ? ' + ' : ' take away ') + b + '/' + d + '. Where does it land?',
+        show: B(mn(w, a, d) + op + b + '/' + d + ' = ' + red), line: 'Hop ' + b + (plus ? ' on' : ' back') + ', one part at a time.', qline: 'Tap where the boat lands.', text: function (k) { return sx(k, d); },
+        short: w + ' ' + a + '/' + d + op + b + '/' + d, pay: RO.mixSay(n, d) + '!', why: why }); },
     /* Eli's slip: he adds the bottoms too */
     eli: function () { var d = PV.pick([4, 5, 6]), a = R(1, d - 2), b = R(1, d - 1 - a), n = a + b;
       return RO.act({ W: 1, d: d, start: a, ans: n, say: 'Eli says ' + a + '/' + d + ' + ' + b + '/' + d + ' = ' + n + '/' + 2 * d + '. Fix it.', show: B(a + '/' + d + ' + ' + b + '/' + d + ' = ' + red + '/' + d),
@@ -43,9 +48,9 @@
   var LEVELS = [
     { name: 'Add', n: 2, gen: function (k) { return I.add(k === 0, k === 1); } },
     { name: 'Take away', n: 2, gen: function (k) { return I.sub(k === 0); } },
-    { name: 'Mixed numbers', n: 2, gen: function (k) { return I.mix(k === 0); } }
+    { name: 'Mixed numbers', n: 2, gen: function (k) { return I.mix(false, k ? PV.pick(['keep', 'borrow']) : 'cross'); } }
   ];
-  var checkSet = function () { return [I.add(), I.sub(), I.eli(), I.mix(), I.add(false, true), I.sub()]; };
+  var checkSet = function () { return [I.add(), I.sub(), I.eli(), I.mix(false, 'cross'), I.add(false, true), I.mix(false, PV.pick(['keep', 'borrow']))]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: <em>add</em> and <em>take away</em> parts.') + '<p class="hline">The boat hops from float to float.</p>');
@@ -68,14 +73,20 @@
       { line: '<b>7/8 − 3/8 = 4/8</b>. The bottom stays 8.', rope: { W: 1, d: 8, labels: true, boat: 4, boatText: '7/8 − 3/8 = 4/8' } }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop back. Count each hop.', false]; PV.ask(sc, I.sub(true), 'learn', PV.go); } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: mixed numbers', run: function (sc) {
-    RO.watch(sc, 'Watch me: ' + mn(1, 1, 4) + ' + ' + mn(1, 2, 4) + '.', [
-      { line: 'The boat starts at 1 and 1/4.', rope: { W: 3, d: 4, labels: true, boat: 5, boatText: sx(5, 4) } },
-      { line: 'Add the whole: post to post. 2 and 1/4.', rope: { W: 3, d: 4, labels: true, start: 5, boat: 9, boatText: sx(9, 4) } },
-      { line: 'Add 2 fourths: 2 and 3/4.', rope: { W: 3, d: 4, labels: true, start: 9, boat: 11, boatText: sx(11, 4) } },
-      { line: 'Wholes with wholes, parts with parts: <b>' + mn(2, 3, 4) + '</b>.', rope: { W: 3, d: 4, labels: true, start: 5, boat: 11, boatText: sx(11, 4) } }]);
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: past a post', run: function (sc) {
+    RO.watch(sc, 'Watch me: ' + mn(1, 3, 4) + ' + 2/4.', [
+      { line: 'The boat starts at 1 and 3/4.', rope: { W: 3, d: 4, labels: true, lab: function (k) { return sx(k, 4); }, boat: 7, boatText: sx(7, 4) } },
+      { line: 'It hops 2 fourths on. It passes post 2.', rope: { W: 3, d: 4, labels: true, lab: function (k) { return sx(k, 4); }, start: 7, boat: 9, boatText: sx(9, 4) } },
+      { line: '4 fourths make a whole. So it is <b>' + mn(2, 1, 4) + '</b>.', rope: { W: 3, d: 4, labels: true, lab: function (k) { return sx(k, 4); }, start: 7, boat: 9, boatText: sx(9, 4) } }]);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop the whole first. Then the parts.', false]; PV.ask(sc, I.mix(true, [3, 1, 1, 1, 1]), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop one part at a time. Watch the post.', false]; PV.ask(sc, I.mix(true, 'cross', [3, 1, 2, 2]), 'learn', PV.go); } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: back past a post', run: function (sc) {
+    RO.watch(sc, 'Watch me: ' + mn(2, 1, 4) + ' − 3/4.', [
+      { line: 'The boat starts at 2 and 1/4.', rope: { W: 3, d: 4, labels: true, lab: function (k) { return sx(k, 4); }, boat: 9, boatText: sx(9, 4) } },
+      { line: 'Only 1 fourth before post 2. Hop back 3.', rope: { W: 3, d: 4, labels: true, lab: function (k) { return sx(k, 4); }, start: 9, boat: 6, boatText: sx(6, 4) } },
+      { line: 'It passes post 2. It lands on <b>' + mn(1, 2, 4) + '</b>.', rope: { W: 3, d: 4, labels: true, lab: function (k) { return sx(k, 4); }, start: 9, boat: 6, boatText: sx(6, 4) } }]);
+  } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop back one part at a time.', false]; PV.ask(sc, I.mix(true, 'borrow', [3, 2, 1, 2]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'The bottom <em>stays</em>!', pic: END.pic, alt: END.alt, title: 'Down the river', home: 'Pour 1/4 cup of water, then 2/4 more. How much?' }, box);
