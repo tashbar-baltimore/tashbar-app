@@ -7,7 +7,7 @@
    Engine: ws-unit.js. Code: WS.G2.U29. */
 WSU({
 "id": "g2-ws29",
-"skill": "I can spell long words with a vowel team part.",
+"skill": "I can spell long words with ai and ay.",
 "builds": "Unit 28: words that end in le; Unit 11: ai and ay",
 "say": {
 "away": "a · way",
@@ -290,7 +290,7 @@ WSU({
 "w": "enjoy"
 },
 "done": {
-"say": "I can spell parts with vowel teams!",
+"say": "I can spell long words with ai and ay!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."

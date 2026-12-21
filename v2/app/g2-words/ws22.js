@@ -5,10 +5,10 @@
    Engine: ws-unit.js. Code: WS.G2.U22. */
 WSU({
 "id": "g2-ws22",
-"skill": "I can spell /oi/ with oi and oy.",
+"skill": "I can spell the sound in boy with oi and oy.",
 "builds": "Unit 21: ou and ow (cloud, crown)",
 "say": {
-"noise": "n · oi · s · e (the s says /z/, the e is silent)"
+"noise": "n · oi · s · e (the s says z, the e is silent)"
 },
 "groups": [
 {
@@ -164,7 +164,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word has oi?",
-"show": "<p class=\"spsent\">/oi/ with <b>oi</b>, as in coin.</p>",
+"show": "<p class=\"spsent\">oi with <b>oi</b>, as in coin.</p>",
 "opts": [
 "soil",
 "joy"
@@ -184,11 +184,11 @@ WSU({
 "n"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
-"/oi/ in the middle. In coin it is <b>oi</b>.",
-"/n/. Write <b>n</b>."
+"k. Write <b>c</b>.",
+"oi in the middle. In coin it is <b>oi</b>.",
+"n. Write <b>n</b>."
 ],
-"end": "In the middle, /oi/ is often oi: coin."
+"end": "In the middle, oi is often oi: coin."
 },
 {
 "label": "oy",
@@ -198,10 +198,10 @@ WSU({
 "oy"
 ],
 "notes": [
-"/t/. Write <b>t</b>.",
-"/oi/ at the end. It is <b>oy</b>."
+"t. Write <b>t</b>.",
+"oi at the end. It is <b>oy</b>."
 ],
-"end": "At the end, /oi/ is oy: toy."
+"end": "At the end, oi is oy: toy."
 },
 {
 "label": "oi",
@@ -213,12 +213,12 @@ WSU({
 "t"
 ],
 "notes": [
-"/m/. Write <b>m</b>.",
-"/oi/. In moist it is <b>oi</b>.",
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>."
+"m. Write <b>m</b>.",
+"oi. In moist it is <b>oi</b>.",
+"s. Write <b>s</b>.",
+"t. Write <b>t</b>."
 ],
-"end": "In moist, oi says /oi/."
+"end": "In moist, oi says oi."
 }
 ],
 "who": {
@@ -239,7 +239,7 @@ WSU({
 ],
 "c": "jooy",
 "right": 0,
-"why": "At the end, /oi/ is <b>oy</b>: j · oy.",
+"why": "At the end, oi is <b>oy</b>: j · oy.",
 "pay": "Avi wrote oy!",
 "hint": "The sound is at the end."
 },
@@ -285,7 +285,7 @@ WSU({
 "alt": "Dovid",
 "wrote": "Do not <b>poynt</b> at people.",
 "opts": [
-"Inside a word, /oi/ is often oi.",
+"Inside a word, oi is often oi.",
 "He left out the t.",
 "Point has two n's."
 ],

@@ -136,7 +136,7 @@ WSU({
 ]
 ],
 "sortSay": "Soft c or soft g?",
-"sortHint": "The c before e says /s/. The g before e often says /j/.",
+"sortHint": "The c before e says s. The g before e often says j.",
 "hook": {
 "label": "The stars",
 "title": "Soft c and soft g.",
@@ -154,19 +154,19 @@ WSU({
 "alt": "An empty round birdcage"
 }
 ],
-"point": "In <b>mice</b>, the c says /s/. In <b>cage</b>, the g says /j/."
+"point": "In <b>mice</b>, the c says s. In <b>cage</b>, the g says j."
 },
 "hookb": {
 "kind": "pick",
-"say": "In which word does c say /s/?",
-"show": "<p class=\"spsent\">soft c: c says /s/ before e</p>",
+"say": "In which word does c say s?",
+"show": "<p class=\"spsent\">soft c: c says s before e</p>",
 "opts": [
 "cub",
 "ice"
 ],
 "right": 1,
 "n": "ice",
-"why": "i · <b>c</b> · e. c before e says /s/. <b>ice</b>.",
+"why": "i · <b>c</b> · e. c before e says s. <b>ice</b>.",
 "pay": "Ice has soft c!"
 },
 "teach": [
@@ -180,10 +180,10 @@ WSU({
 ],
 "notes": [
 "Long i: /ī/. Write <b>i</b>.",
-"/s/. Before e, c says /s/. Write <b>c</b>.",
+"s. Before e, c says s. Write <b>c</b>.",
 "Add <b>e</b>. It makes c soft and i long."
 ],
-"end": "The c before e says /s/: ice."
+"end": "The c before e says s: ice."
 },
 {
 "label": "soft g",
@@ -195,12 +195,12 @@ WSU({
 "e"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
+"k. Write <b>c</b>.",
 "Long a. Write <b>a</b>.",
-"/j/. Here g says /j/. Write <b>g</b>.",
+"j. Here g says j. Write <b>g</b>.",
 "Add <b>e</b>. It makes this g soft."
 ],
-"end": "Before e, g often says /j/: cage. (Not always: get.)"
+"end": "Before e, g often says j: cage. (Not always: get.)"
 },
 {
 "label": "dge",
@@ -211,11 +211,11 @@ WSU({
 "dge"
 ],
 "notes": [
-"/b/. Write <b>b</b>.",
+"b. Write <b>b</b>.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /j/ at the end? Write <b>dge</b>."
+"Short a, e, i, o or u, then j at the end? Write <b>dge</b>."
 ],
-"end": "Short vowel, then /j/: dge, as in badge."
+"end": "Short a, e, i, o or u, then j: dge, as in badge."
 }
 ],
 "who": {
@@ -236,13 +236,13 @@ WSU({
 ],
 "c": "bage",
 "right": 1,
-"why": "Short a, then /j/ at the end: write <b>dge</b>. <b>badge</b>.",
+"why": "Short a, then j at the end: write <b>dge</b>. <b>badge</b>.",
 "pay": "Dovid used the dge rule!",
-"hint": "Short vowel, then /j/ at the end."
+"hint": "Short a, e, i, o or u, then j at the end."
 },
 "we3": {
 "w": "space",
-"hint": "The c before e says /s/."
+"hint": "The c before e says s."
 },
 "par": {
 "who": "Shmuli",
@@ -288,7 +288,7 @@ WSU({
 ],
 "right": 0,
 "n": "ce",
-"why": "In <b>place</b>, c before e says /s/. Write <b>ce</b>.",
+"why": "In <b>place</b>, c before e says s. Write <b>ce</b>.",
 "pay": "Place has ce!",
 "w": "place"
 },
