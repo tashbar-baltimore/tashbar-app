@@ -1,4 +1,4 @@
-/* v2/app/k-read/mk.js: writes the Kindergarten reading rungs K-R1 .. K-R20 (docs/v2-all/K1-MOVE.md 2.3) from the table below.
+/* v2/app/k-read/mk.js: writes the Kindergarten reading rungs K-R1 .. K-R32 (docs/v2-all/K1-MOVE.md 2.3) from the table below.
    Run: node v2/app/k-read/mk.js   (each rN.js + rN.html; the maker is kr-unit.js). Edit the table, not the written files.
    No spoken line names a letter on its own (the voice would say its name): letters are shown, sounds are said by a key picture. */
 const fs = require('fs'), path = require('path');
@@ -22,19 +22,31 @@ const R = [
   { n: 17, kind: 'letter', L: 'o', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g'], scene: 'cake', g: [4, 'o-hunt'], skill: 'I can find the letter for the start of octopus.', builds: 'K-R16: the letter for goat', warm: 'letter:g', home: 'Find something that starts like octopus.' },
   { n: 18, kind: 'letter', L: 'c', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o'], scene: 'sukkah', g: [4, 'c-hunt'], skill: 'I can find the letter for the start of cat.', builds: 'K-R17: the letter for octopus', warm: 'letter:o', home: 'Find 3 things that start like cat.' },
   { n: 19, kind: 'letter', L: 'k', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c'], scene: 'pita', g: [4, 'k-hunt'], skill: 'I can find the letter for the start of kite.', builds: 'K-R18: the letter for cat', warm: 'letter:c', home: 'Find something that starts like kite.' },
-  { n: 20, kind: 'letter', L: 'e', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k'], scene: 'tooth', g: [4, 'e-hunt'], skill: 'I can find the letter for the start of egg.', builds: 'K-R19: the letter for kite', warm: 'letter:k', home: 'Find something that starts like egg.' }
+  { n: 20, kind: 'letter', L: 'e', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k'], scene: 'tooth', g: [4, 'e-hunt'], skill: 'I can find the letter for the start of egg.', builds: 'K-R19: the letter for kite', warm: 'letter:k', home: 'Find something that starts like egg.' },
+  { n: 21, kind: 'letter', L: 'u', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e'], words: ['sun', 'nut', 'mud', 'gum', 'cut', 'tug', 'dug', 'sum'], scene: 'barn', skill: 'I can find the letter for the start of umbrella.', builds: 'K-R20: the letter for egg', warm: 'letter:e', home: 'Find an umbrella at home.' },
+  { n: 22, kind: 'letter', L: 'r', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u'], scene: 'hop', skill: 'I can find the letter for the start of rabbit.', builds: 'K-R21: the letter for umbrella', warm: 'lsort:u', home: 'Find 2 things that start like rabbit.' },
+  { n: 23, kind: 'letter', L: 'h', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r'], scene: 'snack', skill: 'I can find the letter for the start of hen.', builds: 'K-R22: the letter for rabbit', warm: 'letter:r', home: 'Find 2 things that start like hen.' },
+  { n: 24, kind: 'letter', L: 'b', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r', 'h'], scene: 'ding', skill: 'I can find the letter for the start of bee.', builds: 'K-R23: the letter for hen', warm: 'letter:h', home: 'Find 3 things that start like bee.' },
+  { n: 25, kind: 'letter', L: 'f', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r', 'h', 'b'], scene: 'reads', skill: 'I can find the letter for the start of fish.', builds: 'K-R24: the letter for bee', warm: 'letter:b', home: 'Find 2 things that start like fish.' },
+  { n: 26, kind: 'letter', L: 'l', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r', 'h', 'b', 'f'], words: ['lip', 'lid', 'lap', 'log', 'lot', 'leg', 'lug', 'let'], scene: 'snow', skill: 'I can find the letter for the start of lock.', builds: 'K-R25: the letter for fish', warm: 'letter:f', home: 'Find a lock at home.' },
+  { n: 27, kind: 'letter', L: 'j', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r', 'h', 'b', 'f', 'l'], scene: 'ship', skill: 'I can find the letter for the start of jar.', builds: 'K-R26: the letter for lock', warm: 'lsort:l', home: 'Find a jar at home.' },
+  { n: 28, kind: 'letter', L: 'v', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r', 'h', 'b', 'f', 'l', 'j'], scene: 'cake', skill: 'I can find the letter for the start of van.', builds: 'K-R27: the letter for jar', warm: 'letter:j', home: 'Find something that starts like van.' },
+  { n: 29, kind: 'letter', L: 'w', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r', 'h', 'b', 'f', 'l', 'j', 'v'], scene: 'sukkah', skill: 'I can find the letter for the start of web.', builds: 'K-R28: the letter for van', warm: 'letter:v', home: 'Find a window at home.' },
+  { n: 30, kind: 'letter', L: 'y', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r', 'h', 'b', 'f', 'l', 'j', 'v', 'w'], words: ['yes', 'yet', 'yum', 'yap', 'yam', 'yip'], scene: 'pita', skill: 'I can find the letter for the start of yarn.', builds: 'K-R29: the letter for web', warm: 'letter:w', home: 'Find some yarn at home.' },
+  { n: 31, kind: 'letter', L: 'z', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r', 'h', 'b', 'f', 'l', 'j', 'v', 'w', 'y'], scene: 'tooth', skill: 'I can find the letter for the start of zebra.', builds: 'K-R30: the letter for yarn', warm: 'lsort:y', home: 'Find something that starts like zebra.' },
+  { n: 32, kind: 'blend', known: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r', 'h', 'b', 'f', 'l', 'j', 'v', 'w', 'y', 'z'], tiles: ['b', 'f', 's', 'm', 'w', 'i', 'o', 'a', 'x', 'q', 'u', 't', 'z'], words: ['box', 'fox', 'six', 'mix', 'fix', 'wax', 'quit', 'quiz'], scene: 'barn', skill: 'I can read words with x and qu.', today: 'Today: <em>x</em> and <em>qu</em>.', builds: 'K-R31: the letter for zebra', warm: 'build', home: 'Read box and fox to Abba.', say: 'I know every letter!' }
 ];
 const WARM = { order: '__KR.order()', rhyme: '__KR.rhymeSort()', claps: '__KR.claps()', build: '__KR.build()' };
-const warmOf = w => !w ? '' : WARM[w] ? WARM[w] : w.startsWith('start:') ? `__KR.two('${w.slice(6)}')` : `__KR.hearSort('${w.slice(7)}')`;
+const warmOf = w => !w ? '' : WARM[w] ? WARM[w] : w.startsWith('lsort:') ? `__KR.letterSort('${w.slice(6)}')` : w.startsWith('start:') ? `__KR.two('${w.slice(6)}')` : `__KR.hearSort('${w.slice(7)}')`;
 const out = path.join(__dirname);
 R.forEach(r => {
-  const id = 'k-r' + r.n, today = r.today || 'Today: a <em>new letter</em>.', todayPic = r.L ? `['${r.L}', '${{ s: 'sun', a: 'apple', t: 'tent', p: 'pot', i: 'igloo', n: 'nest', m: 'moon', d: 'duck', g: 'goat', o: 'octopus', c: 'cat', k: 'kite', e: 'egg' }[r.L]}']` : 'null';
+  const id = 'k-r' + r.n, today = r.today || 'Today: a <em>new letter</em>.', todayPic = r.L ? `['${r.L}', '${{ s: 'sun', a: 'apple', t: 'tent', p: 'pot', i: 'igloo', n: 'nest', m: 'moon', d: 'duck', g: 'goat', o: 'octopus', c: 'cat', k: 'kite', e: 'egg', u: 'umbrella', r: 'rabbit', h: 'hen', b: 'bee', f: 'fish', l: 'lock', j: 'jar', v: 'van', w: 'web', y: 'yarn', z: 'zebra' }[r.L]}']` : 'null';
   const js = `/* v2/app/k-read/r${r.n}.js: Kindergarten reading, rung K-R${r.n} (docs/v2-all/K1-MOVE.md 2.3). WRITTEN BY mk.js: edit the table there.
-   ${r.skill} Builds on: ${r.builds}. Game half: K ABC ${r.g[0] === 'ra' ? 'Review A' : 'Unit ' + r.g[0]}, ${r.g[1]}. Maker: kr-unit.js. */
+   ${r.skill} Builds on: ${r.builds}. Game half: ${!r.g ? 'none yet (K ABC unit to build); the lesson gives its own 18-question practice' : 'K ABC ' + (r.g[0] === 'ra' ? 'Review A' : 'Unit ' + r.g[0]) + ', ' + r.g[1]}. Maker: kr-unit.js. */
 KRU({
 id: 'k-r${r.n}', rung: 'K-R${r.n}', kind: '${r.kind}', scene: '${r.scene}', skill: ${JSON.stringify(r.skill)}, builds: ${JSON.stringify(r.builds)},
 game: { game: 'k-abc', skill: 'WS.GK.R${String(r.n).padStart(2, '0')}' },
-${r.L ? `L: '${r.L}', ` : ''}known: ${JSON.stringify(r.known || [])},${r.words ? ` words: ${JSON.stringify(r.words)},` : ''}
+${r.L ? `L: '${r.L}', ` : ''}known: ${JSON.stringify(r.known || [])},${r.words ? ` words: ${JSON.stringify(r.words)},` : ''}${r.tiles ? ` tiles: ${JSON.stringify(r.tiles)},` : ''}
 today: ${JSON.stringify(today)}, todayPic: ${todayPic},
 ${r.warm ? `warm: function () { return ${warmOf(r.warm)}; },\n` : ''}done: { say: ${JSON.stringify(r.say || 'I know a new letter!')}, home: ${JSON.stringify(r.home)} }
 });
@@ -52,5 +64,5 @@ ${r.warm ? `warm: function () { return ${warmOf(r.warm)}; },\n` : ''}done: { say
 });
 const gname = r => r.g[0] === 'ra' ? 'Review Day' : /-meet$/.test(r.g[1]) ? 'Meet the letter' : /-hunt$/.test(r.g[1]) ? 'Sound Hunt' : ({ opener: 'Ears On!', train: 'The Picture Train', rhyme: 'Rhyme Pond', clap: 'Drum Hill', sort: 'Sound Garden', slide: 'The Word Slide', boxes: 'Sound Boxes' })[r.g[1]];
 /* the game halves, for games/half.js (printed, pasted there by hand once) */
-if (process.argv[2] === 'map') R.forEach(r => console.log(`    'k-read/r${r.n}': { game: 'k-abc', page: '/k-abc/play.html?u=${r.g[0]}&g=${r.g[1]}', name: 'K ABC: ${gname(r)}', skill: 'WS.GK.R${String(r.n).padStart(2, '0')}', does: ${JSON.stringify(r.skill.replace(/^I can /, '').replace(/\.$/, ''))} },`));
+if (process.argv[2] === 'map') R.filter(r => r.g).forEach(r => console.log(`    'k-read/r${r.n}': { game: 'k-abc', page: '/k-abc/play.html?u=${r.g[0]}&g=${r.g[1]}', name: 'K ABC: ${gname(r)}', skill: 'WS.GK.R${String(r.n).padStart(2, '0')}', does: ${JSON.stringify(r.skill.replace(/^I can /, '').replace(/\.$/, ''))} },`));
 console.log('wrote', R.length, 'rungs');
