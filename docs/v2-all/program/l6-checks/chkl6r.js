@@ -51,6 +51,13 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* prop8: the price table */
+  if (it.kind === 'table') { items++; let q, c, t;
+    if ((m = say.match(/^(\d+) cups? of flour make (\d+) challahs\. How many cups for (\d+)\?$/))) { c = +m[1]; q = +m[2]; t = +m[3]; }
+    else if ((m = say.match(/^(\d+) [a-z ]+ cost \$(\d+\.\d\d)\. How much for (one|\d+)\?$/))) { q = +m[1]; c = +m[2]; t = m[3] === 'one' ? 1 : +m[3]; }
+    else return fail(it, 'table ask not read');
+    const want = Math.round(c / q * t * 100) / 100; if (Math.abs(want - it.ans) > 1e-9) fail(it, 'table key ' + it.ans + ', worked ' + want);
+    if (Math.abs(c / q * 100 - Math.round(c / q * 100)) > 1e-9) fail(it, 'price for one is not whole cents: ' + c + ' / ' + q); if (t === q) fail(it, 'asks for the pack itself'); return; }
   /* story8: the height board; the map grid */
   if (it.kind === 'height') { items++; const H = { 'Har Meron': 1200, 'Yerushalayim': 750, "Be'er Sheva": 260, 'the sea': 0, 'the Kinneret': -210, 'the Yam HaMelach': -430 };
     m = it.mode === 'far' ? say.match(/^(.+) and (.+)\. How far apart\?$/) : say.match(/^From (.+) to (.+)\. What is the change\?$/); if (!m) return fail(it, 'height ask not read');
