@@ -55,8 +55,8 @@ WSU({
 "SENT": {
 "state": "Maryland is a ___.",
 "replace": "We must ___ the old tire.",
-"nine": "Shmuli is ___ years old.",
-"ninety": "Zeidy's clock is ___ years old.",
+"nine": "Seven, eight, ___, ten.",
+"ninety": "Seventy, eighty, ___, one hundred.",
 "side": "Sit by my ___.",
 "sidewalk": "Ride your bike on the ___.",
 "outside": "Let's play ___.",
@@ -67,7 +67,7 @@ WSU({
 "CLUE": {
 "state": "a part of the land, like Maryland",
 "tadpole": "a baby frog",
-"replace": "to put a new one in its place",
+"replace": "take out the old one, put in a new one",
 "ninety": "nine tens"
 },
 "RHY": [
@@ -137,7 +137,7 @@ WSU({
 ]
 ],
 "heart": [],
-"sortSay": "Tap 🔊. Which vowel goes with silent e?",
+"sortSay": "Tap 🔊. Which letter goes with silent e?",
 "sortHint": "Listen to the part the ? hides.",
 "hook": {
 "label": "The pond",
@@ -176,10 +176,10 @@ WSU({
 "pole"
 ],
 "notes": [
-"You hear tad. Closed: short a.",
+"You hear tad. It ends with d. Short a.",
 "You hear pole. Silent e: o says its name."
 ],
-"end": "Spell it one part at a time."
+"end": "Spell it one part at a time. These: silent e, so e says its name."
 },
 {
 "label": "keep",
@@ -202,7 +202,7 @@ WSU({
 "place"
 ],
 "notes": [
-"You hear re. Say it fast.",
+"You hear re. Write <b>re</b>.",
 "place. Silent e: a says its name."
 ],
 "end": "re + place = replace."

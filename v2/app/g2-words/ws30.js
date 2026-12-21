@@ -25,7 +25,7 @@ WSU({
 "groups": [
 {
 "bin": "er, as in her",
-"tap": "er at the end",
+"tap": "the er sound",
 "tapSay": "Tap the words that end with er.",
 "blank": "(er|or)$",
 "words": [
@@ -61,7 +61,7 @@ WSU({
 }
 ],
 "SENT": {
-"jumper": "Dovid is a good ___.",
+"jumper": "A good ___ can jump very high.",
 "higher": "Jump ___ than me!",
 "star": "I see a bright ___.",
 "starry": "It is a ___ night.",
@@ -76,7 +76,7 @@ WSU({
 "market": "a place to buy food",
 "doctor": "someone who helps the sick",
 "jumper": "a boy who jumps",
-"starry": "full of stars"
+"starry": "the night sky, with many lights"
 },
 "RHY": [
 [
@@ -192,7 +192,7 @@ WSU({
 "gar. ar: write <b>ar</b>.",
 "You hear den. Short e. Write <b>den</b>."
 ],
-"end": "Keep ar in one part: gar · den."
+"end": "Keep ar in one part: gar · den. Hair and chair have air."
 },
 {
 "label": "er",
@@ -202,10 +202,10 @@ WSU({
 "ner"
 ],
 "notes": [
-"You hear din. Short i. The n closes it.",
-"ner. er at the end: <b>er</b>."
+"You hear din. It ends with n. Short i.",
+"You hear ner. Write <b>ner</b>."
 ],
-"end": "er at the end is most often er."
+"end": "The er sound at the end: most often er."
 },
 {
 "label": "or",
@@ -215,8 +215,8 @@ WSU({
 "tor"
 ],
 "notes": [
-"You hear doc. Short o. The c closes it.",
-"You hear tor. Here er is <b>or</b>."
+"You hear doc. It ends with c. Short o.",
+"You hear tor. The er sound here is <b>or</b>."
 ],
 "end": "Doctor ends in or. Learn it."
 }
@@ -296,7 +296,7 @@ WSU({
 "w": "higher"
 },
 "done": {
-"say": "I can spell ar, er and or parts!",
+"say": "I can spell ar, er, or and air!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."

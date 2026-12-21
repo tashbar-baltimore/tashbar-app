@@ -24,10 +24,11 @@ heart: [ ['once', 'I went there once.'], ['change', 'I need change for a dollar.
 sortSay: 'Sort by soft c, ge or dge.', sortHint: 'Does c say /s/? Is it a short vowel, then dge?',
 /* THE SCENE (WS4, order WS4-1 #13, arrived 2026-12-21): the Purim play stage. He puts each word on the costume tag of its spelling and writes each word on the bridge. What grows: the pictures of the words come in. */
 scene: { pic: '/pics/ws4-sc-purim-stage.webp', alt: 'A Purim play stage: two boys peek from the curtain at four costumes with blank tags and a crown',
- places: [ { x: 26.4, y: 46, w: 9, h: 22 }, { x: 36, y: 46, w: 9, h: 22 }, { x: 45.3, y: 46, w: 9, h: 22 } ],
+ places: [ { x: 26.4, y: 46, w: 12, h: 24 }, { x: 40.5, y: 46, w: 12, h: 24 }, { x: 54.6, y: 46, w: 12, h: 24 } ],
  at: { x: 79, y: 44, w: 36 },
  grows: { pieces: ['/pics/ws-w-cage.webp', '/pics/ws-w-badge.webp', '/pics/ws-w-wedge.webp', '/pics/ws-w-bridge.webp'], size: 7, n: 10, path: [[20, 96], [58, 96], 0] } },
-today: 'c can say /s/. g can say /j/.',
+today: 'Spell c that says /s/, ge and dge.',
+notFix: ['cadge'],   /* a real word: never shown as a misspelling (review 5-13) */
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp' }, { name: 'Dovid', pic: '/pics/ws4-pose-dovid-cheer.webp' } ],
 hook: { label: 'The badge', title: 'Two ways to end with /j/.', pic: '/pics/ws4-sc-purim-stage.webp', alt: 'Two boys peek at costumes on a Purim stage',
@@ -37,7 +38,7 @@ hook: { label: 'The badge', title: 'Two ways to end with /j/.', pic: '/pics/ws4-
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The rebbi gave me a gold ___.</p>', opts: ['bage', 'badge'], right: 1, n: 'badge',
  why: 'Short a, then /j/: <b>dge</b>. <b>Badge</b>.', pay: 'Short vowel, then dge!' },
 teach: [
- { label: 'soft c', title: 'Watch me spell <em>center</em>.', parts: ['c', 'e', 'n', 't', 'er'], notes: ['/s/. Here it is <b>c</b>: c before e says /s/.', 'Short e. Write <b>e</b>.', '/n/. Write <b>n</b>.', '/t/. Write <b>t</b>.', '/er/. Write <b>er</b>.'], end: 'The letter c before e says /s/: center.', we: { w: 'city', hint: 'c before i says /s/.' } },
+ { label: 'soft c', title: 'Watch me spell <em>center</em>.', parts: ['c', 'e', 'n', 't', 'er'], notes: ['/s/. Here it is <b>c</b>. A c that says /s/ is a soft c.', 'Short e. Write <b>e</b>.', '/n/. Write <b>n</b>.', '/t/. Write <b>t</b>.', '/er/. Write <b>er</b>.'], end: 'The letter c before e says /s/: center.', we: { w: 'city', hint: 'c before i says /s/.' } },
  { label: 'dge', title: 'Now <em>wedge</em>.', parts: ['w', 'e', 'dge'], notes: ['/w/. Write <b>w</b>.', 'Short e. Write <b>e</b>.', '/j/ right after a short vowel. Usually <b>dge</b>.'], end: 'Short vowel, then dge: wedge.', we: { w: 'badge', hint: 'Short a, then dge.' } },
  { label: 'ge', title: 'Now <em>stage</em>.', parts: ['s', 't', 'a', 'ge'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', 'Long a. Write <b>a</b>.', '/j/ after a long vowel. Write <b>ge</b>. The e also makes a say its name.'], end: 'Long vowel, then ge: stage.', we: { w: 'cage', hint: 'Long a, then ge.' } }
 ],
@@ -48,8 +49,8 @@ we3: { w: 'city', hint: 'Spell it: c says /s/ before i.' },
 par: { who: 'Yehuda', pic: '/pics/g2-badge-c1p1.webp', alt: 'A rebbi pins a badge on a boy',
  text: 'Today I got a gold baj in class. The rebbi stood in the senter of the room. I had a hugge smile on my fase. I read a whole paje by myself. Then we walked over the brige to go home.',
  fix: [['baj', 'badge'], ['senter', 'center'], ['hugge', 'huge'], ['fase', 'face'], ['paje', 'page'], ['brige', 'bridge']] },
-oops: { say: 'Binyamin spelled cage as cadge. Why is it wrong?', pic: '/pics/core-c45-cast-binyamin.webp', alt: 'Binyamin',
- wrote: 'The bird sings in its <b>cadge</b>.', opts: ['The a is long, so just ge.', 'Cage has a k.', 'Cage ends with j.'], right: 0, n: 'ge',
- why: 'We write dge only after a short vowel. Long a: <b>cage</b>.', pay: 'Long vowel, then ge!', w: 'cage' },
+oops: { say: 'Binyamin spelled cage as caje. Why is it wrong?', pic: '/pics/core-c45-cast-binyamin.webp', alt: 'Binyamin',
+ wrote: 'The bird sings in its <b>caje</b>.', opts: ['The a is long, so ge.', 'Cage has a k.', 'Cage ends with a j.'], right: 0, n: 'ge',
+ why: 'We never end a word with j. After a long a, write ge: <b>cage</b>.', pay: 'Long vowel, then ge!', w: 'cage' },
 done: { say: 'I can spell soft c and soft g!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });
