@@ -11,6 +11,7 @@ scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election d
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
+todayPair: true,
 id: 'g8-ws2', skill: 'I can spell words with grad, gress, sequ and secu.', builds: 'Unit 1: ten, tain and ver', teams: 'grad|gress|sequ|secu',
 say: { gradual: 'grad + u + al: step by step', graduate: 'grad + u + ate', graduation: 'grad + u + a + tion', gradient: 'gra + di + ent: a slope',
  progress: 'pro + gress: go forward', congress: 'con + gress: go together', aggressive: 'ag + gress + ive', regress: 're + gress: go back',

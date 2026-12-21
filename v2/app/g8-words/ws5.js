@@ -11,6 +11,7 @@ scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page wit
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp' } ],
+todayPair: true,
 id: 'g8-ws5', skill: 'I can spell compare, contrast and cause words.', builds: 'Unit 4: the words in test directions', teams: 'are|ar|ast|ence|ause',
 say: { compare: 'com + pare: tell how they are the same', comparison: 'com + par + i + son: no e', similar: 'sim + i + lar', similarity: 'sim + i + lar + i + ty',
  contrast: 'con + trast: tell how they are different', difference: 'dif + fer + ence', differ: 'dif + fer: double f', unlike: 'un + like',

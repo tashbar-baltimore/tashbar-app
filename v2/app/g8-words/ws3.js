@@ -10,6 +10,7 @@ scene: { pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telesco
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
+todayPair: true,
 id: 'g8-ws3', skill: 'I can spell words with the Greek roots phys, astr and cycl.', builds: 'Unit 2: grad, gress, sequ and secu', teams: 'phys|astr|aster|cycl',
 say: { physical: 'phys + i + cal: the body', physics: 'phys + ics: how nature works', physicist: 'phys + i + cist', physician: 'phy + si + cian: a doctor',
  astronaut: 'as + tro + naut: star sailor', astronomy: 'as + tron + o + my', asteroid: 'as + ter + oid: like a star', disaster: 'dis + as + ter: a bad star',

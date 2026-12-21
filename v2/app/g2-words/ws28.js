@@ -9,6 +9,9 @@ WSU({
 "id": "g2-ws28",
 "skill": "I can spell words that end in le, like little.",
 "builds": "Unit 27: long words in parts",
+"scene": {"pic": "/pics/ws-u28-paddle.webp", "alt": "Chaim paddles a canoe on a calm pond with Abba at the back", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 26, "y": 88, "w": 36}, "grows": {"pieces": ["/pics/ws-w-bubble.webp"], "size": 4, "n": 10, "at": [[70, 80, 0], [74, 86, 0], [78, 82, 0], [82, 88, 0], [86, 84, 0], [72, 92, 0], [80, 94, 0], [88, 92, 0], [76, 76, 0], [84, 78, 0]]}},
+"today": "Words that end in le: little, bubble.",
+"reteach": {"way": "the word grows one beat", "teach": [{"label": "little", "title": "<em>lit</em>, then <em>little</em>.", "parts": ["lit", "tle"], "notes": ["lit: short i.", "tle: a second t, then le."], "end": "<b>little</b>."}, {"label": "paddle", "title": "<em>pad</em>, then <em>paddle</em>.", "parts": ["pad", "dle"], "notes": ["pad: short a.", "dle: a second d, then le."], "end": "<b>paddle</b>."}]},
 "say": {
 "little": "lit · tle",
 "settle": "set · tle",
@@ -193,8 +196,8 @@ WSU({
 "tle"
 ],
 "notes": [
-"lit. Short i. The t closes it.",
-"tle. Write t, l, e. The e is quiet."
+"You hear lit. Short i. The t closes it.",
+"You hear tle. Write t, l, e. The e is quiet."
 ],
 "end": "lit + tle = little."
 },
@@ -206,8 +209,8 @@ WSU({
 "dle"
 ],
 "notes": [
-"pad. Short a. The d closes it.",
-"dle. Write d, l, e."
+"You hear pad. Short a. The d closes it.",
+"You hear dle. Write d, l, e."
 ],
 "end": "Short a, e, i, o or u, then one sound before le? Often it comes twice: pad · dle."
 },
@@ -219,8 +222,8 @@ WSU({
 "ble"
 ],
 "notes": [
-"bub. Short u. The b closes it.",
-"ble. Write b, l, e."
+"You hear bub. Short u. The b closes it.",
+"You hear ble. Write b, l, e."
 ],
 "end": "bub + ble = bubble."
 }

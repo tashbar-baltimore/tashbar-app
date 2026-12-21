@@ -8,6 +8,9 @@ WSU({
 "id": "g2-ws30",
 "skill": "I can spell long words with an r part.",
 "builds": "Unit 29: long words with ai and ay; Units 17-20: er, ir, ur, or, ar",
+"scene": {"pic": "/pics/ws-u30-garden.webp", "alt": "Zaidy points up at the stars from a garden table with a lantern", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 22, "y": 30, "w": 36}, "grows": {"pieces": ["/pics/ws-cut-star.webp"], "size": 3, "n": 10, "at": [[5, 8, 0], [15, 15, 0], [28, 6, 0], [38, 20, 0], [10, 30, 0], [25, 48, 0], [45, 8, 0], [8, 55, 0], [32, 62, 0], [18, 72, 0]]}},
+"today": "Long words with er, ar and air.",
+"reteach": {"way": "clap the parts; find the r part", "teach": [{"label": "garden", "title": "Clap <em>gar-den</em>.", "parts": ["gar", "den"], "notes": ["gar: ar, as in car.", "den."], "end": "<b>garden</b>."}, {"label": "dinner", "title": "Clap <em>din-ner</em>.", "parts": ["din", "ner"], "notes": ["din.", "ner: er at the end."], "end": "<b>dinner</b>."}]},
 "say": {
 "jumper": "jum · per",
 "higher": "high · er",
@@ -187,7 +190,7 @@ WSU({
 ],
 "notes": [
 "gar. ar: write <b>ar</b>.",
-"den. Short e. Write <b>den</b>."
+"You hear den. Short e. Write <b>den</b>."
 ],
 "end": "Keep ar in one part: gar · den."
 },
@@ -199,7 +202,7 @@ WSU({
 "ner"
 ],
 "notes": [
-"din. Short i. The n closes it.",
+"You hear din. Short i. The n closes it.",
 "ner. er at the end: <b>er</b>."
 ],
 "end": "er at the end is most often er."
@@ -212,8 +215,8 @@ WSU({
 "tor"
 ],
 "notes": [
-"doc. Short o. The c closes it.",
-"tor. Here er is <b>or</b>."
+"You hear doc. Short o. The c closes it.",
+"You hear tor. Here er is <b>or</b>."
 ],
 "end": "Doctor ends in or. Learn it."
 }

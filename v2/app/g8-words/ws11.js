@@ -12,6 +12,7 @@ scene: { pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank s
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
+todayPair: true,
 id: 'g8-ws11', skill: 'I can spell words people often misspell.', builds: 'Unit 10: ance and ence', teams: 'ie|ei|cc|mm|ss|rr|tt',
 say: { necessary: 'ne + ces + sar + y: one c, two s', accommodate: 'ac + com + mo + date: two c, two m', embarrass: 'em + bar + rass: two r, two s', occasion: 'oc + ca + sion: two c, one s', committee: 'com + mit + tee: two m, two t, two e', recommend: 're + com + mend: one c, two m',
  receive: 're + ceive: e before i after c', believe: 'be + lieve: i before e', weird: 'weird: e before i, a rule breaker', seize: 'seize: e before i, a rule breaker', achieve: 'a + chieve: i before e', ceiling: 'ceil + ing: e before i after c',

@@ -5,6 +5,9 @@ WSU({
 "id": "g2-ws13",
 "skill": "I can spell long o with o, oa, ow and oe.",
 "builds": "Unit 6: long o with a silent e (home)",
+"scene": {"pic": "/pics/ws-u13-float.webp", "alt": "Zaidy, waist-deep in a lake, helps Dovid float", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 32, "y": 10, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-duck.webp"], "size": 6, "n": 10, "at": [[70, 40, 0], [82, 45, 0], [93, 38, 0], [62, 34, 0], [88, 55, 0], [76, 52, 0], [96, 50, 0], [66, 46, 0], [80, 34, 0], [90, 28, 0]]}},
+"today": "Long o: oa inside, ow at the end.",
+"reteach": {"way": "where the sound is", "teach": [{"label": "coat", "title": "Say <em>coat</em>. Long o inside.", "parts": ["c", "oa", "t"], "notes": ["c.", "oa: long o inside.", "t."], "end": "<b>coat</b>."}, {"label": "grow", "title": "Say <em>grow</em>. Long o at the end.", "parts": ["g", "r", "ow"], "notes": ["g.", "r.", "ow: long o at the end."], "end": "<b>grow</b>."}]},
 "groups": [
 {
 "bin": "oa (as in boat)",
@@ -189,9 +192,9 @@ WSU({
 "t"
 ],
 "notes": [
-"k. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Long o in the middle? Often <b>oa</b>.",
-"t. Write <b>t</b>."
+"Write <b>t</b>."
 ],
 "end": "The oa is often in the middle: coat."
 },
@@ -204,8 +207,8 @@ WSU({
 "ow"
 ],
 "notes": [
-"g. Write <b>g</b>.",
-"r. Write <b>r</b>.",
+"Write <b>g</b>.",
+"Write <b>r</b>.",
 "Long o at the end? Often <b>ow</b>."
 ],
 "end": "The ow is often at the end: grow."
@@ -220,10 +223,10 @@ WSU({
 "t"
 ],
 "notes": [
-"m. Write <b>m</b>.",
+"Write <b>m</b>.",
 "Here long o is just <b>o</b>. Learn <b>most</b> by heart.",
-"s. Write <b>s</b>.",
-"t. Write <b>t</b>."
+"Write <b>s</b>.",
+"Write <b>t</b>."
 ],
 "end": "The o before ld says long o: told, cold. Learn most too."
 }

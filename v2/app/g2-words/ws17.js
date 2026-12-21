@@ -7,6 +7,9 @@ WSU({
 "id": "g2-ws17",
 "skill": "I can spell the sound in her with er, ir, ur and or.",
 "builds": "Level 1: words with ar and or (car, for)",
+"scene": {"pic": "/pics/ws-u17-farm.webp", "alt": "Naftali, muddy and laughing, by a wooden fence with cows behind", "places": [{"x": 13, "y": 86, "w": 23, "h": 18}, {"x": 38, "y": 86, "w": 23, "h": 18}, {"x": 63, "y": 86, "w": 23, "h": 18}, {"x": 87, "y": 86, "w": 23, "h": 18}], "at": {"x": 20, "y": 12, "w": 34}, "grows": {"pieces": ["/pics/ws-w-hay.webp"], "size": 7, "n": 10, "at": [[8, 72, 0], [18, 74, 0], [8, 82, 0], [18, 85, 0], [28, 80, 0], [4, 92, 0], [14, 94, 0], [24, 92, 0], [34, 90, 0], [28, 70, 0]]}},
+"today": "er, ir, ur, or: the sound in her.",
+"reteach": {"way": "word families you know", "teach": [{"label": "herd", "title": "<em>her</em>, then <em>herd</em>.", "parts": ["h", "er", "d"], "notes": ["h.", "er, as in her.", "d."], "end": "<b>herd</b>."}, {"label": "stir", "title": "<em>sir</em>, then <em>stir</em>.", "parts": ["s", "t", "ir"], "notes": ["s.", "t.", "ir, as in sir."], "end": "<b>stir</b>."}]},
 "groups": [
 {
 "bin": "er",
@@ -205,10 +208,10 @@ WSU({
 "t"
 ],
 "notes": [
-"f. Write <b>f</b>.",
-"er. This time it is <b>ir</b>.",
-"s. Write <b>s</b>.",
-"t. Write <b>t</b>."
+"Write <b>f</b>.",
+"You hear er. This time it is <b>ir</b>.",
+"Write <b>s</b>.",
+"Write <b>t</b>."
 ],
 "end": "The ir says er: first."
 },
@@ -221,9 +224,9 @@ WSU({
 "n"
 ],
 "notes": [
-"ch. Write <b>ch</b>.",
-"er. This time it is <b>ur</b>.",
-"n. Write <b>n</b>."
+"Write <b>ch</b>.",
+"You hear er. This time it is <b>ur</b>.",
+"Write <b>n</b>."
 ],
 "end": "The ur says er: churn."
 },
@@ -236,9 +239,9 @@ WSU({
 "k"
 ],
 "notes": [
-"w. Write <b>w</b>.",
+"Write <b>w</b>.",
 "er right after w? It is often <b>or</b>.",
-"k. Write <b>k</b>."
+"Write <b>k</b>."
 ],
 "end": "After w, er is often or: work."
 }

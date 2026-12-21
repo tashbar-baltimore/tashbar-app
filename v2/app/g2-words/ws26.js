@@ -8,6 +8,9 @@ WSU({
 "id": "g2-ws26",
 "skill": "I can spell words with closed and open parts.",
 "builds": "Unit 25: short ea, ou and y (one-beat words)",
+"scene": {"pic": "/pics/ws-u26-magnet.webp", "alt": "Avi holds a red horseshoe magnet that pulls paper clips", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 50, "w": 34}, "grows": {"pieces": ["/pics/ws2-g-paperclip.webp"], "size": 3, "n": 10, "path": [[58, 82], [78, 93], 6]}},
+"today": "Long words come in parts.",
+"reteach": {"way": "clap the parts, then spell each part", "teach": [{"label": "magnet", "title": "Clap <em>mag-net</em>.", "parts": ["mag", "net"], "notes": ["mag: a short a.", "net: a short e."], "end": "<b>magnet</b>."}, {"label": "open", "title": "Clap <em>o-pen</em>.", "parts": ["o", "pen"], "notes": ["o: the o says its name.", "pen."], "end": "<b>open</b>."}]},
 "say": {
 "pencil": "pen · cil",
 "magnet": "mag · net",
@@ -175,8 +178,8 @@ WSU({
 "net"
 ],
 "notes": [
-"mag. The g closes it. Short a.",
-"net. Short e. Write <b>net</b>."
+"You hear mag. The g closes it. Short a.",
+"You hear net. Short e. Write <b>net</b>."
 ],
 "end": "Closed part: the vowel is short."
 },
@@ -188,8 +191,8 @@ WSU({
 "dy"
 ],
 "notes": [
-"la. It ends with a. A says its name.",
-"dy. Here y says long e."
+"You hear la. It ends with a. A says its name.",
+"You hear dy. Here y says long e."
 ],
 "end": "Open part: the vowel says its name."
 },
@@ -201,8 +204,8 @@ WSU({
 "per"
 ],
 "notes": [
-"sup. The p closes it. Short u.",
-"per. Write <b>per</b>."
+"You hear sup. The p closes it. Short u.",
+"Write <b>per</b>."
 ],
 "end": "In supper, the p comes twice."
 }

@@ -5,6 +5,9 @@ WSU({
 "id": "g2-ws9",
 "skill": "I can spell words with ch, tch, sh, th, ph, ng and wh.",
 "builds": "Unit 3: blends, two sounds side by side",
+"scene": {"pic": "/pics/ws-u09-sandwich.webp", "alt": "Dovid chops a tomato while Abba lays cheese on bread", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 30, "y": 84, "w": 30}, "grows": {"pieces": ["/pics/ws2-g-bread.webp", "/pics/ws2-g-cheese.webp", "/pics/ws2-g-tomato.webp"], "size": 10, "n": 9, "at": [[72, 84, 0], [72, 82, 0], [72, 80, 0], [72, 78, 0], [72, 76, 0], [72, 74, 0], [72, 72, 0], [72, 70, 0], [72, 68, 0]]}},
+"today": "Two letters, one sound: sh, ch, th.",
+"reteach": {"way": "two letters, one sound, in one box", "teach": [{"label": "shape", "title": "Say <em>shape</em>. Four sounds.", "parts": ["sh", "a", "p", "e"], "notes": ["sh: two letters, one sound.", "a says its name.", "p.", "e."], "end": "<b>shape</b>."}, {"label": "catch", "title": "Say <em>catch</em>.", "parts": ["c", "a", "tch"], "notes": ["c.", "a, like apple.", "ch after a short a: tch."], "end": "<b>catch</b>."}]},
 "groups": [
 {
 "bin": "sh, ch, tch",
@@ -181,9 +184,9 @@ WSU({
 "n"
 ],
 "notes": [
-"th. Two letters, one sound. Write <b>th</b>.",
+"You hear th. Two letters, one sound. Write <b>th</b>.",
 "Short i. Write <b>i</b>.",
-"n. Write <b>n</b>."
+"Write <b>n</b>."
 ],
 "end": "The th is a team: thin."
 },
@@ -196,7 +199,7 @@ WSU({
 "tch"
 ],
 "notes": [
-"k. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Short a. Write <b>a</b>.",
 "Short a, e, i, o or u, then ch at the end? Often <b>tch</b>."
 ],
@@ -212,9 +215,9 @@ WSU({
 "e"
 ],
 "notes": [
-"f. Here, <b>ph</b> says f.",
+"You hear f. Here, <b>ph</b> says f.",
 "Long o. Write <b>o</b>.",
-"n. Write <b>n</b>.",
+"Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
 "end": "The ph says f: phone."

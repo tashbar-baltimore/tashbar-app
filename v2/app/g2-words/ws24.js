@@ -7,6 +7,9 @@ WSU({
 "id": "g2-ws24",
 "skill": "I can spell the sound in saw with aw, au, augh, ough, al and all.",
 "builds": "Unit 23: the sounds in moon and book",
+"scene": {"pic": "/pics/ws-u24-walk.webp", "alt": "Shmuli and Dovid walk a puppy on a sunny sidewalk with chalk shapes", "places": [{"x": 10, "y": 87, "w": 19, "h": 17}, {"x": 30, "y": 87, "w": 19, "h": 17}, {"x": 50, "y": 87, "w": 19, "h": 17}, {"x": 70, "y": 87, "w": 19, "h": 17}, {"x": 90, "y": 87, "w": 19, "h": 17}], "at": {"x": 25, "y": 15, "w": 38}, "grows": {"pieces": ["/pics/ws-w-footprint.webp"], "size": 4, "n": 10, "at": [[12, 96, 0], [18, 92, 0], [24, 96, 0], [30, 92, 0], [36, 96, 0], [42, 92, 0], [48, 96, 0], [54, 92, 0], [60, 96, 0], [66, 92, 0]]}},
+"today": "The sound in saw: aw, au, all, alk.",
+"reteach": {"way": "all and alk keep their a", "teach": [{"label": "ball", "title": "Say <em>ball</em>.", "parts": ["b", "all"], "notes": ["b.", "all."], "end": "<b>ball</b>."}, {"label": "paw", "title": "Say <em>paw</em>. At the end: aw.", "parts": ["p", "aw"], "notes": ["p.", "aw at the end."], "end": "<b>paw</b>."}]},
 "cue": {
 "taught": "Rebbe taught us"
 },
@@ -199,7 +202,7 @@ WSU({
 "aw"
 ],
 "notes": [
-"p. Write <b>p</b>.",
+"Write <b>p</b>.",
 "aw at the end. In paw it is <b>aw</b>."
 ],
 "end": "At the end, aw is often aw: paw."
@@ -214,8 +217,8 @@ WSU({
 "e"
 ],
 "notes": [
-"s. Write <b>s</b>.",
-"aw. In sauce it is <b>au</b>.",
+"Write <b>s</b>.",
+"You hear aw. In sauce it is <b>au</b>.",
 "s again. This time write <b>c</b>.",
 "Add <b>e</b>. It makes the c say s."
 ],
@@ -230,9 +233,9 @@ WSU({
 "t"
 ],
 "notes": [
-"t. Write <b>t</b>.",
-"aw. In taught it is <b>augh</b>. The g and h are silent.",
-"t. Write <b>t</b>."
+"Write <b>t</b>.",
+"You hear aw. In taught it is <b>augh</b>. The g and h are silent.",
+"Write <b>t</b>."
 ],
 "end": "Taught has augh. Sought has ough."
 }

@@ -62,6 +62,12 @@ Notes:
 - **Unit 2 on its scene:** lamb tub picture; sort piles in a row on the grass; letters on the tub; towels hang on the fence as he grows; own reteach (egg, ox, up); plain words. `mistakes.js`: 0; plays to Done at 1366 and 390 with misses, 0 fails; looked at both sizes. Off the baseline. Not yet reviewed; it shares Unit 1's open "feel" problem.
 - What the maker can do today: spell on a thing in the scene (`at`) and sort onto places (`places`). The other acts in the table (fill the gap, fix the letter, split, snap parts) are not in the maker yet: each unit uses the nearest of the two until WS1 (or this seat, once, in the maker) adds them.
 
+## Progress (2026-12-21, night)
+- WS1 added fill-the-gap and fix-it to the maker; the maker plays the 1b shape (Today, warm-up, Watch me + Together per step, Try it 6, the test) for every unit with a scene and a ready Snowline level. Watch me now writes on the scene.
+- Plain words, all 30 units: no sounds between slashes (it says "the sound in her", "k at the end"); "Short vowel" lines say "Short a, e, i, o or u"; skill lines 17, 18, 21, 22, 24, 29 say the sound in a word; blend taught in Unit 3 (`PLAIN-WORDS-TAUGHT`). Unit 26 still says "first vowel" (rewrite with the parts teaching).
+- **Units 3-30 on their own scenes** (script kept in the session scratchpad; the data is in each `wsN.js`): `scene` (its opening picture, sort places: a row of piles along the bottom for 3-5 piles, a column on the calm side for 2; `at` where the letters land; the growing piece from WS2-1 or the library), a `today` line, and its own `reteach` (another way, 2 steps, from the table above). Changes from the table: Unit 6 grows paw prints, Unit 24 boot prints; Unit 19 grows ducks; Unit 20 grows pears on the mantel (pear is a unit word); Unit 29 grows meadow flowers (no balloon was ordered).
+- `mistakes.js g2-words`: 30 lessons, 0 found.
+
 ## The exact next step (old, kept for the record)
 1. `git fetch origin claude/v2-all` and look whether WS1's maker upgrade landed (`git log origin/claude/v2-all -- v2/app/g2-words/ws-unit.js`; WS1 HANDOFF). Not yet: keep doing what does not wait (check arrivals for WS2-1 in the Art Inbox / issue #1489; add each arrival to `art/` with a catalog row).
 2. When it lands: build Unit 1 (`ws1.js`) on it from the table above (scene, grows, act, reteach, short try of 6); `mistakes.js g2-words/ws1` 0; play it at 1366x768 and 390x844 with misses; fresh review (feel, pair 4+); take it off `mistakes-baseline.json`. Then the units in order.

@@ -1,9 +1,9 @@
 /* v2/app/g1-words/ws4.js: Level 1 Word Study, Unit 4 (short e). Code WS.G1.U04.
    SOURCE: Mrs. Khaver's Grade 1 spelling book, short e (her word list was not read in full: the words are our own, same pattern):
    bed red net pet wet jet ten hen pen leg web get. Our own sentences (6 words or fewer).
-   Builds on: Unit 3, short o (hop, dog). Engine: l1-unit.js. */
+   Builds on: Unit 3, short o (hop, box). Engine: l1-unit.js. */
 L1U({
-id: 'g1-ws4', scene: 'reads', skill: 'I can hear, read and spell short e words.', builds: 'Short o words (hop, dog)',
+id: 'g1-ws4', scene: 'reads', skill: 'I can hear, read and spell short e words.', builds: 'Short o words (hop, box)',
 game: { game: 'snowline', skill: 'WS.G1.U04' },
 v: 'e', known: ['a', 'i', 'o'],
 words: ['bed', 'red', 'net', 'pet', 'wet', 'jet', 'ten', 'hen', 'pen', 'leg', 'web', 'get'],
@@ -15,7 +15,7 @@ SENT: {
 hook: { label: 'Bed', title: 'Eli on the <em>bed</em>', pic: '/pics/g1-reads-p1.webp', alt: 'Eli in pajamas jumps on his bed and laughs',
  lines: ['Eli hops on his <b>bed</b>.', 'He hops a lot!'],
  point: ['Say <b>bed</b> slowly: b, e, d.', 'The middle sound is <b>e</b>, like egg.'], key: { parts: ['b', 'e', 'd'], at: [1] } },
-warm: [['hot', 'The sun is very hot.'], ['dog', 'The dog wags its tail.']],
+warm: [['hot', 'The sun is very hot.'], ['box', 'Put it in the box.']],
 teach: [{ w: 'net', label: 'short e', note: 'Short e, like the start of egg.' }, { w: 'bed', label: 'bed' }, { w: 'pen', label: 'pen' }],
 who: { kind: 'who', say: 'How do you spell "pen"? Who’s right?',
  opts: [{ name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'pin' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'pen' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'pan' }], right: 1,

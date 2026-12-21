@@ -8,6 +8,9 @@ WSU({
 "id": "g2-ws23",
 "skill": "I can spell the sound in moon and the sound in book.",
 "builds": "Unit 15: long u with ew and ue (few, cues)",
+"scene": {"pic": "/pics/ws-u23-glue.webp", "alt": "Chaim glues paper fruit shapes onto a card at his desk", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 22, "w": 34}, "grows": {"pieces": ["/pics/ws-w-peach.webp", "/pics/ws-w-apple.webp", "/pics/ws-w-plum.webp", "/pics/ws-w-lemon.webp"], "size": 4, "n": 10, "at": [[50, 70, 0], [56, 74, 0], [62, 70, 0], [68, 74, 0], [74, 70, 0], [53, 78, 0], [59, 80, 0], [65, 78, 0], [71, 80, 0], [77, 76, 0]]}},
+"today": "Two sounds: moon and book.",
+"reteach": {"way": "two pictures, moon and book", "teach": [{"label": "glue", "title": "Say <em>moon</em>. Now <em>glue</em>.", "parts": ["g", "l", "ue"], "notes": ["g.", "l.", "ue: the sound in moon."], "end": "<b>glue</b>."}, {"label": "push", "title": "Say <em>book</em>. Now <em>push</em>.", "parts": ["p", "u", "sh"], "notes": ["p.", "u: the sound in book.", "sh."], "end": "<b>push</b>."}]},
 "groups": [
 {
 "bin": "the sound in moon",
@@ -179,9 +182,9 @@ WSU({
 "m"
 ],
 "notes": [
-"r. Write <b>r</b>.",
+"Write <b>r</b>.",
 "The sound in moon. In room it is <b>oo</b>.",
-"m. Write <b>m</b>."
+"Write <b>m</b>."
 ],
 "end": "Room: r · oo · m."
 },
@@ -194,8 +197,8 @@ WSU({
 "ue"
 ],
 "notes": [
-"g. Write <b>g</b>.",
-"l. Write <b>l</b>.",
+"Write <b>g</b>.",
+"Write <b>l</b>.",
 "The sound in moon, at the end. In glue it is <b>ue</b>."
 ],
 "end": "Glue ends with ue."
@@ -208,7 +211,7 @@ WSU({
 "ould"
 ],
 "notes": [
-"k. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "The sound in book, then d. In could it is <b>ould</b>. The l is silent."
 ],
 "end": "Could, would and should all have ould."
