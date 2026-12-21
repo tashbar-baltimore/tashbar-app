@@ -44,7 +44,7 @@
   var VOW = {
     a: { key: 'apple', words: ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam', 'bat'], read: ['mat'] },
     i: { key: 'igloo', words: ['pin', 'fish', 'chicks', 'ink'], read: [] },
-    o: { key: 'octopus', words: ['mop', 'pot', 'top', 'box', 'fox', 'lock', 'sock', 'clock'], read: ['dog', 'ox'] },
+    o: { key: 'octopus', words: ['mop', 'pot', 'top', 'box', 'fox', 'lock', 'sock', 'clock'], read: ['ox', 'mop'] },
     e: { key: 'egg', words: ['net', 'bell', 'tent', 'nest', 'belt', 'shell'], read: [] },
     u: { key: 'umbrella', words: ['sun', 'bug', 'cup', 'nut', 'drum', 'truck', 'tub', 'hut', 'plum'], read: ['cub', 'bun', 'duck'] }
   };

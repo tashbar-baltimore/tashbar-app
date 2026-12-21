@@ -23,6 +23,8 @@ warm: [ ['coach', 'Our coach taught us to throw.'], ['bolt', 'Lock the door with
 review: [ ['height', 'Measure the height of the door.'], ['valley', 'A river runs through the valley.'] ],
 heart: [ ['answer', 'Write the answer.'], ['wrong', 'That answer is wrong.'], ['through', 'We walked through the park.'] ],
 sortSay: 'Sort by what the prefix means.', sortHint: 'Un and in mean not. Re means again. Sub means under.',
+guide: '/pics/core-c45-avrumi-guide.webp',
+cast: [ { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' }, { name: 'Dovid', pic: '/pics/ws4-pose-dovid-cheer.webp' } ],
 hook: { label: 'The locked door', title: 'A part at the front.', pic: '/pics/blue-front-door-yellow-house.webp', alt: 'A blue front door in a yellow house',
  pair: [ { text: 'Abba will <b>unlock</b> the door.', pic: '/pics/ws-w-lock.webp', alt: 'A closed brass padlock' },
          { text: 'The <b>submarine</b> goes under the sea.', pic: '/pics/ws-w-submarine.webp', alt: 'A yellow submarine under the sea' } ],
@@ -30,18 +32,18 @@ hook: { label: 'The locked door', title: 'A part at the front.', pic: '/pics/blu
 hookb: { kind: 'pick', say: 'Which word means to open with a key?', show: '<p class="spsent">The prefix un means undo.</p>', opts: ['unlock', 'relock'], right: 0, n: 'unlock',
  why: '<b>un</b> + lock: undo the lock. <b>Unlock</b>.', pay: 'The prefix un means undo!' },
 teach: [
- { label: 'un-', title: 'Watch me spell <em>unlock</em>.', parts: ['un', 'l', 'o', 'ck'], notes: ['The prefix: <b>un</b>. It means undo.', '/l/. Write <b>l</b>.', 'Short o. Write <b>o</b>.', '/k/ at the end of a short word, after a short vowel. Usually <b>ck</b>.'], end: 'un + lock: the base word stays the same. Unlock.' },
- { label: 're-', title: 'Now <em>refill</em>.', parts: ['re', 'f', 'i', 'll'], notes: ['The prefix: <b>re</b>. It means again.', '/f/. Write <b>f</b>.', 'Short i. Write <b>i</b>.', '/l/ at the end of a short word, after a short vowel. Usually <b>ll</b>.'], end: 're + fill: fill again. Refill.' },
- { label: 'in-', title: 'Now <em>incorrect</em>.', parts: ['in', 'c', 'o', 'rr', 'e', 'c', 't'], notes: ['The prefix: <b>in</b>. It means not.', '/k/. Write <b>c</b>.', 'A quick o. Write <b>o</b>.', '/r/. Correct has <b>rr</b>.', 'Short e. Write <b>e</b>.', '/k/. Write <b>c</b>.', '/t/. Write <b>t</b>.'], end: 'in + correct: not correct. Incorrect. Keep both r\u2019s!' }
+ { label: 'un-', title: 'Watch me spell <em>unlock</em>.', parts: ['un', 'l', 'o', 'ck'], notes: ['The prefix: <b>un</b>. It means undo.', '/l/. Write <b>l</b>.', 'Short o. Write <b>o</b>.', '/k/ at the end of a short word, after a short vowel. Usually <b>ck</b>.'], end: 'un + lock: the base word stays the same. Unlock.', we: { w: 'unpack', hint: 'un + pack. Keep pack whole.' } },
+ { label: 're-', title: 'Now <em>refill</em>.', parts: ['re', 'f', 'i', 'll'], notes: ['The prefix: <b>re</b>. It means again.', '/f/. Write <b>f</b>.', 'Short i. Write <b>i</b>.', '/l/ at the end of a short word, after a short vowel. Usually <b>ll</b>.'], end: 're + fill: fill again. Refill.', we: { w: 'retell', hint: 're + tell: tell again.' } },
+ { label: 'in-', title: 'Now <em>incorrect</em>.', parts: ['in', 'c', 'o', 'rr', 'e', 'c', 't'], notes: ['The prefix: <b>in</b>. It means not.', '/k/. Write <b>c</b>.', 'A quick o. Write <b>o</b>.', '/r/. Correct has <b>rr</b>.', 'Short e. Write <b>e</b>.', '/k/. Write <b>c</b>.', '/t/. Write <b>t</b>.'], end: 'in + correct: not correct. Incorrect. Keep both r\u2019s!', we: { w: 'incomplete', hint: 'in + complete: not complete.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "incorrect"? Who\u2019s right?', show: '<p class="spsent">One answer was ___, so I fixed it.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'incorrect' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'incorect' } ], right: 0, c: 'encorrect',
- why: 'Spell the prefix, then the whole base word: in + <b>correct</b>. Two r\u2019s: <b>incorrect</b>.', pay: 'Avi kept the base word whole!', hint: 'in + correct. Spell correct the usual way.' },
+ opts: [ { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'incorrect' }, { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'incorect' } ], right: 0, c: 'encorrect',
+ why: 'Spell the prefix, then the whole base word: in + <b>correct</b>. Two r\u2019s: <b>incorrect</b>.', pay: 'Avrumi kept the base word whole!', hint: 'in + correct. Spell correct the usual way.' },
 we3: { w: 'unpack', hint: 'Spell it: un, then pack.' },
 par: { who: 'Yehuda', pic: '/pics/blue-front-door-yellow-house.webp', alt: 'A blue front door',
  text: 'We came home on the subwey. I had to unlok the door. Then I had to unpak my bag. My homework was uncomplete. I had one incorect answer. I had to reddo it.',
  fix: [['subwey', 'subway'], ['unlok', 'unlock'], ['unpak', 'unpack'], ['uncomplete', 'incomplete'], ['incorect', 'incorrect'], ['reddo', 'redo']] },
-oops: { say: 'Naftali spelled refill as reefill. Why is it wrong?', pic: '/pics/core-f-cast-naftali.webp', alt: 'Naftali',
+oops: { say: 'Binyamin spelled refill as reefill. Why is it wrong?', pic: '/pics/core-c45-cast-binyamin.webp', alt: 'Binyamin',
  wrote: 'Can you <b>reefill</b> my cup with water?', opts: ['The prefix is re: just r and e.', 'refill needs a silent e.', 'refill has one l.'], right: 0, n: 're',
  why: 're + fill: <b>refill</b>.', pay: 'The prefix re is just r, e!', w: 'refill' },
 done: { say: 'I can spell words with prefixes!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one. Tell what the prefix means.' }

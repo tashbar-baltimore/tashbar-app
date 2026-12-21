@@ -8,7 +8,7 @@ game: { game: 'snowline', skill: 'WS.G1.U11' },
 v: 'o', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['home', 'bone', 'rope', 'nose', 'hope', 'note', 'joke', 'stone', 'cute', 'cube', 'mule', 'tube'],
 SENT: {
- home: 'Abba is ___.', bone: 'The dog has a ___.', rope: 'Hold the ___.', nose: 'I smell with my ___.',
+ home: 'Abba is ___.', bone: 'My arm has a ___.', rope: 'Hold the ___.', nose: 'I smell with my ___.',
  hope: 'I ___ we win!', note: 'I left a ___ on top.', joke: 'Eli has a fun ___.', stone: 'I sat on a big ___.',
  cute: 'The pup is ___.', cube: 'A ___ has six sides.', mule: 'A ___ can kick.', tube: 'Hop is in a ___!'
 },

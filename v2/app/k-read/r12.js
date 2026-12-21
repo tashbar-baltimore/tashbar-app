@@ -5,6 +5,6 @@ id: 'k-r12', rung: 'K-R12', kind: 'letter', scene: 'snack', skill: "I can find t
 game: { game: 'k-abc', skill: 'WS.GK.R12' },
 L: 'm', known: ["s","a","t","p","i","n"],
 today: "Today: a <em>new letter</em>.", todayPic: ['m', 'moon'],
-warm: function () { return __KR.letter('n'); },
+warm: function () { return __KR.hearSort('n'); },
 done: { say: "I know a new letter!", home: "Find 3 things that start like moon." }
 });

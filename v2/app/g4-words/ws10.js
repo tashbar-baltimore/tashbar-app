@@ -24,6 +24,8 @@ warm: [ ['morning', 'We daven in the morning.'], ['guard', 'A guard stood at the
 review: [ ['subway', 'We rode the subway.'], ['shriek', 'We heard a shriek.'] ],
 heart: [ ['beautiful', 'What a beautiful sky!'], ['truly', 'I am truly sorry.'], ['busy', 'Abba is busy.'] ],
 sortSay: 'Sort by what the suffix makes.', sortHint: 'Try each word in the gap: the ___, a ___ boy, he did it ___.',
+guide: '/pics/core-c45-avrumi-guide.webp',
+cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Dovid', pic: '/pics/ws4-pose-dovid-cheer.webp' } ],
 hook: { label: 'The dark night', title: 'Endings change a word.', pic: '/pics/big-dipper-and-north-star.webp', alt: 'Night sky with bright stars above rocky mountains',
  pair: [ { text: 'The stars shone in the <b>darkness</b>.' },
          { text: 'What a <b>wonderful</b> sight!' } ],
@@ -31,18 +33,18 @@ hook: { label: 'The dark night', title: 'Endings change a word.', pic: '/pics/bi
 hookb: { kind: 'pick', say: 'Which word means full of wonder?', show: '<p class="spsent">-ful means full of.</p>', opts: ['wonderful', 'wondering'], right: 0, n: 'wonderful',
  why: 'wonder + <b>ful</b>: <b>wonderful</b>. One l!', pay: '-ful has one l!' },
 teach: [
- { label: '-ful', title: 'Watch me spell <em>helpful</em>.', parts: ['help', 'ful'], notes: ['The base word: <b>help</b>.', 'The suffix: <b>ful</b>. Only one l!'], end: 'help + ful: helpful. The suffix -ful has one l.' },
- { label: '-ness', title: 'Now <em>illness</em>.', parts: ['ill', 'ness'], notes: ['The base word: <b>ill</b>. Keep both l\u2019s.', 'The suffix: <b>ness</b>. Two s\u2019s.'], end: 'ill + ness: illness. Here the whole base word stays.' },
- { label: '-ly', title: 'Now <em>carefully</em>.', parts: ['care', 'ful', 'ly'], notes: ['The base word: <b>care</b>. Keep the e.', 'Add <b>ful</b>.', 'Add <b>ly</b>. Now there are two l\u2019s: one from ful, one from ly.'], end: 'care + ful + ly: carefully.' }
+ { label: '-ful', title: 'Watch me spell <em>helpful</em>.', parts: ['help', 'ful'], notes: ['The base word: <b>help</b>.', 'The suffix: <b>ful</b>. Only one l!'], end: 'help + ful: helpful. The suffix -ful has one l.', we: { w: 'cheerful', hint: 'cheer + ful. One l.' } },
+ { label: '-ness', title: 'Now <em>illness</em>.', parts: ['ill', 'ness'], notes: ['The base word: <b>ill</b>. Keep both l\u2019s.', 'The suffix: <b>ness</b>. Two s\u2019s.'], end: 'ill + ness: illness. Here the whole base word stays.', we: { w: 'darkness', hint: 'dark + ness.' } },
+ { label: '-ly', title: 'Now <em>carefully</em>.', parts: ['care', 'ful', 'ly'], notes: ['The base word: <b>care</b>. Keep the e.', 'Add <b>ful</b>.', 'Add <b>ly</b>. Now there are two l\u2019s: one from ful, one from ly.'], end: 'care + ful + ly: carefully.', we: { w: 'gladly', hint: 'glad + ly.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "spoonful"? Who\u2019s right?', show: '<p class="spsent">Add a ___ of sugar.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'spoonfull' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'spoonful' } ], right: 1, c: 'spunful',
- why: 'The suffix -ful has <b>one</b> l: <b>spoonful</b>.', pay: 'Naftali knows -ful has one l!', hint: 'How many l\u2019s in the suffix -ful?' },
+ opts: [ { name: 'Tzvi Hirsch', pic: '/pics/core-c45-cast-tzvi.webp', say: 'spoonfull' }, { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp', say: 'spoonful' } ], right: 1, c: 'spunful',
+ why: 'The suffix -ful has <b>one</b> l: <b>spoonful</b>.', pay: 'Binyamin knows -ful has one l!', hint: 'How many l\u2019s in the suffix -ful?' },
 we3: { w: 'darkness', hint: 'Dark, then ness.' },
 par: { who: 'Tzvi', pic: '/pics/big-dipper-and-north-star.webp', alt: 'A night sky with stars',
  text: 'It was a wonderfull night. In the darknes we could hardley see. We walked carefuly. Zeidy told us about Hashem\u2019s goodnes. Then I had a spoonfull of honey.',
  fix: [['wonderfull', 'wonderful'], ['darknes', 'darkness'], ['hardley', 'hardly'], ['carefuly', 'carefully'], ['goodnes', 'goodness'], ['spoonfull', 'spoonful']] },
-oops: { say: 'Avi spelled helpful as helpfull. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+oops: { say: 'Avrumi spelled helpful as helpfull. Why is it wrong?', pic: '/pics/core-c45-cast-avrumi.webp', alt: 'Avrumi',
  wrote: 'Dovid is <b>helpfull</b> at home.', opts: ['The suffix -ful has only one l.', 'Helpful has a silent e.', 'Helpful has two p\u2019s.'], right: 0, n: 'ful',
  why: 'help + ful: <b>helpful</b>. One l.', pay: 'One l in -ful!', w: 'helpful' },
 done: { say: 'I can spell words with suffixes!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one. Find the base word.' }

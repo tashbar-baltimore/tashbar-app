@@ -5,6 +5,6 @@ id: 'k-r7', rung: 'K-R7', kind: 'letter', scene: 'snow', skill: "I can find the 
 game: { game: 'k-abc', skill: 'WS.GK.R07' },
 L: 't', known: ["s","a"],
 today: "Today: a <em>new letter</em>.", todayPic: ['t', 'tent'],
-warm: function () { return __KR.letter('a'); },
+warm: function () { return __KR.hearSort('a'); },
 done: { say: "I know a new letter!", home: "Find 3 things that start like tent." }
 });
