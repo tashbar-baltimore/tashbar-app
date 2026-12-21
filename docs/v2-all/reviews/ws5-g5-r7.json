@@ -1,0 +1,41 @@
+{
+ "reviewer": "fresh agent (seventh review, Units 18, 22)",
+ "date": "2026-12-21",
+ "read": "v2/app/g5-words/ws18.js, ws22.js; commit b32d555da (ws-unit.js loudItem, twinItem twLast, checkSet keepShow; mk-ws.js LOUD from cfg.loud); v2/app/core.js voice(); snowline help.js loud prompt/say; Snowline G5U18 and G5U22 items from ws-bank.js. Screenshots ws5/shots/g5-words: ws18 and ws22 Watch me 2, Together, every Try and check screen at 1366; Try and check misses and What slipped at 390.",
+ "r6_points": [
+  "Fixed: ws22 check twin picks keep their sentence (keepShow): 'We felt the rav's ___ in the room.' presents/presence/presense, 'Don't ___ food.' wayst/waste/waist. One tile is right on screen.",
+  "Fixed: ws18 Try no longer has two sorts in a row (sort, loud pick, sentence spell, sentence spell, sort, clue). Together 2 and 3 are now loud picks (MIN-ute, CON-duct), not spells of protest/conflict.",
+  "Partly: the new loud picks show the word alone ('REF-use' -> trash / very tiny / to say no), not in a sentence as review 6 asked; he matches written capitals to a meaning. Acceptable as a skill round, but see MUST 1 on what the voice says.",
+  "Fixed: G5U18 vocabulary fits are gone; 26 of 35 rounds (74%) are loud rounds from the same rows as the lesson (one source). 5 reads and 4 rhymes remain off-skill.",
+  "Fixed: ws22 no word twice close together (twLast): Try is manner, council, pray, stationery, suite, peer; Together's stationery is not Try 1."
+ ],
+ "units": {
+  "ws18": {
+   "answers": 3,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "why": "Every key checked and right: all 26 loud rows (DES-ert sandy place / de-SERT leave, MIN-ute 60 seconds / my-NUTE tiny, CON-tract deal / con-TRACT get smaller, re-FUSE say no / REF-use trash, CON-tent what is inside / con-TENT happy, EN-trance door / en-TRANCE amaze, EX-tract flavor / ex-TRACT pull out, IN-sert extra page / in-SERT put in ...), every sort cue (subject topic first, permits lets last, insert put in last, conflict a fight first), hook pick, oops, paragraph fixes. Answers 3 only because of the voice: a loud round says 'Say it' and offers Hear it, but the hear text is the word with the hyphen dropped ('REFuse.', 'deSERT.', 'conTENT.'), sent to the teacher TTS (lesson) or the device voice (Snowline). A voice does not read capitals as stress, so on about half the rounds it will say the other meaning's stress (REFuse is likely read re-FUSE; deSERT read DEZ-ert): the one thing this unit teaches, said wrong out loud. Not heard by me (no audio here); it must be listened to or made safe. Feel 4: loud picks put the meaning on the stage banner, the sort piles sit on the stage signs, Try and check now mix sort, loud pick, sentence spelling and clue with no two alike in a row; Watch me is still a 3-line numbered text list beside the picture (small). Pair 4: 26 of 35 Snowline rounds are the same loud rows."
+  },
+  "ws22": {
+   "answers": 5,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "why": "Every twin pick and sentence spell has exactly one right answer given the sentence, and the sentence is on screen in Together, Try and the check (checked all 19 twins against SENT: poll/pole, peer/pier, council/counsel, presence/presents, stationery/stationary, current/currant ...). Where the letter tiles can make both twins (pray/prey, stationery/stationary, peer/pier) the sentence or clue decides. Words 4: plain; the shared What slipped line 'Spell \"manor\" -> manor' reads oddly (small). Feel 4: Together and Try are real choices by meaning on the seaside scene, no repeats. Pair 4: 20 of 35 Snowline rounds are twin fits with one right gate; 11 reads (allergic, kernel, colonel, taste/paste, sleigh/weigh) are off-skill. Pics 4: the blank tags on the seaside picture still hold nothing."
+  }
+ },
+ "must": [
+  "ws18 + Snowline G5U18, the voice on loud rounds (ws-unit.js loudItem hear: r[0].replace('-', ''); snowline help.js line 102 say and line 165): the voice must say the stress shown. Fix: give each cfg.loud row a 5th field, a short sentence that forces the meaning ('Camels cross the desert.' / 'Do not desert a friend.', 'Throw out the refuse.' / 'I refuse to go.'), and speak that sentence as the hear (and Snowline say) instead of the capitalised word; or speak a plain respelling ('DEZ-urt' / 'dih-ZURT'). Then listen to all 26 through the teacher voice and the Chromebook device voice and note it in the HANDOFF. Same check for the Watch me lines read aloud ('de-SERT means to leave', 'my-NUTE means very tiny')."
+ ],
+ "small": [
+  "ws18 Watch me is still a numbered text list (3 lines); one line at a time with the loud part shown on the parts tiles would fit 'the picture is the math'.",
+  "Shared What slipped line 'Spell \"manor\" -> manor' shows the same word on both sides; say 'You wrote X. It is spelled manor.' or drop the arrow.",
+  "Snowline G5U22: trim the 11 off-skill reads toward 5, as G5U18 did.",
+  "ws22 seaside picture: the blank tags still hold nothing; put the sort piles or the gull path on them, or use a picture without them.",
+  "The '10 in a row' toast covers the check sentence for a moment at 1366 (shared stage)."
+ ],
+ "overall": "ws22 passes (answers 5, nothing under 4). ws18 fails only on answers 3 until the loud-round voice says the stress shown (MUST 1); feel and pair are now 4."
+}

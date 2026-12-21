@@ -1,0 +1,38 @@
+{
+  "reviewer": "fresh agent",
+  "date": "2026-12-21",
+  "lessons": {
+    "g6-math/ratio7": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 3, "pair": 5, "look": 3 },
+      "pass": false,
+      "must_fix": [
+        "Hook title reads 'Eaas to rolls' at 1366 and at 390: the highlight box on the wrapped <em>ratio</em> covers the g's of the line above (same bug makes 'Map to real' read 'Man to real' in teach3 at 390). Fix the em highlight in v2/app/stage/stage.css line 33 (.st-cmd h1 em) so it cannot cover the line above (for example more line-height on .st-cmd h1), or reword so the highlight is not on a second line, e.g. 'A <em>ratio</em>: eggs to rolls.'",
+        "writeAct, the 'eggs to all of them' item: the line reads 'Tap the eggs first. Then the all of them.' Write: 'Tap the eggs first. Then tap all of them.' (build the line per ASK row instead of 'Then the ' + p[1])."
+      ],
+      "should_fix": [
+        "The map-scale pads (I.scale, I.mishkan) show only the bakery picture, no map: draw mapLine with the item's own cm and scale, and ask with the unit: 'How many miles apart are the towns?' / 'How many cm on the map?'.",
+        "At 390 the ratio-table numbers (boxes/eggs/rolls cells) are very small; make the cell text bigger on phone.",
+        "teach1 line 5 'Each column: the first one times the boxes.' -> 'Each column is the first column times the boxes.'",
+        "Done line 'Times both the same. Divide for 1.' -> 'Multiply both by the same number. Divide to find 1.'",
+        "we4 hint 'Share the box price over the rolls: divide.' -> 'Divide the box price by the number of rolls.'",
+        "In batch the table fills every number for him; in a later practice item let him fill the cell himself (type the eggs) so he multiplies, not only reads."
+      ]
+    },
+    "g6-math/pct7": {
+      "scores": { "correct": 5, "teaches": 3, "feel": 3, "words": 4, "pair": 5, "look": 3 },
+      "pass": false,
+      "must_fix": [
+        "partAct ('Find p% of $P' and the sale items) shows the answer for him as he taps ('7 pieces: $35', 'Off: $48. He pays $32.') and the key is only the number of pieces, so he never finds the price; 4 of the 6 check items are this kind. Keep the pieces, but hide the running dollar note until Check, and after the pieces have him set or type the dollar amount (part: the amount; sale: what he pays). Then the check really tests 'find a percent of a price'.",
+        "The reteach title reads 'Another wav:' at 390: the highlight on the wrapped <em>each piece</em> covers the y of the line above. Same em-highlight fix as ratio7 (v2/app/stage/stage.css line 33), or reword: 'Price <em>each piece</em> first.'"
+      ],
+      "should_fix": [
+        "Watch me: tax shows the cake cut in 10 pieces, which is not 6%; show the tax as a small extra piece added on to the whole cake, or drop the cut lines on that screen.",
+        "Done line 'Percent to decimal, then times.' -> 'Change the percent to a decimal. Then multiply.'",
+        "review2 why '2 places left: 0.06.' -> 'Move the point 2 places left: 0.06.'",
+        "The tax and maaser pads show only the bakery picture; a cake with the price tag (tax) would keep the scene doing the math.",
+        "At 390 the three-cake labels in 'Which cake costs the least?' are small; make them bigger on phone."
+      ]
+    }
+  },
+  "notes": "Every generator worked by hand: batch (one right cell, k<=5 fits 5 columns), write (a, b, a+b all different), price (25-cent steps, u<=$2), buy (one right by build, Same only when unit prices are equal), scale/mishkan (100 x 50 amos, Shemos 27:18), partAct (whole-dollar pieces), least (finals $1+ apart), any (whole answers), tax (6%), maaser (10% of earnings, accurate and respectful). Who's right keys and Watch me lines are true. The robot pages ended on 'Finish' only because the test sets window.__noHalf; half.js MAP sends both lessons to The Sky Bridges, levels RO and PU, which exist in sky-bridges/bank.js."
+}

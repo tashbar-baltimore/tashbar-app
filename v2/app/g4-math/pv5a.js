@@ -58,6 +58,8 @@
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['3 ten thousands, 4 thousands, 2 hundreds, 5 ones.', false]; var it = I.discs(34205); it.pay = '34,205!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Read the group left of the comma.', true];
+    /* the number words are long: smaller words on these cards so they fit a phone (the stage's who cards are sized for short answers) */
+    if (!document.getElementById('pv5a-who')) { var st = document.createElement('style'); st.id = 'pv5a-who'; st.textContent = '.cards.who .card b{font-size:clamp(17px,4.4vw,30px);line-height:1.2;overflow-wrap:break-word}'; document.head.appendChild(st); }
     PV.ask(sc, { kind: 'who', say: 'How do we read 305,060? Who\'s right?', show: B('305,060'),
       opts: [{ name: 'Dovid', say: 'Three hundred five thousand, sixty', pic: PIC.dovid }, { name: 'Chaim', say: 'Thirty-five thousand sixty', pic: PIC.chaim }, { name: 'Eli', say: 'Three hundred five thousand, six hundred', pic: PIC.eli }], right: 0,
       why: 'The left group is 305: <b>three hundred five thousand</b>, then sixty. The 6 is in the tens: sixty, not six hundred.', pay: 'Dovid read the whole group!' }, 'learn', PV.go);
@@ -82,6 +84,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
       { kind: 'col', op: '+', a: 3468, b: 2753, n: 6221, say: 'Add in columns.', why: '3,468 + 2,753 = <b>6,221</b>.' },
+      I.worth(),   /* P4 (M7): one question of today's skill, made fresh */
       { kind: 'pad', n: 63, say: 'What is 9 × 7?', show: B('9 × 7 = <span style="color:#e0452b">?</span>'), why: '9 × 7 = <b>63</b>.' },
       { kind: 'pad', n: 3500, say: 'Round 3,462 to the nearest hundred.', show: B('3,462'), why: '3,462 is between 3,400 and 3,500. 62 is past halfway: <b>3,500</b>.' },
       { kind: 'pad', n: 8, say: 'What is 64 ÷ 8?', show: B('64 ÷ 8 = <span style="color:#e0452b">?</span>'), why: '8 × 8 = 64: <b>8</b>.' }
