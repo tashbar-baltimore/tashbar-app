@@ -7,6 +7,7 @@ scene: { pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard w
  places: [ { x: 45, y: 5, w: 12, h: 12, top: true }, { x: 58.5, y: 5, w: 12, h: 12, top: true }, { x: 72, y: 5, w: 12, h: 12, top: true } ],
  at: { x: 58.5, y: 24, w: 24 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[18,94],[84,94],0] } },
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 id: 'g8-ws6', skill: 'I can spell words from French: que, ette and ch that says sh.', builds: 'Unit 5: compare, contrast, cause, consequence', teams: 'que|ette|ch',
@@ -51,7 +52,7 @@ par: { who: 'Benny', pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a 
  text: 'Our fundraiser cafe opens on Sunday. A real shef will bake for us. He will make a long bagett for each table. We made a brosure with the menu. The coffee masheen is new. Our cafe will be uneek. We will hang a plak with the names of everyone who helps.',
  fix: [['shef', 'chef'], ['bagett', 'baguette'], ['brosure', 'brochure'], ['masheen', 'machine'], ['uneek', 'unique'], ['plak', 'plaque']] },
 oops: { say: 'Gavriel spelled technique as tecneek. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
- wrote: 'The coach showed us a new <b>tecneek</b>.', opts: ['Tech, then nique: k at the end is que.', 'Technique ends in ette.', 'Technique starts with s.'], right: 0, n: 'que',
+ wrote: 'The coach showed us a new <b>tecneek</b>.', opts: ['Tech, then nique: k at the end is que.', 'K at the end is ke: techneke.', 'K at the end is ette.'], right: 0, n: 'que',
  why: 'tech + nique: <b>technique</b>.', pay: 'que at the end!', w: 'technique' },
 done: { say: 'I can spell words from French!', pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard with blank lines, cookies and muffins', home: 'Find a machine at home. Spell machine.' }
 });

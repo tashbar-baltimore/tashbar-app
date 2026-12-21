@@ -1,4 +1,5 @@
-/* v2/app/g2-words/ws3.js: Grade 2 Word Study, Unit 3 (Two-letter blends).
+/* PLAIN-WORDS-TAUGHT: blend (the opening shows gr in grass: two sounds side by side)
+   v2/app/g2-words/ws3.js: Grade 2 Word Study, Unit 3 (Two-letter blends).
    SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 3: her word list, review and heart words, word sort, rhymes, meanings, sentences, proofread paragraph and spelling test.
    Changes from the book: boys' names in sentences. Builds on: Units 1 and 2: the five short vowels. Engine: ws-unit.js. */
 WSU({
@@ -176,10 +177,10 @@ WSU({
 "ss"
 ],
 "notes": [
-"/g/. Write <b>g</b>.",
-"/r/ right after it. Write <b>r</b>. You hear both: a blend.",
+"g. Write <b>g</b>.",
+"r right after it. Write <b>r</b>. You hear both: a blend.",
 "Short a. Write <b>a</b>.",
-"/s/ at the end. Grass has two: <b>ss</b>."
+"s at the end. Grass has two: <b>ss</b>."
 ],
 "end": "It starts with the blend gr. Grass ends in ss."
 },
@@ -193,10 +194,10 @@ WSU({
 "k"
 ],
 "notes": [
-"/m/. Write <b>m</b>.",
+"m. Write <b>m</b>.",
 "Short a. Write <b>a</b>.",
-"/s/. Write <b>s</b>.",
-"/k/ right after it. Write <b>k</b>. A blend at the end!"
+"s. Write <b>s</b>.",
+"k right after it. Write <b>k</b>. A blend at the end!"
 ],
 "end": "The blend sk is at the end: mask."
 },
@@ -210,12 +211,12 @@ WSU({
 "ck"
 ],
 "notes": [
-"/k/ /r/: a blend. Write <b>c</b>.",
+"k r: a blend. Write <b>c</b>.",
 "Write <b>r</b>.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /k/ at the end? Write <b>ck</b>."
+"Short a, e, i, o or u, then k at the end? Write <b>ck</b>."
 ],
-"end": "Short vowel, then /k/ at the end: ck. crack."
+"end": "Short a, e, i, o or u, then k at the end: ck. crack."
 }
 ],
 "who": {
@@ -236,9 +237,9 @@ WSU({
 ],
 "c": "mik",
 "right": 1,
-"why": "Say it slowly: m · <b>i</b> · l · k. Every word needs a vowel. <b>milk</b>.",
-"pay": "Chaim kept the vowel!",
-"hint": "Every word needs a vowel."
+"why": "Say it slowly: m · <b>i</b> · l · k. Do not leave out the i. <b>milk</b>.",
+"pay": "Chaim kept the i!",
+"hint": "Say every sound. Write every sound."
 },
 "we3": {
 "w": "clap",

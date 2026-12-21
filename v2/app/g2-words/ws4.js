@@ -174,9 +174,9 @@ WSU({
 "p"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
+"k. Write <b>c</b>.",
 "Short a, like plan. Write <b>a</b>.",
-"/p/. Write <b>p</b>."
+"p. Write <b>p</b>."
 ],
 "end": "Short a: cap."
 },
@@ -190,9 +190,9 @@ WSU({
 "e"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
+"k. Write <b>c</b>.",
 "Now a says its name: /ā/. Write <b>a</b>.",
-"/p/. Write <b>p</b>.",
+"p. Write <b>p</b>.",
 "Add <b>e</b>. You don't hear it. It makes a say its name."
 ],
 "end": "Silent e: cap becomes cape."
@@ -206,9 +206,9 @@ WSU({
 "ck"
 ],
 "notes": [
-"/b/. Write <b>b</b>.",
+"b. Write <b>b</b>.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /k/? Write <b>ck</b>. Long a? Write k + silent e: bake."
+"Short a, e, i, o or u, then k? Write <b>ck</b>. Long a? Write k + silent e: bake."
 ],
 "end": "Back has ck. Bake has k and a silent e."
 }

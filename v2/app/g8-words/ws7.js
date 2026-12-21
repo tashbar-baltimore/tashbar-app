@@ -8,6 +8,7 @@ scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the fi
  places: [ { x: 60, y: 5, w: 15, h: 12, top: true }, { x: 76, y: 5, w: 15, h: 12, top: true }, { x: 91, y: 5, w: 15, h: 12, top: true } ],
  at: { x: 47, y: 30, w: 18 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 id: 'g8-ws7', skill: 'I can spell words from Greek: ph, ch and y.', builds: 'Unit 6: words from French', teams: 'ph|ch|y',
@@ -52,7 +53,7 @@ par: { who: 'Eli', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse ste
  text: 'At the old courthouse there is a museum. One room tells about the town band. The orkestra played every Sunday. A plaque shows the town simbol. Another plaque tells a famous mith about the river. The guide said one frase twice. We also saw a glass sfere. Then we heard a koras sing.',
  fix: [['orkestra', 'orchestra'], ['simbol', 'symbol'], ['mith', 'myth'], ['frase', 'phrase'], ['sfere', 'sphere'], ['koras', 'chorus']] },
 oops: { say: 'Akiva spelled chemistry as kemistry. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
- wrote: 'In <b>kemistry</b> class we mixed two liquids.', opts: ['A Greek word: k is ch.', 'Chemistry ends in ee.', 'Chemistry has ph.'], right: 0, n: 'ch',
+ wrote: 'In <b>kemistry</b> class we mixed two liquids.', opts: ['A Greek word: k is ch.', 'A Greek word: k is k.', 'A Greek word: k is ph.'], right: 0, n: 'ch',
  why: 'chem + is + try: <b>chemistry</b>.', pay: 'k is ch!', w: 'chemistry' },
 done: { say: 'I can spell words from Greek!', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques', home: 'Find a symbol at home, like a plus sign. Spell symbol.' }
 });

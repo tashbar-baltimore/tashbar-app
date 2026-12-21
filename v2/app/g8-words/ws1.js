@@ -7,6 +7,8 @@ scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the fi
  places: [ { x: 60, y: 5, w: 15, h: 12, top: true }, { x: 76, y: 5, w: 15, h: 12, top: true }, { x: 91, y: 5, w: 15, h: 12, top: true } ],
  at: { x: 47, y: 30, w: 18 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
+build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 id: 'g8-ws1', skill: 'I can spell words with the Latin roots ten, tain and ver.', builds: 'Level 7, Unit 14: mono, poly, multi, kilo, milli', teams: 'ten|tain|ver',
@@ -51,7 +53,7 @@ par: { who: 'Akiva', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse s
  text: 'Our class visited the old courthouse. A guide came to entertane us with stories. One plaque told of a tennant who went to court. The judge gave his verdick fast. Our editor wanted to verafy every fact. He asked us to retane our notes. Each page must contane the date.',
  fix: [['entertane', 'entertain'], ['tennant', 'tenant'], ['verdick', 'verdict'], ['verafy', 'verify'], ['retane', 'retain'], ['contane', 'contain']] },
 oops: { say: 'Eli spelled sustain as sustane. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
- wrote: 'Food and water <b>sustane</b> the hikers.', opts: ['The root is tain: it holds up.', 'Sustain ends in an.', 'Sustain starts with ss.'], right: 0, n: 'tain',
+ wrote: 'Food and water <b>sustane</b> the hikers.', opts: ['The root is tain: it holds up.', 'The root is tane: it holds up.', 'The root is ten: susten.'], right: 0, n: 'tain',
  why: 'sus + tain: <b>sustain</b>.', pay: 'The root tain!', w: 'sustain' },
 done: { say: 'I can spell ten, tain and ver words!', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques', home: 'Find a word with tain in a newspaper. What does it hold?' }
 });
