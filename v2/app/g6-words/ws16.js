@@ -20,7 +20,7 @@ say: { hopping: 'hop + p + ing', stopped: 'stop + p + ed', planned: 'plan + n + 
  equipment: 'e + quip + ment', curiosity: 'cur + i + os + i + ty', careful: 'care + ful', noticeable: 'notice + able' },
 groups: [
  { blank: '([^aeiou])\\1(ing|ed|en)$', bin: 'double it', tap: 'double it', tapSay: 'Tap the words that double the letter.', words: ['hopping', 'stopped', 'planned', 'beginning', 'admitted', 'forgotten'] },
- { blank: '[^aeiou](ing|ed)$', bin: 'loud start: add', tap: 'loud first part', tapSay: 'Tap words with a loud first part.', words: ['opening', 'visited', 'happened', 'listening', 'limited', 'gardening'] },
+ { blank: '[^aeiou](ing|ed)$', bin: 'loud start: add', tap: 'loud start', tapSay: 'Tap words with a loud start.', words: ['opening', 'visited', 'happened', 'listening', 'limited', 'gardening'] },
  { blank: '[^aeiou]+(ing|ed)$', bin: 'like jump, rain: add', tap: 'like jump, rain', tapSay: 'Tap the ones like jump and rain.', words: ['jumping', 'helping', 'rained', 'cleaned', 'painted', 'looking'] }
 ],
 SENT: {
