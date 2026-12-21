@@ -21,11 +21,11 @@ warm: [ ['eight', 'Chanukah has eight nights.'], ['tray', 'Put it on the tray.']
 review: [ ['drain', 'The water went down the drain.'], ['build', 'Let’s build a sukkah.'] ],
 heart: [ ['people', 'Many people came.'], ['police', 'The police helped us.'], ['ski', 'Can you ski?'] ],
 sortSay: 'Sort by the long e spelling.', sortHint: 'Tap 🔊. Is it ee, ea, e_e or ey?',
-/* THE SCENE (WS4, order WS4-1 #3, arrived 2026-12-21): the fruit stand before Rosh Hashanah. He puts each word on the honey jars of its long e spelling and writes each word on the big sign. What grows: the pictures of the words come in. */
+/* THE SCENE (WS4, order WS4-1 #3, arrived 2026-12-21): the fruit stand before Rosh Hashanah. He puts each word on the honey jars of its long e spelling and writes each word on the tablecloth. What grows: the pictures of the words come in. */
 scene: { pic: '/pics/ws4-sc-fruit-stand.webp', alt: 'A fruit stand: a boy and his grandfather behind six honey jars with blank labels',
  places: [ { x: 23, y: 62, w: 26, h: 14 }, { x: 50, y: 62, w: 26, h: 14 }, { x: 77.5, y: 62, w: 26, h: 14 } ],
- at: { x: 88, y: 20, w: 20 },
- grows: { pieces: ['/pics/ws-w-peach.webp', '/pics/ws-w-honey.webp', '/pics/ws-w-valley.webp', '/pics/ws-w-key.webp'], size: 7, n: 10, path: [[28, 88], [72, 88], 0] } },
+ at: { x: 50, y: 89, w: 44 },
+ grows: { pieces: ['/pics/ws-w-peach.webp', '/pics/ws-w-honey.webp', '/pics/ws-w-valley.webp', '/pics/ws-w-key.webp'], size: 7, n: 10, path: [[79, 21], [97, 21], 0] } },
 today: 'Long e has many spellings.',
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp' } ],
