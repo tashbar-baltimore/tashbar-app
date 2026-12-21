@@ -4,7 +4,7 @@
 WSU({
 "id": "g2-ws14",
 "skill": "I can spell long e with e, ee, ea, ie, y and ey.",
-"builds": "Units 11-13: vowel teams (ai, igh, oa)",
+"builds": "Units 11-13: long a, long i, long o (ai, igh, oa)",
 "groups": [
 {
 "bin": "ee (as in see)",
@@ -185,9 +185,9 @@ WSU({
 "d"
 ],
 "notes": [
-"/n/. Write <b>n</b>.",
+"n. Write <b>n</b>.",
 "Long e. Here it is <b>ee</b>.",
-"/d/. Write <b>d</b>."
+"d. Write <b>d</b>."
 ],
 "end": "The ee says long e: need."
 },
@@ -200,9 +200,9 @@ WSU({
 "f"
 ],
 "notes": [
-"/l/. Write <b>l</b>.",
+"l. Write <b>l</b>.",
 "Long e. Here it is <b>ea</b>.",
-"/f/. Write <b>f</b>."
+"f. Write <b>f</b>."
 ],
 "end": "The ea often says long e: leaf."
 },
@@ -216,9 +216,9 @@ WSU({
 "y"
 ],
 "notes": [
-"/p/. Write <b>p</b>.",
+"p. Write <b>p</b>.",
 "Long o. Write <b>o</b>.",
-"/n/. Write <b>n</b>.",
+"n. Write <b>n</b>.",
 "Long e at the end of a two-part word? Often <b>y</b>."
 ],
 "end": "The y at the end of a two-part word often says long e: pony."

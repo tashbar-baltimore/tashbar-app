@@ -176,9 +176,9 @@ WSU({
 "t"
 ],
 "notes": [
-"/l/. Write <b>l</b>.",
+"l. Write <b>l</b>.",
 "Long i, then t? Often <b>igh</b>.",
-"/t/. Write <b>t</b>."
+"t. Write <b>t</b>."
 ],
 "end": "The igh says long i: light."
 },
@@ -191,8 +191,8 @@ WSU({
 "y"
 ],
 "notes": [
-"/d/. Write <b>d</b>.",
-"/r/. Write <b>r</b>.",
+"d. Write <b>d</b>.",
+"r. Write <b>r</b>.",
 "Long i at the end? Often <b>y</b>."
 ],
 "end": "The y at the end often says long i: dry, my."
@@ -207,10 +207,10 @@ WSU({
 "d"
 ],
 "notes": [
-"/w/. Write <b>w</b>.",
+"w. Write <b>w</b>.",
 "Long i before ld or nd? Just <b>i</b>.",
-"/l/. Write <b>l</b>.",
-"/d/. Write <b>d</b>."
+"l. Write <b>l</b>.",
+"d. Write <b>d</b>."
 ],
 "end": "Before ld or nd, i often says long i: wild, mind. (Not in wind, the air.)"
 }

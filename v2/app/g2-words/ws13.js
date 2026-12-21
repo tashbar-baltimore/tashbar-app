@@ -189,9 +189,9 @@ WSU({
 "t"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
+"k. Write <b>c</b>.",
 "Long o in the middle? Often <b>oa</b>.",
-"/t/. Write <b>t</b>."
+"t. Write <b>t</b>."
 ],
 "end": "The oa is often in the middle: coat."
 },
@@ -204,8 +204,8 @@ WSU({
 "ow"
 ],
 "notes": [
-"/g/. Write <b>g</b>.",
-"/r/. Write <b>r</b>.",
+"g. Write <b>g</b>.",
+"r. Write <b>r</b>.",
 "Long o at the end? Often <b>ow</b>."
 ],
 "end": "The ow is often at the end: grow."
@@ -220,10 +220,10 @@ WSU({
 "t"
 ],
 "notes": [
-"/m/. Write <b>m</b>.",
+"m. Write <b>m</b>.",
 "Here long o is just <b>o</b>. Learn <b>most</b> by heart.",
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>."
+"s. Write <b>s</b>.",
+"t. Write <b>t</b>."
 ],
 "end": "The o before ld says long o: told, cold. Learn most too."
 }
