@@ -189,7 +189,8 @@
       G.forEach(function (h, j) { if (j === gOf(w)) return; h.words.forEach(function (x) { var q = keyOf(h, x); if (q && ok(q[0])) alt.push(q[0]); }); });
       /* too few look-alikes: the same part with another vowel (a: e, i, o, u; ance: ence, ince) */
       shuffle(['a', 'e', 'i', 'o', 'u']).forEach(function (v) { if (alt.length >= 3) return; var k = m[0].search(/[aeiou]/); if (k < 0 || !/^([aeiou]|[aeiou]n[ct]e?)$/.test(m[0])) return;   /* only a short vowel (a: i, o) or an ending like ance (ence): never nonsense like agh */ var a = m[0].slice(0, k) + v + m[0].slice(k + 1); if (ok(a)) alt.push(a); });
-      ({ able: ['ible', 'abel'], ible: ['able', 'ibel'] }[m[0]] || []).forEach(function (a) { if (alt.length < 3 && ok(a)) alt.push(a); });   /* able or ible: the other ending and the usual slip (WS5 review 4) */
+      ({ able: ['ible', 'abel'], ible: ['able', 'ibel'] }[m[0]] || []).forEach(function (a) { if (alt.length < 3 && ok(a)) alt.push(a); });
+      ({ ou: ['ow', 'oo'], ow: ['ou', 'oa'], oi: ['oy', 'io'], oy: ['oi', 'ay'], ai: ['ay', 'ia'], ay: ['ai', 'ey'], eer: ['ear', 'ere', 'ier'], ear: ['eer', 'ere', 'eir'], ere: ['eer', 'ear', 'eir'] }[m[0]] || []).forEach(function (a) { if (alt.length < 3 && ok(a)) alt.push(a); });   /* two-pile team units (ou or ow): a likely slip as the third tile, so the gap is not a coin toss (2026-12-21) */   /* able or ible: the other ending and the usual slip (WS5 review 4) */
       return alt.length >= 2 ? { parts: parts, at: at, part: m[0], alt: shuffle(alt).slice(0, 3) } : null; };
     var PART = function (o, w) { var pc = picOf(w); if (pc) o.show = pc; if ((o.tiles || []).some(function (x) { return String(x).length > 2; })) o.chunk = true;   /* tiles of 3+ letters (able, ance) get word-part width (WS5: abel showed as abe) */ if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
     var gapItem = function (w) { var r = ruleOf(w); if (!r) return LD ? loudItem() : C.trySort ? sortItem(3) : spellHear(w);   /* cfg.trySort: no part to fill (a stress or meaning unit): he sorts (WS5 review 4) */
@@ -202,10 +203,16 @@
        clue (read the clue, spell it), hear (listen, spell it), find (tap every word of one pile), rhyme, build (put the parts in order).
        cfg.ladderActs: the same for the 18-item ladder, three lists (one per level).
        A name may end in :N to use pile N for gap, fix, find and build (e.g. 'gap:1'). An act that cannot be made here falls back to hear. */
+    /* 'parts' act (2026-12-21): build the word from its spoken parts (say: "mag · net"), two parts of other words as decoys: the split / snap act of syllable units */
+    var SYL = function (w) { var p = SAY[w] && SAY[w].indexOf(' · ') > 0 ? SAY[w].split(' · ').map(function (x) { return x.trim(); }) : null; return p && p.join('') === w ? p : null; };
+    var sylBuild = function (ws) { var ok = ws.filter(SYL); if (!ok.length) return null; var w = P(ok), p = SYL(w), others = [];
+      shuffle(ALL.filter(function (x) { return x !== w && SYL(x); })).forEach(function (x) { SYL(x).forEach(function (q) { if (others.length < 2 && p.indexOf(q) < 0 && others.indexOf(q) < 0 && ALL.indexOf(p.concat([q]).join('')) < 0) others.push(q); }); });
+      var o = BOX({ kind: 'spell', n: w, say: 'Listen. Build the word from its parts.', hear: hearOf(w), why: '<b>' + p.join(' + ') + '</b> = <b>' + w + '</b>.', short: 'Build "' + w + '"', pay: p.join(' + ') + ' = ' + w + '!' });
+      o.tiles = shuffle(p.concat(others)); o.boxes = p.length; o.chunk = true; return o; };
     var ACT = function (a, k) { var nm = String(a).split(':')[0], gn = +String(a).split(':')[1] || 0, g = G[gn % G.length], w = shuffle(ALL)[0], ks = Object.keys(SENT || {}), kc = Object.keys(CLUE || {});
       var it = { sort: function () { return sortItem(4); }, sortBig: function () { return sortItem(Math.min(6, ALL.length)); }, gap: function () { return gapItem(P(g.words)); }, fix: function () { return fixItem(P(g.words)); },
         sent: function () { return ks.length ? spellSent(P(ks)) : null; }, clue: function () { return kc.length ? spellClue(P(kc)) : null; }, hear: function () { return spellHear(w); },
-        find: function () { return sameGroup(gn % G.length); }, rhyme: function () { return C.RHY && C.RHY.length ? rhyme() : null; }, build: function () { return C.build ? buildFrom(g.words) : null; } }[nm];
+        find: function () { return sameGroup(gn % G.length); }, parts: function () { return sylBuild(g.words) || sylBuild(ALL); }, rhyme: function () { return C.RHY && C.RHY.length ? rhyme() : null; }, build: function () { return C.build ? buildFrom(g.words) : null; } }[nm];
       return (it && it()) || spellHear(w); };
     var LACT = function (lv, k) { var L = C.ladderActs[lv] || C.ladderActs[0]; return ACT(L[k % L.length], k); };
     var LEVELS = [

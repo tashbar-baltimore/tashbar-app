@@ -20,7 +20,7 @@ WSU({
 "explain": "ex · plain",
 "meadow": "mea · dow"
 },
-"tryActs": ["clue", "sort", "sent", "hear", "sortBig", "sent"],
+"tryActs": ["gap:1", "sort", "gap:0", "sent", "fix:0", "clue"],
 "groups": [
 {
 "bin": "ay at the end",

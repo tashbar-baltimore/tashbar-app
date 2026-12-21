@@ -23,7 +23,7 @@ WSU({
 "open": "o · pen",
 "odor": "o · dor"
 },
-"tryActs": ["gap:0", "sort", "gap:1", "sent", "fix:0", "clue"],
+"tryActs": ["parts", "sort", "parts", "sent", "gap:0", "clue"],
 "groups": [
 {
 "bin": "short, like mag",

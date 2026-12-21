@@ -22,7 +22,7 @@ WSU({
 "market": "mar · ket",
 "hairy": "hair · y"
 },
-"tryActs": ["gap:0", "gap:1", "sort", "sent", "fix:2", "clue"],
+"tryActs": ["parts", "gap:0", "sort", "parts", "sent", "fix:2"],
 "groups": [
 {
 "bin": "er, as in her",

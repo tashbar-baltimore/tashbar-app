@@ -20,7 +20,7 @@ WSU({
 "middle": "mid · dle",
 "bubble": "bub · ble"
 },
-"tryActs": ["sort", "hear", "sent", "sortBig", "clue", "hear"],
+"tryActs": ["parts", "hear", "sort", "parts", "sent", "clue"],
 "groups": [
 {
 "bin": "one beat",
