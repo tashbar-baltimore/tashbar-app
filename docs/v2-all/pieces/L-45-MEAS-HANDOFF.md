@@ -24,4 +24,6 @@ Session https://claude.ai/code/session_01XZmJ1c9Lu186qS5528SDZd. Work lands in `
 - No pull request to main from this seat (look links come from the one spot mirror); RULES KEPT not posted.
 
 ## Exact next step
-- unit5 fresh review result → `docs/v2-gallery/reviews/l45-meas-unit5.json`, fix its notes, re-run the checks above.
+- Look page (private to the builder's account): https://claude.ai/artifact/EwHp8XFHnX59dY5VkStctU
+- unit5 reviews 1 and 2 done and fixed (`docs/v2-gallery/reviews/l45-meas-unit5.json`). Next: one short fresh words re-read of unit5 (words were 3), then the same checks.
+- This session moved on to L-45-ADDSUB (add5, sub5).
