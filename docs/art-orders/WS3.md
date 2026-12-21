@@ -4,7 +4,7 @@
 
 **Status: SENT 2026-12-20 by seat WS3 (session_01MRZDZMAPpXnwDoENcex7qi) to the HoS's image account, subject "Picture order WS3-1: Level 3 Word Study unit scenes (28 pictures)". Waiting for arrival in the Tashbar Art Inbox (issue #1489).**
 
-**ARRIVED 2026-12-21 (Drive art inbox), 12 of 28:** units 1-12 (ws3-u01..u12) are in `art/pics/` (1100x619 webp) with catalog rows; the builder sets each as `scene.pic`. Units 13-28 not arrived yet.
+**ARRIVED 2026-12-21 (Drive art inbox), 12 of 28:** units 1-12 (ws3-u01..u12) are in `art/pics/` (1100x619 webp) with catalog rows; the builder sets each as `scene.pic`. Units 13-28 not arrived yet. **ARRIVED 2026-12-21 15:38-15:48 UTC: units 13-28 and all 8 WS3-2 pieces; checked against each line, brought into `art/pics/` with catalog rows by session_018i8rBvbTFErWYRpi4WkiFq (scenes 1100x619, pieces 800x800 transparent). Orders WS3-1 and WS3-2 complete.**
 
 **What they are for:** 2.0 Word Study Level 3 (`v2/app/g3-words/ws1.js` ... `ws28.js`, plan in `docs/v2-all/pieces/word-study-WS3-HANDOFF.md`). The Level 3 world is Shabbos Street on a Friday: a wind in the night mixed up every sign and label, and the Shabbos Street Club fixes the street before Shabbos. Each unit is one place; the picture shows it "before" (empty bins, dark lamps, missing planks). With each first-try right answer a piece is added (pieces from the library `ws-w-*` where they fit; the few missing ones come in order WS3-2).
 
