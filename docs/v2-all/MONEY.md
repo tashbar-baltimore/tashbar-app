@@ -17,6 +17,7 @@
 | Every lesson page talks to the server (`stage.js` loads `stage/server.js` when the page did not) | `v2/app/stage/stage.js` | built; only approved lessons pay |
 | The student's Bank (My Money → The Bank): balance, this week, today, games today, what he earned | `v2Money`; `v2/app/index.html` `v2Bank` | built |
 | The Royal Road shows the jar to a 2.0 student (no more `nomoney=1`) | `v2/app/index.html` | built |
+| A parent sees his own sons' 2.0 money (never staff) | `v2MoneySons`; Parent Clubhouse "Your sons" | built |
 
 ## The pay table (one place: `V2M.PAY` in `src/V2Money.js`; the stage's copy `STAGE.PAY` must match, the test checks it)
 | What | Amount | Limits |
@@ -45,5 +46,5 @@ Only approved lessons pay (`v2bApproved_`, from `LESSONS.json`); only known 2.0 
 2. **The server half goes live:** a pull request to main with `src/V2Money.js`, `src/ApiRoute.js`, `tests/lib/v2money.js`, `tests/run.js` (1.0 side, goes live by itself when the tests pass; it changes nothing a 1.0 student sees). The 2.0 half (`v2/`) goes with the next 2.0 launch pull request.
 3. **Attendance and accomplishments pay** (HoS): the staff side marks them; amounts in `V2M.PAY`; needs the HoS's list of accomplishments.
 4. **The new money system** (HoS: the store, the canteen and the staff sign-out sheets): spending from the 2.0 ledger. Today a 2.0 student's Store, Canteen and Locked prizes rooms still call 1.0's store, which does not know him.
-5. A parent sees his son's 2.0 money (Parent Clubhouse). Never on staff screens (CLAUDE.md: no money on staff or admin screens).
+5. ~~A parent sees his son's 2.0 money~~ BUILT 2026-12-21: `v2MoneySons` (a parent's own sons only), shown under "Your sons" in the Parent Clubhouse's sign-up room (not yet looked at in the preview: the preview parent has no son until one is signed up). Never on staff screens (CLAUDE.md: no money on staff or admin screens).
 6. **Writing** (`v2/app/writing/index.html`, its own player) shows the 2.0 lesson rates (2026-12-21) but is a preview only: it is paid when it moves onto the shared stage.
