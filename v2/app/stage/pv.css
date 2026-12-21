@@ -529,3 +529,10 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 .pv-gl{height:clamp(28px,4.4vh,38px);border:0;border-radius:6px;background:#fff;font-weight:800;font-size:17px;font-family:inherit;color:#1d3b5e;cursor:pointer}
 .pv-gl.on{background:#7fb6ee;color:#fff}.pv-gl.top{background:#1d5fae;color:#fff;box-shadow:0 0 0 3px #ffd23f}
 .pv-vlab{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #5a3a1a;border-radius:8px;padding:1px 6px;font-weight:900;font-size:clamp(10px,1.4vw,16px);white-space:nowrap;pointer-events:none;color:#2a1a08}
+/* data9: brick stacks on the yard (a stack's number on top; he taps the stack) and the box plot drawn above them */
+.pv-dlab{position:absolute;transform:translate(-50%,-50%);min-width:clamp(18px,2.4vw,30px);padding:0 3px;text-align:center;background:#fff;border:2px solid #5a3a1a;border-radius:8px;font-weight:900;font-size:clamp(10px,1.4vw,16px);color:#2a1a08;pointer-events:none}
+.pv-dlab.blue{background:#cfe3f5;border-color:#2f6fc0}.pv-dlab.red{background:#d9473b;border-color:#8a1f15;color:#fff}.pv-dlab.gold{background:#ffd23f}
+.pv-dst{position:absolute;border:3px dashed transparent;border-radius:10px;background:transparent;cursor:pointer;padding:0}
+.pv-dst:hover,.pv-dst:focus{border-color:#fff;background:rgba(255,236,170,.3)}
+.pv-dax{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:clamp(9px,1.2vw,14px);color:#3a2510;pointer-events:none}
+.pv-dbx{position:absolute;box-sizing:border-box;pointer-events:none}

@@ -78,6 +78,14 @@ function checkItem(it) {
       if (/What went wrong/.test(say)) return; } }
   if ((m = txt.match(/Grade 7: (\d+) of (\d+) boys chose the zoo\. Grade 8: (\d+) of (\d+) boys chose the zoo\./))) { const p = m[1] / m[2], q2 = m[3] / m[4]; return one(it, it.opts.map(o => o === (p > q2 ? 'Grade 7' : p < q2 ? 'Grade 8' : 'The same')), 'likes more'); }
   if ((m = txt.match(/^(\d+) of (\d+) = \?%$/))) return key(m[1] * 100 / m[2]);
+  /* ---- data9 on the yard (scene mode, 2026-12-21): the stacks he sorts and taps. The key worked again from the numbers in the words
+     (sort mode) or the stacks drawn (box mode): the median is the middle of the sorted seven; Q1 and Q3 the middles of the three
+     below and above it. ---- */
+  if (it.kind === 'stackmed') { const w = txt.match(/stacked bricks: ([\d, ]+)\./); if (!w) return fail(it, 'no list'); const L = w[1].split(', ').map(Number);
+    if (L.length !== 7 || new Set(L).size !== 7) fail(it, 'not 7 different stacks'); const so = L.slice().sort((a, b) => a - b); if (so[3] !== it.ans) fail(it, 'key ' + it.ans + ' but the median is ' + so[3]); return; }
+  if (it.kind === 'stackbox') { const L = it.vals.slice().sort((a, b) => a - b); if (L.length !== 7 || new Set(L).size !== 7 || L.some(v => v < 1 || v > 12)) fail(it, 'stacks ' + L);
+    const m = txt.match(/median stack is (\d+)/); if (m && +m[1] !== L[3]) fail(it, 'words say median ' + m[1] + ' but it is ' + L[3]);
+    if (String(it.ans) !== L[1] + ',' + L[5]) fail(it, 'key ' + it.ans + ' but Q1, Q3 are ' + L[1] + ', ' + L[5]); return; }
   /* ---- data9: box plots read from the drawn lines; lists from the words ---- */
   const BP = [...show.matchAll(/(?:<div style="font-weight:700;margin-top:2px">([^<]*)<\/div>)?<svg[^>]*aria-label="a box plot: min (\d+), Q1 (\d+), median (\d+), Q3 (\d+), max (\d+)">([\s\S]*?)<\/svg>/g)].map(q => {
     const V2 = x => Math.round((x - 20) * 30 / 260 * 1e6) / 1e6, sv = q[7], g = k => { const r = sv.match(new RegExp('<line x1="([\\d.]+)"[^>]*data-f="' + k + '"')); return r ? V2(+r[1]) : NaN; }, rc = sv.match(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/);
@@ -87,14 +95,14 @@ function checkItem(it) {
   const nums = t => t.split(', ').map(Number);
   const fiveOf = a => { const s1 = a.slice().sort((x, y) => x - y), n = s1.length, h = (n - 1) / 2, lo = s1.slice(0, h), hi = s1.slice(h + 1); return [s1[0], lo[(lo.length - 1) / 2], s1[h], hi[(hi.length - 1) / 2], s1[n - 1]]; };
   if (BP.length) {
-    if (/Which plot fits/.test(say)) { const L2 = nums(txt.match(/Heights in cm: ([\d, ]+)\./)[1]), F = fiveOf(L2); return one(it, it.opts.map(o => { const b = BP.find(x => x.name === o); return b && b.f.every((v, i) => v === F[i]); }), 'which plot'); }
+    if (/Which plot fits/.test(say)) { const L2 = nums(txt.match(/Bricks each boy laid: ([\d, ]+)\./)[1]), F = fiveOf(L2); return one(it, it.opts.map(o => { const b = BP.find(x => x.name === o); return b && b.f.every((v, i) => v === F[i]); }), 'which plot'); }
     if (/more spread out|more evenly/.test(say)) { const iq = BP.map(b => (/evenly/.test(say) ? -1 : 1) * (b.f[3] - b.f[1])), w = iq[0] > iq[1] ? 0 : iq[1] > iq[0] ? 1 : 2, nmz = o => o.replace(/^The /, '').replace(/ bed$/, '').toLowerCase();
       return one(it, it.opts.map(o => w === 2 ? /same/i.test(o) : nmz(o) === nmz(BP[w].name)), 'spread'); }
     const f = BP[0].f;
     if (/median/.test(say)) return key(f[2]); if (/What is Q1/.test(say)) return key(f[1]); if (/What is Q3/.test(say)) return key(f[3]);
     if (/range/.test(say)) return key(f[4] - f[0]); if (/IQR/.test(say)) return key(f[3] - f[1]); }
-  if ((m = txt.match(/^(?:(?:Sorted )?[Hh]eights in cm:|Sun bed, in cm:)? ?([\d]+(?:, \d+){2,})$/)) && /median|Q1|Q3|IQR|mean/.test(say)) { const a = nums(m[1]), F = fiveOf(a);
-    if (/^Sorted/.test(txt) && a.some((v, i) => i && v < a[i - 1])) fail(it, 'sorted list not sorted');
+  if ((m = txt.match(/^(?:(?:Sorted )?[Hh]eights in cm:|Sun bed, in cm:|Bricks each boy laid(?:, sorted)?:)? ?([\d]+(?:, \d+){2,})$/)) && /median|Q1|Q3|IQR|mean/.test(say)) { const a = nums(m[1]), F = fiveOf(a);
+    if (/^Sorted|sorted:/.test(txt) && a.some((v, i) => i && v < a[i - 1])) fail(it, 'sorted list not sorted');
     if (/mean/.test(say)) return key(a.reduce((x, y) => x + y, 0) / a.length);
     if (/IQR/.test(say)) return key(F[3] - F[1]); if (/Q1/.test(say)) return key(F[1]); if (/Q3/.test(say)) return key(F[3]); return key(F[2]); }
   if ((m = txt.match(/^Sorted: ([\d, ]+)\. Q3 − Q1 = \?$/))) { const F = fiveOf(nums(m[1])); return key(F[3] - F[1]); }
