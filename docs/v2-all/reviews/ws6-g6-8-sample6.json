@@ -1,0 +1,362 @@
+{
+  "reviewer": "fresh independent reviewer (Claude, did not write these units), sample 6",
+  "date": "2026-12-21",
+  "read": [
+    "v2/app/g6-words/ws5.js",
+    "v2/app/g6-words/ws13.js",
+    "v2/app/g7-words/ws14.js",
+    "v2/app/g8-words/ws9.js",
+    "v2/app/g2-words/ws-unit.js (LEAN shape, Together, buildParts, groupOfTeach)",
+    "v2/app/games/snowline/ws-bank.js rows G6U5, G6U13, G7U14, G8U9 (read, sort, fit, rhyme, rule)",
+    "tools mk-ws.js rule source (line 315)",
+    "screens: every step of all four units at 1366x768, and g8-words/ws9 at 390x844 (scale 1)"
+  ],
+  "across_all": [
+    "ENGINE BUG (ws-unit.js groupOfTeach): it tests each pile's blank regex before the other piles' word lists, so in G6U13 the pile 'ive$' matches informative and competitive. All three Together screens build a 'just ive' word (attractive, expensive, massive); he never practices ative or itive. Fix in the unit (pin teach[1].we and teach[2].we) and in the engine (look for the word in every pile's words first, then try the blanks).",
+    "Together asks for a part Watch me never showed in G7U14: the poly/multi step shows only poly, the kilo/milli step shows only kilo, but Together builds multi and milli words.",
+    "Warm-ups: all four use words of the unit named in builds (interrupt, locomotive; ancient, excellent; attach, applause; column, soften).",
+    "Let's start is above the fold in all four at 1366x768 and in G8U9 at 390x844. No page errors. No write-on box covers a face.",
+    "Pile labels too long for their plates: G7U14 'kilo, milli: a thousand, a thousandth' runs off its plate; G8U9 'ery: a word + ery' wraps to 3 tiny lines and at 390 the three plates touch.",
+    "Today pictures that do not match their sentence: G6U5 and G6U13 both use the plain standing Eli cut-out (no voice, no book, no review); G7U14 shows an empty bowl on a scale for 'one kilogram of flour'.",
+    "Game rules: G8U9 shows the lesson's tap line 'Tap 🔊. Ary, ery or ory? Say the family word.' as its rule (ws9.js has no 'New rule:' header). G6U13 and G7U14 rules are 25 to 30 words with brackets.",
+    "Off-skill game rhyme rows: G6U13 'five: drive' and G8U9 'bake: make' need no unit word and no unit ending.",
+    "Fill-in sentences: every game fit row has one right choice. Some lesson SENT lines also fit another unit word (G6U13), but the lesson says the word first, so they are not wrong answers; tighten them so a future game row cannot pick a fitting decoy.",
+    "No false rhymes. No builder's notes showing to the boy other than the G8U9 rule. Heart words (whistle, sugar, vacuum, cupboard, ninety, height, cemetery, stationary) appear as game read gates in every level: off the level's skill, minor, same in all units."
+  ],
+  "units": [
+    {
+      "unit": "g6-words/ws5",
+      "game": "G6U5",
+      "scores": {
+        "answers": 5,
+        "words": 5,
+        "teach": 4,
+        "feel": 4,
+        "pair": 5
+      },
+      "pass": true,
+      "findings": [
+        "Answers all right; sort piles clean; rhymes true; game fit rows have one right choice.",
+        "Watch me shows vis in visible and vid in evidence, but revise, supervise and provide say /vize/ and /vide/; Together and the sort use them with no word that vis and vid can say 'vize' and 'vide'.",
+        "Today picture 2 (Eli standing, arms down) does not show 'Eli's voice is audible across the room'.",
+        "SENT audition 'He sang at the ___ for the boys' choir.': auditorium also fits (lesson only; game choices are fine)."
+      ],
+      "fixes": [
+        {
+          "file": "v2/app/g6-words/ws5.js",
+          "field": "teach[0].notes[1]",
+          "new": "Ending: <b>ible</b>, able to be. In revise, vis says vize."
+        },
+        {
+          "file": "v2/app/g6-words/ws5.js",
+          "field": "teach[1].notes[1]",
+          "new": "Root: <b>vid</b>, see. In provide, vid says vide."
+        },
+        {
+          "file": "v2/app/g6-words/ws5.js",
+          "field": "hook.pair[1]",
+          "new": "{ text: 'The <b>audience</b> hears the boys.', pic: '/pics/core-c45-p-spell.webp', alt: 'Two boys at microphones on a stage as the school watches' }"
+        },
+        {
+          "file": "v2/app/g6-words/ws5.js",
+          "field": "SENT.audition",
+          "new": "He sang at his ___ and got into the choir."
+        }
+      ]
+    },
+    {
+      "unit": "g6-words/ws13",
+      "game": "G6U13",
+      "scores": {
+        "answers": 5,
+        "words": 4,
+        "teach": 2,
+        "feel": 4,
+        "pair": 4
+      },
+      "pass": false,
+      "findings": [
+        "TOGETHER NEVER PRACTICES ATIVE OR ITIVE: Together 2 (after informative) built expensive; Together 3 (after competitive) built massive or active. Cause: groupOfTeach matches 'ive$' first.",
+        "Sort hint 'Think of the tion word' does not help massive or expensive (no tion word).",
+        "Today picture 1 (plain standing Eli) does not show 'Eli gives the book a positive review'.",
+        "Game rhyme 'five: drive, alive' needs no ive/ative/itive word.",
+        "Game rule is 30 words with brackets '(ation, ative)'.",
+        "SENT lines where another unit word fits (lesson only): repetitive 'The long song was very ___' (creative, effective); decorative 'The ___ lights hung in the sukkah' (expensive, attractive); attractive 'The store has an ___ window display' (imaginative, expensive); creative 'He made a ___ card for Bubby' (decorative)."
+      ],
+      "fixes": [
+        {
+          "file": "v2/app/g6-words/ws13.js",
+          "field": "teach[1].we",
+          "new": "{ w: 'creative', hint: 'Think of creation. Ation gives ative.' }"
+        },
+        {
+          "file": "v2/app/g6-words/ws13.js",
+          "field": "teach[2].we",
+          "new": "{ w: 'positive', hint: 'Think of position. Ition gives itive.' }"
+        },
+        {
+          "file": "v2/app/g2-words/ws-unit.js",
+          "field": "groupOfTeach",
+          "new": "first loop: return j if G[j].words has the word; only then a second loop over the blank regexes"
+        },
+        {
+          "file": "v2/app/g6-words/ws13.js",
+          "field": "sortHint",
+          "new": "Tap 🔊. Think of the family word."
+        },
+        {
+          "file": "v2/app/g6-words/ws13.js",
+          "field": "hook.pair[0]",
+          "new": "{ text: '<b>Protective</b> glasses keep his eyes safe.', pic: '/pics/px-safety-glasses.webp', alt: 'Clear safety glasses' }"
+        },
+        {
+          "file": "v2/app/g6-words/ws13.js",
+          "field": "RHY[1]",
+          "new": "['expensive', ['defensive', 'offensive'], ['expense', 'active']]"
+        },
+        {
+          "file": "v2/app/g6-words/ws13.js",
+          "field": "header 'New rule:' line (game rule)",
+          "new": "New rule: say the family word. Ation gives ative. Ition gives itive. A whole word adds ive."
+        },
+        {
+          "file": "v2/app/g6-words/ws13.js",
+          "field": "SENT.repetitive (and who.show)",
+          "new": "The song says one line again and again. It is ___."
+        },
+        {
+          "file": "v2/app/g6-words/ws13.js",
+          "field": "SENT.decorative",
+          "new": "These plates are ___, not for eating."
+        },
+        {
+          "file": "v2/app/g6-words/ws13.js",
+          "field": "SENT.attractive",
+          "new": "Bright colors make the window ___ to shoppers."
+        }
+      ]
+    },
+    {
+      "unit": "g7-words/ws14",
+      "game": "G7U14",
+      "scores": {
+        "answers": 5,
+        "words": 4,
+        "teach": 3,
+        "feel": 4,
+        "pair": 4
+      },
+      "pass": true,
+      "findings": [
+        "Together 2 built multitude and Together 3 built milliliter: Watch me showed only poly (polygon) and kilo (kilometer). The hint 'Like multiply: poly or multi (many)' helps a little; nothing shows milli.",
+        "Pile label 'kilo, milli: a thousand, a thousandth' runs off its plate at 1366.",
+        "Today picture 1: the scale holds an empty bowl, not 'one kilogram of flour'.",
+        "Game rule is 25 words with brackets.",
+        "Answers right: ?gram (monogram, kilogram) and ?meter cards are told apart by the sound he hears; rhymes true."
+      ],
+      "fixes": [
+        {
+          "file": "v2/app/g7-words/ws14.js",
+          "field": "teach[1].notes",
+          "new": "['Root: <b>poly</b>, many.', 'Then <b>gon</b>, angles.', '<b>Multi</b> means many too: multiply.']"
+        },
+        {
+          "file": "v2/app/g7-words/ws14.js",
+          "field": "teach[2].notes",
+          "new": "['Root: <b>kilo</b>, a thousand.', 'Then <b>meter</b>.', '<b>Milli</b> means a thousandth: millimeter.']"
+        },
+        {
+          "file": "v2/app/g7-words/ws14.js",
+          "field": "groups[2].bin",
+          "new": "kilo, milli"
+        },
+        {
+          "file": "v2/app/g7-words/ws14.js",
+          "field": "hook.pair[0]",
+          "new": "{ text: 'This bowl holds one <b>kilogram</b> of flour.', pic: '/pics/bowl-of-flour.webp', alt: 'A metal bowl full of flour' }"
+        },
+        {
+          "file": "v2/app/g7-words/ws14.js",
+          "field": "header 'New roots:' line (game rule)",
+          "new": "New roots: mono is one. Poly and multi are many. Kilo is a thousand. Milli is a thousandth."
+        }
+      ]
+    },
+    {
+      "unit": "g8-words/ws9",
+      "game": "G8U9",
+      "scores": {
+        "answers": 1,
+        "words": 4,
+        "teach": 4,
+        "feel": 4,
+        "pair": 3
+      },
+      "pass": false,
+      "findings": [
+        "TWO PILES: stationery sounds just like stationary, and station is a whole word in both. The sort card 'station?' is heard, so ary is a true answer marked wrong (lesson sort and game sort). The heart list even has stationary.",
+        "Game rule is the lesson's tap line 'Tap 🔊. Ary, ery or ory? Say the family word.', not the rule (ws9.js has no 'New rule:' header).",
+        "Game rhyme 'bake: make, lake' needs no ary/ery/ory word.",
+        "Together hint for stationery is 'Hint: paper.' and for ordinary and vocabulary 'Like library: ary.': no family word to say.",
+        "'Say labor: you hear or' / 'Say factor: you hear or': the or in labor and factor is a soft /er/; better 'is spelled with or'.",
+        "Pile label 'ery: a word + ery' wraps to 3 tiny lines; at 390 the three plates touch.",
+        "SENT vocabulary 'Reading builds your ___.': memory also fits (lesson only; game choices are fine)."
+      ],
+      "fixes": [
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "groups[1].words",
+          "new": "['bakery', 'bravery', 'scenery', 'machinery', 'greenery']"
+        },
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "say.greenery (replaces say.stationery)",
+          "new": "green + ery"
+        },
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "SENT.greenery (replaces SENT.stationery)",
+          "new": "The garden is full of ___: plants and trees."
+        },
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "CLUE.greenery (replaces CLUE.stationery)",
+          "new": "green plants and leaves"
+        },
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "heart",
+          "new": "drop ['stationary', ...]; use ['doubt', 'I have no doubt he will win.']"
+        },
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "header (game rule)",
+          "new": "New rule: a whole word adds ery (bakery). Hear ar: ary (librarian). Hear or: ory (memorial)."
+        },
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "RHY[1]",
+          "new": "['dictionary', ['missionary', 'visionary'], ['diction', 'factory']]"
+        },
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "say.ordinary",
+          "new": "or + di + nar + y: like library"
+        },
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "say.vocabulary",
+          "new": "vo + cab + u + lar + y: like library"
+        },
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "hookb.why / who.why",
+          "new": "Labor is spelled with or: <b>laboratory</b>. / Factor is spelled with or: <b>factory</b>."
+        },
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "groups[1].bin",
+          "new": "ery"
+        },
+        {
+          "file": "v2/app/g8-words/ws9.js",
+          "field": "SENT.vocabulary",
+          "new": "All the words you know are your ___."
+        },
+        {
+          "file": "v2/app/games/snowline/ws-bank.js",
+          "field": "G8U9 (regenerate with mk-ws.js after the unit fixes)",
+          "new": "no hand edit"
+        }
+      ]
+    }
+  ],
+  "rescore": {
+    "date": "2026-12-21",
+    "how": "Replayed all four units with walk.js at 1366x768 and g8-words/ws9 at 390x844 (no page errors, Let's start above the fold everywhere); read the changed fields and the rebuilt Snowline rows (rule, sort, fit, rhyme, read) for G6U5, G6U13, G7U14, G8U9.",
+    "units": [
+      {
+        "unit": "g6-words/ws5",
+        "game": "G6U5",
+        "scores": {
+          "answers": 5,
+          "words": 5,
+          "teach": 5,
+          "feel": 4,
+          "pair": 5
+        },
+        "pass": true,
+        "checked": [
+          "Watch me notes now say vis can sound like vize (revise) and vid like vide (provide).",
+          "Today picture 2: headphones with 'You hear audio through headphones.' matches.",
+          "Game fit 'He sang at his _ and got into the choir.' has one right choice (audition / vision / visitor)."
+        ],
+        "open": []
+      },
+      {
+        "unit": "g6-words/ws13",
+        "game": "G6U13",
+        "scores": {
+          "answers": 5,
+          "words": 5,
+          "teach": 5,
+          "feel": 4,
+          "pair": 5
+        },
+        "pass": true,
+        "checked": [
+          "Together 2 now builds creative (re, cre, ive, ative) and Together 3 builds positive (ive, itive, ex, pos): each practices the ending Watch me just showed.",
+          "Engine groupOfTeach checks word lists before blanks.",
+          "Today picture 1: safety glasses match 'Protective glasses keep his eyes safe.'",
+          "Game rule: 'Say the family word. Ation gives ative. Ition gives itive. A whole word adds ive.'",
+          "Rhyme row expensive: defensive (decoys expense, active) is on-skill and true."
+        ],
+        "open": []
+      },
+      {
+        "unit": "g7-words/ws14",
+        "game": "G7U14",
+        "scores": {
+          "answers": 5,
+          "words": 5,
+          "teach": 4,
+          "feel": 4,
+          "pair": 5
+        },
+        "pass": true,
+        "checked": [
+          "teach[1] and teach[2] now carry 'Multi means many too: multiply.' and 'Milli means a thousandth: millimeter.'",
+          "Pile label 'kilo, milli' fits its plate.",
+          "Today picture 1: a bowl full of flour matches the kilogram line.",
+          "Game rule now 4 short sentences."
+        ],
+        "open": [
+          "teach 4, not 5: multi and milli are only a spoken note. The boxes on the scene still show poly + gon and kilo + meter, so he never sees multi or milli built before Together asks for them. Optional fix: a second Watch me line that builds multiply and millimeter. Acceptable as is."
+        ]
+      },
+      {
+        "unit": "g8-words/ws9",
+        "game": "G8U9",
+        "scores": {
+          "answers": 1,
+          "words": 5,
+          "teach": 4,
+          "feel": 4,
+          "pair": 4
+        },
+        "pass": false,
+        "checked": [
+          "stationery gone; greenery sorts only to ery; heart has no stationary.",
+          "Pile labels ary / ery / ory fit, also at 390.",
+          "Game rule is now the rule, not the tap line.",
+          "Rhyme dictionary: missionary (decoys diction, factory) is on-skill and true.",
+          "labor / factor why lines say 'is spelled with or'."
+        ],
+        "open": [
+          "TWO RIGHT CHOICES (new, from the greenery swap): game fit row 'The _ on the mountain trip was beautiful.' offers scenery and greenery, and greenery fits too. Fix: v2/app/g8-words/ws9.js SENT.scenery = 'The play had painted ___: a forest and a castle behind the actors.' then rebuild the bank. Also check the row 'The garden is full of _: plants and trees.' (choices greenery, scenery, memory): it is right as is, but the new scenery line keeps the two apart for good.",
+          "teach 4: ordinary and vocabulary still have no family word to say ('like library'); fine for now."
+        ]
+      }
+    ]
+  }
+}

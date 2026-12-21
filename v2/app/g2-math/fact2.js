@@ -12,10 +12,10 @@
 (function () {
   var R = PV.rnd, BG = G1M.big;
   /* the two bridges of fact1 (stand-in scene until order L23-FACTS arrives) */
-  var A = [], B = []; for (var c = 0; c < 10; c++) { A.push([27 + c * 7.2, 43, 0]); B.push([27 + c * 7.2, 62, 1]); }
+  var A = [], B = []; for (var c = 0; c < 10; c++) { A.push([16.8 + c * 5.6, 31, 0]); B.push([16.8 + c * 5.6, 53, 1]); }
   var PLANKS = ['/pics/g2-sky-plank-blue.webp', '/pics/g2-sky-plank-gold.webp'];   /* L23-FACTS-2, -3 */
   var CART = { src: '/pics/game-sky-cart.webp', half: 'left', x: 87, y: 85, w: 17, label: 'the plank cart: take one plank', cue: 'Tap the cart to put a plank.' };
-  var lay = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'plank'; o.slots = A.concat(B); o.pieces = PLANKS; o.size = 7.6; o.pile = CART; return o; };
+  var lay = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'plank'; o.slots = A.concat(B); o.pieces = PLANKS; o.size = 5.8; o.pile = CART; return o; };
   /* a take-away fact that crosses 10: 11 to 18 take 3 to 9, more than the ones on the bottom bridge */
   /* k 'lo': 11 to 14; 'hi': 15 to 18; never a fact the guide showed (14 − 6, 13 − 9) (fresh review 2026-12-20) */
   var cross = function (k) { var u, a, b, t = 0; do { u = k === 'lo' ? R(1, 4) : k === 'hi' ? R(5, 7) : R(1, 7); a = 10 + u; b = R(u + 1, 9); } while ((a === 14 && b === 6 || a === 13 && b === 9) && ++t < 30); return [a, b]; };
@@ -87,7 +87,7 @@
       });
     });
   };
-  var SCENE = { pic: '/pics/game-sky-open-2.webp', alt: 'A gap of clouds between two sky islands. On the far island the villagers wave and call. The broken bridge planks lie by the near ledge.',
+  var SCENE = { pic: '/pics/g2-sky-two-bridges-wide.webp', alt: 'Two broken rope bridges across a gap in the clouds; three men and a boy wave from the far cliff.',
     work: true };   /* the planks he puts and takes are what grows (mistakes.js S1: scene.work) */
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Planks', slots: 20 }, id: 'g2-fact2', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.03', lv: 'A7,S1,S2,FX' }, skill: 'I can take away facts to 20.', builds: 'fact1: add facts to 20', screens: S }); });
 })();
