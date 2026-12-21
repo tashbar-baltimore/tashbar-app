@@ -70,7 +70,7 @@ function buildWords(){
 const endSay = (stars, nb) => { if(window.KKSay) KKSay.speak(nb ? 'A new best! Well done!' : stars===3 ? 'Three stars! Well done!' : 'Well done! Play again?'); };
 /* the Garden's games his lessons have not opened yet: their plaques look locked, and a tap says "Not yet!" where he is (no dead end) */
 function gardenLocked(){ const t=f=>{ try{ return !!f(); }catch(e){ return false; } };
-  return {build:t(()=>buildWords().length<4), pegs:t(()=>pegRound().pool.length<3), trace:t(()=>!traceList().length), race:t(()=>K.raceItems().length<5)}; }
+  return {train:t(()=>trainRounds(trainMet()).length<8), mistake:t(()=>mistakeRounds(trainMet()).length<6), memory:t(()=>memoryPairs().length<4), ends:t(()=>endPairs().length<3), build:t(()=>buildWords().length<4), pegs:t(()=>pegRound().pool.length<3), trace:t(()=>!traceList().length), race:t(()=>K.raceItems().length<5)}; }
 function notYet(t){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>${t}</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; if(window.KKSay) KKSay.speak('Not yet! Your lessons open it.'); }
 function buildPage(){
   const ws=buildWords();
@@ -158,7 +158,7 @@ function pegsPage(){
   const R=pegRound(); Stage.off();
   if(R.pool.length<3){ return notYet(`Which picture? opens once ${hisName()} has learned 3 letters in his lessons.`); }
   let n=0, clean=0; const again=new Set(); Stage.on(); Stage.setCount(0);
-  const one=()=>{ const it=R.qs[n], P=pegFor(it), nek=it.step==='nek', tw=(nek?ntwinsOf(it.neks[0]):twinsOf(it.parts[0]||it.show)).map(t=>t.o);
+  const one=()=>{ handOff(); const it=R.qs[n], P=pegFor(it), nek=it.step==='nek', tw=(nek?ntwinsOf(it.neks[0]):twinsOf(it.parts[0]||it.show)).map(t=>t.o);
     const others=(nek?R.Nk:R.L).filter(x=>pegFor(x).name!==P.name), near=others.filter(x=>tw.includes(nek?x.neks[0]:(x.parts[0]||x.show)));
     const pick=near.concat(others.filter(x=>!near.includes(x)).sort(()=>Math.random()-.5)).slice(0,2);
     const ch=[it].concat(pick).sort(()=>Math.random()-.5); let slip=false;
@@ -167,14 +167,14 @@ function pegsPage(){
      <div class="pchoices">${ch.map((x,k)=>`<button class="pchoice" data-k="${k}"><span class="pegpic">${pegFor(x).svg}</span></button>`).join('')}</div>
      <p class="bhint">Tap its picture.</p></div>
      <div class="row"><button data-go="home">Stop</button></div></section>`;
-    app.querySelectorAll('.pchoice').forEach(b=>b.onclick=()=>{ const x=ch[+b.dataset.k]; if(app.querySelector('.pchoices.resting')) return;
+    app.querySelectorAll('.pchoice').forEach(b=>b.onclick=()=>{ handOff(); const x=ch[+b.dataset.k]; if(app.querySelector('.pchoices.resting')) return;
       if(x===it){ if(!slip) clean++; b.classList.add('right'); Stage.right(app.querySelector('.kid .big'), !slip); Game.Sound.play('sfx-coin-1'); Stage.setCount(clean);
         app.querySelector('.bhint').textContent=P.line; app.querySelectorAll('.pchoice').forEach(c=>c.disabled=true); n++; setTimeout(()=>n<R.qs.length?one():end(), 1600); }
       else { if(!slip && !again.has(it)){ again.add(it); R.qs.push(it); app.querySelector('.hud .top span:last-child').textContent=`${n+1} of ${R.qs.length}`; }   // a miss costs a step: this one comes back at the end (HoS 2026-12-18)
         slip=true; b.disabled=true; b.classList.add('wrongpick'); Game.Sound.play('sfx-pop-1', .35); app.querySelector('.bhint').textContent=`That one is ${pegFor(x).name}. Look again.`;
         const box=app.querySelector('.pchoices'); box.classList.add('resting'); setTimeout(()=>box.classList.remove('resting'), 700); } });
     // his first 3 games: the hand shows the letter, then sweeps the pictures (it does not pick one for him)
-    if(n===0) Stage.demo([[app.querySelector('.kid .big'), 'Look at this one.'], ...[...app.querySelectorAll('.pchoice')].map((b,k)=>[b, k ? '' : 'Which picture goes with it?'])], ()=>{}, ()=>!!app.querySelector('.pegq'), (K.S.pegrevs||[]).length>=3); };
+    if(n===0) Stage.demo([[app.querySelector('.kid .big'), 'Look at this one.'], ...[...app.querySelectorAll('.pchoice')].map((b,k)=>[b, k ? '' : 'Which picture goes with it?'])], ()=>{}, (sec=>()=>sec.isConnected)(app.querySelector('.pegq')), (K.S.pegrevs||[]).length>=3); };   // the hand lives only in this round's screen (GATE 4)
   const end=()=>{ const day=today(), best=Math.max(0,...(K.S.pegrevs||[]).map(b=>b.clean)), nb=clean>best;
     K.S.pegrevs=(K.S.pegrevs||[]).concat([{day,clean,of:R.qs.length}]).slice(-40); save();
     const stars=clean===R.qs.length?3:clean>=R.qs.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
@@ -182,6 +182,127 @@ function pegsPage(){
      <h2>${clean} of ${R.qs.length} on the first try!</h2><ul class="won"><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
      <div class="row"><button class="gold" data-go="pegs">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb); };
   RUN={race:true, stop:()=>{}}; one(); }
+/* The letter train (ONE-COURSE 2026-12-18, from the 2.0 K Kriyah "Alef-Beis Train", docs/kriah/INTO-2.0.md section 3):
+   four cars carry letters he has met, in Alef-Beis order; one car is empty and he taps the letter that belongs in it.
+   Solo: a computer can check the order without listening, so it is a warm-up only: it never counts as reading and never moves him up.
+   Only letters the course taught before today (the course meets them in order, so they are always the start of the Alef-Beis). */
+const TRAIN_ORDER = ['א','בּ','ג','ד','ה','ו','ז','ח','ט','י','כּ','ל','מ','נ','ס','ע','פּ','צ','ק','ר','שׁ','תּ'];
+const handOff = () => { document.querySelectorAll('.kkhand').forEach(h=>h.remove()); document.querySelectorAll('.kkshown').forEach(e=>e.classList.remove('kkshown')); };   // his tap (or a new round) ends the showing hand, so it never eats his next tap
+function trainMet(){ const G=gardenKnown(); return G ? TRAIN_ORDER.filter(c=>gardenShows(G, c)) : TRAIN_ORDER.filter(c=>K.BANK.some(i=>i.step==='let'&&i.show===c&&K.S.items[i.id]&&K.S.items[i.id].h.length)); }
+function trainRounds(met){   // 8 rounds; the empty car moves along the train; choices: the right one, its neighbours or a look-alike he has met
+  const out=[], n=met.length, used=new Set(); if(n<4) return out;
+  for(let r=0; r<8; r++){ const s=Math.round(r*(n-4)/7), cars=met.slice(s, s+4), tries=[3,1,2,0].map((_,k)=>[3,1,2,0][(r+k)%4]), gap=tries.find(g=>!used.has(cars[g]))??tries[0], want=cars[gap]; used.add(want);
+    const tw=twinsOf(want).map(x=>x.o).filter(o=>met.includes(o)), near=[met[s+4], met[s-1]].filter(x=>x&&!cars.includes(x));
+    const pick=[...new Set(tw.concat(near, met.filter(x=>x!==want&&!cars.includes(x)).reverse()))].filter(x=>x!==want).slice(0,2);
+    if(pick.length<2) pick.push(...cars.filter(x=>x!==want&&!pick.includes(x)).slice(0,2-pick.length));
+    out.push({cars, gap, want, ch:(a=>a.slice(r%3).concat(a.slice(0,r%3)))([want].concat(pick))}); }   // the right one moves place round by round
+  return out; }
+function trainPage(){
+  const met=trainMet(), R=trainRounds(met); Stage.off();
+  if(R.length<8){ return notYet(`The letter train opens once ${hisName()} has learned 4 letters in his lessons.`); }
+  let n=0, clean=0; Stage.on(); Stage.setCount(0); if(window.KKSay) KKSay.speak('Fix the train! Which letter goes in the empty car?');
+  const one=()=>{ handOff(); const q=R[n]; let slip=false; const ch=q.ch;
+    app.innerHTML=`<section class="panel run trainq"><div class="hud"><div class="top"><span>The letter train</span><span>${n+1} of ${R.length}</span></div></div>
+     <div class="kid"><div class="train" dir="rtl">${q.cars.map((c,k)=>`<span class="tcar${k===q.gap?' gap':''}">${k===q.gap?'':`<bdi class="hx">${esc(c)}</bdi>`}</span>`).join('')}<span class="tengine" aria-hidden="true"></span></div>
+     <div class="pchoices">${ch.map((c,k)=>`<button class="pchoice tchoice" data-k="${k}"><bdi class="hx">${esc(c)}</bdi></button>`).join('')}</div>
+     <p class="bhint">Which letter goes in the empty car?</p></div>
+     <div class="row"><button data-go="home">Stop</button></div></section>`;
+    app.querySelectorAll('.tchoice').forEach(b=>b.onclick=()=>{ handOff(); const x=ch[+b.dataset.k]; if(app.querySelector('.pchoices.resting')) return;
+      if(x===q.want){ if(!slip) clean++; const car=app.querySelector('.tcar.gap'); car.innerHTML=`<bdi class="hx">${esc(x)}</bdi>`; car.classList.add('in');
+        b.classList.add('right'); Stage.right(car, !slip); Game.Sound.play('sfx-coin-1'); Stage.setCount(clean);
+        app.querySelectorAll('.tchoice').forEach(c=>c.disabled=true); n++; setTimeout(()=>n<R.length?one():end(), 1300); }
+      else { slip=true; b.disabled=true; b.classList.add('wrongpick'); Game.Sound.play('sfx-pop-1', .35); app.querySelector('.bhint').textContent='Look at the cars on each side. Try again.';
+        const box=app.querySelector('.pchoices'); box.classList.add('resting'); setTimeout(()=>box.classList.remove('resting'), 700); } });
+    if(n===0) Stage.demo([[app.querySelector('.tcar.gap'), 'This car is empty.'], [app.querySelector('.tchoice'), 'Which letter goes in it?']], ()=>{}, (sec=>()=>sec.isConnected)(app.querySelector('.trainq')), (K.S.trains||[]).length>=3); };
+  const end=()=>{ const day=today(), best=Math.max(0,...(K.S.trains||[]).map(b=>b.clean)), nb=clean>best;
+    K.S.trains=(K.S.trains||[]).concat([{day,clean,of:R.length}]).slice(-40); save();
+    const stars=clean===R.length?3:clean>=R.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
+    app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
+     <h2>${clean} of ${R.length} on the first try!</h2><ul class="won"><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
+     <div class="row"><button class="gold" data-go="train">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb); };
+  RUN={race:true, stop:()=>{}}; one(); }
+/* Find the mistake (ONE-COURSE 2026-12-18, from the 2.0 K Kriyah "Find the Mistake", docs/kriah/INTO-2.0.md section 3):
+   Yaakov built a letter train and one car is wrong: a look-alike in its place (ד for ר, ב with no dot) or a letter out of order.
+   He taps the wrong car, then picks the right letter for it. The 2.0 game had the computer say the letter's name; here nothing Hebrew
+   is said (decided: the machine never says Hebrew), he sees it. Solo, a warm-up only: it never counts and never moves him up. */
+function mistakeRounds(met){
+  const G=gardenKnown(), knows=c=>G ? gardenShows(G, c) : met.includes(c), out=[], n=met.length; if(n<4) return out;
+  for(let r=0; r<6; r++){ const s=Math.round(r*(n-4)/5), cars=met.slice(s, s+4), at=[2,0,3,1,2,1][r];
+    const tw=twinsOf(cars[at]).map(x=>x).find(x=>knows(x.o) && !cars.includes(x.o));
+    const bad=tw ? tw.o : met.find((c,k)=>Math.abs(k-(s+at))>1 && !cars.includes(c));
+    if(!bad) continue;
+    const other=met.find(c=>c!==cars[at] && c!==bad && !cars.includes(c)) || cars[(at+1)%4];
+    out.push({cars, at, bad, want:cars[at], cue:tw ? tw.cue : '', ch:(a=>a.slice(r%3).concat(a.slice(0,r%3)))([cars[at], bad, other])}); }
+  return out; }
+function mistakePage(){
+  const R=mistakeRounds(trainMet()); Stage.off();
+  if(R.length<6){ return notYet(`Find the mistake opens once ${hisName()} has learned 4 letters in his lessons.`); }
+  let n=0, clean=0; Stage.on(); Stage.setCount(0); if(window.KKSay) KKSay.speak('Yaakov made a mistake on his train. Find it!');
+  const one=()=>{ handOff(); const q=R[n]; let slip=false, found=false;
+    app.innerHTML=`<section class="panel run trainq mistakeq"><div class="hud"><div class="top"><span>Find the mistake</span><span>${n+1} of ${R.length}</span></div></div>
+     <div class="kid"><div class="tbuilder"><img alt="" src="art/kkriyah-yaakov-think.webp"></div>
+     <div class="train" dir="rtl">${q.cars.map((c,k)=>`<button class="tcar" data-k="${k}"><bdi class="hx">${esc(k===q.at?q.bad:c)}</bdi></button>`).join('')}<span class="tengine" aria-hidden="true"></span></div>
+     <div class="pchoices" hidden>${q.ch.map((c,k)=>`<button class="pchoice tchoice" data-k="${k}"><bdi class="hx">${esc(c)}</bdi></button>`).join('')}</div>
+     <p class="bhint">Tap the car that is wrong.</p></div>
+     <div class="row"><button data-go="home">Stop</button></div></section>`;
+    const hint=t=>{ app.querySelector('.bhint').textContent=t; };
+    app.querySelectorAll('.tcar').forEach(b=>b.onclick=()=>{ handOff(); if(found) return; const k=+b.dataset.k;
+      if(k===q.at){ found=true; b.classList.add('gap','wrongcar'); app.querySelector('.pchoices').hidden=false; hint(q.cue ? 'Yes! '+q.cue+' Now pick the right letter.' : 'Yes! It is out of order. Now pick the right letter.');
+        if(window.KKSay) KKSay.speak('Yes! Now pick the right letter.'); }
+      else { slip=true; b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'), 500); Game.Sound.play('sfx-pop-1', .35); hint('That car is right. Look again.'); } });
+    app.querySelectorAll('.tchoice').forEach(b=>b.onclick=()=>{ handOff(); const x=q.ch[+b.dataset.k]; if(app.querySelector('.pchoices.resting')) return;
+      if(x===q.want){ if(!slip) clean++; const car=app.querySelector('.tcar.wrongcar'); car.innerHTML=`<bdi class="hx">${esc(x)}</bdi>`; car.classList.remove('gap','wrongcar'); car.classList.add('in');
+        b.classList.add('right'); Stage.right(car, !slip); Game.Sound.play('sfx-coin-1'); Stage.setCount(clean);
+        app.querySelectorAll('.tchoice,.tcar').forEach(c=>c.disabled=true); n++; setTimeout(()=>n<R.length?one():end(), 1300); }
+      else { slip=true; b.disabled=true; b.classList.add('wrongpick'); Game.Sound.play('sfx-pop-1', .35); hint('Look at the cars on each side. Try again.');
+        const box=app.querySelector('.pchoices'); box.classList.add('resting'); setTimeout(()=>box.classList.remove('resting'), 700); } });
+    if(n===0) Stage.demo([[app.querySelector('.tbuilder img'), 'One car is wrong.'], [app.querySelector('.tcar'), 'Tap the car that is wrong.']], ()=>{}, (sec=>()=>sec.isConnected)(app.querySelector('.mistakeq')), (K.S.mistakes||[]).length>=3); };
+  const end=()=>{ const day=today(), best=Math.max(0,...(K.S.mistakes||[]).map(b=>b.clean)), nb=clean>best;
+    K.S.mistakes=(K.S.mistakes||[]).concat([{day,clean,of:R.length}]).slice(-40); save();
+    const stars=clean===R.length?3:clean>=R.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
+    app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
+     <h2>${clean} of ${R.length} on the first try!</h2><ul class="won"><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
+     <div class="row"><button class="gold" data-go="mistake">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb); };
+  RUN={race:true, stop:()=>{}}; one(); }
+/* Memory match (ONE-COURSE 2026-12-18, from the 2.0 K Kriyah "Memory Match", docs/kriah/INTO-2.0.md section 3): cards lie face down;
+   he turns two at a time and pairs each letter with ITS memory picture (Kingdom's one picture for that letter, pegs.js; the 2.0 game
+   paired an English word's first sound). 4 pairs of letters taught before today, his slipping letters and mix-ups first (pegRound).
+   After two misses in a row, the partner of the card he just turned glows. Solo, a warm-up only: it never counts. */
+function memoryPairs(){ const R=pegRound(), seen=new Set(), out=[];
+  for(const it of R.qs.concat(R.L)){ if(it.step!=='let') continue; const P=pegFor(it); if(!P || seen.has(P.name)) continue; seen.add(P.name); out.push({show:it.show, P}); if(out.length===4) break; }
+  return out; }
+/* End partners (ONE-COURSE, from the 2.0 K Kriyah "Partner Match", Unit 9): the same cards, each letter with its end form
+   (כ ך, מ ם, נ ן, פ ף, צ ץ), only end letters his lessons taught. 3 pairs or more. */
+const ENDS = [['כ','ך'],['מ','ם'],['נ','ן'],['פ','ף'],['צ','ץ']];
+function endPairs(){ const G=gardenKnown(), knows=c=>G ? gardenShows(G, c) : K.BANK.some(i=>i.show===c&&K.S.items[i.id]&&K.S.items[i.id].h.length);
+  return ENDS.filter(([a,b])=>knows(a)&&knows(b)).slice(-4).map(([a,b])=>({show:a, end:b})); }
+function memoryPage(mode){
+  const ends=mode==='ends', pairs=ends ? endPairs() : memoryPairs(), np=pairs.length; Stage.off();
+  if(np<(ends?3:4)){ return notYet(ends ? `End partners opens once ${hisName()} has learned 3 end letters in his lessons.` : `Memory match opens once ${hisName()} has learned 4 letters in his lessons.`); }
+  const order=(np===3?[0,3,4,1,2,5]:[0,5,2,7,4,1,6,3]), cards=order.map(k=>({pair:k>>1, pic:!!(k&1)}));   // fixed places, the two halves of each pair apart
+  let open=[], moves=0, found=0, misses=0, lock=false; Stage.on(); Stage.setCount(0); if(window.KKSay) KKSay.speak(ends ? 'Find the partners! A letter and its end letter.' : 'Find the pairs! A letter and its picture.');
+  app.innerHTML=`<section class="panel run memq${ends?' endq':''}"><div class="hud"><div class="top"><span>${ends?'End partners':'Memory match'}</span><span class="mmoves">0 turns</span></div></div>
+   <div class="kid"><div class="mgrid" style="--cols:${np===3?3:4}">${cards.map((c,k)=>`<button class="mcard" data-k="${k}" aria-label="card ${k+1}"><span class="mback"></span><span class="mface">${c.pic?(ends?`<bdi class="hx">${esc(pairs[c.pair].end)}</bdi>`:`<span class="pegpic">${pairs[c.pair].P.svg}</span>`):`<bdi class="hx">${esc(pairs[c.pair].show)}</bdi>`}</span></button>`).join('')}</div>
+   <p class="bhint">${ends?'Turn two cards. Find a letter and its end letter.':'Turn two cards. Find a letter and its picture.'}</p></div>
+   <div class="row"><button data-go="home">Stop</button></div></section>`;
+  const el=k=>app.querySelector(`.mcard[data-k="${k}"]`), hint=t=>{ app.querySelector('.bhint').textContent=t; };
+  app.querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{ handOff(); const k=+b.dataset.k; if(lock || b.classList.contains('up')) return;
+    app.querySelectorAll('.mcard.glow').forEach(x=>x.classList.remove('glow'));
+    b.classList.add('up'); open.push(k); Game.Sound.play('sfx-pop-1', .25); if(open.length<2) return;
+    moves++; app.querySelector('.mmoves').textContent=moves+(moves===1?' turn':' turns'); const [a,c]=open; open=[];
+    if(cards[a].pair===cards[c].pair){ misses=0; found++; [a,c].forEach(x=>el(x).classList.add('done')); Stage.right(el(c), true); Game.Sound.play('sfx-coin-1'); Stage.setCount(found);
+      hint(ends ? 'Partners! The end letter goes at the end of a word.' : (pairs[cards[a].pair].P.line || 'A pair!')); if(found===np) setTimeout(end, 1300); }
+    else { misses++; lock=true; Game.Sound.play('sfx-pop-1', .35); hint('Not a pair. Look, then try again.');
+      setTimeout(()=>{ [a,c].forEach(x=>el(x).classList.remove('up')); lock=false;
+        if(misses>=2){ const partner=cards.findIndex((x,j)=>j!==c && x.pair===cards[c].pair); el(partner).classList.add('glow'); hint('Look! Its partner glows.'); } }, 1100); } });
+  Stage.demo([[el(0), 'Tap a card.'], [el(1), 'Find its partner.']], ()=>{}, (sec=>()=>sec.isConnected && !sec.querySelector('.mcard.up'))(app.querySelector('.memq')), (K.S.memories||[]).length>=3);
+  const end=()=>{ const day=today(), best=Math.min(99,...(K.S.memories||[]).filter(b=>(b.mode||'pics')===(mode||'pics')).map(b=>b.moves)), nb=moves<best;
+    K.S.memories=(K.S.memories||[]).concat([{day,moves,mode:mode||'pics'}]).slice(-40); save();
+    const stars=moves<=np+2?3:moves<=np+5?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
+    app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
+     <h2>${np} pairs in ${moves} turns!</h2><ul class="won"><li>&#9733; ${nb&&best<99?`A new best: <b>${moves}</b> turns!`:best<99?`Your best: ${Math.min(best,moves)} turns`:'Play again to beat it!'}</li></ul>
+     <div class="row"><button class="gold" data-go="${ends?'ends':'memory'}">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb&&best<99); };
+  RUN={race:true, stop:()=>{}}; }
 /* Trace it (the Warm-up Garden, BLUEPRINT: "tracing"): he traces 3 letters with his finger, 3 times each, beside each one's memory picture.
    Fed by the one record: his slipping letters first, then those read right once, then the look-alikes he mixes up, then his newest.
    Only letters the course taught before today. A warm-up: it never writes the record and never moves him up. */

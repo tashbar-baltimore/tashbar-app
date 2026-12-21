@@ -288,6 +288,36 @@ ul.flags li{margin:6px 0}
 .pchoice .pegpic{display:block;width:100%;height:100%;border:0;padding:0;background:none}.pchoice .pegpic svg{width:100%;height:100%;display:block}
 .pchoice.right{outline:5px solid #e0b000}
 .pchoice.wrongpick{opacity:.35}
+/* the letter train (ONE-COURSE): four cars right to left, the engine at the right end; the Hebrew is the biggest, darkest thing */
+.trainq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
+.train{display:flex;justify-content:center;align-items:flex-end;gap:min(1.6vw,12px);margin:14px auto 6px;padding-bottom:14px;background:linear-gradient(transparent calc(100% - 6px),#6b4a2b calc(100% - 6px))}
+.tengine{width:min(16vw,96px);height:min(16vw,96px);background:url(art/kkriyah-toytrain.webp) center/contain no-repeat;transform:scaleX(-1)}
+.tcar{display:grid;place-items:center;width:min(18vw,120px);height:min(18vw,120px);border-radius:16px 16px 10px 10px;background:#fffdf6;border:4px solid #c0392b;box-shadow:inset 0 -10px 0 #f3d6a2,0 8px 0 -2px #333;font-size:min(12vw,78px);color:#14213d;line-height:1}
+.tcar.gap{border-style:dashed;background:rgba(255,255,255,.55)}
+.tcar.in{animation:tcarin .4s ease}
+@keyframes tcarin{from{transform:translateY(-18px) scale(1.15)}to{transform:none}}
+.tchoice{font-size:min(14vw,92px);color:#14213d;display:grid;place-items:center;line-height:1}
+@media (max-width:600px){.trainq .train{margin-top:64px}}
+/* memory match (ONE-COURSE): 8 cards, 4 across; a turned card shows its letter (biggest, darkest) or its memory picture */
+.memq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
+.mgrid{display:grid;grid-template-columns:repeat(var(--cols,4),min(20vw,140px));gap:min(2.4vw,16px);justify-content:center;margin:12px auto}
+.mcard{position:relative;width:min(20vw,140px);height:min(20vw,140px);min-height:0;padding:0;border:0;background:none;perspective:600px}
+.mcard .mback,.mcard .mface{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;transition:transform .35s}
+.mcard .mback{background:linear-gradient(135deg,#4f8dff,#8a5cff);box-shadow:inset 0 0 0 4px #fff8,0 6px 0 -2px #0003}
+.mcard .mback::after{content:'\2605';color:#ffd34d;font-size:min(8vw,52px)}
+.mcard .mface{background:#fffdf6;transform:rotateY(180deg);font-size:min(13vw,86px);color:#14213d;line-height:1;font-weight:400;border:3px solid #e8dcc0}
+.mcard .mface .pegpic{width:96%;height:96%;display:block;padding:0;border:0;background:none}.mcard .mface .pegpic svg{width:100%;height:100%}
+.mcard.up .mback{transform:rotateY(180deg)}.mcard.up .mface{transform:none}
+.mcard.done .mface{border-color:#e0b000;box-shadow:0 0 0 4px #ffd34d88}
+.mcard.glow .mback{box-shadow:0 0 0 5px #ffd34d,0 0 24px #ffd34d}
+@media (max-width:600px){.memq .mgrid{margin-top:64px}}
+.mistakeq .tcar{cursor:pointer;padding:0;min-height:0;box-sizing:border-box;font-weight:400;font-size:min(12vw,78px)}
+.mistakeq .pchoices[hidden]{display:none}
+.mistakeq .tcar.wrongcar{border-color:#e0b000;color:#9aa3b5;text-decoration:line-through}
+.mistakeq .tcar.shake{animation:tshake .4s}
+@keyframes tshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tbuilder{display:flex;justify-content:center;margin-top:6px}.tbuilder img{height:min(18vh,120px)}
+@media (max-width:600px){.mistakeq .train{margin-top:12px}.trainq .tcar{width:18vw;height:18vw;border-width:3px}.trainq .tengine{width:14vw;height:14vw}.trainq .train{gap:1.4vw}}   /* the phone: below the treasure chest at the top right */
 .pegq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
 .pegq .big{font-size:clamp(70px,14vw,130px)}
 
@@ -781,6 +811,37 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 .kkfront .qlamp{all:unset;position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;pointer-events:auto;cursor:pointer}
 .kkfront .qlamp:hover,.kkfront .qlamp:focus-visible{box-shadow:0 0 0 2px #ffe08a99,0 0 18px #ffd34d88}
 .kkfront .qlamp[hidden]{display:none}
+/* HoS 2026-12-20: a moment to look (quest.js look): the cards, the banner and the stand's lip step aside; the room and its teaching pieces stay */
+.kkfront.inroom .qstage,.kkfront.inroom .qbanner,.kkfront.inroom .qgo{transition:opacity .6s ease}
+.kkfront.inroom.roomlook .qstage,.kkfront.inroom.roomlook .qbanner,.kkfront.inroom.roomlook .qgo,.kkfront.inroom.roomlook .qlip{opacity:0}
+body:has(.kkfront.roomlook) .kkroompic .kkrp.wait>.kkrh{filter:none}body:has(.kkfront.roomlook) .kkroompic .kkrl:not(.on){opacity:1}   /* the room bright again while he looks (CLEAR-3 dims it while he reads) */
+/* the room teaches its land (teach.js, seat ROOMS-ART, HoS 2026-12-20): a letter on a shield, set by code; under it a nekudah as a real object of its shape */
+.kkfront .kkteach{position:absolute;inset:0;pointer-events:none;z-index:2}
+.kkfront .kkt{position:absolute;width:var(--s,90px);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.kkfront .kkt[hidden]{display:none}
+.kkfront .kkts,.kkfront .kkto{all:unset;pointer-events:auto;cursor:pointer;display:block;position:relative;-webkit-tap-highlight-color:transparent}
+.kkfront .kkts{width:100%;aspect-ratio:1;filter:drop-shadow(0 6px 8px #000a)}
+.kkfront .kkts img{position:absolute;left:-31.4%;top:-32.7%;width:169%;height:165.7%;max-width:none}   /* the picture has a wide clear edge: the button is the disc itself */
+.kkfront .kkts b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 calc(var(--s,90px)*.5)/1 "Noto Serif Hebrew",serif;color:#1d2847;text-shadow:0 1px 0 #fff8,0 -1px 0 #0003;padding-bottom:6%}
+.kkfront .kkt.print .kkts b{padding-bottom:16%}
+.kkfront .kkto{width:88%;margin-top:2%;filter:drop-shadow(0 4px 5px #0009) drop-shadow(0 0 1px #000)}
+.kkfront .kkto svg{display:block;width:100%;height:auto}
+.kkfront .kkto.chirik{width:38%}.kkfront .kkto.sheva{width:34%}
+.kkfront .kkto.cholam{position:absolute;width:30%;left:-6%;top:-18%;margin:0;filter:drop-shadow(0 0 8px #cfe0ffcc)}
+.kkfront .kkts.painted img{left:0;top:0;width:100%;height:100%}   /* KRIAH-ROOMS-3: each land's own shield, cropped to its rim */
+.kkfront .kkt.dark .kkts b{color:#f8e9c8;text-shadow:0 2px 3px #000c}
+.kkfront .kkt.word .kkts b{font-weight:600;padding-bottom:3%}
+.kkfront .kkto.painted img{display:block;width:100%;height:auto}
+.kkfront .kkto.sheva.painted{width:18%}.kkfront .kkto.chirik.painted{width:34%}.kkfront .kkto.cholam.painted{width:32%}
+.kkfront .kktw{all:unset;pointer-events:auto;cursor:pointer;position:absolute;left:94%;top:18%;width:62%;filter:drop-shadow(0 5px 6px #000a);-webkit-tap-highlight-color:transparent}
+.kkfront .kkt.flip .kktw{left:auto;right:94%}.kkfront .kktw[hidden]{display:none}
+.kkfront .kktw img{display:block;width:100%;height:auto;max-height:calc(var(--s,90px)*.85);object-fit:contain}
+.kkfront .kktw:focus-visible{outline:3px solid #ffffffcc;outline-offset:3px;border-radius:12px}
+.kkfront .kktw.hi{animation:kkthop .7s cubic-bezier(.2,1.6,.4,1)}
+.kkfront .kkts:focus-visible,.kkfront .kkto:focus-visible{outline:3px solid #ffffffcc;outline-offset:3px;border-radius:12px}
+.kkfront .kkt.hi .kkts,.kkfront .kkto.hi{animation:kkthop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes kkthop{0%{transform:none}35%{transform:translateY(-10%) scale(1.08)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.kkfront .kkt.hi .kkts,.kkfront .kkto.hi{animation:none}}
 
 /* the courtyard's floating objects (gate.js iconDock, seat ROOMS-STAGE): a curved row on a phone, each object bobbing over its plate */
 .kkdock.kkicons{align-items:flex-end;flex-wrap:wrap}.kkdock.kkicons .main{flex:1 1 100%}
@@ -880,6 +941,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 @media (max-width:600px){.kkplaque .kkpic{width:46px;height:32px;margin-bottom:2px}}
 /* HOS-1218-7: one path. A shut door wears a lock and steps back; a tap on it makes the gold door call him */
 .kkshut{filter:saturate(.45) brightness(.82)}
+.kkdoors3 .kkdoor.kkshut{visibility:hidden;pointer-events:none}   /* CLEAR (SHIP 12-18): before his lesson a shut side door is part of the painting on a wide screen too, as on a phone; the gold door is his one way */
 .kkplaque.kkshut:hover{transform:none;box-shadow:none}
 .kklock{position:absolute;top:-8px;right:-8px;font-style:normal;font-size:18px;line-height:1;background:#1c2340;border:2px solid #fff3b0;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;box-shadow:0 2px 6px #0008}
 .kkdock .kkplaque{position:relative}
@@ -909,7 +971,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkri.kklocked .kkrimg{filter:grayscale(.7) brightness(.75) drop-shadow(0 10px 12px #0009)}
 .kkrarrow{all:unset;position:absolute;top:calc(58% + var(--sz) * .62);width:44px;height:44px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;background:#ffffff22;border:1px solid #ffffff66;color:#fff;font:700 30px/1 Nunito,sans-serif;cursor:pointer;z-index:40;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .kkrarrow.l{left:max(8px,calc(50% - var(--sz) * 1.55))}.kkrarrow.r{right:max(8px,calc(50% - var(--sz) * 1.55))}   /* beside the front one's name, never on an icon */.kkrarrow span{margin-top:-4px}
-.kkringback{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;z-index:7;min-height:52px;white-space:nowrap}
+.kkringback{position:absolute;left:50%;translate:-50% 0;bottom:16px;z-index:7;min-height:52px;white-space:nowrap}   /* SHIP 12-18: centred with translate, so the plaque hover (transform) no longer jumps it half off the screen from under his mouse */
 @media (prefers-reduced-motion:reduce){.kkrimg{animation:none}}
 .kkri.kkshake .kkrimg{animation:kkrno .35s}   /* a locked game: the picture shakes "no" (the ring's own transform stays) */
 @keyframes kkrno{25%{translate:-6px 0}75%{translate:6px 0}}
@@ -948,3 +1010,91 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 @keyframes kkcallplate{50%{transform:translateX(-50%) scale(1.14);box-shadow:0 0 0 5px #fff6c8,0 0 56px 20px #ffe58a}}
 @media (prefers-reduced-motion:reduce){.kkdoor.kkgold::after,.kkdoor.kkgold::before{animation:none}.kkdoor.kkopening .kkhang,.kkdoor.kkopening::before{animation:none}}
 .kkdoors3{z-index:3}   /* CLEAR-1: the plates sit above the sparkle layer (.kkfx), so no drop of light ever covers a letter; the General's words (.kkfront, later) stay on top */
+
+/* CLEAR-2 (phone courtyard): the gold sign hangs under the fountain (gate.js hangDock); before his lesson it is alone, its line says where
+   the lesson ends; a shut door is part of the painting, not a button; the places rise onto the ring the day they open */
+@media (max-aspect-ratio:1599/1000){
+ .kkdoors3 .kkdoor:not(.kkgold){visibility:hidden;pointer-events:none}   /* the side doors are the painting: on a narrow screen the places are the ring under the gold sign */
+ .kkdock.kkalone .kkplaque:not(.main){display:none}
+ .kkdock.kknear{will-change:transform}
+ .kkdock.kknear .main{order:0}.kkdock.kknear .kkring.kkplaces{order:1;height:min(210px,25vh)}.kkdock.kknear .kkring.kkplaces .kkri{top:60%}
+ .kkdock.kknear .kkri::after{content:"";position:absolute;left:18%;right:18%;top:calc(var(--sz) * .96);height:calc(var(--sz) * .14);border-radius:50%;background:radial-gradient(#000a,#0000 70%);z-index:-1}   /* each place stands over its own shadow on the floor: an object in the courtyard, not a sticker */
+ .kkdock.kknear .main::before{content:"";position:absolute;left:50%;top:-14px;height:14px;border-left:3px solid #d9b45a;transform:translateX(-50%)}}
+.kkplaque .kkthen{display:block;margin-top:2px;font-size:15px;font-weight:800;color:#3d2800}
+.kkring.kkrise .kkri{animation:kkringrise .9s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(.9s + var(--n,0) * .16s)}
+@keyframes kkringrise{from{opacity:0;translate:0 40px;scale:.6}}
+@media (prefers-reduced-motion:reduce){.kkring.kkrise .kkri{animation:none}}
+@media (max-aspect-ratio:3/4){.kkdock.kkalone{top:calc(74vh - 64px);bottom:auto}}   /* the picture courtyard (no 3D): the sign alone hangs at the foot of the painting, not across the dark band */
+@media (max-aspect-ratio:3/4) and (min-width:761px){.kkbuddy.court{left:auto;right:3vw}.kkdock.kknear .kkring.kkplaces{width:min(100%,380px);align-self:center}}   /* a tall tablet: Yanky stands clear of the places */
+/* CLEAR-3, lesson 1's first minute: each new one comes onto the stand as the General names it, its memory picture big above it */
+.qtoday .qtile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 10px 6px;border-radius:22px;background:#fffdf5;box-shadow:inset 0 0 0 3px #e9d7a6;
+ opacity:0;transform:translateY(26px) scale(.8);transition:opacity .45s,transform .6s cubic-bezier(.2,1.5,.4,1),box-shadow .6s}
+.qtoday .qtile.on{opacity:1;transform:none;box-shadow:inset 0 0 0 3px #e9d7a6,0 0 0 5px #ffd34d88,0 0 28px #ffd34d99;animation:qtileglow 1.6s ease-out .6s forwards}
+@keyframes qtileglow{to{box-shadow:inset 0 0 0 3px #e9d7a6,0 0 0 0 #ffd34d00,0 0 0 #ffd34d00}}
+.qtoday .qtpic{display:block;width:clamp(96px,11vw,150px);aspect-ratio:1;object-fit:cover;border-radius:16px;box-shadow:0 6px 16px #0004;border:3px solid #fff}
+.qtoday .qtile .qbig.glyph{background:none;box-shadow:none;padding:0;min-width:0;font-size:clamp(84px,10vw,140px);line-height:1.12}
+.qtoday .qtile.nek .qbig{display:grid}.qtoday .qtile.nek .qbig>span{grid-area:1/1}
+.qtoday .qtile.nek .qfull{opacity:0;transform:translateY(-.35em);transition:opacity .35s,transform .5s cubic-bezier(.2,1.5,.4,1)}
+.qtoday .qtile.nek .qbase{color:#1b1206;transition:opacity .35s}
+.qtoday .qtile.nek.landed .qfull{opacity:1;transform:none}.qtoday .qtile.nek.landed .qbase{opacity:0}
+@media (max-width:760px){.qtoday{gap:8px}.qtoday .qtile{padding:8px 6px 4px;border-radius:18px}.qtoday .qtpic{width:84px;border-radius:12px}.qtoday .qtile .qbig.glyph{font-size:78px}}
+@media (prefers-reduced-motion:reduce){.qtoday .qtile{transform:none;transition:opacity .4s}.qtoday .qtile.on{animation:none;box-shadow:inset 0 0 0 3px #e9d7a6}.qtoday .qtile.nek .qfull{transform:none}}
+/* CLEAR-3: "quiet" shown, not only said: a finger to the lips, and the sound waves go out */
+.qshh{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.38em;margin-left:.2em}
+.qshh .w{animation:qshhw 2.4s ease-in-out infinite}.qshh .w2{animation-delay:.15s}.qshh .w3{animation-delay:.3s}
+.qshh .f{transform-origin:28px 58px;animation:qshhf 2.4s ease-in-out infinite}
+@keyframes qshhw{0%,15%{opacity:1}45%,100%{opacity:0}}
+@keyframes qshhf{0%{transform:translateY(10px) rotate(8deg);opacity:.0}25%,100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.qshh .w{animation:none;opacity:.25}.qshh .f{animation:none}}
+/* CLEAR-3: the card is the brightest thing in the room: while he reads, the lights he has not lit yet step back (his lit ones still glow) */
+.kkreading .kkroompic .kkrl:not(.on){opacity:.42;transition:opacity .6s}
+.kkreading .kkroompic .kkrp.wait>.kkrh{filter:brightness(.86);transition:filter .6s}
+.kkroompic .kkrl{transition:opacity .6s}
+/* CLEAR-3: the grown-up's line in a clear band */
+.kkfront.inroom .qadult{padding:12px max(18px,4vw);min-height:54px;background:linear-gradient(#1a0f06ee,#0e0804fa);border-top:2px solid #ffe08a66}
+.qwhat,.kkfront.inroom .qwhat{font-size:18px}
+@media (max-width:760px){.qwhat,.kkfront.inroom .qwhat{font-size:17px}.kkfront.inroom .qadult{padding:10px 12px}}
+.qcard.meet .qbig.glyph{line-height:1.08}
+.qcard.meet .qbig.glyph{line-height:1.08}
+/* CLEAR-3: the meet card gives its height to the picture and the letter (the letter the biggest): the 3 lights sit beside the name */
+.qcard.meet{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:18px;padding-top:14px;padding-bottom:12px}
+.qcard.meet .qmeet,.qcard.meet .qrule{grid-column:1/-1}.qcard.meet .qrule{order:3}
+.qcard.meet .qposter{width:clamp(110px,10vw,150px)}
+.qcard.meet .qname{margin:4px 0;display:flex;align-items:center;gap:.25em;justify-content:center}.qcard.meet .qorbs{margin:4px 0;gap:12px}.qcard.meet .qorb{width:46px;height:46px}
+.qcard.meet .qshh{width:2.3em;height:2.3em;vertical-align:middle;margin:-.4em 0}
+@media (max-width:760px){.qcard.meet{grid-template-columns:auto}.qcard.meet .qposter{width:100px}.qcard.meet .qbig.glyph{font-size:136px}}
+.qtoday .qtpic{width:clamp(92px,8vw,116px)}.qcard.today{padding:16px 20px 14px}.qtoday{gap:12px}   /* narrow enough to stay clear of the General's words */
+/* CLEAR-4 (the first week): the stretch shows Yanky doing the move; the end card's next step stands in its own band; the chest of first-try reads answers a tap */
+.qcard.stretch .qyanky{display:block;height:200px;width:auto;margin:0 auto 4px;filter:drop-shadow(0 6px 10px #0004);animation:kkbob 2.4s ease-in-out infinite}
+@media (min-width:761px){.qcard.stretch{display:flex;align-items:center;gap:22px;text-align:left}.qcard.stretch .qyanky{margin:0;flex:none}.qcard.stretch .qname{max-width:11em;font-size:30px}}
+.qcard.end .qgot{margin-top:4px;color:#8a5a10}
+.qthen{margin:12px -6px 0;padding:10px 14px;border-radius:14px;background:#fff4d6;border:2px solid #e8c56a;font:800 19px/1.3 Nunito,sans-serif;color:#3a2a10}
+.qthen b{color:#7a4a00}
+.qchest{cursor:pointer}
+@media (max-width:760px){.qthen{font-size:17px}.qcard.stretch .qyanky{height:170px}}
+@media (max-width:760px){.kkguide.court .kkscroll.aloud::after{top:auto;bottom:-34px;left:auto;right:10px}}   /* CLEAR-2: on a phone the grown-up's tag hangs under the General's words (above them it covered the top buttons) */
+.kkdock.kknear .kkri:not(.front) .kkrimg{filter:saturate(.5) brightness(.92) drop-shadow(0 10px 12px #0009);transition:filter .5s}   /* CLEAR-2: the places behind are softer (depth): the gold sign stays the one gold thing */
+/* CLEAR-4: in the Warm-up Garden the game in front wears the one gold plate (what to tap); a locked one stays brown */
+.kkgames .kkri.front:not(.kklocked) .kkrname{background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);border-color:#fff3b0;color:#2a1a00;box-shadow:0 0 18px #ffe58a99,0 6px 14px #0008;font-size:19px;padding:6px 18px}
+/* CLEAR-3: on a nekudah's meet card the gold pointer sits in the letter's own space (not a new row), so the memory picture keeps its size */
+.qcard.meet .qbig.glyph.nekpoint{position:relative;line-height:1.2;padding-bottom:.1em}
+.qcard.meet .qbig.glyph.nekpoint::after{position:absolute;left:50%;bottom:0;margin:0;transform:translateX(-50%);border-left-width:.08em;border-right-width:.08em;border-bottom-width:.11em}
+.qcard.meet{padding-left:22px;padding-right:22px}.qcard.meet .qorb{width:42px;height:42px}.qcard.meet .qorbs{gap:10px}
+@media (min-width:761px){.qcard.meet .qposter{min-width:100px}}   /* the picture never smaller than he can point into (the Kometz's little T) */
+/* CLEAR-3 (FOR CLEAR-4/6): once the beats have joined into the whole word, the faded beats are gone, not left lying under the word */
+.qcard.model.joined .qpart{visibility:hidden;transition:transform .8s cubic-bezier(.5,0,.3,1),gap .8s,opacity .2s .65s,visibility 0s .86s}
+@media (prefers-reduced-motion:reduce){.qcard.model.joined .qpart{transition:visibility 0s .3s,opacity .3s}}
+/* CLEAR-2 (with CLEAR-4): after today's lesson the Garden is the one gold thing; the lesson door is quiet, "Next time" */
+.kkplayed .kkdock .kkplaque.main.quiet{min-height:0;padding:6px 16px;font-size:17px}.kkplayed .kkdock .kkplaque.main.quiet .kkheb{color:#fff;font-size:1.2em}
+.kkplaque .kknext,.kkhang .kknext{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.kkplayed .kkring.kkplaces .kkri.front .kkrname{background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);border-color:#fff3b0;color:#2a1a00;box-shadow:0 0 18px #ffe58a99,0 6px 14px #0008}
+.kkplayed .kkdoors3 .kkgold .kkhang{background:#1c2340dd;color:#fff;border-color:#ffffff77;box-shadow:0 .4em 1em #0008;font-size:1.2em}.kkplayed .kkdoors3 .kkgold .kkhang .kkheb{color:#fff}
+.kkplayed .kkdoor[data-door=garden] .kkhang{background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);color:#2a1a00;border-color:#fff3b0;box-shadow:0 0 1.2em .3em #ffe58a99,0 .6em 1.4em #0009;font-size:1.3em}
+.kkplayed .kkplaque.quiet .kknext,.kkplayed .kkdoors3 .kkgold .kkhang .kknext{color:#ffe9a8;opacity:1}
+@media (max-width:400px){.kktop .kkglass{padding:4px 7px;font-size:11.5px}.kktop{column-gap:4px;padding-right:52px}.kktop .rank{font-size:11px;padding:2px 6px}}   /* CLEAR-2: a small phone keeps the top row on one line (it wrapped under the General) */
+/* Part B names under the letters (quest.js named): aloud shows them, whisper fades them (a tap brings them back), think hides them */
+.qnames .qw{display:inline-flex;gap:.06em;align-items:flex-start}
+.qnames .qcl{display:inline-flex;flex-direction:column;align-items:center;cursor:default}
+.qnames .qnm{font-family:"Nunito",system-ui,sans-serif;font-size:clamp(12px,1.2vw,16px);line-height:1.1;font-weight:700;color:#7a5410;width:min-content;padding:0 .15em;margin-top:-.2em;transition:opacity .35s}
+.qnames.whisper .qcl{cursor:pointer}.qnames.whisper .qnm{opacity:.12}.qnames.whisper .qcl.shown .qnm{opacity:1}
+.qnames.think .qnm{visibility:hidden}

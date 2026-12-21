@@ -81,8 +81,10 @@ assert.ok(!sh.find(x=>x.b.id==='adon').open && !sh.find(x=>x.b.id==='shachar').o
   Lib.BOOKS.filter(b=>b.L.some(l=>l.words.some(w=>Lib.analyze(w).needs.includes('katan')))).forEach(b=>{ const at=when(b.id), x=at>0&&Lib.shelfAt(C,at).find(x=>x.b.id===b.id);
     if (x && at <= kat+1 && x.lines.some(l=>l.words.some(w=>Lib.analyze(w).needs.includes('katan')))) { fails++; console.log('FAIL', b.id, 'shows a Kometz Katan word before its lesson'); } });
   ['kometz1','short','garden','many','sukkah'].forEach(id=>{ const at=when(id); if (!(at > 0 && at <= ph)) { fails++; console.log('FAIL', id, 'opens at', at); } });
-  // MORE-READING (2026-12-18): the shelf is never empty for long: a book by lesson 12, one at Pasach, one at Chirik
-  [['moves',12],['clouds',23],['cloud',29],['smallgan',36],['city',39],['lion',54],['every',58]].forEach(([id,want])=>{ const at=when(id); if (at !== want) { fails++; console.log('FAIL', id, 'opens at', at, 'not', want); } });
+  // MORE-READING (2026-12-18): the shelf is never empty for long. PART D MOVE (LADDER 2026-12-20): every word ends open until closed
+  // endings (land 7), so two open books come first (once quiet letters are taught, and once Tzeirei and Segol are met); the closed-word books open with n:closed
+  const id = x => C.SEQ.findIndex(s=>s.id===x)+1;
+  [['open1',id('n:quiet')],['open2',id('n:tzeirei+segol')],['moves',id('n:closed')],['clouds',id('n:closed')],['cloud',id('n:closed')],['smallgan',id('n:closed')],['city',id('n:closed')],['lion',id('n:endpasach')],['every',id('ph:0')]].forEach(([id,want])=>{ const at=when(id); if (at !== want) { fails++; console.log('FAIL', id, 'opens at', at, 'not', want); } });
   console.log('  course shelf:', Lib.BOOKS.map(b=>b.id+'@'+when(b.id)).join(' ')); }
 console.log(fails ? `library: ${fails} problem(s)` : `library: OK (${Lib.BOOKS.length} books, ${words} words, every sound spelled back)`);
 process.exit(fails ? 1 : 0);

@@ -16,6 +16,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    }); await KK.garden(p,'pegs');   // the way a boy comes: courtyard, garden, "Which picture?"
  const NEKS=['Kometz','Pasach','Segol','Tzeirei','Chirik','Cholam','Kubutz','Shuruk']; let nq=0, shot=false;
  for(let q=0;q<20;q++){ await p.waitForSelector('.pegq .pchoice:not([disabled]), .reward'); if(await p.$('.reward')) break;   // a missed one comes back at the end (HoS 2026-12-18), so a round can be longer than 8
+   if(q===1) ok(!await p.$('.kkhand'), vp.width+': the showing hand ended with round 1 (it does not stay to catch his next tap)');   // FIX-PROMPT GATE 4
    const big=(await p.textContent('.pegq .big')).trim(), isNek=big.length>1 && big[0]==='מ'; if(isNek) nq++;
    if(isNek&&!shot){ await p.screenshot({path:out+'/pegnek-'+vp.width+'.png'}); shot=true; }
    const k=await p.$$('.pchoice'); const names=[];

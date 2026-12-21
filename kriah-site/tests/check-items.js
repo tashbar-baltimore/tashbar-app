@@ -3,7 +3,7 @@
 'use strict';
 const C = require('../public/course.js'), I = require('../public/course-items.js').ITEMS, T = require('../tools/item-check.js');
 const {SEQ, need, can, knownAfter} = C;
-let bad = 0; const fail = (id, k, x, why) => { bad++; if(bad<=80) console.log('FAIL', id, k, x ? JSON.stringify(x.show)+' '+JSON.stringify(x.say) : '', '-', why); };
+let bad = 0; const fail = (id, k, x, why) => { bad++; if(bad<=80 || process.env.ALL) console.log('FAIL', id, k, x ? JSON.stringify(x.show)+' '+JSON.stringify(x.say) : '', '-', why); };
 const LISTS = ['ido','wedo','youdo','check','check2'];
 const words = s => s.split(/\s+/).filter(Boolean);
 const NAMES = new Set(Object.values(C.NAME));
@@ -22,6 +22,7 @@ function printed(w){   // a word as a printed page writes it
     if(nv(p.m) || (p.b==='ו' && /[\u05B9\u05BA\u05BC]/.test(p.m) && !/[\u05B0-\u05B8\u05BB]/.test(p.m)) || (p.b==='י' && !p.m && pp && nv(pp.m))) why.push('a bare '+last.b+' at the end after ee, ay, eh, o or oo (a printed page puts a Pasach under it)'); }
   return why; }
 for(let i=0;i<SEQ.length;i++){ const s=SEQ[i], L=I[s.id], K=knownAfter(i);
+  if(s.ear) continue;   // an ears-only lesson (Part D step 1): the grown-up says the words, no page
   if(!L){ fail(s.id,'','','no list'); continue; }
   const siddur = s.u>=8, need8 = siddur ? 4 : 8, need6 = siddur ? 4 : 6;
   if(L.youdo.length<need8) fail(s.id,'youdo',null,'only '+L.youdo.length+' you-do items');
@@ -51,17 +52,21 @@ for(let i=0;i<SEQ.length;i++){ const s=SEQ[i], L=I[s.id], K=knownAfter(i);
   for(const n of (s.ps||[])){ const P = C.PESUKIM.find(p=>p.n===n); if(!P){ fail(s.id,'',null,'no pasuk 1:'+n+' in course.js'); continue; }
     for(const k of ['youdo','check','check2']) if(!L[k].some(x=>x.kind==='line' && C.nfc(x.show)===C.nfc(P.show) && T.same(x.say,P.say))) fail(s.id,k,null,'never reads Bereishis 1:'+n+' whole (as course.js has it)'); }
   // every new thing of the lesson is read in his you-do and in each check
-  for(const t of (s.n||[])){ const uses = x => x.kind==='name'||x.kind==='pick' ? false : words(x.show).some(w=>t==='dagesh'?T.DOUBLE(w):t==='katan'?T.KAT.has(w):need(w).has(t));
+  const lettersOnly = ![...K].some(t=>C.NEK[t]);   // Part A (LADDER.md): the letters alone; naming one or pointing to it is how he shows it
+  for(const t of (s.n||[])){ const uses = x => x.kind==='name' ? lettersOnly && x.show.split(/\s+/).includes(t) : x.kind==='pick' ? lettersOnly && x.answer===t : words(x.show).some(w=>t==='dagesh'?T.DOUBLE(w):t==='katan'?T.KAT.has(w):need(w).has(t));
     for(const k of ['youdo','check','check2']) if(!L[k].some(uses)) fail(s.id,k,null,'never reads the new '+t); }
 }
 // THE BANK: extra items per skill, each readable at that skill's own lesson, printed, sounded, clean, and really holding the skill
 const BANK = require('../public/course-items.js').BANK || {};
+/* Closed endings come in Part D (LADDER land 7), after most beats. A bank item may close a word (בִּב) before then: the system's pool
+   (system.js poolOf) gives an item only once every skill in it is taught, so it waits for Part D. Nothing else may come later. */
+const LATER = new Set(['closed','sheva2','kaf-sheva']), LATER_ID = new Set([...LATER].map(x=>'RU:'+x));
 for(const [id, xs] of Object.entries(BANK)){ const t = C.teachOf(id); if(t<0){ fail(id,'bank',null,'a skill the course does not teach'); continue; }
-  const K = knownAfter(t), seen = new Set();
+  const K = new Set([...knownAfter(t), ...LATER]), seen = new Set();
   for(const x of xs){ if(!x.show || !x.say || !x.kind){ fail(id,'bank',x,'missing show/say/kind'); continue; }
     if(seen.has(x.show)) fail(id,'bank',x,'twice'); seen.add(x.show);
     if(!C.skillsOf(x.show, x.kind).has(id)) fail(id,'bank',x,'does not hold the skill');
-    if([...C.skillsOf(x.show, x.kind)].some(y=>{ const q=C.teachOf(y); return q<0 || q>t; })) fail(id,'bank',x,'holds a skill taught later');
+    if([...C.skillsOf(x.show, x.kind)].some(y=>{ const q=C.teachOf(y); return q<0 || (q>t && !LATER_ID.has(y)); })) fail(id,'bank',x,'holds a skill taught later');
     if(T.NAME_DIVINE.test(T.skel(x.show).replace(/ /g,''))) fail(id,'bank',x,'a holy name');
     for(const w of words(x.show)){ if(!readable(w,K)) fail(id,'bank',x,'uses something not yet taught'); printed(w).forEach(why=>fail(id,'bank',x,why)); }
     if(!T.same(T.sound(x.show), x.say)) fail(id,'bank',x,'sounds like "'+T.sound(x.show)+'"');

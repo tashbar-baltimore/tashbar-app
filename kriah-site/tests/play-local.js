@@ -68,7 +68,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       await lesson(false); }
     ok(mixed, 'the grown-up taps which look-alike he said (Veis read as Chaf)');
     ok(breaks >= 1, 'lessons have a royal stretch ('+breaks+' in 3 lessons)');
-    ok(jewels, 'he wins crown jewels for what became solid');
+    { const J = await p.evaluate(()=>((__kriah.K.S.sys||{}).jewels||[]).map(j=>!!j.old));   // WEEK W7 (fed6cd2, f1e0de3): what the checkup found he knew goes in his treasury quietly; a jewel he earned is celebrated on the end card
+      ok(J.length && (jewels || J.every(Boolean)), 'he wins crown jewels for what became solid ('+J.length+' in his treasury, '+J.filter(x=>!x).length+' earned in lessons'+(jewels?', celebrated on the end card':'')+')'); }
     await p.evaluate(()=>{ const C=window.KriahCourse, S=window.__kriah.K.S, c=S.course=S.course||{}; c.done=c.done||{}; c.tries=c.tries||{}; c.h=c.h||{};   // as if he is 12 lessons into the course
       KriahSystem.placeApply(S, 12, 1); const d=Math.floor(Date.now()/864e5); KriahSystem.recordItem(S, 'בָּ', false, {day:d-1}); KriahSystem.recordItem(S, 'בָּ', false, {day:d}); });   // THE ONE SYSTEM: placed there; Beis slipped twice
     await KK.adult(p); await p.click('[data-go=map]'); await p.waitForSelector('.hole'); await snap('2-map');

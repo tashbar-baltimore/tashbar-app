@@ -69,14 +69,16 @@ jobs:
     needs: scope
     if: needs.scope.outputs.kriyah == 'yes'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: ${{ matrix.half == 'k' && 90 || 45 }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - { part: 'other screens a-h', only: other, half: 'a' }   # all of them took ~45 minutes on one machine (REVIEW 2026-12-17): two halves
-          - { part: 'other screens i-z', only: other, half: 'b' }
-          - { part: 'a week of three boys (play-week)', only: other, half: 'w' }   # 3 boys x 7 days, ~20 minutes: its own machine (WEEK 2026-12-18)
+          - { part: 'other screens i-r', only: other, half: 'b' }
+          - { part: 'other screens s-z', only: other, half: 'c' }   # with the real pictures and 3D (site-art) i-z passed 45 minutes (SHIP 12-18): three parts
+          - { part: 'a week of three boys (play-week)', only: other, half: 'w' }
+          - { part: 'one gold thing on every screen (play-clear, 7 days at both sizes)', only: other, half: 'k' }   # ~60 minutes alone (CLEAR-6): its own machine and time   # 3 boys x 7 days, ~20 minutes: its own machine (WEEK 2026-12-18)
           - { part: 'lessons 1-31 at 1366', only: lessons, sizes: '1366', from: 0, to: 30 }
           - { part: 'lessons 32-62 at 1366', only: lessons, sizes: '1366', from: 31, to: 99 }
           - { part: 'lessons 1-31 at 390', only: lessons, sizes: '390', from: 0, to: 30 }
@@ -100,6 +102,9 @@ jobs:
             echo "::group::$t"; if $fb emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/$t"; then echo "ok $t"; else echo "FAIL $t"; fail=1; fi; echo "::endgroup::"
           done
           exit $fail
+      - name: The site's pictures, sounds and 3D library, as the real site has them (tools/site-art.js; without it the door pictures 404 and the 3D walk is off)
+        if: matrix.only != 'cloud'
+        run: node kriah-site/tools/site-art.js
       - name: Play Kriyah Kingdom's screens (${{ matrix.part }})
         if: matrix.only != 'cloud'
         env: { ONLY: '${{ matrix.only }}', HALF: '${{ matrix.half }}', SIZES: '${{ matrix.sizes }}', FROM: '${{ matrix.from }}', TO: '${{ matrix.to }}' }
@@ -108,7 +113,7 @@ jobs:
           for f in kriah-site/tests/play-*.js; do
             [ "$f" = kriah-site/tests/play-cloud.js ] && continue
             if [ "$f" = kriah-site/tests/play-lessons.js ]; then [ "$ONLY" = lessons ] || continue; else [ "$ONLY" = other ] || continue; fi
-            case "$(basename "$f")" in play-week.js) h=w;; play-[a-h]*) h=a;; *) h=b;; esac; [ -z "$HALF" ] || [ "$HALF" = "$h" ] || continue
+            case "$(basename "$f")" in play-week.js) h=w;; play-clear.js) h=k;; play-[a-h]*) h=a;; play-[i-r]*) h=b;; *) h=c;; esac; [ -z "$HALF" ] || [ "$HALF" = "$h" ] || continue
             echo "::group::$f"; if node "$f" || node "$f"; then echo "ok $f"; else echo "FAIL $f"; fail=1; fi; echo "::endgroup::"
           done
           [ "$ONLY" = lessons ] && [ ! -f kriah-site/tests/play-lessons.js ] && echo "no play-lessons.js: nothing to play here"

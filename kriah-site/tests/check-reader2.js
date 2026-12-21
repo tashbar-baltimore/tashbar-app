@@ -21,6 +21,7 @@ function readWord(w,katan){
     if(x.b==='ו'&&dot&&!v){ if(i>0 && prevV && prevV!=='S' && c[i-1].b!=='ו' && i<n-1 && vm(c[i+1].m)){ out+='vv'; prevV=null; continue; } out+='u'; prevV='u'; continue; }
     if(x.b==='ו'&&x.m.includes('\u05B9')&&(v==='\u05B9')&& i>0 && !vm(c[i-1].m.replace('\u05B9',''))){ out+='o'; prevV='o'; continue; }
     if(x.b==='י'&&!v&&!dot&&i>0&&['i','Y','e'].includes(prevV)&&!nextVav){ continue; }
+    if(x.b==='י'&&!v&&!dot&&i===n-2&&prevV==='A'&&c[n-1].b==='ו'&&!c[n-1].m){ continue; }   // ָיו at the end says awv (Part E: עָלָיו)
     if((x.b==='א'||(x.b==='ה'&&!dot))&&!v&&i>0&&!nextVav){ continue; }
     if(x.b==='ה'&&dot&&last&&!v){ continue; } // mappiq: drop (also dropped from say)
     let k = x.b==='ש' ? (x.m.includes('\u05C2')?'s':'sh') : (dot&&H[x.b])?H[x.b]:C[x.b];
@@ -49,13 +50,13 @@ let n = 0, fails = 0; const seen = new Set();
         const kat = o.show.normalize('NFC').split(/\s+/).some(w => KAT.has(w));
         const a = mine(o.show, kat), b = norm(o.say);
         if(a !== b){ fails++; console.log('FAIL', src, o.show, '"' + o.say + '"', 'second reader:', a, 'written:', b); } } }
-    for(const k in o) walk(o[k], src || k); } })({ITEMS: K.ITEMS, BANK: K.BANK, CHUMASH: K.CHUMASH}, '');
+    for(const k in o) walk(o[k], src || k); } })({ITEMS: K.ITEMS, BANK: K.BANK, CHUMASH: K.CHUMASH, CHUMASH_NEXT: K.CHUMASH_NEXT}, '');
 /* the point-to cards: the answer is one of the two shown, and the other one is different */
 let picks = 0;
 (function walk(o){ if(!o) return; if(Array.isArray(o)) return o.forEach(walk);
   if(typeof o === 'object'){ if(o.kind === 'pick'){ picks++; const two = o.show.split(/\s+/).filter(Boolean);
       if(two.length !== 2 || !two.includes(o.answer) || two[0] === two[1]){ fails++; console.log('FAIL point-to card', JSON.stringify(o)); } }
-    for(const k in o) walk(o[k]); } })([K.ITEMS, K.BANK, K.CHUMASH]);
+    for(const k in o) walk(o[k]); } })([K.ITEMS, K.BANK, K.CHUMASH, K.CHUMASH_NEXT]);
 
 /* ONLY WHAT WAS TAUGHT, read apart from course.js's need(): every lesson's items use only letters, nekudos, the Sheva, the
    Chataf, the doubling dot, the helper Yud and the Vav vowels taught by that lesson or before it (the "n" lists of SEQ). */
@@ -106,7 +107,7 @@ const FIN = 'ךםןףץ', NOFIN = 'כמנפצ';
         c.forEach((x, i) => { if(FIN.includes(x.b) && i < n-1) bad('an end letter inside the word'); });
         if(NOFIN.includes(c[n-1].b)) bad('a plain letter at the end');
         if(c[n-1].b === 'ה' && /[\u05B0-\u05BB]/.test(c[n-1].m) && !c[n-1].m.includes('\u05BC')) bad('a Hei with a nekudah at the end'); }); }
-    for(const k in o) walk(o[k], src || k); } })({ITEMS: K.ITEMS, BANK: K.BANK, CHUMASH: K.CHUMASH}, '');
+    for(const k in o) walk(o[k], src || k); } })({ITEMS: K.ITEMS, BANK: K.BANK, CHUMASH: K.CHUMASH, CHUMASH_NEXT: K.CHUMASH_NEXT}, '');
 /* brain.js's made-up words (they still feed "Read a page" and Build the word outside the course): read by the second reader
    and clean by the school's list (tools/item-check.js RUDE, BADSK, HOLY). CHECK 2026-12-17 replaced 7 that were not. */
 { const Br = require(path.join(__dirname, '../public/brain.js')), T = require(path.join(__dirname, '../tools/item-check.js'));
@@ -122,6 +123,6 @@ for(const name of ['WORDS','PHRASES','MORE','PESUKIM']){ const v = CO[name]; con
     const kat = he.normalize('NFC').split(/\s+/).some(w => KAT.has(w));
     if(mine(he, kat) !== norm(say)){ fails++; console.log('FAIL course.js', name, he, '"' + say + '"', 'second reader:', mine(he, kat)); } }
   if(!read){ fails++; console.log('FAIL course.js', name, 'read nothing'); } }
-if(n < 1500){ fails++; console.log('FAIL only', n, 'items read (expected 1,500+)'); }
+if(n < 1200){ fails++; console.log('FAIL only', n, 'items read (expected 1,200+; Part A, the letters alone, has name and point-to cards, not reading)'); }
 console.log(fails ? 'FAIL' : 'ok  ', 'second reader: ' + n + ' items read, ' + picks + ' point-to cards; only what was taught in ' + CO.SEQ.length + ' lessons and the bank; the printed page');
 process.exit(fails ? 1 : 0);

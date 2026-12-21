@@ -52,7 +52,7 @@ function greet(S, day, name){ const C = CO(), Y = SY(), h = H(S), past = h.days.
   const nm = name ? ', ' + name : '';
   if(day - last >= 3) return `Welcome back${nm}! Your lights stayed on.`;
   const r = (S.sys && S.sys.r) || {};
-  const tricky = Object.keys(r).filter(id => /^[LN]:/.test(id) && r[id].some(x => x[0]===last && !x[1] && x[3]!=='p') && Y.state(S, id)!=='solid')
+  const tricky = Object.keys(r).filter(id => /^(L|N|B|TW):/.test(id) && r[id].some(x => x[0]===last && !x[1] && x[3]!=='p') && Y.state(S, id)!=='solid')
     .sort((a,b) => C.teachOf(b)-C.teachOf(a))[0];
   const rp = Y.repairDue && Y.repairDue(S);   // WEEK (Yosef day 2): a repair today names the one it fixes, never another slip of yesterday's
   if(rp) return `${C.skillName(rp.id)} was tricky. Today you'll get it!`;

@@ -88,15 +88,18 @@ const PHRASE = [['מוֹדֶה אֲנִי','mo-deh a-nee'],['מֶלֶךְ חַי
 const LINES = [['מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם','Modeh Ani, first half'],['שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ','Modeh Ani, second half'],
  ['שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד','Shema, first line'],['בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','Baruch Shem'],
  ['וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ',"V'ahavta, first line"],['תּוֹרָה צִוָּה לָנוּ מֹשֶׁה מוֹרָשָׁה קְהִלַּת יַעֲקֹב','Torah Tziva']];
-const CWORD = [ // chumash words, Bereishis 1:1-13 (Ashkenazi; checked mark by mark; the Name is never written)
+const CWORD = [ // chumash words, Bereishis 1:1-19 (Ashkenazi; checked mark by mark; the Name is never written)
  ['בְּרֵאשִׁית',"b'ray-shees"],['בָּרָא','baw-raw'],['הַשָּׁמַיִם','ha-shaw-ma-yim'],['וְהָאָרֶץ',"v'haw-aw-retz"],['וְחֹשֶׁךְ',"v'cho-shech"],['פְּנֵי',"p'nay"],
  ['וְרוּחַ',"v'roo-ach"],['מְרַחֶפֶת',"m'ra-che-fes"],['הַמָּיִם','ha-maw-yim'],['וַיֹּאמֶר','vai-yo-mer'],['יְהִי',"y'hee"],['וַיְהִי','vai-hee'],
  ['וַיַּרְא','vai-yar'],['הָאוֹר','haw-or'],['וַיַּבְדֵּל','vai-yav-dayl'],['וּבֵין','oo-vayn'],['וַיִּקְרָא','vai-yik-raw'],['עֶרֶב','e-rev'],
  // Bereishis 1:6-8 (the second day)
  ['רָקִיעַ','raw-kee-a'],['בְּתוֹךְ',"b'soch"],['וִיהִי','vee-hee'],['מַבְדִּיל','mav-deel'],['וַיַּעַשׂ','vai-ya-as'],['מִתַּחַת','mi-ta-chas'],['מֵעַל','may-al'],['שֵׁנִי','shay-nee'],
  // Bereishis 1:9-10 and 1:13 (the third day)
- ['יִקָּווּ','yi-kaw-voo'],['מָקוֹם','maw-kom'],['וְתֵרָאֶה',"v'say-raw-eh"],['הַיַּבָּשָׁה','ha-ya-baw-shaw'],['וּלְמִקְוֵה',"oo-l'mik-vay"],['יַמִּים','ya-meem'],['שְׁלִישִׁי',"sh'lee-shee"]];
-const PASUK = [ // Bereishis 1:1-10 and 1:13 (1:11-12 wait: is it פְּרִי or פְרִי after עֹשֶׂה? checked against a printed chumash first), as printed (pausal forms kept); אֱלֹקִים, never the Name
+ ['יִקָּווּ','yi-kaw-voo'],['מָקוֹם','maw-kom'],['וְתֵרָאֶה',"v'say-raw-eh"],['הַיַּבָּשָׁה','ha-ya-baw-shaw'],['וּלְמִקְוֵה',"oo-l'mik-vay"],['יַמִּים','ya-meem'],['שְׁלִישִׁי',"sh'lee-shee"],
+ // Bereishis 1:11-12 (plants) and 1:14-19 (the fourth day)
+ ['דֶּשֶׁא','de-sheh'],['עֵשֶׂב','ay-sev'],['זֶרַע','ze-ra'],['פְּרִי',"p'ree"],['עֹשֶׂה','o-seh'],['לְמִינוֹ',"l'mee-no"],['וַתּוֹצֵא','vat-to-tzay'],
+ ['מְאֹרֹת',"m'o-ros"],['לְהַבְדִּיל',"l'hav-deel"],['לְהָאִיר',"l'haw-eer"],['הַכּוֹכָבִים','hak-ko-chaw-veem'],['אֹתָם','o-sawm'],['רְבִיעִי',"r'vee-ee"]];
+const PASUK = [ // Bereishis 1:1-19 (1:11-12, 1:14-19 added 12-18: checked mark by mark against a second text, the Leningrad Codex; it has פְּרִי with its dot after עֹשֶׂה; rebbe: ITEMS-SPELLED), as printed (pausal forms kept); אֱלֹקִים, never the Name
  ['בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ',"Bereishis 1:1: b'ray-shees baw-raw e-lo-keem ays ha-shaw-ma-yim v'ays haw-aw-retz"],
  ['וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם',"Bereishis 1:2: v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ha-maw-yim"],
  ['וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר',"Bereishis 1:3: vai-yo-mer e-lo-keem y'hee or vai-hee-or"],
@@ -107,7 +110,15 @@ const PASUK = [ // Bereishis 1:1-10 and 1:13 (1:11-12 wait: is it פְּרִי o
  ['וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי',"Bereishis 1:8: vai-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vai-hee-e-rev vai-hee-vo-ker yom shay-nee"],
  ['וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן',"Bereishis 1:9: vai-yo-mer e-lo-keem yi-kaw-voo ha-ma-yim mi-ta-chas ha-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh ha-ya-baw-shaw vai-hee-chayn"],
  ['וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב',"Bereishis 1:10: vai-yik-raw e-lo-keem la-ya-baw-shaw e-retz oo-l'mik-vay ha-ma-yim kaw-raw ya-meem vai-yar e-lo-keem kee-tov"],
- ['וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי',"Bereishis 1:13: vai-hee-e-rev vai-hee-vo-ker yom sh'lee-shee"]];
+ ['וַיֹּאמֶר אֱלֹקִים תַּדְשֵׁא הָאָרֶץ דֶּשֶׁא עֵשֶׂב מַזְרִיעַ זֶרַע עֵץ פְּרִי עֹשֶׂה פְּרִי לְמִינוֹ אֲשֶׁר זַרְעוֹ־בוֹ עַל־הָאָרֶץ וַיְהִי־כֵן',"Bereishis 1:11: vai-yo-mer e-lo-keem tad-shay haw-aw-retz de-sheh ay-sev maz-ree-a ze-ra aytz p'ree o-seh p'ree l'mee-no a-sher zar-o-vo al-haw-aw-retz vai-hee-chayn"],
+ ['וַתּוֹצֵא הָאָרֶץ דֶּשֶׁא עֵשֶׂב מַזְרִיעַ זֶרַע לְמִינֵהוּ וְעֵץ עֹשֶׂה־פְּרִי אֲשֶׁר זַרְעוֹ־בוֹ לְמִינֵהוּ וַיַּרְא אֱלֹקִים כִּי־טוֹב',"Bereishis 1:12: vat-to-tzay haw-aw-retz de-sheh ay-sev maz-ree-a ze-ra l'mee-nay-hoo v'aytz o-seh-p'ree a-sher zar-o-vo l'mee-nay-hoo vai-yar e-lo-keem kee-tov"],
+ ['וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי',"Bereishis 1:13: vai-hee-e-rev vai-hee-vo-ker yom sh'lee-shee"],
+ ['וַיֹּאמֶר אֱלֹקִים יְהִי מְאֹרֹת בִּרְקִיעַ הַשָּׁמַיִם לְהַבְדִּיל בֵּין הַיּוֹם וּבֵין הַלָּיְלָה וְהָיוּ לְאֹתֹת וּלְמוֹעֲדִים וּלְיָמִים וְשָׁנִים',"Bereishis 1:14: vai-yo-mer e-lo-keem y'hee m'o-ros bir-kee-a hash-shaw-ma-yim l'hav-deel bayn hai-yom oo-vayn hal-law-y'law v'haw-yoo l'o-sos oo-l'mo-a-deem oo-l'yaw-meem v'shaw-neem"],
+ ['וְהָיוּ לִמְאוֹרֹת בִּרְקִיעַ הַשָּׁמַיִם לְהָאִיר עַל־הָאָרֶץ וַיְהִי־כֵן',"Bereishis 1:15: v'haw-yoo lim-o-ros bir-kee-a hash-shaw-ma-yim l'haw-eer al-haw-aw-retz vai-hee-chayn"],
+ ['וַיַּעַשׂ אֱלֹקִים אֶת־שְׁנֵי הַמְּאֹרֹת הַגְּדֹלִים אֶת־הַמָּאוֹר הַגָּדֹל לְמֶמְשֶׁלֶת הַיּוֹם וְאֶת־הַמָּאוֹר הַקָּטֹן לְמֶמְשֶׁלֶת הַלַּיְלָה וְאֵת הַכּוֹכָבִים',"Bereishis 1:16: vai-ya-as e-lo-keem es-sh'nay ham-m'o-ros hag-g'do-leem es-ham-maw-or hag-gaw-dol l'mem-she-les hai-yom v'es-ham-maw-or hak-kaw-ton l'mem-she-les hal-lai-law v'ays hak-ko-chaw-veem"],
+ ['וַיִּתֵּן אֹתָם אֱלֹקִים בִּרְקִיעַ הַשָּׁמָיִם לְהָאִיר עַל־הָאָרֶץ',"Bereishis 1:17: vai-yit-tayn o-sawm e-lo-keem bir-kee-a hash-shaw-maw-yim l'haw-eer al-haw-aw-retz"],
+ ['וְלִמְשֹׁל בַּיּוֹם וּבַלַּיְלָה וּלֲהַבְדִּיל בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ וַיַּרְא אֱלֹקִים כִּי־טוֹב',"Bereishis 1:18: v'lim-shol bai-yom oo-val-lai-law oo-la-hav-deel bayn haw-or oo-vayn ha-cho-shech vai-yar e-lo-keem kee-tov"],
+ ['וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם רְבִיעִי',"Bereishis 1:19: vai-hee-e-rev vai-hee-vo-ker yom r'vee-ee"]];
 const MEAN1 = [['בָּרוּךְ','blessed'],['אַתָּה','You'],['מֶלֶךְ','king'],['עוֹלָם','world'],['אֲשֶׁר','who, that'],['שָׁלוֹם','peace'],['תּוֹרָה','Torah, teaching'],['מִצְוָה','commandment, mitzvah'],
  ['לֵב','heart'],['יוֹם','day'],['לַיְלָה','night'],['בֹּקֶר','morning'],['לֶחֶם','bread'],['פְּרִי','fruit'],['עֵץ','tree'],['אֶרֶץ','land, earth'],['שָׁמַיִם','heaven, sky'],['מַיִם','water'],
  ['אוֹר','light'],['טוֹב','good'],['גָּדוֹל','great, big'],['קָדוֹשׁ','holy'],['אֶחָד','one'],['כָּל','all, every'],['עַם','nation, people'],['אָב','father'],['בֵּן','son'],['יָד','hand'],

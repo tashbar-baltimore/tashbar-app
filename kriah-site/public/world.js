@@ -258,7 +258,7 @@ export function createWorld(THREE, canvas, opts){
   /* ---------- the camera: his own eyes ---------- */
   const EYE=1.38;
   const C = {pos:new THREE.Vector3(0,EYE,mode==='road'?30:-5), look:new THREE.Vector3(0,3.2,mode==='road'?0:CZ), tw:null, walking:0, dist:0, sway:0};
-  if(mode==='court'){ C.pos.z=-1.5; }
+  if(mode==='court'){ C.pos.z=innerWidth<innerHeight?-4.5:-1.5; }
   const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
   // one eased move along a smooth path (no stop half-way, no cut): pts [[x,y,z],...]; look: a point, or {yaw:[from,to], y} to turn smoothly; at: [[k, fn]] fired once on the way
   function glide(pts, look, ms, done, at){ const curve=new THREE.CatmullRomCurve3([C.pos.clone(), ...pts.map(q=>new THREE.Vector3(q[0],q[1],q[2]))], false, 'centripetal');
@@ -328,6 +328,7 @@ export function createWorld(THREE, canvas, opts){
     if(pts.some(p=>p[2]>1)) return null; const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); return {left:Math.min(...xs), top:Math.min(...ys), width:Math.max(...xs)-Math.min(...xs), height:Math.max(...ys)-Math.min(...ys)}; }
   /* the four gold settings on the gate's arch (gate.js JEWELS, % of the 1100 x 619 picture): where his jewels light */
   const jewelAt = ([px,py]) => { v.set((px/100*1100-550)/GPX, (492-py/100*619)/GPX, .06).project(cam); return v.z>1 ? null : {x:(v.x+1)/2*innerWidth, y:(1-v.y)/2*innerHeight, d:(1/GPX)*68/(cam.position.z*Math.tan(cam.fov*Math.PI/360))*innerHeight/2}; };
+  const restZ = () => innerWidth < innerHeight ? -4.5 : -1.5;   // CLEAR-2: on an upright phone he stands nearer the palace, so it fills the screen, not the sky and the floor
   const FW=2.3*1100/688/2, fountainRect = () => { const pts=[[-FW,0],[FW,0],[-FW,2.3],[FW,2.3]].map(([x,y])=>{ v.set(x,y,CZ/2-1).project(cam); return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,v.z]; });
     if(pts.some(p=>p[2]>1)) return null; const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); return {left:Math.min(...xs), top:Math.min(...ys), right:Math.max(...xs), bottom:Math.max(...ys)}; };
   if(opts.debug) window.__kkw.fountainRect = fountainRect;
@@ -339,8 +340,8 @@ export function createWorld(THREE, canvas, opts){
     approach(done){ const tall=innerWidth<innerHeight; C.pos.set(0,EYE,30); C.look.set(0,3.4,0); walkTo([0,tall?8.2:11.5],[0,tall?4.5:3.9,0], 6200, done); },   // a phone held upright comes closer and looks up: the gate fills the screen, not the sky (FEEL E6)
     // the gate opens; then he walks through into the courtyard
     open(){ gateTo=1; },
-    through(done){ walkTo([0,-1.5],[0,3.6,CZ], 4800, () => { mode='court'; if(done) done(); }); },
-    court(){ mode='court'; gateTo=1; gateK=1; C.pos.set(0,EYE,-1.5); C.look.set(0,3.6,CZ); },
+    through(done){ walkTo([0,restZ()],[0,3.6,CZ], 4800, () => { mode='court'; if(done) done(); }); },
+    court(){ mode='court'; gateTo=1; gateK=1; C.pos.set(0,EYE,restZ()); C.look.set(0,3.6,CZ); },
     // he walks up to a door
     // he walks up to a door; it swings open as he comes; he glides through it into the warm light (one move). onIn() when he is through
     toDoor(k, done){ const d=doorW[k], D=doors[k]; if(!d||!D) return done&&done(); for(const o in doors) if(o!==k && doors[o].to) swing(o, false); const side=k==='read'?(Math.random()<.5?-1:1):d.x<0?-1:1, yIn=D.yB+EYE;
@@ -349,7 +350,7 @@ export function createWorld(THREE, canvas, opts){
     fromDoor(k, done){ const D=doors[k]; if(!D) return this.court();
       mode='court'; gateTo=1; gateK=1; const x=(D.x0+D.x1)/2, yIn=D.yB+EYE; D.a=.999; D.to=1;
       C.pos.set(x, yIn, CZ-1.6); C.look.set(x, EYE, 20); const s=x<0?1:x>0?-1:(Math.random()<.5?-1:1);
-      glide([[x, yIn, CZ+1.2], [x*.7+s*2.5, EYE, CZ+8], [0, EYE, -1.5]], {yaw:[0, Math.PI*s], y:3.0}, 3400, done, [[.42, () => swing(k, false)]]); },
+      glide([[x, yIn, CZ+1.2], [x*.7+s*2.5, EYE, CZ+8], [0, EYE, restZ()]], {yaw:[0, Math.PI*s], y:3.0}, 3400, done, [[.42, () => swing(k, false)]]); },
     // a new rank (WORLD-PLAN 1.5, 4.11): people come from all sides, stand round him in a half circle facing him and cheer, then go on their way (about 11 s)
     ceremony(v){ cereT=performance.now()+10500; const c=new THREE.Vector3(); cam.getWorldDirection(c); c.y=0; c.normalize(); const n=lite?7:10, base=Math.atan2(c.x,c.z), ring=[], spots=[];
       // two ways to stand, never the same twice in a row (gate.js picks): a half circle round him; an aisle of honour toward the golden door

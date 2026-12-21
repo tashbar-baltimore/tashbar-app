@@ -42,6 +42,7 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | room-study | Your road! Every land you finish lights up. |
 | room-light | The Hall of Light! Every rule you know is a gold seal. |
 | room-summit | The Summit! The whole kingdom is proud of you! |
+| court-garden | The Garden is open. Come play! |   (CLEAR-2: the courtyard after today's lesson; also said after "Great work today")
 
 ### In a lesson (`quest.js`)
 | id | Words |
@@ -63,6 +64,9 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | les-treasure | A treasure word! You can read it! |
 | les-castle | The castle is yours! |
 | les-jewel | Well done! A new jewel for your crown. |
+| les-jewels | Well done! New jewels for your crown! |
+| les-done | Well done! |
+| les-chest | Every one you read right the first time goes in your chest! |
 | les-proud | I am proud of you. Tomorrow it gets easier! |
 | les-rest | Let's rest a moment. Breathe with the lantern. |
 | str-guard | Royal stretch! Stand up tall like a guard! |
@@ -87,73 +91,140 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew name or word** (column "Hebrew"): the machine voice is silent on those today, so a boy who cannot read hears nothing when those lessons open until they are recorded. They need a reader who says the Hebrew names the Ashkenazi way (Alef, Beis, Kometz ...): the rebbe, or someone he chooses. 
 | id | Lesson title | Words | Hebrew |
 |---|---|---|---|
-| hook-1 | Meet Alef, Beis and Kometz | Alef, Beis, Kometz. Let's read! | yes |
-| hook-2 | Meet Veis | Veis is Beis without the dot: v! | yes |
-| hook-3 | Meet Gimmel | Gimmel walks with one foot out. g! | yes |
-| hook-4 | A letter at the end | The last letter closes it! |  |
-| hook-5 | Meet Daled | Daled has a corner on top. d! | yes |
-| hook-6 | Meet Hei | Hei has a little window open. h! | yes |
-| hook-7 | Meet Vov | Vov: a line with a head. v! | yes |
-| hook-8 | Meet Zayin | Zayin wears a hat. z! | yes |
-| hook-9 | Meet Ches | Ches has no window on top. ch! | yes |
-| hook-10 | Meet Tes | Tes is a basket. t! | yes |
-| hook-11 | The Fortress gate | Read these. The gate opens! |  |
-| hook-12 | Meet Yud | Yud: tiny, up high. y! | yes |
-| hook-13 | Meet Kaf | Kaf is round. k! | yes |
-| hook-14 | Meet Chaf | Chaf is Kaf without the dot: ch! | yes |
-| hook-15 | Meet Chaf at the end | Chaf at the end goes down low. | yes |
-| hook-16 | Meet Lamed | Lamed: the tallest letter. l! | yes |
-| hook-17 | Meet Mem | Mem opens at the bottom. m! | yes |
-| hook-18 | Meet Mem at the end | Mem at the end: a box. m! | yes |
-| hook-19 | Meet Nun | Nun bows like a boy. n! | yes |
-| hook-20 | Meet Nun at the end | Nun at the end: tall. n! | yes |
-| hook-21 | Meet Samech | Samech is round all around. s! | yes |
-| hook-22 | The Bridge gate | Read them all. Cross the bridge! |  |
-| hook-23 | Meet Ayin | Ayin is quiet. Its nekudah talks. | yes |
-| hook-24 | Meet Pei | Pei has a dot inside. p! | yes |
-| hook-25 | Meet Fei | Fei is Pei without the dot: f! | yes |
-| hook-26 | Meet Fei at the end | Fei at the end goes down low. | yes |
-| hook-27 | Meet Tzadik | Tzadik: straight back, arms up! | yes |
-| hook-28 | Meet Tzadik at the end | Tzadik at the end goes down straight. | yes |
-| hook-29 | Meet Kuf | Kuf's leg goes down low. k! | yes |
-| hook-30 | Meet Reish | Reish is round. r! | yes |
-| hook-31 | Meet Shin | Shin: dot on the right. sh! | yes |
-| hook-32 | Meet Sin | Sin: dot on the left. s! | yes |
-| hook-33 | Meet Tuf | Tuf: two legs, a dot. t! | yes |
-| hook-34 | Meet Suf | Suf is Tuf without the dot: s! | yes |
-| hook-35 | The Golden Gate | Read it all. The gate opens! |  |
-| hook-36 | Meet Pasach | Pasach: a flat line. ah! | yes |
-| hook-37 | Quiet letters at the end | Quiet letters at the end. Shhh! |  |
-| hook-38 | Meet Chirik | Chirik: one little dot. ee! | yes |
-| hook-39 | The helper Yud | A Yud that just helps! | yes |
-| hook-40 | The Tower door | Read these. The Tower opens! |  |
-| hook-41 | Meet Segol | Segol is three eggs: eh! | yes |
-| hook-42 | Meet Tzeirei | Tzeirei: two eggs. ay! | yes |
-| hook-43 | The Tower Garden gate | Show me eh and ay! | yes |
-| hook-44 | Meet Cholam | Cholam: a dot up high. o! | yes |
-| hook-45 | Vov with a dot on top | A Vov with a dot on top: o! | yes |
-| hook-46 | Meet Kubutz | Kubutz slides down. oo! | yes |
-| hook-47 | Meet Shuruk | A dot in the Vov: oo! | yes |
-| hook-48 | The Tower top | Read from the tower top! |  |
-| hook-49 | Meet Sheva | Sheva: a tiny, quick sound. | yes |
-| hook-50 | The quiet Sheva | Sheva stops the beat! | yes |
-| hook-51 | Chaf at the end with a Sheva | Chaf at the end: ch! | yes |
-| hook-52 | Across the bridge | Long words! Cross the bridge! |  |
-| hook-53 | Chataf | Chataf: a quick nekudah! | yes |
-| hook-54 | Pasach at the end | Pasach at the end comes first: roo-ach! | yes |
-| hook-55 | The dot that works twice | A dot that works twice! |  |
-| hook-56 | Kometz Katan | A secret: sometimes Kometz says o. | yes |
-| hook-57 | The Hall of Secrets | You know every secret. Prove it! |  |
-| hook-58 | Modeh Ani | The first words every morning. |  |
-| hook-59 | Modeh Ani, part 2 | Now the end of Modeh Ani. | yes |
-| hook-60 | Mah Tovu | What we say walking into shul. | yes |
-| hook-61 | Torah Tziva | The first pasuk a child learns. | yes |
-| hook-62 | The Siddur Palace | Read like a real Yid in shul! | yes |
-| hook-63 | Bereishis | The first words of the Torah! | yes |
-| hook-64 | Day one: light | Let there be light! |  |
-| hook-65 | Day two: the sky | Water above, water below. |  |
-| hook-66 | Day three: dry land | The water gathers. Dry land! |  |
-| hook-67 | The Chumash Hall | Read Bereishis like a talmid! | yes |
+| hook n:א+בּ | Meet Alef and Beis | Alef and Beis. Look at them! | yes |
+| hook n:ג+ד | Meet Gimmel and Daled | Gimmel has a foot. Daled has a corner. | yes |
+| hook n:ה+ו | Meet Hei and Vov | Hei has a window. Vov is a line. | yes |
+| hook n:ז+ח | Meet Zayin and Ches | Zayin wears a hat. Ches is closed. | yes |
+| hook n:ט | Meet Tes | Tes is a basket. | yes |
+| hook cmp:ו+ז | Side by side: Vov and Zayin | Vov or Zayin? Look at the hat! | yes |
+| hook check:fortress | The Fortress gate | Show me the letters. The gate opens! | yes |
+| hook n:י+כּ+ך | Meet Yud, Kaf and Chaf at the end | Yud is tiny. Kaf is round. | yes |
+| hook n:ל+מ+ם | Meet Lamed, Mem and Mem at the end | Lamed is tall. Mem has two forms. | yes |
+| hook n:נ+ן | Meet Nun and Nun at the end | Nun bows. At the end it stands tall. | yes |
+| hook n:ס | Meet Samech | Samech is round all around. | yes |
+| hook cmp:בּ+כּ | Side by side: Beis and Kaf | Look close. Which one is it? | yes |
+| hook cmp:ן+ם | Side by side: Nun and Mem at the end | Look close. Which one is it? | yes |
+| hook check:fortress2 | The Bridge gate | Show me them all. Cross the bridge! | yes |
+| hook n:ע+פּ+ף | Meet Ayin, Pei and Fei at the end | Ayin, Pei, and Fei at the end. | yes |
+| hook n:צ+ץ+ק | Meet Tzadik, Tzadik at the end and Kuf | Tzadik has a straight back. | yes |
+| hook n:ר+שׁ | Meet Reish and Shin | Reish is round. Shin has three heads. | yes |
+| hook n:תּ | Meet Tuf | Tuf has two legs and a dot. | yes |
+| hook cmp:ר+ת | Side by side: Daled and Reish | Look close. Which one is it? | yes |
+| hook n:ב+כ | Dot or no dot: Veis and Chaf | No dot! Veis and Chaf. | yes |
+| hook n:פ+ת+שׂ | Dot or no dot: Fei, Suf and Sin | No dot: Fei, Suf. Dot on the left: Sin. | yes |
+| hook check:letters3 | The Golden Gate | Show me every letter. The gate opens! | yes |
+| hook n:kometz+pasach | Meet Kometz and Pasach | Kometz and Pasach. Now you read! | yes |
+| hook set:b1:2 | Kometz and Pasach: Vov to Tes | Kometz and Pasach: Vov to Tes! | yes |
+| hook set:b1:3 | Kometz and Pasach: Yud to Samech | Kometz and Pasach: Yud to Samech! | yes |
+| hook set:b1:4 | Kometz and Pasach: Ayin to Tuf | Kometz and Pasach: Ayin to Tuf! | yes |
+| hook set:b1:5 | Kometz and Pasach: no dot | Kometz and Pasach: no dot! | yes |
+| hook n:quiet | Quiet letters at the end | Quiet letters at the end. Shhh! | yes |
+| hook set:b1:words | First real words | Real words! You can read them! | yes |
+| hook n:chirik | Meet Chirik | Chirik: one little dot. ee! | yes |
+| hook set:b2:2 | Chirik: Yud to Tuf | Chirik: Yud to Tuf! | yes |
+| hook n:yud | The helper Yud | A Yud that just helps! | yes |
+| hook set:b2:words | Words with Chirik | More real words! You can read them! | yes |
+| hook check:tower | The Tower door | Read these. The Tower opens! | yes |
+| hook n:tzeirei+segol | Meet Tzeirei and Segol | Tzeirei says ay. Segol says eh! | yes |
+| hook set:b3:2 | Tzeirei and Segol: Yud to Tuf | Tzeirei and Segol: Yud to Tuf! | yes |
+| hook set:b3:words | Words with Tzeirei and Segol | Real words! The helper Yud after Tzeirei too! | yes |
+| hook check:tower2 | The Tower Garden gate | Show me ee, ay and eh! | yes |
+| hook n:cholam | Meet Cholam | Cholam: a dot up high. o! | yes |
+| hook set:b4:2 | Cholam: Yud to Tuf | Cholam: Yud to Tuf! | yes |
+| hook n:cholamvav | Vov with a dot on top | A Vov with a dot on top: o! | yes |
+| hook n:kubutz+shuruk | Meet Kubutz and Shuruk | Kubutz and Shuruk both say oo! | yes |
+| hook set:b6:2 | Kubutz and Shuruk: Yud to Tuf | Kubutz and Shuruk: Yud to Tuf! | yes |
+| hook set:b6:words | Words with every nekudah | Real words with every nekudah! | yes |
+| hook check:tower3 | The Tower top | Read from the tower top! | yes |
+| hook n:sheva | Meet Sheva | Sheva: a tiny, quick sound. | yes |
+| hook n:chataf | Chataf | Chataf: a quick nekudah! | yes |
+| hook c:א+ב | Every nekudah: Alef and Beis | Alef and Beis with every nekudah! | yes |
+| hook c:ג | Every nekudah: Gimmel | Gimmel with every nekudah! | yes |
+| hook c:ד | Every nekudah: Daled | Daled with every nekudah! | yes |
+| hook c:ה | Every nekudah: Hei | Hei with every nekudah! | yes |
+| hook c:ו | Every nekudah: Vov | Vov with every nekudah! | yes |
+| hook c:ז | Every nekudah: Zayin | Zayin with every nekudah! | yes |
+| hook c:ח | Every nekudah: Ches | Ches with every nekudah! | yes |
+| hook c:ט | Every nekudah: Tes | Tes with every nekudah! | yes |
+| hook c:י | Every nekudah: Yud | Yud with every nekudah! | yes |
+| hook c:כ | Every nekudah: Kaf | Kaf with every nekudah! | yes |
+| hook c:ל | Every nekudah: Lamed | Lamed with every nekudah! | yes |
+| hook c:מ | Every nekudah: Mem | Mem with every nekudah! | yes |
+| hook c:נ | Every nekudah: Nun | Nun with every nekudah! | yes |
+| hook c:ס | Every nekudah: Samech | Samech with every nekudah! | yes |
+| hook c:ע | Every nekudah: Ayin | Ayin with every nekudah! | yes |
+| hook c:פ | Every nekudah: Pei | Pei with every nekudah! | yes |
+| hook c:צ | Every nekudah: Tzadik | Tzadik with every nekudah! | yes |
+| hook c:ק | Every nekudah: Kuf | Kuf with every nekudah! | yes |
+| hook c:ר | Every nekudah: Reish | Reish with every nekudah! | yes |
+| hook c:ש | Every nekudah: Shin | Shin with every nekudah! | yes |
+| hook c:ת | Every nekudah: Tuf | Tuf with every nekudah! | yes |
+| hook check:bridge | Across the bridge | Long words! Cross the bridge! | yes |
+| hook d:1 | Open or closed? | Listen! Does the word stay open? | yes |
+| hook n:closed | A letter at the end | The last letter closes it! | yes |
+| hook d:3:kp | Closed words: Kometz and Pasach | Short words. A letter closes each one! | yes |
+| hook d:3:i | Closed words: Chirik | Closed words with Chirik! | yes |
+| hook d:3:ey | Closed words: Tzeirei and Segol | Closed words with ay and eh! | yes |
+| hook d:3:o | Closed words: Cholam | Closed words with o! | yes |
+| hook d:3:u | Closed words: Kubutz and Shuruk | Closed words with oo! | yes |
+| hook d:4 | Closed words: all mixed | Every nekudah, every word closed! | yes |
+| hook n:kaf-sheva | Chaf at the end with a Sheva | Chaf at the end: ch! | yes |
+| hook d:6 | Open or closed? | Open, then closed. Hear the difference! | yes |
+| hook d:7 | Two beats, closed at the end | Two beats. The last one closes! | yes |
+| hook d:8 | Longer words | Long words! Open or closed at the end? | yes |
+| hook d:9 | Closed words together | Read them together, like a sentence! | yes |
+| hook n:sheva2 | The quiet Sheva | Sheva stops the beat! | yes |
+| hook n:endyud | A Yud at the end that is said | A Yud at the end can talk: chai! | yes |
+| hook n:mapik | A Hei with a dot at the end | A Hei with a dot says h! | yes |
+| hook n:yo | Kometz, Yud and Vov at the end | Aw, Yud, Vov: it says awv! | yes |
+| hook e:mid | Quiet in the middle | Shhh! Alef and Hei can hide in the middle too. | yes |
+| hook n:ui | Shuruk and a Yud at the end | Oo, or ooy? Look for the Yud! | yes |
+| hook n:endpasach | Pasach at the end | Pasach at the end comes first: roo-ach! | yes |
+| hook n:dagesh | The dot that works twice | A dot that works twice! | yes |
+| hook n:katan | Kometz Katan | A secret: sometimes Kometz says o. | yes |
+| hook check:secrets | The Hall of Secrets | You know every secret. Prove it! | yes |
+| hook h:mix | Everything mixed | Every rule you know, all mixed up! | yes |
+| hook ph:0 | Modeh Ani | The first words every morning. | yes |
+| hook ph:1 | Modeh Ani, part 2 | Now the end of Modeh Ani. | yes |
+| hook ph:2 | Mah Tovu | What we say walking into shul. | yes |
+| hook ph:3 | Torah Tziva | The first pasuk a child learns. | yes |
+| hook check:siddur | The Siddur Palace | Read like a real Yid in shul! | yes |
+| hook ch:0 | Bereishis | The first words of the Torah! | yes |
+| hook ch:1 | Day one: light | Let there be light! | yes |
+| hook ch:2 | Day two: the sky | Water above, water below. | yes |
+| hook ch:3 | Day three: dry land | The water gathers. Dry land! | yes |
+| hook check:chumash | The Chumash Hall | Read Bereishis like a talmid! | yes |
+
+### Look-alikes (`quest.js` twins; `course.js` TWINS): the General says "Look-alikes!" and the line, on the side-by-side card
+| id | Words |
+|---|---|
+| tw-0 | Look-alikes! |
+| tw-same | Two ways, one sound! Kubutz and Shuruk both say oo. |
+| tw-1 | Beis has a corner. Kaf is round. |
+| tw-2 | Veis has a corner. Chaf is round. |
+| tw-3 | Daled has a corner. Reish is round. |
+| tw-4 | Hei has a window open. Ches is closed. |
+| tw-5 | Suf has a foot. Ches does not. |
+| tw-6 | Zayin has a hat. Vov does not. |
+| tw-7 | Nun at the end goes down low. |
+| tw-8 | Yud is short and stays up top. |
+| tw-9 | Gimmel has a foot. Nun does not. |
+| tw-10 | Tes opens at the top. Mem opens at the bottom. |
+| tw-11 | Samech is round. Mem at the end is a box. |
+| tw-12 | Zayin has a hat. Nun at the end goes down low. |
+| tw-13 | Hei has a window open. Tuf has a foot. |
+| tw-14 | Tuf has a foot. Ches does not. |
+| tw-15 | Tzadik has a straight back. Ayin does not. |
+| tw-16 | Chaf at the end goes down low. |
+| tw-17 | Dot: b. No dot: v. |
+| tw-18 | Dot: k. No dot: ch. |
+| tw-19 | Dot: p. No dot: f. |
+| tw-20 | Dot: t. No dot: s. |
+| tw-21 | Dot on the right: sh. Dot on the left: s. |
+| tw-22 | Kometz is a little T: aw. Pasach is a flat line: ah. |
+| tw-23 | Segol: three eggs, eh. Tzeirei: two eggs, ay. |
+| tw-24 | Chirik: one dot, ee. Tzeirei: two dots, ay. |
+| tw-25 | Dot up high: o. Dot in the Vov: oo. |
 
 ### In the courtyard: "Today: {lesson title}. {the land's line}" (`app.js`; record "Today:", each title, and each land line)
 | id | Land | Words | Hebrew |
@@ -162,7 +233,7 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | land-2 | The Fortress Bridge | Yud to Samech: the middle of the Alef-Beis. | yes |
 | land-3 | The Golden Gate | Ayin to Suf: the end of the Alef-Beis! | yes |
 | land-4 | The Nekudos Tower | Every floor of the tower is a new nekudah. | yes |
-| land-5 | The Tower Garden | Segol and Tzeirei: eh and ay. | yes |
+| land-5 | The Tower Garden | Chirik, Tzeirei and Segol: ee, ay and eh. | yes |
 | land-6 | The Tower Top | Cholam and the two Oo sounds. | yes |
 | land-7 | The Bridge of Beats | Sheva: the beats join into long words. | yes |
 | land-8 | The Hall of Secrets | Every door here hides a reading secret. |  |
@@ -170,7 +241,64 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | land-10 | The Chumash Hall | The Torah itself: Bereishis, day by day. | yes |
 | again | | Again today. You can do it! | |
 
+### The room teaches its land (`teach.js`, HoS 2026-12-20): a tap on a nekudah-shaped object in the room
+
+A tap on a letter's shield says that letter's peg line, and a tap on a printed mark says that nekudah's peg line (`pegs.js`, Hebrew: they wait for the rebbe's recording, below). The rebbe may also record the HoS's longer form, for example "Three eggs. That's a Segol shape!", under the same id.
+
+| id | Words |
+|---|---|
+| teach-kometz | A little table under the letter. Like a little T! |
+| teach-pasach | A flat plank under the letter! |
+| teach-chirik | One shiny pearl under the letter! |
+| teach-segol | Three eggs! Two on top, one below. |
+| teach-tzeirei | Two eggs, side by side! |
+| teach-cholam | A moon, up high on the left! |
+| teach-kubutz | Three stones, going down the slide! |
+| teach-sheva | Two lanterns, one above the other! |
+| teach-chataf | A plank, and two stones beside it! |
+
+The Siddur Palace and the Chumash Hall (HoS 2026-12-20: "the basic davening that a young boy davens. Very simple, very clear ... Chumash should teach Bereshis ... First parak"): a shield with the first word of each tefillah or pasuk he has read. These name Hebrew words, so only the rebbe says them (the scroll shows "Grown-up: read it to him" until he records them).
+
+| id | Line |
+|---|---|
+| teach-word-modeh | Modeh Ani! The first words a boy says when he wakes up. |
+| teach-word-melech | Melech chai v'kayam: the King who lives forever! |
+| teach-word-mahtovu | Mah Tovu! We say it walking into shul. |
+| teach-word-torah | Torah Tziva! The first pasuk a little boy learns. |
+| teach-word-bereishis | Bereishis! The very first word of the Torah. |
+| teach-word-ohr | Ohr means light. On day one, Hashem made light! |
+| teach-word-rakia | Rakia means the sky. That was day two! |
+| teach-word-yabasha | Yabasha means dry land. That was day three! |
+
+A thing that starts with the letter's sound, beside the letter's shield in its land (KRIAH-ROOMS-3; tap: "<name>! It starts with <letter>."). Rebbe only (Hebrew names).
+
+| id | Line |
+|---|---|
+| teach-sound-alef | Avatiach, a watermelon! It starts with Alef. |
+| teach-sound-beis | Balonim, balloons! It starts with Beis. |
+| teach-sound-gimmel | Gevinah, cheese! It starts with Gimmel. |
+| teach-sound-hei | Havdalah! It starts with Hei. |
+| teach-sound-vov | Vered, a rose! It starts with Vov. |
+| teach-sound-zayin | Zayis, an olive! It starts with Zayin. |
+| teach-sound-ches | Challah! It starts with Ches. |
+| teach-sound-tes | Tallis! It starts with Tes. |
+| teach-sound-yud | Yad, the Torah pointer! It starts with Yud. |
+| teach-sound-lamed | Lulav! It starts with Lamed. |
+| teach-sound-mem | Matzah! It starts with Mem. |
+| teach-sound-nun | Ner, a candle! It starts with Nun. |
+| teach-sound-samech | Sufganiyah, a doughnut! It starts with Samech. |
+| teach-sound-pei | Perach, a flower! It starts with Pei. |
+| teach-sound-reish | Rimon, a pomegranate! It starts with Reish. |
+| teach-sound-shin | Shofar! It starts with Shin. |
+| teach-sound-daled | Dag, a fish! It starts with Daled. |
+| teach-sound-kaf | Keser, a crown! It starts with Kaf. |
+| teach-sound-ayin | Ugah, a cake! It starts with Ayin. |
+| teach-sound-tzadik | Tzitzis! It starts with Tzadik. |
+| teach-sound-kuf | The Kiddush cup! It starts with Kuf. |
+| teach-sound-tuf | Tapuach, an apple! It starts with Tuf. |
+
 ### Waiting for the rebbe's recordings (Hebrew inside; never a machine)
+**The one list of these lines, word for word with ids, is `kriah-site/REBBE-LIST.md`** (made from the 103-lesson course by `tools/rebbe-list.js`; check-voice fails when it is out of date). The older `docs/kriah/RECORDINGS.csv` script (the first course) is replaced by it.
 - The memory-picture lines ("Name. Thing. sound!", `pegs.js`) with "Say it 3 times!".
 - "Listen: {sound}!", "Quiet letter! Just: {sound}!", the look-alike lines, and "{letter}: yours for good!" / "read it to light it!" / "coming soon!" in the rooms.
 - The lesson titles with letter names ("Meet Alef, Beis and Kometz").
@@ -194,7 +322,7 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | shelf-off | Taken down. |
 
 ### Names of places (said when he points at them, `KKSay.label`)
-Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups · Add a reader · Catch the letter · Build the word · Which picture? · Listening game · One-minute race · Back to the courtyard
+Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups · Add a reader · Catch the letter · Build the word · Which picture? · Listening game · One-minute race · Trace it · The letter train · Find the mistake · Memory match · End partners · Back to the courtyard
 
 ### The showing hand in the games (`Stage.demo`, said with `KKSay.label`)
 | id | Words |
@@ -206,6 +334,17 @@ Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups
 | demo-put | Put it here! |
 | demo-look | Look at this one. |
 | demo-which | Which picture goes with it? |
+| train-start | Fix the train! Which letter goes in the empty car? |
+| demo-car | This car is empty. |
+| demo-carwhich | Which letter goes in it? |
+| mistake-start | Yaakov made a mistake on his train. Find it! |
+| mistake-found | Yes! Now pick the right letter. |
+| demo-carwrong | One car is wrong. |
+| demo-tapwrong | Tap the car that is wrong. |
+| memory-start | Find the pairs! A letter and its picture. |
+| demo-card | Tap a card. |
+| demo-partner | Find its partner. |
+| ends-start | Find the partners! A letter and its end letter. |
 | tour-kingdom | This is your kingdom! |
 | tour-road | Your road starts here. |
 | tour-here | You are here! |

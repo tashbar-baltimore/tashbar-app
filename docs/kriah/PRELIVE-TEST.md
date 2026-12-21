@@ -9,6 +9,18 @@
 **Use made-up names only.** Try each item on a phone and on a Chromebook. When something is wrong or not nice, write one line
 (what you tapped, what you saw) and send it: every line becomes a fix the same day (`docs/kriah/FEEDBACK.md`).
 
+## The 10-minute play list (once it is live: https://kriyah-kingdom.web.app; made-up names only)
+
+One Chromebook and one phone. Each line takes about a minute; send a line for anything wrong (it goes in `docs/kriah/FEEDBACK.md`).
+1. **New family** (items 1-5): "Bring a reader", Parent, a made-up name, grade 1, "He is just starting": the gate, then the courtyard with one gold door.
+2. **Lesson 1** (9): the gold door; Alef, Beis, Kometz on the stand, the letter the biggest thing; the General says every line.
+3. **A miss** (10): "Not yet" twice: the fix-it card with the memory picture, then on.
+4. **The end** (11): stars, the grown-up's line, back in the courtyard; the Garden opens.
+5. **The Garden** (14): one game; it never counts.
+6. **A reader** (7 or 8): a second made-up boy, "He reads some Hebrew": the checkup ends with his start offered; he walks to his own gold door.
+7. **The grown-ups** (17): For grown-ups: where he is, what is solid, what slips.
+8. **Everywhere** (23-25): one gold button, Out always works, the Hebrew big and right on the phone.
+
 ## A. A new family, alone (no help)
 
 1. **Open the link.** The Royal Gate shows: one big way in ("Sign in") and a small one ("New here? Bring a reader").

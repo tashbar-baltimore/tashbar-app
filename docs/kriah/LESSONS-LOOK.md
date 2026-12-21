@@ -57,6 +57,20 @@ L35, 40, 43, 52, 58, 64 at 1366 and L40, 48, 63 at 390: the Hebrew on the stand 
   `site.css` `.kkrl .off{filter:brightness(.5) ...}` darkens the faint warm sprite `kk-room-chumash-light-off`. A pale sky needs the unlit light
   faint and warm, not darker (for example a per-room choice in rooms.json). Not changed here: the filter is shared by every room.
 
+## CLEAR-3: lesson 1's first minute, 2026-12-18 15:20 UTC (session_01MRZDZJPMLQC25PrMt4hAFQ)
+Played lessons 1-3 at 1366x768 and 390x844 (`play-lessons.js FROM=0 TO=2`, `play-firstminute.js`); looked at every screen below.
+Same content, same order (Alef, Beis, Kometz); only how it is shown changed (quest.js, site.css).
+
+| Screen | What he sees now | 1 next | 2 one gold | 3 no dead | 4 pictures | 5 one style | 6 phone | 7 Hebrew |
+|---|---|---|---|---|---|---|---|---|
+| L1 opening card | Alef comes onto the stand with the watermelon, then Beis with the balloons, then a plain Alef whose Kometz drops in, gold, as the General names each (0.8 s apart, with reduced motion too) | pass | pass (Start) | pass | pass | pass | pass | pass |
+| L1 meet Alef | the watermelon picture and the big Alef side by side; "Alef is quiet" with a finger to the lips, its sound waves going out; the 3 lights beside the name | pass | pass | pass | pass | pass | pass | pass (letter 171 px / picture 106 px; phone 135 / 98) |
+| L1 meet Beis, Kometz | same card; the Kometz picture at least 100 px, the gold pointer in the letter's own space | pass | pass | pass | pass | pass | pass | pass |
+| Every lesson card in a room | the lights he has not lit yet step back (opacity .42, the room a touch dimmer) while he reads; his lit ones still glow; back to full at the stretch and the end | pass | pass | pass | pass | pass | pass | pass |
+| Grown-up's line | 18 px (phone 17 px) in a taller, darker band with a gold top edge | pass | pass | pass | pass | pass | pass | pass |
+
+The meet and opening cards stay clear of the General's words at 1366 (narrower padding, smaller lights).
+
 ## Lesson by lesson
 | # | Lesson | Text read | Played (390 / 1366) | What I saw / fixed / waits |
 |---|---|---|---|---|
@@ -127,3 +141,48 @@ L35, 40, 43, 52, 58, 64 at 1366 and L40, 48, 63 at 390: the Hebrew on the stand 
 | 64 | Day two: the sky (1:6-8) | read | 1366 ok, 390 ok | right |
 | 65 | Day three: dry land (1:9-10,13) | read | 1366 ok, 390 ok | right; יִקָּווּ for the rebbe |
 | 66 | The Chumash Hall check | read | 1366 ok, 390 ok | right |
+
+## CLEAR-4, the first week against the yardstick (session_01T4M7XpALF4RFgd8eCsqptm, 2026-12-18 14:40 UTC)
+
+Moshe (just starting), 12 days at 390 and 1366 (play-week), days 1-3 and the Garden with full motion. Points: 1 next in 2 s, 2 one gold
+thing = what the words say, 3 nothing dead, 4 every picture has a job, 5 one style / nothing covered, 6 phone clean, 7 Hebrew biggest.
+
+| Screen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | Note |
+|---|---|---|---|---|---|---|---|---|
+| Warm-up and read cards (days 2-12) | P | P | P | P | P | P | P | |
+| Meet card (Veis ... Tes) | P | P | P | P | P | P | P | three circles light on tap; the gold "He said it 3 times" also goes on |
+| Stretch | P | P | P | P | P | P | n/a | was an emoji in the middle; now Yanky doing the move, right before "Show me" (its own diamond) |
+| "Show me" check | P | P | P | P | P | P | P | was missing its opening line after the stretch: fixed |
+| End card | P | P | P | P | P | P | n/a | next step in its own band; diamonds all gold; the General's words match the jewels |
+| First-try chest (top right) | P | P | P | P | P | P | n/a | was a dead button: a tap now says what it counts |
+| Warm-up Garden | P | P | P | FAIL | P | P | n/a | no gold thing before: the front game's plate is now the one gold; FAIL 4: "Catch the letter" wears a puzzle piece (FOR CLEAR-5) |
+| Courtyard after today's lesson | P | P | P | P | P | P | n/a | was: the end card said the Garden is open, the gold was still the next lesson; CLEAR-2 made the Garden gold and the lesson door "Next time" (looked at 1366 and 390, 15:20 UTC) |
+
+## CLEAR-5, ONE LOOK (the art), first week, 2026-12-18 (session_016N866tUedXmMEZ8GkJAmkU)
+Walked: lessons 1-10 (every screen kind, 1366x768 and 390x844), the courtyard and the Warm-up Garden as a new boy. Pictures at scale 1 in the scratchpad only.
+
+| # | Where | What is off (yardstick point) | Fix | State |
+|---|---|---|---|---|
+| A1 | Royal stretch card, every lesson | A flat phone emoji (🙌 🥁 🧍 🦘) in the painted room (5) | Yanky, painted, doing the move; quest.js stretch() | DONE by CLEAR-4 (same fix, same hour; theirs kept) |
+| A2 | Stretch "Touch your toes, then reach the sky" | Shows Yanky cheering in the air, not touching his toes (4) | Order KRIAH-MOVES-1: Yanky touching his toes, Yanky reaching up; then March can come back with its own picture | ORDERED (KRIAH-MOVES-1) |
+| A3 | Warm-up Garden, both sizes | The game signs are flat 2.0 icons (ycw-ic-games, -blocks, -detective, ycb-ic-worksheet, -music, -trophy) floating over the garden path; the magnifier covers the path (4, 5) | Order KRIAH-MOVES-1 part 2: painted garden game stands in the kingdom style; until then the icons stay (they work) | ORDERED (KRIAH-MOVES-1) |
+| A4 | Warm-up Garden, centre | A locked "Which picture? Not yet" plaque in the middle of the path on day 1 (3) | Garden opens on the first game he can play (code, Garden owner: PRACTICE / ROOMS-WORLD) | TO RECHECK (my look caught the garden mid-move; gate.js already opens on the first open game) |
+| A5 | Fix-it card, every lesson | Pale blue card while every other card is warm cream (5) | Leave: the colour marks "fix it" on purpose (HOS-1218 look); listed only | KEEP |
+| A6 | Lesson room, both sizes | The wall of hanging lamps clutters; on the phone it fills the top third (1, 5) | CLEAR-3 (soften the lamps behind the card) | CLEAR-3 |
+| A7 | Meet card | The letter's picture is a small square beside the plain letter (7) | CLEAR-3 (picture big, each part when the king names it) | CLEAR-3 |
+| A8 | Courtyard, 1366 | Four sticker cards (Garden, Library, Treasury, My palace) on the scene, three locked (3, 4) | CLEAR-1 | CLEAR-1 |
+| A9 | Courtyard, 390 | A jewellery stand, a tree and books float on a band under the fountain; "Garden, after your lesson" locked plaque and two arrows (3, 4) | CLEAR-2 | CLEAR-2 |
+
+Yardstick, the stretch card (looked at 1366 and 390): 1 pass, 2 pass (no gold), 3 pass (a tap goes on), 4 pass for 2 of 3 moves (A2 waits on the order), 5 pass (one painted style), 6 pass, 7 n/a (not a learning card).
+
+## CLEAR-2, the courtyard on a phone, 2026-12-18 15:10 UTC (session_016N866tFFisnfQMD6NS7rgv)
+Yardstick points 1-7 (pass/fail; 7 is for learning cards: n/a). Looked at as a made-up boy, scale 1.
+
+| Screen | 1 next in 2 s | 2 one gold | 3 no dead/locks | 4 every picture a job | 5 one style, nothing covered | 6 phone clean | 7 |
+|---|---|---|---|---|---|---|---|
+| 390x844 before the lesson | pass | pass | pass | pass | pass | pass | n/a |
+| 390x844 after today's lesson (Garden gold, lesson "Next time") | pass | pass | pass | pass | pass | pass | n/a |
+| 360x640 before / after | pass | pass | pass | pass | pass | pass (top row one line) | n/a |
+| 768x1024 tablet before / after | pass | pass | pass | pass | pass (Yanky clear) | pass | n/a |
+| 390x844 picture courtyard (reduced motion) | pass | pass | pass | pass | pass | pass (dark band below the painting, as before) | n/a |
+

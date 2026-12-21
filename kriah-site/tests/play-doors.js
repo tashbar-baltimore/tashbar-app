@@ -37,7 +37,7 @@ const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
     ok(await p.evaluate(()=>__kkw.doors.read.a===0), W+': the door shuts behind him');
     await p.waitForTimeout(1600);
     const c=await p.evaluate(()=>{ const q=__kkw.cam.position; return [q.x,q.z]; });
-    ok(Math.abs(c[0])<.6 && Math.abs(c[1]+1.5)<.8, W+': he ends where the doors are his buttons ('+c.map(n=>n.toFixed(1))+')');
+    ok(Math.abs(c[0])<.6 && Math.abs(c[1]-(W<vp.height?-4.5:-1.5))<.8, W+': he ends where the doors are his buttons (nearer the palace on an upright phone, CLEAR-2) ('+c.map(n=>n.toFixed(1))+')');
     // the grown-ups door still works after the walk out
     await p.click('.kktop [data-door=grownups]',{force:true}); await p.waitForSelector('#app .panel'); ok(true, W+': the grown-ups door works');
     await p.close(); }

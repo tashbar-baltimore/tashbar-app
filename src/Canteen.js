@@ -534,6 +534,18 @@ function cnKioskSignIn(code) {
   cache.put('cn_tok_' + token, JSON.stringify({ id: s.id, name: s.name, role: s.role }), 12 * 3600);
   return { ok: true, token: token, name: s.name, role: s.role };
 }
+/* 2.0 Canteen Office (HoS 2026-12-17: "nothing should require more than 1 or 2 clicks"; 2026-12-18: "you can open any pull request you want"):
+   a staff member already signed in with his own staff code, whose role opens the counter (canteen or head, as cnKioskSignIn), opens it
+   without typing the canteen code again. Same kiosk token as cnKioskSignIn. Anyone else gets { ok: false } and types the code. */
+function cnKioskFromStaff(token) {
+  var sess; try { sess = msSession_(token); } catch (e) { return { ok: false }; }
+  if (!sess || sess.role !== 'staff' || !sess.staff || !sess.staff.id) return { ok: false };
+  var s = cnStaffAll_().filter(function (x) { return x.id === sess.staff.id && x.active; })[0];
+  if (!s || (s.role !== 'canteen' && s.role !== 'head')) return { ok: false };
+  var t = Utilities.getUuid();
+  CacheService.getScriptCache().put('cn_tok_' + t, JSON.stringify({ id: s.id, name: s.name, role: s.role }), 12 * 3600);
+  return { ok: true, token: t, name: s.name, role: s.role };
+}
 function cnKiosk_(token) {
   if (!token || typeof token !== 'string' || token.length > 80) throw new Error('Please sign in again.');
   var raw = CacheService.getScriptCache().get('cn_tok_' + token); if (!raw) throw new Error('Please sign in again.');

@@ -141,12 +141,12 @@ for (const [ch, b, name, sound, line, how, src, back, front] of L) {
 }
 const mem = glyph('מ');
 /* The nekudos poster pictures (order KRIAH-NEK-1, shared library abp-nek-*): the poster boy beside a plain Mem (Vov for
-   Shuruk; Alef for Kometz, which lesson 1 teaches long before Mem: abp-nek-kometz-alef, made by tools/nek-alef.py until
-   order KRIAH-NEK-2 comes) with the nekudah made of real things. `heb` = the Hebrew the picture shows (tests/check-items.js). As he learns it, the picture washes out and the plain letter with its
+   Shuruk; Alef for Kometz, which lesson 1 teaches long before Mem: abp-nek-kometz-on-alef, order KRIAH-NEK-2 (the stand-in
+   abp-nek-kometz-alef, made by tools/nek-alef.py, stays in the library)) with the nekudah made of real things. `heb` = the Hebrew the picture shows (tests/check-items.js). As he learns it, the picture washes out and the plain letter with its
    plain nekudah shows (the dots below, drawn in ink). */
 const dot = (x,y) => `<circle cx="${x}" cy="${y}" r="6"/>`;
 const NEKPIC = {
-  kometz: ['abp-nek-kometz-alef', `<rect x="80" y="164" width="40" height="7" rx="2"/><rect x="96" y="164" width="8" height="19" rx="2"/>`],
+  kometz: ['abp-nek-kometz-on-alef', `<rect x="80" y="164" width="40" height="7" rx="2"/><rect x="96" y="164" width="8" height="19" rx="2"/>`],
   pasach: ['abp-nek-pasach', `<rect x="78" y="166" width="44" height="7" rx="2"/>`],
   tzeirei:['abp-nek-tzeirei', dot(86,172)+dot(114,172)],
   segol:  ['abp-nek-segol', dot(86,168)+dot(114,168)+dot(100,186)],

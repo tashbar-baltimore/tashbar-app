@@ -36,7 +36,6 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
       let S; Object.defineProperty(window,'KKSay',{configurable:true, get:()=>S, set:v=>{ S=v; const f=v.speak.bind(v); v.speak=(t,h)=>{ __given.push(String(t)); return f(t,h); }; }});
       setInterval(()=>{ document.querySelectorAll('.kkscroll p').forEach(e=>{ const t=e.textContent.replace(/\s+/g,' ').trim(); if(t && !__shown.includes(t)) __shown.push(t); }); }, 80); });
     await p.goto(url); await KK.start(p,'parent'); await KK.named(p,'Moshe'); await KK.passGate(p); await p.waitForTimeout(2500);
-    if(W>1000){ await p.hover('.kkdoor[data-door=library]',{force:true}); await p.waitForTimeout(400); }
     // today's lesson, through to its end card
     await p.click(W>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]',{force:true}); await p.waitForSelector('.qgo.in',{timeout:30000});
     for(let n=0;n<220;n++){ const st=await p.evaluate(()=>({end:!!document.querySelector('.qcard.end'), orb:!!document.querySelector('.qorb:not(.on)'), okb:!!document.querySelector('.qadult:not([hidden]) .qok'), go:!!document.querySelector('.qgo.in:not([disabled])')}));
@@ -52,7 +51,6 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
     const badM=r.machine.filter(t=>/[\u0590-\u05FF]/.test(t) || NAMES.test(t) || /Moshe/.test(t) || /^Listen:/.test(t) || HEBEN.test(t));
     ok(!badM.length, `${W}: the machine voice never says Hebrew, a letter's or nekudah's name, a Hebrew sound or his name${badM.length?' (said: '+badM.slice(0,3).join(' | ')+')':''}`);
     ok(r.machine.length>=5, `${W}: the voice speaks (${r.machine.length} lines)`);
-    if(W>1000) ok(r.machine.includes('Library'), `${W}: pointing at a door says its name`);
     // Catch the letter, his first round: the hand shows him what to do
     await p.goto(url); await p.waitForSelector('[data-boy], .kkname, .kkdoor',{timeout:20000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); await KK.passGate(p); await KK.garden(p,'catch'); await p.waitForSelector('.crownbox');
     ok(await p.waitForSelector('.kkhand.on',{timeout:4000}).then(()=>true,()=>false), `${W}: Catch the letter opens with the hand that shows what to catch`);
@@ -69,6 +67,7 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
       e.dispatchEvent(new PointerEvent('pointerdown',{pointerType:'touch',bubbles:true,cancelable:true,button:0,clientX:r.x+r.width/2,clientY:r.y+r.height/2})); }, sel);
     await p.click('[data-boy]',{force:true}); await KK.passGate(p); await p.waitForTimeout(2500); await p.evaluate(()=>{ __machine.length=0; });
     await KK.openDoors(p); const gsel=W>1000?'.kkdoor[data-door=garden]':'.kkdock [data-door=garden]';
+    if(W>1000){ await p.waitForTimeout(800); await p.hover('.kkdoor[data-door=library]',{force:true}); await p.waitForTimeout(400); ok((await p.evaluate(()=>__machine.slice())).includes('Library'), `${W}: pointing at a door says its name`); await p.mouse.move(0,0); await p.evaluate(()=>{ __machine.length=0; }); }   // an open door: before his lesson a shut one is part of the painting (CLEAR)
     await touch(gsel); await p.waitForTimeout(700);
     const t1=await p.evaluate(s=>({arm:!!document.querySelector(s+'.kkarm'), going:!!document.querySelector('[data-going]'), said:__machine.slice()}), gsel);
     ok(t1.arm && !t1.going && t1.said.includes('Garden'), `${W}: touch: the first tap on the Garden door says "Garden" and makes it glow; he stays (${JSON.stringify(t1)})`);
