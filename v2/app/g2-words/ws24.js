@@ -17,6 +17,7 @@ WSU({
 "sauce": "s · au · c · e (the e makes c say s)",
 "pause": "p · au · s · e (the s says z, the e is silent)"
 },
+"tryActs": ["sort", "gap:0", "gap:2", "sent", "fix:3", "sortBig"],
 "groups": [
 {
 "bin": "all",

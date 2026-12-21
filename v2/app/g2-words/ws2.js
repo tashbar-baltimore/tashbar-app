@@ -16,6 +16,7 @@ WSU({
   { "label": "egg", "title": "Say <em>egg</em>. Hear e? Now say <em>pet</em>.", "parts": ["p", "e", "t"], "notes": ["Write <b>p</b>.", "The middle: e, like egg. <b>e</b>.", "Write <b>t</b>."], "end": "p-e-t: <b>pet</b>." },
   { "label": "ox", "title": "Say <em>ox</em>. Hear o? Now say <em>pot</em>.", "parts": ["p", "o", "t"], "notes": ["Write <b>p</b>.", "The middle: o, like ox. <b>o</b>.", "Write <b>t</b>."], "end": "p-o-t: <b>pot</b>. Only the middle changed." },
   { "label": "up", "title": "Say <em>up</em>. Hear u? Now say <em>hut</em>.", "parts": ["h", "u", "t"], "notes": ["Write <b>h</b>.", "The middle: u, like up. <b>u</b>.", "Write <b>t</b>."], "end": "h-u-t: <b>hut</b>." } ] },
+"tryActs": ["sort", "hear", "sortBig", "sent", "gap:2", "fix:0"],
 "groups": [
 {
 "bin": "short e (as in egg)",

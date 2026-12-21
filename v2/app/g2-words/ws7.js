@@ -8,6 +8,7 @@ WSU({
 "scene": {"pic": "/pics/ws-u07-mule.webp", "alt": "Long ago, a bearded sock maker loads a sack of socks onto a mule; a boy holds the rope", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 60, "y": 42, "w": 24}, "grows": {"pieces": ["/pics/ws2-g-sock.webp"], "size": 5, "n": 10, "at": [[38, 92, 0], [44, 95, 0], [50, 92, 0], [56, 95, 0], [62, 92, 0], [68, 95, 0], [74, 92, 0], [41, 88, 0], [53, 88, 0], [65, 88, 0]]}},
 "today": "Short u, or long u with silent e.",
 "reteach": {"way": "the picture changes when the e comes", "teach": [{"label": "cub", "title": "Say <em>cub</em>.", "parts": ["c", "u", "b"], "notes": ["c.", "u, like up.", "b."], "end": "A bear cub: <b>cub</b>."}, {"label": "cube", "title": "Put e at the end.", "parts": ["c", "u", "b", "e"], "notes": ["c.", "u says its name.", "b.", "e."], "end": "Now it is a cube: <b>cube</b>."}]},
+"tryActs": ["sort", "sent", "hear", "sortBig", "clue", "hear"],
 "groups": [
 {
 "blank": "u[^aeiou]+$",
