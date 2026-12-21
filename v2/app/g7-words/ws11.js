@@ -11,6 +11,7 @@ scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election d
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
+todayPair: true,
 id: 'g7-ws11', skill: 'I can choose advice or advise, breath or breathe.', builds: 'Unit 10: than, then, lose, loose', teams: 'ce|se|th|cy|sy',
 say: { advice: 'ad · vice: a thing, says ice', breath: 'breath: a thing, short e', device: 'de · vice: a thing, says ice', prophecy: 'proph · e · cy: a thing, ends see',
  advise: 'ad · vise: an action, says eyes', breathe: 'breathe: an action, long e, then e', devise: 'de · vise: an action, says eyes', prophesy: 'proph · e · sy: an action, ends sigh',
