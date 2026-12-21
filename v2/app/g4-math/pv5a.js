@@ -26,7 +26,7 @@
     /* read the board and write the number */
     write: function () { var n = num(R(5, 6), R(0, 2)); return F5.write({ d: D(n), say: 'How much is on the board? Write it.', short: 'write ' + F(n) }); },
     /* tap the place of the digit worth an amount */
-    worth: function () { var n = num(6, R(0, 1)), d = D(n), c; do { c = R(0, 5); } while (!d[c]); var w = d[c] * F5.VAL[c];
+    worth: function () { var n = num(6, R(0, 1)), d = D(n), c; var g = 0; do { c = R(0, 5); } while ((!d[c] || d[c] === 1 && g++ < 40)); var w = d[c] * F5.VAL[c];
       return F5.tap({ rows: [d], ans: c, n: F(w), say: 'Which digit is worth ' + F(w) + '? Tap its place.', short: 'worth ' + F(w) + ' in ' + F(n), cue: 'Tap the top of a column.',
         why: 'In ' + F(n) + ', the ' + d[c] + ' is in the ' + F5.NAME[c] + ': ' + F5.pl(d[c], c) + ' = <b>' + F(w) + '</b>.' }); },
     /* which words match the board */
