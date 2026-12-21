@@ -10,8 +10,8 @@
    Also pad (the top or bottom of a fraction), pick (the simplest fraction; what a bar means), who.
    Two-right test (PROMPT-V6 section 4): the bar is right at the first repeat or any later whole repeat of the same length; the
    simplest-fraction pick offers three different values; every key is worked again by docs/v2-all/program/l8-checks/chkl8d.js.
-   Mistake met head-on: 0.272727... = 27/100 (treated as a decimal that ends). Big moment: five boards.
-   Who's right? turn: Dovid (est9 Tzvi, pyth9 Avrumi). Oops: Tzvi. */
+   Mistake met head-on: 0.272727... = 27/100 (treated as a decimal that ends). Shape (TEACH-PRACTICE-DEEPEN 1b): a game follows, so no big moment, oops or mixed review.
+   Who's right? turn: Dovid (est9 Tzvi, pyth9 Avrumi). */
 (function () {
   var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
   var Bs = function (t) { var n = t.replace(/<[^>]*>/g, '').length; return B('<span style="font-size:' + (n > 22 ? '.52' : n > 16 ? '.6' : '.68') + 'em;white-space:nowrap">' + t + '</span>'); };
@@ -99,7 +99,7 @@
     var it = { kind: 'times10', act: true, drawn: 1, a: o.a, b: o.b, digits: q.d, per: per, ans: per, say: o.say || 'Times 10 until the repeats line up.',
       show: tell(o.story || 'The tape reads ' + dotted(o.a, o.b) + ' m.'), short: 'line up ' + dotted(o.a, o.b), n: (per === 1 ? '10x' : '100x'), who: o.who,
       pay: o.pay || (per === 1 ? '10x − x: over 9!' : '100x − x: over 99!'),
-      why: (per === 1 ? '10x' : '100x') + ' = ' + q.d.slice(0, per) + '.' + q.d.slice(per, per + 4) + '... and x = 0.' + q.d.slice(0, 4) + '... Take away: ' + (per === 1 ? '9x' : '99x') + ' = ' + (+q.d.slice(0, per)) + '. <b>x = ' + (+q.d.slice(0, per)) + '/' + (per === 1 ? 9 : 99) + '</b>.' };
+      why: (per === 1 ? '10x' : '100x') + ' = ' + (+q.d.slice(0, per)) + '.' + q.d.slice(per, per + 4) + '... and x = 0.' + q.d.slice(0, 4) + '... Take away: ' + (per === 1 ? '9x' : '99x') + ' = ' + (+q.d.slice(0, per)) + '. <b>x = ' + (+q.d.slice(0, per)) + '/' + (per === 1 ? 9 : 99) + '</b>.' };
     it.draw = function (sc, head, finish, quiet) { var s = 0, P = ['x', '10x', '100x', '1,000x'];
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="pv-rows" id="rw"></div><div class="hopbtns"><button class="trade" id="tlo" aria-label="divide by 10">÷ 10</button> <button class="trade" id="thi" aria-label="times 10">× 10</button></div><div class="hopbtns"><button class="trade" id="tck">Check</button></div>');
       board(1, 0, 'tape: ' + dotted(o.a, o.b) + ' m');
@@ -131,17 +131,24 @@
   /* "I do" on the board: each step { line, b, take, lab } shows, one after another */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; board(1, 0, '1 m');
-    var step = function () { if (k >= steps.length) { PV.next('Next', function () { PV.go(); }); return; } var o = steps[k++]; board(o.b, o.take || 0, o.lab);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; board(o.b, o.take || 0, o.lab);
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: <em>ninths</em>.', [
+      { line: 'Cut 1 m into 9. One piece: 0.111... m.', b: 9, take: 1, lab: '1/9 = 0.111...' },
+      { line: 'Four pieces: 0.444... m. That is 4/9.', b: 9, take: 4, lab: '4/9 = 0.444...' },
+      { line: 'Seven pieces: 0.777... m. That is 7/9.', b: 9, take: 7, lab: '7/9 = 0.777...' },
+      { line: 'One digit repeats: put it over 9.', b: 9, take: 7, lab: '0.777... = 7/9' }],
+    I.one, 'One digit repeats: that digit over 9.'); };
   var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'One board, three pieces', run: function (sc) {
-    PV.show(sc, STAGE.say('Cut a board with <em>Reb Yehuda</em>!') + '<p class="hline">1 m of board. Three equal pieces.</p><p class="hline">The tape reads 0.333... The 3s never stop!</p>');
-    PV.next('Let\'s see why');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'One board, three pieces', run: function (sc) {
-    PV.ask(sc, barAct({ a: 1, b: 3, story: 'Cut 1 m into 3. Take 1 piece.', pay: 'The 3 repeats!' }), 'learn', PV.go);
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Turn a <em>repeating decimal</em> into a fraction.') + '<p class="hline">Cut 1 m of board into equal pieces.</p>');
+    PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 4, max: 1, say: 'Warm-up! What number goes on the bottom?', show: Bs('0.75 = 3/' + Q), short: '0.75', why: '0.75 = 75/100 = <b>3/4</b>.' }, 'learn', PV.go);
@@ -149,67 +156,41 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Warm-up! What kind of number is it?', show: Bs('0.121212...'), opts: ['Rational, not whole', 'Irrational', 'A whole number'], right: 0, n: 'rational', short: '0.1212 kind', why: 'It repeats, so it is a fraction: <b>rational</b>.' }), 'learn', PV.go);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: why it repeats', run: function (sc) {
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: why it repeats', run: function (sc) {
     demo(sc, 'Divide: the <em>remainder</em> comes back.', [
       { line: '1 m ÷ 3. Each piece gets 0.3 m.', b: 3, take: 1, lab: '0.3 m each, 0.1 m left' },
       { line: 'Cut the 0.1 m left into 3. 0.03 more each.', b: 3, take: 1, lab: '0.33 m each, 0.01 m left' },
       { line: 'The same 1 is left. Again and again.', b: 3, take: 1, lab: '0.333... m each' },
       { line: 'Same remainder, same digit: 0.333... forever.', b: 3, take: 1, lab: '1/3 m = 0.333... m' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: over 9', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which digits come back again?', false]; PV.ask(sc, I.cut(), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: over 9', run: function (sc) {
     demo(sc, 'One digit repeats: put it <em>over 9</em>.', [
       { line: 'Cut 1 m into 9: 1/9 = 0.111...', b: 9, take: 1, lab: '1/9 = 0.111...' },
       { line: 'Take 7 pieces: 0.777... = 7/9.', b: 9, take: 7, lab: '7/9 = 0.777...' },
       { line: 'Take 3: 0.333... = 3/9 = 1/3.', b: 9, take: 3, lab: '3/9 = 1/3 = 0.333...' }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: line them up', run: function (sc) {
-    G4.worked(sc, 'Two digits repeat: line them <em>up</em>.', [Bs('x = 0.272727...'), Bs('100x = 27.2727...'), Bs('99x = 27'), Bs('x = 27/99 = 3/11')],
-      ['Call it x. Two digits repeat.', 'Times 100. The repeats line up.', 'Take away x. The repeats are gone.', 'Divide by 99. Simplify: 3/11.'], 'Line up the repeats, then take away.');
-  } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: a digit first', run: function (sc) {
-    G4.worked(sc, 'A digit <em>before</em> the repeat.', [Bs('x = 0.1666...'), Bs('10x = 1.666...'), Bs('100x = 16.666...'), Bs('90x = 15'), Bs('x = 15/90 = 1/6')],
-      ['Call it x.', 'Times 10.', 'Times 100. The 6s line up.', 'Take away: the 6s are gone.', 'Divide, then simplify: 1/6.'], 'Line up the repeats, then take away.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which digits come back again?', false]; PV.ask(sc, I.cut(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Does it end, or repeat?', true];
     PV.ask(sc, { kind: 'who', say: '0.444... as a fraction? Who\'s right?', show: Bs('0.444...'),
       opts: [{ name: 'Avrumi', say: '4/10. One digit after the point.', pic: PIC.avrumi }, { name: 'Dovid', say: '4/9. One digit repeats: over 9.', pic: PIC.dovid }, { name: 'Tzvi', say: '1/4. The digit is 4.', pic: PIC.tzvi }], right: 1,
       why: 'It repeats, so over 9: <b>4/9</b>. Check: 4 ÷ 9 = 0.444... Avrumi wrote 0.4, which ends. Tzvi\'s 1/4 is 0.25.', pay: 'Dovid is right!' }, 'learn', PV.go);
   } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: line them up', run: function (sc) {
+    G4.worked(sc, 'Two digits repeat: line them <em>up</em>.', [Bs('x = 0.272727...'), Bs('100x = 27.2727...'), Bs('99x = 27'), Bs('x = 27/99 = 3/11')],
+      ['Call it x. Two digits repeat.', 'Times 100. The repeats line up.', 'Take away x. The repeats are gone.', 'Divide by 99. Simplify: 3/11.'], 'Line up the repeats, then take away.');
+  } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look after the point. Do they match?', true]; PV.ask(sc, I.line(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Over 9 or 99, then simplify.', true]; PV.ask(sc, I.simp(), 'learn', PV.go); } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: a digit first', run: function (sc) {
+    G4.worked(sc, 'A digit <em>before</em> the repeat.', [Bs('x = 0.1666...'), Bs('10x = 1.666...'), Bs('100x = 16.666...'), Bs('90x = 15'), Bs('x = 15/90 = 1/6')],
+      ['Call it x.', 'Times 10.', 'Times 100. The 6s line up.', 'Take away: the 6s are gone.', 'Divide, then simplify: 1/6.'], 'Line up the repeats, then take away.');
+  } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times 10 until the repeats line up. Take away. Then simplify.', true]; PV.ask(sc, I.mixed(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five boards: line up the repeats, then write the fraction */
-  var MY = [[5, 9, 5, 'top'], [9, 11, 9, 'top'], [2, 3, 2, 'top'], [5, 11, 11, 'bottom'], [1, 11, 11, 'bottom']], mi = 0, mst = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Five boards', run: function bigRun(sc) {
-    var m = MY[mi], hd = G4.bigHead(BOARD, 'A long wooden board', 'Five boards. Turn each tape into a fraction.'); window.__big = { ask: true }; STAGE.item();
-    if (!mst) { PV.ask(sc, slideAct({ a: m[0], b: m[1], say: 'Board ' + (mi + 1) + ': times 10 until they line up.', who: 'Board ' + (mi + 1) }), 'learn', function (ok) { if (ok) mst = 1; bigRun(sc); }, hd); return; }
-    var d = dotted(m[0], m[1]), top = m[3] === 'top';
-    PV.ask(sc, { kind: 'pad', n: m[2], max: 2, say: 'Board ' + (mi + 1) + ': what number goes ' + (top ? 'on top?' : 'on the bottom?'), show: Bs(d + ' = ' + (top ? Q + '/' + m[1] : m[0] + '/' + Q)), short: 'board ' + (mi + 1), pay: m[0] + '/' + m[1] + ' m!',
-      why: d + ' = ' + m[0] + '/' + m[1] + '. Check: ' + m[0] + ' ÷ ' + m[1] + ' = ' + d + ' <b>' + m[2] + '</b>.' },
-      'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Board ' + (mi + 1), slip: m[0] + '/' + m[1] + ' m' }); mi++; mst = 0; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
-    board(1, 0, 'tape: ' + d + ' m');   /* the board stays on the yard while he writes the fraction */
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.tzvi, 'Tzvi', '0.272727... = 27/100 ?'),
-      opts: ['It repeats. Two digits repeat: put 27 over 99.', 'He should put 27 over 1,000 for three places.', 'Nothing. 27/100 is the same as 0.272727... here.'], right: 0, n: 'over 99',
-      why: '27/100 is 0.27, and it stops. A repeat goes over 99.', pay: 'Repeats go over 9s!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 3, max: 1, say: 'Fix it. What number goes on top?', show: Bs('0.272727... = ' + Q + '/11'), short: 'fix', why: '27/99. Divide by 9: <b>3/11</b>.' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      I.one(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 8, max: 2, say: 'Which whole number goes in the box?', show: Bs('7 < √55 < ' + Q), short: '√55 above', why: '49 < 55 < 64: <b>8</b>.' },
-      { kind: 'pad', n: 9, max: 2, neg: true, say: 'What is the square root?', show: Bs('√81 = ' + Q), short: '√81', why: '9 × 9 = 81: <b>9</b>.' },
-      { kind: 'pad', n: 5, max: 2, neg: true, say: 'What is the missing power?', show: Bs('2³ × 2² = 2<sup style="color:#e0452b">?</sup>'), short: '2³ × 2²', why: '×: add the powers. 3 + 2 = <b>5</b>.' },
-      { kind: 'pad', n: 2, max: 2, neg: true, say: 'Solve. What is x?', show: Bs('5x − 3 = 2x + 3'), short: '5x − 3 = 2x + 3', why: '3x − 3 = 3. 3x = 6. x = <b>2</b>.' }
-    ]);
-  } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'One digit repeats: over 9. Two digits repeat: <em>over 99</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'Your boards', home: 'Divide 1 by 7 by hand. When does it repeat?' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every piece he gets right goes on the lumber pile */
     grows: { pieces: [BOARD], size: 12, n: 24, at: (function () { var a = []; for (var i = 0; i < 24; i++) a.push([62 + (i % 3) * 12.5, 95 - Math.floor(i / 3) * 3.2]); return a; })() } },
-    game: { game: 'sky-bridges', skill: 'MATH.NUM.L09.04' }, shufPicks: true, id: 'g8-rep9', skill: 'I can turn a repeating decimal into a fraction.', builds: 'Level 8: rational or irrational', grower: { label: 'Pieces cut', slots: 24 }, screens: S }); });
+    game: { game: 'sky-bridges', skill: 'MATH.NUM.L09.04' }, shufPicks: true, id: 'g8-rep9', skill: 'I can turn a repeating decimal into a fraction.', builds: 'Level 8: rational or irrational', grower: { label: 'Pieces cut', slots: 24 }, reteach: reteach, screens: S }); });
 })();

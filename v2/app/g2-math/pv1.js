@@ -12,7 +12,10 @@
 
   /* item makers (each used by the ladder and the check) */
   var I = {
-    build: function (n) { return { kind: 'build', n: n, say: 'Pack <em>' + n + '</em> rugelach.', short: 'Pack ' + n }; },
+    /* at most 12 pieces to pack from an empty mat (audit 2026-12-20: 989 took 26 taps, a tapping job, not thinking). Same places
+       empty or full as the number it was given; the reading questions keep every digit 1-9. */
+    build: function (n) { var a = H(n); while (a[0] + a[1] + a[2] > 12) a = a.map(function (d) { return d ? R(1, 9) : 0; }); n = a[0] * 100 + a[1] * 10 + a[2];
+      return { kind: 'build', n: n, say: 'Pack <em>' + n + '</em> rugelach.', short: 'Pack ' + n }; },
     read: function (n) { return { kind: 'read', n: n, v: H(n), say: 'How many rugelach? Write the number.', short: PV.nm(0, H(n)[0]) + ', ' + PV.nm(1, H(n)[1]) + ', ' + PV.nm(2, H(n)[2]) }; },
     words: function (n) { return { kind: 'words', n: n, say: 'Write this number.', show: '<div class="words">' + PV.words(n) + '</div>', short: PV.words(n),
       why: (function () { var a = H(n); return 'Hundreds: ' + a[0] + '. Tens: ' + a[1] + '. Ones: ' + a[2] + '. It is <b>' + n + '</b>.'; })() }; },
@@ -113,7 +116,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 132, counts: true, hint: true, say: 'Let\'s pack <em>132</em>. The glow shows where.', pay: '1 box, 3 trays, 2 ones.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the boxes first.', true];
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each box is 100. Each tray is 10. Each one is 1.', true];
     PV.ask(sc, { kind: 'read', n: 416, v: [4, 1, 6], say: 'Count the boxes first. Then trays, then ones.', pay: '4 hundreds, 1 ten, 6 ones.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count each kind. Then read the number.', true];

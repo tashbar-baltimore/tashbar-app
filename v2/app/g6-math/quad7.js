@@ -12,8 +12,8 @@
    Two-right test (PROMPT-V6 section 4): each of x > a, x ≥ a, x < a, x ≤ a draws a different picture, so one choice fits; a point
    is never on an axis and never has x = y or x = −y, so (x, y), (y, x) and the sign slip are three different points; a solution
    pick has exactly one number that makes it true (checked by docs/v2-all/program/l6-checks/chkl6d.js from the drawing).
-   Mistake met head-on: (−2, 3) put at (3, −2), the numbers swapped. Big moment: five places on Zeidy's map.
-   Who's right? turn: Avrumi (vol7 Binyamin, prob7 Yehuda). Oops: Binyamin. */
+   Mistake met head-on: (−2, 3) put at (3, −2), the numbers swapped. Shape (TEACH-PRACTICE-DEEPEN 1b): a game follows, so no big moment, oops or mixed review.
+   Who's right? turn: Avrumi (vol7 Binyamin, prob7 Yehuda). */
 (function () {
   var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
   var PIC = { scene: '/pics/m2-fair-map-top.webp', alt: 'The school yard seen from above: an open square yard with grass, trees, bushes and a gate',
@@ -51,11 +51,11 @@
   var I = {
     /* he draws it: x op a on the line (the dot, open or filled, and the arrow) */
     draw: function () { var k = kb(4, 'dr'), a = R(-6, 6);
-      return { kind: 'ineq', act: true, a: a, op: OPS[k], lo: a - 5 + R(-2, 2), say: 'Draw it on the line.', show: B('x ' + OPS[k] + ' ' + sg(a)), short: 'draw x ' + OPS[k] + ' ' + a,
+      return { kind: 'ineq', yard: true, act: true, a: a, op: OPS[k], lo: a - 5 + R(-2, 2), say: 'Draw it on the line.', show: B('x ' + OPS[k] + ' ' + sg(a)), short: 'draw x ' + OPS[k] + ' ' + a,
         why: (k % 2 ? 'Fill the dot: ' + sg(a) + ' is in. ' : 'Leave the dot open: ' + sg(a) + ' is not in. ') + (k < 2 ? 'Bigger numbers: the arrow goes right.' : 'Smaller numbers: the arrow goes left.') }; },
     /* a fair rule in words: he draws it */
     rule: function () { var k = kb(4, 'ru'), st = PV.pick(STORY);
-      return { kind: 'ineq', act: true, a: st[2], op: OPS[k], lo: st[2] - 5 + R(-1, 1), say: 'Draw the rule. x is the number.', show: tell(st[0] + WORDS[k][0] + st[1]), short: WORDS[k][0] + ' ' + st[2],
+      return { kind: 'ineq', yard: true, act: true, a: st[2], op: OPS[k], lo: st[2] - 5 + R(-1, 1), say: 'Draw the rule. x is the number.', show: tell(st[0] + WORDS[k][0] + st[1]), short: WORDS[k][0] + ' ' + st[2],
         why: '"' + WORDS[k][0] + '" is ' + OPS[k] + '. ' + (k % 2 ? 'Fill the dot: ' + st[2] + ' is allowed.' : 'Leave the dot open: ' + st[2] + ' is not allowed.') + ' The arrow goes ' + (k < 2 ? 'right.' : 'left.') }; },
     /* he puts a booth at its point on the yard */
     put: function () { var p = pt(kb(4, 'pq')), b = PV.pick(BOOTH);
@@ -96,7 +96,7 @@
     dist: function () { var across = R(0, 1), a = R(1, 4), b = R(1, 4), c = R(-4, 4), cross = kb(2, 'ds'), p, q, d;
       if (cross) { p = -a; q = b; d = a + b; } else { var s = PV.pick([1, -1]); while (a === b) b = R(1, 4); p = s * Math.min(a, b); q = s * Math.max(a, b); d = Math.abs(a - b); }
       var A = across ? [p, c] : [c, p], Bp = across ? [q, c] : [c, q];
-      return { kind: 'pad', n: d, max: 2, say: 'How far apart are the two dots?', show: grid([[A[0], A[1], 'A'], [Bp[0], Bp[1], 'B']]) + B('<span style="font-size:.7em">A ' + P(A[0], A[1]) + ' · B ' + P(Bp[0], Bp[1]) + '</span>'), short: 'dist ' + P(A[0], A[1]) + ' ' + P(Bp[0], Bp[1]),
+      return { kind: 'pad', n: d, max: 2, say: 'How far apart are the two dots?', sceneGrid: { box: BOX, min: -4, max: 4, pts: [[A[0], A[1], 'A'], [Bp[0], Bp[1], 'B']] }, show: B('<span style="font-size:.7em">A ' + P(A[0], A[1]) + ' · B ' + P(Bp[0], Bp[1]) + '</span>'), short: 'dist ' + P(A[0], A[1]) + ' ' + P(Bp[0], Bp[1]),
         why: cross ? 'One is ' + a + ' from 0, the other ' + b + ' on the other side: ' + a + ' + ' + b + ' = <b>' + d + '</b>.' : 'Both on one side of 0: ' + Math.max(a, b) + ' − ' + Math.min(a, b) + ' = <b>' + d + '</b>.' }; }
   };
   /* a short try of 6 (a game level follows): he draws or puts each one himself */
@@ -107,13 +107,9 @@
   ];
   var checkSet = function () { return [I.draw(), I.sol(), I.rule(), I.put(), I.quad(), I.dist()]; };
   var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The fair', run: function (sc) {
-    PV.show(sc, STAGE.say('Set up the <em>Chanukah fair</em>!') + '<p class="hline">This is the school yard from above. You put the booths.</p>');
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Draw <em>x &gt; 3</em> on a number line. Put booths on the grid.') + '<p class="hline">This is the school yard from above. You put the booths.</p>');
     PV.next('Let\'s start');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The fair', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'The booth is 3 left of 0. Which number?', show: tell('The middle of the yard is 0. The food booth is 3 to the left.'), opts: ['3', '−3', '0'], right: 1, n: '−3',
-      why: 'Left of 0 is minus: <b>−3</b>.', pay: '−3!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Warm-up! Which is the biggest?', show: B('−7 · −2 · −5'), opts: ['−7', '−2', '−5'], right: 1, n: '−2', short: 'biggest', why: '−2 is closest to 0, furthest right: <b>−2</b>.' }), 'learn', PV.go);
@@ -121,66 +117,62 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 4, max: 1, say: 'Warm-up! How far across is the dot?', show: grid([[4, 2]]), short: 'across 4', why: 'Across first: <b>4</b>, then up 2.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: more than', run: function (sc) {
-    G4.worked(sc, 'x > 3: every number <em>past 3</em>.', [nline('>', 3, ''), nline('>', 3, ''), nline('≥', 3, '')],
-      ['4, 5, 6 and 3½ all work. The arrow goes right.', 'The dot is open: 3 itself is not more than 3.', 'x ≥ 3: fill the dot. Now 3 is in.'], 'Open dot: not in. Filled dot: in.');
+  /* "I do" on the yard: the number line is painted across it; each step { line, op, a, lo } shows, one after another */
+  var $ = function (q) { return document.querySelector(q); };
+  var lineDemo = function (sc, title, steps) {
+    PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0;
+    var paint = function (o) { if ($('#pvspots')) $('#pvspots').innerHTML = '<div class="pv-iqyard">' + nline(o.op, o.a, '', o.lo).replace('width="300" height="72"', 'style="width:100%;height:auto"') + '</div>'; };
+    paint(steps[0]);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; paint(o);
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
+    PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+  };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    lineDemo(sc, title, steps); };
+  var reteach = function (sc, back) {
+    again(sc, back, 'Another way: <em>test</em> a number.', [
+      { line: 'x &gt; 2. Is 3 in? 3 is more than 2. Yes.', op: '>', a: 2, lo: -3 },
+      { line: 'Is 2 in? 2 is not more than 2. Open dot.', op: '>', a: 2, lo: -3 },
+      { line: 'Is 1 in? No. The numbers in are to the right.', op: '>', a: 2, lo: -3 }],
+    I.draw, 'Test a number. Is it in? Then draw.'); };
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: more than, less than', run: function (sc) {
+    lineDemo(sc, 'x &gt; 3: every number <em>past 3</em>.', [
+      { line: 'x &gt; 3: 4, 5, 6 all work. The arrow goes right.', op: '>', a: 3, lo: -2 },
+      { line: 'The dot is open: 3 is not more than 3.', op: '>', a: 3, lo: -2 },
+      { line: 'x ≥ 3: fill the dot. Now 3 is in.', op: '≥', a: 3, lo: -2 },
+      { line: 'x &lt; −1: smaller numbers. The arrow goes left.', op: '<', a: -1, lo: -6 },
+      { line: 'At least: ≥. At most: ≤.', op: '≤', a: -1, lo: -6 }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: less than', run: function (sc) {
-    G4.worked(sc, 'x < −1: the arrow goes <em>left</em>.', [nline('<', -1, ''), nline('≤', -1, ''), tell('at least 12: x ≥ 12 · at most 8: x ≤ 8')],
-      ['Smaller numbers are to the left: −2, −3, −10.', 'x ≤ −1: fill the dot. −1 is in too.', 'At least: ≥. At most: ≤.'], 'Less than: left. More than: right.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: four quadrants', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the number. Tap it again to fill it. Then tap Smaller or Bigger.', false]; PV.ask(sc, I.draw(), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: four quadrants', run: function (sc) {
     /* watch: walk from the middle of the yard to (−2, 3), then the four quadrants */
     var steps = [{ line: 'Start in the middle: (0, 0).', path: [[0, 0]] }, { line: 'Across first: 2 left. That is −2.', path: [[0, 0], [-2, 0]] },
       { line: 'Then 3 up. That is 3.', path: [[0, 0], [-2, 0], [-2, 3]], pins: [[-2, 3, BOOTH[0][1]]] }, { line: 'The food booth is at <b>(−2, 3)</b>.', path: [[0, 0], [-2, 0], [-2, 3]], pins: [[-2, 3, BOOTH[0][1]]] },
       { line: 'Left and up is quadrant II. I, II, III, IV go round from the top right.', pins: [[-2, 3, BOOTH[0][1]]], pts: [[3, 3, 'I'], [-3, 3, 'II'], [-3, -3, 'III'], [3, -3, 'IV']] }], k = 0;
     PV.gridDemo(sc, 'Watch: across, then <em>up or down</em>.', { box: BOX, min: -4, max: 4 }, steps);
   } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: how far', run: function (sc) {
-    G4.worked(sc, 'How far apart on <em>one line</em>?', [grid([[-3, 2, 'A'], [4, 2, 'B']]), grid([[1, -1, 'C'], [1, -5, 'D']])],
-      ['A (−3, 2) and B (4, 2): 0 is between. 3 + 4 = 7.', 'C (1, −1) and D (1, −5): one side of 0. 5 − 1 = 4.'], 'Across 0: add. One side: take away.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the number. Tap it again to fill it. Then pick the arrow.', false]; PV.ask(sc, I.draw(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which number goes across?', true];
     PV.ask(sc, { kind: 'who', say: 'Where is the dot? Who\'s right?', show: grid([[-4, -1]]),
       opts: [{ name: 'Dovid', say: '(−1, −4). I read up first.', pic: PIC.dovid }, { name: 'Avrumi', say: '(−4, −1). 4 left, then 1 down.', pic: PIC.avrumi }, { name: 'Tzvi', say: '(4, 1). I counted 4 and 1.', pic: PIC.tzvi }], right: 1,
       why: 'Across first: 4 left is −4. Then 1 down: −1. <b>(−4, −1)</b>. Dovid swapped them. Tzvi lost the minus signs.', pay: 'Avrumi is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Across first. Then up or down.', false]; PV.ask(sc, I.put(), 'learn', PV.go); } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: how far', run: function (sc) {
+    PV.gridDemo(sc, 'How far apart on <em>one line</em>?', { box: BOX, min: -4, max: 4 }, [
+      { line: 'A (−3, 2) and B (4, 2). 0 is between them.', pts: [[-3, 2, 'A'], [4, 2, 'B']] },
+      { line: '3 to 0, then 4 more: 3 + 4 = 7.', pts: [[-3, 2, 'A'], [4, 2, 'B']], path: [[-3, 2], [4, 2]] },
+      { line: 'C (1, −1) and D (1, −4). One side of 0.', pts: [[1, -1, 'C'], [1, -4, 'D']] },
+      { line: '4 − 1 = 3.', pts: [[1, -1, 'C'], [1, -4, 'D']], path: [[1, -1], [1, -4]] }],
+      function () { PV.go(); });
+  } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is 0 between them?', true]; PV.ask(sc, I.dist(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* lay out the fair: three booths at their points (each stays on the yard), one booth so far from another, then the cash-box rule */
-  var LAY = [[BOOTH[0], [-3, 2]], [BOOTH[1], [2, -3]], [BOOTH[2], [-2, -1]]], placed = [];
-  var BIG = LAY.map(function (o, i) { var p = o[1]; return function () { return onYard({ at: p, pin: o[0][1], pins: placed.slice(0, i), say: 'Put ' + o[0][0] + ' at ' + P(p[0], p[1]) + '.', short: o[0][0], n: P(p[0], p[1]),
-    why: 'Across ' + sg(p[0]) + ', then ' + (p[1] < 0 ? 'down ' : 'up ') + Math.abs(p[1]) + ': <b>' + P(p[0], p[1]) + '</b>.', pay: P(p[0], p[1]) + '!' }); }; }).concat([
-    function () { return onYard({ at: [3, 2], pin: BOOTH[1][1], pins: placed.slice(0, 3), say: 'Put a games booth 6 steps right.', show: tell('Count from the food booth at (−3, 2).'), short: 'six right', n: '(3, 2)', why: 'The food booth is at (−3, 2). 6 right: −3 + 6 = 3. <b>(3, 2)</b>.', pay: '(3, 2)!' }); },
-    function () { return { kind: 'ineq', act: true, a: 12, op: '≥', lo: 7, say: 'Draw the rule. x is his age.', show: tell('A boy must be at least 12 to run the cash box.'), short: 'at least 12', n: 'x ≥ 12', why: 'At least 12: 12 may run it. Fill the dot at 12. The arrow goes right.', pay: 'x ≥ 12!' }; }
-  ]), mi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Lay out the fair', run: function bigRun(sc) {
-    var hd = G4.bigHead(PIC.fair, PIC.fairAlt, 'Lay out the fair.'); window.__big = { ask: true }; STAGE.item();
-    var it = BIG[mi]();
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } if (it.kind === 'plot') placed.push([it.at[0], it.at[1], it.pin]); PV.log.product.push({ who: 'Step ' + (mi + 1), slip: it.pay.replace('!', '') }); mi++; if (mi < BIG.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'He put (−2, 3) here. What went wrong?', show: grid([[3, -2]]) + G4.oopsShow(PIC.binyamin, 'Binyamin', '(−2, 3) ?'),
-      opts: ['He swapped them. Go across −2, then up 3.', 'He forgot the minus sign. It goes at (2, 3).', 'Nothing. His dot is at (−2, 3), right.'], right: 0, n: 'swapped',
-      why: 'His dot is 3 across and 2 down: (3, −2). Across first: −2.', pay: 'Across first!' }, 'learn', function () {
-      PV.ask(sc, { kind: 'pick', keep: true, say: 'Fix it. Which quadrant is (−2, 3) in?', show: grid([], true), opts: ['I', 'II', 'III', 'IV'], right: 1, n: 'II', short: 'fix', why: 'Left and up: <b>II</b>.' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pad', n: 4, max: 1, neg: true, say: 'Add.', show: B('−3 + 7 = <span style="color:#e0452b">?</span>'), short: '−3 + 7', why: 'Start at −3, go up 7: <b>4</b>.' },
-      I.sol(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 8, max: 2, say: 'Chance of red? Fill in the bottom.', show: tell('A bag has 3 red and 5 blue tiles.') + B('3/<span style="color:#e0452b">?</span>'), short: '3 of 8', why: '3 + 5 = 8 tiles: <b>3/8</b>.' },
-      { kind: 'pad', n: 9, max: 2, say: 'Solve. What is n?', show: B('n + 6 = 15'), short: 'n + 6 = 15', why: '15 − 6 = <b>9</b>.' },
-      { kind: 'pad', n: 48, max: 2, say: 'Volume in cubic inches?', show: tell('A box is 4 in long, 3 in wide and 4 in high.'), short: 'V 4 3 4', why: '4 × 3 × 4 = <b>48</b>.' }
-    ]);
-  } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Across, then <em>up or down</em>. Filled dot: that number is in.', pic: PIC.fair, alt: PIC.fairAlt, title: 'Your fair', home: 'Draw a map of your street. Put your house at (0, 0).' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, tall: true,
     /* the booths he gets right stand round the yard, on the grass */
     grows: { pieces: [BOOTH[0][1], BOOTH[1][1], BOOTH[2][1]], size: 7, n: 24, at: (function () { var a = []; for (var i = 0; i < 8; i++) { a.push([7, 16 + i * 10.5]); a.push([93, 16 + i * 10.5]); } for (var j = 0; j < 8; j++) a.push([22 + j * 8, 94]); return a; })() } },
-    game: { game: 'sky-bridges', skill: 'MATH.NUM.L07.05' }, id: 'g6-quad7', skill: 'I can graph an inequality on a number line and name points in all four quadrants.', builds: 'Level 6: negative numbers', grower: { label: 'Booths up', slots: 24 }, screens: S }); });
+    game: { game: 'sky-bridges', skill: 'MATH.NUM.L07.05' }, id: 'g6-quad7', skill: 'I can graph an inequality on a number line and name points in all four quadrants.', builds: 'Level 6: negative numbers', grower: { label: 'Booths up', slots: 24 }, reteach: reteach, screens: S }); });
 })();

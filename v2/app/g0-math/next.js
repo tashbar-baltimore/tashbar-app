@@ -15,13 +15,16 @@
   var after = function () { var s = pick(); return K.hop(s, s + 1, { say: 'The duck is on ' + s + '. What comes after? Hop 1.', why: 'After ' + s + ' comes <b>' + (s + 1) + '</b>. It is one more.' }); };
   var before = function () { var s = pick() + 1; if (s === 11) s = 12; return K.hop(s, s - 1, { say: 'The duck is on ' + s + '. What comes before? Hop back 1.', why: 'Before ' + s + ' comes <b>' + (s - 1) + '</b>. It is one less.' }); };
   var gap = function () { var v = R(12, 19); return K.gap(v); };
+  /* the other rocks hide their numbers, so he must know what comes after or before (not read it off the next rock) */
+  var after2 = function () { var s = pick(); return K.gap(s + 1, { duck: s, alone: true, say: 'The duck is on ' + s + '. What comes after? Tap the number.', short: 'after ' + s, why: 'After ' + s + ' comes <b>' + (s + 1) + '</b>. It is one more.' }); };
+  var before2 = function () { var s = pick() + 1; if (s === 11) s = 12; return K.gap(s - 1, { duck: s, alone: true, say: 'The duck is on ' + s + '. What comes before? Tap the number.', short: 'before ' + s, why: 'Before ' + s + ' comes <b>' + (s - 1) + '</b>. It is one less.' }); };
   var oops = function () { return K.hop(19, 20, { say: 'The duck is on 19. Eli says 10 comes after. Hop 1.', why: 'After 19 comes <b>20</b>. 10 is much smaller. Count: 18, 19, 20.' }); };
   var LEVELS = [
     { name: 'After', n: 2, gen: after },
-    { name: 'Before', n: 2, gen: before },
-    { name: 'Lost number', n: 2, gen: function () { return R(0, 1) ? gap() : (R(0, 1) ? after() : before()); } }
+    { name: 'Before', n: 2, gen: function () { return R(0, 1) ? before() : before2(); } },
+    { name: 'Say it', n: 2, gen: function () { return R(0, 2) ? (R(0, 1) ? after2() : before2()) : gap(); } }
   ];
-  var checkSet = function () { return [after(), before(), oops(), gap(), before(), after()]; };
+  var checkSet = function () { return [after2(), before(), oops(), before2(), gap(), after2()]; };
   var S = [], box = { stars: 1 }, p = function (d, h, b) { return function () { K.path({ base: b || 11, duck: d, hits: h }); }; };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: the number <em>after</em> and the number <em>before</em>!')); K.path({ base: 11, duck: 15 }); PV.next('Let\'s start');
@@ -39,7 +42,7 @@
       { f: p(18, []), line: 'The duck is on 18.' }, { f: p(17, [17]), line: 'One hop back: 17.' },
       { f: p(17, [17]), line: 'Before 18 comes <b>17</b>. Before is one hop back.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop back 1.', false]; PV.ask(sc, K.hop(13, 12, { say: 'The duck is on 13. What comes before? Hop back 1.' }), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at 13. Hop back 1. Say the number you land on.', false]; PV.ask(sc, K.hop(13, 12, { say: 'The duck is on 13. What comes before? Hop back 1.' }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can say the number <em>after</em> and <em>before</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The picnic', home: 'What comes after 12? What comes before 20?' }, box);

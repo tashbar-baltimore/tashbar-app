@@ -1,0 +1,15 @@
+/* v2/app/games/cedar-peak/peak.css: The Cedar Peak Cup's own touches over Snowline's layout (../snowline/snow.css). The stage's buttons, money and stars are never restyled. */
+.cp-h1{font-size:64px}
+@media (max-width:600px){.cp-h1{font-size:42px}}
+.cp-cup{width:min(220px,50%)}
+.cp-o{display:inline-block;min-width:1.2em;padding:0 .2em;border:3px dashed #8aa2c4;border-radius:10px;color:#5b6f8f}
+.cp-rival{filter:hue-rotate(150deg) saturate(1.4)}   /* stand-in: the Pine Ridge racer in red until order SKI1 arrives */
+/* the place chart: the picture on every miss (hundreds, tens, ones; the place that matters lit) */
+.cp-chart{border-collapse:separate;border-spacing:4px;margin:8px auto 2px;font-family:Andika,"Trebuchet MS",system-ui,sans-serif}
+.cp-chart th{font-size:15px;font-weight:800;color:#41506e;padding:2px 8px}
+.cp-chart td{min-width:44px;height:44px;text-align:center;font-size:30px;font-weight:900;color:#1f2a44;background:#eef3fa;border-radius:10px}
+.cp-chart td.lit{background:#ffe38a;box-shadow:0 0 0 3px #f2b630 inset}
+.cp-chart td.cp-lab{background:none;font-size:16px;font-weight:700;color:#5b6f8f;min-width:0;text-align:left}
+.cp-sum{margin:4px 0 0;text-align:center;font-size:22px;font-weight:800;color:#1f2a44}
+.cp-againline{font-size:20px;font-weight:700;color:#41506e;margin:2px 0 6px}
+@media (max-width:600px){.cp-chart td{min-width:36px;height:36px;font-size:24px}.cp-chart th{font-size:13px;padding:2px 4px}}

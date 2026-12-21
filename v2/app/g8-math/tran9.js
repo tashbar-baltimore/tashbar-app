@@ -11,8 +11,8 @@
    Two-right test (PROMPT-V6 section 4): coordinate picks are three different points; the which-move pick uses a scalene right
    triangle, so a slide, a flip and a turn never give the same picture; every key is worked from the drawn grid (dots and
    shapes read from their pixels) or the words on the screen by docs/v2-all/program/l8-checks/chkl8e.js.
-   Mistake met head-on: flipping over the wrong axis. Big moment: Reb Yehuda's doorway tile, five moves.
-   Who's right? turn: Binyamin (pyth9 Avrumi). Oops: Dovid. */
+   Mistake met head-on: flipping over the wrong axis. Shape (TEACH-PRACTICE-DEEPEN 1b): a game follows, so no big moment, oops or mixed review.
+   Who's right? turn: Binyamin (pyth9 Avrumi). */
 (function () {
   var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
   var PIC = { scene: '/pics/m2-site-floor-top.webp', alt: 'The bare concrete floor of the new hall seen from above',
@@ -116,13 +116,20 @@
     { name: 'All the moves', n: 2, gen: function (k) { return [I.flipP, I.quarterP][k](); } }
   ];
   var checkSet = function () { return [I.slideP(), I.flipP(), I.half(), I.which(), I.ang(), I.quarterP()]; };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: <em>count</em> to the line.', [
+      { line: 'A is at (2, 3). Flip it over the x-axis.', pins: [tile(2, 3)], pts: [[2, 3, 'A']] },
+      { line: 'A is 3 above the x-axis.', pins: [tile(2, 3)], path: [[2, 3], [2, 0]] },
+      { line: 'Go 3 more, below it.', pins: [ghost(2, 3)], path: [[2, 3], [2, 0], [2, -3]] },
+      { line: 'It lands at <b>(2, −3)</b>. The same distance on the other side.', pins: [ghost(2, 3), tile(2, -3, 'flipx')], pts: [[2, -3, 'A′']] }],
+    I.flipP, 'Count to the line. Go the same number past it.'); };
   var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The new hall', run: function (sc) {
-    PV.show(sc, STAGE.say('Tile the <em>new hall</em> with Reb Yehuda!') + '<p class="hline">This is the floor from above. You move an L of four tiles.</p>');
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('<em>Slide, flip and turn</em> a tile.') + '<p class="hline">You move an L of four tiles on the hall floor.</p>');
     PV.next('Let\'s start');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The new hall', run: function (sc) {
-    PV.ask(sc, onFloor({ at: [2, 2], pts: [[-1, 2, 'A']], say: 'Slide the L 3 right.', short: 'hook slide', why: 'Right changes x: −1 + 3 = 2. y stays: <b>(2, 2)</b>.', pay: '(2, 2)!' }, [-1, 2]), 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 2, max: 2, neg: true, say: 'Warm-up! Add.', show: Bs('−3 + 5 = ' + Q), short: '−3 + 5', why: 'Start at −3, go up 5: <b>2</b>.' }, 'learn', PV.go);
@@ -131,77 +138,48 @@
     PV.ask(sc, { kind: 'pick', keep: true, say: 'Warm-up! Which quadrant is (−3, 4) in?', show: grid([[-3, 4]]), opts: ['I', 'II', 'III', 'IV'], right: 1, n: 'II', short: 'quadrant', why: 'Left and up: <b>II</b>.' }, 'learn', PV.go);
   } });
   var ghost = function (x, y) { return Lp(x, y, '', .45); }, tile = function (x, y, t) { return Lp(x, y, t); };
-  var demo = function (sc, title, steps) { steps.forEach(function (o) { if (o.pins) o.pins = [].concat.apply([], o.pins); }); PV.gridDemo(sc, title, FLOOR, steps); };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: slide', run: function (sc) {
+  var demo = function (sc, title, steps) { steps.forEach(function (o) { if (o.pins) o.pins = [].concat.apply([], o.pins); }); PV.gridDemo(sc, title, FLOOR, steps, steps.done); };
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: slide', run: function (sc) {
     demo(sc, 'Watch: a <em>slide</em>.', [{ line: 'The corner tile is at A (−2, −1).', pins: [tile(-2, -1)], pts: [[-2, -1, 'A']] },
       { line: '3 right: x is −2 + 3 = 1.', pins: [ghost(-2, -1), tile(1, -1)], path: [[-2, -1], [1, -1]] },
       { line: '2 up: y is −1 + 2 = 1.', pins: [ghost(-2, -1), tile(1, 1)], path: [[-2, -1], [1, -1], [1, 1]] },
       { line: 'It lands at <b>(1, 1)</b>. Same shape, same way round.', pins: [ghost(-2, -1), tile(1, 1)], pts: [[1, 1, 'A′']] }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: flip', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Right and left change x. Up and down change y.', false]; PV.ask(sc, I.slideP(), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: flip', run: function (sc) {
     demo(sc, 'Watch: a <em>flip</em> is a mirror.', [{ line: 'The corner tile is at A (3, 2).', pins: [tile(3, 2)], pts: [[3, 2, 'A']] },
       { line: 'Over the x-axis: y changes sign. (3, −2).', pins: [ghost(3, 2), tile(3, -2, 'flipx')], pts: [[3, -2, '']] },
       { line: 'A and the new tile are the same distance from the x-axis.', pins: [ghost(3, 2), tile(3, -2, 'flipx')], path: [[3, 2], [3, -2]] },
       { line: 'Over the y-axis: x changes sign. (−3, 2).', pins: [ghost(3, 2), tile(-3, 2, 'flipy')], pts: [[-3, 2, '']] }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: half turn', run: function (sc) {
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Over the x-axis, which one changes?', true];
+    PV.ask(sc, { kind: 'who', say: 'Flip (4, 1) over the x-axis. Who\'s right?', show: grid([[4, 1, 'A']]),
+      opts: [{ name: 'Tzvi', say: '(−4, 1). The x changes.', pic: PIC.tzvi }, { name: 'Dovid', say: '(−4, −1). Both change.', pic: PIC.dovid }, { name: 'Binyamin', say: '(4, −1). The y changes.', pic: PIC.binyamin }], right: 2,
+      why: 'The x-axis is the mirror: the point goes down, so y changes: <b>(4, −1)</b>. Tzvi flipped over the y-axis. Dovid made a half turn.', pay: 'Binyamin is right!' }, 'learn', PV.go);
+  } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: half turn', run: function (sc) {
     demo(sc, 'Watch: a <em>half turn</em> round (0, 0).', [{ line: 'The corner tile is at A (3, 2).', pins: [tile(3, 2)], pts: [[3, 2, 'A']] },
       { line: 'Turn it halfway round (0, 0).', pins: [ghost(3, 2), tile(-3, -2, 'half')], path: [[3, 2], [0, 0], [-3, -2]] },
       { line: 'Both signs change: <b>(−3, −2)</b>.', pins: [ghost(3, 2), tile(-3, -2, 'half')], pts: [[-3, -2, 'A′']] }]);
   } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: quarter turn', run: function (sc) {
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A half turn changes both signs.', true]; PV.ask(sc, I.halfP(), 'learn', PV.go); } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: quarter turn', run: function (sc) {
     demo(sc, 'Watch: a <em>quarter turn</em> clockwise.', [{ line: 'The corner tile is at A (3, 2).', pins: [tile(3, 2)], pts: [[3, 2, 'A']] },
       { line: 'Turn it a quarter round (0, 0), like a clock.', pins: [ghost(3, 2), tile(2, -3, 'cw')], path: [[3, 2], [0, 0], [2, -3]] },
       { line: 'Swap x and y. The new y changes sign: <b>(2, −3)</b>.', pins: [ghost(3, 2), tile(2, -3, 'cw')], pts: [[2, -3, 'A′']] },
       { line: 'Counterclockwise: (x, y) becomes (−y, x).', pins: [ghost(3, 2), tile(-2, 3, 'ccw')], pts: [[-2, 3, '']] }]);
   } });
-  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: same size', run: function (sc) {
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Swap the two numbers. Then change one sign.', true]; PV.ask(sc, I.quarterP(), 'learn', PV.go); } });
+  S.push({ id: 'teach5', sec: 'learn', label: 'Watch me: same size', run: function (sc) {
     G4.worked(sc, 'Same <em>size</em>, same shape.', [grid([], [[[[1, 1], [4, 1], [1, 3]], '#2f6fc0', 'blue'], [[[-1, 1], [-4, 1], [-1, 3]], '#d9473b', 'red']]), Bs('sides stay · angles stay')],
       ['The red one is the blue one, flipped.', 'Slides, flips and turns keep every side and angle. The shapes are congruent.'], 'Moved shapes are congruent.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Right and left change x. Up and down change y.', false]; PV.ask(sc, I.slideP(), 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Over the x-axis, which one changes?', true];
-    PV.ask(sc, { kind: 'who', say: 'Flip (4, 1) over the x-axis. Who\'s right?', show: grid([[4, 1, 'A']]),
-      opts: [{ name: 'Yehuda', say: '(−4, 1). The x changes.', pic: PIC.yehuda }, { name: 'Tzvi', say: '(−4, −1). Both change.', pic: PIC.tzvi }, { name: 'Binyamin', say: '(4, −1). The y changes.', pic: PIC.binyamin }], right: 2,
-      why: 'The x-axis is the mirror: the point goes down, so y changes: <b>(4, −1)</b>. Yehuda flipped over the y-axis. Tzvi made a half turn.', pay: 'Binyamin is right!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A half turn changes both signs.', true]; PV.ask(sc, I.halfP(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is it a mirror? Upside down? Just moved?', true]; PV.ask(sc, I.which(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the doorway tile: three moves on the floor, then the one slide that does it all, then an angle that stays */
-  var MY = [
-    function () { return onFloor({ who: 'Move 1: slide', at: [1, 2], pts: [[-3, 2, 'A']], say: 'Move 1: slide the L 4 right.', short: 'move 1', why: '−3 + 4 = 1: <b>(1, 2)</b>.', pay: '(1, 2)!' }, [-3, 2]); },
-    function () { return onFloor({ who: 'Move 2: flip', at: [1, -2], pinT: 'flipx', pts: [[1, 2, 'A']], say: 'Move 2: flip it over the x-axis.', short: 'move 2', why: 'Over the x-axis, y changes: <b>(1, −2)</b>.', pay: '(1, −2)!' }, [1, 2]); },
-    function () { return onFloor({ who: 'Move 3: half turn', at: [-1, 2], pinT: 'flipx half', pts: [[1, -2, 'A']], say: 'Move 3: turn it halfway round (0, 0).', short: 'move 3', why: 'Both signs change: <b>(−1, 2)</b>.', pay: '(−1, 2)!' }, [1, -2], 'flipx'); },
-    function () { return G4.shuf({ kind: 'pick', who: 'Moves 2 and 3', say: 'Moves 2 and 3 make one flip. Over which axis?', show: tell('Before move 2, A was at (1, 2). After move 3, A is at (−1, 2).') + Bs('(1, 2) → (−1, 2)'), opts: ['The y-axis', 'The x-axis', 'No axis. It is a slide.'], right: 0, n: 'y-axis', short: 'move 4',
-      why: 'Only x changed sign. That is a flip over the <b>y-axis</b>. Look: the L faces the other way.', pay: 'A flip over the y-axis!' }); },
-    function () { return { kind: 'pad', n: 55, max: 3, who: 'Angle kept', say: 'What is angle C now?', show: tell('A triangle tile has angle A = 90° and angle B = 35°. Reb Yehuda turns it.') + Bs('∠C = ' + Q + '°'), short: 'move 5', why: 'A turn keeps the angles. 180 − 90 − 35 = <b>55°</b>.', pay: '55°!' }; }
-  ], mi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'The doorway tile', run: function bigRun(sc) {
-    var hd = G4.bigHead(PIC.site, PIC.siteAlt, 'The doorway tile: five steps.'); window.__big = { ask: true }; STAGE.item();
-    var it = MY[mi]();
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: it.who, slip: it.pay.replace('!', '') }); mi++; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Dovid flipped (3, 2) over the x-axis. What went wrong?', show: grid([[3, 2, 'A'], [-3, 2, '?']]) + G4.oopsShow(PIC.dovid, 'Dovid', '(3, 2) → (−3, 2) ?'),
-      opts: ['Wrong mirror. Over x, y changes: (3, −2).', 'He should change both signs, so it is (−3, −2).', 'Nothing. A flip always changes the x.'], right: 0, n: 'wrong axis',
-      why: 'The x-axis is the mirror, so the point goes below it: y changes.', pay: 'The right mirror!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: -2, max: 2, neg: true, say: 'Fix it. What is the new y?', show: Bs('(3, 2) → (3, ' + Q + ')'), short: 'fix', why: 'y changes sign: <b>−2</b>.' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      I.flip(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 10, max: 2, say: 'How long is the long side?', show: Bs('6² + 8² = c²'), short: 'c', why: '36 + 64 = 100. √100 = <b>10</b>.' },
-      { kind: 'pad', n: 4, max: 2, say: 'Which whole number goes in the box?', show: Bs(Q + ' < √20 < 5'), short: '√20 below', why: '16 < 20 < 25: <b>4</b>.' },
-      { kind: 'pad', n: 7, max: 1, say: 'What number goes on top?', show: Bs('0.777... = ' + Q + '/9'), short: '0.777...', why: 'One digit repeats: over 9. <b>7/9</b>.' },
-      { kind: 'pad', n: 3, max: 2, neg: true, say: 'What is the slope?', show: Bs('(0, 1) and (2, 7)'), short: 'slope', why: '(7 − 1) ÷ (2 − 0) = <b>3</b>.' }
-    ]);
-  } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Slide: add or take away. Flip: change one sign. Half turn: change <em>both signs</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'The entrance, tiled', home: 'Slide, flip and turn a coin on graph paper.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, tall: true,
     /* the tiles he lays right line the floor's edge */
     grows: { pieces: [TILE], size: 6.5, n: 24, at: (function () { var a = []; for (var i = 0; i < 12; i++) a.push([5 + i * 8.2, 4.5]); for (var j = 0; j < 12; j++) a.push([5 + j * 8.2, 95.5]); return a; })() } },
-    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.01' }, shufPicks: true, id: 'g8-tran9', skill: 'I can slide, flip and turn a shape on a grid.', builds: 'Level 6: the four quadrants', grower: { label: 'Tiles laid', slots: 24 }, screens: S }); });
+    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.01' }, shufPicks: true, id: 'g8-tran9', skill: 'I can slide, flip and turn a shape on a grid.', builds: 'Level 6: the four quadrants', grower: { label: 'Tiles laid', slots: 24 }, reteach: reteach, screens: S }); });
 })();
