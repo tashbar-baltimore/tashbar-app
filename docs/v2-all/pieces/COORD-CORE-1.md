@@ -40,7 +40,8 @@ Patch: `docs/v2-all/pieces/P3P4-ANSWER-PATTERNS.patch` (against a65064fb6, sha25
 3. Robot play with `G2ONLY=<the 12 pages>`: `v2/tests/g2-math-pv.js`, called with a Playwright browser.
 
 ## 2. P1 ledger: regenerated PRIVATELY, plus a "Ready" column. The owner publishes it.
-Patch: `docs/v2-all/pieces/LEDGER-READY.patch` (ledger.js only, sha256 `e6c5b41548e4…`).
+Patch: `docs/v2-all/pieces/LEDGER-READY.patch` (ledger.js only, sha256 `dfd0ba0992c7…`).
+- **Bug fixed in the same patch:** Grade 2 math WAS played (27 pages, all pass at both sizes, play.json), but the robot stores Grade 2 under the bare name (`add1`), so the ledger showed 0 played. It now finds them.
 - **Ready (every check)** = built, rules met (an excused exception never counts), review ok, game half (Math, Word Study), pictures, and played at both sizes.
 - The ledger now says this is not cleared for students: that still needs a person, a real Chromebook and Meir.
 - COORD did NOT commit LEDGER.md. The owner (LEDGER, quiet since 05:03) or whoever takes P1 runs `node docs/v2-all/program/ledger.js` after both patches.
@@ -49,11 +50,11 @@ Counts from current code (a65064fb6 plus both patches):
 
 | | Rungs | Built | Rules met | Review ok | Ready (every check) |
 |---|---|---|---|---|---|
-| All | 781 | 684 | 206 (was shown 536) | 536 | **182** |
-| Math K-8 | 196 | 196 | 97 | 193 | **73** (K 21, 1 26, 2 0, 3 13, 4 3, 5 0, 6 2, 7 1, 8 7) |
+| All | 781 | 684 | 206 (was shown 536) | 536 | **205** |
+| Math K-8 | 196 | 196 | 97 | 193 | **96** (K 21, 1 26, 2 23, 3 13, 4 3, 5 0, 6 2, 7 1, 8 7) |
 | Word Study K-8 | 225 | 197 | 109 | 132 | **109** (Level 3: 0 built) |
 
-Grade 2 math shows 0 ready only because play.json has no Grade 2 robot play. Next for LEDGER: play g2-math (28 pages) at both sizes.
+Math not ready, by cause: 99 lessons fail S1 (no story scene); the rest lack review or a game half. Biggest gaps: Grade 4 (3 of 29 ready), Grade 5 (0 of 14), Grades 6-7 (3 of 30).
 
 ## 3. Word Study: WS3-1 scenes 1-5 delivered (Meir 2026-12-21). ROUTED to WS3; COORD is not placing them.
 - Delivered and verified in the Art Inbox: `ws3-u01-hardware`, `ws3-u02-paint`, `ws3-u03-snack`, `ws3-u04-lamps`, `ws3-u05-boatyard` (order lines WS3-1-01..05, `docs/art-orders/WS3.md`).
@@ -70,3 +71,8 @@ F5 is open at card v3 (`F5-COMEBACK-QA.md`). It is not widened: one pair only, a
 - P3: "DONE privately by COORD, patch `pieces/P3P4-ANSWER-PATTERNS.patch` (a65064fb6); needs an independent look + apply; S1 rebuild stays with L-23/L-45."
 - P4: same patch; pv5a's we2 phone width is an older fault, assigned to L-45.
 - P1: "ledger.js 'Ready' column patch `pieces/LEDGER-READY.patch`; LEDGER (or a taker) applies both patches, runs ledger.js, commits LEDGER.md; then plays Grade 2 math."
+
+## 5. Grammar Grade 5: gap verified against current files (not started: math and Word Study first)
+- Built: `v2/app/grammar/g5-1`..`g5-15` and `g5-35`..`g5-49` (30 lessons).
+- **Missing: 38 skills**, with no lesson and no Switch Yard level, for example GRAM.L05.13-29 (plurals, possessives, prepositional phrases, verbs, pronouns), GRAM.L05.41-55 (adjectives, adverbs, negatives, combining) and MECH.L05.04/05/10-13 (program.json rows, "lesson": "").
+- Next when capacity frees: the Grammar seat (P6) builds them in book order from `pieces/core-grammar-HANDOFF.md`.

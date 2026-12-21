@@ -1,7 +1,16 @@
 diff --git a/docs/v2-all/program/ledger.js b/docs/v2-all/program/ledger.js
-index f305c390c..c081e2de7 100644
+index f305c390c..84786b239 100644
 --- a/docs/v2-all/program/ledger.js
 +++ b/docs/v2-all/program/ledger.js
+@@ -67,7 +67,7 @@ function row(s, g, r) {
+   const pics = !a ? '—' : has(a.fails, /picture/) ? 'no' : has(a.meets, /picture on every screen/) ? 'yes' : '—';
+   const h = HALF[key];
+   const game = h ? 'yes: ' + h.name + (h.lv ? ' ' + h.lv : '') : r.game ? 'named, not wired: ' + r.game : 'none';
+-  const pl = play[key];
++  const pl = play[key] || (/^g2-math\//.test(key) ? play[key.slice(8)] : undefined);   /* the robot keeps Grade 2 math under its bare name (v2/tests/g2-math-pv.js: 'add1') */
+   const played = !pl ? '—' : pl.both ? 'yes (robot, ' + pl.date + ')' : 'FAILS: ' + (pl.fails[0] || 'did not reach Done at ' + (pl.sizes.length ? 'one size' : 'either size'));
+   let next = '';
+   if (!built.startsWith('yes')) next = built === 'planned' ? 'build the lesson' : 'write and build the lesson';
 @@ -82,11 +82,15 @@ function row(s, g, r) {
    return { code: r.code || '', skill: (r.skill || '').replace(/\|/g, '/'), lesson: L === '/board/' && rr ? rr[1] : (L || r.plan || ''), built, rules, review, game, pics, played, next, seat };
  }
