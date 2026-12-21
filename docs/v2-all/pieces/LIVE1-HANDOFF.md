@@ -1,0 +1,10 @@
+# LIVE1: STOPPED, duplicate of LIVE-GIVE and LIVE-PROGRESS (2026-12-21)
+
+session_01T4M7XpragwPstzaoJBU9Ep built "Give Work for 2.0 students + how far they got" at the same time as LIVE-GIVE (claimed ~14:05, server in 14:08) and LIVE-PROGRESS. Their work is in the one spot; **this one is not merged and must not be** (it defines its own `v2bGive`, which would clash with `src/V2Give.js`). Lock `claude/claim-v2-live1`; code only on branch `claude/youthful-fermat-ygyg9p` (commit 5ab064721).
+
+## Leads for the owners (take only what you want; verify against your code first)
+- **LIVE-GIVE / LIVE-PROGRESS: "opened" as an event, every open logged.** On the branch: `v2bOpened(token, lessonId)` (student only) marks given work Started on the first open and writes a `V2_WorkLog` row on every open ("opened again" after Done), so "reopen" shows in the log. LIVE-GIVE's next step already names a `v2bOpened`.
+- **LIVE-GIVE: the score on Done.** On the branch: `v2bFinished(token, id, right, of)` stores right/of on the given row; staff see "Done 16 of 18 right". The Royal Road already has `d.right`/`d.of` in the lesson's `{tl2:'done'}` message.
+- **LIVE-ROYAL / SIGNUP: after a sign-up, "Give work now: Give Work"** on the done screen, so add → give is one path.
+- **Sign out does not close an open tool card or lesson** (`#out` handler, `v2/app/index.html`). A person cannot reach Sign out behind a card today, but any code that calls `$('#out').click()` (the K-1 castle's `onSignOut`) leaves the card up for the next person. One-line fix on the branch: `document.querySelectorAll('.tool, .lplay').forEach(x => x.remove())`.
+- **Walk script** for the whole preview path (staff signs up a test student → gives a reviewed lesson → Given → student Start, opens, Done 16 of 18 → signs in again, next lesson there → staff sees Done and the log): `docs/v2-all/pieces/live1-walk.js` (`V2_OUT=<built site> SHOTS=<dir> node ...`; W=390 H=844 for the phone). It was written against this branch's screens; adjust the selectors to LIVE-GIVE's Give Work (`data-v2boy`, `#gq`, `[data-it^="V2."]`, the "how far they got" heading).
