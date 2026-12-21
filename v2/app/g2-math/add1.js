@@ -29,8 +29,8 @@
         why: a % 10 + ' + ' + b % 10 + ' = ' + o + ' stones: 10 of them make a new stack. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>, not ' + (a + b - 10) + '.' }; }
   };
   var LEVELS = [
-    { name: 'Stacks and stones', n: 2, gen: function (k) { return I.plain(!k); } },
-    { name: 'A new stack', n: 2, gen: function (k) { return I.trade(!k); } },
+    { name: 'Stacks and stones', n: 2, gen: function () { return I.plain(); } },
+    { name: 'A new stack', n: 2, gen: function () { return I.trade(); } },
     { name: 'Stories', n: 2, gen: function (k) { return k ? I.trade() : I.story(); } }
   ];
   var checkSet = function () { var set, t = 0, ks; do { set = [I.plain(), I.trade(), I.oops(), I.story(), I.trade(), I.plain()];
