@@ -5,6 +5,7 @@
    The sort hides the ending: he must ask "is the first part a whole word?". Builds on: Unit 24. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws28', skill: 'I can choose able or ible.', builds: 'Unit 24: less and ness', teams: 'able|ible',
+today: 'Choose able or ible.',
 scene: { pic: '/pics/ws5-u28-yardsale.webp', alt: 'Avrumi and Tzvi set out a yeshiva yard sale on the lawn; a lamp, books, a toy truck, glasses and an armchair have blank tags',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
  places: [{ x: 43, y: 66, w: 20, h: 14 }, { x: 66, y: 64, w: 20, h: 14 }, { x: 89, y: 56, w: 20, h: 14 }],

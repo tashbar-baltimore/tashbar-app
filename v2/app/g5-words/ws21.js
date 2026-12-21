@@ -4,6 +4,7 @@
    Sorted by suffix. Builds on: Unit 20. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws21', skill: 'I can add suffixes to a base word.', builds: 'Unit 20: ance and ence', teams: 'ly|ion|ous|ic|ful|able|ty|ness',
+today: 'Add an ending. Keep the base word.',
 scene: { pic: '/pics/ws5-u21-volcano.webp', alt: 'Dovid and Tzvi build a clay volcano at a science fair; three blank cards stand in front',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
  places: [{ x: 38, y: 78, w: 18, h: 18 }, { x: 62, y: 78, w: 18, h: 18 }, { x: 84, y: 78, w: 18, h: 18 }, { x: 14, y: 50, w: 18, h: 16 }],
