@@ -228,6 +228,13 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - play-clear LESSONS=3 (15:50): every lesson-1-3 card at both sizes passes. FOR CLEAR-6: L2 card 8 "cover" is the beats mid-join (the whole
   fades in over them for 0.2 s): wait for the card to rest before counting; the faded beats now also go `visibility:hidden` once joined.
   play-clear crashed at 390 day 1 courtyard (`reopen` -> passGate after the page closed, play-clear.js:98).
+### CLEAR-1, THE COURTYARD ON A CHROMEBOOK (session_01MRZDZKx58J3oEfVtFaoZaV, 12-18; back 12-21 after a restart)
+- DONE (e20a92c, 37f9658): the gold plate hangs on the gold door itself (site.css end, "CLEAR-1"), the door glows and twinkles; .kkdoors3 sits
+  above the sparkle canvas so no drop covers a letter; shut side doors are painting (with CLEAR-2); doors open with their own moment
+  (gate.js doorsOpen, kk:shutday); top bar = rank, For grown-ups, sound; "The kingdom tour" is on the grown-up page (app.js data-go=tour).
+- play-path.js now plays the real 3D courtyard (it served no /lib/, so its phone checks failed) and checks the plate and the top bar.
+- Checks run: play-path (all ok, both sizes), check-onedoor ok, play-clear 0 FAIL (cut at 10 min here; GitHub runs it whole).
+- Scores: docs/kriah/LESSONS-LOOK.md "CLEAR-1". Next: none in the seat; take open CLEAR items (prompt order).
 ### CLEAR-2, THE COURTYARD ON A PHONE (session_016N866tFFisnfQMD6NS7rgv, 12-18 from 14:22 UTC)
 - Done (gate.js `ringDock(front,o)`, `hangDock`, `playedDress`; world.js `restZ`; site.css "CLEAR-2"): on a narrow screen the gold sign hangs
   right under the fountain and the gold door; before the lesson it is alone ("Then the Garden opens"): no ring, no locked stickers, the side

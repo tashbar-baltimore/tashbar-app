@@ -170,7 +170,7 @@ Walked: lessons 1-10 (every screen kind, 1366x768 and 390x844), the courtyard an
 | A5 | Fix-it card, every lesson | Pale blue card while every other card is warm cream (5) | Leave: the colour marks "fix it" on purpose (HOS-1218 look); listed only | KEEP |
 | A6 | Lesson room, both sizes | The wall of hanging lamps clutters; on the phone it fills the top third (1, 5) | CLEAR-3 (soften the lamps behind the card) | CLEAR-3 |
 | A7 | Meet card | The letter's picture is a small square beside the plain letter (7) | CLEAR-3 (picture big, each part when the king names it) | CLEAR-3 |
-| A8 | Courtyard, 1366 | Four sticker cards (Garden, Library, Treasury, My palace) on the scene, three locked (3, 4) | CLEAR-1 | CLEAR-1 |
+| A8 | Courtyard, 1366 | Four sticker cards (Garden, Library, Treasury, My palace) on the scene, three locked (3, 4) | CLEAR-1 | DONE 12-21 (37f9658): shut doors are painting, no stickers |
 | A9 | Courtyard, 390 | A jewellery stand, a tree and books float on a band under the fountain; "Garden, after your lesson" locked plaque and two arrows (3, 4) | CLEAR-2 | CLEAR-2 |
 
 Yardstick, the stretch card (looked at 1366 and 390): 1 pass, 2 pass (no gold), 3 pass (a tap goes on), 4 pass for 2 of 3 moves (A2 waits on the order), 5 pass (one painted style), 6 pass, 7 n/a (not a learning card).
@@ -186,3 +186,13 @@ Yardstick points 1-7 (pass/fail; 7 is for learning cards: n/a). Looked at as a m
 | 768x1024 tablet before / after | pass | pass | pass | pass | pass (Yanky clear) | pass | n/a |
 | 390x844 picture courtyard (reduced motion) | pass | pass | pass | pass | pass | pass (dark band below the painting, as before) | n/a |
 
+## CLEAR-1, the courtyard on a Chromebook (1366x768, real 3D), 2026-12-21 (session_01MRZDZKx58J3oEfVtFaoZaV)
+
+Points 1-7 of the yardstick (P = pass). Played as a new boy (shut), through the grown-up's "Open every door today", and after a lesson.
+
+| Screen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | What changed |
+|---|---|---|---|---|---|---|---|---|
+| Courtyard, before the lesson | P | P | P | P | P | n/a | n/a | The king says "Tap the gold door": the gold plate (today's letters, the lesson name) now hangs ON the gold door, which glows and twinkles; it was over the fountain. The four side doors are painting (no plaque, lock, tap or tab stop). Top bar: his rank, For grown-ups, sound (The kingdom tour and Readers moved behind For grown-ups). 12 things on screen became 4. |
+| Doors opening (first look after the lesson, or a grown-up opens them) | P | P | P | P | P | n/a | n/a | Each side plaque drops onto its door, one by one, with a burst of light and a chime. |
+| Courtyard after the lesson | P | P | P | P | P | n/a | n/a | With CLEAR-2/4: the Garden is the one gold thing, the General says "The Garden is open. Come play!", the lesson door is quiet "Next time". |
+| For grown-ups | P | P | P | P | P | P | n/a | New button "The kingdom tour" next to "The courtyard"; "Back to my boys" is the old Readers. |
