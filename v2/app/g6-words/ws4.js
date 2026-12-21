@@ -15,7 +15,7 @@ todayPair: true,
 id: 'g6-ws4', skill: 'I can spell words with the Latin roots rupt, struct and mot.', builds: 'Unit 3: Latin roots dict and scribe', teams: 'rupt|struct|mot|tion|ion|ive',
 say: { erupt: 'e + rupt', interrupt: 'inter + rupt (keep both r’s)', disrupt: 'dis + rupt', abrupt: 'ab + rupt', rupture: 'rupt + ure', eruption: 'e + rupt + ion',
  construct: 'con + struct', structure: 'struct + ure', instruct: 'in + struct', instructor: 'in + struct + or', destruction: 'de + struct + ion', obstruct: 'ob + struct',
- motor: 'mot + or', motion: 'mot + ion', promote: 'pro + mote', emotion: 'e + mot + ion', locomotive: 'loco + mot + ive',
+ motor: 'mot + or', motion: 'mot + ion', promote: 'pro + mot + e', emotion: 'e + mot + ion', locomotive: 'loco + mot + ive',
  predict: 'pre + dict', description: 'de + script + ion', tractor: 'tract + or', mission: 'miss + ion' },
 groups: [
  { blank: 'rupt', bin: 'rupt: break', tap: 'rupt (break)', tapSay: 'Tap the words with rupt. Rupt means break.', words: ['erupt', 'interrupt', 'disrupt', 'abrupt', 'rupture', 'eruption'] },

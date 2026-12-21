@@ -1,7 +1,8 @@
 /* v2/app/g8-words/ws8.js: Level 8 Word Study, Unit 8 (silent letters shown by a family word). Code WS.G8.U08.
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 7
    and on Level 7 Unit 6 (sign, signal). A letter you cannot hear is heard in a word of its family: column (columnist), soften (soft),
-   muscle (muscular). He says the family word to find the letter. Scene: P3, the layout table, column heads (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
+   muscle (muscular). He says the family word to find the letter. Scene: P3, the layout table, column heads (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js.
+   New rule: A letter you cannot hear is heard in its family word: column, columnist; soften, soft; muscle, muscular; resign, resignation. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  places: [ { x: 22, y: 34, w: 24, h: 12, top: true }, { x: 50, y: 34, w: 24, h: 12, top: true }, { x: 78, y: 34, w: 24, h: 12, top: true } ],
@@ -27,20 +28,20 @@ SENT: {
  muscle: 'Lifting heavy boxes makes a ___ strong.', malign: 'It is lashon hara to ___ a person with lies.', resign: 'The coach will ___ after this year.'
 },
 CLUE: { column: 'an article that comes in every issue', solemn: 'serious and quiet', moisten: 'to make a little wet', malign: 'to say bad, untrue things about someone', resign: 'to quit a job', muscle: 'a part of the body that moves it' },
-RHY: [ ['solemn', ['column', 'problem'], ['salmon', 'lemon']], ['line', ['malign', 'resign'], ['lion', 'resin']] ],
+RHY: [ ['bustle', ['muscle', 'hustle'], ['muster', 'castle']], ['line', ['malign', 'resign'], ['lion', 'resin']] ],
 warm: [ ['rhythm', 'Clap to the rhythm of the song.'], ['chorus', 'The chorus sang together.'] ],
 review: [ ['antique', 'Zeidy\u2019s clock is an antique.'], ['sequence', 'Put the pictures in sequence.'] ],
 heart: [ ['knowledge', 'Reading gives you knowledge.'], ['wrestle', 'The boys like to wrestle on the grass.'] ],
 sortSay: 'Sort by the silent letter.', sortHint: 'Tap 🔊. Say the family word. Which letter is silent: n, t, or c or g?',
 hook: { label: 'Silent letters', title: 'Say the family word. Hear the letter.', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
- pair: [ { text: 'The rock stands in tall <b>columns</b>. Say <b>columnist</b>: you hear the n.', pic: '/pics/basalt-columns.webp', alt: 'Rock standing in tall columns with six-sided tops' },
+ pair: [ { text: 'Tall rock <b>columns</b>. Say <b>columnar</b>: hear the n.', pic: '/pics/basalt-columns.webp', alt: 'Rock standing in tall columns with six-sided tops' },
          { text: 'Leaves fall in <b>autumn</b>. Say <b>autumnal</b>: you hear the n.', pic: '/pics/autumn-forest-path-red-leaves.webp', alt: 'A path through a forest of trees with red and orange leaves' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Please ___ your seat belt.</p>', opts: ['fasen', 'fasten'], right: 1, n: 't',
  why: 'Fast + en: the t of fast stays. <b>fasten</b>.', pay: 'fasten!' },
 teach: [
  { label: 'silent n', title: 'Watch me spell <em>column</em>.', parts: ['col', 'umn'], notes: ['You do not hear the n.', 'Say <b>columnist</b>: now you hear it.'], end: 'col + umn: column.' },
- { label: 'silent t', title: 'Now <em>soften</em>.', parts: ['sof', 'ten'], notes: ['You do not hear the t.', 'Say <b>soft</b>: now you hear it.'], end: 'soft + en: soften.' },
- { label: 'silent c, g', title: 'Now <em>muscle</em>.', parts: ['mus', 'cle'], notes: ['You do not hear the c.', 'Say <b>muscular</b>: now you hear it.'], end: 'mus + cle: muscle.' }
+ { label: 'silent t', title: 'Now <em>soften</em>.', parts: ['sof', 'ten'], notes: ['You do not hear the t.', 'Say <b>soft</b>: now you hear it.'], end: 'sof + ten: soften. Soft keeps its t.' },
+ { label: 'silent c, g', title: 'Now <em>muscle</em>.', parts: ['mus', 'cle'], notes: ['You do not hear the c.', 'Say <b>muscular</b>: now you hear it.', 'Resign: say <b>resignation</b>. Hear the g.'], end: 'mus + cle: muscle.', we: { w: 'resign', hint: 'Say resignation: you hear the g.' } }
 ],
 reteach: { way: 'Family word first, every time', teach: [
  { title: '<em>moist</em>, then <em>moisten</em>.', parts: ['moist', 'en'], notes: ['Say moist: you hear the t.', 'Moisten keeps it: <b>moist + en</b>.'], end: 'Family word first.' },

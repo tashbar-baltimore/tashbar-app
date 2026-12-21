@@ -15,7 +15,7 @@ todayPair: true,
 id: 'g7-ws3', skill: 'I can spell words with voc, cap and cept.', builds: 'Unit 2: cede, ceed and cess', teams: 'voc|voke|cap|cept',
 say: { vocal: 'voc + al', vocabulary: 'voc + ab + u + lar + y', advocate: 'ad + voc + ate', provoke: 'pro + voke', revoke: 're + voke',
  capture: 'cap + ture', capable: 'cap + able', capacity: 'cap + a + ci + ty', captive: 'cap + tive',
- accept: 'ac + cept', except: 'ex + cept', concept: 'con + cept', intercept: 'in + ter + cept', receptive: 're + cep + tive',
+ accept: 'ac + cept', except: 'ex + cept', concept: 'con + cept', intercept: 'in + ter + cept', receptive: 're + cept + ive',
  flexible: 'flex + i + ble', fraction: 'fract + ion', success: 'suc + cess', exceed: 'ex + ceed' },
 groups: [
  { blank: 'voke|voc', bin: 'voc, voke: call', tap: 'voc, voke (call)', tapSay: 'Tap the words with voc or voke.', words: ['vocal', 'vocabulary', 'advocate', 'provoke', 'revoke'] },
