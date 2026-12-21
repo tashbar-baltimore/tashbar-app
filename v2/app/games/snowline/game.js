@@ -384,7 +384,7 @@ function passed(ok) {
     const rem = HP.remember(it, it.right);   /* his gate crossed out beside the right one (review 2), the sounds, the real rule */
     /* THE SEND-BACK (WS7, F4): the same mistake twice in a run stops the slope and teaches it again (never a show: quiet, no tumble replay) */
     const mk = HP.mistake(it, it.right); R.mist = R.mist || {}; if (!/^(fit|rhyme)$/.test(it.kind)) R.mist[mk] = (R.mist[mk] || 0) + 1;   /* review 5 MUST 3: a meaning or rhyme slip is not 'the same mistake' (two picks on one sentence can be two different mistakes) */
-    if (R.mist[mk] === 2) { lastMiss = null; const qc0 = $('#card'); if (qc0) qc0.style.visibility = 'hidden'; teachAgain(it, rem, mk); tag(); save(); return; }
+    if (R.mist[mk] >= 2 && R.mist[mk] % 2 === 0) {   /* review 6 SMALL 2: every second repeat */ lastMiss = null; const qc0 = $('#card'); if (qc0) qc0.style.visibility = 'hidden'; teachAgain(it, rem, mk); tag(); save(); return; }
     w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>'   /* a fit card says its sentence once, under the gates (re-review) */ +
       '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div></div></div>' + '<div class="sl-missgo"><button class="sl-how" id="mhow">How to do it</button>' + go('Ski on', 'skion') + '</div>';
     lastMiss = { it, rem };   /* GDIR 1: the sounds and the rule wait behind How to do it; the card is one line and the two gates */
@@ -404,7 +404,7 @@ const FAST_MS = 3500;
 /* the right word, big, with the letters that differ from his pick marked (the same start and end are plain): stamp over stump: st[a]mp */
 function markDiff(r, c, line) { r = String(r); c = String(c || ''); let i = 0, j = 0; const lr = r.toLowerCase(), lc = c.toLowerCase();
   /* review 5 MUST 1: when the line says 'X has P, not Q', light P itself (the part, whole) */
-  const pm = / has ([a-z]+), not /.exec(String(line || '')), pk = pm ? lr.lastIndexOf(pm[1]) : -1;
+  const pm = / has ([a-z]+), not /.exec(String(line || '')), af = /^After ([a-z]+), /i.exec(String(line || '')), pk = !pm ? -1 : af ? (lr.indexOf(af[1] + pm[1]) >= 0 ? lr.indexOf(af[1] + pm[1]) + af[1].length : -1) : lr.lastIndexOf(pm[1]);   /* review 6 SMALL 1: 'After s, it has o' lights the o after s */
   if (pk >= 0) return '<p class="sl-diff">' + esc(r.slice(0, pk)) + '<mark>' + esc(r.slice(pk, pk + pm[1].length)) + '</mark>' + esc(r.slice(pk + pm[1].length)) + '</p>';
   while (i < lr.length && i < lc.length && lr[i] === lc[i]) i++; while (j < lr.length - i && j < lc.length - i && lr[lr.length - 1 - j] === lc[lc.length - 1 - j]) j++;
   const mid = r.slice(i, r.length - j); return '<p class="sl-diff">' + esc(r.slice(0, i)) + (mid ? '<mark>' + esc(mid) + '</mark>' : '') + esc(r.slice(r.length - j)) + '</p>'; }

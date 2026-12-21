@@ -16,7 +16,7 @@ Seat OUTAGE, lock `claude/claim-v2-outage`, started 2026-12-21. Handoff: `pieces
 - Money is never worked out on the device. The server still sets every amount, when the answers arrive, with its own rules: a lesson sitting stays open 3 hours (`V2L.ROUND_MS`), answers can never claim more time than really passed since the sitting opened, and the $25 day cap is counted on the day the server takes them. So a long outage pays later, not more.
 
 ## 3. What students and teachers do
-**Server down (sign-in fails, or the jar says "preview" for a signed-in student):**
+**Server down (sign-in fails, or the jar says "saving…"):**
 1. Students already in a lesson keep going and **keep the tab open** until the lesson ends. Their work is sent by itself when the server is back.
 2. Students who cannot sign in do work that needs no sign-in: the teacher's own paper practice for today's lesson, or reading.
 3. If students cannot sign in at all, the teacher writes on the class list who did which lesson on paper, so it can be given again or credited by the office later.
@@ -31,7 +31,7 @@ Seat OUTAGE, lock `claude/claim-v2-outage`, started 2026-12-21. Handoff: `pieces
 **A teacher's own work** (Give Work, sign-up, staff views) waits until the server is back; nothing on those screens is kept on the device.
 
 ## 4. Next steps (no new service, no cost)
-1. **The jar's word while waiting.** Today it says "preview" while the server is out, even for a signed-in student whose answers are being kept. Better: a calm "saving…" until the server answers. This is a stage change (`stage.js` HUD, button kit rules), so it gets its own fresh review.
+1. **Done 2026-12-21: the jar's word while waiting.** A signed-in student whose answers wait for the server sees "saving…" under the jar (and on the end card), not "preview". "preview" now means only: not recorded.
 2. **Opening pages when the site is down:** a small offline copy of the pages a student has already opened (a service worker on the 2.0 site). No new service or cost, but it can serve an old page after a fix goes live, so it needs a careful update rule and its own check before it is built.
 3. **Old 1.0-style saving in `v2/app/core.js`** (K-1 path): it already keeps answers and tries again while the page is open; nothing is kept across a reload. Same treatment if the K-1 path stays.
 4. **Teacher's page:** a line on Headquarters that shows "server reachable" and the time of the last answer received (idea from the LEDGER seat's plan).

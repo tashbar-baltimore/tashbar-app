@@ -1,7 +1,7 @@
 /* 2.0 TEST: a lesson keeps a signed-in student's work when the school server cannot be reached (docs/v2-all/OUTAGE.md).
    A pretend server answers the calls (as v2/tests/server-pay.js); "down" means the request never arrives (the Wi-Fi or the server is out).
    1. Server down when the lesson opens, back 6 seconds later: the sitting still opens, every answer he gave while it was down is sent,
-      and the jar stops saying preview. (Before 2026-12-21 one failed v2LessonStart made the whole sitting a preview: nothing saved, nothing paid.)
+      and the jar says "saving" while it waits (never "preview" for a signed-in student), then nothing once the server answers. (Before 2026-12-21 one failed v2LessonStart made the whole sitting a preview: nothing saved, nothing paid.)
    2. Server down for the whole lesson, then he reloads the page (or opens the next lesson) in the same tab and the server is back:
       the answers from before the reload are still sent, in their own sitting, and the new page works as usual.
    3. The server says no (not a student, a lesson that does not pay): a preview at once, no retries, nothing kept.
@@ -45,7 +45,11 @@ module.exports = async function (browser) {
   { const srv = { down: true }, calls = [], { ctx, pg, errs } = await page(srv, calls);
     try {
       await open(pg, 'g2-math/pv1'); await pg.waitForTimeout(800); await work(pg, 5);
-      await pg.waitForTimeout(5000); srv.down = false;
+      await pg.waitForTimeout(2500);
+      const jd = await jar(pg);
+      if (!/saving/i.test(jd.jar) || /preview/i.test(jd.jar)) out.fails.push('2.0 outage (down at the start): while his answers wait, the jar must say saving, not preview (' + jd.jar + ')');
+      else out.oks.push('2.0 outage: while the server is down the jar says saving (' + jd.jar + ')');
+      await pg.waitForTimeout(2500); srv.down = false;
       await pg.waitForFunction(() => window.TLS && TLS.live(), null, { timeout: 70000 }).catch(() => {});
       await pg.waitForTimeout(3000);
       const got = sent(calls), j = await jar(pg);
