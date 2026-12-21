@@ -129,7 +129,7 @@
     var x = U[e.u] || [], W = {
       hour: 'Look at the short hand. It shows the hour.', number: 'Past the ' + Math.floor(e.m / 5) + ' means ' + Math.floor(e.m / 5) * 5 + ' minutes, then the marks.', past: 'Past the 12, it is the next hour.', five: 'Count by 5s, then the small marks.', ones: 'Count the small marks, one by one.',
       hundred: 'An hour has 60 minutes, not 100.', half: 'Add the minutes after the hour too.',
-      count: 'Count to the next hour. Then count to the end.',
+      count: e.kind === 'read' || e.kind === 'set' ? 'Short hand: the hour. Long hand: the minutes.' : 'Count to the next hour. Then count to the end.',   /* read and set: no 'how long' line (C-MEAS 2026-12-21) */
       ten: '1 ' + x[0] + ' is ' + fmt(x[4]) + ' ' + x[3] + ', not 10.', plus: 'Big to small: multiply, do not add.', same: 'Change the units. The number changes.',
       fact: fact(e.u) + '.', times: 'Small to big: divide.', side: 'Multiply by ' + fmt(x[4]) + ', then add.', part: 'Add the ' + fmt(e.r) + ' ' + x[3] + ' too.',
       cmp: 'Change both to ' + x[3] + ' first.', other: 'Look again.' };

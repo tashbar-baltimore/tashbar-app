@@ -225,7 +225,7 @@ Lessons in `v2/app/k-read/` on the engine (K: every line spoken, pictures carry 
 | K-R10..K-R13 | i, n, m, d | U3 letter kits | lesson BUILT (WS1, `k-read/`); built |
 | K-R14 | hear 2-3 sounds in a word (sound boxes) | U3 sound boxes | lesson BUILT (WS1, `k-read/`); built |
 | K-R15 | review A | U-RA | lesson BUILT (WS1, `k-read/`); built |
-| K-R16..K-R20 | g, o, c and k (ck), e | U4 (branch `v2-k-abc-unit4`) | to build; game to bring in |
+| K-R16..K-R20 | g, o, c, k, e | U4 (brought into v2-all 2026-12-20 by WS1) | BUILT (`k-read/r16..r20`, game halves: the U4 sound hunts) |
 | K-R21..K-R26 | u, r, h, b, f, l (ff ll ss) | U5 | to build; game to build |
 | K-R27..K-R31 | j, v, w, x, y z zz qu | U6 | to build; game to build |
 | K-R32 | review B | Review B | to build |

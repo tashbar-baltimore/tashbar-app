@@ -5,6 +5,6 @@ id: 'k-r5', rung: 'K-R5', kind: 'letter', scene: 'ship', skill: "I can find the 
 game: { game: 'k-abc', skill: 'WS.GK.R05' },
 L: 's', known: [],
 today: "Today: a <em>new letter</em>.", todayPic: ['s', 'sun'],
-warm: function () { return __KR.start('s'); },
+warm: function () { return __KR.two('s'); },
 done: { say: "I know a new letter!", home: "Find 3 things that start like sun." }
 });
