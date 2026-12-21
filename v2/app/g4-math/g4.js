@@ -11,6 +11,13 @@
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
+  /* P3 (M3e): two wrong numbers around a right one, so the right one is sometimes the smallest, the middle or the largest
+     (when choices are listed in number order; most pages shuffle them, so this mostly varies the order of sizes). by: 'times' (a place too big or small: ÷10, ×10, ×100, ÷100) or a step to add (10,000). */
+  G4.near = function (n, by) {
+    var sets = by === 'times' ? [[n / 10, n * 10], [n * 10, n * 100], [n / 100, n / 10]] : [[n - by, n + by], [n + by, n + 2 * by], [n - 2 * by, n - by]];
+    sets = sets.filter(function (d) { return d.every(function (x) { return x > 0 && Math.round(x) === x; }); });
+    return sets[Math.floor(Math.random() * sets.length)];
+  };
   G4.shuf = function (it) { var o = it.opts.map(function (x, i) { return [x, i]; }).sort(function () { return Math.random() - .5; }); it.right = o.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = o.map(function (x) { return x[0]; }); return it; };
   /* G4.tens3(v, show, max): the right number and two decoys a place away (÷ 10, × 10, × 100 ...), with the right one at random the smallest,
      the middle or the biggest of the three, so he cannot pick the middle by habit (MISTAKES 3e). Decoys are whole and at most max. */

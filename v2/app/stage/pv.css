@@ -96,7 +96,7 @@
 .skill{margin:0 0 6px;display:inline-block;background:#2e9e4f;color:#fff;font-weight:800;font-size:18px;border-radius:12px;padding:4px 14px}
 .builds{margin:0 0 6px 10px;display:inline-block;color:#5b6475;font-weight:700;font-size:15px}
 .hopline{width:100%;max-height:150px;display:block;background:#fffdf5;border-radius:16px;margin:6px 0}
-.hopbtns{display:flex;gap:10px;justify-content:center;margin:8px 0}.hopbtns .trade{font-size:22px;padding:12px 20px}
+.hopbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}.hopbtns .trade{font-size:22px;padding:12px 20px}
 .story{display:flex;gap:14px;align-items:center;background:#fffdf5;border:3px solid #e9d9b0;border-radius:18px;padding:10px 16px;margin:6px 0}
 .story img{width:110px;height:110px;object-fit:cover;border-radius:14px;flex:none}main .story p,.story p{margin:4px 0;font-size:28px !important;line-height:1.35;font-weight:600}
 .story b{color:#b5651d}.story.shop{width:fit-content;margin:4px auto;padding:6px 14px}.story.shop img{width:84px;height:84px}.story.shop .price b{font-size:34px}.opbtns{display:flex;gap:12px;justify-content:center;margin:8px 0}.opbtns .pk{font-size:26px;min-width:200px}
@@ -598,5 +598,24 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-cpc.gone{background:rgba(70,60,50,.6);color:#fff;outline:3px solid #3a2a1a;outline-offset:-3px}
 
 /* Who's right? (review L1-2, 2026-12-21): the people stand in one row, so the third is never below the fold */
+/* on a phone the three cards are narrow: the words shrink so a long word (thousand) stays inside its card (2026-12-21, pv10k at 390) */
+@media(max-width:640px){.cards.who .card b{font-size:clamp(17px,5.6vw,30px);line-height:1.15}}
 .cards.who{flex-wrap:nowrap;gap:12px}.cards.who .card{min-width:0;flex:1 1 0;max-width:200px;padding:8px}.cards.who .card img{width:100%;max-width:130px;height:auto;aspect-ratio:1}
 @media(max-width:640px){.hpair.today{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.hpair.today .hpc{padding:6px}.hpair.today .hpc img{max-height:84px}.hpair.today .hpc p{font-size:16px}}   /* WS6: the Today pair side by side on a phone, so Let's start stays on screen */
+/* g6-math int7a/int7b (seat L-68): the thermometer on the frosty-morning scene */
+.pv-tube{position:absolute;width:6%;box-sizing:border-box;border:3px solid #5a5a66;border-radius:12px 12px 0 0;background:#f4f8ff;pointer-events:none}
+.pv-bulb{position:absolute;width:9%;aspect-ratio:1;transform:translateY(-10%);box-sizing:border-box;border:3px solid #5a5a66;border-radius:50%;background:#d63a2f;pointer-events:none}
+.pv-red{position:absolute;width:3.6%;background:#d63a2f;border-radius:6px 6px 0 0;transition:top .25s,height .25s;pointer-events:none}
+.pv-tlab{position:absolute;transform:translate(-50%,-50%);font:800 clamp(8px,1vw,14px)/1 system-ui,sans-serif;color:#2a1a08;white-space:nowrap;pointer-events:none}
+.hopbtns .pv-key{min-width:44px;padding-left:8px;padding-right:8px}
+.pv-hopdot{position:absolute;width:1.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#1d5fb0;border:2px solid #fff;pointer-events:none}
+/* Who's right with a longer line (seat L-68, 2026-12-21): one boy to a row, picture at the left, so an equation never breaks word by word */
+.cards.who.long{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+.cards.who.long .card{flex:0 0 auto;max-width:none;display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left}
+.cards.who.long .card img{grid-row:1 / span 2;width:64px;max-width:64px}
+.cards.who.long .card b{font-size:clamp(16px,2vw,22px);line-height:1.25}
+.pv-nbox{position:absolute;transform:translate(-50%,-50%);font:italic 900 clamp(14px,2.4vw,30px)/1 Georgia,serif;color:#7a2a0a;background:#fff8e6;border:3px solid #7a4a12;border-radius:50%;width:2em;height:2em;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.pv-eqs{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(28px,5vw,60px);color:#b5541c;pointer-events:none;text-shadow:0 2px 0 #fff}
+.pv-len rect{fill:#fff;stroke:#5a3a1a;stroke-width:4}.pv-len text{fill:#2a1a08}.pv-len.on rect{fill:#ffe08a;stroke:#e0452b;stroke-width:6}
+.pv-turn{animation:pvturn 1.2s ease both}@keyframes pvturn{from{opacity:0}to{opacity:1}}
+.pv-col{position:absolute;background:transparent;border:3px dashed transparent;border-radius:12px;cursor:pointer;pointer-events:auto;padding:0}.pv-col:hover{border-color:#e0a54b}.pv-col.on{border-color:#e0452b;background:rgba(255,224,138,.45)}.pv-col.dim{cursor:default}
