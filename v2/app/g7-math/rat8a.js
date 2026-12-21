@@ -100,7 +100,7 @@
       why: 'Different signs: 4 − 2.5 = 1.5. The 4 is bigger and plus: <b>1.5</b>. Binyamin added the sizes. Yehuda kept the wrong sign.', pay: 'Avrumi is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Change − to + the opposite.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same bottoms first.', true]; PV.ask(sc, I.frac(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find a number both bottoms multiply up to. Change each fraction to match.', true]; PV.ask(sc, I.frac(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five stops of the trip, each from the one before (heights in km, about) */
   var STOP = [

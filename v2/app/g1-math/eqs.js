@@ -64,7 +64,7 @@
     G4.worked(sc, 'Check <em>8 + 1 = 4 + 4</em>.', [FR(8, 1) + BG('8 + 1 is 9'), FR(4, 4) + BG('4 + 4 is 8'), BG('8 + 1 &gt; 4 + 4')],
       ['The left side is 9.', 'The right side is 8.', 'Not the same. Not true. 9 is more.'], 'Not the same? Use > or <, not =.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Work out each side first.', false];
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find what each side makes. Then compare the two numbers.', false];
     var it = sgn([6, 2, 4, 4]); it.pay = '8 and 8. The same!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['= means the same as.', true];
     PV.ask(sc, { kind: 'who', say: 'Is 10 = 4 + 6 true? Who\'s right?', show: BG('10 = 4 + 6'),

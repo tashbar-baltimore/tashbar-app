@@ -85,7 +85,7 @@
       why: 'Same signs: positive. 3 × 4 = <b>12</b>. Avrumi kept the minus. Yehuda added.', pay: 'Binyamin is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same or different signs?', true]; PV.ask(sc, I.sign(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Think: what times it?', true]; PV.ask(sc, I.div(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Divide the numbers. Same signs: positive. Different signs: negative.', true]; PV.ask(sc, I.div(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five changes on the thermometer */
   var BIG = [
