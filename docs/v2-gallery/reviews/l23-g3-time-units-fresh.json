@@ -24,12 +24,30 @@
      "lowest score": 3,
      "wrongAnswers": 0,
      "proofCheck": [
-      { "q": "answers right for every draw (set, later, long, mins, warm-up)", "yes": true },
-      { "q": "oops decoys false for every draw ('counted from 3:00' = 60+m2, 'counted to 5:10' = 120-m1+m2, neither equals 100+m2-m1 for m1 in 35/45/50/55)", "yes": true },
-      { "q": "any two choices both true", "yes": false },
-      { "q": "every way has its own Watch me and Together (to the minute, minutes later, how long)", "yes": false },
-      { "q": "lesson numbers cover the game's numbers (T3 starts off a 5 in 40% of jobs, T2/T3 hours 11-12 and 12-2 cross 12 to 1)", "yes": false },
-      { "q": "every instruction sentence 8 words or fewer", "yes": true }
+      {
+       "q": "answers right for every draw (set, later, long, mins, warm-up)",
+       "yes": true
+      },
+      {
+       "q": "oops decoys false for every draw ('counted from 3:00' = 60+m2, 'counted to 5:10' = 120-m1+m2, neither equals 100+m2-m1 for m1 in 35/45/50/55)",
+       "yes": true
+      },
+      {
+       "q": "any two choices both true",
+       "yes": false
+      },
+      {
+       "q": "every way has its own Watch me and Together (to the minute, minutes later, how long)",
+       "yes": false
+      },
+      {
+       "q": "lesson numbers cover the game's numbers (T3 starts off a 5 in 40% of jobs, T2/T3 hours 11-12 and 12-2 cross 12 to 1)",
+       "yes": false
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      }
      ],
      "why": "Sound and correct: he sets real clock hands to the minute, winds on for 'minutes later', and reads two clocks for 'how long'; the Watch me lines are short and plain, and the 410 - 350 mistake is right in every draw. Below 4 on pair: The Last Cable Car T3 is all 'how long', but the lesson never shows how long in a Watch me or does one Together (it appears once in practice and twice in the check); 40% of the game's how-long starts are off a 5 (12:47 to 1:20: 13 to the hour) and T2/T3 cross 12 to 1, which the lesson never draws (its starts are always on a 5 and hours 1-11). The reteach ('another way: count!') only re-teaches minutes past the hour, while 4 of the 6 check items are minutes later or how long, and its first screen is words only. Smaller: tset carries the hour by itself, so in 'minutes later' he counts 5s and 1s and the clock does the hop to the hour (the taught step is not needed); the three tset rows wrap badly at 390 (two rows both called 'Long hand', buttons on two lines); the tower-clock art is a picture above a code-drawn clock, not the thing he moves (stand-in level, 3).",
      "mustFix": [
@@ -63,12 +81,30 @@
      "lowest score": 3,
      "wrongAnswers": 0,
      "proofCheck": [
-      { "q": "answers right for every draw (down k*f, up k, cmp <,=,>, reteach table, warm-up)", "yes": true },
-      { "q": "oops decoys false for every draw ('k x 12 inches' = 12k and 'k + 12' never equal 10k for k 2-5)", "yes": true },
-      { "q": "any two choices both true", "yes": false },
-      { "q": "no answer can be read off the screen", "yes": false },
-      { "q": "every way has its own Watch me and Together (big to small, small to big, compare)", "yes": false },
-      { "q": "every instruction sentence 8 words or fewer", "yes": true }
+      {
+       "q": "answers right for every draw (down k*f, up k, cmp <,=,>, reteach table, warm-up)",
+       "yes": true
+      },
+      {
+       "q": "oops decoys false for every draw ('k x 12 inches' = 12k and 'k + 12' never equal 10k for k 2-5)",
+       "yes": true
+      },
+      {
+       "q": "any two choices both true",
+       "yes": false
+      },
+      {
+       "q": "no answer can be read off the screen",
+       "yes": false
+      },
+      {
+       "q": "every way has its own Watch me and Together (big to small, small to big, compare)",
+       "yes": false
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      }
      ],
      "why": "The model is good and meaningful: a big unit is a bar that opens into its small units (1 gallon into 4 quarts), and small to big is laying bars until the amount, with a real stop decision; Watch me 1 and 2 are clear and every answer is right. Below 4 on feel: (1) in practice, the first item of 'Big to small' and of 'Small to big' run with tags on, so after he taps the bars the run line says '2 pounds: 32 ounces.' and the tag says 32, right above 'How many ounces?' (seen at 1366, practice 012): the answer is read off the screen. (2) In big to small, 'Tap each gallon to open it' is a fixed order with no choice: taps around the thinking. (3) The reteach shows the full table (3, 6, 9, 12, 15) and then asks for one of those same cells with both neighbours showing. Pair 4: U1 and U2 ask exactly big to small, small to big and compare with the same five facts, but compare (2 of U2's 6 jobs) has no Watch me or Together, and the game goes higher (9 yards, 9 gallons, 9 quarts, 6 feet, 5 pounds vs the lesson's 6/6/6/5/4). Words: '÷' stands in for a word in spoken lines ('Small to big: ÷.' in Watch me 2 and on Done), and 'Lay yards of 3' is shorthand. Bars are tiny on a phone (labels about 9 px, 6 thin bars at 390); the art is a stand-in (order L23-UNITS).",
      "mustFix": [
@@ -85,6 +121,165 @@
       "Art: stand-ins until L23-UNITS arrives; label 'waiting for art'."
      ],
      "verdict": "fail (feel 3); math right, 0 wrong answers, pair 4. The answer-on-screen items and the reteach table are the main reason; with the four mustFix items it should reach feel 4."
+    }
+   }
+  },
+  {
+   "reviewer": "fresh reviewer (did not write these lessons)",
+   "date": "2026-12-21",
+   "build": "c52d70e16 (branch claude/charming-tesla-0uh6a0)",
+   "method": "Round 2: read time3.js, unit3.js, u3.js (U3.down, U3.up, U3.demo) and bank.js J.later/J.long/T1-T3; checked each round-1 mustFix in the code; worked every question kind again over its new range by algebra (time3 later: start any hour 1-12, any minute 1-58, d 12-51, never ends on :00; long: start 1-12 / 1-58, d 12-56; the why lines across 12 to 1; read decoys off by 5 and wrong hour; oops unchanged; reteach hop m 36-54 and how long d = 60-m+6..24; unit3 cmp with the fixed we3 (3 gallons ? 11 quarts: >), reteach table and small-to-big step). Counted words in every instruction sentence (all 8 or fewer). Checked STAGE.speak (strips tags only, not entities). Ran the robot (G2FAILB=1: both lessons reach Done at 1366 and at 390 with misses, 0 fails) and looked at: time3 390 teach3, we3, the check and the whole reteach; unit3 390 teach3, we3, practice 2-4 (big to small, small to big), the check, the whole reteach.",
+   "lessons": {
+    "g3-math/time3": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 4,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 4,
+      "words": 4
+     },
+     "lowest score": 3,
+     "wrongAnswers": 0,
+     "round1MustFix": [
+      {
+       "item": "Watch me + Together for how long",
+       "fixed": true,
+       "note": "teach3 'Watch me: 12:47 to 1:20. How long?' (13, 20 more, 13 + 20 = 33) and we3 I.long([2, 48], 29) = 3:17 with the hint '12 minutes to 3:00. Then 17 more.': both right, seen at 390."
+      },
+      {
+       "item": "I.long and I.later match the game's range",
+       "fixed": true,
+       "note": "start any hour 1-12 and any minute 1-58 (about 8 in 10 off a 5), so 12 to 1 is drawn (12:58 + 23 = 1:21; why '12:58 to 1:00 is 2. 21 more'); covers T2/T3 (game starts on a 5, 40% off a 5 in how long)."
+      },
+      {
+       "item": "reteach for how long, with a clock first",
+       "fixed": true,
+       "note": "clock on the first screen; then minutes past the hour, then 'h:m to the hour' on two clocks (hint 'Count from 38 up to 60.'), then a how long that crosses the hour. Seen at 390."
+      }
+     ],
+     "proofCheck": [
+      {
+       "q": "answers right for every draw (set, read, later, long, mins, oops, reteach, warm-up)",
+       "yes": true
+      },
+      {
+       "q": "any decoy that could be true (read: m+5/m-5 never on a 5 so never the time; wrong hour never the time; oops 60+m2 and 120-m1+m2 never 100+m2-m1)",
+       "yes": false
+      },
+      {
+       "q": "every way has its own Watch me and Together",
+       "yes": true
+      },
+      {
+       "q": "lesson numbers cover the game's numbers",
+       "yes": true
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      },
+      {
+       "q": "'boy' on any screen (alt text of the pictures only)",
+       "yes": false
+      }
+     ],
+     "why": "All three round-1 mustFix items are done and right. How long now has its own Watch me (12:47 to 1:20, across 12 to 1) and a Together on two clocks; minutes later and how long start at any minute and any hour, so the lesson covers T2 and T3; the reteach shows a clock, then counts minutes, then hops to the hour, then does a how long. I.read is in practice level 1 and 'Set the end time.' matches the game. Pair 4. Still at 3: pictures (the tower-clock art sits above a code-drawn clock). The clock still carries the hour by itself in minutes later and the hand rows wrap at 390 (should-fix, unchanged by choice).",
+     "mustFix": [],
+     "shouldFix": [
+      "Keep the Watch me / Together amounts out of the draws (2:40 + 35, 2:48 to 3:17); now possible, very rarely.",
+      "Practice level 3 is called 'How long?' but its second item is a minutes later; make both how long, or rename it.",
+      "Unchanged from round 1 (author's choice): tset hand rows at 390, the clock carrying the hour, art stand-in."
+     ],
+     "verdict": "pass (feel 4, pair 4, lowest 3 pictures; 0 wrong answers)."
+    },
+    "g3-math/unit3": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 4,
+      "4 every tap thinks": 3,
+      "5 words a weak reader gets": 1,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 4,
+      "words": 1
+     },
+     "lowest score": 1,
+     "wrongAnswers": 0,
+     "round1MustFix": [
+      {
+       "item": "no answer on screen in practice",
+       "fixed": true,
+       "note": "practice and check call I.down()/I.up() with no tags; the run line now says only '6 quarts.' above 'How many pints?' (seen at 390). In small to big, '2 yards.' shows after Done, but he laid those bars himself to reach the amount, so that is his work, not a give-away."
+      },
+      {
+       "item": "Watch me + Together for compare",
+       "fixed": "partly",
+       "note": "teach3 'Watch me: 2 yards ? 7 feet.' and we3 3 gallons ? 11 quarts (right answer >) are there and right. But the last Watch me line '6 &lt; 7. So 2 yards &lt; 7 feet.' is spoken as written: STAGE.speak removes tags but not '&lt;', so the voice reads the code. The same in every compare 'why' (PV.fb speaks it)."
+      },
+      {
+       "item": "reteach table",
+       "fixed": true,
+       "note": "the asked column shows ? from the first screen; a small-to-big step follows (12 feet. How many yards?). Weak spot: in that step the ? is always the last column, so the answer is just the next number (1, 2, 3, ?) and the open bars above show the same count."
+      },
+      {
+       "item": "words",
+       "fixed": "partly",
+       "note": "'divide' in teach2 and Done, the we2 hint and 'Each yard adds 3 more feet.' are done. Not done: the U3.up run line in u3.js still says 'Lay yards of 3. Stop at 6.' / 'Lay feet of 12. Stop at 36.' on every small-to-big screen (practice and check, seen at 390). A weak reader does not know what to do from it."
+      }
+     ],
+     "proofCheck": [
+      {
+       "q": "answers right for every draw (down, up, cmp, oops, we3 fixed numbers, reteach, warm-up)",
+       "yes": true
+      },
+      {
+       "q": "any decoy that could be true (oops 12k and k+12 never 10k)",
+       "yes": false
+      },
+      {
+       "q": "no answer can be read off the screen in practice and check",
+       "yes": true
+      },
+      {
+       "q": "every way has its own Watch me and Together",
+       "yes": true
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      },
+      {
+       "q": "every spoken line reads right aloud",
+       "yes": false
+      },
+      {
+       "q": "'boy' on any screen (alt text of the pictures only)",
+       "yes": false
+      }
+     ],
+     "why": "The running totals are gone, so big to small and small to big are now real thinking; compare has its own Watch me and Together and every answer is right; the reteach starts with the ? and goes both ways. Feel 4, pair 4. Words 1 by the plain-words rule: the small-to-big run line 'Lay yards of 3. Stop at 6.' was a round-1 mustFix and is still on every small-to-big screen, and the new compare Watch me speaks '&lt;' as code. Both are one-line fixes; after them words should be 3-4 and the lesson passes.",
+     "mustFix": [
+      "u3.js U3.up run line (line 71): 'Lay ' + f[1] + ' of ' + f[4] + '. Stop at ' + n + '.' -> 'Add 1 ' + f[0] + ' at a time. Stop at ' + n + ' ' + f[3] + '.' (e.g. 'Add 1 yard at a time. Stop at 6 feet.').",
+      "unit3.js teach3 last line and I.cmp why: write the words, not '&lt;'/'&gt;' (spoken as code by STAGE.speak): '6 is less than 7. So 2 yards is less than 7 feet.'; in the why, '12 is more than 11. The answer is &gt;.' or similar with the sign only in a <b> the voice skips; or make STAGE.speak decode &lt; &gt; &amp; to 'is less than' / 'is more than'."
+     ],
+     "shouldFix": [
+      "Reteach small-to-big step: draw the full 5-column table with the ? above the asked column (not always the last), and keep the open bars out until he answers, so he finds the number in the feet row instead of reading the next number.",
+      "Keep the Watch me / Together compare numbers out of the draws (yard 2 vs 7 and gallon 3 vs 11 can be drawn; about 1 in 90 compare items).",
+      "'Change first. Then compare.' -> 'Change the big units first. Then compare.' (says what to change).",
+      "Unchanged from round 1 (author's choice): game range wider than the lesson (bank 6/9/9/9/5 vs 5/6/6/6/4), big-to-small bars open in a fixed order, small labels at 390, art stand-in."
+     ],
+     "verdict": "fail on words (1): two one-line word fixes; feel 4, pair 4, 0 wrong answers."
     }
    }
   }

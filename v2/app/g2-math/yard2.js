@@ -6,6 +6,7 @@
    Y2.show(o)   draws the yard: o.yard [stacks, stones], o.cart [stacks, stones] (or null), o.tags (numbers under the piles), o.glow (stones to pack).
    Y2.add(o)    the act: tap the cart's stacks and stones to bring them over, Make a stack when 10 or more stones, then type the sum.
    Y2.sub(o)    the act: tap stacks and stones to load them on the cart, Open a stack when needed, Done, then type what is left.
+   Y2.trio(o)   the act: three carts; tap the two whose stones make 10 first, then the last; make a stack; type the sum.
    Y2.up(o)     the act: + 10 and + 1 until the yard has o.s, Done, then type how many were added.
    Y2.demo(sc, title, steps) a Watch me: steps { yard, cart, tags, glow, line }. */
 (function () {
@@ -42,6 +43,20 @@
     if (c) { var cx = x0 + yw + gap; out += '<span class="y2-line" style="left:' + (cx - gap / 2) + 'px"></span>' + pile('c', c[0], c[1], cx, y0, u, { tap10: o.tapCart10, tap1: o.tapCart1 }).h +
       '<span class="y2-lb" style="left:' + (cx + cw / 2) + 'px;top:' + (H * .225) + 'px">the cart</span>';
       if (o.tags) out += '<span class="y2-tag" style="left:' + (cx + cw / 2) + 'px;top:' + (y0 + 10 * u + 6) + 'px">' + (c[0] * 10 + c[1]) + '</span>'; }
+    h.innerHTML = out; };
+  /* three carts and the yard: o = { yard: [t, o], carts: [[t, o] | null, ...], tags, glow, tapCarts, pick (cart index lit) } */
+  Y2.showCarts = function (o) { var h = host(), W = h.clientWidth || 600, H = h.clientHeight || 340, G = [{ w: 'y', p: o.yard, lb: 'the yard' }];
+    o.carts.forEach(function (p, i) { G.push({ w: 'c' + i, p: p || [0, 0], lb: 'cart ' + (i + 1), gone: !p, i: i }); });
+    var cols = function (p) { return Math.max(p[0] + (p[1] ? .5 + Math.ceil(p[1] / 5) : 0), 2); }, need = 0; G.forEach(function (g) { need += cols(g.p) + 1.2; });
+    var top = H * .27, avail = H * .9 - top - (o.tags ? H * .1 : 0), u = Math.max(6, Math.floor(Math.min(avail / 10.4, (W * .9) / (need * 1.25), 24))), y0 = top + (avail - 10 * u) / 2;
+    var tot = 0; G.forEach(function (g) { tot += cols(g.p) * (u + 3); }); var gap = Math.max(u * 1.2, 14), x = (W - tot - gap * (G.length - 1)) / 2, out = '<div class="y2-back"></div>';
+    G.forEach(function (g, n) { var w = cols(g.p) * (u + 3);
+      if (n) out += '<span class="y2-line" style="left:' + (x - gap / 2) + 'px"></span>';
+      if (!g.gone) out += pile(g.w, g.p[0], g.p[1], x, y0, u, { glow: g.w === 'y' && o.glow, fresh10: g.w === 'y' && o.fresh ? o.fresh[0] : null, fresh1: g.w === 'y' && o.fresh ? o.fresh[1] : null }).h;
+      out += '<span class="y2-lb" style="left:' + (x + w / 2) + 'px;top:' + (H * .225) + 'px' + (o.pick === g.i ? ';color:#e0452b' : '') + '">' + g.lb + '</span>';
+      if (o.tags && !g.gone) out += '<span class="y2-tag" style="left:' + (x + w / 2) + 'px;top:' + (y0 + 10 * u + 6) + 'px">' + (g.p[0] * 10 + g.p[1]) + '</span>';
+      if (g.w !== 'y' && !g.gone && o.tapCarts) out += '<button class="y2-cart" data-y2c="' + g.i + '" style="position:absolute;left:' + (x - 4) + 'px;top:' + (y0 - 4) + 'px;width:' + (w + 8) + 'px;height:' + (10 * u + 8) + 'px;background:none;border:2px dashed ' + (o.pick === g.i ? '#e0452b' : 'rgba(46,122,60,.6)') + ';border-radius:8px;cursor:pointer" aria-label="bring in ' + g.lb + '"></button>';
+      x += w + gap; });
     h.innerHTML = out; };
   var padHtml = function (q, btns) { return (btns ? '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">' + btns + '</div>' : '') +
     '<div class="runline" id="rl"></div><p class="hline" id="y2q" style="font-size:24px;font-weight:800" hidden>' + q + '</p><div id="y2p" hidden></div>'; };
@@ -103,10 +118,31 @@
       draw(); };
     it.auto = function (wrong) { var i; for (i = 0; i < Math.floor(n / 10); i++) $('#y2t').click(); for (i = 0; i < n % 10; i++) $('#y2o').click(); $('#y2dn').click(); type(wrong ? n + 1 : n); };
     return it; };
+  /* ADD THREE. o = { nums: [x, y, z], tags, say, short, why }: tap the two carts whose stones make 10 first; then the last cart; make a stack; type the sum */
+  Y2.trio = function (o) { var N = o.nums, n = N[0] + N[1] + N[2];
+    var it = { kind: 'scene', act: true, drawn: 1, mode: 'yard-trio', n: n, say: o.say, short: o.short, why: o.why };
+    it.draw = function (sc, head, finish, quiet) { var Y = [0, 0], C = N.map(function (v) { return [Math.floor(v / 10), v % 10]; }), done = [], first = null, padOn = false;
+      PV.show(sc, head + STAGE.say(it.say) + padHtml('How many stones in all?', btn('y2pk', 'Make a stack of 10', true)));
+      var draw = function (fr) { var many = Y[1] >= 10; Y2.showCarts({ yard: Y, carts: C.map(function (p, i) { return done.indexOf(i) < 0 ? p : null; }), tags: o.tags && !quiet, glow: many, tapCarts: !many, pick: first, fresh: fr });
+        $('#y2pk').hidden = !many;
+        if (!quiet) $('#rl').innerHTML = many ? Y[1] + ' stones! Make a stack of 10.' : done.length === 0 ? (first == null ? 'Which 2 carts make a ten? Tap one.' : 'Now the cart that makes 10.') : done.length < 3 ? 'Now the last cart.' : 'All in the yard.';
+        $$('button[data-y2c]').forEach(function (e) { e.onclick = function () { var i = +e.dataset.y2c;
+          if (done.length === 0) { if (first == null || first === i) { first = first === i ? null : i; draw(); return; }
+            if ((N[first] + N[i]) % 10) { PV.info('Those stones do not make 10. Try another cart.'); return; }
+            [first, i].forEach(function (j) { Y[0] += C[j][0]; Y[1] += C[j][1]; done.push(j); }); first = null; tone(5); draw([null, 0]); up(); return; }
+          Y[0] += C[i][0]; Y[1] += C[i][1]; done.push(i); tone(8); draw(); up(); }; }); };
+      $('#y2pk').onclick = function () { if (Y[1] < 10) return; Y[1] -= 10; Y[0]++; STAGE.tone([[660, .06, .1, 'triangle'], [880, .06, .12, 'triangle']]); draw([Y[0] - 1, null]); up(); };
+      var up = function () { if (padOn || done.length < 3 || Y[1] >= 10) return; padOn = true; $('#y2p').hidden = false; $('#y2q').hidden = false; };
+      PV.pad($('#y2p'), function (val, el) { finish(val === n, val, el, it.why); }, 3);
+      draw(); };
+    it.auto = function (wrong) { var p = [[0, 1], [0, 2], [1, 2]].filter(function (q) { return (N[q[0]] + N[q[1]]) % 10 === 0; })[0], last = 3 - p[0] - p[1];
+      $('button[data-y2c="' + p[0] + '"]').click(); $('button[data-y2c="' + p[1] + '"]').click(); if (!$('#y2pk').hidden) $('#y2pk').click();
+      $('button[data-y2c="' + last + '"]').click(); if (!$('#y2pk').hidden) $('#y2pk').click(); type(wrong ? n + 1 : n); };
+    return it; };
   /* Watch me in the yard */
   Y2.demo = function (sc, title, steps, end) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); $('#nav').innerHTML = ''; var k = 0;
     var step = function () { if (k >= steps.length) { PV.next(end || 'Your turn! I will help', function () { PV.go(); }); return; }
-      var s = steps[k++]; Y2.show(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, '')); setTimeout(step, 1600); };
+      var s = steps[k++]; if (s.carts) Y2.showCarts(s); else Y2.show(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, '')); setTimeout(step, 1600); };
     setTimeout(step, 400); };
 })();

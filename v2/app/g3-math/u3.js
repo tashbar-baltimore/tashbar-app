@@ -68,7 +68,7 @@
         '<button class="trade" id="u3dn" style="font-size:20px;padding:10px 22px">Done</button></div>' + padHtml('How many ' + f[1] + '?'));
       var draw = function (fresh) { U3.show(f, laid, { open: laid, tags: o.tags && !quiet, fresh: fresh, rows: Math.min(MAX, laid + 1), goal: pl(n, f, false) });
         $('#u3back').hidden = stop || !laid;
-        if (!quiet) $('#rl').innerHTML = laid ? pl(laid, f, true) + (o.tags ? ': ' + laid * f[4] + ' ' + f[3] + '.' : '.') : 'Lay ' + f[1] + ' of ' + f[4] + '. Stop at ' + n + '.'; };
+        if (!quiet) $('#rl').innerHTML = laid ? pl(laid, f, true) + (o.tags ? ': ' + laid * f[4] + ' ' + f[3] + '.' : '.') : 'Add 1 ' + f[0] + ' at a time. Stop at ' + n + ' ' + f[3] + '.'; };
       $('#u3add').onclick = function () { if (stop) return; if (laid >= MAX) { PV.info('That is too many. Tap Done.'); return; } laid++; STAGE.tone([[460 + laid * 40, .05, .08, 'triangle']]); draw(laid - 1); };
       $('#u3back').onclick = function () { if (stop || !laid) return; laid--; draw(); };
       $('#u3dn').onclick = function () { if (stop) return; if (!laid) { PV.info('Lay some ' + f[1] + ' first.'); return; } stop = true;
