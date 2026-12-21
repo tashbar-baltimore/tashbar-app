@@ -311,7 +311,8 @@
     var code = Q.get('skill') || '', named = (Q.get('lv') || '').split(',').map(function (x) { return B.level(x.trim()); }).filter(Boolean), rung = code ? B.rung(code) : [];
     var path = named.length ? named : rung.length ? [rung[0]] : null;
     if (path) { S.mount({ key: 'cable-car' }); ui().innerHTML = '<div class="cc-root">' + bgHtml(path[0]) + '<main class="cc-start st-card"><h1>' + esc(path[0].name) + '</h1><p>' + esc(path[0].does) + '</p><button type="button" class="st-go" id="go">Start</button></main></div>';
-      $('#go').onclick = function () { startRun(path, 0); }; return; }
+      /* rev2 1: a boy who comes from a lesson sees the story once too (it has Skip) */
+      $('#go').onclick = function () { if (seen) startRun(path, 0); else story(function () { startRun(path, 0); }); }; return; }
     S.mount({ key: 'cable-car' });
     ui().innerHTML = '<div class="cc-root">' + bgHtml({ place: 'home' }) + '<main class="cc-start st-card"><h1>The Last Cable Car</h1><p>Keep the bunk\'s trip on time.</p><button type="button" class="st-go" id="go">Start</button></main></div>';
     $('#go').onclick = function () { if (seen) map(); else story(map); };

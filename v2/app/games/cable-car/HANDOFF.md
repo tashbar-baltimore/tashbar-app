@@ -73,3 +73,6 @@ hide, so he multiplies instead of adding on; a miss puts the right number in the
 - 4 story: each stop's times fit its time of day (Peak 8-11, Treehouses 9-12, Lake 12-2; the finale's doors before 6:45, tested).
 - 06:45: 6 (the boys jump on a right answer) and 7 (the Rebbe breathes while he waits) DONE.
 - NEXT: rev2 items 5, 8-10 (units/compare act on the scene, a surprise every two stops, souvenir per stop on the map, Rebbe voice lines), then fresh review rev3.
+- 07:50: rev2 1 (story) DONE: a boy who comes from a lesson sees the 3-scene opening once too (Skip is there). The boys walking past Rebbe in the finale is kept: they walk with him to the car.
+- Still open: 5 (units/compare act on the scene), 7 (a surprise every two stops), 8 (a souvenir per stop on the map: needs an art order, nothing in the library fits), 9 (recorded Rebbe lines: needs a voice order). Then fresh review rev3.
+- Seen on the way (not this lane): `v2/tests/half.js` fails "Handoff g2-math/pv1: Learn it again did not start the teaching again" since the L-23 yard commits; left for the L-23 seat.
