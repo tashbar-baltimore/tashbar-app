@@ -31,11 +31,15 @@ Measured every visible, tappable element at 390x844 on 24 lessons (every 9th of 
 - Bakery tray rows (`.t3-row`, `.bk-row`) are 13-17 px tall but are pictures, not buttons he taps (cursor default), except in `.tap` steps: for L-23 and L-45 to look at.
 Still open from lead 4: hints that give the answer away; game numbers that do not match the lesson's numbers.
 
+## Lead 4, the last two parts: pointers written 2026-12-21 (seat MONEY, same session)
+- **Hints that give the answer away:** `docs/v2-all/program/hint-answer.js` draws every screen, practice and check item of every 2.0 lesson (8 draws a maker) and lists hints that hold the answer while the question does not: `docs/v2-all/HINT-ANSWER.md` (17 in 16 lessons, all on Together screens; practice and check hints hold no answers). Most are the walk-through Together is meant to give ("Hop 8, 7, 6"); **three are real giveaways, for the Word Study seats:** a "Spell the word" hint that shows the written word (g2-words/ws20 "where", g2-words/ws22 "oil" for WS2; g7-words/ws8 "opposite" for WS6). Not changed here: those seats are editing those files now.
+- **Game numbers that do not match the lesson:** `docs/v2-all/program/pairs-range.js` writes `docs/v2-all/PAIRS-RANGE.md` (math pairs with a bank read: 4 of 17 to look at, notes there).
+
 ## Next (in order)
 1. (waits on the HOS QUESTION) Spelling miss gives the answer at once ("It is spelled cat"), with no second try. The fix belongs in `PV.ask` finish(), and the money and test robots depend on that code, so the change needs care.
 2. G2 place value: "a missed item is replaced, not fixed" is the same HOS QUESTION (the other two parts are done).
 3. Done: the "pal" rule. Report-only leads are in `AUDIT-REPORTS.md`.
-4. Small touch targets on phones; hints that give the answer away; game numbers that do not match the lesson.
+4. Done 2026-12-21 (touch targets fixed; the other two written as pointers for their owners, above).
 5. Check (do not redo) Grammar fresh review, Geometry graphics, Measurement art, Yard play-through, Snowline tests.
 6. LAUNCH.md first set vs the Core Program green condition; Kriah Kingdom recording consent; v2-gate trusting approval comments without checking who posted them. These three are reports only; no release actions.
 
