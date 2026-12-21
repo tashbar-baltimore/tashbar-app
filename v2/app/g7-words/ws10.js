@@ -11,6 +11,7 @@ scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page wit
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
+todayPair: true,
 id: 'g7-ws10', skill: 'I can choose than or then, lose or loose.', builds: 'Unit 9: affect, effect, accept, except', teams: 'th|oo|ie|ui',
 say: { lose: 'lose: one o, says looz', losing: 'losing: lose, drop the e, add ing', loosen: 'loosen: loose, make it less tight', loosened: 'loosened: made less tight',
  loose: 'loose: two o’s, says looss, not tight', looser: 'looser: less tight', quiet: 'qui · et: two parts, no noise', quieter: 'qui · et · er: with less noise',

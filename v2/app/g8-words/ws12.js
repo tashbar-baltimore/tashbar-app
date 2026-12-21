@@ -12,6 +12,7 @@ scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a pr
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
+todayPair: true,
 id: 'g8-ws12', skill: 'I can add an ending: drop, keep, double or change y to i.', builds: 'Unit 11: words people often misspell', teams: 'ing|ful|ment|able|ness|ed|ly|al',
 say: { hoping: 'hope + ing: drop the e', writing: 'write + ing: drop the e', arrival: 'arrive + al: drop the e', using: 'use + ing: drop the e',
  hopeful: 'hope + ful: keep the e', statement: 'state + ment: keep the e', noticeable: 'notice + able: keep the e', lonely: 'lone + ly: keep the e',

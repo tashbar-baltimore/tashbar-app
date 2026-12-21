@@ -10,6 +10,7 @@ scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page wit
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
+todayPair: true,
 id: 'g8-ws8', skill: 'I can spell a silent letter by its family word.', builds: 'Unit 7: words from Greek', teams: 'mn|sc|gn|ten',
 say: { column: 'col + umn: you hear the n in columnist', autumn: 'au + tumn: you hear the n in autumnal', solemn: 'sol + emn: you hear the n in solemnity',
  soften: 'sof + ten: you hear the t in soft', fasten: 'fas + ten: you hear the t in fast', moisten: 'mois + ten: you hear the t in moist',

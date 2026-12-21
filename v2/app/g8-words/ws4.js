@@ -12,6 +12,7 @@ scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headl
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
+todayPair: true,
 id: 'g8-ws4', skill: 'I can spell the words in test directions.', builds: 'Unit 3: phys, astr and cycl', teams: 'ize|ate|ify',
 say: { summarize: 'sum + ma + rize', organize: 'or + gan + ize', emphasize: 'em + pha + size', categorize: 'cat + e + go + rize',
  evaluate: 'e + val + u + ate', demonstrate: 'dem + on + strate', illustrate: 'il + lus + trate', indicate: 'in + di + cate',
