@@ -526,7 +526,7 @@
     'g8-math/data9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L09.01', does: 'box plots and spread' },
     'g8-math/table9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L09.02', does: 'two-way tables' },
     /* passed lessons that had no game (seat 2G2, 2026-12-18): Level 4 in chapter c7, Level 7 in chapter c9 */
-    'g4-math/area5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', does: 'area and perimeter' },
+    'g4-math/area5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AR', does: 'area and perimeter' },
     'g4-math/plot5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L05.01', does: 'mode, median and range' },
     'g4-math/neg5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'g4-math/neg5', lv: 'NG', does: 'temperatures below zero' },
     'g4-math/ang5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L05.01', does: 'angles in degrees' },
@@ -539,6 +539,9 @@
     'g4-math/dec5': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L05.04', lv: 'W3', does: 'steer to decimals to thousandths' },
     'g4-math/afr5': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L05.02', lv: 'W4', does: 'add and take away fractions, then steer to the answer' },
     'g4-math/adec5': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.OPS.L06.03', lv: 'Q1,Q2', does: 'add and take away decimals' },
+    'g5-math/ufr6': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L06.01', lv: 'W5', does: 'make the bottoms the same, then steer to the answer' },
+    'g5-math/mfr6': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L06.02', lv: 'W6', does: 'tops times tops, then steer to the answer' },
+    'g5-math/dfr6': { game: 'river', name: 'The River Run', skill: 'MATH.FRAC.L06.03', lv: 'W7', does: 'flip and multiply, then steer to the answer' },
     'g5-math/mdec6': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.FRAC.L06.04', lv: 'C1,C2', does: 'times a decimal' },
     'g6-math/dec7': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.OPS.L07.02', lv: 'M1,M2', does: 'times and share by a decimal' },
     'g6-math/fdp7': { game: 'harbour', name: 'The Harbour Pilot', skill: 'MATH.ALG.L07.07', lv: 'P1,P2', does: 'percent and decimal on one gauge' },

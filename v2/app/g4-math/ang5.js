@@ -1,152 +1,168 @@
-/* v2/app/g4-math/ang5.js: Level 4 Math, angles in degrees: measure with a protractor, name acute, right, obtuse and straight, and add angles that sit side by side
+/* v2/app/g4-math/ang5.js: Grade 4 Math, angles in degrees: measure and make them with a protractor, and add angles side by side
    (program.json Level 4 "Lines, rays, angles; measure angles", MATH.GEO.L05.01; 4.MD.C.5-7, 4.G.A.1).
-   I can measure an angle in degrees and name its kind. Builds on g3-math/geo3 (right angles: bigger or smaller than a square corner).
-   Story: Zeidy's workshop; the boys cut the pieces of a bookshelf and a birdhouse, and every cut has its angle.
-   Model: a protractor drawn with its two rows of numbers (the inside row starts at 0 on the right, the outside row at 0 on the left);
-   the angle's rays sit on it, one ray always on a 0. Angles are whole tens, so he counts the small marks from the nearest number.
-   Kinds: pick (read the protractor: the right reading, the other row's reading, and ten off; the kind of angle from its degrees), pad (type the degrees;
-   join two angles; the missing part), findall (tap every obtuse / acute angle from 5 cards with their degrees: 90 is always one card), who.
-   Mistake met head-on: reading the wrong row (a 40° angle read as 140°). The check: smaller than a square corner? Then less than 90.
-   Big moment: five workshop cuts. Two-right test: 90 is never a reading item (both rows say 90 there); every reading decoy differs from the answer. */
+   I can measure and make an angle with a protractor, and find the parts of an angle.
+   Builds on g3-math/geo3 (right angles: bigger or smaller than a square corner).
+   TEACH, PRACTICE, DEEPEN (seat L-45-DNA, 2026-12-21; docs/TEACH-PRACTICE-DEEPEN.md 1b): the lesson only teaches and checks;
+   The Sky Bridges (level AN "Angles": read from the inside or outside 0, two angles side by side, the missing part, a square corner
+   or a straight line minus a part) does the practice.
+   Story: the boys build the sukkah. They check the corners with the big square and cut the braces at their angles.
+   THE PICTURE IS THE MATH: a protractor lies on the ground under the sukkah wall. Every question is a move on it:
+     measure - he taps the 0 on the bottom ray (that row of numbers lights up), then types the degrees;
+     make    - he swings the ray to the right mark (tap the protractor, then ◀ ▶ by 10) from the 0 he was given.
+   Parts (side by side, the missing part) are drawn on the same protractor and typed.
+   Two-right test: angles are whole tens from 20 to 160 and never 90 (both rows say 90 there); the other row's number is never right.
+   The mistake taught head-on (in the check): Eli read the wrong row (40° read as 140°).
+   Teach it again, another way (L.reteach): compare with the square corner first (less or more than 90?), then pick the row that fits.
+   Art: core-math-geo0501-today (scene), carpenter-tool-chest (Done), core-f-cast-eli. */
 (function () {
-  var R = PV.rnd;
-  var PIC = { scene: '/pics/carpenter-tool-chest.webp', alt: 'A wooden tool chest with a saw, a wood plane and a hammer on top',
-    end: '/pics/core-math-geo0501-today.webp', ealt: 'Two boys hold a big metal carpenter square against the corner of a sukkah wall',
-    chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', eli: '/pics/core-f-cast-eli.webp', dovid: '/pics/core-f-cast-dovid.webp' };
-  var box = function (s) { return '<div style="text-align:center">' + s + '</div>'; };
-  var mix = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
-  var rad = Math.PI / 180;
-  /* the protractor: th = the second ray's angle from the right; left: the first ray lies on the left 0 (the outside row) */
-  var prot = function (th, left, o) { o = o || {}; var cx = 160, cy = 150, P = function (a, r) { return [(cx + r * Math.cos(a * rad)).toFixed(1), (cy - r * Math.sin(a * rad)).toFixed(1)]; }, h, a;
-    h = '<svg viewBox="0 0 320 170" style="width:' + (o.w || 360) + 'px;max-width:100%;height:auto" role="img" aria-label="an angle on a protractor">';
-    h += '<path d="M ' + P(0, 128).join(' ') + ' A 128 128 0 0 0 ' + P(180, 128).join(' ') + ' Z" fill="#fdf3d6" stroke="#8a6a2a" stroke-width="2"/>';
-    var b0 = left ? 180 : 0, lo = Math.min(b0, th), hi = Math.max(b0, th), s = P(lo, 30), e = P(hi, 30);
-    h += '<path d="M ' + cx + ' ' + cy + ' L ' + s.join(' ') + ' A 30 30 0 0 0 ' + e.join(' ') + ' Z" fill="#e0452b" fill-opacity=".22"/>';
-    /* the rays first, ending at the marks, so every number is drawn on top of them (with a halo) and none is hidden */
-    [b0, th].forEach(function (z) { var t = P(z, 124); h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + t[0] + '" y2="' + t[1] + '" stroke="#1d2b36" stroke-width="4.5" stroke-linecap="round"/>'; });
-    for (a = 0; a <= 180; a += 10) { var p1 = P(a, a % 30 === 0 ? 112 : 118), p2 = P(a, 128); h += '<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" stroke="#5a4520" stroke-width="' + (a % 30 === 0 ? 2.2 : 1.3) + '"/>'; }
-    var T = function (x, y, t, c) { return '<text x="' + x + '" y="' + y + '" font-size="13" font-weight="800" text-anchor="middle" fill="' + c + '" stroke="#fdf3d6" stroke-width="4" paint-order="stroke">' + t + '</text>'; };
-    for (a = 0; a <= 180; a += 30) { var q = P(a, 99), u = P(a, 141), up = a % 180 === 0 ? -9 : 0; h += T(q[0], +q[1] + 5 + up, a, '#2c6aad') + T(u[0], +u[1] + 4 + up, 180 - a, '#8a3a1a'); }
-    return h + '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#1d2b36"/></svg>'; };
-  /* a plain angle: one ray along the floor, one at d degrees; lab: its degrees written in the opening */
-  var ang = function (d, lab, w) { var x = 40 + 110 * Math.cos(d * rad), y = 130 - 110 * Math.sin(d * rad), m = d / 2 * rad, lx = 40 + 52 * Math.cos(m), ly = 130 - 52 * Math.sin(m) + 6;
-    return '<svg viewBox="-80 0 310 150" style="width:' + (w || 300) + 'px;max-width:100%;height:auto" role="img" aria-label="an angle"><line x1="40" y1="130" x2="210" y2="130" stroke="#1d2b36" stroke-width="5" stroke-linecap="round"/>' +
-      '<line x1="40" y1="130" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#1d2b36" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="130" r="6" fill="#2c6aad"/>' +
-      (d === 90 ? '<polyline points="40,112 58,112 58,130" fill="none" stroke="#e0452b" stroke-width="3"/>' : '') +
-      (lab ? '<text x="' + (d > 150 ? 40 : lx).toFixed(1) + '" y="' + (d > 150 ? 110 : ly).toFixed(1) + '" font-size="' + (w && w < 200 ? 30 : 22) + '" font-weight="800" text-anchor="middle" fill="#2c3e50">' + lab + '</text>' : '') + '</svg>'; };
-  /* two angles side by side: a from the floor, then b on top of it; labels for each part (null: '?') */
-  var two = function (a, b, la, lb) { var cx = 60, cy = 140, P = function (z, r) { return [(cx + r * Math.cos(z * rad)).toFixed(1), (cy - r * Math.sin(z * rad)).toFixed(1)]; },
-      h = '<svg viewBox="-100 0 380 160" style="width:340px;max-width:100%;height:auto" role="img" aria-label="two angles side by side">';
-    [0, a, a + b].forEach(function (z, i) { var t = P(z, 150); h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + t[0] + '" y2="' + t[1] + '" stroke="' + (i === 1 ? '#2c6aad' : '#1d2b36') + '" stroke-width="5" stroke-linecap="round"/>'; });
-    var A = P(a / 2, 78), B = P(a + b / 2, 78);
-    h += '<text x="' + A[0] + '" y="' + (+A[1] + 7) + '" font-size="21" font-weight="800" text-anchor="middle" fill="#2c3e50">' + la + '</text><text x="' + B[0] + '" y="' + (+B[1] + 7) + '" font-size="21" font-weight="800" text-anchor="middle" fill="#2c3e50">' + lb + '</text>';
-    return box(h + '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#2c6aad"/></svg>'); };
-  var KIND = ['Acute', 'Right', 'Obtuse', 'Straight'];
-  var kindOf = function (d) { return d < 90 ? 0 : d === 90 ? 1 : d < 180 ? 2 : 3; };
-  var KWHY = ['Less than 90°: <b>acute</b>.', 'Exactly 90°, a square corner: <b>right</b>.', 'More than 90° and less than 180°: <b>obtuse</b>.', 'Exactly 180°, a flat line: <b>straight</b>.'];
+  var R = PV.rnd, rad = Math.PI / 180;
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var SCENE = { pic: '/pics/core-math-geo0501-today.webp', alt: 'Boys build a sukkah; two of them hold a big metal carpenter square against the corner of a wall', work: true };
+  var END = { pic: '/pics/carpenter-tool-chest.webp', alt: 'A wooden tool chest with a saw, a wood plane and a hammer on top' };
+  var CX = 160, CY = 152, P = function (a, r) { return [(CX + r * Math.cos(a * rad)).toFixed(1), (CY - r * Math.sin(a * rad)).toFixed(1)]; };
+
+  /* THE PROTRACTOR on the ground. st = { floor: 0 (ray on the right 0) | 180 (on the left 0), ray: direction from the right, or null;
+     row: 'in' | 'out' (that row lit), parts: [a, b] (two angles from the floor, labelled), lab: [la, lb], zeros: true (the two 0s are buttons), tap, cap } */
+  var css = function () { if ($('#a5css')) return; var s = document.createElement('style'); s.id = 'a5css'; s.textContent =
+    '.a5-pr{position:absolute;left:25%;right:21%;top:58%;bottom:1%;background:rgba(255,252,240,.93);border:3px solid #8a6a2a;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.3)}' +
+    '.a5-pr svg{width:100%;height:100%;display:block}.a5-pr.tap{cursor:pointer}.a5-z{cursor:pointer}' +
+    '.a5-cap{position:absolute;right:21%;bottom:43%;font:900 clamp(13px,1.9vw,24px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.85);border-radius:10px;padding:5px 10px}' +
+    '.a5-read{display:flex;gap:8px;justify-content:center;align-items:center;margin:8px 0}.a5-read b{font:900 30px system-ui,sans-serif;min-width:90px;text-align:center;color:#1d2b36}' +
+    '.a5-read button{font:900 22px system-ui,sans-serif;width:56px;height:48px;border-radius:12px;border:2px solid #c9a46a;background:#fff8e8;cursor:pointer}' +
+    '.a5-ok{display:flex;justify-content:center;margin:6px 0}.a5-ok button{font:800 22px system-ui,sans-serif;padding:10px 26px;border-radius:14px;border:2px solid #2d6cdf;background:#2d6cdf;color:#fff;cursor:pointer}';
+    document.head.appendChild(s); };
+  var prot = function (st) {
+    st = st || {}; var h = '<svg viewBox="0 0 320 166" role="img" aria-label="an angle on a protractor">', fl = st.floor || 0;
+    h += '<path d="M ' + P(0, 132).join(' ') + ' A 132 132 0 0 0 ' + P(180, 132).join(' ') + ' Z" fill="#fdf3d6" stroke="#8a6a2a" stroke-width="2"/>';
+    if (st.parts) { var a = st.parts[0], b = st.parts[1], arc = function (z0, z1, r, c) { var s = P(z0, r), e = P(z1, r); return '<path d="M ' + CX + ' ' + CY + ' L ' + s.join(' ') + ' A ' + r + ' ' + r + ' 0 0 0 ' + e.join(' ') + ' Z" fill="' + c + '" fill-opacity=".3"/>'; };
+      h += arc(0, a, 54, '#2c6aad') + arc(a, a + b, 46, '#e07b00');
+      [0, a, a + b].forEach(function (z, i) { var t = P(z, 128); h += '<line x1="' + CX + '" y1="' + CY + '" x2="' + t[0] + '" y2="' + t[1] + '" stroke="' + (i === 1 ? '#2c6aad' : '#1d2b36') + '" stroke-width="4.5" stroke-linecap="round"/>'; });
+      var la = P(a / 2, 70), lb = P(a + b / 2, 70), L = st.lab || [a + '°', b + '°'];
+      h += '<text x="' + la[0] + '" y="' + (+la[1] + 6) + '" text-anchor="middle" font-size="17" font-weight="900" fill="#1f4f86" stroke="#fdf3d6" stroke-width="4" paint-order="stroke">' + L[0] + '</text><text x="' + lb[0] + '" y="' + (+lb[1] + 6) + '" text-anchor="middle" font-size="17" font-weight="900" fill="#a04f00" stroke="#fdf3d6" stroke-width="4" paint-order="stroke">' + L[1] + '</text>';
+    } else {
+      if (st.ray != null && st.ray !== fl) { var lo = Math.min(fl, st.ray), hi = Math.max(fl, st.ray), s0 = P(lo, 34), e0 = P(hi, 34); h += '<path d="M ' + CX + ' ' + CY + ' L ' + s0.join(' ') + ' A 34 34 0 0 0 ' + e0.join(' ') + ' Z" fill="#e0452b" fill-opacity=".25"/>'; }
+      [fl].concat(st.ray != null ? [st.ray] : []).forEach(function (z, i) { var t = P(z, 128); h += '<line x1="' + CX + '" y1="' + CY + '" x2="' + t[0] + '" y2="' + t[1] + '" stroke="' + (i ? '#c0392b' : '#1d2b36') + '" stroke-width="5" stroke-linecap="round"/>'; });
+    }
+    for (var k = 0; k <= 180; k += 10) { var p1 = P(k, k % 30 === 0 ? 116 : 122), p2 = P(k, 132); h += '<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" stroke="#5a4520" stroke-width="' + (k % 30 === 0 ? 2.4 : 1.4) + '"/>'; }
+    var T = function (x, y, t, c, op) { return '<text x="' + x + '" y="' + y + '" font-size="16" font-weight="900" text-anchor="middle" fill="' + c + '" stroke="#fdf3d6" stroke-width="4" paint-order="stroke" opacity="' + op + '">' + t + '</text>'; };
+    var oi = st.row === 'out' ? .25 : 1, oo = st.row === 'in' ? .25 : 1;
+    for (k = 0; k <= 180; k += 30) { var q = P(k, 101), u = P(k, 146), up = k % 180 === 0 ? -10 : 0;
+      if (st.zeros && k === 0) h += '<g class="a5-z" data-z="in"><circle cx="' + q[0] + '" cy="' + (+q[1] + up) + '" r="21" fill="#d6e6fa" stroke="#2c6aad" stroke-width="2"/>' + T(q[0], +q[1] + 6 + up, 0, '#2c6aad', 1) + '</g>';
+      else h += T(q[0], +q[1] + 6 + up, k, '#2c6aad', oi);
+      if (st.zeros && k === 180) h += '<g class="a5-z" data-z="out"><circle cx="' + u[0] + '" cy="' + (+u[1] + up) + '" r="21" fill="#f8dccb" stroke="#8a3a1a" stroke-width="2"/>' + T(u[0], +u[1] + 6 + up, 0, '#8a3a1a', 1) + '</g>';
+      else h += T(u[0], +u[1] + 6 + up, 180 - k, '#8a3a1a', oo); }
+    h += '<circle cx="' + CX + '" cy="' + CY + '" r="5" fill="#1d2b36"/></svg>';
+    var host = $('#pvspots'); if (!host) return; css();
+    host.innerHTML = '<div class="a5-pr' + (st.tap ? ' tap' : '') + '" id="a5pr">' + h + '</div>' + (st.cap ? '<div class="a5-cap">' + st.cap + '</div>' : ''); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+  };
+  /* the angle he reads: d degrees from the floor ray */
+  var dirOf = function (d, fl) { return fl ? 180 - d : d; };
+  var tapA = function (cb) { var el = $('#a5pr'); if (!el) return; el.onclick = function (e) { if (e.target.closest && e.target.closest('.a5-z')) return; var svg = el.querySelector('svg'), r = svg.getBoundingClientRect(),
+    x = (e.clientX - r.left) / r.width * 320, y = (e.clientY - r.top) / r.height * 166, a = Math.atan2(CY - y, x - CX) / rad; if (a < -90) a = 180; a = Math.max(0, Math.min(180, a)); cb(Math.round(a / 10) * 10); }; };
   var deg = function () { var d; do { d = 10 * R(2, 16); } while (d === 90); return d; };
+
+  var act = function (o) {
+    var it = { kind: 'scene', act: true, drawn: 1, say: o.say, short: o.short, why: o.why, pay: o.pay, n: o.ans };
+    it.draw = function (sc, head, finish, quiet) {
+      var done = false, end = function (ok, ans, el) { if (done) return; done = true; $$('.a5-read button, .a5-ok button').forEach(function (x) { x.style.pointerEvents = 'none'; }); var p = $('#a5pr'); if (p) p.onclick = null; finish(ok, ans, el, it.why); };
+      var fl = o.floor;
+      if (o.ask === 'measure') {
+        var row = null;
+        PV.show(sc, head + (o.show || '') + STAGE.say(it.say) + '<div class="runline" id="rl">Tap the 0 on the bottom ray.</div><div id="a5pad" hidden></div>');
+        var drawM = function () { prot({ floor: fl, ray: dirOf(o.ans, fl), row: row, zeros: !row });
+          $$('.a5-z').forEach(function (g) { g.onclick = function (e) { e.stopPropagation(); var z = g.getAttribute('data-z'), good = z === (fl ? 'out' : 'in');
+            if (!good && !quiet && it.hint) { STAGE.tone([[300, .06, .1, 'triangle']]); PV.info('That 0 is not on the bottom ray. Look again.'); return; }
+            row = z; STAGE.tone([[620, .05, .08, 'triangle']]); drawM(); $('#a5pad').hidden = false; $('#rl').innerHTML = 'Count up that row to the red ray.'; }; }); };
+        drawM(); PV.pad($('#a5pad'), function (v, el) { end(v === o.ans, v, el); }, 3);
+        return;
+      }
+      if (o.ask === 'make') {
+        var ray = null;
+        PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">Tap the protractor to swing the red ray. ◀ ▶ move it by 10.</div><div class="a5-read"><button data-st="10" aria-label="left 10">◀</button><b id="a5v"></b><button data-st="-10" aria-label="right 10">▶</button></div><div class="a5-ok"><button id="a5ok">That\'s it</button></div>');
+        var drawK = function () { prot({ floor: fl, ray: ray, tap: true }); $('#a5v').innerHTML = ray == null ? '?' : (fl ? 180 - ray : ray) + '°';
+          tapA(function (a) { ray = a; STAGE.tone([[300 + a * 3, .05, .08, 'triangle']]); drawK(); }); };
+        $$('[data-st]').forEach(function (b) { b.onclick = function () { ray = Math.max(0, Math.min(180, (ray == null ? 90 : ray) + +b.dataset.st)); STAGE.tone([[300 + ray * 3, .05, .08, 'triangle']]); drawK(); }; });
+        $('#a5ok').onclick = function () { if (ray == null) { PV.info('Swing the red ray first.'); return; } end(ray === dirOf(o.ans, fl), fl ? 180 - ray : ray, $('#a5ok')); };
+        drawK(); return;
+      }
+    };
+    it.auto = function (wrong) {
+      if (o.ask === 'measure') { var z = (o.floor ? 'out' : 'in'); if (wrong && !it.hint) z = z === 'in' ? 'out' : 'in'; $('[data-z="' + z + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        String(wrong ? 180 - o.ans : o.ans).split('').forEach(function (ch) { $('[data-k="' + ch + '"]').click(); }); $('[data-k="ck"]').click(); return; }
+      if (o.ask === 'make') { var want = dirOf(o.ans, o.floor), a = wrong ? 180 - want : want, el = $('#a5pr svg'), r = el.getBoundingClientRect(), p = P(a, 125);
+        $('#a5pr').dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + p[0] / 320 * r.width, clientY: r.top + p[1] / 166 * r.height })); $('#a5ok').click(); }
+    };
+    return it;
+  };
+  var side = function () { return R(0, 1); };
   var I = {
-    /* read the protractor: the answer, the other row (180 − d) and ten off; never 90 */
-    read: function (d, left) { d = d || deg(); left = left == null ? R(0, 1) === 1 : left; var th = left ? 180 - d : d, near = PV.pick([d - 10, d + 10].filter(function (x) { return x !== 180 - d && x >= 10 && x <= 170; }));
-      return { kind: 'pick', say: 'How many degrees? Start at the 0 on a ray.', show: box(prot(th, left)), opts: [d + '°', (180 - d) + '°', near + '°'], right: 0, n: d + '°', short: 'read ' + d,
-        why: 'One ray sits on the 0 of the ' + (left ? 'outside' : 'inside') + ' row. Count up from that 0: <b>' + d + '°</b>. ' + (d < 90 ? 'Smaller than a square corner, so less than 90.' : 'Wider than a square corner, so more than 90.') }; },
-    /* the same, typed */
-    type: function () { var d = deg(), left = R(0, 1) === 1, th = left ? 180 - d : d;
-      return { kind: 'pad', n: d, max: 3, say: 'Measure it. Type the degrees.', show: box(prot(th, left)), short: 'measure ' + d,
-        why: 'Start at the 0 on the ' + (left ? 'left' : 'right') + ' ray. Count up: <b>' + d + '°</b>.' }; },
-    name: function (d) { d = d || PV.pick([10 * R(1, 8) + 5 * R(0, 1), 90, 90 + 5 * R(1, 17), 180]); var k = kindOf(d);
-      return { kind: 'pick', say: 'An angle is ' + d + '°. What kind is it?', show: box(ang(d, d + '°')), opts: KIND, right: k, n: KIND[k], short: d + '° is ' + KIND[k].toLowerCase(), why: KWHY[k] }; },
-    join: function () { var a = 5 * R(3, 12), b = 5 * R(3, 12);
-      return { kind: 'pad', n: a + b, max: 3, say: 'Two angles side by side. How big is the whole angle?', show: two(a, b, a + '°', b + '°'), short: a + '° + ' + b + '°', why: 'Add the parts: ' + a + ' + ' + b + ' = <b>' + (a + b) + '°</b>.' }; },
-    part: function () { var w = 10 * R(9, 16), a = 5 * R(4, w / 5 - 4), b = w - a;
-      return { kind: 'pad', n: b, max: 3, say: 'The whole angle is ' + w + '°. How big is the ? part?', show: two(a, b, a + '°', '?'), short: w + '° − ' + a + '°', why: 'Whole minus the part: ' + w + ' − ' + a + ' = <b>' + b + '°</b>.' }; },
-    /* tap every obtuse (or acute) angle: 5 cards, always a 90 among them (it is neither) */
-    tap: function (want) { want = want || PV.pick(['obtuse', 'acute']); var ob = [95, 110, 120, 135, 150, 165], ac = [20, 35, 45, 60, 75, 85], A = mix(ac).slice(0, 2), O = mix(ob).slice(0, 2);
-      var ds = mix(A.concat(O, [90])), card = function (d) { return ang(d, d + '°', 150); }, find = want === 'obtuse' ? O : A;
-      return { kind: 'findall', say: 'Tap every <em>' + want + '</em> angle.', cards: ds.map(card), find: ds.filter(function (d) { return find.indexOf(d) >= 0; }).map(card), n: find.join('°, ') + '°', short: 'tap ' + want,
-        why: (want === 'obtuse' ? 'More than 90°: ' : 'Less than 90°: ') + find.join('° and ') + '°. 90° is right, not ' + want + '.' }; }
+    measure: function (d, fl, show) { d = d || deg(); fl = fl == null ? side() * 180 : fl;
+      return act({ ask: 'measure', ans: d, floor: fl, show: show, say: show ? 'Measure it the right way.' : 'How many degrees is the red angle?', short: 'measure ' + d, pay: d + '°!',
+        why: 'The bottom ray sits on the ' + (fl ? 'left' : 'right') + ' 0, so read the ' + (fl ? 'outside (brown)' : 'inside (blue)') + ' row: <b>' + d + '°</b>. ' + (d < 90 ? 'Smaller than a square corner, so less than 90.' : 'Wider than a square corner, so more than 90.') }); },
+    make: function (d, fl) { d = d || deg(); fl = fl == null ? side() * 180 : fl;
+      return act({ ask: 'make', ans: d, floor: fl, say: 'Make a ' + d + '° angle from the ' + (fl ? 'left' : 'right') + ' 0.', short: 'make ' + d, pay: d + '°!',
+        why: 'From the ' + (fl ? 'left' : 'right') + ' 0, count up the ' + (fl ? 'outside (brown)' : 'inside (blue)') + ' row to <b>' + d + '</b>. ' + (d < 90 ? 'Less than 90: narrower than a square corner.' : 'More than 90: wider than a square corner.') }); },
+    join: function () { var a = 10 * R(2, 7), b = 10 * R(2, 8);
+      return { kind: 'pad', n: a + b, max: 3, say: 'Two angles side by side. How big is the whole angle?', sceneHtml: function () { prot({ parts: [a, b] }); return $('#pvspots').innerHTML; }, short: a + '° + ' + b + '°', why: 'Add the parts: ' + a + ' + ' + b + ' = <b>' + (a + b) + '°</b>.' }; },
+    part: function () { var w = PV.pick([90, 180, 10 * R(10, 16)]), a = 10 * R(2, w / 10 - 2), b = w - a;
+      return { kind: 'pad', n: b, max: 3, say: (w === 90 ? 'A square corner is 90°.' : w === 180 ? 'A straight line is 180°.' : 'The whole angle is ' + w + '°.') + ' How big is the ? part?', sceneHtml: function () { prot({ parts: [a, b], lab: [a + '°', '?'], cap: 'whole: ' + w + '°' }); return $('#pvspots').innerHTML; }, short: w + '° − ' + a + '°',
+        why: 'Whole minus the part: ' + w + ' − ' + a + ' = <b>' + b + '°</b>.' }; },
+    eli: function () { var d = 10 * R(2, 5); return I.measure(d, 0, G4.oopsShow('/pics/core-f-cast-eli.webp', 'Eli', 'It is ' + (180 - d) + '°?')); }
+  };
+
+  var watch = function (sc, title, steps) {
+    PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
+    var k = 0, step = function () {
+      if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; }
+      var s = steps[k++]; $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line); STAGE.tone([[560, .05, .08, 'triangle']]); prot(s); setTimeout(step, s.wait || 1800); };
+    $('#nav').innerHTML = ''; prot(steps[0]); setTimeout(step, 500);
   };
   var LEVELS = [
-    { name: 'Level 1: read and name', n: 6, gen: function (k) { return [I.read, I.name, I.read, I.name, I.tap, I.read][k](); } },
-    { name: 'Level 2: measure it yourself', n: 6, gen: function (k) { return [I.type, I.read, I.join, I.type, I.tap, I.name][k](); } },
-    { name: 'Level 3: parts of an angle', n: 6, gen: function (k) { return [I.part, I.type, I.join, I.read, I.part, I.type][k](); } }
+    { name: 'Measure it', n: 2, gen: function (k) { return I.measure(null, k ? 180 : 0); } },
+    { name: 'Make it', n: 2, gen: function (k) { return I.make(null, k ? 180 : 0); } },
+    { name: 'Parts', n: 2, gen: function (k) { return k ? I.part() : I.join(); } }
   ];
-  var checkSet = function () { return [I.read(), I.type(), I.name(), I.join(), I.part(), I.tap()]; };
-  var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s workshop', run: function (sc) {
-    PV.show(sc, STAGE.say('Zeidy is building a <em>bookshelf</em>.') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Every cut has an angle.</p><p>"Bigger" is not enough.</p><p>Zeidy needs the exact size!</p></div></div>');
-    PV.next('Let\'s see');
+  var checkSet = function () { return [I.measure(null, 180), I.make(null, 0), I.eli(), I.part(), I.make(null, 180), I.join()]; };
+  var S = [], box = { stars: 1 };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: measure and make <em>angles</em>.') + '<p class="hline">The sukkah needs braces cut at the right angle.</p>');
+    prot({ floor: 0, ray: 50 }); PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Zeidy\'s workshop', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'Which cut is wider than a square corner?', show: '<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap">' + [ang(60), ang(90), ang(130)].map(function (a, i) { return '<div style="width:220px"><b>' + (i + 1) + '</b>' + a + '</div>'; }).join('') + '</div>',
-      opts: ['Cut 1', 'Cut 2', 'Cut 3'], right: 2, n: 'Cut 3', why: 'Cut 3 opens wider than a square corner. But how much wider? Degrees tell us!', pay: 'Cut 3!' }, 'learn', PV.go);
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var d = PV.pick([40, 60, 130, 150]);
+    PV.ask(sc, { kind: 'pick', say: 'Warm-up. Compare it to a square corner.', sceneHtml: function () { prot({ floor: 0, ray: d }); return $('#pvspots').innerHTML; }, opts: ['Smaller than a square corner', 'Bigger than a square corner'], right: d < 90 ? 0 : 1, n: d < 90 ? 'smaller' : 'bigger', short: 'compare ' + d,
+      why: d < 90 ? 'It is narrower than a square corner: <b>smaller</b>.' : 'It opens wider than a square corner: <b>bigger</b>.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: measure', run: function (sc) {
+    watch(sc, 'Watch me <em>measure</em> it.', [
+      { floor: 0, ray: 40, line: 'The bottom ray sits on the right 0.' }, { floor: 0, ray: 40, row: 'in', line: 'That 0 is on the blue row. Read the blue row.' },
+      { floor: 0, ray: 40, row: 'in', line: '10, 20, 30, 40. It is <b>40°</b>.', cap: '40°' }, { floor: 180, ray: 140, line: 'Now the bottom ray sits on the left 0.' },
+      { floor: 180, ray: 140, row: 'out', line: 'Read the brown row: <b>40°</b> again.', cap: '40°' }, { floor: 180, ray: 140, row: 'out', line: 'Smaller than a square corner? Then less than 90.', cap: 'less than 90°' }]);
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'Warm-up! Is it a square corner? Compare.', show: box(ang(40)), opts: ['A right angle', 'Smaller than a right angle', 'Bigger than a right angle'], right: 1, n: 'smaller', short: 'angle 40',
-      why: 'It is narrower than a square corner: <b>smaller than a right angle</b>.' }, 'learn', PV.go);
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the 0 on the bottom ray. Read that row.', false]; PV.ask(sc, I.measure(null, 180), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: make', run: function (sc) {
+    watch(sc, 'Watch me <em>make</em> 120° from the left 0.', [
+      { floor: 180, line: 'The bottom ray is on the left 0.' }, { floor: 180, row: 'out', line: 'So I count up the brown row.' },
+      { floor: 180, row: 'out', ray: 60, line: '30, 60, 90, 120. I swing the ray there.' }, { floor: 180, row: 'out', ray: 60, line: 'Wider than a square corner. <b>120°</b>.', cap: '120°' }]);
   } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Warm-up! Two rays from one point make a ...', opts: ['An angle', 'A segment', 'A line'], right: 0, n: 'an angle', short: 'two rays', why: 'Two rays from one point: <b>an angle</b>.' }, 'learn', PV.go);
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Use the row that has 0 on the bottom ray.', false]; PV.ask(sc, I.make(null, 0), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: parts', run: function (sc) {
+    watch(sc, 'Two angles <em>side by side</em>.', [
+      { parts: [50, 30], line: 'A 50° angle and a 30° angle.' }, { parts: [50, 30], line: 'Together: 50 + 30 = <b>80°</b>.', cap: '50 + 30 = 80' },
+      { parts: [50, 40], lab: ['50°', '?'], line: 'A square corner is 90°. One part is 50.', cap: 'whole: 90°' }, { parts: [50, 40], lab: ['50°', '40°'], line: '90 − 50 = <b>40°</b>.', cap: '90 − 50 = 40' }]);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: degrees', run: function (sc) {
-    G4.worked(sc, 'We measure angles in <em>degrees</em> (°).', [box(ang(90, '90°')), box(ang(180, '180°')), box(ang(45, '45°'))],
-      ['A square corner is 90°.', 'A flat, straight line is 180°.', 'Half a square corner is 45°.'], 'Degrees tell <b>how wide</b> an angle opens.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the protractor', run: function (sc) {
-    G4.worked(sc, 'A <em>protractor</em> measures angles.', [box(prot(50, false)), box(prot(50, false)), box(prot(50, false))],
-      ['Put the dot on the corner.', 'Put one ray on a 0.', 'Count up from that 0: 30, 40, 50.'], 'This angle is <b>50°</b>.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the right row', run: function (sc) {
-    G4.worked(sc, 'Two rows of numbers. Use the one that <em>starts at your ray</em>.', [box(prot(140, true)), box(prot(140, true)), box(prot(140, true))],
-      ['The ray lies on the left 0.', 'The outside row starts there. Count up: 40.', 'Check: it is smaller than a square corner.'], 'The angle is <b>40°</b>, not 140°.');
-  } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: kinds of angles', run: function (sc) {
-    G4.worked(sc, 'Name an angle by its <em>degrees</em>.', [box(ang(50, '50°')), box(ang(90, '90°')), box(ang(130, '130°')), box(ang(180, '180°'))],
-      ['Less than 90°: acute.', 'Exactly 90°: right.', 'Between 90° and 180°: obtuse.', 'Exactly 180°: straight.'], 'Compare it with <b>90°</b> and <b>180°</b>.');
-  } });
-  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: angles add', run: function (sc) {
-    G4.worked(sc, 'Angles side by side <em>add up</em>.', [two(30, 45, '30°', '45°'), two(30, 45, '30°', '45°'), two(30, 45, '30°', '?')],
-      ['One part is 30°. One part is 45°.', 'The whole angle: 30 + 45 = 75°.', 'Know the whole? Take away a part.'], 'Whole = <b>part + part</b>.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which ray sits on a 0?', true];
-    var it = I.read(70, false); it.pay = '70°!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Smaller or bigger than 90?', true];
-    PV.ask(sc, { kind: 'who', say: 'How many degrees? Who\'s right?', show: box(prot(150, true)),
-      opts: [{ name: 'Avi', say: '150°', pic: PIC.avi }, { name: 'Eli', say: '30°', pic: PIC.eli }, { name: 'Chaim', say: '40°', pic: PIC.chaim }], right: 1,
-      why: 'The ray lies on the left 0, so read the outside row: <b>30°</b>. Avi read the inside row. Chaim counted one mark too many.', pay: 'Eli used the right row!' }, 'learn', PV.go); } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is it more than 90°?', true]; PV.ask(sc, I.name(115), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the two parts.', true]; PV.ask(sc, I.join(), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five workshop cuts */
-  var CUT = [
-    ['Shelf brace', function () { var it = I.type(); it.say = 'The shelf brace. Measure the cut.'; return it; }],
-    ['Back board', function () { return I.name(180); }],
-    ['Birdhouse roof', function () { var it = I.read(); it.say = 'The birdhouse roof. How many degrees?'; return it; }],
-    ['Corner piece', function () { var it = I.join(); it.say = 'Two pieces meet. How big is the whole angle?'; return it; }],
-    ['Last cut', function () { var it = I.part(); it.say = 'Zeidy needs ' + it.short.split(' ')[0] + ' in all. How big is the ? cut?'; return it; }]
-  ], ci = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Workshop cuts', run: function bigRun(sc) {
-    var o = CUT[ci], it = o[1](), hd = G4.bigHead(PIC.scene, PIC.alt, 'Five cuts for the bookshelf.'); window.__big = { ask: true }; STAGE.item(); it.pay = o[0] + ': cut!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: String(it.n) }); ci++; if (ci < CUT.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid says this angle is 140°. What went wrong?', show: '<div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover">' + prot(40, false, { w: 300 }) + '</div>',
-      opts: ['He read the row that does not start at his ray.', 'He put the dot on the wrong corner.', 'He counted the small marks by fives.'], right: 0, n: 'the wrong row',
-      why: 'The ray lies on the inside 0, so read the inside row: 40°. It is smaller than a square corner, so it cannot be 140°.', pay: 'Read the right row!' }, 'learn', function () {
-      var it = I.read(null, true); it.say = 'Fix it. Use the row that starts at the ray.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pad', n: 1368, max: 4, say: 'Multiply.', show: G4.big('456 × 3 = ?'), short: '456 × 3', why: '400 × 3 = 1,200. 50 × 3 = 150. 6 × 3 = 18. In all <b>1,368</b>.' },
-      { kind: 'pad', n: 30, max: 2, say: 'A garden is 9 feet by 6 feet. How much string goes around?', show: G4.big('9 + 6 + 9 + 6 = ?'), short: 'around 9 by 6', why: '9 + 6 + 9 + 6 = <b>30 feet</b>.' },
-      I.name(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 48000, max: 5, say: 'Round 47,620 to the nearest thousand.', show: G4.big('47,620'), short: 'round 47,620', why: 'The hundreds digit is 6: round up. <b>48,000</b>.' },
-      I.type()
-    ]);
-  } });
-  G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Start at the 0 on a ray. <em>Count up.</em>', pic: PIC.end, alt: PIC.ealt, title: 'Your bookshelf cuts', home: 'Find an acute, a right and an obtuse angle at home.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-ang5', skill: 'I can measure an angle in degrees and name its kind.', builds: 'Right angles and square corners (Level 3)', grower: { label: 'Shelf boards', slots: 40 }, screens: S }); });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Whole minus the part.', false]; PV.ask(sc, I.part(), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+  G4.checkScreen(S, checkSet, box);
+  G4.done(S, { say: 'Start at the <em>0</em> on the bottom ray. Read <em>that</em> row.', pic: END.pic, alt: END.alt, title: 'The sukkah braces', home: 'Find a corner at home. Is it a square corner, 90°?' }, box);
+
+  /* TEACH IT AGAIN, ANOTHER WAY: first the square corner (less or more than 90?), then the row whose number fits */
+  var reteach = function (sc, back) {
+    var steps = [{ floor: 0, ray: 30, line: 'First look: is it smaller than a square corner?' }, { floor: 0, ray: 30, line: 'Yes. So it is less than 90.' },
+      { floor: 0, ray: 30, line: 'The rows say 30 and 150. Less than 90? <b>30°</b>.', cap: '30°' }, { floor: 180, ray: 30, line: 'This one is wider than a square corner.' },
+      { floor: 180, ray: 30, line: 'The rows say 30 and 150. More than 90? <b>150°</b>.', cap: '150°' }], k = 0;
+    PV.show(sc, STAGE.say('Let\'s see it <em>another way</em>: the square corner first.') + '<ol class="demo" id="dmo"></ol>');
+    var one = function () { var s = steps[k++]; prot(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
+      if (k < steps.length) PV.next('Next', one); else PV.next('Try again', function () { PV.ask(sc, I.measure(), 'learn', function () { back(); }); }); };
+    one();
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, id: 'g4-ang5', skill: 'I can measure and make an angle with a protractor.', builds: 'Right angles and square corners (Level 3)', game: { game: 'sky-bridges', skill: 'MATH.GEO.L05.01', lv: 'AN' }, grower: { label: 'Braces', slots: 40 }, screens: S }); });
 })();
