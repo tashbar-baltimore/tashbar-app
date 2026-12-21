@@ -1474,10 +1474,14 @@ async function loadToday(b) {
 /* A BOY SIGNED UP FOR 2.0 (HoS 2026-12-20: "his own personal work that he's doing every day ... this level math, this level English"). The server
    (v2bMyDay, src/V2Boys.js) gives, on each subject, the next approved lesson at his level and then its game; a subject with nothing approved at his
    level says so plainly and never falls back to something else. The lesson is core (the Morning Door glows for it); its game is lit beside it. */
-const GAME_PIECES = {};
+const GAME_PIECES = {}, V2GAME_NAMES = {yard:"The Builders' Yard", 'sky-bridges':'The Sky Bridges', snowline:'Snowline', 'case-files':'The Case Files', bakery:'The Bakery', market:'Market Street', 'word-tower':'The Word Tower', 'switch-yard':'The Switch Yard', 'cedar-peak':'The Cedar Peak Cup', river:'The River Run', 'focus-cart':'The Downhill Run', 'cable-car':'The Last Cable Car', trail:'The Trail Riders', case:'The Case Files', flight:'The Valley Flight'};   /* names the server's V2B_GAMES gives on his day */
 async function kid2Day(b) {
- const d = await kapi('v2bMyDay'); if (boy !== b) return null;
+ const [d, cb] = await Promise.all([kapi('v2bMyDay'), kapi('v2Comeback').catch(() => null)]); if (boy !== b) return null;
  b.grade = d.grade; b.mine = []; const core = [], addons = [], lines = [];
+ /* a skill he passed 2 or 4 weeks ago comes back first (TEACH-PRACTICE-DEEPEN F5, src/V2Loop.js): its game at its level */
+ ((cb && cb.due) || []).forEach(x => { if (!x.game) return; const id = 'CB.' + x.page + '.' + x.window, name = (V2GAME_NAMES[x.game] || x.game);
+  GAME_PIECES[id] = {title:name, subject:'', page:'games/' + x.game + '/index.html?skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page)};
+  addons.push({id, name:'Play again: ' + name, subj:'GAME', kind:'game'}); });
  (d.subjects || []).forEach(x => {
   if (x.lesson && LESSONS.some(l => l.id === x.lesson.id)) { b.mine.push(x.lesson.id); core.push({id:'V2.' + x.lesson.id, name:x.lesson.title});
    if (x.game) { const id = 'G2.' + x.lesson.id; GAME_PIECES[id] = {title:x.game.name, subject:x.subject, page:'games/' + x.game.id + '/index.html?skill=' + encodeURIComponent(x.game.rung || '') + '&from=lesson'};
