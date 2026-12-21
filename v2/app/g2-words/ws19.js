@@ -168,7 +168,7 @@ WSU({
 "eer"
 ],
 "notes": [
-"/d/. Write <b>d</b>.",
+"d. Write <b>d</b>.",
 "The sound in ear. In deer it is <b>eer</b>."
 ],
 "end": "Deer: d · eer."
@@ -182,8 +182,8 @@ WSU({
 "ear"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
-"/l/. Write <b>l</b>.",
+"k. Write <b>c</b>.",
+"l. Write <b>l</b>.",
 "The sound in ear. In clear it is <b>ear</b>."
 ],
 "end": "Clear ends with ear."
@@ -196,7 +196,7 @@ WSU({
 "ere"
 ],
 "notes": [
-"/h/. Write <b>h</b>.",
+"h. Write <b>h</b>.",
 "The sound in ear. In here it is <b>ere</b>. The last e is silent."
 ],
 "end": "Here ends with ere."

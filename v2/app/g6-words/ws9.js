@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election d
  grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws9', skill: 'I can spell words with anti, inter, super and semi.', builds: 'Unit 8: in, im, il and ir', teams: 'anti|inter|super|semi|tion',
 say: { antifreeze: 'anti + freeze', antiseptic: 'anti + septic', antidote: 'anti + dote', antibody: 'anti + body',
@@ -17,10 +18,10 @@ say: { antifreeze: 'anti + freeze', antiseptic: 'anti + septic', antidote: 'anti
  semicircle: 'semi + circle', semifinal: 'semi + final', semicolon: 'semi + colon', semisweet: 'semi + sweet',
  impossible: 'im + possible', irregular: 'ir + regular', triangle: 'tri + angle', unicycle: 'uni + cycle' },
 groups: [
- { blank: '^anti', bin: 'anti: against', tap: 'anti (against)', tapSay: 'Tap the words with anti: against.', words: ['antifreeze', 'antiseptic', 'antidote', 'antibody'] },
- { blank: '^inter', bin: 'inter: between', tap: 'inter (between)', tapSay: 'Tap the words with inter: between.', words: ['interstate', 'international', 'interview', 'intersection', 'interact'] },
- { blank: '^super', bin: 'super: above', tap: 'super (above)', tapSay: 'Tap the words with super: above.', words: ['supermarket', 'supervisor', 'superior', 'supersonic'] },
- { blank: '^semi', bin: 'semi: half', tap: 'semi (half)', tapSay: 'Tap the words with semi: half.', words: ['semicircle', 'semifinal', 'semicolon', 'semisweet'] }
+ { blank: '^anti', bin: 'anti: against', tap: 'anti (against)', tapSay: 'Tap the words with anti. Anti means against.', words: ['antifreeze', 'antiseptic', 'antidote', 'antibody'] },
+ { blank: '^inter', bin: 'inter: between', tap: 'inter (between)', tapSay: 'Tap the words with inter. Inter means between.', words: ['interstate', 'international', 'interview', 'intersection', 'interact'] },
+ { blank: '^super', bin: 'super: above', tap: 'super (above)', tapSay: 'Tap the words with super. Super means above.', words: ['supermarket', 'supervisor', 'superior', 'supersonic'] },
+ { blank: '^semi', bin: 'semi: half', tap: 'semi (half)', tapSay: 'Tap the words with semi. Semi means half.', words: ['semicircle', 'semifinal', 'semicolon', 'semisweet'] }
 ],
 SENT: {
  antifreeze: 'Abba put ___ in the car for the winter.', antiseptic: 'The nurse put ___ on my cut.', antidote: 'The doctor gave an ___ for the snake bite.', antibody: 'Your body makes an ___ to fight a germ.',
@@ -52,7 +53,7 @@ par: { who: 'Ari', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on 
  text: 'On Sunday we drove on the interstat to Bubby. We stopped at a big supermarkit. I bought simisweet chips for baking. Then a man came to enterview Abba for the paper. We crossed the intersecshun to get back to the car. Abba got antifreez for the trip home.',
  fix: [['interstat', 'interstate'], ['supermarkit', 'supermarket'], ['simisweet', 'semisweet'], ['enterview', 'interview'], ['intersecshun', 'intersection'], ['antifreez', 'antifreeze']] },
 oops: { say: 'Yoni spelled antidote as antydote. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
- wrote: 'The doctor gave an <b>antydote</b> for the snake bite.', opts: ['Antidote ends in a t.', 'The prefix is anti: it ends in i.', 'Antidote starts with aunt.'], right: 1, n: 'i',
+ wrote: 'The doctor gave an <b>antydote</b> for the snake bite.', opts: ['The prefix is anti: it ends in i.', 'The prefix is anty, with a y.', 'The prefix is inter: interdote.'], right: 0, n: 'i',
  why: 'anti + dote: <b>antidote</b>.', pay: 'Keep the prefix whole!', w: 'antidote' },
 done: { say: 'I can spell anti, inter, super and semi!', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box', home: 'Find a semicircle and a supermarket bag at home. Spell both.' }
 });

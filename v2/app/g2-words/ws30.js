@@ -21,9 +21,9 @@ WSU({
 },
 "groups": [
 {
-"bin": "/er/, as in her",
-"tap": "/er/ at the end",
-"tapSay": "Tap the words that end with /er/.",
+"bin": "er, as in her",
+"tap": "er at the end",
+"tapSay": "Tap the words that end with er.",
 "blank": "(er|or)$",
 "words": [
 "jumper",
@@ -34,9 +34,9 @@ WSU({
 ]
 },
 {
-"bin": "/ar/, as in car",
+"bin": "ar, as in car",
 "tap": "ar",
-"tapSay": "Tap the words with /ar/, like car.",
+"tapSay": "Tap the words with ar, like car.",
 "blank": "ar",
 "words": [
 "star",
@@ -46,9 +46,9 @@ WSU({
 ]
 },
 {
-"bin": "/air/, as in pair",
+"bin": "air, as in pair",
 "tap": "air",
-"tapSay": "Tap the words with /air/, like pair.",
+"tapSay": "Tap the words with air, like pair.",
 "blank": "air",
 "words": [
 "hairy",
@@ -148,7 +148,7 @@ WSU({
 ]
 ],
 "sortSay": "Tap 🔊 to hear it. Which r sound?",
-"sortHint": "/er/, /ar/ or /air/?",
+"sortHint": "er, ar or air?",
 "hook": {
 "label": "The garden",
 "title": "Star and garden.",
@@ -167,7 +167,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word has ar?",
-"show": "<p class=\"spsent\">/ar/, as in car.</p>",
+"show": "<p class=\"spsent\">ar, as in car.</p>",
 "opts": [
 "market",
 "better"
@@ -186,7 +186,7 @@ WSU({
 "den"
 ],
 "notes": [
-"gar. /ar/: write <b>ar</b>.",
+"gar. ar: write <b>ar</b>.",
 "den. Short e. Write <b>den</b>."
 ],
 "end": "Keep ar in one part: gar · den."
@@ -200,9 +200,9 @@ WSU({
 ],
 "notes": [
 "din. Short i. The n closes it.",
-"ner. /er/ at the end: <b>er</b>."
+"ner. er at the end: <b>er</b>."
 ],
-"end": "/er/ at the end is most often er."
+"end": "er at the end is most often er."
 },
 {
 "label": "or",
@@ -213,7 +213,7 @@ WSU({
 ],
 "notes": [
 "doc. Short o. The c closes it.",
-"tor. Here /er/ is <b>or</b>."
+"tor. Here er is <b>or</b>."
 ],
 "end": "Doctor ends in or. Learn it."
 }

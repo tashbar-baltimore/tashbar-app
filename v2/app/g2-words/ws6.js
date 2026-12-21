@@ -179,9 +179,9 @@ WSU({
 "t"
 ],
 "notes": [
-"/p/. Write <b>p</b>.",
+"p. Write <b>p</b>.",
 "Short o, like on. Write <b>o</b>.",
-"/t/. Write <b>t</b>."
+"t. Write <b>t</b>."
 ],
 "end": "Short o: pot."
 },
@@ -195,9 +195,9 @@ WSU({
 "e"
 ],
 "notes": [
-"/r/. Write <b>r</b>.",
+"r. Write <b>r</b>.",
 "The o says its name: /ō/. Write <b>o</b>.",
-"/p/. Write <b>p</b>.",
+"p. Write <b>p</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
 "end": "Silent e: o says its name. rope."
@@ -211,9 +211,9 @@ WSU({
 "ck"
 ],
 "notes": [
-"/l/. Write <b>l</b>.",
+"l. Write <b>l</b>.",
 "Short o. Write <b>o</b>.",
-"Short vowel, then /k/? Write <b>ck</b>. Long o? Write k + silent e: poke."
+"Short a, e, i, o or u, then k? Write <b>ck</b>. Long o? Write k + silent e: poke."
 ],
 "end": "Lock has ck. Poke has k and a silent e."
 }
@@ -242,7 +242,7 @@ WSU({
 },
 "we3": {
 "w": "lock",
-"hint": "Short vowel, then /k/ at the end: ck."
+"hint": "Short a, e, i, o or u, then k at the end: ck."
 },
 "par": {
 "who": "Dovid",

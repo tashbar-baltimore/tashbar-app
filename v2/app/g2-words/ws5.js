@@ -183,9 +183,9 @@ WSU({
 "n"
 ],
 "notes": [
-"/f/. Write <b>f</b>.",
+"f. Write <b>f</b>.",
 "Short i, like big. Write <b>i</b>.",
-"/n/. Write <b>n</b>."
+"n. Write <b>n</b>."
 ],
 "end": "Short i: fin."
 },
@@ -199,9 +199,9 @@ WSU({
 "e"
 ],
 "notes": [
-"/l/. Write <b>l</b>.",
+"l. Write <b>l</b>.",
 "The i says its name: /ī/. Write <b>i</b>.",
-"/n/. Write <b>n</b>.",
+"n. Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes i say its name."
 ],
 "end": "Silent e: i says its name. line."
@@ -215,11 +215,11 @@ WSU({
 "ck"
 ],
 "notes": [
-"/p/. Write <b>p</b>.",
+"p. Write <b>p</b>.",
 "Short i. Write <b>i</b>.",
-"Short vowel, then /k/ at the end? Write <b>ck</b>."
+"Short a, e, i, o or u, then k at the end? Write <b>ck</b>."
 ],
-"end": "Short vowel, then /k/: ck. pick."
+"end": "Short a, e, i, o or u, then k: ck. pick."
 }
 ],
 "who": {
@@ -240,9 +240,9 @@ WSU({
 ],
 "c": "pikc",
 "right": 0,
-"why": "Short i, then /k/ at the end: write <b>ck</b>. <b>pick</b>.",
+"why": "Short i, then k at the end: write <b>ck</b>. <b>pick</b>.",
 "pay": "Dovid used the ck rule!",
-"hint": "Short vowel, then /k/ at the end."
+"hint": "Short a, e, i, o or u, then k at the end."
 },
 "we3": {
 "w": "hike",

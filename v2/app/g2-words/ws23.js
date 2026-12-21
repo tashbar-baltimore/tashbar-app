@@ -179,9 +179,9 @@ WSU({
 "m"
 ],
 "notes": [
-"/r/. Write <b>r</b>.",
+"r. Write <b>r</b>.",
 "The sound in moon. In room it is <b>oo</b>.",
-"/m/. Write <b>m</b>."
+"m. Write <b>m</b>."
 ],
 "end": "Room: r · oo · m."
 },
@@ -194,8 +194,8 @@ WSU({
 "ue"
 ],
 "notes": [
-"/g/. Write <b>g</b>.",
-"/l/. Write <b>l</b>.",
+"g. Write <b>g</b>.",
+"l. Write <b>l</b>.",
 "The sound in moon, at the end. In glue it is <b>ue</b>."
 ],
 "end": "Glue ends with ue."
@@ -208,8 +208,8 @@ WSU({
 "ould"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
-"The sound in book, then /d/. In could it is <b>ould</b>. The l is silent."
+"k. Write <b>c</b>.",
+"The sound in book, then d. In could it is <b>ould</b>. The l is silent."
 ],
 "end": "Could, would and should all have ould."
 }

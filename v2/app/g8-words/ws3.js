@@ -7,6 +7,7 @@ scene: { pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telesco
  places: [ { x: 28, y: 5, w: 18, h: 12, top: true }, { x: 50, y: 5, w: 18, h: 12, top: true }, { x: 86, y: 5, w: 18, h: 12, top: true } ],
  at: { x: 87, y: 55, w: 20 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[6,93],[70,93],0] } },
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 id: 'g8-ws3', skill: 'I can spell words with the Greek roots phys, astr and cycl.', builds: 'Unit 2: grad, gress, sequ and secu', teams: 'phys|astr|aster|cycl',
@@ -51,7 +52,7 @@ par: { who: 'Benny', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at nigh
  text: 'Last night we went up to the roof with Mr. Gross. We looked through the telescope. He told us about astronimy. We saw where an asteriod once flew. He showed us a picture of an astronot. Gavriel looked it up in the encyclapedia. Mr. Gross is a fisics teacher. Next we will recicle the old star charts.',
  fix: [['astronimy', 'astronomy'], ['asteriod', 'asteroid'], ['astronot', 'astronaut'], ['encyclapedia', 'encyclopedia'], ['fisics', 'physics'], ['recicle', 'recycle']] },
 oops: { say: 'Akiva spelled physical as fisical. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
- wrote: 'Running is good <b>fisical</b> exercise.', opts: ['The Greek root phys: f is ph, and i is y.', 'Physical ends in le.', 'Physical starts with v.'], right: 0, n: 'phys',
+ wrote: 'Running is good <b>fisical</b> exercise.', opts: ['The Greek root phys: f is ph, and i is y.', 'The root is fis: f is f.', 'The root is phis: i is i.'], right: 0, n: 'phys',
  why: 'phys + i + cal: <b>physical</b>.', pay: 'The root phys!', w: 'physical' },
 done: { say: 'I can spell phys, astr and cycl words!', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles', home: 'Find something at home you can recycle. Spell recycle.' }
 });

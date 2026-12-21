@@ -28,7 +28,7 @@ U[8] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">Fish swim in the ___.</p>', 'opts': ['steam', 'stream'], 'right': 1, 'n': 'stream',
   'why': '<b>s-t-r</b>: three sounds at the start. Steam leaves out the r.', 'pay': 'Stream starts with str!'},
  teach=[
-  {'label': 'scr', 'title': 'Watch me spell <em>scrub</em>.', 'parts': ['scr', 'u', 'b'], 'notes': ['s, c, r: three sounds.', 'Short u.', 'b.'], 'end': 'Hear all three at the start.'},
+  {'label': 'scr', 'title': '<em>scrub</em>.', 'parts': ['scr', 'u', 'b'], 'notes': ['s, c, r: three sounds.', 'Short u.', 'b.'], 'end': 'Hear all three at the start.'},
   {'label': 'thr', 'title': 'Now <em>throw</em>.', 'parts': ['thr', 'ow'], 'notes': ['th, then r.', 'Long o at the end: ow.'], 'end': 'th is one sound, r is the next.'},
   {'label': 'squ', 'title': 'Now <em>squint</em>.', 'parts': ['squ', 'i', 'nt'], 'notes': ['s, then qu: q always has u.', 'Short i.', 'n, t.'], 'end': 'q is always with u.'}],
  who={'kind': 'who', 'say': 'How do you spell "splat"? Who\'s right?', 'show': '<p class="spsent">The egg fell, ___!</p>',
@@ -69,7 +69,7 @@ U[9] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">___ on the door.</p>', 'opts': ['nock', 'knock'], 'right': 1, 'n': 'knock',
   'why': 'Knock starts with a quiet <b>k</b>: kn.', 'pay': 'Knock has a quiet k!'},
  teach=[
-  {'label': 'kn', 'title': 'Watch me spell <em>knot</em>.', 'parts': ['kn', 'o', 't'], 'notes': ['We hear n. We write kn: the k is quiet.', 'Short o.', 't.'], 'end': 'kn at the start: k is quiet.'},
+  {'label': 'kn', 'title': '<em>knot</em>.', 'parts': ['kn', 'o', 't'], 'notes': ['We hear n. We write kn: the k is quiet.', 'Short o.', 't.'], 'end': 'kn at the start: k is quiet.'},
   {'label': 'wr', 'title': 'Now <em>wreck</em>.', 'parts': ['wr', 'e', 'ck'], 'notes': ['We hear r. We write wr: the w is quiet.', 'Short e.', 'ck.'], 'end': 'wr at the start: w is quiet.'},
   {'label': 'mb', 'title': 'Now <em>limb</em>.', 'parts': ['l', 'i', 'mb'], 'notes': ['l.', 'Short i.', 'We hear m. We write mb: the b is quiet.'], 'end': 'mb at the end: b is quiet.'}],
  who={'kind': 'who', 'say': 'How do you spell "wrap"? Who\'s right?', 'show': '<p class="spsent">___ the gift.</p>',
@@ -110,7 +110,7 @@ U[10] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">Waves hit the ___.</p>', 'opts': ['shore', 'shor'], 'right': 0, 'n': 'shore',
   'why': 'At the end, or is most often <b>ore</b>: sh-ore.', 'pay': 'Shore ends with ore!'},
  teach=[
-  {'label': 'ar', 'title': 'Watch me spell <em>barn</em>.', 'parts': ['b', 'ar', 'n'], 'notes': ['b.', 'ar, like car.', 'n.'], 'end': 'ar says what you hear in car.'},
+  {'label': 'ar', 'title': '<em>barn</em>.', 'parts': ['b', 'ar', 'n'], 'notes': ['b.', 'ar, like car.', 'n.'], 'end': 'ar says what you hear in car.'},
   {'label': 'or', 'title': 'Now <em>horse</em>.', 'parts': ['h', 'or', 'se'], 'notes': ['h.', 'or, like for.', 's, with an e at the end.'], 'end': 'Horse ends with se.'},
   {'label': 'ore', 'title': 'Now <em>chore</em>.', 'parts': ['ch', 'ore'], 'notes': ['ch.', 'or at the very end: most often ore.'], 'end': 'At the end: most often ore.'}],
  who={'kind': 'who', 'say': 'How do you spell "fork"? Who\'s right?', 'show': '<p class="spsent">Eat with a ___.</p>',
@@ -151,7 +151,7 @@ U[11] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">A ___ sang.</p>', 'opts': ['burd', 'bird'], 'right': 1, 'n': 'bird',
   'why': 'Bird is spelled with <b>ir</b>. You must know the word.', 'pay': 'Bird has ir!'},
  teach=[
-  {'label': 'er', 'title': 'Watch me spell <em>fern</em>.', 'parts': ['f', 'er', 'n'], 'notes': ['f.', 'er.', 'n.'], 'end': 'Fern has er.'},
+  {'label': 'er', 'title': '<em>fern</em>.', 'parts': ['f', 'er', 'n'], 'notes': ['f.', 'er.', 'n.'], 'end': 'Fern has er.'},
   {'label': 'ir', 'title': 'Now <em>third</em>.', 'parts': ['th', 'ir', 'd'], 'notes': ['th.', 'ir, like first.', 'd.'], 'end': 'First, third: ir.'},
   {'label': 'ur', 'title': 'Now <em>turtle</em>.', 'parts': ['tur', 'tle'], 'notes': ['tur: ur.', 'tle.'], 'end': 'Turtle has ur.'}],
  who={'kind': 'who', 'say': 'How do you spell "nurse"? Who\'s right?', 'show': '<p class="spsent">The ___ helped me.</p>',
@@ -193,7 +193,7 @@ U[12] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">Let the water ___.</p>', 'opts': ['boil', 'boyl'], 'right': 0, 'n': 'boil',
   'why': 'In the middle, before l: <b>oi</b>.', 'pay': 'Boil has oi!'},
  teach=[
-  {'label': 'ou', 'title': 'Watch me spell <em>couch</em>.', 'parts': ['c', 'ou', 'ch'], 'notes': ['c.', 'ou in the middle.', 'ch.'], 'end': 'In the middle: often ou.'},
+  {'label': 'ou', 'title': '<em>couch</em>.', 'parts': ['c', 'ou', 'ch'], 'notes': ['c.', 'ou in the middle.', 'ch.'], 'end': 'In the middle: often ou.'},
   {'label': 'ow', 'title': 'Now <em>towel</em>.', 'parts': ['tow', 'el'], 'notes': ['tow: ow, then a vowel comes next.', 'el.'], 'end': 'Before a vowel: often ow.'},
   {'label': 'oy', 'title': 'Now <em>loyal</em>.', 'parts': ['loy', 'al'], 'notes': ['loy: oy, then a vowel.', 'al.'], 'end': 'Before a vowel: often oy.'}],
  who={'kind': 'who', 'say': 'How do you spell "voice"? Who\'s right?', 'show': '<p class="spsent">He has a loud ___.</p>',
@@ -235,7 +235,7 @@ U[13] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">Abba cut the ___.</p>', 'opts': ['laun', 'lawn'], 'right': 1, 'n': 'lawn',
   'why': 'Lawn has <b>aw</b>, like dawn and yawn.', 'pay': 'Lawn has aw!'},
  teach=[
-  {'label': 'aw', 'title': 'Watch me spell <em>hawk</em>.', 'parts': ['h', 'aw', 'k'], 'notes': ['h.', 'aw.', 'k.'], 'end': 'aw before k, n, l: hawk, lawn, crawl.'},
+  {'label': 'aw', 'title': '<em>hawk</em>.', 'parts': ['h', 'aw', 'k'], 'notes': ['h.', 'aw.', 'k.'], 'end': 'aw before k, n, l: hawk, lawn, crawl.'},
   {'label': 'au', 'title': 'Now <em>launch</em>.', 'parts': ['l', 'au', 'nch'], 'notes': ['l.', 'au in the middle.', 'n, ch.'], 'end': 'au in the middle: author, fault.'},
   {'label': 'al', 'title': 'Now <em>salt</em>.', 'parts': ['s', 'al', 't'], 'notes': ['s.', 'a before l says this sound.', 't.'], 'end': 'a before l: tall, salt, bald.'}],
  who={'kind': 'who', 'say': 'How do you spell "author"? Who\'s right?', 'show': '<p class="spsent">The ___ wrote this book.</p>',
@@ -275,7 +275,7 @@ U[14] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">Stack the ___.</p>', 'opts': ['boxs', 'boxes'], 'right': 1, 'n': 'boxes',
   'why': 'Box ends with x. Say boxes: you hear an extra part, es.', 'pay': 'Boxes has es!'},
  teach=[
-  {'label': 's', 'title': 'Watch me make <em>cups</em>.', 'parts': ['cup', 's'], 'notes': ['cup.', 'Add s.'], 'end': 'Most words: just add s.'},
+  {'label': 's', 'title': 'Make <em>cups</em>.', 'parts': ['cup', 's'], 'notes': ['cup.', 'Add s.'], 'end': 'Most words: just add s.'},
   {'label': 'es', 'title': 'Now <em>dishes</em>.', 'parts': ['dish', 'es'], 'notes': ['dish ends with sh.', 'Add es. You hear the extra part.'], 'end': 'After sh: es.'},
   {'label': 'es2', 'title': 'Now <em>benches</em>.', 'parts': ['bench', 'es'], 'notes': ['bench ends with ch.', 'Add es.'], 'end': 'After ch: es.'}],
  who={'kind': 'who', 'say': 'How do you spell "glasses"? Who\'s right?', 'show': '<p class="spsent">Fill the ___ with water.</p>',

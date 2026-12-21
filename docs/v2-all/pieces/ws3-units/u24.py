@@ -28,7 +28,7 @@ U[24] = dict(
  hookb={'kind': 'pick', 'say': 'Which one fits?', 'show': '<p class="spsent">The ___ is hot.</p>', 'opts': ['son', 'sun'], 'right': 1, 'n': 'sun',
   'why': '<b>sun</b> is in the sky. <b>son</b> is a boy.', 'pay': 'The sun is hot!'},
  teach=[
-  {'label': 'road', 'title': 'Watch me: <em>road</em> or <em>rode</em>?', 'parts': ['road', 'rode'], 'notes': ['road: you drive on it. oa.', 'rode: he went on a bike. o_e.'], 'end': 'rode is what he did.'},
+  {'label': 'road', 'title': '<em>road</em> or <em>rode</em>?', 'parts': ['road', 'rode'], 'notes': ['road: you drive on it. oa.', 'rode: he went on a bike. o_e.'], 'end': 'rode is what he did.'},
   {'label': 'wait', 'title': 'Now <em>wait</em> or <em>weight</em>?', 'parts': ['wait', 'weight'], 'notes': ['wait: stay until. ai.', 'weight: how heavy. eigh.'], 'end': 'Picture it first. Then spell.'},
   {'label': 'meet', 'title': 'Now <em>meet</em> or <em>meat</em>?', 'parts': ['meet', 'meat'], 'notes': ['meet: see someone. ee.', 'meat: food. ea.'], 'end': 'Eat meat: both have ea.'}],
  who={'kind': 'who', 'say': 'He went on his bike. How do you spell "rode"? Who\'s right?', 'show': '<p class="spsent">He ___ his bike.</p>',
