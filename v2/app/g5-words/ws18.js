@@ -3,7 +3,7 @@
    New rule: a homograph has one spelling but two meanings, often said two ways: PRES-ent (a gift), pre-SENT (to show). The thing (noun) is usually stressed first; the action (verb) second.
    The spelling never changes, so learn each word once. Sorted by which part is loud for the meaning on the card (review WS-G5-D: not by its letters). Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws18', skill: 'I can spell words that have one spelling and two meanings.', builds: 'Unit 17: prefixes', teams: 'con|com|pro|per|re|ex|en|in|ar|er|ur|ct|ch',
+id: 'g5-ws18', skill: 'I can say and spell words with two meanings.', builds: 'Unit 17: prefixes', teams: 'con|com|pro|per|re|ex|en|in|ar|er|ur|ct|ch',
 today: 'Say it right. The loud part tells the meaning.',
 scene: { pic: '/pics/ws5-u18-stage.webp', alt: 'Tzvi stands on a school stage before a Chanukah play, a blank banner above him and a spotlight at the side',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
@@ -18,8 +18,8 @@ say: { contest: 'con · test', content: 'con · tent', combat: 'com · bat', com
 cue: { contest: 'a game', combat: 'fighting', conduct: 'how you act', contract: 'a deal', conflict: 'a fight', protest: 'a march', present: 'a gift', rebel: 'a fighter', entrance: 'a door', desert: 'sand', subject: 'a topic', minute: '60 seconds',
  content: 'happy', permits: 'lets', refuse: 'say no', extract: 'pull out', insert: 'put in', excuse: 'a reason' },
 groups: [
- { bin: 'PRES-ent', tap: 'the first part loud', tapSay: 'Tap words with the first part loud.', words: ['contest', 'combat', 'conduct', 'contract', 'conflict', 'protest', 'present', 'rebel', 'entrance', 'desert', 'subject', 'minute'] },
- { bin: 'pre-SENT', tap: 'the last part loud', tapSay: 'Tap words with the last part loud.', words: ['content', 'permits', 'refuse', 'extract', 'insert'] }
+ { bin: 'PRES-ent', tap: 'First part loud', tapSay: 'Tap words with the first part loud.', words: ['contest', 'combat', 'conduct', 'contract', 'conflict', 'protest', 'present', 'rebel', 'entrance', 'desert', 'subject', 'minute'] },
+ { bin: 'pre-SENT', tap: 'Last part loud', tapSay: 'Tap words with the last part loud.', words: ['content', 'permits', 'refuse', 'extract', 'insert'] }
 ],
 SENT: {
  contest: 'Yossi won the spelling ___.', content: 'He was ___ with a simple meal.', combat: 'Soldiers train hard for ___ in battle.', compact: 'The tent folds up small and ___.', conduct: 'Rebbi praised his good ___.', contract: 'Both sides signed the ___.', conflict: 'The two boys solved their ___ calmly.',
@@ -42,8 +42,8 @@ hookb: { kind: 'pick', say: 'Which meaning fits here?', show: '<p class="spsent"
  why: 'A gift: <b>PRES-ent</b>. Same spelling either way.', pay: 'A gift!' },
 teach: [
  { label: 'desert', title: 'Watch me spell <em>desert</em>.', parts: ['des', 'ert'], notes: ['DES-ert: a sandy place.', 'de-SERT means to leave. Same spelling, one s.'], end: 'des · ert: desert.', we: { sort: true, say: 'Your turn. Sort them.', hint: 'Say each one with its meaning. Which part is loud?' } },
- { label: 'minute', title: 'Now <em>minute</em>.', parts: ['min', 'ute'], notes: ['MIN-ute: sixty seconds.', 'my-NUTE means very tiny. Same spelling!'], end: 'min · ute: minute.', we: { sort: true, say: 'Your turn. Sort them.', hint: 'Say each one with its meaning. Which part is loud?' } },
- { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'con-DUCT means to lead a band. Same spelling.'], end: 'con · duct: conduct.', we: { sort: true, say: 'Your turn. Sort them.', hint: 'Say each one with its meaning. Which part is loud?' } }
+ { label: 'minute', title: 'Now <em>minute</em>.', parts: ['min', 'ute'], notes: ['MIN-ute: sixty seconds.', 'my-NUTE means very tiny. Same spelling!'], end: 'min · ute: minute.' },
+ { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'con-DUCT means to lead a band. Same spelling.'], end: 'con · duct: conduct.' }
 ],
 who: { kind: 'who', say: 'How do you spell "research"? Who’s right?', show: '<p class="spsent">He did ___ for his report.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'research' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'reserch' } ], right: 0, c: 'reaserch',

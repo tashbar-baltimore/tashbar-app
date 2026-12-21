@@ -112,7 +112,7 @@
        where the sorted words go. A unit without a scene plays as before (and stays on the S1 list until it has one). */
     var SCN = C.scene || null;
     var BOX = function (o) { o.tiles = tilesOf(o.n); o.boxes = o.n.length + 2; var pc = picOf(o.n); if (pc) o.show = pc + (o.show || ''); if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
-    var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
+    var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', sent: C.twins && SENT[w] ? SENT[w] : undefined,   /* a sound-alike unit always shows the sentence: the sound alone fits two spellings (WS5 review 5) */ hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
     /* BUILD IT FROM ITS PARTS (WS6 2026-12-20; opt-in cfg.build, for root and affix units, Levels 6-8): the parts of the word (cfg.say
        'con + vert') are the tiles, with 2 parts of other words; he puts the parts in order on the scene. Used in the short try and we4. */
     var PARTS = function (w) { return SAY[w] && / \+ /.test(SAY[w]) ? SAY[w].split(':')[0].split(' + ').map(function (p) { return p.trim(); }) : null; };
@@ -146,7 +146,7 @@
     var tapHear = BLANKED ? '<p class="spsent">Tap 🔊 to hear a word.</p>' : '';
     /* cfg.twins { word: [its sound-alike, a misspelling] } (WS5 review 4, Level 5 Unit 22): a sound-alike unit sorts by nothing he can see;
        each sort becomes the real choice: the sentence, the gap on the scene, three tiles (the word, its twin, a misspelling) */
-    var TW = C.twins || null, twinItem = function () { var w = P(Object.keys(TW).filter(function (x) { return SENT[x]; })), o = TW[w];
+    var TW = C.twins || null, twinItem = function (w0) { var w = w0 && TW[w0] && SENT[w0] ? w0 : P(Object.keys(TW).filter(function (x) { return SENT[x]; })), o = TW[w];
       var it = ({ kind: 'spell', n: w, chunk: true, parts: [w], gap: [0], tiles: shuffle([w].concat(o)), say: 'Which spelling fits? Put it in.', show: '<p class="spsent">' + SENT[w] + '</p>', hear: hearOf(w),
         why: SENT[w].replace('___', '<b>' + w + '</b>') + (CUE[w] ? ' (' + CUE[w] + ')' : ''), short: 'Fill in "' + w + '"', pay: w + ' fits!' }); if (SCN && SCN.at) { it.at = SCN.at; it.act = true; } return it; };   /* the sentence stays (no word picture: it would show the meaning) */
     var sortItem = function (n, say) { if (TW) return twinItem();
@@ -186,7 +186,7 @@
     var PART = function (o, w) { var pc = picOf(w); if (pc) o.show = pc; if ((o.tiles || []).some(function (x) { return String(x).length > 2; })) o.chunk = true;   /* tiles of 3+ letters (able, ance) get word-part width (WS5: abel showed as abe) */ if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
     var gapItem = function (w) { var r = ruleOf(w); if (!r) return C.trySort ? sortItem(3) : spellHear(w);   /* cfg.trySort: no part to fill (a stress or meaning unit): he sorts (WS5 review 4) */
       return PART({ kind: 'spell', n: w, parts: r.parts, gap: [r.at], tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. Put in the missing part.', hear: hearOf(w), why: spellWhy(w), short: 'Fill in "' + w + '"', pay: w + ' is on the word wall!' }, w); };
-    var fixItem = function (w) { var r = ruleOf(w); if (!r) return C.trySort ? sortItem(3) : spellHear(w);
+    var fixItem = function (w) { var r = ruleOf(w); if (!r) return C.trySort && SENT[w] ? spellSent(w) : spellHear(w);   /* trySort: one sort in place of the gap, the fix spells the word in its sentence (WS5 review 5: not 9 sorts) */
       return PART({ kind: 'spell', n: w, parts: r.parts, fix: { at: r.at, put: r.alt[0] }, tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. One part is wrong. Tap it, then fix it.', hear: hearOf(w), why: spellWhy(w), short: 'Fix "' + w + '"', pay: 'Fixed: ' + w + '!' }, w); };
     window.__WSU = { gapItem: gapItem, fixItem: fixItem, ruleOf: ruleOf, ALL: ALL };   /* for checks and looks */
     var LEVELS = [
@@ -311,7 +311,7 @@
         L.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, t); } });
         L.push({ id: 'we' + (i + 1), sec: 'together', label: 'Together', run: function (sc) { var ws = shuffle(g.words.filter(function (x) { return x !== t.parts.join(''); })), w = (t.we && t.we.w) || ws[0] || P(g.words), like = ws.filter(function (x) { return x !== w; })[0] || t.parts.join('');
           var own = /^g[678]-/.test(C.id) && SAY[w] && SAY[w].indexOf(':') > 0 ? SAY[w].split(':').slice(1).join(':').trim().replace(/\.$/, '') : '';   /* review 4 (WS6): Levels 6-8 hint at THIS word's hard part (its say line), not at another word's */
-          var tl = (t.we && t.we.hint) || (g.reTry ? g.reTry.replace('#', like) : own ? 'Hint: ' + own + '.' : 'Like ' + like + ': ' + g.tap + '.');   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, (t.we && t.we.sort && sortItem(2, t.we.say)) || (C.build && partOK(w) && buildParts(w, 'Your turn. Build it.')) || spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });   /* we.sort: his turn is a small sort (a stress unit, WS5 review 4) */   /* review 4 (WS6): in a build unit, Together builds the word from its parts, so he chooses the part Watch me taught; parts he was never shown come as tiles */
+          var tl = (t.we && t.we.hint) || (TW ? 'Think what it means here.' : null) || (g.reTry ? g.reTry.replace('#', like) : own ? 'Hint: ' + own + '.' : 'Like ' + like + ': ' + g.tap + '.');   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, (TW && TW[t.parts.join('')] && twinItem(t.parts.join(''))) || (t.we && t.we.sort && sortItem(2, t.we.say)) || (C.build && partOK(w) && buildParts(w, 'Your turn. Build it.')) || spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });   /* we.sort: his turn is a small sort (a stress unit, WS5 review 4) */   /* review 4 (WS6): in a build unit, Together builds the word from its parts, so he chooses the part Watch me taught; parts he was never shown come as tiles */
       });
       L.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, TRY, PV.go); } });
       S = L;

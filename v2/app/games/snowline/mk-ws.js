@@ -195,7 +195,7 @@ const ALSO_RHYME = { see: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', '
 /* TWIN (WS4 2026-12-20, review 3 of Level 4): a sound-alike unit's gates put each word next to its twin (root and route), so he picks by meaning */
 const TWIN = { G8U7: { scheme: 'symbol' }, G4U27: { root: 'route', route: 'root', prince: 'prints', prints: 'prince', patience: 'patients', patients: 'patience', flour: 'flower', flower: 'flour', knight: 'night', night: 'knight', guest: 'guessed', guessed: 'guest' },
   /* WS5 review 2 of Level 5 (2026-12-21): Unit 22 never set a word against its sound-alike partner */
-  G5U22: { sweet: 'suite', suite: 'sweet', pray: 'prey', prey: 'pray', waste: 'waist', waist: 'waste', manor: 'manner', manner: 'manor', presents: 'presence', presence: 'presents', council: 'counsel', counsel: 'council', pole: 'poll', poll: 'pole', pier: 'peer', peer: 'pier', stationery: 'stationary', stationary: 'stationery' } };
+  G5U22: { sweet: 'suite', suite: 'sweet', pray: 'prey', prey: 'pray', waste: 'waist', waist: 'waste', manor: 'manner', manner: 'manor', presents: 'presence', presence: 'presents', council: 'counsel', counsel: 'council', pole: 'poll', poll: 'pole', pier: 'peer', peer: 'pier', stationery: 'stationary', stationary: 'stationery', currant: 'current', current: 'currant' } };
 const twinIn = (id, w, dd) => { const t = (TWIN[id] || {})[w]; return t ? [t].concat(dd.filter((x) => x !== t)).slice(0, 2) : dd.slice(0, 2); };
 const SPELLGATE = { G4U15: true };
 /* SORTBLANK (WS5 review 3 of Level 5, 2026-12-21): pile names the game cannot read as letters ('other end', 'word + able'); the sort hides the
@@ -438,8 +438,8 @@ const LOUD = { G5U18: [
   ['CON-tent', 'what is inside', 'happy', 'a deal'], ['con-TENT', 'happy', 'what is inside', 'trash'] ] };
 rows.forEach((r) => { const L = LOUD[r.id]; if (!L) return; L.forEach((x) => r.items.push(['loud'].concat(x)));
   /* a read of a word he meets in a loud round is not the skill (review 4): left out while at least 5 reads stay */
-  const lw = new Set(L.map((x) => x[0].replace('-', '').toLowerCase())); let left = r.items.filter((it) => it && it[0] === 'read').length;
-  r.items = r.items.filter((it) => { if (!(it && it[0] === 'read' && lw.has(it[1])) || left <= 5) return true; left--; return false; }); });
+  let left = r.items.filter((it) => it && it[0] === 'read').length;   /* review 5: reads ('which gate says it') are not the skill here: at most 5 stay */
+  r.items = r.items.filter((it) => { if (!(it && it[0] === 'read') || left <= 5) return true; left--; return false; }); });
 /* TWINFOCUS (WS5 review 3 of Level 5, 2026-12-21): in a sound-alike level, reading a word he will meet in a fit (against its partner) is not
    the skill, so that read is left out; reads of earlier units' words stay */
 const TWINFOCUS = { G5U22: true };
