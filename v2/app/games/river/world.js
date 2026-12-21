@@ -165,7 +165,7 @@ export async function createWorld(canvas) {
     const at = torah.position.clone();
     [['wood', '/pics/game-river-cargo-wood.webp'], ['oil', '/pics/game-river-cargo-oil.webp'], ['books', '/pics/game-river-cargo-books.webp']].forEach(([k, u]) => {
       const tx = texL.load(u); tx.colorSpace = THREE.SRGBColorSpace;
-      const sp = cargoSt[k] = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true })); sp.scale.set(1.7, 1.7, 1); sp.center.set(0.5, 0.1);
+      const sp = cargoSt[k] = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true })); sp.scale.set(1.25, 1.25, 1); sp.center.set(0.5, 0.1);
       sp.position.copy(at); sp.visible = false; boatRoot.add(sp); }); }
   /* the wake: foam drops behind and beside the boat */
   const NW = 160, wakeG = new THREE.BufferGeometry(), wakeP = new Float32Array(NW * 3), wakeV = []; for (let i = 0; i < NW; i++) wakeV.push({ x: 0, y: -5, z: 0, vx: 0, vz: 0, life: 0 });
@@ -258,6 +258,8 @@ export async function createWorld(canvas) {
       const t = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 300, 210, false, i === rightLane ? '#2e9b47' : i === G.chosen ? '#c8452f' : null), transparent: true, opacity: 0, depthTest: false }));
       t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(cxOf[i], 2.5 + BS() * (1.4 + rowOf[i] * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
       t.userData.right = i === rightLane; });
+    /* review 9 (the pile-up): a rope board a channel now stands on gives way to the channel's own number */
+    G.boards.forEach(b => { if (G.lanes.some(l => Math.abs(l.to - b.position.x) < 1.1 * BS())) b.visible = false; });
     G.reveal = 0;
   }
 
