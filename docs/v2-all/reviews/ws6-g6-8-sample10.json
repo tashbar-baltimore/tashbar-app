@@ -241,5 +241,62 @@
     }
    ]
   }
+ },
+ "rescore": {
+  "date": "2026-12-21",
+  "seen": "replayed all 4 at 1366x768 and g6-words/ws6, g6-words/ws14 at 390x844 (scratchpad rev10b), no page errors; game rows G6U4, G6U6, G6U14, G7U1 rebuilt and read",
+  "notes": [
+   "Every review 10 fix is in, as listed. Every word in the 4 units now passes partOK (checked in node), so no build falls back to letter tiles.",
+   "G6U14: Together hands him pay + ment, abil + ity and member + ship (a whole word, then the ending, as Watch me teaches). The game has 18 fit rows; excitement, generosity, friendship and activity each have one word that fits among their gates. Its 3 rhyme rows all have a unit word as the answer.",
+   "G6U4 disrupt and interrupt rows, G6U6 object row: one word fits among the gates. G7U1 reflect row is now the lake line (reflect, deflect, spirit): only reflect fits; the mirror row is gone. G7U1 warm-up spells reverse (Level 6 Unit 7).",
+   "Debate scene (G6U6, G6U14): the build boxes sit on the blank score cards between the two seated men, with no face covered at 1366 or 390; the three pile labels sit in one row on the board, clear of the clipboard boy at both sizes.",
+   "Today lines now say what each root or ending means; Let's start stays above the fold at 1366 and 390. The G6U4 sukkah and G6U6 cucumbers pictures show construct and produce."
+  ],
+  "units": {
+   "G6U4 (g6-words/ws4)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true,
+    "fixes": []
+   },
+   "G6U6 (g6-words/ws6)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 4,
+    "pair": 5,
+    "pass": true,
+    "fixes": [
+     {
+      "file": "v2/app/g6-words/ws6.js",
+      "field": "hook.pair[0] (feel 4)",
+      "old": "black-video-projector.webp (a projector alone)",
+      "new": "keep for now; when a picture of a projector shining a picture on a wall is in the library, use it",
+      "why": "The picture shows the machine but not the throwing; no art to order now, and nothing a boy sees is wrong."
+     }
+    ]
+   },
+   "G6U14 (g6-words/ws14)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true,
+    "fixes": []
+   },
+   "G7U1 (g7-words/ws1)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true,
+    "fixes": []
+   }
+  }
  }
 }
