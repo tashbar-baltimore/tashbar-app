@@ -45,7 +45,7 @@
       $('#pwb').onclick = function () { if (k > 1) { k--; show(); } };
       $('#pwk').onclick = function () { finish(k === e, sup(b, k), $('#pwk'), k === e ? it.why : 'You built ' + sup(b, k) + ' = ' + Math.pow(b, k) + '. ' + it.why); };
       show(); };
-    it.auto = function (wrong) { var t = wrong ? (e > 2 ? e - 1 : e + 1) : e; for (var i = 1; i < t; i++) $('#pwx').click(); $('#pwk').click(); };
+    it.auto = function (wrong) { var t = wrong ? (e > 2 ? e - 1 : Math.pow(b, 3) <= 81 ? 3 : 1) : e; for (var i = 1; i < t; i++) $('#pwx').click(); $('#pwk').click(); };
     return it; };
   /* the order on the counter: loose donuts and boxes of c (or of c × c); o = { loose, boxes, c, sq } */
   var order = function (o) { var h = '', n = o.sq ? o.c * o.c : o.c, cols = o.sq ? o.c : Math.min(3, n), bw = Math.min(15, 84 / Math.max(o.boxes, 1)), i;

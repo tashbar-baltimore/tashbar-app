@@ -188,6 +188,6 @@
   S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which number times itself makes it?', false]; PV.ask(sc, I.square(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'A letter is a number we do not know yet.', pic: PIC.scene, alt: PIC.alt, title: 'The donut orders are packed', home: 'Make a price rule for a lemonade stand. Work out 3 orders.' }, bx);
+  G4.done(S, { say: 'A letter stands for a number.', pic: PIC.scene, alt: PIC.alt, title: 'The donut orders are packed', home: 'Make a price rule for a lemonade stand. Work out 3 orders.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.ALG.L07.04' }, shufPicks: true, id: 'g6-expr7', skill: 'I can write an expression and work it out.', builds: 'Writing steps as one expression, and powers', grower: { label: 'Orders packed', slots: 24 }, reteach: reteach, screens: S }); });
 })();

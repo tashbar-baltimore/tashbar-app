@@ -26,9 +26,13 @@ export function makeDemo(app) {
   const mine = (w, b) => w && (w.kind === 'staff' || b.parent === w.id);
   const card = async (b, withLog) => { const L = await lad();
    return {id:b.id, name:b.first + ' ' + b.li + '.', grade:b.grade, gradeName:gw(b.grade), classes:b.classes, by:b.by, levels:L.map(S => ({key:S.key, subject:S.name, k:b.levels[S.key], words:words(S, b.levels[S.key])})),
-    log: withLog ? log.filter(x => x.id === b.id).slice().reverse() : undefined}; };
+    log: withLog ? log.filter(x => x.id === b.id).slice().reverse() : undefined, ...(await work(b, withLog))}; };
+  /* his work (src/V2Boys.js v2bWork_): made-up here; the preview boy has his first lesson open, the rest from what he finished in this preview */
+  const work = async (b, full) => { const A = await appr(), t = id => (A.find(x => x.id === id) || {}).title || id;
+   const done = (b.done || []).map(id => ({id, title:t(id), last:Date.now()})), working = (b.open || []).filter(o => !(b.done || []).includes(o.id)).map(o => ({...o, title:t(o.id)}));
+   return {working: working[0] ? working[0].title : '', workingCount: working.length, doneCount: done.length, ...(full ? {work:{working, done, games:[]}} : {})}; };
   const seed = (async () => { const L = await lad(), at = g => k => (L.find(S => S.key === k).rungs.find(r => r.g === g) || {}).k;
-   boys.push({id:'V2B0001', first:'Preview', li:'N', grade:2, code:'8888', parent:'', classes:[], by:'Preview Rebbe', done:[],
+   boys.push({id:'V2B0001', first:'Preview', li:'N', grade:2, code:'8888', parent:'', classes:[], by:'Preview Rebbe', done:[], open:[{id:'g2-math-pv1', opened:Date.now() - 20 * 60000, last:Date.now() - 5 * 60000, answers:9}],
     levels:{MATH:'/g2-math/pv1.html', WORDS:at(2)('WORDS'), GRAMMAR:at(2)('GRAMMAR'), READING:at(2)('READING')}});
    L.forEach(S => log.push({id:'V2B0001', at:Date.now() - 864e5, subject:S.key, from:'', to:words(S, boys[0].levels[S.key]), why:'sign-up', by:'Preview Rebbe', byKind:'staff'})); })();
   const easy = c => /^(\d)\1{3}$/.test(c) || '0123456789'.includes(c) || '9876543210'.includes(c) || c === '7300';
