@@ -79,7 +79,7 @@
       if (o.ask === 'make') {
         var ray = null;
         PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">Tap the protractor to swing the red ray. ◀ ▶ move it by 10.</div><div class="a5-read"><button data-st="10" aria-label="left 10">◀</button><b id="a5v"></b><button data-st="-10" aria-label="right 10">▶</button></div><div class="a5-ok"><button id="a5ok">That\'s it</button></div>');
-        var drawK = function () { prot({ floor: fl, ray: ray, tap: true }); $('#a5v').innerHTML = ray == null ? '?' : (fl ? 180 - ray : ray) + '°';
+        var drawK = function () { prot({ floor: fl, ray: ray, tap: true }); $('#a5v').innerHTML = '';   /* no live number (fresh review MUST): he reads the row himself */
           tapA(function (a) { ray = a; STAGE.tone([[300 + a * 3, .05, .08, 'triangle']]); drawK(); }); };
         $$('[data-st]').forEach(function (b) { b.onclick = function () { ray = Math.max(0, Math.min(180, (ray == null ? 90 : ray) + +b.dataset.st)); STAGE.tone([[300 + ray * 3, .05, .08, 'triangle']]); drawK(); }; });
         $('#a5ok').onclick = function () { if (ray == null) { PV.info('Swing the red ray first.'); return; } end(ray === dirOf(o.ans, fl), fl ? 180 - ray : ray, $('#a5ok')); };

@@ -12,9 +12,16 @@ Spec: `docs/v2-all/MATH-FINISH-PROMPT.md` section 4 (lesson shape 1b of `docs/TE
 - pv5a rebuilt in the 1b shape: today, warm-up (5,081 on the board), Watch me read (352,416: two groups, say "thousand"), Together (put 271,438), Watch me write (two hundred six thousand, forty: empty places get 0), Together (forty thousand, six), short try of 6 (4 acts), check of 6 (4 acts, incl. the zeros-dropped mistake), own reteach (two group cards). Game half stays The Builders' Yard via half.js.
 - `mistakes.js -v g4-math/pv5a`: 0 found. `G2ONLY=g4-math/pv5a` play (v2/tests/g2-math-pv.js, entry now minPaid 9, product 0 like fact12): Done at 1366 and 390, G2FAILB reteach path plays. Looked at 1366 and 390.
 
+- pv5b rebuilt the same way: Watch me 10 times (243 → 2,430, discs one place left), Together 352; Watch me ÷ 10 (4,500 → 450), Together 7,300; short try 6 (5 acts), check 6 (4 acts, incl. 10 × 305 written 3,500); the same digit in two places (10 or 100 times); own reteach (a two-row place chart). mistakes 0; Done at 1366 and 390, reteach path plays.
+
+- pv5c rebuilt: F5.cmp (two classes' rows; he taps the first place that is different, then the sign). Watch me more digits (98,450 vs 102,300), Together 210,400 vs 89,750; Watch me same digits (352,418 vs 357,094), Together 641,280 vs 614,920; short try 6 (all acts), check 6 (all acts, incl. "9 beats 1"); own reteach (line them up on the right). mistakes 0; Done at 1366 and 390.
+
+- pv5d rebuilt: Watch me round 347,812 to the nearest ten thousand on the board (look one place right; up; zeros), Together put 263,450 rounded; Watch me a 9 (196,700 → 200,000, 10 ten thousands trade), Together 49,620 on the number line; short try 6 (5 acts), check 6 (5 acts, incl. rounding down by looking at the place itself); own reteach (halfway). mistakes 0; Done at 1366 and 390.
+- All four: a fresh review is running (docs/v2-gallery/reviews/l45-pv-fresh.json).
+
 ## Exact next step
-1. pv5b on the board: F5.move (10 times: discs one place left into the "10 times" row; ÷ 10: one place right), same digit in two places = 10 times (tap act), own reteach.
-2. pv5c (compare and order: two rows, tap the first place that differs, then the bigger; order three), pv5d (round: the round kind on a number line + the board), each with own reteach.
+1. (done) pv5b.
+2. (done) pv5c, pv5d.
 3. Change their test entries to minPaid 9, product 0; mistakes.js; play 1366/390; a fresh review of the unit (feel and pair 4+) saved in docs/v2-gallery/reviews/l45-pv.json.
 
 ## Checks
