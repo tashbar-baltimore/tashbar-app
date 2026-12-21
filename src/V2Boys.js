@@ -109,23 +109,55 @@ function v2bSignUp(token, f) {
 }
 
 /* ---------- the boys a person may see: staff all 2.0 boys, a parent only his own sons ---------- */
-function v2bCard_(b, withLog) {
-  var o = { id: b.id, name: v2bName_(b), grade: b.grade, gradeName: v2bGradeWord_(b.grade), classes: b.classes, by: b.by && b.by.name ? b.by.name + (b.by.kind === 'parent' ? ' (parent)' : '') : '',
+/* ---------- his work: what he is working on, what he finished, the games he played (LIVE-PROGRESS, 2026-12-21) ----------
+   Staff (and his parent) see "in progress": a lesson he opened and has not finished. Read from what the 2.0 lesson and game already
+   report (V2_PayState in src/V2Money.js: when he first opened each lesson, how many answers, passed) plus his finished list here;
+   nothing new is written and no money is read. `states` is V2_PayState's rows, read once for a whole list. */
+function v2bStates_() { return typeof v2mRows_ === 'function' && typeof V2M === 'object' ? v2mRows_(V2M.STATE) : []; }
+function v2bWork_(b, states) {
+  var byPage = {}, byId = {}; v2bApproved_().forEach(function (L) { var pg = String(L.page || '').replace(/^\/+|\.html$/g, ''); byPage[pg] = L; byId[L.id] = L; });
+  var when = function (v) { var t = v instanceof Date ? v.getTime() : Number(v) || new Date(v).getTime(); return isFinite(t) ? t : 0; };
+  var lessons = {}, games = [];
+  (states || []).forEach(function (r) {
+    if (String(r[0]) !== b.id) return;
+    var what = String(r[1]), st = v2bJson_(r[2], {}), last = when(r[3]);
+    if (/^L:/.test(what)) {
+      var pg = what.slice(2), L = byPage[pg]; if (!L) return;
+      lessons[L.id] = { id: L.id, title: L.title || pg, subject: L.subject, page: pg, opened: when(st.first) || last, last: last, answers: Number(st.work) || 0, passed: !!st.passed };
+    } else if (/^G:/.test(what)) {
+      var g = what.slice(2); games.push({ id: g, name: (typeof V2B_GAMES === 'object' && V2B_GAMES[g]) || g, last: last, levels: Object.keys(st.best || {}).length });
+    }
+  });
+  (b.done || []).forEach(function (id) { var L = byId[id]; if (!L) return; var x = lessons[id] || (lessons[id] = { id: id, title: L.title || id, subject: L.subject, page: String(L.page || '').replace(/^\/+|\.html$/g, ''), opened: 0, last: 0, answers: 0 }); x.passed = true; });
+  var all = Object.keys(lessons).map(function (k) { return lessons[k]; }), late = function (a, c) { return (c.last || c.opened) - (a.last || a.opened); };
+  return { working: all.filter(function (x) { return !x.passed; }).sort(late), done: all.filter(function (x) { return x.passed; }).sort(late),
+    games: games.sort(function (a, c) { return c.last - a.last; }) };
+}
+function v2bCard_(b, withLog, states) {
+  var w = v2bWork_(b, states);
+  var o = { id: b.id, working: w.working.map(function (x) { return x.title; })[0] || '', workingCount: w.working.length, doneCount: w.done.length, name: v2bName_(b), grade: b.grade, gradeName: v2bGradeWord_(b.grade), classes: b.classes, by: b.by && b.by.name ? b.by.name + (b.by.kind === 'parent' ? ' (parent)' : '') : '',
     levels: V2_LADDER.map(function (S) { var k = b.levels[S.key] || ''; return { key: S.key, subject: S.name, k: k, words: k ? v2bLevelWords_(S.key, k) : S.name + ': not set' }; }) };
   if (withLog) o.log = v2bRows_(V2B.LOG).filter(function (r) { return String(r[1]) === b.id; }).map(function (r) {
     return { at: new Date(r[0]).getTime(), subject: String(r[2]), from: r[3] ? v2bLevelWords_(String(r[2]), String(r[3])) : '', to: v2bLevelWords_(String(r[2]), String(r[4])), why: String(r[5]), by: String(r[8]), byKind: String(r[6]) };
   }).reverse().slice(0, 60);
+  if (withLog) {
+    o.work = w;
+    /* his work log: each lesson he opened (when), alongside the level changes above, newest first */
+    w.working.concat(w.done).forEach(function (x) { if (x.opened) o.log.push({ at: x.opened, subject: x.subject, from: '', to: '', why: 'opened ' + x.title, by: v2bName_(b), byKind: 'kid2' }); });
+    o.log.sort(function (a, c) { return c.at - a.at; }); o.log = o.log.slice(0, 60);
+  }
   return o;
 }
 function v2bList(token) {
   var w = v2bWho_(token);
-  return { kind: w.kind, boys: v2bBoys_().filter(function (b) { return v2bMine_(w, b); }).map(function (b) { return v2bCard_(b, false); })
+  var states = v2bStates_();
+  return { kind: w.kind, boys: v2bBoys_().filter(function (b) { return v2bMine_(w, b); }).map(function (b) { return v2bCard_(b, false, states); })
     .sort(function (a, b) { return a.name.localeCompare(b.name); }) };
 }
 function v2bBoy(token, id) {
   var w = v2bWho_(token), b = v2bBoys_().filter(function (x) { return x.id === String(id || ''); })[0];
   if (!b || !v2bMine_(w, b)) throw new Error('That boy is not on your list.');
-  return v2bCard_(b, true);
+  return v2bCard_(b, true, v2bStates_());
 }
 
 /* ---------- a teacher changes a level (recorded with who made it) ---------- */
@@ -136,10 +168,10 @@ function v2bSetLevel(token, id, key, rung) {
   if (rung !== V2B.NONE && v2bRungIdx_(S, rung) < 0) throw new Error('That level is not on the ' + S.name + ' ladder.');
   return sgLock_(function () {
     var b = v2bBoys_().filter(function (x) { return x.id === String(id || ''); })[0]; if (!b) throw new Error('That boy is not on the list.');
-    var from = b.levels[S.key] || ''; if (from === rung) return { ok: true, same: true, boy: v2bCard_(b, true) };
+    var from = b.levels[S.key] || ''; if (from === rung) return { ok: true, same: true, boy: v2bCard_(b, true, v2bStates_()) };
     b.levels[S.key] = rung; v2bTab_(V2B.BOYS).getRange(b.row, 7).setValue(JSON.stringify(b.levels));
     v2bTab_(V2B.LOG).appendRow([new Date(), b.id, S.key, from, rung, 'teacher change', w.kind, w.id, w.name]);
-    return { ok: true, boy: v2bCard_(b, true) };
+    return { ok: true, boy: v2bCard_(b, true, v2bStates_()) };
   });
 }
 
@@ -158,7 +190,7 @@ function v2bAddToClass(token, id, classId) {
       b.classes.push({ id: cls.id, name: cls.name, teacher: cls.teacher, by: w.name, at: sgToday_() });
       v2bTab_(V2B.BOYS).getRange(b.row, 10).setValue(JSON.stringify(b.classes));
     }
-    return { ok: true, boy: v2bCard_(b, true) };
+    return { ok: true, boy: v2bCard_(b, true, v2bStates_()) };
   });
 }
 
