@@ -446,7 +446,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 const DEMO = new URLSearchParams(location.search).has('demo');
 import('./royal/sound.js').then(m => m.default.button(document.querySelector('#home .me'))).catch(() => {});   /* Lane 5: the palace's sounds and the speaker button beside Sign out (docs/world-home/SOUND.md) */
 const API = '__V2_API_URL__';
-/* Royal Road launch (HoS 2026-12-20): "Let's not make any money yet." 2.0 shows no money and pays none until the new money system (store, canteen, staff sign-out sheets). The money rooms stay as empty rooms. */
+/* Money (HoS 2026-12-20, later the same day, replacing "Let's not make any money yet": "We will be using money big time in 2.0 ... It will be a very central part of the experience."). Every money place stays (the My Money door and its rooms; never remove one). The server sets every amount, and the 2.0 money server (src/V2Money.js, seat MONEY, docs/v2-all/MONEY.md) is not live yet, so until it is the jar and balance stay hidden and nothing is paid. When it goes live, its 2.0 pull request turns this switch off. */
 const NO_MONEY = true;
 const HALLS = [
  {id:'map', name:'The Arena', css:'#1E40AF', pic:'world-r-room-arena', ic:'/pics/ycw-ic-arena.webp', head:'/pics/world-r-room-arena.webp',
