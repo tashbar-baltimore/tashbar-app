@@ -68,7 +68,7 @@
   var ASK = [['eggs', 'rolls'], ['rolls', 'eggs'], ['eggs', 'all of them']];
   var writeAct = function () { var a = R(2, 5), b = R(3, 8); while (b === a) b = R(3, 8); var w = R(0, 2), V = { e: a, r: b, t: a + b }, KEY = { eggs: 'e', rolls: 'r', 'all of them': 't' };
     var p = ASK[w], want = [V[KEY[p[0]]], V[KEY[p[1]]]];
-    var it = { kind: 'write', act: true, drawn: 1, a: a, b: b, w: w, ans: want.join(':'), n: want.join(':'), say: 'Ratio of ' + p[0] + ' to ' + p[1] + '?', show: tell('Tap the ' + p[0] + ' first. Then the ' + p[1] + '.'),
+    var it = { kind: 'write', act: true, drawn: 1, a: a, b: b, w: w, ans: want.join(':'), n: want.join(':'), say: 'Ratio of ' + p[0] + ' to ' + p[1] + '?', show: tell('Tap the ' + p[0] + ' first. Then tap ' + (p[1] === 'all of them' ? 'all of them' : 'the ' + p[1]) + '.'),
       short: p[0] + ' to ' + p[1], pay: want.join(':') + '!',
       why: (w === 2 ? 'All of them: ' + a + ' + ' + b + ' = ' + (a + b) + '. ' : '') + p[0].charAt(0).toUpperCase() + p[0].slice(1) + ' first: <b>' + want.join(':') + '</b>.' };
     it.draw = function (sc, head, finish) { var got = [];
@@ -108,13 +108,15 @@
     it.auto = function (wrong) { $('[data-by="' + (wrong ? (w + 1) % 3 : w) + '"]').click(); };
     return it; };
   /* a map: the line between two places, cm marks under it (a plain model) */
-  var mapLine = function (cm, k, show) { var h = '', x0 = 14, x1 = 86, d = (x1 - x0) / cm;
+  var mapLine = function (cm, k, show) { host(mapHtml(cm, k, show)); };
+  var mapHtml = function (cm, k, show, o) { o = o || {}; var h = '', x0 = 14, x1 = 86, d = (x1 - x0) / cm, U = o.unit || 'blocks';
     h += '<div style="position:absolute;left:' + x0 + '%;top:44%;width:' + (x1 - x0) + '%;border-top:5px dashed #5a3308;pointer-events:none"></div>';
-    for (var i = 0; i <= cm; i++) h += '<div style="position:absolute;left:' + (x0 + d * i) + '%;top:50%;height:6%;border-left:3px solid #5a3308;pointer-events:none"></div>';
-    h += '<div class="pv-vlab big" style="left:' + x0 + '%;top:34%">bakery</div><div class="pv-vlab big" style="left:' + x1 + '%;top:34%">shul</div>' +
-      '<div class="pv-vlab big" style="left:50%;top:66%">' + cm + ' cm on the map</div><div class="pv-vlab big" style="left:50%;top:18%">1 cm = ' + k + ' blocks</div>' +
+    if (!o.hide) for (var i = 0; i <= cm; i++) h += '<div style="position:absolute;left:' + (x0 + d * i) + '%;top:50%;height:6%;border-left:3px solid #5a3308;pointer-events:none"></div>';
+    h += '<div class="pv-vlab big" style="left:' + x0 + '%;top:34%">' + (o.a || 'bakery') + '</div><div class="pv-vlab big" style="left:' + x1 + '%;top:34%">' + (o.b || 'shul') + '</div>' +
+      '<div class="pv-vlab big" style="left:50%;top:66%">' + (o.hide ? '? cm' : cm + ' cm') + ' on the map</div><div class="pv-vlab big" style="left:50%;top:18%">1 cm = ' + k + ' ' + U + '</div>' +
       (show ? '<div class="pv-vlab big" style="left:50%;top:80%">' + show + '</div>' : '');
-    host(h); };
+    var pad = '<div style="position:absolute;left:2%;top:3%;width:96%;height:94%;border-radius:18px;background:rgba(255,250,235,.78);pointer-events:none"></div>';
+    return o.raw ? pad + h : h; };
   var I = {
     write: function () { return writeAct(); },
     batch: function () { return batchAct(); },
@@ -123,9 +125,9 @@
     /* a map scale: real distance, or the map distance */
     scale: function () { var k = [5, 10, 20, 50][R(0, 3)], d = R(2, 9);
       if (R(0, 1)) return { kind: 'pad', n: d * k, max: 3, say: 'How far apart are the towns really?', show: tell('On the map, 1 cm stands for ' + k + ' miles. Two towns are ' + d + ' cm apart on the map.'), short: d + ' cm, 1 cm = ' + k + ' miles',
-        why: d + ' × ' + k + ' = <b>' + d * k + '</b> miles.' };
+        sceneHtml: function () { return mapHtml(d, k, '', { a: 'town A', b: 'town B', unit: 'miles', raw: true }); }, why: d + ' × ' + k + ' = <b>' + d * k + '</b> miles.' };
       return { kind: 'pad', n: d, max: 2, say: 'How far apart are they on the map?', show: tell('On the map, 1 cm stands for ' + k + ' miles. Two towns are ' + d * k + ' miles apart.'), short: d * k + ' miles, 1 cm = ' + k + ' miles',
-        why: d * k + ' ÷ ' + k + ' = <b>' + d + '</b> cm.' }; },
+        sceneHtml: function () { return mapHtml(d, k, d * k + ' miles apart', { a: 'town A', b: 'town B', unit: 'miles', hide: true, raw: true }); }, why: d * k + ' ÷ ' + k + ' = <b>' + d + '</b> cm.' }; },
     /* Torah Math: the Mishkan's courtyard is 100 amos long and 50 amos wide (Shemos 27:18) */
     mishkan: function () { var k = [5, 10, 20, 25][R(0, 3)], wide = R(0, 1), v = (wide ? 50 : 100) / k;
       return { kind: 'pad', n: v, max: 3, dec: true, say: 'How ' + (wide ? 'wide' : 'long') + ' is the drawing?', show: tell('The Mishkan\'s courtyard was 100 amos long and 50 amos wide. Draw it with 1 cm for ' + k + ' amos.'), short: 'Mishkan, 1 cm = ' + k + ' amos',
@@ -156,7 +158,7 @@
       { draw: function () { bake({ a: 1, b: 3, at: 5, tap: null }); }, line: 'Each egg: 3 more rolls. Times, not plus.' }],
     I.batch, 'Count boxes up to what we need. Then read the other row.'); };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
-    PV.show(sc, STAGE.say('Eggs to rolls: a <em>ratio</em>.') + '<p class="hline">Tzvi and his Abba bake rolls for the shul kiddush.</p>');
+    PV.show(sc, STAGE.say('A <em>ratio</em>: eggs to rolls.') + '<p class="hline">Tzvi and his Abba bake rolls for the shul kiddush.</p>');
     bake({ a: 2, b: 6, at: 3, tap: null });
     PV.next('Let\'s start');
   } });
