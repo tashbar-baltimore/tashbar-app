@@ -13,7 +13,8 @@
 |---|---|---|
 | The 2.0 pay table and the 2.0 ledger (tab `V2_Money`, never 1.0's `TL Money`) | `src/V2Money.js` (`V2M.PAY`) | built, test `tests/lib/v2money.js` |
 | Lessons pay: each first-try right, 10 in a row, passing the check, no miss on the first set | `v2LessonStart`, `v2LessonSave`; browser `v2/app/stage/server.js` (`TLS.answer`, `TLS.passed`), `stage.js` (`STAGE.passed`), `pv.js` (`PV.check` calls it) | built |
-| Games pay a little, all 2.0 games together at most $3 a day | `v2GameStart`, `v2GameSave`; `TLS.gameStart/gameSave` | built; only The Builders' Yard calls it so far |
+| Games pay a little, all 2.0 games together at most $3 a day | `v2GameStart`, `v2GameSave`; every game on the shared stage sends its rights and misses by itself (`stage.js` → `TLS.gameAuto/gameAnswer`); The Builders' Yard sends its own rounds (`TLS.gameStart/gameSave`) | built: 14 games on the stage + the Yard; not yet Midbar Dash and The Quiz Show (not on the stage) |
+| Every lesson page talks to the server (`stage.js` loads `stage/server.js` when the page did not) | `v2/app/stage/stage.js` | built; only approved lessons pay |
 | The student's Bank (My Money → The Bank): balance, this week, today, games today, what he earned | `v2Money`; `v2/app/index.html` `v2Bank` | built |
 | The Royal Road shows the jar to a 2.0 student (no more `nomoney=1`) | `v2/app/index.html` | built |
 
@@ -36,8 +37,9 @@ So one passed lesson pays about $15-$25; a whole day of games pays at most $3.
 Only approved lessons pay (`v2bApproved_`, from `LESSONS.json`); only known 2.0 games pay (`V2M.GAMES`); once-per-item and once-per-lesson keys; the games' day cap; time (no faster than a student can read, never more time than really passed); a pass needs a real check (4-12 questions, at most one wrong) in a sitting long enough to have done the lesson. Staff and parents only look. A 1.0 student is never paid by 2.0. Money is never taken away for a wrong answer.
 
 ## Still to do (in this order)
-1. **Every 2.0 game reports its rounds** (today only the Yard): one call in the shared game kit (`v2/app/stage/game-kit.js`) so each game sends `{ level, score, answers:[{ok, ms}] }` through `TLS.gameSave`. Each game's own end card shows what the server paid.
+1. **A new best on a game level** pays only for games that send their own rounds (the Yard): the stage does not know a game's level. Next: `STAGE.best(level, score)` for each game's end of a run. Midbar Dash and The Quiz Show: put them on the stage or give them `TLS.gameStart/gameSave`.
 2. **The server half goes live:** a pull request to main with `src/V2Money.js`, `src/ApiRoute.js`, `tests/lib/v2money.js`, `tests/run.js` (1.0 side, goes live by itself when the tests pass; it changes nothing a 1.0 student sees). The 2.0 half (`v2/`) goes with the next 2.0 launch pull request.
 3. **Attendance and accomplishments pay** (HoS): the staff side marks them; amounts in `V2M.PAY`; needs the HoS's list of accomplishments.
 4. **The new money system** (HoS: the store, the canteen and the staff sign-out sheets): spending from the 2.0 ledger. Today a 2.0 student's Store, Canteen and Locked prizes rooms still call 1.0's store, which does not know him.
 5. Staff and parents see a student's 2.0 money (Boys' Levels card, Parent Clubhouse).
+6. **Pages with their own amounts** move to the server table: `v2/app/writing/index.html` adds 10 cents itself (`G.money`).
