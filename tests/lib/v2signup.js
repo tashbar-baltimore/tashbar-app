@@ -120,6 +120,28 @@ module.exports = async function v2signup() {
     const card = res(await run('v2bBoy', T.token, aid)), row = card.log.find(x => /^finished/.test(x.why));
     if (!fin || !fin.moved || !m.lesson || m.lesson.id !== 'made-up-pv2' || !row) f('after Place Value 1 he moves up to Place Value 2 (got ' + JSON.stringify({ fin, m, row }) + ')');
     else ok('a finished lesson moves him up: next is ' + m.lesson.title + ' (' + fin.level + '), and the move is recorded'); }
+  /* STAFF2: a teacher gives a 2.0 student a lesson; it comes first in the student's day; opening it marks it started, Done marks it done; staff see each step */
+  { const g = await run('v2bGive', T.token, aid, 'made-up-pv3'), gr = res(g);
+    if (err(g) || !gr || !gr.boy || !gr.boy.work || gr.boy.work[0].state !== 'given' || gr.boy.work[0].by !== 'Made-up Teacher') f('a teacher gives one approved lesson, recorded with who (got ' + (err(g) || JSON.stringify(gr && gr.boy && gr.boy.work)) + ')');
+    const again = res(await run('v2bGive', T.token, aid, 'made-up-pv3')); if (!again || !again.same || again.boy.work.length !== 1) f('giving the same open lesson twice must not make a second piece');
+    if (!err(await run('v2bGive', T.token, aid, 'g3-math-times1-not-approved'))) f('giving a lesson that is not approved must be refused');
+    if (!err(await run('v2bGive', P1.token, aid, 'made-up-pv3'))) f('a parent must not give work');
+    if (!err(await run('v2bGive', K.token, aid, 'made-up-pv3'))) f('a student must not give work');
+    const d = await day(); if (!d.given || d.given.length !== 1 || d.given[0].lesson.id !== 'made-up-pv3' || d.given[0].lesson.page !== 'g2-math/pv3.html') f('given work comes first in the student\'s day (got ' + JSON.stringify(d.given) + ')');
+    const list = res(await run('v2bList', T.token)), row = list.boys.find(b => b.id === aid); if (!row || row.open !== 1 || row.started !== 0) f('the list shows open work (got ' + JSON.stringify(row) + ')');
+    const st = res(await run('v2bStarted', K.token, 'made-up-pv3')); let c = res(await run('v2bBoy', T.token, aid));
+    if (!st || st.started !== 1 || c.work[0].state !== 'started' || !c.work[0].startedAt) f('opening it marks it started (got ' + JSON.stringify(c.work) + ')');
+    if (res(await run('v2bStarted', K.token, 'made-up-pv3')).started !== 0) f('opening it again does not start it twice');
+    if (!err(await run('v2bStarted', T.token, 'made-up-pv3'))) f('only the student marks work started');
+    const fin = res(await run('v2bFinished', K.token, 'made-up-pv3')); c = res(await run('v2bBoy', T.token, aid));
+    if (!fin || fin.given !== 1 || c.work[0].state !== 'done' || !c.work[0].doneAt || c.open !== 0) f('Done marks given work done, even when it is not the ladder\'s next lesson (got ' + JSON.stringify({ fin, w: c.work }) + ')');
+    if ((await day()).given.length) f('finished work leaves the student\'s day');
+    if (!err(await run('v2bTakeBack', T.token, aid, c.work[0].id))) f('finished work cannot be taken back');
+    const g2 = res(await run('v2bGive', T.token, aid, 'made-up-pv4')), wid = g2.boy.work[0].id, tb = await run('v2bTakeBack', T.token, aid, wid);
+    if (err(tb) || res(tb).boy.work.some(x => x.id === wid) || (await day()).given.length) f('a teacher takes back unfinished work (got ' + (err(tb) || JSON.stringify(res(tb).boy.work)) + ')');
+    const wr = res(await run('v2bRows_', 'V2_Work')); if (!wr || wr.length !== 2 || String(wr[1][11]).toUpperCase() !== 'FALSE' || wr[1][12] !== 'Made-up Teacher') f('the work record keeps every piece, a taken-back one marked with who (got ' + JSON.stringify(wr) + ')');
+    if (/balance|cents|money/i.test(JSON.stringify(c.work))) f('work on the card carries money');
+    if (!fails.length) ok('staff give a 2.0 student one approved lesson; it is first in the student\'s day; open = started, Done = done, each with its time; staff see it on the card and the list; take back unfinished work; parents and students cannot give'); }
   /* a teacher adds him to a class later */
   { const cls = res(await run('v2bClasses', T.token)); if (!cls || cls.classes.map(c => c.id).join() !== 'C1') f('a teacher sees only his own classes (got ' + JSON.stringify(cls) + ')');
     const other = await run('v2bAddToClass', T.token, aid, 'C2'); if (!err(other)) f('a teacher must not add a boy to another teacher\'s class');

@@ -12,9 +12,10 @@
    - No money anywhere (HoS: no money for now). A 2.0 boy's token pays nothing: GameCore pays only role 'kid'.
    Sign-in: msSignInCode(code, 'v2') (Kiosk.js) also knows 2.0 boys and gives role 'kid2'. 1.0 (no 'v2') never signs one in. */
 var V2B = {
-  BOYS: 'V2_Boys', LOG: 'V2_LevelLog',
+  BOYS: 'V2_Boys', LOG: 'V2_LevelLog', WORK: 'V2_Work',
   H: { V2_Boys: ['id', 'first', 'last_initial', 'grade', 'code_salt', 'code_hash', 'levels_json', 'done_json', 'parent_id', 'classes_json', 'created_at', 'created_by', 'active'],
-       V2_LevelLog: ['at', 'boy_id', 'subject', 'from', 'to', 'why', 'by_kind', 'by_id', 'by_name'] },
+       V2_LevelLog: ['at', 'boy_id', 'subject', 'from', 'to', 'why', 'by_kind', 'by_id', 'by_name'],
+       V2_Work: ['id', 'at', 'boy_id', 'lesson_id', 'title', 'by_kind', 'by_id', 'by_name', 'state', 'started_at', 'done_at', 'active', 'taken_by'] },
   NONE: 'none'   /* a level chosen on purpose: "not this subject yet" */
 };
 function v2bTab_(name) {
@@ -109,17 +110,19 @@ function v2bSignUp(token, f) {
 }
 
 /* ---------- the boys a person may see: staff all 2.0 boys, a parent only his own sons ---------- */
-function v2bCard_(b, withLog) {
+function v2bCard_(b, withLog, rows) {
   var o = { id: b.id, name: v2bName_(b), grade: b.grade, gradeName: v2bGradeWord_(b.grade), classes: b.classes, by: b.by && b.by.name ? b.by.name + (b.by.kind === 'parent' ? ' (parent)' : '') : '',
     levels: V2_LADDER.map(function (S) { var k = b.levels[S.key] || ''; return { key: S.key, subject: S.name, k: k, words: k ? v2bLevelWords_(S.key, k) : S.name + ': not set' }; }) };
+  var w = v2bWorkOf_(b.id, rows); o.open = w.filter(function (x) { return x.state !== 'done'; }).length; o.started = w.filter(function (x) { return x.state === 'started'; }).length;
+  if (withLog) o.work = w.slice().reverse().slice(0, 40);
   if (withLog) o.log = v2bRows_(V2B.LOG).filter(function (r) { return String(r[1]) === b.id; }).map(function (r) {
     return { at: new Date(r[0]).getTime(), subject: String(r[2]), from: r[3] ? v2bLevelWords_(String(r[2]), String(r[3])) : '', to: v2bLevelWords_(String(r[2]), String(r[4])), why: String(r[5]), by: String(r[8]), byKind: String(r[6]) };
   }).reverse().slice(0, 60);
   return o;
 }
 function v2bList(token) {
-  var w = v2bWho_(token);
-  return { kind: w.kind, boys: v2bBoys_().filter(function (b) { return v2bMine_(w, b); }).map(function (b) { return v2bCard_(b, false); })
+  var w = v2bWho_(token), rows = v2bWorkRows_();
+  return { kind: w.kind, boys: v2bBoys_().filter(function (b) { return v2bMine_(w, b); }).map(function (b) { return v2bCard_(b, false, rows); })
     .sort(function (a, b) { return a.name.localeCompare(b.name); }) };
 }
 function v2bBoy(token, id) {
@@ -189,7 +192,9 @@ function v2bNext_(b, S) {
 }
 function v2bMyDay(token) {
   var b = v2bKid_(token);
-  return { name: v2bName_(b), first: b.first, grade: b.grade, subjects: V2_LADDER.map(function (S) {
+  return { name: v2bName_(b), first: b.first, grade: b.grade, given: v2bWorkOf_(b.id).filter(function (x) { return x.state !== 'done'; })
+    .map(function (x) { var L = v2bLesson_(x.lesson); return { work: x.id, state: x.state, by: x.by, lesson: { id: x.lesson, title: x.title, page: L ? L.page : '' } }; }),
+    subjects: V2_LADDER.map(function (S) {
     var n = v2bNext_(b, S), o = { key: S.key, subject: S.name, level: v2bLevelWords_(S.key, b.levels[S.key] || '') };
     if (n.lesson) { var L = n.lesson; o.lesson = { id: L.id, title: L.title, page: L.page }; if (L.game) o.game = { id: L.game, name: V2B_GAMES[L.game] || L.game, rung: L.gameRung }; }
     else { o.note = n.why; if (n.none) o.off = true; }
@@ -202,12 +207,68 @@ function v2bFinished(token, lessonId) {
   lessonId = String(lessonId || '');
   var L = v2bApproved_().filter(function (x) { return x.id === lessonId; })[0]; if (!L) throw new Error('That lesson is not in 2.0.');
   return sgLock_(function () {
-    var b = v2bKid_(token), S = v2bSubj_(L.subject), n = v2bNext_(b, S);
-    if (!n.lesson || n.lesson.id !== L.id) return { ok: true, moved: false };
+    var b = v2bKid_(token), S = v2bSubj_(L.subject), n = v2bNext_(b, S), given = v2bMark_(b.id, L.id, 'done');
+    if (!n.lesson || n.lesson.id !== L.id) return { ok: true, moved: false, given: given };
     var from = b.levels[S.key], to = n.rung + 1 < S.rungs.length ? S.rungs[n.rung + 1].k : S.rungs[n.rung].k;
     b.done.push(L.id); b.levels[S.key] = to;
     var sh = v2bTab_(V2B.BOYS); sh.getRange(b.row, 7, 1, 2).setValues([[JSON.stringify(b.levels), JSON.stringify(b.done)]]);
     v2bTab_(V2B.LOG).appendRow([new Date(), b.id, S.key, from, to, 'finished ' + L.title, 'kid2', b.id, v2bName_(b)]);
-    return { ok: true, moved: true, level: v2bLevelWords_(S.key, to) };
+    return { ok: true, moved: true, given: given, level: v2bLevelWords_(S.key, to) };
   });
+}
+
+/* ---------- WORK A TEACHER GIVES A 2.0 STUDENT, AND WHERE IT STANDS (STAFF2, 2026-12-21; card docs/v2-all/pieces/STAFF2-HANDOFF.md on claude/v2-all)
+   HoS 2026-12-20: "Give Work assigns 2.0 lessons." A 2.0 student is not on 1.0's roster, so 1.0's Give Work (libApply) cannot reach him.
+   - v2bGive: a signed-in staff member gives one approved 2.0 lesson to one 2.0 student. Recorded with who and when (tab V2_Work).
+   - It shows first in his day (v2bMyDay.given), before his ladder lesson. Opening it marks it started (v2bStarted); its Done marks it done
+     (v2bFinished). Staff see each piece as given / started / done, with the times, on his card (v2bBoy.work) and counts on the list.
+   - v2bTakeBack: staff take back a piece he has not finished (the row stays, marked taken back, so the record is whole).
+   - No money here: pay stays in src/V2Money.js. ---------- */
+function v2bLesson_(id) { var AP = v2bApproved_(); for (var i = 0; i < AP.length; i++) if (AP[i].id === id) return AP[i]; return null; }
+function v2bWorkRows_() { return v2bRows_(V2B.WORK).map(function (r, i) {
+  return { row: i + 2, id: String(r[0]), at: r[1] ? new Date(r[1]).getTime() : 0, boy: String(r[2]), lesson: String(r[3]), title: String(r[4]), by: String(r[7]),
+    state: String(r[8] || 'given'), startedAt: r[9] ? new Date(r[9]).getTime() : 0, doneAt: r[10] ? new Date(r[10]).getTime() : 0, active: v2bOn_(r[11]) }; }); }
+function v2bWorkOf_(boyId, rows) { return (rows || v2bWorkRows_()).filter(function (w) { return w.boy === boyId && w.active; })
+  .map(function (w) { return { id: w.id, lesson: w.lesson, title: w.title, by: w.by, at: w.at, state: w.state, startedAt: w.startedAt, doneAt: w.doneAt }; }); }
+/* move his given (not finished) work on lesson lessonId to 'started' or 'done'; returns how many pieces moved */
+function v2bMark_(boyId, lessonId, to) {
+  var sh = null, n = 0, now = new Date();
+  v2bWorkRows_().forEach(function (w) {
+    if (w.boy !== boyId || w.lesson !== lessonId || !w.active || w.state === 'done' || (to === 'started' && w.state === 'started')) return;
+    sh = sh || v2bTab_(V2B.WORK);
+    if (to === 'started') sh.getRange(w.row, 9, 1, 2).setValues([['started', now]]);
+    else sh.getRange(w.row, 9, 1, 3).setValues([['done', w.startedAt ? new Date(w.startedAt) : now, now]]);
+    n++;
+  });
+  return n;
+}
+function v2bGive(token, id, lessonId) {
+  var w = v2bStaff_(token), L = v2bLesson_(String(lessonId || ''));
+  if (!L) throw new Error('Pick a 2.0 lesson that is ready.');
+  return sgLock_(function () {
+    var b = v2bBoys_().filter(function (x) { return x.id === String(id || ''); })[0]; if (!b) throw new Error('That student is not on the list.');
+    var open = v2bWorkOf_(b.id).filter(function (x) { return x.lesson === L.id && x.state !== 'done'; })[0];
+    if (open) return { ok: true, same: true, msg: b.first + ' already has ' + L.title + '.', boy: v2bCard_(b, true) };
+    var rows = v2bRows_(V2B.WORK), max = 0;
+    rows.forEach(function (r) { var m = /^V2W(\d+)$/.exec(String(r[0])); if (m) max = Math.max(max, Number(m[1])); });
+    v2bTab_(V2B.WORK).appendRow(['V2W' + ('0000' + (max + 1)).slice(-5), new Date(), b.id, L.id, L.title, w.kind, w.id, w.name, 'given', '', '', true, '']);
+    return { ok: true, msg: 'Given: ' + L.title + '. ' + b.first + ' sees it first in today\'s work.', boy: v2bCard_(b, true) };
+  });
+}
+function v2bTakeBack(token, id, workId) {
+  var w = v2bStaff_(token);
+  return sgLock_(function () {
+    var b = v2bBoys_().filter(function (x) { return x.id === String(id || ''); })[0]; if (!b) throw new Error('That student is not on the list.');
+    var r = v2bWorkRows_().filter(function (x) { return x.id === String(workId || '') && x.boy === b.id && x.active; })[0];
+    if (!r) throw new Error('That work is not on the list.');
+    if (r.state === 'done') throw new Error('It is already finished.');
+    v2bTab_(V2B.WORK).getRange(r.row, 12, 1, 2).setValues([[false, w.name]]);
+    return { ok: true, msg: 'Taken back.', boy: v2bCard_(b, true) };
+  });
+}
+/* he opened a lesson: work he was given on it is now "started" (the server cannot see his answers; Done says finished) */
+function v2bStarted(token, lessonId) {
+  var s = msSession_(token); if (s.role !== 'kid2') throw new Error('Please sign in with your code.');
+  lessonId = String(lessonId || ''); if (!v2bLesson_(lessonId)) return { ok: true, started: 0 };
+  return sgLock_(function () { var b = v2bKid_(token); return { ok: true, started: v2bMark_(b.id, lessonId, 'started') }; });
 }
