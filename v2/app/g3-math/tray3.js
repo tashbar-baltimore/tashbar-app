@@ -20,10 +20,11 @@
     '.t3-pile img{width:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}.t3-pile span{display:block;font:800 clamp(10px,1.2vw,15px)/1.1 system-ui,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000;text-align:center}' +
     '.t3-ten{flex:0 0 10.4%;width:10.4%;position:relative}.t3-ten img{width:100%;aspect-ratio:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}' +
     '.t3-ten em{position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);font:900 clamp(7px,.85vw,12px)/1 system-ui,sans-serif;font-style:normal;color:#fff;background:rgba(122,62,0,.85);border-radius:6px;padding:1px 3px}' +
+    '.t3-row.t3-sm{height:4.9%;width:60%}.t3-row.t3-sm img{flex:0 0 auto;width:auto;height:100%}.t3-back{position:absolute;right:2.5%;top:80%;width:14%;font:800 clamp(10px,1.2vw,15px)/1.1 system-ui,sans-serif;background:#fff6e0;border:2px solid #b98a4e;border-radius:10px;padding:4px 2px;cursor:pointer;color:#7a3e00}' +
     '@keyframes t3in{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}@keyframes t3p{50%{transform:scale(1.06)}}';
     document.head.appendChild(s); };
-  var rowAt = function (i, k) { k = k || 5; return [i < k ? 5 : 42, 48 + (i < k ? i : i - k) * 9.6]; };
-  var tagAt = function (i, k) { return k && i >= k ? i - k + 1 : i + 1; };   /* with a split each part has its own running total */
+  var rowAt = function (i, k) { if (k === 'col') return [5, 46.5 + i * 5.45]; k = k || 5; return [i < k ? 5 : 42, 48 + (i < k ? i : i - k) * 9.6]; };   /* 'col': one column of up to 9 short rows (sq1: a square looks square) */
+  var tagAt = function (i, k) { return k && k !== 'col' && i >= k ? i - k + 1 : i + 1; };   /* with a split each part has its own running total */
   /* o = { per, rows, tags (the running total at each row's end), tap (a row can be taken back), pile, fresh } */
   T3.tray = function (o) {
     if (!$('#pvspots')) PV.scenePieces({ slots: [], pieces: [ROLL] }, { n: 0, gone: {}, tap: '' });
@@ -31,7 +32,8 @@
     var h = '<div class="t3-tray"></div>';
     for (var i = 0; i < o.rows; i++) { var p = rowAt(i, o.split), rolls = '';
       for (var k = 0; k < o.per; k++) rolls += o.unit > 1 ? '<span class="t3-ten"><img src="' + PILE + '" alt=""><em>' + o.unit + '</em></span>' : '<img src="' + ROLL + '" alt="">';
-      h += '<button class="t3-row' + (o.tap ? ' tap' : '') + (o.per ? '' : ' empty') + (i === o.fresh ? ' new' : '') + '" data-t3r="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%"' + (o.tap ? '' : ' tabindex="-1"') + ' aria-label="row ' + (i + 1) + ' of ' + o.per + ' rolls">' + rolls + (o.tags ? '<b>' + o.per * tagAt(i, o.split) * (o.unit || 1) + '</b>' : '') + '</button>'; }
+      h += '<button class="t3-row' + (o.split === 'col' ? ' t3-sm' : '') + (o.tap ? ' tap' : '') + (o.per ? '' : ' empty') + (i === o.fresh ? ' new' : '') + '" data-t3r="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%"' + (o.tap ? '' : ' tabindex="-1"') + ' aria-label="row ' + (i + 1) + ' of ' + o.per + ' rolls">' + rolls + (o.tags ? '<b>' + o.per * tagAt(i, o.split) * (o.unit || 1) + '</b>' : '') + '</button>'; }
+    if (o.back && o.rows > 0) h += '<button class="t3-back" id="t3back" aria-label="take a row back">− 1 row</button>';
     if (o.pile) h += '<button class="t3-pile" id="t3pile" aria-label="put a row of ' + o.per + ' rolls"><img src="' + PILE + '" alt=""><span>' + (o.unit > 1 ? 'A row of ' + o.per + ' bags' : 'A row of ' + o.per) + '</span></button>';
     host.innerHTML = h;
     if ($('#pvsc')) $('#pvsc').classList.add('asking');
@@ -45,20 +47,24 @@
     var it = { kind: 'scene', act: true, drawn: 1, unit: o.unit, mode: o.mode, a: o.a, b: b, short: o.short, say: o.say, qsay: o.qsay, why: o.why, n: o.n, pay: o.pay, tags: o.tags };
     it.draw = function (sc, head, finish, quiet) {
       var rows = o.start || 0, padOn = false, lock = !!o.partFirst;   /* o.partFirst: the keypad asks the part before he moves a row (9s: 10 rows first) */
-      PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + '<div class="runline" id="rl"></div><p class="hline" id="t3q" style="font-size:24px;font-weight:800" hidden>' + (o.mode === 'div' ? 'How many rows?' : 'How many rolls?') + '</p><div id="t3p" hidden></div>');
+      PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + '<div class="runline" id="rl"></div>' + (o.mode === 'div' ? '<div style="text-align:right"><button class="trade" id="t3dn" style="font-size:22px;padding:10px 24px">Done</button></div>' : '') + '<p class="hline" id="t3q" style="font-size:24px;font-weight:800" hidden>' + (o.mode === 'div' ? 'How many rows?' : 'How many rolls?') + '</p><div id="t3p" hidden></div>');
       var line = function () { if (quiet) return '';
         if (o.mode === 'div' && o.timesLine) return rows ? rows + ' × ' + b + ' = ' + rows * b + (rows * b >= o.total ? '.' : '. Not ' + o.total + ' yet.') : '? × ' + b + ' = ' + o.total;   /* the times fact, backwards (div2) */
         if (o.mode === 'div') return rows ? rows + (rows === 1 ? ' row' : ' rows') + (it.tags ? ': ' + rows * b + ' rolls.' : '.') : 'Put rows of ' + b + '. Stop at ' + o.total + '.';
         return rows ? rows + (rows === 1 ? ' row of ' : ' rows of ') + b + (o.unit > 1 ? ' bags.' : '.') : (goal ? 'Tap the rolls to put a row.' : 'No rows at all.'); };
-      var ready = function () { return o.mode === 'div' ? (o.start ? rows * b === o.total : rows * b >= o.total) : rows === goal; };   /* div from start rows (div4: 10 rows, take away) */
+      var stop = false, ready = function () { return o.mode === 'div' ? stop : rows === goal; };   /* div: he says Done himself (review L-23 r1: the keypad no longer shows up when the rows reach n) */
       var draw = function (fresh) {
-        T3.tray({ per: b, unit: o.unit, rows: rows, split: o.split, tags: !quiet && it.tags, tap: true, pile: rows < 10 && goal > 0, fresh: fresh });
+        T3.tray({ per: b, unit: o.unit, rows: rows, split: o.split, tags: !quiet && it.tags, tap: true, back: true, pile: (o.mode === 'div' || rows < 10) && goal > 0, fresh: fresh });
         $('#rl').innerHTML = line();
         var pl = $('#t3pile'); if (pl) pl.onclick = function () {
           if (o.mode !== 'div' && rows >= goal) { PV.info('That is ' + goal + (goal === 1 ? ' row' : ' rows') + ' already.'); return; }
-          if (o.mode === 'div' && rows * b >= o.total) { PV.info('You have ' + o.total + ' already.'); return; }
+          if (stop) return; if (rows >= (o.split === 'col' ? 9 : 10)) { PV.info('The tray is full.'); return; }
           rows++; STAGE.tone([[480 + rows * 30, .05, .08, 'triangle']]); draw(rows - 1); up(); };
-        $$('.t3-row.tap').forEach(function (r) { r.onclick = function () { if (lock) { PV.info('First write how many.'); return; } if (rows <= 0) return; rows--; draw(); up(); }; });
+        var back = function () { if (lock) { PV.info('First write how many.'); return; } if (stop || rows <= 0) return; rows--; draw(); up(); };
+        $$('.t3-row.tap').forEach(function (r) { r.onclick = back; }); if ($('#t3back')) $('#t3back').onclick = back;
+        if ($('#t3dn')) $('#t3dn').onclick = function () { if (stop) return; if (lock) { PV.info('First write how many.'); return; } if (!rows) { PV.info('Put rows first.'); return; }
+          stop = true; if (rows * b !== o.total) { $$('.t3-row, #t3pile, #t3back').forEach(function (r) { r.style.pointerEvents = 'none'; }); it.res = rows + ' rows of ' + b + ' make ' + rows * b + ', not ' + o.total + '.'; finish(false, rows * b, $('#t3dn'), it.why); return; }
+          $('#t3dn').hidden = true; up(); };
       };
       var up = function () { if (padOn || !ready()) return; padOn = true; $('#t3p').hidden = false; $('#t3q').hidden = false; };
       var part = !!o.part; if (part) $('#t3q').innerHTML = o.part[0];
@@ -74,6 +80,7 @@
       if (o.partFirst) { if (wrong) { type(o.part[1] + 1); return; } type(o.part[1]); }
       while (rows > goal && t++ < 20) { $('.t3-row.tap').click(); rows--; }
       while ((o.mode === 'div' ? rows * b < o.total : rows < goal) && t++ < 20) { $('#t3pile').click(); rows++; }
+      if (o.mode === 'div') $('#t3dn').click();
       if (o.part && !o.partFirst) { if (wrong) { type(o.part[1] + 1); return; } type(o.part[1]); }
       type(wrong ? it.n + 1 : it.n); };
     return it;
@@ -98,7 +105,8 @@
         $('#rl').innerHTML = left ? left + ' rolls left' : 'The rolls are gone.';
         $$('[data-t3s]').forEach(function (r) { r.onclick = function () { var i = +r.dataset.t3s, lo = Math.min.apply(null, cnt);
           if (left <= 0) return; if (cnt[i] > lo) { PV.info('Give every plate one first.'); return; }
-          cnt[i]++; left--; STAGE.tone([[500 + (n - left) * 15, .05, .08, 'triangle']]); draw(); up(); }; }); };
+          if (lo >= 1 && left >= k && cnt.every(function (c) { return c === lo; })) { for (var j = 0; j < k; j++) cnt[j]++; left -= k; } else { cnt[i]++; left--; }   /* after his first round, a tap deals one to every plate (review L-23 r1) */
+          STAGE.tone([[500 + (n - left) * 15, .05, .08, 'triangle']]); draw(); up(); }; }); };
       var up = function () { if (padOn || left > 0) return; padOn = true; $('#t3p').hidden = false; $('#t3q').hidden = false; };
       PV.pad($('#t3p'), function (val, el) { finish(val === q, val, el, it.why); }, 2);
       draw(); };

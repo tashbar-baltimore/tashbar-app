@@ -29,7 +29,7 @@
     /* the usual mistake: he adds the two numbers */
     oops: function () { var a = [3, 4, 6][R(0, 2)], c = cOf(a), nm = ['Naftali', 'Eli', 'Avi'][R(0, 2)];
       return { kind: 'pick', say: nm + ' says ' + a + ' × ' + c + ' = ' + (a + c) + '. What went wrong?', show: BG(a + ' × ' + c + ' = ' + (a + c) + ' ?'),
-        opts: ['He did ' + a + ' + ' + c + ', not ' + a + ' rows of ' + c + '.', 'He did ' + a + ' rows of ' + (c + 1) + ', not ' + a + ' rows of ' + c + '.', 'He did ' + (a - 1) + ' rows of ' + c + ', not ' + a + ' rows of ' + c + '.'], right: 0, n: 'he added',
+        opts: ['He added ' + a + ' + ' + c + '.', 'He put ' + a + ' rows of ' + (c + 1) + '.', 'He put ' + (a - 1) + ' rows of ' + c + '.'], right: 0, n: 'he added',
         short: 'oops ' + a + ' × ' + c, why: a + ' × ' + c + ' is ' + a + ' rows of ' + c + ', not ' + a + ' + ' + c + '. ' + why(a, c) }; }
   };
   var LEVELS = [

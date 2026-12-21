@@ -14,6 +14,9 @@
     say: o.say || n + ' ÷ ' + q + '. Put rows of ' + q + '.', short: n + ' ÷ ' + q, why: '? × ' + q + ' = ' + n + '. <b>' + k + '</b> × ' + q + ' = ' + n + '. So ' + n + ' ÷ ' + q + ' = <b>' + k + '</b>.' }); };
   var I = {
     up: function (t) { var p = kq(); return rows(p[0], p[1], { tags: t }); },
+    /* the check asks the times question itself (review L-23 r1) */
+    ask: function () { var p = kq(), k = p[0], q = p[1], n = k * q; return { kind: 'pad', n: k, max: 2, say: n + ' ÷ ' + q + '. ? × ' + q + ' = ' + n + '.', show: BG('? × ' + q + ' = ' + n), short: n + ' ÷ ' + q,
+      why: '<b>' + k + '</b> × ' + q + ' = ' + n + '. So ' + n + ' ÷ ' + q + ' = <b>' + k + '</b>.' }; },
     times: function () { var p = kq(); return rows(p[0], p[1], { times: true, say: p[0] * p[1] + ' ÷ ' + p[1] + '. ? × ' + p[1] + ' = ' + p[0] * p[1] + '.' }); },
     story: function () { var p = kq(), n = p[0] * p[1]; return rows(p[0], p[1], { say: n + ' rolls, ' + p[1] + ' in a row. How many rows?' }); },
     /* the usual mistake: he takes one group away instead of finding how many groups */
@@ -27,7 +30,7 @@
     { name: 'The times question', n: 2, gen: function () { return I.times(); } },
     { name: 'Stories', n: 2, gen: function (k) { return k ? I.up() : I.story(); } }
   ];
-  var checkSet = function () { var set, t = 0, ks; do { set = [I.up(), I.times(), I.oops(), I.story(), I.up(), I.times()];
+  var checkSet = function () { var set, t = 0, ks; do { set = [I.up(), I.ask(), I.oops(), I.story(), I.up(), I.times()];
       ks = set.map(function (x) { return (x.q || x.b) + ',' + (x.k || x.n); }); } while (++t < 80 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {

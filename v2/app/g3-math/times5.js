@@ -21,7 +21,7 @@
     /* the usual mistake: the fact ends in 0 and he adds two 0s */
     oops: function () { var p = kt(true), k = p[0], t = p[1], nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)], bad = k * t * 100;
       return { kind: 'pick', say: nm + ' says ' + k + ' × ' + t * 10 + ' = ' + PV.fmt(bad) + '. What went wrong?', show: BG(k + ' × ' + t * 10 + ' = ' + PV.fmt(bad) + ' ?'),
-        opts: [k * t + ' bags are ' + PV.fmt(k * t * 10) + ' rolls, not ' + PV.fmt(bad) + '.', k * t + ' bags are ' + PV.fmt(k * t) + ' rolls, not ' + PV.fmt(bad) + '.', (k * t + 10) + ' bags are ' + PV.fmt((k * t + 10) * 10) + ' rolls, not ' + PV.fmt(bad) + '.'], right: 0, n: 'one 0',
+        opts: [k * t + ' bags are ' + PV.fmt(k * t * 10) + ' rolls, not ' + PV.fmt(bad) + '.', k * t + ' bags are ' + PV.fmt(k * t) + ' rolls, not ' + PV.fmt(bad) + '.', k * t + ' bags are ' + PV.fmt(k * t * 10 + 10) + ' rolls, not ' + PV.fmt(bad) + '.'], right: 0, n: 'one 0',
         short: 'oops ' + k + ' × ' + t * 10, why: why(k, t) }; }
   };
   var LEVELS = [
@@ -38,14 +38,14 @@
   } });
   /* warm-up: a times fact (times4) */
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var a = R(6, 9), c = R(3, 7);
-    PV.ask(sc, { kind: 'pad', n: a * c, max: 2, say: 'Warm-up. What is ' + a + ' × ' + c + '?', show: BG(a + ' × ' + c + ' = ?'), short: a + ' × ' + c, why: '5 rows: ' + 5 * c + '. ' + (a - 5) + ' more rows: ' + (a - 5) * c + '. <b>' + a * c + '</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pad', n: a * c, max: 2, say: 'Warm-up. What is ' + a + ' × ' + c + '?', show: BG(a + ' × ' + c + ' = ?'), short: a + ' × ' + c, why: '5 rows: ' + 5 * c + '. ' + (a - 5) + (a === 6 ? ' more row: ' : ' more rows: ') + (a - 5) * c + '. <b>' + a * c + '</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
     T3.demo(sc, 'Watch me do <em>6 × 30</em>.', 3, [{ line: '30 is 3 bags of 10.' }, { to: 6, line: '6 rows of 3 bags. 6 × 3 = 18 bags.' },
       { line: '18 bags of 10. 6 × 30 = <b>180</b>.' }], null, null, 10);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = put(4, 2, { tags: true }); PV.nextHint = ['Count the bags first: 2, 4, 6, 8.', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
-    T3.demo(sc, 'Watch me do <em>6 × 50</em>.', 5, [{ to: 6, line: '6 rows of 5 bags. 6 × 5 = 30 bags.' }, { line: '30 already ends in 0.' },
+    T3.demo(sc, 'Watch me do <em>6 × 50</em>.', 5, [{ to: 6, line: '6 rows of 5 bags. 6 × 5 = 30 bags.' }, { line: '30 bags. Each bag has 10.' },
       { line: '30 bags of 10. 6 × 50 = <b>300</b>.' }], null, null, 10);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = put(4, 5, { tags: true }); PV.nextHint = ['4 × 5 bags first. Then 10 in each.', false]; PV.ask(sc, it, 'learn', PV.go); } });

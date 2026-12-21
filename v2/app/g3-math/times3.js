@@ -28,7 +28,7 @@
     /* the usual mistake: from 10 rows he takes away 9, not one row */
     oops: function () { var c = cOf(9), nm = ['Dovid', 'Chaim', 'Avi'][R(0, 2)], bad = 10 * c - 9;
       return { kind: 'pick', say: nm + ' says 9 × ' + c + ' = ' + bad + '. What went wrong?', show: BG('9 × ' + c + ' = ' + bad + ' ?'),
-        opts: ['He took away 9, not one row of ' + c + '.', 'He took away 2 rows of ' + c + ', not 1.', 'He took away 1 row of ' + (c - 1) + ', not ' + c + '.'], right: 0, n: 'took away 9',
+        opts: ['He took away 9, not ' + c + '.', 'He took away 2 rows of ' + c + '.', 'He took away a row of ' + (c - 1) + '.'], right: 0, n: 'took away 9',
         short: 'oops 9 × ' + c, why: '10 × ' + c + ' = ' + 10 * c + '. Take away one row of ' + c + ': <b>' + 9 * c + '</b>.' }; }
   };
   var LEVELS = [
@@ -70,8 +70,8 @@
     PV.next('Show me', function () { var c = R(3, 8);
       PV.nextHint = ['Cut after 5 rows. Then add the parts.', false];
       PV.ask(sc, { kind: 'pad', act: 'split', top: 5, n: 7 * c, say: '7 × ' + c + '. Cut it in two.', show: A(7, c), short: 'cut 7 × ' + c, why: why(7, c) }, 'learn', function () { var d = R(3, 8);
-        PV.nextHint = ['Cut after 4 rows. The parts are the same.', false];
-        PV.ask(sc, { kind: 'pad', act: 'split', top: 4, n: 8 * d, say: '8 × ' + d + '. Cut it in two.', show: A(8, d), short: 'cut 8 × ' + d, why: why(8, d) }, 'learn', back); });
+        PV.nextHint = ['Cut after 5 rows. 4 rows are left.', false];   /* the 9s too (review L-23 r1: the check's mistake is a 9) */
+        PV.ask(sc, { kind: 'pad', act: 'split', top: 5, n: 9 * d, say: '9 × ' + d + '. Cut it in two.', show: A(9, d), short: 'cut 9 × ' + d, why: '5 rows of ' + d + ': ' + 5 * d + '. 4 rows of ' + d + ': ' + 4 * d + '. ' + 5 * d + ' + ' + 4 * d + ' = <b>' + 9 * d + '</b>.' }, 'learn', back); });
     });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times3', game: { game: 'sky-bridges', skill: 'MATH.OPS.L04.06' },
