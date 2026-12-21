@@ -158,7 +158,12 @@
         for (var i = 0; i < n; i++) { var c = i % cols, q = Math.floor(i / cols), uu = b === 0 ? p / 10 : w;
           out += '<span class="' + (b === 2 ? 'y2-on' : 'y2-st') + '" style="--u:' + uu + 'px;left:' + (2 + c * (w + 3)) + 'px;top:' + (BH - 6 - (q + 1) * (hh + 3) + 3) + 'px;width:' + w + 'px;height:' + hh + 'px' + (b === 0 ? ';background-image:linear-gradient(90deg,rgba(110,80,40,.6) 1px,transparent 1px),linear-gradient(rgba(110,80,40,.6) 1px,transparent 1px),url(' + TEX + ')' : '') + '"></span>'; }
         out += '</' + (tap ? 'button' : 'span') + '>'; } });
-    h.innerHTML = out; };
+    h.innerHTML = out;
+    /* the scene can still be resizing when a mat is drawn on a new screen (the opening screen on a phone): a mat with nothing to tap
+       is drawn again once the size has settled, so its bins are never cut off (P2, 2026-12-21) */
+    var seq = Y2._seq = (Y2._seq || 0) + 1;
+    if (!o.tap) [350, 900].forEach(function (ms) { setTimeout(function () { var hh = $('#pvspots');
+      if (Y2._seq === seq && hh === h && (hh.clientWidth !== W || hh.clientHeight !== H)) Y2.mat(o); }, ms); }); };
   var v3 = function (n) { return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; }, val = function (v) { return v[0] * 100 + v[1] * 10 + v[2]; };
   /* ADD within 1,000. o = { a, b, tags, say, short, why }: tap a cart bin to bring it in; 10 in a bin: make the next piece; type the sum */
   Y2.add3 = function (o) { var a = o.a, b = o.b, n = a + b;

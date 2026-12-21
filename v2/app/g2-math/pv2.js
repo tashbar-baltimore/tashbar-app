@@ -65,7 +65,7 @@
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, Y2): a place chart: the digit, then what it is worth. */
   var reteach = function (sc, back) { var p = num(false), td = 'style="border:2px solid #c9b48e;padding:6px 14px;text-align:center;font-size:24px;font-weight:800"';
     var chart = '<table style="border-collapse:collapse;margin:8px auto;background:#fffdf5"><tr><th ' + td + '>hundreds</th><th ' + td + '>tens</th><th ' + td + '>ones</th></tr><tr><td ' + td + '>' + p[0] + '</td><td ' + td + '>' + p[1] + '</td><td ' + td + '>' + p[2] + '</td></tr><tr><td ' + td + '>' + p[0] * 100 + '</td><td ' + td + '>' + Q + '</td><td ' + td + '>' + p[2] + '</td></tr></table>';
-    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>, another way: a chart!') + '<p class="hline">' + p[1] + ' tens is worth ' + Q + '.</p>');
+    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>. Another way: a chart!') + '<p class="hline">' + p[1] + ' tens is worth ' + Q + '.</p>');
     PV.next('Show me', function () { PV.nextHint = [p[1] + ' tens: ' + p[1] + ' stacks of 10.', false];
       PV.ask(sc, { kind: 'pad', n: p[1] * 10, max: 3, say: 'What are ' + p[1] + ' tens worth?', show: chart, short: 'chart ' + p[3], why: p[1] + ' tens = <b>' + p[1] * 10 + '</b>. ' + p[3] + ' = ' + parts(p).join(' + ') + '.' }, 'learn', back); });
   };

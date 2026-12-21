@@ -61,7 +61,7 @@
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, Y2): count by 10s along a row; the tens digit goes up by one each hop. */
   var reteach = function (sc, back) { var h = R(1, 8) * 100, o = R(1, 9), t = R(1, 6), row = [0, 1, 2, 3].map(function (i) { return h + (t + i) * 10 + o; });
     var show = '<div class="num" style="text-align:center;white-space:nowrap;font-size:min(36px,8vw)">' + row.slice(0, 3).join(' → ') + ' → <span style="color:#e0452b">?</span></div>';
-    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>, another way: hop by 10!') + show + '<p class="hline">Each hop: the tens go up 1.</p>');
+    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>. Another way: hop by 10!') + show + '<p class="hline">Each hop: the tens go up 1.</p>');
     PV.next('Show me', function () { PV.nextHint = ['The tens go up 1. The ones stay.', false];
       PV.ask(sc, { kind: 'pad', n: row[3], max: 3, say: 'Hop 10 more. What comes next?', show: show, short: 'hop ' + row[2], why: row[2] + ' + 10 = <b>' + row[3] + '</b>. Only the tens change.' }, 'learn', back); });
   };
