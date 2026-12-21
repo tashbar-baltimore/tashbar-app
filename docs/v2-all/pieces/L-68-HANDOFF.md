@@ -1,12 +1,13 @@
 # L-68 HANDOFF (Grades 6-8 lessons to the new bar; MATH-FINISH-PROMPT section 4)
 Seat: session_01Ub8m78pXi2xXNNvttUtgyX, lock `claude/claim-math-finish-L-68`, from 2026-12-21. Works on `claude/v2-all`.
 
-## Where it stands
-- 14 of 47 on scenes in the 1b shape, S1/W1 clean, each with its own L.reteach (G2FAILB run FAILS 0):
-  G6 vol7 prob7 quad7 ratio7 pct7, G7 int8, G8 est9 rep9 pyth9 tran9 ang9 vol9 data9 table9. Reviewed: rev5-rev7 (the 12);
-  ratio7 + pct7 (bakery counter, checker l6-checks/chkl6r.js) are with a fresh reviewer: rev8.
-- 35 still on the old shape (baseline S1): G6 area7 dec7 eq7 exp7 expr7 fdp7 frac7 gcf7 int7a int7b prop7 stat7;
-  G7 circ8 dec8 eq8 geo8 ineq8 pct8 prop8 rat8a rat8b scale8 simp8 story8; G8 exp9 fn9 line9 nonlin9 real9 root9 slope9 solve9 sys9.
+## Where it stands (2026-12-21, later)
+- 22 of 47 on scenes in the 1b shape with their own L.reteach, S1/W1 clean (prop7 by P8-L68-G6R):
+  G6 vol7 prob7 quad7 ratio7 pct7 int7a int7b exp7 expr7 eq7 area7 stat7 frac7 (+ prop7), G7 int8, G8 est9 rep9 pyth9 tran9 ang9 vol9 data9 table9.
+  Reviewed: rev5-rev7 (the 12), rev8 + rev9 (ratio7 pct7 int7a int7b; fixes applied). Not yet reviewed: exp7 expr7 eq7 area7 stat7 frac7 (rev10).
+  Play tests 0 fails: ratio7 pct7 int7a int7b exp7 expr7 (both sizes and reteach); eq7 (we6 bar fixed: re-run pending); area7 stat7 frac7 pending.
+- 25 still on the old shape (baseline S1): G6 dec7 fdp7 gcf7; G7 circ8 dec8 eq8 geo8 ineq8 pct8 prop8 rat8a rat8b scale8 simp8 story8;
+  G8 exp9 fn9 line9 nonlin9 real9 root9 slope9 solve9 sys9.
 
 ## Plan (order: Sky Bridges units first; dec7 fdp7 dec8 open The Harbour Pilot, gcf7 The Builders' Yard: last)
 1. DONE: L.reteach for the 12 (pattern: g0-math/join.js + kworld.js K.again: screen ids teach9 then we9; another way, never a repeat).
@@ -21,9 +22,11 @@ Seat: session_01Ub8m78pXi2xXNNvttUtgyX, lock `claude/claim-math-finish-L-68`, fr
 - answer checkers: docs/v2-all/program/l6-checks/chkl6d.js, chkl6r.js (ratio7 pct7), l8-checks/chkl8d.js, chkl8e.js (N=300)
 
 ## Next step
-1. Apply rev8's must-fixes to ratio7/pct7 (docs/v2-gallery/reviews/m2-scene-rev8.json).
-2. G6 integers: int7a + int7b on the frosty-morning thermometer scene (core-math-num0701-today): a vertical number line he moves the
-   temperature on (warms, drops, hour by hour; the drop of each hour for divide). Then G6 expressions (expr7 exp7 eq7 prop7).
+1. Read the play tests (scratchpad logs shAR, shST; then frac7): fix fails, look at the screens at 1366 and 390.
+2. Fresh review rev10 of exp7 expr7 eq7 area7 stat7 frac7 (and the rev9 fixes): docs/v2-gallery/reviews/m2-scene-rev10.json; apply must-fixes.
+3. Grade 7 in order: rat8a rat8b, simp8 eq8 ineq8 story8, prop8 pct8 scale8, geo8 circ8. Then Grade 8. Then dec7 fdp7 dec8 gcf7.
+Every rebuilt lesson: 1b shape, scene acts in 8 of 12 practice+check keys, own reteach (teach9, we9), test entry minPaid = reviews + Togethers + 6 - 1,
+off mistakes-baseline.json, a rule in l6-checks/chkl6r.js, and a line in the merge helper for the g2-math-pv.js entry.
 
 ## 2026-12-21: G6 ratios unit taken over (P8-L68-G6R on STATUS.md)
 session_019CjfB6MSpfWwn1qSfFcun9 took the G6 ratios unit while this seat was quiet 12 h. ratio7 and pct7 were already on scenes with their own reteach. prop7 is rebuilt on the bakery counter and passes (mistakes 0, play test 0 fails both sizes and reteach, fresh review rev2 PASS). Off the baseline. L-68 keeps every other unit: the next unit in the plan is G6 integers (int7a, int7b). Step 1 of the plan above (reteach for the 12) was done in 836a717a4.
