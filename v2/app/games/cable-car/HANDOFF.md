@@ -75,5 +75,6 @@ hide, so he multiplies instead of adding on; a miss puts the right number in the
 - NEXT: rev2 items 5, 8-10 (units/compare act on the scene, a surprise every two stops, souvenir per stop on the map, Rebbe voice lines), then fresh review rev3.
 - 07:50: rev2 1 (story) DONE: a boy who comes from a lesson sees the 3-scene opening once too (Skip is there). The boys walking past Rebbe in the finale is kept: they walk with him to the car.
 - 08:05: rev2 7 (surprise) DONE for time stops: on every second stop of a trip, job 3 is "The watch stopped!": he sets the stopped watch by the station clock. Units stops still need their own surprise.
-- Still open: 5 (units/compare act on the scene), 7 for units stops, 8 (a souvenir per stop on the map: needs an art order, nothing in the library fits), 9 (recorded Rebbe lines: needs a voice order). Then fresh review rev3.
+- 08:25: rev2 5 (feel) DONE in part: a right units answer lays out the big units one by one with the small units counted on (1 ft: 12 in, 24 in ... + 11 in); on a compare the bigger side grows and the sign fills in. A pour or a balance needs art.
+- Still open: 7 for units stops; 8 (keepsakes) and 5 (pour, balance) wait on order `docs/art-orders/GAME-MEAS-2.md` (written, TO SEND); 9 (recorded Rebbe lines) waits on a HOS QUESTION in that order. Then fresh review rev3.
 - Seen on the way (not this lane): `v2/tests/half.js` fails "Handoff g2-math/pv1: Learn it again did not start the teaching again" since the L-23 yard commits; left for the L-23 seat.

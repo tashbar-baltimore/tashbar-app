@@ -122,6 +122,17 @@
       (R.path.length > 1 ? '<small>Stop ' + (R.pi + 1) + ' of ' + R.path.length + '</small>' : '') + '</div>';
   }
   function redrawTrail() { var t = $('.cc-trail'); if (t) t.outerHTML = trail(); walk(); }
+  /* rev2 5 (feel): a right units answer acts on the picture: the big units appear one by one, each with the small units it holds counted on
+     (3 gallons: 4, 8, 12 quarts); on a compare, the bigger amount grows. */
+  function proof(e) {
+    var card = $('.cc-card'); if (!card) return false;
+    if (e.kind === 'cmp') { var c = card.querySelector('.cc-cmp'); if (!c) return false; c.classList.add(e.ans === '<' ? 'big-r' : e.ans === '>' ? 'big-l' : 'same'); c.querySelector('.cc-q').textContent = e.ans; return true; }
+    if (!/^(down|up|two)$/.test(e.kind) || !(e.k >= 1 && e.k <= 12)) return false;
+    var x = B.U[e.u], h = '';
+    for (var i = 1; i <= e.k; i++) h += '<span style="animation-delay:' + (i * 0.14).toFixed(2) + 's">' + '<i>1 ' + x[6] + '</i><b>' + B.fmt(i * x[4]) + ' ' + x[7] + '</b></span>';
+    if (e.kind === 'two') h += '<span class="plus" style="animation-delay:' + ((e.k + 1) * 0.14).toFixed(2) + 's"><b>+ ' + B.fmt(e.r) + ' ' + x[7] + '</b></span>';
+    var d = document.createElement('div'); d.className = 'cc-proof'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h; card.querySelector('.cc-work').appendChild(d); return true;
+  }
   function amountHtml(e) {
     if (e.kind === 'cmp') return '<div class="cc-cmp"><span>' + esc(e.left) + '</span><span class="cc-q">?</span><span>' + esc(e.right) + '</span></div>';
     var th = THING[e.u] || ['', ''];
@@ -212,7 +223,8 @@
       R.done++; redrawTrail(); pose('yes'); K.sound('game-sfx-step', 0.5);
       var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }   /* rev2 6: the boys jump on a right answer */
       if (first && quick) zoom();
-      setTimeout(next, first && quick ? 1500 : 1100);
+      var shown = proof(cur);
+      setTimeout(next, shown ? 2300 : first && quick ? 1500 : 1100);
     } else {
       S.wrong(el); R.misses++; showRight(j); pose('think');
       if (R.done > 0) { R.done--; setTimeout(redrawTrail, 350); }   /* the cost: the marker goes back one flag */
