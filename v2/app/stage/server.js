@@ -97,18 +97,18 @@
   }
   function open(wait) {   /* open the sitting; if the server cannot be reached, keep his answers and try again */
     call('v2LessonStart', [L.s.token, L.s.sid, L.id]).then(function (r) {
-      if (!r || !r.ok || !r.id || /^look/.test(r.id)) { L.q = []; L.dead = true; wPut({ k: L.k, a: [] }); return; }   /* not a student, or a lesson that does not pay: preview */
+      if (!r || !r.ok || !r.id || /^look/.test(r.id)) { L.q = []; L.dead = true; wPut({ k: L.k, a: [] }); if (L.onWait) L.onWait(false); return; }   /* not a student, or a lesson that does not pay: preview */
       L.rid = r.id; L.live = true; keep(); if (L.onLive) L.onLive(); flush();
-    }).catch(function (e) { if (!e || !e.net) { L.q = []; L.dead = true; wPut({ k: L.k, a: [] }); return; } setTimeout(function () { open(Math.min(60000, wait * 2)); }, wait); });
+    }).catch(function (e) { if (!e || !e.net) { L.q = []; L.dead = true; wPut({ k: L.k, a: [] }); if (L.onWait) L.onWait(false); return; } setTimeout(function () { open(Math.min(60000, wait * 2)); }, wait); });
   }
   var TLS = window.TLS = {
     live: function () { return L.live; },
     session: session,
-    lesson: function (id, onLive) {
-      if (L.id) return; L.id = String(id || ''); L.onLive = onLive;
+    lesson: function (id, onLive, onWait) {   /* onWait(true): a student is signed in and his answers wait for the server; onWait(false): a preview after all */
+      if (L.id) return; L.id = String(id || ''); L.onLive = onLive; L.onWait = onWait;
       session().then(function (s) {
         if (!s) { L.q = []; L.dead = true; return; }
-        L.s = s; keep(); open(2000);
+        L.s = s; keep(); if (L.onWait) L.onWait(true); open(2000);
       }).catch(function () { L.q = []; L.dead = true; });
     },
     answer: function (a, want) { if (!L.id || L.dead) return; L.q.push({ a: a, want: want || 0 }); if (L.q.length > 80) L.q.shift(); keep(); flush(); },
