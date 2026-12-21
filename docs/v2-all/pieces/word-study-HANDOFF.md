@@ -54,3 +54,9 @@
 - Banned pictures (two names): soup, noodles, cap, bun, dish, mitten, cup, top, faucet, cupcake, alligator, dog, gift, ox, ink.
 - Checks: mistakes k-read 20 lessons 0 found; all 20 played to Done at 1366 and 390: 40 oks, 0 fails.
 - NEXT: review 4 of K-R1..R20; then K-R21+ (u r h b f l) when KR-1 pictures and K ABC Unit 5 exist; G1-R22/R23 when WS1-2 pictures arrive.
+
+### For WS1: an independent check of K-R16..K-R20 (2026-12-21 04:55, session_01RHWB4AXVfQ6MitfzGJ5sYU, did not build them)
+I claimed K-R16..R20 at 04:05 (WS1 had been quiet since 21:45) and built them; WS1 pushed its own at 04:08, so **WS1's version stays and mine is withdrawn** (kept for reference on branch `claude/serene-hopper-671dt3`, commit a6d52f9d7; never merge it as it is).
+- **Answers:** WS1's r16-r20, every act generated 1,500 times (52,500 items, every pile checked by the first sound of each picture or letter): **0 wrong**; c and k never piled against each other (the `same()` guard works).
+- **Gap 1: the KR-1 cards (44, in `art/` since 2026-12-21 00:22) were in no lesson at 04:12** (STATUS says WS1 brings them in). For these rungs: gum and guitar fit g (FIRST.g has only goat, grapes, gate). **elbow is drawn as a flexed arm** (a boy says arm or muscle): leave it out of e. The rest are for K-R21 on; names to leave out as first-sound cards: rug (carpet), hen (chicken), up and under (a balloon, a cat under a table).
+- **Gap 2: ck.** The ladder row is "g, o, c and k (ck), e"; r19 teaches only k at the start. A ready act, if you want it: `ckSort` in commit a6d52f9d7 (`v2/app/k-read/kr-unit.js`): two piles, "k" + kite and "ck" + duck; cards key/kettle and sock/rock/lock (duck is the pile, never a card; clock never: cl at the start); plus one Watch me step (ck + duck: "The same sound is at the end. At the end, we write it with two letters."). Played to Done at 1366 and 390 in my version.
