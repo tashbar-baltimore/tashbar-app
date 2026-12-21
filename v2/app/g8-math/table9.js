@@ -64,7 +64,7 @@
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="pv-slip" id="tsl"></div><div class="runline" id="rl"></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
       var draw = function () { var v = {}; ALLK.forEach(function (x) { v[x] = x[0] !== 't' && x[1] !== 't' ? c[+x[0]][+x[1]] : ''; });
         board({ v: v, tap: ['00', '01', '10', '11'] }); var s = slips[k];
-        $('#tsl').innerHTML = s ? '<span>' + G[s[0]] + '</span><span>' + C[s[1]] + '</span>' : ''; $('#rl').textContent = 'Slip ' + (k + 1) + ' of ' + slips.length + '. Tap its card.';
+        $('#tsl').innerHTML = s ? '<span>' + G[s[0]] + '</span><span>' + C[s[1]] + '</span>' : ''; $('#rl').textContent = k >= slips.length ? 'Every slip is on its card.' : 'Slip ' + (k + 1) + ' of ' + slips.length + '. Tap its card.';
         $$('[data-tk]').forEach(function (b) { b.onclick = function () { var r = +b.dataset.tk[0], cc = +b.dataset.tk[1], s2 = slips[k];
           if (r !== s2[0] || cc !== s2[1]) { finish(false, b.dataset.tk, b, 'This slip is ' + G[s2[0]] + ' and ' + C[s2[1]] + ': the ' + G[s2[0]] + ' row, the ' + C[s2[1]] + ' column.'); return; }
           c[r][cc]++; k++; STAGE.tone([[420 + k * 40, .05, .08, 'sine']]); if (k === slips.length) { draw(); finish(true, it.ans, b, it.why); } else draw(); }; }); };
@@ -110,7 +110,7 @@
     /* is there a link? */
     assoc: function () { var a = TOT[R(1, 3)], b = TOT[R(1, 3)], k = kb(3, 'as'), p, q;
       if (k === 2) { p = q = PV.pick([20, 40, 60, 80]); } else { do { p = R(1, 9) * 10; q = R(1, 9) * 10; } while (Math.abs(p - q) < 30 || (k === 0) !== (p > q) || (a * p) % 100 || (b * q) % 100); }
-      var c = [[a * p / 100, a - a * p / 100], [b * q / 100, b - b * q / 100]], O = ['Yes: Grade 7 chose the zoo more.', 'Yes: Grade 8 chose the zoo more.', 'No: about the same.'];
+      var c = [[a * p / 100, a - a * p / 100], [b * q / 100, b - b * q / 100]], O = ['Yes: a bigger percent of Grade 7 chose the zoo.', 'Yes: a bigger percent of Grade 8 chose the zoo.', 'No: about the same percent.'];
       return { kind: 'pick', keep: true, say: 'Is grade linked to the choice?', show: tw(c), opts: O, right: k, n: O[k], short: 'link',
         why: 'Grade 7: ' + c[0][0] + ' of ' + a + ' = ' + p + '% zoo. Grade 8: ' + c[1][0] + ' of ' + b + ' = ' + q + '% zoo. <b>' + O[k] + '</b>' }; }
   };

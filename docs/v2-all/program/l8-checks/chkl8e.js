@@ -82,7 +82,7 @@ function checkItem(it) {
       const g = { 'Grade 7': 0, 'Grade 8': 1 }, ch = { zoo: 0, museum: 1 };
       if ((m = say.match(/What percent of (Grade \d) chose the (zoo|museum)/))) { const r = g[m[1]], j = ch[m[2]]; return key(C['' + r + j] * 100 / C[r + 't']); }
       if ((m = say.match(/^(Zoo|Museum) boys: what percent are (Grade \d)\?/))) { const j = ch[m[1].toLowerCase()], r = g[m[2]]; return key(C['' + r + j] * 100 / C['t' + j]); }
-      if (/linked/.test(say)) { const p = C['00'] / C['0t'], q2 = C['10'] / C['1t'], w = Math.abs(p - q2) < 0.1 ? 2 : p > q2 ? 0 : 1; if (Math.abs(p - q2) >= 0.1 && Math.abs(p - q2) < 0.25) fail(it, 'percents too close to call'); return one(it, it.opts.map((o, i) => o.startsWith(['Yes: Grade 7', 'Yes: Grade 8', 'No'][w])), 'link'); }
+      if (/linked/.test(say)) { const p = C['00'] / C['0t'], q2 = C['10'] / C['1t'], w = Math.abs(p - q2) < 0.1 ? 2 : p > q2 ? 0 : 1; if (Math.abs(p - q2) >= 0.1 && Math.abs(p - q2) < 0.25) fail(it, 'percents too close to call'); return one(it, it.opts.map((o, i) => o.startsWith(['Yes: a bigger percent of Grade 7', 'Yes: a bigger percent of Grade 8', 'No'][w])), 'link'); }
       if (/What went wrong/.test(say)) return; } }
   if ((m = txt.match(/Grade 7: (\d+) of (\d+) boys chose the zoo\. Grade 8: (\d+) of (\d+) boys chose the zoo\./))) { const p = m[1] / m[2], q2 = m[3] / m[4]; return one(it, it.opts.map(o => o === (p > q2 ? 'Grade 7' : p < q2 ? 'Grade 8' : 'The same')), 'likes more'); }
   if ((m = txt.match(/^(\d+) of (\d+) = \?%$/))) return key(m[1] * 100 / m[2]);

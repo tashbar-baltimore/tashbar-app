@@ -42,7 +42,7 @@
     for (var i = 0; i < o.pk; i++) { var c = i % 3, r = Math.floor(i / 3);
       h += '<img src="' + COIN + '" alt="" style="position:absolute;left:' + (33 + c * 5.6) + '%;top:' + (57 + r * 9) + '%;width:5.2%;pointer-events:none">'; }
     h += lab(40.5, 50, o.pk ? 'One year: ' + M(o.pk * o.d) : 'One year: $0');
-    (o.ledger || []).forEach(function (l, k) { h += '<div class="pv-ledger" style="top:' + (55 + k * 6) + '%">' + l + '</div>'; });
+    (o.ledger || []).forEach(function (l, k) { h += '<div class="pv-ledger" style="top:' + (54 + k * 5.5) + '%">' + l + '</div>'; });
     if (o.timeline !== false) { h += '<div style="position:absolute;left:' + TX(0.5) + '%;width:' + (TX(5) - TX(0.5)) + '%;top:89.4%;height:1.2%;background:#5a3308;border-radius:4px;pointer-events:none"></div>';
       TL.forEach(function (t) { var whole = t % 1 === 0, cls = 'pv-tlb' + (whole ? '' : ' hf') + (o.at === t ? ' on' : '');
         h += o.tap ? '<button class="' + cls + '" data-tl="' + t + '" aria-label="' + yrsH(t) + '" style="left:' + TX(t) + '%">' + half(t) + '</button>' : '<div class="' + cls + '" style="left:' + TX(t) + '%">' + half(t) + '</div>'; });
@@ -133,7 +133,7 @@
     { name: 'Level 2: how long', n: 2, gen: function (k) { return [I.stack, I.goal][k](); } },
     { name: 'Level 3: months', n: 2, gen: function (k) { return [I.goal, I.stackM][k](); } }
   ];
-  var checkSet = function () { return [I.stack(), I.tot(), I.goal(), I.rate(), I.stackM(), I.goal()]; };
+  var checkSet = function () { return [I.stack(), I.tot(), I.goal(), I.tot(), I.stackM(), I.goal()]; };
   /* "Watch me" at the counter: each step { line, draw: function } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
@@ -156,6 +156,8 @@
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: interest', run: function (sc) {
     demo(sc, '<em>I = P × r × t</em>.', [
       { draw: function () { bank({ P: 400, d: 10, pk: 0, at: null }); }, line: '$400 in the jar. The bank pays 5% a year.' },
+      { draw: function () { bank({ P: 400, d: 10, pk: 0, at: null }); }, line: 'Interest: the money the bank adds. I is the interest.' },
+      { draw: function () { bank({ P: 400, d: 10, pk: 0, at: null }); }, line: 'P: the money in the jar. r: the percent a year. t: the years.' },
       { draw: function () { bank({ P: 400, d: 10, pk: 2, at: null }); }, line: 'One year: 5% of 400 = $20. Two $10 stacks.' },
       { draw: function () { bank({ P: 400, d: 10, pk: 2, at: 3, ledger: ['3 years', '$20 × 3', '= $60'] }); }, line: 'Three years: the same $20 each year.' },
       { draw: function () { bank({ P: 400, d: 10, pk: 2, at: 3, ledger: ['3 years', '$20 × 3', '= $60'] }); }, line: 'Interest: 20 × 3 = $60. Total: $460.' }]);
@@ -166,7 +168,7 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'The Torah\'s rule', run: function (sc) {
     G4.worked(sc, 'The Torah\'s rule: <em>ribbis</em>.', [Bs('No ribbis'), Bs('Heter iska')],
       ['A Jew may not charge a Jew interest. This is the issur of ribbis. Paying it is forbidden too.',
-       'A heter iska makes the loan a partnership. A rav sets it up. Then a profit is allowed. Ask a rav each time.'], 'No ribbis without a heter iska.');
+       'A rav can set up a heter iska. The lender then shares in the business. Then he may get more back. Ask a rav each time.'], 'No ribbis without a heter iska.');
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Interest, then add P.', true];
     PV.ask(sc, { kind: 'who', say: 'How much is in the account? Who\'s right?', show: tell('$500 at 4% a year for 2 years.'),

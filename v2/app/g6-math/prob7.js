@@ -150,7 +150,7 @@
     { name: 'Level 2: two at once', n: 2, gen: function (k) { return [I.pairs, I.bag][k](); } },
     { name: 'Level 3: about how many', n: 2, gen: function (k) { return [I.pairs, I.expect][k](); } }
   ];
-  var checkSet = function () { return [I.bag(), I.spin(), I.pairs(), I.outs(), I.pairs(), I.expect()]; };
+  var checkSet = function () { return [I.bag(), I.spin(), I.pairs(), I.bag(), I.pairs(), I.expect()]; };
   /* "Watch me" at the booth: each step { line, draw: function } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
