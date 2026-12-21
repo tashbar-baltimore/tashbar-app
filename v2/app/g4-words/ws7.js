@@ -36,8 +36,8 @@ hook: { label: 'Challah day', title: 'Two ways to spell /ch/.', pic: '/pics/ws4-
 hookb: { kind: 'pick', say: 'Which word ends with tch?', show: '<p class="spsent">We often write tch right after a short vowel.</p>', opts: ['snatch', 'reach'], right: 0, n: 'snatch',
  why: '<b>Snatch</b>: short a, then tch.', pay: 'Short vowel, then tch!' },
 teach: [
- { label: 'tch', title: 'Watch me spell <em>kitchen</em>.', parts: ['k', 'i', 'tch', 'e', 'n'], notes: ['/k/. Write <b>k</b>.', 'Short i. Write <b>i</b>.', '/ch/ right after a short vowel. Usually <b>tch</b>.', 'A quick e. Write <b>e</b>.', '/n/. Write <b>n</b>.'], end: 'Short vowel, then tch: kitchen.', we: { w: 'snatch', hint: 'Short a, then tch.' } },
- { label: 'ch', title: 'Now <em>reach</em>.', parts: ['r', 'ea', 'ch'], notes: ['/r/. Write <b>r</b>.', 'Long e. Write <b>ea</b>.', '/ch/ after ea. Write just <b>ch</b>.'], end: 'After a long vowel: ch. Reach.', we: { w: 'choose', hint: 'ch at the start. No t.' } },
+ { label: 'tch', title: 'Watch me spell <em>kitchen</em>.', parts: ['k', 'i', 'tch', 'e', 'n'], notes: ['/k/. Write <b>k</b>.', 'Short i. Write <b>i</b>.', '/ch/ right after a short vowel. Usually <b>tch</b>.', 'Then e. Write <b>e</b>.', '/n/. Write <b>n</b>.'], end: 'Short vowel, then tch: kitchen.', we: { w: 'snatch', hint: 'Short a, then tch.' } },
+ { label: 'ch', title: 'Now <em>reach</em>.', parts: ['r', 'ea', 'ch'], notes: ['/r/. Write <b>r</b>.', 'Long e. Write <b>ea</b>.', '/ch/ after ea. Write just <b>ch</b>.'], end: 'After a long vowel, or two vowel letters like ea or ou, just ch: reach, touch.', we: { w: 'choose', hint: 'ch at the start. No t.' } },
  { label: 'wh, th', title: 'Now <em>width</em>.', parts: ['w', 'i', 'd', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short i. Write <b>i</b>.', '/d/. Write <b>d</b>. Don\u2019t skip it!', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'Spell it w, i, d, th: width. Don\u2019t skip the d!', we: { w: 'thirty', hint: 'Start with th.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "pitcher"? Who\u2019s right?', show: '<p class="spsent">Ima filled the ___ with juice.</p>',

@@ -82,7 +82,7 @@ button{font-family:inherit}
 @keyframes wt-bolt{0%{opacity:.85}12%{opacity:.1}22%{opacity:.6}100%{opacity:0}}
 /* the boy of the crew at the lamp (ch6), who reacts */
 .wt-lamprow{display:flex;align-items:center;gap:10px;margin:0 0 8px}
-.wt-boy{flex:none;width:104px;height:104px;margin:-22px 0 -12px -10px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
+.wt-boy{flex:none;width:100px;height:100px;margin:-6px 0 -14px -10px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
 .wt-boy.go.happy{animation:wt-jump .6s ease-out}.wt-boy.go.sad{animation:wt-shake .5s ease-out}
 @keyframes wt-jump{40%{transform:translateY(-12px) scale(1.08)}}
 @keyframes wt-shake{20%{transform:translateX(-6px) rotate(-6deg)}50%{transform:translateX(6px) rotate(5deg)}80%{transform:translateX(-3px)}}
@@ -99,6 +99,7 @@ button{font-family:inherit}
 .wt-msg{background:#fbf3dc;color:#2a1e08;border-radius:14px;padding:12px 16px 14px;box-shadow:0 6px 0 #c9b582,0 10px 24px rgba(0,0,0,.4);position:relative}
 .wt-from{display:block;font-size:14px;font-weight:700;color:#8a6a1c;letter-spacing:.04em;text-transform:uppercase}
 .wt-msg p{margin:6px 0 0;font-size:26px;line-height:1.55}
+.wt-bank{margin-top:8px;font-size:20px}.wt-bank span{display:inline-block;margin:2px 4px;padding:2px 12px;border-radius:10px;background:#fff;border:2px solid #c9b582;font-weight:700}
 .wt-w,.wt-s{font:inherit;color:inherit;background:none;border:0;padding:1px 2px;margin:0;border-radius:6px;cursor:pointer;line-height:inherit}
 .wt-msg.aim .wt-w{border-bottom:2px dotted #c8a64a}
 .wt-msg.aim .wt-s{display:inline;text-align:left;box-shadow:inset 0 -2px 0 rgba(200,166,74,.6)}

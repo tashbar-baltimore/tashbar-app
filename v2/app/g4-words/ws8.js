@@ -23,10 +23,11 @@ heart: [ ['straight', 'Draw a straight line.'], ['shoe', 'Tie your shoe.'], ['th
 sortSay: 'Sort by the first letters.', sortHint: 'Tap 🔊. Listen to how it starts.',
 /* THE SCENE (WS4, order WS4-1 #8, arrived 2026-12-21): the park sprinkler in summer. He puts each word on the splash pad of how it starts and writes each word on the wet ground. What grows: the pictures of the words come in. */
 scene: { pic: '/pics/ws4-sc-sprinkler.webp', alt: 'A park sprinkler: two boys run through the water past four round splash pads',
- places: [ { x: 13.5, y: 82, w: 22, h: 18 }, { x: 37.5, y: 82, w: 22, h: 18 }, { x: 61.5, y: 82, w: 22, h: 18 } ],
+ places: [ { x: 13.5, y: 81, w: 23, h: 26 }, { x: 37.5, y: 81, w: 23, h: 26 }, { x: 61.5, y: 81, w: 23, h: 26 } ],
  at: { x: 50, y: 64, w: 46 },
  grows: { pieces: ['/pics/ws-w-screw.webp', '/pics/ws-w-straw.webp', '/pics/ws-w-shrub.webp', '/pics/ws-w-throne.webp'], size: 7, n: 10, path: [[38, 5], [70, 5], 0] } },
-today: 'Hear all three letters at the start.',
+today: 'Spell the start: scr, str, spr, spl, shr, thr.',
+notFix: ['stray', 'thrash'],   /* real words: never shown as a misspelling (review 5-13) */
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' }, { name: 'Dovid', pic: '/pics/ws4-pose-dovid-cheer.webp' } ],
 hook: { label: 'The river', title: 'Three letters together at the start.', pic: '/pics/ws4-sc-sprinkler.webp', alt: 'Two boys run through a park sprinkler',

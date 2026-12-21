@@ -1700,7 +1700,7 @@
         else PV.next('Finish', fin); }
       else if (which === 'A') PV.next('Try a new set', function () { run(makeSet(), 'B'); });
       else if (which === 'B') PV.next('Learn it again', function () { PV.reteach(sc, function () { run(makeSet(), 'C'); }); });
-      else { PV.log.stuck = true; PV.next('Finish', function () { done(1); }); }   /* still not yet: his teacher sees it (TEACH-PRACTICE-DEEPEN F7) */
+      else { PV.log.stuck = true; if (window.TLS && TLS.note) TLS.note('stuck', {}); PV.next('Finish', function () { done(1); }); }   /* still not yet: his teacher sees it (TEACH-PRACTICE-DEEPEN F7) */
     };
     run(makeSet(), 'A');
   };

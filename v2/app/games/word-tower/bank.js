@@ -12,35 +12,36 @@
 (function () {
   var L = [
     /* Reading Level 1 (r1-1..r1-3, seat RD): GAME6 2026-12-21. Every word he reads is taught by the end of Word Study Level 1 (check-read.js ok(), n = 16.5), a heart word (the, they) or a name; sentences at most 6 words, a message at most 12 words. */
+    /* review GAME6-ART-2: the wrong lanterns come from the message in the wrong role, so looks alone do not find the answer */
     { id: 'R1-1', skill: 'RDG.L01.01', lesson: 'reading/r1-1', name: 'Who and what', items: [
       ['word','Dov has a big red bag.','Who has the bag? Tap the name.',['Dov'],'<b>Dov</b> has the bag. Dov is the who.'],
       ['word','Avi pets the cat. The cat naps.','What naps? Tap it.',['cat'],'The <b>cat</b> naps. The cat is the what.'],
-      ['pick','Ima has a hot pot.','What does Ima have?',['a hot pot','a red hat','a big dog'],'Ima has <b>a hot pot</b>.'],
+      ['pick','Ima has a hot pot.','What does Ima have?',['a hot pot','Ima','has'],'Ima has <b>a hot pot</b>.'],
       ['word','Eli hops on the rug.','What does Eli do? Tap it.',['hops'],'Eli <b>hops</b>. That is what he does.'],
-      ['pick','Dov and Eli dig. They make a pit.','Who digs?',['Dov and Eli','Avi and Chaim','Abba and Ima'],'<b>Dov and Eli</b> dig.'],
+      ['pick','Dov and Eli dig. They make a pit.','Who digs?',['Dov and Eli','a pit','dig'],'<b>Dov and Eli</b> dig.'],
       ['word','The dog runs to Zeidy. He pets it.','Who does the dog run to? Tap the name.',['Zeidy'],'The dog runs to <b>Zeidy</b>.'],
-      ['pick','Chaim has a kite. It is up high.','What does Chaim have?',['a kite','a cake','a box'],'Chaim has <b>a kite</b>.'],
+      ['pick','Chaim has a kite. It is up high.','What does Chaim have?',['a kite','Chaim','up high'],'Chaim has <b>a kite</b>.'],
       ['word','Avi gets a fish. He feeds it.','What does Avi feed? Tap it.',['fish'],'Avi gets a <b>fish</b>. He feeds it.']
     ] },
     { id: 'R1-2', skill: 'RDG.L01.02', lesson: 'reading/r1-2', name: 'The spot and the time', items: [
       ['word','Avi is in the yard. He digs.','What spot is Avi in? Tap it.',['yard'],'Avi is in the <b>yard</b>. That is the spot.'],
       ['pick','At night, Dov is in bed.','When is it?',['at night','in bed','at the shul'],'It is <b>at night</b>. In bed is the spot.'],
-      ['word','The sun is up. Abba runs to shul.','What spot does Abba run to? Tap it.',['shul'],'Abba goes to <b>shul</b>. That is the spot.'],
+      ['word','The sun is up. Abba runs to shul.','What spot does Abba run to? Tap it.',['shul'],'Abba runs to <b>shul</b>. That is the spot.'],
       ['word','It is time for Mincha. Avi runs.','What time is it? Tap it.',['Mincha'],'It is time for <b>Mincha</b>. That is the time.'],
       ['pick','Zeidy is at home. It is lunch time.','When is it?',['lunch time','at home','night time'],'It is <b>lunch time</b>. At home is the spot.'],
       ['word','Eli naps on the deck.','What spot does Eli nap on? Tap it.',['deck'],'Eli naps on the <b>deck</b>. That is the spot.'],
       ['pick','It is dark now. Dov is at home.','What spot is Dov in?',['at home','in shul','in the yard'],'Dov is <b>at home</b>. Dark tells the time.'],
       ['pick','The sun is up. Avi gets up.','When does Avi get up?',['when the sun is up','when the moon is up','when Ima naps'],'Avi gets up <b>when the sun is up</b>.']
     ] },
-    { id: 'R1-3', skill: 'RDG.L01.03', lesson: 'reading/r1-3', name: 'Use the bank words', items: [
+    { id: 'R1-3', skill: 'RDG.L01.03', lesson: 'reading/r1-3', name: 'Use the bank words', bank: ['pond', 'duck', 'net', 'fish'], items: [
       ['pick','Avi swims in the ___. It is wet.','Which bank word fits?',['pond','duck','net'],'Avi swims in the <b>pond</b>.'],
       ['pick','A ___ swims in the pond. It quacks.','Which bank word fits?',['duck','net','pond'],'A <b>duck</b> swims in the pond. It quacks.'],
       ['word','Avi has a net. He gets a fish!','What does Avi get? Tap the bank word.',['fish'],'He gets a <b>fish</b>.'],
-      ['pick','Avi dips the ___ in. It gets wet.','Which bank word fits?',['net','pond','duck'],'Avi dips the <b>net</b> in.'],
+      ['pick','Avi dips the ___ in the pond.','Which bank word fits?',['net','duck','pond'],'Avi dips the <b>net</b> in the pond.'],
       ['pick','Avi lets the ___ swim off.','Which bank word fits?',['fish','net','pond'],'Avi lets the <b>fish</b> swim off. A net can not swim.'],
-      ['word','The duck quacks at Zeidy. Zeidy grins.','Who quacks at Zeidy? Tap the bank word.',['duck'],'The <b>duck</b> quacks at Zeidy.'],
-      ['pick','They sit by the ___. They see ducks.','Which bank word fits?',['pond','fish','net'],'They sit by the <b>pond</b>.'],
-      ['pick','Avi waves to the ducks. Then they go home.','Which bank word is in it?',['ducks','pond','net'],'It says: Avi waves to the <b>ducks</b>.']
+      ['word','The duck quacks at Zeidy. Zeidy grins.','What quacks at Zeidy? Tap the bank word.',['duck'],'The <b>duck</b> quacks at Zeidy.'],
+      ['pick','They sit by the ___. Ducks swim in it.','Which bank word fits?',['pond','fish','net'],'They sit by the <b>pond</b>.'],
+      ['pick','Avi waves to the duck. It swims off.','Which bank word is in it?',['duck','pond','net'],'It says: Avi waves to the <b>duck</b>.']
     ] },
     { id: 'R3-1', skill: 'RDG.L03.01', lesson: 'reading/r3-1', name: 'Who, what, where, when', items: [
       ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. Winter tells the time of year.'],
@@ -83,13 +84,13 @@
       ['line', 'A drop lands on Eli\'s kippah. They all laugh. The soup is hot.', 'I think they are happy. Tap the reason.', 'They all laugh.', 'Happy: <b>they all laugh</b>.']
     ] },
     { id: 'R3-5', skill: 'RDG.L03.05', lesson: 'reading/r3-5', name: 'The message', items: [
-      ['pick', 'Eli says, “Do not blame Hop yet. We do not know.”', 'What is the message?', ['Do not blame before you know.', 'A tooth can get stuck in jam.', 'Bunnies like toast.'], 'The lesson for all of us: <b>do not blame before you know</b>.'],
+      ['pick', 'Eli says, “Do not blame Hop yet. We do not know.”', 'What is the message?', ['Do not blame before you know.', 'A tooth can get stuck in jam.', 'Eli talks about Hop.'], 'The lesson for all of us: <b>do not blame before you know</b>.'],
       ['pick', 'Shmuli shares his ball with a new boy. Now they play together.', 'What is the message?', ['Sharing makes friends.', 'A ball is round and red.', 'The new boy is tall.'], 'The lesson: <b>sharing makes friends</b>.'],
       ['pick', 'Dovid works on his letters every day. At last, he writes well.', 'What is the message?', ['Keep trying, and you get better.', 'Letters have lines, and pens have ink.', 'Dovid writes his letters every day.'], 'The lesson: <b>keep trying, and you get better</b>.'],
       ['pick', '', 'Where do you often find the message?', ['in what someone learns at the end', 'in the very first word of the story', 'in the names of the people'], 'Look at <b>what someone learns at the end</b>.'],
       ['line', 'Shmuli grins. He is glad he did not blame Hop. Hop gets a pat.', 'Tap what Shmuli learns.', 'He is glad he did not blame Hop.', 'He learns: <b>he is glad he did not blame Hop</b>.'],
       ['pick', 'Avi is rude to Chaim. Later he says sorry. Chaim smiles.', 'What is the message?', ['Saying sorry can fix things.', 'Chaim smiles at the very end.', 'Avi talks to Chaim two times.'], 'The lesson: <b>saying sorry can fix things</b>.'],
-      ['pick', '', 'A message fits...', ['all of us', 'only Shmuli', 'only bunnies'], 'A message is a lesson for <b>all of us</b>.'],
+      ['pick', '', 'Who is a message for?', ['all of us', 'only Shmuli', 'only bunnies'], 'A message is a lesson for <b>all of us</b>.'],
       ['pick', 'Eli helps an old man with his bags. The man thanks him.', 'What is the message?', ['Helping others is good.', 'The old man has a lot of bags.', 'The man thanks Eli for it.'], 'The lesson: <b>helping others is good</b>.']
     ] },
     { id: 'R4-1', skill: 'RDG.L04.01', lesson: 'reading/r4-1', name: 'Prove it', items: [

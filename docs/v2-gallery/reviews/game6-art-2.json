@@ -1,0 +1,94 @@
+{
+ "batch": "GAME6-ART-2 (The Word Tower: painted cut-outs placed, Reading Level 1 floors R1-1..R1-3, R3-5 lantern lengths)",
+ "reviewer": "fresh agent (built none of The Word Tower, the R1 lessons or the cut-outs)",
+ "date": "2026-12-21",
+ "kind": "game review (GREAT-GAMES, all 11, number scores) + words + feel + lesson-to-floor pairs + every answer of R1-1, R1-2, R1-3 and R3-5 by hand",
+ "version": "6b756f1e6",
+ "how": "node v2/tests/word-tower.js: 0 fails (22 floors, 176 messages, every key right and every other choice wrong; R4-1 night at 1366 with 2 misses; R1-2 at 390; R1-1 at 1366). node docs/v2-all/program/game-mistakes.js word-tower: clean. Served the built copy and played with Playwright, a full night each with 2 misses (How to do it opened on the first): R1-1 at 1366 and 390, R1-2 at 1366, R1-3 at 1366 and 390, R3-5 at 1366; 0 page errors; looked at message, miss, How to do it, right (trick), payoff and end screens (scale 1) and the tower map. Read r1-1.js, r1-2.js, r1-3.js (skill, teach, warm-up, levels) and every R1-1..R1-3 and R3-5 item in bank.js by hand. Decodability: ran every word of the R1 messages, asks, lanterns and why lines through check-read.js ok() at n = 16.5 with all Word Study Level 1 heart words and names; counted sentence and message lengths.",
+ "result": "Needs work: 2 two-right items in R1-3 (must-fix); words 1; ingredient 11 at 3; pairs R1-1 3 and R1-3 2. R3-5 is fixed (no wrong answers; the right lantern is no longer the longest). The cut-outs are in and read well at 1366.",
+ "scores": {
+  "1 story": 4,
+  "2 suspense": 4,
+  "3 movement": 4,
+  "4 graphics": 4,
+  "5 feel": 4,
+  "6 mistakes": 4,
+  "7 something new": 4,
+  "8 progress": 4,
+  "9 sound": 4,
+  "10 skill is the action": 4,
+  "11 it teaches": 3
+ },
+ "why_scores": {
+  "1 story": "Unchanged and still holds: the opening says the radio is broken and why the lines must be read right; the crew line ties each message to the danger; the night ends with the boat at the dock and the bell at sunset.",
+  "2 suspense": "The last 3 messages are 'The rocks!' with the boss music and heavier storm; the chart shows the boat nearing the rocks. No timer on the learner.",
+  "3 movement": "Rain, swell, beam swinging onto each pick, the boat moving on the chart, the crew and Reb Shimon cut-outs reacting (pointing, cheering, ducking).",
+  "4 graphics": "All painted: the B5 lighthouse paintings plus the new cut-outs. At 1366 the workboat on the chart and Reb Shimon at the dock are clear and grow the scene (Reb Shimon cheers on a run). Weak spots, not below 4: the crew boys beside the message are small (about 60 px at 1366, about 40 px at 390) and their heads are cut off at the card's top edge when they cheer (r11-right at 1366); at 390 the workboat on the thin chart is tiny and Reb Shimon is not shown; the payoff painting's boat at the dock is a white boat, not the orange workboat on the chart.",
+  "5 feel": "Instant judge, bell, lamp flare / sweep / bell-ring tricks that change, beam lands on the pick, streak names. Holds 4.",
+  "6 mistakes": "A miss: thunder and splash, the crew ducks, the streak goes, the boat is pushed back half a step, his pick goes dim, quieter than a right, and he finds the answer himself on the same message. 10 wrong is slower and further from the dock than 10 right.",
+  "7 something new": "Storm, fog and two-boat nights take turns; R1-1 storm, R1-2 fog, R1-3 two boats (Captain Turner).",
+  "8 progress": "Stars per floor, 'N of 22 boats brought home', saved in localStorage, money jar preview from the stage. The tower map is a scrolling list of floor buttons (the R1 floors are at the bottom, below the fold at 1366), not a tower; it holds 4 but is the plainest screen in the game.",
+  "9 sound": "Rain bed, play and boss music, bell, crystal, thunder and splash, horn and summit jingle, mute always there; message and question spoken.",
+  "10 skill is the action": "He aims the beam at the word or sentence that answers or lights the lantern that answers; every round needs reading. Held at 4, but on R1-1 three of eight picks can be matched by looks (see pairs) and on R1-3 there is no bank on screen.",
+  "11 it teaches": "Each floor opens at its lesson's skill code and the why line shows after he finds the right one. But (a) the same mistake twice never sends him back to the lesson's teaching: a boy can miss every message and still finish the night with 1 star; (b) the miss line is the same generic line for every item ('A wave! That lantern was not it.'), never why; (c) at 1366 the why after a miss-then-right is in a 1.6 s banner and is not spoken, so a first grader cannot read it in time; (d) a floor is 8 fixed messages of its own skill with no mixing of the earlier floors (R1-2 and R1-3 bring back no who/what)."
+ },
+ "words": {
+  "score": 1,
+  "why": "Plain-words rule: every line a boy sees must say exactly what to do in the plainest words, no figures of speech, nothing silly. Several praise, crew and question lines break it; for a Grade 1 reader the crew bubble lines are also not spoken and not readable (e.g. 'message' is two beats).",
+  "lines_to_fix": [
+   "game.js STREAKN: 'On fire!', 'Unstoppable!', 'Lighthouse hero!' and the big trick 'Lighthouse legend!': figures of speech / grown-up words. Plain: '3 right in a row!', '6 right in a row!'.",
+   "game.js CREW: 'Aim true!' (twice) and 'The wind pushes them off course.' (idiom). Plain: 'Tap the right one!', 'The wind pushes the boat.'",
+   "game.js BOY.right: 'Bring her in!' and 'I see her lights!': 'her' for the boat is not clear to a young reader. Plain: 'The boat is closer!'",
+   "game.js title: 'A storm on the bay. Read right, and light the way home.' (wordplay). Plain: 'A storm! Read each message. Help the boat get home.'",
+   "game.js show(): 'A wave! The light found the wrong word.' (the light did not find anything; he tapped it). Plain: 'That word does not answer it. Try again.'",
+   "End card (stage S.finish): '6 on the Messages' does not say anything a boy understands. Plain: '6 messages'.",
+   "bank.js R1-3: 'Which bank word fits?' and 'Tap the bank word.' (items 1-8): there is no bank on the screen, so the boy cannot know what a bank word is here.",
+   "bank.js R1-3 item 6: 'Who quacks at Zeidy?': r1-1 just taught that who is a person; use 'What quacks at Zeidy?'.",
+   "bank.js R1-2 item 3 why: 'Abba goes to shul.': the message says runs, and 'goes' is not a Level 1 word. Use 'Abba runs to shul.'.",
+   "bank.js R3-5 item 7 ask: 'A message fits...': unclear. Plain: 'Who is a message for?'.",
+   "bank.js R3-5 item 1 lantern: 'Bunnies like toast.': a silly line. Use a true detail from the message that is not a lesson, e.g. 'Eli talks about Hop.'."
+  ]
+ },
+ "feel": {
+  "score": 4,
+  "why": "A real place and job, the world reacts to every tap, tricks change, the miss stops the fun for a moment. At Khan Academy Kids level at 1366. It slips toward a matching game on R1-1's picks, whose wrong lanterns are not in the message (see pairs), and R1-3 without a bank on screen is plain fill-in-the-blank."
+ },
+ "pairs": {
+  "r1-1 -> R1-1": {
+   "score": 3,
+   "why": "Right skill (who is the person, what he has or does) on fresh sentences, all words Level 1, sentences at most 6 words, messages at most 8. The 5 'word' items make him find the who or the what among other words. But the 3 picks (items 3, 5, 7: 'Ima has a hot pot.' -> 'a hot pot' / 'a red hat' / 'a big dog') have wrong lanterns that are not in the message, so he finds the right one by matching letters, not by telling who from what. The lesson's own warm-up does it right: its wrong choices come from the same line ('Dov', 'the mat')."
+  },
+  "r1-2 -> R1-2": {
+   "score": 4,
+   "why": "Exactly the skill: the spot and the time, with the good contrast picks the lesson teaches ('At night, Dov is in bed.' -> at night / in bed; lunch time / at home; at home with 'dark now'). All words Level 1 except Mincha (a Hebrew word, allowed as Shacharis is in the lesson) and 'goes' in one why line. Small: 'What spot is Dov in?' with the lantern 'at home' reads 'in at home'; ask 'Where is Dov?'."
+  },
+  "r1-3 -> R1-3": {
+   "score": 2,
+   "why": "The lesson's skill is using a word bank: the bank is shown (nest, eggs, send, mitzvah), he finds bank words in the line and fills in the one that fits. The floor never shows a bank (pond, duck, net, fish are only ever the three lanterns), yet every ask says 'bank word'. The fill-ins do practise 'does it make sense?', but 2 of the 5 have a second word that makes sense (must-fix below). Words are all Level 1; lengths are within 6 / 12."
+  }
+ },
+ "decodability": "Checked with check-read.js ok() at n = 16.5 plus every Level 1 heart word and name: R1-1 0 words flagged; R1-3 0; R1-2 'Mincha' (Hebrew word, fine) and 'goes' (R1-2 item 3 why line; fix it). No sentence over 6 words, no message over 12. The game's own lines around the message (crew bubble, 'Shoshana to the tower', 'Tap the word to aim the light.', 'Message 1 of 8') are not spoken and are above Level 1; the boy does not need them to play, but the crew line he cannot read.",
+ "answers_checked": "By hand, every item: R1-1 8, R1-2 8, R1-3 8, R3-5 8. R1-1: one answer each (note item 8, 'Avi gets a fish. He feeds it.' 'What does Avi feed?': a boy may tap 'it'; the why explains it, not a two-right). R1-2: one answer each. R3-5: one answer each; the right lantern is no longer the longest (items 3, 6, 8 have a true-detail decoy as long or longer).",
+ "wrong_answers": [
+  "R1-3 item 4 (bank.js 39) 'Avi dips the ___ in. It gets wet.' (net / pond / duck): 'Avi dips the duck in. It gets wet.' also makes sense (a duck can be dipped and gets wet), and the message does not say in what. Fix: 'Avi dips the ___ in the pond.' with net / duck / pond: only net fits.",
+  "R1-3 item 7 (bank.js 42) 'They sit by the ___. They see ducks.' (pond / fish / net): 'They sit by the net.' also makes sense. Fix: 'They sit by the ___. Ducks swim in it.' with pond / fish / net: only pond fits."
+ ],
+ "must_fix": [
+  "R1-3 item 4: two words fit (net, duck). Rewrite as above.",
+  "R1-3 item 7: two words fit (pond, net). Rewrite as above."
+ ],
+ "changes_for_scores_under_4": [
+  "Pair R1-3 (2): show the floor's word bank on the message card for every R1-3 message (a bank: ['pond','duck','net','fish'] field in bank.js, drawn as a strip of 4 words above the message), so 'bank word' means something he can see, as in the lesson.",
+  "Words (1): replace the figurative and unclear lines listed in words.lines_to_fix with the plain lines given there (STREAKN, CREW 'Aim true!' and 'off course', BOY 'Bring her in!' / 'I see her lights!', the title line, the word-miss line, '6 on the Messages', R1-3 'Who quacks', R3-5 'A message fits...' and 'Bunnies like toast.').",
+  "Ingredient 11 (3): when he misses a second message on a floor, send him back to the lesson's teaching: end the run with the gold button 'Back to the lesson' that posts a reteach message (half.js) so the lesson opens its teach card for that rule, and the night starts over after it.",
+  "Pair R1-1 (3): give items 3, 5 and 7 wrong lanterns taken from the same message in the wrong role ('Ima has a hot pot.' -> 'a hot pot' / 'Ima' / 'hot'; 'Dov and Eli dig. They make a pit.' -> 'Dov and Eli' / 'a pit' / 'dig'; 'Chaim has a kite.' -> 'a kite' / 'Chaim' / 'up high'), so he must tell who from what."
+ ],
+ "also_seen": [
+  "1366, right answer: the crew cut-out's heads go above the card's top edge and are cut off while they cheer (r11-right).",
+  "390: the crew boys are about 40 px tall and Reb Shimon is not shown; the workboat on the chart is tiny. Consider a larger crew cut-out at 390, since that is where the new art is meant to be seen.",
+  "The payoff painting (ch12) shows a white boat at the dock, not the orange workboat Shoshana from the chart; the end card shows the right picture only if a boy does not look closely.",
+  "At 1366 the why after a miss-then-right stays 1.6 s in an unspoken banner; at 390 it goes in the crew bubble and stays. Speak it on both.",
+  "R1-2 item 7: 'What spot is Dov in?' with 'at home' reads 'in at home'; ask 'Where is Dov?'."
+ ],
+ "screenshots": "/tmp/claude-0/s/908818346272/scratchpad/rev-wt/ (r11-*, r11p-*, r12-*, r13-*, r13p-*, r35-*, map.png; scale 1, not kept in the project)"
+}
