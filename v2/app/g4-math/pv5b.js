@@ -13,11 +13,11 @@
     d10: function () { var n = PV.pick([R(12, 99), R(101, 999), R(1001, 9999)]) * 10; return { kind: 'pad', n: n / 10, max: 7, say: 'What is ' + F(n) + ' ÷ 10?', show: B(F(n) + ' ÷ 10 = <span style="color:#e0452b">?</span>'), short: F(n) + ' ÷ 10',
       why: 'Every digit moves one place right. The ones 0 drops off: <b>' + F(n / 10) + '</b>.' }; },
     times: function () { var d = R(2, 9), two = R(0, 1), k = R(1, two ? 3 : 4), a = d * Math.pow(10, k + (two ? 2 : 1)), b = d * Math.pow(10, k);
-      return G4.shuf({ kind: 'pick', say: 'Top digit: how many times the bottom one?', show: B('the ' + d + ' in ' + F(a)) + '<p style="text-align:center;font-size:22px;margin:4px 0">and</p>' + B('the ' + d + ' in ' + F(b)), opts: [two ? '100 times' : '10 times', two ? '10 times' : '100 times', d + ' times'], right: 0, n: two ? '100 times' : '10 times', short: d + ' in ' + F(a) + ' vs ' + F(b),
+      return G4.shuf({ kind: 'pick', say: 'Top digit: how many times the bottom one?', show: B('the ' + d + ' in ' + F(a)) + '<p style="text-align:center;font-size:22px;margin:4px 0">and</p>' + B('the ' + d + ' in ' + F(b)), opts: [two ? '100 times' : '10 times', two ? '10 times' : '100 times', d + ' times as much'], right: 0, n: two ? '100 times' : '10 times', short: d + ' in ' + F(a) + ' vs ' + F(b),
         why: 'The ' + d + ' in ' + F(a) + ' is ' + (two ? 'two places' : 'one place') + ' left of the ' + d + ' in ' + F(b) + ': <b>' + (two ? '10 × 10 = 100 times' : '10 times') + '</b>.' }); },
     same: function () { for (;;) { var s = String(R(10000, 999999)).split(''), L = s.length, i = R(0, L - 3), two = R(0, 1), j = i + (two ? 2 : 1); s[j] = s[i]; if (s[i] === '0') continue;
         var n = +s.join(''), str = F(n), map = [], c = 0; for (var q = 0; q < str.length; q++) if (str[q] !== ',') map[c++] = q;
-        return G4.shuf({ kind: 'pick', say: 'Red ' + s[i] + ' is how many times blue ' + s[i] + '?', show: B(red(str, [map[i], map[j]], ['#e0452b', '#2c6aad'])), opts: [two ? '100 times' : '10 times', two ? '10 times' : '100 times', 'The same'], right: 0, n: two ? '100 times' : '10 times', short: 'the ' + s[i] + 's in ' + str,
+        return G4.shuf({ kind: 'pick', say: 'Red ' + s[i] + ' is how many times blue ' + s[i] + '?', show: B(red(str, [map[i], map[j]], ['#e0452b', '#2c6aad'])), opts: [two ? '100 times' : '10 times', two ? '10 times' : '100 times', 'The same amount'], right: 0, n: two ? '100 times' : '10 times', short: 'the ' + s[i] + 's in ' + str,
           why: 'The red ' + s[i] + ' is ' + F(+s[i] * Math.pow(10, L - 1 - i)) + '. The blue one is ' + F(+s[j] * Math.pow(10, L - 1 - j)) + ': <b>' + (two ? '100 times' : '10 times') + '</b>.' }); } },
     discs: function (n) { n = n || R(102, 3999); var s = String(n); return { kind: 'discs', n: n * 10, places: 6, start: s.split('').map(Number), say: 'Make it 10 times as much.', short: '10 × ' + F(n), why: '10 times ' + F(n) + ': each disc moves one place left. <b>' + F(n * 10) + '</b>.' }; }
   };
@@ -74,7 +74,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 10 × 305 = 3,500.', show: G4.oopsShow(PIC.dovid, 'Dovid', '3,500 ?'),
-      opts: ['The 0 must move too: 3,050.', 'He should add 10: 315.', 'It should be 30,500.'], right: 0, n: '3,050',
+      opts: ['The 0 must move too: 3,050.', 'He should just add 10: 315.', 'It should be 30,500.'], right: 0, n: '3,050',
       why: 'The 3 goes to the thousands, the 0 to the hundreds, the 5 to the tens: 3,050.', pay: 'Every digit moves!' }, 'learn', function () {
       var it = I.t10(305); it.say = 'Fix it. What is 10 × 305?'; PV.ask(sc, it, 'learn', PV.go);
     });
