@@ -6,7 +6,7 @@
   /* '3/4' -> a stacked fraction; '2 1/4' -> 2 and a stacked 1/4; anything else as it is */
   function num(s) {
     var m = /^(-?\d+ )?(-?\d+)\/(\d+)$/.exec(String(s));
-    if (!m) return '<span class="rv-n">' + esc(s) + '</span>';
+    if (!m) return '<span class="rv-dn">' + esc(s) + '</span>';   /* review 10: a decimal sits on the line, so the full stop after it stays a full stop */
     return '<span class="rv-n">' + (m[1] ? '<span class="rv-w">' + esc(m[1].trim()) + '</span>' : '') + '<span class="rv-f"><span>' + esc(m[2]) + '</span><span>' + esc(m[3]) + '</span></span></span>';
   }
   var NUM = '\\(?\u2212?(?:(?:\\d+ )?\\d+\\/\\d+|\\d*\\.\\d+|\\d+)\\)?';   /* a number below zero keeps its minus and brackets: (−3/4) */
@@ -29,7 +29,7 @@
     W13: ['0 is in the middle. Below zero is to the left.', 'Plus: go right. Plus a negative: go left.', 'Different signs: take the smaller size away. The bigger size gives the sign.', 'Take away a number: add its opposite. 4 − (−2) = 4 + 2.'],
     W14: ['The sign first.', 'Same signs: positive. Different signs: negative.', 'Then times or divide the sizes.', 'Example: −4 × 3 = −12. −4 × (−3) = 12.'],
     W15: ['Same rules with decimals and fractions.', 'Different signs: take the smaller size away. The bigger size gives the sign.', 'Example: −2.5 + 4 = 1.5.', 'Take away a number: add its opposite.'],
-    W16: ['The sign first: same signs plus, different signs negative.', 'Then times or divide the sizes.', 'To divide by a fraction, flip it, then multiply.', 'Example: −1/2 × (−4) = 2.'],
+    W16: ['The sign first: same signs plus, different signs minus.', 'Then times or divide the sizes.', 'To divide by a fraction, flip it, then multiply.', 'Example: −1/2 × (−4) = 2.'],
     W4: ['The bottom says the size of the parts.', 'Add or take away the tops only.', 'Example: the bottom stays the same: 2/5 + 1/5 = 3/5.', 'More than the bottom? That is 1 whole and some more.']
   };
   /* review 2 (ingredient 11): the same mistake twice: the teaching for THAT mistake, in the lesson's own words, then this rope worked out */
@@ -105,7 +105,8 @@
     'W0:whole': ['Tenths and hundredths are less than 1 whole.', 'Write 0, the point, then the digits.'],
     'W0:cents': ['Cents take 2 places after the point.', '5 cents = $0.05.'],
     'W0:dollars': ['Dollars go before the point. Cents go after it.', '45 cents = $0.45.'],
-    'W0:swap': ['Dollars go before the point. Cents go after it.', '2 dollars 5 cents = $2.05.'],
+    'W0:hswap': ['The tenths digit comes first after the point.', '81 hundredths = 8 tenths and 1 hundredth = 0.81.'],
+    'W0:swap': ['Write the cents digits in order.', '4 dollars 25 cents = $4.25.'],
     'W0:tcount': ['Start at 0. Count the parts one by one.', '7 tenths: 0.1, 0.2 ... 0.7.'],
     'W9:count3': ['Count the places after the point in both.', '1.5 × 0.3: 1 + 1 = 2 places.'],
     'W9:point3': ['The point goes straight up into the answer.', '4.8 ÷ 4 = 1.2.'],
@@ -114,6 +115,17 @@
     'W16:point': ['Move both points the same, then divide.', '−1.2 ÷ 0.3 = −12 ÷ 3 = −4.'],
     'W16:count': ['Count the jumps from 0.', '3 × (−0.5): −0.5, −1, −1.5.'],
     'W15:half': ['Make the bottoms the same first.', '1/2 = 2/4. Then add the fourths.'],
+    'W9:tenx': ['Times 10: every part gets 10 times bigger.', '0.45 × 10 = 45 tenths = 4.5.'],
+    'W9:tcount': ['Multiply the tenths.', '1.5 × 3: 15 × 3 = 45 tenths = 4.5.'],
+    'W9:jump': ['Make the jumps from 0. Count them.', '0.4 × 3: 0.4, 0.8, 1.2.'],
+    'W9:add': ['Times means jumps, not adding.', '0.4 × 3: 3 jumps of 0.4 = 1.2.'],
+    'W10:part': ['Cut the rope into 10 parts.', '0.3 × 0.2: take 3 of the 10 parts.'],
+    'W10:end': ['Count the parts from 0.', '0.3 × 0.2: 3 parts from 0.'],
+    'W10:halves': ['Count the halves up to the number.', '3 has 6 halves. 3 ÷ 0.5 = 6.'],
+    'W10:tcount': ['Multiply the tenths.', '0.4 × 3: 4 × 3 = 12 tenths = 1.2.'],
+    'W8:count': ['Line up the points.', 'Add the tenths, then the wholes.', '1.4 + 2.3: 4 + 3 = 7 tenths, 1 + 2 = 3. So 3.7.'],
+    'W10:count3': ['Tenths times tenths are hundredths: 2 places.', '0.3 × 0.2 = 0.06, not 0.006.'],
+    'W11:count': ['Percent is out of 100.', 'Make the bottom 100: 3/4 = 75/100 = 75%.'],
     'W9:share': ['Share it in equal jumps.', 'Check: the number of jumps × the jump = the start.'],
     'W5:bottoms': ['Never add the bottoms.', 'Count by each bottom to find one they share. Change both. Add the tops.'],
     'W5:one': ['Change BOTH fractions to the same bottom.', 'Then add or take away the tops.'],

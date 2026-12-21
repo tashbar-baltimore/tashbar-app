@@ -76,13 +76,24 @@ module.exports = async function (browser) {
           return { off: Math.hypot(ex - tx, ey - ty), on: document.querySelector('#aim').classList.contains('on'), box: a.width > 20 }; }, sel);
         if (!bm.on || !bm.box || bm.off > 25) out.fails.push('Word Tower ' + tag + ': the beam did not land on his pick (' + JSON.stringify(bm) + ')');
         if (miss) {
-          missed++; await pg.waitForSelector('.gk-miss', { timeout: 5000 }); await pg.waitForTimeout(400); await shot('miss');
+          missed++;
+          if (missed >= 2) {   /* review GAME6-ART-2: the second miss on a floor opens How to do it by itself (from a lesson, with "Back to the lesson") */
+            await pg.waitForSelector('.wt-why', { timeout: 5000 }).catch(() => out.fails.push('Word Tower ' + tag + ': the second miss did not open How to do it'));
+            const bk = await pg.evaluate(() => !!document.querySelector('#wt-back')), fromL = /from=lesson/.test(pg.url());
+            if (bk !== fromL) out.fails.push('Word Tower ' + tag + ': "Back to the lesson" on the second miss ' + (fromL ? 'missing' : 'shown outside a lesson'));
+            if (missed === 2) await shot('teach');
+            await pg.click('.wt-why .wt-gold').catch(() => {}); await pg.waitForTimeout(300);
+            const same2 = await pg.evaluate(() => window.__tower.state().cur);
+            if (same2.i !== st.cur.i || same2.seq !== st.cur.seq) out.fails.push('Word Tower ' + tag + ': after the teaching the same message did not stay');
+            seen++; continue;
+          }
+          await pg.waitForSelector('.gk-miss', { timeout: 5000 }); await pg.waitForTimeout(400); await shot('miss');
           const zs = await pg.evaluate(() => window.__tower.state()); if (zs.zoom || zs.pops) out.fails.push('Word Tower ' + tag + ': a miss got a zoom or a trick name (ZOOM-AND-TRICKS)');
           const sm = await pg.evaluate(s => ({ shown: !!document.querySelector('.wt-show, .wt-ok'), dim: document.querySelector(s).disabled, moved: [document.documentElement, document.body, document.querySelector('#ui'), document.querySelector('.wt-play')].some(e => e && (e.scrollLeft || e.scrollTop)) }), sel);
           if (sm.moved) out.fails.push('Word Tower ' + tag + ': the scene scrolled away on a miss');
           if (sm.shown) out.fails.push('Word Tower ' + tag + ': a miss showed the answer');
           if (!sm.dim) out.fails.push('Word Tower ' + tag + ': his wrong pick is not dimmed');
-          const how = await pg.$('.gk-miss .gk-how'); if (how && missed === 1) { await how.click(); await pg.waitForSelector('.wt-why'); await shot('how'); await pg.click('.wt-why button'); }
+          const how = await pg.$('.gk-miss .gk-how'); if (how && missed === 1) { await how.click(); await pg.waitForSelector('.wt-why'); await shot('how'); await pg.click('.wt-why .wt-gold'); }
           else await pg.click('.gk-miss .gk-gotit');
           await pg.waitForTimeout(300);
           const same = await pg.evaluate(() => window.__tower.state().cur);

@@ -105,16 +105,20 @@
   /* the people of a stop: Rebbe Adler beside the card (his pose says what is happening), the bunk on the trail at the bottom (one step a
      job: a miss walks them back), and the cable car: gliding on the peak; at dusk it comes in job by job (the last car home) */
   function cast(l) {
-    var car = l.place === 'peak' ? ' glide' : l.place === 'dusk' ? ' come' : '';
-    return (car ? '<img class="cc-car' + car + '" src="' + CAR + '" alt="A red cable car on its cable">' : '') +
+    /* rev2 suspense: in every stop a car comes in on the cable on the last 3 jobs, one step a right answer (at dusk, over the whole stop) */
+    return (l.place === 'peak' ? '<img class="cc-car glide" src="' + CAR + '" alt="A red cable car on its cable">' : '') +
+      '<img class="cc-car come" src="' + CAR + '" alt="The cable car comes in on its cable">' +
       '<img class="cc-rebbe" src="' + REBBE.watch[0] + '" alt="' + esc(REBBE.watch[1]) + '">' +
       '<div class="cc-walk"><img src="' + WALK + '" alt="Yossi, Shloimy and Baruch walk along the trail"></div>';
   }
   function pose(k) { var r = $('.cc-rebbe'); if (!r || r.dataset.p === k) return; r.dataset.p = k; r.src = REBBE[k][0]; r.alt = REBBE[k][1]; r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); }
-  function walk() { var root = $('.cc-root'); if (!root || !R) return; var p = Math.min(1, R.done / R.lv.jobs); root.style.setProperty('--cc-p', p.toFixed(3)); }
+  var RUSH = 3;
+  function walk() { var root = $('.cc-root'); if (!root || !R) return; var p = Math.min(1, R.done / R.lv.jobs), q = R.lv.boss ? p : Math.max(0, R.done - (R.lv.jobs - RUSH)) / RUSH;
+    root.style.setProperty('--cc-p', p.toFixed(3)); root.style.setProperty('--cc-q', Math.min(1, q).toFixed(3)); }
   function trail() {
     var l = R.lv, h = ''; for (var i = 0; i < l.jobs; i++) h += '<i class="' + (i < R.done ? 'on' : '') + (i === R.done ? ' here' : '') + '"></i>';
     return '<div class="cc-trail"><b>' + esc(l.name) + '</b><span class="cc-dots" role="img" aria-label="' + R.done + ' of ' + l.jobs + ' jobs done">' + h + '<em class="cc-flag"></em></span>' +
+      (R.rush && R.done < l.jobs ? '<em class="cc-left">The car: ' + (l.jobs - R.done) + ' more</em>' : '') +
       (R.path.length > 1 ? '<small>Stop ' + (R.pi + 1) + ' of ' + R.path.length + '</small>' : '') + '</div>';
   }
   function redrawTrail() { var t = $('.cc-trail'); if (t) t.outerHTML = trail(); walk(); }
@@ -168,7 +172,10 @@
     var l = R.lv; if (R.done >= l.jobs) return stopDone();
     cur = B.make(l.id, R.done); typed = ''; seq++; S.item(); R.tJob = Date.now();
     var m = $('.cc-main'); m.innerHTML = jobHtml(cur); S.wire(); pose(/^(set|later|read|long)$/.test(cur.kind) ? 'watch' : 'think');
-    if (l.boss) { var dk = R.done / l.jobs; $('.cc-light').style.opacity = String(0.55 + dk * 0.4); if (l.jobs - R.done <= 3) document.querySelector('.cc-root').classList.add('rush'); }
+    if (l.boss) { var dk = R.done / l.jobs; $('.cc-light').style.opacity = String(0.55 + dk * 0.4); }
+    if (l.jobs - R.done <= RUSH && !R.rush) {   /* the last stretch of every stop: the car is coming (no timer: it comes one step a right answer) */
+      R.rush = true; document.querySelector('.cc-root').classList.add('rush'); redrawTrail();
+      if (!l.boss) { S.banner('<b>The car is coming!</b>'); K.music.play('game-music-boss'); K.sound('game-sfx-glide', 0.5); } }
     var svg = $('.cc-card .cc-watch');
     if (cur.kind === 'set' || cur.kind === 'later') {
       var st = tot(cur.sh, cur.sm); watch = wire(svg, st, cur.kind === 'later' ? function () { arc(svg, st, st + watch.u); } : null, cur.kind === 'later');
@@ -198,6 +205,7 @@
       if (watch) { $('.cc-card .cc-watch').classList.add('ok'); }
       $('.cc-card').classList.add('ok');
       R.done++; redrawTrail(); pose('yes'); K.sound('game-sfx-step', 0.5);
+      var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }   /* rev2 6: the boys jump on a right answer */
       if (first && quick) zoom();
       setTimeout(next, first && quick ? 1500 : 1100);
     } else {
@@ -259,7 +267,7 @@
       var n = R.path[R.pi + 1], d = document.createElement('div'); d.className = 'cc-move';
       d.innerHTML = '<img src="' + P[n.place][0] + '" alt="' + esc(P[n.place][1]) + '" style="object-position:' + P[n.place][2] + '"><div class="cc-mwalk"><img src="' + WALK + '" alt="The bunk walks on to the next stop"></div><div class="cc-mbox"><p>' + esc(l.name) + ': done!</p><h2>Next: ' + esc(n.name) + '</h2><button type="button" class="st-go">Go on</button></div>';
       document.body.appendChild(d);
-      d.querySelector('.st-go').onclick = function () { d.remove(); R.pi++; R.lv = n; R.done = 0; R.slips = {}; screen(); K.music.play(n.boss ? 'game-music-boss' : 'game-music-play'); next(); };
+      d.querySelector('.st-go').onclick = function () { d.remove(); R.pi++; R.lv = n; R.done = 0; R.slips = {}; R.rush = false; screen(); K.music.play(n.boss ? 'game-music-boss' : 'game-music-play'); next(); };
       return;
     }
     var last = R.lv, line = last.boss ? 'We made the last cable car! What a trip!' : 'Right on time. Well done!';

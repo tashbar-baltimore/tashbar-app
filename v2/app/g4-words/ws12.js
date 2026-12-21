@@ -26,10 +26,10 @@ heart: [ ['island', 'We sailed to a small island.'], ['listen', 'Listen to the r
 sortSay: 'Sort by the silent letter.', sortHint: 'Tap 🔊. Which letter is silent?',
 /* THE SCENE (WS4, order WS4-1 #12, arrived 2026-12-21): the sofer at his desk. He puts each word on the parchment by its silent letters and writes each word on the parchment below. What grows: the pictures of the words come in. */
 scene: { pic: '/pics/ws4-sc-sofer-desk.webp', alt: 'A sofer at his slanted desk with a big blank parchment; a red-haired boy watches',
- places: [ { x: 52, y: 52, w: 14, h: 16 }, { x: 68, y: 52, w: 14, h: 16 }, { x: 84, y: 52, w: 14, h: 16 } ],
+ places: [ { x: 50, y: 52, w: 17, h: 18 }, { x: 67.5, y: 52, w: 17, h: 18 }, { x: 85, y: 52, w: 17, h: 18 } ],
  at: { x: 58, y: 76, w: 40 },
  grows: { pieces: ['/pics/ws-w-knot.webp', '/pics/ws-w-knife.webp', '/pics/ws-w-lamb.webp', '/pics/ws-w-scroll.webp'], size: 7, n: 10, path: [[38, 96], [60, 96], 0] } },
-today: 'Some letters are silent.',
+today: 'Write the letter you do not hear.',
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
 hook: { label: 'The barn', title: 'Silent letters.', pic: '/pics/ws4-sc-sofer-desk.webp', alt: 'A sofer and a boy at a desk with blank parchment',

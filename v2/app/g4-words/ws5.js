@@ -21,12 +21,12 @@ warm: [ ['bright', 'The sun is bright.'], ['reply', 'Write a reply.'] ],
 review: [ ['money', 'Put money in the box.'], ['slate', 'The roof is slate.'] ],
 heart: [ ['though', 'It rained, though.'], ['sew', 'Ima can sew a button.'], ['both', 'Both boys came.'] ],
 sortSay: 'Sort by the long o spelling.', sortHint: 'Tap 🔊. Is it o_e, oa, ow, or o alone?',
-/* THE SCENE (WS4, order WS4-1 #5, arrived 2026-12-21): moving day on Glen Avenue. He puts each word on the truck shelf of its long o spelling and writes each word on the big box by the ramp. What grows: the pictures of the words come in. */
+/* THE SCENE (WS4, order WS4-1 #5, arrived 2026-12-21): moving day on Glen Avenue. He puts each word on the truck shelf of its long o spelling and writes each word on the boxes by the ramp. What grows: the pictures of the words come in. */
 scene: { pic: '/pics/ws4-sc-moving-truck.webp', alt: 'Moving day: two boys carry a box to a truck with three empty shelves',
  places: [ { x: 77, y: 14, w: 26, h: 12 }, { x: 77, y: 30, w: 26, h: 12 }, { x: 77, y: 44, w: 26, h: 11 } ],
- at: { x: 74, y: 77, w: 22 },
+ at: { x: 80, y: 72, w: 32 },
  grows: { pieces: ['/pics/ws-w-mole.webp', '/pics/ws-w-scroll.webp', '/pics/ws-w-cone.webp', '/pics/ws-w-coat.webp', '/pics/ws-w-rope.webp'], size: 7, n: 10, path: [[18, 95], [55, 95], 0] } },
-today: 'Long o has many spellings.',
+today: 'Spell long o: oa, ow, o_e or just o.',
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp' } ],
 hook: { label: 'Snow peak', title: 'Long o, many ways.', pic: '/pics/ws4-sc-moving-truck.webp', alt: 'Two boys carry a box to a moving truck',
@@ -38,7 +38,7 @@ hookb: { kind: 'pick', say: 'Which word says long o?', show: '<p class="spsent">
 teach: [
  { label: 'oa', title: 'Watch me spell <em>groan</em>.', parts: ['g', 'r', 'oa', 'n'], notes: ['/g/. Write <b>g</b>.', '/r/. Write <b>r</b>.', 'Long o in the middle. Here it is <b>oa</b>.', '/n/. Write <b>n</b>.'], end: 'The oa is often in the middle: groan, load, coach.', we: { w: 'coach', hint: 'Long o in the middle: oa.' } },
  { label: 'ow', title: 'Now <em>flow</em>.', parts: ['f', 'l', 'ow'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Long o at the end. Here it is <b>ow</b>.'], end: 'The ow is often at the end: flow, mows.', we: { w: 'mows', hint: 'ow, then s, like flow.' } },
- { label: 'o + ld', title: 'Now <em>mold</em>.', parts: ['m', 'o', 'l', 'd'], notes: ['/m/. Write <b>m</b>.', 'Long o, all alone. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/d/. Write <b>d</b>.'], end: 'The letter o before ld and lt says long o: mold, bolt. Most and post do too.', we: { w: 'bolt', hint: 'o before lt says long o.' } },
+ { label: 'o + ld', title: 'Now <em>mold</em>.', parts: ['m', 'o', 'l', 'd'], notes: ['/m/. Write <b>m</b>.', 'Long o, all alone. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/d/. Write <b>d</b>.'], end: 'o before ld, lt, st or ll can say long o: mold, bolt, most, scroll.', we: { w: 'bolt', hint: 'o before lt says long o.' } },
  { label: 'o_e', title: 'Now <em>mole</em>.', parts: ['m', 'o', 'l', 'e'], notes: ['/m/. Write <b>m</b>.', 'Long o. Write <b>o</b>.', '/l/. Write <b>l</b>.', 'Add a silent <b>e</b>. It makes o say its name.'], end: 'o, then l, then silent e: mole.', we: { w: 'sole', hint: 'o, then l, then silent e.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "load"? Who’s right?', show: '<p class="spsent">Help me ___ the van for the trip.</p>',

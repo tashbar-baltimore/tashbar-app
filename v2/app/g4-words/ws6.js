@@ -9,7 +9,7 @@ id: 'g4-ws6', skill: 'I can spell words with prefixes.', builds: 'Unit 1: short 
 say: { unblock: 'un + block', unlock: 'un + lock', unpack: 'un + pack', unsafe: 'un + safe', rewash: 're + wash', refill: 're + fill', retell: 're + tell', redo: 're + do',
  incorrect: 'in + correct', incomplete: 'in + complete', subway: 'sub + way', submarine: 'sub + marine' },
 groups: [
- { bin: 'not, or undo it', tap: 'a prefix that means not or undo', tapSay: 'Tap words whose prefix means not or undo.', words: ['unblock', 'unlock', 'unpack', 'unsafe', 'incorrect', 'incomplete'] },
+ { bin: 'not, undo', tap: 'a prefix that means not or undo', tapSay: 'Tap words whose prefix means not or undo.', words: ['unblock', 'unlock', 'unpack', 'unsafe', 'incorrect', 'incomplete'] },
  { bin: 'again', tap: 'a prefix that means again', tapSay: 'Tap words whose prefix means again.', words: ['rewash', 'refill', 'retell', 'redo'] },
  { bin: 'under', tap: 'a prefix that means under', tapSay: 'Tap words whose prefix means under.', words: ['subway', 'submarine'] }
 ],
@@ -26,7 +26,7 @@ heart: [ ['answer', 'Write the answer.'], ['wrong', 'That answer is wrong.'], ['
 sortSay: 'Sort by what the prefix means.', sortHint: 'Un means not or undo. In means not. Re means again. Sub means under.',
 /* THE SCENE (WS4, order WS4-1 #6, arrived 2026-12-21): the basement workshop. He puts each word on the panel of what its front part means and writes each word on the green mat. What grows: the pictures of the words come in. */
 scene: { pic: '/pics/ws4-sc-basement-lab.webp', alt: 'A basement workshop: a boy in goggles points at five blank panels on a pegboard',
- places: [ { x: 30.5, y: 38, w: 13, h: 22 }, { x: 56.5, y: 38, w: 13, h: 22 }, { x: 83, y: 38, w: 13, h: 22 } ],
+ places: [ { x: 30.5, y: 38, w: 18, h: 22 }, { x: 56.5, y: 38, w: 18, h: 22 }, { x: 82, y: 38, w: 18, h: 22 } ],
  at: { x: 51, y: 87, w: 40 },
  grows: { pieces: ['/pics/ws-w-submarine.webp', '/pics/ws-w-screw.webp', '/pics/ws-w-robot.webp', '/pics/ws-w-radio.webp'], size: 7, n: 10, path: [[60, 96], [96, 96], 0] } },
 today: 'Add a part to the front.',
@@ -39,9 +39,9 @@ hook: { label: 'The locked door', title: 'A part at the front.', pic: '/pics/ws4
 hookb: { kind: 'pick', say: 'Which word means to open with a key?', show: '<p class="spsent">The prefix un means undo.</p>', opts: ['unlock', 'relock'], right: 0, n: 'unlock',
  why: '<b>un</b> + lock: undo the lock. <b>Unlock</b>.', pay: 'The prefix un means undo!' },
 teach: [
- { label: 'un-', title: 'Watch me spell <em>unlock</em>.', parts: ['un', 'l', 'o', 'ck'], notes: ['A part at the front is a prefix. Here: <b>un</b>. It means undo.', '/l/. Write <b>l</b>.', 'Short o. Write <b>o</b>.', '/k/ at the end of a short word, after a short vowel. Usually <b>ck</b>.'], end: 'un + lock: unlock. Lock stays the same.', we: { w: 'unpack', hint: 'un + pack. Keep pack whole.' } },
+ { label: 'un-', title: 'Watch me spell <em>unlock</em>.', parts: ['un', 'l', 'o', 'ck'], notes: ['A part at the front is a prefix. Here: <b>un</b>. It means undo.', '/l/. Write <b>l</b>.', 'Short o. Write <b>o</b>.', '/k/ at the end of a short word, after a short vowel. Usually <b>ck</b>.'], end: 'un + lock: unlock. The prefix in means not too: incorrect.', we: { w: 'unpack', hint: 'un + pack. Keep pack whole.' } },
  { label: 're-', title: 'Now <em>refill</em>.', parts: ['re', 'f', 'i', 'll'], notes: ['The prefix: <b>re</b>. It means again.', '/f/. Write <b>f</b>.', 'Short i. Write <b>i</b>.', '/l/ at the end of a short word, after a short vowel. Usually <b>ll</b>.'], end: 're + fill: fill again. Refill.', we: { w: 'retell', hint: 're + tell: tell again.' } },
- { label: 'sub-', title: 'Now <em>subway</em>.', parts: ['sub', 'w', 'ay'], notes: ['The prefix: <b>sub</b>. It means under.', '/w/. Write <b>w</b>.', 'Long a at the end. Write <b>ay</b>.'], end: 'sub + way: a train under the ground. Subway.', we: { w: 'submarine', hint: 'sub + marine: under the sea.' } }
+ { label: 'sub-', title: 'Now <em>subway</em>.', parts: ['sub', 'w', 'ay'], notes: ['The prefix: <b>sub</b>. It means under.', '/w/. Write <b>w</b>.', 'Long a at the end. Write <b>ay</b>.'], end: 'sub + way: a train under the ground. Subway.', we: { w: 'submarine', hint: 'sub + marine. Marine ends with ine.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "incorrect"? Who\u2019s right?', show: '<p class="spsent">One answer was ___, so I fixed it.</p>',
  opts: [ { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'incorrect' }, { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'incorect' } ], right: 0, c: 'encorrect',

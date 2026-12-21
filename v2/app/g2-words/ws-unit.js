@@ -171,7 +171,7 @@
     var ruleOf = function (w) { var g = G[gOf(w)], m = GAPON && keyOf(g, w); if (!m || m[0].length > 4) return null;
       var MAGIC = /^[aeiouy][^aeiouy]e$/; if (MAGIC.test(m[0])) return null;   /* magic e (o_e) is not one part: those words are spelled whole */
       var pre = w.slice(0, m.index), post = w.slice(m.index + m[0].length), parts = [pre, m[0], post].filter(Boolean), at = pre ? 1 : 0;
-      var alt = [], ok = function (a) { return a && a !== m[0] && alt.indexOf(a) < 0 && !MAGIC.test(a) && ALL.indexOf(pre + a + post) < 0 && Math.abs(a.length - m[0].length) <= 1; };
+      var alt = [], ok = function (a) { return a && a !== m[0] && alt.indexOf(a) < 0 && !MAGIC.test(a) && ALL.indexOf(pre + a + post) < 0 && (C.notFix || []).indexOf(pre + a + post) < 0 && Math.abs(a.length - m[0].length) <= 1; };
       G.forEach(function (h, j) { if (j === gOf(w)) return; h.words.forEach(function (x) { var q = keyOf(h, x); if (q && ok(q[0])) alt.push(q[0]); }); });
       /* too few look-alikes: the same part with another vowel (a: e, i, o, u; ance: ence, ince) */
       shuffle(['a', 'e', 'i', 'o', 'u']).forEach(function (v) { if (alt.length >= 3) return; var k = m[0].search(/[aeiou]/); if (k < 0 || !/^([aeiou]|[aeiou]n[ct]e?)$/.test(m[0])) return;   /* only a short vowel (a: i, o) or an ending like ance (ence): never nonsense like agh */ var a = m[0].slice(0, k) + v + m[0].slice(k + 1); if (ok(a)) alt.push(a); });

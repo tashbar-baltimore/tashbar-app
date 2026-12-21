@@ -186,7 +186,7 @@ WSU({
 "The sound in moon. In room it is <b>oo</b>.",
 "Write <b>m</b>."
 ],
-"end": "Room: r · oo · m."
+"end": "Room has oo. June and flu have just u. New has ew. Fruit has ui."
 },
 {
 "label": "ue",
@@ -214,7 +214,7 @@ WSU({
 "You hear k. Write <b>c</b>.",
 "The sound in book, then d. In could it is <b>ould</b>. The l is silent."
 ],
-"end": "Could, would and should all have ould."
+"end": "Could has ould. Push and full have just u. Crook has oo."
 }
 ],
 "who": {
