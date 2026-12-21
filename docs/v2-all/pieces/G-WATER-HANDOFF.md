@@ -88,20 +88,27 @@ Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37;
 cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
 
 ## Next step (exact)
-1. Review 7 (chapter 2, `docs/v2-gallery/reviews/river-rev7.json`): 3,4,4,3,4,4,3,4,4,3,3; pairs ufr6-W5 3, mfr6-W6 2, dfr6-W7 3.
-   FIXED after it (commit "review 7 fixes"): the broken W6 board (16/3 shown as a decimal over 1); W5 in ufr6's words ("Change it too",
-   "Make both sixths first", "Wholes with wholes", "Count by each bottom" in steps), right lines end with the answer, the made-up
-   extra-whole channel is now "forgot the whole", 1/2 - 1/6 = 3/6 has its own line; W6 tops-only board (Eli's mistake), "Times less
-   than 1 makes it less" (mfr6's words), no w+1 board; W7 dfr6's own decoys (flipped the wrong one, did not divide, one whole only);
-   ropes show the model: W5 boards at the two fractions he adds, W6 boards at the second fraction's pieces, small W6 answers on a 0 to 1/2
-   rope, W7 1/b / w on 0-1 when it fits. NOT done: a new kind of rope for chapter 2 (ingredient 7, e.g. pieces dropping onto a 0-4 rope
-   for 4 / 1/3), the phone board placement under the question card (ingredient 4).
+0. Review 8 (chapters 2-4, `river-rev8.json`): ingredients 3,4,4,2,4,4,3,4,4,1,3; pairs W5 4, W6 4, W7 4, W8 3, W9 1, W10 1, W11 1, W12 1.
+   The 1s came from a real bug: fit() wrote pick-rope boards with 0 places (2.5 showed as 3). FIXED: boards only at 0, middle, end,
+   each with its own places; W11 2.5/100 and 1/40 boards gone; W8 5 - 1.3 = 4.3 slip; "1 tenth"; W11 compare lines; new ropes that
+   are the model: W9 jumps of a decimal (0.4 x 3 on 0-2 cut in tenths), W10 3 parts of 0.2 (rope 0-0.2 cut in 10), W11 decimals on
+   the percent rope, W12 1/3 just past 0.33 (rope cut in thirtieths). NOT done from rev8: How to do it built from the rope's own numbers
+   (it shows the rope picture, the TEACH lines are per mistake), pick boards above the arches in the gorge, a new play per chapter
+   (ingredient 7). NEXT: screens (scratch rev10 = chapter 5, rev11 = W0/W9/W10/W12) and ONE fresh review of W0 + chapters 2-5 -> rev9.
+   W0 = g3-math/dec3 (tenths, hundredths, money with a point), first level of chapter 1.
+1. Review 7 (chapter 2): all its changes done except the How to do it card and a new rope kind.
 2. Chapters 3 and 4 are BUILT (W8 adec5, W9 mdec6, W10 dec7; W11 fdp7, W12 dec8; 12 levels, 566 items, game-mistakes clean, chk PROBS []).
    W12 writes repeating decimals with the bar (0.3 with a combining overline, as dec8 does). Cargo stand-ins: oil barrels (c3), sefarim
    boxes (c4). Next: screens of chapter 2 again + chapters 3-4, then ONE fresh review of chapters 2-4 -> river-rev8.json; fix under 4;
    then half.js: ufr6 mfr6 dfr6 -> W5 W6 W7, adec5 mdec6 dec7 -> W8 W9 W10, fdp7 dec8 -> W11 W12 (move them off the Harbour Pilot,
    as dec5 was), and `node v2/tests/half.js`.
-3. Then g3-math/dec3 (own level) and the Grade 6-8 integer and number-line rows (needs negative channels: push() now refuses n <= 0).
+3. Chapter 5 "The Open Sea" is BUILT (below zero; ropes with 0 in the middle): W13 int7a (add, take away = add the opposite, the
+   biggest below zero), W14 int7b (drops on the rope, times and divide signs), W15 rat8a (decimals and fourths below zero), W16 rat8b
+   (decimals, fractions times wholes, divide fractions, signs). Slips from the lessons: added the sizes, kept the wrong sign, took away
+   instead of adding the opposite, times-not-plus, divided instead of times, did not flip. bank text writes the real minus (U+2212);
+   help.spoken says "negative" for a minus before a number. Checks: scratch chk5.js bad 0 long 0, game-mistakes clean (16 levels, 655).
+   Still to review (rev9). half.js after it passes: int7a int7b rat8a rat8b -> W13-W16 (now on sky-bridges). Then g3-math/dec3 (its own
+   level) and g4-math/neg5 (temperatures below zero) if it fits.
 4. Art: GAME-RIVER-1 and GAME-RIVER-2 (both SENT 2026-12-20, docs/art-orders/) not arrived; swap them in when they land in the Art Inbox.
 5. Still waiting: recorded voices; the teacher's view of P.slips (F-LOOP F7).
 

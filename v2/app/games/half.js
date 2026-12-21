@@ -112,16 +112,16 @@
     'g1-math/ten': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.05', does: 'make a ten' },
     'g1-math/cback': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.03', does: 'count on and back' },
     'g1-math/frev': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.06', lv: 'C1,A2,A3,A5,A7,S2', does: 'every Level 1 fact bridge, the fast way' },
-    /* Grade 2 Math, place value -> The Builders' Yard (v2/app/games/yard, levels by rung in its bank.js) */
-    'g2-math/pv1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.02', does: 'build and read 3-digit loads' },
-    'g2-math/pv2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.03', does: 'stretch and squeeze loads (expanded form)' },
-    'g2-math/pv3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.01', does: 'compare and line up loads' },
+    /* Grade 2 Math, place value -> The Cedar Peak Cup, run 1 Lodge Run (seat G-SKI 2026-12-20: the action game takes the Builders' Yard's whole-number lessons) */
+    'g2-math/pv1': { game: 'cedar-peak', name: 'The Cedar Peak Cup', skill: 'MATH.PV.L03.02', lv: 'P1', does: 'ski the gate with the number' },
+    'g2-math/pv2': { game: 'cedar-peak', name: 'The Cedar Peak Cup', skill: 'MATH.PV.L03.03', lv: 'P2', does: 'stretch and squeeze numbers at speed' },
+    'g2-math/pv3': { game: 'cedar-peak', name: 'The Cedar Peak Cup', skill: 'MATH.PV.L03.01', lv: 'P3', does: 'ski the right sign: <, = or >' },
     'g2-math/times0': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.12', does: 'equal groups of 2, 5 and 10' },
     'g2-math/share0': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.13', does: 'fair shares' },
     /* Level 2 facts (seat 2L, batch 8): both share MATH.OPS.L03.03, so each names its levels (program.json rows) */
     'g2-math/fact1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.03', lv: 'C1,A2,A4,A3,A1,A5,A6', does: 'add facts to 20, the fast way' },
     'g2-math/fact2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.03', lv: 'A7,S1,S2,FX', does: 'take-away facts and fact families' },
-    'g2-math/pv4': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.04', does: 'jump 10 or 100 more or less' },
+    'g2-math/pv4': { game: 'cedar-peak', name: 'The Cedar Peak Cup', skill: 'MATH.PV.L03.04', lv: 'P4', does: 'jump 10 or 100 more or less' },
     /* Grade 2 Word Study (Mrs. Khaver's units) -> Snowline (v2/app/games/snowline, one level per unit, ws-bank.js made from the lessons) */
     /* Grade 2 Math, arrays -> The Sky Bridges, level R1 (rows of chairs) */
     'g2-math/num2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.04', does: 'rows of chairs (arrays)' },
@@ -635,6 +635,7 @@
     'k-numbers': { name: 'K Numbers', pic: '/pics/g1-barn-cover.webp', alt: 'Shmuli, Eli, Abba and Zeidy peek over a fence at a red barn' },
     'k-abc': { name: 'Kindergarten ABC', pic: '/pics/ws1-scene-reads.webp', alt: 'Abba reads to two boys in a big armchair' },
     'k-shapes': { name: 'K Shapes', pic: '/pics/g2-clue-tidy-room.webp', alt: 'A bedroom split in two: tidy on one side with toys in a box, messy on the other' },
+    'cedar-peak': { name: 'The Cedar Peak Cup', pic: '/pics/snow-pano-day.webp', alt: 'Snowy mountains above the race course' },
     'yard': { name: 'The Builders’ Yard', pic: '/pics/g1-building-yard-bg.webp', alt: 'A sunny building yard with bricks and boards' },
     'harbour': { name: 'The Harbour Pilot', pic: '/pics/game-harbour-title.webp', alt: 'A harbour town where canal locks climb a hill to a stone shul with glowing windows' },
     'sky-bridges': { name: 'The Sky Bridges', pic: '/pics/dash-bridge-path.webp', alt: 'A wooden plank bridge with rope rails' },

@@ -56,8 +56,8 @@
     K.watch(sc, 'Let\'s use two blankets.', [
       { o: two(0), line: 'This blanket has 5. Like one hand.' }, { o: two(3), line: 'This one has 3 more.' },
       { o: two(3, 1), line: 'Say 5. Then 6, 7, 8.' }, { o: two(3, 1), line: '5 and 3 more is <b>8</b>.' }], function () {
-      g.we(); PV.nextHint = ['The top row is 5. Count on from 5.', false];
-      PV.ask(sc, see(), 'learn', g.back);
+      g.we(); PV.nextHint = ['This blanket has 5. Count on from 5.', false];
+      var n = R(6, 9); PV.ask(sc, K.count(n, { two: [5, n - 5], src: K.PEAR, say: '5 pears here. More there. How many in all?', why: 'Say 5. Then count on. 5 and ' + (n - 5) + ' more is <b>' + n + '</b>.' }), 'learn', g.back);
     });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: K.SCENE, reteach: reteach, id: 'g0-num610', game: { game: 'k-numbers', skill: 'MATH.NUM.L01.03' }, skill: 'I can read and write 6 to 10.', builds: 'Level K, read and write 0 to 5', grower: { label: 'Apples', slots: 24 }, hear: true, screens: S }); });

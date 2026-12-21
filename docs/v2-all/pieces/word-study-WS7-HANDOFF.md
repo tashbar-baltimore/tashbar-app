@@ -12,11 +12,13 @@ Owner: session_01BjtXCRejRF6GSzUycpfPpn · lock `claude/claim-word-study-WS7` ·
 4. (2026-12-20) **Comeback (F5)**: P.lv[id].at = the day he first marked a unit; a unit 14+ or 28+ days old comes back first in the run's review gates (2 gates each, at most 3 units), tagged "From 2 weeks ago" / "From 4 weeks ago"; each window is done once seen. Played at 390 (G6U1 15 days, G6U2 30 days: both came back).
 5. (2026-12-20) **game-mistakes.js checks every Snowline mountain** (was only Level 2): 137 levels, 7,275 items, clean. G7c (the right gate the only longest) fixed in WS26, WS27, G6U7: read gates as long as the answer, WS26 extra open/closed words as wrong gates (PILEPLUS), WS27 fits with a longer wrong gate (each read: none fits).
 
+6. (2026-12-20) **Real obstacles**: about 2 in 3 obstacles are now a painted rock from the library (snow-rock-a/b) half sunk in a drift; a rock is a harder stop than a snow mound (speed x0.2, a longer stumble), never money; the hint names it ("A rock ahead! Tap left or right to steer around it."). Seen at 1366. Every slope c1-c8 of every mountain has its challenge (CHALLENGE c1-c12).
+7. (2026-12-20/21) **G6 random tapping, CPU 4x slower, 5 minutes each** (script `scratchpad/ws7/g6.js`, not kept): 1366 (G6U8 from a lesson) 258 taps, 0 page errors, longest still 23 s (a teaching card waiting for its button); 390 (WS7 from a lesson) 431 taps, 0 page errors, longest still 29 s. No freeze. `node v2/tests/snowline.js`: all ok, 0 fail (bank 19 + page at 1366 and 390).
+
 ## Next (exact next step first)
 1. Level 3 (WS3) and Level 8 (WS6) when their lessons are listed: re-run mk-ws.js, check, add half.js lines.
 2. (send-back and comeback done, see Done 3-4) F-LOOP: half.js should take `{type:'half-teach', go:true}` from the open game: close it, run the lesson's teaching (PV.reteach), reopen the game.
-3. Real obstacles and a challenge per slope (check every mountain's slopes c1-c8 have one).
-4. G6 random tapping (5 minutes, CPU 4x), then fresh review (GREAT-GAMES 11 ingredients + feel + pair), `node docs/v2-all/program/game-mistakes.js` (or the current name), play 1366 and 390.
+4. Fresh review (asked 2026-12-20, file `docs/v2-all/reviews/snowline-ws7-rev1.md`; stopped by a usage limit, resumed 2026-12-21), then its MUST notes, then a GREAT-GAMES scoreboard line (GREAT-GAMES 11 ingredients + feel + pair), `node docs/v2-all/program/game-mistakes.js` (or the current name), play 1366 and 390.
 
 ## Decided (and why)
 - Level 6-7 labels: the root alone when "root (meaning)" does not fit 12 letters, the same for every gate of that level (a mix of glossed and bare gates would be a clue).

@@ -1,0 +1,48 @@
+{
+  "reviewer": "fresh rev3",
+  "date": "2026-12-20",
+  "commit": "8b04a82bd",
+  "method": "Read the bank cars, why lines, How-to steps and the miss / same-mistake / run / review code. Sampled Switch Yard RO5, PF6, NC6, PH3, WS3, MU6, IJ6, SS6, CL6, FR5, AV4 and Case Files G303, G341, G348, G411, G436, G505, G536, G540, G542, G545, G635, G636, G637, G638, G639. Not played in a browser: feel is scored from the code and the cars only.",
+  "switch_yard": {
+    "a": 4, "b": 3, "c": 4, "d": 4, "e": 3, "f": 2, "feel": 3, "words": 1,
+    "problems": [
+      "f, all lines: review cars come only from lines he has already PASSED with the same op (game.js deal(): o.op === l.op || both 'pick'). Sort lines with their own levers (PH3 phr, WS3 whole, FR5 frg, NC6 cl3, CL6 idp, SS6 scx, KS6 kind4, IC5 idc, RI6 rfi) never get review cars, and a boy who comes from a lesson and has passed no other line gets no review at all. Not fixed since rev2.",
+      "c / answer key, NC6: '*If it snows*, we will sled.' why 'It tells when we will sled. Adverb clause.' If tells a condition, not when; the lesson g6-31 and the line's own step 3 say 'It tells when, why or if'. Use 'It tells if. Adverb clause.'",
+      "words, PF6 How-to step 2: 'Is it still true now, or since ... and still? have.' and why lines 'Since Pesach, and still: have lived.', 'Since first grade, and still: have known.', 'Since noon, and still: have waited.' are shorthand a weak reader cannot follow. Say it: 'Did it start before and is still going on now? Use have.'",
+      "e, all lines: climb() orders a run by sentence length only, so short twist cars still come first (AV4 'The map showed the way.', 'The tape held the note.'; PF6 'By six, we _ waited three hours.'). Not fixed since rev2.",
+      "b, IJ6 cars 0-11: every '(strong feeling)' car ends with ! and every '(mild feeling)' car ends with a period ('_ snow is so deep! (strong feeling)' vs '_ bus is late. (mild feeling)'), so he can match the ! at the end to the ! choice without reading the feeling. End some strong-feeling cars with a period ('_ pan is hot. (strong feeling)' -> 'Ouch! That') so the feeling, not the end mark, decides it.",
+      "b, RO5: three Fix-1 cars have a nonsense other choice found by looks: car 2 'Nosson lit the lamp the room. Was bright.', car 6 'Reb Shimon climbed. The stairs the lamp was out.', car 16 'The waves grew. Big the boat turned back.'; also car 5 (Fix 2) 'The sea was calm the sky, was clear.' Use the comma run-on ('Nosson lit the lamp, the room was bright.') as the other choice, as cars 0, 4, 8 do.",
+      "d, two-word lines with a whole-sentence answer (RO5): twice() keys on the exact right sentence, so two different Fix-1 misses never count as the same mistake; only the same car missed twice brings the steps back. Key RO5 on the fix kind (the why line).",
+      "b, PH3: 5 of 10 'Whole phrase' cars still end at a period or comma ('*with a knife*.', '*over the tall trees*.', '*In the morning*,', '*with a red pen*.', '*after the long walk*.') and every 'Stops too soon' car is followed by its noun; the mid-sentence fix halved the shortcut but a yellow part that ends at a mark is still always whole.",
+      "words, MU6 How-to step 1: 'Read the sentence, or the meaning in ( ).' still points to a bracket that 10 of 20 cars no longer have; 'Read the sentence. What does the missing word mean?'"
+    ]
+  },
+  "case_files": {
+    "a": 4, "b": 3, "c": 4, "d": 3, "e": 2, "f": 3, "feel": 3, "words": 1,
+    "problems": [
+      "e, all lesson levels: pickRun() picks documents at random; nothing goes spot then fix then pick, nothing gets harder in a run. Not fixed since rev1 and rev2.",
+      "d, multi-rule lesson levels (G636, G637, G638, G639, G542): the same mistake twice shows all three LHOW steps with nothing picked out, and mistakeOf() keys only the mark, so a list comma miss and an opener comma miss in G636 count as the same mistake ('mark:,'), and the steps shown do not point to the rule he missed.",
+      "f: review documents come only from lesson levels he has already passed (prev.filter(passed)); a boy who comes straight from g6-39 with no passed lesson level gets no earlier skill in the run.",
+      "words, G536 LHOW step 3: 'His words first? A comma inside the marks (or his ?), then said.' '(or his ?)' is shorthand a weak reader will not follow. 'His words come first? Put a comma inside the marks, or a ? if he asks. Then said.'",
+      "b, G639 picks: 'We have twenty___one sleds. (a number word)' and 'I was about to ride___then the rope broke. (a sudden break)' put the rule's own name in the gap, so he matches 'a number word' to the hyphen step and 'a sudden break' to the dash step without reading the sentence. Drop the brackets; the sentence shows it.",
+      "answer key (doubtful), G341: 'Wow, the street is so bright.', 'Help, the cart is rolling.', 'Oh no, the ink spilled.' are marked as mistakes because they end with a period. A period is also correct after a mild Wow; if the lesson g3-41 teaches only 'strong feeling ends with !', keep them, but make the feeling strong and plain ('Help! The cart is rolling!' style) or drop Wow, which the 2.0 Level 6 interjection line (IJ6) treats as either strong or mild.",
+      "b, G545 pick 'Zeidy found the map at last___ / He held it up to the light.' (. | ? | ,): the why says 'He starts a new sentence', but in this same poem rule every line starts with a capital even when the sentence goes on, so the capital He does not show a new sentence. It is still right (a comma would join two sentences), but the why line contradicts the lesson's rule. Why: 'Zeidy found the map at last is a whole sentence. A period ends it.'",
+      "words, G638 picks: 'A book's name is written in slanted letters (italics).' The grown-up word in brackets is not needed; 'slanted letters' is the lesson's word.",
+      "G638: the new fix '\"Where are the chairs,\" asked Avi.' is the same mistake and the same fix as spot '\"Can we sing again,\" asked Binyamin.' (a comma where the ? goes, words first). Minor repeat."
+    ]
+  },
+  "rev2_fixed": {
+    "1": "yes: double period gone (goesTo() hides 'It goes to' when the answer is a whole sentence; howHtml drops the extra period).",
+    "2": "no: NC6 changed to 'It tells when we will sled. Adverb clause.', which is wrong (if tells a condition; the lesson says when, why or if).",
+    "3": "yes: G636 now 'After the snow stopped comes first. A comma goes after it.' etc.; LHOW says 'a part that starts with when, after or because'.",
+    "4": "yes, in part: 5 whole phrases now sit mid-sentence; the other 5 still end at a mark.",
+    "5": "in part: sort lines now take the example from the same track and bold the step for it; two-word lines key on the right answer, so RO5 counts only the same car twice.",
+    "6": "no: Switch Yard climb() still by length only; Case Files pickRun still random.",
+    "7": "no: sort lines with their own levers still get no review cars.",
+    "8": "in part: the looks-only 'it,' pick is gone; the new pick tests the end mark, not the line-capital rule, and its why contradicts the poem rule.",
+    "9": "yes: the four short RO5 pairs are longer; new finding: nonsense other choices in cars 2, 5, 6, 16.",
+    "10": "yes: G637 'The snow fell; the wind blew.' in the bank and in LEX.",
+    "11": "yes, mostly: the repeated Yehuda fix is replaced; it now repeats a spot item's mistake instead (minor).",
+    "12": "yes: PF6 has 8 cars where the clue word does not decide it ('By the time the bus came' had vs 'By the time Zeidy comes' will have; 'When we went out, the snow _ already stopped.')."
+  }
+}

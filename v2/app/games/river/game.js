@@ -36,8 +36,9 @@ const open = (l) => l.n === 0 || passed(B.levels[l.n - 1].id) || passed(l.id);
 const PIC = { title: '/pics/game-harbour-title.webp', storm: '/pics/game-harbour-title-storm.webp', keeper: '/pics/game-harbour-keeper.webp',
   yossi: '/pics/game-harbour-pilot-front.webp', men: '/pics/game-harbour-men-group.webp', boy: '/pics/game-harbour-boy-rope.webp' };
 const SOUND = { right: 'game-sfx-water', glide: 'game-sfx-glide', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn', page: 'game-sfx-page' };   /* /sounds/game-sfx-water.mp3 /sounds/game-sfx-glide.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 /sounds/game-sfx-sparkle.mp3 */
-const MOOD = { W1: 'c1', W2: 'c2', W3: 'c3', W4: 'c4', W5: 'c5', W6: 'c6', W7: 'c7', W8: 'c8', W9: 'c9', W10: 'c10', W11: 'c11', W12: 'c12' };   /* chapter 2: bright noon, grey clouds, red evening */   /* review 1 (ingredient 7): each level its own stretch: morning pines, the golden bend, the misty narrows, the evening approach */
+const MOOD = { W0: 'c1', W1: 'c1', W2: 'c2', W3: 'c3', W4: 'c4', W5: 'c5', W6: 'c6', W7: 'c7', W8: 'c8', W9: 'c9', W10: 'c10', W11: 'c11', W12: 'c12', W13: 'c13', W14: 'c14', W15: 'c15', W16: 'c16' };   /* chapter 2: bright noon, grey clouds, red evening */   /* review 1 (ingredient 7): each level its own stretch: morning pines, the golden bend, the misty narrows, the evening approach */
 const LINE = {   /* Reb Shimon at the start of each level: what this stretch of river is */
+  W0: 'The rope from 0 to 1 is cut in 10 tenths.',
   W1: 'One place on the rope can have two names.',
   W2: 'The river widens. The ropes run past 1 now.',
   W3: 'These ropes show tenths, hundredths and thousandths.',
@@ -49,10 +50,15 @@ const LINE = {   /* Reb Shimon at the start of each level: what this stretch of 
   W9: 'Here we multiply decimals. Count the places after the point.',
   W10: 'Last stretch! Count the places. To divide, move both points.',
   W11: 'New job: bring new sefarim. Make each number out of 100.',
-  W12: 'Last stretch! Divide the top by the bottom.'
+  W12: 'Last stretch! Divide the top by the bottom.',
+  W13: 'Out to sea! These ropes go below zero. 0 is in the middle.',
+  W14: 'Times below zero. Find the sign first.',
+  W15: 'Decimals below zero. Different signs: take away.',
+  W16: 'Last stretch! The sign first, then times or divide.'
 };
 /* review 4 (ingredient 1): each level's payoff its own scene: far up the river, the bend, the keeper's rope, then the whole harbour (finale) */
 const PAY = {
+  W0: { focus: { x: 22, y: 70, zoom: 1.8 }, alt: 'The river boat at the dock', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }] },
   W1: { focus: { x: 22, y: 70, zoom: 1.8 }, alt: 'The river boat on its way', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
   W2: { focus: { x: 62, y: 48, zoom: 1.5 }, alt: 'The water steps up to the town', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
   W3: { focus: { x: 70, y: 22, zoom: 1.5 }, alt: 'The shul in sight across the water', who: [{ pic: PIC.boy, alt: 'A student pulling the rope', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
@@ -64,9 +70,14 @@ const PAY = {
   W9: { focus: { x: 75, y: 40, zoom: 1.5 }, alt: 'The town and the shul up close', who: [{ pic: PIC.boy, alt: 'A student pulling the rope', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
   W10: { focus: null, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul cheering', side: 'right' }, { pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
   W11: { focus: { x: 50, y: 55, zoom: 1.4 }, alt: 'The river opens to the sea', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W13: { focus: { x: 20, y: 40, zoom: 1.6 }, alt: 'The open sea past the lighthouse', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W14: { focus: { x: 50, y: 30, zoom: 1.5 }, alt: 'The harbour seen from the sea', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W15: { focus: { x: 80, y: 55, zoom: 1.5 }, alt: 'The quay of the harbour town', who: [{ pic: PIC.boy, alt: 'A student pulling the rope', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W16: { focus: null, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul cheering', side: 'right' }, { pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
   W12: { focus: null, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul cheering', side: 'right' }, { pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] }
 };
 const STORY = {   /* the payoff line when a level is marked (12 words at most) */
+  W0: 'You know tenths! The boat is ready to go.',
   W1: 'You passed the first ropes! The boat is on its way.',
   W2: 'Past the wide bend! The harbour is closer now.',
   W3: 'You passed the decimals! The shul is in sight.',
@@ -78,7 +89,11 @@ const STORY = {   /* the payoff line when a level is marked (12 words at most) *
   W9: 'You passed multiply! The harbour is closer now.',
   W10: 'The oil is home! The shul lamps are lit.',
   W11: 'You passed percents! The sefarim are on their way.',
-  W12: 'The sefarim are home! The whole river is done.'
+  W12: 'The sefarim are home! The whole river is done.',
+  W13: 'You passed below zero! The sea is calm.',
+  W14: 'You passed times below zero! The harbour is close.',
+  W15: 'You passed decimals below zero! Almost home.',
+  W16: 'Home from the sea! The whole shul is waiting.'
 };
 
 /* ---------- screens ---------- */
@@ -137,7 +152,7 @@ function start(id) {
   const L = B.level(id); K.hush();
   R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, bumps: 0, dodges: 0 };
   S.mount({ grower: { label: 'River', slots: RUN }, key: 'river' });
-  W.cargo({ c1: 'torah', c2: 'wood', c3: 'oil', c4: 'books' }[chOf(id).id] || 'wood'); W.setMood(MOOD[id] || 'c1'); W.calm(P.calm); W.speed(speedNow()); W.ride(true);
+  W.cargo({ c1: 'torah', c2: 'wood', c3: 'oil', c4: 'books', c5: 'torah' }[chOf(id).id] || 'wood'); W.setMood(MOOD[id] || 'c1'); W.calm(P.calm); W.speed(speedNow()); W.ride(true);
   K.music.play('game-music-play'); K.music.level(0);
   ui.innerHTML = '<div class="rv-run"><div id="hud"></div><div class="rv-card" id="card"></div><div class="rv-why" id="why" hidden></div><div class="rv-hint" id="hint" hidden></div></div>';
   hud();

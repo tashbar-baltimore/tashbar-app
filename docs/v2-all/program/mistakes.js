@@ -194,6 +194,12 @@ function analyse(L) {
   }
   /* a lesson whose game level follows has no mixed review: the game mixes earlier skills back in (HoS 2026-12-20: no busy work, the game reinforces) */
   if (!got.mixedRuns.length && !lesson.game && (lesson.screens || []).length && got.ladders.length) F.push({ code: 'M7', where: 'mixed', msg: 'the lesson has no mixed review screen (sec: \'mixed\')' });
+  /* M5p: a pack-it question (build, from an empty mat) that needs more than 12 pieces is a tapping job (audit 2026-12-20: "Pack 989" took 26 taps) */
+  { const worst = {}, look = (key, it) => { for (; it; it = it.then) if (it.kind === 'build' && !it.start && typeof it.n === 'number') {
+      const p = String(it.n).split('').reduce((s, d) => s + +d, 0); if (p > 12 && (!worst[key] || worst[key].p < p)) worst[key] = { p, n: it.n }; } };
+    Object.entries(makers).forEach(([k, l]) => l.forEach(it => look(k, it)));
+    Object.entries(got.screens).forEach(([id, l]) => l.forEach((it, i) => look(id + '#' + (i + 1), it)));
+    Object.entries(worst).forEach(([k, w]) => F.push({ code: 'M5p', where: k, msg: `"Pack ${w.n}" needs ${w.p} pieces (at most 12: a tapping job, not thinking)` })); }
   /* per maker: answer place, middle, always the same answer */
   let choiceMakers = 0, longestMakers = 0; const longestList = [];
   for (const [key, items] of Object.entries(makers)) {
@@ -261,7 +267,7 @@ const GROWN = /\b(fast(est)? ways?|best way|smart way|strateg(y|ies)|think (addi
 /* ---------- run ---------- */
 const all = lessonPages().filter(L => !want.length || want.some(w => L.page === w || L.page.startsWith(w.replace(/\/$/, '') + '/')));
 const rep = {}; let found = 0; const lines = [];
-const CODES = { M3: 'a wrong choice that is also right', M3c: 'the answer always in one place', M3e: 'the answer always the middle number', M7c: 'the answer too often the longest', M3d: 'the answer always the same', M7: "today's skill missing from the mixed review", M28: 'an answer the keypad cannot type', M3f: 'the same question twice in a row', W1: 'grown-up words for a method (plain words rule)', S1: 'the easy way: no scene he acts on, and no reason given (Khan Academy level rule)', ERR: 'the check could not read it' };
+const CODES = { M5p: 'a pack-it question over 12 pieces', M3: 'a wrong choice that is also right', M3c: 'the answer always in one place', M3e: 'the answer always the middle number', M7c: 'the answer too often the longest', M3d: 'the answer always the same', M7: "today's skill missing from the mixed review", M28: 'an answer the keypad cannot type', M3f: 'the same question twice in a row', W1: 'grown-up words for a method (plain words rule)', S1: 'the easy way: no scene he acts on, and no reason given (Khan Academy level rule)', ERR: 'the check could not read it' };
 for (const L of all) {
   const r = analyse(L); const fails = r.F.filter(f => f.code !== 'ERR'), errs = r.F.filter(f => f.code === 'ERR').map(f => f.where + ': ' + f.msg).concat(r.error ? [r.error] : []);
   rep[L.page] = { fail: fails.map(f => `${f.code} ${f.where}: ${f.msg}`), codes: fails.reduce((o, f) => (o[f.code] = (o[f.code] || 0) + 1, o), {}), errors: errs };
@@ -281,4 +287,4 @@ if (MD) {
   if (er.length) md += `\n## Parts the check could not read (${er.length} lessons)\n\n` + er.map(([p, r]) => `- ${p}: ${r.errors.slice(0, 2).join('; ').slice(0, 200)}`).join('\n') + '\n';
   fs.writeFileSync(path.join(ROOT, MD), md);
 }
-process.exit(found ? 1 : 0);
+process.exitCode = found ? 1 : 0;   /* not process.exit: it cut the --json output short in a pipe, so the gate said "could not run" (2026-12-21) */

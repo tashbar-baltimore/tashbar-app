@@ -10,7 +10,7 @@
      G3c  a choice set the page shows in a fixed order whose right answer sits in the same place every item, or in 75%+ of 20+ items
           (MISTAKES 3c, 97; Quiz Show: the choices a question says aloud, "The keys, the pad, or the screen?")
    Usage: node docs/v2-all/program/game-mistakes.js [game ...] [-v] [--json] [--md docs/v2-all/GAME-MISTAKE-CHECKS.md]
-   games: case switch-yard sky-bridges focus-cart yard snowline river flight market bakery word-tower quiz-show midbar-dash harbour cable-car. Exit 1 when anything is found. */
+   games: case switch-yard sky-bridges focus-cart yard snowline cedar-peak river flight market bakery word-tower quiz-show midbar-dash harbour cable-car. Exit 1 when anything is found. */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..'), G = path.join(ROOT, 'v2', 'app', 'games');
 const args = process.argv.slice(2), V = args.includes('-v'), JSON_OUT = args.includes('--json');
@@ -77,6 +77,9 @@ const GAMES = {
     return B.levels.map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i), b = B.item(l.id, i), c = B.item(l.id, i); if (!a) return null;
       const fixed = !!a.keys && JSON.stringify(a.keys) === JSON.stringify(b.keys) && JSON.stringify(b.keys) === JSON.stringify(c.keys);
       return { q: a.kind + ': ' + txt(a.t) + ' ' + JSON.stringify(l.items[i].d), right: txt(B.judge(l.id, i, '\u0000').right), choices: a.keys ? a.keys.map(txt) : null, fixed }; }).filter(Boolean) })); },
+  'cedar-peak': () => { const B = load('cedar-peak', ['bank.js'], 'PEAKBANK');
+    return B._all().map(l => ({ id: l.id, name: l.name, items: range(l.items.length).map(i => { const a = B.item(l.id, i); if (!a) return null;
+      return { q: a.kind + ': ' + txt(a.q), right: txt(B.judge(l.id, i, '\u0000').right), choices: a.gates.map(txt), fixed: !!(a.x && a.x.fixed), math: true }; }).filter(Boolean) })); },
   'market': () => { const B = load('market', ['bank.js'], 'MARKETBANK');
     /* errands are made fresh each time, errand k of a run of 8 (game.js B.make(R.lv, R.done)): draw 60 per shop, and judge each choice */
     return B.levels.map(l => ({ id: l.id, name: l.name, drawn: true, items: range(60).map(k => { const e = B.make(l.id, k % 8); if (!e) return null;

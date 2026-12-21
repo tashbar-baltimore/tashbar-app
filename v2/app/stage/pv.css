@@ -508,6 +508,11 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 .pv-tp{min-width:38px;height:40px;border:0;border-left:2px solid #3a2510;background:#ffe680;font-weight:800;font-size:18px;line-height:1;font-family:inherit;color:#2a1a08;cursor:pointer;border-radius:3px}
 .pv-tp.on{background:#e0452b;color:#fff}
 @media (max-width:600px){.pv-tp{min-width:30px;height:36px;font-size:16px}}
+/* ang9: angle places on the roof frame */
+.pv-ang{position:absolute;transform:translate(-50%,-50%);min-width:clamp(30px,4.4vw,50px);height:clamp(24px,3.6vw,40px);padding:0 3px;border:3px dashed #fff;border-radius:10px;background:rgba(255,236,170,.55);font-weight:900;font-size:clamp(11px,1.6vw,18px);font-family:inherit;color:#2a1a08;cursor:pointer;box-shadow:0 0 0 2px rgba(60,35,0,.45)}
+.pv-ang.on{border-style:solid;border-color:#e0452b;background:#ffd23f}
+.pv-ang.lab{display:flex;align-items:center;justify-content:center;border-style:solid;background:#fff;cursor:default}
+.pv-ang.gold{background:#ffd23f;border-color:#c99a10}
 .pv-onbin>b img{max-height:clamp(14px,2.2vw,26px);width:auto;vertical-align:middle;margin-right:3px}
 /* spell on the scene (2026-12-20): the boxes are up on the picture, so the clue picture and tiles below stay small enough that Check is on the screen */
 .pv-onsc .spbox.chunk{max-width:none;flex:1 1 auto;aspect-ratio:auto;min-width:clamp(40px,6vw,80px);height:clamp(36px,6vw,70px);padding:0 6px;font-size:clamp(16px,2.4vw,32px)}
