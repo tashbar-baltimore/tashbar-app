@@ -51,6 +51,12 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* rat8a: drive the bus; climb from low to high */
+  if (it.kind === 'trip' && it.type) { items++; const dv = x => +String(x).replace(/−/g, '-').replace(/[()]/g, '');
+    m = say.match(/^Find (\S+) ([+−]) (\(?−?[\d.]+\)?)\. Drive the bus\.$/); if (!m) return fail(it, 'trip ask not read');
+    const w = Math.round((m[2] === '+' ? dv(m[1]) + dv(m[3]) : dv(m[1]) - dv(m[3])) * 10); if (w !== it.ans) fail(it, 'trip key ' + it.ans + ', worked ' + w);
+    if (w < -10 || w > 10) fail(it, 'off the line'); return; }
+  if (it.kind === 'far' && it.hi) { items++; const d = it.hi[1] - it.lo[1]; if (d <= 0 || d !== it.ans) fail(it, 'far key ' + it.ans + ', worked ' + d); return; }
   /* frac7: a part of a part; how many fit */
   if (it.kind === 'part' && it.p) { items++; m = say.match(/^Find (\d+)\/(\d+) of (\d+)\/(\d+)\.$/); if (!m) return fail(it, 'part ask not read');
     const top = +m[1] * +m[3], bot = +m[2] * +m[4]; if (it.ans !== top || it.n !== top + '/' + bot) fail(it, 'part key ' + it.n + ', worked ' + top + '/' + bot);
@@ -122,7 +128,7 @@ function checkItem(it) {
   if (it.kind === 'pad' && /^Follow the pattern/.test(say)) { const sv = x => +String(x).replace(/−/g, '-');
     const m2 = show.match(/(−?\d+) × \(?(−?\d+)\)? = \?/); return key(it, sv(m2[1]) * sv(m2[2])); }
   /* int7a / int7b on the thermometer: the temperature he sets, worked again from the words */
-  { const sv = x => +String(x).replace(/−/g, '-'), N = '(−?\\d+)';
+  { const sv = x => +String(x).replace(/−/g, '-'), N = '(−?[\\d.]+)';
   if (it.kind === 'set') { items++; let want = null;
     if ((m = say.match(new RegExp('^It is ' + N + '°\\. It (warms up|drops) (\\d+)°\\.$')))) { want = sv(m[1]) + (m[2] === 'drops' ? -m[3] : +m[3]); if (sv(m[1]) !== it.a) fail(it, 'start differs'); }
     else if ((m = show.match(new RegExp('^' + N + ' \\+ \\(?' + N + '\\)? = \\?$')))) { want = sv(m[1]) + sv(m[2]); if (sv(m[1]) !== it.a) fail(it, 'start differs'); }
@@ -142,7 +148,7 @@ function checkItem(it) {
   }
   if (it.kind === 'pick' && /^Which addition is the same\?$/.test(say)) { items++;
     m = show.match(new RegExp('^' + N + ' − \\(?' + N + '\\)?$')); const v = sv(m[1]) - sv(m[2]);
-    const tr = it.opts.map(o => { const q = o.match(new RegExp('^' + N + ' \\+ \\(?' + N + '\\)?$')); return q && sv(q[1]) + sv(q[2]) === v && sv(q[1]) === sv(m[1]); });
+    const tr = it.opts.map(o => { const q = o.match(new RegExp('^' + N + ' \\+ \\(?' + N + '\\)?$')); return q && Math.abs(sv(q[1]) + sv(q[2]) - v) < 1e-9 && sv(q[1]) === sv(m[1]); });
     if (tr.filter(Boolean).length !== 1 || !tr[it.right]) fail(it, 'same: right choices ' + tr); return; } }
   /* pct7 on the honey cake: the pieces he must tap, and the price, from the words */
   if (it.kind === 'part' || it.kind === 'off') { items++;
