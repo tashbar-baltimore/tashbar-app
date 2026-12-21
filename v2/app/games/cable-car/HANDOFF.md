@@ -1,6 +1,6 @@
 # HANDOFF: The Last Cable Car (board row C-MEAS; lock branch claude/claim-game-C-MEAS)
 
-Seat: session_018i8rBuPTtxk7ezJUKMibRk, 2026-12-20. Card: `docs/v2-all/pieces/cable-car.md`.
+Seat: session_018i8rBuPTtxk7ezJUKMibRk, 2026-12-20; taken over 2026-12-21 04:05 UTC by session_018i8rBufPMNMpzCDEAbRbME. Card: `docs/v2-all/pieces/cable-car.md`.
 
 ## Done
 - The game, playable end to end (bank.js, game.js, cable.css, index.html): 9 stops (T1-T3 time, U1-U5 units, FN the last cable car).
@@ -24,10 +24,25 @@ other than 6:45 for the last car); plain words (multiply, not times; "Turn the h
 the rope, the boat); the units stops are now the lesson's table he fills (? cell takes his typing; after the first job the middle columns
 hide, so he multiplies instead of adding on; a miss puts the right number in the table).
 
+## 2026-12-21 04:05-05:10 UTC: GAME-MEAS-1 placed (session_018i8rBufPMNMpzCDEAbRbME, took the seat over; quiet since 12-20 18:00)
+- All 17 pictures in play: cc-title (start and map), cc-open-1..3 (the story; cc-open-3 is also the last-car payoff), Rebbe Adler beside the
+  card (`cast()`, `pose()`: the watch on time jobs, thinking on units jobs and after a miss, thumbs up after a right, cheering at a stop's end;
+  hidden on a phone, where he stands in "How to do it" instead), the bunk walking one step a job (`walk()`, `--cc-p`; a miss walks them back;
+  1366: in the open space left of the card; phone: the gap above the card), the bunk walking on between stops, the payoff with the bunk and
+  Rebbe cheering, cc-car (glides on the Peak; at the Last Cable Car it comes in from behind the card job by job), the painted watch face and
+  hands (code still draws the 12 numbers, the green answer hands and the wound band; the face's centre and the hands' pivots are measured in
+  game.js: CX, CY, VX, VY, VS, FS, `hand()`), cc-jugs (gal, qt), cc-rope (yd), cc-apples-sack (lb). The watch is bigger (300 px; phone 210).
+- Fixed: a wrong answer on a read or set job said "Count to the next hour. Then count to the end." (the "how long" line). Now: "Short hand: the
+  hour. Long hand: the minutes." New test line in `v2/tests/cable-car.js` (flags 11 jobs on the old bank, 0 now).
+- Checks: cable-car.js 4 ok 0 fails; game-mistakes cable-car 540 items clean; half.js 0 fails; looked at 1366x768 and 390x844 (job, miss,
+  How to do it, between stops, payoff, map, story, dusk finale). Catalog rows: "used by" filled for every cc-* picture.
+- Not changed: ft still uses wood-board-grain-lines, m/km tape-measure-hook, kg bake-scale, L cn-food-water (no GAME-MEAS-1 picture for them).
+
 ## Next (in order)
-1. Still under 4 and waiting for GAME-MEAS-1: story, suspense, movement, graphics (people, the moving cable car, the bunk on the trail).
-   Without art: a stronger rush in the last 3 jobs of each stop and a run-of-5 trick; then a fresh review 2.
-2. When GAME-MEAS-1 arrives (Drive "Tashbar Art Inbox"): add to art/ with catalog rows; put in Rebbe Adler beside the card (pose by right/miss/think), the bunk walking along the trail at the bottom of each place (the progress), the cable car gliding on the peak and dusk, the opening scenes and the payoff cheer, the painted watch face and hands (replace the code-drawn marks and hands), the jugs/rope/apples for units.
+0. **Fresh review 2 (asked 2026-12-21, CABLE-ART-2):** a reviewer who did not build it plays it at 1366 and 390 and scores the 11 GREAT-GAMES
+   ingredients; the graphics, story and movement scores were waiting on these pictures. Then fix its notes.
+1. Still under 4: suspense (and story and movement until review 2 says otherwise). A stronger rush in the last 3 jobs of each stop and a run-of-5 trick; then a fresh review 2.
+2. DONE 2026-12-21 (above): when GAME-MEAS-1 arrives (Drive "Tashbar Art Inbox"): add to art/ with catalog rows; put in Rebbe Adler beside the card (pose by right/miss/think), the bunk walking along the trail at the bottom of each place (the progress), the cable car gliding on the peak and dusk, the opening scenes and the payoff cheer, the painted watch face and hands (replace the code-drawn marks and hands), the jugs/rope/apples for units.
 3. Fresh review again; when every score is 4+, open the pull request to main (v2/ and art/ only) and post RULES KEPT FOR 2.0.
 
 ## Open problems
