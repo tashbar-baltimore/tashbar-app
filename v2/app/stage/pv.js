@@ -560,7 +560,8 @@
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
     if (typeof it.keepDraw === 'function') setTimeout(it.keepDraw, 0);   /* a lesson's own picture stays in the scene during a question (L-23: the plates on the tray in What went wrong) */
     if (it.keepScene) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keepScene, { n: it.keepScene.a + (it.keepScene.op === '+' ? it.keepScene.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keepScene: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
-    if (it.sceneGrid) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(it.sceneGrid); }, 0);   /* it.sceneGrid (seat M2, quad7): the grid and its dots drawn on the scene for any kind of question */
+    if (it.sceneGrid) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(it.sceneGrid); }, 0);
+    if (it.sceneHtml) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = typeof it.sceneHtml === 'function' ? it.sceneHtml() : it.sceneHtml; }, 0);   /* it.sceneHtml (seat L-68, int7a): a lesson's own model drawn on the scene for any kind of question */   /* it.sceneGrid (seat M2, quad7): the grid and its dots drawn on the scene for any kind of question */
     var nh = PV.nextHint; PV.nextHint = null;   /* a Together screen can set PV.nextHint = [text, behindButton] before it asks */
     if (nh && !it.hint) { it.hint = nh[0]; it.hintBtn = nh[1]; }
     PV._hint = (!quiet && it.hint && typeof it.hint === 'string') ? { text: it.hint, open: !it.hintBtn } : null;

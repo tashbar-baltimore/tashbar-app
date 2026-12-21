@@ -1,4 +1,4 @@
-/* Level 6 math, the ratios unit (seat L-68: g6-math ratio7, pct7): every generated item worked again from the words the boy reads.
+/* Level 6 math, the ratios unit (seat L-68: g6-math ratio7, pct7, int7a, int7b): every generated item worked again from the words the boy reads.
    Stub engine copied from chkl6d.js. Run: N=300 node docs/v2-all/program/l6-checks/chkl6r.js g6-math/ratio7 (exit 1 on any bad) */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const APP = path.join(__dirname, '../../../../v2/app');
@@ -10,7 +10,7 @@ const fail = (it, msg) => { if (bad.length < 60) bad.push(PG + ': ' + msg + ' | 
 const near = (a, b) => Math.abs(a - b) < 1e-6;
 function load() {
   const cap = { screens: null, levels: null, check: null, asked: [] }, win = { addEventListener(e, f) { f(); } };
-  const PV = { rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), signed: v => v < 0 ? '−' + (-v) : String(v),
+  const PV = { rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), shuf: a => a.slice().sort(() => Math.random() - .5), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), signed: v => v < 0 ? '−' + (-v) : String(v),
     ladder(sc, L) { cap.levels = L; },
     ask(sc, it, mode, done) { cap.asked.push(it); if (!done) return; if (/What went wrong/.test(it.say || '')) return done(true); if (win.__big) { win.__big = null; done(true); } },
     run(L) { cap.screens = L.screens; }, log: { product: [] }, gridDemo() {}, sceneDemo() {}, sceneGrid: () => '' };
@@ -48,6 +48,43 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  if (it.kind === 'hops') { items++; const sv = x => +String(x).replace(/−/g, '-');
+    let m2 = say.match(/^It (drops|rises) (\d+)° each hour\. It is 0° now\. What was it (\d+) hours ago\?$/), ago = true;
+    if (!m2) { m2 = say.match(/^It is 0°\. It (drops|rises) (\d+)° each hour\. What is it in (\d+) hours\?$/); ago = false; }
+    if (!m2) return fail(it, 'hops ask not read');
+    const d = (m2[1] === 'drops' ? -1 : 1) * m2[2], h = +m2[3], want = (ago ? -h : h) * d;
+    if (want !== it.want) fail(it, 'hops key ' + it.want + ', worked ' + want); if (Math.abs(want) > 30) fail(it, 'off the thermometer'); return; }
+  if (it.kind === 'share') { items++;
+    const m2 = say.match(/^It got (\d+)° (colder|warmer) in (\d+) hours\. The same each hour\. How much each hour\?$/); if (!m2) return fail(it, 'share ask not read');
+    const want = (m2[2] === 'colder' ? -1 : 1) * m2[1] / m2[3]; if (want % 1) fail(it, 'not a whole change'); if (want !== it.want) fail(it, 'share key ' + it.want + ', worked ' + want); return; }
+  if (it.kind === 'pick' && /^Is the answer positive, negative or zero\?$/.test(say)) { items++; const sv = x => +String(x).replace(/−/g, '-');
+    const m2 = show.match(/^(−?\d+) ([×÷]) \(?(−?\d+)\)?$/), v = m2[2] === '×' ? sv(m2[1]) * sv(m2[3]) : sv(m2[1]) / sv(m2[3]);
+    const r = v === 0 ? 'Zero' : v > 0 ? 'Positive' : 'Negative'; if (it.opts[it.right] !== r) fail(it, 'sign key ' + it.opts[it.right] + ', worked ' + r); return; }
+  if (it.kind === 'pad' && /^Follow the pattern/.test(say)) { const sv = x => +String(x).replace(/−/g, '-');
+    const m2 = show.match(/(−?\d+) × \(?(−?\d+)\)? = \?/); return key(it, sv(m2[1]) * sv(m2[2])); }
+  /* int7a / int7b on the thermometer: the temperature he sets, worked again from the words */
+  { const sv = x => +String(x).replace(/−/g, '-'), N = '(−?\\d+)';
+  if (it.kind === 'set') { items++; let want = null;
+    if ((m = say.match(new RegExp('^It is ' + N + '°\\. It (warms up|drops) (\\d+)°\\.$')))) { want = sv(m[1]) + (m[2] === 'drops' ? -m[3] : +m[3]); if (sv(m[1]) !== it.a) fail(it, 'start differs'); }
+    else if ((m = show.match(new RegExp('^' + N + ' \\+ \\(?' + N + '\\)? = \\?$')))) { want = sv(m[1]) + sv(m[2]); if (sv(m[1]) !== it.a) fail(it, 'start differs'); }
+    else if ((m = show.match(new RegExp('^' + N + ' − \\(?' + N + '\\)? = \\?$')))) { want = sv(m[1]) - sv(m[2]); if (sv(m[1]) !== it.a) fail(it, 'start differs'); }
+    else if (it.set7b) want = it.set7b(say, show);
+    if (want === null) return fail(it, 'set ask not read');
+    if (want !== it.want) fail(it, 'temperature key ' + it.want + ', worked ' + want);
+    if (want < (it.lo != null ? it.lo : -10) || want > (it.hi != null ? it.hi : 10)) fail(it, 'off the thermometer'); return; }
+  if (it.kind === 'cold') { items++; const t = it.temps, want = it.warm ? Math.max(...t) : Math.min(...t);
+    if (new Set(t).size !== 3) fail(it, 'two days the same'); if (t[it.ans] !== want) fail(it, 'day key wrong');
+    if (!/^Which day was (warmest|coldest)\?$/.test(say) || (RegExp.$1 === 'warmest') !== !!it.warm) fail(it, 'ask differs'); return; }
+  if (it.kind === 'pad') {
+    if ((m = show.match(new RegExp('^Night: ' + N + '°\\. Noon: ' + N + '°\\.$')))) return key(it, sv(m[2]) - sv(m[1]));
+    if ((m = show.match(new RegExp('^' + N + ' ([+−]) \\(?' + N + '\\)? = \\?$')))) return key(it, m[2] === '+' ? sv(m[1]) + sv(m[3]) : sv(m[1]) - sv(m[3]));
+    if ((m = show.match(/^GCF of (\d+) and (\d+) = \?$/))) { const g = (a, b) => b ? g(b, a % b) : a; return key(it, g(+m[1], +m[2])); }
+    if ((m = show.match(/^([\d,]+) − ([\d,]+) = \?$/))) return key(it, num(m[1]) - num(m[2]));
+  }
+  if (it.kind === 'pick' && /^Which addition is the same\?$/.test(say)) { items++;
+    m = show.match(new RegExp('^' + N + ' − \\(?' + N + '\\)?$')); const v = sv(m[1]) - sv(m[2]);
+    const tr = it.opts.map(o => { const q = o.match(new RegExp('^' + N + ' \\+ \\(?' + N + '\\)?$')); return q && sv(q[1]) + sv(q[2]) === v && sv(q[1]) === sv(m[1]); });
+    if (tr.filter(Boolean).length !== 1 || !tr[it.right]) fail(it, 'same: right choices ' + tr); return; } }
   /* pct7 on the honey cake: the pieces he must tap, and the price, from the words */
   if (it.kind === 'part' || it.kind === 'off') { items++;
     m = it.kind === 'part' ? say.match(/^Find (\d+)% of \$(\d+)\.$/) : say.match(/^The cake costs \$(\d+)\. Today: (\d+)% off\.$/); if (!m) return fail(it, 'percent ask not read');
@@ -76,7 +113,7 @@ function checkItem(it) {
   }
   hand[say] = (hand[say] || 0) + 1;
 }
-const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g6-math/ratio7', 'g6-math/pct7'];
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g6-math/ratio7', 'g6-math/pct7', 'g6-math/int7a', 'g6-math/int7b'];
 PAGES.forEach(pg => { PG = pg;
   for (let r = 0; r < N; r++) {
     const cap = load();
