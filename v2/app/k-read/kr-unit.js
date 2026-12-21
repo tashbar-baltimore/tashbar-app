@@ -108,6 +108,10 @@
     '.krclap{font-size:clamp(18px,2.6vw,30px);letter-spacing:2px;color:#b5321b}' +
     '.krw{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}.krw .krst{opacity:.15;transition:opacity .3s}.krw .krst.on{opacity:1}' +
     '.krw .krst img{width:clamp(80px,13vw,140px);height:clamp(80px,13vw,140px);object-fit:contain}.krw .krst b{display:block;text-align:center;font:800 clamp(40px,7vw,80px)/1.1 Andika,system-ui,sans-serif;color:#b5321b}';
+    s.textContent += 'img.krwhite{background:#fff;border-radius:16%;box-shadow:0 1px 5px rgba(60,40,20,.3)}';
+    /* review 6: some K pictures have a solid white back (no see-through edge); give those a rounded card look so no stray white square sits on the scene */
+    document.addEventListener('load', function (e) { var im = e.target; if (!im || im.tagName !== 'IMG' || !/kabc-pic-/.test(im.src) || im.krSeen) return; im.krSeen = 1;
+      try { var c = document.createElement('canvas'); c.width = c.height = 1; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 4, 4, 0, 0, 1, 1); var d = x.getImageData(0, 0, 1, 1).data; if (d[3] > 250 && d[0] > 245 && d[1] > 245 && d[2] > 245) im.classList.add('krwhite'); } catch (err) {} }, true);
     document.head.appendChild(s); };
   /* a picture card: the picture and a speaker that says its name (a tap on the card itself picks it) */
   var card = function (w) { return '<span class="krpc"><img src="' + PIC[w] + '" alt=""><span class="krspk" role="button" aria-label="Hear it" data-krsay="' + w + '">🔊</span></span>'; };
@@ -165,9 +169,10 @@
         why: '<b>' + a.join(', ') + '</b> start like ' + KEY[s] + '. <b>' + b.join(', ') + '</b> start like ' + KEY[t] + '.', short: 'Letters for ' + a.concat(b).join(', '), ansText: a.join(', ') + ' | ' + b.join(', ') }); };
     /* LETTER to its picture: letter cards go on the key picture that starts with their sound */
     var letterSort = function (s) { s = s || L; var t = pick(others(s)), cs = shuffle([[s, 0], [s, 0], [t, 1], [t, 1]]);
-      var lab = function (x) { return '<span class="krbin krbig"><img src="' + PIC[KEY[x]] + '" alt=""></span>'; };
+      var W = {}; [s, t].forEach(function (x) { W[x] = pick((FIRST[x] || []).filter(function (w) { return PIC[w]; }).concat([KEY[x]])); });   /* review 6: not always the same key picture */
+      var lab = function (x) { return '<span class="krbin krbig"><img src="' + PIC[W[x]] + '" alt=""></span>'; };
       return on({ kind: 'sort', say: 'Say it. Put it on its first letter.', bins: [lab(s), lab(t)], cards: cs.map(function (c, i) { return [lt(c[0], i), c[1]]; }),
-        why: 'This letter starts ' + KEY[s] + '. That one starts ' + KEY[t] + '.', short: 'Letters to ' + KEY[s] + ', ' + KEY[t], ansText: s + ' ' + t }); };
+        why: 'This letter starts ' + W[s] + '. That one starts ' + W[t] + '.', short: 'Letters to ' + W[s] + ', ' + W[t], ansText: s + ' ' + t }); };
     /* SHAPE: the new letter and a look-alike, each card on its own letter */
     var shapeSort = function (s) { s = s || L; var d = pick((NEAR[s] || 'xzqv').split('').filter(function (c) { return !same(c, s); })), cs = shuffle([[s, 0], [s, 0], [s, 0], [d, 1], [d, 1]]);
       var lab = function (x) { return '<span class="krbin"><b class="krwd">' + x + '</b></span>'; };
