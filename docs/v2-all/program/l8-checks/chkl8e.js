@@ -41,6 +41,14 @@ function checkItem(it) {
   if (/What went wrong/.test(say)) return;
   /* ---- int8: simple interest, from the words ---- */
   const $ = t => +String(t).replace(/[$,]/g, '');
+  /* int8 at the bank counter (2026-12-21): the stacks and the time worked again from the words */
+  if (it.kind === 'yearstack') { const q = txt.match(/(\$[\d,]+) at (\d+)% a year for (\d+) (years?|months)\./); if (!q) return fail(it, 'words');
+    const P0 = $(q[1]), r0 = +q[2], t0 = q[4] === 'months' ? q[3] / 12 : +q[3], Y = P0 * r0 / 100;
+    if (!txt.includes('Build one year with $' + it.d + ' stacks')) fail(it, 'stack size'); if (it.k * it.d !== Y || it.k < 1 || it.k > 6) fail(it, 'stacks ' + it.k + ' × ' + it.d + ' for ' + Y);
+    if (t0 * 2 % 1 || t0 < 0.5 || t0 > 5 || it.t !== t0) fail(it, 'time ' + t0 + ' not on the counter'); if (it.ans !== Y * t0) fail(it, 'key ' + it.ans + ' but ' + Y * t0); return; }
+  if (it.kind === 'yeargoal') { const q = txt.match(/(\$[\d,]+) at (\d+)% a year\./), g = say.match(/When has it earned (\$[\d,]+)\?/); if (!q || !g) return fail(it, 'words');
+    const Y = $(q[1]) * q[2] / 100, t0 = $(g[1]) / Y; if (it.k * it.d !== Y || it.k > 6) fail(it, 'stacks');
+    if (!Number.isInteger(t0) || t0 < 1 || t0 > 5) fail(it, 'time ' + t0 + ' not a whole year on the counter'); if (it.ans !== t0) fail(it, 'key ' + it.ans + ' but ' + t0); return; }
   const ACC = [...txt.matchAll(/(?:(Account [ABC]): )?(\$[\d,]+) at (\d+)% a year for (\d+) (years?|months)\./g)].map(q => ({ name: q[1], p: $(q[2]), r: +q[3], t: q[5] === 'months' ? q[4] / 12 : +q[4] }));
   const II = a => a.p * a.r / 100 * a.t;
   if (ACC.length === 3 && /earns the most/.test(say)) { const e = ACC.map(II), mx = Math.max(...e); return one(it, it.opts.map(o => { const a = ACC.find(x => x.name === o); return a && II(a) === mx; }), 'best account'); }
@@ -74,10 +82,24 @@ function checkItem(it) {
       const g = { 'Grade 7': 0, 'Grade 8': 1 }, ch = { zoo: 0, museum: 1 };
       if ((m = say.match(/What percent of (Grade \d) chose the (zoo|museum)/))) { const r = g[m[1]], j = ch[m[2]]; return key(C['' + r + j] * 100 / C[r + 't']); }
       if ((m = say.match(/^(Zoo|Museum) boys: what percent are (Grade \d)\?/))) { const j = ch[m[1].toLowerCase()], r = g[m[2]]; return key(C['' + r + j] * 100 / C['t' + j]); }
-      if (/linked/.test(say)) { const p = C['00'] / C['0t'], q2 = C['10'] / C['1t'], w = Math.abs(p - q2) < 0.1 ? 2 : p > q2 ? 0 : 1; if (Math.abs(p - q2) >= 0.1 && Math.abs(p - q2) < 0.25) fail(it, 'percents too close to call'); return one(it, it.opts.map((o, i) => o.startsWith(['Yes: Grade 7', 'Yes: Grade 8', 'No'][w])), 'link'); }
+      if (/linked/.test(say)) { const p = C['00'] / C['0t'], q2 = C['10'] / C['1t'], w = Math.abs(p - q2) < 0.1 ? 2 : p > q2 ? 0 : 1; if (Math.abs(p - q2) >= 0.1 && Math.abs(p - q2) < 0.25) fail(it, 'percents too close to call'); return one(it, it.opts.map((o, i) => o.startsWith(['Yes: a bigger percent of Grade 7', 'Yes: a bigger percent of Grade 8', 'No'][w])), 'link'); }
       if (/What went wrong/.test(say)) return; } }
   if ((m = txt.match(/Grade 7: (\d+) of (\d+) boys chose the zoo\. Grade 8: (\d+) of (\d+) boys chose the zoo\./))) { const p = m[1] / m[2], q2 = m[3] / m[4]; return one(it, it.opts.map(o => o === (p > q2 ? 'Grade 7' : p < q2 ? 'Grade 8' : 'The same')), 'likes more'); }
   if ((m = txt.match(/^(\d+) of (\d+) = \?%$/))) return key(m[1] * 100 / m[2]);
+  /* ---- table9 on the board (scene mode, 2026-12-21): sort: each slip's card is its grade's row and its choice's column, so the key
+     is the four counts; row %: the part is the asked grade and place, the whole that grade's total, and the percent is whole. ---- */
+  if (it.kind === 'tsort') { const c = [[0, 0], [0, 0]]; it.slips.forEach(q => c[q[0]][q[1]]++); if (String(it.ans) !== [c[0][0], c[0][1], c[1][0], c[1][1]].join(',')) fail(it, 'key ' + it.ans); if (it.slips.length < 4) fail(it, 'few slips'); return; }
+  if (it.kind === 'trow') { const m2 = say.match(/What percent of Grade (7|8) chose the (zoo|museum)\?/); if (!m2) return fail(it, 'words not read');
+    const r = m2[1] === '7' ? 0 : 1, j = m2[2] === 'zoo' ? 0 : 1, part = it.c[r][j], tot = it.c[r][0] + it.c[r][1];
+    if (String(it.ans) !== r + '' + j + ',' + r + 't') fail(it, 'key ' + it.ans); if ((part * 100) % tot) fail(it, 'percent not whole'); if (it.n !== part * 100 / tot + '%') fail(it, 'percent ' + it.n); return; }
+  /* ---- data9 on the yard (scene mode, 2026-12-21): the stacks he sorts and taps. The key worked again from the numbers in the words
+     (sort mode) or the stacks drawn (box mode): the median is the middle of the sorted seven; Q1 and Q3 the middles of the three
+     below and above it. ---- */
+  if (it.kind === 'stackmed') { const w = txt.match(/stacked bricks: ([\d, ]+)\./); if (!w) return fail(it, 'no list'); const L = w[1].split(', ').map(Number);
+    if (L.length !== 7 || new Set(L).size !== 7) fail(it, 'not 7 different stacks'); const so = L.slice().sort((a, b) => a - b); if (so[3] !== it.ans) fail(it, 'key ' + it.ans + ' but the median is ' + so[3]); return; }
+  if (it.kind === 'stackbox') { const L = it.vals.slice().sort((a, b) => a - b); if (L.length !== 7 || new Set(L).size !== 7 || L.some(v => v < 1 || v > 12)) fail(it, 'stacks ' + L);
+    const m = txt.match(/median stack is (\d+)/); if (m && +m[1] !== L[3]) fail(it, 'words say median ' + m[1] + ' but it is ' + L[3]);
+    if (String(it.ans) !== L[1] + ',' + L[5]) fail(it, 'key ' + it.ans + ' but Q1, Q3 are ' + L[1] + ', ' + L[5]); return; }
   /* ---- data9: box plots read from the drawn lines; lists from the words ---- */
   const BP = [...show.matchAll(/(?:<div style="font-weight:700;margin-top:2px">([^<]*)<\/div>)?<svg[^>]*aria-label="a box plot: min (\d+), Q1 (\d+), median (\d+), Q3 (\d+), max (\d+)">([\s\S]*?)<\/svg>/g)].map(q => {
     const V2 = x => Math.round((x - 20) * 30 / 260 * 1e6) / 1e6, sv = q[7], g = k => { const r = sv.match(new RegExp('<line x1="([\\d.]+)"[^>]*data-f="' + k + '"')); return r ? V2(+r[1]) : NaN; }, rc = sv.match(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/);
@@ -87,14 +109,14 @@ function checkItem(it) {
   const nums = t => t.split(', ').map(Number);
   const fiveOf = a => { const s1 = a.slice().sort((x, y) => x - y), n = s1.length, h = (n - 1) / 2, lo = s1.slice(0, h), hi = s1.slice(h + 1); return [s1[0], lo[(lo.length - 1) / 2], s1[h], hi[(hi.length - 1) / 2], s1[n - 1]]; };
   if (BP.length) {
-    if (/Which plot fits/.test(say)) { const L2 = nums(txt.match(/Heights in cm: ([\d, ]+)\./)[1]), F = fiveOf(L2); return one(it, it.opts.map(o => { const b = BP.find(x => x.name === o); return b && b.f.every((v, i) => v === F[i]); }), 'which plot'); }
+    if (/Which plot fits/.test(say)) { const L2 = nums(txt.match(/Bricks each boy laid: ([\d, ]+)\./)[1]), F = fiveOf(L2); return one(it, it.opts.map(o => { const b = BP.find(x => x.name === o); return b && b.f.every((v, i) => v === F[i]); }), 'which plot'); }
     if (/more spread out|more evenly/.test(say)) { const iq = BP.map(b => (/evenly/.test(say) ? -1 : 1) * (b.f[3] - b.f[1])), w = iq[0] > iq[1] ? 0 : iq[1] > iq[0] ? 1 : 2, nmz = o => o.replace(/^The /, '').replace(/ bed$/, '').toLowerCase();
       return one(it, it.opts.map(o => w === 2 ? /same/i.test(o) : nmz(o) === nmz(BP[w].name)), 'spread'); }
     const f = BP[0].f;
     if (/median/.test(say)) return key(f[2]); if (/What is Q1/.test(say)) return key(f[1]); if (/What is Q3/.test(say)) return key(f[3]);
     if (/range/.test(say)) return key(f[4] - f[0]); if (/IQR/.test(say)) return key(f[3] - f[1]); }
-  if ((m = txt.match(/^(?:(?:Sorted )?[Hh]eights in cm:|Sun bed, in cm:)? ?([\d]+(?:, \d+){2,})$/)) && /median|Q1|Q3|IQR|mean/.test(say)) { const a = nums(m[1]), F = fiveOf(a);
-    if (/^Sorted/.test(txt) && a.some((v, i) => i && v < a[i - 1])) fail(it, 'sorted list not sorted');
+  if ((m = txt.match(/^(?:(?:Sorted )?[Hh]eights in cm:|Sun bed, in cm:|Bricks each boy laid(?:, sorted)?:)? ?([\d]+(?:, \d+){2,})$/)) && /median|Q1|Q3|IQR|mean/.test(say)) { const a = nums(m[1]), F = fiveOf(a);
+    if (/^Sorted|sorted:/.test(txt) && a.some((v, i) => i && v < a[i - 1])) fail(it, 'sorted list not sorted');
     if (/mean/.test(say)) return key(a.reduce((x, y) => x + y, 0) / a.length);
     if (/IQR/.test(say)) return key(F[3] - F[1]); if (/Q1/.test(say)) return key(F[1]); if (/Q3/.test(say)) return key(F[3]); return key(F[2]); }
   if ((m = txt.match(/^Sorted: ([\d, ]+)\. Q3 − Q1 = \?$/))) { const F = fiveOf(nums(m[1])); return key(F[3] - F[1]); }
@@ -102,6 +124,18 @@ function checkItem(it) {
     return one(it, it.opts.map(o => o === 'The sun bed' ? a > b : o === 'The shade bed' ? b > a : a === b), 'tallest'); }
   if ((m = txt.match(/^r = (\d+), h = (\d+)\. V = \?π$/))) return key(m[1] * m[1] * m[2]);
   if ((m = txt.match(/A bag has (\d+) red and (\d+) blue tiles\. \?\/(\d+)$/))) { if (+m[3] !== +m[1] + +m[2]) fail(it, 'bottom'); return key(+m[1]); }
+  /* ---- vol9 on the yard (scene mode, 2026-12-21): the tank; the key worked again from the words he reads. Water in a tank of radius r
+     rises V ÷ r² metres (one metre holds πr²); a full cone fills a third of a tank with its radius and height; a ball of radius a holds
+     ⁴⁄₃πa³. The height must be a whole metre on the gauge (1 .. the tank's height). ---- */
+  if (it.kind === 'tanklevel') { const all = say + ' ' + txt; let want = null, n = null;
+    if ((m = all.match(/(?:Pour in|pours) (\d+)π m³\..*tank: (r|d) = (\d+) m\. It is (\d+) m tall\./))) { const r = m[2] === 'r' ? +m[3] : m[3] / 2; want = +m[1] / (r * r); n = +m[4]; }
+    else if ((m = all.match(/Pour (one|two|the) full hoppers? in\..*same height as the tank: (\d+) m\./))) { n = +m[2]; want = (m[1] === 'two' ? 2 : 1) * n / 3; }
+    else if ((m = all.match(/The ball: r = (\d+) m\. The tank: r = (\d+) m, (\d+) m tall\./))) { n = +m[3]; want = 4 * m[1] ** 3 / 3 / (m[2] * m[2]); }
+    else return fail(it, 'tank words not read: ' + all);
+    if (n !== it.N) fail(it, 'the drawn tank is ' + it.N + ' m but the words say ' + n);
+    if (!Number.isInteger(want) || want < 1 || want > n) fail(it, 'the water height ' + want + ' is not on the gauge 1..' + n);
+    if (want !== it.ans) fail(it, 'key ' + it.ans + ' but the words give ' + want); return; }
+  if (/½ V = \?π$/.test(txt) && (m = show.match(/aria-label="a sphere: radius (\d+)"/))) return key(2 * m[1] ** 3 / 3);
   /* ---- vol9: the shape's label, and the drawn text must agree ---- */
   const SHP = [...show.matchAll(/aria-label="a (cylinder|cone|sphere): (radius|diameter) (\d+)(?:, height (\d+))?"/g)];
   if (SHP.length) { for (const s1 of SHP) { const want = (s1[2] === 'radius' ? 'r = ' : 'd = ') + s1[3]; if (!show.includes('>' + want + '<')) fail(it, 'drawn ' + want + ' missing'); }

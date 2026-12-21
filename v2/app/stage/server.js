@@ -7,13 +7,19 @@
      ({n, ok, first, phase, ms}; want = the cents the stage showed for it) and, when the server answers, TLS.onAdjust(delta) corrects the jar
      by what the server paid less (an item already paid, the day cap). Sent in small batches; a refusal for time is sent again later.
    - Games: TLS.gameStart(game) -> round id or null; TLS.gameSave(game, round) -> the server's reply (cents paid) or null.
+   - When the server cannot be reached (docs/v2-all/OUTAGE.md): a lesson keeps every answer and tries again (also to open the sitting:
+     a failed v2LessonStart no longer turns the sitting into a preview). Unsent answers are kept in this tab (sessionStorage 'tl2-wait'),
+     so a reload or the next page sends them, each in its own sitting. Only the server's own "no" makes a preview. A game round whose
+     gcSave cannot reach the server is kept the same way and sent later (the end card says nothing was paid yet). Test: v2/tests/outage.js.
    Only pages that load this file talk to the server: the lessons on lessons/LESSONS.json and their game halves. */
 (function () {
   var API = '__V2_API_URL__', KEY = 'tl2-session';
   var on = API.indexOf('__') !== 0 && typeof fetch === 'function';
+  function net(e) { e = e instanceof Error ? e : new Error(String(e)); e.net = true; throw e; }   /* could not reach the server (Wi-Fi, server down) */
   function call(fn, args) {
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ api: 1, fn: fn, args: args || [] }) })
-      .then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'Server error'); return j.result; });
+      .then(function (r) { if (r.status >= 500) net('HTTP ' + r.status); return r.json().catch(net); }, net)
+      .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'Server error'); return j.result; });
   }
   function stored() {
     var keys = [KEY, 'v2-session'];
@@ -41,33 +47,71 @@
     return sessP;
   }
 
+  /* ---------- waiting answers (kept in this tab until the server takes them) ---------- */
+  var WK = 'tl2-wait', PID = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), MAXW = 10;
+  function wRead() { try { var a = JSON.parse(sessionStorage.getItem(WK) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function wWrite(a) { try { if (a.length) sessionStorage.setItem(WK, JSON.stringify(a.slice(-MAXW))); else sessionStorage.removeItem(WK); } catch (e) {} }
+  function wPut(e) { var a = wRead().filter(function (x) { return x.k !== e.k; }); if (e.a.length) { e.p = PID; e.beat = Date.now(); e.gone = false; a.push(e); } wWrite(a); }
+  setInterval(function () { var a = wRead(), now = Date.now(), ch = false; a.forEach(function (x) { if (x.p === PID) { x.beat = now; ch = true; } }); if (ch) wWrite(a); }, 20000);
+  window.addEventListener('pagehide', function () { var a = wRead(); a.forEach(function (x) { if (x.p === PID) x.gone = true; }); wWrite(a); });
+  function later(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  /* answers a page left behind (a reload, the next page, a closed lesson): this page sends them, one sitting at a time */
+  function adopt() {
+    if (!on) return;
+    var a = wRead(), now = Date.now(), mine = [];
+    a.forEach(function (x) { if (x.p !== PID && (x.gone || now - (x.beat || 0) > 60000)) { x.p = PID; x.gone = false; x.beat = now; mine.push(x); } });
+    if (!mine.length) return; wWrite(a);
+    (function next() { var e = mine.shift(); if (e) send(e, 2000).then(next); })();
+  }
+  function send(e, wait) {
+    if (e.game) return call('gcSave', [e.token, e.sid, e.game, e.round]).then(function () { e.a = []; wPut(e); },   /* a game round: sent once it arrives (paid or not) */
+      function (er) { if (!er || !er.net) { e.a = []; wPut(e); return; } return later(Math.min(60000, wait)).then(function () { return send(e, wait * 2); }); });
+    if (!e.a.length) { wPut(e); return Promise.resolve(); }
+    var go = e.rid ? Promise.resolve({ ok: true, id: e.rid }) : call('v2LessonStart', [e.token, e.sid, e.lesson]);
+    return go.then(function (r) {
+      if (!r || !r.ok || !r.id || /^look/.test(r.id)) { e.a = []; wPut(e); return; }   /* the server's no: nothing to keep */
+      if (!e.rid) { e.rid = r.id; wPut(e); }
+      var batch = e.a.slice(0, 20);
+      return call('v2LessonSave', [e.token, e.sid, e.lesson, { id: e.rid, answers: batch }]).then(function (r) {
+        if (r && r.ok) { e.a = e.a.slice(batch.length); wPut(e); return send(e, 2000); }
+        if (r && r.why === 'time') return later(Math.min(60000, wait)).then(function () { return send(e, wait * 2); });
+        if (r && r.why === 'round' && !e.again) { e.again = 1; e.rid = null; wPut(e); return send(e, 2000); }   /* the sitting ran out (3 hours): one new sitting */
+        e.a = []; wPut(e);
+      });
+    }).catch(function (er) { return later(Math.min(60000, wait)).then(function () { return send(e, wait * 2); }); });
+  }
+
   /* ---------- lessons ---------- */
-  var L = { id: null, rid: null, s: null, live: false, q: [], busy: false, wait: 0, dead: false };
+  var L = { id: null, rid: null, s: null, live: false, q: [], fly: [], busy: false, wait: 0, dead: false, k: PID + ':L' };
+  function keep() { if (L.s && !L.dead) wPut({ k: L.k, lesson: L.id, rid: L.rid, token: L.s.token, sid: L.s.sid, a: L.fly.concat(L.q).map(function (x) { return x.a; }) }); }
   function flush() {
     if (!L.live || L.busy || L.dead || !L.q.length) return;
     var batch = L.q.splice(0, 20), want = batch.reduce(function (t, x) { return t + x.want; }, 0);
-    L.busy = true;
+    L.busy = true; L.fly = batch;
     call('v2LessonSave', [L.s.token, L.s.sid, L.id, { id: L.rid, answers: batch.map(function (x) { return x.a; }) }]).then(function (r) {
-      L.busy = false;
-      if (r && r.ok) { L.wait = 0; if (r.cents !== want && TLS.onAdjust) TLS.onAdjust(r.cents - want); return flush(); }
-      if (r && r.why === 'time') { L.q = batch.concat(L.q); setTimeout(flush, 4000); return; }   /* faster than the server allows yet: send again soon */
-      L.dead = true; var all = want + L.q.reduce(function (t, x) { return t + x.want; }, 0); L.q = []; if (all && TLS.onAdjust) TLS.onAdjust(-all);   /* the sitting is closed: nothing more is paid */
-    }).catch(function () { L.busy = false; L.q = batch.concat(L.q); L.wait = Math.min(60000, (L.wait || 2000) * 2); setTimeout(flush, L.wait); });
+      L.busy = false; L.fly = [];
+      if (r && r.ok) { L.wait = 0; keep(); if (r.cents !== want && TLS.onAdjust) TLS.onAdjust(r.cents - want); return flush(); }
+      if (r && r.why === 'time') { L.q = batch.concat(L.q); L.wait = Math.min(60000, Math.max(4000, (L.wait || 2000) * 2)); setTimeout(flush, L.wait); return; }   /* faster than the server allows yet: send again later */
+      L.dead = true; var all = want + L.q.reduce(function (t, x) { return t + x.want; }, 0); L.q = []; wPut({ k: L.k, a: [] }); if (all && TLS.onAdjust) TLS.onAdjust(-all);   /* the sitting is closed: nothing more is paid */
+    }).catch(function () { L.busy = false; L.fly = []; L.q = batch.concat(L.q); L.wait = Math.min(60000, (L.wait || 2000) * 2); setTimeout(flush, L.wait); });
+  }
+  function open(wait) {   /* open the sitting; if the server cannot be reached, keep his answers and try again */
+    call('v2LessonStart', [L.s.token, L.s.sid, L.id]).then(function (r) {
+      if (!r || !r.ok || !r.id || /^look/.test(r.id)) { L.q = []; L.dead = true; wPut({ k: L.k, a: [] }); if (L.onWait) L.onWait(false); return; }   /* not a student, or a lesson that does not pay: preview */
+      L.rid = r.id; L.live = true; keep(); if (L.onLive) L.onLive(); flush();
+    }).catch(function (e) { if (!e || !e.net) { L.q = []; L.dead = true; wPut({ k: L.k, a: [] }); if (L.onWait) L.onWait(false); return; } setTimeout(function () { open(Math.min(60000, wait * 2)); }, wait); });
   }
   var TLS = window.TLS = {
     live: function () { return L.live; },
     session: session,
-    lesson: function (id, onLive) {
-      if (L.id) return; L.id = String(id || '');
+    lesson: function (id, onLive, onWait) {   /* onWait(true): a student is signed in and his answers wait for the server; onWait(false): a preview after all */
+      if (L.id) return; L.id = String(id || ''); L.onLive = onLive; L.onWait = onWait;
       session().then(function (s) {
         if (!s) { L.q = []; L.dead = true; return; }
-        return call('v2LessonStart', [s.token, s.sid, L.id]).then(function (r) {
-          if (!r || !r.ok || !r.id || /^look/.test(r.id)) { L.q = []; L.dead = true; return; }   /* not a boy, or a lesson that does not pay: preview */
-          L.s = s; L.rid = r.id; L.live = true; if (onLive) onLive(); flush();
-        });
+        L.s = s; keep(); if (L.onWait) L.onWait(true); open(2000);
       }).catch(function () { L.q = []; L.dead = true; });
     },
-    answer: function (a, want) { if (!L.id || L.dead) return; L.q.push({ a: a, want: want || 0 }); if (L.q.length > 80) L.q.shift(); flush(); },
+    answer: function (a, want) { if (!L.id || L.dead) return; L.q.push({ a: a, want: want || 0 }); if (L.q.length > 80) L.q.shift(); keep(); flush(); },
     onAdjust: null,
 
     /* ---------- games ---------- */
@@ -80,7 +124,11 @@
     gameSave: function (game, h, round) {
       if (!h || !h.id) return Promise.resolve(null);
       round.id = h.id;
-      return call('gcSave', [h.s.token, h.s.sid, game, round]).then(function (r) { return r && r.ok ? r : null; }).catch(function () { return null; });
+      return call('gcSave', [h.s.token, h.s.sid, game, round]).then(function (r) { return r && r.ok ? r : null; }).catch(function (er) {
+        if (er && er.net) { var e = { k: PID + ':g:' + h.id, game: game, token: h.s.token, sid: h.s.sid, round: round, a: [1] }; wPut(e); later(4000).then(function () { return send(e, 8000); }); }   /* the server cannot be reached: keep the round, send it later */
+        return null;
+      });
     }
   };
+  setTimeout(adopt, 0);
 })();

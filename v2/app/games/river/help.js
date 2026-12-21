@@ -9,10 +9,10 @@
     if (!m) return '<span class="rv-n">' + esc(s) + '</span>';
     return '<span class="rv-n">' + (m[1] ? '<span class="rv-w">' + esc(m[1].trim()) + '</span>' : '') + '<span class="rv-f"><span>' + esc(m[2]) + '</span><span>' + esc(m[3]) + '</span></span></span>';
   }
-  var NUM = '(?:\\d+ )?\\d+\\/\\d+|\\d*\\.\\d+|\\d+';
+  var NUM = '\\(?\u2212?(?:(?:\\d+ )?\\d+\\/\\d+|\\d*\\.\\d+|\\d+)\\)?';   /* a number below zero keeps its minus and brackets: (−3/4) */
   /* every number in a line of text, shown as a number; a sum like 5/6 + 4/6 stays on one line */
   function nums(t) { return esc(t).replace(new RegExp('(' + NUM + ')(?: [+\u2212×÷] (?:' + NUM + '))*', 'g'), function (x) {
-    return '<span class="rv-x">' + x.split(/ ([+\u2212×÷]) /).map(function (p, i) { return i % 2 ? ' ' + p + ' ' : /[\/.]/.test(p) ? num(p) : p; }).join('') + '</span>'; }); }
+    return '<span class="rv-x">' + x.split(/ ([+\u2212×÷]) /).map(function (p, i) { if (i % 2) return ' ' + p + ' '; var m = /^(\(?\u2212?)(.*?)(\)?)$/.exec(p); return /[\/.]/.test(m[2]) ? m[1] + num(m[2]) + m[3] : p; }).join('') + '</span>'; }); }
   var STEPS = {
     W0: ['From 0 to 1 is cut in 10 tenths.', 'Count the tenths from 0.', 'Tenths: one place after the point. 6 tenths = 0.6.', 'Hundredths: two places after the point. 6 hundredths = 0.06.', 'Money: dollars, the point, then 2 places of cents. 5 cents = $0.05.'],
     W1: ['Find 0 and 1 on the rope.', 'Count the parts from 0 to 1. That is the bottom.', 'Multiply the top and the bottom by the same number.', 'Two names, one place: 1/2 = 2/4 = 3/6.', 'Never add the same number to top and bottom.'],
@@ -82,7 +82,6 @@
     'W12:top': ['3/5 is not 3 tenths.', 'Divide the top by the bottom.'],
     'W12:stop': ['1 ÷ 3 never stops: 0.333… = 0.3\u0305', '0.3 is a little less.'],
     'W12:over': ['Divide the top by the bottom: 1 ÷ 3 = 0.333…', 'It is just past 0.33, less than 0.4.'],
-    'W12:count': ['Divide the top by the bottom, slowly.'],
     'W12:most': ['Make each one a decimal.', 'Then compare the tenths, then the hundredths.'],
     'W13:sizes': ['Different signs: take the smaller size away.', '−3 + 5: 5 − 3 = 2.'],
     'W13:sign': ['The bigger size gives the sign.', '−8 + 3: 8 is bigger and below zero. −5.'],
@@ -96,7 +95,7 @@
     'W15:sign': ['The bigger size gives the sign.'],
     'W15:opp': ['Take away a number: add its opposite.'],
     'W15:count': ['Start at the first number. Plus goes right. Below zero goes left.'],
-    'W16:sign': ['Same signs: plus. Different signs: negative.', '−1/2 × (−4) = 2.'],
+    'W16:sign': ['Same signs: plus. Different signs: minus.', '−1/2 × (−4) = 2.'],
     'W16:add': ['Times, not plus. The sign first.'],
     'W16:div': ['Times 4 means 4 of them, not divide by 4.'],
     'W16:flip': ['Flip the second fraction, then multiply.', '−1/2 ÷ 1/4 = −1/2 × 4 = −2.'],
@@ -106,7 +105,16 @@
     'W0:whole': ['Tenths and hundredths are less than 1 whole.', 'Write 0, the point, then the digits.'],
     'W0:cents': ['Cents take 2 places after the point.', '5 cents = $0.05.'],
     'W0:dollars': ['Dollars go before the point. Cents go after it.', '45 cents = $0.45.'],
-    'W0:count': ['Dollars first, then the point, then the cents.'],
+    'W0:swap': ['Dollars go before the point. Cents go after it.', '2 dollars 5 cents = $2.05.'],
+    'W0:tcount': ['Start at 0. Count the parts one by one.', '7 tenths: 0.1, 0.2 ... 0.7.'],
+    'W9:count3': ['Count the places after the point in both.', '1.5 × 0.3: 1 + 1 = 2 places.'],
+    'W9:point3': ['The point goes straight up into the answer.', '4.8 ÷ 4 = 1.2.'],
+    'W12:count': ['Divide the top by the bottom, slowly.', '3 ÷ 5 = 0.6.'],
+    'W16:places': ['Multiply as if there were no points.', 'Count the places in both. 1 + 1 = 2.'],
+    'W16:point': ['Move both points the same, then divide.', '−1.2 ÷ 0.3 = −12 ÷ 3 = −4.'],
+    'W16:count': ['Count the jumps from 0.', '3 × (−0.5): −0.5, −1, −1.5.'],
+    'W15:half': ['Make the bottoms the same first.', '1/2 = 2/4. Then add the fourths.'],
+    'W9:share': ['Share it in equal jumps.', 'Check: the number of jumps × the jump = the start.'],
     'W5:bottoms': ['Never add the bottoms.', 'Count by each bottom to find one they share. Change both. Add the tops.'],
     'W5:one': ['Change BOTH fractions to the same bottom.', 'Then add or take away the tops.'],
     'W5:tops': ['First make the bottoms the same.', 'Then add the new tops.'],

@@ -56,3 +56,28 @@ How to check: node docs/v2-all/program/game-mistakes.js sky-bridges; node docs/v
 - NEXT: pyth9 (ladder at the wall: tap the height / the foot / the ladder that reaches), then ang9, vol9, data9, table9, vol7,
   prob7, int8 (plan: M2-SCENES.md). Each: scene + acts in 2 of every 3 practice/check keys, short try (n:2 x 3), minPaid 21 in
   v2/tests/g2-math-pv.js, drop its mistakes-baseline line, extend its l*-checks checker, play both sizes, fresh review.
+
+## 2026-12-21: ang9, vol9 on the yard; every scene lesson in the 1b shape
+- ang9: the roof frame (two parallel beams and a rafter, from m2-cut-board, at the real angle); acts angall (tap every angle of one size) and angname (tap the angle with that name). vol9: the hall's water tank (m2-cut-water-tank cropped; the hopper cropped from the same picture); act tanklevel: he taps the height the water comes to (pour in Vπ, one full hopper = a third, a ball of water = ⁴⁄₃πr³ ÷ πr²).
+- Review rev4 (docs/v2-gallery/reviews/m2-scene-rev4.json): no wrong answers; all three FAIL on the lesson shape of TEACH-PRACTICE-DEEPEN 1b (a game follows: Today, warm-up, Watch me then Together for each way, short try, check; no hookb, big, oops, mixed).
+- Done for est9, tran9, quad7, rep9, pyth9, ang9, vol9 with scratchpad tool reshape.py (kept here in words): screens reordered so each Watch me is followed by its Together; new Togethers where a way had none (tran9 quarter turn, rep9 a digit first, ang9 vertical angle); ang9 teach5 and vol9 teach4 (3.14) dropped; pyth9 check: I.dist (never taught) replaced; boy "Yehuda" renamed Binyamin where the guide is Reb Yehuda; tests minPaid = reviews + Togethers + 6 - 1, product 0.
+- Sky Bridges PA: corresponding, vertical and side-by-side cards added (ang9 names four kinds).
+- NEXT: play test of all 7 (both sizes), fresh review of all 7 against 1b + feel + words; then data9, table9, vol7, prob7, int8 onto scenes in the 1b shape from the start.
+
+## 2026-12-21 (later): all 12 M2 lessons on scenes in the 1b shape
+- data9 (brick stacks on the yard), table9 (the sign-up board), vol7 (prize booth: layers of candy cubes; the box opened flat),
+  prob7 (games booth: winning marbles cut from the bag picture; the spinner's chance on the 0-to-1 line; the 16 dreidel pairs),
+  int8 (bank counter: one year built from $-stacks on the savings book, how long tapped on the counter's timeline; the ribbis and
+  heter iska screen kept, after the first Together).
+- Review rev5 (docs/v2-gallery/reviews/m2-scene-rev5.json): est9, ang9, data9 pass; must-fixes done for tran9 (two Binyamins),
+  quad7 (number line and dots on the yard via PV ineq `yard` and `sceneGrid`; one Watch me then a Together; plainer Today), rep9
+  (we4 after teach3; we5 asks 1/6-type fractions), pyth9 (no "ft" on squares; one rule screen), vol9 (hint).
+- Checks: chkl6d (vol7 prob7 quad7), chkl8d (est9 rep9 pyth9), chkl8e (tran9 ang9 vol9 data9 table9 int8): 0 bad; mistakes.js 0.
+- NEXT: fresh review (rev6) of tran9 quad7 rep9 pyth9 vol9 (re-check) and table9 vol7 prob7 int8 (new); fix; then MATH SEAT M2 DONE
+  with the proof; then take over the oldest unfinished math seat (M3, M5 or M6; see STATUS.md).
+
+## 2026-12-21: MATH SEAT M2 DONE
+- **MATH SEAT M2 DONE (2026-12-21, session_01Ub8m78pXi2xXNNvttUtgyX).** Proof: 12 lessons on their scenes in the 1b shape, each opening its Sky Bridges level: G6 vol7 prob7 quad7, G7 int8 (ribbis + heter iska per HoS; a rebbe should look at that screen), G8 est9 rep9 pyth9 tran9 ang9 vol9 data9 table9. Checks: mistakes.js 0 found on all 12; answer checkers chkl6d / chkl8d / chkl8e 0 bad (3,000-10,000 items each); play tests at 1366 and 390 (with misses) FAILS 0, every screen looked at. Fresh reviews (docs/v2-gallery/reviews/): rev5 PASS est9 ang9 data9; rev6 PASS tran9 quad7 rep9 pyth9 vol9 vol7; rev7 PASS table9, and prob7 int8 failed only on one untaught word each (Today line, at-home line), fixed with the reviewer's own wording; no wrong answer key in any review. HANDOFF `docs/v2-all/pieces/M2-HANDOFF.md`
+- Should-fix notes left (not blocking, in rev6/rev7 JSON): table9 one I.rel in the short try, board on the yard for the link question;
+  prob7 the bag picture holds more marbles than he counts; int8 a months Together and the total on the scene; vol7 teach4 on the scene.
+- NEXT: this session takes over the next unfinished math seat (see STATUS.md: M3, M5, M6).

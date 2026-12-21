@@ -13,7 +13,8 @@
   var PL = ['hundreds', 'tens', 'ones'];
   function pl(d, k) { return d + ' ' + (d === 1 ? PL[k].slice(0, -1) : PL[k]); }   /* 1 hundred, 2 tens */
   /* an item: k kind, q what the board shows, say what is read aloud, a right gate, w [two near-miss gates], m [their mistake keys], fixed gate order? */
-  function it(k, q, say, a, w, m, x) { return { k: k, q: q, say: say, a: String(a), w: w.map(String), m: m, x: x || {} }; }
+  var HARD = { mixed: 1, worth: 1, jumble: 1, stretch: 1 };   /* the harder kinds come later in a run (the climb) */
+  function it(k, q, say, a, w, m, x) { x = x || {}; return { k: k, q: q, say: say, a: String(a), w: w.map(String), m: m, x: x, h: HARD[k] || x.hard ? 1 : 0 }; }
   function ok3(o) { return o.a !== o.w[0] && o.a !== o.w[1] && o.w[0] !== o.w[1]; }
   function fill(n, make) { var o = [], seen = {}, tries = 0; while (o.length < n && tries++ < 5000) { var x = make(o.length); if (!x || !ok3(x) || seen[x.q]) continue; seen[x.q] = 1; o.push(x); } return o; }
 
@@ -37,7 +38,7 @@
     var h = ri(1, 9), t = ri(1, 9), o = ri(1, 9), k = i % 4, n;
     if (t === o || h === t || h === o) return null;
     n = num(h, t, o);
-    if (k === 0) return it('squeeze', h * 100 + ' + ' + t * 10 + ' + ' + o, h * 100 + ' plus ' + t * 10 + ' plus ' + o, n, [String(h) + (t * 10) + o, num(h, o, t)], ['stack', 'swap'], { n: n });
+    if (k === 0) return it('squeeze', h * 100 + ' + ' + t * 10 + ' + ' + o, h * 100 + ' plus ' + t * 10 + ' plus ' + o, n, [String(h * 100) + (t * 10) + o, num(h, o, t)], ['stack', 'swap'], { n: n });
     if (k === 1) { n = num(h, 0, o); return it('gap', h * 100 + ' + ' + o, h * 100 + ' plus ' + o, n, [h * 10 + o, num(h, o, 0)], ['zero', 'place'], { n: n }); }
     if (k === 2) return it('jumble', o + ' + ' + h * 100 + ' + ' + t * 10, o + ' plus ' + h * 100 + ' plus ' + t * 10, n, [num(o, h, t), num(h, o, t)], ['asSaid', 'swap'], { n: n });
     if (i % 8 === 3) { n = num(h, 0, o); return it('stretch', 'Stretch ' + n, 'Stretch ' + n + ' into its parts.', h * 100 + ' + ' + o, [h * 100 + ' + ' + o * 10, h * 10 + ' + ' + o], ['place', 'zero'], { n: n }); }
@@ -56,7 +57,7 @@
     if (rnd() < 0.5) { var s = a; a = b; b = s; }
     var r = a < b ? '<' : a > b ? '>' : '=', opp = a < b ? '>' : '<';
     var w = r === '=' ? ['<', '>'] : [opp, '='], m = r === '=' ? ['notSame', 'notSame'] : ['flip', 'same'];
-    return it('cmp', a + ' ? ' + b, 'Is ' + a + ' less than, equal to, or greater than ' + b + '?', r, w, m, { n1: a, n2: b, fixed: 1 });
+    return it('cmp', a + ' ? ' + b, 'Is ' + a + ' less than, equal to, or greater than ' + b + '?', r, w, m, { n1: a, n2: b, fixed: 1, hard: k === 2 || k === 4 || k === 1 || k === 6 });
   });
 
   /* P4 (g2-math/pv4): 10 more, 10 less, 100 more, 100 less, even across a hundred */
@@ -67,8 +68,9 @@
     if (r < 100 || r > 999) return null;   /* every answer a 3-digit number, as in the lesson */
     var w = by === 10 ? [n + (up ? 100 : -100), n + (up ? 1 : -1)] : [n + (up ? 10 : -10), n + (up ? 1 : -1)];
     var m = by === 10 ? ['hundred', 'one'] : ['ten', 'one'];
+    if (cross && by === 10) { w = [n + (up ? 10 : -10) + (up ? -100 : 100), n + (up ? 100 : -100)]; m = ['trade', 'hundred']; }   /* 693 + 10 = 603 (no new hundred), 401 - 10 = 491 (no hundred broken): the lesson's own mistake */
     if (i % 3 === 0) { w[1] = n + (up ? -by : by); m[1] = 'direction'; }
-    return it('jump', by + (up ? ' more' : ' less') + ' than ' + n, by + (up ? ' more than ' : ' less than ') + n, r, w, m, { n: n, by: by, up: up });
+    return it('jump', by + (up ? ' more' : ' less') + ' than ' + n, by + (up ? ' more than ' : ' less than ') + n, r, w, m, { n: n, by: by, up: up, hard: cross });
   });
 
   var CH = [['c1', 'Lodge Run']];
@@ -86,7 +88,7 @@
     level: function (id) { return BY[id] || null; },
     /* what the screen may show: no key; the compare gates are always < = >, every other set is shuffled */
     item: function (lv, i) { var l = BY[lv], d = l && l.items[i]; if (!d) return null;
-      return { lv: lv, i: i, kind: d.k, q: d.q, say: d.say, x: d.x, gates: d.x.fixed ? ['<', '=', '>'] : mix([d.a].concat(d.w)) }; },
+      return { lv: lv, i: i, kind: d.k, q: d.q, say: d.say, x: d.x, hard: d.h, gates: d.x.fixed ? ['<', '=', '>'] : mix([d.a].concat(d.w)) }; },
     /* THE JUDGE: right or wrong, the right gate, and which mistake his gate was */
     judge: function (lv, i, chosen) { var l = BY[lv], d = l && l.items[i]; if (!d) return { ok: false, right: '', mistake: '' };
       var c = String(chosen), k = d.w.indexOf(c);

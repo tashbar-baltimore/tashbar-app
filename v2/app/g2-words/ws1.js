@@ -216,7 +216,7 @@ WSU({
 "notes": [
 "First sound: w. Write <b>w</b>.",
 "Middle sound: short i. Write <b>i</b>.",
-"Short a or i, then l at the end? Write <b>ll</b>."
+"Short a or i, then l at the end? Most often, write <b>ll</b>."
 ],
 "end": "Short i, then l at the end: ll. will."
 }
@@ -241,7 +241,7 @@ WSU({
 "right": 0,
 "why": "Short i, then l at the end: write <b>ll</b>. <b>will</b>.",
 "pay": "Avi used the ll rule!",
-"hint": "Short a or i, then l at the end: ll."
+"hint": "Short a or i, then l at the end: most often ll."
 },
 "we3": {
 "w": "fix",

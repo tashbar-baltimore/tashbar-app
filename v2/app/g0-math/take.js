@@ -17,7 +17,7 @@
     return K.give(a - b, { start: a, max: 10, src: t[0], say: a + ' ' + t[1] + '. ' + t[2](b) + ' Tap ' + b + ' to take them. Then tap Done.', short: a + ' − ' + b,
       why: 'Take away ' + b + '. ' + (a - b) + ' are left: ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' }); };
   var sign = function () { var a = R(5, 10), b = R(1, Math.min(5, a - 1));
-    return K.give(a - b, { start: a, max: 10, src: K.PEAR, say: BIG(a + ' − ' + b) + '. Take away ' + b + '. Then tap Done.', short: a + ' − ' + b,
+    return K.give(a - b, { start: a, max: 10, src: K.PEAR, say: BIG(a + ' − ' + b) + '. Tap ' + b + ' pears to take them away.', short: a + ' − ' + b,
       why: a + ' − ' + b + ' means ' + a + ', take away ' + b + '. <b>' + (a - b) + '</b> are left.' }); };
   var oops = function () { var a = 8, b = 3; return K.give(5, { start: 8, max: 10, src: K.APPLE, say: BIG('8 − 3') + '. Eli says 3. Take away 3. Show how many are left.', short: 'Eli 8 − 3',
     why: '3 is how many we took. The answer is how many are LEFT: <b>5</b>.' }); };
@@ -39,14 +39,14 @@
       { o: bl(7, K.APPLE), line: '7 apples.' }, { o: bl(6, K.APPLE), line: 'Eli eats one.', wait: 1000 }, { o: bl(5, K.APPLE), line: 'And one more.' },
       { o: bl(5, K.APPLE), line: 'I count what is left: <b>5</b>.' }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap 3 ducks to take them away.', false]; PV.ask(sc, K.give(3, { start: 6, max: 10, src: K.DUCK, say: '6 ducks. 3 fly away. Tap 3 to take them. Then tap Done.' }), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count as you tap: 1, 2, 3. Then stop.', false]; PV.ask(sc, K.give(3, { start: 6, max: 10, src: K.DUCK, say: '6 ducks. 3 fly away. Tap 3 to take them. Then tap Done.' }), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: the minus sign', run: function (sc) {
     K.watch(sc, 'Watch me. ' + BIG('8 − 3') + '.', [
       { o: bl(8, K.PEAR), line: '8 − 3. Start with 8.' }, { o: bl(8, K.PEAR), line: 'The sign − means take away.' },
       { o: bl(7, K.PEAR), line: 'Take away 1.', wait: 900 }, { o: bl(6, K.PEAR), line: '2.', wait: 900 }, { o: bl(5, K.PEAR), line: '3.' },
       { o: bl(5, K.PEAR), line: '8 − 3 = <b>5</b>. 5 are left.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start with 9. Take away 4.', false]; PV.ask(sc, K.give(5, { start: 9, max: 10, src: K.PEAR, say: BIG('9 − 4') + '. Take away 4. Then tap Done.' }), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start with 9. Take away 4.', false]; PV.ask(sc, K.give(5, { start: 9, max: 10, src: K.PEAR, say: BIG('9 − 4') + '. Tap 4 pears to take them away.' }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The picnic', home: 'Put out 7 spoons. Take away 2. How many are left?' }, box);

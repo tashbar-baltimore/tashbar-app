@@ -1,99 +1,169 @@
 /* v2/app/g1-math/half.js: Level 1 Math, Lesson 24: halves and quarters (MATH.GEO.L02.02; the Grade 2 practice-book order: parts of a whole, before thirds and fractions at Level 2, g2-math/frac1).
-   I can cut a whole into halves and quarters. Builds on Lesson 23 (shape rules) and Lesson 12 (doubles).
-   Story: Shmuli's cake; it must be shared fairly, so every part must be the same size.
-   Models: cakes and trays cut into parts (equal: tap the one cut fairly; shade: tap the parts to shade them).
-   The mistake taught head-on: 2 parts that are not the same size are not halves; and more parts means smaller parts (a quarter is smaller than a half).
-   Big moment: five cakes shared, he shades each boy's part. Shared pieces: g4.js, g1m.js. */
+   I can cut a whole into halves and quarters. Builds on Lesson 23 (shape rules).
+   TEACH, PRACTICE, DEEPEN (seat L-K1, 2026-12-21; docs/TEACH-PRACTICE-DEEPEN.md 1b, the model g1-math/frev): the lesson only teaches
+   and checks; the game (The Bakery, level B1) does the practice.
+   World: the bakery counter (bake-counter-wide), the same place as the game. Honey cakes from above (bake-cake-top) sit on the counter.
+   Two ways: cut (he taps a line on the cake to cut it; halves are one cut through the middle, quarters a second cut across);
+   box (the cake is cut; he taps the pieces an order asks for, then Done).
+   The mistake taught head-on: 2 parts that are not the same size are not halves (Eli says they are, in the check);
+   and fewer parts means bigger parts (a half is bigger than a quarter).
+   Teach it again, another way (L.reteach): fold one part onto the other; halves match, parts that are not halves stick out.
+   Every line he must follow is spoken (L.hear). */
 (function () {
-  var R = G1M.rnd, BG = G1M.big, NM = { 2: ['half', 'halves'], 4: ['quarter', 'quarters'] };
-  var PIC = { scene: '/pics/g1-cake-cover.webp', alt: 'Shmuli proudly holds up a frosted cake in the bakery beside Abba in his apron, while Hop the bunny peeks over the counter',
-    cover: '/pics/core-math-frac0403-today.webp', coverAlt: 'Two boys hold up pizza pieces to compare them, with one pizza cut in halves and one cut in quarters',
-    end: '/pics/g1-cake-p8.webp', endAlt: 'Zeidy holds up a plate with a piece of cake while he, Shmuli and Abba laugh',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
-  var SH = function () { return R(0, 1) ? 'rect' : 'circle'; };
-  var PART = function (sh, n, o) { return '<div class="partbox" style="pointer-events:none">' + PV.part(sh, n, o) + '</div>'; };
-  var equal = function (n) { var sh = SH(), r = R(0, 2), opts = [0, 1, 2].map(function (i) { return [sh, n, i !== r]; });
-    return { kind: 'equal', opts: opts, right: r, say: 'Which is cut into <em>' + NM[n][1] + '</em>?', short: 'fair ' + NM[n][1],
-      why: NM[n][1].charAt(0).toUpperCase() + NM[n][1].slice(1) + ' are ' + n + ' parts, all the <b>same size</b>.' }; };
-  var shade = function (n, k, say) { var sh = SH(); k = k || 1;
-    return { kind: 'shade', shape: sh, n: n, k: k, say: say || 'Shade <em>' + (k === 1 ? 'one ' + NM[n][0] : k + ' ' + NM[n][1]) + '</em>.', short: k + ' of ' + n,
-      why: n + ' equal parts: each one is a ' + NM[n][0] + '. Shade <b>' + k + ' part' + (k > 1 ? 's' : '') + '</b>.' }; };
-  var howMany = function (n) { return { kind: 'pad', n: n, max: 1, say: 'How many <em>' + NM[n][1] + '</em> make a whole?', show: PART(SH(), n), short: NM[n][1] + ' in a whole',
-    why: 'Count the equal parts: <b>' + n + ' ' + NM[n][1] + '</b> make one whole.' }; };
-  /* whole, half, quarter: each is the answer (biggest, the same as two quarters, smallest; MISTAKES 47) */
-  var SZ = ['One whole cake', 'One half', 'One quarter'];
-  var size = function (w) { var q = [['One cake. Which is the <em>most</em> cake?', 0, 'The whole cake is more than any part of it.'], ['One cake. Which is the same as <em>two quarters</em>?', 1, 'Two quarters fill half the cake: <b>one half</b>.'], ['One cake. Which is the <em>least</em> cake?', 2, 'More parts means smaller parts. <b>One quarter</b> is the least.']][w];
-    return { kind: 'pick', keep: true, say: q[0], show: '<div style="display:flex;justify-content:center;pointer-events:none"><div style="width:150px">' + PV.part('circle', 1, {}).replace('class="part"', 'class="part" style="width:100%;height:auto"') + '</div></div>',   /* one whole cake, not cut: the shaded half and quarter let him answer by looks (L1-MATH-F review note) */
-      opts: SZ.slice(), right: q[1], n: SZ[q[1]], short: 'size ' + w, why: q[2] }; };
-  var I = { e2: function () { return equal(2); }, e4: function () { return equal(4); }, s2: function () { return shade(2); }, s4: function () { return shade(4); }, s42: function () { return shade(4, 2); },
-    h: function () { return howMany(R(0, 1) ? 2 : 4); } };
+  var R = G1M.rnd, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var click = function (el) { if (el) el.dispatchEvent(new MouseEvent('click', { bubbles: true })); };
+  var NM = { 2: ['half', 'halves'], 4: ['quarter', 'quarters'] }, Q = 0, U = 0;
+  var SCENE = { pic: '/pics/bake-counter-wide.webp', alt: 'A warm bakery counter with shelves of challah and a glass case of rugelach', work: true },
+    TOP = '/pics/bake-cake-top.webp', CR = 92;
+  var PIC = { end: '/pics/bake-tzvi-poses-2.webp', endAlt: 'Tzvi Hirsch in his green apron cheering with a fist raised' };
+  var css = function () { if ($('#hwcss')) return; var s = document.createElement('style'); s.id = 'hwcss'; s.textContent =
+    '.hw-cake{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1}.hw-cake svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 8px rgba(60,30,0,.45))}' +
+    '.hw-cake.tap{cursor:pointer}.hw-cake.tap:hover svg,.hw-cake.on svg{filter:drop-shadow(0 0 8px #ffd23f) drop-shadow(0 0 4px #ffd23f)}.hw-cake.bad svg{filter:drop-shadow(0 0 8px #f08080)}' +
+    '.hw-pc{cursor:default}.hw-pc.tap{cursor:pointer}.hw-up{fill:#ffd23f;fill-opacity:.5;stroke:#ffd23f;stroke-width:8;pointer-events:none}.hw-cut{stroke:#6b3a10;stroke-width:3.5;pointer-events:none}' +
+    '.hw-guide{stroke:#fff;stroke-width:3;stroke-dasharray:7 6;pointer-events:none}.hw-hit{stroke:transparent;stroke-width:18;cursor:pointer}.hw-hit:hover+.hw-guide{stroke:#ffd23f;stroke-width:5}' +
+    '.hw-flip{opacity:.62}.hw-num{font:900 26px system-ui,sans-serif;fill:#fff;stroke:#3b1d05;stroke-width:4;paint-order:stroke;text-anchor:middle;dominant-baseline:central;pointer-events:none}';
+    document.head.appendChild(s); };
+  var host = function (h) { css(); var el = $('#pvspots'); if (el) el.innerHTML = h; if ($('#pvsc')) $('#pvsc').classList.add('asking'); };
+  /* one cake: c = { vs: [x cuts], hs: [y cuts], rot, up: [pieces lifted], num: [pieces numbered], guides: [['v'|'h', at]], tapPc, flip } */
+  var cakeSvg = function (c) { c = c || {}; var id = 'hw' + (++U), vs = (c.vs || []).slice().sort(function (a, b) { return a - b; }), hs = (c.hs || []).slice().sort(function (a, b) { return a - b; });
+    var xe = [-CR].concat(vs, [CR]), ye = [-CR].concat(hs, [CR]), h = '', k = 0, up = c.up || [], num = c.num || [];
+    var fill = 'fill="url(#' + id + 'p)" clip-path="url(#' + id + 'c)"';
+    for (var r = 0; r < ye.length - 1; r++) for (var q = 0; q < xe.length - 1; q++, k++) {
+      var R4 = 'x="' + xe[q] + '" y="' + ye[r] + '" width="' + (xe[q + 1] - xe[q]) + '" height="' + (ye[r + 1] - ye[r]) + '"', mx = (xe[q] + xe[q + 1]) / 2, my = (ye[r] + ye[r + 1]) / 2;
+      h += '<rect class="hw-pc' + (c.tapPc ? ' tap' : '') + '" data-hp="' + k + '" ' + R4 + ' ' + fill + (c.tapPc ? ' role="button" aria-label="piece ' + (k + 1) + '"' : '') + '/>';
+      if (up.indexOf(k) >= 0) h += '<rect class="hw-up" ' + R4 + ' clip-path="url(#' + id + 'c)"/>';
+      if (num.indexOf(k) >= 0) h += '<text class="hw-num" x="' + mx * .8 + '" y="' + my * .8 + '" transform="rotate(' + (-(c.rot || 0)) + ' ' + mx * .8 + ' ' + my * .8 + ')">' + (num.indexOf(k) + 1) + '</text>';
+    }
+    if (c.flip != null) h += '<rect class="hw-flip" x="' + xe[0] + '" y="-' + CR + '" width="' + (c.flip - xe[0]) + '" height="' + 2 * CR + '" fill="url(#' + id + 'p)" clip-path="url(#' + id + 'c)" transform="translate(' + 2 * c.flip + ',0) scale(-1,1)"/>' +
+      '<clipPath id="' + id + 'r"><rect x="' + c.flip + '" y="-115" width="300" height="230"/></clipPath><circle cx="' + 2 * c.flip + '" r="' + CR + '" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="6 4" clip-path="url(#' + id + 'r)"/>';
+    vs.forEach(function (x) { h += '<line class="hw-cut" x1="' + x + '" y1="-' + CR + '" x2="' + x + '" y2="' + CR + '" clip-path="url(#' + id + 'c)"/>'; });
+    hs.forEach(function (y) { h += '<line class="hw-cut" x1="-' + CR + '" y1="' + y + '" x2="' + CR + '" y2="' + y + '" clip-path="url(#' + id + 'c)"/>'; });
+    (c.guides || []).forEach(function (g, i) { var L = g[0] === 'v' ? 'x1="' + g[1] + '" y1="-' + CR + '" x2="' + g[1] + '" y2="' + CR + '"' : 'x1="-' + CR + '" y1="' + g[1] + '" x2="' + CR + '" y2="' + g[1] + '"';
+      h += '<line class="hw-hit" data-hl="' + i + '" role="button" aria-label="a cut line" ' + L + ' clip-path="url(#' + id + 'c)"/><line class="hw-guide" ' + L + ' clip-path="url(#' + id + 'c)"/>'; });
+    return '<svg viewBox="-115 -115 230 230" role="img" aria-label="a round cake' + (k > 1 ? ' cut in ' + k + ' parts' : '') + '"><defs><pattern id="' + id + 'p" patternUnits="userSpaceOnUse" x="-115" y="-115" width="230" height="230">' +
+      '<image href="' + TOP + '" x="0" y="0" width="230" height="230" transform="rotate(' + (-(c.rot || 0)) + ' 115 115)"/></pattern><clipPath id="' + id + 'c"><circle r="' + CR + '"/></clipPath></defs>' +
+      '<image href="' + TOP + '" x="-115" y="-115" width="230" height="230"/><g transform="rotate(' + (c.rot || 0) + ')">' + h + '</g></svg>'; };
+  var cakeAt = function (c, x, y, w, o) { o = o || {}; return '<div class="hw-cake' + (o.btn != null ? ' tap' : '') + (o.on ? ' on' : '') + (o.bad ? ' bad' : '') + '"' + (o.btn != null ? ' data-hc="' + o.btn + '" role="button" aria-label="a cake"' : '') +
+    ' style="left:' + x + '%;top:' + y + '%;width:' + w + '%">' + cakeSvg(c) + '</div>'; };
+  var XS = { 1: [50], 2: [31, 69], 3: [19, 50, 81] }, YS = { 1: 52, 2: 55, 3: 58 }, WS = { 1: 41, 2: 33, 3: 28 };
+  var draw = function (cakes, o) { o = o || {}; host(cakes.map(function (c, i) { return cakeAt(c, XS[cakes.length][i], YS[cakes.length], WS[cakes.length], { btn: o.tap ? i : null, on: o.on === i, bad: o.bad === i }); }).join('')); };
+  var EQ = { 1: {}, 2: { vs: [0] }, 4: { vs: [0], hs: [0] } }, ROT = function () { return [0, 0, 30, 45, 90][R(0, 4)]; };
+  var eq = function (n, extra) { var c = { vs: (EQ[n].vs || []).slice(), hs: (EQ[n].hs || []).slice(), rot: ROT() }; for (var p in extra || {}) c[p] = extra[p]; return c; };
+  var BAD = { 2: function () { return { vs: [R(0, 1) ? 34 : -34], rot: ROT() }; }, 4: function () { return { vs: [R(0, 1) ? 30 : -30], hs: [R(0, 1) ? 32 : -32], rot: ROT() }; } };
+  var pcs = function (k) { return k === 1 ? 'one' : String(k); };
+  /* CUT: a whole cake with dashed lines; he taps a line to cut. Halves: 1 cut through the middle. Quarters: 2 cuts through the middle, across. */
+  var cut = function (n, o) { o = o || {}; var rot = ROT(), gs = [];
+    var offs = function () { return [-44, 0, 38].sort(function () { return Math.random() - .5; }); }, ori = R(0, 1) ? 'v' : 'h';
+    if (n === 2) offs().forEach(function (a) { gs.push([ori, a]); }); else { offs().forEach(function (a) { gs.push(['v', a]); }); offs().forEach(function (a) { gs.push(['h', a]); }); }
+    var it = { kind: 'hwcut', q: ++Q, act: true, drawn: 1, n: n, say: o.say || ('Cut the cake in ' + NM[n][1] + '.'), short: 'cut ' + n + ':' + gs.map(function (g) { return g.join(''); }).join(','),
+      why: o.why || (n === 2 ? 'Cut through the <b>middle</b>. Then the 2 parts are the same size.' : 'Cut through the middle, then <b>across the middle</b>. 4 parts, the same size.') };
+    it.draw = function (sc, head, finish) { var did = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline">Tap a line to cut.</div>');
+      var paint = function () { var c = { rot: rot, vs: [], hs: [], guides: [] };
+        did.forEach(function (i) { (gs[i][0] === 'v' ? c.vs : c.hs).push(gs[i][1]); });
+        if (did.length < n / 2) c.guides = gs.map(function (g, i) { return did.indexOf(i) < 0 ? g : ['x', 999]; });
+        draw([c]);
+        $$('[data-hl]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.hl; if (did.indexOf(i) >= 0 || gs[i][0] === 'x') return; did.push(i); STAGE.tone([[300, .08, .12, 'sawtooth']]); paint();
+          if (did.length >= n / 2) { var ok = did.every(function (j) { return gs[j][1] === 0; }) && (n === 2 || gs[did[0]][0] !== gs[did[1]][0]);
+            finish(ok, did.map(function (j) { return gs[j].join(''); }).join(','), $('.hw-cake'), it.why); } }; }); };
+      paint(); };
+    it.auto = function (wrong) { var mid = gs.map(function (g, i) { return g[1] === 0 ? i : -1; }).filter(function (i) { return i >= 0; }), off = gs.map(function (g, i) { return g[1] !== 0 ? i : -1; }).filter(function (i) { return i >= 0; });
+      var pickI = wrong ? [off[0]].concat(n === 4 ? [mid[0]] : []) : mid; pickI.forEach(function (i) { click($('[data-hl="' + i + '"]')); }); };
+    return it; };
+  /* BOX: the cake is cut in n equal parts; he taps the k pieces the order asks for, then Done */
+  var box = function (n, k, o) { o = o || {}; var c = eq(n, { tapPc: true });
+    var it = { kind: 'hwbox', q: ++Q, act: true, drawn: 1, n: k, say: o.say || ('Box ' + pcs(k) + ' ' + NM[n][k === 1 ? 0 : 1] + '.'), short: 'box ' + k + '/' + n + (o.say ? 's' : ''),
+      why: o.why || ('The cake is in ' + n + ' same parts. Box <b>' + k + ' part' + (k > 1 ? 's' : '') + '</b>.') };
+    it.draw = function (sc, head, finish, quiet) { var up = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hwok">Done</button></div>');
+      var paint = function () { c.up = up; draw([c]); $('#rl').textContent = quiet ? '' : (up.length ? up.length + ' piece' + (up.length > 1 ? 's' : '') + ' in the box.' : 'Tap a piece to box it.');
+        $$('[data-hp]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.hp, j = up.indexOf(i); if (j >= 0) up.splice(j, 1); else up.push(i); STAGE.tone([[520 + up.length * 60, .05, .08, 'triangle']]); paint(); }; }); };
+      $('#hwok').onclick = function () { if (!up.length) { PV.info('Tap a piece first.'); return; } finish(up.length === k, up.length, $('#hwok'), it.why); };
+      paint(); };
+    it.auto = function (wrong) { var m = wrong ? (k < n ? k + 1 : k - 1) : k; for (var i = 0; i < m; i++) click($('[data-hp="' + i + '"]')); click($('#hwok')); };
+    return it; };
+  /* FIND: three cakes; he taps the one asked for */
+  var find = function (n, o) { o = o || {}; var other = n === 2 ? 4 : 2, list = [eq(n), BAD[n](), eq(other)].map(function (c, i) { c.key = i; return c; }).sort(function () { return Math.random() - .5; }),
+    t = list.map(function (c) { return c.key; }).indexOf(0);
+    var it = { kind: 'hwfind', q: ++Q, act: true, drawn: 1, n: t, say: o.say || ('Tap the cake cut in ' + NM[n][1] + '.'), short: 'find ' + n + ':' + list.map(function (c) { return c.key; }).join(''),
+      why: o.why || (NM[n][1].charAt(0).toUpperCase() + NM[n][1].slice(1) + ' are ' + n + ' parts, all the <b>same size</b>.') };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say)); draw(list, { tap: true });
+      $$('[data-hc]').forEach(function (b) { b.onclick = function () { b.classList.add('on'); finish(+b.dataset.hc === t, +b.dataset.hc, b, it.why); }; }); };
+    it.auto = function (wrong) { click($('[data-hc="' + (wrong ? (t + 1) % 3 : t) + '"]')); };
+    return it; };
+  /* BIGGER: two same cakes, one in halves and one in quarters; he taps the bigger piece */
+  var big = function (o) { o = o || {}; var hf = R(0, 1), cs = [0, 1].map(function (i) { return eq(i === hf ? 2 : 4, { tapPc: true }); });
+    var it = { kind: 'hwbig', q: ++Q, act: true, drawn: 1, n: hf, say: o.say || 'Tap the bigger piece.', short: 'big ' + hf, why: o.why || 'Fewer parts, bigger parts. <b>One half</b> is bigger than one quarter.' };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say)); draw(cs);
+      $$('.hw-cake').forEach(function (cake, j) { [].forEach.call(cake.querySelectorAll('[data-hp]'), function (p) { p.onclick = function () { cs[j].up = [+p.dataset.hp]; draw(cs); finish(j === hf, j === hf ? 'half' : 'quarter', $$('.hw-cake')[j], it.why); }; }); }); };
+    it.auto = function (wrong) { click($$('.hw-cake')[wrong ? 1 - hf : hf].querySelector('[data-hp]')); };
+    return it; };
+  /* COUNT: he taps each piece to number it, then types how many make the whole */
+  var count = function (n, o) { o = o || {}; var c = eq(n, { tapPc: true });
+    var it = { kind: 'hwcount', q: ++Q, act: true, drawn: 1, n: n, say: o.say || ('How many ' + NM[n][1] + ' make the cake? Tap each one.'), short: 'count ' + n + (o.say ? 'w' : ''),
+      why: o.why || ('Count the same parts: <b>' + n + ' ' + NM[n][1] + '</b> make the whole cake.') };
+    it.draw = function (sc, head, finish, quiet) { var got = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div id="hwpad"></div>');
+      var paint = function () { c.num = got; draw([c]);
+        $$('[data-hp]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.hp; if (got.indexOf(i) >= 0) return; got.push(i); STAGE.tone([[480 + got.length * 60, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String(got.length)); paint(); }; }); };
+      paint(); PV.pad($('#hwpad'), function (v, b) { finish(v === n, v, b, it.why); }, 1); };
+    it.auto = function (wrong) { for (var i = 0; i < n; i++) click($('[data-hp="' + i + '"]')); click($('#hwpad [data-k="' + (wrong ? n + 1 : n) + '"]')); click($('#hwpad [data-k="ck"]')); };
+    return it; };
+  /* "Watch me": plays by itself; each step { f, line, wait } */
+  var watch = function (sc, title, steps, done) {
+    PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
+    var k = 0; $('#nav').innerHTML = ''; if (steps[0]) steps[0].f();
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', done || function () { PV.go(); }); return; }
+      var s = steps[k++]; s.f(); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, ''));
+      setTimeout(step, s.wait || 1900); };
+    setTimeout(step, 500); };
+  var again = function (back) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    return { we: function () { window.__pv = { idx: -1, id: 'we9' }; }, back: function () { window.__pv = keep; back(); } }; };
+  var one = function (c) { return function () { draw([c]); }; };
+
+  var oops = function () { return find(2, { say: 'Eli says any 2 parts are halves. Tap the real halves.', why: 'Eli is wrong. Halves are 2 parts, the <b>same size</b>.' }); };
   var LEVELS = [
-    { name: 'Level 1: halves', n: 4, gen: function (k) { return [I.e2, I.s2, function () { return howMany(2); }, I.s2][k](); } },
-    { name: 'Level 2: quarters', n: 4, gen: function (k) { return [I.e4, I.s4, function () { return size(2); }, function () { return howMany(4); }][k](); } },
-    { name: 'Level 3: halves and quarters', n: 4, gen: function (k) { return [I.s42, function () { return size(0); }, I.e4, function () { return size(1); }][k](); } }
+    { name: 'Cut the cake', n: 2, gen: function (k) { return cut(k ? 4 : 2); } },
+    { name: 'Box the order', n: 2, gen: function (k) { return k ? box(4, R(2, 3)) : box(2, 1); } },
+    { name: 'Which cake? Which piece?', n: 2, gen: function (k) { return k ? big() : find(4); } }
   ];
-  var checkSet = function () { var o = [0, 1, 2].sort(function () { return Math.random() - .5; }); return [I.e2(), size(o[0]), I.s4(), size(o[1]), I.h(), size(o[2])]; };
-  var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Shmuli\'s cake', run: function (sc) {
-    PV.show(sc, STAGE.say('Share the <em>cake</em> fairly!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Shmuli baked a cake.</p><p>He will share it with Eli.</p><p>Who gets the big piece?</p></div></div>' +
-      '<div class="hpoint"><span>The point</span>Fair parts are all the same size.</div>');
-    PV.next('Let\'s cut');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Shmuli\'s cake', run: function (sc) {
-    var it = equal(2); it.say = 'Which cake is cut fairly for two?'; it.pay = 'Two equal parts. Fair!'; PV.ask(sc, it, 'learn', PV.go);
+  var checkSet = function () { return [cut(2), box(4, R(1, 3)), oops(), cut(4), big(), count(R(0, 1) ? 2 : 4)]; };
+  var S = [], box2 = { stars: 1 };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: <em>halves</em> and <em>quarters</em>!')); draw([{}]); PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'trace', what: 'side', pts: PV.SHP.rect, n: '4 sides', say: 'Warm-up! Tap each <em>side</em>.', short: 'sides of a rectangle', why: 'A rectangle has <b>4 sides</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up! What is 4 + 4?', show: BG('4 + 4 = ?'), short: '4 + 4', why: 'A double: 4 + 4 = <b>8</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: halves', run: function (sc) {
-    G4.worked(sc, 'Cut in <em>halves</em>.', [PART('circle', 1), PART('circle', 2), PART('circle', 2, { shaded: [0] })],
-      ['One whole cake.', 'Cut it into 2 equal parts.', 'Each part is one half. 2 halves make a whole.'], 'Halves: 2 equal parts.');
+    PV.ask(sc, count(4, { say: 'Warm-up. How many pieces? Tap each one.', why: 'Tap each piece once: <b>4 pieces</b>.' }), 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me cut', run: function (sc) {
+    watch(sc, 'Watch me <em>cut</em>.', [
+      { f: one({}), line: 'Two boys share this cake.' },
+      { f: one({ guides: [['v', 0]] }), line: 'I cut right through the middle.' },
+      { f: one({ vs: [0] }), line: '2 parts, the same size. Each is one <b>half</b>.', wait: 2600 },
+      { f: one({ vs: [0], guides: [['h', 0]] }), line: 'Four boys? I cut again, across the middle.' },
+      { f: one({ vs: [0], hs: [0] }), line: '4 parts, the same size. Each is one <b>quarter</b>.', wait: 2600 }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: quarters', run: function (sc) {
-    G4.worked(sc, 'Cut in <em>quarters</em>.', [PART('rect', 2), PART('rect', 4), PART('rect', 4, { shaded: [0] })],
-      ['A tray cut in halves.', 'Cut each half again: 4 equal parts.', 'Each part is one quarter. 4 quarters make a whole.'], 'Quarters: 4 equal parts. Also called fourths.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Cut right through the middle.', false]; PV.ask(sc, cut(2), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me box', run: function (sc) {
+    var c = function (up) { return function () { draw([{ vs: [0], hs: [0], up: up }]); }; };
+    watch(sc, 'Watch me <em>box</em> an order.', [
+      { f: c([]), line: 'The cake is in 4 same parts.' },
+      { f: c([0]), line: 'Moshe wants one quarter. I box 1 part.', wait: 2300 },
+      { f: c([0, 1]), line: 'Half the cake is 2 quarters.', wait: 2300 },
+      { f: function () { draw([{ vs: [0], up: [0] }, { vs: [0], hs: [0], up: [0] }]); }, line: 'One half is bigger than one quarter.', wait: 2600 }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: more parts, smaller', run: function (sc) {
-    G4.worked(sc, 'Half or quarter: which is <em>bigger</em>?', [PART('circle', 2, { shaded: [0] }), PART('circle', 4, { shaded: [0] }), PART('circle', 4, { shaded: [0, 1] })],
-      ['One half of the cake.', 'One quarter is smaller.', 'Two quarters fill one half.'], 'More parts means smaller parts.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap one of the 4 parts.', false];
-    var it = shade(4); it.pay = 'One quarter!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Are the parts the same size?', true];
-    PV.ask(sc, { kind: 'who', say: 'Is this cake cut in halves?', show: PART('circle', 2, { unequal: true }),
-      opts: [{ name: 'Dovid', say: 'Yes. It has 2 parts.', pic: PIC.dovid }, { name: 'Avi', say: 'Yes. It is a cake.', pic: PIC.avi }, { name: 'Eli', say: 'No. The parts are not equal.', pic: PIC.eli }], right: 2,
-      why: 'Halves must be the <b>same size</b>. One part is bigger, so these are not halves. A cake can be cut in parts that are not equal.', pay: 'Fair parts are equal!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the equal parts.', true]; PV.ask(sc, howMany(4), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['More parts, smaller parts.', true]; PV.ask(sc, size(2), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five cakes shared */
-  var ORD = [[2, 1, 'Cake 1: two boys. Shade one share.'], [4, 1, 'Cake 2: four boys. Shade one share.'], [4, 2, 'Cake 3: Eli eats 2 quarters. Shade them.'], [2, 1, 'Tray 4: two boys. Shade one share.'], [4, 3, 'Cake 5: Hop ate one quarter. Shade the rest.']], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Five cakes', run: function bigRun(sc) {
-    var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Five cakes. Share each one fairly.'); window.__big = { ask: true }; STAGE.item();
-    var it = shade(o[0], o[1], o[2]); it.shape = oi === 3 ? 'rect' : 'circle'; it.pay = o[1] + ' ' + (o[1] === 1 ? NM[o[0]][0] : NM[o[0]][1]) + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: (oi === 3 ? 'Tray ' : 'Cake ') + (oi + 1), slip: o[1] + ' of ' + o[0] + ' parts' }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid cut this. What went wrong?', show: PART('rect', 4, { unequal: true }) + G4.oopsShow(PIC.dovid, 'Dovid', 'I cut it in quarters.'),
-      opts: ['The 4 parts are not equal.', 'Nothing. It is right.', 'Quarters need 2 parts.'], right: 0, n: 'not equal',
-      why: 'Quarters are 4 <b>equal</b> parts. His parts are big and small.', pay: 'Quarters must be equal!' }, 'learn', function () {
-      var it = equal(4); it.say = 'Fix it. Which is cut in <em>quarters</em>?'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var n = R(3, 10), d = R(1, 3), p = R(1, 4), cs = [], k = ['tri3', 'sq', 'pent', 'hex'][R(0, 3)], sides = PV.SHP[k].length;
-    for (var i = 0; i < d; i++) cs.push('d'); for (i = 0; i < p; i++) cs.push('p');
-    G4.mixed(sc, [
-      { kind: 'trace', what: 'corner', pts: PV.SHP[k], n: sides + ' corners', say: 'Tap each <em>corner</em> to count it.', short: 'corners ' + sides, why: 'It has <b>' + sides + ' corners</b>.' },
-      { kind: 'count', coins: cs, n: d * 10 + p, say: 'How much money? Count on.', short: cs.join(''), why: 'Dimes first, then pennies: <b>' + (d * 10 + p) + '¢</b>.' },
-      I.s4(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'units', n: n, say: 'Lay cubes under the rope. How long?', short: 'rope ' + n, why: 'Cubes end to end, no gaps: <b>' + n + ' cubes</b>.' }
-    ]);
-  } });
-  G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can cut <em>halves</em> and <em>quarters</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Shmuli\'s cake', home: 'Cut a sandwich into halves, then quarters.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-half', skill: 'I can cut a whole into halves and quarters.', builds: 'Level 1, Lesson 23: shape rules', grower: { label: 'Cakes', slots: 40 }, screens: S }); });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap one piece. Then tap Done.', false]; PV.ask(sc, box(4, 1), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+  G4.checkScreen(S, checkSet, box2);
+  G4.done(S, { say: 'I can cut <em>halves</em> and <em>quarters</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The bakery', home: 'Cut a sandwich in halves, then quarters.' }, box2);
+  /* TEACH IT AGAIN, ANOTHER WAY (F3): fold one part onto the other. Halves match. */
+  var reteach = function (sc, back) { var g = again(back);
+    watch(sc, 'Let\'s fold the parts.', [
+      { f: one({ vs: [0] }), line: 'Fold one part over the other.' },
+      { f: one({ vs: [0], flip: 0 }), line: 'They match. These are <b>halves</b>.', wait: 2600 },
+      { f: one({ vs: [34] }), line: 'Now this cake.' },
+      { f: one({ vs: [34], flip: 34 }), line: 'Look! It sticks out. Not halves.', wait: 2600 }], function () {
+      g.we(); PV.nextHint = ['Do the 2 parts match?', false];
+      PV.ask(sc, find(2), 'learn', g.back); });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, id: 'g1-half', game: { game: 'bakery', skill: 'MATH.GEO.L02.02' }, skill: 'I can cut a whole into halves and quarters.', builds: 'Level 1, Lesson 23: shape rules', grower: { label: 'Cakes', slots: 24 }, screens: S }); });
 })();

@@ -10,8 +10,8 @@
    Two-right test (PROMPT-V6 section 4): the reason pick offers three different reasons and only one names the marked pair; the
    matching-side pick offers the three sides of the second triangle; every key is worked from the drawing (lines and label places
    read from the svg) by docs/v2-all/program/l8-checks/chkl8e.js.
-   Mistake met head-on: calling same-side interior angles equal. Big moment: five angles on the roof frame.
-   Who's right? turn: Tzvi (tran9 Binyamin). Oops: Avrumi. */
+   Mistake met head-on: calling same-side interior angles equal. Shape (TEACH-PRACTICE-DEEPEN 1b): a game follows, so no big moment, oops or mixed review.
+   Who's right? turn: Tzvi (tran9 Binyamin). */
 (function () {
   var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
   var PIC = { scene: '/pics/m2-site-bg.webp', alt: 'A sunny building site beside a brick shul: the first walls of a new hall, bricks, boards and a cement mixer',
@@ -125,25 +125,32 @@
   /* the short try (a game level follows): acts in 5 of 6 */
   var LEVELS = [
     { name: 'Level 1: equal angles', n: 2, gen: function (k) { return [I.all, I.name][k](); } },
-    { name: 'Level 2: the frame and a triangle', n: 2, gen: function (k) { return [I.all, I.tri][k](); } },
+    { name: 'Level 2: the frame and a triangle', n: 2, gen: function (k) { return [I.name, I.tri][k](); } },
     { name: 'Level 3: name the angle', n: 2, gen: function (k) { return [I.name, I.all][k](); } }
   ];
-  var checkSet = function () { return [I.all(), I.all(), I.tri(), I.name(), I.ext(), I.why()]; };
+  var checkSet = function () { return [I.all(), I.name(), I.tri(), I.name(), I.ext(), I.why()]; };
   /* "I do" on the frame: each step { line, A, marks, gold } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0, sh = function (o) { frame({ A: o.A, marks: o.marks, gold: o.gold }); }; sh(steps[0]);
-    var step = function () { if (k >= steps.length) { PV.next('Next', function () { PV.go(); }); return; } var o = steps[k++]; sh(o);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; sh(o);
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: the crossings are <em>copies</em>.', [
+      { A: 50, marks: { 1: '50°' }, gold: 1, line: 'The top crossing: one angle is 50°.' },
+      { A: 50, marks: { 1: '50°', 0: '130°', 2: '50°', 3: '130°' }, gold: 1, line: 'Its four angles: 50, 130, 50, 130.' },
+      { A: 50, marks: { 1: '50°', 0: '130°', 2: '50°', 3: '130°', 5: '50°', 4: '130°', 6: '50°', 7: '130°' }, gold: 5, line: 'The beams are parallel. The bottom crossing is a copy.' },
+      { A: 50, marks: { 1: '50°', 0: '130°', 2: '50°', 3: '130°', 5: '50°', 4: '130°', 6: '50°', 7: '130°' }, gold: 5, line: 'Sharp ones: 50°. Wide ones: 130°.' }],
+    I.all, 'The two crossings are copies. Sharp angles are all the same.'); };
   var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The roof frame', run: function (sc) {
-    PV.show(sc, STAGE.say('Reb Yehuda builds the <em>roof frame</em>!') + '<p class="hline">Two beams lie parallel.</p><p class="hline">A slanted rafter crosses both.</p><p class="hline">Each cut needs the right angle.</p>');
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Find <em>angles</em> on parallel beams.') + '<p class="hline">Two beams lie parallel. A rafter crosses both.</p>');
     frame({ A: 60, marks: { 1: '60°' }, gold: 1 });
-    PV.next('Let\'s find the angles');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The roof frame', run: function (sc) {
-    PV.ask(sc, nameAct({ A: 60, p: 1, k: 'c', say: 'Tap the angle in the same place below.', story: 'The gold angle is 60°.', pay: 'Same place, same angle!' }), 'learn', PV.go);
+    PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 115, max: 3, say: 'Warm-up! Subtract.', show: Bs('180 − 65 = ' + Q), short: '180 − 65', why: '180 − 65 = <b>115</b>.' }, 'learn', PV.go);
@@ -151,76 +158,45 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Warm-up! Flip (2, 3) over the x-axis.', show: Bs('(2, 3)'), opts: ['(2, −3)', '(−2, 3)', '(−2, −3)'], right: 0, n: '(2, −3)', short: 'flip', why: 'Over the x-axis, y changes sign: <b>(2, −3)</b>.' }), 'learn', PV.go);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: one crossing', run: function (sc) {
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: one crossing', run: function (sc) {
     demo(sc, 'A <em>straight line</em> is 180°.', [
       { A: 60, marks: { 1: '60°' }, gold: 1, line: 'The rafter crosses the top beam. One angle is 60°.' },
       { A: 60, marks: { 1: '60°', 0: '120°' }, gold: 1, line: 'Side by side on a straight line: 180 − 60 = 120.' },
       { A: 60, marks: { 1: '60°', 0: '120°', 2: '60°' }, gold: 1, line: 'Across from it: vertical angles. They are equal: 60.' },
       { A: 60, marks: { 1: '60°', 0: '120°', 2: '60°', 3: '120°' }, gold: 1, line: 'Side by side: add to 180. Across: equal.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: parallel lines', run: function (sc) {
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Across the crossing, at the same beam.', false]; PV.ask(sc, nameAct({ A: 65, p: 1, k: 'v' }), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: parallel lines', run: function (sc) {
     demo(sc, 'Parallel beams: the <em>same place</em>.', [
       { A: 60, marks: { 1: '60°' }, gold: 1, line: 'The rafter crosses both beams at the same slant.' },
       { A: 60, marks: { 1: '60°', 5: '60°' }, gold: 1, line: 'Same place on the other beam: corresponding angles. Equal.' },
       { A: 60, marks: { 1: '60°', 5: '60°', 2: '60°', 6: '60°' }, gold: 1, line: 'So all four sharp angles are 60°.' },
       { A: 60, marks: { 1: '60°', 5: '60°', 2: '60°', 6: '60°', 0: '120°', 3: '120°', 4: '120°', 7: '120°' }, gold: 1, line: 'All four wide angles are 180 − 60 = 120.' }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: inside angles', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Sharp angles are all equal. Wide ones too.', false]; PV.ask(sc, I.all(), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: inside angles', run: function (sc) {
     demo(sc, 'Between the <em>beams</em>.', [
       { A: 60, marks: { 2: '60°' }, gold: 2, line: 'Between the beams: inside angles.' },
       { A: 60, marks: { 2: '60°', 5: '60°' }, gold: 2, line: 'Inside, on the other side of the rafter: alternate inside. Equal.' },
       { A: 60, marks: { 2: '60°', 4: '120°' }, gold: 2, line: 'Inside, on the same side: same-side inside.' },
       { A: 60, marks: { 2: '60°', 4: '120°' }, gold: 2, line: 'They are not equal. They add to 180: 60 + 120.' }]);
   } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: triangles', run: function (sc) {
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Between the beams, on the same side.', true]; PV.ask(sc, nameAct({ A: 55, p: 3, k: 'same' }), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Same side inside: add to 180.', true];
+    PV.ask(sc, { kind: 'who', say: 'One is 70°. Find ?. Who\'s right?', show: par([[2, '70°'], [4, '?']]),
+      opts: [{ name: 'Dovid', say: '70°. Parallel lines make equal angles.', pic: PIC.dovid }, { name: 'Tzvi', say: '110°. Same-side inside: 180 − 70.', pic: PIC.tzvi }, { name: 'Avrumi', say: '20°. 90 − 70.', pic: PIC.avrumi }], right: 1,
+      why: 'Between the beams, on the same side: they add to 180. 180 − 70 = <b>110°</b>.', pay: 'Tzvi is right!' }, 'learn', PV.go);
+  } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: triangles', run: function (sc) {
     G4.worked(sc, 'A triangle is <em>180°</em>.', [tri('50°', '70°', '?'), Bs('180 − 50 − 70 = 60'), tri('50°', '70°', '?', true), Bs('50 + 70 = 120')],
       ['Two angles are 50° and 70°.', 'All three add to 180: C is 60°.', 'Now the outside angle at C.', 'It equals the two far angles: 120°.'], 'Outside angle: add the two far angles.');
   } });
-  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: say why', run: function (sc) {
-    G4.worked(sc, 'A short <em>proof</em>: a reason for each step.', [par([[1, '60°'], [2, '?'], [6, '?']]), Bs('top: 60° · vertical angles'), Bs('bottom: 60° · corresponding'), Bs('ABC ≅ DEF: AB matches DE')],
-      ['We know one angle: 60°.', 'Step 1: across from it, 60°. Reason: vertical angles.', 'Step 2: the same place below, 60°. Reason: corresponding angles.', 'Congruent triangles: the letters match in order.'], 'Every step needs a reason.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Sharp angles are all equal. Wide ones too.', false]; PV.ask(sc, I.all(), 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Same side inside: add to 180.', true];
-    PV.ask(sc, { kind: 'who', say: 'One is 70°. Find ?. Who\'s right?', show: par([[2, '70°'], [4, '?']]),
-      opts: [{ name: 'Dovid', say: '70°. Parallel lines make equal angles.', pic: PIC.dovid }, { name: 'Tzvi', say: '110°. Same-side inside: 180 − 70.', pic: PIC.tzvi }, { name: 'Yehuda', say: '20°. 90 − 70.', pic: PIC.yehuda }], right: 1,
-      why: 'Between the beams, on the same side: they add to 180. 180 − 70 = <b>110°</b>.', pay: 'Tzvi is right!' }, 'learn', PV.go);
-  } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['All three add to 180.', true]; PV.ask(sc, I.tri(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Between the beams, on the same side.', true]; PV.ask(sc, nameAct({ A: 55, p: 3, k: 'same' }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five cuts on the roof frame */
-  var MY = [
-    allAct({ A: 55, p: 1, same: true, who: 'Sharp cuts', say: 'Rafter 1: tap every 55° angle.', story: 'The rafter meets the beam at 55°.', pay: 'Four sharp cuts!' }),
-    allAct({ A: 55, p: 1, same: false, who: 'Wide cuts', say: 'Rafter 1: tap every 125° angle.', story: '180 − 55 = 125.', pay: 'Four wide cuts!' }),
-    G4.shuf({ kind: 'pick', who: 'The reason', say: 'Rafter 2: both are 65°. Why?', show: par([[2, '65°'], [5, '65°']]), opts: [NAME.alt, NAME.v, NAME.same], right: 0, n: 'alternate', short: 'frame 3', why: '<b>' + NAME.alt + '</b>', pay: 'Alternate inside!' }),
-    { kind: 'pad', n: 55, max: 3, who: 'Triangle', say: 'A corner brace: find angle C.', show: tri('55°', '70°', '?'), short: 'frame 4', why: '180 − 55 − 70 = <b>55°</b>.', pay: '55°!' },
-    { kind: 'pad', n: 125, max: 3, who: 'Outside angle', say: 'Find the outside angle at C.', show: tri('55°', '70°', '?', true), short: 'frame 5', why: '55 + 70 = <b>125°</b>.', pay: '125°!' }
-  ], mi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'The roof frame', run: function bigRun(sc) {
-    var hd = G4.bigHead(PIC.frame, PIC.frameAlt, 'Five cuts on the roof frame.'); window.__big = { ask: true }; STAGE.item();
-    PV.ask(sc, MY[mi].draw ? MY[mi] : Object.assign({}, MY[mi]), 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: MY[mi].who, slip: MY[mi].pay.replace('!', '') }); mi++; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Same-side inside. What went wrong?', show: par([[2, '70°'], [4, '70° ?']]) + G4.oopsShow(PIC.avrumi, 'Avrumi', '70° and 70° ?'),
-      opts: ['Same-side inside angles add to 180: 110°.', 'He should double it: 140°.', 'Nothing. Parallel lines make equal angles.'], right: 0, n: 'add to 180',
-      why: 'Inside, on the same side: one sharp, one wide. They add to 180.', pay: 'They add to 180!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 110, max: 3, say: 'Fix it. Find ?.', show: par([[2, '70°'], [4, '?']]), short: 'fix', why: '180 − 70 = <b>110°</b>.' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      I.ext(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 13, max: 2, say: 'How long is the long side?', show: Bs('5² + 12² = c²'), short: 'c', why: '25 + 144 = 169. √169 = <b>13</b>.' },
-      { kind: 'pad', n: 7, max: 2, say: 'Which whole number goes in the box?', show: Bs(Q + ' < √50 < 8'), short: '√50 below', why: '49 < 50 < 64: <b>7</b>.' },
-      { kind: 'pad', n: 5, max: 1, say: 'What number goes on top?', show: Bs('0.555... = ' + Q + '/9'), short: '0.555...', why: 'One digit repeats: over 9. <b>5/9</b>.' },
-      { kind: 'pad', n: -4, max: 2, neg: true, say: 'Turn halfway round (0, 0). New x?', show: Bs('(4, 1) → (' + Q + ', −1)'), short: 'half turn', why: 'Both signs change: <b>−4</b>.' }
-    ]);
-  } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Equal, or add to <em>180°</em>? Say why.', pic: PIC.done, alt: PIC.doneAlt, title: 'The roof is on', home: 'Find two parallel lines and a slanted line at home. Name two equal angles.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every board he earns goes on the pile in the yard */
     grows: { pieces: ['/pics/m2-cut-board.webp'], size: 12, n: 24, at: (function () { var a = []; for (var i = 0; i < 24; i++) a.push([8 + (i % 3) * 13, 96 - Math.floor(i / 3) * 2.2]); return a; })() } },
-    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.02' }, shufPicks: true, id: 'g8-ang9', skill: 'I can find angles with parallel lines and triangles, and say why.', builds: 'Level 8: slide, flip and turn', grower: { label: 'Boards', slots: 24 }, screens: S }); });
+    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.02' }, shufPicks: true, id: 'g8-ang9', skill: 'I can find angles with parallel lines and triangles, and say why.', builds: 'Level 8: slide, flip and turn', grower: { label: 'Boards', slots: 24 }, reteach: reteach, screens: S }); });
 })();

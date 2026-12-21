@@ -88,6 +88,18 @@ Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37;
 cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
 
 ## Next step (exact)
+00. Review 9 (W0 + chapters 2-5, `river-rev9.json`): no wrong number anywhere; ingredients 3,4,4,3,4,4,3,4,4,3,3; pairs W0 3, W5-W8 4,
+   W9 3, W10 3, W11 4, W12 3, W13 4, W14 4, W15 3, W16 2. FIXED after it: W16 rat8b's decimal x decimal (-0.5 x (-0.4) = 0.2, the
+   1-place slip), decimal / decimal, jumps below zero on the rope, "Different signs: minus."; W0 tenths slip has its own card
+   (W0:tcount), hundredths on a 0-0.1 rope, "1 tenth"; W9 "1 jump", its own lines, share on the rope (4.8 / 4); W10 "1 part"; W12
+   own lines; W14 divide on the rope; W15 different bottoms below zero (-3/4 + 1/2). Sea pictures ordered: GAME-RIVER-3 (SENT 2026-12-21).
+   NOT done: W12 ropes in hundredths (1/3 is never on a hundredths cork, so the spot rule refuses it; it is on a rope cut in 30ths),
+   pick ropes still long after the reveal when the point slips are far apart (that distance IS the mistake), a new play per chapter.
+   2026-12-21 later: the rest of rev9's asks done: W0 money swap ($5.02 for $2.05; 45 cents is not $4.50); W10 "That is times." lines and a halves rope (Count the halves in 3: 3 / 0.5 = 6); W12 "0.3 is 3/10." lines, 0.16 for 1/6 is 'stop'; W15
+   answers simplified (-2/4 = -1/2); W9 "4.5 has 1 place. You need 2.", "12 is too big. 4.8 / 4 is about 1.", 0.45 x 10 on a 0-5 rope;
+   W14 drops "That is -9. 4 drops of 3 is -12." game-mistakes clean (767 items).
+   NEXT: screens (scratch rev12) and a fresh review (rev10) of the levels under 4: W0, W9, W10, W12, W15, W16.
+
 0. Review 8 (chapters 2-4, `river-rev8.json`): ingredients 3,4,4,2,4,4,3,4,4,1,3; pairs W5 4, W6 4, W7 4, W8 3, W9 1, W10 1, W11 1, W12 1.
    The 1s came from a real bug: fit() wrote pick-rope boards with 0 places (2.5 showed as 3). FIXED: boards only at 0, middle, end,
    each with its own places; W11 2.5/100 and 1/40 boards gone; W8 5 - 1.3 = 4.3 slip; "1 tenth"; W11 compare lines; new ropes that
@@ -109,7 +121,11 @@ cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet revi
    help.spoken says "negative" for a minus before a number. Checks: scratch chk5.js bad 0 long 0, game-mistakes clean (16 levels, 655).
    Still to review (rev9). half.js after it passes: int7a int7b rat8a rat8b -> W13-W16 (now on sky-bridges). Then g3-math/dec3 (its own
    level) and g4-math/neg5 (temperatures below zero) if it fits.
-4. Art: GAME-RIVER-1 and GAME-RIVER-2 (both SENT 2026-12-20, docs/art-orders/) not arrived; swap them in when they land in the Art Inbox.
+4. Art: GAME-RIVER-1 and GAME-RIVER-2 ARRIVED (brought into art/ on claude/v2-all by the art lane: cde41d48d, f5c0456be, c9d0c452a).
+   2026-12-21: put in the game: title, the 3 opening scenes (open-1 shul waiting, open-2 flood, open-3 dock), the map backdrop,
+   a painting per level payoff (pay-c1..c4 at the chapter ends, the timber yard for W5, parts of the title painting between), the
+   painted float texture on every cork, the far-hills strip round the horizon, and the wood/oil/books cut-outs on the deck.
+   GAME-RIVER-3 (sea: pano, pay-c5, sea-open; SENT 2026-12-21) not arrived: W16 uses pay-c1 until pay-c5 comes.
 5. Still waiting: recorded voices; the teacher's view of P.slips (F-LOOP F7).
 
 ## Chapter 1 plan (decided 2026-12-20)

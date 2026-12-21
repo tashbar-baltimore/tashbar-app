@@ -546,6 +546,7 @@
     if (it.then && done) { var done0 = done; done = function (ok, i0, ans) { if (!ok) { done0(false, it, ans); return; } var t = it.then; PV.ask(sc, t, mode, function (ok2, i2, a2) { done0(ok2, it, a2); }, extra); }; }   /* it.then: he shades or counts first, then answers (one item) */
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
     if (it.keepScene) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keepScene, { n: it.keepScene.a + (it.keepScene.op === '+' ? it.keepScene.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keepScene: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
+    if (it.sceneGrid) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(it.sceneGrid); }, 0);   /* it.sceneGrid (seat M2, quad7): the grid and its dots drawn on the scene for any kind of question */
     var nh = PV.nextHint; PV.nextHint = null;   /* a Together screen can set PV.nextHint = [text, behindButton] before it asks */
     if (nh && !it.hint) { it.hint = nh[0]; it.hintBtn = nh[1]; }
     PV._hint = (!quiet && it.hint && typeof it.hint === 'string') ? { text: it.hint, open: !it.hintBtn } : null;
@@ -662,10 +663,10 @@
       var drawL = function () { var h = ''; for (var v = lo; v < lo + 11; v++) { var hi = hits.indexOf(v);
           h += '<button class="nlb' + (v === it.from ? ' st' : '') + (hi >= 0 ? ' hit' : '') + '" data-nl="' + v + '"' + (hi >= 0 ? ' data-h="' + (hi + 1) + '"' : '') + ' aria-label="' + (v < 0 ? 'minus ' + (-v) : v) + '">' + PV.signed(v) + '</button>'; }
         $('#nl').innerHTML = h;
-        $$('[data-nl]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.nl, want = it.from + (it.by < 0 ? -1 : 1) * (nat + 1);
+        $$('[data-nl]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.nl, want = it.from + (it.by < 0 ? -1 : 1) * (nat + 1) * (it.step || 1);   /* it.step: each hop is that long (hops of 2, review L-23) */
           if (v !== want) { finish(false, String(v), b, it.why); return; }
           hits.push(v); nat++; STAGE.tone([[600 + nat * 80, .04, .06, 'triangle']]); drawL();
-          if (nat === Math.abs(it.by)) finish(true, String(v), $('[data-nl="' + v + '"]'), it.why); }; }); };
+          if (nat * (it.step || 1) === Math.abs(it.by)) finish(true, String(v), $('[data-nl="' + v + '"]'), it.why); }; }); };
       drawL(); return;
     }
     if (it.kind === 'tno') {   /* Level 1 (seat 2L0): fill in the tens and the ones of it.t * 10 + it.o. Two boxes; he taps a box (the tens box is on first),
@@ -1017,7 +1018,8 @@
         for (var v = qlo; v <= qlo + 10; v++) h += '<line x1="' + X(v) + '" y1="' + (Y - 9) + '" x2="' + X(v) + '" y2="' + (Y + 9) + '" stroke="#7a4a12" stroke-width="2.5"/><text x="' + X(v) + '" y="' + (Y + 36) + '" font-size="20" font-weight="800" text-anchor="middle" fill="#3a2510">' + qs(v) + '</text>';
         if (qat !== null) h += '<circle cx="' + X(qat) + '" cy="' + Y + '" r="12" fill="' + (qfill ? '#2f6fc0' : '#fff') + '" stroke="#2f6fc0" stroke-width="4"/>';
         for (var w = qlo; w <= qlo + 10; w++) h += '<rect data-iq="' + w + '" x="' + (X(w) - u / 2) + '" y="0" width="' + u + '" height="96" fill="transparent" style="cursor:pointer"/>';
-        $('#iqb').innerHTML = h + '</svg><p class="runline">' + (qat === null ? 'Tap a number for the dot.' : (qfill ? 'Filled: ' + qs(qat) + ' is in.' : 'Open: ' + qs(qat) + ' is not in.') + ' Tap the dot to change it.') + '</p>';
+        var qrl = '<p class="runline">' + (qat === null ? 'Tap a number for the dot.' : (qfill ? 'Filled: ' + qs(qat) + ' is in.' : 'Open: ' + qs(qat) + ' is not in.') + ' Tap the dot to change it.') + '</p>';
+        if (it.yard && $('#pvspots')) { $('#pvspots').innerHTML = '<div class="pv-iqyard">' + h + '</svg></div>'; $('#iqb').innerHTML = qrl; } else $('#iqb').innerHTML = h + '</svg>' + qrl;   /* it.yard (quad7): the line is painted on the scene */
         $$('[data-iq]').forEach(function (r) { r.onclick = function () { var v = +r.dataset.iq; if (v === qat) qfill = !qfill; else qat = v; STAGE.tone([[560, .04, .06, 'sine']]); drawQ(); }; }); };
       $('#iql').onclick = function () { qdir = -1; drawQ(); }; $('#iqr').onclick = function () { qdir = 1; drawQ(); };
       $('#iqk').onclick = function () { if (qat === null) { PV.info('Tap a number for the dot first.'); return; } if (!qdir) { PV.info('Tap Smaller or Bigger for the arrow.'); return; }
