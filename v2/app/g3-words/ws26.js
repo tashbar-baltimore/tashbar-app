@@ -1,10 +1,10 @@
 /* v2/app/g3-words/ws26.js: Level 3 Word Study, Unit 26 (Open syllables: a long vowel at the end of the first part).
    SOURCE: our own Level 3 list (HoS 2026-12-20), docs/v2-all/khaver-core/sources/spelling-g3-ours.md; written in docs/v2-all/pieces/ws3-units/.
-   Builds on: Level 3, Unit 25: split between two consonants. Engine: ws-unit.js. Code: WS.G3.U26. */
+   Builds on: Level 3, Unit 25: split rabbit into rab and bit. Engine: ws-unit.js. Code: WS.G3.U26. */
 WSU({
 "id": "g3-ws26",
 "skill": "I can split a word after a long vowel.",
-"builds": "Level 3, Unit 25: split between two consonants",
+"builds": "Level 3, Unit 25: split rabbit into rab and bit",
 "scene": {
 "pic": "/pics/ws3-u26-zoo.webp",
 "alt": "",

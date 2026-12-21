@@ -264,7 +264,7 @@ WSU({
 "Long e: here it is ea.",
 "ch."
 ],
-"end": "Beach has ea. Learn which one."
+"end": "beach is spelled with ea."
 },
 {
 "label": "y",

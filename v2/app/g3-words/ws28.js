@@ -3,7 +3,7 @@
    Builds on: Level 3, Units 25-26: cutting words into parts. Engine: ws-unit.js. Code: WS.G3.U28. */
 WSU({
 "id": "g3-ws28",
-"skill": "I can split a word before the last consonant and le.",
+"skill": "I can split candle into can and dle.",
 "builds": "Level 3, Units 25-26: cutting words into parts",
 "scene": {
 "pic": "/pics/ws3-u28-candleshop.webp",
