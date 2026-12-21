@@ -1,0 +1,58 @@
+{
+  "reviewer": "fresh agent (second review)",
+  "date": "2026-12-21",
+  "read": "v2/app/g5-words/ws15-28.js (skill, scene, groups, SENT, teach, sortHint), g2-words/ws-unit.js (TRY of 6, checkSet, LEAN shape, watch, keyOf/ruleOf/gapItem), games/snowline/help.js (sort blanking, toks), the built ws-bank.js rows G5U15-G5U28 (item kinds and every fit of G5U18/G5U22), screenshots in scratchpad/sh5/g5-words: per unit at 1366 Today, Watch me 1, Together 1, Try 1 and 3, check 1; at 390 Try 1 (with a miss), Try 2, check 2.",
+  "since_last": [
+    "Fixed: the long 16-screen shape is gone. Each unit now plays Today, warm-up, three Watch me + Together, a Try of 6 on the scene, a 6-item test with no rhyme, Done. No 'The point' box, no Fix the note, no mixed review.",
+    "Fixed: at 1366 the piles no longer cover faces in ws15, 18, 20, 25, 27 (moved onto signs, banners, tags). ws18 sort cards now carry a meaning cue (content (happy)), so each stress answer is single.",
+    "Fixed: G5U20 and G5U24 now have spell gates (distance / distence / distince), so the game practices the rule."
+  ],
+  "across_all": [
+    "The maker's gap/fix items fall back to the words of g.tap when a group has no blank, and pick the one-letter word 'a'. In ws17 the Try asks him to fill the 'a' in 'discour_ge' and 'reg_in' with a, e, i, o, u tiles: a vowel guess that has nothing to do with prefixes. Same risk in ws22 (waist, manor).",
+    "Together picks any word from the same pile, not one spelled the same way as the Watch me: after 'importance (important + ance)' he spells 'ambulance'; after 'emptiness (y to i)' he spells 'gladness'; after 'election (just add)' he spells 'concentration' (drop e).",
+    "Some Today lines are vague or wrong: ws16 'Soft endings.', ws19 'Two endings.' (the unit has three), ws25 'Adding ion.', ws26 'Roots keep their spelling.' (root not taught), ws27 'How many?'.",
+    "At 390 several piles still sit on a face or on each other (ws16, ws17, ws22), and the small meaning cues on sort cards (ws18, ws22, ws28) cannot be read.",
+    "Snowline: 'read' rounds (hear a word, pick it from look-alike real words) are 25-40% of most levels and do not need the unit's rule. G5U18 and G5U22 have no round that needs the skill at all."
+  ],
+  "units": {
+    "ws15": { "answers": 5, "words": 4, "feel": 4, "pair": 4, "pics": 3,
+      "why": "All keys right. The sort hides the ending (found_, calend_) so he must know er/or/ar; spelling is on the nameplate; lamps grow. At 390 the er pile touches Yehuda's head, and the white spell box sits on a portrait's face. Game rule line 'Look at the word' is wrong when the game blanks the ending." },
+    "ws16": { "answers": 5, "words": 2, "feel": 4, "pair": 4, "pics": 2,
+      "why": "Keys right; blanked sort (her_, chuck_, practic_) and gap tiles le/en/an/al test the ending. Today 'Soft endings.' and 'the end sounds ul and un' are not plain words; 'un spelled ain' is clumsy. At 390 the 'an, on, ain' pile covers the boy's face." },
+    "ws17": { "answers": 5, "words": 4, "feel": 3, "pair": 4, "pics": 3,
+      "why": "Meaning sort and keys right. But Try 2 and 4 are gap/fix items on a random 'a' (discour_ge, reg_in) with vowel tiles: a tapping guess, not the prefix skill (ws-unit.js keyOf fallback). At 390 the 'not, or undo it' pile covers Dovid's face." },
+    "ws18": { "answers": 5, "words": 2, "feel": 3, "pair": 2, "pics": 3,
+      "why": "Sort cards now carry meanings and every stress answer is single. Watch me lines 'Say de-SERT for to leave.' and 'Say my-NUTE for very tiny.' are garbled. Spelling tasks (des-ert, con-duct) do not touch the two-meaning point. Game G5U18: only read rounds and plain vocabulary fits; no round needs the skill. Cue text unreadable at 390." },
+    "ws19": { "answers": 5, "words": 2, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Keys right; blanked sort (sear_, pas_, trea_), gap tiles sure/cher/ture. Today title 'Two endings.' is wrong: the unit teaches three (ture, sure, cher). Watch me teaches search + er but the Try splits it sear + cher." },
+    "ws20": { "answers": 5, "words": 3, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Good: the sort shows the base word (attend_, persist_, resid_) and the rule (ant -> ance, ent -> ence) decides. Together after 'importance' asks 'ambulance' (no ant word to lean on). 'He went to bed with ___.' (reluctance) does not show the meaning. Game now has spell gates." },
+    "ws21": { "answers": 5, "words": 4, "feel": 4, "pair": 3, "pics": 4,
+      "why": "Keys right; blanked suffix sort with the base word; gap tiles ous/ful/ty/ly; volcano scene fits. Game: the gate 'other end' cannot be parsed, so the sort shows the whole word and is answerable by looks; no spell gates for keep-e or double-l." },
+    "ws22": { "answers": 3, "words": 3, "feel": 3, "pair": 2, "pics": 2,
+      "why": "Sentences and spellings right (the word is said aloud first). The meaning sort still has two fair piles: waste (trash) can be touched; sweet and stationary are describing words in 'you can't touch it'. Game: no fit ever puts the sound-alike partner on a gate (sweet / peer / waist), so he never chooses between homophones. At 390 the left piles overlap and cannot be read." },
+    "ws23": { "answers": 5, "words": 4, "feel": 4, "pair": 4, "pics": 3,
+      "why": "Keys right; prefix hidden (_judge, _obey), heard and sorted; gap tiles dis/pre/in. The 'mis (wrongly)' pile sits against the boy's face at 1366 and 390." },
+    "ws24": { "answers": 5, "words": 3, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Keys right; stars grow; sort by less/ness with the base word shown. Together after 'emptiness (y to i)' asks 'gladness', so the y-to-i way is never tried. Pile word 'being' (ness) is not plain. Game now has spell gates." },
+    "ws25": { "answers": 5, "words": 4, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Keys right; piles moved to the banners; blanked sort. Only 2 ssion and 2 sion words, 7 tion, so tion is a safe guess. Together after 'election' asks 'concentration' (drop e). Today 'Adding ion.' is thin. Game level is still small (7 fits)." },
+    "ws26": { "answers": 5, "words": 3, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Keys right; root hidden (_able, com_ee) and heard; crates grow. Today 'Roots keep their spelling.': the word root is never taught with a picture." },
+    "ws27": { "answers": 5, "words": 3, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Keys right; piles moved onto the tags under the bikes; prefix hidden and heard; wheels grow. Today 'How many?' does not say what to do. Tags crowded at 390." },
+    "ws28": { "answers": 4, "words": 4, "feel": 4, "pair": 3, "pics": 4,
+      "why": "Sort with meaning cues is the best here. But the Try's sentence spell draws from all SENT and gave 'sensible' (sense is a whole word, yet ible), and capable/convertible/collapsible also break the rule just taught. Game: no fits and no spell gates, the sort shows the whole word (gates 'word + able' cannot be blanked), so he never chooses able or ible." }
+  },
+  "fixes": [
+    "ws-unit.js (shared maker), keyOf: never take a one-letter or common word ('a', 'or', 'the') from g.tap; with no g.blank, return null so the item becomes a plain spell. Then give ws17 blanks ('^(un|dis|non)', '^re', '^(under|sub|over|mis)') so its gap/fix items test the prefix.",
+    "mk-ws.js (game) G5U22 and G5U18: G5U22 fits must put the sound-alike partner on a gate (cake: sweet / suite; belt: waist / waste); G5U18 needs rounds that need the two meanings (which meaning is 'pre-SENT'?), or the level is only vocabulary.",
+    "mk-ws.js (game) G5U21 and G5U28: rename gates so help.js can blank them (G5U21 'other end' -> '-ful/-able/-ty/-ness'; G5U28 'word + able' piles) and add spell gates like G5U20/G5U24 (completly / completely, usualy; enjoyible, possable). Across all levels, turn more 'read' rounds into rule spell gates.",
+    "ws20.js, ws24.js, ws25.js (unit data, and ws21 teach1): give each teach a `we` word spelled the same way (ws20 ant -> 'distance', ent -> 'absence'; ws25 drop e -> 'decoration', just add -> 'correction'; ws24 add a y-to-i word to the list).",
+    "ws16.js, ws19.js, ws25.js, ws26.js, ws27.js (unit data): add cfg.today plain lines. ws19 'Two endings.' is wrong (three). E.g. ws16 'Words that end like mountain and pretzel.', ws27 'Uni means one. Bi means two.'",
+    "ws18.js (unit data): rewrite 'Say de-SERT for to leave.' -> 'de-SERT means to leave. Same letters.'; same for minute and conduct. ws20.js: reluctance sentence that shows the meaning ('He did not want to go. He went with ___.').",
+    "Pics (unit data, scene.places / at): ws16 place 2 off Tzvi's face at 390; ws22 places 1-2 apart so they do not overlap at 390; ws17 place 1 off Dovid at 390; ws23 'mis' place off the boy's face; ws15 `at` off the portrait face.",
+    "ws22.js and ws28.js (unit data): ws22 piles 'a person or group / a thing you can touch / something you do, feel or describe', or move waste out; ws28 keep sensible, capable, convertible, collapsible out of SENT (learn-by-heart only), so the Try and the test never ask the opposite of the rule. ws15 sortHint (game rule line): drop 'Look at the word'."
+  ],
+  "overall": "A clear step up: the lean teach-and-check shape is in, the test has no rhyme, most piles are off faces at 1366, and G5U20/G5U24 now practice the rule. Still failing the bar (under 4 on feel or pair): ws17 (random-vowel gap items), ws18 (garbled lines, game never needs two meanings), ws21 and ws28 (game answerable by looks, never chooses the spelling), ws22 (ambiguous piles, game never pits homophones). Every other unit passes feel and pair at 4, with words fixes listed."
+}

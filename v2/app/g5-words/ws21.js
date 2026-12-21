@@ -39,9 +39,9 @@ hook: { label: 'The microscope', title: 'Find the base word.', pic: '/pics/class
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Carry the eggs ___.</p>', opts: ['carefuly', 'carefully'], right: 1, n: 'll',
  why: 'care + ful + ly: <b>carefully</b>, two l’s.', pay: 'carefully!' },
 teach: [
- { label: 'keep e', title: 'Watch me spell <em>completely</em>.', parts: ['complete', 'ly'], notes: ['Base word: <b>complete</b>.', 'The ending ly starts with a consonant. Keep the e!'], end: 'complete + ly: completely.' },
- { label: 'two l’s', title: 'Now <em>usually</em>.', parts: ['usual', 'ly'], notes: ['Base word: <b>usual</b>. It ends with l.', 'Add <b>ly</b>. Now there are two l’s.'], end: 'usual + ly: usually.' },
- { label: 'ion', title: 'Now <em>direction</em>.', parts: ['direct', 'ion'], notes: ['Base word: <b>direct</b>.', 'Add <b>ion</b>. No change!'], end: 'direct + ion: direction.' }
+ { label: 'keep e', title: 'Watch me spell <em>completely</em>.', parts: ['complete', 'ly'], notes: ['Base word: <b>complete</b>.', 'The ending ly starts with a consonant. Keep the e!'], end: 'complete + ly: completely.', we: { w: 'carefully', hint: 'Careful + ly. Keep the whole word.' } },
+ { label: 'two l’s', title: 'Now <em>usually</em>.', parts: ['usual', 'ly'], notes: ['Base word: <b>usual</b>. It ends with l.', 'Add <b>ly</b>. Now there are two l’s.'], end: 'usual + ly: usually.', we: { w: 'finally', hint: 'Final + ly.' } },
+ { label: 'ion', title: 'Now <em>direction</em>.', parts: ['direct', 'ion'], notes: ['Base word: <b>direct</b>.', 'Add <b>ion</b>. No change!'], end: 'direct + ion: direction.', we: { w: 'eruption', hint: 'Erupt + ion.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "completely"? Who’s right?', show: '<p class="spsent">The cup is ___ full.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'completly' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'completely' } ], right: 1, c: 'compleatly',

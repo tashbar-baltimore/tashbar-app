@@ -4,6 +4,7 @@
    The sort hides the root: he hears the word, finds the root by its meaning and sound. Builds on: Unit 23. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws26', skill: 'I can spell words with the roots port, spect, tract and miss.', builds: 'Unit 23: prefixes', teams: 'port|spect|tract|miss|mitt|tion|ion',
+today: 'Spell words with port, spect, tract, miss.',
 scene: { pic: '/pics/ws5-u26-port.webp', alt: 'Dovid and a dock worker watch a crane lift a crate at a busy harbor',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
  places: [{ x: 42, y: 22, w: 18, h: 14 }, { x: 78, y: 30, w: 16, h: 14 }, { x: 58, y: 64, w: 16, h: 14 }, { x: 90, y: 72, w: 16, h: 14 }],
