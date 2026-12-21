@@ -47,9 +47,10 @@
       var rows = o.start || 0, padOn = false, lock = !!o.partFirst;   /* o.partFirst: the keypad asks the part before he moves a row (9s: 10 rows first) */
       PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + '<div class="runline" id="rl"></div><p class="hline" id="t3q" style="font-size:24px;font-weight:800" hidden>' + (o.mode === 'div' ? 'How many rows?' : 'How many rolls?') + '</p><div id="t3p" hidden></div>');
       var line = function () { if (quiet) return '';
+        if (o.mode === 'div' && o.timesLine) return rows ? rows + ' × ' + b + ' = ' + rows * b + (rows * b >= o.total ? '.' : '. Not ' + o.total + ' yet.') : '? × ' + b + ' = ' + o.total;   /* the times fact, backwards (div2) */
         if (o.mode === 'div') return rows ? rows + (rows === 1 ? ' row' : ' rows') + (it.tags ? ': ' + rows * b + ' rolls.' : '.') : 'Put rows of ' + b + '. Stop at ' + o.total + '.';
         return rows ? rows + (rows === 1 ? ' row of ' : ' rows of ') + b + (o.unit > 1 ? ' bags.' : '.') : (goal ? 'Tap the rolls to put a row.' : 'No rows at all.'); };
-      var ready = function () { return o.mode === 'div' ? rows * b >= o.total : rows === goal; };
+      var ready = function () { return o.mode === 'div' ? (o.start ? rows * b === o.total : rows * b >= o.total) : rows === goal; };   /* div from start rows (div4: 10 rows, take away) */
       var draw = function (fresh) {
         T3.tray({ per: b, unit: o.unit, rows: rows, split: o.split, tags: !quiet && it.tags, tap: true, pile: rows < 10 && goal > 0, fresh: fresh });
         $('#rl').innerHTML = line();
