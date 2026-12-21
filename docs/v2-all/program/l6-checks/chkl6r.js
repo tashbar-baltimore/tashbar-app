@@ -51,6 +51,15 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* scale8: the ruler on the map; the copy */
+  if (it.kind === 'ruler') { items++;
+    if (it.mode === 'real') { if (say !== 'How far is the shul really?' || it.ans !== it.m * it.s) fail(it, 'ruler key ' + it.ans); }
+    else { m = say.match(/^The shul is (\d+) m away\. Put it on the map\.$/); if (!m) return fail(it, 'ruler ask not read'); const want = +m[1] / it.s; if (want !== it.ans || (want * 2) % 1) fail(it, 'ruler map key ' + it.ans + ', worked ' + want); }
+    return; }
+  if (it.kind === 'copy') { items++; let W, H;
+    if (it.mode === 'side') { m = say.match(/^The copy is (\d+) wide\. Make the same shape\.$/); if (!m) return fail(it, 'copy ask not read'); const k = +m[1] / it.w; W = +m[1]; H = it.h * k; }
+    else { m = say.match(/^Make a copy, every side × ([\d.]+)\.$/); if (!m) return fail(it, 'copy ask not read'); W = it.w * +m[1]; H = it.h * +m[1]; }
+    if (it.ans !== W + ' by ' + H || W % 1 || H % 1) fail(it, 'copy key ' + it.ans + ', worked ' + W + ' by ' + H); return; }
   /* pct8: the price bar */
   if (it.kind === 'bar') { items++; let want;
     if ((m = say.match(/^(\d+)% of \$(\d+)\. How much is it\?$/))) want = m[1] * m[2] / 100;
