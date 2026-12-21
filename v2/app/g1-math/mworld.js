@@ -29,6 +29,9 @@
     '.mw-box.tap{pointer-events:auto;cursor:pointer}.mw-box.tap:hover{box-shadow:inset 0 0 0 4px #ffd23f}.mw-box img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}' +
     '.mw-box.on{box-shadow:inset 0 0 0 5px #ffd23f}.mw-box.bad{box-shadow:inset 0 0 0 5px #f08080}' +
     '.mw-sign{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1}.mw-sign svg,.mw-dots svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}.mw-sign.tap{cursor:pointer}.mw-sign.on{outline:4px solid #ffd23f;border-radius:12px}.mw-dots{position:absolute;transform:translate(-50%,-50%);aspect-ratio:100/60}' +
+    '.mw-board{position:absolute;left:12%;top:3%;width:76%;height:94%;border-radius:16px;background:rgba(255,250,235,.9);box-shadow:0 4px 12px rgba(0,0,0,.3)}.mw-col{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:12px;background:transparent;cursor:pointer;z-index:2}.mw-col.on{outline:4px solid #ffd23f}' +
+    '.mw-cell{position:absolute;transform:translate(-50%,-50%);width:7.5%;aspect-ratio:1.8;border:0;padding:0;background:none;display:block}.mw-cell img{width:100%;height:100%;object-fit:contain;display:block}.mw-cell.empty{border:2px dashed #b08a5a;border-radius:8px;width:6.5%}.mw-cell.tap{cursor:pointer}.mw-cell.lab{width:8%}' +
+    '.mw-cell i{position:absolute;right:-8%;top:-25%;font:900 clamp(9px,1.2vw,14px)/1 system-ui,sans-serif;font-style:normal;color:#fff;background:#2d6cdf;border-radius:8px;padding:2px 5px}.mw-cell i.x{background:#e0662f}.mw-gbase{position:absolute;left:12%;width:76%;top:83.5%;bottom:3%;border-top:4px solid #7a5230;background:rgba(122,82,48,.25);border-radius:0 0 16px 16px}.mw-gline{position:absolute;left:14%;width:72%;border-top:3px dashed #e0662f}' +
     '.mw-tray{position:absolute;left:5%;top:80%;width:90%;height:16%;border-radius:14px;background:rgba(60,35,15,.45);box-shadow:inset 0 3px 8px rgba(0,0,0,.4)}' +
     '.mw-tag{position:absolute;transform:translate(-50%,-50%);font:900 clamp(11px,1.6vw,18px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(60,40,20,.8);border-radius:8px;padding:1px 8px;pointer-events:none;white-space:nowrap}' +
     '.mw-nums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.mw-nums .key{min-width:58px;min-height:58px;font-size:28px}';
@@ -190,6 +193,56 @@
       $('#mwok').onclick = function () { if (!shut) { PV.info('Tap the first dot to close it.'); return; } var c = M.realCorners(ks); finish(c === n, c, $('#mwok'), it.why); };
       draw(); };
     it.auto = function (wrong) { var ks = DOTS[wrong ? (n === 6 ? 5 : n + 1) : n]; ks.concat([ks[0]]).forEach(function (k) { $('[data-md="' + k + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); }); $('#mwok').click(); };
+    return it; };
+  /* ---- the picture graph of what the stall sold: one picture for each thing ---- */
+  M.FR = [[M.APPLE, 'apples', 'apple'], [M.PEAR, 'pears', 'pear'], [M.BANANA, 'bananas', 'banana'], [M.GRAPES, 'grapes', 'bunch of grapes']];
+  var gy = function (r) { return 76 - r * 8.3; }, gx = function (c, n) { return n === 3 ? 32 + c * 18 : 23 + c * 18; };
+  /* o.set: the column he fills (o.h high, dashed cells up to 9); o.nums: {col: how many numbered}; o.tap: 'cell' | 'col'; o.line: a level to draw a line at; o.mark: {col: from row, numbered extra} */
+  M.drawGraph = function (v, o) { o = o || {}; var n = v.length, h = '<div class="mw-board"></div><span class="mw-gbase"></span>';
+    v.forEach(function (k, c) { var x = gx(c, n), hh = c === o.set ? o.h : k, top = c === o.set ? 9 : hh, nn = (o.nums || {})[c] || 0, mk = (o.mark || {})[c];
+      if (o.tap === 'col') h += '<button class="mw-col' + (o.on === c ? ' on' : '') + '" data-gk="' + c + '" aria-label="the ' + M.FR[c][1] + '" style="left:' + x + '%;top:47%;width:13%;height:86%"></button>';
+      for (var r = 0; r < top; r++) { var full = r < hh, tap = c === o.set || (o.tap === 'cell' && full && c === o.cnt);
+        h += '<' + (tap ? 'button data-gc="' + c + ',' + r + '" aria-label="' + (full ? 'picture ' : 'empty ') + (r + 1) + '"' : 'span') + ' class="mw-cell' + (full ? '' : ' empty') + (tap ? ' tap' : '') + '" style="left:' + x + '%;top:' + gy(r) + '%">' +
+          (full ? '<img src="' + M.FR[c][0] + '" alt="">' : '') + (full && r < nn ? '<i>' + (r + 1) + '</i>' : '') + (full && mk != null && r >= mk ? '<i class="x">' + (r - mk + 1) + '</i>' : '') + '</' + (tap ? 'button' : 'span') + '>'; }
+      h += '<span class="mw-cell lab" style="left:' + x + '%;top:91.5%"><img src="' + M.FR[c][0] + '" alt="' + M.FR[c][1] + '"></span>'; });
+    if (o.line != null) h += '<span class="mw-gline" style="top:' + (gy(o.line) + 4.2) + '%"></span>';
+    host(h); };
+  var nf = function () { var v = []; while (v.length < 3) { var x = R2(2, 9); if (v.indexOf(x) < 0) v.push(x); } return v; };
+  var R2 = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+  M.gdata = nf;
+  /* MAKE: show n of one fruit: he taps the empty boxes in its column (tap the top one again to take it off), then Done */
+  M.gset = function (v, i, o) { o = o || {}; var n = v[i], it = { kind: 'mwgset', q: ++Q, act: true, drawn: 1, n: n, say: o.say || ('The stall sold ' + n + ' ' + (n === 1 ? M.FR[i][2] : M.FR[i][1]) + '. Show it on the graph.'), short: o.short || 'set ' + v.join('') + ':' + i,
+      why: o.why || ('One picture for each one sold, from the bottom up: <b>' + n + ' pictures</b>.') };
+    it.draw = function (sc, head, finish, quiet) { var h = 0;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="mwok">Done</button></div>');
+      var draw = function () { M.drawGraph(v, { set: i, h: h, nums: (function () { var x = {}; x[i] = h; return x; })() }); $('#rl').textContent = quiet ? '' : (h ? String(h) : 'Tap the box at the bottom.');
+        $$('[data-gc]').forEach(function (b) { b.onclick = function () { var r = +b.dataset.gc.split(',')[1]; h = r + 1 === h ? r : r + 1; STAGE.tone([[480 + h * 50, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String(h)); draw(); }; }); };
+      $('#mwok').onclick = function () { if (!h) { PV.info('Put some pictures first.'); return; } finish(h === n, h, $('#mwok'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { $('[data-gc="' + i + ',' + (wrong ? n : n - 1) + '"]').click(); $('#mwok').click(); };
+    return it; };
+  /* READ: how many of one fruit? he taps each picture to number it, then types how many */
+  M.gread = function (v, i, o) { o = o || {}; var n = v[i], it = { kind: 'mwgread', q: ++Q, act: true, drawn: 1, n: n, say: o.say || ('How many ' + M.FR[i][1] + ' were sold? Tap each to count.'), short: o.short || 'read ' + v.join('') + ':' + i,
+      why: o.why || ('Count the ' + M.FR[i][1] + ' pictures: <b>' + n + '</b>.') };
+    it.draw = function (sc, head, finish, quiet) { var k = 0;
+      PV.show(sc, head + STAGE.say(it.say) + '<div id="mwpad"></div>');
+      var draw = function () { var x = {}; x[i] = k; M.drawGraph(v, { tap: 'cell', cnt: i, nums: x });
+        $$('[data-gc]').forEach(function (b) { b.onclick = function () { if (k >= n) return; k++; STAGE.tone([[480 + k * 50, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String(k)); draw(); }; }); };
+      draw(); PV.pad($('#mwpad'), function (x, b) { finish(x === n, x, b, it.why); }, 2); };
+    it.auto = function (wrong) { for (var r = 0; r < n; r++) { var b = $('[data-gc]'); if (b) b.click(); } String(wrong ? n + 1 : n).split('').forEach(function (c) { $('#mwpad [data-k="' + c + '"]').click(); }); $('#mwpad [data-k="ck"]').click(); };
+    return it; };
+  /* HOW MANY MORE: he types the gap (the pictures above the shorter column), not the top */
+  M.gmore = function (v, a, b, o) { o = o || {}; var n = v[a] - v[b], it = { kind: 'mwgmore', q: ++Q, act: true, drawn: 1, n: n, say: o.say || ('How many more ' + M.FR[a][1] + ' than ' + M.FR[b][1] + '?'), short: o.short || 'more ' + v.join('') + ':' + a + b,
+      why: o.why || ('Look past ' + v[b] + ' on the ' + M.FR[a][1] + '. Count only the extra ones: <b>' + n + ' more</b>.') };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + '<div id="mwpad"></div>'); M.drawGraph(v, {}); PV.pad($('#mwpad'), function (x, bb) { finish(x === n, x, bb, it.why); }, 2); };
+    it.auto = function (wrong) { String(wrong ? v[a] : n).split('').forEach(function (c) { $('#mwpad [data-k="' + c + '"]').click(); }); $('#mwpad [data-k="ck"]').click(); };
+    return it; };
+  /* MOST / FEWEST: he taps the column */
+  M.gmost = function (v, most, o) { o = o || {}; var t = v.indexOf((most ? Math.max : Math.min).apply(null, v)), it = { kind: 'mwgmost', q: ++Q, act: true, drawn: 1, n: t, say: o.say || ('Which sold the ' + (most ? 'most' : 'fewest') + '? Tap it.'), short: o.short || (most ? 'most ' : 'fewest ') + v.join(''),
+      why: o.why || ('The ' + (most ? 'tallest' : 'shortest') + ' column: <b>' + M.FR[t][1] + '</b>, ' + v[t] + '.') };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say)); M.drawGraph(v, { tap: 'col' });
+      $$('[data-gk]').forEach(function (b) { b.onclick = function () { b.classList.add('on'); finish(+b.dataset.gk === t, +b.dataset.gk, b, it.why); }; }); };
+    it.auto = function (wrong) { $('[data-gk="' + (wrong ? (t + 1) % v.length : t) + '"]').click(); };
     return it; };
   /* ---- the shelf: 3 rows, 3 boxes ---- */
   var BX = function (c, r) { return { x: 26 + c * 16, y: 52 + r * 15, w: 15, h: 14 }; };
