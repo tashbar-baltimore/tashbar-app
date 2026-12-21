@@ -54,9 +54,11 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
   - Skill lines 8 words or fewer. A new check never starts with the last check's first question (the robot saw a 1-in-16 repeat).
   - All six: robot G2FAILB=1 reaches Done at 1366 and 390, mistakes 0, audit ok (commits e3b3fd818, c7e711563, a66bff6e5, f13f00f43).
 
+- **Market Street review round 2 (key `round2`): no wrong answers; money2, time1 pass.** Fixed (0ddde4de9): engine pv.js missed-check screen shows the question and the answer ("Look again:"), not `short` codes; money1 teach3/we3 Pay, levels mixed, "the money box"; len1/len2 ruler in the card on phones (M2.rule writes into #m2ck, 46 px a number, scrolls), level names "Measure", "Not from 0"; len1 warm-up hops shown; cap1 teach3/we3 "which holds more", baskets show only the unit word (M2.weigh plain), U3.PIC rows fewer so pictures bigger, "Make 8 cups. Use quarts."; money2 M2.up counts 25/50/75 up by quarters, reteach row wraps. **data1 rebuilt** on mkt2.js (M2.graph, M2.gread, M2.gset, M2.gmore; the game's fruit pictures), off the baseline. Robot screen ids must be teachN/weN (the robot reads them).
+
 ## Next step (exact)
-1. Round 2 fresh review of money1, money2, len1, len2, time1, cap1 (add a `round2` part to `docs/v2-gallery/reviews/l23-g2-market-fresh.json`); fix what it finds. Also the word1/word2 round 3 confirm.
-2. data1 (bar graph: game MKT.STAT.L03) and geo1 (quadrilaterals: MKT.GEO.L03) on mkt2.js; then frac1 (bakery, BAKE.FRAC.L02); then g3 dec3, est1, est2, frac3b-e, geo3, mul3, rem3, word3 (not col3, frac3a, pv10k: P3).
+1. Round 3 fresh review of money1, money2, len1, len2, time1, cap1, data1 (key `round3` in `docs/v2-gallery/reviews/l23-g2-market-fresh.json`); fix what it finds. Also the word1/word2 round 3 confirm.
+2. geo1 (quadrilaterals: MKT.GEO.L03) on mkt2.js; then frac1 (bakery, BAKE.FRAC.L02); then g3 dec3, est1, est2, frac3b-e, geo3, mul3, rem3, word3 (not col3, frac3a, pv10k: P3).
 3. Art still to come: L45-BAKE (tray3). J2-PV pictures (P2) belong to the P2 taker now.
 
 ## Open problems
