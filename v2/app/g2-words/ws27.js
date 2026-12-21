@@ -176,8 +176,8 @@ WSU({
 "pole"
 ],
 "notes": [
-"tad. Closed: short a.",
-"pole. Silent e: o says its name."
+"You hear tad. Closed: short a.",
+"You hear pole. Silent e: o says its name."
 ],
 "end": "Spell it one part at a time."
 },
@@ -189,8 +189,8 @@ WSU({
 "ty"
 ],
 "notes": [
-"nine. Silent e: i says its name.",
-"ty. Here y says long e."
+"You hear nine. Silent e: i says its name.",
+"You hear ty. Here y says long e."
 ],
 "end": "Keep the e of nine: ninety."
 },
@@ -202,7 +202,7 @@ WSU({
 "place"
 ],
 "notes": [
-"re. Say it fast.",
+"You hear re. Say it fast.",
 "place. Silent e: a says its name."
 ],
 "end": "re + place = replace."

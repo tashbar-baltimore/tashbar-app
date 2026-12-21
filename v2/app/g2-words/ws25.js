@@ -189,10 +189,10 @@ WSU({
 "d"
 ],
 "notes": [
-"b. Write <b>b</b>.",
-"r. Write <b>r</b>.",
+"Write <b>b</b>.",
+"Write <b>r</b>.",
 "Short e. In bread it is <b>ea</b>.",
-"d. Write <b>d</b>."
+"Write <b>d</b>."
 ],
 "end": "In bread, ea says short e."
 },
@@ -205,9 +205,9 @@ WSU({
 "ch"
 ],
 "notes": [
-"t. Write <b>t</b>.",
+"Write <b>t</b>.",
 "Short u. In touch it is <b>ou</b>.",
-"ch. Write <b>ch</b>."
+"Write <b>ch</b>."
 ],
 "end": "In touch, ou says short u."
 },
@@ -220,9 +220,9 @@ WSU({
 "m"
 ],
 "notes": [
-"j. Write <b>g</b>. A g before y can say j.",
+"You hear j. Write <b>g</b>. A g before y can say j.",
 "Short i. In gym it is <b>y</b>.",
-"m. Write <b>m</b>."
+"Write <b>m</b>."
 ],
 "end": "In gym, y says short i."
 }

@@ -196,8 +196,8 @@ WSU({
 "tle"
 ],
 "notes": [
-"lit. Short i. The t closes it.",
-"tle. Write t, l, e. The e is quiet."
+"You hear lit. Short i. The t closes it.",
+"You hear tle. Write t, l, e. The e is quiet."
 ],
 "end": "lit + tle = little."
 },
@@ -209,8 +209,8 @@ WSU({
 "dle"
 ],
 "notes": [
-"pad. Short a. The d closes it.",
-"dle. Write d, l, e."
+"You hear pad. Short a. The d closes it.",
+"You hear dle. Write d, l, e."
 ],
 "end": "Short a, e, i, o or u, then one sound before le? Often it comes twice: pad · dle."
 },
@@ -222,8 +222,8 @@ WSU({
 "ble"
 ],
 "notes": [
-"bub. Short u. The b closes it.",
-"ble. Write b, l, e."
+"You hear bub. Short u. The b closes it.",
+"You hear ble. Write b, l, e."
 ],
 "end": "bub + ble = bubble."
 }
