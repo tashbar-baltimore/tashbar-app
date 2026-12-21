@@ -23,7 +23,7 @@
     if (rel === 'beside') spots = [[0, 1], [1, 0], [1, 2]]; /* one thing beside it, the rest above and below */
     var items = spots.map(function (s, i) { return { c: s[0], r: s[1], src: others[i][0], name: others[i][1] }; });
     return M.find(rel, [ref(p[1], c, r)], items); };
-  var oops = function () { var p = [T[1], T[0]]; return M.put(p[0], 'beside', [ref(p[1], 1, 1)], { say: 'Put the pear beside the apple. Eli put it on the shelf above. Where does it go?',
+  var oops = function () { var p = [T[1], T[0]]; return M.put(p[0], 'beside', [ref(p[1], 1, 1)], { say: 'Put the pear beside the apple. Eli put it on the shelf above. Where does it go?', more: [ref(T[1], 1, 0)], marks: [{ c: 1, r: 0, cls: 'bad' }],
     why: 'Above is the shelf over it. Beside is on the <b>same shelf</b>, left or right.' }); };
   var LEVELS = [
     { name: 'Above, below', n: 2, gen: upDown },

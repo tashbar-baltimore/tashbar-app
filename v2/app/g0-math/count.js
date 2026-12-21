@@ -44,7 +44,7 @@
     st.push({ o: tg('ring', 6, K.STAR, 6), line: 'The next one is my first star. I stop. <b>6</b>.' });
     K.watch(sc, 'Watch me count a <em>circle</em>.', st);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at one. Go around. Stop at the first one.', false]; PV.ask(sc, K.count(7, { src: K.CUPCAKE, shape: 'ring', say: 'They are in a circle. How many cupcakes?' }), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at one. Go around. Stop before the first one.', false]; PV.ask(sc, K.count(7, { src: K.CUPCAKE, shape: 'ring', say: 'They are in a circle. How many cupcakes?' }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can count <em>any shape</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The picnic', home: 'Count the plates around the table.' }, box);
@@ -57,7 +57,7 @@
     st.push({ o: mv(n), line: 'None left to count. <b>6</b>.' });
     K.watch(sc, 'Let\'s move them as we count.', st, function () {
       g.we(); PV.nextHint = ['Touch each one once. Stop before the first one.', false];
-      PV.ask(sc, ring(), 'learn', g.back);
+      var n2 = R(5, 8); PV.ask(sc, K.count(n2, { src: K.STAR, move: true, say: 'Move each star as you count. How many?', why: 'Each star moved once: 1 to ' + n2 + '. <b>' + n2 + '</b>.' }), 'learn', g.back);
     });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: K.SCENE, reteach: reteach, id: 'g0-count', game: { game: 'yard', skill: 'MATH.NUM.L01.02', lv: 'K1,K8,K2' }, skill: 'I can count things in any shape, each one once.', builds: 'Level K, Lesson 1: numbers 11 to 20', grower: { label: 'Apples', slots: 24 }, hear: true, screens: S }); });
