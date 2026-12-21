@@ -145,7 +145,7 @@
     if (k === 'loud') return '<div><b>' + esc(d[1]) + '</b> means <b>' + esc(a) + '</b>. The loud part tells you which.</div>';
     if (k === 'oc') return '<div><b>' + esc(d[1]) + '</b> ' + (a === 'open' ? 'ends with a vowel, so it is open. The vowel says its name.' : 'ends with a consonant, so it is closed. The vowel is short.') + '</div>';
     if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(BEATS[a] || a) + '</b>: ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
-    if (k === 'split') return '<div><b>' + esc(a) + '</b></div><div>' + esc(splitWhy(d[1], a)) + '</div>';
+    if (k === 'split') return '<div><b>' + esc(a) + '</b></div><div>' + esc(splitWhy(d[1], a, it.lv)) + '</div>';
     if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
     if (k === 'find') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* the miss card's heading already says 'nest has s, not sh.' */
     if (k === 'fit') { var pre = d[1].split('_'), wd = pre[0] ? a : String(a).charAt(0).toUpperCase() + String(a).slice(1); return '<div>' + esc(pre[0]) + '<b>' + esc(wd) + '</b>' + esc(pre[1] || '') + '</div>'; }   /* the right word marked; a capital when it starts the sentence */
@@ -316,6 +316,7 @@
     if (k === 'oo') return { steps: ['Say ' + w + '.', 'Does oo sound like moon?', 'Or like book?'], example: 'food: like moon.' };
     if (k === 'loud') return { steps: ['Say it with the loud part in capitals.', 'Which meaning goes with it?', 'First part loud: often a thing. Last part loud: often an action.'], example: 'DES-ert: a sandy place. de-SERT: to leave.' };
     if (k === 'oc') return { steps: ['Look at the end of ' + w + '.', 'Ends with a vowel? It is open. The vowel says its name.', 'Ends with a consonant? It is closed.'], example: 'go: open. got: closed.' };
+    if (k === 'split' && teamLv(it.lv)) return { steps: ['Find the team: two vowels together (ea, ai, oa, oo), or a vowel and r.', 'The team stays together. Never cut inside it.', 'Cut around the team.'], example: 'rain-bow: ai stays whole.' };   /* G3U27: the lesson's rule; rainbow is not one of the gates */
     if (k === 'split') return String(d[1]).charAt(0) === '#' ? { steps: ['Find the vowels.', 'Each beat has one vowel.', 'Clap each word. Count the claps.'], example: 'ba-na-na: 3 claps.' }
       : { steps: ['Find the vowels. Each beat has one vowel.', 'Two consonants between them? Split between the two: rab-bit.', 'Only one? Try after the vowel, so it says its name: ti-ger. Not a word? Split after the consonant: cam-el.'], example: 'rab-bit, ti-ger, cam-el.' };
     var wex = (WSL[it.lv] && WSL[it.lv].example) || '';
@@ -330,8 +331,12 @@
     return { steps: [], example: '' };
   }
   var BEATS = { rabbit: 'rab-bit', banana: 'ba-na-na', pencil: 'pen-cil', computer: 'com-pu-ter', sunset: 'sun-set', caterpillar: 'cat-er-pil-lar', basketball: 'bas-ket-ball', basket: 'bas-ket', teacher: 'teach-er', tomato: 'to-ma-to', table: 'ta-ble', watermelon: 'wa-ter-mel-on', water: 'wa-ter', melon: 'mel-on', elephant: 'el-e-phant', elbow: 'el-bow', butterfly: 'but-ter-fly' };
-  function splitWhy(w, a) {   /* why THIS split: the lesson's own step for the letters between the vowels */
-    var parts = String(a).split('-'), mid = (parts[0].slice(-1) + (parts[1] || '').charAt(0)).toLowerCase();
+  function teamsOf(w) { return String(w).toLowerCase().match(/ea|ee|ai|oa|oo|[aeiou]r/g) || []; }   /* G3U27's teams: two vowels, or a vowel and r */
+  function teamLv(lv) { return !!(WSL[lv] && /team/i.test(WSL[lv].rule || '')); }
+  function splitWhy(w, a, lv) {   /* why THIS split: the lesson's own step for the letters between the vowels */
+    var parts = String(a).split('-'), tm = teamLv(lv) ? teamsOf(w) : [];
+    if (tm.length) return (tm.length === 1 ? tm[0] + ' is a team: it stays together. ' : tm.join(' and ') + ' are teams: each stays together. ') + parts.join(' | ') + '.';   /* the lesson's words and its | mark */
+    var mid = (parts[0].slice(-1) + (parts[1] || '').charAt(0)).toLowerCase();
     if (/[aeiouy]$/.test(parts[0])) return 'The first part ends with a vowel, so the vowel says its name: ' + parts[0] + '.';
     if (/[^aeiouy]{2}/.test(mid)) return 'Two consonants between the vowels: split between them. ' + parts.join(', ') + '.';
     return 'The first part ends with a consonant, so the vowel is short: ' + parts[0] + '.';

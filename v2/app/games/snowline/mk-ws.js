@@ -454,6 +454,16 @@ const HANDSPELL = {
 rows.forEach((r) => { const H = HANDSPELL[r.id]; if (!H) return; let left = r.items.filter((it) => it && it[0] === 'read').length; const have = new Set(r.items.filter((it) => it && it[0] === 'spell').map((it) => it[1]));
   r.items = r.items.map((it) => { if (!it || it[0] !== 'read' || !H[it[1]] || have.has(it[1]) || left <= 5) return it; left--; have.add(it[1]); return ['spell', it[1]].concat(H[it[1]]); });
   Object.keys(H).forEach((w) => { if (!have.has(w)) { have.add(w); r.items.push(['spell', w].concat(H[w])); } }); });
+/* SPLITGATE (2026-12-21, WS3 blocker 3: "Snowline G3U27 does not drill keeping a vowel team together"): Unit 27's skill is WHERE TO CUT a word
+   so each team (two vowels, or a vowel and r) stays whole. Each of the lesson's 10 words gets a split gate: the lesson's own cut (its "say":
+   pea · nut) and two cuts that break a team or the word (pe-anut, pean-ut), written by hand. The move on the slope is the cut itself. */
+const SPLITGATE = {
+  G3U27: { peanut: ['pea-nut', 'pe-anut', 'pean-ut'], seaweed: ['sea-weed', 'se-aweed', 'seawe-ed'], sailboat: ['sail-boat', 'sa-ilboat', 'sailbo-at'],
+    raincoat: ['rain-coat', 'ra-incoat', 'rainco-at'], mushroom: ['mush-room', 'mushro-om', 'mus-hroom'], teapot: ['tea-pot', 'te-apot', 'teap-ot'],
+    corner: ['cor-ner', 'co-rner', 'corne-r'], perfect: ['per-fect', 'pe-rfect', 'perfe-ct'], farmer: ['farm-er', 'fa-rmer', 'farme-r'], harbor: ['har-bor', 'ha-rbor', 'harbo-r'] } };
+rows.forEach((r) => { const H = SPLITGATE[r.id]; if (!H) return; Object.keys(H).forEach((w) => {
+  if (H[w].some((c) => c.replace('-', '') !== w) || new Set(H[w]).size !== 3) throw new Error('SPLITGATE ' + r.id + ' ' + w + ': every cut must spell the word, three different cuts');
+  r.items.push(['split', w].concat(H[w])); }); });
 rows.forEach((r) => { r.name = String(r.name).replace(/\/([a-z]+)\//g, '$1'); });   /* J4 review 4 SMALL 13: no slashes on screen */
 const out = '/* made by mk-ws.js from v2/app/g2-words/wsN.js and g4-words/wsN.js (do not edit by hand): Snowline\'s Word Study levels, one per unit, in unit order */\nwindow.SNOW_WS = ' + JSON.stringify(rows) + ';\n';
 fs.writeFileSync(OUT, out);

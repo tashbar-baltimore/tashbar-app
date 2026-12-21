@@ -195,8 +195,9 @@ function pickRun(lv, race) {
   const prev = B.levels.slice(0, L.n);   /* every earlier skill of the family comes back (launch prompt: level N = skill N mixed with every earlier skill); his misses weigh most */
   const nRev = Math.max(due.length * 2, prev.length ? Math.min(REVIEW + 2, REVIEW - 1 + Math.floor(L.n / 4)) : 0);   /* old skills come back more as he climbs: 3 to 6 of 20; more when units are due back */
   /* WS7 review 3 MUST 3: when the lesson is a spelling choice (ance/ence, ou/ow: the level has spell gates), at least 8 of his own gates ask it */
-  const own = RUN - nRev, spl = ord.filter(i => L.items[i][0] === 'spell');
-  if (spl.length >= 4) { const nS = Math.min(spl.length, Math.max(8, Math.ceil(own / 2))), rest = ord.filter(i => L.items[i][0] !== 'spell'); ord.length = 0; shuffle(spl.slice(0, nS).concat(rest.slice(0, own - nS))).forEach(i => ord.push(i)); }
+  /* 2026-12-21 (WS3 blocker 3): a level whose lesson is WHERE TO CUT (split gates: G3U27 keeps the team whole) asks the cut the same way */
+  const own = RUN - nRev, sk = L.items.filter(d => d[0] === 'split').length >= 4 ? 'split' : 'spell', spl = ord.filter(i => L.items[i][0] === sk);
+  if (spl.length >= 4) { const nS = Math.min(spl.length, Math.max(8, Math.ceil(own / 2))), rest = ord.filter(i => L.items[i][0] !== sk); ord.length = 0; shuffle(spl.slice(0, nS).concat(rest.slice(0, own - nS))).forEach(i => ord.push(i)); }
   for (let k = 0; k < own; k++) q.push({ lv: lv, i: ord[k % ord.length] });
   /* review: weakest first (his misses), spread over the run */
   for (let k = 0; k < nRev; k++) {
@@ -411,7 +412,7 @@ function markDiff(r, c, line) { r = String(r); c = String(c || ''); let i = 0, j
 function teachAgain(it, rem, mk) {
   W.pause(true);
   const skill = (B.level(it.lv) || {}).skill || '';
-  const own = FROM && R && it.lv === R.lv && !/^(rhyme|fit)$/.test(it.kind) && (it.kind === 'spell' || !B.level(it.lv).items.some(d => d[0] === 'spell'));   /* review 3 SMALL: in a spelling-choice level only a spelling slip goes back to that teaching */   /* WS7 review 2 SMALL: a rhyme or meaning slip is not what the lesson teaches */
+  const own = FROM && R && it.lv === R.lv && !/^(rhyme|fit)$/.test(it.kind) && (it.kind === 'spell' || it.kind === 'split' || !B.level(it.lv).items.some(d => d[0] === 'spell'));   /* a cut slip in a cutting level goes back to its teaching */   /* review 3 SMALL: in a spelling-choice level only a spelling slip goes back to that teaching */   /* WS7 review 2 SMALL: a rhyme or meaning slip is not what the lesson teaches */
   const h = HP.howTo(it), w = $('#why');   /* review WS7-1 MUST 3: no general example (it taught something else); the right word with the part he missed marked */
   const r1 = HP.rule(it), steps = h.steps.filter(x => rem.indexOf(x.replace(/\.$/, '')) < 0 && !(it.kind === 'spell' && !/, not /.test(rem) && x.indexOf(r1) >= 0));   /* WS7 review 2: a doubled-letter slip is not about the lesson's choice */
   const rule0 = r1, rule = (it.kind === 'spell' && !/, not /.test(rem)) || /:(word|sound) /.test(mk) || /\?$/.test(rule0) || rem.indexOf(rule0) >= 0 || steps.some(x => x.indexOf(rule0) >= 0) ? '' : rule0;   /* the unit's rule in the lesson's words (not a question, not said already) */
