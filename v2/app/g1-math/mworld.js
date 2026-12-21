@@ -34,7 +34,7 @@
   var nums = function (lo, hi) { var h = '<div class="mw-nums keys">'; for (var v = lo; v <= hi; v++) h += '<button class="key" data-mn="' + v + '">' + v + '</button>'; return h + '</div>'; };
   var host = function (h) { css(); var el = $('#pvspots'); if (el) el.innerHTML = h; if ($('#pvsc')) $('#pvsc').classList.add('asking'); };
   /* ---- the stall table and ribbons ---- */
-  var ROWS = { 1: [64], 2: [64, 82], 3: [60, 74, 88] };
+  var ROWS = { 1: [64], 2: [57, 80], 3: [60, 74, 88] };
   M.table = function () { return '<div class="mw-table" style="left:4%;top:51%;width:92%;height:46%"></div>'; };
   M.rib = function (i, x, y, len, o) { o = o || {}; return '<button class="mw-rib' + (o.tap ? ' tap' : '') + (o.on ? ' on' : '') + '" data-mr="' + i + '" aria-label="ribbon ' + (i + 1) + '" style="left:' + x + '%;top:' + y + '%;width:' + (len * M.U) + '%' + (o.hue ? ';filter:hue-rotate(' + o.hue + 'deg)' : '') + '"><img src="' + M.RIB + '" alt=""></button>'; };
   M.cubes = function (x, y, k, tags) { var h = ''; for (var i = 0; i < k; i++) h += '<span class="mw-cube" style="left:' + (x + i * M.U) + '%;top:' + y + '%;width:' + M.U + '%"><img src="' + M.CUBE + '" alt="">' + (tags ? '<i>' + (i + 1) + '</i>' : '') + '</span>'; return h; };
@@ -68,6 +68,15 @@
       $('#mwok').onclick = function () { if (!c) { PV.info('Put cubes under the ribbon first.'); return; } finish(c === len, c, $('#mwok'), it.why); };
       draw(); };
     it.auto = function (wrong) { for (var i = 0; i < (wrong ? len + 1 : len); i++) $('#mwpile').click(); $('#mwok').click(); };
+    return it; };
+  /* LONGER BY: two ribbons, each with its cubes under it; he taps how many cubes longer one is */
+  M.diff = function (a, b, o) { o = o || {}; var d = Math.abs(a - b), top = a > b ? 'top' : 'bottom';
+    var it = { kind: 'mwdiff', q: ++Q, act: true, drawn: 1, n: d, say: o.say || ('How many cubes longer is the ' + top + ' ribbon?'), short: o.short || a + ' and ' + b,
+      why: o.why || ('The ' + top + ' ribbon is ' + Math.max(a, b) + ' cubes. The other is ' + Math.min(a, b) + '. The extra cubes: <b>' + d + '</b>.') };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + nums(0, 9));
+      M.drawRibbons({ lens: [a, b], line: true, cubes: [{ i: 0, k: a, tags: 1 }, { i: 1, k: b, tags: 1 }] });
+      $$('[data-mn]').forEach(function (k) { k.onclick = function () { finish(+k.dataset.mn === d, +k.dataset.mn, k, it.why); }; }); };
+    it.auto = function (wrong) { var k = $('[data-mn="' + (wrong ? (d + 1) % 10 : d) + '"]'); if (k) k.click(); };
     return it; };
   /* ---- the shelf: 3 rows, 3 boxes ---- */
   var BX = function (c, r) { return { x: 26 + c * 16, y: 52 + r * 15, w: 15, h: 14 }; };
