@@ -359,6 +359,9 @@ async function staffTests(browser) {
   try { const k = require('./lib/kesercheck.js')(); k.fails.forEach(fail); k.oks.forEach(ok); } catch (e) { fail('Keser Girls 3.0 check crashed: ' + String(e).slice(0, 200)); }   /* keser/README.md */
   try { const kr = await require('./lib/keserserver.js')(); kr.fails.forEach(fail); if (!kr.fails.length) ok('Keser girls\' records (server/keser.js, made-up girls): ' + kr.oks.length + ' rules hold: own database, own codes, a girl sees only herself, codes shown once, never logged'); }
   catch (e) { fail('Keser records test crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* Keser Girls 3.0 piece 1 */
+  /* 2.0 SIGN-UP (HoS 2026-12-20): one new boy at a time, every field given, codes unique and hashed, a parent's own son only, level changes recorded, his day */
+  try { const v = await require('./lib/v2signup.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 sign-up: ' + m)); }
+  catch (e) { fail('2.0 sign-up test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const c = await require('./lib/canteen.js')(); c.fails.forEach(fail); if (!c.fails.length) ok('canteen on the Firebase engine: sell, same sale charged once, crew cashier, two kiosks at once, last sale, undo'); report.timings.canteenSaleMs = c.ms.sale; }
   catch (e) { fail('canteen test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const w = await require('./lib/writtenwork.js')(); w.fails.forEach(fail); if (!w.fails.length) ok('written work in the staff portal: a teacher sees what he handed in and approves it; a boy cannot'); }
