@@ -20,7 +20,7 @@ function load() {
     run(L) { cap.screens = L.screens; }, log: { product: [] }, gridDemo() {}, sceneDemo() {}, sceneGrid: () => '' };
   const G4 = { big: t => '<div class="num">' + t + '</div>', worked() {}, mixed(sc, its) { its.forEach(i => cap.asked.push(i)); }, checkScreen(S, mk) { S.push({ id: 'check', run() { cap.check = mk; } }); }, done(S) { S.push({ id: 'done', run() {} }); },
     shuf: it => it, bigHead: () => ({}), oopsShow: (p, n, t) => '<div class="num">' + t + '</div>' };
-  vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {} }, Math, Object, Array, String, JSON, Number, Set, console });
+  vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {}, speak() {}, tone() {} }, document: { querySelector: () => ({ innerHTML: '', classList: { add() {} }, insertAdjacentHTML() {} }), querySelectorAll: () => [] }, setTimeout() {}, Math, Object, Array, String, JSON, Number, Set, console });
   return cap;
 }
 const num = s => +String(s).replace(/[$,%]/g, '').replace(/−/g, '-');
@@ -67,6 +67,11 @@ function checkItem(it) {
   const key = v => { if (it.kind === 'pad') { if (!near(+it.n, v)) fail(it, 'key ' + it.n + ' but the screen gives ' + v); } else one(it, it.opts.map(o => near(num(o), v)), 'value pick'); };
   let m, b, c, T;
   if (/What went wrong/.test(say)) return;   /* oops reasons: by hand (head of each lesson) */
+  /* ---- vol7 at the prize booth (scene mode, 2026-12-21): layers: the candies in the words over one layer (l × w, drawn) give the layers,
+     a whole number on the box's layer buttons; wrap: the surface area from the three sizes, each twice, and the three sizes differ. ---- */
+  if (it.kind === 'layers') { const m2 = say.match(/^(\d+) candies fill the box/); if (!m2) return fail(it, 'words');
+    const h = +m2[1] / (it.l * it.w); if (!Number.isInteger(h) || h < 1 || h > it.hmax) fail(it, 'layers ' + h + ' not a button 1..' + it.hmax); if (h !== it.ans) fail(it, 'key ' + it.ans + ' but ' + h); return; }
+  if (it.kind === 'wrap') { const { l, w, h } = it; if (new Set([l, w, h]).size !== 3) fail(it, 'two sides the same'); if (it.ans !== 2 * (l * w + l * h + w * h)) fail(it, 'SA'); if (it.order.slice().sort().join() !== 'lh,lw,wh') fail(it, 'pairs'); return; }
   /* ---- vol7 ---- */
   if ((b = boxOf(show))) { const [l, w, h] = b, SA = 2 * (l * w + l * h + w * h), V = l * w * h;
     if (/Which one finds the surface area/.test(say)) return one(it, it.opts.map(o => near(calc(o), SA)), 'SA sum');
