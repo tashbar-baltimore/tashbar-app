@@ -24,8 +24,8 @@
         why: 'It starts at ' + s + '. ' + e + ' − ' + s + ' = <b>' + n + ' ' + U + '</b>, not ' + e + '.' }; }
   };
   var LEVELS = [
-    { name: 'Line up 0', n: 2, gen: function (k) { return k ? I.cut() : I.zero(); } },
-    { name: 'Not at 0', n: 2, gen: function (k) { return k ? I.zero() : I.off(); } },
+    { name: 'Measure', n: 2, gen: function (k) { return k ? I.cut() : I.zero(); } },
+    { name: 'Not from 0', n: 2, gen: function (k) { return k ? I.zero() : I.off(); } },
     { name: 'How much longer', n: 2, gen: function (k) { return k ? I.off() : I.longer(); } }
   ];
   var prev1 = null;   /* a new check never starts with the question the last one started with */
@@ -37,8 +37,8 @@
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: measure ribbons in inches.') + '<p class="hline">0 at the start. It ends at 6: 6 inches.</p>'); M2.rule(rb(1, 6, 1, 6).rule); PV.next('Let\'s start');
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var a = R(2, 4), b = a + R(3, 5);
-    PV.ask(sc, { kind: 'pad', n: b - a, max: 2, say: 'Warm-up. How many hops from ' + a + ' to ' + b + '?', show: PV.hopline(a, b, 10, []), short: 'wu', why: 'From ' + a + ' to ' + b + ': <b>' + (b - a) + '</b> hops.' }, 'learn', PV.go); } });
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var a = R(2, 4), b = a + R(3, 5), hp = []; for (var q = a; q < b; q++) hp.push(1);
+    PV.ask(sc, { kind: 'pad', n: b - a, max: 2, say: 'Warm-up. How many hops from ' + a + ' to ' + b + '?', show: M2.hops(a, b), short: 'wu', why: 'From ' + a + ' to ' + b + ': <b>' + (b - a) + '</b> hops.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
     M2.demo(sc, 'Watch me measure. <em>0 at the start.</em>', [st(rb(1, 7, 0), 'The ribbon starts here. 0 is not there.'), st(rb(1, 7, 1), 'Slide the ruler. 0 is at the start.'),
       st(rb(1, 7, 1, 7), 'It ends at 7: <b>7 inches</b>.')]);
@@ -62,9 +62,9 @@
   G4.done(S, { say: 'You can measure in <em>inches</em>!', pic: M2.END.pic, alt: M2.END.alt, title: 'Market Street', home: 'Measure a book at home with a ruler.' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, M2): hop the inches one by one from the start to the end. */
   var reteach = function (sc, back) { var s = R(1, 3), n = R(3, 6), e = s + n, hops = []; for (var i = 0; i < n; i++) hops.push(1);
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: hop each inch!') + PV.hopline(s, e, 10, hops) + '<p class="hline">Each hop is 1 inch.</p>'); M2.rule(rb(s, n, 0).rule);
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: hop each inch!') + M2.hops(s, e) + '<p class="hline">Each hop is 1 inch.</p>'); M2.rule(rb(s, n, 0).rule);
     PV.next('Show me', function () { PV.nextHint = ['Count the hops from ' + s + ' to ' + e + '.', false];
-      PV.ask(sc, { kind: 'pad', n: n, max: 2, say: 'How many hops? That many inches.', show: PV.hopline(s, e, 10, hops), short: 'hops ' + s, keepDraw: function () { M2.rule(rb(s, n, 0).rule); }, why: '<b>' + n + '</b> hops: ' + n + ' inches.' }, 'learn', back); });
+      PV.ask(sc, { kind: 'pad', n: n, max: 2, say: 'How many hops? That many inches.', show: M2.hops(s, e), short: 'hops ' + s, keepDraw: function () { M2.rule(rb(s, n, 0).rule); }, why: '<b>' + n + '</b> hops: ' + n + ' inches.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: M2.SCENE, reteach: reteach, grower: { label: 'Ribbons', slots: 20 }, id: 'g2-len1', game: { game: 'market', skill: 'MKT.LEN.L03' },
     skill: 'I can measure with a ruler in inches.', builds: 'add2: count up on a number line', screens: S }); });

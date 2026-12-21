@@ -64,7 +64,7 @@
     it.auto = function (wrong) { var t = 0; while ($('button[data-u3b]') && t++ < 12) $('button[data-u3b]').click(); type(wrong ? n + 1 : n); };
     return it; };
   /* SMALL TO BIG. o = { f, k, tags, say, short, why }: n = k × f[4] small units; he lays bars until n, taps Done, then types k */
-  U3.up = function (o) { var f = o.f, k = o.k, n = k * f[4], MAX = Math.max(k + 2, 6);
+  U3.up = function (o) { var f = o.f, k = o.k, n = k * f[4], MAX = U3.PIC ? Math.max(k + 1, 4) : Math.max(k + 2, 6);   /* with pictures: fewer rows, bigger pictures (cap1 review round 2) */
     var it = { kind: 'scene', act: true, drawn: 1, mode: 'units-up', n: k, say: o.say, short: o.short, why: o.why };
     it.draw = function (sc, head, finish, quiet) { var laid = 0, stop = false, padOn = false;
       PV.show(sc, head + STAGE.say(it.say) + '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">' +
