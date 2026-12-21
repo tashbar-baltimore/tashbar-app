@@ -51,6 +51,12 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* eq7: two sides, do the same to both until one box is alone */
+  if (it.kind === 'sides') { items++; const sv = x => +String(x).replace(/−/g, '-');
+    m = say.match(/^Solve (?:n ([+−]) (\d+)|(\d+)n) = (\d+)\. Get one box alone\.$/); if (!m) return fail(it, 'sides ask not read');
+    const N = +m[4], n = m[3] ? N / +m[3] : m[1] === '+' ? N - +m[2] : N + +m[2];
+    if (it.ans !== n || it.n !== 'n = ' + n) fail(it, 'sides key ' + it.ans + ', worked ' + n);
+    if (!(n > 0) || n % 1) fail(it, 'n not a whole number of donuts: ' + n); return; }
   /* expr7: pack the words, open the boxes, the square tray */
   if (it.kind === 'pack') { items++; const v = it.v; let m2, w = null;
     if ((m2 = say.match(/^Pack it: "(\d+) more than ([nkmp])"$/))) w = [1, +m2[1], 0];
