@@ -477,8 +477,8 @@
     'g6-math/eq7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L07.06', does: 'find x: one-step equations' },
     /* Grade 4 Math (seat 2L) -> The Sky Bridges, chapter 7 */
     'g4-math/fact12': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.12', does: 'times and divide facts to 12' },
-    'g4-math/cmp5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.04', does: 'times as many' },
-    'g4-math/fact5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.11', does: 'factor pairs' },
+    'g4-math/cmp5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.04', does: 'times as many, share it back, how many times, more or times' },
+    'g4-math/fact5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.11', does: 'factor pairs, prime or composite, multiples' },
     /* Levels 6-7 Math (seat 2L, 2L2) -> The Sky Bridges chapter 9 "The High Peaks" (2G2, 2026-12-18) */
     'g6-math/frac7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.FRAC.L07.01', does: 'times and divide fractions' },
     'g7-math/rat8a': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L08.01', does: 'add and take away below zero' },

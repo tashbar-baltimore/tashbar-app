@@ -215,8 +215,10 @@ function start(id) {
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now build with it!'); }   /* the bridge from the lesson, once */
   $('#card').innerHTML = '<div class="sk-intro">' + bubble(lines) + '</div>'; requestAnimationFrame(crysPlace);   /* M4: the chip sits under the intro card on a phone */
   S.speak(lines.join(' ')); W.talk(); W.shot('wide'); MUSIC.play('game-music-play');
-  const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
+  const run = R; afterVoice(() => { if (R === run) next(); }, 3000);   /* G4-HALF voice check: the first question waits for the story line to end */
 }
+/* G4-HALF (2026-12-21): a line that follows another waits for the voice to finish (at least min ms, at most 12 s, so muted or no voice never stalls); it was a fixed 1.4 s, which cut the question off on Pick and Does it fit turns */
+function afterVoice(fn, min) { const t0 = Date.now(); const iv = setInterval(() => { const talk = !S.mute && !!window.speechSynthesis && speechSynthesis.speaking, dt = Date.now() - t0; if ((dt >= min && !talk) || dt >= 12000) { clearInterval(iv); fn(); } }, 120); }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="sk-crys" aria-label="Crystals"><img src="/pics/game-crystal-flat.webp" alt="" class="sk-crysi"> ' + (R ? R.crystals : 0) + '</div>'; S.wire(); crysPlace(); }
 /* SKY-L8 review: on a phone the crystal chip sits just under the card, never on its last line (a card can take three lines) */
 function crysPlace() { const c = $('.sk-crys'), q = $('#card'); if (!c || !q || innerWidth > 700) return; if (c.style) c.style.top = Math.round(Math.max(154, q.getBoundingClientRect().bottom + 8)) + 'px'; }
@@ -292,7 +294,7 @@ function choices(it) {
   p.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (!armed) return; inp = b.dataset.v; const sl = $('#slot'); if (sl) sl.textContent = inp;
     if (R.move === 'who') { const im = b.querySelector('img'); if (im) im.src = im.src.replace('-think', '-happy'); } b.classList.add('on'); send(); });
   const said = R.move === 'who' ? o.map((v, j) => FRIENDS[(f0 + j) % 4] + ' says ' + v + '.').join(' ') + ' Who is right?' : 'Pick the beam: ' + o.join(', ') + '.';
-  setTimeout(() => { if (armed && cur === it) S.speak(said); }, 1400);
+  afterVoice(() => { if (armed && cur === it) S.speak(said); }, 1400);
 }
 /* "Check the beam": a friend built a length (the right one or a near miss, from the bank); It fits sends his length to THE JUDGE,
    Fix it opens the keypad and he types the length himself. The page never knows which it is. */
@@ -314,7 +316,7 @@ function check(it) {
       if (res === 'land') judgedWrong(it);
       const say = res === 'short' ? 'Too short! Type the right length.' : res === 'long' ? 'Too long! Type the right length.' : 'It did fit! Next time tap It fits. Type its length.';
       panel(); armed = true; banner(say); S.speak(say); }); };
-  setTimeout(() => { if (armed && cur === it) S.speak(nm + ' built ' + v + '. Does it fit?'); }, 1400);
+  afterVoice(() => { if (armed && cur === it) S.speak(nm + ' built ' + v + '. Does it fit?'); }, 1400);
 }
 /* the storm creeps closer while he thinks, on roads he has passed only (GREAT-GAMES 2: never a timer on a boy still learning the skill) */
 function judgedWrong(it) {
@@ -403,7 +405,7 @@ function miss(it, res) {
   const line = /^Which is/.test(String(it.t || '')) && it.w ? it.w : (it.by ? it.by + '\u2019s beam: ' + (cnt ? what : what.toLowerCase()) : what) + H.fact(it, a) + '.';   /* at most 10 words (GKIT's miss rule) */
   const steps = H.steps(it), whyl = it.op === 'ex' && it.w ? it.w : (steps[0] || '');   /* F1 (M2 review rev2): the level's own why line shows under the card, by the fallen beam */
   fixMode(it, line, whyl);
-  S.speak(sayMath(line) + ' ' + sayMath(whyl) + ' Now you. Type ' + a + '.');
+  S.speak(sayMath(line) + (whyl && whyl !== line ? ' ' + sayMath(whyl) : '') + ' Now you. Type ' + a + '.');   /* G4-HALF: a 'Which is' card's line is its why line: say it once */
 }
 /* after a miss HE builds it right: the fact stays on the card, he types the answer the WHY card showed, and only then the beam goes in */
 /* M2 rev3: a minus sign on a number is "minus"; " − " between two numbers is "take away" */

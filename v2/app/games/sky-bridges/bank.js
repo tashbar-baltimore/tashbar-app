@@ -933,6 +933,34 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   })();
   })();
   var ans3 = sky.answer, duel3 = sky.duel;
+  /* G4-HALF (2026-12-21, session_018i8rBw3FnB8RqV6VrAhbkU; fresh review l45-g4-times-fresh2 'pair' 3): TA and FP practise every kind
+     their lesson teaches, not one. TA (g4-math/cmp5, Tzvi's and Abba's pans): times as many, share it back, how many times, and
+     "more" beside "times". FP (g4-math/fact5): a partner, how many pairs (1 x n counts), which is prime, the smallest factor after 1,
+     and the next multiple; every number to 48, as in the lesson. Written out (op 'ex'); the slip is the lesson's own mistake. */
+  EX7.TA = function () { var o = [], X = '\u00d7', D = '\u00f7';
+    [[4, 3], [6, 2], [5, 4], [3, 5], [7, 3], [8, 2], [9, 4], [6, 5]].forEach(function (x) { var v = x[0], k = x[1], r = k * v;
+      o.push([r, 0, 'Tzvi: ' + v + ' pans. Abba: ' + k + ' times as many. Abba: {in}', 'Tzvi has ' + v + ' pans. Abba has ' + k + ' times as many. How many pans does Abba have?', k + ' boxes of ' + v + ': ' + k + ' ' + X + ' ' + v + ' = ' + r + '.', v + k]); });
+    [[18, 3], [24, 4], [20, 5], [14, 2], [27, 3], [32, 4], [30, 5], [16, 2]].forEach(function (x) { var T = x[0], k = x[1], r = T / k;
+      o.push([r, 0, 'Abba: ' + T + ' pans, ' + k + ' times as many as Tzvi. Tzvi: {in}', 'Abba has ' + T + ' pans. That is ' + k + ' times as many as Tzvi. How many pans does Tzvi have?', T + ' in ' + k + ' same boxes: ' + T + ' ' + D + ' ' + k + ' = ' + r + '. Tzvi has one box.', T * k]); });
+    [[24, 6], [15, 5], [28, 7], [12, 3], [36, 9], [40, 8], [21, 7], [35, 5]].forEach(function (x) { var T = x[0], v = x[1], r = T / v;
+      o.push([r, 0, 'Abba: ' + T + ' pans. Tzvi: ' + v + '. Abba has {in} times as many', 'Abba has ' + T + ' pans. Tzvi has ' + v + '. How many times as many does Abba have?', 'Boxes of ' + v + ' until ' + T + ': ' + T + ' ' + D + ' ' + v + ' = ' + r + ' boxes.', T - v]); });
+    [[5, 3], [6, 4], [7, 2], [4, 5], [8, 3], [9, 2]].forEach(function (x) { var v = x[0], k = x[1], r = v + k;
+      o.push([r, 0, 'Tzvi: ' + v + ' pans. Abba: ' + k + ' more. Abba: {in}', 'Tzvi has ' + v + ' pans. Abba has ' + k + ' more than Tzvi. How many pans does Abba have?', 'More means add: ' + v + ' + ' + k + ' = ' + r + '. Not times.', k * v]); });
+    return o; };
+  EX7.FP = function () { var o = [], X = '\u00d7';
+    function pairs(n) { var p = []; for (var a = 1; a * a <= n; a++) if (n % a === 0) p.push(a + ' ' + X + ' ' + n / a); return p; }
+    [[24, 4], [36, 9], [40, 5], [42, 6], [48, 8], [30, 3], [45, 9], [28, 7]].forEach(function (x) { var n = x[0], f = x[1], r = n / f;
+      o.push([r, 0, n + ' = ' + f + ' ' + X + ' {in}', n + ' equals ' + f + ' times what?', 'Count by ' + f + 's to ' + n + ': ' + r + ' jumps. ' + f + ' and ' + r + ' are a factor pair.', r + 1]); });
+    [12, 16, 18, 20, 24, 30, 32, 36, 40, 48, 13, 29].forEach(function (n) { var p = pairs(n), r = p.length;
+      o.push([r, 0, 'Factor pairs of ' + n + ': {in}', 'How many factor pairs does ' + n + ' have?', p.join(', ') + ': ' + r + (r === 1 ? ' pair. ' + n + ' is prime.' : ' pairs.'), r === 1 ? 2 : r - 1]); });   /* the slip: 1 x n left out (a prime: 1 x n and n x 1 counted twice) */
+    [[21, 23, 27], [29, 33, 39], [15, 25, 31], [37, 39, 45], [33, 35, 41], [27, 43, 49]].forEach(function (x) { var r = x.filter(function (n) { return pairs(n).length === 1; })[0], w = x.filter(function (n) { return n !== r; })[0];
+      o.push([r, 0, 'Which is prime: ' + x.join(', ').replace(/, (\d+)$/, ' or $1') + '? {in}', 'Which number is prime: ' + x.slice(0, 2).join(', ') + ' or ' + x[2] + '?', x.filter(function (n) { return n !== r; }).map(function (n) { return n + ' = ' + pairs(n)[1]; }).join('. ') + '. ' + r + ' has only 1 ' + X + ' ' + r + ': prime.', w]); });
+    [[35, 5], [33, 3], [49, 7], [26, 2], [31, 31], [39, 3], [41, 41], [25, 5]].forEach(function (x) { var n = x[0], r = x[1];
+      o.push([r, 0, 'Smallest factor of ' + n + ' after 1: {in}', 'What is the smallest factor of ' + n + ', after 1?', r === n ? 'Nothing from 2 up fits ' + n + '. Only 1 ' + X + ' ' + n + ': ' + n + ' is prime.' : n + ' = ' + r + ' ' + X + ' ' + n / r + '. Nothing smaller fits. ' + n + ' is composite.', r === n ? 1 : n / r === r ? n : n / r]); });   /* 25 and 49: the slip is 'it is prime' (the whole number), never the answer */
+    [[6, 30], [7, 30], [4, 34], [8, 41], [9, 40], [5, 32], [3, 44], [7, 43]].forEach(function (x) { var k = x[0], m = x[1], r = (Math.floor(m / k) + 1) * k;
+      o.push([r, 0, 'The first multiple of ' + k + ' after ' + m + ': {in}', 'Count by ' + k + 's. What is the first multiple of ' + k + ' after ' + m + '?', 'Count by ' + k + 's: ... ' + (r - k) + ', ' + r + '. ' + r + ' is the first past ' + m + '.', m % k ? m + k : m]); });   /* the slip: add k to the start, or stop on the start itself */
+    return o; };
+  (function () { L.forEach(function (x) { if (x.id === 'TA' || x.id === 'FP') { x.op = 'ex'; delete x.kind; x.items = EX7[x.id]; x.name = x.id === 'TA' ? 'Times as many' : 'Factors, primes, multiples'; } }); })();
   sky.answer = function (lv, d) { return EX7[lv] ? (d && isFinite(d[0]) ? Number(d[0]) : null) : ans3(lv, d); };
   sky.duel = function (lv, d) { if (!EX7[lv]) return duel3(lv, d);
     var r = Number(d[0]), opts = /^Which is/.test(String(d[2])) ? String(d[2]).split('.')[0].match(/\d+/g).map(Number) : [], c = opts.filter(function (x) { return x !== r; }).concat([d[5], r + 1, r - 1, r + 2, r - 2, r + 10]), seen = {}, pool = []; seen[r] = 1;   /* rev3: a 'Which is odd?' card offers its own three numbers */
