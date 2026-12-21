@@ -1,0 +1,69 @@
+{
+ "reviewer": "fresh reviewer, sample 8 (did not write these units)",
+ "date": "2026-12-21",
+ "read": [
+  "v2/app/g6-words/ws1.js", "v2/app/g6-words/ws16.js", "v2/app/g7-words/ws10.js", "v2/app/g8-words/ws8.js",
+  "v2/app/g2-words/ws-unit.js (LEAN path, groupOfTeach, Together, partOK, TRY)",
+  "v2/app/games/snowline/ws-bank.js rows G6U1, G6U16, G7U10, G8U8; mk-ws.js (rule from 'New rule:' line or sortHint)",
+  "words of the builds units: g5-words/ws26.js, g6-words/ws15.js, g7-words/ws9.js, g8-words/ws7.js",
+  "screens: all 4 units at 1366x768; g6-words/ws1 and g7-words/ws10 at 390x844 (scratchpad rev8)"
+ ],
+ "across_all": [
+  "No wrong answer key in the lessons or the 4 game levels; every game fit row has one word that fits among its gates. Some lesson SENT lines fit a second unit word (the spoken word saves the spell act, but fix them; mk-ws rebuilds the game rows from SENT).",
+  "Rhymes are true except G8U8 RHY solemn/problem (RHY does not reach the boy in LEAN, but the line is false).",
+  "G6U1: the phon pile's say splits ('tele + phone') hide the root phon, so partOK fails and Together/Try drop to 15 letter tiles for 4 of 6 phon words (seen: headphones). Its warm-up (comfortable, invisible) is not from Level 5 Unit 26.",
+  "Pile labels cover faces: G6U16 'loud first: add' and 'like jump, rain: add' sit on two boys' faces at 1366; G6U1 'graph: write' sits on the man's face at 390.",
+  "G7U10: the piles (action / describing / small word) are never shown in Watch me, and the card cues '(to compare)', '(next)' match the pile label 'compare, next, very', so that sort is done by looks.",
+  "G8U8: the game rule is the tap line ('Tap 🔊. Say the family word...') because the unit has no 'New rule:' header line; Together after muscle asks malign, but no Watch me shows a silent g.",
+  "Today pictures match their sentences in all 4; 'Let's start' is above the fold at 1366x768 and 390x844 in every unit checked; no page errors."
+ ],
+ "units": {
+  "G6U1 (g6-words/ws1)": {
+   "answers": 4, "words": 4, "teach": 3, "feel": 3, "pair": 5, "pass": false,
+   "fixes": [
+    {"file": "v2/app/g6-words/ws1.js", "field": "say.telephone / microphone / saxophone / headphones", "new": "telephone: 'tele + phon + e', microphone: 'micro + phon + e', saxophone: 'saxo + phon + e', headphones: 'head + phon + es'", "why": "'phone' is not the pile part phon, so partOK fails and he gets letter tiles instead of building with the root."},
+    {"file": "v2/app/g6-words/ws1.js", "field": "teach[0]", "new": "parts: ['tele', 'phon', 'e'], notes: ['First part: <b>tele</b>, far.', 'Root: <b>phon</b>, sound. Here ph says /f/.', 'Then a silent <b>e</b>.'], end: 'tele + phon + e: telephone. A sound from far away.'", "why": "Watch me must show the phon part Together asks for."},
+    {"file": "v2/app/g6-words/ws1.js", "field": "warm", "new": "[ ['portable', 'This radio is portable.'], ['spectator', 'The spectator cheered for the team.'] ]", "why": "comfortable and invisible are not Level 5 Unit 26 words; portable and spectator are."},
+    {"file": "v2/app/g6-words/ws1.js", "field": "scene.places[1].x", "new": "64", "why": "At 390 the 'graph: write' label covers the man's face; at 64 it sits on the sky by the moon. Check at 1366 and 390."},
+    {"file": "v2/app/g6-words/ws1.js", "field": "SENT.biography", "new": "'I read a ___ of the Chofetz Chaim: the story of his life.'", "why": "'I read a paragraph of the Chofetz Chaim' also fits. Only biography fits the new line."},
+    {"file": "v2/app/g6-words/ws1.js", "field": "hook.title", "new": "'Each root has a meaning.'", "why": "'carry meaning' is a figure of speech."}
+   ]
+  },
+  "G6U16 (g6-words/ws16)": {
+   "answers": 4, "words": 4, "teach": 5, "feel": 3, "pair": 4, "pass": false,
+   "fixes": [
+    {"file": "v2/app/g6-words/ws16.js", "field": "scene.places (all three y)", "new": "y: 78 (keep x 64 / 77.5 / 91, or spread to x 30 / 50 / 70)", "why": "At y 5 the 3-line labels cover the faces of the red-haired boy and the boy on the right. Check at 1366 and 390."},
+    {"file": "v2/app/g6-words/ws16.js", "field": "groups[1].tapSay", "new": "'Tap words with a loud first part.'", "why": "'Tap the words loud in the first part.' is not clear."},
+    {"file": "v2/app/g6-words/ws16.js", "field": "SENT.hopping", "new": "'He hurt one foot, so he is ___ on the other.'", "why": "'The bunny is jumping in the yard' also fits."},
+    {"file": "v2/app/g6-words/ws16.js", "field": "SENT.cleaned", "new": "'We ___ the floor with a mop for Shabbos.'", "why": "'We painted the house for Shabbos' also fits."},
+    {"file": "v2/app/g6-words/ws16.js", "field": "SENT.gardening", "new": "'Zeidy loves ___: he grows cucumbers.'", "why": "helping, jumping, listening also fit 'Zeidy loves ___ in the spring' (mk-ws already blocks this game row)."},
+    {"file": "v2/app/g6-words/ws16.js", "field": "SENT.rained", "new": "'It ___ all day, so we took umbrellas.'", "why": "Game row 'It _ all day.' half-fits happened. Then rerun mk-ws.js."},
+    {"file": "v2/app/games/snowline/ws-bank.js (via mk-ws.js)", "field": "G6U16 sort pile name", "new": "'loud first' (match the lesson pile)", "why": "Game says 'loud start', lesson says 'loud first: add'."}
+   ]
+  },
+  "G7U10 (g7-words/ws10)": {
+   "answers": 4, "words": 4, "teach": 3, "feel": 3, "pair": 4, "pass": false,
+   "fixes": [
+    {"file": "v2/app/g7-words/ws10.js", "field": "teach[0].notes", "new": "['<b>Than</b> is a small word. It compares.', '<b>Then</b> is a small word. It tells when.', 'Compare? Use a.']", "why": "No Watch me shows the piles he sorts into."},
+    {"file": "v2/app/g7-words/ws10.js", "field": "teach[1].notes", "new": "['<b>Lose</b> is an action. One o.', '<b>Loose</b> describes: not tight. Two o’s.']", "why": "Shows the action and describing piles."},
+    {"file": "v2/app/g7-words/ws10.js", "field": "teach[2].notes", "new": "['<b>Quiet</b> describes: no noise. Two parts.', '<b>Quite</b> is a small word. It means very.']", "why": "Same."},
+    {"file": "v2/app/g7-words/ws10.js", "field": "teach[0].we", "new": "{ w: 'then', hint: 'It tells when. Spell it with e.' }", "why": "Together after than picks from the small-word pile and can ask quite, which no Watch me has shown yet."},
+    {"file": "v2/app/g7-words/ws10.js", "field": "groups[2].bin", "new": "'small words'", "why": "The cards' cues '(to compare)', '(next)' match the label 'compare, next, very', so he sorts by looks; the 3-line label also reaches the red-haired boy's chin."},
+    {"file": "v2/app/g7-words/ws10.js", "field": "SENT.quieter", "new": "'The room was loud. Now it is ___ than before.'", "why": "'The room got quiet when the rebbe came in' also fits."},
+    {"file": "v2/app/g7-words/ws10.js", "field": "SENT.looser", "new": "'My new belt is ___ than my old one.'", "why": "'I need it loose' and 'I need it loosened' also fit."},
+    {"file": "v2/app/g7-words/ws10.js", "field": "skill", "new": "'I can choose than or then, lose or loose, quiet or quite.'", "why": "Today line leaves out quiet/quite, which its own second picture teaches."}
+   ]
+  },
+  "G8U8 (g8-words/ws8)": {
+   "answers": 5, "words": 4, "teach": 3, "feel": 4, "pair": 3, "pass": false,
+   "fixes": [
+    {"file": "v2/app/g8-words/ws8.js", "field": "header comment (add line), then run v2/app/games/snowline/mk-ws.js", "new": "New rule: a letter you cannot hear is heard in its family word: column, columnist; soften, soft; muscle, muscular; resign, resignation.", "why": "The game rule is now the tap line 'Tap 🔊. Say the family word. Which letter is silent: n, t, or c or g?'"},
+    {"file": "v2/app/g8-words/ws8.js", "field": "teach[2].notes", "new": "['You do not hear the c.', 'Say <b>muscular</b>: now you hear it.', 'Resign: say <b>resignation</b>. Hear the g.']", "why": "Together after muscle asked malign (seen); no Watch me shows a silent g."},
+    {"file": "v2/app/g8-words/ws8.js", "field": "teach[2].we", "new": "{ w: 'resign', hint: 'Say resignation: you hear the g.' }", "why": "Ask the g word Watch me now shows."},
+    {"file": "v2/app/g8-words/ws8.js", "field": "RHY[0]", "new": "['bustle', ['muscle', 'hustle'], ['muster', 'castle']]", "why": "solemn / problem is not a true rhyme (SOL-um, PROB-lum)."},
+    {"file": "v2/app/g8-words/ws8.js", "field": "hook.pair[0].text", "new": "'Tall rock <b>columns</b>. Say <b>columnar</b>: hear the n.'", "why": "columnist (a writer) does not match the rock picture, and the line is long."},
+    {"file": "v2/app/g8-words/ws8.js", "field": "teach[1].end", "new": "'sof + ten: soften. Soft keeps its t.'", "why": "Matches the parts sof + ten on the screen (now 'soft + en')."}
+   ]
+  }
+ }
+}

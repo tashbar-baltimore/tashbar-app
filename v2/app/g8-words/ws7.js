@@ -2,7 +2,8 @@
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 6.
    Words that came from Greek keep Greek spellings: f is ph (phrase), k is ch (chorus), short i in the middle is y (myth).
    Level 6 Unit 1 met ph in phone and photo; here are harder words. Scene: P11, the museum plaques at the historic courthouse
-   (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
+   (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js.
+   New rule: Words from Greek keep Greek spellings. The f sound can be ph (phrase). The k sound can be ch (chorus). Short i can be y (myth). */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
  places: [ { x: 64, y: 5, w: 14, h: 12, top: true }, { x: 78.5, y: 5, w: 14, h: 12, top: true }, { x: 93, y: 5, w: 13, h: 12, top: true } ],
