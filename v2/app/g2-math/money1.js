@@ -65,5 +65,5 @@
       PV.ask(sc, { kind: 'pad', n: n, max: 3, say: 'How much money in all?', show: '<ul class="steps">' + rows + '</ul>', short: 'groups ' + n, keepDraw: function () { M2.coins({ left: [], till: M2.sort(cs) }); }, why: M2.run(cs) + '. <b>' + n + '¢</b>.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: M2.SCENE, reteach: reteach, grower: { label: 'Coins', slots: 20 }, id: 'g2-money1', game: { game: 'market', skill: 'MKT.MONEY.L03' },
-    skill: 'I can count coins: quarters, dimes, nickels and pennies.', builds: 'Grade 1 coins, counting by 5s and 10s', screens: S }); });
+    skill: 'I can count quarters, dimes, nickels and pennies.', builds: 'Grade 1 coins, counting by 5s and 10s', screens: S }); });
 })();

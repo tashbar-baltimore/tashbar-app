@@ -60,5 +60,5 @@
       PV.ask(sc, { kind: 'pad', n: 100 - p, max: 3, say: 'From ' + p + ' to 100. How far?', show: line, short: 'hop ' + p, why: up.map(function (c) { return CV[c]; }).join(' + ') + ' = <b>' + (100 - p) + '</b>.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: M2.SCENE, reteach: reteach, grower: { label: 'Coins', slots: 20 }, id: 'g2-money2', game: { game: 'market', skill: 'MKT.CHANGE.L03' },
-    skill: 'I can give change from a dollar by counting up.', builds: 'money1: count coins', screens: S }); });
+    skill: 'I can count up to give change.', builds: 'money1: count coins', screens: S }); });
 })();

@@ -73,5 +73,5 @@
       PV.ask(sc, { kind: 'pad', n: m, max: 2, say: 'The long hand is on ' + k + '. How many minutes?', show: sh.replace(run[run.length - 1], k + ': ?'), keepDraw: dr, short: 'by5 ' + m, why: 'Count by 5s to ' + k + ': <b>' + m + '</b> minutes.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: M2.SCENE, reteach: reteach, grower: { label: 'Clocks', slots: 20 }, id: 'g2-time1', game: { game: 'market', skill: 'MKT.TIME.L03' },
-    skill: 'I can tell and set the time to 5 minutes.', builds: 'money1: count by 5s; Grade 1 clocks', screens: S }); });
+    skill: 'I can tell time to 5 minutes.', builds: 'money1: count by 5s; Grade 1 clocks', screens: S }); });
 })();

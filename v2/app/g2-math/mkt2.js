@@ -23,6 +23,9 @@
     '#pvspots .coin{position:absolute;padding:0}#pvspots .coin span{font-size:clamp(10px,1.3vw,15px);line-height:1.4;bottom:-.9em;padding:0 4px}#pvspots .coin.new{animation:m2in .3s ease-out}' +
     '@media (max-width:600px){#rl2,.m2r{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:calc(100vw - 44px)}#rl2>svg.ruler,.m2r>svg.ruler{min-width:600px}}' +
     '.m2-rib{position:absolute;border-radius:5px;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 2px 3px rgba(0,0,0,.25)}.m2-start{position:absolute;border-left:3px dashed #3a2510}' +
+    '.m2-bin{position:absolute;border:3px solid #6e4a26;border-radius:14px;background:linear-gradient(#f4dcae,#d9b47a);cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:4px;font:inherit;color:#3a2510;box-shadow:0 3px 6px rgba(0,0,0,.25)}' +
+    '.m2-bin b{font-size:clamp(14px,2vw,24px)}.m2-bin i{font-style:normal;font-weight:800;font-size:clamp(11px,1.5vw,18px);color:#7a3e00}.m2-bin span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:4px}.m2-bin img{height:clamp(26px,5vw,64px)}' +
+    '.m2-bin.on,.m2-bin:hover{box-shadow:0 0 0 4px #f2b705}.m2-thing{position:absolute;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}' +
     '.m2-wall{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,248,230,.5),rgba(0,0,0,0) 70%)}.m2-clk{position:absolute;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}.m2-clk svg{width:100%;height:100%;display:block}' +
     '.m2-cn{position:absolute;border-radius:50%;border:0;background:transparent;padding:0}.m2-cn.tap{cursor:pointer}.m2-cn.tap:hover{background:rgba(242,183,5,.3)}.m2-cn.on{background:rgba(242,183,5,.45)}' +
     '.m2-dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}#m2lh.on,#m2sh.on{outline:4px solid #f2b705;outline-offset:2px}' +
@@ -180,9 +183,31 @@
       draw(); };
     it.auto = function (wrong) { $('#m2lh').click(); $('[data-m2c="' + (o.m ? o.m / 5 : 12) + '"]').click(); $('#m2sh').click(); $('[data-m2c="' + (wrong ? o.h % 12 + 1 : o.h) + '"]').click(); $('#m2ok').click(); };
     return it; };
+  /* LIGHT OR HEAVY (cap1; the game's m2-cap asks it). Things to weigh lie one by one on the counter; he puts each in the light basket
+     (ounces or grams) or the heavy basket (pounds or kilograms). o = { items: [{ w, pic, h (1 heavy) }], met (grams and kilograms), say, short, why } */
+  M2.THINGS = [{ w: 'a pin', pic: '/pics/px-pin.webp', h: 0 }, { w: 'a leaf', pic: '/pics/px-leaf.webp', h: 0 }, { w: 'an apple', pic: '/pics/cn-food-apple.webp', h: 0 }, { w: 'keys', pic: '/pics/px-keys.webp', h: 0 },
+    { w: 'a dog', pic: '/pics/px-dog.webp', h: 1 }, { w: 'a chair', pic: '/pics/px-chair.webp', h: 1 }, { w: 'a pony', pic: '/pics/px-pony.webp', h: 1 }, { w: 'hay', pic: '/pics/px-hay.webp', h: 1 }];   /* the game's own things (market/bank.js HEAVY) */
+  M2.wunits = function (met) { return met ? ['grams', 'kilograms'] : ['ounces', 'pounds']; };
+  M2.wshow = function (its, U, k, gl) { var h = host(), W = h.clientWidth || 600, H = h.clientHeight || 340, out = '<div class="m2-back"></div>', bw = W * .27, bh = H * .5, by = H * .38, s = Math.min(H * .42, W * .3);
+    [0, 1].forEach(function (b) { var x = b ? W * .97 - bw - W * .02 : W * .05, inb = its.slice(0, k).filter(function (t) { return t.h === b; });
+      out += '<button class="m2-bin' + (gl === b ? ' on' : '') + '" data-m2w="' + b + '" style="left:' + x + 'px;top:' + by + 'px;width:' + bw + 'px;height:' + bh + 'px"><b>' + (b ? 'Heavy' : 'Light') + '</b><i>' + U[b] + '</i><span>' +
+        inb.map(function (t) { return '<img src="' + t.pic + '" alt="' + t.w + '">'; }).join('') + '</span></button>'; });
+    if (k < its.length) out += '<img class="m2-thing" src="' + its[k].pic + '" alt="' + its[k].w + '" style="left:' + (W / 2 - s / 2) + 'px;top:' + (H * .36) + 'px;width:' + s + 'px;height:' + s + 'px">';
+    h.innerHTML = out; };
+  M2.weigh = function (o) { var its = o.items, U = M2.wunits(o.met);
+    var it = { kind: 'scene', act: true, drawn: 1, mode: 'mkt-weigh', n: its.map(function (x) { return x.h; }).join(''), say: o.say || 'Light or heavy? Tap its basket.', short: o.short, why: o.why };
+    it.draw = function (sc, head, finish, quiet) { var k = 0, done = false;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div>');
+      var paint = function () { M2.wshow(its, U, k); if (!quiet) $('#rl').innerHTML = k < its.length ? 'Where does <b>' + its[k].w + '</b> go?' : '';
+        $$('[data-m2w]').forEach(function (b) { b.onclick = function () { if (done) return; var t = its[k], v = +b.dataset.m2w;
+          if (v !== t.h) { done = true; it.res = (t.w.charAt(0).toUpperCase() + t.w.slice(1)) + (t.h ? ' is heavy: ' + U[1] : ' is light: ' + U[0]) + '.'; finish(false, v, b, it.why); return; }
+          k++; STAGE.tone([[420 + k * 60, .05, .08, 'triangle']]); if (k >= its.length) { done = true; paint(); finish(true, it.n, b, it.why); } else paint(); }; }); };
+      paint(); };
+    it.auto = function (wrong) { its.forEach(function (t, i) { var b = $('[data-m2w="' + (wrong && !i ? 1 - t.h : t.h) + '"]'); if (b) b.click(); }); };
+    return it; };
   M2.demo = function (sc, title, steps, end) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<div id="m2h"></div><ol class="demo" id="dmo"></ol>'); $('#nav').innerHTML = ''; var k = 0;
     var step = function () { if (k >= steps.length) { PV.next(end || 'Your turn! I will help', function () { PV.go(); }); return; }
-      var s = steps[k++]; if (s.rule) M2.rule(s.rule); else if (s.clock) M2.clk(s.clock); else if (s.html != null) $('#m2h').innerHTML = s.html; else M2.coins(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, '')); setTimeout(step, 1600); };
+      var s = steps[k++]; if (s.rule) M2.rule(s.rule); else if (s.clock) M2.clk(s.clock); else if (s.weigh) M2.wshow(s.weigh.items, M2.wunits(s.weigh.met), s.weigh.k, s.weigh.glow); else if (s.html != null) $('#m2h').innerHTML = s.html; else M2.coins(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, '')); setTimeout(step, 1600); };
     setTimeout(step, 400); };
 })();
