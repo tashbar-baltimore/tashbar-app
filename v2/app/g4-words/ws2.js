@@ -8,7 +8,7 @@ id: 'g4-ws2', say: { ache: 'a · ch (here ch says /k/) + silent e (it makes a sa
 groups: [
  { blank: 'a(?<k>[^aeiou]+)e$', bin: 'a_e', tap: 'a and silent e', words: ['pale', 'slate', 'face', 'ache', 'gate'] },
  { blank: 'ai|ay', bin: 'ai, ay', tap: 'ai or ay', words: ['rail', 'drain', 'paint', 'clay', 'tray'] },
- { blank: 'eigh|ey$|a(?=j)', bin: 'eigh, ey, a', tap: 'eigh, ey or a', words: ['eight', 'weigh', 'they', 'obey', 'major'] }
+ { blank: 'eigh|ey$|a(?=j)', bin: 'eigh, ey, a', tap: 'eigh, ey, or a alone', words: ['eight', 'weigh', 'they', 'obey', 'major'] }
 ],
 SENT: {
  pale: 'He looked ___ when he was sick.', slate: 'The roof is made of gray ___.', face: 'Wash your ___ and hands.', ache: 'My legs ___ after the long hike.', gate: 'Close the ___ so the dog stays in.',
@@ -30,17 +30,18 @@ hook: { label: 'Eight cars', title: 'Long a, many ways.', pic: '/pics/b-and-o-st
 hookb: { kind: 'pick', say: 'Which word says long a?', show: '<p class="spsent">Long a says its name: a, like <b>day</b>.</p>', opts: ['they', 'then'], right: 0, n: 'they',
  why: '<b>They</b>: th · ey. Here ey says long a.', pay: 'The team ey can say long a!' },
 teach: [
+ { label: 'a_e', title: 'Now <em>gate</em>.', parts: ['g', 'a', 't', 'e'], notes: ['/g/. Write <b>g</b>.', 'Long a. Write <b>a</b>.', '/t/. Write <b>t</b>.', 'Add a silent <b>e</b>. It makes a say its name.'], end: 'a, then t, then silent e: gate.', we: { w: 'slate', hint: 'a, then silent e at the end.' } },
  { label: 'ai', title: 'Watch me spell <em>drain</em>.', parts: ['d', 'r', 'ai', 'n'], notes: ['/d/. Write <b>d</b>.', '/r/. Write <b>r</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/n/. Write <b>n</b>.'], end: 'The team ai is often in the middle of a word: drain.', we: { w: 'paint', hint: 'Long a in the middle: ai.' } },
- { label: 'ay', title: 'Now <em>clay</em>.', parts: ['c', 'l', 'ay'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long a at the end. Here it is <b>ay</b>.'], end: 'The ay is often at the end of a word: clay. (They and weigh are other ways.)', we: { w: 'tray', hint: 'Long a at the end: ay.' } },
- { label: 'eigh', title: 'Now <em>eight</em>.', parts: ['eigh', 't'], notes: ['Long a, spelled <b>eigh</b>. Four letters, one sound!', '/t/. Write <b>t</b>.'], end: 'The letters eigh say long a: eight, weigh.', we: { w: 'weigh', hint: 'Long a here is eigh, like eight.' } }
+ { label: 'ay', title: 'Now <em>clay</em>.', parts: ['c', 'l', 'ay'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long a at the end. Here it is <b>ay</b>.'], end: 'The ay is often at the end of a word: clay.', we: { w: 'tray', hint: 'Long a at the end: ay.' } },
+ { label: 'eigh', title: 'Now <em>eight</em>.', parts: ['eigh', 't'], notes: ['Long a, spelled <b>eigh</b>. Four letters, one sound!', '/t/. Write <b>t</b>.'], end: 'eigh says long a: eight, weigh. So does ey: they, obey.', we: { w: 'weigh', hint: 'Long a here is eigh, like eight.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "tray"? Who’s right?', show: '<p class="spsent">Ima put the challah on a ___.</p>',
  opts: [ { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'trai' }, { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'tray' } ], right: 1, c: 'trae',
  why: 'In tray, long a is at the <b>end</b>, so it is ay: <b>tray</b>.', pay: 'Yehuda put ay at the end!', hint: 'Where is the long a? At the end.' },
 we3: { w: 'paint', hint: 'Here long a in the middle is ai.' },
 par: { who: 'Tzvi Hirsch', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train',
- text: 'We went to see an old trayn. It had aight cars. I held the rale and climbed up. My face was paile with fear, but thay said it was safe. Abba helped me waigh a big bag of coal.',
- fix: [['trayn', 'train'], ['aight', 'eight'], ['rale', 'rail'], ['paile', 'pale'], ['thay', 'they'], ['waigh', 'weigh']] },
+ text: 'We went to see an old trayn. It had aight cars. I held the rayl and climbed up. My face was paile with fear, but thay said it was safe. Abba helped me waigh a big bag of coal.',
+ fix: [['trayn', 'train'], ['aight', 'eight'], ['rayl', 'rail'], ['paile', 'pale'], ['thay', 'they'], ['waigh', 'weigh']] },
 oops: { say: 'Binyamin spelled clay as clai. Why is it wrong?', pic: '/pics/core-c45-cast-binyamin.webp', alt: 'Binyamin',
  wrote: 'Yosef made a cup from <b>clai</b>.', opts: ['ai almost never ends a word. Here it is ay.', 'clay needs a silent e.', 'clay is spelled with eigh.'], right: 0, n: 'ay',
  why: 'The team ai almost never ends a word. <b>Clay</b> ends with ay.', pay: 'It is ay at the end!', w: 'clay' },
