@@ -97,8 +97,8 @@
     '.krlt{display:inline-block;font:800 56px/1 Andika,system-ui,sans-serif;color:#2c3e66;min-width:56px;text-align:center}' +
     '.krkey{display:flex;gap:16px;align-items:center;justify-content:center;margin:4px 0 8px}.krkey .krbig{font:800 clamp(64px,11vw,120px)/1 Andika,system-ui,sans-serif;color:#b5321b}' +
     '.krkey img{width:clamp(70px,12vw,130px);height:clamp(70px,12vw,130px);object-fit:contain}' +
-    '.krbin{display:inline-flex;gap:6px;align-items:center}.krbin b{font:800 clamp(22px,3.2vw,40px)/1 Andika,system-ui,sans-serif;color:#b5321b}.krbin img{width:clamp(26px,3.6vw,44px);height:clamp(26px,3.6vw,44px);object-fit:contain}' +
-    '@media (max-width:600px){.socard:has(.krpc),.facard:has(.krpc){padding:6px 8px;width:auto;min-width:0}.socards{gap:6px;margin:6px 0 8px}.fagrid{gap:8px;margin:8px auto}.krpc img{width:50px;height:50px}.krau{width:56px;height:56px}.krear{font-size:30px}.krkey{margin:0 0 4px}.krkey .krbig{font-size:52px}.krkey img{width:58px;height:58px}.krlt{font-size:44px;min-width:44px}.facard:has(.krlt){padding:4px 6px;min-height:0}.krkey img{max-height:56px}.krkey .krpc img{width:56px;height:56px}}' +
+    '.krbin{display:inline-flex;gap:6px;align-items:center}.krbin b{font:800 clamp(22px,3.2vw,40px)/1 Andika,system-ui,sans-serif;color:#b5321b}.krbin img{width:clamp(34px,4.4vw,60px);height:clamp(34px,4.4vw,60px);object-fit:contain}' +
+    '@media (max-width:600px){.socard:has(.krpc),.facard:has(.krpc){padding:6px 8px;width:auto;min-width:0}.socard:has(.krpc){width:calc(50% - 6px);display:flex;justify-content:center}.socard .krpc img{width:72px;height:72px}.socard .krspk{width:28px;height:28px;font-size:14px;top:2px;right:-34px}.socards{gap:6px;margin:6px 0 8px}.fagrid{gap:8px;margin:8px auto}.krpc img{width:50px;height:50px}.krau{width:56px;height:56px}.krear{font-size:30px}.krkey{margin:0 0 4px}.krkey .krbig{font-size:52px}.krkey img{width:58px;height:58px}.krlt{font-size:44px;min-width:44px}.facard:has(.krlt){padding:4px 6px;min-height:0}.krkey img{max-height:56px}.krkey .krpc img{width:56px;height:56px}}' +
     '.krau{width:76px;height:76px;display:inline-grid;place-items:center;line-height:1}.krear{font-size:40px}.krwd{font:800 clamp(26px,4vw,46px)/1 Andika,system-ui,sans-serif;color:#2c3e66}' +
     '.krbx{gap:4px}.krbx i{display:inline-grid;place-items:center;width:clamp(22px,3vw,38px);height:clamp(22px,3vw,38px);border:3px solid #2c3e66;border-radius:6px;background:#fff;font:800 clamp(16px,2.4vw,28px)/1 Andika,system-ui,sans-serif;font-style:normal;color:#b5321b}' +
     '.pv-onbin>b .krbin img{max-height:clamp(30px,4.4vw,58px)}.pv-onbin>b .krbig img{max-height:none}' +
@@ -349,7 +349,7 @@
     };
     var gen = MIX[C.kind];
     var TRY = [{ name: 'Try it', n: 6, gen: function (k) { return gen(k); } }];
-    var LEVELS = [{ name: 'Level 1', n: 4, gen: function (k) { return gen(k); } }, { name: 'Level 2', n: 4, gen: function (k) { return gen(k + 2); } }, { name: 'Level 3', n: 4, gen: function (k) { return hearOnly(gen((k + 4) % 6)); } }];
+    var LEVELS = [{ name: 'Level 1', n: 6, gen: function (k) { return gen(k); } }, { name: 'Level 2', n: 6, gen: function (k) { return gen((k + 2) % 6); } }, { name: 'Level 3', n: 6, gen: function (k) { return hearOnly(gen((k + 4) % 6)); } }];   /* review 6: the full 18-item ladder when no game follows */
     /* Level 3 twist (review 4): picture cards become listen-only cards; he hears the word and places it with no picture to look at */
     var hearOnly = function (it) { if (it.kind !== 'sort' || ['letter', 'first', 'vowels', 'digraph', 'rhyme', 'claps'].indexOf(C.kind) < 0) return it;
       var n = 0; it.cards = it.cards.map(function (c) { var m = /data-krsay="([^"]+)"/.exec(c[0]); if (!m || c[0].indexOf('krau') >= 0) return c; n++; return [ear(m[1]), c[1]]; });
