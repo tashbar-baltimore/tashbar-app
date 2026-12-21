@@ -1,5 +1,7 @@
 # Order SNOW4 (2026-12-18) · status: SENT 2026-12-18 by email from the school account to the HoS's image account (seat J4, Snowline), Gmail thread 1a28a9e143f8e82c
 
+**PLACED 2026-12-21** (seat SNOW-CARGO): all 8 loads are used in the Snowline payoff, `v2/app/games/snowline/game.js` CARGO.
+
 For: **Snowline 2.0** (`v2/app/games/snowline/`), fresh review 3 MUST 6 (`docs/v2-all/reviews/snowline-j4-rev3.md`): every slope's
 payoff shows the same village painting; each slope's own cargo should be seen arriving (game.js STORY: oil, potatoes, flour, seforim,
 coats, shovels, menorahs, lanterns). The library has only photos of these; Snowline is painted, so a painted set is ordered.

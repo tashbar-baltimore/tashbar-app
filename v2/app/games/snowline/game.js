@@ -129,11 +129,28 @@ const STORY = {
   c7: ['Gelt reaches the hollow.', 'Shiny new menorahs reach the hollow.', 'Guests ride down for Chanukah.', 'Moguls is marked. One slope left!'],
   c8: ['The last sleds start down.', 'Lanterns line the road home.', 'Every sled is nearly in.', 'Every slope is marked!'] };
 const SCENE = { c6: ['/pics/snow-shovel-cleared-path.webp', 'A cleared path between snowbanks'] };
-function storyLine(r) { const c = chOf(r.ch), k = c ? Math.max(0, c.levels.indexOf(r.lv)) : 0, L = STORY[r.ch] || STORY.c8; return k === c.levels.length - 1 ? L[3] : L[Math.min(2, k)]; }
-function payoff(stars, line, then, scene) {
+function storyIdx(r) { const c = chOf(r.ch), k = c ? Math.max(0, c.levels.indexOf(r.lv)) : 0; return c && k === c.levels.length - 1 ? 3 : Math.min(2, k); }
+function storyLine(r) { return (STORY[r.ch] || STORY.c8)[storyIdx(r)]; }
+/* review 3 MUST 6 (SNOW4, seat SNOW-CARGO 2026-12-21): the slope's own load is SEEN arriving in the payoff. Each picture holds two
+   loads side by side (512 x 512 cells); [file, cell 0 = left / 1 = right, alt, STORY lines (0-2) that name something else and so
+   show no load: 'Blankets reach the hollow' must not show potatoes]. Shown only when the sled really delivers (storyLine). */
+const CARGO = {
+  c1: ['/pics/snow-cargo-1-1.webp', 0, 'Clay jugs of oil and a bundle of wicks, tied on the sled', [2]],
+  c2: ['/pics/snow-cargo-1-1.webp', 1, 'Sacks of potatoes and split firewood, tied on the sled', [2]],
+  c3: ['/pics/snow-cargo-1-2.webp', 0, 'Sacks of flour and a crate of jam jars', [2]],
+  c4: ['/pics/snow-cargo-1-2.webp', 1, 'A strapped stack of seforim and a box of chalk', [2]],
+  c5: ['/pics/snow-cargo-2-1.webp', 0, 'A crate of warm coats with boots on top', [0]],
+  c6: ['/pics/snow-cargo-2-1.webp', 1, 'A bundle of snow shovels', [2]],
+  c7: ['/pics/snow-cargo-2-2.webp', 0, 'A crate of silver menorahs in straw and a bag of gelt', [2]],
+  c8: ['/pics/snow-cargo-2-2.webp', 1, 'Brass lanterns, glowing, in a crate', []] };
+function payoff(stars, line, then, scene, cargo) {
   if (!window.GKIT || !GKIT.payoff) return then();
   const sc = scene || ['/pics/snow-village-dusk.webp', 'Pinewood Hollow, its windows lit'];
-  GKIT.payoff({ bg: sc[0], alt: sc[1], who: [NOSSON, SLED], line: line, stars: stars, go: 'Next', jingle: 'game-jingle-summit', onDone: then });
+  const shown = GKIT.payoff({ bg: sc[0], alt: sc[1], who: [NOSSON, SLED], line: line, stars: stars, go: 'Next', jingle: 'game-jingle-summit', onDone: then });
+  const c = cargo && CARGO[cargo[0]], at = c && c[3].indexOf(cargo[1]) < 0 && shown && shown.el && shown.el.querySelector('.gk-payscene');
+  if (at) { const d = document.createElement('div'); d.className = 'sl-cargo' + (c[1] ? ' sl-cargo-r' : ''); d.setAttribute('role', 'img'); d.setAttribute('aria-label', c[2]);
+    d.dataset.ch = cargo[0]; d.style.backgroundImage = 'url("' + c[0] + '")'; at.appendChild(d); }
+  else if (c && shown && shown.el) shown.el.dataset.cargo = 'none';   /* this line names another load: none shown (the test knows) */
 }
 
 /* ---------- 2. the mountain (the trail map) ---------- */
@@ -485,7 +502,8 @@ function finish() {
   const card = () => endCard(r, html, say, win);
   if (win) { ui.innerHTML = ''; const fin = !r.race && !wasAll && B.levels.every(l => P.lv[l.id] && P.lv[l.id].pass);   /* the finale: the whole mountain marked */
     payoff(r.race ? 3 : (P.lv[r.lv] || {}).stars || 2, fin ? 'Every sled is in! Tonight the hollow lights the menorahs.' : r.race ? 'You won the race! The sleds are on their way.' : r.stretch && !r.beatSled ? 'Slope marked! The sled got there first. Beat it next time.' : storyLine(r), card,   /* review 9: a lost race does not deliver the cargo */
-      fin ? ['/pics/read-flu-zeidy-chanukah-table.webp', 'A family at the Chanukah table, the menorah lit in the window'] : r.race ? null : SCENE[r.ch]); }
+      fin ? ['/pics/read-flu-zeidy-chanukah-table.webp', 'A family at the Chanukah table, the menorah lit in the window'] : r.race ? null : SCENE[r.ch],
+      fin || r.race || (r.stretch && !r.beatSled) ? null : [r.ch, storyIdx(r)]); }   /* the load arrives only when the sled delivers it */
   else { K.sound('game-sfx-soft-miss', 0.6); card(); }
 }
 function endCard(r, html, say, win) {

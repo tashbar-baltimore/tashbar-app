@@ -186,7 +186,19 @@ module.exports = async function (browser) {
         await pg.waitForSelector('.gk-payok', { timeout: 120000 }).catch(() => {});
         const pay = await pg.evaluate(() => window.GKIT && window.GKIT.state.payoff);
         if (!pay || !/reach|sled|marked|in:/i.test(pay.line || '')) out.fails.push('Snowline ' + tag + ': a marked slope shows no payoff scene (GKIT.payoff)');
-        else { out.oks.push('Snowline ' + tag + ': a marked slope shows the payoff scene (' + pay.stars + ' stars)'); await pg.click('.gk-payok').catch(() => {}); }
+        else { out.oks.push('Snowline ' + tag + ': a marked slope shows the payoff scene (' + pay.stars + ' stars)');
+          /* review 3 MUST 6 (SNOW-CARGO): when the sled delivers (not a lost stretch), the slope's own load is seen arriving */
+          const cg = await pg.evaluate(() => { const d = document.querySelector('.gk-pay .sl-cargo'); if (!d) return (document.querySelector('.gk-pay[data-cargo="none"]') ? { none: 1 } : null);
+            const r = d.getBoundingClientRect(), u = (getComputedStyle(d).backgroundImage.match(/\/pics\/[^"')]+/) || [''])[0];
+            return { ch: d.dataset.ch, alt: d.getAttribute('aria-label') || '', u: u, w: r.width, top: r.top, bottom: r.bottom }; });
+          const delivered = !/got there first|race/i.test(pay.line || '');
+          if (delivered && !cg) out.fails.push('Snowline ' + tag + ': the payoff of a delivered slope shows no cargo (review 3 MUST 6)');
+          else if (cg && cg.none) out.oks.push('Snowline ' + tag + ': this payoff line names another load, so none is shown');
+          else if (cg && (!cg.alt || !cg.u || !fs.existsSync(path.join(dist, cg.u)) || cg.w < 80 || cg.top < 0 || cg.bottom > h))
+            out.fails.push('Snowline ' + tag + ': the cargo picture is missing, unnamed or off the screen (' + JSON.stringify(cg) + ')');
+          else if (cg) out.oks.push('Snowline ' + tag + ': slope ' + cg.ch + ' shows its own cargo arriving (' + cg.u + ')');
+          if (process.env.SNOW_SNAP) { await pg.waitForTimeout(2200); await pg.screenshot({ path: path.join(process.env.SNOW_SNAP, 'pay-' + tag + '.png') }); }
+          await pg.click('.gk-payok').catch(() => {}); }
         await pg.waitForSelector('.sl-endcard', { timeout: 120000 }).catch(() => {});
         if (!await pg.$('.sl-endcard')) out.fails.push('Snowline ' + tag + ': the run did not reach its end card');
         else if (!await pg.$('.sl-chal')) out.fails.push('Snowline ' + tag + ': the end card does not name the slope challenge');
@@ -206,6 +218,7 @@ module.exports = async function (browser) {
   }
   await play(1366, 768, 40, [2, 9]);
   await play(390, 844, 5, [1], true);
+  if (process.env.SNOW_SNAP) await play(390, 844, 40, [2]);   /* a look at the phone payoff (by hand only) */
   return out;
 };
 if (require.main === module) (async () => {
