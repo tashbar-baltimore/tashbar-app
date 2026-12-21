@@ -18,7 +18,7 @@
       story: a + ' × ' + t * 10 + ' is ' + a + ' × ' + t + ', then × 10.', short: a + ' × ' + t * 10, why: a + ' × ' + t + ' = ' + a * t + '. ' + a * t + ' × 10 = <b>' + F(a * t * 10) + '</b>.' }; },
     /* how big? The fact may have its own zero (5 × 60 = 300, not 30) */
     size: function () { var p = PV.pick([[5, 6], [4, 5], [5, 8], [2, 5], [6, 5], [5, 4]]), a = p[0] * 10, b = p[1] * 10, n = a * b, right = F(n);
-      return G4.shuf({ kind: 'pick', say: 'What is ' + a + ' × ' + b + '?', show: B(a + ' × ' + b), opts: [right, F(n / 10), F(n * 10)], right: 0, n: right, short: a + ' × ' + b,
+      return G4.shuf({ kind: 'pick', say: 'What is ' + a + ' × ' + b + '?', show: B(a + ' × ' + b), opts: [right].concat(G4.near(n, 'times').map(F)), right: 0, n: right, short: a + ' × ' + b,
         why: p[0] + ' × ' + p[1] + ' = ' + p[0] * p[1] + ' (it has its own 0). Then 2 more zeros: <b>' + right + '</b>.' }); },
     /* the pattern: one fact, three sizes */
     pat: function () { var a = R(3, 9), b = R(3, 9), k = R(0, 2), Ls = [[a, b * 10], [a * 10, b * 10], [a, b * 100]][k], n = Ls[0] * Ls[1];

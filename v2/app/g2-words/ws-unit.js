@@ -28,7 +28,7 @@
     mask: '/pics/ws-w-mask.webp', milk: '/pics/ws-w-milk.webp', belt: '/pics/ws-w-belt.webp',   /* G2 U3 */
     bag: '/pics/ws-w-bag.webp', cap: '/pics/ws-w-cap.webp', jam: '/pics/ws-w-jam.webp', cape: '/pics/ws-w-cape.webp', rake: '/pics/ws-w-rake.webp',   /* G2 U4 */
     fin: '/pics/ws-w-fin.webp', pipe: '/pics/ws-w-pipe.webp',   /* G2 U5 */
-    box: '/pics/ws-w-box.webp', fox: '/pics/ws-w-fox.webp', dog: '/pics/ws-w-dog.webp', lock: '/pics/ws-w-lock.webp', pot: '/pics/ws-w-pot.webp', cone: '/pics/ws-w-cone.webp', nose: '/pics/ws-w-nose.webp', rope: '/pics/ws-w-rope.webp',   /* G2 U6 */
+    box: '/pics/ws-w-box.webp', fox: '/pics/ws-w-fox.webp', lock: '/pics/ws-w-lock.webp', pot: '/pics/ws-w-pot.webp', cone: '/pics/ws-w-cone.webp', rope: '/pics/ws-w-rope.webp',   /* G2 U6 */
     plum: '/pics/ws-w-plum.webp', cub: '/pics/ws-w-cub.webp', mule: '/pics/ws-w-mule.webp',   /* G2 U7 */
     ice: '/pics/ws-w-ice.webp', mice: '/pics/ws-w-mice.webp', badge: '/pics/ws-w-badge.webp', cage: '/pics/ws-w-cage.webp', barge: '/pics/ws-w-barge.webp',   /* G2 U8 */
     trash: '/pics/ws-w-trash.webp', phone: '/pics/ws-w-phone.webp', sting: '/pics/ws-w-sting.webp',   /* G2 U9 */
@@ -76,7 +76,7 @@
     heron: '/pics/ws-w-heron.webp', mountain: '/pics/ws-w-mountain.webp', sandal: '/pics/ws-w-sandal.webp', barrel: '/pics/ws-w-barrel.webp', pretzel: '/pics/ws-w-pretzel.webp', nozzle: '/pics/ws-w-nozzle.webp'   /* G5 U16 */
   };
   if (!document.getElementById('wspic-css')) { var st = document.createElement('style'); st.id = 'wspic-css';
-    st.textContent = '*:has(>.wsspk){position:relative;overflow:visible}.sobin .wsspk{display:none}.wsspk{position:absolute;top:-10px;right:-10px;font-size:15px;line-height:1;padding:5px;border-radius:50%;background:#fff3d6;border:2px solid #d9c49a;cursor:pointer;z-index:2}.wscue{font-size:.7em;font-weight:600;color:#6b5a3a}.wsgap{display:inline-block;min-width:.9em;margin:0 1px;border-bottom:3px solid #e0452b;color:#e0452b;font-weight:900;text-align:center}.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
+    st.textContent = '*:has(>.wsspk){position:relative;overflow:visible}.sobin .wsspk{display:none}.wsspk{position:absolute;top:-10px;right:-10px;font-size:15px;line-height:1;padding:5px;border-radius:50%;background:#fff3d6;border:2px solid #d9c49a;cursor:pointer;z-index:2}.wscue{font-size:.7em;font-weight:600;color:#6b5a3a}.wsgap{display:inline-block;min-width:.9em;margin:0 1px;border-bottom:3px solid #e0452b;color:#e0452b;font-weight:900;text-align:center}.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(min-width:601px) and (max-height:820px){.wspic img{max-height:120px}}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
     document.head.appendChild(st); }
   /* a blanked card says its word when tapped (the sort still picks it up) */
   document.addEventListener('click', function (e) { var s = e.target && e.target.closest && e.target.closest('[data-wssay]'); if (s) { e.stopPropagation(); e.preventDefault(); if (window.STAGE) STAGE.speak(s.getAttribute('data-wssay')); } }, true);
@@ -152,10 +152,15 @@
         why: SENT[w].replace('___', '<b>' + w + '</b>') + (CUE[w] ? ' (' + CUE[w] + ')' : ''), short: 'Fill in "' + w + '"', pay: w + ' fits!' }); it.keepShow = true; if (SCN && SCN.at) { it.at = SCN.at; it.act = true; } return it; };   /* the sentence stays (no word picture: it would show the meaning) */
     /* cfg.loud [[said, meaning, other meaning, a meaning of another word], ...] (WS5 review 6, Level 5 Unit 18): the word as it is said, the
        loud part in capitals; he puts its meaning on the scene's sign (three tiles). The same rows make Snowline's loud rounds. */
+    /* WS5 review 7 MUST 1 (stress units, cfg.loud): a computer voice cannot be trusted to put the stress where the capitals are, so a
+       stress-marked word is said with the loud part in words: DES-ert -> "desert, first part loud"; de-SERT -> "desert, last part loud" */
+    if (C.loud && window.STAGE && !STAGE.__loud) { var sp0 = STAGE.speak; STAGE.__loud = true;
+      STAGE.speak = function (t) { t = String(t || '').replace(/\b([A-Z]{2,})-([a-z]+)\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', first part loud,'; })
+        .replace(/\b([a-z]+)-([A-Z]{2,})\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', last part loud,'; }).replace(/,(\s*[:.?!,])/g, '$1'); return sp0.call(STAGE, t.replace(/\bmynute\b/g, 'minute')); }; }
     var LD = C.loud || null, ldLast = [], loudItem = function (w0) { var rows = LD.filter(function (r) { return (!w0 || r[0].replace('-', '').toLowerCase() === w0) && ldLast.indexOf(r[0]) < 0; });
       if (!rows.length) { ldLast = []; rows = LD.filter(function (r) { return !w0 || r[0].replace('-', '').toLowerCase() === w0; }); } var r = P(rows); ldLast.push(r[0]);
       var it = { kind: 'spell', n: r[1], chunk: true, parts: [r[1]], gap: [0], tiles: shuffle([r[1], r[2], r[3]]), say: 'Say it. What does it mean? Put it in.', show: '<p class="spsent" style="font-size:30px"><b>' + r[0] + '</b></p>',
-        hear: r[0].replace('-', '') + '.', why: '<b>' + r[0] + '</b> means <b>' + r[1] + '</b>. The loud part tells you which.', short: r[0], pay: r[0] + ': ' + r[1] + '!', keepShow: true };
+        hear: r[0] + '.',   /* said with its loud part in words (STAGE.speak above) */ why: '<b>' + r[0] + '</b> means <b>' + r[1] + '</b>. The loud part tells you which.', short: r[0], pay: r[0] + ': ' + r[1] + '!', keepShow: true };
       if (SCN && SCN.at) { it.at = SCN.at; it.act = true; } return it; };
     var sortItem = function (n, say) { if (TW) return twinItem();
       var per = Math.ceil(n / G.length), ws = [];
@@ -315,7 +320,8 @@
     var LEAN = (function () { if (!SCN || C.lean === false || !window.HALF || !HALF.map) return false;
       var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/), h = m && HALF.map[m[1]]; return !!(h && HALF.games && HALF.games[h.game] && HALF.games[h.game].back !== false); })();
     var groupOfTeach = function (t, i) { var w = t.parts.join('');
-      for (var j = 0; j < G.length; j++) if (G[j].words.indexOf(w) >= 0 || (G[j].blank && new RegExp(G[j].blank).test(w))) return j; return i % G.length; };
+      for (var j = 0; j < G.length; j++) if (G[j].words.indexOf(w) >= 0) return j;   /* review 6 (WS6): a pile's own word list first; a wide blank (ive$) must not take another pile's word */
+      for (j = 0; j < G.length; j++) if (G[j].blank && new RegExp(G[j].blank).test(w)) return j; return i % G.length; };
     var watch = function (sc, t) {   /* My turn. Just watch: the boxes fill by themselves, each step said aloud */
       var bxs = '<div class="spboxes' + (SCN.at ? ' pv-onboxes' : '') + '" id="tb">' + t.parts.map(function () { return '<span class="spbox' + (SCN.at && t.parts.some(function (q) { return q.length > 2; }) ? ' chunk' : '') + '"></span>'; }).join('') + '</div>';
       PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(t.title) + (SCN.at ? '' : bxs) + '<ol class="demo" id="dmo"></ol>');

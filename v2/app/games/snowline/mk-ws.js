@@ -15,7 +15,7 @@ const OWNFIT = { 'G5U20:reluctance': 'distance', 'G5U20:hesitance': 'ambulance',
   /* '' = keep the old wrong gates: the own-ending word also fits (read by hand, WS7 2026-12-21) */
   'G4U10:cheerful': '', 'G4U10:wonderful': '', 'G5U21:usually': '', 'G5U21:finally': '', 'G5U21:eventually': '', 'G5U26:inspect': '', 'G6U1:periscope': '', 'G6U3:inscription': '', 'G6U4:disrupt': '', 'G6U11:joyous': '', 'G7U5:sympathy': '', 'G7U5:empathy': '', 'G7U12:revision': '', 'G7U12:electrician': '', 'G7U12:technician': '', 'G8U4:demonstrate': '', 'G8U4:illustrate': '', 'G8U9:laboratory': '', 'G8U10:confidence': '' }; /* WS7: a hand-picked own-ending wrong gate where the nearest one also fits (id:key -> word) */
 /* WS7: a level's example that would show the answer before he skis (the lesson's example is a word of one pile) */
-const EXID = { G8U6: 'Say the word. Listen for the sh sound at the end.' };
+const EXID = { G8U6: 'Critique: k at the end is que. Chalet: ch says sh.' };
 const BLOCK = {
   /* WS4 content review of Level 4 Units 2-14: a second word also fits */
   'G4U4:fit:pry': 'prize also fits (prize the lid open)', 'G4U4:fit:smile': 'child also fits', 'G4U7:fit:touch': 'snatch also fits', 'G4U9:fit:torch': 'dart also fits', 'G4U2:fit:slate': 'clay also fits (clay roofs)', 'G4U10:fit:hardly': 'gladly nearly fits',
@@ -225,7 +225,7 @@ const LABEL = {   /* J4 review 1: a gate label he can read at speed (12 letters 
   'oo like moon': 'oo (moon)', 'ew, u or ui': 'ew/u/ui', 'oo like book': 'oo (book)', 'oo as in book': 'oo (book)',
   'er at the end': '-er', 'or at the end': '-or', 'ar at the end': '-ar', 'en at the end': '-en', 'in at the end': '-in', 'on at the end': '-on',
   'a double letter': 'double', 'ck before le': 'ck', 'no double and no ck': 'neither',
-  /* WS7 (Levels 6-7): */ 'dropped the e': 'drop the e', 'loud first part': 'loud start', 'like jump/rain': 'jump, rain', 'like jump or rain': 'jump, rain', 'like jump, rain': 'jump, rain', 'mono (one)': 'mono', 'a quiet letter': 'quiet letter', 'y for short i': 'y (short i)', 'sion that says “zhun”': 'sion (zhun)', 'tells the same': 'same', 'tells different': 'different', 'tells why': 'why', 'tells what came after': 'after', 'ch for sh': 'ch (sh)', 'poly or multi (many)': 'poly/multi', 'a describing word': 'describing', 'a small linking word': 'linking', 'a small word': 'small word',
+  /* WS7 (Levels 6-7): */ 'dropped the e': 'drop the e', 'loud first part': 'loud start', 'like jump/rain': 'jump, rain', 'like jump or rain': 'jump, rain', 'like jump, rain': 'jump, rain', 'mono (one)': 'mono', 'consonant ending': 'keep e: -ful', 'a quiet letter': 'quiet letter', 'y for short i': 'y (short i)', 'sion that says “zhun”': 'sion (zhun)', 'tells the same': 'same', 'tells different': 'different', 'tells why': 'why', 'tells what came after': 'after', 'ch for sh': 'ch (sh)', 'poly or multi (many)': 'poly/multi', 'a describing word': 'describing', 'a small linking word': 'linking', 'a small word': 'small word',
   'a prefix only': 'prefix', 'a suffix only': 'suffix', 'a prefix and a suffix': 'both',
   'a long a sound': 'long a', 'a long e sound': 'long e', 'a long i sound': 'long i', 'a long o sound': 'long o',
   '/yoo/, as in you': 'yoo (you)', '/oo/, as in moon': 'oo (moon)', '/ar/, as in car': 'ar (car)', '/air/, as in care': 'air (care)', '/or/, as in for': 'or (for)',

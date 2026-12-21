@@ -266,7 +266,7 @@ WSU({
 "who": "Shmuli",
 "pic": "/pics/ws-bg-desk.webp",
 "alt": "A wooden desk with an open notebook, a pencil and a lamp",
-"text": "Abba took me to the stor. We got mor milk. Then we went down to the poart to see the ships. A man let me row his boat with an ore. A big dog on the dock let out a rore! I will write it all on the bord.",
+"text": "Abba took me to the stor. We got mor milk. Then we went down to the poart to see the ships. A man let me row his boat with an ore. A big seal on the dock let out a rore! I will write it all on the bord.",
 "fix": [
 [
 "stor",

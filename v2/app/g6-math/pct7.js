@@ -26,10 +26,10 @@
   var cake = function (x, y, w, o) { var h = w * TA / ASP, cx = x + w * 0.08, cw = w * 0.847, cy = y + h * 0.11, ch = h * 0.76, pw = cw / o.parts, s = '';
     s += '<img src="' + PIC.tray + '" alt="" style="position:absolute;left:' + x + '%;top:' + y + '%;width:' + w + '%;pointer-events:none">';
     for (var i = 0; i < o.parts; i++) { var on = (o.sel || []).indexOf(i) >= 0, cls = 'pv-cpc' + (on ? (o.gone ? ' gone' : ' on') : ''),
-        st = 'left:' + (cx + pw * i) + '%;top:' + cy + '%;width:' + pw + '%;height:' + ch + '%', t = (o.lab || on) && o.P ? money(o.P / o.parts) : '';
+        st = 'left:' + (cx + pw * i) + '%;top:' + cy + '%;width:' + pw + '%;height:' + ch + '%', t = (o.lab || (on && !o.hide)) && o.P ? money(o.P / o.parts) : '';
       s += o.tap ? '<button class="' + cls + '" data-pc="' + i + '" aria-label="piece ' + (i + 1) + '" style="' + st + '">' + t + '</button>' : '<div class="' + cls + '" style="' + st + '">' + t + '</div>'; }
     return s; };
-  var whole = function (P, parts, sel, gone, tap, lab, note) { host(cake(5, 10, 90, { parts: parts, sel: sel, gone: gone, tap: tap, lab: lab, P: P }) +
+  var whole = function (P, parts, sel, gone, tap, lab, note, hide) { host(cake(5, 10, 90, { parts: parts, sel: sel, gone: gone, tap: tap, lab: lab, P: P, hide: hide }) +
     '<div class="pv-vlab big" style="left:50%;top:68%">The whole cake: 100% = ' + money(P) + '</div>' + (note ? '<div class="pv-vlab big" style="left:50%;top:82%">' + note + '</div>' : '')); };
   /* the act: tap the pieces. mode 'of': the percent asked; mode 'off': the part taken off in a sale */
   var partAct = function (mode, parts) { parts = parts || (R(0, 2) ? 10 : 4);
@@ -41,16 +41,28 @@
       short: mode === 'off' ? p + '% off ' + money(P) : p + '% of ' + money(P), pay: mode === 'off' ? 'He pays ' + money(pay) + '!' : money(part) + '!',
       why: 'Each piece is ' + 100 / parts + '%: ' + money(P) + ' ÷ ' + parts + ' = ' + money(P / parts) + '. ' + p + '% is ' + k + (k > 1 ? ' pieces' : ' piece') + ': <b>' + money(part) + '</b>' +
         (mode === 'off' ? ' off. He pays ' + money(P) + ' − ' + money(part) + ' = <b>' + money(pay) + '</b>.' : '.') };
-    it.draw = function (sc, head, finish) { var sel = [];
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="pck">Check</button></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
-      var draw = function () { var got = r2(sel.length * P / parts);
-        whole(P, parts, sel, mode === 'off', true, false, sel.length ? (mode === 'off' ? 'Off: ' + money(got) + '. He pays ' + money(P - got) + '.' : sel.length + (sel.length > 1 ? ' pieces: ' : ' piece: ') + money(got)) : '');
+    it.draw = function (sc, head, finish) { var sel = [], stage = 0, typed = '';
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns" id="pbt"><button class="trade" id="pck">Check</button></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var draw = function () {
+        whole(P, parts, sel, mode === 'off', !stage, false, '', true);
         $('#rl').textContent = sel.length ? (mode === 'off' ? 'Taken off: ' + sel.length + (sel.length > 1 ? ' pieces' : ' piece') : 'You took ' + sel.length + (sel.length > 1 ? ' pieces' : ' piece')) : 'Tap the pieces.';
         $$('[data-pc]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.pc, j = sel.indexOf(i); if (j >= 0) sel.splice(j, 1); else sel.push(i); STAGE.tone([[400 + sel.length * 30, .05, .08, 'sine']]); draw(); }; }); };
+      /* step 2: the dollars, on a small keypad */
+      var money2 = function () { stage = 1; draw();
+        $('#rl').innerHTML = (mode === 'off' ? 'He pays: ' : p + '% of ' + money(P) + ': ') + '<b id="pty">$?</b>';
+        var keys = ''; for (var d = 1; d <= 10; d++) keys += '<button class="trade pv-key" data-pk="' + (d % 10) + '">' + (d % 10) + '</button>';
+        $('#pbt').innerHTML = keys + '<button class="trade pv-key" id="pkb">⌫</button><button class="trade" id="pkk">Check</button>';
+        var line = function () { $('#pty').textContent = '$' + (typed || '?'); };
+        $$('[data-pk]').forEach(function (b) { b.onclick = function () { if (typed.length < 4) { typed += b.dataset.pk; line(); } }; });
+        $('#pkb').onclick = function () { typed = typed.slice(0, -1); line(); };
+        $('#pkk').onclick = function () { if (!typed) { PV.info('Type the dollars first.'); return; } var v = +typed, want = mode === 'off' ? pay : part;
+          finish(v === want, '$' + v, $('#pkk'), v === want ? it.why : '$' + v + ' is not it. ' + it.why); }; };
       $('#pck').onclick = function () { if (!sel.length) { PV.info('Tap a piece first.'); return; }
-        finish(sel.length === k, sel.length, $('#pck'), sel.length === k ? it.why : sel.length + (sel.length > 1 ? ' pieces are ' : ' piece is ') + sel.length * 100 / parts + '%, not ' + p + '%. ' + it.why); };
+        if (sel.length !== k) { finish(false, sel.length, $('#pck'), sel.length + (sel.length > 1 ? ' pieces are ' : ' piece is ') + sel.length * 100 / parts + '%, not ' + p + '%. ' + it.why); return; }
+        STAGE.tone([[660, .05, .1, 'sine']]); money2(); };
       draw(); };
-    it.auto = function (wrong) { var c = wrong ? (k < parts - 1 ? k + 1 : k - 1) : k; for (var i = 0; i < c; i++) $('[data-pc="' + i + '"]').click(); $('#pck').click(); };
+    it.auto = function (wrong) { var c = wrong ? (k < parts - 1 ? k + 1 : k - 1) : k; for (var i = 0; i < c; i++) $('[data-pc="' + i + '"]').click(); $('#pck').click();
+      if (wrong) return; String(mode === 'off' ? pay : part).split('').forEach(function (d) { $('[data-pk="' + d + '"]').click(); }); $('#pkk').click(); };
     return it; };
   /* the act: three cakes, each its own price and sale; tap the one that costs least */
   var leastAct = function () { for (;;) { var sh = [], i;
@@ -104,7 +116,7 @@
   var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
     steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
     demo(sc, title, steps); };
-  var reteach = function (sc, back) { again(sc, back, 'Another way: price <em>each piece</em> first.', [
+  var reteach = function (sc, back) { again(sc, back, 'Another way: price <em>each piece</em>.', [
       { draw: function () { whole(50, 10, [], false, false, false); }, line: 'The whole cake costs $50.' },
       { draw: function () { whole(50, 10, [], false, false, true); }, line: '10 equal pieces: $50 ÷ 10 = $5 each.' },
       { draw: function () { whole(50, 10, [0, 1, 2], false, false, true, '3 pieces: $15'); }, line: 'Each piece is 10%. 30% is 3 pieces.' },

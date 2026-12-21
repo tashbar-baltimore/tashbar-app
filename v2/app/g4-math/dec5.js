@@ -17,6 +17,7 @@
   var Q = '<span style="color:#e0452b">?</span>';
   var mix = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
   var PL = ['tenths', 'hundredths', 'thousandths'];
+  var pl = function (dg, p) { return +dg === 1 ? PL[p].slice(0, -1) : PL[p]; };   /* 1 tenth, 2 tenths */
   /* a number as thousandths (an integer): t = 2473 is 2.473; txt(t, places) writes it with that many places after the point */
   var txt = function (t, p) { p = p == null ? 3 : p; var s = String(t % 1000 + 1000).slice(1, 1 + p); return Math.floor(t / 1000) + (p ? '.' + s : ''); };
   var short = function (t) { return t % 10 ? txt(t, 3) : t % 100 ? txt(t, 2) : txt(t, 1); };   /* no zeros at the end */
@@ -36,8 +37,8 @@
         why: o + ' ones, the point, then tenths, hundredths, thousandths: <b>' + txt(t) + '</b>.' }; },
     /* what is the digit worth: the same digit named in three places */
     worth: function () { var t = num(), p = R(0, 2), dg = [Math.floor(t / 100) % 10, Math.floor(t / 10) % 10, t % 10][p];
-      return { kind: 'pick', say: 'What is the <em>' + dg + '</em> worth?', show: chart(t, p + 1), opts: [dg + ' ' + PL[p], dg + ' ' + PL[(p + 1) % 3], dg + ' ' + PL[(p + 2) % 3]], right: 0, n: dg + ' ' + PL[p], short: dg + ' in ' + txt(t),
-        why: 'The ' + dg + ' is ' + ['1', '2', '3'][p] + ' place' + (p ? 's' : '') + ' after the point: <b>' + dg + ' ' + PL[p] + '</b>.' }; },
+      return { kind: 'pick', say: 'What is the <em>' + dg + '</em> worth?', show: chart(t, p + 1), opts: [dg + ' ' + pl(dg, p), dg + ' ' + pl(dg, (p + 1) % 3), dg + ' ' + pl(dg, (p + 2) % 3)], right: 0, n: dg + ' ' + pl(dg, p), short: dg + ' in ' + txt(t),
+        why: 'The ' + dg + ' is ' + ['1', '2', '3'][p] + ' place' + (p ? 's' : '') + ' after the point: <b>' + dg + ' ' + pl(dg, p) + '</b>.' }; },
     /* write thousandths: 7, 45 or 425 thousandths (never a whole hundredth) */
     thou: function () { var w = R(0, 2), k = w === 0 ? R(1, 9) : w === 1 ? R(11, 99) : R(101, 999); while (k % 10 === 0) k++;
       return { kind: 'pad', n: k / 1000, max: 4, dec: true, say: 'Write it as a decimal.', show: B(k + ' thousandths = ' + Q), short: k + ' thousandths',
@@ -118,14 +119,14 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says 0.29 is more. What went wrong?', show: G4.oopsShow(PIC.dovid, 'Dovid', '0.29 &gt; 0.3, because 29 &gt; 3 ?'),
-      opts: ['He compared 29 and 3. Line up the points first.', '0.29 has more digits, so he is right.', 'He forgot the ones place.'], right: 0, n: 'compared 29 and 3',
+      opts: ['He compared 29 and 3. Line up the points first.', '0.29 has more digits, so it must be bigger.', 'He forgot the ones place.'], right: 0, n: 'compared 29 and 3',
       why: '0.3 is 0.30. Tenths first: 3 tenths is more than 2 tenths.', pay: 'Line up the points!' }, 'learn', function () {
       PV.ask(sc, { kind: 'sign', a: 0.29, b: 0.3, la: '0.29', lb: '0.3', n: '<', say: 'Fix it. Tap <, = or >.', short: '0.29 ? 0.3', why: '0.29 and 0.30: 29 hundredths is less. <b>0.29 &lt; 0.3</b>.' }, 'learn', PV.go);
     });
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
-      { kind: 'pick', say: 'An angle is 150°. What kind is it?', opts: ['Acute', 'Right', 'Obtuse'], right: 2, n: 'obtuse', short: '150°', why: 'More than 90°, less than 180°: <b>obtuse</b>.' },
+      { kind: 'pick', say: 'An angle is 150°. What kind is it?', opts: ['Acute', 'Straight', 'Obtuse'], right: 2, n: 'obtuse', short: '150°', why: 'More than 90°, less than 180°: <b>obtuse</b>.' },
       { kind: 'pad', n: 9, max: 2, say: 'Find the missing top.', show: B('3/4 = ?/12'), short: '3/4 = ?/12', why: '4 × 3 = 12, so 3 × 3 = <b>9</b>.' },
       I.thou(),   /* today's skill in the mixed review (MISTAKES 7) */
       { kind: 'pad', n: 11, max: 2, say: 'Write it as an improper fraction.', show: B('2 and 3/4 = ?/4'), short: '2 3/4 in fourths', why: '2 wholes are 8 fourths. 8 + 3 = <b>11</b>.' },

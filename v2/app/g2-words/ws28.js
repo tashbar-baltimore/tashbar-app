@@ -53,7 +53,7 @@ WSU({
 ],
 "SENT": {
 "lit": "Abba ___ the lamp.",
-"little": "I have a ___ pup.",
+"little": "I have a ___ fish.",
 "set": "Please ___ the table.",
 "settle": "Let the dust ___.",
 "rip": "Do not ___ the page.",

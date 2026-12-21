@@ -15,7 +15,7 @@
       why: d + ' equal jumps to 1. Count ' + a + ' jumps from 0: <b>' + a + '/' + d + '</b>.' }; },
     shade: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fline', mode: 'shade', d: d, a: a, say: 'What fraction is the dot?', short: 'shade ' + a + '/' + d,
       why: d + ' jumps make 1. The dot is ' + a + ' jumps from 0: <b>' + a + '/' + d + '</b>.' }; },
-    jumps: function () { var d = PV.pick([3, 4, 5, 6, 8]), opts = [String(d), String(d + 1), String(d - 1)].sort(function () { return Math.random() - .5; });
+    jumps: function () { var d = PV.pick([3, 4, 5, 6, 8]), opts = [String(d), String(d + 1), String(PV.pick([d - 1, d + 2]))].sort(function () { return Math.random() - .5; });
       return { kind: 'pick', say: 'This line has ' + (d + 1) + ' marks. How many jumps?', show: mini(d, 0), opts: opts, right: opts.indexOf(String(d)), n: String(d), short: 'jumps ' + d,
         why: (d + 1) + ' marks make <b>' + d + ' jumps</b>. Count the spaces.' }; }
   };

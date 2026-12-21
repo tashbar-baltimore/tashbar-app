@@ -1,13 +1,15 @@
 /* v2/app/g6-math/eq7.js: Level 6 Math, one-step equations (MATH.ALG.L07.06 on the map; 6.EE.B.5, 6.EE.B.7).
-   I can solve a one-step equation. Builds on g5-math eq6 (find n with the bar model).
-   Story: the sefarim sale's mystery prices: each is an equation he writes, then solves.
-   Model: the bar with a letter (barq): he taps the move that undoes the equation, then writes n; the undo move does the same to both sides.
-   Kinds: pick (which move undoes it: −, +, ÷, × each right somewhere; which value makes it true), barq, pad with the minus key, who.
-   Mistake met head-on: n − 6 = 10, so n = 4. Big moment: five mystery prices: pick the equation, then solve it on the bar. */
+   I can solve a one-step equation. Builds on g6-math expr7 (a closed box with an "n" sticker holds n donuts).
+   Story (scene mode, 2026-12-21, seat L-68): the donut table at the Chanukah sefarim sale (lang-use7-rain-hall). Two sides hold the same
+   number of donuts: a box, loose donuts or donuts taken out on one side; plain donuts on the other. He does the same to both sides until
+   one box stands alone (take 1 from both; put 1 back on both; share both into equal rows). Then bigger numbers on the bar, and below zero.
+   Lesson shape TEACH-PRACTICE-DEEPEN 1b (a game follows).
+   Kinds: sides (acts), pick (which move undoes it; which n makes it true), pad (bigger numbers; with the minus key), who.
+   Mistake met head-on: n − 6 = 10, so n = 4. Who's right turn: Dovid. */
 (function () {
   var R = PV.rnd, B = G4.big, sg = PV.signed;
   var PIC = { scene: '/pics/lang-use7-rain-hall.webp', alt: 'Boys set up chairs at a yeshiva Chanukah sefarim sale, with tables of sefarim and a lit menorah',
-    avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
+    avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
   var Q = '<span style="color:#e0452b">?</span>';
   var rep = function (v, k) { return Array.from({ length: k }, function () { return v; }); };
   var mix = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = R(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
@@ -26,13 +28,67 @@
   var any = function () { return draw(['add', 'sub', 'mul', 'div'][R(0, 3)]); };
   var solve = function (s, say) { return { kind: 'barq', top: s.top, parts: s.parts, op: s.op, a: s.A, b: s.Bv, n: s.n, say: say || 'Solve ' + s.eq + '.', show: B(s.eq), short: s.eq,
     whyOp: 'Undo it: ' + s.move + ' on both sides.', why: s.move + ' on both sides: n = <b>' + s.n + '</b>.' }; };
+  /* ---- the two sides (scene mode, 2026-12-21, seat L-68): at the sale's donut table a closed box with an "n" sticker holds n donuts
+     (as in expr7). On the left: the boxes, loose donuts, donuts taken out; on the right: as many donuts as the left holds in all.
+     He undoes what was done to n on both sides at once, until one box stands alone: then the right side is n. ---- */
+  var ASP = 619 / 1100, DONUT = '/pics/kabc-pic-donut.webp', BOX = '/pics/g4-bake-box-top.webp';
+  var $ = function (s) { return document.querySelector(s); };
+  var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
+  var pic = function (src, x, y, w, ex2) { return '<img src="' + src + '" alt="" style="position:absolute;left:' + (x - w / 2) + '%;top:' + (y - w / 2 / ASP) + '%;width:' + w + '%;pointer-events:none' + (ex2 || '') + '">'; };
+  /* o = { boxes, loose, out, right, groups, note } */
+  var sides = function (o) { var h = '<div style="position:absolute;left:2%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.96);pointer-events:none"></div>' +
+      '<div style="position:absolute;left:52%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.96);pointer-events:none"></div>' +
+      '<div class="pv-eqs" style="left:50%;top:43%">=</div>', g = o.groups || 1, i, j;
+    /* left: boxes (in g rows), then loose donuts, then the donuts taken out (faded) */
+    var per = Math.ceil(o.boxes / g), gy = (g > 1 ? 72 : 50) / g, bw = Math.min(11, 40 / Math.max(per, 1), gy * ASP * .9), bh = bw / ASP;
+    for (i = 0; i < o.boxes; i++) { var r = Math.floor(i / per), x = 6 + bw * (i % per + .5), y = 8 + gy * (r + .5);
+      h += pic(BOX, x, y, bw, ';filter:drop-shadow(0 4px 5px rgba(60,30,0,.55)) saturate(1.6)') + '<div class="pv-nbox" style="left:' + x + '%;top:' + (y + bh * .15) + '%">n</div>'; }
+    for (i = 1; i < g; i++) h += '<div style="position:absolute;left:3%;width:94%;top:' + (8 + gy * i) + '%;border-top:3px dashed #b5541c;pointer-events:none"></div>';
+    for (i = 0; i < o.loose; i++) h += pic(DONUT, 6 + (i % 7) * 5.6 + 2.8, 62 + Math.floor(i / 7) * 10, 5);
+    for (i = 0; i < (o.out || 0); i++) h += pic(DONUT, 6 + (i % 7) * 5.6 + 2.8, 62 + Math.floor(i / 7) * 10, 5, ';opacity:.25;filter:grayscale(1)');
+    if (o.out) h += '<div class="pv-vlab" style="left:25%;top:78%">' + o.out + ' taken out of the box</div>';
+    /* right: the donuts, in g equal rows when shared */
+    var cols = g > 1 ? Math.ceil(o.right / g) : Math.min(7, Math.ceil(Math.sqrt(o.right * 2))), rows = g > 1 ? g : Math.ceil(o.right / cols), dw = Math.min(5.6, 42 / cols, (g > 1 ? gy : 72 / rows) * ASP * .95);
+    for (i = 0; i < o.right; i++) { j = Math.floor(i / cols);
+      h += pic(DONUT, 54 + dw * (i % cols + .5), g > 1 ? 8 + gy * (j + .5) : 8 + (dw / ASP) * (j + .5), dw * .92); }
+    h += '<div class="pv-vlab big" style="left:50%;top:91%">' + o.note + '</div>';
+    var el = $('#pvspots'); if (el) el.innerHTML = h; };
+  var leftTxt = function (b, lo, out) { var s = b > 1 ? b + 'n' : 'n'; if (lo) s += ' + ' + lo; if (out) s += ' − ' + out; return s; };
+  /* the act. type 'add': n + a = N; 'sub': n − a = N; 'mul': a·n = N */
+  var eqAct = function (type) { var a, n, N;
+    if (type === 'add') { a = R(2, 6); n = R(2, 9); N = n + a; }
+    else if (type === 'sub') { a = R(2, 5); n = a + R(2, 8); N = n - a; }
+    else { a = R(2, 4); n = R(2, 5); N = a * n; }
+    var eq = type === 'add' ? 'n + ' + a + ' = ' + N : type === 'sub' ? 'n − ' + a + ' = ' + N : a + 'n = ' + N;
+    var move = type === 'add' ? 'Take ' + a + ' away from both sides' : type === 'sub' ? 'Put ' + a + ' back on both sides' : 'Share both sides into ' + a + ' equal rows, one box in each';
+    var it = { kind: 'sides', act: true, drawn: 1, type: type, a: a, nv: n, N: N, ans: n, n: 'n = ' + n, say: 'Solve ' + eq + '. Get one box alone.', show: tell('Do the same to both sides.'), short: eq, pay: 'n = ' + n + '!',
+      why: move + ': n = <b>' + n + '</b>. Check: ' + (type === 'add' ? n + ' + ' + a + ' = ' + N : type === 'sub' ? n + ' − ' + a + ' = ' + N : a + ' × ' + n + ' = ' + N) + '.' };
+    it.draw = function (sc, head, finish) { var lo = type === 'add' ? a : 0, out = type === 'sub' ? a : 0, right = N, g = 1, bxs = type === 'mul' ? a : 1;
+      var btn = type === 'add' ? '<button class="trade" id="sd">Take 1 from both</button>' : type === 'sub' ? '<button class="trade" id="sd">Put 1 back on both</button>' : '<button class="trade" id="sb">Fewer rows</button><button class="trade" id="sd">More rows</button>';
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns">' + btn + '<button class="trade" id="sk">n = ?</button></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var show = function () { var L = g > 1 ? (bxs / g) + 'n' : leftTxt(bxs, lo, out), Rt = g > 1 ? right / g : right;
+        if (g > 1 && L === '1n') L = 'n';
+        sides({ boxes: bxs, loose: lo, out: out, right: right, groups: g, note: g > 1 ? 'In each row: ' + L + ' = ' + (right % g ? '?' : Rt) : L + ' = ' + right });
+        $('#rl').textContent = g > 1 ? g + ' equal rows' : leftTxt(bxs, lo, out) + ' = ' + right; };
+      $('#sd').onclick = function () {
+        if (type === 'add') { if (!lo) { PV.info('No loose donuts are left on the left.'); return; } lo--; right--; }
+        else if (type === 'sub') { if (!out) { PV.info('Nothing is taken out now.'); return; } out--; right++; }
+        else { if (g >= 6) return; g++; }
+        STAGE.tone([[440 + right * 10, .05, .08, 'sine']]); show(); };
+      if ($('#sb')) $('#sb').onclick = function () { if (g > 1) { g--; show(); } };
+      $('#sk').onclick = function () { var alone = type === 'mul' ? g === a : (lo === 0 && out === 0), got = type === 'mul' ? (right % g ? '?' : right / g) : right;
+        finish(alone, 'n = ' + got, $('#sk'), alone ? it.why : (type === 'mul' ? g + ' rows does not leave one box in a row. ' : 'The box is not alone yet. ') + it.why); };
+      show(); };
+    it.auto = function (wrong) { var k = type === 'mul' ? a - 1 : a; if (wrong) k--; for (var i = 0; i < k; i++) $('#sd').click(); $('#sk').click(); };
+    return it; };
   var I = {
+    eqAdd: function () { return eqAct('add'); }, eqSub: function () { return eqAct('sub'); }, eqMul: function () { return eqAct('mul'); },
     /* which move undoes it? the three choices use the same number, and each move is right in some draw */
     undo: function () { var s = any(), b = s.Bv, all = ['− ' + b, '+ ' + b, '÷ ' + b, '× ' + b], others = mix(all.filter(function (m) { return m !== s.move; })).slice(0, 2);
       return G4.shuf({ kind: 'pick', say: 'Which move gets n alone?', show: B(s.eq), opts: [s.move + ' on both sides'].concat(others.map(function (m) { return m + ' on both sides'; })), right: 0, n: s.move, short: 'undo ' + s.eq,
         why: s.eq + ': ' + (s.op === '−' ? 'n has ' + b + ' added. Take it away' : s.op === '+' ? 'n has ' + b + ' taken away. Add it back' : s.op === '÷' ? 'n is times ' + b + '. Divide by ' + b : 'n is divided by ' + b + '. Times ' + b) + ': <b>' + s.move + '</b>.' }); },
-    /* solve on the bar */
-    bar: function () { return solve(any()); },
+    /* solve on the bar, with bigger numbers (no donuts to count) */
+    bar: function () { var s = any(); return { kind: 'pad', n: s.n, max: 3, say: 'Solve ' + s.eq + '.', show: B(s.eq), short: s.eq, why: s.move + ' on both sides: n = <b>' + s.n + '</b>. Check: ' + s.put(s.n) + '.' }; },
     /* below zero: solve with the minus key */
     neg: function () { var k = R(0, 1), a = R(3, 9), n, eq;
       if (k) { n = R(1, a - 1); eq = 'n − ' + a + ' = ' + sg(n - a); return { kind: 'pad', n: n, max: 2, neg: true, say: 'Solve. n can be below zero.', show: B(eq), short: eq, why: sg(n - a) + ' + ' + a + ' = <b>' + n + '</b>.' }; }
@@ -44,20 +100,33 @@
         why: 'Put ' + s.n + ' in: ' + s.put(s.n) + '. <b>True</b>. The others do not make it true.' }); } }
   };
   var LEVELS = [
-    { name: 'Level 1: the undo move', n: 6, gen: function (k) { return [I.undo, I.bar, I.undo, I.bar, I.chk, I.bar][k](); } },
-    { name: 'Level 2: solve and check', n: 6, gen: function (k) { return [I.bar, I.chk, I.bar, I.undo, I.bar, I.chk][k](); } },
-    { name: 'Level 3: below zero too', n: 6, gen: function (k) { return [I.neg, I.bar, I.neg, I.chk, I.bar, I.neg][k](); } }
+    { name: 'Level 1: take away from both', n: 2, gen: function (k) { return [I.eqAdd, I.undo][k](); } },
+    { name: 'Level 2: put back, share', n: 2, gen: function (k) { return [I.eqMul, I.eqSub][k](); } },
+    { name: 'Level 3: bigger numbers, below zero', n: 2, gen: function (k) { return [I.bar, I.neg][k](); } }
   ];
-  var checkSet = function () { return [I.undo(), I.bar(), I.chk(), I.neg(), I.bar(), I.bar()]; };
-  var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Mystery prices', run: function (sc) {
-    PV.show(sc, STAGE.say('The price tag <em>fell off</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>A sefer and a $3 bag cost $15.</p><p>The sefer\'s tag is gone.</p><p>What does the sefer cost?</p></div></div>');
+  var checkSet = function () { return [I.eqAdd(), I.eqSub(), I.eqMul(), I.chk(), I.eqAdd(), I.eqMul()]; };
+  var S = [], bx = { stars: 1 };
+  /* "Watch me" at the donut table: each step { line, draw: function } */
+  var demo = function (sc, title, steps) {
+    PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; o.draw();
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
+    PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+  };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: <em>guess, then put it back</em>.', [
+      { draw: function () { sides({ boxes: 1, loose: 3, right: 10, note: 'n + 3 = 10' }); }, line: 'n + 3 = 10. Is n 13? Put 13 in.' },
+      { draw: function () { sides({ boxes: 1, loose: 3, right: 10, note: '13 + 3 = 16. Not 10!' }); }, line: '13 + 3 is 16. Not 10. Too many.' },
+      { draw: function () { sides({ boxes: 1, loose: 0, right: 7, note: 'n = 7' }); }, line: 'Take 3 from both sides: n = 7.' },
+      { draw: function () { sides({ boxes: 1, loose: 3, right: 10, note: '7 + 3 = 10. True!' }); }, line: 'Put 7 back: 7 + 3 = 10. True!' }],
+    I.eqAdd, 'Take the loose donuts off both sides.'); };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Both sides hold the <em>same</em> number.') + '<p class="hline">How many donuts are in the box?</p>');
+    sides({ boxes: 1, loose: 3, right: 11, note: 'n + 3 = 11' });
     PV.next('Let\'s find it');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Mystery prices', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'What does the sefer cost?', show: B('n + 3 = 15'), opts: ['$18', '$12', '$5'], right: 1, n: '$12',
-      why: 'Take the bag away: 15 − 3 = <b>$12</b>. Check: 12 + 3 = 15.', pay: '$12!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 23, max: 2, say: 'Warm-up! What number is n?', show: B('n + 9 = 32'), short: 'n + 9 = 32', why: '32 − 9 = <b>23</b>.' }, 'learn', PV.go);
@@ -65,64 +134,37 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 22, max: 2, say: 'Warm-up! Put 5 in for n.', show: B('4n + 2, n = 5'), short: '4n + 2', why: '4 × 5 = 20. 20 + 2 = <b>22</b>.' }, 'learn', PV.go);
   } });
-  var steps = function (list) { return list.map(function (s) { return B(s); }); };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: keep it balanced', run: function (sc) {
-    G4.worked(sc, 'An equation is a <em>balance</em>.', steps(['n + 7 = 15', 'n + 7 − 7 = 15 − 7', 'n = 8']),
-      ['n plus 7 equals 15.', 'Take 7 from both sides.', 'n is 8. Check: 8 + 7 = 15.'], 'Do the same to both sides.');
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: take away', run: function (sc) {
+    demo(sc, 'Do the same to <em>both sides</em>.', [
+      { draw: function () { sides({ boxes: 1, loose: 4, right: 11, note: 'n + 4 = 11' }); }, line: 'A box and 4 donuts. The other side has 11.' },
+      { draw: function () { sides({ boxes: 1, loose: 2, right: 9, note: 'n + 2 = 9' }); }, line: 'Take 2 from both sides. Still the same.' },
+      { draw: function () { sides({ boxes: 1, loose: 0, right: 7, note: 'n = 7' }); }, line: 'Take 2 more from both. The box is alone: n = 7.' },
+      { draw: function () { sides({ boxes: 1, loose: 4, right: 11, note: '7 + 4 = 11. True!' }); }, line: 'Check: 7 + 4 = 11.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: undo a take-away', run: function (sc) {
-    G4.worked(sc, 'Undo − with <em>+</em>.', steps(['n − 6 = 10', 'n − 6 + 6 = 10 + 6', 'n = 16']),
-      ['n minus 6 equals 10.', 'Add 6 to both sides.', 'n is 16. Not 4!'], 'The undo move is the opposite.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Take 1 from both sides until the box is alone.', false]; PV.ask(sc, I.eqAdd(), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: put back', run: function (sc) {
+    demo(sc, 'Taken out? <em>Put them back</em> on both sides.', [
+      { draw: function () { sides({ boxes: 1, loose: 0, out: 6, right: 10, note: 'n − 6 = 10' }); }, line: 'A box with 6 taken out. The other side has 10.' },
+      { draw: function () { sides({ boxes: 1, loose: 0, out: 0, right: 16, note: 'n = 16' }); }, line: 'Put 6 back on both sides. n = 10 + 6 = 16.' },
+      { draw: function () { sides({ boxes: 1, loose: 0, out: 6, right: 10, note: '16 − 6 = 10. True!' }); }, line: 'Check: 16 − 6 = 10. Not 4!' }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: undo times and divide', run: function (sc) {
-    G4.worked(sc, 'Undo × with <em>÷</em>. Undo ÷ with ×.', steps(['5n = 40', '5n ÷ 5 = 40 ÷ 5', 'n = 8', 'n ÷ 4 = 9, so n = 36']),
-      ['5n equals 40.', 'Divide both sides by 5.', 'n is 8.', 'n ÷ 4 = 9: times 4. n is 36.'], 'Opposite moves: + and −, × and ÷.');
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['6 were taken out. Put them back.', true];
+    PV.ask(sc, { kind: 'who', say: 'Solve n − 6 = 10. Who\'s right?', show: B('n − 6 = 10'),
+      opts: [{ name: 'Avrumi', say: 'n = 4. 10 − 6 = 4.', pic: PIC.avrumi }, { name: 'Binyamin', say: 'n = 10.', pic: PIC.binyamin }, { name: 'Dovid', say: 'n = 16. Put the 6 back.', pic: PIC.dovid }], right: 2,
+      why: '10 + 6 = <b>16</b>. Check: 16 − 6 = 10. Avrumi took 6 away again: 4 − 6 is not 10.', pay: 'Dovid is right!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: put it back', run: function (sc) {
-    G4.worked(sc, 'Put it back to <em>check</em>.', steps(['n − 6 = 10', 'n = 16?', '16 − 6 = 10', 'True!']),
-      ['Our answer was 16.', 'Put 16 in for n.', '16 − 6 is 10.', 'It is true. 16 is right.'], 'A right answer makes the equation true.');
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put 1 back on both sides until nothing is out.', false]; PV.ask(sc, I.eqSub(), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: share', run: function (sc) {
+    demo(sc, '3 boxes? Share into <em>3 equal rows</em>.', [
+      { draw: function () { sides({ boxes: 3, loose: 0, right: 12, note: '3n = 12' }); }, line: '3 boxes. The other side has 12.' },
+      { draw: function () { sides({ boxes: 3, loose: 0, right: 12, groups: 3, note: 'In each row: n = 4' }); }, line: 'Share both sides into 3 rows. One box in each row.' },
+      { draw: function () { sides({ boxes: 3, loose: 0, right: 12, groups: 3, note: '12 ÷ 3 = 4. n = 4' }); }, line: 'Each row: one box and 4 donuts. n = 4.' }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the move that undoes + 8.', false]; PV.ask(sc, solve(EQ.add(9, 8)), 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Undo + 7. Then check.', true];
-    PV.ask(sc, { kind: 'who', say: 'Solve n + 7 = 15. Who\'s right?', show: B('n + 7 = 15'),
-      opts: [{ name: 'Avrumi', say: 'n = 22', pic: PIC.avrumi }, { name: 'Binyamin', say: 'n = 15', pic: PIC.binyamin }, { name: 'Yehuda', say: 'n = 8', pic: PIC.yehuda }], right: 2,
-      why: '15 − 7 = <b>8</b>. Check: 8 + 7 = 15. Avrumi added the 7. Binyamin did nothing to it.', pay: 'Yehuda undid the + 7!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What undoes it?', true]; PV.ask(sc, I.undo(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Swap n for each number. Work it out. Does it match?', true]; PV.ask(sc, I.chk(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Make as many rows as boxes.', false]; PV.ask(sc, I.eqMul(), 'learn', PV.go); } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Do the opposite: + and −, × and ÷.', true]; PV.ask(sc, I.undo(), 'learn', PV.go); } });
+  S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same move on both sides. Then check.', true]; PV.ask(sc, I.bar(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five mystery prices: pick the equation, then solve it on the bar */
-  var MY = [
-    ['A sefer and a $3 bag cost $15.', EQ.add(12, 3), ['n − 3 = 15', '3n = 15']],
-    ['4 boys share a sefer\'s price. Each pays $9.', EQ.div(36, 4), ['4n = 9', 'n − 4 = 9']],
-    ['5 sets of Chumash cost $40.', EQ.mul(8, 5), ['n ÷ 5 = 40', 'n + 5 = 40']],
-    ['With $6 off, a siddur costs $18.', EQ.sub(24, 6), ['n + 6 = 18', '6n = 18']],
-    ['A dreidel and $7 of candles cost $20.', EQ.add(13, 7), ['n − 7 = 20', '7n = 20']]
-  ], mi = 0, mst = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Mystery prices', run: function bigRun(sc) {
-    var o = MY[mi], s = o[1], story = '<div class="tstory">' + o[0] + ' What is n?</div>', hd = G4.bigHead(PIC.scene, PIC.alt, 'Five price tags fell off.'); window.__big = { ask: true }; STAGE.item();
-    if (!mst) { PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Tag ' + (mi + 1) + ': which equation tells it?', show: story, opts: [s.eq].concat(o[2]), right: 0, n: s.eq, short: 'tag ' + (mi + 1), why: 'It tells the story: <b>' + s.eq + '</b>.' }),
-      'learn', function (ok) { if (ok) mst = 1; bigRun(sc); }, hd); return; }
-    var it = solve(s, 'Tag ' + (mi + 1) + ': solve it.'); it.pay = '$' + s.n + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Tag ' + (mi + 1), slip: s.eq + ', n = ' + s.n }); mi++; mst = 0; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', 'n − 6 = 10, so n = 4 ?'),
-      opts: ['He took 6 away. Undo − 6 with + 6.', 'He should multiply.', 'Nothing. It is right.'], right: 0, n: 'wrong move',
-      why: 'Put 4 back: 4 − 6 is not 10. Add 6 to both sides: 16.', pay: 'Undo with the opposite!' }, 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 16, max: 2, say: 'Fix it. What is n?', show: B('n − 6 = 10'), short: 'fix', why: '10 + 6 = <b>16</b>. Check: 16 − 6 = 10.' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pad', n: 0.56, max: 3, dec: true, say: 'Multiply. Count the places.', show: B('0.7 × 0.8 = ' + Q), short: '0.7 × 0.8', why: '7 × 8 = 56. Two places: <b>0.56</b>.' },
-      { kind: 'pad', n: 12, max: 2, say: 'How many 1/4s fit in 3?', show: B('3 ÷ 1/4 = ' + Q), short: '3 ÷ 1/4', why: 'Each whole holds 4. 3 × 4 = <b>12</b>.' },
-      { kind: 'pad', n: 9, max: 2, say: 'What is the square root?', show: B('√81 = ' + Q), short: '√81', why: '9 × 9 = 81. <b>9</b>.' },
-      { kind: 'pad', n: 29, max: 2, say: 'Put 7 in for n.', show: B('4n + 1, n = 7'), short: '4n + 1', why: '4 × 7 = 28. 28 + 1 = <b>29</b>.' },
-      I.bar()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
-  G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Undo with the <em>opposite</em>. Then put it back.', pic: PIC.scene, alt: PIC.alt, title: 'Your mystery prices', home: 'Make a mystery price for your family. Write its equation.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-eq7', skill: 'I can solve a one-step equation.', builds: 'Finding n with the bar model', grower: { label: 'Tags found', slots: 40 }, screens: S }); });
+  G4.checkScreen(S, checkSet, bx);
+  G4.done(S, { say: 'Do the same to both sides. Then put it back.', pic: PIC.scene, alt: PIC.alt, title: 'Every box is found', home: 'Hide some coins in a cup. Tell your family the total. Let them find n.' }, bx);
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.ALG.L07.06' }, shufPicks: true, id: 'g6-eq7', skill: 'I can solve a one-step equation.', builds: 'Writing and working out expressions', grower: { label: 'Boxes found', slots: 24 }, reteach: reteach, screens: S }); });
 })();

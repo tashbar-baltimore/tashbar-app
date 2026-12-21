@@ -1,0 +1,66 @@
+{
+  "reviewer": "fresh agent",
+  "date": "2026-12-21",
+  "lessons": {
+    "g6-math/ratio7": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 3 },
+      "pass": false,
+      "must_fix": [
+        "Who's right (we3) breaks the boys' math lines word by word at 1366 and 390 ('18 is / 6 × / 3. 2 / × 3 = / 6 / eggs.'). The cause is today's engine change to put Who's right in one row (v2/app/stage/pv.css lines 602-603, .cards.who). Fix it in the engine: when a card's line is longer than about 14 characters, stack the cards one under the other as before (or keep one row with a font small enough that '2 × 3 = 6 eggs' stays on one line). Never break an equation in the middle."
+      ],
+      "should_fix": [
+        "The Mishkan scale pad still shows no drawing; draw the courtyard rectangle with '? cm' on the side asked.",
+        "At 390 the ratio-table numbers are very small.",
+        "teach1 line 5 'Each column: the first one times the boxes.' -> 'Each column is the first column times the boxes.'",
+        "Done line 'Times both the same. Divide for 1.' -> 'Multiply both by the same number. Divide to find 1.'",
+        "we4 hint 'Share the box price over the rolls: divide.' -> 'Divide the box price by the number of rolls.'"
+      ]
+    },
+    "g6-math/pct7": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 3 },
+      "pass": false,
+      "must_fix": [
+        "Who's right (we3) breaks the lines word by word at 1366 and 390 ('25% / is / 1/4. / $60 / ÷ 4 = / $15 / off.'). This is the same engine fix as ratio7 (v2/app/stage/pv.css lines 602-603)."
+      ],
+      "should_fix": [
+        "Watch me: tax shows the cake cut in 10, which is not 6%; show the tax as a small piece added on.",
+        "Done line 'Percent to decimal, then times.' -> 'Change the percent to a decimal. Then multiply.'",
+        "review2 why '2 places left: 0.06.' -> 'Move the point 2 places left: 0.06.'",
+        "With the piece labels now hidden, the Together hints could say 'Find 1 piece first: the price ÷ 10.' so he knows where to start."
+      ]
+    },
+    "g6-math/int7a": {
+      "scores": { "correct": 4, "teaches": 4, "feel": 4, "words": 3, "pair": 5, "look": 3 },
+      "pass": false,
+      "must_fix": [
+        "I.add why line, different signs: 'take the smaller away from the bigger' is wrong when read as written (for −13 + 10, the smaller number is −13, so 10 − (−13) = 23). Write it with the sizes and the sign, e.g. 'Different signs: 13 − 10 = 3. −13 is farther from 0, so the answer is −3.' Build it from |a|, |b| and the number farther from 0.",
+        "coldAct: the day labels cover each other when two temperatures are 1-2° apart (at 1366 'Tuesday −5°' hides 'Monday −6°'; at 390 a third label is hidden). Make the three temperatures at least 3° apart.",
+        "Who's right (we2) breaks the lines word by word at 1366 and 390 ('−8, / because / 8 is / more / than 3.', with 'because' running past the card edge). This is the same engine fix as ratio7 (v2/app/stage/pv.css lines 602-603).",
+        "we5 hint 'Change − to + the opposite.' -> 'Change − to +. Then change the sign of the second number.'"
+      ],
+      "should_fix": [
+        "review1 (1,000 − 365) does not lead into this lesson; use a number-line warm-up (e.g. 'Which is more, 3 or 7?' on the thermometer).",
+        "Done title 'You read the cold' -> 'You read the thermometer.'",
+        "'Which addition is the same?' (we5 and the check) is a plain tap-one-of-three; it could be done on the thermometer (he sets the second number, with its sign).",
+        "addX can give '0 + (−5)', which is too easy; skip a = 0.",
+        "Who's right shows no thermometer; the scene with −8 and −3 marked would let him check by looking."
+      ]
+    },
+    "g6-math/int7b": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 3, "pair": 5, "look": 3 },
+      "pass": false,
+      "must_fix": [
+        "Hook line 'Times and divide below zero.' is not a sentence. Write 'Multiply and divide numbers <em>below zero</em>.'",
+        "shareAct and teach3: the label 'colder by 12°' / 'warmer by 24°' sits on top of the red level's own label (−12° / 24°), so his result is hidden when he is right (teach3, we5 and practice, at 1366 and 390). Put the 'colder by' label on the left of the tube, or leave out the level label when it equals the mark. The reteach labels ('2 × (−3)') cover the level the same way.",
+        "Who's right (we3) breaks the lines word by word at 1366 and 390 ('12. / Same / signs: / plus.', '−12. A' past the card edge). This is the same engine fix as ratio7 (v2/app/stage/pv.css lines 602-603)."
+      ],
+      "should_fix": [
+        "Done title 'You followed the cold' -> 'You read the thermometer.'",
+        "The sign pick (we4) is a plain tap-one-of-three; it would be stronger on the thermometer (which way do the hops go?).",
+        "we3 hint 'Same signs.' -> 'Same signs: the answer is plus.'",
+        "In hops, the line 'N hops up: X°' gives the product; in the check, hiding the running degrees until Check would make him find it."
+      ]
+    }
+  },
+  "notes": "Every generator worked by hand. int7a: cold (distinct temps, one max/min), move/addX/subX (end inside −10..10, one end temperature), add/sub pads, gap (hi − lo), same (three different strings, only the first equal in value since a, b ≠ 0). Who's right and every Watch me line are true. int7b: hops later h×d and ago (−h)×d (|value| ≤ 30), share c ÷ h, sign (0 sometimes), mul, div (whole quotient), pattern (rows go up by |b|), reteach pattern. Who's right and Watch me lines are true. pct7's new keypad step: part and pay are whole dollars by build (P a multiple of 10 or 4), so a digits-only keypad is enough. The new piece-label hiding is uncommitted and not in the screenshots. ratio7's maps are now drawn and the writeAct line is fixed. The heading highlight no longer covers the line above (checked: ratio7 hook, int7a/int7b headings, at both sizes). Pair: half.js MAP sends int7a to Sky Bridges MATH.NUM.L07.01 (bank I7) and int7b to MATH.NUM.L08.02 (bank I8); ratio7 to RO and pct7 to PU. The robot ends on 'Finish' only because it sets window.__noHalf."
+}
