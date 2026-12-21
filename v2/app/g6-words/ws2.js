@@ -13,8 +13,8 @@ shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 todayPair: true,
 id: 'g6-ws2', skill: 'I can spell words with the Greek roots bio, geo, logy and meter.', builds: 'Unit 1: Greek roots', teams: 'bio|geo|logy|meter|ph',
-say: { biology: 'bio + logy', biologist: 'bio + log + ist', antibiotic: 'anti + bi + ot + ic', biome: 'bio + me', biodegradable: 'bio + de + grad + able',
- geology: 'geo + logy', geologist: 'geo + log + ist', geography: 'geo + graph + y', geode: 'ge + ode',
+say: { biology: 'bio + logy', biologist: 'bio + log + ist', antibiotic: 'anti + bio + tic', biome: 'bio + me', biodegradable: 'bio + de + grad + able',
+ geology: 'geo + logy', geologist: 'geo + log + ist', geography: 'geo + graph + y', geode: 'geo + de',
  thermometer: 'thermo + meter', speedometer: 'speedo + meter', barometer: 'baro + meter', kilometer: 'kilo + meter', perimeter: 'peri + meter', diameter: 'dia + meter',
  telephone: 'tele + phone', autograph: 'auto + graph', bicycle: 'bi + cycle', century: 'cen + tu + ry' },
 groups: [
@@ -40,7 +40,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'thermo + meter: <b>thermometer</b>.', pay: 'thermometer!' },
 teach: [
  { label: 'bio', title: 'Watch me spell <em>biology</em>.', parts: ['bio', 'logy'], notes: ['First part: <b>bio</b>, life.', 'Root: <b>logy</b>, the study of. It ends in y.'], end: 'bio + logy: biology. The study of life.' },
- { label: 'geo', title: 'Now <em>geography</em>.', parts: ['geo', 'graphy'], notes: ['Root: <b>geo</b>, earth. It starts with g.', 'Then <b>graph</b>, write, from Unit 1, and a y.'], end: 'geo + graph + y: geography. Writing about the earth.' },
+ { label: 'geo', title: 'Now <em>geography</em>.', parts: ['geo', 'graph', 'y'], notes: ['Root: <b>geo</b>, earth. It starts with g.', 'Then <b>graph</b>, write, from Unit 1, and a y.'], end: 'geo + graph + y: geography. Writing about the earth.' },
  { label: 'meter', title: 'Now <em>speedometer</em>.', parts: ['speedo', 'meter'], notes: ['First: <b>speed</b> and a joining <b>o</b>.', 'Root: <b>meter</b>, measure. It ends in er.'], end: 'speed + o + meter: speedometer. It measures speed.' }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ___ cracked open a rock to see inside.</p>',

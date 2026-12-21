@@ -38,14 +38,14 @@
       if (o.cover != null && j >= o.cover) h += '<div style="position:absolute;left:' + (colX(j) + cw * .2) + '%;top:' + (Y0 + ch * (i + .2)) + '%;width:' + cw * .6 + '%;height:' + ch * .6 + '%;border:2px dashed #b0703a;border-radius:50%;box-sizing:border-box;pointer-events:none"></div>';
       else h += img(PIC.roll, colX(j) + cw / 2, Y0 + ch * (i + .5), cw * .92); }
     if (o.cut) h += '<div style="position:absolute;left:' + (colX(o.cut) - (split ? gp / 2 : 0) - .25) + '%;top:' + (Y0 - 4) + '%;height:' + (ch * a + 8) + '%;border-left:5px dashed #c62828;pointer-events:none"></div>';
-    if (o.tap) for (j = 1; j < cols; j++) h += '<button class="pv-lyr" data-cg="' + j + '" aria-label="cut after ' + j + '" style="left:' + (colX(j) - 1.6) + '%;top:' + (Y0 + ch * a + 2) + '%;width:3.2%;min-width:0;height:7%">✂</button>';
+    if (o.tap) for (j = 1; j < cols; j++) h += '<button class="pv-lyr" data-cg="' + j + '" aria-label="cut after ' + j + '" style="left:' + (colX(j) - cw * .45) + '%;top:' + (Y0 + ch * a + 2) + '%;width:' + cw * .9 + '%;min-width:24px;height:11%;min-height:28px">✂</button>';
     if (o.lab) { var k = o.cut || o.parts[0], c2 = cols - k, yL = Y0 + ch * a + 6;
       h += lab((colX(0) + colX(k - 1) + cw) / 2, yL, a + ' × ' + k + ' = ' + a * k, true) + lab((colX(k) + colX(cols - 1) + cw) / 2, yL, a + ' × ' + c2 + ' = ' + a * c2, true); }
     if (o.top) h += lab(50, Y0 - 6, o.top, true);
     host(h); };
 
   /* the act: cut the tray to match a × (b + c) = a × b + a × c */
-  var cutAct = function (o) { o = o || {}; var a = o.a || R(2, 4), b = o.b || R(2, 6), c; do { c = R(2, 6); } while (c === b || b + c > 11); if (o.c) c = o.c;
+  var cutAct = function (o) { o = o || {}; var a = o.a || R(2, 4), b = o.b || R(2, 6), c = o.c; if (!c) do { c = R(2, 6); } while (c === b || b + c > 11);
     var it = { kind: 'cut', act: true, drawn: 1, a: a, b: b, c: c, ans: b, n: a + ' × ' + b + ' + ' + a + ' × ' + c, who: o.who,
       say: o.say || 'Cut it: ' + a + ' × (' + b + ' + ' + c + ').', show: tell('Tap ✂ where the tray splits. Then ' + a + ' × ' + b + ' and ' + a + ' × ' + c + ' are the two parts.'),
       short: 'cut ' + a + ' × (' + b + ' + ' + c + ')', pay: o.pay || a * b + ' + ' + a * c + ' = ' + a * (b + c) + '!',
@@ -56,8 +56,8 @@
       $('#rl').innerHTML = '<b>' + a + ' × (' + b + ' + ' + c + ')</b>';
       $$('[data-cg]').forEach(function (g) { g.onclick = function () { var k = +g.dataset.cg; STAGE.tone([[420 + k * 30, .05, .08, 'sine']]);
         tray({ rows: a, parts: [k, b + c - k], gap: true, cut: k, lab: true });
-        finish(k === b, a + ' × ' + k + ' + ' + a + ' × ' + (b + c - k), g, k === b ? it.why : 'That cut gives ' + a + ' × ' + k + ' and ' + a + ' × ' + (b + c - k) + '. We need ' + a + ' × ' + b + ' and ' + a + ' × ' + c + '. ' + it.why); }; }); };
-    it.auto = function (wrong) { $('[data-cg="' + (wrong ? (b > 1 ? b - 1 : b + 1) : b) + '"]').click(); };
+        finish(k === b || k === c, a + ' × ' + k + ' + ' + a + ' × ' + (b + c - k), g, k === b || k === c ? it.why : 'That cut gives ' + a + ' × ' + k + ' and ' + a + ' × ' + (b + c - k) + '. We need ' + a + ' × ' + b + ' and ' + a + ' × ' + c + '. ' + it.why); }; }); };
+    it.auto = function (wrong) { var g = b; if (wrong) for (g = 1; g === b || g === c; g++); $('[data-cg="' + g + '"]').click(); };   /* cutting after c is right too: a × c + a × b */
     return it; };
 
   /* the act: two price tags that make a round number go first. x: multiply (25 and 4 ...); +: add (two that make 100) */
@@ -136,8 +136,8 @@
     { name: 'Level 2: split, pair', n: 2, gen: function (k) { return [I.split, I.pair][k](); } },
     { name: 'Level 3: put it back', n: 2, gen: function (k) { return [I.join, I.cut][k](); } }
   ];
-  /* the check: acts in 4 of 6 */
-  var checkSet = function () { return [I.cut(), I.split(), I.pair(), I.join(), I.same(), I.miss()]; };
+  /* the check: acts in 5 of 6 */
+  var checkSet = function () { return [I.cut(), I.split(), I.pair(), I.join(), I.name(), I.cut()]; };   /* only kinds he did before the check (rev1) */
   var S = [], bx = { stars: 1 };
   /* "Watch me" at the counter: each step { line, draw: function } */
   var demo = function (sc, title, steps) {
@@ -155,7 +155,7 @@
       { draw: function () { tray({ rows: 4, parts: [10], cover: 9, top: '4 × 10 = 40' }); }, line: 'Fill each row to 10: 4 × 10 = 40.' },
       { draw: function () { tray({ rows: 4, parts: [10], cover: 9, top: '40 − 4 = 36' }); }, line: '4 spots are empty. 40 − 4 = 36.' },
       { draw: function () { tray({ rows: 4, parts: [9, 1], gap: true, cut: 9, lab: true }); }, line: 'Or cut it: 4 × 9 is one part of 4 × 10.' }],
-    I.cut, 'Each part keeps all the rows. Count the rolls in one row of each part.'); };
+    function () { return cutAct({ a: R(2, 4), b: 9, c: 1 }); }, 'Cut off the 1. Each part keeps all the rows.'); };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('No paper at the <em>counter</em>!') + '<p class="hline">Tzvi fills the kiddush order. He adds it up in his head.</p>');
     tray({ rows: 3, parts: [10, 2], gap: true, lab: true, top: '3 rows of 12' });
@@ -185,7 +185,7 @@
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: swap and group', run: function (sc) {
     demo(sc, '<em>Swap</em> the order. <em>Group</em> another way.', [
       { draw: function () { tags([25, 7, 4]); }, line: '25 × 7 × 4. Hard in that order.' },
-      { draw: function () { tags([25, 7, 4], [0, 2]); }, line: 'Swap: 25 × 4 × 7. Group 25 × 4 first.' },
+      { draw: function () { tags([25, 7, 4], [0, 2]); }, line: 'Swap: 25 × 4 × 7. Group (25 × 4) first.' },
       { draw: function () { tags([25, 7, 4], [0, 2]); }, line: '25 × 4 = 100. 100 × 7 = 700.' },
       { draw: function () { tags([36, 19, 64], [0, 2]); }, line: 'Adding too: 36 + 64 = 100. 100 + 19 = 119.' }]);
   } });

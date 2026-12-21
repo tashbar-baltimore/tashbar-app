@@ -2,7 +2,8 @@
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 4.
    The words that tell how two things go together, sorted by what they tell: the same (compare, similar), different (contrast,
    differ), why it happened (cause, because) and what came after (consequence, consequently). Each sentence lets only one word fit.
-   Scene: P3, the layout table, a two-column article (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
+   Scene: P3, the layout table, a two-column article (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js.
+   New rule: Compare words: compare, similar. Contrast words: contrast, different. Cause words: because, reason. After words: consequence, afterward. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  places: [ { x: 19, y: 34, w: 19, h: 12, top: true }, { x: 39.5, y: 34, w: 19, h: 12, top: true }, { x: 60.5, y: 34, w: 19, h: 12, top: true }, { x: 81, y: 34, w: 19, h: 12, top: true } ],

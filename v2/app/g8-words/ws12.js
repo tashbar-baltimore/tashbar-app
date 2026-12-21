@@ -3,7 +3,8 @@
    and Level 6 Units 15-16. When an ending joins a word: drop the e before a vowel (hope, hoping), keep the e before a consonant
    (hope, hopeful), double the last letter when the last part is loud and ends in one vowel and one consonant (begin, beginning),
    change y to i (happy, happiness). Argument and truly break the rule: heart words. Scene: P2, the print room, the last edition
-   (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
+   (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js.
+   New rule: Ending starts with a vowel: drop the e (hoping). Ending starts with a consonant: keep the e (hopeful). Loud last part: double it (preferred). Consonant before y: y to i (happiness). */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
  places: [ { x: 37, y: 5, w: 16, h: 12, top: true }, { x: 55, y: 5, w: 16, h: 12, top: true }, { x: 73, y: 5, w: 16, h: 12, top: true }, { x: 90, y: 5, w: 16, h: 12, top: true } ],

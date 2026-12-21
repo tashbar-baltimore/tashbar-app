@@ -3,7 +3,7 @@
    Teach, practice, deepen (docs/TEACH-PRACTICE-DEEPEN.md 1b, seat L-23 2026-12-21): the lesson teaches and checks; Market Street (the fruit stall: quarters) does the practice.
    The world of the unit: Eli's fruit stall on Market Street (mkt2.js). Coins lie on the counter; he moves them to the till.
    Two ways, each a Watch me then a Together:
-     biggest first: dimes, then nickels, then pennies; count on (10, 20, 25, 26).
+     worth the most first: dimes, then nickels, then pennies; count on (10, 20, 25, 26).
      quarters: 25, 50, 75, then count on.
    Deepen: the coins mixed up, then pay an amount (put coins on the counter). The mistake taught head-on (check): he counted coins, not cents.
    Teach it again another way (L.reteach): put the same coins together, then count each group (25s, 10s, 5s, 1s).
@@ -25,12 +25,13 @@
         why: 'Each coin has its worth: ' + M2.run(cs) + '. <b>' + n + '¢</b>, not ' + m + '¢.' }; }
   };
   var LEVELS = [
-    { name: 'Biggest first', n: 2, gen: function () { return I.count(false); } },
+    { name: 'Worth the most first', n: 2, gen: function () { return I.count(false); } },
     { name: 'Quarters', n: 2, gen: function () { return I.count(true); } },
     { name: 'Pay', n: 2, gen: function (k) { return k ? I.pay() : I.count(true); } }
   ];
+  var prev1 = null;   /* a new check never starts with the question the last one started with */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.count(false), I.count(true), I.oops(), I.pay(), I.count(true), I.pay()];
-      ks = set.map(function (x) { return x.short.replace(/\D+/, ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+      ks = set.map(function (x) { return x.short.replace(/\D+/, ''); }); } while (++t < 60 && (ks.some(function (x, i) { return ks.indexOf(x) !== i; }) || set[0].short === prev1)); prev1 = set[0].short; return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: count the coins in the till.') + '<p class="hline">A quarter, a dime, a nickel: 40¢.</p>');
@@ -40,7 +41,7 @@
     PV.ask(sc, { kind: 'pad', n: a + 15, max: 3, say: 'Warm-up. Count by 5s from ' + a + '.', show: '<div class="num" style="text-align:center">' + a + ', ' + (a + 5) + ', ' + (a + 10) + ', <span style="color:#e0452b">?</span></div>', short: 'by5 ' + a,
       why: a + ', ' + (a + 5) + ', ' + (a + 10) + ', <b>' + (a + 15) + '</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) { var L = ['p', 'd', 'n', 'd'];
-    M2.demo(sc, 'Watch me count. <em>Biggest coin first.</em>', [{ left: L, till: [], line: 'A dime is 10¢. A nickel 5¢. A penny 1¢.' },
+    M2.demo(sc, 'Watch me count. <em>The coin worth the most first.</em>', [{ left: L, till: [], line: 'A dime is 10¢. A nickel 5¢. A penny 1¢.' },
       { left: ['p', 'n', 'd'], till: ['d'], run: '10¢', line: 'A dime: 10.' }, { left: ['p', 'n'], till: ['d', 'd'], run: '10 → 20¢', line: 'A dime: 20.' },
       { left: ['p'], till: ['d', 'd', 'n'], run: '10 → 20 → 25¢', line: 'A nickel: 25.' }, { left: [], till: ['d', 'd', 'n', 'p'], run: '10 → 20 → 25 → 26¢', line: 'A penny: <b>26¢</b>.' }]);
   } });
@@ -58,12 +59,12 @@
   G4.done(S, { say: 'You can count <em>coins</em>!', pic: M2.END.pic, alt: M2.END.alt, title: 'Market Street', home: 'Count the coins in your pushka at home.' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, M2): put the same coins together, then count each group. */
   var reteach = function (sc, back) { var cs = hand(true), g = ORD.filter(function (c) { return cs.indexOf(c) >= 0; }), n = PV.csum(cs);
-    var rows = g.map(function (c) { var k = cs.filter(function (x) { return x === c; }).length; return '<li>' + k + ' ' + PV.CN[c] + (k > 1 ? (c === 'p' ? '' : 's') : '') + ': ' + k * CV[c] + '¢</li>'; }).join('').replace(/pennys|penny(?=:)/g, function (m) { return m; });
+    var rows = g.map(function (c) { var k = cs.filter(function (x) { return x === c; }).length; return '<li>' + k + ' ' + PV.CN[c] + (k > 1 ? (c === 'p' ? '' : 's') : '') + ': ' + k * CV[c] + '¢</li>'; }).join('').replace(/(\b[2-9]\d* )penny:/g, '$1pennies:');
     PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: same coins together!') + '<ul class="steps">' + rows + '</ul>');
     M2.coins({ left: [], till: M2.sort(cs) });
     PV.next('Show me', function () { PV.nextHint = ['Add the groups: ' + g.map(function (c) { return cs.filter(function (x) { return x === c; }).length * CV[c]; }).join(' + ') + '.', false];
       PV.ask(sc, { kind: 'pad', n: n, max: 3, say: 'How much money in all?', show: '<ul class="steps">' + rows + '</ul>', short: 'groups ' + n, keepDraw: function () { M2.coins({ left: [], till: M2.sort(cs) }); }, why: M2.run(cs) + '. <b>' + n + '¢</b>.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: M2.SCENE, reteach: reteach, grower: { label: 'Coins', slots: 20 }, id: 'g2-money1', game: { game: 'market', skill: 'MKT.MONEY.L03' },
-    skill: 'I can count coins: quarters, dimes, nickels and pennies.', builds: 'Grade 1 coins, counting by 5s and 10s', screens: S }); });
+    skill: 'I can count quarters, dimes, nickels and pennies.', builds: 'Grade 1 coins, counting by 5s and 10s', screens: S }); });
 })();

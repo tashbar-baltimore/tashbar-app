@@ -3,7 +3,8 @@
    The words he meets in every test direction, sorted by their ending: ize (summarize), ate (evaluate), ify (identify). Each one says
    what to do; every sentence tells what you do, so only one word fits. Analyze (yze) and evidence are the heart words.
    Scene: P1, the newsroom assignment board (WS6-2); the scene, its places and the page are in.
-   Engine: ../g2-words/ws-unit.js. */
+   Engine: ../g2-words/ws-unit.js.
+   New rule: Test words end in ize, ate or ify. Say the word, then write its ending: summarize, evaluate, clarify. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
  places: [ { x: 52, y: 5, w: 14, h: 12, top: true }, { x: 67, y: 5, w: 14, h: 12, top: true }, { x: 82, y: 5, w: 14, h: 12, top: true } ],

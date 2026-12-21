@@ -135,7 +135,7 @@ WSU({
 ],
 [
 "mound",
-"The dog dug a mound of dirt."
+"The mole dug a mound of dirt."
 ]
 ],
 "heart": [

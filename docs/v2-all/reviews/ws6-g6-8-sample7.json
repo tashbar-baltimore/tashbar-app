@@ -1,0 +1,248 @@
+{
+ "reviewer": "fresh reviewer, sample 7 (did not write these units)",
+ "date": "2026-12-21",
+ "read": [
+  "v2/app/g6-words/ws2.js",
+  "v2/app/g6-words/ws9.js",
+  "v2/app/g7-words/ws3.js",
+  "v2/app/g8-words/ws6.js",
+  "v2/app/g2-words/ws-unit.js (LEAN path, Together, build, partOK)",
+  "v2/app/games/snowline/ws-bank.js rows G6U2, G6U9, G7U3, G8U6",
+  "v2/app/games/snowline/mk-ws.js (rule, EXID, BLOCK)",
+  "screens: all 4 units at 1366x768; g8-words/ws6 and g6-words/ws9 at 390x844 (scratchpad rev7)"
+ ],
+ "across_all": [
+  "No wrong answer key found in the four lessons or their 97 game rows; every game fit row has only one word that fits.",
+  "Warm-ups use the words of the unit named in builds (telephone/autograph; impossible/irregular; success/exceed; compare/consequence).",
+  "Rhymes are true; the only problem is that G8U6 lists palette as a non-rhyme for set while its pile says 'ette: says et'.",
+  "Layout: the at:{x:82,y:50} build boxes in the election-hallway scene (G6U9, G7U3) cover the faces of two boys; G6U9 pile labels run off their posters (worse on phone).",
+  "A say split that hides the pile's root (antibiotic, geode, capacity) makes Together and the build act drop to letter tiles for that word.",
+  "'Let's start' is above the fold at 1366x768 and 390x844 in every unit checked."
+ ],
+ "units": {
+  "G6U2 (g6-words/ws2)": {
+   "answers": 5,
+   "words": 4,
+   "teach": 4,
+   "feel": 4,
+   "pair": 5,
+   "pass": true,
+   "fixes": [
+    {
+     "file": "v2/app/g6-words/ws2.js",
+     "field": "teach[1].parts",
+     "new": "['geo', 'graph', 'y']",
+     "why": "Watch me shows a 'graphy' box while the note and end line say graph + y."
+    },
+    {
+     "file": "v2/app/g6-words/ws2.js",
+     "field": "say.antibiotic",
+     "new": "'anti + bio + tic'",
+     "why": "'anti + bi + ot + ic' hides the root bio, so the word cannot be built from bio."
+    },
+    {
+     "file": "v2/app/g6-words/ws2.js",
+     "field": "say.geode",
+     "new": "'geo + de'",
+     "why": "'ge + ode' hides geo; Together on the geo step falls back to letter tiles (seen on screen)."
+    }
+   ]
+  },
+  "G6U9 (g6-words/ws9)": {
+   "answers": 5,
+   "words": 4,
+   "teach": 3,
+   "feel": 3,
+   "pair": 4,
+   "pass": false,
+   "fixes": [
+    {
+     "file": "v2/app/g6-words/ws9.js",
+     "field": "scene.at",
+     "new": "{ x: 66, y: 84, w: 16 }",
+     "why": "The build boxes at y 50 cover the faces of the red-haired boy and the boy beside him."
+    },
+    {
+     "file": "v2/app/g6-words/ws9.js",
+     "field": "scene.places",
+     "new": "w: 13.5 for all four (x 50, 63.5, 77, 90.5); re-check at 1366 and 390",
+     "why": "'anti: against' and 'inter: between' are cut off ('agains', 'betwe') on the posters."
+    },
+    {
+     "file": "v2/app/g6-words/ws9.js",
+     "field": "groups[2].bin and tap",
+     "new": "bin 'super: above, more', tap 'super (above, more)'",
+     "why": "Supermarket is not 'above'; the rule line says 'above or more'."
+    },
+    {
+     "file": "v2/app/g6-words/ws9.js",
+     "field": "sortHint",
+     "new": "'Tap 🔊. Which first part do you hear?'",
+     "why": "The meaning question does not fit supermarket; the sort hides the prefix, so he sorts by what he hears."
+    },
+    {
+     "file": "v2/app/g6-words/ws9.js",
+     "field": "teach[0].notes[1] (or a 4th Watch me)",
+     "new": "'Super works the same way: super + market.'",
+     "why": "Super is a pile, a sort label, a check item and a build decoy, but no Watch me shows it."
+    },
+    {
+     "file": "v2/app/g6-words/ws9.js",
+     "field": "hook.pair[0]",
+     "new": "{ text: 'A light hangs over the <b>intersection</b>.', pic: '/pics/traffic-light-three-lamps.webp', alt: 'A traffic light with red, yellow and green lamps' }",
+     "why": "A single cone on the road does not show an intersection."
+    },
+    {
+     "file": "v2/app/g6-words/ws9.js",
+     "field": "who.hint",
+     "new": "'Super has one p. Supervisor ends in or.'",
+     "why": "The hint helps against 'suppervisor' only, not against 'supervisser'."
+    }
+   ]
+  },
+  "G7U3 (g7-words/ws3)": {
+   "answers": 5,
+   "words": 4,
+   "teach": 3,
+   "feel": 3,
+   "pair": 4,
+   "pass": false,
+   "fixes": [
+    {
+     "file": "v2/app/g7-words/ws3.js",
+     "field": "teach[0].we",
+     "new": "{ w: 'revoke', hint: 'Re, then voke, like provoke.' }",
+     "why": "Watch me shows only voke (provoke); Together asked him to build vocal from a voc tile he was never shown."
+    },
+    {
+     "file": "v2/app/g7-words/ws3.js",
+     "field": "scene.at",
+     "new": "{ x: 66, y: 84, w: 16 }",
+     "why": "Same election-hallway boxes cover two boys' faces."
+    },
+    {
+     "file": "v2/app/g7-words/ws3.js",
+     "field": "say.capacity",
+     "new": "'cap + a + ci + ty'",
+     "why": "'ca + pac + i + ty' hides cap, the root the sort puts it under."
+    },
+    {
+     "file": "v2/app/g7-words/ws3.js",
+     "field": "teach[1].parts",
+     "new": "['cap', 'a', 'ble']",
+     "why": "Match say.capable; 'cap + able' teaches a part the build act never uses."
+    },
+    {
+     "file": "v2/app/g7-words/ws3.js",
+     "field": "hook.pair[1].text",
+     "new": "'Benny thinks of a new <b>vocabulary</b> word.'",
+     "why": "The picture shows Benny standing and thinking, not reading a book."
+    }
+   ]
+  },
+  "G8U6 (g8-words/ws6)": {
+   "answers": 3,
+   "words": 3,
+   "teach": 4,
+   "feel": 4,
+   "pair": 3,
+   "pass": false,
+   "fixes": [
+    {
+     "file": "v2/app/g8-words/ws6.js",
+     "field": "groups[1].bin",
+     "new": "'ette: at the end'",
+     "why": "Palette says PAL-it, so the label 'ette: says et' is false for a word in the pile, and he hears 'it' when he taps it."
+    },
+    {
+     "file": "v2/app/g8-words/ws6.js",
+     "field": "RHY[1]",
+     "new": "['set', ['baguette', 'silhouette'], ['bag', 'sit']]",
+     "why": "Palette is a wrong choice here while its pile says ette says et; this conflict confuses him."
+    },
+    {
+     "file": "v2/app/g8-words/ws6.js",
+     "field": "header comment (adds the game rule through mk-ws.js)",
+     "new": "'New rule: Words from French keep French spellings. A k sound at the end is que. A small thing ends in ette. The sh sound can be ch.' then rerun node v2/app/games/snowline/mk-ws.js",
+     "why": "The game rule is the question 'Tap 🔊. Que, ette, or ch that says sh?', not a rule."
+    },
+    {
+     "file": "v2/app/games/snowline/mk-ws.js",
+     "field": "EXID.G8U6",
+     "new": "'Critique: k at the end is que. Chalet: ch says sh.'",
+     "why": "'Listen for the sh sound at the end' is false for chef, machine, brochure and parachute; these example words are not in the level."
+    },
+    {
+     "file": "v2/app/g8-words/ws6.js",
+     "field": "todayPair and hook.pair",
+     "new": "todayPair: true; pair: [{ text: 'Zeidy has an <b>antique</b> telescope.', pic: '/pics/brass-telescope-on-stand.webp', alt: 'An old brass telescope on a three-legged stand' }, { text: 'The coffee <b>machine</b> is on the table.', pic: '/pics/ws6-sc-cafe.webp', alt: 'Boys and men at the bake sale; a silver coffee machine on the table' }]",
+     "why": "Today has no meaning pictures (half the screen empty); the current chef line uses the cafe scene, which shows no chef, and 'An old antique telescope. Que says k.' is not a sentence."
+    }
+   ]
+  }
+ },
+ "rescore": {
+  "date": "2026-12-21",
+  "replayed": "all 4 units at 1366x768 and g6-words/ws9 at 390x844 after commit 792208934 (bank rebuilt in f61cea560); no page errors",
+  "checked": [
+   "every changed field in the four unit files",
+   "game rows for G6U2, G6U9, G7U3 and G8U6 in the rebuilt bank: each fill-in row still has only one word that fits; the G8U6 rule is now a real rule and its example is true; the set rhyme no longer uses palette",
+   "G7U3 say.capable 'cap + able' joins to capable, so it is fine as the coordinator made it",
+   "the hallway write-on boxes at {66,84,16} now sit on the boys' legs, not their faces (G6U9, G7U3)"
+  ],
+  "units": {
+   "G6U2": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 4,
+    "pair": 5,
+    "pass": true,
+    "note": "Together on the geo step now builds geology from geo and logy tiles; the geography box is now geo, graph and y."
+   },
+   "G6U9": {
+    "answers": 5,
+    "words": 5,
+    "teach": 4,
+    "feel": 4,
+    "pair": 5,
+    "pass": true,
+    "note": "The labels fit at 1366, but at 390 'anti: against' and 'inter: between' are still cut off ('agains', 'betwee'). The traffic light matches its sentence. The super note is the third note in the intersection Watch me; my screenshot was taken before the third note showed, so it is not seen on screen yet.",
+    "fixes": [
+     {
+      "file": "v2/app/g6-words/ws9.js",
+      "field": "groups[0..3].bin",
+      "new": "'anti', 'inter', 'super', 'semi' (the meanings stay in tap, tapSay and the rule)",
+      "why": "With places 13.5 wide, the labels still run off the posters on a phone. The sort hides the prefix and he sorts by what he hears, so the label needs only the prefix."
+     }
+    ]
+   },
+   "G7U3": {
+    "answers": 5,
+    "words": 5,
+    "teach": 4,
+    "feel": 4,
+    "pair": 4,
+    "pass": true,
+    "note": "Together on the voke step now builds revoke from re and voke tiles. No Watch me shows voc by itself; the pile label 'voc, voke: call' and the game rule cover it."
+   },
+   "G8U6": {
+    "answers": 5,
+    "words": 4,
+    "teach": 4,
+    "feel": 4,
+    "pair": 5,
+    "pass": true,
+    "note": "The ette pile and the set rhyme agree now. The Today pair is in: the antique telescope matches its sentence, but the coffee machine is small in the scene picture. The new rule says 'A small thing ends in ette', but baguette, palette and silhouette are not small things.",
+    "fixes": [
+     {
+      "file": "v2/app/g8-words/ws6.js",
+      "field": "header 'New rule:' line, then rerun mk-ws.js",
+      "new": "'New rule: Words from French keep French spellings. A k sound at the end is que. Some words end in ette. The sh sound can be ch.'",
+      "why": "Baguette, palette and silhouette do not fit 'a small thing'."
+     }
+    ]
+   }
+  }
+ }
+}

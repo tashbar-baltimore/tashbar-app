@@ -12,9 +12,10 @@
     avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
   var RULE = 'The order: ( ) first. Then powers. Then × and ÷, from the left. Then + and −, from the left.';
   var P = function (b, e) { return X('^', b, e); };
+  var SU = function (s) { var d = '⁰¹²³⁴⁵⁶⁷⁸⁹'; return String(s).replace(/<sup>(\d+)<\/sup>|\^(\d+)/g, function (_, a, b) { return (a || b).split('').map(function (c) { return d[c]; }).join(''); }); };   /* recap labels: 2⁴, never 2^4 */
   var sup = function (b, e) { return b + '<sup>' + e + '</sup>'; };
   var times = function (b, e) { return Array.from({ length: e }, function () { return b; }).join(' × '); };
-  var ex = function (t, say, why) { return { kind: 'expr', t: t, n: V(t), say: say || 'Work it out. Tap what to do first.', short: T(t), why: why || T(t) + ' = <b>' + PV.fmt(V(t)) + '</b>.', whyFirst: RULE }; };
+  var ex = function (t, say, why) { return { kind: 'expr', t: t, n: V(t), say: say || 'Work it out. Tap what to do first.', short: SU(T(t)), why: why || T(t) + ' = <b>' + PV.fmt(V(t)) + '</b>.', whyFirst: RULE }; };
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
   /* ---- the sale hall (scene mode, 2026-12-21, seat L-68): candy cubes (m2-cut-candy-cube) build a power; donuts (kabc-pic-donut)
      and bakery boxes (g4-bake-box-top) build an order, so the order of the work is what he packs. ---- */
@@ -36,7 +37,7 @@
   var POW = [[2, 2], [2, 3], [2, 4], [3, 2], [3, 3], [3, 4], [4, 2], [4, 3], [5, 2], [6, 2], [7, 2], [8, 2], [9, 2]];
   var powAct = function () { var pr = PV.pick(POW), b = pr[0], e = pr[1], n = Math.pow(b, e);
     var it = { kind: 'power', act: true, drawn: 1, b: b, e: e, ans: e, n: String(n), say: 'Build ' + sup(b, e) + ' with candy cubes.', show: tell('Start with one row of ' + b + '. Tap × ' + b + ' to make ' + b + ' of what you have.'),
-      short: 'build ' + b + '^' + e, pay: sup(b, e) + ' = ' + n + '!', why: 'The small ' + e + ' says: ' + e + ' ' + b + 's multiplied. ' + times(b, e) + ' = <b>' + n + '</b>.' };
+      short: 'build ' + SU(b + '^' + e), pay: sup(b, e) + ' = ' + n + '!', why: 'The small ' + e + ' says: ' + e + ' ' + b + 's multiplied. ' + times(b, e) + ' = <b>' + n + '</b>.' };
     it.draw = function (sc, head, finish) { var k = 1;
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="pwb">Back</button><button class="trade" id="pwx">× ' + b + '</button><button class="trade" id="pwk">Check</button></div>');
       if ($('#pvsc')) $('#pvsc').classList.add('asking');
@@ -45,7 +46,7 @@
       $('#pwb').onclick = function () { if (k > 1) { k--; show(); } };
       $('#pwk').onclick = function () { finish(k === e, sup(b, k), $('#pwk'), k === e ? it.why : 'You built ' + sup(b, k) + ' = ' + Math.pow(b, k) + '. ' + it.why); };
       show(); };
-    it.auto = function (wrong) { var t = wrong ? (e > 2 ? e - 1 : e + 1) : e; for (var i = 1; i < t; i++) $('#pwx').click(); $('#pwk').click(); };
+    it.auto = function (wrong) { var t = wrong ? (e > 2 ? e - 1 : Math.pow(b, 3) <= 81 ? 3 : 1) : e; for (var i = 1; i < t; i++) $('#pwx').click(); $('#pwk').click(); };
     return it; };
   /* the order on the counter: loose donuts and boxes of c (or of c × c); o = { loose, boxes, c, sq } */
   var order = function (o) { var h = '', n = o.sq ? o.c * o.c : o.c, cols = o.sq ? o.c : Math.min(3, n), bw = Math.min(15, 84 / Math.max(o.boxes, 1)), i;
@@ -63,7 +64,7 @@
       t = form === 0 ? X('+', a, X('×', b, c)) : form === 1 ? X('+', X('×', b, c), a) : X('+', a, X('×', b, P(c, 2))); want = [a, b]; }
     var unit = sq ? c + ' × ' + c : String(c), n = V(t);
     var it = { kind: 'order', act: true, drawn: 1, form: form, a: a, b: b, c: c, sq: sq, ans: want.join(','), n: String(n), say: 'Pack this order: ' + T(t), show: tell('A box holds ' + unit + ' donuts.'),
-      short: 'pack ' + T(t), pay: n + ' donuts!',
+      short: 'pack ' + SU(T(t)), pay: n + ' donuts!',
       why: form === 3 ? '( ) first: ' + a + ' + ' + b + ' = ' + (a + b) + ' boxes of ' + c + '. ' + (a + b) + ' × ' + c + ' = <b>' + n + '</b>.'
         : (sq ? 'Power first: ' + c + '<sup>2</sup> = ' + c * c + ' in a box. ' : '') + 'The × goes first: ' + b + ' boxes of ' + unit + '. Then + ' + a + ' loose donuts. <b>' + n + '</b> donuts.' };
     it.draw = function (sc, head, finish) { var lo = 0, bx = 0, hist = [];
@@ -85,7 +86,7 @@
     orderPar: function () { return orderAct(3); },
     /* a power is repeated multiplying: which one is 3⁴? (the other two are 3 × 4 and 4³, each right for its own power) */
     rep: function () { var b = R(2, 6), e = R(3, 5); while (e === b || (b === 2 && e === 4)) e = R(3, 5);   /* 2⁴ = 4² = 16: never offer both (MISTAKES 3) */
-      return G4.shuf({ kind: 'pick', say: 'Which one is ' + sup(b, e) + '?', show: B(sup(b, e)), opts: [times(b, e)].concat(PV.pick([[b + ' × ' + e, b > e ? times(e, b) : times(b, e + 1)], [b + ' × ' + e, times(b, e - 1)], [b > e ? times(e, b) : times(b, e + 1), times(b, e + 1) === (b > e ? times(e, b) : times(b, e + 1)) ? times(b + 1, e) : times(b, e + 1)]].filter(function (w) { return w[0] !== w[1] && (w[1] !== times(b, e - 1) || b * e !== Math.pow(b, e - 1)); }))), right: 0,   /* slips: b × e, the powers swapped, one factor too few or too many; the right one at random smallest, middle or biggest (MISTAKES 3e) */ n: times(b, e), short: sup(b, e),
+      return G4.shuf({ kind: 'pick', say: 'Which one is ' + sup(b, e) + '?', show: B(sup(b, e)), opts: [times(b, e)].concat(PV.pick([[b + ' × ' + e, b > e ? times(e, b) : times(b, e + 1)], [b + ' × ' + e, times(b, e - 1)], [b > e ? times(e, b) : times(b, e + 1), times(b, e + 1) === (b > e ? times(e, b) : times(b, e + 1)) ? times(b + 1, e) : times(b, e + 1)]].filter(function (w) { return w[0] !== w[1] && (w[1] !== times(b, e - 1) || b * e !== Math.pow(b, e - 1)); }))), right: 0,   /* slips: b × e, the powers swapped, one factor too few or too many; the right one at random smallest, middle or biggest (MISTAKES 3e) */ n: times(b, e), short: SU(sup(b, e)),
         why: 'The small ' + e + ' says how many ' + b + 's to multiply: <b>' + times(b, e) + '</b>. Not ' + b + ' × ' + e + '.' }); },
     /* the value of a power, one factor at a time */
     val: function () { var e = R(2, 4), b = e === 4 ? R(2, 5) : e === 3 ? R(2, 9) : R(3, 12), n = Math.pow(b, e), run = [b], k;
@@ -93,10 +94,10 @@
       return ex(P(b, e), 'What is ' + sup(b, e) + '? Tap the small ' + e + '.', times(b, e) + ': ' + run.join(', ') + '. So ' + sup(b, e) + ' = <b>' + PV.fmt(n) + '</b>.'); },
     /* powers of ten: the exponent counts the zeros (both ways) */
     ten: function () { var e = R(2, 6), n = Math.pow(10, e);
-      if (R(0, 1)) return { kind: 'pad', n: n, max: 7, say: 'What is ' + sup(10, e) + '?', show: B(sup(10, e) + ' = <span style="color:#e0452b">?</span>'), short: sup(10, e),
+      if (R(0, 1)) return { kind: 'pad', n: n, max: 7, say: 'What is ' + sup(10, e) + '?', show: B(sup(10, e) + ' = <span style="color:#e0452b">?</span>'), short: SU(sup(10, e)),
         why: times(10, e) + ' = <b>' + PV.fmt(n) + '</b>. ' + sup(10, e) + ' is 1 and <b>' + e + '</b> zeros.' };
       var f = e === 5 ? 4 : 5;
-      return G4.shuf({ kind: 'pick', say: 'Write ' + PV.fmt(n) + ' as a power of 10.', show: B(PV.fmt(n)), opts: [sup(10, e), sup(e, 10), sup(10, f)], right: 0, n: '10^' + e, short: PV.fmt(n),
+      return G4.shuf({ kind: 'pick', say: 'Write ' + PV.fmt(n) + ' as a power of 10.', show: B(PV.fmt(n)), opts: [sup(10, e), sup(e, 10), sup(10, f)], right: 0, n: SU('10^' + e), short: PV.fmt(n),
         why: PV.fmt(n) + ' has <b>' + e + '</b> zeros: ' + sup(10, e) + '. (' + sup(e, 10) + ' is ' + e + ' times itself 10 times.)' }); },
     /* a power inside a line with × and +: the power first */
     ord: function () { var k = R(0, 3), a = R(2, 9), b = R(2, 5), c = R(2, 6), t, why;
@@ -116,14 +117,14 @@
       if (k === 0) { t = X('+', a, X('×', P(b, 2), c)); right = 'The power'; why = 'No ( ). The power comes before × and +: ' + sup(b, 2) + ' <b>first</b>.'; }
       else if (k === 1) { t = X('×', c, P(X('+', a, b, 1), 2)); right = 'The +'; why = 'The + is inside ( ). ( ) come first: ' + a + ' + ' + b + ' <b>first</b>.'; }
       else { b = R(2, 4); t = X('+', P(X('×', b, c, 1), 2), a); right = 'The ×'; why = 'The × is inside ( ). ( ) come first: ' + b + ' × ' + c + ' <b>first</b>.'; }
-      return G4.shuf({ kind: 'pick', say: 'Which do you do first?', show: B(T(t)), opts: [right].concat(['The power', 'The ×', 'The +'].filter(function (o) { return o !== right; })), right: 0, n: right, short: 'first in ' + T(t), why: why }); }
+      return G4.shuf({ kind: 'pick', say: 'Which do you do first?', show: B(T(t)), opts: [right].concat(['The power', 'The ×', 'The +'].filter(function (o) { return o !== right; })), right: 0, n: right, short: 'first in ' + SU(T(t)), why: why }); }
   };
   var LEVELS = [
     { name: 'Level 1: what a power means', n: 2, gen: function (k) { return [I.pow, I.ten][k](); } },
     { name: 'Level 2: powers in the order', n: 2, gen: function (k) { return [I.order, I.ord][k](); } },
     { name: 'Level 3: ( ) first', n: 2, gen: function (k) { return [I.orderPar, I.par][k](); } }
   ];
-  var checkSet = function () { return [I.pow(), I.order(), I.orderPar(), I.ord(), I.order(), I.pow()]; };
+  var checkSet = function () { return [I.pow(), I.order(), I.orderPar(), I.pow(), I.ord(), I.order()]; };
   var S = [], bx = { stars: 1 };
   /* "Watch me" in the hall: each step { line, draw: function } */
   var demo = function (sc, title, steps) {

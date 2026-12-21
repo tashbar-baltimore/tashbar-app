@@ -1,0 +1,93 @@
+{
+  "reviewer": "fresh agent",
+  "date": "2026-12-21",
+  "round": "rev10",
+  "how": "Read every generator in each lesson and worked the items by hand; ran the l6 checker (N=300, bad 0 for all 8 lessons); played all 8 lessons with the robot at 1366x768 and 390 px (g2-math-pv.js: 15 ok, 2 FAIL, both exp7 at 390 px with misses) and looked at the hook, every Watch me / Together screen, practice and check screens at both sizes.",
+  "lessons": {
+    "g6-math/exp7": {
+      "scores": { "correct": 4, "teaches": 4, "feel": 4, "words": 3, "pair": 5, "look": 3 },
+      "pass": false,
+      "must_fix": [
+        "The robot play test fails: 'no new question at check (390px)' and 'did not reach Done (390px with misses)'. Set B can open with the same question set A ended on (both 'Build 4³ with candy cubes', I.pow is item 1 and item 6 of checkSet). Make set B's first item differ from set A's last (e.g. re-draw while it.short repeats), then re-run G2ONLY=g6-math/exp7.",
+        "The 'What slipped' recap shows raw text: 'build 2^4 → 16' and 'pack 4 + 2 × 32 → 22' (the power 3² loses its small 2 and reads as 32, so the line looks wrong). Write the recap labels (short:) with superscript characters (2⁴, 3²) or as '2 × 2 × 2 × 2', never '^' or HTML <sup>."
+      ],
+      "should_fix": [
+        "orderAct: when the loose donuts a are not fewer than the box size c, packing one more full box gives the same total but is marked wrong; keep a < c.",
+        "'Pack this order: 4 × 2 / + 3' breaks the expression across two lines at 390 px; put the expression on its own line (B()).",
+        "ten why '(e^10 is e times itself 10 times)': say 'ten e's multiplied' in plain words without '^'."
+      ]
+    },
+    "g6-math/expr7": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 4 },
+      "pass": true,
+      "must_fix": [],
+      "should_fix": [
+        "squareAct ('A square tray holds 25 donuts. How many in a row?') can be solved by tapping + / − until the label matches; ask him to type the side first, then show the tray.",
+        "I.root and I.words are written but not used in any level or check.",
+        "Who's right at 1366x768: the third card sits partly below the fold (engine-wide, see notes)."
+      ]
+    },
+    "g6-math/eq7": {
+      "scores": { "correct": 5, "teaches": 3, "feel": 3, "words": 4, "pair": 5, "look": 4 },
+      "pass": false,
+      "must_fix": [
+        "eqAct is a tapping game: there is only one move button ('Take 1 from both' / 'Put 1 back on both'), it stops by itself when the box is alone, and the line 'n = 9' appears on its own, so he never finds n. 5 of the 6 check items are these acts. Offer both moves (take 1 from both / put 1 back on both) so he must choose, hide n until the box is alone, and then have him type n ('The box is alone. How many is n?')."
+      ],
+      "should_fix": [
+        "Reteach 'guess, then put it back' guesses 13 and then drops the guess for take-away; keep to one idea.",
+        "I.undo and I.chk are plain picks; make the check a scene act (put n's number into the box and see both sides match)."
+      ]
+    },
+    "g6-math/area7": {
+      "scores": { "correct": 4, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 3 },
+      "pass": false,
+      "must_fix": [
+        "Parallelogram picture is broken when the slant's run is longer than the bottom (mk: b: R(Math.max(4, t[0] - 2), 13) lets o > b). Seen in we1: bottom 7, run 8 (390 px) and bottom 5, run 6 (1366): the shape is drawn as a big triangle plus a strip, not a parallelogram, the dashed height falls outside the bottom, and the '8 in' height tag is covered by the '10 in' slant tag. Use b: R(Math.max(4, t[0] + 1), 13) so the corner cut always fits inside."
+      ],
+      "should_fix": [
+        "Circle Watch me: the line 'Across is 6? Then the radius is half: 3.' comes after the 3.14 × 9 line; put it second (radius, then across-is-6, then 3.14 × 3 × 3).",
+        "I.aron (Aron 2.5 × 1.5 amos, Shemos 25:10; Shulchan 2 × 1, 25:23; Yam 10 across, Melachim I 7:23, all accurate) is written but unused.",
+        "Who's right at 1366x768: Avrumi's answer (the right one) is below the fold; he must scroll to see it (engine-wide, see notes).",
+        "Already fixed on the branch after my screens (86e88582e): base equal to slant (teach 10/10, reteach 5/5) and trapezoid top equal to height; checked in code."
+      ]
+    },
+    "g6-math/stat7": {
+      "scores": { "correct": 3, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 4 },
+      "pass": false,
+      "must_fix": [
+        "Watch me teach3 calls Dovi's 1 an outlier among 5, 7, 7, 9, 12. It is not: 1 is only 4 below 5 while the others spread over 7, and the lesson's own outAct rule (far more than the spread) would not mark it. Make the others close together so 1 is truly far, e.g. C([8, 9, 9, 10, 11, 1], ...) with lines 'The mode shows up most. 9 shows up twice.', 'The range: tallest take away shortest. 11 − 8 = 3.', 'Dovi was sick: 1. Far from all the others. An outlier.'"
+      ],
+      "should_fix": [
+        "After Dovi's column is added the range line still says 12 − 5 = 7 next to a column of 1; add one line 'With Dovi, the range is 11 − 1 = 10. One outlier stretches it.' (or say the range is for the five boys).",
+        "parsha Torah Math (pesukim counts checked, correct) and the mode/range/outlier/miss pads are written but unused."
+      ]
+    },
+    "g6-math/frac7": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 3, "words": 3, "pair": 5, "look": 4 },
+      "pass": false,
+      "must_fix": [
+        "fitAct is a tapping game: the scoop button stops at empty and 'Scoops: N' / 'Empty! N scoops' shows the answer (2 of the 6 check items). Have him type how many scoops first (hide the count), then scoop to see it.",
+        "Why lines say '3ths', '2ths', '4ths' (line 35: w * d + ' ' + d + 'ths'; line 104: full + ' ' + D + 'ths'). Use the real names: halves, thirds, fourths, fifths, sixths, eighths (e.g. '2 wholes are 6 thirds.')."
+      ],
+      "should_fix": [
+        "imp shows mixed numbers not in simplest form ('5 2/4'); keep the fraction part simplest or say why.",
+        "teach2 (mixed number × whole, 2 1/2 × 2) has no practice or check item; I.mul and I.fit are unused."
+      ]
+    },
+    "g6-math/int7a": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 4 },
+      "pass": true,
+      "must_fix": [],
+      "should_fix": [],
+      "recheck": "rev9 must-fixes fixed: coldAct days at least 3° apart (Math.abs(x - v) >= 3); add why 'Different signs: big − small = |s|. X is farther from 0, so the answer is below/above zero.'; we5 hint 'Change − to +. Then change the sign of the second number.'; Who's right stacks long lines (readable at both sizes)."
+    },
+    "g6-math/int7b": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 4 },
+      "pass": true,
+      "must_fix": [],
+      "should_fix": [],
+      "recheck": "rev9 must-fixes fixed: hook 'Multiply and divide numbers below zero.'; marks moved to left:84%, no overlap at 1366 or 390; Who's right long lines stacked."
+    }
+  },
+  "notes": "Who's right long-line layout (.cards.who.long, pv.css 613-616, added by pv.js when a line is over 14 characters) works: stacked rows, readable at 390 px; this also clears the ratio7/pct7 Who's right concern. Engine-wide should-fix: at 1366x768 the picture plus three stacked cards push the third card below the fold (area7, expr7); shrink the picture or use two columns on wide screens. Every lesson ends on its Sky Bridges level (half.js MAP: exp7 MATH.OPS.L07.03, expr7 MATH.ALG.L07.04, eq7 MATH.ALG.L07.06, frac7 MATH.FRAC.L07.01, area7 MATH.GEO.L07.01, stat7 MATH.STAT.L07.01)."
+}

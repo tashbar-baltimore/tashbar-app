@@ -1,0 +1,79 @@
+{
+  "reviewer": "fresh agent",
+  "date": "2026-12-21",
+  "round": "rev11",
+  "how": "Read every generator and act in rat8a, rat8b, simp8, eq8, ineq8 and worked the items by hand; answer checker N=300 over the 5 new pages plus the 5 re-check pages: 39146 items, bad 0. Robot play tests read from the coordinator's runs (shFX: ineq8, rat8b, simp8, eq8, exp7, frac7, eq7: 14 ok, 0 FAIL; shFRb: rat8a, frac7: ok). Looked at the hook, every Watch me / Together screen, practice and check screens at 1366x768 and 390 px.",
+  "lessons": {
+    "g7-math/rat8a": {
+      "scores": { "correct": 3, "teaches": 4, "feel": 3, "words": 3, "pair": 5, "look": 3 },
+      "pass": false,
+      "must_fix": [
+        "we1 hint is wrong for half the items: PV.nextHint 'Plus a minus number: go down.' is shown on tripAct('add') items such as −0.7 + 0.5 and −0.9 + 0.1, where the bus goes UP. Either make we1 always add a minus number (b < 0), or use the hint 'Plus a plus number: go up. Plus a minus number: go down.'",
+        "farAct is a tapping game: the runline 'Climbed 0.7 km' counts the answer while he drives to a place that is already marked on the line, so he never works out high minus low (we5, Level 2 and 1 of 6 check items). Have him type how far first (hide the 'Climbed' count), then climb to see it.",
+        "The bus's km tag covers the place labels: on the hook 'Yerushalayim 0.8 km' is hidden behind '0.8 km', and in farAct the start place (e.g. 'the top of Masada 0.1 km') is covered. Move the bus tag to the other side of the line, or drop it when a place label is at the same height.",
+        "Fraction why lines say 'In 3ths', 'In 5ths', 'In 6ths' (I.frac why: 'In ' + L + 'ths'). Use thirds, fourths, fifths, sixths, eighths, tenths (as frac7 PL now does).",
+        "we4 hint 'Change − to + the opposite.' is not a sentence. Use 'Change − to +. Then change the sign of the second number.'"
+      ],
+      "should_fix": [
+        "The '0' tick label sits under the 'sea level' tag; move the tag right of the line.",
+        "Heights are rounded (top of Masada is about 0.06 km, Ein Gedi about −0.3); say 'about' once on the hook line.",
+        "'−0.2 − (−0.3) = ?' wraps the ? to its own line at 1366; keep the question mark with the expression."
+      ]
+    },
+    "g7-math/rat8b": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 3 },
+      "pass": false,
+      "must_fix": [
+        "Labels on the water post cover each other: on the hook the post's fixed 'today 0' tag is covered by 'last year' (and says today is 0 while the hook means the water is now at −1.2 m); in teach3 and every shareAct the 'water −1.2 m' tag covers the 'dropped 1.2 m' mark at the right answer. Hide 'today 0' when a mark sits at 0 (the hook can mark 0 as 'last year' and the water as 'today −1.2 m'), and put the mark label on the other side of the post from the water tag."
+      ],
+      "should_fix": [
+        "shareAct can be solved by tapping ▼/▲ until 'In 6 years: −1.2 m' matches the mark (the hint even says 'Try a change'). Have him type the change for one year first, then show the hops.",
+        "teach3 'Try −0.3 each year: 3 hops get to −0.9. Too little.' → '3 hops get to −0.9. Not far enough.'"
+      ]
+    },
+    "g7-math/simp8": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 4 },
+      "pass": true,
+      "must_fix": [],
+      "should_fix": [
+        "sortAct fills the piles with + box / + apple counters while the table pieces stay put, so it is counting; let him tap each group on the table to move it into its pile.",
+        "At 1366 the 4n spot on the table draws its boxes on top of each other (two rows of overlapping circles).",
+        "I.like (with a minus) and I.miss are only used in Level 2 / not at all; the minus-sharing rule is taught in one worked line and then checked by one pick (I.share(true))."
+      ]
+    },
+    "g7-math/eq8": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 4 },
+      "pass": true,
+      "must_fix": [],
+      "should_fix": [
+        "teach2 'Put 3 back on both sides. 2n = 10. Not 4!' The 'Not 4!' is unclear to a weak reader; say 'Not 7 − 3.' or drop it."
+      ],
+      "recheck": "twoAct has the rev10 eq7 fix: both moves offered, n hidden until each box is alone, then typed. Seen at both sizes."
+    },
+    "g7-math/ineq8": {
+      "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 3, "pair": 5, "look": 4 },
+      "pass": false,
+      "must_fix": [
+        "The line act lets him test every one of the 13 numbers: each tap marks ✓ or ✗, so he can read the dot, the fill and the arrow off the marks without solving or using the flip (3 of the 6 check items). Allow at most 2 tests before Check (say 'Solve it. Then test 2 numbers to see if you are right.'), so the tests check his answer instead of giving it.",
+        "Lines a weak reader will stumble on: teach3 'n is times −2. Divide both sides by −2.' → 'n is multiplied by −2. Divide both sides by −2: 6 ÷ (−2) = −3.' (the −3 is never worked out now); teach2 'At least 7? Then 4 works. Fill the dot.' → 'n + 3 ≥ 7 means 7 or more. 4 + 3 = 7 works. Fill the dot.'"
+      ],
+      "should_fix": [
+        "Before an arrow is set the note reads 'Your answer: n ? 6'; say 'Your answer: set the arrow'.",
+        "I.line (which inequality does the line show) is written but unused."
+      ],
+      "minus_flip_judgment": "Yes, the line teaches the flip well: teach3 and the reteach test 0 and a number past the dot, and his own ✓/✗ marks show the answers go the other way, with a clear wrong-answer line ('You divided by a minus. Flip the sign.'). Once tests are capped, the act makes him solve and then check, which is the skill. Bag act: good, every move is his choice and n is typed."
+    },
+    "g6-math/eq7": { "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 4 }, "pass": true, "must_fix": [], "should_fix": [],
+      "recheck": "Fixed: 'Take 1 from both' and 'Put 1 on both' are both offered, with More/Fewer rows; the note shows 'n = ?' until the box is alone, then he types n." },
+    "g6-math/frac7": { "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 4 }, "pass": true, "must_fix": [],
+      "should_fix": ["fitAct hint still says 'Scoop until the cups are empty. Count the scoops.' but he now types first; say 'Each cup holds 3 scoops of 1/3. How many in 2 cups?' (per item)."],
+      "recheck": "Fixed: fitAct shows 'Scoops: ?', he types, then 'Scoop and see' plays the scoops; why lines use halves/thirds/... (PL)." },
+    "g6-math/exp7": { "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 4 }, "pass": true, "must_fix": [], "should_fix": [],
+      "recheck": "Fixed: play test passes at 390 px with misses; set B opens with a different kind (checkSet ends I.order, starts I.pow); recap reads 'build 7² → 49'." },
+    "g6-math/area7": { "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 4 }, "pass": true, "must_fix": [], "should_fix": [],
+      "recheck": "Fixed in code: mk para b = R(Math.max(4, t[0] + 1), 13), so the corner cut always fits inside the bottom." },
+    "g6-math/stat7": { "scores": { "correct": 5, "teaches": 4, "feel": 4, "words": 4, "pair": 5, "look": 4 }, "pass": true, "must_fix": [], "should_fix": [],
+      "recheck": "Fixed: teach3 data 8, 9, 9, 10, 11 with Dovi 1; 1 is now far from all the others." }
+  },
+  "notes": "Every lesson ends on its Sky Bridges level (half.js MAP: rat8a MATH.NUM.L08.01, rat8b MATH.NUM.L08.03, simp8 MATH.ALG.L08.03, eq8 MATH.ALG.L08.04, ineq8 MATH.ALG.L08.05). Same pattern to watch in every new act: if a live counter shows the answer while he taps (Climbed, Each year, test marks), make him type or commit first, then show it."
+}

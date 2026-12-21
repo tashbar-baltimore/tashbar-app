@@ -28,7 +28,7 @@
     mask: '/pics/ws-w-mask.webp', milk: '/pics/ws-w-milk.webp', belt: '/pics/ws-w-belt.webp',   /* G2 U3 */
     bag: '/pics/ws-w-bag.webp', cap: '/pics/ws-w-cap.webp', jam: '/pics/ws-w-jam.webp', cape: '/pics/ws-w-cape.webp', rake: '/pics/ws-w-rake.webp',   /* G2 U4 */
     fin: '/pics/ws-w-fin.webp', pipe: '/pics/ws-w-pipe.webp',   /* G2 U5 */
-    box: '/pics/ws-w-box.webp', fox: '/pics/ws-w-fox.webp', dog: '/pics/ws-w-dog.webp', lock: '/pics/ws-w-lock.webp', pot: '/pics/ws-w-pot.webp', cone: '/pics/ws-w-cone.webp', nose: '/pics/ws-w-nose.webp', rope: '/pics/ws-w-rope.webp',   /* G2 U6 */
+    box: '/pics/ws-w-box.webp', fox: '/pics/ws-w-fox.webp', lock: '/pics/ws-w-lock.webp', pot: '/pics/ws-w-pot.webp', cone: '/pics/ws-w-cone.webp', rope: '/pics/ws-w-rope.webp',   /* G2 U6 */
     plum: '/pics/ws-w-plum.webp', cub: '/pics/ws-w-cub.webp', mule: '/pics/ws-w-mule.webp',   /* G2 U7 */
     ice: '/pics/ws-w-ice.webp', mice: '/pics/ws-w-mice.webp', badge: '/pics/ws-w-badge.webp', cage: '/pics/ws-w-cage.webp', barge: '/pics/ws-w-barge.webp',   /* G2 U8 */
     trash: '/pics/ws-w-trash.webp', phone: '/pics/ws-w-phone.webp', sting: '/pics/ws-w-sting.webp',   /* G2 U9 */
@@ -76,7 +76,7 @@
     heron: '/pics/ws-w-heron.webp', mountain: '/pics/ws-w-mountain.webp', sandal: '/pics/ws-w-sandal.webp', barrel: '/pics/ws-w-barrel.webp', pretzel: '/pics/ws-w-pretzel.webp', nozzle: '/pics/ws-w-nozzle.webp'   /* G5 U16 */
   };
   if (!document.getElementById('wspic-css')) { var st = document.createElement('style'); st.id = 'wspic-css';
-    st.textContent = '*:has(>.wsspk){position:relative;overflow:visible}.sobin .wsspk{display:none}.wsspk{position:absolute;top:-10px;right:-10px;font-size:15px;line-height:1;padding:5px;border-radius:50%;background:#fff3d6;border:2px solid #d9c49a;cursor:pointer;z-index:2}.wscue{font-size:.7em;font-weight:600;color:#6b5a3a}.wsgap{display:inline-block;min-width:.9em;margin:0 1px;border-bottom:3px solid #e0452b;color:#e0452b;font-weight:900;text-align:center}.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
+    st.textContent = '*:has(>.wsspk){position:relative;overflow:visible}.sobin .wsspk{display:none}.wsspk{position:absolute;top:-10px;right:-10px;font-size:15px;line-height:1;padding:5px;border-radius:50%;background:#fff3d6;border:2px solid #d9c49a;cursor:pointer;z-index:2}.wscue{font-size:.7em;font-weight:600;color:#6b5a3a}.wsgap{display:inline-block;min-width:.9em;margin:0 1px;border-bottom:3px solid #e0452b;color:#e0452b;font-weight:900;text-align:center}.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(min-width:601px) and (max-height:820px){.wspic img{max-height:120px}}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
     document.head.appendChild(st); }
   /* a blanked card says its word when tapped (the sort still picks it up) */
   document.addEventListener('click', function (e) { var s = e.target && e.target.closest && e.target.closest('[data-wssay]'); if (s) { e.stopPropagation(); e.preventDefault(); if (window.STAGE) STAGE.speak(s.getAttribute('data-wssay')); } }, true);
@@ -115,7 +115,7 @@
     var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', sent: C.twins && SENT[w] ? SENT[w] : undefined,   /* a sound-alike unit always shows the sentence: the sound alone fits two spellings (WS5 review 5) */ hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
     /* BUILD IT FROM ITS PARTS (WS6 2026-12-20; opt-in cfg.build, for root and affix units, Levels 6-8): the parts of the word (cfg.say
        'con + vert') are the tiles, with 2 parts of other words; he puts the parts in order on the scene. Used in the short try and we4. */
-    var PARTS = function (w) { return SAY[w] && / \+ /.test(SAY[w]) ? SAY[w].split(':')[0].split(' + ').map(function (p) { return p.trim(); }) : null; };
+    var PARTS = function (w) { return SAY[w] && / \+ /.test(SAY[w]) ? SAY[w].replace(/\s*\([^)]*\)/g, '').split(':')[0].split(' + ').map(function (p) { return p.trim(); }) : null; };   /* a note in brackets, (two n's), is not a part */
     var partOK = function (w) { var p = PARTS(w); if (!p || p.join('') !== w) return false;   /* one part must be the pile's own root or ending (its blank): never a syllable puzzle */
       var g = G.filter(function (x) { return x.words.indexOf(w) >= 0; })[0]; if (!g || !g.blank) return false;
       var re = new RegExp('^(?:' + g.blank.replace(/^\^/, '').replace(/\$$/, '') + ')$'); return p.some(function (q) { return re.test(q); }); };

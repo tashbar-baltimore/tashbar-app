@@ -97,10 +97,19 @@ module.exports = function v2money() {
     const rr = res('v2LessonSave', K.token, SID, L, { id: a, answers: ans(0, 9).concat(ans(60, 1)) });
     if (!rr || rr.cents !== P.lessonRight || bal() !== b1 + P.lessonRight) f('items already paid must not count toward 10 in a row (got ' + JSON.stringify(rr) + ')');
     else ok('items already paid do not count toward 10 in a row (no bonus farming by reopening the lesson)'); }
+  /* LIVE-STAFF 2026-12-21: a pass the server records moves him up his ladder (the lesson never sends the Royal Road "done").
+     He passed pv3 above, which is not his next lesson: he stays on pv1. Passing pv1 (his next) moves him to pv2, with a log line. */
+  const mathDay = () => { const d = res('v2bMyDay', K.token); const m = d && d.subjects && d.subjects.find(x => x.key === 'MATH'); return m && m.lesson ? m.lesson.id : JSON.stringify(d); };
+  const beforePass = mathDay();
   const id4 = start(); tick(60000);
   const b0 = bal(); r = res('v2LessonSave', K.token, SID, L, { id: id4, answers: [], check: { set: 'A', right: 6, of: 6 } });
   if (!r || r.cents !== P.lessonPassed + P.lessonClean || bal() !== b0 + P.lessonPassed + P.lessonClean) f('passing the check on the first set with no miss pays ' + (P.lessonPassed + P.lessonClean) + 'c (got ' + JSON.stringify(r) + ')');
   else ok('passing the check pays $' + (P.lessonPassed / 100).toFixed(2) + ', and $' + (P.lessonClean / 100).toFixed(2) + ' more with no miss on the first set');
+  { const after = mathDay(), card = res('v2bBoy', 'v2m-staff', SID), row = card && card.log && card.log.find(x => x.why === 'finished Made-up Lesson 1');
+    if (beforePass !== 'made-up-pv1') f('passing a lesson that is not his next (pv3) must not move him (his next was ' + beforePass + ')');
+    else if (after !== 'made-up-pv2') f('passing his next lesson on the server must move him up: next Math lesson should be made-up-pv2 (got ' + after + ')');
+    else if (!row) f('the move up after a pass must be in his log for staff (got ' + JSON.stringify(card && card.log) + ')');
+    else ok('a pass the server records moves him up his ladder (pv1 -> pv2, in his log); a pass of another lesson does not'); }
   r = res('v2LessonSave', K.token, SID, L, { id: id4, answers: [], check: { set: 'A', right: 6, of: 6 } });
   if (!r || r.cents !== 0) f('the pass pays once per lesson (got ' + JSON.stringify(r) + ')');
   /* a pass on set B, one miss: the pass without the extra; a "pass" with 2 wrong or a 2-question check pays nothing */

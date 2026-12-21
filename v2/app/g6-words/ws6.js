@@ -4,8 +4,8 @@
    pro? can be project, product or produce, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
- places: [ { x: 36, y: 5, w: 12, h: 12, top: true }, { x: 48, y: 5, w: 12, h: 12, top: true }, { x: 60, y: 5, w: 12, h: 12, top: true } ],
- at: { x: 45, y: 25, w: 34 },
+ places: [ { x: 34, y: 5, w: 11, h: 12, top: true }, { x: 45, y: 5, w: 11, h: 12, top: true }, { x: 56, y: 5, w: 11, h: 12, top: true } ],
+ at: { x: 50, y: 80, w: 44 },
  grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 build: true,
@@ -23,7 +23,7 @@ groups: [
  { blank: 'duce', bin: 'duce: lead', tap: 'duce (lead)', tapSay: 'Tap the words spelled with duce.', words: ['produce', 'reduce', 'introduce'] }
 ],
 SENT: {
- project: 'Our science ___ is about magnets.', reject: 'The teacher will ___ an answer that is wrong.', inject: 'The nurse will ___ the medicine.', eject: 'In danger, the pilot can ___ from the plane.', object: 'A strange ___ was on the floor.', projector: 'Rebbi turned on the ___ to show the map.',
+ project: 'Our science ___ is about magnets.', reject: 'The teacher will ___ an answer that is wrong.', inject: 'The nurse will ___ the medicine.', eject: 'In danger, the pilot can ___ from the plane.', object: 'A ball is an ___ you can hold in your hand.', projector: 'Rebbi turned on the ___ to show the map.',
  conductor: 'The train ___ took our tickets.', product: 'The ___ of 3 and 4 is 12.', deduct: 'The store will ___ two dollars from the price.', aqueduct: 'Long ago, people built an ___ to carry water.', production: 'The factory raised its ___ of bikes.',
  produce: 'Our garden will ___ many tomatoes.', reduce: 'Turn off the lights to ___ the bill.', introduce: 'Let me ___ my cousin to you.'
 },
@@ -33,9 +33,9 @@ warm: [ ['audience', 'The audience clapped at the end.'], ['evidence', 'His mudd
 review: [ ['structure', 'A bridge is a strong structure.'], ['describe', 'Can you describe the new shul?'] ],
 heart: [ ['answer', 'Write the answer here.'], ['scissors', 'Cut the paper with scissors.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear ject, duct or duce?',
-hook: { label: 'Throw and lead', title: 'Roots that do things.', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
+hook: { label: 'Throw and lead', title: 'Ject means throw. Duct and duce mean lead.', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  pair: [ { text: 'A <b>projector</b> throws a picture on the wall.', pic: '/pics/black-video-projector.webp', alt: 'A black video projector' },
-         { text: 'The <b>conductor</b> leads the train.', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train engine' } ] },
+         { text: 'The garden will <b>produce</b> cucumbers.', pic: '/pics/cucumbers-growing-on-soil.webp', alt: 'Green cucumbers growing on a plant in the garden' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Our science ___ is about magnets.</p>', opts: ['projeck', 'project'], right: 1, n: 'project',
  why: 'pro + ject: <b>project</b>.', pay: 'project!' },
 teach: [

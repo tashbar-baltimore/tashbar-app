@@ -1,7 +1,8 @@
 /* v2/app/g8-words/ws10.js: Level 8 Word Study, Unit 10 (families: ant gives ance, ent gives ence, and ancy, ency). Code WS.G8.U10.
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 9
    and Level 6 Unit 12 (ant, ent). The ending sounds the same; the family word tells which: important gives importance (keep the a),
-   confident gives confidence (keep the e), urgent gives urgency. Scene: P5, the debate stage score cards (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
+   confident gives confidence (keep the e), urgent gives urgency. Scene: P5, the debate stage score cards (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js.
+   New rule: Ant words give ance: important, importance. Ent words give ence: confident, confidence. Urgent gives urgency. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  places: [ { x: 36, y: 5, w: 12, h: 12, top: true }, { x: 48, y: 5, w: 12, h: 12, top: true }, { x: 60, y: 5, w: 12, h: 12, top: true } ],

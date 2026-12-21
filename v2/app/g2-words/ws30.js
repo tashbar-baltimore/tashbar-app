@@ -71,7 +71,7 @@ WSU({
 "dinner": "We eat ___ at six.",
 "doctor": "The ___ checks my ears.",
 "market": "We get fruit at the ___.",
-"hairy": "The dog is big and ___."
+"hairy": "The bear is big and ___."
 },
 "CLUE": {
 "market": "a place to buy food",

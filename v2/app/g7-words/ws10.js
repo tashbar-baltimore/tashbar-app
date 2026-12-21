@@ -12,7 +12,7 @@ cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 todayPair: true,
-id: 'g7-ws10', skill: 'I can choose than or then, lose or loose.', builds: 'Unit 9: affect, effect, accept, except', teams: 'th|oo|ie|ui',
+id: 'g7-ws10', skill: 'I can choose than or then, lose or loose, quiet or quite.', builds: 'Unit 9: affect, effect, accept, except', teams: 'th|oo|ie|ui',
 say: { lose: 'lose: one o, says looz', losing: 'losing: lose, drop the e, add ing', loosen: 'loosen: loose, make it less tight', loosened: 'loosened: made less tight',
  loose: 'loose: two o’s, says looss, not tight', looser: 'looser: less tight', quiet: 'qui · et: two parts, no noise', quieter: 'qui · et · er: with less noise',
  than: 'than: with a, to compare', then: 'then: with e, next', quite: 'quite: one part, it means very',
@@ -20,11 +20,11 @@ say: { lose: 'lose: one o, says looz', losing: 'losing: lose, drop the e, add in
 groups: [
  { bin: 'actions', tap: 'an action', tapSay: 'Tap the action words.', words: ['lose', 'losing', 'loosen', 'loosened'] },
  { bin: 'describing words', tap: 'a describing word', tapSay: 'Tap the describing words.', words: ['loose', 'looser', 'quiet', 'quieter'] },
- { bin: 'small words: compare, next, very', tap: 'a small word', tapSay: 'Tap the small look-alike words.', words: ['than', 'then', 'quite'] }
+ { bin: 'small words', tap: 'a small word', tapSay: 'Tap the small words.', words: ['than', 'then', 'quite'] }
 ],
 SENT: {
  lose: 'Hold the map so you do not ___ it.', losing: 'Our team is ___ by one point.', loosen: 'Please ___ the tight knot.', loosened: 'He ___ his tie after the wedding.',
- loose: 'My front tooth is ___.', looser: 'This belt is too tight. I need it ___.', quiet: 'Be ___ in the library.', quieter: 'The room got ___ when the rebbe came in.',
+ loose: 'My front tooth is ___.', looser: 'My new belt is ___ than my old one.', quiet: 'Be ___ in the library.', quieter: 'The room was loud. Now it is ___ than before.',
  than: 'Dovid is taller ___ Eli.', then: 'First we daven, ___ we eat.', quite: 'The test was ___ easy.'
 },
 CLUE: { loosen: 'to make less tight', then: 'next, after that', than: 'a word to compare two things', quite: 'very or really', losing: 'not winning', quieter: 'with less noise' },
@@ -40,9 +40,9 @@ hook: { label: 'Look-alike words', title: 'Lose or loose?', pic: '/pics/ws6-sc-l
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The board on the bench is ___.</p>', opts: ['lose', 'loose'], right: 1, n: 'oo',
  why: 'Not tight: <b>loose</b>, two o’s.', pay: 'loose!' },
 teach: [
- { label: 'than, then', title: 'Watch me use <em>than</em>.', parts: ['th', 'a', 'n'], notes: ['<b>Than</b> compares: taller than.', '<b>Then</b> with e tells when: next.', 'Compare? Use a.'], end: 'Dovid is taller than Eli. Then we ate.' },
- { label: 'lose, loose', title: 'Now <em>lose</em> and <em>loose</em>.', parts: ['lo', 'se'], notes: ['<b>Lose</b> has one o: not keep.', '<b>Loose</b> has two o’s: not tight.'], end: 'Do not lose the loose button.' },
- { label: 'quiet, quite', title: 'Now <em>quiet</em> and <em>quite</em>.', parts: ['qui', 'et'], notes: ['<b>Quiet</b> has two parts: qui, et.', '<b>Quite</b> has one part. It means very.'], end: 'The room was quite quiet.' }
+ { label: 'than, then', title: 'Watch me use <em>than</em>.', parts: ['th', 'a', 'n'], notes: ['<b>Than</b> is a small word. It compares.', '<b>Then</b> is a small word. It tells when.', 'Compare? Use a.'], end: 'Dovid is taller than Eli. Then we ate.', we: { w: 'then', hint: 'It tells when. Spell it with e.' } },
+ { label: 'lose, loose', title: 'Now <em>lose</em> and <em>loose</em>.', parts: ['lo', 'se'], notes: ['<b>Lose</b> is an action. One o.', '<b>Loose</b> describes: not tight. Two o’s.'], end: 'Do not lose the loose button.' },
+ { label: 'quiet, quite', title: 'Now <em>quiet</em> and <em>quite</em>.', parts: ['qui', 'et'], notes: ['<b>Quiet</b> describes: no noise. Two parts.', '<b>Quite</b> is a small word. It means very.'], end: 'The room was quite quiet.' }
 ],
 who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="spsent">First we daven, ___ we eat.</p>',
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'then' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'than' } ], right: 0, c: 'thenn',

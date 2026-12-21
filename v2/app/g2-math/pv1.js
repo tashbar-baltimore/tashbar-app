@@ -17,7 +17,7 @@
   var build = function (p, say, o) { o = o || {}; return Y2.build({ n: p[3], say: say, short: 'build ' + p[3], why: o.why || pl(p[0], 0) + ', ' + pl(p[1], 1) + ', ' + pl(p[2], 2) + ': <b>' + p[3] + '</b>.' }); };
   var I = {
     parts: function () { var p = num(0); return build(p, 'Build ' + pl(p[0], 0) + ', ' + pl(p[1], 1) + ', ' + pl(p[2], 2) + '.'); },
-    zero: function () { var p = num(1); return build(p, 'Build ' + pl(p[0], 0) + ' and ' + pl(p[2], 2) + '.', { why: pl(p[0], 0) + ', 0 tens, ' + pl(p[2], 2) + ': <b>' + p[3] + '</b>. The 0 holds the tens place.' }); },
+    zero: function () { var p = num(1); return build(p, 'Build ' + pl(p[0], 0) + ' and ' + pl(p[2], 2) + '.', { why: pl(p[0], 0) + ', 0 tens, ' + pl(p[2], 2) + ': <b>' + p[3] + '</b>. The 0 shows no tens.' }); },
     unsaid: function () { var p = num(2); return build(p, 'Build ' + pl(p[0], 0) + ' and ' + pl(p[1], 1) + '.', { why: pl(p[0], 0) + ', ' + pl(p[1], 1) + ', 0 ones: <b>' + p[3] + '</b>.' }); },
     mixed: function () { var p = num(0); return build(p, 'Build ' + pl(p[2], 2) + ', ' + pl(p[0], 0) + ', ' + pl(p[1], 1) + '.', { why: 'Hundreds first: <b>' + p[3] + '</b>.' }); },
     /* what a digit is worth: read it off the bins */
@@ -27,7 +27,7 @@
     /* the usual mistake: 4 hundreds and 7 ones written 47 */
     oops: function () { var p = num(1), bad = p[0] * 10 + p[2], nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
       return { kind: 'pick', say: nm + ' built ' + pl(p[0], 0) + ' and ' + pl(p[2], 2) + '. He wrote ' + bad + '. What went wrong?', show: '<div class="num" style="text-align:center">' + bad + ' ?</div>',
-        opts: ['He left out the 0 in ' + p[3] + '.', 'He wrote ' + p[2] + ' hundreds and ' + p[0] + ' ones.', 'He added ' + p[0] + ' + ' + p[2] + ' = ' + (p[0] + p[2]) + '.'], right: 0, n: 'the 0', short: 'oops ' + p[3],
+        opts: ['He left out the 0 in ' + p[3] + '.', 'He wrote the ' + p[2] + ' before the ' + p[0] + '.', 'He forgot the ' + p[0] + ' hundreds.'], right: 0, n: 'the 0', short: 'oops ' + p[3],
         keepDraw: function () { Y2.mat({ rows: [[p[0], 0, p[2]], null], glow: [1], labels: ['the yard'] }); },
         why: 'The tens bin is empty: write 0 there. <b>' + p[3] + '</b>, not ' + bad + '.' }; }
   };
@@ -50,7 +50,8 @@
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
     Y2.demo(sc, 'Watch me build <em>253</em>.', [{ rows: [[0, 0, 0], null], labels: ['the yard'], line: '2 hundreds, 5 tens, 3 ones.' }, { rows: [[2, 0, 0], null], labels: ['the yard'], line: '2 blocks: 200.' },
       { rows: [[2, 5, 0], null], labels: ['the yard'], line: '5 stacks: 50.' }, { rows: [[2, 5, 3], null], labels: ['the yard'], line: '3 stones: 3.' },
-      { rows: [[2, 5, 3], null], labels: ['253'], line: '2, 5, 3: <b>253</b>.' }]);
+      { rows: [[2, 5, 3], null], labels: ['253'], line: '2, 5, 3: <b>253</b>.' },
+      { rows: [[2, 5, 3], null], glow: [1], labels: ['253'], line: 'The 5 is in the tens bin. It is worth <b>50</b>.' }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = build([4, 1, 6, 416], 'Build 4 hundreds, 1 ten, 6 ones.'); PV.nextHint = ['Tap + 100 four times.', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
@@ -65,7 +66,7 @@
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, Y2): he built it in the bins; now a place chart: each digit in its place. */
   var reteach = function (sc, back) { var p = num(R(0, 1)), td = 'style="border:2px solid #c9b48e;padding:6px 14px;text-align:center;font-size:26px;font-weight:800"';
     var chart = '<table style="border-collapse:collapse;margin:8px auto;background:#fffdf5"><tr><th ' + td + '>hundreds</th><th ' + td + '>tens</th><th ' + td + '>ones</th></tr><tr><td ' + td + '>' + p[0] + '</td><td ' + td + '>' + p[1] + '</td><td ' + td + '>' + p[2] + '</td></tr></table>';
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: a chart!') + '<p class="hline">Each digit sits in its place.</p>');
+    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>. Another way: a chart!') + '<p class="hline">Each digit sits in its place.</p>');
     PV.next('Show me', function () { PV.nextHint = ['Read the digits left to right.', false];
       PV.ask(sc, { kind: 'pad', n: p[3], max: 3, say: 'Write the number.', show: chart, short: 'chart ' + p[3], why: p[0] + ' hundreds, ' + p[1] + ' tens, ' + p[2] + ' ones: <b>' + p[3] + '</b>.' }, 'learn', back); });
   };
