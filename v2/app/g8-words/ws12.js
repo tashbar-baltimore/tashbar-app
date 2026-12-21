@@ -22,12 +22,12 @@ say: { hoping: 'hope + ing: drop the e', writing: 'write + ing: drop the e', arr
 groups: [
  { blank: 'ing$|al$', bin: 'drop the e', tap: 'drop the e', tapSay: 'Tap the words that dropped the e.', words: ['hoping', 'writing', 'arrival', 'using'] },
  { blank: 'e(?=ful$|ment$|able$|ly$)', bin: 'keep the e', tap: 'keep the e', tapSay: 'Tap the words that kept the e.', words: ['hopeful', 'statement', 'noticeable', 'lonely'] },
- { blank: '(.)\\1(?=ed$|ing$)', bin: 'double the last letter', tap: 'double', tapSay: 'Tap the words that doubled the last letter.', words: ['committed', 'preferred', 'beginning', 'regretted'] },
+ { blank: '(.)\\1(?=ed$|ing$)', bin: 'double it', tap: 'double', tapSay: 'Tap the words that doubled the last letter.', words: ['committed', 'preferred', 'beginning', 'regretted'] },
  { blank: 'i(?=ness$|ed$|ly$)', bin: 'y to i', tap: 'y to i', tapSay: 'Tap the words where y changed to i.', words: ['happiness', 'carried', 'easily', 'studied'] }
 ],
 SENT: {
  hoping: 'I am ___ for snow tomorrow.', writing: 'He is ___ a letter to Zeidy.', arrival: 'We waited for the ___ of the train.', using: 'He is ___ a red pen to fix his work.',
- hopeful: 'The team is ___ that it will win.', statement: 'Read the ___ and say if it is true.', noticeable: 'The stain on his shirt was very ___.', lonely: 'The new boy felt ___ on his first day.',
+ hopeful: 'He felt ___ that the test would go well.', statement: 'Read the ___ and say if it is true.', noticeable: 'The stain on his shirt was very ___.', lonely: 'He sat all by himself and felt ___.',
  committed: 'He ___ to learning every day, and he kept his word.', preferred: 'He ___ apples to pears.', beginning: 'This is the ___ of the story.', regretted: 'He ___ saying the unkind words.',
  happiness: 'Shabbos fills our home with ___.', carried: 'He ___ the heavy box up the stairs.', easily: 'He finished the puzzle ___.', studied: 'We ___ hard for the test.'
 },
@@ -38,14 +38,14 @@ review: [ ['confidence', 'He spoke with confidence.'], ['laboratory', 'The scien
 heart: [ ['argument', 'Argue drops the e: argument.'], ['truly', 'True drops the e: truly.'] ],
 sortSay: 'Sort by the rule.', sortHint: 'Tap 🔊. Drop the e, keep the e, double, or y to i?',
 hook: { label: 'The ending rules', title: 'Four rules for adding an ending.', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
- pair: [ { text: 'Yoni is <b>writing</b>: write drops the e.', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni writes on his notepad' },
-         { text: 'Gavriel <b>studied</b> the page: study changes y to i.', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel holds his clipboard' } ] },
+ pair: [ { text: 'Yoni is <b>using</b> his notepad: use drops the e.', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni holds his notepad' },
+         { text: 'Gavriel <b>carried</b> his clipboard: carry changes y to i.', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel holds his clipboard' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">This is the ___ of the story.</p>', opts: ['begining', 'beginning'], right: 1, n: 'nn',
  why: 'Be-GIN: the end is loud and short, so double the n. <b>beginning</b>.', pay: 'beginning!' },
 teach: [
  { label: 'drop e', title: 'Watch me spell <em>hoping</em>.', parts: ['hop', 'ing'], notes: ['Hope + ing.', 'Ing starts with a vowel: <b>drop the e</b>.'], end: 'hope + ing: hoping.' },
- { label: 'keep e', title: 'Now <em>hopeful</em>.', parts: ['hope', 'ful'], notes: ['Hope + ful.', 'Ful starts with a consonant: <b>keep the e</b>.'], end: 'hope + ful: hopeful.' },
- { label: 'double', title: 'Now <em>preferred</em>.', parts: ['pre', 'ferr', 'ed'], notes: ['Pre-FER: the end is loud.', 'One vowel, one consonant: <b>double</b> the r.'], end: 'prefer + r + ed: preferred.' },
+ { label: 'keep e', title: 'Now <em>hopeful</em>.', parts: ['hope', 'ful'], notes: ['Hope + ful.', 'Ful starts with a consonant: <b>keep the e</b>.', 'Notice + able: keep the e, so the c says s.'], end: 'hope + ful: hopeful.', we: { w: 'statement', hint: 'Ment starts with a consonant. Keep the e.' } },
+ { label: 'double', title: 'Now <em>preferred</em>.', parts: ['pre', 'ferr', 'ed'], notes: ['Pre-FER: the end is loud.', 'One vowel, one consonant: <b>double</b> the r.'], end: 'prefer + r + ed: preferred.', we: { w: 'regretted', hint: 'Re-GRET: the end is loud. Double the t.' } },
  { label: 'y to i', title: 'Now <em>happiness</em>.', parts: ['hap', 'pi', 'ness'], notes: ['Happy + ness.', 'A consonant before y: <b>change y to i</b>.'], end: 'happy + ness: happiness.' }
 ],
 reteach: { way: 'The four rule cards', teach: [

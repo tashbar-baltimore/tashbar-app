@@ -6,7 +6,7 @@
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard with blank lines, cookies and muffins',
  places: [ { x: 45, y: 5, w: 12, h: 12, top: true }, { x: 58.5, y: 5, w: 12, h: 12, top: true }, { x: 72, y: 5, w: 12, h: 12, top: true } ],
- at: { x: 58.5, y: 24, w: 24 },
+ at: { x: 58.5, y: 14, w: 24 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[18,94],[84,94],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 build: true,

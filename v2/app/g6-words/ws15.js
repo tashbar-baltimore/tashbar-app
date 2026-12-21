@@ -1,7 +1,6 @@
 /* v2/app/g6-words/ws15.js: Level 6 Word Study, Unit 15 (drop the silent e or keep it). Code WS.G6.U15.
    SOURCE: seat 1L3, in her Words Book 5 unit shape (docs/v2-all/pieces/words-678.md); builds on Unit 14 (ment, ity and ship).
-   New rule: before an ending that starts with a vowel (ing, able), drop the e: hope, hoping. Before an ending that starts with a
-   consonant (ful, ment, less, ly, ty), keep it: careful. After a soft c or g, keep the e before able so the c or g stays soft: noticeable.
+   New rule: Ending starts with a vowel: drop the e (hoping). Ending starts with a consonant: keep the e (careful). Soft c or g before able: keep the e (noticeable).
    The sort hides the ending: he hears car? and picks drop, keep or soft c or g. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
@@ -19,18 +18,18 @@ say: { hoping: 'hope, drop the e, + ing', making: 'make, drop the e, + ing', wri
  creative: 'cre + ative', imaginative: 'im + ag + in + ative', agreement: 'a + gree + ment', ability: 'a + bil + i + ty' },
 groups: [
  { blank: 'ing$', bin: 'drop the e', tap: 'dropped the e', tapSay: 'Tap the words that dropped the e.', words: ['hoping', 'making', 'writing', 'closing', 'sharing', 'smiling'] },
- { blank: 'e(ful|ment|less|ly|ty)$', bin: 'keep the e', tap: 'kept the e', tapSay: 'Tap the words with a consonant ending.', words: ['careful', 'basement', 'useless', 'lovely', 'statement', 'safety'] },
+ { blank: 'e(ful|ment|less|ly|ty)$', bin: 'consonant ending: keep', tap: 'consonant ending', tapSay: 'Tap the words with a consonant ending.', words: ['careful', 'basement', 'useless', 'lovely', 'statement', 'safety'] },
  { blank: 'eable$', bin: 'soft c or g: keep', tap: 'soft c or g', tapSay: 'Tap the soft c or g words.', words: ['noticeable', 'manageable', 'changeable', 'replaceable'] }
 ],
 SENT: {
- hoping: 'I am ___ for snow tomorrow.', making: 'Bubby is ___ soup.', writing: 'He is ___ a letter to Zeidy.', closing: 'The store is ___ early today.', sharing: 'Thank you for ___ your snack.', smiling: 'The baby is ___ at me.',
+ hoping: 'I am ___ for snow tomorrow.', making: 'Bubby is ___ soup in a big pot.', writing: 'He is ___ a letter to Zeidy.', closing: 'The store is ___ early today.', sharing: 'Thank you for ___ your snack.', smiling: 'The baby is ___ at me.',
  careful: 'Be ___ with the hot tray.', basement: 'We keep old toys in the ___.', useless: 'A broken pen is ___.', lovely: 'What a ___ day for a walk!', statement: 'Read the ___ and say if it is true.', safety: 'Wear a helmet for ___.',
- noticeable: 'The stain on his shirt was very ___.', manageable: 'The homework was long but ___.', changeable: 'The weather in spring is ___.', replaceable: 'A lost pencil is easy to replace. It is ___.'
+ noticeable: 'The stain on his shirt was very ___.', manageable: 'The homework was long but ___.', changeable: 'The weather is ___: sun, then rain, then sun.', replaceable: 'A lost pencil is easy to replace. It is ___.'
 },
 CLUE: { useless: 'no good for anything', safety: 'being kept safe from harm', noticeable: 'easy to see', changeable: 'it changes a lot', basement: 'the room under a house', careful: 'paying close attention so nothing goes wrong' },
 RHY: [ ['taking', ['making', 'baking'], ['take', 'writing']], ['biting', ['writing', 'lighting'], ['bite', 'closing']], ['hoping', ['coping', 'roping'], ['hope', 'closing']] ],
-warm: [ ['creative', 'He made a creative card for Bubby.'], ['imaginative', 'He told an imaginative story.'] ],
-review: [ ['agreement', 'The boys came to an agreement.'], ['ability', 'He has the ability to swim far.'] ],
+warm: [ ['agreement', 'The boys came to an agreement.'], ['ability', 'He has the ability to swim far.'] ],
+review: [ ['creative', 'He made a creative card for Bubby.'], ['imaginative', 'He told an imaginative story.'] ],
 heart: [ ['necessary', 'A coat is necessary in the snow.'], ['library', 'We borrow books from the library.'] ],
 sortSay: 'Sort by what the e did.', sortHint: 'Tap 🔊. Does the ending start with a vowel? Is the c or g soft?',
 hook: { label: 'Silent e', title: 'Drop the e or keep it?', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
@@ -39,9 +38,9 @@ hook: { label: 'Silent e', title: 'Drop the e or keep it?', pic: '/pics/ws6-sc-p
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The stain on his shirt was very ___.</p>', opts: ['noticable', 'noticeable'], right: 1, n: 'noticeable',
  why: 'notice + able: the soft c keeps its e. <b>noticeable</b>.', pay: 'noticeable!' },
 teach: [
- { label: 'drop', title: 'Watch me spell <em>hoping</em>.', parts: ['hop', 'ing'], notes: ['Ing starts with a vowel.', 'Drop the e of hope. Add <b>ing</b>.'], end: 'hope, drop the e, + ing: hoping.' },
- { label: 'keep', title: 'Now <em>careful</em>.', parts: ['care', 'ful'], notes: ['Ful starts with a consonant.', 'Keep the e. Add <b>ful</b>.'], end: 'care + ful: careful.' },
- { label: 'soft', title: 'Now <em>changeable</em>.', parts: ['change', 'able'], notes: ['Change has a soft g.', 'Keep the e, so the g stays soft.'], end: 'change + able: changeable.' }
+ { label: 'drop', title: 'Watch me spell <em>hoping</em>.', parts: ['hop', 'ing'], notes: ['Ing starts with a vowel.', 'Drop the e of hope. Add <b>ing</b>.'], end: 'hope, drop the e, + ing: hoping.', we: { w: 'smiling', hint: 'Ing starts with a vowel. Drop the e.' } },
+ { label: 'keep', title: 'Now <em>careful</em>.', parts: ['care', 'ful'], notes: ['Ful starts with a consonant.', 'Keep the e. Add <b>ful</b>.'], end: 'care + ful: careful.', we: { w: 'useless', hint: 'Less starts with a consonant. Keep the e.' } },
+ { label: 'soft', title: 'Now <em>changeable</em>.', parts: ['change', 'able'], notes: ['Change has a soft g.', 'Keep the e, so the g stays soft.'], end: 'change + able: changeable.', we: { w: 'noticeable', hint: 'Notice has a soft c. Keep the e.' } }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">A broken pen is ___.</p>',
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'usless' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'useless' } ], right: 1, c: 'useles',
