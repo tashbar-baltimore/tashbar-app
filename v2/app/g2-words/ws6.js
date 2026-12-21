@@ -38,7 +38,7 @@ WSU({
 "box": "The game came in a big ___.",
 "dog": "Ron has a pet ___ that barks.",
 "cone": "A pine tree drops a ___.",
-"rope": "Grab the ___ and tug.",
+"rope": "Tie the box with a ___.",
 "lock": "Bob will ___ the gate.",
 "nose": "A dog has a wet ___.",
 "fox": "A red ___ ran into its den.",

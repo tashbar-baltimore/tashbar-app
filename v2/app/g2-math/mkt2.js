@@ -1,0 +1,107 @@
+/* v2/app/g2-math/mkt2.js: the world of the Grade 2 measurement unit (money1-2, len1-2, time1, cap1, data1, geo1; seat L-23, 2026-12-21).
+   Market Street (the world of the game Market Street): Eli's fruit stall on the street at sunset. Everything he measures, counts or pays
+   is on the stall's counter in the scene.
+   Art: scene mkt-street-evening, coins g2m-coin-* (through PV.coin), all from the library. Nothing ordered for the coin lessons.
+   M2.count(o)  the act: coins lie on the counter; he moves them to the till biggest first (a smaller coin while a bigger one is left
+                is refused with a reason), then types how much. o = { coins, tags (the running count, for Watch me / Together), say, short, why }
+   M2.pay(o)    the act: tap coins from the bank onto the counter, tap one on the counter to take it back, Done.
+                o = { n (the amount), fewest, price (change: count up from the price to 100; then he types the change), tags, say, short, why }
+   M2.coins(o)  draws coins on the counter: o = { left: coins, till: coins, run (a line under the till), label }
+   M2.demo(sc, title, steps) a Watch me: steps { left, till, run, line } (coins on the counter) or { html, line } (a ruler or a clock in the card). */
+(function () {
+  var $ = function (q) { return document.querySelector(q); }, $$ = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+  var M2 = window.M2 = {}, CV = PV.CV, ORD = ['q', 'd', 'n', 'p'], SZ = { q: 1, n: .86, p: .78, d: .72 };
+  M2.SCENE = { pic: '/pics/mkt-street-evening.webp', alt: 'Market Street at sunset: shop windows glow and lamps are lit', work: true };
+  M2.END = { pic: '/pics/mkt-street-evening.webp', alt: 'Market Street at sunset with a wagon of challos and flowers' };
+  var css = function () { if ($('#m2css')) return; var s = document.createElement('style'); s.id = 'm2css'; s.textContent =
+    '.m2-back{position:absolute;left:3%;right:3%;top:24%;bottom:3%;background:linear-gradient(#c79a5e,#a8784a);border:3px solid #6e4a26;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.3)}' +
+    '.m2-till{position:absolute;top:28%;bottom:6%;border:3px dashed #fff3d6;border-radius:12px;background:rgba(255,243,214,.18)}' +
+    '.m2-lb{position:absolute;transform:translateX(-50%);font:900 clamp(11px,1.4vw,17px)/1 system-ui,sans-serif;color:#fff8e8;text-shadow:0 1px 2px #000;white-space:nowrap;pointer-events:none}' +
+    '.m2-run{position:absolute;transform:translateX(-50%);font:900 clamp(13px,2vw,24px)/1.1 system-ui,sans-serif;color:#7a3e00;background:#ffe6a8;border-radius:8px;padding:2px 8px;white-space:nowrap;pointer-events:none}' +
+    '#pvspots .coin{position:absolute;padding:0}#pvspots .coin span{font-size:clamp(10px,1.3vw,15px);line-height:1.4;bottom:-.9em;padding:0 4px}#pvspots .coin.new{animation:m2in .3s ease-out}' +
+    '@media (max-width:600px){#rl2,.m2r{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:calc(100vw - 44px)}#rl2>svg.ruler,.m2r>svg.ruler{min-width:600px}}' +
+    '@keyframes m2in{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}';
+    document.head.appendChild(s); };
+  var host = function () { if (!$('#pvspots')) PV.scenePieces({ slots: [], pieces: ['/pics/kabc-pic-apple.webp'] }, { n: 0, gone: {}, tap: '' }); css(); if ($('#pvsc')) $('#pvsc').classList.add('asking'); return $('#pvspots'); };
+  css();
+  /* a ruler (PV.ruler) that a phone can read: at most 600px squeezed, it scrolls sideways */
+  M2.ruler = function (s, n, o) { return '<div class="m2r">' + PV.ruler(s, n, o || {}) + '</div>'; };
+  var sort = function (cs) { return cs.slice().sort(function (a, b) { return ORD.indexOf(a) - ORD.indexOf(b); }); };
+  M2.sort = sort;
+  M2.run = function (cs, from) { var t = from || 0; return (from != null ? [from] : []).concat((from != null ? cs : sort(cs)).map(function (c) { t += CV[c]; return t; })).join(' → '); };
+  /* lay coins out in a zone: rows of k; returns html */
+  var lay = function (cs, x, w, top, H, u, attr, fresh) { var k = Math.max(1, Math.floor(w / (u * 1.12))), rows = Math.ceil(cs.length / k), gy = Math.min(u * 1.3, (H * .9 - top) / Math.max(rows, 1));
+    return cs.map(function (c, i) { var s = u * SZ[c], cx = x + (i % k + .5) * (w / Math.min(k, cs.length || 1)), cy = top + Math.floor(i / k) * gy + u * .55;
+      return PV.coin(c, (attr ? attr(i) : 'tabindex="-1"') + ' style="width:' + s + 'px;height:' + s + 'px;left:' + (cx - s / 2) + 'px;top:' + (cy - s / 2) + 'px"').replace('class="coin', 'class="coin' + (fresh === i ? ' new' : '')); }).join(''); };
+  /* o = { left, till, run, label, tapLeft, tapTill, fresh } */
+  M2.coins = function (o) { var h = host(), W = h.clientWidth || 600, H = h.clientHeight || 340, L = o.left || [], T = o.till || [];
+    var n = Math.max(L.length, T.length, 4), u = Math.max(28, Math.min(H * .28, W * .5 / Math.min(n, 4) / 1.06, 72)), top = H * .34;
+    var xl = W * .05, wl = W * .5, xt = W * .58, wt = W * .37;
+    var out = '<div class="m2-back"></div><div class="m2-till" style="left:' + xt + 'px;width:' + wt + 'px"></div>' +
+      '<span class="m2-lb" style="left:' + (xl + wl / 2) + 'px;top:' + (H * .27) + 'px">' + (o.label || 'the counter') + '</span><span class="m2-lb" style="left:' + (xt + wt / 2) + 'px;top:' + (H * .27) + 'px">' + (o.tillLabel || 'the till') + '</span>';
+    out += lay(L, xl, wl, top, H, u, o.tapLeft ? function (i) { return 'data-m2l="' + i + '"'; } : null);
+    out += lay(T, xt, wt, top, H, u * .9, o.tapTill ? function (i) { return 'data-m2t="' + i + '"'; } : null, o.fresh);
+    if (o.run) out += '<span class="m2-run" style="left:' + (String(o.run).length > 14 ? W / 2 : xt + wt / 2) + 'px;top:' + (H * .84) + 'px">' + o.run + '</span>';
+    h.innerHTML = out; };
+  var padHtml = function (q) { return '<div class="runline" id="rl"></div><p class="hline" id="m2q" style="font-size:24px;font-weight:800" hidden>' + q + '</p><div id="m2p" hidden></div>'; };
+  var type = function (v) { String(v).split('').forEach(function (d) { $('#m2p [data-k="' + d + '"]').click(); }); $('#m2p [data-k="ck"]').click(); };
+  var tone = function (k) { STAGE.tone([[520 + k * 40, .05, .08, 'triangle']]); };
+  /* COUNT the coins: biggest first into the till, then type how much */
+  M2.count = function (o) { var cs = o.coins.slice(), n = PV.csum(cs);
+    var it = { kind: 'scene', act: true, drawn: 1, mode: 'mkt-count', n: n, say: o.say || 'How much money? Biggest coin first.', short: o.short, why: o.why || 'Biggest first: ' + M2.run(cs) + '. <b>' + n + '¢</b>.' };
+    it.draw = function (sc, head, finish, quiet) { var L = cs.slice(), T = [], fresh = null;
+      PV.show(sc, head + STAGE.say(it.say) + padHtml('How much money?'));
+      var draw = function () { M2.coins({ left: L, till: T, tapLeft: true, run: o.tags && T.length ? M2.run(T) + '¢' : '', fresh: fresh });
+        $$('[data-m2l]').forEach(function (b) { b.onclick = function () { var c = L[+b.dataset.m2l], big = sort(L)[0];
+          if (CV[c] < CV[big]) { PV.info('Take the ' + PV.CN[big] + ' first. It is worth more.'); return; }
+          L.splice(+b.dataset.m2l, 1); T.push(c); fresh = T.length - 1; tone(T.length); draw();
+          if (!L.length) { $('#m2q').hidden = false; $('#m2p').hidden = false; PV.pad($('#m2p'), function (v, el) { finish(v === n, v, el, it.why); }, 3); } }; }); };
+      draw(); };
+    it.auto = function (wrong) { sort(cs).forEach(function (c) { var i = -1; $$('[data-m2l]').some(function (b) { var ok = b.classList.contains('c-' + c); if (ok) i = b; return ok; }); if (i !== -1) i.click(); }); type(wrong ? n + 1 : n); };
+    return it; };
+  /* PAY: make an amount (or the change from $1, counting up from the price) */
+  M2.pay = function (o) { var n = o.n, pr = o.price, ch = pr != null;
+    var it = { kind: 'scene', act: true, drawn: 1, mode: 'mkt-pay', n: n, say: o.say, short: o.short, why: o.why };
+    it.draw = function (sc, head, finish, quiet) { var T = [], fresh = null, done = false;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="bank" style="display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 16px">' + ORD.map(function (c) { return PV.coin(c, 'data-m2b="' + c + '"'); }).join('') +
+        '<button class="trade" id="m2dn" style="font-size:20px;padding:10px 18px">Done</button></div>' + padHtml('How much change?'));
+      var draw = function () { var t = PV.csum(T);
+        M2.coins({ left: [], till: T, tapTill: !done, label: ch ? 'the price: ' + pr + '¢' : (o.tags ? 'make ' + n + '¢' : ''), tillLabel: ch ? 'the change' : 'the counter',
+          run: ch ? (o.tags || T.length ? M2.run(T, pr) + '¢' : '') : (o.tags && T.length ? t + '¢' : ''), fresh: fresh });
+        $$('[data-m2t]').forEach(function (b) { b.onclick = function () { T.splice(+b.dataset.m2t, 1); fresh = null; draw(); }; }); };
+      $$('[data-m2b]').forEach(function (b) { b.onclick = function () { if (done || T.length >= 12) return; T.push(b.dataset.m2b); if (!ch) T = sort(T); fresh = T.lastIndexOf(b.dataset.m2b); tone(T.length); draw(); }; });
+      $('#m2dn').onclick = function () { if (done) return; var t = PV.csum(T);
+        if (ch && pr + t !== 100) { if (!quiet && pr + t > 100) { PV.info('That goes past 100¢. Take a coin back.'); return; } if (!quiet) { PV.info('Count up to 100¢. You are at ' + (pr + t) + '¢.'); return; } }
+        if (!ch && o.fewest && t === n && T.length > PV.fewest(n).length && !quiet) { PV.info('Right amount! Can you use fewer coins?'); return; }
+        if (!ch) { it.res = 'Your coins make ' + t + '¢.'; finish(t === n && (!o.fewest || T.length === PV.fewest(n).length), T.join(''), $('#m2dn'), it.why); return; }
+        done = true; draw(); $('#m2dn').hidden = true; $('#m2q').hidden = false; $('#m2p').hidden = false; PV.pad($('#m2p'), function (v, el) { finish(v === n, v, el, it.why); }, 3); };
+      draw(); };
+    it.auto = function (wrong) { var cs = ch ? M2.up(pr) : PV.fewest(n); if (wrong && !ch) cs = cs.concat(['p']);
+      cs.forEach(function (c) { $('[data-m2b="' + c + '"]').click(); }); $('#m2dn').click(); if (ch) type(wrong ? n + 1 : n); };
+    return it; };
+  /* HOW MUCH LONGER, as an act: o = { a (red), b (blue), cm, say, short, why }: stretch blue (+ 1 / − 1) until it is as long as red, Done, then type how much longer red is */
+  M2.longer = function (o) { var a = o.a, b = o.b, u = o.cm ? 'cm' : 'inch', us = o.cm ? 'cm' : 'inches';
+    var it = { kind: 'scene', act: true, drawn: 1, mode: 'mkt-longer', n: a - b, say: o.say, short: o.short, why: o.why };
+    it.draw = function (sc, head, finish, quiet) { var L = b, done = false;
+      PV.show(sc, head + STAGE.say(it.say) + M2.ruler(0, a, { cm: o.cm }) + '<div id="m2b"></div><div class="hopbtns"><button class="trade" id="m2m">− 1 ' + u + '</button><button class="trade" id="m2pl">+ 1 ' + u + '</button>' +
+        '<button class="trade" id="m2dn">Done</button></div>' + padHtml('How many ' + us + ' longer is red?'));
+      var draw = function () { $('#m2b').innerHTML = M2.ruler(0, L, { cm: o.cm, color: '#2c6aad' }); };
+      $('#m2m').onclick = function () { if (done) return; L = Math.max(1, L - 1); tone(L); draw(); };
+      $('#m2pl').onclick = function () { if (done) return; L = Math.min(o.cm ? 30 : 12, L + 1); tone(L); draw(); };
+      $('#m2dn').onclick = function () { if (done) return; if (L !== a && !quiet) { PV.info(L < a ? 'Blue is still shorter. Make it as long as red.' : 'Blue is longer now. Take some back.'); return; }
+        done = true; $('#m2q').hidden = false; $('#m2p').hidden = false; PV.pad($('#m2p'), function (v, el) { finish(v === a - b, v, el, it.why); }, 2); };
+      draw(); };
+    it.auto = function (wrong) { for (var i = b; i < a; i++) $('#m2pl').click(); $('#m2dn').click(); type(wrong ? a - b + 1 : a - b); };
+    return it; };
+  /* count up from a price to 100: pennies to a 5, a nickel to a 10, dimes to a quarter mark, then quarters */
+  M2.up = function (pr) { var t = pr, out = [];
+    while (t % 5) { out.push('p'); t++; } if (t % 10) { out.push('n'); t += 5; } while (t % 25) { out.push('d'); t += 10; } while (t < 100) { out.push('q'); t += 25; }
+    if (t !== 100) { out = []; t = pr; ['q', 'd', 'n', 'p'].forEach(function (c) { while (t + CV[c] <= 100) { out.push(c); t += CV[c]; } }); }
+    return out; };
+  /* Watch me on the counter */
+  M2.demo = function (sc, title, steps, end) {
+    PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<div id="m2h"></div><ol class="demo" id="dmo"></ol>'); $('#nav').innerHTML = ''; var k = 0;
+    var step = function () { if (k >= steps.length) { PV.next(end || 'Your turn! I will help', function () { PV.go(); }); return; }
+      var s = steps[k++]; if (s.html != null) $('#m2h').innerHTML = s.html; else M2.coins(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, '')); setTimeout(step, 1600); };
+    setTimeout(step, 400); };
+})();

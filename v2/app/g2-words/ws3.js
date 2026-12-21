@@ -3,6 +3,7 @@
    SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 3: her word list, review and heart words, word sort, rhymes, meanings, sentences, proofread paragraph and spelling test.
    Changes from the book: boys' names in sentences. Builds on: Units 1 and 2: the five short vowels. Engine: ws-unit.js. */
 WSU({
+"notFix": ["crap"],
 "id": "g2-ws3",
 "skill": "I can spell words with two-letter blends.",
 "builds": "Units 1 and 2: the five short vowels",
@@ -188,7 +189,7 @@ WSU({
 "Short a. Write <b>a</b>.",
 "s at the end. Grass has two: <b>ss</b>."
 ],
-"end": "It starts with the blend gr. Grass ends in ss."
+"end": "It starts with gr. Grass ends in ss. Trips starts with tr."
 },
 {
 "label": "blend at the end",
@@ -205,7 +206,7 @@ WSU({
 "Write <b>s</b>.",
 "k right after it. Write <b>k</b>. A blend at the end!"
 ],
-"end": "The blend sk is at the end: mask."
+"end": "sk is at the end: mask. st is too: still, west."
 },
 {
 "label": "ck",
@@ -222,7 +223,8 @@ WSU({
 "Short a. Write <b>a</b>.",
 "Short a, e, i, o or u, then k at the end? Write <b>ck</b>."
 ],
-"end": "Short a, e, i, o or u, then k at the end: ck. crack."
+"end": "Short a, then k at the end: ck. Clap and plans start with cl, pl. Milk and belt end with lk, lt.",
+"we": {"w": "track", "hint": "Like crack: ck at the end."}
 }
 ],
 "who": {

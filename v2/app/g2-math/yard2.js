@@ -246,7 +246,7 @@
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div style="display:flex;gap:12px;justify-content:center" id="y2sg"' + (got ? '' : ' hidden') + '>' +
         ['&lt;', '=', '&gt;'].map(function (t, i) { return '<button class="trade" data-y2sg="' + i + '" style="font-size:30px;padding:8px 26px">' + t + '</button>'; }).join('') + '</div>');
       var draw = function () { Y2.mat({ rows: [A, B], labels: [String(a), String(b)], tap: { r0: !got, r1: !got }, glow: got && place != null ? [place] : [] });
-        if (!quiet) $('#rl').innerHTML = got ? a + ' ? ' + b + '. Tap the sign.' : 'Which bin tells? Tap it.';
+        if (!quiet) $('#rl').innerHTML = got ? a + ' ? ' + b + '. Tap the sign.' : 'Tap the first bin that is different.';
         $$('button[data-y2m]').forEach(function (e) { e.onclick = function () { var k = +e.dataset.y2m.split('-')[1];
           if (k !== place) { PV.info(A[k] === B[k] ? 'Those are the same. Look at another bin.' : 'Look at the biggest bin first.'); return; } got = true; $('#y2sg').hidden = false; tone(6); draw(); }; }); };
       $$('button[data-y2sg]').forEach(function (e) { e.onclick = function () { finish(+e.dataset.y2sg === w, ['<', '=', '>'][+e.dataset.y2sg], e, it.why); }; });

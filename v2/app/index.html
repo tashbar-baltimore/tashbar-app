@@ -521,6 +521,7 @@ const SUBJ_IC = {MATH:'/pics/ycb-ic-math.webp', READ:'/pics/ycb-ic-reading.webp'
 const subjIc = id => `<img src="${SUBJ_IC[String(id).split('.')[0]] || '/pics/ycw-ic-lessons.webp'}" alt="">`;
 const initials = n => String(n || '').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
 const minsLeft = until => Math.max(0, Math.round((until - Date.now()) / 60000));
+const NEED2 = x => x.kind === 'stuck' ? 'still stuck after learning it again' : 'sent back to learn it again' + (x.n > 1 ? ` (${x.n} times)` : '');   /* 2.0 boys (src/V2Loop.js) */
 const NEED = {stuck: n => `stuck: ${n} wrong in a row`, checkin: n => `missed the check ${n} times`, guess: () => 'guessing too fast', idle: n => `not working for ${n} minutes`};
 
 /* Today: Start class (his class is locked to these lessons), what is running, who needs me now */
@@ -534,7 +535,7 @@ TOOLS.today = async () => {
  const pick = {cls:null, skills:[], min:30};
  { const cs = C.classes || []; let last = null; try { last = JSON.parse(localStorage.getItem('tl2-gcls') || 'null'); } catch (e) {} pick.cls = cs.length === 1 ? cs[0].id : cs.some(c => c.id === last) ? last : null; }   /* his class is already picked */
  const myBoys = new Set((C.classes || []).flatMap(c => c.sids || []));
- const needHtml = () => now ? (now.length ? now.map(x => `<div class="trow${x.kind === 'stuck' || x.kind === 'checkin' ? ' alert' : ''}"><span class="tmed" style="margin:0">${esc(initials(x.name))}</span><b>${esc(x.name)}</b><span class="tag2${x.kind === 'stuck' || x.kind === 'checkin' ? '' : ' calm'}">${{stuck:'Stuck', checkin:'Check', guess:'Guessing', idle:'Waiting'}[x.kind] || ''}</span><small>${esc((NEED[x.kind] || (() => ''))(x.n))}${names[x.skill] ? ' · ' + esc(names[x.skill].split(':')[0]) : ''}</small></div>`).join('') : '<p class="tnone">Nobody needs you right now.</p>') : '<p class="tnone">Checking...</p>';
+ const needHtml = () => now ? (now.length ? now.map(x => `<div class="trow${x.kind === 'stuck' || x.kind === 'checkin' ? ' alert' : ''}"><span class="tmed" style="margin:0">${esc(initials(x.name))}</span><b>${esc(x.name)}</b><span class="tag2${x.kind === 'stuck' || x.kind === 'checkin' ? '' : ' calm'}">${{stuck:'Stuck', checkin:'Check', guess:'Guessing', idle:'Waiting'}[x.kind] || ''}</span><small>${esc(x.v2 ? NEED2(x) : (NEED[x.kind] || (() => ''))(x.n))}${names[x.skill] ? ' · ' + esc(names[x.skill].split(':')[0]) : x.title ? ' · ' + esc(x.title) : ''}</small></div>`).join('') : '<p class="tnone">Nobody needs you right now.</p>') : '<p class="tnone">Checking...</p>';
  function render() {
   const live = (run || []).filter(r => r.until > Date.now());
   const found = lessons.filter(l => !pick.skills.includes(l.id) && l.name.toLowerCase().includes((t.querySelector('#tq')?.value || '').toLowerCase())).slice(0, 40);
@@ -550,7 +551,8 @@ TOOLS.today = async () => {
    <h3>Needs me now</h3><div class="tneed">${needHtml()}</div>`;
   const q = t.querySelector('#tq'); q.addEventListener('input', () => { const pos = q.selectionStart; render(); const q2 = t.querySelector('#tq'); q2.focus(); q2.setSelectionRange(pos, pos); });
  }
- async function loadNeed() { try { const r = await api('sgNow'); now = (r && r.list || []).filter(x => !myBoys.size || myBoys.has(x.sid)); } catch (e) { now = []; } const n = t.querySelector('.tneed'); if (n) n.innerHTML = needHtml(); }
+ async function loadNeed() { const [r, r2] = await Promise.all([api('sgNow').catch(() => null), api('v2Now').catch(() => null)]);   /* 1.0 boys in his classes, and 2.0 boys sent back or stuck today (src/V2Loop.js) */
+  now = [...(r2 && r2.list || []), ...(r && r.list || []).filter(x => !myBoys.size || myBoys.has(x.sid))]; const n = t.querySelector('.tneed'); if (n) n.innerHTML = needHtml(); }
  body.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = () => t.querySelector('.tmsg');
   if (d.cls) { pick.cls = d.cls; try { localStorage.setItem('tl2-gcls', JSON.stringify(d.cls)); } catch (e) {} } else if (d.min) pick.min = +d.min;
@@ -1472,10 +1474,14 @@ async function loadToday(b) {
 /* A BOY SIGNED UP FOR 2.0 (HoS 2026-12-20: "his own personal work that he's doing every day ... this level math, this level English"). The server
    (v2bMyDay, src/V2Boys.js) gives, on each subject, the next approved lesson at his level and then its game; a subject with nothing approved at his
    level says so plainly and never falls back to something else. The lesson is core (the Morning Door glows for it); its game is lit beside it. */
-const GAME_PIECES = {};
+const GAME_PIECES = {}, V2GAME_NAMES = {yard:"The Builders' Yard", 'sky-bridges':'The Sky Bridges', snowline:'Snowline', 'case-files':'The Case Files', bakery:'The Bakery', market:'Market Street', 'word-tower':'The Word Tower', 'switch-yard':'The Switch Yard', 'cedar-peak':'The Cedar Peak Cup', river:'The River Run', 'focus-cart':'The Downhill Run', 'cable-car':'The Last Cable Car', trail:'The Trail Riders', case:'The Case Files', flight:'The Valley Flight'};   /* names the server's V2B_GAMES gives on his day */
 async function kid2Day(b) {
- const d = await kapi('v2bMyDay'); if (boy !== b) return null;
+ const [d, cb] = await Promise.all([kapi('v2bMyDay'), kapi('v2Comeback').catch(() => null)]); if (boy !== b) return null;
  b.grade = d.grade; b.mine = []; const core = [], addons = [], lines = [];
+ /* a skill he passed 2 or 4 weeks ago comes back first (TEACH-PRACTICE-DEEPEN F5, src/V2Loop.js): its game at its level */
+ ((cb && cb.due) || []).forEach(x => { if (!x.game) return; const id = 'CB.' + x.page + '.' + x.window, name = (V2GAME_NAMES[x.game] || x.game);
+  GAME_PIECES[id] = {title:name, subject:'', page:'games/' + x.game + '/index.html?skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page)};
+  addons.push({id, name:'Play again: ' + name, subj:'GAME', kind:'game'}); });
  (d.subjects || []).forEach(x => {
   if (x.lesson && LESSONS.some(l => l.id === x.lesson.id)) { b.mine.push(x.lesson.id); core.push({id:'V2.' + x.lesson.id, name:x.lesson.title});
    if (x.game) { const id = 'G2.' + x.lesson.id; GAME_PIECES[id] = {title:x.game.name, subject:x.subject, page:'games/' + x.game.id + '/index.html?skill=' + encodeURIComponent(x.game.rung || '') + '&from=lesson'};

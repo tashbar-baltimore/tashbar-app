@@ -10,16 +10,16 @@ words: ['car', 'star', 'jar', 'farm', 'park', 'cart', 'for', 'corn', 'fork', 'ho
 SENT: {
  car: 'Abba has a red ___.', star: 'I see a ___ at night.', jar: 'The jam is in a ___.', farm: 'Zeidy has a ___.',
  park: 'We ran in the ___.', cart: 'Get a ___ at the shop.', for: 'This gift is ___ you.', corn: 'We ate ___ on the cob.',
- fork: 'Eat with a ___.', horn: 'The car has a ___.', born: 'A pup was ___ at Zeidy’s.', sport: 'Tag is a fun ___.'
+ fork: 'Eat with a ___.', horn: 'The car has a ___.', born: 'A calf was ___ at Zeidy’s.', sport: 'Tag is a fun ___.'
 },
 pat: { test: /^[^aeiou]*(ar|or)[^aeiou]*$/,
- sort: [['ar, like car', ['car', 'star', 'scarf']], ['a, like cat', ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam']]],
+ sort: [['ar, like car', ['car', 'star', 'jar']], ['a, like cat', ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam']]],
  findSay: 'Tap the pictures with ar.', sortSay: 'Sort: ar or a?',
  sorts: [[['or, like fork', ['torch', 'fort', 'popcorn']], ['o, like fox', ['fox', 'mop', 'box', 'pot', 'top', 'sock', 'lock', 'clock']], 'Sort: or or o?', 'Tap the pictures with or.']],
  near: ['ar', 'or', 'a', 'o', 'er'],
  at: function (u) { for (var k = 0; k < u.length; k++) if (u[k] === 'ar' || u[k] === 'or') return k; return -1; },
  other: ['barn', 'yard', 'harm', 'torn', 'short', 'storm', 'cord', 'dark'],
- read: ['car', 'star', 'scarf', 'torch'] },
+ read: ['car', 'star', 'jar', 'torch'] },
 hook: { label: 'The farm', title: 'On the <em>farm</em>', pic: '/pics/g1-barn-cover.webp', alt: 'Shmuli, Eli, Abba and Zeidy peek over a fence at a red barn with string lights',
  lines: ['Shmuli and Eli go to Zeidy’s <b>farm</b>.', 'See the red <b>barn</b>!'],
  point: ['Say <b>barn</b>: b, ar, n.', 'The a and r together say <b>ar</b>.'], key: { parts: ['b', 'ar', 'n'], at: [1] } },

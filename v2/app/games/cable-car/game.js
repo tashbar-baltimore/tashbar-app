@@ -122,6 +122,17 @@
       (R.path.length > 1 ? '<small>Stop ' + (R.pi + 1) + ' of ' + R.path.length + '</small>' : '') + '</div>';
   }
   function redrawTrail() { var t = $('.cc-trail'); if (t) t.outerHTML = trail(); walk(); }
+  /* rev2 5 (feel): a right units answer acts on the picture: the big units appear one by one, each with the small units it holds counted on
+     (3 gallons: 4, 8, 12 quarts); on a compare, the bigger amount grows. */
+  function proof(e) {
+    var card = $('.cc-card'); if (!card) return false;
+    if (e.kind === 'cmp') { var c = card.querySelector('.cc-cmp'); if (!c) return false; c.classList.add(e.ans === '<' ? 'big-r' : e.ans === '>' ? 'big-l' : 'same'); c.querySelector('.cc-q').textContent = e.ans; return true; }
+    if (!/^(down|up|two)$/.test(e.kind) || !(e.k >= 1 && e.k <= 12)) return false;
+    var x = B.U[e.u], h = '';
+    for (var i = 1; i <= e.k; i++) h += '<span style="animation-delay:' + (i * 0.14).toFixed(2) + 's">' + '<i>1 ' + x[6] + '</i><b>' + B.fmt(i * x[4]) + ' ' + x[7] + '</b></span>';
+    if (e.kind === 'two') h += '<span class="plus" style="animation-delay:' + ((e.k + 1) * 0.14).toFixed(2) + 's"><b>+ ' + B.fmt(e.r) + ' ' + x[7] + '</b></span>';
+    var d = document.createElement('div'); d.className = 'cc-proof'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h; card.querySelector('.cc-work').appendChild(d); return true;
+  }
   function amountHtml(e) {
     if (e.kind === 'cmp') return '<div class="cc-cmp"><span>' + esc(e.left) + '</span><span class="cc-q">?</span><span>' + esc(e.right) + '</span></div>';
     var th = THING[e.u] || ['', ''];
@@ -171,8 +182,13 @@
   function next() {
     var l = R.lv; if (R.done >= l.jobs) return stopDone();
     cur = B.make(l.id, R.done); typed = ''; seq++; S.item(); R.tJob = Date.now();
+    /* rev2 7: a surprise on every second stop of a trip: Rebbe's watch stopped, and he sets it by the station clock (the same skill: set the watch) */
+    var surprise = !l.boss && R.pi % 2 === 1 && R.done === 2 && (cur.kind === 'set' || cur.kind === 'read');
+    if (surprise) { var sh = (cur.h + 5) % 12 + 1; cur = { kind: 'set', h: cur.h, m: cur.m, sh: sh, sm: cur.m === 35 ? 20 : 35, surprise: true, ask: 'Set the watch to ' + cur.ans + '.',
+      say: 'Oh no! The watch stopped. The station clock says ' + cur.ans + '. Set the watch.', ans: cur.ans }; }
     var m = $('.cc-main'); m.innerHTML = jobHtml(cur); S.wire(); pose(/^(set|later|read|long)$/.test(cur.kind) ? 'watch' : 'think');
     if (l.boss) { var dk = R.done / l.jobs; $('.cc-light').style.opacity = String(0.55 + dk * 0.4); }
+    if (cur.surprise) { S.banner('<b>The watch stopped!</b>'); K.sound('game-sfx-soft-miss', 0.4); }
     if (l.jobs - R.done <= RUSH && !R.rush) {   /* the last stretch of every stop: the car is coming (no timer: it comes one step a right answer) */
       R.rush = true; document.querySelector('.cc-root').classList.add('rush'); redrawTrail();
       if (!l.boss) { S.banner('<b>The car is coming!</b>'); K.music.play('game-music-boss'); K.sound('game-sfx-glide', 0.5); } }
@@ -207,7 +223,8 @@
       R.done++; redrawTrail(); pose('yes'); K.sound('game-sfx-step', 0.5);
       var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }   /* rev2 6: the boys jump on a right answer */
       if (first && quick) zoom();
-      setTimeout(next, first && quick ? 1500 : 1100);
+      var shown = proof(cur);
+      setTimeout(next, shown ? 2300 : first && quick ? 1500 : 1100);
     } else {
       S.wrong(el); R.misses++; showRight(j); pose('think');
       if (R.done > 0) { R.done--; setTimeout(redrawTrail, 350); }   /* the cost: the marker goes back one flag */
@@ -311,7 +328,8 @@
     var code = Q.get('skill') || '', named = (Q.get('lv') || '').split(',').map(function (x) { return B.level(x.trim()); }).filter(Boolean), rung = code ? B.rung(code) : [];
     var path = named.length ? named : rung.length ? [rung[0]] : null;
     if (path) { S.mount({ key: 'cable-car' }); ui().innerHTML = '<div class="cc-root">' + bgHtml(path[0]) + '<main class="cc-start st-card"><h1>' + esc(path[0].name) + '</h1><p>' + esc(path[0].does) + '</p><button type="button" class="st-go" id="go">Start</button></main></div>';
-      $('#go').onclick = function () { startRun(path, 0); }; return; }
+      /* rev2 1: a boy who comes from a lesson sees the story once too (it has Skip) */
+      $('#go').onclick = function () { if (seen) startRun(path, 0); else story(function () { startRun(path, 0); }); }; return; }
     S.mount({ key: 'cable-car' });
     ui().innerHTML = '<div class="cc-root">' + bgHtml({ place: 'home' }) + '<main class="cc-start st-card"><h1>The Last Cable Car</h1><p>Keep the bunk\'s trip on time.</p><button type="button" class="st-go" id="go">Start</button></main></div>';
     $('#go').onclick = function () { if (seen) map(); else story(map); };

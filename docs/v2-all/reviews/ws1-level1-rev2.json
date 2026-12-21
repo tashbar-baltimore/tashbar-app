@@ -1,0 +1,68 @@
+{
+ "reviewer": "fresh reviewer (Claude, not the builder), Grade 1 Word Study Level 1 re-review",
+ "date": "2026-12-21",
+ "method": "Played each page at 1366x768 and 390x844 (teach1, practice, check, plus we2/big where noted), drew every practice item maker 3 times and read each question and answer, ran check-keys.js (0 fails), read each lesson file and the matching Snowline levels in ws-bank.js, opened Snowline U01 and U08 at 1366. About 30 screenshots.",
+ "earlier_findings_status": {
+  "feel_under_4_on_ws8_ws15_ws16b": "Fixed to 4 on all three: each now plays in a drawn scene (three doors, barn, bathroom mirror) where he sorts onto places, spells on the board and the scene grows (chick in the barn). Borderline 4, see top_fixes 6 (every lesson uses the same Try it recipe).",
+  "pair_under_4_on_ws1_ws4_ws8_ws9": "Fixed on ws4 (game has 18 vowel sorts), ws8 (find ch/sh, read, fit) and ws9 (12 long a / short a finds). NOT fixed on ws1: Snowline U01 has only read 12, fit 6, rhyme 6, with every gate a short a word, so the vowel is never the thinking."
+ },
+ "lessons": {
+  "g1-words/ws1": {"correct":5,"words":4,"feel":4,"pair":3,"fit":4,"notes":[
+   "Answer keys right: practice sorts (a / not a), spell items, rhymes, Who's right (map), oops (jom to jam), chain cat-hat-mat-map-cap-can-man all valid one-sound steps. check-keys 0 fails.",
+   "Teach1 (cat): hutch scene, three empty boxes, picture of cat, Show me reveals c-a-t. Clear, almost no words. Good.",
+   "Practice 1 (sort by the middle sound): can, sun, box, pan into 'a, like apple' and 'not a' boxes. Real thinking, works at 390 too.",
+   "PAIR: ws-bank WS.G1.U01 items are read (12), fit (6), rhyme (6) only. All three gates in every read item are short a words (can/bag/cap), so he only has to match consonants. Nothing asks him to hear short a, and nothing asks him to spell. Add the lesson's own sort (a, like apple / not a) and 'which word has the middle sound a' gates with non-a decoys (cup, sock, tin) as U04 now has.",
+   "Check intro screen: 'Get 5 right to pass. Tap Hear it to hear a word again.' is two sentences for a weak reader; make it 'Spell 6 words. Get 5 right.'",
+   "Fit item 'Shmuli has a _ on.' with cap/can/cat: 'a cat on' is not clearly wrong; change the sentence to 'Shmuli has a _ on his head.'"]},
+  "g1-words/ws4": {"correct":5,"words":4,"feel":4,"pair":4,"fit":4,"notes":[
+   "Keys right: Who's right (pen, with 'Pin has i' in the why), oops (bid to bed), sorts of short e / i / o.",
+   "Practice 1 sorts nest, shell, clock, fox into i / o / e piles on the reading-chair scene: picture-only cards with hear buttons, so he must hear the middle sound. Good.",
+   "Chain bed-red-rod-nod-not-net-pet: 3 of 6 steps are short o words (rod, nod, not). Legal, but a short e lesson should keep more steps on e (bed-red-ted-... or bed-bet-pet-net-wet-web).",
+   "PAIR fixed: U04 has sort 18 (hop, net, hen into short o / i / e), read 12, fit 5, rhyme 1. Same skill as the lesson.",
+   "Warm-up 'hot' and 'box' use short o which was taught last unit; fine, and it is labelled as warm-up."]},
+  "g1-words/ws8": {"correct":5,"words":4,"feel":4,"pair":4,"fit":4,"notes":[
+   "Keys right, including sound tiles with no twin (graph: th, sh, ph, t; whip: ph, sh, wh, c). Snowline 'rhymes with catch' gives match (right) with graph and chat as decoys: correct.",
+   "FEEL fixed to 4: three-doors scene, sort onto door plates, spelling on the sign. Picture of a shoe in practice 1 is a tiny low-quality crop with a grey box around it (see 390 screenshot); swap for a library shoe picture.",
+   "WE2 (Who's right? catch) at 1366x768: the third card (Eli) falls below the fold, he must scroll. Make the cards smaller or put three across.",
+   "Practice 1 and 6 are both 'ch or sh' sorts. The skill is ch, tch, wh, ph: tch, wh and ph are only practiced in the middle-sound tiles. Make one sort 'ch or tch' (chip, match, patch, chin) or 'wh or w'.",
+   "Words: Today line wraps to two lines. Teach2 end line is long: 'm . a . tch. match! (A few words use ch: much, rich, such, which.)' Say only 'm a tch. match!' and teach much and rich in their own step. 'blend' appears in other units; not here.",
+   "PAIR: U08 read 12, find 5 (ch / sh pictures), fit 9, rhyme 1. Reads and finds cover chip, match, whip, graph. Good."]},
+  "g1-words/ws9": {"correct":5,"words":4,"feel":4,"pair":4,"fit":4,"notes":[
+   "Keys right: Who's right (tape), oops (cak to cake, tapping the gap), find 'every word with long a' (late, cave, cape / tape, cape, cave). Chain can-cane-lane-lake-make-made-mad: valid steps.",
+   "Today line wraps and leaves a lone 'e.' on line two at 1366 (see teach1, practice screenshots). Shorten to 'I can read and spell long a words.' (magic e is taught on teach1).",
+   "'Magic e' and 'The e makes the a say its name' are the lesson's taught term; keep, but teach1 note 'a quiet e' is clearer for a weak reader than 'magic'. Practice 1 sort bakery scene with two cake stands is good.",
+   "PAIR fixed: U09 now has find 12 (long a / short a pictures) plus read 12, fit 8, rhyme 3. Same skill as the lesson.",
+   "Rhyme 'page' with cage: page is not taught; use 'make' (rake, cake) only."]},
+  "g1-words/ws15": {"correct":5,"words":3,"feel":4,"pair":4,"fit":4,"notes":[
+   "RULE BREAK: SENT born is 'A pup was ___ at Zeidy's.' A pup is a puppy. No dogs or puppies. Also in game fit item in ws-bank U15 and in mk-ws.js. Change to 'A chick was ___ at Zeidy's.' (chick uses ch from ws8 and fits the barn).",
+   "Also 'sport: Tag is a fun ___.' needs 'sport' read aloud; fine.",
+   "Practice 1 (ar or a): the fourth card (scarf) is a dark, unreadable teal rectangle at 1366 (see ws15-practice). Replace the picture or drop scarf from the sort; he cannot tell what it is.",
+   "Chain car-card-cord-cork-fork-form-farm and big moment: barn sign fills and a chick appears with each right answer. Works; the 4th empty box when the word needs 3 tiles (c, ar, d) is confusing, show 3 boxes for 3 sounds.",
+   "Rhyme question uses 'far', which is not in the lesson; say 'rhymes with car'.",
+   "FEEL fixed to 4. PAIR 4: U15 has find (ar / a pictures), read, fit, rhyme. 'or' is only in read and fit, add an or / o find for the second half of the skill."]},
+  "g1-words/ws16b": {"correct":4,"words":4,"feel":4,"pair":4,"fit":4,"notes":[
+   "Practice 1 sort (oo or long o?) at 1366 and 390: moon, coat, tooth, cone, spoon, boat, goat on bathroom-mirror scene. Clear and not doable by looks.",
+   "Correct 4: the book sound (book, look, good, foot) is taught in one screen (teach3), then tested as 'Listen. Spell the word.' with a 'u' tile as a decoy. A boy who hears 'fut' for foot has no sound-based way to pick oo; this tests memory after one example. Add a second teach card (look, good) or keep the oo book-sound words to reading only.",
+   "Teach3 line 'oo can say the sound in moon, or the sound in book' is plain and good; hook 'A tooth is in the jam!' is odd but fine for boys.",
+   "FEEL fixed to 4. PAIR 4: U16B read 12, find 7 (oo / long o), fit 6. No rhyme level, which is fine. The find items do not use book-sound oo pictures, so the second sound of oo is not practiced in the game."]},
+  "g1-words/parts": {"correct":4,"words":4,"feel":4,"pair":4,"fit":5,"notes":[
+   "Teach1: 'Watch me. A long word has parts.' sun + set = sunset on the dock scene. Clear. 'Today: I can read a long word in two parts.' matches the practice.",
+   "Practice 1: bathtub picture, tiles tub, fish, sand, bath; build bath + tub. Right answer; decoys are real words from other items. Good.",
+   "Correct 4: several words split into non-words (pic+nic, mag+net, muf+fin, bas+ket, but+ton, nap+kin). That is how syllables split, and the decoys are non-words too (stated in code), but a weak Grade 1 reader sees 'muf' and 'ton' as meaningless; keep to sun+set, bath+tub, sand+box, lap+top, cat+fish, egg+shell, pump+kin in the first 12 questions.",
+   "18-question practice cycles only three item shapes (build, read, clap count), build is 3 of every 6. Add one new twist at level 3 (a sentence with a two-part word) so it is not the same screen with new words.",
+   "Clap sort 'One part or two parts?' uses picture cards (cat, egg, sun, fish, bell) vs two-part words; fine."]},
+  "g1-words/ends": {"correct":4,"words":4,"feel":4,"pair":4,"fit":4,"notes":[
+   "Teach1 'Watch me. An end changes the word.' cat to cats with pictures of one and two cats: clear. 'An end' is vague for a weak reader; use 'Add s to cat. Now there are two.'",
+   "Practice 1: boy singing, tiles sing, pot, ing, ed. Answer sing + ing. But sing + ed spells 'singed', a real word; and for jumping, 'jumped' fits the picture too. Hear it says the word so he can tell; make Hear it play on its own, and drop ed as a decoy for -ing words (use s or another base word).",
+   "FIT 4: the skill says 'read words that end in s, ing and ed', but ed is only built (edSpell, 'Yesterday I ___') and never read; readE covers s and ing only. Add ed words to the read item.",
+   "sOrIng sort (one or more than one) is picture-only; he never reads a word. Fine as one item, but it does not practice reading.",
+   "Snack scene (plates) is good; no dogs or girls anywhere."]}
+ },
+ "top_fixes": [
+  "ws15: change 'A pup was born at Zeidy's' to a chick (ws15.js SENT.born, ws-bank U15 fit item, mk-ws.js). Puppies are not allowed.",
+  "ws1: Snowline U01 only reads short a words. Add vowel-hearing gates (a vs cup, sock, tin) and one spelling gate so the game practices 'hear, read and spell short a'.",
+  "ws15 scarf picture (dark, unreadable) and ws8 shoe picture (tiny grey-boxed crop): replace from the library; ws8 we2 third card sits below the fold at 1366x768.",
+  "ends: read ed words, not only build them; drop 'ed' as a decoy on -ing pictures (singed, jumped fit); parts: keep the first items to real-word parts (sun+set, bath+tub), move pic+nic, muf+fin, but+ton later.",
+  "Every lesson's Try it is the same recipe (sort, spell, middle sound, sentence, spell, sort), and ws8 repeats 'ch or sh' twice while tch, wh, ph are never sorted. Vary the last sort per lesson (ch or tch, wh or w, or or o) so the six do not feel the same. Also shorten the wrapped Today line (ws9 leaves a lone 'e.') and the game intro ('Slope challenge', 'clean gates', 'tuck for speed') for Grade 1."
+ ]
+}

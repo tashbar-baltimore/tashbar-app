@@ -284,6 +284,10 @@
     if (L.token) { document.body.classList.add('tok-pic'); PV.tok(); }
     STAGE.mount({ grower: L.grower, key: L.id });
     if (L.scene && !STAGE._sceneHook) { STAGE._sceneHook = true; var r0 = STAGE.right; STAGE.right = function () { r0.apply(STAGE, arguments); PV.sceneDraw(); }; }
+    /* F-LOOP step 4: opened by a game on its own (game-kit.js, ?sendback=<mistake>): only "learn it again", then back to the game */
+    var sb = /[?&]sendback=([^&]*)/.exec(location.search);
+    if (sb && window.parent !== window) { var sk = /[?&]sbskill=([^&]*)/.exec(location.search), sl = /[?&]sbline=([^&]*)/.exec(location.search);
+      PV.reteachFor({ mistake: decodeURIComponent(sb[1]), skill: sk ? decodeURIComponent(sk[1]) : '', line: sl ? decodeURIComponent(sl[1]).replace(/[<>]/g, '') : '' }, function () { try { window.parent.postMessage({ half: 'reteach-done' }, location.origin); } catch (e) {} }); return; }
     start();
   };
 
@@ -777,7 +781,7 @@
     }
     if (it.kind === 'rcut') {   /* cut a ribbon: stretch it to a length */
       var L = it.from || 1;
-      PV.show(sc, head + STAGE.say(it.say) + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 ' + (it.cm ? 'cm' : 'inch') + '</button><button class="trade" data-rc="1">+ 1 ' + (it.cm ? 'cm' : 'inch') + '</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 ' + (it.cm ? 'cm' : 'inch') + '</button><button class="trade" data-rc="1">+ 1 ' + (it.cm ? 'cm' : 'inch') + '</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
       var drawR = function () { $('#rl2').innerHTML = PV.ruler(0, L, { color: it.color, cm: it.cm }); };
       $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(it.cm ? 30 : 12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
       $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), (typeof it.why === 'function' ? it.why(L) : it.why) || ('This ribbon is ' + L + (it.cm ? ' cm' : ' inches') + '. We need ' + it.n + '.')); };   /* why may be a function of the length he cut (show its real result) */
@@ -1234,7 +1238,7 @@
         it.right = wo.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = wo.map(function (x) { return x[0]; }); it._sh = true; }
       var cards = it.kind === 'who' ? it.opts.map(function (o, i) { return '<button class="card" data-c="' + i + '">' + (o.pic ? '<img src="' + o.pic + '" alt="' + o.name + '">' : '') + '<small>' + o.name + ' says</small><b>' + o.say + '</b>' + PV.hearBtn(o.name + ' says: ' + o.say) + '</button>'; })
         : it.opts.map(function (n, i) { return '<button class="card" data-c="' + i + '"><b class="num">' + n + '</b></button>'; });
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="cards" style="margin-top:14px">' + cards.join('') + '</div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="cards' + (it.kind === 'who' ? ' who' : '') + '" style="margin-top:14px">' + cards.join('') + '</div>');
       $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       PV.wireHear();
       return;
@@ -1700,7 +1704,7 @@
         else PV.next('Finish', fin); }
       else if (which === 'A') PV.next('Try a new set', function () { run(makeSet(), 'B'); });
       else if (which === 'B') PV.next('Learn it again', function () { PV.reteach(sc, function () { run(makeSet(), 'C'); }); });
-      else { PV.log.stuck = true; PV.next('Finish', function () { done(1); }); }   /* still not yet: his teacher sees it (TEACH-PRACTICE-DEEPEN F7) */
+      else { PV.log.stuck = true; if (window.TLS && TLS.note) TLS.note('stuck', {}); PV.next('Finish', function () { done(1); }); }   /* still not yet: his teacher sees it (TEACH-PRACTICE-DEEPEN F7) */
     };
     run(makeSet(), 'A');
   };

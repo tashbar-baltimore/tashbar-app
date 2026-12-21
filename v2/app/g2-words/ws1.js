@@ -18,6 +18,7 @@ WSU({
 "groups": [
 {
 "bin": "short a (as in apple)",
+"blank": "a",
 "tap": "short a",
 "words": [
 "has",
@@ -29,6 +30,7 @@ WSU({
 },
 {
 "bin": "short i (as in igloo)",
+"blank": "i",
 "tap": "short i",
 "words": [
 "six",
@@ -219,7 +221,8 @@ WSU({
 "Middle sound: short i. Write <b>i</b>.",
 "Short a or i, then l at the end? Most often, write <b>ll</b>."
 ],
-"end": "Short i, then l at the end: ll. will."
+"end": "Short i, then l at the end: ll. will.",
+"we": {"w": "hill", "hint": "Like will: short i, then ll."}
 }
 ],
 "who": {

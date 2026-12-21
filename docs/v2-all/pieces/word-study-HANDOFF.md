@@ -74,3 +74,15 @@ I claimed K-R16..R20 at 04:05 (WS1 had been quiet since 21:45) and built them; W
 - Checks: mistakes k-read 46, g1-words 23: 0 found; all 46 K rungs + parts + ends played to Done at 1366 and 390: 96 oks, 0 fails (then r41, r44-46 again after the sentence fix: 0 fails).
 - Open: K-R21..R46 and G1-R22/23 have no game half (K ABC Units 5-14 are not built in 2.0); the K-R33 voice says letter names (that is the lesson).
 - NEXT: review 5 (fresh) of K-R33..R46; then Level 1 second review when WS7 adds the Snowline spelling step; Level 3 when WS3-1/WS3-2 pictures arrive.
+
+## Review 5 (K-R33..K-R46), fixed 2026-12-21
+- Every answer was right. Fixed: r33 teach shows a, b, c once each; sentence-order cards (r41, stories) have no big first letter and no dot, so he orders them by reading; r43 teaches and practises only sh, ch, th (shell, not the boat-like ship; 4 cards, all above Check); r44-r46 are now one connected little story each (no "cups").
+- Left for later (scores 3, not below): the scene does not grow with each right answer in the K maker; listen-only cards are all ear icons.
+- Grade 1 parts/ends stay on their own 18-question practice: Snowline has no level for READ.PHON.L02.03/04 in its Word Study map (the handoff test checks SNOW_WS only).
+
+## Review 2 of Level 1 (docs/v2-all/reviews/ws1-level1-rev2.json), fixed 2026-12-21 (WS1)
+- Scores: correct 4-5, words 3-4, feel 4 on all 8, pair 4 except ws1 (3), fit 4-5. The old feel and pair fails on ws4, ws8, ws9, ws15 and ws16b are fixed.
+- FIXED: no puppies in Grade 1 (ws11 "The chick is cute.", ws15 "A calf was born at Zeidy's.", Snowline rebuilt); ws15 scarf picture is now a jar; ws8 shoe is the clear K shoe picture; "Who's right?" cards stand in one row on every lesson (pv.js `cards who`, measured 1366 and 390); endings: no "ed" tile on a doing picture, new act "Now I am ___. / Yesterday I ___." where he reads -ing and -ed words; two-part words start with real-word parts (sun + set).
+- FOR WS2 (school rule 2026-11-28, no pet dogs or puppies in K-2; a direct message failed): Level 2 still has pups: ws24 scene "walk a puppy" (ws-u24-walk.webp) and its lines, ws6 cartoon puppy picture, ws15/16/24/25/28/29 sentences with "pup". Swap (chick, lamb, calf) and rerun mk-ws.js.
+- FOR WS7: Snowline G1U1 has only short a gates (read, fit, rhyme). Unit 1 is the first vowel, so a vowel sort has nothing to sort against; a spelling gate would raise its pair score.
+- Still open: ws8 sorts ch/sh twice, never tch, wh, ph; "Today" lines that wrap to two lines.

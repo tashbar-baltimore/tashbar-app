@@ -14,7 +14,7 @@
   var word = function (a, b) { return a + ' ' + NW[a < b ? 0 : a === b ? 1 : 2] + ' ' + b; };
   var place = function (a, b) { var A = v3(a), B = v3(b); for (var k = 0; k < 3; k++) if (A[k] !== B[k]) return k; return -1; };
   var PL = ['hundreds', 'tens', 'ones'];
-  var why = function (a, b) { var k = place(a, b); return (k < 0 ? 'Every bin is the same. ' : k ? 'The hundreds are the same. ' + (k === 2 ? 'The tens too. ' : '') + 'The ' + PL[k] + ' tell. ' : 'The hundreds tell. ') + '<b>' + word(a, b) + '</b>.'; };
+  var why = function (a, b) { var k = place(a, b); return (k < 0 ? 'Every bin is the same. ' : k ? 'The hundreds are the same. ' + (k === 2 ? 'The tens too. ' : '') + 'The ' + PL[k] + ' are different. ' : 'The hundreds are different. ') + '<b>' + word(a, b) + '</b>.'; };
   var cmp = function (a, b, o) { o = o || {}; return Y2.cmp({ a: a, b: b, say: o.say || 'Compare ' + a + ' and ' + b + '.', short: 'cmp ' + a + ' ' + b, why: o.why || why(a, b) }); };
   var sw = function (a, b) { return Math.random() < .5 ? [a, b] : [b, a]; };
   var P = {
@@ -22,6 +22,7 @@
     sameH: function () { var h = R(1, 9) * 100, t = R(0, 7), u = R(t + 1, 9); return sw(h + t * 10 + R(0, 9), h + u * 10 + R(0, 9)); },
     sameHT: function () { var h = R(1, 9) * 100 + R(0, 9) * 10, o = R(0, 8); return sw(h + o, h + R(o + 1, 9)); },
     trap: function () { var h = R(2, 8); return sw((h - 1) * 100 + R(7, 9) * 10 + R(7, 9), h * 100 + R(0, 2) * 10 + R(0, 2)); },
+    short: function () { var a = R(21, 99), b = R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9); return sw(a, b); },
     eq: function () { if (Math.random() < .5) return P.sameHT(); var n = R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9); return [n, n]; }
   };
   var I = {};
@@ -29,14 +30,14 @@
   /* the usual mistake: he looked at the ones (or the biggest digit) first */
   I.oops = function () { var p = P.trap(), a = Math.min(p[0], p[1]), b = Math.max(p[0], p[1]), nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
     return { kind: 'pick', say: nm + ' says ' + a + ' is more than ' + b + '. Why is he wrong?', show: '<div class="num" style="text-align:center">' + a + ' &nbsp; ' + b + '</div>',
-      opts: ['He looked at the ' + (v3(a)[1] > v3(b)[1] ? 'tens' : 'ones') + ' first. ' + v3(b)[0] + ' hundreds is more.', 'He counted the digits in ' + a + '.', 'He has to add ' + a + ' and ' + b + ' first.'], right: 0, n: 'hundreds first', short: 'oops ' + a + ' ' + b,
+      opts: ['He looked at the ' + (v3(a)[1] > v3(b)[1] ? 'tens' : 'ones') + ' first. ' + v3(b)[0] + ' hundreds is more.', 'The hundreds are the same. Look at the tens.', a + ' has more blocks than ' + b + '.'], right: 0, n: 'hundreds first', short: 'oops ' + a + ' ' + b,
       keepDraw: function () { Y2.mat({ rows: [v3(a), v3(b)], labels: [String(a), String(b)], glow: [0] }); }, why: 'Look at the hundreds first. ' + v3(b)[0] + ' hundreds is more than ' + v3(a)[0] + '. <b>' + a + ' is less than ' + b + '</b>.' }; };
   var LEVELS = [
-    { name: 'The hundreds tell', n: 2, gen: function () { return I.diffH(); } },
+    { name: 'Hundreds first', n: 2, gen: function (k) { return k ? I.short() : I.diffH(); } },
     { name: 'Same hundreds', n: 2, gen: function (k) { return k ? I.sameHT() : I.sameH(); } },
-    { name: 'Look closely', n: 2, gen: function (k) { return k ? I.eq() : I.trap(); } }
+    { name: 'Close numbers', n: 2, gen: function (k) { return k ? I.eq() : I.trap(); } }
   ];
-  var checkSet = function () { var set, t = 0, ks; do { set = [I.diffH(), I.sameH(), I.oops(), I.trap(), I.sameHT(), I.eq()];
+  var checkSet = function () { var set, t = 0, ks; do { set = [I.diffH(), I.sameH(), I.oops(), I.trap(), R(0, 1) ? I.short() : I.sameHT(), I.eq()];
       ks = set.map(function (x) { return x.short; }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
@@ -57,6 +58,12 @@
       { rows: [[4, 6, 3], [4, 2, 7]], glow: [1], labels: ['463', '427'], line: '463 <b>is more than</b> 427: 463 &gt; 427.' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The hundreds are the same. Tap the tens.', false]; PV.ask(sc, cmp(315, 352), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) {
+    Y2.demo(sc, 'Watch me: <em>95</em> and <em>104</em>. Then <em>520</em> and <em>520</em>.', [{ rows: [[0, 9, 5], [1, 0, 4]], glow: [0], labels: ['95', '104'], line: '95 has no blocks. 104 has 1 block.' },
+      { rows: [[0, 9, 5], [1, 0, 4]], glow: [0], labels: ['95', '104'], line: '95 <b>is less than</b> 104: 95 &lt; 104.' },
+      { rows: [[5, 2, 0], [5, 2, 0]], labels: ['520', '520'], line: '520 and 520: every bin is the same.' }, { rows: [[5, 2, 0], [5, 2, 0]], labels: ['520', '520'], line: '520 <b>is equal to</b> 520: 520 = 520.' }]);
+  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look at each bin. Are they all the same?', false]; PV.ask(sc, cmp(347, 347), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'You can compare <em>numbers</em>!', pic: Y2.END.pic, alt: Y2.END.alt, title: 'The stone yard', home: 'Find two prices at home. Which is more?' }, box);

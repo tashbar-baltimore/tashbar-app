@@ -38,9 +38,12 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 
 - **unit3 PASSES review** (round 3). **Yard unit all 8 rebuilt (2026-12-21):** add1, sub1, add2, add3 pass review round 1 (`l23-g2-yard-fresh.json`, mustFix done: Y2.up − 1 / − 10, two plain lines); add4, sub2 (3 bins: blocks of 100, stacks, stones; Y2.mat/add3/sub3) and word1, word2 (Y2.story: pick + Add or − Take away, then do it) built; robot ok, mistakes 0, audit ok for all 8. Round 2 review asked.
 
+- **Yard review round 2 (2026-12-21):** add4 and sub2 PASS (feel 4, pair 4-5); add2/add3 fixes confirmed. word1/word2 failed (a right "+ Add" marked wrong on "how many more"). Fixed in Y2.story: kinds 2 and 3 take count up (+, Y2.up or Y2.build from b) or take away (−); kind 2 shows both piles with names; kind 3 starts with what he has; pad asks "How many more?"; Watch me 2 counts up from the small pile; reteach covers two piles; "sends 157 away"; "How many more does Reb Avraham have?". Round 3 confirm still to ask.
+- **Place value pv1-4 rebuilt (2026-12-21)** in the stone yard bins: pv1 build (Y2.build, the 0 in an empty bin), pv2 stretch and squeeze, pv3 compare (Y2.cmp: tap the bin that tells, then the sign; reteach number line), pv4 10/100 more or less (Y2.build from a start; across a hundred). Games Cedar Peak P1-P4. Robot ok at 1366/390, mistakes 0, audit ok, off the baseline. Fresh review asked (`l23-g2-pv-fresh.json`).
+
 ## Next step (exact)
-1. Yard review round 2 (`l23-g2-yard-fresh.json`: add4, sub2, word1, word2, confirm add2/add3): fix mustFix, merge.
-2. Cedar Peak place value (pv1-4, game cedar-peak P1-P4), then Market Street (money1-2, len1-2, time1, cap1, data1, geo1), frac1 (bakery), and the Grade 3 lessons still on the baseline (col3, dec3, est1, est2, frac3a-e, geo3, mul3, pv10k, rem3, word3).
+1. Read `l23-g2-pv-fresh.json` and fix its mustFix; ask a round 3 confirm for word1/word2 (in `l23-g2-yard-fresh.json`) together with the pv round 2.
+2. Market Street (money1-2, len1-2, time1, cap1, data1, geo1), frac1 (bakery), and the Grade 3 lessons still on the baseline (col3, dec3, est1, est2, frac3a-e, geo3, mul3, pv10k, rem3, word3).
 3. Swap in art when it arrives: L45-BAKE (tray3), L23-SUKKAH (floor3), L23-UNITS (u3), L23-FACTS-1b.
 
 ## Open problems
@@ -52,3 +55,5 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 ## How to run the checks
 - One lesson in the robot: a runner that launches chromium and calls `require('v2/tests/g2-math-pv.js')(browser)` with `G2ONLY=fact1` (`G2SHOTS=<dir>` saves every screen; `G2FAILB=1` fails sets A and B to play the reteach path).
 - `node docs/v2-all/program/mistakes.js g2-math/fact1 g2-math/fact2`
+
+- 2026-12-21 (from seat MONEY, while doing F-LOOP F7): `node v2/tests/half.js` fails "Handoff g2-math/pv1: \"Learn it again\" did not start the teaching again (button \"Show me\")"; it fails the same way without the F7 change, so it comes from the pv1 rebuild. For L-23.

@@ -30,7 +30,7 @@ RHY: [ ['danger', ['ranger', 'stranger'], ['dinner', 'pillar']], ['shatter', ['m
 warm: [ ['journal', 'I write in my journal.'], ['legal', 'Is it legal to fish here?'] ],
 review: [ ['terrible', 'The storm was terrible.'], ['remainder', 'Eat the remainder tomorrow.'] ],
 heart: [ ['island', 'We sailed to an island.'], ['ocean', 'The ocean is deep.'] ],
-sortSay: 'Sort by how “er” is spelled.', sortHint: 'They sound the same. Look at the word. People who do a job often end in or.',
+sortSay: 'Sort by how “er” is spelled.', sortHint: 'They sound the same. People who do a job often end in or.',
 hook: { label: 'The moon', title: 'Same sound at the end.', pic: '/pics/full-moon.jpg', alt: 'The full moon, with its dark and light patches',
  pair: [ { text: 'Look at the <b>crater</b>.', pic: '/pics/ws-w-crater.webp', alt: 'A deep crater on the moon' },
          { text: 'The roof stands on a <b>pillar</b>.', pic: '/pics/ws-w-pillar.webp', alt: 'A tall stone pillar holding up a roof' } ],

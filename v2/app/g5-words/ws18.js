@@ -41,7 +41,7 @@ hookb: { kind: 'pick', say: 'Which meaning fits here?', show: '<p class="spsent"
 teach: [
  { label: 'desert', title: 'Watch me spell <em>desert</em>.', parts: ['des', 'ert'], notes: ['DES-ert: a sandy place.', 'de-SERT means to leave. Same spelling, one s.'], end: 'des · ert: desert.' },
  { label: 'minute', title: 'Now <em>minute</em>.', parts: ['min', 'ute'], notes: ['MIN-ute: sixty seconds.', 'my-NUTE means very tiny. Same spelling!'], end: 'min · ute: minute.' },
- { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'Say con-DUCT for to lead a band. Same spelling.'], end: 'con · duct: conduct.' }
+ { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'con-DUCT means to lead a band. Same spelling.'], end: 'con · duct: conduct.' }
 ],
 who: { kind: 'who', say: 'How do you spell "research"? Who’s right?', show: '<p class="spsent">He did ___ for his report.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'research' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'reserch' } ], right: 0, c: 'reaserch',

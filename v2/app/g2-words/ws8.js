@@ -184,7 +184,7 @@ WSU({
 "e"
 ],
 "notes": [
-"Long i: long i. Write <b>i</b>.",
+"You hear i say its name. Write <b>i</b>.",
 "You hear s. Before e, c says s. Write <b>c</b>.",
 "Add <b>e</b>. It makes c say s, and i say its name."
 ],
@@ -220,7 +220,8 @@ WSU({
 "Short a. Write <b>a</b>.",
 "Short a, e, i, o or u, then j at the end? Write <b>dge</b>."
 ],
-"end": "Short a, e, i, o or u, then j: dge, as in badge."
+"end": "Short a, e, i, o or u, then j: dge, as in badge.",
+"we": {"w": "fudge", "hint": "Like badge: dge at the end."}
 }
 ],
 "who": {
