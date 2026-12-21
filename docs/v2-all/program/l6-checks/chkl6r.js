@@ -51,6 +51,11 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* simp8: pack the bags; two piles */
+  if (it.kind === 'bags' && it.s) { items++; m = say.match(/^Pack (\d+)\(n \+ (\d+)\)\. Then count the apples\.$/); if (!m) return fail(it, 'bags ask not read');
+    if (it.ans !== +m[1] * +m[2] || it.n !== m[1] + 'n + ' + (+m[1] * +m[2])) fail(it, 'bags key ' + it.n); return; }
+  if (it.kind === 'sort' && it.p) { items++; m = say.match(/^Simplify (\d+)n \+ (\d+) \+ (\d*)n \+ (\d+)\. Make two piles\.$/); if (!m) return fail(it, 'sort ask not read');
+    const k = +m[1] + (m[3] ? +m[3] : 1), c = +m[2] + +m[4]; if (it.ans !== k + ',' + c) fail(it, 'sort key ' + it.ans + ', worked ' + k + ',' + c); return; }
   /* rat8b: the water post (tenths of a meter) */
   if (it.kind === 'hops' && it.y) { items++; const want = it.ago ? -it.y * it.d : it.y * it.d; if (want !== it.ans) fail(it, 'hops key ' + it.ans + ', worked ' + want);
     m = say.match(/^The water (drops|rises) ([\d.]+) m each year\. (?:Where was it (\d+) years ago|Where will it be in (\d+) years)\?$/); if (!m) return fail(it, 'water ask not read');
