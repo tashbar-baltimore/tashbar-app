@@ -39,6 +39,21 @@ hide, so he multiplies instead of adding on; a miss puts the right number in the
 - Look page (screens at 1366 and 390, private): https://claude.ai/artifact/LjPJDcEU1jynud1QVsD2N6
 - Not changed: ft still uses wood-board-grain-lines, m/km tape-measure-hook, kg bake-scale, L cn-food-water (no GAME-MEAS-1 picture for them).
 
+## 2026-12-21 05:40 UTC: fresh review 2 (`docs/v2-all/reviews/cable-car-rev2.json`, a fresh agent) and its must-fixes
+- Scores 1-11: 3 2 3 4 3 4 3 3 3 4 3; words 1; feel 3; pairs time3 4, unit3 4, unit5 4; 0 wrong answers (5000 runs a job).
+- FIXED (must-fixes): "Count to the next hour..." only on a later/long job that crosses the hour (else "Count on from the start to the end.");
+  the 'half' slip ("Add the minutes after the hour too.") only when it crosses; finale doors open before 6:45 (`before45`). Test lines added
+  (the old bank fails them: 560 problems).
+- FIXED (words): T2 "turn the hands on" (not "wind"); "Past the 5 is 25. Then count the small marks."; how-long lines say where it ends
+  ("The walk starts at 10:15. It ends at 11:01." / "We line up at 5:15. The car comes at 5:51."); the top bar is "Whole trip" (the dots are
+  this stop). Also: the teaching opens on every repeat of a mistake (was only the 2nd); no full table on small-to-big jobs (he could count the
+  columns); the bunk is hidden on a phone (it floated in the sky).
+- Still open from rev2 (in its order): 3 suspense (a corner watch with the trip's real time moving to 6:45; the next car coming in on the
+  last 2 jobs of a stop), 4 story (the opening on a lesson trip too; each stop's times fit its time of day and end before 6:45), 5 feel (units
+  and compare jobs act on the scene: pour quarts into the gallon jug, a balance that tips), 6 right-answer kick, 7 idle motion for Rebbe and
+  the boys (and the boys passing in front of Rebbe), 8 a surprise every two stops, 9 a souvenir per stop on the map, 10 Rebbe's voice lines.
+  Two-part hours and minutes are always multiples of 5 (small note).
+
 ## Next (in order)
 0. **Fresh review 2 (asked 2026-12-21, CABLE-ART-2):** a reviewer who did not build it plays it at 1366 and 390 and scores the 11 GREAT-GAMES
    ingredients; the graphics, story and movement scores were waiting on these pictures. Then fix its notes.

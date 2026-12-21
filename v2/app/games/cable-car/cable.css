@@ -184,8 +184,7 @@ body.st{background:#1d2a3d;overflow:hidden}
   .cc-start h1,.cc-end h1{font-size:28px}
   .cc-main{bottom:6px}
   .cc-rebbe{display:none}
-  .cc-walk{left:6px;right:6px;top:98px;bottom:auto;height:58px;z-index:3}
-  .cc-walk img{left:calc((100% - 156px) * var(--cc-p,0))}
+  .cc-walk{display:none}   /* rev2: on a phone they floated in the sky; the stop's dots show the progress */
   .cc-car{top:150px;height:96px}
   .cc-car.come{left:calc(100vw - 110px)}
   .cc-trebbe{height:96px}

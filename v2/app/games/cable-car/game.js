@@ -126,7 +126,7 @@
   /* the units table he fills (the lesson's model): big units over the small ones they hold; the cell with ? is his answer, typed into it.
      The first job of a stop shows every column; after that only 1 and his column, so he multiplies (or divides) instead of adding on. */
   function fill(e) {
-    var x = B.U[e.u], k = e.k, all = R && R.done === 0 && k <= 6, cols = all ? Array.from({ length: k }, function (_, i) { return i + 1; }) : k > 2 ? [1, '…', k] : k === 2 ? [1, 2] : [1];
+    var x = B.U[e.u], k = e.k, all = R && R.done === 0 && k <= 6 && e.kind !== 'up',   /* rev2: on small to big the full table gives the answer away (count the columns) */ cols = all ? Array.from({ length: k }, function (_, i) { return i + 1; }) : k > 2 ? [1, '…', k] : k === 2 ? [1, 2] : [1];
     var top = '', bot = '';
     cols.forEach(function (c) { var me = c === k, gap = c === '…';
       top += '<td class="' + (gap ? 'gap' : me ? 'me' : '') + '">' + (gap ? '…' : me && e.kind === 'up' ? '<span class="cc-cell">?</span>' : c) + '</td>';
@@ -160,7 +160,7 @@
   function startRun(path, i) {
     var total = 0; path.forEach(function (l) { total += l.jobs; });
     R = { path: path, pi: i || 0, lv: path[i || 0], done: 0, misses: 0, slips: {}, taught: 0, t0: Date.now() };
-    S.mount({ grower: { label: 'trail', slots: total }, key: 'cable-car' });
+    S.mount({ grower: { label: 'Whole trip', slots: total }, key: 'cable-car' });   /* rev2: the dots are this stop; the bar is the whole trip */
     screen(); K.music.play(R.lv.boss ? 'game-music-boss' : 'game-music-play'); K.sound('game-jingle-start', 0.5);
     S.banner('<b>' + esc(R.lv.name) + '</b>'); setTimeout(next, 900);
   }
@@ -203,7 +203,7 @@
     } else {
       S.wrong(el); R.misses++; showRight(j); pose('think');
       if (R.done > 0) { R.done--; setTimeout(redrawTrail, 350); }   /* the cost: the marker goes back one flag */
-      var twice = (R.slips[j.slip] = (R.slips[j.slip] || 0) + 1) === 2 && j.slip !== 'other';
+      var twice = (R.slips[j.slip] = (R.slips[j.slip] || 0) + 1) >= 2 && j.slip !== 'other';   /* rev2: every repeat of a mistake goes back to the teaching */
       var go = $('#cc-go'); if (go) go.style.visibility = 'hidden';
       setTimeout(function () {
         K.miss({ line: j.why, at: matchMedia('(max-width:700px)').matches ? 'top' : 'bottom', howTo: function () { K.miss.close(true); teach(cur, false); },
