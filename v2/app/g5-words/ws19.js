@@ -4,6 +4,7 @@
    /zher/ at the end is sure (treasure); pressure is sure too, said /sher/. azure is zure. Builds on: Unit 15. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws19', skill: 'I can spell the endings ture, sure and cher.', builds: 'Unit 15: “er” at the end', teams: 'ture|sure|zure|cher|tch|ea|ar|ur|oi|ss',
+today: 'Spell the endings ture, sure and cher.',
 scene: { pic: '/pics/ws5-u19-attic.webp', alt: 'Yehuda shines a flashlight on an old map with blank cards along a path to a treasure chest; Zeidy Benaim smiles from his chair',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
  places: [{ x: 27, y: 80, w: 18, h: 14 }, { x: 54, y: 69, w: 18, h: 14 }, { x: 78, y: 57, w: 18, h: 14 }],
@@ -38,7 +39,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'pas · ture: “cher” at the end is <b>ture</b>.', pay: 'pasture!' },
 teach: [
  { label: 'ture', title: 'Watch me spell <em>creature</em>.', parts: ['crea', 'ture'], notes: ['First part: <b>crea</b>. The team ea says long e.', 'Last part: <b>ture</b>. It says “cher”.'], end: 'crea · ture: creature.' },
- { label: 'cher', title: 'Now <em>searcher</em>.', parts: ['search', 'er'], notes: ['Base word: <b>search</b>. It ends in ch.', 'So just add <b>er</b>.'], end: 'search + er: searcher.' },
+ { label: 'cher', title: 'Now <em>searcher</em>.', parts: ['sear', 'cher'], notes: ['Base word: <b>search</b>. It ends in ch.', 'Add er. The end is <b>cher</b>.'], end: 'sear · cher: searcher.' },
  { label: 'sure', title: 'Now <em>treasure</em>.', parts: ['trea', 'sure'], notes: ['First part: <b>trea</b>. The team ea says short e.', 'Last part: <b>sure</b>, like in measure.'], end: 'trea · sure: treasure.' }
 ],
 who: { kind: 'who', say: 'How do you spell "rancher"? Who’s right?', show: '<p class="spsent">The ___ rode out to check his cows.</p>',

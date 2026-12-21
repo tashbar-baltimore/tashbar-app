@@ -6,7 +6,7 @@ WSU({
 id: 'g5-ws23', skill: 'I can spell words with pre, dis, mis and in.', builds: 'Unit 17: prefixes', teams: 'pre|dis|mis|in',
 scene: { pic: '/pics/ws5-u23-kitchen.webp', alt: 'Tzvi carries challah through the kitchen on Friday while his Abba cooks; three blank cards are pinned on a cork board',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
- places: [{ x: 16, y: 26, w: 22, h: 14 }, { x: 16, y: 64, w: 22, h: 14 }, { x: 46, y: 28, w: 20, h: 14 }, { x: 76, y: 74, w: 20, h: 14 }],
+ places: [{ x: 16, y: 26, w: 22, h: 14 }, { x: 16, y: 64, w: 22, h: 14 }, { x: 62, y: 20, w: 20, h: 14 }, { x: 76, y: 74, w: 20, h: 14 }],
  at: { x: 52, y: 12, w: 62 },
  grows: { pieces: ['/pics/ws5-u23-plate.webp'], size: 6, n: 6, path: [[62,62], [92,86], 0] } },
 say: { prewash: 'pre + wash', preheats: 'pre + heats', preview: 'pre + view (iew says “yoo”)', prejudge: 'pre + judge (dge)',
