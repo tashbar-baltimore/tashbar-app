@@ -36,8 +36,9 @@
         then: { kind: 'sign', left: a1 + '/' + b1, right: a2 + '/' + d, want: want }, why: a1 + '/' + b1 + ' = ' + m + '/' + d + '. ' + m + '/' + d + ' is ' + word + ' ' + a2 + '/' + d + '. So <b>' + a1 + '/' + b1 + ' ' + want.replace('<', '&lt;').replace('>', '&gt;') + ' ' + a2 + '/' + d + '</b>.' }); }
   };
   var LEVELS = [
-    { name: 'Same place, new name', n: 3, gen: function (k) { return I.same(null, k === 0); } },
-    { name: 'Which is more?', n: 3, gen: function (k) { return I.cmp(k === 0); } }
+    { name: 'Same place, new name', n: 2, gen: function (k) { return I.same(PV.pick(PAIRS.filter(function (p) { return p[2] <= 8; })), k === 0); } },
+    { name: 'Smaller parts', n: 2, gen: function () { return I.same(PV.pick(PAIRS.filter(function (p) { return p[2] > 8; }))); } },
+    { name: 'Which is more?', n: 2, gen: function (k) { return I.cmp(k === 0); } }
   ];
   var checkSet = function () { return [I.same(), I.same(), I.eli(), I.cmp(), I.cmp(), I.same()]; };
   var S = [], box = { stars: 1 };

@@ -14,6 +14,8 @@
   RO.big = function (h) { return '<div class="num" style="text-align:center;font-size:44px">' + h + '</div>'; };
   /* k parts of d as words for the screen: 7/4 (frac) or 1 3/4 (mixed, in html) */
   RO.mixOf = function (k, d) { var w = Math.floor(k / d), a = k % d; return a ? RO.mn(w || '', a, d) : String(w); };
+  /* the same inside the rope's picture (svg text): the whole number big, the fraction smaller beside it */
+  RO.smix = function (k, d) { var w = Math.floor(k / d), a = k % d; return a ? (w ? w + '<tspan dx="5" font-size="70%">' + a + '/' + d + '</tspan>' : a + '/' + d) : String(w); };
   RO.mixSay = function (k, d) { var w = Math.floor(k / d), a = k % d; return a ? (w ? w + ' and ' : '') + a + '/' + d : String(w); };
 
   /* THE ROPE, in a box over the water. viewBox 1000 x 180 (the box keeps that shape on the 16:9 picture).
@@ -48,9 +50,9 @@
     if (o.tap) for (k = 1; k <= n; k++) h += '<g class="ro-hit" data-rf="' + k + '" tabindex="0" role="button" aria-label="float ' + k + '"><circle cx="' + X(o, k) + '" cy="' + y + '" r="' + Math.min(30, 430 / n) + '" fill="transparent"/></g>';
     if (o.flag) { var fx = X(o, o.flag.k); h += '<line x1="' + fx + '" y1="' + (y - 6) + '" x2="' + fx + '" y2="' + (y - 62) + '" stroke="#3a220e" stroke-width="4"/><path d="M' + fx + ' ' + (y - 62) + ' l34 10 l-34 10 z" fill="#ffd84a" stroke="#6a4a00" stroke-width="2"/>' +
       (o.flag.text ? '<text class="ro-g" x="' + (fx + 6) + '" y="' + (y - 70) + '" text-anchor="middle">' + o.flag.text + '</text>' : ''); }
-    var boat = function (k, ghost) { var bx = X(o, k); return '<g' + (ghost ? ' opacity=".45"' : '') + '><path d="M' + (bx - 26) + ' ' + (y - 30) + ' h52 l-9 16 h-34 z" fill="#2f7a46" stroke="#123a20" stroke-width="3"/><rect x="' + (bx - 12) + '" y="' + (y - 50) + '" width="24" height="20" rx="3" fill="#f6e3b0" stroke="#6b4a22" stroke-width="3"/><line x1="' + bx + '" y1="' + (y - 14) + '" x2="' + bx + '" y2="' + (y - 4) + '" stroke="#123a20" stroke-width="3"/></g>'; };
-    if (o.start != null && o.boat !== o.start) h += boat(o.start, true);
-    if (o.boat != null) h += boat(o.boat) + (o.boatText ? '<text class="ro-a" x="' + Math.max(70, Math.min(930, X(o, o.boat))) + '" y="' + (y - 66) + '" text-anchor="middle">' + o.boatText + '</text>' : '');
+    var boat = function (k, ghost) { var bx = X(o, k); return '<g transform="translate(' + bx + ' ' + y + ') scale(1.3) translate(' + (-bx) + ' ' + (-y) + ')"' + (ghost ? ' opacity=".45"' : '') + '><path d="M' + (bx - 26) + ' ' + (y - 30) + ' h52 l-9 16 h-34 z" fill="#2f7a46" stroke="#123a20" stroke-width="3"/><rect x="' + (bx - 12) + '" y="' + (y - 50) + '" width="24" height="20" rx="3" fill="#f6e3b0" stroke="#6b4a22" stroke-width="3"/><line x1="' + bx + '" y1="' + (y - 14) + '" x2="' + bx + '" y2="' + (y - 4) + '" stroke="#123a20" stroke-width="3"/></g>'; };
+    if (o.start != null && o.boat !== o.start) h += boat(o.start, o.boat != null);   /* where the boat is now; faded once he has moved it */
+    if (o.boat != null) h += boat(o.boat) + (o.boatText ? '<text class="ro-a" x="' + Math.max(70, Math.min(930, X(o, o.boat))) + '" y="' + (y - 78) + '" text-anchor="middle">' + o.boatText + '</text>' : '');
     return '<div class="ro-box"><svg viewBox="0 0 1000 226" preserveAspectRatio="xMidYMid meet" role="img" aria-label="a rope across the river, ' + o.W + (o.W > 1 ? ' wholes' : ' whole') + ', each cut in ' + o.d + '">' + h + '</svg></div>';
   };
   RO.put = function (o) { css(); var host = $('#pvspots'); if (!host) return; host.innerHTML = RO.svg(o); if ($('#pvsc')) $('#pvsc').classList.add('asking'); };
@@ -64,7 +66,7 @@
     var txt = o.text || function (k) { return k + '/' + o.d; };
     var base = function (quiet) { return { W: o.W, d: o.d, old: quiet ? 0 : o.old, oldLabels: o.help && !quiet, labels: o.help && !quiet, start: o.start, flag: o.flag }; };
     it.draw = function (sc, head, finish, quiet) {
-      PV.show(sc, head + STAGE.say(o.say) + (o.show || '') + '<div class="runline" id="rl">' + (quiet ? (o.qline || 'Tap the float.') : (o.line || 'Tap the float.')) + '</div><p class="hline" id="roq" hidden></p><div id="rop" hidden></div>');
+      PV.show(sc, head + STAGE.say(o.say) + (o.show || '') + '<div class="runline" id="rl">' + (quiet ? (o.qline || 'Tap the float.') : (o.line || 'Tap the float.')) + '</div><p class="hline" id="roq" style="font-size:24px;font-weight:800;margin:6px 0" hidden></p><div id="rop" hidden></div>');
       var b = base(quiet); b.tap = true; RO.put(b);
       $$('[data-rf]').forEach(function (g) { var go = function () {
         var k = +g.getAttribute('data-rf'), s = base(quiet); s.boat = k; s.boatText = txt(k); RO.put(s); STAGE.tone([[420 + k * 18, .05, .09, 'triangle']]);
