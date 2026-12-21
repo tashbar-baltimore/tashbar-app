@@ -72,6 +72,25 @@ module.exports = async function (browser) {
     else out.oks.push('Send-back on its own (no lesson): the game\'s own steps showed, then back to the run');
     await p2.close();
   } catch (e) { out.fails.push('Send-back on its own: ' + String(e.message || e).slice(0, 300)); }
+  /* F-LOOP step 4: the game on its own, a skill a lesson teaches: that lesson's "learn it again" opens over the game, then back to the run */
+  try {
+    const p3 = await ctx.newPage(); p3.on('pageerror', e => errs.push(e.message));
+    await p3.goto('http://v2.test/games/sky-bridges/index.html'); await p3.waitForFunction(() => window.GKIT && window.GKIT.sameTwice, null, { timeout: 30000 });
+    await p3.evaluate(() => { window.__how = null; const o = { skill: 'MATH.OPS.L02.01', line: 'You forgot the 1.', fallback: done => { window.__own = 1; done(); }, onBack: h => { window.__how = h; } };
+      GKIT.sameTwice('carry', o); GKIT.sameTwice('carry', o); });
+    await p3.waitForSelector('.gk-sendback iframe', { timeout: 15000 });
+    const fr = p3.frames().find(f => /g1-math\/add1\.html\?sendback=carry/.test(f.url()));
+    if (!fr) throw new Error('no lesson page over the game (frames: ' + p3.frames().map(f => f.url()).join(', ') + ')');
+    await fr.waitForSelector('#next', { timeout: 30000 });
+    const line = await fr.evaluate(() => (document.querySelector('.st-cmd') || document.body).textContent);
+    if (!/learn it again/i.test(line)) throw new Error('the lesson did not open on "learn it again": ' + line.slice(0, 120));
+    await fr.evaluate(() => { window.parent.postMessage({ half: 'reteach-done' }, location.origin); });   /* the lesson's own end, as its last "Back to the game" sends it */
+    await p3.waitForFunction(() => window.__how, null, { timeout: 10000 });
+    const r3 = await p3.evaluate(() => ({ how: window.__how, own: window.__own || 0, left: !!document.querySelector('.gk-sendback') }));
+    if (r3.how !== 'lesson' || r3.own || r3.left) out.fails.push('Send-back on its own with a lesson: expected the lesson, then back to the game; got ' + JSON.stringify(r3));
+    else out.oks.push('Send-back on its own, a skill a lesson teaches: g1-math/add1 "learn it again" opened over The Sky Bridges, then back to the run');
+    await p3.close();
+  } catch (e) { out.fails.push('Send-back on its own with a lesson: ' + String(e.message || e).slice(0, 300)); }
   if (errs.length) out.fails.push('Send-back: page errors: ' + errs.slice(0, 3).join(' | '));
   await ctx.close(); fs.rmSync(dist, { recursive: true, force: true });
   return out;

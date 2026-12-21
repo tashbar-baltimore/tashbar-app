@@ -1,0 +1,274 @@
+{
+ "reviewer": "fresh reviewer (Claude subagent; did not write g2-words/ws1, ws3-ws10, ws-unit.js or ws-bank.js)",
+ "date": "2026-12-21",
+ "build": "de1f9964a",
+ "method": "Loaded each unit with node and dumped every field the lean shape uses (today, warm, groups with bin/tap/blank, teach parts/notes/end/we, reteach, SENT, CLUE). Read the lean path of ws-unit.js (LEAN, watch, Together, TRY, sortItem/cardOf, gapItem/fixItem/ruleOf, spellSent/spellClue, checkSet, sounds/spellWhy). Ran ws-unit.js in node with stubs and printed ruleOf for every word (3 runs each) to check the gap and fix tiles. Checked every blank regex against its words (each hides the deciding part; Units 4-7 hide from the vowel to the end). Read every Snowline item of WS1, WS3-WS10 (read, find, sort, fit, rhyme) for one right answer. Looked at contact sheets of the newest shots (b/g2-words ws3-ws10: Today, Watch me, Together, try sort/gap/sentence, check, done, 1366 and 390). No Unit 1 shots exist; Unit 1 judged from code. Gate labels with slashes in the game were skipped (known item).",
+ "earlierFixes": {
+  "ws4 reteach cape note": "fixed ('Write e. You do not hear it.')",
+  "ws9 reteach shape sounds": "fixed ('Three sounds, four boxes.')",
+  "ws10 Today thr": "fixed (Today names str, spl, scr)",
+  "ws8 barge fit two right": "fixed (gates ice, mice)",
+  "ws4-ws8 slashes in Watch me notes": "fixed in the notes; still in the shared why line 'x says /ks/' (Units 1, 5, 6)",
+  "ws4-ws7 a_e bin notation": "fixed ('long a + silent e (as in plane)')",
+  "ws3 crack note": "fixed ('You hear k and r. Write c.')",
+  "ws8 soft c/g": "fixed: piles are 'c says s' and 'g says j', the sort hides ce/ge so it tests hearing",
+  "ws7 tote / ws10 odd / ws4 cross": "gone; the fuse sentence is still hard (should-fix)",
+  "feel (template, static scene, sort by looks)": "partly: lean 1b shape and hidden-part cards in Units 3-10; Unit 1 still sorts by looks; scene still a backdrop",
+  "ws1 slashes in teach, 'The point' box, oops wording": "fixed (lean shape has no point box or oops)",
+  "ws1 apple/igloo picture on the piles": "not done (piles are text labels); the reteach names apple and igloo"
+ },
+ "shared": [
+  "Slash notation after a miss: ws-unit.js sounds() has `if (/x/.test(w)) s += ' · x says /ks/';` and spellWhy shows it on the why line (six, fix, mix, box, fox). Fix: `' · x says k and s'`.",
+  "Feel 3 (shared): the 1b order is right and every act is on the picture, but the scene is a backdrop. The spelled word floats over the sky, a table or the grass instead of landing on a thing that needs it, the sort piles are small dashed label boxes on the picture, and the growing pieces (fish, jars, leaves) are decoration that grows by itself, which 1b forbids. All 9 units play the same 6-item try in the same order. Fix in ws-unit.js and each cfg.scene: put `at` on a real object that takes the word (the jar label, the sign, the dog's tag), make each pile a real object in the scene (two bags, two jars), and have the sorted card land in or on it.",
+  "Together after a rule step (ck, ll, dge, tch) picks any word of the same pile, often one without the rule (Units 1, 3, 4, 5, 6, 8). Set teach[i].we to the rule word so the Together practises the step just shown. Should-fix.",
+  "Done picture for Units 3-10 is the same park picture (/pics/ws-bg-park.webp), unrelated to each unit's scene. Should-fix: use the unit's scene picture.",
+  "Pair: each Snowline level uses the lesson's own words, sentences and rule, so lesson and game pair well (4 each)."
+ ],
+ "lessons": [
+  {
+   "id": "g2-words/ws1",
+   "scores": {
+    "answers": 5,
+    "words": 1,
+    "feel": 2,
+    "pictures": 4,
+    "pair": 4
+   },
+   "verdict": "FAIL: fix the sort, then the shared x line",
+   "problems": [
+    {
+     "what": "Sort by looks. No group has `blank`, so the cards read 'has', 'six', 'will' in full. He can see the a or the i and sort without listening (CLAUDE.md: no answers he can find by looks alone). Units 2-10 all hide the part that decides the pile; Unit 1 does not.",
+     "file": "v2/app/g2-words/ws1.js",
+     "fix": "Add \"blank\": \"a\" to the short a group and \"blank\": \"i\" to the short i group (cards become h?s, s?x, w?ll, ?f, and he taps the speaker to hear each word)."
+    },
+    {
+     "what": "Slash notation after a miss: spellWhy uses sounds(), which adds ' · x says /ks/' for six, fix (and mix, box, fox in Units 5 and 6).",
+     "file": "v2/app/g2-words/ws-unit.js (sounds)",
+     "text": "if (/x/.test(w)) s += ' · x says /ks/';",
+     "fix": "s += ' · x says k and s';"
+    },
+    {
+     "what": "'if' has no middle: Today 'Listen to the middle: a or i?' and sortHint 'Say each word. Listen to the middle.' are not true for 'if' (the i comes first).",
+     "file": "v2/app/g2-words/ws1.js",
+     "fix": "sortHint: 'Say each word. Do you hear a or i?' (Today can stay; the hint is what he reads on a miss)."
+    },
+    {
+     "what": "Together after the ll rule (teach 3, will) picks any short i word (him, if, six), so the ll rule is never practised there.",
+     "file": "v2/app/g2-words/ws1.js",
+     "fix": "teach[2].we = { w: 'will', hint: 'Short i, then l at the end: ll.' } (will is the only ll word in the list). Should-fix."
+    },
+    {
+     "what": "No screenshots of Unit 1 exist; judged from the code. Pictures 4 assumes the fish tank scene plays like Units 3-10.",
+     "fix": "Take the 1366 and 390 shots before it goes to the HoS."
+    }
+   ]
+  },
+  {
+   "id": "g2-words/ws3",
+   "scores": {
+    "answers": 5,
+    "words": 3,
+    "feel": 3,
+    "pictures": 4,
+    "pair": 4
+   },
+   "verdict": "FAIL: the l-blend pile is never shown in Watch me",
+   "problems": [
+    {
+     "what": "Rule 3: Watch me shows gr (grass), sk (mask) and cr (crack, a second r word). tr, st, cl, pl, lk and lt are never shown, and the whole l-blend pile (clap, plans, milk, belt) has no Watch me. He sorts it in the try and spells it in the test and the game.",
+     "file": "v2/app/g2-words/ws3.js",
+     "fix": "Make teach 2 an l-blend word, e.g. clap: parts c|l|a|p, notes 'Write c.' / 'l right after it. Write l. You hear both.' / 'Short a. Write a.' / 'Write p.', end 'cl at the start: clap. At the end: lk in milk, lt in belt.' Put the s-blend in an end line: teach 1 end 'gr at the start: grass. Also tr in trips.'; teach 3 end 'cr, then ck: crack. Also st in still, sk in mask.'"
+    },
+    {
+     "what": "Grown-up word in pile labels, game labels and the game example: 'r-blend (gr, cr, tr)', 'an r-blend', 'gr is an r-blend: grab. st is an s-blend: stop. fl is an l-blend: flag.' A weak Grade 2 reader cannot read 'r-blend'. 'blend' is said once in a note but never shown with a picture.",
+     "file": "v2/app/g2-words/ws3.js groups; v2/app/games/snowline/mk-ws.js (WS3 example)",
+     "fix": "bin 'gr, cr, tr' / 'st, sk' / 'cl, pl, lk, lt'; tap 'gr, cr or tr' etc.; sortSay 'Which two letters? Sort.'; game example 'gr: grab. st: stop. cl: clap.' Should-fix."
+    },
+    {
+     "what": "Crude word in the fix-it item: ruleOf('clap') may use 'cr' as the wrong part, so a fix item shows 'crap'. The 6-item try only uses fixItem on the s-blend pile, but the full ladder (a unit that is not lean, Level 2 k=2) runs fixItem on the l-blend pile.",
+     "file": "v2/app/g2-words/ws3.js",
+     "fix": "\"notFix\": [\"crap\"]"
+    }
+   ]
+  },
+  {
+   "id": "g2-words/ws4",
+   "scores": {
+    "answers": 5,
+    "words": 4,
+    "feel": 3,
+    "pictures": 4,
+    "pair": 4
+   },
+   "verdict": "PASS on answers and words; feel is the shared fail",
+   "problems": [
+    {
+     "what": "Teach 3 note uses '+': 'Short a, e, i, o or u, then k? Write ck. Long a? Write k + silent e: bake.'",
+     "file": "v2/app/g2-words/ws4.js",
+     "fix": "'... Long a? Write k, then a silent e: bake.' Should-fix."
+    },
+    {
+     "what": "Together after the ck rule (back) picks bag/cap/jam/mad (no ck).",
+     "fix": "teach[2].we = { w: 'back' } or leave as is. Should-fix."
+    }
+   ]
+  },
+  {
+   "id": "g2-words/ws5",
+   "scores": {
+    "answers": 5,
+    "words": 1,
+    "feel": 3,
+    "pictures": 4,
+    "pair": 4
+   },
+   "verdict": "FAIL only on the shared x line ('x says /ks/' after a miss on mix)",
+   "problems": [
+    {
+     "what": "Slash notation in the why line for mix (shared sounds()).",
+     "fix": "See the shared fix."
+    }
+   ]
+  },
+  {
+   "id": "g2-words/ws6",
+   "scores": {
+    "answers": 3,
+    "words": 1,
+    "feel": 3,
+    "pictures": 4,
+    "pair": 4
+   },
+   "verdict": "FAIL: one sentence fits two words; the shared x line",
+   "problems": [
+    {
+     "what": "Two can fit: 'Grab the ___ and tug.' (lesson SENT rope, and Snowline fit 'Grab the _ and tug.|rope|box|dog'). 'Grab the box and tug' also makes sense.",
+     "file": "v2/app/g2-words/ws6.js SENT.rope (and the WS6 fit item built from it)",
+     "fix": "'Tie the box with a ___.' (rope only; box and dog are its wrong gates)."
+    },
+    {
+     "what": "Slash notation in the why line for box and fox (shared sounds()).",
+     "fix": "See the shared fix."
+    },
+    {
+     "what": "CLUE home starts with a capital: 'The place where you live'.",
+     "fix": "'the place where you live'. Should-fix."
+    }
+   ]
+  },
+  {
+   "id": "g2-words/ws7",
+   "scores": {
+    "answers": 5,
+    "words": 4,
+    "feel": 3,
+    "pictures": 4,
+    "pair": 4
+   },
+   "verdict": "PASS on answers and words; feel is the shared fail",
+   "problems": [
+    {
+     "what": "'fuse' (from the book) is a word few Grade 2 boys know, and its sentence and clue do not help: 'Heat can ___ two bits of tin.' / 'join two things'.",
+     "fix": "'Heat can ___ two bits of tin. It melts them into one.'; clue 'melt two things into one'. Should-fix."
+    },
+    {
+     "what": "'huge' needs g to say j, which is taught in Unit 8. No Watch me here names it.",
+     "fix": "teach 2 end: 'Silent e: the u says its name: mule. In huge, g says j.' Should-fix."
+    },
+    {
+     "what": "CLUE huge 'so big' is weak.",
+     "fix": "'very, very big'. Should-fix."
+    }
+   ]
+  },
+  {
+   "id": "g2-words/ws8",
+   "scores": {
+    "answers": 5,
+    "words": 1,
+    "feel": 3,
+    "pictures": 4,
+    "pair": 4
+   },
+   "verdict": "FAIL: a muddled Watch me line and an ungrammatical game question",
+   "problems": [
+    {
+     "what": "Watch me line (seen in ws8-1366-006-teach1.png): 'Long i: long i. Write <b>i</b>.' says the same thing twice and tells him nothing.",
+     "file": "v2/app/g2-words/ws8.js teach[0].notes[0]",
+     "fix": "'You hear i say its name. Write <b>i</b>.'"
+    },
+    {
+     "what": "Game question built from the pile name: 'Which word has c says s?' and 'Which word has g says j?' are not sentences.",
+     "file": "v2/app/games/snowline/mk-ws.js FINDASK (then rebuild ws-bank.js)",
+     "fix": "FINDASK['WS8:c says s'] = 'Which word has a c that says s?'; FINDASK['WS8:g says j'] = 'Which word has a g that says j?'"
+    },
+    {
+     "what": "'range' sentence uses a word a Grade 2 boy may not know: 'Cows graze on the ___.'",
+     "fix": "'Cows eat grass on the open ___.' Should-fix."
+    },
+    {
+     "what": "'barge' has ar (not taught until later) and no Watch me names it.",
+     "fix": "Add to teach 3 end: '... dge, as in badge. In barge, the ar says ar.' or leave it as the book's word. Should-fix."
+    }
+   ]
+  },
+  {
+   "id": "g2-words/ws9",
+   "scores": {
+    "answers": 5,
+    "words": 1,
+    "feel": 3,
+    "pictures": 5,
+    "pair": 4
+   },
+   "verdict": "FAIL: sh, ch, wh and ng never shown; 'team' on screen",
+   "problems": [
+    {
+     "what": "Rule 3: Watch me shows th (thin), tch (catch) and ph (phone). sh (shape, trash), ch (chop), wh (while) and ng (sting, bring) are never shown or named in an end line, yet he sorts them, the gap and fix items use them (tiles sh, ch, wh, ng), and the test and game spell them.",
+     "file": "v2/app/g2-words/ws9.js teach ends",
+     "fix": "teach 1 end: 'th: two letters, one sound: thin. So are sh in shape, ch in chop, wh in while.'; teach 3 end: 'ph says f: phone. ng in bring is one sound too.'"
+    },
+    {
+     "what": "Grown-up word 'team' on screen: sortSay 'Sort by the letter team.' (seen in ws9-1366-017), sortHint 'Two letters, one sound. Find the team.', teach 1 end 'The th is a team: thin.', done.say 'I can spell letter teams!'; game rule 'Two letters, one sound. Find the team.' and example 'The th is a team: thin.' Units 11-20 already had 'teams' taken out for this reason.",
+     "file": "v2/app/g2-words/ws9.js (and the WS9 rule/example in mk-ws.js, from the cfg)",
+     "fix": "sortSay 'Which two letters make the sound?'; sortHint 'Two letters, one sound. Which two?'; teach 1 end as above; done.say 'I can spell sh, ch, th, ph, ng and wh!'"
+    }
+   ]
+  },
+  {
+   "id": "g2-words/ws10",
+   "scores": {
+    "answers": 5,
+    "words": 3,
+    "feel": 3,
+    "pictures": 4,
+    "pair": 4
+   },
+   "verdict": "FAIL: spr, spl and thr never shown in Watch me",
+   "problems": [
+    {
+     "what": "Rule 3: Watch me shows str (stripe), shr (shrub) and scr (scratch). spr (spring), spl (splash, split) and thr (throne) are not shown or named, although Today names spl and he sorts, fills and spells them.",
+     "file": "v2/app/g2-words/ws10.js teach ends",
+     "fix": "teach 1 end: 's, t, r: stripe. s, p, r: spring. s, p, l: splash.'; teach 2 end: 'sh, then r: shrub. th, then r: throne.'"
+    },
+    {
+     "what": "Grown-up words and '+': teach 1 end 'The str is a three-letter blend: stripe.', teach 2 end 'It is sh + r: shrub.', done 'I can spell three-letter blends!', game example 'The str is a three-letter blend: stripe.'",
+     "fix": "Ends as above; done 'I can spell str, spl, scr and more!' Should-fix."
+    }
+   ]
+  }
+ ],
+ "mustFix": [
+  "ws1.js groups: add \"blank\": \"a\" (short a) and \"blank\": \"i\" (short i) so the sort cards hide the vowel (now 'has', 'six' are shown whole: sort by looks).",
+  "ws-unit.js sounds(): \"if (/x/.test(w)) s += ' · x says /ks/';\" -> \"' · x says k and s'\" (why line in Units 1, 5, 6).",
+  "ws3.js teach: the l-blend pile (cl, pl, lk, lt) and tr, st are never shown in Watch me; make teach 2 'clap' and name the rest in end lines (see ws3 problem 1).",
+  "ws3.js: add \"notFix\": [\"crap\"] (fixItem on clap can show 'crap').",
+  "ws6.js SENT.rope \"Grab the ___ and tug.\" (box also fits; Snowline gates rope|box|dog) -> \"Tie the box with a ___.\", then rebuild ws-bank.js.",
+  "ws8.js teach[0].notes[0] \"Long i: long i. Write <b>i</b>.\" -> \"You hear i say its name. Write <b>i</b>.\"",
+  "snowline/mk-ws.js FINDASK: 'WS8:c says s' -> 'Which word has a c that says s?', 'WS8:g says j' -> 'Which word has a g that says j?' (now 'Which word has c says s?'), then rebuild ws-bank.js.",
+  "ws9.js: sh, ch, wh, ng never shown in Watch me; teach[0].end \"The th is a team: thin.\" -> \"th: two letters, one sound: thin. So are sh in shape, ch in chop, wh in while.\"; teach[2].end \"The ph says f: phone.\" -> \"ph says f: phone. ng in bring is one sound too.\"",
+  "ws9.js 'team': sortSay \"Sort by the letter team.\" -> \"Which two letters make the sound?\"; sortHint \"Two letters, one sound. Find the team.\" -> \"Two letters, one sound. Which two?\"; done.say \"I can spell letter teams!\" -> \"I can spell sh, ch, th, ph, ng and wh!\" (and the WS9 game rule/example that copy them).",
+  "ws10.js: spr, spl, thr never shown in Watch me; teach[0].end \"The str is a three-letter blend: stripe.\" -> \"s, t, r: stripe. s, p, r: spring. s, p, l: splash.\"; teach[1].end \"It is sh + r: shrub.\" -> \"sh, then r: shrub. th, then r: throne.\"",
+  "Feel 3 in all 9 units (under 4 is a fail): the scene is a backdrop and the growing pieces are decoration; see shared item 2."
+ ]
+}
