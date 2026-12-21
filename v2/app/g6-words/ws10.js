@@ -4,7 +4,7 @@
    The sort hides the prefix: he reads ?lect and picks col by the rule. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
- places: [ { x: 19, y: 34, w: 19, h: 12, top: true }, { x: 39.5, y: 34, w: 19, h: 12, top: true }, { x: 60.5, y: 34, w: 19, h: 12, top: true }, { x: 81, y: 34, w: 19, h: 12, top: true } ],
+ places: [ { x: 19, y: 58, w: 19, h: 12, top: true }, { x: 39.5, y: 58, w: 19, h: 12, top: true }, { x: 60.5, y: 58, w: 19, h: 12, top: true }, { x: 81, y: 58, w: 19, h: 12, top: true } ],
  at: { x: 50, y: 74, w: 40 },
  grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
@@ -25,18 +25,18 @@ groups: [
  { blank: '^cor', bin: 'cor', tap: 'cor', tapSay: 'Tap the words that start with cor.', words: ['correct', 'correspond', 'corrode'] }
 ],
 SENT: {
- concert: 'We went to a Jewish music ___.', contain: 'These boxes ___ books for the library.', confirm: 'Please call to ___ the time.', connect: 'Use the wire to ___ the two parts.',
- combine: 'Now ___ the flour and the eggs in a bowl.', compare: 'Let’s ___ the two maps.', community: 'Our ___ helps every family in need.', companion: 'On the long trip, my brother was a good ___.', compound: 'Sunflower is a ___ word.',
+ concert: 'We went to a Jewish music ___.', contain: 'These boxes ___ books for the library.', confirm: 'Please call to ___ that you are coming.', connect: 'Use the wire to ___ the two parts.',
+ combine: 'Now ___ the flour and the eggs in a bowl.', compare: 'Let’s ___ the two maps. Which one is bigger?', community: 'Our ___ helps every family in need.', companion: 'On the long trip, my brother was a good ___.', compound: 'Sunflower is a ___ word.',
  collect: 'I ___ stamps from many lands.', collapse: 'The old shed may ___ in the storm.', collide: 'Two carts can ___ if no one looks.', colleague: 'Abba ate lunch with a ___ from work.',
  correct: 'Circle the ___ answer.', correspond: 'I ___ with my cousin by letter.', corrode: 'Salt water can ___ metal.'
 },
 CLUE: { corrode: 'to wear metal away slowly, like rust', colleague: 'a person you work with', compound: 'a word made of two words', collide: 'to crash into each other', community: 'the people who live in one place', correspond: 'to write letters back and forth' },
 RHY: [ ['slide', ['collide', 'wide'], ['slid', 'correct']], ['road', ['corrode', 'code'], ['rod', 'combine']], ['fine', ['combine', 'line'], ['fin', 'connect']] ],
-warm: [ ['supermarket', 'We buy food at the supermarket.'], ['semicircle', 'We sat in a semicircle.'] ],
-review: [ ['illegal', 'It is illegal to drive through a red light.'], ['incomplete', 'My homework is incomplete.'] ],
+warm: [ ['illegal', 'It is illegal to drive through a red light.'], ['incomplete', 'My homework is incomplete.'] ],
+review: [ ['supermarket', 'We buy food at the supermarket.'], ['semicircle', 'We sat in a semicircle.'] ],
 heart: [ ['tongue', 'Do not stick out your tongue.'], ['debt', 'He paid back his debt.'] ],
 sortSay: 'Sort by the first part.', sortHint: 'Look at the next letter. Then pick con, com, col or cor.',
-hook: { label: 'Together', title: 'Con changes too.', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
+hook: { label: 'Together', title: 'Con can change to com, col or cor.', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  pair: [ { text: 'A red string will <b>connect</b> the cards.', pic: '/pics/ws6-sc-archive.webp', alt: 'A red string links blank cards on a cork board' },
          { text: 'The boys <b>compare</b> the photos.', pic: '/pics/ws6-sc-photowall.webp', alt: 'Boys look at a wall of school photos' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">I ___ stamps from many lands.</p>', opts: ['colect', 'collect'], right: 1, n: 'collect',

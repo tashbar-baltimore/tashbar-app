@@ -1,0 +1,251 @@
+{
+ "reviewer": "fresh reviewer, sample 9 (did not write these units)",
+ "date": "2026-12-21",
+ "read": [
+  "v2/app/g6-words/ws10.js",
+  "v2/app/g6-words/ws11.js",
+  "v2/app/g7-words/ws5.js",
+  "v2/app/g8-words/ws1.js",
+  "v2/app/g2-words/ws-unit.js (PARTS, partOK, buildParts, BOX, Together, reteach)",
+  "v2/app/games/snowline/ws-bank.js rows G6U10, G6U11, G7U5, G8U1; mk-ws.js (rule from the New rule/New roots header line)",
+  "words of the builds units: g6-words/ws8.js, g6-words/ws9.js, g7-words/ws4.js, g7-words/ws14.js",
+  "art: challah-on-shabbos-tray.webp, catalog rows of the 3 scenes",
+  "screens: all 4 units at 1366x768; g6-words/ws11 and g8-words/ws1 at 390x844 (scratchpad rev9); no page errors in any walk"
+ ],
+ "across_all": [
+  "No wrong answer key in the 4 lessons or the 4 game levels; every sort word is in its right pile and every game fit row has one word that fits among its gates.",
+  "G6U11: 4 SENT lines fit a second unit word (nervous, furious, curious, courageous), so mk-ws dropped them and the game has 11 fit rows, not 15. Its say splits for obvious, various, previous and gorgeous have no ious/eous part, so partOK fails and those 4 words build from letter tiles. Watch me shows ser + i + ous and courage + ous, but Together hands him ious and eous tiles.",
+  "G8U1 GAME RULE IS BROKEN: the header note \"(docs/art-orders/WS6.md, WS6-2)\" splits at \".md\" and mk-ws puts \"md, WS6-2); the scene, its places and the page are in.\" into the rule line the boy reads.",
+  "Courthouse scene (G6U11, G8U1): the three pile labels sit above the plaques (on the door window), not on the three blank plaques; the build boxes (at y 10) are clipped at the top edge of the picture over the pillars, at 1366 and 390.",
+  "Boiler scene (G7U5): the Watch me / Together boxes (at y 25.5) cover the faces of three boys at 1366.",
+  "Layout scene (G6U10): the four pile labels sit on the boys chests and hands (y 34), not on the four blank columns of the page; no face covered.",
+  "G6U10 warm-up spells Unit 9 words (supermarket, semicircle) though the unit builds on Unit 8 (in, im, il, ir).",
+  "G7U5 game rhyme rows (hot/pot, wet/net, feel/meal) use no unit word: three game rows without the skill.",
+  "Art: the G6U11 hook picture challah-on-shabbos-tray has Hebrew letters engraved on the tray (text in a picture); thermometer.webp shows scale numbers (a real instrument, already used in 1.0). Same cast across all screens; boys and men only; no other rule break seen.",
+  "Today pictures match their sentences except G6U11 (the hook says ous means full of, but enormous and gorgeous do not show full of) and G7U5 (sympathy shown with Benny alone, no sick friend). \"Let's start\" is above the fold at 1366x768 and 390x844 in every unit checked."
+ ],
+ "units": {
+  "G6U10 (g6-words/ws10)": {
+   "answers": 4,
+   "words": 4,
+   "teach": 4,
+   "feel": 4,
+   "pair": 5,
+   "pass": true,
+   "fixes": [
+    {
+     "file": "v2/app/g6-words/ws10.js",
+     "field": "SENT.compare",
+     "old": "'Let’s ___ the two maps.'",
+     "new": "'Let’s ___ the two maps. Which one is bigger?'",
+     "why": "combine, connect and collect also fit the old line."
+    },
+    {
+     "file": "v2/app/g6-words/ws10.js",
+     "field": "SENT.confirm",
+     "old": "'Please call to ___ the time.'",
+     "new": "'Please call to ___ that you are coming.'",
+     "why": "correct also fits \"call to ___ the time\"."
+    },
+    {
+     "file": "v2/app/g6-words/ws10.js",
+     "field": "hook.title",
+     "old": "'Con changes too.'",
+     "new": "'Con can change to com, col or cor.'",
+     "why": "'too' points to another unit; say the thing itself (plain words)."
+    },
+    {
+     "file": "v2/app/g6-words/ws10.js",
+     "field": "warm / review",
+     "old": "warm: [['supermarket', ...], ['semicircle', ...]], review: [['illegal', ...], ['incomplete', ...]]",
+     "new": "warm: [['illegal', 'It is illegal to drive through a red light.'], ['incomplete', 'My homework is incomplete.']], review: [['supermarket', 'We buy food at the supermarket.'], ['semicircle', 'We sat in a semicircle.']]",
+     "why": "The warm-up must be the skill it builds on (Unit 8, in/im/il/ir); supermarket and semicircle are Unit 9."
+    },
+    {
+     "file": "v2/app/g6-words/ws10.js",
+     "field": "scene.places[0..3].y",
+     "old": "34",
+     "new": "58",
+     "why": "Put the con/com/col/cor labels on the four blank columns of the page, not on the boys. Check at 1366 and 390."
+    }
+   ]
+  },
+  "G6U11 (g6-words/ws11)": {
+   "answers": 4,
+   "words": 4,
+   "teach": 3,
+   "feel": 3,
+   "pair": 4,
+   "pass": false,
+   "fixes": [
+    {
+     "file": "v2/app/g6-words/ws11.js",
+     "field": "SENT.nervous",
+     "old": "'I felt ___ before the big test.'",
+     "new": "'My hands shook. I felt ___ before the big test.'",
+     "why": "furious and serious also fit; the game had to drop this row."
+    },
+    {
+     "file": "v2/app/g6-words/ws11.js",
+     "field": "SENT.furious",
+     "old": "'The coach was ___ about the late bus.'",
+     "new": "'The coach was very angry. He was ___ about the late bus.'",
+     "why": "nervous and serious also fit; dropped from the game."
+    },
+    {
+     "file": "v2/app/g6-words/ws11.js",
+     "field": "SENT.curious",
+     "old": "'The ___ boy asked many questions.'",
+     "new": "'The ___ boy wanted to know more, so he asked many questions.'",
+     "why": "nervous also fits; dropped from the game."
+    },
+    {
+     "file": "v2/app/g6-words/ws11.js",
+     "field": "SENT.courageous",
+     "old": "'The ___ firefighter ran into the house.'",
+     "new": "'The ___ firefighter was not afraid. He ran into the burning house.'",
+     "why": "famous and nervous also fit; dropped from the game. Also change hookb.show to the same line."
+    },
+    {
+     "file": "v2/app/g6-words/ws11.js",
+     "field": "say.obvious / various / previous / gorgeous",
+     "old": "obvious: 'ob + vi + ous', various: 'var + i + ous', previous: 'pre + vi + ous', gorgeous: 'gor + geous (soft g)'",
+     "new": "obvious: 'obv + ious', various: 'var + ious (vary: y to i)', previous: 'prev + ious', gorgeous: 'gorg + eous (soft g: keep the e)'",
+     "why": "No part is the pile part ious/eous, so partOK fails and he gets letter tiles for 4 of 15 words."
+    },
+    {
+     "file": "v2/app/g6-words/ws11.js",
+     "field": "teach[1]",
+     "old": "parts: ['ser', 'i', 'ous'], notes: ['Say it: seer-ee-us.', 'Hear ee? Write <b>i</b>.', 'Then add <b>ous</b>.'], end: 'ser + i + ous: serious.'",
+     "new": "parts: ['ser', 'ious'], notes: ['Say it: seer-ee-us.', 'Hear ee before us? Write <b>ious</b>.'], end: 'ser + ious: serious.'",
+     "why": "Together and the sort use the part ious; Watch me must show that same part."
+    },
+    {
+     "file": "v2/app/g6-words/ws11.js",
+     "field": "teach[2]",
+     "old": "parts: ['courage', 'ous'], notes: ['Courage ends in ge: a soft g.', 'Keep the e. Then add <b>ous</b>.'], end: 'courage + ous: courageous.'",
+     "new": "parts: ['courag', 'eous'], notes: ['Courage ends in ge: a soft g.', 'Keep the e. Write <b>eous</b>.'], end: 'courag + eous: courageous.'",
+     "why": "The sort shows courag? and Together hands an eous tile; Watch me must build the same parts."
+    },
+    {
+     "file": "v2/app/g6-words/ws11.js",
+     "field": "sortHint",
+     "old": "'Tap 🔊. Is it ous, ious or eous?'",
+     "new": "'Hear ee before us? Pick ious. After ge? Pick eous. Else ous.'",
+     "why": "eous sounds like ous; he cannot hear it. The hint must give the rule."
+    },
+    {
+     "file": "v2/app/g6-words/ws11.js",
+     "field": "hook.pair",
+     "old": "[{ text: 'The mountain is <b>enormous</b>.', pic: alaska-snowy-mountain-forest }, { text: 'The challah looks <b>gorgeous</b>.', pic: challah-on-shabbos-tray }]",
+     "new": "[{ text: 'Purim is a <b>joyous</b> day. It is full of joy.', pic: '/pics/lang-gram-purim-bags.webp', alt: 'Boys fill mishloach manos bags on Purim' }, { text: 'The firemen are <b>courageous</b>. They are full of courage.', pic: '/pics/read-flu-great-fire-1904-hoses.webp', alt: 'Firemen spray water on a big fire' }]",
+     "why": "The title says ous means full of; enormous and gorgeous do not show it. The challah tray also has engraved Hebrew letters (text in a picture). Look at the fire picture before using it."
+    },
+    {
+     "file": "v2/app/g6-words/ws11.js",
+     "field": "scene.places",
+     "old": "[{ x: 60, y: 5 }, { x: 76, y: 5 }, { x: 91, y: 5 }] (w 15, h 12, top)",
+     "new": "[{ x: 87.5, y: 6, w: 20, h: 15, top: true }, { x: 87.5, y: 24, w: 20, h: 15, top: true }, { x: 87.5, y: 43, w: 20, h: 15, top: true }]",
+     "why": "Put ous/ious/eous on the three blank plaques (stacked at the right), not on the door window."
+    },
+    {
+     "file": "v2/app/g6-words/ws11.js",
+     "field": "scene.at",
+     "old": "{ x: 22, y: 10, w: 24 }",
+     "new": "{ x: 33, y: 13, w: 24 }",
+     "why": "The build boxes are cut off at the top edge of the picture. y is the center; at 13 they sit on the pillars and door just above the heads. Check at 1366 and 390 that no face is covered."
+    }
+   ]
+  },
+  "G7U5 (g7-words/ws5)": {
+   "answers": 5,
+   "words": 5,
+   "teach": 4,
+   "feel": 3,
+   "pair": 4,
+   "pass": false,
+   "fixes": [
+    {
+     "file": "v2/app/g7-words/ws5.js",
+     "field": "say.thermometer",
+     "old": "'therm + o + me + ter'",
+     "new": "'therm + o + meter'",
+     "why": "Watch me builds therm + o + meter; Together and the try would hand him me and ter tiles instead."
+    },
+    {
+     "file": "v2/app/g7-words/ws5.js",
+     "field": "scene.at",
+     "old": "{ x: 16, y: 25.5, w: 18 }",
+     "new": "{ x: 22, y: 13, w: 18 }",
+     "why": "At 1366 the Watch me and Together boxes cover the faces of three boys. At y 13 they sit on the boiler top, above the heads. Check at 1366 and 390."
+    },
+    {
+     "file": "v2/app/g7-words/ws5.js",
+     "field": "hook.pair[1]",
+     "old": "{ text: 'His friend is sick. Benny feels <b>sympathy</b>.', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny looks thoughtful' }",
+     "new": "{ text: 'Dovid is sick. His friends feel <b>sympathy</b>.', pic: '/pics/rd-l1-sick-dovid.webp', alt: 'Two boys visit Dovid, who sits up in bed' }",
+     "why": "A cut-out of Benny alone does not show sympathy; the picture must show the feeling."
+    },
+    {
+     "file": "v2/app/g7-words/ws5.js",
+     "field": "RHY",
+     "old": "[['hot', ['pot', 'spot'], ['hat', 'thermos']], ['wet', ['net', 'jet'], ['wait', 'hydrant']], ['feel', ['meal', 'wheel'], ['fell', 'empathy']]]",
+     "new": "[['late', ['hydrate', 'plate'], ['lot', 'thermos']], ['hat', ['thermostat', 'cat'], ['hot', 'hydrant']], ['athletic', ['sympathetic', 'pathetic'], ['athlete', 'apathy']]]",
+     "why": "Three game rows use no unit word, so they practice nothing of therm/hydr/path. Rebuild ws-bank (node v2/app/games/snowline/mk-ws.js)."
+    }
+   ]
+  },
+  "G8U1 (g8-words/ws1)": {
+   "answers": 4,
+   "words": 4,
+   "teach": 5,
+   "feel": 3,
+   "pair": 3,
+   "pass": false,
+   "fixes": [
+    {
+     "file": "v2/app/g8-words/ws1.js",
+     "field": "header comment, line 4",
+     "old": "'... and writes it. Scene: P11, the courthouse plaques (docs/art-orders/WS6.md, WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */'",
+     "new": "'... and writes it. Engine: ../g2-words/ws-unit.js. Scene: P11, the courthouse plaques (docs/art-orders/WS6.md, WS6-2). */'",
+     "why": "mk-ws cuts the header at Engine:, but splits at \".md\" first, so the game rule ends \"md, WS6-2); the scene, its places and the page are in.\" Move the scene note after Engine:, then rebuild ws-bank (node v2/app/games/snowline/mk-ws.js) and check that the G8U1 rule is only the ten/tain/ver sentence."
+    },
+    {
+     "file": "v2/app/g8-words/ws1.js",
+     "field": "SENT.retain",
+     "old": "'A sponge can ___ a lot of water.'",
+     "new": "'Read the words three times to ___ them in your head.'",
+     "why": "contain also fits the sponge line."
+    },
+    {
+     "file": "v2/app/g8-words/ws1.js",
+     "field": "hook.title",
+     "old": "'Hold it. Is it true?'",
+     "new": "'Ten and tain mean hold. Ver means true.'",
+     "why": "The old title is a riddle; say what is true (plain words)."
+    },
+    {
+     "file": "v2/app/g8-words/ws1.js",
+     "field": "say.verdict",
+     "old": "'ver + dict: said true'",
+     "new": "'ver + dict: say what is true'",
+     "why": "'said true' is shorthand a weak reader cannot follow."
+    },
+    {
+     "file": "v2/app/g8-words/ws1.js",
+     "field": "scene.places",
+     "old": "[{ x: 60, y: 5 }, { x: 76, y: 5 }, { x: 91, y: 5 }] (w 15, h 12, top)",
+     "new": "[{ x: 87.5, y: 6, w: 20, h: 15, top: true }, { x: 87.5, y: 24, w: 20, h: 15, top: true }, { x: 87.5, y: 43, w: 20, h: 15, top: true }]",
+     "why": "Put ten/tain/ver on the three blank plaques, not on the door window."
+    },
+    {
+     "file": "v2/app/g8-words/ws1.js",
+     "field": "scene.at",
+     "old": "{ x: 22, y: 10, w: 24 }",
+     "new": "{ x: 33, y: 13, w: 24 }",
+     "why": "The build boxes are cut off at the top edge of the picture (seen at 1366 and 390). Check that no face is covered."
+    }
+   ]
+  }
+ }
+}
