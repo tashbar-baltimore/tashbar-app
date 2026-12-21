@@ -206,7 +206,8 @@
     /* 'parts' act (2026-12-21): build the word from its spoken parts (say: "mag · net"), two parts of other words as decoys: the split / snap act of syllable units */
     var SYL = function (w) { var p = SAY[w] && SAY[w].indexOf(' · ') > 0 ? SAY[w].split(' · ').map(function (x) { return x.trim(); }) : null; return p && p.join('') === w ? p : null; };
     var sylBuild = function (ws) { var ok = ws.filter(SYL); if (!ok.length) return null; var w = P(ok), p = SYL(w), others = [];
-      shuffle(ALL.filter(function (x) { return x !== w && SYL(x); })).forEach(function (x) { SYL(x).forEach(function (q) { if (others.length < 2 && p.indexOf(q) < 0 && others.indexOf(q) < 0 && ALL.indexOf(p.concat([q]).join('')) < 0) others.push(q); }); });
+      shuffle(ALL.filter(function (x) { return x !== w && SYL(x); })).forEach(function (x) { SYL(x).forEach(function (q) { var real = p.some(function (r) { return ALL.indexOf(r + q) >= 0 || ALL.indexOf(q + r) >= 0 || SAY[r + q] || SAY[q + r]; });   /* review 3: no decoy that makes a real word with a right part (set + tle) */
+        if (!real && others.length < 2 && p.indexOf(q) < 0 && others.indexOf(q) < 0) others.push(q); }); });
       var o = BOX({ kind: 'spell', n: w, say: 'Listen. Build the word from its parts.', hear: hearOf(w), why: '<b>' + p.join(' + ') + '</b> = <b>' + w + '</b>.', short: 'Build "' + w + '"', pay: p.join(' + ') + ' = ' + w + '!' });
       o.tiles = shuffle(p.concat(others)); o.boxes = p.length; o.chunk = true; return o; };
     var ACT = function (a, k) { var nm = String(a).split(':')[0], gn = +String(a).split(':')[1] || 0, g = G[gn % G.length], w = shuffle(ALL)[0], ks = Object.keys(SENT || {}), kc = Object.keys(CLUE || {});
