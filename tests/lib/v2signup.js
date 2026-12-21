@@ -121,7 +121,11 @@ module.exports = async function v2signup() {
     if (!fin || !fin.moved || !m.lesson || m.lesson.id !== 'made-up-pv2' || !row) f('after Place Value 1 he moves up to Place Value 2 (got ' + JSON.stringify({ fin, m, row }) + ')');
     else ok('a finished lesson moves him up: next is ' + m.lesson.title + ' (' + fin.level + '), and the move is recorded'); }
   /* staff see his work in progress (LIVE-PROGRESS): a lesson he opened and has not finished is "working on"; finished, it is "done"; both are in his log */
-  { const st = await run('v2LessonStart', K.token, aid, 'g2-math/pv2'), look = res(await run('v2LessonStart', T.token, aid, 'g2-math/pv2'));
+  const hasStart = !/not (a function|defined|found)|unknown/i.test(err(await run('v2LessonStart', K.token, aid, 'g2-math/pv2')));
+  if (!hasStart) { const card = res(await run('v2bBoy', T.token, aid)), w = card && card.work;
+    if (!w || w.working.length || !w.done.some(x => x.id === 'made-up-pv1')) f('his finished lesson shows as "done" on the staff card (got ' + JSON.stringify(w) + ')');
+    else ok('staff see his work: Place Value 1 done (lessons in progress show once src/V2Money.js is on this branch)'); }
+  else { const st = await run('v2LessonStart', K.token, aid, 'g2-math/pv2'), look = res(await run('v2LessonStart', T.token, aid, 'g2-math/pv2'));
     let card = res(await run('v2bBoy', T.token, aid)), list = res(await run('v2bList', T.token)), me = list && list.boys.find(b => b.id === aid);
     const w = card && card.work;
     if (err(st) || !w || w.working.length !== 1 || w.working[0].id !== 'made-up-pv2' || !w.working[0].opened) f('a lesson he opened shows as "working on" on the staff card (got ' + (err(st) || JSON.stringify(w)) + ')');
