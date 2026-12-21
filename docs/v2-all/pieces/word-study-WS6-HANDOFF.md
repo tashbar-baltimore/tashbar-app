@@ -7,7 +7,7 @@ Lock `claude/claim-word-study-WS6` (its own commit 5b0851643), taken 2026-12-20.
 - **Lesson for every seat:** push each lock branch from a commit of your own (`git commit --allow-empty -m "claim <seat>"` first). A lock branch pushed from the shared tip looks the same for everyone.
 
 ## The exact next step
-**Now (2026-12-21):** all 42 units on the bar's checks: mistakes 0, play test FAILS 0 at 1366 and 390. Fresh reviews 1-4 cover 13 units; review 3 rescored 4+, review 4 rescored 4+ (key `rescore`). Next: (b) keep sampling the 29 units no reviewer has seen, 4 at a time, hunting the same errors (two-pile words, two-word sentences, false rhymes, Together spelling a hard part never shown, faces covered); (c) optional teach-5 lifts: split g7 ws9's accept/except Watch me; a note in g8 ws7 on knowing a Greek word.
+**Now (2026-12-21, late):** all 42 Level 6-8 units reviewed by a fresh reviewer (reviews 1-11, `docs/v2-all/reviews/ws6-g6-8-sample*.json`), fixed and rescored: every unit scores 4+ on answers, words, teach, feel and pair. mistakes.js 0 on all 42; full play test FAILS 0 (run before the review 9-11 fixes; those 17 units each replayed FAILS 0; a final full run was started after review 11). Next: (a) if the final full run shows FAILS 0, the piece is finished: tell the HoS one line (Word Study Levels 6-8, 42 units including the new Level 8, ready for a 2.0 approver to look at); (b) G8U9's last sentence fix (scenery) was never rescored: a quick look; (c) open item below.
 
 Earlier steps (kept for the record):
 0. Done 2026-12-20: the world, the kit of 14 places and every act (below). **The maker upgrade LANDED (WS1, CHANGES.md 2026-12-20):** a unit gets `scene: { pic, alt, grows, at, places }`, `guide`, `cast` (model: `g4-words/ws15.js`). Each g6/g7 unit goes on its place as soon as WS6-2 arrives. Orders WS6-1 (Rabbi Rosen, Mr. Gross, 6 growing pieces) and WS6-2 (the 14 places) are written in `docs/art-orders/WS6.md` and sent; the five-boy cast picture `w48-beacon-cast` was already in the library, so no lineup was needed. When they arrive: check, bring in, catalog.
@@ -82,8 +82,8 @@ Places: P1 newsroom headline board (blank) · P2 print room: type case and compo
 - (to be filled as each unit is read.)
 
 ## Open problems
-- WS1's maker upgrade (scene, acts, short try, reteach) has not landed; every lesson change waits on it.
-- Level 8 Snowline levels exist before the lessons (made earlier); the new lessons must match their words.
+- G7U13 at 390x844: a scene pile with 2 cards reaches a boy's forehead; no place values clear it. Needs the stage (pv.css `.pv-onbin`) to keep scene piles shorter on a phone, a shared change (ask WS1). Scored feel 4, passes.
+- G6U6 projector picture shows only the machine; swap when a better picture is in the library (feel 4, passes).
 
 ## How to run the checks
 - `node docs/v2-all/program/mistakes.js g6-words/ws1`; `python3 docs/v2-all/program/audit.py`

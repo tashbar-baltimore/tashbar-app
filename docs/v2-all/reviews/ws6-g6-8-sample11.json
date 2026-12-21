@@ -314,5 +314,61 @@
    ],
    "pass": false
   }
+ },
+ "rescore": {
+  "date": "2026-12-21",
+  "by": "the same fresh reviewer, after the coordinator applied all 34 fixes, rebuilt ws-bank and made two changes of her own (G7U11 scene.at {x 55, y 16, w 36}; G7U8 hook.title 'Say a family word. Hear the quiet vowel.')",
+  "replayed": "all 5 units at 1366x768 (every screen); g7-words/ws11 and g8-words/ws2 at 390x844; the try sort of every unit filled at 1366 (and ws11, g8 ws2 at 390); no page errors. Shots: /tmp/claude-0/s/622596384035/scratchpad/rev11b/",
+  "seen": [
+   "G7U8: the word boxes now sit on the lower strips of the board (mem, o, blank), with no face covered; the three narrow piles stay on the cork board, so the red-haired boy is clear; the hook shows the choir for harmony; the title is 8 words and plain.",
+   "G7U11: on the letters board the spell boxes (x 55, y 16, w 36) sit on the blank sheets at 1366 and 390, covering no face, and 'advice' fits inside them. Every Together is now 'Which spelling fits? Put it in.' with the sentence (Zeidy gave me good ___ / Fish ___ through their gills / A flashlight is a handy ___), and the try opens the same way: he chooses by the sentence. The Today title says the rule. Hear it still says the word, and advice/advise sound different, so he can also choose by ear; that is the sound Watch me teaches (it says ice / eyes), so it is not counted against the unit.",
+   "G7U13: both sentences now fit only their word (approve, appoint), and the bank rows match; the hook shows boys on a stage for appear; the title says ad + count = account. Not replayed at 390: the acc pile with 2 cards still reaches the red-haired boy's forehead there (an open stage issue, see across_all), so feel stays 4.",
+   "G8U2: on the letters board the 4 piles hold one-line cards and cover no face at 1366 or 390; the build boxes at y 15 sit on the board. gradient now builds from grad + i + ent; the reteach uses sequ and secu; the Today title says what each root means; the par and the progress line read plainly.",
+   "G7U7: the tapSay lines name the short words; the bins 'a: nation', 'e: compete', 'i: define' fit their piles.",
+   "Game rows (ws-bank rebuilt): G7U8 rhyme rows are now pose/compose vs composition, side/preside vs president, tire/inspire vs inspiration; the G7U8 president row and the G7U13 approve and appoint rows and the G8U2 subsequent row carry the new sentences; G7U11 sortSay is 'Sort by what each word means.' No row has two right answers."
+  ],
+  "units": {
+   "G7U7 (g7-words/ws7)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true
+   },
+   "G7U8 (g7-words/ws8)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true
+   },
+   "G7U11 (g7-words/ws11)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true
+   },
+   "G7U13 (g7-words/ws13)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 4,
+    "pair": 5,
+    "pass": true,
+    "open": "At 390 the acc pile with 2 cards reaches a boy's forehead; it needs the stage to keep scene piles shorter on a phone (no field fix clears it)."
+   },
+   "G8U2 (g8-words/ws2)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true
+   }
+  }
  }
 }
