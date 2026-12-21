@@ -10,6 +10,7 @@ WSU({
 "reteach": {"way": "where the sound is", "teach": [{"label": "cry", "title": "Say <em>cry</em>. Long i at the end of a short word.", "parts": ["c", "r", "y"], "notes": ["c.", "r.", "y says long i."], "end": "<b>cry</b>."}, {"label": "light", "title": "Say <em>light</em>. Long i inside.", "parts": ["l", "igh", "t"], "notes": ["l.", "igh: three letters, long i.", "t."], "end": "<b>light</b>."}]},
 "groups": [
 {
+"blank": "igh",
 "bin": "igh (as in night)",
 "tap": "igh",
 "words": [
@@ -19,6 +20,7 @@ WSU({
 ]
 },
 {
+"blank": "y$",
 "bin": "y (as in my)",
 "tap": "y",
 "words": [
@@ -28,6 +30,7 @@ WSU({
 ]
 },
 {
+"blank": "ie|i",
 "bin": "i or ie",
 "tap": "i or ie",
 "words": [
