@@ -79,7 +79,7 @@
       if (o.ask === 'make') {
         var ray = null;
         PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">Tap the protractor to swing the red ray. ◀ ▶ move it by 10.</div><div class="a5-read"><button data-st="10" aria-label="left 10">◀</button><b id="a5v"></b><button data-st="-10" aria-label="right 10">▶</button></div><div class="a5-ok"><button id="a5ok">That\'s it</button></div>');
-        var drawK = function () { prot({ floor: fl, ray: ray, tap: true }); $('#a5v').innerHTML = ray == null ? '?' : (fl ? 180 - ray : ray) + '°';
+        var drawK = function () { prot({ floor: fl, ray: ray, tap: true }); $('#a5v').innerHTML = '';   /* no live number (fresh review MUST): he reads the row himself */
           tapA(function (a) { ray = a; STAGE.tone([[300 + a * 3, .05, .08, 'triangle']]); drawK(); }); };
         $$('[data-st]').forEach(function (b) { b.onclick = function () { ray = Math.max(0, Math.min(180, (ray == null ? 90 : ray) + +b.dataset.st)); STAGE.tone([[300 + ray * 3, .05, .08, 'triangle']]); drawK(); }; });
         $('#a5ok').onclick = function () { if (ray == null) { PV.info('Swing the red ray first.'); return; } end(ray === dirOf(o.ans, fl), fl ? 180 - ray : ray, $('#a5ok')); };
@@ -159,7 +159,7 @@
     var steps = [{ floor: 0, ray: 30, line: 'First look: is it smaller than a square corner?' }, { floor: 0, ray: 30, line: 'Yes. So it is less than 90.' },
       { floor: 0, ray: 30, line: 'The rows say 30 and 150. Less than 90? <b>30°</b>.', cap: '30°' }, { floor: 180, ray: 30, line: 'This one is wider than a square corner.' },
       { floor: 180, ray: 30, line: 'The rows say 30 and 150. More than 90? <b>150°</b>.', cap: '150°' }], k = 0;
-    PV.show(sc, STAGE.say('Let\'s see it <em>another way</em>: the square corner first.') + '<ol class="demo" id="dmo"></ol>');
+    PV.show(sc, STAGE.say('<em>Another way</em>: the square corner first.') + '<ol class="demo" id="dmo"></ol>');
     var one = function () { var s = steps[k++]; prot(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
       if (k < steps.length) PV.next('Next', one); else PV.next('Try again', function () { PV.ask(sc, I.measure(), 'learn', function () { back(); }); }); };
     one();
