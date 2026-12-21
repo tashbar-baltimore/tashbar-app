@@ -13,7 +13,7 @@ function load() {
   const cap = { screens: null, levels: null, check: null, asked: [] }, win = { addEventListener(e, f) { f(); } };
   const XV = t => typeof t === 'number' ? t : ((a, b) => ({ '+': a + b, '−': a - b, '×': a * b, '÷': a / b, '^': Math.pow(a, b) })[t.op])(XV(t.a), XV(t.b));
   const XT = t => typeof t === 'number' ? String(t) : t.op === '^' ? XT(t.a) + '^' + XT(t.b) : (t.p ? '(' : '') + XT(t.a) + ' ' + t.op + ' ' + XT(t.b) + (t.p ? ')' : '');
-  const PV = { X: (op, a, b, p) => ({ op, a, b, p }), xval: XV, xtxt: XT, rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), shuf: a => a.slice().sort(() => Math.random() - .5), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), signed: v => v < 0 ? '−' + (-v) : String(v),
+  const PV = { X: (op, a, b, p) => ({ op, a, b, p }), xval: XV, xtxt: XT, rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), shuf: a => a.slice().sort(() => Math.random() - .5), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), fbarH: () => '', signed: v => v < 0 ? '−' + (-v) : String(v),
     ladder(sc, L) { cap.levels = L; },
     ask(sc, it, mode, done) { cap.asked.push(it); if (!done) return; if (/What went wrong/.test(it.say || '')) return done(true); if (win.__big) { win.__big = null; done(true); } },
     run(L) { cap.screens = L.screens; }, log: { product: [] }, gridDemo() {}, sceneDemo() {}, sceneGrid: () => '' };
@@ -51,6 +51,73 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* prop8: the price table */
+  if (it.kind === 'table') { items++; let q, c, t;
+    if ((m = say.match(/^(\d+) cups? of flour make (\d+) challahs\. How many cups for (\d+)\?$/))) { c = +m[1]; q = +m[2]; t = +m[3]; }
+    else if ((m = say.match(/^(\d+) [a-z ]+ cost \$(\d+\.\d\d)\. How much for (one|\d+)\?$/))) { q = +m[1]; c = +m[2]; t = m[3] === 'one' ? 1 : +m[3]; }
+    else return fail(it, 'table ask not read');
+    const want = Math.round(c / q * t * 100) / 100; if (Math.abs(want - it.ans) > 1e-9) fail(it, 'table key ' + it.ans + ', worked ' + want);
+    if (Math.abs(c / q * 100 - Math.round(c / q * 100)) > 1e-9) fail(it, 'price for one is not whole cents: ' + c + ' / ' + q); if (t === q) fail(it, 'asks for the pack itself'); return; }
+  /* story8: the height board; the map grid */
+  if (it.kind === 'height') { items++; const H = { 'Har Meron': 1200, 'Yerushalayim': 750, "Be'er Sheva": 260, 'the sea': 0, 'the Kinneret': -210, 'the Yam HaMelach': -430 };
+    m = it.mode === 'far' ? say.match(/^(.+) and (.+)\. How far apart\?$/) : say.match(/^From (.+) to (.+)\. What is the change\?$/); if (!m) return fail(it, 'height ask not read');
+    const lc = s => s[0].toLowerCase() + s.slice(1), a = H[m[1]] != null ? H[m[1]] : H[lc(m[1])], b = H[m[2]]; if (a == null || b == null) return fail(it, 'height place not known: ' + m[1] + ' / ' + m[2]);
+    const want = it.mode === 'far' ? Math.abs(b - a) : b - a; if (want !== it.ans || !want) fail(it, 'height key ' + it.ans + ', worked ' + want); return; }
+  if (it.kind === 'grid') { items++; const T = { 'Teverya': [1, 4], 'Tzfas': [1, 5], 'the Yarden': [1, 2], 'Haifa': [-1, 4], 'Tel Aviv': [-2, 2], 'Ashkelon': [-3, -1], "Be'er Sheva": [-1, -2], 'the Yam HaMelach': [1, -1], 'the Arava': [1, -3] };
+    const sgn = v => (v < 0 ? '−' + -v : String(v)), pr = q => '(' + sgn(q[0]) + ', ' + sgn(q[1]) + ')';
+    if (it.mode === 'name') { m = say.match(/^Which pair names (.+)\?$/); if (!m || !T[m[1]]) return fail(it, 'grid town not read'); if (it.ans !== pr(T[m[1]])) fail(it, 'grid key ' + it.ans + ', town at ' + pr(T[m[1]])); }
+    else { m = say.match(/^Drive the bus to (\(.+\))\.$/); if (!m || m[1] !== it.ans) fail(it, 'grid put key ' + it.ans); }
+    if (it.X === it.Y) fail(it, 'pair turned round is the same point'); return; }
+  /* ineq8: bags on both sides; the answer line */
+  if (it.kind === 'bags2') { items++; m = say.match(/^Solve (\d*)n(?: \+ (\d+))? = (\d*)n \+ (\d+)\. Get n alone\.$/); if (!m) return fail(it, 'bags2 ask not read');
+    const A = m[1] === '' ? 1 : +m[1], b = +(m[2] || 0), C = m[3] === '' ? 1 : +m[3], d = +m[4], n = (d - b) / (A - C);
+    if (A <= C || n !== it.ans || n % 1 || n <= 0) fail(it, 'bags2 key ' + it.ans + ', worked ' + n); return; }
+  if (it.kind === 'stretch') { items++; m = say.match(/^Solve (−?\d*)n(?: ([+−]) (\d+))? ([<>≤≥]) (−?\d+)\. Show every answer\.$/); if (!m) return fail(it, 'stretch ask not read');
+    const num = function (s) { return +String(s).replace('−', '-'); }, A = m[1] === '' ? 1 : m[1] === '−' ? -1 : num(m[1]), b = m[2] ? (m[2] === '+' ? 1 : -1) * +m[3] : 0, c = num(m[5]);
+    const k = (c - b) / A, FL = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' }, sol = A < 0 ? FL[m[4]] : m[4], want = 'n ' + sol + ' ' + (k < 0 ? '−' + -k : k);
+    if (k % 1 || it.ans !== want) fail(it, 'stretch key ' + it.ans + ', worked ' + want);
+    const T = { '<': (x, y) => x < y, '>': (x, y) => x > y, '≤': (x, y) => x <= y, '≥': (x, y) => x >= y };   /* test by value on both sides of k */
+    if (!T[m[4]](A * (k + (/>|≥/.test(sol) ? 1 : -1)) + b, c) || T[m[4]](A * (k + (/>|≥/.test(sol) ? -1 : 1)) + b, c)) fail(it, 'stretch direction wrong ' + it.ans);
+    return; }
+  /* eq8: two steps on the table */
+  if (it.kind === 'sides2') { items++; m = say.match(/^Solve (\d+)n ([+−]) (\d+) = (\d+)\. Get one box alone\.$/); if (!m) return fail(it, 'sides2 ask not read');
+    const n = ((m[2] === '+' ? +m[4] - +m[3] : +m[4] + +m[3])) / +m[1]; if (n !== it.ans || n % 1 || n <= 0) fail(it, 'sides2 key ' + it.ans + ', worked ' + n); return; }
+  /* simp8: pack the bags; two piles */
+  if (it.kind === 'bags' && it.s) { items++; m = say.match(/^Pack (\d+)\(n \+ (\d+)\)\. Then count the apples\.$/); if (!m) return fail(it, 'bags ask not read');
+    if (it.ans !== +m[1] * +m[2] || it.n !== m[1] + 'n + ' + (+m[1] * +m[2])) fail(it, 'bags key ' + it.n); return; }
+  if (it.kind === 'sort' && it.p) { items++; m = say.match(/^Simplify (\d+)n \+ (\d+) \+ (\d*)n \+ (\d+)\. Make two piles\.$/); if (!m) return fail(it, 'sort ask not read');
+    const k = +m[1] + (m[3] ? +m[3] : 1), c = +m[2] + +m[4]; if (it.ans !== k + ',' + c) fail(it, 'sort key ' + it.ans + ', worked ' + k + ',' + c); return; }
+  /* rat8b: the water post (tenths of a meter) */
+  if (it.kind === 'hops' && it.y) { items++; const want = it.ago ? -it.y * it.d : it.y * it.d; if (want !== it.ans) fail(it, 'hops key ' + it.ans + ', worked ' + want);
+    m = say.match(/^The water (drops|rises) ([\d.]+) m each year\. (?:Where was it (\d+) years ago|Where will it be in (\d+) years)\?$/); if (!m) return fail(it, 'water ask not read');
+    const d = (m[1] === 'drops' ? -1 : 1) * Math.round(+m[2] * 10), y = +(m[3] || m[4]); if (d !== it.d || y !== it.y || !!m[3] !== it.ago) fail(it, 'words do not match the numbers');
+    if (Math.abs(want) > 30) fail(it, 'off the post'); return; }
+  if (it.kind === 'share' && it.y) { items++; m = say.match(/^In (\d+) years the water (dropped|rose) ([\d.]+) m\. How much each year\?$/); if (!m) return fail(it, 'share ask not read');
+    const c = (m[2] === 'dropped' ? -1 : 1) * Math.round(+m[3] * 10), d = c / +m[1]; if (d !== it.ans) fail(it, 'share key ' + it.ans + ', worked ' + d); return; }
+  /* rat8a: drive the bus; climb from low to high */
+  if (it.kind === 'trip' && it.type) { items++; const dv = x => +String(x).replace(/−/g, '-').replace(/[()]/g, '');
+    m = say.match(/^Find (\S+) ([+−]) (\(?−?[\d.]+\)?)\. Drive the bus\.$/); if (!m) return fail(it, 'trip ask not read');
+    const w = Math.round((m[2] === '+' ? dv(m[1]) + dv(m[3]) : dv(m[1]) - dv(m[3])) * 10); if (w !== it.ans) fail(it, 'trip key ' + it.ans + ', worked ' + w);
+    if (w < -10 || w > 10) fail(it, 'off the line'); return; }
+  if (it.kind === 'far' && it.hi) { items++; const d = it.hi[1] - it.lo[1]; if (d <= 0 || d !== it.ans) fail(it, 'far key ' + it.ans + ', worked ' + d); return; }
+  /* frac7: a part of a part; how many fit */
+  if (it.kind === 'part' && it.p) { items++; m = say.match(/^Find (\d+)\/(\d+) of (\d+)\/(\d+)\.$/); if (!m) return fail(it, 'part ask not read');
+    const top = +m[1] * +m[3], bot = +m[2] * +m[4]; if (it.ans !== top || it.n !== top + '/' + bot) fail(it, 'part key ' + it.n + ', worked ' + top + '/' + bot);
+    if (+m[1] >= +m[2] || +m[3] >= +m[4]) fail(it, 'not a proper fraction'); return; }
+  if (it.kind === 'fit' && it.D) { items++; m = say.match(/^How many (\d+)\/(\d+)s fit in (?:(\d+) )?(?:(\d+)\/(\d+)|(\d+))\?$/); if (!m) return fail(it, 'fit ask not read');
+    const q = +m[1] / +m[2], p = m[6] ? +m[6] : (m[3] ? +m[3] : 0) + +m[4] / +m[5], N = p / q;
+    if (Math.abs(N - Math.round(N)) > 1e-9 || Math.round(N) !== it.ans) fail(it, 'fit key ' + it.ans + ', worked ' + N); return; }
+  /* stat7: the mishnayos chart */
+  if (it.kind === 'chart') { items++; const a = it.a, srt2 = a.slice().sort((x, y) => x - y), tot = a.reduce((p, v) => p + v, 0), hi = Math.max(...a), lo = Math.min(...a);
+    if (it.mode === 'even') { if (it.ans !== tot / a.length) fail(it, 'mean key ' + it.ans + ', worked ' + tot / a.length); if (new Set(a).size < 2) fail(it, 'already even'); return; }
+    if (it.mode === 'order') { if (a.length % 2 === 0) fail(it, 'even count'); const md = srt2[(a.length - 1) / 2]; if (it.ans !== md) fail(it, 'median key ' + it.ans + ', worked ' + md);
+      if (new Set(a).size !== a.length) fail(it, 'two columns the same'); if (a[(a.length - 1) / 2] === md) fail(it, 'middle already in place'); return; }
+    if (it.mode === 'most') { const c = {}; a.forEach(v => c[v] = (c[v] || 0) + 1); const tp = Math.max(...Object.values(c)), ms = Object.keys(c).filter(k => c[k] === tp);
+      if (ms.length !== 1 || tp < 2) fail(it, 'mode not single'); if (it.ans !== +ms[0]) fail(it, 'mode key ' + it.ans + ', worked ' + ms[0]); return; }
+    if (it.mode === 'far') { if (it.ans !== hi - lo) fail(it, 'range key ' + it.ans + ', worked ' + (hi - lo)); if (a.filter(v => v === hi).length > 1 || a.filter(v => v === lo).length > 1) fail(it, 'two tallest or shortest'); return; }
+    if (it.mode === 'out') { const rest = a.slice(); rest.splice(rest.indexOf(it.ans), 1); const rh = Math.max(...rest), rl = Math.min(...rest), d = rh - rl;
+      if (a.filter(v => v === it.ans).length > 1) fail(it, 'outlier twice'); if (!(it.ans >= rh + 3 * d || it.ans <= rl - 3 * d) || d < 1) fail(it, 'outlier not far: ' + it.ans + ' vs ' + rl + '-' + rh); return; }
+    return fail(it, 'chart mode ' + it.mode); }
   /* area7: the wood piece: which lengths, and its area */
   if (it.kind === 'cut' && it.g) { items++; const g = it.g;
     m = say.match(/^Find the area of the (parallelogram|triangle|trapezoid)\.$/); if (!m) return fail(it, 'cut ask not read');
@@ -99,12 +166,12 @@ function checkItem(it) {
     const m2 = say.match(/^It got (\d+)° (colder|warmer) in (\d+) hours\. The same each hour\. How much each hour\?$/); if (!m2) return fail(it, 'share ask not read');
     const want = (m2[2] === 'colder' ? -1 : 1) * m2[1] / m2[3]; if (want % 1) fail(it, 'not a whole change'); if (want !== it.want) fail(it, 'share key ' + it.want + ', worked ' + want); return; }
   if (it.kind === 'pick' && /^Is the answer positive, negative or zero\?$/.test(say)) { items++; const sv = x => +String(x).replace(/−/g, '-');
-    const m2 = show.match(/^(−?\d+) ([×÷]) \(?(−?\d+)\)?$/), v = m2[2] === '×' ? sv(m2[1]) * sv(m2[3]) : sv(m2[1]) / sv(m2[3]);
-    const r = v === 0 ? 'Zero' : v > 0 ? 'Positive' : 'Negative'; if (it.opts[it.right] !== r) fail(it, 'sign key ' + it.opts[it.right] + ', worked ' + r); return; }
+    const m2 = show.match(/^(−?[\d.]+) ([×÷]) \(?(−?[\d.]+)\)?$/), v = m2[2] === '×' ? sv(m2[1]) * sv(m2[3]) : sv(m2[1]) / sv(m2[3]);
+    const r = v === 0 ? 'Zero' : v > 0 ? 'Positive' : 'Negative'; if (it.opts[it.right].toLowerCase() !== r.toLowerCase()) fail(it, 'sign key ' + it.opts[it.right] + ', worked ' + r); return; }
   if (it.kind === 'pad' && /^Follow the pattern/.test(say)) { const sv = x => +String(x).replace(/−/g, '-');
     const m2 = show.match(/(−?\d+) × \(?(−?\d+)\)? = \?/); return key(it, sv(m2[1]) * sv(m2[2])); }
   /* int7a / int7b on the thermometer: the temperature he sets, worked again from the words */
-  { const sv = x => +String(x).replace(/−/g, '-'), N = '(−?\\d+)';
+  { const sv = x => +String(x).replace(/−/g, '-'), N = '(−?[\\d.]+)';
   if (it.kind === 'set') { items++; let want = null;
     if ((m = say.match(new RegExp('^It is ' + N + '°\\. It (warms up|drops) (\\d+)°\\.$')))) { want = sv(m[1]) + (m[2] === 'drops' ? -m[3] : +m[3]); if (sv(m[1]) !== it.a) fail(it, 'start differs'); }
     else if ((m = show.match(new RegExp('^' + N + ' \\+ \\(?' + N + '\\)? = \\?$')))) { want = sv(m[1]) + sv(m[2]); if (sv(m[1]) !== it.a) fail(it, 'start differs'); }
@@ -124,7 +191,7 @@ function checkItem(it) {
   }
   if (it.kind === 'pick' && /^Which addition is the same\?$/.test(say)) { items++;
     m = show.match(new RegExp('^' + N + ' − \\(?' + N + '\\)?$')); const v = sv(m[1]) - sv(m[2]);
-    const tr = it.opts.map(o => { const q = o.match(new RegExp('^' + N + ' \\+ \\(?' + N + '\\)?$')); return q && sv(q[1]) + sv(q[2]) === v && sv(q[1]) === sv(m[1]); });
+    const tr = it.opts.map(o => { const q = o.match(new RegExp('^' + N + ' \\+ \\(?' + N + '\\)?$')); return q && Math.abs(sv(q[1]) + sv(q[2]) - v) < 1e-9 && sv(q[1]) === sv(m[1]); });
     if (tr.filter(Boolean).length !== 1 || !tr[it.right]) fail(it, 'same: right choices ' + tr); return; } }
   /* pct7 on the honey cake: the pieces he must tap, and the price, from the words */
   if (it.kind === 'part' || it.kind === 'off') { items++;
@@ -150,6 +217,8 @@ function checkItem(it) {
     if ((m = show.match(/On the map, 1 cm stands for (\d+) miles\. Two towns are (\d+) miles apart\./))) return key(it, m[2] / m[1]);
     if ((m = show.match(/100 amos long and 50 amos wide\. Draw it with 1 cm for (\d+) amos\./))) return key(it, (/wide/.test(say) ? 50 : 100) / m[1]);
     if ((m = say.match(/Rule: times (\d+)\. Find y\./)) && (m = [m[1], show.match(/x = (\d+)/)[1]])) return key(it, m[0] * m[1]);
+    if ((m = show.match(/(?:A diver goes down|The water rises) ([\d.]+) m each (?:minute|day)\. (?:He goes|It rises) for (\d+) (?:minutes|days)\./))) return key(it, Math.round((/diver/.test(show) ? -1 : 1) * m[1] * m[2] * 10) / 10);   /* story8 */
+    if ((m = show.match(/At night it is (−?[\d.]+)°\. By (?:noon|morning) it is ([\d.]+)° (warmer|colder)\./))) return key(it, Math.round((+m[1].replace('−', '-') + (m[3] === 'warmer' ? 1 : -1) * +m[2]) * 10) / 10);   /* story8 */
     if ((m = show.match(/^(.*) = \?$/))) return key(it, calc(m[1]));
   }
   hand[say] = (hand[say] || 0) + 1;

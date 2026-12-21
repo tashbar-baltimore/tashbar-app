@@ -41,10 +41,15 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 - **Yard review round 2 (2026-12-21):** add4 and sub2 PASS (feel 4, pair 4-5); add2/add3 fixes confirmed. word1/word2 failed (a right "+ Add" marked wrong on "how many more"). Fixed in Y2.story: kinds 2 and 3 take count up (+, Y2.up or Y2.build from b) or take away (−); kind 2 shows both piles with names; kind 3 starts with what he has; pad asks "How many more?"; Watch me 2 counts up from the small pile; reteach covers two piles; "sends 157 away"; "How many more does Reb Avraham have?". Round 3 confirm still to ask.
 - **Place value pv1-4 rebuilt (2026-12-21)** in the stone yard bins: pv1 build (Y2.build, the 0 in an empty bin), pv2 stretch and squeeze, pv3 compare (Y2.cmp: tap the bin that tells, then the sign; reteach number line), pv4 10/100 more or less (Y2.build from a start; across a hundred). Games Cedar Peak P1-P4. Robot ok at 1366/390, mistakes 0, audit ok, off the baseline. Fresh review asked (`l23-g2-pv-fresh.json`).
 
+- **pv review (l23-g2-pv-fresh.json):** pv3 must-fixes done (equal and 2-digit numbers taught in teach3/we3; "different" not "tells"; Cedar Peak P3 says "more than"); pv4 oops. **Then P2 was taken over at 13:55 UTC by session_01RHWB49BwenB74QoccBGqs7 (branch claude/focused-bohr-kosy5n, handoff docs/v2-all/pieces/P2-PV-HANDOFF.md). L-23 no longer touches pv1-pv4 or yard2.js.** g3 col3, frac3a, pv10k were claimed for P3 (M3e) at 13:51 on claude/dazzling-babbage-sqyzny: leave them to that line.
+- **Market Street unit (2026-12-21):** `v2/app/g2-math/mkt2.js` = Eli's fruit stall on Market Street (scene mkt-street-evening, coins g2m-coin-*): M2.count (coins to the till biggest first, then how much), M2.pay (pay an amount; change from $1 counting up from the price), M2.longer (stretch blue to red, then how much longer), M2.ruler (a ruler a phone can read: scrolls sideways), M2.demo (coins or html steps). Rebuilt: money1, money2, len1 (engine rmeas/rcut), len2 (cm), time1 (engine tset/tread), cap1 (u3.js bars: open the quart, fill the urn). Each: robot ok at 1366 and 390, mistakes 0, audit ok, off the baseline. **Fresh review not yet run.** Engine: rcut now shows it.show.
+- **Art placed (2026-12-21):** L23-FACTS-1b (fact1, fact2: planks moved to the rails, x 16.8 + c * 5.6, y 31 and 53, size 5.8), L23-SUKKAH (floor3.js: scene, MAT, BOARD), L23-UNITS (u3.js: scene; unit picture beside each big bar; full /pics/ paths, because the site build copies only pictures written out in full). Catalog rows say where used.
+- **Student-page test of claude/v2-all 3f641e74b:** robot (it builds the 2.0 site and plays the pages) at 1366 and 390 with misses: fact1, fact2, money1, money2, len1, len2, time1, pv1-4, word1, word2, unit3, meas3a, per3 reach Done; money2's check was wider than 390 (count-up line), fixed in the cap1 commit.
+
 ## Next step (exact)
-1. Read `l23-g2-pv-fresh.json` and fix its mustFix; ask a round 3 confirm for word1/word2 (in `l23-g2-yard-fresh.json`) together with the pv round 2.
-2. Market Street (money1-2, len1-2, time1, cap1, data1, geo1), frac1 (bakery), and the Grade 3 lessons still on the baseline (col3, dec3, est1, est2, frac3a-e, geo3, mul3, pv10k, rem3, word3).
-3. Swap in art when it arrives: L45-BAKE (tray3), L23-SUKKAH (floor3), L23-UNITS (u3), L23-FACTS-1b.
+1. Fresh review of money1, money2, len1, len2, time1, cap1 (a reviewer that did not write them; write `docs/v2-gallery/reviews/l23-g2-market-fresh.json`, then point audit.py at it like the other l23 reviews); fix its must-fix items.
+2. data1 (bar graph: game MKT.STAT.L03) and geo1 (quadrilaterals: MKT.GEO.L03) on mkt2.js; then frac1 (bakery, BAKE.FRAC.L02); then g3 dec3, est1, est2, frac3b-e, geo3, mul3, rem3, word3 (not col3, frac3a, pv10k: P3).
+3. Art still to come: L45-BAKE (tray3). J2-PV pictures (P2) belong to the P2 taker now.
 
 ## Open problems
 - times0 pair 3 comes from the game, not the lesson: Sky Bridges E1 shows "a × b" with 1-6 groups, while times0 teaches 2-5 baskets in words. The Sky Bridges is closed to new work (MATH-FINISH-PROMPT), so this waits for whoever may change it. HOS QUESTION: may E1 change to "3 groups of 5" with 2-5 groups, to match the lesson?
@@ -53,6 +58,7 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 - `g1-math/frev` (L-K1's) fails its own g2-math-pv entry (minPaid 21, product 5; it now pays 9, shows 0): the entry was not updated when frev was reshaped. Told in STATUS, for L-K1.
 
 ## How to run the checks
+- Setting up a lesson: scratchpad `setup_g2.py <name> [world.js]` adds g4.js, half.js and the world script to the page, sets its test entry (9, 0) and removes its baseline line (the script is in the session scratchpad; by hand: the same three edits).
 - One lesson in the robot: a runner that launches chromium and calls `require('v2/tests/g2-math-pv.js')(browser)` with `G2ONLY=fact1` (`G2SHOTS=<dir>` saves every screen; `G2FAILB=1` fails sets A and B to play the reteach path).
 - `node docs/v2-all/program/mistakes.js g2-math/fact1 g2-math/fact2`
 

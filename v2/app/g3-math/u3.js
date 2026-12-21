@@ -2,8 +2,8 @@
    The students get the shul kitchen ready for the kiddush. Every big unit is a bar; opened, it shows the small units inside it
    (1 gallon opens into 4 quarts, 1 foot into 12 inches). Big to small: open each bar and count on (times). Small to big: lay bars of
    the small units until you reach the amount (divide). The bars are the units table drawn: one bar a column.
-   Art: order L23-UNITS (docs/art-orders/L23-UNITS.md). Stand-ins until it arrives: scene core-math-meas0405-today, the bars plain
-   colored strips (water for gallons, quarts, pints; wood for feet, inches, yards; pretzel tan for pounds, ounces) ("waiting for art").
+   Art: order L23-UNITS (docs/art-orders/L23-UNITS.md), placed 2026-12-21: scene g3-kiddush-kitchen-wide; beside each big bar its own picture
+   (g3-unit-gallon, -quart, -pint, -pretzels, -ruler). The bars stay colored strips (water, wood, pretzel tan): they are the units drawn.
    F: [big one, big many, small one, small many, how many small in one big, the most big units asked, look].
    U3.show(f, k, o)  draws k bars of f: o.open (how many are open), o.tags (running totals), o.fresh (the bar just opened).
    U3.down(o)        the act, big to small: tap each bar to open it (the tag counts on), then type how many small units.

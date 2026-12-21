@@ -15,7 +15,7 @@ guide: '/pics/guide-m68-gavriel-talk.webp',
 todayPair: true,
 id: 'g6-ws14', skill: 'I can spell words with ment, ity and ship.', builds: 'Unit 13: ive, ative and itive', teams: 'ment|ity|ship',
 say: { equipment: 'e + quip + ment', agreement: 'a + gree + ment', excitement: 'ex + cite + ment', payment: 'pay + ment', movement: 'move + ment', amusement: 'a + muse + ment',
- ability: 'a + bil + i + ty', activity: 'ac + tiv + i + ty', reality: 're + al + i + ty', electricity: 'e + lec + tric + i + ty', curiosity: 'cur + i + os + i + ty', generosity: 'gen + er + os + i + ty',
+ ability: 'a + bil + i + ty', activity: 'activ + ity', reality: 'real + ity', electricity: 'electric + ity', curiosity: 'cur + i + os + i + ty', generosity: 'gen + er + os + i + ty',
  friendship: 'friend + ship', leadership: 'lead + er + ship', hardship: 'hard + ship', ownership: 'own + er + ship', membership: 'mem + ber + ship', citizenship: 'cit + i + zen + ship',
  ancient: 'an + cient', different: 'dif + fer + ent', creative: 'cre + ative', positive: 'pos + itive' },
 groups: [

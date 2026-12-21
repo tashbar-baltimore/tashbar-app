@@ -38,7 +38,7 @@
      parallelogram's corner slides over into a rectangle; a second triangle or trapezoid turns over beside the first) and he types
      the area. Plain math shapes are drawn in code; the scene is the tool chest photo. ---- */
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var W = 1100, H = 619, WOOD = 'fill="#f6d79a" stroke="#7a4a12" stroke-width="5" stroke-linejoin="round"', COPY = 'fill="#e9b96e" stroke="#7a4a12" stroke-width="5" stroke-dasharray="14 8" stroke-linejoin="round"';
+  var W = 1100, H = 619, WOOD = 'fill="#f6d79a" stroke="#7a4a12" stroke-width="5" stroke-linejoin="round"', COPY = 'fill="#e2a24c" stroke="#7a4a12" stroke-width="5" stroke-dasharray="14 8" stroke-linejoin="round"';
   var pts = function (P) { return P.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); };
   var ln = function (a, b, ex2) { return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" ' + (ex2 || 'stroke="#e0452b" stroke-width="5" stroke-dasharray="14 9"') + '/>'; };
   /* a length tag he can tap */
@@ -60,14 +60,14 @@
         tag('slant', (P[1][0] + P[2][0]) / 2 + 90, (P[1][1] + P[2][1]) / 2, g.s + ' in', sl.slant);
       return o; }
     if (g.type === 'tri') { k = Math.min(440 / g.b, 360 / g.h, 70); var A = [X + g.o * k, Y - g.h * k];
-      if (st) o += '<polygon points="' + pts([[X + g.b * k, Y], [A[0] + g.b * k, A[1]], A]) + '" ' + COPY + ' class="pv-turn"/>';
+      if (st) o += '<polygon points="' + pts([[X + g.b * k, Y], [A[0] + g.b * k, A[1]], A]) + '" ' + COPY + '/>';
       o += '<polygon points="' + pts([[X, Y], [X + g.b * k, Y], A]) + '" ' + WOOD + '/>' + ln(A, [A[0], Y]);
       o += tag('base', X + g.b * k / 2, Y + 62, g.b + ' in', sl.base) + tag('height', A[0] + 70, Y - g.h * k / 2 + 40, g.h + ' in', sl.height) +
         tag('slant', (X + A[0]) / 2 - 80, (Y + A[1]) / 2, g.s + ' in', sl.slant);
       return o; }
     /* trapezoid: bottom b, top a (a < b), height h; the left side is straight up, the right side slants */
     k = Math.min(900 / (g.a + g.b), 360 / g.h, 70);
-    if (st) o += '<polygon points="' + pts([[X + g.b * k, Y], [X + (g.a + g.b) * k, Y], [X + (g.a + g.b) * k, Y - g.h * k], [X + g.a * k, Y - g.h * k]]) + '" ' + COPY + ' class="pv-turn"/>';
+    if (st) o += '<polygon points="' + pts([[X + g.b * k, Y], [X + (g.a + g.b) * k, Y], [X + (g.a + g.b) * k, Y - g.h * k], [X + g.a * k, Y - g.h * k]]) + '" ' + COPY + '/>';
     o += '<polygon points="' + pts([[X, Y], [X + g.b * k, Y], [X + g.a * k, Y - g.h * k], [X, Y - g.h * k]]) + '" ' + WOOD + '/>' + ln([X + 14, Y - g.h * k], [X + 14, Y]);
     o += tag('bottom', X + g.b * k / 2, Y + 62, g.b + ' in', sl.bottom) + tag('top', X + g.a * k / 2, Y - g.h * k - 44, g.a + ' in', sl.top) +
       tag('height', X + 84, Y - g.h * k / 2, g.h + ' in', sl.height) + tag('slant', (X + g.b * k + X + g.a * k) / 2 + 80, Y - g.h * k / 2 + (st ? 70 : 0), g.s + ' in', sl.slant);
@@ -77,10 +77,11 @@
   var NAME = { para: 'parallelogram', tri: 'triangle', trap: 'trapezoid' };
   var mk = function (type) { var t, g;
     for (;;) { t = TR[R(0, TR.length - 1)];
-      if (type === 'para') g = { type: type, o: t[0], h: t[1], s: t[2], b: R(Math.max(4, t[0] - 2), 13) };
+      if (type === 'para') g = { type: type, o: t[0], h: t[1], s: t[2], b: R(Math.max(4, t[0] + 1), 13) };
       else if (type === 'tri') g = { type: type, o: t[0], h: t[1], s: t[2], b: t[0] + R(2, 8) };
       else { var a = R(2, 8); g = { type: type, a: a, b: a + t[0], h: t[1], s: t[2] }; }
-      if (area(g) % 1 === 0 && area(g) <= 200) return g; } };
+      var labs = type === 'trap' ? [g.a, g.b, g.h, g.s] : [g.b, g.h, g.s];
+      if (area(g) % 1 === 0 && area(g) <= 200 && new Set(labs).size === labs.length) return g; } };
   var cutAct = function (type, g0) { var g = g0 || mk(type), A = area(g), need = NEED[type];
     var how = type === 'para' ? g.b + ' × ' + g.h + ' = ' + A : type === 'tri' ? g.b + ' × ' + g.h + ' = ' + g.b * g.h + '. Half: ' + A : '(' + g.a + ' + ' + g.b + ') × ' + g.h + ' = ' + (g.a + g.b) * g.h + '. Half: ' + A;
     var it = { kind: 'cut', act: true, drawn: 1, g: g, ans: A, n: A + ' square inches', short: NAME[type] + ' ' + (type === 'trap' ? g.a + ', ' + g.b : g.b) + ', ' + g.h, pay: A + ' square inches!',
@@ -151,7 +152,7 @@
       { draw: at(RP, 1, { base: 1, height: 1 }, '5 squares in a row, 4 rows'), line: 'Move the corner over. Now count: 5 in a row, 4 rows.' },
       { draw: at(RP, 1, { base: 1, height: 1 }, '5 × 4 = 20 square inches'), line: '5 × 4 = 20. The slant side, 5, made no row.' }],
     I.para, 'Use the base and the dashed height. Not the slant.'); };
-  var P1 = { type: 'para', b: 6, o: 3, h: 4, s: 5 }, T1 = { type: 'tri', b: 10, o: 6, h: 8, s: 10 }, Z1 = { type: 'trap', a: 4, b: 7, h: 4, s: 5 };
+  var P1 = { type: 'para', b: 6, o: 3, h: 4, s: 5 }, T1 = { type: 'tri', b: 12, o: 6, h: 8, s: 10 }, Z1 = { type: 'trap', a: 3, b: 6, h: 4, s: 5 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('How much <em>wood</em> is in this piece?') + '<p class="hline">We cut pieces for a shtender.</p>');
     board(shape(P1, 0, {}), 'A parallelogram');
@@ -172,9 +173,9 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the bottom and the dashed height.', false]; PV.ask(sc, I.para(), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: the triangle', run: function (sc) {
     demo(sc, 'A triangle is <em>half</em> of a parallelogram.', [
-      { draw: at(T1, 0, {}), line: 'Bottom 10. Height 8.' },
-      { draw: at(T1, 1, { base: 1, height: 1 }, 'Two triangles: 10 × 8 = 80'), line: 'Turn a second one over. Together: a parallelogram, 10 × 8 = 80.' },
-      { draw: at(T1, 1, { base: 1, height: 1 }, 'One triangle: 80 ÷ 2 = 40'), line: 'One triangle is half: 40 square inches.' }]);
+      { draw: at(T1, 0, {}), line: 'Bottom 12. Height 8.' },
+      { draw: at(T1, 1, { base: 1, height: 1 }, 'Two triangles: 12 × 8 = 96'), line: 'Turn a second one over. Together: a parallelogram, 12 × 8 = 96.' },
+      { draw: at(T1, 1, { base: 1, height: 1 }, 'One triangle: 96 ÷ 2 = 48'), line: 'One triangle is half: 48 square inches.' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['A triangle is half.', true];
     PV.ask(sc, { kind: 'who', say: 'Area of this triangle? Who\'s right?', show: tri(12, 8, 6, 10),
@@ -184,9 +185,9 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Bottom and height. Then take half.', false]; PV.ask(sc, I.tri(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: the trapezoid', run: function (sc) {
     demo(sc, 'A trapezoid: two of them make a <em>parallelogram</em>.', [
-      { draw: at(Z1, 0, {}), line: 'Top 4. Bottom 7. Height 4.' },
-      { draw: at(Z1, 1, { top: 1, bottom: 1, height: 1 }, '4 + 7 = 11 long'), line: 'Turn a second one over. The long piece is 4 + 7 = 11.' },
-      { draw: at(Z1, 1, { top: 1, bottom: 1, height: 1 }, '11 × 4 = 44. Half: 22'), line: '11 × 4 = 44. One trapezoid is half: 22.' }]);
+      { draw: at(Z1, 0, {}), line: 'Top 3. Bottom 6. Height 4.' },
+      { draw: at(Z1, 1, { top: 1, bottom: 1, height: 1 }, '3 + 6 = 9 long'), line: 'Turn a second one over. The long piece is 3 + 6 = 9.' },
+      { draw: at(Z1, 1, { top: 1, bottom: 1, height: 1 }, '9 × 4 = 36. Half: 18'), line: '9 × 4 = 36. One trapezoid is half: 18.' }]);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top, bottom and height. Add top and bottom. Then take half.', false]; PV.ask(sc, I.trap(), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: the circle', run: function (sc) {

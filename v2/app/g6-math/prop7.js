@@ -38,7 +38,7 @@
       if (o.cover != null && j >= o.cover) h += '<div style="position:absolute;left:' + (colX(j) + cw * .2) + '%;top:' + (Y0 + ch * (i + .2)) + '%;width:' + cw * .6 + '%;height:' + ch * .6 + '%;border:2px dashed #b0703a;border-radius:50%;box-sizing:border-box;pointer-events:none"></div>';
       else h += img(PIC.roll, colX(j) + cw / 2, Y0 + ch * (i + .5), cw * .92); }
     if (o.cut) h += '<div style="position:absolute;left:' + (colX(o.cut) - (split ? gp / 2 : 0) - .25) + '%;top:' + (Y0 - 4) + '%;height:' + (ch * a + 8) + '%;border-left:5px dashed #c62828;pointer-events:none"></div>';
-    if (o.tap) for (j = 1; j < cols; j++) h += '<button class="pv-lyr" data-cg="' + j + '" aria-label="cut after ' + j + '" style="left:' + (colX(j) - cw * .45) + '%;top:' + (Y0 + ch * a + 2) + '%;width:' + cw * .9 + '%;min-width:24px;height:8%">✂</button>';
+    if (o.tap) for (j = 1; j < cols; j++) h += '<button class="pv-lyr" data-cg="' + j + '" aria-label="cut after ' + j + '" style="left:' + (colX(j) - cw * .45) + '%;top:' + (Y0 + ch * a + 2) + '%;width:' + cw * .9 + '%;min-width:24px;height:11%;min-height:28px">✂</button>';
     if (o.lab) { var k = o.cut || o.parts[0], c2 = cols - k, yL = Y0 + ch * a + 6;
       h += lab((colX(0) + colX(k - 1) + cw) / 2, yL, a + ' × ' + k + ' = ' + a * k, true) + lab((colX(k) + colX(cols - 1) + cw) / 2, yL, a + ' × ' + c2 + ' = ' + a * c2, true); }
     if (o.top) h += lab(50, Y0 - 6, o.top, true);

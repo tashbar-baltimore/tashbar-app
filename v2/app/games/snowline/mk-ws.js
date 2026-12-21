@@ -15,7 +15,7 @@ const OWNFIT = { 'G5U20:reluctance': 'distance', 'G5U20:hesitance': 'ambulance',
   /* '' = keep the old wrong gates: the own-ending word also fits (read by hand, WS7 2026-12-21) */
   'G4U10:cheerful': '', 'G4U10:wonderful': '', 'G5U21:usually': '', 'G5U21:finally': '', 'G5U21:eventually': '', 'G5U26:inspect': '', 'G6U1:periscope': '', 'G6U3:inscription': '', 'G6U4:disrupt': '', 'G6U11:joyous': '', 'G7U5:sympathy': '', 'G7U5:empathy': '', 'G7U12:revision': '', 'G7U12:electrician': '', 'G7U12:technician': '', 'G8U4:demonstrate': '', 'G8U4:illustrate': '', 'G8U9:laboratory': '', 'G8U10:confidence': '' }; /* WS7: a hand-picked own-ending wrong gate where the nearest one also fits (id:key -> word) */
 /* WS7: a level's example that would show the answer before he skis (the lesson's example is a word of one pile) */
-const EXID = { G8U6: 'Say the word. Listen for the sh sound at the end.' };
+const EXID = { G8U6: 'Critique: k at the end is que. Chalet: ch says sh.' };
 const BLOCK = {
   /* WS4 content review of Level 4 Units 2-14: a second word also fits */
   'G4U4:fit:pry': 'prize also fits (prize the lid open)', 'G4U4:fit:smile': 'child also fits', 'G4U7:fit:touch': 'snatch also fits', 'G4U9:fit:torch': 'dart also fits', 'G4U2:fit:slate': 'clay also fits (clay roofs)', 'G4U10:fit:hardly': 'gladly nearly fits',
