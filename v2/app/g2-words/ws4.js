@@ -5,6 +5,9 @@ WSU({
 "id": "g2-ws4",
 "skill": "I can spell short a, and long a with a silent e.",
 "builds": "Unit 1: short a",
+"scene": {"pic": "/pics/ws-u04-park.webp", "alt": "Three boys rake autumn leaves into a bag in a city park", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 55, "w": 34}, "grows": {"pieces": ["/pics/ws-w-leaf.webp"], "size": 5, "n": 10, "at": [[60, 88, 0], [65, 92, 0], [70, 87, 0], [75, 91, 0], [80, 86, 0], [85, 90, 0], [63, 82, 0], [73, 82, 0], [83, 82, 0], [90, 93, 0]]}},
+"today": "Short a, or long a with a silent e.",
+"reteach": {"way": "the silent e jumps on and changes the word", "teach": [{"label": "cap", "title": "Look: <em>cap</em>.", "parts": ["c", "a", "p"], "notes": ["c.", "a, like apple.", "p."], "end": "<b>cap</b>: short a."}, {"label": "cape", "title": "Now put e at the end.", "parts": ["c", "a", "p", "e"], "notes": ["c.", "a now says its name.", "p.", "e. We do not hear it."], "end": "The e makes a say its name: <b>cape</b>."}]},
 "groups": [
 {
 "bin": "short a (as in plan)",
