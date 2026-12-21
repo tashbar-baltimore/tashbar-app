@@ -189,10 +189,12 @@ function v2bNext_(b, S) {
   return { why: 'No lesson is ready at your level yet.' };
 }
 function v2bMyDay(token) {
-  var b = v2bKid_(token);
+  var b = v2bKid_(token), given = typeof v2gOpenFor_ === 'function' ? v2gOpenFor_(b.id) : [];   /* Give Work (src/V2Give.js): a given lesson comes first on its subject */
   return { name: v2bName_(b), first: b.first, grade: b.grade, subjects: V2_LADDER.map(function (S) {
     var n = v2bNext_(b, S), o = { key: S.key, subject: S.name, level: v2bLevelWords_(S.key, b.levels[S.key] || '') };
-    if (n.lesson) { var L = n.lesson; o.lesson = { id: L.id, title: L.title, page: L.page }; if (L.game) o.game = { id: L.game, name: V2B_GAMES[L.game] || L.game, rung: L.gameRung }; }
+    var g = given.filter(function (x) { var L = v2gLesson_(x.lid); return L && L.subject === S.key; })[0];
+    if (g) n = { lesson: v2gLesson_(g.lid), given: { by: g.by.name, due: g.due } };
+    if (n.lesson) { var L = n.lesson; o.lesson = { id: L.id, title: L.title, page: L.page }; if (n.given) o.given = n.given; if (L.game) o.game = { id: L.game, name: V2B_GAMES[L.game] || L.game, rung: L.gameRung }; }
     else { o.note = n.why; if (n.none) o.off = true; }
     return o;
   }) };
@@ -204,11 +206,16 @@ function v2bFinished(token, lessonId) {
   var L = v2bApproved_().filter(function (x) { return x.id === lessonId; })[0]; if (!L) throw new Error('That lesson is not in 2.0.');
   return sgLock_(function () {
     var b = v2bKid_(token), S = v2bSubj_(L.subject), n = v2bNext_(b, S);
-    if (!n.lesson || n.lesson.id !== L.id) return { ok: true, moved: false };
+    var gave = typeof v2gFinished_ === 'function' ? v2gFinished_(b.id, L.id) : 0;   /* a lesson given in Give Work (src/V2Give.js) is now done */
+    if (!n.lesson || n.lesson.id !== L.id) {
+      if (gave) { if (b.done.indexOf(L.id) < 0) { b.done.push(L.id); v2bTab_(V2B.BOYS).getRange(b.row, 8).setValue(JSON.stringify(b.done)); }
+        v2bTab_(V2B.LOG).appendRow([new Date(), b.id, S.key, b.levels[S.key] || '', b.levels[S.key] || '', 'finished ' + L.title + ' (given)', 'kid2', b.id, v2bName_(b)]); }
+      return { ok: true, moved: false, given: gave > 0 };
+    }
     var from = b.levels[S.key], to = n.rung + 1 < S.rungs.length ? S.rungs[n.rung + 1].k : S.rungs[n.rung].k;
     b.done.push(L.id); b.levels[S.key] = to;
     var sh = v2bTab_(V2B.BOYS); sh.getRange(b.row, 7, 1, 2).setValues([[JSON.stringify(b.levels), JSON.stringify(b.done)]]);
     v2bTab_(V2B.LOG).appendRow([new Date(), b.id, S.key, from, to, 'finished ' + L.title, 'kid2', b.id, v2bName_(b)]);
-    return { ok: true, moved: true, level: v2bLevelWords_(S.key, to) };
+    return { ok: true, moved: true, level: v2bLevelWords_(S.key, to), given: gave > 0 };
   });
 }
