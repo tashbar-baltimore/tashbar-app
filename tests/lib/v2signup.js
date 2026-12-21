@@ -120,6 +120,18 @@ module.exports = async function v2signup() {
     const card = res(await run('v2bBoy', T.token, aid)), row = card.log.find(x => /^finished/.test(x.why));
     if (!fin || !fin.moved || !m.lesson || m.lesson.id !== 'made-up-pv2' || !row) f('after Place Value 1 he moves up to Place Value 2 (got ' + JSON.stringify({ fin, m, row }) + ')');
     else ok('a finished lesson moves him up: next is ' + m.lesson.title + ' (' + fin.level + '), and the move is recorded'); }
+  /* staff see his work in progress (LIVE-PROGRESS): a lesson he opened and has not finished is "working on"; finished, it is "done"; both are in his log */
+  { const st = await run('v2LessonStart', K.token, aid, 'g2-math/pv2'), look = res(await run('v2LessonStart', T.token, aid, 'g2-math/pv2'));
+    let card = res(await run('v2bBoy', T.token, aid)), list = res(await run('v2bList', T.token)), me = list && list.boys.find(b => b.id === aid);
+    const w = card && card.work;
+    if (err(st) || !w || w.working.length !== 1 || w.working[0].id !== 'made-up-pv2' || !w.working[0].opened) f('a lesson he opened shows as "working on" on the staff card (got ' + (err(st) || JSON.stringify(w)) + ')');
+    else if (!me || me.working !== 'Made-up Lesson 2' || me.workingCount !== 1 || me.doneCount !== 1) f('the staff list shows what each boy is working on (got ' + JSON.stringify(me) + ')');
+    else if (!w.done.some(x => x.id === 'made-up-pv1') || !card.log.some(x => x.why === 'opened Made-up Lesson 2' && x.by === 'Yanky M.')) f('his finished lesson is "done" and the opening is in his log (got ' + JSON.stringify({ done: w.done, log: card.log.slice(0, 3) }) + ')');
+    else if (!look || !/^look/.test(look.id || '')) f('a teacher opening the lesson to look must not count as the boy\'s work');
+    else ok('staff see his work: "' + me.working + '" in progress on the list and his card, Place Value 1 done, the opening in his log');
+    await run('v2bFinished', K.token, 'made-up-pv2'); card = res(await run('v2bBoy', T.token, aid));
+    if (!card || card.work.working.length || !card.work.done.some(x => x.id === 'made-up-pv2') || !card.log.some(x => x.why === 'finished Made-up Lesson 2')) f('after he finishes it, it moves from "working on" to "done" (got ' + JSON.stringify(card && card.work) + ')');
+    else ok('reopened after he finished it: nothing in progress, Place Value 1 and 2 done, "finished" in his log'); }
   /* a teacher adds him to a class later */
   { const cls = res(await run('v2bClasses', T.token)); if (!cls || cls.classes.map(c => c.id).join() !== 'C1') f('a teacher sees only his own classes (got ' + JSON.stringify(cls) + ')');
     const other = await run('v2bAddToClass', T.token, aid, 'C2'); if (!err(other)) f('a teacher must not add a boy to another teacher\'s class');
