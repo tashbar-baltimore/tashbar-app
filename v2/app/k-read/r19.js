@@ -4,7 +4,7 @@ KRU({
 id: 'k-r19', rung: 'K-R19', kind: 'letter', scene: 'pita', skill: "I can find the letter for the start of kite.", builds: "K-R18: the letter for cat",
 game: { game: 'k-abc', skill: 'WS.GK.R19' },
 L: 'k', known: ["s","a","t","p","i","n","m","d","g","o","c"],
-today: "Today: a <em>new letter</em>.", todayPic: ['k', 'kite'],
+today: "Today: a <em>new letter</em>. Kite and cat start the same.", todayPic: ['k', 'kite'],
 warm: function () { return __KR.hearSort('c'); },
 done: { say: "I know a new letter!", home: "Find something that starts like kite." }
 });

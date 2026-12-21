@@ -3,7 +3,7 @@
 KRU({
 id: 'k-r30', rung: 'K-R30', kind: 'letter', scene: 'pita', skill: "I can find the letter for the start of yarn.", builds: "K-R29: the letter for web",
 game: { game: 'k-abc', skill: 'WS.GK.R30' },
-L: 'y', known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f","l","j","v","w"], words: ["yes","yet","yum","yap","yam","yip"],
+L: 'y', known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f","l","j","v","w"], words: ["yes","yet","yum","yam","yak"],
 today: "Today: a <em>new letter</em>.", todayPic: ['y', 'yarn'],
 warm: function () { return __KR.hearSort('w'); },
 done: { say: "I know a new letter!", home: "Find some yarn at home." }
