@@ -26,7 +26,7 @@
     '.mw-cube i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 clamp(10px,1.4vw,17px)/1 system-ui,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 3px #000}' +
     '.mw-pile{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer}.mw-pile img{width:100%;filter:drop-shadow(0 0 8px #ffd23f)}' +
     '.mw-box{position:absolute;box-sizing:border-box;border:3px solid rgba(70,40,15,.85);background:rgba(255,240,210,.55);border-radius:6px;padding:0;pointer-events:none}' +
-    '.mw-box.tap{pointer-events:auto;cursor:pointer}.mw-box.tap:hover{box-shadow:inset 0 0 0 4px #ffd23f}.mw-box img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}' +
+    '.mw-box.tap{pointer-events:auto;cursor:pointer}.mw-box.tap:hover{box-shadow:inset 0 0 0 4px #ffd23f}.mw-box img{width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}' +
     '.mw-box.on{box-shadow:inset 0 0 0 5px #ffd23f}.mw-box.bad{box-shadow:inset 0 0 0 5px #f08080}' +
     '.mw-sign{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1}.mw-sign svg,.mw-dots svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}.mw-sign.tap{cursor:pointer}.mw-sign.on{outline:4px solid #ffd23f;border-radius:12px}.mw-dots{position:absolute;transform:translate(-50%,-50%);aspect-ratio:100/60}' +
     '.mw-board{position:absolute;left:12%;top:3%;width:76%;height:94%;border-radius:16px;background:rgba(255,250,235,.9);box-shadow:0 4px 12px rgba(0,0,0,.3)}.mw-col{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:12px;background:transparent;cursor:pointer;z-index:2}.mw-col.on{outline:4px solid #ffd23f}' +
@@ -42,7 +42,7 @@
   var ROWS = { 1: [64], 2: [57, 80], 3: [60, 74, 88] };
   M.table = function () { return '<div class="mw-table" style="left:4%;top:51%;width:92%;height:46%"></div>'; };
   M.rib = function (i, x, y, len, o) { o = o || {}; return '<button class="mw-rib' + (o.tap ? ' tap' : '') + (o.on ? ' on' : '') + '" data-mr="' + i + '" aria-label="ribbon ' + (i + 1) + '" style="left:' + x + '%;top:' + y + '%;width:' + (len * M.U) + '%' + (o.hue ? ';filter:hue-rotate(' + o.hue + 'deg)' : '') + '"><img src="' + M.RIB + '" alt=""></button>'; };
-  M.cubes = function (x, y, k, tags) { var h = ''; for (var i = 0; i < k; i++) h += '<span class="mw-cube" style="left:' + (x + i * M.U) + '%;top:' + y + '%;width:' + M.U + '%"><img src="' + M.CUBE + '" alt="">' + (tags ? '<i>' + (i + 1) + '</i>' : '') + '</span>'; return h; };
+  M.cubes = function (x, y, k, tags) { var h = ''; for (var i = 0; i < k; i++) h += '<span class="mw-cube" style="left:' + (x + i * M.U - M.U * .135) + '%;top:' + y + '%;width:' + M.U * 1.27 + '%"><img src="' + M.CUBE + '" alt="">' + (tags ? '<i>' + (i + 1) + '</i>' : '') + '</span>'; return h; };
   var HUES = [0, 0, 0];
   /* draw ribbons: o = { lens, at (start steps), on (index), line (draw the start line), cubes: [{ i, k, tags }] } */
   M.drawRibbons = function (o) { var lens = o.lens, ys = ROWS[lens.length] || ROWS[3], h = M.table();
@@ -98,8 +98,8 @@
       why: o.why || ('Count on from the biggest: ' + runs(vals.slice().sort(function (a, b) { return b - a; })).join(', ') + '. <b>' + tot + '¢</b>.') };
     it.draw = function (sc, head, finish, quiet) { var tags = {}, sum = 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div id="mwpad"></div>');
-      var draw = function () { host(M.coinRow(vals, { tap: true, tags: vals.map(function (v, i) { return tags[i]; }) }));
-        $$('[data-mc]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.mc; if (tags[i] != null) return; sum += vals[i]; tags[i] = sum; STAGE.tone([[500 + sum * 6, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(sum + ' cents'); draw(); }; }); };
+      var draw = function () { host(M.coinRow(vals, { tap: true, tags: quiet ? [] : vals.map(function (v, i) { return tags[i]; }) }));
+        $$('[data-mc]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.mc; if (tags[i] != null) return; sum += vals[i]; tags[i] = sum; STAGE.tone([[500 + sum * 6, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(sum + ' cents'); draw(); if (quiet) { var bb = $('[data-mc="' + i + '"]'); if (bb) bb.style.opacity = '.45'; Object.keys(tags).forEach(function (j) { var c2 = $('[data-mc="' + j + '"]'); if (c2) c2.style.opacity = '.45'; }); } }; }); };
       draw(); PV.pad($('#mwpad'), function (v, b) { finish(v === tot, v, b, it.why); }, 3); };
     it.auto = function (wrong) { var order = vals.map(function (v, i) { return [v, i]; }).sort(function (a, b) { return b[0] - a[0]; });
       order.forEach(function (p) { var b = $('[data-mc="' + p[1] + '"]'); if (b) b.click(); });
@@ -150,7 +150,7 @@
   /* COUNT: he taps each side (or corner) to number it, then types how many */
   M.countSides = function (key, what, o) { o = o || {}; var turn = o.turn || 0, n = M.SH[key][0];
     var it = { kind: 'mwsides', q: ++Q, act: true, drawn: 1, n: n, say: o.say || ('How many ' + what + 's? Tap each ' + what + ' to count.'), short: o.short || what + 's ' + key + turn,
-      why: o.why || ('Count each ' + what + ' once: <b>' + n + ' ' + what + 's</b>. ' + n + ' ' + what + 's make a ' + M.SH[key][1] + '.') };
+      why: o.why || ('Count each ' + what + ' once: <b>' + n + ' ' + what + 's</b>. ' + M.kind(key) + '.') };
     it.draw = function (sc, head, finish, quiet) { var got = [], pts = M.pts(key, turn);
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div id="mwpad"></div>');
       var draw = function () { var mk = {}; mk[what === 'side' ? 'sides' : 'corners'] = got; mk.tap = what;
@@ -163,7 +163,7 @@
   /* FIND: three signs; he taps the one asked for (by name, or by how many sides or corners) */
   M.findSign = function (list, t, o) { o = o || {}; var k = list[t][0], n = M.SH[k][0];
     var it = { kind: 'mwfind', q: ++Q, act: true, drawn: 1, n: t, say: o.say || ('Tap the ' + M.SH[k][1] + '.'), short: o.short || 'find ' + list.map(function (s) { return s[0] + s[1]; }).join(','),
-      why: o.why || ('Count the corners: ' + n + '. ' + n + ' corners make a <b>' + M.SH[k][1] + '</b>. Turning does not change it.') };
+      why: o.why || ('Count the corners: ' + n + '. ' + M.kind(k) + ' Turning does not change it.') };
     it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say)); M.drawSigns(list, { tap: true });
       $$('[data-mg]').forEach(function (b) { b.onclick = function () { b.classList.add('on'); finish(+b.dataset.mg === t, +b.dataset.mg, b, it.why); }; }); };
     it.auto = function (wrong) { $('[data-mg="' + (wrong ? (t + 1) % list.length : t) + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); };
@@ -171,6 +171,10 @@
   /* MAKE: dots on the sign board; he taps dots to put corners, taps the first dot to close it, then Done */
   var DOTS = { 3: ['0,0', '2,2', '0,2'], 4: ['1,0', '3,0', '3,2', '1,2'], 5: ['2,0', '4,1', '3,2', '1,2', '0,1'], 6: ['1,0', '3,0', '4,1', '3,2', '1,2', '0,1'] };
   var dxy = function (k) { var a = k.split(','); return [10 + 20 * a[0], 10 + 20 * a[1]]; };
+  /* a rectangle: every corner square (the dot board's 4 corners after the straight-through dots are dropped) */
+  M.square = function (ks) { var p = ks.map(dxy), n = p.length; p = p.filter(function (q, i) { var a = p[(i + n - 1) % n], b = p[(i + 1) % n]; return (q[0] - a[0]) * (b[1] - q[1]) - (q[1] - a[1]) * (b[0] - q[0]) !== 0; }); n = p.length;
+    return n === 4 && p.every(function (q, i) { var a = p[(i + 3) % 4], b = p[(i + 1) % 4]; return (a[0] - q[0]) * (b[0] - q[0]) + (a[1] - q[1]) * (b[1] - q[1]) === 0; }); };
+  M.kind = function (k) { return { tri: 'It has 3 sides and 3 corners: a <b>triangle</b>.', tri2: 'It has 3 sides and 3 corners: a <b>triangle</b>.', sq: '4 sides, all the same, and 4 square corners: a <b>square</b>.', rect: '4 square corners, 2 long sides and 2 short sides: a <b>rectangle</b>.', pent: '5 sides and 5 corners: a <b>pentagon</b>.', hex: '6 sides and 6 corners: a <b>hexagon</b>.' }[k]; };
   M.realCorners = function (ks) { var p = ks.map(dxy), n = p.length; return p.filter(function (q, i) { var a = p[(i + n - 1) % n], b = p[(i + 1) % n]; return (q[0] - a[0]) * (b[1] - q[1]) - (q[1] - a[1]) * (b[0] - q[0]) !== 0; }).length; };
   M.dotsSvg = function (ks, shut) { var h = '<svg viewBox="0 0 100 60">' + PAT, p = ks.map(dxy);
     if (shut) h += '<polygon points="' + p.map(function (q) { return q.join(','); }).join(' ') + '" fill="url(#mwwd)" stroke="#5a3a1a" stroke-width="2.5" stroke-linejoin="round"/>';
@@ -182,7 +186,7 @@
   M.drawDots = function (ks, shut) { host(M.table() + '<div class="mw-dots" style="left:50%;top:56%;width:62%">' + M.dotsSvg(ks || [], shut) + '</div>'); };
   M.make = function (n, o) { o = o || {}; var name = M.SH[{ 3: 'tri', 4: 'rect', 5: 'pent', 6: 'hex' }[n]][1];
     var it = { kind: 'mwmake', q: ++Q, act: true, drawn: 1, n: n, say: o.say || ('Make a ' + name + '. Tap the dots. Close it.'), short: o.short || 'make ' + n,
-      why: o.why || ('A ' + name + ' has <b>' + n + ' corners</b> and ' + n + ' sides. Put ' + n + ' corners, then close it.') };
+      why: o.why || (n === 4 ? 'A rectangle has <b>4 square corners</b>. Put 4 corners in a box shape, then close it.' : 'A ' + name + ' has <b>' + n + ' corners</b> and ' + n + ' sides. Put ' + n + ' corners, then close it.') };
     it.draw = function (sc, head, finish, quiet) { var ks = [], shut = false;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="mwclr">Start again</button><button class="trade" id="mwok">Done</button></div>');
       var draw = function () { M.drawDots(ks, shut); $('#rl').textContent = quiet ? '' : (shut ? M.realCorners(ks) + ' corners' : ks.length ? ks.length + ' dots' : 'Tap a dot to start.');
@@ -190,7 +194,7 @@
           if (k === ks[0] && ks.length >= 3) shut = true; else if (ks.indexOf(k) < 0 && ks.length < 8) ks.push(k); else return;
           STAGE.tone([[520 + ks.length * 50, .05, .08, 'triangle']]); draw(); }; }); };
       $('#mwclr').onclick = function () { ks = []; shut = false; draw(); };
-      $('#mwok').onclick = function () { if (!shut) { PV.info('Tap the first dot to close it.'); return; } var c = M.realCorners(ks); finish(c === n, c, $('#mwok'), it.why); };
+      $('#mwok').onclick = function () { if (!shut) { PV.info('Tap the first dot to close it.'); return; } var c = M.realCorners(ks), sq = n !== 4 || M.square(ks); if (c === 4 && n === 4 && !sq && !quiet) { PV.info('A rectangle has square corners, like a book.'); } finish(c === n && sq, c, $('#mwok'), it.why); };
       draw(); };
     it.auto = function (wrong) { var ks = DOTS[wrong ? (n === 6 ? 5 : n + 1) : n]; ks.concat([ks[0]]).forEach(function (k) { $('[data-md="' + k + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); }); $('#mwok').click(); };
     return it; };
@@ -219,7 +223,7 @@
         $$('[data-gc]').forEach(function (b) { b.onclick = function () { var r = +b.dataset.gc.split(',')[1]; h = r + 1 === h ? r : r + 1; STAGE.tone([[480 + h * 50, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String(h)); draw(); }; }); };
       $('#mwok').onclick = function () { if (!h) { PV.info('Put some pictures first.'); return; } finish(h === n, h, $('#mwok'), it.why); };
       draw(); };
-    it.auto = function (wrong) { $('[data-gc="' + i + ',' + (wrong ? n : n - 1) + '"]').click(); $('#mwok').click(); };
+    it.auto = function (wrong) { $('[data-gc="' + i + ',' + (wrong ? (n === 9 ? 7 : n) : n - 1) + '"]').click(); $('#mwok').click(); };
     return it; };
   /* READ: how many of one fruit? he taps each picture to number it, then types how many */
   M.gread = function (v, i, o) { o = o || {}; var n = v[i], it = { kind: 'mwgread', q: ++Q, act: true, drawn: 1, n: n, say: o.say || ('How many ' + M.FR[i][1] + ' were sold? Tap each to count.'), short: o.short || 'read ' + v.join('') + ':' + i,
@@ -244,8 +248,53 @@
       $$('[data-gk]').forEach(function (b) { b.onclick = function () { b.classList.add('on'); finish(+b.dataset.gk === t, +b.dataset.gk, b, it.why); }; }); };
     it.auto = function (wrong) { $('[data-gk="' + (wrong ? (t + 1) % v.length : t) + '"]').click(); };
     return it; };
+  /* ---- the tower clock: short hand (orange) shows the hour, long hand (blue) the minutes ---- */
+  var CPAT = '<defs><pattern id="mwwc" patternUnits="userSpaceOnUse" width="220" height="220"><image href="' + M.WOOD + '" width="220" height="220" preserveAspectRatio="xMidYMid slice"/></pattern></defs>';
+  M.clockSvg = function (hr, mn, o) { o = o || {}; var c = 110, h = '<svg viewBox="-4 -4 228 228" role="img" aria-label="a clock">' + CPAT + '<circle cx="110" cy="110" r="108" fill="url(#mwwc)" stroke="#5a3a1a" stroke-width="5"/><circle cx="110" cy="110" r="96" fill="#fffdf5" stroke="#3a2400" stroke-width="3"/>', i, a;
+    for (i = 0; i < 60; i += 5) { a = i * Math.PI / 30; h += '<line x1="' + (c + 86 * Math.sin(a)) + '" y1="' + (c - 86 * Math.cos(a)) + '" x2="' + (c + 93 * Math.sin(a)) + '" y2="' + (c - 93 * Math.cos(a)) + '" stroke="#3a2400" stroke-width="3"/>'; }
+    for (i = 1; i <= 12; i++) { a = i * Math.PI / 6; var x = c + 70 * Math.sin(a), y = c - 70 * Math.cos(a), on = (o.on || []).indexOf(i) >= 0;
+      if (on) h += '<circle cx="' + x + '" cy="' + y + '" r="15" fill="#ffd23f"/>';
+      h += '<text x="' + x + '" y="' + (y + 8) + '" font-size="23" font-weight="900" text-anchor="middle" fill="#3a2400">' + i + '</text>';
+      if (o.tap) h += '<circle data-mh="' + i + '" cx="' + x + '" cy="' + y + '" r="17" fill="transparent" style="cursor:pointer;pointer-events:all"/>'; }
+    if (hr != null) { var ha = ((hr % 12) + (mn || 0) / 60) * Math.PI / 6; h += '<line x1="110" y1="110" x2="' + (c + 48 * Math.sin(ha)) + '" y2="' + (c - 48 * Math.cos(ha)) + '" stroke="#e0662f" stroke-width="11" stroke-linecap="round"/>'; }
+    if (mn != null) { var ma = mn * Math.PI / 30; h += '<line x1="110" y1="110" x2="' + (c + 80 * Math.sin(ma)) + '" y2="' + (c - 80 * Math.cos(ma)) + '" stroke="#2d6cdf" stroke-width="7" stroke-linecap="round"/>'; }
+    return h + '<circle cx="110" cy="110" r="8" fill="#3a2400"/></svg>'; };
+  M.drawClock = function (hr, mn, o) { host('<div class="mw-sign" style="left:50%;top:50%;width:40%">' + M.clockSvg(hr, mn, o) + '</div>'); };
+  M.tstr = function (h, m) { return h + ':' + (m ? m : '00'); };
+  /* TAP A NUMBER on the clock face (the warm-up) */
+  M.clockNum = function (n, say) { var it = { kind: 'mwcnum', q: ++Q, act: true, drawn: 1, n: n, say: say, short: 'num ' + n, why: 'Count around the clock: <b>' + n + '</b>.' };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say)); M.drawClock(null, null, { tap: true });
+      $$('[data-mh]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.mh; M.drawClock(null, null, { on: [k] }); finish(k === n, k, $('#pvspots'), it.why); }; }); };
+    it.auto = function (wrong) { $('[data-mh="' + (wrong ? n % 12 + 1 : n) + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); };
+    return it; };
+  var nx = function (h) { return h % 12 + 1; };
+  /* READ: he taps the hour the short hand shows, then :00 or :30, then Done */
+  M.clockRead = function (h, m, o) { o = o || {}; var it = { kind: 'mwcread', q: ++Q, act: true, drawn: 1, n: M.tstr(h, m), say: o.say || 'What time is it? Tap the hour. Then :00 or :30.', short: o.short || 'read ' + M.tstr(h, m),
+      why: o.why || (m ? 'The long hand is on 6: 30. The short hand is past ' + h + ', not yet ' + nx(h) + '. <b>' + M.tstr(h, m) + '</b>.' : 'The long hand is on 12: :00. The short hand is on ' + h + '. <b>' + M.tstr(h, m) + '</b>.') };
+    it.draw = function (sc, head, finish, quiet) { var hh = null, mm = null;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" data-mm="0">:00</button><button class="trade" data-mm="30">:30</button><button class="trade" id="mwok">Done</button></div>');
+      var draw = function () { M.drawClock(h, m, { tap: true, on: hh ? [hh] : [] }); $('#rl').textContent = (hh || '__') + ':' + (mm == null ? '__' : mm ? '30' : '00');
+        $$('[data-mh]').forEach(function (b) { b.onclick = function () { hh = +b.dataset.mh; STAGE.tone([[600, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String(hh)); draw(); }; }); };
+      $$('[data-mm]').forEach(function (b) { b.onclick = function () { mm = +b.dataset.mm; draw(); }; });
+      $('#mwok').onclick = function () { if (!hh || mm == null) { PV.info('Tap the hour, then :00 or :30.'); return; } finish(hh === h && mm === m, M.tstr(hh, mm), $('#mwok'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { $('[data-mh="' + (wrong ? nx(h) : h) + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); $('[data-mm="' + m + '"]').click(); $('#mwok').click(); };
+    return it; };
+  /* SET: he taps a number for the long hand, then a number for the short hand, then Done */
+  M.clockSet = function (h, m, o) { o = o || {}; var it = { kind: 'mwcset', q: ++Q, act: true, drawn: 1, n: M.tstr(h, m), say: o.say || ('Set the clock to ' + M.tstr(h, m) + '.'), short: o.short || 'set ' + M.tstr(h, m),
+      why: o.why || ('Long hand on ' + (m ? 6 : 12) + ' for :' + (m ? '30' : '00') + '. Short hand on ' + h + '. <b>' + M.tstr(h, m) + '</b>.') };
+    it.draw = function (sc, head, finish, quiet) { var mn = null, hr = null, which = 'long';
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" data-hw="long">Long hand</button><button class="trade" data-hw="short">Short hand</button><button class="trade" id="mwok">Done</button></div>');
+      var draw = function () { M.drawClock(hr, mn, { tap: true }); $('#rl').textContent = quiet ? '' : (which === 'long' ? 'Tap a number for the long hand.' : 'Tap a number for the short hand.');
+        $$('[data-hw]').forEach(function (b) { b.style.outline = b.dataset.hw === which ? '4px solid #ffd23f' : ''; });
+        $$('[data-mh]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.mh; if (which === 'long') { mn = (k % 12) * 5; which = 'short'; } else hr = k; STAGE.tone([[600, .05, .08, 'triangle']]); draw(); }; }); };
+      $$('[data-hw]').forEach(function (b) { b.onclick = function () { which = b.dataset.hw; draw(); }; });
+      $('#mwok').onclick = function () { if (mn == null || hr == null) { PV.info('Set both hands first.'); return; } finish(hr === h && mn === m, M.tstr(hr, mn), $('#mwok'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { var c = function (k) { $('[data-mh="' + k + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); }; c(m ? 6 : 12); c(wrong ? nx(h) : h); $('#mwok').click(); };
+    return it; };
   /* ---- the shelf: 3 rows, 3 boxes ---- */
-  var BX = function (c, r) { return { x: 26 + c * 16, y: 52 + r * 15, w: 15, h: 14 }; };
+  var BX = function (c, r) { return { x: 21 + c * 19.5, y: 28 + r * 22.5, w: 19, h: 22 }; };
   /* items: [{ c, r, src }]; o.tap: the empty boxes can be tapped; o.tapItems: the full ones can be tapped; o.mark: {c, r, cls} */
   M.shelf = function (items, o) { o = o || {}; var h = '<div class="mw-table" style="left:24%;top:50%;width:52%;height:48%"></div>';
     for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) { var b = BX(c, r), it = items.filter(function (t) { return t.c === c && t.r === r; })[0], tap = it ? o.tapItems : o.tap;
@@ -253,17 +302,17 @@
       h += '<button class="mw-box' + (tap ? ' tap' : '') + cls + '" data-mb="' + c + ',' + r + '" aria-label="box ' + (r + 1) + ', ' + (c + 1) + '" style="left:' + b.x + '%;top:' + b.y + '%;width:' + b.w + '%;height:' + b.h + '%">' + (it ? '<img src="' + it.src + '" alt="">' : '') + '</button>'; }
     host(h); };
   var REL = {
-    above: function (a) { return [[a.c, a.r - 1]]; }, below: function (a) { return [[a.c, a.r + 1]]; },
+    above: function (a) { return [[a.c, a.r - 1], [a.c, a.r - 2]]; }, below: function (a) { return [[a.c, a.r + 1], [a.c, a.r + 2]]; },
     beside: function (a) { return [[a.c - 1, a.r], [a.c + 1, a.r]]; }, between: function (a, b) { return a.r === b.r && Math.abs(a.c - b.c) === 2 ? [[(a.c + b.c) / 2, a.r]] : [[a.c, (a.r + b.r) / 2]]; }
   };
   M.spots = function (rel, refs) { return REL[rel](refs[0], refs[1]).filter(function (p) { return p[0] >= 0 && p[0] < 3 && p[1] >= 0 && p[1] < 3; }); };
-  var WHY = { above: 'Above is up: the box over it.', below: 'Below is down: the box under it.', beside: 'Beside is next to it on the same shelf.', between: 'Between is in the middle of the two.' };
+  var WHY = { above: 'Above is up, over it on a higher shelf.', below: 'Below is down, under it on a lower shelf.', beside: 'Beside is next to it on the same shelf.', between: 'Between is in the middle of the two.' };
   /* PUT: he taps the box where the thing goes */
   M.put = function (thing, rel, refs, o) { o = o || {}; var ok = M.spots(rel, refs), key = function (p) { return p[0] + ',' + p[1]; }, okk = ok.map(key);
     var it = { kind: 'mwput', q: ++Q, act: true, drawn: 1, n: okk.join('|'), say: o.say || ('Put the ' + thing[1] + ' ' + rel + (rel === 'between' ? ' them.' : ' the ' + refs[0].name + '.')), short: o.short || rel + ' ' + okk.join('|'),
       why: o.why || (WHY[rel] + ' <b>Tap that box</b>.') };
     it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + '<div class="runline">Tap a box.</div>');
-      M.shelf(refs.concat(o.more || []), { tap: true, marks: rel === 'between' ? refs.map(function (r) { return { c: r.c, r: r.r, cls: 'on' }; }) : [] });
+      M.shelf(refs.concat(o.more || []), { tap: true, marks: rel === 'between' ? refs.map(function (r) { return { c: r.c, r: r.r, cls: 'on' }; }) : (o.marks || []) });
       $$('.mw-box.tap').forEach(function (b) { b.onclick = function () { var k = b.dataset.mb, good = okk.indexOf(k) >= 0;
         if (good) b.innerHTML = '<img src="' + thing[0] + '" alt="">'; finish(good, k, b, it.why); }; }); };
     it.auto = function (wrong) { var all = $$('.mw-box.tap').map(function (b) { return b.dataset.mb; }), pick = wrong ? all.filter(function (k) { return okk.indexOf(k) < 0; })[0] : okk[0];

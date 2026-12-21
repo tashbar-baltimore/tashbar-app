@@ -1,92 +1,58 @@
 /* v2/app/g1-math/clock.js: Level 1 Math, Lesson 12: tell time to the hour and half hour (MATH.MEAS.L02.02; her book 1.4 "Clocks").
    I can tell time to the hour and half hour. Builds on Lesson 3 (counting to 20: the numbers 1 to 12 around the clock).
-   Story: Shmuli's morning, the day his loose tooth comes out. Clock faces are drawn as the math model (PV.clock); scenes come from the library.
-   Read the clock (tread, only :00 and :30 to tap), set the clock (tset, the minute hand moves 30 at a time). Big moment: set the five clocks of his day.
-   The mistake taught head-on: at half past, the short hand is past the hour, not at the next one. Shared pieces: g4.js, g1m.js. */
+   TEACH, PRACTICE, DEEPEN (seat L-K1, 2026-12-21; docs/TEACH-PRACTICE-DEEPEN.md 1b, the model g1-math/frev): the lesson only teaches
+   and checks; the game (Market Street: set the tower clock) does the practice.
+   World (mworld.js): the market square, the same place as the game. The tower clock, big in the middle of the square.
+   Two ways: read it (tap the hour the short hand shows, then :00 or :30); set it (tap a number for the long hand, then for the short hand).
+   The mistake taught head-on: at half past, the short hand is past the hour, not at the next one (Eli reads 4:30 as 5:30, in the check).
+   Teach it again, another way (L.reteach): the long hand walks from 12 to 6 while the short hand moves halfway to the next number.
+   Every line he must follow is spoken (L.hear). */
 (function () {
-  var R = G1M.rnd, BG = G1M.big, T = PV.tstr;
-  var PIC = { scene: '/pics/g1-tooth-p2.webp', alt: 'Shmuli bites a slice of toast with jam and a tiny tooth sticks out of the bite while Eli watches',
-    cover: '/pics/g1-tooth-p1.webp', coverAlt: 'Shmuli wiggles a loose front tooth with his finger while Eli watches',
-    end: '/pics/g1-tooth-p8.webp', endAlt: 'Shmuli grins with a gap in his teeth and holds up the tiny tooth while Eli and Abba laugh',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
-  var CK = function (h, m) { return '<div style="width:170px;margin:0 auto">' + PV.clock(h, m) + '</div>'; };
-  var nx = function (h) { return h % 12 + 1; };
-  var why = function (h, m) { return m === 0 ? 'The long hand is on 12. The short hand is on ' + h + ': <b>' + T(h, 0) + '</b>.'
-    : 'The long hand is on 6: 30 minutes. The short hand is just past ' + h + ': <b>' + T(h, 30) + '</b>.'; };
-  var read = function (h, m, say) { return { kind: 'tread', h: h, m: m, n: T(h, m), mins: [0, 30], say: say || 'What time is it?', short: 'read ' + T(h, m), why: why(h, m) }; };
-  var set = function (h, m, say) { return { kind: 'tset', h: h, m: m, n: T(h, m), sh: 12, sm: 0, step: 30, noRing: true, names: ['Long hand', 'Short hand'], say: say || 'Set the clock to <em>' + T(h, m) + '</em>.', short: 'set ' + T(h, m), why: why(h, m) }; };
-  /* which time does the clock show? the right one, the half/hour swap, and the next hour */
-  var pick = function (h, m) { return G4.shuf({ kind: 'pick', say: 'Which time does the clock show?', show: CK(h, m), opts: [T(h, m), T(h, 30 - m), T(nx(h), m)], right: 0, n: T(h, m), short: 'which ' + T(h, m), why: why(h, m) }); };
-  var I = {
-    rH: function () { return read(R(1, 12), 0); }, sH: function () { return set(R(1, 11), 0); }, pH: function () { return pick(R(1, 12), 0); },
-    rHalf: function () { return read(R(1, 12), 30); }, sHalf: function () { return set(R(1, 11), 30); }, pHalf: function () { return pick(R(1, 12), 30); },
-    rAny: function () { return read(R(1, 12), R(0, 1) * 30); }, sAny: function () { return set(R(1, 11), R(0, 1) * 30); }
-  };
+  var R = G1M.rnd, M = MW;
+  var PIC = { end: '/pics/g1-tooth-p8.webp', endAlt: 'Shmuli grins with a gap in his teeth and holds up the tiny tooth while Eli and Abba laugh' };
+  var hm = function (half) { return [R(1, 12), half == null ? (R(0, 1) ? 30 : 0) : half ? 30 : 0]; };
+  var read = function (half) { var t = hm(half); return M.clockRead(t[0], t[1]); };
+  var set = function (half) { var t = hm(half); return M.clockSet(t[0], t[1]); };
+  var oops = function () { var h = R(2, 10); return M.clockRead(h, 30, { say: 'Eli says ' + (h + 1) + ':30. What time is it really?',
+    why: 'The short hand is past ' + h + ', not yet ' + (h + 1) + '. It is still the ' + h + ' hour: <b>' + h + ':30</b>.' }); };
   var LEVELS = [
-    { name: 'Level 1: o\'clock', n: 4, gen: function (k) { return [I.rH, I.pH, I.sH, I.rH][k](); } },
-    { name: 'Level 2: half past', n: 4, gen: function (k) { return [I.rHalf, I.pHalf, I.sHalf, I.rHalf][k](); } },
-    { name: 'Level 3: both', n: 4, gen: function (k) { return [I.rAny, I.sAny, function () { return R(0, 1) ? I.pH() : I.pHalf(); }, I.sAny][k](); } }
+    { name: 'Read the clock', n: 2, gen: function () { return read(); } },
+    { name: 'Set the clock', n: 2, gen: function () { return set(); } },
+    { name: 'Half past', n: 2, gen: function () { return R(0, 1) ? read(true) : set(true); } }
   ];
-  var checkSet = function () { return [I.pHalf(), I.rH(), I.sHalf(), I.rHalf(), I.pH(), I.sH()]; };
+  var checkSet = function () { return [read(false), set(true), oops(), read(true), set(false), set(true)]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Shmuli\'s morning', run: function (sc) {
-    PV.show(sc, STAGE.say('<em>What time</em> is it?') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Shmuli eats toast at 7 o\'clock.</p><p>Crunch! His tooth comes out.</p><p>The clock says when.</p></div></div>');
-    PV.next('Let\'s read clocks');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Shmuli\'s morning', run: function (sc) {
-    var it = read(7, 0, 'Toast time! What time is it?'); it.pay = '7:00!'; PV.ask(sc, it, 'learn', PV.go);
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: tell time on the <em>tower clock</em>!')); M.drawClock(3, 0); PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'nline', from: 12, by: -2, say: 'Warm-up! Hop back 2 from 12.', short: '12 − 2', why: 'Do not say 12. Say 11, 10: <b>10</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 12, max: 2, say: 'Warm-up! What is 1 more than 11?', show: BG('11 + 1 = ?'), short: '11 + 1', why: '1 more than 11 is <b>12</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: o\'clock', run: function (sc) {
-    G4.worked(sc, 'Clocks have a <em>short</em> and a <em>long hand</em>.', [CK(3, 0) + BG('3:00'), CK(9, 0) + BG('9:00'), CK(12, 0) + BG('12:00')],
-      ['Long hand on 12. Short hand on 3: 3:00.', 'Long hand on 12. Short hand on 9: 9:00.', 'Both hands on 12: 12:00.'], 'Long hand on 12: o\'clock. The short hand tells the hour.');
+    var n = R(2, 11); PV.ask(sc, M.clockNum(n + 1, 'Warm-up. Tap the number after ' + n + '.'), 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me read', run: function (sc) {
+    M.watch(sc, 'Watch me <em>read the clock</em>.', [
+      { f: function () { M.drawClock(3, 0); }, line: 'The short hand shows the hour: 3.' },
+      { f: function () { M.drawClock(3, 0, { on: [12] }); }, line: 'The long hand is on 12. That is :00. <b>3:00</b>.' },
+      { f: function () { M.drawClock(3, 30, { on: [6] }); }, line: 'Now the long hand is on 6. That is :30.' },
+      { f: function () { M.drawClock(3, 30, { on: [3, 4] }); }, line: 'The short hand is past 3, not yet 4. <b>3:30</b>.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: half past', run: function (sc) {
-    G4.worked(sc, 'Half past <em>3</em>.', [CK(3, 0) + BG('3:00'), CK(3, 30) + BG('3:30'), CK(4, 0) + BG('4:00')],
-      ['3:00. The long hand goes around.', 'Half way, it is on 6: 3:30.', 'All the way around: 4:00.'], 'Long hand on 6: half past. Say the number the short hand just passed.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Short hand first. It is past which number?', false]; PV.ask(sc, M.clockRead(8, 30), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me set', run: function (sc) {
+    M.watch(sc, 'Watch me <em>set 7:00</em>.', [
+      { f: function () { M.drawClock(null, null); }, line: ':00 means the long hand goes on 12.' },
+      { f: function () { M.drawClock(null, 0, { on: [12] }); }, line: 'Long hand on 12.' },
+      { f: function () { M.drawClock(7, 0, { on: [7] }); }, line: 'Short hand on 7. <b>7:00</b>.' }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: which hour?', run: function (sc) {
-    G4.worked(sc, 'Read the <em>short hand</em> at half past.', [CK(8, 30), CK(8, 30) + BG('past 8'), CK(8, 30) + BG('8:30')],
-      ['The short hand is between 8 and 9.', 'It just passed 8. It is not at 9 yet.', 'So it is 8:30, not 9:30.'], 'At half past, say the number the short hand just passed.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Long hand on 12.', false];
-    var it = read(5, 0); it.pay = '5 o\'clock!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which number did it pass?', true];
-    PV.ask(sc, { kind: 'who', say: 'What time is it? Who\'s right?', show: CK(10, 30),
-      opts: [{ name: 'Dovid', say: 'It is 10:30.', pic: PIC.dovid }, { name: 'Avi', say: 'It is 6:10.', pic: PIC.avi }, { name: 'Eli', say: 'It is 11:30.', pic: PIC.eli }], right: 0,
-      why: 'The short hand just passed 10. It is not at 11 yet: <b>10:30</b>. Avi mixed up the hands.', pay: 'Dovid read it right!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Move the short hand to 2.', true]; PV.ask(sc, set(2, 0), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Long hand on 6: half past.', true]; PV.ask(sc, read(6, 30), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* Shmuli's day: five clocks to set */
-  var ORD = [[6, 30, 'He wakes up at 6:30.'], [7, 0, 'He eats toast at 7:00.'], [9, 0, 'Cheder starts at 9:00.'], [12, 30, 'Lunch is at 12:30.'], [4, 30, 'He shows Zeidy at 4:30.']], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Shmuli\'s day', run: function bigRun(sc) {
-    var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Set the five clocks of Shmuli\'s day.'); window.__big = { ask: true }; STAGE.item();
-    var it = set(o[0], o[1], o[2] + ' Set it.'); it.pay = T(o[0], o[1]) + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Clock ' + (oi + 1), slip: T(o[0], o[1]) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote this. What went wrong?', show: CK(6, 30) + G4.oopsShow(PIC.dovid, 'Dovid', 'It is 7:30 ?'),
-      opts: ['He read the next number.', 'Nothing. It is right.', 'He mixed up the hands.'], right: 0, n: 'next number',
-      why: 'The short hand just passed 6. It is not at 7 yet. It is 6:30.', pay: 'Say the number it passed!' }, 'learn', function () {
-      PV.ask(sc, read(6, 30, 'Fix it. What time is it?'), 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var a = R(11, 20), k = R(1, 3), d = R(2, 8), t = R(1, 9), o = R(0, 9);
-    G4.mixed(sc, [
-      { kind: 'pad', n: a - k, max: 2, say: 'Count back. Write the answer.', show: BG(a + ' − ' + k + ' = ?'), short: a + ' − ' + k, why: 'Do not say ' + a + '. Count back ' + k + ': <b>' + (a - k) + '</b>.' },
-      { kind: 'pad', n: 2 * d + 1, max: 2, say: 'Use the double. Then add 1.', show: BG(d + ' + ' + (d + 1) + ' = ?'), short: d + ' + ' + (d + 1), why: d + ' + ' + d + ' = ' + 2 * d + '. One more is <b>' + (2 * d + 1) + '</b>.' },
-      { kind: 'tno', t: t, o: o, n: t * 10 + o, say: 'Fill in the tens and ones.', show: BG(String(t * 10 + o)), short: 'tens ones ' + (t * 10 + o), why: (t * 10 + o) + ' is <b>' + t + ' tens ' + o + ' ones</b>.' },
-      I.rAny()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [':30: the long hand goes on 6.', false]; PV.ask(sc, M.clockSet(5, 30), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can tell <em>time</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Shmuli\'s day', home: 'Read a clock at home on the hour and at half past.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-clock', skill: 'I can tell time to the hour and half hour.', builds: 'Level 1, Lesson 3: counting to 20', grower: { label: 'Clocks', slots: 40 }, screens: S }); });
+  G4.done(S, { say: 'I can read and set the <em>clock</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The tower clock', home: 'Read a clock at home at :00 and :30.' }, box);
+  /* TEACH IT AGAIN, ANOTHER WAY (F3): the long hand walks halfway round; the short hand goes halfway to the next number */
+  var reteach = function (sc, back) { var g = M.again(back), st = [{ f: function () { M.drawClock(2, 0); }, line: 'It is 2:00. Watch both hands move.' }];
+    [10, 20, 30].forEach(function (m) { st.push({ f: function () { M.drawClock(2, m); }, line: 'The long hand moves on.', wait: 1100 }); });
+    st.push({ f: function () { M.drawClock(2, 30, { on: [2, 3] }); }, line: 'Halfway round. The short hand is halfway from 2 to 3.' });
+    st.push({ f: function () { M.drawClock(2, 30, { on: [2] }); }, line: 'It is not 3 yet. <b>2:30</b>.' });
+    M.watch(sc, 'Let\'s watch the hands move.', st, function () {
+      g.we(); PV.nextHint = ['Which number did the short hand pass?', false];
+      PV.ask(sc, M.clockRead(R(3, 9), 30), 'learn', g.back); });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: M.SCENE, reteach: reteach, id: 'g1-clock', game: { game: 'market', skill: 'MATH.MEAS.L02.02' }, skill: 'I can tell time to the hour and half hour.', builds: 'Level 1, Lesson 3: counting to 20', grower: { label: 'Bells', slots: 24 }, screens: S }); });
 })();

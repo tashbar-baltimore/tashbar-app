@@ -615,12 +615,13 @@
   var W10 = level({ id: 'W10', ch: 'c3', skill: 'MATH.OPS.L07.02', lesson: 'g6-math/dec7', name: 'Decimals times decimals', short: 'Count the places, move the points' });
   (function () {
     /* (a) the head-on mistake: tenths times tenths are hundredths */
-    [[0.3, 0.2], [0.4, 0.2], [0.5, 0.3], [0.2, 0.2], [0.6, 0.4], [0.7, 0.3], [0.8, 0.5], [0.9, 0.2], [0.4, 0.4], [0.6, 0.3]].forEach(function (x) {
+    [[0.3, 0.2], [0.4, 0.2], [0.5, 0.3], [0.2, 0.2], [0.6, 0.4], [0.7, 0.3], [0.8, 0.5], [0.9, 0.2], [0.4, 0.4], [0.6, 0.3]].forEach(function (x, xi) {
       var a = x[0], b = x[1], n = Math.round(a * 10) * Math.round(b * 10), r = n / 100;
+      /* review 9: half the ropes carry the plus slip instead of the 3-place one, so not every rope piles three boards by 0 */
+      var three = { x: Dn(n / 1000, 3), slip: 'count3', why: (n / 1000) + ' has 3 places. You need 2.' },
+        plus = { x: Dn(Math.round((a + b) * 10) / 10, 1), slip: 'add', why: 'Times, not plus: ' + Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + n + '.' };
       push(W10, { kind: 'pick', h: 1, t: 'Steer to the answer: ' + a + ' × ' + b + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + say(Dn(b, 1)) + '.', line: 'auto', right: Dn(r, 2), cands: [
-        { x: Dn(n / 10, 1), slip: 'count', why: 'Tenths times tenths are hundredths: 2 places.' },
-        { x: Dn(n / 1000, 3), slip: 'count3', why: 'That has 3 places. It needs 2.' },
-        { x: Dn(Math.round((a + b) * 10) / 10, 1), slip: 'add', why: 'Times, not plus: ' + Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + n + '.' }],
+        { x: Dn(n / 10, 1), slip: 'count', why: (n / 10) + ' has 1 place. You need 2.' }].concat(xi % 2 ? [plus, three] : [three, plus]),
         why: Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + n + '. 2 places: ' + r.toFixed(2) + (String(r) !== r.toFixed(2) ? ' = ' + r : '') + '.' });
     });
     /* (a2) review 8: the rope is the model. 0.3 × 0.2 is 3 tenths of 0.2: the rope 0 to 0.2 is cut in 10 parts; he takes 3 */
