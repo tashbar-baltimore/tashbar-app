@@ -3,7 +3,7 @@
 - **What the HoS asked, in his words:** "Measurement game: time and clocks, money and change, length, units, elapsed time (its own kind of play, place and story)" (games board C-MEAS); the 2.0 rules: "Teach these kids, and then reinforce it, and then deepen it."
 - **Code (folders):** `v2/app/games/cable-car/` (index.html, bank.js, game.js, cable.css); test `v2/tests/cable-car.js`; map lines in `v2/app/games/half.js`; plan in `docs/v2-all/program/program.json` (and `mk.py`, `plan.js`, `data.js` made from it); bank checks in `docs/v2-all/program/game-mistakes.js`.
 - **Open it:** /all/ → The Last Cable Car. From a lesson: pass the check of g3-math/time3, g3-math/unit3 or g4-math/unit5.
-- **Status:** building; playable from end to end; **waiting for art** (graphics and story): order GAME-MEAS-1, emailed 2026-12-20 (`docs/art-orders/GAME-MEAS-1.md`).
+- **Status:** building; playable from end to end; **all 17 GAME-MEAS-1 pictures placed 2026-12-21** (cast, story, payoff, painted watch, units things); fresh review 2 next (CABLE-ART-2).
 - **Shared core it uses:** stage.js (HUD, money jar from the server's rates, streak, mute), game-kit.js (opening, miss bar, music, payoff). Its own play code (the watch, the keypad, the trail).
 - **Its own pull request to main:** none yet (waits for the art and a fresh review at 4+).
 - **Open questions:** none.

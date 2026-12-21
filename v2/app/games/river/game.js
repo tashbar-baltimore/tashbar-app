@@ -56,7 +56,7 @@ const LINE = {   /* Reb Shimon at the start of each level: what this stretch of 
   W10: 'Last stretch! Count the places. To divide, move both points.',
   W11: 'New job: bring new sefarim. Make each number out of 100.',
   W12: 'Last stretch! Divide the top by the bottom.',
-  W13: 'Out to sea! These ropes go below zero. 0 is in the middle.',
+  W13: 'New job: bring the old Sefer Torah home. Ropes go below zero.',
   W14: 'Times below zero. Find the sign first.',
   W15: 'Decimals below zero. Different signs: take away.',
   W16: 'Last stretch! The sign first, then times or divide.'
@@ -94,11 +94,11 @@ const STORY = {   /* the payoff line when a level is marked (12 words at most) *
   W9: 'You passed multiply! The harbour is closer now.',
   W10: 'The oil is home! The shul lamps are lit.',
   W11: 'You passed percents! The sefarim are on their way.',
-  W12: 'The sefarim are home! The whole river is done.',
+  W12: 'The sefarim are home! Next, out to the open sea.',
   W13: 'You passed below zero! The sea is calm.',
   W14: 'You passed times below zero! The harbour is close.',
   W15: 'You passed decimals below zero! Almost home.',
-  W16: 'Home from the sea! The whole shul is waiting.'
+  W16: 'The old Sefer Torah is home from the sea! Everyone cheers.'
 };
 
 /* ---------- screens ---------- */
@@ -128,7 +128,7 @@ function map() {
   ui.innerHTML = '<img class="rv-mapbg" src="' + PIC.map + '" alt="The map of the river down to the harbour"><div class="rv-map"><div class="rv-mapcard"><h2>' + esc(ch.name) + '</h2>' + path + (P.cargo ? '<p class="rv-cargo">Crates for the shul: <b>' + P.cargo + '</b></p>' : '') + '<ol class="rv-levels">' +
     ch.lv.map(l => '<li class="' + (passed(l.id) ? 'done' : open(l) ? 'open' : 'shut') + (l.id === nx.id ? ' here' : '') + '"><button class="rv-lv" data-lv="' + l.id + '"' + (open(l) ? '' : ' disabled') + '>' +
       '<b>' + esc(l.name) + '</b><span>' + esc(l.short) + '</span>' + stars((P.lv[l.id] || {}).stars || 0) + '</button></li>').join('') + '</ol>' +
-    '<div class="rv-mapgo">' + (rest ? '<p class="rv-rest">That is ' + DAY_RUNS + ' rides today. The river opens again tomorrow.</p>' : go('Ride: ' + nx.name)) + '<label class="rv-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm water (no speed-up, no crates)</label></div>' +
+    '<div class="rv-mapgo">' + (rest ? '<p class="rv-rest">That is ' + DAY_RUNS + ' rides today. The river opens again tomorrow.</p>' : go('Ride: ' + nx.name)) + '<label class="rv-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm water</label></div>' +
     '<ul class="rv-gear">' + GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Pass ' + B.level(g.lv).name + ' to earn it.') + '</span></li>').join('') + '</ul></div></div>';
   if (rest) { ui.querySelectorAll('.rv-lv').forEach(b => { b.disabled = true; }); return; }
   $('#go').onclick = () => start(nx.id);

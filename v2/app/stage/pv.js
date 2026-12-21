@@ -284,6 +284,10 @@
     if (L.token) { document.body.classList.add('tok-pic'); PV.tok(); }
     STAGE.mount({ grower: L.grower, key: L.id });
     if (L.scene && !STAGE._sceneHook) { STAGE._sceneHook = true; var r0 = STAGE.right; STAGE.right = function () { r0.apply(STAGE, arguments); PV.sceneDraw(); }; }
+    /* F-LOOP step 4: opened by a game on its own (game-kit.js, ?sendback=<mistake>): only "learn it again", then back to the game */
+    var sb = /[?&]sendback=([^&]*)/.exec(location.search);
+    if (sb && window.parent !== window) { var sk = /[?&]sbskill=([^&]*)/.exec(location.search), sl = /[?&]sbline=([^&]*)/.exec(location.search);
+      PV.reteachFor({ mistake: decodeURIComponent(sb[1]), skill: sk ? decodeURIComponent(sk[1]) : '', line: sl ? decodeURIComponent(sl[1]).replace(/[<>]/g, '') : '' }, function () { try { window.parent.postMessage({ half: 'reteach-done' }, location.origin); } catch (e) {} }); return; }
     start();
   };
 
@@ -327,6 +331,15 @@
   /* "Watch me" in the scene (HoS 2026-12-20, the Why? lesson shape: "This one is MY turn. Just watch me."): it plays by itself, one short
      line at a time, the pieces moving in the picture; it.end names the button after it (e.g. 'Your turn! I will help'). it.tap: true keeps
      the old "Show me" tap before it plays. */
+  /* keep the boxes drawn on the scene inside the picture: on a phone, part boxes can grow wider than their spot and run off an edge */
+  PV.keepIn = function (host) {
+    var el = host && host.querySelector('.pv-onsc'); if (!el) return;
+    var fit = function () { el.style.marginLeft = '0px'; var pr = host.getBoundingClientRect(), bx = el.querySelectorAll('.spbox'), a = (bx[0] || el).getBoundingClientRect(), b = (bx[bx.length - 1] || el).getBoundingClientRect(), r = { left: a.left, right: b.right, width: b.right - a.left }, d = 0;
+      if (r.width > pr.width - 8) d = (pr.left + pr.width / 2) - (r.left + r.width / 2);
+      else if (r.left < pr.left + 4) d = pr.left + 4 - r.left; else if (r.right > pr.right - 4) d = pr.right - 4 - r.right;
+      if (d) el.style.marginLeft = (d * 2) + 'px'; };   /* translate(-50%) halves a margin-left shift, so move by 2d */
+    fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); [].forEach.call(el.querySelectorAll('.spbox'), function (b) { ro.observe(b); }); }
+  };
   PV.sceneDemo = function (sc, title, it, steps, done) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
     var st = { n: it.a, gone: {}, tap: '' }, k = 0; PV.scenePieces(it, st);
@@ -768,7 +781,7 @@
     }
     if (it.kind === 'rcut') {   /* cut a ribbon: stretch it to a length */
       var L = it.from || 1;
-      PV.show(sc, head + STAGE.say(it.say) + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 ' + (it.cm ? 'cm' : 'inch') + '</button><button class="trade" data-rc="1">+ 1 ' + (it.cm ? 'cm' : 'inch') + '</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 ' + (it.cm ? 'cm' : 'inch') + '</button><button class="trade" data-rc="1">+ 1 ' + (it.cm ? 'cm' : 'inch') + '</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
       var drawR = function () { $('#rl2').innerHTML = PV.ruler(0, L, { color: it.color, cm: it.cm }); };
       $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(it.cm ? 30 : 12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
       $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), (typeof it.why === 'function' ? it.why(L) : it.why) || ('This ribbon is ' + L + (it.cm ? ' cm' : ' inches') + '. We need ' + it.n + '.')); };   /* why may be a function of the length he cut (show its real result) */
@@ -1154,7 +1167,7 @@
          scene (the sign, the jar's label, the door), so he writes the word onto the place where it belongs; tiles stay beside it. */
       var onSc = null, boxH = function () { return '<div class="spboxes' + (onSc ? ' pv-onboxes' : '') + '">' + Array.apply(null, Array(nbNow())).map(function (c, i) { return fx[i] != null ? '<button class="spbox on given' + (it.parts ? ' chunk' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + fx[i] + '</button>' : '<button class="spbox' + (it.chunk || it.parts ? ' chunk' : '') + (grow ? ' grow' : '') + (sx[i] == null && grow ? ' next' : '') + (sx[i] != null ? ' on' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + (sx[i] != null ? tl[sx[i]] : '') + '</button>'; }).join('') + '</div>'; };
       var drawSp = function () {
-        if (onSc) onSc.innerHTML = '<div class="pv-onsc" style="left:' + it.at.x + '%;top:' + it.at.y + '%;width:' + (it.at.w || 40) + '%">' + boxH() + '</div>';
+        if (onSc) { onSc.innerHTML = '<div class="pv-onsc" style="left:' + it.at.x + '%;top:' + it.at.y + '%;width:' + (it.at.w || 40) + '%">' + boxH() + '</div>'; PV.keepIn(onSc); }
         $('#spw').innerHTML = '<div class="sphear"><button class="trade" id="sph">🔊 Hear it</button></div>' + (onSc ? '' : boxH()) +
           '<div class="sptiles">' + tl.map(function (t, i) { return '<button class="sptile' + (it.chunk ? ' chunk' : '') + '" data-st="' + i + '"' + (sx.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
           '<div style="text-align:right"><button class="trade" id="spk" style="font-size:22px;padding:12px 26px">Check</button></div>';
@@ -1187,6 +1200,7 @@
         $$('[data-sb]').forEach(function (b) { b.onclick = function () { if (selS < 0) { PV.info('Tap a card first.'); return; } place[selS] = +b.dataset.sb; selS = -1; STAGE.tone([[700, .05, .08, 'triangle']]); drawSo(); }; });
         $('#sok').onclick = function (e) { if (place.indexOf(-1) >= 0) { PV.info('Put every card in a pile.'); return; }
           var ok = it.cards.every(function (c, i) { return place[i] === c[1]; });
+          if (ok) $$('[data-sr]').forEach(function (b) { var c = it.cards[+b.dataset.sr]; if (c && c[2]) b.innerHTML = c[2]; });   /* a card with a gap (Word Study) shows its whole word once sorted right */
           finish(ok, place.slice(), e.currentTarget, it.why); };
       };
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="sortw" id="sow"></div>');
@@ -1225,7 +1239,7 @@
         it.right = wo.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = wo.map(function (x) { return x[0]; }); it._sh = true; }
       var cards = it.kind === 'who' ? it.opts.map(function (o, i) { return '<button class="card" data-c="' + i + '">' + (o.pic ? '<img src="' + o.pic + '" alt="' + o.name + '">' : '') + '<small>' + o.name + ' says</small><b>' + o.say + '</b>' + PV.hearBtn(o.name + ' says: ' + o.say) + '</button>'; })
         : it.opts.map(function (n, i) { return '<button class="card" data-c="' + i + '"><b class="num">' + n + '</b></button>'; });
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="cards" style="margin-top:14px">' + cards.join('') + '</div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="cards' + (it.kind === 'who' ? ' who' : '') + '" style="margin-top:14px">' + cards.join('') + '</div>');
       $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       PV.wireHear();
       return;
@@ -1683,7 +1697,7 @@
       var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.short || r.it.say).replace(/<[^>]+>/g, '') + ' → <b>' + (r.it.ansText != null ? r.it.ansText : r.it.n) + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
       PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
         (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : (PV.L && PV.L.scene ? '' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>')));   /* a scene lesson shows no stray hundred block (HoS 2026-12-20: nothing decorative) */
-      if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]);
+      if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]); if (STAGE.passed) STAGE.passed(which, right, res.length);   /* the pass pays (src/V2Money.js) */
         var D = window.HALF && window.HALF.day; if (D) D.mark('learn');   /* the day (BLEND, PROMPT-V6 3.4): Learn is done; Play is done when the game (or Coming soon) hands back */
         var half = PV.half(), fin = function () { if (D) D.mark('play'); done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */
         if (half && half.ready) PV.next('On to ' + half.name, function () { PV.log.half = half.game; window.HALF.open(half, fin); });
@@ -1691,7 +1705,7 @@
         else PV.next('Finish', fin); }
       else if (which === 'A') PV.next('Try a new set', function () { run(makeSet(), 'B'); });
       else if (which === 'B') PV.next('Learn it again', function () { PV.reteach(sc, function () { run(makeSet(), 'C'); }); });
-      else { PV.log.stuck = true; PV.next('Finish', function () { done(1); }); }   /* still not yet: his teacher sees it (TEACH-PRACTICE-DEEPEN F7) */
+      else { PV.log.stuck = true; if (window.TLS && TLS.note) TLS.note('stuck', {}); PV.next('Finish', function () { done(1); }); }   /* still not yet: his teacher sees it (TEACH-PRACTICE-DEEPEN F7) */
     };
     run(makeSet(), 'A');
   };

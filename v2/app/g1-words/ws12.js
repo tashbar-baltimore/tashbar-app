@@ -37,7 +37,7 @@ chain: ['met', 'meet', 'feet', 'feed', 'seed', 'see', 'bee'],
 oops: { say: 'Shmuli wrote this. Tap where it went wrong.', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli', wrote: 'I have two <b>fet</b>.',
  marks: [{ at: 1 }, { at: 0 }, { at: 2 }],
  why: 'f · ee · t. The e says its name: <b>feet</b>.', pay: 'You fixed the long e!', w: 'feet' },
-review: [['rope', 'Hold on to the rope.'], ['cute', 'The puppy is so cute.']],
+review: [['rope', 'Hold on to the rope.'], ['cute', 'The baby goat is so cute.']],
 heart: [['been', 'I have been sick.'], ['great', 'That is a great idea!']],
 done: { say: 'I can read and spell long e words!', pic: '/pics/g1-ding-cover.webp', alt: 'Shmuli and Eli run across a green meadow toward a big brass bell on a post',
  home: 'Find something green, a tree or your feet. Say it: do you hear long e?' }

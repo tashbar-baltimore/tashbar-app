@@ -6,10 +6,12 @@
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  places: [ { x: 19, y: 34, w: 19, h: 12, top: true }, { x: 39.5, y: 34, w: 19, h: 12, top: true }, { x: 60.5, y: 34, w: 19, h: 12, top: true }, { x: 81, y: 34, w: 19, h: 12, top: true } ],
- at: { x: 78, y: 9, w: 28 },
+ at: { x: 50, y: 74, w: 40 },
  grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp' } ],
+todayPair: true,
 id: 'g8-ws5', skill: 'I can spell compare, contrast and cause words.', builds: 'Unit 4: the words in test directions', teams: 'are|ar|ast|ence|ause',
 say: { compare: 'com + pare: tell how they are the same', comparison: 'com + par + i + son: no e', similar: 'sim + i + lar', similarity: 'sim + i + lar + i + ty',
  contrast: 'con + trast: tell how they are different', difference: 'dif + fer + ence', differ: 'dif + fer: double f', unlike: 'un + like',
@@ -56,7 +58,7 @@ par: { who: 'Gavriel', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: 
  text: 'Our article has two columns. The first column will compair the two camps. Both have a lake, so that is one similerity. The second column shows the diffrence. One camp is in the woods. A big storm was the cuase of a flood at one camp. As a consequense, that camp closed. The boys there consequantly went home early.',
  fix: [['compair', 'compare'], ['similerity', 'similarity'], ['diffrence', 'difference'], ['cuase', 'cause'], ['consequense', 'consequence'], ['consequantly', 'consequently']] },
 oops: { say: 'Benny spelled differ as difer. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
- wrote: 'The two stories <b>difer</b> in their endings.', opts: ['Dif + fer: differ has a double f.', 'Differ ends in or.', 'Differ starts with th.'], right: 0, n: 'ff',
+ wrote: 'The two stories <b>difer</b> in their endings.', opts: ['Dif + fer: differ has a double f.', 'Differ has one f: dif + er.', 'Differ has one f and two r’s.'], right: 0, n: 'ff',
  why: 'dif + fer: <b>differ</b>.', pay: 'Double f!', w: 'differ' },
 done: { say: 'I can spell compare and cause words!', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns', home: 'Compare two cups at home. Tell one way they are the same and one difference.' }
 });

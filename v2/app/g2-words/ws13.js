@@ -5,8 +5,13 @@ WSU({
 "id": "g2-ws13",
 "skill": "I can spell long o with o, oa, ow and oe.",
 "builds": "Unit 6: long o with a silent e (home)",
+"scene": {"pic": "/pics/ws-u13-float.webp", "alt": "Zaidy, waist-deep in a lake, helps Dovid float", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 22, "y": 78, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-duck.webp"], "size": 6, "n": 10, "at": [[62, 33, 0], [70, 36, 0], [78, 32, 0], [86, 35, 0], [94, 31, 0], [68, 84, 0], [76, 88, 0], [84, 84, 0], [92, 88, 0], [96, 80, 0]]}},
+"today": "Long o: oa inside, ow at the end.",
+"reteach": {"way": "where the sound is", "teach": [{"label": "coat", "title": "Say <em>coat</em>. Long o inside.", "parts": ["c", "oa", "t"], "notes": ["c.", "oa: long o inside.", "t."], "end": "<b>coat</b>."}, {"label": "grow", "title": "Say <em>grow</em>. Long o at the end.", "parts": ["g", "r", "ow"], "notes": ["g.", "r.", "ow: long o at the end."], "end": "<b>grow</b>."}]},
+"tryActs": ["gap:0", "sort", "gap:1", "clue", "fix:2", "sent"],
 "groups": [
 {
+"blank": "oa",
 "bin": "oa (as in boat)",
 "tap": "oa",
 "words": [
@@ -16,6 +21,7 @@ WSU({
 ]
 },
 {
+"blank": "ow",
 "bin": "ow (as in snow)",
 "tap": "ow",
 "words": [
@@ -25,6 +31,7 @@ WSU({
 ]
 },
 {
+"blank": "oe|o",
 "bin": "o or oe",
 "tap": "o or oe",
 "words": [
@@ -37,7 +44,7 @@ WSU({
 ],
 "SENT": {
 "told": "I ___ my friend to wait for me.",
-"most": "Do ___ dogs bark?",
+"most": "Dovid has the ___ apples of all.",
 "mow": "Kalman will ___ the grass so it is short.",
 "toast": "Abba made eggs and ___.",
 "toe": "I hit my big ___ on the step.",
@@ -189,11 +196,12 @@ WSU({
 "t"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Long o in the middle? Often <b>oa</b>.",
-"/t/. Write <b>t</b>."
+"Write <b>t</b>."
 ],
-"end": "The oa is often in the middle: coat."
+"end": "The oa is often in the middle: coat.",
+"we": {"w": "float", "hint": "Like coat: oa."}
 },
 {
 "label": "ow",
@@ -204,11 +212,12 @@ WSU({
 "ow"
 ],
 "notes": [
-"/g/. Write <b>g</b>.",
-"/r/. Write <b>r</b>.",
+"Write <b>g</b>.",
+"Write <b>r</b>.",
 "Long o at the end? Often <b>ow</b>."
 ],
-"end": "The ow is often at the end: grow."
+"end": "The ow is often at the end: grow.",
+"we": {"w": "show", "hint": "Like grow: ow."}
 },
 {
 "label": "o alone",
@@ -220,12 +229,13 @@ WSU({
 "t"
 ],
 "notes": [
-"/m/. Write <b>m</b>.",
+"Write <b>m</b>.",
 "Here long o is just <b>o</b>. Learn <b>most</b> by heart.",
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>."
+"Write <b>s</b>.",
+"Write <b>t</b>."
 ],
-"end": "The o before ld says long o: told, cold. Learn most too."
+"end": "In most, long o is just o. Told and cold too. Toe and Joe have oe.",
+"we": {"w": "told", "hint": "Like most: just o."}
 }
 ],
 "who": {
@@ -303,7 +313,7 @@ WSU({
 "w": "coat"
 },
 "done": {
-"say": "I can spell long o teams!",
+"say": "I can spell long o words!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask someone to read you the 10 words. Spell each one."

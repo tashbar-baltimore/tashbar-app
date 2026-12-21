@@ -8,13 +8,16 @@ scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election d
  places: [ { x: 51, y: 5, w: 12.5, h: 12, top: true }, { x: 64, y: 5, w: 12.5, h: 12, top: true }, { x: 77, y: 5, w: 12.5, h: 12, top: true }, { x: 91, y: 5, w: 12.5, h: 12, top: true } ],
  at: { x: 82, y: 50, w: 16 },
  grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
+shufPicks: true,
+build: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
+todayPair: true,
 id: 'g8-ws2', skill: 'I can spell words with grad, gress, sequ and secu.', builds: 'Unit 1: ten, tain and ver', teams: 'grad|gress|sequ|secu',
 say: { gradual: 'grad + u + al: step by step', graduate: 'grad + u + ate', graduation: 'grad + u + a + tion', gradient: 'gra + di + ent: a slope',
  progress: 'pro + gress: go forward', congress: 'con + gress: go together', aggressive: 'ag + gress + ive', regress: 're + gress: go back',
- sequence: 'se + quence: kw', sequel: 'se + quel: kw', consequence: 'con + se + quence', subsequent: 'sub + se + quent',
- consecutive: 'con + sec + u + tive: k-yoo', persecute: 'per + se + cute', prosecute: 'pro + se + cute',
+ sequence: 'sequ + ence: kw', sequel: 'sequ + el: kw', consequence: 'con + sequ + ence', subsequent: 'sub + sequ + ent',
+ consecutive: 'con + secu + tive: k-yoo', persecute: 'per + secu + te', prosecute: 'pro + secu + te',
  maintain: 'main + tain', verify: 'ver + i + fy', autograph: 'auto + graph', biology: 'bi + ol + o + gy' },
 groups: [
  { blank: '^grad', bin: 'grad: step', tap: 'grad', tapSay: 'Tap the words with grad.', words: ['gradual', 'graduate', 'graduation', 'gradient'] },
@@ -42,8 +45,8 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'grad', title: 'Watch me spell <em>gradual</em>.', parts: ['grad', 'u', 'al'], notes: ['The root <b>grad</b> means step.', 'Gradual: step by step.'], end: 'grad + u + al: gradual.' },
  { label: 'gress', title: 'Now <em>progress</em>.', parts: ['pro', 'gress'], notes: ['The root <b>gress</b> means go.', 'Pro means forward. Progress: go forward.'], end: 'pro + gress: progress, double s.' },
- { label: 'sequ', title: 'Now <em>sequel</em>.', parts: ['se', 'quel'], notes: ['The root <b>sequ</b> means follow.', 'You hear kw: write qu.'], end: 'se + quel: sequel.' },
- { label: 'secu', title: 'Now <em>consecutive</em>.', parts: ['con', 'sec', 'u', 'tive'], notes: ['It means follow too.', 'You hear k-yoo: write <b>cu</b>.'], end: 'con + sec + u + tive: consecutive.' }
+ { label: 'sequ', title: 'Now <em>sequel</em>.', parts: ['sequ', 'el'], notes: ['The root <b>sequ</b> means follow. You hear kw: write qu.', 'Then <b>el</b>.'], end: 'sequ + el: sequel.' },
+ { label: 'secu', title: 'Now <em>consecutive</em>.', parts: ['con', 'secu', 'tive'], notes: ['First <b>con</b>.', 'The root <b>secu</b> means follow too. You hear k-yoo: write cu.'], end: 'con + secu + tive: consecutive.' }
 ],
 reteach: { way: 'Listen for kw or k-yoo', teach: [
  { title: 'kw: <em>sequence</em>.', parts: ['se', 'quence'], notes: ['Say it slowly: se, kwence.', 'kw is spelled <b>qu</b>.'], end: 'kw: sequ.' },
@@ -56,7 +59,7 @@ par: { who: 'Yoni', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on
  text: 'The school election is next week. Each boy made a poster. The posters show his progres on the chess team. Benny won three consequtive games. The next step is graduel. First we put the speeches in seqence. The subsecuent vote is on Friday. Mr. Gross said the race is not agressive.',
  fix: [['progres', 'progress'], ['consequtive', 'consecutive'], ['graduel', 'gradual'], ['seqence', 'sequence'], ['subsecuent', 'subsequent'], ['agressive', 'aggressive']] },
 oops: { say: 'Gavriel spelled sequel as secuel. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
- wrote: 'The second book is a <b>secuel</b>.', opts: ['You hear kw, so write qu.', 'Sequel ends in al.', 'Sequel starts with c.'], right: 0, n: 'qu',
+ wrote: 'The second book is a <b>secuel</b>.', opts: ['You hear kw, so write qu.', 'You hear k-yoo, so write secu.', 'You hear kw, so write cw.'], right: 0, n: 'qu',
  why: 'se + quel: <b>sequel</b>.', pay: 'kw is qu!', w: 'sequel' },
 done: { say: 'I can spell grad, gress, sequ, secu words!', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box', home: 'Tell the sequence of your morning: first, next, last.' }
 });

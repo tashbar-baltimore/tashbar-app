@@ -5,8 +5,13 @@ WSU({
 "id": "g2-ws6",
 "skill": "I can spell short o, and long o with a silent e.",
 "builds": "Unit 5: short i and long i (silent e)",
+"scene": {"pic": "/pics/ws-u06-dog.webp", "alt": "Dovid runs after his brown dog on a rope leash toward a brick house", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 26, "y": 86, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-pawprint.webp"], "size": 4, "n": 10, "at": [[48, 94, 0], [53, 90, 0], [58, 94, 0], [63, 90, 0], [68, 94, 0], [73, 90, 0], [78, 94, 0], [83, 90, 0], [88, 94, 0], [93, 90, 0]]}},
+"today": "Short o, or long o with silent e.",
+"reteach": {"way": "two words that differ only by the e", "teach": [{"label": "not", "title": "Say <em>not</em>.", "parts": ["n", "o", "t"], "notes": ["n.", "o, like on.", "t."], "end": "<b>not</b>: short o."}, {"label": "note", "title": "Now <em>note</em>.", "parts": ["n", "o", "t", "e"], "notes": ["n.", "o says its name.", "t.", "e at the end."], "end": "The e makes o say its name: <b>note</b>."}]},
+"tryActs": ["sort", "sent", "hear", "sortBig", "sent", "hear"],
 "groups": [
 {
+"blank": "o[^aeiou]+$",
 "bin": "short o (as in on)",
 "tap": "short o",
 "words": [
@@ -18,7 +23,8 @@ WSU({
 ]
 },
 {
-"bin": "long o, o_e (as in note)",
+"blank": "o(?<k>[^aeiou]+)e$",
+"bin": "long o + silent e (as in note)",
 "tap": "long o",
 "words": [
 "cone",
@@ -33,7 +39,7 @@ WSU({
 "box": "The game came in a big ___.",
 "dog": "Ron has a pet ___ that barks.",
 "cone": "A pine tree drops a ___.",
-"rope": "Grab the ___ and tug.",
+"rope": "Tie the box with a ___.",
 "lock": "Bob will ___ the gate.",
 "nose": "A dog has a wet ___.",
 "fox": "A red ___ ran into its den.",
@@ -159,7 +165,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word says the name of o?",
-"show": "<p class=\"spsent\">o says its name: /ō/ as in <b>note</b></p>",
+"show": "<p class=\"spsent\">o says its name, as in <b>note</b></p>",
 "opts": [
 "dog",
 "home"
@@ -179,9 +185,9 @@ WSU({
 "t"
 ],
 "notes": [
-"/p/. Write <b>p</b>.",
+"Write <b>p</b>.",
 "Short o, like on. Write <b>o</b>.",
-"/t/. Write <b>t</b>."
+"Write <b>t</b>."
 ],
 "end": "Short o: pot."
 },
@@ -195,9 +201,9 @@ WSU({
 "e"
 ],
 "notes": [
-"/r/. Write <b>r</b>.",
-"The o says its name: /ō/. Write <b>o</b>.",
-"/p/. Write <b>p</b>.",
+"Write <b>r</b>.",
+"The o says its name. Write <b>o</b>.",
+"Write <b>p</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
 "end": "Silent e: o says its name. rope."
@@ -211,9 +217,9 @@ WSU({
 "ck"
 ],
 "notes": [
-"/l/. Write <b>l</b>.",
+"Write <b>l</b>.",
 "Short o. Write <b>o</b>.",
-"Short vowel, then /k/? Write <b>ck</b>. Long o? Write k + silent e: poke."
+"Short a, e, i, o or u, then k? Write <b>ck</b>. Long o? Write k + silent e: poke."
 ],
 "end": "Lock has ck. Poke has k and a silent e."
 }
@@ -242,7 +248,7 @@ WSU({
 },
 "we3": {
 "w": "lock",
-"hint": "Short vowel, then /k/ at the end: ck."
+"hint": "Short a, e, i, o or u, then k at the end: ck."
 },
 "par": {
 "who": "Dovid",
@@ -288,7 +294,7 @@ WSU({
 ],
 "right": 0,
 "n": "silent e",
-"why": "Cone says /ō/. Long o needs a silent e: <b>cone</b>.",
+"why": "Cone has long o. Long o needs a silent e: <b>cone</b>.",
 "pay": "Cone has a silent e!",
 "w": "cone"
 },

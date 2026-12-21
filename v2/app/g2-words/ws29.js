@@ -7,8 +7,11 @@
    Engine: ws-unit.js. Code: WS.G2.U29. */
 WSU({
 "id": "g2-ws29",
-"skill": "I can spell long words with a vowel team part.",
+"skill": "I can spell words like away and balloon.",
 "builds": "Unit 28: words that end in le; Unit 11: ai and ay",
+"scene": {"pic": "/pics/ws-u29-meadow.webp", "alt": "Naftali reaches for a floating blue balloon while friends fly a kite", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 30, "y": 42, "w": 28}, "grows": {"pieces": ["/pics/ws2-g-blossom.webp"], "size": 3, "n": 10, "at": [[6, 80, 0], [12, 86, 0], [18, 80, 0], [24, 88, 0], [30, 82, 0], [8, 92, 0], [16, 95, 0], [26, 94, 0], [36, 90, 0], [4, 72, 0]]}},
+"today": "Long words like away, explain and balloon.",
+"reteach": {"way": "clap the parts; the team stays in one part", "teach": [{"label": "away", "title": "Clap <em>a-way</em>.", "parts": ["a", "way"], "notes": ["a.", "way: ay at the end."], "end": "<b>away</b>."}, {"label": "explain", "title": "Clap <em>ex-plain</em>.", "parts": ["ex", "plain"], "notes": ["ex.", "plain: ai inside."], "end": "<b>explain</b>."}]},
 "say": {
 "away": "a · way",
 "balloon": "bal · loon",
@@ -17,6 +20,7 @@ WSU({
 "explain": "ex · plain",
 "meadow": "mea · dow"
 },
+"tryActs": ["gap:1", "sort", "gap:0", "sent", "fix:0", "clue"],
 "groups": [
 {
 "bin": "ay at the end",
@@ -183,8 +187,8 @@ WSU({
 "way"
 ],
 "notes": [
-"a. Open: say it fast.",
-"way. Long a at the end: <b>ay</b>."
+"You hear a. Write <b>a</b>.",
+"You hear way. Long a at the end: <b>ay</b>."
 ],
 "end": "Long a at the end? Most often ay: away."
 },
@@ -196,7 +200,7 @@ WSU({
 "plain"
 ],
 "notes": [
-"ex. Closed: short e.",
+"You hear ex. Short e. Write <b>ex</b>.",
 "plain. Long a inside: <b>ai</b>."
 ],
 "end": "Inside, it is often ai: explain."
@@ -209,10 +213,11 @@ WSU({
 "loon"
 ],
 "notes": [
-"bal. Closed: short a.",
-"loon. The oo team, as in moon."
+"You hear bal. Short a. Write <b>bal</b>.",
+"You hear loon. The sound in moon: <b>oo</b>."
 ],
-"end": "Keep the team in one part."
+"end": "Keep oo together: bal · loon. Root has oo too. Reach has ea. Meadow has ea and ow. Enjoy ends with oy.",
+"we": {"w": "enjoy", "hint": "en, then joy. joy ends with oy."}
 }
 ],
 "who": {
@@ -290,7 +295,7 @@ WSU({
 "w": "enjoy"
 },
 "done": {
-"say": "I can spell parts with vowel teams!",
+"say": "I can spell words like away and balloon!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."

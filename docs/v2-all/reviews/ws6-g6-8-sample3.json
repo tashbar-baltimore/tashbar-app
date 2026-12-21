@@ -1,0 +1,246 @@
+{
+ "reviewer": "fresh agent (did not write these units)",
+ "date": "2026-12-21",
+ "read": "Read v2/app/g6-words/ws12.js, g7-words/ws9.js, g8-words/ws7.js; the LEAN path, short try, check set, sort blanks, build parts, hearOf and Together hints in g2-words/ws-unit.js; the Snowline rows G6U12, G7U9, G8U7 (every item listed and checked) in games/snowline/ws-bank.js, with the name, fit and tapSay code in mk-ws.js and the sort and Remember lines in help.js. Played all 12 screens of each unit at 1366x768 and G7 at 390x844 (no page errors, no missing files). Checked every sort word against its pile, every SENT and the Snowline fit choices, RHY, CLUE, who, oops and par. Note: in the short (LEAN) shape the hook pictures, hookb, who, we3, par and oops are NOT shown; their data was checked but weighs less.",
+ "across_all": [
+  "Same maker, same order, so all three feel alike: a fixed backdrop on the left, a worksheet on the right. The scene is used for the sort piles and the spell/build boxes only. This meets the bar for G6, not quite for G7 and G8 (see their fixes).",
+  "LEAN drops the hook pair pictures. In G7 they are the only pictures that show the meaning (storm can affect our day / a rainbow is an effect of rain). Engine fix (ws-unit.js, LEAN 'hook' step): when C.hook.pair exists, show its two pictures with their lines under the title on the Today screen.",
+  "Build from parts (cfg.build) can pick 2 extra tiles that are only syllables of other words (G6: 'important' with bril, li), so there is no ant/ent choice and it becomes putting syllables in order. Engine fix (ws-unit.js buildParts): put one other pile's own blank part (for G6: ent or ient) in 'others' first, then fill with syllables.",
+  "mk-ws.js SAYTAP is one map for all units: a gate label set by one unit gives its Remember and miss line to another (G7U9 'a thing' shows 'An ending that names a thing.', but effect has no ending). Fix: in gate(), set SAYTAP only for the current unit (reset SAYTAP = {} before each unit's taps, or key it by id).",
+  "Snowline read items are padded with off-skill rhyme words from RHY (G6: ant, chant, plant; G7: fact, act, pact, kept, slept, swept, nation, station, vacation = 9 of 52 items). Choose RHY rows that use the unit's own sound so the padding practises the skill (fixes per unit below)."
+ ],
+ "units": {
+  "g6-words/ws12": {
+   "scores": {
+    "answers": 1,
+    "words": 5,
+    "teach": 4,
+    "feel": 4,
+    "pair": 4
+   },
+   "notes": "Sort hides the ending (import?, anc?, innoc?) so he must hear it or think of the family word: good, not by looks. All 16 sort words have a real family word (importance, difference, absence, innocence, presence ...); each belongs to one pile. All SENT and Snowline fit items have one right choice. Watch me puts import + ant on the chalkboard; build items use the real parts. Wrong answers are in RHY (used by Snowline).",
+   "fixes": [
+    {
+     "file": "v2/app/g6-words/ws12.js",
+     "field": "RHY[1]",
+     "why": "patient and ancient do not rhyme (PAY-shent, AYN-shent); Snowline asks 'rhymes with patient' with answer ancient. pleasant and important also end in ent, so 'end like' gives 3 right.",
+     "new": "['tent', ['went', 'spent'], ['want', 'tint']]"
+    },
+    {
+     "file": "v2/app/g6-words/ws12.js",
+     "field": "RHY[2]",
+     "why": "distant and instant do not truly rhyme (DIS-tant, IN-stant); Snowline uses instant as the answer.",
+     "new": "['distant', ['assistant', 'resistant'], ['absent', 'elegant']]"
+    },
+    {
+     "file": "v2/app/g6-words/ws12.js",
+     "field": "RHY[0]",
+     "why": "ant, chant, plant read items practise nothing new; use a word with the unit's ending.",
+     "new": "['plant', ['slant', 'grant'], ['plane', 'print']]"
+    },
+    {
+     "file": "v2/app/g6-words/ws12.js",
+     "field": "teach[2]",
+     "why": "Watch me shows only tient, then Together may ask ancient, efficient or quotient; nothing taught when shent is cient.",
+     "new": "{ label: 'ient', title: 'Now <em>patient</em> and <em>ancient</em>.', parts: ['pa', 'tient'], notes: ['Say it: pay-shent.', 'Shent is <b>tient</b> or <b>cient</b>.'], end: 'pa + tient: patient. an + cient: ancient.', we: { w: 'ancient', hint: 'Like efficient: shent is cient.' } }"
+    },
+    {
+     "file": "v2/app/g6-words/ws12.js",
+     "field": "warm / review",
+     "why": "The warm-up (the only review screen in the short shape) spells collide and compound, not Unit 11, which the lesson says it builds on.",
+     "new": "swap them: warm: [['curious', 'The curious boy asked many questions.'], ['courageous', 'The courageous firefighter ran in.']], review: [['collide', 'Two carts can collide.'], ['compound', 'Sunflower is a compound word.']]"
+    },
+    {
+     "file": "v2/app/games/snowline/ws-bank.js",
+     "field": "rebuild",
+     "why": "so the game gets the new RHY rows",
+     "new": "run node v2/app/games/snowline/mk-ws.js"
+    }
+   ]
+  },
+  "g7-words/ws9": {
+   "scores": {
+    "answers": 2,
+    "words": 4,
+    "teach": 3,
+    "feel": 3,
+    "pair": 3
+   },
+   "notes": "The audio says each word in its sentence (hearOf), so every spell item is really choosing affect/effect, accept/except: good. SENT and fit items all have one right choice. But except is never practised in the lesson, one sort card has two right piles, and the game carries a wrong Remember line plus 9 off-skill items.",
+   "fixes": [
+    {
+     "file": "v2/app/g7-words/ws9.js",
+     "field": "groups[0].words, SENT, say, CLUE",
+     "why": "'affected' alone on a card is also a describing word (the affected area), and 'unaffected' sits in describing: two right piles.",
+     "new": "replace 'affected' with 'affects': words ['affect', 'affects', 'accept', 'accepted']; SENT.affects = 'The cold ___ his voice.'; say.affects = 'affects: changes'; delete SENT.affected and say.affected"
+    },
+    {
+     "file": "v2/app/g7-words/ws9.js",
+     "field": "teach[2]",
+     "why": "Together after 'accept and except' spells another action word (it served 'affected'); except is never spelled in the lesson.",
+     "new": "add we: { w: 'except', hint: 'But not: except.' }"
+    },
+    {
+     "file": "v2/app/g7-words/ws9.js",
+     "field": "sortSay",
+     "why": "'what each word does' is vague.",
+     "new": "'Action, thing or describing word?'"
+    },
+    {
+     "file": "v2/app/g7-words/ws9.js",
+     "field": "groups[2].bin",
+     "why": "'describing words' runs off its sheet on the board at 1366 and 390.",
+     "new": "'describing'"
+    },
+    {
+     "file": "v2/app/g7-words/ws9.js",
+     "field": "RHY",
+     "why": "fact/kept/nation give 9 off-skill game items; use the sound-alikes so the game shows they sound the same.",
+     "new": "[ ['accept', ['except', 'intercept'], ['access', 'effect']], ['effect', ['affect', 'collect'], ['effort', 'except']], ['act', ['fact', 'pact'], ['accept', 'apt']] ]"
+    },
+    {
+     "file": "v2/app/g7-words/ws9.js",
+     "field": "oops.say (full shape only)",
+     "why": "'wrote except for take' reads as 'except for take'.",
+     "new": "'Akiva wrote except. He meant take. Why is it wrong?'"
+    },
+    {
+     "file": "v2/app/games/snowline/mk-ws.js",
+     "field": "line 305, name",
+     "why": "the level name is the whole 'I can choose ...' line.",
+     "new": "add .replace(/^I can /, '') so the name reads 'choose affect or effect, accept or except'"
+    },
+    {
+     "file": "v2/app/games/snowline/mk-ws.js",
+     "field": "SAYTAP (gate)",
+     "why": "G7U9 gets 'An ending that names a thing.' from another unit; effect has no ending.",
+     "new": "see across_all: per-unit SAYTAP; then rebuild ws-bank.js"
+    },
+    {
+     "file": "v2/app/g2-words/ws-unit.js",
+     "field": "LEAN hook step",
+     "why": "the lightning/rainbow pair is the one picture of the meaning and is not shown in the short shape.",
+     "new": "see across_all: show C.hook.pair on Today"
+    }
+   ]
+  },
+  "g8-words/ws7": {
+   "scores": {
+    "answers": 2,
+    "words": 5,
+    "teach": 4,
+    "feel": 3,
+    "pair": 4
+   },
+   "notes": "Piles are clean: every sort word has one Greek spelling (pharmacy and chemistry end in long-e y, not short i). Teach, Together hints and the game match well (fit, sort, rhymes all on sphere, gym, scheme). Two game fit items have two right choices, and the write-on box covers a boy's face on every spell screen.",
+   "fixes": [
+    {
+     "file": "v2/app/g8-words/ws7.js",
+     "field": "SENT.rhythm",
+     "why": "Snowline fit 'Clap to the _ of the song.' offers chorus, which also fits.",
+     "new": "'The drum keeps the ___ of the song.'"
+    },
+    {
+     "file": "v2/app/games/snowline/mk-ws.js",
+     "field": "TWIN",
+     "why": "'The thief had a _ to steal the gold.' offers system, which can fit ('a system to steal').",
+     "new": "add G8U7: { scheme: 'symbol' } so the choices are scheme, symbol, sphere; then rebuild ws-bank.js"
+    },
+    {
+     "file": "v2/app/g8-words/ws7.js",
+     "field": "scene.at",
+     "why": "at {x:47, y:30} puts the spell boxes over the middle boys' faces (Watch me, Together, warm-up, Try).",
+     "new": "{ x: 44, y: 6, w: 26 } (the dark doorway above their heads)"
+    },
+    {
+     "file": "v2/app/g8-words/ws7.js",
+     "field": "scene.places and groups[*].bin",
+     "why": "pile labels 'ph: says f' wrap to two lines over the doorway; the three blank plaques on the right are the natural piles.",
+     "new": "places: [ { x: 87, y: 8, w: 18, h: 12, top: true }, { x: 87, y: 27, w: 18, h: 12, top: true }, { x: 87, y: 46, w: 18, h: 12, top: true } ]; bins 'ph = f', 'ch = k', 'y = short i'"
+    },
+    {
+     "file": "v2/app/g8-words/ws7.js",
+     "field": "teach[0].notes[1]",
+     "why": "he has no way to know a word is Greek; give him the cue.",
+     "new": "'Science and school words from Greek use <b>ph</b>.'"
+    }
+   ]
+  }
+ },
+ "rescore": {
+  "date": "2026-12-21",
+  "read": "Branch tip 9a0458875 + c08690c85. Replayed all 12 screens of each unit at 1366x768 and G8 at 390x844 (no page errors). Rechecked every changed item and every fit, rhyme and read row of G6U12, G7U9, G8U7 in the rebuilt ws-bank.js.",
+  "checked": [
+   "G6: new RHY rows are true rhymes with one right set (plant/slant/grant, tent/went/spent, distant/assistant/resistant); warm-up now spells curious and courageous (Unit 11); teach[2] says tient or cient, and Together spells ancient.",
+   "G7: affects replaces affected, so each sort word has one pile; Together after accept/except spells except (tiles e x c e p t + decoys); sortSay reads plainly; the Today screen shows the lightning and rainbow pair with affect/effect marked; every fit has one right choice; rhymes are the sound-alikes (accept/except/intercept, effect/affect/collect) with true non-rhymes as decoys; game name drops I can; the miss line for things is now a thing, not an ending.",
+   "G8: drum/rhythm and sneaky plan/scheme fits now have one right choice (scheme, symbol, sphere); the write-on box is off the faces; piles read ph = f, ch = k, y = short i.",
+   "Maker: build act now always adds another pile own part as a decoy (code read; the walk only shows the first Try item)."
+  ],
+  "units": {
+   "g6-words/ws12": {
+    "scores": {
+     "answers": 5,
+     "words": 5,
+     "teach": 4,
+     "feel": 4,
+     "pair": 5
+    },
+    "left": [
+     {
+      "file": "v2/app/g6-words/ws12.js",
+      "field": "teach[2]",
+      "why": "the note names cient but no word with cient is shown before he must spell ancient (teach 4 to 5)",
+      "new": "title: \"Now <em>patient</em> and <em>ancient</em>.\", end: \"pa + tient: patient. an + cient: ancient.\""
+     }
+    ]
+   },
+   "g7-words/ws9": {
+    "scores": {
+     "answers": 5,
+     "words": 5,
+     "teach": 4,
+     "feel": 4,
+     "pair": 4
+    },
+    "left": [
+     {
+      "file": "v2/app/g7-words/ws9.js",
+      "field": "groups[2].bin",
+      "why": "\"describing words\" still runs off its sheet on the board at 1366",
+      "new": "\"describing\""
+     },
+     {
+      "file": "v2/app/g7-words/ws9.js",
+      "field": "teach[2]",
+      "why": "accept and except share one Watch me with no picture for except (teach 4 to 5); optional",
+      "new": "split into two steps: accept (parts [\"ac\",\"cept\"], notes [\"Accept means to take.\",\"Please accept this gift.\"]) and except (parts [\"ex\",\"cept\"], notes [\"Except means but not.\",\"Everyone came except Moshe.\"], we {w:\"except\"})"
+     }
+    ]
+   },
+   "g8-words/ws7": {
+    "scores": {
+     "answers": 5,
+     "words": 5,
+     "teach": 4,
+     "feel": 4,
+     "pair": 5
+    },
+    "left": [
+     {
+      "file": "v2/app/g8-words/ws7.js",
+      "field": "scene.at",
+      "why": "at y 8 the boxes are cut off at the top edge of the picture at 1366 (Watch me character)",
+      "new": "{ x: 38, y: 13, w: 22 } (still above the faces, which start near y 27)"
+     },
+     {
+      "file": "v2/app/g8-words/ws7.js",
+      "field": "teach[0].notes[1]",
+      "why": "nothing tells him how to know a word is Greek (teach 4 to 5); optional",
+      "new": "\"Science and school words from Greek use <b>ph</b>.\""
+     }
+    ]
+   }
+  },
+  "verdict": "All three units now pass: answers 5, no score under 4, feel and pair 4 or more. The left fixes are small and lift look and teach; none blocks."
+ }
+}

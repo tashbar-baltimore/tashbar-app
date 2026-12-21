@@ -1,8 +1,10 @@
 /* v2/app/stage/stage.js: THE LESSON STAGE for every 2.0 lesson (HoS 2026-12-14, docs/LESSON-STAGE.md section 2).
    Ported from the tested FX stage in docs/extras/review-room/index.html (same sounds, sparks, coin, streak, stars, best), made general:
    a lesson names its grower (what fills with each first-try right answer) and calls STAGE.right(el) / STAGE.wrong(el).
-   MONEY: the amounts are set only by the server (src/GameCore.js, Money.js). STAGE.rates holds them; until a lesson is wired to the
-   server (signed-in boy), the jar is a PREVIEW that shows the server's published rates and says so. The page never pays anything itself.
+   MONEY: the amounts are set only by the server (src/V2Money.js; docs/v2-all/MONEY.md). STAGE.rates holds a lesson's or a game's published
+   rates; mount() loads stage/server.js when the page did not, so EVERY lesson and game page can be paid: a signed-in 2.0 student's lesson
+   answers go to his lesson sitting (TLS.answer, TLS.passed), a game's to a game round (TLS.gameAnswer). With no student signed in, the jar
+   is a PREVIEW that says so. The page never pays anything itself.
    API: STAGE.mount({grower:{label,slots}, key}) · STAGE.frame(sectionName, step, steps) -> HUD + progress HTML · STAGE.say(text)
         STAGE.item() (a new question: one pay per item, first try only) · STAGE.right(el) · STAGE.wrong(el) · STAGE.quiet(on) (checks: no live feedback)
         STAGE.finish(stars) -> summary HTML · STAGE.state() for tests. */
@@ -21,19 +23,33 @@
   if (document.body) scan(document.body);
 })();
 (function () {
+  var STAGE_DIR = (function () { var c = document.currentScript, m = c && /^(.*\/)stage\.js(\?.*)?$/.exec(c.src || ''); return m ? m[1] : ''; })();   /* where stage/server.js is */
   var S = window.STAGE = {
-    rates: { right: 10, streak: 100, best: 300, preview: true },   /* the server's published rates (GameCore: gameRight, gameStreak, gameBest) */
+    /* the server's published 2.0 rates (src/V2Money.js V2M.PAY; tests/lib/v2money.js checks they match). HoS 2026-12-20: "a very small amount for
+       games, much less amount than for hard work". mount() picks the lesson's or the game's; the server pays and the jar shows what it paid. */
+    PAY: { lesson: { right: 50, streak: 100, passed: 1000, clean: 500 }, game: { right: 2, streak: 20, best: 50 } },
+    rates: { right: 50, streak: 100, passed: 1000, clean: 500, preview: true },
     slots: 40, label: 'Your tray', key: 'st', filled: 0, cents: 0, streak: 0, bestStreak: 0, firstTry: 0, items: 0, bonuses: 0, misses: [],
     paid: false, miss: false, mute: false, silent: false, ac: null, last: null, fresh: false,
     mount: function (o) {
       o = o || {}; if (o.grower) { S.slots = o.grower.slots || 40; S.label = o.grower.label || S.label; }
-      S.key = o.key || location.pathname; S.filled = S.cents = S.streak = S.bestStreak = S.firstTry = S.items = S.bonuses = S.held = 0; S.misses = [];
+      S.key = o.key || location.pathname; S.filled = S.cents = S.streak = S.bestStreak = S.firstTry = S.items = S.bonuses = S.held = 0; S.passOnce = false; S.misses = [];
       document.body.classList.add('st');
-      S.noMoney = /[?&]nomoney=1(&|$)/.test(location.search); if (S.noMoney) document.body.classList.add('st-nomoney');   /* a 2.0 boy (sign-up, HoS 2026-12-20: no money for now): no jar, no amounts */
-      if (window.TLS && o.lesson !== false && !/\/games\//.test(location.pathname)) {   /* the school server (stage/server.js): only pages that load it; a boy signed in */
+      S.game = o.lesson === false || /\/games\//.test(location.pathname);
+      S.rates = Object.assign({ preview: !S.liveNow, wait: !!S.rates.wait }, S.game ? S.PAY.game : S.PAY.lesson);   /* a game pays a little, a lesson pays more; a page that mounts again keeps its server state */
+      S.noMoney = /[?&]nomoney=1(&|$)/.test(location.search); if (S.noMoney) document.body.classList.add('st-nomoney');   /* a page opened with nomoney=1 shows no jar (the Royal Road no longer asks for it: money is central in 2.0, HoS 2026-12-20) */
+      S.gameId = S.game ? ((/\/games\/([a-z0-9-]+)\//.exec(location.pathname) || [])[1] || '') : '';
+      var hook = function () {   /* the school server (stage/server.js) */
+        if (!window.TLS || S.hooked) return; S.hooked = true;
         TLS.onAdjust = function (d) { S.cents = Math.max(0, S.cents + d); S.redraw(); };
-        TLS.lesson(location.pathname.replace(/^\/+|\.html$/g, ''), function () { S.rates.preview = false; S.rates.wait = false; S.redraw(); }, function (w) { S.rates.wait = w; S.redraw(); });   /* wait: signed in, the server not reached yet (docs/v2-all/OUTAGE.md): the jar says saving */
-      }
+        var live = function () { S.liveNow = true; S.rates.preview = false; S.rates.wait = false; S.redraw(); }, wait = function (w) { S.rates.wait = w; S.redraw(); };   /* wait: signed in, the server not reached yet (docs/v2-all/OUTAGE.md): the jar says saving */
+        if (!S.game) TLS.lesson(location.pathname.replace(/^\/+|\.html$/g, ''), live, wait);
+        else if (S.gameId && TLS.gameAuto) TLS.gameAuto(S.gameId, live);   /* a game: its right and wrong answers make a server round, unless the game opens its own (TLS.gameStart) */
+      };
+      if (window.TLS) hook();
+      else if (STAGE_DIR && !document.querySelector('script[src$="stage/server.js"]') && !/[?&]nomoney=1(&|$)/.test(location.search)) {
+        var sc = document.createElement('script'); sc.src = STAGE_DIR + 'server.js'; sc.onload = hook; document.head.appendChild(sc);
+      } else window.addEventListener('load', hook);
       document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('button,[data-tap]'); if (b) S.last = b; }, true);
       if (window.speechSynthesis) { try { speechSynthesis.getVoices(); } catch (e) {} }
     },
@@ -67,6 +83,14 @@
       document.body.dataset.sec = sec;
       return S.hud() + '<div class="st-prog"><span>' + label + '</span><div><i style="width:' + Math.round(100 * step / steps) + '%"></i></div></div>';
     },
+    /* he passed the check (pv.js PV.check): the pass, and more on the first set with no miss; the server pays the same (src/V2Money.js) */
+    passed: function (set, right, of) {
+      if (S.passOnce) return 0; S.passOnce = true;
+      var add = (S.rates.passed || 0) + (set === 'A' && right === of ? (S.rates.clean || 0) : 0); if (!add) return 0;
+      S.cents += add; S.jarUp = true; S.redraw(); S.jarUp = false;
+      if (window.TLS && TLS.passed) TLS.passed({ set: set, right: right, of: of }, add);
+      return add;
+    },
     redraw: function () { var h = document.querySelector('.st-hud'); if (h) { h.outerHTML = S.hud(); S.wire(); } },
     wire: function () {
       var m = document.getElementById('st-mute'); if (m) m.onclick = function () { S.mute = !S.mute; if (S.mute && window.speechSynthesis) speechSynthesis.cancel(); S.redraw(); };
@@ -90,12 +114,18 @@
     },
     banner: function (t) { var d = document.createElement('div'); d.className = 'st-banner'; d.innerHTML = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1600); },
     glow: function () { var m = document.querySelector('main'); if (!m) return; m.classList.remove('st-ok'); void m.offsetWidth; m.classList.add('st-ok'); },
+    /* one answer to the server: a lesson's to its sitting, a game's to its round */
+    report: function (ok, want) {
+      var ms = Date.now() - (S.t0 || Date.now());
+      if (!S.game) TLS.answer({ n: S.items, ok: ok, first: true, phase: 'practice', ms: ms }, want);
+      else if (TLS.gameAnswer) TLS.gameAnswer(ok, ms, want);
+    },
     right: function (el) {
       el = el || S.last; if (S.silent) return;
       S.burst(el); S.glow(); S.tone([[660, .12], [880, .12], [1320, .22]]);
       if (S.paid || S.miss) return;
       S.paid = true; S.firstTry++; S.streak++; if (S.streak > S.bestStreak) S.bestStreak = S.streak; S.cents += S.rates.right;
-      if (window.TLS) TLS.answer({ n: S.items, ok: true, first: true, phase: 'practice', ms: Date.now() - (S.t0 || Date.now()) }, S.rates.right + (S.streak % 10 === 0 ? S.rates.streak : 0));   /* the server pays the same rule (src/V2Lessons.js) */
+      if (window.TLS) S.report(true, S.rates.right + (S.streak % 10 === 0 ? S.rates.streak : 0));   /* the server pays the same rule (src/V2Money.js) */
       if (S.filled < S.slots) { S.filled++; S.fresh = true; }
       S.coin(el); setTimeout(function () { S.tone([[1568, .08, .12, 'sine'], [2093, .14, .12, 'sine']]); }, 250);
       if (S.streak % 10 === 0) { var bonus = S.rates.streak; S.cents += bonus; S.bonuses++; S.held = (S.held || 0) + bonus; var n = S.streak;
@@ -105,12 +135,14 @@
       setTimeout(S.redraw, 420);
     },
     wrong: function (el) {
-      el = el || S.last; if (S.silent) return; if (window.TLS && !S.miss && !S.paid) TLS.answer({ n: S.items, ok: false, first: true, phase: 'practice', ms: Date.now() - (S.t0 || Date.now()) }, 0); S.miss = true; S.misses.push(((window.__pv && window.__pv.id) || '') + '#' + S.items + ':' + JSON.stringify(window.__ai || {}).slice(0, 160));
+      el = el || S.last; if (S.silent) return; if (window.TLS && !S.miss && !S.paid) S.report(false, 0); S.miss = true; S.misses.push(((window.__pv && window.__pv.id) || '') + '#' + S.items + ':' + JSON.stringify(window.__ai || {}).slice(0, 160));
       if (el && el.classList) { el.classList.remove('st-shake'); void el.offsetWidth; el.classList.add('st-shake'); }
       S.tone([[180, .18, .2, 'sawtooth'], [140, .22, .15, 'sawtooth']]);
       if (S.streak) { S.streak = 0; setTimeout(S.redraw, 100); }
     },
     finish: function (stars) {
+      if (S.game && window.TLS && TLS.gameEnd) TLS.gameEnd(S.key, S.firstTry);
+      if (S.game && window.TLS && TLS.comebackDone) { var q = new URLSearchParams(location.search); if (q.get('back') && q.get('page')) TLS.comebackDone(q.get('page'), +q.get('back'), (stars || 0) >= 2); }   /* a skill that came back (F5, src/V2Loop.js): the window is played */   /* a game's run ends: the server pays a new best on this level (src/V2Money.js) */
       var key = 'stbest-' + S.key, old = 0; try { old = +(localStorage.getItem(key) || 0); if (S.cents > old) localStorage.setItem(key, S.cents); } catch (e) {}
       var nb = S.cents > old && old > 0;
       S.tone([[523, .12], [659, .12], [784, .12], [1047, .4]]);

@@ -9,16 +9,18 @@ scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a pr
  grows: { pieces: ['/pics/ws6-cut-type.webp'], size: 6, n: 12, path: [[30,60],[70,60],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
+todayPair: true,
 id: 'g6-ws3', skill: 'I can spell words with the Latin roots dict, scribe and script.', builds: 'Unit 1: Greek roots (graph: write)', teams: 'dict|scribe|script|tion|ion',
 say: { predict: 'pre + dict', dictionary: 'dict + ion + ary', contradict: 'contra + dict', verdict: 'ver + dict', dictate: 'dict + ate',
  describe: 'de + scribe', prescribe: 'pre + scribe', subscribe: 'sub + scribe', transcribe: 'tran + scribe', inscribe: 'in + scribe',
  description: 'de + script + ion', prescription: 'pre + script + ion', subscription: 'sub + script + ion', manuscript: 'manu + script', inscription: 'in + script + ion',
  geography: 'geo + graph + y', thermometer: 'thermo + meter', respect: 're + spect', subtraction: 'sub + tract + ion' },
 groups: [
- { blank: 'dict[a-z]*', bin: 'dict: say', tap: 'dict (say)', tapSay: 'Tap the words with dict: say.', words: ['predict', 'dictionary', 'contradict', 'verdict', 'dictate'] },
- { blank: 'scribe', bin: 'scribe: to write', tap: 'scribe (to write)', tapSay: 'Tap the words with scribe: to write.', words: ['describe', 'prescribe', 'subscribe', 'transcribe', 'inscribe'] },
- { blank: 'script[a-z]*', bin: 'script: a writing', tap: 'script (a writing)', tapSay: 'Tap the words with script: a writing.', words: ['description', 'prescription', 'subscription', 'manuscript', 'inscription'] }
+ { blank: 'dict', bin: 'dict: say', tap: 'dict (say)', tapSay: 'Tap the words with dict. Dict means say.', words: ['predict', 'dictionary', 'contradict', 'verdict', 'dictate'] },
+ { blank: 'scribe', bin: 'scribe: to write', tap: 'scribe (to write)', tapSay: 'Tap the words with scribe. Scribe means to write.', words: ['describe', 'prescribe', 'subscribe', 'transcribe', 'inscribe'] },
+ { blank: 'script', bin: 'script: a writing', tap: 'script (a writing)', tapSay: 'Tap the words with script. Script means a writing.', words: ['description', 'prescription', 'subscription', 'manuscript', 'inscription'] }
 ],
 SENT: {
  predict: 'Can you ___ who will win the game?', dictionary: 'Look up the word in the ___.', contradict: 'The two stories ___ each other.', verdict: 'The judge read the ___ to the court.', dictate: 'Rebbi will ___ the words, and we will write them.',
@@ -49,7 +51,7 @@ par: { who: 'Shimon', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a ty
  text: 'Rebbi asked us to discribe our trip. I wrote a long descripsion of the park. I copied the inscripsion on an old stone there. I could not spell one word, so I looked in the dicshonary. Tomorrow Rebbi will dictait new words. Can you predikt what we will write?',
  fix: [['discribe', 'describe'], ['descripsion', 'description'], ['inscripsion', 'inscription'], ['dicshonary', 'dictionary'], ['dictait', 'dictate'], ['predikt', 'predict']] },
 oops: { say: 'Eli spelled subscribe as subscrib. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
- wrote: 'We <b>subscrib</b> to a magazine for kids.', opts: ['The root is scribe: it ends in a silent e.', 'Subscribe starts with sup.', 'Subscribe has a k in it.'], right: 0, n: 'e',
+ wrote: 'We <b>subscrib</b> to a magazine for kids.', opts: ['The root is scribe: it ends in a silent e.', 'The root is script: subscript.', 'Scribe drops its e at the end.'], right: 0, n: 'e',
  why: 'sub + scribe: <b>subscribe</b>.', pay: 'Keep the root whole!', w: 'subscribe' },
 done: { say: 'I can spell dict, scribe and script words!', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall', home: 'Describe your room in 3 sentences. Then spell describe and description.' }
 });

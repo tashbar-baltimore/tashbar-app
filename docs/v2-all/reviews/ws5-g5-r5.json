@@ -1,0 +1,30 @@
+{
+  "reviewer": "fresh agent (fifth review, Units 16, 18, 22)",
+  "date": "2026-12-21",
+  "read": "v2/app/g5-words/ws16.js, ws18.js, ws22.js; g2-words/ws-unit.js (LEAN Today/Together, TRY, checkSet, sortItem, twinItem, gapItem/fixItem/ruleOf, we.sort, trySort, hearOf); Snowline G5U16, G5U18, G5U22 items through SNOWBANK.item and SNOWHELP.prompt (spell, read, sort, fit, loud). Screenshots sh10 (ws16), sh11 (ws22), sh12 (ws18): every Try at 1366, every Together/Try/check at 390 with the deliberate misses.",
+  "r4_points": [
+    "Fixed: ws22 sorts are now twin picks (sentence + word, its sound-alike, a misspelling) in Try and the check; the 'not a thing' pile is gone from what he sees.",
+    "Fixed: G5U16 has 20 HANDSPELL ending gates (captin/capten, sandle/sandel, fabel/fabal); with the 20 blanked sorts, 40 of 76 rounds need the ending.",
+    "Partly: G5U18 reads cut from 31 to 22, but 22 of 64 are still 'which gate says it' by ear, many not unit words (skirt/shirt/squirt, tent/tenth, amuse/accuse); 20 fits are vocabulary. Only the 18 loud rounds (28%) need the stress.",
+    "Fixed: ws18 piles off Tzvi's face (left curtain, right by the menorah) and short names PRES-ent / pre-SENT; Together is now a 2-card loud sort (we.sort).",
+    "Fixed: cfg.today on ws18 ('Say it right. The loud part tells the meaning.'); ws16 and ws22 keep theirs.",
+    "Not done: ws22 Together is still three plain 'Your turn. Spell it.' of a homophone (pole, presence, peer) with no sentence on screen; Watch me taught stationery/stationary and council/counsel, Together never asks him to pick by meaning. Its hint still names the old meaning pile ('Like X: a thing or a place.').",
+    "New: ws18 is now one screen over and over: the same loud sort 3 times in Together, 4 of 6 in Try (gap and fix fall back to trySort) and 2 of 6 in the check (9 sorts)."
+  ],
+  "units": {
+    "ws16": { "answers": 5, "words": 4, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Keys right. Try varies on the trail: blanked sort (ang?, wool?, pretz?), gap fright+en with ain/le/en/al tiles, sentence spell, fix mount+al -> ain, 6-card sort, clue. Game: 20 ending gates + 20 blanked sorts need the skill; 20 fits (woolen/slogan/angle) and 12 review reads do not. Skill line still omits on/ain (pile says 'an, on, ain')." },
+    "ws18": { "answers": 5, "words": 4, "feel": 3, "pair": 3, "pics": 4,
+      "why": "Stress keys all right (content happy -> con-TENT, refuse say no -> re-FUSE, conduct how you act -> CON-duct). But 9 of the 15 acts after Watch me are the same card sort; it is repetitive. Sorted words on the piles are tiny at 390. Miss line starts lower case ('the first part loud: rebel, contest.'). Skill says 'spell', Today and practice say 'which part is loud'. Game: loud rounds are good (DES-ert -> a sandy place / to leave) but only 18 of 64; 22 reads by ear and 20 vocabulary fits do not need the stress." },
+    "ws22": { "answers": 4, "words": 4, "feel": 3, "pair": 4, "pics": 4,
+      "why": "Twin picks are the real skill and keys are right (waste/waist, stationery/stationary, manor/manner, prey/pray). But Together and 2 of 6 Try (gap/fix fall back to spellHear) and 4 of 6 check items are 'Spell it.' of a homophone with only the spoken sentence: on screen pole and poll are both right spellings of what he hears (answers 4). Together does not practise what Watch me taught. The three blank tags on the seaside scene now hold nothing. Game G5U22: 20 twin fits; but currant's decoys are pray/council and current's are counsel/sweet: the twin is missing in those two." }
+  },
+  "fixes": [
+    "ws-unit.js (maker): with cfg.twins, Together is a twinItem of the taught word (stationery/stationary, council/counsel), and every spell item (Together, gap/fix fallback, checkSet) shows the sentence on screen (spellSent), so the meaning decides the spelling; drop the 'Like X: a thing or a place' hint.",
+    "ws-unit.js (maker) + ws18.js (unit data): cut the repeated sort: Together 1 sort + 2 loud picks (sentence, PRES-ent or pre-SENT), Try gap/fix fallback a loud pick or spellSent, not a third and fourth sort; check at most 1 sort. Capitalize the miss line ('First part loud: ...').",
+    "mk-ws.js (game) G5U18: replace the 22 reads (skirt/shirt, tent/tenth, amuse/accuse) with loud rounds in a sentence ('Camels can cross the desert.' -> DES-ert / de-SERT) and make the fits pick the meaning of one homograph in two sentences.",
+    "mk-ws.js (game) G5U22: currant and current fits get each other as the decoy (TWIN), like every other pair.",
+    "ws18.js / ws16.js (unit data): ws18 skill 'I can say and spell words with one spelling and two meanings.'; ws16 skill and Today name all piles ('en, an, on, ain, al, el, le')."
+  ],
+  "overall": "Pass: ws16. Fail: ws18 (feel 3, pair 3), ws22 (feel 3)."
+}

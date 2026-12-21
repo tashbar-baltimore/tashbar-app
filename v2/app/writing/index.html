@@ -372,7 +372,7 @@ function banner(t){const b=document.createElement('div');b.className='banner';b.
 function confetti(){const f=document.createElement('div');f.className='confetti';f.innerHTML=[...Array(40)].map((_,i)=>`<i style="left:${(i*37)%100}%;background:${['#f5b700','#e0533d','#2f6db5','#2e8b57','#9b59b6'][i%5]};animation-delay:${(i%10)*.08}s"></i>`).join('');document.body.append(f);setTimeout(()=>f.remove(),3200)}
 
 /* scoring */
-function score(first,el){G.asks++;if(first){G.money+=10;G.books=Math.min(30,G.books+1);G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);coinTo(el,'+10¢');if(G.streak%10===0){G.money+=100;setTimeout(()=>banner('10 in a row! +$1'),500)}}else{G.streak=0;G.missed++}hud()}
+function score(first,el){G.asks++;if(first){G.money+=50;G.books=Math.min(30,G.books+1);G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);coinTo(el,'+50¢');if(G.streak%10===0){G.money+=100;setTimeout(()=>banner('10 in a row! +$1'),500)}}else{G.streak=0;G.missed++}hud()}
 
 /* guide */
 function guideHTML(t,mood){const gd=CFG.guide;const face=gd?`<div class="face talk" style="background-image:url('/pics/${gd.pic}.webp')" role="img" aria-label="${esc(gd.name)}"></div>`:`<div class="face badge talk" role="img" aria-label="Your detective guide">${ICON.glass}</div>`;
@@ -737,7 +737,7 @@ function solved(s,st){const sl=L.caseCard.slots,g=line('guide',s.say||'Case solv
  <div class="stamp">${esc(s.stamp||'Solved!')}</div><div style="width:min(620px,100%);text-align:left">${guideHTML(g)}</div><button class="go gold" id="next">A new case ▶</button></div></div>`;
  SND.win();confetti();setTimeout(()=>say(g),900);$('#next').onclick=()=>go(G.i+1)}
 /* scene: done */
-function done(s,st){const n=G.check.filter(Boolean).length,m=G.check.length;const bonus=n*10;G.money+=bonus;
+function done(s,st){const n=G.check.filter(Boolean).length,m=G.check.length;const bonus=m&&n>=m-1?1000+(n===m?500:0):0;G.money+=bonus;   /* the 2.0 lesson rates (src/V2Money.js): 50c a first-try right, $1 per 10 in a row, $10 for the pass, $5 more with no miss; preview only until this player moves onto the shared stage */
  const stars=G.missed<=1&&n===m?3:G.missed<=3?2:1;let best=false;try{const key='tl-stage-best-'+L.meta.jobId,old=+localStorage.getItem(key)||0;if(G.money>old){best=old>0;localStorage.setItem(key,G.money)}}catch(e){}
  const g=line('guide',s.say);
  st.innerHTML=`<div class="scene center"><div class="end ${G.para&&s.home?'withnews':''}"><img src="/pics/${s.pic}.webp" alt="${esc(s.alt||'')}">

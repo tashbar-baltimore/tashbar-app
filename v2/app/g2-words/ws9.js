@@ -4,9 +4,14 @@
 WSU({
 "id": "g2-ws9",
 "skill": "I can spell words with ch, tch, sh, th, ph, ng and wh.",
-"builds": "Unit 3: two letters side by side (blends)",
+"builds": "Unit 3: blends, two sounds side by side",
+"scene": {"pic": "/pics/ws-u09-sandwich.webp", "alt": "Dovid chops a tomato while Abba lays cheese on bread", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 30, "y": 84, "w": 30}, "grows": {"pieces": ["/pics/ws2-g-bread.webp", "/pics/ws2-g-cheese.webp", "/pics/ws2-g-tomato.webp"], "size": 10, "n": 9, "at": [[72, 84, 0], [72, 82, 0], [72, 80, 0], [72, 78, 0], [72, 76, 0], [72, 74, 0], [72, 72, 0], [72, 70, 0], [72, 68, 0]]}},
+"today": "Two letters, one sound: sh, ch, th.",
+"reteach": {"way": "two letters, one sound, in one box", "teach": [{"label": "shape", "title": "Say <em>shape</em>. Three sounds, four boxes.", "parts": ["sh", "a", "p", "e"], "notes": ["sh: two letters, one sound.", "a says its name.", "p.", "e: no sound."], "end": "<b>shape</b>."}, {"label": "catch", "title": "Say <em>catch</em>.", "parts": ["c", "a", "tch"], "notes": ["c.", "a, like apple.", "ch after a short a: tch."], "end": "<b>catch</b>."}]},
+"tryActs": ["hear", "gap:0", "sortBig", "gap:1", "sent", "fix:2"],
 "groups": [
 {
+"blank": "tch|sh|ch",
 "bin": "sh, ch, tch",
 "tap": "sh, ch or tch",
 "words": [
@@ -17,6 +22,7 @@ WSU({
 ]
 },
 {
+"blank": "th|wh",
 "bin": "th, wh",
 "tap": "th or wh",
 "words": [
@@ -26,6 +32,7 @@ WSU({
 ]
 },
 {
+"blank": "ph|ng",
 "bin": "ph, ng",
 "tap": "ph or ng",
 "words": [
@@ -145,8 +152,8 @@ WSU({
 "We came early."
 ]
 ],
-"sortSay": "Sort by the letter team.",
-"sortHint": "Two letters, one sound. Find the team.",
+"sortSay": "Which two letters make the sound?",
+"sortHint": "Say it slowly. Is it sh, th or ph?",
 "hook": {
 "label": "Lunch",
 "title": "One sound from two.",
@@ -156,7 +163,7 @@ WSU({
 {"text": "I like <b>chips</b>.", "pic": "/pics/px-chips-bowl.webp", "alt": "Ridged potato chips in a white bowl, on a white background"},
 {"text": "The <b>phone</b> rang.", "pic": "/pics/ws-w-phone.webp", "alt": "An old-style home telephone"}
 ],
-"point": "In <b>chips</b>, c and h make one sound. In <b>phone</b>, p and h make the sound /f/."
+"point": "In <b>chips</b>, c and h make one sound. In <b>phone</b>, p and h make the sound f."
 },
 "hookb": {
 "kind": "pick",
@@ -181,11 +188,11 @@ WSU({
 "n"
 ],
 "notes": [
-"/th/. Two letters, one sound. Write <b>th</b>.",
+"You hear th. Two letters, one sound. Write <b>th</b>.",
 "Short i. Write <b>i</b>.",
-"/n/. Write <b>n</b>."
+"Write <b>n</b>."
 ],
-"end": "The th is a team: thin."
+"end": "th: two letters, one sound: thin. So are sh in shape, ch in chop, wh in while."
 },
 {
 "label": "tch",
@@ -196,11 +203,12 @@ WSU({
 "tch"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /ch/ at the end? Often <b>tch</b>."
+"Short a, e, i, o or u, then ch at the end? Often <b>tch</b>."
 ],
-"end": "After a short vowel, /ch/ is often tch: catch. (much, rich: ch.)"
+"end": "After short a, e, i, o or u, ch is often tch: catch. (much, rich: ch.)",
+"we": {"w": "match", "hint": "Like catch: tch at the end."}
 },
 {
 "label": "ph, ng",
@@ -212,12 +220,12 @@ WSU({
 "e"
 ],
 "notes": [
-"/f/. Here, <b>ph</b> says /f/.",
+"You hear f. Here, <b>ph</b> says f.",
 "Long o. Write <b>o</b>.",
-"/n/. Write <b>n</b>.",
+"Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
-"end": "The ph says /f/: phone."
+"end": "ph says f: phone. ng in bring is one sound too."
 }
 ],
 "who": {
@@ -238,9 +246,9 @@ WSU({
 ],
 "c": "kach",
 "right": 0,
-"why": "After short a, /ch/ at the end is <b>tch</b>. <b>catch</b>.",
+"why": "After short a, ch at the end is <b>tch</b>. <b>catch</b>.",
 "pay": "Chaim used the tch rule!",
-"hint": "Short vowel, then /ch/: often tch."
+"hint": "Short a, e, i, o or u, then ch: often tch."
 },
 "we3": {
 "w": "bring",
@@ -284,18 +292,18 @@ WSU({
 "alt": "Avi",
 "wrote": "Ring me on your <b>fone</b>.",
 "opts": [
-"In phone, ph says /f/.",
+"In phone, ph says f.",
 "He left out the e at the end.",
 "Phone needs two n's."
 ],
 "right": 0,
 "n": "ph",
-"why": "In <b>phone</b>, the /f/ sound is spelled <b>ph</b>.",
+"why": "In <b>phone</b>, the f sound is spelled <b>ph</b>.",
 "pay": "Phone has ph!",
 "w": "phone"
 },
 "done": {
-"say": "I can spell letter teams!",
+"say": "I can spell words like chop and phone!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
