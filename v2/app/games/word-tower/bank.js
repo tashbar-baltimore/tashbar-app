@@ -237,6 +237,16 @@
   var BY = {};
   L.forEach(function (l, n) { l.n = n; BY[l.id] = l; });
   /* a message split into its sentences (for 'line') and its words (for 'word'); the page shows exactly these */
+  /* review GAME6-ART-3: on a miss, each Level 1 message says its own reason, plainly and without the answer (item [5]) */
+  var HINT = {
+    'R1-1': ['Who is a person. Tap a name.', 'What is a thing. Find the thing that naps.', 'What is a thing. Find the thing Ima has.', 'Find the word that tells what Eli does.',
+      'Who is people. Find the names of the boys who dig.', 'Who is a person. Find the name the dog runs to.', 'What is a thing. Find the thing Chaim has.', 'What is a thing. Find the thing Avi gets.'],
+    'R1-2': ['A spot is a place. Find the place Avi is in.', 'When is a time. Find the time words, not the place.', 'A spot is a place. Find the place Abba runs to.', 'When is a time. Find the time word.',
+      'When is a time. Find the time words, not the place.', 'A spot is a place. Find the place Eli naps on.', 'A spot is a place. Find the place Dov is at.', 'Read the first sentence. It tells when.'],
+    'R1-3': ['Can you swim in it? Try each word in the blank.', 'What can quack? Try each word in the blank.', 'Avi has a net. What does he get with it?', 'What can get a fish? Try each word in the blank.',
+      'What can swim? Try each word in the blank.', 'Find the bank word that quacks.', 'Ducks swim in it. Try each word in the blank.', 'Look for a bank word in the message.']
+  };
+  Object.keys(HINT).forEach(function (id) { var l = BY[id]; if (l) HINT[id].forEach(function (h, i) { if (l.items[i]) l.items[i][5] = h; }); });
   function lines(t) { return String(t).match(/[^.!?]+[.!?]+/g).map(function (s) { return s.trim(); }); }
   function norm(w) { return String(w).toLowerCase().replace(/[^a-z']/g, ''); }
   window.TOWERBANK = {
@@ -248,7 +258,7 @@
     judge: function (lv, i, chosen) {
       var l = BY[lv], d = l && l.items[i]; if (!d) return { ok: false, right: '', why: '' };
       var ok = d[0] === 'pick' ? chosen === d[3][0] : d[0] === 'word' ? d[3].some(function (w) { return norm(w) === norm(chosen); }) : String(chosen).trim() === d[3];
-      return { ok: ok, right: d[0] === 'pick' ? d[3][0] : d[0] === 'word' ? d[3].join(' / ') : d[3], why: d[4] };
+      return { ok: ok, right: d[0] === 'pick' ? d[3][0] : d[0] === 'word' ? d[3].join(' / ') : d[3], why: d[4], hint: d[5] || '' };
     }
   };
 })();
