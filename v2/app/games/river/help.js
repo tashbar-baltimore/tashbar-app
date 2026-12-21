@@ -9,10 +9,10 @@
     if (!m) return '<span class="rv-n">' + esc(s) + '</span>';
     return '<span class="rv-n">' + (m[1] ? '<span class="rv-w">' + esc(m[1].trim()) + '</span>' : '') + '<span class="rv-f"><span>' + esc(m[2]) + '</span><span>' + esc(m[3]) + '</span></span></span>';
   }
-  var NUM = '(?:\\d+ )?\\d+\\/\\d+|\\d*\\.\\d+|\\d+';
+  var NUM = '\\(?\u2212?(?:(?:\\d+ )?\\d+\\/\\d+|\\d*\\.\\d+|\\d+)\\)?';   /* a number below zero keeps its minus and brackets: (−3/4) */
   /* every number in a line of text, shown as a number; a sum like 5/6 + 4/6 stays on one line */
   function nums(t) { return esc(t).replace(new RegExp('(' + NUM + ')(?: [+\u2212×÷] (?:' + NUM + '))*', 'g'), function (x) {
-    return '<span class="rv-x">' + x.split(/ ([+\u2212×÷]) /).map(function (p, i) { return i % 2 ? ' ' + p + ' ' : /[\/.]/.test(p) ? num(p) : p; }).join('') + '</span>'; }); }
+    return '<span class="rv-x">' + x.split(/ ([+\u2212×÷]) /).map(function (p, i) { if (i % 2) return ' ' + p + ' '; var m = /^(\(?\u2212?)(.*?)(\)?)$/.exec(p); return /[\/.]/.test(m[2]) ? m[1] + num(m[2]) + m[3] : p; }).join('') + '</span>'; }); }
   var STEPS = {
     W0: ['From 0 to 1 is cut in 10 tenths.', 'Count the tenths from 0.', 'Tenths: one place after the point. 6 tenths = 0.6.', 'Hundredths: two places after the point. 6 hundredths = 0.06.', 'Money: dollars, the point, then 2 places of cents. 5 cents = $0.05.'],
     W1: ['Find 0 and 1 on the rope.', 'Count the parts from 0 to 1. That is the bottom.', 'Multiply the top and the bottom by the same number.', 'Two names, one place: 1/2 = 2/4 = 3/6.', 'Never add the same number to top and bottom.'],

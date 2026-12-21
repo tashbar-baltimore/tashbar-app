@@ -745,7 +745,7 @@
 
   /* ================= CHAPTER 5: The Open Sea (below zero: g6-math int7a, int7b; g7-math rat8a, rat8b) ================= */
   /* the sea ropes run below zero: 0 in the middle, negatives to the left */
-  function zr(H, t, lab) { var m = []; for (var v = -H; v <= H + 1e-9; v += lab) m.push(Z1(v)); return { lo: [-H * 1000, 1000], hi: [H * 1000, 1000], tick: [Math.round(t * 1000), 1000], marks: m }; }
+  function zr(H, t, lab) { var m = []; lab = H; for (var v = -H; v <= H + 1e-9; v += lab) m.push(Z1(v));   /* boards at -H, 0 and H only (review 9: crowded on the phone) */ return { lo: [-H * 1000, 1000], hi: [H * 1000, 1000], tick: [Math.round(t * 1000), 1000], marks: m }; }
   function Z1(v) { v = Math.round(v * 1000) / 1000; return v === Math.round(v) ? N(v, 1, 'm') : Dn(v); }   /* a whole number, or a decimal */
   function sg(v) { return v < 0 ? '(\u2212' + Math.abs(v) + ')' : String(v); }   /* a number after a sign: 4 − (−2) */
   function nm(v) { return v < 0 ? '\u2212' + Math.abs(v) : String(v); }
