@@ -71,6 +71,21 @@ function checkItem(it) {
      a whole number on the box's layer buttons; wrap: the surface area from the three sizes, each twice, and the three sizes differ. ---- */
   if (it.kind === 'layers') { const m2 = say.match(/^(\d+) candies fill the box/); if (!m2) return fail(it, 'words');
     const h = +m2[1] / (it.l * it.w); if (!Number.isInteger(h) || h < 1 || h > it.hmax) fail(it, 'layers ' + h + ' not a button 1..' + it.hmax); if (h !== it.ans) fail(it, 'key ' + it.ans + ' but ' + h); return; }
+  /* ---- prob7 at the games booth (scene mode, 2026-12-21): the winners worked again from the marbles, the parts and the 16 pairs ---- */
+  if (it.kind === 'marbles') { const T = it.list.length, F = { 'red': c => c === 'red', 'not blue': c => c !== 'blue', 'red or yellow': c => c === 'red' || c === 'yellow' }[it.ev];
+    if (!F) return fail(it, 'event ' + it.ev); if (!say.includes(it.ev)) fail(it, 'words'); const w = it.list.filter(F).length;
+    if (w === 0 || w === T) fail(it, 'no choice'); if (it.ans !== w + '/' + T || it.win !== w) fail(it, 'key ' + it.ans + ' but ' + w + '/' + T); return; }
+  if (it.kind === 'spinline') { const n = it.parts.length, w = it.parts.filter(c => it.ev === 'blue' ? c === 'blue' : c !== 'green').length, v = w * 4 / n;
+    if (!say.includes(it.ev)) fail(it, 'words'); if (!Number.isInteger(v)) return fail(it, 'chance ' + w + '/' + n + ' not on the line');
+    if (it.ans !== ['0', '1/4', '1/2', '3/4', '1'][v]) fail(it, 'key ' + it.ans + ' but ' + w + '/' + n); return; }
+  if (it.kind === 'pairs') { const L = ['nun', 'gimmel', 'hei', 'shin'], e = it.ev; let F, m;
+    if (e === 'both land the same') F = (i, j) => i === j; else if (e === 'the two are different') F = (i, j) => i !== j;
+    else if ((m = e.match(/^at least one is (\w+)$/))) { const s = L.indexOf(m[1]); F = (i, j) => i === s || j === s; }
+    else if ((m = e.match(/^neither is (\w+)$/))) { const s = L.indexOf(m[1]); F = (i, j) => i !== s && j !== s; }
+    else if ((m = e.match(/^the first is (\w+)$/))) { const s = L.indexOf(m[1]); F = i => i === s; }
+    if (!F) return fail(it, 'event ' + e); if (!say.includes(e)) fail(it, 'words'); const win = [];
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (F(i, j)) win.push('' + i + j);
+    if (it.ans !== win.length || it.win.join() !== win.join()) fail(it, 'key ' + it.ans + ' but ' + win.length); return; }
   if (it.kind === 'wrap') { const { l, w, h } = it; if (new Set([l, w, h]).size !== 3) fail(it, 'two sides the same'); if (it.ans !== 2 * (l * w + l * h + w * h)) fail(it, 'SA'); if (it.order.slice().sort().join() !== 'lh,lw,wh') fail(it, 'pairs'); return; }
   /* ---- vol7 ---- */
   if ((b = boxOf(show))) { const [l, w, h] = b, SA = 2 * (l * w + l * h + w * h), V = l * w * h;
@@ -121,7 +136,7 @@ function checkItem(it) {
   if (/Which number makes it true/.test(say) && (m = txt.match(/^x (\S) (−?\d+)$/))) return one(it, it.opts.map(o => holds(m[1], sgn(o), sgn(m[2]))), 'solution');
   if (/Which one says it|Which one matches the words|Which one\?$/.test(say)) { const W = [['more than', '>'], ['at least', '≥'], ['less than', '<'], ['at most', '≤']].find(w => txt.includes(w[0]) || say.includes(w[0]));
     const n = (txt.match(/(\d+) (?:years|boys|feet|hours|mile)/) || [])[1]; return one(it, it.opts.map(o => o === 'x ' + W[1] + ' ' + n), 'words'); }
-  const PT = ptsOf(show);
+  const PT = it.sceneGrid ? it.sceneGrid.pts.map(p => [p[0], p[1]]) : ptsOf(show);   /* quad7: the dots on the yard grid */
   if (/^Where is/.test(say) && PT.length === 1) return one(it, it.opts.map(o => { const p = P(o); return p && p[0] === PT[0][0] && p[1] === PT[0][1]; }), 'name point');
   if (/Which quadrant/.test(say)) { const p = P(strip((show.match(/<div class="num"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || '')) || (/\(−2, 3\)/.test(say) ? [-2, 3] : null); if (!p) return fail(it, 'no point');
     const q = p[0] > 0 ? (p[1] > 0 ? 'I' : 'IV') : (p[1] > 0 ? 'II' : 'III'); return one(it, it.opts.map(o => o === q), 'quadrant'); }
@@ -137,6 +152,7 @@ function checkItem(it) {
   if ((m = txt.match(/^(\d+)\/(\d+) = \?\/(\d+)$/))) return key(m[1] / m[2] * m[3]);
   if ((m = txt.match(/^(\d+) : (\d+) = (\d+) ?:\?$/))) return key(m[2] * m[3] / m[1]);
   if ((m = txt.match(/A triangle has a base of (\d+) in and a height of (\d+) in/))) return key(m[1] * m[2] / 2);
+  if ((m = txt.match(/A spinner has (\d+) equal parts\. (\d+) (?:is|are) green\. Spin it (\d+) times/))) return key(m[3] / m[1] * m[2]);
   if ((m = txt.match(/A box holds (\d+) layers\. Each layer is (\d+) by (\d+) cubes/))) return key(m[1] * m[2] * m[3]);
   if ((m = txt.match(/^(\d+) boxes of .* cost \$(\d+)\.$/)) && /What does 1 box cost/.test(say)) return key(m[2] / m[1]);
   if ((m = txt.match(/^n \+ (\d+) = (\d+)$/))) return key(m[2] - m[1]);

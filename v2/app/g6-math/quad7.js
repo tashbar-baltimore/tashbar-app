@@ -51,11 +51,11 @@
   var I = {
     /* he draws it: x op a on the line (the dot, open or filled, and the arrow) */
     draw: function () { var k = kb(4, 'dr'), a = R(-6, 6);
-      return { kind: 'ineq', act: true, a: a, op: OPS[k], lo: a - 5 + R(-2, 2), say: 'Draw it on the line.', show: B('x ' + OPS[k] + ' ' + sg(a)), short: 'draw x ' + OPS[k] + ' ' + a,
+      return { kind: 'ineq', yard: true, act: true, a: a, op: OPS[k], lo: a - 5 + R(-2, 2), say: 'Draw it on the line.', show: B('x ' + OPS[k] + ' ' + sg(a)), short: 'draw x ' + OPS[k] + ' ' + a,
         why: (k % 2 ? 'Fill the dot: ' + sg(a) + ' is in. ' : 'Leave the dot open: ' + sg(a) + ' is not in. ') + (k < 2 ? 'Bigger numbers: the arrow goes right.' : 'Smaller numbers: the arrow goes left.') }; },
     /* a fair rule in words: he draws it */
     rule: function () { var k = kb(4, 'ru'), st = PV.pick(STORY);
-      return { kind: 'ineq', act: true, a: st[2], op: OPS[k], lo: st[2] - 5 + R(-1, 1), say: 'Draw the rule. x is the number.', show: tell(st[0] + WORDS[k][0] + st[1]), short: WORDS[k][0] + ' ' + st[2],
+      return { kind: 'ineq', yard: true, act: true, a: st[2], op: OPS[k], lo: st[2] - 5 + R(-1, 1), say: 'Draw the rule. x is the number.', show: tell(st[0] + WORDS[k][0] + st[1]), short: WORDS[k][0] + ' ' + st[2],
         why: '"' + WORDS[k][0] + '" is ' + OPS[k] + '. ' + (k % 2 ? 'Fill the dot: ' + st[2] + ' is allowed.' : 'Leave the dot open: ' + st[2] + ' is not allowed.') + ' The arrow goes ' + (k < 2 ? 'right.' : 'left.') }; },
     /* he puts a booth at its point on the yard */
     put: function () { var p = pt(kb(4, 'pq')), b = PV.pick(BOOTH);
@@ -96,7 +96,7 @@
     dist: function () { var across = R(0, 1), a = R(1, 4), b = R(1, 4), c = R(-4, 4), cross = kb(2, 'ds'), p, q, d;
       if (cross) { p = -a; q = b; d = a + b; } else { var s = PV.pick([1, -1]); while (a === b) b = R(1, 4); p = s * Math.min(a, b); q = s * Math.max(a, b); d = Math.abs(a - b); }
       var A = across ? [p, c] : [c, p], Bp = across ? [q, c] : [c, q];
-      return { kind: 'pad', n: d, max: 2, say: 'How far apart are the two dots?', show: grid([[A[0], A[1], 'A'], [Bp[0], Bp[1], 'B']]) + B('<span style="font-size:.7em">A ' + P(A[0], A[1]) + ' · B ' + P(Bp[0], Bp[1]) + '</span>'), short: 'dist ' + P(A[0], A[1]) + ' ' + P(Bp[0], Bp[1]),
+      return { kind: 'pad', n: d, max: 2, say: 'How far apart are the two dots?', sceneGrid: { box: BOX, min: -4, max: 4, pts: [[A[0], A[1], 'A'], [Bp[0], Bp[1], 'B']] }, show: B('<span style="font-size:.7em">A ' + P(A[0], A[1]) + ' · B ' + P(Bp[0], Bp[1]) + '</span>'), short: 'dist ' + P(A[0], A[1]) + ' ' + P(Bp[0], Bp[1]),
         why: cross ? 'One is ' + a + ' from 0, the other ' + b + ' on the other side: ' + a + ' + ' + b + ' = <b>' + d + '</b>.' : 'Both on one side of 0: ' + Math.max(a, b) + ' − ' + Math.min(a, b) + ' = <b>' + d + '</b>.' }; }
   };
   /* a short try of 6 (a game level follows): he draws or puts each one himself */
@@ -108,7 +108,7 @@
   var checkSet = function () { return [I.draw(), I.sol(), I.rule(), I.put(), I.quad(), I.dist()]; };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
-    PV.show(sc, STAGE.say('Put <em>more than, less than</em> on a line. Put points on the grid.') + '<p class="hline">This is the school yard from above. You put the booths.</p>');
+    PV.show(sc, STAGE.say('Draw <em>x &gt; 3</em> on a number line. Put booths on the grid.') + '<p class="hline">This is the school yard from above. You put the booths.</p>');
     PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -117,13 +117,23 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 4, max: 1, say: 'Warm-up! How far across is the dot?', show: grid([[4, 2]]), short: 'across 4', why: 'Across first: <b>4</b>, then up 2.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: more than', run: function (sc) {
-    G4.worked(sc, 'x > 3: every number <em>past 3</em>.', [nline('>', 3, ''), nline('>', 3, ''), nline('≥', 3, '')],
-      ['4, 5, 6 and 3½ all work. The arrow goes right.', 'The dot is open: 3 itself is not more than 3.', 'x ≥ 3: fill the dot. Now 3 is in.'], 'Open dot: not in. Filled dot: in.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: less than', run: function (sc) {
-    G4.worked(sc, 'x < −1: the arrow goes <em>left</em>.', [nline('<', -1, ''), nline('≤', -1, ''), tell('at least 12: x ≥ 12 · at most 8: x ≤ 8')],
-      ['Smaller numbers are to the left: −2, −3, −10.', 'x ≤ −1: fill the dot. −1 is in too.', 'At least: ≥. At most: ≤.'], 'Less than: left. More than: right.');
+  /* "I do" on the yard: the number line is painted across it; each step { line, op, a, lo } shows, one after another */
+  var $ = function (q) { return document.querySelector(q); };
+  var lineDemo = function (sc, title, steps) {
+    PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0;
+    var paint = function (o) { if ($('#pvspots')) $('#pvspots').innerHTML = '<div class="pv-iqyard">' + nline(o.op, o.a, '', o.lo).replace('width="300" height="72"', 'style="width:100%;height:auto"') + '</div>'; };
+    paint(steps[0]);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; paint(o);
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
+    PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+  };
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: more than, less than', run: function (sc) {
+    lineDemo(sc, 'x &gt; 3: every number <em>past 3</em>.', [
+      { line: 'x &gt; 3: 4, 5, 6 all work. The arrow goes right.', op: '>', a: 3, lo: -2 },
+      { line: 'The dot is open: 3 is not more than 3.', op: '>', a: 3, lo: -2 },
+      { line: 'x ≥ 3: fill the dot. Now 3 is in.', op: '≥', a: 3, lo: -2 },
+      { line: 'x &lt; −1: smaller numbers. The arrow goes left.', op: '<', a: -1, lo: -6 },
+      { line: 'At least: ≥. At most: ≤.', op: '≤', a: -1, lo: -6 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the number. Tap it again to fill it. Then pick the arrow.', false]; PV.ask(sc, I.draw(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: four quadrants', run: function (sc) {
@@ -140,8 +150,12 @@
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Across first. Then up or down.', false]; PV.ask(sc, I.put(), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: how far', run: function (sc) {
-    G4.worked(sc, 'How far apart on <em>one line</em>?', [grid([[-3, 2, 'A'], [4, 2, 'B']]), grid([[1, -1, 'C'], [1, -5, 'D']])],
-      ['A (−3, 2) and B (4, 2): 0 is between. 3 + 4 = 7.', 'C (1, −1) and D (1, −5): one side of 0. 5 − 1 = 4.'], 'Across 0: add. One side: take away.');
+    PV.gridDemo(sc, 'How far apart on <em>one line</em>?', { box: BOX, min: -4, max: 4 }, [
+      { line: 'A (−3, 2) and B (4, 2). 0 is between them.', pts: [[-3, 2, 'A'], [4, 2, 'B']] },
+      { line: '3 to 0, then 4 more: 3 + 4 = 7.', pts: [[-3, 2, 'A'], [4, 2, 'B']], path: [[-3, 2], [4, 2]] },
+      { line: 'C (1, −1) and D (1, −4). One side of 0.', pts: [[1, -1, 'C'], [1, -4, 'D']] },
+      { line: '4 − 1 = 3.', pts: [[1, -1, 'C'], [1, -4, 'D']], path: [[1, -1], [1, -4]] }],
+      function () { PV.go(); });
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is 0 between them?', true]; PV.ask(sc, I.dist(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });

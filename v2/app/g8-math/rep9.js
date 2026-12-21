@@ -99,7 +99,7 @@
     var it = { kind: 'times10', act: true, drawn: 1, a: o.a, b: o.b, digits: q.d, per: per, ans: per, say: o.say || 'Times 10 until the repeats line up.',
       show: tell(o.story || 'The tape reads ' + dotted(o.a, o.b) + ' m.'), short: 'line up ' + dotted(o.a, o.b), n: (per === 1 ? '10x' : '100x'), who: o.who,
       pay: o.pay || (per === 1 ? '10x − x: over 9!' : '100x − x: over 99!'),
-      why: (per === 1 ? '10x' : '100x') + ' = ' + q.d.slice(0, per) + '.' + q.d.slice(per, per + 4) + '... and x = 0.' + q.d.slice(0, 4) + '... Take away: ' + (per === 1 ? '9x' : '99x') + ' = ' + (+q.d.slice(0, per)) + '. <b>x = ' + (+q.d.slice(0, per)) + '/' + (per === 1 ? 9 : 99) + '</b>.' };
+      why: (per === 1 ? '10x' : '100x') + ' = ' + (+q.d.slice(0, per)) + '.' + q.d.slice(per, per + 4) + '... and x = 0.' + q.d.slice(0, 4) + '... Take away: ' + (per === 1 ? '9x' : '99x') + ' = ' + (+q.d.slice(0, per)) + '. <b>x = ' + (+q.d.slice(0, per)) + '/' + (per === 1 ? 9 : 99) + '</b>.' };
     it.draw = function (sc, head, finish, quiet) { var s = 0, P = ['x', '10x', '100x', '1,000x'];
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="pv-rows" id="rw"></div><div class="hopbtns"><button class="trade" id="tlo" aria-label="divide by 10">÷ 10</button> <button class="trade" id="thi" aria-label="times 10">× 10</button></div><div class="hopbtns"><button class="trade" id="tck">Check</button></div>');
       board(1, 0, 'tape: ' + dotted(o.a, o.b) + ' m');
@@ -165,17 +165,17 @@
       opts: [{ name: 'Avrumi', say: '4/10. One digit after the point.', pic: PIC.avrumi }, { name: 'Dovid', say: '4/9. One digit repeats: over 9.', pic: PIC.dovid }, { name: 'Tzvi', say: '1/4. The digit is 4.', pic: PIC.tzvi }], right: 1,
       why: 'It repeats, so over 9: <b>4/9</b>. Check: 4 ÷ 9 = 0.444... Avrumi wrote 0.4, which ends. Tzvi\'s 1/4 is 0.25.', pay: 'Dovid is right!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Over 9 or 99, then simplify.', true]; PV.ask(sc, I.simp(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: line them up', run: function (sc) {
     G4.worked(sc, 'Two digits repeat: line them <em>up</em>.', [Bs('x = 0.272727...'), Bs('100x = 27.2727...'), Bs('99x = 27'), Bs('x = 27/99 = 3/11')],
       ['Call it x. Two digits repeat.', 'Times 100. The repeats line up.', 'Take away x. The repeats are gone.', 'Divide by 99. Simplify: 3/11.'], 'Line up the repeats, then take away.');
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look after the point. Do they match?', true]; PV.ask(sc, I.line(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Over 9 or 99, then simplify.', true]; PV.ask(sc, I.simp(), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: a digit first', run: function (sc) {
     G4.worked(sc, 'A digit <em>before</em> the repeat.', [Bs('x = 0.1666...'), Bs('10x = 1.666...'), Bs('100x = 16.666...'), Bs('90x = 15'), Bs('x = 15/90 = 1/6')],
       ['Call it x.', 'Times 10.', 'Times 100. The 6s line up.', 'Take away: the 6s are gone.', 'Divide, then simplify: 1/6.'], 'Line up the repeats, then take away.');
   } });
-  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Bar only the digits that come back.', true]; PV.ask(sc, I.cutPre(), 'learn', PV.go); } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times 10, times 100, take away. Then simplify.', true]; PV.ask(sc, I.mixed(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'One digit repeats: over 9. Two digits repeat: <em>over 99</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'Your boards', home: 'Divide 1 by 7 by hand. When does it repeat?' }, bx);

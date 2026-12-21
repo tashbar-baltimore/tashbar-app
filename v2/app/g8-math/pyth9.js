@@ -40,7 +40,7 @@
   var LADDER = '/pics/m2-cut-ladder.webp', BRICK = '/pics/m2-cut-brick.webp', ASP = 619 / 1100, XW = 80, YG = 93;
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var yard = function (o) {   /* o = { a, b, c (feet; null = not shown), U, lab: [a, b, c] labels ('?' or a number or ''), ladder: true } */
-    var h = '', U = o.U, lab = function (x, y, t, al) { return t === '' || t === null || t === undefined ? '' : '<div style="position:absolute;left:' + x + '%;top:' + y + '%;transform:translate(' + (al || '-50%') + ',-50%);font-weight:900;font-size:clamp(13px,2vw,21px);color:' + (t === '?' ? '#ffd23f' : '#fff') + ';text-shadow:0 0 4px #2a1a08,0 0 3px #2a1a08;white-space:nowrap">' + t + (t === '?' ? '' : ' ft') + '</div>'; };
+    var h = '', U = o.U, lab = function (x, y, t, al) { return t === '' || t === null || t === undefined ? '' : '<div style="position:absolute;left:' + x + '%;top:' + y + '%;transform:translate(' + (al || '-50%') + ',-50%);font-weight:900;font-size:clamp(13px,2vw,21px);color:' + (t === '?' ? '#ffd23f' : '#fff') + ';text-shadow:0 0 4px #2a1a08,0 0 3px #2a1a08;white-space:nowrap">' + t + (typeof t === 'number' ? ' ft' : '') + '</div>'; };
     for (var r = 0; r < 16; r++) for (var q = 0; q < 2; q++) h += '<img src="' + BRICK + '" alt="" style="position:absolute;left:' + (XW - 0.4 + q * 5.6) + '%;top:' + (YG - (r + 1) * 4.9 - 2.2) + '%;width:5.6%;pointer-events:none">';
     if (o.a != null) { var xf = XW - o.a * U * ASP; h += '<div style="position:absolute;left:' + xf + '%;top:' + YG + '%;width:' + (XW - xf) + '%;border-top:4px dashed #ffd23f"></div>' + lab((xf + XW) / 2, YG + 3.5, o.lab[0]); }
     if (o.b != null) { var yt = YG - o.b * U; h += '<div style="position:absolute;left:' + (XW - 0.6) + '%;top:' + yt + '%;height:' + (YG - yt) + '%;border-left:4px dashed #ffd23f"></div>' + lab(XW - 1.5, (yt + YG) / 2, o.lab[1], '-100%'); }
@@ -135,20 +135,16 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 13, max: 2, say: 'Warm-up! What is the square root?', show: Bs('√169 = ' + Q), short: '√169', why: '13 × 13 = 169: <b>13</b>.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: the sides', run: function (sc) {
-    G4.worked(sc, 'Two <em>legs</em> and a long side.', [tri(3, 4, [3, 4, 5]), Bs('legs: 3 and 4'), Bs('long side: 5')],
-      ['A right triangle has one square corner.', 'The two sides at the corner are the legs.', 'The long side is across from the corner. Its name: the hypotenuse.'], 'The long side is across from the square corner.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: the rule', run: function (sc) {
-    G4.worked(sc, 'The rule: <em>a² + b² = c²</em>.', [Bs('a² + b² = c²'), Bs('3² + 4² = 5²'), Bs('9 + 16 = 25')],
-      ['a and b are the legs. c is the long side.', 'Put in 3, 4 and 5.', 'It works: 9 + 16 = 25.'], 'Leg squared plus leg squared: long side squared.');
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: the sides and the rule', run: function (sc) {
+    G4.worked(sc, 'The rule: <em>a² + b² = c²</em>.', [tri(3, 4, [3, 4, 5]), Bs('3² + 4² = 5²'), Bs('9 + 16 = 25')],
+      ['The legs meet at the square corner. The long side is across.', 'Leg squared plus leg squared: 3² + 4² = 5².', 'It works: 9 + 16 = 25.'], 'Leg squared plus leg squared: long side squared.');
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Square each one. Does a² + b² = c²?', true]; PV.ask(sc, I.right(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: the long side', run: function (sc) {
     demo(sc, 'Find the <em>long side</em>.', [
       { line: 'Foot 6 ft out. Top 8 ft up.', t: [6, 8, 10], lab: [6, 8, '?'] },
       { line: 'Square each leg: 36 and 64.', t: [6, 8, 10], lab: ['6² = 36', '8² = 64', '?'] },
-      { line: 'Add them: 36 + 64 = 100.', t: [6, 8, 10], lab: [6, 8, '100'] },
+      { line: 'Add them: 36 + 64 = 100.', t: [6, 8, 10], lab: [6, 8, '?² = 100'] },
       { line: 'Square root: √100 = 10. The ladder is 10 ft.', t: [6, 8, 10], lab: [6, 8, 10] }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Square each leg, then add.', false]; PV.ask(sc, I.long(), 'learn', PV.go); } });
@@ -161,7 +157,7 @@
     demo(sc, 'Find a <em>leg</em>: take away.', [
       { line: 'A 13 ft ladder. Foot 5 ft out.', t: [5, 12, 13], lab: [5, '?', 13] },
       { line: 'Square both: 169 and 25.', t: [5, 12, 13], lab: ['5² = 25', '?', '13² = 169'] },
-      { line: 'Take away: 169 − 25 = 144.', t: [5, 12, 13], lab: [5, '144', 13] },
+      { line: 'Take away: 169 − 25 = 144.', t: [5, 12, 13], lab: [5, '?² = 144', 13] },
       { line: 'Square root: √144 = 12. It reaches 12 ft.', t: [5, 12, 13], lab: [5, 12, 13] }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Long side squared, take away a leg squared.', true]; PV.ask(sc, I.top(), 'learn', PV.go); } });

@@ -556,3 +556,20 @@ button.pv-face:hover,button.pv-face:focus{background:#ffe7a8;outline:3px solid #
 .pv-face.c1{background:#b6e3a0}
 .pv-face.c2{background:#f5b5c8}
 .pv-face.pick{background:#ffd24a;outline:3px solid #ff8f00}
+.pv-iqyard{position:absolute;left:4%;width:92%;top:38%;box-sizing:border-box;padding:4px 8px;background:rgba(255,250,235,.92);border:3px solid #7a4a12;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.pv-iqyard svg{width:100%;height:auto;display:block}
+/* prob7: marbles cut from the bag picture, the 0-to-1 line, the board of dreidel pairs */
+.pv-mb{position:absolute;border-radius:50%;overflow:hidden;padding:0;border:3px solid transparent;box-sizing:border-box;background:none}
+.pv-mb img{position:absolute;max-width:none;pointer-events:none}
+button.pv-mb{cursor:pointer}
+button.pv-mb:hover,button.pv-mb:focus{border-color:#ffe7a8}
+.pv-mb.win{border-color:#ffb300;box-shadow:0 0 0 4px #ffd24a}
+.pv-cst{position:absolute;transform:translate(-50%,-50%);min-width:40px;height:40px;padding:0 6px;box-sizing:border-box;border-radius:20px;border:3px solid #7a4a12;background:#fff8e6;color:#3a2000;font:800 16px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+button.pv-cst{cursor:pointer}
+button.pv-cst:hover,button.pv-cst:focus{background:#ffe7a8}
+.pv-cst.on{background:#ffd24a;border-color:#ff8f00}
+.pv-pcell{position:absolute;box-sizing:border-box;border:2px solid #b08a4a;background:#fffdf6;display:flex;align-items:center;justify-content:center;gap:4px;font:800 20px/1 system-ui,sans-serif;color:#3a2000;padding:0}
+.pv-pcell.hd{background:#f1dfb5;font-size:22px}
+button.pv-pcell{cursor:pointer}
+button.pv-pcell:hover,button.pv-pcell:focus{background:#ffe7a8}
+.pv-pcell.win{background:#ffd24a;border-color:#ff8f00}
