@@ -78,7 +78,7 @@
         ['coins', 'Pennies, nickels, dimes'], ['meas', 'Measure with cubes'], ['shp', 'Shape rules'], ['half', 'Halves and quarters'], ['graph', 'Picture graphs'], ['frev', 'Add and take away review']
       ].map(function (x, i) { return r('G1-M' + (i + 1), x[1], 'g1-math/' + x[0], null); }),
       English: ['ws1', 'ws2', 'ws3', 'ws4', 'ws5', 'ws5b', 'ws6', 'ws7', 'ws8', 'ws8b', 'ws8c', 'ws9', 'ws9b', 'ws10', 'ws11', 'ws12', 'ws13', 'ws14', 'ws15', 'ws16', 'ws16b']
-        .map(function (w, i) { return r('G1-R' + (i + 1), 'Word Study ' + w.slice(2), 'g1-words/' + w, 'Snowline'); }),
+        .map(function (w, i) { return r('G1-R' + (i + 1), 'Word Study ' + w.slice(2), 'g1-words/' + w, 'Snowline'); }).concat([r('G1-R22', 'Two-part words', 'g1-words/parts', null), r('G1-R23', 'Word endings', 'g1-words/ends', null)]),
       Kriyah: 'kingdom'
     }
   };

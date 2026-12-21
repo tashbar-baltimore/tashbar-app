@@ -581,6 +581,24 @@
       "game": "Snowline"
      },
      {
+      "skill": "two-part words (sunset, napkin)",
+      "lesson": "/g1-words/parts.html",
+      "ican": "I can read a long word in two parts.",
+      "status": "built (seat WS1; 18-question practice until its Snowline level exists)",
+      "source": "Kindergarten-Grade 1 reading ladder (docs/v2-all/K1-MOVE.md, G1-R22); maker v2/app/k-read/kr-unit.js; pictures order WS1-2",
+      "code": "WS.G1.R22",
+      "game": "Snowline"
+     },
+     {
+      "skill": "endings -s, -ing, -ed",
+      "lesson": "/g1-words/ends.html",
+      "ican": "I can read words that end in s, ing and ed.",
+      "status": "built (seat WS1; 18-question practice until its Snowline level exists)",
+      "source": "Kindergarten-Grade 1 reading ladder (docs/v2-all/K1-MOVE.md, G1-R23); maker v2/app/k-read/kr-unit.js; pictures order WS1-2",
+      "code": "WS.G1.R23",
+      "game": "Snowline"
+     },
+     {
       "skill": "short e, o, u",
       "lesson": "/g2-words/ws2.html",
       "source": "Mrs. Khaver Grade 2 book",
