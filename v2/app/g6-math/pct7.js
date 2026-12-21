@@ -26,10 +26,10 @@
   var cake = function (x, y, w, o) { var h = w * TA / ASP, cx = x + w * 0.08, cw = w * 0.847, cy = y + h * 0.11, ch = h * 0.76, pw = cw / o.parts, s = '';
     s += '<img src="' + PIC.tray + '" alt="" style="position:absolute;left:' + x + '%;top:' + y + '%;width:' + w + '%;pointer-events:none">';
     for (var i = 0; i < o.parts; i++) { var on = (o.sel || []).indexOf(i) >= 0, cls = 'pv-cpc' + (on ? (o.gone ? ' gone' : ' on') : ''),
-        st = 'left:' + (cx + pw * i) + '%;top:' + cy + '%;width:' + pw + '%;height:' + ch + '%', t = (o.lab || on) && o.P ? money(o.P / o.parts) : '';
+        st = 'left:' + (cx + pw * i) + '%;top:' + cy + '%;width:' + pw + '%;height:' + ch + '%', t = (o.lab || (on && !o.hide)) && o.P ? money(o.P / o.parts) : '';
       s += o.tap ? '<button class="' + cls + '" data-pc="' + i + '" aria-label="piece ' + (i + 1) + '" style="' + st + '">' + t + '</button>' : '<div class="' + cls + '" style="' + st + '">' + t + '</div>'; }
     return s; };
-  var whole = function (P, parts, sel, gone, tap, lab, note) { host(cake(5, 10, 90, { parts: parts, sel: sel, gone: gone, tap: tap, lab: lab, P: P }) +
+  var whole = function (P, parts, sel, gone, tap, lab, note, hide) { host(cake(5, 10, 90, { parts: parts, sel: sel, gone: gone, tap: tap, lab: lab, P: P, hide: hide }) +
     '<div class="pv-vlab big" style="left:50%;top:68%">The whole cake: 100% = ' + money(P) + '</div>' + (note ? '<div class="pv-vlab big" style="left:50%;top:82%">' + note + '</div>' : '')); };
   /* the act: tap the pieces. mode 'of': the percent asked; mode 'off': the part taken off in a sale */
   var partAct = function (mode, parts) { parts = parts || (R(0, 2) ? 10 : 4);
@@ -44,7 +44,7 @@
     it.draw = function (sc, head, finish) { var sel = [], stage = 0, typed = '';
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns" id="pbt"><button class="trade" id="pck">Check</button></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
       var draw = function () {
-        whole(P, parts, sel, mode === 'off', !stage, false, '');
+        whole(P, parts, sel, mode === 'off', !stage, false, '', true);
         $('#rl').textContent = sel.length ? (mode === 'off' ? 'Taken off: ' + sel.length + (sel.length > 1 ? ' pieces' : ' piece') : 'You took ' + sel.length + (sel.length > 1 ? ' pieces' : ' piece')) : 'Tap the pieces.';
         $$('[data-pc]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.pc, j = sel.indexOf(i); if (j >= 0) sel.splice(j, 1); else sel.push(i); STAGE.tone([[400 + sel.length * 30, .05, .08, 'sine']]); draw(); }; }); };
       /* step 2: the dollars, on a small keypad */
