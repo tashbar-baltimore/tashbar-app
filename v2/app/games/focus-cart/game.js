@@ -40,7 +40,7 @@
     { name: 'Sunset Drop', sky: 'game-sky-dusk-1', twist: 'fade' },
     { name: 'Night Run', sky: 'game-sky-night-1', twist: 'night' }
   ];
-  var KS = { red: [640, 411], green: [640, 404], yellow: [640, 376], blue: [640, 372], gate: [600, 534], tag: [27, 22, 46, 21] };   /* picture sizes (art/pics) */
+  var KS = { red: [640, 411], green: [640, 401], yellow: [640, 384], blue: [640, 372], gate: [600, 534], tag: [27, 22, 46, 21] };   /* picture sizes (art/pics) */
   var BOX = {   /* where each thing sits on its sheet (x0, y0, x1, y1), from the art/ files */
     sheet: { 'game-race-kart-red': KS.red, 'game-race-kart-green': KS.green, 'game-race-kart-yellow': KS.yellow, 'game-race-kart-blue': KS.blue, 'game-race-gate': KS.gate,
       'game-sky-pines': [1098, 366], 'game-sky-rocks': [1098, 366], 'game-sky-eagle-1': [1024, 512] },
