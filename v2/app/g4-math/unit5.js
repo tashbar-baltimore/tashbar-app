@@ -20,6 +20,7 @@
     lb: ['pound', 'pounds', 'ounce', 'ounces', 16, 5, 'lb', 'oz', BAG, 'bag'], hr: ['hour', 'hours', 'minute', 'minutes', 60, 5, 'hr', 'min', WATCH, 'time'],
     min: ['minute', 'minutes', 'second', 'seconds', 60, 5, 'min', 'sec', WATCH, 'time'], m: ['meter', 'meters', 'centimeter', 'centimeters', 100, 6, 'm', 'cm', RULER, 'wood'],
     kg: ['kilogram', 'kilograms', 'gram', 'grams', 1000, 5, 'kg', 'g', BAG, 'bag'], L: ['liter', 'liters', 'milliliter', 'milliliters', 1000, 5, 'L', 'mL', JAR, 'water'] };
+  var full = function (u, a, b) { var x = U[u]; return a + ' ' + (a === 1 ? x[0] : x[1]) + (b ? ' ' + F(b) + ' ' + (b === 1 ? x[2] : x[3]) : ''); };
   var two = function (u, a, b) { return a + ' ' + U[u][6] + (b ? ' ' + b + ' ' + U[u][7] : ''); };
   var css = function () { if ($('#u5css')) return; var s = document.createElement('style'); s.id = 'u5css'; s.textContent =
     '.u5-back{position:absolute;left:3%;right:3%;top:22%;bottom:3%;background:rgba(255,250,238,.93);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.25)}' +
@@ -33,8 +34,9 @@
     document.head.appendChild(s); };
   var host = function () { if (!$('#pvspots')) PV.scenePieces({ slots: [], pieces: ['/pics/kabc-pic-apple.webp'] }, { n: 0, gone: {}, tap: '' }); css(); if ($('#pvsc')) $('#pvsc').classList.add('asking'); return $('#pvspots'); };
   /* a big units of u and b small units. o = { open: how many big bars are open, added: the small part is in, tap: 'one' | 'all' | 'add', sum, fresh } */
-  var bars = function (u, a, b, o) { o = o || {}; var x = U[u], L = LOOK[x[9]], h = host(), W = h.clientWidth || 600, H = h.clientHeight || 340, rows = a + (b ? 1 : 0);
-    var top = H * .34, bot = H * .94, gap = 6, rh = Math.min(46, Math.floor((bot - top - gap * (rows - 1)) / rows)), lx = W * .07, nar = W < 520, bx = W * (nar ? .08 : .2), bw = W * (nar ? .5 : .56), y0 = top + ((bot - top) - (rows * rh + gap * (rows - 1))) / 2;
+  var bars = function (u, a, b, o) { o = o || {}; var x = U[u], L = LOOK[x[9]], h = host(); if (!h.clientHeight && !o.later) { var o2 = Object.assign({}, o, { later: 1 }); requestAnimationFrame(function () { if (h.isConnected) bars(u, a, b, o2); }); }   /* the first screen: the frame is not measured yet; draw again next frame */
+    var W = h.clientWidth || 600, H = h.clientHeight || 340, rows = a + (b ? 1 : 0);
+    var top = H * (o.sum ? .4 : .34), bot = H * .94, gap = 6, rh = Math.min(46, Math.floor((bot - top - gap * (rows - 1)) / rows)), lx = W * .07, nar = W < 520, bx = W * (nar ? .08 : .2), bw = W * (nar ? .5 : .56), y0 = top + ((bot - top) - (rows * rh + gap * (rows - 1))) / 2;
     var out = '<div class="u5-back"></div>' + (o.sum ? '<span class="u5-sum">' + o.sum + '</span>' : ''), open = o.open || 0;
     for (var i = 0; i < a; i++) { var y = Math.round(y0 + i * (rh + gap)), st = 'left:' + bx + 'px;top:' + y + 'px;width:' + bw + 'px;height:' + rh + 'px;--a:' + L[0] + ';--b:' + L[1] + ';--d:' + L[2], tap = i === open && (o.tap === 'one' || o.tap === 'all');
       if (i < open) { out += '<span class="u5-bar' + (o.fresh != null && i >= o.fresh ? ' new' : '') + '" style="' + st + '">'; if (x[4] <= 16) for (var j = 0; j < x[4]; j++) out += '<span class="u5-c"></span>';
@@ -66,46 +68,51 @@
 
   /* THE ACT: a big and b small, all to the small unit */
   var act = function (u, a, b, o) { o = o || {}; var x = U[u], n = a * x[4] + b;
-    var it = { kind: 'scene', act: true, drawn: 1, n: n, say: o.say || two(u, a, b) + '. How many ' + x[3] + '?', short: o.short || two(u, a, b),
+    var it = { kind: 'scene', act: true, drawn: 1, n: n, say: o.say || full(u, a, b) + '. How many ' + x[3] + '?', short: o.short || two(u, a, b),
       why: o.why || (a + ' × ' + F(x[4]) + ' = ' + F(a * x[4]) + '.' + (b ? ' Then add ' + b + ': <b>' + F(n) + '</b> ' + x[3] + '.' : ' <b>' + F(n) + '</b> ' + x[3] + '.')) };
     it.draw = function (sc, head, finish, quiet) { var padOn = false;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><p class="hline" id="u5q" style="font-size:24px;font-weight:800" hidden>How many ' + x[3] + ' in all?</p><div id="u5p" hidden></div>');
-      PV.pad($('#u5p'), function (val, el) { finish(val === n, val, el, it.why); }, 5);
-      opener(u, a, b, quiet, function () { if (padOn) return; padOn = true; $('#u5p').hidden = false; $('#u5q').hidden = false; }); };
+      var show = function () { bars(u, a, b, { open: a, added: true, fresh: 0, sum: two(u, a, b) + ' = ' + F(n) + ' ' + x[7] }); };
+      PV.pad($('#u5p'), function (val, el) { if (!o.guide) show(); finish(val === n, val, el, it.why); }, 5);
+      if (o.guide) opener(u, a, b, quiet, function () { if (padOn) return; padOn = true; $('#u5p').hidden = false; $('#u5q').hidden = false; });
+      else { bars(u, a, b, {}); $('#rl').innerHTML = quiet ? '' : 'Multiply, then add.'; $('#u5p').hidden = false; $('#u5q').hidden = false; } };   /* the taps teach once (Watch me, Together, first try); after that he types and the bars open to show why (fresh review unit5: cut clicks) */
     it.auto = function (wrong) { auto(); type('u5p', wrong ? n + 1 : n); };
     return it; };
   /* COMPARE: a big units against s small units. Open the big one (change it to the small unit), type what it is, then tap <, = or > */
   var cmp = function (u, a, s, sw, o) { o = o || {}; var x = U[u], big = a * x[4], g = big > s ? '>' : big < s ? '<' : '=', la = two(u, a, 0), lb = F(s) + ' ' + x[7];
     var L1 = sw ? lb : la, L2 = sw ? la : lb, gn = sw ? (g === '>' ? '<' : g === '<' ? '>' : '=') : g, sg = { '<': '&lt;', '>': '&gt;', '=': '=' };
-    var it = { kind: 'scene', act: true, drawn: 1, n: gn, say: o.say || 'Compare ' + L1 + ' and ' + L2 + '.', short: o.short || 'cmp ' + L1 + ' ' + L2,
+    var F1 = sw ? F(s) + ' ' + x[3] : full(u, a, 0), F2 = sw ? full(u, a, 0) : F(s) + ' ' + x[3];
+    var it = { kind: 'scene', act: true, drawn: 1, n: gn, say: o.say || 'Compare ' + F1 + ' and ' + F2 + '.', short: o.short || 'cmp ' + L1 + ' ' + L2,
       why: la + ' = ' + F(big) + ' ' + x[7] + '. So <b>' + L1 + ' ' + sg[gn] + ' ' + L2 + '</b>.' };
     it.draw = function (sc, head, finish, quiet) { var stage = 0;
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><p class="hline" id="u5q" style="font-size:24px;font-weight:800" hidden>' + la + ' = how many ' + x[3] + '?</p><div id="u5p" hidden></div>' +
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><p class="hline" id="u5q" style="font-size:24px;font-weight:800" hidden>' + full(u, a, 0) + ' = how many ' + x[3] + '?</p><div id="u5p" hidden></div>' +
         '<div id="u5g" hidden style="text-align:center"><p class="hline" style="font-size:24px;font-weight:800">' + L1 + ' &nbsp;?&nbsp; ' + L2 + '</p>' +
         ['<', '=', '>'].map(function (k) { return '<button class="trade" data-u5g="' + k + '" style="font-size:30px;padding:8px 26px;margin:0 6px">' + sg[k] + '</button>'; }).join('') + '</div>');
       var sum = function (st) { return 'Compare with ' + lb; };
       PV.pad($('#u5p'), function (val, el) { if (val !== big) { it.res = la + ' is ' + F(big) + ' ' + x[3] + ', not ' + F(val) + '.'; finish(false, val, el, it.why); return; }
-        stage = 1; $('#u5p').hidden = true; $('#u5q').hidden = true; $('#u5g').hidden = false; $('#rl').innerHTML = quiet ? '' : la + ' = ' + F(big) + ' ' + x[7] + '. Now compare.';
+        stage = 1; bars(u, a, 0, { open: a, fresh: 0, sum: la + ' = ' + F(big) + ' ' + x[7] }); $('#u5p').hidden = true; $('#u5q').hidden = true; $('#u5g').hidden = false; $('#rl').innerHTML = quiet ? '' : la + ' = ' + F(big) + ' ' + x[7] + '. Now compare.';
         $$('[data-u5g]').forEach(function (bt) { bt.onclick = function () { if (stage !== 1) return; stage = 2; finish(bt.dataset.u5g === gn, bt.dataset.u5g, bt, it.why); }; }); }, 5);
-      opener(u, a, 0, quiet, function () { $('#u5p').hidden = false; $('#u5q').hidden = false; }, sum); };
+      if (o.guide) opener(u, a, 0, quiet, function () { $('#u5p').hidden = false; $('#u5q').hidden = false; }, sum);
+      else { bars(u, a, 0, { sum: quiet ? null : sum() }); $('#rl').innerHTML = quiet ? '' : 'Change ' + full(u, a, 0) + ' to ' + x[3] + ' first.'; $('#u5p').hidden = false; $('#u5q').hidden = false; } };
     it.auto = function (wrong) { auto(); type('u5p', big); var k = wrong ? (gn === '=' ? '<' : '=') : gn; $('[data-u5g="' + k + '"]').click(); };
     return it; };
 
   /* makers: never a Watch me or Together amount; never the same amount twice in a row */
   var last = '', amt = function (us, withB) { var u, a, b, t = 0; do { u = PV.pick(us); var x = U[u]; a = R(2, x[5]); b = withB ? R(1, Math.min(x[4] - 1, x[4] > 100 ? 950 : 59)) : 0;
-      if (x[4] >= 1000 && withB) b = R(1, 19) * 50; } while ((u + a + b === last || (u === 'ft' && a === 2 && b === 5) || (u === 'ft' && a === 3 && b === 7) || (u === 'hr' && a === 2 && b === 15)) && ++t < 50); last = u + a + b; return [u, a, b]; };
+      if (x[4] >= 1000 && withB) b = R(1, 19) * 50; } while ((u + a + b === last || (u === 'ft' && a === 2 && b === 5) || (u === 'ft' && a === 3 && b === 7) || (u === 'hr' && a === 2 && b === 15) || (u === 'm' && a === 4 && b === 30) || (u === 'ft' && a === 3 && b === 4)) && ++t < 50); last = u + a + b; return [u, a, b]; };
   var I = {
     two: function (us) { var p = amt(us || ['ft', 'lb', 'hr', 'min', 'yd'], true); return act(p[0], p[1], p[2]); },
     met: function () { var p = amt(['m', 'kg', 'L'], !!R(0, 2)); return act(p[0], p[1], p[2]); },
     down: function () { var p = amt(['m', 'kg', 'L', 'hr', 'lb'], false); return act(p[0], p[1], 0); },
     cmp: function (us) { var u = PV.pick(us || ['ft', 'lb', 'hr', 'm', 'kg']), x = U[u], a = R(2, 5), big = a * x[4], k = R(0, 2), d = x[4] >= 100 ? R(1, 9) * (x[4] / 10) : R(1, Math.min(9, x[4] - 1));
       var s = k === 0 ? big : k === 1 ? big + d : big - d; if (u === 'ft' && k) s = a * 10 + R(1, 9);   /* near 10 × a: the "10 inches in a foot" trap (4 ft or 45 in) */
-      if (u === 'kg' && a === 3 && s === 2800) s = 2900; return cmp(u, a, s, !!R(0, 1)); },
-    dovid: function () { var a = R(2, 4), b = R(2, 9); return act('ft', a, b, { say: 'Dovid: ' + a + ' ft ' + b + ' in = ' + a + b + ' in. Open it and see.', short: 'dovid ' + a + ' ' + b,
+      if (u === 'kg' && a === 3 && s === 2800) s = 2900; if (u === 'ft' && a === 4 && s === 45) s = 46; return cmp(u, a, s, !!R(0, 1)); },
+    dovid: function () { var a, b, t = 0; do { a = R(2, 4); b = R(2, 9); } while (('ft' + a + b === last || (a === 2 && b === 5) || (a === 3 && b === 7) || (a === 3 && b === 4)) && ++t < 50); last = 'ft' + a + b;
+      return act('ft', a, b, { say: 'Dovid: ' + a + ' feet ' + b + ' inches = ' + a + b + ' inches. How many inches?', short: two('ft', a, b),
       why: 'A foot is 12 inches, not 10. ' + a + ' × 12 = ' + a * 12 + '. ' + a * 12 + ' + ' + b + ' = <b>' + (a * 12 + b) + '</b> inches.' }); }
   };
   var LEVELS = [
-    { name: 'Multiply, then add', n: 2, gen: function (k) { return k ? I.two() : I.two(['ft']); } },
+    { name: 'Multiply, then add', n: 2, gen: function (k) { if (k) return I.two(); var p = amt(['ft'], true); return act(p[0], p[1], p[2], { guide: true }); } },
     { name: 'Meters, grams, liters', n: 2, gen: function (k) { return k ? I.down() : I.met(); } },
     { name: 'Which is more?', n: 2, gen: function (k) { return k ? I.two() : I.cmp(); } }
   ];
@@ -126,7 +133,7 @@
   } });
   /* warm-up: Grade 3 unit3, one unit at a time */
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 9, max: 2, say: 'Warm-up. 3 yards. How many feet?', short: '3 yd', keepDraw: function () { bars('yd', 3, 0, { open: 3 }); },
+    PV.ask(sc, { kind: 'pad', n: 9, max: 2, say: 'Warm-up. 3 yards. How many feet?', short: '3 yd', keepDraw: function () { bars('yd', 3, 0, {}); },
       why: '1 yard = 3 feet. 3 × 3 = <b>9</b> feet.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: multiply, then add', run: function (sc) {
     demo(sc, 'Watch me: <em>2 ft 5 in</em>. How many inches?', [
@@ -136,21 +143,21 @@
       { u: 'ft', a: 2, b: 5, open: 2, added: true, line: 'Now add the 5: 24 + 5 = 29.' },
       { u: 'ft', a: 2, b: 5, open: 2, added: true, sum: '2 ft 5 in = 29 in', line: '<b>29 inches</b>. Not 25! A foot is 12 inches.' }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Open 1 foot. Open all. Then add.', false]; PV.ask(sc, act('ft', 3, 7), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Open 1 foot. Open all. Then add.', false]; PV.ask(sc, act('ft', 3, 7, { guide: true }), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: hours', run: function (sc) {
     demo(sc, 'Watch me: <em>2 hr 15 min</em>. How many minutes?', [
-      { u: 'hr', a: 2, b: 15, open: 1, line: '1 hour is 60 minutes.' },
+      { u: 'hr', a: 2, b: 15, open: 1, line: '1 hour is 60 minutes. (1 minute is 60 seconds.)' },
       { u: 'hr', a: 2, b: 15, open: 2, line: '2 × 60 = 120 minutes.' },
       { u: 'hr', a: 2, b: 15, open: 2, added: true, sum: '2 hr 15 min = 135 min', line: '120 + 15 = <b>135 minutes</b>.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['1 meter is 100 centimeters. Multiply, then add.', false]; PV.ask(sc, act('m', 4, 30), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['1 meter is 100 centimeters. Multiply, then add.', false]; PV.ask(sc, act('m', 4, 30, { guide: true }), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: which is more?', run: function (sc) {
     demo(sc, 'Watch me: <em>3 kg</em> or <em>2,800 g</em>?', [
-      { u: 'kg', a: 3, b: 0, sum: 'Compare with 2,800 g', line: 'Two units. Make them the same first.' },
+      { u: 'kg', a: 3, b: 0, sum: 'Compare with 2,800 g', line: 'Kilograms and grams. Change 3 kg to grams first.' },
       { u: 'kg', a: 3, b: 0, open: 3, sum: 'Compare with 2,800 g', line: '3 kg = 3 × 1,000 = 3,000 g.' },
       { u: 'kg', a: 3, b: 0, open: 3, sum: '3,000 g &gt; 2,800 g', line: '3,000 is more than 2,800. <b>3 kg is more</b>.' }]);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Change the feet to inches first.', false]; PV.ask(sc, cmp('ft', 4, 45, false), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Change the feet to inches first.', false]; PV.ask(sc, cmp('ft', 4, 45, false, { guide: true }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Big to small: <em>multiply, then add</em>.', pic: U3.END ? U3.END.pic : '/pics/g3-kiddush-kitchen-wide.webp', alt: 'A shul kitchen with an empty wooden counter in front: a man fills an urn, two boys bring a water pitcher and a bag of pretzels', title: 'Ready for the kiddush', home: 'Measure a table in feet and inches. Change it to inches.' }, box);

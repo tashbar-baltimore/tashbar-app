@@ -1,0 +1,74 @@
+{
+  "reviewer": "fresh (did not write these lessons)",
+  "date": "2026-12-21",
+  "build": "cb2f2680d",
+  "method": "Read plot5.js, neg5.js, ang5.js, g4.js and Sky Bridges EX7.PL/NG/AN line by line; worked every item maker by hand over its whole range (plot5 data(): unique mode, odd count, median never the mode or the line's middle; neg5 show/drop/rise/colder/apart/naftali incl. the n===0 bump; ang5 deg() 20-160 not 90, both protractor rows, join/part/eli; all 24+18+24 fixed game cards). Ran the robot at 1366x768 all right and 390x844 with misses, and again with G2FAILB=1 (reteach path); looked at hook, warm-up, every Watch me, every Together, practice, check, Look again, reteach and Done at both sizes, plus full-size crops of the plot board, thermometer and protractor.",
+  "lessons": {
+    "g4-math/plot5": {
+      "scores": { "1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 3, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 4, "pair": 3, "words": 4 },
+      "wrongAnswers": 0,
+      "why": {
+        "2 builds on": "Names bar graphs (Level 3); the warm-up (middle of 5 numbers) fits the median but nothing reviews reading a graph.",
+        "3 proven order": "Watch me 2 teaches mode AND range in one demo before he touches either (1b: one way at a time).",
+        "4 every tap thinks": "Median buttons work before any crossing off, so the taught move is optional; in 'taller' the board counts the X's for him.",
+        "5 words a weak reader gets": "'mode, median, range' named on Today before any meaning; demo lines '6. 7.', '7.', '5.' are bare numbers.",
+        "6 How to do it": "Look again shows 'Put one X for each seedling. undefined' (make item has no answer value).",
+        "8 pictures": "Board on the garden bed is clear at 1366; at 390 the X's and tick numbers are ~6px and the columns are hard to tap. Done shows an empty bed under 'Our seedling plot'.",
+        "feel": "Real moves on a real plot; five ideas in one lesson is a lot.",
+        "pair": "EX7.PL uses only 5 heights, already sorted, as text: no plot, no making, no crossing off, no bigger sets; cards do not climb.",
+        "words": "See 5."
+      },
+      "mustFix": [
+        "Check -> Look again (after a failed check): make item shows 'undefined' as its answer. Give I.make an n (e.g. 'all X's placed') or skip the answer text for it."
+      ],
+      "shouldFix": [
+        "taller: tapping an empty column to the right of v (count 0) marks the answer wrong though the count is right; ignore empty columns or compare counts.",
+        "median: keep the median buttons off until one X is left (or until he crosses at least once) so the crossing is the move.",
+        "Dovid check item: his answer (5½) is not among the choices, so the head-on mistake is never really tested; show his claim as a choice or ask 'Is Dovid right?'.",
+        "Split Watch me 2 into mode, then Together, then range.",
+        "Reteach always reteaches the median even when he missed make/taller/range.",
+        "390px: enlarge the board (it is ~230px wide).",
+        "Game PL: add plot-shaped or unsorted lists of 7-11 values in the lesson's range and a climb (sorted 5 -> unsorted 7 -> 9-11)."
+      ]
+    },
+    "g4-math/neg5": {
+      "scores": { "1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 5, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 3, "9 frum, warm, kosher": 5, "feel": 4, "pair": 4 , "words": 5 },
+      "wrongAnswers": 0,
+      "why": {
+        "2 builds on": "Names number lines (Level 3); warm-up is plain addition of two ups, fair for 'how far'.",
+        "4 every tap thinks": "The red readout under the thermometer prints the temperature, so 'Show -4 deg' (check item 6) is passed by pressing the down arrow until it reads -4 deg, with no reading of the thermometer.",
+        "8 pictures": "Thermometer is ~8px per degree at 1366 and illegible at 390; 'apart' needs exact taps on 0 and on the target; colder marks overlap when the two temperatures are 1-2 degrees apart (about 1 draw in 4 of colder(true)).",
+        "feel": "Good scene and moves; the readout makes 'show' a matching task.",
+        "pair": "NG matches up, minus-to-minus, drop and colder with lesson numbers, but as text only (no thermometer) and with little climb."
+      },
+      "mustFix": [],
+      "shouldFix": [
+        "Hide the degree readout in 'show' (and in the check), or show it only after That's it, so he reads the thermometer.",
+        "apart: accept a tap within 1 degree of 0 / the target (snap), or make 0 and the target buttons.",
+        "colder: draw the two marks so they never overlap (pairs at least 3 apart, or offset the labels).",
+        "390px: the thermometer labels are unreadable; enlarge it on phones.",
+        "Look again prints ASCII '-4' / '-13' instead of the minus sign used everywhere else.",
+        "Reteach always teaches 'colder' even when he missed a drop or 'how far'."
+      ]
+    },
+    "g4-math/ang5": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 4, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 4, "pair": 3, "words": 4 },
+      "wrongAnswers": 0,
+      "why": {
+        "4 every tap thinks": "In 'make', the readout (#a5v) prints the angle measured from the correct 0, so he presses the arrows until it says 110 deg; he never chooses a row, and the lesson's mistake (wrong row) cannot happen in make, in the Together, the practice or the check.",
+        "5 words a weak reader gets": "'the bottom ray' is used before it is shown which ray that is; 'Count up that row to the red ray' is clear.",
+        "8 pictures": "Protractor is clear at 1366 but labelled only every 30 (he counts 10s between); small at 390.",
+        "feel": "Measure is a real protractor skill; make is weakened by the readout.",
+        "pair": "EX7.AN gives both row numbers in words ('points at 40 inside and 140 outside') so he only matches the word inside/outside; no protractor and no make; parts cards are fine."
+      },
+      "mustFix": [
+        "make (we2, practice 'Make it', check items 2 and 5): remove the live degree readout (or show the number the ray points at on the row he chose), so making the angle needs reading the right row."
+      ],
+      "shouldFix": [
+        "Label the protractor every 10 or at least every 30 on both rows at a size readable at 390px.",
+        "Game AN: show a protractor picture, or give only the ray's position, so the row must be read; add a make round.",
+        "Reteach always teaches measure, even when he missed a part/make question."
+      ]
+    }
+  }
+}
