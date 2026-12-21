@@ -281,7 +281,7 @@
       var bxs = '<div class="spboxes' + (SCN.at ? ' pv-onboxes' : '') + '" id="tb">' + t.parts.map(function () { return '<span class="spbox' + (SCN.at && t.parts.some(function (q) { return q.length > 2; }) ? ' chunk' : '') + '"></span>'; }).join('') + '</div>';
       PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(t.title) + (SCN.at ? '' : bxs) + '<ol class="demo" id="dmo"></ol>');
       var host = SCN.at && document.getElementById('pvspots');   /* on the scene (1b: "the picture is the math"): the parts go onto the sign he will write on */
-      if (host) host.innerHTML = '<div class="pv-onsc" style="left:' + SCN.at.x + '%;top:' + SCN.at.y + '%;width:' + (SCN.at.w || 40) + '%">' + bxs + '</div>';
+      if (host) { host.innerHTML = '<div class="pv-onsc" style="left:' + SCN.at.x + '%;top:' + SCN.at.y + '%;width:' + (SCN.at.w || 40) + '%">' + bxs + '</div>'; if (PV.keepIn) PV.keepIn(host); }
       else if (SCN.at) document.getElementById('dmo').insertAdjacentHTML('beforebegin', bxs.replace(' pv-onboxes', ''));
       var k = 0, step = function () { var bx = PV.$$('#tb .spbox'), ol = document.getElementById('dmo'); if (!ol) return;
         if (k >= t.notes.length) { for (var r = k; r < bx.length; r++) { bx[r].textContent = t.parts[r]; bx[r].classList.add('on'); }

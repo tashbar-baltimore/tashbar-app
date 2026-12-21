@@ -327,6 +327,15 @@
   /* "Watch me" in the scene (HoS 2026-12-20, the Why? lesson shape: "This one is MY turn. Just watch me."): it plays by itself, one short
      line at a time, the pieces moving in the picture; it.end names the button after it (e.g. 'Your turn! I will help'). it.tap: true keeps
      the old "Show me" tap before it plays. */
+  /* keep the boxes drawn on the scene inside the picture: on a phone, part boxes can grow wider than their spot and run off an edge */
+  PV.keepIn = function (host) {
+    var el = host && host.querySelector('.pv-onsc'); if (!el) return;
+    var fit = function () { el.style.marginLeft = '0px'; var pr = host.getBoundingClientRect(), bx = el.querySelectorAll('.spbox'), a = (bx[0] || el).getBoundingClientRect(), b = (bx[bx.length - 1] || el).getBoundingClientRect(), r = { left: a.left, right: b.right, width: b.right - a.left }, d = 0;
+      if (r.width > pr.width - 8) d = (pr.left + pr.width / 2) - (r.left + r.width / 2);
+      else if (r.left < pr.left + 4) d = pr.left + 4 - r.left; else if (r.right > pr.right - 4) d = pr.right - 4 - r.right;
+      if (d) el.style.marginLeft = (d * 2) + 'px'; };   /* translate(-50%) halves a margin-left shift, so move by 2d */
+    fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); [].forEach.call(el.querySelectorAll('.spbox'), function (b) { ro.observe(b); }); }
+  };
   PV.sceneDemo = function (sc, title, it, steps, done) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
     var st = { n: it.a, gone: {}, tap: '' }, k = 0; PV.scenePieces(it, st);
@@ -1154,7 +1163,7 @@
          scene (the sign, the jar's label, the door), so he writes the word onto the place where it belongs; tiles stay beside it. */
       var onSc = null, boxH = function () { return '<div class="spboxes' + (onSc ? ' pv-onboxes' : '') + '">' + Array.apply(null, Array(nbNow())).map(function (c, i) { return fx[i] != null ? '<button class="spbox on given' + (it.parts ? ' chunk' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + fx[i] + '</button>' : '<button class="spbox' + (it.chunk || it.parts ? ' chunk' : '') + (grow ? ' grow' : '') + (sx[i] == null && grow ? ' next' : '') + (sx[i] != null ? ' on' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + (sx[i] != null ? tl[sx[i]] : '') + '</button>'; }).join('') + '</div>'; };
       var drawSp = function () {
-        if (onSc) onSc.innerHTML = '<div class="pv-onsc" style="left:' + it.at.x + '%;top:' + it.at.y + '%;width:' + (it.at.w || 40) + '%">' + boxH() + '</div>';
+        if (onSc) { onSc.innerHTML = '<div class="pv-onsc" style="left:' + it.at.x + '%;top:' + it.at.y + '%;width:' + (it.at.w || 40) + '%">' + boxH() + '</div>'; PV.keepIn(onSc); }
         $('#spw').innerHTML = '<div class="sphear"><button class="trade" id="sph">🔊 Hear it</button></div>' + (onSc ? '' : boxH()) +
           '<div class="sptiles">' + tl.map(function (t, i) { return '<button class="sptile' + (it.chunk ? ' chunk' : '') + '" data-st="' + i + '"' + (sx.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
           '<div style="text-align:right"><button class="trade" id="spk" style="font-size:22px;padding:12px 26px">Check</button></div>';
