@@ -165,6 +165,7 @@
     if (k === 'loud') return loudSay(d[1]).replace(/\.$/, ',') + ' means ' + a + '.';
     if (k === 'oc') return d[1] + ' is ' + a + '.';
     if (k === 'split' && String(d[1]).charAt(0) === '#') return a + ' has ' + d[1].slice(1) + (d[1] === '#1' ? ' beat.' : ' beats.');
+    if (k === 'split' && teamLv(it.lv) && teamsOf(d[1]).length) { var tq = teamsOf(d[1]); return d[1] + ' splits ' + a.replace('-', ', ') + '. ' + (tq.length > 1 ? 'Each team stays together.' : 'The team stays together.'); }   /* G3U27: said aloud, so no letter pairs (a voice reads ai as eye); the card below shows them */
     if (k === 'split') return d[1] + ' splits ' + a.replace('-', ', ') + '.';
     if (k === 'sort') { var TS2 = WSL[it.lv] && WSL[it.lv].tapSay; return d[1] + ': ' + (TS2 && TS2[a] ? TS2[a].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : String(a).replace(/\//g, ' or ')) + '.'; }   /* a slash is never read aloud */   /* J4: the pile in the lesson's words, never a short label read aloud */
     if (k === 'find') return a + ' ' + findTail(it) + '.';
@@ -316,7 +317,7 @@
     if (k === 'oo') return { steps: ['Say ' + w + '.', 'Does oo sound like moon?', 'Or like book?'], example: 'food: like moon.' };
     if (k === 'loud') return { steps: ['Say it with the loud part in capitals.', 'Which meaning goes with it?', 'First part loud: often a thing. Last part loud: often an action.'], example: 'DES-ert: a sandy place. de-SERT: to leave.' };
     if (k === 'oc') return { steps: ['Look at the end of ' + w + '.', 'Ends with a vowel? It is open. The vowel says its name.', 'Ends with a consonant? It is closed.'], example: 'go: open. got: closed.' };
-    if (k === 'split' && teamLv(it.lv)) return { steps: ['Find the team: two vowels together (ea, ai, oa, oo), or a vowel and r.', 'The team stays together. Never cut inside it.', 'Cut around the team.'], example: 'rain-bow: ai stays whole.' };   /* G3U27: the lesson's rule; rainbow is not one of the gates */
+    if (k === 'split' && teamLv(it.lv)) return { steps: ['Find the team: two vowels side by side, or a vowel and r.', 'The team stays together. Never cut inside it.', 'Cut around the team.'], example: 'rain-bow: ai stays whole.' };   /* G3U27: the lesson's rule; rainbow is not one of the gates */
     if (k === 'split') return String(d[1]).charAt(0) === '#' ? { steps: ['Find the vowels.', 'Each beat has one vowel.', 'Clap each word. Count the claps.'], example: 'ba-na-na: 3 claps.' }
       : { steps: ['Find the vowels. Each beat has one vowel.', 'Two consonants between them? Split between the two: rab-bit.', 'Only one? Try after the vowel, so it says its name: ti-ger. Not a word? Split after the consonant: cam-el.'], example: 'rab-bit, ti-ger, cam-el.' };
     var wex = (WSL[it.lv] && WSL[it.lv].example) || '';
