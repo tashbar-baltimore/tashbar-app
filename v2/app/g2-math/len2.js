@@ -34,8 +34,9 @@
     { name: 'How much longer', n: 2, gen: function (k) { return k ? I.longer() : I.match(); } },
     { name: 'Not at 0', n: 2, gen: function (k) { return k ? I.match() : I.off(); } }
   ];
+  var prev1 = null;   /* a new check never starts with the question the last one started with */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.zero(), I.match(), I.oops(), I.off(), I.cut(), I.longer()];
-      ks = set.map(function (x) { return x.short.replace(/^\D+/, ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+      ks = set.map(function (x) { return x.short.replace(/^\D+/, ''); }); } while (++t < 60 && (ks.some(function (x, i) { return ks.indexOf(x) !== i; }) || set[0].short === prev1)); prev1 = set[0].short; return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: measure in centimeters.') + '<p class="hline">A centimeter is small. This ribbon is 9 cm.</p>'); M2.rule(one(1, 9, 1, 9)); PV.next('Let\'s start');
@@ -65,5 +66,5 @@
       PV.ask(sc, { kind: 'pad', n: a - b, max: 2, say: 'How many hops from ' + b + ' to ' + a + '?', show: sh, keepDraw: dr, short: 'hops ' + b, why: '<b>' + (a - b) + '</b> hops: red is ' + (a - b) + ' cm longer.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: M2.SCENE, reteach: reteach, grower: { label: 'Ribbons', slots: 20 }, id: 'g2-len2', game: { game: 'market', skill: 'MKT.CM.L03' },
-    skill: 'I can measure in centimeters and find how much longer.', builds: 'len1: measure in inches', screens: S }); });
+    skill: 'I can measure in centimeters. How much longer?', builds: 'len1: measure in inches', screens: S }); });
 })();

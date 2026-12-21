@@ -46,8 +46,16 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 - **Art placed (2026-12-21):** L23-FACTS-1b (fact1, fact2: planks moved to the rails, x 16.8 + c * 5.6, y 31 and 53, size 5.8), L23-SUKKAH (floor3.js: scene, MAT, BOARD), L23-UNITS (u3.js: scene; unit picture beside each big bar; full /pics/ paths, because the site build copies only pictures written out in full). Catalog rows say where used.
 - **Student-page test of claude/v2-all 3f641e74b:** robot (it builds the 2.0 site and plays the pages) at 1366 and 390 with misses: fact1, fact2, money1, money2, len1, len2, time1, pv1-4, word1, word2, unit3, meas3a, per3 reach Done; money2's check was wider than 390 (count-up line), fixed in the cap1 commit.
 
+- **Market Street review round 1 (`l23-g2-market-fresh.json`, 2026-12-21): NOT ready, no wrong answers** (feel/pair: money1 4/4, money2 4/4, len1 3/3, len2 3/4, time1 3/4, cap1 3/2). Every must-fix done the same day:
+  - Rulers too small: new on-scene ruler in mkt2.js (M2.rule draws it on the counter, sized to the item; M2.measure slide then tap the end, or start>0 then type; M2.cut; M2.longer). len1 and len2 use only these now (no rmeas/rcut/M2.ruler), demos are M2.rule steps. len1 teaches "how much longer" (teach3/we3, level 3), its check has no slider question it cannot do.
+  - money1 words: "the coin worth the most first" (not "biggest", the dime is the smallest coin); reteach says "3 pennies". money2 decoy now plainly wrong.
+  - time1: the shop clock (M2.clk, M2.setclock): pick a hand, tap a number; the long hand steps there by 5s and the minutes are counted. Demos move the hands. Ring in step 1 only, then gone. New third way "minutes later" (teach3/we3, level 3, check).
+  - cap1: the game's own glass, bottle and pitcher pictures (U3.PIC in u3.js, used by cap1 only); light or heavy taught (teach3/we3, M2.weigh: each thing into the light basket, ounces or grams, or the heavy one, pounds or kilograms, the game's own pictures); "the big jug", not "urn".
+  - Skill lines 8 words or fewer. A new check never starts with the last check's first question (the robot saw a 1-in-16 repeat).
+  - All six: robot G2FAILB=1 reaches Done at 1366 and 390, mistakes 0, audit ok (commits e3b3fd818, c7e711563, a66bff6e5, f13f00f43).
+
 ## Next step (exact)
-1. Fresh review of money1, money2, len1, len2, time1, cap1 (a reviewer that did not write them; write `docs/v2-gallery/reviews/l23-g2-market-fresh.json`, then point audit.py at it like the other l23 reviews); fix its must-fix items.
+1. Round 2 fresh review of money1, money2, len1, len2, time1, cap1 (add a `round2` part to `docs/v2-gallery/reviews/l23-g2-market-fresh.json`); fix what it finds. Also the word1/word2 round 3 confirm.
 2. data1 (bar graph: game MKT.STAT.L03) and geo1 (quadrilaterals: MKT.GEO.L03) on mkt2.js; then frac1 (bakery, BAKE.FRAC.L02); then g3 dec3, est1, est2, frac3b-e, geo3, mul3, rem3, word3 (not col3, frac3a, pv10k: P3).
 3. Art still to come: L45-BAKE (tray3). J2-PV pictures (P2) belong to the P2 taker now.
 

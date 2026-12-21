@@ -20,7 +20,7 @@
     /* the usual mistake: 100 - 65 done digit by digit */
     oops: function () { var p; do { p = R(2, 9) * 10 + R(1, 9); } while (SEEN.indexOf(p) >= 0); var bad = (10 - Math.floor(p / 10)) * 10 + (p % 10), nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
       return { kind: 'pick', say: 'It costs ' + p + '¢. ' + nm + ' gives ' + bad + '¢ change. What went wrong?', keepDraw: function () { M2.coins({ left: [], till: M2.up(p), label: 'the price: ' + p + '¢', tillLabel: 'the change', run: M2.run(M2.up(p), p) + '¢' }); },
-        opts: ['He did not count up. ' + p + ' + ' + bad + ' is not 100.', 'He gave ' + (100 - p) + '¢. That is right.', 'He counted up from ' + bad + ' to 100.'], right: 0, n: 'count up', short: 'oops ' + p,
+        opts: ['He did not count up. ' + p + ' + ' + bad + ' is not 100.', 'He thinks a dollar is 10¢. Change: ' + (10 - p % 10) + '¢.', 'He counted up from ' + bad + ' to 100.'], right: 0, n: 'count up', short: 'oops ' + p,
         why: 'Count up from ' + p + ' to 100: ' + M2.run(M2.up(p), p) + '. <b>' + (100 - p) + '¢</b>, not ' + bad + '¢.' }; }
   };
   var LEVELS = [
@@ -28,8 +28,9 @@
     { name: 'Pennies first', n: 2, gen: function () { return I.any(); } },
     { name: 'Any price', n: 2, gen: function (k) { return k ? I.any() : I.by5(); } }
   ];
+  var prev1 = null;   /* a new check never starts with the question the last one started with */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.by5(), I.any(), I.oops(), I.any(), I.by5(), I.any()];
-      ks = set.map(function (x) { return x.short.replace(/\D+/, ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+      ks = set.map(function (x) { return x.short.replace(/\D+/, ''); }); } while (++t < 60 && (ks.some(function (x, i) { return ks.indexOf(x) !== i; }) || set[0].short === prev1)); prev1 = set[0].short; return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: give change from $1.') + '<p class="hline">It costs 65¢. Count up: 70, 80, 90, 100.</p>');
@@ -60,5 +61,5 @@
       PV.ask(sc, { kind: 'pad', n: 100 - p, max: 3, say: 'From ' + p + ' to 100. How far?', show: line, short: 'hop ' + p, why: up.map(function (c) { return CV[c]; }).join(' + ') + ' = <b>' + (100 - p) + '</b>.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: M2.SCENE, reteach: reteach, grower: { label: 'Coins', slots: 20 }, id: 'g2-money2', game: { game: 'market', skill: 'MKT.CHANGE.L03' },
-    skill: 'I can give change from a dollar by counting up.', builds: 'money1: count coins', screens: S }); });
+    skill: 'I can count up to give change.', builds: 'money1: count coins', screens: S }); });
 })();

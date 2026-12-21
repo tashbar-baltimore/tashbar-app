@@ -29,8 +29,9 @@
     { name: 'Quarters', n: 2, gen: function () { return I.count(true); } },
     { name: 'Pay', n: 2, gen: function (k) { return k ? I.pay() : I.count(true); } }
   ];
+  var prev1 = null;   /* a new check never starts with the question the last one started with */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.count(false), I.count(true), I.oops(), I.pay(), I.count(true), I.pay()];
-      ks = set.map(function (x) { return x.short.replace(/\D+/, ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+      ks = set.map(function (x) { return x.short.replace(/\D+/, ''); }); } while (++t < 60 && (ks.some(function (x, i) { return ks.indexOf(x) !== i; }) || set[0].short === prev1)); prev1 = set[0].short; return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: count the coins in the till.') + '<p class="hline">A quarter, a dime, a nickel: 40¢.</p>');
@@ -65,5 +66,5 @@
       PV.ask(sc, { kind: 'pad', n: n, max: 3, say: 'How much money in all?', show: '<ul class="steps">' + rows + '</ul>', short: 'groups ' + n, keepDraw: function () { M2.coins({ left: [], till: M2.sort(cs) }); }, why: M2.run(cs) + '. <b>' + n + '¢</b>.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: M2.SCENE, reteach: reteach, grower: { label: 'Coins', slots: 20 }, id: 'g2-money1', game: { game: 'market', skill: 'MKT.MONEY.L03' },
-    skill: 'I can count coins: quarters, dimes, nickels and pennies.', builds: 'Grade 1 coins, counting by 5s and 10s', screens: S }); });
+    skill: 'I can count quarters, dimes, nickels and pennies.', builds: 'Grade 1 coins, counting by 5s and 10s', screens: S }); });
 })();

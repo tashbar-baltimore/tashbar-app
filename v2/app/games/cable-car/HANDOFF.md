@@ -86,3 +86,5 @@ hide, so he multiplies instead of adding on; a miss puts the right number in the
 - Preview page of tonight's screens (both games, version 1b07f502e): https://claude.ai/artifact/SSiCwzzYeTHuVAwm5hemgz
 - 10:45: rev3 7 DONE for units stops: on every second stop, job 3 is "Someone needs help!": a man at the stand asks for the same kind of job.
 - Still open, in rev3.s order: 8 keepsakes and 9 recorded Rebbe lines (order GAME-MEAS-2, TO SEND); 10 compare jobs on a balance or a strip (needs cc-balance from GAME-MEAS-2); the shared banner covers the start of the question for about 2 s at 1366 (stage owner); the "then add N" line could wait until the first miss.
+
+- 2026-12-21 15:40: recorded voices are not made yet ("another few days"). Item 9 (Rebbe's recorded lines) WAITS on the voices; until then the device voice reads them. Nothing to order.
