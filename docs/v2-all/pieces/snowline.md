@@ -56,3 +56,7 @@ Fixed by 1G (2026-12-16, SNOW-2-FIX2): 1 race on world time (W.clock; test holds
 
 ## Re-review SNOW-2-FIX3 (2L, session_012aQwm39Dp3x5v1Hp8qA3vY, 2026-12-16): fixes pass; look waits on art
 File `docs/v2-gallery/reviews/snowline-2l-fix3.json`. Race bar: two lanes, sled above and boy below, side by side at the start; Big air is one short line on a phone. Test 10 ok, 0 fail. Left: (1) the painted slope when SNOW2-PICS-2 arrives; (2) small: the 'Final stretch' label lies across both lanes, so at the finish the sled or boy rides over it: move it above the track or outside the lanes.
+
+## WS7: the game half of Word Study (session_01BjtXCRejRF6GSzUycpfPpn, 2026-12-21): DONE
+One level per Word Study lesson (Levels 2, 4-8; 149 levels, matched in half.js); the same mistake twice opens the teach card, and from a lesson "Learn it again" asks the lesson to teach again (half.js reteach); earlier units come back at 2 and 4 weeks; a challenge race per slope; rocks and snow drifts as obstacles; spelling-choice lessons (ance/ence, ou/ow, less/ness) are mostly spelling gates that differ only in the taught part. Six fresh reviews (`reviews/snowline-ws7-rev1..6.md`); review 6: all 4, no MUST. Open SMALLs: review 6 items 3-4. Next: Level 3 when WS3's lessons are listed.
+
