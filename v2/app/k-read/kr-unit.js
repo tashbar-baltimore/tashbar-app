@@ -103,7 +103,8 @@
     '.krbx{gap:4px}.krbx i{display:inline-grid;place-items:center;width:clamp(22px,3vw,38px);height:clamp(22px,3vw,38px);border:3px solid #2c3e66;border-radius:6px;background:#fff;font:800 clamp(16px,2.4vw,28px)/1 Andika,system-ui,sans-serif;font-style:normal;color:#b5321b}' +
     '.pv-onbin>b .krbin img{max-height:clamp(30px,4.4vw,58px)}.pv-onbin>b .krbig img{max-height:none}' +
     '.krbig img{width:clamp(56px,7vw,100px)!important;height:clamp(56px,7vw,100px)!important;object-fit:contain}' +
-    '.krsent{font:800 clamp(24px,3.4vw,40px)/1.2 Andika,system-ui,sans-serif;text-align:center;margin:4px 0}.krw .krwd{display:block;text-align:center}' +
+    '.krsent{font:800 clamp(24px,3.4vw,40px)/1.2 Andika,system-ui,sans-serif;text-align:center;margin:4px 0}'+
+    '.krrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0}.krw .krst .krrow img{width:clamp(48px,5.2vw,72px);height:clamp(48px,5.2vw,72px)}.krw .krst .krrow b.krsent{display:inline;text-align:left;font-size:clamp(26px,3.2vw,44px)}.krw .krwd{display:block;text-align:center}' +
     '.krclap{font-size:clamp(18px,2.6vw,30px);letter-spacing:2px;color:#b5321b}' +
     '.krw{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}.krw .krst{opacity:.15;transition:opacity .3s}.krw .krst.on{opacity:1}' +
     '.krw .krst img{width:clamp(80px,13vw,140px);height:clamp(80px,13vw,140px);object-fit:contain}.krw .krst b{display:block;text-align:center;font:800 clamp(40px,7vw,80px)/1.1 Andika,system-ui,sans-serif;color:#b5321b}';
@@ -374,7 +375,7 @@
       sent: [{ title: 'Watch me read a sentence.', steps: [{ html: wd('I see cats.'), line: 'I see cats.' }, { html: pc('cats'), line: 'It starts with a big letter. It ends with a dot.' }] }],
       nameact: [{ title: 'Watch me. Things, and things you do.', steps: [{ html: pc('cat') + wd('cat'), line: 'Cat. A cat is a thing.' }, { html: pc('jumping') + wd('jump'), line: 'Jump. Jump is something you do.' }] }],
       digraph: [{ title: 'Watch me. Two letters, one sound.', steps: [{ html: wd('sh') + pc('shell'), line: 'Shell. s and h say shh.' }, { html: wd('ch') + pc('chair'), line: 'Chair. c and h say ch.' }, { html: wd('th') + pc('thumb'), line: 'Thumb. t and h say th.' }] }],
-      story: [{ title: 'Watch me. Listen, then read.', steps: (STORY || []).slice(0, 3).map(function (t) { return { html: pc(t[1]) + '<b class="krsent">' + t[0] + '</b>', line: t[0] }; }) }],
+      story: [{ title: 'Watch me. Listen, then read.', steps: (STORY || []).slice(0, 3).map(function (t) { return { html: '<div class="krrow">' + pc(t[1]) + '<b class="krsent">' + t[0] + '</b></div>', line: t[0] }; }) }],   /* review 6: picture beside its sentence, so all three fit at 1366x768 */
       parts: [{ title: 'Watch me. A long word has parts.', steps: [{ html: pc('sunset'), line: 'Sunset.' }, { html: wd('sun'), line: 'Sun.' }, { html: wd('set'), line: 'Set.' }, { html: wd('sunset'), line: 'Sun, set. Sunset!' }] },
         { title: 'Watch me read one.', steps: [{ html: wd('nap'), line: 'Nap.' }, { html: wd('kin'), line: 'Kin.' }, { html: wd('napkin') + pc('napkin'), line: 'Nap, kin. Napkin!' }] }],
       ends: [{ title: 'Watch me. An end changes the word.', steps: [{ html: pc('cat') + wd('cat'), line: 'Cat. One cat.' }, { html: pc('cats') + wd('cats'), line: 'Cats. Add s: more than one.' }] },
