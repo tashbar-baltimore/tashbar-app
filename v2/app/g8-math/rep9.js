@@ -175,7 +175,7 @@
     G4.worked(sc, 'A digit <em>before</em> the repeat.', [Bs('x = 0.1666...'), Bs('10x = 1.666...'), Bs('100x = 16.666...'), Bs('90x = 15'), Bs('x = 15/90 = 1/6')],
       ['Call it x.', 'Times 10.', 'Times 100. The 6s line up.', 'Take away: the 6s are gone.', 'Divide, then simplify: 1/6.'], 'Line up the repeats, then take away.');
   } });
-  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times 10, times 100, take away. Then simplify.', true]; PV.ask(sc, I.mixed(), 'learn', PV.go); } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times 10 until the repeats line up. Take away. Then simplify.', true]; PV.ask(sc, I.mixed(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'One digit repeats: over 9. Two digits repeat: <em>over 99</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'Your boards', home: 'Divide 1 by 7 by hand. When does it repeat?' }, bx);

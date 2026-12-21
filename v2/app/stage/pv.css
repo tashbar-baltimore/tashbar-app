@@ -579,5 +579,5 @@ button.pv-pcell:hover,button.pv-pcell:focus{background:#ffe7a8}
 button.pv-tlb{cursor:pointer}
 button.pv-tlb:hover,button.pv-tlb:focus{background:#ffe7a8}
 .pv-tlb.on{background:#ffd24a;border-color:#ff8f00}
-.pv-ledger{position:absolute;left:52%;width:17%;text-align:center;font:800 clamp(11px,1.6vw,19px)/1.1 system-ui,sans-serif;color:#1d3d6b;pointer-events:none}
+.pv-ledger{position:absolute;left:52%;width:17%;text-align:center;font:800 clamp(8px,1.6vw,19px)/1.15 system-ui,sans-serif;color:#1d3d6b;pointer-events:none}
 .pv-vlab.big{font-size:clamp(12px,1.8vw,20px)}

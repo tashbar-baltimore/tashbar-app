@@ -135,7 +135,7 @@
       { line: 'x &lt; −1: smaller numbers. The arrow goes left.', op: '<', a: -1, lo: -6 },
       { line: 'At least: ≥. At most: ≤.', op: '≤', a: -1, lo: -6 }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the number. Tap it again to fill it. Then pick the arrow.', false]; PV.ask(sc, I.draw(), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the number. Tap it again to fill it. Then tap Smaller or Bigger.', false]; PV.ask(sc, I.draw(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: four quadrants', run: function (sc) {
     /* watch: walk from the middle of the yard to (−2, 3), then the four quadrants */
     var steps = [{ line: 'Start in the middle: (0, 0).', path: [[0, 0]] }, { line: 'Across first: 2 left. That is −2.', path: [[0, 0], [-2, 0]] },

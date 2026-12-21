@@ -42,11 +42,11 @@
     for (var i = 0; i < o.pk; i++) { var c = i % 3, r = Math.floor(i / 3);
       h += '<img src="' + COIN + '" alt="" style="position:absolute;left:' + (33 + c * 5.6) + '%;top:' + (57 + r * 9) + '%;width:5.2%;pointer-events:none">'; }
     h += lab(40.5, 50, o.pk ? 'One year: ' + M(o.pk * o.d) : 'One year: $0');
-    (o.ledger || []).forEach(function (l, k) { h += '<div class="pv-ledger" style="top:' + (55 + k * 6) + '%">' + l + '</div>'; });
+    if ((o.ledger || []).length) h += '<div class="pv-ledger" style="top:54%">' + o.ledger.join('<br>') + '</div>';
     if (o.timeline !== false) { h += '<div style="position:absolute;left:' + TX(0.5) + '%;width:' + (TX(5) - TX(0.5)) + '%;top:89.4%;height:1.2%;background:#5a3308;border-radius:4px;pointer-events:none"></div>';
       TL.forEach(function (t) { var whole = t % 1 === 0, cls = 'pv-tlb' + (whole ? '' : ' hf') + (o.at === t ? ' on' : '');
         h += o.tap ? '<button class="' + cls + '" data-tl="' + t + '" aria-label="' + yrsH(t) + '" style="left:' + TX(t) + '%">' + half(t) + '</button>' : '<div class="' + cls + '" style="left:' + TX(t) + '%">' + half(t) + '</div>'; });
-      h += lab(50, 82.5, 'years'); }
+      h += lab(TX(0.5), 79, 'years'); }
     var e = $('#pvspots'); if (e) e.innerHTML = h; };
   /* an account whose one-year interest is k stacks of $d (2 to 6 stacks); even: the half year is whole dollars too */
   var DS = [5, 10, 20, 50];
@@ -73,7 +73,7 @@
         var ok = pk === a.k && at === t;
         finish(ok, M(pk * a.d * at), $('#ysk'), (ok ? '' : pk !== a.k ? 'One year is ' + a.r + '% of ' + M(a.p) + '. ' : mo ? mo + ' months is ' + half(t) + ' years. ' : 'How many years? ') + it.why); };
       draw(); };
-    it.auto = function (wrong) { for (var i = 0; i < a.k + (wrong ? 1 : 0); i++) $('#ysp').click(); $('[data-tl="' + t + '"]').click(); $('#ysk').click(); };
+    it.auto = function (wrong) { for (var i = 0; i < a.k + (wrong ? (a.k < 6 ? 1 : -1) : 0); i++) $('#ysp').click(); $('[data-tl="' + t + '"]').click(); $('#ysk').click(); };
     return it; };
   /* the act: how long until it has earned G? he builds one year, then taps the year it reaches G */
   var goalAct = function (o) { o = o || {}; var a = acct2(false), t = R(2, 5), G = a.y * t;
@@ -133,7 +133,7 @@
     { name: 'Level 2: how long', n: 2, gen: function (k) { return [I.stack, I.goal][k](); } },
     { name: 'Level 3: months', n: 2, gen: function (k) { return [I.goal, I.stackM][k](); } }
   ];
-  var checkSet = function () { return [I.stack(), I.tot(), I.goal(), I.rate(), I.stackM(), I.goal()]; };
+  var checkSet = function () { return [I.stack(), I.tot(), I.goal(), I.tot(), I.stackM(), I.goal()]; };
   /* "Watch me" at the counter: each step { line, draw: function } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
@@ -156,6 +156,8 @@
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: interest', run: function (sc) {
     demo(sc, '<em>I = P × r × t</em>.', [
       { draw: function () { bank({ P: 400, d: 10, pk: 0, at: null }); }, line: '$400 in the jar. The bank pays 5% a year.' },
+      { draw: function () { bank({ P: 400, d: 10, pk: 0, at: null }); }, line: 'Interest: the money the bank adds. I is the interest.' },
+      { draw: function () { bank({ P: 400, d: 10, pk: 0, at: null }); }, line: 'P: the money in the jar. r: the percent a year. t: the years.' },
       { draw: function () { bank({ P: 400, d: 10, pk: 2, at: null }); }, line: 'One year: 5% of 400 = $20. Two $10 stacks.' },
       { draw: function () { bank({ P: 400, d: 10, pk: 2, at: 3, ledger: ['3 years', '$20 × 3', '= $60'] }); }, line: 'Three years: the same $20 each year.' },
       { draw: function () { bank({ P: 400, d: 10, pk: 2, at: 3, ledger: ['3 years', '$20 × 3', '= $60'] }); }, line: 'Interest: 20 × 3 = $60. Total: $460.' }]);
@@ -166,7 +168,7 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'The Torah\'s rule', run: function (sc) {
     G4.worked(sc, 'The Torah\'s rule: <em>ribbis</em>.', [Bs('No ribbis'), Bs('Heter iska')],
       ['A Jew may not charge a Jew interest. This is the issur of ribbis. Paying it is forbidden too.',
-       'A heter iska makes the loan a partnership. A rav sets it up. Then a profit is allowed. Ask a rav each time.'], 'No ribbis without a heter iska.');
+       'A rav can set up a heter iska. The lender then shares in the business. Then he may get more back. Ask a rav each time.'], 'No ribbis without a heter iska.');
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Interest, then add P.', true];
     PV.ask(sc, { kind: 'who', say: 'How much is in the account? Who\'s right?', show: tell('$500 at 4% a year for 2 years.'),
@@ -183,6 +185,6 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One year first. Then goal ÷ one year.', false]; PV.ask(sc, I.goal(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: '<em>I = P × r × t</em>. Total = P + I.', pic: PIC.scene, alt: PIC.alt, title: 'Moshe\'s savings', home: 'Ask a parent what rate a bank pays on savings.' }, bx);
+  G4.done(S, { say: '<em>I = P × r × t</em>. Total = P + I.', pic: PIC.scene, alt: PIC.alt, title: 'Moshe\'s savings', home: 'Ask a parent what percent a year a bank pays on savings.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.bank, alt: PIC.bankAlt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.ALG.L08.06', lv: 'SI' }, shufPicks: true, id: 'g7-int8', skill: 'I can find simple interest.', builds: 'Level 7: percent of change', grower: { label: 'Coins', slots: 24 }, screens: S }); });
 })();
