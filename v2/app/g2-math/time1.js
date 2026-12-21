@@ -25,7 +25,7 @@
       why: T(h, m) + ' and ' + add + ' more: count on by 5s. <b>' + T(h, m + add) + '</b>.' }); },
     read: function () { var t = time(1, 11); return { kind: 'tread', h: t[0], m: t[1], n: T(t[0], t[1]), say: 'What time is it?', short: 'read ' + T(t[0], t[1]), why: why(t[0], t[1]) }; },
     /* the usual mistake: the number the long hand is on, read as the minutes */
-    oops: function () { var t = time(2, 9), h = t[0], m = t[1], bad = T(h, m / 5), nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
+    oops: function () { var t; do { t = time(2, 9); } while (t[1] / 5 === t[0]); var h = t[0], m = t[1], bad = T(h, m / 5), nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
       return { kind: 'pick', say: nm + ' says it is ' + bad + '. What went wrong?', keepDraw: function () { M2.clk({ h: h, m: m }); },
         opts: ['The long hand on ' + m / 5 + ' is ' + m + ' minutes. ' + T(h, m) + '.', 'The short hand is the minutes. ' + T(m / 5, h * 5 % 60) + '.', 'He has to say the next hour. ' + T(h % 12 + 1, m / 5) + '.'], right: 0, n: 'count by 5s', short: 'oops ' + T(h, m),
         why: 'Count by 5s to the long hand: ' + m + ' minutes. <b>' + T(h, m) + '</b>, not ' + bad + '.' }; }

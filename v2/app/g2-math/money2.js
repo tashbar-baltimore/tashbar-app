@@ -18,7 +18,7 @@
     by5: function () { return change(price(true)); },
     any: function () { return change(price(false)); },
     /* the usual mistake: 100 - 65 done digit by digit */
-    oops: function () { var p; do { p = R(2, 9) * 10 + R(1, 9); } while (SEEN.indexOf(p) >= 0); var bad = (10 - Math.floor(p / 10)) * 10 + (p % 10), nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
+    oops: function () { var p; do { p = R(2, 8) * 10 + R(1, 9); } while (SEEN.indexOf(p) >= 0);   /* not 91-99: there the dollar-is-10 decoy gives the right change */ var bad = (10 - Math.floor(p / 10)) * 10 + (p % 10), nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
       return { kind: 'pick', say: 'It costs ' + p + '¢. ' + nm + ' gives ' + bad + '¢ change. What went wrong?', keepDraw: function () { M2.coins({ left: [], till: M2.up(p), label: 'the price: ' + p + '¢', tillLabel: 'the change', run: M2.run(M2.up(p), p) + '¢' }); },
         opts: ['He did not count up. ' + p + ' + ' + bad + ' is not 100.', 'He thinks a dollar is 10¢. Change: ' + (10 - p % 10) + '¢.', 'He counted up from ' + bad + ' to 100.'], right: 0, n: 'count up', short: 'oops ' + p,
         why: 'Count up from ' + p + ' to 100: ' + M2.run(M2.up(p), p) + '. <b>' + (100 - p) + '¢</b>, not ' + bad + '¢.' }; }

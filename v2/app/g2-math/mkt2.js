@@ -102,7 +102,7 @@
     return it; };
   /* THE RULER ON THE COUNTER (review 2026-12-21: the card's ruler was too small to read or tap). Drawn on the scene, sized to the item.
      o = { N (ruler length in units), cm, ro (where the ruler's 0 is, in units from the left), ribbons: [{ at, len, color }], tap (numbers are buttons), glow (a number), ok } */
-  M2.rule = function (o) { var ck = window.innerWidth < 600 && $('#m2ck'), h = ck || host(), W = ck ? Math.max(ck.clientWidth || 340, (o.N + 2.2) * 46 / .9) : (h.clientWidth || 600), H = ck ? 200 : (h.clientHeight || 340), N = o.N, x0 = W * .05, u = (W * .9) / (N + 2.2), ro = o.ro || 0;
+  M2.rule = function (o) { var ck = window.innerWidth < 600 && $('#m2ck'), h = ck || host(), W = ck ? (o.tap ? Math.max(ck.clientWidth || 340, (o.N + 2.2) * 34 / .9) : (ck.clientWidth || 340)) :   /* no number to tap: the whole ruler fits, both ends in view */ (h.clientWidth || 600), H = ck ? 200 : (h.clientHeight || 340), N = o.N, x0 = W * .05, u = (W * .9) / (N + 2.2), ro = o.ro || 0;
     var rx = x0 + ro * u, ry = H * .6, rh = Math.max(34, H * .26), out = '<div class="m2-back"></div>', fs = Math.max(12, Math.min(24, u * .5));
     (o.ribbons || []).forEach(function (r, i) { var y = H * .3 + i * H * .14; out += '<span class="m2-rib" style="left:' + (x0 + r.at * u) + 'px;top:' + y + 'px;width:' + (r.len * u) + 'px;height:' + (H * .1) + 'px;background:' + (r.color || '#c0392b') + '"></span>'; });
     if ((o.ribbons || [])[0]) out += '<span class="m2-start" style="left:' + (x0 + o.ribbons[0].at * u) + 'px;top:' + (H * .27) + 'px;height:' + (ry + rh - H * .27) + 'px"></span>';
@@ -112,7 +112,10 @@
       if (!o.cm) for (var q = 1; q < 4 && v < N; q++) out += '<span class="m2-tk" style="left:' + (lx + q * u / 4) + 'px;height:' + (rh * (q === 2 ? .26 : .16)) + 'px"></span>';
       out += '<' + (o.tap ? 'button' : 'span') + ' class="m2-num' + (o.glow === v ? ' glow' : '') + '" data-m2n="' + v + '" style="left:' + (lx - u / 2) + 'px;width:' + u + 'px;height:' + rh + 'px;font-size:' + fs + 'px">' + v + '</' + (o.tap ? 'button' : 'span') + '>'; }
     out += '<span class="m2-unit" style="font-size:' + Math.max(10, fs * .6) + 'px">' + (o.cm ? 'cm' : 'inches') + '</span></span>';
-    if (ck) { ck.style.cssText = 'position:relative;overflow-x:auto;height:' + (H + 8) + 'px'; ck.innerHTML = '<div style="position:relative;width:' + W + 'px;height:' + H + 'px">' + out + '</div>'; return; }   /* a phone: the ruler in the card, 46 px a number, it scrolls sideways (review round 2) */
+    if (ck) { ck.style.cssText = 'position:relative;overflow-x:auto;height:' + (H + 8) + 'px'; ck.innerHTML = '<div style="position:relative;width:' + W + 'px;height:' + H + 'px">' + out + '</div>';
+      /* review round 3: keep the ends he needs in view. Both ends if they fit; else the ribbon's end once 0 is at the start (or with no slider), the start before */
+      var rb = o.ribbons || [], st = Math.min(ro, rb.length ? rb[0].at : ro), en = Math.max.apply(null, rb.map(function (r) { return r.at + r.len; }).concat([o.glow || 0])), cw = ck.clientWidth || 340,
+        L = x0 + st * u - u * .8, Rr = x0 + en * u + u * .8; ck.scrollLeft = Rr - L <= cw ? Math.max(0, L) : (o.ok || !o.tap) ? Rr - cw : Math.max(0, L); return; }   /* a phone: the ruler in the card, 34 px a number, it scrolls sideways (review rounds 2, 3) */
     h.innerHTML = out; };
   var pad2 = function (q) { return '<div class="runline" id="rl"></div><p class="hline" id="m2q" style="font-size:24px;font-weight:800" hidden>' + q + '</p><div id="m2p" hidden></div>'; };
   var openPad = function (n, finish, why) { $('#m2q').hidden = false; $('#m2p').hidden = false; PV.pad($('#m2p'), function (v, el) { finish(v === n, v, el, why); }, 2); };
@@ -338,6 +341,13 @@
       draw(); };
     it.auto = function (wrong) { var t = wrong ? (n === 6 ? 5 : n + 1) : n; for (var i = 3; i < t; i++) $('#m2pl').click(); $('#m2dn').click(); };
     return it; };
+  /* A BIG HOP LINE (review round 3: PV.hopline was tiny): a number at every step from lo to hi, one hop arc for each, the dot at the end. */
+  M2.hops = function (lo, hi, hide) { var U = 70, W = (hi - lo) * U + 70, x = function (v) { return 35 + (v - lo) * U; }, out = '';
+    out += '<line x1="15" y1="80" x2="' + (W - 15) + '" y2="80" stroke="#3a2400" stroke-width="4"/>';
+    for (var v = lo; v <= hi; v++) { out += '<line x1="' + x(v) + '" y1="70" x2="' + x(v) + '" y2="90" stroke="#3a2400" stroke-width="4"/><text x="' + x(v) + '" y="122" font-size="30" font-weight="900" text-anchor="middle" fill="' + (v === hi ? '#2e7a3c' : '#3a2400') + '">' + (hide && v === hi ? '?' : v) + '</text>';
+      if (v < hi) out += '<path d="M' + x(v) + ' 78 Q' + (x(v) + U / 2) + ' 30 ' + x(v + 1) + ' 78" fill="none" stroke="#4a8fd8" stroke-width="5"/>'; }
+    out += '<circle cx="' + x(hi) + '" cy="80" r="12" fill="#e0452b"/>';
+    return '<svg viewBox="0 0 ' + W + ' 135" style="width:100%;max-width:' + Math.max(260, W) + 'px;max-height:170px;display:block;margin:6px auto;background:#fffdf5;border-radius:16px" role="img" aria-label="hops from ' + lo + ' to ' + hi + '">' + out + '</svg>'; };
   M2.demo = function (sc, title, steps, end) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<div id="m2h"></div><ol class="demo" id="dmo"></ol>'); $('#nav').innerHTML = ''; var k = 0;
     var step = function () { if (k >= steps.length) { PV.next(end || 'Your turn! I will help', function () { PV.go(); }); return; }

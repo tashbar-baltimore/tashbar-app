@@ -131,5 +131,91 @@
   "cap1 bars drawn in code": "yes: the game's glass, bottle and pitcher pictures (but small)",
   "cap1 three same practice screens; heavy item by looks": "partly: level 3 mixes 'which holds more' and the basket sort, but the sort is still by looks"
  }
+},
+"round3": {
+ "reviewer": "fresh reviewer, round 3",
+ "date": "2026-12-21",
+ "scores": {
+  "money1": {
+   "feel": 4,
+   "pair": 4,
+   "words": 4,
+   "math": 5,
+   "notes": "Pay now has a Watch me (47c) and a Together (56c); practice is 3 count and 3 pay; real coins; the act is the thinking. 'the till' is gone. Pay screen labels both areas 'the counter' (left empty area and the dashed box). Level names do not match the items ('Count the coins' and 'Quarters' each hold a pay round). Reteach (same coins together) is close to the teach and its group rows do not show on the phone (money1-390-044/045). Math: hand() 11-99, at most 8 coins; pay accepts any coins that make n; oops decoys never true."
+  },
+  "money2": {
+   "feel": 4,
+   "pair": 4,
+   "words": 3,
+   "math": 3,
+   "notes": "Change act on the counter is good (count up from the price, real coins). Reteach is still a text row '60 -> 70 -> 80 -> 90 -> 100' over a bare street picture with 'How far?' (money2-390-040/041). Level names 'To the next 10' and 'Pennies first' are method talk. M2.up checked for 11-99 (always ends at 100, at most 10 coins). Math 3: oops decoy 'He thinks a dollar is 10c. Change: (10 - last digit)c' equals the right change whenever the price is 91-99 (93: right 7c, decoy says 7c), 1 oops in 8."
+  },
+  "len1": {
+   "feel": 3,
+   "pair": 4,
+   "words": 4,
+   "math": 5,
+   "notes": "1366 is good: big ruler on the counter, slide, stretch blue to red. Phone: numbers are now 46 px, but the ruler card scrolls sideways and nothing brings the ribbon's end into view: after sliding 0 to the start only 0-5 show and the ribbon runs off the right edge (len1-390-006, 009, 015, 016, 018); 'It starts at 2. How many inches long?' hides the end (8). Warm-up and reteach use PV.hopline drawn about 230 px wide at 1366 (numbers and '+1' about 5-8 px) with a red dot at 10 past the end (len1-1366-001, len1-390-044). Math: zero 2-9, off end at most 9, longer gap 2+, oops s 2-3 so e-1 and e+1 never equal n; all right."
+  },
+  "len2": {
+   "feel": 3,
+   "pair": 4,
+   "words": 4,
+   "math": 5,
+   "notes": "Same phone problem, worse with N up to 15: the 12 cm ribbon end is far off screen (len2-390-011/012/013); in 'Make blue as long as red' (len2-390-010, 044) red's end cannot be seen, so the match act cannot be done by looking. Reteach hopline tiny with the dot at 15. 'Not from 0' in cm has no Watch me here but was taught in len1 (builds on), acceptable. Math: off end at most 13 inside N, longer/match 2-9, oops decoys b+1 and a-1 never equal a-b (b at least 3); all right."
+  },
+  "time1": {
+   "feel": 4,
+   "pair": 4,
+   "words": 4,
+   "math": 3,
+   "notes": "Clock act is good: pick a hand, tap its number, the long hand steps by 5s with the count under it; ring fades; now one read round in practice. Phone check read item (tread) uses the engine pad with hour/minute buttons about 20 px (time1-390-033). Math 3: oops decoy 'The short hand is the minutes. T(m/5, 5h)' shows the right time whenever the hour equals the long-hand number (8 of 96 cases, e.g. 9:45: decoy reads 9:45). later never passes :45; hour hand at h + m/60; all other keys right."
+  },
+  "cap1": {
+   "feel": 4,
+   "pair": 4,
+   "words": 3,
+   "math": 5,
+   "notes": "Fixed: 'Which holds more' has a Watch me and a Together and its own level; practice and check sort into baskets labelled only with unit words (ounces/pounds, grams/kilograms), so he must match the word; pieces bigger at 1366. Still: the apple on a white square; 'Make 6 pints. Use quarts.' opens on an empty dashed box; 'Which holds more' is a plain pick with only one side drawn; on the phone 5 pints are rows about 20 px tall with tiny bottles (cap1-390-044). Words 3: skill line 'I can measure milk. I know ounces and pounds.' (vague, leaves out grams and kilograms); level 'Light or heavy' starts with a quarts-to-cups item; 'hay' (game says 'a hay bale'). Math: down/up ranges match the game; more right index for 1 quart, 1 pint, 2 pints; oops x4/x2/x3 distinct; all right."
+  },
+  "data1": {
+   "feel": 4,
+   "pair": 4,
+   "words": 1,
+   "math": 3,
+   "notes": "New. Good: the stall bar graph drawn big with the game's fruit art; read (tap the scale number), make (tap where the bar ends), how many more (stretch the short bar up, then type what he added), in all; Watch me + Together for each; check catches 'read the tall bar'. Words 1: warm-up 'Warm-up. From 3 up to 8?' has no ask and shows a bare tiny line with a red dot at 10 (data1-1366-001); teach1 'Eli sold apples. One apple for each.' is unclear. Oops option 'He read the pears.' is vague. Pair: game errand 8 asks the total of all four bars (up to 30); the lesson only adds two bars. Phone: scale numbers and bar cells are rows about 22 px tall; reteach picture graph pictures about 10 px. Math 3: oops decoy 'He read the <short fruit>. It is b more.' gives the right number whenever the tall bar is twice the short one (6 and 3, 8 and 4, 4 and 2)."
+  }
+ },
+ "mustFix": [
+  "len1 and len2 (phone): the scrolling ruler card hides the ribbon's end (len1-390-009/015/016, len2-390-010/012/044). After 0 is at the start, and on load for 'It starts at s' and 'Make blue as long as red', scroll the card so the ribbon's end (and red's end) is in view, or show both ends another way; he must see where the ribbon ends to answer.",
+  "PV.hopline as used here (len1 warm-up and reteach, len2 reteach, data1 warm-up): about 230 px wide at 1366 and 300 px at 390, numbers and '+1' about 5-9 px, and a red dot at 10 or 15 beyond the end. Draw the hops big (or on the big ruler or graph) and put the dot at the end. (Round 2's len1 warm-up fix is only half done.)",
+  "time1 oops (math): when the hour equals the long-hand number (e.g. 9:45, 5:25) the decoy 'The short hand is the minutes. 9:45.' states the right time. Re-pick the time when T(m/5, 5h) or T(h+1, m/5) equals T(h, m).",
+  "money2 oops (math): when the price is 91-99 the decoy 'He thinks a dollar is 10c. Change: (10 - b)c' equals the right change (93: 7c). Keep the tens digit at most 8 or use another decoy.",
+  "data1 oops (math): when the tall bar is twice the short one (6/3, 8/4, 4/2) the decoy 'He read the pears. It is 3 more.' gives the right number. Re-pick the data when b equals a - b.",
+  "data1 words: warm-up 'Warm-up. From 3 up to 8?' has no ask: say 'How many hops from 3 to 8?' and draw the hops; teach1 'Eli sold apples. One apple for each.' -> 'One picture for each apple he sold.'"
+ ],
+ "shouldFix": [
+  "Engine end-of-check list (pv.js after()): the say line is followed by a bare answer ('Make 8 cups. Use pints. 4', 'Slide the ruler. Put 0 at the start. 4', 'How much money? ... 34'); add the unit (4 pints, 4 inches, 34c) via ansText. The codes from round 2 are gone.",
+  "time1 phone: the check's read item (tread engine pad) has hour/minute buttons about 20 px (time1-390-033); make them 44 px or let him tap the clock.",
+  "data1 phone: scale numbers and bar cells are about 22 px tall; let the whole row across the graph be the tap target. Reteach picture-graph pictures are about 10 px on the phone.",
+  "data1 pair: add one 'How many were sold in all?' with all four bars (the game's last errand totals four bars).",
+  "data1: oops 'He read the pears.' -> 'He read only the pears bar.'",
+  "cap1: skill line -> 'I can count cups, pints and quarts. I can pick ounces or pounds.'; THINGS 'hay' -> 'a hay bale'; the apple still on a white square (cn-food-apple); 'Which holds more' draws only one side, draw both (5 glasses beside the opened pints); 'Make 6 pints' opens on an empty dashed box; level 'Light or heavy' starts with a quarts-to-cups item; on the phone 5 pints are rows about 20 px tall.",
+  "money1: pay screen labels both areas 'the counter'; level names do not match their items; reteach group rows ('2 dimes: 20c') do not show on the phone; 'Most first:' in why lines is shorthand.",
+  "money2: reteach is a text row of numbers with 'How far?' over a bare street; draw the hops and ask 'How many cents from 60 to 100?'; level names 'To the next 10' and 'Pennies first' are method talk.",
+  "len1/len2: 'Cut a ribbon' is up to 8-11 taps of '+ 1'; let him tap the ruler number to cut (the game does).",
+  "Game owner: market/game.js line 53 help still says 'Biggest first: dimes, then nickels, then pennies.' at a quarters level; jugfill still says 'kiddush urn' (game.js 76, 278, 422; bank.js jugfill)."
+ ],
+ "ready": false,
+ "roundTwoFixed": {
+  "slip screen codes (all six)": "yes: the list shows the question's say line, the answer and the why (money1-390-036, len1-390-036, cap1-390-040); heading now 'Look again:'. Bare answers without units remain (shouldFix).",
+  "money1 Pay Watch me + Together": "yes: teach3 'Watch me pay 47c' and we3 'Pay 56c' with a hint; practice has 3 pay rounds.",
+  "len1/len2 phone ruler 44 px": "partly: on a phone the ruler is in the card at 46 px a number and scrolls, but the ribbon's end is off screen with no scroll and no cue (new mustFix).",
+  "len1 warm-up hops": "partly: hops are drawn, but the line is tiny (numbers about 5-8 px) and the red dot sits at 10.",
+  "cap1 weigh direction (unit word given)": "yes: practice and check baskets show only 'ounces'/'pounds' or 'grams'/'kilograms'.",
+  "cap1 'Which holds more' taught and moved": "yes: teach3 and we3; level renamed 'Which holds more'.",
+  "cap1 pieces big + the big jug": "partly: pieces bigger at 1366 (about 40 px); 'Fill the big jug' reworded to 'Make 6 pints. Use quarts.' but still opens on an empty dashed box; phone rows about 20 px for 5 pints.",
+  "cap1 skill line": "partly: now 'I can measure milk. I know ounces and pounds.'; vague and leaves out grams and kilograms."
+ }
 }
 }

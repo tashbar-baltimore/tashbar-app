@@ -19,11 +19,13 @@
     set: function () { var v = data(), i = R(0, 3); return M2.gset({ v: v, i: i, short: 'set ' + v.join('') + i }); },
     more: function () { var v, i, j, t = 0; do { v = data(); i = big(v); j = R(0, 3); } while ((j === i || v[i] - v[j] < 2) && ++t < 50);
       return M2.gmore({ v: v, i: i, j: j, short: 'more ' + v.join('') + j }); },
+    all4: function () { var v = data(), n = v[0] + v[1] + v[2] + v[3];
+      return { kind: 'pad', n: n, max: 2, say: 'How much fruit in all?', short: 'all4 ' + v.join(''), keepDraw: function () { M2.graph({ v: v }); }, why: v.join(' + ') + ' = <b>' + n + '</b>.' }; },
     all: function () { var v = data(), p = PV.shuf([0, 1, 2, 3]).slice(0, 2).sort(), n = v[p[0]] + v[p[1]];
       return { kind: 'pad', n: n, max: 2, say: 'How many ' + F[p[0]] + ' and ' + F[p[1]] + ' in all?', short: 'all ' + v.join('') + p.join(''), keepDraw: function () { M2.graph({ v: v }); },
         why: F[p[0]] + ': ' + v[p[0]] + '. ' + F[p[1]] + ': ' + v[p[1]] + '. ' + v[p[0]] + ' + ' + v[p[1]] + ' = <b>' + n + '</b>.' }; },
     /* the usual mistake: for "how many more" he read the tall bar */
-    oops: function () { var v, i, j, t = 0; do { v = data(); i = big(v); j = R(0, 3); } while ((j === i || v[i] - v[j] < 2) && ++t < 50);
+    oops: function () { var v, i, j, t = 0; do { v = data(); i = big(v); j = R(0, 3); } while ((j === i || v[i] - v[j] < 2 || v[i] === 2 * v[j]) && ++t < 50);
       var a = v[i], b = v[j], nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
       return { kind: 'pick', say: nm + ' says ' + a + ' more ' + F[i] + ' than ' + F[j] + '. What went wrong?', keepDraw: function () { M2.graph({ v: v, glow: j }); },
         opts: ['He read the ' + F[i] + '. It is ' + (a - b) + ' more.', 'He must add them. It is ' + (a + b) + ' more.', 'He read the ' + F[j] + '. It is ' + b + ' more.'], right: 0, n: 'read tall', short: 'oops ' + v.join('') + j,
@@ -35,17 +37,17 @@
     { name: 'In all', n: 2, gen: function (k) { return k ? I.more() : I.all(); } }
   ];
   var prev1 = null;   /* a new check never starts with the question the last one started with */
-  var checkSet = function () { var set, t = 0, ks; do { set = [I.read(), I.set(), I.oops(), I.more(), I.all(), I.set()];
+  var checkSet = function () { var set, t = 0, ks; do { set = [I.read(), I.set(), I.oops(), I.more(), PV.rnd(0, 1) ? I.all() : I.all4(), I.set()];
       ks = set.map(function (x) { return x.short; }); } while (++t < 60 && (ks.some(function (x, i) { return ks.indexOf(x) !== i; }) || set[0].short === prev1)); prev1 = set[0].short; return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: read and make bar graphs.') + '<p class="hline">Eli sold fruit. The bars show how many.</p>'); M2.graph({ v: [5, 3, 7, 2] }); PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var a = R(6, 9), b = R(2, a - 2);
-    PV.ask(sc, { kind: 'pad', n: a - b, max: 2, say: 'Warm-up. From ' + b + ' up to ' + a + '?', show: PV.hopline(b, a, 10, []), short: 'wu', why: 'From ' + b + ' to ' + a + ': <b>' + (a - b) + '</b> hops.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pad', n: a - b, max: 2, say: 'Warm-up. How many hops from ' + b + ' to ' + a + '?', show: M2.hops(b, a), short: 'wu', why: 'From ' + b + ' to ' + a + ': <b>' + (a - b) + '</b> hops.' }, 'learn', PV.go); } });
   var V1 = [5, 3, 7, 2];
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
-    M2.demo(sc, 'Watch me read <em>a bar</em>.', [{ graph: { v: V1, pics: true, glow: 0 }, line: 'Eli sold apples. One apple for each.' },
+    M2.demo(sc, 'Watch me read <em>a bar</em>.', [{ graph: { v: V1, pics: true, glow: 0 }, line: 'One picture for each apple he sold.' },
       { graph: { v: V1, glow: 0 }, line: 'Fill them in. Now it is a bar.' }, { graph: { v: V1, glow: 0, across: 0 }, line: 'Go across from the top: 5.' }, { graph: { v: V1, across: 0 }, line: 'He sold <b>5 apples</b>.' }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Go across from the top of the bar.', false];
@@ -64,7 +66,7 @@
     PV.ask(sc, M2.gmore({ v: [3, 5, 2, 9], i: 3, j: 2, short: 'we3' }), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Watch me', run: function (sc) { var V = [4, 6, 3, 7];
     M2.demo(sc, 'Watch me: <em>in all</em>.', [{ graph: { v: V, glow: 0, across: 0 }, line: 'Apples: 4.' }, { graph: { v: V, glow: 1, across: 1 }, line: 'Pears: 6.' },
-      { graph: { v: V }, line: '4 + 6 = 10. <b>10</b> in all.' }]);
+      { graph: { v: V }, line: '4 + 6 = 10. <b>10</b> in all.' }, { graph: { v: V }, line: 'All four: 4 + 6 + 3 + 7 = <b>20</b>.' }]);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var V = [2, 8, 5, 3]; PV.nextHint = ['Read both bars. Then add.', false];
     PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'How many bananas and grapes in all?', short: 'we4', keepDraw: function () { M2.graph({ v: V }); }, why: 'Bananas: 5. Grapes: 3. 5 + 3 = <b>8</b>.' }, 'learn', PV.go); } });

@@ -60,7 +60,7 @@
   G4.done(S, { say: 'You can measure in <em>centimeters</em>!', pic: M2.END.pic, alt: M2.END.alt, title: 'Market Street', home: 'Measure two spoons at home. How much longer?' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, M2): hop from the end of the short ribbon to the end of the long one. */
   var reteach = function (sc, back) { var a = R(8, 13), b = R(3, a - 3), hops = []; for (var i = b; i < a; i++) hops.push(1);
-    var sh = PV.hopline(b, a, 15, hops), dr = function () { M2.rule(two(a, b)); };
+    var sh = M2.hops(b, a), dr = function () { M2.rule(two(a, b)); };
     PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: hop!') + sh + '<p class="hline">Each hop is 1 cm.</p>'); dr();
     PV.next('Show me', function () { PV.nextHint = ['Count the hops from ' + b + ' to ' + a + '.', false];
       PV.ask(sc, { kind: 'pad', n: a - b, max: 2, say: 'How many hops from ' + b + ' to ' + a + '?', show: sh, keepDraw: dr, short: 'hops ' + b, why: '<b>' + (a - b) + '</b> hops: red is ' + (a - b) + ' cm longer.' }, 'learn', back); });
