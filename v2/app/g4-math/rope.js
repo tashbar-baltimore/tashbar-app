@@ -33,6 +33,7 @@
     '.ro-s{font:800 19px system-ui,sans-serif;fill:#fff;stroke:#1d2b3a;stroke-width:5px;paint-order:stroke}' +
     '.ro-g{font:900 20px system-ui,sans-serif;fill:#ffe38a;stroke:#5a3c00;stroke-width:5px;paint-order:stroke}' +
     '.ro-a{font:900 26px system-ui,sans-serif;fill:#fff2b0;stroke:#5a1e00;stroke-width:6px;paint-order:stroke}' +
+    '@media (min-width:1000px){#rop .padbox{height:58px;font-size:40px}#rop .keys button{height:44px;font-size:26px}#rop .keys{gap:6px}#rop .chartwrap{gap:6px}}' +
     '@media (max-width:700px){.ro-s{font-size:34px;stroke-width:7px}.ro-t{font-size:52px;stroke-width:9px}.ro-a{font-size:44px;stroke-width:9px}.ro-g{font-size:34px;stroke-width:7px}}';
     document.head.appendChild(s); };
   RO.svg = function (o) {
@@ -67,7 +68,7 @@
   RO.act = function (o) {
     var it = { kind: 'scene', act: true, drawn: 1, say: o.say, short: o.short, why: o.why, pay: o.pay, n: o.then && o.then.kind === 'pad' ? o.then.n : o.ans };
     var txt = o.text || function (k) { return k + '/' + o.d; };
-    var base = function (quiet) { return { W: o.W, d: o.d, old: quiet ? 0 : o.old, oldLabels: o.help && !quiet, labels: o.help && !quiet, lab: o.lab, start: o.start, flag: o.flag }; };
+    var base = function (quiet) { return { W: o.W, d: o.d, old: quiet ? 0 : o.old, oldLabels: !!o.old && o.help && !quiet, labels: o.help && !quiet, lab: o.lab, start: o.start, flag: o.flag }; };
     it.draw = function (sc, head, finish, quiet) {
       PV.show(sc, head + STAGE.say(o.say) + '<div id="rosh">' + (o.show || '') + '</div><div class="runline" id="rl">' + (quiet ? (o.qline || 'Tap the float.') : (o.line || 'Tap the float.')) + '</div><p class="hline" id="roq" style="font-size:24px;font-weight:800;margin:6px 0" hidden></p><div id="rop" hidden></div>');
       var b = base(quiet); b.tap = true; RO.put(b);
@@ -75,7 +76,7 @@
         var k = +g.getAttribute('data-rf'), s = base(quiet); s.boat = k; s.boatText = txt(k); RO.put(s); STAGE.tone([[420 + k * 18, .05, .09, 'triangle']]);
         if (k !== o.ans) { finish(false, txt(k).replace(/<[^>]+>/g, ''), $('#rl'), o.why); return; }
         if (!o.then) { finish(true, txt(k), $('#rl'), o.why); return; }
-        var t = o.then; $('#roq').hidden = false; $('#roq').innerHTML = t.q || 'Now tap the sign.'; if (t.kind === 'pad' && $('#rosh')) $('#rosh').hidden = true; $('#rop').hidden = false; $('#rl').innerHTML = '';
+        var t = o.then; $('#roq').hidden = false; $('#roq').innerHTML = t.q || 'Now tap the sign.'; if (t.kind === 'pad') { if ($('#rosh')) $('#rosh').hidden = true; $$('.pv-task .hintwrap, .pv-task p.hintline').forEach(function (e) { e.hidden = true; }); }   /* the tap's help goes; the keypad and Next stay inside 768 (re-review) */ $('#rop').hidden = false; $('#rl').innerHTML = '';
         if (t.kind === 'pad') PV.pad($('#rop'), function (val, el) { finish(val === t.n, val, el, o.why); }, 2);
         else { $('#rop').innerHTML = '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px"><b class="num" style="font-size:36px">' + t.left + '</b><div class="signs" style="display:flex;flex-direction:row;gap:8px;flex-wrap:nowrap">' + ['<', '=', '>'].map(function (g2) { return '<button class="sg" data-g="' + g2 + '">' + g2 + '</button>'; }).join('') + '</div><b class="num" style="font-size:36px">' + t.right + '</b></div>';
           $$('#rop [data-g]').forEach(function (bt) { bt.onclick = function () { var ok = bt.dataset.g === t.want; bt.classList.add(ok ? 'pick' : 'nope'); $$('#rop [data-g]').forEach(function (z) { z.disabled = true; }); finish(ok, bt.dataset.g, bt, o.why); }; }); }

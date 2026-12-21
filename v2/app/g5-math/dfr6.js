@@ -78,8 +78,8 @@
       $('#cp').onclick = function () { if (per < 8) { per++; STAGE.tone([[360 + per * 20, .04, .06, 'triangle']]); show(); } };
       $('#cu').onclick = function () { if (per > 1) { per--; show(); } };
       $('#ct').onclick = function () { if (per !== b) { finish(false, per + ' pieces a pan', $('#ct'), 'Each piece is ' + F(1, b) + ' of a pan, so each pan has ' + b + ' pieces. ' + it.why); return; }
-        STAGE.tone([[523, .08, .1, 'sine'], [784, .1, .12, 'sine']]); var h1 = $('.st-cmd h1'); if (h1) h1.innerHTML = 'How many pieces in all?';
-        typeIt(function (t) { return 'Pieces: ' + t; }, function (v, el) { finish(v === n, String(v), el, v === n ? it.why : v + ' is not it. ' + it.why); }, finish); };
+        STAGE.tone([[523, .08, .1, 'sine'], [784, .1, .12, 'sine']]); var h1 = $('.st-cmd h1'); if (h1) h1.innerHTML = story ? 'How many boys get a piece?' : 'How many pieces in all?';
+        typeIt(function (t) { return (story ? 'Boys: ' : 'Pieces: ') + t; }, function (v, el) { finish(v === n, String(v), el, v === n ? it.why : v + ' is not it. ' + it.why); }, finish); };
       show(); };
     it.auto = function (wrong) { for (var i = 1; i < (wrong ? b + 1 : b); i++) $('#cp').click(); $('#ct').click(); if (wrong) return;
       String(n).split('').forEach(function (x) { $('[data-fk="' + x + '"]').click(); }); $('#fkk').click(); };
@@ -87,9 +87,11 @@
   share = nodup(share); pieces = nodup(pieces);
   /* flip, then multiply: the times question that is the same */
   var flip = function () { var b = R(2, 6), w = R(2, 5); if (w === b) w = b + 1; var k = R(0, 1);
-    return k ? { kind: 'pad', n: w, max: 1, say: 'Flip, then multiply. What goes in the box?', show: B(F(1, b) + ' ÷ ' + w + ' = ' + F(1, b) + ' × 1/?'), short: F(1, b) + ' ÷ ' + w + ' flip',
+    return k ? { kind: 'pad', n: w, max: 1, say: 'Flip the ' + w + '. What number is missing?', show: B(F(1, b) + ' ÷ ' + w + ' = ' + F(1, b) + ' × 1/' + Q), short: F(1, b) + ' ÷ ' + w + ' flip',
+        sceneHtml: function () { sharePan(b, w, w, true, F(1, b) + ' shared by ' + w + ': 1/' + w + ' of it each'); return $('#pvspots').innerHTML; },
         why: w + ' is ' + w + '/1. Flip it: 1/' + w + '. So ' + F(1, b) + ' × <b>1/' + w + '</b>.' }
-      : { kind: 'pad', n: b, max: 1, say: 'Flip, then multiply. What goes in the box?', show: B(w + ' ÷ ' + F(1, b) + ' = ' + w + ' × ?'), short: w + ' ÷ ' + F(1, b) + ' flip',
+      : { kind: 'pad', n: b, max: 1, say: 'Flip the ' + F(1, b) + '. What number is missing?', show: B(w + ' ÷ ' + F(1, b) + ' = ' + w + ' × ' + Q), short: w + ' ÷ ' + F(1, b) + ' flip',
+        sceneHtml: function () { pans(w, b, w + ' pans, ' + b + ' pieces in each'); return $('#pvspots').innerHTML; },
         why: 'Flip ' + F(1, b) + ': ' + b + '/1 = ' + b + '. So ' + w + ' × <b>' + b + '</b>.' }; };
   /* the check finds the usual mistake: times the fraction instead of flipping it */
   var who = function () { var b = R(2, 5), w = R(2, 5); if (w === b) w = b + 1;
@@ -123,7 +125,7 @@
       { draw: function () { hops(3, 4, 4, '4 fourths in 1 pan'); }, line: 'I count fourths: 1, 2, 3, 4. That is 1 pan.' },
       { draw: function () { hops(3, 4, 12, '12 fourths in 3 pans'); }, line: 'All 3 pans: 12 fourths.' },
       { draw: function () { hops(3, 4, 12, '3 ÷ 1/4 = 3 × 4 = 12'); }, line: 'So 3 ÷ 1/4 = 12. More than 3, because the pieces are small.' }];
-    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = ['The bottom tells how many pieces in each pan.', false]; PV.ask(sc, pieces(false), 'learn', function () { window.__pv = keep; back(); }); };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = ['Bottom: pieces in each pan. Count them all.', false]; PV.ask(sc, pieces(false), 'learn', function () { window.__pv = keep; back(); }); };
     demo(sc, 'Another way: <em>count</em> the small pieces.', steps); };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: <em>divide</em> with fractions.') + '<p class="hline">1/2 of the pan is left. 3 boys want some. What part does each get?</p>');
@@ -138,9 +140,9 @@
       { draw: function () { sharePan(2, 3, 3, false, 'Cut across: 3 parts'); }, line: 'I cut it across into 3 parts.' },
       { draw: function () { sharePan(2, 3, 3, true, 'One part each'); }, line: 'Each plate gets 1 part.' },
       { draw: function () { sharePan(2, 3, 3, true, '1 of 6 pieces: 1/6'); }, line: 'The cuts make the whole pan 6 pieces. Each boy gets 1/6.' },
-      { draw: function () { sharePan(2, 3, 3, true, '1/2 ÷ 3 = 1/2 × 1/3 = 1/6'); }, line: 'Flip the 3: 1/2 × 1/3 = 1/6.' }]);
+      { draw: function () { sharePan(2, 3, 3, true, '1/2 ÷ 3 = 1/2 × 1/3 = 1/6'); }, line: 'It is 1/3 of the 1/2: 1/2 × 1/3 = 1/6.' }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Cut one part for each plate. Then count every piece of the pan.', false]; PV.ask(sc, share(false), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One part per plate. Count every pan piece.', false]; PV.ask(sc, share(false), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me cut pans', run: function (sc) {
     demo(sc, 'Watch me do <em>3 ÷ 1/4</em>.', [
       { draw: function () { pans(3, 1, '3 pans'); }, line: '3 pans. Each boy gets 1/4 of a pan.' },
@@ -148,10 +150,17 @@
       { draw: function () { pans(3, 4, '3 × 4 = 12 pieces'); }, line: '3 pans × 4 pieces = 12 pieces.' },
       { draw: function () { pans(3, 4, '3 ÷ 1/4 = 3 × 4 = 12'); }, line: 'Flip the 1/4: 3 × 4 = 12.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The bottom tells how many pieces in each pan. Then count them all.', false]; PV.ask(sc, pieces(false), 'learn', PV.go); } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A whole number is over 1. Flip it: 3 becomes 1/3.', true]; PV.ask(sc, flip(), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Bottom: pieces in each pan. Count them all.', false]; PV.ask(sc, pieces(false), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me flip', run: function (sc) {
+    demo(sc, 'Watch me <em>flip</em>, then multiply.', [
+      { draw: function () { sharePan(2, 3, 3, true, '1/2 ÷ 3'); }, line: '1/2 ÷ 3. The 3 is 3/1.' },
+      { draw: function () { sharePan(2, 3, 3, true, '1/2 × 1/3 = 1/6'); }, line: 'Flip 3/1 to 1/3. Multiply: 1/2 × 1/3 = 1/6.' },
+      { draw: function () { pans(3, 4, '3 ÷ 1/4'); }, line: '3 ÷ 1/4. Flip 1/4 to 4/1, which is 4.' },
+      { draw: function () { pans(3, 4, '3 × 4 = 12'); }, line: 'Multiply: 3 × 4 = 12. The same as the pieces.' }]);
+  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Flip it: 3 becomes 1/3. 1/4 becomes 4.', true]; PV.ask(sc, flip(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Flip the number you divide by. <em>Then multiply.</em>', pic: PIC.scene, alt: PIC.alt, title: 'Kugel for everyone', home: 'Cut a slice of bread in half. Share one half with 2 people. What part of the slice does each get?' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'river', skill: 'MATH.FRAC.L06.03', lv: 'W7' }, shufPicks: true, id: 'g5-dfr6', skill: 'I can divide a fraction by a whole number, and a whole number by a fraction.', builds: 'Multiplying fractions (Level 5)', grower: { label: 'Plates served', slots: 24 }, reteach: reteach, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'river', skill: 'MATH.FRAC.L06.03', lv: 'W7' }, shufPicks: true, id: 'g5-dfr6', skill: 'I can do 1/2 ÷ 3 and 3 ÷ 1/2.', builds: 'Multiplying fractions (Level 5)', grower: { label: 'Plates served', slots: 24 }, reteach: reteach, screens: S }); });
 })();

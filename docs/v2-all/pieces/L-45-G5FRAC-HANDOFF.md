@@ -28,9 +28,19 @@ work branch `claude/compassionate-pascal-krrzjb`, merged into `claude/v2-all` af
 - `STDAUDIT=... STDAUDIT_FAST=1` run + `python3 docs/v2-all/program/audit.py` → all three meet every rule
 - Looked at hook, Watch me, Together, practice, check at 1366 and 390 (screens in the session scratchpad, not stored).
 
+## Fresh review 1 (`docs/v2-gallery/reviews/l45-g5frac-fresh.json`, build 05d9530a8)
+0 wrong answers in all three. Scores: ufr6 5,5,4,3,4,4,5,3,5 feel 3 pair 4 words 4; mfr6 the same; dfr6 4,5,3,3,3,4,5,3,5 feel 3 pair 4 words 2.
+FIXED after it (2026-12-21 ~17:25 UTC): full jugs drawn for mixed numbers (ufr6); w pans drawn for a whole times a fraction, Avi's
+"times makes it bigger" slip is N × top, plainer hints, level names (mfr6); a Watch me for flip with pictures, flip items on a picture
+and in plain words ("Flip the 3. What number is missing?"), skill line "I can do 1/2 ÷ 3 and 3 ÷ 1/2.", the pieces story asks how many
+boys, shorter hints (dfr6); common bottom at most 12 (ufr6, matches River Run W5).
+NOT fixed, and why feel is 3: the jugs, pans, cups and plates are drawn in code on the library scene. The reviewer (and the
+"Real art" rule) wants pieces from a world kit. **Waiting for art:** a kiddush-counter kit (empty glass jug, kugel pan seen from
+above, a kiddush cup, a plate) would let the same acts use painted pieces. Not ordered this session.
+
 ## Next step (exact)
-1. Fresh review of the new version: `docs/v2-gallery/reviews/l45-g5frac-fresh.json` (feel and pair 4+, no wrong answer). Fix every
-   must-fix, re-run the checks above, update this file.
+1. A second fresh review of the fixed version (feel and pair 4+, words 3+). If feel stays 3 only because of the drawn pieces, the
+   unit is "waiting for art": order the kit (art rule d, one world-kit order), then place it.
 2. Then a person looks at the three on the look link (refresh `claude/v2-all-look`, BUILDER-PROMPT step 7) at 1366 and phone size.
 
 ## Open

@@ -23,9 +23,19 @@ Work branch `claude/festive-wright-71rmhk`, merged into `claude/v2-all` after ev
 - Private review page with all three lessons playable (a copy of the built app, paths made relative): https://claude.ai/artifact/LMXfiPAvkStWudveFRrJBg
   Rebuild: `V2_OUT=<dir> node v2/build.js`, copy the lesson, stage, half.js, fonts and used pics, make `/pics/`, `/stage/` ... relative.
 
+## Review
+- Fresh review `docs/v2-gallery/reviews/l45-g4frac-fresh.json` (797eaba34): 0 wrong keys, 1 wrong reteach line; 6 must-fixes. All fixed.
+- Re-review `l45-g4frac-fresh2.json` (c22462722): **0 wrong; feel 4/4/4, pair 4/4/4, words 4/4/4; lowest score 3 (mix5 pictures)**.
+  Its one remaining must-fix (mix5 keypad screens over 768 at 1366) is fixed after it: the tap's help hides when the keypad opens,
+  a shorter keypad on wide screens, and the warm-up is a rope tap; measured every mix5 screen = 768 at 1366x768.
+  Also fixed after it: afr5 never repeats a Watch me or Together problem (and a loop that could spin forever is gone), efr5's reteach
+  try and compare items never repeat a recent question, float labels hide only under gold labels.
+
 ## Exact next step
-1. Fresh review of the three lessons (feel and pair 4+, 0 wrong), saved as `docs/v2-gallery/reviews/l45-g4frac-fresh.json`.
-2. Fix its must-fixes; re-review if needed.
+1. Done for builders. Before "RULES KEPT": a short re-look of the mix5 keypad fix by a fresh reviewer (optional), then the unit's
+   own pull request to main (v2/ only) when the HoS opens math lessons behind the Royal Road.
+2. Still open (should-fix, not blocking): Eli's wrong place shown on the rope (efr5), the shared "At home" box (G4.done), one long
+   arc for a whole hop.
 
 ## How to run the checks
 - `G2FAILB=1 G2ONLY=g4-math/efr5,g4-math/mix5,g4-math/afr5` with the G2 player `v2/tests/g2-math-pv.js` (a runner that launches
