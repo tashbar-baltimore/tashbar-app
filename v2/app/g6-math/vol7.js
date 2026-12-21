@@ -1,6 +1,8 @@
 /* v2/app/g6-math/vol7.js: Level 6 Math, surface area and volume of a box (MATH.GEO.L07.02 on the map; 6.G.A.2, 6.G.A.4, Harcourt ch. 21).
    I can find the surface area and the volume of a box. Builds on g5-math vol6 (volume by cube layers) and g6-math area7 (areas).
-   Story: mishloach manos boxes: wrapping paper covers the outside (surface area), the treats fill the inside (volume).
+   Story (scene mode, 2026-12-21): the prize booth at the Chanukah fair: candy cubes fill the prize boxes in layers (volume), wrapping
+   paper covers their six faces (surface area). He taps the layer the candies come up to, and finds the two faces of each size on the
+   box opened flat. Lesson shape TEACH-PRACTICE-DEEPEN 1b (a game follows): no big moment, oops or mixed review.
    Model (traditional, RULES 18): the box drawn with its length, width and height; the net: six faces in three matching pairs
    (top and bottom, front and back, two sides), so surface area = 2 × (l × w + l × h + w × h); volume = l × w × h.
    Kinds: pad (surface area, volume, a half in one side, the missing height, a cube), pick (which do you need: surface area,
@@ -12,8 +14,8 @@
    Who's right? turn: Binyamin (ratio7 Avrumi, fdp7 Binyamin, pct7 Dovid, stat7 Tzvi, area7 Yehuda; prob7 Yehuda, quad7 Avrumi). Oops: Tzvi. */
 (function () {
   var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
-  var PIC = { scene: '/pics/brown-cardboard-box.webp', alt: 'A stack of boxes with lids',
-    gift: '/pics/g2m-gift-box-ribbon.webp',
+  var PIC = { scene: '/pics/m2-fair-ground-bg.webp', alt: 'The school yard at dusk set up for the Chanukah fair: three empty booths, string lights and a stage with a menorah',
+    gift: '/pics/m2-cut-wrapped-box.webp', giftAlt: 'A small box wrapped in blue and silver paper with a white ribbon', dovid: '/pics/core-c45-cast-dovid.webp',
     binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', avrumi: '/pics/core-c45-cast-avrumi.webp', tzvi: '/pics/core-c45-cast-tzvi.webp' };
   var Q = '<span style="color:#e0452b">?</span>';
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
@@ -36,6 +38,77 @@
     var tw = 2 * W + 2 * L + 20, th = 2 * W + H + 16;
     return '<div style="text-align:center"><svg width="' + Math.min(320, tw) + '" viewBox="0 0 ' + tw + ' ' + th + '" role="img" aria-label="the six faces of the box laid flat">' +
       r(X + W, Y, L, W, C[0], 'top') + r(X, Y + W, W, H, C[2], 'side') + r(X + W, Y + W, L, H, C[1], 'front') + r(X + W + L, Y + W, W, H, C[2], 'side') + r(X + 2 * W + L, Y + W, L, H, C[1], 'back') + r(X + W, Y + W + H, L, W, C[0], 'bottom') + '</svg></div>'; };
+  /* ---- the prize booth at the fair (scene mode, 2026-12-21). Volume: candy cubes (m2-cut-candy-cube) fill a prize box in layers. On
+     the left, one layer seen from above (l by w candies); on the right, the box from the front, one row of candies for each layer. He
+     taps the layer the candies come up to: so many candies ÷ one layer. Surface area: the box opened flat (its six faces, drawn to
+     size); he finds the two faces of each size, one pair at a time; each pair he finds is covered in paper. ---- */
+  var CANDY = '/pics/m2-cut-candy-cube.webp', ASP = 619 / 1100;
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var panel = '<div style="position:absolute;left:2%;top:3%;width:96%;height:94%;border-radius:18px;background:rgba(255,250,235,.7);pointer-events:none"></div>';
+  var candy = function (x, y, w) { return '<img src="' + CANDY + '" alt="" style="position:absolute;left:' + (x - w * .65) + '%;top:' + (y - w * .65 / ASP) + '%;width:' + w * 1.3 + '%;pointer-events:none">'; };
+  /* o = { l, w, hmax, at (layers filled), tap } */
+  var crate = function (o) { var h = panel, l = o.l, w = o.w, n = o.hmax;
+    /* the layer, from above: cell size c (in width %), at left 5..40 */
+    var c = Math.min(34 / l, 60 * ASP / w), x0 = 22 - c * l / 2, y0 = 50 - c / ASP * w / 2;
+    h += '<div class="pv-vlab" style="left:22%;top:' + (y0 - 6) + '%">One layer, from above</div>';
+    h += '<div style="position:absolute;left:' + x0 + '%;top:' + y0 + '%;width:' + c * l + '%;height:' + c / ASP * w + '%;background:#f6d79a;border:3px solid #7a4a12;box-sizing:border-box;pointer-events:none"></div>';
+    for (var i = 0; i < l; i++) for (var j = 0; j < w; j++) h += candy(x0 + c * (i + .5), y0 + c / ASP * (j + .5), c * .7);
+    /* the box, from the front: l wide, n layers tall, at right 50..95 */
+    var d = Math.min(38 / l, 80 * ASP / n), X0 = 72 - d * l / 2, Y1 = 90, Y0 = Y1 - d / ASP * n;
+    h += '<div class="pv-vlab" style="left:72%;top:' + (Y0 - 5) + '%">The box, from the front</div>';
+    h += '<div style="position:absolute;left:' + X0 + '%;top:' + Y0 + '%;width:' + d * l + '%;height:' + (Y1 - Y0) + '%;background:#f6d79a;border:3px solid #7a4a12;box-sizing:border-box;pointer-events:none"></div>';
+    for (var k = 1; k < n; k++) h += '<div style="position:absolute;left:' + X0 + '%;width:' + d * l + '%;top:' + (Y1 - d / ASP * k) + '%;border-top:2px dashed #7a4a12;pointer-events:none"></div>';
+    for (k = 0; k < (o.at || 0); k++) for (i = 0; i < l; i++) h += candy(X0 + d * (i + .5), Y1 - d / ASP * (k + .5), d * .7);
+    if (o.tap) for (k = 1; k <= n; k++) h += '<button class="pv-lyr' + (k === o.at ? ' on' : '') + '" data-ly="' + k + '" style="left:' + (X0 + d * l + 1) + '%;top:' + (Y1 - d / ASP * k) + '%;height:' + d / ASP + '%">' + k + '</button>';
+    else h += '<div class="pv-vlab" style="left:' + (X0 + d * l + 4) + '%;top:' + (Y1 + Y0) / 2 + '%">' + n + ' layers</div>';
+    var host = $('#pvspots'); if (host) host.innerHTML = h; };
+  /* the act: so many candies fill the box; tap the layer they come up to */
+  var layerAct = function (o) { o = o || {}; var l = o.l || R(3, 6), w = o.w || R(2, 4), h = o.h || R(2, 6), n = Math.max(h + 1, Math.min(8, h + R(1, 3))), V = l * w * h;
+    var it = { kind: 'layers', act: true, drawn: 1, l: l, w: w, h: h, hmax: n, V: V, ans: h, n: h + ' layers', who: o.who,
+      say: o.say || V + ' candies fill the box. How many layers?', show: tell('Count one layer. Then tap the top layer.'), short: 'layers ' + V, pay: o.pay || h + ' layers!',
+      why: 'One layer: ' + l + ' × ' + w + ' = ' + l * w + '. ' + V + ' ÷ ' + l * w + ' = <b>' + h + ' layers</b>.' };
+    it.draw = function (sc, head, finish, quiet) { var at = 0;
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="lyk">Check</button></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var draw = function () { crate({ l: l, w: w, hmax: n, at: at, tap: true }); $('#rl').textContent = at ? at + ' layers: ' + at * l * w + ' candies' : 'Tap a layer number in the box.';
+        $$('[data-ly]').forEach(function (b) { b.onclick = function () { at = +b.dataset.ly; STAGE.tone([[360 + at * 40, .05, .08, 'sine']]); draw(); }; }); };
+      $('#lyk').onclick = function () { if (!at) { PV.info('Tap a layer first.'); return; } finish(at === h, at, $('#lyk'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { $('[data-ly="' + (wrong ? (h < n ? h + 1 : h - 1) : h) + '"]').click(); $('#lyk').click(); };
+    return it; };
+  /* the net: [left side w][front l][right side w][back l] across; top and bottom l by w above and below the front */
+  var FACE = function (l, w, h) { return { top: [w, 0, l, w], bottom: [w, w + h, l, w], front: [w, w, l, h], back: [2 * w + l, w, l, h], left: [0, w, w, h], right: [w + l, w, w, h] }; };
+  var PAIR = { lw: ['top', 'bottom'], lh: ['front', 'back'], wh: ['left', 'right'] };
+  var flat = function (o) { var l = o.l, w = o.w, h = o.h, F = FACE(l, w, h), U = Math.min(82 / (2 * l + 2 * w), 80 * ASP / (2 * w + h)), X0 = 50 - U * (l + w), Y0 = 50 - U / ASP * (2 * w + h) / 2, hh = panel;
+    Object.keys(F).forEach(function (k) { var f = F[k], cl = (o.cover && o.cover[k]) || '';
+      var st = 'left:' + (X0 + f[0] * U) + '%;top:' + (Y0 + f[1] * U / ASP) + '%;width:' + f[2] * U + '%;height:' + f[3] * U / ASP + '%';
+      hh += (o.tap && !cl ? '<button class="pv-face" data-fc="' + k + '" aria-label="the ' + k + ' face" style="' + st + '"></button>' : '<div class="pv-face ' + cl + '" style="' + st + '">' + (o.lab && o.lab[k] ? '<b>' + o.lab[k] + '</b>' : '') + '</div>'); });
+    /* the side lengths, on the edges of the front face and the top */
+    hh += '<div class="pv-vlab" style="left:' + (X0 + (w + l / 2) * U) + '%;top:' + (Y0 - 4) + '%">' + l + ' in</div>' +
+      '<div class="pv-vlab" style="left:' + (X0 + (w + l) * U + 3.5) + '%;top:' + (Y0 + w / 2 * U / ASP) + '%">' + w + ' in</div>' +
+      '<div class="pv-vlab" style="left:' + (X0 - 4) + '%;top:' + (Y0 + (w + h / 2) * U / ASP) + '%">' + h + ' in</div>';
+    var host = $('#pvspots'); if (host) host.innerHTML = hh; };
+  var SIZE = function (l, w, h, p) { return p === 'lw' ? [l, w] : p === 'lh' ? [l, h] : [w, h]; };
+  /* the act: wrap the box: find the two faces of each size */
+  var wrapAct = function (o) { o = o || {}; var d = o.d || dims(2, 7), l = d[0], w = d[1], h = d[2], order = ['lw', 'lh', 'wh'].sort(function () { return Math.random() - .5; });
+    var SA = 2 * (l * w + l * h + w * h);
+    var it = { kind: 'wrap', act: true, drawn: 1, l: l, w: w, h: h, order: order.slice(), ans: SA, n: SA + ' square inches', who: o.who, say: o.say || 'Wrap the box. Find the two faces of each size.',
+      show: tell('The box is opened flat.'), short: 'wrap ' + l + ',' + w + ',' + h, pay: o.pay || 'All six faces: ' + SA + ' square inches!',
+      why: 'Top and bottom: ' + l + ' × ' + w + '. Front and back: ' + l + ' × ' + h + '. Two sides: ' + w + ' × ' + h + '. Each size twice: <b>' + SA + '</b> square inches.' };
+    it.draw = function (sc, head, finish, quiet) { var k = 0, cover = {}, got = [], lab = {};
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var draw = function () { var p = order[k];
+        flat({ l: l, w: w, h: h, tap: !!p, cover: Object.assign({}, cover, got.length ? (function () { var x = {}; x[got[0]] = 'pick'; return x; })() : {}), lab: lab });
+        if (p) { var s = SIZE(l, w, h, p); $('#rl').textContent = 'Tap the two faces that are ' + s[0] + ' in by ' + s[1] + ' in.'; }
+        $$('[data-fc]').forEach(function (b) { b.onclick = function () { var f = b.dataset.fc, p2 = order[k], s2 = SIZE(l, w, h, p2);
+          if (PAIR[p2].indexOf(f) < 0) { finish(false, f, b, 'That face is not ' + s2[0] + ' by ' + s2[1] + '. The ' + s2[0] + ' by ' + s2[1] + ' faces are the ' + PAIR[p2].join(' and the ') + '.'); return; }
+          if (got.indexOf(f) >= 0) return; got.push(f); STAGE.tone([[420 + k * 60, .05, .08, 'sine']]);
+          if (got.length === 2) { got.forEach(function (x) { cover[x] = 'c' + k; lab[x] = s2[0] * s2[1]; }); got = []; k++;
+            if (k === 3) { draw(); $('#rl').innerHTML = '2 × (' + l * w + ' + ' + l * h + ' + ' + w * h + ') = <b>' + SA + '</b> square inches'; finish(true, SA, b, it.why); return; } }
+          draw(); }; }); };
+      draw(); };
+    it.auto = function (wrong) { var step = 0, go = function () { var p = order[step >> 1]; if (!p) return; if (wrong && step === 2) { var bad = PAIR[order[2]][0]; $('[data-fc="' + bad + '"]').click(); return; }
+        $('[data-fc="' + PAIR[p][step & 1] + '"]').click(); step++; if (step < 6) setTimeout(go, 15); }; go(); };
+    return it; };
   var NEED = ['The surface area', 'The volume', 'The length around'];
   var STORY = [
     ['Wrap the gift box in paper.', 'Paint every side of the crate.', 'Cover the box with felt, all over.', 'Glue paper on all six faces.'],
@@ -44,6 +117,8 @@
   ];
   var bagK = [], kb = function () { if (!bagK.length) bagK = [0, 1, 2].sort(function () { return Math.random() - .5; }); return bagK.pop(); };
   var I = {
+    layers: function () { return layerAct(); },
+    wrap: function () { return wrapAct(); },
     /* surface area of a box */
     sa: function () { var d = dims(2, 9), A = sa(d[0], d[1], d[2]);
       return { kind: 'pad', n: A, max: 3, say: 'Surface area in square inches?', show: box(d[0], d[1], d[2]), short: 'SA ' + d.join(' by '),
@@ -77,21 +152,25 @@
     aron: function () { return R(0, 1) ? { kind: 'pad', n: 5.625, max: 4, dec: true, say: 'Volume in cubic amos?', show: tell('The Aron was 2½ amos long, 1½ wide and 1½ high.'), short: 'Aron V', why: '2.5 × 1.5 = 3.75. 3.75 × 1.5 = <b>5.625</b>.' }
       : { kind: 'pad', n: 19.5, max: 3, dec: true, say: 'Surface area in square amos?', show: tell('The Aron was 2½ amos long, 1½ wide and 1½ high.'), short: 'Aron SA', why: '2.5 × 1.5 = 3.75, 2.5 × 1.5 = 3.75, 1.5 × 1.5 = 2.25. 2 × 9.75 = <b>19.5</b>.' }; }
   };
+  /* the short try (a game follows): acts in 4 of 6 */
   var LEVELS = [
-    { name: 'Level 1: inside or outside?', n: 6, gen: function (k) { return [I.vol, I.need, I.sa, I.which, I.vol, I.need][k](); } },
-    { name: 'Level 2: surface area', n: 6, gen: function (k) { return [I.sa, I.cube, I.need, I.sa, I.which, I.vol][k](); } },
-    { name: 'Level 3: halves and missing sides', n: 6, gen: function (k) { return [I.half, I.miss, I.aron, I.sa, I.half, I.miss][k](); } }
+    { name: 'Level 1: fill it', n: 2, gen: function (k) { return [I.layers, I.need][k](); } },
+    { name: 'Level 2: wrap it', n: 2, gen: function (k) { return [I.wrap, I.sa][k](); } },
+    { name: 'Level 3: fill or wrap', n: 2, gen: function (k) { return [I.layers, I.wrap][k](); } }
   ];
-  var checkSet = function () { return [I.vol(), I.sa(), I.need(), I.half(), I.miss(), I.cube()]; };
+  var checkSet = function () { return [I.layers(), I.wrap(), I.vol(), I.sa(), I.wrap(), I.layers()]; };
+  /* "Watch me" at the booth: each step { line, draw: function } */
+  var demo = function (sc, title, steps) {
+    PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; o.draw();
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
+    PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+  };
   var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Mishloach manos', run: function (sc) {
-    PV.show(sc, STAGE.say('Mishloach manos <em>boxes</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>We pack boxes for mishloach manos.</p><p>Paper goes on the outside.</p><p>Treats fill the inside.</p><p>How much of each?</p></div></div>');
-    PV.next('Let\'s find out');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Mishloach manos', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'How many 1-inch cubes fill it?', show: box(4, 3, 2), opts: ['9', '24', '52'], right: 1, n: '24',
-      why: '4 × 3 = 12 in one layer. 2 layers: <b>24</b>.', pay: '24 cubes!' }, 'learn', PV.go);
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Fill a box. <em>Wrap</em> a box.') + '<p class="hline">The prize booth packs boxes with candy cubes.</p>');
+    crate({ l: 5, w: 3, hmax: 4, at: 4 });
+    PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 35, max: 2, say: 'Warm-up! Area of a 5 by 7 rectangle?', show: B('5 × 7 = ' + Q), short: '5 × 7', why: '5 × 7 = <b>35</b> square inches.' }, 'learn', PV.go);
@@ -99,61 +178,34 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 60, max: 2, say: 'Warm-up! Cubes in the box?', show: tell('A box holds 3 layers. Each layer is 5 by 4 cubes.'), short: '5 × 4 × 3', why: '5 × 4 = 20 in a layer. 20 × 3 = <b>60</b>.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: volume', run: function (sc) {
-    G4.worked(sc, 'Volume: what <em>fills</em> it.', [box(5, 3, 4), B('5 × 3 = 15 in a layer'), B('15 × 4 = 60')],
-      ['Length 5, width 3, height 4.', 'One layer on the bottom: 15 cubes.', '4 layers: 60 cubic inches.'], 'Volume = length × width × height.');
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: volume', run: function (sc) {
+    demo(sc, 'Volume: what <em>fills</em> it.', [
+      { draw: function () { crate({ l: 5, w: 3, hmax: 5, at: 0 }); }, line: 'A box 5 long, 3 wide. One layer: 5 × 3 = 15 candies.' },
+      { draw: function () { crate({ l: 5, w: 3, hmax: 5, at: 1 }); }, line: 'One layer in the box: 15.' },
+      { draw: function () { crate({ l: 5, w: 3, hmax: 5, at: 4 }); }, line: 'Four layers: 4 × 15 = 60 candies.' },
+      { draw: function () { crate({ l: 5, w: 3, hmax: 5, at: 4 }); }, line: 'Volume = 5 × 3 × 4 = 60 cubic inches.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the six faces', run: function (sc) {
-    G4.worked(sc, 'Open the box <em>flat</em>.', [box(5, 3, 4), net(5, 3, 4), net(5, 3, 4)],
-      ['A box has six faces.', 'Lay them flat: top and bottom, front and back, two sides.', 'They come in three matching pairs.'], 'Six faces, three pairs.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count one layer: rows × columns. Then divide.', false]; PV.ask(sc, I.layers(), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: surface area', run: function (sc) {
+    demo(sc, 'Surface area: what <em>covers</em> it.', [
+      { draw: function () { flat({ l: 5, w: 3, h: 4 }); }, line: 'Open the box flat: six faces.' },
+      { draw: function () { flat({ l: 5, w: 3, h: 4, cover: { top: 'c0', bottom: 'c0' }, lab: { top: 15, bottom: 15 } }); }, line: 'Top and bottom: 5 × 3 = 15 each.' },
+      { draw: function () { flat({ l: 5, w: 3, h: 4, cover: { top: 'c0', bottom: 'c0', front: 'c1', back: 'c1' }, lab: { top: 15, bottom: 15, front: 20, back: 20 } }); }, line: 'Front and back: 5 × 4 = 20 each.' },
+      { draw: function () { flat({ l: 5, w: 3, h: 4, cover: { top: 'c0', bottom: 'c0', front: 'c1', back: 'c1', left: 'c2', right: 'c2' }, lab: { top: 15, bottom: 15, front: 20, back: 20, left: 12, right: 12 } }); }, line: 'Two sides: 3 × 4 = 12 each. All: 2 × (15 + 20 + 12) = 94.' }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: surface area', run: function (sc) {
-    G4.worked(sc, 'Surface area: what <em>covers</em> it.', [net(5, 3, 4), B('5 × 3 = 15 · 5 × 4 = 20 · 3 × 4 = 12'), B('15 + 20 + 12 = 47'), B('2 × 47 = 94')],
-      ['Top, front and side: one of each pair.', 'Their areas: 15, 20 and 12.', 'Add them: 47.', 'Each pair has two faces: 94 square inches.'], 'Surface area = 2 × (l × w + l × h + w × h).');
+  S.push({ id: 'we4w', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Two faces are the same size: top and bottom, front and back, two sides.', false]; PV.ask(sc, I.wrap(), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which faces are the same?', true];
+    PV.ask(sc, { kind: 'who', say: 'Surface area of this box? Who\'s right?', show: box(6, 2, 3),
+      opts: [{ name: 'Dovid', say: '6 × 2 × 3 = 36. I multiplied the sides.', pic: PIC.dovid }, { name: 'Binyamin', say: '12 + 18 + 6 = 36. Twice: 72. Each face has a twin.', pic: PIC.binyamin }, { name: 'Avrumi', say: '12 + 18 + 6 = 36. I added one of each face.', pic: PIC.avrumi }], right: 1,
+      why: '6 × 2 = 12, 6 × 3 = 18, 2 × 3 = 6. Each face has a twin: 2 × 36 = <b>72</b>. Dovid found the volume. Avrumi forgot the twins.', pay: 'Binyamin is right!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: which one?', run: function (sc) {
+  S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: fill or wrap?', run: function (sc) {
     G4.worked(sc, 'Outside or <em>inside</em>?', [tell('Wrap it in paper.'), tell('Fill it with treats.'), tell('A ribbon around the lid\'s edge.')],
       ['Paper covers the outside: surface area, square inches.', 'Treats fill the inside: volume, cubic inches.', 'A ribbon goes only around: the length around.'], 'Ask: cover it, fill it, or go around it?');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Length × width × height.', false];
-    PV.ask(sc, { kind: 'pad', n: 84, max: 3, say: 'Volume in cubic inches?', show: box(7, 2, 6), short: 'V 7 by 2 by 6', why: '7 × 2 = 14. 14 × 6 = <b>84</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which faces are the same?', true];
-    PV.ask(sc, { kind: 'who', say: 'Surface area of this box? Who\'s right?', show: box(6, 2, 3),
-      opts: [{ name: 'Yehuda', say: '6 × 2 × 3 = 36. I multiplied the sides.', pic: PIC.yehuda }, { name: 'Binyamin', say: '12 + 18 + 6 = 36. Twice: 72. Each face has a twin.', pic: PIC.binyamin }, { name: 'Avrumi', say: '12 + 18 + 6 = 36. I added one of each face.', pic: PIC.avrumi }], right: 1,
-      why: '6 × 2 = 12, 6 × 3 = 18, 2 × 3 = 6. Each face has a twin: 2 × 36 = <b>72</b>. Yehuda found the volume. Avrumi forgot the twins.', pay: 'Binyamin is right!' }, 'learn', PV.go);
-  } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Cover it, fill it, or go around?', true]; PV.ask(sc, I.need(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Three pairs, each twice.', true]; PV.ask(sc, I.sa(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five mishloach manos boxes */
-  var MY = [
-    { kind: 'pad', n: 94, max: 3, say: 'Box 1: paper to wrap it?', show: box(5, 3, 4), short: 'box 1 paper', who: 'Box 1 paper', why: '2 × (15 + 20 + 12) = <b>94</b> square inches.', pay: '94!' },
-    { kind: 'pad', n: 60, max: 3, say: 'Box 1: treats to fill it?', show: box(5, 3, 4), short: 'box 1 treats', who: 'Box 1 treats', why: '5 × 3 × 4 = <b>60</b> cubic inches.', pay: '60!' },
-    { kind: 'pad', n: 150, max: 3, say: 'Box 2, a cube: paper to wrap it?', show: box(5, 5, 5), short: 'box 2 paper', who: 'Box 2 paper', why: 'Six faces of 25: <b>150</b> square inches.', pay: '150!' },
-    { kind: 'pad', n: 45, max: 3, dec: false, say: 'Box 3: treats to fill it?', show: box(4.5, 2, 5), short: 'box 3 treats', who: 'Box 3 treats', why: '4.5 × 2 = 9. 9 × 5 = <b>45</b> cubic inches.', pay: '45!' },
-    { kind: 'pad', n: 3, max: 2, say: 'Box 4 holds 72 cubic inches. How high?', show: tell('Box 4 is 6 in long and 4 in wide.'), short: 'box 4 height', who: 'Box 4 height', why: '6 × 4 = 24. 72 ÷ 24 = <b>3</b> in.', pay: '3 inches!' }
-  ], mi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Five boxes', run: function bigRun(sc) {
-    var hd = G4.bigHead(PIC.gift, 'A wrapped box tied with a ribbon', 'Pack and wrap the boxes.'); window.__big = { ask: true }; STAGE.item();
-    PV.ask(sc, Object.assign({}, MY[mi]), 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: MY[mi].who, slip: String(MY[mi].n) }); mi++; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Paper to wrap it. What went wrong?', show: box(2, 3, 4) + G4.oopsShow(PIC.tzvi, 'Tzvi', '2 × 3 × 4 = 24 ?'),
-      opts: ['He found the volume. Add the six faces.', 'He must add the sides: 2 + 3 + 4 = 9.', 'Nothing. 24 square inches is the right answer.'], right: 0, n: 'volume, not surface area',
-      why: '2 × 3 × 4 is what fills it. Paper covers six faces.', pay: 'Cover means faces!' }, 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 52, max: 2, say: 'Fix it. Surface area?', show: box(2, 3, 4), short: 'fix', why: '6 + 8 + 12 = 26. 2 × 26 = <b>52</b>.' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      I.vol(),   /* today's skill in the mixed review (MISTAKES 7), first here: the check also opens with vol (MISTAKES 3f) */
-      { kind: 'pad', n: 24, max: 2, say: 'Area of the triangle in square inches?', show: tell('A triangle has a base of 8 in and a height of 6 in.'), short: 'triangle 8, 6', why: '8 × 6 ÷ 2 = <b>24</b>.' },
-      { kind: 'pad', n: 8, max: 2, say: 'What is the mean?', show: tell('Pages read: 6, 9, 7, 10, 8.'), short: 'mean', why: '6 + 9 + 7 + 10 + 8 = 40. 40 ÷ 5 = <b>8</b>.' },
-      { kind: 'pad', n: 12, max: 2, say: 'Find 20% of 60.', show: B('20% of 60 = ' + Q), short: '20% of 60', why: '10% is 6. 20% is <b>12</b>.' },
-      { kind: 'pad', n: 15, max: 2, say: 'Fill in the ratio.', show: B('2 : 3 = 10 : ' + Q), short: '2:3 = 10:?', why: '2 × 5 = 10, so 3 × 5 = <b>15</b>.' }
-    ]);
-  } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Cover it: <em>surface area</em>. Fill it: <em>volume</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your mishloach manos boxes', home: 'Measure a cereal box. Find its volume and its surface area.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-vol7', skill: 'I can find the surface area and the volume of a box.', builds: 'Level 5: volume of a box by cube layers', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
+  G4.done(S, { say: 'Cover it: <em>surface area</em>. Fill it: <em>volume</em>.', pic: PIC.gift, alt: PIC.giftAlt, title: 'The prizes are packed', home: 'Measure a cereal box. Find its volume and its surface area.' }, bx);
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.GEO.L07.02', lv: 'BX' }, shufPicks: true, id: 'g6-vol7', skill: 'I can find the surface area and the volume of a box.', builds: 'Level 5: volume of a box by cube layers', grower: { label: 'Boxes packed', slots: 24 }, screens: S }); });
 })();
