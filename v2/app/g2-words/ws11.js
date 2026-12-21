@@ -10,6 +10,7 @@ WSU({
 "reteach": {"way": "where the sound is: inside or at the end", "teach": [{"label": "rain", "title": "Say <em>rain</em>. Long a is inside.", "parts": ["r", "ai", "n"], "notes": ["r.", "ai: long a inside.", "n."], "end": "<b>rain</b>."}, {"label": "stay", "title": "Say <em>stay</em>. Long a is at the end.", "parts": ["s", "t", "ay"], "notes": ["s.", "t.", "ay: long a at the end."], "end": "<b>stay</b>."}]},
 "groups": [
 {
+"blank": "ai",
 "bin": "ai (as in rain)",
 "tap": "ai",
 "words": [
@@ -19,6 +20,7 @@ WSU({
 ]
 },
 {
+"blank": "ay",
 "bin": "ay (as in day)",
 "tap": "ay",
 "words": [
@@ -27,6 +29,7 @@ WSU({
 ]
 },
 {
+"blank": "eigh|ea|ey",
 "bin": "ea, eigh, ey",
 "tap": "ea, eigh or ey",
 "words": [

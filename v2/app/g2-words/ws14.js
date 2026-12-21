@@ -10,6 +10,7 @@ WSU({
 "reteach": {"way": "the same sound, two spellings, with pictures", "teach": [{"label": "bee", "title": "Say <em>bee</em>.", "parts": ["b", "ee"], "notes": ["b.", "ee: long e."], "end": "<b>bee</b>."}, {"label": "leaf", "title": "Say <em>leaf</em>. The same long e.", "parts": ["l", "ea", "f"], "notes": ["l.", "ea: long e too.", "f."], "end": "<b>leaf</b>. Learn which one each word uses."}]},
 "groups": [
 {
+"blank": "ee",
 "bin": "ee (as in see)",
 "tap": "ee",
 "words": [
@@ -19,6 +20,7 @@ WSU({
 ]
 },
 {
+"blank": "ea",
 "bin": "ea (as in eat)",
 "tap": "ea",
 "words": [
@@ -27,6 +29,7 @@ WSU({
 ]
 },
 {
+"blank": "ie|ey|y$|e$",
 "bin": "ie, y, ey, e",
 "tap": "ie, y, ey, e",
 "words": [

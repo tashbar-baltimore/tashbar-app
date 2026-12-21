@@ -10,6 +10,7 @@ WSU({
 "reteach": {"way": "where the sound is", "teach": [{"label": "coat", "title": "Say <em>coat</em>. Long o inside.", "parts": ["c", "oa", "t"], "notes": ["c.", "oa: long o inside.", "t."], "end": "<b>coat</b>."}, {"label": "grow", "title": "Say <em>grow</em>. Long o at the end.", "parts": ["g", "r", "ow"], "notes": ["g.", "r.", "ow: long o at the end."], "end": "<b>grow</b>."}]},
 "groups": [
 {
+"blank": "oa",
 "bin": "oa (as in boat)",
 "tap": "oa",
 "words": [
@@ -19,6 +20,7 @@ WSU({
 ]
 },
 {
+"blank": "ow",
 "bin": "ow (as in snow)",
 "tap": "ow",
 "words": [
@@ -28,6 +30,7 @@ WSU({
 ]
 },
 {
+"blank": "oe|o",
 "bin": "o or oe",
 "tap": "o or oe",
 "words": [

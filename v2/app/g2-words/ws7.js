@@ -6,10 +6,11 @@ WSU({
 "skill": "I can spell short u, and long u with a silent e.",
 "builds": "Unit 6: short o and long o (silent e)",
 "scene": {"pic": "/pics/ws-u07-mule.webp", "alt": "Long ago, a bearded sock maker loads a sack of socks onto a mule; a boy holds the rope", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 60, "y": 42, "w": 24}, "grows": {"pieces": ["/pics/ws2-g-sock.webp"], "size": 5, "n": 10, "at": [[38, 92, 0], [44, 95, 0], [50, 92, 0], [56, 95, 0], [62, 92, 0], [68, 95, 0], [74, 92, 0], [41, 88, 0], [53, 88, 0], [65, 88, 0]]}},
-"today": "Short u, or long u with a silent e.",
+"today": "Short u, or long u with silent e.",
 "reteach": {"way": "the picture changes when the e comes", "teach": [{"label": "cub", "title": "Say <em>cub</em>.", "parts": ["c", "u", "b"], "notes": ["c.", "u, like up.", "b."], "end": "A bear cub: <b>cub</b>."}, {"label": "cube", "title": "Put e at the end.", "parts": ["c", "u", "b", "e"], "notes": ["c.", "u says its name.", "b.", "e."], "end": "Now it is a cube: <b>cube</b>."}]},
 "groups": [
 {
+"blank": "u[^aeiou]+$",
 "bin": "short u (as in up)",
 "tap": "short u",
 "words": [
@@ -22,7 +23,8 @@ WSU({
 ]
 },
 {
-"bin": "long u, u_e (as in mule)",
+"blank": "u(?<k>[^aeiou]+)e",
+"bin": "long u + silent e (as in mule)",
 "tap": "long u",
 "words": [
 "mule",
@@ -33,7 +35,7 @@ WSU({
 }
 ],
 "SENT": {
-"mule": "A ___ can tote a big load.",
+"mule": "A ___ can carry a big load.",
 "hum": "Can you ___ a tune?",
 "use": "I ___ a pen in class.",
 "fun": "We had ___ at the lake.",
@@ -163,7 +165,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word says the name of u?",
-"show": "<p class=\"spsent\">u says its name: /ū/ as in <b>mule</b></p>",
+"show": "<p class=\"spsent\">u says its name, as in <b>mule</b></p>",
 "opts": [
 "hum",
 "huge"
@@ -200,7 +202,7 @@ WSU({
 ],
 "notes": [
 "Write <b>m</b>.",
-"The u says its name: /ū/. Write <b>u</b>.",
+"The u says its name. Write <b>u</b>.",
 "Write <b>l</b>.",
 "Add a silent <b>e</b>. It makes u say its name."
 ],
@@ -294,7 +296,7 @@ WSU({
 ],
 "right": 0,
 "n": "silent e",
-"why": "Huge says /ū/. Long u needs a silent e: <b>huge</b>.",
+"why": "Huge has long u. Long u needs a silent e: <b>huge</b>.",
 "pay": "Huge has a silent e!",
 "w": "huge"
 },
