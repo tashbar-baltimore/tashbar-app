@@ -781,7 +781,7 @@
     }
     if (it.kind === 'rcut') {   /* cut a ribbon: stretch it to a length */
       var L = it.from || 1;
-      PV.show(sc, head + STAGE.say(it.say) + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 ' + (it.cm ? 'cm' : 'inch') + '</button><button class="trade" data-rc="1">+ 1 ' + (it.cm ? 'cm' : 'inch') + '</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 ' + (it.cm ? 'cm' : 'inch') + '</button><button class="trade" data-rc="1">+ 1 ' + (it.cm ? 'cm' : 'inch') + '</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
       var drawR = function () { $('#rl2').innerHTML = PV.ruler(0, L, { color: it.color, cm: it.cm }); };
       $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(it.cm ? 30 : 12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
       $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), (typeof it.why === 'function' ? it.why(L) : it.why) || ('This ribbon is ' + L + (it.cm ? ' cm' : ' inches') + '. We need ' + it.n + '.')); };   /* why may be a function of the length he cut (show its real result) */
