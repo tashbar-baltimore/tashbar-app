@@ -30,8 +30,8 @@
     /* a mixed number and a fraction, as The River Run W4 asks: kind 'cross' (plus, past the next post), 'keep' (take away, the wholes stay),
        'borrow' (take away more parts than there are: back past the post). The boat hops part by part; posts show the wholes. */
     mix: function (help, kind, fix) { kind = kind || PV.pick(['cross', 'keep', 'borrow']);
-      var v = fix || RO.fresh(function () { var d = PV.pick(kind === 'cross' ? [2, 3, 4, 5] : [3, 4, 5]), w = kind === 'cross' ? 1 : R(1, 2), a, b;
-          do { a = R(1, d - 1); b = R(1, d - 1); } while (kind === 'cross' ? a + b < d : kind === 'keep' ? a <= b : a >= b);
+      var v = fix || RO.fresh(function () { var d = PV.pick(kind === 'cross' ? [2, 3, 4, 5] : [3, 4, 5]), w, a, b;
+          do { w = kind === 'cross' ? 1 : R(1, 2); a = R(1, d - 1); b = R(1, d - 1); } while ((kind === 'cross' ? a + b < d : kind === 'keep' ? a <= b : a >= b) || [[3, 1, 2, 2], [3, 2, 1, 2], [4, 1, 3, 2], [4, 2, 1, 3]].some(function (t) { return t[0] === d && t[1] === w && t[2] === a && t[3] === b; }));   /* never a problem from Watch me or Together */
           return [d, w, a, b]; }), d = v[0], w = v[1], a = v[2], b = v[3], plus = kind === 'cross', s0 = w * d + a, n = plus ? s0 + b : s0 - b, op = plus ? ' + ' : ' − ';
       var why = plus ? w + ' and ' + a + '/' + d + ' + ' + b + '/' + d + ' = ' + w + ' and ' + (a + b) + '/' + d + '. ' + d + '/' + d + ' make a whole: <b>' + RO.mixSay(n, d) + '</b>.'
         : kind === 'keep' ? 'Take ' + b + '/' + d + ' from ' + a + '/' + d + '. Keep the ' + w + (w > 1 ? ' wholes' : ' whole') + ': <b>' + RO.mixSay(n, d) + '</b>.'

@@ -52,7 +52,7 @@
     RO.put({ W: 3, d: 4, labels: true, boat: 7, boatText: RO.smix(7, 4) }); PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var d = PV.pick([3, 4]);
-    PV.ask(sc, { kind: 'pad', n: d, max: 2, say: 'Warm-up. How many ' + (d === 3 ? 'thirds' : 'fourths') + ' make 1 whole?', show: B(red + '/' + d + ' = 1'), short: '?/' + d + ' = 1', why: '<b>' + d + '/' + d + '</b> is 1 whole: all ' + d + ' parts.' }, 'learn', PV.go); } });
+    PV.ask(sc, RO.act({ W: 1, d: d, ans: d, say: 'Warm-up. Tap where ' + d + '/' + d + ' is.', show: B(d + '/' + d), line: 'Count the parts from 0.', short: 'tap ' + d + '/' + d, pay: d + '/' + d + ' = 1!', why: 'All ' + d + ' parts make 1 whole: <b>' + d + '/' + d + ' = 1</b>, the post.' }), 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: to a fraction', run: function (sc) {
     RO.watch(sc, 'Watch me: ' + mn(2, 3, 4) + ' = ?/4.', [
       { line: 'Each whole is cut in 4.', rope: { W: 3, d: 4, labels: true } },

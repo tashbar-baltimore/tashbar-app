@@ -21,7 +21,7 @@
   var why1 = function (a, b, d) { var k = d / b; return b + ' × ' + k + ' = ' + d + ', so ' + a + ' × ' + k + ' = ' + a * k + '. <b>' + a + '/' + b + ' = ' + a * k + '/' + d + '</b>. Same place, new name.'; };
   var I = {
     /* tap the float that is the same place as a/b, on a rope cut in d */
-    same: function (p, help) { p = p || RO.fresh(function () { return PV.pick(PAIRS); }); var a = p[0], b = p[1], d = p[2];
+    same: function (p, help) { p = p ? RO.fresh(function () { return p; }) : RO.fresh(function () { return PV.pick(PAIRS); }); var a = p[0], b = p[1], d = p[2];
       return RO.act({ W: 1, d: d, old: b, help: help, ans: a * d / b, say: a + '/' + b + ' = ?/' + d + '. Tap that float.', show: Q(a + '/' + b + ' = ?/' + d),
         line: 'The gold marks cut the rope in ' + b + '.', short: a + '/' + b + ' = ?/' + d, pay: 'Same place!', why: why1(a, b, d) }); },
     /* Eli's slip: he adds 1 to the top and the bottom */
@@ -29,7 +29,8 @@
       return RO.act({ W: 1, d: d, old: b, ans: a * d / b, say: 'Eli says ' + a + '/' + b + ' = ' + (a + 1) + '/' + (b + 1) + '. Where is ' + a + '/' + b + ' really?', show: Q(a + '/' + b + ' = ?/' + d),
         short: 'Eli ' + a + '/' + b, pay: 'Fixed!', why: 'Adding 1 to both moves the place. Multiply both instead. ' + why1(a, b, d) }); },
     /* compare a1/b1 with a2/d: put a1/b1 on the d rope, then tap the sign */
-    cmp: function (help) { var b1 = PV.pick([2, 3, 4, 6]), k = b1 === 3 ? PV.pick([2, 4]) : R(2, Math.floor(12 / b1)), d = b1 * k, a1 = R(1, b1 - 1), a2; do { a2 = R(1, d - 1); } while (a2 === a1 * k && Math.random() < .7);
+    cmp: function (help) { var q = RO.fresh(function () { var b1 = PV.pick([2, 3, 4, 6]), k = b1 === 3 ? PV.pick([2, 4]) : R(2, Math.floor(12 / b1)), a1 = R(1, b1 - 1), a2; do { a2 = R(1, b1 * k - 1); } while (a2 === a1 * k && Math.random() < .7); return [b1, k, a1, a2]; }),
+        b1 = q[0], k = q[1], d = b1 * k, a1 = q[2], a2 = q[3];
       var m = a1 * k, want = m > a2 ? '>' : m < a2 ? '<' : '=', word = m > a2 ? 'more than' : m < a2 ? 'less than' : 'the same as';
       return RO.act({ W: 1, d: d, old: b1, help: help, ans: m, flag: { k: a2, text: a2 + '/' + d }, say: 'Which is more, ' + a1 + '/' + b1 + ' or ' + a2 + '/' + d + '?', show: Q(a1 + '/' + b1 + '  ?  ' + a2 + '/' + d),
         line: 'Put ' + a1 + '/' + b1 + ' on this rope first.', qline: 'Put ' + a1 + '/' + b1 + ' on the rope. Then tap the sign.', short: a1 + '/' + b1 + ' ? ' + a2 + '/' + d, pay: a1 + '/' + b1 + ' ' + want + ' ' + a2 + '/' + d,
