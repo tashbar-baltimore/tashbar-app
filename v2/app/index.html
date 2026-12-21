@@ -1210,8 +1210,8 @@ TOOLS.signup = async () => {
  const loadSons = async () => { if (!adult || adult.kind !== 'parent') return; try { st.sons = (await api('v2bList')).boys; } catch (e) { st.sons = []; } render(); };
  function render() {
   const f = st.f;
-  if (st.done) { body.innerHTML = `<div class="sudone"><h3>${esc(st.done.name)} is signed up.</h3><p>He signs in on the Royal Road with the code you gave him. His Morning Door shows his own work.</p>
-   ${adult && adult.kind === 'staff' ? `<p class="tnone">Add him to a class: <button type="button" class="quiet" data-lvopen="${esc(st.done.id)}">Boys' Levels</button></p>` : ''}<div class="tgo"><button type="button" class="gold" data-again>Sign up another boy</button></div></div>${sonsHtml()}`; return; }
+  if (st.done) { body.innerHTML = `<div class="sudone"><h3>${esc(st.done.name)} is signed up.</h3><p>He signs in on the Royal Road with the code you gave him. His lessons show in My Learning, at his level, as they are ready.</p>
+   ${adult && adult.kind === 'staff' ? `<p class="tnone">Add him to a class: <button type="button" class="quiet" data-lvopen="${esc(st.done.id)}">Open Boys' Levels</button></p>` : '<p class="tnone">His teacher adds him to a class later.</p>'}<div class="tgo"><button type="button" class="gold" data-again>Sign up another boy</button></div></div>${sonsHtml()}`; return; }
   body.innerHTML = `<h3>1. His name</h3><div class="suname"><label>First name<input class="tin" id="suf" maxlength="24" autocomplete="off" value="${esc(f.first)}"></label>
     <label>First letter of his last name<input class="tin" id="sul" maxlength="1" autocomplete="off" value="${esc(f.li)}"></label></div>
    <h3>2. His grade</h3><div class="tchips">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g => `<button type="button" data-grade="${g}" aria-pressed="${f.grade === g}">${g === 0 ? 'Kindergarten' : 'Grade ' + g}</button>`).join('')}</div>
