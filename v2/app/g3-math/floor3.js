@@ -1,8 +1,8 @@
 /* v2/app/g3-math/floor3.js: the world of the Grade 3 area-and-perimeter unit (meas3a, per3; seat L-23, 2026-12-21).
    The boys get the sukkah ready: they cover the floor with square mats (1 foot on a side) and lay boards along its edge.
    Area is how many mats cover the floor (rows times mats in a row); perimeter is how many feet of boards go all the way around.
-   Art: order L23-SUKKAH (docs/art-orders/L23-SUKKAH.md). Stand-ins until it arrives: scene core-math-meas0401-today, the board
-   game-plank-flat, the mats plain straw squares ("waiting for art").
+   Art: order L23-SUKKAH (docs/art-orders/L23-SUKKAH.md). Stand-ins until it arrives: scene core-math-meas0401-today, the boards
+   plain wood strips, the mats plain straw squares ("waiting for art").
    F3.show(r, c, o)  draws the floor: o.mats (how many rows are covered; true = all), o.cells (a count laid one by one), o.boards [top, right, bottom, left],
                      o.labels (side lengths), o.q (the side marked ?).
    F3.area(o)        the act: mode 'rows' (tap a row to lay a whole row; then how many mats), mode 'one' (tap each square; then how many),
@@ -11,7 +11,7 @@
    F3.demo(sc, title, steps) a Watch me: steps { r, c, mats, cells, boards, labels, line }. */
 (function () {
   var $ = function (q) { return document.querySelector(q); }, $$ = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
-  var MAT = '', BOARD = '/pics/game-plank-flat.webp';   /* MAT: L23-SUKKAH-2 when it arrives (a plain straw square until then) */
+  var MAT = '';   /* MAT: L23-SUKKAH-2 and the board L23-SUKKAH-3 when they arrive (plain straw squares and wood strips until then) */
   var F3 = window.F3 = {};
   F3.SCENE = { pic: '/pics/core-math-meas0401-today.webp', alt: 'Boys lay square straw mats edge to edge to cover a sukkah floor', work: true };
   F3.END = { pic: '/pics/core-math-meas0401-today.webp', alt: 'Boys lay square straw mats edge to edge to cover a sukkah floor' };
@@ -22,7 +22,8 @@
     '.f3-cell.on img{width:100%;height:100%;display:block}.f3-cell.tap{cursor:pointer}.f3-cell.new{animation:f3in .3s ease-out}' +
     '.f3-row{position:absolute;background:none;border:0;padding:0;cursor:pointer}' +
     '.f3-bd{position:absolute;box-sizing:border-box;border:2px dashed #2e7a3c;border-radius:6px;background:rgba(46,122,60,.08);padding:0;cursor:pointer}' +
-    '.f3-bd.on{border:0;background:url(' + BOARD + ') center/100% 100% no-repeat;cursor:default}.f3-bd.on.v{background-size:100% 100%}' +
+    '.f3-bd.on{border:1px solid #7a4a1c;border-radius:3px;background:linear-gradient(180deg,#c99559,#a8743c 55%,#8f5f2e);cursor:default}.f3-bd.on.v{background:linear-gradient(90deg,#c99559,#a8743c 55%,#8f5f2e)}' +
+    '.f3-bd:not(.on)::before{content:"";position:absolute;inset:-12px}' +
     '.f3-lb{position:absolute;transform:translate(-50%,-50%);font:900 clamp(10px,1.4vw,18px)/1 system-ui,sans-serif;color:#7a3e00;background:#ffe6a8;border-radius:8px;padding:2px 6px;white-space:nowrap;pointer-events:none}' +
     '.f3-lb.q{background:#e0452b;color:#fff}.f3-tag{position:absolute;transform:translateY(-50%);font:900 clamp(9px,1.2vw,15px)/1 system-ui,sans-serif;color:#7a3e00;background:#ffe6a8;border-radius:6px;padding:1px 4px;pointer-events:none}' +
     '@keyframes f3in{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}';
@@ -32,7 +33,7 @@
   var geo = function (r, c) { var h = host(), W = h.clientWidth || 600, H = h.clientHeight || 340, aw = W * .7, ah = H * .56, s = Math.floor(Math.min(aw / c, ah / r));
     return { s: s, x: Math.round(W * .1 + (aw - c * s) / 2), y: Math.round(H * .3 + (ah - r * s) / 2), W: W, H: H }; };
   /* o = { mats: rows covered (true = all), cells: count laid one by one, boards: [t, r, b, l], labels: true, q: 'w' | 'h', tapRows, tapCells, tapSides, tags, fresh } */
-  F3.show = function (r, c, o) { o = o || {}; var g = geo(r, c), s = g.s, h = '<div class="f3-back"></div>', full = o.mats === true ? r : (o.mats || 0), bt = Math.max(6, Math.round(s * .28));
+  F3.show = function (r, c, o) { o = o || {}; var g = geo(r, c), s = g.s, h = '<div class="f3-back"></div>', full = o.mats === true ? r : (o.mats || 0), bt = Math.max(9, Math.round(s * .28));
     for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) { var k = i * c + j, on = i < full || (o.cells != null && k < o.cells);
       h += '<' + (o.tapCells && !on ? 'button' : 'span') + ' class="f3-cell' + (on ? ' on' : '') + (o.tapCells && !on ? ' tap' : '') + (o.fresh === i || o.freshCell === k ? ' new' : '') + '" data-f3c="' + k + '" style="left:' + (g.x + j * s) + 'px;top:' + (g.y + i * s) + 'px;width:' + s + 'px;height:' + s + 'px"' + (o.tapCells && !on ? ' aria-label="lay a mat"' : '') + '>' + (on && MAT ? '<img src="' + MAT + '" alt="">' : '') + '</' + (o.tapCells && !on ? 'button' : 'span') + '>'; }
     if (o.tapRows) for (var i2 = 0; i2 < r; i2++) if (i2 >= full) h += '<button class="f3-row" data-f3r="' + i2 + '" style="left:' + g.x + 'px;top:' + (g.y + i2 * s) + 'px;width:' + c * s + 'px;height:' + s + 'px" aria-label="lay row ' + (i2 + 1) + '"></button>';
