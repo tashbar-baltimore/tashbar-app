@@ -1,5 +1,7 @@
 # Seats for the 2.0 launch (docs/v2-all/program/LAUNCH-PROMPT.md)
 
+> **HISTORY, NOT A CLAIM TABLE (2026-12-21).** The one board for every 2.0 claim is `docs/v2-all/STATUS.md`. Every seat below was quiet over 2 hours on 2026-12-21; their open work is POOL line P6 there. Read this page only for old reviews and handoffs; never claim here.
+
 **This table is the ONLY claim for 2.0 work (HoS 2026-12-16: "make sure that people aren't doing the same work twice").** The older claim branches (`claude/claim-v2-*`, and `claude/claim-game-*` for the 2.0 copy of a game) no longer give a seat; their sessions are written into the rows below. One session per seat, one seat per session.
 
 **To take a seat:** do the duplicate check (LAUNCH-PROMPT.md section 3b), write your session name and the date in the row, commit, push to `claude/v2-all`, then start. A seat whose last commit (in its folder or card) is over 2 hours old may be taken over: write "taken over from <old session>" and start at its card's "Next". A session that finds its seat taken over does not go back to it: it takes the next open seat.

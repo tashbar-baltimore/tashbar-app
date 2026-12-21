@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steer the boat · mechanic proof (plain shapes) · Tashbar Learning 2.0</title>
+<link rel="stylesheet" href="../../stage/stage.css">
+<!-- MECHANIC PROOF, NOT A FINISHED GAME (coordinator seat, 2026-12-21; card docs/v2-all/pieces/COORD-STEER-PROOF.md).
+     Plain shapes on purpose: the move is tested before any art is ordered. Never linked from the Royal Road.
+     The move IS the math: the boat starts at a buoy; each oar stroke moves it one mark; where it drops anchor is the answer.
+     There are no answer choices to tap. ?n=int  = numbers below zero (River chapter 5, int7a).  ?debug=1 = the measures panel. -->
+<style>
+  html,body{margin:0;background:#eaf4fb;font-family:"Andika",system-ui,sans-serif;color:#17324d}
+  #app{max-width:1100px;margin:0 auto;padding:12px 12px 20px;display:flex;flex-direction:column;gap:10px;min-height:100vh;box-sizing:border-box}
+  #top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px}
+  #ask{font-size:32px;font-weight:900;text-align:center;min-height:46px;line-height:1.25}
+  #say{font-size:20px;text-align:center;min-height:28px}
+  #river{width:100%;height:auto;display:block;border-radius:18px;background:#7cc0e8;touch-action:none;user-select:none}
+  #pad{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+  .oar{font:inherit;font-size:34px;font-weight:900;width:92px;height:72px;border-radius:18px;border:0;background:#fff;color:#17324d;box-shadow:0 5px 0 #9bb3c7;cursor:pointer}
+  .oar:active{transform:translateY(3px);box-shadow:0 2px 0 #9bb3c7}
+  #anchor{min-width:190px;height:72px}
+  #dbg{display:none;font:13px/1.4 ui-monospace,monospace;background:#fff;border-radius:10px;padding:8px;white-space:pre-wrap}
+  .ok #ask{color:#1d7a3a} .no #ask{color:#b0471a}
+  @media (max-width:500px){#ask{font-size:26px} .oar{width:78px;height:64px} #anchor{min-width:150px;height:64px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top"><span id="prog">1 of 6</span><span id="best"></span></div>
+  <div id="ask" aria-live="polite"></div>
+  <svg id="river" viewBox="0 0 1000 380" role="img" aria-label="A river with a marked rope across it, like a number line, and a boat on it"></svg>
+  <div id="say" aria-live="polite"></div>
+  <div id="pad">
+    <button class="oar" id="left" aria-label="Row one mark to the left">◀</button>
+    <button class="st-go" id="anchor">Drop anchor</button>
+    <button class="oar" id="right" aria-label="Row one mark to the right">▶</button>
+  </div>
+  <div id="dbg"></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search), INT = Q.get('n') === 'int', DEBUG = Q.get('debug') === '1';
+  var MIN = INT ? -10 : 0, MAX = INT ? 10 : 20, X0 = 50, X1 = 950, RY = 250;
+  var NS = 'http://www.w3.org/2000/svg', $ = function (id) { return document.getElementById(id); };
+  var svg = $('river'), ask = $('ask'), say = $('say'), app = $('app');
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+  function xOf(v) { return X0 + (v - MIN) * (X1 - X0) / (MAX - MIN); }
+  function sgn(n) { return n < 0 ? '−' + (-n) : String(n); }
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+
+  /* ---------- six items per run: the plain skill, then harder (the rope's numbers fade), new numbers every run ---------- */
+  function makeRun() {
+    var out = [], used = {};
+    function add(it) { var k = it.from + ':' + it.by; if (used[k]) return false; used[k] = 1; out.push(it); return true; }
+    var plan = INT ? ['add', 'add', 'cross', 'take', 'cross', 'take'] : ['add', 'add', 'ten', 'take', 'ten', 'take'];
+    plan.forEach(function (kind, i) {
+      var it, tries = 0;
+      do {
+        tries++;
+        if (!INT) {
+          if (kind === 'add') { var a = rnd(2, 8), b = rnd(2, 10 - a); it = { from: a, by: b }; }
+          else if (kind === 'ten') { var a2 = rnd(6, 9), b2 = rnd(11 - a2, 9); it = { from: a2, by: b2 }; if (a2 + b2 > 18) it = null; }
+          else { var a3 = rnd(11, 18), b3 = rnd(3, 9); it = { from: a3, by: -b3 }; }
+        } else {
+          if (kind === 'add') { var c = rnd(-9, 2), d = rnd(2, 6); it = { from: c, by: d }; }
+          else if (kind === 'cross') { var e = rnd(-7, -2), f = rnd(-e + 1, -e + 5); it = { from: e, by: f }; if (e + f > 9) it = null; }
+          else { var g = rnd(1, 6), h = rnd(g + 1, g + 6); it = { from: g, by: -h }; if (g - h < -9) it = null; }
+        }
+      } while ((!it || it.by === 0 || it.from + it.by < MIN + 1 || it.from + it.by > MAX - 1 || !add(it)) && tries < 50);
+      out[out.length - 1].fade = i >= 2;   /* from item 3 on only the start and every 5th number show: count the marks, do not read them */
+    });
+    return out;
+  }
+
+  /* ---------- the picture: plain shapes only ---------- */
+  var boat, arcs, labels = {}, buoy;
+  function drawRiver() {
+    svg.innerHTML = '';
+    el('rect', { x: 0, y: 0, width: 1000, height: 70, fill: '#8bc98b' });
+    el('rect', { x: 0, y: 330, width: 1000, height: 50, fill: '#8bc98b' });
+    el('line', { x1: X0 - 20, y1: RY, x2: X1 + 20, y2: RY, stroke: '#5b3a1a', 'stroke-width': 5 });
+    for (var v = MIN; v <= MAX; v++) {
+      var x = xOf(v), big = v % 5 === 0;
+      el('line', { x1: x, y1: RY - (big ? 22 : 14), x2: x, y2: RY + (big ? 22 : 14), stroke: '#5b3a1a', 'stroke-width': big ? 5 : 3 });
+      var t = el('text', { x: x, y: RY + 62, 'text-anchor': 'middle', 'font-size': INT ? 28 : 34, 'font-weight': 800, fill: '#17324d' });
+      t.textContent = sgn(v); labels[v] = t;
+    }
+    arcs = el('g', {});
+    buoy = el('circle', { cx: -100, cy: RY - 10, r: 16, fill: '#e04a2a', stroke: '#fff', 'stroke-width': 4 });
+    boat = el('g', {});
+    el('path', { d: 'M-34,-6 L34,-6 L22,16 L-22,16 Z', fill: '#8a5a2b', stroke: '#4a2e12', 'stroke-width': 3 }, boat);
+    el('rect', { x: -3, y: -54, width: 6, height: 48, fill: '#4a2e12' }, boat);
+    el('path', { d: 'M3,-52 L30,-16 L3,-16 Z', fill: '#fff' }, boat);
+  }
+  var NARROW = false, F = 1;
+  function fit() { var w = svg.getBoundingClientRect().width || 1000; NARROW = w < 700; F = NARROW ? Math.min(2, 560 / w) : 1;
+    for (var v = MIN; v <= MAX; v++) labels[v].setAttribute('font-size', Math.round((INT ? 28 : 34) * F)); if (it) showLabels(it); }
+  function showLabels(it) {
+    for (var v = MIN; v <= MAX; v++) labels[v].setAttribute('opacity', (!it.fade && !NARROW) || v === it.from || v % 5 === 0 ? 1 : 0);
+  }
+
+  /* ---------- sound: tiny tones, no files ---------- */
+  var AC = null;
+  function tone(f, ms, type, vol) {
+    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || 'sine'; o.frequency.value = f; g.gain.value = vol || 0.06; o.connect(g); g.connect(AC.destination);
+      o.start(); g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + ms / 1000); o.stop(AC.currentTime + ms / 1000 + 0.02); } catch (e) {}
+  }
+
+  /* ---------- state and measures ---------- */
+  var run, idx, it, pos, shown, anim = null, busy = false, lastDir = 0, missKinds = {}, tries = 0;
+  var M = { items: [], lat: [], runs: 0 };
+  var cur = null;   /* measures for the item on screen */
+  var pendingLat = [];
+
+  function place(v) {   /* v given: jump there; no v: draw where the glide has got to */
+    if (v != null) shown = v;
+    boat.setAttribute('transform', 'translate(' + xOf(shown) + ',' + (RY - 26) + ')');
+  }
+  /* every stroke counts at once (pos moves on the input itself); the boat on screen chases pos on the next frame,
+     so fast taps are never lost and a held key stays tight (the first proof capped a queue at 3 and dropped strokes) */
+  function stroke(dir, evT) {
+    if (busy || !it) return;
+    if (cur && cur.first == null) cur.first = performance.now() - cur.t0;
+    var to = pos + dir;
+    if (to < MIN || to > MAX) { tone(150, 90, 'square', 0.03); return; }
+    if (lastDir && dir !== lastDir) cur.turns++;
+    lastDir = dir; cur.strokes++;
+    var from = pos; pos = to;
+    var n = Math.abs(pos - it.from);
+    drawArc(from, to, pos === it.from ? '' : (pos - it.from) * Math.sign(it.by || 1) > 0 ? String(n) : '−' + n);
+    tone(330 + 22 * Math.min(n, 12), 70, 'triangle', 0.04);
+    pendingLat.push(evT || performance.now());
+    if (!anim) { anim = true; requestAnimationFrame(chase); }
+  }
+  var lastNow = null;
+  function chase(now) {
+    while (pendingLat.length) M.lat.push(Math.max(0, now - pendingLat.shift()));   /* input to the first frame that moves the boat */
+    var dt = lastNow == null ? 16 : Math.min(50, now - lastNow); lastNow = now;
+    var d = pos - shown, step = Math.max(0.04, Math.abs(d) * (1 - Math.exp(-dt / 45)));
+    shown = Math.abs(d) <= step ? pos : shown + Math.sign(d) * step;
+    place();
+    if (shown !== pos) requestAnimationFrame(chase); else { anim = null; lastNow = null; }
+  }
+  function drawArc(a, b, label, color) {
+    var xa = xOf(a), xb = xOf(b), mx = (xa + xb) / 2;
+    el('path', { d: 'M' + xa + ',' + (RY - 30) + ' Q' + mx + ',' + (RY - 85) + ' ' + xb + ',' + (RY - 30), fill: 'none', stroke: color || '#1d5fa8', 'stroke-width': 4, 'stroke-dasharray': color ? '8 6' : '' }, arcs);
+    if (label) { var t = el('text', { x: mx, y: RY - 70, 'text-anchor': 'middle', 'font-size': Math.round(26 * F), 'font-weight': 900, fill: color || '#1d5fa8' }, arcs); t.textContent = label; }
+  }
+  function clearArcs() { arcs.innerHTML = ''; }
+
+  function askLine() {
+    var n = Math.abs(it.by), dirWord = it.by > 0 ? 'right' : 'left';
+    if (INT) return sgn(it.from) + (it.by > 0 ? ' + ' : ' − ') + n + '. Row ' + n + ' to the ' + dirWord + '.';
+    return it.from + (it.by > 0 ? ' + ' : ' − ') + n + '. Row ' + n + (it.by > 0 ? ' more.' : ' back.');
+  }
+  function start(i) {
+    idx = i; it = run[i]; pos = it.from; shown = pos; lastDir = 0; tries = 0; busy = false;
+    app.className = ''; clearArcs(); showLabels(it);
+    buoy.setAttribute('cx', xOf(it.from)); place(pos);
+    ask.textContent = askLine(); say.textContent = 'Use ◀ ▶. Then drop anchor.';
+    $('prog').textContent = (i + 1) + ' of ' + run.length;
+    cur = { item: sgn(it.from) + (it.by > 0 ? '+' : '') + it.by, t0: performance.now(), first: null, strokes: 0, turns: 0, firstTry: null, miss: [] };
+    debug();
+  }
+  /* the mistake he made, by kind, so the same kind twice gets a short reteach of THAT mistake */
+  function kindOf(rowed) {
+    var want = it.by;
+    if (rowed === 0) return 'none';
+    if (Math.sign(rowed) !== Math.sign(want)) return 'way';
+    if (Math.abs(rowed) === Math.abs(want) + 1 || Math.abs(rowed) === Math.abs(want) - 1) return 'one';
+    return 'count';
+  }
+  var TEACH = {
+    one: 'Count the hops, not the marks. The start is 0 hops.',
+    way: (INT ? 'Plus goes right. Minus goes left.' : 'More goes right. Back goes left.'),
+    count: 'Count each hop out loud as you row.',
+    none: 'Row first. Then drop anchor.'
+  };
+  function anchor() {
+    if (busy || !it) return;
+    shown = pos; place();   /* anchor counts where the strokes put the boat, even mid-glide */
+    var rowed = pos - it.from, ok = rowed === it.by, ans = it.from + it.by;
+    busy = true; tries++;
+    if (ok) {
+      if (cur.firstTry == null) cur.firstTry = tries === 1;
+      app.className = 'ok';
+      ask.textContent = sgn(it.from) + (it.by > 0 ? ' + ' : ' − ') + Math.abs(it.by) + ' = ' + sgn(ans);
+      labels[ans].setAttribute('opacity', 1);
+      say.textContent = tries === 1 ? 'Yes! You landed on ' + sgn(ans) + '.' : 'Yes. ' + sgn(ans) + '.';
+      tone(660, 120); setTimeout(function () { tone(880, 160); }, 110);
+      cur.ms = Math.round(performance.now() - cur.t0); M.items.push(cur);
+      setTimeout(function () { if (idx + 1 < run.length) start(idx + 1); else end(); }, 1400);
+      return;
+    }
+    cur.firstTry = false;
+    var k = kindOf(rowed); cur.miss.push(k); missKinds[k] = (missKinds[k] || 0) + 1;
+    app.className = 'no'; tone(200, 160, 'sine', 0.05);
+    /* show what was rowed (orange) next to what was asked (dashed blue) */
+    clearArcs();
+    var s = Math.sign(rowed) || 1; for (var j = 0; j < Math.abs(rowed); j++) drawArc(it.from + s * j, it.from + s * (j + 1), String(j + 1), '#d9731a');
+    var w = Math.sign(it.by); for (var q = 0; q < Math.abs(it.by); q++) drawArc(it.from + w * q, it.from + w * (q + 1), '', '#1d5fa8');
+    var line = rowed === 0 ? TEACH.none : 'You rowed ' + Math.abs(rowed) + (Math.sign(rowed) === Math.sign(it.by) ? '' : ' the other way') + '. Row ' + Math.abs(it.by) + '.';
+    if (missKinds[k] >= 2) line = TEACH[k];   /* the same mistake twice: say the rule for that mistake */
+    say.textContent = line;
+    setTimeout(function () {
+      if (tries >= 2) { watchMe(); return; }
+      clearArcs(); pos = it.from; shown = pos; place(pos); lastDir = 0; busy = false; app.className = '';
+      ask.textContent = askLine();
+    }, 1900);
+  }
+  /* second miss on one item: it rows by itself, counting each hop, then the same kind comes back later in the run */
+  function watchMe() {
+    clearArcs(); pos = it.from; shown = pos; place(pos);
+    ask.textContent = 'Watch me.'; var n = Math.abs(it.by), w = Math.sign(it.by), j = 0;
+    (function hop() {
+      if (j >= n) {
+        ask.textContent = sgn(it.from) + (it.by > 0 ? ' + ' : ' − ') + n + ' = ' + sgn(it.from + it.by);
+        labels[it.from + it.by].setAttribute('opacity', 1);
+        cur.ms = Math.round(performance.now() - cur.t0); M.items.push(cur);
+        var again = { from: it.from + (it.from + 2 * it.by > MIN && it.from + 2 * it.by < MAX ? 1 : -1), by: it.by, fade: false };
+        if (again.from + again.by > MIN && again.from + again.by < MAX && run.length < 9) run.push(again);   /* one like it comes back */
+        setTimeout(function () { if (idx + 1 < run.length) start(idx + 1); else end(); }, 1800);
+        return;
+      }
+      var a = it.from + w * j, b = a + w; j++;
+      drawArc(a, b, String(j)); pos = b; shown = b; place(b); say.textContent = String(j); tone(330 + 22 * j, 80, 'triangle', 0.04);
+      setTimeout(hop, 600);
+    })();
+  }
+  function end() {
+    it = null; M.runs++;
+    var right = M.items.slice(-run.length).filter(function (x) { return x.firstTry; }).length;
+    var best = Math.max(right, +(localStorage.getItem('steer-best-' + (INT ? 'int' : 'g2')) || 0));
+    try { localStorage.setItem('steer-best-' + (INT ? 'int' : 'g2'), best); } catch (e) {}
+    app.className = 'ok'; ask.textContent = right + ' of ' + M.items.slice(-run.length).length + ' right on the first try.'; say.textContent = 'Again? New numbers each time.';
+    $('best').textContent = 'Best: ' + best;
+    $('anchor').textContent = 'Again'; debug();
+  }
+  function begin() { run = makeRun(); missKinds = {}; $('anchor').textContent = 'Drop anchor'; start(0); }
+
+  /* ---------- controls: buttons, arrow keys or A/D, Space or Enter, a swipe on the river ---------- */
+  function onAnchor() { if (!it) { begin(); return; } anchor(); }
+  $('left').addEventListener('pointerdown', function (e) { e.preventDefault(); stroke(-1, e.timeStamp); });
+  $('right').addEventListener('pointerdown', function (e) { e.preventDefault(); stroke(1, e.timeStamp); });
+  $('anchor').addEventListener('click', onAnchor);
+  var held = {};
+  window.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowLeft' || k === 'a' || k === 'A') { e.preventDefault(); if (e.repeat && held.l && performance.now() - held.l < 140) return; held.l = performance.now(); stroke(-1, e.timeStamp); }
+    else if (k === 'ArrowRight' || k === 'd' || k === 'D') { e.preventDefault(); if (e.repeat && held.r && performance.now() - held.r < 140) return; held.r = performance.now(); stroke(1, e.timeStamp); }
+    else if (k === ' ' || k === 'Enter') { e.preventDefault(); if (!e.repeat) onAnchor(); }
+  });
+  var sx = null;   /* a swipe: one stroke per mark the finger passes */
+  svg.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+  svg.addEventListener('pointermove', function (e) {
+    if (sx == null) return; var step = svg.getBoundingClientRect().width * (X1 - X0) / 1000 / (MAX - MIN);
+    while (e.clientX - sx >= step) { sx += step; stroke(1, e.timeStamp); }
+    while (sx - e.clientX >= step) { sx -= step; stroke(-1, e.timeStamp); }
+  });
+  window.addEventListener('pointerup', function () { sx = null; });
+
+  function debug() {
+    if (!DEBUG) return; var d = $('dbg'); d.style.display = 'block';
+    var lat = M.lat.slice().sort(function (a, b) { return a - b; }), med = lat.length ? lat[lat.length >> 1] : 0, mx = lat.length ? lat[lat.length - 1] : 0;
+    d.textContent = 'MEASURES (mechanic proof)\nruns: ' + M.runs + '  input→first moving frame: median ' + med.toFixed(1) + ' ms, max ' + mx.toFixed(1) + ' ms (' + lat.length + ' strokes)\n' +
+      M.items.map(function (x) { return x.item + '  first input ' + (x.first == null ? '-' : Math.round(x.first) + 'ms') + '  done ' + x.ms + 'ms  strokes ' + x.strokes + '  turns ' + x.turns + '  firstTry ' + x.firstTry + (x.miss.length ? '  miss ' + x.miss.join(',') : ''); }).join('\n');
+  }
+  window.__steer = { M: M, state: function () { return { idx: idx, it: it, pos: pos, busy: busy, anim: !!anim, run: run }; }, stroke: stroke, anchor: onAnchor };
+
+  drawRiver(); fit(); window.addEventListener('resize', fit); begin();
+})();
+</script>
+</body>
+</html>
