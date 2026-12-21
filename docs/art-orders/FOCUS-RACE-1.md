@@ -1,8 +1,10 @@
-# Order FOCUS-RACE-1 (2026-12-21) · status: SENT 2026-12-21 (seat C-FOCUS, session_01RHWB46e2iEGSeWXz5Xef8t)
+# Order FOCUS-RACE-1 (2026-12-21) · status: CANCELLED 2026-12-21, made in-house the same day (seat C-FOCUS, session_01RHWB46e2iEGSeWXz5Xef8t)
 
 For: **The Downhill Run** (`v2/app/games/focus-cart/`, row C-FOCUS), the Grade 3 times-tables game rebuilt as a downhill kart race
 (builder 2026-12-21: "this game seems very boring ... it doesn't need to be Jewish. it should be exciting"). Until these arrive the game
 borrows the Fruit Cart boy and cart and plain cards for the gates, so it is "waiting for art".
+**Cancelled (builder 2026-12-21: "do it don't wait"):** Claude made the race pictures with the Canva image tool instead: `game-race-kart-red/green/yellow/blue`, `game-race-gate`, `game-race-start`, `game-race-finish`, `game-race-trophy` (art/CATALOG.md). Nothing from this order is needed now. If any of it arrives anyway, it is not used without a new decision.
+
 Pictures arrive in the Tashbar Art Inbox; check each against this order, then into `art/pics/` with a catalog row.
 
 **Line for every item:** "a bold, bright stylized 3D animated-film painting with strong action and speed, warm sunlight from the left, clean
