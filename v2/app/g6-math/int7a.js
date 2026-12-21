@@ -50,7 +50,7 @@
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
   /* the act: the coldest or the warmest of three days */
   var coldAct = function () { var ns = [], d0 = R(0, 2);
-    while (ns.length < 3) { var v = ns.length < 2 ? -R(1, 9) : R(-9, 6); if (ns.every(function (x) { return x !== v; })) ns.push(v); }
+    while (ns.length < 3) { var v = ns.length < 2 ? -R(1, 9) : R(-9, 6); if (ns.every(function (x) { return Math.abs(x - v) >= 3; })) ns.push(v); }
     ns = PV.shuf(ns); var warm = R(0, 1), want = warm ? Math.max.apply(null, ns) : Math.min.apply(null, ns), w = ns.indexOf(want), days = DAYS.slice(d0, d0 + 3);
     var it = { kind: 'cold', act: true, drawn: 1, temps: ns, warm: warm, ans: w, n: days[w], say: 'Which day was ' + (warm ? 'warmest' : 'coldest') + '?', show: tell('Think where each one is on the thermometer.'),
       short: (warm ? 'warmest of ' : 'coldest of ') + ns.map(dg).join(', '), pay: days[w] + '!',
@@ -80,7 +80,7 @@
     /* add with the keypad */
     add: function () { for (;;) { var a = nz(-15, 12), b = nz(-15, 12), s = a + b; if ((a > 0 && b > 0) || s === 0) continue;
       return { kind: 'pad', n: s, max: 3, neg: true, say: 'Add. Use − for below zero.', show: B(sg(a) + ' + ' + p(b) + ' = ?'), short: sg(a) + ' + ' + p(b),
-        why: (a < 0 && b < 0 ? 'Both below zero: go further down. ' : 'Different signs: take the smaller away from the bigger. ') + sg(a) + ' + ' + p(b) + ' = <b>' + sg(s) + '</b>.' }; } },
+        why: (a < 0 && b < 0 ? 'Both below zero: ' + -a + ' + ' + -b + ' = ' + -s + ', and it stays below zero. ' : 'Different signs: ' + Math.max(Math.abs(a), Math.abs(b)) + ' − ' + Math.min(Math.abs(a), Math.abs(b)) + ' = ' + Math.abs(s) + '. ' + sg(Math.abs(a) > Math.abs(b) ? a : b) + ' is farther from 0, so the answer is ' + (s < 0 ? 'below zero. ' : 'above zero. ')) + sg(a) + ' + ' + p(b) + ' = <b>' + sg(s) + '</b>.' }; } },
     /* how many degrees apart: night below zero, noon above; the thermometer is drawn */
     gap: function () { var lo = -R(2, 9), hi = R(1, 9), d = hi - lo;
       return { kind: 'pad', n: d, max: 2, say: 'How many degrees warmer at noon?', show: tell('Night: ' + dg(lo) + '. Noon: ' + dg(hi) + '.'), short: dg(lo) + ' to ' + dg(hi),
@@ -157,7 +157,7 @@
       { draw: function () { draw({ t: 4, start: 4 }); }, line: '4 − ' + p(-3) + ' = 4 + 3.' },
       { draw: function () { draw({ t: 7, start: 4 }); }, line: 'Up 3: 7.' }]);
   } });
-  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Change − to + the opposite.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Change − to +. Then change the sign of the second number.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
   S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['First write it as + the opposite.', false]; PV.ask(sc, I.subX(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);

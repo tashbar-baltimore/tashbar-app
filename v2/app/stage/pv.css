@@ -609,3 +609,9 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-tlab{position:absolute;transform:translate(-50%,-50%);font:800 clamp(8px,1vw,14px)/1 system-ui,sans-serif;color:#2a1a08;white-space:nowrap;pointer-events:none}
 .hopbtns .pv-key{min-width:44px;padding-left:8px;padding-right:8px}
 .pv-hopdot{position:absolute;width:1.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#1d5fb0;border:2px solid #fff;pointer-events:none}
+/* Who's right with a longer line (seat L-68, 2026-12-21): one boy to a row, picture at the left, so an equation never breaks word by word */
+.cards.who.long{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+.cards.who.long .card{flex:0 0 auto;max-width:none;display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left}
+.cards.who.long .card img{grid-row:1 / span 2;width:64px;max-width:64px}
+.cards.who.long .card b{font-size:clamp(16px,2vw,22px);line-height:1.25}
+.pv-nbox{position:absolute;transform:translate(-50%,-50%);font:italic 900 clamp(14px,2.4vw,30px)/1 Georgia,serif;color:#7a2a0a;background:#fff8e6;border:3px solid #7a4a12;border-radius:50%;width:2em;height:2em;display:flex;align-items:center;justify-content:center;pointer-events:none}
