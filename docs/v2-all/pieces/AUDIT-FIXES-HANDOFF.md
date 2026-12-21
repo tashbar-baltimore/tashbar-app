@@ -22,6 +22,15 @@ The task: check the audit leads against the code, fix each confirmed bug in the 
 ## HOS QUESTION
 HOS QUESTION: After a wrong answer in practice, should the student fix his own answer (one more try) before he sees the right one? Today every 2.0 lesson shows why and moves on, as the rules say ("a wrong answer shows why"). Yes changes every lesson and every seat's tests.
 
+## Lead 4, touch targets: checked 2026-12-21 (session_01T4M7XnvSJFG5MkRFjCG3Ec, seat MONEY, while AUDIT was quiet 4+ hours)
+Measured every visible, tappable element at 390x844 on 24 lessons (every 9th of g2/g3/g5/g7 math, g2/g4 words, grammar; first screens and the Next path; tool `touch.js` in that session's scratchpad, not kept). The shared stage's buttons are 44 px or more, except:
+- `.trade` (blue buttons such as "Hear it") was 42 px tall on a phone: now at least 44 px (`pv.css`).
+- Spelling boxes drawn on a scene (`.pv-onsc .spbox`) are 34 px wide on a phone so the word fits the picture; he spells with the letter tiles (54 px). Left as is.
+- Rounding number-line ticks (`.rt`, g3-math est1) are 26 px wide on a phone, because the ticks sit close together. Left as is; widening them makes neighbours overlap.
+- Word Study's small speaker (`.wsspk`, 33x29, `g2-words/ws-unit.js`): for the Word Study seats (WS1-WS6).
+- Bakery tray rows (`.t3-row`, `.bk-row`) are 13-17 px tall but are pictures, not buttons he taps (cursor default), except in `.tap` steps: for L-23 and L-45 to look at.
+Still open from lead 4: hints that give the answer away; game numbers that do not match the lesson's numbers.
+
 ## Next (in order)
 1. (waits on the HOS QUESTION) Spelling miss gives the answer at once ("It is spelled cat"), with no second try. The fix belongs in `PV.ask` finish(), and the money and test robots depend on that code, so the change needs care.
 2. G2 place value: "a missed item is replaced, not fixed" is the same HOS QUESTION (the other two parts are done).

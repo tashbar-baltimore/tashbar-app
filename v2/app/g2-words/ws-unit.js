@@ -119,7 +119,11 @@
     var partOK = function (w) { var p = PARTS(w); if (!p || p.join('') !== w) return false;   /* one part must be the pile's own root or ending (its blank): never a syllable puzzle */
       var g = G.filter(function (x) { return x.words.indexOf(w) >= 0; })[0]; if (!g || !g.blank) return false;
       var re = new RegExp('^(?:' + g.blank.replace(/^\^/, '').replace(/\$$/, '') + ')$'); return p.some(function (q) { return re.test(q); }); };
+    var blankRe = function (g) { return new RegExp('^(?:' + g.blank.replace(/^\^/, '').replace(/\$$/, '') + ')$'); };
     var buildParts = function (w, say) { var p = PARTS(w), others = [];
+      /* review 3: one decoy is always ANOTHER pile's own part (import + ent), so he must choose by the rule, not by which syllables fit */
+      shuffle(G.filter(function (h) { return h.blank && h.words.indexOf(w) < 0; })).forEach(function (h) { if (others.length) return;
+        shuffle(h.words.filter(partOK)).forEach(function (x) { if (others.length) return; var q = PARTS(x).filter(function (r) { return blankRe(h).test(r); })[0]; if (q && p.indexOf(q) < 0) others.push(q); }); });
       shuffle(ALL.filter(partOK)).forEach(function (x) { PARTS(x).forEach(function (q) { if (q.length > 1 && p.indexOf(q) < 0 && others.indexOf(q) < 0 && others.length < 2) others.push(q); }); });
       var o = BOX({ kind: 'spell', n: w, say: say || 'Build the word from its parts.', hear: hearOf(w), why: '<b>' + p.join(' + ') + '</b> = <b>' + w + '</b>.', short: 'Build "' + w + '"', pay: p.join(' + ') + ' = ' + w + '!' });
       o.tiles = shuffle(p.concat(others)); o.boxes = p.length + 1; o.chunk = true; return o; };
@@ -293,7 +297,8 @@
     };
     if (LEAN) {
       var L = [];
-      L.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title)); PV.next('Let\'s start'); } });
+      L.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title) + (C.todayPair && C.hook.pair ? '<div class="hpair">' + C.hook.pair.map(function (p, k) {   /* cfg.todayPair (WS6): the two pictures that show what the words mean */
+          return '<div class="hpc">' + (p.pic ? '<img src="' + p.pic + '" alt="' + p.alt + '">' : '') + '<p><span class="hpn">' + (k + 1) + '</span>' + p.text + '</p></div>'; }).join('<div class="hpvs" aria-hidden="true">⇄</div>') + '</div>' : '')); PV.next('Let\'s start'); } });
       L = L.concat(S.filter(function (x) { return /^review/.test(x.id); }).slice(0, 2));
       C.teach.forEach(function (t, i) { var g = G[groupOfTeach(t, i)];
         L.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, t); } });

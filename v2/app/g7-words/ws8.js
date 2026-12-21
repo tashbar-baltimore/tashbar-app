@@ -11,6 +11,7 @@ scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headl
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
+todayPair: true,
 id: 'g7-ws8', skill: 'I can spell a quiet vowel by its family word.', builds: 'Unit 7: vowels that change in a family', teams: 'tion|ar|ent|or',
 say: { composition: 'composition: compose', opposite: 'opposite: oppose', harmony: 'harmony: harmonic', memory: 'memory: memorial',
  grammar: 'grammar: grammatical', similar: 'similar: similarity', popular: 'popular: popularity',

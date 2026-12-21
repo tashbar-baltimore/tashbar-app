@@ -21,7 +21,7 @@ RHY: [ ['shirt', ['dirt', 'hurt'], ['short', 'fern']], ['burn', ['turn', 'fern']
 warm: [ ['carpet', 'Wipe your feet on the carpet.'], ['morning', 'We daven in the morning.'] ],
 review: [ ['wonderful', 'What a wonderful day!'], ['kitchen', 'Bring it to the kitchen.'] ],
 heart: [ ['worse', 'The rain got worse.'], ['word', 'Read the first word.'], ['work', 'I finished my work.'] ],
-sortSay: 'Sort by er, ir or ur.', sortHint: 'Tap 🔊. Picture the word: er, ir or ur?',
+sortSay: 'Sort by er, ir or ur.', sortHint: 'Tap 🔊. How does it look: er, ir or ur?',
 /* THE SCENE (WS4, order WS4-1 #11, arrived 2026-12-21): Zeidy's garden. He puts each word in the pot of its spelling (er, ir, ur) and writes each word above the fern. What grows: the pictures of the words come in. */
 scene: { pic: '/pics/ws4-sc-zeidy-garden.webp', alt: 'A garden: a boy and his grandfather kneel by three clay pots of soil',
  places: [ { x: 27, y: 74, w: 22, h: 24 }, { x: 52, y: 74, w: 22, h: 24 }, { x: 78, y: 74, w: 22, h: 24 } ],
@@ -30,7 +30,7 @@ scene: { pic: '/pics/ws4-sc-zeidy-garden.webp', alt: 'A garden: a boy and his gr
 today: 'One sound: er, ir or ur.',
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' }, { name: 'Dovid', pic: '/pics/ws4-pose-dovid-cheer.webp' } ],
-hook: { label: 'The garden', title: 'One sound, two spellings.', pic: '/pics/ws4-sc-zeidy-garden.webp', alt: 'A boy and his grandfather by three clay pots',
+hook: { label: 'The garden', title: 'One sound, three spellings.', pic: '/pics/ws4-sc-zeidy-garden.webp', alt: 'A boy and his grandfather by three clay pots',
  pair: [ { text: 'A <b>fern</b> grows in the shade.', pic: '/pics/ws-w-fern.webp', alt: 'A green fern' },
          { text: 'He got dirt on his <b>shirt</b>.', pic: '/pics/ws-w-shirt.webp', alt: 'A boy\'s white button shirt' } ],
  point: 'Fern has er. Shirt has ir. Both say /er/, so learn which one each word uses.' },

@@ -11,6 +11,7 @@ scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a pr
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
+todayPair: true,
 id: 'g6-ws15', skill: 'I can drop the silent e or keep it.', builds: 'Unit 14: ment, ity and ship', teams: 'ing|able|ful|ment|less|ly|ty',
 say: { hoping: 'hope, drop the e, + ing', making: 'make, drop the e, + ing', writing: 'write, drop the e, + ing', closing: 'close, drop the e, + ing', sharing: 'share, drop the e, + ing', smiling: 'smile, drop the e, + ing',
  careful: 'care + ful', basement: 'base + ment', useless: 'use + less', lovely: 'love + ly', statement: 'state + ment', safety: 'safe + ty',

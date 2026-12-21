@@ -55,3 +55,19 @@ GAME6-1 is asked (GDIR score and review). While it waits: change 3 (progress: ea
 - 3L4 re-score of FIX2: 3 4 3 3 4 4 4 4 3 4; its 3 changes and 3 notes done at 14:22 UTC (big moving sea chart lower right at 1366, swell in the painting, crew line per message, bell and wave crash).
 - 3G re-score of FIX3: 3 4 4 4 3 4 4 4 4 4, 1 two-right (R4-5). Fixed at 14:35 UTC with zoom and tricks (FAST_MS 9 s, 5 tricks + Lighthouse legend, streak names, all cleared on a miss), the radio-is-broken opening, crew lines naming the danger.
 - Next: re-score (row GAME6-1-FIX4); then floors for r6-6..r6-10 as they are built (word-tower.js fails when a built lesson with game word-tower has no floor).
+
+## 2026-12-21 05:05 UTC, session_018i8rBufPMNMpzCDEAbRbME (took GAME6 over; quiet since 12-18 15:25)
+- **GAME6-1 cut-outs placed** (in art/ since 12-20; HANDOFF change 2, story and movement): the crew boys beside each message
+  (`game-wt-crew-1` pointing, `-2` cheering after a right, `-3` ducking after a miss; replaces the cropped ch6 face), the workboat
+  Shoshana sailing along the sea chart (`game-wt-workboat-1`; `-2` tied at the dock when the night is done; Captain Turner's boat keeps
+  its ch9 crop), Reb Shimon at the dock end of the chart with his lantern (`game-wt-reb-shimon-1`; `-2` cheering on a run of 3 and when the
+  boat is home; 1366 only, the phone has no room) and in How to do it (both sizes). The 2-cell sheets were cut into `-1`/`-2` files (new
+  catalog rows; the sheets stay, Harbour uses the workboat sheet).
+- Not given to the opening or payoff `who`: those paintings (ch5, ch12) already show Reb Shimon and the boys, so cut-outs would double them.
+- Checks: word-tower.js page plays pass at 1366 and 390; art.js 0 fails; looked at 1366 and 390.
+- 05:55 UTC: **floors R1-1, R1-2, R1-3** built for reading/r1-1..r1-3 (who and what; the spot and the time; bank words), 8 messages each,
+  in each lesson's question shapes and cast (Dov, Avi, Eli, Chaim, Zeidy, Ima, Abba). Rule 11 checked with check-read.js's `ok()` at
+  n = 16.5 (0 untaught words; heart words the, they; names), sentences at most 6 words, messages at most 12. half.js names the 3 lessons.
+  Also: R3-5's G7c fixed (the wrong lanterns are as long as the right one); `game-mistakes-baseline.json` word-tower 1 -> 0.
+  Checks: word-tower.js FAILS 0 (22 floors, 176 messages); half.js 0; game-mistakes 17 banks, none new; looked at R1-3 at 1366 and R1-2 at 390.
+- **Next:** a fresh review of the cut-outs and the 3 new floors (GAME6-ART-2), then its notes; floors for new reading lessons as RD builds them.
