@@ -205,6 +205,7 @@
       if (watch) { $('.cc-card .cc-watch').classList.add('ok'); }
       $('.cc-card').classList.add('ok');
       R.done++; redrawTrail(); pose('yes'); K.sound('game-sfx-step', 0.5);
+      var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }   /* rev2 6: the boys jump on a right answer */
       if (first && quick) zoom();
       setTimeout(next, first && quick ? 1500 : 1100);
     } else {
