@@ -10,6 +10,7 @@ WSU({
  "at": { "x": 60, "y": 80, "w": 26 },
  "grows": { "pieces": ["/pics/ws2-g-towel.webp"], "size": 6, "n": 10, "path": [[33, 23], [96, 23], 0],
   "at": [[34, 23, 0], [44, 22, 0], [52, 22, 0], [72, 22, 0], [81, 23, 0], [90, 23, 0], [39, 23, 0], [48, 22, 0], [86, 23, 0], [95, 23, 0]] } },
+"today": "Listen to the middle: e, o or u?",
 "reteach": { "way": "hear the middle sound with a picture: egg for e, ox for o, up for u",
  "teach": [
   { "label": "egg", "title": "Say <em>egg</em>. Hear e? Now say <em>pet</em>.", "parts": ["p", "e", "t"], "notes": ["p: <b>p</b>.", "The middle: e, like egg. <b>e</b>.", "t: <b>t</b>."], "end": "p-e-t: <b>pet</b>." },

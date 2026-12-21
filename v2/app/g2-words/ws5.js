@@ -5,6 +5,9 @@ WSU({
 "id": "g2-ws5",
 "skill": "I can spell short i, and long i with a silent e.",
 "builds": "Unit 4: short a and long a (silent e)",
+"scene": {"pic": "/pics/ws-u05-paint.webp", "alt": "Avi paints a long green line on an easel; paint jars on a table", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 76, "y": 30, "w": 30}, "grows": {"pieces": ["/pics/ws2-g-paintjar.webp"], "size": 6, "n": 8, "at": [[58, 92, 0], [64, 95, 0], [70, 92, 0], [76, 95, 0], [82, 92, 0], [88, 95, 0], [94, 92, 0], [97, 96, 0]]}},
+"today": "Short i, or long i with a silent e.",
+"reteach": {"way": "count the sounds: the silent e gets no sound", "teach": [{"label": "fin", "title": "Say <em>fin</em>. Three sounds.", "parts": ["f", "i", "n"], "notes": ["f.", "i, like igloo.", "n."], "end": "Three sounds: <b>fin</b>."}, {"label": "line", "title": "Say <em>line</em>. Three sounds, four letters.", "parts": ["l", "i", "n", "e"], "notes": ["l.", "i says its name.", "n.", "e: no sound. It makes i long."], "end": "<b>line</b>."}]},
 "groups": [
 {
 "bin": "short i (as in big)",

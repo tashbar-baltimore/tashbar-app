@@ -11,9 +11,12 @@
    ZOOM AND TRICKS (docs/v2-all/ZOOM-AND-TRICKS.md): a quick first-try right answer zooms the place in and plays one trick, a different one
    each time (light rays, leaves, a ring of light, sparks). No money for speed.
    PICTURES (RULES 17): library paintings g1-cable-car-mountain-bg, g1-treehouse-village-bg, g1-mirror-lake-bg, g1-harvest-market-bg,
-   g1-fair-carousel-bg, g1-lighthouse-island-bg; the watch face kabc-pic-clock-nohands; the things he measures wood-board-grain-lines,
-   coiled-rope-on-boards, px-pitcher, px-milk, kabc-pic-apple, tape-measure-hook, bake-scale, cn-food-water. Code draws only light,
-   the watch's hands and marks, the numbers he reads, and the trail dots. The game's own cast and places are ordered (GAME-MEAS-1).
+   g1-fair-carousel-bg, g1-lighthouse-island-bg; the things he measures wood-board-grain-lines, tape-measure-hook, bake-scale,
+   cn-food-water. Its own cast and things (order GAME-MEAS-1, placed 2026-12-21): cc-title (the start and the map), cc-open-1..3 (the
+   story), cc-rebbe-poses-1..4 (Rebbe Adler beside the card: the watch, thumbs up, thinking, cheering), cc-bunk-walk (the bunk walks one
+   step a job: the progress), cc-bunk-cheer (the payoff), cc-car (glides on the peak; at dusk it comes in job by job), cc-watch-face,
+   cc-hand-hour, cc-hand-minute (the watch he turns), cc-jugs, cc-rope, cc-apples-sack (gallons/quarts/pints, feet/yards, pounds).
+   Code draws only light, the numbers he reads, the green answer hands and band, and the trail dots.
    SOUND: /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/game-sfx-step.mp3 /sounds/game-sfx-click.mp3 /sounds/game-sfx-crystal.mp3
    /sounds/game-sfx-sparkle.mp3 /sounds/game-sfx-glide.mp3 /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3 /sounds/game-jingle-chapter.mp3
    /sounds/game-sfx-soft-miss.mp3 /sounds/game-sfx-wind.mp3
@@ -33,14 +36,22 @@
     beach: ['/pics/g1-lighthouse-island-bg.webp', 'A sandy island beach by the sea', '78% 60%', 'golden'],
     light: ['/pics/g1-lighthouse-island-bg.webp', 'A red-and-white lighthouse on the rocks of the island', '25% 30%', 'golden2'],
     dock: ['/pics/g1-mirror-lake-bg.webp', 'The wooden dock on the lake in the evening', '12% 55%', 'evening'],
-    dusk: ['/pics/g1-cable-car-mountain-bg.webp', 'The mountain at dusk, the red cable cars on the cable', '80% 30%', 'dusk']
+    dusk: ['/pics/g1-cable-car-mountain-bg.webp', 'The mountain at dusk, the red cable cars on the cable', '80% 30%', 'dusk'],
+    home: ['/pics/cc-title.webp', 'A red cable car over the valley; Rebbe Adler and the three boys wave from its window', '62% 40%', 'none']
   };
-  var THING = { ft: ['/pics/wood-board-grain-lines.webp', 'A long wooden board'], yd: ['/pics/coiled-rope-on-boards.webp', 'A long rope, coiled up'],
-    gal: ['/pics/px-pitcher.webp', 'A pitcher of juice'], qt: ['/pics/px-milk.webp', 'A bottle of milk'], lb: ['/pics/kabc-pic-apple.webp', 'A red apple'],
+  var THING = { ft: ['/pics/wood-board-grain-lines.webp', 'A long wooden board'], yd: ['/pics/cc-rope.webp', 'A long straight rope with a knot at each end'],
+    gal: ['/pics/cc-jugs.webp', 'A gallon jug, a quart jar and a pint bottle of apple juice'], qt: ['/pics/cc-jugs.webp', 'A gallon jug, a quart jar and a pint bottle of apple juice'],
+    lb: ['/pics/cc-apples-sack.webp', 'A sack full of red apples'],
     m: ['/pics/tape-measure-hook.webp', 'A measuring tape'], km: ['/pics/tape-measure-hook.webp', 'A measuring tape'], kg: ['/pics/bake-scale.webp', 'A scale with a dial'],
     L: ['/pics/cn-food-water.webp', 'A bottle of water'] };   /* hours and minutes: no picture (a watch with no hands would look broken) */
-  var FACE = '/pics/kabc-pic-clock-nohands.webp';
-  var CX = 251, CY = 289, VB = '40 78 422 422';   /* the watch face in kabc-pic-clock-nohands (512 x 512): centre and the square around the dial */
+  var FACE = '/pics/cc-watch-face.webp', HOUR = '/pics/cc-hand-hour.webp', MINUTE = '/pics/cc-hand-minute.webp';
+  /* the cast (GAME-MEAS-1): Rebbe Adler's four poses and the bunk */
+  var REBBE = { watch: ['/pics/cc-rebbe-poses-1.webp', 'Rebbe Adler holds up his pocket watch'], yes: ['/pics/cc-rebbe-poses-2.webp', 'Rebbe Adler gives a thumbs up'],
+    think: ['/pics/cc-rebbe-poses-3.webp', 'Rebbe Adler thinks, his hand on his chin'], cheer: ['/pics/cc-rebbe-poses-4.webp', 'Rebbe Adler cheers, both arms up'] };
+  var WALK = '/pics/cc-bunk-walk.webp', CHEER = '/pics/cc-bunk-cheer.webp', CAR = '/pics/cc-car.webp';
+  /* the watch: cc-watch-face (1024 x 1024; dial centre 509, 609; its painted marks end 302 from the centre) drawn so the centre is at
+     CX, CY and the marks end 136 out; the square VX, VY, VS shows the whole watch, ring and all */
+  var CX = 251, CY = 289, VX = 26, VY = 30, VS = 450, FS = 136 / 302;
   var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson', ZOOM = 6, ZOOMW = 11;
   var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('cc-stars') || '{}') || {}; } catch (e) {}
   var seen = false; try { seen = localStorage.getItem('cc-seen') === '1'; } catch (e) {}
@@ -49,15 +60,12 @@
 
   /* ---------- the watch: an SVG over the painted face; code draws the marks, the numbers and the hands ---------- */
   function face(o) {
-    o = o || {}; var s = '<svg class="cc-watch' + (o.small ? ' small' : '') + '" viewBox="' + VB + '" role="img" aria-label="' + esc(o.label || 'A watch') + '"><image href="' + FACE + '" x="0" y="0" width="512" height="512"/>';
-    for (var i = 0; i < 60; i++) { var a = i * 6 * Math.PI / 180, r1 = i % 5 ? 128 : 121, r2 = 136;
-      s += '<line x1="' + (CX + r1 * Math.sin(a)).toFixed(1) + '" y1="' + (CY - r1 * Math.cos(a)).toFixed(1) + '" x2="' + (CX + r2 * Math.sin(a)).toFixed(1) + '" y2="' + (CY - r2 * Math.cos(a)).toFixed(1) + '" stroke="#5a3b1c" stroke-width="' + (i % 5 ? 2 : 4.5) + '" stroke-linecap="round"/>'; }
-    for (i = 1; i <= 12; i++) { var b = i * 30 * Math.PI / 180; s += '<text x="' + (CX + 100 * Math.sin(b)).toFixed(1) + '" y="' + (CY - 100 * Math.cos(b) + 12).toFixed(1) + '" text-anchor="middle" font-size="34" font-weight="800" fill="#3a2510" font-family="Andika,system-ui,sans-serif">' + i + '</text>'; }
+    o = o || {}; var fw = (1024 * FS).toFixed(1), s = '<svg class="cc-watch' + (o.small ? ' small' : '') + '" viewBox="' + VX + ' ' + VY + ' ' + VS + ' ' + VS + '" role="img" aria-label="' + esc(o.label || 'A watch') + '"><image href="' + FACE + '" x="' + (CX - 509 * FS).toFixed(1) + '" y="' + (CY - 609 * FS).toFixed(1) + '" width="' + fw + '" height="' + fw + '"/>';
+    for (var i = 1; i <= 12; i++) { var b = i * 30 * Math.PI / 180; s += '<text x="' + (CX + 95 * Math.sin(b)).toFixed(1) + '" y="' + (CY - 95 * Math.cos(b) + 11).toFixed(1) + '" text-anchor="middle" font-size="31" font-weight="800" fill="#3a2510" font-family="Andika,system-ui,sans-serif">' + i + '</text>'; }
     s += '<path class="cc-arc" d="" fill="none" stroke="rgba(46,158,79,.55)" stroke-width="16" stroke-linecap="round"/>';
-    s += '<g class="cc-ghost" opacity="0"><line class="gh" x1="' + CX + '" y1="' + CY + '" x2="' + CX + '" y2="' + (CY - 62) + '" stroke="#2e9e4f" stroke-width="11" stroke-linecap="round"/><line class="gm" x1="' + CX + '" y1="' + CY + '" x2="' + CX + '" y2="' + (CY - 112) + '" stroke="#2e9e4f" stroke-width="7" stroke-linecap="round"/></g>';
-    s += '<line class="hh" x1="' + CX + '" y1="' + CY + '" x2="' + CX + '" y2="' + (CY - 62) + '" stroke="#24170b" stroke-width="11" stroke-linecap="round"/>';
-    s += '<line class="mh" x1="' + CX + '" y1="' + CY + '" x2="' + CX + '" y2="' + (CY - 114) + '" stroke="#b3361f" stroke-width="7" stroke-linecap="round"/>';
-    s += '<circle cx="' + CX + '" cy="' + CY + '" r="10" fill="#24170b"/></svg>';
+    s += '<g class="cc-ghost" opacity="0"><line class="gh" x1="' + CX + '" y1="' + CY + '" x2="' + CX + '" y2="' + (CY - 70) + '" stroke="#2e9e4f" stroke-width="11" stroke-linecap="round"/><line class="gm" x1="' + CX + '" y1="' + CY + '" x2="' + CX + '" y2="' + (CY - 118) + '" stroke="#2e9e4f" stroke-width="7" stroke-linecap="round"/></g>';
+    s += hand('hh', HOUR, 72 / 577, 922) + hand('mh', MINUTE, 120 / 915, 945);   /* painted hands: pivot hole at (128, 922) and (128, 945), tips 577 and 915 above it */
+    s += '<circle cx="' + CX + '" cy="' + CY + '" r="7" fill="#b08a3e" stroke="#6b4f1d" stroke-width="2"/></svg>';
     return s;
   }
   function hands(svg, total, which) {   /* total: minutes after 12:00 (0..719); which: '' (the real hands) or 'ghost' */
@@ -75,8 +83,8 @@
   /* turning the hands: drag the long hand (the short hand follows, like a real watch), or the short hand alone */
   function wire(svg, start, onMove, fwd) {   /* fwd (minutes later): the hands only go on from the start, never back past it */
     var W = { total: start, start: start, svg: svg, u: 0 }, drag = null, lastTick = 0;
-    var ang = function (ev) { var r = svg.getBoundingClientRect(), x = ev.clientX - (r.left + r.width * (CX - 40) / 422), y = ev.clientY - (r.top + r.height * (CY - 78) / 422);
-      return { a: (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360, d: Math.sqrt(x * x + y * y) / (r.width / 422) }; };
+    var ang = function (ev) { var r = svg.getBoundingClientRect(), x = ev.clientX - (r.left + r.width * (CX - VX) / VS), y = ev.clientY - (r.top + r.height * (CY - VY) / VS);
+      return { a: (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360, d: Math.sqrt(x * x + y * y) / (r.width / VS) }; };
     var set = function (t) { t = ((t % 720) + 720) % 720; var du = ((t - W.total + 360 + 720) % 720) - 360; if (fwd) { if (W.u + du < 0) { du = -W.u; t = W.start; } W.u += du; } if (t === W.total) return; W.total = t; hands(svg, t); if (Date.now() - lastTick > 45) { lastTick = Date.now(); K.sound('game-sfx-click', 0.25); } if (onMove) onMove(t); };
     svg.addEventListener('pointerdown', function (ev) { if (!armed) return; ev.preventDefault(); var p = ang(ev), hA = ((W.total % 720) / 60) * 30, d = Math.abs(((p.a - hA + 540) % 360) - 180);
       drag = p.d < 78 && d < 25 ? 'h' : 'm'; try { svg.setPointerCapture(ev.pointerId); } catch (e) {} move(ev); });
@@ -90,15 +98,26 @@
   }
 
   /* ---------- the screen ---------- */
+  function hand(cls, src, k, py) { return '<image class="' + cls + '" href="' + src + '" x="' + (CX - 128 * k).toFixed(1) + '" y="' + (CY - py * k).toFixed(1) + '" width="' + (256 * k).toFixed(1) + '" height="' + (1024 * k).toFixed(1) + '"/>'; }
   /* the weather of each place (light only): snow on the mountain, glints on the water, seeds drifting over the fields */
-  var AMB = { peak: 'snow', dusk: 'snow', lake: 'glint', dock: 'glint', beach: 'glint', light: 'glint', trees: 'seeds', farm: 'seeds', fair: 'seeds' };
+  var AMB = { peak: 'snow', dusk: 'snow', lake: 'glint', dock: 'glint', beach: 'glint', light: 'glint', trees: 'seeds', farm: 'seeds', fair: 'seeds', home: 'none' };
   function bgHtml(lv) { var p = P[lv.place]; return '<div class="cc-place"><img class="cc-bg" src="' + p[0] + '" alt="' + esc(p[1]) + '" style="object-position:' + p[2] + '"><i class="cc-amb a-' + AMB[lv.place] + '"></i><i class="cc-amb b a-' + AMB[lv.place] + '"></i><i class="cc-light l-' + p[3] + '"></i><i class="cc-fx"></i></div>'; }
+  /* the people of a stop: Rebbe Adler beside the card (his pose says what is happening), the bunk on the trail at the bottom (one step a
+     job: a miss walks them back), and the cable car: gliding on the peak; at dusk it comes in job by job (the last car home) */
+  function cast(l) {
+    var car = l.place === 'peak' ? ' glide' : l.place === 'dusk' ? ' come' : '';
+    return (car ? '<img class="cc-car' + car + '" src="' + CAR + '" alt="A red cable car on its cable">' : '') +
+      '<img class="cc-rebbe" src="' + REBBE.watch[0] + '" alt="' + esc(REBBE.watch[1]) + '">' +
+      '<div class="cc-walk"><img src="' + WALK + '" alt="Yossi, Shloimy and Baruch walk along the trail"></div>';
+  }
+  function pose(k) { var r = $('.cc-rebbe'); if (!r || r.dataset.p === k) return; r.dataset.p = k; r.src = REBBE[k][0]; r.alt = REBBE[k][1]; r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); }
+  function walk() { var root = $('.cc-root'); if (!root || !R) return; var p = Math.min(1, R.done / R.lv.jobs); root.style.setProperty('--cc-p', p.toFixed(3)); }
   function trail() {
     var l = R.lv, h = ''; for (var i = 0; i < l.jobs; i++) h += '<i class="' + (i < R.done ? 'on' : '') + (i === R.done ? ' here' : '') + '"></i>';
     return '<div class="cc-trail"><b>' + esc(l.name) + '</b><span class="cc-dots" role="img" aria-label="' + R.done + ' of ' + l.jobs + ' jobs done">' + h + '<em class="cc-flag"></em></span>' +
       (R.path.length > 1 ? '<small>Stop ' + (R.pi + 1) + ' of ' + R.path.length + '</small>' : '') + '</div>';
   }
-  function redrawTrail() { var t = $('.cc-trail'); if (t) t.outerHTML = trail(); }
+  function redrawTrail() { var t = $('.cc-trail'); if (t) t.outerHTML = trail(); walk(); }
   function amountHtml(e) {
     if (e.kind === 'cmp') return '<div class="cc-cmp"><span>' + esc(e.left) + '</span><span class="cc-q">?</span><span>' + esc(e.right) + '</span></div>';
     var th = THING[e.u] || ['', ''];
@@ -133,8 +152,8 @@
   }
   function screen() {
     var l = R.lv;
-    ui().innerHTML = '<div class="cc-root' + (l.boss ? ' boss' : '') + '">' + bgHtml(l) + '<header class="cc-top">' + S.hud() + trail() + '</header><main class="cc-main"></main></div>';
-    S.wire();
+    ui().innerHTML = '<div class="cc-root' + (l.boss ? ' boss' : '') + '">' + bgHtml(l) + cast(l) + '<header class="cc-top">' + S.hud() + trail() + '</header><main class="cc-main"></main></div>';
+    S.wire(); walk();
   }
 
   /* ---------- a run: one stop, or the lesson's stops in a row ---------- */
@@ -148,7 +167,7 @@
   function next() {
     var l = R.lv; if (R.done >= l.jobs) return stopDone();
     cur = B.make(l.id, R.done); typed = ''; seq++; S.item(); R.tJob = Date.now();
-    var m = $('.cc-main'); m.innerHTML = jobHtml(cur); S.wire();
+    var m = $('.cc-main'); m.innerHTML = jobHtml(cur); S.wire(); pose(/^(set|later|read|long)$/.test(cur.kind) ? 'watch' : 'think');
     if (l.boss) { var dk = R.done / l.jobs; $('.cc-light').style.opacity = String(0.55 + dk * 0.4); if (l.jobs - R.done <= 3) document.querySelector('.cc-root').classList.add('rush'); }
     var svg = $('.cc-card .cc-watch');
     if (cur.kind === 'set' || cur.kind === 'later') {
@@ -178,11 +197,11 @@
       var first = !S.miss; S.right(el); K.sound('game-sfx-crystal', 0.6); K.music.level(S.streak);
       if (watch) { $('.cc-card .cc-watch').classList.add('ok'); }
       $('.cc-card').classList.add('ok');
-      R.done++; redrawTrail(); K.sound('game-sfx-step', 0.5);
+      R.done++; redrawTrail(); pose('yes'); K.sound('game-sfx-step', 0.5);
       if (first && quick) zoom();
       setTimeout(next, first && quick ? 1500 : 1100);
     } else {
-      S.wrong(el); R.misses++; showRight(j);
+      S.wrong(el); R.misses++; showRight(j); pose('think');
       if (R.done > 0) { R.done--; setTimeout(redrawTrail, 350); }   /* the cost: the marker goes back one flag */
       var twice = (R.slips[j.slip] = (R.slips[j.slip] || 0) + 1) === 2 && j.slip !== 'other';
       var go = $('#cc-go'); if (go) go.style.visibility = 'hidden';
@@ -215,7 +234,7 @@
   function teach(e, again) {
     R.taught++; var st = B.steps(e), d = document.createElement('div'); d.className = 'cc-teach'; d.setAttribute('role', 'dialog');
     var pic = (e.kind === 'set' || e.kind === 'later' || e.kind === 'read') ? face({ label: 'The watch at ' + e.ans }) : model(e);
-    d.innerHTML = '<div class="cc-tbox"><h2>' + (again ? 'Let\'s look at it again.' : 'How to do it') + '</h2><div class="cc-tpic">' + pic + '</div><ol>' + st.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+    d.innerHTML = '<div class="cc-tbox"><img class="cc-trebbe" src="' + REBBE.think[0] + '" alt="' + esc(REBBE.think[1]) + '"><h2>' + (again ? 'Let\'s look at it again.' : 'How to do it') + '</h2><div class="cc-tpic">' + pic + '</div><ol>' + st.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       '<div class="cc-tgo">' + (FROM && again ? '<button type="button" class="cc-back">Back to the lesson</button>' : '') + '<button type="button" class="st-go">Got it</button></div></div>';
     document.body.appendChild(d); var sv = $('.cc-tpic .cc-watch', d); if (sv) hands(sv, tot(e.h, e.m));
     var lis = d.querySelectorAll('li'), k = 0, iv = setInterval(function () { if (k >= lis.length) return clearInterval(iv); lis[k].classList.add('on'); S.speak(st[k]); k++; }, 1500);
@@ -235,10 +254,10 @@
   function stars() { return R.misses === 0 ? 3 : R.misses <= 2 ? 2 : 1; }
   function stopDone() {
     var l = R.lv, s = stars(); STARS[l.id] = Math.max(STARS[l.id] || 0, s); try { localStorage.setItem('cc-stars', JSON.stringify(STARS)); } catch (e) {}
-    K.sound('game-jingle-chapter', 0.6);
+    K.sound('game-jingle-chapter', 0.6); pose('cheer');
     if (R.pi + 1 < R.path.length) {   /* on to the next stop of the lesson's trip */
       var n = R.path[R.pi + 1], d = document.createElement('div'); d.className = 'cc-move';
-      d.innerHTML = '<img src="' + P[n.place][0] + '" alt="' + esc(P[n.place][1]) + '" style="object-position:' + P[n.place][2] + '"><div class="cc-mbox"><p>' + esc(l.name) + ': done!</p><h2>Next: ' + esc(n.name) + '</h2><button type="button" class="st-go">Go on</button></div>';
+      d.innerHTML = '<img src="' + P[n.place][0] + '" alt="' + esc(P[n.place][1]) + '" style="object-position:' + P[n.place][2] + '"><div class="cc-mwalk"><img src="' + WALK + '" alt="The bunk walks on to the next stop"></div><div class="cc-mbox"><p>' + esc(l.name) + ': done!</p><h2>Next: ' + esc(n.name) + '</h2><button type="button" class="st-go">Go on</button></div>';
       document.body.appendChild(d);
       d.querySelector('.st-go').onclick = function () { d.remove(); R.pi++; R.lv = n; R.done = 0; R.slips = {}; screen(); K.music.play(n.boss ? 'game-music-boss' : 'game-music-play'); next(); };
       return;
@@ -246,7 +265,8 @@
     var last = R.lv, line = last.boss ? 'We made the last cable car! What a trip!' : 'Right on time. Well done!';
     K.music.play(null); K.sound('game-jingle-summit', 0.6);
     var pp = P[last.place];
-    K.payoff({ bg: pp[0], alt: pp[1], line: line, stars: s, go: 'Next', onDone: endCard });
+    K.payoff({ bg: last.boss ? '/pics/cc-open-3.webp' : pp[0], alt: last.boss ? 'The last red cable car glows at the top station at dusk' : pp[1], line: line, stars: s, go: 'Next', onDone: endCard,
+      who: [{ pic: CHEER, alt: 'Yossi, Shloimy and Baruch jump and cheer', side: 'left' }, { pic: REBBE.cheer[0], alt: REBBE.cheer[1], side: 'right' }] });
   }
   function endCard() {
     var s = stars(), l = R.lv, nxt = B.levels[l.n + 1];
@@ -262,7 +282,7 @@
   function open(l) { if (!l) return false; if (/^(T1|U1|U3)$/.test(l.id)) return true; if (l.boss) return !!(STARS.T3 && STARS.U2); var p = B.levels[l.n - 1]; return !!STARS[p.id]; }
   function map() {
     K.music.play('game-music-play'); var nextL = B.levels.filter(function (l) { return open(l) && !STARS[l.id]; })[0] || B.levels[0];
-    ui().innerHTML = '<div class="cc-root cc-maproot">' + bgHtml(B.levels[0]) + '<header class="cc-top cc-title"><h1>The Last Cable Car</h1><p>Keep the trip on time. The last car home leaves at 6:45.</p></header>' +
+    ui().innerHTML = '<div class="cc-root cc-maproot">' + bgHtml({ place: 'home' }) + '<header class="cc-top cc-title"><h1>The Last Cable Car</h1><p>Keep the trip on time. The last car home leaves at 6:45.</p></header>' +
       '<main class="cc-map">' + B.levels.map(function (l) { var p = P[l.place], o = open(l), s = STARS[l.id] || 0;
         return '<button type="button" class="cc-stop' + (o ? '' : ' locked') + (l === nextL ? ' next' : '') + '" data-lv="' + l.id + '"' + (o ? '' : ' disabled') + '><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><b>' + esc(l.name) + '</b><small>' + esc(l.does) + '</small><span class="cc-st">' + [1, 2, 3].map(function (k) { return '<em class="' + (k <= s ? 'on' : '') + '">★</em>'; }).join('') + '</span></button>'; }).join('') +
       '</main><footer class="cc-mapgo"><button type="button" class="cc-again" id="story">Watch the story</button><button type="button" class="st-go" id="start">Start: ' + esc(nextL.name) + '</button></footer></div>';
@@ -272,9 +292,9 @@
   }
   function story(done) {
     K.opening({ title: 'The Last Cable Car', music: 'game-music-play', scenes: [
-      { bg: P.peak[0], alt: P.peak[1], focus: { x: 75, y: 25, zoom: 1.5 }, line: 'Our bunk\'s big trip! Up the mountain by cable car.' },
-      { bg: P.lake[0], alt: P.lake[1], line: 'You carry Rebbe\'s watch. You keep the trip on time.' },
-      { bg: P.dusk[0], alt: P.dusk[1], focus: { x: 80, y: 20, zoom: 1.8 }, line: 'The last cable car home leaves at 6:45!' }],
+      { bg: '/pics/cc-open-1.webp', alt: 'Morning at the cable car station: Rebbe Adler counts the three boys as they climb into the red car', phone: 62, line: 'Our bunk\'s big trip! Up the mountain by cable car.' },
+      { bg: '/pics/cc-open-2.webp', alt: 'By the lake, Rebbe Adler hands his pocket watch to Yossi', phone: 62, line: 'You carry Rebbe\'s watch. You keep the trip on time.' },
+      { bg: '/pics/cc-open-3.webp', alt: 'The top station at dusk, the last red cable car glowing at the platform', phone: 72, line: 'The last cable car home leaves at 6:45!' }],
       onDone: function () { try { localStorage.setItem('cc-seen', '1'); } catch (e) {} seen = true; done(); } });
   }
 
@@ -285,7 +305,7 @@
     if (path) { S.mount({ key: 'cable-car' }); ui().innerHTML = '<div class="cc-root">' + bgHtml(path[0]) + '<main class="cc-start st-card"><h1>' + esc(path[0].name) + '</h1><p>' + esc(path[0].does) + '</p><button type="button" class="st-go" id="go">Start</button></main></div>';
       $('#go').onclick = function () { startRun(path, 0); }; return; }
     S.mount({ key: 'cable-car' });
-    ui().innerHTML = '<div class="cc-root">' + bgHtml(B.levels[0]) + '<main class="cc-start st-card"><h1>The Last Cable Car</h1><p>Keep the bunk\'s trip on time.</p><button type="button" class="st-go" id="go">Start</button></main></div>';
+    ui().innerHTML = '<div class="cc-root">' + bgHtml({ place: 'home' }) + '<main class="cc-start st-card"><h1>The Last Cable Car</h1><p>Keep the bunk\'s trip on time.</p><button type="button" class="st-go" id="go">Start</button></main></div>';
     $('#go').onclick = function () { if (seen) map(); else story(map); };
   }
   window.__cable = {
