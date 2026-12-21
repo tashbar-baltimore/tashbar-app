@@ -11,7 +11,7 @@ const OUT = path.join(__dirname, 'ws-bank.js');
 const CH = (n) => 'c' + Math.min(8, Math.ceil(n / 4));   /* 4 units a slope: units 1-4 slope 1 ... units 29-30 slope 8 */
 /* WS7: a fit's longer wrong gate, when the first word of another pile also fits the sentence ('' = leave the fit as it is) */
 const FITLEN = {};
-const BLOCK = {
+const BLOCK = { 'G4U26:fit:dragon': 'raisin also fits (The story had a raisin in it)',
   /* WS7 answer-key read (2026-12-20, Levels 6-7 and Level 2 Units 26-30): a decoy also fits, or sounds the same */
   'G7U3:read:accept': 'except sounds almost the same', 'G7U3:read:except': 'accept sounds almost the same',
   'WS27:fit:ninety': 'nine also fits', 'WS29:fit:explain': 'display also fits', 'WS26:fit:lady': 'a magnet or letter can sit there too', 'WS28:fit:paddle': 'pad nearly fits',

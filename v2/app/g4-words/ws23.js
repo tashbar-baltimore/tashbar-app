@@ -29,6 +29,7 @@ scene: { pic: '/pics/ws4-sc-lake.webp', alt: 'Two boys in life jackets on a dock
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
 sortSay: 'Put each word in its place.', sortHint: 'Tap 🔊. Long a, long e or long o?',
+today: 'Two vowels can make one sound.',
 hook: { label: 'The lake', title: 'A team stays together.', pic: '/pics/ws4-sc-lake.webp', alt: 'Two boys in life jackets on a dock at the lake; a rowboat and a frog on a log',
  pair: [ { text: 'A leaf stayed <b>afloat</b>.', pic: '/pics/leaf-floating.webp', alt: 'A brown leaf on still water' },
          { text: 'I ate a sweet <b>raisin</b>.', pic: '/pics/ws-w-raisin.webp', alt: 'A small pile of raisins next to a bunch of grapes' } ],
