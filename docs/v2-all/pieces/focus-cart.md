@@ -22,6 +22,14 @@ It is Friday; the towns need fruit for Shabbos. The student pulls the farm cart 
 - [x] No pressure on a shaky skill: the warm-up stays easy until 8 of the first 10 are right.
 - [x] What it reports: right answers and which look-alikes caught the student (`FOCUS.report`, kept as `focus-cart-report`); reaction time is never a grade.
 
+## 2026-12-21 (later): real race art and rivals ("do it don't wait, make it actually exciting for boys")
+- Art made now with the Canva image tool (no waiting for FOCUS-RACE-1, which is cancelled): his red kart, rival karts Max (green), Eli (yellow), Sam (blue), the race gate with a blank board for the number, the start line and finish line scenes, the trophy. All in `art/pics/game-race-*` with catalog rows; cut-outs made from white backgrounds (script idea: flood-fill the white from the edges).
+- Three rival karts race him (`RIVALS` in game.js): his place shows live (1st-4th), "You passed Max!" / "Max passed you!", a starting grid, rubber-band so the race stays close; after a win they get 5% faster, after 4th 6% slower (localStorage `focus-race-rivals`).
+- NITRO: 3 right in a row fills the meter; the next 2 gates come at him from closer, so he jumps ahead. A wrong gate empties it and spins the kart out.
+- Finish by place: 1st = 3 stars and the trophy, 2nd = 2, else 1; the payoff is the finish-line picture. The see-through "Best" kart is gone (the rivals replace it); best time is still kept.
+- Checks: v2/tests/focus-cart.js 7 ok; game-mistakes focus-cart clean; art-catalog --check 0 problems; played full races at 1366 and 390, no page errors.
+- NEXT: a fresh review (GREAT-GAMES, incl. 11 "It teaches"; also the calm-screen rule vs. shake/streaks), then refresh the look page artifact.
+
 ## 2026-12-21: rebuilt as The Downhill Run
 - A downhill kart race against his own best run (builder: the cart was boring, it should be exciting, it need not be Jewish). Waiting for art FOCUS-RACE-1; needs a fresh review. Details: `v2/app/games/focus-cart/HANDOFF.md`.
 
